@@ -9,7 +9,10 @@ use async_trait::async_trait;
 use serde_json::Value;
 use url::Url;
 
-use crate::{Environment::Environment::Environment, Error::CommonError::CommonError};
+use crate::{
+	Environment::Environment::Environment,
+	Error::CommonError::CommonError,
+};
 
 /// An abstract service contract for an environment component that can provide
 /// information about the current workspace.
@@ -23,21 +26,29 @@ pub trait WorkspaceProvider: Environment + Send + Sync {
 	/// # Returns
 	/// A `Result` containing a vector of tuples, where each tuple is
 	/// `(FolderURI, FolderName, FolderIndex)`.
-	async fn GetWorkspaceFoldersInfo(&self) -> Result<Vec<(Url, String, usize)>, CommonError>;
+	async fn GetWorkspaceFoldersInfo(
+		&self,
+	) -> Result<Vec<(Url, String, usize)>, CommonError>;
 
 	/// Retrieves information for the specific workspace folder that contains
 	/// the given URI.
 	///
 	/// # Parameters
 	/// * `URIToMatch`: The URI to find the containing folder for.
-	async fn GetWorkspaceFolderInfo(&self, URIToMatch:Url) -> Result<Option<(Url, String, usize)>, CommonError>;
+	async fn GetWorkspaceFolderInfo(
+		&self,
+
+		URIToMatch:Url,
+	) -> Result<Option<(Url, String, usize)>, CommonError>;
 
 	/// Gets the name of the current workspace.
 	async fn GetWorkspaceName(&self) -> Result<Option<String>, CommonError>;
 
 	/// Gets the path to the workspace configuration file (e.g., a
 	/// `.code-workspace` file), if one exists.
-	async fn GetWorkspaceConfigurationPath(&self) -> Result<Option<PathBuf>, CommonError>;
+	async fn GetWorkspaceConfigurationPath(
+		&self,
+	) -> Result<Option<PathBuf>, CommonError>;
 
 	/// Checks if the current workspace is trusted by the user.
 	async fn IsWorkspaceTrusted(&self) -> Result<bool, CommonError>;
@@ -46,7 +57,11 @@ pub trait WorkspaceProvider: Environment + Send + Sync {
 	///
 	/// # Parameters
 	/// * `Options`: Optional DTO with further information for the trust prompt.
-	async fn RequestWorkspaceTrust(&self, Options:Option<Value>) -> Result<bool, CommonError>;
+	async fn RequestWorkspaceTrust(
+		&self,
+
+		Options:Option<Value>,
+	) -> Result<bool, CommonError>;
 
 	/// Finds files within the workspace matching the given criteria.
 	///

@@ -15,7 +15,10 @@
 use async_trait::async_trait;
 use serde_json::Value;
 
-use crate::{Environment::Environment::Environment, Error::CommonError::CommonError};
+use crate::{
+	Environment::Environment::Environment,
+	Error::CommonError::CommonError,
+};
 
 /// An abstract service contract for an environment component that can manage
 /// the lifecycle and data flow for custom tree views.
@@ -47,7 +50,11 @@ pub trait TreeViewProvider: Environment + Send + Sync {
 	/// Informs the host that a tree data provider has been disposed of.
 	/// # Parameters
 	/// * `ViewIdentifier`: The ID of the tree view to unregister.
-	async fn UnregisterTreeDataProvider(&self, ViewIdentifier:String) -> Result<(), CommonError>;
+	async fn UnregisterTreeDataProvider(
+		&self,
+
+		ViewIdentifier:String,
+	) -> Result<(), CommonError>;
 
 	/// Asks the host UI to reveal and/or expand a specific item in a tree view.
 	/// # Parameters
@@ -86,7 +93,13 @@ pub trait TreeViewProvider: Environment + Send + Sync {
 	/// # Parameters
 	/// * `ViewIdentifier`: The ID of the target tree view.
 	/// * `Message`: An optional message to display. `None` clears the message.
-	async fn SetTreeViewMessage(&self, ViewIdentifier:String, Message:Option<String>) -> Result<(), CommonError>;
+	async fn SetTreeViewMessage(
+		&self,
+
+		ViewIdentifier:String,
+
+		Message:Option<String>,
+	) -> Result<(), CommonError>;
 
 	/// Sets the title and description of the tree view container.
 	/// # Parameters
@@ -127,8 +140,13 @@ pub trait TreeViewProvider: Environment + Send + Sync {
 	///   the root-level items should be returned.
 	/// # Returns
 	/// A vector of `TreeItemDTO`s representing the children.
-	async fn GetChildren(&self, ViewIdentifier:String, ElementHandle:Option<String>)
-	-> Result<Vec<Value>, CommonError>;
+	async fn GetChildren(
+		&self,
+
+		ViewIdentifier:String,
+
+		ElementHandle:Option<String>,
+	) -> Result<Vec<Value>, CommonError>;
 
 	/// Retrieves the full `TreeItem` DTO for a given element handle.
 	/// This is used by the host to get the display properties of an item.
@@ -137,7 +155,13 @@ pub trait TreeViewProvider: Environment + Send + Sync {
 	/// * `ElementHandle`: The handle of the element to retrieve.
 	/// # Returns
 	/// A `TreeItemDTO` as a JSON value.
-	async fn GetTreeItem(&self, ViewIdentifier:String, ElementHandle:String) -> Result<Value, CommonError>;
+	async fn GetTreeItem(
+		&self,
+
+		ViewIdentifier:String,
+
+		ElementHandle:String,
+	) -> Result<Value, CommonError>;
 
 	// --- State Management Methods ---
 
@@ -177,11 +201,21 @@ pub trait TreeViewProvider: Environment + Send + Sync {
 	/// * `ViewIdentifier`: The ID of the tree view to persist.
 	/// # Returns
 	/// JSON value representing the persisted state.
-	async fn PersistTreeViewState(&self, ViewIdentifier:String) -> Result<Value, CommonError>;
+	async fn PersistTreeViewState(
+		&self,
+
+		ViewIdentifier:String,
+	) -> Result<Value, CommonError>;
 
 	/// Restores a previously persisted tree view state.
 	/// # Parameters
 	/// * `ViewIdentifier`: The ID of the tree view to restore.
 	/// * `StateValue`: The previously persisted state as JSON value.
-	async fn RestoreTreeViewState(&self, ViewIdentifier:String, StateValue:Value) -> Result<(), CommonError>;
+	async fn RestoreTreeViewState(
+		&self,
+
+		ViewIdentifier:String,
+
+		StateValue:Value,
+	) -> Result<(), CommonError>;
 }

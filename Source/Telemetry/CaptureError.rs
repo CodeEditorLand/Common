@@ -18,5 +18,8 @@ pub fn Fn(Tag:&str, Message:&str) {
 
 	let EventName = format!("land:{}:error", TierStr);
 
-	CaptureEvent::Fn(&EventName, Some(vec![("error_tag", Tag), ("error_message", Message)]));
+	CaptureEvent::Fn(
+		&EventName,
+		Some(vec![("error_tag", Tag), ("error_message", Message)]),
+	);
 }

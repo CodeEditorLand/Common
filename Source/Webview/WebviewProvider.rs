@@ -14,7 +14,10 @@
 use async_trait::async_trait;
 use serde_json::Value;
 
-use crate::{Environment::Environment::Environment, Error::CommonError::CommonError};
+use crate::{
+	Environment::Environment::Environment,
+	Error::CommonError::CommonError,
+};
 
 /// An abstract service contract for an environment component that can manage
 /// Webview panels.
@@ -64,7 +67,11 @@ pub trait WebviewProvider: Environment + Send + Sync {
 	///
 	/// # Parameters
 	/// * `Handle`: The unique handle of the Webview panel to dispose.
-	async fn DisposeWebviewPanel(&self, Handle:String) -> Result<(), CommonError>;
+	async fn DisposeWebviewPanel(
+		&self,
+
+		Handle:String,
+	) -> Result<(), CommonError>;
 
 	/// Reveals an existing Webview panel, bringing it to the front.
 	///
@@ -88,14 +95,26 @@ pub trait WebviewProvider: Environment + Send + Sync {
 	/// * `Handle`: The unique handle of the Webview panel to update.
 	/// * `OptionsValue`: A DTO (`WebviewPanelOptionsUpdateDTO`) containing the
 	///   options to set.
-	async fn SetWebviewOptions(&self, Handle:String, OptionsValue:Value) -> Result<(), CommonError>;
+	async fn SetWebviewOptions(
+		&self,
+
+		Handle:String,
+
+		OptionsValue:Value,
+	) -> Result<(), CommonError>;
 
 	/// Sets the HTML content of a Webview panel.
 	///
 	/// # Parameters
 	/// * `Handle`: The unique handle of the Webview panel.
 	/// * `HTML`: The HTML string to set as the content.
-	async fn SetWebviewHTML(&self, Handle:String, HTML:String) -> Result<(), CommonError>;
+	async fn SetWebviewHTML(
+		&self,
+
+		Handle:String,
+
+		HTML:String,
+	) -> Result<(), CommonError>;
 
 	/// Posts a message from the extension host to the Webview content script.
 	///
@@ -105,5 +124,11 @@ pub trait WebviewProvider: Environment + Send + Sync {
 	///
 	/// # Returns
 	/// `Ok(true)` if the message was posted successfully.
-	async fn PostMessageToWebview(&self, Handle:String, Message:Value) -> Result<bool, CommonError>;
+	async fn PostMessageToWebview(
+		&self,
+
+		Handle:String,
+
+		Message:Value,
+	) -> Result<bool, CommonError>;
 }

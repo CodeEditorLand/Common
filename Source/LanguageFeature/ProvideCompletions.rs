@@ -9,10 +9,17 @@ use serde_json::Value;
 use url::Url;
 
 use super::{
-	DTO::{CompletionContextDTO::CompletionContextDTO, CompletionListDTO::CompletionListDTO, PositionDTO::PositionDTO},
+	DTO::{
+		CompletionContextDTO::CompletionContextDTO,
+		CompletionListDTO::CompletionListDTO,
+		PositionDTO::PositionDTO,
+	},
 	LanguageFeatureProviderRegistry::LanguageFeatureProviderRegistry,
 };
-use crate::{Effect::ActionEffect::ActionEffect, Error::CommonError::CommonError};
+use crate::{
+	Effect::ActionEffect::ActionEffect,
+	Error::CommonError::CommonError,
+};
 
 /// Creates an effect that, when executed, will request code completion items
 /// for a given position in a document.
@@ -24,21 +31,32 @@ pub fn ProvideCompletions(
 	ContextDTO:CompletionContextDTO,
 
 	CancellationTokenValue:Option<Value>,
-) -> ActionEffect<Arc<dyn LanguageFeatureProviderRegistry>, CommonError, Option<CompletionListDTO>> {
-	ActionEffect::New(Arc::new(move |Registry:Arc<dyn LanguageFeatureProviderRegistry>| {
-		let URIClone = DocumentURI.clone();
+) -> ActionEffect<
+	Arc<dyn LanguageFeatureProviderRegistry>,
+	CommonError,
+	Option<CompletionListDTO>,
+> {
+	ActionEffect::New(Arc::new(
+		move |Registry:Arc<dyn LanguageFeatureProviderRegistry>| {
+			let URIClone = DocumentURI.clone();
 
-		// PositionDTO is Copy
-		let PositionClone = PositionDTO;
+			// PositionDTO is Copy
+			let PositionClone = PositionDTO;
 
-		let ContextClone = ContextDTO.clone();
+			let ContextClone = ContextDTO.clone();
 
-		let TokenClone = CancellationTokenValue.clone();
+			let TokenClone = CancellationTokenValue.clone();
 
-		Box::pin(async move {
-			Registry
-				.ProvideCompletions(URIClone, PositionClone, ContextClone, TokenClone)
-				.await
-		})
-	}))
+			Box::pin(async move {
+				Registry
+					.ProvideCompletions(
+						URIClone,
+						PositionClone,
+						ContextClone,
+						TokenClone,
+					)
+					.await
+			})
+		},
+	))
 }

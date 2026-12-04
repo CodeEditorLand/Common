@@ -5,8 +5,14 @@
 
 use async_trait::async_trait;
 
-use super::DTO::{ConfigurationOverridesDTO::ConfigurationOverridesDTO, InspectResultDataDTO::InspectResultDataDTO};
-use crate::{Environment::Environment::Environment, Error::CommonError::CommonError};
+use super::DTO::{
+	ConfigurationOverridesDTO::ConfigurationOverridesDTO,
+	InspectResultDataDTO::InspectResultDataDTO,
+};
+use crate::{
+	Environment::Environment::Environment,
+	Error::CommonError::CommonError,
+};
 
 /// An abstract service contract for an environment component that can inspect
 /// a configuration key to provide details about its value in all relevant

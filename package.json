@@ -1,23 +1,23 @@
 {
 	"name": "@codeeditorland/common",
 	"version": "0.0.6",
-	"private": false,
+	"type": "module",
 	"description": "Common 👨🏻‍🏭",
-	"homepage": "https://common.editor.land",
-	"bugs": {
-		"url": "https://GitHub.Com/CodeEditorLand/Common/issues"
-	},
 	"repository": {
 		"type": "git",
 		"url": "git+https://github.com/CodeEditorLand/Common.git"
 	},
-	"license": "SEE LICENSE IN LICENSE",
+	"homepage": "https://common.editor.land",
+	"bugs": {
+		"url": "https://GitHub.Com/CodeEditorLand/Common/issues"
+	},
 	"author": {
 		"name": "Source 🖋️ Open 👐🏻",
 		"email": "Source/Open@Editor.Land",
 		"url": "https://Editor.Land"
 	},
-	"type": "module",
+	"license": "SEE LICENSE IN LICENSE",
+	"private": false,
 	"scripts": {
 		"prepublishOnly": "Build 'Source/**/*.ts'",
 		"test": "vitest run"

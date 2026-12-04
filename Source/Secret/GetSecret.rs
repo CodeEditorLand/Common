@@ -5,7 +5,10 @@
 use std::sync::Arc;
 
 use super::SecretProvider::SecretProvider;
-use crate::{Effect::ActionEffect::ActionEffect, Error::CommonError::CommonError};
+use crate::{
+	Effect::ActionEffect::ActionEffect,
+	Error::CommonError::CommonError,
+};
 
 /// Creates an effect that, when executed, will retrieve a secret from the
 /// host's secure storage (e.g., OS keychain).
@@ -29,6 +32,8 @@ pub fn GetSecret(
 
 		let KeyClone = Key.clone();
 
-		Box::pin(async move { Provider.GetSecret(ExtensionIdentifierClone, KeyClone).await })
+		Box::pin(async move {
+			Provider.GetSecret(ExtensionIdentifierClone, KeyClone).await
+		})
 	}))
 }

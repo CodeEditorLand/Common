@@ -4,8 +4,14 @@
 
 use std::{path::PathBuf, sync::Arc};
 
-use super::{DTO::FileTypeDTO::FileTypeDTO, FileSystemReader::FileSystemReader};
-use crate::{Effect::ActionEffect::ActionEffect, Error::CommonError::CommonError};
+use super::{
+	DTO::FileTypeDTO::FileTypeDTO,
+	FileSystemReader::FileSystemReader,
+};
+use crate::{
+	Effect::ActionEffect::ActionEffect,
+	Error::CommonError::CommonError,
+};
 
 /// Creates an effect that, when executed, will read the entries of a directory
 /// at the specified path.
@@ -18,7 +24,13 @@ use crate::{Effect::ActionEffect::ActionEffect, Error::CommonError::CommonError}
 /// # Returns
 /// An `ActionEffect` that resolves with a `Vec` of tuples, where each tuple
 /// contains the entry's name (`String`) and its `FileTypeDTO`.
-pub fn ReadDirectory(Path:PathBuf) -> ActionEffect<Arc<dyn FileSystemReader>, CommonError, Vec<(String, FileTypeDTO)>> {
+pub fn ReadDirectory(
+	Path:PathBuf,
+) -> ActionEffect<
+	Arc<dyn FileSystemReader>,
+	CommonError,
+	Vec<(String, FileTypeDTO)>,
+> {
 	ActionEffect::New(Arc::new(move |Reader:Arc<dyn FileSystemReader>| {
 		let PathClone = Path.clone();
 

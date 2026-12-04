@@ -14,7 +14,10 @@
 use async_trait::async_trait;
 use serde_json::Value;
 
-use crate::{Environment::Environment::Environment, Error::CommonError::CommonError};
+use crate::{
+	Environment::Environment::Environment,
+	Error::CommonError::CommonError,
+};
 
 /// An abstract service contract for an environment component that can manage
 /// diagnostic collections.
@@ -33,7 +36,13 @@ pub trait DiagnosticManager: Environment + Send + Sync {
 	///   array of tuples. Each tuple has the shape `[UriComponentsDTO,
 	///   Option<Vec<MarkerDataDTO>>]`. To clear diagnostics for a resource,
 	///   provide `None` or an empty vector for its entry.
-	async fn SetDiagnostics(&self, Owner:String, EntriesDTOValue:Value) -> Result<(), CommonError>;
+	async fn SetDiagnostics(
+		&self,
+
+		Owner:String,
+
+		EntriesDTOValue:Value,
+	) -> Result<(), CommonError>;
 
 	/// Clears all diagnostics that were previously reported by a specific
 	/// owner.
@@ -54,5 +63,9 @@ pub trait DiagnosticManager: Environment + Send + Sync {
 	/// # Returns
 	/// A `serde_json::Value` representing an array of tuples:
 	/// `Vec<[UriComponentsDTO, Vec<MarkerDataDTO>]>`.
-	async fn GetAllDiagnostics(&self, ResourceURIFilterOption:Option<Value>) -> Result<Value, CommonError>;
+	async fn GetAllDiagnostics(
+		&self,
+
+		ResourceURIFilterOption:Option<Value>,
+	) -> Result<Value, CommonError>;
 }

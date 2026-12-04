@@ -7,7 +7,10 @@ use std::sync::Arc;
 use serde_json::Value;
 
 use super::CommandExecutor::CommandExecutor;
-use crate::{Effect::ActionEffect::ActionEffect, Error::CommonError::CommonError};
+use crate::{
+	Effect::ActionEffect::ActionEffect,
+	Error::CommonError::CommonError,
+};
 
 /// Creates an effect that, when executed, will run a command by its unique
 /// identifier.
@@ -38,6 +41,8 @@ pub fn ExecuteCommand(
 
 		let ArgumentClone = Argument.clone();
 
-		Box::pin(async move { Executor.ExecuteCommand(CommandIdentifierClone, ArgumentClone).await })
+		Box::pin(async move {
+			Executor.ExecuteCommand(CommandIdentifierClone, ArgumentClone).await
+		})
 	}))
 }

@@ -14,7 +14,10 @@
 use std::sync::Arc;
 
 use super::CommandExecutor::CommandExecutor;
-use crate::{Effect::ActionEffect::ActionEffect, Error::CommonError::CommonError};
+use crate::{
+	Effect::ActionEffect::ActionEffect,
+	Error::CommonError::CommonError,
+};
 
 /// Creates an effect that, when executed, will retrieve a list of all currently
 /// registered command identifiers.
@@ -26,7 +29,8 @@ use crate::{Effect::ActionEffect::ActionEffect, Error::CommonError::CommonError}
 /// An `ActionEffect` that resolves with a `Vec<String>` of command
 /// identifiers. The capability required to run this effect is an
 /// `Arc<dyn CommandExecutor>`.
-pub fn GetAllCommands() -> ActionEffect<Arc<dyn CommandExecutor>, CommonError, Vec<String>> {
+pub fn GetAllCommands()
+-> ActionEffect<Arc<dyn CommandExecutor>, CommonError, Vec<String>> {
 	ActionEffect::New(Arc::new(move |Executor:Arc<dyn CommandExecutor>| {
 		Box::pin(async move { Executor.GetAllCommands().await })
 	}))

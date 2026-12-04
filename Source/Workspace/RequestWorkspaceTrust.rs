@@ -7,7 +7,10 @@ use std::sync::Arc;
 use serde_json::Value;
 
 use super::WorkspaceProvider::WorkspaceProvider;
-use crate::{Effect::ActionEffect::ActionEffect, Error::CommonError::CommonError};
+use crate::{
+	Effect::ActionEffect::ActionEffect,
+	Error::CommonError::CommonError,
+};
 
 /// Creates an effect that, when executed, will prompt the user to grant or
 /// deny trust to the current workspace via a UI dialog.
@@ -21,10 +24,14 @@ use crate::{Effect::ActionEffect::ActionEffect, Error::CommonError::CommonError}
 /// # Returns
 /// An `ActionEffect` that resolves with a `bool` indicating whether trust was
 /// granted.
-pub fn RequestWorkspaceTrust(Options:Option<Value>) -> ActionEffect<Arc<dyn WorkspaceProvider>, CommonError, bool> {
+pub fn RequestWorkspaceTrust(
+	Options:Option<Value>,
+) -> ActionEffect<Arc<dyn WorkspaceProvider>, CommonError, bool> {
 	ActionEffect::New(Arc::new(move |Provider:Arc<dyn WorkspaceProvider>| {
 		let OptionsClone = Options.clone();
 
-		Box::pin(async move { Provider.RequestWorkspaceTrust(OptionsClone).await })
+		Box::pin(
+			async move { Provider.RequestWorkspaceTrust(OptionsClone).await },
+		)
 	}))
 }

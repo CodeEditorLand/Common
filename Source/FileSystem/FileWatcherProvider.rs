@@ -11,7 +11,10 @@ use std::path::PathBuf;
 
 use async_trait::async_trait;
 
-use crate::{Environment::Environment::Environment, Error::CommonError::CommonError};
+use crate::{
+	Environment::Environment::Environment,
+	Error::CommonError::CommonError,
+};
 
 /// The kind of event a watcher observed.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -77,5 +80,6 @@ pub trait FileWatcherProvider: Environment + Send + Sync {
 	/// Cancel a watcher registered with `RegisterWatcher`. Unknown handles
 	/// resolve to `Ok(())` so callers may safely call `dispose()` without
 	/// tracking registration state.
-	async fn UnregisterWatcher(&self, Handle:String) -> Result<(), CommonError>;
+	async fn UnregisterWatcher(&self, Handle:String)
+	-> Result<(), CommonError>;
 }

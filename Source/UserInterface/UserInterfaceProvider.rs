@@ -16,7 +16,10 @@ use super::DTO::{
 	QuickPickOptionsDTO::QuickPickOptionsDTO,
 	SaveDialogOptionsDTO::SaveDialogOptionsDTO,
 };
-use crate::{Environment::Environment::Environment, Error::CommonError::CommonError};
+use crate::{
+	Environment::Environment::Environment,
+	Error::CommonError::CommonError,
+};
 
 /// An abstract service contract for an environment component that can perform
 /// UI interactions that require user input, such as showing dialogs, messages,
@@ -47,14 +50,22 @@ pub trait UserInterfaceProvider: Environment + Send + Sync {
 	/// # Returns
 	/// A `Result` containing an `Option<Vec<PathBuf>>` with the selected
 	/// paths, or `None` if the dialog was cancelled.
-	async fn ShowOpenDialog(&self, Options:Option<OpenDialogOptionsDTO>) -> Result<Option<Vec<PathBuf>>, CommonError>;
+	async fn ShowOpenDialog(
+		&self,
+
+		Options:Option<OpenDialogOptionsDTO>,
+	) -> Result<Option<Vec<PathBuf>>, CommonError>;
 
 	/// Shows a dialog for saving a file.
 	///
 	/// # Returns
 	/// A `Result` containing the selected save path as an `Option<PathBuf>`, or
 	/// `None` if the dialog was cancelled.
-	async fn ShowSaveDialog(&self, Options:Option<SaveDialogOptionsDTO>) -> Result<Option<PathBuf>, CommonError>;
+	async fn ShowSaveDialog(
+		&self,
+
+		Options:Option<SaveDialogOptionsDTO>,
+	) -> Result<Option<PathBuf>, CommonError>;
 
 	/// Shows a quick pick list to the user.
 	///
@@ -74,5 +85,9 @@ pub trait UserInterfaceProvider: Environment + Send + Sync {
 	/// # Returns
 	/// A `Result` containing the string entered by the user as an
 	/// `Option<String>`, or `None` if the input box was cancelled.
-	async fn ShowInputBox(&self, Options:Option<InputBoxOptionsDTO>) -> Result<Option<String>, CommonError>;
+	async fn ShowInputBox(
+		&self,
+
+		Options:Option<InputBoxOptionsDTO>,
+	) -> Result<Option<String>, CommonError>;
 }

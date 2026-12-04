@@ -721,7 +721,10 @@ mod Tests {
 	fn UserActionIsHigh() {
 		assert_eq!(Channel::CommandsExecute.Priority(), ChannelPriority::High);
 
-		assert_eq!(Channel::ExtensionsInstall.Priority(), ChannelPriority::High);
+		assert_eq!(
+			Channel::ExtensionsInstall.Priority(),
+			ChannelPriority::High
+		);
 
 		assert_eq!(Channel::TerminalSendText.Priority(), ChannelPriority::High);
 	}
@@ -745,7 +748,11 @@ mod Tests {
 		let mut Seen = std::collections::HashSet::new();
 
 		for Variant in Channel::All() {
-			assert!(Seen.insert(Variant.AsStr()), "duplicate wire: {}", Variant.AsStr());
+			assert!(
+				Seen.insert(Variant.AsStr()),
+				"duplicate wire: {}",
+				Variant.AsStr()
+			);
 		}
 	}
 }

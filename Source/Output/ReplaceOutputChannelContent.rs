@@ -6,7 +6,10 @@
 use std::sync::Arc;
 
 use super::OutputChannelManager::OutputChannelManager;
-use crate::{Effect::ActionEffect::ActionEffect, Error::CommonError::CommonError};
+use crate::{
+	Effect::ActionEffect::ActionEffect,
+	Error::CommonError::CommonError,
+};
 
 /// Creates an effect that, when executed, will replace the entire buffer of
 /// the specified output channel with a new string.
@@ -28,6 +31,8 @@ pub fn ReplaceOutputChannelContent(
 
 		let ValueClone = Value.clone();
 
-		Box::pin(async move { Manager.Replace(IdentifierClone, ValueClone).await })
+		Box::pin(
+			async move { Manager.Replace(IdentifierClone, ValueClone).await },
+		)
 	}))
 }

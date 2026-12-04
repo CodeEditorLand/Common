@@ -4,7 +4,10 @@
 
 use async_trait::async_trait;
 
-use crate::{Environment::Environment::Environment, Error::CommonError::CommonError};
+use crate::{
+	Environment::Environment::Environment,
+	Error::CommonError::CommonError,
+};
 
 /// An abstract service contract for an environment component that can manage
 /// output channels.
@@ -24,14 +27,26 @@ pub trait OutputChannelManager: Environment + Send + Sync {
 	///
 	/// # Returns
 	/// A `Result` containing a unique identifier (string) for the new channel.
-	async fn RegisterChannel(&self, Name:String, LanguageIdentifier:Option<String>) -> Result<String, CommonError>;
+	async fn RegisterChannel(
+		&self,
+
+		Name:String,
+
+		LanguageIdentifier:Option<String>,
+	) -> Result<String, CommonError>;
 
 	/// Appends a string value to the specified output channel.
 	///
 	/// # Parameters
 	/// * `ChannelIdentifier`: The unique ID of the target channel.
 	/// * `Value`: The string content to append.
-	async fn Append(&self, ChannelIdentifier:String, Value:String) -> Result<(), CommonError>;
+	async fn Append(
+		&self,
+
+		ChannelIdentifier:String,
+
+		Value:String,
+	) -> Result<(), CommonError>;
 
 	/// Replaces the entire content of the specified output channel with a new
 	/// value.
@@ -39,7 +54,13 @@ pub trait OutputChannelManager: Environment + Send + Sync {
 	/// # Parameters
 	/// * `ChannelIdentifier`: The unique ID of the target channel.
 	/// * `Value`: The new string content for the channel.
-	async fn Replace(&self, ChannelIdentifier:String, Value:String) -> Result<(), CommonError>;
+	async fn Replace(
+		&self,
+
+		ChannelIdentifier:String,
+
+		Value:String,
+	) -> Result<(), CommonError>;
 
 	/// Clears all content from the specified output channel.
 	async fn Clear(&self, ChannelIdentifier:String) -> Result<(), CommonError>;
@@ -50,7 +71,13 @@ pub trait OutputChannelManager: Environment + Send + Sync {
 	/// * `ChannelIdentifier`: The ID of the channel to reveal.
 	/// * `PreserveFocus`: If `true`, the focus will remain in its current
 	///   location instead of moving to the output channel.
-	async fn Reveal(&self, ChannelIdentifier:String, PreserveFocus:bool) -> Result<(), CommonError>;
+	async fn Reveal(
+		&self,
+
+		ChannelIdentifier:String,
+
+		PreserveFocus:bool,
+	) -> Result<(), CommonError>;
 
 	/// Closes the view of the specified output channel in the UI, but does not
 	/// dispose of it. The channel can be revealed again later.
@@ -58,5 +85,9 @@ pub trait OutputChannelManager: Environment + Send + Sync {
 
 	/// Disposes of the specified output channel, removing it and its content
 	/// permanently.
-	async fn Dispose(&self, ChannelIdentifier:String) -> Result<(), CommonError>;
+	async fn Dispose(
+		&self,
+
+		ChannelIdentifier:String,
+	) -> Result<(), CommonError>;
 }

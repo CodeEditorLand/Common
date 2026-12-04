@@ -7,7 +7,12 @@ use std::collections::HashMap;
 use serde::{Deserialize, Serialize};
 
 use super::{
-	Common::{CorrelationId, SystemTimestampGenerator, Timestamp, TimestampGenerator},
+	Common::{
+		CorrelationId,
+		SystemTimestampGenerator,
+		Timestamp,
+		TimestampGenerator,
+	},
 	TransportStrategy::TransportErrorCode,
 };
 
@@ -40,7 +45,11 @@ pub struct UnifiedResponse {
 impl UnifiedResponse {
 	/// Creates a new successful response with the given correlation ID and
 	/// payload.
-	pub fn Success(CorrelationIdentifier:CorrelationId, Payload:Vec<u8>) -> Self {
+	pub fn Success(
+		CorrelationIdentifier:CorrelationId,
+
+		Payload:Vec<u8>,
+	) -> Self {
 		Self {
 			CorrelationIdentifier,
 
@@ -57,7 +66,13 @@ impl UnifiedResponse {
 	}
 
 	/// Creates a new error response with the given correlation ID and error.
-	pub fn Failure(CorrelationIdentifier:CorrelationId, Error:ResponseError, Payload:Option<Vec<u8>>) -> Self {
+	pub fn Failure(
+		CorrelationIdentifier:CorrelationId,
+
+		Error:ResponseError,
+
+		Payload:Option<Vec<u8>>,
+	) -> Self {
 		Self {
 			CorrelationIdentifier,
 
@@ -91,7 +106,13 @@ impl UnifiedResponse {
 	}
 
 	/// Adds metadata to the response.
-	pub fn WithMetadata(mut self, Key:impl Into<String>, Value:impl Into<String>) -> Self {
+	pub fn WithMetadata(
+		mut self,
+
+		Key:impl Into<String>,
+
+		Value:impl Into<String>,
+	) -> Self {
 		self.Metadata.insert(Key.into(), Value.into());
 
 		self
@@ -105,7 +126,9 @@ impl UnifiedResponse {
 	}
 
 	/// Gets the error code if this is an error response.
-	pub fn ErrorCode(&self) -> Option<TransportErrorCode> { self.Error.as_ref().map(|ErrorInfo| ErrorInfo.Code) }
+	pub fn ErrorCode(&self) -> Option<TransportErrorCode> {
+		self.Error.as_ref().map(|ErrorInfo| ErrorInfo.Code)
+	}
 
 	/// Checks if this response is a success.
 	pub fn IsSuccess(&self) -> bool { self.Success }
@@ -152,7 +175,13 @@ impl ResponseError {
 	}
 
 	/// Adds a detail key-value pair to the error.
-	pub fn WithDetail(mut self, Key:impl Into<String>, Value:impl Into<String>) -> Self {
+	pub fn WithDetail(
+		mut self,
+
+		Key:impl Into<String>,
+
+		Value:impl Into<String>,
+	) -> Self {
 		self.Details.insert(Key.into(), Value.into());
 
 		self
@@ -164,8 +193,11 @@ impl std::fmt::Display for ResponseError {
 		write!(Formatter, "{} (code: {:?})", self.Message, self.Code)?;
 
 		if !self.Details.is_empty() {
-			let DetailsString:Vec<String> =
-				self.Details.iter().map(|(Key, Value)| format!("{}={}", Key, Value)).collect();
+			let DetailsString:Vec<String> = self
+				.Details
+				.iter()
+				.map(|(Key, Value)| format!("{}={}", Key, Value))
+				.collect();
 
 			write!(Formatter, " [{}]", DetailsString.join(", "))?;
 		}
@@ -186,7 +218,8 @@ mod tests {
 
 	#[test]
 	fn TestUnifiedResponseSuccess() {
-		let Response = UnifiedResponse::Success("req-123".to_string(), b"result".to_vec());
+		let Response =
+			UnifiedResponse::Success("req-123".to_string(), b"result".to_vec());
 
 		assert!(Response.Success);
 
@@ -201,7 +234,8 @@ mod tests {
 	fn TestUnifiedResponseError() {
 		let Error = ResponseError::New(ConnectionFailed, "Connection timeout");
 
-		let Response = UnifiedResponse::Failure("req-456".to_string(), Error, None);
+		let Response =
+			UnifiedResponse::Failure("req-456".to_string(), Error, None);
 
 		assert!(!Response.Success);
 
@@ -214,16 +248,25 @@ mod tests {
 
 	#[test]
 	fn TestUnifiedResponseFromTransportError() {
-		let TransportErrorValue = super::super::TransportError::TransportError::New(ConnectionFailed, "Conn failed")
+		let TransportErrorValue =
+			super::super::TransportError::TransportError::New(
+				ConnectionFailed,
+				"Conn failed",
+			)
 			.WithMethod("test.method");
 
-		let Response = UnifiedResponse::FromTransportError("req-789".to_string(), &TransportErrorValue);
+		let Response = UnifiedResponse::FromTransportError(
+			"req-789".to_string(),
+			&TransportErrorValue,
+		);
 
 		assert!(!Response.Success);
 
 		assert_eq!(Response.Error.as_ref().unwrap().Code, ConnectionFailed);
 
-		assert!(Response.Error.as_ref().unwrap().Message.contains("Conn failed"));
+		assert!(
+			Response.Error.as_ref().unwrap().Message.contains("Conn failed")
+		);
 	}
 
 	#[test]

@@ -21,15 +21,26 @@ use std::{future::Future, pin::Pin, sync::Arc};
 pub struct ActionEffect<TCapability, TError, TOutput> {
 	/// The wrapped asynchronous function. It is stored in an `Arc` to make the
 	/// `ActionEffect` struct itself cheap to clone.
-	pub Function:
-		Arc<dyn Fn(TCapability) -> Pin<Box<dyn Future<Output = Result<TOutput, TError>> + Send>> + Send + Sync>,
+	pub Function: Arc<
+		dyn Fn(
+				TCapability,
+			)
+				-> Pin<Box<dyn Future<Output = Result<TOutput, TError>> + Send>>
+			+ Send
+			+ Sync,
+	>,
 }
 
 impl<TCapability, TError, TOutput> ActionEffect<TCapability, TError, TOutput> {
 	/// Creates a new `ActionEffect` from a given function closure.
 	pub fn New(
 		Function:Arc<
-			dyn Fn(TCapability) -> Pin<Box<dyn Future<Output = Result<TOutput, TError>> + Send>> + Send + Sync,
+			dyn Fn(
+					TCapability,
+				) -> Pin<
+					Box<dyn Future<Output = Result<TOutput, TError>> + Send>,
+				> + Send
+				+ Sync,
 		>,
 	) -> Self {
 		Self { Function }
@@ -37,14 +48,22 @@ impl<TCapability, TError, TOutput> ActionEffect<TCapability, TError, TOutput> {
 
 	/// Applies the effect by executing its wrapped function with the provided
 	/// capability. This is typically called by an `ApplicationRunTime`.
-	pub async fn Apply(&self, Capability:TCapability) -> Result<TOutput, TError>
+	pub async fn Apply(
+		&self,
+
+		Capability:TCapability,
+	) -> Result<TOutput, TError>
 	where
 		TCapability: Clone, {
 		(self.Function)(Capability).await
 	}
 
 	/// Transforms the output of an effect from `TOutput` to `TNewOutput`.
-	pub fn map<TNewOutput, F>(self, _Function:F) -> ActionEffect<TCapability, TError, TNewOutput>
+	pub fn map<TNewOutput, F>(
+		self,
+
+		_Function:F,
+	) -> ActionEffect<TCapability, TError, TNewOutput>
 	where
 		TCapability: 'static + Send,
 		TError: 'static,
@@ -63,8 +82,12 @@ impl<TCapability, TError, TOutput> ActionEffect<TCapability, TError, TOutput> {
 	}
 }
 
-impl<TCapability, TError, TOutput> Clone for ActionEffect<TCapability, TError, TOutput> {
+impl<TCapability, TError, TOutput> Clone
+	for ActionEffect<TCapability, TError, TOutput>
+{
 	/// Clones the `ActionEffect`. This is a cheap operation as it only clones
 	/// the `Arc` pointer to the underlying function.
-	fn clone(&self) -> Self { ActionEffect { Function:Arc::clone(&self.Function) } }
+	fn clone(&self) -> Self {
+		ActionEffect { Function:Arc::clone(&self.Function) }
+	}
 }

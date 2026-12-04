@@ -66,10 +66,14 @@ pub enum CommonError {
 	FeatureNotAvailable { FeatureName:String },
 
 	// --- Language Feature Provider Errors ---
-	#[error("Language provider registration failed for '{ProviderType}': {Reason}")]
+	#[error(
+		"Language provider registration failed for '{ProviderType}': {Reason}"
+	)]
 	ProviderRegistration { ProviderType:String, Reason:String },
 
-	#[error("Language provider '{ProviderIdentifier}' invocation failed: {Reason}")]
+	#[error(
+		"Language provider '{ProviderIdentifier}' invocation failed: {Reason}"
+	)]
 	ProviderInvocation { ProviderIdentifier:String, Reason:String },
 
 	// --- Test Framework Errors ---
@@ -108,23 +112,40 @@ impl CommonError {
 	/// Creates a `CommonError` from a standard `std::io::Error`, mapping common
 	/// I/O error kinds to our specific FileSystem error variants for better
 	/// contextualization.
-	pub fn FromStandardIOError(IOError:std::io::Error, Path:PathBuf, OperationContext:&str) -> Self {
+	pub fn FromStandardIOError(
+		IOError:std::io::Error,
+
+		Path:PathBuf,
+
+		OperationContext:&str,
+	) -> Self {
 		let Description = IOError.to_string();
 
 		match IOError.kind() {
-			std::io::ErrorKind::NotFound => CommonError::FileSystemNotFound(Path),
-
-			std::io::ErrorKind::PermissionDenied => {
-				CommonError::FileSystemPermissionDenied { Path, Reason:Description }
+			std::io::ErrorKind::NotFound => {
+				CommonError::FileSystemNotFound(Path)
 			},
 
-			std::io::ErrorKind::AlreadyExists => CommonError::FileSystemFileExists(Path),
+			std::io::ErrorKind::PermissionDenied => {
+				CommonError::FileSystemPermissionDenied {
+					Path,
+
+					Reason:Description,
+				}
+			},
+
+			std::io::ErrorKind::AlreadyExists => {
+				CommonError::FileSystemFileExists(Path)
+			},
 
 			_ => {
 				CommonError::FileSystemIO {
 					Path,
 
-					Description:format!("Operation '{}' failed: {}", OperationContext, Description),
+					Description:format!(
+						"Operation '{}' failed: {}",
+						OperationContext, Description
+					),
 				}
 			},
 		}
@@ -141,5 +162,7 @@ impl From<serde_json::Error> for CommonError {
 /// Converts a `tauri::Error` into a `CommonError`. This is useful for
 /// handling errors from Tauri's APIs within our effect system.
 impl From<tauri::Error> for CommonError {
-	fn from(TauriError:tauri::Error) -> Self { CommonError::UserInterfaceInteraction { Reason:TauriError.to_string() } }
+	fn from(TauriError:tauri::Error) -> Self {
+		CommonError::UserInterfaceInteraction { Reason:TauriError.to_string() }
+	}
 }

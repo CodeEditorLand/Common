@@ -7,7 +7,10 @@ use std::path::PathBuf;
 
 use async_trait::async_trait;
 
-use crate::{Environment::Environment::Environment, Error::CommonError::CommonError};
+use crate::{
+	Environment::Environment::Environment,
+	Error::CommonError::CommonError,
+};
 
 /// An abstract service contract for an environment component that can perform
 /// write and modification filesystem operations.
@@ -24,14 +27,30 @@ pub trait FileSystemWriter: Environment + Send + Sync {
 	/// * `Content`: The byte vector to write.
 	/// * `Create`: If `true`, the file will be created if it does not exist.
 	/// * `Overwrite`: If `true`, an existing file will be overwritten.
-	async fn WriteFile(&self, Path:&PathBuf, Content:Vec<u8>, Create:bool, Overwrite:bool) -> Result<(), CommonError>;
+	async fn WriteFile(
+		&self,
+
+		Path:&PathBuf,
+
+		Content:Vec<u8>,
+
+		Create:bool,
+
+		Overwrite:bool,
+	) -> Result<(), CommonError>;
 
 	/// Creates a directory at the specified path.
 	///
 	/// # Parameters
 	/// * `Path`: The path of the directory to create.
 	/// * `Recursive`: If `true`, creates all parent directories as needed.
-	async fn CreateDirectory(&self, Path:&PathBuf, Recursive:bool) -> Result<(), CommonError>;
+	async fn CreateDirectory(
+		&self,
+
+		Path:&PathBuf,
+
+		Recursive:bool,
+	) -> Result<(), CommonError>;
 
 	/// Deletes a file or directory.
 	///
@@ -40,7 +59,15 @@ pub trait FileSystemWriter: Environment + Send + Sync {
 	/// * `Recursive`: If `true`, deletes a directory and all its contents.
 	/// * `UseTrash`: If `true`, moves the item to the system's trash or
 	///   recycling bin instead of permanently deleting it.
-	async fn Delete(&self, Path:&PathBuf, Recursive:bool, UseTrash:bool) -> Result<(), CommonError>;
+	async fn Delete(
+		&self,
+
+		Path:&PathBuf,
+
+		Recursive:bool,
+
+		UseTrash:bool,
+	) -> Result<(), CommonError>;
 
 	/// Renames (moves) a file or directory.
 	///
@@ -49,7 +76,15 @@ pub trait FileSystemWriter: Environment + Send + Sync {
 	/// * `Target`: The new path for the item.
 	/// * `Overwrite`: If `true`, an existing item at the target path will be
 	///   overwritten.
-	async fn Rename(&self, Source:&PathBuf, Target:&PathBuf, Overwrite:bool) -> Result<(), CommonError>;
+	async fn Rename(
+		&self,
+
+		Source:&PathBuf,
+
+		Target:&PathBuf,
+
+		Overwrite:bool,
+	) -> Result<(), CommonError>;
 
 	/// Copies a file or directory.
 	///
@@ -58,7 +93,15 @@ pub trait FileSystemWriter: Environment + Send + Sync {
 	/// * `Target`: The destination path for the copy.
 	/// * `Overwrite`: If `true`, an existing item at the target path will be
 	///   overwritten.
-	async fn Copy(&self, Source:&PathBuf, Target:&PathBuf, Overwrite:bool) -> Result<(), CommonError>;
+	async fn Copy(
+		&self,
+
+		Source:&PathBuf,
+
+		Target:&PathBuf,
+
+		Overwrite:bool,
+	) -> Result<(), CommonError>;
 
 	/// Creates a new, empty file at the specified path. This is a convenience
 	/// method that will fail if the file already exists.

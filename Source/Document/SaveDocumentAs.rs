@@ -15,7 +15,10 @@ use std::sync::Arc;
 use url::Url;
 
 use super::DocumentProvider::DocumentProvider;
-use crate::{Effect::ActionEffect::ActionEffect, Error::CommonError::CommonError};
+use crate::{
+	Effect::ActionEffect::ActionEffect,
+	Error::CommonError::CommonError,
+};
 
 /// Creates an effect that, when executed, will save a document to a new
 /// location. This is typically used for "Save As..." functionality.
@@ -42,6 +45,8 @@ pub fn SaveDocumentAs(
 
 		let NewTargetURIClone = NewTargetURI.clone();
 
-		Box::pin(async move { Provider.SaveDocumentAs(OriginalURIClone, NewTargetURIClone).await })
+		Box::pin(async move {
+			Provider.SaveDocumentAs(OriginalURIClone, NewTargetURIClone).await
+		})
 	}))
 }

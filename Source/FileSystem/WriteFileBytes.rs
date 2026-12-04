@@ -5,7 +5,10 @@
 use std::{path::PathBuf, sync::Arc};
 
 use super::FileSystemWriter::FileSystemWriter;
-use crate::{Effect::ActionEffect::ActionEffect, Error::CommonError::CommonError};
+use crate::{
+	Effect::ActionEffect::ActionEffect,
+	Error::CommonError::CommonError,
+};
 
 /// Creates an effect that, when executed, will write a vector of bytes to a
 /// file at the specified path.
@@ -34,6 +37,8 @@ pub fn WriteFileBytes(
 
 		let ContentClone = Content.clone();
 
-		Box::pin(async move { Writer.WriteFile(&PathClone, ContentClone, Create, Overwrite).await })
+		Box::pin(async move {
+			Writer.WriteFile(&PathClone, ContentClone, Create, Overwrite).await
+		})
 	}))
 }

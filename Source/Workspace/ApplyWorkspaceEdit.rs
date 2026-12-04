@@ -26,7 +26,9 @@ use crate::{
 /// # Returns
 /// An `ActionEffect` that resolves with a `bool` indicating whether the entire
 /// edit was applied successfully.
-pub fn ApplyWorkspaceEdit(EditDTO:WorkspaceEditDTO) -> ActionEffect<Arc<dyn WorkspaceEditApplier>, CommonError, bool> {
+pub fn ApplyWorkspaceEdit(
+	EditDTO:WorkspaceEditDTO,
+) -> ActionEffect<Arc<dyn WorkspaceEditApplier>, CommonError, bool> {
 	ActionEffect::New(Arc::new(move |Applier:Arc<dyn WorkspaceEditApplier>| {
 		let EditDTOClone = EditDTO.clone();
 

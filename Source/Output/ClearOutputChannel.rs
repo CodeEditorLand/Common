@@ -5,7 +5,10 @@
 use std::sync::Arc;
 
 use super::OutputChannelManager::OutputChannelManager;
-use crate::{Effect::ActionEffect::ActionEffect, Error::CommonError::CommonError};
+use crate::{
+	Effect::ActionEffect::ActionEffect,
+	Error::CommonError::CommonError,
+};
 
 /// Creates an effect that, when executed, will clear the entire buffer of the
 /// specified output channel.
@@ -16,7 +19,9 @@ use crate::{Effect::ActionEffect::ActionEffect, Error::CommonError::CommonError}
 ///
 /// # Returns
 /// An `ActionEffect` that resolves to `()` on success.
-pub fn ClearOutputChannel(ChannelIdentifier:String) -> ActionEffect<Arc<dyn OutputChannelManager>, CommonError, ()> {
+pub fn ClearOutputChannel(
+	ChannelIdentifier:String,
+) -> ActionEffect<Arc<dyn OutputChannelManager>, CommonError, ()> {
 	ActionEffect::New(Arc::new(move |Manager:Arc<dyn OutputChannelManager>| {
 		let IdentifierClone = ChannelIdentifier.clone();
 

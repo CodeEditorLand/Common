@@ -5,7 +5,10 @@
 use std::{path::PathBuf, sync::Arc};
 
 use super::FileSystemWriter::FileSystemWriter;
-use crate::{Effect::ActionEffect::ActionEffect, Error::CommonError::CommonError};
+use crate::{
+	Effect::ActionEffect::ActionEffect,
+	Error::CommonError::CommonError,
+};
 
 /// Creates an effect that, when executed, will delete a file or directory at
 /// the specified path.
@@ -21,10 +24,18 @@ use crate::{Effect::ActionEffect::ActionEffect, Error::CommonError::CommonError}
 ///
 /// # Returns
 /// An `ActionEffect` that resolves to `()` on success.
-pub fn Delete(Path:PathBuf, Recursive:bool, UseTrash:bool) -> ActionEffect<Arc<dyn FileSystemWriter>, CommonError, ()> {
+pub fn Delete(
+	Path:PathBuf,
+
+	Recursive:bool,
+
+	UseTrash:bool,
+) -> ActionEffect<Arc<dyn FileSystemWriter>, CommonError, ()> {
 	ActionEffect::New(Arc::new(move |Writer:Arc<dyn FileSystemWriter>| {
 		let PathClone = Path.clone();
 
-		Box::pin(async move { Writer.Delete(&PathClone, Recursive, UseTrash).await })
+		Box::pin(
+			async move { Writer.Delete(&PathClone, Recursive, UseTrash).await },
+		)
 	}))
 }

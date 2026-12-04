@@ -6,7 +6,10 @@
 use async_trait::async_trait;
 use serde_json::Value;
 
-use crate::{Environment::Environment::Environment, Error::CommonError::CommonError};
+use crate::{
+	Environment::Environment::Environment,
+	Error::CommonError::CommonError,
+};
 
 /// An abstract service contract for an environment component that can manage
 /// test providers and test runs contributed by extensions.
@@ -17,7 +20,13 @@ pub trait TestController: Environment + Send + Sync {
 	/// # Parameters
 	/// * `ControllerId`: A unique identifier for the test controller.
 	/// * `Label`: A human-readable label for the test controller.
-	async fn RegisterTestController(&self, ControllerId:String, Label:String) -> Result<(), CommonError>;
+	async fn RegisterTestController(
+		&self,
+
+		ControllerId:String,
+
+		Label:String,
+	) -> Result<(), CommonError>;
 
 	/// Runs a set of tests.
 	///
@@ -27,5 +36,11 @@ pub trait TestController: Environment + Send + Sync {
 	/// * `TestRunRequest`: A DTO representing the request, including which
 	///   specific tests to run (or all if omitted) and whether it's a debug
 	///   run.
-	async fn RunTests(&self, ControllerId:String, TestRunRequest:Value) -> Result<(), CommonError>;
+	async fn RunTests(
+		&self,
+
+		ControllerId:String,
+
+		TestRunRequest:Value,
+	) -> Result<(), CommonError>;
 }

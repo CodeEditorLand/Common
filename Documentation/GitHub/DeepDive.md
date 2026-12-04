@@ -3,13 +3,17 @@
 		<td colspan="1">
 			<h3 align="center">
 				<picture>
-					<source media="(prefers-color-scheme: dark)" srcset="https://editor.land/Dark/Image/GitHub/Land.svg">
-					<source media="(prefers-color-scheme: light)" srcset="https://editor.land/Image/GitHub/Land.svg">
-					<img width="28" alt="Land Logo" src="https://editor.land/Image/GitHub/Land.svg">
+					<source media="(prefers-color-scheme: dark)" srcset="https://editor.land/Dark/Image/GitHub/Land.svg" />
+					<source media="(prefers-color-scheme: light)" srcset="https://editor.land/Image/GitHub/Land.svg" />
+					<img width="28" alt="Land Logo" src="https://editor.land/Image/GitHub/Land.svg" />
 				</picture>
 			</h3>
 		</td>
-		<td colspan="3" valign="top"><h3 align="center">Common&#x2001;🧑🏻‍🏭</h3></td>
+		<td colspan="3" valign="top">
+			<h3 align="center">
+				Common&#x2001;🧑🏻‍🏭
+			</h3>
+		</td>
 	</tr>
 </table>
 
@@ -18,9 +22,9 @@
 # **Common**&#x2001;🧑🏻‍🏭&#x2001;Deep Dive & Architecture
 
 **Common** provides the technical foundation for lifting VSCode services into
-the Land platform. `Common`&#x2001;🧑🏻‍🏭 defines the abstract architectural patterns,
-service contracts, and data structures that enable type-safe, testable service
-implementations across Rust and TypeScript boundaries.
+the Land platform. `Common`&#x2001;🧑🏻‍🏭 defines the abstract architectural
+patterns, service contracts, and data structures that enable type-safe, testable
+service implementations across Rust and TypeScript boundaries.
 
 ---
 

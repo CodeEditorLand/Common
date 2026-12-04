@@ -5,7 +5,10 @@
 use std::{path::PathBuf, sync::Arc};
 
 use super::FileSystemWriter::FileSystemWriter;
-use crate::{Effect::ActionEffect::ActionEffect, Error::CommonError::CommonError};
+use crate::{
+	Effect::ActionEffect::ActionEffect,
+	Error::CommonError::CommonError,
+};
 
 /// Creates an effect that, when executed, will rename (or move) a file or
 /// directory from a source path to a target path.
@@ -32,6 +35,8 @@ pub fn Rename(
 
 		let TargetClone = Target.clone();
 
-		Box::pin(async move { Writer.Rename(&SourceClone, &TargetClone, Overwrite).await })
+		Box::pin(async move {
+			Writer.Rename(&SourceClone, &TargetClone, Overwrite).await
+		})
 	}))
 }

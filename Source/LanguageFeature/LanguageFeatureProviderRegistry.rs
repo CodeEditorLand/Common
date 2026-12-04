@@ -27,7 +27,10 @@ use super::DTO::{
 	ProviderType::ProviderType,
 	TextEditDTO::TextEditDTO,
 };
-use crate::{Environment::Environment::Environment, Error::CommonError::CommonError};
+use crate::{
+	Environment::Environment::Environment,
+	Error::CommonError::CommonError,
+};
 
 /// An abstract service contract for an environment component that can register,
 
@@ -86,7 +89,11 @@ pub trait LanguageFeatureProviderRegistry: Environment + Send + Sync {
 		ContextDTO:Value,
 	) -> Result<Option<Value /* CodeActionListDTO */>, CommonError>;
 
-	async fn ProvideCodeLenses(&self, DocumentURI:Url) -> Result<Option<Value /* CodeLensListDTO */>, CommonError>;
+	async fn ProvideCodeLenses(
+		&self,
+
+		DocumentURI:Url,
+	) -> Result<Option<Value /* CodeLensListDTO */>, CommonError>;
 
 	async fn ProvideCompletions(
 		&self,
@@ -125,7 +132,11 @@ pub trait LanguageFeatureProviderRegistry: Environment + Send + Sync {
 		PositionDTO:PositionDTO,
 	) -> Result<Option<Value /* Vec<DocumentHighlightDTO> */>, CommonError>;
 
-	async fn ProvideDocumentLinks(&self, DocumentURI:Url) -> Result<Option<Value /* LinksListDTO */>, CommonError>;
+	async fn ProvideDocumentLinks(
+		&self,
+
+		DocumentURI:Url,
+	) -> Result<Option<Value /* LinksListDTO */>, CommonError>;
 
 	async fn ProvideDocumentRangeFormattingEdits(
 		&self,
@@ -158,7 +169,13 @@ pub trait LanguageFeatureProviderRegistry: Environment + Send + Sync {
 		ContextDTO:Value,
 	) -> Result<Option<Vec<LocationDTO>>, CommonError>;
 
-	async fn PrepareRename(&self, DocumentURI:Url, PositionDTO:PositionDTO) -> Result<Option<Value>, CommonError>;
+	async fn PrepareRename(
+		&self,
+
+		DocumentURI:Url,
+
+		PositionDTO:PositionDTO,
+	) -> Result<Option<Value>, CommonError>;
 
 	/// Provides rename edits for a symbol at the given position.
 	async fn ProvideRenameEdits(
@@ -289,7 +306,11 @@ pub trait LanguageFeatureProviderRegistry: Environment + Send + Sync {
 
 	/// Provides file decoration (badge, tooltip, colour) for a resource URI.
 	/// Called by the file explorer / SCM tree when rendering resource state.
-	async fn ProvideFileDecoration(&self, ResourceURI:Url) -> Result<Option<Value>, CommonError>;
+	async fn ProvideFileDecoration(
+		&self,
+
+		ResourceURI:Url,
+	) -> Result<Option<Value>, CommonError>;
 
 	/// Provides inline completion items (ghost text) consumed by extensions
 	/// such as GitHub Copilot, Roo Code, and Continue.

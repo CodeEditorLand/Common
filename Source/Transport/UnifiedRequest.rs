@@ -60,7 +60,11 @@ impl UnifiedRequest {
 	}
 
 	/// Sets the correlation ID explicitly.
-	pub fn WithCorrelationIdentifier(mut self, CorrelationIdentifier:CorrelationId) -> Self {
+	pub fn WithCorrelationIdentifier(
+		mut self,
+
+		CorrelationIdentifier:CorrelationId,
+	) -> Self {
 		self.CorrelationIdentifier = Some(CorrelationIdentifier);
 
 		self
@@ -74,7 +78,13 @@ impl UnifiedRequest {
 	}
 
 	/// Adds a metadata key-value pair.
-	pub fn WithMetadata(mut self, Key:impl Into<String>, Value:impl Into<String>) -> Self {
+	pub fn WithMetadata(
+		mut self,
+
+		Key:impl Into<String>,
+
+		Value:impl Into<String>,
+	) -> Self {
 		self.Metadata.insert(Key.into(), Value.into());
 
 		self
@@ -89,7 +99,8 @@ impl UnifiedRequest {
 
 	/// Sets the request timeout in milliseconds.
 	pub fn WithTimeout(mut self, TimeoutMilliseconds:u64) -> Self {
-		self.Metadata.insert("timeout_ms".to_string(), TimeoutMilliseconds.to_string());
+		self.Metadata
+			.insert("timeout_ms".to_string(), TimeoutMilliseconds.to_string());
 
 		self
 	}
@@ -114,7 +125,9 @@ impl UnifiedRequest {
 	}
 
 	/// Gets the priority from metadata, if present.
-	pub fn Priority(&self) -> Option<u32> { self.Metadata.get("priority").and_then(|Value| Value.parse().ok()) }
+	pub fn Priority(&self) -> Option<u32> {
+		self.Metadata.get("priority").and_then(|Value| Value.parse().ok())
+	}
 
 	/// Validates the request.
 	pub fn Validate(&self) -> Result<(), String> {
@@ -124,7 +137,9 @@ impl UnifiedRequest {
 
 		if let Some(Identifier) = &self.CorrelationIdentifier {
 			if Identifier.is_empty() {
-				return Err("correlation_id cannot be empty if specified".to_string());
+				return Err(
+					"correlation_id cannot be empty if specified".to_string()
+				);
 			}
 		}
 
@@ -158,7 +173,10 @@ mod tests {
 			.WithPayload(b"{\"path\": \"/tmp/test.txt\"}".to_vec())
 			.WithTimeout(5000)
 			.WithPriority(10)
-			.WithMetadata("traceparent", "00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-01")
+			.WithMetadata(
+				"traceparent",
+				"00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-01",
+			)
 			.WithTransportHint(TransportType::Grpc);
 
 		assert_eq!(Request.Method, "fileSystem.readFile");

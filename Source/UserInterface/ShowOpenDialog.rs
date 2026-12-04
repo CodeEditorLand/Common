@@ -12,8 +12,14 @@
 
 use std::{path::PathBuf, sync::Arc};
 
-use super::{DTO::OpenDialogOptionsDTO::OpenDialogOptionsDTO, UserInterfaceProvider::UserInterfaceProvider};
-use crate::{Effect::ActionEffect::ActionEffect, Error::CommonError::CommonError};
+use super::{
+	DTO::OpenDialogOptionsDTO::OpenDialogOptionsDTO,
+	UserInterfaceProvider::UserInterfaceProvider,
+};
+use crate::{
+	Effect::ActionEffect::ActionEffect,
+	Error::CommonError::CommonError,
+};
 
 /// Creates an effect that, when executed, will display a native dialog for
 /// opening files or folders.
@@ -32,10 +38,16 @@ use crate::{Effect::ActionEffect::ActionEffect, Error::CommonError::CommonError}
 /// cancelled.
 pub fn ShowOpenDialog(
 	Options:Option<OpenDialogOptionsDTO>,
-) -> ActionEffect<Arc<dyn UserInterfaceProvider>, CommonError, Option<Vec<PathBuf>>> {
-	ActionEffect::New(Arc::new(move |Provider:Arc<dyn UserInterfaceProvider>| {
-		let OptionsClone = Options.clone();
+) -> ActionEffect<
+	Arc<dyn UserInterfaceProvider>,
+	CommonError,
+	Option<Vec<PathBuf>>,
+> {
+	ActionEffect::New(Arc::new(
+		move |Provider:Arc<dyn UserInterfaceProvider>| {
+			let OptionsClone = Options.clone();
 
-		Box::pin(async move { Provider.ShowOpenDialog(OptionsClone).await })
-	}))
+			Box::pin(async move { Provider.ShowOpenDialog(OptionsClone).await })
+		},
+	))
 }

@@ -5,7 +5,10 @@
 use std::sync::Arc;
 
 use super::OutputChannelManager::OutputChannelManager;
-use crate::{Effect::ActionEffect::ActionEffect, Error::CommonError::CommonError};
+use crate::{
+	Effect::ActionEffect::ActionEffect,
+	Error::CommonError::CommonError,
+};
 
 /// Creates an effect that, when executed, will append a string to the
 /// specified output channel's buffer.
@@ -27,6 +30,8 @@ pub fn AppendToOutputChannel(
 
 		let ValueClone = Value.clone();
 
-		Box::pin(async move { Manager.Append(IdentifierClone, ValueClone).await })
+		Box::pin(
+			async move { Manager.Append(IdentifierClone, ValueClone).await },
+		)
 	}))
 }

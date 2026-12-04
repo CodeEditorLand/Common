@@ -27,5 +27,7 @@ pub trait HasEnvironment {
 impl<T:HasEnvironment> HasEnvironment for Arc<T> {
 	type EnvironmentType = T::EnvironmentType;
 
-	fn GetEnvironment(&self) -> Arc<Self::EnvironmentType> { (**self).GetEnvironment() }
+	fn GetEnvironment(&self) -> Arc<Self::EnvironmentType> {
+		(**self).GetEnvironment()
+	}
 }

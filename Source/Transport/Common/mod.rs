@@ -80,7 +80,9 @@ impl TransportType {
 }
 
 impl fmt::Display for TransportType {
-	fn fmt(&self, Formatter:&mut fmt::Formatter<'_>) -> fmt::Result { Formatter.write_str(self.AsString()) }
+	fn fmt(&self, Formatter:&mut fmt::Formatter<'_>) -> fmt::Result {
+		Formatter.write_str(self.AsString())
+	}
 }
 
 impl std::str::FromStr for TransportType {
@@ -209,18 +211,25 @@ mod tests {
 
 	#[test]
 	fn TestTransportTypeFromString() {
-		assert_eq!("grpc".parse::<TransportType>().unwrap(), TransportType::Grpc);
+		assert_eq!(
+			"grpc".parse::<TransportType>().unwrap(),
+			TransportType::Grpc
+		);
 
 		assert_eq!("ipc".parse::<TransportType>().unwrap(), TransportType::Ipc);
 
-		assert_eq!("wasm".parse::<TransportType>().unwrap(), TransportType::Wasm);
+		assert_eq!(
+			"wasm".parse::<TransportType>().unwrap(),
+			TransportType::Wasm
+		);
 
 		assert!("invalid".parse::<TransportType>().is_err());
 	}
 
 	#[test]
 	fn TestDefaultDetector() {
-		let Available = DefaultTransportTypeDetector::list_available_transports();
+		let Available =
+			DefaultTransportTypeDetector::list_available_transports();
 
 		assert!(Available.contains(&TransportType::Grpc));
 	}

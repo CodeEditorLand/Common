@@ -6,8 +6,14 @@ use std::path::PathBuf;
 
 use async_trait::async_trait;
 
-use super::DTO::{FileSystemStatDTO::FileSystemStatDTO, FileTypeDTO::FileTypeDTO};
-use crate::{Environment::Environment::Environment, Error::CommonError::CommonError};
+use super::DTO::{
+	FileSystemStatDTO::FileSystemStatDTO,
+	FileTypeDTO::FileTypeDTO,
+};
+use crate::{
+	Environment::Environment::Environment,
+	Error::CommonError::CommonError,
+};
 
 /// An abstract service contract for an environment component that can perform
 /// read-only filesystem operations.
@@ -33,7 +39,11 @@ pub trait FileSystemReader: Environment + Send + Sync {
 	///
 	/// # Returns
 	/// A `Result` containing the `FileSystemStatDTO` metadata.
-	async fn StatFile(&self, Path:&PathBuf) -> Result<FileSystemStatDTO, CommonError>;
+	async fn StatFile(
+		&self,
+
+		Path:&PathBuf,
+	) -> Result<FileSystemStatDTO, CommonError>;
 
 	/// Reads the entries of a directory.
 	///
@@ -43,5 +53,9 @@ pub trait FileSystemReader: Environment + Send + Sync {
 	/// # Returns
 	/// A `Result` containing a vector of tuples, where each tuple is
 	/// `(entry_name, entry_file_type)`.
-	async fn ReadDirectory(&self, Path:&PathBuf) -> Result<Vec<(String, FileTypeDTO)>, CommonError>;
+	async fn ReadDirectory(
+		&self,
+
+		Path:&PathBuf,
+	) -> Result<Vec<(String, FileTypeDTO)>, CommonError>;
 }

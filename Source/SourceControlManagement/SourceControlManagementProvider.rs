@@ -15,7 +15,10 @@
 use async_trait::async_trait;
 use serde_json::Value;
 
-use crate::{Environment::Environment::Environment, Error::CommonError::CommonError};
+use crate::{
+	Environment::Environment::Environment,
+	Error::CommonError::CommonError,
+};
 
 /// An abstract service contract for an environment component that can manage
 /// Source Control Management (SourceControlManagement) providers contributed by
@@ -43,7 +46,11 @@ pub trait SourceControlManagementProvider: Environment + Send + Sync {
 	/// # Parameters
 	/// * `ProviderHandle`: The handle of the SourceControlManagement provider
 	///   to dispose.
-	async fn DisposeSourceControl(&self, ProviderHandle:u32) -> Result<(), CommonError>;
+	async fn DisposeSourceControl(
+		&self,
+
+		ProviderHandle:u32,
+	) -> Result<(), CommonError>;
 
 	/// Updates the core properties of an SourceControlManagement provider.
 	/// This is used to update properties like the commit message template, the

@@ -393,7 +393,8 @@ mod Tests {
 	fn RustAndTypeScriptTablesAgree() {
 		use std::{collections::HashSet, path::PathBuf};
 
-		let TsPath = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../Wind/Source/IPC/SkyEvent.ts");
+		let TsPath = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+			.join("../Wind/Source/IPC/SkyEvent.ts");
 
 		let Source = match std::fs::read_to_string(&TsPath) {
 			Ok(S) => S,
@@ -417,7 +418,8 @@ mod Tests {
 			}
 		}
 
-		let RsWires:HashSet<String> = SkyEvent::All().iter().map(|V| V.AsStr().to_string()).collect();
+		let RsWires:HashSet<String> =
+			SkyEvent::All().iter().map(|V| V.AsStr().to_string()).collect();
 
 		let OnlyInRust:Vec<_> = RsWires.difference(&TsWires).collect();
 
@@ -425,7 +427,8 @@ mod Tests {
 
 		assert!(
 			OnlyInRust.is_empty() && OnlyInTs.is_empty(),
-			"SkyEvent drift between Rust and TS:\n  only in Rust: {:?}\n  only in TS:   {:?}",
+			"SkyEvent drift between Rust and TS:\n  only in Rust: {:?}\n  \
+			 only in TS:   {:?}",
 			OnlyInRust,
 			OnlyInTs
 		);
@@ -436,7 +439,11 @@ mod Tests {
 		let mut Seen = std::collections::HashSet::new();
 
 		for Variant in SkyEvent::All() {
-			assert!(Seen.insert(Variant.AsStr()), "duplicate wire: {}", Variant.AsStr());
+			assert!(
+				Seen.insert(Variant.AsStr()),
+				"duplicate wire: {}",
+				Variant.AsStr()
+			);
 		}
 	}
 }

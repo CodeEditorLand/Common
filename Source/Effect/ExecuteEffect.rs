@@ -5,7 +5,10 @@
 
 use std::sync::Arc;
 
-use super::{ActionEffect::ActionEffect, ApplicationRunTime::ApplicationRunTime};
+use super::{
+	ActionEffect::ActionEffect,
+	ApplicationRunTime::ApplicationRunTime,
+};
 use crate::{Environment::Requires::Requires, Error::CommonError::CommonError};
 
 /// A generic effect execution helper that takes a runtime and an effect, and

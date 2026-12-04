@@ -7,7 +7,10 @@ use async_trait::async_trait;
 use serde_json::Value;
 use url::Url;
 
-use crate::{Environment::Environment::Environment, Error::CommonError::CommonError};
+use crate::{
+	Environment::Environment::Environment,
+	Error::CommonError::CommonError,
+};
 
 /// An abstract service contract for an environment component that can manage
 /// the lifecycle and content of text documents.
@@ -44,14 +47,24 @@ pub trait DocumentProvider: Environment + Send + Sync {
 	/// Saves the document currently identified by `OriginalURI` to a new
 	/// location. If `NewTargetURI` is `None`, the user should be prompted to
 	/// select a location.
-	async fn SaveDocumentAs(&self, OriginalURI:Url, NewTargetURI:Option<Url>) -> Result<Option<Url>, CommonError>;
+	async fn SaveDocumentAs(
+		&self,
+
+		OriginalURI:Url,
+
+		NewTargetURI:Option<Url>,
+	) -> Result<Option<Url>, CommonError>;
 
 	/// Saves all currently "dirty" (modified) documents.
 	///
 	/// # Parameters
 	/// * `IncludeUntitled`: If `true`, also attempts to save untitled
 	///   documents, which will typically trigger a "Save As" dialog for each.
-	async fn SaveAllDocuments(&self, IncludeUntitled:bool) -> Result<Vec<bool>, CommonError>;
+	async fn SaveAllDocuments(
+		&self,
+
+		IncludeUntitled:bool,
+	) -> Result<Vec<bool>, CommonError>;
 
 	/// Applies a collection of content changes to the document at the given
 	/// URI. This is the primary method for handling edits from the extension

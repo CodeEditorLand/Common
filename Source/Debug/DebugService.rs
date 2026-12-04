@@ -15,7 +15,10 @@ use async_trait::async_trait;
 use serde_json::Value;
 use url::Url;
 
-use crate::{Environment::Environment::Environment, Error::CommonError::CommonError};
+use crate::{
+	Environment::Environment::Environment,
+	Error::CommonError::CommonError,
+};
 
 /// An abstract service contract for an environment component that can manage
 /// the entire debug lifecycle, from configuration resolution to session
@@ -70,7 +73,13 @@ pub trait DebugService: Environment + Send + Sync {
 	///
 	/// # Returns
 	/// A `Result` containing a unique session ID string on success.
-	async fn StartDebugging(&self, FolderURI:Option<Url>, Configuration:Value) -> Result<String, CommonError>;
+	async fn StartDebugging(
+		&self,
+
+		FolderURI:Option<Url>,
+
+		Configuration:Value,
+	) -> Result<String, CommonError>;
 
 	/// Sends a command to a running debug session. This corresponds to the
 	/// Debug Adapter Protocol (DAP).
@@ -82,7 +91,15 @@ pub trait DebugService: Environment + Send + Sync {
 	///
 	/// # Returns
 	/// A `Result` containing the JSON response from the debug adapter.
-	async fn SendCommand(&self, SessionID:String, Command:String, Arguments:Value) -> Result<Value, CommonError>;
+	async fn SendCommand(
+		&self,
+
+		SessionID:String,
+
+		Command:String,
+
+		Arguments:Value,
+	) -> Result<Value, CommonError>;
 
 	/// Terminates an active debugging session.
 	/// Removes the session from the active-session registry, fires a DAP

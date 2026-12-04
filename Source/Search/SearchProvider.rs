@@ -12,7 +12,10 @@
 use async_trait::async_trait;
 use serde_json::Value;
 
-use crate::{Environment::Environment::Environment, Error::CommonError::CommonError};
+use crate::{
+	Environment::Environment::Environment,
+	Error::CommonError::CommonError,
+};
 
 /// An abstract service contract for an environment component that can perform
 /// high-performance text and file searches across the workspace.
@@ -28,5 +31,11 @@ pub trait SearchProvider: Environment + Send + Sync {
 	///
 	/// # Returns
 	/// A `Result` containing a `Value` that is a JSON array of `FileMatchDTO`s.
-	async fn TextSearch(&self, QueryValue:Value, OptionsValue:Value) -> Result<Value, CommonError>;
+	async fn TextSearch(
+		&self,
+
+		QueryValue:Value,
+
+		OptionsValue:Value,
+	) -> Result<Value, CommonError>;
 }

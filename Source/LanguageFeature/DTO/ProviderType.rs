@@ -117,5 +117,7 @@ pub enum ProviderType {
 }
 
 impl fmt::Display for ProviderType {
-	fn fmt(&self, f:&mut fmt::Formatter) -> fmt::Result { write!(f, "{:?}", self) }
+	fn fmt(&self, f:&mut fmt::Formatter) -> fmt::Result {
+		write!(f, "{:?}", self)
+	}
 }

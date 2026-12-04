@@ -5,8 +5,14 @@
 
 use std::{path::PathBuf, sync::Arc};
 
-use super::{DTO::FileSystemStatDTO::FileSystemStatDTO, FileSystemReader::FileSystemReader};
-use crate::{Effect::ActionEffect::ActionEffect, Error::CommonError::CommonError};
+use super::{
+	DTO::FileSystemStatDTO::FileSystemStatDTO,
+	FileSystemReader::FileSystemReader,
+};
+use crate::{
+	Effect::ActionEffect::ActionEffect,
+	Error::CommonError::CommonError,
+};
 
 /// Creates an effect that, when executed, will retrieve metadata (such as file
 /// type, size, and modification times) for a given path.
@@ -18,7 +24,9 @@ use crate::{Effect::ActionEffect::ActionEffect, Error::CommonError::CommonError}
 ///
 /// # Returns
 /// An `ActionEffect` that resolves with a `FileSystemStatDTO`.
-pub fn StatFile(Path:PathBuf) -> ActionEffect<Arc<dyn FileSystemReader>, CommonError, FileSystemStatDTO> {
+pub fn StatFile(
+	Path:PathBuf,
+) -> ActionEffect<Arc<dyn FileSystemReader>, CommonError, FileSystemStatDTO> {
 	ActionEffect::New(Arc::new(move |Reader:Arc<dyn FileSystemReader>| {
 		let PathClone = Path.clone();
 

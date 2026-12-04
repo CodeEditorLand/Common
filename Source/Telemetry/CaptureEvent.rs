@@ -20,7 +20,9 @@ pub fn Fn(EventName:&str, Properties:Option<Vec<(&str, &str)>>) {
 		return;
 	}
 
-	let Some(C) = Client::CLIENT.get() else { return };
+	let Some(C) = Client::CLIENT.get() else {
+		return;
+	};
 
 	let TierStr = Client::TIER.get().map(|T| T.AsStr()).unwrap_or("common");
 

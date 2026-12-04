@@ -5,7 +5,10 @@
 use std::sync::Arc;
 
 use super::OutputChannelManager::OutputChannelManager;
-use crate::{Effect::ActionEffect::ActionEffect, Error::CommonError::CommonError};
+use crate::{
+	Effect::ActionEffect::ActionEffect,
+	Error::CommonError::CommonError,
+};
 
 /// Creates an effect that, when executed, will register a new output channel
 /// with the host application.
@@ -28,6 +31,8 @@ pub fn RegisterOutputChannel(
 
 		let LanguageIdentifierClone = LanguageIdentifier.clone();
 
-		Box::pin(async move { Manager.RegisterChannel(NameClone, LanguageIdentifierClone).await })
+		Box::pin(async move {
+			Manager.RegisterChannel(NameClone, LanguageIdentifierClone).await
+		})
 	}))
 }

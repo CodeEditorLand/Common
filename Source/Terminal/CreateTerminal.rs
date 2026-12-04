@@ -15,7 +15,10 @@ use std::sync::Arc;
 use serde_json::Value;
 
 use super::TerminalProvider::TerminalProvider;
-use crate::{Effect::ActionEffect::ActionEffect, Error::CommonError::CommonError};
+use crate::{
+	Effect::ActionEffect::ActionEffect,
+	Error::CommonError::CommonError,
+};
 
 /// Creates an effect that, when executed, will create a new terminal instance
 /// based on the provided options.
@@ -31,7 +34,9 @@ use crate::{Effect::ActionEffect::ActionEffect, Error::CommonError::CommonError}
 /// # Returns
 /// An `ActionEffect` that resolves with a JSON `Value` containing details of
 /// the newly created terminal, such as its ID and process ID (PID).
-pub fn CreateTerminal(OptionsValue:Value) -> ActionEffect<Arc<dyn TerminalProvider>, CommonError, Value> {
+pub fn CreateTerminal(
+	OptionsValue:Value,
+) -> ActionEffect<Arc<dyn TerminalProvider>, CommonError, Value> {
 	ActionEffect::New(Arc::new(move |Provider:Arc<dyn TerminalProvider>| {
 		let OptionsClone = OptionsValue.clone();
 

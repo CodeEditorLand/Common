@@ -6,7 +6,10 @@
 use std::sync::Arc;
 
 use super::CommandExecutor::CommandExecutor;
-use crate::{Effect::ActionEffect::ActionEffect, Error::CommonError::CommonError};
+use crate::{
+	Effect::ActionEffect::ActionEffect,
+	Error::CommonError::CommonError,
+};
 
 /// Creates an effect that, when executed, will unregister a command from the
 /// host's command registry.
@@ -30,6 +33,13 @@ pub fn UnregisterCommand(
 
 		let CommandIdentifierClone = CommandIdentifier.clone();
 
-		Box::pin(async move { Executor.UnregisterCommand(SideCarIdentifierClone, CommandIdentifierClone).await })
+		Box::pin(async move {
+			Executor
+				.UnregisterCommand(
+					SideCarIdentifierClone,
+					CommandIdentifierClone,
+				)
+				.await
+		})
 	}))
 }

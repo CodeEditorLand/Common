@@ -15,7 +15,10 @@ use serde_json::Value;
 use url::Url;
 
 use super::DocumentProvider::DocumentProvider;
-use crate::{Effect::ActionEffect::ActionEffect, Error::CommonError::CommonError};
+use crate::{
+	Effect::ActionEffect::ActionEffect,
+	Error::CommonError::CommonError,
+};
 
 /// Creates an effect that, when executed, will open an existing document from a
 /// URI or create a new untitled document, potentially with initial content.
@@ -49,6 +52,14 @@ pub fn OpenDocument(
 
 		let ContentClone = Content.clone();
 
-		Box::pin(async move { Provider.OpenDocument(URIDTOClone, LanguageIdentifierClone, ContentClone).await })
+		Box::pin(async move {
+			Provider
+				.OpenDocument(
+					URIDTOClone,
+					LanguageIdentifierClone,
+					ContentClone,
+				)
+				.await
+		})
 	}))
 }

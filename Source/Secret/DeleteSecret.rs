@@ -5,7 +5,10 @@
 use std::sync::Arc;
 
 use super::SecretProvider::SecretProvider;
-use crate::{Effect::ActionEffect::ActionEffect, Error::CommonError::CommonError};
+use crate::{
+	Effect::ActionEffect::ActionEffect,
+	Error::CommonError::CommonError,
+};
 
 /// Creates an effect that, when executed, will delete a secret from the host's
 /// secure storage (e.g., OS keychain).
@@ -18,12 +21,18 @@ use crate::{Effect::ActionEffect::ActionEffect, Error::CommonError::CommonError}
 ///
 /// # Returns
 /// An `ActionEffect` that resolves to `()` on success.
-pub fn DeleteSecret(ExtensionIdentifier:String, Key:String) -> ActionEffect<Arc<dyn SecretProvider>, CommonError, ()> {
+pub fn DeleteSecret(
+	ExtensionIdentifier:String,
+
+	Key:String,
+) -> ActionEffect<Arc<dyn SecretProvider>, CommonError, ()> {
 	ActionEffect::New(Arc::new(move |Provider:Arc<dyn SecretProvider>| {
 		let ExtensionIdentifierClone = ExtensionIdentifier.clone();
 
 		let KeyClone = Key.clone();
 
-		Box::pin(async move { Provider.DeleteSecret(ExtensionIdentifierClone, KeyClone).await })
+		Box::pin(async move {
+			Provider.DeleteSecret(ExtensionIdentifierClone, KeyClone).await
+		})
 	}))
 }

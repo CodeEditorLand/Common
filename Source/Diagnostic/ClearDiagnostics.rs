@@ -6,7 +6,10 @@
 use std::sync::Arc;
 
 use super::DiagnosticManager::DiagnosticManager;
-use crate::{Effect::ActionEffect::ActionEffect, Error::CommonError::CommonError};
+use crate::{
+	Effect::ActionEffect::ActionEffect,
+	Error::CommonError::CommonError,
+};
 
 /// Creates an effect that, when executed, will clear all diagnostics for a
 /// given owner.
@@ -20,7 +23,9 @@ use crate::{Effect::ActionEffect::ActionEffect, Error::CommonError::CommonError}
 ///
 /// # Returns
 /// An `ActionEffect` that resolves to `()` on success.
-pub fn ClearDiagnostics(Owner:String) -> ActionEffect<Arc<dyn DiagnosticManager>, CommonError, ()> {
+pub fn ClearDiagnostics(
+	Owner:String,
+) -> ActionEffect<Arc<dyn DiagnosticManager>, CommonError, ()> {
 	ActionEffect::New(Arc::new(move |Manager:Arc<dyn DiagnosticManager>| {
 		let OwnerClone = Owner.clone();
 

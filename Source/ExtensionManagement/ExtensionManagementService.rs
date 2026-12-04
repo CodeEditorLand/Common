@@ -11,7 +11,10 @@
 use async_trait::async_trait;
 use serde_json::Value;
 
-use crate::{Environment::Environment::Environment, Error::CommonError::CommonError};
+use crate::{
+	Environment::Environment::Environment,
+	Error::CommonError::CommonError,
+};
 
 /// An abstract service contract for an environment component that can discover,
 /// parse, and provide information about installed extensions.
@@ -42,5 +45,9 @@ pub trait ExtensionManagementService: Environment + Send + Sync {
 	///
 	/// A `Result` containing an `Option<Value>`. `Some(Value)` if the extension
 	/// was found, `None` otherwise.
-	async fn GetExtension(&self, ExtensionID:String) -> Result<Option<Value>, CommonError>;
+	async fn GetExtension(
+		&self,
+
+		ExtensionID:String,
+	) -> Result<Option<Value>, CommonError>;
 }

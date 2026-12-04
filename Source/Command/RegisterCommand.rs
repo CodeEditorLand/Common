@@ -6,7 +6,10 @@
 use std::sync::Arc;
 
 use super::CommandExecutor::CommandExecutor;
-use crate::{Effect::ActionEffect::ActionEffect, Error::CommonError::CommonError};
+use crate::{
+	Effect::ActionEffect::ActionEffect,
+	Error::CommonError::CommonError,
+};
 
 /// Creates an effect that, when executed, will register a command that is
 /// implemented in a sidecar process like Cocoon.
@@ -36,6 +39,10 @@ pub fn RegisterCommand(
 
 		let CommandIdentifierClone = CommandIdentifier.clone();
 
-		Box::pin(async move { Executor.RegisterCommand(SideCarIdentifierClone, CommandIdentifierClone).await })
+		Box::pin(async move {
+			Executor
+				.RegisterCommand(SideCarIdentifierClone, CommandIdentifierClone)
+				.await
+		})
 	}))
 }

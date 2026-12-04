@@ -15,7 +15,10 @@ use std::sync::Arc;
 use url::Url;
 
 use super::DocumentProvider::DocumentProvider;
-use crate::{Effect::ActionEffect::ActionEffect, Error::CommonError::CommonError};
+use crate::{
+	Effect::ActionEffect::ActionEffect,
+	Error::CommonError::CommonError,
+};
 
 /// Creates an effect that, when executed, will save the document at the
 /// specified URI.
@@ -29,7 +32,9 @@ use crate::{Effect::ActionEffect::ActionEffect, Error::CommonError::CommonError}
 /// # Returns
 /// An `ActionEffect` that resolves with a `bool` indicating whether the save
 /// operation was successful.
-pub fn SaveDocument(Uri:Url) -> ActionEffect<Arc<dyn DocumentProvider>, CommonError, bool> {
+pub fn SaveDocument(
+	Uri:Url,
+) -> ActionEffect<Arc<dyn DocumentProvider>, CommonError, bool> {
 	ActionEffect::New(Arc::new(move |Provider:Arc<dyn DocumentProvider>| {
 		let UriClone = Uri.clone();
 

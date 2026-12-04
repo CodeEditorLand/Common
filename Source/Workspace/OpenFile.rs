@@ -6,7 +6,10 @@
 use std::{path::PathBuf, sync::Arc};
 
 use super::WorkspaceProvider::WorkspaceProvider;
-use crate::{Effect::ActionEffect::ActionEffect, Error::CommonError::CommonError};
+use crate::{
+	Effect::ActionEffect::ActionEffect,
+	Error::CommonError::CommonError,
+};
 
 /// Creates an effect that, when executed, will request that the host
 /// application open the specified file path in an editor.
@@ -19,7 +22,9 @@ use crate::{Effect::ActionEffect::ActionEffect, Error::CommonError::CommonError}
 ///
 /// # Returns
 /// An `ActionEffect` that resolves to `()` on success.
-pub fn OpenFile(Path:PathBuf) -> ActionEffect<Arc<dyn WorkspaceProvider>, CommonError, ()> {
+pub fn OpenFile(
+	Path:PathBuf,
+) -> ActionEffect<Arc<dyn WorkspaceProvider>, CommonError, ()> {
 	ActionEffect::New(Arc::new(move |Provider:Arc<dyn WorkspaceProvider>| {
 		let PathClone = Path.clone();
 

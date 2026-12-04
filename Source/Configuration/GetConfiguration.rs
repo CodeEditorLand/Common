@@ -15,8 +15,14 @@ use std::sync::Arc;
 
 use serde_json::Value;
 
-use super::{ConfigurationProvider::ConfigurationProvider, DTO::ConfigurationOverridesDTO::ConfigurationOverridesDTO};
-use crate::{Effect::ActionEffect::ActionEffect, Error::CommonError::CommonError};
+use super::{
+	ConfigurationProvider::ConfigurationProvider,
+	DTO::ConfigurationOverridesDTO::ConfigurationOverridesDTO,
+};
+use crate::{
+	Effect::ActionEffect::ActionEffect,
+	Error::CommonError::CommonError,
+};
 
 /// Creates an effect that, when executed, will retrieve the final, merged
 /// configuration value for a given section, applying any specified overrides.
@@ -40,22 +46,32 @@ pub fn GetConfiguration(
 
 	OverridesValue:Value,
 ) -> ActionEffect<Arc<dyn ConfigurationProvider>, CommonError, Value> {
-	ActionEffect::New(Arc::new(move |Provider:Arc<dyn ConfigurationProvider>| {
-		let SectionClone = Section.clone();
+	ActionEffect::New(Arc::new(
+		move |Provider:Arc<dyn ConfigurationProvider>| {
+			let SectionClone = Section.clone();
 
-		let OverridesValueClone = OverridesValue.clone();
+			let OverridesValueClone = OverridesValue.clone();
 
-		Box::pin(async move {
-			let OverridesParsed:ConfigurationOverridesDTO =
-				serde_json::from_value(OverridesValueClone).map_err(|Error| {
-					CommonError::InvalidArgument {
-						ArgumentName:"OverridesValue".to_string(),
+			Box::pin(async move {
+				let OverridesParsed:ConfigurationOverridesDTO =
+					serde_json::from_value(OverridesValueClone).map_err(
+						|Error| {
+							CommonError::InvalidArgument {
+								ArgumentName:"OverridesValue".to_string(),
 
-						Reason:format!("Failed to parse ConfigurationOverridesDTO: {}", Error),
-					}
-				})?;
+								Reason:format!(
+									"Failed to parse \
+									 ConfigurationOverridesDTO: {}",
+									Error
+								),
+							}
+						},
+					)?;
 
-			Provider.GetConfigurationValue(SectionClone, OverridesParsed).await
-		})
-	}))
+				Provider
+					.GetConfigurationValue(SectionClone, OverridesParsed)
+					.await
+			})
+		},
+	))
 }

@@ -4,8 +4,14 @@
 
 use std::{path::PathBuf, sync::Arc};
 
-use super::{DTO::SaveDialogOptionsDTO::SaveDialogOptionsDTO, UserInterfaceProvider::UserInterfaceProvider};
-use crate::{Effect::ActionEffect::ActionEffect, Error::CommonError::CommonError};
+use super::{
+	DTO::SaveDialogOptionsDTO::SaveDialogOptionsDTO,
+	UserInterfaceProvider::UserInterfaceProvider,
+};
+use crate::{
+	Effect::ActionEffect::ActionEffect,
+	Error::CommonError::CommonError,
+};
 
 /// Creates an effect that, when executed, will display a native dialog for
 /// saving a file.
@@ -22,10 +28,13 @@ use crate::{Effect::ActionEffect::ActionEffect, Error::CommonError::CommonError}
 /// cancelled.
 pub fn ShowSaveDialog(
 	Options:Option<SaveDialogOptionsDTO>,
-) -> ActionEffect<Arc<dyn UserInterfaceProvider>, CommonError, Option<PathBuf>> {
-	ActionEffect::New(Arc::new(move |Provider:Arc<dyn UserInterfaceProvider>| {
-		let OptionsClone = Options.clone();
+) -> ActionEffect<Arc<dyn UserInterfaceProvider>, CommonError, Option<PathBuf>>
+{
+	ActionEffect::New(Arc::new(
+		move |Provider:Arc<dyn UserInterfaceProvider>| {
+			let OptionsClone = Options.clone();
 
-		Box::pin(async move { Provider.ShowSaveDialog(OptionsClone).await })
-	}))
+			Box::pin(async move { Provider.ShowSaveDialog(OptionsClone).await })
+		},
+	))
 }

@@ -4,8 +4,14 @@
 
 use std::sync::Arc;
 
-use super::{DTO::InputBoxOptionsDTO::InputBoxOptionsDTO, UserInterfaceProvider::UserInterfaceProvider};
-use crate::{Effect::ActionEffect::ActionEffect, Error::CommonError::CommonError};
+use super::{
+	DTO::InputBoxOptionsDTO::InputBoxOptionsDTO,
+	UserInterfaceProvider::UserInterfaceProvider,
+};
+use crate::{
+	Effect::ActionEffect::ActionEffect,
+	Error::CommonError::CommonError,
+};
 
 /// Creates an effect that, when executed, will display an input box to solicit
 /// a string input from the user.
@@ -22,9 +28,11 @@ use crate::{Effect::ActionEffect::ActionEffect, Error::CommonError::CommonError}
 pub fn ShowInputBox(
 	Options:Option<InputBoxOptionsDTO>,
 ) -> ActionEffect<Arc<dyn UserInterfaceProvider>, CommonError, Option<String>> {
-	ActionEffect::New(Arc::new(move |Provider:Arc<dyn UserInterfaceProvider>| {
-		let OptionsClone = Options.clone();
+	ActionEffect::New(Arc::new(
+		move |Provider:Arc<dyn UserInterfaceProvider>| {
+			let OptionsClone = Options.clone();
 
-		Box::pin(async move { Provider.ShowInputBox(OptionsClone).await })
-	}))
+			Box::pin(async move { Provider.ShowInputBox(OptionsClone).await })
+		},
+	))
 }

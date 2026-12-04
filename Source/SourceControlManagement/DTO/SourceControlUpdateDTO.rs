@@ -24,7 +24,8 @@ pub struct SourceControlUpdateDTO {
 	#[serde(skip_serializing_if = "Option::is_none")]
 	pub InputBoxPlaceholder:Option<String>,
 
-	/// The commit template string shown as placeholder when the input is empty.
+	/// The commit template string shown as placeholder when the input is
+	/// empty.
 	#[serde(skip_serializing_if = "Option::is_none")]
 	pub CommitTemplate:Option<String>,
 
@@ -33,7 +34,8 @@ pub struct SourceControlUpdateDTO {
 	#[serde(skip_serializing_if = "Option::is_none")]
 	pub AcceptInputCommand:Option<serde_json::Value>,
 
-	/// The new count to display as a badge on the SourceControlManagement icon.
+	/// The new count to display as a badge on the SourceControlManagement
+	/// icon.
 	#[serde(skip_serializing_if = "Option::is_none")]
 	pub Count:Option<u32>,
 }

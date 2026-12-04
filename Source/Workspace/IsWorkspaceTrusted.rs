@@ -5,7 +5,10 @@
 use std::sync::Arc;
 
 use super::WorkspaceProvider::WorkspaceProvider;
-use crate::{Effect::ActionEffect::ActionEffect, Error::CommonError::CommonError};
+use crate::{
+	Effect::ActionEffect::ActionEffect,
+	Error::CommonError::CommonError,
+};
 
 /// Creates an effect that, when executed, will check if the current workspace
 /// is considered trusted by the user.
@@ -15,7 +18,8 @@ use crate::{Effect::ActionEffect::ActionEffect, Error::CommonError::CommonError}
 ///
 /// # Returns
 /// An `ActionEffect` that resolves with a `bool` indicating the trust state.
-pub fn IsWorkspaceTrusted() -> ActionEffect<Arc<dyn WorkspaceProvider>, CommonError, bool> {
+pub fn IsWorkspaceTrusted()
+-> ActionEffect<Arc<dyn WorkspaceProvider>, CommonError, bool> {
 	ActionEffect::New(Arc::new(move |Provider:Arc<dyn WorkspaceProvider>| {
 		Box::pin(async move { Provider.IsWorkspaceTrusted().await })
 	}))

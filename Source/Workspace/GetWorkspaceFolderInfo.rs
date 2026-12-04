@@ -8,7 +8,10 @@ use std::sync::Arc;
 use url::Url;
 
 use super::WorkspaceProvider::WorkspaceProvider;
-use crate::{Effect::ActionEffect::ActionEffect, Error::CommonError::CommonError};
+use crate::{
+	Effect::ActionEffect::ActionEffect,
+	Error::CommonError::CommonError,
+};
 
 /// Creates an effect that, when executed, will find the workspace folder that
 /// contains the given URI.
@@ -26,7 +29,11 @@ use crate::{Effect::ActionEffect::ActionEffect, Error::CommonError::CommonError}
 /// open workspace folder.
 pub fn GetWorkspaceFolderInfo(
 	URIToMatch:Url,
-) -> ActionEffect<Arc<dyn WorkspaceProvider>, CommonError, Option<(Url, String, usize)>> {
+) -> ActionEffect<
+	Arc<dyn WorkspaceProvider>,
+	CommonError,
+	Option<(Url, String, usize)>,
+> {
 	ActionEffect::New(Arc::new(move |Provider:Arc<dyn WorkspaceProvider>| {
 		let URIClone = URIToMatch.clone();
 

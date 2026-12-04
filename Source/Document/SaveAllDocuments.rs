@@ -5,7 +5,10 @@
 use std::sync::Arc;
 
 use super::DocumentProvider::DocumentProvider;
-use crate::{Effect::ActionEffect::ActionEffect, Error::CommonError::CommonError};
+use crate::{
+	Effect::ActionEffect::ActionEffect,
+	Error::CommonError::CommonError,
+};
 
 /// Creates an effect that, when executed, will save all documents that have
 /// unsaved changes.
@@ -21,8 +24,12 @@ use crate::{Effect::ActionEffect::ActionEffect, Error::CommonError::CommonError}
 /// # Returns
 /// An `ActionEffect` that resolves with a `Vec<bool>`, where each boolean
 /// corresponds to the success of saving a particular document.
-pub fn SaveAllDocuments(IncludeUntitled:bool) -> ActionEffect<Arc<dyn DocumentProvider>, CommonError, Vec<bool>> {
+pub fn SaveAllDocuments(
+	IncludeUntitled:bool,
+) -> ActionEffect<Arc<dyn DocumentProvider>, CommonError, Vec<bool>> {
 	ActionEffect::New(Arc::new(move |Provider:Arc<dyn DocumentProvider>| {
-		Box::pin(async move { Provider.SaveAllDocuments(IncludeUntitled).await })
+		Box::pin(
+			async move { Provider.SaveAllDocuments(IncludeUntitled).await },
+		)
 	}))
 }

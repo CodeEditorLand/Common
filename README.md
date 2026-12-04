@@ -49,8 +49,10 @@ _"Mock any service and test any element in isolation, no running editor
 required."_
 
 [![License: CC0-1.0](https://img.shields.io/badge/License-CC0_1.0-lightgrey.svg)](https://github.com/CodeEditorLand/Common/tree/Current/LICENSE)
-[<img src="https://editor.land/Image/Rust.svg" width="14" alt="Rust" />](https://www.rust-lang.org/) [![Crates.io](https://img.shields.io/crates/v/land-common.svg)](https://crates.io/crates/land-common)
-[<img src="https://editor.land/Image/Rust.svg" width="14" alt="Rust" />](https://www.rust-lang.org/) [![Rust Version](https://img.shields.io/badge/Rust-1.85+-blue.svg)](https://www.rust-lang.org/)
+[<img src="https://editor.land/Image/Rust.svg" width="14" alt="Rust" />](https://www.rust-lang.org/)
+[![Crates.io](https://img.shields.io/crates/v/land-common.svg)](https://crates.io/crates/land-common)
+[<img src="https://editor.land/Image/Rust.svg" width="14" alt="Rust" />](https://www.rust-lang.org/)
+[![Rust Version](https://img.shields.io/badge/Rust-1.85+-blue.svg)](https://www.rust-lang.org/)
 
 **[Rust API Documentation](https://rust.documentation.common.editor.land/)** 📖
 
@@ -73,20 +75,18 @@ It defines several things that the rest of the system depends on:
   tested, composed, and controlled before execution.
 - **Data Transfer Objects (DTOs)** - The data structures that flow between
   components. All types work with `serde` so they serialize cleanly for IPC
-  between `Mountain` ⛰️, `Cocoon` 🦋, `Grove` 🌳, and all
-  sidecars.
+  between `Mountain` ⛰️, `Cocoon` 🦋, `Grove` 🌳, and all sidecars.
 - **CommonError** - One error type for every possible failure across every
   service. File system errors, terminal errors, language feature errors - all
   reported the same way.
 - **Transport layer** - A `TransportStrategy` trait that defines how components
   talk to each other, without committing to any specific protocol. Concrete
-  transports (`gRPC`, `IPC`, `WASM`, `Mist`) are implemented in
-  `Grove` 🌳.
+  transports (`gRPC`, `IPC`, `WASM`, `Mist`) are implemented in `Grove` 🌳.
 - **Telemetry** - A shared pipeline for sending events to `PostHog` and traces
   to any `OTLP`-compatible backend.
 
-Everything in `Mountain` ⛰️ - and any future native component - is built
-by implementing these traits and consuming these effects. The crate itself knows
+Everything in `Mountain` ⛰️ - and any future native component - is built by
+implementing these traits and consuming these effects. The crate itself knows
 nothing about `Tauri`, `gRPC`, or application startup. That separation is what
 lets you test any component in isolation by providing mock implementations of
 the traits it needs.
@@ -99,8 +99,7 @@ the traits it needs.
    components declare what services they need without hard-coding where those
    services come from.
 3. **Stabilize Data Contracts** - All DTOs and error types form the stable IPC
-   contract between `Mountain` ⛰️, `Cocoon` 🦋, `Grove` 🌳,
-   and all sidecars.
+   contract between `Mountain` ⛰️, `Cocoon` 🦋, `Grove` 🌳, and all sidecars.
 4. **Provide Transport-Agnostic Communication** - The `TransportStrategy` trait
    abstracts the wire protocol so the same handler code works over `gRPC`,
    `IPC`, `WASM`, or `Mist` without changes.
@@ -125,9 +124,9 @@ testing, or a virtual filesystem. All core services are defined as
 `async trait`s, keeping the entire system asynchronous-first.
 
 **DTO Library for IPC** - Every data structure used for IPC communication with
-`Cocoon` 🦋 and internal state management in `Mountain` ⛰️ is
-defined here. All types are `serde`-compatible, forming the stable contract
-between all Land components.
+`Cocoon` 🦋 and internal state management in `Mountain` ⛰️ is defined here. All
+types are `serde`-compatible, forming the stable contract between all Land
+components.
 
 **Unified Error Handling** - A single `CommonError` enum covers every possible
 failure across all service domains - `FileSystem`, `Terminal`, `SCM`,
@@ -207,13 +206,13 @@ graph LR
 
 **Connection paths:**
 
-| Path                                                       | Relationship                             | Use Case                                    |
-| ---------------------------------------------------------- | ---------------------------------------- | ------------------------------------------- |
+| Path                                         | Relationship                             | Use Case                                    |
+| -------------------------------------------- | ---------------------------------------- | ------------------------------------------- |
 | `Mountain` ⛰️ → `Common` 🧑🏻‍🏭                  | Implements traits, consumes effects      | Primary consumer of all service definitions |
 | `Grove` 🌳 → `Common` 🧑🏻‍🏭 transport layer     | Implements `TransportStrategy`           | `gRPC`, `IPC`, `WASM`, `Mist` transports    |
 | `Air` 🪁 → `Common` 🧑🏻‍🏭 transport + telemetry | Uses `Transport` and `Telemetry` modules | Background daemon communication             |
-| Sidecars → `Common` 🧑🏻‍🏭 telemetry                    | Consumes `PostHog` + `OTLP` emit surface | Shared telemetry across all `Rust` sidecars |
-| Mock tests → `Common` 🧑🏻‍🏭 traits                     | Implements mock providers                | Fast, isolated unit tests                   |
+| Sidecars → `Common` 🧑🏻‍🏭 telemetry             | Consumes `PostHog` + `OTLP` emit surface | Shared telemetry across all `Rust` sidecars |
+| Mock tests → `Common` 🧑🏻‍🏭 traits              | Implements mock providers                | Fast, isolated unit tests                   |
 | `Cocoon` 🦋 ↔ `Common` 🧑🏻‍🏭                    | Shares DTOs via `serde`                  | IPC data contract compatibility             |
 
 ---
@@ -558,14 +557,14 @@ Element/Common/
 built. It has no knowledge of its consumers, but they are entirely dependent on
 it.
 
-| Element                | Relationship       | Description                                                                                                 |
-| ---------------------- | ------------------ | ----------------------------------------------------------------------------------------------------------- |
+| Element         | Relationship       | Description                                                                                                 |
+| --------------- | ------------------ | ----------------------------------------------------------------------------------------------------------- |
 | **Mountain** ⛰️ | Primary consumer   | Implements traits with concrete `Environment/` providers, executes `ActionEffect`s via `ApplicationRunTime` |
 | **Grove** 🌳    | Transport consumer | Implements `TransportStrategy` trait for `gRPC`, `IPC`, `WASM`, `Mist` transports                           |
 | **Cocoon** 🦋   | DTO consumer       | Shares DTOs via `serde` for IPC data contract compatibility                                                 |
 | **Air** 🪁      | Module consumer    | Uses `Transport` and `Telemetry` modules for daemon communication                                           |
 | **Echo** 📣     | Telemetry consumer | Consumes the shared `PostHog` + `OTLP` telemetry pipe                                                       |
-| **Tests**              | Mock consumer      | Implements mock trait providers for fast, isolated unit testing                                             |
+| **Tests**       | Mock consumer      | Implements mock trait providers for fast, isolated unit testing                                             |
 
 ---
 
@@ -657,20 +656,21 @@ Common enforces security at the architectural level:
 
 Common is designed to be compatible with:
 
-| Target                 | Integration                                                                       |
-| ---------------------- | --------------------------------------------------------------------------------- |
+| Target          | Integration                                                                       |
+| --------------- | --------------------------------------------------------------------------------- |
 | **Mountain** ⛰️ | Primary consumer - implements all traits, executes effects                        |
 | **Grove** 🌳    | Implements `TransportStrategy` trait for `gRPC`, `IPC`, `WASM`, `Mist` transports |
 | **Cocoon** 🦋   | Shares DTOs via `serde` for IPC data contract compatibility                       |
 | **Air** 🪁      | Consumes `Transport` and `Telemetry` modules for daemon communication             |
-| **Sidecars**           | All `Rust` sidecars consume the shared `PostHog` + `OTLP` telemetry pipe          |
-| **Tests**              | Mock implementations of all traits enable fast, isolated unit testing             |
+| **Sidecars**    | All `Rust` sidecars consume the shared `PostHog` + `OTLP` telemetry pipe          |
+| **Tests**       | Mock implementations of all traits enable fast, isolated unit testing             |
 
 ---
 
 ## API Reference 📖
 
-- [Architecture](https://github.com/CodeEditorLand/Common/tree/Current/Documentation/GitHub/Architecture.md) - abstract core traits, DTO layout and transport contract
+- [Architecture](https://github.com/CodeEditorLand/Common/tree/Current/Documentation/GitHub/Architecture.md) -
+  abstract core traits, DTO layout and transport contract
 
 - **[Rust API Documentation](https://rust.documentation.common.editor.land/)** 📖
 - [Architecture Overview](https://Editor.Land/Doc/architecture)
@@ -684,12 +684,11 @@ Common is designed to be compatible with:
 - [Architecture Overview](https://Editor.Land/Doc/architecture) - Internal
   module structure
 - [Deep Dive](Documentation/GitHub/DeepDive.md) - In-depth technical details
-- [Land Documentation](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/README.md) - Complete
-  documentation index
-- [`Mountain`](https://github.com/CodeEditorLand/Mountain) ⛰️ - Primary
-  consumer implementing Common traits
-- [`Echo`](https://github.com/CodeEditorLand/Echo) 📣 - Work-stealing
-  scheduler
+- [Land Documentation](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/README.md) -
+  Complete documentation index
+- [`Mountain`](https://github.com/CodeEditorLand/Mountain) ⛰️ - Primary consumer
+  implementing Common traits
+- [`Echo`](https://github.com/CodeEditorLand/Echo) 📣 - Work-stealing scheduler
 - [`Air`](https://github.com/CodeEditorLand/Air) 🪁 - Background daemon
 - [Why Rust](https://Editor.Land/Doc/why-rust)
 
@@ -700,8 +699,8 @@ Common is designed to be compatible with:
 This project is released into the public domain under the **Creative Commons CC0
 Universal** license. You are free to use, modify, distribute, and build upon
 this work for any purpose, without any restrictions. For the full legal text,
-see the [`LICENSE`](https://github.com/CodeEditorLand/Common/tree/Current/LICENSE)
-file.
+see the
+[`LICENSE`](https://github.com/CodeEditorLand/Common/tree/Current/LICENSE) file.
 
 ---
 
@@ -715,9 +714,9 @@ for a history of changes.
 
 ## Funding & Acknowledgements 🙏🏻
 
-**Land** 🏞️ is proud to be an open-source endeavor. Our journey is
-significantly supported by the organizations and projects that believe in the
-future of open-source software.
+**Land** 🏞️ is proud to be an open-source endeavor. Our journey is significantly
+supported by the organizations and projects that believe in the future of
+open-source software.
 
 This project is funded through
 [NGI0 Commons Fund](https://NLnet.NL/commonsfund), a fund established by

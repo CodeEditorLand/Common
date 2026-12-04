@@ -9,7 +9,10 @@ use serde_json::Value;
 use url::Url;
 
 use super::WorkspaceProvider::WorkspaceProvider;
-use crate::{Effect::ActionEffect::ActionEffect, Error::CommonError::CommonError};
+use crate::{
+	Effect::ActionEffect::ActionEffect,
+	Error::CommonError::CommonError,
+};
 
 /// Creates an effect that, when executed, will find files within the workspace
 /// based on include and exclude glob patterns.
@@ -45,7 +48,13 @@ pub fn FindFilesInWorkspace(
 
 		Box::pin(async move {
 			Provider
-				.FindFilesInWorkspace(IncludeClone, ExcludeClone, MaxResults, UseIgnoreFiles, FollowSymlinks)
+				.FindFilesInWorkspace(
+					IncludeClone,
+					ExcludeClone,
+					MaxResults,
+					UseIgnoreFiles,
+					FollowSymlinks,
+				)
 				.await
 		})
 	}))

@@ -5,7 +5,10 @@
 use std::sync::Arc;
 
 use super::SecretProvider::SecretProvider;
-use crate::{Effect::ActionEffect::ActionEffect, Error::CommonError::CommonError};
+use crate::{
+	Effect::ActionEffect::ActionEffect,
+	Error::CommonError::CommonError,
+};
 
 /// Creates an effect that, when executed, will store a secret in the host's
 /// secure storage (e.g., OS keychain).
@@ -33,6 +36,10 @@ pub fn StoreSecret(
 
 		let ValueClone = Value.clone();
 
-		Box::pin(async move { Provider.StoreSecret(ExtensionIdentifierClone, KeyClone, ValueClone).await })
+		Box::pin(async move {
+			Provider
+				.StoreSecret(ExtensionIdentifierClone, KeyClone, ValueClone)
+				.await
+		})
 	}))
 }

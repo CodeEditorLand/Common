@@ -13,8 +13,14 @@ use std::sync::Arc;
 
 use serde_json::Value;
 
-use super::{DTO::MessageSeverity::MessageSeverity, UserInterfaceProvider::UserInterfaceProvider};
-use crate::{Effect::ActionEffect::ActionEffect, Error::CommonError::CommonError};
+use super::{
+	DTO::MessageSeverity::MessageSeverity,
+	UserInterfaceProvider::UserInterfaceProvider,
+};
+use crate::{
+	Effect::ActionEffect::ActionEffect,
+	Error::CommonError::CommonError,
+};
 
 /// Creates an effect that, when executed, will display a message to the user
 /// with a given severity and a set of optional action buttons.
@@ -40,11 +46,17 @@ pub fn ShowMessage(
 
 	OptionsValue:Value,
 ) -> ActionEffect<Arc<dyn UserInterfaceProvider>, CommonError, Option<String>> {
-	ActionEffect::New(Arc::new(move |Provider:Arc<dyn UserInterfaceProvider>| {
-		let MessageClone = Message.clone();
+	ActionEffect::New(Arc::new(
+		move |Provider:Arc<dyn UserInterfaceProvider>| {
+			let MessageClone = Message.clone();
 
-		let OptionsClone = OptionsValue.clone();
+			let OptionsClone = OptionsValue.clone();
 
-		Box::pin(async move { Provider.ShowMessage(Severity, MessageClone, Some(OptionsClone)).await })
-	}))
+			Box::pin(async move {
+				Provider
+					.ShowMessage(Severity, MessageClone, Some(OptionsClone))
+					.await
+			})
+		},
+	))
 }

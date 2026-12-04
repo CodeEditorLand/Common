@@ -27,7 +27,9 @@ pub trait Requires<Capability:?Sized>: Environment {
 /// This is a crucial piece of ergonomics that allows code to call `.Require()`
 /// directly on a shared `Arc<TEnvironment>` reference without needing to
 /// dereference it first, simplifying effect implementation logic.
-impl<TEnvironment:Requires<Capability> + ?Sized, Capability:?Sized> Requires<Capability> for Arc<TEnvironment> {
+impl<TEnvironment:Requires<Capability> + ?Sized, Capability:?Sized>
+	Requires<Capability> for Arc<TEnvironment>
+{
 	/// Fulfills the requirement by dereferencing the `Arc` and calling the
 	/// `Require` method on the inner environment `TEnvironment`.
 	fn Require(&self) -> Arc<Capability> { (**self).Require() }

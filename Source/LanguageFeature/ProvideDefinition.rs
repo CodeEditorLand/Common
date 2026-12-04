@@ -11,17 +11,28 @@ use super::{
 	DTO::{LocationDTO::LocationDTO, PositionDTO::PositionDTO},
 	LanguageFeatureProviderRegistry::LanguageFeatureProviderRegistry,
 };
-use crate::{Effect::ActionEffect::ActionEffect, Error::CommonError::CommonError};
+use crate::{
+	Effect::ActionEffect::ActionEffect,
+	Error::CommonError::CommonError,
+};
 
 /// Creates an effect that, when executed, will request definition locations.
 pub fn ProvideDefinition(
 	DocumentURI:Url,
 
 	PositionDTO:PositionDTO,
-) -> ActionEffect<Arc<dyn LanguageFeatureProviderRegistry>, CommonError, Option<Vec<LocationDTO>>> {
-	ActionEffect::New(Arc::new(move |Registry:Arc<dyn LanguageFeatureProviderRegistry>| {
-		let DocumentURIClone = DocumentURI.clone();
+) -> ActionEffect<
+	Arc<dyn LanguageFeatureProviderRegistry>,
+	CommonError,
+	Option<Vec<LocationDTO>>,
+> {
+	ActionEffect::New(Arc::new(
+		move |Registry:Arc<dyn LanguageFeatureProviderRegistry>| {
+			let DocumentURIClone = DocumentURI.clone();
 
-		Box::pin(async move { Registry.ProvideDefinition(DocumentURIClone, PositionDTO).await })
-	}))
+			Box::pin(async move {
+				Registry.ProvideDefinition(DocumentURIClone, PositionDTO).await
+			})
+		},
+	))
 }

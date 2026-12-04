@@ -27,8 +27,8 @@ pub struct TransportConfig {
 	/// systems).
 	pub RetryJitterEnabled:bool,
 
-	/// Circuit breaker failure threshold (number of consecutive failures before
-	/// opening).
+	/// Circuit breaker failure threshold (number of consecutive failures
+	/// before opening).
 	pub CircuitBreakerFailureThreshold:u32,
 
 	/// Circuit breaker reset timeout (how long to wait before half-open).
@@ -163,26 +163,44 @@ impl TransportConfig {
 	}
 
 	/// Adds a transport-specific configuration override.
-	pub fn WithTransportConfiguration(mut self, TransportKind:TransportType, Configuration:serde_json::Value) -> Self {
+	pub fn WithTransportConfiguration(
+		mut self,
+
+		TransportKind:TransportType,
+
+		Configuration:serde_json::Value,
+	) -> Self {
 		self.TransportConfigurations.insert(TransportKind, Configuration);
 
 		self
 	}
 
 	/// Gets the transport-specific configuration for the given type, if any.
-	pub fn GetTransportConfiguration(&self, TransportKind:TransportType) -> Option<&serde_json::Value> {
+	pub fn GetTransportConfiguration(
+		&self,
+
+		TransportKind:TransportType,
+	) -> Option<&serde_json::Value> {
 		self.TransportConfigurations.get(&TransportKind)
 	}
 
 	/// Sets the allowed transport types for auto-selection.
-	pub fn WithAllowedTransports(mut self, Transports:Vec<TransportType>) -> Self {
+	pub fn WithAllowedTransports(
+		mut self,
+
+		Transports:Vec<TransportType>,
+	) -> Self {
 		self.AllowedTransports = Transports;
 
 		self
 	}
 
 	/// Adds a forbidden transport type.
-	pub fn AddForbiddenTransport(mut self, TransportKind:TransportType) -> Self {
+	pub fn AddForbiddenTransport(
+		mut self,
+
+		TransportKind:TransportType,
+	) -> Self {
 		self.ForbiddenTransports.push(TransportKind);
 
 		self
@@ -208,7 +226,11 @@ impl TransportConfig {
 
 	/// Gets the effective timeout for a request, considering request-specific
 	/// overrides.
-	pub fn EffectiveTimeout(&self, RequestTimeoutMilliseconds:Option<u64>) -> Duration {
+	pub fn EffectiveTimeout(
+		&self,
+
+		RequestTimeoutMilliseconds:Option<u64>,
+	) -> Duration {
 		RequestTimeoutMilliseconds
 			.map(Duration::from_millis)
 			.unwrap_or(self.DefaultTimeout)
@@ -219,7 +241,10 @@ impl TransportConfig {
 	pub fn EffectiveRetryDelay(&self, Attempt:u32) -> Duration {
 		let Multiplier = 1u32.checked_shl(Attempt.min(30)).unwrap_or(u32::MAX);
 
-		let mut Delay = self.RetryBaseDelay.checked_mul(Multiplier).unwrap_or(self.RetryMaximumDelay);
+		let mut Delay = self
+			.RetryBaseDelay
+			.checked_mul(Multiplier)
+			.unwrap_or(self.RetryMaximumDelay);
 
 		if Delay > self.RetryMaximumDelay {
 			Delay = self.RetryMaximumDelay;
@@ -235,7 +260,9 @@ impl TransportConfig {
 
 			let JitterAmount = Delay.as_millis() as f64 * 0.25;
 
-			let AdjustedMilliseconds = (Delay.as_millis() as f64 + JitterFraction * JitterAmount).max(1.0) as u64;
+			let AdjustedMilliseconds = (Delay.as_millis() as f64
+				+ JitterFraction * JitterAmount)
+				.max(1.0) as u64;
 
 			Delay = Duration::from_millis(AdjustedMilliseconds);
 		}
@@ -282,13 +309,15 @@ mod tests {
 
 		assert!(Configuration.IsAllowed(TransportType::Grpc));
 
-		let Configuration = Configuration.WithForbiddenTransport(TransportType::Grpc);
+		let Configuration =
+			Configuration.WithForbiddenTransport(TransportType::Grpc);
 
 		assert!(!Configuration.IsAllowed(TransportType::Grpc));
 
 		assert!(Configuration.IsAllowed(TransportType::Ipc));
 
-		let Configuration = Configuration.WithAllowedTransports(vec![TransportType::Ipc]);
+		let Configuration =
+			Configuration.WithAllowedTransports(vec![TransportType::Ipc]);
 
 		assert!(!Configuration.IsAllowed(TransportType::Grpc));
 
@@ -297,11 +326,18 @@ mod tests {
 
 	#[test]
 	fn TestEffectiveTimeout() {
-		let Configuration = TransportConfig::default().WithDefaultTimeout(Duration::from_secs(30));
+		let Configuration = TransportConfig::default()
+			.WithDefaultTimeout(Duration::from_secs(30));
 
-		assert_eq!(Configuration.EffectiveTimeout(None), Duration::from_secs(30));
+		assert_eq!(
+			Configuration.EffectiveTimeout(None),
+			Duration::from_secs(30)
+		);
 
-		assert_eq!(Configuration.EffectiveTimeout(Some(5000)), Duration::from_millis(5000));
+		assert_eq!(
+			Configuration.EffectiveTimeout(Some(5000)),
+			Duration::from_millis(5000)
+		);
 	}
 
 	#[test]
@@ -311,12 +347,24 @@ mod tests {
 			.WithRetryMaximumDelay(Duration::from_secs(10))
 			.WithRetryJitter(false);
 
-		assert_eq!(Configuration.EffectiveRetryDelay(0), Duration::from_millis(100));
+		assert_eq!(
+			Configuration.EffectiveRetryDelay(0),
+			Duration::from_millis(100)
+		);
 
-		assert_eq!(Configuration.EffectiveRetryDelay(1), Duration::from_millis(200));
+		assert_eq!(
+			Configuration.EffectiveRetryDelay(1),
+			Duration::from_millis(200)
+		);
 
-		assert_eq!(Configuration.EffectiveRetryDelay(2), Duration::from_millis(400));
+		assert_eq!(
+			Configuration.EffectiveRetryDelay(2),
+			Duration::from_millis(400)
+		);
 
-		assert_eq!(Configuration.EffectiveRetryDelay(10), Duration::from_secs(10));
+		assert_eq!(
+			Configuration.EffectiveRetryDelay(10),
+			Duration::from_secs(10)
+		);
 	}
 }

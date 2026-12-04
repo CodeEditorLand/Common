@@ -5,7 +5,10 @@
 use std::sync::Arc;
 
 use super::OutputChannelManager::OutputChannelManager;
-use crate::{Effect::ActionEffect::ActionEffect, Error::CommonError::CommonError};
+use crate::{
+	Effect::ActionEffect::ActionEffect,
+	Error::CommonError::CommonError,
+};
 
 /// Creates an effect that, when executed, will reveal (open and focus) the
 /// specified output channel in the user interface.
@@ -26,6 +29,8 @@ pub fn RevealOutputChannel(
 	ActionEffect::New(Arc::new(move |Manager:Arc<dyn OutputChannelManager>| {
 		let IdentifierClone = ChannelIdentifier.clone();
 
-		Box::pin(async move { Manager.Reveal(IdentifierClone, PreserveFocus).await })
+		Box::pin(
+			async move { Manager.Reveal(IdentifierClone, PreserveFocus).await },
+		)
 	}))
 }

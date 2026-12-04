@@ -10,13 +10,19 @@ pub mod URLSerializationHelper {
 	use serde::{self, Deserialize, Deserializer, Serializer};
 	use url::Url;
 
-	pub fn serialize<S>(URLInstance:&Url, SerializerInstance:S) -> Result<S::Ok, S::Error>
+	pub fn serialize<S>(
+		URLInstance:&Url,
+
+		SerializerInstance:S,
+	) -> Result<S::Ok, S::Error>
 	where
 		S: Serializer, {
 		SerializerInstance.serialize_str(URLInstance.as_str())
 	}
 
-	pub fn deserialize<'de, D>(DeserializerInstance:D) -> Result<Url, D::Error>
+	pub fn deserialize<'de, D>(
+		DeserializerInstance:D,
+	) -> Result<Url, D::Error>
 	where
 		D: Deserializer<'de>, {
 		let StringValue = String::deserialize(DeserializerInstance)?;

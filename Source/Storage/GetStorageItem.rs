@@ -22,7 +22,10 @@ use std::sync::Arc;
 use serde_json::Value;
 
 use super::StorageProvider::StorageProvider;
-use crate::{Effect::ActionEffect::ActionEffect, Error::CommonError::CommonError};
+use crate::{
+	Effect::ActionEffect::ActionEffect,
+	Error::CommonError::CommonError,
+};
 
 /// Creates an effect that, when executed, will retrieve an item from either
 /// global or workspace-scoped Memento storage.
@@ -39,12 +42,17 @@ use crate::{Effect::ActionEffect::ActionEffect, Error::CommonError::CommonError}
 /// # Returns
 /// An `ActionEffect` that resolves with an `Option<Value>`, containing the
 /// retrieved value or `None` if the key does not exist.
-pub fn GetStorageItem(TargetObjectValue:Value) -> ActionEffect<Arc<dyn StorageProvider>, CommonError, Option<Value>> {
+pub fn GetStorageItem(
+	TargetObjectValue:Value,
+) -> ActionEffect<Arc<dyn StorageProvider>, CommonError, Option<Value>> {
 	ActionEffect::New(Arc::new(move |Provider:Arc<dyn StorageProvider>| {
 		let TargetObjectClone = TargetObjectValue.clone();
 
 		Box::pin(async move {
-			let IsGlobal = TargetObjectClone.get("Scope").and_then(Value::as_bool).unwrap_or(false);
+			let IsGlobal = TargetObjectClone
+				.get("Scope")
+				.and_then(Value::as_bool)
+				.unwrap_or(false);
 
 			let KeyString = TargetObjectClone
 				.get("Key")
@@ -53,7 +61,8 @@ pub fn GetStorageItem(TargetObjectValue:Value) -> ActionEffect<Arc<dyn StoragePr
 					CommonError::InvalidArgument {
 						ArgumentName:"TargetObject.Key".to_string(),
 
-						Reason:"Expected a 'Key' string field in TargetObject.".to_string(),
+						Reason:"Expected a 'Key' string field in TargetObject."
+							.to_string(),
 					}
 				})?
 				.to_string();

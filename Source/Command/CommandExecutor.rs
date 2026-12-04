@@ -6,7 +6,10 @@
 use async_trait::async_trait;
 use serde_json::Value;
 
-use crate::{Environment::Environment::Environment, Error::CommonError::CommonError};
+use crate::{
+	Environment::Environment::Environment,
+	Error::CommonError::CommonError,
+};
 
 /// An abstract service contract for an environment component that can execute
 /// and manage commands within the application.
@@ -28,7 +31,13 @@ pub trait CommandExecutor: Environment + Send + Sync {
 	///
 	/// A `Result` containing the command's return value as a
 	/// `serde_json::Value` on success, or a `CommonError` on failure.
-	async fn ExecuteCommand(&self, CommandIdentifier:String, Argument:Value) -> Result<Value, CommonError>;
+	async fn ExecuteCommand(
+		&self,
+
+		CommandIdentifier:String,
+
+		Argument:Value,
+	) -> Result<Value, CommonError>;
 
 	/// Registers a command that is implemented in an external sidecar process.
 	///
@@ -37,10 +46,22 @@ pub trait CommandExecutor: Environment + Send + Sync {
 	/// * `SideCarIdentifier`: The unique ID of the sidecar where the command
 	///   logic resides.
 	/// * `CommandIdentifier`: The unique ID of the command being registered.
-	async fn RegisterCommand(&self, SideCarIdentifier:String, CommandIdentifier:String) -> Result<(), CommonError>;
+	async fn RegisterCommand(
+		&self,
+
+		SideCarIdentifier:String,
+
+		CommandIdentifier:String,
+	) -> Result<(), CommonError>;
 
 	/// Unregisters a previously registered command.
-	async fn UnregisterCommand(&self, SideCarIdentifier:String, CommandIdentifier:String) -> Result<(), CommonError>;
+	async fn UnregisterCommand(
+		&self,
+
+		SideCarIdentifier:String,
+
+		CommandIdentifier:String,
+	) -> Result<(), CommonError>;
 
 	/// Retrieves a list of all currently registered command identifiers.
 	async fn GetAllCommands(&self) -> Result<Vec<String>, CommonError>;

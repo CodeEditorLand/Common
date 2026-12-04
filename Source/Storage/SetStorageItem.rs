@@ -22,7 +22,10 @@ use std::sync::Arc;
 use serde_json::Value;
 
 use super::StorageProvider::StorageProvider;
-use crate::{Effect::ActionEffect::ActionEffect, Error::CommonError::CommonError};
+use crate::{
+	Effect::ActionEffect::ActionEffect,
+	Error::CommonError::CommonError,
+};
 
 /// Creates an effect that, when executed, will set or update an item in either
 /// global or workspace-scoped Memento storage.
@@ -51,7 +54,10 @@ pub fn SetStorageItem(
 		let ValueToSetClone = ValueToSet.clone();
 
 		Box::pin(async move {
-			let IsGlobal = TargetObjectClone.get("Scope").and_then(Value::as_bool).unwrap_or(false);
+			let IsGlobal = TargetObjectClone
+				.get("Scope")
+				.and_then(Value::as_bool)
+				.unwrap_or(false);
 
 			let Key = TargetObjectClone
 				.get("Key")
@@ -60,13 +66,18 @@ pub fn SetStorageItem(
 					CommonError::InvalidArgument {
 						ArgumentName:"TargetObject.Key".to_string(),
 
-						Reason:"Expected a 'Key' string field in TargetObject.".to_string(),
+						Reason:"Expected a 'Key' string field in TargetObject."
+							.to_string(),
 					}
 				})?
 				.to_string();
 
 			// A JSON null from the caller signals deletion to the provider.
-			let ValueToStore = if ValueToSetClone.is_null() { None } else { Some(ValueToSetClone) };
+			let ValueToStore = if ValueToSetClone.is_null() {
+				None
+			} else {
+				Some(ValueToSetClone)
+			};
 
 			Provider.UpdateStorageValue(IsGlobal, Key, ValueToStore).await
 		})

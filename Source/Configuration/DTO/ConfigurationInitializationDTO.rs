@@ -19,8 +19,8 @@ pub struct ConfigurationInitializationDTO {
 	/// correct order of precedence. This is the "effective" configuration.
 	pub Effective:Value,
 
-	/// The default values for all configurations, as defined by the application
-	/// and its extensions.
+	/// The default values for all configurations, as defined by the
+	/// application and its extensions.
 	pub Defaults:Value,
 
 	/// User-level settings, typically from a global `settings.json` file.

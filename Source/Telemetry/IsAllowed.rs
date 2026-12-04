@@ -9,7 +9,9 @@ use crate::Telemetry::Configuration;
 
 static CACHED:OnceLock<Configuration::Configuration> = OnceLock::new();
 
-fn Get() -> &'static Configuration::Configuration { CACHED.get_or_init(Configuration::Fn) }
+fn Get() -> &'static Configuration::Configuration {
+	CACHED.get_or_init(Configuration::Fn)
+}
 
 /// Returns `true` if the PostHog pipe is enabled (debug build + `Capture`
 /// + `Report` + non-empty API key).

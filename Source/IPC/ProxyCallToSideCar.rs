@@ -8,7 +8,10 @@ use std::sync::Arc;
 use serde_json::Value;
 
 use super::IPCProvider::IPCProvider;
-use crate::{Effect::ActionEffect::ActionEffect, Error::CommonError::CommonError};
+use crate::{
+	Effect::ActionEffect::ActionEffect,
+	Error::CommonError::CommonError,
+};
 
 /// Creates an effect that proxies an RPC call to a specified target sidecar.
 /// This is a powerful utility for scenarios where the host application
@@ -45,12 +48,15 @@ pub fn ProxyCallToSideCar(
 					CommonError::InvalidArgument {
 						ArgumentName:"CallData.Method".to_string(),
 
-						Reason:"Expected a 'Method' string field in CallData for proxying.".to_string(),
+						Reason:"Expected a 'Method' string field in CallData \
+						        for proxying."
+							.to_string(),
 					}
 				})?
 				.to_string();
 
-			let ParametersValue = CallDataClone.get("Parameters").cloned().unwrap_or(Value::Null);
+			let ParametersValue =
+				CallDataClone.get("Parameters").cloned().unwrap_or(Value::Null);
 
 			// Using a default timeout here; a real implementation might make
 			// this configurable by extracting it from the CallData
@@ -58,7 +64,12 @@ pub fn ProxyCallToSideCar(
 			let DefaultTimeoutMilliseconds = 30000;
 
 			Provider
-				.SendRequestToSideCar(TargetIdentifierClone, MethodString, ParametersValue, DefaultTimeoutMilliseconds)
+				.SendRequestToSideCar(
+					TargetIdentifierClone,
+					MethodString,
+					ParametersValue,
+					DefaultTimeoutMilliseconds,
+				)
 				.await
 		})
 	}))

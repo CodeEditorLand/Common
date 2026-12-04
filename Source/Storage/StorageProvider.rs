@@ -6,7 +6,10 @@
 use async_trait::async_trait;
 use serde_json::Value;
 
-use crate::{Environment::Environment::Environment, Error::CommonError::CommonError};
+use crate::{
+	Environment::Environment::Environment,
+	Error::CommonError::CommonError,
+};
 
 /// An abstract service contract for an environment component that provides
 /// persistent key-value storage, similar to VS Code's Memento API.
@@ -27,7 +30,13 @@ pub trait StorageProvider: Environment + Send + Sync {
 	/// A `Result` containing an `Option<Value>`. It resolves to
 	/// `Ok(Some(Value))` if the key exists, `Ok(None)` if it does not, or an
 	/// `Err` on failure (e.g., I/O error).
-	async fn GetStorageValue(&self, IsGlobalScope:bool, Key:&str) -> Result<Option<Value>, CommonError>;
+	async fn GetStorageValue(
+		&self,
+
+		IsGlobalScope:bool,
+
+		Key:&str,
+	) -> Result<Option<Value>, CommonError>;
 
 	/// Updates or stores a value in storage for a given key and scope.
 	///
@@ -49,8 +58,18 @@ pub trait StorageProvider: Environment + Send + Sync {
 	) -> Result<(), CommonError>;
 
 	/// Retrieves the entire storage state for a given scope.
-	async fn GetAllStorage(&self, IsGlobalScope:bool) -> Result<Value, CommonError>;
+	async fn GetAllStorage(
+		&self,
+
+		IsGlobalScope:bool,
+	) -> Result<Value, CommonError>;
 
 	/// Overwrites the entire storage state for a given scope with a new state.
-	async fn SetAllStorage(&self, IsGlobalScope:bool, FullState:Value) -> Result<(), CommonError>;
+	async fn SetAllStorage(
+		&self,
+
+		IsGlobalScope:bool,
+
+		FullState:Value,
+	) -> Result<(), CommonError>;
 }

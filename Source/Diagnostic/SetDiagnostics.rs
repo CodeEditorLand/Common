@@ -8,7 +8,10 @@ use std::sync::Arc;
 use serde_json::Value;
 
 use super::DiagnosticManager::DiagnosticManager;
-use crate::{Effect::ActionEffect::ActionEffect, Error::CommonError::CommonError};
+use crate::{
+	Effect::ActionEffect::ActionEffect,
+	Error::CommonError::CommonError,
+};
 
 /// Creates an effect that, when executed, will set or update diagnostics for a
 /// given owner. This is the primary way extensions report problems to the host.
@@ -36,6 +39,8 @@ pub fn SetDiagnostics(
 
 		let EntriesClone = EntriesDTOValue.clone();
 
-		Box::pin(async move { Manager.SetDiagnostics(OwnerClone, EntriesClone).await })
+		Box::pin(async move {
+			Manager.SetDiagnostics(OwnerClone, EntriesClone).await
+		})
 	}))
 }

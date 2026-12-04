@@ -8,7 +8,10 @@ use std::sync::Arc;
 use serde_json::Value;
 
 use super::IPCProvider::IPCProvider;
-use crate::{Effect::ActionEffect::ActionEffect, Error::CommonError::CommonError};
+use crate::{
+	Effect::ActionEffect::ActionEffect,
+	Error::CommonError::CommonError,
+};
 
 /// Creates an effect that, when executed, will send a fire-and-forget
 /// notification to a specified sidecar process.
@@ -43,7 +46,11 @@ pub fn SendNotificationToSideCar(
 
 		Box::pin(async move {
 			Provider
-				.SendNotificationToSideCar(SideCarIdentifierClone, MethodClone, ParametersClone)
+				.SendNotificationToSideCar(
+					SideCarIdentifierClone,
+					MethodClone,
+					ParametersClone,
+				)
 				.await
 		})
 	}))

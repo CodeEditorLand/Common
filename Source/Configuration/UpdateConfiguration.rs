@@ -17,9 +17,15 @@ use serde_json::Value;
 
 use super::{
 	ConfigurationProvider::ConfigurationProvider,
-	DTO::{ConfigurationOverridesDTO::ConfigurationOverridesDTO, ConfigurationTarget::ConfigurationTarget},
+	DTO::{
+		ConfigurationOverridesDTO::ConfigurationOverridesDTO,
+		ConfigurationTarget::ConfigurationTarget,
+	},
 };
-use crate::{Effect::ActionEffect::ActionEffect, Error::CommonError::CommonError};
+use crate::{
+	Effect::ActionEffect::ActionEffect,
+	Error::CommonError::CommonError,
+};
 
 /// Creates an effect that, when executed, will update a configuration value at
 /// a specific key and target scope (e.g., User or Workspace settings).
@@ -51,45 +57,59 @@ pub fn UpdateConfiguration(
 
 	ScopeToLanguage:Option<bool>,
 ) -> ActionEffect<Arc<dyn ConfigurationProvider>, CommonError, ()> {
-	ActionEffect::New(Arc::new(move |Provider:Arc<dyn ConfigurationProvider>| {
-		let KeyClone = Key.clone();
+	ActionEffect::New(Arc::new(
+		move |Provider:Arc<dyn ConfigurationProvider>| {
+			let KeyClone = Key.clone();
 
-		let ValueToSetClone = ValueToSet.clone();
+			let ValueToSetClone = ValueToSet.clone();
 
-		let OverridesValueClone = OverridesValue.clone();
+			let OverridesValueClone = OverridesValue.clone();
 
-		let ScopeToLanguageClone = ScopeToLanguage;
+			let ScopeToLanguageClone = ScopeToLanguage;
 
-		Box::pin(async move {
-			// Deserialize the integer target into the enum.
-			let TargetParsed:ConfigurationTarget =
-				serde_json::from_value(Value::from(TargetAsU32)).map_err(|Error| {
+			Box::pin(async move {
+				// Deserialize the integer target into the enum.
+				let TargetParsed:ConfigurationTarget = serde_json::from_value(
+					Value::from(TargetAsU32),
+				)
+				.map_err(|Error| {
 					CommonError::InvalidArgument {
 						ArgumentName:"Target".to_string(),
 
-						Reason:format!("Failed to parse ConfigurationTarget from u32 {}: {}", TargetAsU32, Error),
+						Reason:format!(
+							"Failed to parse ConfigurationTarget from u32 {}: \
+							 {}",
+							TargetAsU32, Error
+						),
 					}
 				})?;
 
-			// Deserialize the overrides DTO.
-			let OverridesParsed:ConfigurationOverridesDTO =
-				serde_json::from_value(OverridesValueClone).map_err(|Error| {
-					CommonError::InvalidArgument {
-						ArgumentName:"OverridesValue".to_string(),
+				// Deserialize the overrides DTO.
+				let OverridesParsed:ConfigurationOverridesDTO =
+					serde_json::from_value(OverridesValueClone).map_err(
+						|Error| {
+							CommonError::InvalidArgument {
+								ArgumentName:"OverridesValue".to_string(),
 
-						Reason:format!("Failed to parse ConfigurationOverridesDTO: {}", Error),
-					}
-				})?;
+								Reason:format!(
+									"Failed to parse \
+									 ConfigurationOverridesDTO: {}",
+									Error
+								),
+							}
+						},
+					)?;
 
-			Provider
-				.UpdateConfigurationValue(
-					KeyClone,
-					ValueToSetClone,
-					TargetParsed,
-					OverridesParsed,
-					ScopeToLanguageClone,
-				)
-				.await
-		})
-	}))
+				Provider
+					.UpdateConfigurationValue(
+						KeyClone,
+						ValueToSetClone,
+						TargetParsed,
+						OverridesParsed,
+						ScopeToLanguageClone,
+					)
+					.await
+			})
+		},
+	))
 }

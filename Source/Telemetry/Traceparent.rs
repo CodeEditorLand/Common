@@ -74,17 +74,23 @@ pub fn Parse(Header:&str) -> Option<Decoded> {
 		return None;
 	}
 
-	if Parts[1].len() != 32 || !Parts[1].chars().all(|C| C.is_ascii_hexdigit()) {
+	if Parts[1].len() != 32 || !Parts[1].chars().all(|C| C.is_ascii_hexdigit())
+	{
 		return None;
 	}
 
-	if Parts[2].len() != 16 || !Parts[2].chars().all(|C| C.is_ascii_hexdigit()) {
+	if Parts[2].len() != 16 || !Parts[2].chars().all(|C| C.is_ascii_hexdigit())
+	{
 		return None;
 	}
 
 	let Sampled = Parts[3] == SAMPLED_FLAG || Parts[3] == "01";
 
-	Some(Decoded { TraceId:Parts[1].to_string(), ParentSpanId:Parts[2].to_string(), Sampled })
+	Some(Decoded {
+		TraceId:Parts[1].to_string(),
+		ParentSpanId:Parts[2].to_string(),
+		Sampled,
+	})
 }
 
 /// Bridge to `EmitOTLPSpan::TraceId`. Public so callers wanting to
@@ -133,6 +139,9 @@ mod tests {
 
 		assert!(Parse("00-tooshort-00f067aa0ba902b7-01").is_none());
 
-		assert!(Parse("01-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01").is_none());
+		assert!(
+			Parse("01-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01")
+				.is_none()
+		);
 	}
 }

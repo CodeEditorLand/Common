@@ -14,7 +14,10 @@ use async_trait::async_trait;
 use serde_json::Value;
 use url::Url;
 
-use crate::{Environment::Environment::Environment, Error::CommonError::CommonError};
+use crate::{
+	Environment::Environment::Environment,
+	Error::CommonError::CommonError,
+};
 
 /// An abstract service contract for an environment component that can manage
 /// the registration and resolution of custom, Webview-based editors.
@@ -26,13 +29,23 @@ pub trait CustomEditorProvider: Environment + Send + Sync {
 	/// * `ViewType`: A unique identifier for the custom editor.
 	/// * `OptionsValue`: A DTO containing options, including file patterns and
 	///   webview options.
-	async fn RegisterCustomEditorProvider(&self, ViewType:String, OptionsValue:Value) -> Result<(), CommonError>;
+	async fn RegisterCustomEditorProvider(
+		&self,
+
+		ViewType:String,
+
+		OptionsValue:Value,
+	) -> Result<(), CommonError>;
 
 	/// Unregisters a previously registered custom editor provider.
 	///
 	/// # Parameters
 	/// * `ViewType`: The identifier of the provider to unregister.
-	async fn UnregisterCustomEditorProvider(&self, ViewType:String) -> Result<(), CommonError>;
+	async fn UnregisterCustomEditorProvider(
+		&self,
+
+		ViewType:String,
+	) -> Result<(), CommonError>;
 
 	/// A notification sent from the extension host (`Cocoon`) to the main host
 	/// (`Mountain`) when a custom document is saved by the user in the UI.
@@ -40,7 +53,13 @@ pub trait CustomEditorProvider: Environment + Send + Sync {
 	/// # Parameters
 	/// * `ViewType`: The identifier of the custom editor.
 	/// * `ResourceURI`: The URI of the document being saved.
-	async fn OnSaveCustomDocument(&self, ViewType:String, ResourceURI:Url) -> Result<(), CommonError>;
+	async fn OnSaveCustomDocument(
+		&self,
+
+		ViewType:String,
+
+		ResourceURI:Url,
+	) -> Result<(), CommonError>;
 
 	/// A request sent from the main host (`Mountain`) to the extension host
 	/// (`Cocoon`) to resolve the content for a custom editor.

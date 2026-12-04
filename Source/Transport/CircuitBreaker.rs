@@ -19,7 +19,15 @@ pub struct CircuitBreakerConfiguration {
 }
 
 impl Default for CircuitBreakerConfiguration {
-	fn default() -> Self { Self { FailureThreshold:5, ResetTimeout:Duration::from_secs(60), SuccessThreshold:2 } }
+	fn default() -> Self {
+		Self {
+			FailureThreshold:5,
+
+			ResetTimeout:Duration::from_secs(60),
+
+			SuccessThreshold:2,
+		}
+	}
 }
 
 /// Circuit breaker that wraps a transport to add fault-tolerance.

@@ -30,14 +30,26 @@ pub trait TransportStrategy: Send + Sync {
 	async fn Disconnect(&mut self) -> Result<(), TransportError>;
 
 	/// Sends a request and waits for a response.
-	async fn SendRequest(&mut self, Request:UnifiedRequest) -> Result<UnifiedResponse, TransportError>;
+	async fn SendRequest(
+		&mut self,
+
+		Request:UnifiedRequest,
+	) -> Result<UnifiedResponse, TransportError>;
 
 	/// Sends a notification (fire-and-forget message).
-	async fn SendNotification(&mut self, Notification:UnifiedRequest) -> Result<(), TransportError>;
+	async fn SendNotification(
+		&mut self,
+
+		Notification:UnifiedRequest,
+	) -> Result<(), TransportError>;
 
 	/// Creates a stream of events from the transport.
-	fn StreamEvents(&self)
-	-> std::result::Result<futures::stream::BoxStream<'static, UnifiedResponse>, TransportError>;
+	fn StreamEvents(
+		&self,
+	) -> std::result::Result<
+		futures::stream::BoxStream<'static, UnifiedResponse>,
+		TransportError,
+	>;
 
 	/// Checks if the transport is currently connected.
 	fn IsConnected(&self) -> bool;
@@ -204,7 +216,8 @@ impl TransportMetrics {
 
 	/// Records a request latency sample.
 	pub fn RecordLatency(&mut self, LatencyMilliseconds:f64) {
-		let (Count, Sum, SumSquared) = self.LatencyMillisecondsHistogram.get_or_insert((0, 0.0, 0.0));
+		let (Count, Sum, SumSquared) =
+			self.LatencyMillisecondsHistogram.get_or_insert((0, 0.0, 0.0));
 
 		*Count += 1;
 		*Sum += LatencyMilliseconds;
@@ -352,12 +365,26 @@ mod tests {
 
 	#[test]
 	fn TestErrorRecommendedDelays() {
-		assert_eq!(TransportErrorCode::ConnectionFailed.RecommendedRetryDelayMilliseconds(), 1000);
+		assert_eq!(
+			TransportErrorCode::ConnectionFailed
+				.RecommendedRetryDelayMilliseconds(),
+			1000
+		);
 
-		assert_eq!(TransportErrorCode::Timeout.RecommendedRetryDelayMilliseconds(), 500);
+		assert_eq!(
+			TransportErrorCode::Timeout.RecommendedRetryDelayMilliseconds(),
+			500
+		);
 
-		assert_eq!(TransportErrorCode::RateLimited.RecommendedRetryDelayMilliseconds(), 2000);
+		assert_eq!(
+			TransportErrorCode::RateLimited.RecommendedRetryDelayMilliseconds(),
+			2000
+		);
 
-		assert_eq!(TransportErrorCode::InvalidRequest.RecommendedRetryDelayMilliseconds(), 0);
+		assert_eq!(
+			TransportErrorCode::InvalidRequest
+				.RecommendedRetryDelayMilliseconds(),
+			0
+		);
 	}
 }

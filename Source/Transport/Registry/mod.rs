@@ -11,9 +11,16 @@ use std::{
 };
 
 use super::{
-	Common::{DefaultTransportTypeDetector, TransportType, TransportTypeDetector},
+	Common::{
+		DefaultTransportTypeDetector,
+		TransportType,
+		TransportTypeDetector,
+	},
 	TransportError::TransportError,
-	TransportStrategy::{TransportMetrics, TransportStrategy as CommonTransportStrategy},
+	TransportStrategy::{
+		TransportMetrics,
+		TransportStrategy as CommonTransportStrategy,
+	},
 };
 
 /// Selection strategy for automatic transport selection.
@@ -36,8 +43,14 @@ impl TransportSelector {
 	}
 
 	/// Creates a new `TransportSelector` with custom environment detector.
-	pub fn WithDetector(Detector:Box<dyn TransportTypeDetector + Send + Sync>) -> Self {
-		Self { EnvironmentDetector:Detector, PriorityOrder:Self::DefaultPriorityOrder() }
+	pub fn WithDetector(
+		Detector:Box<dyn TransportTypeDetector + Send + Sync>,
+	) -> Self {
+		Self {
+			EnvironmentDetector:Detector,
+
+			PriorityOrder:Self::DefaultPriorityOrder(),
+		}
 	}
 
 	/// Gets the default priority order based on environment.
@@ -62,7 +75,11 @@ impl TransportSelector {
 	}
 
 	/// Selects the best transport based on context and capabilities.
-	pub fn SelectBest(&self, Context:&TransportContext) -> Result<String, TransportError> {
+	pub fn SelectBest(
+		&self,
+
+		Context:&TransportContext,
+	) -> Result<String, TransportError> {
 		let mut Candidates = Vec::new();
 
 		for TransportKind in self.PriorityOrder.iter() {
@@ -84,14 +101,26 @@ impl TransportSelector {
 		Candidates
 			.first()
 			.map(|(TransportKind, _)| TransportKind.AsString().to_string())
-			.ok_or_else(|| TransportError::NotFound("No suitable transport available for current context"))
+			.ok_or_else(|| {
+				TransportError::NotFound(
+					"No suitable transport available for current context",
+				)
+			})
 	}
 
 	/// Calculates a suitability score for a transport given the context.
-	fn CalculateScore(&self, TransportKind:TransportType, Context:&TransportContext) -> f64 {
+	fn CalculateScore(
+		&self,
+
+		TransportKind:TransportType,
+
+		Context:&TransportContext,
+	) -> f64 {
 		let mut Score = 0.0;
 
-		if let Some(Position) = self.PriorityOrder.iter().position(|Kind| *Kind == TransportKind) {
+		if let Some(Position) =
+			self.PriorityOrder.iter().position(|Kind| *Kind == TransportKind)
+		{
 			Score += (self.PriorityOrder.len() - Position) as f64 * 10.0;
 		}
 
@@ -162,7 +191,8 @@ impl TransportSelector {
 		};
 
 		if let Some(MaximumLatency) = Requirements.MaximumLatencyMilliseconds {
-			let EstimatedLatency = self.EstimateLatencyMilliseconds(TransportKind);
+			let EstimatedLatency =
+				self.EstimateLatencyMilliseconds(TransportKind);
 
 			if EstimatedLatency <= MaximumLatency {
 				Score += 20.0;
@@ -213,9 +243,20 @@ impl TransportContext {
 
 		ConstraintsInfo:TransportConstraints,
 	) -> Self {
-		let AvailableTransports = DefaultTransportTypeDetector::list_available_transports().into_iter().collect();
+		let AvailableTransports =
+			DefaultTransportTypeDetector::list_available_transports()
+				.into_iter()
+				.collect();
 
-		Self { EnvironmentInfo, RequirementsInfo, ConstraintsInfo, AvailableTransports }
+		Self {
+			EnvironmentInfo,
+
+			RequirementsInfo,
+
+			ConstraintsInfo,
+
+			AvailableTransports,
+		}
 	}
 
 	/// Detects the current environment and creates a context with default
@@ -234,7 +275,9 @@ impl TransportContext {
 	pub fn Environment(&self) -> &EnvironmentInfo { &self.EnvironmentInfo }
 
 	/// Gets the transport requirements.
-	pub fn Requirements(&self) -> &TransportRequirements { &self.RequirementsInfo }
+	pub fn Requirements(&self) -> &TransportRequirements {
+		&self.RequirementsInfo
+	}
 
 	/// Gets the transport constraints.
 	pub fn Constraints(&self) -> &TransportConstraints { &self.ConstraintsInfo }
@@ -258,7 +301,11 @@ impl TransportContext {
 	}
 
 	/// Sets custom available transports (for testing or override).
-	pub fn WithAvailableTransports(mut self, Transports:Vec<TransportType>) -> Self {
+	pub fn WithAvailableTransports(
+		mut self,
+
+		Transports:Vec<TransportType>,
+	) -> Self {
 		self.AvailableTransports = Transports.into_iter().collect();
 
 		self
@@ -283,7 +330,15 @@ pub struct EnvironmentInfo {
 
 impl EnvironmentInfo {
 	/// Creates a new environment info.
-	pub fn New(Platform:Platform, IsWeb:bool, IsDesktop:bool, BrowserCapabilities:Option<BrowserCapabilities>) -> Self {
+	pub fn New(
+		Platform:Platform,
+
+		IsWeb:bool,
+
+		IsDesktop:bool,
+
+		BrowserCapabilities:Option<BrowserCapabilities>,
+	) -> Self {
 		Self { Platform, IsWeb, IsDesktop, BrowserCapabilities }
 	}
 }
@@ -316,7 +371,11 @@ impl Platform {
 		#[cfg(target_os = "linux")]
 		return Self::Linux;
 
-		#[cfg(all(not(target_os = "windows"), not(target_os = "macos"), not(target_os = "linux")))]
+		#[cfg(all(
+			not(target_os = "windows"),
+			not(target_os = "macos"),
+			not(target_os = "linux")
+		))]
 		return Self::Unknown;
 	}
 }
@@ -455,7 +514,15 @@ pub struct TransportRegistry {
 
 impl TransportRegistry {
 	/// Creates a new, empty transport registry.
-	pub fn New() -> Self { Self { Transports:HashMap::new(), Active:None, Selector:TransportSelector::New() } }
+	pub fn New() -> Self {
+		Self {
+			Transports:HashMap::new(),
+
+			Active:None,
+
+			Selector:TransportSelector::New(),
+		}
+	}
 
 	/// Creates a new registry with a custom selector.
 	pub fn WithSelector(Selector:TransportSelector) -> Self {
@@ -463,14 +530,24 @@ impl TransportRegistry {
 	}
 
 	/// Registers a new transport with the registry.
-	pub fn Register(&mut self, Name:String, Transport:Arc<dyn CommonTransportStrategy>) {
+	pub fn Register(
+		&mut self,
+
+		Name:String,
+
+		Transport:Arc<dyn CommonTransportStrategy>,
+	) {
 		log::info!("Registering transport: {}", Name);
 
 		self.Transports.insert(Name, Transport);
 	}
 
 	/// Unregisters a transport from the registry.
-	pub async fn Unregister(&mut self, Name:&str) -> Result<(), TransportError> {
+	pub async fn Unregister(
+		&mut self,
+
+		Name:&str,
+	) -> Result<(), TransportError> {
 		let TransportOption = self.Transports.remove(Name);
 
 		if let Some(_Transport) = TransportOption {
@@ -481,14 +558,20 @@ impl TransportRegistry {
 
 			Ok(())
 		} else {
-			Err(TransportError::NotFound(format!("Transport '{}' not found", Name)))
+			Err(TransportError::NotFound(format!(
+				"Transport '{}' not found",
+				Name
+			)))
 		}
 	}
 
 	/// Selects a transport by name as the active transport.
 	pub async fn Select(&mut self, Name:&str) -> Result<(), TransportError> {
 		if !self.Transports.contains_key(Name) {
-			return Err(TransportError::NotFound(format!("Transport '{}' not found", Name)));
+			return Err(TransportError::NotFound(format!(
+				"Transport '{}' not found",
+				Name
+			)));
 		}
 
 		log::info!("Selecting transport: {}", Name);
@@ -499,7 +582,11 @@ impl TransportRegistry {
 	}
 
 	/// Automatically selects the best transport based on the provided context.
-	pub async fn AutoSelect(&mut self, Context:&TransportContext) -> Result<String, TransportError> {
+	pub async fn AutoSelect(
+		&mut self,
+
+		Context:&TransportContext,
+	) -> Result<String, TransportError> {
 		let SelectedName = self.Selector.SelectBest(Context)?;
 
 		self.Select(&SelectedName).await?;
@@ -513,10 +600,14 @@ impl TransportRegistry {
 	}
 
 	/// Gets a specific transport by name.
-	pub fn Get(&self, Name:&str) -> Option<Arc<dyn CommonTransportStrategy>> { self.Transports.get(Name).cloned() }
+	pub fn Get(&self, Name:&str) -> Option<Arc<dyn CommonTransportStrategy>> {
+		self.Transports.get(Name).cloned()
+	}
 
 	/// Lists all registered transport names.
-	pub fn List(&self) -> Vec<String> { self.Transports.keys().cloned().collect() }
+	pub fn List(&self) -> Vec<String> {
+		self.Transports.keys().cloned().collect()
+	}
 
 	/// Checks if a transport with the given name is registered.
 	pub fn Has(&self, Name:&str) -> bool { self.Transports.contains_key(Name) }
@@ -547,17 +638,25 @@ impl TransportRegistry {
 	pub fn ActiveName(&self) -> Option<&str> { self.Active.as_deref() }
 
 	/// Sets the selector to use for auto-selection.
-	pub fn SetSelector(&mut self, Selector:TransportSelector) { self.Selector = Selector; }
+	pub fn SetSelector(&mut self, Selector:TransportSelector) {
+		self.Selector = Selector;
+	}
 
 	/// Waits for a transport to be ready (connected) with timeout.
-	pub async fn WaitForReady(&self, Name:&str, Timeout:Duration) -> Result<(), TransportError> {
+	pub async fn WaitForReady(
+		&self,
+
+		Name:&str,
+
+		Timeout:Duration,
+	) -> Result<(), TransportError> {
 		use tokio::time::Instant;
 
 		let Start = Instant::now();
 
-		let Transport = self
-			.Get(Name)
-			.ok_or_else(|| TransportError::NotFound(format!("Transport '{}' not found", Name)))?;
+		let Transport = self.Get(Name).ok_or_else(|| {
+			TransportError::NotFound(format!("Transport '{}' not found", Name))
+		})?;
 
 		loop {
 			if Transport.IsConnected() {
@@ -565,7 +664,9 @@ impl TransportRegistry {
 			}
 
 			if Start.elapsed() >= Timeout {
-				return Err(TransportError::Timeout("Transport did not become ready within timeout"));
+				return Err(TransportError::Timeout(
+					"Transport did not become ready within timeout",
+				));
 			}
 
 			tokio::time::sleep(Duration::from_millis(50)).await;
@@ -585,8 +686,15 @@ impl DefaultTransportTypeDetector {
 
 		let IsDesktop = !cfg!(target_arch = "wasm32");
 
-		let Environment =
-			EnvironmentInfo { Platform:CurrentPlatform, IsWeb:false, IsDesktop, BrowserCapabilities:None };
+		let Environment = EnvironmentInfo {
+			Platform:CurrentPlatform,
+
+			IsWeb:false,
+
+			IsDesktop,
+
+			BrowserCapabilities:None,
+		};
 
 		#[cfg(target_arch = "wasm32")]
 		{
@@ -632,13 +740,15 @@ mod tests {
 
 	#[test]
 	fn TestTransportContextCreation() {
-		let Environment = EnvironmentInfo::New(Platform::Linux, false, true, None);
+		let Environment =
+			EnvironmentInfo::New(Platform::Linux, false, true, None);
 
 		let Requirements = TransportRequirements::default();
 
 		let Constraints = TransportConstraints::default();
 
-		let Context = TransportContext::New(Environment, Requirements, Constraints);
+		let Context =
+			TransportContext::New(Environment, Requirements, Constraints);
 
 		// Without real detector injection, available transports come from
 		// DefaultTransportTypeDetector
@@ -685,18 +795,31 @@ mod tests {
 
 		async fn Disconnect(&mut self) -> Result<(), TransportError> { Ok(()) }
 
-		async fn SendRequest(&mut self, Request:UnifiedRequest) -> Result<UnifiedResponse, TransportError> {
+		async fn SendRequest(
+			&mut self,
+
+			Request:UnifiedRequest,
+		) -> Result<UnifiedResponse, TransportError> {
 			Ok(UnifiedResponse::Success(
 				Request.CorrelationIdentifier.clone().unwrap_or_default(),
 				Vec::new(),
 			))
 		}
 
-		async fn SendNotification(&mut self, _Notification:UnifiedRequest) -> Result<(), TransportError> { Ok(()) }
+		async fn SendNotification(
+			&mut self,
+
+			_Notification:UnifiedRequest,
+		) -> Result<(), TransportError> {
+			Ok(())
+		}
 
 		fn StreamEvents(
 			&self,
-		) -> std::result::Result<futures::stream::BoxStream<'static, UnifiedResponse>, TransportError> {
+		) -> std::result::Result<
+			futures::stream::BoxStream<'static, UnifiedResponse>,
+			TransportError,
+		> {
 			Err(TransportError::NotSupported("Streaming not supported"))
 		}
 
@@ -707,12 +830,15 @@ mod tests {
 		fn TransportKind(&self) -> TransportType { TransportType::Grpc }
 
 		fn Configuration(&self) -> &TransportConfig {
-			static CONFIG:std::sync::OnceLock<TransportConfig> = std::sync::OnceLock::new();
+			static CONFIG:std::sync::OnceLock<TransportConfig> =
+				std::sync::OnceLock::new();
 
 			CONFIG.get_or_init(TransportConfig::default)
 		}
 
-		fn Capabilities(&self) -> TransportCapabilities { TransportCapabilities::default() }
+		fn Capabilities(&self) -> TransportCapabilities {
+			TransportCapabilities::default()
+		}
 
 		fn Metrics(&self) -> TransportMetrics { TransportMetrics::New() }
 

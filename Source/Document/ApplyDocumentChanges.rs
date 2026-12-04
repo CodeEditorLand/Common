@@ -9,7 +9,10 @@ use serde_json::Value;
 use url::Url;
 
 use super::DocumentProvider::DocumentProvider;
-use crate::{Effect::ActionEffect::ActionEffect, Error::CommonError::CommonError};
+use crate::{
+	Effect::ActionEffect::ActionEffect,
+	Error::CommonError::CommonError,
+};
 
 /// Creates an effect that, when executed, will apply a collection of content
 /// changes to the document at the given URI. This is the primary mechanism

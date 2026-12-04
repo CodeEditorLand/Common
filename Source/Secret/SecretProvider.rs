@@ -6,7 +6,10 @@
 
 use async_trait::async_trait;
 
-use crate::{Environment::Environment::Environment, Error::CommonError::CommonError};
+use crate::{
+	Environment::Environment::Environment,
+	Error::CommonError::CommonError,
+};
 
 /// An abstract service contract for an environment component that handles the
 /// secure storage and retrieval of sensitive information like API tokens.
@@ -26,7 +29,13 @@ pub trait SecretProvider: Environment + Send + Sync {
 	/// A `Result` containing an `Option<String>`. It resolves to
 	/// `Ok(Some(Value))` if the secret is found, `Ok(None)` if not found, or
 	/// an `Err` on failure.
-	async fn GetSecret(&self, ExtensionIdentifier:String, Key:String) -> Result<Option<String>, CommonError>;
+	async fn GetSecret(
+		&self,
+
+		ExtensionIdentifier:String,
+
+		Key:String,
+	) -> Result<Option<String>, CommonError>;
 
 	/// Stores a secret for a given extension and key.
 	///
@@ -34,12 +43,26 @@ pub trait SecretProvider: Environment + Send + Sync {
 	/// * `ExtensionIdentifier`: The ID of the extension that owns the secret.
 	/// * `Key`: The key to store the secret under.
 	/// * `Value`: The secret value to be stored.
-	async fn StoreSecret(&self, ExtensionIdentifier:String, Key:String, Value:String) -> Result<(), CommonError>;
+	async fn StoreSecret(
+		&self,
+
+		ExtensionIdentifier:String,
+
+		Key:String,
+
+		Value:String,
+	) -> Result<(), CommonError>;
 
 	/// Deletes a secret for a given extension and key.
 	///
 	/// # Parameters
 	/// * `ExtensionIdentifier`: The ID of the extension that owns the secret.
 	/// * `Key`: The key of the secret to delete.
-	async fn DeleteSecret(&self, ExtensionIdentifier:String, Key:String) -> Result<(), CommonError>;
+	async fn DeleteSecret(
+		&self,
+
+		ExtensionIdentifier:String,
+
+		Key:String,
+	) -> Result<(), CommonError>;
 }

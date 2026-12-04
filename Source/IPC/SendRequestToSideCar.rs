@@ -8,7 +8,10 @@ use std::sync::Arc;
 use serde_json::Value;
 
 use super::IPCProvider::IPCProvider;
-use crate::{Effect::ActionEffect::ActionEffect, Error::CommonError::CommonError};
+use crate::{
+	Effect::ActionEffect::ActionEffect,
+	Error::CommonError::CommonError,
+};
 
 /// Creates an effect that, when executed, will send a request to a specified
 /// sidecar process and await its response.
@@ -46,7 +49,12 @@ pub fn SendRequestToSideCar(
 
 		Box::pin(async move {
 			Provider
-				.SendRequestToSideCar(SideCarIdentifierClone, MethodClone, ParametersClone, TimeoutMilliseconds)
+				.SendRequestToSideCar(
+					SideCarIdentifierClone,
+					MethodClone,
+					ParametersClone,
+					TimeoutMilliseconds,
+				)
 				.await
 		})
 	}))

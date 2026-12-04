@@ -11,7 +11,10 @@ use super::{
 	DTO::{HoverResultDTO::HoverResultDTO, PositionDTO::PositionDTO},
 	LanguageFeatureProviderRegistry::LanguageFeatureProviderRegistry,
 };
-use crate::{Effect::ActionEffect::ActionEffect, Error::CommonError::CommonError};
+use crate::{
+	Effect::ActionEffect::ActionEffect,
+	Error::CommonError::CommonError,
+};
 
 /// Creates an effect that, when executed, will request hover information for a
 /// symbol at a given position in a document.
@@ -31,10 +34,18 @@ pub fn ProvideHover(
 	DocumentURI:Url,
 
 	PositionDTO:PositionDTO,
-) -> ActionEffect<Arc<dyn LanguageFeatureProviderRegistry>, CommonError, Option<HoverResultDTO>> {
-	ActionEffect::New(Arc::new(move |Registry:Arc<dyn LanguageFeatureProviderRegistry>| {
-		let URIClone = DocumentURI.clone();
+) -> ActionEffect<
+	Arc<dyn LanguageFeatureProviderRegistry>,
+	CommonError,
+	Option<HoverResultDTO>,
+> {
+	ActionEffect::New(Arc::new(
+		move |Registry:Arc<dyn LanguageFeatureProviderRegistry>| {
+			let URIClone = DocumentURI.clone();
 
-		Box::pin(async move { Registry.ProvideHover(URIClone, PositionDTO).await })
-	}))
+			Box::pin(async move {
+				Registry.ProvideHover(URIClone, PositionDTO).await
+			})
+		},
+	))
 }

@@ -12,10 +12,16 @@
 use std::sync::Arc;
 
 use super::{
-	DTO::{QuickPickItemDTO::QuickPickItemDTO, QuickPickOptionsDTO::QuickPickOptionsDTO},
+	DTO::{
+		QuickPickItemDTO::QuickPickItemDTO,
+		QuickPickOptionsDTO::QuickPickOptionsDTO,
+	},
 	UserInterfaceProvider::UserInterfaceProvider,
 };
-use crate::{Effect::ActionEffect::ActionEffect, Error::CommonError::CommonError};
+use crate::{
+	Effect::ActionEffect::ActionEffect,
+	Error::CommonError::CommonError,
+};
 
 /// Creates an effect that, when executed, will display a quick pick list to
 /// the user, allowing them to select one or more items.
@@ -36,12 +42,20 @@ pub fn ShowQuickPick(
 	Items:Vec<QuickPickItemDTO>,
 
 	Options:Option<QuickPickOptionsDTO>,
-) -> ActionEffect<Arc<dyn UserInterfaceProvider>, CommonError, Option<Vec<String>>> {
-	ActionEffect::New(Arc::new(move |Provider:Arc<dyn UserInterfaceProvider>| {
-		let ItemsClone = Items.clone();
+) -> ActionEffect<
+	Arc<dyn UserInterfaceProvider>,
+	CommonError,
+	Option<Vec<String>>,
+> {
+	ActionEffect::New(Arc::new(
+		move |Provider:Arc<dyn UserInterfaceProvider>| {
+			let ItemsClone = Items.clone();
 
-		let OptionsClone = Options.clone();
+			let OptionsClone = Options.clone();
 
-		Box::pin(async move { Provider.ShowQuickPick(ItemsClone, OptionsClone).await })
-	}))
+			Box::pin(async move {
+				Provider.ShowQuickPick(ItemsClone, OptionsClone).await
+			})
+		},
+	))
 }

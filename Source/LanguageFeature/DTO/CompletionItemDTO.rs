@@ -35,8 +35,8 @@ pub struct CompletionItemDTO {
 	#[serde(skip_serializing_if = "Option::is_none")]
 	pub FilterText:Option<String>,
 
-	/// A string or snippet that should be inserted in a document when selecting
-	/// this completion.
+	/// A string or snippet that should be inserted in a document when
+	/// selecting this completion.
 	#[serde(skip_serializing_if = "Option::is_none")]
 	// string or SnippetString DTO
 	pub InsertText: Option<Value>,

@@ -8,7 +8,10 @@ use async_trait::async_trait;
 // Note: WorkspaceEditDTO is defined in `language_feature::DTO` as it's
 // most commonly used there, but it is a general-purpose DTO.
 use crate::DTO::WorkspaceEditDTO::WorkspaceEditDTO;
-use crate::{Environment::Environment::Environment, Error::CommonError::CommonError};
+use crate::{
+	Environment::Environment::Environment,
+	Error::CommonError::CommonError,
+};
 
 /// An abstract service contract for an environment component that can apply a
 /// `WorkspaceEdit`.
@@ -27,5 +30,9 @@ pub trait WorkspaceEditApplier: Environment + Send + Sync {
 	/// A `Result` indicating whether the entire edit was applied
 	/// successfully. A `false` value may indicate a partial success or a user
 	/// cancellation of one of the steps.
-	async fn ApplyWorkspaceEdit(&self, EditDTO:WorkspaceEditDTO) -> Result<bool, CommonError>;
+	async fn ApplyWorkspaceEdit(
+		&self,
+
+		EditDTO:WorkspaceEditDTO,
+	) -> Result<bool, CommonError>;
 }

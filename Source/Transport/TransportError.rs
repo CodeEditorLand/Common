@@ -71,7 +71,11 @@ impl TransportError {
 	}
 
 	/// Sets the correlation/request ID on this error.
-	pub fn WithCorrelationIdentifier(mut self, CorrelationIdentifier:&str) -> Self {
+	pub fn WithCorrelationIdentifier(
+		mut self,
+
+		CorrelationIdentifier:&str,
+	) -> Self {
 		self.CorrelationIdentifier = Some(CorrelationIdentifier.to_string());
 
 		self
@@ -92,7 +96,11 @@ impl TransportError {
 	}
 
 	/// Sets the underlying source error.
-	pub fn WithSource(mut self, SourceError:impl std::error::Error + Send + Sync + 'static) -> Self {
+	pub fn WithSource(
+		mut self,
+
+		SourceError:impl std::error::Error + Send + Sync + 'static,
+	) -> Self {
 		self.Source = Some(Box::new(SourceError));
 
 		self
@@ -102,7 +110,9 @@ impl TransportError {
 	pub fn IsRetryable(&self) -> bool { self.Code.IsRetryable() }
 
 	/// Returns the recommended retry delay in milliseconds.
-	pub fn RetryDelayMilliseconds(&self) -> u64 { self.Code.RecommendedRetryDelayMilliseconds() }
+	pub fn RetryDelayMilliseconds(&self) -> u64 {
+		self.Code.RecommendedRetryDelayMilliseconds()
+	}
 
 	/// Returns the full error message with all context included.
 	pub fn FullMessage(&self) -> String {
@@ -113,11 +123,15 @@ impl TransportError {
 		}
 
 		if let Some(CorrelationIdentifier) = &self.CorrelationIdentifier {
-			MessageText.push_str(&format!(" (correlation_id: {})", CorrelationIdentifier));
+			MessageText.push_str(&format!(
+				" (correlation_id: {})",
+				CorrelationIdentifier
+			));
 		}
 
 		if !self.TransportKind.is_empty() {
-			MessageText.push_str(&format!(" (transport: {})", self.TransportKind));
+			MessageText
+				.push_str(&format!(" (transport: {})", self.TransportKind));
 		}
 
 		if self.RetryAttempt > 0 {
@@ -180,7 +194,9 @@ impl PartialEq for TransportError {
 impl Eq for TransportError {}
 
 impl fmt::Display for TransportError {
-	fn fmt(&self, Formatter:&mut fmt::Formatter<'_>) -> fmt::Result { write!(Formatter, "{}", self.FullMessage()) }
+	fn fmt(&self, Formatter:&mut fmt::Formatter<'_>) -> fmt::Result {
+		write!(Formatter, "{}", self.FullMessage())
+	}
 }
 
 impl std::error::Error for TransportError {
@@ -195,39 +211,58 @@ impl std::error::Error for TransportError {
 impl TransportError {
 	/// Connection error: failed to connect or lost connection.
 	pub fn Connection(Message:impl Into<String>) -> Self {
-		Self::New(TransportErrorCode::ConnectionFailed, Message).WithTransportKind("unknown")
+		Self::New(TransportErrorCode::ConnectionFailed, Message)
+			.WithTransportKind("unknown")
 	}
 
 	/// Timeout error: operation exceeded deadline.
 	pub fn Timeout(Message:impl Into<String>) -> Self {
-		Self::New(TransportErrorCode::Timeout, Message).WithTransportKind("unknown")
+		Self::New(TransportErrorCode::Timeout, Message)
+			.WithTransportKind("unknown")
 	}
 
 	/// Invalid request error: bad parameters or format.
-	pub fn InvalidRequest(Message:impl Into<String>) -> Self { Self::New(TransportErrorCode::InvalidRequest, Message) }
+	pub fn InvalidRequest(Message:impl Into<String>) -> Self {
+		Self::New(TransportErrorCode::InvalidRequest, Message)
+	}
 
 	/// Not supported error: feature not implemented by this transport.
-	pub fn NotSupported(Message:impl Into<String>) -> Self { Self::New(TransportErrorCode::NotSupported, Message) }
+	pub fn NotSupported(Message:impl Into<String>) -> Self {
+		Self::New(TransportErrorCode::NotSupported, Message)
+	}
 
 	/// Remote error: the remote endpoint returned an error.
-	pub fn Remote(Message:impl Into<String>) -> Self { Self::New(TransportErrorCode::RemoteError, Message) }
+	pub fn Remote(Message:impl Into<String>) -> Self {
+		Self::New(TransportErrorCode::RemoteError, Message)
+	}
 
 	/// Internal error: something went wrong inside the transport.
-	pub fn Internal(Message:impl Into<String>) -> Self { Self::New(TransportErrorCode::InternalError, Message) }
+	pub fn Internal(Message:impl Into<String>) -> Self {
+		Self::New(TransportErrorCode::InternalError, Message)
+	}
 
 	/// Circuit breaker open error: request rejected due to circuit breaker.
 	pub fn CircuitBreakerOpen() -> Self {
-		Self::New(TransportErrorCode::CircuitBreakerOpen, "Circuit breaker is open").WithTransportKind("unknown")
+		Self::New(
+			TransportErrorCode::CircuitBreakerOpen,
+			"Circuit breaker is open",
+		)
+		.WithTransportKind("unknown")
 	}
 
 	/// Rate limited error: too many requests.
 	pub fn RateLimited(RetryAfterMilliseconds:u64) -> Self {
-		let mut Error = Self::New(TransportErrorCode::RateLimited, "Rate limit exceeded")
-			.WithContext("retry_after_ms", &RetryAfterMilliseconds.to_string());
+		let mut Error =
+			Self::New(TransportErrorCode::RateLimited, "Rate limit exceeded")
+				.WithContext(
+					"retry_after_ms",
+					&RetryAfterMilliseconds.to_string(),
+				);
 
-		Error
-			.Context
-			.insert("retry_after".to_string(), format!("{}ms", RetryAfterMilliseconds));
+		Error.Context.insert(
+			"retry_after".to_string(),
+			format!("{}ms", RetryAfterMilliseconds),
+		);
 
 		Error
 	}
@@ -243,7 +278,9 @@ impl TransportError {
 	}
 
 	/// Not found error: resource or transport not found.
-	pub fn NotFound(Message:impl Into<String>) -> Self { Self::New(TransportErrorCode::NotFound, Message) }
+	pub fn NotFound(Message:impl Into<String>) -> Self {
+		Self::New(TransportErrorCode::NotFound, Message)
+	}
 
 	/// Serialization error.
 	pub fn Serialization(Message:impl Into<String>) -> Self {
@@ -267,16 +304,22 @@ mod tests {
 
 	#[test]
 	fn TestErrorContext() {
-		let Error = TransportError::New(TransportErrorCode::Timeout, "Request timed out")
-			.WithMethod("ping")
-			.WithCorrelationIdentifier("12345")
-			.WithContext("endpoint", "localhost:50051");
+		let Error = TransportError::New(
+			TransportErrorCode::Timeout,
+			"Request timed out",
+		)
+		.WithMethod("ping")
+		.WithCorrelationIdentifier("12345")
+		.WithContext("endpoint", "localhost:50051");
 
 		assert_eq!(Error.Method, Some("ping".to_string()));
 
 		assert_eq!(Error.CorrelationIdentifier, Some("12345".to_string()));
 
-		assert_eq!(Error.Context.get("endpoint"), Some(&"localhost:50051".to_string()));
+		assert_eq!(
+			Error.Context.get("endpoint"),
+			Some(&"localhost:50051".to_string())
+		);
 	}
 
 	#[test]
