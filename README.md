@@ -206,13 +206,13 @@ graph LR
 
 **Connection paths:**
 
-| Path                                         | Relationship                             | Use Case                                    |
-| -------------------------------------------- | ---------------------------------------- | ------------------------------------------- |
-| `Mountain` ⛰️ → `Common` 🧑🏻‍🏭                  | Implements traits, consumes effects      | Primary consumer of all service definitions |
+| Path                                          | Relationship                             | Use Case                                    |
+| --------------------------------------------- | ---------------------------------------- | ------------------------------------------- |
+| `Mountain` ⛰️ → `Common` 🧑🏻‍🏭                 | Implements traits, consumes effects      | Primary consumer of all service definitions |
 | `Grove` 🌳 → `Common` 🧑🏻‍🏭 transport layer     | Implements `TransportStrategy`           | `gRPC`, `IPC`, `WASM`, `Mist` transports    |
 | `Air` 🪁 → `Common` 🧑🏻‍🏭 transport + telemetry | Uses `Transport` and `Telemetry` modules | Background daemon communication             |
-| Sidecars → `Common` 🧑🏻‍🏭 telemetry             | Consumes `PostHog` + `OTLP` emit surface | Shared telemetry across all `Rust` sidecars |
-| Mock tests → `Common` 🧑🏻‍🏭 traits              | Implements mock providers                | Fast, isolated unit tests                   |
+| Sidecars → `Common` 🧑🏻‍🏭 telemetry            | Consumes `PostHog` + `OTLP` emit surface | Shared telemetry across all `Rust` sidecars |
+| Mock tests → `Common` 🧑🏻‍🏭 traits             | Implements mock providers                | Fast, isolated unit tests                   |
 | `Cocoon` 🦋 ↔ `Common` 🧑🏻‍🏭                    | Shares DTOs via `serde`                  | IPC data contract compatibility             |
 
 ---
@@ -560,10 +560,10 @@ it.
 | Element         | Relationship       | Description                                                                                                 |
 | --------------- | ------------------ | ----------------------------------------------------------------------------------------------------------- |
 | **Mountain** ⛰️ | Primary consumer   | Implements traits with concrete `Environment/` providers, executes `ActionEffect`s via `ApplicationRunTime` |
-| **Grove** 🌳    | Transport consumer | Implements `TransportStrategy` trait for `gRPC`, `IPC`, `WASM`, `Mist` transports                           |
-| **Cocoon** 🦋   | DTO consumer       | Shares DTOs via `serde` for IPC data contract compatibility                                                 |
-| **Air** 🪁      | Module consumer    | Uses `Transport` and `Telemetry` modules for daemon communication                                           |
-| **Echo** 📣     | Telemetry consumer | Consumes the shared `PostHog` + `OTLP` telemetry pipe                                                       |
+| **Grove** 🌳     | Transport consumer | Implements `TransportStrategy` trait for `gRPC`, `IPC`, `WASM`, `Mist` transports                           |
+| **Cocoon** 🦋    | DTO consumer       | Shares DTOs via `serde` for IPC data contract compatibility                                                 |
+| **Air** 🪁       | Module consumer    | Uses `Transport` and `Telemetry` modules for daemon communication                                           |
+| **Echo** 📣      | Telemetry consumer | Consumes the shared `PostHog` + `OTLP` telemetry pipe                                                       |
 | **Tests**       | Mock consumer      | Implements mock trait providers for fast, isolated unit testing                                             |
 
 ---
@@ -659,9 +659,9 @@ Common is designed to be compatible with:
 | Target          | Integration                                                                       |
 | --------------- | --------------------------------------------------------------------------------- |
 | **Mountain** ⛰️ | Primary consumer - implements all traits, executes effects                        |
-| **Grove** 🌳    | Implements `TransportStrategy` trait for `gRPC`, `IPC`, `WASM`, `Mist` transports |
-| **Cocoon** 🦋   | Shares DTOs via `serde` for IPC data contract compatibility                       |
-| **Air** 🪁      | Consumes `Transport` and `Telemetry` modules for daemon communication             |
+| **Grove** 🌳     | Implements `TransportStrategy` trait for `gRPC`, `IPC`, `WASM`, `Mist` transports |
+| **Cocoon** 🦋    | Shares DTOs via `serde` for IPC data contract compatibility                       |
+| **Air** 🪁       | Consumes `Transport` and `Telemetry` modules for daemon communication             |
 | **Sidecars**    | All `Rust` sidecars consume the shared `PostHog` + `OTLP` telemetry pipe          |
 | **Tests**       | Mock implementations of all traits enable fast, isolated unit testing             |
 
