@@ -8,7 +8,7 @@ use std::sync::Arc;
 
 use super::{
 	DTO::InputBox,
-	UserInterfaceProvider::UserInterfaceProvider,
+	Provider,
 };
 use crate::{
 	Effect::Action,
@@ -29,9 +29,9 @@ use crate::{
 /// text entered by the user, or `None` if the input box was cancelled.
 pub fn Fn(
 	Options:Option<InputBox::Struct>,
-) -> Action::Struct<Arc<dyn UserInterfaceProvider>, Common::Enum, Option<String>> {
+) -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, Option<String>> {
 	Action::Struct::New(Arc::new(
-		move |Provider:Arc<dyn UserInterfaceProvider>| {
+		move |Provider:Arc<dyn Provider::Trait>| {
 			let OptionsClone = Options.clone();
 
 			Box::pin(async move { Provider.ShowInputBox(OptionsClone).await })

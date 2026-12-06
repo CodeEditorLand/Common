@@ -28,7 +28,7 @@ use crate::{
 pub fn Fn(
 	DocumentURI:Url,
 
-	Position::Struct:Position::Struct,
+	PositionDTO:Position::Struct,
 
 	ContextDTO:CompletionContext::Struct,
 
@@ -43,7 +43,7 @@ pub fn Fn(
 			let URIClone = DocumentURI.clone();
 
 			// PositionDTO is Copy
-			let PositionClone = Position::Struct;
+			let PositionClone = PositionDTO;
 
 			let ContextClone = ContextDTO.clone();
 

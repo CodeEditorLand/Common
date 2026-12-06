@@ -11,7 +11,7 @@ use serde_json::Value;
 use url::Url;
 
 use super::{
-	DTO::Position::Struct,
+	DTO::Position,
 	Registry,
 };
 use crate::{
@@ -23,7 +23,7 @@ use crate::{
 pub fn Fn(
 	DocumentURI:Url,
 
-	Position::Struct:Position::Struct,
+	PositionDTO:Position::Struct,
 
 	ContextDTO:Value,
 ) -> Action::Struct<
@@ -41,7 +41,7 @@ pub fn Fn(
 				Registry
 					.ProvideSignatureHelp(
 						DocumentURIClone,
-						Position::Struct,
+						PositionDTO,
 						ContextDTOClone,
 					)
 					.await

@@ -86,7 +86,7 @@ impl Detector::Trait for Struct {
 use super::super::Environment::{BrowserCapabilities, Info, Platform};
 
 /// Provides environment detection for Type::Default::Struct.
-impl Type::Default::Struct {
+impl Struct {
 	/// Detects the current environment information.
 	pub fn DetectEnvironment() -> Info::Struct {
 		let CurrentPlatform = Platform::Enum::Current();

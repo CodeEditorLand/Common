@@ -22,7 +22,7 @@ use crate::{
 pub fn Fn(
 	DocumentURI:Url,
 
-	Position::Struct:Position::Struct,
+	PositionDTO:Position::Struct,
 ) -> Action::Struct<
 	Arc<dyn Registry::Trait>,
 	Common::Enum,
@@ -33,7 +33,7 @@ pub fn Fn(
 			let DocumentURIClone = DocumentURI.clone();
 
 			Box::pin(async move {
-				Registry.ProvideDefinition(DocumentURIClone, Position::Struct).await
+				Registry.ProvideDefinition(DocumentURIClone, PositionDTO).await
 			})
 		},
 	))

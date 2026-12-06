@@ -11,7 +11,7 @@ use serde_json::Value;
 use url::Url;
 
 use super::{
-	DTO::TextEdit::Struct,
+	DTO::TextEdit,
 	Registry,
 };
 use crate::{

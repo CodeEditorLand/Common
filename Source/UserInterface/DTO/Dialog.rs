@@ -7,7 +7,7 @@
 
 use serde::{Deserialize, Serialize};
 
-use super::FileFilter::Struct;
+use super::FileFilter;
 
 /// A serializable struct that holds common configuration options for native
 /// file dialogs, such as `ShowOpenDialog` and `ShowSaveDialog`.

@@ -6,7 +6,7 @@
 
 use serde::{Deserialize, Serialize};
 
-use super::Dialog::Struct;
+use super::Dialog;
 
 /// A serializable struct that holds all configuration options for a "Save"
 /// file dialog. It flattens the shared `Dialog::Struct` and can be extended
@@ -16,5 +16,5 @@ use super::Dialog::Struct;
 pub struct Struct {
 	/// The base options common to all file dialogs.
 	#[serde(flatten)]
-	pub Base:DialogOptionsDTO,
+	pub Base:Dialog::Struct,
 }

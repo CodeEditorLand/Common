@@ -58,16 +58,7 @@ pub fn Fn(Name:&str, StartNano:u64, EndNano:u64, Attributes:&[(&str, &str)]) {
 	let ServiceName = format!("land-editor-{}", TierStr);
 
 	let Payload = format!(
-		concat!(
-			r#"{{"resourceSpans":[{{"resource":{{"attributes":["#,
-			r#"{{"key":"service.name","value":{{"stringValue":"{}"}}}},"#,
-			r#"{{"key":"service.version","value":{{"stringValue":"0.0.1"}}}},"#,
-			r#"{{"key":"land.tier","value":{{"stringValue":"{}"}}}}"#,
-			r#"]}},"scopeSpans":[{{"scope":{{"name":"land.{}","version":"1.0.0"}},"#,
-			r#""spans":[{{"traceID":"{}","spanID":"{}","name":"{}","kind":1,"#,
-			r#""startTimeUnixNano":"{}","endTimeUnixNano":"{}","#,
-			r#""attributes":[{}],"status":{{"code":{}}}}}]}}]}}]}"#,
-		),
+		r#"{{"resourceSpans":[{{"resource":{{"attributes":[{{"key":"service.name","value":{{"stringValue":"{}"}}}},{{"key":"service.version","value":{{"stringValue":"0.0.1"}}}},{{"key":"land.tier","value":{{"stringValue":"{}"}}}}]}},"scopeSpans":[{{"scope":{{"name":"land.{}","version":"1.0.0"}},"spans":[{{"traceID":"{}","spanID":"{}","name":"{}","kind":1,"startTimeUnixNano":"{}","endTimeUnixNano":"{}","attributes":[{}],"status":{{"code":{}}}}}]}}]}}]}}"#,
 		ServiceName,
 		TierStr,
 		TierStr,

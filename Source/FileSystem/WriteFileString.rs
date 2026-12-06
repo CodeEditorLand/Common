@@ -6,7 +6,7 @@
 
 use std::{path::PathBuf, sync::Arc};
 
-use super::WriteFileBytes::Fn;
+use super::WriteFileBytes;
 use crate::{
 	Effect::Action,
 	Error::Common,
@@ -37,5 +37,5 @@ pub fn Fn(
 
 	Overwrite:bool,
 ) -> Action::Struct<Arc<dyn Writer::Trait>, Common::Enum, ()> {
-	WriteFileBytes(Path, Content.into_bytes(), Create, Overwrite)
+	WriteFileBytes::Fn(Path, Content.into_bytes(), Create, Overwrite)
 }

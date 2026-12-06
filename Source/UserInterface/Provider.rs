@@ -11,12 +11,7 @@ use async_trait::async_trait;
 use serde_json::Value;
 
 use super::DTO::{
-	InputBox::Struct,
-	Severity::Enum,
-	OpenDialog::Struct,
-	QuickPickItem::Struct,
-	QuickPick::Struct,
-	SaveDialog::Struct,
+	InputBox, OpenDialog, QuickPick, QuickPickItem, SaveDialog, Severity,
 };
 use crate::{
 	Environment,

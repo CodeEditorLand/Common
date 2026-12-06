@@ -67,7 +67,7 @@ macro_rules! DefineChannels {
 			}
 		}
 
-		impl ::std::fmt::Display for Channel {
+		impl ::std::fmt::Display for Enum {
 
 			fn fmt(&self, Formatter:&mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
 
@@ -75,7 +75,7 @@ macro_rules! DefineChannels {
 			}
 		}
 
-		impl ::std::str::FromStr for Channel {
+		impl ::std::str::FromStr for Enum {
 
 			type Err = ::std::string::String;
 

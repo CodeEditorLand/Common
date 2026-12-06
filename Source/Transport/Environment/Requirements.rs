@@ -44,4 +44,3 @@ impl Default for Struct {
 	}
 }
 
-/// Performance requirement level.

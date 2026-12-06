@@ -69,9 +69,9 @@ pub enum Enum {
 
 	// --- Language Feature Provider Errors ---
 	#[error(
-		"Language provider registration failed for '{ProviderType::Enum}': {Reason}"
+		"Language provider registration failed for '{ProviderType}': {Reason}"
 	)]
-	ProviderRegistration { ProviderType::Enum:String, Reason:String },
+	ProviderRegistration { ProviderType:String, Reason:String },
 
 	#[error(
 		"Language provider '{ProviderIdentifier}' invocation failed: {Reason}"

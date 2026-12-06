@@ -26,7 +26,7 @@ use super::DTO::{
 	HoverResult,
 	Location,
 	Position,
-	ProviderType::Enum::ProviderType,
+	ProviderType,
 	TextEdit,
 };
 use crate::{
@@ -62,7 +62,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		SideCarIdentifier:String,
 
-		ProviderType::Enum:ProviderType,
+		ProviderTypeValue:ProviderType::Enum,
 
 		SelectorDTO:Value,
 
@@ -102,7 +102,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		DocumentURI:Url,
 
-		Position::Struct:Position::Struct,
+		PositionDTO:Position::Struct,
 
 		ContextDTO:CompletionContext::Struct,
 
@@ -114,7 +114,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		DocumentURI:Url,
 
-		Position::Struct:Position::Struct,
+		PositionDTO:Position::Struct,
 	) -> Result<Option<Vec<Location::Struct>>, Common::Enum>;
 
 	async fn ProvideDocumentFormattingEdits(
@@ -131,7 +131,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		DocumentURI:Url,
 
-		Position::Struct:Position::Struct,
+		PositionDTO:Position::Struct,
 	) -> Result<Option<Value /* Vec<DocumentHighlightDTO> */>, Common::Enum>;
 
 	async fn ProvideDocumentLinks(
@@ -146,7 +146,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		DocumentURI:Url,
 
 		// Range DTO
-		Range::Struct:Value,
+		RangeDTO:Value,
 
 		// FormattingOptions DTO
 		OptionsDTO:Value,
@@ -157,7 +157,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		DocumentURI:Url,
 
-		Position::Struct:Position::Struct,
+		PositionDTO:Position::Struct,
 	) -> Result<Option<HoverResult::Struct>, Common::Enum>;
 
 	async fn ProvideReferences(
@@ -165,7 +165,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		DocumentURI:Url,
 
-		Position::Struct:Position::Struct,
+		PositionDTO:Position::Struct,
 
 		// ReferenceContext DTO
 		ContextDTO:Value,
@@ -176,7 +176,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		DocumentURI:Url,
 
-		Position::Struct:Position::Struct,
+		PositionDTO:Position::Struct,
 	) -> Result<Option<Value>, Common::Enum>;
 
 	/// Provides rename edits for a symbol at the given position.
@@ -185,7 +185,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		DocumentURI:Url,
 
-		Position::Struct:Position::Struct,
+		PositionDTO:Position::Struct,
 
 		NewName:String,
 	) -> Result<Option<Value /* WorkspaceEditDTO */>, Common::Enum>;
@@ -210,7 +210,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		DocumentURI:Url,
 
-		Position::Struct:Position::Struct,
+		PositionDTO:Position::Struct,
 
 		ContextDTO:Value,
 	) -> Result<Option<Value /* SignatureHelpDTO */>, Common::Enum>;
@@ -244,7 +244,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		DocumentURI:Url,
 
-		Range::Struct:Value,
+		RangeDTO:Value,
 	) -> Result<Option<Value /* Vec<InlayHintDTO> */>, Common::Enum>;
 
 	/// Provides type hierarchy supertypes for the given item.
@@ -263,7 +263,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		DocumentURI:Url,
 
-		Position::Struct:Position::Struct,
+		PositionDTO:Position::Struct,
 	) -> Result<Option<Value /* Vec<CallHierarchyItemDTO> */>, Common::Enum>;
 
 	/// Prepares a type hierarchy session at the given position.
@@ -273,7 +273,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		DocumentURI:Url,
 
-		Position::Struct:Position::Struct,
+		PositionDTO:Position::Struct,
 	) -> Result<Option<Value /* Vec<TypeHierarchyItemDTO> */>, Common::Enum>;
 
 	/// Provides type hierarchy subtypes for the given item.
@@ -303,7 +303,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		DocumentURI:Url,
 
-		Position::Struct:Position::Struct,
+		PositionDTO:Position::Struct,
 	) -> Result<Option<Value /* LinkedEditingRangesDTO */>, Common::Enum>;
 
 	/// Provides file decoration (badge, tooltip, colour) for a resource URI.
@@ -332,7 +332,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		DocumentURI:Url,
 
-		Position::Struct:Position::Struct,
+		PositionDTO:Position::Struct,
 
 		Character:String,
 

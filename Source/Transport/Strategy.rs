@@ -47,7 +47,7 @@ pub trait Trait: Send + Sync {
 		&self,
 	) -> std::result::Result<
 		futures::stream::BoxStream<'static, Response::Struct>,
-		Error,
+		Error::Struct,
 	>;
 
 	/// Checks if the transport is currently connected.

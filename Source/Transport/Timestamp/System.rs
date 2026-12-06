@@ -12,10 +12,10 @@ use super::Generator;
 pub struct Struct;
 
 impl Generator::Trait for Struct {
-	fn Now() -> super::super::Type {
+	fn Now() -> super::Type {
 		SystemTime::now()
 			.duration_since(UNIX_EPOCH)
-			.map(|Duration| Duration.as_micros() as super::super::Type)
+			.map(|Duration| Duration.as_micros() as super::Type)
 			.unwrap_or(0)
 	}
 }

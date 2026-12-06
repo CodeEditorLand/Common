@@ -16,7 +16,7 @@ use std::{path::PathBuf, sync::Arc};
 
 use super::{
 	DTO::OpenDialog,
-	UserInterfaceProvider::UserInterfaceProvider,
+	Provider,
 };
 use crate::{
 	Effect::Action,
@@ -41,12 +41,12 @@ use crate::{
 pub fn Fn(
 	Options:Option<OpenDialog::Struct>,
 ) -> Action::Struct<
-	Arc<dyn UserInterfaceProvider>,
+	Arc<dyn Provider::Trait>,
 	Common::Enum,
 	Option<Vec<PathBuf>>,
 > {
 	Action::Struct::New(Arc::new(
-		move |Provider:Arc<dyn UserInterfaceProvider>| {
+		move |Provider:Arc<dyn Provider::Trait>| {
 			let OptionsClone = Options.clone();
 
 			Box::pin(async move { Provider.ShowOpenDialog(OptionsClone).await })

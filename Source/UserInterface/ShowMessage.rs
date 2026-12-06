@@ -17,7 +17,7 @@ use serde_json::Value;
 
 use super::{
 	DTO::Severity,
-	UserInterfaceProvider::UserInterfaceProvider,
+	Provider,
 };
 use crate::{
 	Effect::Action,
@@ -47,9 +47,9 @@ pub fn Fn(
 	Message:String,
 
 	OptionsValue:Value,
-) -> Action::Struct<Arc<dyn UserInterfaceProvider>, Common::Enum, Option<String>> {
+) -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, Option<String>> {
 	Action::Struct::New(Arc::new(
-		move |Provider:Arc<dyn UserInterfaceProvider>| {
+		move |Provider:Arc<dyn Provider::Trait>| {
 			let MessageClone = Message.clone();
 
 			let OptionsClone = OptionsValue.clone();

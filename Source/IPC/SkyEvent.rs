@@ -62,7 +62,7 @@ macro_rules! DefineSkyEvents {
 			}
 		}
 
-		impl ::std::fmt::Display for SkyEvent {
+		impl ::std::fmt::Display for Enum {
 
 			fn fmt(&self, Formatter:&mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
 
@@ -70,7 +70,7 @@ macro_rules! DefineSkyEvents {
 			}
 		}
 
-		impl ::std::str::FromStr for SkyEvent {
+		impl ::std::str::FromStr for Enum {
 
 			type Err = ::std::string::String;
 

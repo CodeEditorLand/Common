@@ -13,4 +13,3 @@ pub enum Enum {
 	Critical = 4,
 }
 
-/// Reliability requirement level.

@@ -35,7 +35,7 @@ use crate::{
 pub fn Fn(
 	DocumentURI:Url,
 
-	Position::Struct:Position::Struct,
+	PositionDTO:Position::Struct,
 ) -> Action::Struct<
 	Arc<dyn Registry::Trait>,
 	Common::Enum,
@@ -46,7 +46,7 @@ pub fn Fn(
 			let URIClone = DocumentURI.clone();
 
 			Box::pin(async move {
-				Registry.ProvideHover(URIClone, Position::Struct).await
+				Registry.ProvideHover(URIClone, PositionDTO).await
 			})
 		},
 	))

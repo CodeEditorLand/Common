@@ -15,10 +15,10 @@ use std::sync::Arc;
 
 use super::{
 	DTO::{
-		QuickPickItem::Struct,
-		QuickPick::Struct,
+		QuickPick,
+		QuickPickItem,
 	},
-	UserInterfaceProvider::UserInterfaceProvider,
+	Provider,
 };
 use crate::{
 	Effect::Action,
@@ -45,12 +45,12 @@ pub fn Fn(
 
 	Options:Option<QuickPick::Struct>,
 ) -> Action::Struct<
-	Arc<dyn UserInterfaceProvider>,
+	Arc<dyn Provider::Trait>,
 	Common::Enum,
 	Option<Vec<String>>,
 > {
 	Action::Struct::New(Arc::new(
-		move |Provider:Arc<dyn UserInterfaceProvider>| {
+		move |Provider:Arc<dyn Provider::Trait>| {
 			let ItemsClone = Items.clone();
 
 			let OptionsClone = Options.clone();

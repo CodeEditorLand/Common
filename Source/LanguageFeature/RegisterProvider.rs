@@ -9,7 +9,7 @@ use std::sync::Arc;
 use serde_json::Value;
 
 use super::{
-	DTO::ProviderType::Enum,
+	DTO::ProviderType,
 	Registry,
 };
 use crate::{
@@ -35,7 +35,7 @@ use crate::{
 /// An `Action::Struct` that resolves with a unique `u32` handle for the
 /// registration.
 pub fn Fn(
-	ProviderType::Enum:ProviderType,
+	ProviderTypeValue:ProviderType::Enum,
 
 	SelectorDTO:Value,
 
@@ -59,7 +59,7 @@ pub fn Fn(
 				Registry
 					.RegisterProvider(
 						SideCarIdentifierClone,
-						ProviderType::Enum,
+						ProviderTypeValue,
 						SelectorClone,
 						ExtensionIdentifierClone,
 						OptionsClone,

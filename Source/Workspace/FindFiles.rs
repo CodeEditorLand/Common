@@ -49,7 +49,7 @@ pub fn Fn(
 		let ExcludeClone = ExcludePatternDTO.clone();
 
 		Box::pin(async move {
-			Provider
+			Capability
 				.FindFilesInWorkspace(
 					IncludeClone,
 					ExcludeClone,

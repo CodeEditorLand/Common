@@ -7,7 +7,7 @@
 
 use serde::{Deserialize, Serialize};
 
-use super::Range::Struct::Range::Struct;
+use super::Range;
 
 /// A serializable struct representing a text edit, analogous to
 /// `vscode.TextEdit`. It is the fundamental building block for formatting edits

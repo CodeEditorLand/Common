@@ -24,7 +24,7 @@ use crate::{
 pub fn Fn(
 	DocumentURI:Url,
 
-	Position::Struct:Position::Struct,
+	PositionDTO:Position::Struct,
 
 	Character:String,
 
@@ -46,7 +46,7 @@ pub fn Fn(
 				Registry
 					.ProvideOnTypeFormattingEdits(
 						DocumentURIClone,
-						Position::Struct,
+						PositionDTO,
 						CharacterClone,
 						OptionsDTOClone,
 					)

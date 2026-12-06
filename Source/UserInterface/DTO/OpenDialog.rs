@@ -6,7 +6,7 @@
 
 use serde::{Deserialize, Serialize};
 
-use super::Dialog::Struct;
+use super::Dialog;
 
 /// A serializable struct that holds all configuration options for an "Open"
 /// file dialog. It flattens the shared `Dialog::Struct` and adds properties
@@ -16,7 +16,7 @@ use super::Dialog::Struct;
 pub struct Struct {
 	/// The base options common to all file dialogs.
 	#[serde(flatten)]
-	pub Base:DialogOptionsDTO,
+	pub Base:Dialog::Struct,
 
 	/// If `true`, the user can select multiple files or folders.
 	#[serde(skip_serializing_if = "Option::is_none")]

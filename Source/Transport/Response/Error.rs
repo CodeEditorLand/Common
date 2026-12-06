@@ -6,13 +6,13 @@ use std::collections::HashMap;
 
 use serde::{Deserialize, Serialize};
 
-use super::super::Strategy::Code::Enum;
+use super::super::Strategy::Code;
 
 /// Error information within a response.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Struct {
 	/// Error code indicating the failure type.
-	pub Code:Strategy::Code::Enum,
+	pub Code:Code::Enum,
 
 	/// Human-readable error message.
 	pub Message:String,
@@ -24,7 +24,7 @@ pub struct Struct {
 
 impl Struct {
 	/// Creates a new error with the given code and message.
-	pub fn New(Code:Strategy::Code::Enum, Message:impl Into<String>) -> Self {
+	pub fn New(Code:Code::Enum, Message:impl Into<String>) -> Self {
 		Self { Code, Message:Message.into(), Details:HashMap::new() }
 	}
 

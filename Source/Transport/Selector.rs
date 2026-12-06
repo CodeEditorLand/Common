@@ -9,7 +9,7 @@ use std::{
 };
 
 use super::{
-	Config, Context, Environment::{Browser, Constraints, Info, Performance, Platform, Reliability, Requirements},
+	Config, Context, Environment::{BrowserCapabilities, Constraints, Info, PerformanceLevel, Platform, ReliabilityLevel, Requirements},
 	Error,
 	Strategy::{Metrics, Trait as StrategyTrait},
 	Type,
@@ -153,7 +153,7 @@ impl Struct {
 		}
 
 		Score += match Requirements.Performance {
-			Performance::Enum::Critical => {
+			PerformanceLevel::Enum::Critical => {
 				match TransportKind {
 					Type::Enum::IPC => 40.0,
 
@@ -165,7 +165,7 @@ impl Struct {
 				}
 			},
 
-			Performance::Enum::High => {
+			PerformanceLevel::Enum::High => {
 				match TransportKind {
 					Type::Enum::IPC => 30.0,
 
@@ -177,9 +177,9 @@ impl Struct {
 				}
 			},
 
-			Performance::Enum::Medium => 10.0,
+			PerformanceLevel::Enum::Medium => 10.0,
 
-			Performance::Enum::Low => 0.0,
+			PerformanceLevel::Enum::Low => 0.0,
 		};
 
 		if let Some(MaximumLatency) = Requirements.MaximumLatencyMilliseconds {

@@ -28,4 +28,3 @@ impl Default for Struct {
 	}
 }
 
-/// Transport requirements for selection.

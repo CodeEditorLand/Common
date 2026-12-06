@@ -10,7 +10,10 @@ use std::sync::Arc;
 use serde_json::Value;
 use url::Url;
 
-use super::Registry;
+use super::{
+	DTO::Range,
+	Registry,
+};
 use crate::{
 	Effect::Action,
 	Error::Common,
@@ -20,7 +23,7 @@ use crate::{
 pub fn Fn(
 	DocumentURI:Url,
 
-	Range::Struct:Value,
+	RangeDTO:Value,
 ) -> Action::Struct<
 	Arc<dyn Registry::Trait>,
 	Common::Enum,
@@ -30,7 +33,7 @@ pub fn Fn(
 		move |Registry:Arc<dyn Registry::Trait>| {
 			let DocumentURIClone = DocumentURI.clone();
 
-			let RangeDTOClone = Range::Struct.clone();
+			let RangeDTOClone = RangeDTO.clone();
 
 			Box::pin(async move {
 				Registry

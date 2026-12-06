@@ -6,8 +6,8 @@
 //!
 //! Exports: none - this module is test-only.
 
-use super::super::Error;
-use super::super::TransportStrategy::TransportErrorCode::ConnectionFailed;
+use super::super::Error as TransportError;
+use super::super::Strategy::Code::Enum::ConnectionFailed;
 use super::{Error, Struct};
 
 #[test]
@@ -40,7 +40,7 @@ fn TestUnifiedResponseError() {
 
 #[test]
 fn TestUnifiedResponseFromTransportError() {
-	let TransportErrorValue = Error::Struct::Struct::New(
+	let TransportErrorValue = TransportError::Struct::New(
 		ConnectionFailed,
 		"Conn failed",
 	)

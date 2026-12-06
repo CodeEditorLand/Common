@@ -8,7 +8,7 @@ use std::{path::PathBuf, sync::Arc};
 
 use super::{
 	DTO::SaveDialog,
-	UserInterfaceProvider::UserInterfaceProvider,
+	Provider,
 };
 use crate::{
 	Effect::Action,
@@ -30,10 +30,10 @@ use crate::{
 /// cancelled.
 pub fn Fn(
 	Options:Option<SaveDialog::Struct>,
-) -> Action::Struct<Arc<dyn UserInterfaceProvider>, Common::Enum, Option<PathBuf>>
+) -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, Option<PathBuf>>
 {
 	Action::Struct::New(Arc::new(
-		move |Provider:Arc<dyn UserInterfaceProvider>| {
+		move |Provider:Arc<dyn Provider::Trait>| {
 			let OptionsClone = Options.clone();
 
 			Box::pin(async move { Provider.ShowSaveDialog(OptionsClone).await })

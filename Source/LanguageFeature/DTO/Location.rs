@@ -8,7 +8,7 @@
 use serde::{Deserialize, Serialize};
 use url::Url;
 
-use super::Range::Struct::Range::Struct;
+use super::Range;
 use crate::Utility::Serialization::URLSerializationHelper;
 
 /// A serializable struct representing a location, analogous to

@@ -8,7 +8,7 @@
 use std::sync::Arc;
 
 use super::{Action, RunTime};
-use crate::{Environment::Requires::Requires, Error::Common};
+use crate::{Environment::Requires, Error::Common};
 
 /// A generic effect execution helper that takes a runtime and an effect, and
 /// executes the effect using that runtime.

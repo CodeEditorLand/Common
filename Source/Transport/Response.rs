@@ -8,9 +8,8 @@ use std::collections::HashMap;
 
 use serde::{Deserialize, Serialize};
 
-use super::{
-	Correlation, Timestamp, Error::Struct, Strategy::Code::Enum,
-};
+use super::Timestamp::Generator::Trait as _;
+use super::{Correlation, Strategy, Timestamp};
 
 /// A unified response message that can be received over any transport.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -88,7 +87,7 @@ impl Struct {
 	pub fn FromTransportError(
 		CorrelationIdentifier:Correlation::Type,
 
-		Error::Struct:&Error::Struct::Struct,
+		TransportError:&Error::Struct,
 	) -> Self {
 		Self::Failure(
 			CorrelationIdentifier,

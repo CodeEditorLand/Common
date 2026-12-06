@@ -23,7 +23,7 @@ use crate::{
 pub fn Fn(
 	DocumentURI:Url,
 
-	Position::Struct:Position::Struct,
+	PositionDTO:Position::Struct,
 
 	ContextDTO:Value,
 ) -> Action::Struct<
@@ -41,7 +41,7 @@ pub fn Fn(
 				Registry
 					.ProvideReferences(
 						DocumentURIClone,
-						Position::Struct,
+						PositionDTO,
 						ContextDTOClone,
 					)
 					.await

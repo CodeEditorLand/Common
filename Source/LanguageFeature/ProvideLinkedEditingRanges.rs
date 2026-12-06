@@ -11,7 +11,7 @@ use serde_json::Value;
 use url::Url;
 
 use super::{
-	DTO::Position::Struct,
+	DTO::Position,
 	Registry,
 };
 use crate::{
@@ -23,7 +23,7 @@ use crate::{
 pub fn Fn(
 	DocumentURI:Url,
 
-	Position::Struct:Position::Struct,
+	PositionDTO:Position::Struct,
 ) -> Action::Struct<
 	Arc<dyn Registry::Trait>,
 	Common::Enum,
@@ -35,7 +35,7 @@ pub fn Fn(
 
 			Box::pin(async move {
 				Registry
-					.ProvideLinkedEditingRanges(DocumentURIClone, Position::Struct)
+					.ProvideLinkedEditingRanges(DocumentURIClone, PositionDTO)
 					.await
 			})
 		},

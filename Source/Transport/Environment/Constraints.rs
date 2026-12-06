@@ -34,4 +34,3 @@ impl Default for Struct {
 	}
 }
 
-/// Central registry for managing transport strategies.

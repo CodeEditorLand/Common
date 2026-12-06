@@ -6,7 +6,7 @@
 
 use serde::{Deserialize, Serialize};
 
-use super::CompletionItemDTO::CompletionItemDTO;
+use super::CompletionItem;
 
 /// A serializable struct representing a list of completion items, analogous to
 /// `vscode.CompletionList`.

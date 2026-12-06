@@ -8,7 +8,7 @@
 use std::{path::PathBuf, sync::Arc};
 
 use super::{
-	DTO::DTO::Stat,
+	DTO::Stat,
 	Reader,
 };
 use crate::{

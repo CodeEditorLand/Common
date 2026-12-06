@@ -5,10 +5,11 @@
 use std::{
 	collections::HashMap,
 	sync::Arc,
+	time::Duration,
 };
 
 use super::{
-	Config, Context, Environment::{Browser, Constraints, Info, Performance, Platform, Reliability, Requirements},
+	Config, Context, Environment::{BrowserCapabilities, Constraints, Info, PerformanceLevel, Platform, ReliabilityLevel, Requirements},
 	Error,
 	Selector,
 	Strategy::{
@@ -222,7 +223,7 @@ mod tests {
 	#[test]
 	fn TestTransportContextCreation() {
 		let Environment =
-			EnvironmentInfo::New(Platform::Linux, false, true, None);
+			Info::Struct::New(Platform::Linux, false, true, None);
 
 		let Requirements = Requirements::Struct::default();
 

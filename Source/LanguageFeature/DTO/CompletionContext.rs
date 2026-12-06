@@ -4,8 +4,6 @@
 
 use serde::{Deserialize, Serialize};
 
-use super::CompletionContext::TriggerKind;
-
 /// The context in which a completion was requested, analogous to
 /// `vscode.CompletionContext`.
 #[derive(Serialize, Deserialize, Debug, Clone)]
