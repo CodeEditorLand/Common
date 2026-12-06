@@ -5,7 +5,8 @@
 //!
 //! Exports: `Fn` (crate-visible).
 //!
-//! Implementation detail: `Static` caches the process trace ID used by `Fn` alone.
+//! Implementation detail: `Static` caches the process trace ID used by `Fn`
+//! alone.
 
 use std::{
 	collections::hash_map::DefaultHasher,

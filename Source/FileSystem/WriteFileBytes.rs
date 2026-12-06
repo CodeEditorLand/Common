@@ -7,10 +7,7 @@
 use std::{path::PathBuf, sync::Arc};
 
 use super::Writer;
-use crate::{
-	Effect::Action,
-	Error::Common,
-};
+use crate::{Effect::Action, Error::Common};
 
 /// Creates an effect that, when executed, will write a vector of bytes to a
 /// file at the specified path.

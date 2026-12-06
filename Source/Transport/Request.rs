@@ -8,9 +8,13 @@ use std::collections::HashMap;
 
 use serde::{Deserialize, Serialize};
 
-use super::Correlation::Generator::Trait as _;
-use super::Timestamp::Generator::Trait as _;
-use super::{Correlation, Timestamp, Type};
+use super::{
+	Correlation,
+	Correlation::Generator::Trait as _,
+	Timestamp,
+	Timestamp::Generator::Trait as _,
+	Type,
+};
 
 /// A unified request message that can be sent over any transport.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]

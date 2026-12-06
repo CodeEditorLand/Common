@@ -10,16 +10,13 @@ use std::sync::Arc;
 use url::Url;
 
 use super::Provider;
-use crate::{
-	Effect::Action,
-	Error::Common,
-};
+use crate::{Effect::Action, Error::Common};
 
 /// Creates an effect that, when executed, will find the workspace folder that
 /// contains the given URI.
-/// It uses the `Workspace::Provider::Trait` capability from the environment. This is
-/// useful for determining which folder-level settings apply to a specific
-/// file.
+/// It uses the `Workspace::Provider::Trait` capability from the environment.
+/// This is useful for determining which folder-level settings apply to a
+/// specific file.
 ///
 /// # Parameters
 /// * `URIToMatch`: The `Url` of the resource (e.g., a file) for which to find
@@ -39,6 +36,8 @@ pub fn Fn(
 	Action::Struct::New(Arc::new(move |Capability:Arc<dyn Provider::Trait>| {
 		let URIClone = URIToMatch.clone();
 
-		Box::pin(async move { Capability.GetWorkspaceFolderInfo(URIClone).await })
+		Box::pin(
+			async move { Capability.GetWorkspaceFolderInfo(URIClone).await },
+		)
 	}))
 }

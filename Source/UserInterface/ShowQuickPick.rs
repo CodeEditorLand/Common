@@ -14,16 +14,10 @@
 use std::sync::Arc;
 
 use super::{
-	DTO::{
-		QuickPick,
-		QuickPickItem,
-	},
+	DTO::{QuickPick, QuickPickItem},
 	Provider,
 };
-use crate::{
-	Effect::Action,
-	Error::Common,
-};
+use crate::{Effect::Action, Error::Common};
 
 /// Creates an effect that, when executed, will display a quick pick list to
 /// the user, allowing them to select one or more items.
@@ -44,20 +38,15 @@ pub fn Fn(
 	Items:Vec<QuickPickItem::Struct>,
 
 	Options:Option<QuickPick::Struct>,
-) -> Action::Struct<
-	Arc<dyn Provider::Trait>,
-	Common::Enum,
-	Option<Vec<String>>,
-> {
-	Action::Struct::New(Arc::new(
-		move |Provider:Arc<dyn Provider::Trait>| {
-			let ItemsClone = Items.clone();
+) -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, Option<Vec<String>>>
+{
+	Action::Struct::New(Arc::new(move |Provider:Arc<dyn Provider::Trait>| {
+		let ItemsClone = Items.clone();
 
-			let OptionsClone = Options.clone();
+		let OptionsClone = Options.clone();
 
-			Box::pin(async move {
-				Provider.ShowQuickPick(ItemsClone, OptionsClone).await
-			})
-		},
-	))
+		Box::pin(async move {
+			Provider.ShowQuickPick(ItemsClone, OptionsClone).await
+		})
+	}))
 }

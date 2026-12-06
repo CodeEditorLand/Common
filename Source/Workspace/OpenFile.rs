@@ -8,16 +8,14 @@
 use std::{path::PathBuf, sync::Arc};
 
 use super::Provider;
-use crate::{
-	Effect::Action,
-	Error::Common,
-};
+use crate::{Effect::Action, Error::Common};
 
 /// Creates an effect that, when executed, will request that the host
 /// application open the specified file path in an editor.
-/// It uses the `Workspace::Provider::Trait` capability from the environment. The actual
-/// implementation will likely involve creating a new document model (if one
-/// doesn't exist) and sending an event to the UI to reveal an editor for it.
+/// It uses the `Workspace::Provider::Trait` capability from the environment.
+/// The actual implementation will likely involve creating a new document model
+/// (if one doesn't exist) and sending an event to the UI to reveal an editor
+/// for it.
 ///
 /// # Parameters
 /// * `Path`: The `PathBuf` of the file to open.

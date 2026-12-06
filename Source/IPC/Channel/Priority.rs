@@ -13,4 +13,3 @@ pub enum Enum {
 
 	Low,
 }
-

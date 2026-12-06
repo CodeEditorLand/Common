@@ -11,10 +11,7 @@ use serde_json::Value;
 use url::Url;
 
 use super::Registry;
-use crate::{
-	Effect::Action,
-	Error::Common,
-};
+use crate::{Effect::Action, Error::Common};
 
 /// Creates an effect that, when executed, will request code actions.
 pub fn Fn(
@@ -23,28 +20,22 @@ pub fn Fn(
 	RangeOrSelectionDTO:Value,
 
 	ContextDTO:Value,
-) -> Action::Struct<
-	Arc<dyn Registry::Trait>,
-	Common::Enum,
-	Option<Value>,
-> {
-	Action::Struct::New(Arc::new(
-		move |Registry:Arc<dyn Registry::Trait>| {
-			let DocumentURIClone = DocumentURI.clone();
+) -> Action::Struct<Arc<dyn Registry::Trait>, Common::Enum, Option<Value>> {
+	Action::Struct::New(Arc::new(move |Registry:Arc<dyn Registry::Trait>| {
+		let DocumentURIClone = DocumentURI.clone();
 
-			let RangeOrSelectionDTOClone = RangeOrSelectionDTO.clone();
+		let RangeOrSelectionDTOClone = RangeOrSelectionDTO.clone();
 
-			let ContextDTOClone = ContextDTO.clone();
+		let ContextDTOClone = ContextDTO.clone();
 
-			Box::pin(async move {
-				Registry
-					.ProvideCodeActions(
-						DocumentURIClone,
-						RangeOrSelectionDTOClone,
-						ContextDTOClone,
-					)
-					.await
-			})
-		},
-	))
+		Box::pin(async move {
+			Registry
+				.ProvideCodeActions(
+					DocumentURIClone,
+					RangeOrSelectionDTOClone,
+					ContextDTOClone,
+				)
+				.await
+		})
+	}))
 }

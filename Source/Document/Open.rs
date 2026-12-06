@@ -2,8 +2,8 @@
 //!
 //! ## What this is
 //!
-//! An `Action::Struct` that, when executed, opens an existing document from a URI
-//! or creates a new untitled document, optionally with initial content.
+//! An `Action::Struct` that, when executed, opens an existing document from a
+//! URI or creates a new untitled document, optionally with initial content.
 //!
 //! ## Why it exists
 //!
@@ -23,10 +23,7 @@ use serde_json::Value;
 use url::Url;
 
 use super::Provider;
-use crate::{
-	Effect::Action,
-	Error::Common,
-};
+use crate::{Effect::Action, Error::Common};
 
 /// Creates an effect that, when executed, will open an existing document from a
 /// URI or create a new untitled document, potentially with initial content.

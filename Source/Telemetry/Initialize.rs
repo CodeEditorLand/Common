@@ -13,7 +13,7 @@
 //! }
 //! ```
 
-use crate::Telemetry::{Capture, Client, Allowed, Tier};
+use crate::Telemetry::{Allowed, Capture, Client, Tier};
 
 /// Initializes the telemetry infrastructure for a given sidecar tier.
 /// Sets the tier, creates the PostHog client, and emits a session-start

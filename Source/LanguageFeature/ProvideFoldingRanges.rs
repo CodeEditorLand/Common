@@ -11,26 +11,17 @@ use serde_json::Value;
 use url::Url;
 
 use super::Registry;
-use crate::{
-	Effect::Action,
-	Error::Common,
-};
+use crate::{Effect::Action, Error::Common};
 
 /// Creates an effect that, when executed, will request folding ranges.
 pub fn Fn(
 	DocumentURI:Url,
-) -> Action::Struct<
-	Arc<dyn Registry::Trait>,
-	Common::Enum,
-	Option<Value>,
-> {
-	Action::Struct::New(Arc::new(
-		move |Registry:Arc<dyn Registry::Trait>| {
-			let DocumentURIClone = DocumentURI.clone();
+) -> Action::Struct<Arc<dyn Registry::Trait>, Common::Enum, Option<Value>> {
+	Action::Struct::New(Arc::new(move |Registry:Arc<dyn Registry::Trait>| {
+		let DocumentURIClone = DocumentURI.clone();
 
-			Box::pin(async move {
-				Registry.ProvideFoldingRanges(DocumentURIClone).await
-			})
-		},
-	))
+		Box::pin(async move {
+			Registry.ProvideFoldingRanges(DocumentURIClone).await
+		})
+	}))
 }

@@ -11,12 +11,14 @@ use async_trait::async_trait;
 use serde_json::Value;
 
 use super::DTO::{
-	InputBox, OpenDialog, QuickPick, QuickPickItem, SaveDialog, Severity,
+	InputBox,
+	OpenDialog,
+	QuickPick,
+	QuickPickItem,
+	SaveDialog,
+	Severity,
 };
-use crate::{
-	Environment,
-	Error::Common,
-};
+use crate::{Environment, Error::Common};
 
 /// An abstract service contract for an environment component that can perform
 /// UI interactions that require user input, such as showing dialogs, messages,

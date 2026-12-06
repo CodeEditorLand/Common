@@ -2,8 +2,7 @@
 //!
 //! Exports: `Struct`.
 
-use super::PerformanceLevel;
-use super::ReliabilityLevel;
+use super::{PerformanceLevel, ReliabilityLevel};
 
 #[derive(Debug, Clone)]
 pub struct Struct {
@@ -43,4 +42,3 @@ impl Default for Struct {
 		}
 	}
 }
-

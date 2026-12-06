@@ -11,17 +11,10 @@ use serde_json::Value;
 use url::Url;
 
 use super::{
-	DTO::{
-		CompletionContext,
-		CompletionList,
-		Position,
-	},
+	DTO::{CompletionContext, CompletionList, Position},
 	Registry,
 };
-use crate::{
-	Effect::Action,
-	Error::Common,
-};
+use crate::{Effect::Action, Error::Common};
 
 /// Creates an effect that, when executed, will request code completion items
 /// for a given position in a document.
@@ -38,27 +31,25 @@ pub fn Fn(
 	Common::Enum,
 	Option<CompletionList::Struct>,
 > {
-	Action::Struct::New(Arc::new(
-		move |Registry:Arc<dyn Registry::Trait>| {
-			let URIClone = DocumentURI.clone();
+	Action::Struct::New(Arc::new(move |Registry:Arc<dyn Registry::Trait>| {
+		let URIClone = DocumentURI.clone();
 
-			// PositionDTO is Copy
-			let PositionClone = PositionDTO;
+		// PositionDTO is Copy
+		let PositionClone = PositionDTO;
 
-			let ContextClone = ContextDTO.clone();
+		let ContextClone = ContextDTO.clone();
 
-			let TokenClone = CancellationTokenValue.clone();
+		let TokenClone = CancellationTokenValue.clone();
 
-			Box::pin(async move {
-				Registry
-					.ProvideCompletions(
-						URIClone,
-						PositionClone,
-						ContextClone,
-						TokenClone,
-					)
-					.await
-			})
-		},
-	))
+		Box::pin(async move {
+			Registry
+				.ProvideCompletions(
+					URIClone,
+					PositionClone,
+					ContextClone,
+					TokenClone,
+				)
+				.await
+		})
+	}))
 }

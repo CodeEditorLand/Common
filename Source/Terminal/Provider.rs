@@ -21,10 +21,7 @@
 use async_trait::async_trait;
 use serde_json::Value;
 
-use crate::{
-	Environment,
-	Error::Common,
-};
+use crate::{Environment, Error::Common};
 
 /// An abstract service contract for an environment component that can manage
 /// integrated terminal processes.
@@ -43,7 +40,8 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	///
 	/// # Returns
 	/// A `Result` containing a JSON `Value` with details of the created
-	/// terminal (e.g., its ID and process ID), or a `Error::Common::Enum` on failure.
+	/// terminal (e.g., its ID and process ID), or a `Error::Common::Enum` on
+	/// failure.
 	async fn CreateTerminal(
 		&self,
 
@@ -69,7 +67,8 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	///
 	/// # Parameters
 	/// * `TerminalID`: The unique identifier of the terminal to dispose of.
-	async fn DisposeTerminal(&self, TerminalID:u64) -> Result<(), Common::Enum>;
+	async fn DisposeTerminal(&self, TerminalID:u64)
+	-> Result<(), Common::Enum>;
 
 	/// Shows a terminal in the UI, optionally giving it focus.
 	///

@@ -2,14 +2,20 @@
 //!
 //! Exports: `Struct`.
 
-use std::{
-	collections::HashSet,
-	sync::Arc,
-	time::Duration,
-};
+use std::{collections::HashSet, sync::Arc, time::Duration};
 
 use super::{
-	Config, Context, Environment::{BrowserCapabilities, Constraints, Info, PerformanceLevel, Platform, ReliabilityLevel, Requirements},
+	Config,
+	Context,
+	Environment::{
+		BrowserCapabilities,
+		Constraints,
+		Info,
+		PerformanceLevel,
+		Platform,
+		ReliabilityLevel,
+		Requirements,
+	},
 	Error,
 	Strategy::{Metrics, Trait as StrategyTrait},
 	Type,

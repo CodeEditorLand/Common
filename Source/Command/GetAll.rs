@@ -20,10 +20,7 @@
 use std::sync::Arc;
 
 use super::Executor;
-use crate::{
-	Effect::Action,
-	Error::Common,
-};
+use crate::{Effect::Action, Error::Common};
 
 /// Creates an effect that, when executed, will retrieve a list of all currently
 /// registered command identifiers.
@@ -35,7 +32,8 @@ use crate::{
 ///
 /// An `Action::Struct` that resolves with a `Vec<String>` of command
 /// identifiers.
-pub fn Fn() -> Action::Struct<Arc<dyn Executor::Trait>, Common::Enum, Vec<String>> {
+pub fn Fn()
+-> Action::Struct<Arc<dyn Executor::Trait>, Common::Enum, Vec<String>> {
 	Action::Struct::New(Arc::new(move |Capability:Arc<dyn Executor::Trait>| {
 		Box::pin(async move { Capability.GetAllCommands().await })
 	}))

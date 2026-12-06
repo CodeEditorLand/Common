@@ -5,8 +5,7 @@
 //!
 //! Exports: `Struct`.
 
-use super::{Detector, Enum};
-use super::Detector::Trait as _;
+use super::{Detector, Detector::Trait as _, Enum};
 
 /// Default transport detector using environment detection.
 pub struct Struct;
@@ -122,4 +121,3 @@ impl Struct {
 		}
 	}
 }
-

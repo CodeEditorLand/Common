@@ -24,10 +24,7 @@ use async_trait::async_trait;
 use serde_json::Value;
 use url::Url;
 
-use crate::{
-	Environment,
-	Error::Common,
-};
+use crate::{Environment, Error::Common};
 
 /// An abstract service contract for an environment component that can manage
 /// the entire debug lifecycle, from configuration resolution to session
@@ -120,5 +117,6 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	/// * `SessionID`: The unique ID of the session to stop. An empty string is
 	///   treated as "stop the most recent session"; unknown IDs resolve to a
 	///   no-op that still returns `Ok(())` so the extension promise resolves.
-	async fn StopDebugging(&self, SessionID:String) -> Result<(), Common::Enum>;
+	async fn StopDebugging(&self, SessionID:String)
+	-> Result<(), Common::Enum>;
 }

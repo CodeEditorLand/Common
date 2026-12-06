@@ -8,20 +8,15 @@
 
 //! # ShowOpenDialog Effect
 //!
-//! Defines the `Action::Struct` for showing a native file or folder open dialog.
+//! Defines the `Action::Struct` for showing a native file or folder open
+//! dialog.
 //!
 //! Exports: `Fn`.
 
 use std::{path::PathBuf, sync::Arc};
 
-use super::{
-	DTO::OpenDialog,
-	Provider,
-};
-use crate::{
-	Effect::Action,
-	Error::Common,
-};
+use super::{DTO::OpenDialog, Provider};
+use crate::{Effect::Action, Error::Common};
 
 /// Creates an effect that, when executed, will display a native dialog for
 /// opening files or folders.
@@ -40,16 +35,11 @@ use crate::{
 /// cancelled.
 pub fn Fn(
 	Options:Option<OpenDialog::Struct>,
-) -> Action::Struct<
-	Arc<dyn Provider::Trait>,
-	Common::Enum,
-	Option<Vec<PathBuf>>,
-> {
-	Action::Struct::New(Arc::new(
-		move |Provider:Arc<dyn Provider::Trait>| {
-			let OptionsClone = Options.clone();
+) -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, Option<Vec<PathBuf>>>
+{
+	Action::Struct::New(Arc::new(move |Provider:Arc<dyn Provider::Trait>| {
+		let OptionsClone = Options.clone();
 
-			Box::pin(async move { Provider.ShowOpenDialog(OptionsClone).await })
-		},
-	))
+		Box::pin(async move { Provider.ShowOpenDialog(OptionsClone).await })
+	}))
 }

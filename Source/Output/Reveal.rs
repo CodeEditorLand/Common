@@ -8,10 +8,7 @@
 use std::sync::Arc;
 
 use super::Manager;
-use crate::{
-	Effect::Action,
-	Error::Common,
-};
+use crate::{Effect::Action, Error::Common};
 
 /// Creates an effect that, when executed, will reveal (open and focus) the
 /// specified output channel in the user interface.
@@ -31,8 +28,8 @@ pub fn Fn(
 	Action::Struct::New(Arc::new(move |Capability:Arc<dyn Manager::Trait>| {
 		let IdentifierClone = ChannelIdentifier.clone();
 
-		Box::pin(
-			async move { Capability.Reveal(IdentifierClone, PreserveFocus).await },
-		)
+		Box::pin(async move {
+			Capability.Reveal(IdentifierClone, PreserveFocus).await
+		})
 	}))
 }

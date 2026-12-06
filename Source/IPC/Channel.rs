@@ -715,10 +715,7 @@ mod Tests {
 	fn UserActionIsHigh() {
 		assert_eq!(Channel::CommandsExecute.Priority(), Priority::Enum::High);
 
-		assert_eq!(
-			Channel::ExtensionsInstall.Priority(),
-			Priority::Enum::High
-		);
+		assert_eq!(Channel::ExtensionsInstall.Priority(), Priority::Enum::High);
 
 		assert_eq!(Channel::TerminalSendText.Priority(), Priority::Enum::High);
 	}

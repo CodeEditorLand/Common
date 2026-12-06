@@ -26,8 +26,9 @@
 //!
 //! ## Key Abstractions
 //!
-//! - **Action::Struct**: Declarative effect type executed by Mountain's runtime.
-//!   Business logic is described as composable effects, not imperative calls.
+//! - **Action::Struct**: Declarative effect type executed by Mountain's
+//!   runtime. Business logic is described as composable effects, not imperative
+//!   calls.
 //! - **Service traits**: FileSystemService, ProcessService, ExtensionService,
 //!   and 15 more domain-specific contracts.
 //! - **DTOs**: Type-safe data objects shared across IPC boundaries (gRPC, Tauri

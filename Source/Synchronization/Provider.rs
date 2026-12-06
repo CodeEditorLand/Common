@@ -21,10 +21,7 @@
 use async_trait::async_trait;
 use serde_json::Value;
 
-use crate::{
-	Environment,
-	Error::Common,
-};
+use crate::{Environment, Error::Common};
 
 /// An abstract service contract for an environment component that can
 /// synchronize user data with a remote storage backend.

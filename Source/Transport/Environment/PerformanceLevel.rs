@@ -12,4 +12,3 @@ pub enum Enum {
 
 	Critical = 4,
 }
-

@@ -5,8 +5,7 @@
 //!
 //! Exports: none - this module is test-only.
 
-use super::super::Type;
-use super::Struct;
+use super::{super::Type, Struct};
 
 #[test]
 fn TestUnifiedRequestCreation() {

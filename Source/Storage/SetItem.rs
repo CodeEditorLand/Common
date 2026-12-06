@@ -25,10 +25,7 @@ use std::sync::Arc;
 use serde_json::Value;
 
 use super::Provider;
-use crate::{
-	Effect::Action,
-	Error::Common,
-};
+use crate::{Effect::Action, Error::Common};
 
 /// Creates an effect that, when executed, will set or update an item in either
 /// global or workspace-scoped Memento storage.

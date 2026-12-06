@@ -14,10 +14,7 @@ use super::{
 	DTO::{Position, TextEdit},
 	Registry,
 };
-use crate::{
-	Effect::Action,
-	Error::Common,
-};
+use crate::{Effect::Action, Error::Common};
 
 /// Creates an effect that, when executed, will request on-type formatting
 /// edits.
@@ -34,24 +31,22 @@ pub fn Fn(
 	Common::Enum,
 	Option<Vec<TextEdit::Struct>>,
 > {
-	Action::Struct::New(Arc::new(
-		move |Registry:Arc<dyn Registry::Trait>| {
-			let DocumentURIClone = DocumentURI.clone();
+	Action::Struct::New(Arc::new(move |Registry:Arc<dyn Registry::Trait>| {
+		let DocumentURIClone = DocumentURI.clone();
 
-			let CharacterClone = Character.clone();
+		let CharacterClone = Character.clone();
 
-			let OptionsDTOClone = OptionsDTO.clone();
+		let OptionsDTOClone = OptionsDTO.clone();
 
-			Box::pin(async move {
-				Registry
-					.ProvideOnTypeFormattingEdits(
-						DocumentURIClone,
-						PositionDTO,
-						CharacterClone,
-						OptionsDTOClone,
-					)
-					.await
-			})
-		},
-	))
+		Box::pin(async move {
+			Registry
+				.ProvideOnTypeFormattingEdits(
+					DocumentURIClone,
+					PositionDTO,
+					CharacterClone,
+					OptionsDTOClone,
+				)
+				.await
+		})
+	}))
 }

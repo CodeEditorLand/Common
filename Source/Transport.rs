@@ -40,7 +40,8 @@
 //! 	Ok(response.payload)
 //! }
 //! ```
-//! Schema index: `Transport` declares the `Transport` namespace and its children.
+//! Schema index: `Transport` declares the `Transport` namespace and its
+//! children.
 
 // --- Core Trait and Types ---
 pub mod Correlation;

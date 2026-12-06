@@ -1,17 +1,14 @@
 //! # Output::Close: hide a channel's view
 //!
-//! An `Action::Struct` that closes an output channel's view without disposing of
-//! the channel. The buffer survives and can be revealed again.
+//! An `Action::Struct` that closes an output channel's view without disposing
+//! of the channel. The buffer survives and can be revealed again.
 //!
 //! Exports: `Fn`.
 
 use std::sync::Arc;
 
 use super::Manager;
-use crate::{
-	Effect::Action,
-	Error::Common,
-};
+use crate::{Effect::Action, Error::Common};
 
 /// Creates an effect that, when executed, will close the view of the specified
 /// output channel in the UI.

@@ -6,14 +6,8 @@
 
 use std::{path::PathBuf, sync::Arc};
 
-use super::{
-	DTO::Type,
-	Reader,
-};
-use crate::{
-	Effect::Action,
-	Error::Common,
-};
+use super::{DTO::Type, Reader};
+use crate::{Effect::Action, Error::Common};
 
 /// Creates an effect that, when executed, will read the entries of a directory
 /// at the specified path.

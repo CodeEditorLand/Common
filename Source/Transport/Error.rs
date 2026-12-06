@@ -219,8 +219,7 @@ impl Struct {
 
 	/// Timeout error: operation exceeded deadline.
 	pub fn Timeout(Message:impl Into<String>) -> Self {
-		Self::New(Code::Enum::Timeout, Message)
-			.WithTransportKind("unknown")
+		Self::New(Code::Enum::Timeout, Message).WithTransportKind("unknown")
 	}
 
 	/// Invalid request error: bad parameters or format.
@@ -245,11 +244,8 @@ impl Struct {
 
 	/// Circuit breaker open error: request rejected due to circuit breaker.
 	pub fn CircuitBreakerOpen() -> Self {
-		Self::New(
-			Code::Enum::CircuitBreakerOpen,
-			"Circuit breaker is open",
-		)
-		.WithTransportKind("unknown")
+		Self::New(Code::Enum::CircuitBreakerOpen, "Circuit breaker is open")
+			.WithTransportKind("unknown")
 	}
 
 	/// Rate limited error: too many requests.
@@ -306,13 +302,10 @@ mod Tests {
 
 	#[test]
 	fn TestErrorContext() {
-		let Error = Struct::New(
-			Code::Enum::Timeout,
-			"Request timed out",
-		)
-		.WithMethod("ping")
-		.WithCorrelationIdentifier("12345")
-		.WithContext("endpoint", "localhost:50051");
+		let Error = Struct::New(Code::Enum::Timeout, "Request timed out")
+			.WithMethod("ping")
+			.WithCorrelationIdentifier("12345")
+			.WithContext("endpoint", "localhost:50051");
 
 		assert_eq!(Error.Method, Some("ping".to_string()));
 

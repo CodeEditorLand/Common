@@ -4,8 +4,10 @@
 
 use std::collections::HashSet;
 
-use super::Environment::{Constraints, Info, Requirements};
-use super::Type;
+use super::{
+	Environment::{Constraints, Info, Requirements},
+	Type,
+};
 
 /// Context information for transport selection.
 #[derive(Debug, Clone)]
@@ -29,9 +31,7 @@ impl Struct {
 		ConstraintsInfo:Constraints::Struct,
 	) -> Self {
 		let AvailableTransports =
-			Type::Default::Struct::ListAvailable()
-				.into_iter()
-				.collect();
+			Type::Default::Struct::ListAvailable().into_iter().collect();
 
 		Self {
 			EnvironmentInfo,

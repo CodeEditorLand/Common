@@ -6,14 +6,8 @@
 
 use std::sync::Arc;
 
-use super::{
-	DTO::InputBox,
-	Provider,
-};
-use crate::{
-	Effect::Action,
-	Error::Common,
-};
+use super::{DTO::InputBox, Provider};
+use crate::{Effect::Action, Error::Common};
 
 /// Creates an effect that, when executed, will display an input box to solicit
 /// a string input from the user.
@@ -21,8 +15,8 @@ use crate::{
 /// orchestrate the interaction with the frontend UI.
 ///
 /// # Parameters
-/// * `Options`: An `Option<InputBox::Struct>` containing settings for the
-///   input box, such as a title, placeholder text, and initial value.
+/// * `Options`: An `Option<InputBox::Struct>` containing settings for the input
+///   box, such as a title, placeholder text, and initial value.
 ///
 /// # Returns
 /// An `Action::Struct` that resolves with an `Option<String>`, containing the
@@ -30,11 +24,9 @@ use crate::{
 pub fn Fn(
 	Options:Option<InputBox::Struct>,
 ) -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, Option<String>> {
-	Action::Struct::New(Arc::new(
-		move |Provider:Arc<dyn Provider::Trait>| {
-			let OptionsClone = Options.clone();
+	Action::Struct::New(Arc::new(move |Provider:Arc<dyn Provider::Trait>| {
+		let OptionsClone = Options.clone();
 
-			Box::pin(async move { Provider.ShowInputBox(OptionsClone).await })
-		},
-	))
+		Box::pin(async move { Provider.ShowInputBox(OptionsClone).await })
+	}))
 }

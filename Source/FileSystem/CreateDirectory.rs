@@ -7,10 +7,7 @@
 use std::{path::PathBuf, sync::Arc};
 
 use super::Writer;
-use crate::{
-	Effect::Action,
-	Error::Common,
-};
+use crate::{Effect::Action, Error::Common};
 
 /// Creates an effect that, when executed, will create a new directory at the
 /// specified path.

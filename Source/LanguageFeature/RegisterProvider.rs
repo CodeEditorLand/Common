@@ -1,6 +1,7 @@
 //! # RegisterProvider Effect
 //!
-//! Defines the `Action::Struct` for registering a new language feature provider.
+//! Defines the `Action::Struct` for registering a new language feature
+//! provider.
 //!
 //! Exports: `Fn`.
 
@@ -8,14 +9,8 @@ use std::sync::Arc;
 
 use serde_json::Value;
 
-use super::{
-	DTO::ProviderType,
-	Registry,
-};
-use crate::{
-	Effect::Action,
-	Error::Common,
-};
+use super::{DTO::ProviderType, Registry};
+use crate::{Effect::Action, Error::Common};
 
 /// Creates an effect that, when executed, will register a new language feature
 /// provider with the host's central registry.
@@ -45,27 +40,25 @@ pub fn Fn(
 
 	OptionsDTO:Option<Value /* ProviderOptionsDTO */>,
 ) -> Action::Struct<Arc<dyn Registry::Trait>, Common::Enum, u32> {
-	Action::Struct::New(Arc::new(
-		move |Registry:Arc<dyn Registry::Trait>| {
-			let SelectorClone = SelectorDTO.clone();
+	Action::Struct::New(Arc::new(move |Registry:Arc<dyn Registry::Trait>| {
+		let SelectorClone = SelectorDTO.clone();
 
-			let SideCarIdentifierClone = SideCarIdentifier.clone();
+		let SideCarIdentifierClone = SideCarIdentifier.clone();
 
-			let ExtensionIdentifierClone = ExtensionIdentifierDTO.clone();
+		let ExtensionIdentifierClone = ExtensionIdentifierDTO.clone();
 
-			let OptionsClone = OptionsDTO.clone();
+		let OptionsClone = OptionsDTO.clone();
 
-			Box::pin(async move {
-				Registry
-					.RegisterProvider(
-						SideCarIdentifierClone,
-						ProviderTypeValue,
-						SelectorClone,
-						ExtensionIdentifierClone,
-						OptionsClone,
-					)
-					.await
-			})
-		},
-	))
+		Box::pin(async move {
+			Registry
+				.RegisterProvider(
+					SideCarIdentifierClone,
+					ProviderTypeValue,
+					SelectorClone,
+					ExtensionIdentifierClone,
+					OptionsClone,
+				)
+				.await
+		})
+	}))
 }

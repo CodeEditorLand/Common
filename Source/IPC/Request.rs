@@ -1,7 +1,7 @@
 //! # IPC::Request: send a request and await the response
 //!
-//! An `Action::Struct` that sends an RPC call to a sidecar and resolves with its
-//! reply, bounded by the caller's timeout.
+//! An `Action::Struct` that sends an RPC call to a sidecar and resolves with
+//! its reply, bounded by the caller's timeout.
 //!
 //! Exports: `Fn`.
 

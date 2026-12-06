@@ -22,10 +22,7 @@ use std::sync::Arc;
 use serde_json::Value;
 
 use super::Manager;
-use crate::{
-	Effect::Action,
-	Error::Common,
-};
+use crate::{Effect::Action, Error::Common};
 
 /// Creates an effect that, when executed, will retrieve all diagnostics
 /// currently managed by the host, with an option to filter for a specific

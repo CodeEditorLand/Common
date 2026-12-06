@@ -13,10 +13,7 @@ use super::{
 	DTO::{HoverResult, Position},
 	Registry,
 };
-use crate::{
-	Effect::Action,
-	Error::Common,
-};
+use crate::{Effect::Action, Error::Common};
 
 /// Creates an effect that, when executed, will request hover information for a
 /// symbol at a given position in a document.
@@ -29,9 +26,9 @@ use crate::{
 ///   requested.
 ///
 /// # Returns
-/// An `Action::Struct` that resolves with an `Option<HoverResultDTO>`, containing
-/// the hover content if a provider was found and returned a result, or `None`
-/// otherwise.
+/// An `Action::Struct` that resolves with an `Option<HoverResultDTO>`,
+/// containing the hover content if a provider was found and returned a result,
+/// or `None` otherwise.
 pub fn Fn(
 	DocumentURI:Url,
 
@@ -41,13 +38,11 @@ pub fn Fn(
 	Common::Enum,
 	Option<HoverResult::Struct>,
 > {
-	Action::Struct::New(Arc::new(
-		move |Registry:Arc<dyn Registry::Trait>| {
-			let URIClone = DocumentURI.clone();
+	Action::Struct::New(Arc::new(move |Registry:Arc<dyn Registry::Trait>| {
+		let URIClone = DocumentURI.clone();
 
-			Box::pin(async move {
-				Registry.ProvideHover(URIClone, PositionDTO).await
-			})
-		},
-	))
+		Box::pin(
+			async move { Registry.ProvideHover(URIClone, PositionDTO).await },
+		)
+	}))
 }

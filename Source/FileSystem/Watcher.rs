@@ -13,10 +13,7 @@ use std::path::PathBuf;
 
 use async_trait::async_trait;
 
-use crate::{
-	Environment,
-	Error::Common,
-};
+use crate::{Environment, Error::Common};
 
 /// An abstract service contract for registering and cancelling recursive
 /// filesystem watchers.
@@ -50,8 +47,11 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	/// Cancel a watcher registered with `RegisterWatcher`. Unknown handles
 	/// resolve to `Ok(())` so callers may safely call `dispose()` without
 	/// tracking registration state.
-	async fn UnregisterWatcher(&self, Handle:String)
-	-> Result<(), Common::Enum>;
+	async fn UnregisterWatcher(
+		&self,
+
+		Handle:String,
+	) -> Result<(), Common::Enum>;
 }
 
 /// A single watch event emitted from the underlying notifier.

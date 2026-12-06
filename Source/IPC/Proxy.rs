@@ -19,8 +19,8 @@ use crate::{Effect::Action, Error::Common};
 ///
 /// * `TargetSideCarIdentifier`: The unique ID of the sidecar to which the call
 ///   should be proxied.
-/// * `CallData`: A JSON `Value` expected to be an object containing
-///   `{"Method": "...", "Parameters": ...}`.
+/// * `CallData`: A JSON `Value` expected to be an object containing `{"Method":
+///   "...", "Parameters": ...}`.
 ///
 /// # Returns
 ///

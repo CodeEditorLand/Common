@@ -10,15 +10,12 @@ use std::sync::Arc;
 use url::Url;
 
 use super::Provider;
-use crate::{
-	Effect::Action,
-	Error::Common,
-};
+use crate::{Effect::Action, Error::Common};
 
 /// Creates an effect that, when executed, will retrieve information about all
 /// currently open workspace folders.
-/// It uses the `Workspace::Provider::Trait` capability from the environment to perform
-/// the operation.
+/// It uses the `Workspace::Provider::Trait` capability from the environment to
+/// perform the operation.
 ///
 /// # Returns
 /// An `Action::Struct` that resolves with a `Vec` of tuples, where each tuple

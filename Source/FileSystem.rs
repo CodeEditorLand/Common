@@ -4,7 +4,8 @@
 //! `FileSystemReader` and `FileSystemWriter` traits, related Data Transfer
 //! Objects (DTOs), and `Action::Struct` constructors for every filesystem
 //! operation.
-//! Schema index: `FileSystem` declares the `FileSystem` namespace and its children.
+//! Schema index: `FileSystem` declares the `FileSystem` namespace and its
+//! children.
 
 // --- Trait Definitions ---
 /// Trait for reading files and listing directories.

@@ -1,17 +1,14 @@
 //! # Output::Clear: empty a channel
 //!
-//! An `Action::Struct` that clears an output channel's buffer. The channel keeps
-//! its identity; only its content is removed.
+//! An `Action::Struct` that clears an output channel's buffer. The channel
+//! keeps its identity; only its content is removed.
 //!
 //! Exports: `Fn`.
 
 use std::sync::Arc;
 
 use super::Manager;
-use crate::{
-	Effect::Action,
-	Error::Common,
-};
+use crate::{Effect::Action, Error::Common};
 
 /// Creates an effect that, when executed, will clear the entire buffer of the
 /// specified output channel.

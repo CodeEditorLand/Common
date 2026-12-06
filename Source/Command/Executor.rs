@@ -27,10 +27,7 @@
 use async_trait::async_trait;
 use serde_json::Value;
 
-use crate::{
-	Environment,
-	Error::Common,
-};
+use crate::{Environment, Error::Common};
 
 /// An abstract service contract for an environment component that can execute
 /// and manage commands within the application.

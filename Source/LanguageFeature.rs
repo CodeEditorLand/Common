@@ -11,7 +11,8 @@
 //! Objects (DTOs), and `Action::Struct` constructors for every language feature
 //! operation. This is the largest and most complex service contract in the
 //! application.
-//! Schema index: `LanguageFeature` declares the `LanguageFeature` namespace and its children.
+//! Schema index: `LanguageFeature` declares the `LanguageFeature` namespace and
+//! its children.
 
 // --- Trait Definition ---
 /// Trait for registering and unregistering language feature providers.

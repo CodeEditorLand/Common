@@ -26,7 +26,8 @@
 //! `FromStr` in one pass so adding an event is a single-line change that
 //! compilers can't forget.
 //!
-//! Implementation detail: `DefineSkyEvents` is the private generator for `Enum`.
+//! Implementation detail: `DefineSkyEvents` is the private generator for
+//! `Enum`.
 //!
 //! Exports: `Enum`.
 

@@ -6,9 +6,11 @@
 //!
 //! Exports: none - this module is test-only.
 
-use super::super::Error as TransportError;
-use super::super::Strategy::Code::Enum::ConnectionFailed;
-use super::{Error, Struct};
+use super::{
+	super::{Error as TransportError, Strategy::Code::Enum::ConnectionFailed},
+	Error,
+	Struct,
+};
 
 #[test]
 fn TestUnifiedResponseSuccess() {
@@ -40,11 +42,9 @@ fn TestUnifiedResponseError() {
 
 #[test]
 fn TestUnifiedResponseFromTransportError() {
-	let TransportErrorValue = TransportError::Struct::New(
-		ConnectionFailed,
-		"Conn failed",
-	)
-	.WithMethod("test.method");
+	let TransportErrorValue =
+		TransportError::Struct::New(ConnectionFailed, "Conn failed")
+			.WithMethod("test.method");
 
 	let Response =
 		Struct::FromTransportError("req-789".to_string(), &TransportErrorValue);
@@ -53,9 +53,7 @@ fn TestUnifiedResponseFromTransportError() {
 
 	assert_eq!(Response.Error.as_ref().unwrap().Code, ConnectionFailed);
 
-	assert!(
-		Response.Error.as_ref().unwrap().Message.contains("Conn failed")
-	);
+	assert!(Response.Error.as_ref().unwrap().Message.contains("Conn failed"));
 }
 
 #[test]

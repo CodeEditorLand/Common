@@ -17,12 +17,8 @@ use std::sync::Arc;
 
 use serde_json::Value;
 
-use super::DTO::Overrides;
-use super::Provider;
-use crate::{
-	Effect::Action,
-	Error::Common,
-};
+use super::{DTO::Overrides, Provider};
+use crate::{Effect::Action, Error::Common};
 
 /// Creates an effect that, when executed, will retrieve the final, merged
 /// configuration value for a given section, applying any specified overrides.
@@ -34,8 +30,7 @@ use crate::{
 /// * `Section`: An optional, dot-separated key to a specific configuration
 ///   section. If `None`, the entire configuration object is returned.
 /// * `OverridesValue`: A `serde_json::Value` representing the
-///   `Overrides::Struct`, which can specify a resource or language
-///   scope.
+///   `Overrides::Struct`, which can specify a resource or language scope.
 ///
 /// # Returns
 ///
@@ -46,32 +41,29 @@ pub fn Fn(
 
 	OverridesValue:Value,
 ) -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, Value> {
-	Action::Struct::New(Arc::new(
-		move |Capability:Arc<dyn Provider::Trait>| {
-			let SectionClone = Section.clone();
+	Action::Struct::New(Arc::new(move |Capability:Arc<dyn Provider::Trait>| {
+		let SectionClone = Section.clone();
 
-			let OverridesValueClone = OverridesValue.clone();
+		let OverridesValueClone = OverridesValue.clone();
 
-			Box::pin(async move {
-				let OverridesParsed:Overrides::Struct =
-					serde_json::from_value(OverridesValueClone).map_err(
-						|Error| {
-							Common::Enum::InvalidArgument {
-								ArgumentName:"OverridesValue".to_string(),
+		Box::pin(async move {
+			let OverridesParsed:Overrides::Struct = serde_json::from_value(
+				OverridesValueClone,
+			)
+			.map_err(|Error| {
+				Common::Enum::InvalidArgument {
+					ArgumentName:"OverridesValue".to_string(),
 
-								Reason:format!(
-									"Failed to parse \
-									 Overrides::Struct: {}",
-									Error
-								),
-							}
-						},
-					)?;
+					Reason:format!(
+						"Failed to parse Overrides::Struct: {}",
+						Error
+					),
+				}
+			})?;
 
-				Capability
-					.GetConfigurationValue(SectionClone, OverridesParsed)
-					.await
-			})
-		},
-	))
+			Capability
+				.GetConfigurationValue(SectionClone, OverridesParsed)
+				.await
+		})
+	}))
 }

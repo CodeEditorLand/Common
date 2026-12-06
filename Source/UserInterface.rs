@@ -3,7 +3,8 @@
 //! Defines the abstract contract for the UserInterface service, including the
 //! `UserInterfaceProvider` trait, related Data Transfer Objects (DTOs), and
 //! `Action::Struct` constructors for every UI-related operation.
-//! Schema index: `UserInterface` declares the `UserInterface` namespace and its children.
+//! Schema index: `UserInterface` declares the `UserInterface` namespace and its
+//! children.
 
 // --- Trait Definition ---
 /// Trait for showing dialogs, messages, quick picks, and input boxes.

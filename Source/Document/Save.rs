@@ -2,8 +2,8 @@
 //!
 //! ## What this is
 //!
-//! An `Action::Struct` that, when executed, saves the document at a given URI to
-//! its persisted location.
+//! An `Action::Struct` that, when executed, saves the document at a given URI
+//! to its persisted location.
 //!
 //! ## Why it exists
 //!
@@ -21,10 +21,7 @@ use std::sync::Arc;
 use url::Url;
 
 use super::Provider;
-use crate::{
-	Effect::Action,
-	Error::Common,
-};
+use crate::{Effect::Action, Error::Common};
 
 /// Creates an effect that, when executed, will save the document at the
 /// specified URI.

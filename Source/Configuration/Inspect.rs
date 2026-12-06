@@ -18,12 +18,11 @@ use std::sync::Arc;
 
 use serde_json::Value;
 
-use super::DTO::{InspectResult, Overrides};
-use super::Inspector;
-use crate::{
-	Effect::Action,
-	Error::Common,
+use super::{
+	DTO::{InspectResult, Overrides},
+	Inspector,
 };
+use crate::{Effect::Action, Error::Common};
 
 /// Creates an effect that, when executed, will inspect a configuration key to
 /// get its value from all relevant sources (e.g., default, user, workspace).
@@ -35,8 +34,8 @@ use crate::{
 /// * `Key`: The dot-separated configuration key to inspect (e.g.,
 ///   "Editor.FontSize").
 /// * `OverridesValue`: A `serde_json::Value` representing the
-///   `Overrides::Struct`, which can specify a resource or language
-///   scope for the inspection.
+///   `Overrides::Struct`, which can specify a resource or language scope for
+///   the inspection.
 ///
 /// # Returns
 ///
@@ -59,20 +58,19 @@ pub fn Fn(
 			let OverridesValueClone = OverridesValue.clone();
 
 			Box::pin(async move {
-				let OverridesParsed:Overrides::Struct =
-					serde_json::from_value(OverridesValueClone).map_err(
-						|Error| {
-							Common::Enum::InvalidArgument {
-								ArgumentName:"OverridesValue".to_string(),
+				let OverridesParsed:Overrides::Struct = serde_json::from_value(
+					OverridesValueClone,
+				)
+				.map_err(|Error| {
+					Common::Enum::InvalidArgument {
+						ArgumentName:"OverridesValue".to_string(),
 
-								Reason:format!(
-									"Failed to parse \
-									 Overrides::Struct: {}",
-									Error
-								),
-							}
-						},
-					)?;
+						Reason:format!(
+							"Failed to parse Overrides::Struct: {}",
+							Error
+						),
+					}
+				})?;
 
 				Capability
 					.InspectConfigurationValue(KeyClone, OverridesParsed)

@@ -8,8 +8,8 @@
 
 //! # UpdateConfiguration Effect
 //!
-//! Defines the `Action::Struct` for updating a configuration value in a specific
-//! target scope.
+//! Defines the `Action::Struct` for updating a configuration value in a
+//! specific target scope.
 //!
 //! Exports: `Fn`.
 
@@ -17,12 +17,11 @@ use std::sync::Arc;
 
 use serde_json::Value;
 
-use super::DTO::{Overrides, Target};
-use super::Provider;
-use crate::{
-	Effect::Action,
-	Error::Common,
+use super::{
+	DTO::{Overrides, Target},
+	Provider,
 };
+use crate::{Effect::Action, Error::Common};
 
 /// Creates an effect that, when executed, will update a configuration value at
 /// a specific key and target scope (e.g., User or Workspace settings).
@@ -34,8 +33,8 @@ use crate::{
 ///
 /// * `Key`: The dot-separated configuration key to update.
 /// * `ValueToSet`: The new `serde_json::Value` to set for the key.
-/// * `TargetAsU32`: The integer representation of the `Target::Enum`
-///   enum, used for cross-language serialization.
+/// * `TargetAsU32`: The integer representation of the `Target::Enum` enum, used
+///   for cross-language serialization.
 /// * `OverridesValue`: A DTO specifying scope overrides (e.g., for a specific
 ///   language).
 /// * `ScopeToLanguage`: An optional flag related to language-specific settings.
@@ -54,59 +53,55 @@ pub fn Fn(
 
 	ScopeToLanguage:Option<bool>,
 ) -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, ()> {
-	Action::Struct::New(Arc::new(
-		move |Capability:Arc<dyn Provider::Trait>| {
-			let KeyClone = Key.clone();
+	Action::Struct::New(Arc::new(move |Capability:Arc<dyn Provider::Trait>| {
+		let KeyClone = Key.clone();
 
-			let ValueToSetClone = ValueToSet.clone();
+		let ValueToSetClone = ValueToSet.clone();
 
-			let OverridesValueClone = OverridesValue.clone();
+		let OverridesValueClone = OverridesValue.clone();
 
-			let ScopeToLanguageClone = ScopeToLanguage;
+		let ScopeToLanguageClone = ScopeToLanguage;
 
-			Box::pin(async move {
-				// Deserialize the integer target into the enum.
-				let TargetParsed:Target::Enum = serde_json::from_value(
-					Value::from(TargetAsU32),
+		Box::pin(async move {
+			// Deserialize the integer target into the enum.
+			let TargetParsed:Target::Enum = serde_json::from_value(
+				Value::from(TargetAsU32),
+			)
+			.map_err(|Error| {
+				Common::Enum::InvalidArgument {
+					ArgumentName:"Target".to_string(),
+
+					Reason:format!(
+						"Failed to parse Target::Enum from u32 {}: {}",
+						TargetAsU32, Error
+					),
+				}
+			})?;
+
+			// Deserialize the overrides DTO.
+			let OverridesParsed:Overrides::Struct = serde_json::from_value(
+				OverridesValueClone,
+			)
+			.map_err(|Error| {
+				Common::Enum::InvalidArgument {
+					ArgumentName:"OverridesValue".to_string(),
+
+					Reason:format!(
+						"Failed to parse Overrides::Struct: {}",
+						Error
+					),
+				}
+			})?;
+
+			Capability
+				.UpdateConfigurationValue(
+					KeyClone,
+					ValueToSetClone,
+					TargetParsed,
+					OverridesParsed,
+					ScopeToLanguageClone,
 				)
-				.map_err(|Error| {
-					Common::Enum::InvalidArgument {
-						ArgumentName:"Target".to_string(),
-
-						Reason:format!(
-							"Failed to parse Target::Enum from u32 {}: \
-							 {}",
-							TargetAsU32, Error
-						),
-					}
-				})?;
-
-				// Deserialize the overrides DTO.
-				let OverridesParsed:Overrides::Struct =
-					serde_json::from_value(OverridesValueClone).map_err(
-						|Error| {
-							Common::Enum::InvalidArgument {
-								ArgumentName:"OverridesValue".to_string(),
-
-								Reason:format!(
-									"Failed to parse \
-									 Overrides::Struct: {}",
-									Error
-								),
-							}
-						},
-					)?;
-
-				Capability
-					.UpdateConfigurationValue(
-						KeyClone,
-						ValueToSetClone,
-						TargetParsed,
-						OverridesParsed,
-						ScopeToLanguageClone,
-					)
-					.await
-			})
-		},
-	))
+				.await
+		})
+	}))
 }

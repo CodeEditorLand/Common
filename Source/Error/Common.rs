@@ -124,16 +124,10 @@ impl Enum {
 		let Description = IOError.to_string();
 
 		match IOError.kind() {
-			std::io::ErrorKind::NotFound => {
-				Enum::FileSystemNotFound(Path)
-			},
+			std::io::ErrorKind::NotFound => Enum::FileSystemNotFound(Path),
 
 			std::io::ErrorKind::PermissionDenied => {
-				Enum::FileSystemPermissionDenied {
-					Path,
-
-					Reason:Description,
-				}
+				Enum::FileSystemPermissionDenied { Path, Reason:Description }
 			},
 
 			std::io::ErrorKind::AlreadyExists => {

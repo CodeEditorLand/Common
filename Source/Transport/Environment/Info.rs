@@ -2,8 +2,7 @@
 //!
 //! Exports: `Struct`.
 
-use super::Platform;
-use super::BrowserCapabilities;
+use super::{BrowserCapabilities, Platform};
 
 /// Environment information for transport selection.
 #[derive(Debug, Clone)]
@@ -35,5 +34,3 @@ impl Struct {
 		Self { Platform, IsWeb, IsDesktop, BrowserCapabilities }
 	}
 }
-
-

@@ -2,23 +2,25 @@
 //!
 //! Exports: `Struct`.
 
-use std::{
-	collections::HashMap,
-	sync::Arc,
-	time::Duration,
-};
+use std::{collections::HashMap, sync::Arc, time::Duration};
 
 use super::{
-	Config, Context, Environment::{BrowserCapabilities, Constraints, Info, PerformanceLevel, Platform, ReliabilityLevel, Requirements},
+	Config,
+	Context,
+	Environment::{
+		BrowserCapabilities,
+		Constraints,
+		Info,
+		PerformanceLevel,
+		Platform,
+		ReliabilityLevel,
+		Requirements,
+	},
 	Error,
 	Selector,
-	Strategy::{
-		Metrics,
-		Trait as StrategyTrait,
-	},
+	Strategy::{Metrics, Trait as StrategyTrait},
 	Type,
 };
-
 
 pub struct Struct {
 	/// Registered transports (name -> Arc\<dyn StrategyTrait\>)
@@ -49,24 +51,14 @@ impl Struct {
 	}
 
 	/// Registers a new transport with the registry.
-	pub fn Register(
-		&mut self,
-
-		Name:String,
-
-		Transport:Arc<dyn StrategyTrait>,
-	) {
+	pub fn Register(&mut self, Name:String, Transport:Arc<dyn StrategyTrait>) {
 		log::info!("Registering transport: {}", Name);
 
 		self.Transports.insert(Name, Transport);
 	}
 
 	/// Unregisters a transport from the registry.
-	pub async fn Unregister(
-		&mut self,
-
-		Name:&str,
-	) -> Result<(), Error::Struct> {
+	pub async fn Unregister(&mut self, Name:&str) -> Result<(), Error::Struct> {
 		let TransportOption = self.Transports.remove(Name);
 
 		if let Some(_Transport) = TransportOption {
@@ -206,9 +198,9 @@ mod tests {
 		super::{
 			Config,
 			Error,
-			Strategy::{Capabilities::Struct, Metrics::Struct},
 			Request,
 			Response,
+			Strategy::{Capabilities::Struct, Metrics::Struct},
 		},
 		*,
 	};
@@ -222,8 +214,7 @@ mod tests {
 
 	#[test]
 	fn TestTransportContextCreation() {
-		let Environment =
-			Info::Struct::New(Platform::Linux, false, true, None);
+		let Environment = Info::Struct::New(Platform::Linux, false, true, None);
 
 		let Requirements = Requirements::Struct::default();
 
@@ -327,4 +318,3 @@ mod tests {
 		fn SupportsStreaming(&self) -> bool { false }
 	}
 }
-

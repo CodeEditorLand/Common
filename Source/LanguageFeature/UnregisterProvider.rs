@@ -7,10 +7,7 @@
 use std::sync::Arc;
 
 use super::Registry;
-use crate::{
-	Effect::Action,
-	Error::Common,
-};
+use crate::{Effect::Action, Error::Common};
 
 /// Creates an effect that, when executed, will unregister a language feature
 /// provider from the host's central registry using its unique handle.
@@ -26,9 +23,7 @@ use crate::{
 pub fn Fn(
 	Handle:u32,
 ) -> Action::Struct<Arc<dyn Registry::Trait>, Common::Enum, ()> {
-	Action::Struct::New(Arc::new(
-		move |Registry:Arc<dyn Registry::Trait>| {
-			Box::pin(async move { Registry.UnregisterProvider(Handle).await })
-		},
-	))
+	Action::Struct::New(Arc::new(move |Registry:Arc<dyn Registry::Trait>| {
+		Box::pin(async move { Registry.UnregisterProvider(Handle).await })
+	}))
 }

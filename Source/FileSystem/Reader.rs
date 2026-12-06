@@ -9,10 +9,7 @@ use std::path::PathBuf;
 use async_trait::async_trait;
 
 use super::DTO::{Stat, Type};
-use crate::{
-	Environment,
-	Error::Common,
-};
+use crate::{Environment, Error::Common};
 
 /// An abstract service contract for an environment component that can perform
 /// read-only filesystem operations.

@@ -2,8 +2,8 @@
 //!
 //! ## What this is
 //!
-//! An `Action::Struct` that, when executed, applies a collection of text content
-//! changes to the document at a given URI.
+//! An `Action::Struct` that, when executed, applies a collection of text
+//! content changes to the document at a given URI.
 //!
 //! ## Why it exists
 //!
@@ -23,10 +23,7 @@ use serde_json::Value;
 use url::Url;
 
 use super::Provider;
-use crate::{
-	Effect::Action,
-	Error::Common,
-};
+use crate::{Effect::Action, Error::Common};
 
 /// Creates an effect that, when executed, will apply a collection of content
 /// changes to the document at the given URI. This is the primary mechanism

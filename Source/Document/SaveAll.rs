@@ -19,10 +19,7 @@
 use std::sync::Arc;
 
 use super::Provider;
-use crate::{
-	Effect::Action,
-	Error::Common,
-};
+use crate::{Effect::Action, Error::Common};
 
 /// Creates an effect that, when executed, will save all documents that have
 /// unsaved changes.

@@ -15,18 +15,15 @@
 //! ## What it refuses
 //!
 //! - A concrete UI framework: the contract names panels, not windows.
-//! - A renamed handle: the handle the host returns is the one every later
-//!   call carries.
+//! - A renamed handle: the handle the host returns is the one every later call
+//!   carries.
 //!
 //! Exports: `Trait`.
 
 use async_trait::async_trait;
 use serde_json::Value;
 
-use crate::{
-	Environment,
-	Error::Common,
-};
+use crate::{Environment, Error::Common};
 
 /// An abstract service contract for an environment component that can manage
 /// Webview panels.

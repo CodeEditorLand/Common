@@ -29,9 +29,5 @@ use crate::{Effect::Action, Error::Common};
 pub fn Fn(
 	SideCarIdentifier:String,
 ) -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, ()> {
-	Notify::Fn(
-		SideCarIdentifier,
-		"$InitialHandshake".to_string(),
-		Value::Null,
-	)
+	Notify::Fn(SideCarIdentifier, "$InitialHandshake".to_string(), Value::Null)
 }

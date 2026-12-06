@@ -7,11 +7,7 @@
 use std::{path::PathBuf, sync::Arc};
 
 use super::WriteFileBytes;
-use crate::{
-	Effect::Action,
-	Error::Common,
-	FileSystem::Writer,
-};
+use crate::{Effect::Action, Error::Common, FileSystem::Writer};
 
 /// Creates a convenience effect that writes string content to a file.
 /// A wrapper around `WriteFileBytes`. It first converts the provided `String`

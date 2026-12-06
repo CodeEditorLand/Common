@@ -7,14 +7,8 @@
 
 use std::{path::PathBuf, sync::Arc};
 
-use super::{
-	DTO::Stat,
-	Reader,
-};
-use crate::{
-	Effect::Action,
-	Error::Common,
-};
+use super::{DTO::Stat, Reader};
+use crate::{Effect::Action, Error::Common};
 
 /// Creates an effect that, when executed, will retrieve metadata (such as file
 /// type, size, and modification times) for a given path.

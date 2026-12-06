@@ -12,7 +12,8 @@ use crate::Telemetry::{Capture, Client};
 /// Emitted as `land:<tier>:session:start` with `pid`, `os`, and `arch`
 /// properties. Called once during boot by `Initialize::Fn`.
 pub fn Fn() {
-	let TierStr = Client::Tier::Static.get().map(|T| T.AsStr()).unwrap_or("common");
+	let TierStr =
+		Client::Tier::Static.get().map(|T| T.AsStr()).unwrap_or("common");
 
 	let EventName = format!("land:{}:session:start", TierStr);
 

@@ -20,11 +20,7 @@
 
 use async_trait::async_trait;
 
-use crate::DTO::WorkspaceEdit;
-use crate::{
-	Environment,
-	Error::Common,
-};
+use crate::{DTO::WorkspaceEdit, Environment, Error::Common};
 
 /// An abstract service contract for an environment component that can apply a
 /// `WorkspaceEdit`.

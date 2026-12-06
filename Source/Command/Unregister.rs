@@ -20,10 +20,7 @@
 use std::sync::Arc;
 
 use super::Executor;
-use crate::{
-	Effect::Action,
-	Error::Common,
-};
+use crate::{Effect::Action, Error::Common};
 
 /// Creates an effect that, when executed, will unregister a command from the
 /// host's command registry.
@@ -49,7 +46,10 @@ pub fn Fn(
 
 		Box::pin(async move {
 			Capability
-				.UnregisterCommand(SideCarIdentifierClone, CommandIdentifierClone)
+				.UnregisterCommand(
+					SideCarIdentifierClone,
+					CommandIdentifierClone,
+				)
 				.await
 		})
 	}))

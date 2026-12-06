@@ -6,7 +6,7 @@
 //!
 //! Exports: `Fn`.
 
-use crate::Telemetry::{Client, DistinctID, Allowed};
+use crate::Telemetry::{Allowed, Client, DistinctID};
 
 /// Captures a named PostHog event with standard Land identity properties.
 ///
@@ -27,7 +27,8 @@ pub fn Fn(EventName:&str, Properties:Option<Vec<(&str, &str)>>) {
 		return;
 	};
 
-	let TierStr = Client::Tier::Static.get().map(|T| T.AsStr()).unwrap_or("common");
+	let TierStr =
+		Client::Tier::Static.get().map(|T| T.AsStr()).unwrap_or("common");
 
 	let mut Event = posthog_rs::Event::new(EventName, &DistinctID::Fn());
 

@@ -22,10 +22,7 @@ use std::sync::Arc;
 use url::Url;
 
 use super::Provider;
-use crate::{
-	Effect::Action,
-	Error::Common,
-};
+use crate::{Effect::Action, Error::Common};
 
 /// Creates an effect that, when executed, will save a document to a new
 /// location.
@@ -49,9 +46,7 @@ pub fn Fn(
 		let NewTargetURIClone = NewTargetURI.clone();
 
 		Box::pin(async move {
-			Capability
-				.SaveDocumentAs(OriginalURIClone, NewTargetURIClone)
-				.await
+			Capability.SaveDocumentAs(OriginalURIClone, NewTargetURIClone).await
 		})
 	}))
 }

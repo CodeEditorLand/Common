@@ -15,14 +15,8 @@ use std::sync::Arc;
 
 use serde_json::Value;
 
-use super::{
-	DTO::Severity,
-	Provider,
-};
-use crate::{
-	Effect::Action,
-	Error::Common,
-};
+use super::{DTO::Severity, Provider};
+use crate::{Effect::Action, Error::Common};
 
 /// Creates an effect that, when executed, will display a message to the user
 /// with a given severity and a set of optional action buttons.
@@ -33,9 +27,8 @@ use crate::{
 /// # Parameters
 /// * `Severity`: The `Severity::Enum` of the message (Info, Warning, Error).
 /// * `Message`: The primary text content of the message.
-/// * `OptionsValue`: A `serde_json::Value` representing the
-///   `Message::Struct`, which can include a title, detail text, and a list of
-///   action buttons.
+/// * `OptionsValue`: A `serde_json::Value` representing the `Message::Struct`,
+///   which can include a title, detail text, and a list of action buttons.
 ///
 /// # Returns
 /// An `Action::Struct` that resolves with an `Option<String>`, containing the
@@ -48,17 +41,15 @@ pub fn Fn(
 
 	OptionsValue:Value,
 ) -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, Option<String>> {
-	Action::Struct::New(Arc::new(
-		move |Provider:Arc<dyn Provider::Trait>| {
-			let MessageClone = Message.clone();
+	Action::Struct::New(Arc::new(move |Provider:Arc<dyn Provider::Trait>| {
+		let MessageClone = Message.clone();
 
-			let OptionsClone = OptionsValue.clone();
+		let OptionsClone = OptionsValue.clone();
 
-			Box::pin(async move {
-				Provider
-					.ShowMessage(Severity, MessageClone, Some(OptionsClone))
-					.await
-			})
-		},
-	))
+		Box::pin(async move {
+			Provider
+				.ShowMessage(Severity, MessageClone, Some(OptionsClone))
+				.await
+		})
+	}))
 }

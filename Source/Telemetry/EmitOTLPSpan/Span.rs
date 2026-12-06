@@ -32,7 +32,8 @@ pub fn Fn(Name:&str, StartNano:u64, EndNano:u64, Attributes:&[(&str, &str)]) {
 
 	let Configuration = Allowed::Cached::Fn();
 
-	let TierStr = Client::Tier::Static.get().map(|T| T.AsStr()).unwrap_or("common");
+	let TierStr =
+		Client::Tier::Static.get().map(|T| T.AsStr()).unwrap_or("common");
 
 	let SpanID = format!("{:016x}", Rand::Fn());
 
@@ -120,7 +121,9 @@ pub fn Fn(Name:&str, StartNano:u64, EndNano:u64, Attributes:&[(&str, &str)]) {
 
 		let _ = Stream.read(&mut Buffer);
 
-		if !(Buffer.starts_with(b"HTTP/1.1 2") || Buffer.starts_with(b"HTTP/1.0 2")) {
+		if !(Buffer.starts_with(b"HTTP/1.1 2")
+			|| Buffer.starts_with(b"HTTP/1.0 2"))
+		{
 			Available::Static.store(false, Ordering::Relaxed);
 		}
 	});

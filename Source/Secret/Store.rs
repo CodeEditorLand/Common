@@ -2,8 +2,8 @@
 //!
 //! ## What this is
 //!
-//! An `Action::Struct` that, when executed, stores a secret in the host's secure
-//! storage (e.g., the OS keychain).
+//! An `Action::Struct` that, when executed, stores a secret in the host's
+//! secure storage (e.g., the OS keychain).
 //!
 //! ## Why it exists
 //!
@@ -19,10 +19,7 @@
 use std::sync::Arc;
 
 use super::Provider;
-use crate::{
-	Effect::Action,
-	Error::Common,
-};
+use crate::{Effect::Action, Error::Common};
 
 /// Creates an effect that, when executed, will store a secret in the host's
 /// secure storage (e.g., OS keychain).

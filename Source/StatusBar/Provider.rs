@@ -22,10 +22,7 @@ use async_trait::async_trait;
 use serde_json::Value;
 
 use super::DTO::Entry::Struct;
-use crate::{
-	Environment,
-	Error::Common,
-};
+use crate::{Environment, Error::Common};
 
 /// An abstract service contract for an environment component that can manage
 /// the state and rendering of status bar entries and temporary messages.
@@ -39,11 +36,8 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	///
 	/// # Parameters
 	/// * `Entry`: The DTO containing the complete state of the status bar item.
-	async fn SetStatusBarEntry(
-		&self,
-
-		Entry:Struct,
-	) -> Result<(), Common::Enum>;
+	async fn SetStatusBarEntry(&self, Entry:Struct)
+	-> Result<(), Common::Enum>;
 
 	/// Informs the host to dispose of (remove) a status bar entry from the UI.
 	///

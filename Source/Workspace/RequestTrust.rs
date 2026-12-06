@@ -9,15 +9,13 @@ use std::sync::Arc;
 use serde_json::Value;
 
 use super::Provider;
-use crate::{
-	Effect::Action,
-	Error::Common,
-};
+use crate::{Effect::Action, Error::Common};
 
 /// Creates an effect that, when executed, will prompt the user to grant or
 /// deny trust to the current workspace via a UI dialog.
-/// It uses the `Workspace::Provider::Trait` capability from the environment, which in
-/// turn will likely use the `UserInterfaceProvider` to show the dialog.
+/// It uses the `Workspace::Provider::Trait` capability from the environment,
+/// which in turn will likely use the `UserInterfaceProvider` to show the
+/// dialog.
 ///
 /// # Parameters
 /// * `Options`: An optional `serde_json::Value` that can contain additional

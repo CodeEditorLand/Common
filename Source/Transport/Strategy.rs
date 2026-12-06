@@ -10,10 +10,7 @@
 
 use async_trait::async_trait;
 
-use super::{
-	Request, Response, Config, Error,
-	Type::Enum,
-};
+use super::{Config, Error, Request, Response, Type::Enum};
 
 /// Core transport strategy trait.
 ///

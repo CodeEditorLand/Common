@@ -187,22 +187,14 @@ impl Struct {
 	}
 
 	/// Sets the allowed transport types for auto-selection.
-	pub fn WithAllowedTransports(
-		mut self,
-
-		Transports:Vec<Type::Enum>,
-	) -> Self {
+	pub fn WithAllowedTransports(mut self, Transports:Vec<Type::Enum>) -> Self {
 		self.AllowedTransports = Transports;
 
 		self
 	}
 
 	/// Adds a forbidden transport type.
-	pub fn AddForbiddenTransport(
-		mut self,
-
-		TransportKind:Type::Enum,
-	) -> Self {
+	pub fn AddForbiddenTransport(mut self, TransportKind:Type::Enum) -> Self {
 		self.ForbiddenTransports.push(TransportKind);
 
 		self
@@ -328,8 +320,8 @@ mod Tests {
 
 	#[test]
 	fn TestEffectiveTimeout() {
-		let Configuration = Struct::default()
-			.WithDefaultTimeout(Duration::from_secs(30));
+		let Configuration =
+			Struct::default().WithDefaultTimeout(Duration::from_secs(30));
 
 		assert_eq!(
 			Configuration.EffectiveTimeout(None),

@@ -8,8 +8,12 @@ use std::collections::HashMap;
 
 use serde::{Deserialize, Serialize};
 
-use super::Timestamp::Generator::Trait as _;
-use super::{Correlation, Strategy, Timestamp};
+use super::{
+	Correlation,
+	Strategy,
+	Timestamp,
+	Timestamp::Generator::Trait as _,
+};
 
 /// A unified response message that can be received over any transport.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]

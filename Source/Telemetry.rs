@@ -24,10 +24,12 @@
 //! - `Client::Static` - `OnceLock<posthog_rs::Client>`
 //! - `Client::Tier::Static` - the tier that called `Initialize`
 //! - `DistinctID::Fn` - stable per-machine identity
-//! - `Capture::Event::Fn`, `Capture::Error::Fn`, `Capture::Session::Fn` - PostHog
+//! - `Capture::Event::Fn`, `Capture::Error::Fn`, `Capture::Session::Fn` -
+//!   PostHog
 //! - `EmitOTLPSpan::Span::Fn` - raw HTTP OTLP exporter
 //! - `Initialize::Fn` - `Tier`-tagged boot
-//! Schema index: `Telemetry` declares the `Telemetry` namespace and its children.
+//! Schema index: `Telemetry` declares the `Telemetry` namespace and its
+//! children.
 
 /// PostHog capture: event, error and session-start shapes.
 pub mod Capture;

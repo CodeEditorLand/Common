@@ -21,10 +21,7 @@
 use std::sync::Arc;
 
 use super::Executor;
-use crate::{
-	Effect::Action,
-	Error::Common,
-};
+use crate::{Effect::Action, Error::Common};
 
 /// Creates an effect that, when executed, will register a command that is
 /// implemented in a sidecar process like Cocoon.

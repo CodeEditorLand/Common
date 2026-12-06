@@ -2,8 +2,8 @@
 //!
 //! ## What this is
 //!
-//! An `Action::Struct` that, when executed, retrieves an item from either global
-//! or workspace-scoped Memento storage.
+//! An `Action::Struct` that, when executed, retrieves an item from either
+//! global or workspace-scoped Memento storage.
 //!
 //! ## Why it exists
 //!
@@ -27,10 +27,7 @@ use std::sync::Arc;
 use serde_json::Value;
 
 use super::Provider;
-use crate::{
-	Effect::Action,
-	Error::Common,
-};
+use crate::{Effect::Action, Error::Common};
 
 /// Creates an effect that, when executed, will retrieve an item from either
 /// global or workspace-scoped Memento storage.

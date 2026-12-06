@@ -6,14 +6,8 @@
 
 use std::{path::PathBuf, sync::Arc};
 
-use super::{
-	DTO::SaveDialog,
-	Provider,
-};
-use crate::{
-	Effect::Action,
-	Error::Common,
-};
+use super::{DTO::SaveDialog, Provider};
+use crate::{Effect::Action, Error::Common};
 
 /// Creates an effect that, when executed, will display a native dialog for
 /// saving a file.
@@ -30,13 +24,10 @@ use crate::{
 /// cancelled.
 pub fn Fn(
 	Options:Option<SaveDialog::Struct>,
-) -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, Option<PathBuf>>
-{
-	Action::Struct::New(Arc::new(
-		move |Provider:Arc<dyn Provider::Trait>| {
-			let OptionsClone = Options.clone();
+) -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, Option<PathBuf>> {
+	Action::Struct::New(Arc::new(move |Provider:Arc<dyn Provider::Trait>| {
+		let OptionsClone = Options.clone();
 
-			Box::pin(async move { Provider.ShowSaveDialog(OptionsClone).await })
-		},
-	))
+		Box::pin(async move { Provider.ShowSaveDialog(OptionsClone).await })
+	}))
 }

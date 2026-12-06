@@ -23,10 +23,7 @@ use std::sync::Arc;
 use serde_json::Value;
 
 use super::Executor;
-use crate::{
-	Effect::Action,
-	Error::Common,
-};
+use crate::{Effect::Action, Error::Common};
 
 /// Creates an effect that, when executed, will run a command by its unique
 /// identifier.
@@ -41,8 +38,8 @@ use crate::{
 /// # Returns
 ///
 /// An `Action::Struct` that resolves with the command's return value as a
-/// `serde_json::Value`, or a `Error::Common::Enum` if the command is not found or fails
-/// during execution.
+/// `serde_json::Value`, or a `Error::Common::Enum` if the command is not found
+/// or fails during execution.
 pub fn Fn(
 	CommandIdentifier:String,
 

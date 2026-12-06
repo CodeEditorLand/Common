@@ -7,10 +7,7 @@
 use std::{path::PathBuf, sync::Arc};
 
 use super::Reader;
-use crate::{
-	Effect::Action,
-	Error::Common,
-};
+use crate::{Effect::Action, Error::Common};
 
 /// Creates an effect that, when executed, will read the entire contents of a
 /// file at the specified path into a byte vector.
