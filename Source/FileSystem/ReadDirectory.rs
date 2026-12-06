@@ -1,16 +1,18 @@
 //! # ReadDirectory Effect
 //!
-//! Defines the `ActionEffect` for reading the contents of a directory.
+//! Defines the `Action::Struct` for reading the contents of a directory.
+//!
+//! Exports: `Fn`.
 
 use std::{path::PathBuf, sync::Arc};
 
 use super::{
-	DTO::FileTypeDTO::FileTypeDTO,
-	FileSystemReader::FileSystemReader,
+	DTO::Type,
+	Reader,
 };
 use crate::{
-	Effect::ActionEffect::ActionEffect,
-	Error::CommonError::CommonError,
+	Effect::Action,
+	Error::Common,
 };
 
 /// Creates an effect that, when executed, will read the entries of a directory
@@ -22,16 +24,16 @@ use crate::{
 /// * `Path`: The `PathBuf` of the directory to read.
 ///
 /// # Returns
-/// An `ActionEffect` that resolves with a `Vec` of tuples, where each tuple
+/// An `Action::Struct` that resolves with a `Vec` of tuples, where each tuple
 /// contains the entry's name (`String`) and its `FileTypeDTO`.
-pub fn ReadDirectory(
+pub fn Fn(
 	Path:PathBuf,
-) -> ActionEffect<
-	Arc<dyn FileSystemReader>,
-	CommonError,
-	Vec<(String, FileTypeDTO)>,
+) -> Action::Struct<
+	Arc<dyn Reader::Trait>,
+	Common::Enum,
+	Vec<(String, Type::Enum)>,
 > {
-	ActionEffect::New(Arc::new(move |Reader:Arc<dyn FileSystemReader>| {
+	Action::Struct::New(Arc::new(move |Reader:Arc<dyn Reader::Trait>| {
 		let PathClone = Path.clone();
 
 		Box::pin(async move { Reader.ReadDirectory(&PathClone).await })

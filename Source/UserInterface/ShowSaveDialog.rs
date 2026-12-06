@@ -1,16 +1,18 @@
 //! # ShowSaveDialog Effect
 //!
-//! Defines the `ActionEffect` for showing a native file save dialog.
+//! Defines the `Action::Struct` for showing a native file save dialog.
+//!
+//! Exports: `Fn`.
 
 use std::{path::PathBuf, sync::Arc};
 
 use super::{
-	DTO::SaveDialogOptionsDTO::SaveDialogOptionsDTO,
+	DTO::SaveDialog,
 	UserInterfaceProvider::UserInterfaceProvider,
 };
 use crate::{
-	Effect::ActionEffect::ActionEffect,
-	Error::CommonError::CommonError,
+	Effect::Action,
+	Error::Common,
 };
 
 /// Creates an effect that, when executed, will display a native dialog for
@@ -19,18 +21,18 @@ use crate::{
 /// orchestrate the interaction with the frontend.
 ///
 /// # Parameters
-/// * `Options`: An `Option<SaveDialogOptionsDTO>` containing settings for the
+/// * `Options`: An `Option<SaveDialog::Struct>` containing settings for the
 ///   dialog, such as the title and default path.
 ///
 /// # Returns
-/// An `ActionEffect` that resolves with an `Option<PathBuf>`, containing the
+/// An `Action::Struct` that resolves with an `Option<PathBuf>`, containing the
 /// path selected by the user for saving, or `None` if the dialog was
 /// cancelled.
-pub fn ShowSaveDialog(
-	Options:Option<SaveDialogOptionsDTO>,
-) -> ActionEffect<Arc<dyn UserInterfaceProvider>, CommonError, Option<PathBuf>>
+pub fn Fn(
+	Options:Option<SaveDialog::Struct>,
+) -> Action::Struct<Arc<dyn UserInterfaceProvider>, Common::Enum, Option<PathBuf>>
 {
-	ActionEffect::New(Arc::new(
+	Action::Struct::New(Arc::new(
 		move |Provider:Arc<dyn UserInterfaceProvider>| {
 			let OptionsClone = Options.clone();
 

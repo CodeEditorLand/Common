@@ -1,5 +1,5 @@
 // File: Common/Source/UserInterface/ShowOpenDialog.rs
-// Role: Defines the `ShowOpenDialog` ActionEffect.
+// Role: Defines the `ShowOpenDialog` Action::Struct.
 // Responsibilities:
 //   - Provide a declarative effect for showing a native file or folder open
 //     dialog.
@@ -8,17 +8,19 @@
 
 //! # ShowOpenDialog Effect
 //!
-//! Defines the `ActionEffect` for showing a native file or folder open dialog.
+//! Defines the `Action::Struct` for showing a native file or folder open dialog.
+//!
+//! Exports: `Fn`.
 
 use std::{path::PathBuf, sync::Arc};
 
 use super::{
-	DTO::OpenDialogOptionsDTO::OpenDialogOptionsDTO,
+	DTO::OpenDialog,
 	UserInterfaceProvider::UserInterfaceProvider,
 };
 use crate::{
-	Effect::ActionEffect::ActionEffect,
-	Error::CommonError::CommonError,
+	Effect::Action,
+	Error::Common,
 };
 
 /// Creates an effect that, when executed, will display a native dialog for
@@ -28,22 +30,22 @@ use crate::{
 /// showing the actual OS-level dialog.
 ///
 /// # Parameters
-/// * `Options`: An `Option<OpenDialogOptionsDTO>` containing settings for the
+/// * `Options`: An `Option<OpenDialog::Struct>` containing settings for the
 ///   dialog, such as the title, whether to allow multiple selections, and if it
 ///   should select folders instead of files.
 ///
 /// # Returns
-/// An `ActionEffect` that resolves with an `Option<Vec<PathBuf>>`, containing
+/// An `Action::Struct` that resolves with an `Option<Vec<PathBuf>>`, containing
 /// the list of paths selected by the user, or `None` if the dialog was
 /// cancelled.
-pub fn ShowOpenDialog(
-	Options:Option<OpenDialogOptionsDTO>,
-) -> ActionEffect<
+pub fn Fn(
+	Options:Option<OpenDialog::Struct>,
+) -> Action::Struct<
 	Arc<dyn UserInterfaceProvider>,
-	CommonError,
+	Common::Enum,
 	Option<Vec<PathBuf>>,
 > {
-	ActionEffect::New(Arc::new(
+	Action::Struct::New(Arc::new(
 		move |Provider:Arc<dyn UserInterfaceProvider>| {
 			let OptionsClone = Options.clone();
 

@@ -1,5 +1,5 @@
 // File: Common/Source/UserInterface/ShowMessage.rs
-// Role: Defines the `ShowMessage` ActionEffect.
+// Role: Defines the `ShowMessage` Action::Struct.
 // Responsibilities:
 //   - Provide a declarative effect for displaying a modal message to the user.
 //   - This effect abstracts the "what" (show a message) from the "how" (the
@@ -7,19 +7,21 @@
 
 //! # ShowMessage Effect
 //!
-//! Defines the `ActionEffect` for displaying a modal message to the user.
+//! Defines the `Action::Struct` for displaying a modal message to the user.
+//!
+//! Exports: `Fn`.
 
 use std::sync::Arc;
 
 use serde_json::Value;
 
 use super::{
-	DTO::MessageSeverity::MessageSeverity,
+	DTO::Severity,
 	UserInterfaceProvider::UserInterfaceProvider,
 };
 use crate::{
-	Effect::ActionEffect::ActionEffect,
-	Error::CommonError::CommonError,
+	Effect::Action,
+	Error::Common,
 };
 
 /// Creates an effect that, when executed, will display a message to the user
@@ -29,24 +31,24 @@ use crate::{
 /// frontend and waiting for the user's interaction.
 ///
 /// # Parameters
-/// * `Severity`: The `MessageSeverity` of the message (Info, Warning, Error).
+/// * `Severity`: The `Severity::Enum` of the message (Info, Warning, Error).
 /// * `Message`: The primary text content of the message.
 /// * `OptionsValue`: A `serde_json::Value` representing the
-///   `MessageOptionsDTO`, which can include a title, detail text, and a list of
+///   `Message::Struct`, which can include a title, detail text, and a list of
 ///   action buttons.
 ///
 /// # Returns
-/// An `ActionEffect` that resolves with an `Option<String>`, containing the
+/// An `Action::Struct` that resolves with an `Option<String>`, containing the
 /// string title of the action button the user clicked, or `None` if the
 /// message was dismissed without an action.
-pub fn ShowMessage(
-	Severity:MessageSeverity,
+pub fn Fn(
+	Severity:Severity::Enum,
 
 	Message:String,
 
 	OptionsValue:Value,
-) -> ActionEffect<Arc<dyn UserInterfaceProvider>, CommonError, Option<String>> {
-	ActionEffect::New(Arc::new(
+) -> Action::Struct<Arc<dyn UserInterfaceProvider>, Common::Enum, Option<String>> {
+	Action::Struct::New(Arc::new(
 		move |Provider:Arc<dyn UserInterfaceProvider>| {
 			let MessageClone = Message.clone();
 

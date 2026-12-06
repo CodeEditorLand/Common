@@ -1,14 +1,16 @@
 //! # WriteFileString Effect
 //!
-//! Defines a convenience `ActionEffect` for writing string content to a file.
+//! Defines a convenience `Action::Struct` for writing string content to a file.
+//!
+//! Exports: `Fn`.
 
 use std::{path::PathBuf, sync::Arc};
 
-use super::WriteFileBytes::WriteFileBytes;
+use super::WriteFileBytes::Fn;
 use crate::{
-	Effect::ActionEffect::ActionEffect,
-	Error::CommonError::CommonError,
-	FileSystem::FileSystemWriter::FileSystemWriter,
+	Effect::Action,
+	Error::Common,
+	FileSystem::Writer,
 };
 
 /// Creates a convenience effect that writes string content to a file.
@@ -24,9 +26,9 @@ use crate::{
 /// * `Overwrite`: If `true`, an existing file will be overwritten.
 ///
 /// # Returns
-/// An `ActionEffect` that resolves to `()` on success and requires the
+/// An `Action::Struct` that resolves to `()` on success and requires the
 /// `FileSystemWriter` capability.
-pub fn WriteFileString(
+pub fn Fn(
 	Path:PathBuf,
 
 	Content:String,
@@ -34,6 +36,6 @@ pub fn WriteFileString(
 	Create:bool,
 
 	Overwrite:bool,
-) -> ActionEffect<Arc<dyn FileSystemWriter>, CommonError, ()> {
+) -> Action::Struct<Arc<dyn Writer::Trait>, Common::Enum, ()> {
 	WriteFileBytes(Path, Content.into_bytes(), Create, Overwrite)
 }

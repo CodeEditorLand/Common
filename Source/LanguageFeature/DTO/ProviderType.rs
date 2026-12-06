@@ -1,6 +1,8 @@
 //! # ProviderType DTO
 //!
 //! Defines the enum that identifies each type of language feature provider.
+//!
+//! Exports: `Enum`.
 
 use std::fmt;
 
@@ -10,7 +12,7 @@ use serde::{Deserialize, Serialize};
 /// This is used to register and query for specific provider implementations.
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[repr(u8)]
-pub enum ProviderType {
+pub enum Enum {
 	Completion = 0,
 
 	Hover = 1,
@@ -83,7 +85,8 @@ pub enum ProviderType {
 
 	FileSystem = 35,
 
-	UriHandler = 36,
+	#[serde(rename = "UriHandler")]
+	URIHandler = 36,
 
 	DocumentPasteEdit = 37,
 
@@ -99,7 +102,8 @@ pub enum ProviderType {
 
 	FileDecoration = 43,
 
-	ExternalUriOpener = 44,
+	#[serde(rename = "ExternalUriOpener")]
+	ExternalURIOpener = 44,
 
 	InlineEdit = 45,
 
@@ -116,7 +120,7 @@ pub enum ProviderType {
 	ScmResourceGroup = 51,
 }
 
-impl fmt::Display for ProviderType {
+impl fmt::Display for Enum {
 	fn fmt(&self, f:&mut fmt::Formatter) -> fmt::Result {
 		write!(f, "{:?}", self)
 	}

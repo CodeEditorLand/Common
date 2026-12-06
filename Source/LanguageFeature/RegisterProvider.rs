@@ -1,18 +1,20 @@
 //! # RegisterProvider Effect
 //!
-//! Defines the `ActionEffect` for registering a new language feature provider.
+//! Defines the `Action::Struct` for registering a new language feature provider.
+//!
+//! Exports: `Fn`.
 
 use std::sync::Arc;
 
 use serde_json::Value;
 
 use super::{
-	DTO::ProviderType::ProviderType,
-	LanguageFeatureProviderRegistry::LanguageFeatureProviderRegistry,
+	DTO::ProviderType::Enum,
+	Registry,
 };
 use crate::{
-	Effect::ActionEffect::ActionEffect,
-	Error::CommonError::CommonError,
+	Effect::Action,
+	Error::Common,
 };
 
 /// Creates an effect that, when executed, will register a new language feature
@@ -30,10 +32,10 @@ use crate::{
 /// * `OptionsDTO`: Optional, feature-specific options.
 ///
 /// # Returns
-/// An `ActionEffect` that resolves with a unique `u32` handle for the
+/// An `Action::Struct` that resolves with a unique `u32` handle for the
 /// registration.
-pub fn RegisterProvider(
-	ProviderType:ProviderType,
+pub fn Fn(
+	ProviderType::Enum:ProviderType,
 
 	SelectorDTO:Value,
 
@@ -42,9 +44,9 @@ pub fn RegisterProvider(
 	ExtensionIdentifierDTO:Value,
 
 	OptionsDTO:Option<Value /* ProviderOptionsDTO */>,
-) -> ActionEffect<Arc<dyn LanguageFeatureProviderRegistry>, CommonError, u32> {
-	ActionEffect::New(Arc::new(
-		move |Registry:Arc<dyn LanguageFeatureProviderRegistry>| {
+) -> Action::Struct<Arc<dyn Registry::Trait>, Common::Enum, u32> {
+	Action::Struct::New(Arc::new(
+		move |Registry:Arc<dyn Registry::Trait>| {
 			let SelectorClone = SelectorDTO.clone();
 
 			let SideCarIdentifierClone = SideCarIdentifier.clone();
@@ -57,7 +59,7 @@ pub fn RegisterProvider(
 				Registry
 					.RegisterProvider(
 						SideCarIdentifierClone,
-						ProviderType,
+						ProviderType::Enum,
 						SelectorClone,
 						ExtensionIdentifierClone,
 						OptionsClone,

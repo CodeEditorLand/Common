@@ -1,0 +1,89 @@
+//! # Transport::Strategy: the transport contract
+//!
+//! Defines the core trait that every transport implementation must implement: a
+//! unified, transport-agnostic interface for sending requests and
+//! notifications, with optional event streaming.
+//!
+//! All transports must be async and thread-safe (`Send + Sync`).
+//!
+//! Exports: `Trait`.
+
+use async_trait::async_trait;
+
+use super::{
+	Request, Response, Config, Error,
+	Type::Enum,
+};
+
+/// Core transport strategy trait.
+///
+/// Defines the essential operations that any transport mechanism must provide.
+/// Components interact with transports through this trait, allowing them to be
+/// transport-agnostic.
+#[async_trait]
+pub trait Trait: Send + Sync {
+	/// Establishes a connection to the transport endpoint.
+	async fn Connect(&mut self) -> Result<(), Error::Struct>;
+
+	/// Closes the connection and releases any associated resources.
+	async fn Disconnect(&mut self) -> Result<(), Error::Struct>;
+
+	/// Sends a request and waits for a response.
+	async fn SendRequest(
+		&mut self,
+
+		Request:Request::Struct,
+	) -> Result<Response::Struct, Error::Struct>;
+
+	/// Sends a notification (fire-and-forget message).
+	async fn SendNotification(
+		&mut self,
+
+		Notification:Request::Struct,
+	) -> Result<(), Error::Struct>;
+
+	/// Creates a stream of events from the transport.
+	fn StreamEvents(
+		&self,
+	) -> std::result::Result<
+		futures::stream::BoxStream<'static, Response::Struct>,
+		Error,
+	>;
+
+	/// Checks if the transport is currently connected.
+	fn IsConnected(&self) -> bool;
+
+	/// Returns the estimated round-trip latency in milliseconds.
+	fn LatencyMilliseconds(&self) -> u64;
+
+	/// Returns the type of transport (gRPC, IPC, WASM, etc.).
+	fn TransportKind(&self) -> Enum;
+
+	/// Returns the transport's configuration.
+	fn Configuration(&self) -> &Config::Struct;
+
+	/// Checks if the transport supports bidirectional streaming.
+	fn SupportsStreaming(&self) -> bool;
+
+	/// Returns the transport's current capabilities and limits.
+	fn Capabilities(&self) -> Capabilities::Struct;
+
+	/// Collects and returns current performance metrics.
+	fn Metrics(&self) -> Metrics::Struct;
+}
+
+/// The circuit-breaker state.
+pub mod Breaker;
+
+/// The capability set and its limits.
+pub mod Capabilities;
+
+/// The error-code taxonomy.
+pub mod Code;
+
+/// The performance metrics.
+pub mod Metrics;
+
+/// Error-code and metrics tests.
+#[cfg(test)]
+pub mod Tests;

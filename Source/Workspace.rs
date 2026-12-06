@@ -1,0 +1,41 @@
+//! # Workspace Service
+//!
+//! Defines the abstract contract for the Workspace service, responsible for
+//! workspace folders, configuration, trust, file search, file opening and batch
+//! edits.
+//!
+//! Schema index: `Workspace` declares the `Workspace` namespace and its
+//! children.
+
+/// Effect constructor for applying a workspace edit.
+pub mod ApplyEdit;
+
+/// Effect constructor for reading the workspace configuration path.
+pub mod ConfigurationPath;
+
+/// Trait for applying a batch edit across the workspace.
+pub mod EditApplier;
+
+/// Effect constructor for finding files in the workspace.
+pub mod FindFiles;
+
+/// Effect constructor for the folder containing a URI.
+pub mod FolderInfo;
+
+/// Effect constructor for every open workspace folder.
+pub mod FoldersInfo;
+
+/// Effect constructor for the workspace name.
+pub mod Name;
+
+/// Effect constructor for opening a file in an editor.
+pub mod OpenFile;
+
+/// Trait for querying and managing the workspace.
+pub mod Provider;
+
+/// Effect constructor for requesting workspace trust.
+pub mod RequestTrust;
+
+/// Effect constructor for reading the workspace trust state.
+pub mod Trusted;

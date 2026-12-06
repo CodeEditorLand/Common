@@ -1,13 +1,15 @@
 //! # Rename Effect
 //!
-//! Defines the `ActionEffect` for renaming or moving a file or directory.
+//! Defines the `Action::Struct` for renaming or moving a file or directory.
+//!
+//! Exports: `Fn`.
 
 use std::{path::PathBuf, sync::Arc};
 
-use super::FileSystemWriter::FileSystemWriter;
+use super::Writer;
 use crate::{
-	Effect::ActionEffect::ActionEffect,
-	Error::CommonError::CommonError,
+	Effect::Action,
+	Error::Common,
 };
 
 /// Creates an effect that, when executed, will rename (or move) a file or
@@ -22,15 +24,15 @@ use crate::{
 ///   will be overwritten.
 ///
 /// # Returns
-/// An `ActionEffect` that resolves to `()` on success.
-pub fn Rename(
+/// An `Action::Struct` that resolves to `()` on success.
+pub fn Fn(
 	Source:PathBuf,
 
 	Target:PathBuf,
 
 	Overwrite:bool,
-) -> ActionEffect<Arc<dyn FileSystemWriter>, CommonError, ()> {
-	ActionEffect::New(Arc::new(move |Writer:Arc<dyn FileSystemWriter>| {
+) -> Action::Struct<Arc<dyn Writer::Trait>, Common::Enum, ()> {
+	Action::Struct::New(Arc::new(move |Writer:Arc<dyn Writer::Trait>| {
 		let SourceClone = Source.clone();
 
 		let TargetClone = Target.clone();

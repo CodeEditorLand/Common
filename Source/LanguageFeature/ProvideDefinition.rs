@@ -1,37 +1,39 @@
 //! # ProvideDefinition Effect
 //!
-//! Defines the `ActionEffect` for requesting definition locations from a
+//! Defines the `Action::Struct` for requesting definition locations from a
 //! language feature provider.
+//!
+//! Exports: `Fn`.
 
 use std::sync::Arc;
 
 use url::Url;
 
 use super::{
-	DTO::{LocationDTO::LocationDTO, PositionDTO::PositionDTO},
-	LanguageFeatureProviderRegistry::LanguageFeatureProviderRegistry,
+	DTO::{Location, Position},
+	Registry,
 };
 use crate::{
-	Effect::ActionEffect::ActionEffect,
-	Error::CommonError::CommonError,
+	Effect::Action,
+	Error::Common,
 };
 
 /// Creates an effect that, when executed, will request definition locations.
-pub fn ProvideDefinition(
+pub fn Fn(
 	DocumentURI:Url,
 
-	PositionDTO:PositionDTO,
-) -> ActionEffect<
-	Arc<dyn LanguageFeatureProviderRegistry>,
-	CommonError,
-	Option<Vec<LocationDTO>>,
+	Position::Struct:Position::Struct,
+) -> Action::Struct<
+	Arc<dyn Registry::Trait>,
+	Common::Enum,
+	Option<Vec<Location::Struct>>,
 > {
-	ActionEffect::New(Arc::new(
-		move |Registry:Arc<dyn LanguageFeatureProviderRegistry>| {
+	Action::Struct::New(Arc::new(
+		move |Registry:Arc<dyn Registry::Trait>| {
 			let DocumentURIClone = DocumentURI.clone();
 
 			Box::pin(async move {
-				Registry.ProvideDefinition(DocumentURIClone, PositionDTO).await
+				Registry.ProvideDefinition(DocumentURIClone, Position::Struct).await
 			})
 		},
 	))

@@ -1,17 +1,19 @@
 //! # StatFile Effect
 //!
-//! Defines the `ActionEffect` for retrieving metadata about a file or
+//! Defines the `Action::Struct` for retrieving metadata about a file or
 //! directory.
+//!
+//! Exports: `Fn`.
 
 use std::{path::PathBuf, sync::Arc};
 
 use super::{
-	DTO::FileSystemStatDTO::FileSystemStatDTO,
-	FileSystemReader::FileSystemReader,
+	DTO::DTO::Stat,
+	Reader,
 };
 use crate::{
-	Effect::ActionEffect::ActionEffect,
-	Error::CommonError::CommonError,
+	Effect::Action,
+	Error::Common,
 };
 
 /// Creates an effect that, when executed, will retrieve metadata (such as file
@@ -23,11 +25,11 @@ use crate::{
 /// * `Path`: The `PathBuf` of the file or directory to stat.
 ///
 /// # Returns
-/// An `ActionEffect` that resolves with a `FileSystemStatDTO`.
-pub fn StatFile(
+/// An `Action::Struct` that resolves with a `FileSystemStatDTO`.
+pub fn Fn(
 	Path:PathBuf,
-) -> ActionEffect<Arc<dyn FileSystemReader>, CommonError, FileSystemStatDTO> {
-	ActionEffect::New(Arc::new(move |Reader:Arc<dyn FileSystemReader>| {
+) -> Action::Struct<Arc<dyn Reader::Trait>, Common::Enum, Stat::Struct> {
+	Action::Struct::New(Arc::new(move |Reader:Arc<dyn Reader::Trait>| {
 		let PathClone = Path.clone();
 
 		Box::pin(async move { Reader.StatFile(&PathClone).await })

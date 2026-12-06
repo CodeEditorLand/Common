@@ -1,8 +1,12 @@
+//! # Telemetry::Configuration: the runtime telemetry settings
+//!
 //! Runtime read of `.env.Land.PostHog`. Sidecars don't have their own
-//! `build.rs` env-bake (Mountain does, for compile-time tree-shake) -
-//! they read at boot via `std::env::var`. Mountain's `HydrateRuntime
-//! Environment::Fn` populates these into the spawned process's env so
-//! sidecars launched as Mountain children pick them up automatically.
+//! `build.rs` env-bake (Mountain does, for compile-time tree-shake) - they
+//! read at boot via `std::env::var`. Mountain's `HydrateRuntimeEnvironment::Fn`
+//! populates these into the spawned process's env so sidecars launched as
+//! Mountain children pick them up automatically.
+//!
+//! Exports: `Struct`.
 
 /// Runtime telemetry configuration loaded from environment variables.
 ///
@@ -14,7 +18,7 @@
 /// * `Capture` - Master telemetry capture toggle (from `Capture` env var).
 /// * `Pipe` - OTLP exporter endpoint (from `Pipe` env var; default `http://127.0.0.1:4318`).
 /// * `Emit` - Whether OTLP emission is enabled (from `Emit` env var).
-pub struct Configuration {
+pub struct Struct {
 	pub Key:String,
 
 	pub Host:String,
@@ -30,36 +34,5 @@ pub struct Configuration {
 	pub Emit:bool,
 }
 
-fn ReadString(Key:&str, Fallback:&str) -> String {
-	std::env::var(Key)
-		.ok()
-		.filter(|V| !V.is_empty())
-		.unwrap_or_else(|| Fallback.to_string())
-}
-
-fn ReadBool(Key:&str, Fallback:bool) -> bool {
-	match std::env::var(Key).ok().map(|V| V.to_lowercase()) {
-		Some(V) => !matches!(V.as_str(), "false" | "0" | "off"),
-
-		None => Fallback,
-	}
-}
-
-/// Reads telemetry configuration from environment variables at runtime.
-pub fn Fn() -> Configuration {
-	Configuration {
-		Key:ReadString("Authorize", ""),
-
-		Host:ReadString("Beam", "https://eu.i.posthog.com"),
-
-		Brand:ReadString("Brand", ""),
-
-		Report:ReadBool("Report", false),
-
-		Capture:ReadBool("Capture", false),
-
-		Pipe:ReadString("Pipe", "http://127.0.0.1:4318"),
-
-		Emit:ReadBool("Emit", false),
-	}
-}
+/// Read the configuration from the process environment.
+pub mod Read;

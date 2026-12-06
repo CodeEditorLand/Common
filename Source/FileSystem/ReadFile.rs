@@ -1,13 +1,15 @@
 //! # ReadFile Effect
 //!
-//! Defines the `ActionEffect` for reading the entire content of a file.
+//! Defines the `Action::Struct` for reading the entire content of a file.
+//!
+//! Exports: `Fn`.
 
 use std::{path::PathBuf, sync::Arc};
 
-use super::FileSystemReader::FileSystemReader;
+use super::Reader;
 use crate::{
-	Effect::ActionEffect::ActionEffect,
-	Error::CommonError::CommonError,
+	Effect::Action,
+	Error::Common,
 };
 
 /// Creates an effect that, when executed, will read the entire contents of a
@@ -19,12 +21,12 @@ use crate::{
 /// * `Path`: The `PathBuf` of the file to read.
 ///
 /// # Returns
-/// An `ActionEffect` that resolves with a `Vec<u8>` containing the file's
+/// An `Action::Struct` that resolves with a `Vec<u8>` containing the file's
 /// content.
-pub fn ReadFile(
+pub fn Fn(
 	Path:PathBuf,
-) -> ActionEffect<Arc<dyn FileSystemReader>, CommonError, Vec<u8>> {
-	ActionEffect::New(Arc::new(move |Reader:Arc<dyn FileSystemReader>| {
+) -> Action::Struct<Arc<dyn Reader::Trait>, Common::Enum, Vec<u8>> {
+	Action::Struct::New(Arc::new(move |Reader:Arc<dyn Reader::Trait>| {
 		let PathClone = Path.clone();
 
 		Box::pin(async move { Reader.ReadFile(&PathClone).await })

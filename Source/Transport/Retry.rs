@@ -1,42 +1,10 @@
-//! # Retry Strategies
+//! # Transport::Retry: the retry strategy
 //!
-//! Retry configuration and strategies for transport operations.
-
-use std::time::Duration;
-
-/// Configuration for retry behaviour.
-#[derive(Debug, Clone)]
-pub struct RetryConfiguration {
-	/// Maximum number of retry attempts.
-	pub MaximumAttempts:u32,
-
-	/// Base delay for exponential backoff.
-	pub BaseDelay:Duration,
-
-	/// Maximum delay cap.
-	pub MaximumDelay:Duration,
-
-	/// Whether to add jitter to retry delays.
-	pub JitterEnabled:bool,
-}
-
-impl Default for RetryConfiguration {
-	fn default() -> Self {
-		Self {
-			MaximumAttempts:3,
-
-			BaseDelay:Duration::from_millis(100),
-
-			MaximumDelay:Duration::from_secs(10),
-
-			JitterEnabled:true,
-		}
-	}
-}
+//! Exports: `Enum`.
 
 /// Retry strategy selector.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum RetryStrategy {
+pub enum Enum {
 	/// No retries.
 	None,
 
@@ -49,3 +17,6 @@ pub enum RetryStrategy {
 	/// Exponential backoff with jitter.
 	ExponentialJitter,
 }
+
+/// The retry timings this strategy is applied with.
+pub mod Configuration;

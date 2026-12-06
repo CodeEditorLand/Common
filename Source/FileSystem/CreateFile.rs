@@ -1,13 +1,15 @@
 //! # CreateFile Effect
 //!
-//! Defines the `ActionEffect` for creating a new, empty file.
+//! Defines the `Action::Struct` for creating a new, empty file.
+//!
+//! Exports: `Fn`.
 
 use std::{path::PathBuf, sync::Arc};
 
-use super::FileSystemWriter::FileSystemWriter;
+use super::Writer;
 use crate::{
-	Effect::ActionEffect::ActionEffect,
-	Error::CommonError::CommonError,
+	Effect::Action,
+	Error::Common,
 };
 
 /// Creates an effect that, when executed, will create a new, empty file at the
@@ -20,11 +22,11 @@ use crate::{
 /// * `Path`: The `PathBuf` of the file to create.
 ///
 /// # Returns
-/// An `ActionEffect` that resolves to `()` on success.
-pub fn CreateFile(
+/// An `Action::Struct` that resolves to `()` on success.
+pub fn Fn(
 	Path:PathBuf,
-) -> ActionEffect<Arc<dyn FileSystemWriter>, CommonError, ()> {
-	ActionEffect::New(Arc::new(move |Writer:Arc<dyn FileSystemWriter>| {
+) -> Action::Struct<Arc<dyn Writer::Trait>, Common::Enum, ()> {
+	Action::Struct::New(Arc::new(move |Writer:Arc<dyn Writer::Trait>| {
 		let PathClone = Path.clone();
 
 		Box::pin(async move { Writer.CreateFile(&PathClone).await })

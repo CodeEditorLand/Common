@@ -1,13 +1,15 @@
 //! # WriteFileBytes Effect
 //!
-//! Defines the `ActionEffect` for writing raw byte content to a file.
+//! Defines the `Action::Struct` for writing raw byte content to a file.
+//!
+//! Exports: `Fn`.
 
 use std::{path::PathBuf, sync::Arc};
 
-use super::FileSystemWriter::FileSystemWriter;
+use super::Writer;
 use crate::{
-	Effect::ActionEffect::ActionEffect,
-	Error::CommonError::CommonError,
+	Effect::Action,
+	Error::Common,
 };
 
 /// Creates an effect that, when executed, will write a vector of bytes to a
@@ -22,8 +24,8 @@ use crate::{
 /// * `Overwrite`: If `true`, an existing file will be overwritten.
 ///
 /// # Returns
-/// An `ActionEffect` that resolves to `()` on success.
-pub fn WriteFileBytes(
+/// An `Action::Struct` that resolves to `()` on success.
+pub fn Fn(
 	Path:PathBuf,
 
 	Content:Vec<u8>,
@@ -31,8 +33,8 @@ pub fn WriteFileBytes(
 	Create:bool,
 
 	Overwrite:bool,
-) -> ActionEffect<Arc<dyn FileSystemWriter>, CommonError, ()> {
-	ActionEffect::New(Arc::new(move |Writer:Arc<dyn FileSystemWriter>| {
+) -> Action::Struct<Arc<dyn Writer::Trait>, Common::Enum, ()> {
+	Action::Struct::New(Arc::new(move |Writer:Arc<dyn Writer::Trait>| {
 		let PathClone = Path.clone();
 
 		let ContentClone = Content.clone();

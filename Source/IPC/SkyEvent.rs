@@ -25,19 +25,26 @@
 //! data. `DefineSkyEvents!` expands it into enum body + `AsStr` + `All` +
 //! `FromStr` in one pass so adding an event is a single-line change that
 //! compilers can't forget.
+//!
+//! Implementation detail: `DefineSkyEvents` is the private generator for `Enum`.
+//!
+//! Exports: `Enum`.
 
+// Implementation detail: `DefineSkyEvents` expands the variant table into
+// `Enum` and its `AsStr`/`All`/`FromStr` impls, so macro and enum are one
+// definition.
 macro_rules! DefineSkyEvents {
 
 	($($Variant:ident => $Wire:literal,)* $(,)?) => {
 
 		/// Enumerated Mountain → Sky/Wind event identifiers.
 		#[derive(Clone, Copy, Debug, Eq, Hash, PartialEq)]
-		pub enum SkyEvent {
+		pub enum Enum {
 
 			$($Variant,)*
 		}
 
-		impl SkyEvent {
+		impl Enum {
 
 			/// Wire string produced on the Tauri event transport.
 			pub fn AsStr(&self) -> &'static str {
@@ -257,7 +264,7 @@ DefineSkyEvents! {
 
 	TerminalOpened                                => "sky://terminal/opened",
 
-	TerminalProcessId                             => "sky://terminal/processId",
+	TerminalProcessID                             => "sky://terminal/processId",
 
 	TerminalPropertyChanged                       => "sky://terminal/property-changed",
 
@@ -393,10 +400,10 @@ mod Tests {
 	fn RustAndTypeScriptTablesAgree() {
 		use std::{collections::HashSet, path::PathBuf};
 
-		let TsPath = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+		let TSPath = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
 			.join("../Wind/Source/IPC/SkyEvent.ts");
 
-		let Source = match std::fs::read_to_string(&TsPath) {
+		let Source = match std::fs::read_to_string(&TSPath) {
 			Ok(S) => S,
 
 			// In packaging contexts where Wind isn't checked out alongside
@@ -406,14 +413,14 @@ mod Tests {
 			Err(_) => return,
 		};
 
-		let mut TsWires:HashSet<String> = HashSet::new();
+		let mut TSWires:HashSet<String> = HashSet::new();
 
 		for Line in Source.lines() {
 			if let Some(Start) = Line.find("\"sky://") {
 				let Tail = &Line[Start + 1..];
 
 				if let Some(End) = Tail.find('"') {
-					TsWires.insert(Tail[..End].to_string());
+					TSWires.insert(Tail[..End].to_string());
 				}
 			}
 		}
@@ -421,16 +428,16 @@ mod Tests {
 		let RsWires:HashSet<String> =
 			SkyEvent::All().iter().map(|V| V.AsStr().to_string()).collect();
 
-		let OnlyInRust:Vec<_> = RsWires.difference(&TsWires).collect();
+		let OnlyInRust:Vec<_> = RsWires.difference(&TSWires).collect();
 
-		let OnlyInTs:Vec<_> = TsWires.difference(&RsWires).collect();
+		let OnlyInTS:Vec<_> = TSWires.difference(&RsWires).collect();
 
 		assert!(
-			OnlyInRust.is_empty() && OnlyInTs.is_empty(),
+			OnlyInRust.is_empty() && OnlyInTS.is_empty(),
 			"SkyEvent drift between Rust and TS:\n  only in Rust: {:?}\n  \
 			 only in TS:   {:?}",
 			OnlyInRust,
-			OnlyInTs
+			OnlyInTS
 		);
 	}
 

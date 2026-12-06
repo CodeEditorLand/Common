@@ -26,7 +26,7 @@
 //!
 //! ## Key Abstractions
 //!
-//! - **ActionEffect**: Declarative effect type executed by Mountain's runtime.
+//! - **Action::Struct**: Declarative effect type executed by Mountain's runtime.
 //!   Business logic is described as composable effects, not imperative calls.
 //! - **Service traits**: FileSystemService, ProcessService, ExtensionService,
 //!   and 15 more domain-specific contracts.
@@ -38,7 +38,7 @@
 //!
 //! | Module | Contents |
 //! |---|---|
-//! | `Effect/` | ActionEffect enum, builders, and combinators |
+//! | `Effect/` | Action::Struct enum, builders, and combinators |
 //! | `Environment/` | Capability provider trait (dependency injection) |
 //! | `Error/` | Domain-specific error types with context |
 //! | `Transport/` | Transport-agnostic communication (gRPC, IPC, WASM) |
@@ -61,6 +61,8 @@
 //! ```
 //!
 //! Full setup: <https://github.com/CodeEditorLand/Land>
+//!
+//! Schema index: `CommonLibrary` declares every context of the crate.
 
 /// Declarative effect types and runtime for composing async operations.
 pub mod Effect;
@@ -68,7 +70,7 @@ pub mod Effect;
 /// Capability-provider trait (dependency injection root).
 pub mod Environment;
 
-/// Domain-specific error types (`CommonError`) with structured context.
+/// Domain-specific error types (`Error::Common::Enum`) with structured context.
 pub mod Error;
 
 /// Shared serialization helpers used across the crate.

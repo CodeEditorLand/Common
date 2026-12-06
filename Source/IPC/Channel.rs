@@ -30,32 +30,26 @@
 //!   - `Low`: background / deferrable (search, logging, update checks,
 //!     offline-gallery stubs).
 //!   - `Normal`: everything else.
+//!
+//! Implementation detail: `DefineChannels` is the private generator for `Enum`.
+//!
+//! Exports: `Enum`.
 
-/// Lane selector for Echo scheduler dispatch.
-/// Deliberately isolated from `Echo::Task::Priority` so Common stays
-/// dependency-free on Echo. Mountain's `mountain_ipc_invoke` wrapper maps
-/// `ChannelPriority` → `Echo::Task::Priority` at the single submit site.
-#[derive(Clone, Copy, Debug, Eq, Hash, PartialEq)]
-pub enum ChannelPriority {
-	High,
-
-	Normal,
-
-	Low,
-}
-
+// Implementation detail: `DefineChannels` generates `Enum` and its
+// `AsStr`/`All`/`Display`/`FromStr` impls from the variant table below, so the
+// macro and the enum it emits are one definition.
 macro_rules! DefineChannels {
 
 	($($Variant:ident => $Wire:literal,)* $(,)?) => {
 
 		/// Enumerated IPC channel identifiers for Wind ↔ Mountain calls.
 		#[derive(Clone, Copy, Debug, Eq, Hash, PartialEq)]
-		pub enum Channel {
+		pub enum Enum {
 
 			$($Variant,)*
 		}
 
-		impl Channel {
+		impl Enum {
 
 			/// Wire string produced on the Tauri transport.
 			pub fn AsStr(&self) -> &'static str {
@@ -527,7 +521,7 @@ DefineChannels! {
 
 	LanguagesGetLanguages                         => "languages:getLanguages",
 
-	LanguagesGetEncodedLanguageId                 => "languages:getEncodedLanguageId",
+	LanguagesGetEncodedLanguageID                 => "languages:getEncodedLanguageId",
 
 	LanguageProvideInlineCompletions              => "language:provideInlineCompletions",
 
@@ -594,11 +588,11 @@ DefineChannels! {
 	UserInterfaceShowSaveDialog                   => "UserInterface.ShowSaveDialog",
 }
 
-impl Channel {
+impl Enum {
 	/// Echo scheduler lane for this channel. See module-level docs for the
 	/// classification rationale.
-	pub fn Priority(&self) -> ChannelPriority {
-		use Channel::*;
+	pub fn Priority(&self) -> Priority::Enum {
+		use Enum::*;
 
 		match self {
 			// --- Direct user action → High ---
@@ -639,7 +633,7 @@ impl Channel {
 			| WorkspacesAddFolder
 			| WorkspacesRemoveFolder
 			| WorkspacesCreateUntitledWorkspace
-			| WorkspacesDeleteUntitledWorkspace => ChannelPriority::High,
+			| WorkspacesDeleteUntitledWorkspace => Priority::Enum::High,
 
 			// --- Background / deferrable → Low ---
 			GitClone
@@ -681,10 +675,10 @@ impl Channel {
 			| StorageOnDidChangeItems
 			| StorageLogStorage
 			| WorkspacesOnDidChangeWorkspaceFolders
-			| WorkspacesOnDidChangeWorkspaceName => ChannelPriority::Low,
+			| WorkspacesOnDidChangeWorkspaceName => Priority::Enum::Low,
 
 			// --- Everything else → Normal ---
-			_ => ChannelPriority::Normal,
+			_ => Priority::Enum::Normal,
 		}
 	}
 }
@@ -694,7 +688,7 @@ mod Tests {
 
 	use std::str::FromStr;
 
-	use super::{Channel, ChannelPriority};
+	use super::{Channel, Priority::Enum};
 
 	#[test]
 	fn RoundTrip() {
@@ -719,21 +713,21 @@ mod Tests {
 
 	#[test]
 	fn UserActionIsHigh() {
-		assert_eq!(Channel::CommandsExecute.Priority(), ChannelPriority::High);
+		assert_eq!(Channel::CommandsExecute.Priority(), Priority::Enum::High);
 
 		assert_eq!(
 			Channel::ExtensionsInstall.Priority(),
-			ChannelPriority::High
+			Priority::Enum::High
 		);
 
-		assert_eq!(Channel::TerminalSendText.Priority(), ChannelPriority::High);
+		assert_eq!(Channel::TerminalSendText.Priority(), Priority::Enum::High);
 	}
 
 	#[test]
 	fn BackgroundIsLow() {
-		assert_eq!(Channel::SearchFindInFiles.Priority(), ChannelPriority::Low);
+		assert_eq!(Channel::SearchFindInFiles.Priority(), Priority::Enum::Low);
 
-		assert_eq!(Channel::LoggerInfo.Priority(), ChannelPriority::Low);
+		assert_eq!(Channel::LoggerInfo.Priority(), Priority::Enum::Low);
 	}
 
 	#[test]
@@ -756,3 +750,6 @@ mod Tests {
 		}
 	}
 }
+
+/// The scheduling lane a channel maps to.
+pub mod Priority;

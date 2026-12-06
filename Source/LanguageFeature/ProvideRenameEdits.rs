@@ -1,7 +1,9 @@
 //! # ProvideRenameEdits Effect
 //!
-//! Defines the `ActionEffect` for requesting rename edits from a language
+//! Defines the `Action::Struct` for requesting rename edits from a language
 //! feature provider.
+//!
+//! Exports: `Fn`.
 
 use std::sync::Arc;
 
@@ -9,28 +11,28 @@ use serde_json::Value;
 use url::Url;
 
 use super::{
-	DTO::PositionDTO::PositionDTO,
-	LanguageFeatureProviderRegistry::LanguageFeatureProviderRegistry,
+	DTO::Position::Struct,
+	Registry,
 };
 use crate::{
-	Effect::ActionEffect::ActionEffect,
-	Error::CommonError::CommonError,
+	Effect::Action,
+	Error::Common,
 };
 
 /// Creates an effect that, when executed, will request rename edits.
-pub fn ProvideRenameEdits(
+pub fn Fn(
 	DocumentURI:Url,
 
-	PositionDTO:PositionDTO,
+	Position::Struct:Position::Struct,
 
 	NewName:String,
-) -> ActionEffect<
-	Arc<dyn LanguageFeatureProviderRegistry>,
-	CommonError,
+) -> Action::Struct<
+	Arc<dyn Registry::Trait>,
+	Common::Enum,
 	Option<Value>,
 > {
-	ActionEffect::New(Arc::new(
-		move |Registry:Arc<dyn LanguageFeatureProviderRegistry>| {
+	Action::Struct::New(Arc::new(
+		move |Registry:Arc<dyn Registry::Trait>| {
 			let DocumentURIClone = DocumentURI.clone();
 
 			let NewNameClone = NewName.clone();
@@ -39,7 +41,7 @@ pub fn ProvideRenameEdits(
 				Registry
 					.ProvideRenameEdits(
 						DocumentURIClone,
-						PositionDTO,
+						Position::Struct,
 						NewNameClone,
 					)
 					.await

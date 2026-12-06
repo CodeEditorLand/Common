@@ -1,0 +1,341 @@
+// File: Common/Source/LanguageFeature/LanguageFeatureProviderRegistry.rs
+// Role: Defines the abstract service trait for managing and invoking all
+// language       feature providers. This serves as the central contract for all
+// language       intelligence capabilities.
+// Responsibilities:
+//   - Provide a contract for registering and unregistering providers.
+//   - Define the invocation signature for every language feature (e.g., hover,
+
+//     completion).
+
+//! # LanguageFeatureProviderRegistry Trait
+//!
+//! Defines the abstract service trait for managing and invoking all language
+//! feature providers. This serves as the central contract for all language
+//! intelligence capabilities.
+//!
+//! Exports: `Trait`.
+
+use async_trait::async_trait;
+use serde_json::Value;
+use url::Url;
+
+use super::DTO::{
+	CompletionContext,
+	CompletionList,
+	HoverResult,
+	Location,
+	Position,
+	ProviderType::Enum::ProviderType,
+	TextEdit,
+};
+use crate::{
+	Environment,
+	Error::Common,
+};
+
+/// An abstract service contract for an environment component that can register,
+
+/// unregister, and invoke all types of language feature providers (e.g., for
+/// completions, hovers, definitions).
+/// By consolidating all features into a single registry, we avoid the need for
+/// dozens of separate provider traits, simplifying the overall architecture.
+#[async_trait]
+pub trait Trait: Environment::Trait + Send + Sync {
+	// --- Provider Management ---
+
+	/// Registers a new language feature provider.
+	///
+	/// # Parameters
+	/// * `SideCarIdentifier`: The ID of the sidecar hosting the provider.
+	/// * `ProviderType`: The type of feature this provider implements.
+	/// * `SelectorDTO`: The document selector that determines which documents
+	///   this provider applies to.
+	/// * `ExtensionIdentifierDTO`: The ID of the extension contributing the
+	///   provider.
+	/// * `OptionsDTO`: Optional, feature-specific options.
+	///
+	/// # Returns
+	/// A `Result` containing a unique handle (u32) for the new registration.
+	async fn RegisterProvider(
+		&self,
+
+		SideCarIdentifier:String,
+
+		ProviderType::Enum:ProviderType,
+
+		SelectorDTO:Value,
+
+		ExtensionIdentifierDTO:Value,
+
+		OptionsDTO:Option<Value /* ProviderOptionsDTO */>,
+	) -> Result<u32, Common::Enum>;
+
+	/// Unregisters a previously registered provider.
+	///
+	/// # Parameters
+	/// * `Handle`: The unique handle of the provider registration to remove.
+	async fn UnregisterProvider(&self, Handle:u32) -> Result<(), Common::Enum>;
+
+	// --- Invocation Methods (sorted alphabetically) ---
+
+	async fn ProvideCodeActions(
+		&self,
+
+		DocumentURI:Url,
+
+		// Range DTO
+		RangeOrSelectionDTO:Value,
+
+		// CodeActionContextDTO
+		ContextDTO:Value,
+	) -> Result<Option<Value /* CodeActionListDTO */>, Common::Enum>;
+
+	async fn ProvideCodeLenses(
+		&self,
+
+		DocumentURI:Url,
+	) -> Result<Option<Value /* CodeLensListDTO */>, Common::Enum>;
+
+	async fn ProvideCompletions(
+		&self,
+
+		DocumentURI:Url,
+
+		Position::Struct:Position::Struct,
+
+		ContextDTO:CompletionContext::Struct,
+
+		CancellationTokenValue:Option<Value>,
+	) -> Result<Option<CompletionList::Struct>, Common::Enum>;
+
+	async fn ProvideDefinition(
+		&self,
+
+		DocumentURI:Url,
+
+		Position::Struct:Position::Struct,
+	) -> Result<Option<Vec<Location::Struct>>, Common::Enum>;
+
+	async fn ProvideDocumentFormattingEdits(
+		&self,
+
+		DocumentURI:Url,
+
+		// FormattingOptions DTO
+		OptionsDTO:Value,
+	) -> Result<Option<Vec<TextEdit::Struct>>, Common::Enum>;
+
+	async fn ProvideDocumentHighlights(
+		&self,
+
+		DocumentURI:Url,
+
+		Position::Struct:Position::Struct,
+	) -> Result<Option<Value /* Vec<DocumentHighlightDTO> */>, Common::Enum>;
+
+	async fn ProvideDocumentLinks(
+		&self,
+
+		DocumentURI:Url,
+	) -> Result<Option<Value /* LinksListDTO */>, Common::Enum>;
+
+	async fn ProvideDocumentRangeFormattingEdits(
+		&self,
+
+		DocumentURI:Url,
+
+		// Range DTO
+		Range::Struct:Value,
+
+		// FormattingOptions DTO
+		OptionsDTO:Value,
+	) -> Result<Option<Vec<TextEdit::Struct>>, Common::Enum>;
+
+	async fn ProvideHover(
+		&self,
+
+		DocumentURI:Url,
+
+		Position::Struct:Position::Struct,
+	) -> Result<Option<HoverResult::Struct>, Common::Enum>;
+
+	async fn ProvideReferences(
+		&self,
+
+		DocumentURI:Url,
+
+		Position::Struct:Position::Struct,
+
+		// ReferenceContext DTO
+		ContextDTO:Value,
+	) -> Result<Option<Vec<Location::Struct>>, Common::Enum>;
+
+	async fn PrepareRename(
+		&self,
+
+		DocumentURI:Url,
+
+		Position::Struct:Position::Struct,
+	) -> Result<Option<Value>, Common::Enum>;
+
+	/// Provides rename edits for a symbol at the given position.
+	async fn ProvideRenameEdits(
+		&self,
+
+		DocumentURI:Url,
+
+		Position::Struct:Position::Struct,
+
+		NewName:String,
+	) -> Result<Option<Value /* WorkspaceEditDTO */>, Common::Enum>;
+
+	/// Provides document symbols (outline) for the given document.
+	async fn ProvideDocumentSymbols(
+		&self,
+
+		DocumentURI:Url,
+	) -> Result<Option<Value /* Vec<DocumentSymbolDTO> */>, Common::Enum>;
+
+	/// Provides workspace symbols matching the given query.
+	async fn ProvideWorkspaceSymbols(
+		&self,
+
+		Query:String,
+	) -> Result<Option<Value /* Vec<WorkspaceSymbolDTO> */>, Common::Enum>;
+
+	/// Provides signature help at the given position.
+	async fn ProvideSignatureHelp(
+		&self,
+
+		DocumentURI:Url,
+
+		Position::Struct:Position::Struct,
+
+		ContextDTO:Value,
+	) -> Result<Option<Value /* SignatureHelpDTO */>, Common::Enum>;
+
+	/// Provides folding ranges for the given document.
+	async fn ProvideFoldingRanges(
+		&self,
+
+		DocumentURI:Url,
+	) -> Result<Option<Value /* Vec<FoldingRangeDTO> */>, Common::Enum>;
+
+	/// Provides selection ranges at the given positions.
+	async fn ProvideSelectionRanges(
+		&self,
+
+		DocumentURI:Url,
+
+		Positions:Vec<Position::Struct>,
+	) -> Result<Option<Value /* Vec<SelectionRangeDTO> */>, Common::Enum>;
+
+	/// Provides semantic tokens for the full document.
+	async fn ProvideSemanticTokensFull(
+		&self,
+
+		DocumentURI:Url,
+	) -> Result<Option<Value /* SemanticTokensDTO */>, Common::Enum>;
+
+	/// Provides inlay hints within the given range.
+	async fn ProvideInlayHints(
+		&self,
+
+		DocumentURI:Url,
+
+		Range::Struct:Value,
+	) -> Result<Option<Value /* Vec<InlayHintDTO> */>, Common::Enum>;
+
+	/// Provides type hierarchy supertypes for the given item.
+	async fn ProvideTypeHierarchySupertypes(
+		&self,
+
+		ItemDTO:Value,
+	) -> Result<Option<Value /* Vec<TypeHierarchyItemDTO> */>, Common::Enum>;
+
+	/// Prepares a call hierarchy session at the given position.
+	/// Returns the root `CallHierarchyItem` or `None` if the provider
+	/// has no hierarchy at that location. This is the entry point call;
+	/// Mountain must issue this before requesting incoming/outgoing calls.
+	async fn PrepareCallHierarchy(
+		&self,
+
+		DocumentURI:Url,
+
+		Position::Struct:Position::Struct,
+	) -> Result<Option<Value /* Vec<CallHierarchyItemDTO> */>, Common::Enum>;
+
+	/// Prepares a type hierarchy session at the given position.
+	/// Returns the root `TypeHierarchyItem` or `None`.
+	async fn PrepareTypeHierarchy(
+		&self,
+
+		DocumentURI:Url,
+
+		Position::Struct:Position::Struct,
+	) -> Result<Option<Value /* Vec<TypeHierarchyItemDTO> */>, Common::Enum>;
+
+	/// Provides type hierarchy subtypes for the given item.
+	async fn ProvideTypeHierarchySubtypes(
+		&self,
+
+		ItemDTO:Value,
+	) -> Result<Option<Value /* Vec<TypeHierarchyItemDTO> */>, Common::Enum>;
+
+	/// Provides call hierarchy incoming calls for the given item.
+	async fn ProvideCallHierarchyIncomingCalls(
+		&self,
+
+		ItemDTO:Value,
+	) -> Result<Option<Value /* Vec<CallHierarchyCallDTO> */>, Common::Enum>;
+
+	/// Provides call hierarchy outgoing calls for the given item.
+	async fn ProvideCallHierarchyOutgoingCalls(
+		&self,
+
+		ItemDTO:Value,
+	) -> Result<Option<Value /* Vec<CallHierarchyCallDTO> */>, Common::Enum>;
+
+	/// Provides linked editing ranges at the given position.
+	async fn ProvideLinkedEditingRanges(
+		&self,
+
+		DocumentURI:Url,
+
+		Position::Struct:Position::Struct,
+	) -> Result<Option<Value /* LinkedEditingRangesDTO */>, Common::Enum>;
+
+	/// Provides file decoration (badge, tooltip, colour) for a resource URI.
+	/// Called by the file explorer / SCM tree when rendering resource state.
+	async fn ProvideFileDecoration(
+		&self,
+
+		ResourceURI:Url,
+	) -> Result<Option<Value>, Common::Enum>;
+
+	/// Provides inline completion items (ghost text) consumed by extensions
+	/// such as GitHub Copilot, Roo Code, and Continue.
+	async fn ProvideInlineCompletionItems(
+		&self,
+
+		DocumentURI:Url,
+
+		PositionDTO_:Position::Struct,
+
+		ContextDTO:Value,
+	) -> Result<Option<Value>, Common::Enum>;
+
+	/// Provides on-type formatting edits.
+	async fn ProvideOnTypeFormattingEdits(
+		&self,
+
+		DocumentURI:Url,
+
+		Position::Struct:Position::Struct,
+
+		Character:String,
+
+		OptionsDTO:Value,
+	) -> Result<Option<Vec<TextEdit::Struct>>, Common::Enum>;
+}

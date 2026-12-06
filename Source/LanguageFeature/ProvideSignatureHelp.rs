@@ -1,7 +1,9 @@
 //! # ProvideSignatureHelp Effect
 //!
-//! Defines the `ActionEffect` for requesting signature help from a language
+//! Defines the `Action::Struct` for requesting signature help from a language
 //! feature provider.
+//!
+//! Exports: `Fn`.
 
 use std::sync::Arc;
 
@@ -9,28 +11,28 @@ use serde_json::Value;
 use url::Url;
 
 use super::{
-	DTO::PositionDTO::PositionDTO,
-	LanguageFeatureProviderRegistry::LanguageFeatureProviderRegistry,
+	DTO::Position::Struct,
+	Registry,
 };
 use crate::{
-	Effect::ActionEffect::ActionEffect,
-	Error::CommonError::CommonError,
+	Effect::Action,
+	Error::Common,
 };
 
 /// Creates an effect that, when executed, will request signature help.
-pub fn ProvideSignatureHelp(
+pub fn Fn(
 	DocumentURI:Url,
 
-	PositionDTO:PositionDTO,
+	Position::Struct:Position::Struct,
 
 	ContextDTO:Value,
-) -> ActionEffect<
-	Arc<dyn LanguageFeatureProviderRegistry>,
-	CommonError,
+) -> Action::Struct<
+	Arc<dyn Registry::Trait>,
+	Common::Enum,
 	Option<Value>,
 > {
-	ActionEffect::New(Arc::new(
-		move |Registry:Arc<dyn LanguageFeatureProviderRegistry>| {
+	Action::Struct::New(Arc::new(
+		move |Registry:Arc<dyn Registry::Trait>| {
 			let DocumentURIClone = DocumentURI.clone();
 
 			let ContextDTOClone = ContextDTO.clone();
@@ -39,7 +41,7 @@ pub fn ProvideSignatureHelp(
 				Registry
 					.ProvideSignatureHelp(
 						DocumentURIClone,
-						PositionDTO,
+						Position::Struct,
 						ContextDTOClone,
 					)
 					.await

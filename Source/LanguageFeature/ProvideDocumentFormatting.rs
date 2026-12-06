@@ -1,7 +1,9 @@
 //! # ProvideDocumentFormatting Effect
 //!
-//! Defines the `ActionEffect` for requesting document formatting edits from a
+//! Defines the `Action::Struct` for requesting document formatting edits from a
 //! language feature provider.
+//!
+//! Exports: `Fn`.
 
 use std::sync::Arc;
 
@@ -9,27 +11,27 @@ use serde_json::Value;
 use url::Url;
 
 use super::{
-	DTO::TextEditDTO::TextEditDTO,
-	LanguageFeatureProviderRegistry::LanguageFeatureProviderRegistry,
+	DTO::TextEdit::Struct,
+	Registry,
 };
 use crate::{
-	Effect::ActionEffect::ActionEffect,
-	Error::CommonError::CommonError,
+	Effect::Action,
+	Error::Common,
 };
 
 /// Creates an effect that, when executed, will request document formatting
 /// edits.
-pub fn ProvideDocumentFormatting(
+pub fn Fn(
 	DocumentURI:Url,
 
 	OptionsDTO:Value,
-) -> ActionEffect<
-	Arc<dyn LanguageFeatureProviderRegistry>,
-	CommonError,
-	Option<Vec<TextEditDTO>>,
+) -> Action::Struct<
+	Arc<dyn Registry::Trait>,
+	Common::Enum,
+	Option<Vec<TextEdit::Struct>>,
 > {
-	ActionEffect::New(Arc::new(
-		move |Registry:Arc<dyn LanguageFeatureProviderRegistry>| {
+	Action::Struct::New(Arc::new(
+		move |Registry:Arc<dyn Registry::Trait>| {
 			let DocumentURIClone = DocumentURI.clone();
 
 			let OptionsDTOClone = OptionsDTO.clone();

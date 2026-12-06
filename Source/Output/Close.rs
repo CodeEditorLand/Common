@@ -1,0 +1,35 @@
+//! # Output::Close: hide a channel's view
+//!
+//! An `Action::Struct` that closes an output channel's view without disposing of
+//! the channel. The buffer survives and can be revealed again.
+//!
+//! Exports: `Fn`.
+
+use std::sync::Arc;
+
+use super::Manager;
+use crate::{
+	Effect::Action,
+	Error::Common,
+};
+
+/// Creates an effect that, when executed, will close the view of the specified
+/// output channel in the UI.
+///
+/// This does not dispose of the channel or its content; it can be revealed
+/// again later.
+///
+/// # Parameters
+/// * `ChannelIdentifier`: The unique ID of the target channel.
+///
+/// # Returns
+/// An `Action::Struct` that resolves to `()` on success.
+pub fn Fn(
+	ChannelIdentifier:String,
+) -> Action::Struct<Arc<dyn Manager::Trait>, Common::Enum, ()> {
+	Action::Struct::New(Arc::new(move |Capability:Arc<dyn Manager::Trait>| {
+		let IdentifierClone = ChannelIdentifier.clone();
+
+		Box::pin(async move { Capability.Close(IdentifierClone).await })
+	}))
+}

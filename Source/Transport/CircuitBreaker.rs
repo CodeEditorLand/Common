@@ -1,50 +1,28 @@
-//! # Circuit Breaker Pattern
+//! # Transport::CircuitBreaker: fault tolerance for one transport
 //!
-//! Circuit breaker implementation for transport fault tolerance.
-//! `CircuitBreakerState` lives in [`super::TransportStrategy`].
+//! Tracks consecutive failures and opens the circuit when the configured
+//! threshold is exceeded, preventing cascading failures.
+//!
+//! Exports: `Struct`.
 
-use std::time::Duration;
+use super::CircuitBreaker::Configuration;
 
-/// Configuration for the circuit breaker.
+/// A circuit breaker wrapping one transport.
 #[derive(Debug, Clone)]
-pub struct CircuitBreakerConfiguration {
-	/// Number of consecutive failures before the circuit opens.
-	pub FailureThreshold:u32,
-
-	/// Duration to wait before transitioning to half-open.
-	pub ResetTimeout:Duration,
-
-	/// Successful requests in half-open state required to close the circuit.
-	pub SuccessThreshold:u32,
-}
-
-impl Default for CircuitBreakerConfiguration {
-	fn default() -> Self {
-		Self {
-			FailureThreshold:5,
-
-			ResetTimeout:Duration::from_secs(60),
-
-			SuccessThreshold:2,
-		}
-	}
-}
-
-/// Circuit breaker that wraps a transport to add fault-tolerance.
-/// Tracks consecutive failures and opens the circuit when the
-/// `FailureThreshold` is exceeded, preventing cascading failures.
-#[derive(Debug, Clone)]
-pub struct CircuitBreaker {
-	Configuration:CircuitBreakerConfiguration,
+pub struct Struct {
+	Configuration:Configuration::Struct,
 
 	FailureCount:u32,
 
 	IsOpen:bool,
 }
 
-impl CircuitBreaker {
+/// The thresholds this breaker is configured with.
+pub mod Configuration;
+
+impl Struct {
 	/// Creates a new circuit breaker with the given configuration.
-	pub fn New(Configuration:CircuitBreakerConfiguration) -> Self {
+	pub fn New(Configuration:Configuration::Struct) -> Self {
 		Self { Configuration, FailureCount:0, IsOpen:false }
 	}
 

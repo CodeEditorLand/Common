@@ -1,0 +1,149 @@
+//! # Transport::Request: a protocol-agnostic request
+//!
+//! A request message that works across all transport types.
+//!
+//! Exports: `Struct`.
+
+use std::collections::HashMap;
+
+use serde::{Deserialize, Serialize};
+
+use super::Correlation::Generator as _;
+use super::Timestamp::Generator as _;
+use super::{Correlation, Timestamp, Type};
+
+/// A unified request message that can be sent over any transport.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Struct {
+	/// Unique correlation ID for request/response matching.
+	#[serde(skip_serializing_if = "Option::is_none")]
+	pub CorrelationIdentifier:Option<Correlation::Type>,
+
+	/// The method to invoke, using dot notation (e.g., "fileSystem.readFile").
+	pub Method:String,
+
+	/// Binary payload containing serialized parameters for the method.
+	pub Payload:Vec<u8>,
+
+	/// Optional metadata for the request.
+	#[serde(skip_serializing_if = "HashMap::is_empty")]
+	pub Metadata:HashMap<String, String>,
+
+	/// The timestamp when the request was created (microseconds since Unix
+	/// epoch).
+	pub CreatedAt:Timestamp::Type,
+
+	/// Optional hint for preferred transport type.
+	#[serde(skip_serializing_if = "Option::is_none")]
+	pub TransportHint:Option<Type::Enum>,
+}
+
+impl Struct {
+	/// Creates a new request with the given method.
+	pub fn New(Method:impl Into<String>) -> Self {
+		Self {
+			CorrelationIdentifier:Some(Correlation::UUID::Struct::Generate()),
+
+			Method:Method.into(),
+
+			Payload:Vec::new(),
+
+			Metadata:HashMap::new(),
+
+			CreatedAt:Timestamp::System::Struct::Now(),
+
+			TransportHint:None,
+		}
+	}
+
+	/// Sets the correlation ID explicitly.
+	pub fn WithCorrelationIdentifier(
+		mut self,
+
+		CorrelationIdentifier:Correlation::Type,
+	) -> Self {
+		self.CorrelationIdentifier = Some(CorrelationIdentifier);
+
+		self
+	}
+
+	/// Sets the binary payload.
+	pub fn WithPayload(mut self, Payload:Vec<u8>) -> Self {
+		self.Payload = Payload;
+
+		self
+	}
+
+	/// Adds a metadata key-value pair.
+	pub fn WithMetadata(
+		mut self,
+
+		Key:impl Into<String>,
+
+		Value:impl Into<String>,
+	) -> Self {
+		self.Metadata.insert(Key.into(), Value.into());
+
+		self
+	}
+
+	/// Sets the entire metadata map.
+	pub fn WithMetadataMap(mut self, Metadata:HashMap<String, String>) -> Self {
+		self.Metadata = Metadata;
+
+		self
+	}
+
+	/// Sets the request timeout in milliseconds.
+	pub fn WithTimeout(mut self, TimeoutMilliseconds:u64) -> Self {
+		self.Metadata
+			.insert("timeout_ms".to_string(), TimeoutMilliseconds.to_string());
+
+		self
+	}
+
+	/// Sets the request priority.
+	pub fn WithPriority(mut self, Priority:u32) -> Self {
+		self.Metadata.insert("priority".to_string(), Priority.to_string());
+
+		self
+	}
+
+	/// Sets the preferred transport type.
+	pub fn WithTransportHint(mut self, TransportKind:Type::Enum) -> Self {
+		self.TransportHint = Some(TransportKind);
+
+		self
+	}
+
+	/// Gets the timeout from metadata, if present.
+	pub fn TimeoutMilliseconds(&self) -> Option<u64> {
+		self.Metadata.get("timeout_ms").and_then(|Value| Value.parse().ok())
+	}
+
+	/// Gets the priority from metadata, if present.
+	pub fn Priority(&self) -> Option<u32> {
+		self.Metadata.get("priority").and_then(|Value| Value.parse().ok())
+	}
+
+	/// Validates the request.
+	pub fn Validate(&self) -> Result<(), String> {
+		if self.Method.is_empty() {
+			return Err("method cannot be empty".to_string());
+		}
+
+		if let Some(Identifier) = &self.CorrelationIdentifier {
+			if Identifier.is_empty() {
+				return Err(
+					"correlation_id cannot be empty if specified".to_string()
+				);
+			}
+		}
+
+		Ok(())
+	}
+}
+
+/// Request construction, builder and validation tests.
+#[cfg(test)]
+pub mod Tests;

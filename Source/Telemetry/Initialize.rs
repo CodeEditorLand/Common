@@ -8,12 +8,12 @@
 //!
 //! #[tokio::main]
 //! async fn main() {
-//!     Initialize::Fn(Tier::Tier::Air).await;
+//!     Initialize::Fn(Tier::Enum::Air).await;
 //!     // ... rest of sidecar boot ...
 //! }
 //! ```
 
-use crate::Telemetry::{CaptureSession, Client, IsAllowed, Tier};
+use crate::Telemetry::{Capture, Client, Allowed, Tier};
 
 /// Initializes the telemetry infrastructure for a given sidecar tier.
 /// Sets the tier, creates the PostHog client, and emits a session-start
@@ -21,14 +21,14 @@ use crate::Telemetry::{CaptureSession, Client, IsAllowed, Tier};
 ///
 /// # Parameters
 /// * `Tier` - The `Tier` variant identifying the calling sidecar.
-pub async fn Fn(Tier:Tier::Tier) {
-	let _ = Client::TIER.set(Tier);
+pub async fn Fn(Tier:Tier::Enum) {
+	let _ = Client::Tier::Static.set(Tier);
 
-	if !IsAllowed::PostHog() {
+	if !Allowed::PostHog::Fn() {
 		return;
 	}
 
-	let Configuration = IsAllowed::Cached();
+	let Configuration = Allowed::Cached::Fn();
 
 	let Options = match posthog_rs::ClientOptionsBuilder::default()
 		.api_key(Configuration.Key.clone())
@@ -42,7 +42,7 @@ pub async fn Fn(Tier:Tier::Tier) {
 
 	let PostHogClient = posthog_rs::client(Options).await;
 
-	let _ = Client::CLIENT.set(PostHogClient);
+	let _ = Client::Static.set(PostHogClient);
 
-	CaptureSession::Fn();
+	Capture::Session::Fn();
 }

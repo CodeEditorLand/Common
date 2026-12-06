@@ -1,13 +1,15 @@
 //! # Delete Effect
 //!
-//! Defines the `ActionEffect` for deleting a file or directory.
+//! Defines the `Action::Struct` for deleting a file or directory.
+//!
+//! Exports: `Fn`.
 
 use std::{path::PathBuf, sync::Arc};
 
-use super::FileSystemWriter::FileSystemWriter;
+use super::Writer;
 use crate::{
-	Effect::ActionEffect::ActionEffect,
-	Error::CommonError::CommonError,
+	Effect::Action,
+	Error::Common,
 };
 
 /// Creates an effect that, when executed, will delete a file or directory at
@@ -23,15 +25,15 @@ use crate::{
 ///   bin instead of permanently deleting it.
 ///
 /// # Returns
-/// An `ActionEffect` that resolves to `()` on success.
-pub fn Delete(
+/// An `Action::Struct` that resolves to `()` on success.
+pub fn Fn(
 	Path:PathBuf,
 
 	Recursive:bool,
 
 	UseTrash:bool,
-) -> ActionEffect<Arc<dyn FileSystemWriter>, CommonError, ()> {
-	ActionEffect::New(Arc::new(move |Writer:Arc<dyn FileSystemWriter>| {
+) -> Action::Struct<Arc<dyn Writer::Trait>, Common::Enum, ()> {
+	Action::Struct::New(Arc::new(move |Writer:Arc<dyn Writer::Trait>| {
 		let PathClone = Path.clone();
 
 		Box::pin(

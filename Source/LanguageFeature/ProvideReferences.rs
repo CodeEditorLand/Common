@@ -1,7 +1,9 @@
 //! # ProvideReferences Effect
 //!
-//! Defines the `ActionEffect` for requesting reference locations from a
+//! Defines the `Action::Struct` for requesting reference locations from a
 //! language feature provider.
+//!
+//! Exports: `Fn`.
 
 use std::sync::Arc;
 
@@ -9,28 +11,28 @@ use serde_json::Value;
 use url::Url;
 
 use super::{
-	DTO::{LocationDTO::LocationDTO, PositionDTO::PositionDTO},
-	LanguageFeatureProviderRegistry::LanguageFeatureProviderRegistry,
+	DTO::{Location, Position},
+	Registry,
 };
 use crate::{
-	Effect::ActionEffect::ActionEffect,
-	Error::CommonError::CommonError,
+	Effect::Action,
+	Error::Common,
 };
 
 /// Creates an effect that, when executed, will request reference locations.
-pub fn ProvideReferences(
+pub fn Fn(
 	DocumentURI:Url,
 
-	PositionDTO:PositionDTO,
+	Position::Struct:Position::Struct,
 
 	ContextDTO:Value,
-) -> ActionEffect<
-	Arc<dyn LanguageFeatureProviderRegistry>,
-	CommonError,
-	Option<Vec<LocationDTO>>,
+) -> Action::Struct<
+	Arc<dyn Registry::Trait>,
+	Common::Enum,
+	Option<Vec<Location::Struct>>,
 > {
-	ActionEffect::New(Arc::new(
-		move |Registry:Arc<dyn LanguageFeatureProviderRegistry>| {
+	Action::Struct::New(Arc::new(
+		move |Registry:Arc<dyn Registry::Trait>| {
 			let DocumentURIClone = DocumentURI.clone();
 
 			let ContextDTOClone = ContextDTO.clone();
@@ -39,7 +41,7 @@ pub fn ProvideReferences(
 				Registry
 					.ProvideReferences(
 						DocumentURIClone,
-						PositionDTO,
+						Position::Struct,
 						ContextDTOClone,
 					)
 					.await

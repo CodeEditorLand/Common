@@ -1,19 +1,21 @@
 //! # ProvideHover Effect
 //!
-//! Defines the `ActionEffect` for requesting hover information at a specific
+//! Defines the `Action::Struct` for requesting hover information at a specific
 //! document position.
+//!
+//! Exports: `Fn`.
 
 use std::sync::Arc;
 
 use url::Url;
 
 use super::{
-	DTO::{HoverResultDTO::HoverResultDTO, PositionDTO::PositionDTO},
-	LanguageFeatureProviderRegistry::LanguageFeatureProviderRegistry,
+	DTO::{HoverResult, Position},
+	Registry,
 };
 use crate::{
-	Effect::ActionEffect::ActionEffect,
-	Error::CommonError::CommonError,
+	Effect::Action,
+	Error::Common,
 };
 
 /// Creates an effect that, when executed, will request hover information for a
@@ -27,24 +29,24 @@ use crate::{
 ///   requested.
 ///
 /// # Returns
-/// An `ActionEffect` that resolves with an `Option<HoverResultDTO>`, containing
+/// An `Action::Struct` that resolves with an `Option<HoverResultDTO>`, containing
 /// the hover content if a provider was found and returned a result, or `None`
 /// otherwise.
-pub fn ProvideHover(
+pub fn Fn(
 	DocumentURI:Url,
 
-	PositionDTO:PositionDTO,
-) -> ActionEffect<
-	Arc<dyn LanguageFeatureProviderRegistry>,
-	CommonError,
-	Option<HoverResultDTO>,
+	Position::Struct:Position::Struct,
+) -> Action::Struct<
+	Arc<dyn Registry::Trait>,
+	Common::Enum,
+	Option<HoverResult::Struct>,
 > {
-	ActionEffect::New(Arc::new(
-		move |Registry:Arc<dyn LanguageFeatureProviderRegistry>| {
+	Action::Struct::New(Arc::new(
+		move |Registry:Arc<dyn Registry::Trait>| {
 			let URIClone = DocumentURI.clone();
 
 			Box::pin(async move {
-				Registry.ProvideHover(URIClone, PositionDTO).await
+				Registry.ProvideHover(URIClone, Position::Struct).await
 			})
 		},
 	))

@@ -1,7 +1,9 @@
 //! # ProvideCompletions Effect
 //!
-//! Defines the `ActionEffect` for requesting completion items at a specific
+//! Defines the `Action::Struct` for requesting completion items at a specific
 //! document position.
+//!
+//! Exports: `Fn`.
 
 use std::sync::Arc;
 
@@ -10,38 +12,38 @@ use url::Url;
 
 use super::{
 	DTO::{
-		CompletionContextDTO::CompletionContextDTO,
-		CompletionListDTO::CompletionListDTO,
-		PositionDTO::PositionDTO,
+		CompletionContext,
+		CompletionList,
+		Position,
 	},
-	LanguageFeatureProviderRegistry::LanguageFeatureProviderRegistry,
+	Registry,
 };
 use crate::{
-	Effect::ActionEffect::ActionEffect,
-	Error::CommonError::CommonError,
+	Effect::Action,
+	Error::Common,
 };
 
 /// Creates an effect that, when executed, will request code completion items
 /// for a given position in a document.
-pub fn ProvideCompletions(
+pub fn Fn(
 	DocumentURI:Url,
 
-	PositionDTO:PositionDTO,
+	Position::Struct:Position::Struct,
 
-	ContextDTO:CompletionContextDTO,
+	ContextDTO:CompletionContext::Struct,
 
 	CancellationTokenValue:Option<Value>,
-) -> ActionEffect<
-	Arc<dyn LanguageFeatureProviderRegistry>,
-	CommonError,
-	Option<CompletionListDTO>,
+) -> Action::Struct<
+	Arc<dyn Registry::Trait>,
+	Common::Enum,
+	Option<CompletionList::Struct>,
 > {
-	ActionEffect::New(Arc::new(
-		move |Registry:Arc<dyn LanguageFeatureProviderRegistry>| {
+	Action::Struct::New(Arc::new(
+		move |Registry:Arc<dyn Registry::Trait>| {
 			let URIClone = DocumentURI.clone();
 
 			// PositionDTO is Copy
-			let PositionClone = PositionDTO;
+			let PositionClone = Position::Struct;
 
 			let ContextClone = ContextDTO.clone();
 

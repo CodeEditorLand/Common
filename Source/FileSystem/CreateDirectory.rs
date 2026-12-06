@@ -1,13 +1,15 @@
 //! # CreateDirectory Effect
 //!
-//! Defines the `ActionEffect` for creating a new directory.
+//! Defines the `Action::Struct` for creating a new directory.
+//!
+//! Exports: `Fn`.
 
 use std::{path::PathBuf, sync::Arc};
 
-use super::FileSystemWriter::FileSystemWriter;
+use super::Writer;
 use crate::{
-	Effect::ActionEffect::ActionEffect,
-	Error::CommonError::CommonError,
+	Effect::Action,
+	Error::Common,
 };
 
 /// Creates an effect that, when executed, will create a new directory at the
@@ -20,13 +22,13 @@ use crate::{
 /// * `Recursive`: If `true`, creates all parent directories as needed.
 ///
 /// # Returns
-/// An `ActionEffect` that resolves to `()` on success.
-pub fn CreateDirectory(
+/// An `Action::Struct` that resolves to `()` on success.
+pub fn Fn(
 	Path:PathBuf,
 
 	Recursive:bool,
-) -> ActionEffect<Arc<dyn FileSystemWriter>, CommonError, ()> {
-	ActionEffect::New(Arc::new(move |Writer:Arc<dyn FileSystemWriter>| {
+) -> Action::Struct<Arc<dyn Writer::Trait>, Common::Enum, ()> {
+	Action::Struct::New(Arc::new(move |Writer:Arc<dyn Writer::Trait>| {
 		let PathClone = Path.clone();
 
 		Box::pin(

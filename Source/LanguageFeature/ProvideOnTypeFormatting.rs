@@ -1,7 +1,9 @@
 //! # ProvideOnTypeFormatting Effect
 //!
-//! Defines the `ActionEffect` for requesting on-type formatting edits from a
+//! Defines the `Action::Struct` for requesting on-type formatting edits from a
 //! language feature provider.
+//!
+//! Exports: `Fn`.
 
 use std::sync::Arc;
 
@@ -9,31 +11,31 @@ use serde_json::Value;
 use url::Url;
 
 use super::{
-	DTO::{PositionDTO::PositionDTO, TextEditDTO::TextEditDTO},
-	LanguageFeatureProviderRegistry::LanguageFeatureProviderRegistry,
+	DTO::{Position, TextEdit},
+	Registry,
 };
 use crate::{
-	Effect::ActionEffect::ActionEffect,
-	Error::CommonError::CommonError,
+	Effect::Action,
+	Error::Common,
 };
 
 /// Creates an effect that, when executed, will request on-type formatting
 /// edits.
-pub fn ProvideOnTypeFormatting(
+pub fn Fn(
 	DocumentURI:Url,
 
-	PositionDTO:PositionDTO,
+	Position::Struct:Position::Struct,
 
 	Character:String,
 
 	OptionsDTO:Value,
-) -> ActionEffect<
-	Arc<dyn LanguageFeatureProviderRegistry>,
-	CommonError,
-	Option<Vec<TextEditDTO>>,
+) -> Action::Struct<
+	Arc<dyn Registry::Trait>,
+	Common::Enum,
+	Option<Vec<TextEdit::Struct>>,
 > {
-	ActionEffect::New(Arc::new(
-		move |Registry:Arc<dyn LanguageFeatureProviderRegistry>| {
+	Action::Struct::New(Arc::new(
+		move |Registry:Arc<dyn Registry::Trait>| {
 			let DocumentURIClone = DocumentURI.clone();
 
 			let CharacterClone = Character.clone();
@@ -44,7 +46,7 @@ pub fn ProvideOnTypeFormatting(
 				Registry
 					.ProvideOnTypeFormattingEdits(
 						DocumentURIClone,
-						PositionDTO,
+						Position::Struct,
 						CharacterClone,
 						OptionsDTOClone,
 					)

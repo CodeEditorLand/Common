@@ -1,16 +1,18 @@
 //! # ShowInputBox Effect
 //!
-//! Defines the `ActionEffect` for showing an input box to the user.
+//! Defines the `Action::Struct` for showing an input box to the user.
+//!
+//! Exports: `Fn`.
 
 use std::sync::Arc;
 
 use super::{
-	DTO::InputBoxOptionsDTO::InputBoxOptionsDTO,
+	DTO::InputBox,
 	UserInterfaceProvider::UserInterfaceProvider,
 };
 use crate::{
-	Effect::ActionEffect::ActionEffect,
-	Error::CommonError::CommonError,
+	Effect::Action,
+	Error::Common,
 };
 
 /// Creates an effect that, when executed, will display an input box to solicit
@@ -19,16 +21,16 @@ use crate::{
 /// orchestrate the interaction with the frontend UI.
 ///
 /// # Parameters
-/// * `Options`: An `Option<InputBoxOptionsDTO>` containing settings for the
+/// * `Options`: An `Option<InputBox::Struct>` containing settings for the
 ///   input box, such as a title, placeholder text, and initial value.
 ///
 /// # Returns
-/// An `ActionEffect` that resolves with an `Option<String>`, containing the
+/// An `Action::Struct` that resolves with an `Option<String>`, containing the
 /// text entered by the user, or `None` if the input box was cancelled.
-pub fn ShowInputBox(
-	Options:Option<InputBoxOptionsDTO>,
-) -> ActionEffect<Arc<dyn UserInterfaceProvider>, CommonError, Option<String>> {
-	ActionEffect::New(Arc::new(
+pub fn Fn(
+	Options:Option<InputBox::Struct>,
+) -> Action::Struct<Arc<dyn UserInterfaceProvider>, Common::Enum, Option<String>> {
+	Action::Struct::New(Arc::new(
 		move |Provider:Arc<dyn UserInterfaceProvider>| {
 			let OptionsClone = Options.clone();
 

@@ -1,13 +1,15 @@
 //! # UnregisterProvider Effect
 //!
-//! Defines the `ActionEffect` for unregistering a language feature provider.
+//! Defines the `Action::Struct` for unregistering a language feature provider.
+//!
+//! Exports: `Fn`.
 
 use std::sync::Arc;
 
-use super::LanguageFeatureProviderRegistry::LanguageFeatureProviderRegistry;
+use super::Registry;
 use crate::{
-	Effect::ActionEffect::ActionEffect,
-	Error::CommonError::CommonError,
+	Effect::Action,
+	Error::Common,
 };
 
 /// Creates an effect that, when executed, will unregister a language feature
@@ -20,12 +22,12 @@ use crate::{
 ///   registered.
 ///
 /// # Returns
-/// An `ActionEffect` that resolves to `()` on success.
-pub fn UnregisterProvider(
+/// An `Action::Struct` that resolves to `()` on success.
+pub fn Fn(
 	Handle:u32,
-) -> ActionEffect<Arc<dyn LanguageFeatureProviderRegistry>, CommonError, ()> {
-	ActionEffect::New(Arc::new(
-		move |Registry:Arc<dyn LanguageFeatureProviderRegistry>| {
+) -> Action::Struct<Arc<dyn Registry::Trait>, Common::Enum, ()> {
+	Action::Struct::New(Arc::new(
+		move |Registry:Arc<dyn Registry::Trait>| {
 			Box::pin(async move { Registry.UnregisterProvider(Handle).await })
 		},
 	))
