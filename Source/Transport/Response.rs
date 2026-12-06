@@ -94,7 +94,7 @@ impl Struct {
 			Error::Struct {
 				Code:TransportError.Code,
 				Message:TransportError.Message.clone(),
-				Details:TransportError.Context.clone(),
+				Details:TransportError.Details.clone(),
 			},
 			None,
 		)

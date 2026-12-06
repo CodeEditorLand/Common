@@ -4,6 +4,7 @@
 
 use super::PerformanceLevel;
 use super::ReliabilityLevel;
+use super::super::Type;
 
 #[derive(Debug, Clone)]
 pub struct Struct {

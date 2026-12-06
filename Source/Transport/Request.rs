@@ -8,8 +8,8 @@ use std::collections::HashMap;
 
 use serde::{Deserialize, Serialize};
 
-use super::Correlation::Generator as _;
-use super::Timestamp::Generator as _;
+use super::Correlation::Generator::Trait as _;
+use super::Timestamp::Generator::Trait as _;
 use super::{Correlation, Timestamp, Type};
 
 /// A unified request message that can be sent over any transport.
