@@ -214,7 +214,8 @@ mod tests {
 
 	#[test]
 	fn TestTransportContextCreation() {
-		let Environment = Info::Struct::New(Platform::Enum::Linux, false, true, None);
+		let Environment =
+			Info::Struct::New(Platform::Enum::Linux, false, true, None);
 
 		let Requirements = Requirements::Struct::default();
 
