@@ -7,7 +7,6 @@ import type Interface from "../Interface/Put.js";
 export default (async (...[Instance]) => {
 	if (Instance instanceof Map) {
 		const _Value = {} as {
-			// biome-ignore lint/suspicious/noExplicitAny:
 			[key: string]: any | ReturnType<Interface>;
 		};
 
