@@ -10,8 +10,5 @@ export default interface Interface {
 	 * be any string, and the values can be of any type.
 	 *
 	 */
-	(Instance: {
-		[key: string]: any;
-
-	}): Promise<Map<any, any>>;
+	(Instance: { [key: string]: any }): Promise<Map<any, any>>;
 }
