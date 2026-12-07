@@ -361,7 +361,7 @@ mod Tests {
 
 	use std::str::FromStr;
 
-	use super::SkyEvent;
+	use super::Enum;
 
 	#[test]
 	fn RoundTrip() {

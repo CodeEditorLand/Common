@@ -688,7 +688,7 @@ mod Tests {
 
 	use std::str::FromStr;
 
-	use super::{Channel, Priority::Enum};
+	use super::{Enum, Priority};
 
 	#[test]
 	fn RoundTrip() {

@@ -200,7 +200,7 @@ mod tests {
 			Error,
 			Request,
 			Response,
-			Strategy::{Capabilities::Struct, Metrics::Struct},
+			Strategy::{Capabilities, Metrics},
 		},
 		*,
 	};
@@ -214,7 +214,7 @@ mod tests {
 
 	#[test]
 	fn TestTransportContextCreation() {
-		let Environment = Info::Struct::New(Platform::Linux, false, true, None);
+		let Environment = Info::Struct::New(Platform::Enum::Linux, false, true, None);
 
 		let Requirements = Requirements::Struct::default();
 
@@ -291,7 +291,7 @@ mod tests {
 			&self,
 		) -> std::result::Result<
 			futures::stream::BoxStream<'static, Response::Struct>,
-			Error,
+			Error::Enum,
 		> {
 			Err(Error::Struct::NotSupported("Streaming not supported"))
 		}
