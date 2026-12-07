@@ -365,10 +365,10 @@ mod Tests {
 
 	#[test]
 	fn RoundTrip() {
-		for Variant in SkyEvent::All() {
+		for Variant in Enum::All() {
 			let Wire = Variant.AsStr();
 
-			let Parsed = SkyEvent::from_str(Wire).expect("round-trip");
+			let Parsed = Enum::from_str(Wire).expect("round-trip");
 
 			assert_eq!(*Variant, Parsed, "{} failed round-trip", Wire);
 		}
@@ -376,7 +376,7 @@ mod Tests {
 
 	#[test]
 	fn EveryWireStartsWithSkyScheme() {
-		for Variant in SkyEvent::All() {
+		for Variant in Enum::All() {
 			assert!(
 				Variant.AsStr().starts_with("sky://"),
 				"{} does not use the sky:// scheme",
@@ -387,9 +387,9 @@ mod Tests {
 
 	#[test]
 	fn RejectsUnknown() {
-		assert!(SkyEvent::from_str("mountain://nope").is_err());
+		assert!(Enum::from_str("mountain://nope").is_err());
 
-		assert!(SkyEvent::from_str("").is_err());
+		assert!(Enum::from_str("").is_err());
 	}
 
 	/// Guards against drift between this Rust enum and its TS mirror at
@@ -427,7 +427,7 @@ mod Tests {
 		}
 
 		let RsWires:HashSet<String> =
-			SkyEvent::All().iter().map(|V| V.AsStr().to_string()).collect();
+			Enum::All().iter().map(|V| V.AsStr().to_string()).collect();
 
 		let OnlyInRust:Vec<_> = RsWires.difference(&TSWires).collect();
 
@@ -446,7 +446,7 @@ mod Tests {
 	fn UniqueWireStrings() {
 		let mut Seen = std::collections::HashSet::new();
 
-		for Variant in SkyEvent::All() {
+		for Variant in Enum::All() {
 			assert!(
 				Seen.insert(Variant.AsStr()),
 				"duplicate wire: {}",

@@ -692,10 +692,10 @@ mod Tests {
 
 	#[test]
 	fn RoundTrip() {
-		for Variant in Channel::All() {
+		for Variant in Enum::All() {
 			let Wire = Variant.AsStr();
 
-			let Parsed = Channel::from_str(Wire).expect("round-trip");
+			let Parsed = Enum::from_str(Wire).expect("round-trip");
 
 			assert_eq!(*Variant, Parsed, "{} failed round-trip", Wire);
 		}
@@ -706,39 +706,39 @@ mod Tests {
 		// Every variant must match one of three classes; the `_` fallback
 		// returning Normal guarantees totality, so this test just runs the
 		// mapping on every variant to catch any future match panic.
-		for Variant in Channel::All() {
+		for Variant in Enum::All() {
 			let _Class = Variant.Priority();
 		}
 	}
 
 	#[test]
 	fn UserActionIsHigh() {
-		assert_eq!(Channel::CommandsExecute.Priority(), Priority::Enum::High);
+		assert_eq!(Enum::CommandsExecute.Priority(), Priority::Enum::High);
 
-		assert_eq!(Channel::ExtensionsInstall.Priority(), Priority::Enum::High);
+		assert_eq!(Enum::ExtensionsInstall.Priority(), Priority::Enum::High);
 
-		assert_eq!(Channel::TerminalSendText.Priority(), Priority::Enum::High);
+		assert_eq!(Enum::TerminalSendText.Priority(), Priority::Enum::High);
 	}
 
 	#[test]
 	fn BackgroundIsLow() {
-		assert_eq!(Channel::SearchFindInFiles.Priority(), Priority::Enum::Low);
+		assert_eq!(Enum::SearchFindInFiles.Priority(), Priority::Enum::Low);
 
-		assert_eq!(Channel::LoggerInfo.Priority(), Priority::Enum::Low);
+		assert_eq!(Enum::LoggerInfo.Priority(), Priority::Enum::Low);
 	}
 
 	#[test]
 	fn RejectsUnknown() {
-		assert!(Channel::from_str("nope:nope").is_err());
+		assert!(Enum::from_str("nope:nope").is_err());
 
-		assert!(Channel::from_str("").is_err());
+		assert!(Enum::from_str("").is_err());
 	}
 
 	#[test]
 	fn UniqueWireStrings() {
 		let mut Seen = std::collections::HashSet::new();
 
-		for Variant in Channel::All() {
+		for Variant in Enum::All() {
 			assert!(
 				Seen.insert(Variant.AsStr()),
 				"duplicate wire: {}",
