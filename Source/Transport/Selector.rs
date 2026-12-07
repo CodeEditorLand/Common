@@ -27,7 +27,7 @@ pub struct Struct {
 	EnvironmentDetector:Box<dyn Type::Detector::Trait + Send + Sync>,
 
 	/// Priority order for fallback chain
-	PriorityOrder:Vec<Type::Enum>,
+	pub PriorityOrder:Vec<Type::Enum>,
 }
 
 impl Struct {

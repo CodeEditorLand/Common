@@ -91,14 +91,14 @@ impl Struct {
 	pub fn FromTransportError(
 		CorrelationIdentifier:Correlation::Type,
 
-		TransportError:&Error::Struct,
+		TransportError:&super::Error::Struct,
 	) -> Self {
 		Self::Failure(
 			CorrelationIdentifier,
 			Error::Struct {
 				Code:TransportError.Code,
 				Message:TransportError.Message.clone(),
-				Details:TransportError.Details.clone(),
+				Details:HashMap::new(),
 			},
 			None,
 		)

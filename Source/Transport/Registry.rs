@@ -291,7 +291,7 @@ mod tests {
 			&self,
 		) -> std::result::Result<
 			futures::stream::BoxStream<'static, Response::Struct>,
-			Error::Enum,
+			Error::Struct,
 		> {
 			Err(Error::Struct::NotSupported("Streaming not supported"))
 		}
@@ -309,8 +309,8 @@ mod tests {
 			CONFIG.get_or_init(Config::Struct::default)
 		}
 
-		fn Capabilities(&self) -> Strategy::Capabilities::Struct {
-			Strategy::Capabilities::Struct::default()
+		fn Capabilities(&self) -> Capabilities::Struct {
+			Capabilities::Struct::default()
 		}
 
 		fn Metrics(&self) -> Metrics::Struct { Metrics::Struct::New() }
