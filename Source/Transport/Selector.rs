@@ -116,10 +116,12 @@ impl Struct {
 	) -> f64 {
 		let mut Score = 0.0;
 
-		if let Some(Position) =
-			self.PriorityOrder.iter().position(|Kind| *Kind == TransportKind)
-		{
-			Score += (self.PriorityOrder.len() - Position) as f64 * 10.0;
+		match self.PriorityOrder.iter().position(|Kind| *Kind == TransportKind) {
+			Some(Position) => {
+				Score += (self.PriorityOrder.len() - Position) as f64 * 10.0;
+			},
+
+			None => {},
 		}
 
 		let Environment = Context.Environment();
@@ -188,15 +190,19 @@ impl Struct {
 			PerformanceLevel::Enum::Low => 0.0,
 		};
 
-		if let Some(MaximumLatency) = Requirements.MaximumLatencyMilliseconds {
-			let EstimatedLatency =
-				self.EstimateLatencyMilliseconds(TransportKind);
+		match Requirements.MaximumLatencyMilliseconds {
+			Some(MaximumLatency) => {
+				let EstimatedLatency =
+					self.EstimateLatencyMilliseconds(TransportKind);
 
-			if EstimatedLatency <= MaximumLatency {
-				Score += 20.0;
-			} else {
-				Score -= 30.0;
-			}
+				match EstimatedLatency <= MaximumLatency {
+					true => Score += 20.0,
+
+					false => Score -= 30.0,
+				}
+			},
+
+			None => {},
 		}
 
 		Score

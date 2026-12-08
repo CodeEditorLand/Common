@@ -136,12 +136,17 @@ impl Struct {
 			return Err("method cannot be empty".to_string());
 		}
 
-		if let Some(Identifier) = &self.CorrelationIdentifier {
-			if Identifier.is_empty() {
-				return Err(
-					"correlation_id cannot be empty if specified".to_string()
-				);
-			}
+		match &self.CorrelationIdentifier {
+			Some(Identifier) => {
+				if Identifier.is_empty() {
+					return Err(
+						"correlation_id cannot be empty if specified"
+							.to_string()
+					);
+				}
+			},
+
+			None => {},
 		}
 
 		Ok(())

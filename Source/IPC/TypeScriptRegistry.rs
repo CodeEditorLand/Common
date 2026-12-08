@@ -80,8 +80,12 @@ fn StripTypeScriptComments(Source:&str) -> String {
 				Out.push(Character);
 
 				if Character == '\\' {
-					if let Some(Escaped) = Characters.next() {
-						Out.push(Escaped);
+					match Characters.next() {
+						Some(Escaped) => {
+							Out.push(Escaped);
+						},
+
+						None => {},
 					}
 				} else if (State == Mode::Double && Character == '"')
 					|| (State == Mode::Single && Character == '\'')

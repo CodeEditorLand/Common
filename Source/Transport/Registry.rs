@@ -61,18 +61,20 @@ impl Struct {
 	pub async fn Unregister(&mut self, Name:&str) -> Result<(), Error::Struct> {
 		let TransportOption = self.Transports.remove(Name);
 
-		if let Some(_Transport) = TransportOption {
-			// Arc<dyn StrategyTrait> does not expose mutable
-			// disconnect here; callers should disconnect before
-			// unregistering if needed.
-			log::info!("Unregistered transport: {}", Name);
+		match TransportOption {
+			Some(_Transport) => {
+				// Arc<dyn StrategyTrait> does not expose mutable
+				// disconnect here; callers should disconnect before
+				// unregistering if needed.
+				log::info!("Unregistered transport: {}", Name);
 
-			Ok(())
-		} else {
-			Err(Error::Struct::NotFound(format!(
+				Ok(())
+			},
+
+			None => Err(Error::Struct::NotFound(format!(
 				"Transport '{}' not found",
 				Name
-			)))
+			))),
 		}
 	}
 

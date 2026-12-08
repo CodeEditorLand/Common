@@ -120,15 +120,23 @@ impl Struct {
 	pub fn FullMessage(&self) -> String {
 		let mut MessageText = self.Message.clone();
 
-		if let Some(Method) = &self.Method {
-			MessageText.push_str(&format!(" (method: {})", Method));
+		match &self.Method {
+			Some(Method) => {
+				MessageText.push_str(&format!(" (method: {})", Method));
+			},
+
+			None => {},
 		}
 
-		if let Some(CorrelationIdentifier) = &self.CorrelationIdentifier {
-			MessageText.push_str(&format!(
-				" (correlation_id: {})",
-				CorrelationIdentifier
-			));
+		match &self.CorrelationIdentifier {
+			Some(CorrelationIdentifier) => {
+				MessageText.push_str(&format!(
+					" (correlation_id: {})",
+					CorrelationIdentifier
+				));
+			},
+
+			None => {},
 		}
 
 		if !self.TransportKind.is_empty() {
@@ -151,8 +159,12 @@ impl Struct {
 			MessageText.push_str(&format!(" (context: {{{}}})", ContextString));
 		}
 
-		if let Some(SourceError) = &self.Source {
-			MessageText.push_str(&format!(" (cause: {})", SourceError));
+		match &self.Source {
+			Some(SourceError) => {
+				MessageText.push_str(&format!(" (cause: {})", SourceError));
+			},
+
+			None => {},
 		}
 
 		MessageText

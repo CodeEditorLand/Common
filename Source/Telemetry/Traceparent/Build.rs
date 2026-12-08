@@ -19,8 +19,12 @@ fn FreshSpanID() -> String {
 
 	std::thread::current().id().hash(&mut H);
 
-	if let Ok(D) = SystemTime::now().duration_since(UNIX_EPOCH) {
-		D.as_nanos().hash(&mut H);
+	match SystemTime::now().duration_since(UNIX_EPOCH) {
+		Ok(D) => {
+			D.as_nanos().hash(&mut H);
+		},
+
+		Err(_) => {},
 	}
 
 	format!("{:016x}", H.finish())
