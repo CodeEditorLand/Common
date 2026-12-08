@@ -190,7 +190,7 @@ impl Default for Struct {
 }
 
 #[cfg(test)]
-mod tests {
+mod Test {
 
 	use async_trait::async_trait;
 
