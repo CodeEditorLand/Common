@@ -1,14 +1,26 @@
-//! Comment-aware scraper for the hand-maintained TypeScript registry mirrors.
+//! # IPC::TypeScriptRegistry: read the hand-maintained TS mirrors
 //!
-//! `Channel.ts` and `SkyEvent.ts` are both `export default { ... } as const
-//! satisfies ...` objects that mirror a Rust enum one wire string at a time.
-//! The parity tests read those objects, so both must ignore prose: the file
-//! headers, section banners and doc examples quote wire strings inside
-//! comments, and a comment must never become a table entry. One implementation
-//! lives here so the two guards cannot drift apart in how they read
-//! TypeScript.
+//! ## What this is
+//!
+//! Scrapes the wire strings out of `Channel.ts` and `SkyEvent.ts`, both
+//! `export default { ... } as const satisfies ...` objects that mirror a Rust
+//! enum one wire string at a time. The parity tests read those objects, so one
+//! implementation lives here and the two guards cannot drift apart in how they
+//! read TypeScript.
+//!
+//! ## What it refuses
+//!
+//! - A comment as a table entry: the file headers, section banners and doc
+//!   examples quote wire strings inside comments, and a naive literal search
+//!   would count those quotes as live entries.
+//! - A phantom entry from the type tail: `as const satisfies ...` is cut before
+//!   the body is read.
 //!
 //! Test-only: `IPC` declares this module behind `#[cfg(test)]`.
+//!
+//! Implementation detail: `StripTypeScriptComments` is read by
+//! `ScrapeTypeScriptWires` alone, so it lives here rather than at its own
+//! address.
 
 /// Remove `//` line comments and `/* ... */` block comments from TypeScript
 /// source while leaving string literals untouched.
