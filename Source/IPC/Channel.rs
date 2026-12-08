@@ -10,8 +10,9 @@
 //! `Channel` is the enumerated registry. Rust callers dispatch on the variant;
 //! the wire string is produced by `AsStr()` and parsed by `FromStr`. The
 //! matching TypeScript const object lives at
-//! `Element/Wind/Source/IPC/Channel.ts` - kept in sync by convention (a grep
-//! diff is cheap; a full codegen would be overkill for 147 strings).
+//! `Element/Wind/Source/IPC/Channel.ts` - hand-kept, and guarded against drift
+//! by the `RustAndTypeScriptTablesAgree` test below (a full codegen would be
+//! overkill for a table this size).
 //!
 //! ## Why a declarative macro?
 //!
@@ -690,6 +691,8 @@ mod Tests {
 
 	use super::{Enum, Priority};
 
+	use crate::IPC::TypeScriptRegistry::ScrapeTypeScriptWires;
+
 	#[test]
 	fn RoundTrip() {
 		for Variant in Enum::All() {
@@ -745,6 +748,73 @@ mod Tests {
 				Variant.AsStr()
 			);
 		}
+	}
+
+	/// Guards against drift between this Rust enum and its TS mirror at
+	/// `Element/Wind/Source/IPC/Channel.ts`. Both files are hand-edited, so
+	/// the test scrapes the TS registry object and asserts every wire string
+	/// here exists there, and vice versa. If this fails the two tables
+	/// disagree - add or remove from whichever side is missing.
+	#[test]
+	fn RustAndTypeScriptTablesAgree() {
+		use std::{collections::HashSet, path::PathBuf};
+
+		let TSPath = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+			.join("../Wind/Source/IPC/Channel.ts");
+
+		let Source = match std::fs::read_to_string(&TSPath) {
+			Ok(S) => S,
+
+			// In packaging contexts where Wind isn't checked out alongside
+			// Common we skip the cross-check silently rather than failing -
+			// `RoundTrip` / `UniqueWireStrings` still cover Rust on its own.
+			Err(_) => return,
+		};
+
+		let TSWires:HashSet<String> =
+			ScrapeTypeScriptWires(&Source).into_iter().collect();
+
+		let RsWires:HashSet<String> =
+			Enum::All().iter().map(|V| V.AsStr().to_string()).collect();
+
+		let OnlyInRust:Vec<_> = RsWires.difference(&TSWires).collect();
+
+		let OnlyInTS:Vec<_> = TSWires.difference(&RsWires).collect();
+
+		assert!(
+			OnlyInRust.is_empty() && OnlyInTS.is_empty(),
+			"Channel drift between Rust and TS ({} rust / {} ts):\n  only in \
+			 Rust: {:?}\n  only in TS:   {:?}",
+			RsWires.len(),
+			TSWires.len(),
+			OnlyInRust,
+			OnlyInTS
+		);
+	}
+
+	/// The scraper must not turn a comment into a channel. Proves the
+	/// comment-stripping step works on both comment forms and on a doc
+	/// comment that quotes a wire string in backticks.
+	#[test]
+	fn ScraperIgnoresCommentedOutChannels() {
+		let Fixture = r#"
+// Header prose that quotes a wire: `"header:example"` is not a channel.
+export default {
+	// RetiredChannel: "retired:channel",
+	/* AlsoRetired: "also:retired", */
+	// A doc line mentioning "doc:example" must not count either.
+	LiveChannel: "live:channel",
+} as const satisfies Readonly<Record<string, string>>;
+"#;
+
+		let Wires = ScrapeTypeScriptWires(Fixture);
+
+		assert_eq!(
+			Wires,
+			vec!["live:channel".to_string()],
+			"a comment contributed a phantom channel: {:?}",
+			Wires
+		);
 	}
 }
 

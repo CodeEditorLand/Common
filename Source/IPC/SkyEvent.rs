@@ -394,12 +394,18 @@ mod Tests {
 
 	/// Guards against drift between this Rust enum and its TS mirror at
 	/// `Element/Wind/Source/IPC/SkyEvent.ts`. Both files are hand-edited,
-	/// so the test scrapes the TS literal array and asserts every wire
+	/// so the test scrapes the TS registry object and asserts every wire
 	/// string here exists there, and vice versa. If this fails the two
 	/// tables disagree - add or remove from whichever side is missing.
+	///
+	/// The scrape goes through the shared comment-aware reader in
+	/// `IPC::TypeScriptRegistry`, so prose in the TS file can quote a URI
+	/// without becoming a phantom entry.
 	#[test]
 	fn RustAndTypeScriptTablesAgree() {
 		use std::{collections::HashSet, path::PathBuf};
+
+		use crate::IPC::TypeScriptRegistry::ScrapeTypeScriptWires;
 
 		let TSPath = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
 			.join("../Wind/Source/IPC/SkyEvent.ts");
@@ -414,17 +420,8 @@ mod Tests {
 			Err(_) => return,
 		};
 
-		let mut TSWires:HashSet<String> = HashSet::new();
-
-		for Line in Source.lines() {
-			if let Some(Start) = Line.find("\"sky://") {
-				let Tail = &Line[Start + 1..];
-
-				if let Some(End) = Tail.find('"') {
-					TSWires.insert(Tail[..End].to_string());
-				}
-			}
-		}
+		let TSWires:HashSet<String> =
+			ScrapeTypeScriptWires(&Source).into_iter().collect();
 
 		let RsWires:HashSet<String> =
 			Enum::All().iter().map(|V| V.AsStr().to_string()).collect();
@@ -435,10 +432,87 @@ mod Tests {
 
 		assert!(
 			OnlyInRust.is_empty() && OnlyInTS.is_empty(),
-			"SkyEvent drift between Rust and TS:\n  only in Rust: {:?}\n  \
-			 only in TS:   {:?}",
+			"SkyEvent drift between Rust and TS ({} rust / {} ts):\n  only in \
+			 Rust: {:?}\n  only in TS:   {:?}",
+			RsWires.len(),
+			TSWires.len(),
 			OnlyInRust,
 			OnlyInTS
+		);
+	}
+
+	/// The scraper must not turn a comment into an event. Covers `//` line
+	/// comments, `/* ... */` block comments, and a doc comment that quotes a
+	/// URI in backticks; only the live entry may survive.
+	#[test]
+	fn ScraperIgnoresCommentedOutEvents() {
+		use crate::IPC::TypeScriptRegistry::ScrapeTypeScriptWires;
+
+		let Fixture = r#"
+// Header prose that quotes a URI: `"header:example"` is not an event.
+export default {
+	// RetiredEvent: "sky://retired/event",
+
+	/* AlsoRetired: "sky://also/retired", */
+
+	/**
+	 * OldName: `"sky://doc/example"` - quoted in backticks, not live.
+	 */
+	LiveEvent: "sky://live/event",
+} as const satisfies Readonly<Record<string, `sky://${string}`>>;
+"#;
+
+		let Wires = ScrapeTypeScriptWires(Fixture);
+
+		assert_eq!(
+			Wires,
+			vec!["sky://live/event".to_string()],
+			"a comment contributed a phantom event: {:?}",
+			Wires
+		);
+	}
+
+	/// The same probe against the real registry: splice all three comment
+	/// forms into `SkyEvent.ts` itself and require the scraped set to still
+	/// equal the Rust table in both directions. A commented URI that leaked
+	/// through would land here as phantom drift instead of silently
+	/// shifting the TS set.
+	#[test]
+	fn CommentedUrisInTheRealRegistryStayOut() {
+		use std::{collections::HashSet, path::PathBuf};
+
+		use crate::IPC::TypeScriptRegistry::ScrapeTypeScriptWires;
+
+		let TSPath = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+			.join("../Wind/Source/IPC/SkyEvent.ts");
+
+		let Source = match std::fs::read_to_string(&TSPath) {
+			Ok(S) => S,
+
+			Err(_) => return,
+		};
+
+		let Probes = concat!(
+			"\n	// GhostEvent: \"sky://ghost/line\",\n",
+			"\n	/* GhostEvent: \"sky://ghost/block\", */\n",
+			"\n	// Doc: `\"sky://ghost/doc\"` is quoted, not live.\n",
+		);
+
+		let Injected =
+			Source.replacen("export default {", &format!("export default {{{Probes}"), 1);
+
+		let TSWires:HashSet<String> =
+			ScrapeTypeScriptWires(&Injected).into_iter().collect();
+
+		let RsWires:HashSet<String> =
+			Enum::All().iter().map(|V| V.AsStr().to_string()).collect();
+
+		let Phantom:Vec<_> = TSWires.difference(&RsWires).collect();
+
+		assert!(
+			Phantom.is_empty(),
+			"a commented URI in SkyEvent.ts became a phantom event: {:?}",
+			Phantom
 		);
 	}
 

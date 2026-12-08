@@ -28,3 +28,9 @@ pub mod Request;
 
 /// Enumerated Mountain → Sky/Wind event identifiers.
 pub mod SkyEvent;
+
+/// Comment-aware reader for the TypeScript registry mirrors, shared by the
+/// `Channel` and `SkyEvent` parity tests. Test-only: never compiled into the
+/// library.
+#[cfg(test)]
+pub(crate) mod TypeScriptRegistry;

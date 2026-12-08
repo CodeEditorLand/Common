@@ -28,16 +28,20 @@
 //! transport-agnostic:
 //!
 //! ```rust
-//! use common_common::transport::{Request, Strategy};
+//! use CommonLibrary::Transport::{Error, Request, Strategy};
 //!
-//! async fn send_request(
-//! 	transport:&mut dyn Strategy::Trait,
-//! 	method:&str,
-//! 	payload:Vec<u8>,
-//! ) -> Result<Vec<u8>, TransportError> {
-//! 	let request = Request::Struct::New(method, payload);
-//! 	let response = transport.send_request(request).await?;
-//! 	Ok(response.payload)
+//! async fn SendRequest(
+//! 	Transport:&mut dyn Strategy::Trait,
+//! 	Method:&str,
+//! 	Payload:Vec<u8>,
+//! ) -> Result<Vec<u8>, Error::Struct> {
+//! 	let mut Request = Request::Struct::New(Method);
+//!
+//! 	Request.Payload = Payload;
+//!
+//! 	let Response = Transport.SendRequest(Request).await?;
+//!
+//! 	Ok(Response.Payload)
 //! }
 //! ```
 //! Schema index: `Transport` declares the `Transport` namespace and its
