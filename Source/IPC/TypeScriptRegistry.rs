@@ -33,10 +33,15 @@ fn StripTypeScriptComments(Source:&str) -> String {
 	#[derive(Clone, Copy, PartialEq)]
 	enum Mode {
 		Code,
+
 		Line,
+
 		Block,
+
 		Double,
+
 		Single,
+
 		Template,
 	}
 
@@ -60,8 +65,11 @@ fn StripTypeScriptComments(Source:&str) -> String {
 				} else {
 					State = match Character {
 						'"' => Mode::Double,
+
 						'\'' => Mode::Single,
+
 						'`' => Mode::Template,
+
 						_ => Mode::Code,
 					};
 
@@ -125,6 +133,7 @@ pub(crate) fn ScrapeTypeScriptWires(Source:&str) -> Vec<String> {
 
 	let Start = match Stripped.find("export default") {
 		Some(Offset) => Offset,
+
 		None => return Vec::new(),
 	};
 

@@ -116,7 +116,8 @@ impl Struct {
 	) -> f64 {
 		let mut Score = 0.0;
 
-		match self.PriorityOrder.iter().position(|Kind| *Kind == TransportKind) {
+		match self.PriorityOrder.iter().position(|Kind| *Kind == TransportKind)
+		{
 			Some(Position) => {
 				Score += (self.PriorityOrder.len() - Position) as f64 * 10.0;
 			},

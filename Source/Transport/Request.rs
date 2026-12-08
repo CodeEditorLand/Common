@@ -139,10 +139,8 @@ impl Struct {
 		match &self.CorrelationIdentifier {
 			Some(Identifier) => {
 				if Identifier.is_empty() {
-					return Err(
-						"correlation_id cannot be empty if specified"
-							.to_string()
-					);
+					return Err("correlation_id cannot be empty if specified"
+						.to_string());
 				}
 			},
 

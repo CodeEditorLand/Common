@@ -498,8 +498,11 @@ export default {
 			"\n	// Doc: `\"sky://ghost/doc\"` is quoted, not live.\n",
 		);
 
-		let Injected =
-			Source.replacen("export default {", &format!("export default {{{Probes}"), 1);
+		let Injected = Source.replacen(
+			"export default {",
+			&format!("export default {{{Probes}"),
+			1,
+		);
 
 		let TSWires:HashSet<String> =
 			ScrapeTypeScriptWires(&Injected).into_iter().collect();

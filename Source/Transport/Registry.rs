@@ -71,10 +71,12 @@ impl Struct {
 				Ok(())
 			},
 
-			None => Err(Error::Struct::NotFound(format!(
-				"Transport '{}' not found",
-				Name
-			))),
+			None => {
+				Err(Error::Struct::NotFound(format!(
+					"Transport '{}' not found",
+					Name
+				)))
+			},
 		}
 	}
 

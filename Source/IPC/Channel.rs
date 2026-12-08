@@ -690,7 +690,6 @@ mod Tests {
 	use std::str::FromStr;
 
 	use super::{Enum, Priority};
-
 	use crate::IPC::TypeScriptRegistry::ScrapeTypeScriptWires;
 
 	#[test]
@@ -805,6 +804,7 @@ export default {
 	// A doc line mentioning "doc:example" must not count either.
 	LiveChannel: "live:channel",
 } as const satisfies Readonly<Record<string, string>>;
+
 "#;
 
 		let Wires = ScrapeTypeScriptWires(Fixture);
