@@ -11,7 +11,19 @@ import { Async as AsyncNS, type Async } from "./EffectSmol.js";
 // Service token (replaces Context.Tag)
 // ──────────────────────────────────────────────
 
-export type ServiceToken<T> = symbol & { readonly __kind: "token" };
+/**
+ * A nominal service token. `T` is carried as a phantom optional property so the
+ * generic actually discriminates: without it, `ServiceToken<number>` and
+ * `ServiceToken<string>` are structurally identical and TypeScript accepts
+ * assigning one to the other, which silently defeats the point of a typed
+ * token. The property is optional and never materialised, so runtime shape is
+ * unchanged and existing `as unknown as ServiceToken<T>` casts still compile.
+ */
+export type ServiceToken<T> = symbol & {
+	readonly __kind: "token";
+
+	readonly __type?: T;
+};
 
 export const createToken = <T>(name: string): ServiceToken<T> =>
 	Symbol.for(`Land.Service.${name}`) as unknown as ServiceToken<T>;

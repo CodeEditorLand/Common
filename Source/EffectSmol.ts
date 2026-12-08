@@ -90,15 +90,26 @@ const withTimeout = async <T, E extends string>(
 
 	ms: number,
 ): Async<T, E | "Timeout"> => {
-	const timeout = new Promise<AsyncErr<"Timeout">>((resolve) =>
-		setTimeout(
+	let timer: ReturnType<typeof setTimeout> | undefined;
+
+	const timeout = new Promise<AsyncErr<"Timeout">>((resolve) => {
+		timer = setTimeout(
 			() => resolve(fail("Timeout", `timed out after ${ms}ms`)),
 
 			ms,
-		),
-	);
+		);
+	});
 
-	return Promise.race([a, timeout]) as Async<T, E | "Timeout">;
+	const Race = Promise.race([a, timeout]) as Async<T, E | "Timeout">;
+
+	try {
+		return await Race;
+	} finally {
+		// The loser of the race must not keep the event loop alive, and a timer
+		// that fires after the operation already resolved settles a promise
+		// nobody awaits. Clear it on both paths.
+		if (timer !== undefined) clearTimeout(timer);
+	}
 };
 
 const sleep = (ms: number): Promise<void> =>
