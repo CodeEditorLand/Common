@@ -85,6 +85,14 @@ const catchError = async <T, E extends string>(
 	return r as AsyncOk<T>;
 };
 
+/**
+ * Settle with `Timeout` when the operation does not finish within `ms`.
+ *
+ * A timeout settles the *returned* Async value. It does not stop the
+ * underlying operation: promises are eager once created, so work already in
+ * flight continues. Use `abortable` with a real `AbortSignal` when the
+ * operation supports cancellation.
+ */
 const withTimeout = async <T, E extends string>(
 	a: Async<T, E>,
 
@@ -112,6 +120,39 @@ const withTimeout = async <T, E extends string>(
 	}
 };
 
+/**
+ * Settle with `Aborted` when `signal` fires.
+ *
+ * This is cancellation *of the wait*, not of the underlying work: a caller
+ * that owns an operation supporting `AbortSignal` must pass the same signal
+ * into it.
+ */
+const abortable = async <T, E extends string>(
+	a: Async<T, E>,
+
+	signal: AbortSignal,
+): Async<T, E | "Aborted"> => {
+	if (signal.aborted)
+		return fail(
+			"Aborted",
+			"signal was already aborted",
+		) as AsyncErr<"Aborted">;
+
+	let OnAbort: (() => void) | undefined;
+
+	const Aborted = new Promise<AsyncErr<"Aborted">>((resolve) => {
+		OnAbort = () => resolve(fail("Aborted", "signal aborted"));
+
+		signal.addEventListener("abort", OnAbort, { once: true });
+	});
+
+	try {
+		return (await Promise.race([a, Aborted])) as Async<T, E | "Aborted">;
+	} finally {
+		if (OnAbort !== undefined) signal.removeEventListener("abort", OnAbort);
+	}
+};
+
 const sleep = (ms: number): Promise<void> =>
 	new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -133,6 +174,8 @@ export const Async = {
 	catch: catchError,
 
 	timeout: withTimeout,
+
+	abortable,
 
 	sleep,
 } as const;

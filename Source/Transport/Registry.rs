@@ -51,13 +51,45 @@ impl Struct {
 	}
 
 	/// Registers a new transport with the registry.
-	pub fn Register(&mut self, Name:String, Transport:Arc<dyn StrategyTrait>) {
+	///
+	/// Registering the same instance under the same name again is idempotent: a
+	/// repeated module-level registration must not fail. A different instance
+	/// under a name that is already taken is a conflict, not a silent
+	/// replacement of a transport that may still own a connection.
+	pub fn Register(
+		&mut self,
+
+		Name:String,
+
+		Transport:Arc<dyn StrategyTrait>,
+	) -> Result<(), Error::Struct> {
+		match self.Transports.get(&Name) {
+			Some(Existing) => {
+				if Arc::ptr_eq(Existing, &Transport) {
+					return Ok(());
+				}
+
+				return Err(Error::Struct::InvalidRequest(format!(
+					"Transport '{}' is already registered with a different \
+					 instance",
+					Name
+				)));
+			},
+
+			None => {},
+		}
+
 		log::info!("Registering transport: {}", Name);
 
 		self.Transports.insert(Name, Transport);
+
+		Ok(())
 	}
 
 	/// Unregisters a transport from the registry.
+	///
+	/// Removing the active transport clears the active name: a removed instance
+	/// must not stay selected by name.
 	pub async fn Unregister(&mut self, Name:&str) -> Result<(), Error::Struct> {
 		let TransportOption = self.Transports.remove(Name);
 
@@ -66,6 +98,10 @@ impl Struct {
 				// Arc<dyn StrategyTrait> does not expose mutable
 				// disconnect here; callers should disconnect before
 				// unregistering if needed.
+				if self.Active.as_deref() == Some(Name) {
+					self.Active = None;
+				}
+
 				log::info!("Unregistered transport: {}", Name);
 
 				Ok(())
@@ -97,12 +133,46 @@ impl Struct {
 	}
 
 	/// Automatically selects the best transport based on the provided context.
+	///
+	/// The selector returns a transport *kind* (`"IPC"`, `"gRPC"`). A registry
+	/// may hold instances under arbitrary names, so the kind is resolved to an
+	/// actual registered instance: the name itself when it matches, otherwise
+	/// the lexicographically first instance whose `TransportKind` matches. The
+	/// order is stable, so equal candidates always select the same instance.
 	pub async fn AutoSelect(
 		&mut self,
 
 		Context:&Context::Struct,
 	) -> Result<String, Error::Struct> {
-		let SelectedName = self.Selector.SelectBest(Context)?;
+		let SelectedKind = self.Selector.SelectBest(Context)?;
+
+		let SelectedName = match self.Transports.contains_key(&SelectedKind) {
+			true => SelectedKind,
+
+			false => {
+				let mut Candidates:Vec<&String> = self
+					.Transports
+					.iter()
+					.filter(|(_, Transport)| {
+						Transport.TransportKind().AsString() == SelectedKind
+					})
+					.map(|(Name, _)| Name)
+					.collect();
+
+				Candidates.sort();
+
+				match Candidates.first() {
+					Some(Name) => (*Name).clone(),
+
+					None => {
+						return Err(Error::Struct::NotFound(format!(
+							"No registered transport of kind '{}'",
+							SelectedKind
+						)));
+					},
+				}
+			},
+		};
 
 		self.Select(&SelectedName).await?;
 
@@ -248,7 +318,9 @@ mod Test {
 
 		let MockTransportInstance = Arc::new(MockTransport::New());
 
-		Registry.Register("mock".to_string(), MockTransportInstance);
+		Registry
+			.Register("mock".to_string(), MockTransportInstance)
+			.expect("register");
 
 		assert!(Registry.Has("mock"));
 
@@ -257,6 +329,160 @@ mod Test {
 		Registry.Unregister("mock").await.unwrap();
 
 		assert!(!Registry.Has("mock"));
+	}
+
+	/// A repeated registration of the same instance is idempotent; a different
+	/// instance under a taken name is refused rather than silently replacing a
+	/// transport that may still own a connection.
+	#[tokio::test]
+	async fn DuplicateRegistrationIsRefused() {
+		let mut Registry = Struct::New();
+
+		let Instance = Arc::new(MockTransport::New());
+
+		Registry
+			.Register("mock".to_string(), Instance.clone())
+			.expect("first register");
+
+		Registry
+			.Register("mock".to_string(), Instance)
+			.expect("identical register is idempotent");
+
+		assert!(
+			Registry
+				.Register("mock".to_string(), Arc::new(MockTransport::New()))
+				.is_err()
+		);
+	}
+
+	/// Removing the active transport must clear the active name: a removed
+	/// instance cannot stay selected.
+	#[tokio::test]
+	async fn UnregisteringTheActiveTransportClearsIt() {
+		let mut Registry = Struct::New();
+
+		Registry
+			.Register("mock".to_string(), Arc::new(MockTransport::New()))
+			.expect("register");
+
+		Registry.Select("mock").await.expect("select");
+
+		assert_eq!(Registry.ActiveName(), Some("mock"));
+
+		Registry.Unregister("mock").await.expect("unregister");
+
+		assert_eq!(Registry.ActiveName(), None);
+
+		assert!(Registry.GetActive().is_none());
+	}
+
+	/// The selector names a kind; the registry holds instances under arbitrary
+	/// names. The kind resolves to a real instance, deterministically.
+	#[tokio::test]
+	async fn AutoSelectResolvesAKindToAnInstanceName() {
+		let mut Registry = Struct::New();
+
+		Registry
+			.Register("zeta".to_string(), Arc::new(MockIpc::New()))
+			.expect("register zeta");
+
+		Registry
+			.Register("alpha".to_string(), Arc::new(MockIpc::New()))
+			.expect("register alpha");
+
+		let Context = Context::Struct::New(
+			Info::Struct::New(Platform::Enum::Linux, false, true, None),
+			Requirements::Struct::default(),
+			Constraints::Struct::default(),
+		)
+		.WithAvailableTransports(vec![Type::Enum::IPC]);
+
+		let Selected =
+			Registry.AutoSelect(&Context).await.expect("auto select");
+
+		assert_eq!(Selected, "alpha");
+
+		assert_eq!(Registry.ActiveName(), Some("alpha"));
+	}
+
+	/// A selected kind with no registered instance is an error, not a silent
+	/// fallback to an unrelated transport.
+	#[tokio::test]
+	async fn AutoSelectWithoutAnInstanceIsAnError() {
+		let mut Registry = Struct::New();
+
+		let Context = Context::Struct::New(
+			Info::Struct::New(Platform::Enum::Linux, false, true, None),
+			Requirements::Struct::default(),
+			Constraints::Struct::default(),
+		)
+		.WithAvailableTransports(vec![Type::Enum::IPC]);
+
+		assert!(Registry.AutoSelect(&Context).await.is_err());
+	}
+
+	/// An IPC-kind mock, used to prove kind-to-instance resolution.
+	#[derive(Debug, Clone)]
+	struct MockIpc;
+
+	impl MockIpc {
+		fn New() -> Self { Self }
+	}
+
+	#[async_trait]
+	impl StrategyTrait for MockIpc {
+		async fn Connect(&mut self) -> Result<(), Error::Struct> { Ok(()) }
+
+		async fn Disconnect(&mut self) -> Result<(), Error::Struct> { Ok(()) }
+
+		async fn SendRequest(
+			&mut self,
+
+			Request:Request::Struct,
+		) -> Result<Response::Struct, Error::Struct> {
+			Ok(Response::Struct::Success(
+				Request.CorrelationIdentifier.clone().unwrap_or_default(),
+				Vec::new(),
+			))
+		}
+
+		async fn SendNotification(
+			&mut self,
+
+			_Notification:Request::Struct,
+		) -> Result<(), Error::Struct> {
+			Ok(())
+		}
+
+		fn StreamEvents(
+			&self,
+		) -> std::result::Result<
+			futures::stream::BoxStream<'static, Response::Struct>,
+			Error::Struct,
+		> {
+			Err(Error::Struct::NotSupported("Streaming not supported"))
+		}
+
+		fn IsConnected(&self) -> bool { true }
+
+		fn LatencyMilliseconds(&self) -> u64 { 1 }
+
+		fn TransportKind(&self) -> Type::Enum { Type::Enum::IPC }
+
+		fn Configuration(&self) -> &Config::Struct {
+			static CONFIG:std::sync::OnceLock<Config::Struct> =
+				std::sync::OnceLock::new();
+
+			CONFIG.get_or_init(Config::Struct::default)
+		}
+
+		fn Capabilities(&self) -> Capabilities::Struct {
+			Capabilities::Struct::default()
+		}
+
+		fn Metrics(&self) -> Metrics::Struct { Metrics::Struct::New() }
+
+		fn SupportsStreaming(&self) -> bool { false }
 	}
 
 	/// Mock transport for testing

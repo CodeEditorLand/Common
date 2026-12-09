@@ -1,23 +1,49 @@
 //! # Telemetry::EmitOTLPSpan::Rand: a per-span identifier
 //!
-//! Hashes the calling thread and the clock, so two spans emitted in the same
-//! nanosecond on different threads still differ.
+//! A random 64-bit value, never zero.
+//!
+//! ## Why random
+//!
+//! The previous value hashed the thread id and the clock. That is deterministic
+//! given those inputs, so two processes started at the same nanosecond on the
+//! same thread could mint the same span id, and a caller could predict the next
+//! one. A span id only needs to be unique, not secret, but random is both
+//! cheaper to reason about and already available: `rand` is a declared
+//! dependency.
 //!
 //! Exports: `Fn` (crate-visible).
 
-use std::{
-	collections::hash_map::DefaultHasher,
-	hash::{Hash, Hasher},
-};
-
-use super::Now;
-
+/// A random nonzero 64-bit span identifier.
 pub(crate) fn Fn() -> u64 {
-	let mut H = DefaultHasher::new();
+	loop {
+		let Value:u64 = rand::random();
 
-	std::thread::current().id().hash(&mut H);
+		if Value != 0 {
+			return Value;
+		}
+	}
+}
 
-	Now::Fn().hash(&mut H);
+#[cfg(test)]
+mod Tests {
 
-	H.finish()
+	use super::Fn;
+
+	#[test]
+	fn IsNeverZero() {
+		for _ in 0..64 {
+			assert_ne!(Fn(), 0);
+		}
+	}
+
+	#[test]
+	fn DiffersBetweenCalls() {
+		let mut Seen = std::collections::HashSet::new();
+
+		for _ in 0..64 {
+			Seen.insert(Fn());
+		}
+
+		assert!(Seen.len() > 60, "identifiers repeated too often");
+	}
 }

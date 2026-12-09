@@ -63,3 +63,32 @@ fn TestUnifiedRequestValidation() {
 
 	assert!(Request.Validate().is_err());
 }
+
+/// A deadline that cannot be parsed must be refused: dropping it silently
+/// would run the request with no bound at all.
+#[test]
+fn MalformedDeadlineIsRefused() {
+	let Request =
+		Struct::New("valid.method").WithMetadata("timeout_ms", "soon");
+
+	assert!(Request.Validate().is_err());
+
+	let Zero = Struct::New("valid.method").WithMetadata("timeout_ms", "0");
+
+	assert!(Zero.Validate().is_err());
+
+	let Valid = Struct::New("valid.method").WithTimeout(5000);
+
+	assert!(Valid.Validate().is_ok());
+}
+
+#[test]
+fn MalformedPriorityIsRefused() {
+	let Request = Struct::New("valid.method").WithMetadata("priority", "high");
+
+	assert!(Request.Validate().is_err());
+
+	let Valid = Struct::New("valid.method").WithPriority(5);
+
+	assert!(Valid.Validate().is_ok());
+}

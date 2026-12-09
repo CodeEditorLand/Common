@@ -20,3 +20,6 @@ pub enum Enum {
 
 /// The retry timings this strategy is applied with.
 pub mod Configuration;
+
+/// Whether one failure may be replayed, given its effect and commit state.
+pub mod Decision;

@@ -125,3 +125,54 @@ impl fmt::Display for Enum {
 		write!(f, "{:?}", self)
 	}
 }
+
+#[cfg(test)]
+mod Tests {
+
+	use super::Enum;
+
+	/// The discriminants are an owned wire contract: Cocoon and Mountain both
+	/// read them, so a renumbering would silently route a callback to the wrong
+	/// provider kind.
+	#[test]
+	fn DiscriminantsAreTheDeclaredNumbers() {
+		assert_eq!(Enum::Completion as u8, 0);
+
+		assert_eq!(Enum::Hover as u8, 1);
+
+		assert_eq!(Enum::URIHandler as u8, 36);
+
+		assert_eq!(Enum::ExternalURIOpener as u8, 44);
+
+		assert_eq!(Enum::ScmResourceGroup as u8, 51);
+	}
+
+	/// Two variants rename on the wire because the upstream spelling differs
+	/// from the Rust identifier. The rename is part of the contract.
+	#[test]
+	fn WireNamesPreserveTheTwoRenames() {
+		assert_eq!(
+			serde_json::to_string(&Enum::URIHandler).expect("serialise"),
+			"\"UriHandler\""
+		);
+
+		assert_eq!(
+			serde_json::to_string(&Enum::ExternalURIOpener).expect("serialise"),
+			"\"ExternalUriOpener\""
+		);
+
+		assert_eq!(
+			serde_json::to_string(&Enum::Hover).expect("serialise"),
+			"\"Hover\""
+		);
+	}
+
+	/// `Display` is the Rust spelling, not the wire name. A caller that needs
+	/// the wire name serialises; a caller that needs a diagnostic prints.
+	#[test]
+	fn DisplayIsNotTheWireName() {
+		assert_eq!(format!("{}", Enum::URIHandler), "URIHandler");
+
+		assert_eq!(format!("{}", Enum::ExternalURIOpener), "ExternalURIOpener");
+	}
+}

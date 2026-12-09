@@ -4,125 +4,238 @@
 //! be communicated with across the IPC boundary, mirroring the
 //! `MainContext`/`ExtHostContext` pattern from VS Code.
 //!
+//! ## Why a table
+//!
+//! The target name is part of the wire: an RPC method is
+//! `<Target>$<Method>`. The previous implementation derived the prefix with
+//! `format!("{:?}", self)`, which made the Rust spelling the wire contract: a
+//! rename that reads as a refactor would silently change every method name on
+//! the wire. The table states the prefix explicitly, so a variant may be
+//! renamed without moving the wire.
+//!
+//! ## What it refuses
+//!
+//! - A duplicate wire prefix: two targets that resolve to one prefix would
+//!   route to each other's handlers.
+//! - A guessed prefix: the mapping is declared here, not inferred from the
+//!   identifier or from `Debug`.
+//!
 //! Exports: `Enum`.
 
-/// The target service context of one RPC message.
-///
-/// Used to construct fully qualified RPC method names, ensuring that a message
-/// sent from one process is routed to the correct service implementation in the
-/// other.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
-pub enum Enum {
+macro_rules! DefineTargets {
+
+	($($Variant:ident => $Wire:literal,)* $(,)?) => {
+
+		/// The target service context of one RPC message.
+		#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+		pub enum Enum {
+
+			$($Variant,)*
+		}
+
+		impl Enum {
+
+			/// The variant's own identifier.
+			pub fn Name(&self) -> &'static str {
+
+				match self {
+
+					$(Self::$Variant => stringify!($Variant),)*
+				}
+			}
+
+			/// The wire prefix used to build `<Prefix>$<Method>`.
+			pub fn AsStr(&self) -> &'static str {
+
+				match self {
+
+					$(Self::$Variant => $Wire,)*
+				}
+			}
+
+			/// Every target, in declaration order.
+			pub fn All() -> &'static [Self] {
+
+				&[$(Self::$Variant,)*]
+			}
+		}
+
+		impl ::std::fmt::Display for Enum {
+
+			fn fmt(&self, Formatter:&mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+
+				Formatter.write_str(self.AsStr())
+			}
+		}
+	};
+}
+
+DefineTargets! {
+
 	// --- For ExtHost -> MainThread calls (Cocoon -> Mountain) ---
-	MainThreadCommands,
+	MainThreadCommands                  => "MainThreadCommands",
 
-	MainThreadConfiguration,
+	MainThreadConfiguration             => "MainThreadConfiguration",
 
-	MainThreadDiagnostics,
+	MainThreadDiagnostics               => "MainThreadDiagnostics",
 
-	MainThreadDocuments,
+	MainThreadDocuments                 => "MainThreadDocuments",
 
-	MainThreadExtensionEnablement,
+	MainThreadExtensionEnablement       => "MainThreadExtensionEnablement",
 
-	MainThreadFileSystem,
+	MainThreadFileSystem                => "MainThreadFileSystem",
 
-	MainThreadLanguageFeatures,
+	MainThreadLanguageFeatures          => "MainThreadLanguageFeatures",
 
-	MainThreadLanguages,
+	MainThreadLanguages                 => "MainThreadLanguages",
 
-	MainThreadOutputService,
+	MainThreadOutputService             => "MainThreadOutputService",
 
-	MainThreadSecrets,
+	MainThreadSecrets                   => "MainThreadSecrets",
 
-	MainThreadStorage,
+	MainThreadStorage                   => "MainThreadStorage",
 
-	MainThreadTerminalService,
+	MainThreadTerminalService           => "MainThreadTerminalService",
 
-	MainThreadWindow,
+	MainThreadWindow                    => "MainThreadWindow",
 
-	MainThreadWebviews,
+	MainThreadWebviews                  => "MainThreadWebviews",
 
-	MainThreadTelemetry,
+	MainThreadTelemetry                 => "MainThreadTelemetry",
 
-	MainThreadWorkspace,
+	MainThreadWorkspace                 => "MainThreadWorkspace",
 
-	MainThreadStatusBar,
+	MainThreadStatusBar                 => "MainThreadStatusBar",
 
-	MainThreadSourceControlManagement,
+	MainThreadSourceControlManagement   => "MainThreadSourceControlManagement",
 
-	MainThreadTesting,
+	MainThreadTesting                   => "MainThreadTesting",
 
-	MainThreadDebugService,
+	MainThreadDebugService              => "MainThreadDebugService",
 
-	MainThreadTaskService,
+	MainThreadTaskService               => "MainThreadTaskService",
 
-	MainThreadCustomEditors,
+	MainThreadCustomEditors             => "MainThreadCustomEditors",
 
-	MainThreadTreeView,
+	MainThreadTreeView                  => "MainThreadTreeView",
 
 	// --- For MainThread -> ExtHost calls (Mountain -> Cocoon) ---
-	ExtHostCommands,
+	ExtHostCommands                     => "ExtHostCommands",
 
-	ExtHostConfiguration,
+	ExtHostConfiguration                => "ExtHostConfiguration",
 
-	ExtHostDiagnostics,
+	ExtHostDiagnostics                  => "ExtHostDiagnostics",
 
-	ExtHostDocuments,
+	ExtHostDocuments                    => "ExtHostDocuments",
 
-	ExtHostExtensionService,
+	ExtHostExtensionService             => "ExtHostExtensionService",
 
-	ExtHostFileSystemInfo,
+	ExtHostFileSystemInfo               => "ExtHostFileSystemInfo",
 
-	ExtHostLanguageFeatures,
+	ExtHostLanguageFeatures             => "ExtHostLanguageFeatures",
 
-	ExtHostLanguages,
+	ExtHostLanguages                    => "ExtHostLanguages",
 
-	ExtHostOutputService,
+	ExtHostOutputService                => "ExtHostOutputService",
 
-	ExtHostStorage,
+	ExtHostStorage                      => "ExtHostStorage",
 
-	ExtHostTerminalService,
+	ExtHostTerminalService              => "ExtHostTerminalService",
 
-	ExtHostEnvironment,
+	ExtHostEnvironment                  => "ExtHostEnvironment",
 
-	ExtHostWebviews,
+	ExtHostWebviews                     => "ExtHostWebviews",
 
-	ExtHostTelemetry,
+	ExtHostTelemetry                    => "ExtHostTelemetry",
 
-	ExtHostChatProvider,
+	ExtHostChatProvider                 => "ExtHostChatProvider",
 
-	ExtHostExtensionEnablement,
+	ExtHostExtensionEnablement          => "ExtHostExtensionEnablement",
 
-	ExtHostCustomEditors,
+	ExtHostCustomEditors                => "ExtHostCustomEditors",
 
-	ExtHostQuickInput,
+	ExtHostQuickInput                   => "ExtHostQuickInput",
 
-	ExtHostMessageService,
+	ExtHostMessageService               => "ExtHostMessageService",
 
-	ExtHostDialogs,
+	ExtHostDialogs                      => "ExtHostDialogs",
 
-	ExtHostAuthentication,
+	ExtHostAuthentication               => "ExtHostAuthentication",
 
-	ExtHostDebugService,
+	ExtHostDebugService                 => "ExtHostDebugService",
 
-	ExtHostTaskService,
+	ExtHostTaskService                  => "ExtHostTaskService",
 
-	ExtHostManagedSockets,
+	ExtHostManagedSockets               => "ExtHostManagedSockets",
 
-	ExtHostTreeView,
+	ExtHostTreeView                     => "ExtHostTreeView",
 
-	ExtHostStatusBar,
+	ExtHostStatusBar                    => "ExtHostStatusBar",
 
-	ExtHostSourceControlManagement,
+	ExtHostSourceControlManagement      => "ExtHostSourceControlManagement",
 
-	ExtHostTesting,
+	ExtHostTesting                      => "ExtHostTesting",
 
-	ExtHostDebug,
+	ExtHostDebug                        => "ExtHostDebug",
 }
 
 impl Enum {
-	/// Returns a string prefix representing the target, used in constructing
+	/// Returns the string prefix representing the target, used in constructing
 	/// fully qualified RPC method names (e.g.
 	/// `MainThreadCommands$ExecuteCommand`).
-	pub fn GetTargetPrefix(&self) -> String { format!("{:?}", self) }
+	pub fn GetTargetPrefix(&self) -> String { self.AsStr().to_string() }
+}
+
+#[cfg(test)]
+mod Tests {
+
+	use super::Enum;
+
+	/// Every target is declared once: a duplicate prefix would route two
+	/// targets to one handler set.
+	#[test]
+	fn WirePrefixesAreUnique() {
+		let mut Seen = std::collections::HashSet::new();
+
+		for Target in Enum::All() {
+			assert!(
+				Seen.insert(Target.AsStr()),
+				"duplicate target prefix: {}",
+				Target.AsStr()
+			);
+		}
+	}
+
+	/// The prefix is the variant name today. This is a migration witness: the
+	/// table may change the prefix later without changing this test's subject.
+	#[test]
+	fn PrefixMatchesTheVariantName() {
+		for Target in Enum::All() {
+			assert_eq!(Target.AsStr(), Target.Name());
+		}
+	}
+
+	#[test]
+	fn GetTargetPrefixUsesTheTable() {
+		assert_eq!(
+			Enum::MainThreadCommands.GetTargetPrefix(),
+			"MainThreadCommands"
+		);
+
+		assert_eq!(Enum::ExtHostDebug.GetTargetPrefix(), "ExtHostDebug");
+	}
+
+	#[test]
+	fn DisplayUsesTheTable() {
+		assert_eq!(
+			format!("{}", Enum::MainThreadFileSystem),
+			"MainThreadFileSystem"
+		);
+	}
+
+	#[test]
+	fn TheTableIsComplete() {
+		// 23 MainThread targets and 29 ExtHost targets.
+		assert_eq!(Enum::All().len(), 52);
+	}
 }

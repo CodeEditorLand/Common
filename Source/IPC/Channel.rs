@@ -52,6 +52,19 @@ macro_rules! DefineChannels {
 
 		impl Enum {
 
+			/// The variant's own identifier.
+			///
+			/// A caller that needs the name (a log line, a diagnostic, a
+			/// generated table) reads this instead of `Debug` formatting, so
+			/// the spelling cannot be changed by a derive attribute.
+			pub fn Name(&self) -> &'static str {
+
+				match self {
+
+					$(Self::$Variant => stringify!($Variant),)*
+				}
+			}
+
 			/// Wire string produced on the Tauri transport.
 			pub fn AsStr(&self) -> &'static str {
 
@@ -690,7 +703,29 @@ mod Tests {
 	use std::str::FromStr;
 
 	use super::{Enum, Priority};
-	use crate::IPC::TypeScriptRegistry::ScrapeTypeScriptWires;
+	use crate::IPC::TypeScriptRegistry::{
+		Compare,
+		CompareAliased,
+		CompareAliasedSource,
+		CompareSource,
+		Outcome,
+		ScrapeTypeScriptWires,
+	};
+
+	/// The one property whose TypeScript spelling differs from the Rust
+	/// variant while binding the same wire. Declared, never inferred.
+	const ALIASES:&[(&str, &str)] =
+		&[("LanguagesGetEncodedLanguageID", "LanguagesGetEncodedLanguageId")];
+
+	/// The declaration as `(Variant, Wire)` pairs, in source order.
+	fn Declared() -> Vec<(String, String)> {
+		Enum::All()
+			.iter()
+			.map(|Variant| {
+				(Variant.Name().to_string(), Variant.AsStr().to_string())
+			})
+			.collect()
+	}
 
 	#[test]
 	fn RoundTrip() {
@@ -751,44 +786,155 @@ mod Tests {
 
 	/// Guards against drift between this Rust enum and its TS mirror at
 	/// `Element/Wind/Source/IPC/Channel.ts`. Both files are hand-edited, so
-	/// the test scrapes the TS registry object and asserts every wire string
-	/// here exists there, and vice versa. If this fails the two tables
-	/// disagree - add or remove from whichever side is missing.
+	/// the test reads the TS registry object and asserts the complete
+	/// variant-to-wire pairing, not merely that the two wire sets have the
+	/// same members: a swapped mapping has identical membership.
+	///
+	/// A standalone Common checkout has no Wind sibling. That is
+	/// `NotEvaluated`, never agreement - the cross-language check did not run.
 	#[test]
 	fn RustAndTypeScriptTablesAgree() {
-		use std::{collections::HashSet, path::PathBuf};
+		use std::path::PathBuf;
 
 		let TSPath = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
 			.join("../Wind/Source/IPC/Channel.ts");
 
-		let Source = match std::fs::read_to_string(&TSPath) {
-			Ok(S) => S,
+		match CompareAliased(&TSPath, &Declared(), ALIASES) {
+			Outcome::Agree => {},
 
-			// In packaging contexts where Wind isn't checked out alongside
-			// Common we skip the cross-check silently rather than failing -
-			// `RoundTrip` / `UniqueWireStrings` still cover Rust on its own.
-			Err(_) => return,
-		};
+			Outcome::NotEvaluated { Reason } => {
+				println!("NotEvaluated: {Reason}");
+			},
 
-		let TSWires:HashSet<String> =
-			ScrapeTypeScriptWires(&Source).into_iter().collect();
+			Outcome::Drift(Drift) => {
+				panic!(
+					"Channel drift between Rust and TS:\n  only in Rust: \
+					 {:?}\n  only in TS:   {:?}\n  mismatched:   {:?}",
+					Drift.OnlyInRust, Drift.OnlyInTypeScript, Drift.Mismatched
+				);
+			},
+		}
+	}
 
-		let RsWires:HashSet<String> =
-			Enum::All().iter().map(|V| V.AsStr().to_string()).collect();
+	/// A swapped mapping keeps set equality and must still fail.
+	#[test]
+	fn WitnessDetectsASwappedMapping() {
+		let Fixture = r#"
+export default {
+	A: "wire:b",
 
-		let OnlyInRust:Vec<_> = RsWires.difference(&TSWires).collect();
+	B: "wire:a",
+} as const satisfies Readonly<Record<string, string>>;
 
-		let OnlyInTS:Vec<_> = TSWires.difference(&RsWires).collect();
+"#;
 
-		assert!(
-			OnlyInRust.is_empty() && OnlyInTS.is_empty(),
-			"Channel drift between Rust and TS ({} rust / {} ts):\n  only in \
-			 Rust: {:?}\n  only in TS:   {:?}",
-			RsWires.len(),
-			TSWires.len(),
-			OnlyInRust,
-			OnlyInTS
+		let Expected = vec![
+			("A".to_string(), "wire:a".to_string()),
+			("B".to_string(), "wire:b".to_string()),
+		];
+
+		match CompareSource(Fixture, &Expected) {
+			Outcome::Drift(Drift) => {
+				assert!(Drift.OnlyInRust.is_empty());
+
+				assert!(Drift.OnlyInTypeScript.is_empty());
+
+				assert_eq!(Drift.Mismatched.len(), 2);
+			},
+
+			Other => panic!("expected name-level drift, got {Other:?}"),
+		}
+
+		// The aliased comparison must see the same defect when no alias is
+		// declared: a swap keeps the set of wires identical.
+		match CompareAliasedSource(Fixture, &Expected, &[]) {
+			Outcome::Drift(Drift) => {
+				assert_eq!(Drift.Mismatched.len(), 2);
+			},
+
+			Other => panic!("expected aliased drift, got {Other:?}"),
+		}
+	}
+
+	/// A property rename that keeps the wire is not drift when the alias is
+	/// declared, and is drift when it is not.
+	#[test]
+	fn WitnessHonoursADeclaredAlias() {
+		let Fixture = r#"
+export default {
+	LanguagesGetEncodedLanguageId: "languages:getEncodedLanguageId",
+} as const satisfies Readonly<Record<string, string>>;
+
+"#;
+
+		let Expected = vec![(
+			"LanguagesGetEncodedLanguageID".to_string(),
+			"languages:getEncodedLanguageId".to_string(),
+		)];
+
+		assert_eq!(
+			CompareAliasedSource(Fixture, &Expected, ALIASES),
+			Outcome::Agree
 		);
+
+		match CompareAliasedSource(Fixture, &Expected, &[]) {
+			Outcome::Drift(Drift) => {
+				assert_eq!(
+					Drift.OnlyInRust,
+					vec!["LanguagesGetEncodedLanguageID"]
+				);
+
+				assert_eq!(
+					Drift.OnlyInTypeScript,
+					vec!["LanguagesGetEncodedLanguageId"]
+				);
+			},
+
+			Other => panic!("expected undeclared-alias drift, got {Other:?}"),
+		}
+	}
+
+	/// A duplicate property on either side is a mismatch, not a silent win for
+	/// whichever occurrence is read last.
+	#[test]
+	fn WitnessDetectsADuplicate() {
+		let Fixture = r#"
+export default {
+	A: "wire:a",
+
+	A: "wire:a",
+} as const satisfies Readonly<Record<string, string>>;
+
+"#;
+
+		let Expected = vec![("A".to_string(), "wire:a".to_string())];
+
+		match CompareSource(Fixture, &Expected) {
+			Outcome::Drift(Drift) => {
+				assert_eq!(Drift.Mismatched.len(), 1);
+
+				assert_eq!(Drift.Mismatched[0].0, "A");
+			},
+
+			Other => panic!("expected drift, got {Other:?}"),
+		}
+	}
+
+	/// A mirror that was never read is `NotEvaluated`, not `Agree`.
+	#[test]
+	fn WitnessReportsAbsenceAsNotEvaluated() {
+		use std::path::PathBuf;
+
+		let Missing = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+			.join("../Wind/Source/IPC/ThisFileDoesNotExist.ts");
+
+		match Compare(&Missing, &Declared()) {
+			Outcome::NotEvaluated { Reason } => {
+				assert!(Reason.contains("ThisFileDoesNotExist.ts"), "{Reason}");
+			},
+
+			Other => panic!("expected NotEvaluated, got {Other:?}"),
+		}
 	}
 
 	/// The scraper must not turn a comment into a channel. Proves the

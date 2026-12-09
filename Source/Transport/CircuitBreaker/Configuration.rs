@@ -28,3 +28,55 @@ impl Default for Struct {
 		}
 	}
 }
+
+/// Project the shared transport configuration onto the breaker view.
+///
+/// `Transport::Config` owns the failure threshold and reset timeout; this type
+/// is the breaker's view of them. `SuccessThreshold` has no shared field, so it
+/// keeps its own default.
+impl From<&super::super::Config::Struct> for Struct {
+	fn from(Config:&super::super::Config::Struct) -> Self {
+		Self {
+			FailureThreshold:Config.CircuitBreakerFailureThreshold,
+
+			ResetTimeout:Config.CircuitBreakerResetTimeout,
+
+			SuccessThreshold:Self::default().SuccessThreshold,
+		}
+	}
+}
+
+#[cfg(test)]
+mod Tests {
+
+	use std::time::Duration;
+
+	use super::Struct;
+	use crate::Transport::Config;
+
+	#[test]
+	fn ProjectsTheSharedConfiguration() {
+		let Shared = Config::Struct::default()
+			.WithCircuitBreakerThreshold(9)
+			.WithCircuitBreakerResetTimeout(Duration::from_secs(15));
+
+		let View = Struct::from(&Shared);
+
+		assert_eq!(View.FailureThreshold, 9);
+
+		assert_eq!(View.ResetTimeout, Duration::from_secs(15));
+
+		assert_eq!(View.SuccessThreshold, 2);
+	}
+
+	#[test]
+	fn DefaultsAgreeWithTheSharedDefaults() {
+		let View = Struct::from(&Config::Struct::default());
+
+		let Fallback = Struct::default();
+
+		assert_eq!(View.FailureThreshold, Fallback.FailureThreshold);
+
+		assert_eq!(View.ResetTimeout, Fallback.ResetTimeout);
+	}
+}

@@ -7,6 +7,9 @@
 
 use std::{future::Future, pin::Pin, sync::Arc};
 
+/// A one-shot action that consumes its arguments and cannot be replayed.
+pub mod Once;
+
 /// An action encapsulates an asynchronous operation as a first-class value.
 ///
 /// Contains a closure that, when provided with its required capability

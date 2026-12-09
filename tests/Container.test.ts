@@ -1,0 +1,179 @@
+/**
+ * Container - registration, resolution and failure rules.
+ *
+ * Every case here is a rule the container states: identical registration is
+ * idempotent, a conflicting one is refused, a cycle is named, a declared
+ * dependency must exist, a thenable is refused, and `has` never constructs.
+ */
+
+import { describe, expect, it } from "vitest";
+
+import {
+	createContainer,
+	createMutableContainer,
+	createToken,
+} from "../Source/Container.js";
+
+describe("Container", () => {
+	it("treats an identical re-registration as idempotent", () => {
+		const Token = createToken<number>("Idempotent");
+
+		const container = createContainer();
+
+		const factory = () => 1;
+
+		container.register(Token, factory);
+
+		expect(() => container.register(Token, factory)).not.toThrow();
+
+		expect(container.get(Token)).toBe(1);
+	});
+
+	it("refuses a conflicting registration", () => {
+		const Token = createToken<number>("Conflict");
+
+		const container = createContainer();
+
+		container.register(Token, () => 1);
+
+		expect(() => container.register(Token, () => 2)).toThrow(/already/);
+	});
+
+	it("names a resolution cycle", () => {
+		const A = createToken<number>("CycleA");
+
+		const B = createToken<number>("CycleB");
+
+		const container = createContainer();
+
+		container.register(A, () => container.get(B) + 1);
+
+		container.register(B, () => container.get(A) + 1);
+
+		expect(() => container.get(A)).toThrow(/cycle/);
+	});
+
+	it("refuses a declared dependency that is not registered", () => {
+		const Missing = createToken<number>("MissingDep");
+
+		const Dependent = createToken<number>("Dependent");
+
+		const container = createContainer();
+
+		container.register(Dependent, () => 1, { deps: [Missing] });
+
+		expect(() => container.get(Dependent)).toThrow(
+			/unregistered dependency/,
+		);
+	});
+
+	it("refuses a thenable factory without promising an async build", () => {
+		const Token = createToken<Promise<number>>("Thenable");
+
+		const container = createContainer();
+
+		container.register(
+			Token,
+
+			() => Promise.resolve(1) as unknown as Promise<number>,
+		);
+
+		expect(() => container.get(Token)).toThrow(/thenable/);
+
+		expect(() => container.get(Token)).not.toThrow(/build\(\)/);
+	});
+
+	it("freezes registration but keeps resolution working", () => {
+		const Token = createToken<number>("Frozen");
+
+		const container = createContainer();
+
+		container.register(Token, () => 7);
+
+		container.freeze();
+
+		expect(() => container.register(Token, () => 8)).toThrow(/frozen/);
+
+		expect(container.get(Token)).toBe(7);
+	});
+
+	it("has() reports registration without constructing", () => {
+		const Token = createToken<number>("Probe");
+
+		let Calls = 0;
+
+		const container = createContainer();
+
+		container.register(Token, () => {
+			Calls += 1;
+
+			return 1;
+		});
+
+		expect(container.has(Token)).toBe(true);
+
+		expect(Calls).toBe(0);
+	});
+});
+
+describe("Mutable container", () => {
+	it("overrides a base service lazily", () => {
+		const Token = createToken<number>("Overridden");
+
+		let BaseCalls = 0;
+
+		let OverrideCalls = 0;
+
+		const base = createContainer();
+
+		base.register(Token, () => {
+			BaseCalls += 1;
+
+			return 1;
+		});
+
+		const container = createMutableContainer(base);
+
+		container.register(Token, () => {
+			OverrideCalls += 1;
+
+			return 2;
+		});
+
+		expect(OverrideCalls).toBe(0);
+
+		expect(container.get(Token)).toBe(2);
+
+		expect(OverrideCalls).toBe(1);
+
+		expect(BaseCalls).toBe(0);
+	});
+
+	it("resolves an override dependency from the base container", () => {
+		const Dependency = createToken<number>("BaseDep");
+
+		const Service = createToken<number>("OverriddenService");
+
+		const base = createContainer();
+
+		base.register(Dependency, () => 10);
+
+		const container = createMutableContainer(base);
+
+		container.register(Service, () => 5, { deps: [Dependency] });
+
+		expect(container.get(Service)).toBe(5);
+	});
+
+	it("falls through to the base for an unoverridden token", () => {
+		const Token = createToken<number>("BaseOnly");
+
+		const base = createContainer();
+
+		base.register(Token, () => 3);
+
+		const container = createMutableContainer(base);
+
+		expect(container.get(Token)).toBe(3);
+	});
+});

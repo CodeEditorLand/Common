@@ -34,8 +34,12 @@ pub struct Struct {
 	/// Total bytes received (compressed size if compression enabled).
 	pub BytesReceived:u64,
 
-	/// Counter for circuit breaker state changes.
-	pub CircuitBreakerState:u32,
+	/// Current circuit-breaker state.
+	///
+	/// Typed, not a packed integer: a fresh metrics container reports `Closed`
+	/// (the state a new transport is in), and the field cannot carry an
+	/// undocumented high half.
+	pub CircuitBreakerState:Breaker::Enum,
 
 	/// Histogram of request latencies in milliseconds (p50, p95, p99).
 	/// Stored as (count, sum, sum of squares) for online variance calculation.
@@ -114,16 +118,52 @@ impl Struct {
 
 	/// Updates the circuit breaker state.
 	pub fn SetCircuitBreakerState(&mut self, State:Breaker::Enum) {
-		let StateCode = match State {
-			Breaker::Enum::Closed => 1,
+		self.CircuitBreakerState = State;
+	}
 
-			Breaker::Enum::Open => 0,
+	/// The current circuit-breaker state.
+	pub fn CircuitBreaker(&self) -> Breaker::Enum { self.CircuitBreakerState }
+}
 
-			Breaker::Enum::HalfOpen => 2,
-		};
+#[cfg(test)]
+mod Tests {
 
-		let OldState = self.CircuitBreakerState;
+	use super::{Breaker, Struct};
 
-		self.CircuitBreakerState = (OldState & 0xFFFF_0000) | StateCode as u32;
+	/// A new metrics container must not claim the breaker is open: the state a
+	/// new transport is in is `Closed`.
+	#[test]
+	fn DefaultsToClosed() {
+		assert_eq!(Struct::New().CircuitBreaker(), Breaker::Enum::Closed);
+	}
+
+	#[test]
+	fn StateIsTyped() {
+		let mut Metrics = Struct::New();
+
+		Metrics.SetCircuitBreakerState(Breaker::Enum::Open);
+
+		assert_eq!(Metrics.CircuitBreaker(), Breaker::Enum::Open);
+
+		Metrics.SetCircuitBreakerState(Breaker::Enum::HalfOpen);
+
+		assert_eq!(Metrics.CircuitBreaker(), Breaker::Enum::HalfOpen);
+
+		Metrics.SetCircuitBreakerState(Breaker::Enum::Closed);
+
+		assert_eq!(Metrics.CircuitBreaker(), Breaker::Enum::Closed);
+	}
+
+	/// `Reset` returns the breaker state to the initial one, not to a stale
+	/// value.
+	#[test]
+	fn ResetClearsTheState() {
+		let mut Metrics = Struct::New();
+
+		Metrics.SetCircuitBreakerState(Breaker::Enum::Open);
+
+		Metrics.Reset();
+
+		assert_eq!(Metrics.CircuitBreaker(), Breaker::Enum::Closed);
 	}
 }

@@ -542,7 +542,6 @@ Element/Common/
 │   └── GitHub/
 │       ├── Architecture.md              # Internal architecture overview
 │       └── DeepDive.md                  # ActionEffect system deep dive
-├── build.rs                             # Cargo build script
 ├── Cargo.toml
 ├── CHANGELOG.md
 ├── LICENSE

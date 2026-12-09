@@ -147,6 +147,30 @@ impl Struct {
 			None => {},
 		}
 
+		// A present but unparseable deadline is a malformed request, not "no
+		// deadline": silently dropping it would run the request unbounded.
+		if let Some(Raw) = self.Metadata.get("timeout_ms") {
+			match Raw.parse::<u64>() {
+				Ok(0) => {
+					return Err(
+						"timeout_ms must be greater than zero".to_string()
+					);
+				},
+
+				Ok(_) => {},
+
+				Err(_) => {
+					return Err(format!("timeout_ms is not a number: {Raw}"));
+				},
+			}
+		}
+
+		if let Some(Raw) = self.Metadata.get("priority") {
+			if Raw.parse::<u32>().is_err() {
+				return Err(format!("priority is not a number: {Raw}"));
+			}
+		}
+
 		Ok(())
 	}
 }

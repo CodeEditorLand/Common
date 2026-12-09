@@ -47,6 +47,19 @@ macro_rules! DefineSkyEvents {
 
 		impl Enum {
 
+			/// The variant's own identifier.
+			///
+			/// A caller that needs the name (a log line, a diagnostic, a
+			/// generated table) reads this instead of `Debug` formatting, so
+			/// the spelling cannot be changed by a derive attribute.
+			pub fn Name(&self) -> &'static str {
+
+				match self {
+
+					$(Self::$Variant => stringify!($Variant),)*
+				}
+			}
+
 			/// Wire string produced on the Tauri event transport.
 			pub fn AsStr(&self) -> &'static str {
 
@@ -363,6 +376,16 @@ mod Tests {
 
 	use super::Enum;
 
+	/// The declaration as `(Variant, Wire)` pairs, in source order.
+	fn Declared() -> Vec<(String, String)> {
+		Enum::All()
+			.iter()
+			.map(|Variant| {
+				(Variant.Name().to_string(), Variant.AsStr().to_string())
+			})
+			.collect()
+	}
+
 	#[test]
 	fn RoundTrip() {
 		for Variant in Enum::All() {
@@ -393,52 +416,42 @@ mod Tests {
 	}
 
 	/// Guards against drift between this Rust enum and its TS mirror at
-	/// `Element/Wind/Source/IPC/SkyEvent.ts`. Both files are hand-edited,
-	/// so the test scrapes the TS registry object and asserts every wire
-	/// string here exists there, and vice versa. If this fails the two
-	/// tables disagree - add or remove from whichever side is missing.
+	/// `Element/Wind/Source/IPC/SkyEvent.ts`. Both files are hand-edited, so
+	/// the test reads the TS registry object and asserts the complete
+	/// variant-to-wire pairing, not merely that the two wire sets have the
+	/// same members: a swapped mapping has identical membership.
 	///
-	/// The scrape goes through the shared comment-aware reader in
-	/// `IPC::TypeScriptRegistry`, so prose in the TS file can quote a URI
-	/// without becoming a phantom entry.
+	/// A standalone Common checkout has no Wind sibling. That is
+	/// `NotEvaluated`, never agreement - the cross-language check did not run.
 	#[test]
 	fn RustAndTypeScriptTablesAgree() {
-		use std::{collections::HashSet, path::PathBuf};
+		use std::path::PathBuf;
 
-		use crate::IPC::TypeScriptRegistry::ScrapeTypeScriptWires;
+		use crate::IPC::TypeScriptRegistry::{CompareAliased, Outcome};
+
+		/// The one property whose TypeScript spelling differs from the Rust
+		/// variant while binding the same wire. Declared, never inferred.
+		const ALIASES:&[(&str, &str)] =
+			&[("TerminalProcessID", "TerminalProcessId")];
 
 		let TSPath = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
 			.join("../Wind/Source/IPC/SkyEvent.ts");
 
-		let Source = match std::fs::read_to_string(&TSPath) {
-			Ok(S) => S,
+		match CompareAliased(&TSPath, &Declared(), ALIASES) {
+			Outcome::Agree => {},
 
-			// In packaging contexts where Wind isn't checked out alongside
-			// Common we skip the cross-check silently rather than
-			// failing - the RoundTrip / UniqueWireStrings guards above
-			// still cover the Rust side on its own.
-			Err(_) => return,
-		};
+			Outcome::NotEvaluated { Reason } => {
+				println!("NotEvaluated: {Reason}");
+			},
 
-		let TSWires:HashSet<String> =
-			ScrapeTypeScriptWires(&Source).into_iter().collect();
-
-		let RsWires:HashSet<String> =
-			Enum::All().iter().map(|V| V.AsStr().to_string()).collect();
-
-		let OnlyInRust:Vec<_> = RsWires.difference(&TSWires).collect();
-
-		let OnlyInTS:Vec<_> = TSWires.difference(&RsWires).collect();
-
-		assert!(
-			OnlyInRust.is_empty() && OnlyInTS.is_empty(),
-			"SkyEvent drift between Rust and TS ({} rust / {} ts):\n  only in \
-			 Rust: {:?}\n  only in TS:   {:?}",
-			RsWires.len(),
-			TSWires.len(),
-			OnlyInRust,
-			OnlyInTS
-		);
+			Outcome::Drift(Drift) => {
+				panic!(
+					"SkyEvent drift between Rust and TS:\n  only in Rust: \
+					 {:?}\n  only in TS:   {:?}\n  mismatched:   {:?}",
+					Drift.OnlyInRust, Drift.OnlyInTypeScript, Drift.Mismatched
+				);
+			},
+		}
 	}
 
 	/// The scraper must not turn a comment into an event. Covers `//` line

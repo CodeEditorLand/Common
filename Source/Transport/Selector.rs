@@ -21,6 +21,9 @@ use super::{
 	Type,
 };
 
+/// Hard eligibility: whether a transport can carry the request at all.
+pub mod Admission;
+
 /// Selection strategy for automatic transport selection.
 pub struct Struct {
 	/// Environment detector for auto-selection
@@ -73,6 +76,10 @@ impl Struct {
 	}
 
 	/// Selects the best transport based on context and capabilities.
+	///
+	/// Admission runs first: a transport that cannot meet a required feature is
+	/// excluded before any score is computed, so a required capability can
+	/// never be outvoted by a preference.
 	pub fn SelectBest(
 		&self,
 
@@ -81,12 +88,10 @@ impl Struct {
 		let mut Candidates = Vec::new();
 
 		for TransportKind in self.PriorityOrder.iter() {
-			if !Context.TransportAvailable(*TransportKind) {
-				continue;
-			}
+			match Admission::Fn(*TransportKind, Context) {
+				Admission::Enum::Refused(_) => continue,
 
-			if !Context.IsAllowed(*TransportKind) {
-				continue;
+				Admission::Enum::Eligible => {},
 			}
 
 			let Score = self.CalculateScore(*TransportKind, Context);
@@ -137,29 +142,9 @@ impl Struct {
 
 		let Requirements = Context.Requirements();
 
-		if Requirements.StreamingRequired {
-			match TransportKind {
-				Type::Enum::gRPC => Score += 30.0,
-
-				Type::Enum::WASM => Score += 20.0,
-
-				Type::Enum::IPC => Score -= 20.0,
-
-				Type::Enum::Unknown => {},
-			}
-		}
-
-		if Requirements.CrossNetwork {
-			match TransportKind {
-				Type::Enum::gRPC => Score += 50.0,
-
-				Type::Enum::IPC => Score -= 50.0,
-
-				Type::Enum::WASM => Score += 10.0,
-
-				Type::Enum::Unknown => {},
-			}
-		}
+		// Streaming and cross-network requirements are admission rules, not
+		// score terms: a candidate that cannot meet one never reaches this
+		// function. Only preferences are ranked here.
 
 		Score += match Requirements.Performance {
 			PerformanceLevel::Enum::Critical => {
@@ -225,4 +210,69 @@ impl Struct {
 
 impl Default for Struct {
 	fn default() -> Self { Self::New() }
+}
+
+#[cfg(test)]
+mod Tests {
+
+	use super::Struct;
+	use crate::Transport::{
+		Context,
+		Environment::{Constraints, Info, Platform, Requirements},
+		Type,
+	};
+
+	fn Native(Requirements:Requirements::Struct) -> Context::Struct {
+		Context::Struct::New(
+			Info::Struct::New(Platform::Enum::MacOS, false, true, None),
+			Requirements,
+			Constraints::Struct::default(),
+		)
+		.WithAvailableTransports(vec![Type::Enum::IPC, Type::Enum::gRPC])
+	}
+
+	/// The witness from the work order: with streaming required, IPC used to
+	/// win on score (80 against 60). Admission now excludes it first, so the
+	/// only eligible candidate is gRPC.
+	#[test]
+	fn StreamingRequirementSelectsGrpc() {
+		let mut Requirements = Requirements::Struct::default();
+
+		Requirements.StreamingRequired = true;
+
+		let Selected = Struct::New()
+			.SelectBest(&Native(Requirements))
+			.expect("a candidate should be eligible");
+
+		assert_eq!(Selected, "gRPC");
+	}
+
+	/// Without a required feature, the native priority order still prefers IPC.
+	#[test]
+	fn DefaultSelectionPrefersIpcOnNative() {
+		let Selected = Struct::New()
+			.SelectBest(&Native(Requirements::Struct::default()))
+			.expect("a candidate should be eligible");
+
+		assert_eq!(Selected, "IPC");
+	}
+
+	/// Every candidate refused is an error, not a silent default.
+	#[test]
+	fn NoEligibleCandidateIsAnError() {
+		let mut Constraints = Constraints::Struct::default();
+
+		Constraints
+			.ForbiddenTransports
+			.extend([Type::Enum::IPC, Type::Enum::gRPC]);
+
+		let Context = Context::Struct::New(
+			Info::Struct::New(Platform::Enum::MacOS, false, true, None),
+			Requirements::Struct::default(),
+			Constraints,
+		)
+		.WithAvailableTransports(vec![Type::Enum::IPC, Type::Enum::gRPC]);
+
+		assert!(Struct::New().SelectBest(&Context).is_err());
+	}
 }

@@ -7,6 +7,9 @@
 
 use serde::{Deserialize, Serialize};
 
+/// The checked translation to the internal `ConfigurationScope` numbering.
+pub mod Mapping;
+
 /// An enum that describes the scope of a configuration value, as typically
 /// defined in an extension's `package.json` manifest.
 /// This determines where the setting can be configured by a user (e.g., in

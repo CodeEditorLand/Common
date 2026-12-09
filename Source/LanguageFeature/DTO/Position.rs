@@ -7,6 +7,9 @@
 
 use serde::{Deserialize, Serialize};
 
+/// The checked UTF-16/UTF-8 column conversion.
+pub mod Coordinate;
+
 /// A serializable struct representing a position in a text document,
 
 /// consisting of a line number and a column number. This is a fundamental

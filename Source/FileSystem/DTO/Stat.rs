@@ -6,6 +6,10 @@
 
 use serde::{Deserialize, Serialize};
 
+/// The declared transfer to the native `IStat` shape: field names, units and
+/// loss.
+pub mod Mapping;
+
 /// A serializable struct that represents metadata for a filesystem entry.
 /// This DTO is returned by the `StatFile` effect and is analogous to VS Code's
 /// `FileStat` interface, providing essential information like file type, size,

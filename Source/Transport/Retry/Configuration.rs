@@ -33,3 +33,69 @@ impl Default for Struct {
 		}
 	}
 }
+
+/// Project the shared transport configuration onto the retry view.
+///
+/// `Transport::Config` is the one place the numbers are declared; this type is
+/// the retry strategy's view of them. The defaults above remain the standalone
+/// fallback, so a caller that has no `Config` still gets a usable policy.
+impl From<&super::super::Config::Struct> for Struct {
+	fn from(Config:&super::super::Config::Struct) -> Self {
+		Self {
+			MaximumAttempts:Config.MaximumRetries,
+
+			BaseDelay:Config.RetryBaseDelay,
+
+			MaximumDelay:Config.RetryMaximumDelay,
+
+			JitterEnabled:Config.RetryJitterEnabled,
+		}
+	}
+}
+
+#[cfg(test)]
+mod Tests {
+
+	use std::time::Duration;
+
+	use super::Struct;
+	use crate::Transport::Config;
+
+	/// The shared configuration is the authority; this view must not restate a
+	/// different number.
+	#[test]
+	fn ProjectsTheSharedConfiguration() {
+		let Shared = Config::Struct::default()
+			.WithMaximumRetries(7)
+			.WithRetryBaseDelay(Duration::from_millis(250))
+			.WithRetryMaximumDelay(Duration::from_secs(4))
+			.WithRetryJitter(false);
+
+		let View = Struct::from(&Shared);
+
+		assert_eq!(View.MaximumAttempts, 7);
+
+		assert_eq!(View.BaseDelay, Duration::from_millis(250));
+
+		assert_eq!(View.MaximumDelay, Duration::from_secs(4));
+
+		assert!(!View.JitterEnabled);
+	}
+
+	#[test]
+	fn DefaultsAgreeWithTheSharedDefaults() {
+		let Shared = Config::Struct::default();
+
+		let View = Struct::from(&Shared);
+
+		let Fallback = Struct::default();
+
+		assert_eq!(View.MaximumAttempts, Fallback.MaximumAttempts);
+
+		assert_eq!(View.BaseDelay, Fallback.BaseDelay);
+
+		assert_eq!(View.MaximumDelay, Fallback.MaximumDelay);
+
+		assert_eq!(View.JitterEnabled, Fallback.JitterEnabled);
+	}
+}

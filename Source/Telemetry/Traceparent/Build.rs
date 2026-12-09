@@ -1,34 +1,21 @@
 //! # Telemetry::Traceparent::Build: build an outgoing header
 //!
-//! Same trace ID across the whole process; a fresh span ID per call.
+//! The trace ID is the exporter's process trace ID, so a header and a span
+//! name the same trace. The span ID is a fresh random value per call.
 //!
-//! Implementation detail: `FreshSpanID` is used by `Fn` alone.
+//! ## Why random
+//!
+//! The previous span ID hashed the thread id and the clock, which is
+//! deterministic and repeats under the same inputs. A span ID only needs to be
+//! unique, and `rand` is already a declared dependency.
 //!
 //! Exports: `Fn`.
 
-use std::{
-	collections::hash_map::DefaultHasher,
-	hash::{Hash, Hasher},
-	time::{SystemTime, UNIX_EPOCH},
-};
-
+use crate::Telemetry::EmitOTLPSpan;
 use super::{Sampled, TraceID, Version};
 
-fn FreshSpanID() -> String {
-	let mut H = DefaultHasher::new();
-
-	std::thread::current().id().hash(&mut H);
-
-	match SystemTime::now().duration_since(UNIX_EPOCH) {
-		Ok(D) => {
-			D.as_nanos().hash(&mut H);
-		},
-
-		Err(_) => {},
-	}
-
-	format!("{:016x}", H.finish())
-}
+/// A fresh nonzero span identifier for one crossing.
+fn FreshSpanID() -> String { format!("{:016x}", EmitOTLPSpan::Rand::Fn()) }
 
 /// Build a W3C `traceparent` header value for an outgoing crossing.
 ///
@@ -40,4 +27,36 @@ pub fn Fn() -> String {
 	let SpanID = FreshSpanID();
 
 	format!("{}-{}-{}-{}", Version::Const, TraceID, SpanID, Sampled::Const)
+}
+
+#[cfg(test)]
+mod Tests {
+
+	use super::Fn;
+
+	#[test]
+	fn UsesAFreshSpanID() {
+		let First = Fn();
+
+		let mut Different = false;
+
+		for _ in 0..8 {
+			if Fn() != First {
+				Different = true;
+			}
+		}
+
+		assert!(Different, "span IDs repeated across calls");
+	}
+
+	#[test]
+	fn SpanIDIsNotZero() {
+		let Header = Fn();
+
+		let Parts:Vec<&str> = Header.split('-').collect();
+
+		assert_eq!(Parts.len(), 4);
+
+		assert!(Parts[2].chars().any(|Character| Character != '0'));
+	}
 }

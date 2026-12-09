@@ -232,6 +232,9 @@ impl Struct {
 
 	/// Gets the effective retry delay for a given attempt number, considering
 	/// jitter.
+	///
+	/// The configured maximum is a hard ceiling: jitter may shorten a delay,
+	/// never push it past the cap.
 	pub fn EffectiveRetryDelay(&self, Attempt:u32) -> Duration {
 		let Multiplier = 1u32.checked_shl(Attempt.min(30)).unwrap_or(u32::MAX);
 
@@ -259,6 +262,12 @@ impl Struct {
 				.max(1.0) as u64;
 
 			Delay = Duration::from_millis(AdjustedMilliseconds);
+		}
+
+		// Apply the cap after jitter as well: a positive jitter term must not
+		// turn a bounded backoff into an unbounded one.
+		if Delay > self.RetryMaximumDelay {
+			Delay = self.RetryMaximumDelay;
 		}
 
 		Delay
@@ -359,6 +368,52 @@ mod Tests {
 		assert_eq!(
 			Configuration.EffectiveRetryDelay(10),
 			Duration::from_secs(10)
+		);
+	}
+
+	/// Jitter is a fraction of the delay, and it must never lift the result
+	/// above the configured ceiling. The pre-fix code capped first and applied
+	/// jitter afterwards, so a saturated backoff could exceed the maximum by up
+	/// to 25 percent.
+	#[test]
+	fn JitterNeverExceedsTheCap() {
+		let Maximum = Duration::from_secs(10);
+
+		let Configuration = Struct::default()
+			.WithRetryBaseDelay(Maximum)
+			.WithRetryMaximumDelay(Maximum)
+			.WithRetryJitter(true);
+
+		for Attempt in [0, 1, 4, 10, 30] {
+			for _ in 0..64 {
+				let Delay = Configuration.EffectiveRetryDelay(Attempt);
+
+				assert!(
+					Delay <= Maximum,
+					"attempt {Attempt} produced {Delay:?} above the \
+					 {Maximum:?} cap"
+				);
+
+				assert!(
+					!Delay.is_zero(),
+					"attempt {Attempt} produced a zero delay"
+				);
+			}
+		}
+	}
+
+	/// A maximum below the base delay is still the ceiling: the delay is
+	/// clamped before any jitter is applied.
+	#[test]
+	fn MaximumBelowBaseStillWins() {
+		let Configuration = Struct::default()
+			.WithRetryBaseDelay(Duration::from_secs(30))
+			.WithRetryMaximumDelay(Duration::from_secs(2))
+			.WithRetryJitter(false);
+
+		assert_eq!(
+			Configuration.EffectiveRetryDelay(0),
+			Duration::from_secs(2)
 		);
 	}
 }

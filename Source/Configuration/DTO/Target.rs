@@ -7,6 +7,10 @@
 
 use serde::{Deserialize, Serialize};
 
+/// The checked translation to the two upstream `ConfigurationTarget`
+/// numberings.
+pub mod Mapping;
+
 /// An enum that defines the target level for a configuration update. This tells
 /// the `Provider::Trait` which `settings.json` file or memory layer to
 /// modify when a setting is changed.
