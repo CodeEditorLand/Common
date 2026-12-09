@@ -53,6 +53,7 @@ describe("Async.abortable", () => {
 
 		const Result = await Async.abortable(
 			Async.succeed(7),
+
 			Controller.signal,
 		);
 
@@ -87,6 +88,7 @@ describe("Async.abortable", () => {
 
 		const Result = await Async.abortable(
 			Async.succeed(7),
+
 			Controller.signal,
 		);
 

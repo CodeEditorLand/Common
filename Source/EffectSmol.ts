@@ -135,6 +135,7 @@ const abortable = async <T, E extends string>(
 	if (signal.aborted)
 		return fail(
 			"Aborted",
+
 			"signal was already aborted",
 		) as AsyncErr<"Aborted">;
 
