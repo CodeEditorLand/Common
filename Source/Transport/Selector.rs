@@ -235,7 +235,7 @@ mod Tests {
 	/// win on score (80 against 60). Admission now excludes it first, so the
 	/// only eligible candidate is gRPC.
 	#[test]
-	fn StreamingRequirementSelectsGRPC() {
+	fn StreamingRequirementSelectsgRPC() {
 		let mut Requirements = Requirements::Struct::default();
 
 		Requirements.StreamingRequired = true;
