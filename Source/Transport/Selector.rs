@@ -249,7 +249,7 @@ mod Tests {
 
 	/// Without a required feature, the native priority order still prefers IPC.
 	#[test]
-	fn DefaultSelectionPrefersIpcOnNative() {
+	fn DefaultSelectionPrefersIPCOnNative() {
 		let Selected = Struct::New()
 			.SelectBest(&Native(Requirements::Struct::default()))
 			.expect("a candidate should be eligible");

@@ -383,11 +383,11 @@ mod Test {
 		let mut Registry = Struct::New();
 
 		Registry
-			.Register("zeta".to_string(), Arc::new(MockIpc::New()))
+			.Register("zeta".to_string(), Arc::new(MockIPC::New()))
 			.expect("register zeta");
 
 		Registry
-			.Register("alpha".to_string(), Arc::new(MockIpc::New()))
+			.Register("alpha".to_string(), Arc::new(MockIPC::New()))
 			.expect("register alpha");
 
 		let Context = Context::Struct::New(
@@ -423,14 +423,14 @@ mod Test {
 
 	/// An IPC-kind mock, used to prove kind-to-instance resolution.
 	#[derive(Debug, Clone)]
-	struct MockIpc;
+	struct MockIPC;
 
-	impl MockIpc {
+	impl MockIPC {
 		fn New() -> Self { Self }
 	}
 
 	#[async_trait]
-	impl StrategyTrait for MockIpc {
+	impl StrategyTrait for MockIPC {
 		async fn Connect(&mut self) -> Result<(), Error::Struct> { Ok(()) }
 
 		async fn Disconnect(&mut self) -> Result<(), Error::Struct> { Ok(()) }

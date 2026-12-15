@@ -161,7 +161,7 @@ mod Tests {
 	}
 
 	#[test]
-	fn CrossNetworkExcludesIpc() {
+	fn CrossNetworkExcludesIPC() {
 		let mut Requirements = Requirements::Struct::default();
 
 		Requirements.CrossNetwork = true;
