@@ -47,7 +47,7 @@ autobenches = false
 autobins = false
 autoexamples = false
 autotests = false
-description = "Common 🧑🏻🏭"
+description = "Common 🧑🏻‍🏭"
 edition = "2024"
 include = [
 	"Configuration/Source/**/*",
