@@ -898,18 +898,19 @@ export default {
 	/// whichever occurrence is read last.
 	#[test]
 	fn WitnessDetectsADuplicate() {
-		let Fixture = r#"
+		let Expected = vec![("A".to_string(), "wire:a".to_string())];
+
+		match CompareSource(
+			r#"
 export default {
 	A: "wire:a",
 
 	A: "wire:a",
 } as const satisfies Readonly<Record<string, string>>;
 
-"#;
-
-		let Expected = vec![("A".to_string(), "wire:a".to_string())];
-
-		match CompareSource(Fixture, &Expected) {
+"#,
+			&Expected,
+		) {
 			Outcome::Drift(Drift) => {
 				assert_eq!(Drift.Mismatched.len(), 1);
 
@@ -942,7 +943,8 @@ export default {
 	/// comment that quotes a wire string in backticks.
 	#[test]
 	fn ScraperIgnoresCommentedOutChannels() {
-		let Fixture = r#"
+		let Wires = ScrapeTypeScriptWires(
+			r#"
 // Header prose that quotes a wire: `"header:example"` is not a channel.
 export default {
 	// RetiredChannel: "retired:channel",
@@ -951,9 +953,8 @@ export default {
 	LiveChannel: "live:channel",
 } as const satisfies Readonly<Record<string, string>>;
 
-"#;
-
-		let Wires = ScrapeTypeScriptWires(Fixture);
+"#,
+		);
 
 		assert_eq!(
 			Wires,
