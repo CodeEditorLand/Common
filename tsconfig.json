@@ -1,12 +1,11 @@
 {
 	"compilerOptions": {
-		"baseUrl": "./",
 		"declarationMap": true,
 		"emitDeclarationOnly": true,
 		"lib": ["ESNext"],
 		"outDir": "Target",
 		"paths": {
-			"@Function/*": ["TypeScript/Function/*"]
+			"@Function/*": ["./TypeScript/Function/*"]
 		},
 		"rootDir": "./TypeScript",
 		"types": ["@cloudflare/workers-types/experimental", "@types/node"],
