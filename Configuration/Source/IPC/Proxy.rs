@@ -10,7 +10,6 @@ use std::sync::Arc;
 
 use serde_json::Value;
 
-
 use super::Provider;
 use crate::{Effect::Action, Error::Common};
 
@@ -52,7 +51,10 @@ pub fn Fn(
 				})?
 				.to_string();
 
-			let ParametersValue = (CallDataClone).get("Parameters").cloned().unwrap_or(::serde_json::Value::Null);
+			let ParametersValue = (CallDataClone)
+				.get("Parameters")
+				.cloned()
+				.unwrap_or(::serde_json::Value::Null);
 
 			// A default timeout here; a real implementation might make this
 			// configurable by extracting it from the CallData payload.
