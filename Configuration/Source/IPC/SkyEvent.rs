@@ -1,6 +1,6 @@
 //! # Sky Event Registry - single source of truth for Mountain → Sky/Wind events
 //!
-//! Mountain emits Tauri events on `sky://…` URIs to notify the webview of
+//! Mountain emits Tauri events on `sky://...` URIs to notify the webview of
 //! state changes that don't originate from a Wind-initiated `invoke` call.
 //! Historically each emit site used a free-text string literal and each Wind
 //! listener matched against its own free-text string - drift was invisible
@@ -338,7 +338,7 @@ DefineSkyEvents! {
 
 	// --- Webview ---
 	// Canonical form is kebab-case (`sky://webview/post-message`,
-	// `sky://webview/set-html`). The `…CamelCase` aliases existed because
+	// `sky://webview/set-html`). The `...CamelCase` aliases existed because
 	// mod.rs emitted `sky://webview/postMessage` / `sky://webview/setHtml`
 	// inline; those emit sites have been migrated to the enum so Sky only
 	// ever sees the kebab-case form.
