@@ -17,12 +17,12 @@ pub fn Fn() {
 
 	let EventName = format!("land:{}:session:start", TierStr);
 
-	let Pid = format!("{}", std::process::id());
+	let PID = format!("{}", std::process::id());
 
 	Capture::Event::Fn(
 		&EventName,
 		Some(vec![
-			("pid", Pid.as_str()),
+			("pid", PID.as_str()),
 			("os", std::env::consts::OS),
 			("arch", std::env::consts::ARCH),
 		]),

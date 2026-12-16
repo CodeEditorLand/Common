@@ -89,7 +89,7 @@ mod Tests {
 	use super::{FromUtf8, FromUtf16};
 
 	#[test]
-	fn AsciiIsIdentical() {
+	fn ASCIIIsIdentical() {
 		for Column in 0..=3 {
 			assert_eq!(FromUtf16("abc", Column), Some(Column));
 

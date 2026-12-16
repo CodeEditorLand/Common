@@ -178,7 +178,7 @@ mod Tests {
 	}
 
 	#[test]
-	fn CrossProcessExcludesWasm() {
+	fn CrossProcessExcludesWASM() {
 		let mut Requirements = Requirements::Struct::default();
 
 		Requirements.CrossProcess = true;
