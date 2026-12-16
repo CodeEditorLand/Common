@@ -29,7 +29,6 @@
 
 use std::{collections::BTreeMap, path::Path};
 
-use FactoryMacro::T;
 
 /// Remove `//` line comments and `/* ... */` block comments from TypeScript
 /// source while leaving string literals untouched.

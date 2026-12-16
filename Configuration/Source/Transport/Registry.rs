@@ -4,7 +4,6 @@
 
 use std::{collections::HashMap, sync::Arc, time::Duration};
 
-use FactoryMacro::T;
 
 use super::{
 	Config,

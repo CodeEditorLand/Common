@@ -66,6 +66,9 @@
 //! Schema index: `CommonLibrary` declares every context of the crate.
 
 /// Declarative effect types and runtime for composing async operations.
+#[macro_use]
+extern crate FactoryMacro;
+
 pub mod Effect;
 
 /// Capability-provider trait (dependency injection root).

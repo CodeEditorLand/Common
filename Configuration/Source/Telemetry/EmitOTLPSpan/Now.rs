@@ -7,7 +7,6 @@
 
 use std::time::{SystemTime, UNIX_EPOCH};
 
-use FactoryMacro::T;
 
 /// The current wall-clock time in nanoseconds since the Unix epoch.
 pub fn Fn() -> u64 {
