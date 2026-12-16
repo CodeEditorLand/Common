@@ -117,7 +117,7 @@ pub enum Enum {
 
 	ResourceLabelFormatter = 50,
 
-	ScmResourceGroup = 51,
+	SCMResourceGroup = 51,
 }
 
 impl fmt::Display for Enum {
@@ -144,7 +144,7 @@ mod Tests {
 
 		assert_eq!(Enum::ExternalURIOpener as u8, 44);
 
-		assert_eq!(Enum::ScmResourceGroup as u8, 51);
+		assert_eq!(Enum::SCMResourceGroup as u8, 51);
 	}
 
 	/// Two variants rename on the wire because the upstream spelling differs

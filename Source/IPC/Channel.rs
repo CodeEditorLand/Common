@@ -553,11 +553,11 @@ DefineChannels! {
 	TreeVisibilityChanged                         => "tree:visibilityChanged",
 
 	// --- SCM (Source Control Management) ---
-	ScmCreateSourceControl                        => "scm:createSourceControl",
+	SCMCreateSourceControl                        => "scm:createSourceControl",
 
-	ScmGetSourceControls                          => "scm:getSourceControls",
+	SCMGetSourceControls                          => "scm:getSourceControls",
 
-	ScmSetActiveProvider                          => "scm:setActiveProvider",
+	SCMSetActiveProvider                          => "scm:setActiveProvider",
 
 	// --- Debug ---
 	DebugStartDebugging                           => "debug:startDebugging",

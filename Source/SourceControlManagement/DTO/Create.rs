@@ -26,7 +26,7 @@ pub struct Struct {
 	pub RootURI:Url,
 
 	/// Caller-supplied provider handle. Cocoon uses a process-local
-	/// sequential allocator (`NextProviderHandle()` in `ScmNamespace.ts`)
+	/// sequential allocator (`NextProviderHandle()` in `SCMNamespace.ts`)
 	/// and includes the same handle on every subsequent
 	/// `register_scm_resource_group` / `update_scm_group` /
 	/// `unregister_scm_provider` notification. When present, Mountain MUST
