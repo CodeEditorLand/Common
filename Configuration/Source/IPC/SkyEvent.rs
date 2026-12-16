@@ -461,7 +461,8 @@ mod Tests {
 	fn ScraperIgnoresCommentedOutEvents() {
 		use crate::IPC::TypeScriptRegistry::ScrapeTypeScriptWires;
 
-		let Fixture = r#"
+		let Wires = ScrapeTypeScriptWires(
+			r#"
 // Header prose that quotes a URI: `"header:example"` is not an event.
 export default {
 	// RetiredEvent: "sky://retired/event",
@@ -473,9 +474,8 @@ export default {
 	 */
 	LiveEvent: "sky://live/event",
 } as const satisfies Readonly<Record<string, `sky://${string}`>>;
-"#;
-
-		let Wires = ScrapeTypeScriptWires(Fixture);
+"#,
+		);
 
 		assert_eq!(
 			Wires,
