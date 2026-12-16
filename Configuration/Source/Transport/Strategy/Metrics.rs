@@ -85,8 +85,9 @@ impl Struct {
 			return None;
 		}
 
-		let StandardDeviation =
-			((SumSquared / Count as f64) - (Mean * Mean)).sqrt();
+		let Variance = (SumSquared / Count as f64) - (Mean * Mean);
+
+		let StandardDeviation = Variance.sqrt();
 
 		Some(Mean + 1.645 * StandardDeviation)
 	}

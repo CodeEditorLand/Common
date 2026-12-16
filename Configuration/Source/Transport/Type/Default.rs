@@ -12,7 +12,11 @@ pub struct Struct;
 
 impl Struct {
 	/// Lists all available transports (static convenience method).
-	pub fn ListAvailable() -> Vec<Enum> { Struct.ListAvailableTransports() }
+	pub fn ListAvailable() -> Vec<Enum> {
+		let Instance = Struct;
+
+		Instance.ListAvailableTransports()
+	}
 }
 
 impl Detector::Trait for Struct {

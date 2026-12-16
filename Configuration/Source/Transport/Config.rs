@@ -253,10 +253,12 @@ impl Struct {
 				.map(|Duration| Duration.subsec_nanos())
 				.unwrap_or(0);
 
+			let JitterFraction = (Nanoseconds % 1000) as f64 / 500.0 - 1.0;
+
 			let JitterAmount = Delay.as_millis() as f64 * 0.25;
 
 			let AdjustedMilliseconds = (Delay.as_millis() as f64
-				+ ((Nanoseconds % 1000) as f64 / 500.0 - 1.0) * JitterAmount)
+				+ JitterFraction * JitterAmount)
 				.max(1.0) as u64;
 
 			Delay = Duration::from_millis(AdjustedMilliseconds);

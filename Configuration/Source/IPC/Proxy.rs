@@ -58,13 +58,14 @@ pub fn Fn(
 
 			// A default timeout here; a real implementation might make this
 			// configurable by extracting it from the CallData payload.
+			let DefaultTimeoutMilliseconds = 30000;
 
 			Capability
 				.SendRequestToSideCar(
 					TargetIdentifierClone,
 					MethodString,
 					ParametersValue,
-					30000,
+					DefaultTimeoutMilliseconds,
 				)
 				.await
 		})

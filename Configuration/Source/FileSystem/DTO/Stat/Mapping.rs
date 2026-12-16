@@ -139,10 +139,7 @@ mod Tests {
 	/// A new field on the DTO must force a mapping decision.
 	#[test]
 	fn EveryDtoFieldIsMapped() {
-		// The struct is the source of the field count; this test fails to
-		// compile if a field is renamed and fails at run time if one is added
-		// without a mapping row.
-		let _ = &Struct {
+		let Dto = Struct {
 			FileType:0,
 
 			CreationTime:0,
@@ -153,6 +150,11 @@ mod Tests {
 
 			Permissions:None,
 		};
+
+		// The struct is the source of the field count; this test fails to
+		// compile if a field is renamed and fails at run time if one is added
+		// without a mapping row.
+		let _ = &Dto;
 
 		let Names:Vec<&str> = C!(Mapped(FIELDS, |Field| Field.Common));
 
