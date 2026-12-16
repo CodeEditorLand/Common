@@ -32,7 +32,7 @@ default = []
 [lib]
 crate-type = ["rlib"]
 name = "CommonLibrary"
-path = "Source/Library.rs"
+path = "Configuration/Source/Library.rs"
 
 [package]
 autobenches = false
@@ -42,7 +42,7 @@ autotests = false
 description = "Common 🧑🏻‍🏭"
 edition = "2024"
 include = [
-	"Source/**/*",
+	"Configuration/Source/**/*",
 	"LICENSE",
 	"README.md",
 	"CHANGELOG.md",

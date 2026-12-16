@@ -8,7 +8,7 @@
 
 import { describe, expect, it } from "vitest";
 
-import { Async } from "../Source/EffectSmol.js";
+import { Async } from "../Configuration/Source/EffectSmol.js";
 
 describe("Async.timeout", () => {
 	it("settles with Timeout when the operation is slower", async () => {

@@ -19,7 +19,7 @@
 	"license": "SEE LICENSE IN LICENSE",
 	"private": false,
 	"scripts": {
-		"prepublishOnly": "Build 'Source/**/*.ts'",
+		"prepublishOnly": "Build 'Configuration/Source/**/*.ts'",
 		"test": "vitest run",
 		"type-check": "tsc --noEmit -p tsconfig.json"
 	},

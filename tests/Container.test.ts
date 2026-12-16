@@ -12,7 +12,7 @@ import {
 	createContainer,
 	createMutableContainer,
 	createToken,
-} from "../Source/Container.js";
+} from "../Configuration/Source/Container.js";
 
 describe("Container", () => {
 	it("treats an identical re-registration as idempotent", () => {
