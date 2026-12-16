@@ -1,5 +1,6 @@
 [dependencies]
 FactoryMacro = { path = "../../Shared/Factory/Macro" }
+
 tauri = { workspace = true, features = [
 	"wry",
 	"tray-icon",
@@ -26,6 +27,9 @@ rand = { workspace = true }
 # `CommonLibrary::Telemetry::*`; Mountain keeps its own compile-time-baked
 # plugin in `Binary/Build/PostHogPlugin/*` for release tree-shake.
 posthog-rs = { workspace = true }
+
+[dev-dependencies]
+bbtree = { workspace = true }
 
 [features]
 default = []

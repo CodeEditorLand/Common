@@ -31,7 +31,6 @@
 //!
 //! Exports: `FIELDS`, `OBLIGATIONS`.
 
-
 /// How much of a field survives the transfer.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Loss {

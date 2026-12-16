@@ -27,8 +27,9 @@
 //! `ScrapeTypeScriptEntries` alone, so it lives here rather than at its own
 //! address.
 
-use std::{collections::BTreeMap, path::Path};
+use std::path::Path;
 
+use bbtree::unsync::BBTreeMap;
 
 /// Remove `//` line comments and `/* ... */` block comments from TypeScript
 /// source while leaving string literals untouched.
@@ -320,7 +321,7 @@ pub(crate) fn CompareAliasedSource(
 ) -> Outcome {
 	let Actual = ScrapeTypeScriptEntries(Source);
 
-	let mut Declared:BTreeMap<&str, &str> = BTreeMap::new();
+	let mut Declared:BBTreeMap<&str, &str> = BBTreeMap::new();
 
 	let mut DeclaredTwice:Vec<String> = Vec::new();
 
@@ -330,7 +331,7 @@ pub(crate) fn CompareAliasedSource(
 		}
 	}
 
-	let mut Mirrored:BTreeMap<&str, &str> = BTreeMap::new();
+	let mut Mirrored:BBTreeMap<&str, &str> = BBTreeMap::new();
 
 	let mut MirroredTwice:Vec<String> = Vec::new();
 
@@ -340,7 +341,7 @@ pub(crate) fn CompareAliasedSource(
 		}
 	}
 
-	let mut Consumed:BTreeMap<&str, ()> = BTreeMap::new();
+	let mut Consumed:BBTreeMap<&str, ()> = BBTreeMap::new();
 
 	let mut OnlyInRust:Vec<String> = Vec::new();
 
