@@ -27,7 +27,7 @@ use topcoat::{
 use crate::Template::Model::Struct as Model;
 
 /// The emoji this Element's index card leads with.
-pub const Emoji:&str = "🧑🏻🏭";
+pub const Emoji:&str = "🧑🏻‍🏭";
 
 /// Render this Element's index card.
 pub fn Template(Model:&Model) -> impl View + use<'_> {
