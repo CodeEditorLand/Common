@@ -237,7 +237,7 @@ pub(crate) fn ScrapeTypeScriptEntries(Source:&str) -> Vec<(String, String)> {
 /// Kept as the narrow reader used by the legacy tests; `Compare` reads the
 /// property pairing through `ScrapeTypeScriptEntries`.
 pub(crate) fn ScrapeTypeScriptWires(Source:&str) -> Vec<String> {
-	T!(Mapped_Into(ScrapeTypeScriptEntries(Source), |(_, Wire)| Wire))
+	C!(Mapped_Into(ScrapeTypeScriptEntries(Source), |(_, Wire)| Wire))
 }
 
 /// Why a mirror and its declaration disagree.

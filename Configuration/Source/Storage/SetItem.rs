@@ -53,9 +53,9 @@ pub fn Fn(
 
 		Box::pin(async move {
 			let IsGlobal =
-				T!(TargetObjectClone |> Key("Scope") |> Flagged |> Or(false));
+				C!(TargetObjectClone |> Key("Scope") |> Flagged |> Or(false));
 
-			let Key = T!(TargetObjectClone |> Key("Key") |> Texted)
+			let Key = C!(TargetObjectClone |> Key("Key") |> Texted)
 				.ok_or_else(|| {
 					Common::Enum::InvalidArgument {
 						ArgumentName:"TargetObject.Key".to_string(),

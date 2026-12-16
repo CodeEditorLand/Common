@@ -77,7 +77,7 @@ impl Struct {
 
 			Success:false,
 
-			Payload:T!(Payload |> Default),
+			Payload:C!(Payload |> Default),
 
 			Error:Some(Error),
 

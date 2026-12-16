@@ -157,7 +157,7 @@ mod Tests {
 		// without a mapping row.
 		let _ = &Dto;
 
-		let Names:Vec<&str> = T!(Mapped(FIELDS, |Field| Field.Common));
+		let Names:Vec<&str> = C!(Mapped(FIELDS, |Field| Field.Common));
 
 		assert_eq!(
 			Names,

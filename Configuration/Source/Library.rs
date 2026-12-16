@@ -67,7 +67,7 @@
 
 /// Declarative effect types and runtime for composing async operations.
 #[macro_use]
-extern crate FactoryMacro;
+pub mod Template;
 
 pub mod Effect;
 
