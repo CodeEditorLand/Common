@@ -21,6 +21,6 @@ use crate::{Effect::Action, Error::Common};
 pub fn Fn()
 -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, Option<String>> {
 	Action::Struct::New(Arc::new(move |Capability:Arc<dyn Provider::Trait>| {
-		Box::pin(async move { Capability.GetWorkspaceName().await })
+		Box::pin(async move { Capability.GetWorkSpaceName().await })
 	}))
 }

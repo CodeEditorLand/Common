@@ -185,7 +185,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		PositionDTO:Position::Struct,
 
 		NewName:String,
-	) -> Result<Option<Value /* WorkspaceEditDTO */>, Common::Enum>;
+	) -> Result<Option<Value /* WorkSpaceEditDTO */>, Common::Enum>;
 
 	/// Provides document symbols (outline) for the given document.
 	async fn ProvideDocumentSymbols(
@@ -195,11 +195,11 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	) -> Result<Option<Value /* Vec<DocumentSymbolDTO> */>, Common::Enum>;
 
 	/// Provides workspace symbols matching the given query.
-	async fn ProvideWorkspaceSymbols(
+	async fn ProvideWorkSpaceSymbols(
 		&self,
 
 		Query:String,
-	) -> Result<Option<Value /* Vec<WorkspaceSymbolDTO> */>, Common::Enum>;
+	) -> Result<Option<Value /* Vec<WorkSpaceSymbolDTO> */>, Common::Enum>;
 
 	/// Provides signature help at the given position.
 	async fn ProvideSignatureHelp(

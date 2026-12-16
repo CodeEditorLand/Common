@@ -48,7 +48,7 @@ pub mod ProvideReferences;
 pub mod ProvideDocumentSymbols;
 
 /// Effect constructor for providing workspace symbols.
-pub mod ProvideWorkspaceSymbols;
+pub mod ProvideWorkSpaceSymbols;
 
 /// Effect constructor for providing rename edits.
 pub mod ProvideRenameEdits;

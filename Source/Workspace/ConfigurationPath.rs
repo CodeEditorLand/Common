@@ -21,7 +21,7 @@ pub fn Fn()
 -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, Option<PathBuf>> {
 	Action::Struct::New(Arc::new(move |Capability:Arc<dyn Provider::Trait>| {
 		Box::pin(
-			async move { Capability.GetWorkspaceConfigurationPath().await },
+			async move { Capability.GetWorkSpaceConfigurationPath().await },
 		)
 	}))
 }

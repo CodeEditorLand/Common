@@ -292,7 +292,7 @@ DefineChannels! {
 
 	LabelGetURI                                   => "label:getUri",
 
-	LabelGetWorkspace                             => "label:getWorkspace",
+	LabelGetWorkSpace                             => "label:getWorkspace",
 
 	// --- Lifecycle ---
 	LifecycleAdvancePhase                         => "lifecycle:advancePhase",
@@ -486,45 +486,45 @@ DefineChannels! {
 	WorkbenchGetConfiguration                     => "workbench:getConfiguration",
 
 	// --- Workspaces ---
-	WorkspacesAddFolder                           => "workspaces:addFolder",
+	WorkSpacesAddFolder                           => "workspaces:addFolder",
 
-	WorkspacesAddRecentlyOpened                   => "workspaces:addRecentlyOpened",
+	WorkSpacesAddRecentlyOpened                   => "workspaces:addRecentlyOpened",
 
-	WorkspacesClearRecentlyOpened                 => "workspaces:clearRecentlyOpened",
+	WorkSpacesClearRecentlyOpened                 => "workspaces:clearRecentlyOpened",
 
-	WorkspacesCreateUntitledWorkspace             => "workspaces:createUntitledWorkspace",
+	WorkSpacesCreateUntitledWorkSpace             => "workspaces:createUntitledWorkspace",
 
-	WorkspacesDeleteUntitledWorkspace             => "workspaces:deleteUntitledWorkspace",
+	WorkSpacesDeleteUntitledWorkSpace             => "workspaces:deleteUntitledWorkspace",
 
-	WorkspacesEnterWorkspace                      => "workspaces:enterWorkspace",
+	WorkSpacesEnterWorkSpace                      => "workspaces:enterWorkspace",
 
-	WorkspacesGetDirtyWorkspaces                  => "workspaces:getDirtyWorkspaces",
+	WorkSpacesGetDirtyWorkSpaces                  => "workspaces:getDirtyWorkspaces",
 
-	WorkspacesGetFolders                          => "workspaces:getFolders",
+	WorkSpacesGetFolders                          => "workspaces:getFolders",
 
-	WorkspacesGetName                             => "workspaces:getName",
+	WorkSpacesGetName                             => "workspaces:getName",
 
-	WorkspacesGetRecentlyOpened                   => "workspaces:getRecentlyOpened",
+	WorkSpacesGetRecentlyOpened                   => "workspaces:getRecentlyOpened",
 
-	WorkspacesGetWorkspaceIdentifier              => "workspaces:getWorkspaceIdentifier",
+	WorkSpacesGetWorkSpaceIdentifier              => "workspaces:getWorkspaceIdentifier",
 
-	WorkspacesRemoveFolder                        => "workspaces:removeFolder",
+	WorkSpacesRemoveFolder                        => "workspaces:removeFolder",
 
-	WorkspacesRemoveRecentlyOpened                => "workspaces:removeRecentlyOpened",
+	WorkSpacesRemoveRecentlyOpened                => "workspaces:removeRecentlyOpened",
 
 	// Workspace event-channel stubs (ack-only; delivery via Tauri events).
-	WorkspacesOnDidChangeWorkspaceFolders         => "workspaces:onDidChangeWorkspaceFolders",
+	WorkSpacesOnDidChangeWorkSpaceFolders         => "workspaces:onDidChangeWorkspaceFolders",
 
-	WorkspacesOnDidChangeWorkspaceName            => "workspaces:onDidChangeWorkspaceName",
+	WorkSpacesOnDidChangeWorkSpaceName            => "workspaces:onDidChangeWorkspaceName",
 
 	// Additional VS Code workspace service methods.
-	WorkspacesGetWorkspace                        => "workspaces:getWorkspace",
+	WorkSpacesGetWorkSpace                        => "workspaces:getWorkspace",
 
-	WorkspacesGetWorkspaceFolders                 => "workspaces:getWorkspaceFolders",
+	WorkSpacesGetWorkSpaceFolders                 => "workspaces:getWorkspaceFolders",
 
-	WorkspacesAddWorkspaceFolders                 => "workspaces:addWorkspaceFolders",
+	WorkSpacesAddWorkSpaceFolders                 => "workspaces:addWorkSpaceFolders",
 
-	WorkspacesRemoveWorkspaceFolders              => "workspaces:removeWorkspaceFolders",
+	WorkSpacesRemoveWorkSpaceFolders              => "workspaces:removeWorkSpaceFolders",
 
 	// --- Language features (dispatched to Cocoon via NodeDeferred) ---
 	// These reach Mountain from Wind's TauriMainProcessService via the
@@ -643,11 +643,11 @@ impl Enum {
 			| TerminalShow
 			| TerminalHide
 			| TerminalDispose
-			| WorkspacesEnterWorkspace
-			| WorkspacesAddFolder
-			| WorkspacesRemoveFolder
-			| WorkspacesCreateUntitledWorkspace
-			| WorkspacesDeleteUntitledWorkspace => Priority::Enum::High,
+			| WorkSpacesEnterWorkSpace
+			| WorkSpacesAddFolder
+			| WorkSpacesRemoveFolder
+			| WorkSpacesCreateUntitledWorkSpace
+			| WorkSpacesDeleteUntitledWorkSpace => Priority::Enum::High,
 
 			// --- Background / deferrable → Low ---
 			GitClone
@@ -688,8 +688,8 @@ impl Enum {
 			| DiagnosticLog
 			| StorageOnDidChangeItems
 			| StorageLogStorage
-			| WorkspacesOnDidChangeWorkspaceFolders
-			| WorkspacesOnDidChangeWorkspaceName => Priority::Enum::Low,
+			| WorkSpacesOnDidChangeWorkSpaceFolders
+			| WorkSpacesOnDidChangeWorkSpaceName => Priority::Enum::Low,
 
 			// --- Everything else → Normal ---
 			_ => Priority::Enum::Normal,

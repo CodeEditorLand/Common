@@ -20,6 +20,6 @@ use crate::{Effect::Action, Error::Common};
 /// An `Action::Struct` that resolves with a `bool` indicating the trust state.
 pub fn Fn() -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, bool> {
 	Action::Struct::New(Arc::new(move |Capability:Arc<dyn Provider::Trait>| {
-		Box::pin(async move { Capability.IsWorkspaceTrusted().await })
+		Box::pin(async move { Capability.IsWorkSpaceTrusted().await })
 	}))
 }

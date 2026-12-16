@@ -40,7 +40,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	/// A `Result` indicating whether the entire edit was applied
 	/// successfully. A `false` value may indicate a partial success or a user
 	/// cancellation of one of the steps.
-	async fn ApplyWorkspaceEdit(
+	async fn ApplyWorkSpaceEdit(
 		&self,
 
 		EditDTO:WorkspaceEdit::Struct,

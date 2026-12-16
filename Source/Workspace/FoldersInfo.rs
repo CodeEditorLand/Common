@@ -27,6 +27,6 @@ pub fn Fn() -> Action::Struct<
 	Vec<(Url, String, usize)>,
 > {
 	Action::Struct::New(Arc::new(move |Capability:Arc<dyn Provider::Trait>| {
-		Box::pin(async move { Capability.GetWorkspaceFoldersInfo().await })
+		Box::pin(async move { Capability.GetWorkSpaceFoldersInfo().await })
 	}))
 }

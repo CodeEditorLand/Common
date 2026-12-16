@@ -364,9 +364,9 @@ DefineSkyEvents! {
 	WindowShowTextDocument                        => "sky://window/showTextDocument",
 
 	// --- Workspace ---
-	WorkspaceApplyEdit                            => "sky://workspace/applyEdit",
+	WorkSpaceApplyEdit                            => "sky://workspace/applyEdit",
 
-	WorkspacesChanged                             => "sky://workspaces/changed",
+	WorkSpacesChanged                             => "sky://workspaces/changed",
 }
 
 #[cfg(test)]

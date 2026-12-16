@@ -1,4 +1,4 @@
-//! # ProvideWorkspaceSymbols Effect
+//! # ProvideWorkSpaceSymbols Effect
 //!
 //! Defines the `Action::Struct` for requesting workspace symbols from a
 //! language feature provider.
@@ -20,7 +20,7 @@ pub fn Fn(
 		let QueryClone = Query.clone();
 
 		Box::pin(
-			async move { Registry.ProvideWorkspaceSymbols(QueryClone).await },
+			async move { Registry.ProvideWorkSpaceSymbols(QueryClone).await },
 		)
 	}))
 }

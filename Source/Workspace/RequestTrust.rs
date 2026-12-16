@@ -31,7 +31,7 @@ pub fn Fn(
 		let OptionsClone = Options.clone();
 
 		Box::pin(
-			async move { Capability.RequestWorkspaceTrust(OptionsClone).await },
+			async move { Capability.RequestWorkSpaceTrust(OptionsClone).await },
 		)
 	}))
 }

@@ -42,7 +42,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	/// # Returns
 	/// A `Result` containing a vector of tuples, where each tuple is
 	/// `(FolderURI, FolderName, FolderIndex)`.
-	async fn GetWorkspaceFoldersInfo(
+	async fn GetWorkSpaceFoldersInfo(
 		&self,
 	) -> Result<Vec<(Url, String, usize)>, Common::Enum>;
 
@@ -51,29 +51,29 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	///
 	/// # Parameters
 	/// * `URIToMatch`: The URI to find the containing folder for.
-	async fn GetWorkspaceFolderInfo(
+	async fn GetWorkSpaceFolderInfo(
 		&self,
 
 		URIToMatch:Url,
 	) -> Result<Option<(Url, String, usize)>, Common::Enum>;
 
 	/// Gets the name of the current workspace.
-	async fn GetWorkspaceName(&self) -> Result<Option<String>, Common::Enum>;
+	async fn GetWorkSpaceName(&self) -> Result<Option<String>, Common::Enum>;
 
 	/// Gets the path to the workspace configuration file (e.g., a
 	/// `.code-workspace` file), if one exists.
-	async fn GetWorkspaceConfigurationPath(
+	async fn GetWorkSpaceConfigurationPath(
 		&self,
 	) -> Result<Option<PathBuf>, Common::Enum>;
 
 	/// Checks if the current workspace is trusted by the user.
-	async fn IsWorkspaceTrusted(&self) -> Result<bool, Common::Enum>;
+	async fn IsWorkSpaceTrusted(&self) -> Result<bool, Common::Enum>;
 
 	/// Prompts the user to grant or deny trust to the current workspace.
 	///
 	/// # Parameters
 	/// * `Options`: Optional DTO with further information for the trust prompt.
-	async fn RequestWorkspaceTrust(
+	async fn RequestWorkSpaceTrust(
 		&self,
 
 		Options:Option<Value>,
@@ -87,7 +87,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	/// * `MaxResults`: An optional limit on the number of results to return.
 	/// * `UseIgnoreFiles`: Whether to respect `.gitignore`-style ignore files.
 	/// * `FollowSymlinks`: Whether to follow symbolic links during the search.
-	async fn FindFilesInWorkspace(
+	async fn FindFilesInWorkSpace(
 		&self,
 
 		IncludePatternDTO:Value,

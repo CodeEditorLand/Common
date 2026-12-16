@@ -48,7 +48,7 @@ pub fn Fn(
 
 		Box::pin(async move {
 			Capability
-				.FindFilesInWorkspace(
+				.FindFilesInWorkSpace(
 					IncludeClone,
 					ExcludeClone,
 					MaxResults,

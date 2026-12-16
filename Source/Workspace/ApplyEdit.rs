@@ -32,7 +32,7 @@ pub fn Fn(
 			let EditDTOClone = EditDTO.clone();
 
 			Box::pin(async move {
-				Capability.ApplyWorkspaceEdit(EditDTOClone).await
+				Capability.ApplyWorkSpaceEdit(EditDTOClone).await
 			})
 		},
 	))

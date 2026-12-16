@@ -37,7 +37,7 @@ pub fn Fn(
 		let URIClone = URIToMatch.clone();
 
 		Box::pin(
-			async move { Capability.GetWorkspaceFolderInfo(URIClone).await },
+			async move { Capability.GetWorkSpaceFolderInfo(URIClone).await },
 		)
 	}))
 }

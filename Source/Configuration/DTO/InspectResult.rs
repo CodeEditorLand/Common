@@ -29,10 +29,10 @@ pub struct Struct {
 	pub UserRemoteValue:Option<Value>,
 
 	/// The value from the workspace settings.
-	pub WorkspaceValue:Option<Value>,
+	pub WorkSpaceValue:Option<Value>,
 
 	/// The value from a specific workspace folder's settings.
-	pub WorkspaceFolderValue:Option<Value>,
+	pub WorkSpaceFolderValue:Option<Value>,
 
 	/// The value from the in-memory configuration.
 	pub MemoryValue:Option<Value>,
@@ -52,9 +52,9 @@ pub struct Struct {
 
 	pub UserRemoteLanguageValue:Option<Value>,
 
-	pub WorkspaceLanguageValue:Option<Value>,
+	pub WorkSpaceLanguageValue:Option<Value>,
 
-	pub WorkspaceFolderLanguageValue:Option<Value>,
+	pub WorkSpaceFolderLanguageValue:Option<Value>,
 
 	pub MemoryLanguageValue:Option<Value>,
 
