@@ -1,4 +1,6 @@
 [dependencies]
+Factory = { path = "../../Shared/Factory" }
+
 tauri = { workspace = true, features = [
 	"wry",
 	"tray-icon",
