@@ -50,7 +50,8 @@ pub fn Fn(
 		let TargetObjectClone = TargetObjectValue.clone();
 
 		Box::pin(async move {
-			let IsGlobal = T!(TargetObjectClone |> Key("Scope") |> Flagged |> Or(false));
+			let IsGlobal =
+				T!(TargetObjectClone |> Key("Scope") |> Flagged |> Or(false));
 
 			let KeyString = T!(TargetObjectClone |> Key("Key") |> Texted)
 				.ok_or_else(|| {
