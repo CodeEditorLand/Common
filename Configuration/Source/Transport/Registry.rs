@@ -4,6 +4,8 @@
 
 use std::{collections::HashMap, sync::Arc, time::Duration};
 
+use FactoryMacro::T;
+
 use super::{
 	Config,
 	Context,
@@ -441,7 +443,7 @@ mod Test {
 			Request:Request::Struct,
 		) -> Result<Response::Struct, Error::Struct> {
 			Ok(Response::Struct::Success(
-				Request.CorrelationIdentifier.clone().unwrap_or_default(),
+				T!(Request.CorrelationIdentifier.clone() |> Default),
 				Vec::new(),
 			))
 		}
@@ -505,7 +507,7 @@ mod Test {
 			Request:Request::Struct,
 		) -> Result<Response::Struct, Error::Struct> {
 			Ok(Response::Struct::Success(
-				Request.CorrelationIdentifier.clone().unwrap_or_default(),
+				T!(Request.CorrelationIdentifier.clone() |> Default),
 				Vec::new(),
 			))
 		}

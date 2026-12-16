@@ -22,6 +22,7 @@
 
 use std::sync::Arc;
 
+use FactoryMacro::T;
 use serde_json::Value;
 
 use super::Provider;
@@ -52,14 +53,9 @@ pub fn Fn(
 		let ValueToSetClone = ValueToSet.clone();
 
 		Box::pin(async move {
-			let IsGlobal = TargetObjectClone
-				.get("Scope")
-				.and_then(Value::as_bool)
-				.unwrap_or(false);
+			let IsGlobal = T!(TargetObjectClone |> Key("Scope") |> Flagged |> Or(false));
 
-			let Key = TargetObjectClone
-				.get("Key")
-				.and_then(Value::as_str)
+			let Key = T!(TargetObjectClone |> Key("Key") |> Texted)
 				.ok_or_else(|| {
 					Common::Enum::InvalidArgument {
 						ArgumentName:"TargetObject.Key".to_string(),

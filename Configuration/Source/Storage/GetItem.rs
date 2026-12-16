@@ -24,12 +24,13 @@
 
 use std::sync::Arc;
 
+use FactoryMacro::T;
 use serde_json::Value;
 
 use super::Provider;
 use crate::{Effect::Action, Error::Common};
 
-/// Creates an effect that, when executed, will retrieve an item from either
+/// Creates an effect that, when executed, retrieves an item from either
 /// global or workspace-scoped Memento storage.
 ///
 /// # Parameters
@@ -49,14 +50,9 @@ pub fn Fn(
 		let TargetObjectClone = TargetObjectValue.clone();
 
 		Box::pin(async move {
-			let IsGlobal = TargetObjectClone
-				.get("Scope")
-				.and_then(Value::as_bool)
-				.unwrap_or(false);
+			let IsGlobal = T!(TargetObjectClone |> Key("Scope") |> Flagged |> Or(false));
 
-			let KeyString = TargetObjectClone
-				.get("Key")
-				.and_then(Value::as_str)
+			let KeyString = T!(TargetObjectClone |> Key("Key") |> Texted)
 				.ok_or_else(|| {
 					Common::Enum::InvalidArgument {
 						ArgumentName:"TargetObject.Key".to_string(),

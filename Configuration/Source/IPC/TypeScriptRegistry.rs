@@ -29,6 +29,8 @@
 
 use std::{collections::BTreeMap, path::Path};
 
+use FactoryMacro::T;
+
 /// Remove `//` line comments and `/* ... */` block comments from TypeScript
 /// source while leaving string literals untouched.
 ///
@@ -236,7 +238,7 @@ pub(crate) fn ScrapeTypeScriptEntries(Source:&str) -> Vec<(String, String)> {
 /// Kept as the narrow reader used by the legacy tests; `Compare` reads the
 /// property pairing through `ScrapeTypeScriptEntries`.
 pub(crate) fn ScrapeTypeScriptWires(Source:&str) -> Vec<String> {
-	ScrapeTypeScriptEntries(Source).into_iter().map(|(_, Wire)| Wire).collect()
+	T!(Mapped_Into(ScrapeTypeScriptEntries(Source), |(_, Wire)| Wire))
 }
 
 /// Why a mirror and its declaration disagree.

@@ -1,4 +1,5 @@
 [dependencies]
+FactoryMacro = { path = "../../Shared/Factory/Macro" }
 tauri = { workspace = true, features = [
 	"wry",
 	"tray-icon",

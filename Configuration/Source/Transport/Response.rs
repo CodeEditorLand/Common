@@ -6,6 +6,7 @@
 
 use std::collections::HashMap;
 
+use FactoryMacro::T;
 use serde::{Deserialize, Serialize};
 
 use super::{
@@ -77,7 +78,7 @@ impl Struct {
 
 			Success:false,
 
-			Payload:Payload.unwrap_or_default(),
+			Payload:T!(Payload |> Default),
 
 			Error:Some(Error),
 

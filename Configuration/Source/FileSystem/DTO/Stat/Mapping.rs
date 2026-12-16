@@ -31,6 +31,8 @@
 //!
 //! Exports: `FIELDS`, `OBLIGATIONS`.
 
+use FactoryMacro::T;
+
 /// How much of a field survives the transfer.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Loss {
@@ -156,7 +158,7 @@ mod Tests {
 		// without a mapping row.
 		let _ = &Dto;
 
-		let Names:Vec<&str> = FIELDS.iter().map(|Field| Field.Common).collect();
+		let Names:Vec<&str> = T!(Mapped(FIELDS, |Field| Field.Common));
 
 		assert_eq!(
 			Names,
