@@ -39,6 +39,9 @@ crate-type = ["rlib"]
 name = "CommonLibrary"
 path = "Configuration/Source/Library.rs"
 
+[lints]
+workspace = true
+
 [package]
 autobenches = false
 autobins = false
