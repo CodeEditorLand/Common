@@ -47,19 +47,19 @@ pub mod Bits {
 	use super::Enum;
 
 	/// The `Unknown` value: no type bits set.
-	pub const UNKNOWN:u8 = 0;
+	pub const Unknown:u8 = 0;
 
 	/// The `File` bit.
-	pub const FILE:u8 = 1;
+	pub const File:u8 = 1;
 
 	/// The `Directory` bit.
-	pub const DIRECTORY:u8 = 2;
+	pub const Directory:u8 = 2;
 
 	/// The `SymbolicLink` bit.
-	pub const SYMBOLIC_LINK:u8 = 64;
+	pub const SymbolicLink:u8 = 64;
 
 	/// Every bit this vocabulary knows.
-	pub const KNOWN:u8 = FILE | DIRECTORY | SYMBOLIC_LINK;
+	pub const Known:u8 = File | Directory | SymbolicLink;
 
 	/// A checked file-type bitmask, serialised as its numeric value.
 	#[derive(
@@ -80,12 +80,12 @@ pub mod Bits {
 
 		/// Whether every bit of `Flag` is set.
 		///
-		/// `UNKNOWN` is not a flag: it matches only the value `0`. A generic
+		/// `Unknown` is not a flag: it matches only the value `0`. A generic
 		/// subset test would report every value as containing zero, which would
 		/// make the one value that means "no type" appear everywhere.
 		pub fn Contains(&self, Flag:u8) -> bool {
 			match Flag {
-				UNKNOWN => self.Value == UNKNOWN,
+				Unknown => self.Value == Unknown,
 
 				_ => self.Value & Flag == Flag,
 			}
@@ -94,16 +94,16 @@ pub mod Bits {
 		/// Whether the entry is a regular file (a link to one counts only through
 		/// `IsSymbolicLink`).
 		pub fn IsFile(&self) -> bool {
-			self.Contains(FILE) && !self.Contains(DIRECTORY)
+			self.Contains(File) && !self.Contains(Directory)
 		}
 
 		/// Whether the entry is a directory.
 		pub fn IsDirectory(&self) -> bool {
-			self.Contains(DIRECTORY) && !self.Contains(FILE)
+			self.Contains(Directory) && !self.Contains(File)
 		}
 
 		/// Whether the entry is a symbolic link.
-		pub fn IsSymbolicLink(&self) -> bool { self.Contains(SYMBOLIC_LINK) }
+		pub fn IsSymbolicLink(&self) -> bool { self.Contains(SymbolicLink) }
 
 		/// Whether the value can describe a real filesystem entry.
 		///
@@ -111,16 +111,16 @@ pub mod Bits {
 		/// `SymbolicLink` bit. Everything else - both base bits, or any unknown
 		/// bit - is not a state the native layer produces.
 		pub fn IsAdmissible(&self) -> bool {
-			if self.Value == UNKNOWN {
+			if self.Value == Unknown {
 				return true;
 			}
 
-			if self.Value & !KNOWN != 0 {
+			if self.Value & !Known != 0 {
 				return false;
 			}
 
-			match self.Value & !SYMBOLIC_LINK {
-				FILE | DIRECTORY => true,
+			match self.Value & !SymbolicLink {
+				File | Directory => true,
 
 				_ => false,
 			}
@@ -145,21 +145,21 @@ pub mod Bits {
 	#[cfg(test)]
 	mod Test {
 
-		use super::{DIRECTORY, FILE, SYMBOLIC_LINK, Struct, UNKNOWN};
+		use super::{Directory, File, SymbolicLink, Struct, Unknown};
 		use crate::FileSystem::DTO::Type::Enum;
 
 		#[test]
 		fn UnknownMatchesOnlyZero() {
-			assert!(Struct::New(UNKNOWN).Contains(UNKNOWN));
+			assert!(Struct::New(Unknown).Contains(Unknown));
 
-			assert!(!Struct::New(FILE).Contains(UNKNOWN));
+			assert!(!Struct::New(File).Contains(Unknown));
 
-			assert!(!Struct::New(SYMBOLIC_LINK).Contains(UNKNOWN));
+			assert!(!Struct::New(SymbolicLink).Contains(Unknown));
 		}
 
 		#[test]
 		fn IndividualFlags() {
-			let File = Struct::New(FILE);
+			let File = Struct::New(File);
 
 			assert!(File.IsFile());
 
@@ -167,7 +167,7 @@ pub mod Bits {
 
 			assert!(!File.IsSymbolicLink());
 
-			let Directory = Struct::New(DIRECTORY);
+			let Directory = Struct::New(Directory);
 
 			assert!(Directory.IsDirectory());
 
@@ -178,7 +178,7 @@ pub mod Bits {
 		/// closed enum cannot name.
 		#[test]
 		fn LinksAreAdmissible() {
-			let LinkToFile = Struct::New(FILE | SYMBOLIC_LINK);
+			let LinkToFile = Struct::New(File | SymbolicLink);
 
 			assert!(LinkToFile.IsAdmissible());
 
@@ -188,7 +188,7 @@ pub mod Bits {
 
 			assert_eq!(LinkToFile.ToEnum(), None);
 
-			let LinkToDirectory = Struct::New(DIRECTORY | SYMBOLIC_LINK);
+			let LinkToDirectory = Struct::New(Directory | SymbolicLink);
 
 			assert!(LinkToDirectory.IsAdmissible());
 
@@ -203,28 +203,28 @@ pub mod Bits {
 		/// impossible value representable.
 		#[test]
 		fn BothBaseBitsAreNotAdmissible() {
-			assert!(!Struct::New(FILE | DIRECTORY).IsAdmissible());
+			assert!(!Struct::New(File | Directory).IsAdmissible());
 		}
 
 		#[test]
 		fn UnknownBitsAreNotAdmissible() {
 			assert!(!Struct::New(128).IsAdmissible());
 
-			assert!(!Struct::New(FILE | 128).IsAdmissible());
+			assert!(!Struct::New(File | 128).IsAdmissible());
 
 			assert!(!Struct::New(4).IsAdmissible());
 		}
 
 		#[test]
 		fn KnownValuesMapToTheEnum() {
-			assert_eq!(Struct::New(UNKNOWN).ToEnum(), Some(Enum::Unknown));
+			assert_eq!(Struct::New(Unknown).ToEnum(), Some(Enum::Unknown));
 
-			assert_eq!(Struct::New(FILE).ToEnum(), Some(Enum::File));
+			assert_eq!(Struct::New(File).ToEnum(), Some(Enum::File));
 
-			assert_eq!(Struct::New(DIRECTORY).ToEnum(), Some(Enum::Directory));
+			assert_eq!(Struct::New(Directory).ToEnum(), Some(Enum::Directory));
 
 			assert_eq!(
-				Struct::New(SYMBOLIC_LINK).ToEnum(),
+				Struct::New(SymbolicLink).ToEnum(),
 				Some(Enum::SymbolicLink)
 			);
 		}
@@ -233,7 +233,7 @@ pub mod Bits {
 		/// `Stat::Struct::FileType`, a raw `u8`.
 		#[test]
 		fn SerdeIsNumeric() {
-			let Value = Struct::New(DIRECTORY | SYMBOLIC_LINK);
+			let Value = Struct::New(Directory | SymbolicLink);
 
 			let Encoded = serde_json::to_string(&Value).expect("serialise");
 

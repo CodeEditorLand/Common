@@ -46,7 +46,7 @@ pub mod Mapping {
 	//! - An invented field: this module declares a mapping; it does not create a
 	//!   second Stat DTO.
 	//!
-	//! Exports: `FIELDS`, `OBLIGATIONS`.
+	//! Exports: `Fields`, `Obligations`.
 
 	/// How much of a field survives the transfer.
 	#[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -78,7 +78,7 @@ pub mod Mapping {
 	}
 
 	/// Every field of `Stat::Struct`, in declaration order.
-	pub const FIELDS:&[Field] = &[
+	pub const Fields:&[Field] = &[
 		Field {
 			Common:"fileType",
 
@@ -136,7 +136,7 @@ pub mod Mapping {
 	];
 
 	/// The obligations a consumer must satisfy before relying on the transfer.
-	pub const OBLIGATIONS:&[&str] = &[
+	pub const Obligations:&[&str] = &[
 		"a u64 above Number.MAX_SAFE_INTEGER must be refused or carried exactly, \
 		 never rounded through a JavaScript number",
 		"a combined file type (65, 66) must be read through Bits, not through the \
@@ -150,7 +150,7 @@ pub mod Mapping {
 	#[cfg(test)]
 	mod Test {
 
-		use super::{FIELDS, Loss, OBLIGATIONS};
+		use super::{Fields, Loss, Obligations};
 		use crate::FileSystem::DTO::Stat::Struct;
 
 		/// A new field on the DTO must force a mapping decision.
@@ -171,7 +171,7 @@ pub mod Mapping {
 				Permissions:None,
 			};
 
-			let Names:Vec<&str> = C!(Mapped(FIELDS, |Field| Field.Common));
+			let Names:Vec<&str> = C!(Mapped(Fields, |Field| Field.Common));
 
 			assert_eq!(
 				Names,
@@ -187,7 +187,7 @@ pub mod Mapping {
 
 		#[test]
 		fn PermissionsHaveNoNativeCounterpart() {
-			let Permissions = FIELDS
+			let Permissions = Fields
 				.iter()
 				.find(|Field| Field.Common == "permissions")
 				.expect("permissions row");
@@ -200,7 +200,7 @@ pub mod Mapping {
 		#[test]
 		fn TimeIsInMilliseconds() {
 			for Name in ["creationTime", "modificationTime"] {
-				let Field = FIELDS
+				let Field = Fields
 					.iter()
 					.find(|Field| Field.Common == Name)
 					.expect("time row");
@@ -213,10 +213,10 @@ pub mod Mapping {
 		/// the mapping look unconditional.
 		#[test]
 		fn ObligationsAreDeclared() {
-			assert!(OBLIGATIONS.len() >= 4);
+			assert!(Obligations.len() >= 4);
 
 			assert!(
-				OBLIGATIONS
+				Obligations
 					.iter()
 					.any(|Obligation| Obligation.contains("MAX_SAFE_INTEGER"))
 			);

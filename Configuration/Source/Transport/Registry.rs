@@ -479,10 +479,10 @@ mod Test {
 		fn TransportKind(&self) -> Type::Enum { Type::Enum::IPC }
 
 		fn Configuration(&self) -> &Config::Struct {
-			static CONFIG:std::sync::OnceLock<Config::Struct> =
+			static Cached:std::sync::OnceLock<Config::Struct> =
 				std::sync::OnceLock::new();
 
-			CONFIG.get_or_init(Config::Struct::default)
+			Cached.get_or_init(Config::Struct::default)
 		}
 
 		fn Capabilities(&self) -> Capabilities::Struct {
@@ -543,10 +543,10 @@ mod Test {
 		fn TransportKind(&self) -> Type::Enum { Type::Enum::gRPC }
 
 		fn Configuration(&self) -> &Config::Struct {
-			static CONFIG:std::sync::OnceLock<Config::Struct> =
+			static Cached:std::sync::OnceLock<Config::Struct> =
 				std::sync::OnceLock::new();
 
-			CONFIG.get_or_init(Config::Struct::default)
+			Cached.get_or_init(Config::Struct::default)
 		}
 
 		fn Capabilities(&self) -> Capabilities::Struct {

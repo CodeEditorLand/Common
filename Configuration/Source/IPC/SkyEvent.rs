@@ -415,13 +415,13 @@ mod Test {
 
 		/// The one property whose TypeScript spelling differs from the Rust
 		/// variant while binding the same wire. Declared, never inferred.
-		const ALIASES:&[(&str, &str)] =
+		const Aliases:&[(&str, &str)] =
 			&[("TerminalProcessID", "TerminalProcessId")];
 
 		let TSPath = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
 			.join("../Wind/Source/IPC/SkyEvent.ts");
 
-		match CompareAliased(&TSPath, &Declared(), ALIASES) {
+		match CompareAliased(&TSPath, &Declared(), Aliases) {
 			Outcome::Agree => {},
 
 			Outcome::NotEvaluated { Reason } => {

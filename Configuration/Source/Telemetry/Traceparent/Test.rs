@@ -13,9 +13,9 @@
 
 use super::{Build, Parse};
 
-const TRACE:&str = "4bf92f3577b34da6a3ce929d0e0e4736";
+const Trace:&str = "4bf92f3577b34da6a3ce929d0e0e4736";
 
-const SPAN:&str = "00f067aa0ba902b7";
+const Span:&str = "00f067aa0ba902b7";
 
 #[test]
 fn RoundTrip() {
@@ -48,9 +48,9 @@ fn RejectsMalformed() {
 /// otherwise collapse into one accidental trace.
 #[test]
 fn RejectsAllZeroIdentifiers() {
-	assert!(Parse::Fn(&format!("00-{}-{SPAN}-01", "0".repeat(32))).is_none());
+	assert!(Parse::Fn(&format!("00-{}-{Span}-01", "0".repeat(32))).is_none());
 
-	assert!(Parse::Fn(&format!("00-{TRACE}-{}-01", "0".repeat(16))).is_none());
+	assert!(Parse::Fn(&format!("00-{Trace}-{}-01", "0".repeat(16))).is_none());
 }
 
 /// The specification requires lowercase hex; uppercase is a malformed header,
@@ -58,11 +58,11 @@ fn RejectsAllZeroIdentifiers() {
 #[test]
 fn RejectsUppercaseHex() {
 	assert!(
-		Parse::Fn(&format!("00-{}-{SPAN}-01", TRACE.to_uppercase())).is_none()
+		Parse::Fn(&format!("00-{}-{Span}-01", Trace.to_uppercase())).is_none()
 	);
 
 	assert!(
-		Parse::Fn(&format!("00-{TRACE}-{}-01", SPAN.to_uppercase())).is_none()
+		Parse::Fn(&format!("00-{Trace}-{}-01", Span.to_uppercase())).is_none()
 	);
 }
 
@@ -71,18 +71,18 @@ fn RejectsUppercaseHex() {
 #[test]
 fn SamplesOnTheLowBit() {
 	assert!(
-		Parse::Fn(&format!("00-{TRACE}-{SPAN}-03")).expect("parse").Sampled
+		Parse::Fn(&format!("00-{Trace}-{Span}-03")).expect("parse").Sampled
 	);
 
 	assert!(
-		!Parse::Fn(&format!("00-{TRACE}-{SPAN}-02")).expect("parse").Sampled
+		!Parse::Fn(&format!("00-{Trace}-{Span}-02")).expect("parse").Sampled
 	);
 
 	assert!(
-		!Parse::Fn(&format!("00-{TRACE}-{SPAN}-00")).expect("parse").Sampled
+		!Parse::Fn(&format!("00-{Trace}-{Span}-00")).expect("parse").Sampled
 	);
 
-	assert!(Parse::Fn(&format!("00-{TRACE}-{SPAN}-3")).is_none());
+	assert!(Parse::Fn(&format!("00-{Trace}-{Span}-3")).is_none());
 
-	assert!(Parse::Fn(&format!("00-{TRACE}-{SPAN}-0x")).is_none());
+	assert!(Parse::Fn(&format!("00-{Trace}-{Span}-0x")).is_none());
 }
