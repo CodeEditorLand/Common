@@ -1,11 +1,3 @@
-// File: Common/Source/Configuration/UpdateConfiguration.rs
-// Role: Defines the `UpdateConfiguration` Action::Struct.
-// Responsibilities:
-//   - Provide a declarative effect for updating a configuration value in a
-//     specific target scope.
-//   - This effect abstracts the "what" (update a configuration) from the "how"
-//     (the `Provider::Trait` implementation).
-
 //! # UpdateConfiguration Effect
 //!
 //! ## What this is
@@ -18,6 +10,14 @@
 //! - A `TargetAsU32` that does not deserialize to `Target::Enum`, and an
 //!   `OverridesValue` that is not a valid `Overrides::Struct`: returns
 //!   `Common::Enum::InvalidArgument` naming the argument and the parse error.
+
+// File: Common/Source/Configuration/UpdateConfiguration.rs
+// Role: Defines the `UpdateConfiguration` Action::Struct.
+// Responsibilities:
+//   - Provide a declarative effect for updating a configuration value in a
+//     specific target scope.
+//   - This effect abstracts the "what" (update a configuration) from the "how"
+//     (the `Provider::Trait` implementation).
 
 use std::sync::Arc;
 

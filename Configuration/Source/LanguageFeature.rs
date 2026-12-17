@@ -1,9 +1,3 @@
-// File: Common/Source/LanguageFeature/mod.rs
-// Role: Public module interface for the Language Feature service contract.
-// Responsibilities:
-//   - Expose all necessary traits, DTOs, and effect constructors related to
-//     language features.
-
 //! # LanguageFeature Service
 //!
 //! ## What this is
@@ -19,6 +13,12 @@
 //!   its own refusals.
 //! Schema index: `LanguageFeature` declares the `LanguageFeature` namespace and
 //! its children.
+
+// File: Common/Source/LanguageFeature/mod.rs
+// Role: Public module interface for the Language Feature service contract.
+// Responsibilities:
+//   - Expose all necessary traits, DTOs, and effect constructors related to
+//     language features.
 
 // --- Trait Definition ---
 /// Trait for registering and unregistering language feature providers.

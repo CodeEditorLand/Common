@@ -1,11 +1,3 @@
-// File: Common/Source/Configuration/InspectConfiguration.rs
-// Role: Defines the `InspectConfiguration` Action::Struct.
-// Responsibilities:
-//   - Provide a declarative effect for inspecting a configuration's value
-//     across all its sources.
-//   - This effect abstracts the "what" (inspect a configuration) from the "how"
-//     (the ConfigurationInspector implementation).
-
 //! # InspectConfiguration Effect
 //!
 //! ## What this is
@@ -18,6 +10,14 @@
 //! - An `OverridesValue` that is not a valid `Overrides::Struct`: returns
 //!   `Common::Enum::InvalidArgument` naming `OverridesValue` and the parse
 //!   error.
+
+// File: Common/Source/Configuration/InspectConfiguration.rs
+// Role: Defines the `InspectConfiguration` Action::Struct.
+// Responsibilities:
+//   - Provide a declarative effect for inspecting a configuration's value
+//     across all its sources.
+//   - This effect abstracts the "what" (inspect a configuration) from the "how"
+//     (the ConfigurationInspector implementation).
 
 use std::sync::Arc;
 

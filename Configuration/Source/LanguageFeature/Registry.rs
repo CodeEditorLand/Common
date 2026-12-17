@@ -1,13 +1,3 @@
-// File: Common/Source/LanguageFeature/LanguageFeatureProviderRegistry.rs
-// Role: Defines the abstract service trait for managing and invoking all
-// language       feature providers. This serves as the central contract for all
-// language       intelligence capabilities.
-// Responsibilities:
-//   - Provide a contract for registering and unregistering providers.
-//   - Define the invocation signature for every language feature (e.g., hover,
-
-//     completion).
-
 //! # LanguageFeatureProviderRegistry Trait
 //!
 //! ## What this is
@@ -22,6 +12,16 @@
 //! - Every operation is fallible: registration, invocation and lookup return
 //!   `Result<_, Common::Enum>` so a provider that cannot answer surfaces its
 //!   error rather than an empty result.
+
+// File: Common/Source/LanguageFeature/LanguageFeatureProviderRegistry.rs
+// Role: Defines the abstract service trait for managing and invoking all
+// language       feature providers. This serves as the central contract for all
+// language       intelligence capabilities.
+// Responsibilities:
+//   - Provide a contract for registering and unregistering providers.
+//   - Define the invocation signature for every language feature (e.g., hover,
+
+//     completion).
 
 use async_trait::async_trait;
 use serde_json::Value;

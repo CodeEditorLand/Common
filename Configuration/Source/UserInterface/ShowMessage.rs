@@ -1,10 +1,3 @@
-// File: Common/Source/UserInterface/ShowMessage.rs
-// Role: Defines the `ShowMessage` Action::Struct.
-// Responsibilities:
-//   - Provide a declarative effect for displaying a modal message to the user.
-//   - This effect abstracts the "what" (show a message) from the "how" (the
-//     UserInterfaceProvider implementation).
-
 //! # ShowMessage Effect
 //!
 //! ## What this is
@@ -17,6 +10,13 @@
 //!
 //! - Nothing locally: the `OptionsValue` is forwarded as-is to
 //!   `Provider::ShowMessage`; a provider that rejects it returns its own error.
+
+// File: Common/Source/UserInterface/ShowMessage.rs
+// Role: Defines the `ShowMessage` Action::Struct.
+// Responsibilities:
+//   - Provide a declarative effect for displaying a modal message to the user.
+//   - This effect abstracts the "what" (show a message) from the "how" (the
+//     UserInterfaceProvider implementation).
 
 use std::sync::Arc;
 

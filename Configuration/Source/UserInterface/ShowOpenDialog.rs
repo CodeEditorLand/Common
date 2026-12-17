@@ -1,11 +1,3 @@
-// File: Common/Source/UserInterface/ShowOpenDialog.rs
-// Role: Defines the `ShowOpenDialog` Action::Struct.
-// Responsibilities:
-//   - Provide a declarative effect for showing a native file or folder open
-//     dialog.
-//   - This effect abstracts the "what" (show an open dialog) from the "how"
-//     (the UserInterfaceProvider implementation).
-
 //! # ShowOpenDialog Effect
 //!
 //! ## What this is
@@ -18,6 +10,14 @@
 //!
 //! - Nothing locally: `Options` is forwarded as-is to
 //!   `Provider::ShowOpenDialog`; the provider owns validation and errors.
+
+// File: Common/Source/UserInterface/ShowOpenDialog.rs
+// Role: Defines the `ShowOpenDialog` Action::Struct.
+// Responsibilities:
+//   - Provide a declarative effect for showing a native file or folder open
+//     dialog.
+//   - This effect abstracts the "what" (show an open dialog) from the "how"
+//     (the UserInterfaceProvider implementation).
 
 use std::{path::PathBuf, sync::Arc};
 

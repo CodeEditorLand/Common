@@ -1,11 +1,3 @@
-// File: Common/Source/Configuration/GetConfiguration.rs
-// Role: Defines the `GetConfiguration` Action::Struct.
-// Responsibilities:
-//   - Provide a declarative effect for retrieving a merged configuration value
-//     or section.
-//   - This effect abstracts the "what" (get a configuration) from the "how"
-//     (the `Provider::Trait` implementation).
-
 //! # GetConfiguration Effect
 //!
 //! ## What this is
@@ -19,6 +11,14 @@
 //! - An `OverridesValue` that is not a valid `Overrides::Struct`: returns
 //!   `Common::Enum::InvalidArgument` naming `OverridesValue` and the parse
 //!   error.
+
+// File: Common/Source/Configuration/GetConfiguration.rs
+// Role: Defines the `GetConfiguration` Action::Struct.
+// Responsibilities:
+//   - Provide a declarative effect for retrieving a merged configuration value
+//     or section.
+//   - This effect abstracts the "what" (get a configuration) from the "how"
+//     (the `Provider::Trait` implementation).
 
 use std::sync::Arc;
 

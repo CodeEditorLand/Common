@@ -1,10 +1,3 @@
-// File: Common/Source/UserInterface/ShowQuickPick.rs
-// Role: Defines the `ShowQuickPick` Action::Struct.
-// Responsibilities:
-//   - Provide a declarative effect for showing a quick pick list to the user.
-//   - This effect abstracts the "what" (show a quick pick) from the "how" (the
-//     UserInterfaceProvider implementation).
-
 //! # ShowQuickPick Effect
 //!
 //! ## What this is
@@ -17,6 +10,13 @@
 //!
 //! - Nothing locally: `Items` and `Options` are forwarded as-is to
 //!   `Provider::ShowQuickPick`; the provider owns validation and errors.
+
+// File: Common/Source/UserInterface/ShowQuickPick.rs
+// Role: Defines the `ShowQuickPick` Action::Struct.
+// Responsibilities:
+//   - Provide a declarative effect for showing a quick pick list to the user.
+//   - This effect abstracts the "what" (show a quick pick) from the "how" (the
+//     UserInterfaceProvider implementation).
 
 use std::sync::Arc;
 
