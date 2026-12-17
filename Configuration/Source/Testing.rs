@@ -1,4 +1,4 @@
-//! # Testing::Controller: the test-controller contract
+//! # Testing: the test-controller contract
 //!
 //! ## What this is
 //!
