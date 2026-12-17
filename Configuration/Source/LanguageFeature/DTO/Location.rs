@@ -14,7 +14,7 @@ use serde::{Deserialize, Serialize};
 use url::Url;
 
 use super::Range;
-use crate::Utility::Serialization::URLSerializationHelper;
+use crate::Utility::URLSerializationHelper;
 
 /// A serializable struct representing a location, analogous to
 /// `vscode.Location`. It is a core building block for features like "Go to

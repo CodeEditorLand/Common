@@ -14,7 +14,7 @@
 use serde::{Deserialize, Serialize};
 use url::Url;
 
-use crate::Utility::Serialization::URLSerializationHelper;
+use crate::Utility::URLSerializationHelper;
 
 /// The metadata of a provider being created.
 #[derive(Serialize, Deserialize, Debug, Clone)]

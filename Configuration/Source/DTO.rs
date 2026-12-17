@@ -1,15 +1,23 @@
-//! # Global DTO Module
+//! # DTO: a batch of changes across the workspace
 //!
 //! ## What this is
 //!
-//! The module interface for Data Transfer Objects shared by more than one
-//! service; it declares the `DTO` namespace and its `WorkspaceEdit` child.
+//! A serializable workspace edit, analogous to `vscode.WorkspaceEdit`: a
+//! camelCase struct holding text edits grouped by resource URI.
 //!
 //! ## What it refuses
 //!
-//! - Nothing at this level: it is a declaration file; `DTO::WorkspaceEdit` owns
-//!   the edit shape and its refusals.
-//! Schema index: `DTO` declares the `DTO` namespace and its children.
+//! - Nothing at this level: it is a serializable data struct; the applier owns
+//!   validation of the URIs and edits.
 
-/// DTO for an edit to a workspace (text edits, file operations).
-pub mod WorkspaceEdit;
+use serde::{Deserialize, Serialize};
+use serde_json::Value;
+
+/// A batch of changes applied across multiple files in the workspace.
+#[derive(Serialize, Deserialize, Debug, Clone, Default)]
+#[serde(rename_all = "camelCase")]
+pub struct Struct {
+	/// A list of text edits to apply, grouped by resource URI.
+	/// The structure is `[ [uri_dto, [text_edit_dto, ...]], ... ]`
+	pub Edits:Vec<(Value, Vec<Value>)>,
+}

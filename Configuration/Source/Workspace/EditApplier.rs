@@ -20,7 +20,7 @@
 
 use async_trait::async_trait;
 
-use crate::{DTO::WorkspaceEdit, Environment, Error::Common};
+use crate::{DTO, Environment, Error::Common};
 
 /// An abstract service contract for an environment component that can apply a
 /// `WorkspaceEdit`.
@@ -43,6 +43,6 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	async fn ApplyWorkSpaceEdit(
 		&self,
 
-		EditDTO:WorkspaceEdit::Struct,
+		EditDTO:DTO::Struct,
 	) -> Result<bool, Common::Enum>;
 }

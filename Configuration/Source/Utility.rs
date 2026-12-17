@@ -1,15 +1,40 @@
-//! # Common Utility Module
+//! # Utility: serialization helpers
 //!
 //! ## What this is
 //!
-//! The module interface for shared helpers used across the `Common` crate; it
-//! declares the `Utility` namespace and its `Serialization` child.
+//! Helper modules for custom `serde` logic on DTO types. Today it holds
+//! `URLSerializationHelper`, which serializes `url::Url` as a string and
+//! parses it back.
 //!
 //! ## What it refuses
 //!
-//! - Nothing at this level: it is a declaration file; `Utility::Serialization`
-//!   owns the helper contract and its refusals.
-//! Schema index: `Utility` declares the `Utility` namespace and its children.
+//! - An unparsable URL: `deserialize` returns `serde::de::Error::custom` with
+//!   the parse error.
 
-/// Shared serialization utilities for JSON and other formats.
-pub mod Serialization;
+/// A helper module for serializing and deserializing `url::Url` with `serde`.
+/// This is used in DTOs where a `Url` field needs to be serialized to a string.
+pub mod URLSerializationHelper {
+
+	use serde::{self, Deserialize, Deserializer, Serializer};
+	use url::Url;
+
+	pub fn serialize<S>(
+		URLInstance:&Url,
+
+		SerializerInstance:S,
+	) -> Result<S::Ok, S::Error>
+	where
+		S: Serializer, {
+		SerializerInstance.serialize_str(URLInstance.as_str())
+	}
+
+	pub fn deserialize<'de, D>(
+		DeserializerInstance:D,
+	) -> Result<Url, D::Error>
+	where
+		D: Deserializer<'de>, {
+		let StringValue = String::deserialize(DeserializerInstance)?;
+
+		Url::parse(&StringValue).map_err(serde::de::Error::custom)
+	}
+}
