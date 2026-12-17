@@ -84,7 +84,7 @@ pub fn FromUtf8(Line:&str, Column:u32) -> Option<u32> {
 }
 
 #[cfg(test)]
-mod Tests {
+mod Test {
 
 	use super::{FromUtf8, FromUtf16};
 

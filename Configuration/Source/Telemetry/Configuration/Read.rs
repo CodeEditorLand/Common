@@ -64,7 +64,7 @@ pub fn Fn() -> Struct {
 }
 
 #[cfg(test)]
-mod Tests {
+mod Test {
 
 	use super::ParseBool;
 

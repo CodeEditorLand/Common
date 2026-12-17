@@ -64,7 +64,7 @@ pub(crate) fn Fn(Endpoint:&str) -> Result<Struct, &'static str> {
 }
 
 #[cfg(test)]
-mod Tests {
+mod Test {
 
 	use super::{Fn, Scheme};
 

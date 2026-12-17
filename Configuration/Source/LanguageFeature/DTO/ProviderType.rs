@@ -127,7 +127,7 @@ impl fmt::Display for Enum {
 }
 
 #[cfg(test)]
-mod Tests {
+mod Test {
 
 	use super::Enum;
 
