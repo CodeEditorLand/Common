@@ -21,7 +21,7 @@ use crate::Telemetry::{Allowed, Capture, Client, Tier};
 /// # Parameters
 /// * `Tier` - The `Tier` variant identifying the calling sidecar.
 pub async fn Fn(Tier:Tier::Enum) {
-	let _ = Client::Tier::Static.set(Tier);
+	let _ = Client::TierStatic.set(Tier);
 
 	if !Allowed::PostHog::Fn() {
 		return;

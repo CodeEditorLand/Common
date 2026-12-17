@@ -25,7 +25,7 @@ use crate::Telemetry::{Capture, Client};
 /// * `Message` - A human-readable error description.
 pub fn Fn(Tag:&str, Message:&str) {
 	let TierStr =
-		Client::Tier::Static.get().map(|T| T.AsStr()).unwrap_or("common");
+		Client::TierStatic.get().map(|T| T.AsStr()).unwrap_or("common");
 
 	let EventName = format!("land:{}:error", TierStr);
 

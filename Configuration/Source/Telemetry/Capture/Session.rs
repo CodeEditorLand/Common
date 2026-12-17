@@ -19,7 +19,7 @@ use crate::Telemetry::{Capture, Client};
 /// properties. Called once during boot by `Initialize::Fn`.
 pub fn Fn() {
 	let TierStr =
-		Client::Tier::Static.get().map(|T| T.AsStr()).unwrap_or("common");
+		Client::TierStatic.get().map(|T| T.AsStr()).unwrap_or("common");
 
 	let EventName = format!("land:{}:session:start", TierStr);
 

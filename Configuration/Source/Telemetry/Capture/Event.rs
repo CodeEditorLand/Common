@@ -34,7 +34,7 @@ pub fn Fn(EventName:&str, Properties:Option<Vec<(&str, &str)>>) {
 	};
 
 	let TierStr =
-		Client::Tier::Static.get().map(|T| T.AsStr()).unwrap_or("common");
+		Client::TierStatic.get().map(|T| T.AsStr()).unwrap_or("common");
 
 	let mut Event = posthog_rs::Event::new(EventName, &DistinctID::Fn());
 

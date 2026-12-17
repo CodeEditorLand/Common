@@ -113,7 +113,7 @@ pub fn Fn(Name:&str, StartNano:u64, EndNano:u64, Attributes:&[(&str, &str)]) {
 	let Configuration = Allowed::Cached::Fn();
 
 	let TierStr =
-		Client::Tier::Static.get().map(|T| T.AsStr()).unwrap_or("common");
+		Client::TierStatic.get().map(|T| T.AsStr()).unwrap_or("common");
 
 	let SpanID = format!("{:016x}", Rand::Fn());
 
