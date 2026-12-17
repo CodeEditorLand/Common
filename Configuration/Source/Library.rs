@@ -69,6 +69,8 @@
 #[macro_use]
 pub mod Template;
 
+pub mod Assembly;
+
 pub mod Effect;
 
 /// Capability-provider trait (dependency injection root).

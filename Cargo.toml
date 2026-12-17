@@ -1,5 +1,7 @@
 [dependencies]
 FactoryMacro = { workspace = true }
+Backplane = { workspace = true }
+Materia = { workspace = true }
 
 tauri = { workspace = true, features = [
 	"wry",
@@ -71,3 +73,7 @@ targets = [
 	"x86_64-apple-darwin",
 	"aarch64-apple-darwin",
 ]
+
+[[test]]
+name = "Assembly"
+path = "Test/Assembly.rs"
