@@ -163,19 +163,19 @@ pub mod Bits {
 
 		#[test]
 		fn IndividualFlags() {
-			let File = Struct::New(File);
+			let FileEntry = Struct::New(File);
 
-			assert!(File.IsFile());
+			assert!(FileEntry.IsFile());
 
-			assert!(!File.IsDirectory());
+			assert!(!FileEntry.IsDirectory());
 
-			assert!(!File.IsSymbolicLink());
+			assert!(!FileEntry.IsSymbolicLink());
 
-			let Directory = Struct::New(Directory);
+			let DirectoryEntry = Struct::New(Directory);
 
-			assert!(Directory.IsDirectory());
+			assert!(DirectoryEntry.IsDirectory());
 
-			assert!(!Directory.IsFile());
+			assert!(!DirectoryEntry.IsFile());
 		}
 
 		/// A link to a file and a link to a directory are real native results
