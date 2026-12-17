@@ -218,7 +218,7 @@ pub fn Fn(Name:&str, StartNano:u64, EndNano:u64, Attributes:&[(&str, &str)]) {
 }
 
 #[cfg(test)]
-mod Tests {
+mod Test {
 
 	use serde_json::Value;
 

@@ -37,7 +37,7 @@ pub(crate) fn Fn() -> &'static str {
 }
 
 #[cfg(test)]
-mod Tests {
+mod Test {
 
 	use super::Fn;
 
