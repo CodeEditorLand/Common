@@ -1,8 +1,15 @@
 //! # Transport::Error: the unified transport error
 //!
-//! Defines the unified error type for all transport operations.
+//! ## What this is
 //!
-//! Exports: `Struct`.
+//! The unified error type for all transport operations: `Strategy::Code::Enum`
+//! code, message, optional boxed source, transport kind, method, correlation
+//! id, retry attempt and key-value context.
+//!
+//! ## What it refuses
+//!
+//! - Nothing at this level: it is the error value itself; `Display`/`Error`
+//!   expose it and transports return it from every fallible operation.
 
 use std::fmt;
 

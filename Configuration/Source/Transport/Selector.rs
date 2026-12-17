@@ -1,6 +1,16 @@
 //! # Transport::Selector: how a transport is chosen
 //!
-//! Exports: `Struct`.
+//! ## What this is
+//!
+//! The transport selection strategy: an environment detector, a priority order
+//! for the fallback chain, hard eligibility in `Admission`, and scoring over
+//! requirements, constraints and capabilities.
+//!
+//! ## What it refuses
+//!
+//! - An ineligible transport: `Admission` rejects transports that cannot carry
+//!   the request; when no candidate qualifies the selector returns its own
+//!   `Error::Struct`.
 
 use std::{collections::HashSet, sync::Arc, time::Duration};
 

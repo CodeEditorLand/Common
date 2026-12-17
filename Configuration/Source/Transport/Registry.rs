@@ -1,6 +1,15 @@
 //! # Transport::Registry: the registered transports
 //!
-//! Exports: `Struct`.
+//! ## What this is
+//!
+//! The transport registry: a name-keyed map of `Arc<dyn StrategyTrait>`, the
+//! active transport name and a `Selector::Struct` for automatic selection
+//! (plus the shared selection helpers).
+//!
+//! ## What it refuses
+//!
+//! - Nothing at this level: it is the registry value; selection errors
+//!   surface as `Error::Struct` from the registry's operations.
 
 use std::{collections::HashMap, sync::Arc, time::Duration};
 

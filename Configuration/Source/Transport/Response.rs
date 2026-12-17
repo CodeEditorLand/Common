@@ -1,8 +1,15 @@
 //! # Transport::Response: a protocol-agnostic reply
 //!
-//! A response message that works across all transport types.
+//! ## What this is
 //!
-//! Exports: `Struct`.
+//! A unified response message usable over any transport: correlation ID,
+//! success flag, binary payload, optional `Error::Struct`, metadata and the
+//! generation timestamp.
+//!
+//! ## What it refuses
+//!
+//! - Nothing at this level: it is a plain data struct; `Validate` and the
+//!   transport own checking a reply's consistency.
 
 use std::collections::HashMap;
 

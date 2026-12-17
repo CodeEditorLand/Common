@@ -1,8 +1,15 @@
 //! # Transport::Request: a protocol-agnostic request
 //!
-//! A request message that works across all transport types.
+//! ## What this is
 //!
-//! Exports: `Struct`.
+//! A unified request message usable over any transport: optional correlation
+//! ID, dot-notation method, binary payload, metadata, creation timestamp and
+//! optional transport hint.
+//!
+//! ## What it refuses
+//!
+//! - Nothing at this level: it is a plain data struct; `Validate` and the
+//!   transport own checking a request's consistency.
 
 use std::collections::HashMap;
 

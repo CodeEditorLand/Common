@@ -1,9 +1,16 @@
 //! # Transport::Strategy::Metrics: what the transport has done
 //!
-//! Cumulative counters, two gauges, and an online latency histogram stored as
-//! (count, sum, sum of squares) so percentiles need no sample buffer.
+//! ## What this is
 //!
-//! Exports: `Struct`.
+//! Cumulative transport counters (requests, successes, failures, notifications,
+//! connections, bytes), the typed circuit-breaker state and an online latency
+//! histogram stored as `(count, sum, sum of squares)` so percentiles need no
+//! sample buffer.
+//!
+//! ## What it refuses
+//!
+//! - Nothing at this level: it is a plain metrics struct; the transport owns
+//!   recording and the histogram owns the arithmetic.
 
 use super::Breaker;
 

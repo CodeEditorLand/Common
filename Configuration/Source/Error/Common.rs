@@ -1,9 +1,15 @@
 //! # Error::Common: the universal error enum
 //!
-//! Defines the universal, structured error enum for the entire application
-//! ecosystem, its inherent helpers and its standard-library conversions.
+//! ## What this is
 //!
-//! Exports: `Enum`.
+//! The universal structured error enum for the application ecosystem
+//! (filesystem, configuration, general argument/application categories), with
+//! its inherent helpers and standard-library conversions.
+//!
+//! ## What it refuses
+//!
+//! - Nothing at this level: it is the error type itself; each variant carries
+//!   its own message and every fallible effect returns it.
 
 use std::path::PathBuf;
 

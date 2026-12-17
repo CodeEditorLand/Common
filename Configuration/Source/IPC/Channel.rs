@@ -1,40 +1,20 @@
 //! # Channel Registry - single source of truth for Wind ↔ Mountain IPC
 //!
-//! Every Tauri `invoke` request from Wind is a string-typed RPC. Historically
-//! that string was hand-kept on both sides (Rust `match command.as_str()` in
-//! `Mountain/Source/IPC/WindServiceHandlers.rs` and string literals in Wind's
-//! `Effect/*/Live.ts` files). The result: drift - a channel could be declared
-//! in Wind, referenced in Mountain's match, and still have no implementation
-//! (the `extensions:install` no-op stub shipped for months).
+//! ## What this is
 //!
-//! `Channel` is the enumerated registry. Rust callers dispatch on the variant;
-//! the wire string is produced by `AsStr()` and parsed by `FromStr`. The
-//! matching TypeScript const object lives at
-//! `Element/Wind/Source/IPC/Channel.ts` - hand-kept, and guarded against drift
-//! by the `RustAndTypeScriptTablesAgree` test below (a full codegen would be
-//! overkill for a table this size).
+//! The enumerated registry of Tauri `invoke` channels between Wind and
+//! Mountain: `DefineChannels!` expands the variant → wire-string table into
+//! the enum body, `AsStr`, `All`, `Display` and `FromStr`, mirrored by
+//! `Element/Wind/Source/IPC/Channel.ts` and guarded by the
+//! `RustAndTypeScriptTablesAgree` test. `Priority` maps a channel to its Echo
+//! scheduler lane (`High` user action, `Low` background, `Normal` the rest).
 //!
-//! ## Why a declarative macro?
+//! ## What it refuses
 //!
-//! The variant → wire-string mapping is pure data. `DefineChannels!` expands
-//! it into the enum body, `AsStr`, `All`, and `FromStr` in one pass so adding
-//! a channel is a single-line change that compilers can't forget.
-//!
-//! ## Channel priority classes (Atom O3)
-//!
-//! `Priority` returns the Echo scheduler lane a given channel should dispatch
-//! on. Used by the O1 wrap in `mountain_ipc_invoke` so user-facing latency
-//! never queues behind background work. Three classes:
-//!
-//!   - `High`: direct user action (commands, file read, terminal input,
-//!     notifications, VSIX install).
-//!   - `Low`: background / deferrable (search, logging, update checks,
-//!     offline-gallery stubs).
-//!   - `Normal`: everything else.
+//! - An unknown wire string: `FromStr` returns `None`; a channel not in the
+//!   table cannot be named.
 //!
 //! Implementation detail: `DefineChannels` is the private generator for `Enum`.
-//!
-//! Exports: `Enum`.
 
 // Implementation detail: `DefineChannels` generates `Enum` and its
 // `AsStr`/`All`/`Display`/`FromStr` impls from the variant table below, so the

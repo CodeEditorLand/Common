@@ -1,17 +1,11 @@
 //! # IPC::DTO::Target: the RPC routing target
 //!
-//! An enum that provides strongly-typed identifiers for every service that can
-//! be communicated with across the IPC boundary, mirroring the
-//! `MainContext`/`ExtHostContext` pattern from VS Code.
+//! ## What this is
 //!
-//! ## Why a table
-//!
-//! The target name is part of the wire: an RPC method is
-//! `<Target>$<Method>`. The previous implementation derived the prefix with
-//! `format!("{:?}", self)`, which made the Rust spelling the wire contract: a
-//! rename that reads as a refactor would silently change every method name on
-//! the wire. The table states the prefix explicitly, so a variant may be
-//! renamed without moving the wire.
+//! The enum of strongly-typed identifiers for every service reachable across
+//! the IPC boundary, mirroring VS Code's `MainContext`/`ExtHostContext`. The
+//! target name is part of the wire (`<Target>$<Method>`), so the prefix is
+//! declared in an explicit table rather than derived from the Rust spelling.
 //!
 //! ## What it refuses
 //!
@@ -19,8 +13,6 @@
 //!   route to each other's handlers.
 //! - A guessed prefix: the mapping is declared here, not inferred from the
 //!   identifier or from `Debug`.
-//!
-//! Exports: `Enum`.
 
 macro_rules! DefineTargets {
 

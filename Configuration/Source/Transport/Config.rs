@@ -1,8 +1,16 @@
 //! # Transport::Config: the transport settings
 //!
-//! Configuration structures for transport implementations.
+//! ## What this is
 //!
-//! Exports: `Struct`.
+//! The global transport configuration: default timeout, retry attempts/base/
+//! max/jitter, circuit-breaker threshold and reset timeout, health checks and
+//! the remaining shared settings that `CircuitBreaker::Configuration` and
+//! `Retry::Configuration` project from.
+//!
+//! ## What it refuses
+//!
+//! - Nothing at this level: it is a plain config struct; the breaker, retry
+//!   strategy and transports own enforcing the values.
 
 use std::{collections::HashMap, time::Duration};
 

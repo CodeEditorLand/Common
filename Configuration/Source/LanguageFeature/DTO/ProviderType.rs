@@ -1,8 +1,15 @@
 //! # ProviderType DTO
 //!
-//! Defines the enum that identifies each type of language feature provider.
+//! ## What this is
 //!
-//! Exports: `Enum`.
+//! The enum identifying each language feature provider type (completion=0
+//! through the remaining VS Code provider kinds), used to register and query
+//! providers.
+//!
+//! ## What it refuses
+//!
+//! - Nothing at this level: serde rejects unknown discriminants; the registry
+//!   owns provider-type matching.
 
 use std::fmt;
 

@@ -1,8 +1,11 @@
 //! # Telemetry::EmitOTLPSpan::Span: emit one OTLP span
 //!
-//! A single raw HTTP POST to the OTLP collector, spawned on its own thread so
-//! the caller never blocks. Respects the `Allowed::OTLP::Fn()` gate and the
-//! `Available::Static` circuit breaker.
+//! ## What this is
+//!
+//! One raw HTTP POST of an OTLP JSON span to the collector, spawned on its own
+//! thread so the caller never blocks; respects the `Allowed::OTLP::Fn()` gate
+//! and the `Available::Static` circuit breaker. The JSON body is built with
+//! `serde_json` and split from `Fn` so it can be tested without a collector.
 //!
 //! ## What it refuses
 //!
@@ -15,8 +18,6 @@
 //! - The wrong field names: OTLP JSON spells `traceId` and `spanId`, not
 //!   `traceID` and `spanID`. A collector that validates the schema drops the
 //!   identifiers otherwise.
-//!
-//! Exports: `Fn`.
 
 use std::sync::atomic::Ordering;
 
