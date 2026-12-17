@@ -78,7 +78,7 @@ pub fn Fn(TransportKind:Type::Enum, Context:&Context::Struct) -> Enum {
 }
 
 #[cfg(test)]
-mod Tests {
+mod Test {
 
 	use super::{Enum, Fn};
 	use crate::Transport::{

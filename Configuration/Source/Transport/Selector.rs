@@ -213,7 +213,7 @@ impl Default for Struct {
 }
 
 #[cfg(test)]
-mod Tests {
+mod Test {
 
 	use super::Struct;
 	use crate::Transport::{

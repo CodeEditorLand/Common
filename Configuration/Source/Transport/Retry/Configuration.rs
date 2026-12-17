@@ -54,7 +54,7 @@ impl From<&super::super::Config::Struct> for Struct {
 }
 
 #[cfg(test)]
-mod Tests {
+mod Test {
 
 	use std::time::Duration;
 

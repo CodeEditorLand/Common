@@ -102,7 +102,7 @@ pub fn Fn(Effect:Effect::Enum, Commit:Commit::Enum, Retryable:bool) -> Enum {
 }
 
 #[cfg(test)]
-mod Tests {
+mod Test {
 
 	use super::{Commit, Effect, Enum, Fn};
 
