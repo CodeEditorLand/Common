@@ -8,8 +8,8 @@
 //!
 //! ## What it refuses
 //!
-//! - Nothing at this level: it is a serializable data struct; the renderer
-//!   owns sanitization and trust enforcement.
+//! - Nothing at this level: it is a serializable data struct; the renderer owns
+//!   sanitization and trust enforcement.
 
 use std::collections::HashMap;
 

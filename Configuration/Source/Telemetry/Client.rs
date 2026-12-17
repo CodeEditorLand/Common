@@ -8,8 +8,8 @@
 //!
 //! ## What it refuses
 //!
-//! - A second initialisation: `OnceLock` accepts the first client only; a
-//!   later `Initialize` does not replace it.
+//! - A second initialisation: `OnceLock` accepts the first client only; a later
+//!   `Initialize` does not replace it.
 
 use std::sync::OnceLock;
 

@@ -8,8 +8,8 @@
 //!
 //! ## What it refuses
 //!
-//! - A release build, `Capture`/`Report` off, or an empty key: returns
-//!   `false` so no capture is sent.
+//! - A release build, `Capture`/`Report` off, or an empty key: returns `false`
+//!   so no capture is sent.
 
 use super::Cached;
 

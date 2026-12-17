@@ -8,8 +8,8 @@
 //!
 //! ## What it refuses
 //!
-//! - Nothing at this level: it is a declaration file; `Document::Provider`
-//!   owns the document lifecycle contract and its refusals.
+//! - Nothing at this level: it is a declaration file; `Document::Provider` owns
+//!   the document lifecycle contract and its refusals.
 //! Schema index: `Document` declares the `Document` namespace and its children.
 
 /// Effect constructor for applying incremental changes to a document.

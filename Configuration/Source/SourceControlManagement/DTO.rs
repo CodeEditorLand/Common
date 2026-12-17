@@ -8,8 +8,8 @@
 //!
 //! ## What it refuses
 //!
-//! - Nothing at this level: it is a declaration file; each child owns its
-//!   shape and refusals.
+//! - Nothing at this level: it is a declaration file; each child owns its shape
+//!   and refusals.
 //! Schema index: `DTO` declares the `DTO` namespace and its children.
 
 /// DTO for creating a new source control instance.

@@ -8,8 +8,8 @@
 //!
 //! ## What it refuses
 //!
-//! - Requests while open: `IsClosed` returns false once the circuit has
-//!   opened; the transport layer decides what to do with that state.
+//! - Requests while open: `IsClosed` returns false once the circuit has opened;
+//!   the transport layer decides what to do with that state.
 
 /// A circuit breaker wrapping one transport.
 #[derive(Debug, Clone)]

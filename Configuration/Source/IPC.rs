@@ -8,8 +8,8 @@
 //!
 //! ## What it refuses
 //!
-//! - Nothing at this level: it is a declaration file; `IPC::Provider` owns
-//!   the IPC contract and its refusals.
+//! - Nothing at this level: it is a declaration file; `IPC::Provider` owns the
+//!   IPC contract and its refusals.
 //! Schema index: `IPC` declares the `IPC` namespace and its children.
 
 /// Enumerated IPC channel identifiers for Wind ↔ Mountain invocations.

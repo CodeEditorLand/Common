@@ -8,8 +8,8 @@
 //!
 //! ## What it refuses
 //!
-//! - Nothing at this level: it is a serializable data struct; the provider
-//!   owns resolution.
+//! - Nothing at this level: it is a serializable data struct; the provider owns
+//!   resolution.
 
 use serde::{Deserialize, Serialize};
 use serde_json::Value;

@@ -5,7 +5,8 @@
 //! The module interface for the Storage service contract: Memento-style
 //! persistent key-value storage for extensions, with both the batch API
 //! (`GetAllStorage`, `SetAllStorage`) and the legacy per-key API; it declares
-//! the `Storage` namespace and its `GetItem`, `Provider` and `SetItem` children.
+//! the `Storage` namespace and its `GetItem`, `Provider` and `SetItem`
+//! children.
 //!
 //! ## What it refuses
 //!

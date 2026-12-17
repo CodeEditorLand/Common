@@ -7,8 +7,8 @@
 //!
 //! ## What it refuses
 //!
-//! - Nothing at this level: serde rejects any value other than the three
-//!   named variants.
+//! - Nothing at this level: serde rejects any value other than the three named
+//!   variants.
 
 use serde::{Deserialize, Serialize};
 

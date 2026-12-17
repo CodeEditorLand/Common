@@ -8,8 +8,8 @@
 //!
 //! ## What it refuses
 //!
-//! - Nothing locally: `Options` is forwarded as-is to `Provider.ShowSaveDialog`;
-//!   the provider owns validation and errors.
+//! - Nothing locally: `Options` is forwarded as-is to
+//!   `Provider.ShowSaveDialog`; the provider owns validation and errors.
 
 use std::{path::PathBuf, sync::Arc};
 

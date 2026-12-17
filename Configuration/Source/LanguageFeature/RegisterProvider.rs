@@ -7,8 +7,8 @@
 //!
 //! ## What it refuses
 //!
-//! - Nothing locally: `Registry.RegisterProvider` returns its own error
-//!   through `Common::Enum`.
+//! - Nothing locally: `Registry.RegisterProvider` returns its own error through
+//!   `Common::Enum`.
 
 use std::sync::Arc;
 

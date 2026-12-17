@@ -7,8 +7,8 @@
 //!
 //! ## What it refuses
 //!
-//! - Nothing locally: `ProvideSemanticTokensFull` returns its own error
-//!   through `Common::Enum`.
+//! - Nothing locally: `ProvideSemanticTokensFull` returns its own error through
+//!   `Common::Enum`.
 
 use std::sync::Arc;
 

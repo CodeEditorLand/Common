@@ -8,8 +8,8 @@
 //!
 //! ## What it refuses
 //!
-//! - Nothing at this level: the trait has one infallible accessor; the
-//!   runtime owns the environment it hands out.
+//! - Nothing at this level: the trait has one infallible accessor; the runtime
+//!   owns the environment it hands out.
 
 use std::sync::Arc;
 

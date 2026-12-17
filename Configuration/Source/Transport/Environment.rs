@@ -9,8 +9,9 @@
 //!
 //! ## What it refuses
 //!
-//! - Nothing at this level: it is a declaration file; `Environment::Constraints`
-//!   and `Environment::Requirements` own selection checks.
+//! - Nothing at this level: it is a declaration file;
+//!   `Environment::Constraints` and `Environment::Requirements` own selection
+//!   checks.
 //! Schema index: `Environment` declares the `Environment` relation and its
 //! children.
 

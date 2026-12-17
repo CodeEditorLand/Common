@@ -7,8 +7,8 @@
 //!
 //! ## What it refuses
 //!
-//! - Nothing at this level: it is a serializable data struct; the applier
-//!   owns validation of the URIs and edits.
+//! - Nothing at this level: it is a serializable data struct; the applier owns
+//!   validation of the URIs and edits.
 
 use serde::{Deserialize, Serialize};
 use serde_json::Value;

@@ -8,9 +8,9 @@
 //!
 //! ## What it refuses
 //!
-//! - Nothing locally: `GetWorkSpaceFolderInfo` returns the provider's own
-//!   error through `Common::Enum`, and `None` when the URI is outside every
-//!   open folder.
+//! - Nothing locally: `GetWorkSpaceFolderInfo` returns the provider's own error
+//!   through `Common::Enum`, and `None` when the URI is outside every open
+//!   folder.
 
 use std::sync::Arc;
 

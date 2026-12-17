@@ -8,8 +8,8 @@
 //!
 //! ## What it refuses
 //!
-//! - Nothing at this level: it is a declaration file; `Debug::Service` owns
-//!   the debug session contract and its refusals.
+//! - Nothing at this level: it is a declaration file; `Debug::Service` owns the
+//!   debug session contract and its refusals.
 //! Schema index: `Debug` declares the `Debug` namespace and its children.
 
 /// Trait for managing debug sessions, breakpoints, and DAP messages.

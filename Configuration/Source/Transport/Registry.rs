@@ -8,8 +8,8 @@
 //!
 //! ## What it refuses
 //!
-//! - Nothing at this level: it is the registry value; selection errors
-//!   surface as `Error::Struct` from the registry's operations.
+//! - Nothing at this level: it is the registry value; selection errors surface
+//!   as `Error::Struct` from the registry's operations.
 
 use std::{collections::HashMap, sync::Arc, time::Duration};
 

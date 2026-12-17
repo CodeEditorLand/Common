@@ -7,8 +7,8 @@
 //!
 //! ## What it refuses
 //!
-//! - Nothing locally: `ProvideCallHierarchyIncomingCalls` returns its own
-//!   error through `Common::Enum`.
+//! - Nothing locally: `ProvideCallHierarchyIncomingCalls` returns its own error
+//!   through `Common::Enum`.
 
 use std::sync::Arc;
 

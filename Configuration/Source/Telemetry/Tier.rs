@@ -44,15 +44,24 @@ pub enum Enum {
 // Returns the wire string representation of this tier.
 Backplane::Names! {
 	Enum: Enum,
+
 	Get: AsStr,
+
 	Rows: {
 		Mountain => "mountain",
+
 		Air => "air",
+
 		Echo => "echo",
+
 		Rest => "rest",
+
 		Grove => "grove",
+
 		Mist => "mist",
+
 		SideCar => "sidecar",
+
 		Common => "common",
 	},
 }

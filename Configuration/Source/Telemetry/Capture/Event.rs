@@ -9,8 +9,8 @@
 //!
 //! ## What it refuses
 //!
-//! - Disabled telemetry or an uninitialised client: returns early as a no-op;
-//!   a missing tier falls back to `common`.
+//! - Disabled telemetry or an uninitialised client: returns early as a no-op; a
+//!   missing tier falls back to `common`.
 
 use crate::Telemetry::{Allowed, Client, DistinctID};
 

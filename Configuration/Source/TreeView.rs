@@ -7,8 +7,8 @@
 //!
 //! ## What it refuses
 //!
-//! - Nothing at this level: it is a declaration file; `TreeView::Provider`
-//!   owns the tree-data contract and its refusals.
+//! - Nothing at this level: it is a declaration file; `TreeView::Provider` owns
+//!   the tree-data contract and its refusals.
 //! Schema index: `TreeView` declares the `TreeView` namespace and its children.
 
 /// DTOs for the TreeView service.

@@ -9,8 +9,8 @@
 //!
 //! ## What it refuses
 //!
-//! - Zero: the generator loops until the random `u128` is nonzero; tests
-//!   assert 32 hex digits, no zero prefix and stability across calls.
+//! - Zero: the generator loops until the random `u128` is nonzero; tests assert
+//!   32 hex digits, no zero prefix and stability across calls.
 //!
 //! Implementation detail: `Static` caches the process trace ID used by `Fn`
 //! alone.

@@ -7,8 +7,8 @@
 //!
 //! ## What it refuses
 //!
-//! - Nothing at this level: it is a serializable data struct; the
-//!   `Coordinate` conversion owns range checks.
+//! - Nothing at this level: it is a serializable data struct; the `Coordinate`
+//!   conversion owns range checks.
 
 use serde::{Deserialize, Serialize};
 

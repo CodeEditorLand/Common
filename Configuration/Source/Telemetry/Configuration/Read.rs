@@ -9,9 +9,9 @@
 //!
 //! ## What it refuses
 //!
-//! - An unreadable switch: a set variable whose value is not a recognised
-//!   truth or falsehood (`flase`, empty) reads as `false`, never as the
-//!   fallback, so a typo cannot open a gate.
+//! - An unreadable switch: a set variable whose value is not a recognised truth
+//!   or falsehood (`flase`, empty) reads as `false`, never as the fallback, so
+//!   a typo cannot open a gate.
 //!
 //! Implementation detail: `ReadString` and `ReadBool` are used by `Fn` alone.
 

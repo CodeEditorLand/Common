@@ -9,8 +9,8 @@
 //!
 //! ## What it refuses
 //!
-//! - Nothing at this level: serde rejects unknown discriminants; `Mapping`
-//!   owns the checked translation.
+//! - Nothing at this level: serde rejects unknown discriminants; `Mapping` owns
+//!   the checked translation.
 
 use serde::{Deserialize, Serialize};
 

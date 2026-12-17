@@ -8,8 +8,8 @@
 //!
 //! ## What it refuses
 //!
-//! - A zero or repeated span ID: `Rand::Fn` retries until nonzero; tests
-//!   assert a four-part header with a nonzero, varying span ID.
+//! - A zero or repeated span ID: `Rand::Fn` retries until nonzero; tests assert
+//!   a four-part header with a nonzero, varying span ID.
 
 use crate::Telemetry::EmitOTLPSpan;
 use super::{Sampled, TraceID, Version};

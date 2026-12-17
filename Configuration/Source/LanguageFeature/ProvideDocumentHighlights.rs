@@ -7,8 +7,8 @@
 //!
 //! ## What it refuses
 //!
-//! - Nothing locally: `ProvideDocumentHighlights` returns its own error
-//!   through `Common::Enum`.
+//! - Nothing locally: `ProvideDocumentHighlights` returns its own error through
+//!   `Common::Enum`.
 
 use std::sync::Arc;
 

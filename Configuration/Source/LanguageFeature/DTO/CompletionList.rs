@@ -7,8 +7,8 @@
 //!
 //! ## What it refuses
 //!
-//! - Nothing at this level: it is a serializable data struct; the provider
-//!   owns list construction.
+//! - Nothing at this level: it is a serializable data struct; the provider owns
+//!   list construction.
 
 use serde::{Deserialize, Serialize};
 

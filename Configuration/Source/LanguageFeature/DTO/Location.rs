@@ -7,8 +7,8 @@
 //!
 //! ## What it refuses
 //!
-//! - Nothing at this level: it is a serializable data struct; the provider
-//!   owns location construction.
+//! - Nothing at this level: it is a serializable data struct; the provider owns
+//!   location construction.
 
 use serde::{Deserialize, Serialize};
 use url::Url;

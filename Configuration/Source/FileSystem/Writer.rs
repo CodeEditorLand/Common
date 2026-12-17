@@ -9,8 +9,8 @@
 //!
 //! ## What it refuses
 //!
-//! - Every operation is fallible: each returns `Result<_, Common::Enum>` so
-//!   an I/O failure surfaces its error.
+//! - Every operation is fallible: each returns `Result<_, Common::Enum>` so an
+//!   I/O failure surfaces its error.
 
 use std::path::PathBuf;
 

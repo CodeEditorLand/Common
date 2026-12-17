@@ -7,8 +7,8 @@
 //!
 //! ## What it refuses
 //!
-//! - Nothing at this level: the trait has one infallible method; a backend
-//!   that cannot read a clock cannot satisfy it.
+//! - Nothing at this level: the trait has one infallible method; a backend that
+//!   cannot read a clock cannot satisfy it.
 
 /// Generator trait for timestamps.
 pub trait Trait {

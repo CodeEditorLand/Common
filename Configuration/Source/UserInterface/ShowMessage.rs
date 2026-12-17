@@ -16,8 +16,7 @@
 //! ## What it refuses
 //!
 //! - Nothing locally: the `OptionsValue` is forwarded as-is to
-//!   `Provider::ShowMessage`; a provider that rejects it returns its own
-//!   error.
+//!   `Provider::ShowMessage`; a provider that rejects it returns its own error.
 
 use std::sync::Arc;
 

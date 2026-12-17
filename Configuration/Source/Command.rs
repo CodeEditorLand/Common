@@ -8,8 +8,8 @@
 //!
 //! ## What it refuses
 //!
-//! - Nothing at this level: it is a declaration file; `Command::Executor`
-//!   owns the command contract and its refusals.
+//! - Nothing at this level: it is a declaration file; `Command::Executor` owns
+//!   the command contract and its refusals.
 //! Schema index: `Command` declares the `Command` namespace and its children.
 
 /// Effect constructor for executing a command by ID.

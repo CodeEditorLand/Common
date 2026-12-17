@@ -8,8 +8,8 @@
 //!
 //! ## What it refuses
 //!
-//! - Nothing at this level: it is a declaration file; `Workspace::Provider`
-//!   and `Workspace::EditApplier` own their contracts and refusals.
+//! - Nothing at this level: it is a declaration file; `Workspace::Provider` and
+//!   `Workspace::EditApplier` own their contracts and refusals.
 //! Schema index: `Workspace` declares the `Workspace` namespace and its
 //! children.
 

@@ -9,8 +9,8 @@
 //!
 //! ## What it refuses
 //!
-//! - Nothing at this level: it is a serializable data struct; the provider
-//!   owns stat errors.
+//! - Nothing at this level: it is a serializable data struct; the provider owns
+//!   stat errors.
 
 use serde::{Deserialize, Serialize};
 
