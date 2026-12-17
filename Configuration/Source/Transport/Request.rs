@@ -122,12 +122,12 @@ impl Struct {
 
 	/// Gets the timeout from metadata, if present.
 	pub fn TimeoutMilliseconds(&self) -> Option<u64> {
-		self.Metadata.get("timeout_ms").and_then(|Value| Value.parse().ok())
+		C!(Meta_Option(self.Metadata, "timeout_ms"))
 	}
 
 	/// Gets the priority from metadata, if present.
 	pub fn Priority(&self) -> Option<u32> {
-		self.Metadata.get("priority").and_then(|Value| Value.parse().ok())
+		C!(Meta_Option(self.Metadata, "priority"))
 	}
 
 	/// Validates the request.

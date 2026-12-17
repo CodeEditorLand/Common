@@ -37,24 +37,19 @@ pub fn Fn(
 		let CallDataClone = CallData.clone();
 
 		Box::pin(async move {
-			let MethodString = CallDataClone
-				.get("Method")
-				.and_then(Value::as_str)
-				.ok_or_else(|| {
-					Common::Enum::InvalidArgument {
-						ArgumentName:"CallData.Method".to_string(),
+			let MethodString = C!(
+				CallDataClone
+					|> Key("Method")
+					|> Texted
+					|> Require_Argument(
+						"CallData.Method",
+						"Expected a 'Method' string field in CallData for \
+						 proxying."
+					)
+			)
+			.to_string();
 
-						Reason:"Expected a 'Method' string field in CallData \
-						        for proxying."
-							.to_string(),
-					}
-				})?
-				.to_string();
-
-			let ParametersValue = (CallDataClone)
-				.get("Parameters")
-				.cloned()
-				.unwrap_or(::serde_json::Value::Null);
+			let ParametersValue = C!(Valued(CallDataClone, "Parameters"));
 
 			// A default timeout here; a real implementation might make this
 			// configurable by extracting it from the CallData payload.
