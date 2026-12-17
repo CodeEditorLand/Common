@@ -1,9 +1,14 @@
 //! # UserInterface::DTO::FileFilter
 //!
-//! Defines the Data Transfer Object for a single file filter in a native file
-//! dialog.
+//! ## What this is
 //!
-//! Exports: `Struct`.
+//! One selectable filter in a native file dialog's "files of type" dropdown:
+//! the display name and its file extensions.
+//!
+//! ## What it refuses
+//!
+//! - Nothing at this level: it is a serializable data struct; the dialog
+//!   provider owns filter matching.
 
 use serde::{Deserialize, Serialize};
 

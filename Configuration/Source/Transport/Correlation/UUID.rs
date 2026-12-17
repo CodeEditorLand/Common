@@ -1,8 +1,13 @@
 //! # Transport::Correlation::UUID: the default generator
 //!
-//! Mints a UUID v4 per call.
+//! ## What this is
 //!
-//! Exports: `Struct`.
+//! The default `Generator::Trait` implementation: mints a fresh UUID v4 per
+//! call.
+//!
+//! ## What it refuses
+//!
+//! - Nothing: `Generate` is infallible and always returns a new string.
 
 use super::Generator;
 

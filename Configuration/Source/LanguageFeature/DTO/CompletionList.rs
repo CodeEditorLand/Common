@@ -1,8 +1,14 @@
 //! # CompletionListDTO
 //!
-//! Defines the Data Transfer Object for a list of completion items.
+//! ## What this is
 //!
-//! Exports: `Struct`.
+//! The serializable completion list, analogous to `vscode.CompletionList`: the
+//! suggestions and the `IsIncomplete` flag (omitted when false).
+//!
+//! ## What it refuses
+//!
+//! - Nothing at this level: it is a serializable data struct; the provider
+//!   owns list construction.
 
 use serde::{Deserialize, Serialize};
 

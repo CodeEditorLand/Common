@@ -7,9 +7,16 @@
 
 //! # ShowQuickPick Effect
 //!
-//! Defines the `Action::Struct` for showing a quick pick list to the user.
+//! ## What this is
 //!
-//! Exports: `Fn`.
+//! Declarative `Action::Struct` that shows a quick-pick list through
+//! `UserInterfaceProvider`, resolving to the selected item labels or `None`
+//! when cancelled.
+//!
+//! ## What it refuses
+//!
+//! - Nothing locally: `Items` and `Options` are forwarded as-is to
+//!   `Provider::ShowQuickPick`; the provider owns validation and errors.
 
 use std::sync::Arc;
 

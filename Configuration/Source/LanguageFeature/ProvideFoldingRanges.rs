@@ -1,9 +1,14 @@
 //! # ProvideFoldingRanges Effect
 //!
-//! Defines the `Action::Struct` for requesting folding ranges from a language
-//! feature provider.
+//! ## What this is
 //!
-//! Exports: `Fn`.
+//! Declarative `Action::Struct` that requests folding ranges for a document
+//! URI from the `Registry::Trait` capability.
+//!
+//! ## What it refuses
+//!
+//! - Nothing locally: `ProvideFoldingRanges` returns its own error through
+//!   `Common::Enum`.
 
 use std::sync::Arc;
 

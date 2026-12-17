@@ -1,9 +1,15 @@
 //! # CustomEditor Service
 //!
-//! Defines the abstract contract for the Custom Editor service, which allows
-//! extensions to provide custom, Webview-based editors for specific file
-//! types.
+//! ## What this is
 //!
+//! The module interface for the Custom Editor service contract, which lets
+//! extensions provide Webview-based editors for specific file types; it
+//! declares the `CustomEditor` namespace and its `Provider` child.
+//!
+//! ## What it refuses
+//!
+//! - Nothing at this level: it is a declaration file; `CustomEditor::Provider`
+//!   owns the editor contract and its refusals.
 //! Schema index: `CustomEditor` declares the `CustomEditor` namespace and its
 //! children.
 

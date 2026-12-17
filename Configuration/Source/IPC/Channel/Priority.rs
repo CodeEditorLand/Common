@@ -1,6 +1,15 @@
 //! # IPC::Channel::Priority: the scheduling lane
 //!
-//! Exports: `Enum`.
+//! ## What this is
+//!
+//! The IPC scheduling priority enum (`High`, `Normal`, `Low`), kept separate
+//! from `Echo::Task::Priority` so Common stays dependency-free on Echo.
+//! Mountain's `mountain_ipc_invoke` wrapper maps it at the single submit site.
+//!
+//! ## What it refuses
+//!
+//! - Nothing at this level: it is an enum with three named lanes; there is no
+//!   numeric ordering to misuse.
 
 /// Deliberately isolated from `Echo::Task::Priority` so Common stays
 /// dependency-free on Echo. Mountain's `mountain_ipc_invoke` wrapper maps

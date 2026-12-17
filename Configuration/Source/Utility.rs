@@ -1,7 +1,14 @@
 //! # Common Utility Module
 //!
-//! Provides shared helper functions and utilities used across various services
-//! within the `Common` crate, such as serialization helpers.
+//! ## What this is
+//!
+//! The module interface for shared helpers used across the `Common` crate; it
+//! declares the `Utility` namespace and its `Serialization` child.
+//!
+//! ## What it refuses
+//!
+//! - Nothing at this level: it is a declaration file; `Utility::Serialization`
+//!   owns the helper contract and its refusals.
 //! Schema index: `Utility` declares the `Utility` namespace and its children.
 
 /// Shared serialization utilities for JSON and other formats.

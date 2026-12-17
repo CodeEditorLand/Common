@@ -1,10 +1,14 @@
 //! # DTO::WorkspaceEdit: a batch of changes across the workspace
 //!
-//! A serializable struct representing a workspace edit, which is a batch of
-//! changes that can include text edits and file operations (create, delete,
-//! rename). This is analogous to `vscode.WorkspaceEdit`.
+//! ## What this is
 //!
-//! Exports: `Struct`.
+//! A serializable workspace edit, analogous to `vscode.WorkspaceEdit`: a
+//! camelCase struct holding text edits grouped by resource URI.
+//!
+//! ## What it refuses
+//!
+//! - Nothing at this level: it is a serializable data struct; the applier
+//!   owns validation of the URIs and edits.
 
 use serde::{Deserialize, Serialize};
 use serde_json::Value;

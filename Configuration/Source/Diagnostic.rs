@@ -1,10 +1,15 @@
 //! # Diagnostic Service
 //!
-//! Defines the abstract contract for the Diagnostic service, responsible for
-//! managing problems like errors and warnings detected in the workspace.
-//! Includes the manager trait and `Action::Struct` constructors for all
-//! diagnostic operations.
+//! ## What this is
 //!
+//! The module interface for the Diagnostic service contract: the `Manager`
+//! trait and `Clear`, `GetAll`, `Set` constructors for workspace problems;
+//! it declares the `Diagnostic` namespace and its children.
+//!
+//! ## What it refuses
+//!
+//! - Nothing at this level: it is a declaration file; `Diagnostic::Manager`
+//!   owns the diagnostics contract and its refusals.
 //! Schema index: `Diagnostic` declares the `Diagnostic` namespace and its
 //! children.
 

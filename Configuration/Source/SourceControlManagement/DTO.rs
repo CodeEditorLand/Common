@@ -1,8 +1,15 @@
 //! # SourceControlManagement DTO Module
 //!
-//! Aggregates the Data Transfer Objects (DTOs) related to the Source Control
-//! Management API.
+//! ## What this is
 //!
+//! The module interface for Data Transfer Objects of the Source Control
+//! Management API; it declares the `DTO` namespace and its `Create`, `Group`,
+//! `GroupUpdate`, `InputBox`, `Provider`, `Resource` and `Update` children.
+//!
+//! ## What it refuses
+//!
+//! - Nothing at this level: it is a declaration file; each child owns its
+//!   shape and refusals.
 //! Schema index: `DTO` declares the `DTO` namespace and its children.
 
 /// DTO for creating a new source control instance.

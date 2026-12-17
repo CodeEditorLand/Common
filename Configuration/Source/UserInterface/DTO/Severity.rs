@@ -1,9 +1,14 @@
 //! # UserInterface::DTO::Severity DTO
 //!
-//! Defines the Data Transfer Object enum for representing the severity level
-//! of a user-facing message.
+//! ## What this is
 //!
-//! Exports: `Enum`.
+//! The severity enum for a user-facing message (`Info`, `Warning`, `Error`),
+//! which controls the notification's icon and colour.
+//!
+//! ## What it refuses
+//!
+//! - Nothing at this level: serde rejects any value other than the three
+//!   named variants.
 
 use serde::{Deserialize, Serialize};
 

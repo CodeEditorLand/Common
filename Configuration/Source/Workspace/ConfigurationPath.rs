@@ -1,9 +1,16 @@
 //! # Workspace::ConfigurationPath: read the workspace file path
 //!
-//! Defines the `Action::Struct` for retrieving the path to the workspace's
-//! configuration file.
+//! ## What this is
 //!
-//! Exports: `Fn`.
+//! Declarative `Action::Struct` that retrieves the path of the current
+//! workspace's configuration file (for example the `.code-workspace` file)
+//! from the `Workspace::Provider::Trait` capability.
+//!
+//! ## What it refuses
+//!
+//! - Nothing locally: `GetWorkSpaceConfigurationPath` returns the provider's
+//!   own error through `Common::Enum`, and `None` when no workspace file is
+//!   open.
 
 use std::{path::PathBuf, sync::Arc};
 

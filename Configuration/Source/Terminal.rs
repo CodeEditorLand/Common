@@ -1,9 +1,15 @@
 //! # Terminal Service
 //!
-//! Defines the abstract contract for the integrated Terminal service, including
-//! the provider trait and `Action::Struct` constructors for every
-//! terminal-related operation.
+//! ## What this is
 //!
+//! The module interface for the integrated Terminal service contract: its
+//! `Provider` trait and the `Action::Struct` constructors for terminal
+//! operations; it declares the `Terminal` namespace and its children.
+//!
+//! ## What it refuses
+//!
+//! - Nothing at this level: it is a declaration file; `Terminal::Provider` and
+//!   `Terminal::Create` own their contracts and refusals.
 //! Schema index: `Terminal` declares the `Terminal` namespace and its children.
 
 /// Effect constructor for creating a new terminal.

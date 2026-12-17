@@ -1,9 +1,14 @@
 //! # SourceControlManagement::DTO::Resource: one changed file
 //!
-//! A serializable struct representing a single item within a source control
-//! group, such as a file that has been modified, added, or deleted.
+//! ## What this is
 //!
-//! Exports: `Struct`.
+//! One item within a source control group: provider handle, group identifier,
+//! resource URI (`resourceUri`) and decorations (colour, tooltip, status icon).
+//!
+//! ## What it refuses
+//!
+//! - Nothing at this level: it is a serializable data struct; the source
+//!   control provider owns resource construction.
 
 use serde::{Deserialize, Serialize};
 use serde_json::Value;

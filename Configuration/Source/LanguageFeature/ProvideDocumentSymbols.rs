@@ -1,9 +1,14 @@
 //! # ProvideDocumentSymbols Effect
 //!
-//! Defines the `Action::Struct` for requesting document symbols from a language
-//! feature provider.
+//! ## What this is
 //!
-//! Exports: `Fn`.
+//! Declarative `Action::Struct` that requests document symbols for a document
+//! URI from the `Registry::Trait` capability.
+//!
+//! ## What it refuses
+//!
+//! - Nothing locally: `ProvideDocumentSymbols` returns its own error through
+//!   `Common::Enum`.
 
 use std::sync::Arc;
 

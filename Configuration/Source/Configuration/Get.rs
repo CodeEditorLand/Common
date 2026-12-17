@@ -8,10 +8,17 @@
 
 //! # GetConfiguration Effect
 //!
-//! Defines a declarative `Action::Struct` for retrieving a merged configuration
-//! value or section from the `Provider::Trait`.
+//! ## What this is
 //!
-//! Exports: `Fn`.
+//! Declarative `Action::Struct` that retrieves the final, merged configuration
+//! value or section from a `Provider::Trait`, applying the given
+//! `Overrides::Struct`.
+//!
+//! ## What it refuses
+//!
+//! - An `OverridesValue` that is not a valid `Overrides::Struct`: returns
+//!   `Common::Enum::InvalidArgument` naming `OverridesValue` and the parse
+//!   error.
 
 use std::sync::Arc;
 

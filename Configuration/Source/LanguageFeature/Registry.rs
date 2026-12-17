@@ -10,11 +10,18 @@
 
 //! # LanguageFeatureProviderRegistry Trait
 //!
-//! Defines the abstract service trait for managing and invoking all language
-//! feature providers. This serves as the central contract for all language
-//! intelligence capabilities.
+//! ## What this is
 //!
-//! Exports: `Trait`.
+//! The central service contract for language intelligence: registering,
+//! unregistering and invoking every language-feature provider (completions,
+//! hover, definition, references, symbols and the rest) through one registry
+//! instead of dozens of separate provider traits.
+//!
+//! ## What it refuses
+//!
+//! - Every operation is fallible: registration, invocation and lookup return
+//!   `Result<_, Common::Enum>` so a provider that cannot answer surfaces its
+//!   error rather than an empty result.
 
 use async_trait::async_trait;
 use serde_json::Value;

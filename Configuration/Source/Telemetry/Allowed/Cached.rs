@@ -1,9 +1,14 @@
 //! # Telemetry::Allowed::Cached: read the settings once
 //!
+//! ## What this is
+//!
 //! The one reader of `Configuration::Read::Fn`, so every gate below shares a
 //! single `OnceLock` and a single environment read.
 //!
-//! Exports: `Fn`.
+//! ## What it refuses
+//!
+//! - A second read: the `OnceLock` initializes once per process; later calls
+//!   return the cached configuration.
 //!
 //! Implementation detail: `Static` is the one-slot cache used by `Fn` alone.
 

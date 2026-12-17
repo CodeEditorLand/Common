@@ -1,9 +1,14 @@
 //! # Telemetry::EmitOTLPSpan::Now: the wall-clock nanosecond clock
 //!
-//! Span start and end are wall-clock (not monotonic) nanoseconds, matching the
-//! OTLP JSON field names.
+//! ## What this is
 //!
-//! Exports: `Fn`.
+//! The current wall-clock (not monotonic) time in nanoseconds since the Unix
+//! epoch, matching the OTLP JSON field names; span start and end both use it.
+//!
+//! ## What it refuses
+//!
+//! - A pre-epoch clock: `C!` maps a `duration_since(UNIX_EPOCH)` error to the
+//!   default value rather than panicking.
 
 use std::time::{SystemTime, UNIX_EPOCH};
 

@@ -1,9 +1,14 @@
 //! # Workspace::Name: the workspace name
 //!
-//! Defines the `Action::Struct` for retrieving the name of the current
-//! workspace.
+//! ## What this is
 //!
-//! Exports: `Fn`.
+//! Declarative `Action::Struct` that retrieves the display name of the
+//! current workspace from the `Workspace::Provider::Trait` capability.
+//!
+//! ## What it refuses
+//!
+//! - Nothing locally: `GetWorkSpaceName` returns the provider's own error
+//!   through `Common::Enum`.
 
 use std::sync::Arc;
 

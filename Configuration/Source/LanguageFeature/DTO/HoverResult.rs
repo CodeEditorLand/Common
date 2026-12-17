@@ -1,8 +1,15 @@
 //! # HoverResultDTO
 //!
-//! Defines the Data Transfer Object for the result of a hover provider request.
+//! ## What this is
 //!
-//! Exports: `Struct`.
+//! The serializable hover result, analogous to `vscode.Hover`: one or more
+//! markdown contents and an optional range (defaulting to the word at the
+//! request position).
+//!
+//! ## What it refuses
+//!
+//! - Nothing at this level: it is a serializable data struct; the hover
+//!   provider owns result construction.
 
 use serde::{Deserialize, Serialize};
 

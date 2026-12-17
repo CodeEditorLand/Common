@@ -1,9 +1,15 @@
 //! # TextEditDTO
 //!
-//! Defines the Data Transfer Object for representing a single text edit
-//! operation.
+//! ## What this is
 //!
-//! Exports: `Struct`.
+//! A serializable text edit, analogous to `vscode.TextEdit`: the range to
+//! replace and the new text. The building block for formatting and workspace
+//! edits.
+//!
+//! ## What it refuses
+//!
+//! - Nothing at this level: it is a serializable data struct; the applier
+//!   owns range validation.
 
 use serde::{Deserialize, Serialize};
 

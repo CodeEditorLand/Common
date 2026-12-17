@@ -1,9 +1,14 @@
 //! # Telemetry::Allowed::OTLP: is the OTLP pipe open
 //!
-//! True only in a debug build with `Capture` and `Emit` set. The span exporter
-//! consults this before opening a connection.
+//! ## What this is
 //!
-//! Exports: `Fn`.
+//! The OTLP pipe gate: true only in a debug build with `Capture` and `Emit`
+//! set. The span exporter consults it before opening a connection.
+//!
+//! ## What it refuses
+//!
+//! - A release build, or `Capture`/`Emit` off: returns `false` so no span
+//!   connection is opened.
 
 use super::Cached;
 

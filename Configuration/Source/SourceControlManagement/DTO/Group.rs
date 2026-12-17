@@ -1,9 +1,15 @@
 //! # SourceControlManagement::DTO::Group: a resource group
 //!
-//! A serializable struct representing a group of source control resources
-//! (e.g., "Changes", "Staged Changes").
+//! ## What this is
 //!
-//! Exports: `Struct`.
+//! A serializable named group of source control resources under one provider
+//! (for example "Changes" or "Staged Changes"), carrying the provider handle,
+//! identifier and label.
+//!
+//! ## What it refuses
+//!
+//! - Nothing at this level: it is a serializable data struct; the source
+//!   control provider owns group construction and validation.
 
 use serde::{Deserialize, Serialize};
 

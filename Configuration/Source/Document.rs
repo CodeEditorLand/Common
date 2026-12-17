@@ -1,9 +1,15 @@
 //! # Document Service
 //!
-//! Defines the abstract contract for the Document service, responsible for
-//! managing the lifecycle and content of text documents. Includes the provider
-//! trait and `Action::Struct` constructors for all document operations.
+//! ## What this is
 //!
+//! The module interface for the Document service contract: the `Provider`
+//! trait and the `Apply`, `Open`, `Save`, `SaveAll` and `SaveAs`
+//! constructors; it declares the `Document` namespace and its children.
+//!
+//! ## What it refuses
+//!
+//! - Nothing at this level: it is a declaration file; `Document::Provider`
+//!   owns the document lifecycle contract and its refusals.
 //! Schema index: `Document` declares the `Document` namespace and its children.
 
 /// Effect constructor for applying incremental changes to a document.

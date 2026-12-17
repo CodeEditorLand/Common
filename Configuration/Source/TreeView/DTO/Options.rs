@@ -1,9 +1,14 @@
 //! # TreeView::DTO::Options: a tree view's configuration
 //!
-//! A struct that holds the configuration options for a tree view instance
-//! registered by an extension.
+//! ## What this is
 //!
-//! Exports: `Struct`.
+//! The configuration options of a tree view registered by an extension:
+//! `CanSelectMany`, `HasHandleDrag` and `HasHandleDrop` (all default false).
+//!
+//! ## What it refuses
+//!
+//! - Nothing at this level: it is a serializable data struct; the tree view
+//!   provider owns registration validation.
 
 use serde::{Deserialize, Serialize};
 

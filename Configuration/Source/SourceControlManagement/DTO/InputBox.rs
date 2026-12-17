@@ -1,9 +1,14 @@
 //! # SourceControlManagement::DTO::InputBox: the commit box
 //!
-//! A serializable struct representing the state of the commit message input box
-//! associated with a source control provider.
+//! ## What this is
 //!
-//! Exports: `Struct`.
+//! The state of one provider's commit message box: current value, optional
+//! placeholder and visibility flag.
+//!
+//! ## What it refuses
+//!
+//! - Nothing at this level: it is a serializable data struct; the source
+//!   control provider owns box updates.
 
 use serde::{Deserialize, Serialize};
 

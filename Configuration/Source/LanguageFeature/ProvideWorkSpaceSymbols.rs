@@ -1,9 +1,14 @@
 //! # ProvideWorkSpaceSymbols Effect
 //!
-//! Defines the `Action::Struct` for requesting workspace symbols from a
-//! language feature provider.
+//! ## What this is
 //!
-//! Exports: `Fn`.
+//! Declarative `Action::Struct` that requests workspace symbols for a query
+//! from the `Registry::Trait` capability.
+//!
+//! ## What it refuses
+//!
+//! - Nothing locally: `Registry.ProvideWorkSpaceSymbols` returns its own error
+//!   through `Common::Enum`.
 
 use std::sync::Arc;
 

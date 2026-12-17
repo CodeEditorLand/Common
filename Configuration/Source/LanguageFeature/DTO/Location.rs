@@ -1,9 +1,14 @@
 //! # LocationDTO
 //!
-//! Defines the Data Transfer Object for representing a location, which includes
-//! a URI and a range within that resource.
+//! ## What this is
 //!
-//! Exports: `Struct`.
+//! A serializable location, analogous to `vscode.Location`: a URL plus a
+//! range, used by go-to-definition and find-references results.
+//!
+//! ## What it refuses
+//!
+//! - Nothing at this level: it is a serializable data struct; the provider
+//!   owns location construction.
 
 use serde::{Deserialize, Serialize};
 use url::Url;

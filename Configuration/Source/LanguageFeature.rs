@@ -6,11 +6,17 @@
 
 //! # LanguageFeature Service
 //!
-//! Defines the abstract contract for all language intelligence services,
-//! including the `LanguageFeatureProviderRegistry` trait, related Data Transfer
-//! Objects (DTOs), and `Action::Struct` constructors for every language feature
-//! operation. This is the largest and most complex service contract in the
-//! application.
+//! ## What this is
+//!
+//! The module interface for the language intelligence contract: the
+//! `LanguageFeatureProviderRegistry` trait, its DTOs, and one `Action::Struct`
+//! constructor per language-feature operation. It declares the namespace and
+//! its children only.
+//!
+//! ## What it refuses
+//!
+//! - Nothing at this level: it is a declaration file; each child module owns
+//!   its own refusals.
 //! Schema index: `LanguageFeature` declares the `LanguageFeature` namespace and
 //! its children.
 

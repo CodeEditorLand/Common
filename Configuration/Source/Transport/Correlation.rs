@@ -1,8 +1,14 @@
 //! # Transport::Correlation: the request-correlation identifier
 //!
-//! Used to uniquely identify requests and match responses to requests.
+//! ## What this is
 //!
-//! Exports: `Type`.
+//! The request-correlation identifier type (`String`) used to match responses
+//! to requests, together with its `Generator` contract and `UUID` child.
+//!
+//! ## What it refuses
+//!
+//! - Nothing at this level: it is a type alias and a declaration; the
+//!   `Generator::Trait` implementations own minting.
 
 /// A correlation ID.
 pub type Type = String;

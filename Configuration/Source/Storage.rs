@@ -1,12 +1,16 @@
 //! # Storage Service
 //!
-//! Defines the abstract contract for the Storage service, which provides
-//! Memento-style persistent key-value storage for extensions. Includes the
-//! provider trait and `Action::Struct` constructors for all storage operations.
+//! ## What this is
 //!
-//! The contract carries both the batch-oriented API (`GetAllStorage`,
-//! `SetAllStorage`) and the legacy per-key API.
+//! The module interface for the Storage service contract: Memento-style
+//! persistent key-value storage for extensions, with both the batch API
+//! (`GetAllStorage`, `SetAllStorage`) and the legacy per-key API; it declares
+//! the `Storage` namespace and its `GetItem`, `Provider` and `SetItem` children.
 //!
+//! ## What it refuses
+//!
+//! - Nothing at this level: it is a declaration file; `Storage::Provider` owns
+//!   the storage contract and its refusals.
 //! Schema index: `Storage` declares the `Storage` namespace and its children.
 
 /// Effect constructor for retrieving a single storage item by key.

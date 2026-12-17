@@ -8,11 +8,16 @@
 
 //! # InspectConfiguration Effect
 //!
-//! Defines a declarative `Action::Struct` for inspecting a configuration key
-//! across all its sources (default, user, workspace) via the
-//! `Inspector::Trait`.
+//! ## What this is
 //!
-//! Exports: `Fn`.
+//! Declarative `Action::Struct` that inspects a configuration key across all
+//! its sources (default, user, workspace) through `Inspector::Trait`.
+//!
+//! ## What it refuses
+//!
+//! - An `OverridesValue` that is not a valid `Overrides::Struct`: returns
+//!   `Common::Enum::InvalidArgument` naming `OverridesValue` and the parse
+//!   error.
 
 use std::sync::Arc;
 

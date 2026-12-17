@@ -1,7 +1,14 @@
 //! # FileSystem DTO Module
 //!
-//! Aggregates and re-exports all Data Transfer Objects (DTOs) related to the
-//! FileSystem service.
+//! ## What this is
+//!
+//! The module interface for Data Transfer Objects of the FileSystem service;
+//! it declares the `DTO` namespace and its `Stat` and `Type` children.
+//!
+//! ## What it refuses
+//!
+//! - Nothing at this level: it is a declaration file; `DTO::Stat` and
+//!   `DTO::Type` own their shapes and refusals.
 //! Schema index: `DTO` declares the `DTO` namespace and its children.
 
 // This file is currently empty because DTOs are defined directly in their

@@ -1,9 +1,15 @@
 //! # Configuration Service
 //!
-//! Defines the abstract contract for the Configuration service: the provider
-//! and inspector traits, the DTOs they exchange, and `Action::Struct`
-//! constructors for every configuration operation.
+//! ## What this is
 //!
+//! The module interface for the Configuration service contract: the `Provider`
+//! and `Inspector` traits, their DTOs, and the `Get`, `Inspect` and `Update`
+//! constructors; it declares the `Configuration` namespace and its children.
+//!
+//! ## What it refuses
+//!
+//! - Nothing at this level: it is a declaration file; `Configuration::Provider`
+//!   and `Configuration::Inspector` own their contracts and refusals.
 //! Schema index: `Configuration` declares the `Configuration` namespace and its
 //! children.
 

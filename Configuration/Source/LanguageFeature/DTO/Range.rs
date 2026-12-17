@@ -1,9 +1,14 @@
 //! # RangeDTO
 //!
-//! Defines the Data Transfer Object for representing a range of text in a
-//! document, spanning from a start position to an end position.
+//! ## What this is
 //!
-//! Exports: `Struct`.
+//! A serializable text range: zero-based start line/column and end line/column,
+//! the building block for selections, highlights and edits.
+//!
+//! ## What it refuses
+//!
+//! - Nothing at this level: it is a serializable data struct; consumers own
+//!   range validity checks.
 
 use serde::{Deserialize, Serialize};
 

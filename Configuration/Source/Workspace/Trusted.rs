@@ -1,9 +1,16 @@
 //! # Workspace::Trusted: is the workspace trusted
 //!
-//! Defines the `Action::Struct` for checking if the current workspace is
-//! trusted.
+//! ## What this is
 //!
-//! Exports: `Fn`.
+//! Declarative `Action::Struct` that asks the `Workspace::Provider::Trait`
+//! capability whether the current workspace is trusted (the security gate
+//! that restricts operations such as automatic task execution in untrusted
+//! folders).
+//!
+//! ## What it refuses
+//!
+//! - Nothing locally: `IsWorkSpaceTrusted` returns the provider's own error
+//!   through `Common::Enum`.
 
 use std::sync::Arc;
 

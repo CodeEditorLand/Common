@@ -1,8 +1,14 @@
 //! # Telemetry::Traceparent::Decoded: one parsed crossing
 //!
-//! The receiver opens a child span linked to `(TraceID, ParentSpanID)`.
+//! ## What this is
 //!
-//! Exports: `Struct`.
+//! The decoded traceparent pair: `TraceID`, `ParentSpanID` and the sampled
+//! flag. The receiver opens a child span linked to `(TraceID, ParentSpanID)`.
+//!
+//! ## What it refuses
+//!
+//! - Nothing at this level: it is a plain data struct; the traceparent parser
+//!   owns validation of the header before construction.
 
 /// A decoded crossing-id pair.
 #[derive(Clone, Debug, PartialEq, Eq)]

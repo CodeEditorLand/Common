@@ -1,9 +1,15 @@
 //! # Configuration::DTO::Overrides: resource and language overrides
 //!
-//! Defines the Data Transfer Object for specifying configuration overrides
-//! when retrieving or inspecting values.
+//! ## What this is
 //!
-//! Exports: `Struct`.
+//! The serializable overrides DTO for configuration reads and inspections: an
+//! optional resource URI and an optional language identifier, used to resolve
+//! resource-specific settings and `[language]` blocks.
+//!
+//! ## What it refuses
+//!
+//! - Nothing at this level: it is a serializable data struct; the provider
+//!   owns resolution.
 
 use serde::{Deserialize, Serialize};
 use serde_json::Value;

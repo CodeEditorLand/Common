@@ -1,6 +1,14 @@
 //! # LanguageFeature::DTO::CompletionContext: why a completion was asked for
 //!
-//! Exports: `Struct`.
+//! ## What this is
+//!
+//! The completion request context, analogous to `vscode.CompletionContext`:
+//! the `TriggerKind` and an optional trigger character.
+//!
+//! ## What it refuses
+//!
+//! - Nothing at this level: it is a serializable data struct; the completion
+//!   provider owns request validation.
 
 use serde::{Deserialize, Serialize};
 

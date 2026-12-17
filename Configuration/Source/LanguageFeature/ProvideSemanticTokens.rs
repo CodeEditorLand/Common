@@ -1,9 +1,14 @@
 //! # ProvideSemanticTokens Effect
 //!
-//! Defines the `Action::Struct` for requesting semantic tokens from a language
-//! feature provider.
+//! ## What this is
 //!
-//! Exports: `Fn`.
+//! Declarative `Action::Struct` that requests full semantic tokens for a
+//! document URI from the `Registry::Trait` capability.
+//!
+//! ## What it refuses
+//!
+//! - Nothing locally: `ProvideSemanticTokensFull` returns its own error
+//!   through `Common::Enum`.
 
 use std::sync::Arc;
 

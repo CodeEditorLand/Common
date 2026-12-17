@@ -7,9 +7,17 @@
 
 //! # ShowMessage Effect
 //!
-//! Defines the `Action::Struct` for displaying a modal message to the user.
+//! ## What this is
 //!
-//! Exports: `Fn`.
+//! Declarative `Action::Struct` that shows a message to the user with a
+//! `Severity::Enum` and optional action buttons through the
+//! `UserInterfaceProvider`, resolving to the clicked button title or `None`.
+//!
+//! ## What it refuses
+//!
+//! - Nothing locally: the `OptionsValue` is forwarded as-is to
+//!   `Provider::ShowMessage`; a provider that rejects it returns its own
+//!   error.
 
 use std::sync::Arc;
 

@@ -1,9 +1,16 @@
 //! # Transport::Type::Detector: runtime transport detection
 //!
-//! Provides runtime detection of the appropriate transport based on the
-//! environment and its capabilities.
+//! ## What this is
 //!
-//! Exports: `Trait`.
+//! The trait a backend implements to detect the best available transport for
+//! the current environment, check one transport's availability, and list all
+//! available transports.
+//!
+//! ## What it refuses
+//!
+//! - Nothing at this level: the trait's three methods are infallible; an
+//!   implementation reports absence through `IsTransportAvailable` /
+//!   `ListAvailableTransports` rather than an error.
 
 use super::Enum;
 

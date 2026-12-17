@@ -8,10 +8,16 @@
 
 //! # UpdateConfiguration Effect
 //!
-//! Defines the `Action::Struct` for updating a configuration value in a
-//! specific target scope.
+//! ## What this is
 //!
-//! Exports: `Fn`.
+//! Declarative `Action::Struct` that updates a configuration key at a target
+//! scope (User or Workspace settings) through `Provider::Trait`.
+//!
+//! ## What it refuses
+//!
+//! - A `TargetAsU32` that does not deserialize to `Target::Enum`, and an
+//!   `OverridesValue` that is not a valid `Overrides::Struct`: returns
+//!   `Common::Enum::InvalidArgument` naming the argument and the parse error.
 
 use std::sync::Arc;
 

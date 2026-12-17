@@ -1,9 +1,15 @@
 //! # Telemetry::EmitOTLPSpan::Available: the circuit breaker
 //!
-//! Starts open. A single failed POST closes it, so a missing collector does not
-//! tax every emit.
+//! ## What this is
 //!
-//! Exports: `Static` (crate-visible).
+//! A crate-visible flag recording whether the OTLP pipe is still considered
+//! reachable. It starts open; a single failed POST closes it, so a missing
+//! collector does not tax every emit.
+//!
+//! ## What it refuses
+//!
+//! - A closed pipe: once the flag is false, emits are skipped rather than
+//!   retried against a collector that already failed.
 
 use std::sync::atomic::AtomicBool;
 

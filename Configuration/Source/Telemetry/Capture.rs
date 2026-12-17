@@ -1,9 +1,15 @@
 //! # Telemetry::Capture: the three PostHog capture shapes
 //!
-//! Every event this crate emits is one of three shapes: a named event, an
-//! error, or a session start. They share the tier stamp and the identity
-//! properties, and differ only in the event name and the payload.
+//! ## What this is
 //!
+//! The three capture shapes every emitted event takes - named event, error,
+//! session start - which share the tier stamp and identity properties and
+//! differ only in event name and payload.
+//!
+//! ## What it refuses
+//!
+//! - Nothing at this level: it is a declaration file; `Capture::Error`,
+//!   `Capture::Event` and `Capture::Session` own their payloads and refusals.
 //! Schema index: `Capture` declares the `Capture` relation and its children.
 
 /// Emit `land:<tier>:error`.

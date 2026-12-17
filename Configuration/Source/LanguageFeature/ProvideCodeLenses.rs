@@ -1,9 +1,14 @@
 //! # ProvideCodeLenses Effect
 //!
-//! Defines the `Action::Struct` for requesting code lenses from a language
-//! feature provider.
+//! ## What this is
 //!
-//! Exports: `Fn`.
+//! Declarative `Action::Struct` that requests code lenses for a document URI
+//! from the `Registry::Trait` capability.
+//!
+//! ## What it refuses
+//!
+//! - Nothing locally: `ProvideCodeLenses` returns its own error through
+//!   `Common::Enum`.
 
 use std::sync::Arc;
 

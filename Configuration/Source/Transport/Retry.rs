@@ -1,6 +1,14 @@
 //! # Transport::Retry: the retry strategy
 //!
-//! Exports: `Enum`.
+//! ## What this is
+//!
+//! The retry strategy selector (`None`, `Fixed`, `Exponential`,
+//! `ExponentialJitter`) with its `Configuration` and `Decision` children.
+//!
+//! ## What it refuses
+//!
+//! - Nothing at this level: it is an enum and a declaration; `Retry::Decision`
+//!   owns whether a failure may be replayed.
 
 /// Retry strategy selector.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

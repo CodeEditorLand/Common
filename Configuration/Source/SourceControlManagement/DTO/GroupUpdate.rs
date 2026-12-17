@@ -1,10 +1,14 @@
 //! # SourceControlManagement::DTO::GroupUpdate: change a group
 //!
-//! A serializable struct used to update the properties of a source control
-//! group, such as its label or visibility, without affecting its list of
-//! resources.
+//! ## What this is
 //!
-//! Exports: `Struct`.
+//! The serializable update for a source control group's label (and optional
+//! provider handle) without touching its resource list.
+//!
+//! ## What it refuses
+//!
+//! - Nothing at this level: it is a serializable data struct; the source
+//!   control provider owns update validation.
 
 use serde::{Deserialize, Serialize};
 

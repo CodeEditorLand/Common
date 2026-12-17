@@ -1,9 +1,14 @@
 //! # TreeView Service
 //!
-//! Defines the abstract contract for the TreeView service, including the
-//! provider trait, related Data Transfer Objects (DTOs), and `Action::Struct`
-//! constructors for every tree view operation.
+//! ## What this is
 //!
+//! The module interface for the TreeView service contract: its `Provider`
+//! trait and `DTO` children; it declares the `TreeView` namespace.
+//!
+//! ## What it refuses
+//!
+//! - Nothing at this level: it is a declaration file; `TreeView::Provider`
+//!   owns the tree-data contract and its refusals.
 //! Schema index: `TreeView` declares the `TreeView` namespace and its children.
 
 /// DTOs for the TreeView service.

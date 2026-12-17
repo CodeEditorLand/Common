@@ -1,9 +1,14 @@
 //! # ProvideTypeHierarchy Effect
 //!
-//! Defines the `Action::Struct` for requesting type hierarchy supertypes from a
-//! language feature provider.
+//! ## What this is
 //!
-//! Exports: `Fn`.
+//! Declarative `Action::Struct` that requests type-hierarchy supertypes for an
+//! item from the `Registry::Trait` capability.
+//!
+//! ## What it refuses
+//!
+//! - Nothing locally: `ProvideTypeHierarchySupertypes` returns its own error
+//!   through `Common::Enum`.
 
 use std::sync::Arc;
 

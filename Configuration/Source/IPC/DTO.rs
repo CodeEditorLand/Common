@@ -1,8 +1,15 @@
 //! # IPC DTO Module
 //!
-//! Aggregates the Data Transfer Objects (DTOs) related to the Inter-Process
-//! Communication service.
+//! ## What this is
 //!
+//! The module interface for Data Transfer Objects of the Inter-Process
+//! Communication service; it declares the `DTO` namespace and its `Target`
+//! child.
+//!
+//! ## What it refuses
+//!
+//! - Nothing at this level: it is a declaration file; `DTO::Target` owns the
+//!   target enum and its refusals.
 //! Schema index: `DTO` declares the `DTO` namespace and its children.
 
 /// Enum identifying the target service context for an RPC message.

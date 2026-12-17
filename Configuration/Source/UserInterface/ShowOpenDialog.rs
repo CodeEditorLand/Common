@@ -8,10 +8,16 @@
 
 //! # ShowOpenDialog Effect
 //!
-//! Defines the `Action::Struct` for showing a native file or folder open
-//! dialog.
+//! ## What this is
 //!
-//! Exports: `Fn`.
+//! Declarative `Action::Struct` that opens a native file or folder dialog
+//! through `UserInterfaceProvider`, resolving to the chosen paths or `None`
+//! when cancelled.
+//!
+//! ## What it refuses
+//!
+//! - Nothing locally: `Options` is forwarded as-is to
+//!   `Provider::ShowOpenDialog`; the provider owns validation and errors.
 
 use std::{path::PathBuf, sync::Arc};
 

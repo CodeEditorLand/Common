@@ -1,8 +1,14 @@
 //! # SaveDialog::Struct
 //!
-//! Defines the Data Transfer Object for the options of a file save dialog.
+//! ## What this is
 //!
-//! Exports: `Struct`.
+//! The serializable options for a file save dialog: it flattens the shared
+//! `Dialog::Struct` base and can gain save-specific properties later.
+//!
+//! ## What it refuses
+//!
+//! - Nothing at this level: it is a serializable data struct; the dialog
+//!   provider owns validation.
 
 use serde::{Deserialize, Serialize};
 

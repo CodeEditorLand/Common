@@ -1,10 +1,15 @@
 //! # Telemetry::Client: the process-wide PostHog client
 //!
-//! Populated once by `Initialize::Fn`; every `Capture::*::Fn` reads through
-//! this static. Sidecars share one client per process, like Mountain's
-//! `Binary/Build/PostHogPlugin/Client`.
+//! ## What this is
 //!
-//! Exports: `Static`.
+//! The process-wide PostHog client in a `OnceLock`, populated once by
+//! `Initialize::Fn` and read by every `Capture::*::Fn`; sidecars share one
+//! client per process, like Mountain's `Binary/Build/PostHogPlugin/Client`.
+//!
+//! ## What it refuses
+//!
+//! - A second initialisation: `OnceLock` accepts the first client only; a
+//!   later `Initialize` does not replace it.
 
 use std::sync::OnceLock;
 

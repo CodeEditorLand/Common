@@ -1,9 +1,14 @@
 //! # PositionDTO
 //!
-//! Defines the Data Transfer Object for representing a zero-based line and
-//! column position in a text document.
+//! ## What this is
 //!
-//! Exports: `Struct`.
+//! A serializable zero-based line and column position in a text document,
+//! with the `Coordinate` child for checked column conversion.
+//!
+//! ## What it refuses
+//!
+//! - Nothing at this level: it is a serializable data struct; the
+//!   `Coordinate` conversion owns range checks.
 
 use serde::{Deserialize, Serialize};
 

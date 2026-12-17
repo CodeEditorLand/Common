@@ -1,9 +1,15 @@
 //! # Telemetry::Allowed::PostHog: is the PostHog pipe open
 //!
-//! True only in a debug build with `Capture`, `Report` set and a non-empty API
-//! key. Every `Capture::*::Fn` consults this before doing any work.
+//! ## What this is
 //!
-//! Exports: `Fn`.
+//! The PostHog pipe gate: true only in a debug build with `Capture`, `Report`
+//! set and a non-empty API key. Every `Capture::*::Fn` consults it before
+//! doing any work.
+//!
+//! ## What it refuses
+//!
+//! - A release build, `Capture`/`Report` off, or an empty key: returns
+//!   `false` so no capture is sent.
 
 use super::Cached;
 

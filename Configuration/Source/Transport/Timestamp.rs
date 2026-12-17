@@ -1,8 +1,14 @@
 //! # Transport::Timestamp: the transport clock
 //!
-//! Time in microseconds since the Unix epoch (1970-01-01 00:00:00 UTC).
+//! ## What this is
 //!
-//! Exports: `Type`.
+//! The transport timestamp type: microseconds since the Unix epoch, with its
+//! `Generator` contract and `System` child.
+//!
+//! ## What it refuses
+//!
+//! - Nothing at this level: it is a type alias and a declaration; the
+//!   `Generator::Trait` implementations own reading the clock.
 
 /// A timestamp in microseconds since the Unix epoch.
 pub type Type = u64;
