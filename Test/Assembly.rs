@@ -13,7 +13,7 @@
 	unused_variables
 )]
 
-use Common::Assembly;
+use CommonLibrary::Assembly;
 
 #[test]
 fn Assembly_Graph_Validates() {
