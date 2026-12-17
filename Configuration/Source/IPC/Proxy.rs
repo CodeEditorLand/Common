@@ -46,7 +46,7 @@ pub fn Fn(
 						"Expected a 'Method' string field in CallData for \
 						 proxying."
 					)
-			)
+			)?
 			.to_string();
 
 			let ParametersValue = C!(Valued(CallDataClone, "Parameters"));
