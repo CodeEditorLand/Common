@@ -10,61 +10,22 @@
 	clippy::single_match
 )]
 
-//! # Common: Abstract Core Library for Code Editor Land
+//! # Common::Library: abstract core contract for Land
 //!
-//! Every Element in Land depends on Common. It defines the traits, services,
-//! and data transfer objects that form the application's public API contract.
-//! Mountain implements these traits. Wind and Cocoon consume them.
+//! ## What this is
 //!
-//! ## Why Common Exists
+//! Every Element depends on Common: it defines the traits, services and DTOs
+//! that form the public API contract (Mountain implements them; Wind and Cocoon
+//! consume them) — `Effect` (`Action::Struct`), `Environment` (capability
+//! provider), `Error`, `Transport`, `DTO` and 20 service domains; declares
+//! `Template`, `Assembly` and the crate-root attributes.
 //!
-//! Common enforces a clean separation between "what the app can do" (traits)
-//! and "how it does it" (Mountain's concrete implementations). This means:
+//! ## What it refuses
 //!
-//! - You can test business logic without launching Tauri
-//! - New backends can implement the same traits
-//! - The TypeScript frontend only needs to know the DTO shapes
-//!
-//! ## Key Abstractions
-//!
-//! - **Action::Struct**: Declarative effect type executed by Mountain's
-//!   runtime. Business logic is described as composable effects, not imperative
-//!   calls.
-//! - **Service traits**: FileSystemService, ProcessService, ExtensionService,
-//!   and 15 more domain-specific contracts.
-//! - **DTOs**: Type-safe data objects shared across IPC boundaries (gRPC, Tauri
-//!   commands, WebSocket).
-//! - **Error types**: Structured errors with context for every service domain.
-//!
-//! ## Module Layout
-//!
-//! | Module | Contents |
-//! |---|---|
-//! | `Effect/` | Action::Struct enum, builders, and combinators |
-//! | `Environment/` | Capability provider trait (dependency injection) |
-//! | `Error/` | Domain-specific error types with context |
-//! | `Transport/` | Transport-agnostic communication (gRPC, IPC, WASM) |
-//! | `DTO/` | Re-exported data transfer objects from all services |
-//! | `Command/` .. `Workspace/` | Service trait definitions (20 domains) |
-//!
-//! ## Architecture
-//!
-//! For a complete overview of the system architecture, process model,
-//! IPC design, service layers, and data flow patterns, see
-//! [Architecture.md](https://github.com/CodeEditorLand/Land/blob/main/Documentation/GitHub/Architecture.md)
-//! (`Documentation/GitHub/Architecture.md` in the checkout).
-//!
-//! ## Getting Started
-//!
-//! Common builds as part of the Land monorepo:
-//! ```bash
-//! cargo build -p Common
-//! cargo test -p Common
-//! ```
-//!
-//! Full setup: <https://github.com/CodeEditorLand/Land>
-//!
-//! Schema index: `CommonLibrary` declares every context of the crate.
+//! - Nothing at this level: it is a declaration file; no concrete backend lives
+//!   here.
+//! Schema index: this file declares its children and holds no definition of its
+//! own.
 
 /// Declarative effect types and runtime for composing async operations.
 #[macro_use]
