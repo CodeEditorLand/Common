@@ -21,7 +21,7 @@
 use async_trait::async_trait;
 use serde_json::Value;
 
-use super::DTO::Entry::Struct;
+use super::DTO::Struct;
 use crate::{Environment, Error::Common};
 
 /// An abstract service contract for an environment component that can manage
