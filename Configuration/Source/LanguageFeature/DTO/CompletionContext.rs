@@ -26,17 +26,18 @@ pub struct Struct {
 }
 
 pub mod TriggerKind {
+
 	//! # LanguageFeature::DTO::CompletionContext::TriggerKind: what started it
 	//!
 	//! ## What this is
 	//!
-	//! The completion trigger kind enum: `TriggerCharacter` (1) or `Invoke` (2).
-	//! The discriminants are the wire contract.
+	//! The completion trigger kind enum: `TriggerCharacter` (1) or `Invoke`
+	//! (2). The discriminants are the wire contract.
 	//!
 	//! ## What it refuses
 	//!
-	//! - Nothing at this level: serde rejects any discriminant other than the two
-	//!   named variants.
+	//! - Nothing at this level: serde rejects any discriminant other than the
+	//!   two named variants.
 
 	use serde::{Deserialize, Serialize};
 

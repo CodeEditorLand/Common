@@ -12,6 +12,7 @@
 //! Schema index: `Error` declares the `Error` namespace and its children.
 
 pub mod Common {
+
 	//! # Error::Common: the universal error enum
 	//!
 	//! ## What this is

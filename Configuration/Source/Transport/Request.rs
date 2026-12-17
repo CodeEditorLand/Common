@@ -194,6 +194,7 @@ impl Struct {
 
 #[cfg(test)]
 pub mod Test {
+
 	//! # Transport::Request::Test: construction, builder and validation
 	//!
 	//! ## What this is
@@ -286,7 +287,8 @@ pub mod Test {
 
 	#[test]
 	fn MalformedPriorityIsRefused() {
-		let Request = Struct::New("valid.method").WithMetadata("priority", "high");
+		let Request =
+			Struct::New("valid.method").WithMetadata("priority", "high");
 
 		assert!(Request.Validate().is_err());
 

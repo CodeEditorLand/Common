@@ -22,13 +22,14 @@ pub struct Struct {
 }
 
 pub mod Configuration {
+
 	//! # Transport::CircuitBreaker::Configuration: breaker thresholds
 	//!
 	//! ## What this is
 	//!
 	//! The breaker thresholds: consecutive failures before opening (default 5),
-	//! reset timeout (default 60 s) and half-open successes to close (default 2),
-	//! projected from the shared `Transport::Config` via `From`.
+	//! reset timeout (default 60 s) and half-open successes to close (default
+	//! 2), projected from the shared `Transport::Config` via `From`.
 	//!
 	//! ## What it refuses
 	//!
@@ -46,7 +47,8 @@ pub mod Configuration {
 		/// Duration to wait before transitioning to half-open.
 		pub ResetTimeout:Duration,
 
-		/// Successful requests in half-open state required to close the circuit.
+		/// Successful requests in half-open state required to close the
+		/// circuit.
 		pub SuccessThreshold:u32,
 	}
 
@@ -64,9 +66,9 @@ pub mod Configuration {
 
 	/// Project the shared transport configuration onto the breaker view.
 	///
-	/// `Transport::Config` owns the failure threshold and reset timeout; this type
-	/// is the breaker's view of them. `SuccessThreshold` has no shared field, so it
-	/// keeps its own default.
+	/// `Transport::Config` owns the failure threshold and reset timeout; this
+	/// type is the breaker's view of them. `SuccessThreshold` has no shared
+	/// field, so it keeps its own default.
 	impl From<&super::super::Config::Struct> for Struct {
 		fn from(Config:&super::super::Config::Struct) -> Self {
 			Self {

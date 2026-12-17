@@ -13,6 +13,7 @@
 use serde::{Deserialize, Serialize};
 
 pub mod Coordinate {
+
 	//! # LanguageFeature::DTO::Position::Coordinate: columns are not bytes
 	//!
 	//! ## What this is
@@ -27,26 +28,28 @@ pub mod Coordinate {
 	//!
 	//! They agree only for ASCII. For the line `a😀b` the offset before `b` is
 	//! UTF-8 byte `5` and UTF-16 unit `3`. A consumer that slices a Rust string
-	//! with a UTF-16 column either panics on a non-boundary or silently reads the
-	//! wrong character, and the emoji occupies two UTF-16 units, so one column
-	//! value names a position *inside* a character.
+	//! with a UTF-16 column either panics on a non-boundary or silently reads
+	//! the wrong character, and the emoji occupies two UTF-16 units, so one
+	//! column value names a position *inside* a character.
 	//!
 	//! ## What it refuses
 	//!
-	//! - A column inside a character: a UTF-16 column of `2` in `a😀b` splits the
-	//!   surrogate pair, and a UTF-8 column of `2` splits the emoji's bytes. Both
-	//!   return `None` rather than clamping to the nearest boundary.
+	//! - A column inside a character: a UTF-16 column of `2` in `a😀b` splits
+	//!   the surrogate pair, and a UTF-8 column of `2` splits the emoji's
+	//!   bytes. Both return `None` rather than clamping to the nearest
+	//!   boundary.
 	//! - An out-of-range column.
 	//!
-	//! The caller supplies the line: splitting a document into lines (and deciding
-	//! what to do with `\r\n`) is a separate step, not a column conversion.
+	//! The caller supplies the line: splitting a document into lines (and
+	//! deciding what to do with `\r\n`) is a separate step, not a column
+	//! conversion.
 	//!
 	//! Exports: `FromUtf16`, `FromUtf8`.
 
 	/// Convert a UTF-16 code-unit column to a UTF-8 byte column.
 	///
-	/// Returns `None` when the column falls inside a character or past the end of
-	/// the line.
+	/// Returns `None` when the column falls inside a character or past the end
+	/// of the line.
 	pub fn FromUtf16(Line:&str, Column:u32) -> Option<u32> {
 		// The result is a `u32`; a line longer than that cannot be addressed.
 		if Line.len() > u32::MAX as usize {
@@ -79,8 +82,8 @@ pub mod Coordinate {
 
 	/// Convert a UTF-8 byte column to a UTF-16 code-unit column.
 	///
-	/// Returns `None` when the column is not a character boundary or is past the
-	/// end of the line.
+	/// Returns `None` when the column is not a character boundary or is past
+	/// the end of the line.
 	pub fn FromUtf8(Line:&str, Column:u32) -> Option<u32> {
 		// The result is a `u32`; a line longer than that cannot be addressed.
 		if Line.len() > u32::MAX as usize {
@@ -131,8 +134,8 @@ pub mod Coordinate {
 			assert_eq!(FromUtf8(Line, 6), Some(4));
 		}
 
-		/// A column inside the surrogate pair, or inside the emoji's bytes, is not
-		/// a position: it is refused, never clamped.
+		/// A column inside the surrogate pair, or inside the emoji's bytes, is
+		/// not a position: it is refused, never clamped.
 		#[test]
 		fn InsideACharacterIsRefused() {
 			let Line = "a😀b";
@@ -146,8 +149,8 @@ pub mod Coordinate {
 			assert_eq!(FromUtf8(Line, 4), None);
 		}
 
-		/// A combining mark is its own character: the boundary between `e` and the
-		/// mark is a real column.
+		/// A combining mark is its own character: the boundary between `e` and
+		/// the mark is a real column.
 		#[test]
 		fn CombiningMarkHasItsOwnBoundary() {
 			let Line = "e\u{0301}x";

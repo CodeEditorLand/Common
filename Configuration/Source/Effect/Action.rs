@@ -15,12 +15,14 @@
 use std::{future::Future, pin::Pin, sync::Arc};
 
 pub mod Once {
+
 	//! # Effect::Action::Once: an operation that runs exactly once
 	//!
 	//! ## What this is
 	//!
-	//! The one-shot sibling of `Action::Struct`. It owns its captured arguments,
-	//! consumes itself on execution and cannot be cloned or replayed.
+	//! The one-shot sibling of `Action::Struct`. It owns its captured
+	//! arguments, consumes itself on execution and cannot be cloned or
+	//! replayed.
 	//!
 	//! ## Why it exists
 	//!
@@ -32,13 +34,13 @@ pub mod Once {
 	//!
 	//! ## What it refuses
 	//!
-	//! - A second execution: `Execute` takes `self` by value, so the type system
-	//!   rejects a replay.
-	//! - A shared closure: the factory is `FnOnce`, so a captured buffer is moved
-	//!   into the operation rather than cloned into it.
+	//! - A second execution: `Execute` takes `self` by value, so the type
+	//!   system rejects a replay.
+	//! - A shared closure: the factory is `FnOnce`, so a captured buffer is
+	//!   moved into the operation rather than cloned into it.
 	//!
-	//! Single execution is not idempotence: a retry after an uncertain commit is
-	//! still a separate decision (see `Transport::Retry::Decision`).
+	//! Single execution is not idempotence: a retry after an uncertain commit
+	//! is still a separate decision (see `Transport::Retry::Decision`).
 	//!
 	//! Exports: `Struct`.
 
@@ -52,20 +54,25 @@ pub mod Once {
 				dyn FnOnce(
 						TCapability,
 					) -> Pin<
-						Box<dyn Future<Output = Result<TOutput, TError>> + Send>,
+						Box<
+							dyn Future<Output = Result<TOutput, TError>> + Send,
+						>,
 					> + Send,
 			>,
 		>,
 	}
 
 	impl<TCapability, TError, TOutput> Struct<TCapability, TError, TOutput> {
-		/// Creates a one-shot action from a function that consumes its arguments.
+		/// Creates a one-shot action from a function that consumes its
+		/// arguments.
 		pub fn New(
 			Function:Box<
 				dyn FnOnce(
 						TCapability,
 					) -> Pin<
-						Box<dyn Future<Output = Result<TOutput, TError>> + Send>,
+						Box<
+							dyn Future<Output = Result<TOutput, TError>> + Send,
+						>,
 					> + Send,
 			>,
 		) -> Self {
@@ -110,8 +117,8 @@ pub mod Once {
 			assert_eq!(Result, Ok(42));
 		}
 
-		/// The captured payload is moved into the operation, not cloned: the drop
-		/// counter reaches zero exactly once, after execution.
+		/// The captured payload is moved into the operation, not cloned: the
+		/// drop counter reaches zero exactly once, after execution.
 		#[test]
 		fn ConsumesItsPayload() {
 			let Drops = Arc::new(AtomicUsize::new(0));
@@ -124,15 +131,16 @@ pub mod Once {
 
 			let Owned = Payload(Arc::clone(&Drops));
 
-			let Action = Struct::<(), String, usize>::New(Box::new(move |_| {
-				let Owned = Owned;
+			let Action =
+				Struct::<(), String, usize>::New(Box::new(move |_| {
+					let Owned = Owned;
 
-				Box::pin(async move {
-					drop(Owned);
+					Box::pin(async move {
+						drop(Owned);
 
-					Ok(1)
-				})
-			}));
+						Ok(1)
+					})
+				}));
 
 			assert_eq!(Drops.load(Ordering::SeqCst), 0);
 

@@ -14,31 +14,35 @@
 use serde::{Deserialize, Serialize};
 
 pub mod Bits {
+
 	//! # FileSystem::DTO::Type::Bits: the checked file-type bitmask
 	//!
 	//! ## What this is
 	//!
 	//! The numeric view of a filesystem entry's type: a `u8` whose low bits are
-	//! VS Code's `FileType` values. `File` and `Directory` are mutually exclusive;
-	//! `SymbolicLink` is an additive bit, so a link to a file is `65` and a link to
-	//! a directory is `66`.
+	//! VS Code's `FileType` values. `File` and `Directory` are mutually
+	//! exclusive; `SymbolicLink` is an additive bit, so a link to a file is
+	//! `65` and a link to a directory is `66`.
 	//!
 	//! ## Why it exists
 	//!
-	//! `DTO::Type::Enum` is a closed enum with four named variants. A symlink to a
-	//! file has no variant there, and neither does a symlink to a directory, so the
-	//! enum cannot carry a value the native filesystem actually produces. The wire
-	//! field `Stat::Struct::FileType` is already a raw `u8`; this type gives that
-	//! number checked meaning without renumbering the enum.
+	//! `DTO::Type::Enum` is a closed enum with four named variants. A symlink
+	//! to a file has no variant there, and neither does a symlink to a
+	//! directory, so the enum cannot carry a value the native filesystem
+	//! actually produces. The wire field `Stat::Struct::FileType` is already a
+	//! raw `u8`; this type gives that number checked meaning without
+	//! renumbering the enum.
 	//!
 	//! ## What it refuses
 	//!
-	//! - `File | Directory`: VS Code never produces it, so admitting it would make
-	//!   an impossible state representable.
-	//! - Any bit outside the known mask: an unknown future bit is preserved in the
-	//!   value but is not admissible, and the caller decides whether to refuse.
-	//! - `Contains(Unknown)`: zero is not a flag. `Unknown` matches by equality,
-	//!   never by a generic subset test that would accept every value.
+	//! - `File | Directory`: VS Code never produces it, so admitting it would
+	//!   make an impossible state representable.
+	//! - Any bit outside the known mask: an unknown future bit is preserved in
+	//!   the value but is not admissible, and the caller decides whether to
+	//!   refuse.
+	//! - `Contains(Unknown)`: zero is not a flag. `Unknown` matches by
+	//!   equality, never by a generic subset test that would accept every
+	//!   value.
 	//!
 	//! Exports: `Struct`.
 
@@ -91,8 +95,8 @@ pub mod Bits {
 			}
 		}
 
-		/// Whether the entry is a regular file (a link to one counts only through
-		/// `IsSymbolicLink`).
+		/// Whether the entry is a regular file (a link to one counts only
+		/// through `IsSymbolicLink`).
 		pub fn IsFile(&self) -> bool {
 			self.Contains(File) && !self.Contains(Directory)
 		}
@@ -107,9 +111,9 @@ pub mod Bits {
 
 		/// Whether the value can describe a real filesystem entry.
 		///
-		/// Admissible: `0`, one of `File`/`Directory`, and either of those with the
-		/// `SymbolicLink` bit. Everything else - both base bits, or any unknown
-		/// bit - is not a state the native layer produces.
+		/// Admissible: `0`, one of `File`/`Directory`, and either of those with
+		/// the `SymbolicLink` bit. Everything else - both base bits, or any
+		/// unknown bit - is not a state the native layer produces.
 		pub fn IsAdmissible(&self) -> bool {
 			if self.Value == Unknown {
 				return true;
@@ -145,7 +149,7 @@ pub mod Bits {
 	#[cfg(test)]
 	mod Test {
 
-		use super::{Directory, File, SymbolicLink, Struct, Unknown};
+		use super::{Directory, File, Struct, SymbolicLink, Unknown};
 		use crate::FileSystem::DTO::Type::Enum;
 
 		#[test]
@@ -174,8 +178,8 @@ pub mod Bits {
 			assert!(!Directory.IsFile());
 		}
 
-		/// A link to a file and a link to a directory are real native results the
-		/// closed enum cannot name.
+		/// A link to a file and a link to a directory are real native results
+		/// the closed enum cannot name.
 		#[test]
 		fn LinksAreAdmissible() {
 			let LinkToFile = Struct::New(File | SymbolicLink);
@@ -199,8 +203,8 @@ pub mod Bits {
 			assert_eq!(LinkToDirectory.ToEnum(), None);
 		}
 
-		/// `File | Directory` is not a filesystem state; admitting it would make an
-		/// impossible value representable.
+		/// `File | Directory` is not a filesystem state; admitting it would
+		/// make an impossible value representable.
 		#[test]
 		fn BothBaseBitsAreNotAdmissible() {
 			assert!(!Struct::New(File | Directory).IsAdmissible());
@@ -229,8 +233,8 @@ pub mod Bits {
 			);
 		}
 
-		/// The wire value is a number, not a named variant: the field it mirrors is
-		/// `Stat::Struct::FileType`, a raw `u8`.
+		/// The wire value is a number, not a named variant: the field it
+		/// mirrors is `Stat::Struct::FileType`, a raw `u8`.
 		#[test]
 		fn SerdeIsNumeric() {
 			let Value = Struct::New(Directory | SymbolicLink);
@@ -239,7 +243,8 @@ pub mod Bits {
 
 			assert_eq!(Encoded, "66");
 
-			let Decoded:Struct = serde_json::from_str("66").expect("deserialise");
+			let Decoded:Struct =
+				serde_json::from_str("66").expect("deserialise");
 
 			assert_eq!(Decoded, Value);
 		}

@@ -15,6 +15,7 @@
 use serde::{Deserialize, Serialize};
 
 pub mod Mapping {
+
 	//! # FileSystem::DTO::Stat::Mapping: what crosses, and what is lost
 	//!
 	//! ## What this is
@@ -41,10 +42,10 @@ pub mod Mapping {
 	//!
 	//! ## What it refuses
 	//!
-	//! - A silent coercion: a `u64` above `Number.MAX_SAFE_INTEGER` must be refused
-	//!   or carried exactly, never rounded.
-	//! - An invented field: this module declares a mapping; it does not create a
-	//!   second Stat DTO.
+	//! - A silent coercion: a `u64` above `Number.MAX_SAFE_INTEGER` must be
+	//!   refused or carried exactly, never rounded.
+	//! - An invented field: this module declares a mapping; it does not create
+	//!   a second Stat DTO.
 	//!
 	//! Exports: `Fields`, `Obligations`.
 
@@ -87,8 +88,8 @@ pub mod Mapping {
 			Unit:"bitmask",
 
 			Loss:Loss::Conditional(
-				"read through FileSystem::DTO::Type::Bits; a symlink combines the \
-				 link bit with file or directory",
+				"read through FileSystem::DTO::Type::Bits; a symlink combines \
+				 the link bit with file or directory",
 			),
 		},
 		Field {
@@ -99,7 +100,8 @@ pub mod Mapping {
 			Unit:"milliseconds since the Unix epoch",
 
 			Loss:Loss::Conditional(
-				"a native encoder may fall back to mtime when ctime is unavailable",
+				"a native encoder may fall back to mtime when ctime is \
+				 unavailable",
 			),
 		},
 		Field {
@@ -137,14 +139,14 @@ pub mod Mapping {
 
 	/// The obligations a consumer must satisfy before relying on the transfer.
 	pub const Obligations:&[&str] = &[
-		"a u64 above Number.MAX_SAFE_INTEGER must be refused or carried exactly, \
-		 never rounded through a JavaScript number",
-		"a combined file type (65, 66) must be read through Bits, not through the \
-		 closed enum",
+		"a u64 above Number.MAX_SAFE_INTEGER must be refused or carried \
+		 exactly, never rounded through a JavaScript number",
+		"a combined file type (65, 66) must be read through Bits, not through \
+		 the closed enum",
 		"an absent permission must stay absent, not become zero",
 		"a zero timestamp is a fallback and must not be read as the epoch",
-		"pre-epoch and unknown values must be preserved or refused according to \
-		 the selected policy",
+		"pre-epoch and unknown values must be preserved or refused according \
+		 to the selected policy",
 	];
 
 	#[cfg(test)]
@@ -157,8 +159,8 @@ pub mod Mapping {
 		#[test]
 		fn EveryDtoFieldIsMapped() {
 			// The struct is the source of the field count; this test fails to
-			// compile if a field is renamed and fails at run time if one is added
-			// without a mapping row.
+			// compile if a field is renamed and fails at run time if one is
+			// added without a mapping row.
 			let _ = &Struct {
 				FileType:0,
 
@@ -209,8 +211,8 @@ pub mod Mapping {
 			}
 		}
 
-		/// The obligations are the transfer's contract; an empty list would make
-		/// the mapping look unconditional.
+		/// The obligations are the transfer's contract; an empty list would
+		/// make the mapping look unconditional.
 		#[test]
 		fn ObligationsAreDeclared() {
 			assert!(Obligations.len() >= 4);

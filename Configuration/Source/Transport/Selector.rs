@@ -32,32 +32,33 @@ use super::{
 };
 
 pub mod Admission {
+
 	//! # Transport::Selector::Admission: hard eligibility before ranking
 	//!
 	//! ## What this is
 	//!
-	//! The first stage of transport selection: whether a mechanism *can* carry the
-	//! request at all. Ranking is the second stage and only sees admitted
+	//! The first stage of transport selection: whether a mechanism *can* carry
+	//! the request at all. Ranking is the second stage and only sees admitted
 	//! candidates.
 	//!
 	//! ## Why it exists
 	//!
-	//! The previous selector folded every requirement into a weighted score, so a
-	//! transport that could not satisfy a required feature could still win on
-	//! points: with `StreamingRequired`, IPC scored `80` and gRPC `60`, and IPC was
-	//! selected even though it has no streaming channel. A requirement is not a
-	//! preference and cannot be traded against one.
+	//! The previous selector folded every requirement into a weighted score, so
+	//! a transport that could not satisfy a required feature could still win on
+	//! points: with `StreamingRequired`, IPC scored `80` and gRPC `60`, and IPC
+	//! was selected even though it has no streaming channel. A requirement is
+	//! not a preference and cannot be traded against one.
 	//!
 	//! ## What it refuses
 	//!
 	//! - An unknown kind: it names no mechanism.
 	//! - A transport that is unavailable or forbidden by policy.
-	//! - A transport that cannot meet a required feature. The reason is returned so
-	//!   a caller can report why every candidate was excluded.
+	//! - A transport that cannot meet a required feature. The reason is
+	//!   returned so a caller can report why every candidate was excluded.
 	//!
 	//! A latency bound stays a preference here: a static estimate is not a
-	//! guarantee, so it must not refuse a candidate. Deadline enforcement belongs
-	//! to the transport, not to selection.
+	//! guarantee, so it must not refuse a candidate. Deadline enforcement
+	//! belongs to the transport, not to selection.
 	//!
 	//! Exports: `Enum`, `Fn`.
 
@@ -73,14 +74,17 @@ pub mod Admission {
 		Refused(&'static str),
 	}
 
-	/// Decide whether one transport may carry the request described by `Context`.
+	/// Decide whether one transport may carry the request described by
+	/// `Context`.
 	pub fn Fn(TransportKind:Type::Enum, Context:&Context::Struct) -> Enum {
 		if TransportKind == Type::Enum::Unknown {
 			return Enum::Refused("unknown transport kind");
 		}
 
 		if !Context.TransportAvailable(TransportKind) {
-			return Enum::Refused("transport is not available in this environment");
+			return Enum::Refused(
+				"transport is not available in this environment",
+			);
 		}
 
 		if !Context.IsAllowed(TransportKind) {
@@ -91,8 +95,8 @@ pub mod Admission {
 
 		if Requirements.StreamingRequired && TransportKind == Type::Enum::IPC {
 			return Enum::Refused(
-				"bidirectional streaming is required and IPC is request/response \
-				 only",
+				"bidirectional streaming is required and IPC is \
+				 request/response only",
 			);
 		}
 
@@ -145,7 +149,10 @@ pub mod Admission {
 				vec![Type::Enum::IPC],
 			);
 
-			assert!(matches!(Fn(Type::Enum::Unknown, &Context), Enum::Refused(_)));
+			assert!(matches!(
+				Fn(Type::Enum::Unknown, &Context),
+				Enum::Refused(_)
+			));
 		}
 
 		#[test]
@@ -176,7 +183,8 @@ pub mod Admission {
 			assert!(matches!(Fn(Type::Enum::IPC, &Context), Enum::Refused(_)));
 		}
 
-		/// The witness case: a required feature cannot be traded against a score.
+		/// The witness case: a required feature cannot be traded against a
+		/// score.
 		#[test]
 		fn StreamingExcludesRequestResponseTransports() {
 			let mut Requirements = Requirements::Struct::default();

@@ -24,8 +24,7 @@ use crate::{DTO, Effect::Action, Error::Common};
 /// `Workspace::EditApplier::Trait` capability.
 ///
 /// # Parameters
-/// * `EditDTO`: The `DTO::Struct` representing the batch of
-///   edits to apply.
+/// * `EditDTO`: The `DTO::Struct` representing the batch of edits to apply.
 ///
 /// # Returns
 /// An `Action::Struct` that resolves with a `bool` indicating whether the

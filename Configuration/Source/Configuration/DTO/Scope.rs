@@ -14,19 +14,20 @@
 use serde::{Deserialize, Serialize};
 
 pub mod Mapping {
+
 	//! # Configuration::DTO::Scope::Mapping: one missing member shifts every value
 	//!
 	//! ## What this is
 	//!
-	//! The checked translation between Common's configuration scope numbering and
-	//! VS Code's internal `ConfigurationScope` numbering.
+	//! The checked translation between Common's configuration scope numbering
+	//! and VS Code's internal `ConfigurationScope` numbering.
 	//!
 	//! ## Why it exists
 	//!
 	//! The internal enum has an `APPLICATION_MACHINE` member at `3` that Common
 	//! does not declare. Every member after it is therefore one lower here:
-	//! `Window` is `3` in Common and `4` internally, and so on. Reading one as the
-	//! other silently changes which scope a value is resolved against.
+	//! `Window` is `3` in Common and `4` internally, and so on. Reading one as
+	//! the other silently changes which scope a value is resolved against.
 	//!
 	//! ## What it refuses
 	//!
@@ -106,8 +107,8 @@ pub mod Mapping {
 		use super::{FromInternal, Internal, ToInternal};
 		use crate::Configuration::DTO::Scope::Enum;
 
-		/// Every Common scope shifts by one after `Machine`, because the internal
-		/// enum inserts `ApplicationMachine` at `3`.
+		/// Every Common scope shifts by one after `Machine`, because the
+		/// internal enum inserts `ApplicationMachine` at `3`.
 		#[test]
 		fn EveryScopeAfterMachineShifts() {
 			assert_eq!(ToInternal(Enum::Application), 1);
@@ -123,8 +124,9 @@ pub mod Mapping {
 			assert_eq!(ToInternal(Enum::MachineOverridable), 7);
 		}
 
-		/// A raw `3` is `ApplicationMachine` internally and has no Common member;
-		/// treating it as `Window` would resolve against the wrong scope.
+		/// A raw `3` is `ApplicationMachine` internally and has no Common
+		/// member; treating it as `Window` would resolve against the wrong
+		/// scope.
 		#[test]
 		fn ApplicationMachineIsRefused() {
 			assert_eq!(FromInternal(Internal::ApplicationMachine), None);

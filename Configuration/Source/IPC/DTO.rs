@@ -13,14 +13,16 @@
 //! Schema index: `DTO` declares the `DTO` namespace and its children.
 
 pub mod Target {
+
 	//! # IPC::DTO::Target: the RPC routing target
 	//!
 	//! ## What this is
 	//!
-	//! The enum of strongly-typed identifiers for every service reachable across
-	//! the IPC boundary, mirroring VS Code's `MainContext`/`ExtHostContext`. The
-	//! target name is part of the wire (`<Target>$<Method>`), so the prefix is
-	//! declared in an explicit table rather than derived from the Rust spelling.
+	//! The enum of strongly-typed identifiers for every service reachable
+	//! across the IPC boundary, mirroring VS Code's
+	//! `MainContext`/`ExtHostContext`. The target name is part of the wire
+	//! (`<Target>$<Method>`), so the prefix is declared in an explicit table
+	//! rather than derived from the Rust spelling.
 	//!
 	//! ## What it refuses
 	//!
@@ -187,8 +189,8 @@ pub mod Target {
 	}
 
 	impl Enum {
-		/// Returns the string prefix representing the target, used in constructing
-		/// fully qualified RPC method names (e.g.
+		/// Returns the string prefix representing the target, used in
+		/// constructing fully qualified RPC method names (e.g.
 		/// `MainThreadCommands$ExecuteCommand`).
 		pub fn GetTargetPrefix(&self) -> String { self.AsStr().to_string() }
 	}
@@ -213,8 +215,9 @@ pub mod Target {
 			}
 		}
 
-		/// The prefix is the variant name today. This is a migration witness: the
-		/// table may change the prefix later without changing this test's subject.
+		/// The prefix is the variant name today. This is a migration witness:
+		/// the table may change the prefix later without changing this test's
+		/// subject.
 		#[test]
 		fn PrefixMatchesTheVariantName() {
 			for Target in Enum::All() {
