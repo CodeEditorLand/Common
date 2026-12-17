@@ -1,8 +1,15 @@
 //! # OpenDialog::Struct
 //!
-//! Defines the Data Transfer Object for the options of a file open dialog.
+//! ## What this is
 //!
-//! Exports: `Struct`.
+//! The serializable options for a file open dialog: it flattens the shared
+//! `Dialog::Struct` base and adds `CanSelectMany`, `CanSelectFolders` and
+//! `CanSelectFiles`.
+//!
+//! ## What it refuses
+//!
+//! - Nothing at this level: it is a serializable data struct; the dialog
+//!   provider owns validation.
 
 use serde::{Deserialize, Serialize};
 

@@ -1,8 +1,14 @@
 //! # UnregisterProvider Effect
 //!
-//! Defines the `Action::Struct` for unregistering a language feature provider.
+//! ## What this is
 //!
-//! Exports: `Fn`.
+//! Declarative `Action::Struct` that unregisters a language feature provider
+//! from the central registry by its registration handle.
+//!
+//! ## What it refuses
+//!
+//! - Nothing locally: `Registry.UnregisterProvider` returns its own error
+//!   through `Common::Enum` for an unknown handle.
 
 use std::sync::Arc;
 

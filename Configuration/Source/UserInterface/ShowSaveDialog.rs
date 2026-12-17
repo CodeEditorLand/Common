@@ -1,8 +1,15 @@
 //! # ShowSaveDialog Effect
 //!
-//! Defines the `Action::Struct` for showing a native file save dialog.
+//! ## What this is
 //!
-//! Exports: `Fn`.
+//! Declarative `Action::Struct` that opens a native save dialog through
+//! `UserInterfaceProvider`, resolving to the chosen path or `None` when
+//! cancelled.
+//!
+//! ## What it refuses
+//!
+//! - Nothing locally: `Options` is forwarded as-is to `Provider.ShowSaveDialog`;
+//!   the provider owns validation and errors.
 
 use std::{path::PathBuf, sync::Arc};
 

@@ -1,13 +1,16 @@
 //! # StatusBar::DTO::Entry: one status bar item
 //!
-//! A serializable struct that represents the complete state of a single status
-//! bar item, analogous to `vscode.StatusBarItem`.
+//! ## What this is
 //!
-//! This DTO is sent from the `Cocoon` sidecar to the `Mountain` host whenever
-//! an extension creates or updates a status bar item, providing the host with
-//! all the information needed to render it in the UI.
+//! The complete state of one status bar item analogous to
+//! `vscode.StatusBarItem`, sent from Cocoon to Mountain on create/update:
+//! identifiers, text, tooltip, tooltip-provider flag, command, colours,
+//! alignment, priority and accessibility information.
 //!
-//! Exports: `Struct`.
+//! ## What it refuses
+//!
+//! - Nothing at this level: it is a serializable data struct; the status bar
+//!   host owns rendering and validation.
 
 use serde::{Deserialize, Serialize};
 use serde_json::Value;

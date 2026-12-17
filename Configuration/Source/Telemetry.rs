@@ -1,33 +1,18 @@
 //! # Telemetry - shared dual-pipe (PostHog + OTLP) for every Rust Element
 //!
-//! Single source of truth for the sidecar telemetry surface. Mountain
-//! keeps its own compile-time-baked `Binary/Build/PostHogPlugin/*`
-//! (the build.rs `cargo:rustc-env` route guarantees release builds drop
-//! every byte). All other Rust elements (Air, Echo, Rest, Grove, Mist,
-//! SideCar) read configuration at runtime through this module:
+//! ## What this is
 //!
-//! ```ignore
-//! use CommonLibrary::Telemetry::{Initialize, Tier};
-//! Initialize::Fn(Tier::Air);   // call once during boot
-//! ```
+//! The single source of truth for the sidecar telemetry surface: tier,
+//! runtime configuration, gates, PostHog client and captures, raw HTTP OTLP
+//! exporter, traceparent header and tier-tagged boot. Mountain keeps its own
+//! compile-time-baked plugin; every other Element reads configuration at
+//! runtime through this module.
 //!
-//! All capture functions are no-ops in release builds
-//! (`cfg!(debug_assertions)`) and short-circuit on `Capture=false` / per-pipe
-//! toggles at runtime.
+//! ## What it refuses
 //!
-//! ## Layout (one export per file)
-//!
-//! - `Tier::Enum` - enum identifying the calling sidecar
-//! - `Configuration::Struct` - the runtime settings
-//! - `Configuration::Read::Fn` - runtime env read
-//! - `Allowed::PostHog::Fn`, `Allowed::OTLP::Fn` - gates
-//! - `Client::Static` - `OnceLock<posthog_rs::Client>`
-//! - `Client::Tier::Static` - the tier that called `Initialize`
-//! - `DistinctID::Fn` - stable per-machine identity
-//! - `Capture::Event::Fn`, `Capture::Error::Fn`, `Capture::Session::Fn` -
-//!   PostHog
-//! - `EmitOTLPSpan::Span::Fn` - raw HTTP OTLP exporter
-//! - `Initialize::Fn` - `Tier`-tagged boot
+//! - A release build: capture functions are no-ops via
+//!   `cfg!(debug_assertions)`, and runtime `Capture=false` or per-pipe toggles
+//!   short-circuit them.
 //! Schema index: `Telemetry` declares the `Telemetry` namespace and its
 //! children.
 

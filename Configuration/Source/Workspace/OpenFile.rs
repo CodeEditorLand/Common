@@ -1,9 +1,14 @@
 //! # Workspace::OpenFile: open a file in an editor
 //!
-//! Defines the `Action::Struct` for requesting that a file be opened in an
-//! editor.
+//! ## What this is
 //!
-//! Exports: `Fn`.
+//! Declarative `Action::Struct` that asks the `Workspace::Provider::Trait`
+//! capability to open a file path in an editor.
+//!
+//! ## What it refuses
+//!
+//! - Nothing locally: `OpenFile` returns the provider's own error through
+//!   `Common::Enum`.
 
 use std::{path::PathBuf, sync::Arc};
 

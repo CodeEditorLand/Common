@@ -1,6 +1,15 @@
 //! # Transport::Environment::TransportRequirements: what a selection requires
 //!
-//! Exports: `Struct`.
+//! ## What this is
+//!
+//! The requirements a transport selection must satisfy: streaming,
+//! cross-process and cross-network flags, performance and reliability levels
+//! (default `Medium`), and optional maximum latency in milliseconds.
+//!
+//! ## What it refuses
+//!
+//! - Nothing at this level: it is a plain data struct with defaults; the
+//!   selection strategy owns enforcement.
 
 use super::{PerformanceLevel, ReliabilityLevel};
 

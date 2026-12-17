@@ -1,49 +1,16 @@
 //! # Transport Layer
 //!
-//! Defines the transport-layer abstraction that enables communication between
-//! CodeEditorLand components through various mechanisms (gRPC, IPC, WASM)
-//! using a unified Strategy pattern interface.
+//! ## What this is
 //!
-//! ## Architecture
+//! The transport-layer abstraction enabling communication between components
+//! over gRPC, IPC or WASM behind one Strategy interface: the `Strategy::Trait`,
+//! request/response/error types, configuration, context, selector, environment,
+//! type detection and registry.
 //!
-//! - [`Strategy::Trait`] - Core trait all transports must implement
-//! - [`Registry::TransportRegistry`] - Dynamic transport selection and
-//!   management
-//! - [`Request::Struct`] / [`Response::Struct`] - Common message format
-//! - [`TransportError`] - Unified error taxonomy
-//! - [`TransportConfig`] - Configuration structures
+//! ## What it refuses
 //!
-//! ## Sub-modules
-//!
-//! - [`Strategy::Trait`] - Core trait all transports must implement
-//! - [`TransportError`] - Unified error taxonomy
-//! - [`Request`] - Common request message format
-//! - [`Response`] - Common response message format
-//! - [`TransportConfig`] - Configuration structures
-//! - [`Common`] - Shared types and utilities
-//!
-//! ## Usage
-//!
-//! Components should use the transport abstraction to remain
-//! transport-agnostic:
-//!
-//! ```rust
-//! use CommonLibrary::Transport::{Error, Request, Strategy};
-//!
-//! async fn SendRequest(
-//! 	Transport:&mut dyn Strategy::Trait,
-//! 	Method:&str,
-//! 	Payload:Vec<u8>,
-//! ) -> Result<Vec<u8>, Error::Struct> {
-//! 	let mut Request = Request::Struct::New(Method);
-//!
-//! 	Request.Payload = Payload;
-//!
-//! 	let Response = Transport.SendRequest(Request).await?;
-//!
-//! 	Ok(Response.Payload)
-//! }
-//! ```
+//! - Nothing at this level: it is a module map; each child owns its contract
+//!   and refusals.
 //! Schema index: `Transport` declares the `Transport` namespace and its
 //! children.
 

@@ -1,9 +1,16 @@
 //! # Effect::Action: an asynchronous operation as a value
 //!
-//! Defines the core struct, the fundamental unit of computation in the
-//! application's declarative, effects-based architecture.
+//! ## What this is
 //!
-//! Exports: `Struct`.
+//! The core effect value: an `Arc`-shared closure that takes its required
+//! capability and returns a pinned `Future<Output = Result<TOutput, TError>>`,
+//! separating an operation's definition from its execution (`New`, `Apply`),
+//! plus the `Once` child.
+//!
+//! ## What it refuses
+//!
+//! - Nothing at this level: `Apply` returns the effect's own error; the
+//!   capability type fixes what the effect may touch.
 
 use std::{future::Future, pin::Pin, sync::Arc};
 

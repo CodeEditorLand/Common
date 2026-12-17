@@ -1,17 +1,16 @@
 //! # Telemetry::Traceparent::TraceID: the trace ID of this process
 //!
-//! One authority: the exporter's process trace ID. Public so callers wanting
-//! to stamp `$trace_id` on a PostHog event, or build a `traceparent` header,
-//! read the same value the exporter uses.
+//! ## What this is
 //!
-//! ## Why it is a delegation
+//! The process trace ID, delegated to `EmitOTLPSpan::TraceID::Fn()` so callers
+//! stamping `$trace_id` on a PostHog event or building a `traceparent` header
+//! read the same 128-bit value the exporter uses (the earlier implementation
+//! hashed pid and clock separately and produced a different value).
 //!
-//! The previous implementation hashed the process id and the clock separately
-//! from the exporter, so it produced a *different* 128-bit value from the one
-//! it documented as its source. Two values that were documented as one were in
-//! fact two.
+//! ## What it refuses
 //!
-//! Exports: `Fn`.
+//! - Nothing: it returns the exporter's value verbatim; tests assert agreement
+//!   and a 32-character (128-bit) identifier.
 
 use crate::Telemetry::EmitOTLPSpan;
 

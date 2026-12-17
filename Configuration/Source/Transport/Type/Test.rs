@@ -1,9 +1,16 @@
 //! # Transport::Type::Test: enum round-trip and detector
 //!
-//! Test identities preserved: `TestTransportTypeAsString`,
-//! `TestTransportTypeFromString`, `TestDefaultDetector`.
+//! ## What this is
 //!
-//! Exports: none - this module is test-only.
+//! The test-only module covering `Transport::Type::Enum` string round-trips
+//! and the default detector; test identities preserved:
+//! `TestTransportTypeAsString`, `TestTransportTypeFromString`,
+//! `TestDefaultDetector`.
+//!
+//! ## What it refuses
+//!
+//! - Nothing: it is test-only; an invalid transport string is asserted to fail
+//!   parsing rather than being accepted.
 
 use super::{Default, Detector, Enum};
 

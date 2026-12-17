@@ -1,11 +1,15 @@
 //! # Environment: the capability-providing contract
 //!
-//! Defines the core marker trait that serves as the foundation of the
-//! application's dependency injection and capability system, beside its two
-//! relations: `Has` (access to an environment) and `Requires` (a capability an
-//! environment must provide).
+//! ## What this is
 //!
-//! Exports: `Trait`.
+//! The core marker trait of the dependency-injection and capability system
+//! (`Send + Sync + 'static`, with a blanket impl for `Arc<T>`), beside its
+//! `Has` and `Requires` relations.
+//!
+//! ## What it refuses
+//!
+//! - Nothing at this level: it is an empty marker trait; the `Has` and
+//!   `Requires` relations own access and capability obligations.
 
 use std::sync::Arc;
 

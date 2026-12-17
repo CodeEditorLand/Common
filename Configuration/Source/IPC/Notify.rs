@@ -1,9 +1,15 @@
 //! # IPC::Notify: send a fire-and-forget notification
 //!
-//! An `Action::Struct` that sends a notification to a sidecar and returns as
-//! soon as the send completes; no response is awaited.
+//! ## What this is
 //!
-//! Exports: `Fn`.
+//! Declarative `Action::Struct` that sends a notification to a sidecar through
+//! `IPC::Provider::Trait` and resolves once the send completes, without
+//! awaiting a response.
+//!
+//! ## What it refuses
+//!
+//! - Nothing locally: `SendNotificationToSideCar` returns the provider's own
+//!   error through `Common::Enum`.
 
 use std::sync::Arc;
 

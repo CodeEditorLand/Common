@@ -1,10 +1,16 @@
 //! # Telemetry::Capture::Event: emit a named PostHog event
 //!
-//! Stamps the calling `Tier` plus the standard Land identity (`$app`,
-//! `$app_version`, `$build_mode`, `$component`, `$tier`) so dashboards can
-//! pivot by tier without caller changes.
+//! ## What this is
 //!
-//! Exports: `Fn`.
+//! Captures a named PostHog event stamped with the standard Land identity
+//! properties (`$app`, `$app_version`, `$build_mode`, `$component`, `$tier`,
+//! `$lib`) plus caller properties, so dashboards pivot by tier without caller
+//! changes.
+//!
+//! ## What it refuses
+//!
+//! - Disabled telemetry or an uninitialised client: returns early as a no-op;
+//!   a missing tier falls back to `common`.
 
 use crate::Telemetry::{Allowed, Client, DistinctID};
 

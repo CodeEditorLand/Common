@@ -1,8 +1,15 @@
 //! # Workspace::RequestTrust: ask the user to trust the workspace
 //!
-//! Defines the `Action::Struct` for prompting the user to trust the workspace.
+//! ## What this is
 //!
-//! Exports: `Fn`.
+//! Declarative `Action::Struct` that prompts the user to grant or deny trust
+//! to the current workspace through the `Workspace::Provider::Trait`
+//! capability, resolving to a `bool`.
+//!
+//! ## What it refuses
+//!
+//! - Nothing locally: `RequestWorkSpaceTrust` returns the provider's own error
+//!   through `Common::Enum`.
 
 use std::sync::Arc;
 

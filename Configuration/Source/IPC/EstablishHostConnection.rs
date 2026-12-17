@@ -1,9 +1,15 @@
 //! # IPC::EstablishHostConnection: confirm a sidecar is reachable
 //!
-//! A convenience action that performs the standard `$InitialHandshake`
-//! notification, so a caller can confirm connectivity in one call.
+//! ## What this is
 //!
-//! Exports: `Fn`.
+//! A convenience action wrapping `IPC::Notify::Fn` with the standard
+//! `$InitialHandshake` notification and null payload, so a caller can confirm
+//! connectivity in one call.
+//!
+//! ## What it refuses
+//!
+//! - Nothing locally: the wrapped `Notify` effect returns the provider's own
+//!   error through `Common::Enum`.
 
 use std::sync::Arc;
 

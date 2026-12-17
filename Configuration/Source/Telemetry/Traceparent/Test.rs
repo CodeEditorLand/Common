@@ -1,8 +1,15 @@
 //! # Telemetry::Traceparent::Test: header round-trip and rejection
 //!
-//! Test identities are preserved: `RoundTrip` and `RejectsMalformed`.
+//! ## What this is
 //!
-//! Exports: none - this module is test-only.
+//! The test-only module covering `Build`/`Parse` round-trip and rejection
+//! cases; test identities preserved: `RoundTrip`, `RejectsMalformed`,
+//! `RejectsAllZeroIdentifiers`, `RejectsUppercaseHex`, `SamplesOnTheLowBit`.
+//!
+//! ## What it refuses
+//!
+//! - Nothing: it is test-only; malformed headers, all-zero ids, uppercase hex
+//!   and wrong-length or non-hex flags are asserted to be rejected.
 
 use super::{Build, Parse};
 

@@ -1,6 +1,15 @@
 //! # Transport::Type: which mechanism carries the message
 //!
-//! Exports: `Enum`.
+//! ## What this is
+//!
+//! The transport type enum (`gRPC`, `IPC`, `WASM`, `Unknown`) with `AsString`,
+//! `Display`, case-insensitive `FromStr`, and the `Default`, `Detector` and
+//! test children.
+//!
+//! ## What it refuses
+//!
+//! - An unrecognised spelling: `FromStr` returns `anyhow::Error` naming the
+//!   unknown transport type.
 
 use std::fmt;
 

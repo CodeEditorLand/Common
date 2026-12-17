@@ -1,8 +1,15 @@
 //! # CompletionItemDTO
 //!
-//! Defines the Data Transfer Object for a single completion suggestion item.
+//! ## What this is
 //!
-//! Exports: `Struct`.
+//! A serializable completion item analogous to `vscode.CompletionItem`:
+//! label, kind, detail, documentation, sort/filter/insert text, range,
+//! additional text edits and command.
+//!
+//! ## What it refuses
+//!
+//! - Nothing at this level: it is a serializable data struct; the completion
+//!   provider owns item construction.
 
 use serde::{Deserialize, Serialize};
 use serde_json::Value;

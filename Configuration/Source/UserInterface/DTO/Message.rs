@@ -1,9 +1,14 @@
 //! # UserInterface::DTO::Message
 //!
-//! Defines the Data Transfer Object for the options of a user-facing message
-//! dialog.
+//! ## What this is
 //!
-//! Exports: `Struct`.
+//! The serializable options for a user-facing message dialog (`ShowMessage`):
+//! optional title, modal flag, detail text and action button titles.
+//!
+//! ## What it refuses
+//!
+//! - Nothing at this level: it is a serializable data struct; the UI provider
+//!   owns validation.
 
 use serde::{Deserialize, Serialize};
 

@@ -1,8 +1,14 @@
 //! # UserInterface::DTO::QuickPick
 //!
-//! Defines the Data Transfer Object for the options of a quick pick UI.
+//! ## What this is
 //!
-//! Exports: `Struct`.
+//! The serializable options for a quick pick UI: optional title, placeholder,
+//! `CanPickMany` and `IgnoreFocusOut`.
+//!
+//! ## What it refuses
+//!
+//! - Nothing at this level: it is a serializable data struct; the UI provider
+//!   owns validation.
 
 use serde::{Deserialize, Serialize};
 

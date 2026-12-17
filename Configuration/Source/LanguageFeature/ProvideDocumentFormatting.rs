@@ -1,9 +1,15 @@
 //! # ProvideDocumentFormatting Effect
 //!
-//! Defines the `Action::Struct` for requesting document formatting edits from a
-//! language feature provider.
+//! ## What this is
 //!
-//! Exports: `Fn`.
+//! Declarative `Action::Struct` that requests document formatting edits for a
+//! document URI and options from the `Registry::Trait` capability, resolving
+//! to `Option<Vec<TextEdit::Struct>>`.
+//!
+//! ## What it refuses
+//!
+//! - Nothing locally: `ProvideDocumentFormattingEdits` returns its own error
+//!   through `Common::Enum`.
 
 use std::sync::Arc;
 

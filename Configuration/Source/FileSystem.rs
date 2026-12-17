@@ -1,9 +1,15 @@
 //! # FileSystem Service
 //!
-//! Defines the abstract contract for the FileSystem service, including
-//! `FileSystemReader` and `FileSystemWriter` traits, related Data Transfer
-//! Objects (DTOs), and `Action::Struct` constructors for every filesystem
-//! operation.
+//! ## What this is
+//!
+//! The module interface for the FileSystem service contract: the `Reader`,
+//! `Writer` and `Watcher` traits, their DTOs, and one `Action::Struct`
+//! constructor per filesystem operation.
+//!
+//! ## What it refuses
+//!
+//! - Nothing at this level: it is a declaration file; `FileSystem::Reader` and
+//!   `FileSystem::Writer` own their contracts and refusals.
 //! Schema index: `FileSystem` declares the `FileSystem` namespace and its
 //! children.
 

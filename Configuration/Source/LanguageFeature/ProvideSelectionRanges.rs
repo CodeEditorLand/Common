@@ -1,9 +1,14 @@
 //! # ProvideSelectionRanges Effect
 //!
-//! Defines the `Action::Struct` for requesting selection ranges from a language
-//! feature provider.
+//! ## What this is
 //!
-//! Exports: `Fn`.
+//! Declarative `Action::Struct` that requests selection ranges for a document
+//! URI and a list of positions from the `Registry::Trait` capability.
+//!
+//! ## What it refuses
+//!
+//! - Nothing locally: `ProvideSelectionRanges` returns its own error through
+//!   `Common::Enum`.
 
 use std::sync::Arc;
 

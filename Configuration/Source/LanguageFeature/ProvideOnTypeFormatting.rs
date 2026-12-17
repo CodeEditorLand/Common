@@ -1,9 +1,15 @@
 //! # ProvideOnTypeFormatting Effect
 //!
-//! Defines the `Action::Struct` for requesting on-type formatting edits from a
-//! language feature provider.
+//! ## What this is
 //!
-//! Exports: `Fn`.
+//! Declarative `Action::Struct` that requests on-type formatting edits for a
+//! document position, character and options from the `Registry::Trait`
+//! capability, resolving to `Option<Vec<TextEdit::Struct>>`.
+//!
+//! ## What it refuses
+//!
+//! - Nothing locally: `ProvideOnTypeFormattingEdits` returns its own error
+//!   through `Common::Enum`.
 
 use std::sync::Arc;
 

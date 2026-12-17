@@ -1,8 +1,15 @@
 //! # Delete Effect
 //!
-//! Defines the `Action::Struct` for deleting a file or directory.
+//! ## What this is
 //!
-//! Exports: `Fn`.
+//! Declarative `Action::Struct` that deletes a file or directory through the
+//! `FileSystem::Writer::Trait` capability, with `Recursive` and `UseTrash`
+//! flags.
+//!
+//! ## What it refuses
+//!
+//! - Nothing locally: `Writer.Delete` returns its own error through
+//!   `Common::Enum`.
 
 use std::{path::PathBuf, sync::Arc};
 

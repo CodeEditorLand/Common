@@ -1,8 +1,14 @@
 //! # CreateDirectory Effect
 //!
-//! Defines the `Action::Struct` for creating a new directory.
+//! ## What this is
 //!
-//! Exports: `Fn`.
+//! Declarative `Action::Struct` that creates a directory through the
+//! `FileSystem::Writer::Trait` capability, optionally recursively.
+//!
+//! ## What it refuses
+//!
+//! - Nothing locally: `Writer.CreateDirectory` returns its own error through
+//!   `Common::Enum`.
 
 use std::{path::PathBuf, sync::Arc};
 

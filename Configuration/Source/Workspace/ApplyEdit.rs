@@ -1,9 +1,15 @@
 //! # Workspace::ApplyEdit: apply a batch edit across files
 //!
-//! Defines the `Action::Struct` for applying a complex, multi-file workspace
-//! edit.
+//! ## What this is
 //!
-//! Exports: `Fn`.
+//! Declarative `Action::Struct` that applies a `WorkspaceEdit` batch (text
+//! edits and file operations) through the `Workspace::EditApplier::Trait`
+//! capability, resolving to `bool`.
+//!
+//! ## What it refuses
+//!
+//! - Nothing locally: `ApplyWorkSpaceEdit` returns the applier's own error
+//!   through `Common::Enum`.
 
 use std::sync::Arc;
 

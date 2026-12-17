@@ -1,9 +1,15 @@
 //! # ProvideDefinition Effect
 //!
-//! Defines the `Action::Struct` for requesting definition locations from a
-//! language feature provider.
+//! ## What this is
 //!
-//! Exports: `Fn`.
+//! Declarative `Action::Struct` that requests definition locations at a
+//! position from the `Registry::Trait` capability, resolving to
+//! `Option<Vec<Location::Struct>>`.
+//!
+//! ## What it refuses
+//!
+//! - Nothing locally: `ProvideDefinition` returns its own error through
+//!   `Common::Enum`.
 
 use std::sync::Arc;
 

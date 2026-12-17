@@ -1,12 +1,16 @@
 //! # Telemetry::Configuration: the runtime telemetry settings
 //!
-//! Runtime read of `.env.Land.PostHog`. Sidecars don't have their own
-//! `build.rs` env-bake (Mountain does, for compile-time tree-shake) - they
-//! read at boot via `std::env::var`. Mountain's `HydrateRuntimeEnvironment::Fn`
-//! populates these into the spawned process's env so sidecars launched as
-//! Mountain children pick them up automatically.
+//! ## What this is
 //!
-//! Exports: `Struct`.
+//! The runtime telemetry settings read from `.env.Land.PostHog`: PostHog key,
+//! host, brand, `Report`/`Capture` toggles, OTLP pipe endpoint and `Emit`
+//! toggle. Sidecars read them at boot via `std::env::var` (Mountain bakes and
+//! populates them into spawned processes).
+//!
+//! ## What it refuses
+//!
+//! - Nothing at this level: it is a plain data struct; `Configuration::Read`
+//!   owns defaults and parsing.
 
 /// Runtime telemetry configuration loaded from environment variables.
 ///

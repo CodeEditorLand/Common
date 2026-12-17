@@ -1,9 +1,15 @@
 //! # FileTypeDTO
 //!
-//! Defines the Data Transfer Object enum for representing the type of a
-//! filesystem entry.
+//! ## What this is
 //!
-//! Exports: `Enum`.
+//! The elementary file type enum (`Unknown`=0, `File`=1, `Directory`=2,
+//! `SymbolicLink`=64) matching VS Code's bit values, plus the `Bits` child for
+//! combined bitmask values (e.g. symlink to file `65`).
+//!
+//! ## What it refuses
+//!
+//! - A combined value: `FromRaw` returns `None` for values without a named
+//!   variant; callers read those through `Bits`.
 
 use serde::{Deserialize, Serialize};
 

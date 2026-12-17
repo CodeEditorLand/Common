@@ -1,9 +1,15 @@
 //! # Transport::Strategy::Test: error codes and metrics
 //!
-//! Test identities preserved: `TestRetryableErrorCodes`,
+//! ## What this is
+//!
+//! The test-only module covering retryable error codes and recommended retry
+//! delays; test identities preserved: `TestRetryableErrorCodes`,
 //! `TestErrorRecommendedDelays`.
 //!
-//! Exports: none - this module is test-only.
+//! ## What it refuses
+//!
+//! - Nothing: it is test-only; non-retryable codes are asserted to return
+//!   `false` and a zero delay.
 
 use super::Code;
 

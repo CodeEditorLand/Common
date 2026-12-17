@@ -1,9 +1,15 @@
 //! # SourceControlManagement::DTO::Provider: one provider's metadata
 //!
-//! A serializable struct representing the metadata for a source control
-//! provider.
+//! ## What this is
 //!
-//! Exports: `Struct`.
+//! The serializable metadata for a registered source control provider: handle,
+//! identifier, label, optional root URI, badge count, commit template,
+//! accept-input command and input box state.
+//!
+//! ## What it refuses
+//!
+//! - Nothing at this level: it is a serializable data struct; the SCM provider
+//!   owns validation.
 
 use serde::{Deserialize, Serialize};
 use serde_json::Value;

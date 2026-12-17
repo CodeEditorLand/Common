@@ -1,10 +1,15 @@
 //! # IPC::Proxy: forward a call to another sidecar
 //!
-//! An `Action::Struct` that routes a call the host received from one process to
-//! another without understanding its content. The payload carries its own
-//! `Method` and optional `Parameters`.
+//! ## What this is
 //!
-//! Exports: `Fn`.
+//! Declarative `Action::Struct` that routes a call to a target sidecar without
+//! understanding its content: extracts `Method` and optional `Parameters` from
+//! `CallData` and forwards via `SendRequestToSideCar` with a 30000 ms timeout.
+//!
+//! ## What it refuses
+//!
+//! - A `CallData` without a string `Method`: `C!` returns an invalid-argument
+//!   error naming `CallData.Method`; the provider returns its own errors.
 
 use std::sync::Arc;
 

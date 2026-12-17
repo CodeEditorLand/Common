@@ -1,9 +1,15 @@
 //! # IMarkdownStringDTO
 //!
-//! Defines the Data Transfer Object for a markdown string that supports
-//! trusted content and theming.
+//! ## What this is
 //!
-//! Exports: `Struct`.
+//! A serializable markdown string analogous to `vscode.MarkdownString`: value,
+//! trust flag, theme-icon/HTML support flags, optional base URI and an
+//! allowlist of URIs for sanitization.
+//!
+//! ## What it refuses
+//!
+//! - Nothing at this level: it is a serializable data struct; the renderer
+//!   owns sanitization and trust enforcement.
 
 use std::collections::HashMap;
 

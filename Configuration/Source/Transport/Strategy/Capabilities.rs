@@ -1,6 +1,16 @@
 //! # Transport::Strategy::Capabilities: what a transport can do
 //!
-//! Exports: `Struct`.
+//! ## What this is
+//!
+//! The capability and limit record of a transport: maximum message size and
+//! concurrency, request-response/streaming/notification support, network
+//! requirement, encryption and compression; defaults 1 MB, 100 concurrent,
+//! request-response and notifications on.
+//!
+//! ## What it refuses
+//!
+//! - Nothing at this level: it is a plain data struct; the selection strategy
+//!   owns matching capabilities to requirements.
 
 /// Transport capabilities and limits.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

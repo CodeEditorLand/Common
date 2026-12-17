@@ -1,10 +1,16 @@
 //! # Transport::Response::Test: construction and validation
 //!
-//! Test identities preserved: `TestUnifiedResponseSuccess`,
+//! ## What this is
+//!
+//! The test-only module covering response construction, error mapping and
+//! validation; test identities preserved: `TestUnifiedResponseSuccess`,
 //! `TestUnifiedResponseError`, `TestUnifiedResponseFromTransportError`,
 //! `TestResponseValidation`.
 //!
-//! Exports: none - this module is test-only.
+//! ## What it refuses
+//!
+//! - Nothing: it is test-only; empty correlation ids and a failure without an
+//!   error are asserted to fail validation.
 
 use super::{
 	super::{Error as TransportError, Strategy::Code::Enum::ConnectionFailed},

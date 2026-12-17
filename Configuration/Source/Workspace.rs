@@ -1,9 +1,15 @@
 //! # Workspace Service
 //!
-//! Defines the abstract contract for the Workspace service, responsible for
-//! workspace folders, configuration, trust, file search, file opening and batch
-//! edits.
+//! ## What this is
 //!
+//! The module interface for the Workspace service contract: folders,
+//! configuration path, trust, file search, file opening and batch edits, with
+//! the `Provider` and `EditApplier` traits and their effect constructors.
+//!
+//! ## What it refuses
+//!
+//! - Nothing at this level: it is a declaration file; `Workspace::Provider`
+//!   and `Workspace::EditApplier` own their contracts and refusals.
 //! Schema index: `Workspace` declares the `Workspace` namespace and its
 //! children.
 

@@ -1,12 +1,16 @@
 //! # Transport::Strategy: the transport contract
 //!
-//! Defines the core trait that every transport implementation must implement: a
-//! unified, transport-agnostic interface for sending requests and
-//! notifications, with optional event streaming.
+//! ## What this is
 //!
-//! All transports must be async and thread-safe (`Send + Sync`).
+//! The core trait every transport implements (`Send + Sync`): connect,
+//! disconnect, send request/notification, stream events, connection/latency/
+//! kind/configuration/capabilities/metrics accessors, plus its `Breaker`,
+//! `Capabilities`, `Code`, `Metrics` and test children.
 //!
-//! Exports: `Trait`.
+//! ## What it refuses
+//!
+//! - Every fallible operation returns `Result<_, Error::Struct>`; a transport
+//!   that cannot answer surfaces the error rather than an empty result.
 
 use async_trait::async_trait;
 

@@ -1,9 +1,16 @@
 //! # FileSystemWriter Trait
 //!
-//! Defines the abstract service trait for write and modification filesystem
-//! capabilities.
+//! ## What this is
 //!
-//! Exports: `Trait`.
+//! The abstract write/modify filesystem contract (`WriteFile`,
+//! `CreateDirectory`, `Delete`, `Copy`, `Rename`, `CreateFile`), implemented
+//! by `MountainEnvironment`; separated from reads so capabilities are granted
+//! on a need-to-know basis.
+//!
+//! ## What it refuses
+//!
+//! - Every operation is fallible: each returns `Result<_, Common::Enum>` so
+//!   an I/O failure surfaces its error.
 
 use std::path::PathBuf;
 

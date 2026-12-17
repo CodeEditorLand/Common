@@ -1,9 +1,15 @@
 //! # Output::Append: append text to a channel
 //!
-//! An `Action::Struct` that appends a string to an output channel's buffer. The
-//! caller names the channel; the host owns the buffer.
+//! ## What this is
 //!
-//! Exports: `Fn`.
+//! Declarative `Action::Struct` that appends a string to an output channel's
+//! buffer through `Output::Manager::Trait`; the caller names the channel and
+//! the host owns the buffer.
+//!
+//! ## What it refuses
+//!
+//! - Nothing locally: `Manager.Append` returns its own error through
+//!   `Common::Enum` for an unknown channel.
 
 use std::sync::Arc;
 

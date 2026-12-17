@@ -1,8 +1,15 @@
 //! # FileSystemReader Trait
 //!
-//! Defines the abstract service trait for read-only filesystem capabilities.
+//! ## What this is
 //!
-//! Exports: `Trait`.
+//! The abstract read-only filesystem contract (`ReadFile`, `StatFile`,
+//! `ReadDirectory`), implemented by `MountainEnvironment`; separated from
+//! writes so read-only consumers do not need write capability.
+//!
+//! ## What it refuses
+//!
+//! - Every operation is fallible: each returns `Result<_, Common::Enum>` so
+//!   an I/O failure surfaces its error.
 
 use std::path::PathBuf;
 

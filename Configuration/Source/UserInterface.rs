@@ -1,8 +1,16 @@
 //! # UserInterface Service
 //!
-//! Defines the abstract contract for the UserInterface service, including the
-//! `UserInterfaceProvider` trait, related Data Transfer Objects (DTOs), and
-//! `Action::Struct` constructors for every UI-related operation.
+//! ## What this is
+//!
+//! The module interface for the UserInterface service contract: the
+//! `Provider` trait, its DTOs, and the `ShowInputBox`, `ShowMessage`,
+//! `ShowOpenDialog`, `ShowQuickPick` and `ShowSaveDialog` constructors; it
+//! declares the `UserInterface` namespace and its children.
+//!
+//! ## What it refuses
+//!
+//! - Nothing at this level: it is a declaration file; `UserInterface::Provider`
+//!   owns the UI contract and its refusals.
 //! Schema index: `UserInterface` declares the `UserInterface` namespace and its
 //! children.
 

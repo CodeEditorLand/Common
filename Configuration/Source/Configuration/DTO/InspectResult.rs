@@ -1,9 +1,16 @@
 //! # Configuration::DTO::InspectResult: one key across every scope
 //!
-//! Defines the Data Transfer Object for the result of inspecting a
-//! configuration key across all possible scopes.
+//! ## What this is
 //!
-//! Exports: `Struct`.
+//! The per-scope breakdown of a configuration key returned by
+//! `InspectConfiguration`: default/user/user-local/user-remote/workspace/
+//! workspace-folder/memory/policy values, the effective value, language
+//! overrides and the language identifiers found.
+//!
+//! ## What it refuses
+//!
+//! - Nothing at this level: it is a serializable data struct; the inspector
+//!   owns resolution.
 
 use serde::{Deserialize, Serialize};
 use serde_json::Value;

@@ -1,8 +1,11 @@
 //! # Telemetry::Traceparent::Parse: parse an incoming header
 //!
-//! Returns `None` unless the input matches the W3C version-00 layout: four
-//! dash-separated parts, a nonzero 32-hex trace ID, a nonzero 16-hex parent
-//! span ID and a two-hex flags field.
+//! ## What this is
+//!
+//! Parses a W3C version-00 `traceparent` header (four dash-separated parts,
+//! 32-hex trace ID, 16-hex parent span ID, two-hex flags) into `Decoded`;
+//! the sampled flag is the least significant bit of the flags field (`03` is
+//! sampled, `02` is not).
 //!
 //! ## What it refuses
 //!
@@ -12,11 +15,6 @@
 //! - A future version: its layout may differ, so it is rejected explicitly
 //!   rather than read as version 00.
 //! - A flags field of any length but two, or any non-hex spelling.
-//!
-//! The sampled flag is the least significant bit of the flags field, so `03`
-//! is sampled and `02` is not.
-//!
-//! Exports: `Fn`.
 
 use super::{Decoded, Version};
 

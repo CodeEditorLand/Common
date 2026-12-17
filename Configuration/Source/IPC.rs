@@ -1,8 +1,15 @@
 //! # IPC Service
 //!
-//! Channel registry, Sky event table, provider trait, DTOs and effect
-//! constructors for inter-process communication.
+//! ## What this is
 //!
+//! The module interface for inter-process communication: channel registry,
+//! Sky event table, provider trait, DTOs and effect constructors, plus the
+//! test-only `TypeScriptRegistry` parity reader.
+//!
+//! ## What it refuses
+//!
+//! - Nothing at this level: it is a declaration file; `IPC::Provider` owns
+//!   the IPC contract and its refusals.
 //! Schema index: `IPC` declares the `IPC` namespace and its children.
 
 /// Enumerated IPC channel identifiers for Wind ↔ Mountain invocations.

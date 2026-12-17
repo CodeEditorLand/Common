@@ -1,9 +1,14 @@
 //! # ProvideLinkedEditingRanges Effect
 //!
-//! Defines the `Action::Struct` for requesting linked editing ranges from a
-//! language feature provider.
+//! ## What this is
 //!
-//! Exports: `Fn`.
+//! Declarative `Action::Struct` that requests linked editing ranges at a
+//! position from the `Registry::Trait` capability.
+//!
+//! ## What it refuses
+//!
+//! - Nothing locally: `ProvideLinkedEditingRanges` returns its own error
+//!   through `Common::Enum`.
 
 use std::sync::Arc;
 

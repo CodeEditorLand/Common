@@ -1,9 +1,15 @@
 //! # Output::Clear: empty a channel
 //!
-//! An `Action::Struct` that clears an output channel's buffer. The channel
-//! keeps its identity; only its content is removed.
+//! ## What this is
 //!
-//! Exports: `Fn`.
+//! Declarative `Action::Struct` that clears an output channel's buffer through
+//! the `Output::Manager::Trait`; the channel keeps its identity, only its
+//! content is removed.
+//!
+//! ## What it refuses
+//!
+//! - Nothing locally: `Manager.Clear` returns its own error through
+//!   `Common::Enum` for an unknown channel.
 
 use std::sync::Arc;
 

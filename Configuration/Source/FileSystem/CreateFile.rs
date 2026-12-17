@@ -1,8 +1,14 @@
 //! # CreateFile Effect
 //!
-//! Defines the `Action::Struct` for creating a new, empty file.
+//! ## What this is
 //!
-//! Exports: `Fn`.
+//! Declarative `Action::Struct` that creates a new, empty file through the
+//! `FileSystem::Writer::Trait` capability.
+//!
+//! ## What it refuses
+//!
+//! - An existing file: `Writer.CreateFile` returns its own error through
+//!   `Common::Enum`; the operation is not intended to overwrite.
 
 use std::{path::PathBuf, sync::Arc};
 

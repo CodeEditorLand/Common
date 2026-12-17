@@ -1,9 +1,15 @@
 //! # Workspace::FindFiles: find files matching a pattern
 //!
-//! Defines the `Action::Struct` for finding files within the workspace that
-//! match given glob patterns.
+//! ## What this is
 //!
-//! Exports: `Fn`.
+//! Declarative `Action::Struct` that searches the workspace for files matching
+//! include/exclude globs through the `Workspace::Provider::Trait` capability,
+//! with result limit, ignore-file and symlink flags, resolving to `Vec<Url>`.
+//!
+//! ## What it refuses
+//!
+//! - Nothing locally: `FindFilesInWorkSpace` returns the provider's own error
+//!   through `Common::Enum`.
 
 use std::sync::Arc;
 

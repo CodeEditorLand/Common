@@ -1,9 +1,15 @@
 //! # Transport::CircuitBreaker: fault tolerance for one transport
 //!
-//! Tracks consecutive failures and opens the circuit when the configured
-//! threshold is exceeded, preventing cascading failures.
+//! ## What this is
 //!
-//! Exports: `Struct`.
+//! A circuit breaker wrapping one transport: tracks consecutive failures,
+//! opens when the configured `FailureThreshold` is reached, and closes again
+//! on a recorded success.
+//!
+//! ## What it refuses
+//!
+//! - Requests while open: `IsClosed` returns false once the circuit has
+//!   opened; the transport layer decides what to do with that state.
 
 /// A circuit breaker wrapping one transport.
 #[derive(Debug, Clone)]

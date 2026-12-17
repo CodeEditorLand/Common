@@ -1,9 +1,14 @@
 //! # ProvideRenameEdits Effect
 //!
-//! Defines the `Action::Struct` for requesting rename edits from a language
-//! feature provider.
+//! ## What this is
 //!
-//! Exports: `Fn`.
+//! Declarative `Action::Struct` that requests rename edits for a position and
+//! new name from the `Registry::Trait` capability.
+//!
+//! ## What it refuses
+//!
+//! - Nothing locally: `ProvideRenameEdits` returns its own error through
+//!   `Common::Enum`.
 
 use std::sync::Arc;
 

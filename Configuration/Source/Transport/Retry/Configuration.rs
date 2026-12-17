@@ -1,6 +1,15 @@
 //! # Transport::Retry::Configuration: retry timings
 //!
-//! Exports: `Struct`.
+//! ## What this is
+//!
+//! The retry policy view: maximum attempts (default 3), base delay (100 ms),
+//! maximum delay (10 s) and jitter (default on), projected from the shared
+//! `Transport::Config` via `From` with standalone defaults as fallback.
+//!
+//! ## What it refuses
+//!
+//! - Nothing at this level: it is a plain config struct; the retry strategy
+//!   owns enforcement.
 
 use std::time::Duration;
 

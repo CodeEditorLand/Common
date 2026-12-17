@@ -1,6 +1,14 @@
 //! # Transport::Environment::EnvironmentInfo: the host environment
 //!
-//! Exports: `Struct`.
+//! ## What this is
+//!
+//! The host environment record for transport selection: platform, web/desktop
+//! flags and optional browser capabilities, with a `New` constructor.
+//!
+//! ## What it refuses
+//!
+//! - Nothing at this level: it is a plain data struct; the selection strategy
+//!   owns environment checks.
 
 use super::{BrowserCapabilities, Platform};
 

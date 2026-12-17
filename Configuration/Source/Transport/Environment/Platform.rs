@@ -1,6 +1,14 @@
 //! # Transport::Environment::Platform: the platform
 //!
-//! Exports: `Enum`.
+//! ## What this is
+//!
+//! The platform enum (`Windows`, `MacOS`, `Linux`, `Browser`, `Mobile`,
+//! `Unknown`) with `Current()` returning the compile-time target platform.
+//!
+//! ## What it refuses
+//!
+//! - Nothing at this level: it is a plain enum; `Current()` maps any
+//!   non-Windows/macOS/Linux target to `Unknown`.
 
 /// Platform enumeration.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]

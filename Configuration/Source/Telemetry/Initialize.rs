@@ -1,17 +1,16 @@
-//! Sidecar boot. Idempotent: subsequent calls are no-ops because
-//! `OnceLock::set` returns `Err`. Pass the `Tier` so every emitted
-//! event is tagged correctly without per-call boilerplate.
+//! # Telemetry::Initialize: sidecar boot
 //!
-//! Usage:
-//! ```ignore
-//! use CommonLibrary::Telemetry::{Initialize, Tier};
+//! ## What this is
 //!
-//! #[tokio::main]
-//! async fn main() {
-//!     Initialize::Fn(Tier::Enum::Air).await;
-//!     // ... rest of sidecar boot ...
-//! }
-//! ```
+//! Sidecar telemetry boot: captures the `Tier`, builds the PostHog client
+//! from the cached configuration and emits the session-start event. Idempotent
+//! because `OnceLock::set` rejects a second write.
+//!
+//! ## What it refuses
+//!
+//! - Disabled telemetry: returns early when `Allowed::PostHog::Fn()` is false.
+//! - A client that fails to build: returns without emitting rather than
+//!   panicking.
 
 use crate::Telemetry::{Allowed, Capture, Client, Tier};
 

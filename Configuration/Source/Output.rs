@@ -1,9 +1,16 @@
 //! # Output Service
 //!
-//! Defines the abstract contract for the Output Channel service, including the
-//! manager trait and `Action::Struct` constructors for every output channel
-//! operation.
+//! ## What this is
 //!
+//! The module interface for the Output Channel service contract: the
+//! `Manager` trait and the `Append`, `Clear`, `Close`, `Dispose`, `Register`,
+//! `Replace` and `Reveal` constructors; it declares the `Output` namespace
+//! and its children.
+//!
+//! ## What it refuses
+//!
+//! - Nothing at this level: it is a declaration file; `Output::Manager` owns
+//!   the channel contract and its refusals.
 //! Schema index: `Output` declares the `Output` namespace and its children.
 
 /// Effect constructor for appending text to an output channel.

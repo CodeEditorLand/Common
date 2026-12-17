@@ -1,9 +1,15 @@
 //! # SourceControlManagement::DTO::Create: a new provider
 //!
-//! A serializable struct sent from the extension host (`Cocoon`) to the main
-//! host (`Mountain`) when an extension calls `vscode.scm.createSourceControl`.
+//! ## What this is
 //!
-//! Exports: `Struct`.
+//! The serializable metadata sent from Cocoon to Mountain when an extension
+//! creates a source control provider (`id`, label, root URI and optional
+//! caller-supplied handle that Mountain must key its marker maps under).
+//!
+//! ## What it refuses
+//!
+//! - Nothing at this level: it is a serializable data struct; the SCM provider
+//!   owns creation validation.
 
 use serde::{Deserialize, Serialize};
 use url::Url;

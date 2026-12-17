@@ -1,8 +1,15 @@
 //! # Rename Effect
 //!
-//! Defines the `Action::Struct` for renaming or moving a file or directory.
+//! ## What this is
 //!
-//! Exports: `Fn`.
+//! Declarative `Action::Struct` that renames or moves a file or directory
+//! through the `FileSystem::Writer::Trait` capability, with an `Overwrite`
+//! flag.
+//!
+//! ## What it refuses
+//!
+//! - Nothing locally: `Writer.Rename` returns its own error through
+//!   `Common::Enum`.
 
 use std::{path::PathBuf, sync::Arc};
 

@@ -1,8 +1,15 @@
 //! # ReadDirectory Effect
 //!
-//! Defines the `Action::Struct` for reading the contents of a directory.
+//! ## What this is
 //!
-//! Exports: `Fn`.
+//! Declarative `Action::Struct` that reads a directory's entries through the
+//! `FileSystem::Reader::Trait` capability, resolving to `(name, Type::Enum)`
+//! pairs.
+//!
+//! ## What it refuses
+//!
+//! - Nothing locally: `Reader.ReadDirectory` returns its own error through
+//!   `Common::Enum`.
 
 use std::{path::PathBuf, sync::Arc};
 

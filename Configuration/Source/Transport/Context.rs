@@ -1,6 +1,15 @@
 //! # Transport::Context: one selection's inputs
 //!
-//! Exports: `Struct`.
+//! ## What this is
+//!
+//! The inputs to one transport selection: environment info, requirements,
+//! constraints and the set of available transports (from
+//! `Type::Default::ListAvailable`), with `New` and `Detect` constructors.
+//!
+//! ## What it refuses
+//!
+//! - Nothing at this level: it is a plain context struct; the selector owns
+//!   matching requirements and constraints against available transports.
 
 use std::collections::HashSet;
 

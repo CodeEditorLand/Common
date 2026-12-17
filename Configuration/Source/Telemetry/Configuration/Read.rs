@@ -1,11 +1,19 @@
 //! # Telemetry::Configuration::Read: read the configuration from the env
 //!
-//! One reader, so the variable names and their defaults exist in exactly one
-//! place.
+//! ## What this is
+//!
+//! The single reader of telemetry environment variables (`Authorize`, `Beam`,
+//! `Brand`, `Report`, `Capture`, `Pipe`, `Emit`), so names and defaults live
+//! in exactly one place; empty strings fall back, unset switches use the
+//! fallback.
+//!
+//! ## What it refuses
+//!
+//! - An unreadable switch: a set variable whose value is not a recognised
+//!   truth or falsehood (`flase`, empty) reads as `false`, never as the
+//!   fallback, so a typo cannot open a gate.
 //!
 //! Implementation detail: `ReadString` and `ReadBool` are used by `Fn` alone.
-//!
-//! Exports: `Fn`.
 
 use super::Struct;
 

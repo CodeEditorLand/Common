@@ -1,9 +1,15 @@
 //! # ProvideReferences Effect
 //!
-//! Defines the `Action::Struct` for requesting reference locations from a
-//! language feature provider.
+//! ## What this is
 //!
-//! Exports: `Fn`.
+//! Declarative `Action::Struct` that requests reference locations for a
+//! position and context from the `Registry::Trait` capability, resolving to
+//! `Option<Vec<Location::Struct>>`.
+//!
+//! ## What it refuses
+//!
+//! - Nothing locally: `ProvideReferences` returns its own error through
+//!   `Common::Enum`.
 
 use std::sync::Arc;
 

@@ -1,21 +1,16 @@
 //! # Telemetry::EmitOTLPSpan::TraceID: the process-wide trace ID
 //!
-//! Generated once and cached, so every span emitted by this process shares one
-//! trace ID.
+//! ## What this is
 //!
-//! ## Why 128 random bits
+//! The process-wide 128-bit trace ID, generated once with `rand` and cached in
+//! a `OnceLock`, so every span emitted by this process shares one trace ID
+//! (the earlier value formatted a 64-bit hash as 128 bits, leaving sixteen
+//! zero prefix digits).
 //!
-//! The previous value was `format!("{:032x}", DefaultHasher::finish() as
-//! u128)`. `DefaultHasher` produces 64 bits, so the top 16 hex digits were
-//! always zero and the identifier carried half the width it claimed. A W3C
-//! trace ID is 128 bits and must not be all zero; this produces 128 random bits
-//! and refuses zero.
+//! ## What it refuses
 //!
-//! A process-wide trace ID is not a request trace. Request-scoped context is a
-//! separate change; this keeps the current process-scoped contract while
-//! making the value well formed.
-//!
-//! Exports: `Fn` (crate-visible).
+//! - Zero: the generator loops until the random `u128` is nonzero; tests
+//!   assert 32 hex digits, no zero prefix and stability across calls.
 //!
 //! Implementation detail: `Static` caches the process trace ID used by `Fn`
 //! alone.

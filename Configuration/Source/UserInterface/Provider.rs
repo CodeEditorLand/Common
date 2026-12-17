@@ -1,9 +1,16 @@
 //! # UserInterfaceProvider Trait
 //!
-//! Defines the abstract service trait for all modal user interface
-//! interactions.
+//! ## What this is
 //!
-//! Exports: `Trait`.
+//! The abstract contract for modal UI interactions (`ShowMessage`,
+//! `ShowOpenDialog`, `ShowSaveDialog`, `ShowQuickPick`, `ShowInputBox`),
+//! implemented by `MountainEnvironment` and typically answered by the Sky
+//! frontend.
+//!
+//! ## What it refuses
+//!
+//! - Every operation is fallible and resolves to `None` when cancelled;
+//!   failures surface as `Common::Enum`.
 
 use std::path::PathBuf;
 

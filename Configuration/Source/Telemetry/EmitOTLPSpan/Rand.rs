@@ -1,17 +1,15 @@
 //! # Telemetry::EmitOTLPSpan::Rand: a per-span identifier
 //!
-//! A random 64-bit value, never zero.
+//! ## What this is
 //!
-//! ## Why random
+//! A random nonzero 64-bit span identifier minted with `rand` (the earlier
+//! implementation hashed thread id and clock, which could collide and was
+//! predictable).
 //!
-//! The previous value hashed the thread id and the clock. That is deterministic
-//! given those inputs, so two processes started at the same nanosecond on the
-//! same thread could mint the same span id, and a caller could predict the next
-//! one. A span id only needs to be unique, not secret, but random is both
-//! cheaper to reason about and already available: `rand` is a declared
-//! dependency.
+//! ## What it refuses
 //!
-//! Exports: `Fn` (crate-visible).
+//! - Zero: the loop retries until the random value is nonzero; tests assert
+//!   non-zero and that identifiers differ between calls.
 
 /// A random nonzero 64-bit span identifier.
 pub(crate) fn Fn() -> u64 {

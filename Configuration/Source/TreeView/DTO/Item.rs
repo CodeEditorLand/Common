@@ -1,13 +1,16 @@
 //! # TreeView::DTO::Item: one tree-view item
 //!
-//! A serializable struct that represents a `vscode.TreeItem`.
+//! ## What this is
 //!
-//! This DTO is sent from `Cocoon` (where the `TreeDataProvider` logic lives)
-//! to `Mountain` (where the UI state is managed) to describe how to render an
-//! item in a tree view. It uses `serde_json::Value` for complex properties to
-//! maintain flexibility and compatibility with the VS Code API.
+//! The render description of a `vscode.TreeItem`, sent from Cocoon (where
+//! `TreeDataProvider` lives) to Mountain (UI state): handle, parent, label,
+//! description, resource URI, tooltip, command, collapsible state, context
+//! value, icon/theme icon and checkbox state.
 //!
-//! Exports: `Struct`.
+//! ## What it refuses
+//!
+//! - Nothing at this level: it is a serializable data struct; the tree view
+//!   host owns rendering and validation.
 
 use serde::{Deserialize, Serialize};
 use serde_json::Value;

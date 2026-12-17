@@ -1,9 +1,14 @@
 //! # RegisterProvider Effect
 //!
-//! Defines the `Action::Struct` for registering a new language feature
-//! provider.
+//! ## What this is
 //!
-//! Exports: `Fn`.
+//! Declarative `Action::Struct` that registers a language feature provider
+//! with the central registry, resolving to its `u32` handle.
+//!
+//! ## What it refuses
+//!
+//! - Nothing locally: `Registry.RegisterProvider` returns its own error
+//!   through `Common::Enum`.
 
 use std::sync::Arc;
 

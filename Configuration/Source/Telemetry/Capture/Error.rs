@@ -1,10 +1,15 @@
 //! # Telemetry::Capture::Error: emit `land:<tier>:error`
 //!
-//! Carries `error_tag` and `error_message`. The Errors & Reliability dashboard
-//! rolls these up across Mountain / Cocoon / Sky / sidecars via
-//! `event LIKE 'land:%:error'`.
+//! ## What this is
 //!
-//! Exports: `Fn`.
+//! Captures the error event with `error_tag` and `error_message` properties;
+//! the Errors & Reliability dashboard rolls these up across Mountain, Cocoon,
+//! Sky and sidecars via `event LIKE 'land:%:error'`.
+//!
+//! ## What it refuses
+//!
+//! - Disabled telemetry: the global `Allowed::PostHog::Fn` gate makes this a
+//!   no-op; a missing tier falls back to `common`.
 
 use crate::Telemetry::{Capture, Client};
 

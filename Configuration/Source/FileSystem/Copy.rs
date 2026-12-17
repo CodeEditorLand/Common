@@ -1,8 +1,15 @@
 //! # Copy Effect
 //!
-//! Defines the `Action::Struct` for copying a file or directory.
+//! ## What this is
 //!
-//! Exports: `Fn`.
+//! Declarative `Action::Struct` that copies a file or directory from source to
+//! target through the `FileSystem::Writer::Trait` capability, with an
+//! `Overwrite` flag.
+//!
+//! ## What it refuses
+//!
+//! - Nothing locally: `Writer.Copy` returns its own error through
+//!   `Common::Enum`.
 
 use std::{path::PathBuf, sync::Arc};
 

@@ -1,6 +1,15 @@
 //! # Transport::Response::Error: the failure a response carries
 //!
-//! Exports: `Struct`.
+//! ## What this is
+//!
+//! The error carried inside a transport response: a `Strategy::Code::Enum`,
+//! a human-readable message and optional key-value details, with `New`,
+//! `WithDetail` and `Display`/`Error` implementations.
+//!
+//! ## What it refuses
+//!
+//! - Nothing at this level: it is a plain data type; the transport owns
+//!   classifying failures into codes.
 
 use std::collections::HashMap;
 

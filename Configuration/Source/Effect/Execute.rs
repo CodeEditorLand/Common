@@ -1,9 +1,15 @@
 //! # Effect::Execute: run an effect against a runtime
 //!
-//! A generic helper that takes a runtime and an effect and executes the effect
-//! through that runtime.
+//! ## What this is
 //!
-//! Exports: `Fn`.
+//! Generic helper that takes a runtime and an effect and runs it through
+//! `RunTime.Run`, with the `Requires` bound proving the environment provides
+//! the capability.
+//!
+//! ## What it refuses
+//!
+//! - Nothing locally: the runtime's `Run` returns the effect's own error; the
+//!   bounds reject an environment that does not provide the capability.
 
 use std::sync::Arc;
 

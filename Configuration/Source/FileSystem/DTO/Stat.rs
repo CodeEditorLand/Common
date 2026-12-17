@@ -1,8 +1,16 @@
 //! # FileSystemStatDTO
 //!
-//! Defines the Data Transfer Object for file and directory metadata.
+//! ## What this is
 //!
-//! Exports: `Struct`.
+//! The serializable metadata for a filesystem entry (analogous to VS Code's
+//! `FileStat`): type bitmask, creation/modification times in milliseconds,
+//! size in bytes and optional permissions, plus the `Mapping` child for the
+//! native `IStat` transfer.
+//!
+//! ## What it refuses
+//!
+//! - Nothing at this level: it is a serializable data struct; the provider
+//!   owns stat errors.
 
 use serde::{Deserialize, Serialize};
 

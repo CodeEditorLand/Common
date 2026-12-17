@@ -1,8 +1,14 @@
 //! # UserInterface::DTO::InputBox
 //!
-//! Defines the Data Transfer Object for the options of a user input box.
+//! ## What this is
 //!
-//! Exports: `Struct`.
+//! The serializable options for a user input box: optional title, placeholder,
+//! initial value, prompt, password flag and `IgnoreFocusOut`.
+//!
+//! ## What it refuses
+//!
+//! - Nothing at this level: it is a serializable data struct; the UI provider
+//!   owns validation.
 
 use serde::{Deserialize, Serialize};
 

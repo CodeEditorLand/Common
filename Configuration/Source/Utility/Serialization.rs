@@ -1,7 +1,15 @@
 //! # Serialization Utilities
 //!
-//! Contains helper modules for custom `serde` serialization and deserialization
-//! logic for types used in DTOs.
+//! ## What this is
+//!
+//! Helper modules for custom `serde` logic on DTO types. Today it holds
+//! `URLSerializationHelper`, which serializes `url::Url` as a string and
+//! parses it back.
+//!
+//! ## What it refuses
+//!
+//! - An unparsable URL: `deserialize` returns `serde::de::Error::custom` with
+//!   the parse error.
 
 /// A helper module for serializing and deserializing `url::Url` with `serde`.
 /// This is used in DTOs where a `Url` field needs to be serialized to a string.

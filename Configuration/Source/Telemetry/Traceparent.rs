@@ -1,17 +1,16 @@
 //! # Telemetry::Traceparent: the W3C trace-context header
 //!
-//! Used by every emit / RPC site that crosses a tier boundary (Mountain → Sky
-//! tauri events, Mountain → Cocoon gRPC, Sky → Mountain TauriInvoke, Cocoon →
-//! Mountain gRPC). The format is the standard
-//! `version-traceid-parentid-flags` from
-//! <https://www.w3.org/TR/trace-context/>.
+//! ## What this is
 //!
-//! Mountain (and every sidecar that imports `CommonLibrary::Telemetry`) reuses
-//! one `OTLP_TRACE_ID` per process via `EmitOTLPSpan::TraceID::Fn`, so the
-//! trace_id field of the header stays stable for the lifetime of the process.
-//! Each emit mints a fresh `span_id` so the receiver can attach a child span
-//! keyed on this exact crossing.
+//! The W3C `version-traceid-parentid-flags` trace-context header used at
+//! every tier-crossing emit/RPC site; the process reuses one
+//! `EmitOTLPSpan::TraceID::Fn` value so `trace_id` stays stable while each
+//! emit mints a fresh `span_id`.
 //!
+//! ## What it refuses
+//!
+//! - Malformed headers: `Traceparent::Parse` owns rejection; tests cover
+//!   round-trip and rejection.
 //! Schema index: `Traceparent` declares the `Traceparent` relation and its
 //! children.
 

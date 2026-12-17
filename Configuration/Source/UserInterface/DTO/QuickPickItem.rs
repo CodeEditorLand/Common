@@ -1,8 +1,14 @@
 //! # UserInterface::DTO::QuickPickItem
 //!
-//! Defines the Data Transfer Object for a single item in a quick pick list.
+//! ## What this is
 //!
-//! Exports: `Struct`.
+//! One selectable item in a quick pick list: label, optional description,
+//! detail, `Picked` and `AlwaysShow`.
+//!
+//! ## What it refuses
+//!
+//! - Nothing at this level: it is a serializable data struct; the UI provider
+//!   owns list validation.
 
 use serde::{Deserialize, Serialize};
 

@@ -1,11 +1,17 @@
 //! # Telemetry::EmitOTLPSpan: the raw HTTP OTLP exporter
 //!
-//! Fire-and-forget. Lifted from Mountain's `IPC/DevLog/EmitOTLPSpan` so Air /
-//! Echo / Rest / Grove / Mist / SideCar all share the same raw HTTP path. A
-//! single failed POST flips the availability flag to false so a missing
-//! collector doesn't tax every emit. Release builds compile out via
-//! `cfg!(debug_assertions)`.
+//! ## What this is
 //!
+//! The fire-and-forget raw HTTP OTLP span exporter shared by Air, Echo, Rest,
+//! Grove, Mist and SideCar (lifted from Mountain's `IPC/DevLog/EmitOTLPSpan`):
+//! circuit breaker, endpoint split, wall-clock `Now`, random `Rand`, `Span`
+//! emission and the process-wide `TraceID`.
+//!
+//! ## What it refuses
+//!
+//! - A missing collector: one failed POST flips `Available` to false so later
+//!   emits are skipped; release builds compile the pipe out via
+//!   `cfg!(debug_assertions)`.
 //! Schema index: `EmitOTLPSpan` declares the `EmitOTLPSpan` relation and its
 //! children.
 

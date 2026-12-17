@@ -1,9 +1,15 @@
 //! # Configuration::DTO::Initialization: configuration at boot
 //!
-//! Defines the Data Transfer Object for the complete, multi-layered
-//! configuration state of the application.
+//! ## What this is
 //!
-//! Exports: `Struct`.
+//! The complete multi-layered configuration snapshot sent from Mountain to a
+//! sidecar at startup: effective values, defaults, user, workspace, folders,
+//! memory, optional policy and optional per-key scopes.
+//!
+//! ## What it refuses
+//!
+//! - Nothing at this level: it is a serializable data struct; the sidecar
+//!   consumes it read-only.
 
 use serde::{Deserialize, Serialize};
 use serde_json::Value;

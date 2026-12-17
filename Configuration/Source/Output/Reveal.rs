@@ -1,9 +1,15 @@
 //! # Output::Reveal: show a channel
 //!
-//! An `Action::Struct` that opens and focuses an output channel's view, leaving
-//! focus where it is when asked to.
+//! ## What this is
 //!
-//! Exports: `Fn`.
+//! Declarative `Action::Struct` that opens and focuses an output channel's
+//! view through `Output::Manager::Trait`, keeping focus where it is when
+//! `PreserveFocus` is true.
+//!
+//! ## What it refuses
+//!
+//! - Nothing locally: `Manager.Reveal` returns its own error through
+//!   `Common::Enum` for an unknown channel.
 
 use std::sync::Arc;
 

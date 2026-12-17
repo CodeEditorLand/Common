@@ -1,8 +1,15 @@
 //! # WriteFileBytes Effect
 //!
-//! Defines the `Action::Struct` for writing raw byte content to a file.
+//! ## What this is
 //!
-//! Exports: `Fn`.
+//! Declarative `Action::Struct` that writes raw bytes to a file through the
+//! `FileSystem::Writer::Trait` capability, with `Create` and `Overwrite`
+//! flags.
+//!
+//! ## What it refuses
+//!
+//! - Nothing locally: `Writer.WriteFile` returns its own error through
+//!   `Common::Enum`.
 
 use std::{path::PathBuf, sync::Arc};
 

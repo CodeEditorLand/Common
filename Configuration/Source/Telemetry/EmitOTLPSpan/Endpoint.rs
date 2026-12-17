@@ -1,7 +1,10 @@
 //! # Telemetry::EmitOTLPSpan::Endpoint: split a collector endpoint
 //!
-//! The configuration carries a URL; the raw HTTP path needs a `host:port`, a
-//! request path and the scheme it may speak.
+//! ## What this is
+//!
+//! Splits a collector URL into `host:port`, request path (default
+//! `/v1/traces`) and scheme, treating a bare host as plaintext to match the
+//! `http://127.0.0.1:4318` default.
 //!
 //! ## What it refuses
 //!
@@ -9,8 +12,6 @@
 //!   collector would receive an unencrypted request on port 443. Stripping the
 //!   scheme and connecting anyway is a silent downgrade; the endpoint is
 //!   refused instead, and the caller disables the pipe.
-//!
-//! Exports: `Fn`, `Struct`, `Scheme`.
 
 /// The transport the endpoint names.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

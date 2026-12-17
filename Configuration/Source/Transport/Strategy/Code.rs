@@ -1,8 +1,15 @@
 //! # Transport::Strategy::Code: the error taxonomy
 //!
-//! A closed, numbered set of failure kinds. The numbers are the wire contract.
+//! ## What this is
 //!
-//! Exports: `Enum`.
+//! The closed, numbered transport error taxonomy (100 `ConnectionFailed`
+//! through 114 `ConfigurationError`, the numbers are the wire contract), with
+//! `IsRetryable` and `RecommendedRetryDelayMilliseconds`.
+//!
+//! ## What it refuses
+//!
+//! - Nothing at this level: serde rejects unknown codes; non-retryable codes
+//!   return `false` and a zero delay.
 
 use serde::{Deserialize, Serialize};
 

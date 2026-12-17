@@ -1,9 +1,14 @@
 //! # UserInterface::DTO::Dialog
 //!
-//! Defines the Data Transfer Object for shared options across different types
-//! of file dialogs.
+//! ## What this is
 //!
-//! Exports: `Struct`.
+//! The shared options for native file dialogs (`ShowOpenDialog`,
+//! `ShowSaveDialog`): optional title, default path and file filters.
+//!
+//! ## What it refuses
+//!
+//! - Nothing at this level: it is a serializable data struct; the dialog
+//!   provider owns validation.
 
 use serde::{Deserialize, Serialize};
 

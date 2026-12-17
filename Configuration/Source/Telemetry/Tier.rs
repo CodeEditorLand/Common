@@ -1,7 +1,14 @@
-//! Identifier for the calling Element. Tags every emitted event so the
-//! Errors & Reliability dashboard can pivot by `$tier`.
+//! # Telemetry::Tier: identifier for the calling Element
 //!
-//! Exports: `Enum`.
+//! ## What this is
+//!
+//! The enum identifying the calling Rust element (Mountain, Air, Echo, Rest,
+//! Grove, Mist, SideCar, Common) with `AsStr` returning its lowercase wire
+//! string, so every emitted event can be tagged by `$tier`.
+//!
+//! ## What it refuses
+//!
+//! - Nothing at this level: it is a plain enum; `AsStr` is exhaustive.
 
 /// Identifier for the calling Rust element (sidecar or library).
 /// Each variant represents a distinct process or component in the Land

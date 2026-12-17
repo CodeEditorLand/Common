@@ -1,9 +1,15 @@
 //! # Output::Close: hide a channel's view
 //!
-//! An `Action::Struct` that closes an output channel's view without disposing
-//! of the channel. The buffer survives and can be revealed again.
+//! ## What this is
 //!
-//! Exports: `Fn`.
+//! Declarative `Action::Struct` that closes an output channel's view through
+//! the `Output::Manager::Trait` without disposing of the channel; the buffer
+//! survives and can be revealed again.
+//!
+//! ## What it refuses
+//!
+//! - Nothing locally: `Manager.Close` returns its own error through
+//!   `Common::Enum` for an unknown channel.
 
 use std::sync::Arc;
 

@@ -1,9 +1,14 @@
 //! # ProvideInlayHints Effect
 //!
-//! Defines the `Action::Struct` for requesting inlay hints from a language
-//! feature provider.
+//! ## What this is
 //!
-//! Exports: `Fn`.
+//! Declarative `Action::Struct` that requests inlay hints for a document URI
+//! and range from the `Registry::Trait` capability.
+//!
+//! ## What it refuses
+//!
+//! - Nothing locally: `ProvideInlayHints` returns its own error through
+//!   `Common::Enum`.
 
 use std::sync::Arc;
 

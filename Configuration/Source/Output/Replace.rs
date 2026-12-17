@@ -1,9 +1,15 @@
 //! # Output::Replace: overwrite a channel's buffer
 //!
-//! An `Action::Struct` that replaces an output channel's entire content with a
-//! new string, rather than appending to it.
+//! ## What this is
 //!
-//! Exports: `Fn`.
+//! Declarative `Action::Struct` that replaces an output channel's entire
+//! content with a new string through `Output::Manager::Trait`, rather than
+//! appending.
+//!
+//! ## What it refuses
+//!
+//! - Nothing locally: `Manager.Replace` returns its own error through
+//!   `Common::Enum` for an unknown channel.
 
 use std::sync::Arc;
 

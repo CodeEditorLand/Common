@@ -1,9 +1,15 @@
 //! # IPC::Request: send a request and await the response
 //!
-//! An `Action::Struct` that sends an RPC call to a sidecar and resolves with
-//! its reply, bounded by the caller's timeout.
+//! ## What this is
 //!
-//! Exports: `Fn`.
+//! Declarative `Action::Struct` that sends an RPC call to a sidecar through
+//! `IPC::Provider::Trait` and resolves with its reply, bounded by the caller's
+//! timeout in milliseconds.
+//!
+//! ## What it refuses
+//!
+//! - Nothing locally: `SendRequestToSideCar` returns the provider's own error
+//!   (including a timeout) through `Common::Enum`.
 
 use std::sync::Arc;
 

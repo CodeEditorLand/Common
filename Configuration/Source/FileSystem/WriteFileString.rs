@@ -1,8 +1,14 @@
 //! # WriteFileString Effect
 //!
-//! Defines a convenience `Action::Struct` for writing string content to a file.
+//! ## What this is
 //!
-//! Exports: `Fn`.
+//! Convenience `Action::Struct` that converts a `String` to bytes and
+//! delegates to `WriteFileBytes::Fn`, with `Create`/`Overwrite` flags.
+//!
+//! ## What it refuses
+//!
+//! - Nothing locally: the wrapped `WriteFileBytes` effect returns the
+//!   provider's own error through `Common::Enum`.
 
 use std::{path::PathBuf, sync::Arc};
 

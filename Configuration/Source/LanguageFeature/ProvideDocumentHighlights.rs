@@ -1,9 +1,14 @@
 //! # ProvideDocumentHighlights Effect
 //!
-//! Defines the `Action::Struct` for requesting document highlights from a
-//! language feature provider.
+//! ## What this is
 //!
-//! Exports: `Fn`.
+//! Declarative `Action::Struct` that requests document highlights at a
+//! position from the `Registry::Trait` capability.
+//!
+//! ## What it refuses
+//!
+//! - Nothing locally: `ProvideDocumentHighlights` returns its own error
+//!   through `Common::Enum`.
 
 use std::sync::Arc;
 

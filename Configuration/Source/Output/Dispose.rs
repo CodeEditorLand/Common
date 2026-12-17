@@ -1,9 +1,14 @@
 //! # Output::Dispose: remove a channel
 //!
-//! An `Action::Struct` that disposes of an output channel, removing the channel
-//! and its content permanently.
+//! ## What this is
 //!
-//! Exports: `Fn`.
+//! Declarative `Action::Struct` that disposes of an output channel through the
+//! `Output::Manager::Trait`, removing the channel and its content permanently.
+//!
+//! ## What it refuses
+//!
+//! - Nothing locally: `Manager.Dispose` returns its own error through
+//!   `Common::Enum` for an unknown channel.
 
 use std::sync::Arc;
 

@@ -1,9 +1,15 @@
 //! # Workspace::FoldersInfo: every open workspace folder
 //!
-//! Defines the `Action::Struct` for retrieving information about all open
-//! workspace folders.
+//! ## What this is
 //!
-//! Exports: `Fn`.
+//! Declarative `Action::Struct` that retrieves every open workspace folder
+//! (URL, name and zero-based index) from the `Workspace::Provider::Trait`
+//! capability.
+//!
+//! ## What it refuses
+//!
+//! - Nothing locally: `GetWorkSpaceFoldersInfo` returns the provider's own
+//!   error through `Common::Enum`.
 
 use std::sync::Arc;
 

@@ -1,9 +1,16 @@
 //! # Workspace::FolderInfo: the folder containing a URI
 //!
-//! Defines the `Action::Struct` for retrieving information about the specific
-//! workspace folder that contains a given URI.
+//! ## What this is
 //!
-//! Exports: `Fn`.
+//! Declarative `Action::Struct` that asks the `Workspace::Provider::Trait`
+//! capability which open folder contains a URI, resolving to
+//! `Option<(Url, String, usize)>`.
+//!
+//! ## What it refuses
+//!
+//! - Nothing locally: `GetWorkSpaceFolderInfo` returns the provider's own
+//!   error through `Common::Enum`, and `None` when the URI is outside every
+//!   open folder.
 
 use std::sync::Arc;
 

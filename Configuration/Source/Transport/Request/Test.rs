@@ -1,9 +1,15 @@
 //! # Transport::Request::Test: construction, builder and validation
 //!
-//! Test identities preserved: `TestUnifiedRequestCreation`,
+//! ## What this is
+//!
+//! The test-only module covering request creation, builder chaining and
+//! validation; test identities preserved: `TestUnifiedRequestCreation`,
 //! `TestUnifiedRequestBuilder`, `TestUnifiedRequestValidation`.
 //!
-//! Exports: none - this module is test-only.
+//! ## What it refuses
+//!
+//! - Nothing: it is test-only; invalid requests are asserted to fail
+//!   validation.
 
 use super::{super::Type, Struct};
 

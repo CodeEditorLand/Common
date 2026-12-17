@@ -1,9 +1,14 @@
 //! # ProvideCodeActions Effect
 //!
-//! Defines the `Action::Struct` for requesting code actions from a language
-//! feature provider.
+//! ## What this is
 //!
-//! Exports: `Fn`.
+//! Declarative `Action::Struct` that requests code actions for a document
+//! range/selection and context from the `Registry::Trait` capability.
+//!
+//! ## What it refuses
+//!
+//! - Nothing locally: `ProvideCodeActions` returns its own error through
+//!   `Common::Enum`.
 
 use std::sync::Arc;
 

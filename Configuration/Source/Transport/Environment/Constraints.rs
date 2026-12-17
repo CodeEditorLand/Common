@@ -1,6 +1,15 @@
 //! # Transport::Environment::TransportConstraints: what a selection is constrained by
 //!
-//! Exports: `Struct`.
+//! ## What this is
+//!
+//! The constraints a transport selection must respect: allowed and forbidden
+//! transport types (empty allowed list means all allowed), optional maximum
+//! latency in milliseconds and optional maximum bandwidth in bytes per second.
+//!
+//! ## What it refuses
+//!
+//! - Nothing at this level: it is a plain data struct with defaults; the
+//!   selection strategy owns enforcement.
 
 use super::{super::Type, PerformanceLevel, ReliabilityLevel};
 

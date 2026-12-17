@@ -1,15 +1,15 @@
 //! # Telemetry::Traceparent::Build: build an outgoing header
 //!
-//! The trace ID is the exporter's process trace ID, so a header and a span
-//! name the same trace. The span ID is a fresh random value per call.
+//! ## What this is
 //!
-//! ## Why random
+//! Builds a W3C `traceparent` header value from the process trace ID
+//! (`TraceID::Fn`), a fresh random 64-bit span ID per call, version `00` and
+//! the sampled flag `01`.
 //!
-//! The previous span ID hashed the thread id and the clock, which is
-//! deterministic and repeats under the same inputs. A span ID only needs to be
-//! unique, and `rand` is already a declared dependency.
+//! ## What it refuses
 //!
-//! Exports: `Fn`.
+//! - A zero or repeated span ID: `Rand::Fn` retries until nonzero; tests
+//!   assert a four-part header with a nonzero, varying span ID.
 
 use crate::Telemetry::EmitOTLPSpan;
 use super::{Sampled, TraceID, Version};

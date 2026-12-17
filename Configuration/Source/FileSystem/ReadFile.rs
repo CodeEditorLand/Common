@@ -1,8 +1,14 @@
 //! # ReadFile Effect
 //!
-//! Defines the `Action::Struct` for reading the entire content of a file.
+//! ## What this is
 //!
-//! Exports: `Fn`.
+//! Declarative `Action::Struct` that reads a file's entire contents into a
+//! `Vec<u8>` through the `FileSystem::Reader::Trait` capability.
+//!
+//! ## What it refuses
+//!
+//! - Nothing locally: `Reader.ReadFile` returns its own error through
+//!   `Common::Enum`.
 
 use std::{path::PathBuf, sync::Arc};
 

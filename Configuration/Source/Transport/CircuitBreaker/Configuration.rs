@@ -1,6 +1,15 @@
 //! # Transport::CircuitBreaker::Configuration: breaker thresholds
 //!
-//! Exports: `Struct`.
+//! ## What this is
+//!
+//! The breaker thresholds: consecutive failures before opening (default 5),
+//! reset timeout (default 60 s) and half-open successes to close (default 2),
+//! projected from the shared `Transport::Config` via `From`.
+//!
+//! ## What it refuses
+//!
+//! - Nothing at this level: it is a plain config struct; the breaker owns
+//!   enforcing the thresholds.
 
 use std::time::Duration;
 

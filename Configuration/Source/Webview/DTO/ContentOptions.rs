@@ -1,12 +1,15 @@
 //! # Webview::DTO::ContentOptions: a webview's content and security settings
 //!
-//! A serializable struct that represents the options controlling the content
-//! within a Webview, including script enablement and local resource access.
+//! ## What this is
 //!
-//! This DTO is sent from `Cocoon` to `Mountain` when a Webview is created to
-//! configure its security sandbox and capabilities.
+//! The serializable content and security options of a Webview, sent from
+//! Cocoon to Mountain at creation: command URIs, scripts, forms, port mappings
+//! and local resource roots.
 //!
-//! Exports: `Struct`.
+//! ## What it refuses
+//!
+//! - Nothing at this level: it is a serializable data struct; the webview host
+//!   owns sandbox enforcement.
 
 use serde::{Deserialize, Serialize};
 use serde_json::Value;

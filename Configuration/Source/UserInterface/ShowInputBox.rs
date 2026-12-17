@@ -1,8 +1,15 @@
 //! # ShowInputBox Effect
 //!
-//! Defines the `Action::Struct` for showing an input box to the user.
+//! ## What this is
 //!
-//! Exports: `Fn`.
+//! Declarative `Action::Struct` that shows an input box through
+//! `UserInterfaceProvider`, resolving to the entered text or `None` when
+//! cancelled.
+//!
+//! ## What it refuses
+//!
+//! - Nothing locally: `Options` is forwarded as-is to `Provider.ShowInputBox`;
+//!   the provider owns validation and errors.
 
 use std::sync::Arc;
 

@@ -1,9 +1,15 @@
 //! # Output::Register: create a channel
 //!
-//! An `Action::Struct` that registers a new output channel and returns its
-//! identifier. The host owns the buffer from that point on.
+//! ## What this is
 //!
-//! Exports: `Fn`.
+//! Declarative `Action::Struct` that registers a new output channel through
+//! `Output::Manager::Trait`, resolving to its identifier; the host owns the
+//! buffer from that point on.
+//!
+//! ## What it refuses
+//!
+//! - Nothing locally: `Manager.RegisterChannel` returns its own error through
+//!   `Common::Enum`.
 
 use std::sync::Arc;
 

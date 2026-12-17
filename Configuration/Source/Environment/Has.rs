@@ -1,9 +1,15 @@
 //! # Environment::Has: access to an environment
 //!
-//! Defines the trait for any context-holding object that contains and provides
-//! access to an environment.
+//! ## What this is
 //!
-//! Exports: `Trait`.
+//! The trait for any context-holding object that exposes a shared
+//! `Arc<Self::EnvironmentType>` through `GetEnvironment`, with a blanket impl
+//! for `Arc<T>`.
+//!
+//! ## What it refuses
+//!
+//! - Nothing at this level: the trait has one infallible accessor; the
+//!   runtime owns the environment it hands out.
 
 use std::sync::Arc;
 

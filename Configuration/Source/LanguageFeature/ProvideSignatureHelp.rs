@@ -1,9 +1,14 @@
 //! # ProvideSignatureHelp Effect
 //!
-//! Defines the `Action::Struct` for requesting signature help from a language
-//! feature provider.
+//! ## What this is
 //!
-//! Exports: `Fn`.
+//! Declarative `Action::Struct` that requests signature help for a position
+//! and context from the `Registry::Trait` capability.
+//!
+//! ## What it refuses
+//!
+//! - Nothing locally: `ProvideSignatureHelp` returns its own error through
+//!   `Common::Enum`.
 
 use std::sync::Arc;
 

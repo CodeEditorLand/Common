@@ -1,10 +1,15 @@
 //! # SourceControlManagement::DTO::Update: provider properties
 //!
-//! A serializable struct used to send updates for a source control provider's
-//! top-level properties, such as the commit message in the input box or the
-//! badge count.
+//! ## What this is
 //!
-//! Exports: `Struct`.
+//! The serializable update for a source control provider's top-level
+//! properties: input box value/placeholder, commit template, accept-input
+//! command and badge count (provider handle optional).
+//!
+//! ## What it refuses
+//!
+//! - Nothing at this level: it is a serializable data struct; the source
+//!   control provider owns update validation.
 
 use serde::{Deserialize, Serialize};
 

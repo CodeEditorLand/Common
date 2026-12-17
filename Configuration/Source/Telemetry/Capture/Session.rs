@@ -1,9 +1,15 @@
 //! # Telemetry::Capture::Session: emit `land:<tier>:session:start`
 //!
-//! Carries pid / OS / arch. Called once by `Initialize::Fn` so the Boot &
-//! Startup Performance dashboard sees one start event per sidecar process.
+//! ## What this is
 //!
-//! Exports: `Fn`.
+//! Captures the session-start event with `pid`, `os` and `arch` properties,
+//! called once by `Initialize::Fn` so the Boot & Startup Performance dashboard
+//! sees one start event per sidecar process.
+//!
+//! ## What it refuses
+//!
+//! - Nothing: when no tier was captured it falls back to `common`, and the
+//!   event pipe's own gate decides whether the capture is sent.
 
 use crate::Telemetry::{Capture, Client};
 

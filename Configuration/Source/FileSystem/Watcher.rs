@@ -1,13 +1,17 @@
 //! # FileSystem::Watcher: the recursive-watch contract
 //!
-//! Defines the abstract contract for a service that registers recursive
-//! filesystem watchers backed by the host platform's native notification
-//! mechanism (inotify / FSEvents / ReadDirectoryChangesW). Watch events are
-//! streamed back to the extension host as `$fileWatcher:event` notifications
-//! so language features, TS watch-mode, HMR, and prettier-on-save all keep
-//! working without polling.
+//! ## What this is
 //!
-//! Exports: `Trait`.
+//! The abstract recursive-watch contract backed by the host's native
+//! notification mechanism (inotify / FSEvents / ReadDirectoryChangesW):
+//! `RegisterWatcher` with an echoed handle, root, recursion flag and optional
+//! glob pattern, and `UnregisterWatcher`; events stream as
+//! `$fileWatcher:event` notifications.
+//!
+//! ## What it refuses
+//!
+//! - Non-matching paths when a pattern is given: dropped before crossing IPC;
+//!   unknown handles on unregister resolve to `Ok(())`.
 
 use std::path::PathBuf;
 

@@ -1,9 +1,16 @@
 //! # Configuration::DTO::Target: where a configuration write lands
 //!
-//! Defines the Data Transfer Object enum for specifying the target scope of a
-//! configuration update.
+//! ## What this is
 //!
-//! Exports: `Enum`.
+//! The target-scope enum for configuration updates (`UserLocal`=1 through
+//! `Policy`=7), matching VS Code's internal `ConfigurationTarget` numbering
+//! for IPC compatibility, with the `Mapping` child for the checked
+//! translation.
+//!
+//! ## What it refuses
+//!
+//! - Nothing at this level: serde rejects unknown discriminants; `Mapping`
+//!   owns the checked translation.
 
 use serde::{Deserialize, Serialize};
 

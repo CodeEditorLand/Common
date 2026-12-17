@@ -1,7 +1,15 @@
 //! # UserInterface DTO Module
 //!
-//! Aggregates and re-exports all Data Transfer Objects (DTOs) related to the
-//! user interface service, such as dialogs, messages, and quick picks.
+//! ## What this is
+//!
+//! The module interface for Data Transfer Objects of the UserInterface
+//! service: dialogs, messages, quick picks, input boxes and severity; it
+//! declares the `DTO` namespace and its children.
+//!
+//! ## What it refuses
+//!
+//! - Nothing at this level: it is a declaration file; each child owns its
+//!   shape and refusals.
 //! Schema index: `DTO` declares the `DTO` namespace and its children.
 
 /// DTO for dialog window options (title, buttons, detail).

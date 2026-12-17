@@ -1,9 +1,15 @@
 //! # ProvideHover Effect
 //!
-//! Defines the `Action::Struct` for requesting hover information at a specific
-//! document position.
+//! ## What this is
 //!
-//! Exports: `Fn`.
+//! Declarative `Action::Struct` that requests hover information at a document
+//! position from the `Registry::Trait` capability, resolving to
+//! `Option<HoverResult::Struct>`.
+//!
+//! ## What it refuses
+//!
+//! - Nothing locally: `ProvideHover` returns its own error through
+//!   `Common::Enum`.
 
 use std::sync::Arc;
 

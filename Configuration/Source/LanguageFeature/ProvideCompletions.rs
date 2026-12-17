@@ -1,9 +1,15 @@
 //! # ProvideCompletions Effect
 //!
-//! Defines the `Action::Struct` for requesting completion items at a specific
-//! document position.
+//! ## What this is
 //!
-//! Exports: `Fn`.
+//! Declarative `Action::Struct` that requests completion items for a document
+//! position, context and optional cancellation token from the `Registry::Trait`
+//! capability, resolving to `Option<CompletionList::Struct>`.
+//!
+//! ## What it refuses
+//!
+//! - Nothing locally: `ProvideCompletions` returns its own error through
+//!   `Common::Enum`.
 
 use std::sync::Arc;
 

@@ -1,8 +1,16 @@
 //! # Transport::Environment: what the host can do
 //!
-//! The platform, its browser capabilities, and the performance and reliability
-//! requirements a selection has to satisfy.
+//! ## What this is
 //!
+//! The module interface for the transport host environment: platform, browser
+//! capabilities, performance and reliability requirements, and the
+//! constraints/requirements a transport selection must satisfy; it declares
+//! the `Environment` relation and its children.
+//!
+//! ## What it refuses
+//!
+//! - Nothing at this level: it is a declaration file; `Environment::Constraints`
+//!   and `Environment::Requirements` own selection checks.
 //! Schema index: `Environment` declares the `Environment` relation and its
 //! children.
 

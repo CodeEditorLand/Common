@@ -1,9 +1,15 @@
 //! # StatFile Effect
 //!
-//! Defines the `Action::Struct` for retrieving metadata about a file or
-//! directory.
+//! ## What this is
 //!
-//! Exports: `Fn`.
+//! Declarative `Action::Struct` that retrieves metadata (type, size,
+//! modification times) for a path through the `FileSystem::Reader::Trait`
+//! capability, resolving to `Stat::Struct`.
+//!
+//! ## What it refuses
+//!
+//! - Nothing locally: `Reader.StatFile` returns its own error through
+//!   `Common::Enum`.
 
 use std::{path::PathBuf, sync::Arc};
 

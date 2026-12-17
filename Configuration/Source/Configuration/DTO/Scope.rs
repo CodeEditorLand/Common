@@ -1,9 +1,15 @@
 //! # Configuration::DTO::Scope: the scope a value is read from
 //!
-//! Defines the Data Transfer Object enum for representing the scope at which a
-//! configuration setting can be applied.
+//! ## What this is
 //!
-//! Exports: `Enum`.
+//! The configuration scope enum (`Application`=1 through
+//! `MachineOverridable`=6) matching VS Code's internal numbering, with the
+//! `Mapping` child for the checked translation.
+//!
+//! ## What it refuses
+//!
+//! - Nothing at this level: serde rejects unknown discriminants; `Mapping`
+//!   owns the checked translation.
 
 use serde::{Deserialize, Serialize};
 

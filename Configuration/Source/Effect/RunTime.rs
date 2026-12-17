@@ -1,10 +1,15 @@
 //! # Effect::RunTime: the effect-executing contract
 //!
-//! Defines the contract for any "engine" capable of executing actions: it
-//! holds an environment, acquires the capability an action needs from it, and
-//! runs the action.
+//! ## What this is
 //!
-//! Exports: `Trait`.
+//! The contract for any engine that executes actions: it holds an environment
+//! (`Has::Trait`), acquires the capability an action needs (`Requires::Trait`)
+//! and runs the action; a blanket impl covers `Arc<TRunTime>`.
+//!
+//! ## What it refuses
+//!
+//! - Nothing at this level: the trait's `Run` returns the effect's own error;
+//!   the bounds reject an environment lacking the capability.
 
 use std::sync::Arc;
 

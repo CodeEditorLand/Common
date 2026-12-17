@@ -1,9 +1,16 @@
 //! # Transport::Type::Default: the environment detector
 //!
-//! Reports what the current build target can actually carry: gRPC always, IPC
-//! on a native OS, WASM only when compiled to `wasm32`.
+//! ## What this is
 //!
-//! Exports: `Struct`.
+//! The default `Detector::Trait` implementation reporting what the build
+//! target can carry: gRPC always, IPC on Unix/Windows, WASM only on
+//! `wasm32`; `ListAvailable` is the static convenience.
+//!
+//! ## What it refuses
+//!
+//! - A transport the target cannot carry: `IsTransportAvailable` returns
+//!   `false`, and the best transport falls back to `gRPC` (or `WASM` on
+//!   `wasm32`).
 
 use super::{Detector, Detector::Trait as _, Enum};
 

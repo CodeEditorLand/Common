@@ -1,9 +1,15 @@
 //! # Environment::Requires: a capability an environment provides
 //!
-//! Defines the trait at the heart of the capability-based dependency injection
-//! system.
+//! ## What this is
 //!
-//! Exports: `Trait`.
+//! The trait at the heart of capability-based dependency injection:
+//! `Require(&self) -> Arc<Capability>` lets an effect obtain a shared service
+//! from its environment, with a blanket impl for `Arc<TEnvironment>`.
+//!
+//! ## What it refuses
+//!
+//! - Nothing at this level: `Require` is infallible; an environment that does
+//!   not hold the capability cannot satisfy the bound.
 
 use std::sync::Arc;
 
