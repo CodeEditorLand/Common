@@ -1,4 +1,5 @@
-//! Tests for `Common::Assembly` (the Common Element's `Materia::Assembly` declaration).
+//! Tests for `Common::Assembly` (the Common Element's `Materia::Assembly`
+//! declaration).
 //!
 //! `Assembly::Graph` must fold and validate, and the declaration must pass
 //! `Check` with every material carrying an address.
@@ -16,7 +17,8 @@ use Common::Assembly;
 
 #[test]
 fn Assembly_Graph_Validates() {
-	let Graph = Assembly::Graph().expect("the Common graph folds and validates");
+	let Graph =
+		Assembly::Graph().expect("the Common graph folds and validates");
 
 	assert!(!Graph.Nodes.is_empty());
 
