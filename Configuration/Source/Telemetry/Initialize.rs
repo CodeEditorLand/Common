@@ -29,14 +29,12 @@ pub async fn Fn(Tier:Tier::Enum) {
 
 	let Configuration = Allowed::Cached::Fn();
 
-	let Options = match posthog_rs::ClientOptionsBuilder::default()
-		.api_key(Configuration.Key.clone())
-		.host(Configuration.Host.clone())
-		.build()
-	{
-		Ok(O) => O,
-
-		Err(_) => return,
+	let Options = Backplane::Recover! {
+		Result: posthog_rs::ClientOptionsBuilder::default()
+			.api_key(Configuration.Key.clone())
+			.host(Configuration.Host.clone())
+			.build(),
+		Miss: return,
 	};
 
 	let PostHogClient = posthog_rs::client(Options).await;

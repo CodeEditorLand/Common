@@ -483,10 +483,9 @@ export default {
 		let TSPath = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
 			.join("../Wind/Source/IPC/SkyEvent.ts");
 
-		let Source = match std::fs::read_to_string(&TSPath) {
-			Ok(S) => S,
-
-			Err(_) => return,
+		let Source = Backplane::Recover! {
+			Result: std::fs::read_to_string(&TSPath),
+			Miss: return,
 		};
 
 		let Probes = concat!(
