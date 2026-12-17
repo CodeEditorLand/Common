@@ -20,7 +20,7 @@ use crate::Telemetry::EmitOTLPSpan;
 pub fn Fn() -> String { EmitOTLPSpan::TraceID::Fn().to_string() }
 
 #[cfg(test)]
-mod Tests {
+mod Test {
 
 	use super::Fn;
 

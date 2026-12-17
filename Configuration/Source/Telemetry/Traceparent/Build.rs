@@ -30,7 +30,7 @@ pub fn Fn() -> String {
 }
 
 #[cfg(test)]
-mod Tests {
+mod Test {
 
 	use super::Fn;
 
