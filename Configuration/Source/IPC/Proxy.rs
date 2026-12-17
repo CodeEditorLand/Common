@@ -49,7 +49,7 @@ pub fn Fn(
 			)?
 			.to_string();
 
-			let ParametersValue = C!(Valued(CallDataClone, "Parameters"));
+			let ParametersValue = C!(CallDataClone |> Key("Parameters") |> Clone |> Null);
 
 			// A default timeout here; a real implementation might make this
 			// configurable by extracting it from the CallData payload.
