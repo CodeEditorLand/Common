@@ -83,4 +83,4 @@ pub mod Metrics;
 
 /// Error-code and metrics tests.
 #[cfg(test)]
-pub mod Tests;
+pub mod Test;

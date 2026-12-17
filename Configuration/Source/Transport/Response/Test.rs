@@ -1,4 +1,4 @@
-//! # Transport::Response::Tests: construction and validation
+//! # Transport::Response::Test: construction and validation
 //!
 //! Test identities preserved: `TestUnifiedResponseSuccess`,
 //! `TestUnifiedResponseError`, `TestUnifiedResponseFromTransportError`,

@@ -177,4 +177,4 @@ impl Struct {
 
 /// Request construction, builder and validation tests.
 #[cfg(test)]
-pub mod Tests;
+pub mod Test;

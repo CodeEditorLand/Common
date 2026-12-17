@@ -69,4 +69,4 @@ pub mod Detector;
 
 /// Enum round-trip and detector tests.
 #[cfg(test)]
-pub mod Tests;
+pub mod Test;

@@ -158,4 +158,4 @@ pub mod Error;
 
 /// Response construction and validation tests.
 #[cfg(test)]
-pub mod Tests;
+pub mod Test;

@@ -1,4 +1,4 @@
-//! # Transport::Strategy::Tests: error codes and metrics
+//! # Transport::Strategy::Test: error codes and metrics
 //!
 //! Test identities preserved: `TestRetryableErrorCodes`,
 //! `TestErrorRecommendedDelays`.

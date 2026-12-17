@@ -1,4 +1,4 @@
-//! # Transport::Request::Tests: construction, builder and validation
+//! # Transport::Request::Test: construction, builder and validation
 //!
 //! Test identities preserved: `TestUnifiedRequestCreation`,
 //! `TestUnifiedRequestBuilder`, `TestUnifiedRequestValidation`.

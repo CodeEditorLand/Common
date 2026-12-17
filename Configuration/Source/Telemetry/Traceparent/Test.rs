@@ -1,4 +1,4 @@
-//! # Telemetry::Traceparent::Tests: header round-trip and rejection
+//! # Telemetry::Traceparent::Test: header round-trip and rejection
 //!
 //! Test identities are preserved: `RoundTrip` and `RejectsMalformed`.
 //!

@@ -1,4 +1,4 @@
-//! # Transport::Type::Tests: enum round-trip and detector
+//! # Transport::Type::Test: enum round-trip and detector
 //!
 //! Test identities preserved: `TestTransportTypeAsString`,
 //! `TestTransportTypeFromString`, `TestDefaultDetector`.

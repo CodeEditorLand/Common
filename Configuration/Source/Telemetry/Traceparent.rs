@@ -35,4 +35,4 @@ pub mod Version;
 
 /// Header round-trip and rejection tests.
 #[cfg(test)]
-pub mod Tests;
+pub mod Test;
