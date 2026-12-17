@@ -2,7 +2,7 @@
 //!
 //! ## What this is
 //!
-//! The one reader of `Configuration::Read::Fn`, so every gate below shares a
+//! The one reader of `Configuration::Fn`, so every gate below shares a
 //! single `OnceLock` and a single environment read.
 //!
 //! ## What it refuses
@@ -19,7 +19,7 @@ use crate::Telemetry::Configuration;
 static Static:OnceLock<Configuration::Struct> = OnceLock::new();
 
 /// Returns the cached telemetry configuration, initializing it on first call
-/// via `Configuration::Read::Fn()`.
+/// via `Configuration::Fn()`.
 pub fn Fn() -> &'static Configuration::Struct {
-	Static.get_or_init(Configuration::Read::Fn)
+	Static.get_or_init(Configuration::Fn)
 }
