@@ -66,7 +66,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		// DTO: WebviewPanelOptionsDTO
 		PanelOptionsValue:Value,
 
-		// DTO: Webview::DTO::ContentOptions
+		// DTO: Webview::DTO
 		ContentOptionsValue:Value,
 	) -> Result<String, Common::Enum>;
 
