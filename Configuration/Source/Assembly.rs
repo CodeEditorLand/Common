@@ -17,19 +17,32 @@
 
 Backplane::Element_Assembly! {
 	Name: "Common",
+
 	Materials: [
 		("Document", Notation, "Encode", "document", "text"),
+
 		("Workspace", Archive, "Index", "root", "workspace"),
+
 		("FileSystem", Archive, "Store", "path", "entry"),
+
 		("Command", Exchange, "Deliver", "request", "response"),
+
 		("ExtensionManagement", Formation, "Bind", "parts", "extension"),
+
 		("Terminal", Motion, "Invoke", "command", "process"),
+
 		("Webview", Interaction, "Render", "view", "frame"),
+
 		("IPC", Exchange, "Route", "message", "channel"),
+
 		("Diagnostic", Evidence, "Explain", "source", "report"),
+
 		("Telemetry", Evidence, "Measure", "sample", "series"),
+
 		("Keybinding", Formation, "Bind", "key", "command")
 	],
+
 	Requires: ["clock"],
+
 	Provides: ["contracts"],
 }

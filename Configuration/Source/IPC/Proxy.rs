@@ -43,13 +43,15 @@ pub fn Fn(
 					|> Texted
 					|> Require_Argument(
 						"CallData.Method",
+
 						"Expected a 'Method' string field in CallData for \
 						 proxying."
 					)
 			)?
 			.to_string();
 
-			let ParametersValue = C!(CallDataClone |> Key("Parameters") |> Clone |> Null);
+			let ParametersValue =
+				C!(CallDataClone |> Key("Parameters") |> Clone |> Null);
 
 			// A default timeout here; a real implementation might make this
 			// configurable by extracting it from the CallData payload.
