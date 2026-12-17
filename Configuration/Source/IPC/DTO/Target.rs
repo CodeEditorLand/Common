@@ -187,7 +187,7 @@ impl Enum {
 }
 
 #[cfg(test)]
-mod Tests {
+mod Test {
 
 	use super::Enum;
 

@@ -370,7 +370,7 @@ DefineSkyEvents! {
 }
 
 #[cfg(test)]
-mod Tests {
+mod Test {
 
 	use std::str::FromStr;
 

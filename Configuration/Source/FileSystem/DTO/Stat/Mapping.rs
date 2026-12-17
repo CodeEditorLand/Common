@@ -131,7 +131,7 @@ pub const OBLIGATIONS:&[&str] = &[
 ];
 
 #[cfg(test)]
-mod Tests {
+mod Test {
 
 	use super::{FIELDS, Loss, OBLIGATIONS};
 	use crate::FileSystem::DTO::Stat::Struct;

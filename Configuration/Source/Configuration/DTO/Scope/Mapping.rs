@@ -85,7 +85,7 @@ pub fn FromInternal(Value:u8) -> Option<Enum> {
 }
 
 #[cfg(test)]
-mod Tests {
+mod Test {
 
 	use super::{FromInternal, Internal, ToInternal};
 	use crate::Configuration::DTO::Scope::Enum;

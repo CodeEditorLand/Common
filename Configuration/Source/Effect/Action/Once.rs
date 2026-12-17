@@ -71,7 +71,7 @@ impl<TCapability, TError, TOutput> Struct<TCapability, TError, TOutput> {
 }
 
 #[cfg(test)]
-mod Tests {
+mod Test {
 
 	use std::sync::{
 		Arc,

@@ -127,7 +127,7 @@ impl From<Enum> for Struct {
 }
 
 #[cfg(test)]
-mod Tests {
+mod Test {
 
 	use super::{DIRECTORY, FILE, SYMBOLIC_LINK, Struct, UNKNOWN};
 	use crate::FileSystem::DTO::Type::Enum;
