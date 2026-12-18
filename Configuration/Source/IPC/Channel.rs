@@ -4,10 +4,11 @@
 //!
 //! The enumerated registry of Tauri `invoke` channels between Wind and
 //! Mountain: `DefineChannels!` expands the variant → wire-string table into
-//! the enum body, `AsStr`, `All`, `Display` and `FromStr`, mirrored by
-//! `Element/Wind/Source/IPC/Channel.ts` and guarded by the
-//! `RustAndTypeScriptTablesAgree` test. `Priority` maps a channel to its Echo
-//! scheduler lane (`High` user action, `Low` background, `Normal` the rest).
+//! the enum body, `AsStr`, `All`, `Display` and `FromStr`; `Maintain Codegen
+//! Sync` generates the TypeScript mirror `Element/Wind/Source/IPC/Channel.ts`
+//! from this table and the `RustAndTypeScriptTablesAgree` test guards it.
+//! `Priority` maps a channel to its Echo scheduler lane (`High` user action,
+//! `Low` background, `Normal` the rest).
 //!
 //! ## What it refuses
 //!
