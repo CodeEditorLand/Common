@@ -134,6 +134,9 @@ DefineChannels! {
 
 	ExtensionHostDebugServiceTerminateSession     => "extensionhostdebugservice:terminateSession",
 
+	// --- Download ---
+	DownloadDownload                              => "download:download",
+
 	// --- Extensions ---
 	ExtensionsActivate                            => "extensions:activate",
 

@@ -56,7 +56,6 @@ pub const Table:&[(&str, &str)] = &[
 		"urlHandler",
 		r#"{"registerHandler":{"__Stub":"Undefined"},"open":false,"create":{"__Stub":"Undefined"}}"#,
 	),
-	("download", r#"{"download":{"__Stub":"Undefined"}}"#),
 	(
 		"extensionTipsService",
 		r#"{"getImportantExecutableBasedTips":[],"getOtherExecutableBasedTips":[],"getAllWorkSpacesTips":[],"getConfigBasedTips":[],"getImportantExecutableBasedTipsForExecutable":[]}"#,
