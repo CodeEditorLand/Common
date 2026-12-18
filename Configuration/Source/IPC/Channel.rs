@@ -460,6 +460,8 @@ DefineChannels! {
 
 	UpdateDownloadUpdate                          => "update:downloadUpdate",
 
+	UpdateGetInitialState                         => "update:_getInitialState",
+
 	UpdateIsLatestVersion                         => "update:isLatestVersion",
 
 	UpdateQuitAndInstall                          => "update:quitAndInstall",
@@ -585,6 +587,83 @@ DefineChannels! {
 	UserInterfaceShowOpenDialog                   => "UserInterface.ShowOpenDialog",
 
 	UserInterfaceShowSaveDialog                   => "UserInterface.ShowSaveDialog",
+
+	// --- Mountain dispatch arms not previously in the registry ---
+	// Every wire Mountain's `DispatchMatch.rs` handles belongs here; the list
+	// was derived by comparing the two files.
+	BrowserViewCloseDevTools                      => "browserView:closeDevTools",
+
+	BrowserViewGetBrowserViews                    => "browserView:getBrowserViews",
+
+	BrowserViewOpenDevTools                       => "browserView:openDevTools",
+
+	BrowserViewUpdateConfiguration                => "browserView:updateConfiguration",
+
+	BrowserViewUpdateKeybindings                  => "browserView:updateKeybindings",
+
+	BrowserViewUpdateTheme                        => "browserView:updateTheme",
+
+	CommandsExecuteCommand                        => "commands:executeCommand",
+
+	CommandsGetCommands                           => "commands:getCommands",
+
+	CommandsOnDidExecuteCommand                   => "commands:onDidExecuteCommand",
+
+	CommandsOnDidRegisterCommand                  => "commands:onDidRegisterCommand",
+
+	CommandsRegisterCommand                       => "commands:registerCommand",
+
+	CommandsUnregisterCommand                     => "commands:unregisterCommand",
+
+	ConfigurationGetValue                         => "configuration:getValue",
+
+	ConfigurationOnDidChange                      => "configuration:onDidChange",
+
+	ConfigurationUpdateValue                      => "configuration:updateValue",
+
+	DiagnosticGetBootMarks                        => "diagnostic:getBootMarks",
+
+	EditorRevealRange                             => "editor:revealRange",
+
+	EnvAsExternalUri                              => "env:asExternalUri",
+
+	EnvResolveExternalUri                         => "env:resolveExternalUri",
+
+	LanguageCancelRequest                         => "language:cancelRequest",
+
+	LanguageGetLanguages                          => "language:getLanguages",
+
+	LanguagePrepareCallHierarchy                  => "language:prepareCallHierarchy",
+
+	LanguagePrepareTypeHierarchy                  => "language:prepareTypeHierarchy",
+
+	LanguageProvideCallHierarchyIncomingCalls     => "language:provideCallHierarchyIncomingCalls",
+
+	LanguageProvideCallHierarchyOutgoingCalls     => "language:provideCallHierarchyOutgoingCalls",
+
+	LanguageProvideLinkedEditingRanges            => "language:provideLinkedEditingRanges",
+
+	LanguageProvideTypeHierarchySubtypes          => "language:provideTypeHierarchySubtypes",
+
+	LanguageProvideTypeHierarchySupertypes        => "language:provideTypeHierarchySupertypes",
+
+	ProcessGetArch                                => "process:getArch",
+
+	ProcessGetCpuInfo                             => "process:getCpuInfo",
+
+	ProcessGetExecPath                            => "process:getExecPath",
+
+	ProcessGetPid                                 => "process:getPid",
+
+	ProcessGetPlatform                            => "process:getPlatform",
+
+	WindowGetActiveWindowCount                    => "window:getActiveWindowCount",
+
+	WindowRevealRange                             => "window:revealRange",
+
+	WindowSetTitle                                => "window:setTitle",
+
+	WorkspaceOpenTextDocument                     => "workspace:openTextDocument",
 }
 
 impl Enum {
@@ -945,6 +1024,68 @@ export default {
 			vec!["live:channel".to_string()],
 			"a comment contributed a phantom channel: {:?}",
 			Wires
+		);
+	}
+
+	/// Every wire Mountain's `DispatchMatch.rs` handles must be in the
+	/// registry: a wire handled by Mountain but missing here cannot be named
+	/// by any consumer and drifts silently.
+	///
+	/// A standalone Common checkout has no Mountain sibling; that is
+	/// `NotEvaluated`, never agreement.
+	#[test]
+	fn EveryMountainDispatchWireIsInTheRegistry() {
+		let Path = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR")).join(
+			"../Mountain/Configuration/Source/IPC/WindServiceHandlers/\
+			 DispatchMatch.rs",
+		);
+
+		let Ok(Text) = std::fs::read_to_string(&Path) else {
+			println!("NotEvaluated: {} is absent", Path.display());
+
+			return;
+		};
+
+		let Known:std::collections::HashSet<String> = Enum::All()
+			.iter()
+			.map(|Variant| Variant.AsStr().to_string())
+			.collect();
+
+		let mut Missing:Vec<String> = Vec::new();
+
+		for Part in Text.split('"') {
+			let Some((Prefix, Method)) = Part.split_once(':') else {
+				continue;
+			};
+
+			let PrefixOk = Prefix
+				.chars()
+				.next()
+				.is_some_and(|First| First.is_ascii_alphabetic())
+				&& Prefix.chars().all(|Each| Each.is_ascii_alphanumeric());
+
+			let MethodOk = !Method.is_empty()
+				&& Method
+					.chars()
+					.all(|Each| Each.is_ascii_alphanumeric() || Each == '_');
+
+			if !PrefixOk || !MethodOk {
+				continue;
+			}
+
+			if !Known.contains(Part) {
+				Missing.push(Part.to_string());
+			}
+		}
+
+		Missing.sort();
+
+		Missing.dedup();
+
+		assert!(
+			Missing.is_empty(),
+			"Mountain dispatches wires missing from Channel.rs: {:?}",
+			Missing
 		);
 	}
 }

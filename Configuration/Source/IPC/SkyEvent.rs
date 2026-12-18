@@ -352,6 +352,63 @@ DefineSkyEvents! {
 	WorkSpaceApplyEdit                            => "sky://workspace/applyEdit",
 
 	WorkSpacesChanged                             => "sky://workspaces/changed",
+
+	// --- Emitted by Mountain outside the enum before ---
+	// Every concrete `sky://` wire Mountain emits belongs here; derived by
+	// comparing `Mountain/Configuration/Source` emit sites with this table.
+	CommandExecute                                => "sky://command/execute",
+
+	CommandRegister                               => "sky://command/register",
+
+	CommandsExecuted                              => "sky://commands/executed",
+
+	DebugBreakpointsChanged                       => "sky://debug/breakpointsChanged",
+
+	DebugSessionEnd                               => "sky://debug/sessionEnd",
+
+	DebugSessionStart                             => "sky://debug/sessionStart",
+
+	DebugStopped                                  => "sky://debug/stopped",
+
+	EditorDiff                                    => "sky://editor/diff",
+
+	LanguageServerStatus                          => "sky://language/server-status",
+
+	SCMRegisterGroup                              => "sky://scm/registerGroup",
+
+	StorageChanged                                => "sky://storage/changed",
+
+	TaskCompleted                                 => "sky://task/completed",
+
+	TestPayload                                   => "sky://test/payload",
+
+	TestsControllerCreated                        => "sky://tests/controller-created",
+
+	TestsResult                                   => "sky://tests/result",
+
+	TestsRunEnded                                 => "sky://tests/run-ended",
+
+	TestsRunStarted                               => "sky://tests/run-started",
+
+	WebviewConfigurationUpdate                    => "sky://webview/configuration-update",
+
+	WebviewKeybindingsUpdate                      => "sky://webview/keybindings-update",
+
+	WebviewReady                                  => "sky://webview/ready",
+
+	WebviewThemeUpdate                            => "sky://webview/theme-update",
+
+	WindowCloseRequested                          => "sky://window/close-requested",
+
+	WindowMaximizeChanged                         => "sky://window/maximize-changed",
+
+	WorkspaceEnter                                => "sky://workspace/enter",
+
+	WorkspaceSave                                 => "sky://workspace/save",
+
+	WorkspaceSaveAll                              => "sky://workspace/saveAll",
+
+	WorkspaceSaveAs                               => "sky://workspace/saveAs",
 }
 
 #[cfg(test)]
@@ -527,5 +584,80 @@ export default {
 				Variant.AsStr()
 			);
 		}
+	}
+
+	/// Every concrete `sky://` wire Mountain emits must be in the registry;
+	/// dynamic templates containing `{}` are skipped. A standalone Common
+	/// checkout has no Mountain sibling: `NotEvaluated`, never agreement.
+	#[test]
+	fn EveryMountainEmitWireIsInTheRegistry() {
+		let Root = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+			.join("../Mountain/Configuration/Source");
+
+		if !Root.is_dir() {
+			println!("NotEvaluated: {} is absent", Root.display());
+
+			return;
+		}
+
+		let Known:std::collections::HashSet<String> = Enum::All()
+			.iter()
+			.map(|Variant| Variant.AsStr().to_string())
+			.collect();
+
+		let mut Missing:Vec<String> = Vec::new();
+
+		let mut Stack:Vec<std::path::PathBuf> = vec![Root];
+
+		while let Some(Dir) = Stack.pop() {
+			let Ok(Entries) = std::fs::read_dir(&Dir) else {
+				continue;
+			};
+
+			for Entry in Entries.flatten() {
+				let Path = Entry.path();
+
+				if Path.is_dir() {
+					if Path.file_name().and_then(|Name| Name.to_str())
+						== Some("Generated")
+					{
+						continue;
+					}
+
+					Stack.push(Path);
+
+					continue;
+				}
+
+				if Path.extension().and_then(|Each| Each.to_str()) != Some("rs")
+				{
+					continue;
+				}
+
+				let Ok(Text) = std::fs::read_to_string(&Path) else {
+					continue;
+				};
+
+				for Part in Text.split('"') {
+					if !Part.starts_with("sky://") || Part.contains('{') {
+						continue;
+					}
+
+					if !Known.contains(Part) {
+						Missing.push(Part.to_string());
+					}
+				}
+			}
+		}
+
+		Missing.sort();
+
+		Missing.dedup();
+
+		assert!(
+			Missing.is_empty(),
+			"Mountain emits sky:// wires missing from SkyEvent.rs: {:?}",
+			Missing
+		);
 	}
 }
