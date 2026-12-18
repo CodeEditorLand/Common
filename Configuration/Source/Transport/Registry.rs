@@ -127,12 +127,10 @@ impl Struct {
 
 	/// Selects a transport by name as the active transport.
 	pub async fn Select(&mut self, Name:&str) -> Result<(), Error::Struct> {
-		if !self.Transports.contains_key(Name) {
-			return Err(Error::Struct::NotFound(format!(
-				"Transport '{}' not found",
-				Name
-			)));
-		}
+		C!(Guard(
+			self.Transports.contains_key(Name),
+			Error::Struct::NotFound(format!("Transport '{}' not found", Name))
+		));
 
 		log::info!("Selecting transport: {}", Name);
 

@@ -152,9 +152,10 @@ impl Struct {
 			return Err("success response must not have error".to_string());
 		}
 
-		if !self.Success && self.Error.is_none() {
-			return Err("error response must have error field".to_string());
-		}
+		C!(Guard(
+			self.Success || self.Error.is_some(),
+			"error response must have error field".to_string()
+		));
 
 		Ok(())
 	}
