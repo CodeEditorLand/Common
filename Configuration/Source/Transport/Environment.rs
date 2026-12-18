@@ -10,7 +10,7 @@
 //! ## What it refuses
 //!
 //! - Nothing at this level: it is a declaration file;
-//!   `Environment::Constraints` and `Environment::Requirements` own selection
+//!   `Environment::Constraints` and `Environment::Requirement` own selection
 //!   checks.
 //! Schema index: `Environment` declares the `Environment` relation and its
 //! children.
@@ -34,4 +34,4 @@ pub mod Info;
 pub mod Constraints;
 
 /// What a selection requires.
-pub mod Requirements;
+pub mod Requirement;

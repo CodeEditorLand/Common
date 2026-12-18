@@ -29,7 +29,7 @@ pub async fn Fn(Tier:Tier::Enum) {
 
 	let Configuration = Allowed::Cached::Fn();
 
-	let Options = Backplane::Recover! {
+	let Options = Connective::Recover! {
 		Result: posthog_rs::ClientOptionsBuilder::default()
 			.api_key(Configuration.Key.clone())
 			.host(Configuration.Host.clone())

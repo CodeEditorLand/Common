@@ -2,8 +2,8 @@
 //!
 //! ## What this is
 //!
-//! Tests for `Common::Assembly` (the Common Element's `Materia::Assembly`
-//! declaration) via `Backplane::Element_Assembly_Test!`: `Assembly::Graph` must
+//! Tests for `Common::Assembly` (the Common Element's `Composite::Assembly`
+//! declaration) via `Connective::Element_Assembly_Test!`: `Assembly::Graph` must
 //! fold and validate, and the declaration must pass `Check` with every material
 //! carrying an address.
 //!
@@ -23,4 +23,4 @@
 	clippy::single_match
 )]
 
-Backplane::Element_Assembly_Test!(CommonLibrary, "Common");
+Connective::Element_Assembly_Test!(CommonLibrary, "Common");

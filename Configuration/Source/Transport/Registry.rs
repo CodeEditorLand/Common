@@ -23,7 +23,7 @@ use super::{
 		PerformanceLevel,
 		Platform,
 		ReliabilityLevel,
-		Requirements,
+		Requirement,
 	},
 	Error,
 	Selector,
@@ -297,12 +297,12 @@ mod Test {
 		let Environment =
 			Info::Struct::New(Platform::Enum::Linux, false, true, None);
 
-		let Requirements = Requirements::Struct::default();
+		let Requirement = Requirement::Struct::default();
 
 		let Constraints = Constraints::Struct::default();
 
 		let Context =
-			Context::Struct::New(Environment, Requirements, Constraints);
+			Context::Struct::New(Environment, Requirement, Constraints);
 
 		// Without real detector injection, available transports come from
 		// Type::Default::Struct
@@ -398,7 +398,7 @@ mod Test {
 
 		let Context = Context::Struct::New(
 			Info::Struct::New(Platform::Enum::Linux, false, true, None),
-			Requirements::Struct::default(),
+			Requirement::Struct::default(),
 			Constraints::Struct::default(),
 		)
 		.WithAvailableTransports(vec![Type::Enum::IPC]);
@@ -419,7 +419,7 @@ mod Test {
 
 		let Context = Context::Struct::New(
 			Info::Struct::New(Platform::Enum::Linux, false, true, None),
-			Requirements::Struct::default(),
+			Requirement::Struct::default(),
 			Constraints::Struct::default(),
 		)
 		.WithAvailableTransports(vec![Type::Enum::IPC]);

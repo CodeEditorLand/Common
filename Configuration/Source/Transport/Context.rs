@@ -14,7 +14,7 @@
 use std::collections::HashSet;
 
 use super::{
-	Environment::{Constraints, Info, Requirements},
+	Environment::{Constraints, Info, Requirement},
 	Type,
 };
 
@@ -23,7 +23,7 @@ use super::{
 pub struct Struct {
 	EnvironmentInfo:Info::Struct,
 
-	RequirementsInfo:Requirements::Struct,
+	RequirementInfo:Requirement::Struct,
 
 	ConstraintsInfo:Constraints::Struct,
 
@@ -35,7 +35,7 @@ impl Struct {
 	pub fn New(
 		EnvironmentInfo:Info::Struct,
 
-		RequirementsInfo:Requirements::Struct,
+		RequirementInfo:Requirement::Struct,
 
 		ConstraintsInfo:Constraints::Struct,
 	) -> Self {
@@ -45,7 +45,7 @@ impl Struct {
 		Self {
 			EnvironmentInfo,
 
-			RequirementsInfo,
+			RequirementInfo,
 
 			ConstraintsInfo,
 
@@ -58,20 +58,18 @@ impl Struct {
 	pub fn Detect() -> Self {
 		let EnvironmentInfo = Type::Default::Struct::DetectEnvironment();
 
-		let RequirementsInfo = Requirements::Struct::default();
+		let RequirementInfo = Requirement::Struct::default();
 
 		let ConstraintsInfo = Constraints::Struct::default();
 
-		Self::New(EnvironmentInfo, RequirementsInfo, ConstraintsInfo)
+		Self::New(EnvironmentInfo, RequirementInfo, ConstraintsInfo)
 	}
 
 	/// Gets the environment information.
 	pub fn Environment(&self) -> &Info::Struct { &self.EnvironmentInfo }
 
 	/// Gets the transport requirements.
-	pub fn Requirements(&self) -> &Requirements::Struct {
-		&self.RequirementsInfo
-	}
+	pub fn Requirement(&self) -> &Requirement::Struct { &self.RequirementInfo }
 
 	/// Gets the transport constraints.
 	pub fn Constraints(&self) -> &Constraints::Struct { &self.ConstraintsInfo }

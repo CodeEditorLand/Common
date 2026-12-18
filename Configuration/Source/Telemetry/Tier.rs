@@ -42,7 +42,7 @@ pub enum Enum {
 }
 
 // Returns the wire string representation of this tier.
-Backplane::Names! {
+Connective::Names! {
 	Enum: Enum,
 
 	Get: AsStr,

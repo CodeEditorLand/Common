@@ -1,4 +1,4 @@
-//! # Transport::Environment::TransportRequirements: what a selection requires
+//! # Transport::Environment::TransportRequirement: what a selection requires
 //!
 //! ## What this is
 //!

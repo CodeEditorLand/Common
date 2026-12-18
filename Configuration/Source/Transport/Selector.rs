@@ -24,7 +24,7 @@ use super::{
 		PerformanceLevel,
 		Platform,
 		ReliabilityLevel,
-		Requirements,
+		Requirement,
 	},
 	Error,
 	Strategy::{Metrics, Trait as StrategyTrait},
@@ -90,22 +90,22 @@ pub mod Admission {
 			return Enum::Refused("transport is forbidden by policy");
 		}
 
-		let Requirements = Context.Requirements();
+		let Requirement = Context.Requirement();
 
-		if Requirements.StreamingRequired && TransportKind == Type::Enum::IPC {
+		if Requirement.StreamingRequired && TransportKind == Type::Enum::IPC {
 			return Enum::Refused(
 				"bidirectional streaming is required and IPC is \
 				 request/response only",
 			);
 		}
 
-		if Requirements.CrossProcess && TransportKind == Type::Enum::WASM {
+		if Requirement.CrossProcess && TransportKind == Type::Enum::WASM {
 			return Enum::Refused(
 				"cross-process is required and WASM runs in the webview realm",
 			);
 		}
 
-		if Requirements.CrossNetwork && TransportKind == Type::Enum::IPC {
+		if Requirement.CrossNetwork && TransportKind == Type::Enum::IPC {
 			return Enum::Refused(
 				"cross-network is required and IPC is local to the host",
 			);
@@ -119,13 +119,13 @@ pub mod Admission {
 		use super::{Enum, Fn};
 		use crate::Transport::{
 			Context,
-			Environment::{Constraints, Info, Platform, Requirements},
+			Environment::{Constraints, Info, Platform, Requirement},
 			Type,
 		};
 
 		/// One native context with the given requirements and available kinds.
 		fn Native(
-			Requirements:Requirements::Struct,
+			Requirement:Requirement::Struct,
 
 			Constraints:Constraints::Struct,
 
@@ -133,7 +133,7 @@ pub mod Admission {
 		) -> Context::Struct {
 			Context::Struct::New(
 				Info::Struct::New(Platform::Enum::MacOS, false, true, None),
-				Requirements,
+				Requirement,
 				Constraints,
 			)
 			.WithAvailableTransports(Available)
@@ -142,7 +142,7 @@ pub mod Admission {
 		#[test]
 		fn UnknownIsRefused() {
 			let Context = Native(
-				Requirements::Struct::default(),
+				Requirement::Struct::default(),
 				Constraints::Struct::default(),
 				vec![Type::Enum::IPC],
 			);
@@ -156,7 +156,7 @@ pub mod Admission {
 		#[test]
 		fn UnavailableIsRefused() {
 			let Context = Native(
-				Requirements::Struct::default(),
+				Requirement::Struct::default(),
 				Constraints::Struct::default(),
 				vec![Type::Enum::gRPC],
 			);
@@ -173,7 +173,7 @@ pub mod Admission {
 			Constraints.ForbiddenTransports.push(Type::Enum::IPC);
 
 			let Context = Native(
-				Requirements::Struct::default(),
+				Requirement::Struct::default(),
 				Constraints,
 				vec![Type::Enum::IPC, Type::Enum::gRPC],
 			);
@@ -185,12 +185,12 @@ pub mod Admission {
 		/// score.
 		#[test]
 		fn StreamingExcludesRequestResponseTransports() {
-			let mut Requirements = Requirements::Struct::default();
+			let mut Requirement = Requirement::Struct::default();
 
-			Requirements.StreamingRequired = true;
+			Requirement.StreamingRequired = true;
 
 			let Context = Native(
-				Requirements,
+				Requirement,
 				Constraints::Struct::default(),
 				vec![Type::Enum::IPC, Type::Enum::gRPC],
 			);
@@ -202,12 +202,12 @@ pub mod Admission {
 
 		#[test]
 		fn CrossNetworkExcludesIPC() {
-			let mut Requirements = Requirements::Struct::default();
+			let mut Requirement = Requirement::Struct::default();
 
-			Requirements.CrossNetwork = true;
+			Requirement.CrossNetwork = true;
 
 			let Context = Native(
-				Requirements,
+				Requirement,
 				Constraints::Struct::default(),
 				vec![Type::Enum::IPC, Type::Enum::gRPC],
 			);
@@ -219,13 +219,13 @@ pub mod Admission {
 
 		#[test]
 		fn CrossProcessExcludesWASM() {
-			let mut Requirements = Requirements::Struct::default();
+			let mut Requirement = Requirement::Struct::default();
 
-			Requirements.CrossProcess = true;
+			Requirement.CrossProcess = true;
 
 			let Context = Context::Struct::New(
 				Info::Struct::New(Platform::Enum::Browser, true, false, None),
-				Requirements,
+				Requirement,
 				Constraints::Struct::default(),
 			)
 			.WithAvailableTransports(vec![Type::Enum::WASM, Type::Enum::gRPC]);
@@ -239,12 +239,12 @@ pub mod Admission {
 		/// estimate cannot prove a deadline.
 		#[test]
 		fn LatencyPreferenceDoesNotRefuse() {
-			let mut Requirements = Requirements::Struct::default();
+			let mut Requirement = Requirement::Struct::default();
 
-			Requirements.MaximumLatencyMilliseconds = Some(1);
+			Requirement.MaximumLatencyMilliseconds = Some(1);
 
 			let Context = Native(
-				Requirements,
+				Requirement,
 				Constraints::Struct::default(),
 				vec![Type::Enum::IPC, Type::Enum::gRPC],
 			);
@@ -372,13 +372,13 @@ impl Struct {
 			_ => {},
 		}
 
-		let Requirements = Context.Requirements();
+		let Requirement = Context.Requirement();
 
 		// Streaming and cross-network requirements are admission rules, not
 		// score terms: a candidate that cannot meet one never reaches this
 		// function. Only preferences are ranked here.
 
-		Score += match Requirements.Performance {
+		Score += match Requirement.Performance {
 			PerformanceLevel::Enum::Critical => {
 				match TransportKind {
 					Type::Enum::IPC => 40.0,
@@ -408,7 +408,7 @@ impl Struct {
 			PerformanceLevel::Enum::Low => 0.0,
 		};
 
-		match Requirements.MaximumLatencyMilliseconds {
+		match Requirement.MaximumLatencyMilliseconds {
 			Some(MaximumLatency) => {
 				let EstimatedLatency =
 					self.EstimateLatencyMilliseconds(TransportKind);
@@ -449,14 +449,14 @@ mod Test {
 	use super::Struct;
 	use crate::Transport::{
 		Context,
-		Environment::{Constraints, Info, Platform, Requirements},
+		Environment::{Constraints, Info, Platform, Requirement},
 		Type,
 	};
 
-	fn Native(Requirements:Requirements::Struct) -> Context::Struct {
+	fn Native(Requirement:Requirement::Struct) -> Context::Struct {
 		Context::Struct::New(
 			Info::Struct::New(Platform::Enum::MacOS, false, true, None),
-			Requirements,
+			Requirement,
 			Constraints::Struct::default(),
 		)
 		.WithAvailableTransports(vec![Type::Enum::IPC, Type::Enum::gRPC])
@@ -467,12 +467,12 @@ mod Test {
 	/// only eligible candidate is gRPC.
 	#[test]
 	fn StreamingRequirementSelectsgRPC() {
-		let mut Requirements = Requirements::Struct::default();
+		let mut Requirement = Requirement::Struct::default();
 
-		Requirements.StreamingRequired = true;
+		Requirement.StreamingRequired = true;
 
 		let Selected = Struct::New()
-			.SelectBest(&Native(Requirements))
+			.SelectBest(&Native(Requirement))
 			.expect("a candidate should be eligible");
 
 		assert_eq!(Selected, "gRPC");
@@ -482,7 +482,7 @@ mod Test {
 	#[test]
 	fn DefaultSelectionPrefersIPCOnNative() {
 		let Selected = Struct::New()
-			.SelectBest(&Native(Requirements::Struct::default()))
+			.SelectBest(&Native(Requirement::Struct::default()))
 			.expect("a candidate should be eligible");
 
 		assert_eq!(Selected, "IPC");
@@ -499,7 +499,7 @@ mod Test {
 
 		let Context = Context::Struct::New(
 			Info::Struct::New(Platform::Enum::MacOS, false, true, None),
-			Requirements::Struct::default(),
+			Requirement::Struct::default(),
 			Constraints,
 		)
 		.WithAvailableTransports(vec![Type::Enum::IPC, Type::Enum::gRPC]);

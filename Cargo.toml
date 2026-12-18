@@ -1,7 +1,7 @@
 [dependencies]
-FactoryMacro = { workspace = true }
-Backplane = { workspace = true }
-Materia = { workspace = true }
+Lexeme = { workspace = true }
+Connective = { workspace = true }
+Composite = { workspace = true }
 
 tauri = { workspace = true, features = [
 	"wry",
