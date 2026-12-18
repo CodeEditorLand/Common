@@ -29,7 +29,9 @@ pub fn Fn(EventName:&str, Properties:Option<Vec<(&str, &str)>>) {
 		return;
 	}
 
-	let C = C!(Let_Some(Client::Static.get(), C, return));
+	let C = C!(Let_Some(Client::Static.get(), C, {
+		return;
+	}));
 
 	let TierStr =
 		Client::TierStatic.get().map(|T| T.AsStr()).unwrap_or("common");
