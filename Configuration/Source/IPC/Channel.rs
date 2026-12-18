@@ -1118,3 +1118,105 @@ pub mod Priority {
 		Low,
 	}
 }
+
+/// Route metadata for the IPC channel-route resolver.
+///
+/// ## What this is
+///
+/// `Alias` maps a VS Code IPC channel id whose Mountain wire prefix differs
+/// from the channel id. `Predicate` names the prefixes Mountain matches with
+/// a `starts_with("prefix:")` predicate instead of a literal wire in the
+/// registry. `Maintain Codegen Sync` mirrors both into
+/// `Element/Wind/Source/IPC/ChannelRouteMap.ts`, and `ChannelRoute.ts`
+/// resolves every renderer channel through that mirror.
+///
+/// ## What it refuses
+///
+/// - A route the registry cannot back: `ResolveRoute` returns `null` for a
+///   channel with no alias, no registered prefix and no predicate prefix.
+pub mod Route {
+	/// Channel ids whose Mountain wire prefix differs from the channel id.
+	pub const Alias:&[(&str, &str)] = &[
+		("localFilesystem", "file"),
+
+		("localFileSystem", "file"),
+
+		("localGit", "git"),
+
+		("extensionManagement", "extensions"),
+
+		("extensionGallery", "extensions"),
+
+		("browserViewGroup", "browserView"),
+
+		("watcher", "file"),
+	];
+
+	/// Prefixes served by a `starts_with("prefix:")` predicate
+	/// (`DispatchMatch.rs`) rather than a literal wire in the registry.
+	pub const Predicate:&[&str] = &[
+		"extensionHostStarter",
+
+		"localPty",
+	];
+}
+
+#[cfg(test)]
+mod route_tests {
+	use super::Route;
+
+	use std::path::PathBuf;
+
+	/// Guards against drift between `Route` and its TS mirror at
+	/// `Element/Wind/Source/IPC/ChannelRouteMap.ts`. A standalone Common
+	/// checkout has no Wind sibling: that is `NotEvaluated`, never agreement.
+	#[test]
+	fn RouteMirrorAgrees() {
+		let At = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+			.join("../Wind/Source/IPC/ChannelRouteMap.ts");
+
+		let Text = match std::fs::read_to_string(&At) {
+			Ok(Each) => Each,
+
+			Err(_) => {
+				println!("NotEvaluated: {} missing", At.display());
+
+				return;
+			},
+		};
+
+		for (Channel, Prefix) in Route::Alias {
+			let Row = format!("	{Channel}: \"{Prefix}\",\n");
+
+			assert!(
+				Text.contains(&Row),
+				"route alias {Channel} -> {Prefix} missing from \
+				 ChannelRouteMap.ts"
+			);
+		}
+
+		for Prefix in Route::Predicate {
+			let Row = format!("	\"{Prefix}\",\n");
+
+			assert!(
+				Text.contains(&Row),
+				"route predicate prefix {Prefix} missing from \
+				 ChannelRouteMap.ts"
+			);
+		}
+
+		let AliasRows = Text
+			.lines()
+			.filter(|Line| Line.starts_with('\t') && Line.contains(": \""))
+			.count();
+
+		let PredicateRows = Text
+			.lines()
+			.filter(|Line| Line.starts_with('\t') && !Line.contains(": \""))
+			.count();
+
+		assert_eq!(AliasRows, Route::Alias.len());
+
+		assert_eq!(PredicateRows, Route::Predicate.len());
+	}
+}
