@@ -341,6 +341,10 @@ DefineChannels! {
 
 	NativeShowItemInFolder                        => "native:showItemInFolder",
 
+	NativeHostGetEnvironmentPaths                 => "nativeHost:getEnvironmentPaths",
+
+	NativeHostGetWebSocketConfig                  => "nativeHost:getWebSocketConfig",
+
 	// --- Notifications ---
 	NotificationEndProgress                       => "notification:endProgress",
 
