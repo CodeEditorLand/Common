@@ -430,6 +430,13 @@ DefineSkyEvents! {
 	WebviewRegisterCustomEditor                   => "sky://webview/registerCustomEditor",
 
 	WebviewUnregisterCustomEditor                 => "sky://webview/unregisterCustomEditor",
+
+	// --- Vine notifications ---
+	CommandUnregister                             => "sky://command/unregister",
+
+	SCMUnregister                                 => "sky://scm/unregister",
+
+	SecurityIncident                              => "sky://security/incident",
 }
 
 #[cfg(test)]
@@ -607,16 +614,25 @@ export default {
 		}
 	}
 
-	/// Every concrete `sky://` wire Mountain emits must be in the registry;
-	/// dynamic templates containing `{}` are skipped. A standalone Common
-	/// checkout has no Mountain sibling: `NotEvaluated`, never agreement.
+	/// Every concrete `sky://` wire Mountain or Vine emits must be in the
+	/// registry; dynamic templates containing `{}` are skipped. A standalone
+	/// Common checkout has no siblings: `NotEvaluated`, never agreement.
 	#[test]
 	fn EveryMountainEmitWireIsInTheRegistry() {
-		let Root = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-			.join("../Mountain/Configuration/Source");
+		let Roots = [
+			std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+				.join("../Mountain/Configuration/Source"),
+			std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+				.join("../Vine/Configuration/Source"),
+		];
 
-		if !Root.is_dir() {
-			println!("NotEvaluated: {} is absent", Root.display());
+		let mut Stack:Vec<std::path::PathBuf> =
+			Roots.iter().filter(|Root| Root.is_dir()).cloned().collect();
+
+		if Stack.is_empty() {
+			println!(
+				"NotEvaluated: neither Mountain nor Vine source is present"
+			);
 
 			return;
 		}
@@ -627,8 +643,6 @@ export default {
 			.collect();
 
 		let mut Missing:Vec<String> = Vec::new();
-
-		let mut Stack:Vec<std::path::PathBuf> = vec![Root];
 
 		while let Some(Dir) = Stack.pop() {
 			let Ok(Entries) = std::fs::read_dir(&Dir) else {
@@ -677,7 +691,7 @@ export default {
 
 		assert!(
 			Missing.is_empty(),
-			"Mountain emits sky:// wires missing from SkyEvent.rs: {:?}",
+			"Mountain/Vine emit sky:// wires missing from SkyEvent.rs: {:?}",
 			Missing
 		);
 	}
