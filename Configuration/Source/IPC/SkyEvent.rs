@@ -5,7 +5,8 @@
 //! The enumerated registry of Tauri events Mountain emits on `sky://...` URIs
 //! to notify the webview of state changes; the variant → wire-string table is
 //! expanded by `DefineSkyEvents!` into the enum body, `AsStr`, `All` and
-//! `FromStr`, mirrored by `Element/Wind/Source/IPC/SkyEvent.ts`.
+//! `FromStr`; `Maintain Codegen Sync` generates the TypeScript mirror
+//! `Element/Wind/Source/IPC/SkyEvent.ts` from this table.
 //!
 //! ## What it refuses
 //!
