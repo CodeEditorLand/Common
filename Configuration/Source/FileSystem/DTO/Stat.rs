@@ -46,7 +46,7 @@ pub mod Mapping {
 	//! - An invented field: this module declares a mapping; it does not create
 	//!   a second Stat DTO.
 	//!
-	//! Exports: `Fields`, `Obligations`.
+	//! Exports: `Field`, `Obligations`.
 
 	/// How much of a field survives the transfer.
 	#[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -78,7 +78,7 @@ pub mod Mapping {
 	}
 
 	/// Every field of `Stat::Struct`, in declaration order.
-	pub const Fields:&[Field] = &[
+	pub const Field:&[Field] = &[
 		Field {
 			Common:"fileType",
 
@@ -150,7 +150,7 @@ pub mod Mapping {
 
 	#[cfg(test)]
 	mod Test {
-		use super::{Fields, Loss, Obligations};
+		use super::{Field, Loss, Obligations};
 		use crate::FileSystem::DTO::Stat::Struct;
 
 		/// A new field on the DTO must force a mapping decision.
@@ -171,7 +171,7 @@ pub mod Mapping {
 				Permissions:None,
 			};
 
-			let Names:Vec<&str> = C!(Mapped(Fields, |Field| Field.Common));
+			let Names:Vec<&str> = C!(Mapped(Field, |Each| Each.Common));
 
 			assert_eq!(
 				Names,
@@ -187,9 +187,9 @@ pub mod Mapping {
 
 		#[test]
 		fn PermissionsHaveNoNativeCounterpart() {
-			let Permissions = Fields
+			let Permissions = Field
 				.iter()
-				.find(|Field| Field.Common == "permissions")
+				.find(|Each| Each.Common == "permissions")
 				.expect("permissions row");
 
 			assert!(Permissions.Native.is_none());
@@ -200,12 +200,12 @@ pub mod Mapping {
 		#[test]
 		fn TimeIsInMilliseconds() {
 			for Name in ["creationTime", "modificationTime"] {
-				let Field = Fields
+				let Each = Field
 					.iter()
-					.find(|Field| Field.Common == Name)
+					.find(|Each| Each.Common == Name)
 					.expect("time row");
 
-				assert_eq!(Field.Unit, "milliseconds since the Unix epoch");
+				assert_eq!(Each.Unit, "milliseconds since the Unix epoch");
 			}
 		}
 
