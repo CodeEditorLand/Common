@@ -30,56 +30,37 @@
 pub const Table:&[(&str, &str, &str, &str)] = &[
 	// Dev flag and the disposable tracker: dev unless NODE_ENV is production.
 	("__DEV__", "NODE_ENV", "production", "Dev"),
-
 	("__TRACK_DISPOSABLES__", "NODE_ENV", "production", "Dev"),
-
 	// The build id the service worker cache names.
 	("__INCREMENT__", "NODE_ENV", "production", "Build"),
-
 	// PostHog telemetry keys (`.env.Land.PostHog`).
 	("import.meta.env.Authorize", "Authorize", "", "Env"),
-
 	("import.meta.env.Beam", "Beam", "https://eu.i.posthog.com", "Env"),
-
 	("import.meta.env.Report", "Report", "true", "Env"),
-
 	("import.meta.env.Throttle", "Throttle", "5", "Env"),
-
 	("import.meta.env.Buffer", "Buffer", "3000", "Env"),
-
 	("import.meta.env.Batch", "Batch", "20", "Env"),
-
 	("import.meta.env.Replay", "Replay", "false", "Env"),
-
 	("import.meta.env.Ask", "Ask", "false", "Env"),
-
 	("import.meta.env.Brand", "Brand", "", "Env"),
-
 	// Render layer switch (Sky's Electron/BrowserProxy bootstrap).
 	("import.meta.env.Render", "Render", "true", "Env"),
-
 	// Telemetry kill switch and OTLP wiring shared with Mountain / Cocoon.
 	("import.meta.env.Capture", "Capture", "true", "Env"),
-
 	("import.meta.env.Pipe", "Pipe", "http://127.0.0.1:4318", "Env"),
-
 	("import.meta.env.Emit", "Emit", "true", "Env"),
-
 	("import.meta.env.Trace", "Trace", "all", "Env"),
-
 	// Diagnostic flags (`.env.Land.Diagnostics`).
 	("import.meta.env.Smoke", "Smoke", "", "Env"),
-
 	("import.meta.env.Disable", "Disable", "", "Env"),
-
 	("import.meta.env.DisableUIFixes", "DisableUIFixes", "", "Env"),
 ];
 
 #[cfg(test)]
 mod tests {
-	use super::Table;
-
 	use std::path::PathBuf;
+
+	use super::Table;
 
 	/// Guards against drift between `Table` and its TS mirror at
 	/// `Element/Wind/Source/Configuration/Defines.ts`. A standalone Common
@@ -101,7 +82,8 @@ mod tests {
 
 		for (Define, Env, Default, Kind) in Table {
 			let Row = format!(
-				"	{{ Define: \"{Define}\", Env: \"{Env}\", Default: \"{Default}\", Kind: \"{Kind}\" }},\n"
+				"	{{ Define: \"{Define}\", Env: \"{Env}\", Default: \
+				 \"{Default}\", Kind: \"{Kind}\" }},\n"
 			);
 
 			assert!(
@@ -110,10 +92,8 @@ mod tests {
 			);
 		}
 
-		let Rows = Text
-			.lines()
-			.filter(|Line| Line.starts_with("	{ Define: "))
-			.count();
+		let Rows =
+			Text.lines().filter(|Line| Line.starts_with("	{ Define: ")).count();
 
 		assert_eq!(Rows, Table.len());
 	}

@@ -150,11 +150,7 @@ fn RegistryBody(Source:&str) -> Option<String> {
 /// is skipped rather than guessed. Keys and wire strings are ASCII by
 /// construction, so the byte-wise scan cannot split a character.
 pub(crate) fn ScrapeTypeScriptEntries(Source:&str) -> Vec<(String, String)> {
-	let Body = match RegistryBody(Source) {
-		Some(Value) => Value,
-
-		None => return Vec::new(),
-	};
+	let Body = C!(Take_Some_Or(RegistryBody(Source), Value, return Vec::new()));
 
 	let Bytes = Body.as_bytes();
 

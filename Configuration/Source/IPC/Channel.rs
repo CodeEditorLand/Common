@@ -1138,34 +1138,24 @@ pub mod Route {
 	/// Channel ids whose Mountain wire prefix differs from the channel id.
 	pub const Alias:&[(&str, &str)] = &[
 		("localFilesystem", "file"),
-
 		("localFileSystem", "file"),
-
 		("localGit", "git"),
-
 		("extensionManagement", "extensions"),
-
 		("extensionGallery", "extensions"),
-
 		("browserViewGroup", "browserView"),
-
 		("watcher", "file"),
 	];
 
 	/// Prefixes served by a `starts_with("prefix:")` predicate
 	/// (`DispatchMatch.rs`) rather than a literal wire in the registry.
-	pub const Predicate:&[&str] = &[
-		"extensionHostStarter",
-
-		"localPty",
-	];
+	pub const Predicate:&[&str] = &["extensionHostStarter", "localPty"];
 }
 
 #[cfg(test)]
 mod route_tests {
-	use super::Route;
-
 	use std::path::PathBuf;
+
+	use super::Route;
 
 	/// Guards against drift between `Route` and its TS mirror at
 	/// `Element/Wind/Source/IPC/ChannelRouteMap.ts`. A standalone Common
