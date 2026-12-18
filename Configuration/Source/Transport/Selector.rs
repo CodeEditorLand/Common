@@ -32,7 +32,6 @@ use super::{
 };
 
 pub mod Admission {
-
 	//! # Transport::Selector::Admission: hard eligibility before ranking
 	//!
 	//! ## What this is
@@ -117,7 +116,6 @@ pub mod Admission {
 
 	#[cfg(test)]
 	mod Test {
-
 		use super::{Enum, Fn};
 		use crate::Transport::{
 			Context,
@@ -448,7 +446,6 @@ impl Default for Struct {
 
 #[cfg(test)]
 mod Test {
-
 	use super::Struct;
 	use crate::Transport::{
 		Context,

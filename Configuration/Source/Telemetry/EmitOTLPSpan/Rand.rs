@@ -24,7 +24,6 @@ pub(crate) fn Fn() -> u64 {
 
 #[cfg(test)]
 mod Test {
-
 	use super::Fn;
 
 	#[test]

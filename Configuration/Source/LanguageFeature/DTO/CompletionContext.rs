@@ -26,7 +26,6 @@ pub struct Struct {
 }
 
 pub mod TriggerKind {
-
 	//! # LanguageFeature::DTO::CompletionContext::TriggerKind: what started it
 	//!
 	//! ## What this is

@@ -15,7 +15,6 @@
 use serde::{Deserialize, Serialize};
 
 pub mod Mapping {
-
 	//! # FileSystem::DTO::Stat::Mapping: what crosses, and what is lost
 	//!
 	//! ## What this is
@@ -151,7 +150,6 @@ pub mod Mapping {
 
 	#[cfg(test)]
 	mod Test {
-
 		use super::{Fields, Loss, Obligations};
 		use crate::FileSystem::DTO::Stat::Struct;
 

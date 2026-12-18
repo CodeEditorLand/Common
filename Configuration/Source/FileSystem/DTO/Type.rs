@@ -14,7 +14,6 @@
 use serde::{Deserialize, Serialize};
 
 pub mod Bits {
-
 	//! # FileSystem::DTO::Type::Bits: the checked file-type bitmask
 	//!
 	//! ## What this is
@@ -148,7 +147,6 @@ pub mod Bits {
 
 	#[cfg(test)]
 	mod Test {
-
 		use super::{Directory, File, Struct, SymbolicLink, Unknown};
 		use crate::FileSystem::DTO::Type::Enum;
 

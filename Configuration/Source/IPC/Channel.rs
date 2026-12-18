@@ -679,7 +679,6 @@ impl Enum {
 
 #[cfg(test)]
 mod Test {
-
 	use std::str::FromStr;
 
 	use super::{Enum, Priority};
@@ -947,7 +946,6 @@ export default {
 
 /// The scheduling lane a channel maps to.
 pub mod Priority {
-
 	//! # IPC::Channel::Priority: the scheduling lane
 	//!
 	//! ## What this is

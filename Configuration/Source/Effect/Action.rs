@@ -15,7 +15,6 @@
 use std::{future::Future, pin::Pin, sync::Arc};
 
 pub mod Once {
-
 	//! # Effect::Action::Once: an operation that runs exactly once
 	//!
 	//! ## What this is
@@ -96,7 +95,6 @@ pub mod Once {
 
 	#[cfg(test)]
 	mod Test {
-
 		use std::sync::{
 			Arc,
 			atomic::{AtomicUsize, Ordering},

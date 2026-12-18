@@ -274,7 +274,6 @@ impl Default for Struct {
 
 #[cfg(test)]
 mod Test {
-
 	use async_trait::async_trait;
 
 	use super::{

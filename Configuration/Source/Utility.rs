@@ -14,7 +14,6 @@
 /// A helper module for serializing and deserializing `url::Url` with `serde`.
 /// This is used in DTOs where a `Url` field needs to be serialized to a string.
 pub mod URLSerializationHelper {
-
 	use serde::{self, Deserialize, Deserializer, Serializer};
 	use url::Url;
 

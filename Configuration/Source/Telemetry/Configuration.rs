@@ -97,7 +97,6 @@ pub fn Fn() -> Struct {
 
 #[cfg(test)]
 mod Test {
-
 	use super::ParseBool;
 
 	#[test]

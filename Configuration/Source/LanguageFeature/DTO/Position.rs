@@ -13,7 +13,6 @@
 use serde::{Deserialize, Serialize};
 
 pub mod Coordinate {
-
 	//! # LanguageFeature::DTO::Position::Coordinate: columns are not bytes
 	//!
 	//! ## What this is
@@ -103,7 +102,6 @@ pub mod Coordinate {
 
 	#[cfg(test)]
 	mod Test {
-
 		use super::{FromUtf8, FromUtf16};
 
 		#[test]

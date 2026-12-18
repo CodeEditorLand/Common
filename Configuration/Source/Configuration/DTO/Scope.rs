@@ -14,7 +14,6 @@
 use serde::{Deserialize, Serialize};
 
 pub mod Mapping {
-
 	//! # Configuration::DTO::Scope::Mapping: one missing member shifts every value
 	//!
 	//! ## What this is
@@ -41,7 +40,6 @@ pub mod Mapping {
 
 	/// VS Code's internal `ConfigurationScope` discriminants.
 	pub mod Internal {
-
 		/// `ConfigurationScope.APPLICATION`.
 		pub const Application:u8 = 1;
 
@@ -103,7 +101,6 @@ pub mod Mapping {
 
 	#[cfg(test)]
 	mod Test {
-
 		use super::{FromInternal, Internal, ToInternal};
 		use crate::Configuration::DTO::Scope::Enum;
 

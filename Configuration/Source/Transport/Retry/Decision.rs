@@ -24,7 +24,6 @@
 
 /// What an operation does to the resource it names.
 pub mod Effect {
-
 	/// The operation observes state and does not change it.
 	#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 	pub enum Enum {
@@ -41,7 +40,6 @@ pub mod Effect {
 
 /// What is known about whether the operation reached the resource.
 pub mod Commit {
-
 	/// How far the operation got before the failure.
 	#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 	pub enum Enum {
@@ -103,7 +101,6 @@ pub fn Fn(Effect:Effect::Enum, Commit:Commit::Enum, Retryable:bool) -> Enum {
 
 #[cfg(test)]
 mod Test {
-
 	use super::{Commit, Effect, Enum, Fn};
 
 	#[test]

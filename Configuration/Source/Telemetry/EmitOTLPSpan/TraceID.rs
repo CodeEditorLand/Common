@@ -33,7 +33,6 @@ pub(crate) fn Fn() -> &'static str {
 
 #[cfg(test)]
 mod Test {
-
 	use super::Fn;
 
 	#[test]

@@ -20,7 +20,6 @@ pub fn Fn() -> String { EmitOTLPSpan::TraceID::Fn().to_string() }
 
 #[cfg(test)]
 mod Test {
-
 	use super::Fn;
 
 	#[test]

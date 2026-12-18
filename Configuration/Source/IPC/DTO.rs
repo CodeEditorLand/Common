@@ -13,7 +13,6 @@
 //! Schema index: `DTO` declares the `DTO` namespace and its children.
 
 pub mod Target {
-
 	//! # IPC::DTO::Target: the RPC routing target
 	//!
 	//! ## What this is
@@ -197,7 +196,6 @@ pub mod Target {
 
 	#[cfg(test)]
 	mod Test {
-
 		use super::Enum;
 
 		/// Every target is declared once: a duplicate prefix would route two

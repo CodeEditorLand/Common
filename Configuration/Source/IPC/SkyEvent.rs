@@ -355,7 +355,6 @@ DefineSkyEvents! {
 
 #[cfg(test)]
 mod Test {
-
 	use std::str::FromStr;
 
 	use super::Enum;

@@ -135,7 +135,6 @@ impl fmt::Display for Enum {
 
 #[cfg(test)]
 mod Test {
-
 	use super::Enum;
 
 	/// The discriminants are an owned wire contract: Cocoon and Mountain both

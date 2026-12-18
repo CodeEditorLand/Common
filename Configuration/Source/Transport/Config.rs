@@ -282,7 +282,6 @@ impl Struct {
 
 #[cfg(test)]
 mod Test {
-
 	use super::*;
 
 	#[test]

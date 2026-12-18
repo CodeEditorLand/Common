@@ -133,7 +133,6 @@ impl Struct {
 
 #[cfg(test)]
 mod Test {
-
 	use super::{Breaker, Struct};
 
 	/// A new metrics container must not claim the breaker is open: the state a

@@ -31,7 +31,6 @@ pub fn Fn() -> String {
 
 #[cfg(test)]
 mod Test {
-
 	use super::Fn;
 
 	#[test]

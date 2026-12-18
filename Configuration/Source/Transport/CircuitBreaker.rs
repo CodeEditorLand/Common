@@ -22,7 +22,6 @@ pub struct Struct {
 }
 
 pub mod Configuration {
-
 	//! # Transport::CircuitBreaker::Configuration: breaker thresholds
 	//!
 	//! ## What this is
@@ -83,7 +82,6 @@ pub mod Configuration {
 
 	#[cfg(test)]
 	mod Test {
-
 		use std::time::Duration;
 
 		use super::Struct;

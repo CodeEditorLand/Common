@@ -194,7 +194,6 @@ impl Struct {
 
 #[cfg(test)]
 pub mod Test {
-
 	//! # Transport::Request::Test: construction, builder and validation
 	//!
 	//! ## What this is
