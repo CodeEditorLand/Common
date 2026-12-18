@@ -437,6 +437,17 @@ DefineSkyEvents! {
 	SCMUnregister                                 => "sky://scm/unregister",
 
 	SecurityIncident                              => "sky://security/incident",
+
+	// --- Dynamic suffixes Vine emits via DebugLifecycle/DecorationTypeLifecycle ---
+	DebugAddBreakpoints                           => "sky://debug/addBreakpoints",
+
+	DebugRemoveBreakpoints                        => "sky://debug/removeBreakpoints",
+
+	DebugConsoleAppend                            => "sky://debug/consoleAppend",
+
+	DecorationCreateTextEditorDecorationType      => "sky://decoration/createTextEditorDecorationType",
+
+	DecorationDisposeTextEditorDecorationType     => "sky://decoration/disposeTextEditorDecorationType",
 }
 
 #[cfg(test)]
