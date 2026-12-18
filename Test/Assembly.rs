@@ -23,4 +23,4 @@
 	clippy::single_match
 )]
 
-Connective::Element_Assembly_Test!(CommonLibrary, "Common");
+Connective::Element_Assembly_Test!(Common, "Common");
