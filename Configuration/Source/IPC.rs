@@ -15,6 +15,9 @@
 /// Enumerated IPC channel identifiers for Wind ↔ Mountain invocations.
 pub mod Channel;
 
+/// The static stub table for channels with no Mountain handler.
+pub mod ChannelStub;
+
 /// Data Transfer Objects for IPC messages (e.g., the routing target).
 pub mod DTO;
 
