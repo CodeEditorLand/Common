@@ -70,15 +70,11 @@ mod tests {
 		let At = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
 			.join("../Wind/Source/Configuration/Defines.ts");
 
-		let Text = match std::fs::read_to_string(&At) {
-			Ok(Each) => Each,
+		let Text = C!(Take_Ok(std::fs::read_to_string(&At), Each, _, {
+			println!("NotEvaluated: {} missing", At.display());
 
-			Err(_) => {
-				println!("NotEvaluated: {} missing", At.display());
-
-				return;
-			},
-		};
+			return;
+		}));
 
 		for (Define, Env, Default, Kind) in Table {
 			let Row = format!(

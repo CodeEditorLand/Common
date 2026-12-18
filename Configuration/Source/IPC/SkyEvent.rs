@@ -655,7 +655,7 @@ export default {
 
 		let mut Missing:Vec<String> = Vec::new();
 
-		while let Some(Dir) = Stack.pop() {
+		C!(While_Some(Stack.pop(), Dir, {
 			let Ok(Entries) = std::fs::read_dir(&Dir) else {
 				continue;
 			};
@@ -694,7 +694,7 @@ export default {
 					}
 				}
 			}
-		}
+		}));
 
 		Missing.sort();
 

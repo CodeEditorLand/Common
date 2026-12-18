@@ -129,19 +129,15 @@ pub fn Fn(Name:&str, StartNano:u64, EndNano:u64, Attributes:&[(&str, &str)]) {
 		TierStr,
 	);
 
-	let Target = match Endpoint::Fn(&Configuration.Pipe) {
-		Ok(Value) => Value,
+	let Target = C!(Take_Ok(Endpoint::Fn(&Configuration.Pipe), Value, Reason, {
+		// A refused endpoint is a configuration error, not a transient
+		// failure: disable the pipe rather than retry it on every emit.
+		log::warn!("OTLP endpoint refused: {Reason}");
 
-		Err(Reason) => {
-			// A refused endpoint is a configuration error, not a transient
-			// failure: disable the pipe rather than retry it on every emit.
-			log::warn!("OTLP endpoint refused: {Reason}");
+		Available::Static.store(false, Ordering::Relaxed);
 
-			Available::Static.store(false, Ordering::Relaxed);
-
-			return;
-		},
-	};
+		return;
+	}));
 
 	let HostAddress = Target.HostPort;
 
