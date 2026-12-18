@@ -81,7 +81,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	async fn ShowQuickPick(
 		&self,
 
-		Items:Vec<QuickPickItem::Struct>,
+		Item:Vec<QuickPickItem::Struct>,
 
 		Options:Option<QuickPick::Struct>,
 	) -> Result<Option<Vec<String>>, Common::Enum>;

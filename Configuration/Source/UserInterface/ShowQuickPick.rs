@@ -8,7 +8,7 @@
 //!
 //! ## What it refuses
 //!
-//! - Nothing locally: `Items` and `Options` are forwarded as-is to
+//! - Nothing locally: `Item` and `Options` are forwarded as-is to
 //!   `Provider::ShowQuickPick`; the provider owns validation and errors.
 
 // File: Common/Source/UserInterface/ShowQuickPick.rs
@@ -32,7 +32,7 @@ use crate::{Effect::Action, Error::Common};
 /// orchestrate the interaction with the frontend UI.
 ///
 /// # Parameters
-/// * `Items`: A `Vec<QuickPickItem::Struct>` representing the list of items to
+/// * `Item`: A `Vec<QuickPickItem::Struct>` representing the list of items to
 ///   display.
 /// * `Options`: An `Option<QuickPick::Struct>` containing settings for the
 ///   quick pick, such as the title and whether multiple selections are allowed.
@@ -42,18 +42,18 @@ use crate::{Effect::Action, Error::Common};
 /// the labels of the items selected by the user, or `None` if the quick pick
 /// was cancelled.
 pub fn Fn(
-	Items:Vec<QuickPickItem::Struct>,
+	Item:Vec<QuickPickItem::Struct>,
 
 	Options:Option<QuickPick::Struct>,
 ) -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, Option<Vec<String>>>
 {
 	Action::Struct::New(Arc::new(move |Provider:Arc<dyn Provider::Trait>| {
-		let ItemsClone = Items.clone();
+		let ItemClone = Item.clone();
 
 		let OptionsClone = Options.clone();
 
 		Box::pin(async move {
-			Provider.ShowQuickPick(ItemsClone, OptionsClone).await
+			Provider.ShowQuickPick(ItemClone, OptionsClone).await
 		})
 	}))
 }
