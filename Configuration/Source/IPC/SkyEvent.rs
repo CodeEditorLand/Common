@@ -409,6 +409,27 @@ DefineSkyEvents! {
 	WorkspaceSaveAll                              => "sky://workspace/saveAll",
 
 	WorkspaceSaveAs                               => "sky://workspace/saveAs",
+
+	// --- Webview camelCase suffixes emitted by Mountain's Effect dispatcher ---
+	// `Webview.rs` emits `format!("sky://webview/{Suffix}")` for these methods;
+	// Sky's `InstallWebView` listens on the same camelCase wire.
+	WebviewSetTitle                               => "sky://webview/setTitle",
+
+	WebviewSetIconPath                            => "sky://webview/setIconPath",
+
+	WebviewUpdateView                             => "sky://webview/updateView",
+
+	WebviewSetOptions                             => "sky://webview/setOptions",
+
+	WebviewRegisterView                           => "sky://webview/registerView",
+
+	WebviewUnregisterView                         => "sky://webview/unregisterView",
+
+	WebviewReveal                                 => "sky://webview/reveal",
+
+	WebviewRegisterCustomEditor                   => "sky://webview/registerCustomEditor",
+
+	WebviewUnregisterCustomEditor                 => "sky://webview/unregisterCustomEditor",
 }
 
 #[cfg(test)]
