@@ -33,6 +33,9 @@ pub mod Template;
 
 pub mod Assembly;
 
+/// Bundler-facing build metadata (the shared define vocabulary).
+pub mod Build;
+
 pub mod Effect;
 
 /// Capability-provider trait (dependency injection root).
