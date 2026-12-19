@@ -19,9 +19,6 @@
 //!   `traceID` and `spanID`. A collector that validates the schema drops the
 //!   identifiers otherwise.
 
-use std::sync::atomic::Ordering;
-
-use super::{Available, Endpoint, Rand, TraceID};
 use crate::Telemetry::{Allowed, Client};
 
 /// Build the OTLP JSON body for one span.
@@ -106,113 +103,18 @@ pub fn Fn(Name:&str, StartNano:u64, EndNano:u64, Attributes:&[(&str, &str)]) {
 		return;
 	}
 
-	if !Available::Static.load(Ordering::Relaxed) {
-		return;
-	}
-
-	let Configuration = Allowed::Cached::Fn();
-
 	let TierStr =
 		Client::TierStatic.get().map(|T| T.AsStr()).unwrap_or("common");
 
-	let SpanID = format!("{:016x}", Rand::Fn());
-
-	let TraceIDString = TraceID::Fn().to_string();
-
-	let Body = Payload(
+	Console::Telemetry::Span_Gated(
 		Name,
-		&TraceIDString,
-		&SpanID,
+		TierStr,
 		StartNano,
 		EndNano,
 		Attributes,
-		TierStr,
+		None,
+		true,
 	);
-
-	let Target =
-		C!(Take_Ok(Endpoint::Fn(&Configuration.Pipe), Value, Reason, {
-			// A refused endpoint is a configuration error, not a transient
-			// failure: disable the pipe rather than retry it on every emit.
-			log::warn!("OTLP endpoint refused: {Reason}");
-
-			Available::Static.store(false, Ordering::Relaxed);
-
-			return;
-		}));
-
-	let HostAddress = Target.HostPort;
-
-	let PathSegment = Target.Path;
-
-	std::thread::spawn(move || {
-		use std::{
-			io::{Read as IORead, Write as IOWrite},
-			net::TcpStream,
-			time::Duration,
-		};
-
-		let Ok(SocketAddress) = HostAddress.parse() else {
-			Available::Static.store(false, Ordering::Relaxed);
-
-			return;
-		};
-
-		let Ok(mut Stream) = TcpStream::connect_timeout(
-			&SocketAddress,
-			Duration::from_millis(200),
-		) else {
-			Available::Static.store(false, Ordering::Relaxed);
-
-			return;
-		};
-
-		let _ = Stream.set_write_timeout(Some(Duration::from_millis(200)));
-
-		let _ = Stream.set_read_timeout(Some(Duration::from_millis(200)));
-
-		let HTTPReq = format!(
-			"POST {} HTTP/1.1\r\nHost: {}\r\nContent-Type: \
-			 application/json\r\nContent-Length: {}\r\nConnection: \
-			 close\r\n\r\n",
-			PathSegment,
-			HostAddress,
-			Body.len()
-		);
-
-		if Stream.write_all(HTTPReq.as_bytes()).is_err() {
-			return;
-		}
-
-		if Stream.write_all(Body.as_bytes()).is_err() {
-			return;
-		}
-
-		// Read until the status line is complete: a single `read` may return a
-		// partial line, and a short read used to look like a non-2xx response.
-		let mut Buffer = [0u8; 12];
-
-		let mut Filled = 0usize;
-
-		while Filled < Buffer.len() {
-			match Stream.read(&mut Buffer[Filled..]) {
-				Ok(0) => break,
-
-				Ok(Read) => {
-					Filled += Read;
-				},
-
-				Err(_) => break,
-			}
-		}
-
-		let StatusLine = &Buffer[..Filled];
-
-		if !(StatusLine.starts_with(b"HTTP/1.1 2")
-			|| StatusLine.starts_with(b"HTTP/1.0 2"))
-		{
-			Available::Static.store(false, Ordering::Relaxed);
-		}
-	});
 }
 
 #[cfg(test)]
