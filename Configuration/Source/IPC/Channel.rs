@@ -134,6 +134,11 @@ DefineChannels! {
 
 	ExtensionHostDebugServiceTerminateSession     => "extensionhostdebugservice:terminateSession",
 
+	// --- Extension lock ---
+	ExtensionLockAcquire                          => "extensionLock:acquire",
+
+	ExtensionLockRelease                          => "extensionLock:release",
+
 	// --- Download ---
 	DownloadDownload                              => "download:download",
 
@@ -220,6 +225,11 @@ DefineChannels! {
 	FileWriteBinary                               => "file:writeBinary",
 
 	FileWriteFile                                 => "file:writeFile",
+
+	// --- File managed settings ---
+	FileManagedSettingsGetManagedSettings         => "fileManagedSettings:getManagedSettings",
+
+	FileManagedSettingsGetRawManagedSettings      => "fileManagedSettings:getRawManagedSettings",
 
 	// --- Git (renderer `localGit` channel; stock VS Code names it
 	//          `ILocalGitService`, shared-process wire "localGit"). Land
@@ -349,6 +359,11 @@ DefineChannels! {
 	NativeHostGetEnvironmentPaths                 => "nativeHost:getEnvironmentPaths",
 
 	NativeHostGetWebSocketConfig                  => "nativeHost:getWebSocketConfig",
+
+	// --- Native managed settings ---
+	NativeManagedSettingsGetManagedSettings       => "nativeManagedSettings:getManagedSettings",
+
+	NativeManagedSettingsUpdatePolicyDefinitions  => "nativeManagedSettings:updatePolicyDefinitions",
 
 	// --- Notifications ---
 	NotificationEndProgress                       => "notification:endProgress",
