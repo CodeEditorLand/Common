@@ -1,25 +1,31 @@
 //! # Configuration::DTO::InspectResult: one key across every scope
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The per-scope breakdown of a configuration key returned by
-//! `InspectConfiguration`: default/user/user-local/user-remote/workspace/
-//! workspace-folder/memory/policy values, the effective value, language
-//! overrides and the language identifiers found.
+//! - `Struct` is the per-scope breakdown of one key: `DefaultValue`,
+//!   `UserValue`, `UserLocalValue`, `UserRemoteValue`, `WorkSpaceValue`,
+//!   `WorkSpaceFolderValue`, `MemoryValue`, `PolicyValue`, `EffectiveValue`,
+//!   the matching `*LanguageValue` fields and optional `LanguageIdentifiers`.
+//! - `MUST` deserialize from `camelCase` field names and default every field to
+//!   `None` (mechanism: `#[serde(rename_all = "camelCase")]` and
+//!   `#[derive(Default)]`).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing at this level: it is a serializable data struct; the inspector
-//!   owns resolution.
+//! - Does not resolve a value or decide precedence: it is a serializable data
+//!   struct and the inspector owns resolution.
+//! - Does not guarantee that a non-`None` scope wins: `EffectiveValue` is
+//!   whatever the inspector merged.
 
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
 /// A serializable struct that represents the detailed breakdown of a
 /// configuration value from all possible sources.
-/// This DTO is returned by the `InspectConfiguration` effect and is used by
-/// UI components like the Settings editor to show where values are inherited
-/// from, what the default is, and what the final effective value is.
+///
+/// Returned by `Configuration::Inspect::Fn` and used by UI components like the
+/// Settings editor to show where a value is inherited from, what the default
+/// is, and what the final effective value is.
 #[derive(Serialize, Deserialize, Debug, Clone, Default)]
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
@@ -50,21 +56,29 @@ pub struct Struct {
 	/// The final, effective value after all scopes have been merged.
 	pub EffectiveValue:Option<Value>,
 
-	// --- Language-Specific Overrides ---
+	/// The default value for the language named by the override.
 	pub DefaultLanguageValue:Option<Value>,
 
+	/// The user (global) value for the language named by the override.
 	pub UserLanguageValue:Option<Value>,
 
+	/// The local (un-synced) user value for the language named by the
+	/// override.
 	pub UserLocalLanguageValue:Option<Value>,
 
+	/// The remote user value for the language named by the override.
 	pub UserRemoteLanguageValue:Option<Value>,
 
+	/// The workspace value for the language named by the override.
 	pub WorkSpaceLanguageValue:Option<Value>,
 
+	/// The workspace-folder value for the language named by the override.
 	pub WorkSpaceFolderLanguageValue:Option<Value>,
 
+	/// The in-memory value for the language named by the override.
 	pub MemoryLanguageValue:Option<Value>,
 
+	/// The policy-enforced value for the language named by the override.
 	pub PolicyLanguageValue:Option<Value>,
 
 	/// A list of language identifiers for which language-specific values were

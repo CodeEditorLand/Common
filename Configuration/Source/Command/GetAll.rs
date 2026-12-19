@@ -1,37 +1,27 @@
 //! # Command::GetAll: list every registered command
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! An `Action::Struct` that, when executed, returns every currently registered
-//! command identifier.
+//! - `Fn() -> Action::Struct<Arc<dyn Executor::Trait>, Common::Enum,
+//!   Vec<String>>`: returns the command identifiers the host reports through
+//!   `GetAllCommands`.
+//! - `MUST NOT` filter or reshape the list: it forwards the host's
+//!   `Vec<String>` unchanged (mechanism: the effect takes no filter input).
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! The command palette and programmatic callers both need the registry. One
-//! effect reads it through the `Executor` contract instead of each caller
-//! reaching into the host.
-//!
-//! ## What it refuses
-//!
-//! - A filtered view: the effect returns the registry as the host holds it.
-//!
-//! Exports: `Fn`.
+//! - Does not guarantee order or membership: the host's registry decides both.
 
 use std::sync::Arc;
 
 use super::Executor;
 use crate::{Effect::Action, Error::Common};
 
-/// Creates an effect that, when executed, will retrieve a list of all currently
-/// registered command identifiers.
+/// Creates an effect that retrieves every currently registered command
+/// identifier from the host's `GetAllCommands`, native and sidecar-proxied
+/// alike.
 ///
-/// Includes both native commands implemented in Rust and proxied commands
-/// contributed by external sidecars.
-///
-/// # Returns
-///
-/// An `Action::Struct` that resolves with a `Vec<String>` of command
-/// identifiers.
+/// Propagates the host's `Common::Enum` when `GetAllCommands` fails.
 pub fn Fn()
 -> Action::Struct<Arc<dyn Executor::Trait>, Common::Enum, Vec<String>> {
 	Action::Struct::New(Arc::new(move |Capability:Arc<dyn Executor::Trait>| {

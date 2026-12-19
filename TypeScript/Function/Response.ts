@@ -1,5 +1,3 @@
-import type Interface from "../Interface/Response.js";
-
 /**
  * # Common/TypeScript/Function/Response.ts: builds a JSON `Response`.
  *
@@ -15,6 +13,8 @@ import type Interface from "../Interface/Response.js";
  * - Does not validate `Message`; `JSON.stringify` throws on circular data and drops `undefined`/function values (mechanism: thrown `TypeError`, `undefined` body).
  * - The `Response` binding is declared after the default export and is only resolved when the function is called, after module evaluation.
  */
+
+import type Interface from "../Interface/Response.js";
 
 /** Returns `Message` serialized as JSON with `Status`, defaulting to `200`. */
 export default (async (...Option) =>

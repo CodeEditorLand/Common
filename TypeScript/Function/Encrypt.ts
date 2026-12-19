@@ -1,5 +1,3 @@
-import type Interface from "../Interface/Encrypt.js";
-
 /**
  * # Common/TypeScript/Function/Encrypt.ts: AES-GCM encryption of a JSON payload.
  *
@@ -16,6 +14,8 @@ import type Interface from "../Interface/Encrypt.js";
  * - `Key` is passed as `k` without a `?? ""` fallback; an `undefined` key rejects.
  * - Obtains `crypto` from `@cloudflare/workers-types/experimental` via dynamic `import`.
  */
+
+import type Interface from "../Interface/Encrypt.js";
 
 /** Encrypts `Data` as JSON and returns the ciphertext with its initialization vector. */
 export default (async (...[Data, Key]) => {

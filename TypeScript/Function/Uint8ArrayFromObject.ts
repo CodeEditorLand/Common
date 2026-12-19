@@ -1,5 +1,3 @@
-import type Interface from "../Interface/Uint8ArrayFromObject.js";
-
 /**
  * # Common/TypeScript/Function/Uint8ArrayFromObject.ts: lossless conversion of a byte-index object to `Uint8Array`.
  *
@@ -20,6 +18,8 @@ import type Interface from "../Interface/Uint8ArrayFromObject.js";
  *
  * Because: a silent answer reaches a byte payload, so refusal beats compaction (`{ 0: 7, 2: 9 }` -> `[7, 9]`) or clamping (`{ 0: 256, 1: -1 }` -> `[0, 255]`).
  */
+
+import type Interface from "../Interface/Uint8ArrayFromObject.js";
 
 /** Converts a dense canonical byte-index object into a `Uint8Array`. */
 export default (async (...[_Object]) => {

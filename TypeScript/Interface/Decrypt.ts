@@ -1,5 +1,3 @@
-import type { JsonWebKey } from "@cloudflare/workers-types/experimental/index.js";
-
 /**
  * # Common/TypeScript/Interface/Decrypt.ts: call-signature contract for AES-GCM decryption.
  *
@@ -15,6 +13,9 @@ import type { JsonWebKey } from "@cloudflare/workers-types/experimental/index.js
  * - Declaration only: no runtime code; `TypeScript/Function/Decrypt` owns the Web Crypto call.
  * - Does not express IV length, key shape, or rejection on bad input; `Key` may be `undefined`.
  */
+
+import type { JsonWebKey } from "@cloudflare/workers-types/experimental/index.js";
+
 export default interface Interface {
 	/**
 	 * Decrypts AES-GCM ciphertext `Data` with `Key` and initialization vector `Vector`.

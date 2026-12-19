@@ -1,6 +1,3 @@
-import type Interface from "../Interface/Access.js";
-import type Data from "../Interface/Data.js";
-
 /**
  * # Common/TypeScript/Function/Access.ts: decrypts a stored payload and returns one view of it.
  *
@@ -17,6 +14,9 @@ import type Data from "../Interface/Data.js";
  * - Returns `undefined` on a missing entry, decrypt failure, malformed JSON, or absent `View`; no error is reported.
  * - Does not validate `Vector`/`Data` beyond the `satisfies unknown as Data` cast; `Key ?? ""` substitutes an empty key when `Key` is `undefined`.
  */
+
+import type Interface from "../Interface/Access.js";
+import type Data from "../Interface/Data.js";
 
 /** Returns the decrypted `View` property, or `undefined` when any step fails. */
 export default (async (...[Key, Identifier, { get }, View]) => {

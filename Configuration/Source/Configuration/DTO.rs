@@ -1,16 +1,20 @@
-//! # Configuration DTO Module
+//! # Configuration::DTO: the configuration DTOs
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The module interface for Data Transfer Objects of the Configuration
-//! service; it declares the `DTO` namespace and its `Initialization`,
-//! `InspectResult`, `Overrides`, `Scope` and `Target` children.
+//! - Declares `Initialization`, `InspectResult`, `Overrides`, `Scope` and
+//!   `Target`.
+//! - `MUST` carry `camelCase` field names on the wire: `Initialization`,
+//!   `InspectResult` and `Overrides` each derive `Serialize`/`Deserialize` with
+//!   `rename_all = "camelCase"`.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing at this level: it is a declaration file; each child owns its shape
-//!   and refusals.
-//! Schema index: `DTO` declares the `DTO` namespace and its children.
+//! - Nothing at this level: declaration file; each child owns its shape and
+//!   refusals.
+//!
+//! Schema index: `DTO` declares the `Configuration::DTO` namespace and its
+//! children.
 
 /// DTO for initializing configuration values.
 pub mod Initialization;
@@ -21,7 +25,7 @@ pub mod InspectResult;
 /// DTO for specifying configuration overrides (resource, language scopes).
 pub mod Overrides;
 
-/// Enum for configuration scope (Default, User, Workspace, etc.).
+/// Enum for the configuration scope a value is resolved against.
 pub mod Scope;
 
 /// Enum for identifying the target of a configuration update.

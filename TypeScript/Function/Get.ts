@@ -1,5 +1,3 @@
-import type Interface from "../Interface/Get.js";
-
 /**
  * # Common/TypeScript/Function/Get.ts: recursively converts an object into a `Map`.
  *
@@ -16,6 +14,8 @@ import type Interface from "../Interface/Get.js";
  * - Does not walk the prototype chain (mechanism: `hasOwnProperty.call`), and ignores symbol keys.
  * - A nested `Map` is treated as a plain object and yields an empty `Map` (it has no own enumerable keys).
  */
+
+import type Interface from "../Interface/Get.js";
 
 /** Converts an object into a `Map`; returns a string input unchanged. */
 export default (async (...[Instance]) => {

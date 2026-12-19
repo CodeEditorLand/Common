@@ -1,41 +1,32 @@
 //! # Command::Register: register a sidecar-contributed command
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! An `Action::Struct` that, when executed, registers a command whose logic
-//! lives in an external sidecar process.
+//! - `Fn(SideCarIdentifier, CommandIdentifier) -> Action::Struct<Arc<dyn
+//!   Executor::Trait>, Common::Enum, ()>`: registers the command named by
+//!   `CommandIdentifier` as implemented by the sidecar named by
+//!   `SideCarIdentifier`.
+//! - `MUST` forward both identifiers unchanged to the host's `RegisterCommand`
+//!   (mechanism: the effect only clones and passes them).
+//! - Refuses a failed registration: the host's `Common::Enum` is propagated
+//!   (mechanism: `Result`).
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! The host must know about commands contributed by extensions so they appear
-//! in the command palette and dispatch correctly. The effect is the one way a
-//! sidecar announces one.
-//!
-//! ## What it refuses
-//!
-//! - A native command: a command implemented in Rust is registered directly,
-//!   not through this effect.
-//!
-//! Exports: `Fn`.
+//! - Does not check that `SideCarIdentifier` names a live sidecar, nor that
+//!   `CommandIdentifier` is unique; the host decides both.
+//! - Does not register a native Rust command; that registration is direct.
 
 use std::sync::Arc;
 
 use super::Executor;
 use crate::{Effect::Action, Error::Common};
 
-/// Creates an effect that, when executed, will register a command that is
-/// implemented in a sidecar process like Cocoon.
+/// Creates an effect that registers the command named by `CommandIdentifier`
+/// (e.g. "MyExtension.DoSomething") as implemented in the sidecar named by
+/// `SideCarIdentifier`.
 ///
-/// # Parameters
-///
-/// * `SideCarIdentifier`: The unique ID of the sidecar where the command logic
-///   resides.
-/// * `CommandIdentifier`: The unique ID of the command itself (e.g.,
-///   "MyExtension.DoSomething").
-///
-/// # Returns
-///
-/// An `Action::Struct` that resolves to `()` on success.
+/// Propagates the host's `Common::Enum` when `RegisterCommand` fails.
 pub fn Fn(
 	SideCarIdentifier:String,
 

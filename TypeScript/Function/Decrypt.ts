@@ -1,5 +1,3 @@
-import type Interface from "../Interface/Decrypt.js";
-
 /**
  * # Common/TypeScript/Function/Decrypt.ts: AES-GCM decryption of a byte payload.
  *
@@ -16,6 +14,8 @@ import type Interface from "../Interface/Decrypt.js";
  * - `Key ?? ""` substitutes an empty key when `Key` is `undefined`.
  * - Obtains `crypto` from `@cloudflare/workers-types/experimental` via dynamic `import`.
  */
+
+import type Interface from "../Interface/Decrypt.js";
 
 /** Decrypts `Data` with `Key` and initialization vector `Vector`. */
 export default (async (...[Data, Key, Vector]) =>

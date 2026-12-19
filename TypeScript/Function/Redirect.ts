@@ -1,5 +1,3 @@
-import type Interface from "../Interface/Redirect.js";
-
 /**
  * # Common/TypeScript/Function/Redirect.ts: builds a redirect `Response`.
  *
@@ -15,6 +13,8 @@ import type Interface from "../Interface/Redirect.js";
  * - Does not validate `URL` or `Status`; the platform `Response.redirect` throws on an invalid status or URL (mechanism: thrown `RangeError`/`TypeError`).
  * - The `Response` binding is declared after the default export and is only resolved when the function is called, after module evaluation.
  */
+
+import type Interface from "../Interface/Redirect.js";
 
 /** Returns a redirect response to `URL` with `Status`, defaulting to `""` and `302`. */
 export default (async (...Option) =>

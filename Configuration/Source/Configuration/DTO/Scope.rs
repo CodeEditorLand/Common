@@ -1,40 +1,46 @@
 //! # Configuration::DTO::Scope: the scope a value is read from
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The configuration scope enum (`Application`=1 through
-//! `MachineOverridable`=6) matching VS Code's internal numbering, with the
-//! `Mapping` child for the checked translation.
+//! - `Enum` declares the six configuration scopes Common carries
+//!   (`Application`=1 through `MachineOverridable`=6).
+//! - `Mapping::ToInternal(Value) -> u8` and `Mapping::FromInternal(Value) ->
+//!   Option<Enum>` translate between that numbering and VS Code's internal
+//!   `ConfigurationScope`, which inserts `APPLICATION_MACHINE` at `3`.
+//! - `MUST` translate through `Mapping` rather than a cast: Common omits
+//!   `APPLICATION_MACHINE`, so `Window` is `3` here and `4` internally.
+//! - Refuses an internal-only member: `FromInternal(3)` is `None`, not a
+//!   neighbouring scope (mechanism: `match`).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing at this level: serde rejects unknown discriminants; `Mapping` owns
-//!   the checked translation.
+//! - Does not serialize the discriminants as integers: the derived `serde`
+//!   representation is the variant name.
+//! - Does not resolve a value: `Configuration::Provider` owns precedence.
 
 use serde::{Deserialize, Serialize};
 
 pub mod Mapping {
 	//! # Configuration::DTO::Scope::Mapping: one missing member shifts every value
 	//!
-	//! ## What this is
+	//! ## Contract
 	//!
-	//! The checked translation between Common's configuration scope numbering
-	//! and VS Code's internal `ConfigurationScope` numbering.
+	//! - `ToInternal(Value) -> u8` maps each Common scope to its VS Code
+	//!   internal `ConfigurationScope` discriminant.
+	//! - `FromInternal(Value) -> Option<Enum>` maps an internal discriminant
+	//!   back, and returns `None` for one with no Common member.
+	//! - `Internal` declares VS Code's seven discriminants; Common's `Enum`
+	//!   omits `ApplicationMachine` (`3`), so every member after it is one
+	//!   lower here: `Window` is `3` in Common and `4` internally.
+	//! - Refuses a cast: every conversion goes through one of the two functions
+	//!   (mechanism: `match`).
+	//! - Refuses an invented member: `ApplicationMachine` has no Common
+	//!   counterpart and returns `None` (mechanism: `match`).
 	//!
-	//! ## Why it exists
+	//! ## Limits
 	//!
-	//! The internal enum has an `APPLICATION_MACHINE` member at `3` that Common
-	//! does not declare. Every member after it is therefore one lower here:
-	//! `Window` is `3` in Common and `4` internally, and so on. Reading one as
-	//! the other silently changes which scope a value is resolved against.
-	//!
-	//! ## What it refuses
-	//!
-	//! - A cast: every conversion goes through one of the functions below.
-	//! - An invented member: `ApplicationMachine` has no Common counterpart and
-	//!   returns `None` rather than reusing a neighbour's number.
-	//!
-	//! Exports: `ToInternal`, `FromInternal`.
+	//! - Does not validate a raw discriminant beyond the arms it names; an
+	//!   unlisted value is `None`.
 
 	use super::Enum;
 
@@ -100,6 +106,8 @@ pub mod Mapping {
 	}
 
 	#[cfg(test)]
+	/// Proves every Common scope maps to its internal number and back, and
+	/// that raw `3` is refused.
 	mod Test {
 		use super::{FromInternal, Internal, ToInternal};
 		use crate::Configuration::DTO::Scope::Enum;
@@ -133,6 +141,7 @@ pub mod Mapping {
 			assert_ne!(FromInternal(3), Some(Enum::Window));
 		}
 
+		/// Every shared member survives `ToInternal` then `FromInternal`.
 		#[test]
 		fn RoundTripForSharedMembers() {
 			for Value in [
@@ -151,9 +160,11 @@ pub mod Mapping {
 
 /// An enum that describes the scope of a configuration value, as typically
 /// defined in an extension's `package.json` manifest.
-/// This determines where the setting can be configured by a user (e.g., in
-/// User settings, Workspace settings, or both). The integer values are chosen
-/// for direct compatibility with VS Code's internal API.
+///
+/// This determines where the setting can be configured by a user (e.g., in User
+/// settings, Workspace settings, or both). The discriminants are one lower than
+/// VS Code's internal `ConfigurationScope` from `Window` on, because Common
+/// does not declare `APPLICATION_MACHINE`; `Mapping` owns the translation.
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum Enum {
 	/// Application-specific configuration, which can only be configured in user

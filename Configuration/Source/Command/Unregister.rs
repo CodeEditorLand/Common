@@ -1,39 +1,30 @@
 //! # Command::Unregister: remove a sidecar-contributed command
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! An `Action::Struct` that, when executed, unregisters a command that was
-//! previously registered by a sidecar process.
+//! - `Fn(SideCarIdentifier, CommandIdentifier) -> Action::Struct<Arc<dyn
+//!   Executor::Trait>, Common::Enum, ()>`: withdraws the command named by
+//!   `CommandIdentifier` from the sidecar named by `SideCarIdentifier`.
+//! - `MUST` forward both identifiers unchanged to the host's
+//!   `UnregisterCommand` (mechanism: the effect only clones and passes them).
+//! - Refuses a failed removal: the host's `Common::Enum` is propagated
+//!   (mechanism: `Result`).
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! An extension that is deactivated or that disposes of a registration must
-//! leave no stale command behind. The effect is the one way to withdraw one.
-//!
-//! ## What it refuses
-//!
-//! - A silent success: the host reports failure when the registration is not
-//!   its to remove.
-//!
-//! Exports: `Fn`.
+//! - Does not track whether the pair was ever registered; the host's
+//!   `UnregisterCommand` decides what an unknown pair returns.
 
 use std::sync::Arc;
 
 use super::Executor;
 use crate::{Effect::Action, Error::Common};
 
-/// Creates an effect that, when executed, will unregister a command from the
-/// host's command registry.
+/// Creates an effect that withdraws the command named by `CommandIdentifier`
+/// from the host's command registry, for the sidecar named by
+/// `SideCarIdentifier`.
 ///
-/// # Parameters
-///
-/// * `SideCarIdentifier`: The unique ID of the sidecar that originally
-///   registered the command.
-/// * `CommandIdentifier`: The unique ID of the command to unregister.
-///
-/// # Returns
-///
-/// An `Action::Struct` that resolves to `()` on success.
+/// Propagates the host's `Common::Enum` when `UnregisterCommand` fails.
 pub fn Fn(
 	SideCarIdentifier:String,
 

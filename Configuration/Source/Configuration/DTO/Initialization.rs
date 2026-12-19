@@ -1,14 +1,19 @@
 //! # Configuration::DTO::Initialization: configuration at boot
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The complete multi-layered configuration snapshot sent from Mountain to a
-//! sidecar at startup: effective values, defaults, user, workspace, folders,
-//! memory, optional policy and optional per-key scopes.
+//! - `Struct` carries the startup snapshot Mountain sends to a sidecar:
+//!   `Effective`, `Defaults`, `User`, `Workspace`, `Folders`, `Memory`, and
+//!   optional `Policy` and `ConfigurationScopes`.
+//! - `MUST` deserialize from `camelCase` field names (mechanism:
+//!   `#[serde(rename_all = "camelCase")]`).
+//! - Refuses a payload missing a required layer: `Effective`, `Defaults`,
+//!   `User`, `Workspace`, `Folders` and `Memory` are not `Option`, so derived
+//!   `Deserialize` errors on their absence (mechanism: `serde` derive).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing at this level: it is a serializable data struct; the sidecar
+//! - Does not merge or validate the layers: it is a data struct and the sidecar
 //!   consumes it read-only.
 
 use serde::{Deserialize, Serialize};

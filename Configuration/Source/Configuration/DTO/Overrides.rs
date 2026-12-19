@@ -1,15 +1,20 @@
 //! # Configuration::DTO::Overrides: resource and language overrides
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The serializable overrides DTO for configuration reads and inspections: an
-//! optional resource URI and an optional language identifier, used to resolve
-//! resource-specific settings and `[language]` blocks.
+//! - `Struct { Resource: Option<Value>, OverrideIdentifier: Option<String> }`:
+//!   scopes a read or an inspection to one resource URI (a serialized
+//!   `URIComponents` DTO) and one `[language]` block.
+//! - `MUST` deserialize from `camelCase` field names and default both fields to
+//!   `None` (mechanism: `#[serde(rename_all = "camelCase")]` and
+//!   `#[derive(Default)]`).
+//! - `MUST NOT` serialize an absent override: `None` is skipped (mechanism:
+//!   `#[serde(skip_serializing_if = "Option::is_none")]`).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing at this level: it is a serializable data struct; the provider owns
-//!   resolution.
+//! - Does not resolve the overrides: it is a serializable data struct and the
+//!   provider owns resolution.
 
 use serde::{Deserialize, Serialize};
 use serde_json::Value;

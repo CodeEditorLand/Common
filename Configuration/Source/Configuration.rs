@@ -1,15 +1,16 @@
-//! # Configuration Service
+//! # Configuration: the configuration service contract
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The module interface for the Configuration service contract: the `Provider`
-//! and `Inspector` traits, their DTOs, and the `Get`, `Inspect` and `Update`
-//! constructors; it declares the `Configuration` namespace and its children.
+//! - Declares `DTO`, `Get`, `Inspector`, `Inspect`, `Provider` and `Update`.
+//! - `MUST NOT` add a second read path: `Get` reaches values through
+//!   `Provider::Trait`, and `Inspect` through `Inspector::Trait`.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing at this level: it is a declaration file; `Configuration::Provider`
-//!   and `Configuration::Inspector` own their contracts and refusals.
+//! - Nothing at this level: declaration file; `Configuration::Provider` and
+//!   `Configuration::Inspector` own their contracts and refusals.
+//!
 //! Schema index: `Configuration` declares the `Configuration` namespace and its
 //! children.
 
@@ -22,7 +23,7 @@ pub mod Get;
 /// Trait for inspecting where a configuration value comes from.
 pub mod Inspector;
 
-/// Effect constructor for inspecting configuration metadata.
+/// Effect constructor for inspecting a configuration key across its scopes.
 pub mod Inspect;
 
 /// Trait for reading and writing configuration values.
