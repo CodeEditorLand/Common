@@ -580,7 +580,7 @@ workspace. In `Mountain`'s `Cargo.toml`:
 
 ```toml
 [dependencies]
-Common = { path = "../Common" }
+Common = { workspace = true }
 ```
 
 ### Usage 🚀
