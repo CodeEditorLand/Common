@@ -1,22 +1,23 @@
-//! # SaveDialog::Struct
+//! # UserInterface::DTO::SaveDialog: options for a file save dialog
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The serializable options for a file save dialog: it flattens the shared
-//! `Dialog::Struct` base and can gain save-specific properties later.
+//! - `Struct` flattens the shared `Dialog::Struct` base into `Base` and adds
+//!   no field of its own.
+//! - `MUST` place the base fields at the top level, not nested under `Base`
+//!   (mechanism: `#[serde(flatten)]`).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing at this level: it is a serializable data struct; the dialog
-//!   provider owns validation.
+//! - Does not carry save-specific options today: only `Base` exists.
+//! - Does not validate the options or run the dialog: the dialog provider owns
+//!   both.
 
 use serde::{Deserialize, Serialize};
 
 use super::Dialog;
 
-/// A serializable struct that holds all configuration options for a "Save"
-/// file dialog. It flattens the shared `Dialog::Struct` and can be extended
-/// with save-specific properties in the future.
+/// Options for a "Save" file dialog: the shared `Dialog::Struct` base.
 #[derive(Serialize, Deserialize, Debug, Clone, Default)]
 #[serde(rename_all = "camelCase")]
 pub struct Struct {

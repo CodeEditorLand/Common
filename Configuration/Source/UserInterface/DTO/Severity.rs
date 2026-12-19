@@ -1,24 +1,30 @@
-//! # UserInterface::DTO::Severity DTO
+//! # UserInterface::DTO::Severity: the severity of a user-facing message
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The severity enum for a user-facing message (`Info`, `Warning`, `Error`),
-//! which controls the notification's icon and colour.
+//! - `Enum` declares three severities: `Info`, `Warning` and `Error`.
+//! - `MUST` serialize each variant by its own name: no `rename` or
+//!   `rename_all` attribute applies.
+//! - Refuses any other value on deserialization (mechanism: derived
+//!   `Deserialize`).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing at this level: serde rejects any value other than the three named
-//!   variants.
+//! - Does not choose an icon or colour: the UI provider maps the severity to
+//!   its presentation.
 
 use serde::{Deserialize, Serialize};
 
-/// An enum representing the severity of a message to be shown to the user.
-/// This controls the visual style (e.g., icon, color) of the notification.
+/// The severity of a message shown to the user; controls the notification's
+/// visual style (e.g., icon, color).
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum Enum {
+	/// An informational message.
 	Info,
 
+	/// A warning message.
 	Warning,
 
+	/// An error message.
 	Error,
 }

@@ -1,36 +1,44 @@
 //! # Webview::Provider: the webview-panel contract
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The abstract service contract for an environment component that can manage
-//! Webview panels: create, dispose, reveal, set content and options, and post
-//! a message to the content script.
+//! - `CreateWebviewPanel(ExtensionDataValue, ViewType, Title, ShowOptionsValue,
+//!   PanelOptionsValue, ContentOptionsValue) -> Result<String, Common::Enum>`:
+//!   creates a panel and returns the handle every later call carries.
+//! - `DisposeWebviewPanel(Handle) -> Result<(), Common::Enum>`: removes the
+//!   panel from the UI.
+//! - `RevealWebviewPanel(Handle, ShowOptionsValue) -> Result<(),
+//!   Common::Enum>`: brings an existing panel to the front.
+//! - `SetWebviewOptions(Handle, OptionsValue) -> Result<(), Common::Enum>`:
+//!   updates the panel's options, such as its title and icon path.
+//! - `SetWebviewHTML(Handle, HTML) -> Result<(), Common::Enum>`: sets the
+//!   panel's HTML content.
+//! - `PostMessageToWebview(Handle, Message) -> Result<bool, Common::Enum>`:
+//!   posts a JSON message to the content script; `Ok(true)` when posted.
+//! - `MUST` address an existing panel by the `Handle` returned from
+//!   `CreateWebviewPanel` (mechanism: the `Handle` argument of every other
+//!   method).
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! The host owns the UI framework (Tauri, Electron); the extension host owns
-//! the content. One contract is the seam, so the extension never learns which
-//! framework renders it.
+//! - Does not name a UI framework: the contract names panels, not windows.
+//! - Does not model the DTO shapes: `ExtensionDataValue`, `ShowOptionsValue`,
+//!   `PanelOptionsValue`, `OptionsValue` and `Message` are opaque `Value`s.
+//! - Does not say what a stale `Handle` does: the provider decides the error.
 //!
-//! ## What it refuses
-//!
-//! - A concrete UI framework: the contract names panels, not windows.
-//! - A renamed handle: the handle the host returns is the one every later call
-//!   carries.
-//!
-//! Exports: `Trait`.
+//! Because: the host owns the UI framework (Tauri, Electron) and the extension
+//! host owns the content, so one contract is the seam.
 
 use async_trait::async_trait;
 use serde_json::Value;
 
 use crate::{Environment, Error::Common};
 
-/// An abstract service contract for an environment component that can manage
-/// Webview panels.
+/// The webview-panel contract for an environment component: creating panels,
+/// setting their content and options, and managing their lifecycle.
 ///
-/// Defines all the operations necessary for creating Webview-based UI, setting
-/// their content, and managing their lifecycle, abstracting away the specific
-/// UI framework (e.g., Tauri, Electron) being used by the host.
+/// Abstracts away the specific UI framework (e.g., Tauri, Electron) used by
+/// the host.
 #[async_trait]
 pub trait Trait: Environment::Trait + Send + Sync {
 	/// Creates a new Webview panel.

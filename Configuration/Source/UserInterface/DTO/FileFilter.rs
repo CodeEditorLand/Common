@@ -1,19 +1,20 @@
-//! # UserInterface::DTO::FileFilter
+//! # UserInterface::DTO::FileFilter: one selectable filter in a file dialog
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! One selectable filter in a native file dialog's "files of type" dropdown:
-//! the display name and its file extensions.
+//! - `Struct` holds one filter entry: `Name` (the display label) and
+//!   `ExtensionList` (the extensions it admits).
+//! - `MUST` serialize both fields `camelCase` and keep them unconditionally:
+//!   neither is an `Option` and neither carries a skip attribute.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing at this level: it is a serializable data struct; the dialog
-//!   provider owns filter matching.
+//! - Does not match a file name against `ExtensionList`: the dialog provider
+//!   owns filter matching.
 
 use serde::{Deserialize, Serialize};
 
-/// A serializable struct that represents a single selectable filter in a file
-/// dialog's "files of type" dropdown.
+/// One selectable filter in a file dialog's "files of type" dropdown.
 #[derive(Serialize, Deserialize, Debug, Clone, Default)]
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
@@ -21,7 +22,6 @@ pub struct Struct {
 	pub Name:String,
 
 	/// A list of file extensions associated with this filter (e.g., `["jpg",
-
 	/// "png"]`).
 	pub ExtensionList:Vec<String>,
 }

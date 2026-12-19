@@ -1,23 +1,25 @@
-//! # OpenDialog::Struct
+//! # UserInterface::DTO::OpenDialog: options for a file open dialog
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The serializable options for a file open dialog: it flattens the shared
-//! `Dialog::Struct` base and adds `CanSelectMany`, `CanSelectFolders` and
-//! `CanSelectFiles`.
+//! - `Struct` flattens the shared `Dialog::Struct` base into `Base` and adds
+//!   `CanSelectMany`, `CanSelectFolders` and `CanSelectFiles`.
+//! - `MUST` serialize the three flags `camelCase` and omit each when it is
+//!   `None` (mechanism: `#[serde(rename_all = "camelCase")]` and
+//!   `#[serde(skip_serializing_if = "Option::is_none")]`).
+//! - `MUST` place the base fields at the top level, not nested under `Base`
+//!   (mechanism: `#[serde(flatten)]`).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing at this level: it is a serializable data struct; the dialog
-//!   provider owns validation.
+//! - Does not validate the options or run the dialog: the dialog provider owns
+//!   both.
 
 use serde::{Deserialize, Serialize};
 
 use super::Dialog;
 
-/// A serializable struct that holds all configuration options for an "Open"
-/// file dialog. It flattens the shared `Dialog::Struct` and adds properties
-/// specific to opening files or folders.
+/// Options for an "Open" file dialog: the shared base plus the selection flags.
 #[derive(Serialize, Deserialize, Debug, Clone, Default)]
 #[serde(rename_all = "camelCase")]
 pub struct Struct {

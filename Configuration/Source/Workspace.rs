@@ -1,15 +1,17 @@
-//! # Workspace Service
+//! # Workspace: the workspace service contract
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The module interface for the Workspace service contract: folders,
-//! configuration path, trust, file search, file opening and batch edits, with
-//! the `Provider` and `EditApplier` traits and their effect constructors.
+//! - Declares the `Workspace` namespace and its children: the `Provider` and
+//!   `EditApplier` traits, and the effect constructors `ApplyEdit`,
+//!   `ConfigurationPath`, `FindFiles`, `FolderInfo`, `FoldersInfo`, `Name`,
+//!   `OpenFile`, `RequestTrust` and `Trusted`.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing at this level: it is a declaration file; `Workspace::Provider` and
+//! - Nothing at this level: declaration file; `Workspace::Provider` and
 //!   `Workspace::EditApplier` own their contracts and refusals.
+//!
 //! Schema index: `Workspace` declares the `Workspace` namespace and its
 //! children.
 

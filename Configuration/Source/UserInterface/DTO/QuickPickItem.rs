@@ -1,19 +1,22 @@
-//! # UserInterface::DTO::QuickPickItem
+//! # UserInterface::DTO::QuickPickItem: one selectable item in a quick pick
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! One selectable item in a quick pick list: label, optional description,
-//! detail, `Picked` and `AlwaysShow`.
+//! - `Struct` holds one item: `Label` (always serialized), plus the optional
+//!   `Description`, `Detail`, `Picked` and `AlwaysShow`.
+//! - `MUST` serialize the fields `camelCase` and omit every `Option` field
+//!   that is `None` (mechanism: `#[serde(rename_all = "camelCase")]` and
+//!   `#[serde(skip_serializing_if = "Option::is_none")]`).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing at this level: it is a serializable data struct; the UI provider
-//!   owns list validation.
+//! - Does not filter or order the list: the quick pick host owns matching and
+//!   ordering.
+//! - `Picked` and `AlwaysShow` are hints; this file does not enforce them.
 
 use serde::{Deserialize, Serialize};
 
-/// A serializable struct that represents a single selectable item within a
-/// quick pick UI.
+/// One selectable item in a quick pick list.
 #[derive(Serialize, Deserialize, Debug, Clone, Default)]
 #[serde(rename_all = "camelCase")]
 pub struct Struct {

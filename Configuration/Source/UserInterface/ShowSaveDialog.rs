@@ -1,25 +1,28 @@
-//! # ShowSaveDialog Effect
+//! # UserInterface::ShowSaveDialog: open a native save dialog
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Declarative `Action::Struct` that opens a native save dialog through
-//! `UserInterfaceProvider`, resolving to the chosen path or `None` when
-//! cancelled.
+//! - `Fn(Options) -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum,
+//!   Option<PathBuf>>`: builds an effect that calls
+//!   `Provider::Trait::ShowSaveDialog` with `Options` and resolves to the
+//!   chosen path, or `None` when cancelled.
+//! - `MUST` clone `Options` on every execution so the effect can be applied
+//!   more than once (mechanism: `Options.clone()` inside the closure).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing locally: `Options` is forwarded as-is to
-//!   `Provider.ShowSaveDialog`; the provider owns validation and errors.
+//! - Does not validate the options or write the file: `UserInterface::Provider`
+//!   owns validation and errors.
+//! - Does not execute the effect: the returned `Action::Struct` runs when the
+//!   caller applies it with a provider.
 
 use std::{path::PathBuf, sync::Arc};
 
 use super::{DTO::SaveDialog, Provider};
 use crate::{Effect::Action, Error::Common};
 
-/// Creates an effect that, when executed, will display a native dialog for
-/// saving a file.
-/// Uses the `UserInterfaceProvider` capability from the environment to
-/// orchestrate the interaction with the frontend.
+/// Builds an effect that opens a native save dialog through `Provider::Trait`
+/// and resolves to the chosen path, or `None` when cancelled.
 ///
 /// # Parameters
 /// * `Options`: An `Option<SaveDialog::Struct>` containing settings for the

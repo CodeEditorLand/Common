@@ -1,19 +1,22 @@
-//! # UserInterface::DTO::QuickPick
+//! # UserInterface::DTO::QuickPick: options for a quick pick list
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The serializable options for a quick pick UI: optional title, placeholder,
-//! `CanPickMany` and `IgnoreFocusOut`.
+//! - `Struct` holds the options for one quick pick: `Title`, `PlaceHolder`,
+//!   `CanPickMany` and `IgnoreFocusOut`.
+//! - `MUST` serialize the fields `camelCase` and omit every `Option` field
+//!   that is `None` (mechanism: `#[serde(rename_all = "camelCase")]` and
+//!   `#[serde(skip_serializing_if = "Option::is_none")]`).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing at this level: it is a serializable data struct; the UI provider
-//!   owns validation.
+//! - Does not carry the items themselves: the list is a separate argument of
+//!   `ShowQuickPick` (`QuickPickItem::Struct`).
+//! - Does not validate the options: the UI provider owns validation.
 
 use serde::{Deserialize, Serialize};
 
-/// A serializable struct that holds all configuration options for a quick pick
-/// UI.
+/// All options for one quick pick list.
 #[derive(Serialize, Deserialize, Debug, Clone, Default)]
 #[serde(rename_all = "camelCase")]
 pub struct Struct {

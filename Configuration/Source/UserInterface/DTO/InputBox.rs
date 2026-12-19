@@ -1,19 +1,21 @@
-//! # UserInterface::DTO::InputBox
+//! # UserInterface::DTO::InputBox: options for a user input box
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The serializable options for a user input box: optional title, placeholder,
-//! initial value, prompt, password flag and `IgnoreFocusOut`.
+//! - `Struct` holds the options for one input box: `Title`, `PlaceHolder`,
+//!   `Value`, `Prompt`, `IsPassword` and `IgnoreFocusOut`.
+//! - `MUST` serialize the fields `camelCase` and omit every `Option` field
+//!   that is `None` (mechanism: `#[serde(rename_all = "camelCase")]` and
+//!   `#[serde(skip_serializing_if = "Option::is_none")]`).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing at this level: it is a serializable data struct; the UI provider
-//!   owns validation.
+//! - Does not validate the input: the UI provider owns validation.
+//! - Does not mask the field itself: `IsPassword` is a flag the host reads.
 
 use serde::{Deserialize, Serialize};
 
-/// A serializable struct that holds all configuration options for a user input
-/// box.
+/// All options for one user input box.
 #[derive(Serialize, Deserialize, Debug, Clone, Default)]
 #[serde(rename_all = "camelCase")]
 pub struct Struct {

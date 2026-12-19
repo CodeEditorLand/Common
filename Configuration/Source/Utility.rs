@@ -1,22 +1,28 @@
-//! # Utility: serialization helpers
+//! # Utility: serde helpers for DTO fields
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Helper modules for custom `serde` logic on DTO types. Today it holds
-//! `URLSerializationHelper`, which serializes `url::Url` as a string and
-//! parses it back.
+//! - `URLSerializationHelper::serialize(URLInstance, SerializerInstance) ->
+//!   Result<S::Ok, S::Error>`: writes the URL's string form through
+//!   `Serializer::serialize_str`.
+//! - `URLSerializationHelper::deserialize(DeserializerInstance) -> Result<Url,
+//!   D::Error>`: reads a string and parses it as a `url::Url`.
+//! - Refuses a value that is not a string or not a parsable URL (mechanism:
+//!   `String::deserialize` and `Url::parse(...).map_err(...)`).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - An unparsable URL: `deserialize` returns `serde::de::Error::custom` with
-//!   the parse error.
+//! - Does not validate a URL beyond `url::Url::parse`.
+//! - Does not choose whether a field is optional: the caller's DTO decides
+//!   that.
 
-/// A helper module for serializing and deserializing `url::Url` with `serde`.
-/// This is used in DTOs where a `Url` field needs to be serialized to a string.
+/// Serializes and deserializes `url::Url` as a string, for DTO fields that
+/// carry a URL.
 pub mod URLSerializationHelper {
 	use serde::{self, Deserialize, Deserializer, Serializer};
 	use url::Url;
 
+	/// Serializes a URL as its string form.
 	pub fn serialize<S>(
 		URLInstance:&Url,
 
@@ -27,6 +33,12 @@ pub mod URLSerializationHelper {
 		SerializerInstance.serialize_str(URLInstance.as_str())
 	}
 
+	/// Deserializes a URL from a string.
+	///
+	/// # Errors
+	///
+	/// Returns `D::Error` when the value is not a string or the string is not a
+	/// parsable URL.
 	pub fn deserialize<'de, D>(
 		DeserializerInstance:D,
 	) -> Result<Url, D::Error>

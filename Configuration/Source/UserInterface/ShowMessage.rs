@@ -1,22 +1,22 @@
-//! # ShowMessage Effect
+//! # UserInterface::ShowMessage: show a message with action buttons
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Declarative `Action::Struct` that shows a message to the user with a
-//! `Severity::Enum` and optional action buttons through the
-//! `UserInterfaceProvider`, resolving to the clicked button title or `None`.
+//! - `Fn(Severity, Message, OptionsValue) -> Action::Struct<Arc<dyn
+//!   Provider::Trait>, Common::Enum, Option<String>>`: builds an effect that
+//!   calls `Provider::Trait::ShowMessage` with `Some(OptionsValue)` and
+//!   resolves to the clicked action button's title, or `None` when dismissed.
+//! - `MUST` wrap `OptionsValue` in `Some` and pass it as the third argument,
+//!   because the trait takes `Option<Value>` (mechanism: `Some(OptionsClone)`).
+//! - `MUST` clone `Message` and `OptionsValue` on every execution so the effect
+//!   can be applied more than once (mechanism: `.clone()` inside the closure).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing locally: the `OptionsValue` is forwarded as-is to
-//!   `Provider::ShowMessage`; a provider that rejects it returns its own error.
-
-// File: Common/Source/UserInterface/ShowMessage.rs
-// Role: Defines the `ShowMessage` Action::Struct.
-// Responsibilities:
-//   - Provide a declarative effect for displaying a modal message to the user.
-//   - This effect abstracts the "what" (show a message) from the "how" (the
-//     UserInterfaceProvider implementation).
+//! - Does not parse `OptionsValue`: it is an opaque `Value` forwarded as-is, so
+//!   a provider that rejects it returns its own error.
+//! - Does not execute the effect: the returned `Action::Struct` runs when the
+//!   caller applies it with a provider.
 
 use std::sync::Arc;
 
@@ -25,11 +25,8 @@ use serde_json::Value;
 use super::{DTO::Severity, Provider};
 use crate::{Effect::Action, Error::Common};
 
-/// Creates an effect that, when executed, will display a message to the user
-/// with a given severity and a set of optional action buttons.
-/// It uses the `UserInterfaceProvider` capability from the environment to
-/// perform the operation, which typically involves sending an event to the
-/// frontend and waiting for the user's interaction.
+/// Builds an effect that shows a message through `Provider::Trait` and resolves
+/// to the clicked action button's title, or `None` when dismissed.
 ///
 /// # Parameters
 /// * `Severity`: The `Severity::Enum` of the message (Info, Warning, Error).

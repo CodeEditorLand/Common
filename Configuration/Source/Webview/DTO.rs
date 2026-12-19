@@ -1,15 +1,21 @@
 //! # Webview::DTO: a webview's content and security settings
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The serializable content and security options of a Webview, sent from
-//! Cocoon to Mountain at creation: command URIs, scripts, forms, port mappings
-//! and local resource roots.
+//! - `Struct` holds five options: `EnableCommandURIs`, `EnableScripts`,
+//!   `EnableForms`, `PortMapping` and `LocalResourceRoots`.
+//! - `MUST` serialize the fields `camelCase`, with `EnableCommandURIs` pinned
+//!   to `enableCommandUris` by an explicit `#[serde(rename = ...)]`.
+//! - `MUST` always serialize `EnableCommandURIs`, `EnableScripts` and
+//!   `EnableForms`, including `null` when `None`; only `PortMapping` and
+//!   `LocalResourceRoots` are omitted when `None` (mechanism: the absent
+//!   `skip_serializing_if` versus `Option::is_none`).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing at this level: it is a serializable data struct; the webview host
-//!   owns sandbox enforcement.
+//! - Does not enforce the sandbox: the webview host owns that.
+//! - `PortMapping` and `LocalResourceRoots` are opaque `Value`s; this file does
+//!   not model their shapes.
 
 use serde::{Deserialize, Serialize};
 use serde_json::Value;

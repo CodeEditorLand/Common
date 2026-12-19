@@ -1,21 +1,27 @@
-//! # UserInterface::DTO::Dialog
+//! # UserInterface::DTO::Dialog: options shared by the native file dialogs
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The shared options for native file dialogs (`ShowOpenDialog`,
-//! `ShowSaveDialog`): optional title, default path and file filters.
+//! - `Struct` holds the fields common to `ShowOpenDialog` and
+//!   `ShowSaveDialog`: `Title`, `DefaultPath` and `FilterList`.
+//! - `MUST` serialize the fields `camelCase` and omit every `Option` field
+//!   that is `None` (mechanism: `#[serde(rename_all = "camelCase")]` and
+//!   `#[serde(skip_serializing_if = "Option::is_none")]`).
+//! - `MUST` stay the shared base: `OpenDialog::Struct` and `SaveDialog::Struct`
+//!   flatten it with `#[serde(flatten)]`.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing at this level: it is a serializable data struct; the dialog
-//!   provider owns validation.
+//! - Does not validate a title, path or filter: the dialog provider owns
+//!   validation.
+//! - Does not match a file name against `FilterList`: `FileFilter` carries the
+//!   display name and extensions, and the provider performs the match.
 
 use serde::{Deserialize, Serialize};
 
 use super::FileFilter;
 
-/// A serializable struct that holds common configuration options for native
-/// file dialogs, such as `ShowOpenDialog` and `ShowSaveDialog`.
+/// Options shared by the native open and save file dialogs.
 #[derive(Serialize, Deserialize, Debug, Clone, Default)]
 #[serde(rename_all = "camelCase")]
 pub struct Struct {

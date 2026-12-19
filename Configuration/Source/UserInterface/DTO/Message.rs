@@ -1,19 +1,22 @@
-//! # UserInterface::DTO::Message
+//! # UserInterface::DTO::Message: options for a user-facing message
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The serializable options for a user-facing message dialog (`ShowMessage`):
-//! optional title, modal flag, detail text and action button titles.
+//! - `Struct` holds the options for one message: `Title`, `IsModal`, `Detail`
+//!   and `ItemList` (the action button titles).
+//! - `MUST` serialize the fields `camelCase` and omit every `Option` field
+//!   that is `None` (mechanism: `#[serde(rename_all = "camelCase")]` and
+//!   `#[serde(skip_serializing_if = "Option::is_none")]`).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing at this level: it is a serializable data struct; the UI provider
-//!   owns validation.
+//! - Does not validate the message or choose a button: the UI provider owns
+//!   both.
+//! - `ItemList` carries button titles only: no identifiers and no callbacks.
 
 use serde::{Deserialize, Serialize};
 
-/// A serializable struct that holds all configuration options for a message
-/// shown to the user via `ShowMessage`.
+/// All options for one message shown via `ShowMessage`.
 #[derive(Serialize, Deserialize, Debug, Clone, Default)]
 #[serde(rename_all = "camelCase")]
 pub struct Struct {

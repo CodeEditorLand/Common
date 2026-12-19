@@ -1,16 +1,31 @@
-//! # UserInterfaceProvider Trait
+//! # UserInterface::Provider: the modal-interaction contract
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The abstract contract for modal UI interactions (`ShowMessage`,
-//! `ShowOpenDialog`, `ShowSaveDialog`, `ShowQuickPick`, `ShowInputBox`),
-//! implemented by `MountainEnvironment` and typically answered by the Sky
-//! frontend.
+//! - `ShowMessage(Severity, Message, Options) -> Result<Option<String>,
+//!   Common::Enum>`: shows a message; resolves to the clicked action button's
+//!   title, or `None` when dismissed.
+//! - `ShowOpenDialog(Options) -> Result<Option<Vec<PathBuf>>, Common::Enum>`:
+//!   opens a file or folder dialog; `None` when cancelled.
+//! - `ShowSaveDialog(Options) -> Result<Option<PathBuf>, Common::Enum>`: opens
+//!   a save dialog; `None` when cancelled.
+//! - `ShowQuickPick(Item, Options) -> Result<Option<Vec<String>>,
+//!   Common::Enum>`: shows a quick pick list; resolves to the selected labels,
+//!   or `None` when cancelled.
+//! - `ShowInputBox(Options) -> Result<Option<String>, Common::Enum>`: shows an
+//!   input box; resolves to the entered text, or `None` when cancelled.
+//! - `MUST` answer `Ok(None)` for a cancelled interaction and `Err` only for a
+//!   provider failure (mechanism: `Result<Option<_>, Common::Enum>`).
+//! - `MUST` accept `Options` as `None` on the dialog, quick pick and input box
+//!   operations, leaving the defaults to the provider (mechanism:
+//!   `Option<...>`).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Every operation is fallible and resolves to `None` when cancelled;
-//!   failures surface as `Common::Enum`.
+//! - Does not render or validate any interaction: `MountainEnvironment`
+//!   implements the trait and the answer comes from the `Sky` frontend.
+//! - `ShowMessage` takes its options as an opaque `Value`, not `Message::Struct`
+//!   (mechanism: the parameter type).
 
 use std::path::PathBuf;
 
@@ -27,12 +42,11 @@ use super::DTO::{
 };
 use crate::{Environment, Error::Common};
 
-/// An abstract service contract for an environment component that can perform
-/// UI interactions that require user input, such as showing dialogs, messages,
-/// and quick pick menus.
-/// Implemented by `MountainEnvironment` so that the methods are
-/// typically handled by sending events to the `Sky` frontend and awaiting a
-/// response.
+/// The modal-interaction contract for an environment component: messages,
+/// dialogs, quick pick lists and input boxes.
+///
+/// Implemented by `MountainEnvironment`; the methods are typically handled by
+/// sending events to the `Sky` frontend and awaiting a response.
 #[async_trait]
 pub trait Trait: Environment::Trait + Send + Sync {
 	/// Shows a message to the user with a given severity and optional action
@@ -41,6 +55,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	/// # Returns
 	/// A `Result` containing an `Option<String>` with the title of the clicked
 	/// action button, or `None` if the message was dismissed.
+	///
+	/// # Errors
+	///
+	/// Returns `Err(Common::Enum)` when the host cannot show the message.
 	async fn ShowMessage(
 		&self,
 
@@ -56,6 +74,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	/// # Returns
 	/// A `Result` containing an `Option<Vec<PathBuf>>` with the selected
 	/// paths, or `None` if the dialog was cancelled.
+	///
+	/// # Errors
+	///
+	/// Returns `Err(Common::Enum)` when the host cannot show the dialog.
 	async fn ShowOpenDialog(
 		&self,
 
@@ -67,6 +89,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	/// # Returns
 	/// A `Result` containing the selected save path as an `Option<PathBuf>`, or
 	/// `None` if the dialog was cancelled.
+	///
+	/// # Errors
+	///
+	/// Returns `Err(Common::Enum)` when the host cannot show the dialog.
 	async fn ShowSaveDialog(
 		&self,
 
@@ -78,6 +104,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	/// # Returns
 	/// A `Result` containing an `Option<Vec<String>>` with the labels of the
 	/// selected items, or `None` if the quick pick was cancelled.
+	///
+	/// # Errors
+	///
+	/// Returns `Err(Common::Enum)` when the host cannot show the list.
 	async fn ShowQuickPick(
 		&self,
 
@@ -91,6 +121,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	/// # Returns
 	/// A `Result` containing the string entered by the user as an
 	/// `Option<String>`, or `None` if the input box was cancelled.
+	///
+	/// # Errors
+	///
+	/// Returns `Err(Common::Enum)` when the host cannot show the input box.
 	async fn ShowInputBox(
 		&self,
 

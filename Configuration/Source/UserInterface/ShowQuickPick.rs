@@ -1,22 +1,20 @@
-//! # ShowQuickPick Effect
+//! # UserInterface::ShowQuickPick: show a quick pick list
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Declarative `Action::Struct` that shows a quick-pick list through
-//! `UserInterfaceProvider`, resolving to the selected item labels or `None`
-//! when cancelled.
+//! - `Fn(Item, Options) -> Action::Struct<Arc<dyn Provider::Trait>,
+//!   Common::Enum, Option<Vec<String>>>`: builds an effect that calls
+//!   `Provider::Trait::ShowQuickPick` with `Item` and `Options` and resolves to
+//!   the selected labels, or `None` when cancelled.
+//! - `MUST` clone `Item` and `Options` on every execution so the effect can be
+//!   applied more than once (mechanism: `.clone()` inside the closure).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing locally: `Item` and `Options` are forwarded as-is to
-//!   `Provider::ShowQuickPick`; the provider owns validation and errors.
-
-// File: Common/Source/UserInterface/ShowQuickPick.rs
-// Role: Defines the `ShowQuickPick` Action::Struct.
-// Responsibilities:
-//   - Provide a declarative effect for showing a quick pick list to the user.
-//   - This effect abstracts the "what" (show a quick pick) from the "how" (the
-//     UserInterfaceProvider implementation).
+//! - Does not validate the items or the options: `UserInterface::Provider` owns
+//!   validation and errors.
+//! - Does not execute the effect: the returned `Action::Struct` runs when the
+//!   caller applies it with a provider.
 
 use std::sync::Arc;
 
@@ -26,10 +24,8 @@ use super::{
 };
 use crate::{Effect::Action, Error::Common};
 
-/// Creates an effect that, when executed, will display a quick pick list to
-/// the user, allowing them to select one or more items.
-/// It uses the `UserInterfaceProvider` capability from the environment to
-/// orchestrate the interaction with the frontend UI.
+/// Builds an effect that shows a quick pick list through `Provider::Trait` and
+/// resolves to the selected labels, or `None` when cancelled.
 ///
 /// # Parameters
 /// * `Item`: A `Vec<QuickPickItem::Struct>` representing the list of items to

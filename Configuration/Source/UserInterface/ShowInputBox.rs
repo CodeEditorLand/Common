@@ -1,25 +1,28 @@
-//! # ShowInputBox Effect
+//! # UserInterface::ShowInputBox: request a string from the user
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Declarative `Action::Struct` that shows an input box through
-//! `UserInterfaceProvider`, resolving to the entered text or `None` when
-//! cancelled.
+//! - `Fn(Options) -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum,
+//!   Option<String>>`: builds an effect that calls
+//!   `Provider::Trait::ShowInputBox` with `Options` and resolves to the entered
+//!   text, or `None` when cancelled.
+//! - `MUST` clone `Options` on every execution so the effect can be applied
+//!   more than once (mechanism: `Options.clone()` inside the closure).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing locally: `Options` is forwarded as-is to `Provider.ShowInputBox`;
-//!   the provider owns validation and errors.
+//! - Does not validate the input: `UserInterface::Provider` owns validation and
+//!   errors.
+//! - Does not execute the effect: the returned `Action::Struct` runs when the
+//!   caller applies it with a provider.
 
 use std::sync::Arc;
 
 use super::{DTO::InputBox, Provider};
 use crate::{Effect::Action, Error::Common};
 
-/// Creates an effect that, when executed, will display an input box to solicit
-/// a string input from the user.
-/// It uses the `UserInterfaceProvider` capability from the environment to
-/// orchestrate the interaction with the frontend UI.
+/// Builds an effect that shows an input box through `Provider::Trait` and
+/// resolves to the entered text, or `None` when cancelled.
 ///
 /// # Parameters
 /// * `Options`: An `Option<InputBox::Struct>` containing settings for the input
