@@ -138,6 +138,8 @@ pub mod Transport;
 /// own compile-time-baked plugin under `Binary/Build/PostHogPlugin/*`.
 pub mod Telemetry;
 
+pub mod Home;
+
 // --- Global DTO Module ---
 /// A top-level module that re-exports all Data Transfer Objects (DTOs) from the
 /// various service modules for convenient access across the application.
