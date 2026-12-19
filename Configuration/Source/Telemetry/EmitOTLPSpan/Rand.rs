@@ -2,9 +2,9 @@
 //!
 //! ## What this is
 //!
-//! A random nonzero 64-bit span identifier minted with `rand` (the earlier
-//! implementation hashed thread id and clock, which could collide and was
-//! predictable).
+//! A random nonzero 64-bit span identifier; delegates to the shared
+//! `Console::Telemetry::Identifier` (the earlier implementation hashed thread
+//! id and clock, which could collide and was predictable).
 //!
 //! ## What it refuses
 //!
@@ -12,15 +12,7 @@
 //!   non-zero and that identifiers differ between calls.
 
 /// A random nonzero 64-bit span identifier.
-pub(crate) fn Fn() -> u64 {
-	loop {
-		let Value:u64 = rand::random();
-
-		if Value != 0 {
-			return Value;
-		}
-	}
-}
+pub(crate) fn Fn() -> u64 { Console::Telemetry::Identifier() }
 
 #[cfg(test)]
 mod Test {

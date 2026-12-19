@@ -2,6 +2,7 @@
 Lexeme = { workspace = true }
 Connective = { workspace = true }
 Composite = { workspace = true }
+Console = { workspace = true }
 
 tauri = { workspace = true, features = [
 	"wry",
