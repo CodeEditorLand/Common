@@ -1,38 +1,55 @@
 //! # IPC::TypeScriptRegistry: read the hand-maintained TS mirrors
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Scrapes the property/value pairs out of `Channel.ts` and `SkyEvent.ts`, both
-//! `export default { ... } as const satisfies ...` objects that mirror a Rust
-//! enum one wire string at a time. The parity tests read those objects, so one
-//! implementation lives here and the two guards cannot drift apart in how they
-//! read TypeScript.
+//! - `ScrapeTypeScriptEntries(Source) -> Vec<(String, String)>`: scrape the
+//!   `Property: "wire"` pairs out of an `export default { ... } as const`
+//!   registry object.
+//! - `ScrapeTypeScriptWires(Source) -> Vec<String>`: return only the wire
+//!   strings from the same scan.
+//! - `Compare(Mirror, Expected) -> Outcome`: compare a declaration table
+//!   against its TypeScript mirror by property and wire string.
+//! - `CompareAliased(Mirror, Expected, Aliases) -> Outcome`: the same
+//!   comparison with declared consumer-local property spellings.
+//! - `CompareSource(Source, Expected) -> Outcome`: compare against TypeScript
+//!   source already in hand.
+//! - `CompareAliasedSource(Source, Expected, Aliases) -> Outcome`: compare
+//!   against source already in hand, honouring declared aliases.
+//! - `MUST NOT` report a read failure as agreement: an unreadable mirror is
+//!   `Outcome::NotEvaluated`, never `Outcome::Agree`.
+//! - Refuses a comment as a table entry: comments are stripped before the
+//!   scan, so quoted wire strings in prose are not counted (mechanism:
+//!   `StripTypeScriptComments`).
+//! - Refuses a phantom entry from the type tail: the `as const` suffix is cut
+//!   before the body is read (mechanism: `RegistryBody`).
+//! - Refuses a set-only comparison: `Compare` checks the property pairing, not
+//!   membership alone (mechanism: `BBTreeMap` lookup by property).
+//! - Refuses a duplicate property on either side: it is reported in
+//!   `Drift::Mismatched` rather than collapsed (mechanism: `BBTreeMap::insert`
+//!   result).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - A comment as a table entry: the file headers, section banners and doc
-//!   examples quote wire strings inside comments, and a naive literal search
-//!   would count those quotes as live entries.
-//! - A phantom entry from the type tail: `as const satisfies ...` is cut before
-//!   the body is read.
-//! - A set-only comparison: two tables can hold the same wire strings and still
-//!   bind them to different variants. `Compare` checks the pairing, not the
-//!   membership.
-//! - A read failure reported as agreement: a missing mirror is `NotEvaluated`,
-//!   never `Agree`.
+//! - The scanner only reads an unquoted ASCII identifier key followed by a
+//!   double-quoted wire string; a spread or computed key is skipped.
+//! - Only the first `export default` object is read; nothing beyond `as const`
+//!   is examined.
+//! - Test-only: `IPC` declares this module behind `#[cfg(test)]`.
 //!
-//! Test-only: `IPC` declares this module behind `#[cfg(test)]`.
+//! Because: `Channel.ts` and `SkyEvent.ts` both mirror a Rust enum one wire
+//! string at a time, so one reader keeps the two parity guards from drifting
+//! apart.
 //!
-//! Implementation detail: `StripTypeScriptComments` is read by
-//! `ScrapeTypeScriptEntries` alone, so it lives here rather than at its own
-//! address.
+//! Implementation detail: `StripTypeScriptComments` is read only by
+//! `RegistryBody`, which is read only by `ScrapeTypeScriptEntries`, so both
+//! live here rather than at their own addresses.
 
 use std::path::Path;
 
 use bbtree::unsync::BBTreeMap;
 
 /// Remove `//` line comments and `/* ... */` block comments from TypeScript
-/// source while leaving string literals untouched.
+/// source while leaving quoted, single-quoted and template literals untouched.
 ///
 /// Both registry mirrors carry prose that quotes wire strings - a banner
 /// explaining that a retired channel was replaced, for example. A naive
@@ -231,7 +248,7 @@ pub(crate) fn ScrapeTypeScriptEntries(Source:&str) -> Vec<(String, String)> {
 
 /// Scrape the wire strings out of a TS registry object.
 ///
-/// Kept as the narrow reader used by the legacy tests; `Compare` reads the
+/// Kept as the narrow reader used by the IPC parity tests; `Compare` reads the
 /// property pairing through `ScrapeTypeScriptEntries`.
 pub(crate) fn ScrapeTypeScriptWires(Source:&str) -> Vec<String> {
 	C!(Mapped_Into(ScrapeTypeScriptEntries(Source), |(_, Wire)| Wire))

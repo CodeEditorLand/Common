@@ -1,12 +1,14 @@
 //! # Output::Clear: empty a channel
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Declarative `Action::Struct` that clears an output channel's buffer through
-//! the `Output::Manager::Trait`; the channel keeps its identity, only its
-//! content is removed.
+//! - `Fn(ChannelIdentifier) -> Action::Struct<...>`: create an effect that
+//!   clears the buffer of the channel named by `ChannelIdentifier` through
+//!   `Manager::Trait`, resolving to `()`.
+//! - `MUST` keep the channel's identity: only `Manager::Clear` runs, so the
+//!   channel is emptied rather than removed.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
 //! - Nothing locally: `Manager.Clear` returns its own error through
 //!   `Common::Enum` for an unknown channel.

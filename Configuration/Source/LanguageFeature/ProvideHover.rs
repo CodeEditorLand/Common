@@ -1,12 +1,14 @@
-//! # ProvideHover Effect
+//! # LanguageFeature::ProvideHover: request hover information
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Declarative `Action::Struct` that requests hover information at a document
-//! position from the `Registry::Trait` capability, resolving to
-//! `Option<HoverResult::Struct>`.
+//! - `Fn(DocumentURI, PositionDTO) -> Action::Struct<...>`: create an effect
+//!   that requests hover information at `PositionDTO` from `Registry::Trait`,
+//!   resolving to `Option<HoverResult::Struct>`.
+//! - `MUST NOT` inspect the document locally; the effect forwards the URI and
+//!   position to `Registry::ProvideHover`.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
 //! - Nothing locally: `ProvideHover` returns its own error through
 //!   `Common::Enum`.
@@ -23,18 +25,9 @@ use crate::{Effect::Action, Error::Common};
 
 /// Creates an effect that, when executed, will request hover information for a
 /// symbol at a given position in a document.
+///
 /// It uses the `LanguageFeatureProviderRegistry` capability from the
 /// environment to find and invoke the appropriate hover provider.
-///
-/// # Parameters
-/// * `DocumentURI`: The `Url` of the document in which the hover was requested.
-/// * `PositionDTO`: The line and column `PositionDTO` where the hover was
-///   requested.
-///
-/// # Returns
-/// An `Action::Struct` that resolves with an `Option<HoverResultDTO>`,
-/// containing the hover content if a provider was found and returned a result,
-/// or `None` otherwise.
 pub fn Fn(
 	DocumentURI:Url,
 

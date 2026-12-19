@@ -1,11 +1,14 @@
-//! # ProvideSelectionRanges Effect
+//! # LanguageFeature::ProvideSelectionRanges: request selection ranges
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Declarative `Action::Struct` that requests selection ranges for a document
-//! URI and a list of positions from the `Registry::Trait` capability.
+//! - `Fn(DocumentURI, Positions) -> Action::Struct<...>`: create an effect
+//!   that requests selection ranges for `Positions` in `DocumentURI` from
+//!   `Registry::Trait`, resolving to `Option<Value>`.
+//! - `MUST NOT` compute ranges locally; the effect forwards the URI and
+//!   positions to `Registry::ProvideSelectionRanges`.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
 //! - Nothing locally: `ProvideSelectionRanges` returns its own error through
 //!   `Common::Enum`.

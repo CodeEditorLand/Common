@@ -1,23 +1,28 @@
 //! # Secret::Provider: the keychain contract
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The abstract service contract for an environment component that handles the
-//! secure storage and retrieval of sensitive information such as API tokens,
-//! abstracting an OS-level keychain or credential store.
+//! - `Trait: Environment::Trait + Send + Sync`: one capability for the secure
+//!   storage and retrieval of sensitive values through an OS keychain or
+//!   credential store.
+//! - `GetSecret(ExtensionIdentifier, Key) -> Result<Option<String>,
+//!   Common::Enum>`: returns `Ok(Some(Value))` when found and `Ok(None)` when
+//!   absent.
+//! - `StoreSecret(ExtensionIdentifier, Key, Value) -> Result<(), Common::Enum>`
+//!   and `DeleteSecret(ExtensionIdentifier, Key) -> Result<(), Common::Enum>`:
+//!   write and remove one namespaced secret.
+//! - `MUST` namespace every secret by `ExtensionIdentifier`: each operation
+//!   takes the namespace beside the key (mechanism: type).
+//! - Refuses a failed keychain operation: the host's `Common::Enum` is
+//!   propagated (mechanism: `Result`).
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! A secret is namespaced by the extension that owns it, so one extension can
-//! never read another's. One contract carries that namespace and the three
-//! operations, and the host keeps the keychain detail.
+//! - Does not enforce encryption or pick a backend: the implementation chooses
+//!   the credential store and owns its guarantees.
 //!
-//! ## What it refuses
-//!
-//! - A plaintext store: the contract names secure storage, not a file.
-//! - A shared namespace: every call carries `ExtensionIdentifier`.
-//!
-//! Exports: `Trait`.
+//! Because: a secret is namespaced by the extension that owns it, so one
+//! extension can never read another's.
 
 use async_trait::async_trait;
 

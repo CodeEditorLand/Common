@@ -1,11 +1,14 @@
-//! # ProvideDocumentHighlights Effect
+//! # LanguageFeature::ProvideDocumentHighlights: request document highlights
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Declarative `Action::Struct` that requests document highlights at a
-//! position from the `Registry::Trait` capability.
+//! - `Fn(DocumentURI, PositionDTO) -> Action::Struct<...>`: create an effect
+//!   that requests document highlights at `PositionDTO` from `Registry::Trait`,
+//!   resolving to `Option<Value>`.
+//! - `MUST NOT` inspect the document locally; the effect forwards the URI and
+//!   position to `Registry::ProvideDocumentHighlights`.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
 //! - Nothing locally: `ProvideDocumentHighlights` returns its own error through
 //!   `Common::Enum`.

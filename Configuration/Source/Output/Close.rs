@@ -1,12 +1,14 @@
 //! # Output::Close: hide a channel's view
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Declarative `Action::Struct` that closes an output channel's view through
-//! the `Output::Manager::Trait` without disposing of the channel; the buffer
-//! survives and can be revealed again.
+//! - `Fn(ChannelIdentifier) -> Action::Struct<...>`: create an effect that
+//!   closes the view of the channel named by `ChannelIdentifier` through
+//!   `Manager::Trait`, resolving to `()`.
+//! - `MUST NOT` dispose of the channel: only `Manager::Close` runs, so the
+//!   buffer survives and can be revealed again.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
 //! - Nothing locally: `Manager.Close` returns its own error through
 //!   `Common::Enum` for an unknown channel.

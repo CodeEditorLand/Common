@@ -1,17 +1,16 @@
-//! # Secret Service
+//! # Secret: the secret-storage service interface
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The module interface for the Secret service contract: secure storage for
-//! extensions backed by the OS keychain or credential store, with its
-//! `Provider` trait and `Delete`, `Get` and `Store` constructors; it declares
-//! the `Secret` namespace and its children.
+//! - Schema index: declares the `Secret` namespace and its `Delete`, `Get`,
+//!   `Provider` and `Store` children only.
+//! - `MUST NOT` define items here; `Secret::Provider` owns the keychain
+//!   contract and its refusals, and each constructor module owns its effect.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing at this level: it is a declaration file; `Secret::Provider` owns
-//!   the keychain contract and its refusals.
-//! Schema index: `Secret` declares the `Secret` namespace and its children.
+//! - Nothing at this level: declaration file; `Secret::Provider` owns the
+//!   keychain contract and its refusals.
 
 /// Effect constructor for deleting a stored secret.
 pub mod Delete;

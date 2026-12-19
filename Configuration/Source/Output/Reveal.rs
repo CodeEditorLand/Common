@@ -1,12 +1,14 @@
 //! # Output::Reveal: show a channel
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Declarative `Action::Struct` that opens and focuses an output channel's
-//! view through `Output::Manager::Trait`, keeping focus where it is when
-//! `PreserveFocus` is true.
+//! - `Fn(ChannelIdentifier, PreserveFocus) -> Action::Struct<...>`: create an
+//!   effect that opens and focuses the view of the channel named by
+//!   `ChannelIdentifier` through `Manager::Trait`, resolving to `()`.
+//! - `MUST` forward `PreserveFocus` unchanged: `true` keeps the focus where it
+//!   is (mechanism: the `bool` is passed through to `Manager::Reveal`).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
 //! - Nothing locally: `Manager.Reveal` returns its own error through
 //!   `Common::Enum` for an unknown channel.

@@ -1,11 +1,14 @@
-//! # ProvideSemanticTokens Effect
+//! # LanguageFeature::ProvideSemanticTokens: request full semantic tokens
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Declarative `Action::Struct` that requests full semantic tokens for a
-//! document URI from the `Registry::Trait` capability.
+//! - `Fn(DocumentURI) -> Action::Struct<...>`: create an effect that requests
+//!   full semantic tokens for `DocumentURI` from `Registry::Trait`, resolving
+//!   to `Option<Value>`.
+//! - `MUST NOT` compute tokens locally; the effect forwards `DocumentURI` to
+//!   `Registry::ProvideSemanticTokensFull`.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
 //! - Nothing locally: `ProvideSemanticTokensFull` returns its own error through
 //!   `Common::Enum`.

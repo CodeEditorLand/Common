@@ -1,17 +1,17 @@
-//! # Output Service
+//! # Output: the output-channel service interface
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The module interface for the Output Channel service contract: the
-//! `Manager` trait and the `Append`, `Clear`, `Close`, `Dispose`, `Register`,
-//! `Replace` and `Reveal` constructors; it declares the `Output` namespace
-//! and its children.
+//! - Schema index: declares the `Output` namespace and its `Append`, `Clear`,
+//!   `Close`, `Dispose`, `Manager`, `Register`, `Replace` and `Reveal` children
+//!   only.
+//! - `MUST NOT` define items here; `Output::Manager` owns the channel contract
+//!   and its refusals, and each constructor module owns its effect.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing at this level: it is a declaration file; `Output::Manager` owns
-//!   the channel contract and its refusals.
-//! Schema index: `Output` declares the `Output` namespace and its children.
+//! - Nothing at this level: declaration file; `Output::Manager` owns the
+//!   channel contract and its refusals.
 
 /// Effect constructor for appending text to an output channel.
 pub mod Append;

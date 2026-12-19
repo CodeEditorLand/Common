@@ -1,14 +1,18 @@
 //! # SourceControlManagement::DTO::Create: a new provider
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The serializable metadata sent from Cocoon to Mountain when an extension
-//! creates a source control provider (`id`, label, root URI and optional
-//! caller-supplied handle that Mountain must key its marker maps under).
+//! - `Struct`: the serializable metadata sent when an extension creates a
+//!   source control provider: `ID`, `Label`, `RootURI` and optional `Handle`.
+//! - `MUST` serialize `ID` as `id` and `RootURI` through
+//!   `URLSerializationHelper` (mechanism: `#[serde(rename = "id")]` and
+//!   `#[serde(with = "URLSerializationHelper")]`).
+//! - `MUST` carry an optional caller-supplied `Handle` and omit it when `None`
+//!   (mechanism: `#[serde(default, skip_serializing_if = "Option::is_none")]`).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing at this level: it is a serializable data struct; the SCM provider
+//! - Does not validate the identifier, label, URI or handle: the SCM provider
 //!   owns creation validation.
 
 use serde::{Deserialize, Serialize};

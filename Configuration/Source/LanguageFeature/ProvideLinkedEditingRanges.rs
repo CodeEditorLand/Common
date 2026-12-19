@@ -1,11 +1,14 @@
-//! # ProvideLinkedEditingRanges Effect
+//! # LanguageFeature::ProvideLinkedEditingRanges: request linked editing ranges
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Declarative `Action::Struct` that requests linked editing ranges at a
-//! position from the `Registry::Trait` capability.
+//! - `Fn(DocumentURI, PositionDTO) -> Action::Struct<...>`: create an effect
+//!   that requests linked editing ranges at `PositionDTO` from
+//!   `Registry::Trait`, resolving to `Option<Value>`.
+//! - `MUST NOT` inspect the document locally; the effect forwards the URI and
+//!   position to `Registry::ProvideLinkedEditingRanges`.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
 //! - Nothing locally: `ProvideLinkedEditingRanges` returns its own error
 //!   through `Common::Enum`.

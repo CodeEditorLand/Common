@@ -1,11 +1,14 @@
-//! # ProvideCodeLenses Effect
+//! # LanguageFeature::ProvideCodeLenses: request code lenses
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Declarative `Action::Struct` that requests code lenses for a document URI
-//! from the `Registry::Trait` capability.
+//! - `Fn(DocumentURI) -> Action::Struct<...>`: create an effect that requests
+//!   code lenses for `DocumentURI` from `Registry::Trait`, resolving to
+//!   `Option<Value>`.
+//! - `MUST NOT` inspect the document locally; the effect forwards the URI to
+//!   `Registry::ProvideCodeLenses`.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
 //! - Nothing locally: `ProvideCodeLenses` returns its own error through
 //!   `Common::Enum`.

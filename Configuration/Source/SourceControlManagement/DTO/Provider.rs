@@ -1,14 +1,19 @@
 //! # SourceControlManagement::DTO::Provider: one provider's metadata
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The serializable metadata for a registered source control provider: handle,
-//! identifier, label, optional root URI, badge count, commit template,
-//! accept-input command and input box state.
+//! - `Struct`: the serializable metadata of one registered provider: `Handle`,
+//!   `Identifier`, `Label`, optional `RootURI`, `Count`, `CommitTemplate`,
+//!   `AcceptInputCommand` and `InputBox`.
+//! - `MUST` serialize `RootURI` as `rootUri` and omit every optional field when
+//!   it is `None` (mechanism: `#[serde(rename = "rootUri")]` and
+//!   `#[serde(skip_serializing_if = "Option::is_none")]`).
+//! - `MUST` default `Identifier` to an empty string when the wire omits it
+//!   (mechanism: `#[serde(default)]`).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing at this level: it is a serializable data struct; the SCM provider
+//! - Does not validate the handle, identifier, label or URI: the SCM provider
 //!   owns validation.
 
 use serde::{Deserialize, Serialize};
@@ -20,6 +25,7 @@ use crate::SourceControlManagement::DTO::InputBox;
 #[derive(Serialize, Deserialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
+	/// The host-assigned handle that identifies this provider.
 	pub Handle:u32,
 
 	/// The provider id ("git", "github", "hg", ...). Used as the
@@ -30,6 +36,7 @@ pub struct Struct {
 	#[serde(default)]
 	pub Identifier:String,
 
+	/// The human-readable label for this provider (e.g., "Git").
 	pub Label:String,
 
 	/// The root URI of the repository this provider is managing. Serialized

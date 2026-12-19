@@ -1,11 +1,14 @@
-//! # ProvideDocumentSymbols Effect
+//! # LanguageFeature::ProvideDocumentSymbols: request document symbols
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Declarative `Action::Struct` that requests document symbols for a document
-//! URI from the `Registry::Trait` capability.
+//! - `Fn(DocumentURI) -> Action::Struct<...>`: create an effect that requests
+//!   document symbols for `DocumentURI` from `Registry::Trait`, resolving to
+//!   `Option<Value>`.
+//! - `MUST NOT` parse the document locally; the effect forwards the URI to
+//!   `Registry::ProvideDocumentSymbols`.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
 //! - Nothing locally: `ProvideDocumentSymbols` returns its own error through
 //!   `Common::Enum`.

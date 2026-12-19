@@ -1,14 +1,19 @@
 //! # SourceControlManagement::DTO::InputBox: the commit box
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The state of one provider's commit message box: current value, optional
-//! placeholder and visibility flag.
+//! - `Struct`: the serializable state of one provider's commit message box:
+//!   `Value`, optional `Placeholder` and `Visible`.
+//! - `MUST` serialize the fields `camelCase` and omit `Placeholder` when it is
+//!   `None` (mechanism: `#[serde(rename_all = "camelCase")]` and
+//!   `#[serde(skip_serializing_if = "Option::is_none")]`).
+//! - `MUST` default `Visible` to `false` when the wire omits it (mechanism:
+//!   `#[serde(default)]`).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing at this level: it is a serializable data struct; the source
-//!   control provider owns box updates.
+//! - Does not validate or update the box: the source control provider owns box
+//!   updates.
 
 use serde::{Deserialize, Serialize};
 

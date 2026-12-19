@@ -1,11 +1,14 @@
-//! # ProvideWorkSpaceSymbols Effect
+//! # LanguageFeature::ProvideWorkSpaceSymbols: request workspace symbols
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Declarative `Action::Struct` that requests workspace symbols for a query
-//! from the `Registry::Trait` capability.
+//! - `Fn(Query) -> Action::Struct<...>`: create an effect that requests the
+//!   workspace symbols matching `Query` from `Registry::Trait`, resolving to
+//!   `Option<Value>`.
+//! - `MUST NOT` filter symbols locally; the effect forwards `Query` to
+//!   `Registry::ProvideWorkSpaceSymbols`.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
 //! - Nothing locally: `Registry.ProvideWorkSpaceSymbols` returns its own error
 //!   through `Common::Enum`.

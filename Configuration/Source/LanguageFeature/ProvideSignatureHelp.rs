@@ -1,11 +1,14 @@
-//! # ProvideSignatureHelp Effect
+//! # LanguageFeature::ProvideSignatureHelp: request signature help
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Declarative `Action::Struct` that requests signature help for a position
-//! and context from the `Registry::Trait` capability.
+//! - `Fn(DocumentURI, PositionDTO, ContextDTO) -> Action::Struct<...>`: create
+//!   an effect that requests signature help at `PositionDTO` with `ContextDTO`
+//!   from `Registry::Trait`, resolving to `Option<Value>`.
+//! - `MUST NOT` validate the position or context locally; the effect forwards
+//!   them to `Registry::ProvideSignatureHelp`.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
 //! - Nothing locally: `ProvideSignatureHelp` returns its own error through
 //!   `Common::Enum`.

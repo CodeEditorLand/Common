@@ -1,23 +1,27 @@
 //! # Output::Manager: the output-channel contract
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The abstract service contract for an environment component that can manage
-//! output channels: register, append, replace, clear, reveal, close and
-//! dispose.
+//! - `Trait: Environment::Trait + Send + Sync`: one capability that registers,
+//!   appends to, replaces, clears, reveals, closes and disposes output
+//!   channels.
+//! - `RegisterChannel(Name, LanguageIdentifier) -> Result<String,
+//!   Common::Enum>`: returns a fresh channel identifier; `Close` hides the view
+//!   and `Dispose` removes the buffer, so a closed channel keeps its content.
+//! - `MUST` return a distinct identifier per registration: the channel is keyed
+//!   by the `String` the host returns (mechanism: `Result<String,
+//!   Common::Enum>`).
+//! - Refuses a failed channel operation: the host's `Common::Enum` is
+//!   propagated (mechanism: `Result`).
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! An output channel is a host-owned text buffer with a UI view. One contract
-//! names the buffer and the view, so an extension can log without knowing which
-//! panel renders it.
+//! - Does not define the channel buffer, its rendering panel or the identifier
+//!   format; the implementation owns all three.
 //!
-//! ## What it refuses
-//!
-//! - A shared channel: every registration returns its own identifier.
-//! - A hidden disposal: `Close` hides the view, `Dispose` removes the buffer.
-//!
-//! Exports: `Trait`.
+//! Because: an output channel is a host-owned text buffer with a UI view, and
+//! one contract names both so an extension can log without knowing which panel
+//! renders it.
 
 use async_trait::async_trait;
 

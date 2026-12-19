@@ -1,12 +1,14 @@
 //! # Output::Append: append text to a channel
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Declarative `Action::Struct` that appends a string to an output channel's
-//! buffer through `Output::Manager::Trait`; the caller names the channel and
-//! the host owns the buffer.
+//! - `Fn(ChannelIdentifier, Value) -> Action::Struct<...>`: create an effect
+//!   that appends `Value` to the buffer of the channel named by
+//!   `ChannelIdentifier` through `Manager::Trait`, resolving to `()`.
+//! - `MUST NOT` hold or modify the buffer locally; the host owns the buffer and
+//!   the effect only forwards to `Manager::Append`.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
 //! - Nothing locally: `Manager.Append` returns its own error through
 //!   `Common::Enum` for an unknown channel.

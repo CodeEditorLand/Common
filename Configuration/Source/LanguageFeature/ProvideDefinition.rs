@@ -1,12 +1,14 @@
-//! # ProvideDefinition Effect
+//! # LanguageFeature::ProvideDefinition: request definition locations
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Declarative `Action::Struct` that requests definition locations at a
-//! position from the `Registry::Trait` capability, resolving to
-//! `Option<Vec<Location::Struct>>`.
+//! - `Fn(DocumentURI, PositionDTO) -> Action::Struct<...>`: create an effect
+//!   that requests definition locations at `PositionDTO` from
+//!   `Registry::Trait`, resolving to `Option<Vec<Location::Struct>>`.
+//! - `MUST NOT` inspect the document locally; the effect forwards the URI and
+//!   position to `Registry::ProvideDefinition`.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
 //! - Nothing locally: `ProvideDefinition` returns its own error through
 //!   `Common::Enum`.

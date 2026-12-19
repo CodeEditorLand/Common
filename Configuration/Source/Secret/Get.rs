@@ -1,20 +1,21 @@
 //! # Secret::Get: read a secret
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! An `Action::Struct` that, when executed, retrieves a secret from the host's
-//! secure storage (e.g., the OS keychain).
+//! - `Fn(ExtensionIdentifier, Key) -> Action::Struct<...>`: create an effect
+//!   that reads the secret stored under `Key` in `ExtensionIdentifier`'s
+//!   namespace through `Provider::Trait`, resolving to `Option<String>`.
+//! - `MUST` name the namespace: every lookup carries `ExtensionIdentifier`
+//!   (mechanism: the parameter is required by `Fn`).
+//! - `MUST` forward the result unchanged: a missing secret arrives as
+//!   `Ok(None)` (mechanism: `Result<Option<String>, Common::Enum>`).
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! A caller names the extension and the key; the host holds the keychain. One
-//! effect is the seam, so no extension can read another's secret.
-//!
-//! ## What it refuses
-//!
-//! - A missing namespace: every lookup carries `ExtensionIdentifier`.
-//!
-//! Exports: `Fn`.
+//! - Nothing locally: `Provider::GetSecret` returns its own error through
+//!   `Common::Enum`.
+//! - Does not decide whether a `None` means the key is absent or unreadable
+//!   beyond what the provider reports.
 
 use std::sync::Arc;
 

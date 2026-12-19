@@ -1,11 +1,14 @@
-//! # ProvideTypeHierarchy Effect
+//! # LanguageFeature::ProvideTypeHierarchy: request type-hierarchy supertypes
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Declarative `Action::Struct` that requests type-hierarchy supertypes for an
-//! item from the `Registry::Trait` capability.
+//! - `Fn(ItemDTO) -> Action::Struct<...>`: create an effect that requests the
+//!   type-hierarchy supertypes of `ItemDTO` from `Registry::Trait`, resolving
+//!   to `Option<Value>`.
+//! - `MUST NOT` inspect the item locally; the effect forwards `ItemDTO` to
+//!   `Registry::ProvideTypeHierarchySupertypes`.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
 //! - Nothing locally: `ProvideTypeHierarchySupertypes` returns its own error
 //!   through `Common::Enum`.

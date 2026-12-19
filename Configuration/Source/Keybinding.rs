@@ -1,24 +1,24 @@
 //! # Keybinding: the keybinding-resolution contract
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The abstract service contract for an environment component that can resolve
-//! the final, effective keymap for the application by merging default and
-//! user-defined keybindings.
+//! - `GetResolvedKeybinding(&self) -> Result<Value, Common::Enum>`: resolve
+//!   the complete active keybinding list by merging extension defaults with
+//!   user-defined keybindings from `keybindings.json`.
+//! - `MUST` return the resolved list as a JSON array of `KeybindingRuleDTO`
+//!   values, not one source of it.
+//! - `MUST` pass rule spellings through verbatim.
+//! - Refuses a failed resolution with `Err(Common::Enum)` (mechanism:
+//!   `Result`).
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! A key press resolves against a merged map that no single file owns:
-//! extension contributions, the default map and `keybindings.json`. One
-//! contract names the merge so the UI never re-implements it.
+//! - The merge itself is implemented by the environment component; this
+//!   module only declares the contract.
 //!
-//! ## What it refuses
-//!
-//! - A partial map: the contract returns the resolved list, not one source of
-//!   it.
-//! - A renamed chord: the rule spellings are passed through verbatim.
-//!
-//! Exports: `Trait`.
+//! Because: a key press resolves against a merged map that no single file
+//! owns - extension contributions, the default map and `keybindings.json` -
+//! so one contract names the merge instead of each UI re-implementing it.
 
 use async_trait::async_trait;
 use serde_json::Value;
@@ -30,14 +30,15 @@ use crate::{Environment, Error::Common};
 /// user-defined keybindings.
 #[async_trait]
 pub trait Trait: Environment::Trait + Send + Sync {
-	/// Resolves and retrieves the complete list of active keybinding rules.
+	/// Resolves the complete list of active keybinding rules.
 	///
 	/// Reads default keybindings contributed by extensions, merges them with
 	/// user-defined keybindings from `keybindings.json`, and returns the final
-	/// list.
+	/// list as a JSON array of `KeybindingRuleDTO`s.
 	///
-	/// # Returns
-	/// A `Result` containing a `Value` that is a JSON array of
-	/// `KeybindingRuleDTO`s.
+	/// # Errors
+	///
+	/// Returns `Err(Common::Enum)` when the environment cannot resolve the
+	/// merged keybindings.
 	async fn GetResolvedKeybinding(&self) -> Result<Value, Common::Enum>;
 }

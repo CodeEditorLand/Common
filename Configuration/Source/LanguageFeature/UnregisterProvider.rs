@@ -1,11 +1,12 @@
-//! # UnregisterProvider Effect
+//! # LanguageFeature::UnregisterProvider: unregister a provider
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Declarative `Action::Struct` that unregisters a language feature provider
-//! from the central registry by its registration handle.
+//! - `Fn(Handle) -> Action::Struct<...>`: create an effect that unregisters the
+//!   provider registered under `Handle`, resolving to `()`.
+//! - `MUST` forward `Handle` unchanged to `Registry::UnregisterProvider`.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
 //! - Nothing locally: `Registry.UnregisterProvider` returns its own error
 //!   through `Common::Enum` for an unknown handle.

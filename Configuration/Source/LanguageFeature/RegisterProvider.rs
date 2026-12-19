@@ -1,11 +1,15 @@
-//! # RegisterProvider Effect
+//! # LanguageFeature::RegisterProvider: register a language feature provider
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Declarative `Action::Struct` that registers a language feature provider
-//! with the central registry, resolving to its `u32` handle.
+//! - `Fn(ProviderType, SelectorDTO, SideCarIdentifier, ExtensionIdentifierDTO,
+//!   OptionsDTO) -> Action::Struct<...>`: create an effect that registers a
+//!   provider of `ProviderType` hosted by `SideCarIdentifier` and contributed
+//!   by `ExtensionIdentifierDTO`, resolving to its `u32` handle.
+//! - `MUST NOT` allocate the handle locally; `Registry::RegisterProvider`
+//!   returns it (mechanism: `Result<u32, Common::Enum>`).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
 //! - Nothing locally: `Registry.RegisterProvider` returns its own error through
 //!   `Common::Enum`.

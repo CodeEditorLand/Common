@@ -1,15 +1,16 @@
-//! # HoverResultDTO
+//! # LanguageFeature::DTO::HoverResult: hover tooltip content
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The serializable hover result, analogous to `vscode.Hover`: one or more
-//! markdown contents and an optional range (defaulting to the word at the
-//! request position).
+//! - `Struct`: serializable hover result analogous to `vscode.Hover`, with
+//!   camelCase wire keys.
+//! - `MUST NOT` emit `Range` when it is `None` (mechanism:
+//!   `skip_serializing_if`).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing at this level: it is a serializable data struct; the hover
-//!   provider owns result construction.
+//! - Nothing at this level: serializable data struct; the hover provider owns
+//!   result construction.
 
 use serde::{Deserialize, Serialize};
 

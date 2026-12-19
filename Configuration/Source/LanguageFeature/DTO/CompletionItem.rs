@@ -1,15 +1,16 @@
-//! # CompletionItemDTO
+//! # LanguageFeature::DTO::CompletionItem: a completion suggestion
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! A serializable completion item analogous to `vscode.CompletionItem`:
-//! label, kind, detail, documentation, sort/filter/insert text, range,
-//! additional text edits and command.
+//! - `Struct`: serializable completion item analogous to
+//!   `vscode.CompletionItem`, with camelCase wire keys.
+//! - `MUST NOT` emit an optional field when it is `None` (mechanism:
+//!   `skip_serializing_if`).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing at this level: it is a serializable data struct; the completion
-//!   provider owns item construction.
+//! - Nothing at this level: serializable data struct; the completion provider
+//!   owns item construction.
 
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
@@ -33,7 +34,7 @@ pub struct Struct {
 
 	/// A human-readable string that represents a doc-comment.
 	#[serde(skip_serializing_if = "Option::is_none")]
-	// string or IMarkdownStringDTO
+	// string or MarkdownString::Struct
 	pub Documentation: Option<Value>,
 
 	/// A string that should be used when comparing this item with other items.
@@ -52,17 +53,17 @@ pub struct Struct {
 
 	/// A range of text that should be replaced by this completion item.
 	#[serde(skip_serializing_if = "Option::is_none")]
-	// RangeDTO or { inserting: RangeDTO, replacing: RangeDTO }
+	// Range::Struct or { inserting: Range::Struct, replacing: Range::Struct }
 	pub Range: Option<Value>,
 
 	/// An optional array of additional text edits that are applied when
 	/// selecting this completion.
 	#[serde(skip_serializing_if = "Option::is_none")]
-	// Vec<TextEditDTO>
+	// Vec<TextEdit::Struct>
 	pub AdditionalTextEdits: Option<Vec<Value>>,
 
 	/// A command that should be executed after inserting this completion.
 	#[serde(skip_serializing_if = "Option::is_none")]
-	// CommandDTO
+	// command object
 	pub Command: Option<Value>,
 }

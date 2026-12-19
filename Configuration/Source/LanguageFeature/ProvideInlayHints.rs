@@ -1,11 +1,14 @@
-//! # ProvideInlayHints Effect
+//! # LanguageFeature::ProvideInlayHints: request inlay hints
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Declarative `Action::Struct` that requests inlay hints for a document URI
-//! and range from the `Registry::Trait` capability.
+//! - `Fn(DocumentURI, RangeDTO) -> Action::Struct<...>`: create an effect that
+//!   requests inlay hints for `DocumentURI` over `RangeDTO` from
+//!   `Registry::Trait`, resolving to `Option<Value>`.
+//! - `MUST NOT` compute hints locally; the effect forwards the URI and range
+//!   to `Registry::ProvideInlayHints`.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
 //! - Nothing locally: `ProvideInlayHints` returns its own error through
 //!   `Common::Enum`.

@@ -1,12 +1,14 @@
 //! # Output::Replace: overwrite a channel's buffer
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Declarative `Action::Struct` that replaces an output channel's entire
-//! content with a new string through `Output::Manager::Trait`, rather than
-//! appending.
+//! - `Fn(ChannelIdentifier, Value) -> Action::Struct<...>`: create an effect
+//!   that replaces the whole buffer of the channel named by `ChannelIdentifier`
+//!   with `Value` through `Manager::Trait`, resolving to `()`.
+//! - `MUST NOT` append: only `Manager::Replace` runs, which overwrites the
+//!   content.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
 //! - Nothing locally: `Manager.Replace` returns its own error through
 //!   `Common::Enum` for an unknown channel.

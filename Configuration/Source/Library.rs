@@ -1,19 +1,23 @@
-//! # Common::Library: abstract core contract for Land
+//! # Common::Library: the Common crate root and its module declarations
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Every Element depends on Common: it defines the traits, services and DTOs
-//! that form the public API contract (Mountain implements them; Wind and Cocoon
-//! consume them) — `Effect` (`Action::Struct`), `Environment` (capability
-//! provider), `Error`, `Transport`, `DTO` and 20 service domains; declares
-//! `Template`, `Assembly` and the crate-root attributes.
+//! - Crate root: declares every Common module - `Template`, `Assembly`,
+//!   `Build`, `Effect`, `Environment`, `Error`, `Utility`, the 24 service
+//!   contracts, `Transport`, `Telemetry`, `Home` and `DTO` - and sets the
+//!   crate-root attributes.
+//! - `MUST` keep the house-style `allow` list crate-wide: identifiers are
+//!   PascalCase and `clippy::single_match` is expected in every module.
+//! - `MUST NOT` define a concrete backend here: the crate declares contracts,
+//!   traits and DTOs only (mechanism: declaration file).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing at this level: it is a declaration file; no concrete backend lives
-//!   here.
-//! Schema index: this file declares its children and holds no definition of its
-//! own.
+//! - Nothing at this level: declaration file; each child module owns its
+//!   behaviour and refusals.
+//!
+//! Crate root: this file declares every Common module and owns the crate-root
+//! attributes; no child definition lives here.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(
@@ -34,15 +38,18 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-/// Declarative effect types and runtime for composing async operations.
+/// Common's local `C!` lexeme for string-keyed metadata maps and the
+/// `InvalidArgument` refusal.
 #[macro_use]
 pub mod Template;
 
+/// The Common Element's Composite assembly declaration.
 pub mod Assembly;
 
 /// Bundler-facing build metadata (the shared define vocabulary).
 pub mod Build;
 
+/// Declarative effect namespace (`Action`, `Execute`, `RunTime`).
 pub mod Effect;
 
 /// Capability-provider trait (dependency injection root).
@@ -92,7 +99,7 @@ pub mod LanguageFeature;
 /// Output channel management for logging and display surfaces.
 pub mod Output;
 
-/// File and text search across workspace files.
+/// Workspace text search service contract.
 pub mod Search;
 
 /// Secret storage (get, store, delete) service contract.
@@ -138,9 +145,9 @@ pub mod Transport;
 /// own compile-time-baked plugin under `Binary/Build/PostHogPlugin/*`.
 pub mod Telemetry;
 
+/// Compile-time location of the Common crate (`Root`, `Source`).
 pub mod Home;
 
-// --- Global DTO Module ---
-/// A top-level module that re-exports all Data Transfer Objects (DTOs) from the
-/// various service modules for convenient access across the application.
+// --- Workspace Edit DTO ---
+/// A serializable batch of changes across the workspace.
 pub mod DTO;

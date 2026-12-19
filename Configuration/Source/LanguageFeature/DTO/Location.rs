@@ -1,13 +1,14 @@
-//! # LocationDTO
+//! # LanguageFeature::DTO::Location: a URI plus a range
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! A serializable location, analogous to `vscode.Location`: a URL plus a
-//! range, used by go-to-definition and find-references results.
+//! - `Struct`: serializable location analogous to `vscode.Location`, with
+//!   camelCase wire keys; `URI` is serialized through
+//!   `URLSerializationHelper`.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing at this level: it is a serializable data struct; the provider owns
+//! - Nothing at this level: serializable data struct; the provider owns
 //!   location construction.
 
 use serde::{Deserialize, Serialize};

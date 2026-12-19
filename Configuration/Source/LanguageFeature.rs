@@ -1,24 +1,16 @@
-//! # LanguageFeature Service
+//! # LanguageFeature: the language-feature service interface
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The module interface for the language intelligence contract: the
-//! `LanguageFeatureProviderRegistry` trait, its DTOs, and one `Action::Struct`
-//! constructor per language-feature operation. It declares the namespace and
-//! its children only.
+//! - Schema index: declares the `LanguageFeature` namespace and its child
+//!   modules only.
+//! - `MUST NOT` define items here; each child owns its trait, DTO or effect
+//!   constructor and its refusals.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing at this level: it is a declaration file; each child module owns
-//!   its own refusals.
-//! Schema index: `LanguageFeature` declares the `LanguageFeature` namespace and
-//! its children.
-
-// File: Common/Source/LanguageFeature/mod.rs
-// Role: Public module interface for the Language Feature service contract.
-// Responsibilities:
-//   - Expose all necessary traits, DTOs, and effect constructors related to
-//     language features.
+//! - Nothing at this level: declaration file; each child module owns its
+//!   behaviour and errors.
 
 // --- Trait Definition ---
 /// Trait for registering and unregistering language feature providers.

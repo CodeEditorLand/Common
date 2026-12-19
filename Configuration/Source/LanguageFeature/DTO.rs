@@ -1,16 +1,15 @@
-//! # LanguageFeature DTO Module
+//! # LanguageFeature::DTO: language-feature data transfer objects
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The module interface for Data Transfer Objects of the language feature
-//! APIs (completions, hovers, symbols, positions, ranges, edits); it declares
-//! the `DTO` namespace and its children.
+//! - Schema index: declares the `DTO` namespace and its child DTO modules
+//!   only.
+//! - `MUST NOT` define items here; each child owns its serializable shape and
+//!   refusals.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing at this level: it is a declaration file; each child owns its shape
-//!   and refusals.
-//! Schema index: `DTO` declares the `DTO` namespace and its children.
+//! - Nothing at this level: declaration file; each child DTO owns its fields.
 
 /// DTO for completion request context (trigger kind, character).
 pub mod CompletionContext;

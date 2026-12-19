@@ -1,14 +1,20 @@
 //! # LanguageFeature::DTO::CompletionContext: why a completion was asked for
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The completion request context, analogous to `vscode.CompletionContext`:
-//! the `TriggerKind` and an optional trigger character.
+//! - `Struct`: serializable completion request context with a `TriggerKind`
+//!   and an optional `TriggerCharacter`; camelCase wire keys.
+//! - `TriggerKind::Enum`: trigger kind with wire discriminants
+//!   `TriggerCharacter = 1` and `Invoke = 2`.
+//! - `MUST NOT` emit `TriggerCharacter` when it is `None` (mechanism:
+//!   `skip_serializing_if`).
+//! - Refuses a trigger discriminant other than the two named variants
+//!   (mechanism: serde enum deserialization).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing at this level: it is a serializable data struct; the completion
-//!   provider owns request validation.
+//! - Nothing at this level: serializable data struct; the completion provider
+//!   owns request validation.
 
 use serde::{Deserialize, Serialize};
 
@@ -25,18 +31,20 @@ pub struct Struct {
 	pub TriggerCharacter:Option<String>,
 }
 
+/// Completion trigger kind enum and its wire discriminants.
 pub mod TriggerKind {
 	//! # LanguageFeature::DTO::CompletionContext::TriggerKind: what started it
 	//!
-	//! ## What this is
+	//! ## Contract
 	//!
-	//! The completion trigger kind enum: `TriggerCharacter` (1) or `Invoke`
-	//! (2). The discriminants are the wire contract.
+	//! - `Enum`: trigger kind with wire discriminants `TriggerCharacter = 1`
+	//!   and `Invoke = 2`.
+	//! - Refuses any discriminant other than the two named variants
+	//!   (mechanism: serde enum deserialization).
 	//!
-	//! ## What it refuses
+	//! ## Limits
 	//!
-	//! - Nothing at this level: serde rejects any discriminant other than the
-	//!   two named variants.
+	//! - No helper predicates or conversions; callers match the variants.
 
 	use serde::{Deserialize, Serialize};
 

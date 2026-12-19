@@ -1,14 +1,18 @@
 //! # SourceControlManagement::DTO::GroupUpdate: change a group
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The serializable update for a source control group's label (and optional
-//! provider handle) without touching its resource list.
+//! - `Struct`: the serializable update of one group's `Label`, its `GroupID`
+//!   and an optional `ProviderHandle`.
+//! - `MUST` serialize `GroupID` as `groupId` and omit `ProviderHandle` when it
+//!   is `None` (mechanism: `#[serde(rename = "groupId")]` and
+//!   `#[serde(skip_serializing_if = "Option::is_none")]`).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing at this level: it is a serializable data struct; the source
-//!   control provider owns update validation.
+//! - Does not carry or touch the group's resource list: only the label, group
+//!   id and optional handle cross the wire.
+//! - Does not validate the update: the source control provider owns it.
 
 use serde::{Deserialize, Serialize};
 

@@ -1,11 +1,14 @@
-//! # ProvideFoldingRanges Effect
+//! # LanguageFeature::ProvideFoldingRanges: request folding ranges
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Declarative `Action::Struct` that requests folding ranges for a document
-//! URI from the `Registry::Trait` capability.
+//! - `Fn(DocumentURI) -> Action::Struct<...>`: create an effect that requests
+//!   folding ranges for `DocumentURI` from `Registry::Trait`, resolving to
+//!   `Option<Value>`.
+//! - `MUST NOT` compute ranges locally; the effect forwards the URI to
+//!   `Registry::ProvideFoldingRanges`.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
 //! - Nothing locally: `ProvideFoldingRanges` returns its own error through
 //!   `Common::Enum`.

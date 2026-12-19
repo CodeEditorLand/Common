@@ -1,49 +1,48 @@
-//! # PositionDTO
+//! # LanguageFeature::DTO::Position: a zero-based document position
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! A serializable zero-based line and column position in a text document,
-//! with the `Coordinate` child for checked column conversion.
+//! - `Struct`: serializable zero-based `LineNumber` and `Column` position,
+//!   with camelCase wire keys.
+//! - `Coordinate::FromUtf16(Line, Column) -> Option<u32>`: convert a UTF-16
+//!   code-unit column to a UTF-8 byte column.
+//! - `Coordinate::FromUtf8(Line, Column) -> Option<u32>`: convert a UTF-8 byte
+//!   column to a UTF-16 code-unit column.
+//! - Refuses a column inside a character or past the end of the line with
+//!   `None` (mechanism: `Option`/`match`); never clamps.
+//! - Refuses a line longer than `u32::MAX` bytes with `None` (mechanism:
+//!   `Option`).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing at this level: it is a serializable data struct; the `Coordinate`
-//!   conversion owns range checks.
+//! - The caller supplies the line; splitting a document into lines and
+//!   handling `\r\n` are outside the column conversion.
+//! - Nothing at the struct level: serializable data struct; `Coordinate` owns
+//!   the column checks.
 
 use serde::{Deserialize, Serialize};
 
+/// Checked UTF-16 and UTF-8 column conversion for a supplied line.
 pub mod Coordinate {
 	//! # LanguageFeature::DTO::Position::Coordinate: columns are not bytes
 	//!
-	//! ## What this is
+	//! ## Contract
 	//!
-	//! The checked conversion between the two column encodings that meet at a
-	//! language-feature boundary:
+	//! - `FromUtf16(Line, Column) -> Option<u32>`: convert a UTF-16 code-unit
+	//!   column to a UTF-8 byte column.
+	//! - `FromUtf8(Line, Column) -> Option<u32>`: convert a UTF-8 byte column
+	//!   to a UTF-16 code-unit column.
+	//! - Refuses a column inside a character or out of range with `None`
+	//!   (mechanism: `Option`/`match`); never clamps to the nearest boundary.
 	//!
-	//! - the public `vscode.Position` column, counted in UTF-16 code units;
-	//! - a Rust string column, counted in UTF-8 bytes.
+	//! ## Limits
 	//!
-	//! ## Why it exists
+	//! - The caller supplies the line; splitting a document into lines and
+	//!   deciding what to do with `\r\n` are outside this conversion.
 	//!
-	//! They agree only for ASCII. For the line `a😀b` the offset before `b` is
-	//! UTF-8 byte `5` and UTF-16 unit `3`. A consumer that slices a Rust string
-	//! with a UTF-16 column either panics on a non-boundary or silently reads
-	//! the wrong character, and the emoji occupies two UTF-16 units, so one
-	//! column value names a position *inside* a character.
-	//!
-	//! ## What it refuses
-	//!
-	//! - A column inside a character: a UTF-16 column of `2` in `a😀b` splits
-	//!   the surrogate pair, and a UTF-8 column of `2` splits the emoji's
-	//!   bytes. Both return `None` rather than clamping to the nearest
-	//!   boundary.
-	//! - An out-of-range column.
-	//!
-	//! The caller supplies the line: splitting a document into lines (and
-	//! deciding what to do with `\r\n`) is a separate step, not a column
-	//! conversion.
-	//!
-	//! Exports: `FromUtf16`, `FromUtf8`.
+	//! Because: the public `vscode.Position` column counts UTF-16 code units
+	//! while a Rust string column counts UTF-8 bytes, and they agree only for
+	//! ASCII: for `a😀b` the offset before `b` is byte `5` and unit `3`.
 
 	/// Convert a UTF-16 code-unit column to a UTF-8 byte column.
 	///
@@ -100,6 +99,9 @@ pub mod Coordinate {
 		Some(Units as u32)
 	}
 
+	/// Proves column conversion agrees on ASCII and differs around astral
+	/// characters, keeps a combining mark boundary, and refuses interior or
+	/// out-of-range columns instead of clamping.
 	#[cfg(test)]
 	mod Test {
 		use super::{FromUtf8, FromUtf16};
@@ -185,7 +187,6 @@ pub mod Coordinate {
 }
 
 /// A serializable struct representing a position in a text document,
-
 /// consisting of a line number and a column number. This is a fundamental
 /// building block for many other DTOs.
 #[derive(Serialize, Deserialize, Debug, Clone, Copy)]

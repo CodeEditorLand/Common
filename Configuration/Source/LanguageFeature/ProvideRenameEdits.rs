@@ -1,11 +1,14 @@
-//! # ProvideRenameEdits Effect
+//! # LanguageFeature::ProvideRenameEdits: request rename edits
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Declarative `Action::Struct` that requests rename edits for a position and
-//! new name from the `Registry::Trait` capability.
+//! - `Fn(DocumentURI, PositionDTO, NewName) -> Action::Struct<...>`: create an
+//!   effect that requests rename edits at `PositionDTO` to `NewName` from
+//!   `Registry::Trait`, resolving to `Option<Value>`.
+//! - `MUST NOT` validate `NewName` locally; the effect forwards it to
+//!   `Registry::ProvideRenameEdits`.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
 //! - Nothing locally: `ProvideRenameEdits` returns its own error through
 //!   `Common::Enum`.

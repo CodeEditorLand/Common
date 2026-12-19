@@ -1,18 +1,17 @@
-//! # SourceControlManagement Service
+//! # SourceControlManagement: the source-control service interface
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The module interface for the Source Control Management service contract,
-//! which integrates with version control systems like Git; it declares the
-//! `SourceControlManagement` namespace and its `DTO` and `Provider` children.
+//! - Schema index: declares the `SourceControlManagement` namespace and its
+//!   `DTO` and `Provider` children only.
+//! - `MUST NOT` define items here; `SourceControlManagement::Provider` owns the
+//!   VCS contract and its refusals.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing at this level: it is a declaration file;
+//! - Nothing at this level: declaration file;
 //!   `SourceControlManagement::Provider` owns the VCS contract and its
 //!   refusals.
-//! Schema index: `SourceControlManagement` declares the
-//! `SourceControlManagement` namespace and its children.
 
 /// DTOs for the Source Control Management API.
 pub mod DTO;

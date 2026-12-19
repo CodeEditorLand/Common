@@ -1,14 +1,17 @@
-//! # ProvideCallHierarchy Effect
+//! # LanguageFeature::ProvideCallHierarchy: request call-hierarchy incoming calls
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Declarative `Action::Struct` that requests call-hierarchy incoming calls
-//! for an item from the `Registry::Trait` capability.
+//! - `Fn(ItemDTO) -> Action::Struct<...>`: create an effect that requests
+//!   incoming calls for `ItemDTO` from `Registry::Trait`, resolving to
+//!   `Option<Value>`.
+//! - `MUST NOT` validate `ItemDTO` locally; the effect forwards it to
+//!   `Registry::ProvideCallHierarchyIncomingCalls`.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing locally: `ProvideCallHierarchyIncomingCalls` returns its own error
-//!   through `Common::Enum`.
+//! - Nothing locally: `ProvideCallHierarchyIncomingCalls` returns its own
+//!   error through `Common::Enum`.
 
 use std::sync::Arc;
 

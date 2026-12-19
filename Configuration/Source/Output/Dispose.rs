@@ -1,11 +1,14 @@
 //! # Output::Dispose: remove a channel
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Declarative `Action::Struct` that disposes of an output channel through the
-//! `Output::Manager::Trait`, removing the channel and its content permanently.
+//! - `Fn(ChannelIdentifier) -> Action::Struct<...>`: create an effect that
+//!   disposes of the channel named by `ChannelIdentifier` through
+//!   `Manager::Trait`, resolving to `()`.
+//! - `MUST NOT` keep the channel or its content: only `Manager::Dispose` runs,
+//!   which removes both.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
 //! - Nothing locally: `Manager.Dispose` returns its own error through
 //!   `Common::Enum` for an unknown channel.

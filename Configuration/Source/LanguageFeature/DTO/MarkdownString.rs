@@ -1,14 +1,16 @@
-//! # IMarkdownStringDTO
+//! # LanguageFeature::DTO::MarkdownString: markdown tooltip content
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! A serializable markdown string analogous to `vscode.MarkdownString`: value,
-//! trust flag, theme-icon/HTML support flags, optional base URI and an
-//! allowlist of URIs for sanitization.
+//! - `Struct`: serializable markdown string analogous to
+//!   `vscode.MarkdownString`, with camelCase wire keys and the pinned renames
+//!   `SupportHTML` -> `supportHtml`, `BaseURI` -> `baseUri`, `URIs` -> `uris`.
+//! - `MUST NOT` emit an optional field when it is `None` (mechanism:
+//!   `skip_serializing_if`).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing at this level: it is a serializable data struct; the renderer owns
+//! - Nothing at this level: serializable data struct; the renderer owns
 //!   sanitization and trust enforcement.
 
 use std::collections::HashMap;

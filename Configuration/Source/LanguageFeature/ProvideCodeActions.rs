@@ -1,11 +1,14 @@
-//! # ProvideCodeActions Effect
+//! # LanguageFeature::ProvideCodeActions: request code actions
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Declarative `Action::Struct` that requests code actions for a document
-//! range/selection and context from the `Registry::Trait` capability.
+//! - `Fn(DocumentURI, RangeOrSelectionDTO, ContextDTO) -> Action::Struct<...>`:
+//!   create an effect that requests code actions for a document range or
+//!   selection and context from `Registry::Trait`, resolving to `Option<Value>`.
+//! - `MUST NOT` validate the range, selection or context locally; the effect
+//!   forwards them to `Registry::ProvideCodeActions`.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
 //! - Nothing locally: `ProvideCodeActions` returns its own error through
 //!   `Common::Enum`.

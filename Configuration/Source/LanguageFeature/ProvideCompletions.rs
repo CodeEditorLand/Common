@@ -1,12 +1,15 @@
-//! # ProvideCompletions Effect
+//! # LanguageFeature::ProvideCompletions: request completion items
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Declarative `Action::Struct` that requests completion items for a document
-//! position, context and optional cancellation token from the `Registry::Trait`
-//! capability, resolving to `Option<CompletionList::Struct>`.
+//! - `Fn(DocumentURI, PositionDTO, ContextDTO, CancellationTokenValue) -> Action::Struct<...>`:
+//!   create an effect that requests completions at `PositionDTO` with
+//!   `ContextDTO` and an optional cancellation token from `Registry::Trait`,
+//!   resolving to `Option<CompletionList::Struct>`.
+//! - `MUST NOT` filter or validate completions locally; the effect forwards
+//!   every argument to `Registry::ProvideCompletions`.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
 //! - Nothing locally: `ProvideCompletions` returns its own error through
 //!   `Common::Enum`.

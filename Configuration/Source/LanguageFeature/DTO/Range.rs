@@ -1,14 +1,14 @@
-//! # RangeDTO
+//! # LanguageFeature::DTO::Range: a start and end document position
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! A serializable text range: zero-based start line/column and end line/column,
-//! the building block for selections, highlights and edits.
+//! - `Struct`: serializable text range of zero-based start and end line and
+//!   column, with camelCase wire keys.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing at this level: it is a serializable data struct; consumers own
-//!   range validity checks.
+//! - Nothing at this level: serializable data struct; consumers own range
+//!   validity checks.
 
 use serde::{Deserialize, Serialize};
 

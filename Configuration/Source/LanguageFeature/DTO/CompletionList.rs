@@ -1,14 +1,17 @@
-//! # CompletionListDTO
+//! # LanguageFeature::DTO::CompletionList: a completion result list
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The serializable completion list, analogous to `vscode.CompletionList`: the
-//! suggestions and the `IsIncomplete` flag (omitted when false).
+//! - `Struct`: serializable completion list analogous to
+//!   `vscode.CompletionList`, with camelCase wire keys.
+//! - `MUST NOT` emit `IsIncomplete` when it is false (mechanism:
+//!   `skip_serializing_if`); an absent field deserializes as `false`
+//!   (mechanism: `serde(default)`).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing at this level: it is a serializable data struct; the provider owns
-//!   list construction.
+//! - Nothing at this level: serializable data struct; the provider owns list
+//!   construction.
 
 use serde::{Deserialize, Serialize};
 

@@ -1,27 +1,24 @@
-//! # LanguageFeatureProviderRegistry Trait
+//! # LanguageFeature::Registry: the language-feature provider registry contract
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The central service contract for language intelligence: registering,
-//! unregistering and invoking every language-feature provider (completions,
-//! hover, definition, references, symbols and the rest) through one registry
-//! instead of dozens of separate provider traits.
+//! - `Trait: Environment::Trait + Send + Sync`: the single capability for
+//!   registering, unregistering and invoking every language-feature provider.
+//! - `RegisterProvider(...) -> Result<u32, Common::Enum>`: registers one
+//!   provider and returns its unique handle; `UnregisterProvider(Handle) ->
+//!   Result<(), Common::Enum>` removes that registration.
+//! - `MUST` make every operation fallible: registration, invocation and lookup
+//!   return `Result<_, Common::Enum>` so a provider that cannot answer surfaces
+//!   its error rather than an empty result (mechanism: `Result`).
+//! - Refuses a failed registration, invocation or lookup: the provider's
+//!   `Common::Enum` is propagated (mechanism: `Result`).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Every operation is fallible: registration, invocation and lookup return
-//!   `Result<_, Common::Enum>` so a provider that cannot answer surfaces its
-//!   error rather than an empty result.
-
-// File: Common/Source/LanguageFeature/LanguageFeatureProviderRegistry.rs
-// Role: Defines the abstract service trait for managing and invoking all
-// language       feature providers. This serves as the central contract for all
-// language       intelligence capabilities.
-// Responsibilities:
-//   - Provide a contract for registering and unregistering providers.
-//   - Define the invocation signature for every language feature (e.g., hover,
-
-//     completion).
+//! - Does not choose which provider answers a request, cache results or own
+//!   registration state: the implementation holds the handles and dispatches.
+//! - Nothing at this level: abstract trait only; implementations own the
+//!   provider map and its error text.
 
 use async_trait::async_trait;
 use serde_json::Value;
@@ -38,10 +35,9 @@ use super::DTO::{
 };
 use crate::{Environment, Error::Common};
 
-/// An abstract service contract for an environment component that can register,
-
-/// unregister, and invoke all types of language feature providers (e.g., for
-/// completions, hovers, definitions).
+/// An abstract service contract for an environment component that can
+/// register, unregister, and invoke all types of language feature providers
+/// (e.g., for completions, hovers, definitions).
 /// By consolidating all features into a single registry, we avoid the need for
 /// dozens of separate provider traits, simplifying the overall architecture.
 #[async_trait]
@@ -81,8 +77,9 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	/// * `Handle`: The unique handle of the provider registration to remove.
 	async fn UnregisterProvider(&self, Handle:u32) -> Result<(), Common::Enum>;
 
-	// --- Invocation Methods (sorted alphabetically) ---
+	// --- Invocation Methods ---
 
+	/// Provides code actions for a document range or selection.
 	async fn ProvideCodeActions(
 		&self,
 
@@ -95,12 +92,14 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		ContextDTO:Value,
 	) -> Result<Option<Value /* CodeActionListDTO */>, Common::Enum>;
 
+	/// Provides code lenses for the given document.
 	async fn ProvideCodeLenses(
 		&self,
 
 		DocumentURI:Url,
 	) -> Result<Option<Value /* CodeLensListDTO */>, Common::Enum>;
 
+	/// Provides completion items at the given position.
 	async fn ProvideCompletions(
 		&self,
 
@@ -113,6 +112,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		CancellationTokenValue:Option<Value>,
 	) -> Result<Option<CompletionList::Struct>, Common::Enum>;
 
+	/// Provides go-to-definition locations at the given position.
 	async fn ProvideDefinition(
 		&self,
 
@@ -121,6 +121,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		PositionDTO:Position::Struct,
 	) -> Result<Option<Vec<Location::Struct>>, Common::Enum>;
 
+	/// Provides whole-document formatting edits.
 	async fn ProvideDocumentFormattingEdits(
 		&self,
 
@@ -130,6 +131,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		OptionsDTO:Value,
 	) -> Result<Option<Vec<TextEdit::Struct>>, Common::Enum>;
 
+	/// Provides document highlights for the symbol at the given position.
 	async fn ProvideDocumentHighlights(
 		&self,
 
@@ -138,12 +140,14 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		PositionDTO:Position::Struct,
 	) -> Result<Option<Value /* Vec<DocumentHighlightDTO> */>, Common::Enum>;
 
+	/// Provides document links for the given document.
 	async fn ProvideDocumentLinks(
 		&self,
 
 		DocumentURI:Url,
 	) -> Result<Option<Value /* LinksListDTO */>, Common::Enum>;
 
+	/// Provides formatting edits for a range of a document.
 	async fn ProvideDocumentRangeFormattingEdits(
 		&self,
 
@@ -156,6 +160,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		OptionsDTO:Value,
 	) -> Result<Option<Vec<TextEdit::Struct>>, Common::Enum>;
 
+	/// Provides hover information at the given position.
 	async fn ProvideHover(
 		&self,
 
@@ -164,6 +169,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		PositionDTO:Position::Struct,
 	) -> Result<Option<HoverResult::Struct>, Common::Enum>;
 
+	/// Provides reference locations for the symbol at the given position.
 	async fn ProvideReferences(
 		&self,
 
@@ -175,6 +181,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		ContextDTO:Value,
 	) -> Result<Option<Vec<Location::Struct>>, Common::Enum>;
 
+	/// Prepares a rename at the given position.
 	async fn PrepareRename(
 		&self,
 
@@ -259,9 +266,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	) -> Result<Option<Value /* Vec<TypeHierarchyItemDTO> */>, Common::Enum>;
 
 	/// Prepares a call hierarchy session at the given position.
-	/// Returns the root `CallHierarchyItem` or `None` if the provider
-	/// has no hierarchy at that location. This is the entry point call;
-	/// Mountain must issue this before requesting incoming/outgoing calls.
+	/// Returns the root items as `Vec<CallHierarchyItemDTO>` (inside a
+	/// `Value`), or `None` if the provider has no hierarchy at that location.
+	/// This is the entry point call; callers must issue it before requesting
+	/// incoming or outgoing calls.
 	async fn PrepareCallHierarchy(
 		&self,
 
@@ -271,7 +279,8 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	) -> Result<Option<Value /* Vec<CallHierarchyItemDTO> */>, Common::Enum>;
 
 	/// Prepares a type hierarchy session at the given position.
-	/// Returns the root `TypeHierarchyItem` or `None`.
+	/// Returns the root items as `Vec<TypeHierarchyItemDTO>` (inside a
+	/// `Value`), or `None`.
 	async fn PrepareTypeHierarchy(
 		&self,
 

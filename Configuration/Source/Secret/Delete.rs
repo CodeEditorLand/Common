@@ -1,20 +1,19 @@
 //! # Secret::Delete: remove a secret
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! An `Action::Struct` that, when executed, deletes a secret from the host's
-//! secure storage (e.g., the OS keychain).
+//! - `Fn(ExtensionIdentifier, Key) -> Action::Struct<...>`: create an effect
+//!   that deletes the secret stored under `Key` in `ExtensionIdentifier`'s
+//!   namespace through `Provider::Trait`, resolving to `()`.
+//! - `MUST` name both the extension and the key: no wildcard delete exists
+//!   (mechanism: both are required `String` parameters).
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! An extension that is removed must take its credentials with it. One effect
-//! removes the entry by its namespace and key.
-//!
-//! ## What it refuses
-//!
-//! - A wildcard delete: the extension and key are both required.
-//!
-//! Exports: `Fn`.
+//! - Nothing locally: `Provider::DeleteSecret` returns its own error through
+//!   `Common::Enum`.
+//! - Does not report whether the key existed: `DeleteSecret` resolves to `()`
+//!   either way (mechanism: return type).
 
 use std::sync::Arc;
 

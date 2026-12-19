@@ -1,24 +1,26 @@
 //! # Search: the workspace-search contract
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The abstract service contract for an environment component that can perform
-//! high-performance text and file searches across the workspace.
+//! - `Trait: Environment::Trait + Send + Sync`: the abstract service contract
+//!   for performing text searches across the workspace.
+//! - `TextSearch(QueryValue, OptionsValue) -> Result<Value, Common::Enum>`:
+//!   returns a JSON array of `FileMatchDTO`s.
+//! - `MUST NOT` name a concrete walker, index or remote service: the contract
+//!   carries the query and options only (mechanism: the method takes opaque
+//!   `Value`s).
+//! - Refuses a failed search: the host's `Common::Enum` is propagated
+//!   (mechanism: `Result`).
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! Search is the one operation whose implementation is a performance decision
-//! (`grep-searcher`, an index, a remote service). The contract keeps that
-//! decision out of every caller.
+//! - Does not define the `FileMatchDTO` shape or the query and options schema:
+//!   the DTOs cross the wire as `Value`.
+//! - Nothing at this level: abstract trait only; implementations own the engine
+//!   and its errors.
 //!
-//! ## What it refuses
-//!
-//! - A concrete walker: the contract names the query and the options, not the
-//!   engine.
-//! - A reshaped result: the matches cross the wire as the DTO the caller
-//!   expects.
-//!
-//! Exports: `Trait`.
+//! Because: the search implementation (`grep-searcher`, an index, a remote
+//! service) is a performance decision that stays out of every caller.
 
 use async_trait::async_trait;
 use serde_json::Value;
@@ -26,7 +28,7 @@ use serde_json::Value;
 use crate::{Environment, Error::Common};
 
 /// An abstract service contract for an environment component that can perform
-/// high-performance text and file searches across the workspace.
+/// text searches across the workspace.
 #[async_trait]
 pub trait Trait: Environment::Trait + Send + Sync {
 	/// Performs a text search across all workspace folders.

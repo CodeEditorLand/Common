@@ -1,15 +1,14 @@
-//! # TextEditDTO
+//! # LanguageFeature::DTO::TextEdit: a range and its replacement text
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! A serializable text edit, analogous to `vscode.TextEdit`: the range to
-//! replace and the new text. The building block for formatting and workspace
-//! edits.
+//! - `Struct`: serializable text edit analogous to `vscode.TextEdit`, with
+//!   camelCase wire keys.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing at this level: it is a serializable data struct; the applier owns
-//!   range validation.
+//! - Nothing at this level: serializable data struct; the applier owns range
+//!   validation.
 
 use serde::{Deserialize, Serialize};
 

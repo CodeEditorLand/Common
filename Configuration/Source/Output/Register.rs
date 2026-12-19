@@ -1,12 +1,15 @@
 //! # Output::Register: create a channel
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Declarative `Action::Struct` that registers a new output channel through
-//! `Output::Manager::Trait`, resolving to its identifier; the host owns the
-//! buffer from that point on.
+//! - `Fn(Name, LanguageIdentifier) -> Action::Struct<...>`: create an effect
+//!   that registers a channel named `Name` through `Manager::Trait`, resolving
+//!   to the identifier the host returns.
+//! - `MUST NOT` allocate the identifier or the buffer locally: the host owns
+//!   both and returns the `String` identifier (mechanism: `Result<String,
+//!   Common::Enum>`).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
 //! - Nothing locally: `Manager.RegisterChannel` returns its own error through
 //!   `Common::Enum`.

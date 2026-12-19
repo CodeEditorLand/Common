@@ -1,12 +1,14 @@
-//! # ProvideDocumentFormatting Effect
+//! # LanguageFeature::ProvideDocumentFormatting: request document formatting edits
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Declarative `Action::Struct` that requests document formatting edits for a
-//! document URI and options from the `Registry::Trait` capability, resolving
-//! to `Option<Vec<TextEdit::Struct>>`.
+//! - `Fn(DocumentURI, OptionsDTO) -> Action::Struct<...>`: create an effect
+//!   that requests formatting edits for `DocumentURI` with `OptionsDTO` from
+//!   `Registry::Trait`, resolving to `Option<Vec<TextEdit::Struct>>`.
+//! - `MUST NOT` validate formatting options locally; the effect forwards them
+//!   to `Registry::ProvideDocumentFormattingEdits`.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
 //! - Nothing locally: `ProvideDocumentFormattingEdits` returns its own error
 //!   through `Common::Enum`.

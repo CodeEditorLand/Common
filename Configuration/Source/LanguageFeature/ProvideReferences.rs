@@ -1,12 +1,15 @@
-//! # ProvideReferences Effect
+//! # LanguageFeature::ProvideReferences: request reference locations
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Declarative `Action::Struct` that requests reference locations for a
-//! position and context from the `Registry::Trait` capability, resolving to
-//! `Option<Vec<Location::Struct>>`.
+//! - `Fn(DocumentURI, PositionDTO, ContextDTO) -> Action::Struct<...>`: create
+//!   an effect that requests reference locations at `PositionDTO` with
+//!   `ContextDTO` from `Registry::Trait`, resolving to
+//!   `Option<Vec<Location::Struct>>`.
+//! - `MUST NOT` inspect the document locally; the effect forwards every
+//!   argument to `Registry::ProvideReferences`.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
 //! - Nothing locally: `ProvideReferences` returns its own error through
 //!   `Common::Enum`.

@@ -1,20 +1,20 @@
 //! # Secret::Store: write a secret
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! An `Action::Struct` that, when executed, stores a secret in the host's
-//! secure storage (e.g., the OS keychain).
+//! - `Fn(ExtensionIdentifier, Key, Value) -> Action::Struct<...>`: create an
+//!   effect that stores `Value` under `Key` in `ExtensionIdentifier`'s
+//!   namespace through `Provider::Trait`, resolving to `()`.
+//! - `MUST` carry the extension namespace, the key and the value: the host
+//!   decides where the secret lives (mechanism: all three are required
+//!   parameters).
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! Writing a credential is a host operation. One effect carries the extension
-//! namespace, the key and the value, and the host decides where it lives.
-//!
-//! ## What it refuses
-//!
-//! - A plaintext fallback: the contract names secure storage only.
-//!
-//! Exports: `Fn`.
+//! - Nothing locally: `Provider::StoreSecret` returns its own error through
+//!   `Common::Enum`.
+//! - Does not guarantee a plaintext fallback or any storage format: the
+//!   provider owns the backend.
 
 use std::sync::Arc;
 
