@@ -234,7 +234,7 @@ mod Test {
 	/// used `traceID` / `spanID` and a schema-validating collector would drop
 	/// them.
 	#[test]
-	fn UsesTheOtlpFieldNames() {
+	fn UsesTheOTLPFieldNames() {
 		let Span = Span("ipc:request", &[]);
 
 		assert_eq!(Span["traceId"], "trace");
