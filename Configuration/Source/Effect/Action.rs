@@ -104,7 +104,7 @@ pub mod Once {
 
 		#[test]
 		fn ExecutesOnce() {
-			let Action = Struct::<u32, String, u32>New(Box::new(|Value| {
+			let Action = Struct::<u32, String, u32>::New(Box::new(|Value| {
 				Box::pin(async move { Ok(Value + 1) })
 			}));
 
@@ -130,7 +130,7 @@ pub mod Once {
 			let Owned = Payload(Arc::clone(&Drops));
 
 			let Action =
-				Struct::<(), String, usize>New(Box::new(move |_| {
+				Struct::<(), String, usize>::New(Box::new(move |_| {
 					let Owned = Owned;
 
 					Box::pin(async move {
