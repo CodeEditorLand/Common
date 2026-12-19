@@ -2,9 +2,23 @@ import type Interface from "../Interface/Access.js";
 import type Data from "../Interface/Data.js";
 
 /**
+ * # Common/TypeScript/Function/Access.ts: decrypts a stored payload and returns one view of it.
+ *
  * @module Access
  *
+ * ## Contract
+ *
+ * - `default(Key, Identifier, KV, View) -> Promise<unknown>`: reads `{ Vector, Data }` as JSON from `KV.get(Identifier, { type: "json" })`, decrypts `Data` with `Key` and `Vector` through `./Decrypt.js`, parses the JSON, and returns its `View` property.
+ * - `Uint8ArrayFromObject` (named re-export): the default export of `./Uint8ArrayFromObject.js`, loaded by top-level `await import`.
+ * - Refuses nothing: any failure is caught by an empty `catch` and resolves `undefined` (mechanism: `try/catch`).
+ *
+ * ## Limits
+ *
+ * - Returns `undefined` on a missing entry, decrypt failure, malformed JSON, or absent `View`; no error is reported.
+ * - Does not validate `Vector`/`Data` beyond the `satisfies unknown as Data` cast; `Key ?? ""` substitutes an empty key when `Key` is `undefined`.
  */
+
+/** Returns the decrypted `View` property, or `undefined` when any step fails. */
 export default (async (...[Key, Identifier, { get }, View]) => {
 	try {
 		const { Vector, Data } = (await get(Identifier, {
@@ -29,5 +43,6 @@ export default (async (...[Key, Identifier, { get }, View]) => {
 	}
 }) satisfies Interface as Interface;
 
+/** Re-exported byte-map converter used to turn `Vector` and `Data` into bytes. */
 export const { default: Uint8ArrayFromObject } =
 	await import("./Uint8ArrayFromObject.js");

@@ -1,16 +1,22 @@
 //! # Build: bundler-facing build metadata shared across Elements
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `Define` is the build-time define vocabulary (the esbuild/Vite `define`
-//! table) that Wind, Sky and Cocoon all substitute. It lives here so the
-//! bundlers cannot drift: `Maintain Codegen Sync` mirrors it to
-//! `Element/Wind/Source/Configuration/Defines.ts` with the resolver the
-//! bundlers call.
+//! - Declares `Define`, the table of build-time defines that Wind, Sky and
+//!   Cocoon all substitute.
+//! - `MUST` keep `Define::Table` and
+//!   `Element/Wind/Source/Configuration/Defines.ts` in step:
+//!   `Define::tests::DefineMirrorAgrees` asserts every row and the row count.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - A define kind outside `Dev` / `Build` / `Env`: the resolver derives only
-//!   those three.
+//! - Nothing at this level: declaration file; `Build::Define` owns the table
+//!   and the three derivation kinds.
+//! - Does not mirror the table itself: `Maintain Codegen Sync` writes the
+//!   TypeScript mirror and its `ResolveDefines` function.
+//!
+//! Because: three bundlers read the same defines, so one table in Common keeps
+//! them from drifting.
 
+/// The build-time define vocabulary the bundlers substitute.
 pub mod Define;

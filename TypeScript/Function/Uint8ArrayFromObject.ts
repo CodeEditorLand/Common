@@ -1,20 +1,27 @@
 import type Interface from "../Interface/Uint8ArrayFromObject.js";
 
 /**
+ * # Common/TypeScript/Function/Uint8ArrayFromObject.ts: lossless conversion of a byte-index object to `Uint8Array`.
+ *
  * @module Uint8ArrayFromObject
  *
- * Convert a JSON object whose keys are byte indices into a `Uint8Array`.
+ * ## Contract
  *
- * The conversion is lossless or it refuses. A sparse key set, a non-canonical
- * numeric key and a value outside 0..255 each throw, because the previous
- * implementation silently compacted or coerced them:
+ * - `default(Object) -> Promise<Uint8Array>`: converts a JSON object whose keys are byte indices into a `Uint8Array` whose length is the input's entry count.
+ * - `MUST` be dense and canonical: every key is an integer in `0..Length-1` whose `String(Index) === Key`, and every value is an integer in `0..255`.
+ * - Refuses a sparse key, a non-canonical key (`"00"`, `" 0"`), a non-integer or out-of-range index, and a non-byte value: throws `RangeError` (mechanism: explicit `RangeError` checks).
+ * - `MUST` be lossless: each byte is written at its own index, with no compaction or clamping.
  *
- *   `{ 0: 7, 2: 9 }`          became `[7, 9]`      - the gap at 1 was lost
- *   `{ 0: 256, 1: -1 }`       became `[0, 255]`    - the values were clamped
+ * ## Limits
  *
- * Both of those inputs reach a byte payload, so a silent answer is worse than
- * a refusal.
+ * - Accepts only own enumerable string-keyed entries; inherited properties and symbol keys are ignored.
+ * - An empty object yields an empty `Uint8Array`.
+ * - The async signature is for interface conformance only; the body has no `await`.
+ *
+ * Because: a silent answer reaches a byte payload, so refusal beats compaction (`{ 0: 7, 2: 9 }` -> `[7, 9]`) or clamping (`{ 0: 256, 1: -1 }` -> `[0, 255]`).
  */
+
+/** Converts a dense canonical byte-index object into a `Uint8Array`. */
 export default (async (...[_Object]) => {
 	const Entries = Object.entries(_Object as Record<string, unknown>);
 

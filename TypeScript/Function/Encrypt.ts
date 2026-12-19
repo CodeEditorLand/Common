@@ -1,9 +1,23 @@
 import type Interface from "../Interface/Encrypt.js";
 
 /**
+ * # Common/TypeScript/Function/Encrypt.ts: AES-GCM encryption of a JSON payload.
+ *
  * @module Encrypt
  *
+ * ## Contract
+ *
+ * - `default(Data, Key) -> Promise<{ Data: Uint8Array, Vector: Uint8Array }>`: generates a random 12-byte `Vector`, JSON-stringifies `Data`, and encrypts it with AES-GCM (`tagLength: 128`) using a key imported from JWK `{ alg: "A256GCM", ext: true, k: Key, kty: "oct" }`.
+ * - Refuses a bad `Key`: `crypto.subtle.importKey` rejects and the returned promise rejects with it (mechanism: rejected `Promise`).
+ *
+ * ## Limits
+ *
+ * - Does not catch errors; circular or non-JSON-serializable `Data` rejects through `JSON.stringify`.
+ * - `Key` is passed as `k` without a `?? ""` fallback; an `undefined` key rejects.
+ * - Obtains `crypto` from `@cloudflare/workers-types/experimental` via dynamic `import`.
  */
+
+/** Encrypts `Data` as JSON and returns the ciphertext with its initialization vector. */
 export default (async (...[Data, Key]) => {
 	const Vector = (
 		await import("@cloudflare/workers-types/experimental")

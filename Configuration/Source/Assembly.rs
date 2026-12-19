@@ -1,19 +1,21 @@
 //! # Common::Assembly: the Common Element's Composite assembly
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The `Composite::Assembly` for Common: the materials it implements and the
-//! provider keys it requires and provides.
+//! - `Connective::Element_Assembly!` declares the `Common` assembly: eleven
+//!   materials, `Requires: ["clock"]` and `Provides: ["contracts"]`.
+//! - `MUST` keep every material's `Operation` inside its `Division`: the macro
+//!   asserts it at compile time (`const _: () = assert!(...)`).
+//! - Refuses a duplicate material or key edge when the graph is folded
+//!   (mechanism: `Graph() -> Result<Connective, String>`).
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! Every Element is an assembly over Materials. Naming them here lets the
-//! backplane fold Common into the same graph as every other Element.
+//! - Does not implement a material: it names the Division/Operation pair and
+//!   leaves the body to the material's context.
 //!
-//! ## What it refuses
-//!
-//! - A material whose Operation is outside its Division.
-//! - An assembly with an unnamed material or a duplicate key.
+//! Because: naming the materials here lets the backplane fold Common into the
+//! same graph as every other Element.
 
 Connective::Element_Assembly! {
 	Name: "Common",

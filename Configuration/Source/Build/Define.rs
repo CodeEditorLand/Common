@@ -1,30 +1,30 @@
 //! # Build::Define: the build-time define vocabulary
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The esbuild/Vite `define` table the JavaScript bundlers share: Wind's
-//! `Configuration/ESBuild/Config/TargetConfig`, Sky's `astro.config` and
-//! Cocoon's bootstrap config. Each row is `(Define, Env, Default, Kind)`:
-//! `Define` is the identifier the bundler substitutes (`__DEV__`,
-//! `import.meta.env.Beam`); `Env` the environment variable that supplies the
-//! value; `Default` the fallback when the variable is unset; `Kind` how the
-//! value is derived:
+//! - `Table: &[(&str, &str, &str, &str)]`: the `(Define, Env, Default, Kind)`
+//!   rows the JavaScript bundlers share; `Define` is the identifier the bundler
+//!   substitutes (`__DEV__`, `import.meta.env.Beam`), `Env` the variable that
+//!   supplies the value, `Default` the fallback, `Kind` the derivation.
+//! - `Kind` is one of `Dev` (`true` unless `NODE_ENV=production` and not
+//!   `TAURI_ENV_DEBUG=true`), `Build` (`DEVELOPMENT-`/`PRODUCTION-` plus
+//!   `Increment`) or `Env` (the JSON string of `Env[Env] ?? Default`); the
+//!   `ResolveDefines` function in the TypeScript mirror owns those derivations.
+//! - Refuses a fourth `Kind`: `DefineKind` in the mirror is the closed union
+//!   `Dev | Build | Env` (mechanism: TypeScript type).
+//! - `MUST` mirror this table into
+//!   `Element/Wind/Source/Configuration/Defines.ts`:
+//!   `tests::DefineMirrorAgrees` asserts every row and the row count.
 //!
-//! - `Dev` - `true` unless `NODE_ENV=production` (and not
-//!   `TAURI_ENV_DEBUG=true`),
-//! - `Build` - the `DEVELOPMENT-…`/`PRODUCTION-…` build id, suffixed with
-//!   `Increment` (the Rest tree digest) so two identical builds match,
-//! - `Env` - the JSON string of `Env[Env] ?? Default`.
+//! ## Limits
 //!
-//! `Maintain Codegen Sync` mirrors the table into
-//! `Element/Wind/Source/Configuration/Defines.ts` together with the
-//! `ResolveDefines` function the bundlers call; a bundler never hand-lists a
-//! define again.
+//! - Does not derive a value: `ResolveDefines` in Wind's `Defines.ts` does, and
+//!   a new kind is a change there first.
+//! - Does not run the drift check without a Wind sibling: `DefineMirrorAgrees`
+//!   returns early when `../Wind/Source/Configuration/Defines.ts` is absent.
 //!
-//! ## What it refuses
-//!
-//! - A define kind outside the three: the resolver has no branch for it, so a
-//!   new kind is a resolver change first.
+//! Because: `Maintain Codegen Sync` mirrors this table into the TypeScript
+//! file the bundlers call, so a bundler never hand-lists a define again.
 
 /// The build-time defines every bundler substitutes, in one table.
 pub const Table:&[(&str, &str, &str, &str)] = &[

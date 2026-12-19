@@ -1,15 +1,16 @@
-//! # Command Service
+//! # Command: the command service contract
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The module interface for the Command service contract: the `Executor`
-//! trait and the `Execute`, `GetAll`, `Register` and `Unregister`
-//! constructors; it declares the `Command` namespace and its children.
+//! - Declares `Execute`, `Executor`, `GetAll`, `Register` and `Unregister`.
+//! - `MUST NOT` open a second dispatch path: every effect in this context
+//!   reaches commands through `Executor::Trait`.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing at this level: it is a declaration file; `Command::Executor` owns
-//!   the command contract and its refusals.
+//! - Nothing at this level: declaration file; `Command::Executor` owns the
+//!   command contract and its refusals.
+//!
 //! Schema index: `Command` declares the `Command` namespace and its children.
 
 /// Effect constructor for executing a command by ID.
@@ -21,8 +22,8 @@ pub mod Executor;
 /// Effect constructor for retrieving all registered commands.
 pub mod GetAll;
 
-/// Effect constructor for registering a new command.
+/// Effect constructor for registering a sidecar-implemented command.
 pub mod Register;
 
-/// Effect constructor for unregistering an existing command.
+/// Effect constructor for unregistering a sidecar-registered command.
 pub mod Unregister;

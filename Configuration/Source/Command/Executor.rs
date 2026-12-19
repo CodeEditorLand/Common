@@ -1,28 +1,21 @@
 //! # Command::Executor: the command service contract
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The abstract service contract for an environment component that can execute
-//! and manage commands within the application. Implemented by the concrete
-//! `MountainEnvironment` to provide the core logic for the command palette and
-//! programmatic command execution. Handles both native commands implemented in
-//! Rust and proxied commands implemented in external sidecars.
+//! - `Trait: Environment::Trait + Send + Sync` declares `ExecuteCommand`,
+//!   `RegisterCommand`, `UnregisterCommand` and `GetAllCommands`; each returns
+//!   `Result<_, Common::Enum>`.
+//! - `MUST` route every command operation through these four methods: a native
+//!   Rust command and a sidecar-proxied command are both reached here
+//!   (mechanism: the trait is the only capability the `Command` effects
+//!   accept).
+//! - `MUST NOT` name a concrete host in the contract: the effects hold `Arc<dyn
+//!   Executor::Trait>` (mechanism: type).
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! A caller asks the environment for a capability, never for a concrete type.
-//! The command surface is one capability among many, so it is one trait: the
-//! effects in this context are generic over it and Mountain supplies the
-//! implementation.
-//!
-//! ## What it refuses
-//!
-//! - A concrete type in the contract: the trait names capabilities, not the
-//!   host that happens to provide them.
-//! - A second dispatch path: every effect below reaches commands through this
-//!   one contract.
-//!
-//! Exports: `Trait`.
+//! - Does not prescribe how commands are stored or dispatched, nor the shape of
+//!   a command's `Argument`; the implementation owns both.
 
 use async_trait::async_trait;
 use serde_json::Value;
@@ -31,20 +24,19 @@ use crate::{Environment, Error::Common};
 
 /// An abstract service contract for an environment component that can execute
 /// and manage commands within the application.
+///
+/// Implemented by `MountainEnvironment`, which owns the registry that serves
+/// the command palette and programmatic execution.
 #[async_trait]
 pub trait Trait: Environment::Trait + Send + Sync {
 	/// Executes a command with the given identifier and arguments.
 	///
-	/// # Parameters
+	/// `Argument` is a `serde_json::Value` holding the command's arguments.
 	///
-	/// * `CommandIdentifier`: The unique ID of the command to execute.
-	/// * `Argument`: A `serde_json::Value` containing the arguments for the
-	///   command.
+	/// # Errors
 	///
-	/// # Returns
-	///
-	/// A `Result` containing the command's return value as a
-	/// `serde_json::Value` on success, or a `Error::Common::Enum` on failure.
+	/// Returns `Common::Enum` when the command is unknown or fails during
+	/// execution.
 	async fn ExecuteCommand(
 		&self,
 
@@ -55,11 +47,12 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 	/// Registers a command that is implemented in an external sidecar process.
 	///
-	/// # Parameters
+	/// `SideCarIdentifier` names the sidecar where the command logic resides;
+	/// `CommandIdentifier` is the command's unique ID.
 	///
-	/// * `SideCarIdentifier`: The unique ID of the sidecar where the command
-	///   logic resides.
-	/// * `CommandIdentifier`: The unique ID of the command being registered.
+	/// # Errors
+	///
+	/// Returns `Common::Enum` when the host refuses the registration.
 	async fn RegisterCommand(
 		&self,
 
@@ -68,7 +61,14 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		CommandIdentifier:String,
 	) -> Result<(), Common::Enum>;
 
-	/// Unregisters a previously registered command.
+	/// Unregisters a command previously registered by a sidecar.
+	///
+	/// `SideCarIdentifier` names the sidecar that registered the command;
+	/// `CommandIdentifier` is the command's unique ID.
+	///
+	/// # Errors
+	///
+	/// Returns `Common::Enum` when the host refuses the removal.
 	async fn UnregisterCommand(
 		&self,
 
@@ -77,6 +77,11 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		CommandIdentifier:String,
 	) -> Result<(), Common::Enum>;
 
-	/// Retrieves a list of all currently registered command identifiers.
+	/// Retrieves the identifiers of all currently registered commands, native
+	/// and sidecar-proxied alike.
+	///
+	/// # Errors
+	///
+	/// Returns `Common::Enum` when the host cannot produce the list.
 	async fn GetAllCommands(&self) -> Result<Vec<String>, Common::Enum>;
 }

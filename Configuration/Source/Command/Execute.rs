@@ -1,22 +1,21 @@
 //! # Command::Execute: run a command by identifier
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! An `Action::Struct` that, when executed, runs a registered command by its
-//! unique identifier.
+//! - `Fn(CommandIdentifier, Argument) -> Action::Struct<Arc<dyn
+//!   Executor::Trait>, Common::Enum, Value>`: runs the command named by
+//!   `CommandIdentifier` with `Argument` and resolves with the command's return
+//!   value.
+//! - `MUST` pass `CommandIdentifier` through verbatim: the effect neither
+//!   translates nor invents a command name (mechanism: the `String` is
+//!   forwarded unchanged).
+//! - `MUST NOT` name a concrete executor: the capability is `Arc<dyn
+//!   Executor::Trait>` (mechanism: type).
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! The caller states what it wants done; the environment supplies the executor.
-//! The effect reaches the command surface through the `Executor` contract, so a
-//! native handler and a proxied sidecar handler are dispatched the same way.
-//!
-//! ## What it refuses
-//!
-//! - A concrete executor: the effect is generic over the capability.
-//! - An invented command name: the identifier is passed through verbatim.
-//!
-//! Exports: `Fn`.
+//! - Does not check that `CommandIdentifier` is registered; the host's
+//!   `ExecuteCommand` reports an unknown command as `Common::Enum`.
 
 use std::sync::Arc;
 
@@ -25,21 +24,12 @@ use serde_json::Value;
 use super::Executor;
 use crate::{Effect::Action, Error::Common};
 
-/// Creates an effect that, when executed, will run a command by its unique
-/// identifier.
+/// Creates an effect that runs the registered command named by
+/// `CommandIdentifier` (e.g. "FileSystem.ReadFile") with `Argument` and
+/// resolves with the command's return value.
 ///
-/// # Parameters
-///
-/// * `CommandIdentifier`: The unique ID of the command to execute (e.g.,
-///   "FileSystem.ReadFile").
-/// * `Argument`: A `serde_json::Value` containing the arguments for the
-///   command.
-///
-/// # Returns
-///
-/// An `Action::Struct` that resolves with the command's return value as a
-/// `serde_json::Value`, or a `Error::Common::Enum` if the command is not found
-/// or fails during execution.
+/// Resolves to `Common::Enum` when the host's `ExecuteCommand` reports an
+/// unknown command or a failed execution.
 pub fn Fn(
 	CommandIdentifier:String,
 
