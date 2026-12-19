@@ -14,7 +14,9 @@
 
 import { defineConfig } from "vitest/config";
 
-/** Vitest config: Node environment, explicit imports, tests under `tests/` only. */
+/**
+ * Vitest config: Node environment, explicit imports, tests under `tests/` only.
+ */
 export default defineConfig({
 	test: {
 		environment: "node",
