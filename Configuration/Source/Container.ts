@@ -1,12 +1,23 @@
 /**
- * Container - service token, registration, and DI layer.
+ * # Common/Configuration/Source/Container.ts: synchronous service-token container and DI layer.
  *
- * Replaces Effect-TS `Context.Tag`, `Layer`, and `Effect.gen` service lookups
- * with a simple symbol-keyed memoising container.
+ * ## Contract
  *
- * The container is synchronous by contract. A factory that returns a thenable
- * is a registration error, not something to await later: there is no async
- * `build`, and a half-started async factory is worse than a refusal.
+ * - `createToken<T>(name: string) -> ServiceToken<T>`: returns the process-global `Symbol.for("Land.Service.<name>")` token.
+ * - `createContainer() -> ServiceContainer`: registry with `register`, `registerAll`, `get`, `has`, `freeze`.
+ * - `get<T>(token) -> T`: resolves synchronously, memoises the factory result, and passes the container to the factory.
+ * - `createMutableContainer(base) -> ServiceContainer`: lazy per-token overrides; unoverridden tokens fall through to `base`.
+ * - `createLayer` / `createMockLayer` return `Layer<T>` records; the container does not consume them itself.
+ * - Identical re-registration (same factory reference) MUST be idempotent; a different factory MUST throw (mechanism: `register`).
+ * - Refuses an unregistered token, a resolution cycle, an unregistered declared dependency, a thenable factory result, and registration after `freeze()` (mechanism: `throw new Error` in `Resolve`/`register`).
+ * - `has` MUST NOT call the factory; `freeze()` MUST NOT stop resolution.
+ *
+ * ## Limits
+ *
+ * - Does not support async factories, scopes, disposal, or dependency-order guarantees beyond declared `deps` checks.
+ * - Does not validate declared dependencies at registration time; a missing dependency throws only on `get`.
+ * - On the mutable container, `register` always overwrites without conflict detection and clears only that token's cached instance, not dependents already resolved from it.
+ * - Does not make tokens private: `Symbol.for` shares one token per name across the process.
  */
 
 import { Async as AsyncNS, type Async } from "./EffectSmol.js";

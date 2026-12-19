@@ -1,9 +1,18 @@
 /**
- * Container - registration, resolution and failure rules.
+ * # Common/tests/Container.test.ts: registration, resolution, and failure rules for the container.
  *
- * Every case here is a rule the container states: identical registration is
- * idempotent, a conflicting one is refused, a cycle is named, a declared
- * dependency must exist, a thenable is refused, and `has` never constructs.
+ * ## Contract
+ *
+ * - Identical re-registration MUST be idempotent; a different factory MUST throw `/already/`.
+ * - `get` MUST throw `/cycle/` on a resolution cycle, `/unregistered dependency/` for a missing declared dependency, and `/thenable/` for a thenable factory result.
+ * - `freeze()` MUST refuse later registration (`/frozen/`) while resolution keeps working.
+ * - `has()` MUST report registration without calling the factory.
+ * - `createMutableContainer` MUST override lazily, resolve an override's declared dependency from the base, and fall through to the base for unoverridden tokens.
+ *
+ * ## Limits
+ *
+ * - Matches error messages by regex, not error types; message wording changes break these tests.
+ * - Does not test `createLayer`, `createMockLayer`, `registerAll`, frozen mutable containers, or `register` conflicts on the mutable container.
  */
 
 import { describe, expect, it } from "vitest";

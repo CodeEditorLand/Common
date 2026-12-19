@@ -1,8 +1,19 @@
 /**
- * Ref - reactive mutable state cell.
+ * # Common/Configuration/Source/Ref.ts: synchronous mutable state cell with change notifications.
  *
- * Replaces Effect-TS `Ref` and `SubscriptionRef` with a plain subscribe/notify
- * pattern. Synchronous mutations; async-iterable changes stream.
+ * ## Contract
+ *
+ * - `createRef<T>(initial: T) -> Ref<T>`: exposes `get()`, `set(value)`, `update(fn)`, `subscribe(listener) -> unsubscribe`, and `changes: AsyncIterable<T>`.
+ * - `set` and `update` MUST notify every subscriber synchronously after updating the stored value.
+ * - `changes` MUST yield values notified after the iterator is created, queueing them while `next()` is not pending.
+ * - `createSubscriptionRef` MUST be the same function as `createRef` (mechanism: direct alias).
+ *
+ * ## Limits
+ *
+ * - Does not emit the current value on subscribe or on iterator creation; `changes` never completes on its own.
+ * - Does not batch, deduplicate, or compare values: `set(x)` notifies even when `x` equals the stored value.
+ * - Does not resolve a pending `next()` promise when the iterator's `return()` is called, and a throwing listener interrupts remaining notifications.
+ * - `createSubscriptionRef` adds no behavior of its own.
  */
 
 export interface Ref<T> {

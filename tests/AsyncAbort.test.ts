@@ -1,9 +1,16 @@
 /**
- * Async cancellation contract.
+ * # Common/tests/AsyncAbort.test.ts: timeout and cancellation contract tests for `Async`.
  *
- * A timeout settles the returned value; it does not stop work already in
- * flight. Cancellation of the wait is `abortable`, and cancelling the work
- * itself needs the same signal passed into the operation.
+ * ## Contract
+ *
+ * - `Async.timeout(a, ms)` MUST settle `{ ok: false, error: { type: "Timeout" } }` when `a` is slower and MUST leave the underlying operation running.
+ * - `Async.abortable(a, signal)` MUST pass the result through when the signal never fires, settle `Aborted` when it fires while waiting, and settle `Aborted` immediately for an already-aborted signal.
+ * - `MUST` run under `vitest`, importing `Async` from `Configuration/Source/EffectSmol.ts`.
+ *
+ * ## Limits
+ *
+ * - Does not test cancellation of the underlying work, nor `Async.sleep`, `map`, `flatMap`, or `catch`.
+ * - Uses real timers (5-60 ms sleeps); pass/fail depends on wall-clock scheduling margins.
  */
 
 import { describe, expect, it } from "vitest";

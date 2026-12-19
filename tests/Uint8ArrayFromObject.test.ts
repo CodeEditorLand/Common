@@ -1,8 +1,16 @@
 /**
- * Uint8ArrayFromObject - lossless byte conversion.
+ * # Common/tests/Uint8ArrayFromObject.test.ts: lossless byte conversion contract tests.
  *
- * The old implementation compacted sparse keys and coerced out-of-range
- * values. Each case below is one of those silent changes, now a refusal.
+ * ## Contract
+ *
+ * - `Uint8ArrayFromObject({ 0: 7, 1: 9, 2: 255 }) -> Uint8Array` `[7, 9, 255]`; `{}` -> length `0`.
+ * - Refuses a sparse key set, a key set not starting at zero, a value above `255`, a negative value, a fractional value, a non-canonical numeric key, a non-numeric key, and a string value (mechanism: `RangeError` rejection).
+ * - `MUST` run under `vitest`, importing `TypeScript/Function/Uint8ArrayFromObject.ts`.
+ *
+ * ## Limits
+ *
+ * - Does not assert error message text, only the `RangeError` class.
+ * - Does not test nested objects, arrays, `null`, or non-integer numeric keys beyond `"00"` and `"a"`.
  */
 
 import { describe, expect, it } from "vitest";

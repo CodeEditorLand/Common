@@ -1,8 +1,17 @@
 /**
- * Errors - branded error factory helpers.
+ * # Common/Configuration/Source/Errors.ts: tagged discriminated-union error factories.
  *
- * Replaces Effect-TS `Data.TaggedError` with plain discriminated-union errors.
- * Call-sites pattern-match on `error.type` instead of `instanceof`.
+ * ## Contract
+ *
+ * - `makeError<E, R>(type, extra?) -> Tagged<E, R>`: returns `{ type, ...extra }`; errors are plain objects, not classes.
+ * - `Errors.notFound(id?)`, `Errors.timeout(ms)`, `Errors.stateLockPoisoned(context)`, `Errors.unhandled(message, cause?)` return the matching `Tagged` shapes.
+ * - Callers MUST discriminate on `error.type` (mechanism: literal `type` in each `Tagged` variant).
+ *
+ * ## Limits
+ *
+ * - Does not validate `extra` at runtime; the cast in `makeError` trusts `R`.
+ * - Does not capture stacks, subclass `Error`, or pass `instanceof Error`.
+ * - `Tagged` is structural: any object with the matching `type` literal is assignable.
  */
 
 export type Tagged<

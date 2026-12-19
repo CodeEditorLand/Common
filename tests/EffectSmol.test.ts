@@ -1,8 +1,20 @@
 /**
- * Phase T1 - EffectSmol runtime contract tests.
+ * # Common/tests/EffectSmol.test.ts: runtime contract tests for `Async`, container, `Ref`, `PubSub`, and `Result`.
  *
- * Gate: all assertions pass before Phase 1 migration begins.
- * Runner: vitest (add `vitest` to devDependencies and run `vitest run`).
+ * ## Contract
+ *
+ * - `Async` MUST round-trip `succeed`/`fail`, convert thrown errors from `from`/`try` to `UnhandledError`, and let `map` transform ok values while passing errors through.
+ * - `createToken` MUST return the same symbol for the same name and distinct symbols for different names; `get` MUST memoise and throw on unknown tokens; `freeze` MUST prevent registration; `registerAll` MUST wire multiple tokens; `createMockLayer` MUST register a mock factory.
+ * - `createRef` MUST return the initial value, apply `set`/`update`, and notify subscribers on `set` until unsubscribed.
+ * - `createPubSub` MUST fan out to all subscribers, stop after unsubscribe, and track `subscriberCount`.
+ * - `Ok`/`Err` MUST produce `AsyncOk`/`AsyncErr` shapes that `isOk`/`isErr` narrow.
+ * - `MUST` run under `vitest`, importing from `Configuration/Source/*`.
+ *
+ * ## Limits
+ *
+ * - Covers five modules, not only `EffectSmol`; `Async.timeout`, `abortable`, `flatMap`, `catch`, `Ref.changes`, and `Result.unwrap`/`unwrapErr` are not exercised.
+ * - Does not assert error messages or thrown types; it only checks shapes and truthiness.
+ * - Declares a local `ServiceToken<T>` type at the bottom to keep a type reference alive; the file is not a single-subject test module.
  */
 
 import { describe, expect, it } from "vitest";

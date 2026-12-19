@@ -1,8 +1,19 @@
 /**
- * Result - convenience wrappers over AsyncOk / AsyncErr.
+ * # Common/Configuration/Source/Result.ts: `Ok`/`Err` constructors and narrowing helpers for `Async` results.
  *
- * `Ok(v)` and `Err(type, cause?)` are short-hand constructors so call-sites
- * can return early without spelling out the full discriminated-union shape.
+ * ## Contract
+ *
+ * - `Ok<T>(value) -> AsyncOk<T>` and `Err<E>(type, cause?) -> AsyncErr<E>`: non-promise constructors matching `EffectSmol`'s shapes.
+ * - `isOk(result)` and `isErr(result)`: type guards on `result.ok`.
+ * - `unwrap(result) -> T`: returns `value`, or throws when `ok` is false.
+ * - `unwrapErr(result) -> { type, cause? }`: returns the error, or throws when `ok` is true.
+ * - Refuses an `Err` passed to `unwrap` and an `Ok` passed to `unwrapErr` (mechanism: `throw new Error`).
+ *
+ * ## Limits
+ *
+ * - Does not preserve a narrow error type in `unwrap` (`AsyncErr<string>` only); `isOk` widens `E` to `string`.
+ * - Does not wrap the thrown `unwrap`/`unwrapErr` errors as `AsyncErr`.
+ * - Duplicates the shapes from `Async.succeed`/`Async.fail`; it adds only guards and throws.
  */
 
 import type { AsyncErr, AsyncOk } from "./EffectSmol.js";
