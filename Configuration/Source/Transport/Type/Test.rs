@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - Proves `AsString` returns the four canonical spellings, `FromStr`
-//!   accepts them case-insensitively and refuses `"invalid"`, and the default
-//!   detector lists `gRPC`.
+//! - Proves `AsString` returns the four canonical spellings, `FromStr` accepts
+//!   them case-insensitively and refuses `"invalid"`, and the default detector
+//!   lists `gRPC`.
 //! - `MUST NOT` accept an invalid transport spelling: the parse test pins
 //!   `Err`.
 //!

@@ -6,8 +6,8 @@
 //!   `Details`.
 //! - `WithDetail(Key, Value) -> Self`: inserts one key-value pair into
 //!   `Details`.
-//! - `Display` renders the message, the debug form of `Code`, and every
-//!   detail pair as `key=value`.
+//! - `Display` renders the message, the debug form of `Code`, and every detail
+//!   pair as `key=value`.
 //!
 //! ## Limits
 //!

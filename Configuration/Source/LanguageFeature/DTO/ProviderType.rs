@@ -6,14 +6,14 @@
 //!   from `Completion = 0` to `SCMResourceGroup = 51`.
 //! - `MUST NOT` renumber a variant: Cocoon and Mountain both read the
 //!   discriminants as a wire contract.
-//! - `MUST` serialize `URIHandler` as `"UriHandler"` and `ExternalURIOpener`
-//!   as `"ExternalUriOpener"` (mechanism: serde `rename`).
+//! - `MUST` serialize `URIHandler` as `"UriHandler"` and `ExternalURIOpener` as
+//!   `"ExternalUriOpener"` (mechanism: serde `rename`).
 //! - Refuses an unknown discriminant (mechanism: serde enum deserialization).
 //!
 //! ## Limits
 //!
-//! - Nothing at this level: the registry owns provider-type matching;
-//!   `Display` prints the Rust variant name, not the wire name.
+//! - Nothing at this level: the registry owns provider-type matching; `Display`
+//!   prints the Rust variant name, not the wire name.
 
 use std::fmt;
 

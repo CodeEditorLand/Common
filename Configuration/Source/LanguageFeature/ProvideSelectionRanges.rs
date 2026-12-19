@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(DocumentURI, Positions) -> Action::Struct<...>`: create an effect
-//!   that requests selection ranges for `Positions` in `DocumentURI` from
+//! - `Fn(DocumentURI, Positions) -> Action::Struct<...>`: create an effect that
+//!   requests selection ranges for `Positions` in `DocumentURI` from
 //!   `Registry::Trait`, resolving to `Option<Value>`.
 //! - `MUST NOT` compute ranges locally; the effect forwards the URI and
 //!   positions to `Registry::ProvideSelectionRanges`.

@@ -3,8 +3,8 @@
 //! ## Contract
 //!
 //! - `Trait: Environment::Trait + Send + Sync` declares
-//!   `RegisterTestController(ControllerID, Label)` and
-//!   `RunTests(ControllerID, TestRunRequest)`.
+//!   `RegisterTestController(ControllerID, Label)` and `RunTests(ControllerID,
+//!   TestRunRequest)`.
 //! - `MUST` return `Common::Enum` on failure from both operations (mechanism:
 //!   `Result<_, Common::Enum>`).
 //!

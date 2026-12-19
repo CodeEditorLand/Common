@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Struct`: serializable completion request context with a `TriggerKind`
-//!   and an optional `TriggerCharacter`; camelCase wire keys.
+//! - `Struct`: serializable completion request context with a `TriggerKind` and
+//!   an optional `TriggerCharacter`; camelCase wire keys.
 //! - `TriggerKind::Enum`: trigger kind with wire discriminants
 //!   `TriggerCharacter = 1` and `Invoke = 2`.
 //! - `MUST NOT` emit `TriggerCharacter` when it is `None` (mechanism:
@@ -39,8 +39,8 @@ pub mod TriggerKind {
 	//!
 	//! - `Enum`: trigger kind with wire discriminants `TriggerCharacter = 1`
 	//!   and `Invoke = 2`.
-	//! - Refuses any discriminant other than the two named variants
-	//!   (mechanism: serde enum deserialization).
+	//! - Refuses any discriminant other than the two named variants (mechanism:
+	//!   serde enum deserialization).
 	//!
 	//! ## Limits
 	//!

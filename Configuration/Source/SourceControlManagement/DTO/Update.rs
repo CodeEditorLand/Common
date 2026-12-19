@@ -2,10 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Struct`: the serializable update of a source control provider's
-//!   top-level properties: optional `ProviderHandle`, `InputBoxValue`,
-//!   `InputBoxPlaceholder`, `CommitTemplate`, `AcceptInputCommand` and
-//!   `Count`.
+//! - `Struct`: the serializable update of a source control provider's top-level
+//!   properties: optional `ProviderHandle`, `InputBoxValue`,
+//!   `InputBoxPlaceholder`, `CommitTemplate`, `AcceptInputCommand` and `Count`.
 //! - `MUST` serialize the fields `camelCase` and omit every field that is
 //!   `None` (mechanism: `#[serde(rename_all = "camelCase")]` and
 //!   `#[serde(skip_serializing_if = "Option::is_none")]`).
@@ -14,8 +13,8 @@
 //!
 //! - Does not validate the handle, the badge count or the command: the source
 //!   control provider owns update validation.
-//! - `AcceptInputCommand` is an opaque JSON value; this file does not model
-//!   the command shape.
+//! - `AcceptInputCommand` is an opaque JSON value; this file does not model the
+//!   command shape.
 
 use serde::{Deserialize, Serialize};
 

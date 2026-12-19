@@ -7,9 +7,9 @@
 //!   Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, ()>`: builds an
 //!   effect that calls `Provider::Trait::ApplyDocumentChanges` with all six
 //!   arguments.
-//! - `MUST` name the document version after the change:
-//!   `NewVersionIdentifier` is a required parameter (mechanism: `Fn`
-//!   signature and `ApplyDocumentChanges`).
+//! - `MUST` name the document version after the change: `NewVersionIdentifier`
+//!   is a required parameter (mechanism: `Fn` signature and
+//!   `ApplyDocumentChanges`).
 //!
 //! ## Limits
 //!

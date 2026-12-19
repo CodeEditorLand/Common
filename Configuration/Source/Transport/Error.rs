@@ -9,8 +9,7 @@
 //!   matching field.
 //! - `IsRetryable() -> bool` and `RetryDelayMilliseconds() -> u64` delegate to
 //!   `Strategy::Code::Enum`; they do not inspect the message or source.
-//! - `FullMessage() -> String`: renders the message plus every populated
-//!   field.
+//! - `FullMessage() -> String`: renders the message plus every populated field.
 //! - `MUST NOT` assume `Clone` preserves `Source`: cloning drops the boxed
 //!   cause (`Source` becomes `None`).
 //! - `MUST NOT` assume equality compares `Source`: `PartialEq`/`Eq` compare

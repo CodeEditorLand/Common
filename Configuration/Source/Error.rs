@@ -25,17 +25,17 @@ pub mod Common {
 	//!   secret, serialization and catch-all categories, each variant carrying
 	//!   its message through `#[error(...)]`.
 	//! - `Enum::FromStandardIOError(IOError: std::io::Error, Path: PathBuf,
-	//!   OperationContext: &str) -> Self`: maps `NotFound`,
-	//!   `PermissionDenied` and `AlreadyExists` to their dedicated filesystem
-	//!   variants and every other `ErrorKind` to `FileSystemIO`.
+	//!   OperationContext: &str) -> Self`: maps `NotFound`, `PermissionDenied`
+	//!   and `AlreadyExists` to their dedicated filesystem variants and every
+	//!   other `ErrorKind` to `FileSystemIO`.
 	//! - `From<serde_json::Error>` produces `SerializationError`;
 	//!   `From<tauri::Error>` produces `UserInterfaceInteraction`.
 	//!
 	//! ## Limits
 	//!
-	//! - Does not preserve the underlying `std::io::Error`,
-	//!   `serde_json::Error` or `tauri::Error`: conversions keep only the
-	//!   formatted message (`to_string()`) and do not chain a source.
+	//! - Does not preserve the underlying `std::io::Error`, `serde_json::Error`
+	//!   or `tauri::Error`: conversions keep only the formatted message
+	//!   (`to_string()`) and do not chain a source.
 	//! - Does not classify every `std::io::ErrorKind` individually: only
 	//!   `NotFound`, `PermissionDenied` and `AlreadyExists` have dedicated
 	//!   variants.

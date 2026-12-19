@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Enum` names the elementary values `Unknown` (0), `File` (1),
-//!   `Directory` (2) and `SymbolicLink` (64), matching VS Code's bit values.
+//! - `Enum` names the elementary values `Unknown` (0), `File` (1), `Directory`
+//!   (2) and `SymbolicLink` (64), matching VS Code's bit values.
 //! - `Enum::FromRaw(Value: u8) -> Option<Self>` maps a raw value to its named
 //!   variant (mechanism: `match`).
 //! - `Bits::Struct` gives the raw `u8` checked meaning, including combined
@@ -13,8 +13,8 @@
 //!
 //! ## Limits
 //!
-//! - Does not validate the numeric wire field `Stat::Struct::FileType`;
-//!   callers read combined values through `Bits::Struct`.
+//! - Does not validate the numeric wire field `Stat::Struct::FileType`; callers
+//!   read combined values through `Bits::Struct`.
 //!
 //! Because: the enum can only name the four elementary values, so the
 //! combined bitmask needs its own type rather than a wider enum.
@@ -27,14 +27,13 @@ pub mod Bits {
 	//! ## Contract
 	//!
 	//! - `Struct(Value: u8)`: a checked view of VS Code's bit values; `File`
-	//!   and `Directory` are mutually exclusive and `SymbolicLink` is
-	//!   additive, so a link to a file is `65` and a link to a directory is
-	//!   `66`.
+	//!   and `Directory` are mutually exclusive and `SymbolicLink` is additive,
+	//!   so a link to a file is `65` and a link to a directory is `66`.
 	//! - `Contains(&self, Flag: u8) -> bool`: `Unknown` matches only `0`; any
 	//!   other flag tests that every bit is set (mechanism: `match`).
 	//! - `IsAdmissible(&self) -> bool`: admits `0`, `File`, `Directory` and
-	//!   either base with `SymbolicLink`; refuses both base bits or any
-	//!   unknown bit (mechanism: `match`).
+	//!   either base with `SymbolicLink`; refuses both base bits or any unknown
+	//!   bit (mechanism: `match`).
 	//! - `MUST NOT` renumber the enum: the wire field `Stat::Struct::FileType`
 	//!   stays a raw `u8`.
 	//!

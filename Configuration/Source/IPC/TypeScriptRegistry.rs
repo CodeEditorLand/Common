@@ -17,8 +17,8 @@
 //!   against source already in hand, honouring declared aliases.
 //! - `MUST NOT` report a read failure as agreement: an unreadable mirror is
 //!   `Outcome::NotEvaluated`, never `Outcome::Agree`.
-//! - Refuses a comment as a table entry: comments are stripped before the
-//!   scan, so quoted wire strings in prose are not counted (mechanism:
+//! - Refuses a comment as a table entry: comments are stripped before the scan,
+//!   so quoted wire strings in prose are not counted (mechanism:
 //!   `StripTypeScriptComments`).
 //! - Refuses a phantom entry from the type tail: the `as const` suffix is cut
 //!   before the body is read (mechanism: `RegistryBody`).

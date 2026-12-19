@@ -6,8 +6,8 @@
 //!   Arc<dyn Provider::Trait>, Common::Enum, Value>`: builds an effect that
 //!   parses `OverridesValue` into `Overrides::Struct` and calls
 //!   `Provider::Trait::GetConfigurationValue(Section, Overrides)`.
-//! - `MUST` parse the overrides before invoking the capability (mechanism:
-//!   `?` on the parse `Result`).
+//! - `MUST` parse the overrides before invoking the capability (mechanism: `?`
+//!   on the parse `Result`).
 //! - Refuses an `OverridesValue` that is not a valid `Overrides::Struct`:
 //!   returns `Common::Enum::InvalidArgument` naming `OverridesValue` and the
 //!   parse error (mechanism: `serde_json::from_value` + `map_err`).

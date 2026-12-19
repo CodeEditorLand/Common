@@ -19,8 +19,8 @@ pub mod Target {
 	//! - `Enum` names every service target reachable across the IPC boundary,
 	//!   mirroring VS Code's `MainContext`/`ExtHostContext`.
 	//! - `AsStr(&self) -> &'static str` returns the declared wire prefix;
-	//!   `Name`, `All`, `Display` and `GetTargetPrefix` expose the
-	//!   identifier, order, display and `String` prefix.
+	//!   `Name`, `All`, `Display` and `GetTargetPrefix` expose the identifier,
+	//!   order, display and `String` prefix.
 	//! - `MUST NOT` derive the prefix from the Rust spelling: the mapping is an
 	//!   explicit table (mechanism: `DefineTargets!` table).
 	//! - Refuses a duplicate wire prefix: two targets would route to each

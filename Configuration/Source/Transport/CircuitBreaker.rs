@@ -4,8 +4,9 @@
 //!
 //! - `Struct::New(Configuration)`, `IsClosed()`, `RecordSuccess()` and
 //!   `RecordFailure()` track consecutive failures for one transport.
-//! - `MUST` open the circuit once `FailureCount >= Configuration.FailureThreshold`
-//!   (mechanism: comparison in `RecordFailure`).
+//! - `MUST` open the circuit once `FailureCount >=
+//!   Configuration.FailureThreshold` (mechanism: comparison in
+//!   `RecordFailure`).
 //! - `MUST` reset `FailureCount` to `0` and close on `RecordSuccess`.
 //! - Refuses requests while open: `IsClosed` returns `false` once `IsOpen` is
 //!   set; the transport layer decides what to do with that state.
@@ -34,17 +35,17 @@ pub mod Configuration {
 	//!
 	//! ## Contract
 	//!
-	//! - `Struct` holds `FailureThreshold` (default `5`), `ResetTimeout` (default
-	//!   60 s) and `SuccessThreshold` (default `2`).
+	//! - `Struct` holds `FailureThreshold` (default `5`), `ResetTimeout`
+	//!   (default 60 s) and `SuccessThreshold` (default `2`).
 	//! - `From<&Transport::Config::Struct>` projects `FailureThreshold` and
-	//!   `ResetTimeout` from the shared configuration and keeps `SuccessThreshold`
-	//!   at its default (mechanism: `From` impl).
+	//!   `ResetTimeout` from the shared configuration and keeps
+	//!   `SuccessThreshold` at its default (mechanism: `From` impl).
 	//!
 	//! ## Limits
 	//!
 	//! - The breaker enforces only `FailureThreshold`; `ResetTimeout` and
-	//!   `SuccessThreshold` are carried but not consulted by the breaker's current
-	//!   state machine.
+	//!   `SuccessThreshold` are carried but not consulted by the breaker's
+	//!   current state machine.
 
 	use std::time::Duration;
 
@@ -54,8 +55,8 @@ pub mod Configuration {
 		/// Number of consecutive failures before the circuit opens.
 		pub FailureThreshold:u32,
 
-		/// Duration to wait before transitioning to half-open (not consulted by
-		/// the breaker's current state machine).
+		/// Duration to wait before transitioning to half-open (not consulted
+		/// by the breaker's current state machine).
 		pub ResetTimeout:Duration,
 
 		/// Successful requests in half-open state required to close the

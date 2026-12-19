@@ -2,13 +2,14 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(Tier::Enum)`: stores `Tier` in `Client::TierStatic`, builds the PostHog
-//!   client from `Allowed::Cached::Fn` when `Allowed::PostHog::Fn()` is `true`,
-//!   stores it in `Client::Static` and emits the session-start event.
+//! - `Fn(Tier::Enum)`: stores `Tier` in `Client::TierStatic`, builds the
+//!   PostHog client from `Allowed::Cached::Fn` when `Allowed::PostHog::Fn()` is
+//!   `true`, stores it in `Client::Static` and emits the session-start event.
 //! - `MUST NOT` emit when `Allowed::PostHog::Fn()` is `false` (mechanism: early
 //!   `return`).
 //! - Refuses a client that fails to build when `ClientOptionsBuilder::build`
-//!   returns `Err` (mechanism: `Connective::Recover!` returns early via `Miss`).
+//!   returns `Err` (mechanism: `Connective::Recover!` returns early via
+//!   `Miss`).
 //!
 //! ## Limits
 //!

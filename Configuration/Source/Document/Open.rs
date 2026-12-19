@@ -2,10 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(URIComponentsDTO: Value, LanguageIdentifier: Option<String>,
-//!   Content: Option<String>) -> Action::Struct<Arc<dyn Provider::Trait>,
-//!   Common::Enum, Url>`: builds an effect that calls
-//!   `Provider::Trait::OpenDocument` with all three arguments.
+//! - `Fn(URIComponentsDTO: Value, LanguageIdentifier: Option<String>, Content:
+//!   Option<String>) -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum,
+//!   Url>`: builds an effect that calls `Provider::Trait::OpenDocument` with
+//!   all three arguments.
 //! - `MUST` return the canonical `Url` of the opened document (mechanism:
 //!   return type `Url` from `Provider::Trait::OpenDocument`).
 //!

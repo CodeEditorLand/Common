@@ -11,8 +11,7 @@
 //!
 //! - Test-only module (`#[cfg(test)]`); no runtime code.
 //! - Preserves test identities `RoundTrip`, `RejectsMalformed`,
-//!   `RejectsAllZeroIdentifiers`, `RejectsUppercaseHex`,
-//!   `SamplesOnTheLowBit`.
+//!   `RejectsAllZeroIdentifiers`, `RejectsUppercaseHex`, `SamplesOnTheLowBit`.
 
 use super::{Build, Parse};
 

@@ -2,20 +2,20 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(Key: String, OverridesValue: Value) -> Action::Struct<
-//!   Arc<dyn Inspector::Trait>, Common::Enum, Option<InspectResult::Struct>>`:
-//!   builds an effect that parses `OverridesValue` into `Overrides::Struct`
-//!   and calls `Inspector::Trait::InspectConfigurationValue(Key, Overrides)`.
-//! - `MUST` parse the overrides before invoking the capability (mechanism:
-//!   `?` on the parse `Result`).
+//! - `Fn(Key: String, OverridesValue: Value) -> Action::Struct< Arc<dyn
+//!   Inspector::Trait>, Common::Enum, Option<InspectResult::Struct>>`: builds
+//!   an effect that parses `OverridesValue` into `Overrides::Struct` and calls
+//!   `Inspector::Trait::InspectConfigurationValue(Key, Overrides)`.
+//! - `MUST` parse the overrides before invoking the capability (mechanism: `?`
+//!   on the parse `Result`).
 //! - Refuses an `OverridesValue` that is not a valid `Overrides::Struct`:
 //!   returns `Common::Enum::InvalidArgument` naming `OverridesValue` and the
 //!   parse error (mechanism: `serde_json::from_value` + `map_err`).
 //!
 //! ## Limits
 //!
-//! - Does not resolve the key or its precedence itself: `Inspector::Trait`
-//!   owns the per-scope breakdown.
+//! - Does not resolve the key or its precedence itself: `Inspector::Trait` owns
+//!   the per-scope breakdown.
 //! - Does not distinguish a missing key from an inspection that found none
 //!   beyond the `Option` returned by the capability.
 

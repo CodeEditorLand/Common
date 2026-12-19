@@ -4,8 +4,8 @@
 //!
 //! - Declares `Clear`, `GetAll`, `Manager` and `Set`.
 //! - `MUST NOT` add a second diagnostic store: every effect in this context
-//!   reaches diagnostics through `Manager::Trait` (mechanism: each effect
-//!   takes `Arc<dyn Manager::Trait>`).
+//!   reaches diagnostics through `Manager::Trait` (mechanism: each effect takes
+//!   `Arc<dyn Manager::Trait>`).
 //!
 //! ## Limits
 //!

@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Struct`: serializable zero-based `LineNumber` and `Column` position,
-//!   with camelCase wire keys.
+//! - `Struct`: serializable zero-based `LineNumber` and `Column` position, with
+//!   camelCase wire keys.
 //! - `Coordinate::FromUtf16(Line, Column) -> Option<u32>`: convert a UTF-16
 //!   code-unit column to a UTF-8 byte column.
 //! - `Coordinate::FromUtf8(Line, Column) -> Option<u32>`: convert a UTF-8 byte
@@ -15,8 +15,8 @@
 //!
 //! ## Limits
 //!
-//! - The caller supplies the line; splitting a document into lines and
-//!   handling `\r\n` are outside the column conversion.
+//! - The caller supplies the line; splitting a document into lines and handling
+//!   `\r\n` are outside the column conversion.
 //! - Nothing at the struct level: serializable data struct; `Coordinate` owns
 //!   the column checks.
 

@@ -3,15 +3,15 @@
 //! ## Contract
 //!
 //! - `Trait: Environment::Trait + Send + Sync` declares
-//!   `SendNotificationToSideCar(&self, SideCarIdentifier: String,
-//!   Method: String, Parameters: Value) -> Result<(), Common::Enum>` and
+//!   `SendNotificationToSideCar(&self, SideCarIdentifier: String, Method:
+//!   String, Parameters: Value) -> Result<(), Common::Enum>` and
 //!   `SendRequestToSideCar(&self, SideCarIdentifier: String, Method: String,
 //!   Parameters: Value, TimeoutMilliseconds: u64) -> Result<Value,
 //!   Common::Enum>`.
 //! - `MUST` forward `Method` verbatim; the contract does not rename it
 //!   (mechanism: `Method: String` passed through).
-//! - `MUST NOT` name a concrete transport: the contract names a sidecar and
-//!   a method, not a channel (mechanism: trait bound).
+//! - `MUST NOT` name a concrete transport: the contract names a sidecar and a
+//!   method, not a channel (mechanism: trait bound).
 //! - Refuses a failed call with `Common::Enum` (mechanism: `Result`).
 //!
 //! ## Limits

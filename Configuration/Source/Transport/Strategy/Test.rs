@@ -10,8 +10,7 @@
 //! ## Limits
 //!
 //! - Test-only; it covers `Code::Enum` predicates, not metrics recording.
-//! - Test identities: `TestRetryableErrorCodes`,
-//!   `TestErrorRecommendedDelays`.
+//! - Test identities: `TestRetryableErrorCodes`, `TestErrorRecommendedDelays`.
 
 use super::Code;
 

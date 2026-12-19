@@ -2,19 +2,18 @@
 //!
 //! ## Contract
 //!
-//! - `Trait: Environment::Trait + Send + Sync` declares
-//!   `ReadFile(&self, Path: &PathBuf) -> Result<Vec<u8>, Common::Enum>`,
-//!   `StatFile(&self, Path: &PathBuf) -> Result<Stat::Struct, Common::Enum>`
-//!   and `ReadDirectory(&self, Path: &PathBuf) ->
-//!   Result<Vec<(String, Type::Enum)>, Common::Enum>`.
+//! - `Trait: Environment::Trait + Send + Sync` declares `ReadFile(&self, Path:
+//!   &PathBuf) -> Result<Vec<u8>, Common::Enum>`, `StatFile(&self, Path:
+//!   &PathBuf) -> Result<Stat::Struct, Common::Enum>` and `ReadDirectory(&self,
+//!   Path: &PathBuf) -> Result<Vec<(String, Type::Enum)>, Common::Enum>`.
 //! - `MUST NOT` name a concrete host: the contract depends only on
 //!   `Environment::Trait` (mechanism: trait bound).
 //! - Refuses a failed operation with `Common::Enum` (mechanism: `Result`).
 //!
 //! ## Limits
 //!
-//! - Does not implement the operations, resolve paths or decode file
-//!   contents; implementations own them.
+//! - Does not implement the operations, resolve paths or decode file contents;
+//!   implementations own them.
 
 use std::path::PathBuf;
 

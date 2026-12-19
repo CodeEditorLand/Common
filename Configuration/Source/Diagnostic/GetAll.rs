@@ -11,8 +11,8 @@
 //!
 //! ## Limits
 //!
-//! - Does not guarantee the result's array shape or ordering:
-//!   `Manager::Trait` owns the encoding.
+//! - Does not guarantee the result's array shape or ordering: `Manager::Trait`
+//!   owns the encoding.
 //! - Does not validate `ResourceURIFilterOption`; the manager decodes it.
 
 use std::sync::Arc;

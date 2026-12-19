@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Struct` carries `FileType: u8`, `CreationTime: u64`,
-//!   `ModificationTime: u64`, `Size: u64` and `Permissions: Option<u32>`,
-//!   serialised `camelCase` (mechanism: `serde` rename).
+//! - `Struct` carries `FileType: u8`, `CreationTime: u64`, `ModificationTime:
+//!   u64`, `Size: u64` and `Permissions: Option<u32>`, serialised `camelCase`
+//!   (mechanism: `serde` rename).
 //! - `Mapping::Field` maps every field to its native counterpart, unit and
 //!   `Loss`; `Mapping::Obligations` states the consumer obligations.
 //! - `MUST NOT` coerce values: `Mapping` records the `MAX_SAFE_INTEGER` and

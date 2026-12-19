@@ -2,8 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - Schema index: declares the `DTO` namespace and its child DTO modules
-//!   only.
+//! - Schema index: declares the `DTO` namespace and its child DTO modules only.
 //! - `MUST NOT` define items here; each child owns its serializable shape and
 //!   refusals.
 //!

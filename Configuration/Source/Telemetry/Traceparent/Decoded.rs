@@ -3,8 +3,8 @@
 //! ## Contract
 //!
 //! - `Struct` carries the `TraceID`, `ParentSpanID` and `Sampled` flag of one
-//!   parsed header; the receiver opens a child span linked to
-//!   `(TraceID, ParentSpanID)`.
+//!   parsed header; the receiver opens a child span linked to `(TraceID,
+//!   ParentSpanID)`.
 //!
 //! ## Limits
 //!

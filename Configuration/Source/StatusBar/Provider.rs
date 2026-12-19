@@ -2,17 +2,16 @@
 //!
 //! ## Contract
 //!
-//! - `SetStatusBarEntry(Entry: Struct) -> Result<(), Common::Enum>`: creates
-//!   or updates the entry named by `Entry.EntryIdentifier`.
+//! - `SetStatusBarEntry(Entry: Struct) -> Result<(), Common::Enum>`: creates or
+//!   updates the entry named by `Entry.EntryIdentifier`.
 //! - `DisposeStatusBarEntry(EntryIdentifier) -> Result<(), Common::Enum>`:
 //!   removes the entry from the UI.
 //! - `SetStatusBarMessage(MessageIdentifier, Text) -> Result<(),
 //!   Common::Enum>`: shows a temporary message.
 //! - `DisposeStatusBarMessage(MessageIdentifier) -> Result<(), Common::Enum>`:
 //!   removes the temporary message.
-//! - `ProvideTooltip(EntryIdentifier) -> Result<Option<Value>,
-//!   Common::Enum>`: reverse call that asks the extension host for a dynamic
-//!   tooltip.
+//! - `ProvideTooltip(EntryIdentifier) -> Result<Option<Value>, Common::Enum>`:
+//!   reverse call that asks the extension host for a dynamic tooltip.
 //! - `MUST` key entries by `EntryIdentifier` and messages by
 //!   `MessageIdentifier` (mechanism: the identifier argument of each method).
 //!

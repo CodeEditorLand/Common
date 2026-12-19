@@ -2,25 +2,25 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(Name, StartNano, EndNano, Attributes)`: when `Allowed::OTLP::Fn()`
-//!   is `true`, resolves the tier (`Client::TierStatic`, fallback `common`)
-//!   and delegates one span to `Console::Telemetry::Span_Gated` with its gate
+//! - `Fn(Name, StartNano, EndNano, Attributes)`: when `Allowed::OTLP::Fn()` is
+//!   `true`, resolves the tier (`Client::TierStatic`, fallback `common`) and
+//!   delegates one span to `Console::Telemetry::Span_Gated` with its gate
 //!   forced open.
 //! - `MUST NOT` emit when `Allowed::OTLP::Fn()` is `false` (mechanism: early
 //!   `return`).
-//! - `MUST` pass no error to the exporter, so the span status is `Unset`
-//!   (code 0) (mechanism: the `None` error argument).
+//! - `MUST` pass no error to the exporter, so the span status is `Unset` (code
+//!   0) (mechanism: the `None` error argument).
 //! - `Payload(...) -> String`: builds the OTLP JSON body for one span:
 //!   `resourceSpans` with `service.name` `land-editor-<Tier>`,
 //!   `service.version` from `CARGO_PKG_VERSION`, `land.tier`, scope
 //!   `land.<Tier>`, and one span with `kind` 1, status code 0 and the OTLP
-//!   field names `traceId` and `spanId` (mechanism: `serde_json::json!`
-//!   escapes every string).
+//!   field names `traceId` and `spanId` (mechanism: `serde_json::json!` escapes
+//!   every string).
 //!
 //! ## Limits
 //!
-//! - `Payload` is private and exercised only by the test module: `Fn` does
-//!   not call it, because emission goes through `Console::Telemetry::Span_Gated`.
+//! - `Payload` is private and exercised only by the test module: `Fn` does not
+//!   call it, because emission goes through `Console::Telemetry::Span_Gated`.
 //! - Does not consult `Available::Static` or `Endpoint::Fn`: the breaker flag
 //!   and the endpoint splitter are not on the emit path.
 //! - Fire-and-forget: no delivery guarantee and no result returned.

@@ -4,7 +4,8 @@
 //!
 //! - `Fn(DocumentURI, RangeOrSelectionDTO, ContextDTO) -> Action::Struct<...>`:
 //!   create an effect that requests code actions for a document range or
-//!   selection and context from `Registry::Trait`, resolving to `Option<Value>`.
+//!   selection and context from `Registry::Trait`, resolving to
+//!   `Option<Value>`.
 //! - `MUST NOT` validate the range, selection or context locally; the effect
 //!   forwards them to `Registry::ProvideCodeActions`.
 //!

@@ -10,9 +10,8 @@
 //! - `MUST` treat an unset boolean variable as its fallback and a set but
 //!   unrecognised value as `false`, never as the fallback (mechanism:
 //!   `ReadBool` and `ParseBool`).
-//! - Refuses an unrecognised switch value by reading it as `false`
-//!   (mechanism: `ParseBool` returns `None` and `ReadBool` maps `None` to
-//!   `false`).
+//! - Refuses an unrecognised switch value by reading it as `false` (mechanism:
+//!   `ParseBool` returns `None` and `ReadBool` maps `None` to `false`).
 //!
 //! ## Limits
 //!

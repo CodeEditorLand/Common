@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(SideCarIdentifier: String) -> Action::Struct<Arc<dyn
-//!   Provider::Trait>, Common::Enum, ()>`: wraps `Notify::Fn` with
-//!   `"$InitialHandshake"` and `Value::Null`.
+//! - `Fn(SideCarIdentifier: String) -> Action::Struct<Arc<dyn Provider::Trait>,
+//!   Common::Enum, ()>`: wraps `Notify::Fn` with `"$InitialHandshake"` and
+//!   `Value::Null`.
 //! - `MUST NOT` await a response: the handshake is a notification (mechanism:
 //!   `Notify::Fn` calls `SendNotificationToSideCar`).
 //!

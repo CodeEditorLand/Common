@@ -5,8 +5,8 @@
 //! - `Enum` names the transport mechanism: `gRPC`, `IPC`, `WASM` or `Unknown`.
 //! - `AsString() -> &'static str` returns `"gRPC"`, `"IPC"`, `"WASM"` or
 //!   `"unknown"`; `Display` writes the same string.
-//! - `FromStr::from_str` accepts those spellings case-insensitively and
-//!   refuses an unrecognised spelling with an `anyhow::Error` naming the input
+//! - `FromStr::from_str` accepts those spellings case-insensitively and refuses
+//!   an unrecognised spelling with an `anyhow::Error` naming the input
 //!   (mechanism: `match` + `Err`).
 //! - Declares `Default`, `Detector` and `Test`.
 //!

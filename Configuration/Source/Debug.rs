@@ -13,10 +13,10 @@
 //!
 //! ## Limits
 //!
-//! - Does not define the DAP command set or validate `Command`,
-//!   `Configuration` or `Arguments`; implementations own them.
-//! - Does not store session state itself: `StartDebugging` returns a session
-//!   ID string and later calls name it.
+//! - Does not define the DAP command set or validate `Command`, `Configuration`
+//!   or `Arguments`; implementations own them.
+//! - Does not store session state itself: `StartDebugging` returns a session ID
+//!   string and later calls name it.
 
 use async_trait::async_trait;
 use serde_json::Value;

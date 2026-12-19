@@ -6,8 +6,8 @@
 //!   `InspectConfigurationValue(&self, Key: String, Overrides:
 //!   Overrides::Struct) -> Result<Option<InspectResult::Struct>,
 //!   Common::Enum>`.
-//! - `MUST` report every relevant scope and the effective value in the
-//!   returned `InspectResult::Struct`.
+//! - `MUST` report every relevant scope and the effective value in the returned
+//!   `InspectResult::Struct`.
 //! - `MUST` return `None` for a key absent from every source, not an empty
 //!   record (mechanism: `Option<InspectResult::Struct>` return type).
 //! - Refuses an inspection failure with `Common::Enum` (mechanism: `Result`).

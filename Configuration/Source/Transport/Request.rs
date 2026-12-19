@@ -12,13 +12,13 @@
 //! - `Validate() -> Result<(), String>`: refuses an empty `Method`, an empty
 //!   `CorrelationIdentifier` when present, a non-numeric or zero `timeout_ms`,
 //!   and a non-numeric `priority` (mechanism: `Result`).
-//! - `MUST NOT` treat a present but unparseable `timeout_ms` as "no
-//!   deadline": `Validate` rejects it.
+//! - `MUST NOT` treat a present but unparseable `timeout_ms` as "no deadline":
+//!   `Validate` rejects it.
 //!
 //! ## Limits
 //!
-//! - No protocol-level method syntax is checked; dot notation is a
-//!   convention, not a validated grammar.
+//! - No protocol-level method syntax is checked; dot notation is a convention,
+//!   not a validated grammar.
 //! - Metadata keys other than `timeout_ms` and `priority` are not validated.
 //! - Nothing at this level: it is a plain data struct; `Validate` and the
 //!   transport own checking a request's consistency.
@@ -217,9 +217,9 @@ pub mod Test {
 	//! ## Contract
 	//!
 	//! - Proves `New` fills a correlation id and timestamp and leaves payload,
-	//!   metadata and hint empty; builder setters round-trip; `Validate` accepts
-	//!   a valid request and refuses an empty method, empty correlation id,
-	//!   malformed/zero `timeout_ms` and malformed `priority`.
+	//!   metadata and hint empty; builder setters round-trip; `Validate`
+	//!   accepts a valid request and refuses an empty method, empty correlation
+	//!   id, malformed/zero `timeout_ms` and malformed `priority`.
 	//! - `MUST NOT` accept a malformed or zero deadline: the refusal tests pin
 	//!   that `Validate` returns `Err`.
 	//!

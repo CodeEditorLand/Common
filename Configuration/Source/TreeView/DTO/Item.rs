@@ -14,8 +14,8 @@
 //! - `Label`, `Tooltip`, `Command`, `ResourceURI`, `Icon`, `ThemeIcon` and
 //!   `CheckboxState` are untyped JSON `Value`; their internal shape is not
 //!   checked here.
-//! - No validation of handles, URIs or collapsible-state values; the tree
-//!   view host owns rendering and validation.
+//! - No validation of handles, URIs or collapsible-state values; the tree view
+//!   host owns rendering and validation.
 
 use serde::{Deserialize, Serialize};
 use serde_json::Value;

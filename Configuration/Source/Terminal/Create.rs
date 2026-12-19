@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(OptionsValue) -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, Value>`:
-//!   builds an effect that calls `Provider::Trait::CreateTerminal` with the
-//!   options when executed.
+//! - `Fn(OptionsValue) -> Action::Struct<Arc<dyn Provider::Trait>,
+//!   Common::Enum, Value>`: builds an effect that calls
+//!   `Provider::Trait::CreateTerminal` with the options when executed.
 //! - `MUST` pass `OptionsValue` through verbatim to the capability (mechanism:
 //!   the same `Value` is cloned into the closure).
 //!

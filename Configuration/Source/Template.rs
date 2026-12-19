@@ -6,8 +6,8 @@
 //!   parsed value or a cloned string from a string-keyed metadata map.
 //! - `Require_Argument(Value, Name, Reason)`: returns the value or
 //!   `Error::Common::Enum::InvalidArgument` naming the argument and reason.
-//! - Refuses a shape whose fold fails at the shape's name span (mechanism:
-//!   `L!` expansion); `C!` has only these three arms.
+//! - Refuses a shape whose fold fails at the shape's name span (mechanism: `L!`
+//!   expansion); `C!` has only these three arms.
 //!
 //! ## Limits
 //!

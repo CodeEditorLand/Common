@@ -3,10 +3,9 @@
 //! ## Contract
 //!
 //! - `Fn(TargetSideCarIdentifier: String, CallData: Value) ->
-//!   Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, Value>`:
-//!   extracts a string `Method` and optional `Parameters` from `CallData`
-//!   and calls `Provider::Trait::SendRequestToSideCar` with a 30000 ms
-//!   timeout.
+//!   Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, Value>`: extracts a
+//!   string `Method` and optional `Parameters` from `CallData` and calls
+//!   `Provider::Trait::SendRequestToSideCar` with a 30000 ms timeout.
 //! - `MUST` forward `Method` verbatim and default missing `Parameters` to
 //!   `Value::Null` (mechanism: `C!` `Key`/`Null`).
 //! - Refuses a `CallData` without a string `Method`: `C!` returns an
@@ -14,8 +13,8 @@
 //!
 //! ## Limits
 //!
-//! - Does not validate `Parameters` or make the 30000 ms timeout
-//!   configurable; `Provider::Trait` owns the call and its error.
+//! - Does not validate `Parameters` or make the 30000 ms timeout configurable;
+//!   `Provider::Trait` owns the call and its error.
 
 use std::sync::Arc;
 

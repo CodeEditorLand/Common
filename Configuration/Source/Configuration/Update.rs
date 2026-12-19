@@ -8,8 +8,8 @@
 //!   `TargetAsU32` into `Target::Enum` and `OverridesValue` into
 //!   `Overrides::Struct`, then calls
 //!   `Provider::Trait::UpdateConfigurationValue`.
-//! - `MUST` parse both arguments before invoking the capability (mechanism:
-//!   `?` on each parse `Result`).
+//! - `MUST` parse both arguments before invoking the capability (mechanism: `?`
+//!   on each parse `Result`).
 //! - Refuses a `TargetAsU32` that does not decode into `Target::Enum`: returns
 //!   `Common::Enum::InvalidArgument` naming `Target` and the parse error
 //!   (mechanism: `serde_json::from_value` + `map_err`).
@@ -19,10 +19,9 @@
 //!
 //! ## Limits
 //!
-//! - Does not validate `Key` or `ValueToSet`; `Provider::Trait` owns the
-//!   write.
-//! - Does not decode the target by a numeric cast: decoding uses
-//!   `serde_json`'s derived enum representation for `Target::Enum`.
+//! - Does not validate `Key` or `ValueToSet`; `Provider::Trait` owns the write.
+//! - Does not decode the target by a numeric cast: decoding uses `serde_json`'s
+//!   derived enum representation for `Target::Enum`.
 
 use std::sync::Arc;
 

@@ -12,8 +12,8 @@
 //!   Common::Enum>`: applies the `DTO::GroupUpdate` state to one group.
 //! - `RegisterInputBox(ProviderHandle, InputBoxData) -> Result<(),
 //!   Common::Enum>`: sets the `DTO::InputBox` state for the provider.
-//! - `MUST` allocate the provider handle in the host and return it: the
-//!   handle is an output, not an input (mechanism: `Result<u32, _>`).
+//! - `MUST` allocate the provider handle in the host and return it: the handle
+//!   is an output, not an input (mechanism: `Result<u32, _>`).
 //!
 //! ## Limits
 //!

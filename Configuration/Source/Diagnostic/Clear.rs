@@ -5,9 +5,9 @@
 //! - `Fn(Owner: String) -> Action::Struct<Arc<dyn Manager::Trait>,
 //!   Common::Enum, ()>`: builds an effect that calls
 //!   `Manager::Trait::ClearDiagnostics(Owner)`.
-//! - `MUST` clear the owner's whole set, not an individual marker
-//!   (mechanism: `ClearDiagnostics` takes only `Owner`, with no resource or
-//!   marker selector).
+//! - `MUST` clear the owner's whole set, not an individual marker (mechanism:
+//!   `ClearDiagnostics` takes only `Owner`, with no resource or marker
+//!   selector).
 //!
 //! ## Limits
 //!

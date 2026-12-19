@@ -6,10 +6,10 @@
 //!   `GetConfigurationValue(&self, Section: Option<String>, Overrides:
 //!   Overrides::Struct) -> Result<Value, Common::Enum>` and
 //!   `UpdateConfigurationValue(&self, Key: String, ValueToSet: Value, Target:
-//!   Target::Enum, Overrides: Overrides::Struct, ScopeToLanguage:
-//!   Option<bool>) -> Result<(), Common::Enum>`.
-//! - `MUST` return the final merged value across all sources for a read, not
-//!   a single source (mechanism: the read takes only a section and overrides,
+//!   Target::Enum, Overrides: Overrides::Struct, ScopeToLanguage: Option<bool>)
+//!   -> Result<(), Common::Enum>`.
+//! - `MUST` return the final merged value across all sources for a read, not a
+//!   single source (mechanism: the read takes only a section and overrides,
 //!   with no source selector).
 //! - `MUST` name the write scope with `Target::Enum`, never a guessed target
 //!   (mechanism: `Target` parameter type).

@@ -2,14 +2,14 @@
 //!
 //! ## Contract
 //!
-//! - `Table: &[(&str, &str)]` holds `(Channel, Methods JSON)` rows for
-//!   channels the workbench calls that have no Mountain handler.
+//! - `Table: &[(&str, &str)]` holds `(Channel, Methods JSON)` rows for channels
+//!   the workbench calls that have no Mountain handler.
 //! - `MUST` encode `undefined` as `{"__Stub":"Undefined"}` and a settled
 //!   Promise as `{"__Stub":"Resolved","Value":...}` (mechanism: documented JSON
 //!   sentinel convention).
 //! - `MUST` keep every row mirrored in
-//!   `Element/Wind/Source/IPC/ChannelStubMap.ts` (mechanism:
-//!   `StubMirrorAgrees` test).
+//!   `Element/Wind/Source/IPC/ChannelStubMap.ts` (mechanism: `StubMirrorAgrees`
+//!   test).
 //!
 //! ## Limits
 //!

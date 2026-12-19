@@ -2,10 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - `Trait: Environment::Trait + Send + Sync` declares
-//!   `RegisterWatcher(&self, Handle: String, Root: PathBuf, IsRecursive: bool,
-//!   Pattern: Option<String>) -> Result<(), Common::Enum>` and
-//!   `UnregisterWatcher(&self, Handle: String) -> Result<(), Common::Enum>`.
+//! - `Trait: Environment::Trait + Send + Sync` declares `RegisterWatcher(&self,
+//!   Handle: String, Root: PathBuf, IsRecursive: bool, Pattern: Option<String>)
+//!   -> Result<(), Common::Enum>` and `UnregisterWatcher(&self, Handle: String)
+//!   -> Result<(), Common::Enum>`.
 //! - `MUST` echo the caller's `Handle` in every emitted event so the host can
 //!   route events to the right subscriber (mechanism: `Handle: String` passed
 //!   through).

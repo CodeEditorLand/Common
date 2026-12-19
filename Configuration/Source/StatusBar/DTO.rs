@@ -7,11 +7,11 @@
 //!   `Text`, `Tooltip`, `HasTooltipProvider`, `Command`, `Color`,
 //!   `BackgroundColor`, `IsAlignedLeft`, `Priority` and
 //!   `AccessibilityInformation`.
-//! - `MUST` serialize the fields `camelCase` and omit every `Option` field
-//!   that is `None` (mechanism: `#[serde(rename_all = "camelCase")]` and
+//! - `MUST` serialize the fields `camelCase` and omit every `Option` field that
+//!   is `None` (mechanism: `#[serde(rename_all = "camelCase")]` and
 //!   `#[serde(skip_serializing_if = "Option::is_none")]`).
-//! - `MUST` always serialize `HasTooltipProvider` and `IsAlignedLeft`: both
-//!   are plain `bool` fields with no skip attribute.
+//! - `MUST` always serialize `HasTooltipProvider` and `IsAlignedLeft`: both are
+//!   plain `bool` fields with no skip attribute.
 //!
 //! ## Limits
 //!

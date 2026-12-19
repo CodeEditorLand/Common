@@ -6,11 +6,11 @@
 //!   `Name`, `AsStr`, `All`, `Display` and `FromStr` implementations.
 //! - `Enum::Priority(&self) -> Priority::Enum` maps a channel to its Echo
 //!   scheduler lane (`High` user action, `Low` background, `Normal` rest).
-//! - `Enum::All() -> &'static [Self]` returns the variants in declaration
-//!   order (mechanism: `DefineChannels!` macro).
+//! - `Enum::All() -> &'static [Self]` returns the variants in declaration order
+//!   (mechanism: `DefineChannels!` macro).
 //! - `MUST` keep every wire unique (mechanism: `UniqueWireStrings` test).
-//! - Refuses an unknown wire string: `FromStr` returns `Err(String)` naming
-//!   the wire (mechanism: `match` in `FromStr`).
+//! - Refuses an unknown wire string: `FromStr` returns `Err(String)` naming the
+//!   wire (mechanism: `match` in `FromStr`).
 //!
 //! ## Limits
 //!
@@ -1157,8 +1157,8 @@ pub mod Priority {
 ///
 /// ## Contract
 ///
-/// - `Alias: &[(&str, &str)]` maps a VS Code IPC channel id to a Mountain
-///   wire prefix that differs from the channel id.
+/// - `Alias: &[(&str, &str)]` maps a VS Code IPC channel id to a Mountain wire
+///   prefix that differs from the channel id.
 /// - `Predicate: &[&str]` names prefixes Mountain matches with a
 ///   `starts_with("prefix:")` predicate instead of a literal wire.
 /// - `MUST` keep both tables mirrored in

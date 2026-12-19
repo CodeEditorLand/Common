@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Trait::Now() -> Type` returns the current timestamp in microseconds
-//!   since the Unix epoch.
+//! - `Trait::Now() -> Type` returns the current timestamp in microseconds since
+//!   the Unix epoch.
 //!
 //! ## Limits
 //!

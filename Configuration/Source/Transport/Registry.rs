@@ -3,14 +3,14 @@
 //! ## Contract
 //!
 //! - `Register(Name, Transport) -> Result<(), Error::Struct>`: stores an
-//!   instance; re-registering the same `Arc` under the same name is
-//!   idempotent; a different instance under a taken name is refused with
-//!   `InvalidRequest` (mechanism: `Arc::ptr_eq` + `Result`).
+//!   instance; re-registering the same `Arc` under the same name is idempotent;
+//!   a different instance under a taken name is refused with `InvalidRequest`
+//!   (mechanism: `Arc::ptr_eq` + `Result`).
 //! - `Unregister(Name) -> Result<(), Error::Struct>`: removes a transport;
-//!   refuses an unknown name with `NotFound` (mechanism: `match`); removing
-//!   the active transport clears `Active`.
-//! - `Select(Name) -> Result<(), Error::Struct>`: sets the active name;
-//!   refuses an unknown name with `NotFound` (mechanism: `C!` guard).
+//!   refuses an unknown name with `NotFound` (mechanism: `match`); removing the
+//!   active transport clears `Active`.
+//! - `Select(Name) -> Result<(), Error::Struct>`: sets the active name; refuses
+//!   an unknown name with `NotFound` (mechanism: `C!` guard).
 //! - `AutoSelect(Context) -> Result<String, Error::Struct>`: resolves the
 //!   selector's kind to a registered name, preferring an exact name match and
 //!   otherwise the lexicographically first instance whose `TransportKind`
@@ -18,8 +18,8 @@
 //! - `WaitForReady(Name, Timeout) -> Result<(), Error::Struct>`: polls
 //!   `IsConnected` every 50 ms; refuses an unknown name with `NotFound` and an
 //!   elapsed timeout with `Timeout`.
-//! - `MUST NOT` keep a removed transport selected: `Unregister` clears
-//!   `Active` when it names the removed transport.
+//! - `MUST NOT` keep a removed transport selected: `Unregister` clears `Active`
+//!   when it names the removed transport.
 //!
 //! ## Limits
 //!

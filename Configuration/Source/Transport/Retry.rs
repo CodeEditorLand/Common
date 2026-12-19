@@ -9,8 +9,8 @@
 //! ## Limits
 //!
 //! - Nothing at this level: it is an enum and a declaration; `Retry::Decision`
-//!   owns whether a failure may be replayed and `Retry::Configuration` owns
-//!   the timings.
+//!   owns whether a failure may be replayed and `Retry::Configuration` owns the
+//!   timings.
 
 /// Retry strategy selector.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

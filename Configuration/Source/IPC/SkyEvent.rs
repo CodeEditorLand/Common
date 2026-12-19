@@ -7,10 +7,9 @@
 //! - `Enum::All() -> &'static [Self]` returns the events in declaration order
 //!   (mechanism: `DefineSkyEvents!` macro).
 //! - `MUST` prefix every wire with `sky://` and keep every wire unique
-//!   (mechanism: `EveryWireStartsWithSkyScheme` and `UniqueWireStrings`
-//!   tests).
-//! - Refuses an unknown wire string: `FromStr` returns `Err(String)` naming
-//!   the wire (mechanism: `match` in `FromStr`).
+//!   (mechanism: `EveryWireStartsWithSkyScheme` and `UniqueWireStrings` tests).
+//! - Refuses an unknown wire string: `FromStr` returns `Err(String)` naming the
+//!   wire (mechanism: `match` in `FromStr`).
 //!
 //! ## Limits
 //!

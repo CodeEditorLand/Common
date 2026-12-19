@@ -9,7 +9,8 @@
 //!
 //! ## Limits
 //!
-//! - Does not enforce the requirements; the selection strategy owns enforcement.
+//! - Does not enforce the requirements; the selection strategy owns
+//!   enforcement.
 
 use super::{PerformanceLevel, ReliabilityLevel};
 

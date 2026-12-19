@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `GetResolvedKeybinding(&self) -> Result<Value, Common::Enum>`: resolve
-//!   the complete active keybinding list by merging extension defaults with
+//! - `GetResolvedKeybinding(&self) -> Result<Value, Common::Enum>`: resolve the
+//!   complete active keybinding list by merging extension defaults with
 //!   user-defined keybindings from `keybindings.json`.
 //! - `MUST` return the resolved list as a JSON array of `KeybindingRuleDTO`
 //!   values, not one source of it.
@@ -13,8 +13,8 @@
 //!
 //! ## Limits
 //!
-//! - The merge itself is implemented by the environment component; this
-//!   module only declares the contract.
+//! - The merge itself is implemented by the environment component; this module
+//!   only declares the contract.
 //!
 //! Because: a key press resolves against a merged map that no single file
 //! owns - extension contributions, the default map and `keybindings.json` -

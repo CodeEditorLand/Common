@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Struct` carries `Handle: String`, `Kind: EventKind::Enum` and
-//!   `Path: PathBuf`.
+//! - `Struct` carries `Handle: String`, `Kind: EventKind::Enum` and `Path:
+//!   PathBuf`.
 //!
 //! ## Limits
 //!

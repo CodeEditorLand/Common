@@ -8,8 +8,8 @@
 //! - `MUST` use the `Url` returned by `OpenDocument` as the document's key:
 //!   `SaveDocument`, `SaveDocumentAs` and `ApplyDocumentChanges` accept that
 //!   `Url` (mechanism: shared `Url` parameter type).
-//! - `MUST NOT` hold a second copy of a document: the trait exposes no clone
-//!   or store operation (mechanism: surface).
+//! - `MUST NOT` hold a second copy of a document: the trait exposes no clone or
+//!   store operation (mechanism: surface).
 //! - Refuses a failed document operation with `Common::Enum` (mechanism:
 //!   `Result`).
 //!

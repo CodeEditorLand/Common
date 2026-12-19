@@ -5,8 +5,8 @@
 //! - `Fn(SideCarIdentifier: String, Method: String, Parameters: Value) ->
 //!   Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, ()>`: builds an
 //!   effect that calls `Provider::Trait::SendNotificationToSideCar`.
-//! - `MUST NOT` await a response: resolves once the send completes
-//!   (mechanism: `SendNotificationToSideCar` returns `Result<(), _>`).
+//! - `MUST NOT` await a response: resolves once the send completes (mechanism:
+//!   `SendNotificationToSideCar` returns `Result<(), _>`).
 //!
 //! ## Limits
 //!

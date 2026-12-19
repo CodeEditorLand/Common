@@ -4,9 +4,9 @@
 //!
 //! - `Fn(Endpoint) -> Result<Struct, &'static str>`: splits a collector URL
 //!   into `HostPort`, `Path` and `Scheme`.
-//! - `MUST` return `Scheme::Plaintext` for a bare host (no scheme) and for an
-//!   `http://` endpoint (mechanism: `strip_prefix("http://")` falls back to
-//!   the whole string).
+//! - `MUST` return `Scheme::Plaintext` for a bare host (no scheme) and for an `http://`
+//!   endpoint (mechanism: `strip_prefix("http://")` falls back to the whole
+//!   string).
 //! - `MUST` default the path to `/v1/traces` when the endpoint carries no path
 //!   or only `/` (mechanism: the `match` on the split result and on `"/"`).
 //! - Refuses an `https://` endpoint with an `Err` (mechanism: `Result`): the

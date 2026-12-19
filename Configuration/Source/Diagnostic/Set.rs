@@ -6,8 +6,7 @@
 //!   Manager::Trait>, Common::Enum, ()>`: builds an effect that calls
 //!   `Manager::Trait::SetDiagnostics(Owner, EntriesDTOValue)`.
 //! - `MUST NOT` reshape the entry list: the effect forwards `Owner` and
-//!   `EntriesDTOValue` unchanged (mechanism: the closure forwards both
-//!   clones).
+//!   `EntriesDTOValue` unchanged (mechanism: the closure forwards both clones).
 //!
 //! ## Limits
 //!

@@ -2,10 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Trait: Environment::Trait + Send + Sync` declares
-//!   `SetDiagnostics(&self, Owner: String, EntriesDTOValue: Value) ->
-//!   Result<(), Common::Enum>`, `ClearDiagnostics(&self, Owner: String) ->
-//!   Result<(), Common::Enum>` and
+//! - `Trait: Environment::Trait + Send + Sync` declares `SetDiagnostics(&self,
+//!   Owner: String, EntriesDTOValue: Value) -> Result<(), Common::Enum>`,
+//!   `ClearDiagnostics(&self, Owner: String) -> Result<(), Common::Enum>` and
 //!   `GetAllDiagnostics(&self, ResourceURIFilterOption: Option<Value>) ->
 //!   Result<Value, Common::Enum>`.
 //! - `MUST` key diagnostics by the owner string the reporter chose:

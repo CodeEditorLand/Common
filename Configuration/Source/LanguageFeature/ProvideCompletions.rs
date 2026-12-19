@@ -2,10 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(DocumentURI, PositionDTO, ContextDTO, CancellationTokenValue) -> Action::Struct<...>`:
-//!   create an effect that requests completions at `PositionDTO` with
-//!   `ContextDTO` and an optional cancellation token from `Registry::Trait`,
-//!   resolving to `Option<CompletionList::Struct>`.
+//! - `Fn(DocumentURI, PositionDTO, ContextDTO, CancellationTokenValue) ->
+//!   Action::Struct<...>`: create an effect that requests completions at
+//!   `PositionDTO` with `ContextDTO` and an optional cancellation token from
+//!   `Registry::Trait`, resolving to `Option<CompletionList::Struct>`.
 //! - `MUST NOT` filter or validate completions locally; the effect forwards
 //!   every argument to `Registry::ProvideCompletions`.
 //!

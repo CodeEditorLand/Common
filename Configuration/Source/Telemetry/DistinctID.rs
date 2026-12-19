@@ -10,8 +10,8 @@
 //!
 //! ## Limits
 //!
-//! - Does not fail when `USER` and `USERNAME` are both missing: the fallback
-//!   is the literal `unknown` (mechanism: `unwrap_or_else`).
+//! - Does not fail when `USER` and `USERNAME` are both missing: the fallback is
+//!   the literal `unknown` (mechanism: `unwrap_or_else`).
 //! - Does not hash, persist or anonymise the ID: the `Brand` or the user name
 //!   is used verbatim.
 //!

@@ -5,8 +5,8 @@
 //! - `Fn() -> u64`: returns the current wall-clock (not monotonic) time in
 //!   nanoseconds since the Unix epoch, the unit of the OTLP JSON timestamp
 //!   fields.
-//! - `MUST NOT` panic on a pre-epoch clock: a `duration_since` error yields
-//!   `0` (mechanism: the `Default` atom, `unwrap_or_default`).
+//! - `MUST NOT` panic on a pre-epoch clock: a `duration_since` error yields `0`
+//!   (mechanism: the `Default` atom, `unwrap_or_default`).
 //!
 //! ## Limits
 //!

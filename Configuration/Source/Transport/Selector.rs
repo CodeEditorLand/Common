@@ -7,8 +7,8 @@
 //!   on `wasm32` or `IPC`, `gRPC` elsewhere.
 //! - `SelectBest(Context) -> Result<String, Error::Struct>`: admits each
 //!   candidate through `Admission::Fn`, scores the eligible ones and returns
-//!   the highest-scoring transport kind's name; refuses with `NotFound` when
-//!   no candidate is eligible (mechanism: `Result`).
+//!   the highest-scoring transport kind's name; refuses with `NotFound` when no
+//!   candidate is eligible (mechanism: `Result`).
 //! - `MUST` run `Admission::Fn` before scoring: a required feature is never
 //!   outvoted by a preference.
 //!
@@ -48,11 +48,11 @@ pub mod Admission {
 	//! - `Fn(TransportKind, Context) -> Enum`: returns `Eligible` or
 	//!   `Refused(&'static str)` with the reason.
 	//! - Refuses `Type::Enum::Unknown`, an unavailable transport, a transport
-	//!   forbidden by policy, `IPC` when `StreamingRequired` is set, `WASM` when
-	//!   `CrossProcess` is set, and `IPC` when `CrossNetwork` is set (mechanism:
-	//!   `match`/early returns).
-	//! - `MUST NOT` refuse on `MaximumLatencyMilliseconds`: a latency bound is a
-	//!   preference, not admission (mechanism: no branch checks it).
+	//!   forbidden by policy, `IPC` when `StreamingRequired` is set, `WASM`
+	//!   when `CrossProcess` is set, and `IPC` when `CrossNetwork` is set
+	//!   (mechanism: `match`/early returns).
+	//! - `MUST NOT` refuse on `MaximumLatencyMilliseconds`: a latency bound is
+	//!   a preference, not admission (mechanism: no branch checks it).
 	//!
 	//! ## Limits
 	//!
@@ -122,8 +122,9 @@ pub mod Admission {
 		//!
 		//! ## Contract
 		//!
-		//! - Proves unknown, unavailable, forbidden, streaming, cross-network and
-		//!   cross-process refusals, and that a latency bound does not refuse.
+		//! - Proves unknown, unavailable, forbidden, streaming, cross-network
+		//!   and cross-process refusals, and that a latency bound does not
+		//!   refuse.
 		//!
 		//! ## Limits
 		//!
@@ -473,7 +474,8 @@ mod Test {
 	//! ## Contract
 	//!
 	//! - Proves admission excludes IPC when streaming is required, native
-	//!   default selection prefers IPC, and all-refused candidates are an error.
+	//!   default selection prefers IPC, and all-refused candidates are an
+	//!   error.
 	//!
 	//! ## Limits
 	//!
