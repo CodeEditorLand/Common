@@ -5,16 +5,16 @@
  *
  * ## Contract
  *
- * - `default`: `defineConfig` with `test.environment: "node"`, `test.globals: false`, and `test.include: ["tests/**/*.test.ts"]`.
+ * - `default`: `defineConfig` with `test.environment: "node"`, `test.globals: false`, and `test.include` covering `*.test.ts` under `tests/` recursively.
  *
  * ## Limits
  *
- * - Configures no coverage, aliases, setup files, or reporters; only `tests/**/*.test.ts` under this directory is discovered.
+ * - Configures no coverage, aliases, setup files, or reporters; only `*.test.ts` under `tests/` is discovered.
  */
 
 import { defineConfig } from "vitest/config";
 
-/** Vitest config: Node environment, explicit imports, `tests/**/*.test.ts` only. */
+/** Vitest config: Node environment, explicit imports, tests under `tests/` only. */
 export default defineConfig({
 	test: {
 		environment: "node",
