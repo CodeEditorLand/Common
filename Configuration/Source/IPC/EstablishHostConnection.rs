@@ -1,15 +1,17 @@
 //! # IPC::EstablishHostConnection: confirm a sidecar is reachable
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! A convenience action wrapping `IPC::Notify::Fn` with the standard
-//! `$InitialHandshake` notification and null payload, so a caller can confirm
-//! connectivity in one call.
+//! - `Fn(SideCarIdentifier: String) -> Action::Struct<Arc<dyn
+//!   Provider::Trait>, Common::Enum, ()>`: wraps `Notify::Fn` with
+//!   `"$InitialHandshake"` and `Value::Null`.
+//! - `MUST NOT` await a response: the handshake is a notification (mechanism:
+//!   `Notify::Fn` calls `SendNotificationToSideCar`).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing locally: the wrapped `Notify` effect returns the provider's own
-//!   error through `Common::Enum`.
+//! - Does not confirm the sidecar is listening or return a reply; the
+//!   provider's notification result is the only signal.
 
 use std::sync::Arc;
 
@@ -18,20 +20,13 @@ use serde_json::Value;
 use super::{Notify, Provider};
 use crate::{Effect::Action, Error::Common};
 
-/// Creates a convenience effect that can be used to perform an initial
-/// handshake or ping a sidecar process to confirm connectivity.
+/// Builds an effect that sends the `$InitialHandshake` notification to
+/// `SideCarIdentifier` through `Notify::Fn`.
 ///
-/// A specialized wrapper around `Notify::Fn`, pre-filling the method name and
-/// parameters for a standard handshake notification.
+/// # Errors
 ///
-/// # Parameters
-///
-/// * `SideCarIdentifier`: The unique ID of the sidecar process to connect to.
-///
-/// # Returns
-///
-/// An action that resolves to `()` on success and requires the `Provider`
-/// capability to be executed.
+/// The returned effect resolves to `Common::Enum` when
+/// `Provider::Trait::SendNotificationToSideCar` fails.
 pub fn Fn(
 	SideCarIdentifier:String,
 ) -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, ()> {

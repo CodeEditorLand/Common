@@ -1,35 +1,39 @@
-//! # IPC DTO Module
+//! # IPC::DTO: IPC data transfer objects
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The module interface for Data Transfer Objects of the Inter-Process
-//! Communication service; it declares the `DTO` namespace and its `Target`
-//! child.
+//! - Declares `Target`.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing at this level: it is a declaration file; `DTO::Target` owns the
-//!   target enum and its refusals.
+//! - Nothing at this level: declaration file; `DTO::Target` owns the target
+//!   enum and its refusals.
+//!
 //! Schema index: `DTO` declares the `DTO` namespace and its children.
 
 pub mod Target {
 	//! # IPC::DTO::Target: the RPC routing target
 	//!
-	//! ## What this is
+	//! ## Contract
 	//!
-	//! The enum of strongly-typed identifiers for every service reachable
-	//! across the IPC boundary, mirroring VS Code's
-	//! `MainContext`/`ExtHostContext`. The target name is part of the wire
-	//! (`<Target>$<Method>`), so the prefix is declared in an explicit table
-	//! rather than derived from the Rust spelling.
+	//! - `Enum` names every service target reachable across the IPC boundary,
+	//!   mirroring VS Code's `MainContext`/`ExtHostContext`.
+	//! - `AsStr(&self) -> &'static str` returns the declared wire prefix;
+	//!   `Name`, `All`, `Display` and `GetTargetPrefix` expose the
+	//!   identifier, order, display and `String` prefix.
+	//! - `MUST NOT` derive the prefix from the Rust spelling: the mapping is an
+	//!   explicit table (mechanism: `DefineTargets!` table).
+	//! - Refuses a duplicate wire prefix: two targets would route to each
+	//!   other's handlers (mechanism: `WirePrefixesAreUnique` test).
 	//!
-	//! ## What it refuses
+	//! ## Limits
 	//!
-	//! - A duplicate wire prefix: two targets that resolve to one prefix would
-	//!   route to each other's handlers.
-	//! - A guessed prefix: the mapping is declared here, not inferred from the
-	//!   identifier or from `Debug`.
+	//! - Does not check prefix uniqueness at compile time; the test guards it.
+	//!   The prefix currently equals the variant name, but that is a migration
+	//!   witness, not a guarantee.
 
+	/// Generates `Enum` and its `Name`, `AsStr`, `All` and `Display` impls
+	/// from the variant table.
 	macro_rules! DefineTargets {
 
 		($($Variant:ident => $Wire:literal,)* $(,)?) => {
@@ -194,6 +198,7 @@ pub mod Target {
 		pub fn GetTargetPrefix(&self) -> String { self.AsStr().to_string() }
 	}
 
+	/// Proves every target prefix is unique, displayable and mapped.
 	#[cfg(test)]
 	mod Test {
 		use super::Enum;
@@ -223,6 +228,7 @@ pub mod Target {
 			}
 		}
 
+		/// `GetTargetPrefix` returns the same prefix as `AsStr`.
 		#[test]
 		fn GetTargetPrefixUsesTheTable() {
 			assert_eq!(
@@ -233,6 +239,7 @@ pub mod Target {
 			assert_eq!(Enum::ExtHostDebug.GetTargetPrefix(), "ExtHostDebug");
 		}
 
+		/// `Display` prints the declared wire prefix.
 		#[test]
 		fn DisplayUsesTheTable() {
 			assert_eq!(
@@ -241,6 +248,7 @@ pub mod Target {
 			);
 		}
 
+		/// The table declares all 52 targets (23 MainThread, 29 ExtHost).
 		#[test]
 		fn TheTableIsComplete() {
 			// 23 MainThread targets and 29 ExtHost targets.

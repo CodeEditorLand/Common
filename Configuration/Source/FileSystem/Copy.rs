@@ -1,34 +1,30 @@
-//! # Copy Effect
+//! # FileSystem::Copy: copy a file or directory
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Declarative `Action::Struct` that copies a file or directory from source to
-//! target through the `FileSystem::Writer::Trait` capability, with an
-//! `Overwrite` flag.
+//! - `Fn(Source: PathBuf, Target: PathBuf, Overwrite: bool) ->
+//!   Action::Struct<Arc<dyn Writer::Trait>, Common::Enum, ()>`: builds an
+//!   effect that calls `Writer::Trait::Copy(Source, Target, Overwrite)`.
+//! - `MUST NOT` swallow a failure: the effect returns the provider's
+//!   `Result<(), Common::Enum>` unchanged (mechanism: `Result`).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing locally: `Writer.Copy` returns its own error through
-//!   `Common::Enum`.
+//! - Does not perform the copy or decide what `Overwrite` means;
+//!   `Writer::Trait` owns the operation and its error.
 
 use std::{path::PathBuf, sync::Arc};
 
 use super::Writer;
 use crate::{Effect::Action, Error::Common};
 
-/// Creates an effect that, when executed, will copy a file or directory from a
-/// source path to a target path.
-/// It uses the `FileSystemWriter` capability from the environment to perform
-/// the actual file I/O.
+/// Builds an effect that copies a file or directory from `Source` to `Target`
+/// through `Writer::Trait`.
 ///
-/// # Parameters
-/// * `Source`: The `PathBuf` of the file or directory to copy.
-/// * `Target`: The `PathBuf` of the destination.
-/// * `Overwrite`: If `true`, an existing file or directory at the target path
-///   will be overwritten.
+/// # Errors
 ///
-/// # Returns
-/// An `Action::Struct` that resolves to `()` on success.
+/// The returned effect resolves to `Common::Enum` when `Writer::Trait::Copy`
+/// fails.
 pub fn Fn(
 	Source:PathBuf,
 

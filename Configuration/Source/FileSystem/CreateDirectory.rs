@@ -1,31 +1,29 @@
-//! # CreateDirectory Effect
+//! # FileSystem::CreateDirectory: create a directory
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Declarative `Action::Struct` that creates a directory through the
-//! `FileSystem::Writer::Trait` capability, optionally recursively.
+//! - `Fn(Path: PathBuf, Recursive: bool) -> Action::Struct<Arc<dyn
+//!   Writer::Trait>, Common::Enum, ()>`: builds an effect that calls
+//!   `Writer::Trait::CreateDirectory(Path, Recursive)`.
+//! - `MUST NOT` swallow a failure: the effect returns the provider's
+//!   `Result<(), Common::Enum>` unchanged (mechanism: `Result`).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing locally: `Writer.CreateDirectory` returns its own error through
-//!   `Common::Enum`.
+//! - Does not create the directory or decide what `Recursive` means;
+//!   `Writer::Trait` owns the operation and its error.
 
 use std::{path::PathBuf, sync::Arc};
 
 use super::Writer;
 use crate::{Effect::Action, Error::Common};
 
-/// Creates an effect that, when executed, will create a new directory at the
-/// specified path.
-/// It uses the `FileSystemWriter` capability from the environment to perform
-/// the actual file I/O.
+/// Builds an effect that creates a directory at `Path` through `Writer::Trait`.
 ///
-/// # Parameters
-/// * `Path`: The `PathBuf` of the directory to create.
-/// * `Recursive`: If `true`, creates all parent directories as needed.
+/// # Errors
 ///
-/// # Returns
-/// An `Action::Struct` that resolves to `()` on success.
+/// The returned effect resolves to `Common::Enum` when
+/// `Writer::Trait::CreateDirectory` fails.
 pub fn Fn(
 	Path:PathBuf,
 

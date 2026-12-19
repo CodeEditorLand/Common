@@ -1,23 +1,23 @@
 //! # IPC::Provider: the sidecar-communication contract
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The abstract service contract for an environment component that can
-//! communicate with external sidecar processes: one fire-and-forget
-//! notification and one request-response call.
+//! - `Trait: Environment::Trait + Send + Sync` declares
+//!   `SendNotificationToSideCar(&self, SideCarIdentifier: String,
+//!   Method: String, Parameters: Value) -> Result<(), Common::Enum>` and
+//!   `SendRequestToSideCar(&self, SideCarIdentifier: String, Method: String,
+//!   Parameters: Value, TimeoutMilliseconds: u64) -> Result<Value,
+//!   Common::Enum>`.
+//! - `MUST` forward `Method` verbatim; the contract does not rename it
+//!   (mechanism: `Method: String` passed through).
+//! - `MUST NOT` name a concrete transport: the contract names a sidecar and
+//!   a method, not a channel (mechanism: trait bound).
+//! - Refuses a failed call with `Common::Enum` (mechanism: `Result`).
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! The host owns the transport (gRPC today); the extension host owns the
-//! methods. One contract names both directions, so no caller learns the wire.
-//!
-//! ## What it refuses
-//!
-//! - A concrete transport: the contract names a sidecar and a method, not a
-//!   channel.
-//! - A renamed method: the method string is forwarded verbatim.
-//!
-//! Exports: `Trait`.
+//! - Does not implement the transport (gRPC today) or enforce
+//!   `TimeoutMilliseconds`; implementations own them.
 
 use async_trait::async_trait;
 use serde_json::Value;
@@ -34,12 +34,9 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	/// Sends a notification (a fire-and-forget message) to a specified
 	/// sidecar. Does not wait for a response.
 	///
-	/// # Parameters
-	/// * `SideCarIdentifier`: The unique ID of the target sidecar process.
-	/// * `Method`: The name of the notification method to be invoked on the
-	///   sidecar.
-	/// * `Parameters`: A `serde_json::Value` containing the parameters for the
-	///   notification.
+	/// # Errors
+	///
+	/// Returns `Common::Enum` when the host refuses the send.
 	async fn SendNotificationToSideCar(
 		&self,
 
@@ -52,17 +49,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 	/// Sends a request to a specified sidecar and awaits a response.
 	///
-	/// # Parameters
-	/// * `SideCarIdentifier`: The unique ID of the target sidecar process.
-	/// * `Method`: The name of the RPC method to be invoked on the sidecar.
-	/// * `Parameters`: A `serde_json::Value` containing the parameters for the
-	///   request.
-	/// * `TimeoutMilliseconds`: The maximum time to wait for a response before
-	///   failing.
+	/// # Errors
 	///
-	/// # Returns
-	/// A `Result` containing the `serde_json::Value` response from the
-	/// sidecar.
+	/// Returns `Common::Enum` when the host refuses the call or the response
+	/// times out.
 	async fn SendRequestToSideCar(
 		&self,
 

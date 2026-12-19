@@ -1,31 +1,29 @@
-//! # StatFile Effect
+//! # FileSystem::StatFile: read entry metadata
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Declarative `Action::Struct` that retrieves metadata (type, size,
-//! modification times) for a path through the `FileSystem::Reader::Trait`
-//! capability, resolving to `Stat::Struct`.
+//! - `Fn(Path: PathBuf) -> Action::Struct<Arc<dyn Reader::Trait>, Common::Enum,
+//!   Stat::Struct>`: builds an effect that calls
+//!   `Reader::Trait::StatFile(Path)`.
+//! - `MUST NOT` swallow a failure: the effect returns the provider's
+//!   `Result<Stat::Struct, Common::Enum>` unchanged (mechanism: `Result`).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing locally: `Reader.StatFile` returns its own error through
-//!   `Common::Enum`.
+//! - Does not perform the `stat` or follow symbolic links; `Reader::Trait` owns
+//!   the operation and its error.
 
 use std::{path::PathBuf, sync::Arc};
 
 use super::{DTO::Stat, Reader};
 use crate::{Effect::Action, Error::Common};
 
-/// Creates an effect that, when executed, will retrieve metadata (such as file
-/// type, size, and modification times) for a given path.
-/// It uses the `FileSystemReader` capability from the environment to perform
-/// the underlying `stat` system call asynchronously.
+/// Builds an effect that reads metadata for `Path` through `Reader::Trait`.
 ///
-/// # Parameters
-/// * `Path`: The `PathBuf` of the file or directory to stat.
+/// # Errors
 ///
-/// # Returns
-/// An `Action::Struct` that resolves with a `FileSystemStatDTO`.
+/// The returned effect resolves to `Common::Enum` when
+/// `Reader::Trait::StatFile` fails.
 pub fn Fn(
 	Path:PathBuf,
 ) -> Action::Struct<Arc<dyn Reader::Trait>, Common::Enum, Stat::Struct> {

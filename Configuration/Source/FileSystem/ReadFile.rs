@@ -1,31 +1,29 @@
-//! # ReadFile Effect
+//! # FileSystem::ReadFile: read a file's bytes
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Declarative `Action::Struct` that reads a file's entire contents into a
-//! `Vec<u8>` through the `FileSystem::Reader::Trait` capability.
+//! - `Fn(Path: PathBuf) -> Action::Struct<Arc<dyn Reader::Trait>, Common::Enum,
+//!   Vec<u8>>`: builds an effect that calls `Reader::Trait::ReadFile(Path)`.
+//! - `MUST NOT` swallow a failure: the effect returns the provider's
+//!   `Result<Vec<u8>, Common::Enum>` unchanged (mechanism: `Result`).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing locally: `Reader.ReadFile` returns its own error through
-//!   `Common::Enum`.
+//! - Does not decode, validate or limit the file size; `Reader::Trait` owns the
+//!   operation and its error.
 
 use std::{path::PathBuf, sync::Arc};
 
 use super::Reader;
 use crate::{Effect::Action, Error::Common};
 
-/// Creates an effect that, when executed, will read the entire contents of a
-/// file at the specified path into a byte vector.
-/// It uses the `FileSystemReader` capability from the environment to perform
-/// the actual file I/O.
+/// Builds an effect that reads the entire contents of the file at `Path` into
+/// a byte vector through `Reader::Trait`.
 ///
-/// # Parameters
-/// * `Path`: The `PathBuf` of the file to read.
+/// # Errors
 ///
-/// # Returns
-/// An `Action::Struct` that resolves with a `Vec<u8>` containing the file's
-/// content.
+/// The returned effect resolves to `Common::Enum` when
+/// `Reader::Trait::ReadFile` fails.
 pub fn Fn(
 	Path:PathBuf,
 ) -> Action::Struct<Arc<dyn Reader::Trait>, Common::Enum, Vec<u8>> {

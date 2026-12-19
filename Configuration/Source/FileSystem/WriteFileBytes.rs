@@ -1,34 +1,31 @@
-//! # WriteFileBytes Effect
+//! # FileSystem::WriteFileBytes: write raw bytes to a file
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Declarative `Action::Struct` that writes raw bytes to a file through the
-//! `FileSystem::Writer::Trait` capability, with `Create` and `Overwrite`
-//! flags.
+//! - `Fn(Path: PathBuf, Content: Vec<u8>, Create: bool, Overwrite: bool) ->
+//!   Action::Struct<Arc<dyn Writer::Trait>, Common::Enum, ()>`: builds an
+//!   effect that calls `Writer::Trait::WriteFile(Path, Content, Create,
+//!   Overwrite)`.
+//! - `MUST NOT` swallow a failure: the effect returns the provider's
+//!   `Result<(), Common::Enum>` unchanged (mechanism: `Result`).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing locally: `Writer.WriteFile` returns its own error through
-//!   `Common::Enum`.
+//! - Does not write the file or decide what `Create` and `Overwrite` mean;
+//!   `Writer::Trait` owns the operation and its error.
 
 use std::{path::PathBuf, sync::Arc};
 
 use super::Writer;
 use crate::{Effect::Action, Error::Common};
 
-/// Creates an effect that, when executed, will write a vector of bytes to a
-/// file at the specified path.
-/// It uses the `FileSystemWriter` capability from the environment to perform
-/// the actual file I/O.
+/// Builds an effect that writes `Content` to the file at `Path` through
+/// `Writer::Trait`.
 ///
-/// # Parameters
-/// * `Path`: The `PathBuf` of the file to write to.
-/// * `Content`: The `Vec<u8>` content to be written.
-/// * `Create`: If `true`, the file will be created if it does not exist.
-/// * `Overwrite`: If `true`, an existing file will be overwritten.
+/// # Errors
 ///
-/// # Returns
-/// An `Action::Struct` that resolves to `()` on success.
+/// The returned effect resolves to `Common::Enum` when
+/// `Writer::Trait::WriteFile` fails.
 pub fn Fn(
 	Path:PathBuf,
 

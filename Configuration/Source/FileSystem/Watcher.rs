@@ -1,17 +1,22 @@
 //! # FileSystem::Watcher: the recursive-watch contract
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The abstract recursive-watch contract backed by the host's native
-//! notification mechanism (inotify / FSEvents / ReadDirectoryChangesW):
-//! `RegisterWatcher` with an echoed handle, root, recursion flag and optional
-//! glob pattern, and `UnregisterWatcher`; events stream as
-//! `$fileWatcher:event` notifications.
+//! - `Trait: Environment::Trait + Send + Sync` declares
+//!   `RegisterWatcher(&self, Handle: String, Root: PathBuf, IsRecursive: bool,
+//!   Pattern: Option<String>) -> Result<(), Common::Enum>` and
+//!   `UnregisterWatcher(&self, Handle: String) -> Result<(), Common::Enum>`.
+//! - `MUST` echo the caller's `Handle` in every emitted event so the host can
+//!   route events to the right subscriber (mechanism: `Handle: String` passed
+//!   through).
+//! - Refuses a failed operation with `Common::Enum` (mechanism: `Result`).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Non-matching paths when a pattern is given: dropped before crossing IPC;
-//!   unknown handles on unregister resolve to `Ok(())`.
+//! - Does not compile `Pattern`, deliver events or decide which paths match;
+//!   implementations own the watcher and its error. An unknown handle on
+//!   `UnregisterWatcher` is documented to resolve to `Ok(())`; the contract
+//!   does not enforce it.
 
 use std::path::PathBuf;
 
@@ -23,19 +28,16 @@ use crate::{Environment, Error::Common};
 /// filesystem watchers.
 #[async_trait]
 pub trait Trait: Environment::Trait + Send + Sync {
-	/// Register a new watcher. `Handle` is a caller-supplied identifier
-	/// (e.g. `"watcher:7"`) that must be echoed back in every emitted event so
-	/// the extension host can route events to the right subscriber.
+	/// Registers a new watcher.
 	///
-	/// # Parameters
-	/// * `Handle`:      Caller-supplied watcher identifier.
-	/// * `Root`:        Absolute path of the directory to watch.
-	/// * `IsRecursive`: When `true`, observe children recursively.
-	/// * `Pattern`:     Optional glob pattern (e.g. `**/*.ts`). When present,
-	///   events whose path does not match the compiled pattern are dropped
-	///   before crossing the IPC boundary - this is critical for performance
-	///   under TypeScript-style extensions that register 10+ watchers per
-	///   activation.
+	/// `Handle` is a caller-supplied identifier (e.g. `"watcher:7"`) that must
+	/// be echoed back in every emitted event. When `Pattern` is present, events
+	/// whose path does not match the compiled pattern are dropped before
+	/// crossing the IPC boundary.
+	///
+	/// # Errors
+	///
+	/// Returns `Common::Enum` when the host refuses the registration.
 	async fn RegisterWatcher(
 		&self,
 
@@ -48,9 +50,14 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		Pattern:Option<String>,
 	) -> Result<(), Common::Enum>;
 
-	/// Cancel a watcher registered with `RegisterWatcher`. Unknown handles
-	/// resolve to `Ok(())` so callers may safely call `dispose()` without
-	/// tracking registration state.
+	/// Cancels a watcher registered with `RegisterWatcher`.
+	///
+	/// Unknown handles resolve to `Ok(())` so callers may safely call
+	/// `dispose()` without tracking registration state.
+	///
+	/// # Errors
+	///
+	/// Returns `Common::Enum` when the host refuses the cancellation.
 	async fn UnregisterWatcher(
 		&self,
 

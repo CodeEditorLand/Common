@@ -1,52 +1,43 @@
-//! # FileSystemStatDTO
+//! # FileSystem::DTO::Stat: filesystem entry metadata
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The serializable metadata for a filesystem entry (analogous to VS Code's
-//! `FileStat`): type bitmask, creation/modification times in milliseconds,
-//! size in bytes and optional permissions, plus the `Mapping` child for the
-//! native `IStat` transfer.
+//! - `Struct` carries `FileType: u8`, `CreationTime: u64`,
+//!   `ModificationTime: u64`, `Size: u64` and `Permissions: Option<u32>`,
+//!   serialised `camelCase` (mechanism: `serde` rename).
+//! - `Mapping::Field` maps every field to its native counterpart, unit and
+//!   `Loss`; `Mapping::Obligations` states the consumer obligations.
+//! - `MUST NOT` coerce values: `Mapping` records the `MAX_SAFE_INTEGER` and
+//!   combined-type obligations as data, not runtime checks (mechanism:
+//!   `Mapping::Obligations`).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing at this level: it is a serializable data struct; the provider owns
-//!   stat errors.
+//! - Does not validate values, enforce the obligations or perform the `stat`;
+//!   the provider owns `stat` errors and each consumer owns its coercion
+//!   policy.
 
 use serde::{Deserialize, Serialize};
 
 pub mod Mapping {
-	//! # FileSystem::DTO::Stat::Mapping: what crosses, and what is lost
+	//! # FileSystem::DTO::Stat::Mapping: the Stat and native IStat transfer
 	//!
-	//! ## What this is
+	//! ## Contract
 	//!
-	//! The declared transfer between `Stat::Struct` (the Common DTO) and the
-	//! native `IStat` shape Mountain encodes and Wind decodes. It records field
-	//! correspondence, units and loss as data, so the mismatch is stated once
-	//! instead of being rediscovered at each consumer.
+	//! - `Field: &[Field]` maps each `Stat::Struct` field to its native name,
+	//!   unit and `Loss`.
+	//! - `Obligations: &[&str]` states the consumer obligations the transfer
+	//!   cannot enforce.
+	//! - `MUST NOT` invent a second Stat DTO: the table describes
+	//!   `Stat::Struct` (mechanism: `EveryDtoFieldIsMapped` test).
 	//!
-	//! ## Why it exists
+	//! ## Limits
 	//!
-	//! The two shapes disagree in every name and in one meaning:
-	//!
-	//! | Common | Native | Note |
-	//! | --- | --- | --- |
-	//! | `fileType` | `type` | a bitmask, not a closed kind |
-	//! | `creationTime` | `ctime` | milliseconds since the Unix epoch |
-	//! | `modificationTime` | `mtime` | milliseconds since the Unix epoch |
-	//! | `size` | `size` | bytes |
-	//! | `permissions` | absent | optional here, not carried natively |
-	//!
-	//! A consumer that reads `fileType` as a boolean, or `creationTime` as
-	//! seconds, is wrong in a way that type checking cannot see.
-	//!
-	//! ## What it refuses
-	//!
-	//! - A silent coercion: a `u64` above `Number.MAX_SAFE_INTEGER` must be
-	//!   refused or carried exactly, never rounded.
-	//! - An invented field: this module declares a mapping; it does not create
-	//!   a second Stat DTO.
-	//!
-	//! Exports: `Field`, `Obligations`.
+	//! - Does not coerce, validate or encode values. The native shape uses
+	//!   different names (`fileType`/`type`, `creationTime`/`ctime`,
+	//!   `modificationTime`/`mtime`) and omits `permissions`; a consumer that
+	//!   reads `fileType` as a boolean or a time as seconds is wrong in a way
+	//!   the type system cannot see.
 
 	/// How much of a field survives the transfer.
 	#[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -185,6 +176,7 @@ pub mod Mapping {
 			);
 		}
 
+		/// Permissions is the one field with no native counterpart.
 		#[test]
 		fn PermissionsHaveNoNativeCounterpart() {
 			let Permissions = Field
@@ -197,6 +189,7 @@ pub mod Mapping {
 			assert!(matches!(Permissions.Loss, Loss::Absent(_)));
 		}
 
+		/// Both timestamp fields are declared in milliseconds.
 		#[test]
 		fn TimeIsInMilliseconds() {
 			for Name in ["creationTime", "modificationTime"] {
@@ -226,14 +219,12 @@ pub mod Mapping {
 
 /// A serializable struct that represents metadata for a filesystem entry.
 /// This DTO is returned by the `StatFile` effect and is analogous to VS Code's
-/// `FileStat` interface, providing essential information like file type, size,
-
-/// and modification times.
+/// `FileStat` interface, providing file type, size and modification times.
 #[derive(Serialize, Deserialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
-	/// A bitmask representing the type of the file.
-	/// @see FileTypeDTO
+	/// A bitmask representing the type of the file; read it through
+	/// `FileSystem::DTO::Type::Bits`.
 	pub FileType:u8,
 
 	/// The creation time of the file in milliseconds since the UNIX epoch.

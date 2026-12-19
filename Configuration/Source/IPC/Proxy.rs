@@ -1,15 +1,21 @@
 //! # IPC::Proxy: forward a call to another sidecar
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Declarative `Action::Struct` that routes a call to a target sidecar without
-//! understanding its content: extracts `Method` and optional `Parameters` from
-//! `CallData` and forwards via `SendRequestToSideCar` with a 30000 ms timeout.
+//! - `Fn(TargetSideCarIdentifier: String, CallData: Value) ->
+//!   Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, Value>`:
+//!   extracts a string `Method` and optional `Parameters` from `CallData`
+//!   and calls `Provider::Trait::SendRequestToSideCar` with a 30000 ms
+//!   timeout.
+//! - `MUST` forward `Method` verbatim and default missing `Parameters` to
+//!   `Value::Null` (mechanism: `C!` `Key`/`Null`).
+//! - Refuses a `CallData` without a string `Method`: `C!` returns an
+//!   invalid-argument error naming `CallData.Method` (mechanism: `C!`).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - A `CallData` without a string `Method`: `C!` returns an invalid-argument
-//!   error naming `CallData.Method`; the provider returns its own errors.
+//! - Does not validate `Parameters` or make the 30000 ms timeout
+//!   configurable; `Provider::Trait` owns the call and its error.
 
 use std::sync::Arc;
 
@@ -18,19 +24,13 @@ use serde_json::Value;
 use super::Provider;
 use crate::{Effect::Action, Error::Common};
 
-/// Creates an effect that proxies an RPC call to a specified target sidecar.
+/// Builds an effect that proxies an RPC call to `TargetSideCarIdentifier`
+/// through `Provider::Trait::SendRequestToSideCar`.
 ///
-/// # Parameters
+/// # Errors
 ///
-/// * `TargetSideCarIdentifier`: The unique ID of the sidecar to which the call
-///   should be proxied.
-/// * `CallData`: A JSON `Value` expected to be an object containing `{"Method":
-///   "...", "Parameters": ...}`.
-///
-/// # Returns
-///
-/// An `Action::Struct` that resolves with the JSON `Value` returned by the
-/// target sidecar.
+/// The returned effect resolves to `Common::Enum` when `CallData` has no
+/// string `Method` or when `Provider::Trait::SendRequestToSideCar` fails.
 pub fn Fn(
 	TargetSideCarIdentifier:String,
 
@@ -58,8 +58,7 @@ pub fn Fn(
 			let ParametersValue =
 				C!(CallDataClone |> Key("Parameters") |> Clone |> Null);
 
-			// A default timeout here; a real implementation might make this
-			// configurable by extracting it from the CallData payload.
+			// Fixed 30000 ms timeout; CallData carries no timeout field.
 
 			Capability
 				.SendRequestToSideCar(

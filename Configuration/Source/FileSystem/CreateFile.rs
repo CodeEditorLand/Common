@@ -1,31 +1,29 @@
-//! # CreateFile Effect
+//! # FileSystem::CreateFile: create an empty file
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Declarative `Action::Struct` that creates a new, empty file through the
-//! `FileSystem::Writer::Trait` capability.
+//! - `Fn(Path: PathBuf) -> Action::Struct<Arc<dyn Writer::Trait>, Common::Enum,
+//!   ()>`: builds an effect that calls `Writer::Trait::CreateFile(Path)`.
+//! - `MUST NOT` overwrite an existing file; an existing path surfaces the
+//!   provider's error (mechanism: `Writer::Trait::CreateFile` `Result`).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - An existing file: `Writer.CreateFile` returns its own error through
-//!   `Common::Enum`; the operation is not intended to overwrite.
+//! - Does not create the file or define the error for an existing path;
+//!   `Writer::Trait` owns the operation.
 
 use std::{path::PathBuf, sync::Arc};
 
 use super::Writer;
 use crate::{Effect::Action, Error::Common};
 
-/// Creates an effect that, when executed, will create a new, empty file at the
-/// specified path.
-/// It uses the `FileSystemWriter` capability from the environment to perform
-/// the actual file I/O. This operation will typically fail if the file already
-/// exists, as it is not intended to overwrite.
+/// Builds an effect that creates a new, empty file at `Path` through
+/// `Writer::Trait`.
 ///
-/// # Parameters
-/// * `Path`: The `PathBuf` of the file to create.
+/// # Errors
 ///
-/// # Returns
-/// An `Action::Struct` that resolves to `()` on success.
+/// The returned effect resolves to `Common::Enum` when
+/// `Writer::Trait::CreateFile` fails, including when the file already exists.
 pub fn Fn(
 	Path:PathBuf,
 ) -> Action::Struct<Arc<dyn Writer::Trait>, Common::Enum, ()> {

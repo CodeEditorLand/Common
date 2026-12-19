@@ -1,18 +1,21 @@
-//! # IPC Service
+//! # IPC: the inter-process communication contract
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The module interface for inter-process communication: channel registry,
-//! Sky event table, provider trait, DTOs and effect constructors, plus the
-//! test-only `TypeScriptRegistry` parity reader.
+//! - Declares `Channel`, `ChannelStub`, `DTO`, `EstablishHostConnection`,
+//!   `Notify`, `Provider`, `Proxy`, `Request`, `SkyEvent` and the test-only
+//!   `TypeScriptRegistry`.
+//! - `MUST NOT` compile `TypeScriptRegistry` into the library (mechanism:
+//!   `#[cfg(test)]`).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing at this level: it is a declaration file; `IPC::Provider` owns the
-//!   IPC contract and its refusals.
+//! - Nothing at this level: declaration file; `IPC::Provider` owns the IPC
+//!   contract and its refusals.
+//!
 //! Schema index: `IPC` declares the `IPC` namespace and its children.
 
-/// Enumerated IPC channel identifiers for Wind ↔ Mountain invocations.
+/// Enumerated IPC channel identifiers for Wind and Mountain invocations.
 pub mod Channel;
 
 /// The static stub table for channels with no Mountain handler.
@@ -36,7 +39,7 @@ pub mod Proxy;
 /// Effect constructor for sending request-response RPC calls to a sidecar.
 pub mod Request;
 
-/// Enumerated Mountain → Sky/Wind event identifiers.
+/// Enumerated Mountain to Sky/Wind event identifiers.
 pub mod SkyEvent;
 
 /// Comment-aware reader for the TypeScript registry mirrors, shared by the

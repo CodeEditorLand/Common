@@ -1,49 +1,48 @@
-//! # FileTypeDTO
+//! # FileSystem::DTO::Type: filesystem entry type vocabulary
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The elementary file type enum (`Unknown`=0, `File`=1, `Directory`=2,
-//! `SymbolicLink`=64) matching VS Code's bit values, plus the `Bits` child for
-//! combined bitmask values (e.g. symlink to file `65`).
+//! - `Enum` names the elementary values `Unknown` (0), `File` (1),
+//!   `Directory` (2) and `SymbolicLink` (64), matching VS Code's bit values.
+//! - `Enum::FromRaw(Value: u8) -> Option<Self>` maps a raw value to its named
+//!   variant (mechanism: `match`).
+//! - `Bits::Struct` gives the raw `u8` checked meaning, including combined
+//!   values such as a symlink to a file (`65`).
+//! - Refuses a combined value in `FromRaw`: returns `None` when no named
+//!   variant exists (mechanism: `match`).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - A combined value: `FromRaw` returns `None` for values without a named
-//!   variant; callers read those through `Bits`.
+//! - Does not validate the numeric wire field `Stat::Struct::FileType`;
+//!   callers read combined values through `Bits::Struct`.
+//!
+//! Because: the enum can only name the four elementary values, so the
+//! combined bitmask needs its own type rather than a wider enum.
 
 use serde::{Deserialize, Serialize};
 
 pub mod Bits {
 	//! # FileSystem::DTO::Type::Bits: the checked file-type bitmask
 	//!
-	//! ## What this is
+	//! ## Contract
 	//!
-	//! The numeric view of a filesystem entry's type: a `u8` whose low bits are
-	//! VS Code's `FileType` values. `File` and `Directory` are mutually
-	//! exclusive; `SymbolicLink` is an additive bit, so a link to a file is
-	//! `65` and a link to a directory is `66`.
+	//! - `Struct(Value: u8)`: a checked view of VS Code's bit values; `File`
+	//!   and `Directory` are mutually exclusive and `SymbolicLink` is
+	//!   additive, so a link to a file is `65` and a link to a directory is
+	//!   `66`.
+	//! - `Contains(&self, Flag: u8) -> bool`: `Unknown` matches only `0`; any
+	//!   other flag tests that every bit is set (mechanism: `match`).
+	//! - `IsAdmissible(&self) -> bool`: admits `0`, `File`, `Directory` and
+	//!   either base with `SymbolicLink`; refuses both base bits or any
+	//!   unknown bit (mechanism: `match`).
+	//! - `MUST NOT` renumber the enum: the wire field `Stat::Struct::FileType`
+	//!   stays a raw `u8`.
 	//!
-	//! ## Why it exists
+	//! ## Limits
 	//!
-	//! `DTO::Type::Enum` is a closed enum with four named variants. A symlink
-	//! to a file has no variant there, and neither does a symlink to a
-	//! directory, so the enum cannot carry a value the native filesystem
-	//! actually produces. The wire field `Stat::Struct::FileType` is already a
-	//! raw `u8`; this type gives that number checked meaning without
-	//! renumbering the enum.
-	//!
-	//! ## What it refuses
-	//!
-	//! - `File | Directory`: VS Code never produces it, so admitting it would
-	//!   make an impossible state representable.
-	//! - Any bit outside the known mask: an unknown future bit is preserved in
-	//!   the value but is not admissible, and the caller decides whether to
-	//!   refuse.
-	//! - `Contains(Unknown)`: zero is not a flag. `Unknown` matches by
-	//!   equality, never by a generic subset test that would accept every
-	//!   value.
-	//!
-	//! Exports: `Struct`.
+	//! - Does not validate on construction: `New` and `From<u8>` accept any
+	//!   `u8`; callers check `IsAdmissible` when they need a real filesystem
+	//!   state.
 
 	use serde::{Deserialize, Serialize};
 
@@ -159,6 +158,7 @@ pub mod Bits {
 			assert!(!Struct::New(SymbolicLink).Contains(Unknown));
 		}
 
+		/// `Contains` tests every bit for a normal flag.
 		#[test]
 		fn IndividualFlags() {
 			let FileEntry = Struct::New(File);
@@ -217,6 +217,7 @@ pub mod Bits {
 			assert!(!Struct::New(4).IsAdmissible());
 		}
 
+		/// Each elementary value maps to its named variant.
 		#[test]
 		fn KnownValuesMapToTheEnum() {
 			assert_eq!(Struct::New(Unknown).ToEnum(), Some(Enum::Unknown));
@@ -247,6 +248,7 @@ pub mod Bits {
 			assert_eq!(Decoded, Value);
 		}
 
+		/// Every enum variant survives a round trip through `Bits::Struct`.
 		#[test]
 		fn EnumRoundTrips() {
 			for Value in

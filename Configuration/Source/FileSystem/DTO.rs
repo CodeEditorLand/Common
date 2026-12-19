@@ -1,21 +1,18 @@
-//! # FileSystem DTO Module
+//! # FileSystem::DTO: filesystem data transfer objects
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The module interface for Data Transfer Objects of the FileSystem service;
-//! it declares the `DTO` namespace and its `Stat` and `Type` children.
+//! - Declares `Stat` and `Type`.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing at this level: it is a declaration file; `DTO::Stat` and
-//!   `DTO::Type` own their shapes and refusals.
+//! - Nothing at this level: declaration file; `DTO::Stat` and `DTO::Type` own
+//!   their shapes and refusals.
+//!
 //! Schema index: `DTO` declares the `DTO` namespace and its children.
 
-// This file is currently empty because DTOs are defined directly in their
-// respective modules. This file serves as a placeholder for future DTOs.
-// It is kept for structural consistency.
-
-// Re-export DTOs from their modules
+/// Serializable metadata for a filesystem entry.
 pub mod Stat;
 
+/// The file type vocabulary and its bitmask view.
 pub mod Type;

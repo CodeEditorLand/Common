@@ -1,17 +1,22 @@
-//! # Sky Event Registry - single source of truth for Mountain → Sky/Wind events
+//! # IPC::SkyEvent: the Mountain -> Sky/Wind event registry
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The enumerated registry of Tauri events Mountain emits on `sky://...` URIs
-//! to notify the webview of state changes; the variant → wire-string table is
-//! expanded by `DefineSkyEvents!` into the enum body, `AsStr`, `All` and
-//! `FromStr`; `Maintain Codegen Sync` generates the TypeScript mirror
-//! `Element/Wind/Source/IPC/SkyEvent.ts` from this table.
+//! - `DefineSkyEvents!` expands the variant -> wire table into `Enum` and its
+//!   `Name`, `AsStr`, `All`, `Display` and `FromStr` implementations.
+//! - `Enum::All() -> &'static [Self]` returns the events in declaration order
+//!   (mechanism: `DefineSkyEvents!` macro).
+//! - `MUST` prefix every wire with `sky://` and keep every wire unique
+//!   (mechanism: `EveryWireStartsWithSkyScheme` and `UniqueWireStrings`
+//!   tests).
+//! - Refuses an unknown wire string: `FromStr` returns `Err(String)` naming
+//!   the wire (mechanism: `match` in `FromStr`).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - An unknown wire string: `FromStr` returns `None`; an event not in the
-//!   table cannot be named.
+//! - Does not validate the TypeScript mirror at run time; the
+//!   `RustAndTypeScriptTablesAgree` test reports `NotEvaluated` when the Wind
+//!   sibling is absent.
 //!
 //! Implementation detail: `DefineSkyEvents` is the private generator for
 //! `Enum`.
@@ -23,7 +28,7 @@ macro_rules! DefineSkyEvents {
 
 	($($Variant:ident => $Wire:literal,)* $(,)?) => {
 
-		/// Enumerated Mountain → Sky/Wind event identifiers.
+		/// Enumerated Mountain to Sky/Wind event identifiers.
 		#[derive(Clone, Copy, Debug, Eq, Hash, PartialEq)]
 		pub enum Enum {
 
@@ -132,7 +137,8 @@ DefineSkyEvents! {
 
 	// Fired by Sky when the active text editor's selection changes.
 	// Payload: `{ uri, selections: [{ start, end, active, anchor }] }`.
-	// Mountain stores it and forwards to Cocoon via `window.didChangeTextEditorSelection`.
+	// Mountain stores it and forwards to Cocoon via
+	// `window.didChangeTextEditorSelection`.
 	EditorSelectionChanged                        => "sky://editor/selection-changed",
 
 	EditorOpenDocument                            => "sky://editor/openDocument",
@@ -450,6 +456,8 @@ DefineSkyEvents! {
 	DecorationDisposeTextEditorDecorationType     => "sky://decoration/disposeTextEditorDecorationType",
 }
 
+/// Proves the Sky event table round-trips, uses the `sky://` scheme, keeps
+/// wires unique and agrees with the TypeScript mirror.
 #[cfg(test)]
 mod Test {
 	use std::str::FromStr;
@@ -466,6 +474,7 @@ mod Test {
 			.collect()
 	}
 
+	/// Every wire string parses back to its own event.
 	#[test]
 	fn RoundTrip() {
 		for Variant in Enum::All() {
@@ -477,6 +486,7 @@ mod Test {
 		}
 	}
 
+	/// Every event wire uses the `sky://` scheme.
 	#[test]
 	fn EveryWireStartsWithSkyScheme() {
 		for Variant in Enum::All() {
@@ -488,6 +498,7 @@ mod Test {
 		}
 	}
 
+	/// An unknown or empty wire string is refused.
 	#[test]
 	fn RejectsUnknown() {
 		assert!(Enum::from_str("mountain://nope").is_err());
@@ -612,6 +623,7 @@ export default {
 		);
 	}
 
+	/// No two events share a wire string.
 	#[test]
 	fn UniqueWireStrings() {
 		let mut Seen = std::collections::HashSet::new();

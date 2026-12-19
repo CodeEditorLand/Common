@@ -1,32 +1,31 @@
-//! # ReadDirectory Effect
+//! # FileSystem::ReadDirectory: list directory entries
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Declarative `Action::Struct` that reads a directory's entries through the
-//! `FileSystem::Reader::Trait` capability, resolving to `(name, Type::Enum)`
-//! pairs.
+//! - `Fn(Path: PathBuf) -> Action::Struct<Arc<dyn Reader::Trait>, Common::Enum,
+//!   Vec<(String, Type::Enum)>>`: builds an effect that calls
+//!   `Reader::Trait::ReadDirectory(Path)`.
+//! - `MUST NOT` swallow a failure: the effect returns the provider's
+//!   `Result<Vec<(String, Type::Enum)>, Common::Enum>` unchanged (mechanism:
+//!   `Result`).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing locally: `Reader.ReadDirectory` returns its own error through
-//!   `Common::Enum`.
+//! - Does not order, filter or recurse into entries; `Reader::Trait` owns the
+//!   operation and its error.
 
 use std::{path::PathBuf, sync::Arc};
 
 use super::{DTO::Type, Reader};
 use crate::{Effect::Action, Error::Common};
 
-/// Creates an effect that, when executed, will read the entries of a directory
-/// at the specified path.
-/// It uses the `FileSystemReader` capability from the environment to perform
-/// the actual file I/O.
+/// Builds an effect that reads the entries of the directory at `Path` through
+/// `Reader::Trait`.
 ///
-/// # Parameters
-/// * `Path`: The `PathBuf` of the directory to read.
+/// # Errors
 ///
-/// # Returns
-/// An `Action::Struct` that resolves with a `Vec` of tuples, where each tuple
-/// contains the entry's name (`String`) and its `FileTypeDTO`.
+/// The returned effect resolves to `Common::Enum` when
+/// `Reader::Trait::ReadDirectory` fails.
 pub fn Fn(
 	Path:PathBuf,
 ) -> Action::Struct<

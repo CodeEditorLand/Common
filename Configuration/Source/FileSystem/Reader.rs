@@ -1,15 +1,20 @@
-//! # FileSystemReader Trait
+//! # FileSystem::Reader: the read filesystem contract
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The abstract read-only filesystem contract (`ReadFile`, `StatFile`,
-//! `ReadDirectory`), implemented by `MountainEnvironment`; separated from
-//! writes so read-only consumers do not need write capability.
+//! - `Trait: Environment::Trait + Send + Sync` declares
+//!   `ReadFile(&self, Path: &PathBuf) -> Result<Vec<u8>, Common::Enum>`,
+//!   `StatFile(&self, Path: &PathBuf) -> Result<Stat::Struct, Common::Enum>`
+//!   and `ReadDirectory(&self, Path: &PathBuf) ->
+//!   Result<Vec<(String, Type::Enum)>, Common::Enum>`.
+//! - `MUST NOT` name a concrete host: the contract depends only on
+//!   `Environment::Trait` (mechanism: trait bound).
+//! - Refuses a failed operation with `Common::Enum` (mechanism: `Result`).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Every operation is fallible: each returns `Result<_, Common::Enum>` so an
-//!   I/O failure surfaces its error.
+//! - Does not implement the operations, resolve paths or decode file
+//!   contents; implementations own them.
 
 use std::path::PathBuf;
 
@@ -20,28 +25,24 @@ use crate::{Environment, Error::Common};
 
 /// An abstract service contract for an environment component that can perform
 /// read-only filesystem operations.
+///
 /// Implemented by `MountainEnvironment` and typically uses `tokio::fs` to
 /// fulfill the contract. Separating read operations from write operations
-/// allows for more granular and secure dependency injection, as some parts of
-/// the application may only need read access.
+/// allows read-only consumers to depend on read capability alone.
 #[async_trait]
 pub trait Trait: Environment::Trait + Send + Sync {
 	/// Reads the entire content of a file into a byte vector.
 	///
-	/// # Parameters
-	/// * `Path`: The `PathBuf` of the file to read.
+	/// # Errors
 	///
-	/// # Returns
-	/// A `Result` containing the file's content as `Vec<u8>`.
+	/// Returns `Common::Enum` when the host refuses the read.
 	async fn ReadFile(&self, Path:&PathBuf) -> Result<Vec<u8>, Common::Enum>;
 
 	/// Reads metadata for a file or directory.
 	///
-	/// # Parameters
-	/// * `Path`: The `PathBuf` of the file or directory to stat.
+	/// # Errors
 	///
-	/// # Returns
-	/// A `Result` containing the `FileSystemStatDTO` metadata.
+	/// Returns `Common::Enum` when the host refuses the `stat`.
 	async fn StatFile(
 		&self,
 
@@ -50,12 +51,9 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 	/// Reads the entries of a directory.
 	///
-	/// # Parameters
-	/// * `Path`: The `PathBuf` of the directory to read.
+	/// # Errors
 	///
-	/// # Returns
-	/// A `Result` containing a vector of tuples, where each tuple is
-	/// `(entry_name, entry_file_type)`.
+	/// Returns `Common::Enum` when the host refuses the listing.
 	async fn ReadDirectory(
 		&self,
 

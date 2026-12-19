@@ -1,21 +1,25 @@
-//! # Channel Registry - single source of truth for Wind ↔ Mountain IPC
+//! # IPC::Channel: the Wind <-> Mountain IPC channel registry
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The enumerated registry of Tauri `invoke` channels between Wind and
-//! Mountain: `DefineChannels!` expands the variant → wire-string table into
-//! the enum body, `AsStr`, `All`, `Display` and `FromStr`; `Maintain Codegen
-//! Sync` generates the TypeScript mirror `Element/Wind/Source/IPC/Channel.ts`
-//! from this table and the `RustAndTypeScriptTablesAgree` test guards it.
-//! `Priority` maps a channel to its Echo scheduler lane (`High` user action,
-//! `Low` background, `Normal` the rest).
+//! - `DefineChannels!` expands the variant -> wire table into `Enum` and its
+//!   `Name`, `AsStr`, `All`, `Display` and `FromStr` implementations.
+//! - `Enum::Priority(&self) -> Priority::Enum` maps a channel to its Echo
+//!   scheduler lane (`High` user action, `Low` background, `Normal` rest).
+//! - `Enum::All() -> &'static [Self]` returns the variants in declaration
+//!   order (mechanism: `DefineChannels!` macro).
+//! - `MUST` keep every wire unique (mechanism: `UniqueWireStrings` test).
+//! - Refuses an unknown wire string: `FromStr` returns `Err(String)` naming
+//!   the wire (mechanism: `match` in `FromStr`).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - An unknown wire string: `FromStr` returns `None`; a channel not in the
-//!   table cannot be named.
+//! - Does not validate the TypeScript mirror at run time; the
+//!   `RustAndTypeScriptTablesAgree` test reports `NotEvaluated` when the Wind
+//!   sibling is absent.
 //!
-//! Implementation detail: `DefineChannels` is the private generator for `Enum`.
+//! Implementation detail: `DefineChannels` is the private generator for
+//! `Enum`.
 
 // Implementation detail: `DefineChannels` generates `Enum` and its
 // `AsStr`/`All`/`Display`/`FromStr` impls from the variant table below, so the
@@ -24,7 +28,7 @@ macro_rules! DefineChannels {
 
 	($($Variant:ident => $Wire:literal,)* $(,)?) => {
 
-		/// Enumerated IPC channel identifiers for Wind ↔ Mountain calls.
+		/// Enumerated IPC channel identifiers for Wind and Mountain calls.
 		#[derive(Clone, Copy, Debug, Eq, Hash, PartialEq)]
 		pub enum Enum {
 
@@ -596,11 +600,11 @@ DefineChannels! {
 	AuthValidateToken                             => "auth:validateToken",
 
 		// --- Legacy wire-shape channels (non prefix:method) ---
-		// `UserInterface.Show*Dialog` — dotted names mirrored from Cocoon→Mountain
+		// `UserInterface.Show*Dialog` - dotted names mirrored from Cocoon
 		// gRPC; the Wind-side Files/Live.ts routes them through Tauri IPC today.
 		// Both sides accept the dotted form.
 		//
-		// `mountain_get_status` — snake_case Tauri command.
+		// `mountain_get_status` - snake_case Tauri command.
 		// Grouped at the tail so the eventual rename is a single block move.
 	MountainGetStatus                             => "mountain_get_status",
 
@@ -687,13 +691,13 @@ DefineChannels! {
 }
 
 impl Enum {
-	/// Echo scheduler lane for this channel. See module-level docs for the
-	/// classification rationale.
+	/// Echo scheduler lane for this channel: `High` for direct user action,
+	/// `Low` for background work, `Normal` otherwise.
 	pub fn Priority(&self) -> Priority::Enum {
 		use Enum::*;
 
 		match self {
-			// --- Direct user action → High ---
+			// --- Direct user action -> High ---
 			CommandsExecute
 			| CocoonExtensionHostMessage
 			| ExtensionsInstall
@@ -733,7 +737,7 @@ impl Enum {
 			| WorkSpacesCreateUntitledWorkSpace
 			| WorkSpacesDeleteUntitledWorkSpace => Priority::Enum::High,
 
-			// --- Background / deferrable → Low ---
+			// --- Background / deferrable -> Low ---
 			GitClone
 			| GitFetch
 			| GitPull
@@ -775,12 +779,14 @@ impl Enum {
 			| WorkSpacesOnDidChangeWorkSpaceFolders
 			| WorkSpacesOnDidChangeWorkSpaceName => Priority::Enum::Low,
 
-			// --- Everything else → Normal ---
+			// --- Everything else -> Normal ---
 			_ => Priority::Enum::Normal,
 		}
 	}
 }
 
+/// Proves the channel table round-trips, keeps wires unique and agrees with
+/// the TypeScript mirror.
 #[cfg(test)]
 mod Test {
 	use std::str::FromStr;
@@ -810,6 +816,7 @@ mod Test {
 			.collect()
 	}
 
+	/// Every wire string parses back to its own variant.
 	#[test]
 	fn RoundTrip() {
 		for Variant in Enum::All() {
@@ -821,6 +828,7 @@ mod Test {
 		}
 	}
 
+	/// Every variant maps to a priority lane without panicking.
 	#[test]
 	fn PriorityIsTotal() {
 		// Every variant must match one of three classes; the `_` fallback
@@ -831,6 +839,7 @@ mod Test {
 		}
 	}
 
+	/// Direct user actions map to `High`.
 	#[test]
 	fn UserActionIsHigh() {
 		assert_eq!(Enum::CommandsExecute.Priority(), Priority::Enum::High);
@@ -840,6 +849,7 @@ mod Test {
 		assert_eq!(Enum::TerminalSendText.Priority(), Priority::Enum::High);
 	}
 
+	/// Background work maps to `Low`.
 	#[test]
 	fn BackgroundIsLow() {
 		assert_eq!(Enum::SearchFindInFiles.Priority(), Priority::Enum::Low);
@@ -847,6 +857,7 @@ mod Test {
 		assert_eq!(Enum::LoggerInfo.Priority(), Priority::Enum::Low);
 	}
 
+	/// An unknown or empty wire string is refused.
 	#[test]
 	fn RejectsUnknown() {
 		assert!(Enum::from_str("nope:nope").is_err());
@@ -854,6 +865,7 @@ mod Test {
 		assert!(Enum::from_str("").is_err());
 	}
 
+	/// No two variants share a wire string.
 	#[test]
 	fn UniqueWireStrings() {
 		let mut Seen = std::collections::HashSet::new();
@@ -1114,46 +1126,50 @@ export default {
 pub mod Priority {
 	//! # IPC::Channel::Priority: the scheduling lane
 	//!
-	//! ## What this is
+	//! ## Contract
 	//!
-	//! The IPC scheduling priority enum (`High`, `Normal`, `Low`), kept
-	//! separate from `Echo::Task::Priority` so Common stays dependency-free on
-	//! Echo. Mountain's `mountain_ipc_invoke` wrapper maps it at the single
-	//! submit site.
+	//! - `Enum` names the lanes `High`, `Normal` and `Low`.
+	//! - `MUST NOT` couple to `Echo::Task::Priority`: this enum stays
+	//!   dependency-free on Echo (mechanism: separate enum).
 	//!
-	//! ## What it refuses
+	//! ## Limits
 	//!
-	//! - Nothing at this level: it is an enum with three named lanes; there is
-	//!   no numeric ordering to misuse.
+	//! - Does not order lanes numerically; Mountain's `mountain_ipc_invoke`
+	//!   wrapper maps `Enum` to `Echo::Task::Priority` at the single submit
+	//!   site.
 
-	/// Deliberately isolated from `Echo::Task::Priority` so Common stays
-	/// dependency-free on Echo. Mountain's `mountain_ipc_invoke` wrapper maps
-	/// `Enum` → `Echo::Task::Priority` at the single submit site.
+	/// The scheduling lanes, isolated from `Echo::Task::Priority` so Common
+	/// stays dependency-free on Echo.
 	#[derive(Clone, Copy, Debug, Eq, Hash, PartialEq)]
 	pub enum Enum {
+		/// Direct user action.
 		High,
 
+		/// Everything not classified as `High` or `Low`.
 		Normal,
 
+		/// Background or deferrable work.
 		Low,
 	}
 }
 
 /// Route metadata for the IPC channel-route resolver.
 ///
-/// ## What this is
+/// ## Contract
 ///
-/// `Alias` maps a VS Code IPC channel id whose Mountain wire prefix differs
-/// from the channel id. `Predicate` names the prefixes Mountain matches with
-/// a `starts_with("prefix:")` predicate instead of a literal wire in the
-/// registry. `Maintain Codegen Sync` mirrors both into
-/// `Element/Wind/Source/IPC/ChannelRouteMap.ts`, and `ChannelRoute.ts`
-/// resolves every renderer channel through that mirror.
+/// - `Alias: &[(&str, &str)]` maps a VS Code IPC channel id to a Mountain
+///   wire prefix that differs from the channel id.
+/// - `Predicate: &[&str]` names prefixes Mountain matches with a
+///   `starts_with("prefix:")` predicate instead of a literal wire.
+/// - `MUST` keep both tables mirrored in
+///   `Element/Wind/Source/IPC/ChannelRouteMap.ts` (mechanism:
+///   `RouteMirrorAgrees` test).
 ///
-/// ## What it refuses
+/// ## Limits
 ///
-/// - A route the registry cannot back: `ResolveRoute` returns `null` for a
-///   channel with no alias, no registered prefix and no predicate prefix.
+/// - Does not resolve a route; `ChannelRoute.ts` resolves renderer channels
+///   through the mirror. A standalone Common checkout reports `NotEvaluated`
+///   instead of agreement.
 pub mod Route {
 	/// Channel ids whose Mountain wire prefix differs from the channel id.
 	pub const Alias:&[(&str, &str)] = &[
@@ -1171,6 +1187,7 @@ pub mod Route {
 	pub const Predicate:&[&str] = &["extensionHostStarter", "localPty"];
 }
 
+/// Proves `Route` matches its TypeScript mirror.
 #[cfg(test)]
 mod route_tests {
 	use std::path::PathBuf;

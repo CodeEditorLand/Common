@@ -1,23 +1,21 @@
 //! # IPC::ChannelStub: the static stub table for unhandled channels
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The channels the workbench calls that have no Mountain handler: one row per
-//! channel id, `Methods` the JSON object of method → value. Shapes keep
-//! callers from crashing on `undefined` (arrays, tuples, objects and settled
-//! Promises where the workbench calls `.map`/`.forEach`/`.then`/destructures
-//! directly).
+//! - `Table: &[(&str, &str)]` holds `(Channel, Methods JSON)` rows for
+//!   channels the workbench calls that have no Mountain handler.
+//! - `MUST` encode `undefined` as `{"__Stub":"Undefined"}` and a settled
+//!   Promise as `{"__Stub":"Resolved","Value":...}` (mechanism: documented JSON
+//!   sentinel convention).
+//! - `MUST` keep every row mirrored in
+//!   `Element/Wind/Source/IPC/ChannelStubMap.ts` (mechanism:
+//!   `StubMirrorAgrees` test).
 //!
-//! JSON has no `undefined` and no Promise, so two sentinel objects carry them:
-//! `{"__Stub":"Undefined"}` and `{"__Stub":"Resolved","Value":…}` (a settled
-//! Promise of `Value`). `Maintain Codegen Sync` mirrors this table into
-//! `Element/Wind/Source/IPC/ChannelStubMap.ts`, whose `HydrateStub` turns the
-//! sentinels back into `undefined` and `Promise.resolve`.
+//! ## Limits
 //!
-//! ## What it refuses
-//!
-//! - A row whose `Methods` is not a JSON object: `HydrateStub` would not know
-//!   what to build, so the scanner in `Maintain Codegen Sync` refuses it.
+//! - Does not validate that `Methods` is a JSON object: the scanner in
+//!   `Maintain Codegen Sync` refuses a non-object row. A standalone Common
+//!   checkout reports `NotEvaluated` instead of agreement.
 
 /// `(Channel, Methods JSON)` rows, in declaration order.
 pub const Table:&[(&str, &str)] = &[
@@ -146,6 +144,7 @@ pub const Table:&[(&str, &str)] = &[
 	),
 ];
 
+/// Proves `Table` matches its TypeScript mirror.
 #[cfg(test)]
 mod tests {
 	use std::path::PathBuf;

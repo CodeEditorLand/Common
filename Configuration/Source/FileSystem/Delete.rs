@@ -1,35 +1,30 @@
-//! # Delete Effect
+//! # FileSystem::Delete: delete a file or directory
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Declarative `Action::Struct` that deletes a file or directory through the
-//! `FileSystem::Writer::Trait` capability, with `Recursive` and `UseTrash`
-//! flags.
+//! - `Fn(Path: PathBuf, Recursive: bool, UseTrash: bool) ->
+//!   Action::Struct<Arc<dyn Writer::Trait>, Common::Enum, ()>`: builds an
+//!   effect that calls `Writer::Trait::Delete(Path, Recursive, UseTrash)`.
+//! - `MUST NOT` swallow a failure: the effect returns the provider's
+//!   `Result<(), Common::Enum>` unchanged (mechanism: `Result`).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing locally: `Writer.Delete` returns its own error through
-//!   `Common::Enum`.
+//! - Does not delete anything or decide how `Recursive` and `UseTrash` are
+//!   honoured; `Writer::Trait` owns the operation and its error.
 
 use std::{path::PathBuf, sync::Arc};
 
 use super::Writer;
 use crate::{Effect::Action, Error::Common};
 
-/// Creates an effect that, when executed, will delete a file or directory at
-/// the specified path.
-/// It uses the `FileSystemWriter` capability from the environment to perform
-/// the actual file I/O.
+/// Builds an effect that deletes a file or directory at `Path` through
+/// `Writer::Trait`.
 ///
-/// # Parameters
-/// * `Path`: The `PathBuf` of the file or directory to delete.
-/// * `Recursive`: If `true`, deletes a directory and all its contents
-///   recursively. This has no effect if the path is a file.
-/// * `UseTrash`: If `true`, moves the item to the system's trash or recycling
-///   bin instead of permanently deleting it.
+/// # Errors
 ///
-/// # Returns
-/// An `Action::Struct` that resolves to `()` on success.
+/// The returned effect resolves to `Common::Enum` when `Writer::Trait::Delete`
+/// fails.
 pub fn Fn(
 	Path:PathBuf,
 

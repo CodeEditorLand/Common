@@ -1,34 +1,30 @@
-//! # Rename Effect
+//! # FileSystem::Rename: rename or move an entry
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Declarative `Action::Struct` that renames or moves a file or directory
-//! through the `FileSystem::Writer::Trait` capability, with an `Overwrite`
-//! flag.
+//! - `Fn(Source: PathBuf, Target: PathBuf, Overwrite: bool) ->
+//!   Action::Struct<Arc<dyn Writer::Trait>, Common::Enum, ()>`: builds an
+//!   effect that calls `Writer::Trait::Rename(Source, Target, Overwrite)`.
+//! - `MUST NOT` swallow a failure: the effect returns the provider's
+//!   `Result<(), Common::Enum>` unchanged (mechanism: `Result`).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing locally: `Writer.Rename` returns its own error through
-//!   `Common::Enum`.
+//! - Does not perform the rename or decide what `Overwrite` means;
+//!   `Writer::Trait` owns the operation and its error.
 
 use std::{path::PathBuf, sync::Arc};
 
 use super::Writer;
 use crate::{Effect::Action, Error::Common};
 
-/// Creates an effect that, when executed, will rename (or move) a file or
-/// directory from a source path to a target path.
-/// It uses the `FileSystemWriter` capability from the environment to perform
-/// the actual file I/O.
+/// Builds an effect that renames or moves an entry from `Source` to `Target`
+/// through `Writer::Trait`.
 ///
-/// # Parameters
-/// * `Source`: The `PathBuf` of the file or directory to rename.
-/// * `Target`: The `PathBuf` of the new name or location.
-/// * `Overwrite`: If `true`, an existing file or directory at the target path
-///   will be overwritten.
+/// # Errors
 ///
-/// # Returns
-/// An `Action::Struct` that resolves to `()` on success.
+/// The returned effect resolves to `Common::Enum` when
+/// `Writer::Trait::Rename` fails.
 pub fn Fn(
 	Source:PathBuf,
 

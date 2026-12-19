@@ -1,19 +1,20 @@
-//! # FileSystem Service
+//! # FileSystem: the filesystem service contract
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The module interface for the FileSystem service contract: the `Reader`,
-//! `Writer` and `Watcher` traits, their DTOs, and one `Action::Struct`
-//! constructor per filesystem operation.
+//! - Declares `Reader`, `Writer`, `Watcher`, `DTO` and one effect constructor
+//!   per filesystem operation.
+//! - `MUST NOT` open a second I/O path: every effect in this context reaches
+//!   the filesystem through `Reader::Trait` or `Writer::Trait`.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing at this level: it is a declaration file; `FileSystem::Reader` and
+//! - Nothing at this level: declaration file; `FileSystem::Reader` and
 //!   `FileSystem::Writer` own their contracts and refusals.
+//!
 //! Schema index: `FileSystem` declares the `FileSystem` namespace and its
 //! children.
 
-// --- Trait Definitions ---
 /// Trait for reading files and listing directories.
 pub mod Reader;
 
@@ -23,11 +24,9 @@ pub mod Writer;
 /// Trait for watching file system changes.
 pub mod Watcher;
 
-// --- Data Transfer Objects ---
 /// DTOs for the FileSystem service.
 pub mod DTO;
 
-// --- Effect Constructors ---
 /// Effect constructor for copying files.
 pub mod Copy;
 

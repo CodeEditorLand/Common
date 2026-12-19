@@ -1,13 +1,15 @@
 //! # Common::Home: the Common crate's own location
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Compile-time root of the `Common` package (`env!("CARGO_MANIFEST_DIR")`), so
-//! dependants never rebuild its path from their own manifest directory.
+//! - `Root() -> &'static Path`: returns `env!("CARGO_MANIFEST_DIR")`.
+//! - `Source() -> PathBuf`: returns
+//!   `Root().join("Configuration").join("Source")`.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing: compile-time constants only.
+//! - Nothing: compile-time path constants only; does not verify the paths exist
+//!   on disk.
 
 use std::path::{Path, PathBuf};
 
