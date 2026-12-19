@@ -1,23 +1,32 @@
 //! # Template: the Element index card for Common
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The card `Land/Element/README.md` shows for this Element: the emoji it
-//! leads with and the link to its repository, composed with Topcoat's `view!`
-//! from the model `Template::Model::Struct`.
+//! - `Emoji: &str`: the emoji the index card leads with.
+//! - `Template(Model: &Model) -> impl View + use<'_>`: renders the card as the
+//!   emoji followed by a Markdown link whose bold label is `Model.Name` and
+//!   whose target is `Model.URL`.
+//! - `MUST` export both items under these exact names: `Grammar::Template!`
+//!   emits `Common::Emoji` and `Common::Template(Model)` by name (mechanism:
+//!   macro expansion).
+//! - `MUST` take the name and URL from the model; this file stores neither.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! The Element owns the shape of its own entry. `Maintain Template` collects
-//! this file through `Grammar::Template!`, feeds it the model and writes
-//! the index; the Element never edits the index by hand.
+//! - Nothing is compiled by Common itself: this file sits outside the crate
+//!   root (`Configuration/Source/Library.rs`) and is parsed by Maintain's
+//!   `Grammar::Template!` into `Template::Registry`, where
+//!   `crate::Template::Model::Struct` resolves to Maintain's model.
+//! - Does not validate `Model.Name` or `Model.URL`: both are passed to
+//!   Topcoat's `view!` as the model supplies them.
+//! - Does not lay out the index: `Template::Index` and `Template::Run` in
+//!   Maintain arrange the cards and write `Element/README.md`.
 //!
-//! ## What it refuses
+//! External contract: `Grammar::Template!` reads `Emoji` and `Template` by
+//! name from this file.
 //!
-//! - A hand-typed name or link: both come from the model the registry feeds.
-//! - A second card: the one exported `Template` function is the entry.
-//! - Markdown that Topcoat escapes: the literal pieces are HTML-inert, and the
-//!   interpolated values are escaped by Topcoat, which is what a name needs.
+//! Because: each Element owns the shape of its own card while Maintain owns
+//! the layout and the write.
 
 use topcoat::{
 	context::Cx,
@@ -29,7 +38,8 @@ use crate::Template::Model::Struct as Model;
 /// The emoji this Element's index card leads with.
 pub const Emoji:&str = "🧑🏻‍🏭";
 
-/// Render this Element's index card.
+/// Renders this Element's index card: the emoji followed by a Markdown link
+/// whose bold label is `Model.Name` and whose target is `Model.URL`.
 pub fn Template(Model:&Model) -> impl View + use<'_> {
 	let cx = Cx::new();
 
