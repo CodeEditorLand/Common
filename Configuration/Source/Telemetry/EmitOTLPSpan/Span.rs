@@ -107,13 +107,7 @@ pub fn Fn(Name:&str, StartNano:u64, EndNano:u64, Attributes:&[(&str, &str)]) {
 		Client::TierStatic.get().map(|T| T.AsStr()).unwrap_or("common");
 
 	Console::Telemetry::Span_Gated(
-		Name,
-		TierStr,
-		StartNano,
-		EndNano,
-		Attributes,
-		None,
-		true,
+		Name, TierStr, StartNano, EndNano, Attributes, None, true,
 	);
 }
 

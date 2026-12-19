@@ -12,11 +12,7 @@
 use std::path::{Path, PathBuf};
 
 /// The `Element/Common` root directory.
-pub fn Root() -> &'static Path {
-	Path::new(env!("CARGO_MANIFEST_DIR"))
-}
+pub fn Root() -> &'static Path { Path::new(env!("CARGO_MANIFEST_DIR")) }
 
 /// The `Element/Common/Configuration/Source` directory.
-pub fn Source() -> PathBuf {
-	Root().join("Configuration").join("Source")
-}
+pub fn Source() -> PathBuf { Root().join("Configuration").join("Source") }
