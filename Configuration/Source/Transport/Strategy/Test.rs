@@ -1,18 +1,21 @@
 //! # Transport::Strategy::Test: error codes and metrics
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The test-only module covering retryable error codes and recommended retry
-//! delays; test identities preserved: `TestRetryableErrorCodes`,
-//! `TestErrorRecommendedDelays`.
+//! - Proves `ConnectionFailed`, `Timeout` and `RateLimited` are retryable while
+//!   `InvalidRequest` and `NotFound` are not, and pins the recommended delays
+//!   (1000, 500, 2000 ms; 0 for non-retryable).
+//! - `MUST NOT` return a nonzero delay for a non-retryable code.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing: it is test-only; non-retryable codes are asserted to return
-//!   `false` and a zero delay.
+//! - Test-only; it covers `Code::Enum` predicates, not metrics recording.
+//! - Test identities: `TestRetryableErrorCodes`,
+//!   `TestErrorRecommendedDelays`.
 
 use super::Code;
 
+/// The retryable and non-retryable classifications are pinned.
 #[test]
 fn TestRetryableErrorCodes() {
 	assert!(Code::Enum::ConnectionFailed.IsRetryable());
@@ -26,6 +29,7 @@ fn TestRetryableErrorCodes() {
 	assert!(!Code::Enum::NotFound.IsRetryable());
 }
 
+/// The recommended delay for each retryable code and zero otherwise.
 #[test]
 fn TestErrorRecommendedDelays() {
 	assert_eq!(

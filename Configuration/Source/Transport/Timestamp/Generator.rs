@@ -1,14 +1,14 @@
 //! # Transport::Timestamp::Generator: how a timestamp is read
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The trait a transport backend implements to read the current timestamp in
-//! microseconds since the Unix epoch.
+//! - `Trait::Now() -> Type` returns the current timestamp in microseconds
+//!   since the Unix epoch.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing at this level: the trait has one infallible method; a backend that
-//!   cannot read a clock cannot satisfy it.
+//! - The method is infallible, so a backend with no readable clock must still
+//!   return a value (for example `0`) rather than report an error.
 
 /// Generator trait for timestamps.
 pub trait Trait {

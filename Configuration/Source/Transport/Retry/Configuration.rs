@@ -1,13 +1,19 @@
 //! # Transport::Retry::Configuration: retry timings
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The retry policy view: maximum attempts (default 3), base delay (100 ms),
-//! maximum delay (10 s) and jitter (default on), projected from the shared
-//! `Transport::Config` via `From` with standalone defaults as fallback.
+//! - `Struct` carries `MaximumAttempts`, `BaseDelay`, `MaximumDelay` and
+//!   `JitterEnabled`.
+//! - `Default` yields 3 attempts, 100 ms base delay, 10 s maximum delay and
+//!   jitter enabled.
+//! - `From<&Transport::Config::Struct>` projects `MaximumRetries`,
+//!   `RetryBaseDelay`, `RetryMaximumDelay` and `RetryJitterEnabled` from the
+//!   shared configuration; the shared configuration is the authority.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
+//! - No validation of the values: zero attempts, a zero delay or a maximum
+//!   below the base delay are accepted as given.
 //! - Nothing at this level: it is a plain config struct; the retry strategy
 //!   owns enforcement.
 
@@ -64,6 +70,17 @@ impl From<&super::super::Config::Struct> for Struct {
 
 #[cfg(test)]
 mod Test {
+	//! # Transport::Retry::Configuration::Test: projection and defaults
+	//!
+	//! ## Contract
+	//!
+	//! - Proves `From<&Config::Struct>` projects every field and `Default`
+	//!   agrees with the shared configuration's defaults.
+	//!
+	//! ## Limits
+	//!
+	//! - Test-only; it asserts no retry scheduling.
+
 	use std::time::Duration;
 
 	use super::Struct;

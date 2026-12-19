@@ -1,16 +1,20 @@
 //! # Transport::Response::Test: construction and validation
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The test-only module covering response construction, error mapping and
-//! validation; test identities preserved: `TestUnifiedResponseSuccess`,
-//! `TestUnifiedResponseError`, `TestUnifiedResponseFromTransportError`,
-//! `TestResponseValidation`.
+//! - Proves `Success` and `Failure` set the success flag, correlation id and
+//!   error as stated; `FromTransportError` copies the code and message;
+//!   `Validate` accepts a valid reply and refuses an empty correlation id and
+//!   a failure with no error.
+//! - `MUST NOT` accept a failure without an error: the validation test pins
+//!   `Err`.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing: it is test-only; empty correlation ids and a failure without an
-//!   error are asserted to fail validation.
+//! - Test-only; it asserts no wire encoding or transport behaviour.
+//! - Test identities: `TestUnifiedResponseSuccess`,
+//!   `TestUnifiedResponseError`, `TestUnifiedResponseFromTransportError`,
+//!   `TestResponseValidation`.
 
 use super::{
 	super::{Error as TransportError, Strategy::Code::Enum::ConnectionFailed},
@@ -18,6 +22,7 @@ use super::{
 	Struct,
 };
 
+/// `Success` sets the success flag, correlation id and payload.
 #[test]
 fn TestUnifiedResponseSuccess() {
 	let Response = Struct::Success("req-123".to_string(), b"result".to_vec());
@@ -31,6 +36,7 @@ fn TestUnifiedResponseSuccess() {
 	assert!(Response.Error.is_none());
 }
 
+/// `Failure` sets the error and clears the success flag.
 #[test]
 fn TestUnifiedResponseError() {
 	let Failure = Error::Struct::New(ConnectionFailed, "Connection timeout");
@@ -46,6 +52,7 @@ fn TestUnifiedResponseError() {
 	assert_eq!(Response.Error.as_ref().unwrap().Code, ConnectionFailed);
 }
 
+/// `FromTransportError` copies the code and message from a transport error.
 #[test]
 fn TestUnifiedResponseFromTransportError() {
 	let TransportErrorValue =
@@ -62,6 +69,7 @@ fn TestUnifiedResponseFromTransportError() {
 	assert!(Response.Error.as_ref().unwrap().Message.contains("Conn failed"));
 }
 
+/// `Validate` refuses an empty correlation id and a failure with no error.
 #[test]
 fn TestResponseValidation() {
 	let Response = Struct::Success("abc".to_string(), Vec::new());

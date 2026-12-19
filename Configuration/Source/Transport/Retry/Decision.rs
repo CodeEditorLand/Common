@@ -1,26 +1,25 @@
 //! # Transport::Retry::Decision: may this failure be replayed?
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The conditional retry decision: operation effect, commit knowledge and the
-//! failure class together decide whether a retry is safe.
+//! - `Fn(Effect, Commit, Retryable) -> Enum`: returns `DoNotRetry` when
+//!   `Retryable` is `false`; otherwise `ReadOnly` retries, `Mutating` retries
+//!   only when `Commit` is `NotStarted`, returns `DoNotRetry` when `Committed`
+//!   and `Unresolved` when `Unknown`, and an `Unknown` effect is `Unresolved`.
+//! - `MUST NOT` return `Retry` for a mutating operation whose commit state is
+//!   `Unknown` (mechanism: `match`).
+//! - `MUST NOT` return `Retry` for any failure whose transport classification
+//!   is not retryable (mechanism: early `if !Retryable`).
+//! - Refuses an undeclared effect: `Effect::Enum::Unknown` never retries
+//!   automatically (mechanism: `match` arm returning `Unresolved`).
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! A transport error class alone cannot justify a replay. `Timeout` and
-//! `RemoteError` are both "retryable" as transport failures, but a timed-out
-//! write may have committed at the far end: replaying it applies the mutation
-//! twice. The decision therefore separates three answers - retry, do not
-//! retry, and unresolved - and never guesses the third one into the first.
+//! - Does not reconcile an `Unresolved` outcome; the caller must decide.
+//! - Does not count attempts or compute delays; `Configuration` owns timings.
 //!
-//! ## What it refuses
-//!
-//! - A replay of a mutating operation whose commit state is unknown.
-//! - A replay of any operation whose failure class is not retryable.
-//! - An inferred effect: an operation that has not declared its effect is
-//!   `Unknown`, and an unknown effect never retries automatically.
-//!
-//! Exports: `Enum`, `Fn`.
+//! Because: a transport error class alone cannot justify a replay - a
+//! timed-out write may have committed at the far end.
 
 /// What an operation does to the resource it names.
 pub mod Effect {
@@ -101,8 +100,21 @@ pub fn Fn(Effect:Effect::Enum, Commit:Commit::Enum, Retryable:bool) -> Enum {
 
 #[cfg(test)]
 mod Test {
+	//! # Transport::Retry::Decision::Test: replay verdicts
+	//!
+	//! ## Contract
+	//!
+	//! - Proves non-retryable failures never replay, reads replay, unstarted
+	//!   mutations replay, committed mutations do not, and uncertain mutations
+	//!   or unknown effects are `Unresolved`.
+	//!
+	//! ## Limits
+	//!
+	//! - Test-only; it asserts no attempt timing.
+
 	use super::{Commit, Effect, Enum, Fn};
 
+	/// A non-retryable failure class is refused before effect is considered.
 	#[test]
 	fn NonRetryableFailureIsNeverReplayed() {
 		for Effect in [Effect::Enum::ReadOnly, Effect::Enum::Mutating] {
@@ -113,6 +125,8 @@ mod Test {
 		}
 	}
 
+	/// A read has no commit to duplicate, so it retries whatever the commit
+	/// state.
 	#[test]
 	fn AReadIsReplayable() {
 		assert_eq!(
@@ -121,6 +135,7 @@ mod Test {
 		);
 	}
 
+	/// A mutation that never reached the resource can be replayed safely.
 	#[test]
 	fn AnUnstartedMutationIsReplayable() {
 		assert_eq!(
@@ -148,6 +163,7 @@ mod Test {
 		);
 	}
 
+	/// An undeclared effect is unresolved for every commit state.
 	#[test]
 	fn AnUnknownEffectIsUnresolved() {
 		for Commit in [

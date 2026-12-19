@@ -1,16 +1,21 @@
 //! # Transport::Strategy: the transport contract
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The core trait every transport implements (`Send + Sync`): connect,
-//! disconnect, send request/notification, stream events, connection/latency/
-//! kind/configuration/capabilities/metrics accessors, plus its `Breaker`,
-//! `Capabilities`, `Code`, `Metrics` and test children.
+//! - `Trait: Send + Sync` requires `Connect`, `Disconnect`, `SendRequest`,
+//!   `SendNotification`, `StreamEvents`, `IsConnected`, `LatencyMilliseconds`,
+//!   `TransportKind`, `Configuration`, `SupportsStreaming`, `Capabilities` and
+//!   `Metrics`.
+//! - `MUST` return `Err(Error::Struct)` from every fallible operation rather
+//!   than a fabricated empty result.
+//! - Declares `Breaker`, `Capabilities`, `Code`, `Metrics` and `Test`.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Every fallible operation returns `Result<_, Error::Struct>`; a transport
-//!   that cannot answer surfaces the error rather than an empty result.
+//! - The trait enforces no state machine (connect before send) and no retry
+//!   policy.
+//! - `IsConnected` and `Metrics` are snapshots; `LatencyMilliseconds` is an
+//!   estimate, not a measurement.
 
 use async_trait::async_trait;
 

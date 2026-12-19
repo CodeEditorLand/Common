@@ -1,13 +1,26 @@
 //! # Transport::Error: the unified transport error
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The unified error type for all transport operations: `Strategy::Code::Enum`
-//! code, message, optional boxed source, transport kind, method, correlation
-//! id, retry attempt and key-value context.
+//! - `Struct::New(Code, Message) -> Self`: builds an error with no source,
+//!   method, correlation id, transport kind, retry count or context.
+//! - `WithTransportKind`/`WithMethod`/`WithCorrelationIdentifier`/
+//!   `WithRetryAttempt`/`WithContext`/`WithSource`: chainable setters for the
+//!   matching field.
+//! - `IsRetryable() -> bool` and `RetryDelayMilliseconds() -> u64` delegate to
+//!   `Strategy::Code::Enum`; they do not inspect the message or source.
+//! - `FullMessage() -> String`: renders the message plus every populated
+//!   field.
+//! - `MUST NOT` assume `Clone` preserves `Source`: cloning drops the boxed
+//!   cause (`Source` becomes `None`).
+//! - `MUST NOT` assume equality compares `Source`: `PartialEq`/`Eq` compare
+//!   every field except the boxed cause.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
+//! - `TransportKind` is empty after `New` and `"unknown"` in the convenience
+//!   constructors; nothing ties it to the transport that failed.
+//! - `FullMessage` orders `Context` entries by `HashMap` iteration order.
 //! - Nothing at this level: it is the error value itself; `Display`/`Error`
 //!   expose it and transports return it from every fallible operation.
 
@@ -44,7 +57,7 @@ pub struct Struct {
 }
 
 impl Struct {
-	/// Creates a new `TransportError` with the given code and message.
+	/// Creates a new transport error with the given code and message.
 	pub fn New(Code:Code::Enum, Message:impl Into<String>) -> Self {
 		Self {
 			Code,
@@ -307,8 +320,21 @@ impl Struct {
 
 #[cfg(test)]
 mod Test {
+	//! # Transport::Error::Test: construction, context and rendering
+	//!
+	//! ## Contract
+	//!
+	//! - Proves `Connection` sets the code and message, builder setters record
+	//!   fields, retryability delegates to the code, and `FullMessage` renders
+	//!   method, correlation id and transport kind.
+	//!
+	//! ## Limits
+	//!
+	//! - Test-only; it asserts no transport behaviour.
+
 	use super::*;
 
+	/// `Connection` sets `ConnectionFailed` and carries the message.
 	#[test]
 	fn TestTransportErrorConstruction() {
 		let Error = Struct::Connection("Connection refused");
@@ -318,6 +344,7 @@ mod Test {
 		assert!(Error.Message.contains("Connection refused"));
 	}
 
+	/// Builder setters record method, correlation id and context.
 	#[test]
 	fn TestErrorContext() {
 		let Error = Struct::New(Code::Enum::Timeout, "Request timed out")
@@ -335,6 +362,7 @@ mod Test {
 		);
 	}
 
+	/// Retryability delegates to the error code.
 	#[test]
 	fn TestErrorIsRetryable() {
 		let ConnectionError = Struct::Connection("Connection failed");
@@ -346,6 +374,8 @@ mod Test {
 		assert!(!InvalidError.IsRetryable());
 	}
 
+	/// `FullMessage` includes message, method, correlation id and transport
+	/// kind.
 	#[test]
 	fn TestErrorFullMessage() {
 		let Error = Struct::Timeout("Operation timed out")

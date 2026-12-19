@@ -1,13 +1,24 @@
 //! # Transport::Response: a protocol-agnostic reply
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! A unified response message usable over any transport: correlation ID,
-//! success flag, binary payload, optional `Error::Struct`, metadata and the
-//! generation timestamp.
+//! - `Success(CorrelationIdentifier, Payload) -> Self` and
+//!   `Failure(CorrelationIdentifier, Error, Payload) -> Self`: build a reply
+//!   stamped with the current timestamp; `Failure` uses an empty payload when
+//!   `Payload` is `None`.
+//! - `FromTransportError(CorrelationIdentifier, TransportError) -> Self`:
+//!   builds a failure carrying the transport error's code and message only;
+//!   the transport error's details and context are dropped.
+//! - `IsSuccess() -> bool` and `IsError() -> bool` read the `Success` flag;
+//!   `ErrorCode() -> Option<Strategy::Code::Enum>` reads the error's code.
+//! - `Validate() -> Result<(), String>`: refuses an empty correlation id, a
+//!   success carrying an error, and a failure carrying no error (mechanism:
+//!   `Result`/`C!` guard).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
+//! - `Validate` does not require a payload on success or check payload
+//!   encoding.
 //! - Nothing at this level: it is a plain data struct; `Validate` and the
 //!   transport own checking a reply's consistency.
 
@@ -142,7 +153,13 @@ impl Struct {
 	/// Checks if this response is an error.
 	pub fn IsError(&self) -> bool { !self.Success }
 
-	/// Validates the response.
+	/// Validates the response's correlation id and success/error agreement.
+	///
+	/// # Errors
+	///
+	/// Returns a message when `CorrelationIdentifier` is empty, when
+	/// `Success` is `true` and `Error` is set, or when `Success` is `false`
+	/// and `Error` is absent.
 	pub fn Validate(&self) -> Result<(), String> {
 		if self.CorrelationIdentifier.is_empty() {
 			return Err("correlation_id cannot be empty".to_string());

@@ -1,16 +1,21 @@
 //! # TreeView::DTO::Item: one tree-view item
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The render description of a `vscode.TreeItem`, sent from Cocoon (where
-//! `TreeDataProvider` lives) to Mountain (UI state): handle, parent, label,
-//! description, resource URI, tooltip, command, collapsible state, context
-//! value, icon/theme icon and checkbox state.
+//! - `Struct` is the camelCase-serialized render description of a
+//!   `vscode.TreeItem`: required `Handle` and `CollapsibleState`, optional
+//!   `ParentHandle`, `Label`, `Description`, `ResourceURI` (wire name
+//!   `resourceUri`), `Tooltip`, `Command`, `ContextValue`, `Icon`, `ThemeIcon`
+//!   and `CheckboxState`.
+//! - `MUST` omit absent optional fields on serialize (`skip_serializing_if`).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing at this level: it is a serializable data struct; the tree view
-//!   host owns rendering and validation.
+//! - `Label`, `Tooltip`, `Command`, `ResourceURI`, `Icon`, `ThemeIcon` and
+//!   `CheckboxState` are untyped JSON `Value`; their internal shape is not
+//!   checked here.
+//! - No validation of handles, URIs or collapsible-state values; the tree
+//!   view host owns rendering and validation.
 
 use serde::{Deserialize, Serialize};
 use serde_json::Value;

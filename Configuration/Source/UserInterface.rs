@@ -1,28 +1,25 @@
-//! # UserInterface Service
+//! # UserInterface: the UserInterface service namespace
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The module interface for the UserInterface service contract: the
-//! `Provider` trait, its DTOs, and the `ShowInputBox`, `ShowMessage`,
-//! `ShowOpenDialog`, `ShowQuickPick` and `ShowSaveDialog` constructors; it
-//! declares the `UserInterface` namespace and its children.
+//! - Declares the `UserInterface` namespace and its children: `Provider`, `DTO`
+//!   and the effect constructors `ShowInputBox`, `ShowMessage`,
+//!   `ShowOpenDialog`, `ShowQuickPick` and `ShowSaveDialog`.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing at this level: it is a declaration file; `UserInterface::Provider`
-//!   owns the UI contract and its refusals.
+//! - Nothing at this level: declaration file; `UserInterface::Provider` owns
+//!   the UI contract and its refusals and `UserInterface::DTO` owns the DTO
+//!   shapes.
 //! Schema index: `UserInterface` declares the `UserInterface` namespace and its
 //! children.
 
-// --- Trait Definition ---
 /// Trait for showing dialogs, messages, quick picks, and input boxes.
 pub mod Provider;
 
-// --- Data Transfer Objects ---
 /// DTOs for the UserInterface service.
 pub mod DTO;
 
-// --- Effect Constructors ---
 /// Effect constructor for showing an input box.
 pub mod ShowInputBox;
 

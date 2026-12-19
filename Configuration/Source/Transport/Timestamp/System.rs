@@ -1,13 +1,17 @@
 //! # Transport::Timestamp::System: the system-clock generator
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The default `Generator::Trait` implementation: reads `SystemTime::now()`
-//! and converts it to microseconds since the Unix epoch.
+//! - `Struct::Now() -> Type` reads `SystemTime::now()` and converts it to
+//!   microseconds since the Unix epoch.
+//! - Refuses a pre-epoch clock error by returning `0` (mechanism:
+//!   `unwrap_or(0)`).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - A pre-epoch clock: `unwrap_or(0)` yields `0` instead of panicking.
+//! - Follows the wall clock, so values are not guaranteed monotonic.
+//! - Resolution is one microsecond; a value beyond `u64` microseconds would
+//!   truncate in the cast.
 
 use std::time::{SystemTime, UNIX_EPOCH};
 

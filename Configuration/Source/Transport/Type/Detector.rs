@@ -1,16 +1,18 @@
 //! # Transport::Type::Detector: runtime transport detection
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The trait a backend implements to detect the best available transport for
-//! the current environment, check one transport's availability, and list all
-//! available transports.
+//! - `Trait: Send + Sync` requires `DetectBestTransport() -> Enum`,
+//!   `IsTransportAvailable(Enum) -> bool` and `ListAvailableTransports() ->
+//!   Vec<Enum>`.
+//! - `MUST` report absence through `IsTransportAvailable` or
+//!   `ListAvailableTransports` rather than an error: all three methods are
+//!   infallible.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing at this level: the trait's three methods are infallible; an
-//!   implementation reports absence through `IsTransportAvailable` /
-//!   `ListAvailableTransports` rather than an error.
+//! - The trait defines no probing mechanism or caching contract; an
+//!   implementation decides how availability is determined.
 
 use super::Enum;
 

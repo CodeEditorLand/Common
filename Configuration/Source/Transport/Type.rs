@@ -1,15 +1,19 @@
 //! # Transport::Type: which mechanism carries the message
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The transport type enum (`gRPC`, `IPC`, `WASM`, `Unknown`) with `AsString`,
-//! `Display`, case-insensitive `FromStr`, and the `Default`, `Detector` and
-//! test children.
+//! - `Enum` names the transport mechanism: `gRPC`, `IPC`, `WASM` or `Unknown`.
+//! - `AsString() -> &'static str` returns `"gRPC"`, `"IPC"`, `"WASM"` or
+//!   `"unknown"`; `Display` writes the same string.
+//! - `FromStr::from_str` accepts those spellings case-insensitively and
+//!   refuses an unrecognised spelling with an `anyhow::Error` naming the input
+//!   (mechanism: `match` + `Err`).
+//! - Declares `Default`, `Detector` and `Test`.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - An unrecognised spelling: `FromStr` returns `anyhow::Error` naming the
-//!   unknown transport type.
+//! - `FromStr` rejects leading/trailing whitespace; the serde derive uses the
+//!   variant names, not `AsString`.
 
 use std::fmt;
 

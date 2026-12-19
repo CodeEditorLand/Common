@@ -1,11 +1,11 @@
 //! # Transport::Strategy::Breaker: the circuit-breaker state
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The circuit-breaker state enum: `Closed` (default, requests flow), `Open`
-//! (requests rejected immediately) and `HalfOpen` (limited test requests).
+//! - `Enum` has `Closed` (the `Default`, requests flow), `Open` (requests
+//!   rejected immediately) and `HalfOpen` (limited test requests).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
 //! - Nothing at this level: it is a plain enum; the strategy owns transitions
 //!   and the refusal of requests in the `Open` state.

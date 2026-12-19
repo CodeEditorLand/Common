@@ -1,14 +1,14 @@
-//! # TreeView Service
+//! # TreeView: the TreeView service namespace
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The module interface for the TreeView service contract: its `Provider`
-//! trait and `DTO` children; it declares the `TreeView` namespace.
+//! - Declares the `TreeView` namespace and its children `DTO` and `Provider`.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing at this level: it is a declaration file; `TreeView::Provider` owns
-//!   the tree-data contract and its refusals.
+//! - Nothing at this level: declaration file; `TreeView::Provider` owns the
+//!   tree-data contract and its refusals, `TreeView::DTO` owns the item and
+//!   options shapes.
 //! Schema index: `TreeView` declares the `TreeView` namespace and its children.
 
 /// DTOs for the TreeView service.

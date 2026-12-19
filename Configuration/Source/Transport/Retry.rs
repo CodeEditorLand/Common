@@ -1,14 +1,16 @@
 //! # Transport::Retry: the retry strategy
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The retry strategy selector (`None`, `Fixed`, `Exponential`,
-//! `ExponentialJitter`) with its `Configuration` and `Decision` children.
+//! - `Enum` selects a retry policy: `None`, `Fixed`, `Exponential` or
+//!   `ExponentialJitter`.
+//! - Declares `Configuration` (timings) and `Decision` (replay verdict).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
 //! - Nothing at this level: it is an enum and a declaration; `Retry::Decision`
-//!   owns whether a failure may be replayed.
+//!   owns whether a failure may be replayed and `Retry::Configuration` owns
+//!   the timings.
 
 /// Retry strategy selector.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

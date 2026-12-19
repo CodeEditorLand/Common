@@ -1,13 +1,25 @@
 //! # Transport::Request: a protocol-agnostic request
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! A unified request message usable over any transport: optional correlation
-//! ID, dot-notation method, binary payload, metadata, creation timestamp and
-//! optional transport hint.
+//! - `Struct::New(Method) -> Self`: generates a correlation id and creation
+//!   timestamp; metadata and payload are empty and no transport hint is set.
+//! - `WithCorrelationIdentifier`/`WithPayload`/`WithMetadata`/
+//!   `WithMetadataMap`/`WithTransportHint`: chainable setters; `WithTimeout`
+//!   and `WithPriority` write `timeout_ms` and `priority` into `Metadata`.
+//! - `TimeoutMilliseconds() -> Option<u64>` and `Priority() -> Option<u32>`:
+//!   parse those metadata keys; an absent key yields `None`.
+//! - `Validate() -> Result<(), String>`: refuses an empty `Method`, an empty
+//!   `CorrelationIdentifier` when present, a non-numeric or zero `timeout_ms`,
+//!   and a non-numeric `priority` (mechanism: `Result`).
+//! - `MUST NOT` treat a present but unparseable `timeout_ms` as "no
+//!   deadline": `Validate` rejects it.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
+//! - No protocol-level method syntax is checked; dot notation is a
+//!   convention, not a validated grammar.
+//! - Metadata keys other than `timeout_ms` and `priority` are not validated.
 //! - Nothing at this level: it is a plain data struct; `Validate` and the
 //!   transport own checking a request's consistency.
 
@@ -137,7 +149,13 @@ impl Struct {
 		C!(Meta_Option(self.Metadata, "priority"))
 	}
 
-	/// Validates the request.
+	/// Validates the request's method, correlation id and numeric metadata.
+	///
+	/// # Errors
+	///
+	/// Returns a message when `Method` is empty, `CorrelationIdentifier` is
+	/// present but empty, `timeout_ms` is not a positive number, or
+	/// `priority` is not a number.
 	pub fn Validate(&self) -> Result<(), String> {
 		if self.Method.is_empty() {
 			return Err("method cannot be empty".to_string());
@@ -196,19 +214,26 @@ impl Struct {
 pub mod Test {
 	//! # Transport::Request::Test: construction, builder and validation
 	//!
-	//! ## What this is
+	//! ## Contract
 	//!
-	//! The test-only module covering request creation, builder chaining and
-	//! validation; test identities preserved: `TestUnifiedRequestCreation`,
-	//! `TestUnifiedRequestBuilder`, `TestUnifiedRequestValidation`.
+	//! - Proves `New` fills a correlation id and timestamp and leaves payload,
+	//!   metadata and hint empty; builder setters round-trip; `Validate` accepts
+	//!   a valid request and refuses an empty method, empty correlation id,
+	//!   malformed/zero `timeout_ms` and malformed `priority`.
+	//! - `MUST NOT` accept a malformed or zero deadline: the refusal tests pin
+	//!   that `Validate` returns `Err`.
 	//!
-	//! ## What it refuses
+	//! ## Limits
 	//!
-	//! - Nothing: it is test-only; invalid requests are asserted to fail
-	//!   validation.
+	//! - Test-only; it asserts no wire encoding or transport behaviour.
+	//! - Test identities: `TestUnifiedRequestCreation`,
+	//!   `TestUnifiedRequestBuilder`, `TestUnifiedRequestValidation`,
+	//!   `MalformedDeadlineIsRefused`, `MalformedPriorityIsRefused`.
 
 	use super::{super::Type, Struct};
 
+	/// `New` sets a correlation id and leaves payload, metadata and hint
+	/// empty.
 	#[test]
 	fn TestUnifiedRequestCreation() {
 		let Request = Struct::New("test.method");
@@ -224,6 +249,7 @@ pub mod Test {
 		assert!(Request.TransportHint.is_none());
 	}
 
+	/// Builder setters store payload, metadata, timeout, priority and hint.
 	#[test]
 	fn TestUnifiedRequestBuilder() {
 		let Request = Struct::New("fileSystem.readFile")
@@ -249,6 +275,8 @@ pub mod Test {
 		assert!(Request.Metadata.contains_key("traceparent"));
 	}
 
+	/// `Validate` accepts a valid request and refuses an empty method or
+	/// correlation id.
 	#[test]
 	fn TestUnifiedRequestValidation() {
 		let mut Request = Struct::New("valid.method");

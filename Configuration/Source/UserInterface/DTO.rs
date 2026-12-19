@@ -1,15 +1,15 @@
-//! # UserInterface DTO Module
+//! # UserInterface::DTO: Data Transfer Objects for the user interface
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The module interface for Data Transfer Objects of the UserInterface
-//! service: dialogs, messages, quick picks, input boxes and severity; it
-//! declares the `DTO` namespace and its children.
+//! - Declares the `DTO` namespace and its children: `Dialog`, `FileFilter`,
+//!   `InputBox`, `Message`, `Severity`, `OpenDialog`, `QuickPickItem`,
+//!   `QuickPick` and `SaveDialog`.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing at this level: it is a declaration file; each child owns its shape
-//!   and refusals.
+//! - Nothing at this level: declaration file; each child owns its shape and
+//!   refusals.
 //! Schema index: `DTO` declares the `DTO` namespace and its children.
 
 /// DTO for dialog window options (title, buttons, detail).

@@ -1,15 +1,22 @@
 //! # Transport::Strategy::Code: the error taxonomy
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The closed, numbered transport error taxonomy (100 `ConnectionFailed`
-//! through 114 `ConfigurationError`, the numbers are the wire contract), with
-//! `IsRetryable` and `RecommendedRetryDelayMilliseconds`.
+//! - `Enum` is the closed transport error taxonomy: 100 `ConnectionFailed`
+//!   through 114 `ConfigurationError` as `#[repr(u16)]` discriminants; the
+//!   numeric values MUST NOT be renumbered.
+//! - `IsRetryable() -> bool` is `true` only for `ConnectionFailed`,
+//!   `Timeout`, `RateLimited` and `RemoteError`.
+//! - `RecommendedRetryDelayMilliseconds() -> u64` returns 1000, 500, 2000 and
+//!   300 ms for those four codes and `0` for every other code.
+//! - Refuses an unknown variant name on deserialize (mechanism: serde derive).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing at this level: serde rejects unknown codes; non-retryable codes
-//!   return `false` and a zero delay.
+//! - The serde derive encodes variant names, not the numeric discriminants.
+//! - A code says nothing about commit state; `Retry::Decision` owns whether a
+//!   failure may be replayed.
+//! - The recommended delay is a constant hint, not a computed backoff.
 
 use serde::{Deserialize, Serialize};
 

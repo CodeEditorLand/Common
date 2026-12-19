@@ -1,15 +1,33 @@
 //! # Transport::Registry: the registered transports
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The transport registry: a name-keyed map of `Arc<dyn StrategyTrait>`, the
-//! active transport name and a `Selector::Struct` for automatic selection
-//! (plus the shared selection helpers).
+//! - `Register(Name, Transport) -> Result<(), Error::Struct>`: stores an
+//!   instance; re-registering the same `Arc` under the same name is
+//!   idempotent; a different instance under a taken name is refused with
+//!   `InvalidRequest` (mechanism: `Arc::ptr_eq` + `Result`).
+//! - `Unregister(Name) -> Result<(), Error::Struct>`: removes a transport;
+//!   refuses an unknown name with `NotFound` (mechanism: `match`); removing
+//!   the active transport clears `Active`.
+//! - `Select(Name) -> Result<(), Error::Struct>`: sets the active name;
+//!   refuses an unknown name with `NotFound` (mechanism: `C!` guard).
+//! - `AutoSelect(Context) -> Result<String, Error::Struct>`: resolves the
+//!   selector's kind to a registered name, preferring an exact name match and
+//!   otherwise the lexicographically first instance whose `TransportKind`
+//!   matches; refuses with `NotFound` when no instance matches.
+//! - `WaitForReady(Name, Timeout) -> Result<(), Error::Struct>`: polls
+//!   `IsConnected` every 50 ms; refuses an unknown name with `NotFound` and an
+//!   elapsed timeout with `Timeout`.
+//! - `MUST NOT` keep a removed transport selected: `Unregister` clears
+//!   `Active` when it names the removed transport.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing at this level: it is the registry value; selection errors surface
-//!   as `Error::Struct` from the registry's operations.
+//! - `Register` does not validate the name; empty or duplicate spellings of
+//!   different instances are refused only when they collide exactly.
+//! - `Unregister` does not disconnect the transport; it drops the registry's
+//!   `Arc`.
+//! - `List`/`GetAllMetrics`/`GetHealthStatus` order is `HashMap` order.
 
 use std::{collections::HashMap, sync::Arc, time::Duration};
 
@@ -31,6 +49,7 @@ use super::{
 	Type,
 };
 
+/// Name-keyed transport registry with an active selection and a selector.
 pub struct Struct {
 	/// Registered transports (name -> Arc\<dyn StrategyTrait\>)
 	Transports:HashMap<String, Arc<dyn StrategyTrait>>,
@@ -272,6 +291,18 @@ impl Default for Struct {
 
 #[cfg(test)]
 mod Test {
+	//! # Transport::Registry::Test: registration, selection and auto-select
+	//!
+	//! ## Contract
+	//!
+	//! - Proves registration/unregistration, idempotent same-instance register,
+	//!   conflict refusal, active clearing, kind-to-instance resolution and the
+	//!   error when no instance matches.
+	//!
+	//! ## Limits
+	//!
+	//! - Test-only; it uses mock transports, not real connections.
+
 	use async_trait::async_trait;
 
 	use super::{
@@ -285,6 +316,7 @@ mod Test {
 		*,
 	};
 
+	/// A new selector has a non-empty priority order.
 	#[test]
 	fn TestTransportSelectorCreation() {
 		let Selector = Selector::Struct::New();
@@ -292,6 +324,7 @@ mod Test {
 		assert!(!Selector.PriorityOrder.is_empty());
 	}
 
+	/// The default detector marks gRPC available in a context.
 	#[test]
 	fn TestTransportContextCreation() {
 		let Environment =
@@ -309,6 +342,7 @@ mod Test {
 		assert!(Context.TransportAvailable(Type::Enum::gRPC));
 	}
 
+	/// A new registry is empty and has no active transport.
 	#[test]
 	fn TestTransportRegistryCreation() {
 		let Registry = Struct::New();
@@ -318,6 +352,7 @@ mod Test {
 		assert!(Registry.ActiveName().is_none());
 	}
 
+	/// `Register` adds a transport and `Unregister` removes it.
 	#[tokio::test]
 	async fn TestRegistryRegisterUnregister() {
 		let mut Registry = Struct::New();

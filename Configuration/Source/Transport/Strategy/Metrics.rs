@@ -1,16 +1,27 @@
 //! # Transport::Strategy::Metrics: what the transport has done
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Cumulative transport counters (requests, successes, failures, notifications,
-//! connections, bytes), the typed circuit-breaker state and an online latency
-//! histogram stored as `(count, sum, sum of squares)` so percentiles need no
-//! sample buffer.
+//! - `Struct` holds cumulative request, notification, connection and byte
+//!   counters, the typed `CircuitBreakerState` (default `Closed`), an optional
+//!   latency histogram stored as `(count, sum, sum of squares)`, and the
+//!   `ActiveConnections`/`PendingRequests` gauges.
+//! - `New() -> Self` and `Reset() -> ()`: start or restore the default state,
+//!   including `Closed` breaker and no histogram.
+//! - `SuccessRate() -> Option<f64>` and `AverageLatency() -> Option<f64>`:
+//!   return `None` when there is no denominator/sample.
+//! - `LatencyPercentile95() -> Option<f64>`: returns `None` when the histogram
+//!   is absent or has fewer than 20 samples; otherwise computes an estimate
+//!   from the stored `(count, sum, sum of squares)`.
+//! - `RecordLatency`, `IncrementRequestSuccess`, `IncrementRequestFailure`,
+//!   `SetCircuitBreakerState` update the matching counter/state.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing at this level: it is a plain metrics struct; the transport owns
-//!   recording and the histogram owns the arithmetic.
+//! - `LatencyPercentile95` is an algebraic estimate over the moments, not an
+//!   exact percentile.
+//! - The struct is not synchronized; concurrent recording is the caller's
+//!   responsibility.
 
 use super::Breaker;
 
@@ -84,7 +95,8 @@ impl Struct {
 		if Count == 0 { None } else { Some(Sum / Count as f64) }
 	}
 
-	/// Computes the 95th percentile latency from the histogram.
+	/// Computes a 95th-percentile estimate from the stored `(count, sum, sum
+	/// of squares)`; returns `None` when fewer than 20 samples are recorded.
 	pub fn LatencyPercentile95(&self) -> Option<f64> {
 		let (Count, Mean, SumSquared) = self.LatencyMillisecondsHistogram?;
 
@@ -133,6 +145,18 @@ impl Struct {
 
 #[cfg(test)]
 mod Test {
+	//! # Transport::Strategy::Metrics::Test: breaker state and reset
+	//!
+	//! ## Contract
+	//!
+	//! - Proves a new metrics container reports `Closed`,
+	//!   `SetCircuitBreakerState` round-trips, and `Reset` restores the default
+	//!   state.
+	//!
+	//! ## Limits
+	//!
+	//! - Test-only; it does not exercise latency or counter arithmetic.
+
 	use super::{Breaker, Struct};
 
 	/// A new metrics container must not claim the breaker is open: the state a
@@ -142,6 +166,7 @@ mod Test {
 		assert_eq!(Struct::New().CircuitBreaker(), Breaker::Enum::Closed);
 	}
 
+	/// Setting a breaker state is reflected by `CircuitBreaker`.
 	#[test]
 	fn StateIsTyped() {
 		let mut Metrics = Struct::New();

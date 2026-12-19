@@ -1,16 +1,25 @@
 //! # Transport::Selector: how a transport is chosen
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The transport selection strategy: an environment detector, a priority order
-//! for the fallback chain, hard eligibility in `Admission`, and scoring over
-//! requirements, constraints and capabilities.
+//! - `Struct::New() -> Self` and `WithDetector(Detector) -> Self`: build a
+//!   selector with the default detector and a priority order of `WASM`, `gRPC`
+//!   on `wasm32` or `IPC`, `gRPC` elsewhere.
+//! - `SelectBest(Context) -> Result<String, Error::Struct>`: admits each
+//!   candidate through `Admission::Fn`, scores the eligible ones and returns
+//!   the highest-scoring transport kind's name; refuses with `NotFound` when
+//!   no candidate is eligible (mechanism: `Result`).
+//! - `MUST` run `Admission::Fn` before scoring: a required feature is never
+//!   outvoted by a preference.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - An ineligible transport: `Admission` rejects transports that cannot carry
-//!   the request; when no candidate qualifies the selector returns its own
-//!   `Error::Struct`.
+//! - The score is a heuristic: priority position, environment and performance
+//!   preference only; equal scores keep priority-order order.
+//! - A latency bound is a preference, not admission; deadline enforcement
+//!   belongs to the transport.
+//! - Nothing at this level: `Admission` owns eligibility rules and `Struct`
+//!   owns ranking.
 
 use std::{collections::HashSet, sync::Arc, time::Duration};
 
@@ -34,32 +43,25 @@ use super::{
 pub mod Admission {
 	//! # Transport::Selector::Admission: hard eligibility before ranking
 	//!
-	//! ## What this is
+	//! ## Contract
 	//!
-	//! The first stage of transport selection: whether a mechanism *can* carry
-	//! the request at all. Ranking is the second stage and only sees admitted
-	//! candidates.
+	//! - `Fn(TransportKind, Context) -> Enum`: returns `Eligible` or
+	//!   `Refused(&'static str)` with the reason.
+	//! - Refuses `Type::Enum::Unknown`, an unavailable transport, a transport
+	//!   forbidden by policy, `IPC` when `StreamingRequired` is set, `WASM` when
+	//!   `CrossProcess` is set, and `IPC` when `CrossNetwork` is set (mechanism:
+	//!   `match`/early returns).
+	//! - `MUST NOT` refuse on `MaximumLatencyMilliseconds`: a latency bound is a
+	//!   preference, not admission (mechanism: no branch checks it).
 	//!
-	//! ## Why it exists
+	//! ## Limits
 	//!
-	//! The previous selector folded every requirement into a weighted score, so
-	//! a transport that could not satisfy a required feature could still win on
-	//! points: with `StreamingRequired`, IPC scored `80` and gRPC `60`, and IPC
-	//! was selected even though it has no streaming channel. A requirement is
-	//! not a preference and cannot be traded against one.
+	//! - Checks only static environment/requirement flags, not live
+	//!   connectivity or measured latency.
+	//! - The refusal reason is a fixed `&'static str`; callers report it as-is.
 	//!
-	//! ## What it refuses
-	//!
-	//! - An unknown kind: it names no mechanism.
-	//! - A transport that is unavailable or forbidden by policy.
-	//! - A transport that cannot meet a required feature. The reason is
-	//!   returned so a caller can report why every candidate was excluded.
-	//!
-	//! A latency bound stays a preference here: a static estimate is not a
-	//! guarantee, so it must not refuse a candidate. Deadline enforcement
-	//! belongs to the transport, not to selection.
-	//!
-	//! Exports: `Enum`, `Fn`.
+	//! Because: a requirement is not a preference and cannot be traded against
+	//! a score.
 
 	use super::super::{Context, Type};
 
@@ -116,6 +118,17 @@ pub mod Admission {
 
 	#[cfg(test)]
 	mod Test {
+		//! # Transport::Selector::Admission::Test: eligibility rules
+		//!
+		//! ## Contract
+		//!
+		//! - Proves unknown, unavailable, forbidden, streaming, cross-network and
+		//!   cross-process refusals, and that a latency bound does not refuse.
+		//!
+		//! ## Limits
+		//!
+		//! - Test-only; it uses synthetic contexts.
+
 		use super::{Enum, Fn};
 		use crate::Transport::{
 			Context,
@@ -139,6 +152,7 @@ pub mod Admission {
 			.WithAvailableTransports(Available)
 		}
 
+		/// An unknown transport kind is refused.
 		#[test]
 		fn UnknownIsRefused() {
 			let Context = Native(
@@ -153,6 +167,7 @@ pub mod Admission {
 			));
 		}
 
+		/// A transport absent from the context's available set is refused.
 		#[test]
 		fn UnavailableIsRefused() {
 			let Context = Native(
@@ -166,6 +181,7 @@ pub mod Admission {
 			assert_eq!(Fn(Type::Enum::gRPC, &Context), Enum::Eligible);
 		}
 
+		/// A transport forbidden by policy is refused.
 		#[test]
 		fn ForbiddenIsRefused() {
 			let mut Constraints = Constraints::Struct::default();
@@ -200,6 +216,7 @@ pub mod Admission {
 			assert_eq!(Fn(Type::Enum::gRPC, &Context), Enum::Eligible);
 		}
 
+		/// Cross-network requirement excludes local-only IPC.
 		#[test]
 		fn CrossNetworkExcludesIPC() {
 			let mut Requirement = Requirement::Struct::default();
@@ -217,6 +234,7 @@ pub mod Admission {
 			assert_eq!(Fn(Type::Enum::gRPC, &Context), Enum::Eligible);
 		}
 
+		/// Cross-process requirement excludes in-realm WASM.
 		#[test]
 		fn CrossProcessExcludesWASM() {
 			let mut Requirement = Requirement::Struct::default();
@@ -312,6 +330,10 @@ impl Struct {
 	/// Admission runs first: a transport that cannot meet a required feature is
 	/// excluded before any score is computed, so a required capability can
 	/// never be outvoted by a preference.
+	///
+	/// # Errors
+	///
+	/// Returns `Error::Struct::NotFound` when every candidate is refused.
 	pub fn SelectBest(
 		&self,
 
@@ -446,6 +468,17 @@ impl Default for Struct {
 
 #[cfg(test)]
 mod Test {
+	//! # Transport::Selector::Test: ranking and admission order
+	//!
+	//! ## Contract
+	//!
+	//! - Proves admission excludes IPC when streaming is required, native
+	//!   default selection prefers IPC, and all-refused candidates are an error.
+	//!
+	//! ## Limits
+	//!
+	//! - Test-only; scores are not pinned, only the selected kind.
+
 	use super::Struct;
 	use crate::Transport::{
 		Context,
@@ -453,6 +486,7 @@ mod Test {
 		Type,
 	};
 
+	/// A native context with IPC and gRPC available.
 	fn Native(Requirement:Requirement::Struct) -> Context::Struct {
 		Context::Struct::New(
 			Info::Struct::New(Platform::Enum::MacOS, false, true, None),
@@ -462,8 +496,7 @@ mod Test {
 		.WithAvailableTransports(vec![Type::Enum::IPC, Type::Enum::gRPC])
 	}
 
-	/// The witness from the work order: with streaming required, IPC used to
-	/// win on score (80 against 60). Admission now excludes it first, so the
+	/// With streaming required, admission excludes IPC before scoring, so the
 	/// only eligible candidate is gRPC.
 	#[test]
 	fn StreamingRequirementSelectsgRPC() {

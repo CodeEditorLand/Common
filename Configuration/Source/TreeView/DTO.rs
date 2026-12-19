@@ -1,14 +1,13 @@
-//! # TreeView DTO Module
+//! # TreeView::DTO: Data Transfer Objects for tree views
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The module interface for Data Transfer Objects of the TreeView service;
-//! it declares the `DTO` namespace and its `Item` and `Options` children.
+//! - Declares the `DTO` namespace and its children `Item` and `Options`.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing at this level: it is a declaration file; `DTO::Item` and
-//!   `DTO::Options` own their shapes and refusals.
+//! - Nothing at this level: declaration file; `DTO::Item` and `DTO::Options`
+//!   own their shapes and refusals.
 //! Schema index: `DTO` declares the `DTO` namespace and its children.
 
 /// DTO for a single tree item (label, icon, collapsible state).

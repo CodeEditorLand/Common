@@ -1,12 +1,16 @@
 //! # TreeView::DTO::Options: a tree view's configuration
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The configuration options of a tree view registered by an extension:
-//! `CanSelectMany`, `HasHandleDrag` and `HasHandleDrop` (all default false).
+//! - `Struct` is the camelCase-serialized configuration of a registered tree
+//!   view: `CanSelectMany`, `HasHandleDrag` and `HasHandleDrop`.
+//! - `MUST` default a missing field to `false` on deserialize
+//!   (`#[serde(default)]`).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
+//! - The struct has no Rust `Default` implementation; only deserialization
+//!   supplies the `false` defaults.
 //! - Nothing at this level: it is a serializable data struct; the tree view
 //!   provider owns registration validation.
 
@@ -16,12 +20,15 @@ use serde::{Deserialize, Serialize};
 #[derive(Serialize, Deserialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
+	/// Whether multiple items may be selected at once.
 	#[serde(default)]
 	pub CanSelectMany:bool,
 
+	/// Whether items can be dragged by their handle.
 	#[serde(default)]
 	pub HasHandleDrag:bool,
 
+	/// Whether items can be dropped onto by handle.
 	#[serde(default)]
 	pub HasHandleDrop:bool,
 }

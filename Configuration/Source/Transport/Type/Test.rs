@@ -1,19 +1,22 @@
 //! # Transport::Type::Test: enum round-trip and detector
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The test-only module covering `Transport::Type::Enum` string round-trips
-//! and the default detector; test identities preserved:
-//! `TestTransportTypeAsString`, `TestTransportTypeFromString`,
-//! `TestDefaultDetector`.
+//! - Proves `AsString` returns the four canonical spellings, `FromStr`
+//!   accepts them case-insensitively and refuses `"invalid"`, and the default
+//!   detector lists `gRPC`.
+//! - `MUST NOT` accept an invalid transport spelling: the parse test pins
+//!   `Err`.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing: it is test-only; an invalid transport string is asserted to fail
-//!   parsing rather than being accepted.
+//! - Test-only; it asserts no transport behaviour.
+//! - Test identities: `TestTransportTypeAsString`,
+//!   `TestTransportTypeFromString`, `TestDefaultDetector`.
 
 use super::{Default, Detector, Enum};
 
+/// The four canonical spellings are returned by `AsString`.
 #[test]
 fn TestTransportTypeAsString() {
 	assert_eq!(Enum::gRPC.AsString(), "gRPC");
@@ -25,6 +28,7 @@ fn TestTransportTypeAsString() {
 	assert_eq!(Enum::Unknown.AsString(), "unknown");
 }
 
+/// Parsing is case-insensitive and an invalid spelling is refused.
 #[test]
 fn TestTransportTypeFromString() {
 	assert_eq!("gRPC".parse::<Enum>().unwrap(), Enum::gRPC);
@@ -38,6 +42,7 @@ fn TestTransportTypeFromString() {
 	assert!("invalid".parse::<Enum>().is_err());
 }
 
+/// The default detector reports gRPC as available.
 #[test]
 fn TestDefaultDetector() {
 	let Available = Default::Struct::ListAvailable();

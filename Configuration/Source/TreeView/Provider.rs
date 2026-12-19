@@ -1,24 +1,29 @@
 //! # TreeView::Provider: the tree-view contract
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The abstract service contract for an environment component that can manage
-//! the lifecycle and data flow of custom tree views contributed by extensions.
+//! - `Trait: Environment::Trait + Send + Sync` defines the push methods the
+//!   extension host calls (`RegisterTreeDataProvider`,
+//!   `UnregisterTreeDataProvider`, `RevealTreeItem`, `RefreshTreeView`,
+//!   `SetTreeViewMessage`, `SetTreeViewTitle`, `SetTreeViewBadge`), the pull
+//!   methods the host calls (`GetChildren`, `GetTreeItem`), and the state
+//!   methods (`OnTreeNodeExpanded`, `OnTreeSelectionChanged`,
+//!   `PersistTreeViewState`, `RestoreTreeViewState`).
+//! - Every method returns `Result<_, Common::Enum>`; a refusal surfaces as
+//!   `Err(Common::Enum)` (mechanism: `Result`).
+//! - `MUST NOT` rename a handle: the handle the extension host produced is the
+//!   one the host asks with (mechanism: opaque `String` parameters passed
+//!   through unchanged).
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! The model is hybrid: "push" methods let the extension host manage a view's
-//! appearance in the host, and "pull" methods let the host ask the extension
-//! host for data on demand. One contract names both directions, so neither side
-//! reaches into the other.
+//! - The contract names views and handles, not concrete panels or widgets.
+//! - DTO payloads (`OptionsValue`, `ItemsToRefreshValue`, `BadgeValue`, item
+//!   values) are untyped JSON `Value`; their internal shape is not checked
+//!   here.
 //!
-//! ## What it refuses
-//!
-//! - A concrete panel: the contract names views and handles, not widgets.
-//! - A renamed handle: the handle the extension host produced is the one the
-//!   host asks with.
-//!
-//! Exports: `Trait`.
+//! Because: the model is hybrid - push and pull directions share one contract
+//! so neither side reaches into the other.
 
 use async_trait::async_trait;
 use serde_json::Value;
