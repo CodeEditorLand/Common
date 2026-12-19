@@ -1,24 +1,22 @@
 //! # Debug: the debug-session contract
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The abstract service contract for an environment component that can manage
-//! the entire debug lifecycle, from configuration resolution to session
-//! control.
+//! - `Trait: Environment::Trait + Send + Sync` declares
+//!   `RegisterDebugConfigurationProvider`,
+//!   `RegisterDebugAdapterDescriptorFactory`, `StartDebugging`, `SendCommand`
+//!   and `StopDebugging`; each returns `Result<_, Common::Enum>`.
+//! - `MUST NOT` name a concrete adapter: the contract depends only on
+//!   `Environment::Trait` (mechanism: trait bound).
+//! - Refuses a failed debug operation with `Common::Enum` (mechanism:
+//!   `Result`).
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! Debugging spans three parties: the extension host resolves a
-//! configuration, the adapter speaks DAP, and the UI drives it. One contract
-//! is the seam the host implements so none of them knows the other two.
-//!
-//! ## What it refuses
-//!
-//! - A concrete adapter: the contract names the lifecycle, not the transport.
-//! - A renamed DAP command: `SendCommand` carries the protocol spelling
-//!   verbatim.
-//!
-//! Exports: `Trait`.
+//! - Does not define the DAP command set or validate `Command`,
+//!   `Configuration` or `Arguments`; implementations own them.
+//! - Does not store session state itself: `StartDebugging` returns a session
+//!   ID string and later calls name it.
 
 use async_trait::async_trait;
 use serde_json::Value;
@@ -40,6 +38,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	///   this provider.
 	/// * `SideCarIdentifier`: The identifier of the sidecar (e.g.,
 	///   "cocoon-main") hosting the provider.
+	///
+	/// # Errors
+	///
+	/// Returns `Common::Enum` when the host refuses the registration.
 	async fn RegisterDebugConfigurationProvider(
 		&self,
 
@@ -59,6 +61,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	///   this factory.
 	/// * `SideCarIdentifier`: The identifier of the sidecar hosting the
 	///   factory.
+	///
+	/// # Errors
+	///
+	/// Returns `Common::Enum` when the host refuses the registration.
 	async fn RegisterDebugAdapterDescriptorFactory(
 		&self,
 
@@ -78,6 +84,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	///
 	/// # Returns
 	/// A `Result` containing a unique session ID string on success.
+	///
+	/// # Errors
+	///
+	/// Returns `Common::Enum` when the session cannot be started.
 	async fn StartDebugging(
 		&self,
 
@@ -96,6 +106,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	///
 	/// # Returns
 	/// A `Result` containing the JSON response from the debug adapter.
+	///
+	/// # Errors
+	///
+	/// Returns `Common::Enum` when the command cannot be sent.
 	async fn SendCommand(
 		&self,
 
@@ -108,15 +122,12 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 	/// Terminates an active debugging session.
 	///
-	/// Removes the session from the active-session registry, fires a DAP
-	/// `disconnect` request to the adapter if it is still alive, and emits an
-	/// `$onDidTerminateDebugSession` notification so the UI can hide the
-	/// debug toolbar.
-	///
 	/// # Parameters
-	/// * `SessionID`: The unique ID of the session to stop. An empty string is
-	///   treated as "stop the most recent session"; unknown IDs resolve to a
-	///   no-op that still returns `Ok(())` so the extension promise resolves.
+	/// * `SessionID`: The unique ID of the session to stop.
+	///
+	/// # Errors
+	///
+	/// Returns `Common::Enum` when the session cannot be stopped.
 	async fn StopDebugging(&self, SessionID:String)
 	-> Result<(), Common::Enum>;
 }

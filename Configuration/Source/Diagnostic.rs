@@ -1,26 +1,29 @@
-//! # Diagnostic Service
+//! # Diagnostic: the diagnostic service namespace
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The module interface for the Diagnostic service contract: the `Manager`
-//! trait and `Clear`, `GetAll`, `Set` constructors for workspace problems;
-//! it declares the `Diagnostic` namespace and its children.
+//! - Declares `Clear`, `GetAll`, `Manager` and `Set`.
+//! - `MUST NOT` add a second diagnostic store: every effect in this context
+//!   reaches diagnostics through `Manager::Trait` (mechanism: each effect
+//!   takes `Arc<dyn Manager::Trait>`).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing at this level: it is a declaration file; `Diagnostic::Manager`
-//!   owns the diagnostics contract and its refusals.
+//! - Nothing at this level: declaration file; `Diagnostic::Manager` owns the
+//!   diagnostics contract and its refusals.
+//!
 //! Schema index: `Diagnostic` declares the `Diagnostic` namespace and its
 //! children.
 
 /// Effect constructor for clearing all diagnostics of one owner.
 pub mod Clear;
 
-/// Effect constructor for retrieving all diagnostics.
+/// Effect constructor for retrieving all diagnostics, optionally filtered by
+/// resource URI.
 pub mod GetAll;
 
 /// Trait for managing document diagnostics.
 pub mod Manager;
 
-/// Effect constructor for setting diagnostics on a document.
+/// Effect constructor for setting an owner's diagnostics across resources.
 pub mod Set;

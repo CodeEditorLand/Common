@@ -1,47 +1,53 @@
 //! # Effect::Action: an asynchronous operation as a value
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The core effect value: an `Arc`-shared closure that takes its required
-//! capability and returns a pinned `Future<Output = Result<TOutput, TError>>`,
-//! separating an operation's definition from its execution (`New`, `Apply`),
-//! plus the `Once` child.
+//! - `Struct<TCapability, TError, TOutput>` holds an `Arc`-shared
+//!   `Fn(TCapability) -> Pin<Box<dyn Future<Output = Result<TOutput, TError>>
+//!   + Send>>` in `Function`.
+//! - `Struct::New(Function) -> Struct`: wraps a reusable closure.
+//! - `Struct::Apply(&self, Capability: TCapability) -> Result<TOutput, TError>`
+//!   where `TCapability: Clone`: runs the closure with the capability.
+//! - `Struct::Map<TNewOutput, F>(self, _Function: F) -> Struct<TCapability,
+//!   TError, TNewOutput>`: wraps the output with `F`.
+//! - `Once::Struct<TCapability, TError, TOutput>`: a one-shot sibling whose
+//!   `New` takes a `FnOnce` and whose `Execute` consumes `self`.
+//! - `MUST` move captured arguments for a one-shot operation:
+//!   `Once::Struct::New` takes a `FnOnce` (mechanism: `FnOnce` bound).
+//! - Refuses a second execution of a one-shot action: `Once::Struct::Execute`
+//!   takes `self` by value and the type is not `Clone` (mechanism: type).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing at this level: `Apply` returns the effect's own error; the
-//!   capability type fixes what the effect may touch.
+//! - Does not make an effect idempotent or retry-safe: single execution is not
+//!   idempotence (see `Transport::Retry::Decision`).
+//! - Does not capture or clone arguments: the wrapped closure decides what it
+//!   clones on each `Apply`.
 
 use std::{future::Future, pin::Pin, sync::Arc};
 
 pub mod Once {
 	//! # Effect::Action::Once: an operation that runs exactly once
 	//!
-	//! ## What this is
+	//! ## Contract
 	//!
-	//! The one-shot sibling of `Action::Struct`. It owns its captured
-	//! arguments, consumes itself on execution and cannot be cloned or
-	//! replayed.
+	//! - `Struct<TCapability, TError, TOutput>` owns its `FnOnce` until
+	//!   `Execute` consumes it.
+	//! - `Struct::New(Function) -> Self` stores the function in `Some`.
+	//! - `Struct::Execute(mut self, Capability: TCapability) -> Result<TOutput,
+	//!   TError>` takes the function and awaits it.
+	//! - `MUST` move captured arguments: `New` takes a `FnOnce` (mechanism:
+	//!   `FnOnce` bound).
+	//! - Refuses a second execution: `Execute` takes `self` by value and the
+	//!   type is not `Clone` (mechanism: type).
 	//!
-	//! ## Why it exists
+	//! ## Limits
 	//!
-	//! `Action::Struct` wraps a reusable `Fn`, so every invocation clones its
-	//! captured arguments. `WriteFileBytes` clones the whole `Vec<u8>` on each
-	//! `Apply`, which is correct for a replayable action and wasteful for a
-	//! request that will be executed once. This type carries the same operation
-	//! without the clone.
+	//! - Does not make execution idempotent: a retry after an uncertain commit
+	//!   is still a separate decision (see `Transport::Retry::Decision`).
 	//!
-	//! ## What it refuses
-	//!
-	//! - A second execution: `Execute` takes `self` by value, so the type
-	//!   system rejects a replay.
-	//! - A shared closure: the factory is `FnOnce`, so a captured buffer is
-	//!   moved into the operation rather than cloned into it.
-	//!
-	//! Single execution is not idempotence: a retry after an uncertain commit
-	//! is still a separate decision (see `Transport::Retry::Decision`).
-	//!
-	//! Exports: `Struct`.
+	//! Because: `Action::Struct` is replayable and clones captured arguments on
+	//! every `Apply`; a request executed once can move them instead.
 
 	use std::{future::Future, pin::Pin};
 
@@ -79,6 +85,16 @@ pub mod Once {
 		}
 
 		/// Executes the action with the provided capability, consuming it.
+		///
+		/// # Errors
+		///
+		/// Returns the effect's own `TError` from the wrapped function.
+		///
+		/// # Panics
+		///
+		/// Panics if the stored function was already taken; `Execute` consumes
+		/// `self` and no other method clears it, so this is unreachable through
+		/// the public API.
 		pub async fn Execute(
 			mut self,
 
@@ -93,6 +109,8 @@ pub mod Once {
 		}
 	}
 
+	/// Proves one-shot execution yields the wrapped result and moves captured
+	/// payloads rather than cloning them.
 	#[cfg(test)]
 	mod Test {
 		use std::sync::{
@@ -102,6 +120,7 @@ pub mod Once {
 
 		use super::Struct;
 
+		/// Executing a one-shot action returns the wrapped function's result.
 		#[test]
 		fn ExecutesOnce() {
 			let Action = Struct::<u32, String, u32>::New(Box::new(|Value| {
@@ -162,7 +181,7 @@ pub mod Once {
 /// # Type Parameters
 ///
 /// * `TCapability`: The type of the capability (e.g., `Arc<dyn
-///   FileSystemReader>`) that the effect's closure requires to run.
+///   FileSystem::Reader::Trait>`) that the effect's closure requires to run.
 /// * `TError`: The error type that the effect's operation can return.
 /// * `TOutput`: The success output type of the effect's operation.
 pub struct Struct<TCapability, TError, TOutput> {
@@ -195,6 +214,10 @@ impl<TCapability, TError, TOutput> Struct<TCapability, TError, TOutput> {
 
 	/// Applies the effect by executing its wrapped function with the provided
 	/// capability. This is typically called by an `ApplicationRunTime`.
+	///
+	/// # Errors
+	///
+	/// Returns the effect's own `TError` from the wrapped closure.
 	pub async fn Apply(
 		&self,
 

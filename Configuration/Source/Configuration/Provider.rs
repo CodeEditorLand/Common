@@ -1,22 +1,26 @@
 //! # Configuration::Provider: read and write configuration
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The abstract service contract for an environment component that can provide
-//! the final, merged configuration values and write a value at a target scope.
+//! - `Trait: Environment::Trait + Send + Sync` declares
+//!   `GetConfigurationValue(&self, Section: Option<String>, Overrides:
+//!   Overrides::Struct) -> Result<Value, Common::Enum>` and
+//!   `UpdateConfigurationValue(&self, Key: String, ValueToSet: Value, Target:
+//!   Target::Enum, Overrides: Overrides::Struct, ScopeToLanguage:
+//!   Option<bool>) -> Result<(), Common::Enum>`.
+//! - `MUST` return the final merged value across all sources for a read, not
+//!   a single source (mechanism: the read takes only a section and overrides,
+//!   with no source selector).
+//! - `MUST` name the write scope with `Target::Enum`, never a guessed target
+//!   (mechanism: `Target` parameter type).
+//! - Refuses a failed read or write with `Common::Enum` (mechanism: `Result`).
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! A configuration value has several sources (default, user, workspace,
-//! language) and one effective answer. One contract owns the merge order and
-//! the write, so no caller re-implements precedence.
-//!
-//! ## What it refuses
-//!
-//! - A single-source read: the answer is always the merged value.
-//! - A guessed target: a write names its `Target` scope.
-//!
-//! Exports: `Trait`.
+//! - Does not prescribe the merge order, storage format or write mechanism:
+//!   implementations own them.
+//! - Does not parse `Overrides` or serialize the target; callers decode them
+//!   before calling.
 
 use async_trait::async_trait;
 use serde_json::Value;
@@ -48,6 +52,11 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	///
 	/// A `Result` containing the requested configuration as a
 	/// `serde_json::Value`.
+	///
+	/// # Errors
+	///
+	/// Returns `Common::Enum` when the environment cannot read the
+	/// configuration.
 	async fn GetConfigurationValue(
 		&self,
 
@@ -67,6 +76,11 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	/// * `Overrides`: A DTO for scope overrides.
 	/// * `ScopeToLanguage`: An optional flag related to language-specific
 	///   settings.
+	///
+	/// # Errors
+	///
+	/// Returns `Common::Enum` when the environment cannot write the
+	/// configuration.
 	async fn UpdateConfigurationValue(
 		&self,
 

@@ -1,14 +1,16 @@
 //! # DTO: a batch of changes across the workspace
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! A serializable workspace edit, analogous to `vscode.WorkspaceEdit`: a
-//! camelCase struct holding text edits grouped by resource URI.
+//! - `Struct { Edits: Vec<(Value, Vec<Value>)> }`: a serializable workspace
+//!   edit holding text edits grouped by resource URI.
+//! - `MUST` serialize and deserialize with the `camelCase` field name `edits`
+//!   (mechanism: `#[serde(rename_all = "camelCase")]`).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing at this level: it is a serializable data struct; the applier owns
-//!   validation of the URIs and edits.
+//! - Does not validate URIs or edit shapes: the elements are untyped
+//!   `serde_json::Value`s and the applier owns validation.
 
 use serde::{Deserialize, Serialize};
 use serde_json::Value;

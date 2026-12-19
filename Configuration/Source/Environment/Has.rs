@@ -1,15 +1,17 @@
 //! # Environment::Has: access to an environment
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The trait for any context-holding object that exposes a shared
-//! `Arc<Self::EnvironmentType>` through `GetEnvironment`, with a blanket impl
-//! for `Arc<T>`.
+//! - `Trait` declares `type EnvironmentType: Environment::Trait` and
+//!   `GetEnvironment(&self) -> Arc<Self::EnvironmentType>`.
+//! - `MUST` expose the environment as a shared `Arc` (mechanism: return type).
+//! - Blanket `impl<T: Trait> Trait for Arc<T>` delegates to
+//!   `(**self).GetEnvironment()` (mechanism: impl).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing at this level: the trait has one infallible accessor; the runtime
-//!   owns the environment it hands out.
+//! - Nothing at this level: one infallible accessor; the runtime owns the
+//!   environment it hands out.
 
 use std::sync::Arc;
 
@@ -36,6 +38,7 @@ pub trait Trait {
 impl<T:Trait> Trait for Arc<T> {
 	type EnvironmentType = T::EnvironmentType;
 
+	/// Delegates to the inner value's `GetEnvironment`.
 	fn GetEnvironment(&self) -> Arc<Self::EnvironmentType> {
 		(**self).GetEnvironment()
 	}

@@ -1,20 +1,16 @@
 //! # Document::Save: save one document
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! An `Action::Struct` that, when executed, saves the document at a given URI
-//! to its persisted location.
+//! - `Fn(URI: Url) -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum,
+//!   bool>`: builds an effect that calls `Provider::Trait::SaveDocument(URI)`.
+//! - `MUST NOT` swallow a failure: the effect returns the provider's
+//!   `Result<bool, Common::Enum>` unchanged (mechanism: `Result`).
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! A save takes the host's in-memory content and writes it. The effect names
-//! the document; the host owns the write and reports success.
-//!
-//! ## What it refuses
-//!
-//! - A silent failure: the effect returns whether the save succeeded.
-//!
-//! Exports: `Fn`.
+//! - Does not write the file or define what `false` means; `Provider::Trait`
+//!   owns the save.
 
 use std::sync::Arc;
 
@@ -31,7 +27,7 @@ use crate::{Effect::Action, Error::Common};
 ///
 /// # Returns
 /// An `Action::Struct` that resolves with a `bool` indicating whether the save
-/// operation was successful.
+/// operation was successful, or `Common::Enum` from `SaveDocument` on failure.
 pub fn Fn(
 	URI:Url,
 ) -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, bool> {

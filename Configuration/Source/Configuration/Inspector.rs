@@ -1,22 +1,21 @@
 //! # Configuration::Inspector: where a value comes from
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The abstract service contract for an environment component that can inspect
-//! a configuration key and report its value in every relevant scope together
-//! with the effective result.
+//! - `Trait: Environment::Trait + Send + Sync` declares
+//!   `InspectConfigurationValue(&self, Key: String, Overrides:
+//!   Overrides::Struct) -> Result<Option<InspectResult::Struct>,
+//!   Common::Enum>`.
+//! - `MUST` report every relevant scope and the effective value in the
+//!   returned `InspectResult::Struct`.
+//! - `MUST` return `None` for a key absent from every source, not an empty
+//!   record (mechanism: `Option<InspectResult::Struct>` return type).
+//! - Refuses an inspection failure with `Common::Enum` (mechanism: `Result`).
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! The settings editor must show where a value is defined, not only what it
-//! resolves to. One contract answers that question, so the UI never re-derives
-//! precedence.
-//!
-//! ## What it refuses
-//!
-//! - An invented default: an unknown key is `None`, not an empty record.
-//!
-//! Exports: `Trait`.
+//! - Does not resolve precedence itself: implementations own the merge and the
+//!   settings-editor display; the `Option` type only expresses absence.
 
 use async_trait::async_trait;
 
@@ -45,6 +44,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	/// A `Result` containing an `Option<InspectResult::Struct>`, which holds
 	/// the detailed breakdown of the key's values across all scopes. Returns
 	/// `None` if the key is not found in any configuration source.
+	///
+	/// # Errors
+	///
+	/// Returns `Common::Enum` when the environment cannot inspect the key.
 	async fn InspectConfigurationValue(
 		&self,
 

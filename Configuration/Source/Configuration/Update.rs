@@ -1,23 +1,28 @@
-//! # UpdateConfiguration Effect
+//! # Configuration::Update: update a configuration value at a target scope
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Declarative `Action::Struct` that updates a configuration key at a target
-//! scope (User or Workspace settings) through `Provider::Trait`.
+//! - `Fn(Key: String, ValueToSet: Value, TargetAsU32: u32, OverridesValue:
+//!   Value, ScopeToLanguage: Option<bool>) -> Action::Struct<Arc<dyn
+//!   Provider::Trait>, Common::Enum, ()>`: builds an effect that parses
+//!   `TargetAsU32` into `Target::Enum` and `OverridesValue` into
+//!   `Overrides::Struct`, then calls
+//!   `Provider::Trait::UpdateConfigurationValue`.
+//! - `MUST` parse both arguments before invoking the capability (mechanism:
+//!   `?` on each parse `Result`).
+//! - Refuses a `TargetAsU32` that does not decode into `Target::Enum`: returns
+//!   `Common::Enum::InvalidArgument` naming `Target` and the parse error
+//!   (mechanism: `serde_json::from_value` + `map_err`).
+//! - Refuses an `OverridesValue` that is not a valid `Overrides::Struct`:
+//!   returns `Common::Enum::InvalidArgument` naming `OverridesValue` and the
+//!   parse error (mechanism: `serde_json::from_value` + `map_err`).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - A `TargetAsU32` that does not deserialize to `Target::Enum`, and an
-//!   `OverridesValue` that is not a valid `Overrides::Struct`: returns
-//!   `Common::Enum::InvalidArgument` naming the argument and the parse error.
-
-// File: Common/Source/Configuration/UpdateConfiguration.rs
-// Role: Defines the `UpdateConfiguration` Action::Struct.
-// Responsibilities:
-//   - Provide a declarative effect for updating a configuration value in a
-//     specific target scope.
-//   - This effect abstracts the "what" (update a configuration) from the "how"
-//     (the `Provider::Trait` implementation).
+//! - Does not validate `Key` or `ValueToSet`; `Provider::Trait` owns the
+//!   write.
+//! - Does not decode the target by a numeric cast: decoding uses
+//!   `serde_json`'s derived enum representation for `Target::Enum`.
 
 use std::sync::Arc;
 
@@ -47,7 +52,8 @@ use crate::{Effect::Action, Error::Common};
 ///
 /// # Returns
 ///
-/// An `Action::Struct` that resolves to `()` on success.
+/// An `Action::Struct` that resolves to `()` on success. The effect returns
+/// `Common::Enum::InvalidArgument` when either argument does not parse.
 pub fn Fn(
 	Key:String,
 
@@ -69,7 +75,6 @@ pub fn Fn(
 		let ScopeToLanguageClone = ScopeToLanguage;
 
 		Box::pin(async move {
-			// Deserialize the integer target into the enum.
 			let TargetParsed:Target::Enum = serde_json::from_value(
 				Value::from(TargetAsU32),
 			)
@@ -84,7 +89,6 @@ pub fn Fn(
 				}
 			})?;
 
-			// Deserialize the overrides DTO.
 			let OverridesParsed:Overrides::Struct = serde_json::from_value(
 				OverridesValueClone,
 			)

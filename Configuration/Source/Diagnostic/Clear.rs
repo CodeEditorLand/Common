@@ -1,21 +1,19 @@
 //! # Diagnostic::Clear: withdraw an owner's diagnostics
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! An `Action::Struct` that, when executed, clears every diagnostic previously
-//! reported by one owner.
+//! - `Fn(Owner: String) -> Action::Struct<Arc<dyn Manager::Trait>,
+//!   Common::Enum, ()>`: builds an effect that calls
+//!   `Manager::Trait::ClearDiagnostics(Owner)`.
+//! - `MUST` clear the owner's whole set, not an individual marker
+//!   (mechanism: `ClearDiagnostics` takes only `Owner`, with no resource or
+//!   marker selector).
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! An extension that is disposed of, or a linter that re-runs and finds
-//! nothing, must leave no stale marker behind. One effect withdraws an owner's
-//! whole set.
-//!
-//! ## What it refuses
-//!
-//! - A partial clear: the owner is the unit, not the individual marker.
-//!
-//! Exports: `Fn`.
+//! - Does not report which diagnostics existed before clearing; the manager
+//!   owns the store.
+//! - Propagates `Common::Enum` from `ClearDiagnostics` unchanged.
 
 use std::sync::Arc;
 
@@ -30,7 +28,8 @@ use crate::{Effect::Action, Error::Common};
 ///   (e.g., 'typescript-linter').
 ///
 /// # Returns
-/// An `Action::Struct` that resolves to `()` on success.
+/// An `Action::Struct` that resolves to `()` on success. The effect propagates
+/// `Common::Enum` from `ClearDiagnostics`.
 pub fn Fn(
 	Owner:String,
 ) -> Action::Struct<Arc<dyn Manager::Trait>, Common::Enum, ()> {

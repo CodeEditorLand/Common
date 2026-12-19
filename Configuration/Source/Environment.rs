@@ -1,15 +1,18 @@
 //! # Environment: the capability-providing contract
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The core marker trait of the dependency-injection and capability system
-//! (`Send + Sync + 'static`, with a blanket impl for `Arc<T>`), beside its
-//! `Has` and `Requires` relations.
+//! - `Trait: Send + Sync + 'static` is the empty marker for an application
+//!   environment, with a blanket `impl<TEnvironment: Trait + ?Sized> Trait for
+//!   Arc<TEnvironment>`.
+//! - Declares `Has` and `Requires`.
+//! - `MUST NOT` add methods to the marker: `Trait` is empty (mechanism: empty
+//!   trait body); `Has` and `Requires` own access and capability obligations.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing at this level: it is an empty marker trait; the `Has` and
-//!   `Requires` relations own access and capability obligations.
+//! - Nothing at this level: empty marker trait; `Has` and `Requires` own access
+//!   and capability obligations.
 
 use std::sync::Arc;
 

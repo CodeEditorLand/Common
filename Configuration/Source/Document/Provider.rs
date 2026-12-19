@@ -1,24 +1,25 @@
 //! # Document::Provider: the document-lifecycle contract
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The abstract service contract for an environment component that can manage
-//! the lifecycle and content of text documents: open, save, save-as, save-all
-//! and apply changes.
+//! - `Trait: Environment::Trait + Send + Sync` declares `OpenDocument`,
+//!   `SaveDocument`, `SaveDocumentAs`, `SaveAllDocuments` and
+//!   `ApplyDocumentChanges`; each returns `Result<_, Common::Enum>`.
+//! - `MUST` use the `Url` returned by `OpenDocument` as the document's key:
+//!   `SaveDocument`, `SaveDocumentAs` and `ApplyDocumentChanges` accept that
+//!   `Url` (mechanism: shared `Url` parameter type).
+//! - `MUST NOT` hold a second copy of a document: the trait exposes no clone
+//!   or store operation (mechanism: surface).
+//! - Refuses a failed document operation with `Common::Enum` (mechanism:
+//!   `Result`).
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! The host holds the single source of truth for every open document and
-//! synchronises it with the extension host. One contract names that ownership,
-//! so an edit has exactly one place to land.
-//!
-//! ## What it refuses
-//!
-//! - A second copy of a document: the host is the only owner.
-//! - A renamed URI: the canonical `Url` returned by `OpenDocument` is the key
-//!   every later call uses.
-//!
-//! Exports: `Trait`.
+//! - Does not prescribe storage, dirty tracking or how untitled documents are
+//!   named; implementations own them.
+//! - Does not display a save prompt itself: `SaveDocumentAs` with `None` and
+//!   `SaveAllDocuments` with `IncludeUntitled` delegate prompting to the
+//!   implementation.
 
 use async_trait::async_trait;
 use serde_json::Value;
@@ -29,9 +30,8 @@ use crate::{Environment, Error::Common};
 /// An abstract service contract for an environment component that can manage
 /// the lifecycle and content of text documents.
 ///
-/// Implemented by `MountainEnvironment` and responsible for maintaining the
-/// "single source of truth" for all open documents, handling file I/O, and
-/// synchronizing state with the `Cocoon` sidecar.
+/// The host owns the single source of truth for open documents and synchronizes
+/// their state with the extension host.
 #[async_trait]
 pub trait Trait: Environment::Trait + Send + Sync {
 	/// Opens an existing document from a URI or creates a new untitled document
@@ -46,6 +46,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	///
 	/// # Returns
 	/// A `Result` containing the canonical `Url` of the opened document.
+	///
+	/// # Errors
+	///
+	/// Returns `Common::Enum` when the document cannot be opened.
 	async fn OpenDocument(
 		&self,
 
@@ -57,11 +61,20 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	) -> Result<Url, Common::Enum>;
 
 	/// Saves the document at the given URI to disk.
+	///
+	/// # Errors
+	///
+	/// Returns `Common::Enum` when the document cannot be saved.
 	async fn SaveDocument(&self, URI:Url) -> Result<bool, Common::Enum>;
 
 	/// Saves the document currently identified by `OriginalURI` to a new
 	/// location. If `NewTargetURI` is `None`, the user should be prompted to
 	/// select a location.
+	///
+	/// # Errors
+	///
+	/// Returns `Common::Enum` when the document cannot be saved as a new
+	/// document.
 	async fn SaveDocumentAs(
 		&self,
 
@@ -75,6 +88,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	/// # Parameters
 	/// * `IncludeUntitled`: If `true`, also attempts to save untitled
 	///   documents, which will typically trigger a "Save As" dialog for each.
+	///
+	/// # Errors
+	///
+	/// Returns `Common::Enum` when the save-all operation cannot complete.
 	async fn SaveAllDocuments(
 		&self,
 
@@ -97,6 +114,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	///   operation.
 	/// * `IsRedoing`: A flag indicating if this change is part of a "redo"
 	///   operation.
+	///
+	/// # Errors
+	///
+	/// Returns `Common::Enum` when the changes cannot be applied.
 	async fn ApplyDocumentChanges(
 		&self,
 

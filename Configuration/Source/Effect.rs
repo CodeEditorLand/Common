@@ -1,18 +1,20 @@
-//! # Effect Module
+//! # Effect: the declarative effects namespace
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The module interface for the declarative effects architecture: the
-//! `Action` struct, the `RunTime` trait that executes effects, and the
-//! `Execute` helper; it declares the `Effect` namespace and its children.
+//! - Declares `Action`, `Execute` and `RunTime`.
+//! - `MUST NOT` execute an effect without a capability: `Action::Struct` is
+//!   parameterized by `TCapability` and run through `RunTime::Trait`
+//!   (mechanism: type).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing at this level: it is a declaration file; `Effect::Action` and
+//! - Nothing at this level: declaration file; `Effect::Action` and
 //!   `Effect::RunTime` own their contracts and refusals.
+//!
 //! Schema index: `Effect` declares the `Effect` namespace and its children.
 
-/// The core action struct - a first-class async operation value.
+/// The effect value (`Struct`) and its one-shot sibling (`Once`).
 pub mod Action;
 
 /// The runtime trait for providing capabilities and executing effects.

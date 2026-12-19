@@ -1,15 +1,22 @@
 //! # Effect::Execute: run an effect against a runtime
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Generic helper that takes a runtime and an effect and runs it through
-//! `RunTime.Run`, with the `Requires` bound proving the environment provides
-//! the capability.
+//! - `Fn<TRunTime, TCapabilityProvider, TError, TOutput>(RunTime:
+//!   Arc<TRunTime>, Effect: Action::Struct<Arc<TCapabilityProvider>, TError,
+//!   TOutput>) -> Result<TOutput, TError>`: delegates to
+//!   `RunTime::Trait::Run(Effect)`.
+//! - `MUST` delegate unchanged: the body awaits `RunTime.Run(Effect)` once
+//!   (mechanism: single call).
+//! - Refuses an environment that does not provide the capability:
+//!   `TRunTime::EnvironmentType: Requires::Trait<TCapabilityProvider>` must
+//!   hold (mechanism: trait bound).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing locally: the runtime's `Run` returns the effect's own error; the
-//!   bounds reject an environment that does not provide the capability.
+//! - Does not retry, wrap or convert the effect's error beyond the `TError:
+//!   From<Common::Enum>` bound; `RunTime::Trait` owns execution.
+//! - Does not acquire the capability itself: the runtime owns the environment.
 
 use std::sync::Arc;
 
@@ -23,18 +30,10 @@ use crate::{Environment::Requires, Error::Common};
 /// abstracting away the direct `RunTime.Run(Effect)` call and making the intent
 /// of the code clearer.
 ///
-/// # Example
+/// # Errors
 ///
-/// ```ignore
-/// // A function that reads a file using an effect.
-/// async fn ReadMyFile(RunTime: Arc<impl RunTime::Trait>) ->
-/// Result<Vec<u8>, Common::Enum> {
-///     let ReadEffect =
-///         FileSystem::ReadFile(PathBuf::from("/path/to/file.txt"));
-///
-///     Execute::Fn(RunTime, ReadEffect).await
-/// }
-/// ```
+/// Returns the effect's own `TError`; `TError: From<Common::Enum>` is required
+/// by the bound.
 pub async fn Fn<TRunTime, TCapabilityProvider, TError, TOutput>(
 	RunTime:Arc<TRunTime>,
 

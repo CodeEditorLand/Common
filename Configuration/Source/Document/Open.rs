@@ -1,21 +1,19 @@
 //! # Document::Open: open or create a document
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! An `Action::Struct` that, when executed, opens an existing document from a
-//! URI or creates a new untitled document, optionally with initial content.
+//! - `Fn(URIComponentsDTO: Value, LanguageIdentifier: Option<String>,
+//!   Content: Option<String>) -> Action::Struct<Arc<dyn Provider::Trait>,
+//!   Common::Enum, Url>`: builds an effect that calls
+//!   `Provider::Trait::OpenDocument` with all three arguments.
+//! - `MUST` return the canonical `Url` of the opened document (mechanism:
+//!   return type `Url` from `Provider::Trait::OpenDocument`).
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! Opening is a host operation: it touches file I/O and the central document
-//! store. The effect names the request and returns the canonical `Url` every
-//! later call will use.
-//!
-//! ## What it refuses
-//!
-//! - A second identity: the returned `Url` is the document's only key.
-//!
-//! Exports: `Fn`.
+//! - Does not parse `URIComponentsDTO`, name an untitled document or validate
+//!   `LanguageIdentifier`/`Content`; `Provider::Trait` owns them.
+//! - Propagates `Common::Enum` from `OpenDocument` unchanged.
 
 use std::sync::Arc;
 
@@ -39,7 +37,7 @@ use crate::{Effect::Action, Error::Common};
 /// # Returns
 ///
 /// An `Action::Struct` that resolves with the canonical `Url` of the opened
-/// document.
+/// document. The effect propagates `Common::Enum` from `OpenDocument`.
 pub fn Fn(
 	URIComponentsDTO:Value,
 

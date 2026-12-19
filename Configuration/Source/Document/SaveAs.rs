@@ -1,21 +1,18 @@
 //! # Document::SaveAs: save a document elsewhere
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! An `Action::Struct` that, when executed, saves a document to a new location,
-//! prompting the user when no target is supplied.
+//! - `Fn(OriginalURI: Url, NewTargetURI: Option<Url>) -> Action::Struct<
+//!   Arc<dyn Provider::Trait>, Common::Enum, Option<Url>>`: builds an effect
+//!   that calls `Provider::Trait::SaveDocumentAs(OriginalURI, NewTargetURI)`.
+//! - `MUST` forward `NewTargetURI` unchanged: `None` asks the provider to
+//!   prompt rather than guessing a target (mechanism: `Option<Url>` parameter).
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! "Save As" is one operation with two inputs: where it is and where it goes.
-//! The effect carries both and returns the final URI, or `None` on cancel.
-//!
-//! ## What it refuses
-//!
-//! - An invented target: with `None`, the host asks the user rather than
-//!   guessing.
-//!
-//! Exports: `Fn`.
+//! - Does not display the prompt itself or guarantee a target is chosen:
+//!   `Provider::Trait` owns the prompt and a cancelled save returns `None`.
+//! - Propagates `Common::Enum` from `SaveDocumentAs` unchanged.
 
 use std::sync::Arc;
 
@@ -34,7 +31,8 @@ use crate::{Effect::Action, Error::Common};
 ///
 /// # Returns
 /// An `Action::Struct` that resolves with an `Option<Url>`, containing the
-/// final `Url` of the saved file or `None` if the operation was cancelled.
+/// final `Url` of the saved file or `None` if the operation was cancelled. The
+/// effect propagates `Common::Enum` from `SaveDocumentAs`.
 pub fn Fn(
 	OriginalURI:Url,
 

@@ -1,23 +1,23 @@
-//! # InspectConfiguration Effect
+//! # Configuration::Inspect: inspect a configuration key across scopes
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Declarative `Action::Struct` that inspects a configuration key across all
-//! its sources (default, user, workspace) through `Inspector::Trait`.
+//! - `Fn(Key: String, OverridesValue: Value) -> Action::Struct<
+//!   Arc<dyn Inspector::Trait>, Common::Enum, Option<InspectResult::Struct>>`:
+//!   builds an effect that parses `OverridesValue` into `Overrides::Struct`
+//!   and calls `Inspector::Trait::InspectConfigurationValue(Key, Overrides)`.
+//! - `MUST` parse the overrides before invoking the capability (mechanism:
+//!   `?` on the parse `Result`).
+//! - Refuses an `OverridesValue` that is not a valid `Overrides::Struct`:
+//!   returns `Common::Enum::InvalidArgument` naming `OverridesValue` and the
+//!   parse error (mechanism: `serde_json::from_value` + `map_err`).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - An `OverridesValue` that is not a valid `Overrides::Struct`: returns
-//!   `Common::Enum::InvalidArgument` naming `OverridesValue` and the parse
-//!   error.
-
-// File: Common/Source/Configuration/InspectConfiguration.rs
-// Role: Defines the `InspectConfiguration` Action::Struct.
-// Responsibilities:
-//   - Provide a declarative effect for inspecting a configuration's value
-//     across all its sources.
-//   - This effect abstracts the "what" (inspect a configuration) from the "how"
-//     (the ConfigurationInspector implementation).
+//! - Does not resolve the key or its precedence itself: `Inspector::Trait`
+//!   owns the per-scope breakdown.
+//! - Does not distinguish a missing key from an inspection that found none
+//!   beyond the `Option` returned by the capability.
 
 use std::sync::Arc;
 
@@ -46,7 +46,8 @@ use crate::{Effect::Action, Error::Common};
 ///
 /// An `Action::Struct` that resolves with an `Option<InspectResult::Struct>`,
 /// containing the detailed breakdown of the configuration value from all
-/// scopes.
+/// scopes. The effect returns `Common::Enum::InvalidArgument` when
+/// `OverridesValue` does not parse.
 pub fn Fn(
 	Key:String,
 

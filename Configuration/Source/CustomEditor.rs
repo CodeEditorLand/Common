@@ -1,24 +1,25 @@
 //! # CustomEditor: the custom-editor contract
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The abstract service contract for an environment component that can manage
-//! the registration and resolution of custom, Webview-based editors.
+//! - `Trait: Environment::Trait + Send + Sync` declares
+//!   `RegisterCustomEditorProvider(&self, ViewType: String, OptionsValue:
+//!   Value) -> Result<(), Common::Enum>`,
+//!   `UnregisterCustomEditorProvider(&self, ViewType: String) -> Result<(),
+//!   Common::Enum>`, `OnSaveCustomDocument(&self, ViewType: String,
+//!   ResourceURI: Url) -> Result<(), Common::Enum>` and
+//!   `ResolveCustomEditor(&self, ViewType: String, ResourceURI: Url,
+//!   WebviewPanelHandle: String) -> Result<(), Common::Enum>`.
+//! - `MUST` key a provider and its callbacks by the `ViewType` it registered
+//!   with (mechanism: every method takes `ViewType: String`).
+//! - `MUST NOT` name a concrete host: the contract depends only on
+//!   `Environment::Trait` (mechanism: trait bound).
+//! - Refuses a failed operation with `Common::Enum` (mechanism: `Result`).
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! An extension contributes an editor for a file type; the host must register
-//! it, ask it for content and be told when the user saves. One contract names
-//! all three halves, so the host never reaches into the extension host and the
-//! extension never reaches into the host.
-//!
-//! ## What it refuses
-//!
-//! - A concrete host: the contract is generic over the environment.
-//! - A renamed view type: the identifier the extension registered is the one
-//!   the host resolves.
-//!
-//! Exports: `Trait`.
+//! - Does not implement registration, storage or resolution, and does not
+//!   validate `OptionsValue` or URI ownership; implementations own them.
 
 use async_trait::async_trait;
 use serde_json::Value;
@@ -36,6 +37,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	/// * `ViewType`: A unique identifier for the custom editor.
 	/// * `OptionsValue`: A DTO containing options, including file patterns and
 	///   webview options.
+	///
+	/// # Errors
+	///
+	/// Returns `Common::Enum` when the host refuses the registration.
 	async fn RegisterCustomEditorProvider(
 		&self,
 
@@ -48,6 +53,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	///
 	/// # Parameters
 	/// * `ViewType`: The identifier of the provider to unregister.
+	///
+	/// # Errors
+	///
+	/// Returns `Common::Enum` when the host refuses the removal.
 	async fn UnregisterCustomEditorProvider(
 		&self,
 
@@ -60,6 +69,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	/// # Parameters
 	/// * `ViewType`: The identifier of the custom editor.
 	/// * `ResourceURI`: The URI of the document being saved.
+	///
+	/// # Errors
+	///
+	/// Returns `Common::Enum` when the host cannot record the save.
 	async fn OnSaveCustomDocument(
 		&self,
 
@@ -76,6 +89,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	/// * `ResourceURI`: The URI of the document to resolve.
 	/// * `WebviewPanelHandle`: The unique handle for the webview panel hosting
 	///   the editor.
+	///
+	/// # Errors
+	///
+	/// Returns `Common::Enum` when the host cannot resolve the content.
 	async fn ResolveCustomEditor(
 		&self,
 

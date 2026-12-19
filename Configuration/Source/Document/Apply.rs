@@ -1,21 +1,21 @@
 //! # Document::Apply: apply text changes
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! An `Action::Struct` that, when executed, applies a collection of text
-//! content changes to the document at a given URI.
+//! - `Fn(URI: Url, NewVersionIdentifier: i64, ChangesDTOCollection: Value,
+//!   IsDirtyAfterChange: bool, IsUndoing: bool, IsRedoing: bool) ->
+//!   Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, ()>`: builds an
+//!   effect that calls `Provider::Trait::ApplyDocumentChanges` with all six
+//!   arguments.
+//! - `MUST` name the document version after the change:
+//!   `NewVersionIdentifier` is a required parameter (mechanism: `Fn`
+//!   signature and `ApplyDocumentChanges`).
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! Every keystroke the extension host reports arrives as a change set. One
-//! effect carries it with its version and dirty/undo/redo flags, so the host
-//! can keep the document consistent.
-//!
-//! ## What it refuses
-//!
-//! - A versionless edit: every change carries `NewVersionIdentifier`.
-//!
-//! Exports: `Fn`.
+//! - Does not validate the changes or the version; `Provider::Trait` owns the
+//!   document update.
+//! - Propagates `Common::Enum` from `ApplyDocumentChanges` unchanged.
 
 use std::sync::Arc;
 
@@ -43,7 +43,8 @@ use crate::{Effect::Action, Error::Common};
 ///   operation.
 ///
 /// # Returns
-/// An `Action::Struct` that resolves to `()` on success.
+/// An `Action::Struct` that resolves to `()` on success. The effect propagates
+/// `Common::Enum` from `ApplyDocumentChanges`.
 pub fn Fn(
 	URI:Url,
 

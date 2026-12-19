@@ -1,24 +1,22 @@
-//! # GetConfiguration Effect
+//! # Configuration::Get: retrieve a merged configuration value
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Declarative `Action::Struct` that retrieves the final, merged configuration
-//! value or section from a `Provider::Trait`, applying the given
-//! `Overrides::Struct`.
+//! - `Fn(Section: Option<String>, OverridesValue: Value) -> Action::Struct<
+//!   Arc<dyn Provider::Trait>, Common::Enum, Value>`: builds an effect that
+//!   parses `OverridesValue` into `Overrides::Struct` and calls
+//!   `Provider::Trait::GetConfigurationValue(Section, Overrides)`.
+//! - `MUST` parse the overrides before invoking the capability (mechanism:
+//!   `?` on the parse `Result`).
+//! - Refuses an `OverridesValue` that is not a valid `Overrides::Struct`:
+//!   returns `Common::Enum::InvalidArgument` naming `OverridesValue` and the
+//!   parse error (mechanism: `serde_json::from_value` + `map_err`).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - An `OverridesValue` that is not a valid `Overrides::Struct`: returns
-//!   `Common::Enum::InvalidArgument` naming `OverridesValue` and the parse
-//!   error.
-
-// File: Common/Source/Configuration/GetConfiguration.rs
-// Role: Defines the `GetConfiguration` Action::Struct.
-// Responsibilities:
-//   - Provide a declarative effect for retrieving a merged configuration value
-//     or section.
-//   - This effect abstracts the "what" (get a configuration) from the "how"
-//     (the `Provider::Trait` implementation).
+//! - Does not resolve configuration or precedence itself: `Provider::Trait`
+//!   owns the merge.
+//! - Does not validate `Section` or guarantee that a value exists.
 
 use std::sync::Arc;
 
@@ -42,7 +40,8 @@ use crate::{Effect::Action, Error::Common};
 /// # Returns
 ///
 /// An `Action::Struct` that resolves with a `serde_json::Value` containing the
-/// requested configuration.
+/// requested configuration. The effect returns
+/// `Common::Enum::InvalidArgument` when `OverridesValue` does not parse.
 pub fn Fn(
 	Section:Option<String>,
 

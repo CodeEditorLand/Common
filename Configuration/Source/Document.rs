@@ -1,15 +1,17 @@
-//! # Document Service
+//! # Document: the document service namespace
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The module interface for the Document service contract: the `Provider`
-//! trait and the `Apply`, `Open`, `Save`, `SaveAll` and `SaveAs`
-//! constructors; it declares the `Document` namespace and its children.
+//! - Declares `Apply`, `Open`, `Provider`, `Save`, `SaveAll` and `SaveAs`.
+//! - `MUST NOT` add a second document store: every effect in this context
+//!   reaches documents through `Provider::Trait` (mechanism: each effect takes
+//!   `Arc<dyn Provider::Trait>`).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing at this level: it is a declaration file; `Document::Provider` owns
-//!   the document lifecycle contract and its refusals.
+//! - Nothing at this level: declaration file; `Document::Provider` owns the
+//!   document lifecycle contract and its refusals.
+//!
 //! Schema index: `Document` declares the `Document` namespace and its children.
 
 /// Effect constructor for applying incremental changes to a document.

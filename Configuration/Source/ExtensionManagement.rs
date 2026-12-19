@@ -1,23 +1,23 @@
 //! # ExtensionManagement: the extension-discovery contract
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The abstract service contract for an environment component that can
-//! discover, parse, and provide information about installed extensions.
+//! - `Trait: Environment::Trait + Send + Sync` declares
+//!   `ScanForExtensions(&self) -> Result<(), Common::Enum>`,
+//!   `GetExtensions(&self) -> Result<Vec<Value>, Common::Enum>` and
+//!   `GetExtension(&self, ExtensionID: String) -> Result<Option<Value>,
+//!   Common::Enum>`.
+//! - `MUST` identify an extension by the shipped `ExtensionID` string
+//!   (mechanism: `GetExtension` takes `ExtensionID: String`).
+//! - `MUST NOT` expose a concrete store: the contract returns parsed JSON
+//!   metadata (mechanism: `Vec<Value>` / `Option<Value>` return types).
+//! - Refuses a failed scan or lookup with `Common::Enum` (mechanism: `Result`).
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! Extension discovery is a host capability: it reads directories, parses
-//! `package.json` and holds the result. Every caller asks for the contract, so
-//! the discovery strategy can change without a caller noticing.
-//!
-//! ## What it refuses
-//!
-//! - A concrete store: the contract returns the parsed metadata, not a handle
-//!   into the host's state.
-//! - A renamed identifier: `ExtensionID` is the spelling an extension ships.
-//!
-//! Exports: `Trait`.
+//! - Does not define the extension directories or the parsing rules;
+//!   implementations own them.
+//! - Does not guarantee scan order or that an unscanned extension is present.
 
 use async_trait::async_trait;
 use serde_json::Value;
@@ -34,6 +34,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	///
 	/// This is typically a long-running operation that should be performed
 	/// during application startup.
+	///
+	/// # Errors
+	///
+	/// Returns `Common::Enum` when the scan fails.
 	async fn ScanForExtensions(&self) -> Result<(), Common::Enum>;
 
 	/// Retrieves the metadata for all successfully scanned extensions.
@@ -42,6 +46,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	///
 	/// A `Result` containing a `Vec<Value>`, where each `Value` is a JSON
 	/// object representing an extension's `package.json` content.
+	///
+	/// # Errors
+	///
+	/// Returns `Common::Enum` when the scanned metadata cannot be read.
 	async fn GetExtensions(&self) -> Result<Vec<Value>, Common::Enum>;
 
 	/// Retrieves the metadata for a single extension, identified by its ID
@@ -54,6 +62,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	///
 	/// A `Result` containing an `Option<Value>`. `Some(Value)` if the extension
 	/// was found, `None` otherwise.
+	///
+	/// # Errors
+	///
+	/// Returns `Common::Enum` when the lookup fails.
 	async fn GetExtension(
 		&self,
 

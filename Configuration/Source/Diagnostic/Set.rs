@@ -1,21 +1,19 @@
 //! # Diagnostic::Set: report an owner's diagnostics
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! An `Action::Struct` that, when executed, sets or updates the diagnostics one
-//! owner reports against a set of resources.
+//! - `Fn(Owner: String, EntriesDTOValue: Value) -> Action::Struct<Arc<dyn
+//!   Manager::Trait>, Common::Enum, ()>`: builds an effect that calls
+//!   `Manager::Trait::SetDiagnostics(Owner, EntriesDTOValue)`.
+//! - `MUST NOT` reshape the entry list: the effect forwards `Owner` and
+//!   `EntriesDTOValue` unchanged (mechanism: the closure forwards both
+//!   clones).
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! This is the primary way an extension reports problems to the host. One
-//! effect replaces the owner's entries, so a re-run never leaves a stale
-//! marker.
-//!
-//! ## What it refuses
-//!
-//! - A silent merge: the entry list replaces the owner's previous set.
-//!
-//! Exports: `Fn`.
+//! - Does not enforce replacement or merging of the owner's previous entries:
+//!   `Diagnostic::Manager` owns the semantics.
+//! - Propagates `Common::Enum` from `SetDiagnostics` unchanged.
 
 use std::sync::Arc;
 
@@ -35,7 +33,8 @@ use crate::{Effect::Action, Error::Common};
 ///   Option<Vec<MarkerDataDTOAsValue>>]`.
 ///
 /// # Returns
-/// An `Action::Struct` that resolves to `()` on success.
+/// An `Action::Struct` that resolves to `()` on success. The effect propagates
+/// `Common::Enum` from `SetDiagnostics`.
 pub fn Fn(
 	Owner:String,
 

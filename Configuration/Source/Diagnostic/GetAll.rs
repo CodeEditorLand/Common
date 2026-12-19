@@ -1,21 +1,19 @@
 //! # Diagnostic::GetAll: read every diagnostic
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! An `Action::Struct` that, when executed, returns every diagnostic the host
-//! currently holds, optionally filtered to one resource URI.
+//! - `Fn(ResourceURIFilterOption: Option<Value>) -> Action::Struct<Arc<dyn
+//!   Manager::Trait>, Common::Enum, Value>`: builds an effect that calls
+//!   `Manager::Trait::GetAllDiagnostics(ResourceURIFilterOption)`.
+//! - `MUST NOT` reshape or filter the result: the effect returns the
+//!   capability's `Value` unchanged (mechanism: the closure returns
+//!   `GetAllDiagnostics(...).await`).
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! The problems panel needs the whole store; a single editor needs one URI.
-//! One effect answers both, so no caller keeps its own copy.
-//!
-//! ## What it refuses
-//!
-//! - A reshaped result: the tuples cross the wire as the DTO the caller
-//!   expects.
-//!
-//! Exports: `Fn`.
+//! - Does not guarantee the result's array shape or ordering:
+//!   `Manager::Trait` owns the encoding.
+//! - Does not validate `ResourceURIFilterOption`; the manager decodes it.
 
 use std::sync::Arc;
 
@@ -35,7 +33,8 @@ use crate::{Effect::Action, Error::Common};
 ///
 /// # Returns
 /// An `Action::Struct` that resolves with a `serde_json::Value` representing an
-/// array of `[URIComponents, MarkerDataDTO[]]` tuples.
+/// array of `[URIComponents, MarkerDataDTO[]]` tuples. The effect propagates
+/// `Common::Enum` from `GetAllDiagnostics`.
 pub fn Fn(
 	ResourceURIFilterOption:Option<Value>,
 ) -> Action::Struct<Arc<dyn Manager::Trait>, Common::Enum, Value> {

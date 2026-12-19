@@ -1,23 +1,26 @@
 //! # Diagnostic::Manager: the diagnostic-collection contract
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The abstract service contract for an environment component that can manage
-//! diagnostic collections: set, clear and retrieve the problems reported by an
-//! owner against a resource.
+//! - `Trait: Environment::Trait + Send + Sync` declares
+//!   `SetDiagnostics(&self, Owner: String, EntriesDTOValue: Value) ->
+//!   Result<(), Common::Enum>`, `ClearDiagnostics(&self, Owner: String) ->
+//!   Result<(), Common::Enum>` and
+//!   `GetAllDiagnostics(&self, ResourceURIFilterOption: Option<Value>) ->
+//!   Result<Value, Common::Enum>`.
+//! - `MUST` key diagnostics by the owner string the reporter chose:
+//!   `SetDiagnostics` and `ClearDiagnostics` take only `Owner` (mechanism:
+//!   signature).
+//! - `MUST NOT` expose a per-marker edit: `SetDiagnostics` takes an entry list
+//!   and `ClearDiagnostics` takes only `Owner` (mechanism: signature).
+//! - Refuses a failed operation with `Common::Enum` (mechanism: `Result`).
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! Diagnostics are owned by a source and keyed by a resource URI. One contract
-//! names that pair, so the problem panel, the linter and the host agree on what
-//! "clear this owner" means.
-//!
-//! ## What it refuses
-//!
-//! - A per-diagnostic edit: an owner replaces its whole set in one call.
-//! - A renamed owner: the identifier the reporter chose is the one it clears.
-//!
-//! Exports: `Trait`.
+//! - Does not validate the JSON entry shape at the type level:
+//!   `EntriesDTOValue` and the result are `serde_json::Value`; the
+//!   implementation owns decoding.
+//! - Does not prescribe storage or ordering for the returned entries.
 
 use async_trait::async_trait;
 use serde_json::Value;
@@ -42,6 +45,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	///   array of tuples. Each tuple has the shape `[URIComponentsDTO,
 	///   Option<Vec<MarkerDataDTO>>]`. To clear diagnostics for a resource,
 	///   provide `None` or an empty vector for its entry.
+	///
+	/// # Errors
+	///
+	/// Returns `Common::Enum` when the entries cannot be stored.
 	async fn SetDiagnostics(
 		&self,
 
@@ -55,6 +62,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	///
 	/// # Parameters
 	/// * `Owner`: The identifier of the diagnostic source to clear.
+	///
+	/// # Errors
+	///
+	/// Returns `Common::Enum` when the owner's diagnostics cannot be cleared.
 	async fn ClearDiagnostics(&self, Owner:String) -> Result<(), Common::Enum>;
 
 	/// Retrieves all diagnostics currently in the system, with an option to
@@ -69,6 +80,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	/// # Returns
 	/// A `serde_json::Value` representing an array of tuples:
 	/// `Vec<[URIComponentsDTO, Vec<MarkerDataDTO>]>`.
+	///
+	/// # Errors
+	///
+	/// Returns `Common::Enum` when the diagnostics cannot be read.
 	async fn GetAllDiagnostics(
 		&self,
 

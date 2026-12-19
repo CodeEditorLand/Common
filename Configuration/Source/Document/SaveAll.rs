@@ -1,20 +1,18 @@
 //! # Document::SaveAll: save every dirty document
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! An `Action::Struct` that, when executed, saves every document with unsaved
-//! changes.
+//! - `Fn(IncludeUntitled: bool) -> Action::Struct<Arc<dyn Provider::Trait>,
+//!   Common::Enum, Vec<bool>>`: builds an effect that calls
+//!   `Provider::Trait::SaveAllDocuments(IncludeUntitled)`.
+//! - `MUST` report one outcome per document: the effect returns the provider's
+//!   `Vec<bool>` unchanged (mechanism: `Vec<bool>` return type).
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! Closing a window or shutting down must not lose an edit. One effect walks
-//! the open set and reports a result per document.
-//!
-//! ## What it refuses
-//!
-//! - A single result: each document's outcome is reported separately.
-//!
-//! Exports: `Fn`.
+//! - Does not walk the open set, open dialogs or guarantee the result order or
+//!   count; `Provider::Trait` owns them.
+//! - Propagates `Common::Enum` from `SaveAllDocuments` unchanged.
 
 use std::sync::Arc;
 
@@ -27,11 +25,12 @@ use crate::{Effect::Action, Error::Common};
 /// # Parameters
 /// * `IncludeUntitled`: If `true`, the operation will also attempt to save
 ///   untitled documents. This will typically trigger a "Save As..." dialog (via
-///   the `UserInterfaceProvider`) for each untitled document.
+///   `UserInterface::Provider::Trait`) for each untitled document.
 ///
 /// # Returns
 /// An `Action::Struct` that resolves with a `Vec<bool>`, where each boolean
-/// corresponds to the success of saving a particular document.
+/// corresponds to the success of saving a particular document. The effect
+/// propagates `Common::Enum` from `SaveAllDocuments`.
 pub fn Fn(
 	IncludeUntitled:bool,
 ) -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, Vec<bool>> {

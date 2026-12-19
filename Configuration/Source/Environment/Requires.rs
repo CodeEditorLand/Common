@@ -1,15 +1,21 @@
 //! # Environment::Requires: a capability an environment provides
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The trait at the heart of capability-based dependency injection:
-//! `Require(&self) -> Arc<Capability>` lets an effect obtain a shared service
-//! from its environment, with a blanket impl for `Arc<TEnvironment>`.
+//! - `Trait<Capability: ?Sized>: Environment::Trait` declares `Require(&self)
+//!   -> Arc<Capability>`.
+//! - `MUST` return a shared `Arc<Capability>`; `Require` is infallible
+//!   (mechanism: return type).
+//! - Refuses an environment without the capability: the bound `Self:
+//!   Requires::Trait<Capability>` must hold (mechanism: trait bound).
+//! - Blanket `impl<TEnvironment: Trait<Capability> + ?Sized, Capability:
+//!   ?Sized> Trait<Capability> for Arc<TEnvironment>` delegates to
+//!   `(**self).Require()` (mechanism: impl).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing at this level: `Require` is infallible; an environment that does
-//!   not hold the capability cannot satisfy the bound.
+//! - Nothing at this level: `Require` is infallible and does not report a
+//!   missing capability at runtime; the bound enforces it at compile time.
 
 use std::sync::Arc;
 
@@ -21,9 +27,9 @@ use super::Trait as EnvironmentTrait;
 /// This is the central mechanism for dependency injection. An action can be
 /// generic over an environment `TEnvironment` as long as it has the bound
 /// `TEnvironment: Requires::Trait<MyCapability>`. The effect can then call
-/// `Environment.Require()` to receive a shared instance of the service it needs
-/// to perform its operation. The `Capability` is typically a trait object, such
-/// as `dyn FileSystemReader`.
+/// `Require()` on the environment to receive a shared instance of the service
+/// it needs to perform its operation. The `Capability` is typically a trait
+/// object, such as `dyn FileSystem::Reader::Trait`.
 pub trait Trait<Capability:?Sized>: EnvironmentTrait {
 	/// Returns the required capability from the environment, wrapped in an
 	/// `Arc` for safe, shared ownership.
