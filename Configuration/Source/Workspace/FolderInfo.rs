@@ -1,16 +1,20 @@
 //! # Workspace::FolderInfo: the folder containing a URI
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Declarative `Action::Struct` that asks the `Workspace::Provider::Trait`
-//! capability which open folder contains a URI, resolving to
-//! `Option<(Url, String, usize)>`.
+//! - `Fn(URIToMatch) -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum,
+//!   Option<(Url, String, usize)>>`: builds an effect that calls
+//!   `Provider::Trait::GetWorkSpaceFolderInfo` and resolves to the folder's
+//!   URL, name and index, or `None` when no open folder contains the URI.
+//! - `MUST` clone `URIToMatch` on every execution so the effect can be applied
+//!   more than once (mechanism: `URIToMatch.clone()` inside the closure).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing locally: `GetWorkSpaceFolderInfo` returns the provider's own error
-//!   through `Common::Enum`, and `None` when the URI is outside every open
-//!   folder.
+//! - Does not test containment itself: `Workspace::Provider` answers and
+//!   returns its own error through `Common::Enum`.
+//! - Does not execute the effect: the returned `Action::Struct` runs when the
+//!   caller applies it with a provider.
 
 use std::sync::Arc;
 
@@ -19,11 +23,11 @@ use url::Url;
 use super::Provider;
 use crate::{Effect::Action, Error::Common};
 
-/// Creates an effect that, when executed, will find the workspace folder that
+/// Builds an effect that asks `Provider::Trait` which open workspace folder
 /// contains the given URI.
-/// It uses the `Workspace::Provider::Trait` capability from the environment.
-/// This is useful for determining which folder-level settings apply to a
-/// specific file.
+///
+/// Useful for determining which folder-level settings apply to a specific
+/// file.
 ///
 /// # Parameters
 /// * `URIToMatch`: The `Url` of the resource (e.g., a file) for which to find

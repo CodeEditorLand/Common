@@ -1,15 +1,22 @@
 //! # Workspace::FindFiles: find files matching a pattern
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Declarative `Action::Struct` that searches the workspace for files matching
-//! include/exclude globs through the `Workspace::Provider::Trait` capability,
-//! with result limit, ignore-file and symlink flags, resolving to `Vec<Url>`.
+//! - `Fn(IncludePatternDTO, ExcludePatternDTO, MaxResults, UseIgnoreFiles,
+//!   FollowSymlinks) -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum,
+//!   Vec<Url>>`: builds an effect that calls
+//!   `Provider::Trait::FindFilesInWorkSpace` and resolves to the matching file
+//!   URIs.
+//! - `MUST` clone `IncludePatternDTO` and `ExcludePatternDTO` on every
+//!   execution so the effect can be applied more than once (mechanism:
+//!   `.clone()` inside the closure).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing locally: `FindFilesInWorkSpace` returns the provider's own error
-//!   through `Common::Enum`.
+//! - Does not match or walk the filesystem: `Workspace::Provider` answers and
+//!   returns its own error through `Common::Enum`.
+//! - Does not execute the effect: the returned `Action::Struct` runs when the
+//!   caller applies it with a provider.
 
 use std::sync::Arc;
 
@@ -19,10 +26,8 @@ use url::Url;
 use super::Provider;
 use crate::{Effect::Action, Error::Common};
 
-/// Creates an effect that, when executed, will find files within the workspace
-/// based on include and exclude glob patterns.
-/// It uses the `Workspace::Provider::Trait` capability from the environment to
-/// perform the search.
+/// Builds an effect that searches the workspace for files matching include and
+/// exclude globs through `Provider::Trait`.
 ///
 /// # Parameters
 /// * `IncludePatternDTO`: A `serde_json::Value` representing the glob pattern

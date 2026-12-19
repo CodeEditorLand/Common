@@ -1,34 +1,31 @@
 //! # Workspace::EditApplier: apply a batch edit
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The abstract service contract for an environment component that can apply a
-//! workspace edit: text edits across many files plus file operations.
+//! - `ApplyWorkSpaceEdit(EditDTO) -> Result<bool, Common::Enum>`: applies a
+//!   workspace edit (text edits across many files plus file operations) and
+//!   reports one outcome for the whole batch.
+//! - `MUST` report `Ok(false)` for a batch that was not fully applied; `false`
+//!   is a legitimate answer, not an error (mechanism: `Result<bool,
+//!   Common::Enum>`).
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! A workspace edit is potentially transactional. Isolating the applier means
-//! one place owns ordering, rollback and partial success.
+//! - Does not report which file failed or how much of the batch landed.
+//! - Does not guarantee rollback: `false` means "not fully applied".
 //!
-//! ## What it refuses
-//!
-//! - A per-file success: the contract reports one outcome for the whole batch.
-//! - A silent partial: `false` is a legitimate answer and means "not fully
-//!   applied".
-//!
-//! Exports: `Trait`.
+//! Because: a workspace edit spans many files, so one applier owns the outcome
+//! for the whole batch.
 
 use async_trait::async_trait;
 
 use crate::{DTO, Environment, Error::Common};
 
-/// An abstract service contract for an environment component that can apply a
-/// `WorkspaceEdit`.
+/// The contract for an environment component that applies a `WorkspaceEdit`.
 ///
-/// A `WorkspaceEdit` is a complex, potentially transactional operation that can
-/// include text edits to multiple files, as well as file system operations like
-/// creating, deleting, or renaming files. This trait isolates the logic
-/// of applying such edits.
+/// A `WorkspaceEdit` can include text edits to multiple files, as well as file
+/// system operations like creating, deleting, or renaming files. This trait
+/// isolates the logic of applying such edits.
 #[async_trait]
 pub trait Trait: Environment::Trait + Send + Sync {
 	/// Applies the given workspace edit to the workspace.
@@ -40,6 +37,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	/// A `Result` indicating whether the entire edit was applied
 	/// successfully. A `false` value may indicate a partial success or a user
 	/// cancellation of one of the steps.
+	///
+	/// # Errors
+	///
+	/// Returns `Err(Common::Enum)` when the applier cannot attempt the batch.
 	async fn ApplyWorkSpaceEdit(
 		&self,
 

@@ -24,8 +24,8 @@
 //!
 //! - Does not render or validate any interaction: `MountainEnvironment`
 //!   implements the trait and the answer comes from the `Sky` frontend.
-//! - `ShowMessage` takes its options as an opaque `Value`, not `Message::Struct`
-//!   (mechanism: the parameter type).
+//! - `ShowMessage` takes its options as an opaque `Value`, not
+//!   `Message::Struct` (mechanism: the parameter type).
 
 use std::path::PathBuf;
 

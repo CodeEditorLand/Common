@@ -1,25 +1,26 @@
 //! # Workspace::ConfigurationPath: read the workspace file path
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Declarative `Action::Struct` that retrieves the path of the current
-//! workspace's configuration file (for example the `.code-workspace` file)
-//! from the `Workspace::Provider::Trait` capability.
+//! - `Fn() -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum,
+//!   Option<PathBuf>>`: builds an effect that calls
+//!   `Provider::Trait::GetWorkSpaceConfigurationPath` and resolves to the
+//!   workspace configuration file's path, or `None` when none is open.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing locally: `GetWorkSpaceConfigurationPath` returns the provider's
-//!   own error through `Common::Enum`, and `None` when no workspace file is
-//!   open.
+//! - Does not locate the file itself: `Workspace::Provider` answers and returns
+//!   its own error through `Common::Enum`.
+//! - Does not execute the effect: the returned `Action::Struct` runs when the
+//!   caller applies it with a provider.
 
 use std::{path::PathBuf, sync::Arc};
 
 use super::Provider;
 use crate::{Effect::Action, Error::Common};
 
-/// Creates an effect that, when executed, will retrieve the file path of the
-/// current workspace's configuration file (e.g., the `.code-workspace` file).
-/// It uses the `Workspace::Provider::Trait` capability from the environment.
+/// Builds an effect that reads the current workspace's configuration file path
+/// (for example the `.code-workspace` file) through `Provider::Trait`.
 ///
 /// # Returns
 /// An `Action::Struct` that resolves with an `Option<PathBuf>`, containing the

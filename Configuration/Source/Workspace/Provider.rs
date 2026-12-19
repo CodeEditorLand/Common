@@ -1,25 +1,40 @@
 //! # Workspace::Provider: the workspace contract
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The abstract service contract for an environment component that can provide
-//! information about the current workspace: folders, name, configuration path,
-//! trust, file search and opening a file.
+//! - `GetWorkSpaceFoldersInfo() -> Result<Vec<(Url, String, usize)>,
+//!   Common::Enum>`: every open folder as `(FolderURI, FolderName,
+//!   FolderIndex)`.
+//! - `GetWorkSpaceFolderInfo(URIToMatch) -> Result<Option<(Url, String,
+//!   usize)>, Common::Enum>`: the open folder containing `URIToMatch`, or
+//!   `None`; the argument is a `Url`, not a path (mechanism: type).
+//! - `GetWorkSpaceName() -> Result<Option<String>, Common::Enum>`: the current
+//!   workspace's display name, or `None`.
+//! - `GetWorkSpaceConfigurationPath() -> Result<Option<PathBuf>,
+//!   Common::Enum>`: the workspace configuration file's path (for example a
+//!   `.code-workspace` file), or `None`.
+//! - `IsWorkSpaceTrusted() -> Result<bool, Common::Enum>`: whether the user
+//!   trusts the current workspace.
+//! - `RequestWorkSpaceTrust(Options) -> Result<bool, Common::Enum>`: prompts
+//!   the user and returns their answer.
+//! - `FindFilesInWorkSpace(IncludePatternDTO, ExcludePatternDTO, MaxResults,
+//!   UseIgnoreFiles, FollowSymlinks) -> Result<Vec<Url>, Common::Enum>`: the
+//!   files matching the include and exclude globs.
+//! - `OpenFile(Path) -> Result<(), Common::Enum>`: asks the host to open a file
+//!   path in an editor.
+//! - `MUST` answer every operation as `Result<_, Common::Enum>`: `Ok(None)` is
+//!   an absent value, not a failure (mechanism: `Result<Option<_>, ...>`).
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! The workspace is the unit a caller reasons about, but its folders, trust
-//! state and configuration live in the host. One contract answers every
-//! question about it, so no caller re-derives the layout.
+//! - Does not read or watch the filesystem: the host owns the folder layout and
+//!   the search.
+//! - Does not model `Options` or the glob patterns: they are opaque `Value`s.
+//! - Does not guarantee a trust decision is persisted: `RequestWorkSpaceTrust`
+//!   returns the answer of one prompt.
 //!
-//! ## What it refuses
-//!
-//! - A guessed folder: the containing folder is looked up by URI, not by path
-//!   prefix.
-//! - A silent trust decision: the prompt is a host operation and returns its
-//!   answer.
-//!
-//! Exports: `Trait`.
+//! Because: folders, trust state and configuration live in the host, so one
+//! contract answers every question and no caller re-derives the layout.
 
 use std::path::PathBuf;
 
@@ -29,10 +44,10 @@ use url::Url;
 
 use crate::{Environment, Error::Common};
 
-/// An abstract service contract for an environment component that can provide
-/// information about the current workspace.
+/// The workspace contract for an environment component: folders, name,
+/// configuration path, trust, file search and opening a file.
 ///
-/// Primary interface for interacting with workspace folders, configuration
+/// The primary interface for interacting with workspace folders, configuration
 /// paths, trust settings, and for performing workspace-wide operations like
 /// finding files.
 #[async_trait]
@@ -42,6 +57,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	/// # Returns
 	/// A `Result` containing a vector of tuples, where each tuple is
 	/// `(FolderURI, FolderName, FolderIndex)`.
+	///
+	/// # Errors
+	///
+	/// Returns `Err(Common::Enum)` when the host cannot read the folder list.
 	async fn GetWorkSpaceFoldersInfo(
 		&self,
 	) -> Result<Vec<(Url, String, usize)>, Common::Enum>;
@@ -51,6 +70,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	///
 	/// # Parameters
 	/// * `URIToMatch`: The URI to find the containing folder for.
+	///
+	/// # Errors
+	///
+	/// Returns `Err(Common::Enum)` when the host cannot resolve the folder.
 	async fn GetWorkSpaceFolderInfo(
 		&self,
 
@@ -58,21 +81,37 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	) -> Result<Option<(Url, String, usize)>, Common::Enum>;
 
 	/// Gets the name of the current workspace.
+	///
+	/// # Errors
+	///
+	/// Returns `Err(Common::Enum)` when the host cannot read the name.
 	async fn GetWorkSpaceName(&self) -> Result<Option<String>, Common::Enum>;
 
 	/// Gets the path to the workspace configuration file (e.g., a
 	/// `.code-workspace` file), if one exists.
+	///
+	/// # Errors
+	///
+	/// Returns `Err(Common::Enum)` when the host cannot read the path.
 	async fn GetWorkSpaceConfigurationPath(
 		&self,
 	) -> Result<Option<PathBuf>, Common::Enum>;
 
 	/// Checks if the current workspace is trusted by the user.
+	///
+	/// # Errors
+	///
+	/// Returns `Err(Common::Enum)` when the host cannot read the trust state.
 	async fn IsWorkSpaceTrusted(&self) -> Result<bool, Common::Enum>;
 
 	/// Prompts the user to grant or deny trust to the current workspace.
 	///
 	/// # Parameters
 	/// * `Options`: Optional DTO with further information for the trust prompt.
+	///
+	/// # Errors
+	///
+	/// Returns `Err(Common::Enum)` when the host cannot show the prompt.
 	async fn RequestWorkSpaceTrust(
 		&self,
 
@@ -87,6 +126,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	/// * `MaxResults`: An optional limit on the number of results to return.
 	/// * `UseIgnoreFiles`: Whether to respect `.gitignore`-style ignore files.
 	/// * `FollowSymlinks`: Whether to follow symbolic links during the search.
+	///
+	/// # Errors
+	///
+	/// Returns `Err(Common::Enum)` when the host cannot run the search.
 	async fn FindFilesInWorkSpace(
 		&self,
 
@@ -103,5 +146,9 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 	/// Requests that the host application open the specified file path in an
 	/// editor.
+	///
+	/// # Errors
+	///
+	/// Returns `Err(Common::Enum)` when the host cannot open the file.
 	async fn OpenFile(&self, Path:PathBuf) -> Result<(), Common::Enum>;
 }

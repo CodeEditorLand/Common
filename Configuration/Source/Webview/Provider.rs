@@ -56,8 +56,11 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	///   resource roots).
 	///
 	/// # Returns
-	/// A `Result` containing a unique handle (string) for the new Webview, or
-	/// a `Error::Common::Enum` on failure.
+	/// A `Result` containing a unique handle (string) for the new Webview.
+	///
+	/// # Errors
+	///
+	/// Returns `Err(Common::Enum)` when the host cannot create the panel.
 	async fn CreateWebviewPanel(
 		&self,
 
@@ -82,6 +85,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	///
 	/// # Parameters
 	/// * `Handle`: The unique handle of the Webview panel to dispose.
+	///
+	/// # Errors
+	///
+	/// Returns `Err(Common::Enum)` when the host cannot dispose the panel.
 	async fn DisposeWebviewPanel(
 		&self,
 
@@ -94,6 +101,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	/// * `Handle`: The unique handle of the Webview panel to reveal.
 	/// * `ShowOptionsValue`: DTO specifying the view column to show the panel
 	///   in.
+	///
+	/// # Errors
+	///
+	/// Returns `Err(Common::Enum)` when the host cannot reveal the panel.
 	async fn RevealWebviewPanel(
 		&self,
 
@@ -110,6 +121,11 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	/// * `Handle`: The unique handle of the Webview panel to update.
 	/// * `OptionsValue`: A DTO (`WebviewPanelOptionsUpdateDTO`) containing the
 	///   options to set.
+	///
+	/// # Errors
+	///
+	/// Returns `Err(Common::Enum)` when the host cannot update the panel's
+	/// options.
 	async fn SetWebviewOptions(
 		&self,
 
@@ -123,6 +139,11 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	/// # Parameters
 	/// * `Handle`: The unique handle of the Webview panel.
 	/// * `HTML`: The HTML string to set as the content.
+	///
+	/// # Errors
+	///
+	/// Returns `Err(Common::Enum)` when the host cannot set the panel's
+	/// content.
 	async fn SetWebviewHTML(
 		&self,
 
@@ -139,6 +160,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	///
 	/// # Returns
 	/// `Ok(true)` if the message was posted successfully.
+	///
+	/// # Errors
+	///
+	/// Returns `Err(Common::Enum)` when the host cannot post the message.
 	async fn PostMessageToWebview(
 		&self,
 

@@ -1,15 +1,21 @@
 //! # Workspace::RequestTrust: ask the user to trust the workspace
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Declarative `Action::Struct` that prompts the user to grant or deny trust
-//! to the current workspace through the `Workspace::Provider::Trait`
-//! capability, resolving to a `bool`.
+//! - `Fn(Options) -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum,
+//!   bool>`: builds an effect that calls
+//!   `Provider::Trait::RequestWorkSpaceTrust` with `Options` and resolves to
+//!   whether trust was granted.
+//! - `MUST` clone `Options` on every execution so the effect can be applied
+//!   more than once (mechanism: `Options.clone()` inside the closure).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing locally: `RequestWorkSpaceTrust` returns the provider's own error
-//!   through `Common::Enum`.
+//! - Does not show the prompt itself: `Workspace::Provider` answers and returns
+//!   its own error through `Common::Enum`.
+//! - Does not parse `Options`: it is an opaque `Value` forwarded as-is.
+//! - Does not execute the effect: the returned `Action::Struct` runs when the
+//!   caller applies it with a provider.
 
 use std::sync::Arc;
 
@@ -18,11 +24,8 @@ use serde_json::Value;
 use super::Provider;
 use crate::{Effect::Action, Error::Common};
 
-/// Creates an effect that, when executed, will prompt the user to grant or
-/// deny trust to the current workspace via a UI dialog.
-/// It uses the `Workspace::Provider::Trait` capability from the environment,
-/// which in turn will likely use the `UserInterfaceProvider` to show the
-/// dialog.
+/// Builds an effect that asks `Provider::Trait` to prompt the user to grant or
+/// deny trust to the current workspace.
 ///
 /// # Parameters
 /// * `Options`: An optional `serde_json::Value` that can contain additional

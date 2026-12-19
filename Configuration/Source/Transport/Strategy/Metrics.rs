@@ -98,16 +98,17 @@ impl Struct {
 	/// Computes a 95th-percentile estimate from the stored `(count, sum, sum
 	/// of squares)`; returns `None` when fewer than 20 samples are recorded.
 	pub fn LatencyPercentile95(&self) -> Option<f64> {
-		let (Count, Mean, SumSquared) = self.LatencyMillisecondsHistogram?;
+		let (Count, Sum, SumSquared) = self.LatencyMillisecondsHistogram?;
 
 		if Count < 20 {
 			return None;
 		}
 
-		let StandardDeviation =
-			((SumSquared / Count as f64) - (Mean * Mean)).sqrt();
+		let Mean = Sum / Count as f64;
 
-		Some(Mean + 1.645 * StandardDeviation)
+		let Variance = (SumSquared / Count as f64 - Mean * Mean).max(0.0);
+
+		Some(Mean + 1.645 * Variance.sqrt())
 	}
 
 	/// Records a request latency sample.

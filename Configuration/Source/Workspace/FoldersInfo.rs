@@ -1,15 +1,18 @@
 //! # Workspace::FoldersInfo: every open workspace folder
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Declarative `Action::Struct` that retrieves every open workspace folder
-//! (URL, name and zero-based index) from the `Workspace::Provider::Trait`
-//! capability.
+//! - `Fn() -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, Vec<(Url,
+//!   String, usize)>>`: builds an effect that calls
+//!   `Provider::Trait::GetWorkSpaceFoldersInfo` and resolves to each open
+//!   folder's URL, name and zero-based index.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing locally: `GetWorkSpaceFoldersInfo` returns the provider's own
-//!   error through `Common::Enum`.
+//! - Does not enumerate the folders itself: `Workspace::Provider` answers and
+//!   returns its own error through `Common::Enum`.
+//! - Does not execute the effect: the returned `Action::Struct` runs when the
+//!   caller applies it with a provider.
 
 use std::sync::Arc;
 
@@ -18,10 +21,8 @@ use url::Url;
 use super::Provider;
 use crate::{Effect::Action, Error::Common};
 
-/// Creates an effect that, when executed, will retrieve information about all
-/// currently open workspace folders.
-/// It uses the `Workspace::Provider::Trait` capability from the environment to
-/// perform the operation.
+/// Builds an effect that retrieves every open workspace folder through
+/// `Provider::Trait`.
 ///
 /// # Returns
 /// An `Action::Struct` that resolves with a `Vec` of tuples, where each tuple

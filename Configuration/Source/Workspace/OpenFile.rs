@@ -1,26 +1,27 @@
 //! # Workspace::OpenFile: open a file in an editor
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Declarative `Action::Struct` that asks the `Workspace::Provider::Trait`
-//! capability to open a file path in an editor.
+//! - `Fn(Path) -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, ()>`:
+//!   builds an effect that calls `Provider::Trait::OpenFile` with `Path` and
+//!   resolves to `()`.
+//! - `MUST` clone `Path` on every execution so the effect can be applied more
+//!   than once (mechanism: `Path.clone()` inside the closure).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing locally: `OpenFile` returns the provider's own error through
-//!   `Common::Enum`.
+//! - Does not open or reveal the file itself: `Workspace::Provider` answers and
+//!   returns its own error through `Common::Enum`.
+//! - Does not execute the effect: the returned `Action::Struct` runs when the
+//!   caller applies it with a provider.
 
 use std::{path::PathBuf, sync::Arc};
 
 use super::Provider;
 use crate::{Effect::Action, Error::Common};
 
-/// Creates an effect that, when executed, will request that the host
-/// application open the specified file path in an editor.
-/// It uses the `Workspace::Provider::Trait` capability from the environment.
-/// The actual implementation will likely involve creating a new document model
-/// (if one doesn't exist) and sending an event to the UI to reveal an editor
-/// for it.
+/// Builds an effect that asks `Provider::Trait` to open a file path in an
+/// editor.
 ///
 /// # Parameters
 /// * `Path`: The `PathBuf` of the file to open.

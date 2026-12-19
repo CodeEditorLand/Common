@@ -4,8 +4,8 @@
 //!
 //! - `Struct` holds the options for one quick pick: `Title`, `PlaceHolder`,
 //!   `CanPickMany` and `IgnoreFocusOut`.
-//! - `MUST` serialize the fields `camelCase` and omit every `Option` field
-//!   that is `None` (mechanism: `#[serde(rename_all = "camelCase")]` and
+//! - `MUST` serialize the fields `camelCase` and omit every `Option` field that
+//!   is `None` (mechanism: `#[serde(rename_all = "camelCase")]` and
 //!   `#[serde(skip_serializing_if = "Option::is_none")]`).
 //!
 //! ## Limits

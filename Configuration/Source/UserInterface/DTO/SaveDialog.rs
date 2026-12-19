@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Struct` flattens the shared `Dialog::Struct` base into `Base` and adds
-//!   no field of its own.
+//! - `Struct` flattens the shared `Dialog::Struct` base into `Base` and adds no
+//!   field of its own.
 //! - `MUST` place the base fields at the top level, not nested under `Base`
 //!   (mechanism: `#[serde(flatten)]`).
 //!

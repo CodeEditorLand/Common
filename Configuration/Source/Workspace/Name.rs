@@ -1,24 +1,26 @@
 //! # Workspace::Name: the workspace name
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Declarative `Action::Struct` that retrieves the display name of the
-//! current workspace from the `Workspace::Provider::Trait` capability.
+//! - `Fn() -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum,
+//!   Option<String>>`: builds an effect that calls
+//!   `Provider::Trait::GetWorkSpaceName` and resolves to the current
+//!   workspace's display name, or `None` when it has none.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing locally: `GetWorkSpaceName` returns the provider's own error
-//!   through `Common::Enum`.
+//! - Does not derive a name itself: `Workspace::Provider` answers and returns
+//!   its own error through `Common::Enum`.
+//! - Does not execute the effect: the returned `Action::Struct` runs when the
+//!   caller applies it with a provider.
 
 use std::sync::Arc;
 
 use super::Provider;
 use crate::{Effect::Action, Error::Common};
 
-/// Creates an effect that, when executed, will retrieve the display name of the
-/// current workspace.
-/// It uses the `Workspace::Provider::Trait` capability from the environment to
-/// perform the operation.
+/// Builds an effect that retrieves the display name of the current workspace
+/// through `Provider::Trait`.
 ///
 /// # Returns
 /// An `Action::Struct` that resolves with an `Option<String>` containing the

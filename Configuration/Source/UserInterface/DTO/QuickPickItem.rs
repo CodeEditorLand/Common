@@ -4,8 +4,8 @@
 //!
 //! - `Struct` holds one item: `Label` (always serialized), plus the optional
 //!   `Description`, `Detail`, `Picked` and `AlwaysShow`.
-//! - `MUST` serialize the fields `camelCase` and omit every `Option` field
-//!   that is `None` (mechanism: `#[serde(rename_all = "camelCase")]` and
+//! - `MUST` serialize the fields `camelCase` and omit every `Option` field that
+//!   is `None` (mechanism: `#[serde(rename_all = "camelCase")]` and
 //!   `#[serde(skip_serializing_if = "Option::is_none")]`).
 //!
 //! ## Limits
