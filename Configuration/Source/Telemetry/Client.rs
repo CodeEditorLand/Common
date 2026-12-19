@@ -3,7 +3,7 @@
 //! ## What this is
 //!
 //! The process-wide PostHog client in a `OnceLock`, populated once by
-//! `Initialize::Fn` and read by every `Capture::*::Fn`; sidecars share one
+//! `Initialize::Fn` and read by every `Capture::*Fn`; sidecars share one
 //! client per process, like Mountain's `Binary/Build/PostHogPlugin/Client`.
 //! Also holds `TierStatic`, the `Tier::Enum` captured once at boot when
 //! `Initialize` runs, so every emitted event can be tagged with `$component`

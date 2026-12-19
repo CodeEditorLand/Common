@@ -3,7 +3,7 @@
 //! ## What this is
 //!
 //! The PostHog pipe gate: true only in a debug build with `Capture`, `Report`
-//! set and a non-empty API key. Every `Capture::*::Fn` consults it before
+//! set and a non-empty API key. Every `Capture::*Fn` consults it before
 //! doing any work.
 //!
 //! ## What it refuses
