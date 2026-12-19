@@ -1,39 +1,50 @@
 //! # Transport::CircuitBreaker: fault tolerance for one transport
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! A circuit breaker wrapping one transport: tracks consecutive failures,
-//! opens when the configured `FailureThreshold` is reached, and closes again
-//! on a recorded success.
+//! - `Struct::New(Configuration)`, `IsClosed()`, `RecordSuccess()` and
+//!   `RecordFailure()` track consecutive failures for one transport.
+//! - `MUST` open the circuit once `FailureCount >= Configuration.FailureThreshold`
+//!   (mechanism: comparison in `RecordFailure`).
+//! - `MUST` reset `FailureCount` to `0` and close on `RecordSuccess`.
+//! - Refuses requests while open: `IsClosed` returns `false` once `IsOpen` is
+//!   set; the transport layer decides what to do with that state.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Requests while open: `IsClosed` returns false once the circuit has opened;
-//!   the transport layer decides what to do with that state.
+//! - Does not consult `ResetTimeout` or `SuccessThreshold`: the breaker has no
+//!   half-open state or timed reset yet.
+//! - Does not execute requests or decide retries; it only records outcomes.
 
 /// A circuit breaker wrapping one transport.
 #[derive(Debug, Clone)]
 pub struct Struct {
+	/// Breaker thresholds.
 	Configuration:Configuration::Struct,
 
+	/// Consecutive failures since the last recorded success.
 	FailureCount:u32,
 
+	/// Whether the circuit is currently open.
 	IsOpen:bool,
 }
 
 pub mod Configuration {
 	//! # Transport::CircuitBreaker::Configuration: breaker thresholds
 	//!
-	//! ## What this is
+	//! ## Contract
 	//!
-	//! The breaker thresholds: consecutive failures before opening (default 5),
-	//! reset timeout (default 60 s) and half-open successes to close (default
-	//! 2), projected from the shared `Transport::Config` via `From`.
+	//! - `Struct` holds `FailureThreshold` (default `5`), `ResetTimeout` (default
+	//!   60 s) and `SuccessThreshold` (default `2`).
+	//! - `From<&Transport::Config::Struct>` projects `FailureThreshold` and
+	//!   `ResetTimeout` from the shared configuration and keeps `SuccessThreshold`
+	//!   at its default (mechanism: `From` impl).
 	//!
-	//! ## What it refuses
+	//! ## Limits
 	//!
-	//! - Nothing at this level: it is a plain config struct; the breaker owns
-	//!   enforcing the thresholds.
+	//! - The breaker enforces only `FailureThreshold`; `ResetTimeout` and
+	//!   `SuccessThreshold` are carried but not consulted by the breaker's current
+	//!   state machine.
 
 	use std::time::Duration;
 
@@ -43,11 +54,12 @@ pub mod Configuration {
 		/// Number of consecutive failures before the circuit opens.
 		pub FailureThreshold:u32,
 
-		/// Duration to wait before transitioning to half-open.
+		/// Duration to wait before transitioning to half-open (not consulted by
+		/// the breaker's current state machine).
 		pub ResetTimeout:Duration,
 
 		/// Successful requests in half-open state required to close the
-		/// circuit.
+		/// circuit (not consulted by the breaker's current state machine).
 		pub SuccessThreshold:u32,
 	}
 
@@ -87,6 +99,8 @@ pub mod Configuration {
 		use super::Struct;
 		use crate::Transport::Config;
 
+		/// The view projects the shared threshold and reset timeout and keeps
+		/// the default success threshold.
 		#[test]
 		fn ProjectsTheSharedConfiguration() {
 			let Shared = Config::Struct::default()
@@ -102,6 +116,8 @@ pub mod Configuration {
 			assert_eq!(View.SuccessThreshold, 2);
 		}
 
+		/// The projected defaults equal `Struct::default` for threshold and
+		/// reset timeout.
 		#[test]
 		fn DefaultsAgreeWithTheSharedDefaults() {
 			let View = Struct::from(&Config::Struct::default());

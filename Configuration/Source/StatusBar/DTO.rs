@@ -1,16 +1,25 @@
 //! # StatusBar::DTO: one status bar item
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The complete state of one status bar item analogous to
-//! `vscode.StatusBarItem`, sent from Cocoon to Mountain on create/update:
-//! identifiers, text, tooltip, tooltip-provider flag, command, colours,
-//! alignment, priority and accessibility information.
+//! - `Struct`: the complete serializable state of one status bar item:
+//!   `EntryIdentifier`, `ItemIdentifier`, `ExtensionIdentifier`, `Name`,
+//!   `Text`, `Tooltip`, `HasTooltipProvider`, `Command`, `Color`,
+//!   `BackgroundColor`, `IsAlignedLeft`, `Priority` and
+//!   `AccessibilityInformation`.
+//! - `MUST` serialize the fields `camelCase` and omit every `Option` field
+//!   that is `None` (mechanism: `#[serde(rename_all = "camelCase")]` and
+//!   `#[serde(skip_serializing_if = "Option::is_none")]`).
+//! - `MUST` always serialize `HasTooltipProvider` and `IsAlignedLeft`: both
+//!   are plain `bool` fields with no skip attribute.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing at this level: it is a serializable data struct; the status bar
-//!   host owns rendering and validation.
+//! - Does not render or validate the item: the status bar host owns rendering
+//!   and validation.
+//! - `Tooltip`, `Command`, `Color`, `BackgroundColor` and
+//!   `AccessibilityInformation` are opaque JSON values; this file does not
+//!   model their shapes.
 
 use serde::{Deserialize, Serialize};
 use serde_json::Value;

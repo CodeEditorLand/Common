@@ -1,23 +1,23 @@
 //! # Testing: the test-controller contract
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The abstract service contract for an environment component that can manage
-//! test providers and test runs contributed by extensions, mirroring the
-//! `vscode.test` API.
+//! - `Trait: Environment::Trait + Send + Sync` declares
+//!   `RegisterTestController(ControllerID, Label)` and
+//!   `RunTests(ControllerID, TestRunRequest)`.
+//! - `MUST` return `Common::Enum` on failure from both operations (mechanism:
+//!   `Result<_, Common::Enum>`).
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! Extensions contribute test controllers; the host runs them. One contract
-//! names both halves so a caller never reaches into the extension host.
+//! - Does not define the `TestRunRequest` DTO: it crosses the wire as a JSON
+//!   `Value` produced by the extension.
+//! - Does not name a concrete host: the contract is generic over the
+//!   environment.
 //!
-//! ## What it refuses
-//!
-//! - A concrete host: the contract is generic over the environment.
-//! - A renamed request: the run request crosses the wire as the DTO the
-//!   extension produced.
-//!
-//! Exports: `Trait`.
+//! Because: extensions contribute test controllers and the host runs them; one
+//! contract names both halves so a caller never reaches into the extension
+//! host.
 
 use async_trait::async_trait;
 use serde_json::Value;

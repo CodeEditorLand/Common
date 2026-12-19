@@ -1,14 +1,19 @@
 //! # Telemetry::EmitOTLPSpan::Now: the wall-clock nanosecond clock
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The current wall-clock (not monotonic) time in nanoseconds since the Unix
-//! epoch, matching the OTLP JSON field names; span start and end both use it.
+//! - `Fn() -> u64`: returns the current wall-clock (not monotonic) time in
+//!   nanoseconds since the Unix epoch, the unit of the OTLP JSON timestamp
+//!   fields.
+//! - `MUST NOT` panic on a pre-epoch clock: a `duration_since` error yields
+//!   `0` (mechanism: the `Default` atom, `unwrap_or_default`).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - A pre-epoch clock: `C!` maps a `duration_since(UNIX_EPOCH)` error to the
-//!   default value rather than panicking.
+//! - Not monotonic: a wall-clock adjustment moves the value backwards or
+//!   forwards.
+//! - Truncates the nanosecond count to 64 bits (mechanism: `as u64`).
+//! - Resolution is the platform clock, not nanoseconds in practice.
 
 use std::time::{SystemTime, UNIX_EPOCH};
 

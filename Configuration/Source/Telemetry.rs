@@ -1,20 +1,22 @@
-//! # Telemetry - shared dual-pipe (PostHog + OTLP) for every Rust Element
+//! # Telemetry: the shared telemetry surface for every Rust Element
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The single source of truth for the sidecar telemetry surface: tier,
-//! runtime configuration, gates, PostHog client and captures, raw HTTP OTLP
-//! exporter, traceparent header and tier-tagged boot. Mountain keeps its own
-//! compile-time-baked plugin; every other Element reads configuration at
-//! runtime through this module.
+//! - Schema index: declares the `Telemetry` namespace and its `Allowed`,
+//!   `Capture`, `Client`, `Configuration`, `DistinctID`, `EmitOTLPSpan`,
+//!   `Initialize`, `Tier` and `Traceparent` children only.
+//! - `MUST NOT` define items here; each child owns its behaviour and refusals.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - A release build: capture functions are no-ops via
-//!   `cfg!(debug_assertions)`, and runtime `Capture=false` or per-pipe toggles
-//!   short-circuit them.
-//! Schema index: `Telemetry` declares the `Telemetry` namespace and its
-//! children.
+//! - Nothing at this level: declaration file; `Allowed` owns the gates,
+//!   `Configuration` the environment names, `Capture` and `EmitOTLPSpan` the
+//!   two pipes.
+//! - Capture is a no-op unless the build has `debug_assertions` and the runtime
+//!   gates are open: `Allowed::OTLP::Fn` and `Allowed::PostHog::Fn` return
+//!   `false` otherwise.
+//! - Mountain keeps its own compile-time-baked `PostHogPlugin`
+//!   (`Binary/Build/PostHogPlugin`); the other Elements import this module.
 
 /// PostHog capture: event, error and session-start shapes.
 pub mod Capture;
@@ -25,7 +27,7 @@ pub mod Client;
 /// Runtime telemetry configuration reader.
 pub mod Configuration;
 
-/// Stable per-machine identity provider.
+/// Stable dev distinct ID for the PostHog client.
 pub mod DistinctID;
 
 /// Raw HTTP OTLP span exporter.

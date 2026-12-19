@@ -1,21 +1,23 @@
 //! # Terminal::Create: open a terminal
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! An `Action::Struct` that, when executed, creates a new integrated terminal
-//! instance from the options the caller supplies.
+//! - `Fn(OptionsValue) -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, Value>`:
+//!   builds an effect that calls `Provider::Trait::CreateTerminal` with the
+//!   options when executed.
+//! - `MUST` pass `OptionsValue` through verbatim to the capability (mechanism:
+//!   the same `Value` is cloned into the closure).
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! Creating a terminal is a host capability, not a UI action. The effect names
-//! the request; the environment spawns the PTY and returns its identity.
+//! - Does not name a concrete PTY backend: the effect is generic over the
+//!   `Provider::Trait` capability.
+//! - Does not reshape or validate `TerminalOptions`; the `Value` crosses the
+//!   wire as supplied.
 //!
-//! ## What it refuses
-//!
-//! - A concrete PTY backend: the effect is generic over the capability.
-//! - A reshaped option set: `TerminalOptions` crosses the wire verbatim.
-//!
-//! Exports: `Fn`.
+//! Because: creating a terminal is a host capability, not a UI action; the
+//! effect names the request and the environment spawns the PTY and returns its
+//! identity.
 
 use std::sync::Arc;
 

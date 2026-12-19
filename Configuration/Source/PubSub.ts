@@ -1,6 +1,8 @@
 /**
  * # Common/Configuration/Source/PubSub.ts: synchronous fan-out event bus.
  *
+ * @module Common/Configuration/PubSub
+ *
  * ## Contract
  *
  * - `createPubSub<T>() -> PubSub<T>`: exposes `publish(value)`, `subscribe(listener) -> unsubscribe`, and `subscriberCount`.
@@ -14,6 +16,7 @@
  * - Does not guard against listeners subscribing or unsubscribing during `publish`.
  */
 
+/** Synchronous fan-out bus; `publish` calls every listener in insertion order. */
 export interface PubSub<T> {
 
 	publish(value: T): void;
@@ -23,6 +26,7 @@ export interface PubSub<T> {
 	readonly subscriberCount: number;
 }
 
+/** Creates a bus with no subscribers. */
 export const createPubSub = <T>(): PubSub<T> => {
 
 	const listeners = new Set<(value: T) => void>();

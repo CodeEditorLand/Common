@@ -1,14 +1,14 @@
-//! # Transport::Environment::EnvironmentInfo: the host environment
+//! # Transport::Environment::Info: the host environment
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The host environment record for transport selection: platform, web/desktop
-//! flags and optional browser capabilities, with a `New` constructor.
+//! - `Struct` records `Platform`, `IsWeb`, `IsDesktop` and optional
+//!   `BrowserCapabilities`; `New(Platform, IsWeb, IsDesktop,
+//!   BrowserCapabilities)` builds it.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing at this level: it is a plain data struct; the selection strategy
-//!   owns environment checks.
+//! - Does not detect the environment; the caller supplies the fields.
 
 use super::{BrowserCapabilities, Platform};
 

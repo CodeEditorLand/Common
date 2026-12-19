@@ -1,23 +1,27 @@
 //! # SourceControlManagement::Provider: the SCM contract
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The abstract service contract for an environment component that can manage
-//! Source Control Management providers contributed by extensions: create,
-//! dispose, update, update a group, and register the input box.
+//! - `CreateSourceControl(ProviderData) -> Result<u32, Common::Enum>`:
+//!   registers a provider from the `DTO::Create` JSON and returns its handle.
+//! - `DisposeSourceControl(ProviderHandle) -> Result<(), Common::Enum>`:
+//!   removes the provider and its groups.
+//! - `UpdateSourceControl(ProviderHandle, UpdateData) -> Result<(),
+//!   Common::Enum>`: applies the `DTO::Update` properties to the provider.
+//! - `UpdateSourceControlGroup(ProviderHandle, GroupData) -> Result<(),
+//!   Common::Enum>`: applies the `DTO::GroupUpdate` state to one group.
+//! - `RegisterInputBox(ProviderHandle, InputBoxData) -> Result<(),
+//!   Common::Enum>`: sets the `DTO::InputBox` state for the provider.
+//! - `MUST` allocate the provider handle in the host and return it: the
+//!   handle is an output, not an input (mechanism: `Result<u32, _>`).
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! An extension contributes a repository view; the host renders it. One
-//! contract names the provider and its groups, so a version-control backend
-//! never learns which viewlet draws it.
-//!
-//! ## What it refuses
-//!
-//! - A provider-owned handle: the host allocates and returns it.
-//! - A renamed identifier: the id the extension chose keys the registry.
-//!
-//! Exports: `Trait`.
+//! - Does not validate or rewrite the provider identifier the extension
+//!   supplies in `DTO::Create::Struct::ID`: the extension chooses it.
+//! - Does not render the repository view or model the DTO shapes: each DTO
+//!   travels as an opaque `serde_json::Value`.
+//! - Does not define which backend stores providers or groups.
 
 use async_trait::async_trait;
 use serde_json::Value;
@@ -32,10 +36,14 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	///
 	/// # Parameters
 	/// * `ProviderData`: A DTO containing metadata about the provider, such as
-	///   its ID, label, and root URI.
+	///   its `ID`, `Label`, `RootURI` and optional `Handle`.
 	///
 	/// # Returns
 	/// A `Result` containing a unique handle (`u32`) for the new provider.
+	///
+	/// # Errors
+	///
+	/// Returns `Err(Common::Enum)` when the host cannot register the provider.
 	async fn CreateSourceControl(
 		&self,
 
@@ -48,6 +56,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	///
 	/// # Parameters
 	/// * `ProviderHandle`: The handle of the provider to dispose.
+	///
+	/// # Errors
+	///
+	/// Returns `Err(Common::Enum)` when the host cannot remove the provider.
 	async fn DisposeSourceControl(
 		&self,
 
@@ -62,6 +74,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	/// # Parameters
 	/// * `ProviderHandle`: The handle of the provider to update.
 	/// * `UpdateData`: A DTO containing the properties to update.
+	///
+	/// # Errors
+	///
+	/// Returns `Err(Common::Enum)` when the host cannot apply the update.
 	async fn UpdateSourceControl(
 		&self,
 
@@ -80,6 +96,11 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	/// # Parameters
 	/// * `ProviderHandle`: The handle of the provider that owns the group.
 	/// * `GroupData`: A DTO containing the updated state of the group.
+	///
+	/// # Errors
+	///
+	/// Returns `Err(Common::Enum)` when the host cannot apply the group
+	/// update.
 	async fn UpdateSourceControlGroup(
 		&self,
 
@@ -95,6 +116,11 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	/// * `ProviderHandle`: The handle of the provider.
 	/// * `InputBoxData`: A DTO containing the state of the input box (e.g.,
 	///   value, placeholder).
+	///
+	/// # Errors
+	///
+	/// Returns `Err(Common::Enum)` when the host cannot register the input box
+	/// state.
 	async fn RegisterInputBox(
 		&self,
 

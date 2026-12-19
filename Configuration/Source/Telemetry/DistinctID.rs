@@ -1,16 +1,22 @@
 //! # Telemetry::DistinctID: the stable dev distinct ID
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The stable distinct ID for the dev session, mirroring Mountain's
-//! `Binary/Build/PostHogPlugin/DistinctID` so one dev run merges into a
-//! single PostHog person across every sidecar. Uses the configured `Brand` if
-//! non-empty, otherwise `land-dev-{USER}` from `USER`/`USERNAME`.
+//! - `Fn() -> String`: returns the configured `Brand` when it is non-empty,
+//!   otherwise `land-dev-{USER}` from `USER` or `USERNAME`, otherwise
+//!   `land-dev-unknown`.
+//! - `MUST NOT` derive the ID from a process id or a clock: only the cached
+//!   `Brand` and the two environment variables are read.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing: a missing `USER` and `USERNAME` falls back to `unknown` rather
-//!   than failing.
+//! - Does not fail when `USER` and `USERNAME` are both missing: the fallback
+//!   is the literal `unknown` (mechanism: `unwrap_or_else`).
+//! - Does not hash, persist or anonymise the ID: the `Brand` or the user name
+//!   is used verbatim.
+//!
+//! Because: one dev run merges into a single PostHog person across every
+//! sidecar, mirroring Mountain's `Binary/Build/PostHogPlugin/DistinctID`.
 
 use crate::Telemetry::Allowed;
 

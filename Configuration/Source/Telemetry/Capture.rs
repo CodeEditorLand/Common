@@ -1,16 +1,16 @@
 //! # Telemetry::Capture: the three PostHog capture shapes
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The three capture shapes every emitted event takes - named event, error,
-//! session start - which share the tier stamp and identity properties and
-//! differ only in event name and payload.
+//! - Schema index: declares the `Capture` relation and its `Error`, `Event` and
+//!   `Session` children only.
+//! - `MUST NOT` define items here; each child owns its payload and refusals.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing at this level: it is a declaration file; `Capture::Error`,
-//!   `Capture::Event` and `Capture::Session` own their payloads and refusals.
-//! Schema index: `Capture` declares the `Capture` relation and its children.
+//! - Nothing at this level: declaration file; `Capture::Event` owns the send
+//!   and the gate, `Capture::Error` and `Capture::Session` build their event
+//!   names and properties.
 
 /// Emit `land:<tier>:error`.
 pub mod Error;

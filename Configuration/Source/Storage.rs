@@ -1,18 +1,17 @@
-//! # Storage Service
+//! # Storage: the Memento storage contract
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The module interface for the Storage service contract: Memento-style
-//! persistent key-value storage for extensions, with both the batch API
-//! (`GetAllStorage`, `SetAllStorage`) and the legacy per-key API; it declares
-//! the `Storage` namespace and its `GetItem`, `Provider` and `SetItem`
-//! children.
+//! - Schema index: declares the `Storage` namespace and its `GetItem`,
+//!   `Provider` and `SetItem` children only.
+//! - `MUST NOT` define items here; each child owns its effect or contract and
+//!   its refusals.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing at this level: it is a declaration file; `Storage::Provider` owns
-//!   the storage contract and its refusals.
-//! Schema index: `Storage` declares the `Storage` namespace and its children.
+//! - Nothing at this level: declaration file; `Storage::Provider` owns the
+//!   storage contract, `Storage::GetItem` and `Storage::SetItem` the per-key
+//!   effect constructors.
 
 /// Effect constructor for retrieving a single storage item by key.
 pub mod GetItem;

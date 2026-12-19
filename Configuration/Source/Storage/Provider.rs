@@ -1,22 +1,26 @@
 //! # Storage::Provider: the Memento storage contract
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The abstract service contract for an environment component that provides
-//! persistent key-value storage, similar to VS Code's Memento API.
+//! - `GetStorageValue(IsGlobalScope, Key) -> Result<Option<Value>,
+//!   Common::Enum>`: reads one key; `Ok(None)` when the key is absent.
+//! - `UpdateStorageValue(IsGlobalScope, Key, ValueToSet) -> Result<(),
+//!   Common::Enum>`: writes one key; `None` deletes it (mechanism:
+//!   `Option<Value>`).
+//! - `GetAllStorage(IsGlobalScope) -> Result<Value, Common::Enum>`: returns the
+//!   whole state of one scope.
+//! - `SetAllStorage(IsGlobalScope, FullState) -> Result<(), Common::Enum>`:
+//!   replaces the whole state of one scope.
+//! - `MUST NOT` expose a file path or storage layout: a caller names only a
+//!   scope flag and a key (mechanism: `bool` and `&str`/`String` arguments).
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! Extension state outlives the process and is split between global and
-//! workspace scope. One contract names both scopes and the batch operations,
-//! so the host owns the file layout and no extension learns it.
-//!
-//! ## What it refuses
-//!
-//! - A concrete file: the contract names a scope and a key, not a path.
-//! - A half-written state: `SetAllStorage` replaces a whole scope.
-//!
-//! Exports: `Trait`.
+//! - Does not guarantee atomicity across keys or scopes; only `SetAllStorage`
+//!   replaces a whole scope.
+//! - Key names are opaque strings: no enumeration beyond `GetAllStorage` and no
+//!   key validation.
+//! - Does not define the on-disk format; the host owns the file layout.
 
 use async_trait::async_trait;
 use serde_json::Value;
@@ -42,6 +46,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	/// A `Result` containing an `Option<Value>`. It resolves to
 	/// `Ok(Some(Value))` if the key exists, `Ok(None)` if it does not, or an
 	/// `Err` on failure (e.g., I/O error).
+	///
+	/// # Errors
+	///
+	/// Returns `Err(Common::Enum)` when the host cannot read the store.
 	async fn GetStorageValue(
 		&self,
 
@@ -58,6 +66,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	/// * `Key`: The key of the value to update.
 	/// * `ValueToSet`: The `serde_json::Value` to store. If this is `None`, the
 	///   key should be deleted from storage.
+	///
+	/// # Errors
+	///
+	/// Returns `Err(Common::Enum)` when the host cannot write the store.
 	async fn UpdateStorageValue(
 		&self,
 
@@ -69,6 +81,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	) -> Result<(), Common::Enum>;
 
 	/// Retrieves the entire storage state for a given scope.
+	///
+	/// # Errors
+	///
+	/// Returns `Err(Common::Enum)` when the host cannot read the store.
 	async fn GetAllStorage(
 		&self,
 
@@ -76,6 +92,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	) -> Result<Value, Common::Enum>;
 
 	/// Overwrites the entire storage state for a given scope with a new state.
+	///
+	/// # Errors
+	///
+	/// Returns `Err(Common::Enum)` when the host cannot replace the store.
 	async fn SetAllStorage(
 		&self,
 

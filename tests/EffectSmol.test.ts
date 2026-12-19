@@ -1,9 +1,11 @@
 /**
  * # Common/tests/EffectSmol.test.ts: runtime contract tests for `Async`, container, `Ref`, `PubSub`, and `Result`.
  *
+ * @module Common/tests/EffectSmol.test
+ *
  * ## Contract
  *
- * - `Async` MUST round-trip `succeed`/`fail`, convert thrown errors from `from`/`try` to `UnhandledError`, and let `map` transform ok values while passing errors through.
+ * - `Async` MUST round-trip `succeed`/`fail`, convert a thrown error from `from` to `UnhandledError`, and reject a thrown error from `try` as `ok: false`; `map` transforms ok values while passing errors through.
  * - `createToken` MUST return the same symbol for the same name and distinct symbols for different names; `get` MUST memoise and throw on unknown tokens; `freeze` MUST prevent registration; `registerAll` MUST wire multiple tokens; `createMockLayer` MUST register a mock factory.
  * - `createRef` MUST return the initial value, apply `set`/`update`, and notify subscribers on `set` until unsubscribed.
  * - `createPubSub` MUST fan out to all subscribers, stop after unsubscribe, and track `subscriberCount`.

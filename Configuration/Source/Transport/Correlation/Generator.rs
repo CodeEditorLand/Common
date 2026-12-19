@@ -1,14 +1,13 @@
 //! # Transport::Correlation::Generator: how a correlation ID is minted
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The trait a transport backend implements to mint a new unique correlation
-//! ID.
+//! - `Trait::Generate() -> Type`: mints a new unique correlation ID.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing at this level: the trait has one infallible method; an
-//!   implementation that cannot mint an ID cannot satisfy it.
+//! - Does not provide an error path: `Generate` is infallible, so an
+//!   implementation that cannot mint an ID cannot satisfy the trait.
 
 /// Generator trait for correlation IDs.
 pub trait Trait {

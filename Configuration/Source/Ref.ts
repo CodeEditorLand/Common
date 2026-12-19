@@ -1,6 +1,8 @@
 /**
  * # Common/Configuration/Source/Ref.ts: synchronous mutable state cell with change notifications.
  *
+ * @module Common/Configuration/Ref
+ *
  * ## Contract
  *
  * - `createRef<T>(initial: T) -> Ref<T>`: exposes `get()`, `set(value)`, `update(fn)`, `subscribe(listener) -> unsubscribe`, and `changes: AsyncIterable<T>`.
@@ -16,19 +18,26 @@
  * - `createSubscriptionRef` adds no behavior of its own.
  */
 
+/** Mutable state cell; `set`/`update` notify subscribers synchronously. */
 export interface Ref<T> {
 
+	/** Returns the current value. */
 	get(): T;
 
+	/** Stores `value` and notifies subscribers. */
 	set(value: T): void;
 
+	/** Replaces the value with `fn(current)` and notifies subscribers. */
 	update(fn: (current: T) => T): void;
 
+	/** Registers a listener; returns an idempotent unsubscribe. */
 	subscribe(listener: (value: T) => void): () => void;
 
+	/** Yields values notified after the iterator is created. */
 	readonly changes: AsyncIterable<T>;
 }
 
+/** Creates a ref holding `initial` with no subscribers. */
 export const createRef = <T>(initial: T): Ref<T> => {
 
 	let current = initial;
@@ -121,5 +130,5 @@ export const createRef = <T>(initial: T): Ref<T> => {
 	return ref;
 };
 
-// Alias: createSubscriptionRef is the same as createRef
+/** Alias of `createRef`; adds no behavior of its own. */
 export const createSubscriptionRef = createRef;

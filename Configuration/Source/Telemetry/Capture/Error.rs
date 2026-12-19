@@ -1,15 +1,19 @@
 //! # Telemetry::Capture::Error: emit `land:<tier>:error`
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Captures the error event with `error_tag` and `error_message` properties;
-//! the Errors & Reliability dashboard rolls these up across Mountain, Cocoon,
-//! Sky and sidecars via `event LIKE 'land:%:error'`.
+//! - `Fn(Tag, Message)`: emits the event `land:<tier>:error` with `error_tag` =
+//!   `Tag` and `error_message` = `Message`, through `Capture::Event::Fn`.
+//! - `MUST` fall back to the tier `common` when `Client::TierStatic` is unset
+//!   (mechanism: `unwrap_or("common")`).
+//! - `MUST NOT` send anything when the PostHog gate is closed or the client is
+//!   unset (mechanism: `Capture::Event::Fn` returns early).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Disabled telemetry: the global `Allowed::PostHog::Fn` gate makes this a
-//!   no-op; a missing tier falls back to `common`.
+//! - Does not check the gate itself; `Capture::Event::Fn` owns the gate and the
+//!   client check.
+//! - Returns nothing: a failed capture is not reported to the caller.
 
 use crate::Telemetry::{Capture, Client};
 

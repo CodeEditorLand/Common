@@ -1,6 +1,8 @@
 /**
  * # Common/Configuration/Source/Container.ts: synchronous service-token container and DI layer.
  *
+ * @module Common/Configuration/Container
+ *
  * ## Contract
  *
  * - `createToken<T>(name: string) -> ServiceToken<T>`: returns the process-global `Symbol.for("Land.Service.<name>")` token.
@@ -41,6 +43,7 @@ export type ServiceToken<T> = symbol & {
 	readonly __type?: T;
 };
 
+/** Returns the process-global `Symbol.for("Land.Service.<name>")` token. */
 export const createToken = <T>(name: string): ServiceToken<T> =>
 	Symbol.for(`Land.Service.${name}`) as unknown as ServiceToken<T>;
 
@@ -134,6 +137,7 @@ const Resolve = <T>(
 // Layer (replaces Effect Layer)
 // ──────────────────────────────────────────────
 
+/** One token, factory, and declared dependencies; the container does not consume it itself. */
 export interface Layer<T> {
 
 	readonly token: ServiceToken<T>;
@@ -143,6 +147,7 @@ export interface Layer<T> {
 	readonly deps: readonly ServiceToken<unknown>[];
 }
 
+/** Creates a `Layer<T>` record binding a token to a factory and dependencies. */
 export const createLayer = <T>(
 	token: ServiceToken<T>,
 
@@ -151,6 +156,7 @@ export const createLayer = <T>(
 	deps: ServiceToken<unknown>[] = [],
 ): Layer<T> => ({ deps, factory, token });
 
+/** Creates a `Layer<T>` whose factory always returns `mock` with no dependencies. */
 export const createMockLayer = <T>(
 	token: ServiceToken<T>,
 
@@ -165,8 +171,10 @@ export const createMockLayer = <T>(
 // Service container (replaces Layer.mergeAll)
 // ──────────────────────────────────────────────
 
+/** Synchronous service registry with memoised resolution and an optional freeze. */
 export interface ServiceContainer {
 
+	/** Registers a factory; identical re-registration is idempotent, a different one throws. */
 	register<T>(
 		token: ServiceToken<T>,
 
@@ -175,6 +183,7 @@ export interface ServiceContainer {
 		opts?: { deps?: ServiceToken<unknown>[] },
 	): this;
 
+	/** Registers every `[token, factory, deps?]` tuple in order. */
 	registerAll(
 		entries: Array<
 			[
@@ -187,14 +196,17 @@ export interface ServiceContainer {
 		>,
 	): this;
 
+	/** Resolves a token synchronously, memoising the factory result. */
 	get<T>(token: ServiceToken<T>): T;
 
 	/** Whether a token is registered, without constructing it. */
 	has<T>(token: ServiceToken<T>): boolean;
 
+	/** Refuses later registration; resolution keeps working. */
 	freeze(): this;
 }
 
+/** Creates an empty container; each container owns its own registry and cache. */
 export const createContainer = (): ServiceContainer => {
 
 	const registry = new Map<ServiceToken<unknown>, Entry>();

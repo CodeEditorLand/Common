@@ -1,17 +1,15 @@
 //! # Telemetry::Allowed: the compile-time and runtime gates
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The telemetry gate declarations: `cfg!(debug_assertions)` strips both pipes
-//! from release builds; `Capture` is the master kill and `Report`/`Emit` are
-//! per-pipe toggles. Settings are read once and cached so a hot-path check is
-//! one atomic load.
+//! - Schema index: declares the `Allowed` relation and its `Cached`, `OTLP` and
+//!   `PostHog` children only.
+//! - `MUST NOT` define items here; each child owns its gate and its refusals.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing at this level: it is a declaration file; `Allowed::Cached`,
-//!   `Allowed::OTLP` and `Allowed::PostHog` own the gate logic and refusals.
-//! Schema index: `Allowed` declares the `Allowed` relation and its children.
+//! - Nothing at this level: declaration file; `Allowed::Cached` reads the
+//!   settings once, `Allowed::OTLP` and `Allowed::PostHog` decide each pipe.
 
 /// The cached configuration, read once per process.
 pub mod Cached;

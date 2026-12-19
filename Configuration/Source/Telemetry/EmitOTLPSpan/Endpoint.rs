@@ -1,17 +1,24 @@
 //! # Telemetry::EmitOTLPSpan::Endpoint: split a collector endpoint
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Splits a collector URL into `host:port`, request path (default
-//! `/v1/traces`) and scheme, treating a bare host as plaintext to match the
-//! `http://127.0.0.1:4318` default.
+//! - `Fn(Endpoint) -> Result<Struct, &'static str>`: splits a collector URL
+//!   into `HostPort`, `Path` and `Scheme`.
+//! - `MUST` return `Scheme::Plaintext` for a bare host (no scheme) and for an
+//!   `http://` endpoint (mechanism: `strip_prefix("http://")` falls back to
+//!   the whole string).
+//! - `MUST` default the path to `/v1/traces` when the endpoint carries no path
+//!   or only `/` (mechanism: the `match` on the split result and on `"/"`).
+//! - Refuses an `https://` endpoint with an `Err` (mechanism: `Result`): the
+//!   exporter opens a plain `TcpStream` and would send the request in cleartext
+//!   to port 443.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - A TLS endpoint. The exporter opens a plain `TcpStream`, so an `https://`
-//!   collector would receive an unencrypted request on port 443. Stripping the
-//!   scheme and connecting anyway is a silent downgrade; the endpoint is
-//!   refused instead, and the caller disables the pipe.
+//! - Does not validate or resolve the host, and does not check the port.
+//! - Does not handle a missing collector: `Span::Fn` delegates endpoint
+//!   handling to `Console::Telemetry::Span_Gated`, so nothing in this crate
+//!   calls `Fn`.
 
 /// The transport the endpoint names.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -37,6 +44,11 @@ pub struct Struct {
 ///
 /// A bare host (no scheme) is treated as plaintext, matching the existing
 /// configuration default of `http://127.0.0.1:4318`.
+///
+/// # Errors
+///
+/// Returns `Err` with a static message when `Endpoint` starts with
+/// `https://`, because the raw exporter has no TLS.
 pub(crate) fn Fn(Endpoint:&str) -> Result<Struct, &'static str> {
 	let WithoutScheme = match Endpoint.strip_prefix("https://") {
 		Some(_) => {
@@ -64,10 +76,14 @@ pub(crate) fn Fn(Endpoint:&str) -> Result<Struct, &'static str> {
 	Ok(Struct { HostPort, Path, Scheme:Scheme::Plaintext })
 }
 
+/// Proves the splitter keeps the host and path, defaults the path to
+/// `/v1/traces`, treats a bare host as plaintext and refuses `https://`.
 #[cfg(test)]
 mod Test {
 	use super::{Fn, Scheme};
 
+	/// `http://127.0.0.1:4318` yields host `127.0.0.1:4318`, path
+	/// `/v1/traces` and `Plaintext`.
 	#[test]
 	fn SplitsHostAndDefaultPath() {
 		let Parsed = Fn("http://127.0.0.1:4318").expect("plaintext endpoint");
@@ -79,6 +95,7 @@ mod Test {
 		assert_eq!(Parsed.Scheme, Scheme::Plaintext);
 	}
 
+	/// An explicit `/v1/traces` path is kept beside the host.
 	#[test]
 	fn KeepsAnExplicitPath() {
 		let Parsed = Fn("http://collector:4318/v1/traces").expect("endpoint");
@@ -88,6 +105,7 @@ mod Test {
 		assert_eq!(Parsed.Path, "/v1/traces");
 	}
 
+	/// A bare `host:port` with no scheme yields `Plaintext`.
 	#[test]
 	fn TreatsABareHostAsPlaintext() {
 		let Parsed = Fn("127.0.0.1:4318").expect("endpoint");
@@ -97,6 +115,7 @@ mod Test {
 		assert_eq!(Parsed.Scheme, Scheme::Plaintext);
 	}
 
+	/// A trailing `/` path becomes `/v1/traces`.
 	#[test]
 	fn TrailingSlashUsesTheDefaultPath() {
 		let Parsed = Fn("http://collector:4318/").expect("endpoint");

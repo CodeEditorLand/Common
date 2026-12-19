@@ -1,22 +1,28 @@
 //! # StatusBar::Provider: the status-bar contract
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The abstract service contract for an environment component that can manage
-//! the state and rendering of status bar entries and temporary messages.
+//! - `SetStatusBarEntry(Entry: Struct) -> Result<(), Common::Enum>`: creates
+//!   or updates the entry named by `Entry.EntryIdentifier`.
+//! - `DisposeStatusBarEntry(EntryIdentifier) -> Result<(), Common::Enum>`:
+//!   removes the entry from the UI.
+//! - `SetStatusBarMessage(MessageIdentifier, Text) -> Result<(),
+//!   Common::Enum>`: shows a temporary message.
+//! - `DisposeStatusBarMessage(MessageIdentifier) -> Result<(), Common::Enum>`:
+//!   removes the temporary message.
+//! - `ProvideTooltip(EntryIdentifier) -> Result<Option<Value>,
+//!   Common::Enum>`: reverse call that asks the extension host for a dynamic
+//!   tooltip.
+//! - `MUST` key entries by `EntryIdentifier` and messages by
+//!   `MessageIdentifier` (mechanism: the identifier argument of each method).
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! An extension contributes an item; the host renders it. One contract covers
-//! create, update, dispose, temporary messages and the reverse call that
-//! resolves a dynamic tooltip, so neither side learns the other's internals.
-//!
-//! ## What it refuses
-//!
-//! - A concrete renderer: the contract names entries, not widgets.
-//! - A renamed identifier: `EntryIdentifier` is the spelling the DTO carries.
-//!
-//! Exports: `Trait`.
+//! - Does not name a concrete renderer: the contract names entries, not
+//!   widgets.
+//! - Does not allocate or rewrite `EntryIdentifier`: the DTO carries the
+//!   spelling.
+//! - The tooltip is an opaque optional `Value` (an `IMarkdownStringDTO`).
 
 use async_trait::async_trait;
 use serde_json::Value;
@@ -36,6 +42,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	///
 	/// # Parameters
 	/// * `Entry`: The DTO containing the complete state of the status bar item.
+	///
+	/// # Errors
+	///
+	/// Returns `Err(Common::Enum)` when the host cannot apply the entry.
 	async fn SetStatusBarEntry(&self, Entry:Struct)
 	-> Result<(), Common::Enum>;
 
@@ -43,6 +53,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	///
 	/// # Parameters
 	/// * `EntryIdentifier`: The unique identifier of the entry to remove.
+	///
+	/// # Errors
+	///
+	/// Returns `Err(Common::Enum)` when the host cannot remove the entry.
 	async fn DisposeStatusBarEntry(
 		&self,
 
@@ -54,6 +68,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	/// # Parameters
 	/// * `MessageIdentifier`: A unique ID for this message instance.
 	/// * `Text`: The text content of the message.
+	///
+	/// # Errors
+	///
+	/// Returns `Err(Common::Enum)` when the host cannot show the message.
 	async fn SetStatusBarMessage(
 		&self,
 
@@ -66,6 +84,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	///
 	/// # Parameters
 	/// * `MessageIdentifier`: The unique ID of the message to remove.
+	///
+	/// # Errors
+	///
+	/// Returns `Err(Common::Enum)` when the host cannot remove the message.
 	async fn DisposeStatusBarMessage(
 		&self,
 
@@ -82,6 +104,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	/// # Returns
 	/// A `Result` containing an optional DTO for the tooltip (e.g.,
 	/// `IMarkdownStringDTO`).
+	///
+	/// # Errors
+	///
+	/// Returns `Err(Common::Enum)` when the tooltip cannot be resolved.
 	async fn ProvideTooltip(
 		&self,
 

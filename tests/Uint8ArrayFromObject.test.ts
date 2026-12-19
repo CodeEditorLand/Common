@@ -1,6 +1,8 @@
 /**
  * # Common/tests/Uint8ArrayFromObject.test.ts: lossless byte conversion contract tests.
  *
+ * @module Common/tests/Uint8ArrayFromObject.test
+ *
  * ## Contract
  *
  * - `Uint8ArrayFromObject({ 0: 7, 1: 9, 2: 255 }) -> Uint8Array` `[7, 9, 255]`; `{}` -> length `0`.

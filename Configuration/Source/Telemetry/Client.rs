@@ -1,20 +1,22 @@
 //! # Telemetry::Client: the process-wide PostHog client
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The process-wide PostHog client in a `OnceLock`, populated once by
-//! `Initialize::Fn` and read by every `Capture::*Fn`; sidecars share one
-//! client per process, like Mountain's `Binary/Build/PostHogPlugin/Client`.
-//! Also holds `TierStatic`, the `Tier::Enum` captured once at boot when
-//! `Initialize` runs, so every emitted event can be tagged with `$component`
-//! and `$tier` without the caller passing it down.
+//! - `Static`: the process-wide `posthog_rs::Client`, populated once by
+//!   `Initialize::Fn` and read by every `Capture::*Fn`.
+//! - `TierStatic`: the `Tier::Enum` captured at boot by `Initialize::Fn`, so
+//!   every emitted event is tagged with `$component` and `$tier`.
+//! - `MUST` keep the first value written to each `OnceLock` (mechanism:
+//!   `OnceLock::set` rejects a second write).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - A second initialisation: `OnceLock` accepts the first client only; a later
-//!   `Initialize` does not replace it.
-//! - A second tier write: `TierStatic` accepts the first value only; a later
-//!   `Initialize` does not overwrite the captured tier.
+//! - Does not initialize itself: both statics read `None` until
+//!   `Initialize::Fn` writes them.
+//! - A later `Initialize` call does not replace the client or the tier.
+//!
+//! Because: sidecars share one client and one tier per process, the runtime
+//! counterpart of Mountain's `Binary/Build/PostHogPlugin/Client`.
 
 use std::sync::OnceLock;
 

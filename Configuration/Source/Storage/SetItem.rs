@@ -1,24 +1,24 @@
 //! # Storage::SetItem: write or delete one Memento item
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! An `Action::Struct` that, when executed, sets, updates or deletes an item in
-//! either global or workspace-scoped Memento storage.
+//! - `Fn(TargetObjectValue, ValueToSet) -> Action::Struct<Arc<dyn
+//!   Provider::Trait>, Common::Enum, ()>`: builds an effect that reads `Scope`
+//!   (boolean, default `false`) and `Key` (string) from the target object and
+//!   calls `Provider::Trait::UpdateStorageValue`.
+//! - `MUST` treat a JSON `null` `ValueToSet` as deletion: the effect passes
+//!   `None` to `UpdateStorageValue` (mechanism: `is_null()` match).
+//! - Refuses a target object without a `Key` string with
+//!   `Common::Enum::InvalidArgument { ArgumentName: "TargetObject.Key" }`
+//!   (mechanism: `ok_or_else` and `?`).
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! A caller states the key and the value; the environment supplies the store.
-//! A JSON null is the deletion signal, so one effect covers both writes.
-//!
-//! ## What it refuses
-//!
-//! - A missing key: an object without a `Key` string is an invalid argument.
-//!
-//! This effect belongs to the legacy per-key model. The batch-oriented model
-//! (`GetAllStorage`, `SetAllStorage`) supersedes it for Cocoon; it is kept for
-//! the remaining callers until fully deprecated.
-//!
-//! Exports: `Fn`.
+//! - Does not validate `Scope`: any value that is not a JSON boolean reads as
+//!   workspace scope (mechanism: `Flagged |> Or(false)`).
+//! - Cannot store a JSON `null` as a value: a null always deletes the key.
+//! - Legacy per-key model: `GetAllStorage` and `SetAllStorage` supersede it for
+//!   Cocoon.
 
 use std::sync::Arc;
 
@@ -41,6 +41,11 @@ use crate::{Effect::Action, Error::Common};
 ///
 /// # Returns
 /// An `Action::Struct` that resolves to `()` on success.
+///
+/// # Errors
+///
+/// The returned effect fails with `Common::Enum::InvalidArgument` when
+/// `TargetObjectValue` has no string `Key` field.
 pub fn Fn(
 	TargetObjectValue:Value,
 

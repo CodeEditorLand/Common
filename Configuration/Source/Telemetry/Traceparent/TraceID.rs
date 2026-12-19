@@ -1,16 +1,18 @@
 //! # Telemetry::Traceparent::TraceID: the trace ID of this process
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The process trace ID, delegated to `EmitOTLPSpan::TraceID::Fn()` so callers
-//! stamping `$trace_id` on a PostHog event or building a `traceparent` header
-//! read the same 128-bit value the exporter uses (the earlier implementation
-//! hashed pid and clock separately and produced a different value).
+//! - `Fn() -> String`: returns the process trace ID delegated to
+//!   `EmitOTLPSpan::TraceID::Fn`, the same 128-bit value the exporter uses, so
+//!   callers stamping `$trace_id` or building a `traceparent` header read the
+//!   same value.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing: it returns the exporter's value verbatim; tests assert agreement
-//!   and a 32-character (128-bit) identifier.
+//! - Does not mint or validate the ID; it returns the exporter's value
+//!   verbatim.
+//! - The inline `Test` module asserts agreement with the exporter and a
+//!   32-character identifier.
 
 use crate::Telemetry::EmitOTLPSpan;
 
@@ -22,11 +24,13 @@ pub fn Fn() -> String { EmitOTLPSpan::TraceID::Fn().to_string() }
 mod Test {
 	use super::Fn;
 
+	/// The value equals `EmitOTLPSpan::TraceID::Fn`.
 	#[test]
 	fn AgreesWithTheExporter() {
 		assert_eq!(Fn(), crate::Telemetry::EmitOTLPSpan::TraceID::Fn());
 	}
 
+	/// The value is 32 characters long.
 	#[test]
 	fn IsA128BitIdentifier() {
 		assert_eq!(Fn().len(), 32);

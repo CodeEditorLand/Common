@@ -1,13 +1,14 @@
 //! # Transport::Correlation::UUID: the default generator
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The default `Generator::Trait` implementation: mints a fresh UUID v4 per
-//! call.
+//! - `Struct` implements `Generator::Trait`; `Generate() -> Type` mints a fresh
+//!   UUID v4 string per call (mechanism: `uuid::Uuid::new_v4().to_string()`).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing: `Generate` is infallible and always returns a new string.
+//! - `Generate` is infallible and does not check for collisions; uniqueness is
+//!   probabilistic.
 
 use super::Generator;
 

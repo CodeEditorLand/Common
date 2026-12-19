@@ -1,16 +1,15 @@
-//! # StatusBar Service
+//! # StatusBar: the status-bar contract
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The module interface for the StatusBar service contract: its `Provider`
-//! trait and `DTO` children; it declares the `StatusBar` namespace.
+//! - Schema index: declares the `StatusBar` namespace and its `DTO` and
+//!   `Provider` children only.
+//! - `MUST NOT` define items here; each child owns its shapes and refusals.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing at this level: it is a declaration file; `StatusBar::Provider`
-//!   owns the status-bar contract and its refusals.
-//! Schema index: `StatusBar` declares the `StatusBar` namespace and its
-//! children.
+//! - Nothing at this level: declaration file; `StatusBar::Provider` owns the
+//!   status-bar contract, `StatusBar::DTO` the item shape.
 
 /// Trait for managing status bar items and messages.
 pub mod Provider;

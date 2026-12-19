@@ -1,16 +1,24 @@
 //! # Telemetry::Capture::Event: emit a named PostHog event
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Captures a named PostHog event stamped with the standard Land identity
-//! properties (`$app`, `$app_version`, `$build_mode`, `$component`, `$tier`,
-//! `$lib`) plus caller properties, so dashboards pivot by tier without caller
-//! changes.
+//! - `Fn(EventName, Properties)`: sends `EventName` to the PostHog client with
+//!   the six Land identity properties (`$app`, `$app_version`, `$build_mode`,
+//!   `$component`, `$tier`, `$lib`) plus the caller's `Properties`.
+//! - `MUST NOT` send when `Allowed::PostHog::Fn()` is `false` or
+//!   `Client::Static` is unset (mechanism: early `return` and `let ... else`
+//!   via `C!`).
+//! - `MUST` fall back to the tier `common` when `Client::TierStatic` is unset
+//!   (mechanism: `unwrap_or("common")`).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Disabled telemetry or an uninitialised client: returns early as a no-op; a
-//!   missing tier falls back to `common`.
+//! - The `$app`, `$app_version`, `$build_mode` and `$lib` values are fixed
+//!   literals (`fiddee`, `0.0.1`, `debug`, `land-common-telemetry`), not read
+//!   from the caller or `CARGO_PKG_VERSION`.
+//! - Ignores a rejected property: the `insert_prop` return value is discarded,
+//!   and so is `capture`'s.
+//! - `Properties` values are strings only.
 
 use crate::Telemetry::{Allowed, Client, DistinctID};
 

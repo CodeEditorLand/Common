@@ -1,23 +1,30 @@
 //! # Telemetry::EmitOTLPSpan::Span: emit one OTLP span
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! One raw HTTP POST of an OTLP JSON span to the collector, spawned on its own
-//! thread so the caller never blocks; respects the `Allowed::OTLP::Fn()` gate
-//! and the `Available::Static` circuit breaker. The JSON body is built with
-//! `serde_json` and split from `Fn` so it can be tested without a collector.
+//! - `Fn(Name, StartNano, EndNano, Attributes)`: when `Allowed::OTLP::Fn()`
+//!   is `true`, resolves the tier (`Client::TierStatic`, fallback `common`)
+//!   and delegates one span to `Console::Telemetry::Span_Gated` with its gate
+//!   forced open.
+//! - `MUST NOT` emit when `Allowed::OTLP::Fn()` is `false` (mechanism: early
+//!   `return`).
+//! - `MUST` pass no error to the exporter, so the span status is `Unset`
+//!   (code 0) (mechanism: the `None` error argument).
+//! - `Payload(...) -> String`: builds the OTLP JSON body for one span:
+//!   `resourceSpans` with `service.name` `land-editor-<Tier>`,
+//!   `service.version` from `CARGO_PKG_VERSION`, `land.tier`, scope
+//!   `land.<Tier>`, and one span with `kind` 1, status code 0 and the OTLP
+//!   field names `traceId` and `spanId` (mechanism: `serde_json::json!`
+//!   escapes every string).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - A guessed outcome: the exporter has no evidence about whether the
-//!   operation succeeded, so the span status is `Unset`. Deriving "error" from
-//!   the span name was a guess, and OTLP distinguishes `Unset` from `Ok`.
-//! - Unescaped payload text: the span name, the tier and every attribute key
-//!   and value pass through `Escape`, so a quote or a newline cannot break the
-//!   JSON body.
-//! - The wrong field names: OTLP JSON spells `traceId` and `spanId`, not
-//!   `traceID` and `spanID`. A collector that validates the schema drops the
-//!   identifiers otherwise.
+//! - `Payload` is private and exercised only by the test module: `Fn` does
+//!   not call it, because emission goes through `Console::Telemetry::Span_Gated`.
+//! - Does not consult `Available::Static` or `Endpoint::Fn`: the breaker flag
+//!   and the endpoint splitter are not on the emit path.
+//! - Fire-and-forget: no delivery guarantee and no result returned.
+//! - Attributes are string-valued only (`stringValue`).
 
 use crate::Telemetry::{Allowed, Client};
 
@@ -27,8 +34,8 @@ use crate::Telemetry::{Allowed, Client};
 /// escaping, so a quote, a newline or a control character in a span name or an
 /// attribute cannot produce an invalid body.
 ///
-/// Split from `Fn` so the payload can be tested without a live gate or a
-/// collector.
+/// Private and called only by the test module: `Fn` emits through
+/// `Console::Telemetry::Span_Gated`.
 fn Payload(
 	Name:&str,
 
@@ -90,6 +97,9 @@ fn Payload(
 
 /// Emit one OTLP span as a raw HTTP POST to the OTLP collector.
 ///
+/// Delegates to `Console::Telemetry::Span_Gated` with the gate forced open
+/// once `Allowed::OTLP::Fn()` has passed.
+///
 /// `StartNano` / `EndNano` are wall-clock (not monotonic) nanosecond
 /// timestamps - use `Now::Fn()` from the caller's start.
 ///
@@ -111,6 +121,8 @@ pub fn Fn(Name:&str, StartNano:u64, EndNano:u64, Attributes:&[(&str, &str)]) {
 	);
 }
 
+/// Proves the payload uses the OTLP field names, carries an `Unset` status,
+/// escapes strings, and stamps the producer version.
 #[cfg(test)]
 mod Test {
 	use serde_json::Value;
@@ -126,9 +138,8 @@ mod Test {
 		Parsed["resourceSpans"][0]["scopeSpans"][0]["spans"][0].clone()
 	}
 
-	/// OTLP JSON spells the identifiers `traceId` and `spanId`; the old body
-	/// used `traceID` / `spanID` and a schema-validating collector would drop
-	/// them.
+	/// The payload spells the identifiers `traceId` and `spanId`, the OTLP JSON
+	/// names; a schema-validating collector drops any other spelling.
 	#[test]
 	fn UsesTheOTLPFieldNames() {
 		let Span = Span("ipc:request", &[]);

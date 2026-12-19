@@ -1,16 +1,18 @@
 //! # Telemetry::Traceparent: the W3C trace-context header
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The W3C `version-traceid-parentid-flags` trace-context header used at
-//! every tier-crossing emit/RPC site; the process reuses one
-//! `EmitOTLPSpan::TraceID::Fn` value so `trace_id` stays stable while each
-//! emit mints a fresh `span_id`.
+//! - `TraceID::Fn() -> String`: returns the process trace ID reused at every
+//!   tier-crossing emit/RPC site so `trace_id` stays stable while each emit
+//!   mints a fresh `span_id`.
+//! - `Build::Fn() -> String` and `Parse::Fn(&str) -> Option<Decoded::Struct>`
+//!   own the header format and its rejection.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Malformed headers: `Traceparent::Parse` owns rejection; tests cover
-//!   round-trip and rejection.
+//! - Nothing at this level: declaration file; `Parse` owns malformed-header
+//!   rejection and `Test` covers round-trip and rejection.
+//!
 //! Schema index: `Traceparent` declares the `Traceparent` relation and its
 //! children.
 

@@ -1,6 +1,8 @@
 /**
  * # Common/tests/AsyncAbort.test.ts: timeout and cancellation contract tests for `Async`.
  *
+ * @module Common/tests/AsyncAbort.test
+ *
  * ## Contract
  *
  * - `Async.timeout(a, ms)` MUST settle `{ ok: false, error: { type: "Timeout" } }` when `a` is slower and MUST leave the underlying operation running.

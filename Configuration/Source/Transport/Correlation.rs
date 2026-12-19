@@ -1,13 +1,14 @@
 //! # Transport::Correlation: the request-correlation identifier
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The request-correlation identifier type (`String`) used to match responses
-//! to requests, together with its `Generator` contract and `UUID` child.
+//! - `Type` is `String`, the correlation ID used to match responses to
+//!   requests.
+//! - `Generator::Trait` implementations mint a new unique `Type`.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing at this level: it is a type alias and a declaration; the
+//! - Nothing at this level: type alias and module declarations; the
 //!   `Generator::Trait` implementations own minting.
 
 /// A correlation ID.

@@ -1,9 +1,11 @@
 /**
  * # Common/Configuration/Source/EffectSmol.ts: dependency-free `Async` result primitives.
  *
+ * @module Common/Configuration/EffectSmol
+ *
  * ## Contract
  *
- * - `Async<T, E>` = `Promise<AsyncOk<T> | AsyncErr<E>>`; `AsyncErr` carries `{ type, cause? }`.
+ * - `Async<T, E>` = `Promise<AsyncOk<T> | AsyncErr<E>>`; `AsyncErr` carries `ok: false` and `error: { type, cause? }`.
  * - `Async.succeed(value) -> AsyncOk<T>`, `Async.fail(type, cause?) -> AsyncErr<E>`, `Async.void -> AsyncOk<void>`.
  * - `Async.from(() => Promise<T>) -> Async<T>` and `Async.try(() => T) -> Async<T>`: catch throws as `AsyncErr<"UnhandledError">`.
  * - `Async.map`, `Async.flatMap`, `Async.catch`: transform the ok value, chain async results, or recover from an error.
@@ -24,8 +26,10 @@
 // Async value types (replace Effect<T, E>)
 // ──────────────────────────────────────────────
 
+/** Successful `Async` value carrying `ok: true` and `value`. */
 export type AsyncOk<T> = { readonly ok: true; readonly value: T };
 
+/** Failed `Async` value carrying `ok: false` and a tagged error. */
 export type AsyncErr<E extends string = string> = {
 
 	readonly ok: false;
@@ -33,6 +37,7 @@ export type AsyncErr<E extends string = string> = {
 	readonly error: { readonly type: E; readonly cause?: unknown };
 };
 
+/** Promise of an `AsyncOk<T>` or `AsyncErr<E>`; failures are values. */
 export type Async<T, E extends string = string> = Promise<
 	AsyncOk<T> | AsyncErr<E>
 >;
@@ -180,6 +185,7 @@ const abortable = async <T, E extends string>(
 const sleep = (ms: number): Promise<void> =>
 	new Promise((resolve) => setTimeout(resolve, ms));
 
+/** Result-shaped async helpers: constructors, transforms, timeout, cancellation, and sleep. */
 export const Async = {
 
 	abortable,

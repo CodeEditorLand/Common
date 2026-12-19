@@ -1,21 +1,21 @@
 //! # Telemetry::EmitOTLPSpan: the raw HTTP OTLP exporter
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The fire-and-forget raw HTTP OTLP span exporter shared by Air, Echo, Rest,
-//! Grove, Mist and SideCar (lifted from Mountain's `IPC/DevLog/EmitOTLPSpan`):
-//! circuit breaker, endpoint split, wall-clock `Now`, random `Rand`, `Span`
-//! emission and the process-wide `TraceID`.
+//! - Schema index: declares the `EmitOTLPSpan` relation and its `Available`,
+//!   `Endpoint`, `Now`, `Rand`, `Span` and `TraceID` children only.
+//! - `MUST NOT` define items here; each child owns its part of the exporter and
+//!   its refusals.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - A missing collector: one failed POST flips `Available` to false so later
-//!   emits are skipped; release builds compile the pipe out via
-//!   `cfg!(debug_assertions)`.
-//! Schema index: `EmitOTLPSpan` declares the `EmitOTLPSpan` relation and its
-//! children.
+//! - Nothing at this level: declaration file; `Span::Fn` owns emission and the
+//!   OTLP gate, `Endpoint::Fn` the endpoint split, `TraceID::Fn` and `Rand::Fn`
+//!   the identifiers, `Now::Fn` the clock.
+//! - `Span::Fn` delegates emission to `Console::Telemetry::Span_Gated`, so
+//!   `Available` and `Endpoint` are not on the current emit path.
 
-/// The circuit breaker: one failed POST disables the pipe.
+/// The circuit-breaker flag for the OTLP pipe.
 pub mod Available;
 
 /// Split a collector endpoint into host:port and path.

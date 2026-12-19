@@ -1,28 +1,36 @@
 //! # Transport::Environment::Platform: the platform
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The platform enum (`Windows`, `MacOS`, `Linux`, `Browser`, `Mobile`,
-//! `Unknown`) with `Current()` returning the compile-time target platform.
+//! - `Enum` names `Windows`, `MacOS`, `Linux`, `Browser`, `Mobile` and
+//!   `Unknown`.
+//! - `Current() -> Enum` returns the compile-time target platform and maps any
+//!   other target to `Unknown` (mechanism: `#[cfg(target_os = ...)]` returns).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing at this level: it is a plain enum; `Current()` maps any
-//!   non-Windows/macOS/Linux target to `Unknown`.
+//! - Never returns `Browser` or `Mobile` from `Current()`; those variants are
+//!   supplied by the caller.
 
 /// Platform enumeration.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum Enum {
+	/// Windows.
 	Windows,
 
+	/// macOS.
 	MacOS,
 
+	/// Linux.
 	Linux,
 
+	/// A web browser.
 	Browser,
 
+	/// A mobile platform.
 	Mobile,
 
+	/// Any other or undetected platform.
 	Unknown,
 }
 

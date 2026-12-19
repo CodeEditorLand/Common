@@ -1,18 +1,19 @@
-//! # Transport::Environment::TransportRequirement: what a selection requires
+//! # Transport::Environment::Requirement: what a selection requires
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The requirements a transport selection must satisfy: streaming,
-//! cross-process and cross-network flags, performance and reliability levels
-//! (default `Medium`), and optional maximum latency in milliseconds.
+//! - `Struct` carries `StreamingRequired`, `CrossProcess`, `CrossNetwork`,
+//!   `Performance`, `Reliability` and optional `MaximumLatencyMilliseconds`.
+//! - `Default` sets the flags to `false`, both levels to `Medium` and the
+//!   latency limit to `None`.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing at this level: it is a plain data struct with defaults; the
-//!   selection strategy owns enforcement.
+//! - Does not enforce the requirements; the selection strategy owns enforcement.
 
 use super::{PerformanceLevel, ReliabilityLevel};
 
+/// Requirements a transport selection must satisfy.
 #[derive(Debug, Clone)]
 pub struct Struct {
 	/// Whether bidirectional streaming is required

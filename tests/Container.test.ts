@@ -1,6 +1,8 @@
 /**
  * # Common/tests/Container.test.ts: registration, resolution, and failure rules for the container.
  *
+ * @module Common/tests/Container.test
+ *
  * ## Contract
  *
  * - Identical re-registration MUST be idempotent; a different factory MUST throw `/already/`.

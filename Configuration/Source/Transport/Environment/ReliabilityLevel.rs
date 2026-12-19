@@ -1,22 +1,27 @@
 //! # Transport::Environment::ReliabilityLevel: the reliability requirement
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The ordered reliability requirement of a transport environment: `Low` (1)
-//! through `Critical` (4).
+//! - `Enum` orders the reliability requirement: `Low = 1`, `Medium = 2`,
+//!   `High = 3`, `Critical = 4` (derived `Ord` follows the discriminants).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing at this level: it is an enum; an unknown discriminant cannot be
-//!   constructed by name.
+//! - Does not measure or enforce transport reliability; the selection strategy
+//!   owns enforcement.
 
+/// Reliability requirement level, ordered `Low` through `Critical`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 pub enum Enum {
+	/// Low reliability requirement.
 	Low = 1,
 
+	/// Medium reliability requirement.
 	Medium = 2,
 
+	/// High reliability requirement.
 	High = 3,
 
+	/// Critical reliability requirement.
 	Critical = 4,
 }

@@ -1,15 +1,18 @@
 //! # Telemetry::Allowed::PostHog: is the PostHog pipe open
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The PostHog pipe gate: true only in a debug build with `Capture`, `Report`
-//! set and a non-empty API key. Every `Capture::*Fn` consults it before
-//! doing any work.
+//! - `Fn() -> bool`: `true` only when the build has `debug_assertions`, the
+//!   cached `Capture` and `Report` are both `true`, and `Key` is non-empty.
+//! - Refuses a release build, `Capture=false`, `Report=false` or an empty `Key`
+//!   by returning `false` (mechanism: early `return` and `&&`).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - A release build, `Capture`/`Report` off, or an empty key: returns `false`
-//!   so no capture is sent.
+//! - Does not validate the API key or contact PostHog: the flag is only the
+//!   gate.
+//! - Reads the process-cached configuration; an environment change after the
+//!   first read is ignored.
 
 use super::Cached;
 

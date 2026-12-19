@@ -1,22 +1,29 @@
 //! # Telemetry::Traceparent::Test: header round-trip and rejection
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The test-only module covering `Build`/`Parse` round-trip and rejection
-//! cases; test identities preserved: `RoundTrip`, `RejectsMalformed`,
-//! `RejectsAllZeroIdentifiers`, `RejectsUppercaseHex`, `SamplesOnTheLowBit`.
+//! - Proves `Build::Fn` output parses back through `Parse::Fn` with a 32-hex
+//!   `TraceID`, a 16-hex `ParentSpanID` and `Sampled` set.
+//! - Proves `Parse::Fn` rejects malformed layouts, version `01`, all-zero
+//!   identifiers, uppercase hex, and wrong-length or non-hex flags.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing: it is test-only; malformed headers, all-zero ids, uppercase hex
-//!   and wrong-length or non-hex flags are asserted to be rejected.
+//! - Test-only module (`#[cfg(test)]`); no runtime code.
+//! - Preserves test identities `RoundTrip`, `RejectsMalformed`,
+//!   `RejectsAllZeroIdentifiers`, `RejectsUppercaseHex`,
+//!   `SamplesOnTheLowBit`.
 
 use super::{Build, Parse};
 
+/// A 32-hex sample trace ID.
 const Trace:&str = "4bf92f3577b34da6a3ce929d0e0e4736";
 
+/// A 16-hex sample span ID.
 const Span:&str = "00f067aa0ba902b7";
 
+/// `Build::Fn` produces a header that parses with 32-hex trace ID, 16-hex span
+/// ID and the sampled flag set.
 #[test]
 fn RoundTrip() {
 	let Header = Build::Fn();
@@ -30,6 +37,7 @@ fn RoundTrip() {
 	assert!(Decoded.Sampled);
 }
 
+/// Empty, non-numeric, short and version-`01` headers are rejected.
 #[test]
 fn RejectsMalformed() {
 	assert!(Parse::Fn("").is_none());

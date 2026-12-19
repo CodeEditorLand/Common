@@ -1,14 +1,17 @@
 //! # Telemetry::Allowed::OTLP: is the OTLP pipe open
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The OTLP pipe gate: true only in a debug build with `Capture` and `Emit`
-//! set. The span exporter consults it before opening a connection.
+//! - `Fn() -> bool`: `true` only when the build has `debug_assertions` and the
+//!   cached `Capture` and `Emit` are both `true`.
+//! - Refuses a release build, `Capture=false` or `Emit=false` by returning
+//!   `false` (mechanism: early `return` and `&&`).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - A release build, or `Capture`/`Emit` off: returns `false` so no span
-//!   connection is opened.
+//! - Does not open or test a collector connection: the flag is only the gate.
+//! - Reads the process-cached configuration; an environment change after the
+//!   first read is ignored.
 
 use super::Cached;
 

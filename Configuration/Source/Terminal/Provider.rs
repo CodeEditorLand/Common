@@ -1,22 +1,21 @@
 //! # Terminal::Provider: the integrated-terminal contract
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The abstract service contract for an environment component that can manage
-//! integrated terminal processes: create, send text, show, hide, dispose,
-//! query the PID and resize the PTY.
+//! - `Trait: Environment::Trait + Send + Sync` declares the host operations:
+//!   `CreateTerminal`, `SendTextToTerminal`, `DisposeTerminal`, `ShowTerminal`,
+//!   `HideTerminal`, `GetTerminalProcessID` and `ResizeTerminal`.
+//! - `MUST` return `Common::Enum` on failure from every operation (mechanism:
+//!   `Result<_, Common::Enum>`).
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! A terminal is a native PTY owned by the host; the workbench only names it.
-//! One contract is the seam, so the UI never learns which PTY backend runs.
+//! - Does not name a concrete shell or PTY backend: the contract names the
+//!   terminal, not the binary.
+//! - Does not mint `TerminalID`; it is the handle the host returned.
 //!
-//! ## What it refuses
-//!
-//! - A concrete shell: the contract names the terminal, not the binary.
-//! - A renamed identifier: `TerminalID` is the handle the host returned.
-//!
-//! Exports: `Trait`.
+//! Because: a terminal is a native PTY owned by the host; one contract is the
+//! seam, so the UI never learns which PTY backend runs.
 
 use async_trait::async_trait;
 use serde_json::Value;

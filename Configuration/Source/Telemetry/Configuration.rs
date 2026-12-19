@@ -1,46 +1,57 @@
 //! # Telemetry::Configuration: the runtime telemetry settings
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The single reader of telemetry environment variables (`Authorize`, `Beam`,
-//! `Brand`, `Report`, `Capture`, `Pipe`, `Emit`), so names and defaults live
-//! in exactly one place; empty strings fall back, unset switches use the
-//! fallback.
+//! - `Fn() -> Struct`: reads the seven environment variables `Authorize`
+//!   (`Key`), `Beam` (`Host`), `Brand`, `Report`, `Capture`, `Pipe` and `Emit`
+//!   so the names and defaults live in one place.
+//! - `MUST` fall back to the default when a string variable is unset or empty
+//!   (mechanism: `ReadString` filters empty values).
+//! - `MUST` treat an unset boolean variable as its fallback and a set but
+//!   unrecognised value as `false`, never as the fallback (mechanism:
+//!   `ReadBool` and `ParseBool`).
+//! - Refuses an unrecognised switch value by reading it as `false`
+//!   (mechanism: `ParseBool` returns `None` and `ReadBool` maps `None` to
+//!   `false`).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - An unreadable switch: a set variable whose value is not a recognised truth
-//!   or falsehood (`flase`, empty) reads as `false`, never as the fallback, so
-//!   a typo cannot open a gate.
+//! - Does not cache: every `Fn()` call re-reads the environment;
+//!   `Allowed::Cached` owns the one-shot read.
+//! - Recognises only `true`/`1`/`on`/`yes` and `false`/`0`/`off`/`no`,
+//!   case-insensitive and trimmed; anything else is `false`.
 //!
-//! Implementation detail: `ReadString` and `ReadBool` are used by `Fn` alone.
+//! Implementation detail: `ReadString`, `ParseBool` and `ReadBool` are used by
+//! `Fn` alone; `ParseBool` is also exercised by the test module.
 
 /// Runtime telemetry configuration loaded from environment variables.
-///
-/// # Fields
-/// * `Key` - PostHog API key (from `Authorize` env var).
-/// * `Host` - PostHog host URL (from `Beam` env var; default `https://eu.i.posthog.com`).
-/// * `Brand` - Brand identifier (from `Brand` env var).
-/// * `Report` - Whether PostHog reporting is enabled (from `Report` env var).
-/// * `Capture` - Master telemetry capture toggle (from `Capture` env var).
-/// * `Pipe` - OTLP exporter endpoint (from `Pipe` env var; default `http://127.0.0.1:4318`).
-/// * `Emit` - Whether OTLP emission is enabled (from `Emit` env var).
 pub struct Struct {
+	/// PostHog API key, read from `Authorize`; empty when unset or empty.
 	pub Key:String,
 
+	/// PostHog host URL, read from `Beam`; default
+	/// `https://eu.i.posthog.com`.
 	pub Host:String,
 
+	/// Brand identifier, read from `Brand`; empty when unset or empty.
 	pub Brand:String,
 
+	/// Whether PostHog reporting is enabled, read from `Report`; default
+	/// `false`.
 	pub Report:bool,
 
+	/// Master telemetry capture toggle, read from `Capture`; default `false`.
 	pub Capture:bool,
 
+	/// OTLP exporter endpoint, read from `Pipe`; default
+	/// `http://127.0.0.1:4318`.
 	pub Pipe:String,
 
+	/// Whether OTLP emission is enabled, read from `Emit`; default `false`.
 	pub Emit:bool,
 }
 
+/// Reads one string variable, treating an unset or empty value as `Fallback`.
 fn ReadString(Key:&str, Fallback:&str) -> String {
 	std::env::var(Key)
 		.ok()
@@ -63,6 +74,8 @@ fn ParseBool(Value:&str) -> Option<bool> {
 	}
 }
 
+/// Reads one boolean switch: unset uses `Fallback`, a set value is parsed by
+/// `ParseBool`, and an unrecognised value reads as `false`.
 fn ReadBool(Key:&str, Fallback:bool) -> bool {
 	match std::env::var(Key) {
 		Ok(Value) => {
@@ -95,10 +108,14 @@ pub fn Fn() -> Struct {
 	}
 }
 
+/// Proves `ParseBool` accepts the recognised truth and falsehood spellings and
+/// refuses every other value.
 #[cfg(test)]
 mod Test {
 	use super::ParseBool;
 
+	/// `true`, `1`, `on`, `yes` in any case and with surrounding space parse
+	/// as `Some(true)`.
 	#[test]
 	fn RecognisedTruths() {
 		for Value in ["true", "TRUE", "True", "1", "on", "yes", "  true  "] {
@@ -110,6 +127,8 @@ mod Test {
 		}
 	}
 
+	/// `false`, `0`, `off`, `no` in any case and with surrounding space parse
+	/// as `Some(false)`.
 	#[test]
 	fn RecognisedFalsehoods() {
 		for Value in ["false", "FALSE", "0", "off", "no", " false "] {
@@ -121,8 +140,8 @@ mod Test {
 		}
 	}
 
-	/// A typo, an empty string and an out-of-vocabulary number are not consent.
-	/// The old reader treated every one of these as enabled.
+	/// A typo, an empty string and an out-of-vocabulary number are not
+	/// consent: each parses to `None`.
 	#[test]
 	fn UnrecognisedIsNotConsent() {
 		for Value in ["", "   ", "flase", "2", "maybe", "enabled", "n"] {

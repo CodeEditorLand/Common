@@ -1,16 +1,26 @@
 //! # Transport::Config: the transport settings
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The global transport configuration: default timeout, retry attempts/base/
-//! max/jitter, circuit-breaker threshold and reset timeout, health checks and
-//! the remaining shared settings that `CircuitBreaker::Configuration` and
-//! `Retry::Configuration` project from.
+//! - `Struct` holds the global transport settings: `DefaultTimeout`, retry
+//!   attempts/base/max/jitter, circuit-breaker threshold and reset timeout,
+//!   health-check flags, metrics flag, transport-specific overrides, and
+//!   allowed/forbidden transport lists.
+//! - `EffectiveRetryDelay(Attempt)` returns a delay no greater than
+//!   `RetryMaximumDelay`, including after jitter (mechanism: clamp before and
+//!   after jitter).
+//! - `IsAllowed(TransportKind)` refuses forbidden transports and, when
+//!   `AllowedTransports` is non-empty, any transport not listed (mechanism:
+//!   list membership checks).
+//! - Builder methods consume and return `Self`; `Default` supplies the
+//!   documented defaults.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing at this level: it is a plain config struct; the breaker, retry
-//!   strategy and transports own enforcing the values.
+//! - Does not enforce timeouts, retries, health checks or the circuit breaker;
+//!   the breaker, retry strategy and transports own enforcing the values.
+//! - Jitter in `EffectiveRetryDelay` is derived from the system clock's
+//!   subsecond nanoseconds, not from a random source.
 
 use std::{collections::HashMap, time::Duration};
 
@@ -99,7 +109,7 @@ impl Default for Struct {
 }
 
 impl Struct {
-	/// Creates a new `TransportConfig` with default values.
+	/// Creates a new `Struct` with default values.
 	pub fn New() -> Self { Self::default() }
 
 	/// Sets the default request timeout.
@@ -284,6 +294,8 @@ impl Struct {
 mod Test {
 	use super::*;
 
+	/// The defaults are a 30 s timeout, 3 retries, health checks enabled and
+	/// metrics enabled.
 	#[test]
 	fn TestTransportConfigDefaults() {
 		let Configuration = Struct::default();
@@ -297,6 +309,8 @@ mod Test {
 		assert!(Configuration.MetricsEnabled);
 	}
 
+	/// The builder overrides timeout, retry count and jitter on the returned
+	/// value.
 	#[test]
 	fn TestTransportConfigBuilder() {
 		let Configuration = Struct::default()
@@ -311,6 +325,8 @@ mod Test {
 		assert!(!Configuration.RetryJitterEnabled);
 	}
 
+	/// Forbidding a transport wins over an empty allowed list; a non-empty
+	/// allowed list restricts selection to its members.
 	#[test]
 	fn TestIsAllowed() {
 		let Configuration = Struct::default();
@@ -332,6 +348,8 @@ mod Test {
 		assert!(Configuration.IsAllowed(Type::Enum::IPC));
 	}
 
+	/// A request timeout overrides the default; `None` falls back to the
+	/// default.
 	#[test]
 	fn TestEffectiveTimeout() {
 		let Configuration =
@@ -348,6 +366,8 @@ mod Test {
 		);
 	}
 
+	/// Without jitter the delay doubles per attempt and saturates at the
+	/// configured maximum.
 	#[test]
 	fn TestEffectiveRetryDelay() {
 		let Configuration = Struct::default()
@@ -376,10 +396,8 @@ mod Test {
 		);
 	}
 
-	/// Jitter is a fraction of the delay, and it must never lift the result
-	/// above the configured ceiling. The pre-fix code capped first and applied
-	/// jitter afterwards, so a saturated backoff could exceed the maximum by up
-	/// to 25 percent.
+	/// Jitter is a fraction of the delay and never lifts the result above the
+	/// configured ceiling.
 	#[test]
 	fn JitterNeverExceedsTheCap() {
 		let Maximum = Duration::from_secs(10);

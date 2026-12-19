@@ -1,15 +1,23 @@
 //! # Transport::Context: one selection's inputs
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The inputs to one transport selection: environment info, requirements,
-//! constraints and the set of available transports (from
-//! `Type::Default::ListAvailable`), with `New` and `Detect` constructors.
+//! - `New(EnvironmentInfo, RequirementInfo, ConstraintsInfo)` builds a context
+//!   whose `AvailableTransports` comes from
+//!   `Type::Default::Struct::ListAvailable`; `Detect()` detects the current
+//!   environment and uses default requirements and constraints.
+//! - `Environment`, `Requirement` and `Constraints` return the stored inputs;
+//!   `TransportAvailable` checks the available set; `IsAllowed` refuses
+//!   forbidden transports and, when `AllowedTransports` is non-empty, any
+//!   transport not listed.
+//! - `WithAvailableTransports(Transports)` replaces the available set.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing at this level: it is a plain context struct; the selector owns
-//!   matching requirements and constraints against available transports.
+//! - Does not select a transport or match requirements against capabilities;
+//!   the selector owns that.
+//! - `IsAllowed` reads `Constraints` only, not the allowed/forbidden lists in
+//!   `Transport::Config`.
 
 use std::collections::HashSet;
 
@@ -21,12 +29,16 @@ use super::{
 /// Context information for transport selection.
 #[derive(Debug, Clone)]
 pub struct Struct {
+	/// The detected or supplied host environment.
 	EnvironmentInfo:Info::Struct,
 
+	/// What the selection requires.
 	RequirementInfo:Requirement::Struct,
 
+	/// What the selection is constrained by.
 	ConstraintsInfo:Constraints::Struct,
 
+	/// Transport kinds available in this environment.
 	AvailableTransports:HashSet<Type::Enum>,
 }
 

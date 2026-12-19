@@ -1,18 +1,19 @@
-//! # Transport::Environment::TransportConstraints: what a selection is constrained by
+//! # Transport::Environment::Constraints: what a selection is constrained by
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The constraints a transport selection must respect: allowed and forbidden
-//! transport types (empty allowed list means all allowed), optional maximum
-//! latency in milliseconds and optional maximum bandwidth in bytes per second.
+//! - `Struct` carries `AllowedTransports` (empty means all allowed),
+//!   `ForbiddenTransports`, `MaximumLatencyMilliseconds` and
+//!   `MaximumBandwidthBytesPerSecond`.
+//! - `Default` leaves the lists empty and the limits `None`.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing at this level: it is a plain data struct with defaults; the
-//!   selection strategy owns enforcement.
+//! - Does not enforce the constraints; the selection strategy owns enforcement.
 
 use super::{super::Type, PerformanceLevel, ReliabilityLevel};
 
+/// Constraints a transport selection must respect.
 #[derive(Debug, Clone)]
 pub struct Struct {
 	/// Allowed transport types (empty means all allowed)

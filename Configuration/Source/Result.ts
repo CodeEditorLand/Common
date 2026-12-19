@@ -1,6 +1,8 @@
 /**
  * # Common/Configuration/Source/Result.ts: `Ok`/`Err` constructors and narrowing helpers for `Async` results.
  *
+ * @module Common/Configuration/Result
+ *
  * ## Contract
  *
  * - `Ok<T>(value) -> AsyncOk<T>` and `Err<E>(type, cause?) -> AsyncErr<E>`: non-promise constructors matching `EffectSmol`'s shapes.
@@ -18,19 +20,24 @@
 
 import type { AsyncErr, AsyncOk } from "./EffectSmol.js";
 
+/** Returns an `AsyncOk<T>` with `ok: true`. */
 export const Ok = <T>(value: T): AsyncOk<T> => ({ ok: true, value }) as const;
 
+/** Returns an `AsyncErr<E>` with `ok: false` and `error: { type, cause? }`. */
 export const Err = <E extends string>(type: E, cause?: unknown): AsyncErr<E> =>
 	({ error: { cause, type }, ok: false }) as const;
 
+/** Narrows a result to `AsyncOk<T>` when `ok` is true. */
 export const isOk = <T>(
 	result: AsyncOk<T> | AsyncErr<string>,
 ): result is AsyncOk<T> => result.ok === true;
 
+/** Narrows a result to `AsyncErr<E>` when `ok` is false. */
 export const isErr = <E extends string>(
 	result: AsyncOk<unknown> | AsyncErr<E>,
 ): result is AsyncErr<E> => result.ok === false;
 
+/** Returns `value`; throws an `Error` when the result is an `Err`. */
 export const unwrap = <T>(result: AsyncOk<T> | AsyncErr<string>): T => {
 
 	if (!result.ok)
@@ -40,6 +47,7 @@ export const unwrap = <T>(result: AsyncOk<T> | AsyncErr<string>): T => {
 	return result.value;
 };
 
+/** Returns the error `{ type, cause? }`; throws an `Error` when the result is `Ok`. */
 export const unwrapErr = <E extends string>(
 	result: AsyncOk<unknown> | AsyncErr<E>,
 ): { type: E; cause?: unknown } => {

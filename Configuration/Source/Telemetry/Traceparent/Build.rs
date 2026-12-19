@@ -1,23 +1,29 @@
 //! # Telemetry::Traceparent::Build: build an outgoing header
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Builds a W3C `traceparent` header value from the process trace ID
-//! (`TraceID::Fn`), a fresh random 64-bit span ID per call, version `00` and
-//! the sampled flag `01`.
+//! - `Fn() -> String`: returns `00-<trace_id>-<span_id>-01` from the process
+//!   trace ID (`TraceID::Fn`), a fresh 64-bit span ID, `Version::Const` and
+//!   `Sampled::Const`.
+//! - `MUST NOT` emit an all-zero span ID (mechanism: `EmitOTLPSpan::Rand::Fn`
+//!   loops until the random `u64` is nonzero).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - A zero or repeated span ID: `Rand::Fn` retries until nonzero; tests assert
-//!   a four-part header with a nonzero, varying span ID.
+//! - Span uniqueness across calls is probabilistic; no check rejects a repeated
+//!   span ID.
+//! - Trace ID stability is owned by `TraceID::Fn`.
+//!
+//! Implementation detail: `FreshSpanID` is a private helper used only by `Fn`.
 
 use crate::Telemetry::EmitOTLPSpan;
 use super::{Sampled, TraceID, Version};
 
-/// A fresh nonzero span identifier for one crossing.
+/// Formats a fresh nonzero span identifier as 16 lowercase hex digits for one
+/// crossing.
 fn FreshSpanID() -> String { format!("{:016x}", EmitOTLPSpan::Rand::Fn()) }
 
-/// Build a W3C `traceparent` header value for an outgoing crossing.
+/// Builds a W3C `traceparent` header value for an outgoing crossing.
 ///
 /// Same trace ID across the whole process; fresh span ID per call.
 /// Example: `00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01`
@@ -33,6 +39,7 @@ pub fn Fn() -> String {
 mod Test {
 	use super::Fn;
 
+	/// 8 consecutive calls do not all return the same header.
 	#[test]
 	fn UsesAFreshSpanID() {
 		let First = Fn();
@@ -48,6 +55,7 @@ mod Test {
 		assert!(Different, "span IDs repeated across calls");
 	}
 
+	/// The header has four parts and the span ID has a nonzero hex digit.
 	#[test]
 	fn SpanIDIsNotZero() {
 		let Header = Fn();

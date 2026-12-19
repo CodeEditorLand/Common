@@ -1,24 +1,24 @@
 //! # Template: Common's local lexeme
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The local `C!` lexicon for Common's string-keyed metadata maps and its
-//! typed `InvalidArgument` refusal. The shared `Factory::T!` lexicon owns the
-//! `serde_json::Value` extraction shapes; Common's transport metadata and
-//! error context are `HashMap<String, String>`, so the shared `Key`/`Texted`
-//! atoms cannot name them.
+//! - `Meta_Option(Value, Key)` and `Meta_Text(Value, Key)`: extract an optional
+//!   parsed value or a cloned string from a string-keyed metadata map.
+//! - `Require_Argument(Value, Name, Reason)`: returns the value or
+//!   `Error::Common::Enum::InvalidArgument` naming the argument and reason.
+//! - Refuses a shape whose fold fails at the shape's name span (mechanism:
+//!   `L!` expansion); `C!` has only these three arms.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! `Transport::Request` reads `timeout_ms` and `priority` from metadata, and
-//! `IPC::Proxy` refuses a call without a `Method` string; both shapes are
-//! declared once here instead of repeating the parse-or-refuse rule at each
-//! call site.
+//! - Covers only `HashMap<String, String>` metadata and the `InvalidArgument`
+//!   refusal; the shared `Factory::T!` lexicon owns the `serde_json::Value`
+//!   extraction shapes.
 //!
-//! ## What it refuses
-//!
-//! - A shape whose fold fails: refused at the shape's name span.
-//! - Anything outside the declared shapes: `C!` has only these arms.
+//! Because: `Transport::Request` reads `timeout_ms` and `priority` from
+//! metadata, and `IPC::Proxy` refuses a call without a `Method` string; both
+//! shapes are declared once here instead of repeating the parse-or-refuse rule
+//! at each call site.
 
 use Lexeme::L;
 

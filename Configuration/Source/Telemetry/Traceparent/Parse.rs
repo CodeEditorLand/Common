@@ -1,20 +1,24 @@
 //! # Telemetry::Traceparent::Parse: parse an incoming header
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Parses a W3C version-00 `traceparent` header (four dash-separated parts,
-//! 32-hex trace ID, 16-hex parent span ID, two-hex flags) into `Decoded`;
-//! the sampled flag is the least significant bit of the flags field (`03` is
-//! sampled, `02` is not).
+//! - `Fn(Header) -> Option<Decoded::Struct>`: parses a W3C version-00
+//!   `traceparent` (four dash-separated parts, 32-hex trace ID, 16-hex parent
+//!   span ID, two-hex flags) and sets `Sampled` from the least significant flag
+//!   bit (`03` sampled, `02` not).
+//! - Refuses a header that is not four parts, a version other than `00`, an
+//!   all-zero trace or span ID, uppercase or wrong-length hex, or a flags field
+//!   that is not two lowercase hex digits (mechanism: `Option` returned as
+//!   `None`).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - An all-zero identifier: W3C forbids it, and a zero trace ID would join
-//!   every such crossing into one accidental trace.
-//! - Uppercase hex: the specification requires lowercase.
-//! - A future version: its layout may differ, so it is rejected explicitly
-//!   rather than read as version 00.
-//! - A flags field of any length but two, or any non-hex spelling.
+//! - Does not accept future versions; their layout may differ.
+//! - Ignores flag bits above the least significant bit, so any two-hex flags
+//!   value with bit 0 clear parses as unsampled.
+//!
+//! Implementation detail: `IsLowerHex` and `IsNonZeroHex` are private helpers
+//! used only by `Fn`.
 
 use super::{Decoded, Version};
 

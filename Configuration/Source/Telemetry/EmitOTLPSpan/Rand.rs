@@ -1,23 +1,26 @@
 //! # Telemetry::EmitOTLPSpan::Rand: a per-span identifier
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! A random nonzero 64-bit span identifier; delegates to the shared
-//! `Console::Telemetry::Identifier` (the earlier implementation hashed thread
-//! id and clock, which could collide and was predictable).
+//! - `Fn() -> u64`: returns a nonzero random 64-bit span identifier, delegated
+//!   to `Console::Telemetry::Identifier` (mechanism: that function loops until
+//!   the random `u64` is nonzero).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Zero: the loop retries until the random value is nonzero; tests assert
-//!   non-zero and that identifiers differ between calls.
+//! - Uniqueness across calls is probabilistic, not checked.
+//! - Does not format the identifier: callers format it (for example as 16 hex
+//!   digits).
 
 /// A random nonzero 64-bit span identifier.
 pub(crate) fn Fn() -> u64 { Console::Telemetry::Identifier() }
 
+/// Proves the identifier is never zero and repeats rarely across 64 calls.
 #[cfg(test)]
 mod Test {
 	use super::Fn;
 
+	/// 64 consecutive calls return a nonzero identifier.
 	#[test]
 	fn IsNeverZero() {
 		for _ in 0..64 {
@@ -25,6 +28,7 @@ mod Test {
 		}
 	}
 
+	/// 64 calls produce more than 60 distinct identifiers.
 	#[test]
 	fn DiffersBetweenCalls() {
 		let mut Seen = std::collections::HashSet::new();

@@ -1,26 +1,21 @@
 //! # Storage::GetItem: read one Memento item
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! An `Action::Struct` that, when executed, retrieves an item from either
-//! global or workspace-scoped Memento storage.
+//! - `Fn(TargetObjectValue) -> Action::Struct<Arc<dyn Provider::Trait>,
+//!   Common::Enum, Option<Value>>`: builds an effect that reads `Scope`
+//!   (boolean, default `false`) and `Key` (string) from the target object and
+//!   calls `Provider::Trait::GetStorageValue`.
+//! - Refuses a target object without a `Key` string with
+//!   `Common::Enum::InvalidArgument { ArgumentName: "TargetObject.Key" }`
+//!   (mechanism: `ok_or_else` and `?`).
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! A caller states the key it wants; the environment supplies the store. The
-//! effect reaches storage through the `Provider` contract, so the host keeps
-//! ownership of the file layout.
-//!
-//! ## What it refuses
-//!
-//! - A missing key: an object without a `Key` string is an invalid argument,
-//!   not a silent `None`.
-//!
-//! This effect belongs to the legacy per-key model. The batch-oriented model
-//! (`GetAllStorage`, `SetAllStorage`) supersedes it for Cocoon; it is kept for
-//! the remaining callers until fully deprecated.
-//!
-//! Exports: `Fn`.
+//! - Does not validate `Scope`: any value that is not a JSON boolean reads as
+//!   workspace scope (mechanism: `Flagged |> Or(false)`).
+//! - Legacy per-key model: `GetAllStorage` and `SetAllStorage` supersede it for
+//!   Cocoon.
 
 use std::sync::Arc;
 
@@ -42,6 +37,11 @@ use crate::{Effect::Action, Error::Common};
 /// # Returns
 /// An `Action::Struct` that resolves with an `Option<Value>`, containing the
 /// retrieved value or `None` if the key does not exist.
+///
+/// # Errors
+///
+/// The returned effect fails with `Common::Enum::InvalidArgument` when
+/// `TargetObjectValue` has no string `Key` field.
 pub fn Fn(
 	TargetObjectValue:Value,
 ) -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, Option<Value>> {

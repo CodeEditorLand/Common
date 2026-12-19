@@ -1,15 +1,16 @@
 //! # Telemetry::EmitOTLPSpan::Available: the circuit breaker
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! A crate-visible flag recording whether the OTLP pipe is still considered
-//! reachable. It starts open; a single failed POST closes it, so a missing
-//! collector does not tax every emit.
+//! - `Static`: a crate-visible `AtomicBool` holding whether the OTLP pipe is
+//!   considered reachable; it starts `true` (mechanism: `AtomicBool::new`).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - A closed pipe: once the flag is false, emits are skipped rather than
-//!   retried against a collector that already failed.
+//! - Nothing in this crate reads or clears the flag: `Span::Fn` delegates to
+//!   `Console::Telemetry::Span_Gated`, so the breaker is not currently enforced
+//!   by the exporter.
+//! - Does not record why the pipe closed or when it would reopen.
 
 use std::sync::atomic::AtomicBool;
 

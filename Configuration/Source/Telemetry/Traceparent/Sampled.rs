@@ -1,13 +1,13 @@
 //! # Telemetry::Traceparent::Sampled: the sampled flag
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The sampled flag of a W3C traceparent header, spelled `01`.
+//! - `Const` is the sampled-flag field spelling `01`.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing at this level: it is one constant; the traceparent builder owns
-//!   validation of the assembled header.
+//! - Nothing at this level: one constant; `Traceparent::Parse` owns validation
+//!   of an incoming flags field and `Build` owns assembling the header.
 
 /// The sampled flag set (`01`).
 pub const Const:&str = "01";
