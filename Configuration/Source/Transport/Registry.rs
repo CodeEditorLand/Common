@@ -46,17 +46,17 @@ impl Struct {
 	/// Creates a new, empty transport registry.
 	pub fn New() -> Self {
 		Self {
-			Transports:HashMap::new(),
-
 			Active:None,
 
 			Selector:Selector::Struct::New(),
+
+			Transports:HashMap::new(),
 		}
 	}
 
 	/// Creates a new registry with a custom selector.
 	pub fn WithSelector(Selector:Selector::Struct) -> Self {
-		Self { Transports:HashMap::new(), Active:None, Selector }
+		Self { Active:None, Selector, Transports:HashMap::new() }
 	}
 
 	/// Registers a new transport with the registry.

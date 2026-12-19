@@ -64,7 +64,7 @@ export const createRef = <T>(initial: T): Ref<T> => {
 
 							resolve = null;
 
-							r({ value: v, done: false });
+							r({ done: false, value: v });
 						} else {
 							queue.push(v);
 						}
@@ -74,15 +74,15 @@ export const createRef = <T>(initial: T): Ref<T> => {
 						next() {
 							if (queue.length > 0) {
 								return Promise.resolve({
-									value: queue.shift() as T,
 									done: false,
+									value: queue.shift() as T,
 								});
 							}
 
 							if (done) {
 								return Promise.resolve({
-									value: undefined as unknown as T,
 									done: true,
+									value: undefined as unknown as T,
 								});
 							}
 
@@ -97,8 +97,8 @@ export const createRef = <T>(initial: T): Ref<T> => {
 							unsub();
 
 							return Promise.resolve({
-								value: undefined as unknown as T,
 								done: true,
+								value: undefined as unknown as T,
 							});
 						},
 					};

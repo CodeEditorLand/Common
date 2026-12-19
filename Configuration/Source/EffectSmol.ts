@@ -30,7 +30,7 @@ export type Async<T, E extends string = string> = Promise<
 const succeed = <T>(value: T): AsyncOk<T> => ({ ok: true, value }) as const;
 
 const fail = <E extends string>(type: E, cause?: unknown): AsyncErr<E> =>
-	({ ok: false, error: { type, cause } }) as const;
+	({ error: { cause, type }, ok: false }) as const;
 
 const voidOk: AsyncOk<void> = { ok: true, value: undefined };
 
@@ -168,25 +168,25 @@ const sleep = (ms: number): Promise<void> =>
 
 export const Async = {
 
-	succeed,
-
-	fail,
-
-	void: voidOk,
-
-	from,
-
-	try: tryFn,
-
-	map,
-
-	flatMap,
+	abortable,
 
 	catch: catchError,
 
-	timeout: withTimeout,
+	fail,
 
-	abortable,
+	flatMap,
+
+	from,
+
+	map,
 
 	sleep,
+
+	succeed,
+
+	timeout: withTimeout,
+
+	try: tryFn,
+
+	void: voidOk,
 } as const;

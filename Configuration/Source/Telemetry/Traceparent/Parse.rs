@@ -57,10 +57,10 @@ pub fn Fn(Header:&str) -> Option<Decoded::Struct> {
 	let Flags = u8::from_str_radix(Parts[3], 16).ok()?;
 
 	Some(Decoded::Struct {
-		TraceID:Parts[1].to_string(),
-
 		ParentSpanID:Parts[2].to_string(),
 
 		Sampled:Flags & 0x01 != 0,
+
+		TraceID:Parts[1].to_string(),
 	})
 }

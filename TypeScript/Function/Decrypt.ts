@@ -11,8 +11,8 @@ export default (async (...[Data, Key, Vector]) =>
 			await import("@cloudflare/workers-types/experimental")
 		).crypto.subtle.decrypt(
 			{
-				name: "AES-GCM",
 				iv: Vector,
+				name: "AES-GCM",
 				tagLength: 128,
 			},
 
@@ -22,10 +22,10 @@ export default (async (...[Data, Key, Vector]) =>
 				"jwk",
 
 				{
-					kty: "oct",
-					k: Key ?? "",
 					alg: "A256GCM",
 					ext: true,
+					k: Key ?? "",
+					kty: "oct",
 				},
 
 				{

@@ -31,8 +31,8 @@ describe("Async", () => {
 		const r2 = await Promise.resolve(Async.fail("NotFound", { id: "x" }));
 
 		expect(r2).toEqual({
+			error: { cause: { id: "x" }, type: "NotFound" },
 			ok: false,
-			error: { type: "NotFound", cause: { id: "x" } },
 		});
 	});
 

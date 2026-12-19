@@ -69,31 +69,31 @@ pub struct Struct {
 impl Default for Struct {
 	fn default() -> Self {
 		Self {
-			DefaultTimeout:Duration::from_secs(30),
-
-			MaximumRetries:3,
-
-			RetryBaseDelay:Duration::from_millis(100),
-
-			RetryMaximumDelay:Duration::from_secs(10),
-
-			RetryJitterEnabled:true,
+			AllowedTransports:Vec::new(),
 
 			CircuitBreakerFailureThreshold:5,
 
 			CircuitBreakerResetTimeout:Duration::from_secs(60),
 
-			HealthChecksEnabled:true,
+			DefaultTimeout:Duration::from_secs(30),
+
+			ForbiddenTransports:Vec::new(),
 
 			HealthCheckInterval:Duration::from_secs(30),
 
+			HealthChecksEnabled:true,
+
+			MaximumRetries:3,
+
 			MetricsEnabled:true,
 
+			RetryBaseDelay:Duration::from_millis(100),
+
+			RetryJitterEnabled:true,
+
+			RetryMaximumDelay:Duration::from_secs(10),
+
 			TransportConfigurations:HashMap::new(),
-
-			AllowedTransports:Vec::new(),
-
-			ForbiddenTransports:Vec::new(),
 		}
 	}
 }

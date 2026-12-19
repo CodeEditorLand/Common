@@ -97,23 +97,23 @@ impl Struct {
 		let IsDesktop = !cfg!(target_arch = "wasm32");
 
 		let Environment = Info::Struct {
-			Platform:CurrentPlatform,
-
-			IsWeb:false,
+			BrowserCapabilities:None,
 
 			IsDesktop,
 
-			BrowserCapabilities:None,
+			IsWeb:false,
+
+			Platform:CurrentPlatform,
 		};
 
 		#[cfg(target_arch = "wasm32")]
 		{
 			Info::Struct {
-				IsWeb:true,
+				BrowserCapabilities:Some(BrowserCapabilities::Struct::default()),
 
 				IsDesktop:false,
 
-				BrowserCapabilities:Some(BrowserCapabilities::Struct::default()),
+				IsWeb:true,
 				..Environment
 			}
 		}

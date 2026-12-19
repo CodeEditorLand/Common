@@ -10,7 +10,7 @@ import type { AsyncErr, AsyncOk } from "./EffectSmol.js";
 export const Ok = <T>(value: T): AsyncOk<T> => ({ ok: true, value }) as const;
 
 export const Err = <E extends string>(type: E, cause?: unknown): AsyncErr<E> =>
-	({ ok: false, error: { type, cause } }) as const;
+	({ error: { cause, type }, ok: false }) as const;
 
 export const isOk = <T>(
 	result: AsyncOk<T> | AsyncErr<string>,

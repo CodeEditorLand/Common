@@ -161,12 +161,12 @@ pub mod Common {
 
 				_ => {
 					Enum::FileSystemIO {
-						Path,
-
 						Description:format!(
 							"Operation '{}' failed: {}",
 							OperationContext, Description
 						),
+
+						Path,
 					}
 				},
 			}

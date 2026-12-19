@@ -138,16 +138,16 @@ export const createLayer = <T>(
 	factory: ServiceFactory<T>,
 
 	deps: ServiceToken<unknown>[] = [],
-): Layer<T> => ({ token, factory, deps });
+): Layer<T> => ({ deps, factory, token });
 
 export const createMockLayer = <T>(
 	token: ServiceToken<T>,
 
 	mock: T,
 ): Layer<T> => ({
-	token,
-	factory: () => mock,
 	deps: [],
+	factory: () => mock,
+	token,
 });
 
 // ──────────────────────────────────────────────
@@ -216,8 +216,8 @@ export const createContainer = (): ServiceContainer => {
 			}
 
 			registry.set(token as ServiceToken<unknown>, {
-				factory: factory as ServiceFactory<unknown>,
 				deps: opts.deps ?? [],
+				factory: factory as ServiceFactory<unknown>,
 			});
 
 			return this;
@@ -289,8 +289,8 @@ export const createMutableContainer = (
 				);
 
 			overrides.set(token as ServiceToken<unknown>, {
-				factory: factory as ServiceFactory<unknown>,
 				deps: opts.deps ?? [],
+				factory: factory as ServiceFactory<unknown>,
 			});
 
 			cache.delete(token as ServiceToken<unknown>);

@@ -49,19 +49,19 @@ impl Struct {
 		Self {
 			Code,
 
+			Context:std::collections::HashMap::new(),
+
+			CorrelationIdentifier:None,
+
 			Message:Message.into(),
+
+			Method:None,
+
+			RetryAttempt:0,
 
 			Source:None,
 
 			TransportKind:String::new(),
-
-			Method:None,
-
-			CorrelationIdentifier:None,
-
-			RetryAttempt:0,
-
-			Context:std::collections::HashMap::new(),
 		}
 	}
 
@@ -183,19 +183,19 @@ impl Clone for Struct {
 		Self {
 			Code:self.Code,
 
+			Context:self.Context.clone(),
+
+			CorrelationIdentifier:self.CorrelationIdentifier.clone(),
+
 			Message:self.Message.clone(),
+
+			Method:self.Method.clone(),
+
+			RetryAttempt:self.RetryAttempt,
 
 			Source:None,
 
 			TransportKind:self.TransportKind.clone(),
-
-			Method:self.Method.clone(),
-
-			CorrelationIdentifier:self.CorrelationIdentifier.clone(),
-
-			RetryAttempt:self.RetryAttempt,
-
-			Context:self.Context.clone(),
 		}
 	}
 }

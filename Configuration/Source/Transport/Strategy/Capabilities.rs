@@ -49,25 +49,25 @@ pub struct Struct {
 impl Default for Struct {
 	fn default() -> Self {
 		Self {
-			MaximumMessageSize:1024 * 1024, // 1MB
+			MaximumConcurrent:100, // 1MB
+
+			MaximumMessageSize:1024 * 1024,
+
+			RequiresNetwork:false,
+
+			SupportsBidirectionalStreaming:false,
+
+			SupportsClientStreaming:false,
+
+			SupportsCompression:false,
+
+			SupportsEncryption:false,
+
+			SupportsNotifications:true,
 
 			SupportsRequestResponse:true,
 
 			SupportsServerStreaming:false,
-
-			SupportsClientStreaming:false,
-
-			SupportsBidirectionalStreaming:false,
-
-			SupportsNotifications:true,
-
-			MaximumConcurrent:100,
-
-			RequiresNetwork:false,
-
-			SupportsEncryption:false,
-
-			SupportsCompression:false,
 		}
 	}
 }

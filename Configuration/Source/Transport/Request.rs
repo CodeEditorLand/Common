@@ -55,13 +55,13 @@ impl Struct {
 		Self {
 			CorrelationIdentifier:Some(Correlation::UUID::Struct::Generate()),
 
-			Method:Method.into(),
-
-			Payload:Vec::new(),
+			CreatedAt:Timestamp::System::Struct::Now(),
 
 			Metadata:HashMap::new(),
 
-			CreatedAt:Timestamp::System::Struct::Now(),
+			Method:Method.into(),
+
+			Payload:Vec::new(),
 
 			TransportHint:None,
 		}

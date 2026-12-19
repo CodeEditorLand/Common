@@ -37,17 +37,17 @@ pub struct Struct {
 impl Default for Struct {
 	fn default() -> Self {
 		Self {
-			StreamingRequired:false,
+			CrossNetwork:false,
 
 			CrossProcess:false,
 
-			CrossNetwork:false,
+			MaximumLatencyMilliseconds:None,
 
 			Performance:PerformanceLevel::Enum::Medium,
 
 			Reliability:ReliabilityLevel::Enum::Medium,
 
-			MaximumLatencyMilliseconds:None,
+			StreamingRequired:false,
 		}
 	}
 }

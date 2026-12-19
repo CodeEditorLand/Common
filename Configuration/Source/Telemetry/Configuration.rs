@@ -79,19 +79,19 @@ fn ReadBool(Key:&str, Fallback:bool) -> bool {
 /// Reads telemetry configuration from environment variables at runtime.
 pub fn Fn() -> Struct {
 	Struct {
-		Key:ReadString("Authorize", ""),
-
-		Host:ReadString("Beam", "https://eu.i.posthog.com"),
-
 		Brand:ReadString("Brand", ""),
-
-		Report:ReadBool("Report", false),
 
 		Capture:ReadBool("Capture", false),
 
+		Emit:ReadBool("Emit", false),
+
+		Host:ReadString("Beam", "https://eu.i.posthog.com"),
+
+		Key:ReadString("Authorize", ""),
+
 		Pipe:ReadString("Pipe", "http://127.0.0.1:4318"),
 
-		Emit:ReadBool("Emit", false),
+		Report:ReadBool("Report", false),
 	}
 }
 

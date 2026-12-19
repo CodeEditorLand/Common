@@ -43,13 +43,13 @@ impl Struct {
 			Type::Default::Struct::ListAvailable().into_iter().collect();
 
 		Self {
-			EnvironmentInfo,
-
-			RequirementInfo,
+			AvailableTransports,
 
 			ConstraintsInfo,
 
-			AvailableTransports,
+			EnvironmentInfo,
+
+			RequirementInfo,
 		}
 	}
 

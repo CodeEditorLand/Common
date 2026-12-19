@@ -400,7 +400,7 @@ pub(crate) fn CompareAliasedSource(
 		true => Outcome::Agree,
 
 		false => {
-			Outcome::Drift(Drift { OnlyInRust, OnlyInTypeScript, Mismatched })
+			Outcome::Drift(Drift { Mismatched, OnlyInRust, OnlyInTypeScript })
 		},
 	}
 }

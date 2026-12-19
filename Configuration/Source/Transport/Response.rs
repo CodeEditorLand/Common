@@ -59,15 +59,15 @@ impl Struct {
 		Self {
 			CorrelationIdentifier,
 
-			Success:true,
-
-			Payload,
-
 			Error:None,
+
+			GeneratedAt:Timestamp::System::Struct::Now(),
 
 			Metadata:HashMap::new(),
 
-			GeneratedAt:Timestamp::System::Struct::Now(),
+			Payload,
+
+			Success:true,
 		}
 	}
 
@@ -82,15 +82,15 @@ impl Struct {
 		Self {
 			CorrelationIdentifier,
 
-			Success:false,
-
-			Payload:C!(Payload |> Default),
-
 			Error:Some(Error),
+
+			GeneratedAt:Timestamp::System::Struct::Now(),
 
 			Metadata:HashMap::new(),
 
-			GeneratedAt:Timestamp::System::Struct::Now(),
+			Payload:C!(Payload |> Default),
+
+			Success:false,
 		}
 	}
 
@@ -104,8 +104,8 @@ impl Struct {
 			CorrelationIdentifier,
 			Error::Struct {
 				Code:TransportError.Code,
-				Message:TransportError.Message.clone(),
 				Details:HashMap::new(),
+				Message:TransportError.Message.clone(),
 			},
 			None,
 		)

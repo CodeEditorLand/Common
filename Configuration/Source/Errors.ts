@@ -48,13 +48,13 @@ export type StateLockPoisoned = Tagged<
 
 export const Errors = {
 
-	unhandled: (message: string, cause?: unknown): UnhandledError =>
-		makeError("UnhandledError", { message, cause }),
-
-	timeout: (ms: number): TimeoutError => makeError("Timeout", { ms }),
-
 	notFound: (id?: string): NotFoundError => makeError("NotFound", { id }),
 
 	stateLockPoisoned: (context: string): StateLockPoisoned =>
 		makeError("StateLockPoisoned", { context }),
+
+	timeout: (ms: number): TimeoutError => makeError("Timeout", { ms }),
+
+	unhandled: (message: string, cause?: unknown): UnhandledError =>
+		makeError("UnhandledError", { cause, message }),
 } as const;

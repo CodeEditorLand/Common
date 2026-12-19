@@ -6,10 +6,10 @@ import type Interface from "../Interface/Response.js";
  */
 export default (async (...Option) =>
 	new Response(JSON.stringify(Option[0]), {
-		status: Option[1] ?? 200,
 		headers: {
 			"Content-Type": "application/json;charset=utf-8",
 		},
+		status: Option[1] ?? 200,
 	})) satisfies Interface as Interface;
 
 export const { Response } =

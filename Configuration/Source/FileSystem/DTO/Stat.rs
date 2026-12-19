@@ -82,57 +82,57 @@ pub mod Mapping {
 		Field {
 			Common:"fileType",
 
-			Native:Some("type"),
-
-			Unit:"bitmask",
-
 			Loss:Loss::Conditional(
 				"read through FileSystem::DTO::Type::Bits; a symlink combines \
 				 the link bit with file or directory",
 			),
+
+			Native:Some("type"),
+
+			Unit:"bitmask",
 		},
 		Field {
 			Common:"creationTime",
-
-			Native:Some("ctime"),
-
-			Unit:"milliseconds since the Unix epoch",
 
 			Loss:Loss::Conditional(
 				"a native encoder may fall back to mtime when ctime is \
 				 unavailable",
 			),
+
+			Native:Some("ctime"),
+
+			Unit:"milliseconds since the Unix epoch",
 		},
 		Field {
 			Common:"modificationTime",
 
-			Native:Some("mtime"),
-
-			Unit:"milliseconds since the Unix epoch",
-
 			Loss:Loss::Conditional(
 				"a native encoder may fall back to 0 when mtime is unavailable",
 			),
+
+			Native:Some("mtime"),
+
+			Unit:"milliseconds since the Unix epoch",
 		},
 		Field {
 			Common:"size",
 
+			Loss:Loss::Exact,
+
 			Native:Some("size"),
 
 			Unit:"bytes",
-
-			Loss:Loss::Exact,
 		},
 		Field {
 			Common:"permissions",
 
-			Native:None,
-
-			Unit:"platform-specific bitmask",
-
 			Loss:Loss::Absent(
 				"the inspected native encoder does not carry permissions",
 			),
+
+			Native:None,
+
+			Unit:"platform-specific bitmask",
 		},
 	];
 
@@ -160,15 +160,15 @@ pub mod Mapping {
 			// compile if a field is renamed and fails at run time if one is
 			// added without a mapping row.
 			let _ = &Struct {
-				FileType:0,
-
 				CreationTime:0,
+
+				FileType:0,
 
 				ModificationTime:0,
 
-				Size:0,
-
 				Permissions:None,
+
+				Size:0,
 			};
 
 			let Names:Vec<&str> = C!(Mapped(Field, |Each| Each.Common));

@@ -25,13 +25,13 @@ pub struct Struct {
 impl Default for Struct {
 	fn default() -> Self {
 		Self {
-			WASMSupported:cfg!(target_arch = "wasm32"),
+			SharedArrayBufferSupported:false,
 
-			WebWorkerSupported:false,
+			WASMSupported:cfg!(target_arch = "wasm32"),
 
 			WebSocketSupported:false,
 
-			SharedArrayBufferSupported:false,
+			WebWorkerSupported:false,
 		}
 	}
 }

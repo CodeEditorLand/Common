@@ -34,7 +34,7 @@ pub struct Struct {
 impl Struct {
 	/// Creates a new error with the given code and message.
 	pub fn New(Code:Code::Enum, Message:impl Into<String>) -> Self {
-		Self { Code, Message:Message.into(), Details:HashMap::new() }
+		Self { Code, Details:HashMap::new(), Message:Message.into() }
 	}
 
 	/// Adds a detail key-value pair to the error.

@@ -35,9 +35,9 @@ impl Default for Struct {
 
 			ForbiddenTransports:Vec::new(),
 
-			MaximumLatencyMilliseconds:None,
-
 			MaximumBandwidthBytesPerSecond:None,
+
+			MaximumLatencyMilliseconds:None,
 		}
 	}
 }

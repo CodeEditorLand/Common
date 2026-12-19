@@ -10,14 +10,13 @@ export default (async (...[Data, Key]) => {
 	).crypto.getRandomValues(new Uint8Array(12));
 
 	return {
-		Vector,
 		Data: new Uint8Array(
 			await (
 				await import("@cloudflare/workers-types/experimental")
 			).crypto.subtle.encrypt(
 				{
-					name: "AES-GCM",
 					iv: Vector,
+					name: "AES-GCM",
 					tagLength: 128,
 				},
 
@@ -27,10 +26,10 @@ export default (async (...[Data, Key]) => {
 					"jwk",
 
 					{
-						kty: "oct",
-						k: Key,
 						alg: "A256GCM",
 						ext: true,
+						k: Key,
+						kty: "oct",
 					},
 
 					{
@@ -46,5 +45,6 @@ export default (async (...[Data, Key]) => {
 					.buffer,
 			),
 		),
+		Vector,
 	};
 }) satisfies Interface as Interface;

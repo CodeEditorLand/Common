@@ -32,13 +32,13 @@ pub struct Struct {
 impl Default for Struct {
 	fn default() -> Self {
 		Self {
-			MaximumAttempts:3,
-
 			BaseDelay:Duration::from_millis(100),
 
-			MaximumDelay:Duration::from_secs(10),
-
 			JitterEnabled:true,
+
+			MaximumAttempts:3,
+
+			MaximumDelay:Duration::from_secs(10),
 		}
 	}
 }
@@ -51,13 +51,13 @@ impl Default for Struct {
 impl From<&super::super::Config::Struct> for Struct {
 	fn from(Config:&super::super::Config::Struct) -> Self {
 		Self {
-			MaximumAttempts:Config.MaximumRetries,
-
 			BaseDelay:Config.RetryBaseDelay,
 
-			MaximumDelay:Config.RetryMaximumDelay,
-
 			JitterEnabled:Config.RetryJitterEnabled,
+
+			MaximumAttempts:Config.MaximumRetries,
+
+			MaximumDelay:Config.RetryMaximumDelay,
 		}
 	}
 }

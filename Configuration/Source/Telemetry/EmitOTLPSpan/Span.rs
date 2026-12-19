@@ -76,14 +76,14 @@ fn Payload(
 					"version": Version,
 				},
 				"spans": [{
-					"traceId": TraceIDString,
-					"spanId": SpanID,
-					"name": Name,
-					"kind": 1,
-					"startTimeUnixNano": StartNano.to_string(),
-					"endTimeUnixNano": EndNano.to_string(),
 					"attributes": AttributesJSON,
+					"endTimeUnixNano": EndNano.to_string(),
+					"kind": 1,
+					"name": Name,
+					"spanId": SpanID,
+					"startTimeUnixNano": StartNano.to_string(),
 					"status": { "code": 0 },
+					"traceId": TraceIDString,
 				}]
 			}]
 		}]

@@ -39,6 +39,6 @@ impl Struct {
 
 		BrowserCapabilities:Option<BrowserCapabilities::Struct>,
 	) -> Self {
-		Self { Platform, IsWeb, IsDesktop, BrowserCapabilities }
+		Self { BrowserCapabilities, IsDesktop, IsWeb, Platform }
 	}
 }
