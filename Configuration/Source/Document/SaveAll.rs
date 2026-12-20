@@ -17,7 +17,6 @@
 use std::sync::Arc;
 
 use super::Provider;
-
 use crate::{Effect::Action, Error::Common};
 
 /// Creates an effect that, when executed, will save all documents that have
@@ -35,7 +34,6 @@ use crate::{Effect::Action, Error::Common};
 pub fn Fn(
 	IncludeUntitled:bool,
 ) -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, Vec<bool>> {
-
 	Action::Struct::New(Arc::new(move |Capability:Arc<dyn Provider::Trait>| {
 		Box::pin(
 			async move { Capability.SaveAllDocuments(IncludeUntitled).await },

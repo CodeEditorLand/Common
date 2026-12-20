@@ -19,7 +19,6 @@ use std::sync::Arc;
 use url::Url;
 
 use super::Provider;
-
 use crate::{Effect::Action, Error::Common};
 
 /// Builds an effect that retrieves every open workspace folder through
@@ -31,13 +30,9 @@ use crate::{Effect::Action, Error::Common};
 /// index.
 pub fn Fn() -> Action::Struct<
 	Arc<dyn Provider::Trait>,
-
 	Common::Enum,
-
 	Vec<(Url, String, usize)>,
-
 > {
-
 	Action::Struct::New(Arc::new(move |Capability:Arc<dyn Provider::Trait>| {
 		Box::pin(async move { Capability.GetWorkSpaceFoldersInfo().await })
 	}))

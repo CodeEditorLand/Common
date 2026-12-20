@@ -35,7 +35,6 @@ use super::Trait as EnvironmentTrait;
 /// it needs to perform its operation. The `Capability` is typically a trait
 /// object, such as `dyn FileSystem::Reader::Trait`.
 pub trait Trait<Capability:?Sized>: EnvironmentTrait {
-
 	/// Returns the required capability from the environment, wrapped in an
 	/// `Arc` for safe, shared ownership.
 	fn Require(&self) -> Arc<Capability>;
@@ -61,7 +60,6 @@ pub trait Trait<Capability:?Sized>: EnvironmentTrait {
 impl<TEnvironment:Trait<Capability> + ?Sized, Capability:?Sized>
 	Trait<Capability> for Arc<TEnvironment>
 {
-
 	/// Fulfills the requirement through the environment's
 	/// `Require_FromArc` hook, which lets an `Arc`-backed environment reuse
 	/// this same handle instead of allocating a fresh `Arc`.

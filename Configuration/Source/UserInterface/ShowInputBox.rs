@@ -19,7 +19,6 @@
 use std::sync::Arc;
 
 use super::{DTO::InputBox, Provider};
-
 use crate::{Effect::Action, Error::Common};
 
 /// Builds an effect that shows an input box through `Provider::Trait` and
@@ -35,7 +34,6 @@ use crate::{Effect::Action, Error::Common};
 pub fn Fn(
 	Options:Option<InputBox::Struct>,
 ) -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, Option<String>> {
-
 	Action::Struct::New(Arc::new(move |Provider:Arc<dyn Provider::Trait>| {
 		let OptionsClone = Options.clone();
 

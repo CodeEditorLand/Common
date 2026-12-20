@@ -17,7 +17,6 @@ use super::{PerformanceLevel, ReliabilityLevel};
 /// Requirements a transport selection must satisfy.
 #[derive(Debug, Clone)]
 pub struct Struct {
-
 	/// Whether bidirectional streaming is required
 	pub StreamingRequired:bool,
 
@@ -38,7 +37,6 @@ pub struct Struct {
 }
 
 impl Default for Struct {
-
 	fn default() -> Self {
 		Self {
 			CrossNetwork:false,

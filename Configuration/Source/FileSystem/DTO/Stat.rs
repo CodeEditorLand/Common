@@ -82,7 +82,6 @@ pub mod Mapping {
 
 			Unit:"bitmask",
 		},
-
 		Field {
 			Common:"creationTime",
 
@@ -95,7 +94,6 @@ pub mod Mapping {
 
 			Unit:"milliseconds since the Unix epoch",
 		},
-
 		Field {
 			Common:"modificationTime",
 
@@ -107,7 +105,6 @@ pub mod Mapping {
 
 			Unit:"milliseconds since the Unix epoch",
 		},
-
 		Field {
 			Common:"size",
 
@@ -117,7 +114,6 @@ pub mod Mapping {
 
 			Unit:"bytes",
 		},
-
 		Field {
 			Common:"permissions",
 
@@ -138,9 +134,7 @@ pub mod Mapping {
 		"a combined file type (65, 66) must be read through Bits, not through \
 		 the closed enum",
 		"an absent permission must stay absent, not become zero",
-
 		"a zero timestamp is a fallback and must not be read as the epoch",
-
 		"pre-epoch and unknown values must be preserved or refused according \
 		 to the selected policy",
 	];
@@ -148,7 +142,6 @@ pub mod Mapping {
 	#[cfg(test)]
 	mod Test {
 		use super::{Field, Loss, Obligations};
-
 		use crate::FileSystem::DTO::Stat::Struct;
 
 		/// A new field on the DTO must force a mapping decision.
@@ -173,16 +166,11 @@ pub mod Mapping {
 
 			assert_eq!(
 				Names,
-
 				vec![
 					"fileType",
-
 					"creationTime",
-
 					"modificationTime",
-
 					"size",
-
 					"permissions"
 				]
 			);
@@ -235,7 +223,6 @@ pub mod Mapping {
 #[derive(Serialize, Deserialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
-
 	/// A bitmask representing the type of the file; read it through
 	/// `FileSystem::DTO::Type::Bits`.
 	pub FileType:u8,

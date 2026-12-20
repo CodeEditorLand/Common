@@ -17,7 +17,6 @@
 import type { Response } from "@cloudflare/workers-types/experimental/index.js";
 
 export default interface Interface {
-
 	/** Returns a JSON `Response` built from `Message` with `Status`. */
 	(Message?: unknown, Status?: number): Promise<Response>;
 }

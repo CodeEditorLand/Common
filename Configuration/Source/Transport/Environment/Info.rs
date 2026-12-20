@@ -15,7 +15,6 @@ use super::{BrowserCapabilities, Platform};
 /// Environment information for transport selection.
 #[derive(Debug, Clone)]
 pub struct Struct {
-
 	/// Operating system platform
 	pub Platform:Platform::Enum,
 
@@ -30,7 +29,6 @@ pub struct Struct {
 }
 
 impl Struct {
-
 	/// Creates a new environment info.
 	pub fn New(
 		Platform:Platform::Enum,

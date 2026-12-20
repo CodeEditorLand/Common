@@ -19,7 +19,6 @@
 use std::{path::PathBuf, sync::Arc};
 
 use super::{DTO::OpenDialog, Provider};
-
 use crate::{Effect::Action, Error::Common};
 
 /// Builds an effect that opens a native file or folder dialog through
@@ -39,7 +38,6 @@ pub fn Fn(
 	Options:Option<OpenDialog::Struct>,
 ) -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, Option<Vec<PathBuf>>>
 {
-
 	Action::Struct::New(Arc::new(move |Provider:Arc<dyn Provider::Trait>| {
 		let OptionsClone = Options.clone();
 

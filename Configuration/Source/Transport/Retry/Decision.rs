@@ -56,7 +56,6 @@ pub mod Commit {
 /// The retry verdict.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Enum {
-
 	/// Replay the operation.
 	Retry,
 
@@ -73,7 +72,6 @@ pub enum Enum {
 /// `Retryable` is the transport-level classification (see
 /// `Strategy::Code::IsRetryable`). It is necessary but not sufficient.
 pub fn Fn(Effect:Effect::Enum, Commit:Commit::Enum, Retryable:bool) -> Enum {
-
 	if !Retryable {
 		return Enum::DoNotRetry;
 	}
@@ -122,7 +120,6 @@ mod Test {
 		for Effect in [Effect::Enum::ReadOnly, Effect::Enum::Mutating] {
 			assert_eq!(
 				Fn(Effect, Commit::Enum::NotStarted, false),
-
 				Enum::DoNotRetry
 			);
 		}
@@ -134,7 +131,6 @@ mod Test {
 	fn AReadIsReplayable() {
 		assert_eq!(
 			Fn(Effect::Enum::ReadOnly, Commit::Enum::Unknown, true),
-
 			Enum::Retry
 		);
 	}
@@ -144,7 +140,6 @@ mod Test {
 	fn AnUnstartedMutationIsReplayable() {
 		assert_eq!(
 			Fn(Effect::Enum::Mutating, Commit::Enum::NotStarted, true),
-
 			Enum::Retry
 		);
 	}
@@ -155,7 +150,6 @@ mod Test {
 	fn ACommittedMutationIsNotReplayed() {
 		assert_eq!(
 			Fn(Effect::Enum::Mutating, Commit::Enum::Committed, true),
-
 			Enum::DoNotRetry
 		);
 	}
@@ -165,7 +159,6 @@ mod Test {
 	fn AnUncertainMutationIsUnresolved() {
 		assert_eq!(
 			Fn(Effect::Enum::Mutating, Commit::Enum::Unknown, true),
-
 			Enum::Unresolved
 		);
 	}
@@ -175,14 +168,11 @@ mod Test {
 	fn AnUnknownEffectIsUnresolved() {
 		for Commit in [
 			Commit::Enum::NotStarted,
-
 			Commit::Enum::Committed,
-
 			Commit::Enum::Unknown,
 		] {
 			assert_eq!(
 				Fn(Effect::Enum::Unknown, Commit, true),
-
 				Enum::Unresolved
 			);
 		}

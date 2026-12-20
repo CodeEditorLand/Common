@@ -28,7 +28,6 @@ use crate::{DTO, Environment, Error::Common};
 /// isolates the logic of applying such edits.
 #[async_trait]
 pub trait Trait: Environment::Trait + Send + Sync {
-
 	/// Applies the given workspace edit to the workspace.
 	///
 	/// # Parameters

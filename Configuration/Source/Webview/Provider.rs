@@ -30,7 +30,6 @@
 //! host owns the content, so one contract is the seam.
 
 use async_trait::async_trait;
-
 use serde_json::Value;
 
 use crate::{Environment, Error::Common};
@@ -42,7 +41,6 @@ use crate::{Environment, Error::Common};
 /// the host.
 #[async_trait]
 pub trait Trait: Environment::Trait + Send + Sync {
-
 	/// Creates a new Webview panel.
 	///
 	/// # Parameters

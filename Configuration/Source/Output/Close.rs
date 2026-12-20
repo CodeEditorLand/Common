@@ -16,7 +16,6 @@
 use std::sync::Arc;
 
 use super::Manager;
-
 use crate::{Effect::Action, Error::Common};
 
 /// Creates an effect that, when executed, will close the view of the specified
@@ -33,7 +32,6 @@ use crate::{Effect::Action, Error::Common};
 pub fn Fn(
 	ChannelIdentifier:String,
 ) -> Action::Struct<Arc<dyn Manager::Trait>, Common::Enum, ()> {
-
 	Action::Struct::New(Arc::new(move |Capability:Arc<dyn Manager::Trait>| {
 		let IdentifierClone = ChannelIdentifier.clone();
 

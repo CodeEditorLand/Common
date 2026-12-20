@@ -14,7 +14,6 @@
  * - Does not state refusal rules or value types (`any` keys and values); arrays and primitives are not excluded by the type.
  */
 export default interface Interface {
-
 	/**
 	 * The Get function recursively converts an object into a Map data structure.
 	 *

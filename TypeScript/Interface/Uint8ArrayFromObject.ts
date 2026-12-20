@@ -17,7 +17,6 @@
 import type _Object from "../Interface/Object.ts";
 
 export default interface Interface {
-
 	/** Converts a numeric-keyed object of byte values into a `Uint8Array`. */
 	(_Object: _Object): Promise<Uint8Array>;
 }

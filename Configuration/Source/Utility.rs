@@ -20,7 +20,6 @@
 /// carry a URL.
 pub mod URLSerializationHelper {
 	use serde::{self, Deserialize, Deserializer, Serializer};
-
 	use url::Url;
 
 	/// Serializes a URL as its string form.

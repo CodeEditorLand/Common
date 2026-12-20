@@ -22,7 +22,6 @@
 /// by source tier.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Enum {
-
 	/// The main native backend process (Tauri application).
 	Mountain,
 

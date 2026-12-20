@@ -131,7 +131,6 @@ pub mod Admission {
 		//! - Test-only; it uses synthetic contexts.
 
 		use super::{Enum, Fn};
-
 		use crate::Transport::{
 			Context,
 			Environment::{Constraints, Info, Platform, Requirement},
@@ -148,9 +147,7 @@ pub mod Admission {
 		) -> Context::Struct {
 			Context::Struct::New(
 				Info::Struct::New(Platform::Enum::MacOS, false, true, None),
-
 				Requirement,
-
 				Constraints,
 			)
 			.WithAvailableTransports(Available)
@@ -161,15 +158,12 @@ pub mod Admission {
 		fn UnknownIsRefused() {
 			let Context = Native(
 				Requirement::Struct::default(),
-
 				Constraints::Struct::default(),
-
 				vec![Type::Enum::IPC],
 			);
 
 			assert!(matches!(
 				Fn(Type::Enum::Unknown, &Context),
-
 				Enum::Refused(_)
 			));
 		}
@@ -179,9 +173,7 @@ pub mod Admission {
 		fn UnavailableIsRefused() {
 			let Context = Native(
 				Requirement::Struct::default(),
-
 				Constraints::Struct::default(),
-
 				vec![Type::Enum::gRPC],
 			);
 
@@ -199,9 +191,7 @@ pub mod Admission {
 
 			let Context = Native(
 				Requirement::Struct::default(),
-
 				Constraints,
-
 				vec![Type::Enum::IPC, Type::Enum::gRPC],
 			);
 
@@ -218,9 +208,7 @@ pub mod Admission {
 
 			let Context = Native(
 				Requirement,
-
 				Constraints::Struct::default(),
-
 				vec![Type::Enum::IPC, Type::Enum::gRPC],
 			);
 
@@ -238,9 +226,7 @@ pub mod Admission {
 
 			let Context = Native(
 				Requirement,
-
 				Constraints::Struct::default(),
-
 				vec![Type::Enum::IPC, Type::Enum::gRPC],
 			);
 
@@ -258,9 +244,7 @@ pub mod Admission {
 
 			let Context = Context::Struct::New(
 				Info::Struct::New(Platform::Enum::Browser, true, false, None),
-
 				Requirement,
-
 				Constraints::Struct::default(),
 			)
 			.WithAvailableTransports(vec![Type::Enum::WASM, Type::Enum::gRPC]);
@@ -280,9 +264,7 @@ pub mod Admission {
 
 			let Context = Native(
 				Requirement,
-
 				Constraints::Struct::default(),
-
 				vec![Type::Enum::IPC, Type::Enum::gRPC],
 			);
 
@@ -295,7 +277,6 @@ pub mod Admission {
 
 /// Selection strategy for automatic transport selection.
 pub struct Struct {
-
 	/// Environment detector for auto-selection
 	EnvironmentDetector:Box<dyn Type::Detector::Trait + Send + Sync>,
 
@@ -304,7 +285,6 @@ pub struct Struct {
 }
 
 impl Struct {
-
 	/// Creates a new `TransportSelector` with default settings.
 	pub fn New() -> Self {
 		Self {
@@ -397,7 +377,6 @@ impl Struct {
 		let mut Score = 0.0;
 
 		match self.PriorityOrder.iter().position(|Kind| *Kind == TransportKind)
-
 		{
 			Some(Position) => {
 				Score += (self.PriorityOrder.len() - Position) as f64 * 10.0;
@@ -485,7 +464,6 @@ impl Struct {
 }
 
 impl Default for Struct {
-
 	fn default() -> Self { Self::New() }
 }
 
@@ -504,7 +482,6 @@ mod Test {
 	//! - Test-only; scores are not pinned, only the selected kind.
 
 	use super::Struct;
-
 	use crate::Transport::{
 		Context,
 		Environment::{Constraints, Info, Platform, Requirement},
@@ -515,9 +492,7 @@ mod Test {
 	fn Native(Requirement:Requirement::Struct) -> Context::Struct {
 		Context::Struct::New(
 			Info::Struct::New(Platform::Enum::MacOS, false, true, None),
-
 			Requirement,
-
 			Constraints::Struct::default(),
 		)
 		.WithAvailableTransports(vec![Type::Enum::IPC, Type::Enum::gRPC])
@@ -559,9 +534,7 @@ mod Test {
 
 		let Context = Context::Struct::New(
 			Info::Struct::New(Platform::Enum::MacOS, false, true, None),
-
 			Requirement::Struct::default(),
-
 			Constraints,
 		)
 		.WithAvailableTransports(vec![Type::Enum::IPC, Type::Enum::gRPC]);

@@ -19,7 +19,6 @@
 use std::sync::Arc;
 
 use super::Provider;
-
 use crate::{Effect::Action, Error::Common};
 
 /// Creates an effect that, when executed, will store a secret in the host's
@@ -39,7 +38,6 @@ pub fn Fn(
 
 	Value:String,
 ) -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, ()> {
-
 	Action::Struct::New(Arc::new(move |Capability:Arc<dyn Provider::Trait>| {
 		let ExtensionIdentifierClone = ExtensionIdentifier.clone();
 

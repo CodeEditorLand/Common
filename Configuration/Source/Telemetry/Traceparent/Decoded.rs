@@ -14,7 +14,6 @@
 /// A decoded crossing-id pair.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Struct {
-
 	/// The trace ID from the header.
 	pub TraceID:String,
 

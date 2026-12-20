@@ -17,7 +17,6 @@ use super::Code;
 /// The retryable and non-retryable classifications are pinned.
 #[test]
 fn TestRetryableErrorCodes() {
-
 	assert!(Code::Enum::ConnectionFailed.IsRetryable());
 
 	assert!(Code::Enum::Timeout.IsRetryable());
@@ -32,10 +31,8 @@ fn TestRetryableErrorCodes() {
 /// The recommended delay for each retryable code and zero otherwise.
 #[test]
 fn TestErrorRecommendedDelays() {
-
 	assert_eq!(
 		Code::Enum::ConnectionFailed.RecommendedRetryDelayMilliseconds(),
-
 		1000
 	);
 
@@ -43,13 +40,11 @@ fn TestErrorRecommendedDelays() {
 
 	assert_eq!(
 		Code::Enum::RateLimited.RecommendedRetryDelayMilliseconds(),
-
 		2000
 	);
 
 	assert_eq!(
 		Code::Enum::InvalidRequest.RecommendedRetryDelayMilliseconds(),
-
 		0
 	);
 }

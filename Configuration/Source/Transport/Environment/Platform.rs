@@ -15,7 +15,6 @@
 /// Platform enumeration.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum Enum {
-
 	/// Windows.
 	Windows,
 
@@ -36,7 +35,6 @@ pub enum Enum {
 }
 
 impl Enum {
-
 	/// Gets the current platform.
 	pub fn Current() -> Self {
 		#[cfg(target_os = "windows")]

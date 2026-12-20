@@ -21,7 +21,6 @@ use super::Generator;
 pub struct Struct;
 
 impl Generator::Trait for Struct {
-
 	fn Now() -> super::Type {
 		SystemTime::now()
 			.duration_since(UNIX_EPOCH)

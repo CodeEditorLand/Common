@@ -27,7 +27,6 @@ use super::{
 	DTO::{InspectResult, Overrides},
 	Inspector,
 };
-
 use crate::{Effect::Action, Error::Common};
 
 /// Creates an effect that, when executed, will inspect a configuration key to
@@ -55,13 +54,9 @@ pub fn Fn(
 	OverridesValue:Value,
 ) -> Action::Struct<
 	Arc<dyn Inspector::Trait>,
-
 	Common::Enum,
-
 	Option<InspectResult::Struct>,
-
 > {
-
 	Action::Struct::New(Arc::new(
 		move |Capability:Arc<dyn Inspector::Trait>| {
 			let KeyClone = Key.clone();
@@ -78,7 +73,6 @@ pub fn Fn(
 
 						Reason:format!(
 							"Failed to parse Overrides::Struct: {}",
-
 							Error
 						),
 					}

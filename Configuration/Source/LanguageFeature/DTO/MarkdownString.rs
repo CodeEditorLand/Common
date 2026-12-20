@@ -16,7 +16,6 @@
 use std::collections::HashMap;
 
 use serde::{Deserialize, Serialize};
-
 use serde_json::Value;
 
 /// A serializable struct that represents a string containing markdown. It can
@@ -25,7 +24,6 @@ use serde_json::Value;
 #[derive(Serialize, Deserialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
-
 	/// The markdown string content.
 	pub Value:String,
 

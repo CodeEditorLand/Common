@@ -51,7 +51,6 @@ fn Payload(
 
 	Tier:&str,
 ) -> String {
-
 	let AttributesJSON:Vec<serde_json::Value> = Attributes
 		.iter()
 		.map(|(Key, Value)| {
@@ -110,7 +109,6 @@ fn Payload(
 /// * `EndNano` - Wall-clock end timestamp in nanoseconds.
 /// * `Attributes` - Key-value pairs of span attributes.
 pub fn Fn(Name:&str, StartNano:u64, EndNano:u64, Attributes:&[(&str, &str)]) {
-
 	if !Allowed::OTLP::Fn() {
 		return;
 	}
@@ -177,7 +175,6 @@ mod Test {
 
 		assert_eq!(
 			Span["attributes"][0]["value"]["stringValue"],
-
 			"value\nline"
 		);
 	}

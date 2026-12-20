@@ -17,7 +17,6 @@
 use std::sync::Arc;
 
 use super::Provider;
-
 use crate::{Effect::Action, Error::Common};
 
 /// Builds an effect that retrieves the display name of the current workspace
@@ -27,9 +26,7 @@ use crate::{Effect::Action, Error::Common};
 /// An `Action::Struct` that resolves with an `Option<String>` containing the
 /// workspace name.
 pub fn Fn()
-
 -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, Option<String>> {
-
 	Action::Struct::New(Arc::new(move |Capability:Arc<dyn Provider::Trait>| {
 		Box::pin(async move { Capability.GetWorkSpaceName().await })
 	}))

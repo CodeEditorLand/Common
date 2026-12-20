@@ -17,7 +17,6 @@
 //!   consumes it read-only.
 
 use serde::{Deserialize, Serialize};
-
 use serde_json::Value;
 
 /// A serializable struct that represents the initial configuration data
@@ -29,7 +28,6 @@ use serde_json::Value;
 #[derive(Serialize, Deserialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
-
 	/// The final, merged configuration values after applying all scopes in the
 	/// correct order of precedence. This is the "effective" configuration.
 	pub Effective:Value,

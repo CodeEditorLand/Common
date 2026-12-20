@@ -21,11 +21,9 @@
 use std::sync::Arc;
 
 use serde_json::Value;
-
 use url::Url;
 
 use super::Provider;
-
 use crate::{Effect::Action, Error::Common};
 
 /// Builds an effect that searches the workspace for files matching include and
@@ -54,7 +52,6 @@ pub fn Fn(
 
 	FollowSymlinks:bool,
 ) -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, Vec<Url>> {
-
 	Action::Struct::New(Arc::new(move |Capability:Arc<dyn Provider::Trait>| {
 		let IncludeClone = IncludePatternDTO.clone();
 
@@ -64,13 +61,9 @@ pub fn Fn(
 			Capability
 				.FindFilesInWorkSpace(
 					IncludeClone,
-
 					ExcludeClone,
-
 					MaxResults,
-
 					UseIgnoreFiles,
-
 					FollowSymlinks,
 				)
 				.await

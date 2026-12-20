@@ -15,7 +15,6 @@
 /// Retry strategy selector.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Enum {
-
 	/// No retries.
 	None,
 

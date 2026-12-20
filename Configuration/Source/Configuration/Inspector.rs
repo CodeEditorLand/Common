@@ -20,7 +20,6 @@
 use async_trait::async_trait;
 
 use super::DTO::{InspectResult, Overrides};
-
 use crate::{Environment, Error::Common};
 
 /// An abstract service contract for an environment component that can inspect
@@ -32,7 +31,6 @@ use crate::{Environment, Error::Common};
 /// see inherited values.
 #[async_trait]
 pub trait Trait: Environment::Trait + Send + Sync {
-
 	/// Inspects a configuration key to get its value from all relevant scopes.
 	///
 	/// # Parameters

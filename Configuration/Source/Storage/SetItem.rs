@@ -26,7 +26,6 @@ use std::sync::Arc;
 use serde_json::Value;
 
 use super::Provider;
-
 use crate::{Effect::Action, Error::Common};
 
 /// Creates an effect that, when executed, will set or update an item in either
@@ -53,7 +52,6 @@ pub fn Fn(
 
 	ValueToSet:Value,
 ) -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, ()> {
-
 	Action::Struct::New(Arc::new(move |Capability:Arc<dyn Provider::Trait>| {
 		let TargetObjectClone = TargetObjectValue.clone();
 

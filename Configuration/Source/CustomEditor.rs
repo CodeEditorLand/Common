@@ -22,9 +22,7 @@
 //!   validate `OptionsValue` or URI ownership; implementations own them.
 
 use async_trait::async_trait;
-
 use serde_json::Value;
-
 use url::Url;
 
 use crate::{Environment, Error::Common};
@@ -33,7 +31,6 @@ use crate::{Environment, Error::Common};
 /// the registration and resolution of custom, Webview-based editors.
 #[async_trait]
 pub trait Trait: Environment::Trait + Send + Sync {
-
 	/// Registers a new custom editor provider from an extension.
 	///
 	/// # Parameters

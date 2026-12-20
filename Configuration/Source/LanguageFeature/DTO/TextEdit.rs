@@ -20,7 +20,6 @@ use super::Range;
 #[derive(Serialize, Deserialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
-
 	/// The range of text to be replaced.
 	pub Range:Range::Struct,
 

@@ -16,7 +16,6 @@
 //!   owns creation validation.
 
 use serde::{Deserialize, Serialize};
-
 use url::Url;
 
 use crate::Utility::URLSerializationHelper;
@@ -25,7 +24,6 @@ use crate::Utility::URLSerializationHelper;
 #[derive(Serialize, Deserialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
-
 	/// The unique identifier for this source control provider.
 	#[serde(rename = "id")]
 	pub ID:String,

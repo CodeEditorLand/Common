@@ -23,7 +23,6 @@ use std::sync::Arc;
 use serde_json::Value;
 
 use super::{DTO::Severity, Provider};
-
 use crate::{Effect::Action, Error::Common};
 
 /// Builds an effect that shows a message through `Provider::Trait` and resolves
@@ -46,7 +45,6 @@ pub fn Fn(
 
 	OptionsValue:Value,
 ) -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, Option<String>> {
-
 	Action::Struct::New(Arc::new(move |Provider:Arc<dyn Provider::Trait>| {
 		let MessageClone = Message.clone();
 

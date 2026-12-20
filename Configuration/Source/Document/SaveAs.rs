@@ -19,7 +19,6 @@ use std::sync::Arc;
 use url::Url;
 
 use super::Provider;
-
 use crate::{Effect::Action, Error::Common};
 
 /// Creates an effect that, when executed, will save a document to a new
@@ -39,7 +38,6 @@ pub fn Fn(
 
 	NewTargetURI:Option<Url>,
 ) -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, Option<Url>> {
-
 	Action::Struct::New(Arc::new(move |Capability:Arc<dyn Provider::Trait>| {
 		let OriginalURIClone = OriginalURI.clone();
 

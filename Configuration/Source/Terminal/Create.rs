@@ -24,7 +24,6 @@ use std::sync::Arc;
 use serde_json::Value;
 
 use super::Provider;
-
 use crate::{Effect::Action, Error::Common};
 
 /// Creates an effect that, when executed, will create a new terminal instance
@@ -45,7 +44,6 @@ use crate::{Effect::Action, Error::Common};
 pub fn Fn(
 	OptionsValue:Value,
 ) -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, Value> {
-
 	Action::Struct::New(Arc::new(move |Capability:Arc<dyn Provider::Trait>| {
 		let OptionsClone = OptionsValue.clone();
 

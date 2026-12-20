@@ -24,7 +24,6 @@
 
 /// Runtime telemetry configuration loaded from environment variables.
 pub struct Struct {
-
 	/// Master telemetry capture toggle, read from `Capture`; default `false`.
 	pub Capture:bool,
 
@@ -38,7 +37,6 @@ pub struct Struct {
 
 /// Reads one string variable, treating an unset or empty value as `Fallback`.
 fn ReadString(Key:&str, Fallback:&str) -> String {
-
 	std::env::var(Key)
 		.ok()
 		.filter(|V| !V.is_empty())
@@ -51,7 +49,6 @@ fn ReadString(Key:&str, Fallback:&str) -> String {
 /// recognised falsehood. An unrecognised value must never open a gate: a typo
 /// (`flase`) or an empty string is not consent.
 fn ParseBool(Value:&str) -> Option<bool> {
-
 	match Value.trim().to_ascii_lowercase().as_str() {
 		"true" | "1" | "on" | "yes" => Some(true),
 
@@ -64,7 +61,6 @@ fn ParseBool(Value:&str) -> Option<bool> {
 /// Reads one boolean switch: unset uses `Fallback`, a set value is parsed by
 /// `ParseBool`, and an unrecognised value reads as `false`.
 fn ReadBool(Key:&str, Fallback:bool) -> bool {
-
 	match std::env::var(Key) {
 		Ok(Value) => {
 			// Unreadable means disabled, not the fallback: an operator who set
@@ -79,7 +75,6 @@ fn ReadBool(Key:&str, Fallback:bool) -> bool {
 
 /// Reads telemetry configuration from environment variables at runtime.
 pub fn Fn() -> Struct {
-
 	Struct {
 		Capture:ReadBool("Capture", false),
 
@@ -102,9 +97,7 @@ mod Test {
 		for Value in ["true", "TRUE", "True", "1", "on", "yes", "  true  "] {
 			assert_eq!(
 				ParseBool(Value),
-
 				Some(true),
-
 				"{Value:?} should be true"
 			);
 		}
@@ -117,9 +110,7 @@ mod Test {
 		for Value in ["false", "FALSE", "0", "off", "no", " false "] {
 			assert_eq!(
 				ParseBool(Value),
-
 				Some(false),
-
 				"{Value:?} should be false"
 			);
 		}

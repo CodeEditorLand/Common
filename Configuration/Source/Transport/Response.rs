@@ -36,7 +36,6 @@ use super::{
 /// A unified response message that can be received over any transport.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Struct {
-
 	/// Correlation ID matching the request.
 	pub CorrelationIdentifier:Correlation::Type,
 
@@ -61,7 +60,6 @@ pub struct Struct {
 }
 
 impl Struct {
-
 	/// Creates a new successful response with the given correlation ID and
 	/// payload.
 	pub fn Success(
@@ -115,13 +113,11 @@ impl Struct {
 	) -> Self {
 		Self::Failure(
 			CorrelationIdentifier,
-
 			Error::Struct {
 				Code:TransportError.Code,
 				Details:HashMap::new(),
 				Message:TransportError.Message.clone(),
 			},
-
 			None,
 		)
 	}
@@ -175,7 +171,6 @@ impl Struct {
 
 		C!(Guard(
 			self.Success || self.Error.is_some(),
-
 			"error response must have error field".to_string()
 		));
 

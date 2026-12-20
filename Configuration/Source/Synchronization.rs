@@ -18,7 +18,6 @@
 //! - Does not define conflict resolution or retry.
 
 use async_trait::async_trait;
-
 use serde_json::Value;
 
 use crate::{Environment, Error::Common};
@@ -27,7 +26,6 @@ use crate::{Environment, Error::Common};
 /// synchronize user data with a remote storage backend.
 #[async_trait]
 pub trait Trait: Environment::Trait + Send + Sync {
-
 	/// Pushes the current local user data state to the remote sync service.
 	///
 	/// # Parameters

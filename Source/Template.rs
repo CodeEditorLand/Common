@@ -41,7 +41,6 @@ pub const Emoji:&str = "🧑🏻‍🏭";
 /// Renders this Element's index card: the emoji followed by a Markdown link
 /// whose bold label is `Model.Name` and whose target is `Model.URL`.
 pub fn Template(Model:&Model) -> impl View + use<'_> {
-
 	let cx = Cx::new();
 
 	view! {

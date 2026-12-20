@@ -17,7 +17,6 @@
 //!   owns validation.
 
 use serde::{Deserialize, Serialize};
-
 use serde_json::Value;
 
 use crate::SourceControlManagement::DTO::InputBox;
@@ -26,7 +25,6 @@ use crate::SourceControlManagement::DTO::InputBox;
 #[derive(Serialize, Deserialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
-
 	/// The host-assigned handle that identifies this provider.
 	pub Handle:u32,
 

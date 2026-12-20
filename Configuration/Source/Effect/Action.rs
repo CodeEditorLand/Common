@@ -61,13 +61,9 @@ pub mod Once {
 					) -> Pin<
 						Box<
 							dyn Future<Output = Result<TOutput, TError>> + Send,
-
 						>,
-
 					> + Send,
-
 			>,
-
 		>,
 	}
 
@@ -81,11 +77,8 @@ pub mod Once {
 					) -> Pin<
 						Box<
 							dyn Future<Output = Result<TOutput, TError>> + Send,
-
 						>,
-
 					> + Send,
-
 			>,
 		) -> Self {
 			Self { Function:Some(Function) }
@@ -192,23 +185,19 @@ pub mod Once {
 /// * `TError`: The error type that the effect's operation can return.
 /// * `TOutput`: The success output type of the effect's operation.
 pub struct Struct<TCapability, TError, TOutput> {
-
 	/// The wrapped asynchronous function. It is stored in an `Arc` to make the
 	/// struct itself cheap to clone.
 	pub Function: Arc<
 		dyn Fn(
 				TCapability,
 			)
-
 				-> Pin<Box<dyn Future<Output = Result<TOutput, TError>> + Send>>
 			+ Send
 			+ Sync,
-
 	>,
 }
 
 impl<TCapability, TError, TOutput> Struct<TCapability, TError, TOutput> {
-
 	/// Creates a new action from a given function closure.
 	pub fn New(
 		Function:Arc<
@@ -216,10 +205,8 @@ impl<TCapability, TError, TOutput> Struct<TCapability, TError, TOutput> {
 					TCapability,
 				) -> Pin<
 					Box<dyn Future<Output = Result<TOutput, TError>> + Send>,
-
 				> + Send
 				+ Sync,
-
 		>,
 	) -> Self {
 		Self { Function }
@@ -249,13 +236,9 @@ impl<TCapability, TError, TOutput> Struct<TCapability, TError, TOutput> {
 	) -> Struct<TCapability, TError, TNewOutput>
 	where
 		TCapability: 'static + Send,
-
 		TError: 'static,
-
 		TOutput: 'static + Send,
-
 		TNewOutput: 'static,
-
 		F: Fn(TOutput) -> TNewOutput + Send + Sync + 'static + Copy, {
 		Struct::New(Arc::new(move |Capability| {
 			let Function = self.Function.clone();
@@ -272,7 +255,6 @@ impl<TCapability, TError, TOutput> Struct<TCapability, TError, TOutput> {
 impl<TCapability, TError, TOutput> Clone
 	for Struct<TCapability, TError, TOutput>
 {
-
 	/// Clones the action. This is a cheap operation as it only clones the
 	/// `Arc` pointer to the underlying function.
 	fn clone(&self) -> Self { Struct { Function:Arc::clone(&self.Function) } }

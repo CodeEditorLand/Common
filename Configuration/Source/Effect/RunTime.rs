@@ -25,7 +25,6 @@ use std::sync::Arc;
 use async_trait::async_trait;
 
 use super::Action;
-
 use crate::{
 	Environment::{Has, Requires},
 	Error::Common,
@@ -34,7 +33,6 @@ use crate::{
 /// The core trait for any runtime capable of executing actions.
 #[async_trait]
 pub trait Trait: Has::Trait + Send + Sync + 'static {
-
 	/// Executes an effect using the environment provided by the runtime.
 	///
 	/// The runtime is responsible for acquiring the necessary capability from
@@ -50,11 +48,8 @@ pub trait Trait: Has::Trait + Send + Sync + 'static {
 	) -> Result<TOutput, TError>
 	where
 		TCapabilityProvider: ?Sized + Send + Sync + 'static,
-
 		Self::EnvironmentType: Requires::Trait<TCapabilityProvider>,
-
 		TError: From<Common::Enum> + Send + Sync + 'static,
-
 		TOutput: Send + Sync + 'static;
 }
 
@@ -62,7 +57,6 @@ pub trait Trait: Has::Trait + Send + Sync + 'static {
 /// used as a runtime.
 #[async_trait]
 impl<TRunTime:Trait> Trait for Arc<TRunTime> {
-
 	/// Delegates to the wrapped runtime's `Run`.
 	///
 	/// # Errors
@@ -75,11 +69,8 @@ impl<TRunTime:Trait> Trait for Arc<TRunTime> {
 	) -> Result<TOutput, TError>
 	where
 		TCapabilityProvider: ?Sized + Send + Sync + 'static,
-
 		Self::EnvironmentType: Requires::Trait<TCapabilityProvider>,
-
 		TError: From<Common::Enum> + Send + Sync + 'static,
-
 		TOutput: Send + Sync + 'static, {
 		(**self).Run(Effect).await
 	}

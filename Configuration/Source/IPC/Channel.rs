@@ -700,10 +700,20 @@ DefineChannels! {
 	WindowSetTitle                                => "window:setTitle",
 
 	WorkspaceOpenTextDocument                     => "workspace:openTextDocument",
+
+	// --- Real Mountain handlers (burned down from the inert stub table) ---
+	KeyboardLayoutGetData                         => "keyboardLayout:getKeyboardLayoutData",
+
+	ExternalTerminalGetDefaultForPlatforms        => "externalTerminal:getDefaultTerminalForPlatforms",
+
+	SignSign                                      => "sign:sign",
+
+	SignCreateNewMessage                          => "sign:createNewMessage",
+
+	SignValidate                                  => "sign:validate",
 }
 
 impl Enum {
-
 	/// Echo scheduler lane for this channel: `High` for direct user action,
 	/// `Low` for background work, `Normal` otherwise.
 	pub fn Priority(&self) -> Priority::Enum {
@@ -805,7 +815,6 @@ mod Test {
 	use std::str::FromStr;
 
 	use super::{Enum, Priority};
-
 	use crate::IPC::TypeScriptRegistry::{
 		Compare,
 		CompareAliased,
@@ -887,9 +896,7 @@ mod Test {
 		for Variant in Enum::All() {
 			assert!(
 				Seen.insert(Variant.AsStr()),
-
 				"duplicate wire: {}",
-
 				Variant.AsStr()
 			);
 		}
@@ -941,7 +948,6 @@ export default {
 
 		let Expected = vec![
 			("A".to_string(), "wire:a".to_string()),
-
 			("B".to_string(), "wire:b".to_string()),
 		];
 
@@ -981,13 +987,11 @@ export default {
 
 		let Expected = vec![(
 			"LanguagesGetEncodedLanguageID".to_string(),
-
 			"languages:getEncodedLanguageId".to_string(),
 		)];
 
 		assert_eq!(
 			CompareAliasedSource(Fixture, &Expected, Aliases),
-
 			Outcome::Agree
 		);
 
@@ -995,13 +999,11 @@ export default {
 			Outcome::Drift(Drift) => {
 				assert_eq!(
 					Drift.OnlyInRust,
-
 					vec!["LanguagesGetEncodedLanguageID"]
 				);
 
 				assert_eq!(
 					Drift.OnlyInTypeScript,
-
 					vec!["LanguagesGetEncodedLanguageId"]
 				);
 			},
@@ -1074,11 +1076,8 @@ export default {
 
 		assert_eq!(
 			Wires,
-
 			vec!["live:channel".to_string()],
-
 			"a comment contributed a phantom channel: {:?}",
-
 			Wires
 		);
 	}
@@ -1141,11 +1140,9 @@ export default {
 				.chars()
 				.next()
 				.is_some_and(|First| First.is_ascii_lowercase())
-
 				&& Prefix.chars().all(|Each| Each.is_ascii_alphanumeric());
 
 			let MethodOk = !Method.is_empty()
-
 				&& Method
 					.chars()
 					.all(|Each| Each.is_ascii_alphanumeric() || Each == '_');
@@ -1165,9 +1162,7 @@ export default {
 
 		assert!(
 			Missing.is_empty(),
-
 			"Mountain dispatches wires missing from Channel.rs: {:?}",
-
 			Missing
 		);
 	}
@@ -1225,17 +1220,11 @@ pub mod Route {
 	/// Channel ids whose Mountain wire prefix differs from the channel id.
 	pub const Alias:&[(&str, &str)] = &[
 		("localFilesystem", "file"),
-
 		("localFileSystem", "file"),
-
 		("localGit", "git"),
-
 		("extensionManagement", "extensions"),
-
 		("extensionGallery", "extensions"),
-
 		("browserViewGroup", "browserView"),
-
 		("watcher", "file"),
 	];
 
@@ -1270,7 +1259,6 @@ mod route_tests {
 
 			assert!(
 				Text.contains(&Row),
-
 				"route alias {Channel} -> {Prefix} missing from \
 				 ChannelRouteMap.ts"
 			);
@@ -1281,7 +1269,6 @@ mod route_tests {
 
 			assert!(
 				Text.contains(&Row),
-
 				"route predicate prefix {Prefix} missing from \
 				 ChannelRouteMap.ts"
 			);

@@ -31,7 +31,6 @@ use super::Type;
 /// Global transport configuration.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Struct {
-
 	/// Default timeout for requests that don't specify one.
 	pub DefaultTimeout:Duration,
 
@@ -78,7 +77,6 @@ pub struct Struct {
 }
 
 impl Default for Struct {
-
 	fn default() -> Self {
 		Self {
 			AllowedTransports:Vec::new(),
@@ -111,7 +109,6 @@ impl Default for Struct {
 }
 
 impl Struct {
-
 	/// Creates a new `Struct` with default values.
 	pub fn New() -> Self { Self::default() }
 
@@ -360,13 +357,11 @@ mod Test {
 
 		assert_eq!(
 			Configuration.EffectiveTimeout(None),
-
 			Duration::from_secs(30)
 		);
 
 		assert_eq!(
 			Configuration.EffectiveTimeout(Some(5000)),
-
 			Duration::from_millis(5000)
 		);
 	}
@@ -382,25 +377,21 @@ mod Test {
 
 		assert_eq!(
 			Configuration.EffectiveRetryDelay(0),
-
 			Duration::from_millis(100)
 		);
 
 		assert_eq!(
 			Configuration.EffectiveRetryDelay(1),
-
 			Duration::from_millis(200)
 		);
 
 		assert_eq!(
 			Configuration.EffectiveRetryDelay(2),
-
 			Duration::from_millis(400)
 		);
 
 		assert_eq!(
 			Configuration.EffectiveRetryDelay(10),
-
 			Duration::from_secs(10)
 		);
 	}
@@ -422,14 +413,12 @@ mod Test {
 
 				assert!(
 					Delay <= Maximum,
-
 					"attempt {Attempt} produced {Delay:?} above the \
 					 {Maximum:?} cap"
 				);
 
 				assert!(
 					!Delay.is_zero(),
-
 					"attempt {Attempt} produced a zero delay"
 				);
 			}
@@ -447,7 +436,6 @@ mod Test {
 
 		assert_eq!(
 			Configuration.EffectiveRetryDelay(0),
-
 			Duration::from_secs(2)
 		);
 	}

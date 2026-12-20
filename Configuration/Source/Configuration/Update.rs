@@ -31,7 +31,6 @@ use super::{
 	DTO::{Overrides, Target},
 	Provider,
 };
-
 use crate::{Effect::Action, Error::Common};
 
 /// Creates an effect that, when executed, will update a configuration value at
@@ -65,7 +64,6 @@ pub fn Fn(
 
 	ScopeToLanguage:Option<bool>,
 ) -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, ()> {
-
 	Action::Struct::New(Arc::new(move |Capability:Arc<dyn Provider::Trait>| {
 		let KeyClone = Key.clone();
 
@@ -85,7 +83,6 @@ pub fn Fn(
 
 					Reason:format!(
 						"Failed to parse Target::Enum from u32 {}: {}",
-
 						TargetAsU32, Error
 					),
 				}
@@ -100,7 +97,6 @@ pub fn Fn(
 
 					Reason:format!(
 						"Failed to parse Overrides::Struct: {}",
-
 						Error
 					),
 				}
@@ -109,13 +105,9 @@ pub fn Fn(
 			Capability
 				.UpdateConfigurationValue(
 					KeyClone,
-
 					ValueToSetClone,
-
 					TargetParsed,
-
 					OverridesParsed,
-
 					ScopeToLanguageClone,
 				)
 				.await

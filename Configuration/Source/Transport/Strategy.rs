@@ -28,7 +28,6 @@ use super::{Config, Error, Request, Response, Type::Enum};
 /// transport-agnostic.
 #[async_trait]
 pub trait Trait: Send + Sync {
-
 	/// Establishes a connection to the transport endpoint.
 	async fn Connect(&mut self) -> Result<(), Error::Struct>;
 
@@ -54,9 +53,7 @@ pub trait Trait: Send + Sync {
 		&self,
 	) -> std::result::Result<
 		futures::stream::BoxStream<'static, Response::Struct>,
-
 		Error::Struct,
-
 	>;
 
 	/// Checks if the transport is currently connected.

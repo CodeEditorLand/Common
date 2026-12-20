@@ -13,7 +13,6 @@
 /// Performance requirement level, ordered `Low` through `Critical`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 pub enum Enum {
-
 	/// Low performance requirement.
 	Low = 1,
 

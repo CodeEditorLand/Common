@@ -17,7 +17,6 @@
 use std::{path::PathBuf, sync::Arc};
 
 use super::{DTO::Type, Reader};
-
 use crate::{Effect::Action, Error::Common};
 
 /// Builds an effect that reads the entries of the directory at `Path` through
@@ -31,13 +30,9 @@ pub fn Fn(
 	Path:PathBuf,
 ) -> Action::Struct<
 	Arc<dyn Reader::Trait>,
-
 	Common::Enum,
-
 	Vec<(String, Type::Enum)>,
-
 > {
-
 	Action::Struct::New(Arc::new(move |Reader:Arc<dyn Reader::Trait>| {
 		let PathClone = Path.clone();
 

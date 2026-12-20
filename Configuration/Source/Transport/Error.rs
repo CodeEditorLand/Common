@@ -30,7 +30,6 @@ use super::Strategy::Code;
 /// Unified transport error.
 #[derive(Debug)]
 pub struct Struct {
-
 	/// Error code indicating the type of failure.
 	pub Code:Code::Enum,
 
@@ -57,7 +56,6 @@ pub struct Struct {
 }
 
 impl Struct {
-
 	/// Creates a new transport error with the given code and message.
 	pub fn New(Code:Code::Enum, Message:impl Into<String>) -> Self {
 		Self {
@@ -155,7 +153,6 @@ impl Struct {
 			Some(CorrelationIdentifier) => {
 				MessageText.Text(&format!(
 					" (correlation_id: {})",
-
 					CorrelationIdentifier
 				));
 			},
@@ -195,7 +192,6 @@ impl Struct {
 }
 
 impl Clone for Struct {
-
 	fn clone(&self) -> Self {
 		Self {
 			Code:self.Code,
@@ -218,7 +214,6 @@ impl Clone for Struct {
 }
 
 impl PartialEq for Struct {
-
 	fn eq(&self, Other:&Self) -> bool {
 		self.Code == Other.Code
 			&& self.Message == Other.Message
@@ -233,14 +228,12 @@ impl PartialEq for Struct {
 impl Eq for Struct {}
 
 impl fmt::Display for Struct {
-
 	fn fmt(&self, Formatter:&mut fmt::Formatter<'_>) -> fmt::Result {
 		write!(Formatter, "{}", self.FullMessage())
 	}
 }
 
 impl std::error::Error for Struct {
-
 	fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
 		self.Source
 			.as_ref()
@@ -250,7 +243,6 @@ impl std::error::Error for Struct {
 
 /// Convenience constructors for common transport errors.
 impl Struct {
-
 	/// Connection error: failed to connect or lost connection.
 	pub fn Connection(Message:impl Into<String>) -> Self {
 		Self::New(Code::Enum::ConnectionFailed, Message)
@@ -294,13 +286,11 @@ impl Struct {
 			Self::New(Code::Enum::RateLimited, "Rate limit exceeded")
 				.WithContext(
 					"retry_after_ms",
-
 					&RetryAfterMilliseconds.to_string(),
 				);
 
 		Error.Context.insert(
 			"retry_after".to_string(),
-
 			format!("{}ms", RetryAfterMilliseconds),
 		);
 
@@ -311,7 +301,6 @@ impl Struct {
 	pub fn MessageTooLarge(Size:usize, MaximumSize:usize) -> Self {
 		Self::New(
 			Code::Enum::MessageTooLarge,
-
 			format!("Message size {} exceeds maximum {}", Size, MaximumSize),
 		)
 		.WithContext("size", &Size.to_string())
@@ -369,7 +358,6 @@ mod Test {
 
 		assert_eq!(
 			Error.Context.get("endpoint"),
-
 			Some(&"localhost:50051".to_string())
 		);
 	}

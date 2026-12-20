@@ -22,7 +22,6 @@
 //! - Does not prescribe storage or ordering for the returned entries.
 
 use async_trait::async_trait;
-
 use serde_json::Value;
 
 use crate::{Environment, Error::Common};
@@ -35,7 +34,6 @@ use crate::{Environment, Error::Common};
 /// "typescript-linter") and associated with specific resource URIs.
 #[async_trait]
 pub trait Trait: Environment::Trait + Send + Sync {
-
 	/// Sets or updates diagnostics for multiple resources from a specific
 	/// owner.
 	///
