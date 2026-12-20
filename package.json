@@ -20,7 +20,7 @@
 	"private": false,
 	"scripts": {
 		"prepublishOnly": "Build 'Configuration/Source/**/*.ts'",
-		"test": "vitest run",
+		"test": "vitest --run",
 		"type-check": "tsc --noEmit -p tsconfig.check.json"
 	},
 	"devDependencies": {
