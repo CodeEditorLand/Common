@@ -1,72 +1,32 @@
-//! # Telemetry::Capture::Event: emit a named PostHog event
+//! # Telemetry::Capture::Event: emit a named OTLP span
 //!
 //! ## Contract
 //!
-//! - `Fn(EventName, Properties)`: sends `EventName` to the PostHog client with
-//!   the six Land identity properties (`$app`, `$app_version`, `$build_mode`,
-//!   `$component`, `$tier`, `$lib`) plus the caller's `Properties`.
-//! - `MUST NOT` send when `Allowed::PostHog::Fn()` is `false` or
-//!   `Client::Static` is unset (mechanism: early `return` and `let ... else`
-//!   via `C!`).
-//! - `MUST` fall back to the tier `common` when `Client::TierStatic` is unset
-//!   (mechanism: `unwrap_or("common")`).
+//! - `Fn(EventName, Properties)`: emits `EventName` as an OTLP span through
+//!   `EmitOTLPSpan::Span::Fn` with the caller's `Properties` as string
+//!   attributes.
+//! - `MUST NOT` emit when `Allowed::OTLP::Fn()` is `false` (mechanism:
+//!   `EmitOTLPSpan::Span::Fn` early return).
 //!
 //! ## Limits
 //!
-//! - The `$app`, `$app_version`, `$build_mode` and `$lib` values are fixed
-//!   literals (`fiddee`, `0.0.1`, `debug`, `land-common-telemetry`), not read
-//!   from the caller or `CARGO_PKG_VERSION`.
-//! - Ignores a rejected property: the `insert_prop` return value is discarded,
-//!   and so is `capture`'s.
 //! - `Properties` values are strings only.
+//! - Fire-and-forget: no delivery guarantee and no result returned.
+//! - A zero-duration span is emitted (start and end read back-to-back).
 
-use crate::Telemetry::{Allowed, Client, DistinctID};
+use crate::Telemetry::EmitOTLPSpan;
 
-/// Captures a named PostHog event with standard Land identity properties.
-///
-/// Automatically stamps every event with `$app`, `$app_version`,
-/// `$build_mode`, `$component`, `$tier`, and `$lib`. Respects the
-/// `Allowed::PostHog::Fn()` gate - this is a no-op when telemetry is disabled.
+/// Captures a named event as an OTLP span.
 ///
 /// # Parameters
-/// * `EventName` - The name of the event to emit (e.g.,
-///   `"land:echo:session:start"`).
-/// * `Properties` - Optional key-value pairs of additional event properties.
+/// * `EventName` - The span name (e.g., `"land:echo:session:start"`).
+/// * `Properties` - Optional key-value pairs of additional span attributes.
 pub fn Fn(EventName:&str, Properties:Option<Vec<(&str, &str)>>) {
-	if !Allowed::PostHog::Fn() {
-		return;
-	}
+	let Attributes:Vec<(&str, &str)> = Properties.unwrap_or_default();
 
-	let C = C!(Let_Some(Client::Static.get(), C, {
-		return;
-	}));
+	let Start = EmitOTLPSpan::Now::Fn();
 
-	let TierStr =
-		Client::TierStatic.get().map(|T| T.AsStr()).unwrap_or("common");
+	let End = EmitOTLPSpan::Now::Fn();
 
-	let mut Event = posthog_rs::Event::new(EventName, &DistinctID::Fn());
-
-	let _ = Event.insert_prop("$app", "fiddee");
-
-	let _ = Event.insert_prop("$app_version", "0.0.1");
-
-	let _ = Event.insert_prop("$build_mode", "debug");
-
-	let _ = Event.insert_prop("$component", TierStr);
-
-	let _ = Event.insert_prop("$tier", TierStr);
-
-	let _ = Event.insert_prop("$lib", "land-common-telemetry");
-
-	match Properties {
-		Some(Props) => {
-			for (Key, Value) in Props {
-				let _ = Event.insert_prop(Key, Value);
-			}
-		},
-
-		None => {},
-	}
-
-	let _ = C.capture(Event);
+	EmitOTLPSpan::Span::Fn(EventName, Start, End, &Attributes);
 }

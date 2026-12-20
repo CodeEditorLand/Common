@@ -10,7 +10,7 @@
 //! ## Limits
 //!
 //! - Does not re-read the environment after the first call: a later change to
-//!   `Capture`, `Emit`, `Report` or `Key` is ignored.
+//!   `Capture`, `Emit` or `Pipe` is ignored.
 //!
 //! Implementation detail: `Static` is the one-slot cache used by `Fn` alone.
 

@@ -28,10 +28,8 @@ log = { workspace = true }
 tokio = { workspace = true, features = ["full"] }
 rand = { workspace = true }
 
-# Shared dual-pipe telemetry (PostHog + OTLP). Sidecars import via
-# `Common::Telemetry::*`; Mountain keeps its own compile-time-baked
-# plugin in `Binary/Build/PostHogPlugin/*` for release tree-shake.
-posthog-rs = { workspace = true }
+# Shared OTLP telemetry. Sidecars import via `Common::Telemetry::*`;
+# Mountain keeps compile-time constants in `Binary/Build/Telemetry/*`.
 
 [dev-dependencies]
 bbtree = { workspace = true }

@@ -140,9 +140,9 @@ pub mod Workspace;
 pub mod Transport;
 
 // --- Telemetry ---
-/// Shared dual-pipe (PostHog + OTLP) emit module. Used by every Rust
-/// sidecar (Air, Echo, Rest, Grove, Mist, SideCar). Mountain keeps its
-/// own compile-time-baked plugin under `Binary/Build/PostHogPlugin/*`.
+/// Shared OTLP emit module. Used by every Rust sidecar (Air, Echo,
+/// Rest, Grove, Mist, SideCar). Mountain keeps its own compile-time
+/// constants under `Binary/Build/Telemetry/*`.
 pub mod Telemetry;
 
 /// Compile-time location of the Common crate (`Root`, `Source`).

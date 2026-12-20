@@ -33,16 +33,6 @@ pub const Table:&[(&str, &str, &str, &str)] = &[
 	("__TRACK_DISPOSABLES__", "NODE_ENV", "production", "Dev"),
 	// The build id the service worker cache names.
 	("__INCREMENT__", "NODE_ENV", "production", "Build"),
-	// PostHog telemetry keys (`.env.Land.PostHog`).
-	("import.meta.env.Authorize", "Authorize", "", "Env"),
-	("import.meta.env.Beam", "Beam", "https://eu.i.posthog.com", "Env"),
-	("import.meta.env.Report", "Report", "true", "Env"),
-	("import.meta.env.Throttle", "Throttle", "5", "Env"),
-	("import.meta.env.Buffer", "Buffer", "3000", "Env"),
-	("import.meta.env.Batch", "Batch", "20", "Env"),
-	("import.meta.env.Replay", "Replay", "false", "Env"),
-	("import.meta.env.Ask", "Ask", "false", "Env"),
-	("import.meta.env.Brand", "Brand", "", "Env"),
 	// Render layer switch (Sky's Electron/BrowserProxy bootstrap).
 	("import.meta.env.Render", "Render", "true", "Env"),
 	// Telemetry kill switch and OTLP wiring shared with Mountain / Cocoon.

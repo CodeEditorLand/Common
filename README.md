@@ -94,8 +94,9 @@ It defines several things that the rest of the system depends on:
   disconnect, request, notification, streaming, capability and metrics
   operations without committing to a wire protocol. Concrete `gRPC`, `IPC`,
   `WASM` and `Mist` transports live in `Grove` 🌳.
-- **Telemetry** - `Telemetry/` is the shared dual-pipe `PostHog` + `OTLP`
-  surface consumed by all `Rust` sidecars.
+- **Telemetry** - `Telemetry/` is the shared `OTLP` telemetry surface consumed
+  by all `Rust` sidecars. `PostHog` is decommissioned; emission is
+  development-only and opt-in through `.env.Land.Telemetry`.
 - **Build defines** - `Build::Define::Table` is the esbuild/Vite define
   vocabulary mirrored into `Wind` 🍃's `Defines.ts` with `ResolveDefines`.
 - **TypeScript companions** - `Configuration/Source/*.ts` provides the
@@ -155,16 +156,19 @@ consistent and predictable everywhere.
 `Selector`, `Environment`, `Type`, `Registry`, `CircuitBreaker`, `Retry`,
 `Correlation` and `Timestamp`. Concrete implementations live in `Grove` 🌳.
 
-**Dual-Pipe Telemetry** - `Telemetry/` provides the shared `PostHog` + `OTLP`
-surface: `Capture`, `Client`, `Configuration`, `DistinctID`, `EmitOTLPSpan`,
-`Initialize`, `Allowed`, `Tier` and `Traceparent`. Capture functions are no-ops
-in release builds and respect `Capture=false` and per-pipe gates.
+**OTLP Telemetry** - `Telemetry/` provides the shared `OTLP` surface:
+`Capture`, `Client`, `Configuration`, `EmitOTLPSpan`, `Initialize`, `Allowed`,
+`Tier` and `Traceparent`. Capture functions are no-ops in release builds
+(`cfg!(debug_assertions)`) and respect `Capture=false` and the `Allowed` gates.
+Configuration comes from `.env.Land.Telemetry` (`Pipe`, `Emit`, `Capture`,
+`Trace`, `Record`).
 
 **Shared Build Define Vocabulary** - `Build/Define.rs` holds the
 `(Define, Env, Default, Kind)` table for `__DEV__`, `__TRACK_DISPOSABLES__`,
-`__INCREMENT__` and the PostHog environment keys. `Maintain Codegen Sync`
-mirrors it into `Element/Wind/Source/Configuration/Defines.ts` with the resolver
-the bundlers call.
+`__INCREMENT__` and the `OTLP` telemetry keys (`Pipe`, `Emit`, `Capture`,
+`Trace`, `Record`). `Maintain Codegen Sync` mirrors it into
+`Element/Wind/Source/Configuration/Defines.ts` with the resolver the bundlers
+call.
 
 **TypeScript Runtime Companions** - `Configuration/Source/Container.ts`,
 `EffectSmol.ts`, `PubSub.ts`, `Ref.ts`, `Result.ts` and `Errors.ts` replace
@@ -174,9 +178,9 @@ crypto and access helpers (`Access`, `Decrypt`, `Encrypt`, `Get`, `Put`,
 `Redirect`, `Response`, `Uint8ArrayFromObject`).
 
 **Minimal Dependencies** - The crate depends on `serde`, `serde_json`, `tokio`,
-`async-trait`, `thiserror`, `url`, `uuid`, `futures`, `anyhow`, `log`, `rand`
-and `posthog-rs`, plus the workspace substrates `Lexeme`, `Connective`,
-`Composite` and `Console`. It contains no `gRPC` server or transport
+`async-trait`, `thiserror`, `url`, `uuid`, `futures`, `anyhow`, `log` and `rand`,
+plus the workspace substrates `Lexeme`, `Connective`, `Compositional`,
+`Composite`, `Console` and `Hosted`. It contains no `gRPC` server or transport
 implementation; the `tauri` dependency exists only for the `From<tauri::Error>`
 conversion in `Error::Common::Enum`.
 
@@ -220,7 +224,7 @@ graph LR
         end
         subgraph INFRA["Infrastructure"]
             Transport["Transport::Strategy::Trait<br/>CircuitBreaker · Retry · Selector · Registry"]:::transport
-            Telemetry["Telemetry - PostHog + OTLP"]:::common
+            Telemetry["Telemetry - OTLP"]:::common
             Build["Build::Define::Table<br/>shared bundler defines"]:::common
             TS["TypeScript companions<br/>Container · EffectSmol · PubSub · Ref · Result"]:::common
         end
@@ -254,7 +258,7 @@ graph LR
 | `Mountain` ⛰️ → `Common` 🧩                  | Implements traits, consumes effects and DTOs | Primary consumer of all service definitions      |
 | `Grove` 🌳 → `Common` 🧩 transport layer     | Implements `Transport::Strategy::Trait`      | `gRPC`, `IPC`, `WASM` and `Mist` transports      |
 | `Air` 🪁 → `Common` 🧩 transport + telemetry | Uses `Transport` and `Telemetry` modules     | Background daemon communication                  |
-| Sidecars → `Common` 🧩 telemetry             | Consumes `PostHog` + `OTLP` emit surface     | Shared telemetry across all `Rust` sidecars      |
+| Sidecars → `Common` 🧩 telemetry             | Consumes the `OTLP` emit surface             | Shared telemetry across all `Rust` sidecars      |
 | `Wind` 🍃 / `Cocoon` 🦋 → `Common` 🧩        | Mirrors build defines and DTO contract       | Bundler define parity and IPC data compatibility |
 | `tests/` → `Common` 🧩                       | Runtime contract and assembly tests          | Fast, isolated unit and declaration tests        |
 
@@ -292,7 +296,7 @@ graph LR
 | StatusBar               | `Configuration/Source/StatusBar.rs` + `StatusBar/`                        | Status bar provider and entry DTO.                                                                                                                                                  |
 | Storage                 | `Configuration/Source/Storage.rs` + `Storage/`                            | `StorageProvider`, `GetStorageItem`, `SetStorageItem`.                                                                                                                              |
 | Synchronization         | `Configuration/Source/Synchronization.rs`                                 | Workspace synchronization provider contract.                                                                                                                                        |
-| Telemetry               | `Configuration/Source/Telemetry.rs` + `Telemetry/`                        | `Capture`, `Client`, `Configuration`, `DistinctID`, `EmitOTLPSpan`, `Initialize`, `Allowed`, `Tier`, `Traceparent`.                                                                 |
+| Telemetry               | `Configuration/Source/Telemetry.rs` + `Telemetry/`                        | `Capture`, `Client`, `Configuration`, `EmitOTLPSpan`, `Initialize`, `Allowed`, `Tier`, `Traceparent`.                                                                               |
 | Terminal                | `Configuration/Source/Terminal.rs` + `Terminal/`                          | `TerminalProvider` and `CreateTerminal`.                                                                                                                                            |
 | Testing                 | `Configuration/Source/Testing.rs`                                         | Test controller contract.                                                                                                                                                           |
 | Transport               | `Configuration/Source/Transport.rs` + `Transport/`                        | `Strategy::Trait`, request/response/error/config/context/selector/registry, circuit breaker, retry, correlation, timestamp, type detection.                                         |
@@ -341,7 +345,7 @@ Element/Common/
 │       ├── SourceControlManagement.rs + SourceControlManagement/
 │       ├── StatusBar.rs + StatusBar/
 │       ├── Storage.rs + Storage/
-│       ├── Telemetry.rs + Telemetry/          # Capture, Client, Configuration, DistinctID, ...
+│       ├── Telemetry.rs + Telemetry/          # Capture, Client, Configuration, EmitOTLPSpan, ...
 │       ├── Terminal.rs + Terminal/
 │       ├── Transport.rs + Transport/          # Strategy, CircuitBreaker, Retry, Selector, Registry
 │       ├── TreeView.rs + TreeView/
@@ -398,7 +402,7 @@ on it.
 | **Cocoon** 🦋   | Shares the DTO data contract vocabulary over IPC.                                                      |
 | **Wind** 🍃     | Mirrors `Build/Define.rs` into `Defines.ts` and consumes the shared service vocabulary.                |
 | **Air** 🪁      | Uses the `Transport` and `Telemetry` modules for daemon communication.                                 |
-| **Echo** 📣     | Consumes the shared `PostHog` + `OTLP` telemetry pipe.                                                 |
+| **Echo** 📣     | Consumes the shared `OTLP` telemetry pipe.                                                              |
 | **Sidecars**    | All `Rust` sidecars consume the shared telemetry pipe.                                                 |
 | **Tests**       | Mock trait providers and the `tests/` runtime contracts enable isolated unit testing.                  |
 
@@ -495,7 +499,6 @@ async fn SomeLogic(RunTime: Arc<impl RunTime::Trait>) -> Result<Vec<u8>, CommonE
 | `async-trait`                                     | Enables `async fn` in trait definitions                             |
 | `thiserror`                                       | Derive macro for `Error::Common::Enum`                              |
 | `url`, `uuid`, `futures`, `anyhow`, `log`, `rand` | Supporting types for URLs, IDs, streams, errors and logging         |
-| `posthog-rs`                                      | Shared `PostHog` telemetry client                                   |
 | `tauri`                                           | Supplies `tauri::Error` for the `Error::Common::Enum` conversion    |
 | `Lexeme`, `Connective`, `Composite`, `Console`    | Workspace substrates for lexemes, assembly, composition and logging |
 | `bbtree` (dev)                                    | Ordered map used by tests                                           |
@@ -529,7 +532,7 @@ Common is designed to be compatible with:
 | **Cocoon** 🦋   | Shares the DTO data contract vocabulary over IPC                                             |
 | **Wind** 🍃     | Mirrors `Build/Define.rs` into `Defines.ts` and shares service vocabulary                    |
 | **Air** 🪁      | Consumes `Transport` and `Telemetry` modules for daemon communication                        |
-| **Echo** 📣     | Consumes the shared `PostHog` + `OTLP` telemetry pipe                                        |
+| **Echo** 📣     | Consumes the shared `OTLP` telemetry pipe                                                     |
 | **Sidecars**    | All `Rust` sidecars consume the shared telemetry pipe                                        |
 | **Tests**       | Mock implementations and `vitest` / assembly tests enable isolated verification              |
 
@@ -550,7 +553,7 @@ Common is designed to be compatible with:
 - [Transport Contract](https://github.com/CodeEditorLand/Common/tree/Current/Configuration/Source/Transport/Strategy.rs) -
   `Transport::Strategy::Trait`
 - [Telemetry](https://github.com/CodeEditorLand/Common/tree/Current/Configuration/Source/Telemetry.rs) -
-  shared `PostHog` + `OTLP` surface
+  shared `OTLP` surface
 
 ---
 
@@ -566,7 +569,7 @@ Common is designed to be compatible with:
   [GitHub](https://github.com/CodeEditorLand/Mountain)
 - **Grove** 🌳 - `Rust`/`WASM` extension host and transport implementations -
   [GitHub](https://github.com/CodeEditorLand/Grove)
-- **Cocoon** 🦋 - `Node.js` extension-host sidecar -
+- **Cocoon** 🦋 - vanilla `VS Code` extension host, single-process -
   [GitHub](https://github.com/CodeEditorLand/Cocoon)
 - **Wind** 🍃 - service layer and shared build defines -
   [GitHub](https://github.com/CodeEditorLand/Wind)

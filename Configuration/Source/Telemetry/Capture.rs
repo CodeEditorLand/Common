@@ -1,4 +1,4 @@
-//! # Telemetry::Capture: the three PostHog capture shapes
+//! # Telemetry::Capture: the three OTLP capture shapes
 //!
 //! ## Contract
 //!
@@ -8,14 +8,14 @@
 //!
 //! ## Limits
 //!
-//! - Nothing at this level: declaration file; `Capture::Event` owns the send
-//!   and the gate, `Capture::Error` and `Capture::Session` build their event
-//!   names and properties.
+//! - Nothing at this level: declaration file; `Capture::Event` owns the emit
+//!   and the gate, `Capture::Error` and `Capture::Session` build their span
+//!   names and attributes.
 
 /// Emit `land:<tier>:error`.
 pub mod Error;
 
-/// Emit a named event with the standard identity properties.
+/// Emit a named span with the caller's attributes.
 pub mod Event;
 
 /// Emit `land:<tier>:session:start`.

@@ -2,9 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn() -> Struct`: reads the seven environment variables `Authorize`
-//!   (`Key`), `Beam` (`Host`), `Brand`, `Report`, `Capture`, `Pipe` and `Emit`
-//!   so the names and defaults live in one place.
+//! - `Fn() -> Struct`: reads the three environment variables `Capture`,
+//!   `Emit` and `Pipe` so the names and defaults live in one place.
 //! - `MUST` fall back to the default when a string variable is unset or empty
 //!   (mechanism: `ReadString` filters empty values).
 //! - `MUST` treat an unset boolean variable as its fallback and a set but
@@ -25,20 +24,6 @@
 
 /// Runtime telemetry configuration loaded from environment variables.
 pub struct Struct {
-	/// PostHog API key, read from `Authorize`; empty when unset or empty.
-	pub Key:String,
-
-	/// PostHog host URL, read from `Beam`; default
-	/// `https://eu.i.posthog.com`.
-	pub Host:String,
-
-	/// Brand identifier, read from `Brand`; empty when unset or empty.
-	pub Brand:String,
-
-	/// Whether PostHog reporting is enabled, read from `Report`; default
-	/// `false`.
-	pub Report:bool,
-
 	/// Master telemetry capture toggle, read from `Capture`; default `false`.
 	pub Capture:bool,
 
@@ -91,19 +76,11 @@ fn ReadBool(Key:&str, Fallback:bool) -> bool {
 /// Reads telemetry configuration from environment variables at runtime.
 pub fn Fn() -> Struct {
 	Struct {
-		Brand:ReadString("Brand", ""),
-
 		Capture:ReadBool("Capture", false),
 
 		Emit:ReadBool("Emit", false),
 
-		Host:ReadString("Beam", "https://eu.i.posthog.com"),
-
-		Key:ReadString("Authorize", ""),
-
 		Pipe:ReadString("Pipe", "http://127.0.0.1:4318"),
-
-		Report:ReadBool("Report", false),
 	}
 }
 
