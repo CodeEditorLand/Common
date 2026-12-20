@@ -9,13 +9,13 @@
 //! - `MUST NOT` swallow a failure: the effect returns the provider's
 //!   `Result<Value, Common::Enum>` unchanged (mechanism: `Result`).
 //! - `MUST` bound the await by `TimeoutMilliseconds` when it is non-zero: on
-//!   elapsed the effect returns `Common::Enum::IPCError` naming the sidecar
-//!   and the millis; `0` awaits without a bound.
+//!   elapsed the effect returns `Common::Enum::IPCError` naming the sidecar and
+//!   the millis; `0` awaits without a bound.
 //!
 //! ## Limits
 //!
-//! - The provider also receives `TimeoutMilliseconds`; whichever deadline
-//!   fires first wins, and both map to `Common::Enum::IPCError`.
+//! - The provider also receives `TimeoutMilliseconds`; whichever deadline fires
+//!   first wins, and both map to `Common::Enum::IPCError`.
 
 use std::sync::Arc;
 
