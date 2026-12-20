@@ -6,16 +6,22 @@
 //!   `RecordFailure()` track consecutive failures for one transport.
 //! - `MUST` open the circuit once `FailureCount >=
 //!   Configuration.FailureThreshold` (mechanism: comparison in
-//!   `RecordFailure`).
-//! - `MUST` reset `FailureCount` to `0` and close on `RecordSuccess`.
+//!   `RecordFailure`); opening records the time in `OpenedAt`.
+//! - `MUST` reset `FailureCount` to `0` and close on `RecordSuccess`; while
+//!   half-open a success counts toward `SuccessThreshold` and the circuit
+//!   closes once that many probes succeed.
+//! - `IsClosed` returns `true` for an open circuit once `ResetTimeout` has
+//!   elapsed since `OpenedAt` (half-open: probes are allowed); a failure in
+//!   half-open reopens the circuit and restarts `ResetTimeout`.
 //! - Refuses requests while open: `IsClosed` returns `false` once `IsOpen` is
-//!   set; the transport layer decides what to do with that state.
+//!   set and `ResetTimeout` has not elapsed; the transport layer decides what
+//!   to do with that state.
 //!
 //! ## Limits
 //!
-//! - Does not consult `ResetTimeout` or `SuccessThreshold`: the breaker has no
-//!   half-open state or timed reset yet.
 //! - Does not execute requests or decide retries; it only records outcomes.
+//! - The half-open check uses `Instant::elapsed` at call time; there is no
+//!   background timer.
 
 /// A circuit breaker wrapping one transport.
 #[derive(Debug, Clone)]
@@ -28,6 +34,12 @@ pub struct Struct {
 
 	/// Whether the circuit is currently open.
 	IsOpen:bool,
+
+	/// When the circuit last opened (for `ResetTimeout`).
+	OpenedAt:Option<std::time::Instant>,
+
+	/// Successful probes recorded since the circuit became half-open.
+	HalfOpenSuccesses:u32,
 }
 
 pub mod Configuration {
@@ -43,9 +55,9 @@ pub mod Configuration {
 	//!
 	//! ## Limits
 	//!
-	//! - The breaker enforces only `FailureThreshold`; `ResetTimeout` and
-	//!   `SuccessThreshold` are carried but not consulted by the breaker's
-	//!   current state machine.
+	//! - The breaker enforces `FailureThreshold`, `ResetTimeout` (half-open
+	//!   after the timeout) and `SuccessThreshold` (probes needed to close); it
+	//!   has no background timer and evaluates the timeout at call time.
 
 	use std::time::Duration;
 
@@ -129,31 +141,114 @@ pub mod Configuration {
 
 			assert_eq!(View.ResetTimeout, Fallback.ResetTimeout);
 		}
+
+		/// The breaker opens at `FailureThreshold`, allows a probe after
+		/// `ResetTimeout` (half-open) and closes only after `SuccessThreshold`
+		/// successful probes; a failure in half-open reopens it.
+		#[test]
+		fn HalfOpenClosesAfterSuccessThreshold() {
+			let mut Breaker = super::super::Struct::New(Struct {
+				FailureThreshold:2,
+
+				ResetTimeout:Duration::from_millis(10),
+
+				SuccessThreshold:2,
+			});
+
+			Breaker.RecordFailure();
+
+			assert!(Breaker.IsClosed());
+
+			Breaker.RecordFailure();
+
+			assert!(!Breaker.IsClosed());
+
+			std::thread::sleep(Duration::from_millis(15));
+
+			assert!(Breaker.IsClosed(), "half-open probe allowed");
+
+			Breaker.RecordSuccess();
+
+			assert!(Breaker.IsClosed());
+
+			assert_eq!(Breaker.FailureCount, 2, "one probe is not enough");
+
+			Breaker.RecordSuccess();
+
+			assert!(Breaker.IsClosed());
+
+			assert_eq!(Breaker.FailureCount, 0, "closed after two probes");
+		}
 	}
 }
 
 impl Struct {
 	/// Creates a new circuit breaker with the given configuration.
 	pub fn New(Configuration:Configuration::Struct) -> Self {
-		Self { Configuration, FailureCount:0, IsOpen:false }
+		Self {
+			Configuration,
+			FailureCount:0,
+			HalfOpenSuccesses:0,
+			IsOpen:false,
+			OpenedAt:None,
+		}
 	}
 
-	/// Returns `true` if the circuit allows requests through.
-	pub fn IsClosed(&self) -> bool { !self.IsOpen }
+	/// Whether the circuit is open and `ResetTimeout` has elapsed (half-open:
+	/// probes are allowed).
+	fn InHalfOpen(&self) -> bool {
+		self.IsOpen
+			&& self
+				.OpenedAt
+				.is_some_and(|At| At.elapsed() >= self.Configuration.ResetTimeout)
+	}
 
-	/// Records a successful request, resetting the failure counter.
+	/// Returns `true` if the circuit allows requests through: closed, or open
+	/// with `ResetTimeout` elapsed (half-open probe).
+	pub fn IsClosed(&self) -> bool { !self.IsOpen || self.InHalfOpen() }
+
+	/// Records a successful request. In half-open, probes count toward
+	/// `SuccessThreshold` and the circuit closes when it is reached; in closed
+	/// state the failure counter resets.
 	pub fn RecordSuccess(&mut self) {
+		if self.IsOpen {
+			if self.InHalfOpen() {
+				self.HalfOpenSuccesses = self.HalfOpenSuccesses.saturating_add(1);
+
+				if self.HalfOpenSuccesses >= self.Configuration.SuccessThreshold {
+					self.IsOpen = false;
+					self.OpenedAt = None;
+					self.HalfOpenSuccesses = 0;
+					self.FailureCount = 0;
+				}
+			}
+
+			return;
+		}
+
 		self.FailureCount = 0;
 
-		self.IsOpen = false;
+		self.HalfOpenSuccesses = 0;
 	}
 
-	/// Records a failed request, potentially opening the circuit.
+	/// Records a failed request, potentially opening the circuit; a failure in
+	/// half-open reopens it and restarts `ResetTimeout`.
 	pub fn RecordFailure(&mut self) {
+		if self.IsOpen {
+			if self.InHalfOpen() {
+				self.HalfOpenSuccesses = 0;
+				self.OpenedAt = Some(std::time::Instant::now());
+			}
+
+			return;
+		}
+
 		self.FailureCount += 1;
 
 		if self.FailureCount >= self.Configuration.FailureThreshold {
 			self.IsOpen = true;
+			self.OpenedAt = Some(std::time::Instant::now());
+			self.HalfOpenSuccesses = 0;
 		}
 	}
 }

@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Register(Name, Transport) -> Result<(), Error::Struct>`: stores an
+//! - `Register(Name, Transport) -> Result<(), Error::Struct>`: refuses an empty
+//!   or whitespace-only `Name` with `InvalidRequest`, then stores the
 //!   instance; re-registering the same `Arc` under the same name is idempotent;
 //!   a different instance under a taken name is refused with `InvalidRequest`
 //!   (mechanism: `Arc::ptr_eq` + `Result`).
@@ -23,8 +24,8 @@
 //!
 //! ## Limits
 //!
-//! - `Register` does not validate the name; empty or duplicate spellings of
-//!   different instances are refused only when they collide exactly.
+//! - `Register` refuses only an empty/whitespace name and exact collisions;
+//!   distinct spellings of the same transport are not normalised.
 //! - `Unregister` does not disconnect the transport; it drops the registry's
 //!   `Arc`.
 //! - `List`/`GetAllMetrics`/`GetHealthStatus` order is `HashMap` order.
@@ -91,6 +92,12 @@ impl Struct {
 
 		Transport:Arc<dyn StrategyTrait>,
 	) -> Result<(), Error::Struct> {
+		if Name.trim().is_empty() {
+			return Err(Error::Struct::InvalidRequest(
+				"Transport name must not be empty".to_string(),
+			));
+		}
+
 		match self.Transports.get(&Name) {
 			Some(Existing) => {
 				if Arc::ptr_eq(Existing, &Transport) {
