@@ -11,11 +11,12 @@
 //! - Refuses a target object without a `Key` string with
 //!   `Common::Enum::InvalidArgument { ArgumentName: "TargetObject.Key" }`
 //!   (mechanism: `ok_or_else` and `?`).
+//! - Refuses a non-boolean, non-null `Scope` with
+//!   `Common::Enum::InvalidArgument { ArgumentName: "TargetObject.Scope" }`;
+//!   absent or null `Scope` reads as workspace scope.
 //!
 //! ## Limits
 //!
-//! - Does not validate `Scope`: any value that is not a JSON boolean reads as
-//!   workspace scope (mechanism: `Flagged |> Or(false)`).
 //! - Cannot store a JSON `null` as a value: a null always deletes the key.
 //! - Legacy per-key model: `GetAllStorage` and `SetAllStorage` supersede it for
 //!   Cocoon.
@@ -57,8 +58,21 @@ pub fn Fn(
 		let ValueToSetClone = ValueToSet.clone();
 
 		Box::pin(async move {
-			let IsGlobal =
-				C!(TargetObjectClone |> Key("Scope") |> Flagged |> Or(false));
+			let IsGlobal = match TargetObjectClone.get("Scope") {
+				None | Some(Value::Null) => false,
+
+				Some(Value::Bool(Flag)) => *Flag,
+
+				Some(_) => {
+					return Err(Common::Enum::InvalidArgument {
+						ArgumentName:"TargetObject.Scope".to_string(),
+
+						Reason:"Expected a boolean 'Scope' field in \
+						        TargetObject."
+							.to_string(),
+					});
+				},
+			};
 
 			let Key = C!(TargetObjectClone |> Key("Key") |> Texted)
 				.ok_or_else(|| {
