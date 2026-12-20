@@ -23,6 +23,7 @@ use super::Dialog;
 #[derive(Serialize, Deserialize, Debug, Clone, Default)]
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
+
 	/// The base options common to all file dialogs.
 	#[serde(flatten)]
 	pub Base:Dialog::Struct,

@@ -24,6 +24,7 @@ use serde::{Deserialize, Serialize};
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[repr(u16)]
 pub enum Enum {
+
 	/// Connection to endpoint failed or was lost.
 	ConnectionFailed = 100,
 
@@ -71,10 +72,12 @@ pub enum Enum {
 }
 
 impl Enum {
+
 	/// Returns `true` if this error code is retryable.
 	pub fn IsRetryable(&self) -> bool {
 		matches!(
 			self,
+
 			Enum::ConnectionFailed
 				| Enum::Timeout
 				| Enum::RateLimited

@@ -19,6 +19,7 @@ use super::{Default, Detector, Enum};
 /// The four canonical spellings are returned by `AsString`.
 #[test]
 fn TestTransportTypeAsString() {
+
 	assert_eq!(Enum::gRPC.AsString(), "gRPC");
 
 	assert_eq!(Enum::IPC.AsString(), "IPC");
@@ -31,6 +32,7 @@ fn TestTransportTypeAsString() {
 /// Parsing is case-insensitive and an invalid spelling is refused.
 #[test]
 fn TestTransportTypeFromString() {
+
 	assert_eq!("gRPC".parse::<Enum>().unwrap(), Enum::gRPC);
 
 	assert_eq!("grpc".parse::<Enum>().unwrap(), Enum::gRPC);
@@ -45,6 +47,7 @@ fn TestTransportTypeFromString() {
 /// The default detector reports gRPC as available.
 #[test]
 fn TestDefaultDetector() {
+
 	let Available = Default::Struct::ListAvailable();
 
 	assert!(Available.contains(&Enum::gRPC));

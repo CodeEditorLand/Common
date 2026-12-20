@@ -26,6 +26,7 @@
 /// A circuit breaker wrapping one transport.
 #[derive(Debug, Clone)]
 pub struct Struct {
+
 	/// Breaker thresholds.
 	Configuration:Configuration::Struct,
 
@@ -110,6 +111,7 @@ pub mod Configuration {
 		use std::time::Duration;
 
 		use super::Struct;
+
 		use crate::Transport::Config;
 
 		/// The view projects the shared threshold and reset timeout and keeps
@@ -183,6 +185,7 @@ pub mod Configuration {
 }
 
 impl Struct {
+
 	/// Creates a new circuit breaker with the given configuration.
 	pub fn New(Configuration:Configuration::Struct) -> Self {
 		Self {

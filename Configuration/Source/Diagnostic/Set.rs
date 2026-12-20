@@ -19,6 +19,7 @@ use std::sync::Arc;
 use serde_json::Value;
 
 use super::Manager;
+
 use crate::{Effect::Action, Error::Common};
 
 /// Creates an effect that, when executed, will set or update diagnostics for a
@@ -39,6 +40,7 @@ pub fn Fn(
 
 	EntriesDTOValue:Value,
 ) -> Action::Struct<Arc<dyn Manager::Trait>, Common::Enum, ()> {
+
 	Action::Struct::New(Arc::new(move |Capability:Arc<dyn Manager::Trait>| {
 		let OwnerClone = Owner.clone();
 

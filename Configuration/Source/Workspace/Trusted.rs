@@ -24,6 +24,7 @@
 use std::sync::Arc;
 
 use super::Provider;
+
 use crate::{Effect::Action, Error::Common};
 
 /// Builds the effect that asks the workspace provider whether the current
@@ -33,6 +34,7 @@ use crate::{Effect::Action, Error::Common};
 /// when applied with a `Workspace::Provider::Trait` capability; a provider
 /// failure is returned as `Common::Enum`.
 pub fn Fn() -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, bool> {
+
 	Action::Struct::New(Arc::new(move |Capability:Arc<dyn Provider::Trait>| {
 		Box::pin(async move { Capability.IsWorkSpaceTrusted().await })
 	}))

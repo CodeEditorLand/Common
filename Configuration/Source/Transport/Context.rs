@@ -29,6 +29,7 @@ use super::{
 /// Context information for transport selection.
 #[derive(Debug, Clone)]
 pub struct Struct {
+
 	/// The detected or supplied host environment.
 	EnvironmentInfo:Info::Struct,
 
@@ -43,6 +44,7 @@ pub struct Struct {
 }
 
 impl Struct {
+
 	/// Creates a new transport selection context.
 	pub fn New(
 		EnvironmentInfo:Info::Struct,

@@ -25,6 +25,7 @@ const Span:&str = "00f067aa0ba902b7";
 /// ID and the sampled flag set.
 #[test]
 fn RoundTrip() {
+
 	let Header = Build::Fn();
 
 	let Decoded = Parse::Fn(&Header).expect("parse");
@@ -39,6 +40,7 @@ fn RoundTrip() {
 /// Empty, non-numeric, short and version-`01` headers are rejected.
 #[test]
 fn RejectsMalformed() {
+
 	assert!(Parse::Fn("").is_none());
 
 	assert!(Parse::Fn("not-a-valid-header").is_none());
@@ -55,6 +57,7 @@ fn RejectsMalformed() {
 /// otherwise collapse into one accidental trace.
 #[test]
 fn RejectsAllZeroIdentifiers() {
+
 	assert!(Parse::Fn(&format!("00-{}-{Span}-01", "0".repeat(32))).is_none());
 
 	assert!(Parse::Fn(&format!("00-{Trace}-{}-01", "0".repeat(16))).is_none());
@@ -64,6 +67,7 @@ fn RejectsAllZeroIdentifiers() {
 /// not an equivalent spelling.
 #[test]
 fn RejectsUppercaseHex() {
+
 	assert!(
 		Parse::Fn(&format!("00-{}-{Span}-01", Trace.to_uppercase())).is_none()
 	);
@@ -77,6 +81,7 @@ fn RejectsUppercaseHex() {
 /// is not. A one-character or non-hex flags field is rejected.
 #[test]
 fn SamplesOnTheLowBit() {
+
 	assert!(
 		Parse::Fn(&format!("00-{Trace}-{Span}-03")).expect("parse").Sampled
 	);

@@ -20,6 +20,7 @@
 use std::sync::Arc;
 
 use super::Executor;
+
 use crate::{Effect::Action, Error::Common};
 
 /// Creates an effect that registers the command named by `CommandIdentifier`
@@ -32,6 +33,7 @@ pub fn Fn(
 
 	CommandIdentifier:String,
 ) -> Action::Struct<Arc<dyn Executor::Trait>, Common::Enum, ()> {
+
 	Action::Struct::New(Arc::new(move |Capability:Arc<dyn Executor::Trait>| {
 		let SideCarIdentifierClone = SideCarIdentifier.clone();
 

@@ -19,6 +19,7 @@ use std::time::{SystemTime, UNIX_EPOCH};
 
 /// The current wall-clock time in nanoseconds since the Unix epoch.
 pub fn Fn() -> u64 {
+
 	C!(SystemTime::now()
 		.duration_since(UNIX_EPOCH)
 		.map(|D| D.as_nanos() as u64)

@@ -16,6 +16,7 @@ use super::{super::Type, PerformanceLevel, ReliabilityLevel};
 /// Constraints a transport selection must respect.
 #[derive(Debug, Clone)]
 pub struct Struct {
+
 	/// Allowed transport types (empty means all allowed)
 	pub AllowedTransports:Vec<Type::Enum>,
 
@@ -30,6 +31,7 @@ pub struct Struct {
 }
 
 impl Default for Struct {
+
 	fn default() -> Self {
 		Self {
 			AllowedTransports:Vec::new(),

@@ -20,6 +20,7 @@ use std::path::PathBuf;
 use async_trait::async_trait;
 
 use super::DTO::{Stat, Type};
+
 use crate::{Environment, Error::Common};
 
 /// An abstract service contract for an environment component that can perform
@@ -30,6 +31,7 @@ use crate::{Environment, Error::Common};
 /// allows read-only consumers to depend on read capability alone.
 #[async_trait]
 pub trait Trait: Environment::Trait + Send + Sync {
+
 	/// Reads the entire content of a file into a byte vector.
 	///
 	/// # Errors

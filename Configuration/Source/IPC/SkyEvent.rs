@@ -499,7 +499,9 @@ mod Test {
 		for Variant in Enum::All() {
 			assert!(
 				Variant.AsStr().starts_with("sky://"),
+
 				"{} does not use the sky:// scheme",
+
 				Variant.AsStr()
 			);
 		}
@@ -577,8 +579,11 @@ export default {
 
 		assert_eq!(
 			Wires,
+
 			vec!["sky://live/event".to_string()],
+
 			"a comment contributed a phantom event: {:?}",
+
 			Wires
 		);
 	}
@@ -605,13 +610,17 @@ export default {
 
 		let Probes = concat!(
 			"\n	// GhostEvent: \"sky://ghost/line\",\n",
+
 			"\n	/* GhostEvent: \"sky://ghost/block\", */\n",
+
 			"\n	// Doc: `\"sky://ghost/doc\"` is quoted, not live.\n",
 		);
 
 		let Injected = Source.replacen(
 			"export default {",
+
 			&format!("export default {{{Probes}"),
+
 			1,
 		);
 
@@ -625,7 +634,9 @@ export default {
 
 		assert!(
 			Phantom.is_empty(),
+
 			"a commented URI in SkyEvent.ts became a phantom event: {:?}",
+
 			Phantom
 		);
 	}
@@ -638,7 +649,9 @@ export default {
 		for Variant in Enum::All() {
 			assert!(
 				Seen.insert(Variant.AsStr()),
+
 				"duplicate wire: {}",
+
 				Variant.AsStr()
 			);
 		}
@@ -652,6 +665,7 @@ export default {
 		let Roots = [
 			std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"))
 				.join("../Mountain/Configuration/Source"),
+
 			std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"))
 				.join("../Vine/Configuration/Source"),
 		];
@@ -684,7 +698,9 @@ export default {
 
 				if Path.is_dir() {
 					if Path.file_name().and_then(|Name| Name.to_str())
+
 						== Some("Generated")
+
 					{
 						continue;
 					}
@@ -695,6 +711,7 @@ export default {
 				}
 
 				if Path.extension().and_then(|Each| Each.to_str()) != Some("rs")
+
 				{
 					continue;
 				}
@@ -721,7 +738,9 @@ export default {
 
 		assert!(
 			Missing.is_empty(),
+
 			"Mountain/Vine emit sky:// wires missing from SkyEvent.rs: {:?}",
+
 			Missing
 		);
 	}

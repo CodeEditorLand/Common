@@ -51,6 +51,7 @@ pub mod Common {
 	use std::path::PathBuf;
 
 	use serde::{Deserialize, Serialize};
+
 	use thiserror::Error;
 
 	/// A common error enum for the application, encompassing all major

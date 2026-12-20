@@ -212,7 +212,9 @@ pub mod Target {
 			for Target in Enum::All() {
 				assert!(
 					Seen.insert(Target.AsStr()),
+
 					"duplicate target prefix: {}",
+
 					Target.AsStr()
 				);
 			}
@@ -233,6 +235,7 @@ pub mod Target {
 		fn GetTargetPrefixUsesTheTable() {
 			assert_eq!(
 				Enum::MainThreadCommands.GetTargetPrefix(),
+
 				"MainThreadCommands"
 			);
 
@@ -244,6 +247,7 @@ pub mod Target {
 		fn DisplayUsesTheTable() {
 			assert_eq!(
 				format!("{}", Enum::MainThreadFileSystem),
+
 				"MainThreadFileSystem"
 			);
 		}

@@ -19,6 +19,7 @@ use serde::{Deserialize, Serialize};
 /// visual style (e.g., icon, color).
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum Enum {
+
 	/// An informational message.
 	Info,
 

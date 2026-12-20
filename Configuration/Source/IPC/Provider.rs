@@ -20,6 +20,7 @@
 //!   `TimeoutMilliseconds`; implementations own them.
 
 use async_trait::async_trait;
+
 use serde_json::Value;
 
 use crate::{Environment, Error::Common};
@@ -31,6 +32,7 @@ use crate::{Environment, Error::Common};
 /// underlying transport mechanism to send and receive messages.
 #[async_trait]
 pub trait Trait: Environment::Trait + Send + Sync {
+
 	/// Sends a notification (a fire-and-forget message) to a specified
 	/// sidecar. Does not wait for a response.
 	///

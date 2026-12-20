@@ -16,6 +16,7 @@
 use std::{path::PathBuf, sync::Arc};
 
 use super::Writer;
+
 use crate::{Effect::Action, Error::Common};
 
 /// Builds an effect that copies a file or directory from `Source` to `Target`
@@ -32,6 +33,7 @@ pub fn Fn(
 
 	Overwrite:bool,
 ) -> Action::Struct<Arc<dyn Writer::Trait>, Common::Enum, ()> {
+
 	Action::Struct::New(Arc::new(move |Writer:Arc<dyn Writer::Trait>| {
 		let SourceClone = Source.clone();
 

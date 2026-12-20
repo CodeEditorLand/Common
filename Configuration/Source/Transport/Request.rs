@@ -41,6 +41,7 @@ use super::{
 /// A unified request message that can be sent over any transport.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Struct {
+
 	/// Unique correlation ID for request/response matching.
 	#[serde(skip_serializing_if = "Option::is_none")]
 	pub CorrelationIdentifier:Option<Correlation::Type>,
@@ -65,6 +66,7 @@ pub struct Struct {
 }
 
 impl Struct {
+
 	/// Creates a new request with the given method.
 	pub fn New(Method:impl Into<String>) -> Self {
 		Self {
@@ -216,6 +218,7 @@ impl Struct {
 
 			if !Key.bytes().all(|Byte| {
 				Byte.is_ascii_alphanumeric()
+
 					|| matches!(Byte, b'_' | b'-' | b'.')
 			}) {
 				return Err(format!("metadata key is not a token: {Key}"));
@@ -282,6 +285,7 @@ pub mod Test {
 			.WithPriority(10)
 			.WithMetadata(
 				"traceparent",
+
 				"00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-01",
 			)
 			.WithTransportHint(Type::Enum::gRPC);
@@ -366,6 +370,7 @@ pub mod Test {
 
 		let Valid = Struct::New("valid.method").WithMetadata(
 			"traceparent",
+
 			"00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-01",
 		);
 

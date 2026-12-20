@@ -13,6 +13,7 @@
 /// The kind of event a watcher observed.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Enum {
+
 	/// A new entry appeared.
 	Create,
 
@@ -24,6 +25,7 @@ pub enum Enum {
 }
 
 impl Enum {
+
 	/// The lowercase wire spelling of the kind.
 	pub fn AsString(&self) -> &'static str {
 		match self {

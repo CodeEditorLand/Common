@@ -19,6 +19,7 @@ use serde::{Deserialize, Serialize};
 #[derive(Serialize, Deserialize, Debug, Clone, Default)]
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
+
 	/// An optional title for the input box window.
 	#[serde(skip_serializing_if = "Option::is_none")]
 	pub Title:Option<String>,

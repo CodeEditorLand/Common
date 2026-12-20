@@ -14,6 +14,7 @@
 use std::sync::Arc;
 
 use super::Registry;
+
 use crate::{Effect::Action, Error::Common};
 
 /// Creates an effect that, when executed, will unregister a language feature
@@ -30,6 +31,7 @@ use crate::{Effect::Action, Error::Common};
 pub fn Fn(
 	Handle:u32,
 ) -> Action::Struct<Arc<dyn Registry::Trait>, Common::Enum, ()> {
+
 	Action::Struct::New(Arc::new(move |Registry:Arc<dyn Registry::Trait>| {
 		Box::pin(async move { Registry.UnregisterProvider(Handle).await })
 	}))

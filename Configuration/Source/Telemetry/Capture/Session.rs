@@ -22,6 +22,7 @@ use crate::Telemetry::{Capture, Client};
 /// Emitted as `land:<tier>:session:start` with `pid`, `os`, and `arch`
 /// attributes. Called once during boot by `Initialize::Fn`.
 pub fn Fn() {
+
 	let TierStr =
 		Client::TierStatic.get().map(|T| T.AsStr()).unwrap_or("common");
 
@@ -31,9 +32,12 @@ pub fn Fn() {
 
 	Capture::Event::Fn(
 		&EventName,
+
 		Some(vec![
 			("pid", PID.as_str()),
+
 			("os", std::env::consts::OS),
+
 			("arch", std::env::consts::ARCH),
 		]),
 	);

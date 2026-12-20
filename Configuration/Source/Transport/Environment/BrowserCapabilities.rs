@@ -14,6 +14,7 @@
 /// Browser capabilities detection.
 #[derive(Debug, Clone)]
 pub struct Struct {
+
 	/// Whether WASM is supported.
 	pub WASMSupported:bool,
 
@@ -28,6 +29,7 @@ pub struct Struct {
 }
 
 impl Default for Struct {
+
 	fn default() -> Self {
 		Self {
 			SharedArrayBufferSupported:false,

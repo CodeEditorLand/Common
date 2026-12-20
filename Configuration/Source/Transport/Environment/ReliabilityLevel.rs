@@ -13,6 +13,7 @@
 /// Reliability requirement level, ordered `Low` through `Critical`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 pub enum Enum {
+
 	/// Low reliability requirement.
 	Low = 1,
 

@@ -24,6 +24,7 @@ use super::{
 /// `Success` sets the success flag, correlation id and payload.
 #[test]
 fn TestUnifiedResponseSuccess() {
+
 	let Response = Struct::Success("req-123".to_string(), b"result".to_vec());
 
 	assert!(Response.Success);
@@ -38,6 +39,7 @@ fn TestUnifiedResponseSuccess() {
 /// `Failure` sets the error and clears the success flag.
 #[test]
 fn TestUnifiedResponseError() {
+
 	let Failure = Error::Struct::New(ConnectionFailed, "Connection timeout");
 
 	let Response = Struct::Failure("req-456".to_string(), Failure, None);
@@ -54,6 +56,7 @@ fn TestUnifiedResponseError() {
 /// `FromTransportError` copies the code and message from a transport error.
 #[test]
 fn TestUnifiedResponseFromTransportError() {
+
 	let TransportErrorValue =
 		TransportError::Struct::New(ConnectionFailed, "Conn failed")
 			.WithMethod("test.method");
@@ -71,6 +74,7 @@ fn TestUnifiedResponseFromTransportError() {
 /// `Validate` refuses an empty correlation id and a failure with no error.
 #[test]
 fn TestResponseValidation() {
+
 	let Response = Struct::Success("abc".to_string(), Vec::new());
 
 	assert!(Response.Validate().is_ok());

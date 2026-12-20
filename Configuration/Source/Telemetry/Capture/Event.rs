@@ -22,6 +22,7 @@ use crate::Telemetry::EmitOTLPSpan;
 /// * `EventName` - The span name (e.g., `"land:echo:session:start"`).
 /// * `Properties` - Optional key-value pairs of additional span attributes.
 pub fn Fn(EventName:&str, Properties:Option<Vec<(&str, &str)>>) {
+
 	let Attributes:Vec<(&str, &str)> = Properties.unwrap_or_default();
 
 	let Start = EmitOTLPSpan::Now::Fn();

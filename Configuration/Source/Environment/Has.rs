@@ -24,6 +24,7 @@ use super::Trait as EnvironmentTrait;
 /// provide access to the environment it manages so that actions can be
 /// executed with the correct context and capabilities.
 pub trait Trait {
+
 	/// The specific, concrete type of the environment this struct holds.
 	type EnvironmentType: EnvironmentTrait;
 
@@ -36,6 +37,7 @@ pub trait Trait {
 /// environment. This is required by the blanket runtime impl for
 /// `Arc<TRunTime>` which has a `where Self: Has` bound.
 impl<T:Trait> Trait for Arc<T> {
+
 	type EnvironmentType = T::EnvironmentType;
 
 	/// Delegates to the inner value's `GetEnvironment`.

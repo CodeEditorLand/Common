@@ -19,6 +19,7 @@ use std::sync::Arc;
 use serde_json::Value;
 
 use super::{DTO::ProviderType, Registry};
+
 use crate::{Effect::Action, Error::Common};
 
 /// Creates an effect that, when executed, will register a new language feature
@@ -49,6 +50,7 @@ pub fn Fn(
 
 	OptionsDTO:Option<Value /* ProviderOptionsDTO */>,
 ) -> Action::Struct<Arc<dyn Registry::Trait>, Common::Enum, u32> {
+
 	Action::Struct::New(Arc::new(move |Registry:Arc<dyn Registry::Trait>| {
 		let SelectorClone = SelectorDTO.clone();
 
@@ -62,9 +64,13 @@ pub fn Fn(
 			Registry
 				.RegisterProvider(
 					SideCarIdentifierClone,
+
 					ProviderTypeValue,
+
 					SelectorClone,
+
 					ExtensionIdentifierClone,
+
 					OptionsClone,
 				)
 				.await

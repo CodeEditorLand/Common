@@ -21,6 +21,7 @@ use super::{
 	DTO::{HoverResult, Position},
 	Registry,
 };
+
 use crate::{Effect::Action, Error::Common};
 
 /// Creates an effect that, when executed, will request hover information for a
@@ -34,9 +35,13 @@ pub fn Fn(
 	PositionDTO:Position::Struct,
 ) -> Action::Struct<
 	Arc<dyn Registry::Trait>,
+
 	Common::Enum,
+
 	Option<HoverResult::Struct>,
+
 > {
+
 	Action::Struct::New(Arc::new(move |Registry:Arc<dyn Registry::Trait>| {
 		let URIClone = DocumentURI.clone();
 

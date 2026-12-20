@@ -18,6 +18,7 @@ use serde::{Deserialize, Serialize};
 #[derive(Serialize, Deserialize, Debug, Clone, Copy)]
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
+
 	/// The starting line number of the range (zero-based).
 	pub StartLineNumber:u32,
 

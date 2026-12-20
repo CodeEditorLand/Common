@@ -20,6 +20,7 @@ use serde::{Deserialize, Serialize};
 #[derive(Serialize, Deserialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
+
 	/// The handle of the provider that owns the group. Optional: callers that
 	/// pass the handle as a positional argument may omit this field.
 	#[serde(skip_serializing_if = "Option::is_none")]
@@ -31,5 +32,6 @@ pub struct Struct {
 
 	/// The new human-readable label for the group.
 	pub Label:String,
+
 	// Other properties like `HideWhenEmpty` could be added here.
 }

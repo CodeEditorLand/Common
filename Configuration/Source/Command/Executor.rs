@@ -18,6 +18,7 @@
 //!   a command's `Argument`; the implementation owns both.
 
 use async_trait::async_trait;
+
 use serde_json::Value;
 
 use crate::{Environment, Error::Common};
@@ -29,6 +30,7 @@ use crate::{Environment, Error::Common};
 /// the command palette and programmatic execution.
 #[async_trait]
 pub trait Trait: Environment::Trait + Send + Sync {
+
 	/// Executes a command with the given identifier and arguments.
 	///
 	/// `Argument` is a `serde_json::Value` holding the command's arguments.

@@ -30,6 +30,7 @@
 use std::path::PathBuf;
 
 use async_trait::async_trait;
+
 use serde_json::Value;
 
 use super::DTO::{
@@ -40,6 +41,7 @@ use super::DTO::{
 	SaveDialog,
 	Severity,
 };
+
 use crate::{Environment, Error::Common};
 
 /// The modal-interaction contract for an environment component: messages,
@@ -49,6 +51,7 @@ use crate::{Environment, Error::Common};
 /// sending events to the `Sky` frontend and awaiting a response.
 #[async_trait]
 pub trait Trait: Environment::Trait + Send + Sync {
+
 	/// Shows a message to the user with a given severity and optional action
 	/// buttons.
 	///

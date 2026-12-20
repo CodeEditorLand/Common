@@ -20,6 +20,7 @@
 /// Transport capabilities and limits.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Struct {
+
 	/// Maximum size of a single message in bytes.
 	pub MaximumMessageSize:usize,
 
@@ -52,6 +53,7 @@ pub struct Struct {
 }
 
 impl Default for Struct {
+
 	fn default() -> Self {
 		Self {
 			MaximumConcurrent:100,

@@ -13,6 +13,7 @@
 //!   owns item construction.
 
 use serde::{Deserialize, Serialize};
+
 use serde_json::Value;
 
 /// A serializable struct representing a single completion item, analogous to
@@ -20,6 +21,7 @@ use serde_json::Value;
 #[derive(Serialize, Deserialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
+
 	/// The label of this completion item.
 	// Can be string or a CompletionItemLabel object
 	pub Label: Value,

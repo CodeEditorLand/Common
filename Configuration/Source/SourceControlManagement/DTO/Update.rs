@@ -22,6 +22,7 @@ use serde::{Deserialize, Serialize};
 #[derive(Serialize, Deserialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
+
 	/// The handle of the provider to update. Optional:
 	/// `Provider::Trait::UpdateSourceControl` passes the handle as its own
 	/// argument, so the field may be omitted.

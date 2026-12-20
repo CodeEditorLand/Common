@@ -23,6 +23,7 @@
 //! - Does not define the on-disk format; the host owns the file layout.
 
 use async_trait::async_trait;
+
 use serde_json::Value;
 
 use crate::{Environment, Error::Common};
@@ -35,6 +36,7 @@ use crate::{Environment, Error::Common};
 /// state from workspace-specific state.
 #[async_trait]
 pub trait Trait: Environment::Trait + Send + Sync {
+
 	/// Retrieves a value from storage for a given key and scope.
 	///
 	/// # Parameters

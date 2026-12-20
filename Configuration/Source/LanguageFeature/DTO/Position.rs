@@ -192,6 +192,7 @@ pub mod Coordinate {
 #[derive(Serialize, Deserialize, Debug, Clone, Copy)]
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
+
 	/// The zero-based line number.
 	pub LineNumber:u32,
 

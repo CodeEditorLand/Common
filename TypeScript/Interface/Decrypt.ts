@@ -17,6 +17,7 @@
 import type { JsonWebKey } from "@cloudflare/workers-types/experimental/index.js";
 
 export default interface Interface {
+
 	/**
 	 * Decrypts AES-GCM ciphertext `Data` with `Key` and initialization vector `Vector`.
 	 */

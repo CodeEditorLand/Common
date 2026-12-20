@@ -17,6 +17,7 @@
 //! Implementation detail: `FreshSpanID` is a private helper used only by `Fn`.
 
 use crate::Telemetry::EmitOTLPSpan;
+
 use super::{Sampled, TraceID, Version};
 
 /// Formats a fresh nonzero span identifier as 16 lowercase hex digits for one
@@ -28,6 +29,7 @@ fn FreshSpanID() -> String { format!("{:016x}", EmitOTLPSpan::Rand::Fn()) }
 /// Same trace ID across the whole process; fresh span ID per call.
 /// Example: `00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01`
 pub fn Fn() -> String {
+
 	let TraceID = TraceID::Fn();
 
 	let SpanID = FreshSpanID();

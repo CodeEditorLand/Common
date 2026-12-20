@@ -18,12 +18,14 @@
 //!   not model their shapes.
 
 use serde::{Deserialize, Serialize};
+
 use serde_json::Value;
 
 /// The content and security options of a Webview.
 #[derive(Serialize, Deserialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
+
 	/// Enables the use of `vscode:command:` URIs within the Webview.
 	#[serde(rename = "enableCommandUris")]
 	pub EnableCommandURIs:Option<bool>,

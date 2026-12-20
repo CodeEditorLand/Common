@@ -24,6 +24,7 @@ use super::super::Strategy::Code;
 /// Error information within a response.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Struct {
+
 	/// Error code indicating the failure type.
 	pub Code:Code::Enum,
 
@@ -36,6 +37,7 @@ pub struct Struct {
 }
 
 impl Struct {
+
 	/// Creates a new error with the given code and message.
 	pub fn New(Code:Code::Enum, Message:impl Into<String>) -> Self {
 		Self { Code, Details:HashMap::new(), Message:Message.into() }
@@ -56,6 +58,7 @@ impl Struct {
 }
 
 impl std::fmt::Display for Struct {
+
 	fn fmt(&self, Formatter:&mut std::fmt::Formatter<'_>) -> std::fmt::Result {
 		write!(Formatter, "{} (code: {:?})", self.Message, self.Code)?;
 

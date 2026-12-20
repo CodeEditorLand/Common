@@ -21,6 +21,7 @@ use super::{MarkdownString, Range};
 #[derive(Serialize, Deserialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
+
 	/// The contents of the hover, which can be one or more markdown strings.
 	pub Contents:Vec<MarkdownString::Struct>,
 

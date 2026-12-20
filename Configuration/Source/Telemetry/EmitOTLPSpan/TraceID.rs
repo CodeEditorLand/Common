@@ -24,6 +24,7 @@ static Static:OnceLock<String> = OnceLock::new();
 
 /// Returns the process trace ID, generating it on the first call.
 pub(crate) fn Fn() -> &'static str {
+
 	Static.get_or_init(|| {
 		loop {
 			let Value:u128 = rand::random();

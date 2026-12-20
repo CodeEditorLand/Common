@@ -18,6 +18,7 @@
 use std::sync::Arc;
 
 use super::Manager;
+
 use crate::{Effect::Action, Error::Common};
 
 /// Creates an effect that, when executed, will clear all diagnostics for a
@@ -33,6 +34,7 @@ use crate::{Effect::Action, Error::Common};
 pub fn Fn(
 	Owner:String,
 ) -> Action::Struct<Arc<dyn Manager::Trait>, Common::Enum, ()> {
+
 	Action::Struct::New(Arc::new(move |Capability:Arc<dyn Manager::Trait>| {
 		let OwnerClone = Owner.clone();
 

@@ -21,6 +21,7 @@
 //! so one contract names the merge instead of each UI re-implementing it.
 
 use async_trait::async_trait;
+
 use serde_json::Value;
 
 use crate::{Environment, Error::Common};
@@ -30,6 +31,7 @@ use crate::{Environment, Error::Common};
 /// user-defined keybindings.
 #[async_trait]
 pub trait Trait: Environment::Trait + Send + Sync {
+
 	/// Resolves the complete list of active keybinding rules.
 	///
 	/// Reads default keybindings contributed by extensions, merges them with

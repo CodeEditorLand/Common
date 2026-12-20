@@ -16,6 +16,7 @@
 use std::{path::PathBuf, sync::Arc};
 
 use super::{DTO::Stat, Reader};
+
 use crate::{Effect::Action, Error::Common};
 
 /// Builds an effect that reads metadata for `Path` through `Reader::Trait`.
@@ -27,6 +28,7 @@ use crate::{Effect::Action, Error::Common};
 pub fn Fn(
 	Path:PathBuf,
 ) -> Action::Struct<Arc<dyn Reader::Trait>, Common::Enum, Stat::Struct> {
+
 	Action::Struct::New(Arc::new(move |Reader:Arc<dyn Reader::Trait>| {
 		let PathClone = Path.clone();
 

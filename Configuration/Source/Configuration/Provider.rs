@@ -23,9 +23,11 @@
 //!   before calling.
 
 use async_trait::async_trait;
+
 use serde_json::Value;
 
 use super::DTO::{Overrides, Target};
+
 use crate::{Environment, Error::Common};
 
 /// An abstract service contract for an environment component that can provide
@@ -33,6 +35,7 @@ use crate::{Environment, Error::Common};
 /// values in their persistent storage (e.g., `settings.json` files).
 #[async_trait]
 pub trait Trait: Environment::Trait + Send + Sync {
+
 	/// Retrieves a configuration value for a given section or key, applying
 	/// specified overrides.
 	///

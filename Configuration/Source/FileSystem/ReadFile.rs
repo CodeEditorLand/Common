@@ -15,6 +15,7 @@
 use std::{path::PathBuf, sync::Arc};
 
 use super::Reader;
+
 use crate::{Effect::Action, Error::Common};
 
 /// Builds an effect that reads the entire contents of the file at `Path` into
@@ -27,6 +28,7 @@ use crate::{Effect::Action, Error::Common};
 pub fn Fn(
 	Path:PathBuf,
 ) -> Action::Struct<Arc<dyn Reader::Trait>, Common::Enum, Vec<u8>> {
+
 	Action::Struct::New(Arc::new(move |Reader:Arc<dyn Reader::Trait>| {
 		let PathClone = Path.clone();
 

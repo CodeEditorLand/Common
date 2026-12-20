@@ -13,6 +13,7 @@
 /// Circuit breaker state.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum Enum {
+
 	/// Circuit is closed; requests flow normally.
 	#[default]
 	Closed,

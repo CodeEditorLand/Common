@@ -18,6 +18,7 @@
 use std::{path::PathBuf, sync::Arc};
 
 use super::Provider;
+
 use crate::{Effect::Action, Error::Common};
 
 /// Builds an effect that asks `Provider::Trait` to open a file path in an
@@ -31,6 +32,7 @@ use crate::{Effect::Action, Error::Common};
 pub fn Fn(
 	Path:PathBuf,
 ) -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, ()> {
+
 	Action::Struct::New(Arc::new(move |Capability:Arc<dyn Provider::Trait>| {
 		let PathClone = Path.clone();
 

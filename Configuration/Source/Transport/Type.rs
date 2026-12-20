@@ -22,6 +22,7 @@ use serde::{Deserialize, Serialize};
 /// Transport type enumeration.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub enum Enum {
+
 	/// gRPC over HTTP/2
 	gRPC,
 
@@ -36,6 +37,7 @@ pub enum Enum {
 }
 
 impl Enum {
+
 	/// Returns the string representation of this transport type.
 	pub fn AsString(&self) -> &'static str {
 		match self {
@@ -51,12 +53,14 @@ impl Enum {
 }
 
 impl fmt::Display for Enum {
+
 	fn fmt(&self, Formatter:&mut fmt::Formatter<'_>) -> fmt::Result {
 		Formatter.write_str(self.AsString())
 	}
 }
 
 impl std::str::FromStr for Enum {
+
 	type Err = anyhow::Error;
 
 	fn from_str(Input:&str) -> Result<Self, Self::Err> {

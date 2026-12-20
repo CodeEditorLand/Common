@@ -20,9 +20,11 @@
 use std::sync::Arc;
 
 use serde_json::Value;
+
 use url::Url;
 
 use super::Provider;
+
 use crate::{Effect::Action, Error::Common};
 
 /// Creates an effect that, when executed, will apply a collection of content
@@ -58,6 +60,7 @@ pub fn Fn(
 
 	IsRedoing:bool,
 ) -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, ()> {
+
 	Action::Struct::New(Arc::new(move |Capability:Arc<dyn Provider::Trait>| {
 		let URIClone = URI.clone();
 
@@ -67,10 +70,15 @@ pub fn Fn(
 			Capability
 				.ApplyDocumentChanges(
 					URIClone,
+
 					NewVersionIdentifier,
+
 					ChangesClone,
+
 					IsDirtyAfterChange,
+
 					IsUndoing,
+
 					IsRedoing,
 				)
 				.await

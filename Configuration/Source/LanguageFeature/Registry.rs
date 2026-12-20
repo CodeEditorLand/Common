@@ -21,7 +21,9 @@
 //!   provider map and its error text.
 
 use async_trait::async_trait;
+
 use serde_json::Value;
+
 use url::Url;
 
 use super::DTO::{
@@ -33,6 +35,7 @@ use super::DTO::{
 	ProviderType,
 	TextEdit,
 };
+
 use crate::{Environment, Error::Common};
 
 /// An abstract service contract for an environment component that can
@@ -42,6 +45,7 @@ use crate::{Environment, Error::Common};
 /// dozens of separate provider traits, simplifying the overall architecture.
 #[async_trait]
 pub trait Trait: Environment::Trait + Send + Sync {
+
 	// --- Provider Management ---
 
 	/// Registers a new language feature provider.

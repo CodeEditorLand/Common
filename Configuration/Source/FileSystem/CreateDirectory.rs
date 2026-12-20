@@ -16,6 +16,7 @@
 use std::{path::PathBuf, sync::Arc};
 
 use super::Writer;
+
 use crate::{Effect::Action, Error::Common};
 
 /// Builds an effect that creates a directory at `Path` through `Writer::Trait`.
@@ -29,6 +30,7 @@ pub fn Fn(
 
 	Recursive:bool,
 ) -> Action::Struct<Arc<dyn Writer::Trait>, Common::Enum, ()> {
+
 	Action::Struct::New(Arc::new(move |Writer:Arc<dyn Writer::Trait>| {
 		let PathClone = Path.clone();
 

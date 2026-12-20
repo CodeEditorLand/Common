@@ -28,6 +28,7 @@ use super::Breaker;
 /// Transport performance metrics.
 #[derive(Debug, Clone, Default)]
 pub struct Struct {
+
 	/// Total number of requests sent (including retries).
 	pub RequestsTotal:u64,
 
@@ -71,6 +72,7 @@ pub struct Struct {
 }
 
 impl Struct {
+
 	/// Creates a new, empty metrics container.
 	pub fn New() -> Self { Self::default() }
 

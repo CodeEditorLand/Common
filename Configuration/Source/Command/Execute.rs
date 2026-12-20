@@ -22,6 +22,7 @@ use std::sync::Arc;
 use serde_json::Value;
 
 use super::Executor;
+
 use crate::{Effect::Action, Error::Common};
 
 /// Creates an effect that runs the registered command named by
@@ -35,6 +36,7 @@ pub fn Fn(
 
 	Argument:Value,
 ) -> Action::Struct<Arc<dyn Executor::Trait>, Common::Enum, Value> {
+
 	Action::Struct::New(Arc::new(move |Capability:Arc<dyn Executor::Trait>| {
 		let CommandIdentifierClone = CommandIdentifier.clone();
 

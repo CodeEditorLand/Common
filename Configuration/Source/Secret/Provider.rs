@@ -37,6 +37,7 @@ use crate::{Environment, Error::Common};
 /// one extension cannot access the secrets of another.
 #[async_trait]
 pub trait Trait: Environment::Trait + Send + Sync {
+
 	/// Retrieves a secret for a given extension and key.
 	///
 	/// # Parameters

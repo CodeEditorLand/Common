@@ -24,6 +24,7 @@ use std::time::Duration;
 /// Configuration for retry behaviour.
 #[derive(Debug, Clone)]
 pub struct Struct {
+
 	/// Maximum number of retry attempts.
 	pub MaximumAttempts:u32,
 
@@ -38,6 +39,7 @@ pub struct Struct {
 }
 
 impl Struct {
+
 	/// Validates the retry timings.
 	///
 	/// # Errors
@@ -62,6 +64,7 @@ impl Struct {
 		if self.MaximumDelay < self.BaseDelay {
 			return Err(format!(
 				"maximum_delay ({:?}) is below base_delay ({:?})",
+
 				self.MaximumDelay, self.BaseDelay
 			));
 		}
@@ -71,6 +74,7 @@ impl Struct {
 }
 
 impl Default for Struct {
+
 	fn default() -> Self {
 		Self {
 			BaseDelay:Duration::from_millis(100),
@@ -90,6 +94,7 @@ impl Default for Struct {
 /// the retry strategy's view of them. The defaults above remain the standalone
 /// fallback, so a caller that has no `Config` still gets a usable policy.
 impl From<&super::super::Config::Struct> for Struct {
+
 	fn from(Config:&super::super::Config::Struct) -> Self {
 		Self {
 			BaseDelay:Config.RetryBaseDelay,
@@ -121,6 +126,7 @@ mod Test {
 	use std::time::Duration;
 
 	use super::Struct;
+
 	use crate::Transport::Config;
 
 	/// The shared configuration is the authority; this view must not restate a

@@ -17,6 +17,7 @@
 use std::sync::Arc;
 
 use super::Manager;
+
 use crate::{Effect::Action, Error::Common};
 
 /// Creates an effect that, when executed, will register a new output channel
@@ -34,6 +35,7 @@ pub fn Fn(
 
 	LanguageIdentifier:Option<String>,
 ) -> Action::Struct<Arc<dyn Manager::Trait>, Common::Enum, String> {
+
 	Action::Struct::New(Arc::new(move |Capability:Arc<dyn Manager::Trait>| {
 		let NameClone = Name.clone();
 

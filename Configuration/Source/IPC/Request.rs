@@ -22,6 +22,7 @@ use std::sync::Arc;
 use serde_json::Value;
 
 use super::Provider;
+
 use crate::{Effect::Action, Error::Common};
 
 /// Builds an effect that sends a request to `SideCarIdentifier` and resolves
@@ -40,6 +41,7 @@ pub fn Fn(
 
 	TimeoutMilliseconds:u64,
 ) -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, Value> {
+
 	Action::Struct::New(Arc::new(move |Capability:Arc<dyn Provider::Trait>| {
 		let SideCarIdentifierClone = SideCarIdentifier.clone();
 
@@ -52,8 +54,11 @@ pub fn Fn(
 		Box::pin(async move {
 			let Call = Capability.SendRequestToSideCar(
 				SideCarIdentifierClone,
+
 				MethodClone,
+
 				ParametersClone,
+
 				TimeoutMilliseconds,
 			);
 
@@ -63,6 +68,7 @@ pub fn Fn(
 
 			match tokio::time::timeout(
 				std::time::Duration::from_millis(TimeoutMilliseconds),
+
 				Call,
 			)
 			.await
@@ -73,6 +79,7 @@ pub fn Fn(
 					Err(Common::Enum::IPCError {
 						Description:format!(
 							"request to {} timed out after {} ms",
+
 							SideCarLabel, TimeoutMilliseconds
 						),
 					})

@@ -18,6 +18,7 @@ use std::sync::Arc;
 use serde_json::Value;
 
 use super::{Notify, Provider};
+
 use crate::{Effect::Action, Error::Common};
 
 /// Builds an effect that sends the `$InitialHandshake` notification to
@@ -30,5 +31,6 @@ use crate::{Effect::Action, Error::Common};
 pub fn Fn(
 	SideCarIdentifier:String,
 ) -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, ()> {
+
 	Notify::Fn(SideCarIdentifier, "$InitialHandshake".to_string(), Value::Null)
 }

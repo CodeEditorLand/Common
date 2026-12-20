@@ -23,6 +23,7 @@
 //! service) is a performance decision that stays out of every caller.
 
 use async_trait::async_trait;
+
 use serde_json::Value;
 
 use crate::{Environment, Error::Common};
@@ -31,6 +32,7 @@ use crate::{Environment, Error::Common};
 /// text searches across the workspace.
 #[async_trait]
 pub trait Trait: Environment::Trait + Send + Sync {
+
 	/// Performs a text search across all workspace folders.
 	///
 	/// # Parameters

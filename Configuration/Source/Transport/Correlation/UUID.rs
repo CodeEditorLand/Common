@@ -16,5 +16,6 @@ use super::Generator;
 pub struct Struct;
 
 impl Generator::Trait for Struct {
+
 	fn Generate() -> super::Type { uuid::Uuid::new_v4().to_string() }
 }

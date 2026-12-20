@@ -56,6 +56,7 @@ use bbtree::unsync::BBTreeMap;
 /// literal search over the raw file would count those quotes as live entries,
 /// so the scraper below must never see a comment.
 fn StripTypeScriptComments(Source:&str) -> String {
+
 	#[derive(Clone, Copy, PartialEq)]
 	enum Mode {
 		Code,
@@ -134,8 +135,11 @@ fn StripTypeScriptComments(Source:&str) -> String {
 						None => {},
 					}
 				} else if (State == Mode::Double && Character == '"')
+
 					|| (State == Mode::Single && Character == '\'')
+
 					|| (State == Mode::Template && Character == '`')
+
 				{
 					State = Mode::Code;
 				}
@@ -148,6 +152,7 @@ fn StripTypeScriptComments(Source:&str) -> String {
 
 /// The `export default { ... }` body, with the `as const` type tail cut.
 fn RegistryBody(Source:&str) -> Option<String> {
+
 	let Stripped = StripTypeScriptComments(Source);
 
 	let Start = Stripped.find("export default")?;
@@ -167,6 +172,7 @@ fn RegistryBody(Source:&str) -> Option<String> {
 /// is skipped rather than guessed. Keys and wire strings are ASCII by
 /// construction, so the byte-wise scan cannot split a character.
 pub(crate) fn ScrapeTypeScriptEntries(Source:&str) -> Vec<(String, String)> {
+
 	let Body = C!(Take_Some_Or(RegistryBody(Source), Value, return Vec::new()));
 
 	let Bytes = Body.as_bytes();
@@ -185,7 +191,9 @@ pub(crate) fn ScrapeTypeScriptEntries(Source:&str) -> Vec<(String, String)> {
 		let KeyStart = Index;
 
 		while Index < Bytes.len()
+
 			&& (Bytes[Index].is_ascii_alphanumeric() || Bytes[Index] == b'_')
+
 		{
 			Index += 1;
 		}
@@ -251,12 +259,14 @@ pub(crate) fn ScrapeTypeScriptEntries(Source:&str) -> Vec<(String, String)> {
 /// Kept as the narrow reader used by the IPC parity tests; `Compare` reads the
 /// property pairing through `ScrapeTypeScriptEntries`.
 pub(crate) fn ScrapeTypeScriptWires(Source:&str) -> Vec<String> {
+
 	C!(Mapped_Into(ScrapeTypeScriptEntries(Source), |(_, Wire)| Wire))
 }
 
 /// Why a mirror and its declaration disagree.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) struct Drift {
+
 	/// Variants the Rust table declares that the mirror lacks.
 	pub OnlyInRust:Vec<String>,
 
@@ -271,6 +281,7 @@ pub(crate) struct Drift {
 /// The result of comparing a declaration against a mirror.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) enum Outcome {
+
 	/// Every variant and its wire string agree.
 	Agree,
 
@@ -288,6 +299,7 @@ pub(crate) enum Outcome {
 /// duplicate property on either side is reported as a mismatch rather than
 /// silently collapsed.
 pub(crate) fn Compare(Mirror:&Path, Expected:&[(String, String)]) -> Outcome {
+
 	CompareAliased(Mirror, Expected, &[])
 }
 
@@ -304,6 +316,7 @@ pub(crate) fn CompareAliased(
 
 	Aliases:&[(&str, &str)],
 ) -> Outcome {
+
 	match std::fs::read_to_string(Mirror) {
 		Ok(Source) => CompareAliasedSource(&Source, Expected, Aliases),
 
@@ -321,6 +334,7 @@ pub(crate) fn CompareSource(
 
 	Expected:&[(String, String)],
 ) -> Outcome {
+
 	CompareAliasedSource(Source, Expected, &[])
 }
 
@@ -332,6 +346,7 @@ pub(crate) fn CompareAliasedSource(
 
 	Aliases:&[(&str, &str)],
 ) -> Outcome {
+
 	let Actual = ScrapeTypeScriptEntries(Source);
 
 	let mut Declared:BBTreeMap<&str, &str> = BBTreeMap::new();
@@ -377,7 +392,9 @@ pub(crate) fn CompareAliasedSource(
 					false => {
 						Mismatched.push((
 							(*Variant).to_string(),
+
 							(*RustWire).to_string(),
+
 							(*TypeScriptWire).to_string(),
 						));
 					},
@@ -397,7 +414,9 @@ pub(crate) fn CompareAliasedSource(
 	for Property in DeclaredTwice {
 		Mismatched.push((
 			Property,
+
 			"<duplicate>".to_string(),
+
 			"<duplicate>".to_string(),
 		));
 	}
@@ -405,14 +424,19 @@ pub(crate) fn CompareAliasedSource(
 	for Property in MirroredTwice {
 		Mismatched.push((
 			Property,
+
 			"<duplicate>".to_string(),
+
 			"<duplicate>".to_string(),
 		));
 	}
 
 	match OnlyInRust.is_empty()
+
 		&& OnlyInTypeScript.is_empty()
+
 		&& Mismatched.is_empty()
+
 	{
 		true => Outcome::Agree,
 

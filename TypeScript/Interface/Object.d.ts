@@ -13,6 +13,7 @@
  * - Emitted output carrying `sourceMappingURL=Object.d.ts.map`; regenerating from `Object.ts` overwrites this header.
  */
 export default interface Interface {
+
 	[key: number]: number;
 }
 

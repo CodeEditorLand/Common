@@ -26,6 +26,7 @@
 /// The transport the endpoint names.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Scheme {
+
 	/// A plaintext `http://` endpoint, which the raw exporter can speak.
 	Plaintext,
 }
@@ -33,6 +34,7 @@ pub enum Scheme {
 /// A parsed collector endpoint.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Struct {
+
 	/// `host:port`.
 	pub HostPort:String,
 
@@ -53,6 +55,7 @@ pub struct Struct {
 /// Returns `Err` with a static message when `Endpoint` starts with
 /// `https://`, because the raw exporter has no TLS.
 pub(crate) fn Fn(Endpoint:&str) -> Result<Struct, &'static str> {
+
 	let WithoutScheme = match Endpoint.strip_prefix("https://") {
 		Some(_) => {
 			return Err("an https collector endpoint needs TLS, which the \

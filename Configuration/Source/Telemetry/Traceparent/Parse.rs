@@ -24,6 +24,7 @@ use super::{Decoded, Version};
 
 /// True when `Value` is exactly `Length` lowercase hex digits.
 fn IsLowerHex(Value:&str, Length:usize) -> bool {
+
 	Value.len() == Length
 		&& Value
 			.bytes()
@@ -36,6 +37,7 @@ fn IsNonZeroHex(Value:&str) -> bool { Value.bytes().any(|Byte| Byte != b'0') }
 /// Parse a `traceparent` header value. Returns `None` if the input does not
 /// match the W3C version-00 layout.
 pub fn Fn(Header:&str) -> Option<Decoded::Struct> {
+
 	let Parts:Vec<&str> = Header.split('-').collect();
 
 	if Parts.len() != 4 {

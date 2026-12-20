@@ -17,6 +17,7 @@
 import type { Response } from "@cloudflare/workers-types/experimental/index.js";
 
 export default interface Interface {
+
 	/** Returns a redirect `Response` for `URL` with `Status`. */
 	(URL?: string, Status?: number): Promise<Response>;
 }

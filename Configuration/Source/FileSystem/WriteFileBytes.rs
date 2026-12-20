@@ -17,6 +17,7 @@
 use std::{path::PathBuf, sync::Arc};
 
 use super::Writer;
+
 use crate::{Effect::Action, Error::Common};
 
 /// Builds an effect that writes `Content` to the file at `Path` through
@@ -35,6 +36,7 @@ pub fn Fn(
 
 	Overwrite:bool,
 ) -> Action::Struct<Arc<dyn Writer::Trait>, Common::Enum, ()> {
+
 	Action::Struct::New(Arc::new(move |Writer:Arc<dyn Writer::Trait>| {
 		let PathClone = Path.clone();
 

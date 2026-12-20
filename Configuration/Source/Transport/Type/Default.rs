@@ -23,11 +23,13 @@ use super::{Detector, Detector::Trait as _, Enum};
 pub struct Struct;
 
 impl Struct {
+
 	/// Lists all available transports (static convenience method).
 	pub fn ListAvailable() -> Vec<Enum> { Struct.ListAvailableTransports() }
 }
 
 impl Detector::Trait for Struct {
+
 	fn DetectBestTransport(&self) -> Enum {
 		#[cfg(target_arch = "wasm32")]
 		{
@@ -95,6 +97,7 @@ use super::super::Environment::{BrowserCapabilities, Info, Platform};
 
 /// Detects the host environment for `Type::Default::Struct`.
 impl Struct {
+
 	/// Detects the current environment information.
 	pub fn DetectEnvironment() -> Info::Struct {
 		let CurrentPlatform = Platform::Enum::Current();
