@@ -49,7 +49,6 @@ pub const Table:&[(&str, &str)] = &[
 		"policy",
 		r#"{"serialize":{},"registerPolicyChange":{"__Stub":"Undefined"}}"#,
 	),
-	("userDataProfiles", r#"{}"#),
 	("sharedProcess", r#"{}"#),
 	(
 		"utilityProcessWorker",
@@ -58,7 +57,6 @@ pub const Table:&[(&str, &str)] = &[
 	("meteredConnection", r#"{}"#),
 	("webContentExtractor", r#"{}"#),
 	("browserElements", r#"{}"#),
-	("NativeMcpDiscoveryHelper", r#"{"load":{"__Stub":"Undefined"}}"#),
 	("sandboxHelper", r#"{}"#),
 	("mcpGateway", r#"{}"#),
 	("browserViewGroup", r#"{"getBrowserViews":[]}"#),
@@ -66,22 +64,9 @@ pub const Table:&[(&str, &str)] = &[
 		"webview",
 		r#"{"setIgnoreMenuShortcuts":{"__Stub":"Undefined"},"setContextMenuVisible":{"__Stub":"Undefined"},"hideReference":{"__Stub":"Undefined"},"showReference":{"__Stub":"Undefined"}}"#,
 	),
-	("watcher", r#"{"setVerboseLogging":{"__Stub":"Undefined"}}"#),
-	(
-		"urlHandler",
-		r#"{"registerHandler":{"__Stub":"Undefined"},"open":false,"create":{"__Stub":"Undefined"}}"#,
-	),
 	(
 		"extensionTipsService",
 		r#"{"getImportantExecutableBasedTips":[],"getOtherExecutableBasedTips":[],"getAllWorkSpacesTips":[],"getConfigBasedTips":[],"getImportantExecutableBasedTipsForExecutable":[]}"#,
-	),
-	(
-		"mcpManagement",
-		r#"{"getInstalled":[],"install":{"__Stub":"Undefined"},"uninstall":{"__Stub":"Undefined"},"getGalleryServers":[],"getLatest":{"__Stub":"Undefined"}}"#,
-	),
-	(
-		"mcpWorkbenchManagement",
-		r#"{"getInstalled":[],"getLocalServers":[],"install":{"__Stub":"Undefined"},"uninstall":{"__Stub":"Undefined"}}"#,
 	),
 	(
 		"userDataSync",
@@ -103,10 +88,6 @@ pub const Table:&[(&str, &str)] = &[
 	(
 		"telemetryAppender",
 		r#"{"log":{"__Stub":"Undefined"},"flush":{"__Stub":"Undefined"}}"#,
-	),
-	(
-		"mcpGalleryManifest",
-		r#"{"setMcpGalleryManifest":{"__Stub":"Undefined"}}"#,
 	),
 	(
 		"extensionGalleryManifest",
@@ -240,11 +221,11 @@ mod tests {
 	/// Elements instead of pretending the stub ran.
 	#[test]
 	fn ResolveRefusesListedStub() {
-		match Resolve("mcpManagement", "getInstalled") {
+		match Resolve("v8InspectProfiling", "startProfiling") {
 			Err(Common::Enum::NotImplemented { FeatureName }) => {
-				assert!(FeatureName.contains("mcpManagement"), "{FeatureName}");
+				assert!(FeatureName.contains("v8InspectProfiling"), "{FeatureName}");
 
-				assert!(FeatureName.contains("getInstalled"), "{FeatureName}");
+				assert!(FeatureName.contains("startProfiling"), "{FeatureName}");
 
 				assert!(FeatureName.contains("Wind"), "{FeatureName}");
 
@@ -270,9 +251,9 @@ mod tests {
 	/// A listed channel with an unlisted method is refused by both names.
 	#[test]
 	fn ResolveRefusesUnknownMethod() {
-		match Resolve("mcpManagement", "noSuchMethod") {
+		match Resolve("v8InspectProfiling", "noSuchMethod") {
 			Err(Common::Enum::IPCError { Description }) => {
-				assert!(Description.contains("mcpManagement"), "{Description}");
+				assert!(Description.contains("v8InspectProfiling"), "{Description}");
 
 				assert!(Description.contains("noSuchMethod"), "{Description}");
 			},
