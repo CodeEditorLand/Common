@@ -409,7 +409,7 @@ graph TD
         VSCodeServices["VSCode Services<br/>vs/platform/"]
         CommonTraits["Common Traits"]
         MountainImpl["Mountain Implementation"]
-        EffectTS["Effect-TS Layer"]
+        HostLayer["Node Host Layer"]
 
         VSCodeServices --> CommonTraits
         CommonTraits --> MountainImpl
@@ -437,7 +437,7 @@ graph TD
 
 #### Service Migration Table
 
-| VSCode Service          | Common Trait           | Mountain Implementation | Effect-TS Layer        |
+| VSCode Service          | Common Trait           | Mountain Implementation | Node Host Layer        |
 | :---------------------- | :--------------------- | :---------------------- | :--------------------- |
 | `IFileService`          | `FileSystemService`    | `MountainFileSystem`    | `FileService`          |
 | `IWorkspaceService`     | `WorkspaceService`     | `MountainWorkspace`     | `WorkspaceService`     |
@@ -458,7 +458,7 @@ graph TB
 
     subgraph "Consumer Implementations"
         Mountain["Mountain<br/>Rust Implementation"]
-        Wind["Wind<br/>Effect-TS Services"]
+        Wind["Wind<br/>UI Services"]
         Cocoon["Cocoon<br/>Extension Host"]
     end
 

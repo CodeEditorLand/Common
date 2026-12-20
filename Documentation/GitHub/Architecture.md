@@ -58,7 +58,7 @@ graph TB
         DTO["Data Transfer Objects<br/>FileStat / InitData /<br/>TerminalOptions"]
         ERR["CommonError<br/>unified error enum"]
         TRANS["Transport Layer<br/>TransportStrategy + Config"]
-        TEL["Telemetry<br/>PostHog + OTLP"]
+        TEL["Telemetry<br/>OTLP only (dev opt-in)"]
 
         TRAITS --> AE
         AE --> ENV
@@ -87,7 +87,7 @@ graph TB
 | ------------ | ------------------------------------------------------------------------------- |
 | Language     | `Rust` (edition 2024)                                                           |
 | Crate type   | Library (no binary)                                                             |
-| Dependencies | `tauri`, `async-trait`, `serde`, `thiserror`, `url`, `prometheus`, `posthog-rs` |
+| Dependencies | `tauri`, `async-trait`, `serde`, `thiserror`, `url`, `tokio`, `futures` (shared OTLP telemetry via `Common::Telemetry`) |
 | Consumers    | `Mountain`, `Air`, `Echo`, `Mist`, `Rest`, `SideCar`, `Grove`                   |
 
 ---
@@ -325,15 +325,16 @@ pub trait TransportStrategy: Send + Sync {
 
 ## Telemetry Module 📡
 
-`Common`'s telemetry module provides a dual-pipe emit surface:
+`Common`'s telemetry module provides an OTLP-only emit surface. PostHog is
+decommissioned.
 
-| Pipe    | Crate           | Configuration                                  |
-| ------- | --------------- | ---------------------------------------------- |
-| PostHog | `posthog-rs`    | `TELEMETRY_POSTHOG_KEY`, `TELEMETRY_DISABLE`   |
-| OTLP    | `opentelemetry` | `TELEMETRY_OTLP_ENDPOINT`, `TELEMETRY_DISABLE` |
+| Pipe | Configuration |
+| ---- | ------------- |
+| OTLP | `Pipe` (endpoint), `Emit`, `Capture`; disabled in production and by `Capture=false` |
 
-- Honors the `Disable=true` build-time flag to completely remove telemetry from
-  the binary
+- Sidecars import via `Common::Telemetry::*`; Mountain keeps compile-time
+  constants in `Binary/Build/Telemetry/*`.
+- Honors `Disable=true` / `Capture=false` to remove or silence telemetry.
 
 ---
 
@@ -356,14 +357,13 @@ Common/
 +-- IPC/                - Inter-process communication
 +-- Keybinding/         - Keyboard shortcut resolution
 +-- LanguageFeature/    - Language intelligence (hover, completion, etc.)
-+-- Output/             - Output channel management
 +-- Search/             - File and text search
 +-- Secret/             - OS keychain-backed secrets
 +-- SourceControlManagement/ - Git and SCM integration
 +-- StatusBar/          - Status bar item management
 +-- Storage/            - Key-value storage
 +-- Synchronization/    - User data synchronization
-+-- Telemetry/          - PostHog + OTLP telemetry
++-- Telemetry/          - OTLP-only telemetry (dev opt-in)
 +-- Terminal/           - PTY terminal management
 +-- Testing/            - Test controller
 +-- Transport/          - Agnostic communication layer
@@ -385,25 +385,6 @@ Common/
   Background daemon (`Common` consumer)
 - [RustInfrastructure](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/RustInfrastructure.md) -
   `Rust` backend components
-
----
-
-## Shim Compatibility 🛡️
-
-| 🟠 Low-Level Shim                              | 🔵 Coverage Shim                   |
-| ---------------------------------------------- | ---------------------------------- |
-| Tier: `TierShim=Own\|Preempt`                  | Tier: `TierShim=Proxy\|Replace`    |
-| Engine prototype hooks                         | Service routing + audit            |
-| Error, Emitter, Cancel, Dispose, Async, Timing | IPC SwallowMap, DI proxy, AuditLog |
-
-> This Element supports the Land deep-shim interception system. The shim
-> intercepts VS Code engine events at both the JavaScript prototype level (🟠
-> orange) and the application service level (🔵 blue). Gated behind `TierShim`
-> env var (default: `None` - zero overhead). See the
-> [Shim documentation](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/Shim.md).
-
-**Shim Modules:** No shim-specific modules - events routed through
-`Wind`/`Mountain`/`Cocoon`.
 
 ---
 
