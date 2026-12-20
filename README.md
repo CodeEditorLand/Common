@@ -228,10 +228,10 @@ graph LR
             Errors["Error::Common::Enum<br/>universal error enum"]:::common
         end
         subgraph INFRA["Infrastructure"]
-            Transport["Transport::Strategy::Trait<br/>CircuitBreaker · Retry · Selector · Registry"]:::transport
+            Transport["Transport::Strategy::Trait<br/>CircuitBreaker \ Retry \ Selector \ Registry"]:::transport
             Telemetry["Telemetry - OTLP"]:::common
             Build["Build::Define::Table<br/>shared bundler defines"]:::common
-            TS["TypeScript companions<br/>Container · EffectSmol · PubSub · Ref · Result"]:::common
+            TS["TypeScript companions<br/>Container \ EffectSmol \ PubSub \ Ref \ Result"]:::common
         end
     end
 
@@ -244,7 +244,7 @@ graph LR
     end
 
     subgraph GROVE["Grove 🌳 - Transport + Telemetry"]
-        GTrans["TransportStrategy implementations<br/>gRPC · IPC · WASM · Mist"]:::consumer
+        GTrans["TransportStrategy implementations<br/>gRPC \ IPC \ WASM \ Mist"]:::consumer
         GTrans -.implements.-> Transport
     end
 
