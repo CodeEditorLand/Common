@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Compositional::Element_Assembly_Test!(Common, "Common")` expands the single
-//!   test `Assembly_Graph_Validates`.
+//! - `Compositional::Element_Assembly_Test!(Common, "Common")` expands the
+//!   single test `Assembly_Graph_Validates`.
 //! - `MUST` assert that `Common::Assembly::Graph()` folds and validates,
 //!   `Materials()` and `Addresses()` are non-empty, `Declaration().Check()`
 //!   passes, and the closure from `Node::Assembly("Common")` contains every
