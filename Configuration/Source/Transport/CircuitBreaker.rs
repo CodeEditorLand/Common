@@ -187,9 +187,13 @@ impl Struct {
 	pub fn New(Configuration:Configuration::Struct) -> Self {
 		Self {
 			Configuration,
+
 			FailureCount:0,
+
 			HalfOpenSuccesses:0,
+
 			IsOpen:false,
+
 			OpenedAt:None,
 		}
 	}
@@ -198,9 +202,9 @@ impl Struct {
 	/// probes are allowed).
 	fn InHalfOpen(&self) -> bool {
 		self.IsOpen
-			&& self
-				.OpenedAt
-				.is_some_and(|At| At.elapsed() >= self.Configuration.ResetTimeout)
+			&& self.OpenedAt.is_some_and(|At| {
+				At.elapsed() >= self.Configuration.ResetTimeout
+			})
 	}
 
 	/// Returns `true` if the circuit allows requests through: closed, or open
@@ -213,12 +217,17 @@ impl Struct {
 	pub fn RecordSuccess(&mut self) {
 		if self.IsOpen {
 			if self.InHalfOpen() {
-				self.HalfOpenSuccesses = self.HalfOpenSuccesses.saturating_add(1);
+				self.HalfOpenSuccesses =
+					self.HalfOpenSuccesses.saturating_add(1);
 
-				if self.HalfOpenSuccesses >= self.Configuration.SuccessThreshold {
+				if self.HalfOpenSuccesses >= self.Configuration.SuccessThreshold
+				{
 					self.IsOpen = false;
+
 					self.OpenedAt = None;
+
 					self.HalfOpenSuccesses = 0;
+
 					self.FailureCount = 0;
 				}
 			}
@@ -237,6 +246,7 @@ impl Struct {
 		if self.IsOpen {
 			if self.InHalfOpen() {
 				self.HalfOpenSuccesses = 0;
+
 				self.OpenedAt = Some(std::time::Instant::now());
 			}
 
@@ -247,7 +257,9 @@ impl Struct {
 
 		if self.FailureCount >= self.Configuration.FailureThreshold {
 			self.IsOpen = true;
+
 			self.OpenedAt = Some(std::time::Instant::now());
+
 			self.HalfOpenSuccesses = 0;
 		}
 	}

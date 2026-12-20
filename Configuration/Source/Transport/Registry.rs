@@ -3,9 +3,9 @@
 //! ## Contract
 //!
 //! - `Register(Name, Transport) -> Result<(), Error::Struct>`: refuses an empty
-//!   or whitespace-only `Name` with `InvalidRequest`, then stores the
-//!   instance; re-registering the same `Arc` under the same name is idempotent;
-//!   a different instance under a taken name is refused with `InvalidRequest`
+//!   or whitespace-only `Name` with `InvalidRequest`, then stores the instance;
+//!   re-registering the same `Arc` under the same name is idempotent; a
+//!   different instance under a taken name is refused with `InvalidRequest`
 //!   (mechanism: `Arc::ptr_eq` + `Result`).
 //! - `Unregister(Name) -> Result<(), Error::Struct>`: removes a transport;
 //!   refuses an unknown name with `NotFound` (mechanism: `match`); removing the
