@@ -83,12 +83,12 @@ graph TB
 - `Mountain`, `Air`, `Echo`, `Mist`, `Rest`, `SideCar`, and `Grove` all depend
   on `Common`'s definitions
 
-| Attribute    | Value                                                                           |
-| ------------ | ------------------------------------------------------------------------------- |
-| Language     | `Rust` (edition 2024)                                                           |
-| Crate type   | Library (no binary)                                                             |
+| Attribute    | Value                                                                                                                   |
+| ------------ | ----------------------------------------------------------------------------------------------------------------------- |
+| Language     | `Rust` (edition 2024)                                                                                                   |
+| Crate type   | Library (no binary)                                                                                                     |
 | Dependencies | `tauri`, `async-trait`, `serde`, `thiserror`, `url`, `tokio`, `futures` (shared OTLP telemetry via `Common::Telemetry`) |
-| Consumers    | `Mountain`, `Air`, `Echo`, `Mist`, `Rest`, `SideCar`, `Grove`                   |
+| Consumers    | `Mountain`, `Air`, `Echo`, `Mist`, `Rest`, `SideCar`, `Grove`                                                           |
 
 ---
 
@@ -328,8 +328,8 @@ pub trait TransportStrategy: Send + Sync {
 `Common`'s telemetry module provides an OTLP-only emit surface. PostHog is
 decommissioned.
 
-| Pipe | Configuration |
-| ---- | ------------- |
+| Pipe | Configuration                                                                       |
+| ---- | ----------------------------------------------------------------------------------- |
 | OTLP | `Pipe` (endpoint), `Emit`, `Capture`; disabled in production and by `Capture=false` |
 
 - Sidecars import via `Common::Telemetry::*`; Mountain keeps compile-time

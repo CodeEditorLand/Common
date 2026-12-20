@@ -9,8 +9,8 @@
 //!
 //! ## Limits
 //!
-//! - Does not initialize itself: the static reads `None` until
-//!   `Initialize::Fn` writes it.
+//! - Does not initialize itself: the static reads `None` until `Initialize::Fn`
+//!   writes it.
 //! - A later `Initialize` call does not replace the tier.
 
 use std::sync::OnceLock;

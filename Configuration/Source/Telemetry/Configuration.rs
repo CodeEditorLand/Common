@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn() -> Struct`: reads the three environment variables `Capture`,
-//!   `Emit` and `Pipe` so the names and defaults live in one place.
+//! - `Fn() -> Struct`: reads the three environment variables `Capture`, `Emit`
+//!   and `Pipe` so the names and defaults live in one place.
 //! - `MUST` fall back to the default when a string variable is unset or empty
 //!   (mechanism: `ReadString` filters empty values).
 //! - `MUST` treat an unset boolean variable as its fallback and a set but

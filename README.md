@@ -156,9 +156,9 @@ consistent and predictable everywhere.
 `Selector`, `Environment`, `Type`, `Registry`, `CircuitBreaker`, `Retry`,
 `Correlation` and `Timestamp`. Concrete implementations live in `Grove` 🌳.
 
-**OTLP Telemetry** - `Telemetry/` provides the shared `OTLP` surface:
-`Capture`, `Client`, `Configuration`, `EmitOTLPSpan`, `Initialize`, `Allowed`,
-`Tier` and `Traceparent`. Capture functions are no-ops in release builds
+**OTLP Telemetry** - `Telemetry/` provides the shared `OTLP` surface: `Capture`,
+`Client`, `Configuration`, `EmitOTLPSpan`, `Initialize`, `Allowed`, `Tier` and
+`Traceparent`. Capture functions are no-ops in release builds
 (`cfg!(debug_assertions)`) and respect `Capture=false` and the `Allowed` gates.
 Configuration comes from `.env.Land.Telemetry` (`Pipe`, `Emit`, `Capture`,
 `Trace`, `Record`).
@@ -178,8 +178,8 @@ crypto and access helpers (`Access`, `Decrypt`, `Encrypt`, `Get`, `Put`,
 `Redirect`, `Response`, `Uint8ArrayFromObject`).
 
 **Minimal Dependencies** - The crate depends on `serde`, `serde_json`, `tokio`,
-`async-trait`, `thiserror`, `url`, `uuid`, `futures`, `anyhow`, `log` and `rand`,
-plus the workspace substrates `Lexeme`, `Connective`, `Compositional`,
+`async-trait`, `thiserror`, `url`, `uuid`, `futures`, `anyhow`, `log` and
+`rand`, plus the workspace substrates `Lexeme`, `Connective`, `Compositional`,
 `Composite`, `Console` and `Hosted`. It contains no `gRPC` server or transport
 implementation; the `tauri` dependency exists only for the `From<tauri::Error>`
 conversion in `Error::Common::Enum`.
@@ -402,7 +402,7 @@ on it.
 | **Cocoon** 🦋   | Shares the DTO data contract vocabulary over IPC.                                                      |
 | **Wind** 🍃     | Mirrors `Build/Define.rs` into `Defines.ts` and consumes the shared service vocabulary.                |
 | **Air** 🪁      | Uses the `Transport` and `Telemetry` modules for daemon communication.                                 |
-| **Echo** 📣     | Consumes the shared `OTLP` telemetry pipe.                                                              |
+| **Echo** 📣     | Consumes the shared `OTLP` telemetry pipe.                                                             |
 | **Sidecars**    | All `Rust` sidecars consume the shared telemetry pipe.                                                 |
 | **Tests**       | Mock trait providers and the `tests/` runtime contracts enable isolated unit testing.                  |
 
@@ -532,7 +532,7 @@ Common is designed to be compatible with:
 | **Cocoon** 🦋   | Shares the DTO data contract vocabulary over IPC                                             |
 | **Wind** 🍃     | Mirrors `Build/Define.rs` into `Defines.ts` and shares service vocabulary                    |
 | **Air** 🪁      | Consumes `Transport` and `Telemetry` modules for daemon communication                        |
-| **Echo** 📣     | Consumes the shared `OTLP` telemetry pipe                                                     |
+| **Echo** 📣     | Consumes the shared `OTLP` telemetry pipe                                                    |
 | **Sidecars**    | All `Rust` sidecars consume the shared telemetry pipe                                        |
 | **Tests**       | Mock implementations and `vitest` / assembly tests enable isolated verification              |
 

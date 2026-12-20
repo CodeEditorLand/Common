@@ -46,7 +46,9 @@ pub trait Trait<Capability:?Sized>: EnvironmentTrait {
 	/// environment is not itself the `Arc` payload. An environment that is
 	/// always stored as `Arc<Self>` overrides this to clone the handle and
 	/// coerce it to `Arc<Capability>`, avoiding the allocation on every call.
-	fn Require_FromArc(this:&Arc<Self>) -> Arc<Capability> { (**this).Require() }
+	fn Require_FromArc(this:&Arc<Self>) -> Arc<Capability> {
+		(**this).Require()
+	}
 }
 
 /// A blanket implementation that allows an `Arc<TEnvironment>` to provide a
