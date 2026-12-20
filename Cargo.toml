@@ -1,6 +1,7 @@
 [dependencies]
 Lexeme = { workspace = true }
 Connective = { workspace = true }
+Compositional = { workspace = true }
 Composite = { workspace = true }
 Console = { workspace = true }
 Hosted = { workspace = true }

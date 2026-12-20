@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Connective::Element_Assembly_Test!(Common, "Common")` expands the single
+//! - `Compositional::Element_Assembly_Test!(Common, "Common")` expands the single
 //!   test `Assembly_Graph_Validates`.
 //! - `MUST` assert that `Common::Assembly::Graph()` folds and validates,
 //!   `Materials()` and `Addresses()` are non-empty, `Declaration().Check()`
@@ -48,4 +48,4 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-Connective::Element_Assembly_Test!(Common, "Common");
+Compositional::Element_Assembly_Test!(Common, "Common");

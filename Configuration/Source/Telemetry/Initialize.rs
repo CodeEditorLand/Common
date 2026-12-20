@@ -8,7 +8,7 @@
 //! - `MUST NOT` emit when `Allowed::PostHog::Fn()` is `false` (mechanism: early
 //!   `return`).
 //! - Refuses a client that fails to build when `ClientOptionsBuilder::build`
-//!   returns `Err` (mechanism: `Connective::Recover!` returns early via
+//!   returns `Err` (mechanism: `Compositional::Recover!` returns early via
 //!   `Miss`).
 //!
 //! ## Limits
@@ -37,7 +37,7 @@ pub async fn Fn(Tier:Tier::Enum) {
 
 	let Configuration = Allowed::Cached::Fn();
 
-	let Options = Connective::Recover! {
+	let Options = Compositional::Recover! {
 		Result: posthog_rs::ClientOptionsBuilder::default()
 			.api_key(Configuration.Key.clone())
 			.host(Configuration.Host.clone())

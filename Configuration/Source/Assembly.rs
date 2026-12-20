@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Connective::Element_Assembly!` declares the `Common` assembly: eleven
+//! - `Compositional::Element_Assembly!` declares the `Common` assembly: eleven
 //!   materials, `Requires: ["clock"]` and `Provides: ["contracts"]`.
 //! - `MUST` keep every material's `Operation` inside its `Division`: the macro
 //!   asserts it at compile time (`const _: () = assert!(...)`).
@@ -17,7 +17,7 @@
 //! Because: naming the materials here lets the backplane fold Common into the
 //! same graph as every other Element.
 
-Connective::Element_Assembly! {
+Compositional::Element_Assembly! {
 	Name: "Common",
 
 	Materials: [

@@ -375,11 +375,15 @@ DefineSkyEvents! {
 
 	DebugStopped                                  => "sky://debug/stopped",
 
+	DiagnosticGetBootMarks                        => "sky://diagnostic/get-boot-marks",
+
 	EditorDiff                                    => "sky://editor/diff",
 
 	LanguageServerStatus                          => "sky://language/server-status",
 
 	SCMRegisterGroup                              => "sky://scm/registerGroup",
+
+	SearchProgress                                => "sky://search/progress",
 
 	StorageChanged                                => "sky://storage/changed",
 
@@ -589,7 +593,7 @@ export default {
 		let TSPath = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
 			.join("../Wind/Source/IPC/SkyEvent.ts");
 
-		let Source = Connective::Recover! {
+		let Source = Compositional::Recover! {
 			Result: std::fs::read_to_string(&TSPath),
 
 			Miss: return,
