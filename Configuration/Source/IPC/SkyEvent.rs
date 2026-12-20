@@ -350,6 +350,10 @@ DefineSkyEvents! {
 
 	WebviewSetHTML                                => "sky://webview/set-html",
 
+	WebviewFindInFrame                            => "sky://webview/findInFrame",
+
+	WebviewStopFindInFrame                        => "sky://webview/stopFindInFrame",
+
 	// --- Window ---
 	WindowShowTextDocument                        => "sky://window/showTextDocument",
 

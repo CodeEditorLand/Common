@@ -1075,6 +1075,11 @@ export default {
 	/// registry: a wire handled by Mountain but missing here cannot be named
 	/// by any consumer and drifts silently.
 	///
+	/// An `Ack` reason (`Reason::New("Commands:EventAck")`) is the
+	/// acknowledgement label, not an IPC wire, and is skipped; Mountain's
+	/// dispatch wires are `Store::Vocabulary::IPC::*` constants plus the few
+	/// lowercase literal match arms.
+	///
 	/// A standalone Common checkout has no Mountain sibling; that is
 	/// `NotEvaluated`, never agreement.
 	#[test]
@@ -1097,7 +1102,25 @@ export default {
 
 		let mut Missing:Vec<String> = Vec::new();
 
-		for Part in Text.split('"') {
+		let mut Rest = Text.as_str();
+
+		while let Some(Start) = Rest.find('"') {
+			let After = &Rest[Start + 1..];
+
+			let Some(End) = After.find('"') else {
+				break;
+			};
+
+			let Part = &After[..End];
+
+			let Before = Rest[..Start].trim_end();
+
+			Rest = &After[End + 1..];
+
+			if Before.ends_with("Reason::New(") {
+				continue;
+			}
+
 			let Some((Prefix, Method)) = Part.split_once(':') else {
 				continue;
 			};
@@ -1105,7 +1128,7 @@ export default {
 			let PrefixOk = Prefix
 				.chars()
 				.next()
-				.is_some_and(|First| First.is_ascii_alphabetic())
+				.is_some_and(|First| First.is_ascii_lowercase())
 				&& Prefix.chars().all(|Each| Each.is_ascii_alphanumeric());
 
 			let MethodOk = !Method.is_empty()

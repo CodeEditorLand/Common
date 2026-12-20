@@ -30,6 +30,11 @@ pub mod Common {
 	//!   other `ErrorKind` to `FileSystemIO`.
 	//! - `From<serde_json::Error>` produces `SerializationError`;
 	//!   `From<tauri::Error>` produces `UserInterfaceInteraction`.
+	//! - `Enum::NotImplemented { FeatureName }` is the honest refusal for a
+	//!   feature this build does not provide; its `Display` names the feature
+	//!   and states that the lane-owned Element that owns it must provide the
+	//!   behaviour, while Common only reports the refusal (mechanism:
+	//!   `#[error(...)]` and the `NotImplementedDisplayNamesFeature` test).
 	//!
 	//! ## Limits
 	//!
@@ -39,6 +44,9 @@ pub mod Common {
 	//! - Does not classify every `std::io::ErrorKind` individually: only
 	//!   `NotFound`, `PermissionDenied` and `AlreadyExists` have dedicated
 	//!   variants.
+	//! - Does not implement any feature: `NotImplemented` only names the
+	//!   missing feature and points at the owning lane-owned Element; that
+	//!   Element supplies the behaviour.
 
 	use std::path::PathBuf;
 
@@ -116,8 +124,12 @@ pub mod Common {
 			Reason:String,
 		},
 
-		/// A requested feature is not implemented.
-		#[error("Feature not implemented: {FeatureName}")]
+		/// A requested feature is not implemented by this build.
+		#[error(
+			"Feature '{FeatureName}' is not implemented by this build; the \
+			 lane-owned Element that owns it must provide the behaviour \
+			 (Common only reports the refusal)"
+		)]
 		NotImplemented {
 			/// The feature that is not implemented.
 			FeatureName:String,
@@ -326,6 +338,25 @@ pub mod Common {
 	impl From<tauri::Error> for Enum {
 		fn from(TauriError:tauri::Error) -> Self {
 			Enum::UserInterfaceInteraction { Reason:TauriError.to_string() }
+		}
+	}
+
+	/// Proves the honest refusal names the missing feature and the ownership
+	/// split between Common and the lane-owned Element.
+	#[cfg(test)]
+	mod Test {
+		use super::Enum;
+
+		#[test]
+		fn NotImplementedDisplayNamesFeature() {
+			let Message = Enum::NotImplemented {
+				FeatureName:"Example::Feature".to_string(),
+			}
+			.to_string();
+
+			assert!(Message.contains("Example::Feature"), "{Message}");
+			assert!(Message.contains("lane-owned Element"), "{Message}");
+			assert!(Message.contains("Common only reports"), "{Message}");
 		}
 	}
 }
