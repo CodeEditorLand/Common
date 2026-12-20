@@ -8,11 +8,14 @@
 //!   `Provider::Trait::SendRequestToSideCar`.
 //! - `MUST NOT` swallow a failure: the effect returns the provider's
 //!   `Result<Value, Common::Enum>` unchanged (mechanism: `Result`).
+//! - `MUST` bound the await by `TimeoutMilliseconds` when it is non-zero: on
+//!   elapsed the effect returns `Common::Enum::IPCError` naming the sidecar
+//!   and the millis; `0` awaits without a bound.
 //!
 //! ## Limits
 //!
-//! - Does not enforce `TimeoutMilliseconds` or interpret the reply;
-//!   `Provider::Trait` owns both.
+//! - The provider also receives `TimeoutMilliseconds`; whichever deadline
+//!   fires first wins, and both map to `Common::Enum::IPCError`.
 
 use std::sync::Arc;
 
@@ -44,15 +47,37 @@ pub fn Fn(
 
 		let ParametersClone = Parameters.clone();
 
+		let SideCarLabel = SideCarIdentifier.clone();
+
 		Box::pin(async move {
-			Capability
-				.SendRequestToSideCar(
-					SideCarIdentifierClone,
-					MethodClone,
-					ParametersClone,
-					TimeoutMilliseconds,
-				)
-				.await
+			let Call = Capability.SendRequestToSideCar(
+				SideCarIdentifierClone,
+				MethodClone,
+				ParametersClone,
+				TimeoutMilliseconds,
+			);
+
+			if TimeoutMilliseconds == 0 {
+				return Call.await;
+			}
+
+			match tokio::time::timeout(
+				std::time::Duration::from_millis(TimeoutMilliseconds),
+				Call,
+			)
+			.await
+			{
+				Ok(Outcome) => Outcome,
+
+				Err(_) => {
+					Err(Common::Enum::IPCError {
+						Description:format!(
+							"request to {} timed out after {} ms",
+							SideCarLabel, TimeoutMilliseconds
+						),
+					})
+				},
+			}
 		})
 	}))
 }

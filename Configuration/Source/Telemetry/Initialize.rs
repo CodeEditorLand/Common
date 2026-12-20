@@ -2,25 +2,35 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(Tier::Enum)`: stores `Tier` in `Client::TierStatic` and emits the
-//!   session-start OTLP span when the OTLP gate is open.
+//! - `Fn(Tier::Enum)`: stores `Tier` in `Client::TierStatic` on the first call
+//!   and emits the session-start OTLP span once; a second call logs a warning
+//!   naming the kept tier and emits nothing (idempotent across calls).
 //! - `MUST NOT` emit when `Allowed::OTLP::Fn()` is `false` (mechanism:
 //!   `Capture::Event::Fn` and `EmitOTLPSpan::Span::Fn` return early).
 //!
 //! ## Limits
 //!
-//! - Does not overwrite a stored tier: `OnceLock::set` rejects a second write
-//!   and the result is discarded.
-//! - Not idempotent across calls: when the gate is open, every call emits
-//!   another session-start span through `Capture::Session::Fn`.
+//! - A second call never overwrites the stored tier; it is reported with
+//!   `log::warn!` instead of being silently discarded.
 
 use crate::Telemetry::{Capture, Client, Tier};
 
 /// Initializes the telemetry infrastructure for a given sidecar tier.
 ///
-/// Stores `Tier` in `Client::TierStatic` and emits the session-start span.
+/// Stores `Tier` in `Client::TierStatic` and emits the session-start span on
+/// the first call; a second call warns and emits nothing.
 pub async fn Fn(Tier:Tier::Enum) {
-	let _ = Client::TierStatic.set(Tier);
+	match Client::TierStatic.set(Tier) {
+		Ok(()) => {
+			Capture::Session::Fn();
+		},
 
-	Capture::Session::Fn();
+		Err(_) => {
+			log::warn!(
+				target:"Common::Telemetry",
+				"telemetry already initialised; keeping the first tier ({})",
+				Tier.AsStr()
+			);
+		},
+	}
 }

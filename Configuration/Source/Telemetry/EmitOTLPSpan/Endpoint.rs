@@ -12,10 +12,13 @@
 //! - Refuses an `https://` endpoint with an `Err` (mechanism: `Result`): the
 //!   exporter opens a plain `TcpStream` and would send the request in cleartext
 //!   to port 443.
+//! - Refuses an empty host, a missing port or a port outside `1..=65535`
+//!   (mechanism: `Result` with a static message).
 //!
 //! ## Limits
 //!
-//! - Does not validate or resolve the host, and does not check the port.
+//! - Does not resolve the host (no DNS lookup); validates only that the host is
+//!   non-empty and that the port parses to `1..=65535`.
 //! - Does not handle a missing collector: `Span::Fn` delegates endpoint
 //!   handling to `Console::Telemetry::Span_Gated`, so nothing in this crate
 //!   calls `Fn`.
@@ -72,6 +75,28 @@ pub(crate) fn Fn(Endpoint:&str) -> Result<Struct, &'static str> {
 
 		_ => Path,
 	};
+
+	// Validate the host and port: an empty host, a missing port or a port
+	// outside 1..=65535 is refused before any socket is opened.
+	let (Host, Port) = match HostPort.rsplit_once(':') {
+		Some((Host, Port)) => (Host, Port),
+
+		None => (HostPort.as_str(), ""),
+	};
+
+	if Host.is_empty() || Host == "[]" {
+		return Err("collector endpoint needs a host");
+	}
+
+	if Port.is_empty() {
+		return Err("collector endpoint needs a port (host:port)");
+	}
+
+	match Port.parse::<u16>() {
+		Ok(Value) if Value > 0 => {},
+
+		_ => return Err("collector endpoint port must be 1-65535"),
+	}
 
 	Ok(Struct { HostPort, Path, Scheme:Scheme::Plaintext })
 }
