@@ -11,7 +11,8 @@
 //!   parse those metadata keys; an absent key yields `None`.
 //! - `Validate() -> Result<(), String>`: refuses an empty `Method`, an empty
 //!   `CorrelationIdentifier` when present, a non-numeric or zero `timeout_ms`,
-//!   and a non-numeric `priority` (mechanism: `Result`).
+//!   a non-numeric `priority`, an empty or non-token metadata key and a
+//!   metadata value containing a control character (mechanism: `Result`).
 //! - `MUST NOT` treat a present but unparseable `timeout_ms` as "no deadline":
 //!   `Validate` rejects it.
 //!
@@ -19,7 +20,9 @@
 //!
 //! - No protocol-level method syntax is checked; dot notation is a convention,
 //!   not a validated grammar.
-//! - Metadata keys other than `timeout_ms` and `priority` are not validated.
+//! - Metadata keys other than `timeout_ms` and `priority` have no checked
+//!   meaning: `Validate` checks only that keys are non-empty tokens and values
+//!   contain no control characters.
 //! - Nothing at this level: it is a plain data struct; `Validate` and the
 //!   transport own checking a request's consistency.
 
@@ -206,6 +209,25 @@ impl Struct {
 			None => {},
 		}
 
+		for (Key, Value) in &self.Metadata {
+			if Key.is_empty() {
+				return Err("metadata key cannot be empty".to_string());
+			}
+
+			if !Key.bytes().all(|Byte| {
+				Byte.is_ascii_alphanumeric()
+					|| matches!(Byte, b'_' | b'-' | b'.')
+			}) {
+				return Err(format!("metadata key is not a token: {Key}"));
+			}
+
+			if Value.chars().any(char::is_control) {
+				return Err(format!(
+					"metadata value for {Key} contains a control character"
+				));
+			}
+		}
+
 		Ok(())
 	}
 }
@@ -219,7 +241,8 @@ pub mod Test {
 	//! - Proves `New` fills a correlation id and timestamp and leaves payload,
 	//!   metadata and hint empty; builder setters round-trip; `Validate`
 	//!   accepts a valid request and refuses an empty method, empty correlation
-	//!   id, malformed/zero `timeout_ms` and malformed `priority`.
+	//!   id, malformed/zero `timeout_ms`, malformed `priority`, an empty or
+	//!   non-token metadata key and a metadata value with a control character.
 	//! - `MUST NOT` accept a malformed or zero deadline: the refusal tests pin
 	//!   that `Validate` returns `Err`.
 	//!
@@ -228,7 +251,8 @@ pub mod Test {
 	//! - Test-only; it asserts no wire encoding or transport behaviour.
 	//! - Test identities: `TestUnifiedRequestCreation`,
 	//!   `TestUnifiedRequestBuilder`, `TestUnifiedRequestValidation`,
-	//!   `MalformedDeadlineIsRefused`, `MalformedPriorityIsRefused`.
+	//!   `MalformedDeadlineIsRefused`, `MalformedPriorityIsRefused`,
+	//!   `MalformedMetadataIsRefused`.
 
 	use super::{super::Type, Struct};
 
@@ -320,6 +344,30 @@ pub mod Test {
 		assert!(Request.Validate().is_err());
 
 		let Valid = Struct::New("valid.method").WithPriority(5);
+
+		assert!(Valid.Validate().is_ok());
+	}
+
+	#[test]
+	fn MalformedMetadataIsRefused() {
+		let EmptyKey = Struct::New("valid.method").WithMetadata("", "value");
+
+		assert!(EmptyKey.Validate().is_err());
+
+		let BadKey =
+			Struct::New("valid.method").WithMetadata("bad key", "value");
+
+		assert!(BadKey.Validate().is_err());
+
+		let ControlValue =
+			Struct::New("valid.method").WithMetadata("key", "line\nbreak");
+
+		assert!(ControlValue.Validate().is_err());
+
+		let Valid = Struct::New("valid.method").WithMetadata(
+			"traceparent",
+			"00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-01",
+		);
 
 		assert!(Valid.Validate().is_ok());
 	}

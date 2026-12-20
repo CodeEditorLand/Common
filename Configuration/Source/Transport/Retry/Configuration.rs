@@ -9,13 +9,15 @@
 //! - `From<&Transport::Config::Struct>` projects `MaximumRetries`,
 //!   `RetryBaseDelay`, `RetryMaximumDelay` and `RetryJitterEnabled` from the
 //!   shared configuration; the shared configuration is the authority.
+//! - `Validate() -> Result<(), String>`: refuses zero `MaximumAttempts`, a zero
+//!   `BaseDelay` or `MaximumDelay`, and a `MaximumDelay` below `BaseDelay`
+//!   (mechanism: `Result`).
 //!
 //! ## Limits
 //!
-//! - No validation of the values: zero attempts, a zero delay or a maximum
-//!   below the base delay are accepted as given.
-//! - Nothing at this level: it is a plain config struct; the retry strategy
-//!   owns enforcement.
+//! - `Validate` checks only the numeric bounds; the retry strategy owns how
+//!   delays are scheduled and enforced.
+//! - Nothing at this level beyond that: it is a plain config struct.
 
 use std::time::Duration;
 
@@ -33,6 +35,39 @@ pub struct Struct {
 
 	/// Whether to add jitter to retry delays.
 	pub JitterEnabled:bool,
+}
+
+impl Struct {
+	/// Validates the retry timings.
+	///
+	/// # Errors
+	///
+	/// Returns a message when `MaximumAttempts` is zero, `BaseDelay` or
+	/// `MaximumDelay` is zero, or `MaximumDelay` is below `BaseDelay`.
+	pub fn Validate(&self) -> Result<(), String> {
+		if self.MaximumAttempts == 0 {
+			return Err(
+				"maximum_attempts must be greater than zero".to_string()
+			);
+		}
+
+		if self.BaseDelay.is_zero() {
+			return Err("base_delay must be greater than zero".to_string());
+		}
+
+		if self.MaximumDelay.is_zero() {
+			return Err("maximum_delay must be greater than zero".to_string());
+		}
+
+		if self.MaximumDelay < self.BaseDelay {
+			return Err(format!(
+				"maximum_delay ({:?}) is below base_delay ({:?})",
+				self.MaximumDelay, self.BaseDelay
+			));
+		}
+
+		Ok(())
+	}
 }
 
 impl Default for Struct {
@@ -75,7 +110,9 @@ mod Test {
 	//! ## Contract
 	//!
 	//! - Proves `From<&Config::Struct>` projects every field and `Default`
-	//!   agrees with the shared configuration's defaults.
+	//!   agrees with the shared configuration's defaults; `Validate` accepts
+	//!   the defaults and refuses zero attempts, zero delays and a maximum
+	//!   below the base delay.
 	//!
 	//! ## Limits
 	//!
@@ -122,5 +159,33 @@ mod Test {
 		assert_eq!(View.MaximumDelay, Fallback.MaximumDelay);
 
 		assert_eq!(View.JitterEnabled, Fallback.JitterEnabled);
+	}
+
+	/// `Validate` accepts the defaults and refuses zero attempts, zero delays
+	/// and a maximum delay below the base delay.
+	#[test]
+	fn InvalidTimingsAreRefused() {
+		assert!(Struct::default().Validate().is_ok());
+
+		let NoAttempts = Struct { MaximumAttempts:0, ..Struct::default() };
+
+		assert!(NoAttempts.Validate().is_err());
+
+		let ZeroBase = Struct { BaseDelay:Duration::ZERO, ..Struct::default() };
+
+		assert!(ZeroBase.Validate().is_err());
+
+		let ZeroMaximum =
+			Struct { MaximumDelay:Duration::ZERO, ..Struct::default() };
+
+		assert!(ZeroMaximum.Validate().is_err());
+
+		let Inverted = Struct {
+			BaseDelay:Duration::from_secs(5),
+			MaximumDelay:Duration::from_secs(1),
+			..Struct::default()
+		};
+
+		assert!(Inverted.Validate().is_err());
 	}
 }
