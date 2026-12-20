@@ -182,6 +182,7 @@ mod Test {
 
 		let Inverted = Struct {
 			BaseDelay:Duration::from_secs(5),
+
 			MaximumDelay:Duration::from_secs(1),
 			..Struct::default()
 		};

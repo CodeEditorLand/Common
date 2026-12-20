@@ -252,8 +252,11 @@ mod tests {
 		match Resolve("sign", "validate") {
 			Err(Common::Enum::NotImplemented { FeatureName }) => {
 				assert!(FeatureName.contains("sign"), "{FeatureName}");
+
 				assert!(FeatureName.contains("validate"), "{FeatureName}");
+
 				assert!(FeatureName.contains("Wind"), "{FeatureName}");
+
 				assert!(FeatureName.contains("Mountain"), "{FeatureName}");
 			},
 
@@ -279,6 +282,7 @@ mod tests {
 		match Resolve("sign", "noSuchMethod") {
 			Err(Common::Enum::IPCError { Description }) => {
 				assert!(Description.contains("sign"), "{Description}");
+
 				assert!(Description.contains("noSuchMethod"), "{Description}");
 			},
 
