@@ -137,11 +137,13 @@ impl Struct {
 
 	/// Returns the full error message with all context included.
 	pub fn FullMessage(&self) -> String {
-		let mut MessageText = self.Message.clone();
+		let mut MessageText = Hosted::Text::Builder::New();
+
+		MessageText.Text(&self.Message);
 
 		match &self.Method {
 			Some(Method) => {
-				MessageText.push_str(&format!(" (method: {})", Method));
+				MessageText.Text(&format!(" (method: {})", Method));
 			},
 
 			None => {},
@@ -149,7 +151,7 @@ impl Struct {
 
 		match &self.CorrelationIdentifier {
 			Some(CorrelationIdentifier) => {
-				MessageText.push_str(&format!(
+				MessageText.Text(&format!(
 					" (correlation_id: {})",
 					CorrelationIdentifier
 				));
@@ -159,12 +161,11 @@ impl Struct {
 		}
 
 		if !self.TransportKind.is_empty() {
-			MessageText
-				.push_str(&format!(" (transport: {})", self.TransportKind));
+			MessageText.Text(&format!(" (transport: {})", self.TransportKind));
 		}
 
 		if self.RetryAttempt > 0 {
-			MessageText.push_str(&format!(" (retry: {})", self.RetryAttempt));
+			MessageText.Text(&format!(" (retry: {})", self.RetryAttempt));
 		}
 
 		if !self.Context.is_empty() {
@@ -175,18 +176,18 @@ impl Struct {
 				.collect::<Vec<_>>()
 				.join(", ");
 
-			MessageText.push_str(&format!(" (context: {{{}}})", ContextString));
+			MessageText.Text(&format!(" (context: {{{}}})", ContextString));
 		}
 
 		match &self.Source {
 			Some(SourceError) => {
-				MessageText.push_str(&format!(" (cause: {})", SourceError));
+				MessageText.Text(&format!(" (cause: {})", SourceError));
 			},
 
 			None => {},
 		}
 
-		MessageText
+		MessageText.Finish()
 	}
 }
 
