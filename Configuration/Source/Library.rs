@@ -46,6 +46,9 @@ pub mod Template;
 /// The Common Element's Composite assembly declaration.
 pub mod Assembly;
 
+/// The product-plane boundary gate.
+pub mod Boundary;
+
 /// Bundler-facing build metadata (the shared define vocabulary).
 pub mod Build;
 
