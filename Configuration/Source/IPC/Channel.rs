@@ -789,6 +789,26 @@ DefineChannels! {
 	DiagnosticsGetWorkspaceFileExtensions         => "diagnostics:getWorkspaceFileExtensions",
 
 	DiagnosticsReportWorkspaceStats               => "diagnostics:reportWorkspaceStats",
+
+	LanguagePacksGetAvailable                     => "languagePacks:getAvailableLanguages",
+
+	LanguagePacksGetInstalled                     => "languagePacks:getInstalledLanguages",
+
+	LanguagePacksGetTranslationsUri               => "languagePacks:getBuiltInExtensionTranslationsUri",
+
+	ExtensionTipsServiceImportant                 => "extensionTipsService:getImportantExecutableBasedTips",
+
+	ExtensionTipsServiceOther                     => "extensionTipsService:getOtherExecutableBasedTips",
+
+	ExtensionTipsServiceWorkspaces                => "extensionTipsService:getAllWorkSpacesTips",
+
+	ExtensionTipsServiceConfig                    => "extensionTipsService:getConfigBasedTips",
+
+	ExtensionTipsServiceForExecutable             => "extensionTipsService:getImportantExecutableBasedTipsForExecutable",
+
+	LanguageDetectionDetect                       => "languageDetection:detectLanguage",
+
+	LanguageDetectionHints                        => "languageDetection:provideLanguageDetectionHints",
 }
 
 impl Enum {

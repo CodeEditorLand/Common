@@ -60,10 +60,6 @@ pub const Table:&[(&str, &str)] = &[
 	("sandboxHelper", r#"{}"#),
 	("mcpGateway", r#"{}"#),
 	(
-		"extensionTipsService",
-		r#"{"getImportantExecutableBasedTips":[],"getOtherExecutableBasedTips":[],"getAllWorkSpacesTips":[],"getConfigBasedTips":[],"getImportantExecutableBasedTipsForExecutable":[]}"#,
-	),
-	(
 		"userDataSync",
 		r#"{"_getInitialData":[0,[],null],"accept":{"__Stub":"Undefined"},"resolveContent":null,"replace":{"__Stub":"Undefined"},"reset":{"__Stub":"Undefined"},"stop":{"__Stub":"Undefined"},"pull":{"__Stub":"Undefined"},"hasPreviouslySynced":false,"hasLocalData":false,"turnOn":{"__Stub":"Undefined"},"turnOff":{"__Stub":"Undefined"}}"#,
 	),
@@ -75,14 +71,6 @@ pub const Table:&[(&str, &str)] = &[
 	(
 		"userDataAutoSync",
 		r#"{"triggerSync":{"__Stub":"Undefined"},"turnOn":{"__Stub":"Undefined"},"turnOff":{"__Stub":"Undefined"}}"#,
-	),
-	(
-		"languageDetection",
-		r#"{"detectLanguage":null,"provideLanguageDetectionHints":{"fileExtensions":{"extensions":[]}}}"#,
-	),
-	(
-		"languagePacks",
-		r#"{"getAvailableLanguages":[],"getInstalledLanguages":[],"getBuiltInExtensionTranslationsUri":{"__Stub":"Undefined"}}"#,
 	),
 	(
 		"userDataSyncUtil",
