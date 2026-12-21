@@ -218,9 +218,15 @@ mod tests {
 	fn ResolveRefusesListedStub() {
 		match Resolve("v8InspectProfiling", "startProfiling") {
 			Err(Common::Enum::NotImplemented { FeatureName }) => {
-				assert!(FeatureName.contains("v8InspectProfiling"), "{FeatureName}");
+				assert!(
+					FeatureName.contains("v8InspectProfiling"),
+					"{FeatureName}"
+				);
 
-				assert!(FeatureName.contains("startProfiling"), "{FeatureName}");
+				assert!(
+					FeatureName.contains("startProfiling"),
+					"{FeatureName}"
+				);
 
 				assert!(FeatureName.contains("Wind"), "{FeatureName}");
 
@@ -248,7 +254,10 @@ mod tests {
 	fn ResolveRefusesUnknownMethod() {
 		match Resolve("v8InspectProfiling", "noSuchMethod") {
 			Err(Common::Enum::IPCError { Description }) => {
-				assert!(Description.contains("v8InspectProfiling"), "{Description}");
+				assert!(
+					Description.contains("v8InspectProfiling"),
+					"{Description}"
+				);
 
 				assert!(Description.contains("noSuchMethod"), "{Description}");
 			},
