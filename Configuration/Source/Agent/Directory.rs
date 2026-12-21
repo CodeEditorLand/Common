@@ -30,6 +30,30 @@
 //! Land does with them (create at startup, switch off) is the only thing this
 //! file declares.
 
+/// One prompt or agent path reflected from the upstream pointer file.
+///
+/// The single record type shared by Rest's collector and Maintain's build.
+#[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+pub struct Row {
+	/// The declaring family: the array name, or `Folder` for a constant.
+	pub Family:String,
+
+	/// The symbol: the constant name or `Array[index]`.
+	pub Name:String,
+
+	/// The resolved path string (e.g. `~/.claude/agents`, `.claude`).
+	pub Path:String,
+
+	/// The `PromptFileSource` member the row declares, or empty.
+	pub Source:String,
+
+	/// The `PromptsStorage` member the row declares, or empty.
+	pub Storage:String,
+
+	/// The upstream origin: `<Relative>:<line>`.
+	pub Origin:String,
+}
+
 /// One safeguard rule for a family and source pair.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Rule {
@@ -94,8 +118,7 @@ pub const Rules:&[Rule] = &[
 ];
 
 /// The paths Land adds beside the upstream fact rows.
-pub const Extras:&[Extra] =
-	&[Extra { Path:".mcp.json", Toggle:Toggle_MCP }];
+pub const Extras:&[Extra] = &[Extra { Path:".mcp.json", Toggle:Toggle_MCP }];
 
 /// Whether a toggle variable leaves its row switched on.
 pub fn Enabled(Toggle:&str) -> bool {
