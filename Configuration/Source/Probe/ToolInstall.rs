@@ -96,47 +96,63 @@ pub const Table:&[Root] = &[
 	Root { Tool:Homebrew, Kind:Kind::Absolute, Path:"/usr/local/bin" },
 	Root {
 		Tool:Homebrew,
+
 		Kind:Kind::Absolute,
+
 		Path:"/home/linuxbrew/.linuxbrew/bin",
 	},
 	// fnm: active multishell, then the current shims under home.
 	Root {
 		Tool:Fnm,
+
 		Kind:Kind::EnvDir { Env:"FNM_MULTISHELL_PATH", HomeFallback:None },
+
 		Path:"bin",
 	},
 	Root {
 		Tool:Fnm,
+
 		Kind:Kind::HomeRelative,
+
 		Path:".local/share/fnm/current/bin",
 	},
 	Root {
 		Tool:Fnm,
+
 		Kind:Kind::HomeRelative,
+
 		Path:"Library/Caches/fnm_multishells/current/bin",
 	},
 	// Volta: VOLTA_HOME or $HOME/.volta, then bin.
 	Root {
 		Tool:Volta,
+
 		Kind:Kind::EnvDir { Env:"VOLTA_HOME", HomeFallback:Some(".volta") },
+
 		Path:"bin",
 	},
 	// asdf: ASDF_DATA_DIR or $HOME/.asdf, then shims.
 	Root {
 		Tool:Asdf,
+
 		Kind:Kind::EnvDir { Env:"ASDF_DATA_DIR", HomeFallback:Some(".asdf") },
+
 		Path:"shims",
 	},
 	// nvm: active NVM_BIN directory, then NVM_DIR (or $HOME/.nvm)
 	// versions/node.
 	Root {
 		Tool:Nvm,
+
 		Kind:Kind::EnvDir { Env:"NVM_BIN", HomeFallback:None },
+
 		Path:"",
 	},
 	Root {
 		Tool:NvmVersions,
+
 		Kind:Kind::EnvDir { Env:"NVM_DIR", HomeFallback:Some(".nvm") },
+
 		Path:"versions/node",
 	},
 	// Shipped: Tauri resource layout, then the sibling layout beside the

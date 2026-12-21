@@ -158,64 +158,88 @@ pub const Cygwin:&str = "Cygwin";
 /// Windows PowerShell profile row.
 pub const PowerShellRow:WindowsShell = WindowsShell {
 	Name:PowerShell,
+
 	Root:WindowsRoot::SystemRoot,
+
 	Path:"\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+
 	Args:&["-NoLogo"],
 };
 
 /// PowerShell 7 profile row.
 pub const PowerShell7Row:WindowsShell = WindowsShell {
 	Name:PowerShell7,
+
 	Root:WindowsRoot::ProgramFiles,
+
 	Path:"\\PowerShell\\7\\pwsh.exe",
+
 	Args:&["-NoLogo"],
 };
 
 /// Command Prompt profile row.
 pub const CommandPromptRow:WindowsShell = WindowsShell {
 	Name:CommandPrompt,
+
 	Root:WindowsRoot::SystemRoot,
+
 	Path:"\\System32\\cmd.exe",
+
 	Args:&[],
 };
 
 /// System Git Bash profile row.
 pub const GitBashRow:WindowsShell = WindowsShell {
 	Name:GitBash,
+
 	Root:WindowsRoot::ProgramFiles,
+
 	Path:"\\Git\\bin\\bash.exe",
+
 	Args:&["--login", "-i"],
 };
 
 /// User Git Bash profile row.
 pub const GitBashUserRow:WindowsShell = WindowsShell {
 	Name:GitBashUser,
+
 	Root:WindowsRoot::LocalAppData,
+
 	Path:"\\Programs\\Git\\bin\\bash.exe",
+
 	Args:&["--login", "-i"],
 };
 
 /// WSL profile row.
 pub const WSLRow:WindowsShell = WindowsShell {
 	Name:WSL,
+
 	Root:WindowsRoot::SystemRoot,
+
 	Path:"\\System32\\wsl.exe",
+
 	Args:&[],
 };
 
 /// MSYS2 profile row.
 pub const MSYS2Row:WindowsShell = WindowsShell {
 	Name:MSYS2,
+
 	Root:WindowsRoot::Absolute,
+
 	Path:"C:\\msys64\\usr\\bin\\bash.exe",
+
 	Args:&["--login", "-i"],
 };
 
 /// Cygwin profile row.
 pub const CygwinRow:WindowsShell = WindowsShell {
 	Name:Cygwin,
+
 	Root:WindowsRoot::Absolute,
+
 	Path:"C:\\cygwin64\\bin\\bash.exe",
+
 	Args:&["--login", "-i"],
 };
 

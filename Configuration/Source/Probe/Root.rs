@@ -69,12 +69,15 @@ pub const WindowsProgramFiles:&str = "C:\\Program Files";
 pub fn Resolve(Home:&Path, Suffix:&str) -> PathBuf {
 	let Variable = match Suffix {
 		XdgConfig => Some(XdgConfigVariable),
+
 		XdgData => Some(XdgDataVariable),
+
 		_ => None,
 	};
 
 	match Variable.and_then(|Name| std::env::var(Name).ok()) {
 		Some(Value) => PathBuf::from(Value),
+
 		None => Home.join(Suffix),
 	}
 }

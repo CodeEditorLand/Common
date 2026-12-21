@@ -58,3 +58,5 @@ pub mod Diagnostics;
 pub mod Gallery;
 
 pub mod Terminal;
+
+pub mod Vsix;
