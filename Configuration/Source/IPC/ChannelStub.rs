@@ -160,10 +160,7 @@ mod tests {
 	fn ResolveRefusesUnknownMethod() {
 		match Resolve("userDataSync", "noSuchMethod") {
 			Err(Common::Enum::IPCError { Description }) => {
-				assert!(
-					Description.contains("userDataSync"),
-					"{Description}"
-				);
+				assert!(Description.contains("userDataSync"), "{Description}");
 			},
 
 			Other => panic!("expected IPCError refusal, got {Other:?}"),

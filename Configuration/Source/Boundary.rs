@@ -371,9 +371,7 @@ fn Named_Files(Dir:&Path, Names:&[&str], Out:&mut Vec<String>) {
 ///
 /// Returns an error when `Cargo.toml` or `README.md` is unreadable or a source
 /// file cannot be read or scanned.
-pub fn Report(Root:&Path) -> Result<Summary, String> {
-	Report_With(Root, true)
-}
+pub fn Report(Root:&Path) -> Result<Summary, String> { Report_With(Root, true) }
 
 /// Builds the boundary report for `Root`; `Silent_Scan` runs the
 /// `Store::Discard::Scan_Source` scan when true.
@@ -382,11 +380,7 @@ pub fn Report(Root:&Path) -> Result<Summary, String> {
 ///
 /// Returns an error when `Cargo.toml` or `README.md` is unreadable or a source
 /// file cannot be read or scanned.
-pub fn Report_With(
-	Root:&Path,
-
-	Silent_Scan:bool,
-) -> Result<Summary, String> {
+pub fn Report_With(Root:&Path, Silent_Scan:bool) -> Result<Summary, String> {
 	let Configuration = Root.join("Configuration");
 
 	let mut Summary = Summary::default();
@@ -422,11 +416,8 @@ pub fn Report_With(
 		Summary.Files_Scanned += 1;
 
 		for (Line, Token) in Scan_Text(&Text) {
-			let Relative = Path
-				.strip_prefix(Root)
-				.unwrap_or(Path)
-				.display()
-				.to_string();
+			let Relative =
+				Path.strip_prefix(Root).unwrap_or(Path).display().to_string();
 
 			Summary
 				.Forbidden_Refs
@@ -439,11 +430,8 @@ pub fn Report_With(
 			.and_then(|Rest| Rest.to_str())
 			.is_some_and(|Rest| Rest.starts_with("Source"))
 		{
-			let Relative = Path
-				.strip_prefix(Root)
-				.unwrap_or(Path)
-				.display()
-				.to_string();
+			let Relative =
+				Path.strip_prefix(Root).unwrap_or(Path).display().to_string();
 
 			for (Line, Text) in Facades_Of(&Text) {
 				Summary
