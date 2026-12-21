@@ -691,7 +691,7 @@ macro_rules! Boundary_Tests {
 
 					stringify!($Crate),
 
-					"\"\nversion = \"0.1.0\"\n"
+					"\"\nversion = \"0.0.1\"\n"
 				),
 			)
 			.expect("manifest");
