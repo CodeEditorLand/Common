@@ -1,37 +1,46 @@
-//! # Common::Boundary: the product-plane boundary gate
+//! # Common::Boundary: the product-plane boundary gate every product Element shares
 //!
 //! ## Contract
 //!
 //! - `FORBIDDEN_TOKENS`: research/driver artifacts the product plane must never
 //!   reference (`Keys.json`, `Keys.rs`, `Research/`, `Policy.json`,
 //!   `Schema.json`, `Dictionary.json`, `Protocol.json`, `Shortcuts.json`).
-//! - `FORBIDDEN_DEPS`: research/driver crates Common must never depend on
-//!   (`Water`, `Schema`, `Policy`, `Extension`, `Harness`, `Oracle`, `Shock`,
-//!   `Coverage`, `Parity`, `Reverse`, `Flow`, `Addon`, `Script`, `Compile`,
-//!   `Keys`, `Research`, `Driver`).
+//! - `FORBIDDEN_DEPS`: research/driver crates a product Element must never
+//!   depend on (`Water`, `Schema`, `Policy`, `Extension`, `Harness`, `Oracle`,
+//!   `Shock`, `Coverage`, `Parity`, `Reverse`, `Flow`, `Addon`, `Script`,
+//!   `Compile`, `Keys`, `Research`, `Driver`).
 //! - `Scan_Text(Text) -> Vec<(usize, &'static str)>`: line-numbered forbidden
 //!   token hits in code lines; `//` comments are not facts.
 //! - `Deps_Of(Manifest) -> Vec<String>`: forbidden dependency names declared
-//!   under `[dependencies]`, `[build-dependencies]` or `[dev-dependencies]`.
+//!   under `[dependencies]`, `[build-dependencies]` or `[dev-dependencies]`,
+//!   including target-specific tables, subtables and dotted keys.
 //! - `Facades_Of(Text) -> Vec<(usize, String)>`: `pub use` facade lines found
 //!   in product source.
-//! - `Report(CommonRoot) -> Result<Summary, String>`: scans
-//!   `Configuration/Source` and `Configuration/Build.rs` for forbidden
-//!   references, `Keys`/`Research` files, forbidden dependencies, local
-//!   classification ledgers (`Configuration/Classification.json`,
-//!   `Configuration/RouteState.json`), `pub use` facades, the silent-null scan
-//!   (`Store::Discard::Scan_Source`), and requires `README.md` to declare the
-//!   Product plane.
+//! - `Report(Root) -> Result<Summary, String>`: scans `Configuration/Source`
+//!   and `Configuration/Build.rs` for forbidden references, `Keys`/`Research`
+//!   files, forbidden dependencies, local classification ledgers
+//!   (`Configuration/Classification.json`, `Configuration/RouteState.json`),
+//!   `pub use` facades, the silent-null scan (`Store::Discard::Scan_Source`),
+//!   and requires `README.md` to declare the Product plane.
+//! - `Report_With(Root, Silent_Scan) -> Result<Summary, String>`: the same
+//!   report with the silent-null scan optional (an Element without a `Store`
+//!   dependency passes `false`).
 //! - `Summary::Passed`: no forbidden references, files, dependencies, local
 //!   ledgers or facades, `Silent == 0` and `Plane_Declared`.
-//! - `Check(CommonRoot) -> Result<String, String>`: hard gate.
+//! - `Check(Root) -> Result<String, String>`: hard gate.
+//! - `Check_Named(Root, Name) -> Result<String, String>`: hard gate refusing as
+//!   `<Name>_boundary refused: <detail>`.
 //! - `MUST NOT` read a source key to decide.
 //!
 //! ## Limits
 //!
-//! - Scans text, not a Rust AST; only `//` comments are stripped.
-//! - Common has no generated tree; the gate does not read Water ledgers.
+//! - Scans text, not a Rust AST; `//` comments outside string and char literals
+//!   are stripped.
+//! - Does not read a generated tree; Water ledgers stay with the caller.
 //! - `Scan_Source` counts exact null-return forms only.
+//!
+//! Because: every product Element carried its own copy of this gate; one owner
+//! keeps the forbidden lists and report format from drifting apart.
 
 use std::path::{Path, PathBuf};
 
@@ -125,9 +134,80 @@ impl Summary {
 	}
 }
 
+/// Returns the code part of `Line`: everything before the first `//` that is
+/// outside a string or char literal.
+fn Code_Of(Line:&str) -> &str {
+	let Bytes = Line.as_bytes();
+
+	let mut Index = 0usize;
+
+	let mut InString = false;
+
+	let mut Escape = false;
+
+	while Index < Bytes.len() {
+		let Byte = Bytes[Index];
+
+		if InString {
+			if Escape {
+				Escape = false;
+			} else if Byte == b'\\' {
+				Escape = true;
+			} else if Byte == b'"' {
+				InString = false;
+			}
+
+			Index += 1;
+
+			continue;
+		}
+
+		if Byte == b'"' {
+			InString = true;
+
+			Index += 1;
+
+			continue;
+		}
+
+		if Byte == b'\'' {
+			let Skip = match Bytes.get(Index + 1) {
+				Some(&b'\\') => {
+					let mut End = Index + 2;
+
+					while End < Bytes.len() && Bytes[End] != b'\'' {
+						End += 1;
+					}
+
+					if End < Bytes.len() { End - Index + 1 } else { 0 }
+				},
+
+				Some(_) if Bytes.get(Index + 2) == Some(&b'\'') => 3,
+
+				_ => 0,
+			};
+
+			if Skip > 0 {
+				Index += Skip;
+
+				continue;
+			}
+		}
+
+		if Byte == b'/' && Bytes.get(Index + 1) == Some(&b'/') {
+			return &Line[..Index];
+		}
+
+		Index += 1;
+	}
+
+	Line
+}
+
 /// Line-numbered hits of a forbidden token in code lines.
 ///
-/// `//` comments are not facts and are skipped.
+/// `//` comments are not facts and are skipped, except inside string and char
+/// literals where `//` is ordinary code.
 pub fn Scan_Text(Text:&str) -> Vec<(usize, &'static str)> {
 	let mut Out = Vec::new();
 
@@ -138,11 +218,7 @@ pub fn Scan_Text(Text:&str) -> Vec<(usize, &'static str)> {
 			continue;
 		}
 
-		let Code = match Line.find("//") {
-			Some(At) => &Line[..At],
-
-			None => Line,
-		};
+		let Code = Code_Of(Line);
 
 		for Token in FORBIDDEN_TOKENS {
 			if Code.contains(Token) {
@@ -154,7 +230,32 @@ pub fn Scan_Text(Text:&str) -> Vec<(usize, &'static str)> {
 	Out
 }
 
+/// Whether `Section` is one of Cargo's dependency table headers, including a
+/// target-specific variant such as `[target.'cfg(unix)'.dependencies]`.
+fn Dependency_Section(Section:&str) -> bool {
+	Section == "[dependencies]"
+		|| Section == "[build-dependencies]"
+		|| Section == "[dev-dependencies]"
+		|| Section.ends_with(".dependencies]")
+		|| Section.ends_with(".build-dependencies]")
+		|| Section.ends_with(".dev-dependencies]")
+}
+
+/// Whether `Parent` is a dependency table header without brackets.
+fn Dependency_Parent(Parent:&str) -> bool {
+	Parent == "dependencies"
+		|| Parent == "build-dependencies"
+		|| Parent == "dev-dependencies"
+		|| Parent.ends_with(".dependencies")
+		|| Parent.ends_with(".build-dependencies")
+		|| Parent.ends_with(".dev-dependencies")
+}
+
 /// Forbidden dependency names declared in a Cargo manifest.
+///
+/// Covers the three dependency tables, target-specific variants, subtable
+/// declarations (`[dependencies.Water]`) and dotted keys
+/// (`Water.workspace = true`).
 pub fn Deps_Of(Manifest:&str) -> Vec<String> {
 	let mut Out:Vec<String> = Vec::new();
 
@@ -164,23 +265,37 @@ pub fn Deps_Of(Manifest:&str) -> Vec<String> {
 		let Trimmed = Line.trim();
 
 		if Trimmed.starts_with('[') && Trimmed.ends_with(']') {
+			if let Some(Header) = Trimmed
+				.strip_prefix('[')
+				.and_then(|Item| Item.strip_suffix(']'))
+			{
+				if let Some((Parent, Name)) = Header.rsplit_once('.') {
+					if FORBIDDEN_DEPS.contains(&Name)
+						&& Dependency_Parent(Parent)
+					{
+						Out.push(format!("{}:{}", Trimmed, Name));
+					}
+				}
+			}
+
 			Section = Trimmed.to_string();
 
 			continue;
 		}
 
-		if Section != "[dependencies]"
-			&& Section != "[build-dependencies]"
-			&& Section != "[dev-dependencies]"
-		{
+		if !Dependency_Section(&Section) {
 			continue;
 		}
 
-		let Some(Name) = Trimmed.split('=').next() else {
-			continue;
-		};
-
-		let Name = Name.trim();
+		let Name = Trimmed
+			.split('=')
+			.next()
+			.unwrap_or("")
+			.trim()
+			.split('.')
+			.next()
+			.unwrap_or("")
+			.trim();
 
 		if FORBIDDEN_DEPS.contains(&Name) {
 			Out.push(format!("{}:{}", Section, Name));
@@ -250,14 +365,29 @@ fn Named_Files(Dir:&Path, Names:&[&str], Out:&mut Vec<String>) {
 	}
 }
 
-/// Builds the boundary report for `CommonRoot`.
+/// Builds the boundary report for `Root`, running the silent-null scan.
 ///
 /// # Errors
 ///
 /// Returns an error when `Cargo.toml` or `README.md` is unreadable or a source
 /// file cannot be read or scanned.
-pub fn Report(CommonRoot:&Path) -> Result<Summary, String> {
-	let Configuration = CommonRoot.join("Configuration");
+pub fn Report(Root:&Path) -> Result<Summary, String> {
+	Report_With(Root, true)
+}
+
+/// Builds the boundary report for `Root`; `Silent_Scan` runs the
+/// `Store::Discard::Scan_Source` scan when true.
+///
+/// # Errors
+///
+/// Returns an error when `Cargo.toml` or `README.md` is unreadable or a source
+/// file cannot be read or scanned.
+pub fn Report_With(
+	Root:&Path,
+
+	Silent_Scan:bool,
+) -> Result<Summary, String> {
+	let Configuration = Root.join("Configuration");
 
 	let mut Summary = Summary::default();
 
@@ -293,7 +423,7 @@ pub fn Report(CommonRoot:&Path) -> Result<Summary, String> {
 
 		for (Line, Token) in Scan_Text(&Text) {
 			let Relative = Path
-				.strip_prefix(CommonRoot)
+				.strip_prefix(Root)
 				.unwrap_or(Path)
 				.display()
 				.to_string();
@@ -310,7 +440,7 @@ pub fn Report(CommonRoot:&Path) -> Result<Summary, String> {
 			.is_some_and(|Rest| Rest.starts_with("Source"))
 		{
 			let Relative = Path
-				.strip_prefix(CommonRoot)
+				.strip_prefix(Root)
 				.unwrap_or(Path)
 				.display()
 				.to_string();
@@ -322,22 +452,28 @@ pub fn Report(CommonRoot:&Path) -> Result<Summary, String> {
 			}
 		}
 
-		let Scan = Store::Discard::Scan_Source(&Text).map_err(|Error| {
-			format!("boundary: {}: {Error}", Path.display())
-		})?;
+		if Silent_Scan {
+			let Scan = Store::Discard::Scan_Source(&Text).map_err(|Error| {
+				format!("boundary: {}: {Error}", Path.display())
+			})?;
 
-		Summary.Silent += Scan.Silent;
+			Summary.Silent += Scan.Silent;
+		}
 	}
 
 	let mut Research:Vec<String> = Vec::new();
 
 	Named_Files(&Configuration, &["Keys.json", "Keys.rs"], &mut Research);
 
+	Named_Files(&Root.join("Source"), &["Keys.json", "Keys.rs"], &mut Research);
+
 	Research.sort();
+
+	Research.dedup();
 
 	Summary.Research_Files = Research;
 
-	let Manifest = std::fs::read_to_string(CommonRoot.join("Cargo.toml"))
+	let Manifest = std::fs::read_to_string(Root.join("Cargo.toml"))
 		.map_err(|Error| format!("boundary: Cargo.toml: {Error}"))?;
 
 	Summary.Research_Deps = Deps_Of(&Manifest);
@@ -350,7 +486,7 @@ pub fn Report(CommonRoot:&Path) -> Result<Summary, String> {
 		}
 	}
 
-	let Readme = std::fs::read_to_string(CommonRoot.join("README.md"))
+	let Readme = std::fs::read_to_string(Root.join("README.md"))
 		.map_err(|Error| format!("boundary: README.md: {Error}"))?;
 
 	Summary.Plane_Declared = Readme.contains("Product plane");
@@ -363,12 +499,21 @@ pub fn Report(CommonRoot:&Path) -> Result<Summary, String> {
 /// # Errors
 ///
 /// Returns the `Report` error or the refusal detail with every count.
-pub fn Check(CommonRoot:&Path) -> Result<String, String> {
-	let Summary = Report(CommonRoot)?;
+pub fn Check(Root:&Path) -> Result<String, String> {
+	Check_Named(Root, "common")
+}
+
+/// Hard boundary gate refusing as `<Name>_boundary refused: <detail>`.
+///
+/// # Errors
+///
+/// Returns the `Report` error or the refusal detail with every count.
+pub fn Check_Named(Root:&Path, Name:&str) -> Result<String, String> {
+	let Summary = Report(Root)?;
 
 	if Summary.Passed() {
 		Ok(Summary.Detail())
 	} else {
-		Err(format!("common_boundary refused: {}", Summary.Detail()))
+		Err(format!("{Name}_boundary refused: {}", Summary.Detail()))
 	}
 }
