@@ -82,10 +82,6 @@ pub const Table:&[(&str, &str)] = &[
 		r#"{"detectLanguage":null,"provideLanguageDetectionHints":{"fileExtensions":{"extensions":[]}}}"#,
 	),
 	(
-		"telemetryAppender",
-		r#"{"log":{"__Stub":"Undefined"},"flush":{"__Stub":"Undefined"}}"#,
-	),
-	(
 		"extensionGalleryManifest",
 		r#"{"setExtensionGalleryManifest":{"__Stub":"Undefined"}}"#,
 	),
@@ -97,7 +93,6 @@ pub const Table:&[(&str, &str)] = &[
 		"test",
 		r#"{"getResults":[],"addResult":{"__Stub":"Undefined"},"clearResults":{"__Stub":"Undefined"}}"#,
 	),
-	("checksum", r#"{"checksum":""}"#),
 	(
 		"languagePacks",
 		r#"{"getAvailableLanguages":[],"getInstalledLanguages":[],"getBuiltInExtensionTranslationsUri":{"__Stub":"Undefined"}}"#,
@@ -113,10 +108,6 @@ pub const Table:&[(&str, &str)] = &[
 	(
 		"IUserDataSyncResourceProviderService",
 		r#"{"getRemoteSyncedProfiles":[],"getLocalSyncedProfiles":[],"getRemoteSyncResourceHandles":[],"getLocalSyncResourceHandles":[],"getAssociatedResources":[],"getMachineId":{"__Stub":"Undefined"},"getLocalSyncedMachines":[],"resolveContent":null}"#,
-	),
-	(
-		"customEndpointTelemetry",
-		r#"{"publicLog":{"__Stub":"Undefined"},"publicLogError":{"__Stub":"Undefined"}}"#,
 	),
 	(
 		"process",

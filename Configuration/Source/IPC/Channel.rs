@@ -755,6 +755,16 @@ DefineChannels! {
 	WebviewShowReference                          => "webview:showReference",
 
 	ProfileStorageListenerOnDidChange             => "profileStorageListener:onDidChange",
+
+	ChecksumChecksum                              => "checksum:checksum",
+
+	TelemetryAppenderLog                          => "telemetryAppender:log",
+
+	TelemetryAppenderFlush                        => "telemetryAppender:flush",
+
+	CustomEndpointTelemetryPublicLog              => "customEndpointTelemetry:publicLog",
+
+	CustomEndpointTelemetryPublicLogError         => "customEndpointTelemetry:publicLogError",
 }
 
 impl Enum {
