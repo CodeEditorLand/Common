@@ -589,7 +589,7 @@ export default {
 	/// through would land here as phantom drift instead of silently
 	/// shifting the TS set.
 	#[test]
-	fn CommentedUrisInTheRealRegistryStayOut() {
+	fn CommentedURIsInTheRealRegistryStayOut() {
 		use std::{collections::HashSet, path::PathBuf};
 
 		use crate::IPC::TypeScriptRegistry::ScrapeTypeScriptWires;

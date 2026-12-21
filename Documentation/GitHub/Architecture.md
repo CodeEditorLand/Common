@@ -276,7 +276,7 @@ A single error type covering all failure modes across every service domain:
 pub enum CommonError {
     NotFound(String),
     PermissionDenied(String),
-    IoError(std::io::Error),
+    IOError(std::io::Error),
     ParseError(String),
     ProtocolError(String),
     Timeout(String),
