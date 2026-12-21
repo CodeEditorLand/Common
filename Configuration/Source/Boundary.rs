@@ -521,6 +521,7 @@ pub fn Check_Named(
 /// `Common::Boundary_Tests!(<Crate>);`.
 #[macro_export]
 macro_rules! Boundary_Tests {
+
 	($Crate:ident) => {
 		#[test]
 		fn Scan_Text_Ignores_Comments_And_Names_Code_Hits() {
@@ -528,6 +529,7 @@ macro_rules! Boundary_Tests {
 
 			assert_eq!(
 				$Crate::Boundary::Scan_Text(Text),
+
 				vec![(2, "Schema.json"), (3, "Keys.json"), (4, "Protocol.json"),]
 			);
 		}
@@ -538,6 +540,7 @@ macro_rules! Boundary_Tests {
 
 			assert_eq!(
 				$Crate::Boundary::Scan_Text(Text),
+
 				vec![(1, "Keys.json"), (2, "Policy.json"), (3, "Schema.json"),]
 			);
 		}
@@ -546,14 +549,18 @@ macro_rules! Boundary_Tests {
 		fn Deps_Of_Reports_Only_Forbidden_Product_Dependencies() {
 			let Manifest = concat!(
 				"[package]\nname = \"",
+
 				stringify!($Crate),
+
 				"\"\n\n[dependencies]\nCommon = { workspace = true }\nWater = { workspace = true }\n\n[build-dependencies]\nConnective = { workspace = true }\n\n[dev-dependencies]\nSchema = { workspace = true }\n"
 			);
 
 			assert_eq!(
 				$Crate::Boundary::Deps_Of(Manifest),
+
 				vec![
 					"[dependencies]:Water".to_string(),
+
 					"[dev-dependencies]:Schema".to_string(),
 				]
 			);
@@ -563,16 +570,22 @@ macro_rules! Boundary_Tests {
 		fn Deps_Of_Reports_Subtables_Dotted_Keys_And_Target_Sections() {
 			let Manifest = concat!(
 				"[package]\nname = \"",
+
 				stringify!($Crate),
+
 				"\"\n\n[dependencies]\nStore = { workspace = true }\nWater.workspace = true\n\n[dependencies.Schema]\nversion = \"1\"\n\n[target.'cfg(unix)'.dev-dependencies]\nPolicy = { workspace = true }\n\n[dev-dependencies.Oracle]\npath = \"../Oracle\"\n"
 			);
 
 			assert_eq!(
 				$Crate::Boundary::Deps_Of(Manifest),
+
 				vec![
 					"[dependencies]:Water".to_string(),
+
 					"[dependencies.Schema]:Schema".to_string(),
+
 					"[target.'cfg(unix)'.dev-dependencies]:Policy".to_string(),
+
 					"[dev-dependencies.Oracle]:Oracle".to_string(),
 				]
 			);
@@ -595,7 +608,9 @@ macro_rules! Boundary_Tests {
 		fn Report_Scans_Root_Source_For_Research_Files() {
 			let Root = std::env::temp_dir().join(format!(
 				concat!(stringify!($Crate), "-Boundary-{}-{}"),
+
 				std::process::id(),
+
 				u128::from(
 					std::time::UNIX_EPOCH.elapsed().unwrap().as_nanos()
 				)
@@ -609,9 +624,12 @@ macro_rules! Boundary_Tests {
 
 			std::fs::write(
 				Root.join("Cargo.toml"),
+
 				concat!(
 					"[package]\nname = \"",
+
 					stringify!($Crate),
+
 					"\"\nversion = \"0.1.0\"\n"
 				),
 			)
@@ -622,12 +640,14 @@ macro_rules! Boundary_Tests {
 
 			std::fs::write(
 				Root.join("Configuration/Source/Library.rs"),
+
 				"pub fn Fn() {}\n",
 			)
 			.expect("library source");
 
 			std::fs::write(
 				Root.join("Source/Keys.rs"),
+
 				"pub const K:&str = \"\";\n",
 			)
 			.expect("keys");
@@ -641,7 +661,9 @@ macro_rules! Boundary_Tests {
 					.Research_Files
 					.iter()
 					.any(|Item| Item.ends_with("Source/Keys.rs")),
+
 				"{:?}",
+
 				Summary.Research_Files
 			);
 
@@ -663,25 +685,33 @@ macro_rules! Boundary_Tests {
 
 			assert!(
 				Summary.Forbidden_Refs.is_empty(),
+
 				"{:?}",
+
 				Summary.Forbidden_Refs
 			);
 
 			assert!(
 				Summary.Research_Files.is_empty(),
+
 				"{:?}",
+
 				Summary.Research_Files
 			);
 
 			assert!(
 				Summary.Research_Deps.is_empty(),
+
 				"{:?}",
+
 				Summary.Research_Deps
 			);
 
 			assert!(
 				Summary.Local_Ledgers.is_empty(),
+
 				"{:?}",
+
 				Summary.Local_Ledgers
 			);
 
@@ -691,6 +721,7 @@ macro_rules! Boundary_Tests {
 
 			assert!(
 				Summary.Plane_Declared,
+
 				"README must declare the Product plane"
 			);
 
@@ -701,6 +732,7 @@ macro_rules! Boundary_Tests {
 
 			assert!(
 				Detail.contains("forbidden refs 0 files 0 deps 0"),
+
 				"{Detail}"
 			);
 
