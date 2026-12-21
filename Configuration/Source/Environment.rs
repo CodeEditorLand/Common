@@ -5,14 +5,16 @@
 //! - `Trait: Send + Sync + 'static` is the empty marker for an application
 //!   environment, with a blanket `impl<TEnvironment: Trait + ?Sized> Trait for
 //!   Arc<TEnvironment>`.
-//! - Declares `Has` and `Requires`.
+//! - Declares `Has`, `Requires` and `Keys`.
+//! - `Keys` is the one owner of the environment-key vocabulary every Element
+//!   reads.
 //! - `MUST NOT` add methods to the marker: `Trait` is empty (mechanism: empty
 //!   trait body); `Has` and `Requires` own access and capability obligations.
 //!
 //! ## Limits
 //!
 //! - Nothing at this level: empty marker trait; `Has` and `Requires` own access
-//!   and capability obligations.
+//!   and capability obligations, and `Keys` owns the key vocabulary.
 
 use std::sync::Arc;
 
@@ -41,3 +43,7 @@ pub mod Has;
 
 /// The trait declaring which capability an environment must provide.
 pub mod Requires;
+
+/// The shared environment-key vocabulary (`Caller`, `Shell`, `Build`,
+/// `PlistSkip`).
+pub mod Keys;

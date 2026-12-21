@@ -160,6 +160,9 @@ pub mod Probe;
 /// The user-data profile layout VS Code expects.
 pub mod Profile;
 
+/// The Sky shell variants mapped onto Wind's route catalog.
+pub mod RouteShell;
+
 // --- Workspace Edit DTO ---
 /// A serializable batch of changes across the workspace.
 pub mod DTO;

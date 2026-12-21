@@ -7,6 +7,15 @@
 //!   configuration cache).
 //! - `Files:&[(&str, &str)]`: app-data-relative files seeded with their default
 //!   content when absent.
+//! - `Resources:&[(&str, &str)]`: default-profile JSON resource key paired with
+//!   its app-data-relative path.
+//! - `UserDir`, `ProfilesDir`, `GlobalStorageDir`, `GlobalStorageFile`,
+//!   `WorkspaceStorageDir` and `WorkspaceStorageFile`: the named
+//!   app-data-relative path fragments used by the default profile, extension
+//!   host and memento storage resolution.
+//! - `DefaultProfileID` and `DefaultProfileName`: the default profile's
+//!   identity fields.
+//! - `TrustSettingKey`: the user-settings key that gates workspace trust.
 //! - `MUST` every path be relative to the app-data root (no leading slash), so
 //!   a consumer joins it once (mechanism: `AppDataDir.join`).
 //!
@@ -41,3 +50,55 @@ pub const Files:&[(&str, &str)] = &[
 	("User/extensions.json", "[]"),
 	("User/mcp.json", "{}"),
 ];
+
+/// The default-profile JSON resource keys paired with their app-data-relative
+/// paths.
+pub const Resources:&[(&str, &str)] = &[
+	("agentPluginsHome", "User/agent-plugins"),
+	("cacheHome", "User/profiles/.cache/__default__profile__"),
+	("extensionsResource", "User/extensions.json"),
+	("globalStorageHome", "User/globalStorage"),
+	("keybindingsResource", "User/keybindings.json"),
+	("languageModelsResource", "User/chatLanguageModels.json"),
+	("mcpResource", "User/mcp.json"),
+	("promptsHome", "User/prompts"),
+	("settingsResource", "User/settings.json"),
+	("snippetsHome", "User/snippets"),
+	("tasksResource", "User/tasks.json"),
+];
+
+/// The app-data-relative user-data root.
+pub const UserDir:&str = "User";
+
+/// The app-data-relative directory holding all user profiles.
+pub const ProfilesDir:&str = "User/profiles";
+
+/// The app-data-relative global storage directory.
+pub const GlobalStorageDir:&str = "User/globalStorage";
+
+/// The app-data-relative global memento storage file.
+pub const GlobalStorageFile:&str = "User/globalStorage.json";
+
+/// The app-data-relative directory holding per-workspace memento storage.
+pub const WorkspaceStorageDir:&str = "User/workspaceStorage";
+
+/// The memento storage file name inside a workspace storage directory.
+pub const WorkspaceStorageFile:&str = "storage.json";
+
+/// The default profile identifier.
+pub const DefaultProfileID:&str = "__default__profile__";
+
+/// The default profile display name.
+pub const DefaultProfileName:&str = "Default";
+
+/// The user settings file, app-data-relative.
+pub const SettingsFile:&str = "User/settings.json";
+
+/// The user keybindings file name.
+pub const KeybindingsFile:&str = "keybindings.json";
+
+/// The global memento file, app-data-relative.
+pub const GlobalStateFile:&str = "User/globalStorage/global.json";
+
+/// The user-settings key controlling VS Code's workspace-trust gate.
+pub const TrustSettingKey:&str = "security.workspace.trust.enabled";
