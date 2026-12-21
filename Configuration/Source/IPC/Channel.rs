@@ -1357,7 +1357,9 @@ pub mod Priority {
 ///   prefix that differs from the channel id.
 /// - `Predicate: &[&str]` names prefixes Mountain matches with a
 ///   `starts_with("prefix:")` predicate instead of a literal wire.
-/// - `MUST` keep both tables mirrored in
+/// - `Tier: &[(&str, &str)]` maps a route prefix to the tier capability
+///   (`Tier<Capability>`) that governs its IPC family.
+/// - `MUST` keep all three tables mirrored in
 ///   `Element/Wind/Source/IPC/ChannelRouteMap.ts` (mechanism:
 ///   `RouteMirrorAgrees` test).
 ///
@@ -1381,6 +1383,32 @@ pub mod Route {
 	/// Prefixes served by a `starts_with("prefix:")` predicate
 	/// (`DispatchMatch.rs`) rather than a literal wire in the registry.
 	pub const Predicate:&[&str] = &["extensionHostStarter", "localPty"];
+
+	/// Prefixes whose IPC family is governed by a tier capability
+	/// (`Tier<Capability>`): the Wind mirror projects this to
+	/// `ChannelRouteTier` so the renderer's prefix → tier table is derived
+	/// from the same rows the Mountain dispatcher gates on.
+	pub const Tier:&[(&str, &str)] = &[
+		("auth", "Auth"),
+		("debug", "Debug"),
+		("encryption", "Encryption"),
+		("extensionHostStarter", "Debug"),
+		("extensionhostdebugservice", "Debug"),
+		("file", "FileSystem"),
+		("git", "SCM"),
+		("language", "LanguageFeatures"),
+		("languages", "LanguageFeatures"),
+		("localPty", "Terminal"),
+		("model", "Model"),
+		("nativeHost", "NativeHost"),
+		("output", "OutputChannel"),
+		("search", "Search"),
+		("storage", "Storage"),
+		("tasks", "Tasks"),
+		("terminal", "Terminal"),
+		("textFile", "Model"),
+		("tree", "TreeView"),
+	];
 }
 
 /// Proves `Route` matches its TypeScript mirror.
@@ -1420,18 +1448,54 @@ mod route_tests {
 			);
 		}
 
+		for (Prefix, Capability) in Route::Tier {
+			assert!(
+				Text.contains(&format!("	{Prefix}: \"{Capability}\",\n")),
+				"route tier {Prefix} -> {Capability} missing from \
+				 ChannelRouteMap.ts"
+			);
+		}
+
+		let AliasSection =
+			Text.split("export const RoutePredicatePrefixes").next().unwrap_or(&Text);
+
+		let AfterPredicate = Text
+			.split("export const RoutePredicatePrefixes")
+			.nth(1)
+			.unwrap_or("");
+
+		let PredicateSection = AfterPredicate
+			.split("export const ChannelRouteTier")
+			.next()
+			.unwrap_or(AfterPredicate);
+
+		let TierSection = AfterPredicate
+			.split("export const ChannelRouteTier")
+			.nth(1)
+			.unwrap_or("");
+
 		assert_eq!(
-			Text.lines()
+			AliasSection
+				.lines()
 				.filter(|Line| Line.starts_with('\t') && Line.contains(": \""))
 				.count(),
 			Route::Alias.len()
 		);
 
 		assert_eq!(
-			Text.lines()
+			PredicateSection
+				.lines()
 				.filter(|Line| Line.starts_with('\t') && !Line.contains(": \""))
 				.count(),
 			Route::Predicate.len()
+		);
+
+		assert_eq!(
+			TierSection
+				.lines()
+				.filter(|Line| Line.starts_with('\t') && Line.contains(": \""))
+				.count(),
+			Route::Tier.len()
 		);
 	}
 }

@@ -136,14 +136,10 @@ mod Test {
 	fn Span(Name:&str, Attributes:&[(&str, &str)]) -> Value {
 		let Body = Payload(Name, "trace", "span", 1, 2, Attributes, "common");
 
-		{
-			let Eliminated:Value =
-				serde_json::from_str(&Body).expect("valid JSON");
+		let Eliminated:Value =
+			serde_json::from_str(&Body).expect("valid JSON");
 
-			Eliminated
-		}
-
-		["resourceSpans"][0]["scopeSpans"][0]["spans"][0].clone()
+		Eliminated["resourceSpans"][0]["scopeSpans"][0]["spans"][0].clone()
 	}
 
 	/// The payload spells the identifiers `traceId` and `spanId`, the OTLP JSON
