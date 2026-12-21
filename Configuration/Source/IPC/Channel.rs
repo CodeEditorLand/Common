@@ -765,6 +765,12 @@ DefineChannels! {
 	CustomEndpointTelemetryPublicLog              => "customEndpointTelemetry:publicLog",
 
 	CustomEndpointTelemetryPublicLogError         => "customEndpointTelemetry:publicLogError",
+
+	TestGetResults                                => "test:getResults",
+
+	TestAddResult                                 => "test:addResult",
+
+	TestClearResults                              => "test:clearResults",
 }
 
 impl Enum {

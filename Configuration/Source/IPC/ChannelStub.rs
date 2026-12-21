@@ -90,10 +90,6 @@ pub const Table:&[(&str, &str)] = &[
 		r#"{"getWorkspaceFileExtensions":{"extensions":[]},"getDiagnostics":[],"getSystemInfo":{},"getPerformanceInfo":{},"reportWorkspaceStats":{"configFiles":[],"fileTypes":[],"launchConfigFiles":[]}}"#,
 	),
 	(
-		"test",
-		r#"{"getResults":[],"addResult":{"__Stub":"Undefined"},"clearResults":{"__Stub":"Undefined"}}"#,
-	),
-	(
 		"languagePacks",
 		r#"{"getAvailableLanguages":[],"getInstalledLanguages":[],"getBuiltInExtensionTranslationsUri":{"__Stub":"Undefined"}}"#,
 	),
