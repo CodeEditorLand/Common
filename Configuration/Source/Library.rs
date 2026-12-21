@@ -163,6 +163,9 @@ pub mod Profile;
 /// The Sky shell variants mapped onto Wind's route catalog.
 pub mod RouteShell;
 
+/// The config entries reflected from Mountain's Tauri configuration.
+pub mod TauriConfig;
+
 // --- Workspace Edit DTO ---
 /// A serializable batch of changes across the workspace.
 pub mod DTO;

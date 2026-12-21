@@ -55,4 +55,6 @@ pub mod DebugServer;
 
 pub mod Diagnostics;
 
+pub mod Gallery;
+
 pub mod Terminal;
