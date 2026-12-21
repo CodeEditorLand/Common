@@ -3,7 +3,7 @@
 //! ## Contract
 //!
 //! - `Row`: the single record type shared by Rest's `Fact::TauriConfig`
-//!   collector and any consumer of `Generated/Facts/tauriConfig.json`: `Key`
+//!   collector and any consumer of `Generated/Fact/tauriConfig.json`: `Key`
 //!   (the dotted path, e.g. `identifier`, `bundle.resources`,
 //!   `app.windows[0].title`), `Value` (the scalar text or the compact JSON text
 //!   of a container), `Kind` (`string`, `number`, `bool`, `null`, `array` or

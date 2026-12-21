@@ -3,7 +3,7 @@
 //! ## Contract
 //!
 //! - Declares `Row`, the one record type Rest's `Fact::LifecyclePhase`
-//!   collector and any consumer of `Generated/Facts/lifecyclePhase.json` share.
+//!   collector and any consumer of `Generated/Fact/lifecyclePhase.json` share.
 //! - `MUST` keep the upstream phase values out of this file: the rows are
 //!   reflected from VS Code's `LifecyclePhase` enum at build time.
 //!

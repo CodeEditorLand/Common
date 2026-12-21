@@ -3,7 +3,7 @@
 //! ## Contract
 //!
 //! - `Row`: the single record type shared by Rest's `Fact::RouteShell`
-//!   collector and any consumer of `Generated/Facts/routeShell.json`: `Variant`
+//!   collector and any consumer of `Generated/Fact/routeShell.json`: `Variant`
 //!   (the shell variant name, e.g. `Browser`, `Mountain`, `Bundled/Workbench`),
 //!   `Page` (the route URL), `RouteID` (the representative Wind route id, e.g.
 //!   `R1`), `Routes` (every Wind route id the shell serves), `Boot` (whether

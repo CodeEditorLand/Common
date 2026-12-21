@@ -1359,7 +1359,11 @@ pub mod Priority {
 ///   `starts_with("prefix:")` predicate instead of a literal wire.
 /// - `Tier: &[(&str, &str)]` maps a route prefix to the tier capability
 ///   (`Tier<Capability>`) that governs its IPC family.
-/// - `MUST` keep all three tables mirrored in
+/// - `Swallow: &[(&str, &str, &str)]` lists the `(Channel, Kind, Owner)`
+///   provider policy rows: `Kind` is `Native` (swallow to `Owner`) or
+///   `Discard`; `Derive::Provider` turns these rows into the store's provider
+///   defaults.
+/// - `MUST` keep all four tables mirrored in
 ///   `Element/Wind/Source/IPC/ChannelRouteMap.ts` (mechanism:
 ///   `RouteMirrorAgrees` test).
 ///
@@ -1409,6 +1413,47 @@ pub mod Route {
 		("textFile", "Model"),
 		("tree", "TreeView"),
 	];
+
+	/// `(Channel, Kind, Owner)` provider policy rows: the channel or channel
+	/// prefix the renderer swallows, the provider kind (`Native` or
+	/// `Discard`) and the Element or service that serves it. `Derive::Provider`
+	/// projects these rows into the store's provider defaults; this table is
+	/// the single declaration, never repeated by hand.
+	pub const Swallow:&[(&str, &str, &str)] = &[
+		("statusbar:set", "Native", "Wind"),
+		("telemetry:*", "Discard", "Wind"),
+		("MountainIPCInvoke", "Native", "Mountain"),
+		("statusbar:", "Native", "Wind"),
+		("$setStatusBarMessage", "Native", "Wind"),
+		("$disposeStatusBarMessage", "Native", "Wind"),
+		("scm:", "Native", "Cocoon"),
+		("$scm:", "Native", "Cocoon"),
+		("search:", "Native", "Mountain"),
+		("workspace:find", "Native", "Mountain"),
+		("terminal:", "Native", "Mountain"),
+		("output:", "Native", "Mountain"),
+		("sky:output", "Native", "Mountain"),
+		("file:read", "Native", "Mountain"),
+		("file:write", "Native", "Mountain"),
+		("file:stat", "Native", "Mountain"),
+		("file:delete", "Native", "Mountain"),
+		("file:mkdir", "Native", "Mountain"),
+		("file:readdir", "Native", "Mountain"),
+		("notification:", "Native", "Wind"),
+		("dialog:", "Native", "Mountain"),
+		("showOpenDialog", "Native", "Mountain"),
+		("showSaveDialog", "Native", "Mountain"),
+		("quickInput:", "Native", "Wind"),
+		("quickpick:", "Native", "Wind"),
+		("keybinding:", "Native", "Wind"),
+		("theme:", "Native", "Wind"),
+		("workbenchTheme:", "Native", "Wind"),
+		("configuration:", "Native", "Wind"),
+		("telemetry:", "Discard", "Wind"),
+		("extensionsGallery:", "Native", "Wind"),
+		("extensionGallery:", "Native", "Wind"),
+		("product:", "Native", "Mountain"),
+	];
 }
 
 /// Proves `Route` matches its TypeScript mirror.
@@ -1456,6 +1501,16 @@ mod route_tests {
 			);
 		}
 
+		for (Channel, Kind, Owner) in Route::Swallow {
+			assert!(
+				Text.contains(&format!(
+					"\t[\"{Channel}\", \"{Kind}\", \"{Owner}\"],\n"
+				)),
+				"route swallow {Channel} -> {Kind}/{Owner} missing from \
+				 ChannelRouteMap.ts"
+			);
+		}
+
 		let AliasSection = Text
 			.split("export const RoutePredicatePrefixes")
 			.next()
@@ -1475,6 +1530,14 @@ mod route_tests {
 			.split("export const ChannelRouteTier")
 			.nth(1)
 			.unwrap_or("");
+
+		let SwallowSection =
+			Text.split("export const ChannelRouteSwallow").nth(1).unwrap_or("");
+
+		let TierSection = TierSection
+			.split("export const ChannelRouteSwallow")
+			.next()
+			.unwrap_or(TierSection);
 
 		assert_eq!(
 			AliasSection
@@ -1498,6 +1561,16 @@ mod route_tests {
 				.filter(|Line| Line.starts_with('\t') && Line.contains(": \""))
 				.count(),
 			Route::Tier.len()
+		);
+
+		assert_eq!(
+			SwallowSection
+				.lines()
+				.filter(|Line| {
+					Line.starts_with('\t') && Line.contains("\", \"")
+				})
+				.count(),
+			Route::Swallow.len()
 		);
 	}
 }

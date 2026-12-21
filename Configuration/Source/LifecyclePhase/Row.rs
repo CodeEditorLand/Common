@@ -3,7 +3,7 @@
 //! ## Contract
 //!
 //! - `Row`: the single record type shared by Rest's `Fact::LifecyclePhase`
-//!   collector and any consumer of `Generated/Facts/lifecyclePhase.json`:
+//!   collector and any consumer of `Generated/Fact/lifecyclePhase.json`:
 //!   `Name` (the enum member name, e.g. `Starting`), `Value` (the numeric enum
 //!   value) and `Origin` (`<file>:<line>` of the declaring member).
 //! - `MUST` carry the origin of every row so a consumer can point back to the
