@@ -829,6 +829,22 @@ DefineChannels! {
 	UserDataSyncMachinesGetMachines               => "userDataSyncMachines:getMachines",
 
 	IUserDataSyncResourceProviderGetProfiles      => "IUserDataSyncResourceProviderService:getRemoteSyncedProfiles",
+
+	UtilityProcessWorkerCreate                    => "utilityProcessWorker:createWorker",
+
+	UtilityProcessWorkerDispose                   => "utilityProcessWorker:disposeWorker",
+
+	ProcessCreateTunnel                           => "process:createTunnel",
+
+	ProcessStartTunnel                            => "process:startTunnel",
+
+	RemoteTunnelGetStatus                         => "remoteTunnel:getTunnelStatus",
+
+	RemoteTunnelGetMode                           => "remoteTunnel:getMode",
+
+	PlaywrightInitialize                          => "playwright:__initialize",
+
+	PlaywrightScreenshot                          => "playwright:screenshot",
 }
 
 impl Enum {

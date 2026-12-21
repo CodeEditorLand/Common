@@ -50,27 +50,11 @@ pub const Table:&[(&str, &str)] = &[
 		r#"{"serialize":{},"registerPolicyChange":{"__Stub":"Undefined"}}"#,
 	),
 	("sharedProcess", r#"{}"#),
-	(
-		"utilityProcessWorker",
-		r#"{"createWorker":{"__Stub":"Resolved","Value":{"reason":{"code":0}}},"disposeWorker":{"__Stub":"Undefined"}}"#,
-	),
 	("meteredConnection", r#"{}"#),
 	("webContentExtractor", r#"{}"#),
 	("browserElements", r#"{}"#),
 	("sandboxHelper", r#"{}"#),
 	("mcpGateway", r#"{}"#),
-	(
-		"process",
-		r#"{"createTunnel":{"id":""},"startTunnel":{},"setAddress":{"__Stub":"Undefined"},"setTunnelInUse":{"__Stub":"Undefined"},"destroyTunnel":{"__Stub":"Undefined"}}"#,
-	),
-	(
-		"remoteTunnel",
-		r#"{"getTunnelStatus":{"type":"disconnected"},"getMode":{"active":false},"initialize":{"type":"disconnected"},"startTunnel":{"type":"disconnected"},"stopTunnel":{"__Stub":"Undefined"},"getTunnelName":null,"getAccount":null,"getSessionToken":null}"#,
-	),
-	(
-		"playwright",
-		r#"{"__initialize":{"__Stub":"Undefined"},"click":{"__Stub":"Undefined"},"hover":{"__Stub":"Undefined"},"drag":{"__Stub":"Undefined"},"fill":{"__Stub":"Undefined"},"select":{"__Stub":"Undefined"},"screenshot":null,"snapshot":null,"evaluate":null}"#,
-	),
 ];
 
 /// Looks up the declared value for one stub method without executing it.
