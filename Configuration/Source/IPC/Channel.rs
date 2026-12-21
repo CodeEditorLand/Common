@@ -845,6 +845,10 @@ DefineChannels! {
 	PlaywrightInitialize                          => "playwright:__initialize",
 
 	PlaywrightScreenshot                          => "playwright:screenshot",
+
+	PolicySerialize                               => "policy:serialize",
+
+	PolicyRegisterPolicyChange                    => "policy:registerPolicyChange",
 }
 
 impl Enum {

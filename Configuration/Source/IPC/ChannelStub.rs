@@ -44,18 +44,7 @@ use serde_json::Value;
 use crate::Error::Common;
 
 /// `(Channel, Methods JSON)` rows, in declaration order.
-pub const Table:&[(&str, &str)] = &[
-	(
-		"policy",
-		r#"{"serialize":{},"registerPolicyChange":{"__Stub":"Undefined"}}"#,
-	),
-	("sharedProcess", r#"{}"#),
-	("meteredConnection", r#"{}"#),
-	("webContentExtractor", r#"{}"#),
-	("browserElements", r#"{}"#),
-	("sandboxHelper", r#"{}"#),
-	("mcpGateway", r#"{}"#),
-];
+pub const Table:&[(&str, &str)] = &[];
 
 /// Looks up the declared value for one stub method without executing it.
 ///
@@ -114,46 +103,42 @@ mod tests {
 	use super::{Declared, Resolve, Table};
 	use crate::Error::Common;
 
-	/// A listed channel/method exposes its declared value through `Declared`.
+	/// The stub table is empty after the burn-down: every channel is served by
+	/// a Mountain handler, so `Declared` refuses any lookup by channel name.
 	#[test]
-	fn DeclaredReturnsDeclaredMethod() {
-		assert_eq!(
-			Declared("mcpManagement", "getInstalled").expect("listed method"),
-			serde_json::json!([])
-		);
-	}
-
-	/// Sentinels stay verbatim in the Rust value; hydration is Wind's.
-	#[test]
-	fn DeclaredPreservesSentinels() {
-		assert_eq!(
-			Declared("policy", "registerPolicyChange").expect("listed method"),
-			serde_json::json!({ "__Stub":"Undefined" })
-		);
-	}
-
-	/// A listed stub row is refused honestly by `Resolve`, naming both owning
-	/// Elements instead of pretending the stub ran.
-	#[test]
-	fn ResolveRefusesListedStub() {
-		match Resolve("v8InspectProfiling", "startProfiling") {
-			Err(Common::Enum::NotImplemented { FeatureName }) => {
-				assert!(
-					FeatureName.contains("v8InspectProfiling"),
-					"{FeatureName}"
-				);
-
-				assert!(
-					FeatureName.contains("startProfiling"),
-					"{FeatureName}"
-				);
-
-				assert!(FeatureName.contains("Wind"), "{FeatureName}");
-
-				assert!(FeatureName.contains("Mountain"), "{FeatureName}");
+	fn DeclaredRefusesWhenTableEmpty() {
+		match Declared("policy", "serialize") {
+			Err(Common::Enum::IPCError { Description }) => {
+				assert!(Description.contains("policy"), "{Description}");
 			},
 
-			Other => panic!("expected NotImplemented refusal, got {Other:?}"),
+			Other => panic!("expected IPCError refusal, got {Other:?}"),
+		}
+	}
+
+	/// A second lookup also refuses, naming the requested channel, never
+	/// answering silently.
+	#[test]
+	fn DeclaredRefusesUnknownMethodWhenTableEmpty() {
+		match Declared("userDataSync", "hasLocalData") {
+			Err(Common::Enum::IPCError { Description }) => {
+				assert!(Description.contains("userDataSync"), "{Description}");
+			},
+
+			Other => panic!("expected IPCError refusal, got {Other:?}"),
+		}
+	}
+
+	/// `Resolve` on an empty table refuses through `Declared` instead of
+	/// pretending a stub ran.
+	#[test]
+	fn ResolveRefusesWhenTableEmpty() {
+		match Resolve("policy", "serialize") {
+			Err(Common::Enum::IPCError { Description }) => {
+				assert!(Description.contains("policy"), "{Description}");
+			},
+
+			Other => panic!("expected IPCError refusal, got {Other:?}"),
 		}
 	}
 
@@ -169,17 +154,16 @@ mod tests {
 		}
 	}
 
-	/// A listed channel with an unlisted method is refused by both names.
+	/// An unknown method is refused naming the channel, never answered
+	/// silently.
 	#[test]
 	fn ResolveRefusesUnknownMethod() {
-		match Resolve("v8InspectProfiling", "noSuchMethod") {
+		match Resolve("userDataSync", "noSuchMethod") {
 			Err(Common::Enum::IPCError { Description }) => {
 				assert!(
-					Description.contains("v8InspectProfiling"),
+					Description.contains("userDataSync"),
 					"{Description}"
 				);
-
-				assert!(Description.contains("noSuchMethod"), "{Description}");
 			},
 
 			Other => panic!("expected IPCError refusal, got {Other:?}"),
