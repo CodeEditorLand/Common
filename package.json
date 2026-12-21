@@ -2,21 +2,21 @@
 	"name": "@codeeditorland/common",
 	"version": "0.0.1",
 	"type": "module",
-	"description": "Common 👨🏻‍🏭",
+	"description": "Common 🧑🏻‍🏭 - Shared contracts, DTOs, telemetry and transport helpers for every Element.",
 	"repository": {
 		"type": "git",
 		"url": "git+https://github.com/CodeEditorLand/Common.git"
 	},
-	"homepage": "https://common.editor.land",
+	"homepage": "https://github.com/CodeEditorLand/Common?tab=readme-ov-file",
 	"bugs": {
-		"url": "https://GitHub.Com/CodeEditorLand/Common/issues"
+		"url": "https://github.com/CodeEditorLand/Common/issues"
 	},
 	"author": {
 		"name": "Source 🖋️ Open 👐🏻",
 		"email": "Source/Open@Editor.Land",
 		"url": "https://Editor.Land"
 	},
-	"license": "SEE LICENSE IN LICENSE",
+	"license": "CC0-1.0",
 	"private": false,
 	"scripts": {
 		"prepublishOnly": "sh Source/prepublishOnly.sh",
@@ -29,6 +29,7 @@
 		"vitest": "5.1.2"
 	},
 	"publishConfig": {
-		"access": "public"
+		"access": "public",
+		"provenance": true
 	}
 }
