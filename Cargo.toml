@@ -1,59 +1,14 @@
-[dependencies]
-Store = { workspace = true }
-Lexeme = { workspace = true }
-Connective = { workspace = true }
-Compositional = { workspace = true }
-Composite = { workspace = true }
-Console = { workspace = true }
-Hosted = { workspace = true }
-
-tauri = { workspace = true, features = [
-	"wry",
-	"tray-icon",
-	"devtools",
-	"rustls-tls",
-	"compression",
-], default-features = false }
-
-async-trait = { workspace = true }
-serde = { workspace = true }
-serde_json = { workspace = true }
-thiserror = { workspace = true }
-url = { workspace = true }
-
-# Transport-specific dependencies
-uuid = { workspace = true, features = ["v4"] }
-futures = { workspace = true }
-anyhow = { workspace = true }
-log = { workspace = true }
-tokio = { workspace = true, features = ["full"] }
-rand = { workspace = true }
-
-# Shared OTLP telemetry. Sidecars import via `Common::Telemetry::*`;
-# Mountain keeps compile-time constants in `Binary/Build/Telemetry/*`.
-
-[dev-dependencies]
-bbtree = { workspace = true }
-
-[features]
-default = []
-
-[lib]
-crate-type = ["rlib"]
-name = "Common"
-path = "Configuration/Source/Library.rs"
-
-[lints]
-workspace = true
+# Common - shared contracts, DTOs and telemetry for every Element.
 
 [package]
-build = "Configuration/Build.rs"
+authors.workspace = true
 autobenches = false
 autobins = false
 autoexamples = false
 autotests = false
-description = "Common 🧑🏻‍🏭"
-edition = "2024"
+build = "Configuration/Build.rs"
+description = "Common 🧑🏻‍🏭 - Shared contracts, DTOs, telemetry and transport helpers for every Element."
+edition.workspace = true
 include = [
 	"Configuration/Source/**/*",
 	"LICENSE",
@@ -61,15 +16,16 @@ include = [
 	"CHANGELOG.md",
 	"Cargo.toml",
 ]
-license-file = "LICENSE"
+license.workspace = true
 name = "Common"
-publish = false
-repository = "https://github.com/CodeEditorLand/Common"
-version = "0.0.1"
+publish.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+version.workspace = true
 
 [package.metadata.docs.rs]
-cargo-args = ["-Zunstable-options", "-Zrustdoc-scrape-examples"]
 all-features = true
+cargo-args = ["-Zunstable-options", "-Zrustdoc-scrape-examples"]
 default-target = "x86_64-unknown-linux-gnu"
 targets = [
 	"x86_64-unknown-linux-gnu",
@@ -77,6 +33,54 @@ targets = [
 	"aarch64-apple-darwin",
 ]
 
+[lints]
+workspace = true
+
+[lib]
+crate-type = ["rlib"]
+name = "Common"
+path = "Configuration/Source/Library.rs"
+
+[features]
+default = []
+
+[dependencies]
+# --- Workspace crates ---
+Composite = { workspace = true }
+Compositional = { workspace = true }
+Connective = { workspace = true }
+Console = { workspace = true }
+Hosted = { workspace = true }
+Lexeme = { workspace = true }
+Store = { workspace = true }
+
+# --- External crates ---
+anyhow = { workspace = true }
+async-trait = { workspace = true }
+futures = { workspace = true }
+log = { workspace = true }
+rand = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tauri = { workspace = true, features = [
+	"wry",
+	"tray-icon",
+	"devtools",
+	"rustls-tls",
+	"compression",
+], default-features = false }
+thiserror = { workspace = true }
+tokio = { workspace = true, features = ["full"] }
+url = { workspace = true }
+uuid = { workspace = true, features = ["v4"] }
+
+[build-dependencies]
+Identity = { workspace = true }
+
+[dev-dependencies]
+bbtree = { workspace = true }
+
+# Tests live under Test/ (not Cargo's default tests/), so each target is declared here.
 [[test]]
 name = "Assembly"
 path = "Test/Assembly.rs"
@@ -84,6 +88,3 @@ path = "Test/Assembly.rs"
 [[test]]
 name = "Boundary"
 path = "Test/Boundary.rs"
-
-[build-dependencies]
-Identity = { workspace = true }
