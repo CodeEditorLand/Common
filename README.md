@@ -102,7 +102,7 @@ It defines several things that the rest of the system depends on:
 - **Telemetry** - `Telemetry/` is the shared `OTLP` telemetry surface consumed
   by all `Rust` sidecars. `PostHog` is decommissioned; emission is
   development-only and opt-in through `.env.Land.Telemetry`.
-- **Build defines** - `Build::Define::Table` is the esbuild/Vite define
+- **Build defines** - `Build::Define::Table` is the `Rest`/`Vite` define
   vocabulary mirrored into `Wind` 🍃's `Defines.ts` with `ResolveDefines`.
 - **TypeScript companions** - `Configuration/Source/*.ts` provides the
   dependency-free `Container`, `EffectSmol`, `PubSub`, `Ref`, `Result` and
@@ -122,7 +122,7 @@ It defines several things that the rest of the system depends on:
    trait abstracts the wire protocol so the same handler code works over `gRPC`,
    `IPC`, `WASM` or `Mist` without changes.
 5. **Keep Bundlers in Lockstep** - One define table in `Build/Define.rs` is
-   mirrored to `Wind` 🍃 so esbuild and Vite cannot drift.
+   mirrored to `Wind` 🍃 so `Rest` and `Vite` cannot drift.
 
 ---
 

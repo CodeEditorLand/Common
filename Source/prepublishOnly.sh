@@ -1,7 +1,7 @@
 #!/usr/bin/env sh
 set -e
 
-# Common is compiled by Rest: the OXC compiler, not esbuild.
+# Common is compiled by Rest: the OXC compiler.
 #
 # `RestBinary` (absolute, profile-ordered) is exported by `Maintain Build`;
 # otherwise the pnpm-linked `Rest` shim on PATH is used, then the workspace
