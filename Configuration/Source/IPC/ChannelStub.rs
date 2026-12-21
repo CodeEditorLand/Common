@@ -61,10 +61,6 @@ pub const Table:&[(&str, &str)] = &[
 	("mcpGateway", r#"{}"#),
 	("browserViewGroup", r#"{"getBrowserViews":[]}"#),
 	(
-		"webview",
-		r#"{"setIgnoreMenuShortcuts":{"__Stub":"Undefined"},"setContextMenuVisible":{"__Stub":"Undefined"},"hideReference":{"__Stub":"Undefined"},"showReference":{"__Stub":"Undefined"}}"#,
-	),
-	(
 		"extensionTipsService",
 		r#"{"getImportantExecutableBasedTips":[],"getOtherExecutableBasedTips":[],"getAllWorkSpacesTips":[],"getConfigBasedTips":[],"getImportantExecutableBasedTipsForExecutable":[]}"#,
 	),
@@ -101,7 +97,6 @@ pub const Table:&[(&str, &str)] = &[
 		"test",
 		r#"{"getResults":[],"addResult":{"__Stub":"Undefined"},"clearResults":{"__Stub":"Undefined"}}"#,
 	),
-	("profileStorageListener", r#"{"onDidChange":{"__Stub":"Undefined"}}"#),
 	("checksum", r#"{"checksum":""}"#),
 	(
 		"languagePacks",

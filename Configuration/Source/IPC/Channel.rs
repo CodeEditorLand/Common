@@ -745,6 +745,16 @@ DefineChannels! {
 	McpGalleryManifestSet                         => "mcpGalleryManifest:setMcpGalleryManifest",
 
 	NativeMcpDiscoveryHelperLoad                  => "NativeMcpDiscoveryHelper:load",
+
+	WebviewSetIgnoreMenuShortcuts                 => "webview:setIgnoreMenuShortcuts",
+
+	WebviewSetContextMenuVisible                  => "webview:setContextMenuVisible",
+
+	WebviewHideReference                          => "webview:hideReference",
+
+	WebviewShowReference                          => "webview:showReference",
+
+	ProfileStorageListenerOnDidChange             => "profileStorageListener:onDidChange",
 }
 
 impl Enum {
