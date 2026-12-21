@@ -627,6 +627,8 @@ DefineChannels! {
 
 	BrowserViewUpdateTheme                        => "browserView:updateTheme",
 
+	MeteredConnectionSetIsBrowserConnectionMetered => "meteredConnection:SetIsBrowserConnectionMetered",
+
 	CommandsExecuteCommand                        => "commands:executeCommand",
 
 	CommandsGetCommands                           => "commands:getCommands",
