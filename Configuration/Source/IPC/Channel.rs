@@ -817,6 +817,18 @@ DefineChannels! {
 	UserDataSyncUtilFormatting                    => "userDataSyncUtil:resolveFormattingOptions",
 
 	SharedWebContentExtractorReadImage            => "sharedWebContentExtractor:readImage",
+
+	UserDataSyncGetInitialData                    => "userDataSync:_getInitialData",
+
+	UserDataSyncAccountGetAccount                 => "userDataSyncAccount:getAccount",
+
+	UserDataSyncStoreManagementGetInitialData     => "userDataSyncStoreManagement:_getInitialData",
+
+	UserDataAutoSyncTriggerSync                   => "userDataAutoSync:triggerSync",
+
+	UserDataSyncMachinesGetMachines               => "userDataSyncMachines:getMachines",
+
+	IUserDataSyncResourceProviderGetProfiles      => "IUserDataSyncResourceProviderService:getRemoteSyncedProfiles",
 }
 
 impl Enum {

@@ -60,27 +60,6 @@ pub const Table:&[(&str, &str)] = &[
 	("sandboxHelper", r#"{}"#),
 	("mcpGateway", r#"{}"#),
 	(
-		"userDataSync",
-		r#"{"_getInitialData":[0,[],null],"accept":{"__Stub":"Undefined"},"resolveContent":null,"replace":{"__Stub":"Undefined"},"reset":{"__Stub":"Undefined"},"stop":{"__Stub":"Undefined"},"pull":{"__Stub":"Undefined"},"hasPreviouslySynced":false,"hasLocalData":false,"turnOn":{"__Stub":"Undefined"},"turnOff":{"__Stub":"Undefined"}}"#,
-	),
-	(
-		"userDataSyncAccount",
-		r#"{"_getInitialData":{"__Stub":"Undefined"},"getAccount":{"__Stub":"Undefined"}}"#,
-	),
-	("userDataSyncStoreManagement", r#"{"_getInitialData":null}"#),
-	(
-		"userDataAutoSync",
-		r#"{"triggerSync":{"__Stub":"Undefined"},"turnOn":{"__Stub":"Undefined"},"turnOff":{"__Stub":"Undefined"}}"#,
-	),
-	(
-		"userDataSyncMachines",
-		r#"{"getMachines":[],"addCurrentMachine":{"__Stub":"Undefined"},"removeCurrentMachine":{"__Stub":"Undefined"},"renameMachine":{"__Stub":"Undefined"},"setEnablements":{"__Stub":"Undefined"}}"#,
-	),
-	(
-		"IUserDataSyncResourceProviderService",
-		r#"{"getRemoteSyncedProfiles":[],"getLocalSyncedProfiles":[],"getRemoteSyncResourceHandles":[],"getLocalSyncResourceHandles":[],"getAssociatedResources":[],"getMachineId":{"__Stub":"Undefined"},"getLocalSyncedMachines":[],"resolveContent":null}"#,
-	),
-	(
 		"process",
 		r#"{"createTunnel":{"id":""},"startTunnel":{},"setAddress":{"__Stub":"Undefined"},"setTunnelInUse":{"__Stub":"Undefined"},"destroyTunnel":{"__Stub":"Undefined"}}"#,
 	),
