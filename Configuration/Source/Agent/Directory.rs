@@ -1,165 +1,93 @@
-//! # Common::Agent::Directory: the agent and prompt paths VS Code probes
+//! # Common::Agent::Directory: Land's policy for the prompt and agent paths
 //!
 //! ## Contract
 //!
-//! - `Scope`: where a row is rooted; `Home` is the user's home directory.
-//! - `Entry`: one path: `Path` (relative directory or file), `Scope`, `Create`
-//!   (Mountain ensures the directory exists at startup), `Benign` (the
-//!   substring an `ENOENT` probe on it is recognised by; empty when the row is
-//!   not a benign probe) and `Toggle` (the environment variable that switches
-//!   the row; empty when the row has no switch).
-//! - `Table`: the closed set of agent and prompt paths, one row per path.
-//! - `Enabled(Row) -> bool`: `false` when the row names a `Toggle` variable
-//!   whose value is `0`, `false`, `off` or `no` (case-insensitive); `true`
-//!   otherwise, including when the variable is absent.
-//! - `Creatable() -> Vec<&'static Entry>`: the `Home` rows with `Create` that
-//!   are enabled, in table order (the startup directories).
-//! - `Benign() -> impl Iterator<Item = &'static str>`: the non-empty `Benign`
-//!   substrings, in table order (the `ENOENT` classifier's agent family).
-//! - `MUST` one row per path (mechanism: `tests::TableIsUnique`).
+//! - `Rule`: one safeguard row: `Family` (the upstream declaring array, e.g.
+//!   `DEFAULT_AGENT_SOURCE_FOLDERS`), `Source` (the upstream
+//!   `PromptFileSource` member, e.g. `ClaudePersonal`), `Create` (Mountain
+//!   ensures the directory exists at startup) and `Toggle` (the environment
+//!   variable that switches creation off).
+//! - `Extra`: one path Land adds beside the upstream fact rows: `Path` (the
+//!   home-relative path) and `Toggle`.
+//! - `Rules` and `Extras`: the only hand-authored rows in the family; the
+//!   upstream paths themselves come from Rest's `promptLocations` fact
+//!   (derived from `promptFileLocations.ts`), never from this file.
+//! - `Enabled(Toggle) -> bool`: `false` when the named variable is `0`,
+//!   `false`, `off` or `no` (case-insensitive); `true` when it is absent or
+//!   any other value.
+//! - `Create(Family, Source) -> (bool, &'static str)`: the matching rule's
+//!   `Create` and `Toggle`, or `(false, "")` when no rule names the pair.
+//! - `MUST NOT` name an upstream path in this file (mechanism: only policy
+//!   rows; the paths live in the fact).
 //!
 //! ## Limits
 //!
-//! - Does not check that a path exists or is readable.
-//! - Does not enumerate every probe the editor makes; the non-agent editor,
-//!   storage and external-editor substrings stay in
-//!   `Mountain::IPC::DevLog::IsBenignEnoent`.
 //! - Does not read the environment when `Toggle` is empty.
+//! - Does not decide whether a row is benign: every prompt and agent path
+//!   Rest infers is benign by construction.
 //!
-//! Because: the startup directory list and the benign-`ENOENT` classifier
-//! both name `.claude/agents`, `.copilot/agents` and their siblings; one
-//! table derives both and each row is switchable with one variable.
+//! Because: the paths are upstream knowledge Rest infers at build time; what
+//! Land does with them (create at startup, switch off) is the only thing this
+//! file declares.
 
-/// Where a row is rooted.
+/// One safeguard rule for a family and source pair.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum Scope {
-	/// Under the user's home directory.
-	Home,
-}
+pub struct Rule {
+	/// The upstream declaring array name.
+	pub Family:&'static str,
 
-/// One agent or prompt path.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub struct Entry {
-	/// The relative directory or file path.
-	pub Path:&'static str,
-
-	/// Where the path is rooted.
-	pub Scope:Scope,
+	/// The upstream `PromptFileSource` member.
+	pub Source:&'static str,
 
 	/// Whether Mountain ensures the directory exists at startup.
 	pub Create:bool,
 
-	/// The substring an `ENOENT` probe on this path is recognised by; empty
-	/// when the path is not a benign probe.
-	pub Benign:&'static str,
-
-	/// The environment variable that switches this row off; empty when the
-	/// row has no switch.
+	/// The environment variable that switches creation off; empty for none.
 	pub Toggle:&'static str,
 }
 
-/// The agent and prompt paths, in table order.
-pub const Table:&[Entry] = &[
-	Entry {
-		Path:".claude/agents",
+/// One path Land adds beside the upstream fact rows.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Extra {
+	/// The home-relative path.
+	pub Path:&'static str,
 
-		Scope:Scope::Home,
+	/// The environment variable that switches the row off; empty for none.
+	pub Toggle:&'static str,
+}
 
-		Create:true,
+/// The safeguard rules, keyed by the upstream family and source member.
+pub const Rules:&[Rule] = &[
+	Rule {
+		Family:"DEFAULT_AGENT_SOURCE_FOLDERS",
 
-		Benign:".claude/agents",
-
-		Toggle:"AgentClaude",
-	},
-	Entry {
-		Path:".claude",
-
-		Scope:Scope::Home,
-
-		Create:false,
-
-		Benign:"/.claude",
-
-		Toggle:"AgentClaude",
-	},
-	Entry {
-		Path:".claude/settings.json",
-
-		Scope:Scope::Home,
-
-		Create:false,
-
-		Benign:".claude/settings.json",
-
-		Toggle:"AgentClaude",
-	},
-	Entry {
-		Path:".claude/settings.local.json",
-
-		Scope:Scope::Home,
-
-		Create:false,
-
-		Benign:".claude/settings.local.json",
-
-		Toggle:"AgentClaude",
-	},
-	Entry {
-		Path:".copilot/agents",
-
-		Scope:Scope::Home,
+		Source:"ClaudePersonal",
 
 		Create:true,
 
-		Benign:".copilot/agents",
+		Toggle:"AgentClaude",
+	},
+	Rule {
+		Family:"DEFAULT_AGENT_SOURCE_FOLDERS",
+
+		Source:"CopilotPersonal",
+
+		Create:true,
 
 		Toggle:"AgentCopilot",
-	},
-	Entry {
-		Path:".github/copilot",
-
-		Scope:Scope::Home,
-
-		Create:false,
-
-		Benign:".github/copilot",
-
-		Toggle:"AgentCopilot",
-	},
-	Entry {
-		Path:".github/agents",
-
-		Scope:Scope::Home,
-
-		Create:false,
-
-		Benign:".github/agents",
-
-		Toggle:"AgentCopilot",
-	},
-	Entry {
-		Path:".mcp.json",
-
-		Scope:Scope::Home,
-
-		Create:false,
-
-		Benign:".mcp.json",
-
-		Toggle:"AgentMCP",
 	},
 ];
 
-/// Whether one row is switched on.
-///
-/// A row with no `Toggle` is always on. A row whose variable is absent is on;
-/// `0`, `false`, `off` and `no` (case-insensitive) switch it off.
-pub fn Enabled(Row:&Entry) -> bool {
-	if Row.Toggle.is_empty() {
+/// The paths Land adds beside the upstream fact rows.
+pub const Extras:&[Extra] = &[Extra { Path:".mcp.json", Toggle:"AgentMCP" }];
+
+/// Whether a toggle variable leaves its row switched on.
+pub fn Enabled(Toggle:&str) -> bool {
+	if Toggle.is_empty() {
 		return true;
 	}
 
-	match std::env::var(Row.Toggle) {
+	match std::env::var(Toggle) {
 		Ok(Value) => {
 			!matches!(
 				Value.to_ascii_lowercase().as_str(),
@@ -171,77 +99,54 @@ pub fn Enabled(Row:&Entry) -> bool {
 	}
 }
 
-/// The startup directories: enabled `Home` rows with `Create`, in table
-/// order.
-pub fn Creatable() -> Vec<&'static Entry> {
-	Table
+/// The matching rule's `Create` and `Toggle`, or `(false, "")`.
+pub fn Create(Family:&str, Source:&str) -> (bool, &'static str) {
+	match Rules
 		.iter()
-		.filter(|Row| {
-			matches!(Row.Scope, Scope::Home) && Row.Create && Enabled(Row)
-		})
-		.collect()
-}
+		.find(|Each| Each.Family == Family && Each.Source == Source)
+	{
+		Some(Each) => (Each.Create, Each.Toggle),
 
-/// The benign-`ENOENT` substrings of the agent family, in table order.
-pub fn Benign() -> impl Iterator<Item = &'static str> {
-	Table.iter().map(|Row| Row.Benign).filter(|Each| !Each.is_empty())
+		None => (false, ""),
+	}
 }
 
 #[cfg(test)]
 mod tests {
-	use super::{Enabled, Entry, Scope, Table};
-
-	/// Every path has one row.
-	#[test]
-	fn TableIsUnique() {
-		let mut Seen:Vec<&str> = Table.iter().map(|Row| Row.Path).collect();
-
-		let Before = Seen.len();
-
-		Seen.sort_unstable();
-
-		Seen.dedup();
-
-		assert_eq!(Seen.len(), Before, "every agent path has one row");
-	}
-
-	/// The two directories Mountain creates are present and benign.
-	#[test]
-	fn AgentsAreCreatedAndBenign() {
-		let Claude = Table
-			.iter()
-			.find(|Row| Row.Path == ".claude/agents")
-			.expect("the claude agents row exists");
-
-		assert!(Claude.Create && Claude.Scope == Scope::Home);
-
-		assert!(!Claude.Benign.is_empty());
-
-		let Copilot = Table
-			.iter()
-			.find(|Row| Row.Path == ".copilot/agents")
-			.expect("the copilot agents row exists");
-
-		assert!(Copilot.Create && Copilot.Scope == Scope::Home);
-
-		assert!(!Copilot.Benign.is_empty());
-	}
+	use super::{Create, Enabled, Rules};
 
 	/// A row with no toggle is always enabled.
 	#[test]
 	fn EmptyToggleIsEnabled() {
-		let Row = Entry {
-			Path:"x",
+		assert!(Enabled(""));
+	}
 
-			Scope:Scope::Home,
+	/// The two personal agent sources are created; a workspace source is not.
+	#[test]
+	fn PersonalAgentsAreCreated() {
+		assert_eq!(
+			Create("DEFAULT_AGENT_SOURCE_FOLDERS", "ClaudePersonal"),
+			(true, "AgentClaude")
+		);
 
-			Create:false,
+		assert_eq!(
+			Create("DEFAULT_AGENT_SOURCE_FOLDERS", "CopilotPersonal"),
+			(true, "AgentCopilot")
+		);
 
-			Benign:"",
+		assert_eq!(
+			Create("DEFAULT_AGENT_SOURCE_FOLDERS", "GitHubWorkspace"),
+			(false, "")
+		);
+	}
 
-			Toggle:"",
-		};
-
-		assert!(Enabled(&Row));
+	/// Every rule names a family and a source.
+	#[test]
+	fn RulesAreComplete() {
+		assert!(
+			Rules
+				.iter()
+				.all(|Each| !Each.Family.is_empty() && !Each.Source.is_empty())
+		);
 	}
 }
