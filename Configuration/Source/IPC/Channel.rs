@@ -771,6 +771,14 @@ DefineChannels! {
 	TestAddResult                                 => "test:addResult",
 
 	TestClearResults                              => "test:clearResults",
+
+	BrowserViewGroupGetBrowserViews              => "browserViewGroup:getBrowserViews",
+
+	ExtensionGalleryManifestSet                  => "extensionGalleryManifest:setExtensionGalleryManifest",
+
+	V8InspectProfilingStart                      => "v8InspectProfiling:startProfiling",
+
+	V8InspectProfilingStop                       => "v8InspectProfiling:stopProfiling",
 }
 
 impl Enum {

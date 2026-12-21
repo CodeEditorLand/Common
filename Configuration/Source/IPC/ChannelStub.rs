@@ -59,7 +59,6 @@ pub const Table:&[(&str, &str)] = &[
 	("browserElements", r#"{}"#),
 	("sandboxHelper", r#"{}"#),
 	("mcpGateway", r#"{}"#),
-	("browserViewGroup", r#"{"getBrowserViews":[]}"#),
 	(
 		"extensionTipsService",
 		r#"{"getImportantExecutableBasedTips":[],"getOtherExecutableBasedTips":[],"getAllWorkSpacesTips":[],"getConfigBasedTips":[],"getImportantExecutableBasedTipsForExecutable":[]}"#,
@@ -80,10 +79,6 @@ pub const Table:&[(&str, &str)] = &[
 	(
 		"languageDetection",
 		r#"{"detectLanguage":null,"provideLanguageDetectionHints":{"fileExtensions":{"extensions":[]}}}"#,
-	),
-	(
-		"extensionGalleryManifest",
-		r#"{"setExtensionGalleryManifest":{"__Stub":"Undefined"}}"#,
 	),
 	(
 		"diagnostics",
@@ -117,10 +112,6 @@ pub const Table:&[(&str, &str)] = &[
 	(
 		"playwright",
 		r#"{"__initialize":{"__Stub":"Undefined"},"click":{"__Stub":"Undefined"},"hover":{"__Stub":"Undefined"},"drag":{"__Stub":"Undefined"},"fill":{"__Stub":"Undefined"},"select":{"__Stub":"Undefined"},"screenshot":null,"snapshot":null,"evaluate":null}"#,
-	),
-	(
-		"v8InspectProfiling",
-		r#"{"startProfiling":"","stopProfiling":{"nodes":[],"samples":[],"timeDeltas":[],"startTime":0,"endTime":0}}"#,
 	),
 ];
 
