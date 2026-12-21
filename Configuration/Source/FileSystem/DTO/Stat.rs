@@ -193,12 +193,14 @@ pub mod Mapping {
 		#[test]
 		fn TimeIsInMilliseconds() {
 			for Name in ["creationTime", "modificationTime"] {
-				let Each = Field
-					.iter()
-					.find(|Each| Each.Common == Name)
-					.expect("time row");
-
-				assert_eq!(Each.Unit, "milliseconds since the Unix epoch");
+				assert_eq!(
+					Field
+						.iter()
+						.find(|Each| Each.Common == Name)
+						.expect("time row")
+						.Unit,
+					"milliseconds since the Unix epoch"
+				);
 			}
 		}
 

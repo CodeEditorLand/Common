@@ -44,8 +44,7 @@ pub mod URLSerializationHelper {
 	) -> Result<Url, D::Error>
 	where
 		D: Deserializer<'de>, {
-		let StringValue = String::deserialize(DeserializerInstance)?;
-
-		Url::parse(&StringValue).map_err(serde::de::Error::custom)
+		Url::parse(&String::deserialize(DeserializerInstance)?)
+			.map_err(serde::de::Error::custom)
 	}
 }

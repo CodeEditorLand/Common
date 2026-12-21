@@ -67,20 +67,18 @@ mod tests {
 		}));
 
 		for (Define, Env, Default, Kind) in Table {
-			let Row = format!(
-				"	{{ Define: \"{Define}\", Env: \"{Env}\", Default: \
-				 \"{Default}\", Kind: \"{Kind}\" }},\n"
-			);
-
 			assert!(
-				Text.contains(&Row),
+				Text.contains(&format!(
+					"	{{ Define: \"{Define}\", Env: \"{Env}\", Default: \
+				 \"{Default}\", Kind: \"{Kind}\" }},\n"
+				)),
 				"define {Define} ({Kind}) missing from Defines.ts"
 			);
 		}
 
-		let Rows =
-			Text.lines().filter(|Line| Line.starts_with("	{ Define: ")).count();
-
-		assert_eq!(Rows, Table.len());
+		assert_eq!(
+			Text.lines().filter(|Line| Line.starts_with("	{ Define: ")).count(),
+			Table.len()
+		);
 	}
 }

@@ -275,9 +275,7 @@ pub fn Scan_Text(Text:&str) -> Vec<(usize, &'static str)> {
 	let mut Out = Vec::new();
 
 	for (Index, Line) in Text.lines().enumerate() {
-		let Trimmed = Line.trim_start();
-
-		if Trimmed.starts_with("//") {
+		if Line.trim_start().starts_with("//") {
 			continue;
 		}
 
@@ -416,13 +414,14 @@ pub fn Named_Files(Dir:&Path, Names:&[&str], Out:&mut Vec<String>) {
 			continue;
 		}
 
-		let Name = Path
-			.file_name()
-			.and_then(|Item| Item.to_str())
-			.unwrap_or("")
-			.to_string();
-
-		if Names.contains(&Name.as_str()) {
+		if Names.contains(
+			&Path
+				.file_name()
+				.and_then(|Item| Item.to_str())
+				.unwrap_or("")
+				.to_string()
+				.as_str(),
+		) {
 			Out.push(Path.display().to_string());
 		}
 	}
@@ -479,12 +478,12 @@ pub fn Report_With(Root:&Path, Silent_Scan:bool) -> Result<Summary, String> {
 		Summary.Files_Scanned += 1;
 
 		for (Line, Token) in Scan_Text(&Text) {
-			let Relative =
-				Path.strip_prefix(Root).unwrap_or(Path).display().to_string();
-
-			Summary
-				.Forbidden_Refs
-				.push(format!("{}:{}: {}", Relative, Line, Token));
+			Summary.Forbidden_Refs.push(format!(
+				"{}:{}: {}",
+				Path.strip_prefix(Root).unwrap_or(Path).display().to_string(),
+				Line,
+				Token
+			));
 		}
 
 		if Path
@@ -504,11 +503,11 @@ pub fn Report_With(Root:&Path, Silent_Scan:bool) -> Result<Summary, String> {
 		}
 
 		if Silent_Scan {
-			let Scan = Store::Discard::Scan_Source(&Text).map_err(|Error| {
-				format!("boundary: {}: {Error}", Path.display())
-			})?;
-
-			Summary.Silent += Scan.Silent;
+			Summary.Silent += Store::Discard::Scan_Source(&Text)
+				.map_err(|Error| {
+					format!("boundary: {}: {Error}", Path.display())
+				})?
+				.Silent;
 		}
 	}
 
@@ -524,23 +523,20 @@ pub fn Report_With(Root:&Path, Silent_Scan:bool) -> Result<Summary, String> {
 
 	Summary.Research_Files = Research;
 
-	let Manifest = std::fs::read_to_string(Root.join("Cargo.toml"))
-		.map_err(|Error| format!("boundary: Cargo.toml: {Error}"))?;
-
-	Summary.Research_Deps = Deps_Of(&Manifest);
+	Summary.Research_Deps = Deps_Of(
+		&std::fs::read_to_string(Root.join("Cargo.toml"))
+			.map_err(|Error| format!("boundary: Cargo.toml: {Error}"))?,
+	);
 
 	for Name in ["Classification.json", "RouteState.json"] {
-		let Path = Configuration.join(Name);
-
-		if Path.is_file() {
+		if Configuration.join(Name).is_file() {
 			Summary.Local_Ledgers.push(Name.to_string());
 		}
 	}
 
-	let Readme = std::fs::read_to_string(Root.join("README.md"))
-		.map_err(|Error| format!("boundary: README.md: {Error}"))?;
-
-	Summary.Plane_Declared = Readme.contains("Product plane");
+	Summary.Plane_Declared = std::fs::read_to_string(Root.join("README.md"))
+		.map_err(|Error| format!("boundary: README.md: {Error}"))?
+		.contains("Product plane");
 
 	Ok(Summary)
 }

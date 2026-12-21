@@ -21,15 +21,11 @@ import Uint8ArrayFromObject from "../TypeScript/Function/Uint8ArrayFromObject.js
 
 describe("Uint8ArrayFromObject", () => {
 	it("converts a dense object", async () => {
-		const Bytes = await Uint8ArrayFromObject({ 0: 7, 1: 9, 2: 255 });
-
-		expect(Array.from(Bytes)).toEqual([7, 9, 255]);
+		expect(Array.from(await Uint8ArrayFromObject({ 0: 7, 1: 9, 2: 255 }))).toEqual([7, 9, 255]);
 	});
 
 	it("accepts an empty object", async () => {
-		const Bytes = await Uint8ArrayFromObject({});
-
-		expect(Bytes.length).toBe(0);
+		expect((await Uint8ArrayFromObject({})).length).toBe(0);
 	});
 
 	it("refuses a sparse key set", async () => {

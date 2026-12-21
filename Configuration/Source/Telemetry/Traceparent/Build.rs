@@ -28,11 +28,13 @@ fn FreshSpanID() -> String { format!("{:016x}", EmitOTLPSpan::Rand::Fn()) }
 /// Same trace ID across the whole process; fresh span ID per call.
 /// Example: `00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01`
 pub fn Fn() -> String {
-	let TraceID = TraceID::Fn();
-
-	let SpanID = FreshSpanID();
-
-	format!("{}-{}-{}-{}", Version::Const, TraceID, SpanID, Sampled::Const)
+	format!(
+		"{}-{}-{}-{}",
+		Version::Const,
+		TraceID::Fn(),
+		FreshSpanID(),
+		Sampled::Const
+	)
 }
 
 #[cfg(test)]

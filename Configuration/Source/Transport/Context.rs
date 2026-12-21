@@ -51,11 +51,10 @@ impl Struct {
 
 		ConstraintsInfo:Constraints::Struct,
 	) -> Self {
-		let AvailableTransports =
-			Type::Default::Struct::ListAvailable().into_iter().collect();
-
 		Self {
-			AvailableTransports,
+			AvailableTransports:Type::Default::Struct::ListAvailable()
+				.into_iter()
+				.collect(),
 
 			ConstraintsInfo,
 
@@ -68,13 +67,11 @@ impl Struct {
 	/// Detects the current environment and creates a context with default
 	/// requirements.
 	pub fn Detect() -> Self {
-		let EnvironmentInfo = Type::Default::Struct::DetectEnvironment();
-
-		let RequirementInfo = Requirement::Struct::default();
-
-		let ConstraintsInfo = Constraints::Struct::default();
-
-		Self::New(EnvironmentInfo, RequirementInfo, ConstraintsInfo)
+		Self::New(
+			Type::Default::Struct::DetectEnvironment(),
+			Requirement::Struct::default(),
+			Constraints::Struct::default(),
+		)
 	}
 
 	/// Gets the environment information.

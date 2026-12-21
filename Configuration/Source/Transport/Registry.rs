@@ -326,27 +326,22 @@ mod Test {
 	/// A new selector has a non-empty priority order.
 	#[test]
 	fn TestTransportSelectorCreation() {
-		let Selector = Selector::Struct::New();
-
-		assert!(!Selector.PriorityOrder.is_empty());
+		assert!(!Selector::Struct::New().PriorityOrder.is_empty());
 	}
 
 	/// The default detector marks gRPC available in a context.
 	#[test]
 	fn TestTransportContextCreation() {
-		let Environment =
-			Info::Struct::New(Platform::Enum::Linux, false, true, None);
-
-		let Requirement = Requirement::Struct::default();
-
-		let Constraints = Constraints::Struct::default();
-
-		let Context =
-			Context::Struct::New(Environment, Requirement, Constraints);
-
 		// Without real detector injection, available transports come from
 		// Type::Default::Struct
-		assert!(Context.TransportAvailable(Type::Enum::gRPC));
+		assert!(
+			Context::Struct::New(
+				Info::Struct::New(Platform::Enum::Linux, false, true, None),
+				Requirement::Struct::default(),
+				Constraints::Struct::default()
+			)
+			.TransportAvailable(Type::Enum::gRPC)
+		);
 	}
 
 	/// A new registry is empty and has no active transport.
@@ -364,10 +359,8 @@ mod Test {
 	async fn TestRegistryRegisterUnregister() {
 		let mut Registry = Struct::New();
 
-		let MockTransportInstance = Arc::new(MockTransport::New());
-
 		Registry
-			.Register("mock".to_string(), MockTransportInstance)
+			.Register("mock".to_string(), Arc::new(MockTransport::New()))
 			.expect("register");
 
 		assert!(Registry.Has("mock"));
@@ -438,17 +431,25 @@ mod Test {
 			.Register("alpha".to_string(), Arc::new(MockIPC::New()))
 			.expect("register alpha");
 
-		let Context = Context::Struct::New(
-			Info::Struct::New(Platform::Enum::Linux, false, true, None),
-			Requirement::Struct::default(),
-			Constraints::Struct::default(),
-		)
-		.WithAvailableTransports(vec![Type::Enum::IPC]);
-
-		let Selected =
-			Registry.AutoSelect(&Context).await.expect("auto select");
-
-		assert_eq!(Selected, "alpha");
+		assert_eq!(
+			Registry
+				.AutoSelect(
+					&Context::Struct::New(
+						Info::Struct::New(
+							Platform::Enum::Linux,
+							false,
+							true,
+							None
+						),
+						Requirement::Struct::default(),
+						Constraints::Struct::default(),
+					)
+					.WithAvailableTransports(vec![Type::Enum::IPC])
+				)
+				.await
+				.expect("auto select"),
+			"alpha"
+		);
 
 		assert_eq!(Registry.ActiveName(), Some("alpha"));
 	}
@@ -459,14 +460,24 @@ mod Test {
 	async fn AutoSelectWithoutAnInstanceIsAnError() {
 		let mut Registry = Struct::New();
 
-		let Context = Context::Struct::New(
-			Info::Struct::New(Platform::Enum::Linux, false, true, None),
-			Requirement::Struct::default(),
-			Constraints::Struct::default(),
-		)
-		.WithAvailableTransports(vec![Type::Enum::IPC]);
-
-		assert!(Registry.AutoSelect(&Context).await.is_err());
+		assert!(
+			Registry
+				.AutoSelect(
+					&Context::Struct::New(
+						Info::Struct::New(
+							Platform::Enum::Linux,
+							false,
+							true,
+							None
+						),
+						Requirement::Struct::default(),
+						Constraints::Struct::default(),
+					)
+					.WithAvailableTransports(vec![Type::Enum::IPC])
+				)
+				.await
+				.is_err()
+		);
 	}
 
 	/// An IPC-kind mock, used to prove kind-to-instance resolution.

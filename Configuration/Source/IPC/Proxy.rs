@@ -41,29 +41,24 @@ pub fn Fn(
 		let CallDataClone = CallData.clone();
 
 		Box::pin(async move {
-			let MethodString = C!(
-				CallDataClone
-					|> Key("Method")
-					|> Texted
-					|> Require_Argument(
-						"CallData.Method",
-
-						"Expected a 'Method' string field in CallData for \
-						 proxying."
-					)
-			)?
-			.to_string();
-
-			let ParametersValue =
-				C!(CallDataClone |> Key("Parameters") |> Clone |> Null);
-
 			// Fixed 30000 ms timeout; CallData carries no timeout field.
 
 			Capability
 				.SendRequestToSideCar(
 					TargetIdentifierClone,
-					MethodString,
-					ParametersValue,
+					C!(
+						CallDataClone
+							|> Key("Method")
+							|> Texted
+							|> Require_Argument(
+								"CallData.Method",
+
+								"Expected a 'Method' string field in CallData for \
+								 proxying."
+							)
+					)?
+					.to_string(),
+					C!(CallDataClone |> Key("Parameters") |> Clone |> Null),
 					30000,
 				)
 				.await

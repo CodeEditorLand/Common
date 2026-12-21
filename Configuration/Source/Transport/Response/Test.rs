@@ -38,9 +38,11 @@ fn TestUnifiedResponseSuccess() {
 /// `Failure` sets the error and clears the success flag.
 #[test]
 fn TestUnifiedResponseError() {
-	let Failure = Error::Struct::New(ConnectionFailed, "Connection timeout");
-
-	let Response = Struct::Failure("req-456".to_string(), Failure, None);
+	let Response = Struct::Failure(
+		"req-456".to_string(),
+		Error::Struct::New(ConnectionFailed, "Connection timeout"),
+		None,
+	);
 
 	assert!(!Response.Success);
 

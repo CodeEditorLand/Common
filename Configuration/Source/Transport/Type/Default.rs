@@ -99,12 +99,10 @@ impl Struct {
 	pub fn DetectEnvironment() -> Info::Struct {
 		let CurrentPlatform = Platform::Enum::Current();
 
-		let IsDesktop = !cfg!(target_arch = "wasm32");
-
 		let Environment = Info::Struct {
 			BrowserCapabilities:None,
 
-			IsDesktop,
+			IsDesktop:!cfg!(target_arch = "wasm32"),
 
 			IsWeb:false,
 

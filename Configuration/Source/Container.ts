@@ -330,9 +330,7 @@ export const createMutableContainer = (
 		},
 
 		get<T>(token: ServiceToken<T>): T {
-			const entry = overrides.get(token as ServiceToken<unknown>);
-
-			if (!entry) return base.get(token);
+			if (!overrides.get(token as ServiceToken<unknown>)) return base.get(token);
 
 			return Resolve(
 				token,

@@ -45,7 +45,5 @@ fn TestTransportTypeFromString() {
 /// The default detector reports gRPC as available.
 #[test]
 fn TestDefaultDetector() {
-	let Available = Default::Struct::ListAvailable();
-
-	assert!(Available.contains(&Enum::gRPC));
+	assert!(Default::Struct::ListAvailable().contains(&Enum::gRPC));
 }

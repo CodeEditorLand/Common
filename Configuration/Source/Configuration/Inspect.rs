@@ -64,22 +64,23 @@ pub fn Fn(
 			let OverridesValueClone = OverridesValue.clone();
 
 			Box::pin(async move {
-				let OverridesParsed:Overrides::Struct = serde_json::from_value(
-					OverridesValueClone,
-				)
-				.map_err(|Error| {
-					Common::Enum::InvalidArgument {
-						ArgumentName:"OverridesValue".to_string(),
-
-						Reason:format!(
-							"Failed to parse Overrides::Struct: {}",
-							Error
-						),
-					}
-				})?;
-
 				Capability
-					.InspectConfigurationValue(KeyClone, OverridesParsed)
+					.InspectConfigurationValue(KeyClone, {
+						let Eliminated:Overrides::Struct =
+							serde_json::from_value(OverridesValueClone)
+								.map_err(|Error| {
+									Common::Enum::InvalidArgument {
+										ArgumentName:"OverridesValue"
+											.to_string(),
+
+										Reason:format!(
+											"Failed to parse Overrides::Struct: {}",
+											Error
+										),
+									}
+								})?;
+						Eliminated
+					})
 					.await
 			})
 		},

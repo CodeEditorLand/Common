@@ -38,13 +38,9 @@ import { Err, isErr, isOk, Ok } from "../Configuration/Source/Result.js";
 
 describe("Async", () => {
 	it("succeed / fail round-trip", async () => {
-		const r1 = await Promise.resolve(Async.succeed(42));
+		expect(await Promise.resolve(Async.succeed(42))).toEqual({ ok: true, value: 42 });
 
-		expect(r1).toEqual({ ok: true, value: 42 });
-
-		const r2 = await Promise.resolve(Async.fail("NotFound", { id: "x" }));
-
-		expect(r2).toEqual({
+		expect(await Promise.resolve(Async.fail("NotFound", { id: "x" }))).toEqual({
 			error: { cause: { id: "x" }, type: "NotFound" },
 			ok: false,
 		});
@@ -61,33 +57,25 @@ describe("Async", () => {
 	});
 
 	it("Async.try catches sync throw", async () => {
-		const r = await Async.try(() => {
+		expect((await Async.try(() => {
 			throw new Error("sync");
-		});
-
-		expect(r.ok).toBe(false);
+		})).ok).toBe(false);
 	});
 
 	it("Async.from resolves normally", async () => {
-		const r = await Async.from(async () => "hello");
-
-		expect(r).toEqual({ ok: true, value: "hello" });
+		expect(await Async.from(async () => "hello")).toEqual({ ok: true, value: "hello" });
 	});
 
 	it("Async.map transforms ok value", async () => {
 		const base = Promise.resolve(Async.succeed(10));
 
-		const r = await Async.map(base, (v) => v * 2);
-
-		expect(r).toEqual({ ok: true, value: 20 });
+		expect(await Async.map(base, (v) => v * 2)).toEqual({ ok: true, value: 20 });
 	});
 
 	it("Async.map passes err unchanged", async () => {
 		const base = Promise.resolve(Async.fail<"E">("E"));
 
-		const r = await Async.map(base, (v: number) => v * 2);
-
-		expect(r.ok).toBe(false);
+		expect((await Async.map(base, (v: number) => v * 2)).ok).toBe(false);
 	});
 });
 
@@ -187,9 +175,7 @@ describe("Container", () => {
 
 describe("createRef", () => {
 	it("get returns initial value", () => {
-		const ref = createRef(0);
-
-		expect(ref.get()).toBe(0);
+		expect(createRef(0).get()).toBe(0);
 	});
 
 	it("set updates value", () => {

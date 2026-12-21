@@ -186,20 +186,19 @@ mod tests {
 		};
 
 		for (Channel, Methods) in Table {
-			let Row =
-				format!("	{{ Channel: \"{Channel}\", Methods: {Methods} }},\n");
-
 			assert!(
-				Text.contains(&Row),
+				Text.contains(&format!(
+					"	{{ Channel: \"{Channel}\", Methods: {Methods} }},\n"
+				)),
 				"stub row {Channel} missing from ChannelStubMap.ts"
 			);
 		}
 
-		let Rows = Text
-			.lines()
-			.filter(|Line| Line.starts_with("	{ Channel: "))
-			.count();
-
-		assert_eq!(Rows, Table.len());
+		assert_eq!(
+			Text.lines()
+				.filter(|Line| Line.starts_with("	{ Channel: "))
+				.count(),
+			Table.len()
+		);
 	}
 }

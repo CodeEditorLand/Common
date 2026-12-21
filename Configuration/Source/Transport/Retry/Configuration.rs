@@ -167,26 +167,33 @@ mod Test {
 	fn InvalidTimingsAreRefused() {
 		assert!(Struct::default().Validate().is_ok());
 
-		let NoAttempts = Struct { MaximumAttempts:0, ..Struct::default() };
+		assert!(
+			Struct { MaximumAttempts:0, ..Struct::default() }
+				.Validate()
+				.is_err()
+		);
 
-		assert!(NoAttempts.Validate().is_err());
+		assert!(
+			Struct { BaseDelay:Duration::ZERO, ..Struct::default() }
+				.Validate()
+				.is_err()
+		);
 
-		let ZeroBase = Struct { BaseDelay:Duration::ZERO, ..Struct::default() };
+		assert!(
+			Struct { MaximumDelay:Duration::ZERO, ..Struct::default() }
+				.Validate()
+				.is_err()
+		);
 
-		assert!(ZeroBase.Validate().is_err());
+		assert!(
+			Struct {
+				BaseDelay:Duration::from_secs(5),
 
-		let ZeroMaximum =
-			Struct { MaximumDelay:Duration::ZERO, ..Struct::default() };
-
-		assert!(ZeroMaximum.Validate().is_err());
-
-		let Inverted = Struct {
-			BaseDelay:Duration::from_secs(5),
-
-			MaximumDelay:Duration::from_secs(1),
-			..Struct::default()
-		};
-
-		assert!(Inverted.Validate().is_err());
+				MaximumDelay:Duration::from_secs(1),
+				..Struct::default()
+			}
+			.Validate()
+			.is_err()
+		);
 	}
 }

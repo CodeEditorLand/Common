@@ -237,9 +237,7 @@ pub mod Bits {
 		fn SerdeIsNumeric() {
 			let Value = Struct::New(Directory | SymbolicLink);
 
-			let Encoded = serde_json::to_string(&Value).expect("serialise");
-
-			assert_eq!(Encoded, "66");
+			assert_eq!(serde_json::to_string(&Value).expect("serialise"), "66");
 
 			let Decoded:Struct =
 				serde_json::from_str("66").expect("deserialise");

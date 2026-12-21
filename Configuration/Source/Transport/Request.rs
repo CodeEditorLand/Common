@@ -322,53 +322,68 @@ pub mod Test {
 	/// would run the request with no bound at all.
 	#[test]
 	fn MalformedDeadlineIsRefused() {
-		let Request =
-			Struct::New("valid.method").WithMetadata("timeout_ms", "soon");
+		assert!(
+			Struct::New("valid.method")
+				.WithMetadata("timeout_ms", "soon")
+				.Validate()
+				.is_err()
+		);
 
-		assert!(Request.Validate().is_err());
+		assert!(
+			Struct::New("valid.method")
+				.WithMetadata("timeout_ms", "0")
+				.Validate()
+				.is_err()
+		);
 
-		let Zero = Struct::New("valid.method").WithMetadata("timeout_ms", "0");
-
-		assert!(Zero.Validate().is_err());
-
-		let Valid = Struct::New("valid.method").WithTimeout(5000);
-
-		assert!(Valid.Validate().is_ok());
+		assert!(
+			Struct::New("valid.method").WithTimeout(5000).Validate().is_ok()
+		);
 	}
 
 	#[test]
 	fn MalformedPriorityIsRefused() {
-		let Request =
-			Struct::New("valid.method").WithMetadata("priority", "high");
+		assert!(
+			Struct::New("valid.method")
+				.WithMetadata("priority", "high")
+				.Validate()
+				.is_err()
+		);
 
-		assert!(Request.Validate().is_err());
-
-		let Valid = Struct::New("valid.method").WithPriority(5);
-
-		assert!(Valid.Validate().is_ok());
+		assert!(Struct::New("valid.method").WithPriority(5).Validate().is_ok());
 	}
 
 	#[test]
 	fn MalformedMetadataIsRefused() {
-		let EmptyKey = Struct::New("valid.method").WithMetadata("", "value");
-
-		assert!(EmptyKey.Validate().is_err());
-
-		let BadKey =
-			Struct::New("valid.method").WithMetadata("bad key", "value");
-
-		assert!(BadKey.Validate().is_err());
-
-		let ControlValue =
-			Struct::New("valid.method").WithMetadata("key", "line\nbreak");
-
-		assert!(ControlValue.Validate().is_err());
-
-		let Valid = Struct::New("valid.method").WithMetadata(
-			"traceparent",
-			"00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-01",
+		assert!(
+			Struct::New("valid.method")
+				.WithMetadata("", "value")
+				.Validate()
+				.is_err()
 		);
 
-		assert!(Valid.Validate().is_ok());
+		assert!(
+			Struct::New("valid.method")
+				.WithMetadata("bad key", "value")
+				.Validate()
+				.is_err()
+		);
+
+		assert!(
+			Struct::New("valid.method")
+				.WithMetadata("key", "line\nbreak")
+				.Validate()
+				.is_err()
+		);
+
+		assert!(
+			Struct::New("valid.method")
+				.WithMetadata(
+					"traceparent",
+					"00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-01",
+				)
+				.Validate()
+				.is_ok()
+		);
 	}
 }

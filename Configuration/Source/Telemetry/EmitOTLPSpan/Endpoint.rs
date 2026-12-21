@@ -143,9 +143,10 @@ mod Test {
 	/// A trailing `/` path becomes `/v1/traces`.
 	#[test]
 	fn TrailingSlashUsesTheDefaultPath() {
-		let Parsed = Fn("http://collector:4318/").expect("endpoint");
-
-		assert_eq!(Parsed.Path, "/v1/traces");
+		assert_eq!(
+			Fn("http://collector:4318/").expect("endpoint").Path,
+			"/v1/traces"
+		);
 	}
 
 	/// An `https://` endpoint must not be read as plaintext: the exporter has no

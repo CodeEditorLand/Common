@@ -100,12 +100,12 @@ pub mod Once {
 
 			Capability:TCapability,
 		) -> Result<TOutput, TError> {
-			let Function = self
-				.Function
+			self.Function
 				.take()
-				.expect("a one-shot action executes exactly once");
-
-			Function(Capability).await
+				.expect("a one-shot action executes exactly once")(
+				Capability
+			)
+			.await
 		}
 	}
 
@@ -123,15 +123,15 @@ pub mod Once {
 		/// Executing a one-shot action returns the wrapped function's result.
 		#[test]
 		fn ExecutesOnce() {
-			let Action = Struct::<u32, String, u32>::New(Box::new(|Value| {
-				Box::pin(async move { Ok(Value + 1) })
-			}));
-
-			let Result = tokio::runtime::Runtime::new()
-				.expect("runtime")
-				.block_on(Action.Execute(41));
-
-			assert_eq!(Result, Ok(42));
+			assert_eq!(
+				tokio::runtime::Runtime::new().expect("runtime").block_on(
+					Struct::<u32, String, u32>::New(Box::new(|Value| {
+						Box::pin(async move { Ok(Value + 1) })
+					}))
+					.Execute(41)
+				),
+				Ok(42)
+			);
 		}
 
 		/// The captured payload is moved into the operation, not cloned: the
@@ -243,11 +243,9 @@ impl<TCapability, TError, TOutput> Struct<TCapability, TError, TOutput> {
 		Struct::New(Arc::new(move |Capability| {
 			let Function = self.Function.clone();
 
-			Box::pin(async move {
-				let Result = (Function)(Capability).await?;
-
-				Ok(_Function(Result))
-			})
+			Box::pin(
+				async move { Ok(_Function((Function)(Capability).await?)) },
+			)
 		}))
 	}
 }

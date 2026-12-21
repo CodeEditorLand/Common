@@ -349,9 +349,10 @@ impl Struct {
 				Admission::Enum::Eligible => {},
 			}
 
-			let Score = self.CalculateScore(*TransportKind, Context);
-
-			Candidates.push((*TransportKind, Score));
+			Candidates.push((
+				*TransportKind,
+				self.CalculateScore(*TransportKind, Context),
+			));
 		}
 
 		Candidates.sort_by(|Left, Right| Right.1.total_cmp(&Left.1));
@@ -433,10 +434,9 @@ impl Struct {
 
 		match Requirement.MaximumLatencyMilliseconds {
 			Some(MaximumLatency) => {
-				let EstimatedLatency =
-					self.EstimateLatencyMilliseconds(TransportKind);
-
-				match EstimatedLatency <= MaximumLatency {
+				match self.EstimateLatencyMilliseconds(TransportKind)
+					<= MaximumLatency
+				{
 					true => Score += 20.0,
 
 					false => Score -= 30.0,
@@ -506,21 +506,23 @@ mod Test {
 
 		Requirement.StreamingRequired = true;
 
-		let Selected = Struct::New()
-			.SelectBest(&Native(Requirement))
-			.expect("a candidate should be eligible");
-
-		assert_eq!(Selected, "gRPC");
+		assert_eq!(
+			Struct::New()
+				.SelectBest(&Native(Requirement))
+				.expect("a candidate should be eligible"),
+			"gRPC"
+		);
 	}
 
 	/// Without a required feature, the native priority order still prefers IPC.
 	#[test]
 	fn DefaultSelectionPrefersIPCOnNative() {
-		let Selected = Struct::New()
-			.SelectBest(&Native(Requirement::Struct::default()))
-			.expect("a candidate should be eligible");
-
-		assert_eq!(Selected, "IPC");
+		assert_eq!(
+			Struct::New()
+				.SelectBest(&Native(Requirement::Struct::default()))
+				.expect("a candidate should be eligible"),
+			"IPC"
+		);
 	}
 
 	/// Every candidate refused is an error, not a silent default.
@@ -532,13 +534,25 @@ mod Test {
 			.ForbiddenTransports
 			.extend([Type::Enum::IPC, Type::Enum::gRPC]);
 
-		let Context = Context::Struct::New(
-			Info::Struct::New(Platform::Enum::MacOS, false, true, None),
-			Requirement::Struct::default(),
-			Constraints,
-		)
-		.WithAvailableTransports(vec![Type::Enum::IPC, Type::Enum::gRPC]);
-
-		assert!(Struct::New().SelectBest(&Context).is_err());
+		assert!(
+			Struct::New()
+				.SelectBest(
+					&Context::Struct::New(
+						Info::Struct::New(
+							Platform::Enum::MacOS,
+							false,
+							true,
+							None
+						),
+						Requirement::Struct::default(),
+						Constraints,
+					)
+					.WithAvailableTransports(vec![
+						Type::Enum::IPC,
+						Type::Enum::gRPC
+					])
+				)
+				.is_err()
+		);
 	}
 }

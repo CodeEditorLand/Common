@@ -113,11 +113,14 @@ pub fn Fn(Name:&str, StartNano:u64, EndNano:u64, Attributes:&[(&str, &str)]) {
 		return;
 	}
 
-	let TierStr =
-		Client::TierStatic.get().map(|T| T.AsStr()).unwrap_or("common");
-
 	Console::Telemetry::Span_Gated(
-		Name, TierStr, StartNano, EndNano, Attributes, None, true,
+		Name,
+		Client::TierStatic.get().map(|T| T.AsStr()).unwrap_or("common"),
+		StartNano,
+		EndNano,
+		Attributes,
+		None,
+		true,
 	);
 }
 
@@ -133,9 +136,12 @@ mod Test {
 	fn Span(Name:&str, Attributes:&[(&str, &str)]) -> Value {
 		let Body = Payload(Name, "trace", "span", 1, 2, Attributes, "common");
 
-		let Parsed:Value = serde_json::from_str(&Body).expect("valid JSON");
-
-		Parsed["resourceSpans"][0]["scopeSpans"][0]["spans"][0].clone()
+		{
+			let Eliminated:Value =
+				serde_json::from_str(&Body).expect("valid JSON");
+			Eliminated
+		}
+		["resourceSpans"][0]["scopeSpans"][0]["spans"][0].clone()
 	}
 
 	/// The payload spells the identifiers `traceId` and `spanId`, the OTLP JSON
@@ -157,9 +163,7 @@ mod Test {
 	/// not an error guessed from the name.
 	#[test]
 	fn StatusIsUnset() {
-		let Span = Span("file:error", &[]);
-
-		assert_eq!(Span["status"]["code"], 0);
+		assert_eq!(Span("file:error", &[])["status"]["code"], 0);
 	}
 
 	/// A quote, a backslash and a newline in a name or an attribute must round
@@ -186,15 +190,14 @@ mod Test {
 
 		let Parsed:Value = serde_json::from_str(&Body).expect("valid JSON");
 
-		let Attributes = &Parsed["resourceSpans"][0]["resource"]["attributes"];
-
-		let Version = Attributes
-			.as_array()
-			.expect("attributes array")
-			.iter()
-			.find(|Entry| Entry["key"] == "service.version")
-			.expect("service.version");
-
-		assert_eq!(Version["value"]["stringValue"], env!("CARGO_PKG_VERSION"));
+		assert_eq!(
+			(&Parsed["resourceSpans"][0]["resource"]["attributes"])
+				.as_array()
+				.expect("attributes array")
+				.iter()
+				.find(|Entry| Entry["key"] == "service.version")
+				.expect("service.version")["value"]["stringValue"],
+			env!("CARGO_PKG_VERSION")
+		);
 	}
 }

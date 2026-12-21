@@ -9,6 +9,10 @@
 //! - `Enum::All() -> &'static [Self]` returns the variants in declaration order
 //!   (mechanism: `DefineChannels!` macro).
 //! - `MUST` keep every wire unique (mechanism: `UniqueWireStrings` test).
+//! - `MUST` own the wire string for every channel shared with
+//!   `Store::Vocabulary::IPC`: those constants mirror this table and MUST hold
+//!   the same value (mechanism: `Common::Test::IPCVocabulary`,
+//!   `Test/IPCVocabulary.rs`).
 //! - Refuses an unknown wire string: `FromStr` returns `Err(String)` naming the
 //!   wire (mechanism: `match` in `FromStr`).
 //!
@@ -17,6 +21,10 @@
 //! - Does not validate the TypeScript mirror at run time; the
 //!   `RustAndTypeScriptTablesAgree` test reports `NotEvaluated` when the Wind
 //!   sibling is absent.
+//! - Cannot reference `Store::Vocabulary::IPC` from the `DefineChannels!`
+//!   table: `Store` sits below `Common`, and `Derive::Channel::Extract` and
+//!   `Mountain::Lower::Protocol::Channel::Declared` read the `Variant =>
+//!   "wire"` rows as source-level string literals.
 //!
 //! Implementation detail: `DefineChannels` is the private generator for
 //! `Enum`.
@@ -985,9 +993,12 @@ mod Test {
 		for Variant in Enum::All() {
 			let Wire = Variant.AsStr();
 
-			let Parsed = Enum::from_str(Wire).expect("round-trip");
-
-			assert_eq!(*Variant, Parsed, "{} failed round-trip", Wire);
+			assert_eq!(
+				*Variant,
+				Enum::from_str(Wire).expect("round-trip"),
+				"{} failed round-trip",
+				Wire
+			);
 		}
 	}
 
@@ -1054,10 +1065,12 @@ mod Test {
 	fn RustAndTypeScriptTablesAgree() {
 		use std::path::PathBuf;
 
-		let TSPath = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-			.join("../Wind/Source/IPC/Channel.ts");
-
-		match CompareAliased(&TSPath, &Declared(), Aliases) {
+		match CompareAliased(
+			&PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+				.join("../Wind/Source/IPC/Channel.ts"),
+			&Declared(),
+			Aliases,
+		) {
 			Outcome::Agree => {},
 
 			Outcome::NotEvaluated { Reason } => {
@@ -1276,18 +1289,15 @@ export default {
 				continue;
 			};
 
-			let PrefixOk = Prefix
+			if !(Prefix
 				.chars()
 				.next()
 				.is_some_and(|First| First.is_ascii_lowercase())
-				&& Prefix.chars().all(|Each| Each.is_ascii_alphanumeric());
-
-			let MethodOk = !Method.is_empty()
-				&& Method
-					.chars()
-					.all(|Each| Each.is_ascii_alphanumeric() || Each == '_');
-
-			if !PrefixOk || !MethodOk {
+				&& Prefix.chars().all(|Each| Each.is_ascii_alphanumeric()))
+				|| !(!Method.is_empty()
+					&& Method.chars().all(|Each| {
+						Each.is_ascii_alphanumeric() || Each == '_'
+					})) {
 				continue;
 			}
 
@@ -1395,37 +1405,33 @@ mod route_tests {
 		}));
 
 		for (Channel, Prefix) in Route::Alias {
-			let Row = format!("	{Channel}: \"{Prefix}\",\n");
-
 			assert!(
-				Text.contains(&Row),
+				Text.contains(&format!("	{Channel}: \"{Prefix}\",\n")),
 				"route alias {Channel} -> {Prefix} missing from \
 				 ChannelRouteMap.ts"
 			);
 		}
 
 		for Prefix in Route::Predicate {
-			let Row = format!("	\"{Prefix}\",\n");
-
 			assert!(
-				Text.contains(&Row),
+				Text.contains(&format!("	\"{Prefix}\",\n")),
 				"route predicate prefix {Prefix} missing from \
 				 ChannelRouteMap.ts"
 			);
 		}
 
-		let AliasRows = Text
-			.lines()
-			.filter(|Line| Line.starts_with('\t') && Line.contains(": \""))
-			.count();
+		assert_eq!(
+			Text.lines()
+				.filter(|Line| Line.starts_with('\t') && Line.contains(": \""))
+				.count(),
+			Route::Alias.len()
+		);
 
-		let PredicateRows = Text
-			.lines()
-			.filter(|Line| Line.starts_with('\t') && !Line.contains(": \""))
-			.count();
-
-		assert_eq!(AliasRows, Route::Alias.len());
-
-		assert_eq!(PredicateRows, Route::Predicate.len());
+		assert_eq!(
+			Text.lines()
+				.filter(|Line| Line.starts_with('\t') && !Line.contains(": \""))
+				.count(),
+			Route::Predicate.len()
+		);
 	}
 }

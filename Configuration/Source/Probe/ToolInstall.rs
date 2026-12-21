@@ -174,7 +174,7 @@ fn Home() -> Option<String> { std::env::var(HomeEnv).ok() }
 /// Resolves a directory row (`Absolute`, `HomeRelative`, `EnvDir`) to a
 /// `PathBuf`; returns `None` for base-relative rows or a missing `$HOME`.
 pub fn Dir(Row:&Root) -> Option<PathBuf> {
-	let Resolved = match Row.Kind {
+	Some(match Row.Kind {
 		Kind::Absolute => PathBuf::from(Row.Path),
 
 		Kind::HomeRelative => PathBuf::from(Home()?).join(Row.Path),
@@ -192,9 +192,7 @@ pub fn Dir(Row:&Root) -> Option<PathBuf> {
 		Kind::ResourceRelative | Kind::ExecutableRelative => {
 			return None;
 		},
-	};
-
-	Some(Resolved)
+	})
 }
 
 /// Resolves the first row of `Tool` to a directory.

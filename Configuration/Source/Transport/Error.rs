@@ -169,14 +169,14 @@ impl Struct {
 		}
 
 		if !self.Context.is_empty() {
-			let ContextString = self
-				.Context
-				.iter()
-				.map(|(Key, Value)| format!("{}={}", Key, Value))
-				.collect::<Vec<_>>()
-				.join(", ");
-
-			MessageText.Text(&format!(" (context: {{{}}})", ContextString));
+			MessageText.Text(&format!(
+				" (context: {{{}}})",
+				self.Context
+					.iter()
+					.map(|(Key, Value)| format!("{}={}", Key, Value))
+					.collect::<Vec<_>>()
+					.join(", ")
+			));
 		}
 
 		match &self.Source {
@@ -365,13 +365,9 @@ mod Test {
 	/// Retryability delegates to the error code.
 	#[test]
 	fn TestErrorIsRetryable() {
-		let ConnectionError = Struct::Connection("Connection failed");
+		assert!(Struct::Connection("Connection failed").IsRetryable());
 
-		assert!(ConnectionError.IsRetryable());
-
-		let InvalidError = Struct::InvalidRequest("Bad params");
-
-		assert!(!InvalidError.IsRetryable());
+		assert!(!Struct::InvalidRequest("Bad params").IsRetryable());
 	}
 
 	/// `FullMessage` includes message, method, correlation id and transport

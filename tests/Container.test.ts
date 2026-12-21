@@ -183,8 +183,6 @@ describe("Mutable container", () => {
 
 		base.register(Token, () => 3);
 
-		const container = createMutableContainer(base);
-
-		expect(container.get(Token)).toBe(3);
+		expect(createMutableContainer(base).get(Token)).toBe(3);
 	});
 });

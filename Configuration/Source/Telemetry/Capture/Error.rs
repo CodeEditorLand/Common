@@ -23,13 +23,11 @@ use crate::Telemetry::{Capture, Client};
 ///   `"parse_failure"`).
 /// * `Message` - A human-readable error description.
 pub fn Fn(Tag:&str, Message:&str) {
-	let TierStr =
-		Client::TierStatic.get().map(|T| T.AsStr()).unwrap_or("common");
-
-	let EventName = format!("land:{}:error", TierStr);
-
 	Capture::Event::Fn(
-		&EventName,
+		&format!(
+			"land:{}:error",
+			Client::TierStatic.get().map(|T| T.AsStr()).unwrap_or("common")
+		),
 		Some(vec![("error_tag", Tag), ("error_message", Message)]),
 	);
 }

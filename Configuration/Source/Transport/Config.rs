@@ -254,11 +254,9 @@ impl Struct {
 	/// The configured maximum is a hard ceiling: jitter may shorten a delay,
 	/// never push it past the cap.
 	pub fn EffectiveRetryDelay(&self, Attempt:u32) -> Duration {
-		let Multiplier = 1u32.checked_shl(Attempt.min(30)).unwrap_or(u32::MAX);
-
 		let mut Delay = self
 			.RetryBaseDelay
-			.checked_mul(Multiplier)
+			.checked_mul(1u32.checked_shl(Attempt.min(30)).unwrap_or(u32::MAX))
 			.unwrap_or(self.RetryMaximumDelay);
 
 		if Delay > self.RetryMaximumDelay {
@@ -429,13 +427,12 @@ mod Test {
 	/// clamped before any jitter is applied.
 	#[test]
 	fn MaximumBelowBaseStillWins() {
-		let Configuration = Struct::default()
-			.WithRetryBaseDelay(Duration::from_secs(30))
-			.WithRetryMaximumDelay(Duration::from_secs(2))
-			.WithRetryJitter(false);
-
 		assert_eq!(
-			Configuration.EffectiveRetryDelay(0),
+			Struct::default()
+				.WithRetryBaseDelay(Duration::from_secs(30))
+				.WithRetryMaximumDelay(Duration::from_secs(2))
+				.WithRetryJitter(false)
+				.EffectiveRetryDelay(0),
 			Duration::from_secs(2)
 		);
 	}

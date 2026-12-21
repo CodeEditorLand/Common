@@ -94,9 +94,11 @@ pub mod Coordinate {
 			return None;
 		}
 
-		let Units:usize = Line[..Target].chars().map(char::len_utf16).sum();
-
-		Some(Units as u32)
+		Some({
+			let Eliminated:usize =
+				Line[..Target].chars().map(char::len_utf16).sum();
+			Eliminated
+		} as u32)
 	}
 
 	/// Proves column conversion agrees on ASCII and differs around astral

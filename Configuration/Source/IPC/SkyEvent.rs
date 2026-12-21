@@ -487,9 +487,12 @@ mod Test {
 		for Variant in Enum::All() {
 			let Wire = Variant.AsStr();
 
-			let Parsed = Enum::from_str(Wire).expect("round-trip");
-
-			assert_eq!(*Variant, Parsed, "{} failed round-trip", Wire);
+			assert_eq!(
+				*Variant,
+				Enum::from_str(Wire).expect("round-trip"),
+				"{} failed round-trip",
+				Wire
+			);
 		}
 	}
 
@@ -532,10 +535,12 @@ mod Test {
 		const Aliases:&[(&str, &str)] =
 			&[("TerminalProcessID", "TerminalProcessId")];
 
-		let TSPath = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-			.join("../Wind/Source/IPC/SkyEvent.ts");
-
-		match CompareAliased(&TSPath, &Declared(), Aliases) {
+		match CompareAliased(
+			&PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+				.join("../Wind/Source/IPC/SkyEvent.ts"),
+			&Declared(),
+			Aliases,
+		) {
 			Outcome::Agree => {},
 
 			Outcome::NotEvaluated { Reason } => {
