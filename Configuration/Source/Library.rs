@@ -163,6 +163,9 @@ pub mod Profile;
 /// The Sky shell variants mapped onto Wind's route catalog.
 pub mod RouteShell;
 
+/// VS Code's lifecycle phases reflected from its `LifecyclePhase` enum.
+pub mod LifecyclePhase;
+
 /// The config entries reflected from Mountain's Tauri configuration.
 pub mod TauriConfig;
 
