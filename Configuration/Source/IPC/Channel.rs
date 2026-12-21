@@ -809,6 +809,14 @@ DefineChannels! {
 	LanguageDetectionDetect                       => "languageDetection:detectLanguage",
 
 	LanguageDetectionHints                        => "languageDetection:provideLanguageDetectionHints",
+
+	UserDataSyncUtilIgnoredSettings               => "userDataSyncUtil:resolveDefaultIgnoredSettings",
+
+	UserDataSyncUtilKeybindings                   => "userDataSyncUtil:resolveUserKeybindings",
+
+	UserDataSyncUtilFormatting                    => "userDataSyncUtil:resolveFormattingOptions",
+
+	SharedWebContentExtractorReadImage            => "sharedWebContentExtractor:readImage",
 }
 
 impl Enum {

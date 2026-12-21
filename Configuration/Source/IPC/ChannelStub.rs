@@ -73,10 +73,6 @@ pub const Table:&[(&str, &str)] = &[
 		r#"{"triggerSync":{"__Stub":"Undefined"},"turnOn":{"__Stub":"Undefined"},"turnOff":{"__Stub":"Undefined"}}"#,
 	),
 	(
-		"userDataSyncUtil",
-		r#"{"resolveDefaultIgnoredSettings":[],"resolveUserKeybindings":{},"resolveFormattingOptions":{"eol":"\n","insertSpaces":true,"tabSize":4}}"#,
-	),
-	(
 		"userDataSyncMachines",
 		r#"{"getMachines":[],"addCurrentMachine":{"__Stub":"Undefined"},"removeCurrentMachine":{"__Stub":"Undefined"},"renameMachine":{"__Stub":"Undefined"},"setEnablements":{"__Stub":"Undefined"}}"#,
 	),
@@ -92,7 +88,6 @@ pub const Table:&[(&str, &str)] = &[
 		"remoteTunnel",
 		r#"{"getTunnelStatus":{"type":"disconnected"},"getMode":{"active":false},"initialize":{"type":"disconnected"},"startTunnel":{"type":"disconnected"},"stopTunnel":{"__Stub":"Undefined"},"getTunnelName":null,"getAccount":null,"getSessionToken":null}"#,
 	),
-	("sharedWebContentExtractor", r#"{"readImage":{"__Stub":"Undefined"}}"#),
 	(
 		"playwright",
 		r#"{"__initialize":{"__Stub":"Undefined"},"click":{"__Stub":"Undefined"},"hover":{"__Stub":"Undefined"},"drag":{"__Stub":"Undefined"},"fill":{"__Stub":"Undefined"},"select":{"__Stub":"Undefined"},"screenshot":null,"snapshot":null,"evaluate":null}"#,
