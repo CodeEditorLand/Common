@@ -81,10 +81,6 @@ pub const Table:&[(&str, &str)] = &[
 		r#"{"detectLanguage":null,"provideLanguageDetectionHints":{"fileExtensions":{"extensions":[]}}}"#,
 	),
 	(
-		"diagnostics",
-		r#"{"getWorkspaceFileExtensions":{"extensions":[]},"getDiagnostics":[],"getSystemInfo":{},"getPerformanceInfo":{},"reportWorkspaceStats":{"configFiles":[],"fileTypes":[],"launchConfigFiles":[]}}"#,
-	),
-	(
 		"languagePacks",
 		r#"{"getAvailableLanguages":[],"getInstalledLanguages":[],"getBuiltInExtensionTranslationsUri":{"__Stub":"Undefined"}}"#,
 	),
