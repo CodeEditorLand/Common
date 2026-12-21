@@ -810,6 +810,7 @@ macro_rules! Boundary_Tests {
 /// `Report` signature differs from the standard one.
 #[macro_export]
 macro_rules! Boundary_Helper_Tests {
+
 	($Crate:ident) => {
 		#[test]
 		fn Scan_Text_Ignores_Comments_And_Names_Code_Hits() {
@@ -817,6 +818,7 @@ macro_rules! Boundary_Helper_Tests {
 
 			assert_eq!(
 				$Crate::Boundary::Scan_Text(Text),
+
 				vec![(2, "Schema.json"), (3, "Keys.json"), (4, "Protocol.json"),]
 			);
 		}
@@ -825,14 +827,18 @@ macro_rules! Boundary_Helper_Tests {
 		fn Deps_Of_Reports_Only_Forbidden_Product_Dependencies() {
 			let Manifest = concat!(
 				"[package]\nname = \"",
+
 				stringify!($Crate),
+
 				"\"\n\n[dependencies]\nCommon = { workspace = true }\nWater = { workspace = true }\n\n[build-dependencies]\nConnective = { workspace = true }\n\n[dev-dependencies]\nSchema = { workspace = true }\n"
 			);
 
 			assert_eq!(
 				$Crate::Boundary::Deps_Of(Manifest),
+
 				vec![
 					"[dependencies]:Water".to_string(),
+
 					"[dev-dependencies]:Schema".to_string(),
 				]
 			);
