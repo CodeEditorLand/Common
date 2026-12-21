@@ -32,6 +32,8 @@
 //!   gate refusing as `<Name>_boundary refused: <detail>`.
 //! - `Boundary_Tests!(<Crate>)`: expands the shared boundary test functions in
 //!   an Element's `Test/Boundary.rs`.
+//! - `Named_Files(Dir, Names, Out)` and `Rust_Files(Dir, Out)`: recursive file
+//!   collectors shared by the Element boundary gates.
 //! - `MUST NOT` read a source key to decide.
 //!
 //! ## Limits
@@ -323,7 +325,7 @@ pub fn Facades_Of(Text:&str) -> Vec<(usize, String)> {
 }
 
 /// Collects every `*.rs` under `Dir`, sorted.
-fn Rust_Files(Dir:&Path, Out:&mut Vec<PathBuf>) {
+pub fn Rust_Files(Dir:&Path, Out:&mut Vec<PathBuf>) {
 	let Ok(Entries) = std::fs::read_dir(Dir) else {
 		return;
 	};
@@ -341,7 +343,7 @@ fn Rust_Files(Dir:&Path, Out:&mut Vec<PathBuf>) {
 }
 
 /// Collects files under `Dir` whose file name is one of `Names`.
-fn Named_Files(Dir:&Path, Names:&[&str], Out:&mut Vec<String>) {
+pub fn Named_Files(Dir:&Path, Names:&[&str], Out:&mut Vec<String>) {
 	let Ok(Entries) = std::fs::read_dir(Dir) else {
 		return;
 	};
