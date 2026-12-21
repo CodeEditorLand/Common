@@ -3,18 +3,18 @@
 //! ## Contract
 //!
 //! - `Rule`: one safeguard row: `Family` (the upstream declaring array, e.g.
-//!   `DEFAULT_AGENT_SOURCE_FOLDERS`), `Source` (the upstream
-//!   `PromptFileSource` member, e.g. `ClaudePersonal`), `Create` (Mountain
-//!   ensures the directory exists at startup) and `Toggle` (the environment
-//!   variable that switches creation off).
+//!   `DEFAULT_AGENT_SOURCE_FOLDERS`), `Source` (the upstream `PromptFileSource`
+//!   member, e.g. `ClaudePersonal`), `Create` (Mountain ensures the directory
+//!   exists at startup) and `Toggle` (the environment variable that switches
+//!   creation off).
 //! - `Extra`: one path Land adds beside the upstream fact rows: `Path` (the
 //!   home-relative path) and `Toggle`.
 //! - `Rules` and `Extras`: the only hand-authored rows in the family; the
-//!   upstream paths themselves come from Rest's `promptLocations` fact
-//!   (derived from `promptFileLocations.ts`), never from this file.
+//!   upstream paths themselves come from Rest's `promptLocations` fact (derived
+//!   from `promptFileLocations.ts`), never from this file.
 //! - `Enabled(Toggle) -> bool`: `false` when the named variable is `0`,
-//!   `false`, `off` or `no` (case-insensitive); `true` when it is absent or
-//!   any other value.
+//!   `false`, `off` or `no` (case-insensitive); `true` when it is absent or any
+//!   other value.
 //! - `Create(Family, Source) -> (bool, &'static str)`: the matching rule's
 //!   `Create` and `Toggle`, or `(false, "")` when no rule names the pair.
 //! - `MUST NOT` name an upstream path in this file (mechanism: only policy
@@ -23,8 +23,8 @@
 //! ## Limits
 //!
 //! - Does not read the environment when `Toggle` is empty.
-//! - Does not decide whether a row is benign: every prompt and agent path
-//!   Rest infers is benign by construction.
+//! - Does not decide whether a row is benign: every prompt and agent path Rest
+//!   infers is benign by construction.
 //!
 //! Because: the paths are upstream knowledge Rest infers at build time; what
 //! Land does with them (create at startup, switch off) is the only thing this
@@ -56,30 +56,46 @@ pub struct Extra {
 	pub Toggle:&'static str,
 }
 
+/// The upstream array that declares the default agent folders.
+pub const Family_Agents:&str = "DEFAULT_AGENT_SOURCE_FOLDERS";
+
+/// The toggle for the Claude agent rows.
+pub const Toggle_Claude:&str = "AgentClaude";
+
+/// The toggle for the Copilot agent rows.
+pub const Toggle_Copilot:&str = "AgentCopilot";
+
+/// The toggle for the `.mcp.json` row.
+pub const Toggle_MCP:&str = "AgentMCP";
+
+/// The origin label for the extra rows Land adds.
+pub const Origin_Extras:&str = "Common::Agent::Directory::Extras";
+
 /// The safeguard rules, keyed by the upstream family and source member.
 pub const Rules:&[Rule] = &[
 	Rule {
-		Family:"DEFAULT_AGENT_SOURCE_FOLDERS",
+		Family:Family_Agents,
 
 		Source:"ClaudePersonal",
 
 		Create:true,
 
-		Toggle:"AgentClaude",
+		Toggle:Toggle_Claude,
 	},
 	Rule {
-		Family:"DEFAULT_AGENT_SOURCE_FOLDERS",
+		Family:Family_Agents,
 
 		Source:"CopilotPersonal",
 
 		Create:true,
 
-		Toggle:"AgentCopilot",
+		Toggle:Toggle_Copilot,
 	},
 ];
 
 /// The paths Land adds beside the upstream fact rows.
-pub const Extras:&[Extra] = &[Extra { Path:".mcp.json", Toggle:"AgentMCP" }];
+pub const Extras:&[Extra] =
+	&[Extra { Path:".mcp.json", Toggle:Toggle_MCP }];
 
 /// Whether a toggle variable leaves its row switched on.
 pub fn Enabled(Toggle:&str) -> bool {
