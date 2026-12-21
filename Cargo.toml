@@ -47,6 +47,7 @@ path = "Configuration/Source/Library.rs"
 workspace = true
 
 [package]
+build = "Configuration/Build.rs"
 autobenches = false
 autobins = false
 autoexamples = false
@@ -83,3 +84,7 @@ path = "Test/Assembly.rs"
 [[test]]
 name = "Boundary"
 path = "Test/Boundary.rs"
+
+[build-dependencies]
+Compositional = { workspace = true }
+Identity = { workspace = true }
