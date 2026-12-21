@@ -32,6 +32,9 @@
 //!   gate refusing as `<Name>_boundary refused: <detail>`.
 //! - `Boundary_Tests!(<Crate>)`: expands the shared boundary test functions in
 //!   an Element's `Test/Boundary.rs`.
+//! - `Boundary_Helper_Tests!(<Crate>)`: expands the shared helper tests
+//!   (`Scan_Text`, `Deps_Of`, `Facades_Of`) for a variant gate whose `Report`
+//!   signature differs.
 //! - `Named_Files(Dir, Names, Out)` and `Rust_Files(Dir, Out)`: recursive file
 //!   collectors shared by the Element boundary gates.
 //! - `MUST NOT` read a source key to decide.
@@ -112,30 +115,86 @@ pub struct Summary {
 impl Summary {
 	/// Whether every product-plane boundary condition holds.
 	pub fn Passed(&self) -> bool {
-		self.Forbidden_Refs.is_empty()
-			&& self.Research_Files.is_empty()
-			&& self.Research_Deps.is_empty()
-			&& self.Local_Ledgers.is_empty()
-			&& self.Facades.is_empty()
-			&& self.Silent == 0
-			&& self.Plane_Declared
+		Passed_Base(
+			&self.Forbidden_Refs,
+			&self.Research_Files,
+			&self.Research_Deps,
+			&self.Local_Ledgers,
+			&self.Facades,
+			self.Silent,
+			self.Plane_Declared,
+		)
 	}
 
 	/// Deterministic one-line detail with every count.
 	pub fn Detail(&self) -> String {
 		format!(
-			"files {} scanned; forbidden refs {} files {} deps {}; local ledgers \
-			 {} facades {}; silent {}; plane {}",
-			self.Files_Scanned,
-			self.Forbidden_Refs.len(),
-			self.Research_Files.len(),
-			self.Research_Deps.len(),
-			self.Local_Ledgers.len(),
-			self.Facades.len(),
+			"{}; silent {}; plane {}",
+			Detail_Prefix(
+				self.Files_Scanned,
+				self.Forbidden_Refs.len(),
+				self.Research_Files.len(),
+				self.Research_Deps.len(),
+				self.Local_Ledgers.len(),
+				self.Facades.len(),
+			),
 			self.Silent,
 			self.Plane_Declared,
 		)
 	}
+}
+
+/// Whether the shared boundary conditions hold: no forbidden refs/files/deps,
+/// no local ledgers or facades, `Silent == 0` and the plane declared.
+pub fn Passed_Base(
+	Forbidden_Refs:&[String],
+
+	Research_Files:&[String],
+
+	Research_Deps:&[String],
+
+	Local_Ledgers:&[String],
+
+	Facades:&[String],
+
+	Silent:usize,
+
+	Plane_Declared:bool,
+) -> bool {
+	Forbidden_Refs.is_empty()
+		&& Research_Files.is_empty()
+		&& Research_Deps.is_empty()
+		&& Local_Ledgers.is_empty()
+		&& Facades.is_empty()
+		&& Silent == 0
+		&& Plane_Declared
+}
+
+/// The shared detail prefix: files, forbidden refs/files/deps, ledgers and
+/// facades counts.
+pub fn Detail_Prefix(
+	Files_Scanned:usize,
+
+	Forbidden_Refs:usize,
+
+	Research_Files:usize,
+
+	Research_Deps:usize,
+
+	Local_Ledgers:usize,
+
+	Facades:usize,
+) -> String {
+	format!(
+		"files {} scanned; forbidden refs {} files {} deps {}; local ledgers {} \
+		 facades {}",
+		Files_Scanned,
+		Forbidden_Refs,
+		Research_Files,
+		Research_Deps,
+		Local_Ledgers,
+		Facades,
+	)
 }
 
 /// Returns the code part of `Line`: everything before the first `//` that is
@@ -743,6 +802,53 @@ macro_rules! Boundary_Tests {
 			assert!(Detail.contains("silent 0"), "{Detail}");
 
 			assert!(Detail.contains("plane true"), "{Detail}");
+		}
+	};
+}
+
+/// Generates the shared helper tests for a boundary gate variant whose
+/// `Report` signature differs from the standard one.
+#[macro_export]
+macro_rules! Boundary_Helper_Tests {
+	($Crate:ident) => {
+		#[test]
+		fn Scan_Text_Ignores_Comments_And_Names_Code_Hits() {
+			let Text = "// Policy.json in a comment\nlet a = \"Schema.json\";\nlet b = load(\"Keys.json\");\nlet c = \"Protocol.json\";\n";
+
+			assert_eq!(
+				$Crate::Boundary::Scan_Text(Text),
+				vec![(2, "Schema.json"), (3, "Keys.json"), (4, "Protocol.json"),]
+			);
+		}
+
+		#[test]
+		fn Deps_Of_Reports_Only_Forbidden_Product_Dependencies() {
+			let Manifest = concat!(
+				"[package]\nname = \"",
+				stringify!($Crate),
+				"\"\n\n[dependencies]\nCommon = { workspace = true }\nWater = { workspace = true }\n\n[build-dependencies]\nConnective = { workspace = true }\n\n[dev-dependencies]\nSchema = { workspace = true }\n"
+			);
+
+			assert_eq!(
+				$Crate::Boundary::Deps_Of(Manifest),
+				vec![
+					"[dependencies]:Water".to_string(),
+					"[dev-dependencies]:Schema".to_string(),
+				]
+			);
+		}
+
+		#[test]
+		fn Facades_Of_Reports_Pub_Use_Lines() {
+			let Text = "pub use crate::X;\n	pub use Other::Y as Z;\nuse crate::Q;\n// pub use in comment\n";
+
+			let Hits = $Crate::Boundary::Facades_Of(Text);
+
+			assert_eq!(Hits.len(), 2, "{Hits:?}");
+
+			assert_eq!(Hits[0].0, 1);
+
+			assert_eq!(Hits[1].0, 2);
 		}
 	};
 }
