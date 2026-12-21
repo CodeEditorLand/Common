@@ -1456,8 +1456,10 @@ mod route_tests {
 			);
 		}
 
-		let AliasSection =
-			Text.split("export const RoutePredicatePrefixes").next().unwrap_or(&Text);
+		let AliasSection = Text
+			.split("export const RoutePredicatePrefixes")
+			.next()
+			.unwrap_or(&Text);
 
 		let AfterPredicate = Text
 			.split("export const RoutePredicatePrefixes")
