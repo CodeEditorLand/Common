@@ -60,11 +60,13 @@ describe("Async.abortable", () => {
 	it("returns the operation result when the signal never fires", async () => {
 		const Controller = new AbortController();
 
-		expect(await Async.abortable(
-			Async.succeed(7),
+		expect(
+			await Async.abortable(
+				Async.succeed(7),
 
-			Controller.signal,
-		)).toEqual({ ok: true, value: 7 });
+				Controller.signal,
+			),
+		).toEqual({ ok: true, value: 7 });
 	});
 
 	it("settles with Aborted when the signal fires while waiting", async () => {

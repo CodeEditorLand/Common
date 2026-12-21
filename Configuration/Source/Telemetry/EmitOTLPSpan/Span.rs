@@ -139,8 +139,10 @@ mod Test {
 		{
 			let Eliminated:Value =
 				serde_json::from_str(&Body).expect("valid JSON");
+
 			Eliminated
 		}
+
 		["resourceSpans"][0]["scopeSpans"][0]["spans"][0].clone()
 	}
 

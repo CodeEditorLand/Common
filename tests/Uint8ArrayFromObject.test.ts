@@ -21,7 +21,9 @@ import Uint8ArrayFromObject from "../TypeScript/Function/Uint8ArrayFromObject.js
 
 describe("Uint8ArrayFromObject", () => {
 	it("converts a dense object", async () => {
-		expect(Array.from(await Uint8ArrayFromObject({ 0: 7, 1: 9, 2: 255 }))).toEqual([7, 9, 255]);
+		expect(
+			Array.from(await Uint8ArrayFromObject({ 0: 7, 1: 9, 2: 255 })),
+		).toEqual([7, 9, 255]);
 	});
 
 	it("accepts an empty object", async () => {

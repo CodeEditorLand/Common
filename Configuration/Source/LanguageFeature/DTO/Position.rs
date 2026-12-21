@@ -97,6 +97,7 @@ pub mod Coordinate {
 		Some({
 			let Eliminated:usize =
 				Line[..Target].chars().map(char::len_utf16).sum();
+
 			Eliminated
 		} as u32)
 	}

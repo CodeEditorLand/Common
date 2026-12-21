@@ -28,6 +28,7 @@ pub fn Fn(EventName:&str, Properties:Option<Vec<(&str, &str)>>) {
 		EmitOTLPSpan::Now::Fn(),
 		&{
 			let Eliminated:Vec<(&str, &str)> = Properties.unwrap_or_default();
+
 			Eliminated
 		},
 	);
