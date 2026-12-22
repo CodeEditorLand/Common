@@ -1037,14 +1037,7 @@ mod Test {
 	/// A swapped mapping keeps set equality and must still fail.
 	#[test]
 	fn WitnessDetectsASwappedMapping() {
-		let Fixture = r#"
-export default {
-	A: "wire:b",
-
-	B: "wire:a",
-} as const satisfies Readonly<Record<string, string>>;
-
-"#;
+		let Fixture = include_str!("Channel/Test/Swapped.ts");
 
 		let Expected = vec![
 			("A".to_string(), "wire:a".to_string()),
@@ -1078,12 +1071,7 @@ export default {
 	/// declared, and is drift when it is not.
 	#[test]
 	fn WitnessHonoursADeclaredAlias() {
-		let Fixture = r#"
-export default {
-	LanguagesGetEncodedLanguageId: "languages:getEncodedLanguageId",
-} as const satisfies Readonly<Record<string, string>>;
-
-"#;
+		let Fixture = include_str!("Channel/Test/Aliased.ts");
 
 		let Expected = vec![(
 			"LanguagesGetEncodedLanguageID".to_string(),
@@ -1119,14 +1107,7 @@ export default {
 		let Expected = vec![("A".to_string(), "wire:a".to_string())];
 
 		match CompareSource(
-			r#"
-export default {
-	A: "wire:a",
-
-	A: "wire:a",
-} as const satisfies Readonly<Record<string, string>>;
-
-"#,
+			include_str!("Channel/Test/Duplicate.ts"),
 			&Expected,
 		) {
 			Outcome::Drift(Drift) => {
@@ -1161,18 +1142,8 @@ export default {
 	/// comment that quotes a wire string in backticks.
 	#[test]
 	fn ScraperIgnoresCommentedOutChannels() {
-		let Wires = ScrapeTypeScriptWires(
-			r#"
-// Header prose that quotes a wire: `"header:example"` is not a channel.
-export default {
-	// RetiredChannel: "retired:channel",
-	/* AlsoRetired: "also:retired", */
-	// A doc line mentioning "doc:example" must not count either.
-	LiveChannel: "live:channel",
-} as const satisfies Readonly<Record<string, string>>;
-
-"#,
-		);
+		let Wires =
+			ScrapeTypeScriptWires(include_str!("Channel/Test/Commented.ts"));
 
 		assert_eq!(
 			Wires,
