@@ -71,6 +71,14 @@ supporting primitives, not the service implementations. Think of it as the
 agreement that `Mountain` ⛰️, `Grove` 🌳, `Cocoon` 🦋, `Wind` 🍃 and every
 sidecar build against.
 
+Common gives the editor one shared vocabulary for services, data, errors and
+communication. Operations are described as values, so they can be tested without
+a running editor.
+
+Shared data shapes keep the host and its sidecars in step, while one transport
+contract hides the wire protocol. Telemetry stays opt-in, and one define table
+keeps the bundlers aligned.
+
 It defines several things that the rest of the system depends on:
 
 - **Service contracts** - Abstract `async trait`s and effect constructors for
@@ -128,66 +136,54 @@ It defines several things that the rest of the system depends on:
 
 ## Key Features ⚙️
 
-**Declarative Action System** - Instead of calling functions that immediately
-perform work, components construct an `Effect::Action::Struct` - a value that
-_describes_ what should happen - and hand it to an `Effect::RunTime::Trait` for
-execution. `Action::Struct::New` wraps a reusable closure;
-`Action::Once::Struct` moves its captured payload and refuses a second
-execution; `Execute::Fn` runs an action through a runtime with the `Requires`
-bound proving the environment provides the capability.
+- **Declarative action system.**
 
-**Compile-Time Dependency Injection** - `Environment::Trait` marks an
-environment (`Send + Sync + 'static`, with a blanket impl for `Arc<T>`).
-`Environment::Has::Trait` exposes the shared environment and
-`Environment::Requires::Trait<Capability>` returns the required capability as an
-`Arc`. A component that needs a file system just requires
-`FileSystem::Reader::Trait` - it does not care whether that is a real disk, a
-mock, or a virtual filesystem.
+    Operations are described as values, not called immediately. A one-shot
+    variant refuses a second run, and a runtime executes them against the
+    environment.
 
-**DTO Library for IPC** - Every data structure used for IPC communication with
-`Cocoon` 🦋 and internal state in `Mountain` ⛰️ is defined here. All types are
-`serde`-compatible, forming the stable contract between all Land components.
+- **Compile-time dependency injection.**
 
-**Unified Error Handling** - `Error::Common::Enum` covers every major failure
-category across all service domains with structured variants. Conversions from
-`std::io::Error`, `serde_json::Error` and `tauri::Error` keep error handling
-consistent and predictable everywhere.
+    Components declare the capabilities they need through environment traits. A
+    file system user never cares whether the source is real, mocked or virtual.
 
-**Transport-Agnostic Communication** - `Transport/` defines
-`Transport::Strategy::Trait` (`Connect`, `Disconnect`, `SendRequest`,
-`SendNotification`, `StreamEvents`, `IsConnected`, `LatencyMilliseconds`,
-`TransportKind`, `Configuration`, `SupportsStreaming`, `Capabilities`,
-`Metrics`) beside `Request`, `Response`, `Error`, `Config`, `Context`,
-`Selector`, `Environment`, `Type`, `Registry`, `CircuitBreaker`, `Retry`,
-`Correlation` and `Timestamp`. Concrete implementations live in `Grove` 🌳.
+- **DTO library for IPC.**
 
-**OTLP Telemetry** - `Telemetry/` provides the shared `OTLP` surface: `Capture`,
-`Client`, `Configuration`, `EmitOTLPSpan`, `Initialize`, `Allowed`, `Tier` and
-`Traceparent`. Capture functions are no-ops in release builds
-(`cfg!(debug_assertions)`) and respect `Capture=false` and the `Allowed` gates.
-Configuration comes from `.env.Land.Telemetry` (`Pipe`, `Emit`, `Capture`,
-`Trace`, `Record`).
+    Every shared data structure is serializable and defined once. That keeps the
+    backend and its sidecars on the same IPC contract.
 
-**Shared Build Define Vocabulary** - `Build/Define.rs` holds the
-`(Define, Env, Default, Kind)` table for `__DEV__`, `__TRACK_DISPOSABLES__`,
-`__INCREMENT__` and the `OTLP` telemetry keys (`Pipe`, `Emit`, `Capture`,
-`Trace`, `Record`). `Maintain Codegen Sync` mirrors it into
-`Element/Wind/Source/Configuration/Defines.ts` with the resolver the bundlers
-call.
+- **Unified error handling.**
 
-**TypeScript Runtime Companions** - `Configuration/Source/Container.ts`,
-`EffectSmol.ts`, `PubSub.ts`, `Ref.ts`, `Result.ts` and `Errors.ts` replace
-`Effect-TS` primitives with synchronous, dependency-free equivalents. The
-`TypeScript/Function/` and `TypeScript/Interface/` trees provide the Workers
-crypto and access helpers (`Access`, `Decrypt`, `Encrypt`, `Get`, `Put`,
-`Redirect`, `Response`, `Uint8ArrayFromObject`).
+    One structured error type covers every service domain. Conversions from I/O,
+    JSON and Tauri errors keep handling consistent.
 
-**Minimal Dependencies** - The crate depends on `serde`, `serde_json`, `tokio`,
-`async-trait`, `thiserror`, `url`, `uuid`, `futures`, `anyhow`, `log` and
-`rand`, plus the workspace substrates `Lexeme`, `Connective`, `Compositional`,
-`Composite`, `Console` and `Hosted`. It contains no `gRPC` server or transport
-implementation; the `tauri` dependency exists only for the `From<tauri::Error>`
-conversion in `Error::Common::Enum`.
+- **Transport-agnostic communication.**
+
+    A transport contract separates handlers from the wire protocol. The same
+    handler code runs over gRPC, IPC, WASM or Mist.
+
+- **OTLP telemetry.**
+
+    Shared OTLP telemetry is a no-op in release builds. Capture stays off unless
+    development collection is enabled through `.env.Land.Telemetry` (`Pipe`,
+    `Emit`, `Capture`, `Trace`, `Record`), and honors `Capture=false`.
+
+- **Shared build define vocabulary.**
+
+    One define table holds the shared build flags, render switch, telemetry keys
+    and diagnostic switches. Maintain Codegen Sync mirrors it to `Wind` 🍃.
+
+- **TypeScript runtime companions.**
+
+    Dependency-free helpers cover containers, async results, event fan-out,
+    reactive state, results and tagged errors. Workers crypto and access helpers
+    sit alongside them.
+
+- **Minimal dependencies.**
+
+    The crate keeps its dependency set small and contains no gRPC server or
+    transport implementation. The `tauri` dependency supplies only the error
+    conversion.
 
 ---
 
@@ -309,10 +305,10 @@ graph LR
 | UserInterface           | `Configuration/Source/UserInterface.rs` + dir                             | Dialog, message, input box, quick pick and file filter contracts and DTOs.                                                                                                          |
 | Webview                 | `Configuration/Source/Webview.rs` + `Webview/`                            | Webview provider and content options DTO.                                                                                                                                           |
 | Workspace               | `Configuration/Source/Workspace.rs` + `Workspace/`                        | `WorkspaceProvider`, `EditApplier`, `ApplyEdit`, `FindFiles`, `FolderInfo`, `FoldersInfo`, `Name`, `OpenFile`, `RequestTrust`, `Trusted`, `ConfigurationPath`.                      |
-| TypeScript Runtime      | `Configuration/Source/{Container,EffectSmol,Errors,PubSub,Ref,Result}.ts` | Dependency-free runtime companions replacing Effect-TS primitives.                                                                                                                  |
+| TypeScript Runtime      | `Configuration/Source/{Container,EffectSmol,Errors,PubSub,Ref,Result}.ts` | Dependency-free runtime companions for the TypeScript side.                                                                                                                         |
 | Workers Crypto API      | `TypeScript/Function/`, `TypeScript/Interface/`                           | `Access`, `Decrypt`, `Encrypt`, `Get`, `Put`, `Redirect`, `Response`, `Uint8ArrayFromObject`.                                                                                       |
 | Element Card            | `Source/Template.rs`                                                      | Index-card renderer for the Element (`🧑🏻‍🏭`).                                                                                                                                         |
-| Tests                   | `tests/`, `Test/Assembly.rs`                                              | Vitest contract tests and the Element assembly declaration test.                                                                                                                    |
+| Tests                   | `tests/`, `Test/Assembly.rs`, `Test/Boundary.rs`, `Test/IPCVocabulary.rs` | Vitest contract tests and the Rust assembly, boundary and IPC vocabulary tests.                                                                                                     |
 
 ---
 
@@ -375,7 +371,9 @@ Element/Common/
 │   └── Interface/                     # Matching interfaces + Data, Object
 ├── tests/                             # Vitest: AsyncAbort, Container, EffectSmol, Uint8ArrayFromObject
 ├── Test/
-│   └── Assembly.rs                    # Element assembly declaration test
+│   ├── Assembly.rs                    # Element assembly declaration test
+│   ├── Boundary.rs                    # Product-plane boundary gate tests
+│   └── IPCVocabulary.rs               # Dispatch vocabulary vs the channel registry
 ├── Source/
 │   └── Template.rs                    # Element index card
 ├── Documentation/GitHub/
@@ -442,7 +440,7 @@ pnpm run type-check
 ### Test 🧪
 
 ```bash
-# Rust assembly declaration test
+# Rust tests
 cargo test -p Common
 
 # TypeScript contract tests (vitest)
@@ -451,16 +449,16 @@ pnpm test
 
 `pnpm test` runs `vitest run` over `tests/AsyncAbort.test.ts`,
 `tests/Container.test.ts`, `tests/EffectSmol.test.ts` and
-`tests/Uint8ArrayFromObject.test.ts`. `cargo test -p Common` runs the `Assembly`
-integration test from `Test/Assembly.rs`.
+`tests/Uint8ArrayFromObject.test.ts`. `cargo test -p Common` runs the
+`Assembly`, `Boundary` and `IPCVocabulary` tests from `Test/`.
 
 ### Usage 🚀
 
-1. **Implement a Trait:** In `Mountain/Source/Environment/`, provide the
-   concrete implementation for a `Common` trait.
+1. **Implement a Trait:** In the consuming Element, provide the concrete
+   implementation for a `Common` trait.
 
 ```rust
-// In Mountain/Source/Environment/FileSystemProvider.rs
+// In the consuming Element
 
 use Common::Environment;
 use Common::Error::Common as CommonError;
@@ -497,16 +495,16 @@ async fn SomeLogic(RunTime: Arc<impl RunTime::Trait>) -> Result<Vec<u8>, CommonE
 
 ### Key Dependencies 🧩
 
-| Crate                                             | Purpose                                                             |
-| ------------------------------------------------- | ------------------------------------------------------------------- |
-| `serde`, `serde_json`                             | Serialization for all DTOs and error payloads                       |
-| `tokio`                                           | Async runtime for trait definitions and tests                       |
-| `async-trait`                                     | Enables `async fn` in trait definitions                             |
-| `thiserror`                                       | Derive macro for `Error::Common::Enum`                              |
-| `url`, `uuid`, `futures`, `anyhow`, `log`, `rand` | Supporting types for URLs, IDs, streams, errors and logging         |
-| `tauri`                                           | Supplies `tauri::Error` for the `Error::Common::Enum` conversion    |
-| `Lexeme`, `Connective`, `Composite`, `Console`    | Workspace substrates for lexemes, assembly, composition and logging |
-| `bbtree` (dev)                                    | Ordered map used by tests                                           |
+| Crate                                                                              | Purpose                                                                                 |
+| ---------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| `serde`, `serde_json`                                                              | Serialization for all DTOs and error payloads                                           |
+| `tokio`                                                                            | Async runtime for trait definitions and tests                                           |
+| `async-trait`                                                                      | Enables `async fn` in trait definitions                                                 |
+| `thiserror`                                                                        | Derive macro for `Error::Common::Enum`                                                  |
+| `url`, `uuid`, `futures`, `anyhow`, `log`, `rand`                                  | Supporting types for URLs, IDs, streams, errors and logging                             |
+| `tauri`                                                                            | Supplies `tauri::Error` for the `Error::Common::Enum` conversion                        |
+| `Lexeme`, `Connective`, `Compositional`, `Composite`, `Console`, `Hosted`, `Store` | Workspace substrates for lexemes, assembly, composition, telemetry, hosting and storage |
+| `bbtree` (dev)                                                                     | Ordered map used by tests                                                               |
 
 ---
 
