@@ -254,14 +254,14 @@ graph LR
 
 **Connection paths:**
 
-| Path                                         | Relationship                                 | Use Case                                         |
-| -------------------------------------------- | -------------------------------------------- | ------------------------------------------------ |
-| `Mountain` ⛰️ → `Common` 🧩                  | Implements traits, consumes effects and DTOs | Primary consumer of all service definitions      |
+| Path                                       | Relationship                                 | Use Case                                         |
+| ------------------------------------------ | -------------------------------------------- | ------------------------------------------------ |
+| `Mountain` ⛰️ → `Common` 🧩                 | Implements traits, consumes effects and DTOs | Primary consumer of all service definitions      |
 | `Grove` 🌳 → `Common` 🧩 transport layer     | Implements `Transport::Strategy::Trait`      | `gRPC`, `IPC`, `WASM` and `Mist` transports      |
 | `Air` 🪁 → `Common` 🧩 transport + telemetry | Uses `Transport` and `Telemetry` modules     | Background daemon communication                  |
-| Sidecars → `Common` 🧩 telemetry             | Consumes the `OTLP` emit surface             | Shared telemetry across all `Rust` sidecars      |
-| `Wind` 🍃 / `Cocoon` 🦋 → `Common` 🧩        | Mirrors build defines and DTO contract       | Bundler define parity and IPC data compatibility |
-| `tests/` → `Common` 🧩                       | Runtime contract and assembly tests          | Fast, isolated unit and declaration tests        |
+| Sidecars → `Common` 🧩 telemetry            | Consumes the `OTLP` emit surface             | Shared telemetry across all `Rust` sidecars      |
+| `Wind` 🍃 / `Cocoon` 🦋 → `Common` 🧩         | Mirrors build defines and DTO contract       | Bundler define parity and IPC data compatibility |
+| `tests/` → `Common` 🧩                      | Runtime contract and assembly tests          | Fast, isolated unit and declaration tests        |
 
 ---
 
@@ -307,7 +307,7 @@ graph LR
 | Workspace               | `Configuration/Source/Workspace.rs` + `Workspace/`                        | `WorkspaceProvider`, `EditApplier`, `ApplyEdit`, `FindFiles`, `FolderInfo`, `FoldersInfo`, `Name`, `OpenFile`, `RequestTrust`, `Trusted`, `ConfigurationPath`.                      |
 | TypeScript Runtime      | `Configuration/Source/{Container,EffectSmol,Errors,PubSub,Ref,Result}.ts` | Dependency-free runtime companions for the TypeScript side.                                                                                                                         |
 | Workers Crypto API      | `TypeScript/Function/`, `TypeScript/Interface/`                           | `Access`, `Decrypt`, `Encrypt`, `Get`, `Put`, `Redirect`, `Response`, `Uint8ArrayFromObject`.                                                                                       |
-| Element Card            | `Source/Template.rs`                                                      | Index-card renderer for the Element (`🧑🏻‍🏭`).                                                                                                                                         |
+| Element Card            | `Source/Template.rs`                                                      | Index-card renderer for the Element (`🧑🏻‍🏭`).                                                                                                                                       |
 | Tests                   | `tests/`, `Test/Assembly.rs`, `Test/Boundary.rs`, `Test/IPCVocabulary.rs` | Vitest contract tests and the Rust assembly, boundary and IPC vocabulary tests.                                                                                                     |
 
 ---
@@ -401,11 +401,11 @@ on it.
 | Consumer        | How Common is Used                                                                                     |
 | --------------- | ------------------------------------------------------------------------------------------------------ |
 | **Mountain** ⛰️ | Primary consumer - implements the traits with concrete providers and executes `Effect::Action` values. |
-| **Grove** 🌳    | Implements `Transport::Strategy::Trait` for `gRPC`, `IPC`, `WASM` and `Mist`; uses shared telemetry.   |
-| **Cocoon** 🦋   | Shares the DTO data contract vocabulary over IPC.                                                      |
-| **Wind** 🍃     | Mirrors `Build/Define.rs` into `Defines.ts` and consumes the shared service vocabulary.                |
-| **Air** 🪁      | Uses the `Transport` and `Telemetry` modules for daemon communication.                                 |
-| **Echo** 📣     | Consumes the shared `OTLP` telemetry pipe.                                                             |
+| **Grove** 🌳     | Implements `Transport::Strategy::Trait` for `gRPC`, `IPC`, `WASM` and `Mist`; uses shared telemetry.   |
+| **Cocoon** 🦋    | Shares the DTO data contract vocabulary over IPC.                                                      |
+| **Wind** 🍃      | Mirrors `Build/Define.rs` into `Defines.ts` and consumes the shared service vocabulary.                |
+| **Air** 🪁       | Uses the `Transport` and `Telemetry` modules for daemon communication.                                 |
+| **Echo** 📣      | Consumes the shared `OTLP` telemetry pipe.                                                             |
 | **Sidecars**    | All `Rust` sidecars consume the shared telemetry pipe.                                                 |
 | **Tests**       | Mock trait providers and the `tests/` runtime contracts enable isolated unit testing.                  |
 
@@ -531,11 +531,11 @@ Common is designed to be compatible with:
 | Target          | Integration                                                                                  |
 | --------------- | -------------------------------------------------------------------------------------------- |
 | **Mountain** ⛰️ | Primary consumer - implements traits, executes effects, consumes DTOs                        |
-| **Grove** 🌳    | Implements `Transport::Strategy::Trait` for `gRPC`, `IPC`, `WASM` and `Mist`; uses telemetry |
-| **Cocoon** 🦋   | Shares the DTO data contract vocabulary over IPC                                             |
-| **Wind** 🍃     | Mirrors `Build/Define.rs` into `Defines.ts` and shares service vocabulary                    |
-| **Air** 🪁      | Consumes `Transport` and `Telemetry` modules for daemon communication                        |
-| **Echo** 📣     | Consumes the shared `OTLP` telemetry pipe                                                    |
+| **Grove** 🌳     | Implements `Transport::Strategy::Trait` for `gRPC`, `IPC`, `WASM` and `Mist`; uses telemetry |
+| **Cocoon** 🦋    | Shares the DTO data contract vocabulary over IPC                                             |
+| **Wind** 🍃      | Mirrors `Build/Define.rs` into `Defines.ts` and shares service vocabulary                    |
+| **Air** 🪁       | Consumes `Transport` and `Telemetry` modules for daemon communication                        |
+| **Echo** 📣      | Consumes the shared `OTLP` telemetry pipe                                                    |
 | **Sidecars**    | All `Rust` sidecars consume the shared telemetry pipe                                        |
 | **Tests**       | Mock implementations and `vitest` / assembly tests enable isolated verification              |
 

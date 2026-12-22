@@ -19,8 +19,11 @@
 /** Result shape discriminated by `type`; callers narrow on `error.type`. */
 export type Tagged<
 	E extends string,
+
 	R extends Record<string, unknown> = Record<string, unknown>,
+
 > = {
+
 	readonly type: E;
 
 	readonly cause?: unknown;
@@ -29,7 +32,9 @@ export type Tagged<
 /** Returns `{ type, ...extra }` as a plain tagged error object. */
 export const makeError = <
 	E extends string,
+
 	R extends Record<string, unknown> = Record<string, unknown>,
+
 >(
 	type: E,
 
@@ -53,11 +58,14 @@ export type NotFoundError = Tagged<"NotFound", { id?: string }>;
 /** Tagged error carrying the lock context string. */
 export type StateLockPoisoned = Tagged<
 	"StateLockPoisoned",
+
 	{ context: string }
+
 >;
 
 /** Factories for the common tagged error variants. */
 export const Errors = {
+
 	notFound: (id?: string): NotFoundError => makeError("NotFound", { id }),
 
 	stateLockPoisoned: (context: string): StateLockPoisoned =>

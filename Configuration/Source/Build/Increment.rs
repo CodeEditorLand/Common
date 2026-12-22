@@ -3,10 +3,10 @@
 //! ## Contract
 //!
 //! - `Resolve(Env) -> String`: returns a non-empty `Env["__INCREMENT__"]`
-//!   verbatim (an orchestrator already resolved the whole build); otherwise
-//!   the canonical value: `PRODUCTION-` or `DEVELOPMENT-` (by `NODE_ENV`) plus
-//!   the trimmed `Increment` env when non-empty, else `"Unversioned"` in
-//!   production or the current unix-millisecond stamp in development.
+//!   verbatim (an orchestrator already resolved the whole build); otherwise the
+//!   canonical value: `PRODUCTION-` or `DEVELOPMENT-` (by `NODE_ENV`) plus the
+//!   trimmed `Increment` env when non-empty, else `"Unversioned"` in production
+//!   or the current unix-millisecond stamp in development.
 //! - `Value() -> String`: `Resolve` over the current process environment. Rest
 //!   Compile folds this into every compiled module that references
 //!   `__INCREMENT__`; Maintain Pages passes it to Sky's Astro build as the
@@ -20,8 +20,10 @@
 //! - The development fallback is wall-clock based, so two processes without a
 //!   supplied `Increment` can differ; a supplied digest equalizes the build.
 
-use std::collections::HashMap;
-use std::time::{SystemTime, UNIX_EPOCH};
+use std::{
+	collections::HashMap,
+	time::{SystemTime, UNIX_EPOCH},
+};
 
 /// Resolve the canonical `__INCREMENT__` value for one environment.
 pub fn Resolve(Env:&HashMap<String, String>) -> String {
@@ -33,7 +35,8 @@ pub fn Resolve(Env:&HashMap<String, String>) -> String {
 		return Resolved.to_string();
 	}
 
-	let Production = Env.get("NODE_ENV").map(String::as_str) == Some("production");
+	let Production =
+		Env.get("NODE_ENV").map(String::as_str) == Some("production");
 
 	let Supplied = Env
 		.get("Increment")
@@ -43,17 +46,19 @@ pub fn Resolve(Env:&HashMap<String, String>) -> String {
 	let Id = match Supplied {
 		Some(Each) => Each.to_string(),
 
-		None => match Production {
-			true => String::from("Unversioned"),
+		None => {
+			match Production {
+				true => String::from("Unversioned"),
 
-			false => {
-				let Millis = SystemTime::now()
-					.duration_since(UNIX_EPOCH)
-					.map(|Each| Each.as_millis())
-					.unwrap_or(0);
+				false => {
+					let Millis = SystemTime::now()
+						.duration_since(UNIX_EPOCH)
+						.map(|Each| Each.as_millis())
+						.unwrap_or(0);
 
-				Millis.to_string()
-			},
+					Millis.to_string()
+				},
+			}
 		},
 	};
 
@@ -68,9 +73,7 @@ pub fn Resolve(Env:&HashMap<String, String>) -> String {
 }
 
 /// Resolve the canonical `__INCREMENT__` value from the process environment.
-pub fn Value() -> String {
-	Resolve(&std::env::vars().collect())
-}
+pub fn Value() -> String { Resolve(&std::env::vars().collect()) }
 
 #[cfg(test)]
 mod tests {
@@ -86,12 +89,18 @@ mod tests {
 	#[test]
 	fn supplied_digest_gets_the_environment_prefix() {
 		assert_eq!(
-			Resolve(&Env(&[("NODE_ENV", "development"), ("Increment", "abc123")])),
+			Resolve(&Env(&[
+				("NODE_ENV", "development"),
+				("Increment", "abc123")
+			])),
 			"DEVELOPMENT-abc123"
 		);
 
 		assert_eq!(
-			Resolve(&Env(&[("NODE_ENV", "production"), ("Increment", "def456")])),
+			Resolve(&Env(&[
+				("NODE_ENV", "production"),
+				("Increment", "def456")
+			])),
 			"PRODUCTION-def456"
 		);
 	}
@@ -118,9 +127,7 @@ mod tests {
 		assert_eq!(
 			Resolve(&Env(&[
 				("NODE_ENV", "development"),
-
 				("Increment", "raw-digest"),
-
 				("__INCREMENT__", "DEVELOPMENT-already-resolved"),
 			])),
 			"DEVELOPMENT-already-resolved"

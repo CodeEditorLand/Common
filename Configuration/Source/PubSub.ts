@@ -18,6 +18,7 @@
 
 /** Synchronous fan-out bus; `publish` calls every listener in insertion order. */
 export interface PubSub<T> {
+
 	publish(value: T): void;
 
 	subscribe(listener: (value: T) => void): () => void;
@@ -27,6 +28,7 @@ export interface PubSub<T> {
 
 /** Creates a bus with no subscribers. */
 export const createPubSub = <T>(): PubSub<T> => {
+
 	const listeners = new Set<(value: T) => void>();
 
 	return {

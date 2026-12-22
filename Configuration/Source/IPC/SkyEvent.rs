@@ -178,6 +178,10 @@ DefineSkyEvents! {
 
 	SCMUpdateGroup                                => "sky://scm/updateGroup",
 
+	// Main-thread SCM operations without a dedicated channel; Sky answers on
+	// the same wire (round-trip request).
+	SCMCommand                                    => "sky://scm/command",
+
 	// --- Status bar ---
 	// Canonical prefix is `sky://statusbar/` (no hyphen). The earlier
 	// `sky://status-bar/message` channel was an accidental fork produced by

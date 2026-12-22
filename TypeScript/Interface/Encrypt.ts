@@ -17,6 +17,7 @@
 import type Data from "../Interface/Data.js";
 
 export default interface Interface {
+
 	/**
 	 * Encrypts `Data` as JSON with AES-GCM under `Key` and returns ciphertext and initialization vector.
 	 */

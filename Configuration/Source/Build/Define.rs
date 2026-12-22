@@ -8,8 +8,8 @@
 //!   supplies the value, `Default` the fallback, `Kind` the derivation.
 //! - `Kind` is one of `Dev` (`true` unless `NODE_ENV=production` and not
 //!   `TAURI_ENV_DEBUG=true`), `Build` (`DEVELOPMENT-`/`PRODUCTION-` plus
-//!   `Increment`) or `Env` (the JSON string of `Env[Env] ?? Default`); the
-//!   the `Dev` derivation is owned by `Common::Build::Dev` and the `Build`
+//!   `Increment`) or `Env` (the JSON string of `Env[Env] ?? Default`); the the
+//!   `Dev` derivation is owned by `Common::Build::Dev` and the `Build`
 //!   derivation by `Common::Build::Increment` (Rest Compile folds their values
 //!   into every compiled module; the Rust orchestrators pass the same values to
 //!   Sky as `__DEV__`, `__TRACK_DISPOSABLES__` and `__INCREMENT__`). The
@@ -68,22 +68,26 @@ pub fn Resolve(Env:&HashMap<String, String>) -> Vec<(String, String)> {
 
 	for (Define, EnvName, Default, Kind) in Table {
 		let Literal = match *Kind {
-			"Dev" => match *Define {
-				"__DEV__" => Dev::Resolve(Env).to_string(),
+			"Dev" => {
+				match *Define {
+					"__DEV__" => Dev::Resolve(Env).to_string(),
 
-				"__TRACK_DISPOSABLES__" => Dev::Track(Env).to_string(),
+					"__TRACK_DISPOSABLES__" => Dev::Track(Env).to_string(),
 
-				_ => continue,
+					_ => continue,
+				}
 			},
 
 			"Build" => format!("{:?}", Increment::Resolve(Env)),
 
-			"Env" => format!(
-				"{:?}",
-				Env.get(*EnvName)
-					.cloned()
-					.unwrap_or_else(|| (*Default).to_string())
-			),
+			"Env" => {
+				format!(
+					"{:?}",
+					Env.get(*EnvName)
+						.cloned()
+						.unwrap_or_else(|| (*Default).to_string())
+				)
+			},
 
 			_ => continue,
 		};
@@ -106,8 +110,7 @@ pub fn Json(Env:&HashMap<String, String>) -> String {
 
 #[cfg(test)]
 mod tests {
-	use std::collections::HashMap;
-	use std::path::PathBuf;
+	use std::{collections::HashMap, path::PathBuf};
 
 	use super::{Json, Resolve, Table};
 
@@ -143,14 +146,11 @@ mod tests {
 
 	#[test]
 	fn resolve_returns_every_provider_owned_literal() {
-		let Env:HashMap<String, String> = [
-			("NODE_ENV", "development"),
-
-			("Render", "false"),
-		]
-		.into_iter()
-		.map(|(Key, Value)| (Key.to_string(), Value.to_string()))
-		.collect();
+		let Env:HashMap<String, String> =
+			[("NODE_ENV", "development"), ("Render", "false")]
+				.into_iter()
+				.map(|(Key, Value)| (Key.to_string(), Value.to_string()))
+				.collect();
 
 		let Rows = Resolve(&Env);
 

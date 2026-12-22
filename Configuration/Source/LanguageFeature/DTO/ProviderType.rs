@@ -3,7 +3,7 @@
 //! ## Contract
 //!
 //! - `Enum`: provider-type identifier with fixed `#[repr(u8)]` discriminants
-//!   from `Completion = 0` to `SCMResourceGroup = 51`.
+//!   from `Completion = 0` to `StructuralDiff = 54`.
 //! - `MUST NOT` renumber a variant: Cocoon and Mountain both read the
 //!   discriminants as a wire contract.
 //! - `MUST` serialize `URIHandler` as `"UriHandler"` and `ExternalURIOpener` as
@@ -181,6 +181,15 @@ pub enum Enum {
 
 	/// Provider for source-control resource groups.
 	SCMResourceGroup = 51,
+
+	/// Provider for semantic tokens limited to a document range.
+	DocumentRangeSemanticTokens = 52,
+
+	/// Provider for new symbol names.
+	NewSymbolNames = 53,
+
+	/// Provider for structural diffs.
+	StructuralDiff = 54,
 }
 
 impl fmt::Display for Enum {
@@ -209,6 +218,12 @@ mod Test {
 		assert_eq!(Enum::ExternalURIOpener as u8, 44);
 
 		assert_eq!(Enum::SCMResourceGroup as u8, 51);
+
+		assert_eq!(Enum::DocumentRangeSemanticTokens as u8, 52);
+
+		assert_eq!(Enum::NewSymbolNames as u8, 53);
+
+		assert_eq!(Enum::StructuralDiff as u8, 54);
 	}
 
 	/// Two variants rename on the wire because the upstream spelling differs

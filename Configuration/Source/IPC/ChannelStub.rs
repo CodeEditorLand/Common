@@ -5,6 +5,10 @@
 //! - `Table: &[(&str, &str)]` holds `(Channel, Methods JSON)` rows for channels
 //!   the workbench calls that have no Mountain handler; it is the authored
 //!   source for Wind's generated `ChannelStubMap.ts`.
+//! - `Table` is empty after the burn-down: every channel without a Mountain
+//!   handler is an ack-only event channel declared in `IPC::Channel` and
+//!   hydrated/routed by the lane-owned Wind service, so no authored stub row
+//!   remains (mechanism: `Declared` and `Resolve` refuse every lookup).
 //! - `MUST` encode `undefined` as `{"__Stub":"Undefined"}` and a settled
 //!   Promise as `{"__Stub":"Resolved","Value":...}` (mechanism: documented JSON
 //!   sentinel convention).
@@ -38,6 +42,11 @@
 //! - Does not validate that `Methods` is a JSON object: the scanner in
 //!   `Maintain Codegen Sync` refuses a non-object row. A standalone Common
 //!   checkout reports `NotEvaluated` instead of agreement.
+//! - Does not declare the ack-only event channels themselves: they live in
+//!   `IPC::Channel` (`StorageOnDidChangeItems`, `StorageLogStorage`,
+//!   `WorkSpacesOnDidChangeWorkSpaceFolders`,
+//!   `WorkSpacesOnDidChangeWorkSpaceName`) and are routed by Wind, not by an
+//!   inert Common stub row.
 
 use serde_json::Value;
 

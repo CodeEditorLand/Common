@@ -7,10 +7,10 @@
 //!   and `TAURI_ENV_DEBUG` is not `"true"`.
 //! - `Track(Env) -> bool`: the same with `Env["__TRACK_DISPOSABLES__"]` first,
 //!   falling back to `Resolve(Env)`.
-//! - `Value()` / `Track_Value()`: resolve over the current process
-//!   environment. Rest Compile folds `__DEV__` and `__TRACK_DISPOSABLES__` as
-//!   boolean literals; the Rust orchestrators pass the same `"true"`/`"false"`
-//!   strings to Sky/Cocoon.
+//! - `Value()` / `Track_Value()`: resolve over the current process environment.
+//!   Rest Compile folds `__DEV__` and `__TRACK_DISPOSABLES__` as boolean
+//!   literals; the Rust orchestrators pass the same `"true"`/`"false"` strings
+//!   to Sky/Cocoon.
 //! - `MUST` be the only place that decides the development derivation.
 //!
 //! ## Limits
@@ -37,7 +37,8 @@ pub fn Resolve(Env:&HashMap<String, String>) -> bool {
 		return Value;
 	}
 
-	let Production = Env.get("NODE_ENV").map(String::as_str) == Some("production");
+	let Production =
+		Env.get("NODE_ENV").map(String::as_str) == Some("production");
 
 	let Debug = Env.get("TAURI_ENV_DEBUG").map(String::as_str) == Some("true");
 
@@ -45,15 +46,12 @@ pub fn Resolve(Env:&HashMap<String, String>) -> bool {
 }
 
 /// Resolve `__DEV__` from the process environment.
-pub fn Value() -> bool {
-	Resolve(&std::env::vars().collect())
-}
+pub fn Value() -> bool { Resolve(&std::env::vars().collect()) }
 
 /// Resolve `__TRACK_DISPOSABLES__` for one environment.
 pub fn Track(Env:&HashMap<String, String>) -> bool {
-	if let Some(Value) = Env
-		.get("__TRACK_DISPOSABLES__")
-		.and_then(|Each| Parse(Each))
+	if let Some(Value) =
+		Env.get("__TRACK_DISPOSABLES__").and_then(|Each| Parse(Each))
 	{
 		return Value;
 	}
@@ -62,9 +60,7 @@ pub fn Track(Env:&HashMap<String, String>) -> bool {
 }
 
 /// Resolve `__TRACK_DISPOSABLES__` from the process environment.
-pub fn Track_Value() -> bool {
-	Track(&std::env::vars().collect())
-}
+pub fn Track_Value() -> bool { Track(&std::env::vars().collect()) }
 
 #[cfg(test)]
 mod tests {
@@ -81,7 +77,10 @@ mod tests {
 	fn development_and_debug_are_true() {
 		assert!(Resolve(&Env(&[("NODE_ENV", "development")])));
 
-		assert!(Resolve(&Env(&[("NODE_ENV", "production"), ("TAURI_ENV_DEBUG", "true")])));
+		assert!(Resolve(&Env(&[
+			("NODE_ENV", "production"),
+			("TAURI_ENV_DEBUG", "true")
+		])));
 	}
 
 	#[test]
@@ -93,12 +92,18 @@ mod tests {
 	fn a_provided_value_wins_verbatim() {
 		assert!(Resolve(&Env(&[("__DEV__", "true")])));
 
-		assert!(!Resolve(&Env(&[("NODE_ENV", "development"), ("__DEV__", "false")])));
+		assert!(!Resolve(&Env(&[
+			("NODE_ENV", "development"),
+			("__DEV__", "false")
+		])));
 	}
 
 	#[test]
 	fn tracking_prefers_its_own_value_and_falls_back_to_dev() {
-		assert!(!Track(&Env(&[("NODE_ENV", "development"), ("__TRACK_DISPOSABLES__", "false")])));
+		assert!(!Track(&Env(&[
+			("NODE_ENV", "development"),
+			("__TRACK_DISPOSABLES__", "false")
+		])));
 
 		assert!(Track(&Env(&[("NODE_ENV", "development")])));
 	}

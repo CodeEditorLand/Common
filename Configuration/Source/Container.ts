@@ -37,6 +37,7 @@ import { Async as AsyncNS, type Async } from "./EffectSmol.js";
  * unchanged and existing `as unknown as ServiceToken<T>` casts still compile.
  */
 export type ServiceToken<T> = symbol & {
+
 	readonly __kind: "token";
 
 	readonly __type?: T;
@@ -59,6 +60,7 @@ export type ServiceFactory<T> = (container: ServiceContainer) => T;
 
 /** One registered service. */
 type Entry = {
+
 	readonly factory: ServiceFactory<unknown>;
 
 	readonly deps: readonly ServiceToken<unknown>[];
@@ -89,6 +91,7 @@ const Resolve = <T>(
 
 	container: ServiceContainer,
 ): T => {
+
 	if (cache.has(token)) return cache.get(token) as T;
 
 	const entry = lookup(token as ServiceToken<unknown>);
@@ -96,12 +99,14 @@ const Resolve = <T>(
 	if (!entry) throw new Error(`Service not registered: ${String(token)}`);
 
 	if (resolving.has(token as ServiceToken<unknown>))
+
 		throw new Error(
 			`Service resolution cycle at ${String(token)}: a factory depends on the service it provides`,
 		);
 
 	for (const dep of entry.deps) {
 		if (!has(dep))
+
 			throw new Error(
 				`Service ${String(token)} declares an unregistered dependency: ${String(dep)}`,
 			);
@@ -118,6 +123,7 @@ const Resolve = <T>(
 	}
 
 	if (IsThenable(value))
+
 		throw new Error(
 			`Service factory for ${String(token)} returned a thenable; the container resolves synchronously, so provide an explicit initialisation step instead`,
 		);
@@ -133,6 +139,7 @@ const Resolve = <T>(
 
 /** One token, factory, and declared dependencies; the container does not consume it itself. */
 export interface Layer<T> {
+
 	readonly token: ServiceToken<T>;
 
 	readonly factory: ServiceFactory<T>;
@@ -166,6 +173,7 @@ export const createMockLayer = <T>(
 
 /** Synchronous service registry with memoised resolution and an optional freeze. */
 export interface ServiceContainer {
+
 	/** Registers a factory; identical re-registration is idempotent, a different one throws. */
 	register<T>(
 		token: ServiceToken<T>,
@@ -200,6 +208,7 @@ export interface ServiceContainer {
 
 /** Creates an empty container; each container owns its own registry and cache. */
 export const createContainer = (): ServiceContainer => {
+
 	const registry = new Map<ServiceToken<unknown>, Entry>();
 
 	const cache = new Map<ServiceToken<unknown>, unknown>();
@@ -211,6 +220,7 @@ export const createContainer = (): ServiceContainer => {
 	const container: ServiceContainer = {
 		register(token, factory, opts = {}) {
 			if (frozen)
+
 				throw new Error(
 					`Container is frozen; cannot register ${String(token)}`,
 				);
@@ -238,6 +248,7 @@ export const createContainer = (): ServiceContainer => {
 
 		registerAll(entries) {
 			for (const [token, factory, deps] of entries)
+
 				this.register(token, factory, { deps: deps ?? [] });
 
 			return this;
@@ -283,6 +294,7 @@ export const createContainer = (): ServiceContainer => {
 export const createMutableContainer = (
 	base: ServiceContainer,
 ): ServiceContainer => {
+
 	const overrides = new Map<ServiceToken<unknown>, Entry>();
 
 	const cache = new Map<ServiceToken<unknown>, unknown>();
@@ -294,6 +306,7 @@ export const createMutableContainer = (
 	const container: ServiceContainer = {
 		register(token, factory, opts = {}) {
 			if (frozen)
+
 				throw new Error(
 					`Container is frozen; cannot register ${String(token)}`,
 				);
@@ -310,6 +323,7 @@ export const createMutableContainer = (
 
 		registerAll(entries) {
 			for (const [token, factory, deps] of entries)
+
 				this.register(token, factory, { deps: deps ?? [] });
 
 			return this;
@@ -317,6 +331,7 @@ export const createMutableContainer = (
 
 		get<T>(token: ServiceToken<T>): T {
 			if (!overrides.get(token as ServiceToken<unknown>))
+
 				return base.get(token);
 
 			return Resolve(

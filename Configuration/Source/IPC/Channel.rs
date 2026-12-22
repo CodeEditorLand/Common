@@ -50,6 +50,10 @@ DefineChannels! {
 	// --- Cocoon bridge ---
 	CocoonExtensionHostMessage                    => "cocoon:extensionHostMessage",
 
+	CocoonNotify                                  => "cocoon:notify",
+
+	CocoonRequest                                 => "cocoon:request",
+
 	// --- Commands ---
 	CommandsExecute                               => "commands:execute",
 
@@ -143,6 +147,12 @@ DefineChannels! {
 	ExtensionsUninstall                           => "extensions:uninstall",
 
 	ExtensionsUpdateMetadata                      => "extensions:updateMetadata",
+
+	ExtensionsZip                                 => "extensions:zip",
+
+	// Singular compatibility alias rewritten by Mountain's dispatcher onto
+	// the plural `extensions:*` family.
+	ExtensionZIP                                  => "extension:zIP",
 
 	// --- File system ---
 	FileCloneFile                                 => "file:cloneFile",
@@ -315,6 +325,8 @@ DefineChannels! {
 
 	NativeShowItemInFolder                        => "native:showItemInFolder",
 
+	NativeHostCloseWindow                         => "nativeHost:closeWindow",
+
 	NativeHostGetEnvironmentPaths                 => "nativeHost:getEnvironmentPaths",
 
 	NativeHostGetWebSocketConfig                  => "nativeHost:getWebSocketConfig",
@@ -351,6 +363,12 @@ DefineChannels! {
 	// --- Process ---
 	ProcessGetMemoryInfo                          => "process:getMemoryInfo",
 
+	ProcessDestroyTunnel                          => "process:destroyTunnel",
+
+	ProcessSetAddress                             => "process:setAddress",
+
+	ProcessSetTunnelInUse                         => "process:setTunnelInUse",
+
 	// --- Progress ---
 	ProgressBegin                                 => "progress:begin",
 
@@ -384,9 +402,12 @@ DefineChannels! {
 
 	StorageSet                                    => "storage:set",
 
+	StorageGetValue                               => "storage:getValue",
+
 	StorageUpdateItems                            => "storage:updateItems",
 
-	// Storage event-channel stubs (ack-only; delivery via Tauri events).
+	// Storage ack-only event channels (no Mountain handler; delivery via
+	// Tauri events).
 	StorageOnDidChangeItems                       => "storage:onDidChangeItems",
 
 	StorageLogStorage                             => "storage:logStorage",
@@ -422,6 +443,19 @@ DefineChannels! {
 	TerminalSendText                              => "terminal:sendText",
 
 	TerminalShow                                  => "terminal:show",
+
+	// --- Local PTY (Sky Bridge -> Mountain TerminalRouter) ---
+	LocalPTYSetActive                             => "localPty:setActive",
+
+	LocalPTYSetCwd                                => "localPty:setCwd",
+
+	LocalPTYSetInteracted                         => "localPty:setInteracted",
+
+	LocalPTYSetShellIntegrationActive             => "localPty:setShellIntegrationActive",
+
+	LocalPTYShellExecutionEnd                     => "localPty:shellExecutionEnd",
+
+	LocalPTYShellExecutionStart                   => "localPty:shellExecutionStart",
 
 	// --- Themes ---
 	ThemesGetActive                               => "themes:getActive",
@@ -478,7 +512,8 @@ DefineChannels! {
 
 	WorkSpacesRemoveRecentlyOpened                => "workspaces:removeRecentlyOpened",
 
-	// Workspace event-channel stubs (ack-only; delivery via Tauri events).
+	// Workspace ack-only event channels (no Mountain handler; delivery via
+	// Tauri events).
 	WorkSpacesOnDidChangeWorkSpaceFolders         => "workspaces:onDidChangeWorkspaceFolders",
 
 	WorkSpacesOnDidChangeWorkSpaceName            => "workspaces:onDidChangeWorkspaceName",
@@ -491,6 +526,10 @@ DefineChannels! {
 	WorkSpacesAddWorkSpaceFolders                 => "workspaces:addWorkSpaceFolders",
 
 	WorkSpacesRemoveWorkSpaceFolders              => "workspaces:removeWorkSpaceFolders",
+
+	WorkspaceFind                                 => "workspace:find",
+
+	WorkspaceFindFiles                            => "workspace:findFiles",
 
 	// --- Language features (dispatched to Cocoon via NodeDeferred) ---
 	// These reach Mountain from Wind's TauriMainProcessService via the
@@ -567,6 +606,14 @@ DefineChannels! {
 
 	UserInterfaceShowSaveDialog                   => "UserInterface.ShowSaveDialog",
 
+	DialogShowOpenDialog                          => "dialog:showOpenDialog",
+
+	DialogShowSaveDialog                          => "dialog:showSaveDialog",
+
+	NativeDialogParseDialogFilters                => "nativeDialog:parseDialogFilters",
+
+	NativeDialogShowOpenDialog                    => "nativeDialog:showOpenDialog",
+
 	// --- Mountain dispatch arms not previously in the registry ---
 	// Every wire Mountain's `DispatchMatch.rs` handles belongs here; the list
 	// was derived by comparing the two files.
@@ -577,6 +624,8 @@ DefineChannels! {
 	BrowserViewOpenDevTools                       => "browserView:openDevTools",
 
 	BrowserViewUpdateConfiguration                => "browserView:updateConfiguration",
+
+	BrowserViewUpdateWindowConfiguration          => "browserView:updateWindowConfiguration",
 
 	BrowserViewUpdateKeybindings                  => "browserView:updateKeybindings",
 
@@ -862,6 +911,8 @@ impl Enum {
 			| GitRevListCount
 			| SearchFindFiles
 			| SearchFindInFiles
+			| WorkspaceFind
+			| WorkspaceFindFiles
 			| LogCreateLogger
 			| LogRegisterLogger
 			| LoggerCreateLogger

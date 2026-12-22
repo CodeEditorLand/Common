@@ -4,6 +4,12 @@
 //!
 //! - `Trait: Environment::Trait + Send + Sync`: the single capability for
 //!   registering, unregistering and invoking every language-feature provider.
+//! - `ProvideDocumentColors`, `ProvideTypeDefinition`, `ProvideImplementation`,
+//!   `ProvideDeclaration`, `ProvideDocumentRangeSemanticTokens`,
+//!   `ProvideEvaluatableExpression` and `ProvideInlineValues` are provided
+//!   methods defaulting to `Ok(None)` so an implementation that does not wire a
+//!   provider family still satisfies the contract; an implementation that
+//!   supports the family overrides the method.
 //! - `RegisterProvider(...) -> Result<u32, Common::Enum>`: registers one
 //!   provider and returns its unique handle; `UnregisterProvider(Handle) ->
 //!   Result<(), Common::Enum>` removes that registration.
@@ -121,6 +127,54 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		PositionDTO:Position::Struct,
 	) -> Result<Option<Vec<Location::Struct>>, Common::Enum>;
 
+	/// Provides type-definition locations at the given position.
+	///
+	/// Defaults to `Ok(None)` when the implementation does not wire a
+	/// type-definition provider.
+	async fn ProvideTypeDefinition(
+		&self,
+
+		DocumentURI:Url,
+
+		PositionDTO:Position::Struct,
+	) -> Result<Option<Vec<Location::Struct>>, Common::Enum> {
+		let _ = (DocumentURI, PositionDTO);
+
+		Ok(None)
+	}
+
+	/// Provides implementation locations at the given position.
+	///
+	/// Defaults to `Ok(None)` when the implementation does not wire an
+	/// implementation provider.
+	async fn ProvideImplementation(
+		&self,
+
+		DocumentURI:Url,
+
+		PositionDTO:Position::Struct,
+	) -> Result<Option<Vec<Location::Struct>>, Common::Enum> {
+		let _ = (DocumentURI, PositionDTO);
+
+		Ok(None)
+	}
+
+	/// Provides declaration locations at the given position.
+	///
+	/// Defaults to `Ok(None)` when the implementation does not wire a
+	/// declaration provider.
+	async fn ProvideDeclaration(
+		&self,
+
+		DocumentURI:Url,
+
+		PositionDTO:Position::Struct,
+	) -> Result<Option<Vec<Location::Struct>>, Common::Enum> {
+		let _ = (DocumentURI, PositionDTO);
+
+		Ok(None)
+	}
+
 	/// Provides whole-document formatting edits.
 	async fn ProvideDocumentFormattingEdits(
 		&self,
@@ -146,6 +200,21 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		DocumentURI:Url,
 	) -> Result<Option<Value /* LinksListDTO */>, Common::Enum>;
+
+	/// Provides color information for the given document.
+	///
+	/// Defaults to `Ok(None)` when the implementation does not wire a color
+	/// provider.
+	async fn ProvideDocumentColors(
+		&self,
+
+		DocumentURI:Url,
+	) -> Result<Option<Value /* Vec<ColorInformationDTO> */>, Common::Enum>
+	{
+		let _ = DocumentURI;
+
+		Ok(None)
+	}
 
 	/// Provides formatting edits for a range of a document.
 	async fn ProvideDocumentRangeFormattingEdits(
@@ -248,6 +317,57 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		DocumentURI:Url,
 	) -> Result<Option<Value /* SemanticTokensDTO */>, Common::Enum>;
+
+	/// Provides semantic tokens for a document range.
+	///
+	/// Defaults to `Ok(None)` when the implementation does not wire a
+	/// range-semantic-tokens provider.
+	async fn ProvideDocumentRangeSemanticTokens(
+		&self,
+
+		DocumentURI:Url,
+
+		RangeDTO:Value,
+	) -> Result<Option<Value /* SemanticTokensDTO */>, Common::Enum> {
+		let _ = (DocumentURI, RangeDTO);
+
+		Ok(None)
+	}
+
+	/// Provides the evaluatable expression at the given position.
+	///
+	/// Defaults to `Ok(None)` when the implementation does not wire an
+	/// evaluatable-expression provider.
+	async fn ProvideEvaluatableExpression(
+		&self,
+
+		DocumentURI:Url,
+
+		PositionDTO:Position::Struct,
+	) -> Result<Option<Value /* EvaluatableExpressionDTO */>, Common::Enum>
+	{
+		let _ = (DocumentURI, PositionDTO);
+
+		Ok(None)
+	}
+
+	/// Provides inline values for the given viewport range and context.
+	///
+	/// Defaults to `Ok(None)` when the implementation does not wire an
+	/// inline-values provider.
+	async fn ProvideInlineValues(
+		&self,
+
+		DocumentURI:Url,
+
+		RangeDTO:Value,
+
+		ContextDTO:Value,
+	) -> Result<Option<Value /* Vec<InlineValueDTO> */>, Common::Enum> {
+		let _ = (DocumentURI, RangeDTO, ContextDTO);
+
+		Ok(None)
+	}
 
 	/// Provides inlay hints within the given range.
 	async fn ProvideInlayHints(

@@ -8,7 +8,7 @@
 //!   that variant's `AsStr()` wire (mechanism: the `Constants` table and the
 //!   normalized-name lookup, with `Aliases` for the one channel whose spellings
 //!   differ).
-//! - `MUST` keep the 261 shared wire strings identical in both files: the
+//! - `MUST` keep the 268 shared wire strings identical in both files: the
 //!   channel registry owns them and `Store::Vocabulary::IPC` mirrors them for
 //!   Mountain and Rest dispatch (mechanism: the `Shared` count and equality
 //!   against `Matched`).
@@ -514,8 +514,8 @@ fn EveryVocabularyConstantThatNamesAChannelMatchesItsWire() {
 	}
 
 	assert_eq!(
-		Shared, 261,
-		"expected 261 Store::Vocabulary::IPC constants to share a \
+		Shared, 268,
+		"expected 268 Store::Vocabulary::IPC constants to share a \
 		 Channel wire; update this ledger with the registry"
 	);
 

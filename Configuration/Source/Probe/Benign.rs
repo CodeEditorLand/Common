@@ -115,9 +115,7 @@ mod tests {
 	fn MatchesPosixPaths() {
 		assert!(Fn("/home/user/.vscode/settings.json"));
 
-		assert!(Fn(
-			"/Applications/Visual Studio Code.app/Contents/Info.plist"
-		));
+		assert!(Fn("/Applications/Visual Studio Code.app/Contents/Info.plist"));
 
 		assert!(!Fn("/home/user/notes.txt"));
 	}

@@ -51,6 +51,8 @@ pub mod Target {
 	DefineTargets! {
 
 		// --- For ExtHost -> MainThread calls (Cocoon -> Mountain) ---
+		MainThreadAuthentication            => "MainThreadAuthentication",
+
 		MainThreadCommands                  => "MainThreadCommands",
 
 		MainThreadConfiguration             => "MainThreadConfiguration",
@@ -87,11 +89,15 @@ pub mod Target {
 
 		MainThreadSourceControlManagement   => "MainThreadSourceControlManagement",
 
+		MainThreadSCM                       => "MainThreadSCM",
+
 		MainThreadTesting                   => "MainThreadTesting",
 
 		MainThreadDebugService              => "MainThreadDebugService",
 
 		MainThreadTaskService               => "MainThreadTaskService",
+
+		MainThreadTask                      => "MainThreadTask",
 
 		MainThreadCustomEditors             => "MainThreadCustomEditors",
 
@@ -203,6 +209,18 @@ pub mod Target {
 			);
 
 			assert_eq!(Enum::ExtHostDebug.GetTargetPrefix(), "ExtHostDebug");
+
+			assert_eq!(
+				Enum::MainThreadAuthentication.GetTargetPrefix(),
+				"MainThreadAuthentication"
+			);
+
+			assert_eq!(Enum::MainThreadSCM.GetTargetPrefix(), "MainThreadSCM");
+
+			assert_eq!(
+				Enum::MainThreadTask.GetTargetPrefix(),
+				"MainThreadTask"
+			);
 		}
 
 		/// `Display` prints the declared wire prefix.
@@ -214,11 +232,11 @@ pub mod Target {
 			);
 		}
 
-		/// The table declares all 52 targets (23 MainThread, 29 ExtHost).
+		/// The table declares all 55 targets (26 MainThread, 29 ExtHost).
 		#[test]
 		fn TheTableIsComplete() {
-			// 23 MainThread targets and 29 ExtHost targets.
-			assert_eq!(Enum::All().len(), 52);
+			// 26 MainThread targets and 29 ExtHost targets.
+			assert_eq!(Enum::All().len(), 55);
 		}
 	}
 }
