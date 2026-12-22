@@ -20,3 +20,6 @@
 
 /// The build-time define vocabulary the bundlers substitute.
 pub mod Define;
+
+/// The single Rust provider for the `__INCREMENT__` cache-busting value.
+pub mod Increment;
