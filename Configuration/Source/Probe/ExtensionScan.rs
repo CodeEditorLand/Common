@@ -54,6 +54,10 @@ pub const LegacyUserRoot:&str = ".land";
 pub const StaticApplicationPath:&str =
 	"../Resources/Static/Application/extensions";
 
+/// Executable-relative path of the bundle's `Static/extensions` layout
+/// (`bundle.resources` maps `extensions` there in the Land Tauri config).
+pub const StaticExtensionsPath:&str = "../Resources/Static/extensions";
+
 /// Executable-relative path of the legacy flat resources layout.
 pub const ResourcesPath:&str = "../Resources/extensions";
 
@@ -71,6 +75,7 @@ pub const DependencyPath:&str =
 /// Ordered built-in executable-relative scan paths.
 pub const BuiltinScanPaths:&[&str] = &[
 	StaticApplicationPath,
+	StaticExtensionsPath,
 	ResourcesPath,
 	ResourcesAppPath,
 	ExtensionsDirectoryName,
