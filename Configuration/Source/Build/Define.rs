@@ -10,9 +10,10 @@
 //!   `TAURI_ENV_DEBUG=true`), `Build` (`DEVELOPMENT-`/`PRODUCTION-` plus
 //!   `Increment`) or `Env` (the JSON string of `Env[Env] ?? Default`); the
 //!   `ResolveDefines` function in the TypeScript mirror owns those derivations,
-//!   and the `Build` shape is owned by `Common::Build::Increment` (Rest Compile
-//!   folds its `Value()` into every compiled module; Maintain Pages passes the
-//!   same value to Sky as the `__INCREMENT__` environment variable).
+//!   and the `Dev` shape is owned by `Common::Build::Dev`, the `Build` shape by
+//!   `Common::Build::Increment` (Rest Compile folds their values into every
+//!   compiled module; the Rust orchestrators pass the same values to Sky as
+//!   `__DEV__`, `__TRACK_DISPOSABLES__` and `__INCREMENT__`).
 //! - Refuses a fourth `Kind`: `DefineKind` in the mirror is the closed union
 //!   `Dev | Build | Env` (mechanism: TypeScript type).
 //! - `MUST` mirror this table into

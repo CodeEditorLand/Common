@@ -21,5 +21,8 @@
 /// The build-time define vocabulary the bundlers substitute.
 pub mod Define;
 
+/// The single Rust provider for the dev-only defines (`__DEV__`, `__TRACK_DISPOSABLES__`).
+pub mod Dev;
+
 /// The single Rust provider for the `__INCREMENT__` cache-busting value.
 pub mod Increment;
