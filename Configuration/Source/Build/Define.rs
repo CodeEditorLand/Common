@@ -9,7 +9,11 @@
 //! - `Kind` is one of `Dev` (`true` unless `NODE_ENV=production` and not
 //!   `TAURI_ENV_DEBUG=true`), `Build` (`DEVELOPMENT-`/`PRODUCTION-` plus
 //!   `Increment`) or `Env` (the JSON string of `Env[Env] ?? Default`); the
-//!   `ResolveDefines` function in the TypeScript mirror owns those derivations.
+//!   `ResolveDefines` function in the TypeScript mirror owns those derivations,
+//!   and the `Build` shape is owned by `ResolveIncrement` in
+//!   `Element/Wind/Source/Configuration/Increment.js` (used by the TS mirror and
+//!   the Worker/Wind prepublish scripts; Rust orchestrators pass only the raw
+//!   `Increment` digest).
 //! - Refuses a fourth `Kind`: `DefineKind` in the mirror is the closed union
 //!   `Dev | Build | Env` (mechanism: TypeScript type).
 //! - `MUST` mirror this table into
