@@ -24,7 +24,7 @@
 //! - Does not bind a listener or validate a port range: a port that does not
 //!   parse falls back to the default.
 //!
-//! Because: `WebkitServer` parsed the mode and ports while `AppLifecycle`
+//! Because: `WebKitServer` parsed the mode and ports while `AppLifecycle`
 //! re-read the same variables and defaults for its log line; one owner keeps
 //! the aliases and ports from drifting.
 
