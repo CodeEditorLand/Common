@@ -152,6 +152,17 @@ It defines several things that the rest of the system depends on:
     Every shared data structure is serializable and defined once. That keeps the
     backend and its sidecars on the same IPC contract.
 
+- **Channel and Event Registries.**
+
+    `Configuration/Source/IPC/Channel.rs` defines 369 Wind↔Mountain channels
+    (including 22 newly added variants) and `IPC/SkyEvent.rs` defines 153
+    `sky://` events, including `SCMCommand`; `Wind` mirrors both tables.
+    `LanguageFeature/DTO/ProviderType.rs` has 55 variants, with
+    `DocumentRangeSemanticTokens` (52), `NewSymbolNames` (53) and
+    `StructuralDiff` (54) added at the end. The seven provider-contract modules
+    `CustomEditor`, `Debug`, `ExtensionManagement`, `Keybinding`, `Search`,
+    `Synchronization` and `Testing` declare their traits here.
+
 - **Unified error handling.**
 
     One structured error type covers every service domain. Conversions from I/O,
