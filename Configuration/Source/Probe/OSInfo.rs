@@ -1,4 +1,4 @@
-//! # Common::Probe::OsInfo: the read-only POSIX OS-info files extensions probe
+//! # Common::Probe::OSInfo: the read-only POSIX OS-info files extensions probe
 //!
 //! ## Contract
 //!

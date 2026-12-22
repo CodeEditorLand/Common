@@ -30,7 +30,7 @@ pub mod Bundle;
 pub mod Ignore;
 
 /// The read-only POSIX OS-info files extensions probe.
-pub mod OsInfo;
+pub mod OSInfo;
 
 /// The home-relative application-support roots.
 pub mod Root;
