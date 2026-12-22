@@ -110,6 +110,7 @@ pub mod Mapping {
 	/// that raw `3` is refused.
 	mod Test {
 		use super::{FromInternal, Internal, ToInternal};
+
 		use crate::Configuration::DTO::Scope::Enum;
 
 		/// Every Common scope shifts by one after `Machine`, because the
@@ -146,10 +147,15 @@ pub mod Mapping {
 		fn RoundTripForSharedMembers() {
 			for Value in [
 				Enum::Application,
+
 				Enum::Machine,
+
 				Enum::Window,
+
 				Enum::Resource,
+
 				Enum::LanguageDefined,
+
 				Enum::MachineOverridable,
 			] {
 				assert_eq!(FromInternal(ToInternal(Value)), Some(Value));
@@ -167,6 +173,7 @@ pub mod Mapping {
 /// does not declare `APPLICATION_MACHINE`; `Mapping` owns the translation.
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum Enum {
+
 	/// Application-specific configuration, which can only be configured in user
 	/// settings.
 	Application = 1,
