@@ -865,6 +865,8 @@ DefineChannels! {
 
 	ExtensionsSetDisabled                         => "extensions:setDisabled",
 
+	ExtensionsSetEnabled                          => "extensions:setEnabled",
+
 	SearchFileSearch                              => "search:fileSearch",
 
 	SearchOnDidChangeResult                       => "search:onDidChangeResult",
