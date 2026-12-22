@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `DefineWireEnum!` expands a `Variant => "wire"` table into a
-//!   `pub enum Enum` with `Name`, `AsStr`, `All`, `Display` and (with
-//!   `From = Some("<error>: {}")`) `FromStr` implementations.
+//! - `DefineWireEnum!` expands a `Variant => "wire"` table into a `pub enum
+//!   Enum` with `Name`, `AsStr`, `All`, `Display` and (with `From =
+//!   Some("<error>: {}")`) `FromStr` implementations.
 //! - `MUST` derive `Clone, Copy, Debug, Eq, Hash, PartialEq` on the generated
 //!   enum (mechanism: the macro's derive list).
 //! - `MUST` keep the wire string in the table, never derived from the Rust
@@ -25,9 +25,12 @@
 /// Expands a `Variant => "wire"` table into `Enum` and its wire impls.
 #[macro_export]
 macro_rules! DefineWireEnum {
+
 	(
 		Doc = $Doc:literal,
+
 		From = None,
+
 		$( $Variant:ident => $Wire:literal, )*
 	) => {
 		$crate::DefineWireEnum!(@base $Doc; $( $Variant => $Wire, )*);
@@ -35,10 +38,13 @@ macro_rules! DefineWireEnum {
 
 	(
 		Doc = $Doc:literal,
+
 		From = Some($Error:literal),
+
 		$( $Variant:ident => $Wire:literal, )*
 	) => {
 		$crate::DefineWireEnum!(@base $Doc; $( $Variant => $Wire, )*);
+
 		$crate::DefineWireEnum!(@parse $Error; $( $Variant => $Wire, )*);
 	};
 

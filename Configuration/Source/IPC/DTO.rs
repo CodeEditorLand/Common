@@ -32,14 +32,17 @@ pub mod Target {
 	//!   The prefix currently equals the variant name, but that is a migration
 	//!   witness, not a guarantee.
 
-	/// Generates `Enum` and its wire impls through the shared `IPC::Wire` macro.
+	/// Generates `Enum` and its wire impls through the shared `IPC::Wire`
+	/// macro.
 	macro_rules! DefineTargets {
 
 		($($Variant:ident => $Wire:literal,)* $(,)?) => {
 
 			crate::DefineWireEnum! {
 				Doc = "The target service context of one RPC message.",
+
 				From = None,
+
 				$($Variant => $Wire,)*
 			}
 		};

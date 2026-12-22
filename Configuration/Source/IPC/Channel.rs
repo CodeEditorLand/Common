@@ -37,7 +37,9 @@ macro_rules! DefineChannels {
 
 		crate::DefineWireEnum! {
 			Doc = "Enumerated IPC channel identifiers for Wind and Mountain calls.",
+
 			From = Some("unknown IPC channel: {}"),
+
 			$($Variant => $Wire,)*
 		}
 	};

@@ -28,7 +28,9 @@ macro_rules! DefineSkyEvents {
 
 		crate::DefineWireEnum! {
 			Doc = "Enumerated Mountain to Sky/Wind event identifiers.",
+
 			From = Some("unknown Sky event: {}"),
+
 			$($Variant => $Wire,)*
 		}
 	};
