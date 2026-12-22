@@ -84,7 +84,7 @@ pub const Build:&[&str] = &[
 	"Bundle",
 	"CargoFeatures",
 	"Clean",
-	"CocoonEsbuildDefine",
+	"CocoonTierDefine",
 	"Compile",
 	"Debug",
 	"Dependency",
@@ -102,4 +102,4 @@ pub const Build:&[&str] = &[
 
 /// The build-time keys that must not leak into the bundle's `LSEnvironment`.
 pub const PlistSkip:&[&str] =
-	&["CargoFeatures", "CocoonEsbuildDefine", "NODE_ENV"];
+	&["CargoFeatures", "CocoonTierDefine", "NODE_ENV"];
