@@ -9,7 +9,8 @@
 //!   matching field.
 //! - `IsRetryable() -> bool` and `RetryDelayMilliseconds() -> u64` delegate to
 //!   `Strategy::Code::Enum`; they do not inspect the message or source.
-//! - `FullMessage() -> String`: renders the message plus every populated field.
+//! - `FullMessage() -> String`: renders the message plus every populated field;
+//!   `Context` entries are ordered by key.
 //! - `MUST NOT` assume `Clone` preserves `Source`: cloning drops the boxed
 //!   cause (`Source` becomes `None`).
 //! - `MUST NOT` assume equality compares `Source`: `PartialEq`/`Eq` compare
@@ -19,7 +20,6 @@
 //!
 //! - `TransportKind` is empty after `New` and `"unknown"` in the convenience
 //!   constructors; nothing ties it to the transport that failed.
-//! - `FullMessage` orders `Context` entries by `HashMap` iteration order.
 //! - Nothing at this level: it is the error value itself; `Display`/`Error`
 //!   expose it and transports return it from every fallible operation.
 
@@ -169,9 +169,14 @@ impl Struct {
 		}
 
 		if !self.Context.is_empty() {
+			let mut Entries:Vec<(&String, &String)> =
+				self.Context.iter().collect();
+
+			Entries.sort_by(|Left, Right| Left.0.cmp(Right.0));
+
 			MessageText.Text(&format!(
 				" (context: {{{}}})",
-				self.Context
+				Entries
 					.iter()
 					.map(|(Key, Value)| format!("{}={}", Key, Value))
 					.collect::<Vec<_>>()

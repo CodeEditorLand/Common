@@ -2,9 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - Declares `Benign` (the path substrings an `ENOENT` probe on which is
-//!   benign noise), `Ignore` (the default ignored-path patterns Air's watcher
-//!   and scanner read), `ToolState` (the home-relative third-party tool state
+//! - Declares `Benign` (the slash-based path substrings an `ENOENT` probe on
+//!   which is benign noise, matched after normalising the incoming path to
+//!   `/`), `Ignore` (the default ignored-path patterns Air's watcher and
+//!   scanner read), `ToolState` (the home-relative third-party tool state
 //!   roots a read or stat may touch), `ToolInstall` (the tool install-root rows
 //!   Mountain's NodeResolver probes) and `Terminal` (the terminal shell and
 //!   profile policy tables Mountain's terminal handlers read).

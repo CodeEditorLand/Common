@@ -28,7 +28,8 @@
 //!   distinct spellings of the same transport are not normalised.
 //! - `Unregister` does not disconnect the transport; it drops the registry's
 //!   `Arc`.
-//! - `List`/`GetAllMetrics`/`GetHealthStatus` order is `HashMap` order.
+//! - `GetAllMetrics`/`GetHealthStatus` return `HashMap`s whose iteration order
+//!   is unspecified.
 
 use std::{collections::HashMap, sync::Arc, time::Duration};
 
@@ -222,9 +223,13 @@ impl Struct {
 		self.Transports.get(Name).cloned()
 	}
 
-	/// Lists all registered transport names.
+	/// Lists all registered transport names, sorted.
 	pub fn List(&self) -> Vec<String> {
-		self.Transports.keys().cloned().collect()
+		let mut Names:Vec<String> = self.Transports.keys().cloned().collect();
+
+		Names.sort();
+
+		Names
 	}
 
 	/// Checks if a transport with the given name is registered.

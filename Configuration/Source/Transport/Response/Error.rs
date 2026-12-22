@@ -7,11 +7,11 @@
 //! - `WithDetail(Key, Value) -> Self`: inserts one key-value pair into
 //!   `Details`.
 //! - `Display` renders the message, the debug form of `Code`, and every detail
-//!   pair as `key=value`.
+//!   pair as `key=value`, in ascending key order.
 //!
 //! ## Limits
 //!
-//! - `Details` serializes and displays in `HashMap` iteration order.
+//! - `Details` serializes in `HashMap` iteration order.
 //! - Nothing at this level: it is a plain data type; the transport owns
 //!   classifying failures into codes.
 
@@ -60,11 +60,13 @@ impl std::fmt::Display for Struct {
 		write!(Formatter, "{} (code: {:?})", self.Message, self.Code)?;
 
 		if !self.Details.is_empty() {
-			let DetailsString:Vec<String> = self
+			let mut DetailsString:Vec<String> = self
 				.Details
 				.iter()
 				.map(|(Key, Value)| format!("{}={}", Key, Value))
 				.collect();
+
+			DetailsString.sort();
 
 			write!(Formatter, " [{}]", DetailsString.join(", "))?;
 		}

@@ -36,7 +36,9 @@
 //!   (`Scan_Text`, `Deps_Of`, `Facades_Of`) for a variant gate whose `Report`
 //!   signature differs.
 //! - `Named_Files(Dir, Names, Out)` and `Rust_Files(Dir, Out)`: recursive file
-//!   collectors shared by the Element boundary gates.
+//!   collectors shared by the Element boundary gates; `Rust_Files` appends in
+//!   sorted path order and `Named_Files` reports `/`-normalised paths so a
+//!   report row is identical on every OS.
 //! - `MUST NOT` read a source key to decide.
 //!
 //! ## Limits
@@ -381,22 +383,34 @@ pub fn Facades_Of(Text:&str) -> Vec<(usize, String)> {
 	Out
 }
 
+/// Normalises path separators to `/` so report rows are identical on every OS.
+fn Slash(Text:&str) -> String { Text.replace('\\', "/") }
+
 /// Collects every `*.rs` under `Dir`, sorted.
 pub fn Rust_Files(Dir:&Path, Out:&mut Vec<PathBuf>) {
 	let Ok(Entries) = std::fs::read_dir(Dir) else {
 		return;
 	};
 
-	for Entry in Entries.flatten() {
-		let Path = Entry.path();
+	let mut Paths:Vec<PathBuf> =
+		Entries.flatten().map(|Entry| Entry.path()).collect();
 
+	Paths.sort();
+
+	let mut Found:Vec<PathBuf> = Vec::new();
+
+	for Path in Paths {
 		if Path.is_dir() {
-			Rust_Files(&Path, Out);
+			Rust_Files(&Path, &mut Found);
 		} else if Path.extension().and_then(|Item| Item.to_str()) == Some("rs")
 		{
-			Out.push(Path);
+			Found.push(Path);
 		}
 	}
+
+	Found.sort();
+
+	Out.extend(Found);
 }
 
 /// Collects files under `Dir` whose file name is one of `Names`.
@@ -422,7 +436,7 @@ pub fn Named_Files(Dir:&Path, Names:&[&str], Out:&mut Vec<String>) {
 				.to_string()
 				.as_str(),
 		) {
-			Out.push(Path.display().to_string());
+			Out.push(Slash(&Path.to_string_lossy()));
 		}
 	}
 }
@@ -480,7 +494,9 @@ pub fn Report_With(Root:&Path, Silent_Scan:bool) -> Result<Summary, String> {
 		for (Line, Token) in Scan_Text(&Text) {
 			Summary.Forbidden_Refs.push(format!(
 				"{}:{}: {}",
-				Path.strip_prefix(Root).unwrap_or(Path).display().to_string(),
+				Slash(
+					&Path.strip_prefix(Root).unwrap_or(Path).to_string_lossy()
+				),
 				Line,
 				Token
 			));
@@ -492,8 +508,9 @@ pub fn Report_With(Root:&Path, Silent_Scan:bool) -> Result<Summary, String> {
 			.and_then(|Rest| Rest.to_str())
 			.is_some_and(|Rest| Rest.starts_with("Source"))
 		{
-			let Relative =
-				Path.strip_prefix(Root).unwrap_or(Path).display().to_string();
+			let Relative = Slash(
+				&Path.strip_prefix(Root).unwrap_or(Path).to_string_lossy(),
+			);
 
 			for (Line, Text) in Facades_Of(&Text) {
 				Summary

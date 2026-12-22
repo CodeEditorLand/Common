@@ -15,8 +15,12 @@ if [ -z "$RestBinary" ]; then
 		RestBinary="Rest"
 	elif [ -x ../../Target/debug/Rest ]; then
 		RestBinary="../../Target/debug/Rest"
+	elif [ -x ../../Target/debug/Rest.exe ]; then
+		RestBinary="../../Target/debug/Rest.exe"
 	elif [ -x ../../Target/release/Rest ]; then
 		RestBinary="../../Target/release/Rest"
+	elif [ -x ../../Target/release/Rest.exe ]; then
+		RestBinary="../../Target/release/Rest.exe"
 	fi
 fi
 
