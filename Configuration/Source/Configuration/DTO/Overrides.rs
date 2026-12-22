@@ -17,7 +17,6 @@
 //!   provider owns resolution.
 
 use serde::{Deserialize, Serialize};
-
 use serde_json::Value;
 
 /// A serializable struct for specifying overrides when retrieving or inspecting
@@ -27,7 +26,6 @@ use serde_json::Value;
 #[derive(Serialize, Deserialize, Debug, Clone, Default)]
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
-
 	/// The resource URI to which the configuration should be scoped.
 	/// This is used to resolve resource-specific and folder-specific settings.
 	/// The value is a serialized `URIComponents` DTO.
