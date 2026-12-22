@@ -3,7 +3,7 @@
 //! ## Contract
 //!
 //! - Schema index: declares the `Storage` namespace and its `GetItem`,
-//!   `Provider` and `SetItem` children only.
+//!   `Provider`, `SetItem` and `DTO` children only.
 //! - `MUST NOT` define items here; each child owns its effect or contract and
 //!   its refusals.
 //!
@@ -15,6 +15,9 @@
 
 /// Effect constructor for retrieving a single storage item by key.
 pub mod GetItem;
+
+/// Storage-change and entry DTOs.
+pub mod DTO;
 
 /// Trait for persistent key-value storage for extensions (Memento API).
 pub mod Provider;

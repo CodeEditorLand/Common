@@ -14,6 +14,11 @@
 //!   defaulting to `Ok(None)` so an implementation that does not wire a
 //!   provider family still satisfies the contract; an implementation that
 //!   supports the family overrides the method.
+//! - `ProvideInlineEdits` and `ProvideMappedEdits` are provided methods
+//!   defaulting to `Ok(None)`; `Match`, `ComputeFullSyntaxHighlighting`,
+//!   `CreateLanguageStatusItem`, `UpdateLanguageStatusItem`,
+//!   `DisposeLanguageStatusItem` and `GetLanguageStatusItems` default to
+//!   honest empty/absent answers or `Common::Enum::NotImplemented`.
 //! - `RegisterProvider(...) -> Result<u32, Common::Enum>`: registers one
 //!   provider and returns its unique handle; `UnregisterProvider(Handle) ->
 //!   Result<(), Common::Enum>` removes that registration.
@@ -42,9 +47,11 @@ use super::DTO::{
 	CompletionContext,
 	CompletionList,
 	HoverResult,
+	LanguageStatusItem,
 	Location,
 	Position,
 	ProviderType,
+	SyntaxHighlighting,
 	TextEdit,
 };
 use crate::{Environment, Error::Common};
@@ -716,4 +723,183 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		OptionsDTO:Value,
 	) -> Result<Option<Vec<TextEdit::Struct>>, Common::Enum>;
+
+	/// Provides inline edits for the range at `DocumentURI`.
+	///
+	/// Defaults to `Ok(None)` when the implementation does not wire an
+	/// inline-edit provider.
+	async fn ProvideInlineEdits(
+		&self,
+
+		DocumentURI:Url,
+
+		// Range DTO
+		RangeDTO:Value,
+
+		// InlineEditContext DTO
+		ContextDTO:Value,
+	) -> Result<Option<Value /* InlineEditDTO */>, Common::Enum> {
+		let _ = (DocumentURI, RangeDTO, ContextDTO);
+
+		Ok(None)
+	}
+
+	/// Provides mapped edits for `CodeBlocks` in the document at
+	/// `DocumentURI`.
+	///
+	/// Defaults to `Ok(None)` when the implementation does not wire a
+	/// mapped-edits provider.
+	async fn ProvideMappedEdits(
+		&self,
+
+		DocumentURI:Url,
+
+		CodeBlocks:Vec<String>,
+
+		// MappedEditsContext DTO
+		ContextDTO:Value,
+	) -> Result<Option<Value /* WorkSpaceEditDTO */>, Common::Enum> {
+		let _ = (DocumentURI, CodeBlocks, ContextDTO);
+
+		Ok(None)
+	}
+
+	/// Returns the match score of `SelectorDTO` against the document at
+	/// `URI` with `LanguageID` (`languages.match`).
+	///
+	/// Defaults to `0` (no match) when the implementation does not wire
+	/// selector matching.
+	async fn Match(
+		&self,
+
+		SelectorDTO:Value,
+
+		URI:Url,
+
+		LanguageID:String,
+	) -> Result<u32, Common::Enum> {
+		let _ = (SelectorDTO, URI, LanguageID);
+
+		Ok(0)
+	}
+
+	/// Computes full-document syntax highlighting for `Source` as
+	/// `LanguageID` (`languages.computeFullSyntaxHighlighting`).
+	///
+	/// Defaults to an honest `NotImplemented` refusal when the implementation
+	/// does not wire syntax highlighting.
+	async fn ComputeFullSyntaxHighlighting(
+		&self,
+
+		Source:String,
+
+		LanguageID:String,
+	) -> Result<SyntaxHighlighting::Struct, Common::Enum> {
+		let _ = (Source, LanguageID);
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"LanguageFeature::ComputeFullSyntaxHighlighting"
+				.to_string(),
+		})
+	}
+
+	/// Creates a language status item and returns its handle.
+	///
+	/// Defaults to an honest `NotImplemented` refusal when the implementation
+	/// does not wire language status items.
+	async fn CreateLanguageStatusItem(
+		&self,
+
+		ID:String,
+
+		SelectorDTO:Value,
+	) -> Result<u32, Common::Enum> {
+		let _ = (ID, SelectorDTO);
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"LanguageFeature::CreateLanguageStatusItem".to_string(),
+		})
+	}
+
+	/// Updates the language status item identified by `Handle`.
+	///
+	/// Defaults to an honest `NotImplemented` refusal when the implementation
+	/// does not wire language status items.
+	async fn UpdateLanguageStatusItem(
+		&self,
+
+		Handle:u32,
+
+		Item:LanguageStatusItem::Struct,
+	) -> Result<(), Common::Enum> {
+		let _ = (Handle, Item);
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"LanguageFeature::UpdateLanguageStatusItem".to_string(),
+		})
+	}
+
+	/// Disposes the language status item identified by `Handle`.
+	///
+	/// Defaults to an honest `NotImplemented` refusal when the implementation
+	/// does not wire language status items.
+	async fn DisposeLanguageStatusItem(
+		&self,
+
+		Handle:u32,
+	) -> Result<(), Common::Enum> {
+		let _ = Handle;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"LanguageFeature::DisposeLanguageStatusItem".to_string(),
+		})
+	}
+
+	/// Returns every language status item.
+	async fn GetLanguageStatusItems(
+		&self,
+	) -> Result<Vec<LanguageStatusItem::Struct>, Common::Enum> {
+		Ok(Vec::new())
+	}
+
+	/// Subscribes to language status item changes for `ListenerHandle`.
+	async fn OnDidChangeLanguageStatus(
+		&self,
+
+		ListenerHandle:u32,
+	) -> Result<(), Common::Enum> {
+		let _ = ListenerHandle;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"LanguageFeature::OnDidChangeLanguageStatus".to_string(),
+		})
+	}
+
+	/// Subscribes to `languages.onDidChangeSyntaxHighlighting` for
+	/// `ListenerHandle`.
+	async fn OnDidChangeSyntaxHighlighting(
+		&self,
+
+		ListenerHandle:u32,
+	) -> Result<(), Common::Enum> {
+		let _ = ListenerHandle;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"LanguageFeature::OnDidChangeSyntaxHighlighting"
+				.to_string(),
+		})
+	}
+
+	/// Subscribes to language registration changes for `ListenerHandle`.
+	async fn OnDidChangeLanguages(
+		&self,
+
+		ListenerHandle:u32,
+	) -> Result<(), Common::Enum> {
+		let _ = ListenerHandle;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"LanguageFeature::OnDidChangeLanguages".to_string(),
+		})
+	}
 }

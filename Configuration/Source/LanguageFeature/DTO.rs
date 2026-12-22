@@ -28,6 +28,9 @@ pub mod MarkdownString;
 /// DTO for a source-code location (URI + range).
 pub mod Location;
 
+/// DTO for a language status item.
+pub mod LanguageStatusItem;
+
 /// DTO for a zero-based position in a document.
 pub mod Position;
 
@@ -39,3 +42,6 @@ pub mod Range;
 
 /// DTO for a single text edit (range + replacement text).
 pub mod TextEdit;
+
+/// DTOs for full-document syntax highlighting.
+pub mod SyntaxHighlighting;

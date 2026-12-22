@@ -14,6 +14,11 @@
 //!   `RegisterDebugVisualizationTreeProvider` and `Evaluate` default to
 //!   `Common::Enum::NotImplemented` so an implementation that does not wire
 //!   the extended debug surface still satisfies the contract.
+//! - `ResolveDebugConfiguration`, `ProvideDebugConfigurations`,
+//!   `OnDidChangeBreakpoints`, `OnDidStartDebugSession`,
+//!   `OnDidTerminateDebugSession`, `OnDidChangeActiveDebugSession` and
+//!   `OnDidReceiveDebugSessionCustomEvent` are provided methods with honest
+//!   empty/absent defaults or `Common::Enum::NotImplemented`.
 //! - `MUST NOT` name a concrete adapter: the contract depends only on
 //!   `Environment::Trait` (mechanism: trait bound).
 //! - Refuses a failed debug operation with `Common::Enum` (mechanism:
@@ -296,5 +301,105 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	/// Returns the active debug console state, or `None`.
 	async fn GetActiveDebugConsole(&self) -> Result<Option<Value>, Common::Enum> {
 		Ok(None)
+	}
+
+	/// Resolves a debug configuration before a session starts.
+	///
+	/// Defaults to `Ok(None)` when the implementation does not wire
+	/// configuration resolution.
+	async fn ResolveDebugConfiguration(
+		&self,
+
+		FolderURI:Option<Url>,
+
+		Configuration:Value,
+	) -> Result<Option<Value>, Common::Enum> {
+		let _ = (FolderURI, Configuration);
+
+		Ok(None)
+	}
+
+	/// Returns the debug configurations contributed for `DebugType`.
+	///
+	/// Defaults to an empty list when the implementation does not wire
+	/// configuration providers.
+	async fn ProvideDebugConfigurations(
+		&self,
+
+		DebugType:String,
+
+		FolderURI:Option<Url>,
+	) -> Result<Vec<Value>, Common::Enum> {
+		let _ = (DebugType, FolderURI);
+
+		Ok(Vec::new())
+	}
+
+	/// Subscribes to `debug.onDidChangeBreakpoints` for `ListenerHandle`.
+	async fn OnDidChangeBreakpoints(
+		&self,
+
+		ListenerHandle:u32,
+	) -> Result<(), Common::Enum> {
+		let _ = ListenerHandle;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Debug::OnDidChangeBreakpoints".to_string(),
+		})
+	}
+
+	/// Subscribes to `debug.onDidStartDebugSession` for `ListenerHandle`.
+	async fn OnDidStartDebugSession(
+		&self,
+
+		ListenerHandle:u32,
+	) -> Result<(), Common::Enum> {
+		let _ = ListenerHandle;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Debug::OnDidStartDebugSession".to_string(),
+		})
+	}
+
+	/// Subscribes to `debug.onDidTerminateDebugSession` for `ListenerHandle`.
+	async fn OnDidTerminateDebugSession(
+		&self,
+
+		ListenerHandle:u32,
+	) -> Result<(), Common::Enum> {
+		let _ = ListenerHandle;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Debug::OnDidTerminateDebugSession".to_string(),
+		})
+	}
+
+	/// Subscribes to `debug.onDidChangeActiveDebugSession` for
+	/// `ListenerHandle`.
+	async fn OnDidChangeActiveDebugSession(
+		&self,
+
+		ListenerHandle:u32,
+	) -> Result<(), Common::Enum> {
+		let _ = ListenerHandle;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Debug::OnDidChangeActiveDebugSession".to_string(),
+		})
+	}
+
+	/// Subscribes to `debug.onDidReceiveDebugSessionCustomEvent` for
+	/// `ListenerHandle`.
+	async fn OnDidReceiveDebugSessionCustomEvent(
+		&self,
+
+		ListenerHandle:u32,
+	) -> Result<(), Common::Enum> {
+		let _ = ListenerHandle;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Debug::OnDidReceiveDebugSessionCustomEvent"
+				.to_string(),
+		})
 	}
 }

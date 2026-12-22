@@ -8,6 +8,8 @@
 //! - `CommentAuthorInformation`, `Comment`, `CommentThread` and
 //!   `CommentThreadUpdate`: serializable shapes for the `comments`
 //!   namespace, fields serialised `camelCase`.
+//! - `CommentThreadChangeEvent`: the added, removed and changed threads of one
+//!   `comments.onDidChangeCommentThreads` notification.
 //! - `MUST NOT` renumber the enums: Cocoon reads the discriminants as a wire
 //!   contract (mechanism: `#[repr(u8)]` and fixed assignments).
 //! - Refuses an unknown discriminant on deserialization (mechanism: serde
@@ -154,4 +156,18 @@ pub struct CommentThreadUpdate {
 
 	/// The replacement label.
 	pub Label:Option<String>,
+}
+
+/// The threads added, removed and changed by one comment-thread event.
+#[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct CommentThreadChangeEvent {
+	/// The threads added.
+	pub Added:Vec<CommentThread>,
+
+	/// The threads removed.
+	pub Removed:Vec<CommentThread>,
+
+	/// The threads whose state changed.
+	pub Changed:Vec<CommentThread>,
 }

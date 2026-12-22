@@ -6,6 +6,8 @@
 //!   namespace surface: `GetSession`, `GetAccounts`, `RegisterAuthenticationProvider`,
 //!   `UnregisterAuthenticationProvider`, `CreateSession`, `RemoveSession` and
 //!   `ValidateToken`.
+//! - `GetSessions` and the `OnDidChangeSessions` subscription are provided
+//!   methods with honest empty/`NotImplemented` defaults.
 //! - `MUST` answer `Ok(None)` when no session exists and `Err(Common::Enum)`
 //!   only for a host failure (mechanism: `Result<Option<_>, Common::Enum>`).
 //! - `MUST` identify a session by the host's session identifier and a
@@ -18,8 +20,9 @@
 //!
 //! - Does not own the OAuth flow, token refresh or credential storage: the
 //!   extension host and the host's secret storage own them.
-//! - Does not model `onDidChangeSessions`; session-change notifications cross
-//!   the Sky event channel and the extension host proxy.
+//! - Does not deliver event payloads itself: `OnDidChangeSessions` records a
+//!   listener handle and session-change notifications cross the Sky event
+//!   channel and the extension host proxy.
 //! - Does not validate tokens beyond the host's `ValidateToken` answer.
 
 use async_trait::async_trait;
@@ -102,4 +105,33 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		Token:String,
 	) -> Result<Value, Common::Enum>;
+
+	/// Returns every session for `ProviderID` matching `Scopes`.
+	async fn GetSessions(
+		&self,
+
+		ProviderID:String,
+
+		Scopes:Vec<String>,
+
+		Options:Option<Value>,
+	) -> Result<Vec<DTO::AuthenticationSession>, Common::Enum> {
+		let _ = (ProviderID, Scopes, Options);
+
+		Ok(Vec::new())
+	}
+
+	/// Subscribes to `authentication.onDidChangeSessions` for
+	/// `ListenerHandle`.
+	async fn OnDidChangeSessions(
+		&self,
+
+		ListenerHandle:u32,
+	) -> Result<(), Common::Enum> {
+		let _ = ListenerHandle;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Authentication::OnDidChangeSessions".to_string(),
+		})
+	}
 }

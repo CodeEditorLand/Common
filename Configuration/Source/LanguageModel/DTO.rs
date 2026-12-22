@@ -8,6 +8,8 @@
 //!   `LanguageModelToolCall`, `LanguageModelToolResult`,
 //!   `McpStdioServerDefinition` and `McpHttpServerDefinition`: serializable
 //!   shapes for the `lm` namespace, fields serialised `camelCase`.
+//! - `LanguageModelToolInformation`, `LanguageModelToolDefinition` and
+//!   `LanguageModelProxy`: the tool-description and model-proxy shapes.
 //! - `MUST NOT` renumber the role enum: Cocoon reads the discriminant as a
 //!   wire contract (mechanism: `#[repr(u8)]` and fixed assignments).
 //! - Refuses an unknown discriminant on deserialization (mechanism: serde
@@ -120,4 +122,73 @@ pub struct McpHttpServerDefinition {
 
 	/// The server's version.
 	pub Version:Option<String>,
+}
+
+/// Information about one registered tool (`lm.tools`).
+#[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct LanguageModelToolInformation {
+	/// The tool's unique name.
+	pub Name:String,
+
+	/// The description passed to the language model.
+	pub Description:String,
+
+	/// The JSON schema for the tool's input.
+	pub InputSchema:Option<Value>,
+
+	/// Tags that roughly describe the tool's capabilities.
+	pub Tags:Vec<String>,
+
+	/// The full reference name used in agent definition files.
+	pub FullReferenceName:Option<String>,
+}
+
+/// A tool registered with its definition (`lm.registerToolDefinition`).
+#[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct LanguageModelToolDefinition {
+	/// The tool's unique name.
+	pub Name:String,
+
+	/// The description passed to the language model.
+	pub Description:String,
+
+	/// The JSON schema for the tool's input.
+	pub InputSchema:Option<Value>,
+
+	/// Tags that roughly describe the tool's capabilities.
+	pub Tags:Vec<String>,
+
+	/// The full reference name used in agent definition files.
+	pub FullReferenceName:Option<String>,
+
+	/// The display name shown for the tool.
+	pub DisplayName:String,
+
+	/// The name users can reference in a prompt.
+	pub ToolReferenceName:Option<String>,
+
+	/// The description shown to users.
+	pub UserDescription:Option<String>,
+
+	/// The icon shown for the tool.
+	pub Icon:Option<Value>,
+
+	/// The model selectors for which the tool is available.
+	pub Models:Vec<Value>,
+
+	/// The toolset the tool belongs to.
+	pub ToolSet:Option<String>,
+}
+
+/// One language-model proxy returned by a proxy provider.
+#[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq, Eq)]
+#[serde(rename_all = "camelCase")]
+pub struct LanguageModelProxy {
+	/// The proxy's URI.
+	pub URI:String,
+
+	/// The proxy's key.
+	pub Key:String,
 }

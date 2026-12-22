@@ -3,6 +3,7 @@
 //! ## Contract
 //!
 //! - Declares `Clear`, `GetAll`, `Manager` and `Set`.
+//! - Declares the `DTO` child owning the diagnostic-collection shapes.
 //! - `MUST NOT` add a second diagnostic store: every effect in this context
 //!   reaches diagnostics through `Manager::Trait` (mechanism: each effect takes
 //!   `Arc<dyn Manager::Trait>`).
@@ -17,6 +18,9 @@
 
 /// Effect constructor for clearing all diagnostics of one owner.
 pub mod Clear;
+
+/// Diagnostic-collection and change-event DTOs.
+pub mod DTO;
 
 /// Effect constructor for retrieving all diagnostics, optionally filtered by
 /// resource URI.

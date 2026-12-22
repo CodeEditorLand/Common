@@ -6,6 +6,8 @@
 //!   `AuthenticationProviderOptions` and `AuthenticationSessionOptions`:
 //!   serializable shapes for the `authentication` namespace, fields
 //!   serialised `camelCase`.
+//! - `AuthenticationSessionChangeEvent`: the added, removed and changed
+//!   sessions of one `authentication.onDidChangeSessions` notification.
 //! - `MUST` keep `Scopes` as the scope strings the provider granted
 //!   (mechanism: `Vec<String>` field).
 //! - `MUST` keep `AccessToken` out of any display or log surface: the DTO is
@@ -72,4 +74,21 @@ pub struct AuthenticationSessionOptions {
 
 	/// Whether to clear the stored session preference.
 	pub ClearSessionPreference:Option<bool>,
+}
+
+/// The sessions added, removed and changed by one authentication event.
+#[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq, Eq)]
+#[serde(rename_all = "camelCase")]
+pub struct AuthenticationSessionChangeEvent {
+	/// The provider whose sessions changed.
+	pub ProviderID:String,
+
+	/// The sessions added.
+	pub Added:Vec<AuthenticationSession>,
+
+	/// The sessions removed.
+	pub Removed:Vec<AuthenticationSession>,
+
+	/// The sessions whose state changed.
+	pub Changed:Vec<AuthenticationSession>,
 }

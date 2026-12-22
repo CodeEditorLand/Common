@@ -31,6 +31,18 @@
 //!   `Register*Provider` family) is declared with honest defaults: absent
 //!   reads return `Ok(None)`/`Ok(Vec::new())` and unwired operations return
 //!   `Common::Enum::NotImplemented`.
+//! - The typed and proposed workspace surface (`GetWorkSpaceFolders`,
+//!   `ResolveWorkSpaceFolder`, `GetTextDiff`, `GetRemoteExecServer`, `Decode`,
+//!   `Encode`, `FindFiles2`, `ApplyEditSequence`, `OnWillSaveTextDocument`,
+//!   `OnWillCreateFiles`, `OnDidCreateFiles`, `OnWillDeleteFiles`,
+//!   `OnDidDeleteFiles`, `OnWillRenameFiles`, `OnDidRenameFiles`,
+//!   `OnDidChangeWorkspaceFolders` and `OnDidGrantWorkspaceTrust`) is declared
+//!   with honest defaults: absent reads return `Ok(None)`/`Ok(Vec::new())`,
+//!   `GetWorkSpaceFolders` and `ResolveWorkSpaceFolder` derive typed DTOs from
+//!   the tuple methods, and unwired operations return
+//!   `Common::Enum::NotImplemented`.
+//! - `InvokeFileSearchProvider`, `InvokeTextSearchProvider` and
+//!   `OnDidChangeTunnels` are provided methods with honest defaults.
 //!
 //! ## Limits
 //!
@@ -49,6 +61,7 @@ use async_trait::async_trait;
 use serde_json::Value;
 use url::Url;
 
+use super::DTO;
 use crate::{Environment, Error::Common};
 
 /// The workspace contract for an environment component: folders, name,
@@ -553,6 +566,319 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		Err(Common::Enum::NotImplemented {
 			FeatureName:"Workspace::RegisterAITextSearchProvider".to_string(),
+		})
+	}
+
+	/// Returns every open workspace folder as a typed `DTO::WorkspaceFolder`.
+	///
+	/// Defaults to mapping `GetWorkSpaceFoldersInfo` so an implementation
+	/// that only wires the tuple method still answers the typed surface.
+	async fn GetWorkSpaceFolders(
+		&self,
+	) -> Result<Vec<DTO::WorkspaceFolder>, Common::Enum> {
+		Ok(self
+			.GetWorkSpaceFoldersInfo()
+			.await?
+			.into_iter()
+			.map(|(URI, Name, Index)| DTO::WorkspaceFolder {
+				URI,
+				Name,
+				Index,
+			})
+			.collect())
+	}
+
+	/// Resolves the typed workspace folder containing `URI`, or `None`.
+	///
+	/// Defaults to mapping `GetWorkSpaceFolderInfo`.
+	async fn ResolveWorkSpaceFolder(
+		&self,
+
+		URI:Url,
+	) -> Result<Option<DTO::WorkspaceFolder>, Common::Enum> {
+		Ok(self
+			.GetWorkSpaceFolderInfo(URI)
+			.await?
+			.map(|(URI, Name, Index)| DTO::WorkspaceFolder {
+				URI,
+				Name,
+				Index,
+			}))
+	}
+
+	/// Computes the line- and character-level diff between two documents.
+	///
+	/// Defaults to an honest `NotImplemented` refusal when the implementation
+	/// does not wire text diffing.
+	async fn GetTextDiff(
+		&self,
+
+		OriginalURI:Url,
+
+		ModifiedURI:Url,
+
+		Options:Option<DTO::TextDiffOptions>,
+	) -> Result<DTO::TextDiffResponse, Common::Enum> {
+		let _ = (OriginalURI, ModifiedURI, Options);
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Workspace::GetTextDiff".to_string(),
+		})
+	}
+
+	/// Returns the exec server for `Authority`, or `None` when local.
+	async fn GetRemoteExecServer(
+		&self,
+
+		Authority:String,
+	) -> Result<Option<DTO::RemoteExecServer>, Common::Enum> {
+		let _ = Authority;
+
+		Ok(None)
+	}
+
+	/// Decodes `Content` bytes into text using the host's encoding settings.
+	///
+	/// Defaults to an honest `NotImplemented` refusal when the implementation
+	/// does not wire text decoding.
+	async fn Decode(
+		&self,
+
+		Content:Value,
+
+		Options:Option<Value>,
+	) -> Result<String, Common::Enum> {
+		let _ = (Content, Options);
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Workspace::Decode".to_string(),
+		})
+	}
+
+	/// Encodes `Content` into bytes using the host's encoding settings.
+	///
+	/// Defaults to an honest `NotImplemented` refusal when the implementation
+	/// does not wire text encoding.
+	async fn Encode(
+		&self,
+
+		Content:String,
+
+		Options:Option<Value>,
+	) -> Result<Value, Common::Enum> {
+		let _ = (Content, Options);
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Workspace::Encode".to_string(),
+		})
+	}
+
+	/// Finds files matching several glob patterns with `findFiles2` options.
+	///
+	/// Defaults to an honest `NotImplemented` refusal when the implementation
+	/// does not wire the extended search.
+	async fn FindFiles2(
+		&self,
+
+		Patterns:Vec<Value>,
+
+		Options:Option<DTO::FindFiles2Options>,
+	) -> Result<Vec<Url>, Common::Enum> {
+		let _ = (Patterns, Options);
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Workspace::FindFiles2".to_string(),
+		})
+	}
+
+	/// Atomically applies a sequence of workspace edits.
+	///
+	/// Defaults to an honest `NotImplemented` refusal when the implementation
+	/// does not wire sequenced edits.
+	async fn ApplyEditSequence(
+		&self,
+
+		Steps:Vec<DTO::WorkspaceEditUndoStep>,
+	) -> Result<bool, Common::Enum> {
+		let _ = Steps;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Workspace::ApplyEditSequence".to_string(),
+		})
+	}
+
+	/// Subscribes to `workspace.onWillSaveTextDocument` for `ListenerHandle`.
+	///
+	/// Defaults to an honest `NotImplemented` refusal when the implementation
+	/// does not wire document-save events.
+	async fn OnWillSaveTextDocument(
+		&self,
+
+		ListenerHandle:u32,
+	) -> Result<(), Common::Enum> {
+		let _ = ListenerHandle;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Workspace::OnWillSaveTextDocument".to_string(),
+		})
+	}
+
+	/// Subscribes to `workspace.onWillCreateFiles` for `ListenerHandle`.
+	async fn OnWillCreateFiles(
+		&self,
+
+		ListenerHandle:u32,
+	) -> Result<(), Common::Enum> {
+		let _ = ListenerHandle;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Workspace::OnWillCreateFiles".to_string(),
+		})
+	}
+
+	/// Subscribes to `workspace.onDidCreateFiles` for `ListenerHandle`.
+	async fn OnDidCreateFiles(
+		&self,
+
+		ListenerHandle:u32,
+	) -> Result<(), Common::Enum> {
+		let _ = ListenerHandle;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Workspace::OnDidCreateFiles".to_string(),
+		})
+	}
+
+	/// Subscribes to `workspace.onWillDeleteFiles` for `ListenerHandle`.
+	async fn OnWillDeleteFiles(
+		&self,
+
+		ListenerHandle:u32,
+	) -> Result<(), Common::Enum> {
+		let _ = ListenerHandle;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Workspace::OnWillDeleteFiles".to_string(),
+		})
+	}
+
+	/// Subscribes to `workspace.onDidDeleteFiles` for `ListenerHandle`.
+	async fn OnDidDeleteFiles(
+		&self,
+
+		ListenerHandle:u32,
+	) -> Result<(), Common::Enum> {
+		let _ = ListenerHandle;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Workspace::OnDidDeleteFiles".to_string(),
+		})
+	}
+
+	/// Subscribes to `workspace.onWillRenameFiles` for `ListenerHandle`.
+	async fn OnWillRenameFiles(
+		&self,
+
+		ListenerHandle:u32,
+	) -> Result<(), Common::Enum> {
+		let _ = ListenerHandle;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Workspace::OnWillRenameFiles".to_string(),
+		})
+	}
+
+	/// Subscribes to `workspace.onDidRenameFiles` for `ListenerHandle`.
+	async fn OnDidRenameFiles(
+		&self,
+
+		ListenerHandle:u32,
+	) -> Result<(), Common::Enum> {
+		let _ = ListenerHandle;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Workspace::OnDidRenameFiles".to_string(),
+		})
+	}
+
+	/// Subscribes to `workspace.onDidChangeWorkspaceFolders` for
+	/// `ListenerHandle`.
+	async fn OnDidChangeWorkspaceFolders(
+		&self,
+
+		ListenerHandle:u32,
+	) -> Result<(), Common::Enum> {
+		let _ = ListenerHandle;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Workspace::OnDidChangeWorkspaceFolders".to_string(),
+		})
+	}
+
+	/// Subscribes to `workspace.onDidGrantWorkspaceTrust` for
+	/// `ListenerHandle`.
+	async fn OnDidGrantWorkspaceTrust(
+		&self,
+
+		ListenerHandle:u32,
+	) -> Result<(), Common::Enum> {
+		let _ = ListenerHandle;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Workspace::OnDidGrantWorkspaceTrust".to_string(),
+		})
+	}
+
+	/// Invokes the file-search provider registered for `Scheme`.
+	///
+	/// Defaults to an honest `NotImplemented` refusal when the implementation
+	/// does not wire file-search providers.
+	async fn InvokeFileSearchProvider(
+		&self,
+
+		Scheme:String,
+
+		Query:DTO::FileSearchQuery,
+
+		Options:DTO::FileSearchOptions,
+	) -> Result<Vec<Url>, Common::Enum> {
+		let _ = (Scheme, Query, Options);
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Workspace::InvokeFileSearchProvider".to_string(),
+		})
+	}
+
+	/// Invokes the text-search provider registered for `Scheme`.
+	///
+	/// Defaults to an honest `NotImplemented` refusal when the implementation
+	/// does not wire text-search providers.
+	async fn InvokeTextSearchProvider(
+		&self,
+
+		Scheme:String,
+
+		Query:DTO::TextSearchQuery,
+
+		Options:DTO::TextSearchOptions,
+	) -> Result<Value, Common::Enum> {
+		let _ = (Scheme, Query, Options);
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Workspace::InvokeTextSearchProvider".to_string(),
+		})
+	}
+
+	/// Subscribes to tunnel changes for `ListenerHandle`.
+	async fn OnDidChangeTunnels(
+		&self,
+
+		ListenerHandle:u32,
+	) -> Result<(), Common::Enum> {
+		let _ = ListenerHandle;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Workspace::OnDidChangeTunnels".to_string(),
 		})
 	}
 }

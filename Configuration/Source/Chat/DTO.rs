@@ -7,6 +7,13 @@
 //! - `ChatParticipant`, `ChatSessionItem`, `ChatSession`, `ChatRequest`,
 //!   `ChatResponse` and `ChatDebugEvent`: serializable shapes for the `chat`
 //!   namespace, fields serialised `camelCase`.
+//! - `ChatResource`, `ChatCustomAgent`, `ChatInstruction`, `ChatSkill`,
+//!   `ChatSlashCommand`, `ChatHook` and `ChatPlugin`: the chat-resource
+//!   shapes returned by the `chat.get*` queries.
+//! - `ChatQuotaSnapshot`, `ChatRateLimitSnapshot`, `ChatQuotaSnapshots`,
+//!   `ChatStatusItem`, `RemoteAgentHost`, `ChatMappedEditsRequest` and
+//!   `ChatMappedEditsResult`: the quota, status-item, remote-agent-host and
+//!   mapped-edits shapes.
 //! - `MUST NOT` renumber the enums: Cocoon reads the discriminants as a wire
 //!   contract (mechanism: `#[repr(u8)]` and fixed assignments).
 //! - Refuses an unknown discriminant on deserialization (mechanism: serde
@@ -137,4 +144,333 @@ pub struct ChatDebugEvent {
 
 	/// The event's payload.
 	pub Data:Option<Value>,
+}
+
+/// A chat-related resource (`ChatResource`).
+#[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct ChatResource {
+	/// The URI of the resource file.
+	pub URI:String,
+
+	/// Optional `when` condition for offering the resource.
+	pub When:Option<String>,
+
+	/// Session types for which the resource is offered.
+	pub SessionTypes:Vec<String>,
+}
+
+/// A custom chat agent resource.
+#[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct ChatCustomAgent {
+	/// The URI of the agent file.
+	pub URI:String,
+
+	/// The display name.
+	pub Name:String,
+
+	/// Optional description.
+	pub Description:Option<String>,
+
+	/// Where the resource was loaded from (`local`, `user`, `extension`,
+	/// `plugin`, `builtin`).
+	pub Source:String,
+
+	/// Session types for which the agent is offered.
+	pub SessionTypes:Vec<String>,
+
+	/// The contributing extension identifier when `Source` is `extension`.
+	pub ExtensionID:Option<String>,
+
+	/// The contributing plugin URI when `Source` is `plugin`.
+	pub PluginURI:Option<String>,
+
+	/// Optional hint describing accepted arguments.
+	pub ArgumentHint:Option<String>,
+
+	/// Optional tool restrictions.
+	pub Tools:Vec<String>,
+
+	/// Optional model preferences.
+	pub Model:Vec<String>,
+
+	/// Whether the agent is shown as invocable.
+	pub UserInvocable:bool,
+
+	/// Whether the agent is excluded from model invocation.
+	pub DisableModelInvocation:bool,
+
+	/// Whether the agent is enabled.
+	pub Enabled:bool,
+}
+
+/// An instruction file resource.
+#[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct ChatInstruction {
+	/// The URI of the instruction file.
+	pub URI:String,
+
+	/// The display name.
+	pub Name:String,
+
+	/// Optional description.
+	pub Description:Option<String>,
+
+	/// Where the resource was loaded from.
+	pub Source:String,
+
+	/// Session types for which the instruction is offered.
+	pub SessionTypes:Vec<String>,
+
+	/// The contributing extension identifier when `Source` is `extension`.
+	pub ExtensionID:Option<String>,
+
+	/// The contributing plugin URI when `Source` is `plugin`.
+	pub PluginURI:Option<String>,
+
+	/// The optional apply pattern.
+	pub Pattern:Option<String>,
+}
+
+/// A skill resource.
+#[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct ChatSkill {
+	/// The URI of the skill file.
+	pub URI:String,
+
+	/// The display name.
+	pub Name:String,
+
+	/// Optional description.
+	pub Description:Option<String>,
+
+	/// Where the resource was loaded from.
+	pub Source:String,
+
+	/// Session types for which the skill is offered.
+	pub SessionTypes:Vec<String>,
+
+	/// The contributing extension identifier when `Source` is `extension`.
+	pub ExtensionID:Option<String>,
+
+	/// The contributing plugin URI when `Source` is `plugin`.
+	pub PluginURI:Option<String>,
+
+	/// Whether the skill is shown as invocable.
+	pub UserInvocable:Option<bool>,
+
+	/// Whether the skill is excluded from model invocation.
+	pub DisableModelInvocation:bool,
+}
+
+/// A slash-command resource.
+#[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct ChatSlashCommand {
+	/// The URI of the resource file.
+	pub URI:String,
+
+	/// The display name.
+	pub Name:String,
+
+	/// Optional description.
+	pub Description:Option<String>,
+
+	/// Where the resource was loaded from.
+	pub Source:String,
+
+	/// Session types for which the command is offered.
+	pub SessionTypes:Vec<String>,
+
+	/// The contributing extension identifier when `Source` is `extension`.
+	pub ExtensionID:Option<String>,
+
+	/// The contributing plugin URI when `Source` is `plugin`.
+	pub PluginURI:Option<String>,
+
+	/// Optional hint describing accepted arguments.
+	pub ArgumentHint:Option<String>,
+
+	/// Whether the command is shown as invocable.
+	pub UserInvocable:Option<bool>,
+}
+
+/// A hook configuration resource.
+#[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct ChatHook {
+	/// The URI of the hook configuration file.
+	pub URI:String,
+
+	/// Session types for which the hook is offered.
+	pub SessionTypes:Vec<String>,
+
+	/// Where the resource was loaded from.
+	pub Source:String,
+
+	/// The contributing extension identifier when `Source` is `extension`.
+	pub ExtensionID:Option<String>,
+
+	/// The contributing plugin URI when `Source` is `plugin`.
+	pub PluginURI:Option<String>,
+}
+
+/// An agent plugin resource.
+#[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct ChatPlugin {
+	/// The plugin's URI.
+	pub URI:String,
+
+	/// Session types for which the plugin is offered.
+	pub SessionTypes:Vec<String>,
+}
+
+/// One category's quota snapshot.
+#[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct ChatQuotaSnapshot {
+	/// The percentage of quota remaining.
+	pub PercentRemaining:f64,
+
+	/// Whether the quota is unlimited.
+	pub Unlimited:bool,
+
+	/// Whether the category has a quota.
+	pub HasQuota:Option<bool>,
+
+	/// The reset timestamp, when one is known.
+	pub ResetAt:Option<u64>,
+
+	/// Whether usage-based billing is active.
+	pub UsageBasedBilling:Option<bool>,
+
+	/// The entitlement amount, when known.
+	pub Entitlement:Option<f64>,
+
+	/// The remaining quota, when known.
+	pub QuotaRemaining:Option<f64>,
+}
+
+/// One category's rate-limit snapshot.
+#[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct ChatRateLimitSnapshot {
+	/// The percentage remaining.
+	pub PercentRemaining:f64,
+
+	/// Whether the rate limit is unlimited.
+	pub Unlimited:bool,
+
+	/// The reset date, when one is known.
+	pub ResetDate:Option<String>,
+}
+
+/// The quota snapshot data covering all categories.
+#[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct ChatQuotaSnapshots {
+	/// The reset date, when one is known.
+	pub ResetDate:Option<String>,
+
+	/// Whether the reset date carries a time component.
+	pub ResetDateHasTime:Option<bool>,
+
+	/// Whether usage-based billing is active.
+	pub UsageBasedBilling:Option<bool>,
+
+	/// Whether the plan can be upgraded.
+	pub CanUpgradePlan:Option<bool>,
+
+	/// The chat quota snapshot.
+	pub Chat:Option<ChatQuotaSnapshot>,
+
+	/// The completions quota snapshot.
+	pub Completions:Option<ChatQuotaSnapshot>,
+
+	/// The premium-chat quota snapshot.
+	pub PremiumChat:Option<ChatQuotaSnapshot>,
+
+	/// Whether additional usage is enabled.
+	pub AdditionalUsageEnabled:Option<bool>,
+
+	/// The additional usage count.
+	pub AdditionalUsageCount:Option<u32>,
+
+	/// The session rate-limit snapshot.
+	pub SessionRateLimit:Option<ChatRateLimitSnapshot>,
+
+	/// The weekly rate-limit snapshot.
+	pub WeeklyRateLimit:Option<ChatRateLimitSnapshot>,
+}
+
+/// One chat status item.
+#[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct ChatStatusItem {
+	/// The item's identifier.
+	pub ID:String,
+
+	/// The text shown for the item.
+	pub Text:Option<String>,
+
+	/// Optional human-readable details.
+	pub Detail:Option<String>,
+
+	/// Whether the item is shown as busy.
+	pub Busy:bool,
+
+	/// The item's severity.
+	pub Severity:Option<u8>,
+
+	/// The command invoked when the item is selected.
+	pub Command:Option<Value>,
+
+	/// Accessibility information for the item.
+	pub AccessibilityInformation:Option<Value>,
+}
+
+/// One remote agent host.
+#[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq, Eq)]
+#[serde(rename_all = "camelCase")]
+pub struct RemoteAgentHost {
+	/// The host's display name.
+	pub Name:String,
+
+	/// The host's address (`host:port`, `ws://` or `wss://`).
+	pub Address:String,
+
+	/// The connection token the host requires, when any.
+	pub ConnectionToken:Option<String>,
+}
+
+/// One mapped-edits request.
+#[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct ChatMappedEditsRequest {
+	/// The code blocks to map, each `{ code, resource, markdownBeforeBlock? }`.
+	pub CodeBlocks:Vec<Value>,
+
+	/// The optional location hint.
+	pub Location:Option<String>,
+
+	/// The chat request identifier, when any.
+	pub ChatRequestID:Option<String>,
+
+	/// The chat request model identifier, when any.
+	pub ChatRequestModel:Option<String>,
+
+	/// The chat session identifier, when any.
+	pub ChatSessionID:Option<String>,
+}
+
+/// The result of one mapped-edits request.
+#[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq, Eq)]
+#[serde(rename_all = "camelCase")]
+pub struct ChatMappedEditsResult {
+	/// An error message when the mapping failed.
+	pub ErrorMessage:Option<String>,
 }

@@ -9,6 +9,11 @@
 //!   `RegisterNotebookCellStatusBarItemProvider`,
 //!   `RegisterNotebookKernelSourceActionProvider` and
 //!   `CreateRendererMessaging`.
+//! - `GetNotebookDocuments`, `GetNotebookDocument`, `OnDidOpenNotebookDocument`,
+//!   `OnDidChangeNotebookDocument`, `OnDidSaveNotebookDocument`,
+//!   `OnDidCloseNotebookDocument` and
+//!   `OnDidChangeNotebookCellExecutionState` are provided methods with honest
+//!   empty/absent defaults or `Common::Enum::NotImplemented`.
 //! - `MUST` return the canonical `Url` of an opened notebook and `Ok(false)`
 //!   for a save that did not complete (mechanism: `Result`).
 //! - `MUST` identify a notebook by `Url` and a provider by the handle the
@@ -20,9 +25,8 @@
 //!
 //! - Does not execute cells, own kernel state or serialize notebooks: the
 //!   extension host and the kernel providers own those.
-//! - Does not model notebook events (`onDidOpenNotebookDocument`,
-//!   `onDidChangeNotebookDocument`, `onDidSaveNotebookDocument`,
-//!   `onDidCloseNotebookDocument`); those cross the Sky event channel.
+//! - Does not deliver event payloads itself: the `OnDid*` subscriptions record
+//!   a listener handle and delivery crosses the Sky event channel.
 //! - Does not cover notebook cell execution APIs beyond controller
 //!   registration.
 
@@ -123,4 +127,107 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		RendererID:String,
 	) -> Result<u32, Common::Enum>;
+
+	/// Returns every open notebook document.
+	async fn GetNotebookDocuments(
+		&self,
+	) -> Result<Vec<DTO::NotebookDocument>, Common::Enum> {
+		Ok(Vec::new())
+	}
+
+	/// Returns the notebook document at `URI`, or `None`.
+	async fn GetNotebookDocument(
+		&self,
+
+		URI:Url,
+	) -> Result<Option<DTO::NotebookDocument>, Common::Enum> {
+		let _ = URI;
+
+		Ok(None)
+	}
+
+	/// Subscribes to `notebooks.onDidOpenNotebookDocument` for
+	/// `ListenerHandle`.
+	async fn OnDidOpenNotebookDocument(
+		&self,
+
+		ListenerHandle:u32,
+	) -> Result<(), Common::Enum> {
+		let _ = ListenerHandle;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Notebook::OnDidOpenNotebookDocument".to_string(),
+		})
+	}
+
+	/// Subscribes to `notebooks.onDidChangeNotebookDocument` for
+	/// `ListenerHandle`.
+	async fn OnDidChangeNotebookDocument(
+		&self,
+
+		ListenerHandle:u32,
+	) -> Result<(), Common::Enum> {
+		let _ = ListenerHandle;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Notebook::OnDidChangeNotebookDocument".to_string(),
+		})
+	}
+
+	/// Subscribes to `notebooks.onWillSaveNotebookDocument` for
+	/// `ListenerHandle`.
+	async fn OnWillSaveNotebookDocument(
+		&self,
+
+		ListenerHandle:u32,
+	) -> Result<(), Common::Enum> {
+		let _ = ListenerHandle;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Notebook::OnWillSaveNotebookDocument".to_string(),
+		})
+	}
+
+	/// Subscribes to `notebooks.onDidSaveNotebookDocument` for
+	/// `ListenerHandle`.
+	async fn OnDidSaveNotebookDocument(
+		&self,
+
+		ListenerHandle:u32,
+	) -> Result<(), Common::Enum> {
+		let _ = ListenerHandle;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Notebook::OnDidSaveNotebookDocument".to_string(),
+		})
+	}
+
+	/// Subscribes to `notebooks.onDidCloseNotebookDocument` for
+	/// `ListenerHandle`.
+	async fn OnDidCloseNotebookDocument(
+		&self,
+
+		ListenerHandle:u32,
+	) -> Result<(), Common::Enum> {
+		let _ = ListenerHandle;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Notebook::OnDidCloseNotebookDocument".to_string(),
+		})
+	}
+
+	/// Subscribes to notebook cell execution-state changes for
+	/// `ListenerHandle`.
+	async fn OnDidChangeNotebookCellExecutionState(
+		&self,
+
+		ListenerHandle:u32,
+	) -> Result<(), Common::Enum> {
+		let _ = ListenerHandle;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Notebook::OnDidChangeNotebookCellExecutionState"
+				.to_string(),
+		})
+	}
 }

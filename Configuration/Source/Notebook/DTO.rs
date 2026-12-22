@@ -8,6 +8,7 @@
 //! - `NotebookRange`, `NotebookCellData`, `NotebookData`,
 //!   `NotebookCellOutput` and `NotebookCellOutputItem`: serializable shapes
 //!   for the `notebooks` namespace, fields serialised `camelCase`.
+//! - `NotebookCell` and `NotebookDocument`: the live notebook-document shapes.
 //! - `MUST NOT` renumber the enums: Cocoon reads the discriminants as a wire
 //!   contract (mechanism: `#[repr(u8)]` and fixed assignments).
 //! - Refuses an unknown discriminant on deserialization (mechanism: serde
@@ -123,4 +124,44 @@ pub struct NotebookCellOutputItem {
 
 	/// The output item's data, base64-encoded when binary.
 	pub Value:String,
+}
+
+/// One live notebook cell.
+#[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct NotebookCell {
+	/// The cell's zero-based index.
+	pub Index:u32,
+
+	/// The cell's kind.
+	pub Kind:Option<NotebookCellKind>,
+
+	/// The URI of the cell's backing text document.
+	pub DocumentURI:String,
+
+	/// The cell's metadata.
+	pub Metadata:Option<Value>,
+
+	/// The cell's execution summary.
+	pub ExecutionSummary:Option<Value>,
+}
+
+/// One live notebook document.
+#[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct NotebookDocument {
+	/// The notebook's URI.
+	pub URI:String,
+
+	/// The notebook's type.
+	pub NotebookType:String,
+
+	/// The notebook's version.
+	pub Version:i32,
+
+	/// The notebook's cells.
+	pub Cells:Vec<NotebookCell>,
+
+	/// The notebook's metadata.
+	pub Metadata:Option<Value>,
 }

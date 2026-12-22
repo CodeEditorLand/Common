@@ -7,12 +7,35 @@
 //!   `ShowTextDocument`, `GetActiveTab`, `GetTabs`, `GetTabGroups`,
 //!   `GetWindowState`, `GetActiveColorTheme`, `GetActiveTerminal` and
 //!   `GetTerminals`.
+//! - The live quick-pick / input-box controller surface
+//!   (`CreateQuickPick`, `CreateInputBox`, `UpdateQuickPick`, `UpdateInputBox`,
+//!   `SetQuickPickItems`, `SetQuickPickActiveItems`,
+//!   `SetQuickPickValidationMessage`, `ValidateInputBox`, `ShowQuickInput`,
+//!   `HideQuickInput`, `DisposeQuickInput`, `GetQuickPickSession` and
+//!   `GetInputBoxSession`) is declared with honest defaults: absent reads
+//!   return `Ok(None)` and unwired mutations return
+//!   `Common::Enum::NotImplemented`.
+//! - The proposed browser-tab surface (`GetActiveBrowserTab`,
+//!   `GetBrowserTabs`, `OpenBrowserTab` and `CloseBrowserTab`) is declared
+//!   with honest defaults: absent reads return `Ok(None)`/`Ok(Vec::new())`
+//!   and unwired mutations return `Common::Enum::NotImplemented`.
+//! - The proposed chat-panel, link-presentation, native-handle,
+//!   profile-content-handler and share-provider surfaces are declared with
+//!   honest absent/empty defaults or `Common::Enum::NotImplemented`.
 //! - `MUST` answer `Ok(None)` for an absent active editor, tab, terminal or
 //!   theme and `Err(Common::Enum)` only for a host failure (mechanism:
 //!   `Result<Option<_>, Common::Enum>`).
 //! - `MUST` carry tab input as the `DTO::TabInputKind` discriminant plus an
 //!   opaque `Value` payload, because each input kind has a different payload
 //!   (mechanism: `DTO::Tab`).
+//! - `OnDidChangeActiveTextEditor`, `OnDidChangeVisibleTextEditors`,
+//!   `OnDidChangeTextEditorSelection`, `OnDidChangeTextEditorVisibleRanges`,
+//!   `OnDidChangeTextEditorOptions`, `OnDidChangeTextEditorViewColumn`,
+//!   `OnDidChangeWindowState`, `OnDidChangeActiveColorTheme`,
+//!   `OnDidChangeTabs`, `OnDidChangeTabGroups`, `OnDidChangeActiveTerminal`,
+//!   `OnDidOpenTerminal`, `OnDidCloseTerminal` and
+//!   `OnDidChangeTerminalState` are provided subscriptions defaulting to
+//!   `Common::Enum::NotImplemented`.
 //! - Refuses a failed window operation with `Common::Enum` (mechanism:
 //!   `Result`).
 //!
@@ -20,10 +43,9 @@
 //!
 //! - Does not render the workbench, own tab state or drive the editor model:
 //!   the host and `Sky` own rendering and state.
-//! - Does not model `window.tabGroups.onDidChangeTabs` or
-//!   `onDidChangeTabGroups` events as trait methods; event delivery crosses
-//!   the Sky event channel and the extension host's `MainThreadEditorTabs`
-//!   proxy.
+//! - Does not deliver event payloads itself: the subscription methods record a
+//!   listener handle and event delivery crosses the Sky event channel and the
+//!   extension host's `MainThreadEditorTabs` proxy.
 //! - Does not cover `withProgress`, status-bar items or webview panels: those
 //!   live in `Output`, `StatusBar`, `UserInterface` and `Webview`.
 
@@ -79,4 +101,578 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 	/// Returns every open terminal.
 	async fn GetTerminals(&self) -> Result<Vec<Value>, Common::Enum>;
+
+	/// Creates a live quick-pick controller session and returns its handle.
+	///
+	/// Defaults to an honest `NotImplemented` refusal when the implementation
+	/// does not wire quick-pick sessions.
+	async fn CreateQuickPick(
+		&self,
+
+		Options:Option<Value>,
+	) -> Result<u32, Common::Enum> {
+		let _ = Options;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Window::CreateQuickPick".to_string(),
+		})
+	}
+
+	/// Creates a live input-box controller session and returns its handle.
+	///
+	/// Defaults to an honest `NotImplemented` refusal when the implementation
+	/// does not wire input-box sessions.
+	async fn CreateInputBox(
+		&self,
+
+		Options:Option<Value>,
+	) -> Result<u32, Common::Enum> {
+		let _ = Options;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Window::CreateInputBox".to_string(),
+		})
+	}
+
+	/// Updates the properties of the quick-pick session `SessionID`.
+	///
+	/// Defaults to an honest `NotImplemented` refusal when the implementation
+	/// does not wire quick-pick sessions.
+	async fn UpdateQuickPick(
+		&self,
+
+		SessionID:u32,
+
+		Options:Value,
+	) -> Result<(), Common::Enum> {
+		let _ = (SessionID, Options);
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Window::UpdateQuickPick".to_string(),
+		})
+	}
+
+	/// Updates the properties of the input-box session `SessionID`.
+	///
+	/// Defaults to an honest `NotImplemented` refusal when the implementation
+	/// does not wire input-box sessions.
+	async fn UpdateInputBox(
+		&self,
+
+		SessionID:u32,
+
+		Options:Value,
+	) -> Result<(), Common::Enum> {
+		let _ = (SessionID, Options);
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Window::UpdateInputBox".to_string(),
+		})
+	}
+
+	/// Replaces the item list of the quick-pick session `SessionID`.
+	///
+	/// Defaults to an honest `NotImplemented` refusal when the implementation
+	/// does not wire quick-pick sessions.
+	async fn SetQuickPickItems(
+		&self,
+
+		SessionID:u32,
+
+		Items:Vec<Value>,
+	) -> Result<(), Common::Enum> {
+		let _ = (SessionID, Items);
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Window::SetQuickPickItems".to_string(),
+		})
+	}
+
+	/// Replaces the active items of the quick-pick session `SessionID`.
+	///
+	/// Defaults to an honest `NotImplemented` refusal when the implementation
+	/// does not wire quick-pick sessions.
+	async fn SetQuickPickActiveItems(
+		&self,
+
+		SessionID:u32,
+
+		ActiveItems:Vec<Value>,
+	) -> Result<(), Common::Enum> {
+		let _ = (SessionID, ActiveItems);
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Window::SetQuickPickActiveItems".to_string(),
+		})
+	}
+
+	/// Shows or clears the validation message of the quick-pick session
+	/// `SessionID`.
+	///
+	/// Defaults to an honest `NotImplemented` refusal when the implementation
+	/// does not wire quick-pick sessions.
+	async fn SetQuickPickValidationMessage(
+		&self,
+
+		SessionID:u32,
+
+		Message:Option<String>,
+
+		Severity:Option<u8>,
+	) -> Result<(), Common::Enum> {
+		let _ = (SessionID, Message, Severity);
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Window::SetQuickPickValidationMessage".to_string(),
+		})
+	}
+
+	/// Validates `Value` for the input-box session `SessionID`.
+	///
+	/// Returns the validation message and severity as an opaque value, or
+	/// `None` when the value is valid.
+	///
+	/// Defaults to an honest `NotImplemented` refusal when the implementation
+	/// does not wire input-box validation.
+	async fn ValidateInputBox(
+		&self,
+
+		SessionID:u32,
+
+		Value:String,
+	) -> Result<Option<Value>, Common::Enum> {
+		let _ = (SessionID, Value);
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Window::ValidateInputBox".to_string(),
+		})
+	}
+
+	/// Shows the quick-input session `SessionID`.
+	///
+	/// Defaults to an honest `NotImplemented` refusal when the implementation
+	/// does not wire quick-input sessions.
+	async fn ShowQuickInput(&self, SessionID:u32) -> Result<(), Common::Enum> {
+		let _ = SessionID;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Window::ShowQuickInput".to_string(),
+		})
+	}
+
+	/// Hides the quick-input session `SessionID`.
+	///
+	/// Defaults to an honest `NotImplemented` refusal when the implementation
+	/// does not wire quick-input sessions.
+	async fn HideQuickInput(&self, SessionID:u32) -> Result<(), Common::Enum> {
+		let _ = SessionID;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Window::HideQuickInput".to_string(),
+		})
+	}
+
+	/// Disposes the quick-input session `SessionID`.
+	///
+	/// Defaults to an honest `NotImplemented` refusal when the implementation
+	/// does not wire quick-input sessions.
+	async fn DisposeQuickInput(
+		&self,
+
+		SessionID:u32,
+	) -> Result<(), Common::Enum> {
+		let _ = SessionID;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Window::DisposeQuickInput".to_string(),
+		})
+	}
+
+	/// Returns the current state of the quick-pick session `SessionID`, or
+	/// `None` when the session is unknown.
+	async fn GetQuickPickSession(
+		&self,
+
+		SessionID:u32,
+	) -> Result<Option<DTO::QuickPickSession>, Common::Enum> {
+		let _ = SessionID;
+
+		Ok(None)
+	}
+
+	/// Returns the current state of the input-box session `SessionID`, or
+	/// `None` when the session is unknown.
+	async fn GetInputBoxSession(
+		&self,
+
+		SessionID:u32,
+	) -> Result<Option<DTO::InputBoxSession>, Common::Enum> {
+		let _ = SessionID;
+
+		Ok(None)
+	}
+
+	/// Returns the active browser tab, or `None` when none is active.
+	async fn GetActiveBrowserTab(
+		&self,
+	) -> Result<Option<DTO::BrowserTab>, Common::Enum> {
+		Ok(None)
+	}
+
+	/// Returns every open browser tab.
+	async fn GetBrowserTabs(
+		&self,
+	) -> Result<Vec<DTO::BrowserTab>, Common::Enum> {
+		Ok(Vec::new())
+	}
+
+	/// Opens a browser tab at `URL` and returns its descriptor.
+	///
+	/// Defaults to an honest `NotImplemented` refusal when the implementation
+	/// does not wire browser tabs.
+	async fn OpenBrowserTab(
+		&self,
+
+		URL:String,
+
+		ViewColumn:Option<u32>,
+
+		Options:Option<Value>,
+	) -> Result<DTO::BrowserTab, Common::Enum> {
+		let _ = (URL, ViewColumn, Options);
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Window::OpenBrowserTab".to_string(),
+		})
+	}
+
+	/// Closes the browser tab identified by `BrowserID`.
+	///
+	/// Defaults to an honest `NotImplemented` refusal when the implementation
+	/// does not wire browser tabs.
+	async fn CloseBrowserTab(
+		&self,
+
+		BrowserID:String,
+	) -> Result<(), Common::Enum> {
+		let _ = BrowserID;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Window::CloseBrowserTab".to_string(),
+		})
+	}
+
+	/// Subscribes to `window.onDidChangeActiveTextEditor` for
+	/// `ListenerHandle`.
+	async fn OnDidChangeActiveTextEditor(
+		&self,
+
+		ListenerHandle:u32,
+	) -> Result<(), Common::Enum> {
+		let _ = ListenerHandle;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Window::OnDidChangeActiveTextEditor".to_string(),
+		})
+	}
+
+	/// Subscribes to `window.onDidChangeVisibleTextEditors` for
+	/// `ListenerHandle`.
+	async fn OnDidChangeVisibleTextEditors(
+		&self,
+
+		ListenerHandle:u32,
+	) -> Result<(), Common::Enum> {
+		let _ = ListenerHandle;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Window::OnDidChangeVisibleTextEditors".to_string(),
+		})
+	}
+
+	/// Subscribes to `window.onDidChangeTextEditorSelection` for
+	/// `ListenerHandle`.
+	async fn OnDidChangeTextEditorSelection(
+		&self,
+
+		ListenerHandle:u32,
+	) -> Result<(), Common::Enum> {
+		let _ = ListenerHandle;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Window::OnDidChangeTextEditorSelection".to_string(),
+		})
+	}
+
+	/// Subscribes to `window.onDidChangeTextEditorVisibleRanges` for
+	/// `ListenerHandle`.
+	async fn OnDidChangeTextEditorVisibleRanges(
+		&self,
+
+		ListenerHandle:u32,
+	) -> Result<(), Common::Enum> {
+		let _ = ListenerHandle;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Window::OnDidChangeTextEditorVisibleRanges".to_string(),
+		})
+	}
+
+	/// Subscribes to `window.onDidChangeTextEditorOptions` for
+	/// `ListenerHandle`.
+	async fn OnDidChangeTextEditorOptions(
+		&self,
+
+		ListenerHandle:u32,
+	) -> Result<(), Common::Enum> {
+		let _ = ListenerHandle;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Window::OnDidChangeTextEditorOptions".to_string(),
+		})
+	}
+
+	/// Subscribes to `window.onDidChangeTextEditorViewColumn` for
+	/// `ListenerHandle`.
+	async fn OnDidChangeTextEditorViewColumn(
+		&self,
+
+		ListenerHandle:u32,
+	) -> Result<(), Common::Enum> {
+		let _ = ListenerHandle;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Window::OnDidChangeTextEditorViewColumn".to_string(),
+		})
+	}
+
+	/// Subscribes to `window.onDidChangeWindowState` for `ListenerHandle`.
+	async fn OnDidChangeWindowState(
+		&self,
+
+		ListenerHandle:u32,
+	) -> Result<(), Common::Enum> {
+		let _ = ListenerHandle;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Window::OnDidChangeWindowState".to_string(),
+		})
+	}
+
+	/// Subscribes to `window.onDidChangeActiveColorTheme` for
+	/// `ListenerHandle`.
+	async fn OnDidChangeActiveColorTheme(
+		&self,
+
+		ListenerHandle:u32,
+	) -> Result<(), Common::Enum> {
+		let _ = ListenerHandle;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Window::OnDidChangeActiveColorTheme".to_string(),
+		})
+	}
+
+	/// Subscribes to `window.tabGroups.onDidChangeTabs` for `ListenerHandle`.
+	async fn OnDidChangeTabs(
+		&self,
+
+		ListenerHandle:u32,
+	) -> Result<(), Common::Enum> {
+		let _ = ListenerHandle;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Window::OnDidChangeTabs".to_string(),
+		})
+	}
+
+	/// Subscribes to `window.tabGroups.onDidChangeTabGroups` for
+	/// `ListenerHandle`.
+	async fn OnDidChangeTabGroups(
+		&self,
+
+		ListenerHandle:u32,
+	) -> Result<(), Common::Enum> {
+		let _ = ListenerHandle;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Window::OnDidChangeTabGroups".to_string(),
+		})
+	}
+
+	/// Subscribes to `window.onDidChangeActiveTerminal` for `ListenerHandle`.
+	async fn OnDidChangeActiveTerminal(
+		&self,
+
+		ListenerHandle:u32,
+	) -> Result<(), Common::Enum> {
+		let _ = ListenerHandle;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Window::OnDidChangeActiveTerminal".to_string(),
+		})
+	}
+
+	/// Subscribes to `window.onDidOpenTerminal` for `ListenerHandle`.
+	async fn OnDidOpenTerminal(
+		&self,
+
+		ListenerHandle:u32,
+	) -> Result<(), Common::Enum> {
+		let _ = ListenerHandle;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Window::OnDidOpenTerminal".to_string(),
+		})
+	}
+
+	/// Subscribes to `window.onDidCloseTerminal` for `ListenerHandle`.
+	async fn OnDidCloseTerminal(
+		&self,
+
+		ListenerHandle:u32,
+	) -> Result<(), Common::Enum> {
+		let _ = ListenerHandle;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Window::OnDidCloseTerminal".to_string(),
+		})
+	}
+
+	/// Subscribes to `window.onDidChangeTerminalState` for `ListenerHandle`.
+	async fn OnDidChangeTerminalState(
+		&self,
+
+		ListenerHandle:u32,
+	) -> Result<(), Common::Enum> {
+		let _ = ListenerHandle;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Window::OnDidChangeTerminalState".to_string(),
+		})
+	}
+
+	/// Returns the resource URI of the active chat panel session, or `None`.
+	async fn GetActiveChatPanelSessionResource(
+		&self,
+	) -> Result<Option<Url>, Common::Enum> {
+		Ok(None)
+	}
+
+	/// Subscribes to active chat panel session changes for `ListenerHandle`.
+	async fn OnDidChangeActiveChatPanelSessionResource(
+		&self,
+
+		ListenerHandle:u32,
+	) -> Result<(), Common::Enum> {
+		let _ = ListenerHandle;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:
+				"Window::OnDidChangeActiveChatPanelSessionResource".to_string(),
+		})
+	}
+
+	/// Returns the rules of the currently available link-presentation
+	/// providers.
+	async fn GetLinkPresentationRules(
+		&self,
+	) -> Result<Vec<DTO::LinkPresentationRule>, Common::Enum> {
+		Ok(Vec::new())
+	}
+
+	/// Subscribes to link-presentation rule changes for `ListenerHandle`.
+	async fn OnDidChangeLinkPresentationRules(
+		&self,
+
+		ListenerHandle:u32,
+	) -> Result<(), Common::Enum> {
+		let _ = ListenerHandle;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Window::OnDidChangeLinkPresentationRules".to_string(),
+		})
+	}
+
+	/// Creates a live link-presentation watcher for `Resource` using the
+	/// provider `ProviderID` and returns its handle.
+	///
+	/// Defaults to an honest `NotImplemented` refusal when the implementation
+	/// does not wire link presentations.
+	async fn CreateLinkPresentationWatcher(
+		&self,
+
+		ProviderID:String,
+
+		Resource:Url,
+	) -> Result<u32, Common::Enum> {
+		let _ = (ProviderID, Resource);
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Window::CreateLinkPresentationWatcher".to_string(),
+		})
+	}
+
+	/// Registers the link-presentation provider declared by `ProviderID`.
+	async fn RegisterLinkPresentationProvider(
+		&self,
+
+		ProviderID:String,
+
+		ProviderHandle:u32,
+
+		SideCarIdentifier:String,
+	) -> Result<(), Common::Enum> {
+		let _ = (ProviderID, ProviderHandle, SideCarIdentifier);
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Window::RegisterLinkPresentationProvider".to_string(),
+		})
+	}
+
+	/// Returns the native window handle of the active window, or `None`.
+	async fn GetNativeHandle(&self) -> Result<Option<Vec<u8>>, Common::Enum> {
+		Ok(None)
+	}
+
+	/// Registers a profile-content handler for `HandlerID`.
+	async fn RegisterProfileContentHandler(
+		&self,
+
+		HandlerID:String,
+
+		ProviderHandle:u32,
+
+		SideCarIdentifier:String,
+	) -> Result<(), Common::Enum> {
+		let _ = (HandlerID, ProviderHandle, SideCarIdentifier);
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Window::RegisterProfileContentHandler".to_string(),
+		})
+	}
+
+	/// Registers a share provider for `SelectorDTO`.
+	async fn RegisterShareProvider(
+		&self,
+
+		SelectorDTO:Value,
+
+		ProviderHandle:u32,
+
+		SideCarIdentifier:String,
+	) -> Result<(), Common::Enum> {
+		let _ = (SelectorDTO, ProviderHandle, SideCarIdentifier);
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Window::RegisterShareProvider".to_string(),
+		})
+	}
+
+	/// Returns every registered share provider.
+	async fn GetShareProviders(
+		&self,
+	) -> Result<Vec<DTO::ShareProvider>, Common::Enum> {
+		Ok(Vec::new())
+	}
 }

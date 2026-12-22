@@ -4,6 +4,9 @@
 //!
 //! - `Trait: Environment::Trait + Send + Sync` declares the `l10n` namespace
 //!   surface: `GetBundle`, `Translate` and `GetUri`.
+//! - `GetLocale`, `GetLocales`, `RegisterLocalizationBundle` and
+//!   `OnDidChangeLocale` are provided methods with honest empty defaults or
+//!   `Common::Enum::NotImplemented`.
 //! - `MUST` return the bundle contents as a JSON object keyed by message key
 //!   (mechanism: `Value` return of `GetBundle`).
 //! - `MUST` return `Ok(None)` for a bundle with no file URI (mechanism:
@@ -17,7 +20,8 @@
 //!   owns bundle discovery and locale resolution.
 //! - Does not validate placeholder arguments: `Translate` substitutes them
 //!   verbatim.
-//! - Does not model `onDidChangeLocale`; that crosses the Sky event channel.
+//! - Does not deliver event payloads itself: `OnDidChangeLocale` records a
+//!   listener handle and delivery crosses the Sky event channel.
 
 use async_trait::async_trait;
 use serde_json::Value;
@@ -58,4 +62,43 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		BundleID:String,
 	) -> Result<Option<Url>, Common::Enum>;
+
+	/// Returns the active locale identifier.
+	async fn GetLocale(&self) -> Result<String, Common::Enum> {
+		Ok("en".to_string())
+	}
+
+	/// Returns every selectable locale.
+	async fn GetLocales(&self) -> Result<Vec<DTO::Locale>, Common::Enum> {
+		Ok(Vec::new())
+	}
+
+	/// Registers a localization bundle.
+	///
+	/// Defaults to an honest `NotImplemented` refusal when the implementation
+	/// does not wire bundle registration.
+	async fn RegisterLocalizationBundle(
+		&self,
+
+		Bundle:DTO::Bundle,
+	) -> Result<(), Common::Enum> {
+		let _ = Bundle;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Localization::RegisterLocalizationBundle".to_string(),
+		})
+	}
+
+	/// Subscribes to locale changes for `ListenerHandle`.
+	async fn OnDidChangeLocale(
+		&self,
+
+		ListenerHandle:u32,
+	) -> Result<(), Common::Enum> {
+		let _ = ListenerHandle;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Localization::OnDidChangeLocale".to_string(),
+		})
+	}
 }

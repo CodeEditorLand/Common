@@ -13,6 +13,8 @@
 //!   write and remove one namespaced secret.
 //! - `MUST` namespace every secret by `ExtensionIdentifier`: each operation
 //!   takes the namespace beside the key (mechanism: type).
+//! - `GetSecretKeys` and `OnDidChangeSecret` are provided methods with honest
+//!   empty/`NotImplemented` defaults.
 //! - Refuses a failed keychain operation: the host's `Common::Enum` is
 //!   propagated (mechanism: `Result`).
 //!
@@ -83,4 +85,28 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		Key:String,
 	) -> Result<(), Common::Enum>;
+
+	/// Returns the keys stored for `ExtensionIdentifier`.
+	async fn GetSecretKeys(
+		&self,
+
+		ExtensionIdentifier:String,
+	) -> Result<Vec<String>, Common::Enum> {
+		let _ = ExtensionIdentifier;
+
+		Ok(Vec::new())
+	}
+
+	/// Subscribes to secret changes for `ListenerHandle`.
+	async fn OnDidChangeSecret(
+		&self,
+
+		ListenerHandle:u32,
+	) -> Result<(), Common::Enum> {
+		let _ = ListenerHandle;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Secret::OnDidChangeSecret".to_string(),
+		})
+	}
 }

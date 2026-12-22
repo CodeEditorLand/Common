@@ -6,6 +6,10 @@
 //!   surface: `SelectChatModels`, `RegisterLanguageModelChatProvider`,
 //!   `RegisterTool`, `InvokeTool`, `ComputeEmbeddings`,
 //!   `RegisterEmbeddingsProvider` and `RegisterMcpServerDefinitionProvider`.
+//! - `RegisterLanguageModelProxyProvider`, `RegisterIgnoredFileProvider`,
+//!   `RegisterToolDefinition`, `IsFileIgnored`, `OnDidChangeChatModels` and
+//!   `OnDidChangeEmbeddingModels` are provided methods with honest defaults;
+//!   `GetTools` defaults to an empty list and `IsFileIgnored` to `false`.
 //! - `MUST` return the matching models as opaque `Value`s so the caller does
 //!   not depend on a concrete model descriptor (mechanism: `Vec<Value>`).
 //! - `MUST` identify a tool, model or MCP provider by its string identifier
@@ -17,12 +21,13 @@
 //!
 //! - Does not call a model vendor directly or own token accounting: the host
 //!   and the registered providers own model execution.
-//! - Does not model model-change events (`onDidChangeChatModels`,
-//!   `onDidChangeEmbeddingModels`); those cross the Sky event channel.
+//! - Does not deliver event payloads itself: the `OnDidChange*` subscriptions
+//!   record a listener handle and delivery crosses the Sky event channel.
 //! - Does not validate tool schemas or MCP server definitions.
 
 use async_trait::async_trait;
 use serde_json::Value;
+use url::Url;
 
 use crate::{Environment, Error::Common};
 
@@ -101,4 +106,112 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		SideCarIdentifier:String,
 	) -> Result<(), Common::Enum>;
+
+	/// Registers a language-model proxy provider.
+	///
+	/// Defaults to an honest `NotImplemented` refusal when the implementation
+	/// does not wire model proxies.
+	async fn RegisterLanguageModelProxyProvider(
+		&self,
+
+		ProviderHandle:u32,
+
+		SideCarIdentifier:String,
+	) -> Result<(), Common::Enum> {
+		let _ = (ProviderHandle, SideCarIdentifier);
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"LanguageModel::RegisterLanguageModelProxyProvider"
+				.to_string(),
+		})
+	}
+
+	/// Registers an ignored-file provider.
+	///
+	/// Defaults to an honest `NotImplemented` refusal when the implementation
+	/// does not wire ignored-file providers.
+	async fn RegisterIgnoredFileProvider(
+		&self,
+
+		ProviderHandle:u32,
+
+		SideCarIdentifier:String,
+	) -> Result<(), Common::Enum> {
+		let _ = (ProviderHandle, SideCarIdentifier);
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"LanguageModel::RegisterIgnoredFileProvider".to_string(),
+		})
+	}
+
+	/// Registers a tool with its full definition.
+	///
+	/// Defaults to an honest `NotImplemented` refusal when the implementation
+	/// does not wire tool definitions.
+	async fn RegisterToolDefinition(
+		&self,
+
+		Definition:DTO::LanguageModelToolDefinition,
+
+		ProviderHandle:u32,
+
+		SideCarIdentifier:String,
+	) -> Result<(), Common::Enum> {
+		let _ = (Definition, ProviderHandle, SideCarIdentifier);
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"LanguageModel::RegisterToolDefinition".to_string(),
+		})
+	}
+
+	/// Returns every registered tool's information.
+	async fn GetTools(
+		&self,
+	) -> Result<Vec<DTO::LanguageModelToolInformation>, Common::Enum> {
+		Ok(Vec::new())
+	}
+
+	/// Reports whether `URI` is ignored by the registered ignored-file
+	/// providers.
+	async fn IsFileIgnored(
+		&self,
+
+		URI:Url,
+	) -> Result<bool, Common::Enum> {
+		let _ = URI;
+
+		Ok(false)
+	}
+
+	/// Subscribes to `lm.onDidChangeChatModels` for `ListenerHandle`.
+	///
+	/// Defaults to an honest `NotImplemented` refusal when the implementation
+	/// does not wire model-change events.
+	async fn OnDidChangeChatModels(
+		&self,
+
+		ListenerHandle:u32,
+	) -> Result<(), Common::Enum> {
+		let _ = ListenerHandle;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"LanguageModel::OnDidChangeChatModels".to_string(),
+		})
+	}
+
+	/// Subscribes to `lm.onDidChangeEmbeddingModels` for `ListenerHandle`.
+	///
+	/// Defaults to an honest `NotImplemented` refusal when the implementation
+	/// does not wire embedding-model events.
+	async fn OnDidChangeEmbeddingModels(
+		&self,
+
+		ListenerHandle:u32,
+	) -> Result<(), Common::Enum> {
+		let _ = ListenerHandle;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"LanguageModel::OnDidChangeEmbeddingModels".to_string(),
+		})
+	}
 }

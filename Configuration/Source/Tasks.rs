@@ -5,6 +5,9 @@
 //! - `Trait: Environment::Trait + Send + Sync` declares the `tasks` namespace
 //!   surface: `RegisterTaskProvider`, `UnregisterTaskProvider`, `FetchTasks`,
 //!   `ExecuteTask`, `TerminateTask` and `GetTaskExecutions`.
+//! - `GetTaskExecution` and the `OnDidStartTask`, `OnDidEndTask`,
+//!   `OnDidStartTaskProcess` and `OnDidEndTaskProcess` subscriptions are
+//!   provided methods with honest `Ok(None)`/`NotImplemented` defaults.
 //! - `MUST` return `Ok(None)` or an empty list for an absent task type or
 //!   execution and `Err(Common::Enum)` only for a host failure (mechanism:
 //!   `Result`).
@@ -18,9 +21,8 @@
 //!
 //! - Does not resolve `package.json` task definitions or run problem matchers:
 //!   the host owns task discovery and execution.
-//! - Does not model task events (`onDidStartTask`, `onDidEndTask`,
-//!   `onDidStartTaskProcess`, `onDidEndTaskProcess`); those cross the Sky
-//!   event channel.
+//! - Does not deliver event payloads itself: the `OnDid*` subscriptions record
+//!   a listener handle and delivery crosses the Sky event channel.
 //! - Does not define the task execution payload in full: the DTO carries the
 //!   opaque definition and execution fields as `Value`.
 
@@ -79,4 +81,67 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	/// Returns every currently running task execution.
 	async fn GetTaskExecutions(&self)
 	-> Result<Vec<Value>, Common::Enum>;
+
+	/// Returns the task execution identified by `TaskExecutionID`, or `None`.
+	async fn GetTaskExecution(
+		&self,
+
+		TaskExecutionID:String,
+	) -> Result<Option<DTO::TaskExecution>, Common::Enum> {
+		let _ = TaskExecutionID;
+
+		Ok(None)
+	}
+
+	/// Subscribes to `tasks.onDidStartTask` for `ListenerHandle`.
+	async fn OnDidStartTask(
+		&self,
+
+		ListenerHandle:u32,
+	) -> Result<(), Common::Enum> {
+		let _ = ListenerHandle;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Tasks::OnDidStartTask".to_string(),
+		})
+	}
+
+	/// Subscribes to `tasks.onDidEndTask` for `ListenerHandle`.
+	async fn OnDidEndTask(
+		&self,
+
+		ListenerHandle:u32,
+	) -> Result<(), Common::Enum> {
+		let _ = ListenerHandle;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Tasks::OnDidEndTask".to_string(),
+		})
+	}
+
+	/// Subscribes to `tasks.onDidStartTaskProcess` for `ListenerHandle`.
+	async fn OnDidStartTaskProcess(
+		&self,
+
+		ListenerHandle:u32,
+	) -> Result<(), Common::Enum> {
+		let _ = ListenerHandle;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Tasks::OnDidStartTaskProcess".to_string(),
+		})
+	}
+
+	/// Subscribes to `tasks.onDidEndTaskProcess` for `ListenerHandle`.
+	async fn OnDidEndTaskProcess(
+		&self,
+
+		ListenerHandle:u32,
+	) -> Result<(), Common::Enum> {
+		let _ = ListenerHandle;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Tasks::OnDidEndTaskProcess".to_string(),
+		})
+	}
 }

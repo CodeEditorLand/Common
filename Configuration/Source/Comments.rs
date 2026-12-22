@@ -6,6 +6,10 @@
 //!   namespace surface: `CreateCommentController`, `DisposeCommentController`,
 //!   `CreateCommentThread`, `UpdateCommentThread`, `DisposeCommentThread` and
 //!   `RegisterCommentThreadView`.
+//! - `GetCommentThreads`, `SetCommentThreadCollapsibleState`,
+//!   `OnDidChangeCommentThreads` and `OnDidChangeActiveCommentThread` are
+//!   provided methods with honest empty defaults or
+//!   `Common::Enum::NotImplemented`.
 //! - `MUST` allocate controller and thread handles in the host and return
 //!   them: each handle is an output, not an input (mechanism:
 //!   `Result<u32, _>`).
@@ -18,8 +22,8 @@
 //!
 //! - Does not render comment threads or resolve comment anchors: the
 //!   workbench and the extension host own rendering and tracking.
-//! - Does not model comment-thread events (`onDidChangeCommentThreads`,
-//!   `onDidChangeActiveCommentThread`); those cross the Sky event channel.
+//! - Does not deliver event payloads itself: the `OnDidChange*` subscriptions
+//!   record a listener handle and delivery crosses the Sky event channel.
 //! - Does not cover the comment-threads view beyond registration.
 
 use async_trait::async_trait;
@@ -88,4 +92,61 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		ControllerHandle:u32,
 	) -> Result<(), Common::Enum>;
+
+	/// Returns every comment thread owned by `ControllerHandle`.
+	async fn GetCommentThreads(
+		&self,
+
+		ControllerHandle:u32,
+	) -> Result<Vec<DTO::CommentThread>, Common::Enum> {
+		let _ = ControllerHandle;
+
+		Ok(Vec::new())
+	}
+
+	/// Sets the collapsible state of the comment thread `ThreadHandle`.
+	///
+	/// Defaults to an honest `NotImplemented` refusal when the implementation
+	/// does not wire thread state.
+	async fn SetCommentThreadCollapsibleState(
+		&self,
+
+		ThreadHandle:u32,
+
+		State:DTO::CommentThreadCollapsibleState,
+	) -> Result<(), Common::Enum> {
+		let _ = (ThreadHandle, State);
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Comments::SetCommentThreadCollapsibleState".to_string(),
+		})
+	}
+
+	/// Subscribes to `comments.onDidChangeCommentThreads` for
+	/// `ListenerHandle`.
+	async fn OnDidChangeCommentThreads(
+		&self,
+
+		ListenerHandle:u32,
+	) -> Result<(), Common::Enum> {
+		let _ = ListenerHandle;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Comments::OnDidChangeCommentThreads".to_string(),
+		})
+	}
+
+	/// Subscribes to `comments.onDidChangeActiveCommentThread` for
+	/// `ListenerHandle`.
+	async fn OnDidChangeActiveCommentThread(
+		&self,
+
+		ListenerHandle:u32,
+	) -> Result<(), Common::Enum> {
+		let _ = ListenerHandle;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Comments::OnDidChangeActiveCommentThread".to_string(),
+		})
+	}
 }

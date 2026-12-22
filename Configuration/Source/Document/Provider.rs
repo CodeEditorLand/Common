@@ -10,6 +10,9 @@
 //!   `Url` (mechanism: shared `Url` parameter type).
 //! - `MUST NOT` hold a second copy of a document: the trait exposes no clone or
 //!   store operation (mechanism: surface).
+//! - `OnDidOpenDocument`, `OnDidCloseDocument`, `OnDidChangeDocument`,
+//!   `OnWillSaveDocument` and `OnDidSaveDocument` are provided subscriptions
+//!   defaulting to `Common::Enum::NotImplemented`.
 //! - Refuses a failed document operation with `Common::Enum` (mechanism:
 //!   `Result`).
 //!
@@ -133,4 +136,70 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		IsRedoing:bool,
 	) -> Result<(), Common::Enum>;
+
+	/// Subscribes to `workspace.onDidOpenTextDocument` for `ListenerHandle`.
+	async fn OnDidOpenDocument(
+		&self,
+
+		ListenerHandle:u32,
+	) -> Result<(), Common::Enum> {
+		let _ = ListenerHandle;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Document::OnDidOpenDocument".to_string(),
+		})
+	}
+
+	/// Subscribes to `workspace.onDidCloseTextDocument` for `ListenerHandle`.
+	async fn OnDidCloseDocument(
+		&self,
+
+		ListenerHandle:u32,
+	) -> Result<(), Common::Enum> {
+		let _ = ListenerHandle;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Document::OnDidCloseDocument".to_string(),
+		})
+	}
+
+	/// Subscribes to `workspace.onDidChangeTextDocument` for
+	/// `ListenerHandle`.
+	async fn OnDidChangeDocument(
+		&self,
+
+		ListenerHandle:u32,
+	) -> Result<(), Common::Enum> {
+		let _ = ListenerHandle;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Document::OnDidChangeDocument".to_string(),
+		})
+	}
+
+	/// Subscribes to `workspace.onWillSaveTextDocument` for `ListenerHandle`.
+	async fn OnWillSaveDocument(
+		&self,
+
+		ListenerHandle:u32,
+	) -> Result<(), Common::Enum> {
+		let _ = ListenerHandle;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Document::OnWillSaveDocument".to_string(),
+		})
+	}
+
+	/// Subscribes to `workspace.onDidSaveTextDocument` for `ListenerHandle`.
+	async fn OnDidSaveDocument(
+		&self,
+
+		ListenerHandle:u32,
+	) -> Result<(), Common::Enum> {
+		let _ = ListenerHandle;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Document::OnDidSaveDocument".to_string(),
+		})
+	}
 }

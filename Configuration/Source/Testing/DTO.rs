@@ -7,6 +7,7 @@
 //! - `TestItem`, `TestRunRequest`, `TestMessage`, `TestMessageStackFrame` and
 //!   `TestCoverageCount`: serializable shapes for the `tests` namespace,
 //!   fields serialised `camelCase`.
+//! - `TestRun`: one running or finished test run.
 //! - `MUST NOT` renumber the enums: Cocoon reads the discriminants as a wire
 //!   contract (mechanism: `#[repr(u8)]` and fixed assignments).
 //! - Refuses an unknown discriminant on deserialization (mechanism: serde
@@ -138,4 +139,24 @@ pub struct TestCoverageCount {
 
 	/// The total count.
 	pub Total:u32,
+}
+
+/// One test run.
+#[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct TestRun {
+	/// The run's host-assigned identifier.
+	pub ID:u32,
+
+	/// The controller that owns the run.
+	pub ControllerID:String,
+
+	/// The run's display name.
+	pub Name:Option<String>,
+
+	/// Whether this is a debug run.
+	pub IsDebug:bool,
+
+	/// Whether the run has completed.
+	pub Completed:bool,
 }

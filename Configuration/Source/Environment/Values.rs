@@ -6,6 +6,9 @@
 //!   surface: machine/session identity, app metadata, clipboard, shell,
 //!   telemetry state, remote name, UI kind, log level and external URI
 //!   operations.
+//! - `OnDidChangeShell`, `OnDidChangeTelemetryEnabled`,
+//!   `OnDidChangeLogLevel` and `OnDidChangeRemoteName` are provided
+//!   subscriptions defaulting to `Common::Enum::NotImplemented`.
 //! - `MUST` return the host's stable machine and session identifiers
 //!   (mechanism: `GetMachineID` / `GetSessionID`).
 //! - `MUST` return `Ok(None)` when no remote authority or shell is known
@@ -17,8 +20,8 @@
 //!
 //! - Does not change the environment or persist values: the host owns the
 //!   environment.
-//! - Does not model `onDidChangeShell`, `onDidChangeTelemetryEnabled` or
-//!   `onDidChangeLogLevel`; those cross the Sky event channel.
+//! - Does not deliver event payloads itself: the `OnDidChange*` subscriptions
+//!   record a listener handle and delivery crosses the Sky event channel.
 //! - Does not expose the `env.power` sub-API or data channels; those are
 //!   separate contracts (`Power`, `DataChannel`).
 
@@ -84,4 +87,56 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 	/// Resolves `URI` to an externally reachable URI.
 	async fn AsExternalUri(&self, URI:Url) -> Result<Url, Common::Enum>;
+
+	/// Subscribes to `env.onDidChangeShell` for `ListenerHandle`.
+	async fn OnDidChangeShell(
+		&self,
+
+		ListenerHandle:u32,
+	) -> Result<(), Common::Enum> {
+		let _ = ListenerHandle;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Environment::OnDidChangeShell".to_string(),
+		})
+	}
+
+	/// Subscribes to `env.onDidChangeTelemetryEnabled` for `ListenerHandle`.
+	async fn OnDidChangeTelemetryEnabled(
+		&self,
+
+		ListenerHandle:u32,
+	) -> Result<(), Common::Enum> {
+		let _ = ListenerHandle;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Environment::OnDidChangeTelemetryEnabled".to_string(),
+		})
+	}
+
+	/// Subscribes to `env.onDidChangeLogLevel` for `ListenerHandle`.
+	async fn OnDidChangeLogLevel(
+		&self,
+
+		ListenerHandle:u32,
+	) -> Result<(), Common::Enum> {
+		let _ = ListenerHandle;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Environment::OnDidChangeLogLevel".to_string(),
+		})
+	}
+
+	/// Subscribes to `env.onDidChangeRemoteName` for `ListenerHandle`.
+	async fn OnDidChangeRemoteName(
+		&self,
+
+		ListenerHandle:u32,
+	) -> Result<(), Common::Enum> {
+		let _ = ListenerHandle;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Environment::OnDidChangeRemoteName".to_string(),
+		})
+	}
 }

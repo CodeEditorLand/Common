@@ -14,6 +14,8 @@
 //! - `MUST` name the write scope with `Target::Enum`, never a guessed target
 //!   (mechanism: `Target` parameter type).
 //! - Refuses a failed read or write with `Common::Enum` (mechanism: `Result`).
+//! - `OnDidChangeConfiguration` is a provided subscription defaulting to
+//!   `Common::Enum::NotImplemented`.
 //!
 //! ## Limits
 //!
@@ -94,4 +96,21 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		ScopeToLanguage:Option<bool>,
 	) -> Result<(), Common::Enum>;
+
+	/// Subscribes to `workspace.onDidChangeConfiguration` for
+	/// `ListenerHandle`.
+	///
+	/// Defaults to an honest `NotImplemented` refusal when the implementation
+	/// does not wire configuration-change events.
+	async fn OnDidChangeConfiguration(
+		&self,
+
+		ListenerHandle:u32,
+	) -> Result<(), Common::Enum> {
+		let _ = ListenerHandle;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Configuration::OnDidChangeConfiguration".to_string(),
+		})
+	}
 }

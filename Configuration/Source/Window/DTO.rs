@@ -8,6 +8,13 @@
 //! - `Tab`, `TabGroup`, `TabGroups`, `TextEditor`, `WindowState`,
 //!   `ColorTheme` and `ColorThemeKind`: serializable shapes for the `window`
 //!   namespace, fields serialised `camelCase`.
+//! - `BrowserTab`, `QuickPickSession` and `InputBoxSession`: serializable
+//!   shapes for the proposed browser-tab surface and the live quick-pick /
+//!   input-box controller sessions.
+//! - `LinkPresentationStatus`, `LinkPresentationData`,
+//!   `LinkPresentationRule`, `ShareProvider`, `ShareableItem` and
+//!   `ProfileContentHandler`: the proposed link-presentation, share-provider
+//!   and profile-content-handler shapes.
 //! - `MUST NOT` renumber `TabInputKind` or `ColorThemeKind`: Cocoon reads the
 //!   discriminants as a wire contract (mechanism: `#[repr(u8)]` and fixed
 //!   assignments).
@@ -221,4 +228,204 @@ pub struct ColorTheme {
 
 	/// The theme's identifier.
 	pub ID:String,
+}
+
+/// One browser tab open in the workbench (proposed `window.browserTabs`
+/// surface).
+#[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct BrowserTab {
+	/// The browser tab's identifier.
+	pub ID:String,
+
+	/// The browser tab's URL.
+	pub URL:String,
+
+	/// The browser tab's display title.
+	pub Title:String,
+
+	/// The view column the tab occupies, when known.
+	pub ViewColumn:Option<u32>,
+
+	/// Whether the browser tab is active.
+	pub Active:bool,
+
+	/// The tab's opaque state payload.
+	pub State:Option<Value>,
+}
+
+/// The observable state of a live quick-pick controller session
+/// (`window.createQuickPick`).
+#[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct QuickPickSession {
+	/// The host-assigned session identifier.
+	pub ID:u32,
+
+	/// The session's items, opaque because each item kind has its own shape.
+	pub Items:Vec<Value>,
+
+	/// The identifiers of the active items.
+	pub ActiveItems:Vec<String>,
+
+	/// The identifiers of the selected items.
+	pub SelectedItems:Vec<String>,
+
+	/// The current filter value.
+	pub Value:String,
+
+	/// The session's title.
+	pub Title:Option<String>,
+
+	/// The session's placeholder.
+	pub PlaceHolder:Option<String>,
+
+	/// Whether more than one item may be selected.
+	pub CanSelectMany:bool,
+
+	/// The current validation message, when one is shown.
+	pub ValidationMessage:Option<String>,
+
+	/// The validation severity (VS Code `QuickPickItemSeverity`).
+	pub Severity:Option<u8>,
+}
+
+/// The observable state of a live input-box controller session
+/// (`window.createInputBox`).
+#[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct InputBoxSession {
+	/// The host-assigned session identifier.
+	pub ID:u32,
+
+	/// The current value.
+	pub Value:String,
+
+	/// The session's title.
+	pub Title:Option<String>,
+
+	/// The session's placeholder.
+	pub PlaceHolder:Option<String>,
+
+	/// The session's prompt.
+	pub Prompt:Option<String>,
+
+	/// Whether the value is masked.
+	pub Password:bool,
+
+	/// The current validation message, when one is shown.
+	pub ValidationMessage:Option<String>,
+
+	/// The validation severity (VS Code `InputBoxValidationSeverity`).
+	pub Severity:Option<u8>,
+}
+
+/// One link-presentation status.
+#[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq, Eq)]
+#[serde(rename_all = "camelCase")]
+pub struct LinkPresentationStatus {
+	/// The semantic status kind.
+	pub Kind:String,
+
+	/// The status label.
+	pub Label:String,
+}
+
+/// The insertion/deletion counts of a link presentation.
+#[derive(Serialize, Deserialize, Debug, Clone, Copy, Default, PartialEq, Eq)]
+#[serde(rename_all = "camelCase")]
+pub struct LinkPresentationChanges {
+	/// The insertion count.
+	pub Insertions:u32,
+
+	/// The deletion count.
+	pub Deletions:u32,
+}
+
+/// The presentation data for one resource link.
+#[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct LinkPresentationData {
+	/// The semantic presentation kind.
+	pub Kind:String,
+
+	/// The optional title.
+	pub Title:Option<String>,
+
+	/// The optional detail text.
+	pub Detail:Option<String>,
+
+	/// The optional reference text.
+	pub Reference:Option<String>,
+
+	/// The primary status.
+	pub Status:Option<LinkPresentationStatus>,
+
+	/// The secondary status.
+	pub SecondaryStatus:Option<LinkPresentationStatus>,
+
+	/// The optional change counts.
+	pub Changes:Option<LinkPresentationChanges>,
+
+	/// The optional tooltip.
+	pub Tooltip:Option<String>,
+
+	/// The optional ARIA label.
+	pub AriaLabel:Option<String>,
+
+	/// Whether the provider is still resolving the presentation.
+	pub IsLoading:Option<bool>,
+}
+
+/// One link-presentation rule.
+#[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq, Eq)]
+#[serde(rename_all = "camelCase")]
+pub struct LinkPresentationRule {
+	/// The identifier of the provider selected by this rule.
+	pub ID:String,
+
+	/// The regular expression matched against the canonical URI string.
+	pub URIPattern:String,
+
+	/// The semantic kind produced by the provider.
+	pub Kind:String,
+}
+
+/// One share provider's metadata.
+#[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq, Eq)]
+#[serde(rename_all = "camelCase")]
+pub struct ShareProvider {
+	/// The provider's unique identifier.
+	pub ID:String,
+
+	/// The provider's display label.
+	pub Label:String,
+
+	/// The provider's ordering priority.
+	pub Priority:i32,
+}
+
+/// One item that can be shared.
+#[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct ShareableItem {
+	/// The URI of the resource to share.
+	pub ResourceURI:String,
+
+	/// The optional selection within the resource.
+	pub Selection:Option<Value>,
+}
+
+/// One profile-content handler's metadata.
+#[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq, Eq)]
+#[serde(rename_all = "camelCase")]
+pub struct ProfileContentHandler {
+	/// The handler's identifier.
+	pub ID:String,
+
+	/// The handler's display name.
+	pub Name:String,
+
+	/// The handler's optional description.
+	pub Description:Option<String>,
 }

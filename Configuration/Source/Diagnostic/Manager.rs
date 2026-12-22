@@ -12,6 +12,11 @@
 //!   signature).
 //! - `MUST NOT` expose a per-marker edit: `SetDiagnostics` takes an entry list
 //!   and `ClearDiagnostics` takes only `Owner` (mechanism: signature).
+//! - `CreateDiagnosticCollection`, `DisposeDiagnosticCollection`,
+//!   `GetDiagnosticCollection`, `GetDiagnosticCollections` and
+//!   `OnDidChangeDiagnostics` cover the collection surface with honest
+//!   defaults: absent reads return `Ok(None)`/`Ok(Vec::new())` and unwired
+//!   operations return `Common::Enum::NotImplemented`.
 //! - Refuses a failed operation with `Common::Enum` (mechanism: `Result`).
 //!
 //! ## Limits
@@ -24,6 +29,7 @@
 use async_trait::async_trait;
 use serde_json::Value;
 
+use super::DTO;
 use crate::{Environment, Error::Common};
 
 /// An abstract service contract for an environment component that can manage
@@ -88,4 +94,70 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		ResourceURIFilterOption:Option<Value>,
 	) -> Result<Value, Common::Enum>;
+
+	/// Creates a named diagnostic collection and returns its handle.
+	///
+	/// Defaults to an honest `NotImplemented` refusal when the implementation
+	/// does not wire named collections.
+	async fn CreateDiagnosticCollection(
+		&self,
+
+		Name:String,
+	) -> Result<u32, Common::Enum> {
+		let _ = Name;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Diagnostic::CreateDiagnosticCollection".to_string(),
+		})
+	}
+
+	/// Disposes the diagnostic collection identified by `Handle`.
+	///
+	/// Defaults to an honest `NotImplemented` refusal when the implementation
+	/// does not wire named collections.
+	async fn DisposeDiagnosticCollection(
+		&self,
+
+		Handle:u32,
+	) -> Result<(), Common::Enum> {
+		let _ = Handle;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Diagnostic::DisposeDiagnosticCollection".to_string(),
+		})
+	}
+
+	/// Returns the diagnostic collection identified by `Handle`, or `None`.
+	async fn GetDiagnosticCollection(
+		&self,
+
+		Handle:u32,
+	) -> Result<Option<DTO::DiagnosticCollection>, Common::Enum> {
+		let _ = Handle;
+
+		Ok(None)
+	}
+
+	/// Returns every diagnostic collection.
+	async fn GetDiagnosticCollections(
+		&self,
+	) -> Result<Vec<DTO::DiagnosticCollection>, Common::Enum> {
+		Ok(Vec::new())
+	}
+
+	/// Subscribes to `languages.onDidChangeDiagnostics` for `ListenerHandle`.
+	///
+	/// Defaults to an honest `NotImplemented` refusal when the implementation
+	/// does not wire diagnostic-change events.
+	async fn OnDidChangeDiagnostics(
+		&self,
+
+		ListenerHandle:u32,
+	) -> Result<(), Common::Enum> {
+		let _ = ListenerHandle;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Diagnostic::OnDidChangeDiagnostics".to_string(),
+		})
+	}
 }

@@ -12,6 +12,8 @@
 //!   `DebugAdapterNamedPipeServer`, `DebugStackFrame`, `DebugThread`,
 //!   `DebugScope` and `DebugVariable`: serializable shapes for the `debug`
 //!   namespace.
+//! - `DebugSessionOptions` and `DebugConsoleMessage`: the start-session
+//!   options and debug-console message shapes.
 //! - `MUST NOT` renumber the trigger-kind enum: Cocoon reads the discriminant
 //!   as a wire contract (mechanism: `#[repr(u8)]` and fixed assignments).
 //! - Refuses an unknown discriminant on deserialization (mechanism: serde
@@ -233,4 +235,44 @@ pub struct DebugSessionCustomEvent {
 
 	/// The event's body.
 	pub Body:Option<Value>,
+}
+
+/// Options for starting one debug session.
+#[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct DebugSessionOptions {
+	/// The session that owns this session, when it is a child.
+	pub ParentSessionID:Option<String>,
+
+	/// Whether the parent session owns the child's lifecycle.
+	pub LifecycleManagedByParent:Option<bool>,
+
+	/// Whether the session runs without debugging.
+	pub NoDebug:Option<bool>,
+
+	/// Whether the debug UI is suppressed.
+	pub SuppressDebugUI:Option<bool>,
+
+	/// The console mode.
+	pub ConsoleMode:Option<String>,
+
+	/// The test run identifier, when the session serves a test run.
+	pub TestRunID:Option<String>,
+}
+
+/// One debug-console message.
+#[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct DebugConsoleMessage {
+	/// The message text.
+	pub Message:String,
+
+	/// The message's severity.
+	pub Severity:Option<u8>,
+
+	/// The message's source.
+	pub Source:Option<String>,
+
+	/// The message's category.
+	pub Category:Option<String>,
 }

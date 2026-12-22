@@ -16,6 +16,11 @@
 //!   `RegisterQuickDiffProvider` are provided methods defaulting to an empty
 //!   list or `Common::Enum::NotImplemented` so an implementation that does not
 //!   wire the extended SCM surface still satisfies the contract.
+//! - `GetSourceControlGroups`, `GetSourceControlResources`,
+//!   `GetQuickDiffProviders`, `UnregisterQuickDiffProvider`,
+//!   `OnDidChangeSourceControlInputBox` and
+//!   `OnDidChangeSourceControlResourceGroup` are provided methods with honest
+//!   empty defaults or `Common::Enum::NotImplemented`.
 //! - `MUST` allocate the provider handle in the host and return it: the handle
 //!   is an output, not an input (mechanism: `Result<u32, _>`).
 //!
@@ -30,6 +35,7 @@
 use async_trait::async_trait;
 use serde_json::Value;
 
+use super::DTO;
 use crate::{Environment, Error::Common};
 
 /// An abstract service contract for an environment component that can manage
@@ -172,6 +178,86 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		Err(Common::Enum::NotImplemented {
 			FeatureName:"SourceControlManagement::RegisterQuickDiffProvider"
 				.to_string(),
+		})
+	}
+
+	/// Returns every resource group registered for `ProviderHandle`.
+	async fn GetSourceControlGroups(
+		&self,
+
+		ProviderHandle:u32,
+	) -> Result<Vec<DTO::Group::Struct>, Common::Enum> {
+		let _ = ProviderHandle;
+
+		Ok(Vec::new())
+	}
+
+	/// Returns every resource of the group `GroupIdentifier` under
+	/// `ProviderHandle`.
+	async fn GetSourceControlResources(
+		&self,
+
+		ProviderHandle:u32,
+
+		GroupIdentifier:String,
+	) -> Result<Vec<DTO::Resource::Struct>, Common::Enum> {
+		let _ = (ProviderHandle, GroupIdentifier);
+
+		Ok(Vec::new())
+	}
+
+	/// Returns every registered quick-diff provider.
+	async fn GetQuickDiffProviders(
+		&self,
+	) -> Result<Vec<DTO::QuickDiff::QuickDiffProvider>, Common::Enum> {
+		Ok(Vec::new())
+	}
+
+	/// Removes the quick-diff provider identified by `ProviderHandle`.
+	///
+	/// Defaults to an honest `NotImplemented` refusal when the implementation
+	/// does not wire quick-diff providers.
+	async fn UnregisterQuickDiffProvider(
+		&self,
+
+		ProviderHandle:u32,
+	) -> Result<(), Common::Enum> {
+		let _ = ProviderHandle;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"SourceControlManagement::UnregisterQuickDiffProvider"
+				.to_string(),
+		})
+	}
+
+	/// Subscribes to source-control input-box changes for `ListenerHandle`.
+	async fn OnDidChangeSourceControlInputBox(
+		&self,
+
+		ListenerHandle:u32,
+	) -> Result<(), Common::Enum> {
+		let _ = ListenerHandle;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:
+				"SourceControlManagement::OnDidChangeSourceControlInputBox"
+					.to_string(),
+		})
+	}
+
+	/// Subscribes to source-control resource-group changes for
+	/// `ListenerHandle`.
+	async fn OnDidChangeSourceControlResourceGroup(
+		&self,
+
+		ListenerHandle:u32,
+	) -> Result<(), Common::Enum> {
+		let _ = ListenerHandle;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:
+				"SourceControlManagement::OnDidChangeSourceControlResourceGroup"
+					.to_string(),
 		})
 	}
 }

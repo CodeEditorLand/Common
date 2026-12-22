@@ -10,6 +10,10 @@
 //!   default to `Common::Enum::NotImplemented` so an implementation that does
 //!   not wire the test-run surface still satisfies the contract;
 //!   `GetTestResults` defaults to an honest `NotImplemented` refusal.
+//! - `GetTestItems`, `RefreshTestController`, `GetTestRuns`,
+//!   `OnDidChangeTestItems`, `OnDidCreateTestRun`, `OnDidEndTestRun` and
+//!   `OnDidChangeTestResults` are provided methods with honest empty defaults
+//!   or `Common::Enum::NotImplemented`.
 //! - `MUST` return `Common::Enum` on failure from both operations (mechanism:
 //!   `Result<_, Common::Enum>`).
 //!
@@ -156,6 +160,90 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	async fn GetTestResults(&self) -> Result<Value, Common::Enum> {
 		Err(Common::Enum::NotImplemented {
 			FeatureName:"Testing::GetTestResults".to_string(),
+		})
+	}
+
+	/// Returns every test item reported by `ControllerID`.
+	async fn GetTestItems(
+		&self,
+
+		ControllerID:String,
+	) -> Result<Vec<DTO::TestItem>, Common::Enum> {
+		let _ = ControllerID;
+
+		Ok(Vec::new())
+	}
+
+	/// Asks `ControllerID` to refresh its test items.
+	///
+	/// Defaults to an honest `NotImplemented` refusal when the implementation
+	/// does not wire test-item refresh.
+	async fn RefreshTestController(
+		&self,
+
+		ControllerID:String,
+	) -> Result<(), Common::Enum> {
+		let _ = ControllerID;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Testing::RefreshTestController".to_string(),
+		})
+	}
+
+	/// Returns every known test run.
+	async fn GetTestRuns(&self) -> Result<Vec<DTO::TestRun>, Common::Enum> {
+		Ok(Vec::new())
+	}
+
+	/// Subscribes to test-item changes for `ListenerHandle`.
+	async fn OnDidChangeTestItems(
+		&self,
+
+		ListenerHandle:u32,
+	) -> Result<(), Common::Enum> {
+		let _ = ListenerHandle;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Testing::OnDidChangeTestItems".to_string(),
+		})
+	}
+
+	/// Subscribes to test-run creation for `ListenerHandle`.
+	async fn OnDidCreateTestRun(
+		&self,
+
+		ListenerHandle:u32,
+	) -> Result<(), Common::Enum> {
+		let _ = ListenerHandle;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Testing::OnDidCreateTestRun".to_string(),
+		})
+	}
+
+	/// Subscribes to test-run completion for `ListenerHandle`.
+	async fn OnDidEndTestRun(
+		&self,
+
+		ListenerHandle:u32,
+	) -> Result<(), Common::Enum> {
+		let _ = ListenerHandle;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Testing::OnDidEndTestRun".to_string(),
+		})
+	}
+
+	/// Subscribes to test-result changes for `ListenerHandle`.
+	async fn OnDidChangeTestResults(
+		&self,
+
+		ListenerHandle:u32,
+	) -> Result<(), Common::Enum> {
+		let _ = ListenerHandle;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Testing::OnDidChangeTestResults".to_string(),
 		})
 	}
 }

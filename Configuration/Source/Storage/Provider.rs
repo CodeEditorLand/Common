@@ -13,6 +13,8 @@
 //!   replaces the whole state of one scope.
 //! - `MUST NOT` expose a file path or storage layout: a caller names only a
 //!   scope flag and a key (mechanism: `bool` and `&str`/`String` arguments).
+//! - `GetStorageKeys`, `GetStorageEntries` and `OnDidChangeStorage` are
+//!   provided methods with honest empty/`NotImplemented` defaults.
 //!
 //! ## Limits
 //!
@@ -25,6 +27,7 @@
 use async_trait::async_trait;
 use serde_json::Value;
 
+use super::DTO;
 use crate::{Environment, Error::Common};
 
 /// An abstract service contract for an environment component that provides
@@ -103,4 +106,39 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		FullState:Value,
 	) -> Result<(), Common::Enum>;
+
+	/// Returns every key stored in one scope.
+	async fn GetStorageKeys(
+		&self,
+
+		IsGlobalScope:bool,
+	) -> Result<Vec<String>, Common::Enum> {
+		let _ = IsGlobalScope;
+
+		Ok(Vec::new())
+	}
+
+	/// Returns every key/value pair stored in one scope.
+	async fn GetStorageEntries(
+		&self,
+
+		IsGlobalScope:bool,
+	) -> Result<Vec<DTO::StorageEntry>, Common::Enum> {
+		let _ = IsGlobalScope;
+
+		Ok(Vec::new())
+	}
+
+	/// Subscribes to storage changes for `ListenerHandle`.
+	async fn OnDidChangeStorage(
+		&self,
+
+		ListenerHandle:u32,
+	) -> Result<(), Common::Enum> {
+		let _ = ListenerHandle;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Storage::OnDidChangeStorage".to_string(),
+		})
+	}
 }

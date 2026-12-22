@@ -7,6 +7,7 @@
 //!   `TaskPanelKind` and `TaskRunOn`.
 //! - `Task`, `TaskExecution` and `TaskPresentationOptions`: serializable
 //!   shapes for the `tasks` namespace, fields serialised `camelCase`.
+//! - `TaskProcess`: the process descriptor carried by task-process events.
 //! - `MUST NOT` renumber the enums: Cocoon reads the discriminants as a wire
 //!   contract (mechanism: `#[repr(u8)]` and fixed assignments).
 //! - Refuses an unknown discriminant on deserialization (mechanism: serde
@@ -154,4 +155,18 @@ pub struct TaskExecution {
 
 	/// Whether the execution has finished.
 	pub IsCompleted:bool,
+}
+
+/// The process backing one task execution.
+#[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct TaskProcess {
+	/// The process's display name.
+	pub Name:String,
+
+	/// The process identifier, when running.
+	pub ProcessID:Option<u32>,
+
+	/// The process exit code, when finished.
+	pub ExitCode:Option<i32>,
 }

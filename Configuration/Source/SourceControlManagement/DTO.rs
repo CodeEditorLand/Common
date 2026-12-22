@@ -3,8 +3,8 @@
 //! ## Contract
 //!
 //! - Schema index: declares the `DTO` namespace and its `Create`, `Group`,
-//!   `GroupUpdate`, `InputBox`, `Provider`, `Resource` and `Update` children
-//!   only.
+//!   `GroupUpdate`, `InputBox`, `Provider`, `QuickDiff`, `Resource` and
+//!   `Update` children only.
 //! - `MUST NOT` define items here; each child owns its serializable shape and
 //!   refusals.
 //!
@@ -27,6 +27,9 @@ pub mod InputBox;
 
 /// DTO for a source control management provider.
 pub mod Provider;
+
+/// DTOs for quick-diff providers and results.
+pub mod QuickDiff;
 
 /// DTO for a source control resource (file change).
 pub mod Resource;
