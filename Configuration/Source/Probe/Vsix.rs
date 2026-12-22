@@ -8,7 +8,7 @@
 //!   (`extension/package.json`).
 //! - `MUST` be the one owner of the archive layout; Mountain's
 //!   `ExtensionManagement::VsixInstaller` and
-//!   `IPC::WindServiceHandlers::Extension::ExtensionZip` read it.
+//!   `IPC::WindServiceHandlers::Extension::ExtensionZIP` read it.
 //!
 //! ## Limits
 //!
