@@ -3,8 +3,8 @@
 //! ## Contract
 //!
 //! - Declares `Channel`, `ChannelStub`, `DTO`, `EstablishHostConnection`,
-//!   `Notify`, `Provider`, `Proxy`, `Request`, `SkyEvent` and the test-only
-//!   `TypeScriptRegistry`.
+//!   `Notify`, `Provider`, `Proxy`, `Request`, `SkyEvent`, `Wire` and the
+//!   test-only `TypeScriptRegistry`.
 //! - `ChannelStub::Declared` owns the Rust lookup for the authored stub rows:
 //!   listed rows return their declared value verbatim, unlisted channel/method
 //!   is refused with `Common::Enum::IPCError` (mechanism:
@@ -55,6 +55,9 @@ pub mod Request;
 
 /// Enumerated Mountain to Sky/Wind event identifiers.
 pub mod SkyEvent;
+
+/// The shared generator for a variant-to-wire enum (`DefineWireEnum!`).
+pub mod Wire;
 
 /// Comment-aware reader for the TypeScript registry mirrors, shared by the
 /// `Channel` and `SkyEvent` parity tests. Test-only: never compiled into the
