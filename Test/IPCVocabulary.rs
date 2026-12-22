@@ -487,11 +487,14 @@ fn EveryVocabularyConstantThatNamesAChannelMatchesItsWire() {
 	for (Name, Value) in Constants {
 		let (Name, Value) = (*Name, *Value);
 
-
-		let Key = Normalize(Aliases
-			.iter()
-			.find_map(|(Alias, Variant)| (*Alias == Name).then_some(*Variant))
-			.unwrap_or(Name));
+		let Key = Normalize(
+			Aliases
+				.iter()
+				.find_map(|(Alias, Variant)| {
+					(*Alias == Name).then_some(*Variant)
+				})
+				.unwrap_or(Name),
+		);
 
 		if let Some((VariantName, Wire, _)) =
 			Channels.iter().find(|(_, _, Norm)| *Norm == Key)

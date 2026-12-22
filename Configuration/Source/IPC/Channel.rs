@@ -1449,8 +1449,6 @@ mod route_tests {
 			.nth(1)
 			.unwrap_or("");
 
-
-
 		assert_eq!(
 			AliasSection
 				.lines()
@@ -1469,9 +1467,9 @@ mod route_tests {
 
 		assert_eq!(
 			TierSection
-			.split("export const ChannelRouteSwallow")
-			.next()
-			.unwrap_or(TierSection)
+				.split("export const ChannelRouteSwallow")
+				.next()
+				.unwrap_or(TierSection)
 				.lines()
 				.filter(|Line| Line.starts_with('\t') && Line.contains(": \""))
 				.count(),
@@ -1479,7 +1477,9 @@ mod route_tests {
 		);
 
 		assert_eq!(
-			Text.split("export const ChannelRouteSwallow").nth(1).unwrap_or("")
+			Text.split("export const ChannelRouteSwallow")
+				.nth(1)
+				.unwrap_or("")
 				.lines()
 				.filter(|Line| {
 					Line.starts_with('\t') && Line.contains("\", \"")
