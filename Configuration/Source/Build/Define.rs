@@ -9,11 +9,12 @@
 //! - `Kind` is one of `Dev` (`true` unless `NODE_ENV=production` and not
 //!   `TAURI_ENV_DEBUG=true`), `Build` (`DEVELOPMENT-`/`PRODUCTION-` plus
 //!   `Increment`) or `Env` (the JSON string of `Env[Env] ?? Default`); the
-//!   `ResolveDefines` function in the TypeScript mirror owns those derivations,
-//!   and the `Dev` shape is owned by `Common::Build::Dev`, the `Build` shape by
-//!   `Common::Build::Increment` (Rest Compile folds their values into every
-//!   compiled module; the Rust orchestrators pass the same values to Sky as
-//!   `__DEV__`, `__TRACK_DISPOSABLES__` and `__INCREMENT__`).
+//!   the `Dev` derivation is owned by `Common::Build::Dev` and the `Build`
+//!   derivation by `Common::Build::Increment` (Rest Compile folds their values
+//!   into every compiled module; the Rust orchestrators pass the same values to
+//!   Sky as `__DEV__`, `__TRACK_DISPOSABLES__` and `__INCREMENT__`). The
+//!   `ResolveDefines` function in the TypeScript mirror passes those provided
+//!   values through and derives only the `Env` kind.
 //! - Refuses a fourth `Kind`: `DefineKind` in the mirror is the closed union
 //!   `Dev | Build | Env` (mechanism: TypeScript type).
 //! - `MUST` mirror this table into
