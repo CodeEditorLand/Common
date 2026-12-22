@@ -250,6 +250,11 @@ DefineSkyEvents! {
 
 	TreeViewRefresh                               => "sky://tree-view/refresh",
 
+	// `MainThreadTreeViewsShape/$resolveDropFileData` -> Sky reads the file
+	// bytes retained for a tree drop request and answers `{ buffer: base64 }`
+	// or `null`.
+	TreeViewResolveDropFileData                   => "sky://tree-view/resolveDropFileData",
+
 	TreeViewRestoreState                          => "sky://tree-view/restore-state",
 
 	TreeViewReveal                                => "sky://tree-view/reveal",
