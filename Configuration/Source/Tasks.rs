@@ -1,0 +1,82 @@
+//! # Tasks: the task-provider and task-execution contract
+//!
+//! ## Contract
+//!
+//! - `Trait: Environment::Trait + Send + Sync` declares the `tasks` namespace
+//!   surface: `RegisterTaskProvider`, `UnregisterTaskProvider`, `FetchTasks`,
+//!   `ExecuteTask`, `TerminateTask` and `GetTaskExecutions`.
+//! - `MUST` return `Ok(None)` or an empty list for an absent task type or
+//!   execution and `Err(Common::Enum)` only for a host failure (mechanism:
+//!   `Result`).
+//! - `MUST` identify a running task by the execution identifier the host
+//!   returned from `ExecuteTask` (mechanism: `TerminateTask` takes that
+//!   identifier).
+//! - Refuses a failed task operation with `Common::Enum` (mechanism:
+//!   `Result`).
+//!
+//! ## Limits
+//!
+//! - Does not resolve `package.json` task definitions or run problem matchers:
+//!   the host owns task discovery and execution.
+//! - Does not model task events (`onDidStartTask`, `onDidEndTask`,
+//!   `onDidStartTaskProcess`, `onDidEndTaskProcess`); those cross the Sky
+//!   event channel.
+//! - Does not define the task execution payload in full: the DTO carries the
+//!   opaque definition and execution fields as `Value`.
+
+use async_trait::async_trait;
+use serde_json::Value;
+
+use crate::{Environment, Error::Common};
+
+/// Data transfer objects for the task surface.
+pub mod DTO;
+
+/// The `tasks` namespace contract for an environment component: task-provider
+/// registration, task discovery and task execution.
+#[async_trait]
+pub trait Trait: Environment::Trait + Send + Sync {
+	/// Registers a task provider for `TaskType`.
+	async fn RegisterTaskProvider(
+		&self,
+
+		TaskType:String,
+
+		ProviderHandle:u32,
+
+		SideCarIdentifier:String,
+	) -> Result<(), Common::Enum>;
+
+	/// Removes the task provider registered for `TaskType`.
+	async fn UnregisterTaskProvider(
+		&self,
+
+		TaskType:String,
+	) -> Result<(), Common::Enum>;
+
+	/// Fetches tasks from the registered providers, optionally filtered by
+	/// task type.
+	async fn FetchTasks(
+		&self,
+
+		TaskType:Option<String>,
+	) -> Result<Vec<Value>, Common::Enum>;
+
+	/// Executes a task and returns a `DTO::TaskExecution` value.
+	async fn ExecuteTask(
+		&self,
+
+		Task:Value,
+	) -> Result<Value, Common::Enum>;
+
+	/// Terminates the running task identified by `TaskExecutionID`.
+	async fn TerminateTask(
+		&self,
+
+		TaskExecutionID:String,
+	) -> Result<(), Common::Enum>;
+
+	/// Returns every currently running task execution.
+	async fn GetTaskExecutions(&self)
+	-> Result<Vec<Value>, Common::Enum>;
+}

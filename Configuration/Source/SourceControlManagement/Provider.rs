@@ -12,6 +12,10 @@
 //!   Common::Enum>`: applies the `DTO::GroupUpdate` state to one group.
 //! - `RegisterInputBox(ProviderHandle, InputBoxData) -> Result<(),
 //!   Common::Enum>`: sets the `DTO::InputBox` state for the provider.
+//! - `GetSourceControls`, `SetActiveProvider` and
+//!   `RegisterQuickDiffProvider` are provided methods defaulting to an empty
+//!   list or `Common::Enum::NotImplemented` so an implementation that does not
+//!   wire the extended SCM surface still satisfies the contract.
 //! - `MUST` allocate the provider handle in the host and return it: the handle
 //!   is an output, not an input (mechanism: `Result<u32, _>`).
 //!
@@ -129,4 +133,45 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		// DTO: SourceControlManagement::DTO::InputBox
 		InputBoxData:Value,
 	) -> Result<(), Common::Enum>;
+
+	/// Returns every registered source control provider.
+	async fn GetSourceControls(&self) -> Result<Vec<Value>, Common::Enum> {
+		Ok(Vec::new())
+	}
+
+	/// Marks the provider identified by `ProviderHandle` as active.
+	///
+	/// Defaults to an honest `NotImplemented` refusal when the implementation
+	/// does not wire active-provider selection.
+	async fn SetActiveProvider(
+		&self,
+
+		ProviderHandle:u32,
+	) -> Result<(), Common::Enum> {
+		let _ = ProviderHandle;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"SourceControlManagement::SetActiveProvider"
+				.to_string(),
+		})
+	}
+
+	/// Registers a quick-diff provider for source control.
+	///
+	/// Defaults to an honest `NotImplemented` refusal when the implementation
+	/// does not wire quick-diff providers.
+	async fn RegisterQuickDiffProvider(
+		&self,
+
+		ProviderHandle:u32,
+
+		SideCarIdentifier:String,
+	) -> Result<(), Common::Enum> {
+		let _ = (ProviderHandle, SideCarIdentifier);
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"SourceControlManagement::RegisterQuickDiffProvider"
+				.to_string(),
+		})
+	}
 }

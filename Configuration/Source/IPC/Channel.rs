@@ -855,6 +855,283 @@ DefineChannels! {
 	PolicySerialize                               => "policy:serialize",
 
 	PolicyRegisterPolicyChange                    => "policy:registerPolicyChange",
+
+	// --- Store::Vocabulary::IPC wires not previously in the registry ---
+	// Every wire `Store::Vocabulary::IPC` names is declared here so Mountain's
+	// dispatcher and the Wind mirror share one complete table. The vocabulary
+	// constant spelling normalizes to the variant spelling
+	// (`Common::Test::IPCVocabulary`).
+	MountainInvoke                                => "MountainIPCInvoke",
+
+	ExtensionsSetDisabled                         => "extensions:setDisabled",
+
+	SearchFileSearch                              => "search:fileSearch",
+
+	SearchOnDidChangeResult                       => "search:onDidChangeResult",
+
+	SearchSearchFile                              => "search:searchFile",
+
+	SearchSearchText                              => "search:searchText",
+
+	SearchTextSearch                              => "search:textSearch",
+
+	WorkspacesGetWorkSpaceName                    => "workspaces:getWorkSpaceName",
+
+	// Extension host starter (prefix-matched by Mountain's dispatcher).
+	ExtensionHostStarterCreateExtensionHost       => "extensionHostStarter:createExtensionHost",
+
+	ExtensionHostStarterGetExitInfo               => "extensionHostStarter:getExitInfo",
+
+	ExtensionHostStarterKill                      => "extensionHostStarter:kill",
+
+	ExtensionHostStarterStart                     => "extensionHostStarter:start",
+
+	ExtensionHostStarterWaitForExit               => "extensionHostStarter:waitForExit",
+
+	// Local PTY service (prefix-matched by Mountain's dispatcher).
+	LocalPTYAcknowledgeDataEvent                  => "localPty:acknowledgeDataEvent",
+
+	LocalPTYAttachToProcess                       => "localPty:attachToProcess",
+
+	LocalPTYCreateProcess                         => "localPty:createProcess",
+
+	LocalPTYDetachFromProcess                     => "localPty:detachFromProcess",
+
+	LocalPTYDispose                               => "localPty:dispose",
+
+	LocalPTYFreePortKillProcess                   => "localPty:freePortKillProcess",
+
+	LocalPTYGetBackendOS                          => "localPty:getBackendOS",
+
+	LocalPTYGetDefaultSystemShell                 => "localPty:getDefaultSystemShell",
+
+	LocalPTYGetEnvironment                        => "localPty:getEnvironment",
+
+	LocalPTYGetLatency                            => "localPty:getLatency",
+
+	LocalPTYGetPerformanceMarks                   => "localPty:getPerformanceMarks",
+
+	LocalPTYGetProfiles                           => "localPty:getProfiles",
+
+	LocalPTYGetRevivedPTYNewID                    => "localPty:getRevivedPtyNewId",
+
+	LocalPTYGetTerminalLayoutInfo                 => "localPty:getTerminalLayoutInfo",
+
+	LocalPTYInput                                 => "localPty:input",
+
+	LocalPTYInstallAutoReply                      => "localPty:installAutoReply",
+
+	LocalPTYListProcesses                         => "localPty:listProcesses",
+
+	LocalPTYOrphanQuestionReply                   => "localPty:orphanQuestionReply",
+
+	LocalPTYProcessBinary                         => "localPty:processBinary",
+
+	LocalPTYReduceConnectionGraceTime             => "localPty:reduceConnectionGraceTime",
+
+	LocalPTYRefreshProperty                       => "localPty:refreshProperty",
+
+	LocalPTYResize                                => "localPty:resize",
+
+	LocalPTYReviveTerminalProcesses               => "localPty:reviveTerminalProcesses",
+
+	LocalPTYSerializeTerminalState                => "localPty:serializeTerminalState",
+
+	LocalPTYSetTerminalLayoutInfo                 => "localPty:setTerminalLayoutInfo",
+
+	LocalPTYShutdown                              => "localPty:shutdown",
+
+	LocalPTYSpawn                                 => "localPty:spawn",
+
+	LocalPTYStart                                 => "localPty:start",
+
+	LocalPTYUninstallAllAutoReplies               => "localPty:uninstallAllAutoReplies",
+
+	LocalPTYUpdateIcon                            => "localPty:updateIcon",
+
+	LocalPTYUpdateProperty                        => "localPty:updateProperty",
+
+	LocalPTYUpdateTitle                           => "localPty:updateTitle",
+
+	LocalPTYWrite                                 => "localPty:write",
+
+	// Native host service (prefix-matched by Mountain's dispatcher).
+	NativeHostExit                                => "nativeHost:exit",
+
+	NativeHostFindFreePort                        => "nativeHost:findFreePort",
+
+	NativeHostFocusWindow                         => "nativeHost:focusWindow",
+
+	NativeHostGetActiveWindowID                   => "nativeHost:getActiveWindowId",
+
+	NativeHostGetCurrentThermalState              => "nativeHost:getCurrentThermalState",
+
+	NativeHostGetCursorScreenPoint                => "nativeHost:getCursorScreenPoint",
+
+	NativeHostGetOSColorScheme                    => "nativeHost:getOSColorScheme",
+
+	NativeHostGetOSProperties                     => "nativeHost:getOSProperties",
+
+	NativeHostGetOSStatistics                     => "nativeHost:getOSStatistics",
+
+	NativeHostGetOSVirtualMachineHint             => "nativeHost:getOSVirtualMachineHint",
+
+	NativeHostGetProcessID                        => "nativeHost:getProcessId",
+
+	NativeHostGetSystemIdleState                  => "nativeHost:getSystemIdleState",
+
+	NativeHostGetSystemIdleTime                   => "nativeHost:getSystemIdleTime",
+
+	NativeHostGetWindowCount                      => "nativeHost:getWindowCount",
+
+	NativeHostGetWindows                          => "nativeHost:getWindows",
+
+	NativeHostHasClipboard                        => "nativeHost:hasClipboard",
+
+	NativeHostHasWSLFeatureInstalled              => "nativeHost:hasWSLFeatureInstalled",
+
+	NativeHostInstallShellCommand                 => "nativeHost:installShellCommand",
+
+	NativeHostIsAdmin                             => "nativeHost:isAdmin",
+
+	NativeHostIsFullScreen                        => "nativeHost:isFullScreen",
+
+	NativeHostIsMaximized                         => "nativeHost:isMaximized",
+
+	NativeHostIsOnBatteryPower                    => "nativeHost:isOnBatteryPower",
+
+	NativeHostIsPortFree                          => "nativeHost:isPortFree",
+
+	NativeHostIsPowerSaveBlockerStarted           => "nativeHost:isPowerSaveBlockerStarted",
+
+	NativeHostIsRunningUnderARM64Translation      => "nativeHost:isRunningUnderARM64Translation",
+
+	NativeHostIsWindowAlwaysOnTop                 => "nativeHost:isWindowAlwaysOnTop",
+
+	NativeHostKillProcess                         => "nativeHost:killProcess",
+
+	NativeHostLoadCertificates                    => "nativeHost:loadCertificates",
+
+	NativeHostLookupAuthorization                 => "nativeHost:lookupAuthorization",
+
+	NativeHostLookupKerberosAuthorization         => "nativeHost:lookupKerberosAuthorization",
+
+	NativeHostMaximizeWindow                      => "nativeHost:maximizeWindow",
+
+	NativeHostMergeAllWindowTabs                  => "nativeHost:mergeAllWindowTabs",
+
+	NativeHostMinimizeWindow                      => "nativeHost:minimizeWindow",
+
+	NativeHostMoveItemToTrash                     => "nativeHost:moveItemToTrash",
+
+	NativeHostMoveWindowTabToNewWindow            => "nativeHost:moveWindowTabToNewWindow",
+
+	NativeHostMoveWindowTop                       => "nativeHost:moveWindowTop",
+
+	NativeHostNewWindowTab                        => "nativeHost:newWindowTab",
+
+	NativeHostNotifyReady                         => "nativeHost:notifyReady",
+
+	NativeHostOnDidChangeMaximizeState            => "nativeHost:onDidChangeMaximizeState",
+
+	NativeHostOpenAgentsWindow                    => "nativeHost:openAgentsWindow",
+
+	NativeHostOpenAuxiliaryWindow                 => "nativeHost:openAuxiliaryWindow",
+
+	NativeHostOpenDevTools                        => "nativeHost:openDevTools",
+
+	NativeHostOpenDevToolsWindow                  => "nativeHost:openDevToolsWindow",
+
+	NativeHostOpenExternal                        => "nativeHost:openExternal",
+
+	NativeHostPickFileAndOpen                     => "nativeHost:pickFileAndOpen",
+
+	NativeHostPickFileFolderAndOpen               => "nativeHost:pickFileFolderAndOpen",
+
+	NativeHostPickFolderAndOpen                   => "nativeHost:pickFolderAndOpen",
+
+	NativeHostPickWorkspaceAndOpen                => "nativeHost:pickWorkspaceAndOpen",
+
+	NativeHostPositionWindow                      => "nativeHost:positionWindow",
+
+	NativeHostQuit                                => "nativeHost:quit",
+
+	NativeHostReadClipboardBuffer                 => "nativeHost:readClipboardBuffer",
+
+	NativeHostReadClipboardFindText               => "nativeHost:readClipboardFindText",
+
+	NativeHostReadClipboardText                   => "nativeHost:readClipboardText",
+
+	NativeHostReadImage                           => "nativeHost:readImage",
+
+	NativeHostRelaunch                            => "nativeHost:relaunch",
+
+	NativeHostReload                              => "nativeHost:reload",
+
+	NativeHostResolveProxy                        => "nativeHost:resolveProxy",
+
+	NativeHostSaveWindowSplash                    => "nativeHost:saveWindowSplash",
+
+	NativeHostSetBackgroundThrottling             => "nativeHost:setBackgroundThrottling",
+
+	NativeHostSetDocumentEdited                   => "nativeHost:setDocumentEdited",
+
+	NativeHostSetMinimumSize                      => "nativeHost:setMinimumSize",
+
+	NativeHostSetRepresentedFilename              => "nativeHost:setRepresentedFilename",
+
+	NativeHostSetTitle                            => "nativeHost:setTitle",
+
+	NativeHostSetWindowAlwaysOnTop                => "nativeHost:setWindowAlwaysOnTop",
+
+	NativeHostShowItemInFolder                    => "nativeHost:showItemInFolder",
+
+	NativeHostShowMessageBox                      => "nativeHost:showMessageBox",
+
+	NativeHostShowNextWindowTab                   => "nativeHost:showNextWindowTab",
+
+	NativeHostShowOpenDialog                      => "nativeHost:showOpenDialog",
+
+	NativeHostShowPreviousWindowTab               => "nativeHost:showPreviousWindowTab",
+
+	NativeHostShowSaveDialog                      => "nativeHost:showSaveDialog",
+
+	NativeHostStartPowerSaveBlocker               => "nativeHost:startPowerSaveBlocker",
+
+	NativeHostStopPowerSaveBlocker                => "nativeHost:stopPowerSaveBlocker",
+
+	NativeHostToggleDevTools                      => "nativeHost:toggleDevTools",
+
+	NativeHostToggleFullScreen                    => "nativeHost:toggleFullScreen",
+
+	NativeHostToggleWindowAlwaysOnTop             => "nativeHost:toggleWindowAlwaysOnTop",
+
+	NativeHostToggleWindowTabsBar                 => "nativeHost:toggleWindowTabsBar",
+
+	NativeHostTriggerPaste                        => "nativeHost:triggerPaste",
+
+	NativeHostUninstallShellCommand               => "nativeHost:uninstallShellCommand",
+
+	NativeHostUnmaximizeWindow                    => "nativeHost:unmaximizeWindow",
+
+	NativeHostUpdateTouchBar                      => "nativeHost:updateTouchBar",
+
+	NativeHostUpdateWindowAccentColor             => "nativeHost:updateWindowAccentColor",
+
+	NativeHostUpdateWindowControls                => "nativeHost:updateWindowControls",
+
+	NativeHostWriteClipboardBuffer                => "nativeHost:writeClipboardBuffer",
+
+	NativeHostWriteClipboardFindText              => "nativeHost:writeClipboardFindText",
+
+	NativeHostWriteClipboardText                  => "nativeHost:writeClipboardText",
+
+	// Remaining standalone wires.
+	TerminalLayoutInfo                            => "terminal:layoutInfo",
+
+	TextOpen                                      => "text:open",
+
+	URLOpenExternal                               => "url:openExternal",
 }
 
 impl Enum {

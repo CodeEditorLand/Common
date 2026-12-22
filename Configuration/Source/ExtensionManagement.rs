@@ -12,6 +12,10 @@
 //! - `MUST NOT` expose a concrete store: the contract returns parsed JSON
 //!   metadata (mechanism: `Vec<Value>` / `Option<Value>` return types).
 //! - Refuses a failed scan or lookup with `Common::Enum` (mechanism: `Result`).
+//! - `ActivateExtension`, `DeactivateExtension`, `InstallExtension`,
+//!   `UninstallExtension` and `SetExtensionEnabled` default to an honest
+//!   `Common::Enum::NotImplemented` refusal; `GetExtensionManifest` defaults
+//!   to `Ok(None)` and `GetAllExtensions` defaults to an empty list.
 //!
 //! ## Limits
 //!
@@ -71,4 +75,114 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		ExtensionID:String,
 	) -> Result<Option<Value>, Common::Enum>;
+
+	/// Returns every extension, optionally including disabled ones.
+	///
+	/// Defaults to an empty list when the implementation does not expose a
+	/// separate all-extensions view.
+	async fn GetAllExtensions(
+		&self,
+
+		IncludeDisabled:bool,
+	) -> Result<Vec<Value>, Common::Enum> {
+		let _ = IncludeDisabled;
+
+		Ok(Vec::new())
+	}
+
+	/// Returns the parsed `package.json` manifest for `ExtensionID`, or
+	/// `None`.
+	async fn GetExtensionManifest(
+		&self,
+
+		ExtensionID:String,
+	) -> Result<Option<Value>, Common::Enum> {
+		let _ = ExtensionID;
+
+		Ok(None)
+	}
+
+	/// Activates `ExtensionID` and returns the extension's activation result.
+	///
+	/// Defaults to an honest `NotImplemented` refusal when the implementation
+	/// does not wire extension activation.
+	async fn ActivateExtension(
+		&self,
+
+		ExtensionID:String,
+	) -> Result<Value, Common::Enum> {
+		let _ = ExtensionID;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"ExtensionManagement::ActivateExtension".to_string(),
+		})
+	}
+
+	/// Deactivates `ExtensionID`.
+	///
+	/// Defaults to an honest `NotImplemented` refusal when the implementation
+	/// does not wire extension deactivation.
+	async fn DeactivateExtension(
+		&self,
+
+		ExtensionID:String,
+	) -> Result<(), Common::Enum> {
+		let _ = ExtensionID;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"ExtensionManagement::DeactivateExtension".to_string(),
+		})
+	}
+
+	/// Installs `ExtensionID`, optionally at `Version`.
+	///
+	/// Defaults to an honest `NotImplemented` refusal when the implementation
+	/// does not wire extension installation.
+	async fn InstallExtension(
+		&self,
+
+		ExtensionID:String,
+
+		Version:Option<String>,
+	) -> Result<(), Common::Enum> {
+		let _ = (ExtensionID, Version);
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"ExtensionManagement::InstallExtension".to_string(),
+		})
+	}
+
+	/// Uninstalls `ExtensionID`.
+	///
+	/// Defaults to an honest `NotImplemented` refusal when the implementation
+	/// does not wire extension uninstallation.
+	async fn UninstallExtension(
+		&self,
+
+		ExtensionID:String,
+	) -> Result<(), Common::Enum> {
+		let _ = ExtensionID;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"ExtensionManagement::UninstallExtension".to_string(),
+		})
+	}
+
+	/// Enables or disables `ExtensionID`.
+	///
+	/// Defaults to an honest `NotImplemented` refusal when the implementation
+	/// does not wire extension enablement.
+	async fn SetExtensionEnabled(
+		&self,
+
+		ExtensionID:String,
+
+		Enabled:bool,
+	) -> Result<(), Common::Enum> {
+		let _ = (ExtensionID, Enabled);
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"ExtensionManagement::SetExtensionEnabled".to_string(),
+		})
+	}
 }

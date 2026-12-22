@@ -10,6 +10,10 @@
 //! - `MUST` pass rule spellings through verbatim.
 //! - Refuses a failed resolution with `Err(Common::Enum)` (mechanism:
 //!   `Result`).
+//! - `GetAllKeybindings`, `AddKeybinding`, `RemoveKeybinding`,
+//!   `LookupKeybinding`, `ResolveKeybinding` and `EvaluateWhenClause` are
+//!   provided methods defaulting to an absent answer or an honest
+//!   `Common::Enum::NotImplemented` refusal.
 //!
 //! ## Limits
 //!
@@ -41,4 +45,76 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	/// Returns `Err(Common::Enum)` when the environment cannot resolve the
 	/// merged keybindings.
 	async fn GetResolvedKeybinding(&self) -> Result<Value, Common::Enum>;
+
+	/// Returns every keybinding rule, resolved and unresolved.
+	async fn GetAllKeybindings(&self) -> Result<Value, Common::Enum> {
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Keybinding::GetAllKeybindings".to_string(),
+		})
+	}
+
+	/// Adds a keybinding rule.
+	async fn AddKeybinding(
+		&self,
+
+		Rule:Value,
+	) -> Result<(), Common::Enum> {
+		let _ = Rule;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Keybinding::AddKeybinding".to_string(),
+		})
+	}
+
+	/// Removes a keybinding rule.
+	async fn RemoveKeybinding(
+		&self,
+
+		Rule:Value,
+	) -> Result<(), Common::Enum> {
+		let _ = Rule;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Keybinding::RemoveKeybinding".to_string(),
+		})
+	}
+
+	/// Looks up the keybinding for `Key` under `When`.
+	async fn LookupKeybinding(
+		&self,
+
+		Key:String,
+
+		When:Option<String>,
+	) -> Result<Option<Value>, Common::Enum> {
+		let _ = (Key, When);
+
+		Ok(None)
+	}
+
+	/// Resolves `Key` under `When` to its command and arguments.
+	async fn ResolveKeybinding(
+		&self,
+
+		Key:String,
+
+		When:Option<String>,
+	) -> Result<Option<Value>, Common::Enum> {
+		let _ = (Key, When);
+
+		Ok(None)
+	}
+
+	/// Evaluates a `when` clause expression.
+	async fn EvaluateWhenClause(
+		&self,
+
+		When:String,
+	) -> Result<bool, Common::Enum> {
+		let _ = When;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Keybinding::EvaluateWhenClause".to_string(),
+		})
+	}
 }

@@ -6,13 +6,21 @@
 //!   registering, unregistering and invoking every language-feature provider.
 //! - `ProvideDocumentColors`, `ProvideTypeDefinition`, `ProvideImplementation`,
 //!   `ProvideDeclaration`, `ProvideDocumentRangeSemanticTokens`,
-//!   `ProvideEvaluatableExpression` and `ProvideInlineValues` are provided
-//!   methods defaulting to `Ok(None)` so an implementation that does not wire a
+//!   `ProvideEvaluatableExpression`, `ProvideInlineValues`,
+//!   `ProvideDocumentRangesFormattingEdits`, `ProvideColorPresentations`,
+//!   `ProvideMultiDocumentHighlights`, `ProvideNewSymbolNames`,
+//!   `ProvideStructuralDiff`, `ProvideDocumentOnDropEdits`,
+//!   `PrepareDocumentPaste` and `ProvidePasteEdits` are provided methods
+//!   defaulting to `Ok(None)` so an implementation that does not wire a
 //!   provider family still satisfies the contract; an implementation that
 //!   supports the family overrides the method.
 //! - `RegisterProvider(...) -> Result<u32, Common::Enum>`: registers one
 //!   provider and returns its unique handle; `UnregisterProvider(Handle) ->
 //!   Result<(), Common::Enum>` removes that registration.
+//! - `GetLanguages`, `GetEncodedLanguageID`, `SetTextDocumentLanguage` and
+//!   `SetLanguageConfiguration` are provided methods defaulting to an empty
+//!   list or `Common::Enum::NotImplemented` so an implementation that does not
+//!   wire the language registry still satisfies the contract.
 //! - `MUST` make every operation fallible: registration, invocation and lookup
 //!   return `Result<_, Common::Enum>` so a provider that cannot answer surfaces
 //!   its error rather than an empty result (mechanism: `Result`).
@@ -82,6 +90,68 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	/// # Parameters
 	/// * `Handle`: The unique handle of the provider registration to remove.
 	async fn UnregisterProvider(&self, Handle:u32) -> Result<(), Common::Enum>;
+
+	// --- Language registry ---
+
+	/// Returns the known languages as opaque `LanguageDTO` values.
+	///
+	/// Defaults to an empty list when the implementation does not expose a
+	/// language registry.
+	async fn GetLanguages(&self) -> Result<Vec<Value>, Common::Enum> {
+		Ok(Vec::new())
+	}
+
+	/// Returns the numeric language identifier encoded for `LanguageID`.
+	///
+	/// Defaults to an honest `NotImplemented` refusal when the implementation
+	/// does not encode language identifiers.
+	async fn GetEncodedLanguageID(
+		&self,
+
+		LanguageID:String,
+	) -> Result<u32, Common::Enum> {
+		let _ = LanguageID;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"LanguageFeature::GetEncodedLanguageID".to_string(),
+		})
+	}
+
+	/// Changes the language identifier of the document at `DocumentURI`.
+	///
+	/// Defaults to an honest `NotImplemented` refusal when the implementation
+	/// does not wire language changes.
+	async fn SetTextDocumentLanguage(
+		&self,
+
+		DocumentURI:Url,
+
+		LanguageID:String,
+	) -> Result<Value, Common::Enum> {
+		let _ = (DocumentURI, LanguageID);
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"LanguageFeature::SetTextDocumentLanguage".to_string(),
+		})
+	}
+
+	/// Sets the language configuration for `LanguageID`.
+	///
+	/// Defaults to an honest `NotImplemented` refusal when the implementation
+	/// does not wire language configuration.
+	async fn SetLanguageConfiguration(
+		&self,
+
+		LanguageID:String,
+
+		Configuration:Value,
+	) -> Result<(), Common::Enum> {
+		let _ = (LanguageID, Configuration);
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"LanguageFeature::SetLanguageConfiguration".to_string(),
+		})
+	}
 
 	// --- Invocation Methods ---
 
@@ -228,6 +298,27 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		// FormattingOptions DTO
 		OptionsDTO:Value,
 	) -> Result<Option<Vec<TextEdit::Struct>>, Common::Enum>;
+
+	/// Provides formatting edits for several ranges of a document in one
+	/// call.
+	///
+	/// Defaults to `Ok(None)` when the implementation does not wire a
+	/// multi-range formatting provider.
+	async fn ProvideDocumentRangesFormattingEdits(
+		&self,
+
+		DocumentURI:Url,
+
+		// Range DTOs
+		RangesDTO:Value,
+
+		// FormattingOptions DTO
+		OptionsDTO:Value,
+	) -> Result<Option<Vec<TextEdit::Struct>>, Common::Enum> {
+		let _ = (DocumentURI, RangesDTO, OptionsDTO);
+
+		Ok(None)
+	}
 
 	/// Provides hover information at the given position.
 	async fn ProvideHover(
@@ -377,6 +468,160 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		RangeDTO:Value,
 	) -> Result<Option<Value /* Vec<InlayHintDTO> */>, Common::Enum>;
+
+	/// Provides the color presentations for a color in a document.
+	///
+	/// Defaults to `Ok(None)` when the implementation does not wire a color
+	/// provider.
+	async fn ProvideColorPresentations(
+		&self,
+
+		DocumentURI:Url,
+
+		// ColorInformation DTO
+		ColorInfoDTO:Value,
+	) -> Result<Option<Value /* Vec<ColorPresentationDTO> */>, Common::Enum>
+	{
+		let _ = (DocumentURI, ColorInfoDTO);
+
+		Ok(None)
+	}
+
+	/// Provides document highlights for the symbol at the given position
+	/// across several documents.
+	///
+	/// Defaults to `Ok(None)` when the implementation does not wire a
+	/// multi-document highlight provider.
+	async fn ProvideMultiDocumentHighlights(
+		&self,
+
+		DocumentURI:Url,
+
+		PositionDTO:Position::Struct,
+
+		// Other document URIs DTO
+		OtherDocumentsDTO:Value,
+	) -> Result<Option<Value /* Vec<MultiDocumentHighlightDTO> */>,
+		Common::Enum>
+	{
+		let _ = (DocumentURI, PositionDTO, OtherDocumentsDTO);
+
+		Ok(None)
+	}
+
+	/// Provides candidate new symbol names for a range.
+	///
+	/// Defaults to `Ok(None)` when the implementation does not wire a
+	/// new-symbol-names provider.
+	async fn ProvideNewSymbolNames(
+		&self,
+
+		DocumentURI:Url,
+
+		// Range DTO
+		RangeDTO:Value,
+
+		// NewSymbolNameTriggerKind DTO
+		TriggerKindDTO:Value,
+	) -> Result<Option<Value /* Vec<NewSymbolNameDTO> */>, Common::Enum> {
+		let _ = (DocumentURI, RangeDTO, TriggerKindDTO);
+
+		Ok(None)
+	}
+
+	/// Provides a structural diff between an original and a modified
+	/// document.
+	///
+	/// Defaults to `Ok(None)` when the implementation does not wire a
+	/// structural-diff provider.
+	async fn ProvideStructuralDiff(
+		&self,
+
+		OriginalURI:Url,
+
+		// Original document version DTO
+		OriginalVersionDTO:Value,
+
+		ModifiedURI:Url,
+
+		// Modified document version DTO
+		ModifiedVersionDTO:Value,
+
+		// StructuralDiffContext DTO
+		ContextDTO:Value,
+	) -> Result<Option<Value /* StructuralDiffDTO */>, Common::Enum> {
+		let _ = (
+			OriginalURI,
+			OriginalVersionDTO,
+			ModifiedURI,
+			ModifiedVersionDTO,
+			ContextDTO,
+		);
+
+		Ok(None)
+	}
+
+	/// Provides edit results for a drag-and-drop operation into a document.
+	///
+	/// Defaults to `Ok(None)` when the implementation does not wire a
+	/// document-drop-edit provider.
+	async fn ProvideDocumentOnDropEdits(
+		&self,
+
+		DocumentURI:Url,
+
+		PositionDTO:Position::Struct,
+
+		// DataTransfer DTO
+		DataTransferDTO:Value,
+	) -> Result<Option<Value /* DocumentDropEditDTO */>, Common::Enum> {
+		let _ = (DocumentURI, PositionDTO, DataTransferDTO);
+
+		Ok(None)
+	}
+
+	/// Prepares a paste edit operation for a set of ranges.
+	///
+	/// Defaults to `Ok(None)` when the implementation does not wire a
+	/// document-paste-edit provider.
+	async fn PrepareDocumentPaste(
+		&self,
+
+		DocumentURI:Url,
+
+		// Range DTOs
+		RangesDTO:Value,
+
+		// DataTransfer DTO
+		DataTransferDTO:Value,
+	) -> Result<Option<Value /* DocumentPasteEditDTO */>, Common::Enum> {
+		let _ = (DocumentURI, RangesDTO, DataTransferDTO);
+
+		Ok(None)
+	}
+
+	/// Provides paste edits for a set of ranges.
+	///
+	/// Defaults to `Ok(None)` when the implementation does not wire a
+	/// document-paste-edit provider.
+	async fn ProvidePasteEdits(
+		&self,
+
+		DocumentURI:Url,
+
+		// Range DTOs
+		RangesDTO:Value,
+
+		// DataTransfer DTO
+		DataTransferDTO:Value,
+
+		// DocumentPasteContext DTO
+		ContextDTO:Value,
+	) -> Result<Option<Value /* DocumentPasteEditDTO */>, Common::Enum> {
+		let _ = (DocumentURI, RangesDTO, DataTransferDTO, ContextDTO);
+
+		Ok(None)
+	}
 
 	/// Provides type hierarchy supertypes for the given item.
 	async fn ProvideTypeHierarchySupertypes(

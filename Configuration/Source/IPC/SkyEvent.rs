@@ -302,6 +302,8 @@ DefineSkyEvents! {
 
 	WebviewPostMessage                            => "sky://webview/post-message",
 
+	WebviewRegisterSerializer                     => "sky://webview/registerSerializer",
+
 	WebviewRevealed                               => "sky://webview/revealed",
 
 	WebviewSetHTML                                => "sky://webview/set-html",
@@ -309,6 +311,8 @@ DefineSkyEvents! {
 	WebviewFindInFrame                            => "sky://webview/findInFrame",
 
 	WebviewStopFindInFrame                        => "sky://webview/stopFindInFrame",
+
+	WebviewUnregisterSerializer                   => "sky://webview/unregisterSerializer",
 
 	// --- Window ---
 	WindowShowTextDocument                        => "sky://window/showTextDocument",
@@ -378,6 +382,8 @@ DefineSkyEvents! {
 	WorkspaceSaveAll                              => "sky://workspace/saveAll",
 
 	WorkspaceSaveAs                               => "sky://workspace/saveAs",
+
+	WorkspaceTrustChanged                         => "sky://workspace/trustChanged",
 
 	// --- Webview camelCase suffixes emitted by Mountain's Effect dispatcher ---
 	// `Webview.rs` emits `format!("sky://webview/{Suffix}")` for these methods;

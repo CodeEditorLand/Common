@@ -15,6 +15,10 @@
 //!   panel's HTML content.
 //! - `PostMessageToWebview(Handle, Message) -> Result<bool, Common::Enum>`:
 //!   posts a JSON message to the content script; `Ok(true)` when posted.
+//! - `RegisterWebviewPanelSerializer`, `RegisterWebviewViewProvider` and
+//!   `UnregisterWebviewViewProvider` default to an honest
+//!   `Common::Enum::NotImplemented` refusal so an implementation that does not
+//!   wire the webview-provider families still satisfies the contract.
 //! - `MUST` address an existing panel by the `Handle` returned from
 //!   `CreateWebviewPanel` (mechanism: the `Handle` argument of every other
 //!   method).
@@ -171,4 +175,53 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		Message:Value,
 	) -> Result<bool, Common::Enum>;
+
+	/// Registers a webview panel serializer for `ViewType`.
+	async fn RegisterWebviewPanelSerializer(
+		&self,
+
+		ViewType:String,
+
+		ProviderHandle:u32,
+
+		SideCarIdentifier:String,
+	) -> Result<(), Common::Enum> {
+		let _ = (ViewType, ProviderHandle, SideCarIdentifier);
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Webview::RegisterWebviewPanelSerializer".to_string(),
+		})
+	}
+
+	/// Registers a webview view provider for `ViewID`.
+	async fn RegisterWebviewViewProvider(
+		&self,
+
+		ViewID:String,
+
+		ProviderHandle:u32,
+
+		SideCarIdentifier:String,
+
+		Options:Option<Value>,
+	) -> Result<(), Common::Enum> {
+		let _ = (ViewID, ProviderHandle, SideCarIdentifier, Options);
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Webview::RegisterWebviewViewProvider".to_string(),
+		})
+	}
+
+	/// Removes the webview view provider registered for `ViewID`.
+	async fn UnregisterWebviewViewProvider(
+		&self,
+
+		ViewID:String,
+	) -> Result<(), Common::Enum> {
+		let _ = ViewID;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Webview::UnregisterWebviewViewProvider".to_string(),
+		})
+	}
 }

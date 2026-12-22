@@ -2,9 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - Declares `Create` and `Provider`: `Create::Fn` builds the effect that
-//!   requests a new terminal and `Provider::Trait` is the host capability that
-//!   performs terminal operations.
+//! - Declares `Create`, `Provider` and `ShellIntegration`: `Create::Fn`
+//!   builds the effect that requests a new terminal, `Provider::Trait` is the
+//!   host capability that performs terminal operations and
+//!   `ShellIntegration::Trait` is the shell-integration contract.
 //!
 //! ## Limits
 //!
@@ -18,3 +19,6 @@ pub mod Create;
 
 /// Trait for creating and managing terminal instances.
 pub mod Provider;
+
+/// Shell-integration state and command execution contract.
+pub mod ShellIntegration;

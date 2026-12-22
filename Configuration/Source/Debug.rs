@@ -6,6 +6,14 @@
 //!   `RegisterDebugConfigurationProvider`,
 //!   `RegisterDebugAdapterDescriptorFactory`, `StartDebugging`, `SendCommand`
 //!   and `StopDebugging`; each returns `Result<_, Common::Enum>`.
+//! - `GetDebugSessions`, `GetBreakpoints`, `FetchDebugTasks`,
+//!   `GetActiveDebugSession`, `GetActiveStackItem` and `GetActiveDebugConsole`
+//!   are provided methods defaulting to an empty/absent answer;
+//!   `AddBreakpoints`, `RemoveBreakpoints`, `RegisterDebugAdapterTrackerFactory`,
+//!   `RegisterDebugVisualizationProvider`,
+//!   `RegisterDebugVisualizationTreeProvider` and `Evaluate` default to
+//!   `Common::Enum::NotImplemented` so an implementation that does not wire
+//!   the extended debug surface still satisfies the contract.
 //! - `MUST NOT` name a concrete adapter: the contract depends only on
 //!   `Environment::Trait` (mechanism: trait bound).
 //! - Refuses a failed debug operation with `Common::Enum` (mechanism:
@@ -23,6 +31,9 @@ use serde_json::Value;
 use url::Url;
 
 use crate::{Environment, Error::Common};
+
+/// Data transfer objects for the debug surface.
+pub mod DTO;
 
 /// An abstract service contract for an environment component that can manage
 /// the entire debug lifecycle, from configuration resolution to session
@@ -130,4 +141,160 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	/// Returns `Common::Enum` when the session cannot be stopped.
 	async fn StopDebugging(&self, SessionID:String)
 	-> Result<(), Common::Enum>;
+
+	/// Returns every debug session.
+	///
+	/// Defaults to an empty list when the implementation does not track
+	/// sessions.
+	async fn GetDebugSessions(&self) -> Result<Vec<Value>, Common::Enum> {
+		Ok(Vec::new())
+	}
+
+	/// Returns every breakpoint.
+	///
+	/// Defaults to an empty list when the implementation does not track
+	/// breakpoints.
+	async fn GetBreakpoints(&self) -> Result<Vec<Value>, Common::Enum> {
+		Ok(Vec::new())
+	}
+
+	/// Adds breakpoints.
+	///
+	/// Defaults to an honest `NotImplemented` refusal when the implementation
+	/// does not wire breakpoint management.
+	async fn AddBreakpoints(
+		&self,
+
+		Breakpoints:Vec<Value>,
+	) -> Result<(), Common::Enum> {
+		let _ = Breakpoints;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Debug::AddBreakpoints".to_string(),
+		})
+	}
+
+	/// Removes breakpoints.
+	///
+	/// Defaults to an honest `NotImplemented` refusal when the implementation
+	/// does not wire breakpoint management.
+	async fn RemoveBreakpoints(
+		&self,
+
+		Breakpoints:Vec<Value>,
+	) -> Result<(), Common::Enum> {
+		let _ = Breakpoints;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Debug::RemoveBreakpoints".to_string(),
+		})
+	}
+
+	/// Registers a debug adapter tracker factory.
+	///
+	/// Defaults to an honest `NotImplemented` refusal when the implementation
+	/// does not wire tracker factories.
+	async fn RegisterDebugAdapterTrackerFactory(
+		&self,
+
+		DebugType:String,
+
+		FactoryHandle:u32,
+
+		SideCarIdentifier:String,
+	) -> Result<(), Common::Enum> {
+		let _ = (DebugType, FactoryHandle, SideCarIdentifier);
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Debug::RegisterDebugAdapterTrackerFactory".to_string(),
+		})
+	}
+
+	/// Registers a debug visualization provider.
+	///
+	/// Defaults to an honest `NotImplemented` refusal when the implementation
+	/// does not wire visualization providers.
+	async fn RegisterDebugVisualizationProvider(
+		&self,
+
+		DebugType:String,
+
+		ProviderHandle:u32,
+
+		SideCarIdentifier:String,
+	) -> Result<(), Common::Enum> {
+		let _ = (DebugType, ProviderHandle, SideCarIdentifier);
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Debug::RegisterDebugVisualizationProvider".to_string(),
+		})
+	}
+
+	/// Registers a debug visualization tree provider.
+	///
+	/// Defaults to an honest `NotImplemented` refusal when the implementation
+	/// does not wire visualization tree providers.
+	async fn RegisterDebugVisualizationTreeProvider(
+		&self,
+
+		DebugType:String,
+
+		ProviderHandle:u32,
+
+		SideCarIdentifier:String,
+	) -> Result<(), Common::Enum> {
+		let _ = (DebugType, ProviderHandle, SideCarIdentifier);
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Debug::RegisterDebugVisualizationTreeProvider"
+				.to_string(),
+		})
+	}
+
+	/// Evaluates `Expression` in a debug session frame.
+	///
+	/// Defaults to an honest `NotImplemented` refusal when the implementation
+	/// does not wire evaluation.
+	async fn Evaluate(
+		&self,
+
+		SessionID:String,
+
+		FrameID:Option<u32>,
+
+		Expression:String,
+
+		Context:Option<String>,
+	) -> Result<Value, Common::Enum> {
+		let _ = (SessionID, FrameID, Expression, Context);
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Debug::Evaluate".to_string(),
+		})
+	}
+
+	/// Returns the debug tasks (`fetchDebugTasks`).
+	///
+	/// Defaults to an empty list when the implementation does not expose
+	/// debug tasks.
+	async fn FetchDebugTasks(&self) -> Result<Vec<Value>, Common::Enum> {
+		Ok(Vec::new())
+	}
+
+	/// Returns the active debug session, or `None`.
+	async fn GetActiveDebugSession(
+		&self,
+	) -> Result<Option<Value>, Common::Enum> {
+		Ok(None)
+	}
+
+	/// Returns the active stack item, or `None`.
+	async fn GetActiveStackItem(&self) -> Result<Option<Value>, Common::Enum> {
+		Ok(None)
+	}
+
+	/// Returns the active debug console state, or `None`.
+	async fn GetActiveDebugConsole(&self) -> Result<Option<Value>, Common::Enum> {
+		Ok(None)
+	}
 }

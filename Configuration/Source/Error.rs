@@ -28,8 +28,14 @@ pub mod Common {
 	//!   OperationContext: &str) -> Self`: maps `NotFound`, `PermissionDenied`
 	//!   and `AlreadyExists` to their dedicated filesystem variants and every
 	//!   other `ErrorKind` to `FileSystemIO`.
-	//! - `From<serde_json::Error>` produces `SerializationError`;
-	//!   `From<tauri::Error>` produces `UserInterfaceInteraction`.
+//! - `From<serde_json::Error>` produces `SerializationError`;
+//!   `From<tauri::Error>` produces `UserInterfaceInteraction`;
+//!   `From<url::ParseError>` and `From<uuid::Error>` produce
+//!   `InvalidArgument`; `From<std::string::FromUtf8Error>` produces
+//!   `SerializationError`.
+//! - `Enum::IsNotImplemented(&self) -> bool` reports whether the value is the
+//!   honest `NotImplemented` refusal, so a caller can branch without
+//!   matching the variant's payload.
 	//! - `Enum::NotImplemented { FeatureName }` is the honest refusal for a
 	//!   feature this build does not provide; its `Display` names the feature
 	//!   and states that the lane-owned Element that owns it must provide the
@@ -325,6 +331,11 @@ pub mod Common {
 				},
 			}
 		}
+
+		/// Reports whether this error is the honest `NotImplemented` refusal.
+		pub fn IsNotImplemented(&self) -> bool {
+			matches!(self, Enum::NotImplemented { .. })
+		}
 	}
 
 	/// Converts a `serde_json::Error` into an `Enum::SerializationError`.
@@ -338,6 +349,35 @@ pub mod Common {
 	impl From<tauri::Error> for Enum {
 		fn from(TauriError:tauri::Error) -> Self {
 			Enum::UserInterfaceInteraction { Reason:TauriError.to_string() }
+		}
+	}
+
+	/// Converts a URL parse failure into `Enum::InvalidArgument`.
+	impl From<url::ParseError> for Enum {
+		fn from(ParseError:url::ParseError) -> Self {
+			Enum::InvalidArgument {
+				ArgumentName:"URI".to_string(),
+
+				Reason:ParseError.to_string(),
+			}
+		}
+	}
+
+	/// Converts a UUID parse failure into `Enum::InvalidArgument`.
+	impl From<uuid::Error> for Enum {
+		fn from(ParseError:uuid::Error) -> Self {
+			Enum::InvalidArgument {
+				ArgumentName:"UUID".to_string(),
+
+				Reason:ParseError.to_string(),
+			}
+		}
+	}
+
+	/// Converts invalid UTF-8 text into `Enum::SerializationError`.
+	impl From<std::string::FromUtf8Error> for Enum {
+		fn from(Utf8Error:std::string::FromUtf8Error) -> Self {
+			Enum::SerializationError { Description:Utf8Error.to_string() }
 		}
 	}
 

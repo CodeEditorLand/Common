@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - Declares `Reader`, `Writer`, `Watcher`, `DTO` and one effect constructor
-//!   per filesystem operation.
+//! - Declares `Reader`, `Writer`, `Watcher`, `Provider`, `DTO` and one effect
+//!   constructor per filesystem operation.
 //! - `MUST NOT` open a second I/O path: every effect in this context reaches
 //!   the filesystem through `Reader::Trait` or `Writer::Trait`.
 //!
@@ -23,6 +23,9 @@ pub mod Writer;
 
 /// Trait for watching file system changes.
 pub mod Watcher;
+
+/// Trait for extension-contributed file system providers (`workspace.fs`).
+pub mod Provider;
 
 /// DTOs for the FileSystem service.
 pub mod DTO;

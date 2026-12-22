@@ -24,6 +24,13 @@
 //!   path in an editor.
 //! - `MUST` answer every operation as `Result<_, Common::Enum>`: `Ok(None)` is
 //!   an absent value, not a failure (mechanism: `Result<Option<_>, ...>`).
+//! - The extended `workspace` surface (`GetWorkSpaceFile`, `GetRootPath`,
+//!   `GetTextDocuments`, `GetWorkSpaceFolder`, `AsRelativePath`,
+//!   `IsResourceTrusted`, `FindTextInFiles`, `CreateFileSystemWatcher`,
+//!   `OpenTunnel`, `GetTunnels`, `UpdateWorkspaceFolders` and the
+//!   `Register*Provider` family) is declared with honest defaults: absent
+//!   reads return `Ok(None)`/`Ok(Vec::new())` and unwired operations return
+//!   `Common::Enum::NotImplemented`.
 //!
 //! ## Limits
 //!
@@ -151,4 +158,401 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	///
 	/// Returns `Err(Common::Enum)` when the host cannot open the file.
 	async fn OpenFile(&self, Path:PathBuf) -> Result<(), Common::Enum>;
+
+	/// Returns the workspace file (for example a `.code-workspace` file), or
+	/// `None` for a folder workspace.
+	async fn GetWorkSpaceFile(&self) -> Result<Option<Url>, Common::Enum> {
+		Ok(None)
+	}
+
+	/// Returns the workspace root path, or `None` when there is no single
+	/// root.
+	async fn GetRootPath(&self) -> Result<Option<String>, Common::Enum> {
+		Ok(None)
+	}
+
+	/// Returns the open text documents as opaque DTO values.
+	async fn GetTextDocuments(&self) -> Result<Vec<Value>, Common::Enum> {
+		Ok(Vec::new())
+	}
+
+	/// Returns the workspace folder containing `URI`, or `None`.
+	async fn GetWorkSpaceFolder(
+		&self,
+
+		URI:Url,
+	) -> Result<Option<Value>, Common::Enum> {
+		let _ = URI;
+
+		Ok(None)
+	}
+
+	/// Returns `URI` relative to its workspace folder.
+	///
+	/// Defaults to an honest `NotImplemented` refusal when the implementation
+	/// does not wire relative-path formatting.
+	async fn AsRelativePath(
+		&self,
+
+		URI:Url,
+
+		IncludeWorkspaceFolder:bool,
+	) -> Result<String, Common::Enum> {
+		let _ = (URI, IncludeWorkspaceFolder);
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Workspace::AsRelativePath".to_string(),
+		})
+	}
+
+	/// Reports whether the resource at `URI` is trusted.
+	///
+	/// Defaults to an honest `NotImplemented` refusal when the implementation
+	/// does not wire per-resource trust.
+	async fn IsResourceTrusted(
+		&self,
+
+		URI:Url,
+	) -> Result<bool, Common::Enum> {
+		let _ = URI;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Workspace::IsResourceTrusted".to_string(),
+		})
+	}
+
+	/// Searches file contents across the workspace.
+	///
+	/// Defaults to an honest `NotImplemented` refusal when the implementation
+	/// does not wire text search.
+	async fn FindTextInFiles(
+		&self,
+
+		Query:Value,
+
+		Options:Value,
+	) -> Result<Value, Common::Enum> {
+		let _ = (Query, Options);
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Workspace::FindTextInFiles".to_string(),
+		})
+	}
+
+	/// Creates a file-system watcher and returns its handle.
+	///
+	/// Defaults to an honest `NotImplemented` refusal when the implementation
+	/// does not wire watcher handles.
+	async fn CreateFileSystemWatcher(
+		&self,
+
+		GlobPattern:Value,
+
+		IgnoreCreate:bool,
+
+		IgnoreChange:bool,
+
+		IgnoreDelete:bool,
+	) -> Result<u32, Common::Enum> {
+		let _ = (GlobPattern, IgnoreCreate, IgnoreChange, IgnoreDelete);
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Workspace::CreateFileSystemWatcher".to_string(),
+		})
+	}
+
+	/// Opens a tunnel and returns its descriptor.
+	///
+	/// Defaults to an honest `NotImplemented` refusal when the implementation
+	/// does not wire tunnels.
+	async fn OpenTunnel(
+		&self,
+
+		Options:Value,
+	) -> Result<Value, Common::Enum> {
+		let _ = Options;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Workspace::OpenTunnel".to_string(),
+		})
+	}
+
+	/// Returns every open tunnel.
+	async fn GetTunnels(&self) -> Result<Vec<Value>, Common::Enum> {
+		Ok(Vec::new())
+	}
+
+	/// Adds, removes or reorders workspace folders.
+	///
+	/// Defaults to an honest `NotImplemented` refusal when the implementation
+	/// does not wire folder updates.
+	async fn UpdateWorkspaceFolders(
+		&self,
+
+		Start:u32,
+
+		DeleteCount:u32,
+
+		Added:Vec<Value>,
+	) -> Result<bool, Common::Enum> {
+		let _ = (Start, DeleteCount, Added);
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Workspace::UpdateWorkspaceFolders".to_string(),
+		})
+	}
+
+	/// Registers a file-system provider for `Scheme`.
+	async fn RegisterFileSystemProvider(
+		&self,
+
+		Scheme:String,
+
+		ProviderHandle:u32,
+
+		SideCarIdentifier:String,
+
+		Options:Option<Value>,
+	) -> Result<(), Common::Enum> {
+		let _ = (Scheme, ProviderHandle, SideCarIdentifier, Options);
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Workspace::RegisterFileSystemProvider".to_string(),
+		})
+	}
+
+	/// Registers a text-document content provider for `Scheme`.
+	async fn RegisterTextDocumentContentProvider(
+		&self,
+
+		Scheme:String,
+
+		ProviderHandle:u32,
+
+		SideCarIdentifier:String,
+	) -> Result<(), Common::Enum> {
+		let _ = (Scheme, ProviderHandle, SideCarIdentifier);
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Workspace::RegisterTextDocumentContentProvider"
+				.to_string(),
+		})
+	}
+
+	/// Registers a task provider for `TaskType`.
+	async fn RegisterTaskProvider(
+		&self,
+
+		TaskType:String,
+
+		ProviderHandle:u32,
+
+		SideCarIdentifier:String,
+	) -> Result<(), Common::Enum> {
+		let _ = (TaskType, ProviderHandle, SideCarIdentifier);
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Workspace::RegisterTaskProvider".to_string(),
+		})
+	}
+
+	/// Registers a notebook serializer for `NotebookType`.
+	async fn RegisterNotebookSerializer(
+		&self,
+
+		NotebookType:String,
+
+		ProviderHandle:u32,
+
+		SideCarIdentifier:String,
+
+		Options:Option<Value>,
+	) -> Result<(), Common::Enum> {
+		let _ = (NotebookType, ProviderHandle, SideCarIdentifier, Options);
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Workspace::RegisterNotebookSerializer".to_string(),
+		})
+	}
+
+	/// Registers a remote-authority resolver for `AuthorityPrefix`.
+	async fn RegisterRemoteAuthorityResolver(
+		&self,
+
+		AuthorityPrefix:String,
+
+		ProviderHandle:u32,
+
+		SideCarIdentifier:String,
+	) -> Result<(), Common::Enum> {
+		let _ = (AuthorityPrefix, ProviderHandle, SideCarIdentifier);
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Workspace::RegisterRemoteAuthorityResolver".to_string(),
+		})
+	}
+
+	/// Registers a resource-label formatter.
+	async fn RegisterResourceLabelFormatter(
+		&self,
+
+		FormatterID:String,
+
+		Options:Value,
+	) -> Result<(), Common::Enum> {
+		let _ = (FormatterID, Options);
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Workspace::RegisterResourceLabelFormatter".to_string(),
+		})
+	}
+
+	/// Registers a file-search provider for `Scheme`.
+	async fn RegisterFileSearchProvider(
+		&self,
+
+		Scheme:String,
+
+		ProviderHandle:u32,
+
+		SideCarIdentifier:String,
+	) -> Result<(), Common::Enum> {
+		let _ = (Scheme, ProviderHandle, SideCarIdentifier);
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Workspace::RegisterFileSearchProvider".to_string(),
+		})
+	}
+
+	/// Registers a text-search provider for `Scheme`.
+	async fn RegisterTextSearchProvider(
+		&self,
+
+		Scheme:String,
+
+		ProviderHandle:u32,
+
+		SideCarIdentifier:String,
+	) -> Result<(), Common::Enum> {
+		let _ = (Scheme, ProviderHandle, SideCarIdentifier);
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Workspace::RegisterTextSearchProvider".to_string(),
+		})
+	}
+
+	/// Registers a tunnel provider.
+	async fn RegisterTunnelProvider(
+		&self,
+
+		ProviderHandle:u32,
+
+		SideCarIdentifier:String,
+	) -> Result<(), Common::Enum> {
+		let _ = (ProviderHandle, SideCarIdentifier);
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Workspace::RegisterTunnelProvider".to_string(),
+		})
+	}
+
+	/// Registers a canonical-URI provider for `Scheme`.
+	async fn RegisterCanonicalUriProvider(
+		&self,
+
+		Scheme:String,
+
+		ProviderHandle:u32,
+
+		SideCarIdentifier:String,
+	) -> Result<(), Common::Enum> {
+		let _ = (Scheme, ProviderHandle, SideCarIdentifier);
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Workspace::RegisterCanonicalUriProvider".to_string(),
+		})
+	}
+
+	/// Registers an edit-session identity provider for `Scheme`.
+	async fn RegisterEditSessionIdentityProvider(
+		&self,
+
+		Scheme:String,
+
+		ProviderHandle:u32,
+
+		SideCarIdentifier:String,
+	) -> Result<(), Common::Enum> {
+		let _ = (Scheme, ProviderHandle, SideCarIdentifier);
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Workspace::RegisterEditSessionIdentityProvider"
+				.to_string(),
+		})
+	}
+
+	/// Registers a port-attributes provider.
+	async fn RegisterPortAttributesProvider(
+		&self,
+
+		PortSelector:Value,
+
+		ProviderHandle:u32,
+
+		SideCarIdentifier:String,
+	) -> Result<(), Common::Enum> {
+		let _ = (PortSelector, ProviderHandle, SideCarIdentifier);
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Workspace::RegisterPortAttributesProvider".to_string(),
+		})
+	}
+
+	/// Registers a timeline provider for `Scheme`.
+	async fn RegisterTimelineProvider(
+		&self,
+
+		Scheme:String,
+
+		ProviderHandle:u32,
+
+		SideCarIdentifier:String,
+	) -> Result<(), Common::Enum> {
+		let _ = (Scheme, ProviderHandle, SideCarIdentifier);
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Workspace::RegisterTimelineProvider".to_string(),
+		})
+	}
+
+	/// Registers a workspace timeline provider.
+	async fn RegisterWorkspaceTimelineProvider(
+		&self,
+
+		ProviderHandle:u32,
+
+		SideCarIdentifier:String,
+	) -> Result<(), Common::Enum> {
+		let _ = (ProviderHandle, SideCarIdentifier);
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Workspace::RegisterWorkspaceTimelineProvider"
+				.to_string(),
+		})
+	}
+
+	/// Registers an AI text-search provider.
+	async fn RegisterAITextSearchProvider(
+		&self,
+
+		ProviderHandle:u32,
+
+		SideCarIdentifier:String,
+	) -> Result<(), Common::Enum> {
+		let _ = (ProviderHandle, SideCarIdentifier);
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Workspace::RegisterAITextSearchProvider".to_string(),
+		})
+	}
 }

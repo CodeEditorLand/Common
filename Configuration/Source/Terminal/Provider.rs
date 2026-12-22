@@ -5,6 +5,11 @@
 //! - `Trait: Environment::Trait + Send + Sync` declares the host operations:
 //!   `CreateTerminal`, `SendTextToTerminal`, `DisposeTerminal`, `ShowTerminal`,
 //!   `HideTerminal`, `GetTerminalProcessID` and `ResizeTerminal`.
+//! - `RegisterTerminalProfileProvider`, `RegisterTerminalLinkProvider`,
+//!   `RegisterTerminalQuickFixProvider` and
+//!   `RegisterTerminalCompletionProvider` default to an honest
+//!   `Common::Enum::NotImplemented` refusal so an implementation that does not
+//!   wire the provider families still satisfies the contract.
 //! - `MUST` return `Common::Enum` on failure from every operation (mechanism:
 //!   `Result<_, Common::Enum>`).
 //!
@@ -119,4 +124,65 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		Rows:u16,
 	) -> Result<(), Common::Enum>;
+
+	/// Registers a terminal profile provider.
+	async fn RegisterTerminalProfileProvider(
+		&self,
+
+		ProviderHandle:u32,
+
+		SideCarIdentifier:String,
+	) -> Result<(), Common::Enum> {
+		let _ = (ProviderHandle, SideCarIdentifier);
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Terminal::RegisterTerminalProfileProvider".to_string(),
+		})
+	}
+
+	/// Registers a terminal link provider.
+	async fn RegisterTerminalLinkProvider(
+		&self,
+
+		ProviderHandle:u32,
+
+		SideCarIdentifier:String,
+	) -> Result<(), Common::Enum> {
+		let _ = (ProviderHandle, SideCarIdentifier);
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Terminal::RegisterTerminalLinkProvider".to_string(),
+		})
+	}
+
+	/// Registers a terminal quick-fix provider.
+	async fn RegisterTerminalQuickFixProvider(
+		&self,
+
+		ProviderHandle:u32,
+
+		SideCarIdentifier:String,
+	) -> Result<(), Common::Enum> {
+		let _ = (ProviderHandle, SideCarIdentifier);
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Terminal::RegisterTerminalQuickFixProvider".to_string(),
+		})
+	}
+
+	/// Registers a terminal completion provider.
+	async fn RegisterTerminalCompletionProvider(
+		&self,
+
+		ProviderHandle:u32,
+
+		SideCarIdentifier:String,
+	) -> Result<(), Common::Enum> {
+		let _ = (ProviderHandle, SideCarIdentifier);
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Terminal::RegisterTerminalCompletionProvider"
+				.to_string(),
+		})
+	}
 }

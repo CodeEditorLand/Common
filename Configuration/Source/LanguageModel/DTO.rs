@@ -1,0 +1,123 @@
+//! # LanguageModel::DTO: language-model and MCP data transfer objects
+//!
+//! ## Contract
+//!
+//! - `LanguageModelChatMessageRole`: fixed discriminant enum mirroring VS
+//!   Code's `LanguageModelChatMessageRole`.
+//! - `LanguageModelChatMessage`, `LanguageModelChatTool`,
+//!   `LanguageModelToolCall`, `LanguageModelToolResult`,
+//!   `McpStdioServerDefinition` and `McpHttpServerDefinition`: serializable
+//!   shapes for the `lm` namespace, fields serialised `camelCase`.
+//! - `MUST NOT` renumber the role enum: Cocoon reads the discriminant as a
+//!   wire contract (mechanism: `#[repr(u8)]` and fixed assignments).
+//! - Refuses an unknown discriminant on deserialization (mechanism: serde
+//!   enum deserialization).
+//!
+//! ## Limits
+//!
+//! - Does not validate message part payloads or tool JSON schemas: they stay
+//!   opaque `Value`s.
+//! - Does not model model-change events; they cross the Sky event channel.
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;
+
+/// Who authored a language-model chat message.
+#[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[repr(u8)]
+pub enum LanguageModelChatMessageRole {
+	/// The user.
+	User = 1,
+
+	/// The assistant.
+	Assistant = 2,
+}
+
+/// One language-model chat message.
+#[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct LanguageModelChatMessage {
+	/// The message's author.
+	pub Role:Option<LanguageModelChatMessageRole>,
+
+	/// The message's content, opaque because each part kind has its own
+	/// shape.
+	pub Content:Vec<Value>,
+
+	/// The message's optional name.
+	pub Name:Option<String>,
+}
+
+/// One tool the model may call.
+#[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct LanguageModelChatTool {
+	/// The tool's name.
+	pub Name:String,
+
+	/// The tool's description.
+	pub Description:String,
+
+	/// The tool's JSON input schema.
+	pub InputSchema:Option<Value>,
+}
+
+/// One tool call requested by a model.
+#[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct LanguageModelToolCall {
+	/// The call's identifier.
+	pub CallID:String,
+
+	/// The tool's name.
+	pub Name:String,
+
+	/// The call's input.
+	pub Input:Value,
+}
+
+/// The result of one tool call.
+#[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct LanguageModelToolResult {
+	/// The result's content parts, opaque because each part kind has its own
+	/// shape.
+	pub Content:Vec<Value>,
+}
+
+/// A stdio MCP server definition.
+#[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct McpStdioServerDefinition {
+	/// The server's display label.
+	pub Label:String,
+
+	/// The command to launch.
+	pub Command:String,
+
+	/// The command's arguments.
+	pub Args:Vec<String>,
+
+	/// The command's environment.
+	pub Env:Option<Value>,
+
+	/// The server's version.
+	pub Version:Option<String>,
+}
+
+/// An HTTP MCP server definition.
+#[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct McpHttpServerDefinition {
+	/// The server's display label.
+	pub Label:String,
+
+	/// The server's URI.
+	pub URI:String,
+
+	/// Extra HTTP headers.
+	pub Headers:Option<Value>,
+
+	/// The server's version.
+	pub Version:Option<String>,
+}

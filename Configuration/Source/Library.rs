@@ -3,7 +3,7 @@
 //! ## Contract
 //!
 //! - Crate root: declares every Common module - `Template`, `Assembly`,
-//!   `Build`, `Effect`, `Environment`, `Error`, `Utility`, the 24 service
+//!   `Build`, `Effect`, `Environment`, `Error`, `Utility`, the service
 //!   contracts, `Transport`, `Telemetry`, `Home`, `Agent`, `Probe`, `Profile`
 //!   and `DTO` - and sets the crate-root attributes.
 //! - `MUST` keep the house-style `allow` list crate-wide: identifiers are
@@ -66,8 +66,17 @@ pub mod Utility;
 
 // --- Service Contracts (alphabetical) ---
 
+/// Authentication provider registration and session lifecycle contract.
+pub mod Authentication;
+
+/// Chat participant and chat session provider contract.
+pub mod Chat;
+
 /// Command registration, execution, and lifecycle management service.
 pub mod Command;
+
+/// Comment controller and comment thread contract.
+pub mod Comments;
 
 /// Application configuration (get, inspect, update) service contract.
 pub mod Configuration;
@@ -77,6 +86,9 @@ pub mod CustomEditor;
 
 /// Debug service contract (sessions, breakpoints, DAP messages).
 pub mod Debug;
+
+/// File decoration provider contract.
+pub mod Decoration;
 
 /// Diagnostic manager for tracking and clearing document diagnostics.
 pub mod Diagnostic;
@@ -99,8 +111,20 @@ pub mod Keybinding;
 /// Language feature provider registry (completions, hover, go-to-def, etc.).
 pub mod LanguageFeature;
 
+/// Language-model, tool, embedding and MCP server definition contract.
+pub mod LanguageModel;
+
+/// Localization (`l10n`) bundle and translation contract.
+pub mod Localization;
+
+/// Notebook document lifecycle and notebook provider contract.
+pub mod Notebook;
+
 /// Output channel management for logging and display surfaces.
 pub mod Output;
+
+/// Progress-reporting contract (`window.withProgress`).
+pub mod Progress;
 
 /// Workspace text search service contract.
 pub mod Search;
@@ -120,6 +144,9 @@ pub mod Storage;
 /// Workspace synchronization provider contract.
 pub mod Synchronization;
 
+/// Task provider registration and task execution contract.
+pub mod Tasks;
+
 /// Terminal creation and lifecycle management service.
 pub mod Terminal;
 
@@ -132,8 +159,14 @@ pub mod TreeView;
 /// User interface dialogs, messages, quick pick, and input box.
 pub mod UserInterface;
 
+/// URI handler and external-URI-opener contract.
+pub mod UriHandler;
+
 /// Webview creation and lifecycle management service.
 pub mod Webview;
+
+/// Window, editor-tab, tab-group and terminal-surface contract.
+pub mod Window;
 
 /// Workspace provider (folders, edits, trust, file opening).
 pub mod Workspace;
