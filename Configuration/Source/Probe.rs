@@ -59,4 +59,4 @@ pub mod Gallery;
 
 pub mod Terminal;
 
-pub mod Vsix;
+pub mod VSIX;

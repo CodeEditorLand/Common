@@ -1,4 +1,4 @@
-//! # Probe::Vsix: the VSIX archive layout the extension installer reads and writes
+//! # Probe::VSIX: the VSIX archive layout the extension installer reads and writes
 //!
 //! ## Contract
 //!
@@ -7,7 +7,7 @@
 //! - `ManifestEntry:&str`: the manifest path inside a VSIX
 //!   (`extension/package.json`).
 //! - `MUST` be the one owner of the archive layout; Mountain's
-//!   `ExtensionManagement::VsixInstaller` and
+//!   `ExtensionManagement::VSIXInstaller` and
 //!   `IPC::WindServiceHandlers::Extension::ExtensionZIP` read it.
 //!
 //! ## Limits
