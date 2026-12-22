@@ -22,7 +22,7 @@ pub mod Target {
 	//!   `Name`, `All`, `Display` and `GetTargetPrefix` expose the identifier,
 	//!   order, display and `String` prefix.
 	//! - `MUST NOT` derive the prefix from the Rust spelling: the mapping is an
-	//!   explicit table (mechanism: `DefineTargets!` table).
+	//!   explicit table (mechanism: `DefineWireEnum!` table).
 	//! - Refuses a duplicate wire prefix: two targets would route to each
 	//!   other's handlers (mechanism: `WirePrefixesAreUnique` test).
 	//!
@@ -32,52 +32,15 @@ pub mod Target {
 	//!   The prefix currently equals the variant name, but that is a migration
 	//!   witness, not a guarantee.
 
-	/// Generates `Enum` and its `Name`, `AsStr`, `All` and `Display` impls
-	/// from the variant table.
+	/// Generates `Enum` and its wire impls through the shared `IPC::Wire` macro.
 	macro_rules! DefineTargets {
 
 		($($Variant:ident => $Wire:literal,)* $(,)?) => {
 
-			/// The target service context of one RPC message.
-			#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
-			pub enum Enum {
-
-				$($Variant,)*
-			}
-
-			impl Enum {
-
-				/// The variant's own identifier.
-				pub fn Name(&self) -> &'static str {
-
-					match self {
-
-						$(Self::$Variant => stringify!($Variant),)*
-					}
-				}
-
-				/// The wire prefix used to build `<Prefix>$<Method>`.
-				pub fn AsStr(&self) -> &'static str {
-
-					match self {
-
-						$(Self::$Variant => $Wire,)*
-					}
-				}
-
-				/// Every target, in declaration order.
-				pub fn All() -> &'static [Self] {
-
-					&[$(Self::$Variant,)*]
-				}
-			}
-
-			impl ::std::fmt::Display for Enum {
-
-				fn fmt(&self, Formatter:&mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
-
-					Formatter.write_str(self.AsStr())
-				}
+			crate::DefineWireEnum! {
+				Doc = "The target service context of one RPC message.",
+				From = None,
+				$($Variant => $Wire,)*
 			}
 		};
 	}

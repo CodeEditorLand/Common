@@ -3,7 +3,8 @@
 //! ## Contract
 //!
 //! - `DefineChannels!` expands the variant -> wire table into `Enum` and its
-//!   `Name`, `AsStr`, `All`, `Display` and `FromStr` implementations.
+//!   `Name`, `AsStr`, `All`, `Display` and `FromStr` implementations through
+//!   the shared `IPC::Wire::DefineWireEnum!` generator.
 //! - `Enum::Priority(&self) -> Priority::Enum` maps a channel to its Echo
 //!   scheduler lane (`High` user action, `Low` background, `Normal` rest).
 //! - `Enum::All() -> &'static [Self]` returns the variants in declaration order
@@ -26,74 +27,18 @@
 //!   `Mountain::Lower::Protocol::Channel::Declared` read the `Variant =>
 //!   "wire"` rows as source-level string literals.
 //!
-//! Implementation detail: `DefineChannels` is the private generator for
-//! `Enum`.
+//! Because: the generator is shared in `IPC::Wire`; the local macro keeps the
+//! table under the name the source extractors read.
 
-// Implementation detail: `DefineChannels` generates `Enum` and its
-// `AsStr`/`All`/`Display`/`FromStr` impls from the variant table below, so the
-// macro and the enum it emits are one definition.
+/// Generates `Enum` and its wire impls through the shared `IPC::Wire` macro.
 macro_rules! DefineChannels {
 
 	($($Variant:ident => $Wire:literal,)* $(,)?) => {
 
-		/// Enumerated IPC channel identifiers for Wind and Mountain calls.
-		#[derive(Clone, Copy, Debug, Eq, Hash, PartialEq)]
-		pub enum Enum {
-
-			$($Variant,)*
-		}
-
-		impl Enum {
-
-			/// The variant's own identifier.
-			///
-			/// A caller that needs the name (a log line, a diagnostic, a
-			/// generated table) reads this instead of `Debug` formatting, so
-			/// the spelling cannot be changed by a derive attribute.
-			pub fn Name(&self) -> &'static str {
-
-				match self {
-
-					$(Self::$Variant => stringify!($Variant),)*
-				}
-			}
-
-			/// Wire string produced on the Tauri transport.
-			pub fn AsStr(&self) -> &'static str {
-
-				match self {
-
-					$(Self::$Variant => $Wire,)*
-				}
-			}
-
-			/// Full set of channels, in declaration order.
-			pub fn All() -> &'static [Self] {
-
-				&[$(Self::$Variant,)*]
-			}
-		}
-
-		impl ::std::fmt::Display for Enum {
-
-			fn fmt(&self, Formatter:&mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
-
-				Formatter.write_str(self.AsStr())
-			}
-		}
-
-		impl ::std::str::FromStr for Enum {
-
-			type Err = ::std::string::String;
-
-			fn from_str(Wire:&str) -> ::std::result::Result<Self, Self::Err> {
-
-				match Wire {
-
-					$($Wire => Ok(Self::$Variant),)*
-					_ => Err(format!("unknown IPC channel: {}", Wire)),
-				}
-			}
+		crate::DefineWireEnum! {
+			Doc = "Enumerated IPC channel identifiers for Wind and Mountain calls.",
+			From = Some("unknown IPC channel: {}"),
+			$($Variant => $Wire,)*
 		}
 	};
 }

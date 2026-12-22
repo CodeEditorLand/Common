@@ -3,7 +3,8 @@
 //! ## Contract
 //!
 //! - `DefineSkyEvents!` expands the variant -> wire table into `Enum` and its
-//!   `Name`, `AsStr`, `All`, `Display` and `FromStr` implementations.
+//!   `Name`, `AsStr`, `All`, `Display` and `FromStr` implementations through
+//!   the shared `IPC::Wire::DefineWireEnum!` generator.
 //! - `Enum::All() -> &'static [Self]` returns the events in declaration order
 //!   (mechanism: `DefineSkyEvents!` macro).
 //! - `MUST` prefix every wire with `sky://` and keep every wire unique
@@ -17,74 +18,18 @@
 //!   `RustAndTypeScriptTablesAgree` test reports `NotEvaluated` when the Wind
 //!   sibling is absent.
 //!
-//! Implementation detail: `DefineSkyEvents` is the private generator for
-//! `Enum`.
+//! Because: the generator is shared in `IPC::Wire`; the local macro keeps the
+//! table under the name the source extractors read.
 
-// Implementation detail: `DefineSkyEvents` expands the variant table into
-// `Enum` and its `AsStr`/`All`/`FromStr` impls, so macro and enum are one
-// definition.
+/// Generates `Enum` and its wire impls through the shared `IPC::Wire` macro.
 macro_rules! DefineSkyEvents {
 
 	($($Variant:ident => $Wire:literal,)* $(,)?) => {
 
-		/// Enumerated Mountain to Sky/Wind event identifiers.
-		#[derive(Clone, Copy, Debug, Eq, Hash, PartialEq)]
-		pub enum Enum {
-
-			$($Variant,)*
-		}
-
-		impl Enum {
-
-			/// The variant's own identifier.
-			///
-			/// A caller that needs the name (a log line, a diagnostic, a
-			/// generated table) reads this instead of `Debug` formatting, so
-			/// the spelling cannot be changed by a derive attribute.
-			pub fn Name(&self) -> &'static str {
-
-				match self {
-
-					$(Self::$Variant => stringify!($Variant),)*
-				}
-			}
-
-			/// Wire string produced on the Tauri event transport.
-			pub fn AsStr(&self) -> &'static str {
-
-				match self {
-
-					$(Self::$Variant => $Wire,)*
-				}
-			}
-
-			/// Full set of events, in declaration order.
-			pub fn All() -> &'static [Self] {
-
-				&[$(Self::$Variant,)*]
-			}
-		}
-
-		impl ::std::fmt::Display for Enum {
-
-			fn fmt(&self, Formatter:&mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
-
-				Formatter.write_str(self.AsStr())
-			}
-		}
-
-		impl ::std::str::FromStr for Enum {
-
-			type Err = ::std::string::String;
-
-			fn from_str(Wire:&str) -> ::std::result::Result<Self, Self::Err> {
-
-				match Wire {
-
-					$($Wire => Ok(Self::$Variant),)*
-					_ => Err(format!("unknown Sky event: {}", Wire)),
-				}
-			}
+		crate::DefineWireEnum! {
+			Doc = "Enumerated Mountain to Sky/Wind event identifiers.",
+			From = Some("unknown Sky event: {}"),
+			$($Variant => $Wire,)*
 		}
 	};
 }
