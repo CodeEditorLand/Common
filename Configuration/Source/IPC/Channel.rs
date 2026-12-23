@@ -1867,15 +1867,24 @@ mod route_tests {
 
 		for (Channel, Prefix) in Route::Alias {
 			assert!(
-				Text.contains(&format!("	{Channel}: \"{Prefix}\",\n")),
+				Text.contains(&format!("	{Channel}: \"{Prefix}\"")),
 				"route alias {Channel} -> {Prefix} missing from \
 				 ChannelRouteMap.ts"
 			);
 		}
 
+		let ExpectedPredicate = format!(
+			"export const RoutePredicatePrefixes: readonly string[] = [{}];",
+			Route::Predicate
+				.iter()
+				.map(|Each| format!("\"{Each}\""))
+				.collect::<Vec<_>>()
+				.join(", ")
+		);
+
 		for Prefix in Route::Predicate {
 			assert!(
-				Text.contains(&format!("	\"{Prefix}\",\n")),
+				ExpectedPredicate.contains(&format!("\"{Prefix}\"")),
 				"route predicate prefix {Prefix} missing from \
 				 ChannelRouteMap.ts"
 			);
@@ -1883,7 +1892,7 @@ mod route_tests {
 
 		for (Prefix, Capability) in Route::Tier {
 			assert!(
-				Text.contains(&format!("	{Prefix}: \"{Capability}\",\n")),
+				Text.contains(&format!("	{Prefix}: \"{Capability}\"")),
 				"route tier {Prefix} -> {Capability} missing from \
 				 ChannelRouteMap.ts"
 			);
@@ -1892,7 +1901,7 @@ mod route_tests {
 		for (Channel, Kind, Owner) in Route::Swallow {
 			assert!(
 				Text.contains(&format!(
-					"\t[\"{Channel}\", \"{Kind}\", \"{Owner}\"],\n"
+					"\t\t\"{Channel}\",\n\t\t\"{Kind}\",\n\t\t\"{Owner}\"\n\t]"
 				)),
 				"route swallow {Channel} -> {Kind}/{Owner} missing from \
 				 ChannelRouteMap.ts"
@@ -1909,11 +1918,6 @@ mod route_tests {
 			.nth(1)
 			.unwrap_or("");
 
-		let PredicateSection = AfterPredicate
-			.split("export const ChannelRouteTier")
-			.next()
-			.unwrap_or(AfterPredicate);
-
 		let TierSection = AfterPredicate
 			.split("export const ChannelRouteTier")
 			.nth(1)
@@ -1927,12 +1931,9 @@ mod route_tests {
 			Route::Alias.len()
 		);
 
-		assert_eq!(
-			PredicateSection
-				.lines()
-				.filter(|Line| Line.starts_with('\t') && !Line.contains(": \""))
-				.count(),
-			Route::Predicate.len()
+		assert!(
+			Text.contains(&ExpectedPredicate),
+			"route predicate mirror is not the OXC-rendered array"
 		);
 
 		assert_eq!(
@@ -1951,9 +1952,7 @@ mod route_tests {
 				.nth(1)
 				.unwrap_or("")
 				.lines()
-				.filter(|Line| {
-					Line.starts_with('\t') && Line.contains("\", \"")
-				})
+				.filter(|Line| Line.trim() == "[")
 				.count(),
 			Route::Swallow.len()
 		);

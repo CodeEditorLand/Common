@@ -4,8 +4,8 @@
 //!
 //! - Declares the transport-layer children behind `Strategy::Trait`, covering
 //!   request/response/error types, configuration, context, selector,
-//!   environment, type detection, correlation, retry, circuit breaker and
-//!   registry.
+//!   environment, type detection, correlation, retry, circuit breaker, registry
+//!   and the typed manifest (`Manifest`).
 //!
 //! ## Limits
 //!
@@ -56,3 +56,7 @@ pub mod Type;
 
 /// The registry of transport implementations.
 pub mod Registry;
+
+/// The typed transport manifest: entry and channel rows, validation and
+/// lookup.
+pub mod Manifest;

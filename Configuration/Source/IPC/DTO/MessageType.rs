@@ -32,7 +32,15 @@ pub mod MessagePriority {
 
 	/// Priority carried by an `IPCMessage` or `IPCCommand`.
 	#[derive(
-		Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize,
+		Debug,
+		Clone,
+		Copy,
+		PartialEq,
+		Eq,
+		PartialOrd,
+		Ord,
+		Serialize,
+		Deserialize,
 	)]
 	pub enum Enum {
 		/// Lowest priority (`0`).

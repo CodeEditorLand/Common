@@ -9,8 +9,8 @@
 //!   `language_id`) matching the Mountain `RPC::Workspace::TextDocumentInfo`
 //!   wire shape.
 //! - `MUST` serialize the fields `camelCase`; `TextDocumentInfo` keeps the
-//!   wire's literal `language_id` key (mechanism:
-//!   `#[serde(rename_all = "camelCase")]` and `#[serde(rename = ...)]`).
+//!   wire's literal `language_id` key (mechanism: `#[serde(rename_all =
+//!   "camelCase")]` and `#[serde(rename = ...)]`).
 //!
 //! ## Limits
 //!

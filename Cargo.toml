@@ -96,3 +96,7 @@ path = "Test/IPCVocabulary.rs"
 [[test]]
 name = "Surface"
 path = "Test/Surface.rs"
+
+[[test]]
+name = "TransportManifest"
+path = "Test/TransportManifest.rs"

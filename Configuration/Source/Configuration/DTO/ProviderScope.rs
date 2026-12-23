@@ -6,10 +6,9 @@
 //!   `Global`, `Workspace` and `Folder`.
 //! - `MUST` serialize variant names verbatim as `Global`, `Workspace` and
 //!   `Folder` (mechanism: derived `Serialize`/`Deserialize`).
-//! - Distinct from `Configuration::DTO::Scope`: that enum is VS Code's
-//!   internal configuration scope (`Application` through
-//!   `MachineOverridable`); this one is the
-//!   `RPC::Configuration::ConfigurationScope` provider wire enum.
+//! - Distinct from `Configuration::DTO::Scope`: that enum is VS Code's internal
+//!   configuration scope (`Application` through `MachineOverridable`); this one
+//!   is the `RPC::Configuration::ConfigurationScope` provider wire enum.
 //!
 //! ## Limits
 //!

@@ -131,15 +131,17 @@ mod tests {
 		for (Define, Env, Default, Kind) in Table {
 			assert!(
 				Text.contains(&format!(
-					"	{{ Define: \"{Define}\", Env: \"{Env}\", Default: \
-				 \"{Default}\", Kind: \"{Kind}\" }},\n"
+					"\t{{\n\t\tDefine: \"{Define}\",\n\t\tEnv: \"{Env}\",\n\t\tDefault: \"{Default}\",\n\t\tKind: \"{Kind}\"\n\t}}"
 				)),
+
 				"define {Define} ({Kind}) missing from Defines.ts"
 			);
 		}
 
 		assert_eq!(
-			Text.lines().filter(|Line| Line.starts_with("	{ Define: ")).count(),
+			Text.lines()
+				.filter(|Line| Line.starts_with("\t\tDefine: "))
+				.count(),
 			Table.len()
 		);
 	}

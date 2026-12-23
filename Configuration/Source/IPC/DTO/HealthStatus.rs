@@ -7,8 +7,8 @@
 //!
 //! ## Limits
 //!
-//! - Nothing at this level: declaration file; `SeverityLevel` owns the enum
-//!   and its ordering.
+//! - Nothing at this level: declaration file; `SeverityLevel` owns the enum and
+//!   its ordering.
 
 /// Severity of a health issue.
 pub mod SeverityLevel {
@@ -30,7 +30,15 @@ pub mod SeverityLevel {
 
 	/// Severity of a health issue, ordered from `Low` to `Critical`.
 	#[derive(
-		Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize,
+		Debug,
+		Clone,
+		Copy,
+		PartialEq,
+		Eq,
+		PartialOrd,
+		Ord,
+		Serialize,
+		Deserialize,
 	)]
 	pub enum Enum {
 		/// Lowest severity.

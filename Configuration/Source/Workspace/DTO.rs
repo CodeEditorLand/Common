@@ -18,17 +18,17 @@
 //!   `TextSearchQuery`, `TextSearchPreviewOptions`, `TextSearchOptions`,
 //!   `TextSearchResult` and `TextSearchComplete`: the file/text search provider
 //!   invocation shapes.
-//! - `TextSearchRequestOptions`, `ColumnRange`, `CaptureGroup`, `TextMatch`
-//!   and `FileMatch`: the `search:textSearch` provider wire shapes. `include`
-//!   and `exclude` accept either one glob string or an array of strings
-//!   (mechanism: `DeGlobList`).
-//! - `WorkspaceFolderRef`: the RPC workspace-folder wire shape (`uri`,
-//!   `name`), distinct from the typed `WorkspaceFolder`.
+//! - `TextSearchRequestOptions`, `ColumnRange`, `CaptureGroup`, `TextMatch` and
+//!   `FileMatch`: the `search:textSearch` provider wire shapes. `include` and
+//!   `exclude` accept either one glob string or an array of strings (mechanism:
+//!   `DeGlobList`).
+//! - `WorkspaceFolderRef`: the RPC workspace-folder wire shape (`uri`, `name`),
+//!   distinct from the typed `WorkspaceFolder`.
 //! - `MUST` serialize every field `camelCase` and use the
 //!   `URLSerializationHelper` for single-URI fields (mechanism:
 //!   `#[serde(rename_all = "camelCase")]` and `#[serde(with = ...)]`).
-//! - `MUST` spell `WorkspaceFolderRef.URI` as `uri` (mechanism:
-//!   `#[serde(rename = "uri")]`).
+//! - `MUST` spell `WorkspaceFolderRef.URI` as `uri` (mechanism: `#[serde(rename
+//!   = "uri")]`).
 //! - `MUST NOT` renumber `ExcludeSettingOptions`: it mirrors VS Code's enum
 //!   (mechanism: `#[repr(u8)]` and fixed assignments).
 //!
@@ -378,8 +378,7 @@ pub struct TextSearchComplete {
 /// non-string array entries are dropped.
 fn DeGlobList<'de, D>(Deserializer:D) -> Result<Option<Vec<String>>, D::Error>
 where
-	D: serde::Deserializer<'de>,
-{
+	D: serde::Deserializer<'de>, {
 	use serde::de::Error as _;
 
 	match Option::<Value>::deserialize(Deserializer)? {
@@ -399,10 +398,12 @@ where
 			Ok(if Globs.is_empty() { None } else { Some(Globs) })
 		},
 
-		Some(Other) => Err(D::Error::custom(format!(
-			"expected string or string[]; got {}",
-			Other
-		))),
+		Some(Other) => {
+			Err(D::Error::custom(format!(
+				"expected string or string[]; got {}",
+				Other
+			)))
+		},
 	}
 }
 
