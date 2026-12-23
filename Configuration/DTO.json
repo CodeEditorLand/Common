@@ -1,0 +1,421 @@
+{
+	"Schema": 1,
+	"Families": [
+		{
+			"Name": "Authentication",
+			"Source": "Element/Common/Configuration/Source/Authentication/DTO.rs",
+			"Structs": [
+				"AuthenticationAccount",
+				"AuthenticationSession",
+				"AuthenticationProviderOptions",
+				"AuthenticationSessionOptions",
+				"AuthenticationSessionChangeEvent"
+			],
+			"Outputs": {
+				"Sky": "Element/Sky/Source/Generated/DTO/Authentication.d.ts",
+				"Mountain": "Element/Mountain/Configuration/Generated/DTO/Authentication.rs"
+			}
+		},
+		{
+			"Name": "Chat",
+			"Source": "Element/Common/Configuration/Source/Chat/DTO.rs",
+			"Structs": [
+				"ChatSessionStatus",
+				"ChatCopyKind",
+				"ChatParticipant",
+				"ChatSessionItem",
+				"ChatSession",
+				"ChatRequest",
+				"ChatResponse",
+				"ChatDebugEvent",
+				"ChatResource",
+				"ChatCustomAgent",
+				"ChatInstruction",
+				"ChatSkill",
+				"ChatSlashCommand",
+				"ChatHook",
+				"ChatPlugin",
+				"ChatQuotaSnapshot",
+				"ChatRateLimitSnapshot",
+				"ChatQuotaSnapshots",
+				"ChatStatusItem",
+				"RemoteAgentHost",
+				"ChatMappedEditsRequest",
+				"ChatMappedEditsResult"
+			],
+			"Outputs": {
+				"Sky": "Element/Sky/Source/Generated/DTO/Chat.d.ts",
+				"Mountain": "Element/Mountain/Configuration/Generated/DTO/Chat.rs"
+			}
+		},
+		{
+			"Name": "Comments",
+			"Source": "Element/Common/Configuration/Source/Comments/DTO.rs",
+			"Structs": [
+				"CommentMode",
+				"CommentThreadState",
+				"CommentThreadCollapsibleState",
+				"CommentThreadApplicability",
+				"CommentAuthorInformation",
+				"Comment",
+				"CommentThread",
+				"CommentThreadUpdate",
+				"CommentThreadChangeEvent"
+			],
+			"Outputs": {
+				"Sky": "Element/Sky/Source/Generated/DTO/Comments.d.ts",
+				"Mountain": "Element/Mountain/Configuration/Generated/DTO/Comments.rs"
+			}
+		},
+		{
+			"Name": "Configuration",
+			"Source": "Element/Common/Configuration/Source/Configuration/DTO.rs",
+			"Structs": [
+				"Initialization::Struct",
+				"InspectResult::Struct",
+				"Overrides::Struct",
+				"Scope::Enum",
+				"Target::Enum"
+			],
+			"Outputs": {
+				"Sky": "Element/Sky/Source/Generated/DTO/Configuration.d.ts",
+				"Mountain": "Element/Mountain/Configuration/Generated/DTO/Configuration.rs"
+			}
+		},
+		{
+			"Name": "Debug",
+			"Source": "Element/Common/Configuration/Source/Debug/DTO.rs",
+			"Structs": [
+				"DebugConfigurationProviderTriggerKind",
+				"DebugSession",
+				"Breakpoint",
+				"SourceBreakpoint",
+				"FunctionBreakpoint",
+				"DebugAdapterExecutable",
+				"DebugAdapterServer",
+				"DebugAdapterNamedPipeServer",
+				"DebugAdapterDescriptor",
+				"DebugStackFrame",
+				"DebugThread",
+				"DebugScope",
+				"DebugVariable",
+				"DebugSessionCustomEvent",
+				"DebugSessionOptions",
+				"DebugConsoleMessage"
+			],
+			"Outputs": {
+				"Sky": "Element/Sky/Source/Generated/DTO/Debug.d.ts",
+				"Mountain": "Element/Mountain/Configuration/Generated/DTO/Debug.rs"
+			}
+		},
+		{
+			"Name": "Decoration",
+			"Source": "Element/Common/Configuration/Source/Decoration/DTO.rs",
+			"Structs": ["FileDecoration"],
+			"Outputs": {
+				"Sky": "Element/Sky/Source/Generated/DTO/Decoration.d.ts",
+				"Mountain": "Element/Mountain/Configuration/Generated/DTO/Decoration.rs"
+			}
+		},
+		{
+			"Name": "Diagnostic",
+			"Source": "Element/Common/Configuration/Source/Diagnostic/DTO.rs",
+			"Structs": ["DiagnosticChangeEvent", "DiagnosticCollection"],
+			"Outputs": {
+				"Sky": "Element/Sky/Source/Generated/DTO/Diagnostic.d.ts",
+				"Mountain": "Element/Mountain/Configuration/Generated/DTO/Diagnostic.rs"
+			}
+		},
+		{
+			"Name": "DTO",
+			"Source": "Element/Common/Configuration/Source/DTO.rs",
+			"Structs": ["Struct"],
+			"Outputs": {
+				"Sky": "Element/Sky/Source/Generated/DTO/DTO.d.ts",
+				"Mountain": "Element/Mountain/Configuration/Generated/DTO/DTO.rs"
+			}
+		},
+		{
+			"Name": "FileSystem",
+			"Source": "Element/Common/Configuration/Source/FileSystem/DTO.rs",
+			"Structs": [
+				"Stat::Loss",
+				"Stat::Field",
+				"Stat::Struct",
+				"Type::Struct",
+				"Type::Enum"
+			],
+			"Outputs": {
+				"Sky": "Element/Sky/Source/Generated/DTO/FileSystem.d.ts",
+				"Mountain": "Element/Mountain/Configuration/Generated/DTO/FileSystem.rs"
+			}
+		},
+		{
+			"Name": "IPC",
+			"Source": "Element/Common/Configuration/Source/IPC/DTO.rs",
+			"Structs": ["Target::Enum"],
+			"Outputs": {
+				"Sky": "Element/Sky/Source/Generated/DTO/IPC.d.ts",
+				"Mountain": "Element/Mountain/Configuration/Generated/DTO/IPC.rs"
+			}
+		},
+		{
+			"Name": "LanguageFeature",
+			"Source": "Element/Common/Configuration/Source/LanguageFeature/DTO.rs",
+			"Structs": [
+				"CompletionContext::Struct",
+				"CompletionContext::Enum",
+				"CompletionItem::Struct",
+				"CompletionList::Struct",
+				"HoverResult::Struct",
+				"MarkdownString::Struct",
+				"Location::Struct",
+				"LanguageStatusItem::LanguageStatusSeverity",
+				"LanguageStatusItem::Struct",
+				"Position::Struct",
+				"ProviderType::Enum",
+				"Range::Struct",
+				"TextEdit::Struct",
+				"SyntaxHighlighting::SyntaxHighlightingTokenFontStyle",
+				"SyntaxHighlighting::Token",
+				"SyntaxHighlighting::Struct"
+			],
+			"Outputs": {
+				"Sky": "Element/Sky/Source/Generated/DTO/LanguageFeature.d.ts",
+				"Mountain": "Element/Mountain/Configuration/Generated/DTO/LanguageFeature.rs"
+			}
+		},
+		{
+			"Name": "LanguageModel",
+			"Source": "Element/Common/Configuration/Source/LanguageModel/DTO.rs",
+			"Structs": [
+				"LanguageModelChatMessageRole",
+				"LanguageModelChatMessage",
+				"LanguageModelChatTool",
+				"LanguageModelToolCall",
+				"LanguageModelToolResult",
+				"McpStdioServerDefinition",
+				"McpHttpServerDefinition",
+				"LanguageModelToolInformation",
+				"LanguageModelToolDefinition",
+				"LanguageModelProxy"
+			],
+			"Outputs": {
+				"Sky": "Element/Sky/Source/Generated/DTO/LanguageModel.d.ts",
+				"Mountain": "Element/Mountain/Configuration/Generated/DTO/LanguageModel.rs"
+			}
+		},
+		{
+			"Name": "Localization",
+			"Source": "Element/Common/Configuration/Source/Localization/DTO.rs",
+			"Structs": ["Bundle", "Locale"],
+			"Outputs": {
+				"Sky": "Element/Sky/Source/Generated/DTO/Localization.d.ts",
+				"Mountain": "Element/Mountain/Configuration/Generated/DTO/Localization.rs"
+			}
+		},
+		{
+			"Name": "Notebook",
+			"Source": "Element/Common/Configuration/Source/Notebook/DTO.rs",
+			"Structs": [
+				"NotebookCellKind",
+				"NotebookCellExecutionState",
+				"NotebookControllerAffinity",
+				"NotebookRange",
+				"NotebookCellData",
+				"NotebookData",
+				"NotebookCellOutput",
+				"NotebookCellOutputItem",
+				"NotebookCell",
+				"NotebookDocument"
+			],
+			"Outputs": {
+				"Sky": "Element/Sky/Source/Generated/DTO/Notebook.d.ts",
+				"Mountain": "Element/Mountain/Configuration/Generated/DTO/Notebook.rs"
+			}
+		},
+		{
+			"Name": "Progress",
+			"Source": "Element/Common/Configuration/Source/Progress/DTO.rs",
+			"Structs": ["ProgressLocation", "ProgressOptions"],
+			"Outputs": {
+				"Sky": "Element/Sky/Source/Generated/DTO/Progress.d.ts",
+				"Mountain": "Element/Mountain/Configuration/Generated/DTO/Progress.rs"
+			}
+		},
+		{
+			"Name": "SourceControlManagement",
+			"Source": "Element/Common/Configuration/Source/SourceControlManagement/DTO.rs",
+			"Structs": [
+				"Create::Struct",
+				"Group::Struct",
+				"GroupUpdate::Struct",
+				"InputBox::Struct",
+				"Provider::Struct",
+				"QuickDiff::QuickDiffProvider",
+				"QuickDiff::QuickDiffState",
+				"Resource::Struct",
+				"Update::Struct"
+			],
+			"Outputs": {
+				"Sky": "Element/Sky/Source/Generated/DTO/SourceControlManagement.d.ts",
+				"Mountain": "Element/Mountain/Configuration/Generated/DTO/SourceControlManagement.rs"
+			}
+		},
+		{
+			"Name": "StatusBar",
+			"Source": "Element/Common/Configuration/Source/StatusBar/DTO.rs",
+			"Structs": ["Struct"],
+			"Outputs": {
+				"Sky": "Element/Sky/Source/Generated/DTO/StatusBar.d.ts",
+				"Mountain": "Element/Mountain/Configuration/Generated/DTO/StatusBar.rs"
+			}
+		},
+		{
+			"Name": "Storage",
+			"Source": "Element/Common/Configuration/Source/Storage/DTO.rs",
+			"Structs": ["StorageChangeEvent", "StorageEntry"],
+			"Outputs": {
+				"Sky": "Element/Sky/Source/Generated/DTO/Storage.d.ts",
+				"Mountain": "Element/Mountain/Configuration/Generated/DTO/Storage.rs"
+			}
+		},
+		{
+			"Name": "Tasks",
+			"Source": "Element/Common/Configuration/Source/Tasks/DTO.rs",
+			"Structs": [
+				"TaskScope",
+				"TaskRevealKind",
+				"TaskPanelKind",
+				"TaskRunOn",
+				"TaskPresentationOptions",
+				"Task",
+				"TaskExecution",
+				"TaskProcess"
+			],
+			"Outputs": {
+				"Sky": "Element/Sky/Source/Generated/DTO/Tasks.d.ts",
+				"Mountain": "Element/Mountain/Configuration/Generated/DTO/Tasks.rs"
+			}
+		},
+		{
+			"Name": "Testing",
+			"Source": "Element/Common/Configuration/Source/Testing/DTO.rs",
+			"Structs": [
+				"TestRunProfileKind",
+				"TestResultState",
+				"TestItem",
+				"TestRunRequest",
+				"TestMessage",
+				"TestMessageStackFrame",
+				"TestCoverageCount",
+				"TestRun"
+			],
+			"Outputs": {
+				"Sky": "Element/Sky/Source/Generated/DTO/Testing.d.ts",
+				"Mountain": "Element/Mountain/Configuration/Generated/DTO/Testing.rs"
+			}
+		},
+		{
+			"Name": "TreeView",
+			"Source": "Element/Common/Configuration/Source/TreeView/DTO.rs",
+			"Structs": ["Item::Struct", "Options::Struct"],
+			"Outputs": {
+				"Sky": "Element/Sky/Source/Generated/DTO/TreeView.d.ts",
+				"Mountain": "Element/Mountain/Configuration/Generated/DTO/TreeView.rs"
+			}
+		},
+		{
+			"Name": "UserInterface",
+			"Source": "Element/Common/Configuration/Source/UserInterface/DTO.rs",
+			"Structs": [
+				"Dialog::Struct",
+				"FileFilter::Struct",
+				"InputBox::Struct",
+				"Message::Struct",
+				"Severity::Enum",
+				"OpenDialog::Struct",
+				"QuickPickItem::Struct",
+				"QuickPick::Struct",
+				"SaveDialog::Struct"
+			],
+			"Outputs": {
+				"Sky": "Element/Sky/Source/Generated/DTO/UserInterface.d.ts",
+				"Mountain": "Element/Mountain/Configuration/Generated/DTO/UserInterface.rs"
+			}
+		},
+		{
+			"Name": "Webview",
+			"Source": "Element/Common/Configuration/Source/Webview/DTO.rs",
+			"Structs": ["Struct"],
+			"Outputs": {
+				"Sky": "Element/Sky/Source/Generated/DTO/Webview.d.ts",
+				"Mountain": "Element/Mountain/Configuration/Generated/DTO/Webview.rs"
+			}
+		},
+		{
+			"Name": "Window",
+			"Source": "Element/Common/Configuration/Source/Window/DTO.rs",
+			"Structs": [
+				"TabInputKind",
+				"ColorThemeKind",
+				"TextEditorSelectionChangeKind",
+				"TextEditorRevealType",
+				"Tab",
+				"TabGroup",
+				"TabGroups",
+				"TextEditor",
+				"WindowState",
+				"ColorTheme",
+				"BrowserTab",
+				"QuickPickSession",
+				"InputBoxSession",
+				"LinkPresentationStatus",
+				"LinkPresentationChanges",
+				"LinkPresentationData",
+				"LinkPresentationRule",
+				"ShareProvider",
+				"ShareableItem",
+				"ProfileContentHandler"
+			],
+			"Outputs": {
+				"Sky": "Element/Sky/Source/Generated/DTO/Window.d.ts",
+				"Mountain": "Element/Mountain/Configuration/Generated/DTO/Window.rs"
+			}
+		},
+		{
+			"Name": "Workspace",
+			"Source": "Element/Common/Configuration/Source/Workspace/DTO.rs",
+			"Structs": [
+				"WorkspaceFolder",
+				"WorkspaceFoldersChangeEvent",
+				"FileCreateEvent",
+				"FileDeleteEvent",
+				"FileRenamePair",
+				"FileRenameEvent",
+				"TextDiffOptions",
+				"TextDiffInnerChange",
+				"TextDiffChange",
+				"TextDiffMove",
+				"TextDiffComplete",
+				"TextDiffResponse",
+				"FindFiles2Options",
+				"ExcludeSettingOptions",
+				"WorkspaceEditUndoStep",
+				"RemoteExecServer",
+				"SearchOptions",
+				"FileSearchQuery",
+				"FileSearchOptions",
+				"TextSearchQuery",
+				"TextSearchPreviewOptions",
+				"TextSearchOptions",
+				"TextSearchResult",
+				"TextSearchComplete"
+			],
+			"Outputs": {
+				"Sky": "Element/Sky/Source/Generated/DTO/Workspace.d.ts",
+				"Mountain": "Element/Mountain/Configuration/Generated/DTO/Workspace.rs"
+			}
+		}
+	]
+}
