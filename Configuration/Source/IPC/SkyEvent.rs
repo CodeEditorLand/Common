@@ -39,11 +39,12 @@ macro_rules! DefineSkyEvents {
 DefineSkyEvents! {
 
 	// Provenance note: `SkyChannels.ts` `EmittedFrom` is a syntactic scan of
-	// every `.emit("sky://...")` site. Legacy, unreachable typed gRPC handlers
-	// under `Element/Mountain/Configuration/Source/RPC/CocoonService/{Auth,
-	// Command,Debug,Extension,FileSystem,Output,Provider,Save,SCM,Secret,Task,
-	// Terminal,TreeView,Window,Workspace}` are still scanned, so their files
-	// appear there even though no live RPC reaches them (`Vine.proto`'s
+	// every `.emit("sky://...")` site. The retained legacy, unreachable typed
+	// gRPC handlers under
+	// `Element/Mountain/Configuration/Source/RPC/CocoonService/` (`Auth`,
+	// `Debug`, `FileSystem`, `Output`, `SCM`, `Task`, `Terminal`, `TreeView`,
+	// `Window`, `Workspace`) are still scanned, so their files appear there
+	// even though no live RPC reaches them (`Vine.proto`'s
 	// `CocoonService` exposes only the four generic RPCs). The wire table below
 	// is unaffected; a channel emitted only by a legacy handler has no live
 	// emitter (see the Task section).

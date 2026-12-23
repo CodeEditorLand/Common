@@ -74,8 +74,10 @@
 				"Initialization::Struct",
 				"InspectResult::Struct",
 				"Overrides::Struct",
+				"ProviderScope::Enum",
 				"Scope::Enum",
-				"Target::Enum"
+				"Target::Enum",
+				"Update::Struct"
 			],
 			"Outputs": {
 				"Sky": "Element/Sky/Source/Generated/DTO/Configuration.d.ts",
@@ -101,7 +103,8 @@
 				"DebugVariable",
 				"DebugSessionCustomEvent",
 				"DebugSessionOptions",
-				"DebugConsoleMessage"
+				"DebugConsoleMessage",
+				"BreakpointEntry"
 			],
 			"Outputs": {
 				"Sky": "Element/Sky/Source/Generated/DTO/Debug.d.ts",
@@ -120,10 +123,23 @@
 		{
 			"Name": "Diagnostic",
 			"Source": "Element/Common/Configuration/Source/Diagnostic/DTO.rs",
-			"Structs": ["DiagnosticChangeEvent", "DiagnosticCollection"],
+			"Structs": [
+				"DiagnosticChangeEvent",
+				"DiagnosticCollection",
+				"MarkerData"
+			],
 			"Outputs": {
 				"Sky": "Element/Sky/Source/Generated/DTO/Diagnostic.d.ts",
 				"Mountain": "Element/Mountain/Configuration/Generated/DTO/Diagnostic.rs"
+			}
+		},
+		{
+			"Name": "Document",
+			"Source": "Element/Common/Configuration/Source/Document/DTO.rs",
+			"Structs": ["ModelContentChange", "TextDocumentInfo"],
+			"Outputs": {
+				"Sky": "Element/Sky/Source/Generated/DTO/Document.d.ts",
+				"Mountain": "Element/Mountain/Configuration/Generated/DTO/Document.rs"
 			}
 		},
 		{
@@ -153,7 +169,11 @@
 		{
 			"Name": "IPC",
 			"Source": "Element/Common/Configuration/Source/IPC/DTO.rs",
-			"Structs": ["Target::Enum"],
+			"Structs": [
+				"HealthStatus::SeverityLevel::Enum",
+				"MessageType::MessagePriority::Enum",
+				"Target::Enum"
+			],
 			"Outputs": {
 				"Sky": "Element/Sky/Source/Generated/DTO/IPC.d.ts",
 				"Mountain": "Element/Mountain/Configuration/Generated/DTO/IPC.rs"
@@ -309,7 +329,8 @@
 				"TestMessage",
 				"TestMessageStackFrame",
 				"TestCoverageCount",
-				"TestRun"
+				"TestRun",
+				"TestResult"
 			],
 			"Outputs": {
 				"Sky": "Element/Sky/Source/Generated/DTO/Testing.d.ts",
@@ -376,7 +397,8 @@
 				"LinkPresentationRule",
 				"ShareProvider",
 				"ShareableItem",
-				"ProfileContentHandler"
+				"ProfileContentHandler",
+				"WindowStateSnapshot"
 			],
 			"Outputs": {
 				"Sky": "Element/Sky/Source/Generated/DTO/Window.d.ts",
@@ -409,8 +431,14 @@
 				"TextSearchQuery",
 				"TextSearchPreviewOptions",
 				"TextSearchOptions",
+				"TextSearchRequestOptions",
 				"TextSearchResult",
-				"TextSearchComplete"
+				"TextSearchComplete",
+				"ColumnRange",
+				"CaptureGroup",
+				"TextMatch",
+				"FileMatch",
+				"WorkspaceFolderRef"
 			],
 			"Outputs": {
 				"Sky": "Element/Sky/Source/Generated/DTO/Workspace.d.ts",

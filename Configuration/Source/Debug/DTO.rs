@@ -14,6 +14,11 @@
 //!   namespace.
 //! - `DebugSessionOptions` and `DebugConsoleMessage`: the start-session options
 //!   and debug-console message shapes.
+//! - `BreakpointEntry`: the flat `debug:addBreakpoints` wire shape (`id`,
+//!   `kind`, `uri`, `line`, `column`, `enabled`), with `Kind`, `URI`, `Line`
+//!   and `Column` defaulted when absent and `Enabled` defaulting to `true`
+//!   (mechanism: serde defaults). `Raw` is never serialized: it is the
+//!   round-trip payload the store preserves.
 //! - `MUST NOT` renumber the trigger-kind enum: Cocoon reads the discriminant
 //!   as a wire contract (mechanism: `#[repr(u8)]` and fixed assignments).
 //! - Refuses an unknown discriminant on deserialization (mechanism: serde enum
@@ -275,4 +280,43 @@ pub struct DebugConsoleMessage {
 
 	/// The message's category.
 	pub Category:Option<String>,
+}
+
+/// Default `Enabled` flag used when `enabled` is absent from serialized input.
+fn DefaultTrue() -> bool { true }
+
+/// One breakpoint stored in Mountain's debug state.
+///
+/// Mirrors the flat `debug:addBreakpoints` IPC argument shape.
+#[derive(Serialize, Deserialize, Debug, Clone, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct BreakpointEntry {
+	/// Opaque identifier assigned by VS Code (a UUID string).
+	#[serde(rename = "id")]
+	pub ID:String,
+
+	/// Breakpoint kind: `source`, `function`, `data`, etc.
+	#[serde(default)]
+	pub Kind:String,
+
+	/// Source URI string (present for source breakpoints).
+	#[serde(default, rename = "uri")]
+	pub URI:String,
+
+	/// One-based line number (present for source breakpoints).
+	#[serde(default)]
+	pub Line:u64,
+
+	/// One-based column (optional, source breakpoints).
+	#[serde(default)]
+	pub Column:Option<u64>,
+
+	/// Whether the breakpoint is currently enabled.
+	#[serde(default = "DefaultTrue")]
+	pub Enabled:bool,
+
+	/// Raw JSON value of the full breakpoint payload, preserved so
+	/// `debug:getBreakpoints` can round-trip the original shape.
+	#[serde(skip)]
+	pub Raw:Value,
 }

@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - Declares `Target`.
+//! - Declares `HealthStatus`, `MessageType` and `Target`.
 //!
 //! ## Limits
 //!
@@ -10,6 +10,12 @@
 //!   enum and its refusals.
 //!
 //! Schema index: `DTO` declares the `DTO` namespace and its children.
+
+/// Health-status DTOs (`SeverityLevel`).
+pub mod HealthStatus;
+
+/// Message-type DTOs (`MessagePriority`).
+pub mod MessageType;
 
 pub mod Target {
 	//! # IPC::DTO::Target: the RPC routing target

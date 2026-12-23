@@ -8,6 +8,11 @@
 //!   `TestCoverageCount`: serializable shapes for the `tests` namespace, fields
 //!   serialised `camelCase`.
 //! - `TestRun`: one running or finished test run.
+//! - `TestResult`: one per-test outcome record (`TestIdentifier`, `FullName`,
+//!   `Status`, optional `DurationMs`, `ErrorMessage` and `StackTrace`). Its
+//!   wire keys are PascalCase (no `rename_all`), matching the Mountain
+//!   `Environment::TestProvider::TestResult::Struct` payload; `Status` is
+//!   `TestResultState`.
 //! - `MUST NOT` renumber the enums: Cocoon reads the discriminants as a wire
 //!   contract (mechanism: `#[repr(u8)]` and fixed assignments).
 //! - Refuses an unknown discriminant on deserialization (mechanism: serde enum
@@ -161,4 +166,30 @@ pub struct TestRun {
 
 	/// Whether the run has completed.
 	pub Completed:bool,
+}
+
+/// One per-test outcome record.
+///
+/// Mirrors the Mountain `Environment::TestProvider::TestResult::Struct`
+/// payload; the wire keys stay PascalCase, so this struct deliberately omits
+/// `rename_all = "camelCase"`.
+#[derive(Serialize, Deserialize, Debug, Clone, PartialEq, Eq)]
+pub struct TestResult {
+	/// Unique identifier for this test within its controller.
+	pub TestIdentifier:String,
+
+	/// Fully-qualified human-readable test name.
+	pub FullName:String,
+
+	/// Execution status.
+	pub Status:TestResultState,
+
+	/// Execution duration in milliseconds, if measured.
+	pub DurationMs:Option<u64>,
+
+	/// Error message string, populated on failure.
+	pub ErrorMessage:Option<String>,
+
+	/// Stack trace string, populated on failure.
+	pub StackTrace:Option<String>,
 }

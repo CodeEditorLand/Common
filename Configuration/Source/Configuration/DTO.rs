@@ -2,11 +2,11 @@
 //!
 //! ## Contract
 //!
-//! - Declares `Initialization`, `InspectResult`, `Overrides`, `Scope` and
-//!   `Target`.
+//! - Declares `Initialization`, `InspectResult`, `Overrides`, `ProviderScope`,
+//!   `Scope`, `Target` and `Update`.
 //! - `MUST` carry `camelCase` field names on the wire: `Initialization`,
-//!   `InspectResult` and `Overrides` each derive `Serialize`/`Deserialize` with
-//!   `rename_all = "camelCase"`.
+//!   `InspectResult`, `Overrides` and `Update` each derive
+//!   `Serialize`/`Deserialize` with `rename_all = "camelCase"`.
 //!
 //! ## Limits
 //!
@@ -25,8 +25,15 @@ pub mod InspectResult;
 /// DTO for specifying configuration overrides (resource, language scopes).
 pub mod Overrides;
 
+/// Enum for the provider-side configuration scope (`Global`, `Workspace`,
+/// `Folder`).
+pub mod ProviderScope;
+
 /// Enum for the configuration scope a value is resolved against.
 pub mod Scope;
 
 /// Enum for identifying the target of a configuration update.
 pub mod Target;
+
+/// DTO for one configuration update (key, value and scope).
+pub mod Update;

@@ -8,6 +8,11 @@
 //! - `Tab`, `TabGroup`, `TabGroups`, `TextEditor`, `WindowState`, `ColorTheme`
 //!   and `ColorThemeKind`: serializable shapes for the `window` namespace,
 //!   fields serialised `camelCase`.
+//! - `WindowStateSnapshot`: the persisted main-window state wire shape
+//!   (`isFocused`, `isActive`, `isFullScreen`, `zoomLevel`), distinct from the
+//!   two-field `WindowState` returned by `Window::Provider::GetWindowState`.
+//!   Missing `IsFocused`/`IsActive` default to `true`, missing `IsFullScreen`
+//!   to `false` and missing `ZoomLevel` to `0.0` (mechanism: serde defaults).
 //! - `BrowserTab`, `QuickPickSession` and `InputBoxSession`: serializable
 //!   shapes for the proposed browser-tab surface and the live quick-pick /
 //!   input-box controller sessions.
@@ -429,4 +434,53 @@ pub struct ProfileContentHandler {
 
 	/// The handler's optional description.
 	pub Description:Option<String>,
+}
+
+/// Default focus flag used when `IsFocused` is absent from serialized input.
+fn DefaultFocused() -> bool { true }
+
+/// Default active flag used when `IsActive` is absent from serialized input.
+fn DefaultActive() -> bool { true }
+
+/// Default zoom level used when `ZoomLevel` is absent from serialized input.
+fn DefaultZoomLevel() -> f64 { 0.0 }
+
+/// The persisted main-window state wire shape.
+///
+/// Mirrors the Mountain `ApplicationState::DTO::WindowStateDTO` payload:
+/// focus, active, fullscreen and zoom. The main window starts focused and
+/// active; `IsFullScreen` defaults to `false` and `ZoomLevel` to `0.0`.
+#[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct WindowStateSnapshot {
+	/// Whether the window currently has input focus.
+	#[serde(default = "DefaultFocused")]
+	pub IsFocused:bool,
+
+	/// Whether the application window is active.
+	#[serde(default = "DefaultActive")]
+	pub IsActive:bool,
+
+	/// Whether the window is in fullscreen mode.
+	#[serde(default)]
+	pub IsFullScreen:bool,
+
+	/// Zoom level for content scaling.
+	#[serde(default = "DefaultZoomLevel")]
+	pub ZoomLevel:f64,
+}
+
+impl Default for WindowStateSnapshot {
+	/// The main window starts focused and active with no fullscreen or zoom.
+	fn default() -> Self {
+		Self {
+			IsFocused:true,
+
+			IsActive:true,
+
+			IsFullScreen:false,
+
+			ZoomLevel:0.0,
+		}
+	}
 }
