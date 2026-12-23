@@ -190,6 +190,9 @@ pub mod Agent;
 /// The optional-probe and third-party tool-state decisions.
 pub mod Probe;
 
+/// Common's custom export dialect.
+pub mod Export;
+
 /// The user-data profile layout VS Code expects.
 pub mod Profile;
 
