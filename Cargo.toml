@@ -92,3 +92,7 @@ path = "Test/Boundary.rs"
 [[test]]
 name = "IPCVocabulary"
 path = "Test/IPCVocabulary.rs"
+
+[[test]]
+name = "Surface"
+path = "Test/Surface.rs"

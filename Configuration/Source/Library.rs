@@ -4,8 +4,8 @@
 //!
 //! - Crate root: declares every Common module - `Template`, `Assembly`,
 //!   `Build`, `Effect`, `Environment`, `Error`, `Utility`, the service
-//!   contracts, `Transport`, `Telemetry`, `Home`, `Agent`, `Probe`, `Profile`
-//!   and `DTO` - and sets the crate-root attributes.
+//!   contracts, `Transport`, `Telemetry`, `Home`, `Agent`, `Probe`, `Profile`,
+//!   `Surface` and `DTO` - and sets the crate-root attributes.
 //! - `MUST` keep the house-style `allow` list crate-wide: identifiers are
 //!   PascalCase and `clippy::single_match` is expected in every module.
 //! - `MUST NOT` define a concrete backend here: the crate declares contracts,
@@ -183,6 +183,9 @@ pub mod Telemetry;
 
 /// Compile-time location of the Common crate (`Root`, `Source`).
 pub mod Home;
+
+/// The single surface identity and path owner (id grammar, tree roots).
+pub mod Surface;
 
 /// The agent and prompt paths VS Code probes (one table, switchable rows).
 pub mod Agent;

@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Compositional::Element_Assembly!` declares the `Common` assembly: eleven
+//! - `Compositional::Element_Assembly!` declares the `Common` assembly: twelve
 //!   materials, `Requires: ["clock"]` and `Provides: ["contracts"]`.
 //! - `MUST` keep every material's `Operation` inside its `Division`: the macro
 //!   asserts it at compile time (`const _: () = assert!(...)`).
@@ -41,7 +41,9 @@ Compositional::Element_Assembly! {
 
 		("Telemetry", Evidence, "Measure", "sample", "series"),
 
-		("Keybinding", Formation, "Bind", "key", "command")
+		("Keybinding", Formation, "Bind", "key", "command"),
+
+		("Surface", Formation, "Bind", "identity", "path")
 	],
 
 	Requires: ["clock"],
