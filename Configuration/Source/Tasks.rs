@@ -19,10 +19,16 @@
 //!
 //! ## Limits
 //!
+//! - Mountain's `Environment::TasksProvider` overrides the `GetTaskExecution`
+//!   and `OnDid*` defaults (and implements the provider/execution surface) over
+//!   the task execution and provider registries; the defaults above remain the
+//!   contract for an environment without that provider.
 //! - Does not resolve `package.json` task definitions or run problem matchers:
 //!   the host owns task discovery and execution.
 //! - Does not deliver event payloads itself: the `OnDid*` subscriptions record
-//!   a listener handle and delivery crosses the Sky event channel.
+//!   a listener handle (Mountain records it in the reserved
+//!   `SubscriptionProvider` registry, which is bookkeeping only) and delivery
+//!   is out-of-band through the Sky event channel and Cocoon notifications.
 //! - Does not define the task execution payload in full: the DTO carries the
 //!   opaque definition and execution fields as `Value`.
 

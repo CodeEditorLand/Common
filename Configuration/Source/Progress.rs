@@ -21,6 +21,10 @@
 //!   bridge.
 //! - Does not replace the `progress:*` IPC wires or `sky://progress/*`
 //!   events; those carry the same operations across the Wind boundary.
+//! - Host implementation: Mountain's `Environment/OrphanProvider.rs` keeps
+//!   reports in a process-local map keyed by handle and mirrors them to Sky
+//!   (`sky://progress/start`, `sky://notification/progress-update`,
+//!   `sky://notification/progress-end`).
 
 use async_trait::async_trait;
 use serde_json::Value;

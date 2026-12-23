@@ -7,6 +7,10 @@
 //! - `MUST` serialize the fields `camelCase` and omit every `Option` field that
 //!   is `None` (mechanism: `#[serde(rename_all = "camelCase")]` and
 //!   `#[serde(skip_serializing_if = "Option::is_none")]`).
+//! - `FilterList` accepts the Electron-style `filters` spelling as a
+//!   deserialization alias (`#[serde(alias = "filters")]`), so the
+//!   workbench-originated dialog path's `{ filters: [...] }` options reach the
+//!   same field as `{ filterList: [...] }`.
 //! - `MUST` stay the shared base: `OpenDialog::Struct` and `SaveDialog::Struct`
 //!   flatten it with `#[serde(flatten)]`.
 //!
@@ -35,5 +39,6 @@ pub struct Struct {
 
 	/// A list of file filters that the user can select from.
 	#[serde(skip_serializing_if = "Option::is_none")]
+	#[serde(alias = "filters")]
 	pub FilterList:Option<Vec<FileFilter::Struct>>,
 }

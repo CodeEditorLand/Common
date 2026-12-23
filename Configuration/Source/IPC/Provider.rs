@@ -13,14 +13,26 @@
 //! - `MUST NOT` name a concrete transport: the contract names a sidecar and a
 //!   method, not a channel (mechanism: trait bound).
 //! - Refuses a failed call with `Common::Enum` (mechanism: `Result`).
+//! - `SendRequestToSideCarCancellable` adds a caller-held cancellation
+//!   signal; the default ignores it and forwards to `SendRequestToSideCar`.
+//! - `SendNotificationBatchToSideCar` sends an ordered batch of
+//!   `(Method, Parameters)` notifications; the default sends them one by one.
+//! - `SendRequestToSideCarWithPriority` adds a priority hint (lower number is
+//!   higher priority); the default ignores it.
+//! - `SendRequestToSideCarDeduplicated` adds an explicit deduplication key so
+//!   identical in-flight requests can share one reply; the default ignores it.
 //!
 //! ## Limits
 //!
 //! - Does not implement the transport (gRPC today) or enforce
 //!   `TimeoutMilliseconds`; implementations own them.
+//! - The default cancellation, batching, priority and deduplication methods
+//!   provide no extra behaviour; an implementation that does not override them
+//!   keeps the plain request/notification semantics.
 
 use async_trait::async_trait;
 use serde_json::Value;
+use tokio::sync::watch;
 
 use crate::{Environment, Error::Common};
 
@@ -64,4 +76,112 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		TimeoutMilliseconds:u64,
 	) -> Result<Value, Common::Enum>;
+
+	/// Sends a request that can be cancelled through `CancelSignal`.
+	///
+	/// The default ignores the signal and forwards to
+	/// `SendRequestToSideCar`.
+	async fn SendRequestToSideCarCancellable(
+		&self,
+
+		SideCarIdentifier:String,
+
+		Method:String,
+
+		Parameters:Value,
+
+		TimeoutMilliseconds:u64,
+
+		CancelSignal:watch::Receiver<bool>,
+	) -> Result<Value, Common::Enum> {
+		let _ = CancelSignal;
+
+		self.SendRequestToSideCar(
+			SideCarIdentifier,
+			Method,
+			Parameters,
+			TimeoutMilliseconds,
+		)
+		.await
+	}
+
+	/// Sends an ordered batch of notifications to one sidecar.
+	///
+	/// The default sends each notification through
+	/// `SendNotificationToSideCar` in order.
+	async fn SendNotificationBatchToSideCar(
+		&self,
+
+		SideCarIdentifier:String,
+
+		Notifications:Vec<(String, Value)>,
+	) -> Result<(), Common::Enum> {
+		for (Method, Parameters) in Notifications {
+			self.SendNotificationToSideCar(
+				SideCarIdentifier.clone(),
+				Method,
+				Parameters,
+			)
+			.await?;
+		}
+
+		Ok(())
+	}
+
+	/// Sends a request with a priority hint: lower numbers are served first.
+	///
+	/// The default ignores `Priority` and forwards to
+	/// `SendRequestToSideCar`.
+	async fn SendRequestToSideCarWithPriority(
+		&self,
+
+		SideCarIdentifier:String,
+
+		Method:String,
+
+		Parameters:Value,
+
+		TimeoutMilliseconds:u64,
+
+		Priority:u8,
+	) -> Result<Value, Common::Enum> {
+		let _ = Priority;
+
+		self.SendRequestToSideCar(
+			SideCarIdentifier,
+			Method,
+			Parameters,
+			TimeoutMilliseconds,
+		)
+		.await
+	}
+
+	/// Sends a request that shares one in-flight execution with every other
+	/// request carrying the same `(sidecar, method, DeduplicationKey)`.
+	///
+	/// The default ignores `DeduplicationKey` and forwards to
+	/// `SendRequestToSideCar`.
+	async fn SendRequestToSideCarDeduplicated(
+		&self,
+
+		SideCarIdentifier:String,
+
+		Method:String,
+
+		Parameters:Value,
+
+		TimeoutMilliseconds:u64,
+
+		DeduplicationKey:String,
+	) -> Result<Value, Common::Enum> {
+		let _ = DeduplicationKey;
+
+		self.SendRequestToSideCar(
+			SideCarIdentifier,
+			Method,
+			Parameters,
+			TimeoutMilliseconds,
+		)
+		.await
+	}
 }

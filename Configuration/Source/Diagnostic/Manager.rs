@@ -25,6 +25,10 @@
 //!   `EntriesDTOValue` and the result are `serde_json::Value`; the
 //!   implementation owns decoding.
 //! - Does not prescribe storage or ordering for the returned entries.
+//! - Does not deliver event payloads itself: `OnDidChangeDiagnostics` records a
+//!   listener handle (Mountain records it in the reserved
+//!   `SubscriptionProvider` registry, which is bookkeeping only) and delivery
+//!   is out-of-band through the Sky event channel.
 
 use async_trait::async_trait;
 use serde_json::Value;

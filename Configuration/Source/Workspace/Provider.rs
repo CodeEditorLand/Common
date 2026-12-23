@@ -51,6 +51,11 @@
 //! - Does not model `Options` or the glob patterns: they are opaque `Value`s.
 //! - Does not guarantee a trust decision is persisted: `RequestWorkSpaceTrust`
 //!   returns the answer of one prompt.
+//! - Does not deliver event payloads itself: the `OnWill*`/`OnDid*`/
+//!   `OnDidChangeTunnels` subscriptions record a listener handle (Mountain's
+//!   records it in the reserved `SubscriptionProvider` registry, which is
+//!   bookkeeping only) and event delivery is out-of-band through the Sky event
+//!   channel and extension host proxies.
 //!
 //! Because: folders, trust state and configuration live in the host, so one
 //! contract answers every question and no caller re-derives the layout.

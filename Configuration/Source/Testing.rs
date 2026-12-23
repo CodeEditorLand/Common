@@ -19,10 +19,18 @@
 //!
 //! ## Limits
 //!
+//! - Mountain's `Environment::TestProvider` overrides the test follow-up,
+//!   test-run, test-result, test-item, refresh and `OnDid*` defaults over the
+//!   MainThread testing registries; the defaults above remain the contract for
+//!   an environment without that provider.
 //! - Does not define the `TestRunRequest` DTO: it crosses the wire as a JSON
 //!   `Value` produced by the extension.
 //! - Does not name a concrete host: the contract is generic over the
 //!   environment.
+//! - Does not deliver event payloads itself: the `OnDid*` subscriptions record
+//!   a listener handle (Mountain records it in the reserved
+//!   `SubscriptionProvider` registry, which is bookkeeping only) and delivery
+//!   is out-of-band through the Sky event channel.
 //!
 //! Because: extensions contribute test controllers and the host runs them; one
 //! contract names both halves so a caller never reaches into the extension

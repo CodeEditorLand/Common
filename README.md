@@ -82,12 +82,14 @@ keeps the bundlers aligned.
 It defines several things that the rest of the system depends on:
 
 - **Service contracts** - Abstract `async trait`s and effect constructors for
-  the editor domains: `Command`, `Configuration`, `CustomEditor`, `Debug`,
-  `Diagnostic`, `Document`, `ExtensionManagement`, `FileSystem`, `IPC`,
-  `Keybinding`, `LanguageFeature`, `Output`, `Search`, `Secret`,
-  `SourceControlManagement`, `StatusBar`, `Storage`, `Synchronization`,
-  `Terminal`, `Testing`, `TreeView`, `UserInterface`, `Webview` and `Workspace`.
-  Each trait says _what_ needs to happen, never _how_.
+  the editor domains: `Authentication`, `Chat`, `Comments`, `Command`,
+  `Configuration`, `CustomEditor`, `Debug`, `Diagnostic`, `Document`,
+  `Environment`, `ExtensionManagement`, `FileSystem`, `IPC`, `Keybinding`,
+  `LanguageFeature`, `LanguageModel`, `Localization`, `Notebook`, `Output`,
+  `Progress`, `Search`, `Secret`, `SourceControlManagement`, `StatusBar`,
+  `Storage`, `Synchronization`, `Tasks`, `Terminal`, `Testing`, `TreeView`,
+  `UriHandler`, `UserInterface`, `Webview`, `Window` and `Workspace`. Each
+  trait says _what_ needs to happen, never _how_.
 - **Effect system** - `Effect::Action::Struct` describes an async operation as a
   first-class value (`Action::Once::Struct` for a one-shot operation),
   `Effect::RunTime::Trait` executes it against an environment, and
@@ -154,14 +156,23 @@ It defines several things that the rest of the system depends on:
 
 - **Channel and Event Registries.**
 
-    `Configuration/Source/IPC/Channel.rs` defines 535 Wind↔Mountain channels
-    (531 `prefix:method` colon wires plus 4 legacy non-colon wires) and
-    `IPC/SkyEvent.rs` defines 157 `sky://` events; `Wind` mirrors both tables.
+    `Configuration/Source/IPC/Channel.rs` defines 572 Wind↔Mountain channels
+    (568 `prefix:method` colon wires plus 4 legacy non-colon wires) and
+    `IPC/SkyEvent.rs` defines 186 `sky://` events (the four wave-15 notebook
+    kernel channels included); `Wind` mirrors both tables.
     `LanguageFeature/DTO/ProviderType.rs` has 55 variants, with
     `DocumentRangeSemanticTokens` (52), `NewSymbolNames` (53) and
     `StructuralDiff` (54) added at the end. The seven provider-contract modules
     `CustomEditor`, `Debug`, `ExtensionManagement`, `Keybinding`, `Search`,
     `Synchronization` and `Testing` declare their traits here.
+    Wave 16 provenance note: `SkyChannels.ts` `EmittedFrom` is a syntactic scan,
+    so it still lists the legacy unreachable typed gRPC handler files under
+    `Mountain/Configuration/Source/RPC/CocoonService/`; the wire tables above
+    (186 `sky://` events) are unchanged, and `sky://task/execute` /
+    `sky://task/terminate` have no live emitter. Wave 16 changed no Common wire
+    table or trait signature: task-156 kept `Registry::Trait` unchanged and its
+    code edits are in Mountain/Sky/Cocoon. Verification debt: the wave-16 edits
+    are static-only; no build, typecheck or test was run in this wave.
 
 - **Unified error handling.**
 

@@ -22,6 +22,10 @@
 //! - Does not model `onDidReceiveUriHandler` events; those cross the Sky
 //!   event channel.
 //! - Does not cover contributed URI opener metadata beyond registration.
+//! - Host implementation: Mountain's `Environment/OrphanProvider.rs` stores
+//!   URI handlers and external openers in
+//!   `Feature.MainThread.Services.UriOpeners` and delegates
+//!   `OpenExternal`/`AsExternalUri` to `Environment::Values::Trait`.
 
 use async_trait::async_trait;
 use serde_json::Value;

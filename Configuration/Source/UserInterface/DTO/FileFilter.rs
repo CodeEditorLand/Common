@@ -6,6 +6,10 @@
 //!   `ExtensionList` (the extensions it admits).
 //! - `MUST` serialize both fields `camelCase` and keep them unconditionally:
 //!   neither is an `Option` and neither carries a skip attribute.
+//! - `ExtensionList` accepts the Electron-style `extensions` spelling as a
+//!   deserialization alias (`#[serde(alias = "extensions")]`), so
+//!   workbench-originated `{ name, extensions }` filters deserialize into the
+//!   same field as `{ name, extensionList }`.
 //!
 //! ## Limits
 //!
@@ -23,5 +27,6 @@ pub struct Struct {
 
 	/// A list of file extensions associated with this filter (e.g., `["jpg",
 	/// "png"]`).
+	#[serde(alias = "extensions")]
 	pub ExtensionList:Vec<String>,
 }

@@ -15,10 +15,19 @@
 //!   panel's HTML content.
 //! - `PostMessageToWebview(Handle, Message) -> Result<bool, Common::Enum>`:
 //!   posts a JSON message to the content script; `Ok(true)` when posted.
-//! - `RegisterWebviewPanelSerializer`, `RegisterWebviewViewProvider` and
+//! - `RegisterWebviewPanelSerializer` accepts the ext-host serializer
+//!   `Options` (`Option<Value>`, passed through unvalidated), and
+//!   `RegisterWebviewViewProvider` accepts its view `Options`;
+//!   `RegisterWebviewPanelSerializer`, `RegisterWebviewViewProvider` and
 //!   `UnregisterWebviewViewProvider` default to an honest
 //!   `Common::Enum::NotImplemented` refusal so an implementation that does not
 //!   wire the webview-provider families still satisfies the contract.
+//! - `UnregisterWebviewPanelSerializer`, `SetWebviewPaused`,
+//!   `SetWebviewOffline`, `SetWebviewCluster`,
+//!   `RegisterWebviewCustomProtocol`, `UnregisterWebviewCustomProtocol`,
+//!   `GetWebviewRuntime`, `GetWebviewClusters` and `MigrateWebviewSession`
+//!   default to `NotImplemented`; an implementation that owns the webview
+//!   runtime state overrides them.
 //! - `MUST` address an existing panel by the `Handle` returned from
 //!   `CreateWebviewPanel` (mechanism: the `Handle` argument of every other
 //!   method).
@@ -29,6 +38,9 @@
 //! - Does not model the DTO shapes: `ExtensionDataValue`, `ShowOptionsValue`,
 //!   `PanelOptionsValue`, `OptionsValue` and `Message` are opaque `Value`s.
 //! - Does not say what a stale `Handle` does: the provider decides the error.
+//! - Does not require a screenshot/thumbnail method: the host UI framework
+//!   owns native capture, and a provider without a capture API reports it as a
+//!   limit rather than a fake result.
 //!
 //! Because: the host owns the UI framework (Tauri, Electron) and the extension
 //! host owns the content, so one contract is the seam.
@@ -185,8 +197,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		ProviderHandle:u32,
 
 		SideCarIdentifier:String,
+
+		Options:Option<Value>,
 	) -> Result<(), Common::Enum> {
-		let _ = (ViewType, ProviderHandle, SideCarIdentifier);
+		let _ = (ViewType, ProviderHandle, SideCarIdentifier, Options);
 
 		Err(Common::Enum::NotImplemented {
 			FeatureName:"Webview::RegisterWebviewPanelSerializer".to_string(),
@@ -222,6 +236,134 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		Err(Common::Enum::NotImplemented {
 			FeatureName:"Webview::UnregisterWebviewViewProvider".to_string(),
+		})
+	}
+
+	/// Removes the webview panel serializer registered for `ViewType`.
+	async fn UnregisterWebviewPanelSerializer(
+		&self,
+
+		ViewType:String,
+	) -> Result<(), Common::Enum> {
+		let _ = ViewType;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Webview::UnregisterWebviewPanelSerializer".to_string(),
+		})
+	}
+
+	/// Pauses or resumes a panel's content script when it is hidden/shown.
+	async fn SetWebviewPaused(
+		&self,
+
+		Handle:String,
+
+		Paused:bool,
+	) -> Result<(), Common::Enum> {
+		let _ = (Handle, Paused);
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Webview::SetWebviewPaused".to_string(),
+		})
+	}
+
+	/// Marks a panel as offline or online and notifies its content script.
+	async fn SetWebviewOffline(
+		&self,
+
+		Handle:String,
+
+		Offline:bool,
+	) -> Result<(), Common::Enum> {
+		let _ = (Handle, Offline);
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Webview::SetWebviewOffline".to_string(),
+		})
+	}
+
+	/// Assigns a panel to a named cluster, or clears the assignment with
+	/// `None`.
+	async fn SetWebviewCluster(
+		&self,
+
+		Handle:String,
+
+		Cluster:Option<String>,
+	) -> Result<(), Common::Enum> {
+		let _ = (Handle, Cluster);
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Webview::SetWebviewCluster".to_string(),
+		})
+	}
+
+	/// Registers a custom URL scheme for one panel's navigation policy.
+	async fn RegisterWebviewCustomProtocol(
+		&self,
+
+		Handle:String,
+
+		Scheme:String,
+
+		Options:Value,
+	) -> Result<(), Common::Enum> {
+		let _ = (Handle, Scheme, Options);
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Webview::RegisterWebviewCustomProtocol".to_string(),
+		})
+	}
+
+	/// Removes a custom URL scheme from one panel's navigation policy.
+	async fn UnregisterWebviewCustomProtocol(
+		&self,
+
+		Handle:String,
+
+		Scheme:String,
+	) -> Result<(), Common::Enum> {
+		let _ = (Handle, Scheme);
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Webview::UnregisterWebviewCustomProtocol".to_string(),
+		})
+	}
+
+	/// Returns the runtime snapshot for one panel (pause, offline, cluster,
+	/// custom protocols and performance counters).
+	async fn GetWebviewRuntime(
+		&self,
+
+		Handle:String,
+	) -> Result<Value, Common::Enum> {
+		let _ = Handle;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Webview::GetWebviewRuntime".to_string(),
+		})
+	}
+
+	/// Returns panels grouped by cluster (or by extension/view type when no
+	/// explicit cluster is assigned).
+	async fn GetWebviewClusters(&self) -> Result<Value, Common::Enum> {
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Webview::GetWebviewClusters".to_string(),
+		})
+	}
+
+	/// Moves the runtime state and last HTML of one panel to another handle.
+	async fn MigrateWebviewSession(
+		&self,
+
+		FromHandle:String,
+
+		ToHandle:String,
+	) -> Result<(), Common::Enum> {
+		let _ = (FromHandle, ToHandle);
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Webview::MigrateWebviewSession".to_string(),
 		})
 	}
 }

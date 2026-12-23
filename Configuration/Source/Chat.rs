@@ -31,10 +31,16 @@
 //!
 //! ## Limits
 //!
+//! - Mountain's `Environment::ChatProvider` overrides the provider
+//!   registration, resource getter and `OnDid*` defaults over the MainThread
+//!   chat and service registries; the defaults above remain the contract for an
+//!   environment without that provider.
 //! - Does not run language models, own chat history or stream tokens: the
 //!   host and `LanguageModel` own model execution.
 //! - Does not deliver event payloads itself: the `OnDid*` subscriptions record
-//!   a listener handle and delivery crosses the Sky event channel.
+//!   a listener handle (Mountain records it in the reserved
+//!   `SubscriptionProvider` registry, which is bookkeeping only) and delivery
+//!   is out-of-band through the Sky event channel.
 //! - Does not cover proposed chat APIs beyond the registration, query and
 //!   subscription surface declared here.
 

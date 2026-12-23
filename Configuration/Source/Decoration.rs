@@ -22,6 +22,10 @@
 //! - Does not replace the text-editor decoration range contract in
 //!   `IPC::Channel` (`decorations:*`) and `IPC::SkyEvent`
 //!   (`DecorationSetRanges`).
+//! - Host implementation: Mountain's `Environment/OrphanProvider.rs` stores
+//!   registrations in the language-provider registry under the ext-host
+//!   handle and delegates `ProvideFileDecoration` to
+//!   `LanguageFeature::Registry::Trait`.
 
 use async_trait::async_trait;
 use serde_json::Value;

@@ -23,6 +23,11 @@
 //!   implementations own them.
 //! - Does not parse `Overrides` or serialize the target; callers decode them
 //!   before calling.
+//! - Does not deliver event payloads itself: `OnDidChangeConfiguration` records
+//!   a listener handle (Mountain records it in the reserved
+//!   `SubscriptionProvider` registry, which is bookkeeping only) and event
+//!   delivery is out-of-band through the Sky event channel and the extension
+//!   host proxy.
 
 use async_trait::async_trait;
 use serde_json::Value;

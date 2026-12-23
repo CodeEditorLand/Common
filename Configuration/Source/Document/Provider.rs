@@ -23,6 +23,11 @@
 //! - Does not display a save prompt itself: `SaveDocumentAs` with `None` and
 //!   `SaveAllDocuments` with `IncludeUntitled` delegate prompting to the
 //!   implementation.
+//! - Does not deliver event payloads itself: the `OnDid*`/`OnWillSaveDocument`
+//!   subscriptions record a listener handle (Mountain records it in the
+//!   reserved `SubscriptionProvider` registry, which is bookkeeping only) and
+//!   event delivery is out-of-band through the Sky event channel and the
+//!   extension host proxies.
 
 use async_trait::async_trait;
 use serde_json::Value;

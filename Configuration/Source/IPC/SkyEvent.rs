@@ -38,6 +38,16 @@ macro_rules! DefineSkyEvents {
 
 DefineSkyEvents! {
 
+	// Provenance note: `SkyChannels.ts` `EmittedFrom` is a syntactic scan of
+	// every `.emit("sky://...")` site. Legacy, unreachable typed gRPC handlers
+	// under `Element/Mountain/Configuration/Source/RPC/CocoonService/{Auth,
+	// Command,Debug,Extension,FileSystem,Output,Provider,Save,SCM,Secret,Task,
+	// Terminal,TreeView,Window,Workspace}` are still scanned, so their files
+	// appear there even though no live RPC reaches them (`Vine.proto`'s
+	// `CocoonService` exposes only the four generic RPCs). The wire table below
+	// is unaffected; a channel emitted only by a legacy handler has no live
+	// emitter (see the Task section).
+
 	// --- Configuration ---
 	ConfigurationChanged                          => "sky://configuration/changed",
 
@@ -50,11 +60,19 @@ DefineSkyEvents! {
 
 	DebugStop                                     => "sky://debug/stop",
 
-	// --- Decorations (set-ranges) ---
+	// --- Decorations ---
 	// Fired when an extension calls `editor.setDecorations(type, ranges)`.
 	// Payload: `{ decorationTypeKey, uri, rangesOrOptions }`.
 	// Sky listener applies to Monaco via ICodeEditorService.
 	DecorationSetRanges                           => "sky://decoration/set-ranges",
+
+	// Fired when an extension's file-decoration provider raises
+	// `onDidChangeFileDecorations`; Cocoon relays it as
+	// `MainThreadDecorationsShape.$onDidChange(handle, resources)`.
+	// Payload: `{ handle, resources }` where `resources` is an array of
+	// URI components, or `null` to refresh every decoration.
+	// Sky listener fires the `IDecorationsService` provider's `onDidChange`.
+	DecorationsChanged                            => "sky://decorations/changed",
 
 	// --- Diagnostics ---
 	DiagnosticsChanged                            => "sky://diagnostics/changed",
@@ -81,15 +99,19 @@ DefineSkyEvents! {
 	// Payload: `{ uri, edits: [{ range, text }] }`.
 	EditorApplyTextEdits                          => "sky://editor/apply-text-edits",
 
-	// Fired by Sky when the active text editor's selection changes.
-	// Payload: `{ uri, selections: [{ start, end, active, anchor }] }`.
-	// Mountain stores it and forwards to Cocoon via
-	// `window.didChangeTextEditorSelection`.
-	EditorSelectionChanged                        => "sky://editor/selection-changed",
-
 	EditorOpenDocument                            => "sky://editor/openDocument",
 
 	EditorSaveAll                                 => "sky://editor/saveAll",
+
+	// Fired by `MainThreadEditors` `closeTab` after the mirror drops the tabs.
+	// Payload: `{ preserveFocus, tabIds, tabs: [{ id, groupId, index, uri }] }`.
+	// Sky closes the live workbench tabs through `IEditorGroupsService`.
+	EditorTabClose                                => "sky://editor/tab-close",
+
+	// Fired by `MainThreadEditors` `closeGroup` after the mirror drops every
+	// tab of the group. Payload: `{ preserveFocus, groupIds, groups: [{ id,
+	// index }] }`. Sky closes all editors and removes the emptied group.
+	EditorTabGroupClose                           => "sky://editor/tab-group-close",
 
 	// Fired by Sky when a text editor becomes visible (tab activated).
 	// Payload: `{ uri, viewColumn, selections }`.
@@ -98,6 +120,27 @@ DefineSkyEvents! {
 	// `editor.revealRange(range, revealType)` - scroll Monaco to the range.
 	// Payload: `{ uri, range, revealType }`.
 	EditorRevealRange                             => "sky://editor/revealRange",
+
+	// Fired by `MainThreadEditors` after `createEditorInset` stores an inset.
+	// Payload: `{ editorId, extensionId, extensionLocation, handle, height,
+	// html, line, options, uri }`.
+	EditorInsetCreated                            => "sky://editor/inset-created",
+
+	// Fired by `MainThreadEditors` only when `disposeEditorInset` removes an
+	// existing inset. Payload: `{ handle }`.
+	EditorInsetDisposed                           => "sky://editor/inset-disposed",
+
+	// Fired by `MainThreadEditors` when `postMessage` updates an inset.
+	// Payload: `{ handle, message }`.
+	EditorInsetMessage                            => "sky://editor/inset-message",
+
+	// Fired by `MainThreadEditors` when `setHtml` updates an inset.
+	// Payload: `{ handle, html }`.
+	EditorInsetSetHtml                            => "sky://editor/inset-set-html",
+
+	// Fired by `MainThreadEditors` when `setOptions` updates an inset.
+	// Payload: `{ handle, options }`.
+	EditorInsetSetOptions                         => "sky://editor/inset-set-options",
 
 	// --- Extensions ---
 	ExtensionsInstalled                           => "sky://extensions/installed",
@@ -110,6 +153,10 @@ DefineSkyEvents! {
 	ExtHostDebugReload                            => "sky://exthost/debug-reload",
 
 	// --- Input ---
+	// Fired by `WindowProvider` when `HideQuickInput` hides an input-box
+	// session. Payload: `{ id, sessionId, type, visible: false, dispose }`.
+	InputBoxHide                                  => "sky://input-box/hide",
+
 	InputBoxShow                                  => "sky://input-box/show",
 
 	// --- Language ---
@@ -165,6 +212,10 @@ DefineSkyEvents! {
 	ProgressUpdate                                => "sky://progress/update",
 
 	// --- QuickPick ---
+	// Fired by `WindowProvider` when `HideQuickInput` hides a quick-pick
+	// session. Payload: `{ id, sessionId, type, visible: false, dispose }`.
+	QuickPickHide                                 => "sky://quickpick/hide",
+
 	QuickPickShow                                 => "sky://quickpick/show",
 
 	// --- Source Control ---
@@ -204,6 +255,12 @@ DefineSkyEvents! {
 	StatusBarUpdate                               => "sky://statusbar/update",
 
 	// --- Task ---
+	// `sky://task/execute` and `sky://task/terminate` have no live emitter:
+	// their only emit sites are the legacy unreachable typed gRPC handlers
+	// `RPC/CocoonService/Task/ExecuteTask.rs` and `Task/TerminateTask.rs`.
+	// `SkyChannels.ts` still lists those files in `EmittedFrom` (syntactic
+	// scan); live task execution emits `sky://task/completed` through the
+	// shared Track task flow.
 	TaskExecute                                   => "sky://task/execute",
 
 	TaskTerminate                                 => "sky://task/terminate",
@@ -270,16 +327,14 @@ DefineSkyEvents! {
 	TreeViewSetTitle                              => "sky://tree-view/set-title",
 
 	// --- UI ---
-	// `UIShow{InputBox,QuickPick}Request` are deprecated aliases. The
-	// Sky listener channels are `InputBoxShow` and `QuickPickShow`
-	// declared earlier in this enum. `UserInterfaceProvider.rs` now
-	// references those directly so the `UIShow*Request` channel names
-	// below remain reachable only from older code paths and tests.
-	UIShowInputBoxRequest                         => "sky://ui/show-input-box-request",
-
+	// The live quick-input channels are `InputBoxShow` and `QuickPickShow`
+	// (and their `InputBoxHide`/`QuickPickHide` hide/dispose companions)
+	// declared earlier in this enum. The deprecated
+	// `UIShow{InputBox,QuickPick}Request` aliases were removed: no emitter
+	// or listener referenced them. `UIShowMessageRequest` stays because
+	// `UserInterfaceProvider.rs` and `WindowUI.rs` still emit it and
+	// `InstallUIRequests` still listens for it.
 	UIShowMessageRequest                          => "sky://ui/show-message-request",
-
-	UIShowQuickPickRequest                        => "sky://ui/show-quick-pick-request",
 
 	// --- Virtual file system ---
 	VFSFileChange                                 => "sky://vfs/fileChange",
@@ -333,6 +388,69 @@ DefineSkyEvents! {
 
 	CommandsExecuted                              => "sky://commands/executed",
 
+	// --- AI settings search ---
+	// Fired by `MainThreadLanguageModels` when an ext-host provider registers
+	// or unregisters. Payload: `{ handle }`.
+	AiSettingsSearchProviderRegistered            => "sky://aiSettingsSearch/providerRegistered",
+
+	AiSettingsSearchProviderUnregistered          => "sky://aiSettingsSearch/providerUnregistered",
+
+	// Fired when a provider returns a result. Payload: `{ handle, result }`.
+	AiSettingsSearchResult                        => "sky://aiSettingsSearch/result",
+
+	// Fired after `startAiSettingsSearch` fans out to every provider.
+	// Payload: `{ providers, query }`.
+	AiSettingsSearchStarted                       => "sky://aiSettingsSearch/started",
+
+	// --- Comments ---
+	// Fired by MainThreadServices' comment arms and by
+	// `Environment/CommentsProvider.rs` after every controller, thread, view or
+	// commenting-range mutation. Payload: `{ action, controllerHandle,
+	// threadHandle, thread? }`.
+	CommentsThreadsChanged                       => "sky://comments/threads-changed",
+
+	// --- Notebook ---
+	// Fired by MainThreadNotebooks after a notebook document is created/opened
+	// (including a serializer-hydrated document). Payload: `{ uri, viewType,
+	// cells?, metadata? }`.
+	NotebookOpened                               => "sky://notebook/opened",
+
+	// Fired by MainThreadNotebooks' close-notebook effect after the document,
+	// its editors and its executions are evicted. Payload: `{ uri }`.
+	NotebookClosed                               => "sky://notebook/closed",
+
+	// Fired per cell after the status-bar providers are pulled for an opened
+	// notebook. Payload: `{ cacheId, index, items, uri }`.
+	NotebookCellStatusBar                        => "sky://notebook/cell-status-bar",
+
+	// Fired by MainThreadNotebooks after a notebook editor's selections,
+	// options or visible ranges change. Payload: `{ editorId, properties }`.
+	NotebookEditorPropertiesChanged              => "sky://notebook/editor-properties-changed",
+
+	// Fired by MainThreadNotebooks when a notebook document model changes.
+	// Payload: `{ uri, versionId, dirty, rawEvents, newMetadata }`.
+	NotebookDocumentChanged                      => "sky://notebook/document-changed",
+
+	// Fired by MainThreadNotebooks' `addKernel` after a kernel controller is
+	// stored. Payload: `{ handle, ...kernel data }` (`id`, `notebookType`,
+	// `label`, `description`, `detail`, `supportedLanguages`, `extensionId`,
+	// `extensionLocation`, `preloads`, `supportsInterrupt`,
+	// `supportsExecutionOrder`, `hasVariableProvider`).
+	NotebookKernelRegistered                     => "sky://notebook/kernel-registered",
+
+	// Fired by MainThreadNotebooks' `updateKernel` with the merged kernel
+	// plus `handle`. Payload: `{ handle, ...kernel data }`.
+	NotebookKernelUpdated                        => "sky://notebook/kernel-updated",
+
+	// Fired by MainThreadNotebooks' `removeKernel` after the kernel, its
+	// messages and source actions are evicted. Payload: `{ handle }`.
+	NotebookKernelRemoved                        => "sky://notebook/kernel-removed",
+
+	// Fired by MainThreadNotebooks' `updateNotebookPriority` after the
+	// kernel's notebook affinity map changes. Payload: `{ handle, uri,
+	// priority }`.
+	NotebookKernelAffinity                       => "sky://notebook/kernel-affinity",
+
 	DebugBreakpointsChanged                       => "sky://debug/breakpointsChanged",
 
 	DebugSessionEnd                               => "sky://debug/sessionEnd",
@@ -359,11 +477,27 @@ DefineSkyEvents! {
 
 	TestsControllerCreated                        => "sky://tests/controller-created",
 
+	TestsCoverage                                 => "sky://tests/coverage",
+
+	TestsDiff                                     => "sky://tests/diff",
+
+	TestsProfile                                  => "sky://tests/profile",
+
+	TestsProfileRemoved                           => "sky://tests/profile-removed",
+
+	TestsProfileUpdated                           => "sky://tests/profile-updated",
+
 	TestsResult                                   => "sky://tests/result",
 
 	TestsRunEnded                                 => "sky://tests/run-ended",
 
 	TestsRunStarted                               => "sky://tests/run-started",
+
+	TestsRunUpdated                               => "sky://tests/run-updated",
+
+	TestsTaskFinished                             => "sky://tests/task-finished",
+
+	TestsTaskStarted                              => "sky://tests/task-started",
 
 	WebviewConfigurationUpdate                    => "sky://webview/configuration-update",
 

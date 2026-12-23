@@ -20,10 +20,16 @@
 //!
 //! ## Limits
 //!
+//! - Mountain's `Environment::CommentsProvider` overrides the
+//!   `GetCommentThreads`, `SetCommentThreadCollapsibleState` and `OnDid*`
+//!   defaults over the comment controller/thread registries; the defaults above
+//!   remain the contract for an environment without that provider.
 //! - Does not render comment threads or resolve comment anchors: the
 //!   workbench and the extension host own rendering and tracking.
 //! - Does not deliver event payloads itself: the `OnDidChange*` subscriptions
-//!   record a listener handle and delivery crosses the Sky event channel.
+//!   record a listener handle (Mountain records it in the reserved
+//!   `SubscriptionProvider` registry, which is bookkeeping only) and delivery
+//!   is out-of-band through the Sky event channel.
 //! - Does not cover the comment-threads view beyond registration.
 
 use async_trait::async_trait;

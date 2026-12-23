@@ -8,7 +8,7 @@
 //!   that variant's `AsStr()` wire (mechanism: the `Constants` table and the
 //!   normalized-name lookup, with `Aliases` for the one channel whose spellings
 //!   differ).
-//! - `MUST` keep the 402 shared wire strings identical in both files: the
+//! - `MUST` keep the 405 shared wire strings identical in both files: the
 //!   channel registry owns them and `Store::Vocabulary::IPC` mirrors them for
 //!   Mountain and Rest dispatch (mechanism: the `Shared` count and equality
 //!   against `Matched`).
@@ -292,6 +292,9 @@ const Constants:&[(&str, &str)] = &[
 	("Model_Get", Store::Vocabulary::IPC::Model_Get),
 	("Model_Get_All", Store::Vocabulary::IPC::Model_Get_All),
 	("Model_Open", Store::Vocabulary::IPC::Model_Open),
+	("Model_Revert", Store::Vocabulary::IPC::Model_Revert),
+	("Model_Set_Encoding", Store::Vocabulary::IPC::Model_Set_Encoding),
+	("Model_Set_Readonly", Store::Vocabulary::IPC::Model_Set_Readonly),
 	("Model_Update_Content", Store::Vocabulary::IPC::Model_Update_Content),
 	("Native_Open_External", Store::Vocabulary::IPC::Native_Open_External),
 	("Native_Show_Item_In_Folder", Store::Vocabulary::IPC::Native_Show_Item_In_Folder),
@@ -514,8 +517,8 @@ fn EveryVocabularyConstantThatNamesAChannelMatchesItsWire() {
 	}
 
 	assert_eq!(
-		Shared, 402,
-		"expected 402 Store::Vocabulary::IPC constants to share a \
+		Shared, 405,
+		"expected 405 Store::Vocabulary::IPC constants to share a \
 		 Channel wire; update this ledger with the registry"
 	);
 

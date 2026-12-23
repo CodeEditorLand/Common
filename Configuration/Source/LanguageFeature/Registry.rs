@@ -38,6 +38,11 @@
 //!   registration state: the implementation holds the handles and dispatches.
 //! - Nothing at this level: abstract trait only; implementations own the
 //!   provider map and its error text.
+//! - Does not deliver event payloads itself: `OnDidChangeLanguageStatus`,
+//!   `OnDidChangeSyntaxHighlighting` and `OnDidChangeLanguages` record a
+//!   listener handle (Mountain records it in the reserved
+//!   `SubscriptionProvider` registry, which is bookkeeping only) and delivery
+//!   is out-of-band through the Sky event channel and extension host proxies.
 
 use async_trait::async_trait;
 use serde_json::Value;

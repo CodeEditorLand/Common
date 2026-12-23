@@ -6,8 +6,11 @@
 //!   namespace surface: `GetSession`, `GetAccounts`, `RegisterAuthenticationProvider`,
 //!   `UnregisterAuthenticationProvider`, `CreateSession`, `RemoveSession` and
 //!   `ValidateToken`.
-//! - `GetSessions` and the `OnDidChangeSessions` subscription are provided
-//!   methods with honest empty/`NotImplemented` defaults.
+//! - `GetSessions`, the `OnDidChangeSessions` subscription and the
+//!   challenge/dynamic-provider methods (`GetSessionsFromChallenges`,
+//!   `CreateSessionFromChallenges`, `RegisterDynamicAuthProvider`,
+//!   `RegisterXaaAuthProvider`, `OnDidChangeDynamicAuthProviderTokens`) are
+//!   provided methods with honest empty/`NotImplemented` defaults.
 //! - `MUST` answer `Ok(None)` when no session exists and `Err(Common::Enum)`
 //!   only for a host failure (mechanism: `Result<Option<_>, Common::Enum>`).
 //! - `MUST` identify a session by the host's session identifier and a
@@ -18,11 +21,18 @@
 //!
 //! ## Limits
 //!
+//! - Mountain's `Environment::AuthenticationProvider` overrides the
+//!   `GetSessions`, `OnDidChangeSessions` and challenge/dynamic-provider
+//!   defaults (and implements the session lifecycle) over the authentication
+//!   provider/session registries and the ext-host reverse routes; the defaults
+//!   above remain the contract for an environment without that provider.
 //! - Does not own the OAuth flow, token refresh or credential storage: the
 //!   extension host and the host's secret storage own them.
 //! - Does not deliver event payloads itself: `OnDidChangeSessions` records a
-//!   listener handle and session-change notifications cross the Sky event
-//!   channel and the extension host proxy.
+//!   listener handle (Mountain records it in the reserved
+//!   `SubscriptionProvider` registry, which is bookkeeping only) and
+//!   session-change notifications cross the Sky event channel and the extension
+//!   host proxy out-of-band.
 //! - Does not validate tokens beyond the host's `ValidateToken` answer.
 
 use async_trait::async_trait;
@@ -78,13 +88,16 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	) -> Result<(), Common::Enum>;
 
 	/// Creates a new session for `ProviderID` and returns a
-	/// `DTO::AuthenticationSession` value.
+	/// `DTO::AuthenticationSession` value. `Options` is forwarded to the
+	/// provider (an object or `None`).
 	async fn CreateSession(
 		&self,
 
 		ProviderID:String,
 
 		Scopes:Vec<String>,
+
+		Options:Option<Value>,
 	) -> Result<Value, Common::Enum>;
 
 	/// Removes the session identified by `SessionID` from `ProviderID`.
@@ -132,6 +145,90 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		Err(Common::Enum::NotImplemented {
 			FeatureName:"Authentication::OnDidChangeSessions".to_string(),
+		})
+	}
+
+	/// Returns every session for `ProviderID` matching the challenge
+	/// `Constraint` and `Options`.
+	async fn GetSessionsFromChallenges(
+		&self,
+
+		ProviderID:String,
+
+		Constraint:Value,
+
+		Options:Option<Value>,
+	) -> Result<Vec<Value>, Common::Enum> {
+		let _ = (ProviderID, Constraint, Options);
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Authentication::GetSessionsFromChallenges"
+				.to_string(),
+		})
+	}
+
+	/// Creates a session from the challenge `Constraint` and `Options`.
+	async fn CreateSessionFromChallenges(
+		&self,
+
+		ProviderID:String,
+
+		Constraint:Value,
+
+		Options:Option<Value>,
+	) -> Result<Value, Common::Enum> {
+		let _ = (ProviderID, Constraint, Options);
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Authentication::CreateSessionFromChallenges"
+				.to_string(),
+		})
+	}
+
+	/// Registers a dynamic authentication provider with `Details`.
+	async fn RegisterDynamicAuthProvider(
+		&self,
+
+		ProviderID:String,
+
+		Details:Value,
+	) -> Result<(), Common::Enum> {
+		let _ = (ProviderID, Details);
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Authentication::RegisterDynamicAuthProvider"
+				.to_string(),
+		})
+	}
+
+	/// Registers an XAA authentication provider with `Details`.
+	async fn RegisterXaaAuthProvider(
+		&self,
+
+		Details:Value,
+	) -> Result<(), Common::Enum> {
+		let _ = Details;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Authentication::RegisterXaaAuthProvider".to_string(),
+		})
+	}
+
+	/// Delivers updated dynamic-provider tokens.
+	async fn OnDidChangeDynamicAuthProviderTokens(
+		&self,
+
+		ProviderID:String,
+
+		ClientID:Option<String>,
+
+		Tokens:Value,
+	) -> Result<(), Common::Enum> {
+		let _ = (ProviderID, ClientID, Tokens);
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Authentication::OnDidChangeDynamicAuthProviderTokens"
+				.to_string(),
 		})
 	}
 }

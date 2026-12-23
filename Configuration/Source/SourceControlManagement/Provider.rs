@@ -31,6 +31,10 @@
 //! - Does not render the repository view or model the DTO shapes: each DTO
 //!   travels as an opaque `serde_json::Value`.
 //! - Does not define which backend stores providers or groups.
+//! - Does not deliver event payloads itself: the `OnDidChange*` subscriptions
+//!   record a listener handle (Mountain records it in the reserved
+//!   `SubscriptionProvider` registry, which is bookkeeping only) and delivery
+//!   is out-of-band through the Sky event channel and extension host proxies.
 
 use async_trait::async_trait;
 use serde_json::Value;

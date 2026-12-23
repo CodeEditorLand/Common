@@ -19,10 +19,19 @@
 //!
 //! ## Limits
 //!
+//! - Mountain's `Environment::LanguageModelProvider` overrides the proxy,
+//!   ignored-file, tool-definition, `GetTools`, `IsFileIgnored` and `OnDid*`
+//!   defaults over the language-model registries; the defaults above remain the
+//!   contract for an environment without that provider.
 //! - Does not call a model vendor directly or own token accounting: the host
 //!   and the registered providers own model execution.
 //! - Does not deliver event payloads itself: the `OnDidChange*` subscriptions
-//!   record a listener handle and delivery crosses the Sky event channel.
+//!   record a listener handle (Mountain records it in the reserved
+//!   `SubscriptionProvider` registry, which is bookkeeping only) and delivery
+//!   is out-of-band through the Cocoon reverse notifications sent by
+//!   Mountain's `MainThreadLanguageModels` refresh helpers
+//!   (`ExtHostChatProvider$onChatModelsChange`,
+//!   `ExtHostEmbeddings$acceptEmbeddingModels`).
 //! - Does not validate tool schemas or MCP server definitions.
 
 use async_trait::async_trait;

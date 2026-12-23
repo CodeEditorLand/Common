@@ -41,11 +41,17 @@
 //!
 //! ## Limits
 //!
+//! - Mountain's `Environment::WindowProvider` overrides the quick-input,
+//!   browser-tab, chat-panel, link-presentation, share, profile-content-handler,
+//!   native-handle and `OnDid*` defaults over host state; the defaults above
+//!   remain the contract for an environment without that provider.
 //! - Does not render the workbench, own tab state or drive the editor model:
 //!   the host and `Sky` own rendering and state.
 //! - Does not deliver event payloads itself: the subscription methods record a
-//!   listener handle and event delivery crosses the Sky event channel and the
-//!   extension host's `MainThreadEditorTabs` proxy.
+//!   listener handle (Mountain records it in the reserved
+//!   `SubscriptionProvider` registry, which is bookkeeping only) and event
+//!   delivery is out-of-band through the Sky event channel and the extension
+//!   host's `MainThreadEditorTabs` proxy.
 //! - Does not cover `withProgress`, status-bar items or webview panels: those
 //!   live in `Output`, `StatusBar`, `UserInterface` and `Webview`.
 

@@ -16,12 +16,19 @@
 //!
 //! ## Limits
 //!
+//! - Mountain's `Environment::LocalizationProvider` overrides the `GetLocale`,
+//!   `GetLocales`, `RegisterLocalizationBundle` and `OnDidChangeLocale` defaults
+//!   over the localization bundle registry and extension `l10n` directories;
+//!   the defaults above remain the contract for an environment without that
+//!   provider.
 //! - Does not load `.nls.json` files or choose the active locale: the host
 //!   owns bundle discovery and locale resolution.
 //! - Does not validate placeholder arguments: `Translate` substitutes them
 //!   verbatim.
 //! - Does not deliver event payloads itself: `OnDidChangeLocale` records a
-//!   listener handle and delivery crosses the Sky event channel.
+//!   listener handle (Mountain records it in the reserved
+//!   `SubscriptionProvider` registry, which is bookkeeping only) and delivery
+//!   is out-of-band through the Sky event channel.
 
 use async_trait::async_trait;
 use serde_json::Value;

@@ -12,7 +12,8 @@
 //! - `GetNotebookDocuments`, `GetNotebookDocument`, `OnDidOpenNotebookDocument`,
 //!   `OnDidChangeNotebookDocument`, `OnDidSaveNotebookDocument`,
 //!   `OnDidCloseNotebookDocument` and
-//!   `OnDidChangeNotebookCellExecutionState` are provided methods with honest
+//!   `OnDidChangeNotebookCellExecutionState`, `SearchInNotebooks`,
+//!   `ExecuteCells` and `CancelCells` are provided methods with honest
 //!   empty/absent defaults or `Common::Enum::NotImplemented`.
 //! - `MUST` return the canonical `Url` of an opened notebook and `Ok(false)`
 //!   for a save that did not complete (mechanism: `Result`).
@@ -26,9 +27,12 @@
 //! - Does not execute cells, own kernel state or serialize notebooks: the
 //!   extension host and the kernel providers own those.
 //! - Does not deliver event payloads itself: the `OnDid*` subscriptions record
-//!   a listener handle and delivery crosses the Sky event channel.
-//! - Does not cover notebook cell execution APIs beyond controller
-//!   registration.
+//!   a listener handle (Mountain records it in the reserved
+//!   `SubscriptionProvider` registry, which is bookkeeping only) and delivery
+//!   is out-of-band through the Sky event channel.
+//! - `SearchInNotebooks`, `ExecuteCells` and `CancelCells` default to
+//!   `NotImplemented`; Mountain overrides them by forwarding to the extension
+//!   host's `$searchInNotebooks`, `$executeCells` and `$cancelCells` routes.
 
 use async_trait::async_trait;
 use serde_json::Value;
@@ -228,6 +232,60 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		Err(Common::Enum::NotImplemented {
 			FeatureName:"Notebook::OnDidChangeNotebookCellExecutionState"
 				.to_string(),
+		})
+	}
+
+	/// Searches the notebook provider identified by `Handle` and returns the
+	/// ext host's opaque search reply.
+	async fn SearchInNotebooks(
+		&self,
+
+		Handle:u32,
+
+		TextQuery:Value,
+
+		ViewTypeFileTargets:Value,
+
+		OtherViewTypeFileTargets:Value,
+	) -> Result<Value, Common::Enum> {
+		let _ = (Handle, TextQuery, ViewTypeFileTargets, OtherViewTypeFileTargets);
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Notebook::SearchInNotebooks".to_string(),
+		})
+	}
+
+	/// Executes `CellHandles` in the notebook owned by `KernelHandle`.
+	async fn ExecuteCells(
+		&self,
+
+		KernelHandle:u32,
+
+		NotebookURI:String,
+
+		CellHandles:Vec<Value>,
+	) -> Result<(), Common::Enum> {
+		let _ = (KernelHandle, NotebookURI, CellHandles);
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Notebook::ExecuteCells".to_string(),
+		})
+	}
+
+	/// Cancels `CellHandles` in the notebook owned by `KernelHandle`.
+	async fn CancelCells(
+		&self,
+
+		KernelHandle:u32,
+
+		NotebookURI:String,
+
+		CellHandles:Vec<Value>,
+	) -> Result<(), Common::Enum> {
+		let _ = (KernelHandle, NotebookURI, CellHandles);
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Notebook::CancelCells".to_string(),
 		})
 	}
 }

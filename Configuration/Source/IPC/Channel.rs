@@ -318,6 +318,12 @@ DefineChannels! {
 
 	ModelOpen                                     => "model:open",
 
+	ModelRevert                                   => "model:revert",
+
+	ModelSetEncoding                              => "model:setEncoding",
+
+	ModelSetReadonly                              => "model:setReadonly",
+
 	ModelUpdateContent                            => "model:updateContent",
 
 	// --- Native host ---
@@ -669,6 +675,8 @@ DefineChannels! {
 
 	LanguagePrepareCallHierarchy                  => "language:prepareCallHierarchy",
 
+	LanguagePrepareDocumentPaste                  => "language:prepareDocumentPaste",
+
 	LanguagePrepareRename                         => "language:prepareRename",
 
 	LanguagePrepareTypeHierarchy                  => "language:prepareTypeHierarchy",
@@ -680,6 +688,8 @@ DefineChannels! {
 	LanguageProvideCodeActions                    => "language:provideCodeActions",
 
 	LanguageProvideCodeLenses                     => "language:provideCodeLenses",
+
+	LanguageProvideColorPresentations             => "language:provideColorPresentations",
 
 	LanguageProvideCompletions                    => "language:provideCompletions",
 
@@ -695,9 +705,13 @@ DefineChannels! {
 
 	LanguageProvideDocumentLinks                  => "language:provideDocumentLinks",
 
+	LanguageProvideDocumentOnDropEdits            => "language:provideDocumentOnDropEdits",
+
 	LanguageProvideDocumentRangeFormattingEdits   => "language:provideDocumentRangeFormattingEdits",
 
 	LanguageProvideDocumentRangeSemanticTokens    => "language:provideDocumentRangeSemanticTokens",
+
+	LanguageProvideDocumentRangesFormattingEdits  => "language:provideDocumentRangesFormattingEdits",
 
 	LanguageProvideDocumentSymbols                => "language:provideDocumentSymbols",
 
@@ -715,9 +729,13 @@ DefineChannels! {
 
 	LanguageProvideLinkedEditingRanges            => "language:provideLinkedEditingRanges",
 
+	LanguageProvideMultiDocumentHighlights        => "language:provideMultiDocumentHighlights",
+
 	LanguageProvideNewSymbolNames                 => "language:provideNewSymbolNames",
 
 	LanguageProvideOnTypeFormattingEdits          => "language:provideOnTypeFormattingEdits",
+
+	LanguageProvidePasteEdits                     => "language:providePasteEdits",
 
 	LanguageProvideReferences                     => "language:provideReferences",
 
@@ -738,6 +756,63 @@ DefineChannels! {
 	LanguageProvideTypeHierarchySupertypes        => "language:provideTypeHierarchySupertypes",
 
 	LanguageProvideWorkspaceSymbols               => "language:provideWorkspaceSymbols",
+
+	// --- Language feature resolve/release and inline-completion lifecycle ---
+	LanguageFreeInlineCompletionsList             => "language:freeInlineCompletionsList",
+
+	LanguageHandleInlineCompletionDidShow         => "language:handleInlineCompletionDidShow",
+
+	LanguageHandleInlineCompletionEndOfLifetime   => "language:handleInlineCompletionEndOfLifetime",
+
+	LanguageHandleInlineCompletionPartialAccept   => "language:handleInlineCompletionPartialAccept",
+
+	LanguageHandleInlineCompletionRejection       => "language:handleInlineCompletionRejection",
+
+	LanguageHandleInlineCompletionSetCurrentModelId => "language:handleInlineCompletionSetCurrentModelId",
+
+	LanguageHandleInlineCompletionSetProviderOption => "language:handleInlineCompletionSetProviderOption",
+
+	LanguageReleaseCallHierarchy                  => "language:releaseCallHierarchy",
+
+	LanguageReleaseCodeActions                    => "language:releaseCodeActions",
+
+	LanguageReleaseCodeLenses                     => "language:releaseCodeLenses",
+
+	LanguageReleaseCompletionItems                => "language:releaseCompletionItems",
+
+	LanguageReleaseDocumentLinks                  => "language:releaseDocumentLinks",
+
+	LanguageReleaseDocumentOnDropEdits            => "language:releaseDocumentOnDropEdits",
+
+	LanguageReleaseDocumentSemanticTokens         => "language:releaseDocumentSemanticTokens",
+
+	LanguageReleaseHover                          => "language:releaseHover",
+
+	LanguageReleaseInlayHints                     => "language:releaseInlayHints",
+
+	LanguageReleasePasteEdits                     => "language:releasePasteEdits",
+
+	LanguageReleaseSignatureHelp                  => "language:releaseSignatureHelp",
+
+	LanguageReleaseTypeHierarchy                  => "language:releaseTypeHierarchy",
+
+	LanguageReleaseWorkspaceSymbols               => "language:releaseWorkspaceSymbols",
+
+	LanguageResolveCodeAction                     => "language:resolveCodeAction",
+
+	LanguageResolveCodeLens                       => "language:resolveCodeLens",
+
+	LanguageResolveCompletionItem                 => "language:resolveCompletionItem",
+
+	LanguageResolveDocumentLink                   => "language:resolveDocumentLink",
+
+	LanguageResolveDropEdit                       => "language:resolveDropEdit",
+
+	LanguageResolveInlayHint                      => "language:resolveInlayHint",
+
+	LanguageResolvePasteEdit                      => "language:resolvePasteEdit",
+
+	LanguageResolveWorkspaceSymbol                => "language:resolveWorkspaceSymbol",
 
 	LoggerSetLogLevel                             => "logger:setLogLevel",
 
@@ -1227,6 +1302,9 @@ impl Enum {
 			| FileMkdir
 			| KeybindingLookup
 			| MenubarUpdateMenubar
+			| ModelRevert
+			| ModelSetEncoding
+			| ModelSetReadonly
 			| ModelUpdateContent
 			| NativeOpenExternal
 			| NativeShowItemInFolder

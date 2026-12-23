@@ -21,7 +21,9 @@
 //! - Does not change the environment or persist values: the host owns the
 //!   environment.
 //! - Does not deliver event payloads itself: the `OnDidChange*` subscriptions
-//!   record a listener handle and delivery crosses the Sky event channel.
+//!   record a listener handle (Mountain records it in the reserved
+//!   `SubscriptionProvider` registry, which is bookkeeping only) and delivery
+//!   is out-of-band through the Sky event channel.
 //! - Does not expose the `env.power` sub-API or data channels; those are
 //!   separate contracts (`Power`, `DataChannel`).
 

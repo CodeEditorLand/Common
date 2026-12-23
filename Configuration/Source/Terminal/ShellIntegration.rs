@@ -22,6 +22,10 @@
 //!   wires.
 //! - Does not stream command output: output crosses the terminal data
 //!   channel.
+//! - Host implementation: Mountain's `Environment/OrphanProvider.rs` tracks
+//!   registrations in a process-local map, reports the terminal's cwd and
+//!   shell type from the terminal state, and writes `ExecuteCommand` into the
+//!   terminal's PTY input channel.
 
 use async_trait::async_trait;
 use serde_json::Value;

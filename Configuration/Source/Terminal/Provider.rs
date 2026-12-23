@@ -18,6 +18,11 @@
 //! - Does not name a concrete shell or PTY backend: the contract names the
 //!   terminal, not the binary.
 //! - Does not mint `TerminalID`; it is the handle the host returned.
+//! - Does not define terminal event subscriptions: `window.onDid*Terminal`
+//!   lives on the `Window` contract, records its handle in the reserved
+//!   `SubscriptionProvider` registry (bookkeeping only), and terminal events are
+//!   delivered out-of-band through Cocoon `$acceptTerminal*` notifications and
+//!   `sky://terminal/*` channels.
 //!
 //! Because: a terminal is a native PTY owned by the host; one contract is the
 //! seam, so the UI never learns which PTY backend runs.

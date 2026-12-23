@@ -15,6 +15,18 @@
 //!   scope flag and a key (mechanism: `bool` and `&str`/`String` arguments).
 //! - `GetStorageKeys`, `GetStorageEntries` and `OnDidChangeStorage` are
 //!   provided methods with honest empty/`NotImplemented` defaults.
+//! - `UpdateStorageValueWithExpiry`, `SetStorageExpiry` and
+//!   `GetStorageExpiry` add optional per-key TTL metadata; the default
+//!   `UpdateStorageValueWithExpiry` forwards to `UpdateStorageValue` and the
+//!   default expiry accessors report `NotImplemented` / no expiry.
+//! - `SetStorageBinary` / `GetStorageBinary` read and write raw bytes; the
+//!   default implementations refuse with `NotImplemented`.
+//! - `ApplyStorageTransaction` applies a batch of `(key, Option<value>)`
+//!   operations atomically: either every operation takes effect or none does.
+//!   The default refuses with `NotImplemented`.
+//! - `RegisterStorageKeysToSync`, `GetStorageSyncPayload` and
+//!   `ApplyStorageSyncPayload` model the extension-declared sync key set and
+//!   the sync payload exchange; the defaults refuse with `NotImplemented`.
 //!
 //! ## Limits
 //!
@@ -23,6 +35,13 @@
 //! - Key names are opaque strings: no enumeration beyond `GetAllStorage` and no
 //!   key validation.
 //! - Does not define the on-disk format; the host owns the file layout.
+//! - Does not deliver event payloads itself: `OnDidChangeStorage` records a
+//!   listener handle (Mountain records it in the reserved
+//!   `SubscriptionProvider` registry, which is bookkeeping only) and delivery
+//!   is out-of-band through the Sky event channel.
+//! - The default TTL, binary, transaction and sync methods do not implement
+//!   anything: a provider that does not override them reports the honest
+//!   refusal, and `GetStorageExpiry` reports "no expiry".
 
 use async_trait::async_trait;
 use serde_json::Value;
@@ -139,6 +158,153 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		Err(Common::Enum::NotImplemented {
 			FeatureName:"Storage::OnDidChangeStorage".to_string(),
+		})
+	}
+
+	/// Stores a value with an optional absolute expiry timestamp.
+	///
+	/// The default forwards to `UpdateStorageValue` and ignores the expiry.
+	async fn UpdateStorageValueWithExpiry(
+		&self,
+
+		IsGlobalScope:bool,
+
+		Key:String,
+
+		ValueToSet:Option<Value>,
+
+		ExpiresAtUnixMilliseconds:Option<u64>,
+	) -> Result<(), Common::Enum> {
+		let _ = ExpiresAtUnixMilliseconds;
+
+		self.UpdateStorageValue(IsGlobalScope, Key, ValueToSet).await
+	}
+
+	/// Changes the expiry timestamp of an existing key without rewriting its
+	/// value. `None` removes the expiry.
+	async fn SetStorageExpiry(
+		&self,
+
+		IsGlobalScope:bool,
+
+		Key:String,
+
+		ExpiresAtUnixMilliseconds:Option<u64>,
+	) -> Result<(), Common::Enum> {
+		let _ = (IsGlobalScope, Key, ExpiresAtUnixMilliseconds);
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Storage::SetStorageExpiry".to_string(),
+		})
+	}
+
+	/// Returns the absolute expiry timestamp for a key, or `None` when the key
+	/// has no expiry.
+	async fn GetStorageExpiry(
+		&self,
+
+		IsGlobalScope:bool,
+
+		Key:&str,
+	) -> Result<Option<u64>, Common::Enum> {
+		let _ = (IsGlobalScope, Key);
+
+		Ok(None)
+	}
+
+	/// Stores raw binary bytes under a key.
+	async fn SetStorageBinary(
+		&self,
+
+		IsGlobalScope:bool,
+
+		Key:String,
+
+		Bytes:Vec<u8>,
+	) -> Result<(), Common::Enum> {
+		let _ = (IsGlobalScope, Key, Bytes);
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Storage::SetStorageBinary".to_string(),
+		})
+	}
+
+	/// Reads raw binary bytes stored under a key.
+	async fn GetStorageBinary(
+		&self,
+
+		IsGlobalScope:bool,
+
+		Key:&str,
+	) -> Result<Option<Vec<u8>>, Common::Enum> {
+		let _ = (IsGlobalScope, Key);
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Storage::GetStorageBinary".to_string(),
+		})
+	}
+
+	/// Applies `Operations` as one atomic batch. Each operation is a
+	/// `(key, Option<value>)` pair: `Some` sets the key and `None` deletes it.
+	/// A failure in any operation leaves the whole scope unchanged.
+	async fn ApplyStorageTransaction(
+		&self,
+
+		IsGlobalScope:bool,
+
+		Operations:Vec<(String, Option<Value>)>,
+	) -> Result<(), Common::Enum> {
+		let _ = (IsGlobalScope, Operations);
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Storage::ApplyStorageTransaction".to_string(),
+		})
+	}
+
+	/// Records the keys an extension wants included in Settings Sync.
+	async fn RegisterStorageKeysToSync(
+		&self,
+
+		IsGlobalScope:bool,
+
+		ExtensionID:String,
+
+		Keys:Vec<String>,
+	) -> Result<(), Common::Enum> {
+		let _ = (IsGlobalScope, ExtensionID, Keys);
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Storage::RegisterStorageKeysToSync".to_string(),
+		})
+	}
+
+	/// Exports the values of every registered sync key in one scope as a sync
+	/// payload object (`{ schemaVersion, entries, updatedAt }`).
+	async fn GetStorageSyncPayload(
+		&self,
+
+		IsGlobalScope:bool,
+	) -> Result<Value, Common::Enum> {
+		let _ = IsGlobalScope;
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Storage::GetStorageSyncPayload".to_string(),
+		})
+	}
+
+	/// Merges a sync payload into one scope and returns the number of keys
+	/// applied.
+	async fn ApplyStorageSyncPayload(
+		&self,
+
+		IsGlobalScope:bool,
+
+		Payload:Value,
+	) -> Result<usize, Common::Enum> {
+		let _ = (IsGlobalScope, Payload);
+
+		Err(Common::Enum::NotImplemented {
+			FeatureName:"Storage::ApplyStorageSyncPayload".to_string(),
 		})
 	}
 }

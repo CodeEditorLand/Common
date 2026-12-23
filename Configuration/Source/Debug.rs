@@ -30,6 +30,11 @@
 //!   or `Arguments`; implementations own them.
 //! - Does not store session state itself: `StartDebugging` returns a session ID
 //!   string and later calls name it.
+//! - Does not deliver event payloads itself: the `OnDid*` subscriptions record
+//!   a listener handle (Mountain records it in the reserved
+//!   `SubscriptionProvider` registry, which is bookkeeping only) and event
+//!   delivery is out-of-band through the Sky event channel and the extension
+//!   host proxies.
 
 use async_trait::async_trait;
 use serde_json::Value;

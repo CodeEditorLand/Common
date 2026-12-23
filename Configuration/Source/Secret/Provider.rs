@@ -22,6 +22,10 @@
 //!
 //! - Does not enforce encryption or pick a backend: the implementation chooses
 //!   the credential store and owns its guarantees.
+//! - Does not deliver event payloads itself: `OnDidChangeSecret` records a
+//!   listener handle (Mountain records it in the reserved
+//!   `SubscriptionProvider` registry, which is bookkeeping only) and delivery
+//!   is out-of-band.
 //!
 //! Because: a secret is namespaced by the extension that owns it, so one
 //! extension can never read another's.
