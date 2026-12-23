@@ -20,9 +20,9 @@
 //! - Does not mint `TerminalID`; it is the handle the host returned.
 //! - Does not define terminal event subscriptions: `window.onDid*Terminal`
 //!   lives on the `Window` contract, records its handle in the reserved
-//!   `SubscriptionProvider` registry (bookkeeping only), and terminal events are
-//!   delivered out-of-band through Cocoon `$acceptTerminal*` notifications and
-//!   `sky://terminal/*` channels.
+//!   `SubscriptionProvider` registry (bookkeeping only), and terminal events
+//!   are delivered out-of-band through Cocoon `$acceptTerminal*` notifications
+//!   and `sky://terminal/*` channels.
 //!
 //! Because: a terminal is a native PTY owned by the host; one contract is the
 //! seam, so the UI never learns which PTY backend runs.
@@ -171,7 +171,8 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		let _ = (ProviderHandle, SideCarIdentifier);
 
 		Err(Common::Enum::NotImplemented {
-			FeatureName:"Terminal::RegisterTerminalQuickFixProvider".to_string(),
+			FeatureName:"Terminal::RegisterTerminalQuickFixProvider"
+				.to_string(),
 		})
 	}
 

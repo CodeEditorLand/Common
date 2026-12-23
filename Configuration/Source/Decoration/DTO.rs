@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `FileDecoration`: serializable decoration carrier with the badge,
-//!   tooltip, colour and propagation flag, fields serialised `camelCase`.
+//! - `FileDecoration`: serializable decoration carrier with the badge, tooltip,
+//!   colour and propagation flag, fields serialised `camelCase`.
 //! - `MUST` keep the badge a short string and the colour a theme-colour
 //!   identifier (mechanism: field documentation).
 //! - `MUST NOT` validate the theme-colour identifier: the workbench resolves
@@ -11,8 +11,7 @@
 //!
 //! ## Limits
 //!
-//! - Does not resolve theme colours or render badges: the workbench owns
-//!   both.
+//! - Does not resolve theme colours or render badges: the workbench owns both.
 
 use serde::{Deserialize, Serialize};
 

@@ -20,7 +20,6 @@ import type {
 } from "@cloudflare/workers-types/experimental/index.js";
 
 export default interface Interface {
-
 	/**
 	 * Reads the decrypted `View` property of the JSON stored in `KV` under `Identifier` with `Key`.
 	 */

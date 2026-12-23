@@ -16,8 +16,8 @@
 //! - `RemoteExecServer`: the `workspace.getRemoteExecServer` descriptor.
 //! - `SearchOptions`, `FileSearchQuery`, `FileSearchOptions`,
 //!   `TextSearchQuery`, `TextSearchPreviewOptions`, `TextSearchOptions`,
-//!   `TextSearchResult` and `TextSearchComplete`: the file/text search
-//!   provider invocation shapes.
+//!   `TextSearchResult` and `TextSearchComplete`: the file/text search provider
+//!   invocation shapes.
 //! - `MUST` serialize every field `camelCase` and use the
 //!   `URLSerializationHelper` for single-URI fields (mechanism:
 //!   `#[serde(rename_all = "camelCase")]` and `#[serde(with = ...)]`).
@@ -26,8 +26,8 @@
 //!
 //! ## Limits
 //!
-//! - Does not validate glob patterns, ranges or edit payloads: they stay
-//!   opaque `Value`s or plain strings.
+//! - Does not validate glob patterns, ranges or edit payloads: they stay opaque
+//!   `Value`s or plain strings.
 //! - Does not model the `onWill*`/`onDid*` event subscription itself: events
 //!   cross the Sky event channel.
 
@@ -307,7 +307,9 @@ pub struct TextSearchQuery {
 }
 
 /// Preview-size options for one text search.
-#[derive(Serialize, Deserialize, Debug, Clone, Copy, Default, PartialEq, Eq)]
+#[derive(
+	Serialize, Deserialize, Debug, Clone, Copy, Default, PartialEq, Eq,
+)]
 #[serde(rename_all = "camelCase")]
 pub struct TextSearchPreviewOptions {
 	/// The maximum number of lines in the preview.

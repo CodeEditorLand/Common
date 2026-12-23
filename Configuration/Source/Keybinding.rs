@@ -54,11 +54,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	}
 
 	/// Adds a keybinding rule.
-	async fn AddKeybinding(
-		&self,
-
-		Rule:Value,
-	) -> Result<(), Common::Enum> {
+	async fn AddKeybinding(&self, Rule:Value) -> Result<(), Common::Enum> {
 		let _ = Rule;
 
 		Err(Common::Enum::NotImplemented {
@@ -67,11 +63,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	}
 
 	/// Removes a keybinding rule.
-	async fn RemoveKeybinding(
-		&self,
-
-		Rule:Value,
-	) -> Result<(), Common::Enum> {
+	async fn RemoveKeybinding(&self, Rule:Value) -> Result<(), Common::Enum> {
 		let _ = Rule;
 
 		Err(Common::Enum::NotImplemented {

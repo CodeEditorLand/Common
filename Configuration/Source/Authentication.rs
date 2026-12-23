@@ -3,9 +3,9 @@
 //! ## Contract
 //!
 //! - `Trait: Environment::Trait + Send + Sync` declares the `authentication`
-//!   namespace surface: `GetSession`, `GetAccounts`, `RegisterAuthenticationProvider`,
-//!   `UnregisterAuthenticationProvider`, `CreateSession`, `RemoveSession` and
-//!   `ValidateToken`.
+//!   namespace surface: `GetSession`, `GetAccounts`,
+//!   `RegisterAuthenticationProvider`, `UnregisterAuthenticationProvider`,
+//!   `CreateSession`, `RemoveSession` and `ValidateToken`.
 //! - `GetSessions`, the `OnDidChangeSessions` subscription and the
 //!   challenge/dynamic-provider methods (`GetSessionsFromChallenges`,
 //!   `CreateSessionFromChallenges`, `RegisterDynamicAuthProvider`,
@@ -13,11 +13,11 @@
 //!   provided methods with honest empty/`NotImplemented` defaults.
 //! - `MUST` answer `Ok(None)` when no session exists and `Err(Common::Enum)`
 //!   only for a host failure (mechanism: `Result<Option<_>, Common::Enum>`).
-//! - `MUST` identify a session by the host's session identifier and a
-//!   provider by its provider identifier (mechanism: `GetSession` and
-//!   `RemoveSession` parameter types).
-//! - Refuses a failed authentication operation with `Common::Enum`
-//!   (mechanism: `Result`).
+//! - `MUST` identify a session by the host's session identifier and a provider
+//!   by its provider identifier (mechanism: `GetSession` and `RemoveSession`
+//!   parameter types).
+//! - Refuses a failed authentication operation with `Common::Enum` (mechanism:
+//!   `Result`).
 //!
 //! ## Limits
 //!
@@ -162,8 +162,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		let _ = (ProviderID, Constraint, Options);
 
 		Err(Common::Enum::NotImplemented {
-			FeatureName:"Authentication::GetSessionsFromChallenges"
-				.to_string(),
+			FeatureName:"Authentication::GetSessionsFromChallenges".to_string(),
 		})
 	}
 

@@ -4,22 +4,22 @@
 //!
 //! - `AuthenticationSession`, `AuthenticationAccount`,
 //!   `AuthenticationProviderOptions` and `AuthenticationSessionOptions`:
-//!   serializable shapes for the `authentication` namespace, fields
-//!   serialised `camelCase`.
+//!   serializable shapes for the `authentication` namespace, fields serialised
+//!   `camelCase`.
 //! - `AuthenticationSessionChangeEvent`: the added, removed and changed
 //!   sessions of one `authentication.onDidChangeSessions` notification.
-//! - `MUST` keep `Scopes` as the scope strings the provider granted
-//!   (mechanism: `Vec<String>` field).
-//! - `MUST` keep `AccessToken` out of any display or log surface: the DTO is
-//!   a wire carrier, never a presentation shape (mechanism: field
-//!   documentation and consumer obligation).
+//! - `MUST` keep `Scopes` as the scope strings the provider granted (mechanism:
+//!   `Vec<String>` field).
+//! - `MUST` keep `AccessToken` out of any display or log surface: the DTO is a
+//!   wire carrier, never a presentation shape (mechanism: field documentation
+//!   and consumer obligation).
 //!
 //! ## Limits
 //!
 //! - Does not validate scopes or tokens: the provider owns their meaning.
-//! - Does not model the `AuthenticationProvider` callbacks
-//!   (`getSessions`, `createSession`, `removeSession`); the extension host
-//!   invokes them through the reverse bridge.
+//! - Does not model the `AuthenticationProvider` callbacks (`getSessions`,
+//!   `createSession`, `removeSession`); the extension host invokes them through
+//!   the reverse bridge.
 
 use serde::{Deserialize, Serialize};
 

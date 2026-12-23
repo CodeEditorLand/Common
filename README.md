@@ -88,8 +88,8 @@ It defines several things that the rest of the system depends on:
   `LanguageFeature`, `LanguageModel`, `Localization`, `Notebook`, `Output`,
   `Progress`, `Search`, `Secret`, `SourceControlManagement`, `StatusBar`,
   `Storage`, `Synchronization`, `Tasks`, `Terminal`, `Testing`, `TreeView`,
-  `UriHandler`, `UserInterface`, `Webview`, `Window` and `Workspace`. Each
-  trait says _what_ needs to happen, never _how_.
+  `UriHandler`, `UserInterface`, `Webview`, `Window` and `Workspace`. Each trait
+  says _what_ needs to happen, never _how_.
 - **Effect system** - `Effect::Action::Struct` describes an async operation as a
   first-class value (`Action::Once::Struct` for a one-shot operation),
   `Effect::RunTime::Trait` executes it against an environment, and
@@ -158,21 +158,21 @@ It defines several things that the rest of the system depends on:
 
     `Configuration/Source/IPC/Channel.rs` defines 572 Wind↔Mountain channels
     (568 `prefix:method` colon wires plus 4 legacy non-colon wires) and
-    `IPC/SkyEvent.rs` defines 186 `sky://` events (the four wave-15 notebook
-    kernel channels included); `Wind` mirrors both tables.
+    `IPC/SkyEvent.rs` defines 186 `sky://` events (the four notebook kernel
+    channels included); `Wind` mirrors both tables.
     `LanguageFeature/DTO/ProviderType.rs` has 55 variants, with
     `DocumentRangeSemanticTokens` (52), `NewSymbolNames` (53) and
     `StructuralDiff` (54) added at the end. The seven provider-contract modules
     `CustomEditor`, `Debug`, `ExtensionManagement`, `Keybinding`, `Search`,
-    `Synchronization` and `Testing` declare their traits here.
-    Wave 16 provenance note: `SkyChannels.ts` `EmittedFrom` is a syntactic scan,
-    so it still lists the legacy unreachable typed gRPC handler files under
+    `Synchronization` and `Testing` declare their traits here. Provenance note:
+    `SkyChannels.ts` `EmittedFrom` is a syntactic scan, so it still lists the
+    legacy unreachable typed gRPC handler files under
     `Mountain/Configuration/Source/RPC/CocoonService/`; the wire tables above
     (186 `sky://` events) are unchanged, and `sky://task/execute` /
-    `sky://task/terminate` have no live emitter. Wave 16 changed no Common wire
-    table or trait signature: task-156 kept `Registry::Trait` unchanged and its
-    code edits are in Mountain/Sky/Cocoon. Verification debt: the wave-16 edits
-    are static-only; no build, typecheck or test was run in this wave.
+    `sky://task/terminate` have no live emitter. The Common wire tables and
+    `Registry::Trait` signature are unchanged by the Mountain/Sky/Cocoon edits.
+    Verification status: these edits are static-only; no build, typecheck or
+    test has exercised them.
 
 - **Unified error handling.**
 
@@ -276,14 +276,14 @@ graph LR
 
 **Connection paths:**
 
-| Path                                       | Relationship                                 | Use Case                                         |
-| ------------------------------------------ | -------------------------------------------- | ------------------------------------------------ |
-| `Mountain` ⛰️ → `Common` 🧩                 | Implements traits, consumes effects and DTOs | Primary consumer of all service definitions      |
+| Path                                         | Relationship                                 | Use Case                                         |
+| -------------------------------------------- | -------------------------------------------- | ------------------------------------------------ |
+| `Mountain` ⛰️ → `Common` 🧩                  | Implements traits, consumes effects and DTOs | Primary consumer of all service definitions      |
 | `Grove` 🌳 → `Common` 🧩 transport layer     | Implements `Transport::Strategy::Trait`      | `gRPC`, `IPC`, `WASM` and `Mist` transports      |
 | `Air` 🪁 → `Common` 🧩 transport + telemetry | Uses `Transport` and `Telemetry` modules     | Background daemon communication                  |
-| Sidecars → `Common` 🧩 telemetry            | Consumes the `OTLP` emit surface             | Shared telemetry across all `Rust` sidecars      |
-| `Wind` 🍃 / `Cocoon` 🦋 → `Common` 🧩         | Mirrors build defines and DTO contract       | Bundler define parity and IPC data compatibility |
-| `tests/` → `Common` 🧩                      | Runtime contract and assembly tests          | Fast, isolated unit and declaration tests        |
+| Sidecars → `Common` 🧩 telemetry             | Consumes the `OTLP` emit surface             | Shared telemetry across all `Rust` sidecars      |
+| `Wind` 🍃 / `Cocoon` 🦋 → `Common` 🧩        | Mirrors build defines and DTO contract       | Bundler define parity and IPC data compatibility |
+| `tests/` → `Common` 🧩                       | Runtime contract and assembly tests          | Fast, isolated unit and declaration tests        |
 
 ---
 
@@ -329,7 +329,7 @@ graph LR
 | Workspace               | `Configuration/Source/Workspace.rs` + `Workspace/`                        | `WorkspaceProvider`, `EditApplier`, `ApplyEdit`, `FindFiles`, `FolderInfo`, `FoldersInfo`, `Name`, `OpenFile`, `RequestTrust`, `Trusted`, `ConfigurationPath`.                      |
 | TypeScript Runtime      | `Configuration/Source/{Container,EffectSmol,Errors,PubSub,Ref,Result}.ts` | Dependency-free runtime companions for the TypeScript side.                                                                                                                         |
 | Workers Crypto API      | `TypeScript/Function/`, `TypeScript/Interface/`                           | `Access`, `Decrypt`, `Encrypt`, `Get`, `Put`, `Redirect`, `Response`, `Uint8ArrayFromObject`.                                                                                       |
-| Element Card            | `Source/Template.rs`                                                      | Index-card renderer for the Element (`🧑🏻‍🏭`).                                                                                                                                       |
+| Element Card            | `Source/Template.rs`                                                      | Index-card renderer for the Element (`🧑🏻‍🏭`).                                                                                                                                         |
 | Tests                   | `tests/`, `Test/Assembly.rs`, `Test/Boundary.rs`, `Test/IPCVocabulary.rs` | Vitest contract tests and the Rust assembly, boundary and IPC vocabulary tests.                                                                                                     |
 
 ---
@@ -423,11 +423,11 @@ on it.
 | Consumer        | How Common is Used                                                                                     |
 | --------------- | ------------------------------------------------------------------------------------------------------ |
 | **Mountain** ⛰️ | Primary consumer - implements the traits with concrete providers and executes `Effect::Action` values. |
-| **Grove** 🌳     | Implements `Transport::Strategy::Trait` for `gRPC`, `IPC`, `WASM` and `Mist`; uses shared telemetry.   |
-| **Cocoon** 🦋    | Shares the DTO data contract vocabulary over IPC.                                                      |
-| **Wind** 🍃      | Mirrors `Build/Define.rs` into `Defines.ts` and consumes the shared service vocabulary.                |
-| **Air** 🪁       | Uses the `Transport` and `Telemetry` modules for daemon communication.                                 |
-| **Echo** 📣      | Consumes the shared `OTLP` telemetry pipe.                                                             |
+| **Grove** 🌳    | Implements `Transport::Strategy::Trait` for `gRPC`, `IPC`, `WASM` and `Mist`; uses shared telemetry.   |
+| **Cocoon** 🦋   | Shares the DTO data contract vocabulary over IPC.                                                      |
+| **Wind** 🍃     | Mirrors `Build/Define.rs` into `Defines.ts` and consumes the shared service vocabulary.                |
+| **Air** 🪁      | Uses the `Transport` and `Telemetry` modules for daemon communication.                                 |
+| **Echo** 📣     | Consumes the shared `OTLP` telemetry pipe.                                                             |
 | **Sidecars**    | All `Rust` sidecars consume the shared telemetry pipe.                                                 |
 | **Tests**       | Mock trait providers and the `tests/` runtime contracts enable isolated unit testing.                  |
 
@@ -553,11 +553,11 @@ Common is designed to be compatible with:
 | Target          | Integration                                                                                  |
 | --------------- | -------------------------------------------------------------------------------------------- |
 | **Mountain** ⛰️ | Primary consumer - implements traits, executes effects, consumes DTOs                        |
-| **Grove** 🌳     | Implements `Transport::Strategy::Trait` for `gRPC`, `IPC`, `WASM` and `Mist`; uses telemetry |
-| **Cocoon** 🦋    | Shares the DTO data contract vocabulary over IPC                                             |
-| **Wind** 🍃      | Mirrors `Build/Define.rs` into `Defines.ts` and shares service vocabulary                    |
-| **Air** 🪁       | Consumes `Transport` and `Telemetry` modules for daemon communication                        |
-| **Echo** 📣      | Consumes the shared `OTLP` telemetry pipe                                                    |
+| **Grove** 🌳    | Implements `Transport::Strategy::Trait` for `gRPC`, `IPC`, `WASM` and `Mist`; uses telemetry |
+| **Cocoon** 🦋   | Shares the DTO data contract vocabulary over IPC                                             |
+| **Wind** 🍃     | Mirrors `Build/Define.rs` into `Defines.ts` and shares service vocabulary                    |
+| **Air** 🪁      | Consumes `Transport` and `Telemetry` modules for daemon communication                        |
+| **Echo** 📣     | Consumes the shared `OTLP` telemetry pipe                                                    |
 | **Sidecars**    | All `Rust` sidecars consume the shared telemetry pipe                                        |
 | **Tests**       | Mock implementations and `vitest` / assembly tests enable isolated verification              |
 

@@ -13,10 +13,10 @@
 //! - `MUST NOT` name a concrete transport: the contract names a sidecar and a
 //!   method, not a channel (mechanism: trait bound).
 //! - Refuses a failed call with `Common::Enum` (mechanism: `Result`).
-//! - `SendRequestToSideCarCancellable` adds a caller-held cancellation
-//!   signal; the default ignores it and forwards to `SendRequestToSideCar`.
-//! - `SendNotificationBatchToSideCar` sends an ordered batch of
-//!   `(Method, Parameters)` notifications; the default sends them one by one.
+//! - `SendRequestToSideCarCancellable` adds a caller-held cancellation signal;
+//!   the default ignores it and forwards to `SendRequestToSideCar`.
+//! - `SendNotificationBatchToSideCar` sends an ordered batch of `(Method,
+//!   Parameters)` notifications; the default sends them one by one.
 //! - `SendRequestToSideCarWithPriority` adds a priority hint (lower number is
 //!   higher priority); the default ignores it.
 //! - `SendRequestToSideCarDeduplicated` adds an explicit deduplication key so

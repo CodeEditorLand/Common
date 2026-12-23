@@ -15,8 +15,8 @@
 //!   scope flag and a key (mechanism: `bool` and `&str`/`String` arguments).
 //! - `GetStorageKeys`, `GetStorageEntries` and `OnDidChangeStorage` are
 //!   provided methods with honest empty/`NotImplemented` defaults.
-//! - `UpdateStorageValueWithExpiry`, `SetStorageExpiry` and
-//!   `GetStorageExpiry` add optional per-key TTL metadata; the default
+//! - `UpdateStorageValueWithExpiry`, `SetStorageExpiry` and `GetStorageExpiry`
+//!   add optional per-key TTL metadata; the default
 //!   `UpdateStorageValueWithExpiry` forwards to `UpdateStorageValue` and the
 //!   default expiry accessors report `NotImplemented` / no expiry.
 //! - `SetStorageBinary` / `GetStorageBinary` read and write raw bytes; the

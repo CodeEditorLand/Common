@@ -9,11 +9,12 @@
 //! - `GetDebugSessions`, `GetBreakpoints`, `FetchDebugTasks`,
 //!   `GetActiveDebugSession`, `GetActiveStackItem` and `GetActiveDebugConsole`
 //!   are provided methods defaulting to an empty/absent answer;
-//!   `AddBreakpoints`, `RemoveBreakpoints`, `RegisterDebugAdapterTrackerFactory`,
+//!   `AddBreakpoints`, `RemoveBreakpoints`,
+//!   `RegisterDebugAdapterTrackerFactory`,
 //!   `RegisterDebugVisualizationProvider`,
 //!   `RegisterDebugVisualizationTreeProvider` and `Evaluate` default to
-//!   `Common::Enum::NotImplemented` so an implementation that does not wire
-//!   the extended debug surface still satisfies the contract.
+//!   `Common::Enum::NotImplemented` so an implementation that does not wire the
+//!   extended debug surface still satisfies the contract.
 //! - `ResolveDebugConfiguration`, `ProvideDebugConfigurations`,
 //!   `OnDidChangeBreakpoints`, `OnDidStartDebugSession`,
 //!   `OnDidTerminateDebugSession`, `OnDidChangeActiveDebugSession` and
@@ -304,7 +305,9 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	}
 
 	/// Returns the active debug console state, or `None`.
-	async fn GetActiveDebugConsole(&self) -> Result<Option<Value>, Common::Enum> {
+	async fn GetActiveDebugConsole(
+		&self,
+	) -> Result<Option<Value>, Common::Enum> {
 		Ok(None)
 	}
 

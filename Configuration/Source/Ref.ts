@@ -20,7 +20,6 @@
 
 /** Mutable state cell; `set`/`update` notify subscribers synchronously. */
 export interface Ref<T> {
-
 	/** Returns the current value. */
 	get(): T;
 
@@ -39,7 +38,6 @@ export interface Ref<T> {
 
 /** Creates a ref holding `initial` with no subscribers. */
 export const createRef = <T>(initial: T): Ref<T> => {
-
 	let current = initial;
 
 	const listeners = new Set<(value: T) => void>();

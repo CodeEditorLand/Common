@@ -7,18 +7,18 @@
 //!   `ShowTextDocument`, `GetActiveTab`, `GetTabs`, `GetTabGroups`,
 //!   `GetWindowState`, `GetActiveColorTheme`, `GetActiveTerminal` and
 //!   `GetTerminals`.
-//! - The live quick-pick / input-box controller surface
-//!   (`CreateQuickPick`, `CreateInputBox`, `UpdateQuickPick`, `UpdateInputBox`,
+//! - The live quick-pick / input-box controller surface (`CreateQuickPick`,
+//!   `CreateInputBox`, `UpdateQuickPick`, `UpdateInputBox`,
 //!   `SetQuickPickItems`, `SetQuickPickActiveItems`,
 //!   `SetQuickPickValidationMessage`, `ValidateInputBox`, `ShowQuickInput`,
 //!   `HideQuickInput`, `DisposeQuickInput`, `GetQuickPickSession` and
 //!   `GetInputBoxSession`) is declared with honest defaults: absent reads
 //!   return `Ok(None)` and unwired mutations return
 //!   `Common::Enum::NotImplemented`.
-//! - The proposed browser-tab surface (`GetActiveBrowserTab`,
-//!   `GetBrowserTabs`, `OpenBrowserTab` and `CloseBrowserTab`) is declared
-//!   with honest defaults: absent reads return `Ok(None)`/`Ok(Vec::new())`
-//!   and unwired mutations return `Common::Enum::NotImplemented`.
+//! - The proposed browser-tab surface (`GetActiveBrowserTab`, `GetBrowserTabs`,
+//!   `OpenBrowserTab` and `CloseBrowserTab`) is declared with honest defaults:
+//!   absent reads return `Ok(None)`/`Ok(Vec::new())` and unwired mutations
+//!   return `Common::Enum::NotImplemented`.
 //! - The proposed chat-panel, link-presentation, native-handle,
 //!   profile-content-handler and share-provider surfaces are declared with
 //!   honest absent/empty defaults or `Common::Enum::NotImplemented`.
@@ -33,18 +33,18 @@
 //!   `OnDidChangeTextEditorOptions`, `OnDidChangeTextEditorViewColumn`,
 //!   `OnDidChangeWindowState`, `OnDidChangeActiveColorTheme`,
 //!   `OnDidChangeTabs`, `OnDidChangeTabGroups`, `OnDidChangeActiveTerminal`,
-//!   `OnDidOpenTerminal`, `OnDidCloseTerminal` and
-//!   `OnDidChangeTerminalState` are provided subscriptions defaulting to
-//!   `Common::Enum::NotImplemented`.
+//!   `OnDidOpenTerminal`, `OnDidCloseTerminal` and `OnDidChangeTerminalState`
+//!   are provided subscriptions defaulting to `Common::Enum::NotImplemented`.
 //! - Refuses a failed window operation with `Common::Enum` (mechanism:
 //!   `Result`).
 //!
 //! ## Limits
 //!
 //! - Mountain's `Environment::WindowProvider` overrides the quick-input,
-//!   browser-tab, chat-panel, link-presentation, share, profile-content-handler,
-//!   native-handle and `OnDid*` defaults over host state; the defaults above
-//!   remain the contract for an environment without that provider.
+//!   browser-tab, chat-panel, link-presentation, share,
+//!   profile-content-handler, native-handle and `OnDid*` defaults over host
+//!   state; the defaults above remain the contract for an environment without
+//!   that provider.
 //! - Does not render the workbench, own tab state or drive the editor model:
 //!   the host and `Sky` own rendering and state.
 //! - Does not deliver event payloads itself: the subscription methods record a
@@ -70,12 +70,14 @@ pub mod DTO;
 #[async_trait]
 pub trait Trait: Environment::Trait + Send + Sync {
 	/// Returns the active text editor, or `None` when no editor is active.
-	async fn GetActiveTextEditor(&self)
-	-> Result<Option<DTO::TextEditor>, Common::Enum>;
+	async fn GetActiveTextEditor(
+		&self,
+	) -> Result<Option<DTO::TextEditor>, Common::Enum>;
 
 	/// Returns every visible text editor.
-	async fn GetVisibleTextEditors(&self)
-	-> Result<Vec<DTO::TextEditor>, Common::Enum>;
+	async fn GetVisibleTextEditors(
+		&self,
+	) -> Result<Vec<DTO::TextEditor>, Common::Enum>;
 
 	/// Shows the text document at `DocumentURI` and returns the resulting
 	/// editor description.
@@ -100,7 +102,9 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	async fn GetWindowState(&self) -> Result<DTO::WindowState, Common::Enum>;
 
 	/// Returns the active colour theme as a `DTO::ColorTheme` value.
-	async fn GetActiveColorTheme(&self) -> Result<DTO::ColorTheme, Common::Enum>;
+	async fn GetActiveColorTheme(
+		&self,
+	) -> Result<DTO::ColorTheme, Common::Enum>;
 
 	/// Returns the active terminal, or `None` when no terminal is active.
 	async fn GetActiveTerminal(&self) -> Result<Option<Value>, Common::Enum>;
@@ -420,7 +424,8 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		let _ = ListenerHandle;
 
 		Err(Common::Enum::NotImplemented {
-			FeatureName:"Window::OnDidChangeTextEditorVisibleRanges".to_string(),
+			FeatureName:"Window::OnDidChangeTextEditorVisibleRanges"
+				.to_string(),
 		})
 	}
 
@@ -574,8 +579,8 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		let _ = ListenerHandle;
 
 		Err(Common::Enum::NotImplemented {
-			FeatureName:
-				"Window::OnDidChangeActiveChatPanelSessionResource".to_string(),
+			FeatureName:"Window::OnDidChangeActiveChatPanelSessionResource"
+				.to_string(),
 		})
 	}
 

@@ -13,7 +13,6 @@
  * - Emitted output carrying `sourceMappingURL=Get.d.ts.map`; regenerating from `Get.ts` overwrites this header.
  */
 export default interface Interface {
-
 	/**
 	 * The Get function recursively converts an object into a Map data structure.
 	 *

@@ -5,26 +5,26 @@
 //! - `DebugConfigurationProviderTriggerKind`, `DebugSessionCustomEvent` and
 //!   `DebugAdapterDescriptor`: serializable carriers for the debug surface,
 //!   fields serialised `camelCase`.
-//! - `DebugConfigurationProviderTriggerKind`: fixed discriminant enum
-//!   mirroring VS Code's enum.
+//! - `DebugConfigurationProviderTriggerKind`: fixed discriminant enum mirroring
+//!   VS Code's enum.
 //! - `DebugSession`, `Breakpoint`, `SourceBreakpoint`, `FunctionBreakpoint`,
 //!   `DebugAdapterExecutable`, `DebugAdapterServer`,
 //!   `DebugAdapterNamedPipeServer`, `DebugStackFrame`, `DebugThread`,
 //!   `DebugScope` and `DebugVariable`: serializable shapes for the `debug`
 //!   namespace.
-//! - `DebugSessionOptions` and `DebugConsoleMessage`: the start-session
-//!   options and debug-console message shapes.
+//! - `DebugSessionOptions` and `DebugConsoleMessage`: the start-session options
+//!   and debug-console message shapes.
 //! - `MUST NOT` renumber the trigger-kind enum: Cocoon reads the discriminant
 //!   as a wire contract (mechanism: `#[repr(u8)]` and fixed assignments).
-//! - Refuses an unknown discriminant on deserialization (mechanism: serde
-//!   enum deserialization).
+//! - Refuses an unknown discriminant on deserialization (mechanism: serde enum
+//!   deserialization).
 //!
 //! ## Limits
 //!
-//! - Does not implement the Debug Adapter Protocol: DAP requests and
-//!   responses cross the `sky://debug/dap-message` wire as opaque values.
-//! - Does not validate debug configurations or adapter descriptors: the
-//!   adapter owns their semantics.
+//! - Does not implement the Debug Adapter Protocol: DAP requests and responses
+//!   cross the `sky://debug/dap-message` wire as opaque values.
+//! - Does not validate debug configurations or adapter descriptors: the adapter
+//!   owns their semantics.
 
 use serde::{Deserialize, Serialize};
 use serde_json::Value;

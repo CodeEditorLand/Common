@@ -3,16 +3,16 @@
 //! ## Contract
 //!
 //! - `NotebookCellKind`, `NotebookCellExecutionState` and
-//!   `NotebookControllerAffinity`: fixed discriminant enums mirroring VS
-//!   Code's notebook enums.
-//! - `NotebookRange`, `NotebookCellData`, `NotebookData`,
-//!   `NotebookCellOutput` and `NotebookCellOutputItem`: serializable shapes
-//!   for the `notebooks` namespace, fields serialised `camelCase`.
+//!   `NotebookControllerAffinity`: fixed discriminant enums mirroring VS Code's
+//!   notebook enums.
+//! - `NotebookRange`, `NotebookCellData`, `NotebookData`, `NotebookCellOutput`
+//!   and `NotebookCellOutputItem`: serializable shapes for the `notebooks`
+//!   namespace, fields serialised `camelCase`.
 //! - `NotebookCell` and `NotebookDocument`: the live notebook-document shapes.
 //! - `MUST NOT` renumber the enums: Cocoon reads the discriminants as a wire
 //!   contract (mechanism: `#[repr(u8)]` and fixed assignments).
-//! - Refuses an unknown discriminant on deserialization (mechanism: serde
-//!   enum deserialization).
+//! - Refuses an unknown discriminant on deserialization (mechanism: serde enum
+//!   deserialization).
 //!
 //! ## Limits
 //!
@@ -60,7 +60,9 @@ pub enum NotebookControllerAffinity {
 }
 
 /// A half-open range of notebook cells.
-#[derive(Serialize, Deserialize, Debug, Clone, Copy, Default, PartialEq, Eq)]
+#[derive(
+	Serialize, Deserialize, Debug, Clone, Copy, Default, PartialEq, Eq,
+)]
 #[serde(rename_all = "camelCase")]
 pub struct NotebookRange {
 	/// The first cell index.

@@ -6,15 +6,15 @@
 //!   `ProgressLocation`.
 //! - `ProgressOptions`: serializable progress options, fields serialised
 //!   `camelCase`.
-//! - `MUST NOT` renumber `ProgressLocation`: Cocoon reads the discriminant as
-//!   a wire contract (mechanism: `#[repr(u8)]` and fixed assignments).
-//! - Refuses an unknown discriminant on deserialization (mechanism: serde
-//!   enum deserialization).
+//! - `MUST NOT` renumber `ProgressLocation`: Cocoon reads the discriminant as a
+//!   wire contract (mechanism: `#[repr(u8)]` and fixed assignments).
+//! - Refuses an unknown discriminant on deserialization (mechanism: serde enum
+//!   deserialization).
 //!
 //! ## Limits
 //!
-//! - Does not validate the progress title or `cancellable` flag: the host
-//!   owns presentation and cancellation.
+//! - Does not validate the progress title or `cancellable` flag: the host owns
+//!   presentation and cancellation.
 
 use serde::{Deserialize, Serialize};
 use serde_json::Value;

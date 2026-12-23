@@ -17,8 +17,8 @@
 //! - `ProvideInlineEdits` and `ProvideMappedEdits` are provided methods
 //!   defaulting to `Ok(None)`; `Match`, `ComputeFullSyntaxHighlighting`,
 //!   `CreateLanguageStatusItem`, `UpdateLanguageStatusItem`,
-//!   `DisposeLanguageStatusItem` and `GetLanguageStatusItems` default to
-//!   honest empty/absent answers or `Common::Enum::NotImplemented`.
+//!   `DisposeLanguageStatusItem` and `GetLanguageStatusItems` default to honest
+//!   empty/absent answers or `Common::Enum::NotImplemented`.
 //! - `RegisterProvider(...) -> Result<u32, Common::Enum>`: registers one
 //!   provider and returns its unique handle; `UnregisterProvider(Handle) ->
 //!   Result<(), Common::Enum>` removes that registration.
@@ -513,8 +513,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		// Other document URIs DTO
 		OtherDocumentsDTO:Value,
-	) -> Result<Option<Value /* Vec<MultiDocumentHighlightDTO> */>,
-		Common::Enum>
+	) -> Result<Option<Value /* Vec<MultiDocumentHighlightDTO> */>, Common::Enum>
 	{
 		let _ = (DocumentURI, PositionDTO, OtherDocumentsDTO);
 
@@ -856,7 +855,8 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		let _ = Handle;
 
 		Err(Common::Enum::NotImplemented {
-			FeatureName:"LanguageFeature::DisposeLanguageStatusItem".to_string(),
+			FeatureName:"LanguageFeature::DisposeLanguageStatusItem"
+				.to_string(),
 		})
 	}
 
@@ -876,7 +876,8 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		let _ = ListenerHandle;
 
 		Err(Common::Enum::NotImplemented {
-			FeatureName:"LanguageFeature::OnDidChangeLanguageStatus".to_string(),
+			FeatureName:"LanguageFeature::OnDidChangeLanguageStatus"
+				.to_string(),
 		})
 	}
 

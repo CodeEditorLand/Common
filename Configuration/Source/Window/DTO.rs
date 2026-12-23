@@ -5,21 +5,20 @@
 //! - `TabInputKind`: tab-input discriminant with fixed `#[repr(u8)]` values
 //!   from `UnknownInput = 0` to `MultiDiffInput = 11`, mirroring
 //!   `extHost.protocol.js`.
-//! - `Tab`, `TabGroup`, `TabGroups`, `TextEditor`, `WindowState`,
-//!   `ColorTheme` and `ColorThemeKind`: serializable shapes for the `window`
-//!   namespace, fields serialised `camelCase`.
+//! - `Tab`, `TabGroup`, `TabGroups`, `TextEditor`, `WindowState`, `ColorTheme`
+//!   and `ColorThemeKind`: serializable shapes for the `window` namespace,
+//!   fields serialised `camelCase`.
 //! - `BrowserTab`, `QuickPickSession` and `InputBoxSession`: serializable
 //!   shapes for the proposed browser-tab surface and the live quick-pick /
 //!   input-box controller sessions.
-//! - `LinkPresentationStatus`, `LinkPresentationData`,
-//!   `LinkPresentationRule`, `ShareProvider`, `ShareableItem` and
-//!   `ProfileContentHandler`: the proposed link-presentation, share-provider
-//!   and profile-content-handler shapes.
+//! - `LinkPresentationStatus`, `LinkPresentationData`, `LinkPresentationRule`,
+//!   `ShareProvider`, `ShareableItem` and `ProfileContentHandler`: the proposed
+//!   link-presentation, share-provider and profile-content-handler shapes.
 //! - `MUST NOT` renumber `TabInputKind` or `ColorThemeKind`: Cocoon reads the
 //!   discriminants as a wire contract (mechanism: `#[repr(u8)]` and fixed
 //!   assignments).
-//! - Refuses an unknown discriminant on deserialization (mechanism: serde
-//!   enum deserialization).
+//! - Refuses an unknown discriminant on deserialization (mechanism: serde enum
+//!   deserialization).
 //!
 //! ## Limits
 //!
@@ -332,7 +331,9 @@ pub struct LinkPresentationStatus {
 }
 
 /// The insertion/deletion counts of a link presentation.
-#[derive(Serialize, Deserialize, Debug, Clone, Copy, Default, PartialEq, Eq)]
+#[derive(
+	Serialize, Deserialize, Debug, Clone, Copy, Default, PartialEq, Eq,
+)]
 #[serde(rename_all = "camelCase")]
 pub struct LinkPresentationChanges {
 	/// The insertion count.

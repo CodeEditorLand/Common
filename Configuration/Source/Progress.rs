@@ -14,13 +14,12 @@
 //!
 //! ## Limits
 //!
-//! - Does not render the progress notification or cancel the task: the host
-//!   and `Sky` own rendering and cancellation.
+//! - Does not render the progress notification or cancel the task: the host and
+//!   `Sky` own rendering and cancellation.
 //! - Does not model `Progress` task callbacks (`report`, `onCancellation`) as
-//!   trait methods; the extension host invokes them through the reverse
-//!   bridge.
-//! - Does not replace the `progress:*` IPC wires or `sky://progress/*`
-//!   events; those carry the same operations across the Wind boundary.
+//!   trait methods; the extension host invokes them through the reverse bridge.
+//! - Does not replace the `progress:*` IPC wires or `sky://progress/*` events;
+//!   those carry the same operations across the Wind boundary.
 //! - Host implementation: Mountain's `Environment/OrphanProvider.rs` keeps
 //!   reports in a process-local map keyed by handle and mirrors them to Sky
 //!   (`sky://progress/start`, `sky://notification/progress-update`,

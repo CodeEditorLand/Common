@@ -9,9 +9,9 @@
 //!   `RegisterNotebookCellStatusBarItemProvider`,
 //!   `RegisterNotebookKernelSourceActionProvider` and
 //!   `CreateRendererMessaging`.
-//! - `GetNotebookDocuments`, `GetNotebookDocument`, `OnDidOpenNotebookDocument`,
-//!   `OnDidChangeNotebookDocument`, `OnDidSaveNotebookDocument`,
-//!   `OnDidCloseNotebookDocument` and
+//! - `GetNotebookDocuments`, `GetNotebookDocument`,
+//!   `OnDidOpenNotebookDocument`, `OnDidChangeNotebookDocument`,
+//!   `OnDidSaveNotebookDocument`, `OnDidCloseNotebookDocument` and
 //!   `OnDidChangeNotebookCellExecutionState`, `SearchInNotebooks`,
 //!   `ExecuteCells` and `CancelCells` are provided methods with honest
 //!   empty/absent defaults or `Common::Enum::NotImplemented`.
@@ -57,11 +57,8 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	) -> Result<Url, Common::Enum>;
 
 	/// Saves the notebook at `URI` and reports whether the save completed.
-	async fn SaveNotebookDocument(
-		&self,
-
-		URI:Url,
-	) -> Result<bool, Common::Enum>;
+	async fn SaveNotebookDocument(&self, URI:Url)
+	-> Result<bool, Common::Enum>;
 
 	/// Applies a batch of notebook document changes.
 	async fn ApplyNotebookDocumentChanges(
@@ -248,7 +245,8 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		OtherViewTypeFileTargets:Value,
 	) -> Result<Value, Common::Enum> {
-		let _ = (Handle, TextQuery, ViewTypeFileTargets, OtherViewTypeFileTargets);
+		let _ =
+			(Handle, TextQuery, ViewTypeFileTargets, OtherViewTypeFileTargets);
 
 		Err(Common::Enum::NotImplemented {
 			FeatureName:"Notebook::SearchInNotebooks".to_string(),

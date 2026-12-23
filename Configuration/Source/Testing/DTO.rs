@@ -5,13 +5,13 @@
 //! - `TestRunProfileKind`, `TestResultState`: fixed discriminant enums
 //!   mirroring VS Code's test enums.
 //! - `TestItem`, `TestRunRequest`, `TestMessage`, `TestMessageStackFrame` and
-//!   `TestCoverageCount`: serializable shapes for the `tests` namespace,
-//!   fields serialised `camelCase`.
+//!   `TestCoverageCount`: serializable shapes for the `tests` namespace, fields
+//!   serialised `camelCase`.
 //! - `TestRun`: one running or finished test run.
 //! - `MUST NOT` renumber the enums: Cocoon reads the discriminants as a wire
 //!   contract (mechanism: `#[repr(u8)]` and fixed assignments).
-//! - Refuses an unknown discriminant on deserialization (mechanism: serde
-//!   enum deserialization).
+//! - Refuses an unknown discriminant on deserialization (mechanism: serde enum
+//!   deserialization).
 //!
 //! ## Limits
 //!
@@ -131,7 +131,9 @@ pub struct TestMessageStackFrame {
 }
 
 /// A test coverage count.
-#[derive(Serialize, Deserialize, Debug, Clone, Copy, Default, PartialEq, Eq)]
+#[derive(
+	Serialize, Deserialize, Debug, Clone, Copy, Default, PartialEq, Eq,
+)]
 #[serde(rename_all = "camelCase")]
 pub struct TestCoverageCount {
 	/// The covered count.

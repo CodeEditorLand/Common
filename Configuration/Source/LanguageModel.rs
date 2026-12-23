@@ -28,8 +28,8 @@
 //! - Does not deliver event payloads itself: the `OnDidChange*` subscriptions
 //!   record a listener handle (Mountain records it in the reserved
 //!   `SubscriptionProvider` registry, which is bookkeeping only) and delivery
-//!   is out-of-band through the Cocoon reverse notifications sent by
-//!   Mountain's `MainThreadLanguageModels` refresh helpers
+//!   is out-of-band through the Cocoon reverse notifications sent by Mountain's
+//!   `MainThreadLanguageModels` refresh helpers
 //!   (`ExtHostChatProvider$onChatModelsChange`,
 //!   `ExtHostEmbeddings$acceptEmbeddingModels`).
 //! - Does not validate tool schemas or MCP server definitions.
@@ -149,7 +149,8 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		let _ = (ProviderHandle, SideCarIdentifier);
 
 		Err(Common::Enum::NotImplemented {
-			FeatureName:"LanguageModel::RegisterIgnoredFileProvider".to_string(),
+			FeatureName:"LanguageModel::RegisterIgnoredFileProvider"
+				.to_string(),
 		})
 	}
 
@@ -182,11 +183,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 	/// Reports whether `URI` is ignored by the registered ignored-file
 	/// providers.
-	async fn IsFileIgnored(
-		&self,
-
-		URI:Url,
-	) -> Result<bool, Common::Enum> {
+	async fn IsFileIgnored(&self, URI:Url) -> Result<bool, Common::Enum> {
 		let _ = URI;
 
 		Ok(false)

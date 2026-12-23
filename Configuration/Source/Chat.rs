@@ -12,22 +12,22 @@
 //!   `RegisterChatSkillProvider`, `RegisterChatHookProvider`,
 //!   `RegisterChatParticipantDetectionProvider`,
 //!   `RegisterChatSessionCustomizationProvider`,
-//!   `RegisterChatSessionItemController`, `RegisterChatWorkspaceContextProvider`,
-//!   `RegisterChatAttachContextProvider`, `RegisterChatExplicitContextProvider`,
-//!   `RegisterChatTabContextProvider`, `UnregisterChatContextProvider`,
-//!   `RegisterMappedEditsProvider`, `RegisterMappedEditsProvider2`,
-//!   `RegisterRemoteAgentHost`, `CreateChatStatusItem`,
-//!   `UpdateChatStatusItem`, `DisposeChatStatusItem` and `UpdateChatQuotas`)
-//!   is declared with honest defaults returning `Common::Enum::NotImplemented`.
+//!   `RegisterChatSessionItemController`,
+//!   `RegisterChatWorkspaceContextProvider`,
+//!   `RegisterChatAttachContextProvider`,
+//!   `RegisterChatExplicitContextProvider`, `RegisterChatTabContextProvider`,
+//!   `UnregisterChatContextProvider`, `RegisterMappedEditsProvider`,
+//!   `RegisterMappedEditsProvider2`, `RegisterRemoteAgentHost`,
+//!   `CreateChatStatusItem`, `UpdateChatStatusItem`, `DisposeChatStatusItem`
+//!   and `UpdateChatQuotas`) is declared with honest defaults returning
+//!   `Common::Enum::NotImplemented`.
 //! - `GetCustomAgents`, `GetInstructions`, `GetSkills`, `GetSlashCommands`,
 //!   `GetHooks` and `GetPlugins` default to an empty list.
-//! - `MUST` identify a participant or provider by its string identifier and
-//!   the handle the extension host assigned (mechanism: shared parameter
-//!   types).
-//! - `MUST` carry request/response payloads as opaque `Value`s because the
-//!   chat protocol has many part kinds (mechanism: `Value` parameters).
-//! - Refuses a failed chat operation with `Common::Enum` (mechanism:
-//!   `Result`).
+//! - `MUST` identify a participant or provider by its string identifier and the
+//!   handle the extension host assigned (mechanism: shared parameter types).
+//! - `MUST` carry request/response payloads as opaque `Value`s because the chat
+//!   protocol has many part kinds (mechanism: `Value` parameters).
+//! - Refuses a failed chat operation with `Common::Enum` (mechanism: `Result`).
 //!
 //! ## Limits
 //!
@@ -35,8 +35,8 @@
 //!   registration, resource getter and `OnDid*` defaults over the MainThread
 //!   chat and service registries; the defaults above remain the contract for an
 //!   environment without that provider.
-//! - Does not run language models, own chat history or stream tokens: the
-//!   host and `LanguageModel` own model execution.
+//! - Does not run language models, own chat history or stream tokens: the host
+//!   and `LanguageModel` own model execution.
 //! - Does not deliver event payloads itself: the `OnDid*` subscriptions record
 //!   a listener handle (Mountain records it in the reserved
 //!   `SubscriptionProvider` registry, which is bookkeeping only) and delivery
@@ -280,7 +280,8 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		let _ = (ProviderID, ProviderHandle, SideCarIdentifier);
 
 		Err(Common::Enum::NotImplemented {
-			FeatureName:"Chat::RegisterChatWorkspaceContextProvider".to_string(),
+			FeatureName:"Chat::RegisterChatWorkspaceContextProvider"
+				.to_string(),
 		})
 	}
 
@@ -468,9 +469,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	}
 
 	/// Returns every skill resource.
-	async fn GetSkills(
-		&self,
-	) -> Result<Vec<DTO::ChatSkill>, Common::Enum> {
+	async fn GetSkills(&self) -> Result<Vec<DTO::ChatSkill>, Common::Enum> {
 		Ok(Vec::new())
 	}
 
@@ -482,16 +481,12 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	}
 
 	/// Returns every hook configuration resource.
-	async fn GetHooks(
-		&self,
-	) -> Result<Vec<DTO::ChatHook>, Common::Enum> {
+	async fn GetHooks(&self) -> Result<Vec<DTO::ChatHook>, Common::Enum> {
 		Ok(Vec::new())
 	}
 
 	/// Returns every installed agent plugin.
-	async fn GetPlugins(
-		&self,
-	) -> Result<Vec<DTO::ChatPlugin>, Common::Enum> {
+	async fn GetPlugins(&self) -> Result<Vec<DTO::ChatPlugin>, Common::Enum> {
 		Ok(Vec::new())
 	}
 

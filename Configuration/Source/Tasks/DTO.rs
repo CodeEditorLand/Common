@@ -5,13 +5,13 @@
 //! - `TaskScope`, `TaskRevealKind`, `TaskPanelKind` and `TaskRunOn`: fixed
 //!   discriminant enums mirroring VS Code's `TaskScope`, `TaskRevealKind`,
 //!   `TaskPanelKind` and `TaskRunOn`.
-//! - `Task`, `TaskExecution` and `TaskPresentationOptions`: serializable
-//!   shapes for the `tasks` namespace, fields serialised `camelCase`.
+//! - `Task`, `TaskExecution` and `TaskPresentationOptions`: serializable shapes
+//!   for the `tasks` namespace, fields serialised `camelCase`.
 //! - `TaskProcess`: the process descriptor carried by task-process events.
 //! - `MUST NOT` renumber the enums: Cocoon reads the discriminants as a wire
 //!   contract (mechanism: `#[repr(u8)]` and fixed assignments).
-//! - Refuses an unknown discriminant on deserialization (mechanism: serde
-//!   enum deserialization).
+//! - Refuses an unknown discriminant on deserialization (mechanism: serde enum
+//!   deserialization).
 //!
 //! ## Limits
 //!

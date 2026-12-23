@@ -5,8 +5,8 @@
 //! - `Fn(DocumentURI, RangeDTO, ContextDTO) -> Action::Struct<...>`: create an
 //!   effect that requests inline edits for a document range and context from
 //!   `Registry::Trait`, resolving to `Option<Value>`.
-//! - `MUST NOT` validate the range or context locally; the effect forwards
-//!   them to `Registry::ProvideInlineEdits`.
+//! - `MUST NOT` validate the range or context locally; the effect forwards them
+//!   to `Registry::ProvideInlineEdits`.
 //!
 //! ## Limits
 //!

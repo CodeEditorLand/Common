@@ -6,9 +6,9 @@
 //!   surface: machine/session identity, app metadata, clipboard, shell,
 //!   telemetry state, remote name, UI kind, log level and external URI
 //!   operations.
-//! - `OnDidChangeShell`, `OnDidChangeTelemetryEnabled`,
-//!   `OnDidChangeLogLevel` and `OnDidChangeRemoteName` are provided
-//!   subscriptions defaulting to `Common::Enum::NotImplemented`.
+//! - `OnDidChangeShell`, `OnDidChangeTelemetryEnabled`, `OnDidChangeLogLevel`
+//!   and `OnDidChangeRemoteName` are provided subscriptions defaulting to
+//!   `Common::Enum::NotImplemented`.
 //! - `MUST` return the host's stable machine and session identifiers
 //!   (mechanism: `GetMachineID` / `GetSessionID`).
 //! - `MUST` return `Ok(None)` when no remote authority or shell is known

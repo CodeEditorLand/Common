@@ -8,8 +8,8 @@
 //! - `Token`: one dense, offset-free token (`Length`, `Foreground` index into
 //!   `Result::ColorMap`, and `FontStyle` bitmask), fields serialised
 //!   `camelCase`.
-//! - `Struct`: the `languages.computeFullSyntaxHighlighting` result
-//!   (`Tokens` plus `ColorMap`), fields serialised `camelCase`.
+//! - `Struct`: the `languages.computeFullSyntaxHighlighting` result (`Tokens`
+//!   plus `ColorMap`), fields serialised `camelCase`.
 //! - `MUST NOT` renumber `SyntaxHighlightingTokenFontStyle`: Cocoon reads the
 //!   values as a wire contract (mechanism: fixed assignments).
 //!
@@ -41,7 +41,9 @@ pub enum SyntaxHighlightingTokenFontStyle {
 }
 
 /// One colored run of characters.
-#[derive(Serialize, Deserialize, Debug, Clone, Copy, Default, PartialEq, Eq)]
+#[derive(
+	Serialize, Deserialize, Debug, Clone, Copy, Default, PartialEq, Eq,
+)]
 #[serde(rename_all = "camelCase")]
 pub struct Token {
 	/// The number of characters the token spans.

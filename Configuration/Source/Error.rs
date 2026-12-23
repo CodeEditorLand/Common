@@ -28,14 +28,14 @@ pub mod Common {
 	//!   OperationContext: &str) -> Self`: maps `NotFound`, `PermissionDenied`
 	//!   and `AlreadyExists` to their dedicated filesystem variants and every
 	//!   other `ErrorKind` to `FileSystemIO`.
-//! - `From<serde_json::Error>` produces `SerializationError`;
-//!   `From<tauri::Error>` produces `UserInterfaceInteraction`;
-//!   `From<url::ParseError>` and `From<uuid::Error>` produce
-//!   `InvalidArgument`; `From<std::string::FromUtf8Error>` produces
-//!   `SerializationError`.
-//! - `Enum::IsNotImplemented(&self) -> bool` reports whether the value is the
-//!   honest `NotImplemented` refusal, so a caller can branch without
-//!   matching the variant's payload.
+	//! - `From<serde_json::Error>` produces `SerializationError`;
+	//!   `From<tauri::Error>` produces `UserInterfaceInteraction`;
+	//!   `From<url::ParseError>` and `From<uuid::Error>` produce
+	//!   `InvalidArgument`; `From<std::string::FromUtf8Error>` produces
+	//!   `SerializationError`.
+	//! - `Enum::IsNotImplemented(&self) -> bool` reports whether the value is
+	//!   the honest `NotImplemented` refusal, so a caller can branch without
+	//!   matching the variant's payload.
 	//! - `Enum::NotImplemented { FeatureName }` is the honest refusal for a
 	//!   feature this build does not provide; its `Display` names the feature
 	//!   and states that the lane-owned Element that owns it must provide the

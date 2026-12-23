@@ -2,11 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - `Trait: Environment::Trait + Send + Sync` declares the
-//!   `workspace.fs` / `registerFileSystemProvider` surface:
-//!   `RegisterFileSystemProvider`, `UnregisterFileSystemProvider`,
-//!   `ReadFile`, `WriteFile`, `Stat`, `ReadDirectory`, `CreateDirectory`,
-//!   `Delete`, `Rename` and `Copy`.
+//! - `Trait: Environment::Trait + Send + Sync` declares the `workspace.fs` /
+//!   `registerFileSystemProvider` surface: `RegisterFileSystemProvider`,
+//!   `UnregisterFileSystemProvider`, `ReadFile`, `WriteFile`, `Stat`,
+//!   `ReadDirectory`, `CreateDirectory`, `Delete`, `Rename` and `Copy`.
 //! - `MUST` address a provider resource by its `Url`, never by a local
 //!   `PathBuf`: a provider may serve a non-`file` scheme (mechanism: `Url`
 //!   parameter type).
@@ -19,12 +18,12 @@
 //!
 //! - Does not own the provider's backing store or validate its scheme: the
 //!   registered provider owns both.
-//! - Does not model provider events (`onDidChangeFileSystemProviderRegistrations`,
+//! - Does not model provider events
+//!   (`onDidChangeFileSystemProviderRegistrations`,
 //!   `onDidChangeFileSystemProviderCapabilities`); those cross the Sky event
 //!   channel.
 //! - Does not replace `Reader`/`Writer`/`Watcher`: those are the host-local
-//!   filesystem contracts; this is the extension-contributed provider
-//!   contract.
+//!   filesystem contracts; this is the extension-contributed provider contract.
 
 use async_trait::async_trait;
 use serde_json::Value;
@@ -85,13 +84,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	async fn CreateDirectory(&self, URI:Url) -> Result<(), Common::Enum>;
 
 	/// Deletes the resource at `URI`.
-	async fn Delete(
-		&self,
-
-		URI:Url,
-
-		Options:Value,
-	) -> Result<(), Common::Enum>;
+	async fn Delete(&self, URI:Url, Options:Value) -> Result<(), Common::Enum>;
 
 	/// Renames `Source` to `Target`.
 	async fn Rename(

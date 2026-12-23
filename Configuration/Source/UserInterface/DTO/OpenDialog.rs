@@ -3,14 +3,13 @@
 //! ## Contract
 //!
 //! - `Struct` flattens the shared `Dialog::Struct` base into `Base` and adds
-//!   `CanSelectMany`, `CanSelectFolders`, `CanSelectFiles`, `OpenLabel`
-//!   (the ext-host `openLabel` button label) and `Properties` (the
-//!   Electron-style property strings such as `openDirectory` and
-//!   `multiSelections` sent by the workbench-originated dialog path).
+//!   `CanSelectMany`, `CanSelectFolders`, `CanSelectFiles`, `OpenLabel` (the
+//!   ext-host `openLabel` button label) and `Properties` (the Electron-style
+//!   property strings such as `openDirectory` and `multiSelections` sent by the
+//!   workbench-originated dialog path).
 //! - `MUST` serialize the three flags, `OpenLabel` and `Properties` `camelCase`
-//!   and omit each when it is `None` (mechanism:
-//!   `#[serde(rename_all = "camelCase")]` and
-//!   `#[serde(skip_serializing_if = "Option::is_none")]`).
+//!   and omit each when it is `None` (mechanism: `#[serde(rename_all =
+//!   "camelCase")]` and `#[serde(skip_serializing_if = "Option::is_none")]`).
 //! - `MUST` place the base fields at the top level, not nested under `Base`
 //!   (mechanism: `#[serde(flatten)]`).
 //!

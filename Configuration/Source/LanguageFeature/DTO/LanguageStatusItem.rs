@@ -3,22 +3,22 @@
 //! ## Contract
 //!
 //! - `LanguageStatusSeverity`: fixed discriminant enum mirroring VS Code's
-//!   `LanguageStatusSeverity` (`Information = 0`, `Warning = 1`,
-//!   `Error = 2`).
-//! - `Struct`: the serializable state of one `languages.createLanguageStatusItem`
-//!   item (`ID`, optional `Name`, `Selector`, `Severity`, `Text`, optional
-//!   `Detail`, `Busy`, optional `Command` and optional
-//!   `AccessibilityInformation`), fields serialised `camelCase`.
+//!   `LanguageStatusSeverity` (`Information = 0`, `Warning = 1`, `Error = 2`).
+//! - `Struct`: the serializable state of one
+//!   `languages.createLanguageStatusItem` item (`ID`, optional `Name`,
+//!   `Selector`, `Severity`, `Text`, optional `Detail`, `Busy`, optional
+//!   `Command` and optional `AccessibilityInformation`), fields serialised
+//!   `camelCase`.
 //! - `MUST NOT` renumber `LanguageStatusSeverity`: Cocoon reads the
 //!   discriminant as a wire contract (mechanism: `#[repr(u8)]` and fixed
 //!   assignments).
-//! - Refuses an unknown discriminant on deserialization (mechanism: serde
-//!   enum deserialization).
+//! - Refuses an unknown discriminant on deserialization (mechanism: serde enum
+//!   deserialization).
 //!
 //! ## Limits
 //!
-//! - Does not validate the selector, command or accessibility information:
-//!   they stay opaque `Value`s because each has its own shape.
+//! - Does not validate the selector, command or accessibility information: they
+//!   stay opaque `Value`s because each has its own shape.
 
 use serde::{Deserialize, Serialize};
 use serde_json::Value;

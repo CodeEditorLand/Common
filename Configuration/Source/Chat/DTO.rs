@@ -2,22 +2,22 @@
 //!
 //! ## Contract
 //!
-//! - `ChatSessionStatus` and `ChatCopyKind`: fixed discriminant enums
-//!   mirroring VS Code's chat enums.
+//! - `ChatSessionStatus` and `ChatCopyKind`: fixed discriminant enums mirroring
+//!   VS Code's chat enums.
 //! - `ChatParticipant`, `ChatSessionItem`, `ChatSession`, `ChatRequest`,
 //!   `ChatResponse` and `ChatDebugEvent`: serializable shapes for the `chat`
 //!   namespace, fields serialised `camelCase`.
 //! - `ChatResource`, `ChatCustomAgent`, `ChatInstruction`, `ChatSkill`,
-//!   `ChatSlashCommand`, `ChatHook` and `ChatPlugin`: the chat-resource
-//!   shapes returned by the `chat.get*` queries.
+//!   `ChatSlashCommand`, `ChatHook` and `ChatPlugin`: the chat-resource shapes
+//!   returned by the `chat.get*` queries.
 //! - `ChatQuotaSnapshot`, `ChatRateLimitSnapshot`, `ChatQuotaSnapshots`,
 //!   `ChatStatusItem`, `RemoteAgentHost`, `ChatMappedEditsRequest` and
 //!   `ChatMappedEditsResult`: the quota, status-item, remote-agent-host and
 //!   mapped-edits shapes.
 //! - `MUST NOT` renumber the enums: Cocoon reads the discriminants as a wire
 //!   contract (mechanism: `#[repr(u8)]` and fixed assignments).
-//! - Refuses an unknown discriminant on deserialization (mechanism: serde
-//!   enum deserialization).
+//! - Refuses an unknown discriminant on deserialization (mechanism: serde enum
+//!   deserialization).
 //!
 //! ## Limits
 //!
@@ -451,7 +451,8 @@ pub struct RemoteAgentHost {
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct ChatMappedEditsRequest {
-	/// The code blocks to map, each `{ code, resource, markdownBeforeBlock? }`.
+	/// The code blocks to map, each `{ code, resource, markdownBeforeBlock?
+	/// }`.
 	pub CodeBlocks:Vec<Value>,
 
 	/// The optional location hint.

@@ -14,8 +14,8 @@
 //! - Refuses a failed scan or lookup with `Common::Enum` (mechanism: `Result`).
 //! - `ActivateExtension`, `DeactivateExtension`, `InstallExtension`,
 //!   `UninstallExtension` and `SetExtensionEnabled` default to an honest
-//!   `Common::Enum::NotImplemented` refusal; `GetExtensionManifest` defaults
-//!   to `Ok(None)` and `GetAllExtensions` defaults to an empty list.
+//!   `Common::Enum::NotImplemented` refusal; `GetExtensionManifest` defaults to
+//!   `Ok(None)` and `GetAllExtensions` defaults to an empty list.
 //!
 //! ## Limits
 //!

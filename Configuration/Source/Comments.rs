@@ -10,11 +10,10 @@
 //!   `OnDidChangeCommentThreads` and `OnDidChangeActiveCommentThread` are
 //!   provided methods with honest empty defaults or
 //!   `Common::Enum::NotImplemented`.
-//! - `MUST` allocate controller and thread handles in the host and return
-//!   them: each handle is an output, not an input (mechanism:
-//!   `Result<u32, _>`).
-//! - `MUST` carry thread ranges and comments as DTO values so a caller does
-//!   not depend on a concrete comment model (mechanism: `Value` parameters).
+//! - `MUST` allocate controller and thread handles in the host and return them:
+//!   each handle is an output, not an input (mechanism: `Result<u32, _>`).
+//! - `MUST` carry thread ranges and comments as DTO values so a caller does not
+//!   depend on a concrete comment model (mechanism: `Value` parameters).
 //! - Refuses a failed comment operation with `Common::Enum` (mechanism:
 //!   `Result`).
 //!
@@ -24,8 +23,8 @@
 //!   `GetCommentThreads`, `SetCommentThreadCollapsibleState` and `OnDid*`
 //!   defaults over the comment controller/thread registries; the defaults above
 //!   remain the contract for an environment without that provider.
-//! - Does not render comment threads or resolve comment anchors: the
-//!   workbench and the extension host own rendering and tracking.
+//! - Does not render comment threads or resolve comment anchors: the workbench
+//!   and the extension host own rendering and tracking.
 //! - Does not deliver event payloads itself: the `OnDidChange*` subscriptions
 //!   record a listener handle (Mountain records it in the reserved
 //!   `SubscriptionProvider` registry, which is bookkeeping only) and delivery
@@ -124,7 +123,8 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		let _ = (ThreadHandle, State);
 
 		Err(Common::Enum::NotImplemented {
-			FeatureName:"Comments::SetCommentThreadCollapsibleState".to_string(),
+			FeatureName:"Comments::SetCommentThreadCollapsibleState"
+				.to_string(),
 		})
 	}
 

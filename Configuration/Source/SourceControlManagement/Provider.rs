@@ -12,10 +12,10 @@
 //!   Common::Enum>`: applies the `DTO::GroupUpdate` state to one group.
 //! - `RegisterInputBox(ProviderHandle, InputBoxData) -> Result<(),
 //!   Common::Enum>`: sets the `DTO::InputBox` state for the provider.
-//! - `GetSourceControls`, `SetActiveProvider` and
-//!   `RegisterQuickDiffProvider` are provided methods defaulting to an empty
-//!   list or `Common::Enum::NotImplemented` so an implementation that does not
-//!   wire the extended SCM surface still satisfies the contract.
+//! - `GetSourceControls`, `SetActiveProvider` and `RegisterQuickDiffProvider`
+//!   are provided methods defaulting to an empty list or
+//!   `Common::Enum::NotImplemented` so an implementation that does not wire the
+//!   extended SCM surface still satisfies the contract.
 //! - `GetSourceControlGroups`, `GetSourceControlResources`,
 //!   `GetQuickDiffProviders`, `UnregisterQuickDiffProvider`,
 //!   `OnDidChangeSourceControlInputBox` and

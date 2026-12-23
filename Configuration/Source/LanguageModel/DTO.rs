@@ -10,10 +10,10 @@
 //!   shapes for the `lm` namespace, fields serialised `camelCase`.
 //! - `LanguageModelToolInformation`, `LanguageModelToolDefinition` and
 //!   `LanguageModelProxy`: the tool-description and model-proxy shapes.
-//! - `MUST NOT` renumber the role enum: Cocoon reads the discriminant as a
-//!   wire contract (mechanism: `#[repr(u8)]` and fixed assignments).
-//! - Refuses an unknown discriminant on deserialization (mechanism: serde
-//!   enum deserialization).
+//! - `MUST NOT` renumber the role enum: Cocoon reads the discriminant as a wire
+//!   contract (mechanism: `#[repr(u8)]` and fixed assignments).
+//! - Refuses an unknown discriminant on deserialization (mechanism: serde enum
+//!   deserialization).
 //!
 //! ## Limits
 //!

@@ -4,28 +4,26 @@
 //!
 //! - `Trait: Environment::Trait + Send + Sync` declares the
 //!   `window.registerUriHandler`, `window.registerExternalUriOpener` and
-//!   `env.openExternal`/`env.asExternalUri` surface:
-//!   `RegisterUriHandler`, `UnregisterUriHandler`,
-//!   `RegisterExternalUriOpener`, `UnregisterExternalUriOpener`,
-//!   `OpenExternal` and `AsExternalUri`.
+//!   `env.openExternal`/`env.asExternalUri` surface: `RegisterUriHandler`,
+//!   `UnregisterUriHandler`, `RegisterExternalUriOpener`,
+//!   `UnregisterExternalUriOpener`, `OpenExternal` and `AsExternalUri`.
 //! - `MUST` return `Ok(false)` for an external open the host refused
 //!   (mechanism: `Result<bool, Common::Enum>`).
 //! - `MUST` allocate handler handles in the host and return them (mechanism:
 //!   `Result<u32, _>`).
-//! - Refuses a failed URI operation with `Common::Enum` (mechanism:
-//!   `Result`).
+//! - Refuses a failed URI operation with `Common::Enum` (mechanism: `Result`).
 //!
 //! ## Limits
 //!
-//! - Does not parse URI handler payloads or choose an external opener: the
-//!   host and the workbench own routing.
-//! - Does not model `onDidReceiveUriHandler` events; those cross the Sky
-//!   event channel.
+//! - Does not parse URI handler payloads or choose an external opener: the host
+//!   and the workbench own routing.
+//! - Does not model `onDidReceiveUriHandler` events; those cross the Sky event
+//!   channel.
 //! - Does not cover contributed URI opener metadata beyond registration.
-//! - Host implementation: Mountain's `Environment/OrphanProvider.rs` stores
-//!   URI handlers and external openers in
-//!   `Feature.MainThread.Services.UriOpeners` and delegates
-//!   `OpenExternal`/`AsExternalUri` to `Environment::Values::Trait`.
+//! - Host implementation: Mountain's `Environment/OrphanProvider.rs` stores URI
+//!   handlers and external openers in `Feature.MainThread.Services.UriOpeners`
+//!   and delegates `OpenExternal`/`AsExternalUri` to
+//!   `Environment::Values::Trait`.
 
 use async_trait::async_trait;
 use serde_json::Value;

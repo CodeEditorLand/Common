@@ -28,8 +28,8 @@
 //!   `GetTextDocuments`, `GetWorkSpaceFolder`, `AsRelativePath`,
 //!   `IsResourceTrusted`, `FindTextInFiles`, `CreateFileSystemWatcher`,
 //!   `OpenTunnel`, `GetTunnels`, `UpdateWorkspaceFolders` and the
-//!   `Register*Provider` family) is declared with honest defaults: absent
-//!   reads return `Ok(None)`/`Ok(Vec::new())` and unwired operations return
+//!   `Register*Provider` family) is declared with honest defaults: absent reads
+//!   return `Ok(None)`/`Ok(Vec::new())` and unwired operations return
 //!   `Common::Enum::NotImplemented`.
 //! - The typed and proposed workspace surface (`GetWorkSpaceFolders`,
 //!   `ResolveWorkSpaceFolder`, `GetTextDiff`, `GetRemoteExecServer`, `Decode`,
@@ -227,11 +227,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	///
 	/// Defaults to an honest `NotImplemented` refusal when the implementation
 	/// does not wire per-resource trust.
-	async fn IsResourceTrusted(
-		&self,
-
-		URI:Url,
-	) -> Result<bool, Common::Enum> {
+	async fn IsResourceTrusted(&self, URI:Url) -> Result<bool, Common::Enum> {
 		let _ = URI;
 
 		Err(Common::Enum::NotImplemented {
@@ -283,11 +279,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	///
 	/// Defaults to an honest `NotImplemented` refusal when the implementation
 	/// does not wire tunnels.
-	async fn OpenTunnel(
-		&self,
-
-		Options:Value,
-	) -> Result<Value, Common::Enum> {
+	async fn OpenTunnel(&self, Options:Value) -> Result<Value, Common::Enum> {
 		let _ = Options;
 
 		Err(Common::Enum::NotImplemented {
@@ -406,7 +398,8 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		let _ = (AuthorityPrefix, ProviderHandle, SideCarIdentifier);
 
 		Err(Common::Enum::NotImplemented {
-			FeatureName:"Workspace::RegisterRemoteAuthorityResolver".to_string(),
+			FeatureName:"Workspace::RegisterRemoteAuthorityResolver"
+				.to_string(),
 		})
 	}
 
@@ -585,11 +578,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 			.GetWorkSpaceFoldersInfo()
 			.await?
 			.into_iter()
-			.map(|(URI, Name, Index)| DTO::WorkspaceFolder {
-				URI,
-				Name,
-				Index,
-			})
+			.map(|(URI, Name, Index)| DTO::WorkspaceFolder { URI, Name, Index })
 			.collect())
 	}
 
@@ -601,14 +590,9 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		URI:Url,
 	) -> Result<Option<DTO::WorkspaceFolder>, Common::Enum> {
-		Ok(self
-			.GetWorkSpaceFolderInfo(URI)
-			.await?
-			.map(|(URI, Name, Index)| DTO::WorkspaceFolder {
-				URI,
-				Name,
-				Index,
-			}))
+		Ok(self.GetWorkSpaceFolderInfo(URI).await?.map(|(URI, Name, Index)| {
+			DTO::WorkspaceFolder { URI, Name, Index }
+		}))
 	}
 
 	/// Computes the line- and character-level diff between two documents.

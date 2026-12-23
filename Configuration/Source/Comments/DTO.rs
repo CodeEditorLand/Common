@@ -2,18 +2,18 @@
 //!
 //! ## Contract
 //!
-//! - `CommentMode`, `CommentThreadState`,
-//!   `CommentThreadCollapsibleState` and `CommentThreadApplicability`:
-//!   fixed discriminant enums mirroring VS Code's comment enums.
+//! - `CommentMode`, `CommentThreadState`, `CommentThreadCollapsibleState` and
+//!   `CommentThreadApplicability`: fixed discriminant enums mirroring VS Code's
+//!   comment enums.
 //! - `CommentAuthorInformation`, `Comment`, `CommentThread` and
-//!   `CommentThreadUpdate`: serializable shapes for the `comments`
-//!   namespace, fields serialised `camelCase`.
+//!   `CommentThreadUpdate`: serializable shapes for the `comments` namespace,
+//!   fields serialised `camelCase`.
 //! - `CommentThreadChangeEvent`: the added, removed and changed threads of one
 //!   `comments.onDidChangeCommentThreads` notification.
 //! - `MUST NOT` renumber the enums: Cocoon reads the discriminants as a wire
 //!   contract (mechanism: `#[repr(u8)]` and fixed assignments).
-//! - Refuses an unknown discriminant on deserialization (mechanism: serde
-//!   enum deserialization).
+//! - Refuses an unknown discriminant on deserialization (mechanism: serde enum
+//!   deserialization).
 //!
 //! ## Limits
 //!

@@ -15,19 +15,19 @@
 //!   panel's HTML content.
 //! - `PostMessageToWebview(Handle, Message) -> Result<bool, Common::Enum>`:
 //!   posts a JSON message to the content script; `Ok(true)` when posted.
-//! - `RegisterWebviewPanelSerializer` accepts the ext-host serializer
-//!   `Options` (`Option<Value>`, passed through unvalidated), and
+//! - `RegisterWebviewPanelSerializer` accepts the ext-host serializer `Options`
+//!   (`Option<Value>`, passed through unvalidated), and
 //!   `RegisterWebviewViewProvider` accepts its view `Options`;
 //!   `RegisterWebviewPanelSerializer`, `RegisterWebviewViewProvider` and
 //!   `UnregisterWebviewViewProvider` default to an honest
 //!   `Common::Enum::NotImplemented` refusal so an implementation that does not
 //!   wire the webview-provider families still satisfies the contract.
 //! - `UnregisterWebviewPanelSerializer`, `SetWebviewPaused`,
-//!   `SetWebviewOffline`, `SetWebviewCluster`,
-//!   `RegisterWebviewCustomProtocol`, `UnregisterWebviewCustomProtocol`,
-//!   `GetWebviewRuntime`, `GetWebviewClusters` and `MigrateWebviewSession`
-//!   default to `NotImplemented`; an implementation that owns the webview
-//!   runtime state overrides them.
+//!   `SetWebviewOffline`, `SetWebviewCluster`, `RegisterWebviewCustomProtocol`,
+//!   `UnregisterWebviewCustomProtocol`, `GetWebviewRuntime`,
+//!   `GetWebviewClusters` and `MigrateWebviewSession` default to
+//!   `NotImplemented`; an implementation that owns the webview runtime state
+//!   overrides them.
 //! - `MUST` address an existing panel by the `Handle` returned from
 //!   `CreateWebviewPanel` (mechanism: the `Handle` argument of every other
 //!   method).
@@ -38,9 +38,9 @@
 //! - Does not model the DTO shapes: `ExtensionDataValue`, `ShowOptionsValue`,
 //!   `PanelOptionsValue`, `OptionsValue` and `Message` are opaque `Value`s.
 //! - Does not say what a stale `Handle` does: the provider decides the error.
-//! - Does not require a screenshot/thumbnail method: the host UI framework
-//!   owns native capture, and a provider without a capture API reports it as a
-//!   limit rather than a fake result.
+//! - Does not require a screenshot/thumbnail method: the host UI framework owns
+//!   native capture, and a provider without a capture API reports it as a limit
+//!   rather than a fake result.
 //!
 //! Because: the host owns the UI framework (Tauri, Electron) and the extension
 //! host owns the content, so one contract is the seam.

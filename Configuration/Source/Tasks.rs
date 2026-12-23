@@ -14,8 +14,7 @@
 //! - `MUST` identify a running task by the execution identifier the host
 //!   returned from `ExecuteTask` (mechanism: `TerminateTask` takes that
 //!   identifier).
-//! - Refuses a failed task operation with `Common::Enum` (mechanism:
-//!   `Result`).
+//! - Refuses a failed task operation with `Common::Enum` (mechanism: `Result`).
 //!
 //! ## Limits
 //!
@@ -71,11 +70,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	) -> Result<Vec<Value>, Common::Enum>;
 
 	/// Executes a task and returns a `DTO::TaskExecution` value.
-	async fn ExecuteTask(
-		&self,
-
-		Task:Value,
-	) -> Result<Value, Common::Enum>;
+	async fn ExecuteTask(&self, Task:Value) -> Result<Value, Common::Enum>;
 
 	/// Terminates the running task identified by `TaskExecutionID`.
 	async fn TerminateTask(
@@ -85,8 +80,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	) -> Result<(), Common::Enum>;
 
 	/// Returns every currently running task execution.
-	async fn GetTaskExecutions(&self)
-	-> Result<Vec<Value>, Common::Enum>;
+	async fn GetTaskExecutions(&self) -> Result<Vec<Value>, Common::Enum>;
 
 	/// Returns the task execution identified by `TaskExecutionID`, or `None`.
 	async fn GetTaskExecution(
