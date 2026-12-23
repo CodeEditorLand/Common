@@ -39,15 +39,14 @@ macro_rules! DefineSkyEvents {
 DefineSkyEvents! {
 
 	// Provenance note: `SkyChannels.ts` `EmittedFrom` is a syntactic scan of
-	// every `.emit("sky://...")` site. The retained legacy, unreachable typed
-	// gRPC handlers under
+	// every `.emit("sky://...")` site plus resolved helper callers. The legacy,
+	// unreachable typed gRPC handlers under
 	// `Element/Mountain/Configuration/Source/RPC/CocoonService/` (`Auth`,
 	// `Debug`, `FileSystem`, `Output`, `SCM`, `Task`, `Terminal`, `TreeView`,
-	// `Window`, `Workspace`) are still scanned, so their files appear there
-	// even though no live RPC reaches them (`Vine.proto`'s
-	// `CocoonService` exposes only the four generic RPCs). The wire table below
-	// is unaffected; a channel emitted only by a legacy handler has no live
-	// emitter (see the Task section).
+	// `Window`, `Workspace`) carry `//! ## Legacy` and are excluded from that
+	// scan (`Vine.proto`'s `CocoonService` exposes only the four generic RPCs).
+	// Every wire below has a live emitter; the dead `sky://task/execute` and
+	// `sky://task/terminate` wires were removed.
 
 	// --- Configuration ---
 	ConfigurationChanged                          => "sky://configuration/changed",
@@ -254,17 +253,6 @@ DefineSkyEvents! {
 	StatusBarSetMessage                           => "sky://statusbar/set-message",
 
 	StatusBarUpdate                               => "sky://statusbar/update",
-
-	// --- Task ---
-	// `sky://task/execute` and `sky://task/terminate` have no live emitter:
-	// their only emit sites are the legacy unreachable typed gRPC handlers
-	// `RPC/CocoonService/Task/ExecuteTask.rs` and `Task/TerminateTask.rs`.
-	// `SkyChannels.ts` still lists those files in `EmittedFrom` (syntactic
-	// scan); live task execution emits `sky://task/completed` through the
-	// shared Track task flow.
-	TaskExecute                                   => "sky://task/execute",
-
-	TaskTerminate                                 => "sky://task/terminate",
 
 	// --- Terminal ---
 	TerminalClosed                                => "sky://terminal/closed",

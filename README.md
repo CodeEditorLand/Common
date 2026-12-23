@@ -158,21 +158,25 @@ It defines several things that the rest of the system depends on:
 
     `Configuration/Source/IPC/Channel.rs` defines 572 Wind↔Mountain channels
     (568 `prefix:method` colon wires plus 4 legacy non-colon wires) and
-    `IPC/SkyEvent.rs` defines 186 `sky://` events (the four notebook kernel
+    `IPC/SkyEvent.rs` defines 184 `sky://` events (the four notebook kernel
     channels included); `Wind` mirrors both tables.
     `LanguageFeature/DTO/ProviderType.rs` has 55 variants, with
     `DocumentRangeSemanticTokens` (52), `NewSymbolNames` (53) and
     `StructuralDiff` (54) added at the end. The seven provider-contract modules
     `CustomEditor`, `Debug`, `ExtensionManagement`, `Keybinding`, `Search`,
     `Synchronization` and `Testing` declare their traits here. Provenance note:
-    `SkyChannels.ts` `EmittedFrom` is a syntactic scan, so it still lists the
-    legacy unreachable typed gRPC handler files under
-    `Mountain/Configuration/Source/RPC/CocoonService/`; the wire tables above
-    (186 `sky://` events) are unchanged, and `sky://task/execute` /
-    `sky://task/terminate` have no live emitter. The Common wire tables and
-    `Registry::Trait` signature are unchanged by the Mountain/Sky/Cocoon edits.
-    Verification status: these edits are static-only; no build, typecheck or
-    test has exercised them.
+    `SkyChannels.ts` `EmittedFrom` is a syntactic scan of Mountain emit sites;
+    it skips `//! ## Legacy` modules, so the unreachable typed gRPC handler
+    files under `Mountain/Configuration/Source/RPC/CocoonService/` are no longer
+    listed as emitters. The two dead task channels (`sky://task/execute`,
+    `sky://task/terminate`) were removed together with their Sky listeners, and
+    the four rows that previously named only legacy helpers
+    (`sky://decorations/changed`, `sky://editor/saveAll`, `sky://output/hide`,
+    `sky://progress/update`) name their live callers. The Common wire tables
+    changed only by removing those two dead task wires (`SkyEvent.rs` 186 -> 184
+    rows); the `Registry::Trait` signature is unchanged by the
+    Mountain/Sky/Cocoon edits. Verification status: these edits are static-only;
+    no build, typecheck or test has exercised them.
 
 - **Unified error handling.**
 
