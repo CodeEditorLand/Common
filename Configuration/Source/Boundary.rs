@@ -5,6 +5,11 @@
 //! - `FORBIDDEN_TOKENS`: research/driver artifacts the product plane must never
 //!   reference (`Keys.json`, `Keys.rs`, `Research/`, `Policy.json`,
 //!   `Schema.json`, `Dictionary.json`, `Protocol.json`, `Shortcuts.json`).
+//! - `TOKEN_EXCEPTIONS` / `Token_Allowed(File, Token)`: product-owned writers
+//!   that legitimately name one forbidden artifact: Rest's
+//!   `Configuration/Source/Schema.rs` owns the schema model and writes
+//!   `Schema.json` when Water calls it. The writer is allowed; product reads of
+//!   Water's ledger stay forbidden.
 //! - `FORBIDDEN_DEPS`: research/driver crates a product Element must never
 //!   depend on (`Water`, `Schema`, `Policy`, `Extension`, `Harness`, `Oracle`,
 //!   `Shock`, `Coverage`, `Parity`, `Reverse`, `Flow`, `Addon`, `Script`,
@@ -64,6 +69,25 @@ pub const FORBIDDEN_TOKENS:[&str; 8] = [
 	"Protocol.json",
 	"Shortcuts.json",
 ];
+
+/// Product-owned writers that legitimately name one forbidden artifact.
+///
+/// `Rest`'s schema parser (`Configuration/Source/Schema.rs`) owns the VS Code
+/// schema model and writes `Schema.json` when Water calls it. Only that
+/// `(file, token)` pair is exempt; every other reference stays forbidden.
+pub const TOKEN_EXCEPTIONS:[(&str, &str); 1] = [
+	("Configuration/Source/Schema.rs", "Schema.json"),
+];
+
+/// Whether `File` (root-relative, `/`-separated) may name `Token` because it is
+/// the product-owned writer of that artifact.
+pub fn Token_Allowed(File:&str, Token:&str) -> bool {
+	TOKEN_EXCEPTIONS
+		.iter()
+		.any(|(Allowed_File, Allowed_Token)| {
+			*Allowed_File == File && *Allowed_Token == Token
+		})
+}
 
 /// Research/driver crates the product build must never depend on.
 pub const FORBIDDEN_DEPS:[&str; 17] = [
@@ -491,12 +515,18 @@ pub fn Report_With(Root:&Path, Silent_Scan:bool) -> Result<Summary, String> {
 
 		Summary.Files_Scanned += 1;
 
+		let Relative = Slash(
+			&Path.strip_prefix(Root).unwrap_or(Path).to_string_lossy(),
+		);
+
 		for (Line, Token) in Scan_Text(&Text) {
+			if Token_Allowed(&Relative, Token) {
+				continue;
+			}
+
 			Summary.Forbidden_Refs.push(format!(
 				"{}:{}: {}",
-				Slash(
-					&Path.strip_prefix(Root).unwrap_or(Path).to_string_lossy()
-				),
+				Relative,
 				Line,
 				Token
 			));
@@ -508,10 +538,6 @@ pub fn Report_With(Root:&Path, Silent_Scan:bool) -> Result<Summary, String> {
 			.and_then(|Rest| Rest.to_str())
 			.is_some_and(|Rest| Rest.starts_with("Source"))
 		{
-			let Relative = Slash(
-				&Path.strip_prefix(Root).unwrap_or(Path).to_string_lossy(),
-			);
-
 			for (Line, Text) in Facades_Of(&Text) {
 				Summary
 					.Facades

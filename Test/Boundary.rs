@@ -26,3 +26,26 @@
 )]
 
 Common::Boundary_Tests!(Common);
+
+#[test]
+fn Token_Exceptions_Allow_Only_The_Product_Owned_Writer() {
+	assert!(Common::Boundary::Token_Allowed(
+		"Configuration/Source/Schema.rs",
+		"Schema.json"
+	));
+
+	assert!(!Common::Boundary::Token_Allowed(
+		"Configuration/Source/Fact/VSCodeSchema.rs",
+		"Schema.json"
+	));
+
+	assert!(!Common::Boundary::Token_Allowed(
+		"Configuration/Source/Schema.rs",
+		"Dictionary.json"
+	));
+
+	assert!(!Common::Boundary::Token_Allowed(
+		"Configuration/Source/Schema.rs",
+		"Keys.json"
+	));
+}
