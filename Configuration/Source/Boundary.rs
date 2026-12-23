@@ -75,18 +75,15 @@ pub const FORBIDDEN_TOKENS:[&str; 8] = [
 /// `Rest`'s schema parser (`Configuration/Source/Schema.rs`) owns the VS Code
 /// schema model and writes `Schema.json` when Water calls it. Only that
 /// `(file, token)` pair is exempt; every other reference stays forbidden.
-pub const TOKEN_EXCEPTIONS:[(&str, &str); 1] = [
-	("Configuration/Source/Schema.rs", "Schema.json"),
-];
+pub const TOKEN_EXCEPTIONS:[(&str, &str); 1] =
+	[("Configuration/Source/Schema.rs", "Schema.json")];
 
 /// Whether `File` (root-relative, `/`-separated) may name `Token` because it is
 /// the product-owned writer of that artifact.
 pub fn Token_Allowed(File:&str, Token:&str) -> bool {
-	TOKEN_EXCEPTIONS
-		.iter()
-		.any(|(Allowed_File, Allowed_Token)| {
-			*Allowed_File == File && *Allowed_Token == Token
-		})
+	TOKEN_EXCEPTIONS.iter().any(|(Allowed_File, Allowed_Token)| {
+		*Allowed_File == File && *Allowed_Token == Token
+	})
 }
 
 /// Research/driver crates the product build must never depend on.
@@ -515,21 +512,17 @@ pub fn Report_With(Root:&Path, Silent_Scan:bool) -> Result<Summary, String> {
 
 		Summary.Files_Scanned += 1;
 
-		let Relative = Slash(
-			&Path.strip_prefix(Root).unwrap_or(Path).to_string_lossy(),
-		);
+		let Relative =
+			Slash(&Path.strip_prefix(Root).unwrap_or(Path).to_string_lossy());
 
 		for (Line, Token) in Scan_Text(&Text) {
 			if Token_Allowed(&Relative, Token) {
 				continue;
 			}
 
-			Summary.Forbidden_Refs.push(format!(
-				"{}:{}: {}",
-				Relative,
-				Line,
-				Token
-			));
+			Summary
+				.Forbidden_Refs
+				.push(format!("{}:{}: {}", Relative, Line, Token));
 		}
 
 		if Path
