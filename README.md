@@ -159,7 +159,12 @@ It defines several things that the rest of the system depends on:
     `Configuration/Source/IPC/Channel.rs` defines 572 Wind↔Mountain channels
     (568 `prefix:method` colon wires plus 4 legacy non-colon wires) and
     `IPC/SkyEvent.rs` defines 182 `sky://` events (the four notebook kernel
-    channels included); `Wind` mirrors both tables.
+    channels included); `Wind` mirrors both tables. Chat and language-model
+    state is intentionally absent from the `sky://` catalog: Sky has no chat or
+    language-model UI bridge, so no `sky://chat/*` or `sky://languageModel/*`
+    channel exists; the workbench reads its own services and the ext-host side
+    runs through Cocoon reverse routes, with `sky://aiSettingsSearch/*` the one
+    LM family that has a live Sky listener (`InstallSearch`).
     `LanguageFeature/DTO/ProviderType.rs` has 55 variants, with
     `DocumentRangeSemanticTokens` (52), `NewSymbolNames` (53) and
     `StructuralDiff` (54) added at the end. The seven provider-contract modules
