@@ -255,7 +255,11 @@ DefineSkyEvents! {
 	StatusBarUpdate                               => "sky://statusbar/update",
 
 	// --- Terminal ---
-	TerminalClosed                                => "sky://terminal/closed",
+	// `sky://terminal/closed` and `sky://terminal/opened` were removed: live
+	// dispatch routes only `terminal.sendText|show|hide|dispose`, and
+	// `TerminalLifecycle`'s dynamic suffix cannot reach closed/opened. Terminal
+	// open/close reaches the workbench through the Cocoon reverse
+	// `$acceptTerminalOpened`/`$acceptTerminalClosed` callbacks.
 
 	TerminalCreate                                => "sky://terminal/create",
 
@@ -264,8 +268,6 @@ DefineSkyEvents! {
 	TerminalExit                                  => "sky://terminal/exit",
 
 	TerminalHide                                  => "sky://terminal/hide",
-
-	TerminalOpened                                => "sky://terminal/opened",
 
 	TerminalProcessID                             => "sky://terminal/processId",
 
@@ -781,6 +783,16 @@ mod Test {
 				let Ok(Text) = std::fs::read_to_string(&Path) else {
 					continue;
 				};
+
+				// Legacy unreachable handlers keep reference wire strings that
+				// were removed from the live table; they are not emitters.
+				if Text
+					.lines()
+					.take(32)
+					.any(|Each| Each.trim() == "//! ## Legacy")
+				{
+					continue;
+				}
 
 				for Part in Text.split('"') {
 					if !Part.starts_with("sky://") || Part.contains('{') {

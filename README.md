@@ -158,7 +158,7 @@ It defines several things that the rest of the system depends on:
 
     `Configuration/Source/IPC/Channel.rs` defines 572 Wind↔Mountain channels
     (568 `prefix:method` colon wires plus 4 legacy non-colon wires) and
-    `IPC/SkyEvent.rs` defines 184 `sky://` events (the four notebook kernel
+    `IPC/SkyEvent.rs` defines 182 `sky://` events (the four notebook kernel
     channels included); `Wind` mirrors both tables.
     `LanguageFeature/DTO/ProviderType.rs` has 55 variants, with
     `DocumentRangeSemanticTokens` (52), `NewSymbolNames` (53) and
@@ -169,14 +169,18 @@ It defines several things that the rest of the system depends on:
     it skips `//! ## Legacy` modules, so the unreachable typed gRPC handler
     files under `Mountain/Configuration/Source/RPC/CocoonService/` are no longer
     listed as emitters. The two dead task channels (`sky://task/execute`,
-    `sky://task/terminate`) were removed together with their Sky listeners, and
-    the four rows that previously named only legacy helpers
-    (`sky://decorations/changed`, `sky://editor/saveAll`, `sky://output/hide`,
-    `sky://progress/update`) name their live callers. The Common wire tables
-    changed only by removing those two dead task wires (`SkyEvent.rs` 186 -> 184
-    rows); the `Registry::Trait` signature is unchanged by the
-    Mountain/Sky/Cocoon edits. Verification status: these edits are static-only;
-    no build, typecheck or test has exercised them.
+    `sky://task/terminate`) and the two dead terminal channels
+    (`sky://terminal/closed`, `sky://terminal/opened`) were removed together
+    with their Sky listeners; dynamic `format!` channels narrow to the suffix
+    literals named in their module, and the webview find-in-frame rows name
+    their live `IPC/WindServiceHandlers/Webview.rs` emitter. The four rows that
+    previously named only legacy helpers (`sky://decorations/changed`,
+    `sky://editor/saveAll`, `sky://output/hide`, `sky://progress/update`) name
+    their live callers. The Common wire tables changed only by removing those
+    four dead task/terminal wires (`SkyEvent.rs` 186 -> 182 rows); the
+    `Registry::Trait` signature is unchanged by the Mountain/Sky/Cocoon edits.
+    Verification status: these edits are static-only; no build, typecheck or
+    test has exercised them.
 
 - **Unified error handling.**
 
