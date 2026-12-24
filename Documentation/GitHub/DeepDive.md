@@ -1,563 +1,671 @@
-<table>
-	<tr>
-		<td colspan="1">
-			<h3 align="center">
-				<picture>
-					<source media="(prefers-color-scheme: dark)" srcset="https://editor.land/Dark/Image/GitHub/Land.svg" />
-					<source media="(prefers-color-scheme: light)" srcset="https://editor.land/Image/GitHub/Land.svg" />
-					<img width="28" alt="Land Logo" src="https://editor.land/Image/GitHub/Land.svg" />
-				</picture>
-			</h3>
-		</td>
-		<td colspan="3" valign="top">
-			<h3 align="center">
-				Common&#x2001;🧑🏻‍🏭
-			</h3>
-		</td>
-	</tr>
-</table>
+# Common Deep Dive
+
+`Common` is the shared contract and primitive Element for `Land`. This document
+goes beyond [Architecture.md](./Architecture.md) into the effect pipeline,
+capability resolution, DTO and error contracts, transport and telemetry gates,
+assembly and boundary checks, build defines, policy tables and the TypeScript
+companions.
+
+The Rust crate root is `Configuration/Source/Library.rs`; the manifest is
+`Cargo.toml`; the build script is `Configuration/Build.rs`. `Maintain` owns the
+build, update and format CLI; `Common` keeps `Source/prepublishOnly.sh` and
+`Source/RestBinary.sh` as its helper scripts.
 
 ---
 
-# **Common**&#x2001;🧑🏻‍🏭&#x2001;Deep Dive & Architecture
+## Table of Contents 📑
 
-**Common** provides the technical foundation for lifting VSCode services into
-the Land platform. `Common`&#x2001;🧑🏻‍🏭 defines the abstract architectural
-patterns, service contracts, and data structures that enable type-safe, testable
-service implementations across Rust and TypeScript boundaries.
+1. [Overview](#overview)
+2. [Design Principles](#design-principles)
+3. [Effect System](#effect-system)
+4. [Environment and Capability Resolution](#environment-and-capability-resolution)
+5. [Error Model](#error-model)
+6. [Data Transfer Objects](#data-transfer-objects)
+7. [Service Contracts](#service-contracts)
+8. [Transport Layer](#transport-layer)
+9. [Telemetry](#telemetry)
+10. [Assembly, Export and Boundary](#assembly-export-and-boundary)
+11. [Build and Bundler Defines](#build-and-bundler-defines)
+12. [Domain Policy Tables](#domain-policy-tables)
+13. [TypeScript Companions](#typescript-companions)
+14. [Tests](#tests)
+15. [Development Guidelines](#development-guidelines)
+16. [Related Documentation](#related-documentation)
 
 ---
 
-## Core Architecture Principles&#x2001;🏛️
+## Overview 📋
 
-| Principle                    | Description                                                                                                                                          | Key Components Involved                    |
-| :--------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------- | :----------------------------------------- |
-| **Pure Abstraction**         | Define every application capability as abstract `async trait`s without any concrete implementation logic, enforcing strict architectural boundaries. | All `*Provider.rs` and `*Manager.rs` files |
-| **Declarative Effects**      | Represent every operation as an `ActionEffect` value, separating operation description from execution for maximum composability and testability.     | `Effect/*`, all effect constructor files   |
-| **Trait-Based DI**           | Implement a clean, compile-time dependency injection system using the `Environment` and `Requires` traits for explicit capability declaration.       | `Environment/*`                            |
-| **Universal Error Handling** | Provide a single, exhaustive `CommonError` enum that covers all possible failure scenarios across the entire native ecosystem.                       | `Error/`                                   |
-| **Contract-First Design**    | Define all data structures (`DTO/*`) and error types (`Error/*`) first, establishing a stable contract for all other components.                     | `DTO/`, `Error/`                           |
-| **Minimal Dependencies**     | Maintain minimal dependencies and complete independence from Tauri, gRPC, or any specific application logic, ensuring clean separation.              | `Cargo.toml`                               |
+`Common` gives every Element one vocabulary for services, data, errors,
+communication and telemetry. The crate is a library of contracts and supporting
+primitives; concrete hosts such as `Mountain` implement the contracts.
+
+| Area                   | Owner                                                                                                                                                                                                                                          | What it provides                                                                                                             |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| Service contracts      | `Configuration/Source/Contract/`, `Configuration/Source/Workbench/`, `Configuration/Source/Services/`                                                                                                                                          | Async trait contracts, DTO modules and one effect constructor per operation                                                  |
+| Effect and DI          | `Configuration/Source/Runtime/Effect/`, `Configuration/Source/Runtime/Environment/`                                                                                                                                                            | `Effect::Action`, `Effect::RunTime`, `Environment::Requires`, `Environment::Has`, `Environment::Keys`, `Environment::Values` |
+| Error model            | `Configuration/Source/Runtime/Error.rs`                                                                                                                                                                                                        | `Error::Common::Enum` and its conversions                                                                                    |
+| Transport contracts    | `Configuration/Source/Communication/Transport/`                                                                                                                                                                                                | Strategy, retry, circuit breaker, manifest, selector, correlation and timestamps                                             |
+| Telemetry              | `Configuration/Source/Communication/Telemetry/`                                                                                                                                                                                                | OTLP emit surface and gates                                                                                                  |
+| Shared policy tables   | `Configuration/Source/Domain/`                                                                                                                                                                                                                 | Agent, probe, profile, route-shell, lifecycle and Tauri-config policy                                                        |
+| Build, assembly, gates | `Configuration/Source/Runtime/`                                                                                                                                                                                                                | Assembly, Export, Boundary, Build, Surface, Home, Utility and the top-level DTO                                              |
+| TypeScript companions  | `Configuration/Source/*.ts`, `Configuration/Source/Container/`, `Configuration/Source/EffectSmol/`, `Configuration/Source/Errors/`, `Configuration/Source/PubSub/`, `Configuration/Source/Ref/`, `Configuration/Source/Result/`, `TypeScript/` | Dependency-free runtime helpers and Workers crypto/access helpers                                                            |
 
 ---
 
-## Deep Dive into `Common`'s Components&#x2001;🔬
+## Design Principles 🏛️
 
-### 1. The `ActionEffect` System: Concrete Implementation&#x2001;⚙️
+| Principle                    | Description                                                                                                              | Key Components                                                                                                               |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
+| **Pure Abstraction**         | Every capability is an abstract `async trait`; no concrete host implementation lives in the crate.                       | `Configuration/Source/Workbench/FileSystem/Contract/Reader.rs`, `Configuration/Source/Services/Surface/Terminal/Provider.rs` |
+| **Declarative Effects**      | An operation is an `Effect::Action::Struct` value; description and execution are separate.                               | `Configuration/Source/Runtime/Effect/`                                                                                       |
+| **Trait-Based DI**           | Capabilities are injected through `Environment::Requires::Trait`; a missing capability is a compile-time error.          | `Configuration/Source/Runtime/Environment/`                                                                                  |
+| **Universal Error Handling** | One `Error::Common::Enum` covers every service domain, with conversions from I/O, JSON, URL, UUID and Tauri errors.      | `Configuration/Source/Runtime/Error.rs`                                                                                      |
+| **Contract-First Design**    | DTOs, traits and error variants are defined before implementations.                                                      | `Configuration/Source/Runtime/DTO.rs`, `Configuration/DTO.json`                                                              |
+| **No Element Dependencies**  | The manifest depends on Substrate crates and external crates only; no Element crate is a dependency.                     | `Cargo.toml`                                                                                                                 |
+| **Single Define Table**      | Bundler defines live in one Rust table and are mirrored to Wind so bundlers cannot drift.                                | `Configuration/Source/Runtime/Build/`                                                                                        |
+| **Purity**                   | No gRPC server, network transport implementation or Tauri application logic; `tauri` supplies only the error conversion. | `Cargo.toml`, `Configuration/Source/Runtime/Error.rs`                                                                        |
+| **Boundary Gate**            | The product-plane boundary gate refuses forbidden tokens, forbidden dependencies, local ledgers and facades.             | `Configuration/Source/Runtime/Boundary.rs`                                                                                   |
 
-The `ActionEffect` system implements declarative programming patterns where
-operations are described as values rather than executed immediately.
+---
 
-#### **Concrete Effect Definition**
+## Effect System ⚙️
 
-An `ActionEffect<C, E, T>` describes:
+### The `Action::Struct` Value 🧱
 
-- **C**: The capability type required for execution
-- **E**: The error type that may result from execution
-- **T**: The successful result type
-
-**Type Signature:**
+`Effect::Action::Struct<TCapability, TError, TOutput>` holds an `Arc`-shared
+closure. The closure receives the capability and returns a pinned, send-safe
+future:
 
 ```rust
-pub struct ActionEffect<TCapability, TError, TOutput> {
-    pub Function: Arc<dyn Fn(TCapability) -> Pin<Box<dyn Future<Output = Result<TOutput, TError>> + Send>> + Send + Sync>,
+pub struct Struct<TCapability, TError, TOutput> {
+    pub Function: Arc<
+        dyn Fn(
+                TCapability,
+            ) -> Pin<Box<dyn Future<Output = Result<TOutput, TError>> + Send>>
+            + Send
+            + Sync,
+    >,
 }
 ```
 
-#### **Concrete Effect Composition**
+`New` wraps the closure; `Apply` runs it with a capability and requires
+`TCapability: Clone`; `Map` wraps the successful output; `Clone` clones only the
+`Arc` pointer. The surface has no separate `and_then`, `zip` or `fallback`
+combinators.
 
-Effects can be composed using standard operations:
+### Replayable and One-Shot Actions 🔁
 
-```rust
-// Sequential composition: effect1 then effect2
-let sequential_effect = effect1.and_then(|result1| effect2(result1));
+`Effect::Action::Once::Struct` stores a boxed `FnOnce` in an `Option`. `New`
+takes a `FnOnce`, `Execute` takes the function out and consumes `self`, and the
+type is not `Clone`. A one-shot action therefore moves its captured arguments
+instead of cloning them on every run, and cannot execute a second time. Neither
+form makes an operation idempotent; replay safety belongs to
+`Transport::Retry::Decision`.
 
-// Parallel composition: run effects concurrently
-let parallel_effect = effect1.zip(effect2);
+### Effect Constructors 🏗️
 
-// Error recovery: try alternative effect on failure
-let resilient_effect = effect.fallback(backup_effect);
-```
-
-### 2. Concrete Environment System Architecture&#x2001;🌐
-
-The `Environment` trait system implements capability-based architecture for
-clean dependency management:
-
-```mermaid
-graph TB
-    subgraph "Capability Resolution"
-        Effect["ActionEffect<C, E, T>"]
-        Runtime["ApplicationRunTime"]
-        Environment["Environment Provider"]
-        Capability["Concrete Capability C"]
-
-        Effect --> Runtime
-        Runtime --> Environment
-        Environment --> Capability
-        Capability --> Effect
-    end
-```
-
-#### **Concrete Capability Resolution**
-
-For any `ActionEffect<C, E, T>`, the runtime provides `C` through these steps:
-
-1. **Effect Declaration:** Effects explicitly declare required capabilities
-2. **Environment Implementation:** Concrete environments implement required
-   traits
-3. **Runtime Resolution:** ApplicationRunTime resolves and provides capabilities
-4. **Execution:** Effect executes with provided capability
-
-### 3. Concrete DTO System Design&#x2001;📦
-
-The Data Transfer Object system provides type-safe serialization for IPC
-communication:
-
-```mermaid
-graph LR
-    subgraph "DTO Architecture"
-        DomainModel["Domain Model"]
-        DTODefinition["DTO Definition"]
-        Serialization["Serialization Logic"]
-        Protocol["Protocol Buffer"]
-
-        DomainModel --> DTODefinition
-        DTODefinition --> Serialization
-        Serialization --> Protocol
-    end
-
-    subgraph "Cross-Language Support"
-        Rust["Rust Backend"]
-        TypeScript["TypeScript Frontend"]
-        ProtocolBuf["Protocol Buffers"]
-
-        Rust --> ProtocolBuf
-        TypeScript --> ProtocolBuf
-    end
-```
-
-#### **Concrete DTO Implementation**
-
-DTOs ensure consistent data structures across the Land ecosystem:
-
-- **Bi-directional Mapping:** Domain types map to DTOs and back
-- **Protocol Compliance:** DTOs comply with gRPC and serialization requirements
-- **Type Safety:** Compile-time validation of data structures
-- **Performance:** Efficient serialization for high-frequency operations
-
-### 4. Concrete Error System Architecture&#x2001;🚨
-
-The `CommonError` enum provides comprehensive error handling:
-
-```mermaid
-graph TB
-    subgraph "Error Handling Hierarchy"
-        CommonError["CommonError Enum"]
-        DomainErrors["Domain-Specific Errors"]
-        InfrastructureErrors["Infrastructure Errors"]
-        ValidationErrors["Validation Errors"]
-
-        CommonError --> DomainErrors
-        CommonError --> InfrastructureErrors
-        CommonError --> ValidationErrors
-    end
-```
-
-#### **Concrete Error Recovery Patterns**
-
-- **Automatic Retry:** Retry operations with exponential backoff
-- **Graceful Fallback:** Provide alternative implementations on failure
-- **User Notification:** Inform users of errors when appropriate
-- **Logging:** Comprehensive error logging for debugging
-
----
-
-## Concrete Technical Architecture&#x2001;🏗️
-
-### Core Architectural Components&#x2001;🧱
-
-#### 1. Concrete Effect Composition Architecture
-
-`Common` enables sophisticated effect composition through concrete patterns:
-
-```mermaid
-graph LR
-    subgraph "Effect Composition Patterns"
-        PureEffect["Pure Effect<br/>No Side Effects"]
-        AsyncEffect["Async Effect<br/>I/O Operations"]
-        CompositeEffect["Composite Effect<br/>Multiple Operations"]
-
-        PureEffect --> CompositeEffect
-        AsyncEffect --> CompositeEffect
-    end
-```
-
-**Concrete Effect Operations:**
-
-- **Mapping:** Transform effect results without executing
-- **Sequential Composition:** Chain effects in order
-- **Parallel Composition:** Execute effects concurrently
-- **Error Handling:** Recover from failures gracefully
-
-#### 2. Concrete Dependency Injection Architecture
-
-`Common` implements clean dependency injection through trait bounds:
+Each operation has a constructor that builds the action. The read-file
+constructor is:
 
 ```rust
-// Service trait definition
-#[async_trait]
-pub trait FileSystemReader: Send + Sync {
-    async fn ReadFile(&self, path: &PathBuf) -> Result<Vec<u8>, CommonError>;
-}
-
-// Effect requiring the trait
-pub fn ReadFile_effect(path: PathBuf) -> ActionEffect<Arc<dyn FileSystemReader>, CommonError, Vec<u8>> {
-    ActionEffect::new(move |fs: Arc<dyn FileSystemReader>| {
-        Box::pin(async move { fs.ReadFile(&path).await })
-    })
+pub fn Fn(
+    Path: PathBuf,
+) -> Action::Struct<Arc<dyn Reader::Trait>, Common::Enum, Vec<u8>> {
+    Action::Struct::New(Arc::new(move |Reader: Arc<dyn Reader::Trait>| {
+        let PathClone = Path.clone();
+        Box::pin(async move { Reader.ReadFile(&PathClone).await })
+    }))
 }
 ```
 
-### Concrete Technical Implementation&#x2001;🔩
+A constructor that parses input before invoking the capability is
+`Configuration::Get::Fn`:
 
-#### Performance Characteristics: Effect Execution Overhead
+```rust
+pub fn Fn(
+    Section: Option<String>,
+    OverridesValue: Value,
+) -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, Value> {
+    Action::Struct::New(Arc::new(move |Capability: Arc<dyn Provider::Trait>| {
+        let SectionClone = Section.clone();
+        let OverridesValueClone = OverridesValue.clone();
+        Box::pin(async move {
+            let Overrides: Overrides::Struct = serde_json::from_value(OverridesValueClone)
+                .map_err(|Error| Common::Enum::InvalidArgument {
+                    ArgumentName: "OverridesValue".to_string(),
+                    Reason: format!("Failed to parse Overrides::Struct: {}", Error),
+                })?;
 
-**Measured Overhead:**
-
-- **Effect Creation:** ~10ns (heap allocation)
-- **Capability Resolution:** ~5ns (trait method lookup)
-- **Execution Wrapper:** ~2ns (future boxing)
-- **Total Overhead:** ~17ns per effect
-
-**Concrete Benefits:**
-
-- **Type Safety:** Full Rust type checking
-- **Testability:** Mockable effects for unit testing
-- **Maintainability:** Clear separation of concerns
-- **Composability:** Reusable effect building blocks
-
-#### Concrete Type Safety Implementation
-
-The type system prevents runtime capability errors through:
-
-1. **Trait Bounds:** Effects require specific trait implementations
-2. **Environment Constraints:** Runtime environments must satisfy trait bounds
-3. **Compile-Time Verification:** Invalid compositions fail to compile
-4. **Runtime Safety:** Successful compilation guarantees capability availability
-
-### Ecosystem Integration Mapping&#x2001;🗺️
-
-```mermaid
-graph TD
-    subgraph "Common Foundation"
-        Traits["Abstract Traits"]
-        Effects["Action Effects"]
-        DTOs["Data Transfer Objects"]
-        Errors["Common Errors"]
-    end
-
-    subgraph "Consumer Implementations"
-        Mountain["Mountain Implementation"]
-        Tests["Test Implementations"]
-        Future["Future Components"]
-
-        Mountain --> Traits
-        Tests --> Effects
-        Future --> DTOs
-    end
-
-    subgraph "Protocol Integration"
-        gRPC["gRPC Protocol"]
-        Serialization["Serialization Formats"]
-        IPC["Inter-Process Communication"]
-
-        DTOs --> gRPC
-        DTOs --> Serialization
-        Errors --> IPC
-    end
-
-    classDef mountain fill:#f9f,stroke:#333,stroke-width:2px;
-    classDef common fill:#cfc,stroke:#333,stroke-width:1px,stroke-dasharray: 5 5;
-    class Mountain mountain;
-    class Traits,Effects,DTOs,Errors common;
+            Capability.GetConfigurationValue(SectionClone, Overrides).await
+        })
+    }))
+}
 ```
 
-### Concrete Integration Patterns&#x2001;🔗
+The overrides are parsed before the provider is called; an unparsable value
+returns `InvalidArgument` without touching the capability.
 
-#### Effect-Based Testing Architecture
-
-```mermaid
-graph TB
-    subgraph "Test Architecture"
-        TestEffect["Test Effect"]
-        MockEnvironment["Mock Environment"]
-        TestAssertions["Test Assertions"]
-
-        TestEffect --> MockEnvironment
-        MockEnvironment --> TestAssertions
-    end
-```
-
-**Concrete Testing Strategies:**
-
-- **Unit Tests:** Isolated service testing with mocked dependencies
-- **Integration Tests:** Full system testing with real implementations
-- **Property Tests:** Verify effect properties across input ranges
-
-#### Cross-Platform Serialization Patterns
+### Execution Path ▶️
 
 ```mermaid
 sequenceDiagram
-    participant Rust as Rust Backend
-    participant Proto as Protocol Buffer
-    participant TS as TypeScript Frontend
-    participant JSON as JSON Serialization
+    participant Caller
+    participant Action as Effect::Action::Struct
+    participant Runtime as Effect::RunTime::Trait
+    participant Env as Environment::Requires
+    participant Capability as Arc<dyn Capability>
 
-    Rust->>Proto: Serialize to protobuf
-    Proto->>TS: Transmit via gRPC
-    TS->>JSON: Deserialize to TypeScript objects
-    JSON->>TS: Use in frontend logic
+    Caller->>Action: build effect (constructor)
+    Caller->>Runtime: Effect::Execute::Fn(RunTime, Effect)
+    Runtime->>Env: Require()
+    Env-->>Runtime: Arc<Capability>
+    Runtime->>Action: Apply(Capability)
+    Action-->>Runtime: Result<TOutput, TError>
+    Runtime-->>Caller: Result<TOutput, TError>
+```
+
+`Effect::Execute::Fn` delegates to `RunTime::Trait::Run` and requires
+`TRunTime::EnvironmentType: Requires::Trait<TCapabilityProvider>` and
+`TError: From<Common::Enum>`. `Mountain`'s `ApplicationRunTime` implements the
+trait: off an Echo worker it submits the effect at `Priority::Normal` and awaits
+a oneshot reply; when `Echo::Scheduler::InWorker::Fn()` is true it applies the
+effect inline to avoid stalling a bounded pool.
+
+### Cost Model ⚖️
+
+- `Clone` on an action clones one `Arc`.
+- Each constructor call boxes one future with `Box::pin`.
+- `Apply` awaits the stored closure; `Map` wraps the output in another action.
+- `Once::Struct` stores one boxed `FnOnce` and consumes it on `Execute`.
+- The action itself has no retry, timeout or cancellation policy; those belong
+  to the caller or to `Transport::Retry`.
+
+No benchmark figures are asserted by this Element.
+
+---
+
+## Environment and Capability Resolution 🌐
+
+The environment namespace is four small contracts:
+
+```rust
+// Marker: any application environment.
+pub trait Trait: Send + Sync + 'static {}
+
+// Access: a runtime holds an environment.
+pub trait Trait {
+    type EnvironmentType: Environment::Trait;
+    fn GetEnvironment(&self) -> Arc<Self::EnvironmentType>;
+}
+
+// Capability: an environment provides a shared capability.
+pub trait Trait<Capability: ?Sized>: Environment::Trait {
+    fn Require(&self) -> Arc<Capability>;
+    fn Require_FromArc(this: &Arc<Self>) -> Arc<Capability> {
+        (**this).Require()
+    }
+}
+```
+
+- `Environment::Trait` is an empty marker with a blanket implementation for
+  `Arc<TEnvironment>`.
+- `Environment::Has::Trait` exposes the environment a runtime holds; a blanket
+  implementation delegates for `Arc<T>`.
+- `Environment::Requires::Trait<Capability>` returns `Arc<Capability>` and is
+  infallible. `Require_FromArc` defaults to `Require` on the inner value; an
+  environment always held as `Arc<Self>` overrides it to clone the handle.
+- `Environment::Keys` owns the environment-key vocabulary: `Caller`, `Shell`,
+  `Build` and `PlistSkip`, each a `&[&str]` const slice.
+- `Environment::Values` is the `env` namespace contract: machine and session
+  identity, app metadata, clipboard, shell, telemetry state, remote name, UI
+  kind, log level and external URI operations. The `OnDidChange*` subscriptions
+  default to `Common::Enum::NotImplemented`.
+
+```mermaid
+graph TB
+    subgraph Resolution["Capability resolution"]
+        EFFECT["Effect::Action::Struct<C, E, T>"]
+        RUNTIME["Effect::RunTime::Trait"]
+        ENV["Environment::Requires::Trait<C>"]
+        CAP["Arc<C>"]
+        APPLY["Action::Struct::Apply"]
+
+        EFFECT --> RUNTIME
+        RUNTIME --> ENV
+        ENV --> CAP
+        CAP --> APPLY
+        APPLY --> RESULT["Result<T, E>"]
+    end
+```
+
+`Mountain` implements the contracts with concrete providers (for example a
+`tokio`-backed `FileSystem::Reader::Trait`). `Common` declares the contracts and
+the bounds; it does not resolve a capability at run time.
+
+---
+
+## Error Model 🚨
+
+`Error::Common::Enum` is the single shared error type. Its categories are:
+
+| Category           | Variants                                                                                                                                        |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| Filesystem         | `FileSystemIO`, `FileSystemNotFound`, `FileSystemPermissionDenied`, `FileSystemFileExists`, `FileSystemNotADirectory`, `FileSystemIsADirectory` |
+| Configuration      | `ConfigurationUpdate`, `ConfigurationLoad`                                                                                                      |
+| General            | `InvalidArgument`, `NotImplemented`, `StateLockPoisoned`, `IPCError`, `AccessDenied`, `FeatureNotAvailable`                                     |
+| Command            | `CommandExecution`, `CommandNotFound`                                                                                                           |
+| Language providers | `ProviderRegistration`, `ProviderInvocation`                                                                                                    |
+| Tests              | `TestRunNotFound`, `TestControllerNotFound`                                                                                                     |
+| TreeView / Webview | `TreeViewProviderNotFound`, `WebviewNotFound`                                                                                                   |
+| Other              | `ExternalServiceError`, `SecretsAccess`, `UserInterfaceInteraction`, `SerializationError`, `Unknown`                                            |
+
+- `FromStandardIOError(IOError, Path, OperationContext)` maps `NotFound`,
+  `PermissionDenied` and `AlreadyExists` to their dedicated filesystem variants
+  and every other `ErrorKind` to `FileSystemIO`.
+- `From<serde_json::Error>` and `From<std::string::FromUtf8Error>` produce
+  `SerializationError`; `From<tauri::Error>` produces
+  `UserInterfaceInteraction`; `From<url::ParseError>` and `From<uuid::Error>`
+  produce `InvalidArgument`.
+- `IsNotImplemented()` reports whether the value is the `NotImplemented`
+  refusal. That variant names the missing feature and the lane-owned Element
+  that must provide the behaviour; `Common` only reports the refusal.
+- Conversions keep only the formatted message (`to_string()`); they do not chain
+  the underlying source error.
+
+```mermaid
+graph TB
+    subgraph Errors["Error::Common::Enum"]
+        IO["std::io::Error"] -->|"FromStandardIOError"| FS["Filesystem variants"]
+        JSON["serde_json::Error"] -->|"From"| SER["SerializationError"]
+        UTF8["FromUtf8Error"] -->|"From"| SER
+        TAURI["tauri::Error"] -->|"From"| UI["UserInterfaceInteraction"]
+        URL["url::ParseError"] -->|"From"| INV["InvalidArgument"]
+        UUID["uuid::Error"] -->|"From"| INV
+    end
+```
+
+The error type derives `Error`, `Debug`, `Clone`, `Serialize` and `Deserialize`.
+
+---
+
+## Data Transfer Objects 📦
+
+DTOs are per-service modules of `Struct` and `Enum` rows. They use `serde` with
+`rename_all = "camelCase"` on the wire. The top-level workspace-edit DTO is:
+
+```rust
+#[derive(Serialize, Deserialize, Debug, Clone, Default)]
+#[serde(rename_all = "camelCase")]
+pub struct Struct {
+    /// `[ [uri_dto, [text_edit_dto, ...]], ... ]`
+    pub Edits: Vec<(Value, Vec<Value>)>,
+}
+```
+
+| DTO                                                        | Shape                                                                                                 | Notes                                                                                                                                                           |
+| ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `FileSystem::DTO::Stat::Struct`                            | `FileType: u8`, `CreationTime: u64`, `ModificationTime: u64`, `Size: u64`, `Permissions: Option<u32>` | `Stat::Mapping::Field` records each field's native counterpart, unit and `Loss`; `Mapping::Obligations` states consumer obligations as data, not runtime checks |
+| `Workspace::DTO::Folder::WorkspaceFolder::Struct`          | `URI: Url`, `Name: String`, `Index: usize`                                                            | `URI` uses `URLSerializationHelper`                                                                                                                             |
+| `Configuration::DTO`                                       | `Initialization`, `InspectResult`, `Overrides`, `ProviderScope`, `Scope`, `Target`, `Update`          | Configuration operations                                                                                                                                        |
+| `Terminal::ShellIntegration::DTO::TerminalShellType::Enum` | `Unknown`, `Bash`, `Fish`, `PowerShell`, `Zsh`                                                        | `#[repr(u8)]`                                                                                                                                                   |
+
+`Configuration/DTO.json` is the DTO family inventory. Each family names its
+source module and its generated outputs for Sky and Mountain.
+
+```mermaid
+graph LR
+    SRC["Contract / Workbench / Services DTO.rs"] --> INVENTORY["Configuration/DTO.json"]
+    INVENTORY --> SKY["Sky generated DTO .d.ts"]
+    INVENTORY --> MOUNTAIN["Mountain generated DTO .rs"]
+    INVENTORY --> CONSUMERS["Other Element consumers"]
+```
+
+`Configuration/Source/Runtime/Utility.rs` provides
+`URLSerializationHelper::serialize` and `URLSerializationHelper::deserialize`
+for DTO fields that carry a `url::Url`.
+
+---
+
+## Service Contracts 🔧
+
+Each service module is a router that declares its children and re-exports them;
+each child owns one trait, one DTO module or one effect constructor. For
+example, `Configuration/Source/Workbench/FileSystem.rs` declares `Contract`,
+`Read` and `Write`, and re-exports `Reader`, `Writer`, `Watcher`, `Provider`,
+`DTO`, `ReadDirectory`, `ReadFile`, `StatFile`, `Copy`, `CreateDirectory`,
+`CreateFile`, `Delete`, `Rename`, `WriteFileBytes` and `WriteFileString`.
+
+The filesystem read and write contracts are separate so a read-only consumer
+depends on read capability alone:
+
+```rust
+#[async_trait]
+pub trait Trait: Environment::Trait + Send + Sync {
+    async fn ReadFile(&self, Path: &PathBuf) -> Result<Vec<u8>, Common::Enum>;
+    async fn StatFile(&self, Path: &PathBuf) -> Result<Stat::Struct, Common::Enum>;
+    async fn ReadDirectory(&self, Path: &PathBuf) -> Result<Vec<(String, Type::Enum)>, Common::Enum>;
+}
+```
+
+Contract modules follow the same shape: a trait says what happens, DTOs carry
+the wire shapes, and one effect constructor per operation builds the action. The
+three namespaces are:
+
+| Namespace   | Modules                                                                                                                                                                                                               |
+| ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Contract`  | `Authentication`, `Chat`, `Command`, `Comments`, `Configuration`, `CustomEditor`, `Debug`, `Decoration`, `Diagnostic`, `Document`, `ExtensionManagement`                                                              |
+| `Workbench` | `FileSystem`, `IPC`, `Keybinding`, `LanguageFeature`, `LanguageModel`, `Localization`, `Notebook`, `Output`, `Progress`, `Search`, `Secret`                                                                           |
+| `Services`  | `Project` (`SourceControlManagement`, `Storage`, `Synchronization`, `Tasks`, `Workspace`), `Quality` (`Testing`), `Surface` (`StatusBar`, `Terminal`, `TreeView`, `UriHandler`, `UserInterface`, `Webview`, `Window`) |
+
+`Configuration/Source/Contract.rs` splits its modules into the `Service` and
+`Editor` category routers; `Configuration/Source/Services.rs` splits its modules
+into `Project`, `Quality` and `Surface`. Both keep the original
+`Contract::<Child>` and `Services::<Child>` paths valid through re-exports.
+
+---
+
+## Transport Layer 🔗
+
+`Configuration/Source/Communication/Transport` is contract-only.
+`Transport::Strategy::Trait` requires `Connect`, `Disconnect`, `SendRequest`,
+`SendNotification`, `StreamEvents`, `IsConnected`, `LatencyMilliseconds`,
+`TransportKind`, `Configuration`, `SupportsStreaming`, `Capabilities` and
+`Metrics`. Every fallible operation returns `Error::Struct` rather than a
+fabricated empty result.
+
+| Contract                       | Behaviour                                                                                                                                                                                                                                              |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `Transport::Retry::Decision`   | `DoNotRetry` when the failure is not retryable; otherwise `ReadOnly` retries, `Mutating` retries only when `Commit` is `NotStarted`, `Committed` returns `DoNotRetry`, `Unknown` returns `Unresolved`, and an unknown effect is `Unresolved`           |
+| `Transport::CircuitBreaker`    | Circuit-breaker state and configuration                                                                                                                                                                                                                |
+| `Transport::Manifest`          | Typed rows for entries and channels; `Wire` names `GrpcNative`, `GrpcWeb`, `TauriIPC`, `TauriChannel`, `TauriEvents`, `WebSocket`, `ElectronIPC` and `None`; `Lookup::Catalog::New` validates rows and refuses duplicate ids or unresolved channel ids |
+| `Transport::Selector`          | Admits each candidate through `Admission::Decide` before scoring; default priority order is `WASM`, then `gRPC` on `wasm32` or `IPC`, then `gRPC` elsewhere; refuses with `NotFound` when no candidate is eligible                                     |
+| `Transport::Time::Timestamp`   | `Type = u64`, microseconds since the Unix epoch; `System::Struct::Now` returns `0` on a pre-epoch clock error                                                                                                                                          |
+| `Transport::Time::Correlation` | UUID correlation ids                                                                                                                                                                                                                                   |
+
+`Maintain` derives manifest rows from Rest, Water and Common facts and emits the
+tables; the manifest module owns the schema and static checks only. Concrete
+gRPC, IPC and WASM strategies live in `Grove`; the gRPC wire is the `Vine`
+protocol (loopback with a per-session token and optional TLS).
+
+```mermaid
+graph LR
+    WIND["Wind TypeScript frontend"] --> DTO["Common DTOs"]
+    DTO --> TRANSPORT["Transport contracts"]
+    TRANSPORT --> GRPC["Vine gRPC"]
+    TRANSPORT --> TAURI["Tauri command"]
+    GRPC --> MOUNTAIN["Mountain contract implementations"]
+    TAURI --> MOUNTAIN
+    MOUNTAIN --> RESULT["Typed result or Error::Common::Enum"]
 ```
 
 ---
 
-## Concrete VSCode Service Lifting Patterns&#x2001;🔧
+## Telemetry 📡
 
-### Service Migration Strategy&#x2001;🔄
-
-`Common` provides the foundation for lifting VSCode services through:
-
-#### 1. Service Interface Definition
-
-```rust
-// VSCode service interface lifted to Common
-#[async_trait]
-pub trait WorkspaceService: Send + Sync {
-    async fn get_workspace_folders(&self) -> Result<Vec<WorkspaceFolder>, CommonError>;
-    async fn UpdateWorkspaceFolders(&self, folders: Vec<WorkspaceFolder>) -> Result<(), CommonError>;
-}
-```
-
-#### 2. Effect Constructor Patterns
-
-```rust
-// Effect constructor for VSCode service operations
-pub fn get_workspace_folders_effect() -> ActionEffect<Arc<dyn WorkspaceService>, CommonError, Vec<WorkspaceFolder>> {
-    ActionEffect::new(move |service: Arc<dyn WorkspaceService>| {
-        Box::pin(async move { service.get_workspace_folders().await })
-    })
-}
-```
-
-#### 3. DTO Definition for VSCode Types
-
-```rust
-// VSCode WorkspaceFolder lifted to Common DTO
-#[derive(Serialize, Deserialize, Clone, Debug)]
-pub struct WorkspaceFolderDTO {
-    pub uri: String,
-    pub name: String,
-    pub index: u32,
-}
-```
-
-### Concrete Service Integration Examples&#x2001;📋
-
-#### File System Service Lifting
-
-```rust
-// VSCode file system service interface
-#[async_trait]
-pub trait FileSystemService: Send + Sync {
-    async fn ReadFile(&self, uri: &str) -> Result<Vec<u8>, CommonError>;
-    async fn WriteFile(&self, uri: &str, content: &[u8]) -> Result<(), CommonError>;
-    async fn stat(&self, uri: &str) -> Result<FileStat, CommonError>;
-}
-
-// File system effect constructors
-pub fn ReadFile_effect(uri: String) -> ActionEffect<Arc<dyn FileSystemService>, CommonError, Vec<u8>> {
-    ActionEffect::new(move |fs: Arc<dyn FileSystemService>| {
-        Box::pin(async move { fs.ReadFile(&uri).await })
-    })
-}
-```
-
-#### Configuration Service Lifting
-
-```rust
-// VSCode configuration service interface
-#[async_trait]
-pub trait ConfigurationService: Send + Sync {
-    async fn GetConfiguration(&self, section: Option<&str>) -> Result<Value, CommonError>;
-    async fn UpdateConfiguration(&self, key: &str, value: Value) -> Result<(), CommonError>;
-}
-
-// Configuration effect constructors
-pub fn GetConfiguration_effect(section: Option<String>) -> ActionEffect<Arc<dyn ConfigurationService>, CommonError, Value> {
-    ActionEffect::new(move |config: Arc<dyn ConfigurationService>| {
-        Box::pin(async move { config.GetConfiguration(section.as_deref()).await })
-    })
-}
-```
-
-### Concrete VSCode Service Lifting Architecture&#x2001;🏗️
+Telemetry is OTLP-only and development opt-in. `Allowed::OTLP::Fn()` returns
+`true` only when `cfg!(debug_assertions)` is true and both `Capture` and `Emit`
+are true; release builds emit nothing.
 
 ```mermaid
-graph TD
-    subgraph "VSCode Service Mapping"
-        VSCodeServices["VSCode Services<br/>vs/platform/"]
-        CommonTraits["Common Traits"]
-        MountainImpl["Mountain Implementation"]
-        HostLayer["Node Host Layer"]
-
-        VSCodeServices --> CommonTraits
-        CommonTraits --> MountainImpl
-        CommonTraits --> EffectTS
-        MountainImpl --> EffectTS
-    end
-
-    subgraph "Communication Protocols"
-        gRPC["gRPC Protocol"]
-        Tauri["Tauri Events"]
-
-        MountainImpl --> gRPC
-        MountainImpl --> Tauri
-        EffectTS --> gRPC
-        EffectTS --> Tauri
-    end
-
-    classDef mountain fill:#f9f,stroke:#333,stroke-width:2px;
-    classDef wind fill:#9cf,stroke:#333,stroke-width:2px;
-    classDef common fill:#cfc,stroke:#333,stroke-width:1px,stroke-dasharray: 5 5;
-    class MountainImpl mountain;
-    class EffectTS wind;
-    class CommonTraits common;
+graph LR
+    ENV["Capture / Emit / Pipe"] --> CFG["Telemetry::Configuration"]
+    CFG --> CACHED["Allowed::Cached<br/>OnceLock"]
+    CACHED --> GATE["Allowed::OTLP<br/>debug_assertions && Capture && Emit"]
+    GATE --> EVENT["Capture::Event / Error / Session"]
+    EVENT --> SPAN["EmitOTLPSpan::Span"]
+    SPAN --> CONSOLE["Console::Telemetry::Emit::Traces::Span_Gated"]
+    CONSOLE --> OTLP["OTLP HTTP collector"]
 ```
 
-#### Service Migration Table
+| Module                        | Behaviour                                                                                                                                                                                                                                                                                                                    |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Telemetry::Configuration`    | `Load::Fn` reads `Capture`, `Emit` and `Pipe`; unset values fall back to `Capture` = `false`, `Emit` = `false` and `Pipe` = `http://127.0.0.1:4318`                                                                                                                                                                          |
+| `Telemetry::Allowed::Cached`  | Reads the configuration once per process with `OnceLock`; a later environment change is ignored                                                                                                                                                                                                                              |
+| `Telemetry::Allowed::OTLP`    | `true` only in a debug build with `Capture && Emit`                                                                                                                                                                                                                                                                          |
+| `Telemetry::Capture::Event`   | Emits a named span with string-valued attributes; a zero-duration span when start and end are read back-to-back; fire-and-forget                                                                                                                                                                                             |
+| `Telemetry::Capture::Error`   | Emits `land:<tier>:error` with `error_tag` and `error_message`; falls back to tier `common`                                                                                                                                                                                                                                  |
+| `Telemetry::Capture::Session` | Emits `land:<tier>:session:start` with `pid`, `os` and `arch`; `Initialize` calls it once per process                                                                                                                                                                                                                        |
+| `Telemetry::EmitOTLPSpan`     | `Span::Fn` delegates to `Console::Telemetry::Emit::Traces::Span_Gated::Fn`; `Now::Fn` returns wall-clock Unix-epoch nanoseconds; the in-crate `Payload` builder uses `service.name` `land-editor-<Tier>`, `service.version` from `CARGO_PKG_VERSION` and `land.tier` (emission itself goes through Console's gated exporter) |
+| `Telemetry::Traceparent`      | Builds and parses W3C `traceparent`; rejects uppercase or all-zero identifiers                                                                                                                                                                                                                                               |
+| `Telemetry::Tier`             | `Mountain`, `Air`, `Echo`, `Rest`, `Grove`, `Mist`, `SideCar`, `Common`; `AsStr` returns the lowercase wire string                                                                                                                                                                                                           |
+| `Telemetry::Initialize`       | Stores the tier once and emits the session-start span; a second call warns and emits nothing                                                                                                                                                                                                                                 |
 
-| VSCode Service          | Common Trait           | Mountain Implementation | Node Host Layer        |
-| :---------------------- | :--------------------- | :---------------------- | :--------------------- |
-| `IFileService`          | `FileSystemService`    | `MountainFileSystem`    | `FileService`          |
-| `IWorkspaceService`     | `WorkspaceService`     | `MountainWorkspace`     | `WorkspaceService`     |
-| `IConfigurationService` | `ConfigurationService` | `MountainConfiguration` | `ConfigurationService` |
-| `ICommandService`       | `CommandService`       | `MountainCommand`       | `CommandService`       |
-| `IDocumentService`      | `DocumentProvider`     | `MountainDocument`      | `DocumentService`      |
+| Variable  | `.env.Land.Telemetry`   | Read by `Common`                 | Effect                                      |
+| --------- | ----------------------- | -------------------------------- | ------------------------------------------- |
+| `Pipe`    | `http://127.0.0.1:4318` | `Telemetry::Configuration::Load` | OTLP collector endpoint                     |
+| `Emit`    | `false`                 | `Telemetry::Configuration::Load` | OTLP exporter switch                        |
+| `Capture` | `false`                 | `Telemetry::Configuration::Load` | Master capture switch                       |
+| `Trace`   | empty                   | Not read by `Common`'s loader    | Span and element filter for the wider stack |
+| `Record`  | `0`                     | Not read by `Common`'s loader    | Gates `Mountain`'s dev-log file sink        |
 
-### Component Block Map&#x2001;🧩
+A set but unrecognised boolean reads as `false`, never as the fallback. Span
+timestamps are Unix-epoch nanoseconds; transport timestamps are Unix-epoch
+microseconds. `Span::Fn` passes no error to the exporter, so the span status is
+`Unset`.
 
-```mermaid
-graph TB
-    subgraph "Common Architecture Blocks"
-        Traits["Traits<br/>Service Contracts"]
-        Effects["Effects<br/>Operation Descriptions"]
-        DTOs["DTOs<br/>Data Structures"]
-        Errors["Errors<br/>Failure Handling"]
-    end
+---
 
-    subgraph "Consumer Implementations"
-        Mountain["Mountain<br/>Rust Implementation"]
-        Wind["Wind<br/>UI Services"]
-        Cocoon["Cocoon<br/>Extension Host"]
-    end
+## Assembly, Export and Boundary 🏗️
 
-    Traits --> Mountain
-    Traits --> Wind
-    Traits --> Cocoon
-    Effects --> Mountain
-    Effects --> Wind
-    Effects --> Cocoon
-    DTOs --> Mountain
-    DTOs --> Wind
-    DTOs --> Cocoon
-    Errors --> Mountain
-    Errors --> Wind
-    Errors --> Cocoon
+`Configuration/Source/Runtime/Assembly.rs` declares the Common assembly through
+`Compositional::Element_Assembly!`: twelve materials, `Requires: ["clock"]` and
+`Provides: ["contracts"]`.
 
-    classDef mountain fill:#f9f,stroke:#333,stroke-width:2px;
-    classDef cocoon fill:#ccf,stroke:#333,stroke-width:2px;
-    classDef wind fill:#9cf,stroke:#333,stroke-width:2px;
-    classDef common fill:#cfc,stroke:#333,stroke-width:1px,stroke-dasharray: 5 5;
-    class Mountain mountain;
-    class Cocoon cocoon;
-    class Wind wind;
-    class Traits,Effects,DTOs,Errors common;
+| Material              | Division    | Operation | Input → Output     |
+| --------------------- | ----------- | --------- | ------------------ |
+| `Document`            | Notation    | Encode    | document → text    |
+| `Workspace`           | Archive     | Index     | root → workspace   |
+| `FileSystem`          | Archive     | Store     | path → entry       |
+| `Command`             | Exchange    | Deliver   | request → response |
+| `ExtensionManagement` | Formation   | Bind      | parts → extension  |
+| `Terminal`            | Motion      | Invoke    | command → process  |
+| `Webview`             | Interaction | Render    | view → frame       |
+| `IPC`                 | Exchange    | Route     | message → channel  |
+| `Diagnostic`          | Evidence    | Explain   | source → report    |
+| `Telemetry`           | Evidence    | Measure   | sample → series    |
+| `Keybinding`          | Formation   | Bind      | key → command      |
+| `Surface`             | Formation   | Bind      | identity → path    |
+
+`Configuration/Source/Runtime/Export.rs` declares Common's custom export dialect
+`common.contract@0.1|contract,dto` and the `contract` and `dto` payload
+contracts. Exchange scans these constants from source; they are declarations,
+not a runtime registry.
+
+`Configuration/Source/Runtime/Boundary.rs` is the product-plane boundary gate
+shared by every product Element:
+
+- Forbidden tokens:
+
+    ```text
+    Keys.json
+    Keys.rs
+    Research/
+    Policy.json
+    Schema.json
+    Dictionary.json
+    Protocol.json
+    Shortcuts.json
+    ```
+
+- Forbidden dependencies are `Water`, `Schema`, `Policy`, `Extension`,
+  `Harness`, `Oracle`, `Shock`, `Coverage`, `Parity`, `Reverse`, `Flow`,
+  `Addon`, `Script`, `Compile`, `Keys`, `Research` and `Driver`.
+- `Report::Fn(Root)` scans `Configuration/Source` and `Configuration/Build.rs`
+  for forbidden references, forbidden files, forbidden dependencies, local
+  classification ledgers and `pub use` facades, and requires `README.md` to
+  declare the Product plane.
+- `Check::Fn(Root)` is the hard gate;
+  `Check::Named::Fn(Root, Name, Silent_Scan)` refuses as
+  `<Name>_boundary refused: <detail>`.
+- `Scan::Scan_Text::Fn` strips line comments outside string and char literals;
+  the gate scans text, not a Rust AST.
+- The token exception allows Rest's schema writer to write the schema artifact;
+  product reads of Water's ledger stay forbidden.
+
+`Configuration/Source/Runtime/Surface.rs` owns the surface identity grammar (the
+`VSCodeAPI`, `ExtHostRPC`, `MainThreadRPC`, `Node`, `VSCode` and `Other` forms)
+and the tree path roots and builders. `Configuration/Source/Runtime/Home.rs`
+exposes `Root` and `Source` compile-time paths;
+`Configuration/Source/Runtime/Utility.rs` provides `URLSerializationHelper`;
+`Configuration/Source/Template.rs` defines the `C!` lexeme used for string-keyed
+metadata maps and the `InvalidArgument` refusal.
+
+---
+
+## Build and Bundler Defines 📦
+
+- `Configuration/Build.rs` calls `Identity::Emit::Standard::Fn()` to emit the
+  package version and build identity directives.
+- `Source/prepublishOnly.sh` resolves the Rest binary through
+  `Source/RestBinary.sh` and runs Rest's `Compile` verb over
+  `Configuration/Source` into `Target`.
+- `Maintain` owns the build, update and format CLI. Builds are single-Variant
+  through `Maintain Build --Variant <name>` or
+  `Maintain Build --Profile <name>`.
+- `Configuration/Source/Runtime/Build/` owns the bundler define vocabulary:
+  `Build::Define::Table` is the shared define table mirrored to Wind's
+  configuration defines file; `Maintain Codegen Sync` writes the TypeScript
+  mirror and its `ResolveDefines` function.
+- `Build::Dev` is the Rust provider for the dev-only defines (`__DEV__`,
+  `__TRACK_DISPOSABLES__`); `Build::Increment` provides `__INCREMENT__`.
+- `Build::Define::tests::DefineMirrorAgrees` asserts that every row and the row
+  count of the table match the Wind mirror.
+
+---
+
+## Domain Policy Tables 🗂️
+
+`Configuration/Source/Domain/` owns policy decisions shared by several Elements.
+Each module is a table or record shape; consumers read the table instead of
+re-listing paths or names.
+
+| Module                | Owner                                                                                         | Consumer                                                              |
+| --------------------- | --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| `Agent::Directory`    | Agent and prompt directories VS Code probes; rows are switchable with an environment variable | `Mountain` `AppLifecycle` and `IPC::DevLog::IsBenignEnoent`           |
+| `Probe::Noise`        | Benign probe substrings, default ignore patterns, OS info and scratch paths                   | `Air` watcher/scanner and `Mountain` dev-log probes                   |
+| `Probe::Paths`        | Home-relative roots, bundle segments, tool state and tool install roots                       | `Mountain` `NodeResolver` and path security                           |
+| `Probe::Extensions`   | Extension scan policy, gallery and VSIX layout                                                | Extension scanner                                                     |
+| `Probe::Environment`  | Debug-server, diagnostics and terminal environment policy                                     | Terminal handlers and debug server                                    |
+| `Profile::Layout`     | User-data directories and default files under the app-data root                               | `Mountain` `Binary::Main::AppLifecycle`                               |
+| `RouteShell::Row`     | Sky shell variants mapped onto Wind's route catalog                                           | `Rest` `Fact::RouteShell` and the generated route-shell table         |
+| `LifecyclePhase::Row` | VS Code lifecycle phases reflected as rows                                                    | `Rest` `Fact::LifecyclePhase` and the generated lifecycle-phase table |
+| `TauriConfig::Row`    | Mountain's Tauri configuration entries reflected as key rows                                  | `Rest` `Fact::TauriConfig` and the generated Tauri-config table       |
+
+---
+
+## TypeScript Companions 🧩
+
+The TypeScript entries beside the Rust source are dependency-free runtime
+helpers. They are TypeScript modules, not Rust types, and `EffectSmol` is not
+the Effect-TS library; neither `Wind` nor `Cocoon` depends on Effect-TS.
+
+| Entry                                | Contract                                                                                                                                                                                                                            | Limits                                                                                                                                                                              |
+| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Configuration/Source/EffectSmol.ts` | `Async<T, E> = Promise<AsyncOk<T> \| AsyncErr<E>>`; `succeed`, `fail`, `void`, `from`, `try`, `map`, `flatMap`, `catch`, `timeout`, `abortable`, `sleep`; failures are values, not exceptions                                       | `timeout` and `abortable` settle only the returned value and do not cancel work in flight; no fibers, scopes, schedules, retries or structured concurrency; no package dependencies |
+| `Configuration/Source/Container.ts`  | `createToken` returns a process-global `Symbol.for("Land.Service.<name>")`; `createContainer`, `createMutableContainer`, `createLayer`, `createMockLayer`; synchronous resolution, memoised factories, cycle detection and `freeze` | No async factories, scopes or disposal; `freeze` does not stop resolution; mutable `register` overwrites without conflict detection                                                 |
+| `Configuration/Source/PubSub.ts`     | `createPubSub<T>()` exposes `publish`, `subscribe` and `subscriberCount`; `publish` invokes every listener synchronously in insertion order; `subscribe` returns an idempotent unsubscribe                                          | No buffering, replay, back-pressure or async delivery; a throwing listener stops delivery to the rest                                                                               |
+| `Configuration/Source/Ref.ts`        | `createRef<T>(initial)` exposes `get`, `set`, `update`, `subscribe` and `changes: AsyncIterable<T>`; `set` and `update` notify subscribers synchronously; `createSubscriptionRef` is an alias                                       | Does not emit the current value on subscribe; does not batch, deduplicate or compare values; `changes` never completes on its own                                                   |
+| `Configuration/Source/Result.ts`     | `Ok`, `Err`, `isOk`, `isErr`, `unwrap`, `unwrapErr`; `unwrap` throws on an `Err` and `unwrapErr` throws on an `Ok`                                                                                                                  | Does not preserve a narrow error type in `unwrap`; does not wrap thrown errors as `AsyncErr`                                                                                        |
+| `Configuration/Source/Errors.ts`     | `makeError<E, R>(type, extra?)` and `Errors.notFound`, `timeout`, `stateLockPoisoned`, `unhandled` return plain tagged objects; discriminate on `error.type`                                                                        | Does not validate `extra`, capture stacks, subclass `Error` or support `instanceof Error`; `Tagged` is structural                                                                   |
+
+`TypeScript/Function/` holds the Workers crypto and access helpers: `Encrypt`
+(AES-GCM with a random 12-byte IV), `Decrypt`, `Access` (read a stored
+`{ Vector, Data }`, decrypt and return one view; returns `undefined` on any
+failure), `Get` and `Put` (object ↔ `Map` conversion), `Redirect`, `Response`
+(JSON response) and `Uint8ArrayFromObject` (lossless dense byte-index object to
+`Uint8Array`; throws `RangeError` on sparse or non-byte input).
+
+---
+
+## Tests 🧪
+
+Rust integration targets are declared in `Cargo.toml` and live under `Test/`:
+
+| Test                        | Covers                                                                                                    |
+| --------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `Test/Assembly.rs`          | `Compositional::Element_Assembly_Test!(Common, "Common")`: the assembly graph folds, validates and closes |
+| `Test/Boundary.rs`          | `Common::Boundary_Tests!(Common)` and the token exception for the product-owned writer                    |
+| `Test/IPCVocabulary.rs`     | IPC channel vocabulary constants, aliases, normalisation and uniqueness                                   |
+| `Test/Surface.rs`           | Surface identity classification/validation and path builder/extractor round trips                         |
+| `Test/TransportManifest.rs` | Transport manifest entry, channel, wire, validation and catalog lookups                                   |
+
+TypeScript tests live under `tests/` and are discovered by `vitest.config.ts`
+(`tests/**/*.test.ts`): `tests/AsyncAbort.test.ts`, `tests/Container.test.ts`,
+`tests/EffectSmol.test.ts` and `tests/Uint8ArrayFromObject.test.ts`.
+
+```bash
+# Rust targets declared in Cargo.toml
+cargo test -p Common
+
+# TypeScript tests and type check
+pnpm test
+pnpm run type-check
 ```
 
-## Performance Optimization Strategies&#x2001;⚡
+`pnpm test` runs `vitest --run`; `pnpm run type-check` runs
+`tsc --noEmit -p tsconfig.check.json`; `prepublishOnly` runs
+`sh Source/prepublishOnly.sh`.
 
-### 1. Zero-Cost Abstractions&#x2001;🔮
+---
 
-- **Inline Optimization:** Effect constructors marked `#[inline]` for direct
-  embedding
-- **Generic Specialization:** Monomorphization creates specialized versions
-- **Stack Allocation:** Small effects avoid heap allocation
+## Development Guidelines 📖
 
-### 2. Memory Management Optimization&#x2001;🧠
+### Adding a Service Contract ➕
 
-- **Arena Allocation:** Related effects use arena allocation for locality
-- **Object Pooling:** Frequently used effect types are pooled
-- **Cache-Friendly Layout:** Data structures optimized for CPU cache
+1. Add the contract module under the right namespace and export it through the
+   module router (`Configuration/Source/Contract.rs`,
+   `Configuration/Source/Workbench.rs` or `Configuration/Source/Services.rs`).
+2. Declare the `async trait` bounded by `Environment::Trait + Send + Sync`;
+   return `Common::Enum` for failures.
+3. Add the `DTO` module and keep its fields `camelCase` on the wire.
+4. Add one effect constructor per operation that returns an
+   `Effect::Action::Struct` and clones captured arguments on each `Apply`.
+5. Update the matching test target and the DTO inventory when a family changes.
 
-### 3. Concurrency Optimization&#x2001;🔄
+### Adding an Effect ⚡
 
-- **Send + Sync Bounds:** Effects designed for seamless cross-thread usage
-- **Atomic Reference Counting:** Efficient `Arc` usage with minimal overhead
-- **Lock-Free Patterns:** Internal data structures use lock-free algorithms
+- Use `Effect::Action::Struct::New` for a replayable operation and
+  `Effect::Action::Once::Struct::New` when the operation moves its captured
+  arguments.
+- Keep the capability in the type parameter: the runtime supplies it through
+  `Environment::Requires::Trait`.
+- Parse or validate input before calling the capability; return
+  `Error::Common::Enum::InvalidArgument` with the argument name and reason.
 
-## Development Guidelines&#x2001;📖
+### Keeping the Boundary Green 🛡️
 
-### Adding New Services&#x2001;➕
+- Do not reference forbidden tokens or depend on forbidden crates.
+- Do not add a local classification ledger or a `pub use` facade outside the
+  allowed structure; run `Test/Boundary.rs` after changing module wiring.
+- `Report::Fn` scans `Configuration/Source` and `Configuration/Build.rs`; a
+  comment is not a fact, and the scan strips line comments outside literals.
 
-When adding new services to `Common`, follow these concrete patterns:
+### Formatting and Verification ✅
 
-1. **Define Service Interface:** Create Rust trait matching VSCode service
-   interface
-2. **Implement Effect Constructors:** Create ActionEffect constructors for
-   service operations
-3. **Define DTOs:** Create serializable DTOs for cross-language communication
-4. **Define Errors:** Add appropriate error variants to CommonError
+- Run `cargo test -p Common`, `pnpm test` and `pnpm run type-check`.
+- Format with the Land Prettier configuration and `Maintain`'s `Format` pass.
+- Build with `Maintain Build --Variant <name>` or
+  `Maintain Build --Profile <name>`.
 
-### Concrete Usage Patterns&#x2001;💡
+---
 
-#### Custom Effect Creation
+## Related Documentation 📚
 
-```rust
-use Common::FileSystem;
-use Common::Effect::ActionEffect;
-use std::sync::Arc;
+- [Architecture.md](./Architecture.md) - the architecture overview
+- [README.md](./README.md) - Element index, current shape and source map
+- [Mountain](https://github.com/CodeEditorLand/Mountain/tree/Current/Documentation/GitHub/Architecture.md) -
+  concrete contract implementations and the Echo-backed `ApplicationRunTime`
+- [Echo](https://github.com/CodeEditorLand/Echo/tree/Current/Documentation/GitHub/Architecture.md) -
+  work-stealing scheduler behind `Mountain`'s runtime
+- [RustInfrastructure](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/RustInfrastructure.md) -
+  Rust backend components
+- [Building](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/Building.md) -
+  build flow and `Maintain` commands
 
-// Advanced effect composition
-let complex_effect = FileSystem::ReadFile(path.clone())
-    .and_then(|content| FileSystem::WriteFile(other_path, content))
-    .map(|_| println!("File operation completed successfully"));
+---
 
-// Effect with custom error handling
-let resilient_effect = FileSystem::ReadFile(path)
-    .recover_with(|error| {
-        log::warn!("File read failed: {}", error);
-        ActionEffect::pure(Vec::new()) // Fallback to empty content
-    });
-```
-
-#### Performance Monitoring Integration
-
-```rust
-// Monitor effect execution performance
-let monitored_effect = effect
-    .with_execution_timing()
-    .with_resource_usage_tracking();
-
-// Real-time metrics collection
-let metrics = {
-    executions_per_second: u64,
-    average_latency_ms: f64,
-    error_rate: f64
-};
-```
-
-`Common` represents the foundational layer for lifting VSCode services into the
-Land ecosystem, providing the abstract contracts and patterns that enable
-type-safe, testable, and maintainable service implementations across Rust and
-TypeScript boundaries.
+**Project Maintainers:** Source Open
+([Source/Open@Editor.Land](mailto:Source/Open@Editor.Land)) |
+[GitHub Repository](https://github.com/CodeEditorLand/Common) |
+[Report an Issue](https://github.com/CodeEditorLand/Common/issues)

@@ -1,10 +1,3 @@
-# **Common**
-
-**Plane / Owner** - Product plane, owner `Common`: consumes observed/classified
-`RouteState` rows and generated contracts; never reads `Research/Keys`, driver
-crates or `Research/` artifacts; boundary audited by `Maintain::Boundary`
-(`MaintainBoundary` / `ElementBoundary` gates).
-
 <table>
 	<tr>
 		<td>
@@ -44,6 +37,17 @@ crates or `Research/` artifacts; boundary audited by `Maintain::Boundary`
 	</tr>
 </table>
 
+---
+
+# **Common**
+
+**Plane / Owner** - Product plane, owner `Common`: declares the shared
+contracts, DTOs, effect and environment system, transport and telemetry
+vocabulary, and the product-plane boundary gate
+(`Configuration/Source/Runtime/Boundary.rs`); never reads `Research/Keys`,
+driver crates or `Research/` artifacts; the gate is exercised by
+`Test/Boundary.rs`.
+
 The Pure Abstract Foundation for Land 🏞️
 
 > **`VS Code`'s codebase imports concrete implementations directly. Testing a
@@ -63,13 +67,35 @@ required."_
 
 ---
 
+## Table of Contents 📑
+
+1. [Overview](#overview)
+2. [Key Features](#key-features)
+3. [Core Architecture Principles](#core-architecture-principles)
+4. [System Architecture](#system-architecture)
+5. [Key Components](#key-components)
+6. [Project Structure](#project-structure)
+7. [In the Land Project](#in-the-land-project)
+8. [Plane and ownership](#plane-and-ownership)
+9. [Getting Started](#getting-started)
+10. [Security](#security)
+11. [Compatibility](#compatibility)
+12. [API Reference](#api-reference)
+13. [Related Documentation](#related-documentation)
+14. [License](#license)
+15. [Changelog](#changelog)
+16. [Funding & Acknowledgements](#funding--acknowledgements)
+
+---
+
 ## Overview 📋
 
-**Common** is the architectural core of the Land Code Editor and the shared
-vocabulary every Element speaks. It defines the contracts and the small
-supporting primitives, not the service implementations. Think of it as the
-agreement that `Mountain` ⛰️, `Grove` 🌳, `Cocoon` 🦋, `Wind` 🍃 and every
-sidecar build against.
+**Common** is the architectural core of the `Land` Code Editor and the shared
+vocabulary every Element speaks. It declares the async service contracts, the
+Rust effect and capability system, the shared DTO and error vocabulary, the
+transport contracts, the OTLP telemetry surface and the dependency-free
+TypeScript companions. Concrete hosts such as `Mountain` ⛰️ implement the
+contracts; `Common` itself ships no backend.
 
 Common gives the editor one shared vocabulary for services, data, errors and
 communication. Operations are described as values, so they can be tested without
@@ -81,43 +107,61 @@ keeps the bundlers aligned.
 
 It defines several things that the rest of the system depends on:
 
-- **Service contracts** - Abstract `async trait`s and effect constructors for
-  the editor domains: `Authentication`, `Chat`, `Comments`, `Command`,
-  `Configuration`, `CustomEditor`, `Debug`, `Diagnostic`, `Document`,
-  `Environment`, `ExtensionManagement`, `FileSystem`, `IPC`, `Keybinding`,
-  `LanguageFeature`, `LanguageModel`, `Localization`, `Notebook`, `Output`,
-  `Progress`, `Search`, `Secret`, `SourceControlManagement`, `StatusBar`,
-  `Storage`, `Synchronization`, `Tasks`, `Terminal`, `Testing`, `TreeView`,
-  `UriHandler`, `UserInterface`, `Webview`, `Window` and `Workspace`. Each trait
-  says _what_ needs to happen, never _how_.
+- **Service contracts** - Abstract `async trait`s and effect constructors for 35
+  service modules across the `Contract`, `Workbench` and `Services` namespaces:
+  `Authentication`, `Chat`, `Command`, `Comments`, `Configuration`,
+  `CustomEditor`, `Debug`, `Decoration`, `Diagnostic`, `Document`,
+  `ExtensionManagement`, `FileSystem`, `IPC`, `Keybinding`, `LanguageFeature`,
+  `LanguageModel`, `Localization`, `Notebook`, `Output`, `Progress`, `Search`,
+  `Secret`, `SourceControlManagement`, `Storage`, `Synchronization`, `Tasks`,
+  `Workspace`, `Testing`, `StatusBar`, `Terminal`, `TreeView`, `UriHandler`,
+  `UserInterface`, `Webview` and `Window`. Each trait says _what_ needs to
+  happen, never _how_.
 - **Effect system** - `Effect::Action::Struct` describes an async operation as a
-  first-class value (`Action::Once::Struct` for a one-shot operation),
+  first-class value (`Effect::Action::Once::Struct` for a one-shot operation),
   `Effect::RunTime::Trait` executes it against an environment, and
   `Effect::Execute::Fn` is the generic run helper. Operations can be inspected,
   composed and tested before execution.
 - **Environment and DI** - `Environment::Trait` is the capability-provider
-  marker; `Environment::Has::Trait` exposes an environment and
-  `Environment::Requires::Trait<Capability>` obtains a shared capability.
-- **Data Transfer Objects (DTOs)** - Serde-compatible structs per service domain
-  plus the top-level `DTO` module, forming the stable IPC contract between
-  `Mountain` ⛰️, `Cocoon` 🦋, `Grove` 🌳 and all sidecars.
+  marker; `Environment::Has::Trait` exposes the environment a runtime holds;
+  `Environment::Requires::Trait<Capability>` obtains a shared capability at
+  compile time; `Environment::Keys` owns the shared key vocabulary and
+  `Environment::Values` is the `env` namespace contract.
+- **Data Transfer Objects (DTOs)** - Serde-compatible `Struct` and `Enum` rows
+  per service domain plus the top-level `DTO` module, serialized in `camelCase`.
+  `Configuration/DTO.json` names each family's source and its generated `Sky`
+  and `Mountain` outputs.
 - **Unified error handling** - `Error::Common::Enum` covers filesystem,
-  configuration, command, language-feature, IPC, test, tree-view, webview and
-  general failures, with conversions from `std::io::Error`, `serde_json::Error`
-  and `tauri::Error`.
+  configuration, command, language-provider, test, TreeView/Webview, secret,
+  serialization and general failures, with conversions from `std::io::Error`
+  (via `FromStandardIOError`), `serde_json::Error`,
+  `std::string::FromUtf8Error`, `url::ParseError`, `uuid::Error` and
+  `tauri::Error`.
 - **Transport contract** - `Transport::Strategy::Trait` defines connect,
   disconnect, request, notification, streaming, capability and metrics
-  operations without committing to a wire protocol. Concrete `gRPC`, `IPC`,
-  `WASM` and `Mist` transports live in `Grove` 🌳.
-- **Telemetry** - `Telemetry/` is the shared `OTLP` telemetry surface consumed
-  by all `Rust` sidecars. `PostHog` is decommissioned; emission is
-  development-only and opt-in through `.env.Land.Telemetry`.
-- **Build defines** - `Build::Define::Table` is the `Rest`/`Vite` define
-  vocabulary mirrored into `Wind` 🍃's `Defines.ts` with `ResolveDefines`.
-- **TypeScript companions** - `Configuration/Source/*.ts` provides the
+  operations without committing to a wire protocol. `Transport::Manifest` owns
+  the typed row schema and static checks; concrete `gRPC`, `IPC` and `WASM`
+  strategies live in `Grove` 🌳, and the gRPC wire is the `Vine` 🌿 protocol.
+- **Telemetry** - `Configuration/Source/Communication/Telemetry/` is the shared
+  `OTLP` telemetry surface consumed by all `Rust` sidecars. Emission is
+  development-only and opt-in: `Allowed::OTLP` requires `debug_assertions` plus
+  `Capture` and `Emit`. `Common`'s loader reads `Capture`, `Emit` and `Pipe` and
+  falls back to `false`, `false` and `http://127.0.0.1:4318`; the
+  `.env.Land.Telemetry` overlay ships `Emit=false`, `Capture=false`, `Trace=`
+  empty and `Record=0`.
+- **Build defines** - `Build::Define::Table` is the shared JavaScript bundler
+  define vocabulary; `Wind` 🍃, `Sky` 🌌 and `Cocoon` 🦋 substitute it, and
+  `Wind` mirrors it into `Element/Wind/Source/Configuration/Defines.ts` with
+  `ResolveDefines`. `Maintain Codegen Sync` writes the mirror.
+- **TypeScript companions** - `Configuration/Source/Container.ts`,
+  `Configuration/Source/EffectSmol.ts`, `Configuration/Source/Errors.ts`,
+  `Configuration/Source/PubSub.ts`, `Configuration/Source/Ref.ts` and
+  `Configuration/Source/Result.ts` (with their subdirectories) provide the
   dependency-free `Container`, `EffectSmol`, `PubSub`, `Ref`, `Result` and
-  `Errors` runtime helpers, and `TypeScript/{Function,Interface}` holds the
-  Workers crypto/access helpers with a `vitest` suite.
+  `Errors` runtime helpers. `EffectSmol` is the `Async<T, E>` result helper:
+  failures are values, not exceptions. `TypeScript/Function/` and
+  `TypeScript/Interface/` hold the Workers crypto/access helpers with a `vitest`
+  suite.
 
 **Common is engineered to:**
 
@@ -127,12 +171,15 @@ It defines several things that the rest of the system depends on:
 2. **Enable Compile-Time DI** - The `Environment` traits let components declare
    what services they need without hard-coding where those services come from.
 3. **Stabilize Data Contracts** - All DTOs and error types form the stable IPC
-   contract between `Mountain` ⛰️, `Cocoon` 🦋, `Grove` 🌳 and all sidecars.
+   contract between `Mountain` ⛰️, `Sky` 🌌 and all sidecars.
 4. **Provide Transport-Agnostic Communication** - The `Transport::Strategy`
    trait abstracts the wire protocol so the same handler code works over `gRPC`,
-   `IPC`, `WASM` or `Mist` without changes.
-5. **Keep Bundlers in Lockstep** - One define table in `Build/Define.rs` is
-   mirrored to `Wind` 🍃 so `Rest` and `Vite` cannot drift.
+   `IPC` or `WASM` without changes.
+5. **Keep Bundlers in Lockstep** - One define table in
+   `Configuration/Source/Runtime/Build/Define.rs` is mirrored to `Wind` 🍃 so
+   `Rest` and `Vite` cannot drift.
+6. **Guard the Product Plane** - The boundary gate refuses forbidden tokens,
+   forbidden dependencies, local classification ledgers and `pub use` facades.
 
 ---
 
@@ -156,57 +203,43 @@ It defines several things that the rest of the system depends on:
 
 - **Channel and Event Registries.**
 
-    `Configuration/Source/IPC/Channel.rs` defines 572 Wind↔Mountain channels
-    (568 `prefix:method` colon wires plus 4 legacy non-colon wires) and
-    `IPC/SkyEvent.rs` defines 182 `sky://` events (the four notebook kernel
-    channels included); `Wind` mirrors both tables. Chat and language-model
-    state is intentionally absent from the `sky://` catalog: Sky has no chat or
-    language-model UI bridge, so no `sky://chat/*` or `sky://languageModel/*`
-    channel exists; the workbench reads its own services and the ext-host side
-    runs through Cocoon reverse routes, with `sky://aiSettingsSearch/*` the one
-    LM family that has a live Sky listener (`InstallSearch`).
-    `LanguageFeature/DTO/ProviderType.rs` has 55 variants, with
-    `DocumentRangeSemanticTokens` (52), `NewSymbolNames` (53) and
-    `StructuralDiff` (54) added at the end. The seven provider-contract modules
+    `Configuration/Source/Workbench/IPC/Channel.rs` defines 572 Wind↔Mountain
+    channels (568 `prefix:method` colon wires plus 4 non-colon wires) and
+    `Configuration/Source/Workbench/IPC/SkyEvent.rs` defines 182 `sky://`
+    events; `Wind` mirrors both tables. The `sky://` catalog has no
+    `sky://chat/*` or `sky://languageModel/*` wire; chat and language-model
+    state is not bridged over `sky://`.
+
+- **Provider contracts and language-feature types.**
+
     `CustomEditor`, `Debug`, `ExtensionManagement`, `Keybinding`, `Search`,
-    `Synchronization` and `Testing` declare their traits here. Provenance note:
-    `SkyChannels.ts` `EmittedFrom` is a syntactic scan of Mountain emit sites;
-    it skips `//! ## Legacy` modules, so the unreachable typed gRPC handler
-    files under `Mountain/Configuration/Source/RPC/CocoonService/` are no longer
-    listed as emitters. The two dead task channels (`sky://task/execute`,
-    `sky://task/terminate`) and the two dead terminal channels
-    (`sky://terminal/closed`, `sky://terminal/opened`) were removed together
-    with their Sky listeners; dynamic `format!` channels narrow to the suffix
-    literals named in their module, and the webview find-in-frame rows name
-    their live `IPC/WindServiceHandlers/Webview.rs` emitter. The four rows that
-    previously named only legacy helpers (`sky://decorations/changed`,
-    `sky://editor/saveAll`, `sky://output/hide`, `sky://progress/update`) name
-    their live callers. The Common wire tables changed only by removing those
-    four dead task/terminal wires (`SkyEvent.rs` 186 -> 182 rows); the
-    `Registry::Trait` signature is unchanged by the Mountain/Sky/Cocoon edits.
-    Verification status: these edits are static-only; no build, typecheck or
-    test has exercised them.
+    `Synchronization` and `Testing` declare their traits in Common.
+    `LanguageFeature::DTO::ProviderType::Enum` has 55 variants with fixed
+    discriminants from `Completion = 0` to `StructuralDiff = 54`.
 
 - **Unified error handling.**
 
     One structured error type covers every service domain. Conversions from I/O,
-    JSON and Tauri errors keep handling consistent.
+    JSON, UTF-8, URL, UUID and Tauri errors keep handling consistent.
 
 - **Transport-agnostic communication.**
 
     A transport contract separates handlers from the wire protocol. The same
-    handler code runs over gRPC, IPC, WASM or Mist.
+    handler code runs over gRPC, IPC or WASM. The gRPC wire is the `Vine`
+    protocol (loopback with a per-session token and optional TLS).
 
 - **OTLP telemetry.**
 
-    Shared OTLP telemetry is a no-op in release builds. Capture stays off unless
-    development collection is enabled through `.env.Land.Telemetry` (`Pipe`,
-    `Emit`, `Capture`, `Trace`, `Record`), and honors `Capture=false`.
+    Shared OTLP telemetry is a no-op in release builds. `Allowed::OTLP` opens
+    only in a debug build when both `Capture` and `Emit` are true. Common's
+    loader reads `Capture`, `Emit` and `Pipe` and falls back to `false`, `false`
+    and `http://127.0.0.1:4318`; the `.env.Land.Telemetry` overlay ships
+    `Emit=false`, `Capture=false`, `Trace=` empty and `Record=0`.
 
 - **Shared build define vocabulary.**
 
     One define table holds the shared build flags, render switch, telemetry keys
-    and diagnostic switches. Maintain Codegen Sync mirrors it to `Wind` 🍃.
+    and diagnostic switches. `Maintain Codegen Sync` mirrors it to `Wind` 🍃.
 
 - **TypeScript runtime companions.**
 
@@ -217,21 +250,25 @@ It defines several things that the rest of the system depends on:
 - **Minimal dependencies.**
 
     The crate keeps its dependency set small and contains no gRPC server or
-    transport implementation. The `tauri` dependency supplies only the error
-    conversion.
+    transport implementation. The `tauri` dependency supplies only the
+    `From<tauri::Error>` conversion; Tauri wire kinds (`TauriIPC`,
+    `TauriChannel`, `TauriEvents`) are string vocabulary in the transport
+    manifest. Common has no `redb` or `oxc` dependency.
 
 ---
 
 ## Core Architecture Principles 🏗️
 
-| Principle               | Description                                                                                                                   | Key Components                                                                              |
-| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| **Abstraction**         | Define every application capability as an abstract `async trait`. No concrete backend lives in the Rust contracts.            | `Configuration/Source/*/Provider.rs`, `Reader.rs`, `Writer.rs`, `Executor.rs`, `Manager.rs` |
-| **Declarativism**       | Represent every operation as an `Effect::Action::Struct` value. The crate provides one constructor per operation.             | `Configuration/Source/Effect/*`, effect constructor files                                   |
-| **Composability**       | The action system and trait-based DI are designed to compose complex workflows from simple, reusable pieces.                  | `Configuration/Source/Environment/*`, `Effect/*`                                            |
-| **Contract-First**      | Define all data structures and error types first. These form the stable contract for all other components.                    | `Configuration/Source/*/DTO.rs`, `Error.rs`, `DTO.rs`                                       |
-| **Single Define Table** | Keep the bundler define vocabulary in one Rust table and mirror it to `Wind` so bundlers cannot drift.                        | `Configuration/Source/Build/Define.rs`                                                      |
-| **Purity**              | No `gRPC` server, network transport implementation or Tauri application logic; `tauri` is used only for its error conversion. | `Cargo.toml`, `Configuration/Source/Error.rs`                                               |
+| Principle                   | Description                                                                                                                           | Key Components                                                                                           |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| **Abstraction**             | Define every application capability as an abstract `async trait`. No concrete backend lives in the Rust contracts.                    | `Configuration/Source/Contract/`, `Configuration/Source/Workbench/`, `Configuration/Source/Services/`    |
+| **Declarativism**           | Represent every operation as an `Effect::Action::Struct` value. The crate provides one constructor per operation.                     | `Configuration/Source/Runtime/Effect/`                                                                   |
+| **Composability**           | The action system and trait-based DI compose complex workflows from simple, reusable pieces.                                          | `Configuration/Source/Runtime/Environment/`, `Configuration/Source/Runtime/Effect/`                      |
+| **Contract-First**          | Define all data structures and error types first. These form the stable contract for all other components.                            | `Configuration/Source/Runtime/Error.rs`, `Configuration/Source/Runtime/DTO.rs`, `Configuration/DTO.json` |
+| **Single Define Table**     | Keep the bundler define vocabulary in one Rust table and mirror it to `Wind` so bundlers cannot drift.                                | `Configuration/Source/Runtime/Build/Define.rs`                                                           |
+| **No Element Dependencies** | The manifest depends on Substrate crates and the external crates in `Cargo.toml`; no Element crate is a dependency.                   | `Cargo.toml`                                                                                             |
+| **Purity**                  | No `gRPC` server, network transport implementation or Tauri application logic; `tauri` supplies only `From<tauri::Error>`.            | `Cargo.toml`, `Configuration/Source/Runtime/Error.rs`                                                    |
+| **Boundary Gate**           | The product-plane boundary gate refuses forbidden tokens, forbidden dependencies, local classification ledgers and `pub use` facades. | `Configuration/Source/Runtime/Boundary.rs`                                                               |
 
 ---
 
@@ -254,97 +291,133 @@ graph LR
             Runtime --> Action
         end
         subgraph DATA["Data Contracts"]
-            Services["24 service domains<br/>traits + effect constructors"]:::common
-            DTOs["DTO + per-domain DTOs<br/>serde-compatible"]:::common
+            Services["35 service modules<br/>traits + effect constructors"]:::common
+            DTOs["DTO + per-domain DTOs<br/>serde-compatible camelCase"]:::common
             Errors["Error::Common::Enum<br/>universal error enum"]:::common
         end
         subgraph INFRA["Infrastructure"]
-            Transport["Transport::Strategy::Trait<br/>CircuitBreaker \ Retry \ Selector \ Registry"]:::transport
+            Transport["Transport::Strategy::Trait<br/>Retry \ CircuitBreaker \ Manifest \ Selector \ Registry"]:::transport
             Telemetry["Telemetry - OTLP"]:::common
             Build["Build::Define::Table<br/>shared bundler defines"]:::common
-            TS["TypeScript companions<br/>Container \ EffectSmol \ PubSub \ Ref \ Result"]:::common
+            TS["TypeScript companions<br/>Container \ EffectSmol \ PubSub \ Ref \ Result \ Errors"]:::common
         end
     end
 
     subgraph MOUNTAIN["Mountain ⛰️ - Primary Consumer"]
         MEnv["Environment providers"]:::mountain
-        MRun["RunTime implementation"]:::mountain
+        MRun["ApplicationRunTime<br/>Echo-backed"]:::mountain
         MEnv -.implements.-> Services
         MRun -.executes.-> Action
         MRun -.uses.-> DTOs
     end
 
     subgraph GROVE["Grove 🌳 - Transport + Telemetry"]
-        GTrans["TransportStrategy implementations<br/>gRPC \ IPC \ WASM \ Mist"]:::consumer
-        GTrans -.implements.-> Transport
+        GTrans["Concrete transport strategies<br/>gRPC \ IPC \ WASM"]:::consumer
+        GTrans -.concrete strategies.-> Transport
     end
 
     Air["Air 🪁 daemon"]:::consumer
-    Air -.uses.-> Transport
     Air -.uses.-> Telemetry
+    Maintain["Maintain 💪🏻 build CLI"]:::consumer
+    Maintain -.uses.-> Transport
+    Maintain -.uses.-> Build
 
-    Tests["tests/ + Test/Assembly.rs"]:::consumer
-    Tests -.mocks / assembly.-> Services
+    Tests["tests/ + Test/"]:::consumer
+    Tests -.contracts / assembly.-> Services
 ```
 
 **Connection paths:**
 
-| Path                                         | Relationship                                 | Use Case                                         |
-| -------------------------------------------- | -------------------------------------------- | ------------------------------------------------ |
-| `Mountain` ⛰️ → `Common` 🧩                  | Implements traits, consumes effects and DTOs | Primary consumer of all service definitions      |
-| `Grove` 🌳 → `Common` 🧩 transport layer     | Implements `Transport::Strategy::Trait`      | `gRPC`, `IPC`, `WASM` and `Mist` transports      |
-| `Air` 🪁 → `Common` 🧩 transport + telemetry | Uses `Transport` and `Telemetry` modules     | Background daemon communication                  |
-| Sidecars → `Common` 🧩 telemetry             | Consumes the `OTLP` emit surface             | Shared telemetry across all `Rust` sidecars      |
-| `Wind` 🍃 / `Cocoon` 🦋 → `Common` 🧩        | Mirrors build defines and DTO contract       | Bundler define parity and IPC data compatibility |
-| `tests/` → `Common` 🧩                       | Runtime contract and assembly tests          | Fast, isolated unit and declaration tests        |
+| Path                                                         | Relationship                                                                                             | Use Case                                                     |
+| ------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| `Mountain` ⛰️ → `Common` 🧩                                  | Implements traits, consumes effects and DTOs                                                             | Primary consumer of all service definitions                  |
+| `Grove` 🌳 → `Common` 🧩 transport layer                     | Owns the concrete transport strategies                                                                   | `gRPC`, `IPC` and `WASM` transports; the gRPC wire is `Vine` |
+| `Maintain` 💪🏻 → `Common` 🧩 transport + build                | Derives transport manifest rows; reads build defines and policy tables                                   | Build, update and format CLI                                 |
+| `Rest` ⛱️ → `Common` 🧩 policy tables                        | Reads `Agent`, `RouteShell`, `LifecyclePhase`, `TauriConfig`, `Build` and `IPC` vocabulary               | Route-shell, lifecycle and Tauri-config facts                |
+| `Air` 🪁 / `Echo` 📣 / `Mist` 🌫️ / `SideCar` 🚃 / `Cache` 📦 | Telemetry surface, `Probe` policy tables and the boundary gate                                           | Sidecar telemetry and product-plane checks                   |
+| `Wind` 🍃 / `Sky` 🌌 / `Cocoon` 🦋 → `Common` 🧩 defines     | Substitute `Build::Define::Table`; `Wind` mirrors it into `Element/Wind/Source/Configuration/Defines.ts` | Bundler define parity                                        |
+| `tests/` + `Test/` → `Common` 🧩                             | Runtime contract and assembly tests                                                                      | Fast, isolated unit and declaration tests                    |
 
 ---
 
 ## Key Components 🧩
 
-| Component               | Path                                                                                         | Description                                                                                                                                                                         |
-| ----------------------- | -------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Library Root            | `Configuration/Source/Library.rs`                                                            | Crate root and module index.                                                                                                                                                        |
-| Home                    | `Configuration/Source/Home.rs`                                                               | Compile-time `Element/Common` and `Configuration/Source` paths.                                                                                                                     |
-| Assembly                | `Configuration/Source/Assembly.rs`                                                           | `Composite::Element_Assembly!` declaration (materials, requires, provides).                                                                                                         |
-| Surface                 | `Configuration/Source/Surface.rs` + `Surface/`                                               | Surface id grammar (`Identity`) and tree path scheme (`Path`).                                                                                                                      |
-| Template Lexeme         | `Configuration/Source/Template.rs`                                                           | Local `C!` lexeme for metadata parsing and `InvalidArgument` refusals.                                                                                                              |
-| Build Defines           | `Configuration/Source/Build.rs`, `Build/Define.rs`                                           | Shared bundler define table mirrored to Wind.                                                                                                                                       |
-| Effect                  | `Configuration/Source/Effect.rs` + `Effect/`                                                 | `Action::Struct`, `Action::Once`, `RunTime::Trait`, `Execute::Fn`.                                                                                                                  |
-| Environment             | `Configuration/Source/Environment.rs` + `Environment/`                                       | `Trait`, `Has::Trait`, `Requires::Trait` capability DI.                                                                                                                             |
-| Error                   | `Configuration/Source/Error.rs`                                                              | `Error::Common::Enum` universal structured error enum.                                                                                                                              |
-| DTO                     | `Configuration/Source/DTO.rs`                                                                | Workspace edit DTO; per-domain DTOs live in each service module.                                                                                                                    |
-| Utility                 | `Configuration/Source/Utility.rs`                                                            | `URLSerializationHelper` for `url::Url` serde support.                                                                                                                              |
-| Command                 | `Configuration/Source/Command.rs` + `Command/`                                               | `Executor` trait and `Execute`, `GetAll`, `Register`, `Unregister` constructors.                                                                                                    |
-| Configuration           | `Configuration/Source/Configuration.rs` + dir                                                | `Provider` and `Inspector` traits, DTOs, `Get`, `Inspect`, `Update`.                                                                                                                |
-| CustomEditor            | `Configuration/Source/CustomEditor.rs`                                                       | Custom editor provider service contract.                                                                                                                                            |
-| Debug                   | `Configuration/Source/Debug.rs`                                                              | Debug session, breakpoint and DAP message contract.                                                                                                                                 |
-| Diagnostic              | `Configuration/Source/Diagnostic.rs` + `Diagnostic/`                                         | `Manager` trait and `Clear`, `GetAll`, `Set` constructors.                                                                                                                          |
-| Document                | `Configuration/Source/Document.rs` + `Document/`                                             | `Provider` trait and `Apply`, `Open`, `Save`, `SaveAll`, `SaveAs` constructors.                                                                                                     |
-| ExtensionManagement     | `Configuration/Source/ExtensionManagement.rs`                                                | Extension install, uninstall and query contract.                                                                                                                                    |
-| FileSystem              | `Configuration/Source/FileSystem.rs` + `FileSystem/`                                         | `Reader`, `Writer`, `Watcher` traits and `Copy`, `CreateDirectory`, `CreateFile`, `Delete`, `ReadDirectory`, `ReadFile`, `Rename`, `StatFile`, `WriteFileBytes`, `WriteFileString`. |
-| IPC                     | `Configuration/Source/IPC.rs` + `IPC/`                                                       | `Channel`, `Provider`, `Request`, `Proxy`, `Notify`, `SkyEvent`, `EstablishHostConnection`.                                                                                         |
-| Keybinding              | `Configuration/Source/Keybinding.rs`                                                         | Keybinding provider contract.                                                                                                                                                       |
-| LanguageFeature         | `Configuration/Source/LanguageFeature.rs` + dir                                              | Provider registry, register/unregister constructors, 20 provider methods and DTOs.                                                                                                  |
-| Output                  | `Configuration/Source/Output.rs` + `Output/`                                                 | `OutputChannelManager` and append, clear, register, reveal, dispose constructors.                                                                                                   |
-| Search                  | `Configuration/Source/Search.rs`                                                             | Search provider contract.                                                                                                                                                           |
-| Secret                  | `Configuration/Source/Secret.rs` + `Secret/`                                                 | `SecretProvider` and `DeleteSecret`, `GetSecret`, `StoreSecret`.                                                                                                                    |
-| SourceControlManagement | `Configuration/Source/SourceControlManagement.rs` + dir                                      | SCM provider trait and DTOs.                                                                                                                                                        |
-| StatusBar               | `Configuration/Source/StatusBar.rs` + `StatusBar/`                                           | Status bar provider and entry DTO.                                                                                                                                                  |
-| Storage                 | `Configuration/Source/Storage.rs` + `Storage/`                                               | `StorageProvider`, `GetStorageItem`, `SetStorageItem`.                                                                                                                              |
-| Synchronization         | `Configuration/Source/Synchronization.rs`                                                    | Workspace synchronization provider contract.                                                                                                                                        |
-| Telemetry               | `Configuration/Source/Telemetry.rs` + `Telemetry/`                                           | `Capture`, `Client`, `Configuration`, `EmitOTLPSpan`, `Initialize`, `Allowed`, `Tier`, `Traceparent`.                                                                               |
-| Terminal                | `Configuration/Source/Terminal.rs` + `Terminal/`                                             | `TerminalProvider` and `CreateTerminal`.                                                                                                                                            |
-| Testing                 | `Configuration/Source/Testing.rs`                                                            | Test controller contract.                                                                                                                                                           |
-| Transport               | `Configuration/Source/Transport.rs` + `Transport/`                                           | `Strategy::Trait`, request/response/error/config/context/selector/registry, circuit breaker, retry, correlation, timestamp, type detection.                                         |
-| TreeView                | `Configuration/Source/TreeView.rs` + `TreeView/`                                             | Tree view provider and item/options DTOs.                                                                                                                                           |
-| UserInterface           | `Configuration/Source/UserInterface.rs` + dir                                                | Dialog, message, input box, quick pick and file filter contracts and DTOs.                                                                                                          |
-| Webview                 | `Configuration/Source/Webview.rs` + `Webview/`                                               | Webview provider and content options DTO.                                                                                                                                           |
-| Workspace               | `Configuration/Source/Workspace.rs` + `Workspace/`                                           | `WorkspaceProvider`, `EditApplier`, `ApplyEdit`, `FindFiles`, `FolderInfo`, `FoldersInfo`, `Name`, `OpenFile`, `RequestTrust`, `Trusted`, `ConfigurationPath`.                      |
-| TypeScript Runtime      | `Configuration/Source/{Container,EffectSmol,Errors,PubSub,Ref,Result}.ts`                    | Dependency-free runtime companions for the TypeScript side.                                                                                                                         |
-| Workers Crypto API      | `TypeScript/Function/`, `TypeScript/Interface/`                                              | `Access`, `Decrypt`, `Encrypt`, `Get`, `Put`, `Redirect`, `Response`, `Uint8ArrayFromObject`.                                                                                       |
-| Element Card            | `Source/Template.rs`                                                                         | Index-card renderer for the Element (`🧑🏻‍🏭`).                                                                                                                                         |
-| Tests                   | `tests/`, `Test/Assembly.rs`, `Test/Boundary.rs`, `Test/IPCVocabulary.rs`, `Test/Surface.rs` | Vitest contract tests and the Rust assembly, boundary, IPC vocabulary and surface tests.                                                                                            |
+| Component          | Path                                                                                                                                                                                                           | Description                                                                                                                                                         |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Library Root       | `Configuration/Source/Library.rs`                                                                                                                                                                              | Crate root, module declarations and re-exports.                                                                                                                     |
+| Home               | `Configuration/Source/Runtime/Home.rs`                                                                                                                                                                         | Compile-time `Root` and `Source` paths.                                                                                                                             |
+| Assembly           | `Configuration/Source/Runtime/Assembly.rs`                                                                                                                                                                     | `Compositional::Element_Assembly!` declaration: twelve materials, `Requires: ["clock"]` and `Provides: ["contracts"]`.                                              |
+| Export             | `Configuration/Source/Runtime/Export.rs`                                                                                                                                                                       | `common.contract@0.1\|contract,dto` dialect and the `contract` and `dto` payload contracts.                                                                         |
+| Boundary           | `Configuration/Source/Runtime/Boundary.rs`                                                                                                                                                                     | Product-plane boundary gate shared by every product Element.                                                                                                        |
+| Surface            | `Configuration/Source/Runtime/Surface.rs` + `Configuration/Source/Runtime/Surface/`                                                                                                                            | Surface id grammar (`Identity`) and tree path scheme (`Path`).                                                                                                      |
+| Template Lexeme    | `Configuration/Source/Template.rs`                                                                                                                                                                             | Local `C!` lexeme for metadata parsing and `InvalidArgument` refusals.                                                                                              |
+| Build Defines      | `Configuration/Source/Runtime/Build.rs` + `Configuration/Source/Runtime/Build/`                                                                                                                                | Shared bundler define table (`Define.rs`), `Dev` and `Increment` derivations.                                                                                       |
+| Effect             | `Configuration/Source/Runtime/Effect.rs` + `Configuration/Source/Runtime/Effect/`                                                                                                                              | `Action::Struct`, `Action::Once`, `RunTime::Trait`, `Execute::Fn`.                                                                                                  |
+| Environment        | `Configuration/Source/Runtime/Environment.rs` + `Configuration/Source/Runtime/Environment/`                                                                                                                    | `Trait`, `Has::Trait`, `Requires::Trait`, `Keys`, `Values`.                                                                                                         |
+| Error              | `Configuration/Source/Runtime/Error.rs`                                                                                                                                                                        | `Error::Common::Enum` and its conversions.                                                                                                                          |
+| DTO                | `Configuration/Source/Runtime/DTO.rs`                                                                                                                                                                          | Workspace edit DTO; per-domain DTOs live in each service module.                                                                                                    |
+| Utility            | `Configuration/Source/Runtime/Utility.rs`                                                                                                                                                                      | `URLSerializationHelper` for `url::Url` serde support.                                                                                                              |
+| Contract           | `Configuration/Source/Contract.rs` + `Configuration/Source/Contract/`                                                                                                                                          | `Service` and `Editor` category routers and eleven service contracts.                                                                                               |
+| Workbench          | `Configuration/Source/Workbench.rs` + `Configuration/Source/Workbench/`                                                                                                                                        | Eleven workspace-facing service contracts.                                                                                                                          |
+| Services           | `Configuration/Source/Services.rs` + `Configuration/Source/Services/`                                                                                                                                          | `Project`, `Quality` and `Surface` service contracts.                                                                                                               |
+| Communication      | `Configuration/Source/Communication.rs` + `Configuration/Source/Communication/`                                                                                                                                | `Transport` and `Telemetry` namespaces.                                                                                                                             |
+| Transport          | `Configuration/Source/Communication/Transport.rs` + `Configuration/Source/Communication/Transport/`                                                                                                            | `Strategy::Trait`, `Retry`, `CircuitBreaker`, `Manifest`, `Selector`, `Environment`, `Registry`, `Correlation`, `Timestamp` and `Message`.                          |
+| Telemetry          | `Configuration/Source/Communication/Telemetry.rs` + `Configuration/Source/Communication/Telemetry/`                                                                                                            | `Allowed`, `Capture`, `Client`, `Configuration`, `EmitOTLPSpan`, `Initialize`, `Tier` and `Traceparent`.                                                            |
+| Domain             | `Configuration/Source/Domain.rs` + `Configuration/Source/Domain/`                                                                                                                                              | `Agent`, `Probe`, `Profile`, `RouteShell`, `LifecyclePhase` and `TauriConfig` policy tables.                                                                        |
+| DTO Inventory      | `Configuration/DTO.json`                                                                                                                                                                                       | DTO family inventory and each family's generated `Sky` and `Mountain` outputs.                                                                                      |
+| Build Script       | `Configuration/Build.rs`                                                                                                                                                                                       | Emits the package version and build identity.                                                                                                                       |
+| TypeScript Runtime | `Configuration/Source/Container.ts`, `Configuration/Source/EffectSmol.ts`, `Configuration/Source/Errors.ts`, `Configuration/Source/PubSub.ts`, `Configuration/Source/Ref.ts`, `Configuration/Source/Result.ts` | Dependency-free runtime companions for the TypeScript side.                                                                                                         |
+| Workers Crypto API | `TypeScript/Function/`, `TypeScript/Interface/`                                                                                                                                                                | `Access`, `Decrypt`, `Encrypt`, `Get`, `Put`, `Redirect`, `Response`, `Uint8ArrayFromObject`.                                                                       |
+| Element Card       | `Source/Template.rs`                                                                                                                                                                                           | Index-card renderer for the Element (`🧑🏻‍🏭`).                                                                                                                         |
+| Scripts            | `Source/prepublishOnly.sh`, `Source/RestBinary.sh`                                                                                                                                                             | Compiles `Configuration/Source` with Rest; resolves the Rest executable.                                                                                            |
+| Tests              | `Test/`, `tests/`                                                                                                                                                                                              | Rust targets `Assembly`, `Boundary`, `IPCVocabulary`, `Surface`, `TransportManifest`; Vitest tests `AsyncAbort`, `Container`, `EffectSmol`, `Uint8ArrayFromObject`. |
+
+### Service Domains 📋
+
+Each module lives under `Configuration/Source/Contract/`,
+`Configuration/Source/Workbench/`, `Configuration/Source/Services/Project/`,
+`Configuration/Source/Services/Quality/` or
+`Configuration/Source/Services/Surface/`. Each service module is a router that
+declares its children; each child owns one trait, one DTO module or one effect
+constructor.
+
+| Namespace   | Module                             | Contract traits                                                                                                       | Domain                             |
+| ----------- | ---------------------------------- | --------------------------------------------------------------------------------------------------------------------- | ---------------------------------- |
+| `Contract`  | `Authentication`                   | `Authentication::Trait`                                                                                               | Authentication providers/sessions  |
+| `Contract`  | `Chat`                             | `Chat::Trait`                                                                                                         | Chat participants and sessions     |
+| `Contract`  | `Command`                          | `Command::Executor::Trait`                                                                                            | Command registration/execution     |
+| `Contract`  | `Comments`                         | `Comments::Trait`                                                                                                     | Comment controllers and threads    |
+| `Contract`  | `Configuration`                    | `Configuration::Provider::Trait`, `Configuration::Inspector::Trait`                                                   | Settings                           |
+| `Contract`  | `CustomEditor`                     | `CustomEditor::Trait`                                                                                                 | Custom editors                     |
+| `Contract`  | `Debug`                            | `Debug::Trait`                                                                                                        | Debug sessions                     |
+| `Contract`  | `Decoration`                       | `Decoration::Trait`                                                                                                   | Decorations                        |
+| `Contract`  | `Diagnostic`                       | `Diagnostic::Manager::Trait`                                                                                          | Diagnostics                        |
+| `Contract`  | `Document`                         | `Document::Provider::Trait`                                                                                           | Text documents                     |
+| `Contract`  | `ExtensionManagement`              | `ExtensionManagement::Trait`                                                                                          | Extension discovery/management     |
+| `Workbench` | `FileSystem`                       | `FileSystem::Reader::Trait`, `FileSystem::Writer::Trait`, `FileSystem::Watcher::Trait`, `FileSystem::Provider::Trait` | File I/O and watching              |
+| `Workbench` | `IPC`                              | `IPC::Provider::Trait`                                                                                                | Sidecar communication              |
+| `Workbench` | `Keybinding`                       | `Keybinding::Trait`                                                                                                   | Keybinding resolution              |
+| `Workbench` | `LanguageFeature`                  | `LanguageFeature::Registry::Trait`                                                                                    | Language intelligence              |
+| `Workbench` | `LanguageModel`                    | `LanguageModel::Trait`                                                                                                | Language models, tools and MCP     |
+| `Workbench` | `Localization`                     | `Localization::Trait`                                                                                                 | Localization bundles               |
+| `Workbench` | `Notebook`                         | `Notebook::Trait`                                                                                                     | Notebook documents                 |
+| `Workbench` | `Output`                           | `Output::Manager::Trait`                                                                                              | Output channels                    |
+| `Workbench` | `Progress`                         | `Progress::Trait`                                                                                                     | Progress reporting                 |
+| `Workbench` | `Search`                           | `Search::Trait`                                                                                                       | Workspace text search              |
+| `Workbench` | `Secret`                           | `Secret::Provider::Trait`                                                                                             | Secret storage                     |
+| `Services`  | `Project::SourceControlManagement` | `SourceControlManagement::Provider::Trait`                                                                            | Source control                     |
+| `Services`  | `Project::Storage`                 | `Storage::Provider::Trait`                                                                                            | Key-value storage                  |
+| `Services`  | `Project::Synchronization`         | `Synchronization::Trait`                                                                                              | Workspace synchronization          |
+| `Services`  | `Project::Tasks`                   | `Tasks::Trait`                                                                                                        | Task execution                     |
+| `Services`  | `Project::Workspace`               | `Workspace::Provider::Trait`, `Workspace::EditApplier::Trait`                                                         | Workspace folders, edits and trust |
+| `Services`  | `Quality::Testing`                 | `Testing::Trait`                                                                                                      | Test controllers                   |
+| `Services`  | `Surface::StatusBar`               | `StatusBar::Provider::Trait`                                                                                          | Status bar items                   |
+| `Services`  | `Surface::Terminal`                | `Terminal::Provider::Trait`, `Terminal::ShellIntegration::Trait`                                                      | Terminals                          |
+| `Services`  | `Surface::TreeView`                | `TreeView::Provider::Trait`                                                                                           | Tree views                         |
+| `Services`  | `Surface::UriHandler`              | `UriHandler::Trait`                                                                                                   | External URI handling              |
+| `Services`  | `Surface::UserInterface`           | `UserInterface::Provider::Trait`                                                                                      | Dialogs, messages and prompts      |
+| `Services`  | `Surface::Webview`                 | `Webview::Provider::Trait`                                                                                            | Webview panels                     |
+| `Services`  | `Surface::Window`                  | `Window::Trait`                                                                                                       | Window and editor surface          |
 
 ---
 
@@ -353,76 +426,76 @@ graph LR
 ```text
 Element/Common/
 ├── Configuration/
+│   ├── Build.rs                      # Build script: package version and build identity
+│   ├── DTO.json                      # DTO family inventory and generated outputs
 │   └── Source/
-│       ├── Library.rs                 # Crate root and module index
-│       ├── Home.rs                    # Crate and source paths
-│       ├── Assembly.rs                # Composite assembly declaration
-│       ├── Surface.rs                 # Surface id grammar and path owner
-│       │   ├── Identity.rs            # Surface id grammar and validation
-│       │   └── Path.rs                # Tree roots, builders and extractors
-│       ├── Template.rs                # Local C! lexeme
-│       ├── Build.rs                   # Build define module
-│       │   └── Define.rs              # Shared bundler define table
-│       ├── Effect.rs                  # Effect namespace
-│       │   ├── Action.rs              # Action::Struct + Action::Once
-│       │   ├── RunTime.rs             # Effect::RunTime::Trait
-│       │   └── Execute.rs             # Execute::Fn helper
-│       ├── Environment.rs             # Environment namespace
-│       │   ├── Has.rs                 # Has::Trait
-│       │   └── Requires.rs            # Requires::Trait
-│       ├── Error.rs                   # Error::Common::Enum
-│       ├── DTO.rs                     # Workspace edit DTO
-│       ├── Utility.rs                 # URLSerializationHelper
-│       ├── Command.rs + Command/      # Command contract + 5 effect modules
-│       ├── Configuration.rs + Configuration/  # Provider, Inspector, DTO/, Get, Inspect, Update
-│       ├── Diagnostic.rs + Diagnostic/
-│       ├── Document.rs + Document/
-│       ├── FileSystem.rs + FileSystem/        # Reader, Writer, Watcher, DTO, 10 effects
-│       ├── IPC.rs + IPC/                      # Channel, Provider, Request, Proxy, Notify, SkyEvent
-│       ├── LanguageFeature.rs + LanguageFeature/  # Registry, providers, DTO/
-│       ├── Output.rs + Output/
-│       ├── Secret.rs + Secret/
-│       ├── SourceControlManagement.rs + SourceControlManagement/
-│       ├── StatusBar.rs + StatusBar/
-│       ├── Storage.rs + Storage/
-│       ├── Telemetry.rs + Telemetry/          # Capture, Client, Configuration, EmitOTLPSpan, ...
-│       ├── Terminal.rs + Terminal/
-│       ├── Transport.rs + Transport/          # Strategy, CircuitBreaker, Retry, Selector, Registry
-│       ├── TreeView.rs + TreeView/
-│       ├── UserInterface.rs + UserInterface/
-│       ├── Webview.rs + Webview/
-│       ├── Workspace.rs + Workspace/
-│       ├── CustomEditor.rs            # Single-file service contracts
-│       ├── Debug.rs
-│       ├── ExtensionManagement.rs
-│       ├── Keybinding.rs
-│       ├── Search.rs
-│       ├── Synchronization.rs
-│       ├── Testing.rs
-│       ├── Container.ts               # Service token / DI container
-│       ├── EffectSmol.ts              # Async result runtime
-│       ├── Errors.ts                  # Tagged TypeScript errors
-│       ├── PubSub.ts                  # Fan-out event bus
-│       ├── Ref.ts                     # Reactive state cell
-│       └── Result.ts                  # Ok / Err helpers
-├── TypeScript/
-│   ├── Function/                      # Access, Decrypt, Encrypt, Get, Put, Redirect, Response, Uint8ArrayFromObject
-│   └── Interface/                     # Matching interfaces + Data, Object
-├── tests/                             # Vitest: AsyncAbort, Container, EffectSmol, Uint8ArrayFromObject
-├── Test/
-│   ├── Assembly.rs                    # Element assembly declaration test
-│   ├── Boundary.rs                    # Product-plane boundary gate tests
-│   ├── IPCVocabulary.rs               # Dispatch vocabulary vs the channel registry
-│   └── Surface.rs                     # Surface id and path round-trip tests
+│       ├── Library.rs                # Crate root and module index
+│       ├── Template.rs               # Common's C! lexeme
+│       ├── Contract.rs               # Contract namespace router (Service / Editor)
+│       ├── Contract/                 # Authentication, Chat, Command, Comments, Configuration,
+│       │                             # CustomEditor, Debug, Decoration, Diagnostic, Document,
+│       │                             # ExtensionManagement
+│       ├── Workbench.rs              # Workbench namespace router
+│       ├── Workbench/                # FileSystem, IPC, Keybinding, LanguageFeature, LanguageModel,
+│       │                             # Localization, Notebook, Output, Progress, Search, Secret
+│       ├── Services.rs               # Services namespace router (Project / Quality / Surface)
+│       ├── Services/                 # Project (SourceControlManagement, Storage, Synchronization,
+│       │                             # Tasks, Workspace), Quality (Testing), Surface (StatusBar,
+│       │                             # Terminal, TreeView, UriHandler, UserInterface, Webview, Window)
+│       ├── Runtime.rs                # Runtime namespace router
+│       ├── Runtime/
+│       │   ├── Assembly.rs           # Composite assembly declaration (12 materials)
+│       │   ├── Boundary.rs           # Product-plane boundary gate
+│       │   ├── Build.rs + Build/     # Bundler define vocabulary (Define, Dev, Increment)
+│       │   ├── DTO.rs                # Workspace edit DTO
+│       │   ├── Effect.rs + Effect/   # Action, Action::Once, RunTime, Execute
+│       │   ├── Environment.rs + Environment/  # Trait, Has, Requires, Keys, Values
+│       │   ├── Error.rs              # Error::Common::Enum
+│       │   ├── Export.rs + Export/   # Export dialect and payload contracts
+│       │   ├── Home.rs               # Compile-time Root and Source paths
+│       │   ├── Surface.rs + Surface/ # Surface identity grammar and path roots
+│       │   └── Utility.rs            # URLSerializationHelper
+│       ├── Domain.rs                 # Domain namespace router
+│       ├── Domain/                   # Agent, Probe, Profile, RouteShell, LifecyclePhase, TauriConfig
+│       ├── Communication.rs          # Communication namespace router
+│       ├── Communication/
+│       │   ├── Transport.rs + Transport/  # Strategy, Retry, CircuitBreaker, Manifest,
+│       │   │                              # Selection (Selector, Environment, Registry), Time, Message
+│       │   └── Telemetry.rs + Telemetry/  # Allowed, Capture, Client, Configuration,
+│       │                                  # EmitOTLPSpan, Initialize, Tier, Traceparent
+│       ├── Container.ts + Container/ # TypeScript service-token container
+│       ├── EffectSmol.ts + EffectSmol/  # TypeScript Async result primitives
+│       ├── Errors.ts + Errors/       # TypeScript tagged error factories
+│       ├── PubSub.ts + PubSub/       # TypeScript event bus
+│       ├── Ref.ts + Ref/             # TypeScript state cell
+│       └── Result.ts + Result/       # TypeScript Ok/Err narrowing helpers
 ├── Source/
-│   └── Template.rs                    # Element index card
+│   ├── prepublishOnly.sh             # Compiles Configuration/Source with Rest
+│   ├── RestBinary.sh                 # Resolves the Rest executable
+│   └── Template.rs                   # Element index card
+├── TypeScript/
+│   ├── Function/                     # Access, Decrypt, Encrypt, Get, Put, Redirect, Response, Uint8ArrayFromObject
+│   └── Interface/                    # Matching interfaces + Data, Object
+├── Test/
+│   ├── Assembly.rs                   # Element assembly declaration test
+│   ├── Boundary.rs                   # Product-plane boundary gate tests
+│   ├── IPCVocabulary.rs              # Dispatch vocabulary vs the channel registry
+│   ├── Surface.rs                    # Surface id and path round-trip tests
+│   └── TransportManifest.rs          # Transport manifest contract tests
+├── tests/
+│   ├── AsyncAbort.test.ts
+│   ├── Container.test.ts
+│   ├── EffectSmol.test.ts
+│   └── Uint8ArrayFromObject.test.ts
 ├── Documentation/GitHub/
+│   ├── README.md
 │   ├── Architecture.md
 │   └── DeepDive.md
 ├── Cargo.toml
 ├── package.json
-├── vitest.config.ts
 ├── tsconfig.json
+├── tsconfig.check.json
+├── vitest.config.ts
 ├── CHANGELOG.md
 ├── LICENSE
 └── README.md
@@ -436,18 +509,46 @@ Element/Common/
 is built. It has no knowledge of its consumers, but they are entirely dependent
 on it.
 
+The Cargo consumers are `Air` 🪁, `Cache` 📦, `Echo` 📣, `Grove` 🌳,
+`Maintain` 💪🏻, `Mist` 🌫️, `Mountain` ⛰️, `Rest` ⛱️, `SideCar` 🚃 and `Vine` 🌿.
+The JavaScript bundlers `Wind` 🍃, `Sky` 🌌 and `Cocoon` 🦋 substitute the
+shared build defines; `Wind` mirrors the define table into
+`Element/Wind/Source/Configuration/Defines.ts`.
+
 ### Integration 🔗
 
-| Consumer        | How Common is Used                                                                                     |
-| --------------- | ------------------------------------------------------------------------------------------------------ |
-| **Mountain** ⛰️ | Primary consumer - implements the traits with concrete providers and executes `Effect::Action` values. |
-| **Grove** 🌳    | Implements `Transport::Strategy::Trait` for `gRPC`, `IPC`, `WASM` and `Mist`; uses shared telemetry.   |
-| **Cocoon** 🦋   | Shares the DTO data contract vocabulary over IPC.                                                      |
-| **Wind** 🍃     | Mirrors `Build/Define.rs` into `Defines.ts` and consumes the shared service vocabulary.                |
-| **Air** 🪁      | Uses the `Transport` and `Telemetry` modules for daemon communication.                                 |
-| **Echo** 📣     | Consumes the shared `OTLP` telemetry pipe.                                                             |
-| **Sidecars**    | All `Rust` sidecars consume the shared telemetry pipe.                                                 |
-| **Tests**       | Mock trait providers and the `tests/` runtime contracts enable isolated unit testing.                  |
+| Consumer                                 | How Common is Used                                                                                                                                                                               |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Mountain** ⛰️                          | Primary consumer - implements the traits with concrete providers, runs `Effect::Action` values through its Echo-backed `ApplicationRunTime`, and consumes the DTO, transport and IPC vocabulary. |
+| **Grove** 🌳                             | Owns the concrete gRPC, IPC and WASM transport strategies; uses the shared error, trait and boundary vocabulary.                                                                                 |
+| **Maintain** 💪🏻                          | Derives transport manifest rows from Rest, Water and Common facts; reads the policy tables and build defines; owns the build, update and format CLI.                                             |
+| **Rest** ⛱️                              | Reads the policy tables (`Agent`, `RouteShell`, `LifecyclePhase`, `TauriConfig`), the `IPC` vocabulary and the telemetry surface.                                                                |
+| **Air** 🪁                               | Reads the `Probe` policy tables, initializes the shared telemetry surface and runs the product-plane boundary gate.                                                                              |
+| **Echo** 📣                              | Uses the telemetry capture surface and runs the product-plane boundary gate.                                                                                                                     |
+| **Mist** 🌫️                              | Uses the telemetry capture surface and runs the product-plane boundary gate.                                                                                                                     |
+| **SideCar** 🚃                           | Initializes the shared telemetry surface and runs the product-plane boundary gate.                                                                                                               |
+| **Cache** 📦                             | Runs the product-plane boundary gate.                                                                                                                                                            |
+| **Vine** 🌿                              | Uses the `IPC` vocabulary and runs the product-plane boundary gate.                                                                                                                              |
+| **Wind** 🍃 / **Sky** 🌌 / **Cocoon** 🦋 | Substitute `Build::Define::Table`; `Wind` mirrors the table into `Element/Wind/Source/Configuration/Defines.ts` with `ResolveDefines`.                                                           |
+| **Tests**                                | Mock trait providers and the `tests/` runtime contracts enable isolated unit testing.                                                                                                            |
+
+---
+
+## Plane and ownership 🧭
+
+- **Plane:** Product plane.
+- **Owner:** `Common`.
+- **Writes:** The shared contracts, DTOs, effect and environment system,
+  transport and telemetry vocabulary, the DTO inventory and the product-plane
+  boundary gate.
+- **Gates:** `cargo test -p Common`, `pnpm test`, `pnpm run type-check` and the
+  product-plane boundary gate (`Test/Boundary.rs`).
+- **Boundary:** `Configuration/Source/Runtime/Boundary.rs` is the shared
+  product-plane gate; `Test/Boundary.rs` runs `Common::Boundary_Tests!(Common)`.
+  `Common` has no Element dependencies.
+- **Scripts:** `Source/prepublishOnly.sh` compiles `Configuration/Source` with
+  Rest's `Compile` verb; `Source/RestBinary.sh` resolves the Rest executable.
+  `Maintain` owns the build, update and format CLI.
 
 ---
 
@@ -456,14 +557,14 @@ on it.
 ### Prerequisites 📦
 
 - **`Rust`** 1.85 or later (edition 2024; the workspace pins a nightly toolchain
-  with `rustfmt`, `clippy` and `rust-src`)
+  with `rustfmt`, `clippy`, `rust-src`, `rust-analyzer`, `miri`, `llvm-tools`
+  and `rust-docs`)
 - **Node.js** and **pnpm** for the TypeScript runtime companions and the
   `vitest` suite
 
 ### Build 📦
 
-`Common` is intended to be used as a local workspace dependency within the
-`Land` workspace:
+`Common` is a local workspace dependency within the `Land` workspace:
 
 ```toml
 [dependencies]
@@ -477,6 +578,11 @@ pnpm install
 pnpm run type-check
 ```
 
+`Maintain` owns the full build, update and format CLI; builds are single-Variant
+through `Maintain Build --Variant <name>` or `Maintain Build --Profile <name>`.
+`Common` keeps `Source/prepublishOnly.sh` and `Source/RestBinary.sh` for the
+Rest compile step.
+
 ### Test 🧪
 
 ```bash
@@ -485,12 +591,16 @@ cargo test -p Common
 
 # TypeScript contract tests (vitest)
 pnpm test
+
+# TypeScript type check
+pnpm run type-check
 ```
 
-`pnpm test` runs `vitest run` over `tests/AsyncAbort.test.ts`,
+`pnpm test` runs `vitest --run` over `tests/AsyncAbort.test.ts`,
 `tests/Container.test.ts`, `tests/EffectSmol.test.ts` and
 `tests/Uint8ArrayFromObject.test.ts`. `cargo test -p Common` runs the
-`Assembly`, `Boundary`, `IPCVocabulary` and `Surface` tests from `Test/`.
+`Assembly`, `Boundary`, `IPCVocabulary`, `Surface` and `TransportManifest`
+targets from `Test/`.
 
 ### Usage 🚀
 
@@ -500,13 +610,13 @@ pnpm test
 ```rust
 // In the consuming Element
 
-use Common::Environment;
-use Common::Error::Common as CommonError;
+use async_trait::async_trait;
 use Common::FileSystem;
+use Common::Error::Common as ErrorCommon;
 
 #[async_trait]
 impl FileSystem::Reader::Trait for MountainEnvironment {
-    async fn ReadFile(&self, Path: &PathBuf) -> Result<Vec<u8>, CommonError::Enum> {
+    async fn ReadFile(&self, Path: &PathBuf) -> Result<Vec<u8>, ErrorCommon::Enum> {
         // ... actual tokio::fs call ...
     }
     // ... StatFile, ReadDirectory ...
@@ -523,10 +633,10 @@ use std::path::PathBuf;
 use std::sync::Arc;
 
 use Common::Effect::{Execute, RunTime};
-use Common::Error::Common as CommonError;
 use Common::FileSystem;
+use Common::Error::Common as ErrorCommon;
 
-async fn SomeLogic(RunTime: Arc<impl RunTime::Trait>) -> Result<Vec<u8>, CommonError::Enum> {
+async fn SomeLogic(RunTime: Arc<impl RunTime::Trait>) -> Result<Vec<u8>, ErrorCommon::Enum> {
     let ReadEffect = FileSystem::ReadFile::Fn(PathBuf::from("/my/file.txt"));
 
     Execute::Fn(RunTime, ReadEffect).await
@@ -535,16 +645,18 @@ async fn SomeLogic(RunTime: Arc<impl RunTime::Trait>) -> Result<Vec<u8>, CommonE
 
 ### Key Dependencies 🧩
 
-| Crate                                                                              | Purpose                                                                                 |
+| Crate / package                                                                    | Purpose                                                                                 |
 | ---------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
 | `serde`, `serde_json`                                                              | Serialization for all DTOs and error payloads                                           |
 | `tokio`                                                                            | Async runtime for trait definitions and tests                                           |
 | `async-trait`                                                                      | Enables `async fn` in trait definitions                                                 |
 | `thiserror`                                                                        | Derive macro for `Error::Common::Enum`                                                  |
 | `url`, `uuid`, `futures`, `anyhow`, `log`, `rand`                                  | Supporting types for URLs, IDs, streams, errors and logging                             |
-| `tauri`                                                                            | Supplies `tauri::Error` for the `Error::Common::Enum` conversion                        |
-| `Lexeme`, `Connective`, `Compositional`, `Composite`, `Console`, `Hosted`, `Store` | Workspace substrates for lexemes, assembly, composition, telemetry, hosting and storage |
+| `tauri`                                                                            | `From<tauri::Error>` conversion; Tauri wire kinds in the transport manifest vocabulary  |
+| `Composite`, `Compositional`, `Connective`, `Console`, `Hosted`, `Lexeme`, `Store` | Workspace substrates for lexemes, assembly, composition, telemetry, hosting and storage |
+| `Identity` (build)                                                                 | Emits the package version and build identity                                            |
 | `bbtree` (dev)                                                                     | Ordered map used by tests                                                               |
+| `@cloudflare/workers-types`, `@codeeditorland/rest`, `vitest` (dev)                | Workers types, Rest package and the TypeScript test runner                              |
 
 ---
 
@@ -552,15 +664,16 @@ async fn SomeLogic(RunTime: Arc<impl RunTime::Trait>) -> Result<Vec<u8>, CommonE
 
 Common enforces security at the architectural level:
 
-| Layer              | Mechanism                                                                                                              |
-| ------------------ | ---------------------------------------------------------------------------------------------------------------------- |
-| **Architecture**   | No concrete service implementations - consumers cannot bypass trait boundaries                                         |
-| **Type system**    | All capabilities are abstract `async trait`s with explicit type signatures                                             |
-| **Error types**    | Single `Error::Common::Enum` prevents information leakage through ad-hoc error types                                   |
-| **Dependencies**   | No `gRPC` server or network transport implementation; `tauri` is used only for its error conversion                    |
-| **Telemetry**      | Capture functions are no-ops in release builds (`cfg!(debug_assertions)`) and honor `Capture=false` and per-pipe gates |
-| **Data contracts** | `serde`-compatible DTOs with explicit schemas prevent deserialization attacks                                          |
-| **Testing**        | Mock implementations and runtime contract tests allow security-critical paths to be tested in isolation                |
+| Layer              | Mechanism                                                                                                                       |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
+| **Architecture**   | No concrete service implementations - consumers cannot bypass trait boundaries                                                  |
+| **Type system**    | All capabilities are abstract `async trait`s with explicit type signatures                                                      |
+| **Error types**    | Single `Error::Common::Enum` prevents information leakage through ad-hoc error types                                            |
+| **Dependencies**   | No `gRPC` server or network transport implementation; `tauri` supplies only `From<tauri::Error>`; no `redb` or `oxc` dependency |
+| **Telemetry**      | Capture is a no-op in release builds; `Allowed::OTLP` requires `debug_assertions` and both `Capture` and `Emit`                 |
+| **Data contracts** | `serde`-compatible DTOs with explicit schemas prevent deserialization attacks                                                   |
+| **Boundary**       | Product-plane gate refuses forbidden tokens, forbidden dependencies, local classification ledgers and `pub use` facades         |
+| **Testing**        | Mock implementations and runtime contract tests allow security-critical paths to be tested in isolation                         |
 
 ---
 
@@ -568,16 +681,20 @@ Common enforces security at the architectural level:
 
 Common is designed to be compatible with:
 
-| Target          | Integration                                                                                  |
-| --------------- | -------------------------------------------------------------------------------------------- |
-| **Mountain** ⛰️ | Primary consumer - implements traits, executes effects, consumes DTOs                        |
-| **Grove** 🌳    | Implements `Transport::Strategy::Trait` for `gRPC`, `IPC`, `WASM` and `Mist`; uses telemetry |
-| **Cocoon** 🦋   | Shares the DTO data contract vocabulary over IPC                                             |
-| **Wind** 🍃     | Mirrors `Build/Define.rs` into `Defines.ts` and shares service vocabulary                    |
-| **Air** 🪁      | Consumes `Transport` and `Telemetry` modules for daemon communication                        |
-| **Echo** 📣     | Consumes the shared `OTLP` telemetry pipe                                                    |
-| **Sidecars**    | All `Rust` sidecars consume the shared telemetry pipe                                        |
-| **Tests**       | Mock implementations and `vitest` / assembly tests enable isolated verification              |
+| Target                                   | Integration                                                                                                                  |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| **Mountain** ⛰️                          | Primary consumer - implements traits, executes effects, consumes DTOs and transport vocabulary                               |
+| **Grove** 🌳                             | Owns the concrete gRPC, IPC and WASM transport strategies; uses shared telemetry and error vocabulary                        |
+| **Maintain** 💪🏻                          | Reads transport manifest contracts, environment, IPC, policy tables and build defines; owns the build, update and format CLI |
+| **Rest** ⛱️                              | Reads the policy tables, `IPC` vocabulary and telemetry surface                                                              |
+| **Air** 🪁                               | Reads `Probe` policy tables, uses telemetry and the boundary gate                                                            |
+| **Echo** 📣                              | Uses the telemetry capture surface and boundary gate                                                                         |
+| **Mist** 🌫️                              | Uses the telemetry capture surface and boundary gate                                                                         |
+| **SideCar** 🚃                           | Uses the telemetry surface and boundary gate                                                                                 |
+| **Cache** 📦                             | Uses the boundary gate                                                                                                       |
+| **Vine** 🌿                              | Uses the `IPC` vocabulary and boundary gate                                                                                  |
+| **Wind** 🍃 / **Sky** 🌌 / **Cocoon** 🦋 | Substitute the shared build defines; `Wind` mirrors the define table into `Element/Wind/Source/Configuration/Defines.ts`     |
+| **Tests**                                | Mock implementations and `vitest` / assembly tests enable isolated verification                                              |
 
 ---
 
@@ -588,15 +705,25 @@ Common is designed to be compatible with:
 - [Deep Dive](https://github.com/CodeEditorLand/Common/tree/Current/Documentation/GitHub/DeepDive.md) -
   the effect system, trait-based dependency injection, and guide for adding new
   services
+- [Element README](https://github.com/CodeEditorLand/Common/tree/Current/Documentation/GitHub/README.md) -
+  current shape, source map and boundaries
 - **[Rust API Documentation](https://rust.documentation.common.editor.land/)** 📖
 - [Library Root](https://github.com/CodeEditorLand/Common/tree/Current/Configuration/Source/Library.rs) -
   module index and re-exports
-- [Effect System](https://github.com/CodeEditorLand/Common/tree/Current/Configuration/Source/Effect/) -
+- [Effect System](https://github.com/CodeEditorLand/Common/tree/Current/Configuration/Source/Runtime/Effect/) -
   `Action`, `RunTime` and `Execute`
-- [Transport Contract](https://github.com/CodeEditorLand/Common/tree/Current/Configuration/Source/Transport/Strategy.rs) -
+- [Environment](https://github.com/CodeEditorLand/Common/tree/Current/Configuration/Source/Runtime/Environment/) -
+  `Trait`, `Has`, `Requires`, `Keys` and `Values`
+- [Transport Contract](https://github.com/CodeEditorLand/Common/tree/Current/Configuration/Source/Communication/Transport/Contract/Strategy.rs) -
   `Transport::Strategy::Trait`
-- [Telemetry](https://github.com/CodeEditorLand/Common/tree/Current/Configuration/Source/Telemetry.rs) -
+- [Telemetry](https://github.com/CodeEditorLand/Common/tree/Current/Configuration/Source/Communication/Telemetry.rs) -
   shared `OTLP` surface
+- [Boundary Gate](https://github.com/CodeEditorLand/Common/tree/Current/Configuration/Source/Runtime/Boundary.rs) -
+  product-plane checks
+- [Build Defines](https://github.com/CodeEditorLand/Common/tree/Current/Configuration/Source/Runtime/Build/Define.rs) -
+  shared bundler define table
+- [DTO Inventory](https://github.com/CodeEditorLand/Common/tree/Current/Configuration/DTO.json) -
+  DTO families and generated outputs
 
 ---
 
@@ -620,6 +747,18 @@ Common is designed to be compatible with:
   [GitHub](https://github.com/CodeEditorLand/Echo)
 - **Air** 🪁 - background daemon -
   [GitHub](https://github.com/CodeEditorLand/Air)
+- **Maintain** 💪🏻 - maintenance toolkit and build CLI -
+  [GitHub](https://github.com/CodeEditorLand/Maintain)
+- **Rest** ⛱️ - `TypeScript` compiler and output-transform Element -
+  [GitHub](https://github.com/CodeEditorLand/Rest)
+- **Vine** 🌿 - `gRPC` protocol layer -
+  [GitHub](https://github.com/CodeEditorLand/Vine)
+- **Cache** 📦 - cache Element -
+  [GitHub](https://github.com/CodeEditorLand/Cache)
+- **Mist** 🌫️ - filesystem indexing sidecar -
+  [GitHub](https://github.com/CodeEditorLand/Mist)
+- **SideCar** 🚃 - sidecar download and bootstrap -
+  [GitHub](https://github.com/CodeEditorLand/SideCar)
 - [Why Rust](https://Editor.Land/Doc/why-rust)
 
 ---
@@ -707,8 +846,7 @@ This project is funded through
 
 ---
 
-**Project Maintainers**: Source Open
-([Source/Open@editor.land](mailto:Source/Open@editor.land)) |
+**Project Maintainers:** Source Open
+([Source/Open@Editor.Land](mailto:Source/Open@Editor.Land)) |
 [GitHub Repository](https://github.com/CodeEditorLand/Common) |
-[Report an Issue](https://github.com/CodeEditorLand/Common/issues) |
-[Security Policy](https://github.com/CodeEditorLand/Common/security/policy)
+[Report an Issue](https://github.com/CodeEditorLand/Common/issues)

@@ -1,49 +1,33 @@
-<table>
-	<tr>
-		<td colspan="1">
-			<h3 align="center">
-				<picture>
-					<source media="(prefers-color-scheme: dark)" srcset="https://editor.land/Dark/Image/GitHub/Land.svg" />
-					<source media="(prefers-color-scheme: light)" srcset="https://editor.land/Image/GitHub/Land.svg" />
-					<img width="28" alt="Land Logo" src="https://editor.land/Image/GitHub/Land.svg" />
-				</picture>
-			</h3>
-		</td>
-		<td colspan="3" valign="top">
-			<h3 align="center">
-				Common&#x2001;🧑🏻‍🏭
-			</h3>
-		</td>
-	</tr>
-</table>
+# Common Architecture
+
+`Common` is the shared contract and primitive Element for `Land`. It is an
+abstract library: every application capability is declared as an async trait,
+operations are described as values, and the shared data, error, transport and
+telemetry vocabulary lives here. No concrete backend implementation lives in the
+crate.
+
+The Rust crate root is `Configuration/Source/Library.rs`; the TypeScript
+companions sit beside it at `Configuration/Source/EffectSmol.ts`,
+`Configuration/Source/Container.ts`, `Configuration/Source/Errors.ts`,
+`Configuration/Source/PubSub.ts`, `Configuration/Source/Ref.ts` and
+`Configuration/Source/Result.ts`. The manifest is `Cargo.toml`; the build script
+is `Configuration/Build.rs`. `Maintain` owns the build, update and format CLI;
+`Common` keeps its helper scripts at `Source/prepublishOnly.sh` and
+`Source/RestBinary.sh`.
 
 ---
 
-# **Common** Architecture
-
-`Common` is the architectural foundation of `Land`'s native `Rust` backend. It
-is a pure abstract library that defines:
-
-- Every application capability as async traits
-- The `ActionEffect` declarative system
-- Data Transfer Objects (`DTO`s)
-- A universal error type
-
-It contains no concrete implementations.
-
----
-
-## Table of Contents 📖
+## Table of Contents 📑
 
 1. [Overview](#overview)
 2. [Architecture Principles](#architecture-principles)
 3. [Trait Architecture](#trait-architecture)
-4. [ActionEffect System](#actioneffect-system)
+4. [Effect System](#effect-system)
 5. [Environment and Dependency Injection](#environment-and-dependency-injection)
 6. [Data Transfer Objects](#data-transfer-objects)
-7. [CommonError](#commonerror)
+7. [Error Model](#error-model)
 8. [Transport Layer](#transport-layer)
-9. [Telemetry Module](#telemetry-module)
+9. [Telemetry](#telemetry)
 10. [Service Domain Map](#service-domain-map)
 11. [Related Documentation](#related-documentation)
 
@@ -51,340 +35,481 @@ It contains no concrete implementations.
 
 ```mermaid
 graph TB
-    subgraph Common["Common Abstract Core"]
-        TRAITS["Async Traits<br/>FileSystem / Terminal /<br/>Configuration / Workspace<br/>+ 20 more"]
-        AE["ActionEffect<br/>System<br/>description / execution<br/>separation"]
-        ENV["Environment / Requires<br/>compile-time DI"]
-        DTO["Data Transfer Objects<br/>FileStat / InitData /<br/>TerminalOptions"]
-        ERR["CommonError<br/>unified error enum"]
-        TRANS["Transport Layer<br/>TransportStrategy + Config"]
-        TEL["Telemetry<br/>OTLP only (dev opt-in)"]
+    subgraph Common["Common shared contracts"]
+        TRAITS["Async trait contracts<br/>Contract / Workbench / Services"]
+        EFFECT["Effect::Action / Effect::RunTime<br/>description and execution"]
+        ENV["Environment::Requires<br/>capability DI"]
+        DTO["DTO modules<br/>serde camelCase shapes"]
+        ERR["Error::Common::Enum<br/>one shared error type"]
+        TRANSPORT["Transport contracts<br/>Strategy / Retry / Manifest / Selector"]
+        TELEMETRY["Telemetry<br/>OTLP only, dev opt-in"]
+        TS["TypeScript companions<br/>EffectSmol / Container / PubSub / Ref / Result / Errors"]
 
-        TRAITS --> AE
-        AE --> ENV
-        ENV -->|"capability resolution"| TRAITS
+        TRAITS --> EFFECT
+        EFFECT --> ENV
+        ENV -->|"Require()"| TRAITS
         DTO --> TRAITS
-        DTO --> AE
         ERR --> TRAITS
-        ERR --> AE
-        TRANS --> ENV
-        TEL -.->|"emit events"| TRAITS
+        ERR --> EFFECT
+        TRANSPORT --> ENV
+        TELEMETRY -.->|"land:<tier>:* spans"| TRAITS
     end
 
-    AE -->|"execute via"| RUNTIME["ApplicationRunTime<br/>(Echo-backed)"]
+    EFFECT -->|"Run via"| RUNTIME["Effect::RunTime::Trait<br/>Mountain ApplicationRunTime<br/>Echo-backed"]
 ```
 
 ## Overview 📋
 
-`Common` defines the architectural language of the entire native ecosystem:
+`Common` defines the architectural language of the native ecosystem:
 
-- Every service interface, data contract, and communication pattern originates
-  here
-- `Mountain`, `Air`, `Echo`, `Mist`, `Rest`, `SideCar`, and `Grove` all depend
-  on `Common`'s definitions
+- Every service interface, data contract, transport contract and telemetry emit
+  path originates here.
+- `Mountain` implements the contracts; `Air`, `Cache`, `Echo`, `Grove`,
+  `Maintain`, `Mist`, `Rest`, `SideCar` and `Vine` consume the shared
+  vocabulary.
+- The crate carries no gRPC server, transport implementation or Tauri
+  application logic. The `tauri` crate supplies only the `From<tauri::Error>`
+  conversion.
 
-| Attribute    | Value                                                                                                                   |
-| ------------ | ----------------------------------------------------------------------------------------------------------------------- |
-| Language     | `Rust` (edition 2024)                                                                                                   |
-| Crate type   | Library (no binary)                                                                                                     |
-| Dependencies | `tauri`, `async-trait`, `serde`, `thiserror`, `url`, `tokio`, `futures` (shared OTLP telemetry via `Common::Telemetry`) |
-| Consumers    | `Mountain`, `Air`, `Echo`, `Mist`, `Rest`, `SideCar`, `Grove`                                                           |
+| Attribute              | Value                                                                                                                     |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| Language               | `Rust` (edition 2024) with `TypeScript` companions                                                                        |
+| Crate type             | Library (`rlib`); no binary                                                                                               |
+| Crate root             | `Configuration/Source/Library.rs`                                                                                         |
+| Workspace dependencies | Substrate crates `Composite`, `Compositional`, `Connective`, `Console`, `Hosted`, `Lexeme`, `Store`                       |
+| External dependencies  | `anyhow`, `async-trait`, `futures`, `log`, `rand`, `serde`, `serde_json`, `tauri`, `thiserror`, `tokio`, `url`, `uuid`    |
+| Consumers              | `Air`, `Cache`, `Echo`, `Grove`, `Maintain`, `Mist`, `Mountain`, `Rest`, `SideCar`, `Vine`                                |
+| Build                  | `Maintain Build --Variant <name>` or `Maintain Build --Profile <name>`; `Maintain` owns the build, update and format CLI  |
+| Helper scripts         | `Source/prepublishOnly.sh` (compiles `Configuration/Source` with Rest), `Source/RestBinary.sh` (resolves the Rest binary) |
 
 ---
 
 ## Architecture Principles 📐
 
-| Principle                    | Description                                                                               | Key Components                             |
-| ---------------------------- | ----------------------------------------------------------------------------------------- | ------------------------------------------ |
-| **Pure Abstraction**         | Every application capability is an abstract `async trait` with no concrete implementation | All `*Provider.rs` and `*Manager.rs` files |
-| **Declarative Effects**      | Operations are `ActionEffect` values separating description from execution                | `Effect/` module                           |
-| **Trait-Based DI**           | Compile-time dependency injection via `Environment` and `Requires` traits                 | `Environment/` module                      |
-| **Universal Error Handling** | Single `CommonError` enum covering all failure scenarios                                  | `Error/CommonError.rs`                     |
-| **Contract-First Design**    | DTOs and errors defined before implementations                                            | `DTO/`, `Error/` modules                   |
-| **Minimal Dependencies**     | Independent from `Tauri`, `gRPC`, or any specific application logic                       | `Cargo.toml`                               |
+| Principle                    | Description                                                                                                                           | Key Components                                                                                                                               |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Pure Abstraction**         | Every capability is an async trait contract; no concrete host lives in the crate.                                                     | `Configuration/Source/Contract/`, `Configuration/Source/Workbench/`, `Configuration/Source/Services/`                                        |
+| **Declarative Effects**      | Operations are `Effect::Action::Struct` values; `Effect::RunTime::Trait` executes them.                                               | `Configuration/Source/Runtime/Effect/`                                                                                                       |
+| **Trait-Based DI**           | Capabilities are injected at compile time through `Environment::Trait`, `Environment::Has::Trait` and `Environment::Requires::Trait`. | `Configuration/Source/Runtime/Environment/`                                                                                                  |
+| **Universal Error Handling** | One `Error::Common::Enum` covers every service domain.                                                                                | `Configuration/Source/Runtime/Error.rs`                                                                                                      |
+| **Contract-First Design**    | DTOs, traits and error variants are declared before any implementation.                                                               | `Configuration/Source/Contract/`, `Configuration/Source/Workbench/`, `Configuration/Source/Services/`, `Configuration/Source/Runtime/DTO.rs` |
+| **No Element Dependencies**  | The crate depends on Substrate crates and the external crates in `Cargo.toml`; no Element crate is a dependency.                      | `Cargo.toml`                                                                                                                                 |
+| **Shared Policy Tables**     | Probe, profile, agent, route-shell, lifecycle and Tauri-config policy live in one owner.                                              | `Configuration/Source/Domain/`                                                                                                               |
+| **Bundler Parity**           | One define table is mirrored to Wind so bundlers cannot drift.                                                                        | `Configuration/Source/Runtime/Build/`                                                                                                        |
 
 ---
 
 ## Trait Architecture 📋
 
-Every application capability is defined as an async trait:
+Every application capability is declared as an `async trait` bounded by
+`Environment::Trait + Send + Sync`. Contracts return `Error::Common::Enum`
+(`Common::Enum` inside the crate) and never name a concrete host. The filesystem
+contract is split so read-only consumers depend on read capability alone.
 
 ```rust
 #[async_trait]
-pub trait FileSystem: Send + Sync {
-    async fn read_file(&self, path: &Path) -> Result<Vec<u8>, CommonError>;
-    async fn write_file(&self, path: &Path, content: &[u8]) -> Result<(), CommonError>;
-    async fn stat(&self, path: &Path) -> Result<FileStat, CommonError>;
-    async fn read_dir(&self, path: &Path) -> Result<Vec<DirEntry>, CommonError>;
-    async fn create_dir(&self, path: &Path) -> Result<(), CommonError>;
-    async fn remove_file(&self, path: &Path) -> Result<(), CommonError>;
-    async fn rename(&self, from: &Path, to: &Path) -> Result<(), CommonError>;
-    async fn copy(&self, from: &Path, to: &Path) -> Result<(), CommonError>;
-    async fn watch(&self, path: &Path) -> Result<FileWatcher, CommonError>;
+pub trait Trait: Environment::Trait + Send + Sync {
+    async fn ReadFile(&self, Path: &PathBuf) -> Result<Vec<u8>, Common::Enum>;
+    async fn StatFile(&self, Path: &PathBuf) -> Result<Stat::Struct, Common::Enum>;
+    async fn ReadDirectory(&self, Path: &PathBuf) -> Result<Vec<(String, Type::Enum)>, Common::Enum>;
 }
 ```
 
-### Defined Service Traits 📋
+### Defined Service Contracts 📋
 
-| Module                     | Trait                                   | Domain          | Methods                                                           |
-| -------------------------- | --------------------------------------- | --------------- | ----------------------------------------------------------------- |
-| `FileSystem/`              | `FileSystemReader` + `FileSystemWriter` | File operations | read, write, stat, readdir, mkdir, remove, rename, copy, watch    |
-| `Configuration/`           | `ConfigurationProvider`                 | Settings        | get, set, has, inspect, onDidChange, keys                         |
-| `Terminal/`                | `TerminalProvider`                      | PTY             | create, write, resize, onData, onExit, list                       |
-| `UserInterface/`           | `UserInterfaceProvider`                 | Dialogs         | open, save, message, input, quickPick                             |
-| `Document/`                | `DocumentProvider`                      | Text documents  | open, save, saveAs, applyChanges                                  |
-| `ExtensionManagement/`     | `ExtensionManagementService`            | Extensions      | scan, install, uninstall, list, getManifest                       |
-| `Search/`                  | `SearchProvider`                        | Search          | search, findInFile, replace                                       |
-| `Secret/`                  | `SecretProvider`                        | Keychain        | get, set, delete, onDidChange                                     |
-| `Storage/`                 | `StorageProvider`                       | KV storage      | get, set, delete, list, clear                                     |
-| `Workspace/`               | `WorkspaceProvider`                     | Workspace       | getWorkspaceFolder, findFiles, applyEdit                          |
-| `LanguageFeature/`         | `LanguageFeatureProviderRegistry`       | Language        | hover, completion, definition, references, codeAction, formatting |
-| `Command/`                 | `CommandExecutor`                       | Commands        | execute, register, unregister, getAll                             |
-| `Debug/`                   | `DebugService`                          | Debugging       | start, stop, step, breakpoints                                    |
-| `Testing/`                 | `TestController`                        | Testing         | run, discover, results                                            |
-| `SourceControlManagement/` | `SourceControlManagementProvider`       | SCM             | status, commit, push, pull, diff                                  |
-| `Synchronization/`         | `SynchronizationProvider`               | Sync            | push, pull, merge, resolve                                        |
-| `IPC/`                     | `IPCProvider`                           | Communication   | send, receive, proxy                                              |
-| `Webview/`                 | `WebviewProvider`                       | Webviews        | create, sendMessage, dispose                                      |
-| `TreeView/`                | `TreeViewProvider`                      | Tree views      | getChildren, getParent, resolveItem                               |
-| `StatusBar/`               | `StatusBarProvider`                     | Status bar      | setItem, updateItem, removeItem                                   |
-| `Diagnostic/`              | `DiagnosticManager`                     | Diagnostics     | set, clear, getAll                                                |
-| `Keybinding/`              | `KeybindingProvider`                    | Keybindings     | resolve, onDidChange                                              |
+| Namespace   | Module                             | Contract traits                                                                                                       | Domain                             |
+| ----------- | ---------------------------------- | --------------------------------------------------------------------------------------------------------------------- | ---------------------------------- |
+| `Contract`  | `Authentication`                   | `Authentication::Trait`                                                                                               | Authentication providers/sessions  |
+| `Contract`  | `Chat`                             | `Chat::Trait`                                                                                                         | Chat participants and sessions     |
+| `Contract`  | `Command`                          | `Command::Executor::Trait`                                                                                            | Command registration/execution     |
+| `Contract`  | `Comments`                         | `Comments::Trait`                                                                                                     | Comment controllers and threads    |
+| `Contract`  | `Configuration`                    | `Configuration::Provider::Trait`, `Configuration::Inspector::Trait`                                                   | Settings                           |
+| `Contract`  | `CustomEditor`                     | `CustomEditor::Trait`                                                                                                 | Custom editors                     |
+| `Contract`  | `Debug`                            | `Debug::Trait`                                                                                                        | Debug sessions                     |
+| `Contract`  | `Decoration`                       | `Decoration::Trait`                                                                                                   | Decorations                        |
+| `Contract`  | `Diagnostic`                       | `Diagnostic::Manager::Trait`                                                                                          | Diagnostics                        |
+| `Contract`  | `Document`                         | `Document::Provider::Trait`                                                                                           | Text documents                     |
+| `Contract`  | `ExtensionManagement`              | `ExtensionManagement::Trait`                                                                                          | Extension discovery/management     |
+| `Workbench` | `FileSystem`                       | `FileSystem::Reader::Trait`, `FileSystem::Writer::Trait`, `FileSystem::Watcher::Trait`, `FileSystem::Provider::Trait` | File I/O and watching              |
+| `Workbench` | `IPC`                              | `IPC::Provider::Trait`                                                                                                | Sidecar communication              |
+| `Workbench` | `Keybinding`                       | `Keybinding::Trait`                                                                                                   | Keybinding resolution              |
+| `Workbench` | `LanguageFeature`                  | `LanguageFeature::Registry::Trait`                                                                                    | Language intelligence              |
+| `Workbench` | `LanguageModel`                    | `LanguageModel::Trait`                                                                                                | Language models, tools and MCP     |
+| `Workbench` | `Localization`                     | `Localization::Trait`                                                                                                 | Localization bundles               |
+| `Workbench` | `Notebook`                         | `Notebook::Trait`                                                                                                     | Notebook documents                 |
+| `Workbench` | `Output`                           | `Output::Manager::Trait`                                                                                              | Output channels                    |
+| `Workbench` | `Progress`                         | `Progress::Trait`                                                                                                     | Progress reporting                 |
+| `Workbench` | `Search`                           | `Search::Trait`                                                                                                       | Workspace text search              |
+| `Workbench` | `Secret`                           | `Secret::Provider::Trait`                                                                                             | Secret storage                     |
+| `Services`  | `Project::SourceControlManagement` | `SourceControlManagement::Provider::Trait`                                                                            | Source control                     |
+| `Services`  | `Project::Storage`                 | `Storage::Provider::Trait`                                                                                            | Key-value storage                  |
+| `Services`  | `Project::Synchronization`         | `Synchronization::Trait`                                                                                              | Workspace synchronization          |
+| `Services`  | `Project::Tasks`                   | `Tasks::Trait`                                                                                                        | Task execution                     |
+| `Services`  | `Project::Workspace`               | `Workspace::Provider::Trait`, `Workspace::EditApplier::Trait`                                                         | Workspace folders, edits and trust |
+| `Services`  | `Quality::Testing`                 | `Testing::Trait`                                                                                                      | Test controllers                   |
+| `Services`  | `Surface::StatusBar`               | `StatusBar::Provider::Trait`                                                                                          | Status bar items                   |
+| `Services`  | `Surface::Terminal`                | `Terminal::Provider::Trait`, `Terminal::ShellIntegration::Trait`                                                      | Terminals                          |
+| `Services`  | `Surface::TreeView`                | `TreeView::Provider::Trait`                                                                                           | Tree views                         |
+| `Services`  | `Surface::UriHandler`              | `UriHandler::Trait`                                                                                                   | External URI handling              |
+| `Services`  | `Surface::UserInterface`           | `UserInterface::Provider::Trait`                                                                                      | Dialogs, messages and prompts      |
+| `Services`  | `Surface::Webview`                 | `Webview::Provider::Trait`                                                                                            | Webview panels                     |
+| `Services`  | `Surface::Window`                  | `Window::Trait`                                                                                                       | Window and editor surface          |
 
 ---
 
-## ActionEffect System ⚡
+## Effect System ⚡
 
-The `ActionEffect` system treats operations as data structures rather than
-direct function calls. This declarative approach enables:
-
-- **Composition** - Combine effects sequentially or in parallel
-- **Testing** - Effects are data, easy to mock and assert
-- **Controlled execution** - Effects are executed by a runtime
+The Rust effect system treats an operation as a value. `Effect::Action::Struct`
+stores a closure that needs a capability and returns a future; nothing runs
+until `Effect::RunTime::Trait` supplies the capability.
 
 ### Type Signature 📝
 
 ```rust
-pub struct ActionEffect<TCapability, TError, TOutput> {
+pub struct Struct<TCapability, TError, TOutput> {
     pub Function: Arc<
-        dyn Fn(TCapability)
-            -> Pin<Box<dyn Future<Output = Result<TOutput, TError>> + Send>>
+        dyn Fn(TCapability) -> Pin<Box<dyn Future<Output = Result<TOutput, TError>> + Send>>
             + Send
             + Sync,
     >,
 }
 ```
 
-- **TCapability**: The environment/capability type required for execution
-- **TError**: The error type that may result
-- **TOutput**: The successful result type
+- **`TCapability`**: the capability required to execute the operation.
+- **`TError`**: the error type the operation may return.
+- **`TOutput`**: the successful result type.
 
-### Effect Composition 🔄
+### Action Surface 🔄
+
+| Operation | Signature                                                 | Behaviour                                                            |
+| --------- | --------------------------------------------------------- | -------------------------------------------------------------------- |
+| `New`     | `New(Function) -> Self`                                   | Wraps a reusable closure.                                            |
+| `Apply`   | `Apply(&self, Capability) -> Result<TOutput, TError>`     | Runs the closure with the capability; requires `TCapability: Clone`. |
+| `Map`     | `Map(self, F) -> Struct<TCapability, TError, TNewOutput>` | Transforms the successful output.                                    |
+| `Clone`   | `Clone::clone`                                            | Clones the `Arc` pointer only.                                       |
+
+`Effect::Action::Once::Struct` is the one-shot sibling: `New` takes a `FnOnce`,
+`Execute` consumes `self`, and the type is not `Clone`, so a one-shot action
+cannot run twice. The surface has no separate `and_then`, `zip` or `fallback`
+helpers; composition is done by nesting effect constructors and `Map`.
+
+### Effect Constructors 🏗️
+
+Each operation has a constructor that builds the effect. The filesystem read
+constructor is:
 
 ```rust
-// Sequential composition
-let sequential = effect1.and_then(|result1| effect2(result1));
-
-// Parallel composition
-let parallel = effect1.zip(effect2);
-
-// Error recovery
-let resilient = effect.fallback(backup_effect);
-
-// Mapping
-let mapped = effect.map(|result| transform(result));
+pub fn Fn(
+    Path: PathBuf,
+) -> Action::Struct<Arc<dyn Reader::Trait>, Common::Enum, Vec<u8>> {
+    Action::Struct::New(Arc::new(move |Reader: Arc<dyn Reader::Trait>| {
+        let PathClone = Path.clone();
+        Box::pin(async move { Reader.ReadFile(&PathClone).await })
+    }))
+}
 ```
 
 ### Execution ▶️
 
+`Effect::Execute::Fn` is the generic run helper. It delegates to
+`RunTime::Trait::Run` and requires the runtime environment to provide the
+capability:
+
 ```rust
-// Effects are executed by ApplicationRunTime
-let runtime = ApplicationRunTime::new(environment);
-let result: Result<Vec<u8>, CommonError> = runtime
-    .execute_effect(ActionEffect::ReadFile { path: "/tmp/test.txt" })
-    .await;
+pub async fn Fn<TRunTime, TCapabilityProvider, TError, TOutput>(
+    RunTime: Arc<TRunTime>,
+    Effect: Action::Struct<Arc<TCapabilityProvider>, TError, TOutput>,
+) -> Result<TOutput, TError>
+where
+    TRunTime: RunTime::Trait,
+    TRunTime::EnvironmentType: Requires::Trait<TCapabilityProvider>,
+    TError: From<Common::Enum> + Send + Sync + 'static,
+    TOutput: Send + Sync + 'static,
+{
+    RunTime.Run(Effect).await
+}
 ```
+
+`Mountain`'s `ApplicationRunTime` is the Echo-backed implementation of
+`Effect::RunTime::Trait`.
 
 ---
 
 ## Environment and Dependency Injection 🧩
 
 `Common` implements compile-time dependency injection through the `Environment`
-and `Requires` traits:
+namespace:
 
 ```rust
-// A component declares what capabilities it requires
-pub trait Requires<C> {
-    type Error;
-    async fn run(self, env: &C) -> Result<Self::Output, Self::Error>;
+// Marker for an application environment.
+pub trait Trait: Send + Sync + 'static {}
+
+// Access to the environment held by a runtime.
+pub trait Trait {
+    type EnvironmentType: Environment::Trait;
+    fn GetEnvironment(&self) -> Arc<Self::EnvironmentType>;
 }
 
-// An environment provides concrete implementations
-pub trait Environment {
-    type FileSystem: FileSystem;
-    type Configuration: ConfigurationProvider;
-    type Terminal: TerminalProvider;
-    // ... one associated type per capability
+// A capability an environment provides.
+pub trait Trait<Capability: ?Sized>: Environment::Trait {
+    fn Require(&self) -> Arc<Capability>;
+    fn Require_FromArc(this: &Arc<Self>) -> Arc<Capability> { ... }
 }
 ```
+
+- `Environment::Trait` is an empty marker with a blanket implementation for
+  `Arc<TEnvironment>`.
+- `Environment::Has::Trait` exposes the environment held by a runtime.
+- `Environment::Requires::Trait<Capability>` returns a shared capability. It is
+  infallible: the trait bound enforces that the environment provides the
+  capability at compile time.
+- `Environment::Keys` owns the shared environment-key vocabulary (`Caller`,
+  `Shell`, `Build`, `PlistSkip`).
+- `Environment::Values` is the `env` namespace contract: machine and session
+  identity, app metadata, clipboard, shell, telemetry state, remote name, UI
+  kind, log level and external URI operations.
 
 ### Capability Resolution Flow 🗺️
 
 ```text
-ActionEffect<C, E, T>
+Effect::Action::Struct<C, E, T>
     |
     v
-ApplicationRunTime
+Effect::RunTime::Trait::Run(Effect)
     |
     v
-Environment Provider
-    |  - Resolves concrete capability C
-    |  - Environment::FileSystem -> MountainFileSystem
-    |  - Environment::Terminal -> MountainTerminal
+Environment::Requires::Trait<C>::Require()
     |
     v
-Concrete Capability (e.g., Mountain's FileSystem impl)
+Arc<C> (for example Arc<dyn FileSystem::Reader::Trait>)
     |
     v
-Effect executed with concrete implementation
+Effect::Action::Struct::Apply(Capability)
 ```
+
+`Mountain` supplies the concrete capability implementations (for example the
+`tokio`-backed filesystem reader). `Common` declares the contract only.
 
 ---
 
 ## Data Transfer Objects 📦
 
-`Common` defines all `DTO`s shared across components:
+DTOs are per-service `DTO` modules made of `Struct` and `Enum` rows serialized
+with `serde` in `camelCase`. The top-level workspace-edit DTO is
+`Configuration/Source/Runtime/DTO.rs`; the family inventory is
+`Configuration/DTO.json`, which names each family's source and its generated Sky
+and Mountain outputs.
 
-| DTO                   | Module                | Fields                                   | Used By                  |
-| --------------------- | --------------------- | ---------------------------------------- | ------------------------ |
-| `FileStat`            | `FileSystem/DTO`      | path, type, size, mtime, permissions     | All file ops             |
-| `InitData`            | `Workspace`           | workspace info, extensions, config       | Mountain->Cocoon startup |
-| `TerminalOptions`     | `Terminal`            | name, shellPath, cwd, env, cols, rows    | Terminal creation        |
-| `ExtensionManifest`   | `ExtensionManagement` | id, version, publisher, activationEvents | Extension mgmt           |
-| `ConfigurationTarget` | `Configuration`       | Global, Workspace, WorkspaceFolder       | Config ops               |
-| `SearchOptions`       | `Search`              | pattern, include, exclude, maxResults    | Search ops               |
-| `WorkspaceEditDTO`    | `DTO/`                | edits, fileCreates, fileDeletes          | Workspace edits          |
-| `TransportConfig`     | `Transport`           | timeout, retry config                    | Transport configuration  |
+| DTO                                                        | Module                                                                                     | Shape                                                                                                 | Used by                  |
+| ---------------------------------------------------------- | ------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------- | ------------------------ |
+| `FileSystem::DTO::Stat::Struct`                            | `Configuration/Source/Workbench/FileSystem/Contract/DTO/Stat.rs`                           | `FileType: u8`, `CreationTime: u64`, `ModificationTime: u64`, `Size: u64`, `Permissions: Option<u32>` | File stat operations     |
+| `Workspace::DTO::Folder::WorkspaceFolder::Struct`          | `Configuration/Source/Services/Project/Workspace/DTO/Folder/WorkspaceFolder.rs`            | `URI: Url` (serialized as a string), `Name: String`, `Index: usize`                                   | Workspace folder lists   |
+| `Configuration::DTO`                                       | `Configuration/Source/Contract/Configuration/DTO.rs`                                       | `Initialization`, `InspectResult`, `Overrides`, `ProviderScope`, `Scope`, `Target`, `Update`          | Configuration operations |
+| `Terminal::ShellIntegration::DTO::TerminalShellType::Enum` | `Configuration/Source/Services/Surface/Terminal/ShellIntegration/DTO/TerminalShellType.rs` | `Unknown`, `Bash`, `Fish`, `PowerShell`, `Zsh`                                                        | Shell integration        |
+| `DTO::Struct`                                              | `Configuration/Source/Runtime/DTO.rs`                                                      | `Edits: Vec<(Value, Vec<Value>)>` with wire name `edits`                                              | Workspace edit batches   |
+
+`Configuration/Source/Runtime/Utility.rs` provides `URLSerializationHelper` for
+DTO fields that carry a `url::Url` as a string.
 
 ---
 
-## CommonError ⚠️
+## Error Model ⚠️
 
-A single error type covering all failure modes across every service domain:
+`Error::Common::Enum` is the single error type for every contract. Variants
+cover filesystem, configuration, command, language-provider, test,
+TreeView/Webview, secret, serialization and catch-all failures.
 
 ```rust
-pub enum CommonError {
-    NotFound(String),
-    PermissionDenied(String),
-    IOError(std::io::Error),
-    ParseError(String),
-    ProtocolError(String),
-    Timeout(String),
-    Unsupported(String),
-    Internal(String),
-    Cancelled,
+pub enum Enum {
+    FileSystemIO { Path: PathBuf, Description: String },
+    FileSystemNotFound(PathBuf),
+    FileSystemPermissionDenied { Path: PathBuf, Reason: String },
+    FileSystemFileExists(PathBuf),
+    FileSystemNotADirectory(PathBuf),
+    FileSystemIsADirectory(PathBuf),
+    ConfigurationUpdate { Key: String, Description: String },
+    ConfigurationLoad { Description: String },
+    InvalidArgument { ArgumentName: String, Reason: String },
+    NotImplemented { FeatureName: String },
+    StateLockPoisoned { Context: String },
+    IPCError { Description: String },
+    AccessDenied { Reason: String },
+    CommandExecution { CommandIdentifier: String, Reason: String },
+    CommandNotFound { Identifier: String },
+    FeatureNotAvailable { FeatureName: String },
+    ProviderRegistration { ProviderType: String, Reason: String },
+    ProviderInvocation { ProviderIdentifier: String, Reason: String },
+    TestRunNotFound { RunIdentifier: String },
+    TestControllerNotFound { ControllerIdentifier: String },
+    TreeViewProviderNotFound { ViewIdentifier: String },
+    WebviewNotFound { Handle: String },
+    ExternalServiceError { ServiceName: String, Description: String },
+    SecretsAccess { Key: String, Reason: String },
+    UserInterfaceInteraction { Reason: String },
+    SerializationError { Description: String },
+    Unknown { Description: String },
 }
 ```
+
+- `FromStandardIOError(IOError, Path, OperationContext)` maps `NotFound`,
+  `PermissionDenied` and `AlreadyExists` to their dedicated filesystem variants
+  and every other `ErrorKind` to `FileSystemIO`.
+- `From<serde_json::Error>` and `From<std::string::FromUtf8Error>` produce
+  `SerializationError`; `From<tauri::Error>` produces
+  `UserInterfaceInteraction`; `From<url::ParseError>` and `From<uuid::Error>`
+  produce `InvalidArgument`.
+- `IsNotImplemented()` reports whether the value is the `NotImplemented`
+  refusal. That variant names the missing feature and the lane-owned Element
+  that must provide the behaviour; `Common` only reports the refusal.
+- Conversions keep only the formatted message; they do not chain the underlying
+  source error.
 
 ---
 
 ## Transport Layer 🔗
 
+`Configuration/Source/Communication/Transport` declares the transport contract
+without a concrete transport implementation. Concrete gRPC, IPC and WASM
+strategies live in `Grove`; the gRPC wire is the `Vine` protocol (loopback with
+a per-session token and optional TLS).
+
 ```mermaid
 sequenceDiagram
     participant Frontend as Wind TypeScript frontend
     participant DTO as Common DTOs
-    participant Transport as Common Transport
+    participant Transport as Common transport contracts
     participant Backend as Mountain trait implementation
 
     Frontend->>DTO: typed request object
-    DTO->>Transport: serialise over gRPC or Tauri command
-    Transport->>Backend: dispatch to service trait method
-    Backend-->>Transport: typed result or CommonError
-    Transport-->>Frontend: deserialised result
+    DTO->>Transport: serialize over Vine gRPC or Tauri command
+    Transport->>Backend: dispatch to the service contract
+    Backend-->>Transport: typed result or Error::Common::Enum
+    Transport-->>Frontend: deserialized result
 ```
 
-`Common` provides a transport-agnostic communication interface:
+### Transport Contract 📜
+
+`Transport::Strategy::Trait` requires:
 
 ```rust
-pub trait TransportStrategy: Send + Sync {
-    type Error: std::error::Error + Send + Sync + 'static;
-    async fn connect(&self) -> Result<(), Self::Error>;
-    async fn send(&self, request: &[u8]) -> Result<Vec<u8>, Self::Error>;
-    async fn close(&self) -> Result<(), Self::Error>;
-    fn is_connected(&self) -> bool;
-    fn transport_type(&self) -> TransportType;
+#[async_trait]
+pub trait Trait: Send + Sync {
+    async fn Connect(&mut self) -> Result<(), Error::Struct>;
+    async fn Disconnect(&mut self) -> Result<(), Error::Struct>;
+    async fn SendRequest(&mut self, Request: Request::Struct) -> Result<Response::Struct, Error::Struct>;
+    async fn SendNotification(&mut self, Notification: Request::Struct) -> Result<(), Error::Struct>;
+    fn StreamEvents(&self) -> Result<BoxStream<'static, Response::Struct>, Error::Struct>;
+    fn IsConnected(&self) -> bool;
+    fn LatencyMilliseconds(&self) -> u64;
+    fn TransportKind(&self) -> Type::Enum;
+    fn Configuration(&self) -> &Config::Struct;
+    fn SupportsStreaming(&self) -> bool;
+    fn Capabilities(&self) -> Capabilities::Struct;
+    fn Metrics(&self) -> Metrics::Struct;
 }
 ```
 
-`Common` defines the trait surface and `TransportConfig`; concrete transports
-(`gRPCTransport`, `IPCTransport`, `WASMTransport`, `MistTransport`) live in
-`Grove`.
+| Module                                | Role                                                                                                                                                                                                                 |
+| ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Transport::Message`                  | `Request`, `Response`, `Error`, `Config`, `Context` and `Type` values                                                                                                                                                |
+| `Transport::Contract::Retry`          | `Decision::Decide` decides whether a failure may be replayed from the effect kind (`ReadOnly`, `Mutating`, `Unknown`) and commit state (`NotStarted`, `Committed`, `Unknown`); an uncertain mutation is `Unresolved` |
+| `Transport::Contract::CircuitBreaker` | Circuit-breaker state and configuration                                                                                                                                                                              |
+| `Transport::Contract::Manifest`       | Typed manifest rows (`Entry`, `Channel`, `Wire`), validation and lookup; `Maintain` derives manifest rows from Rest, Water and Common facts                                                                          |
+| `Transport::Selection`                | `Selector`, `Environment` and `Registry`; selection admits candidates before ranking, with a default priority order of `WASM`, then `gRPC` on `wasm32` or `IPC`, then `gRPC` elsewhere                               |
+| `Transport::Time`                     | `Correlation` (UUID correlation ids) and `Timestamp` (`u64` microseconds since the Unix epoch)                                                                                                                       |
+
+`Transport::Manifest` owns the schema and its static checks only; it does not
+dispatch, emit, encode or select a transport at run time. The `Wire` vocabulary
+is `GrpcNative`, `GrpcWeb`, `TauriIPC`, `TauriChannel`, `TauriEvents`,
+`WebSocket`, `ElectronIPC` and `None`, mapped onto `Transport::Type::Enum`.
 
 ---
 
-## Telemetry Module 📡
+## Telemetry 📡
 
-`Common`'s telemetry module provides an OTLP-only emit surface. PostHog is
-decommissioned.
+`Common::Communication::Telemetry` is the shared OTLP emit surface for the Rust
+Elements. Emission is development-only and opt-in: `Allowed::OTLP::Fn()` returns
+`true` only when the build has `debug_assertions` and both `Capture` and `Emit`
+are true. Release builds emit nothing.
 
-| Pipe | Configuration                                                                       |
-| ---- | ----------------------------------------------------------------------------------- |
-| OTLP | `Pipe` (endpoint), `Emit`, `Capture`; disabled in production and by `Capture=false` |
+| Module                       | Role                                                                                                                                                          |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Telemetry::Configuration`   | Reads `Capture`, `Emit` and `Pipe` from the environment; unset values fall back to `Capture` = `false`, `Emit` = `false` and `Pipe` = `http://127.0.0.1:4318` |
+| `Telemetry::Allowed::Cached` | Reads the configuration once per process with `OnceLock`                                                                                                      |
+| `Telemetry::Allowed::OTLP`   | The OTLP gate: debug build plus `Capture` and `Emit`                                                                                                          |
+| `Telemetry::Capture`         | `Event` emits a named span; `Error` emits `land:<tier>:error`; `Session` emits `land:<tier>:session:start` with `pid`, `os` and `arch`                        |
+| `Telemetry::EmitOTLPSpan`    | Raw OTLP span emission; `Span::Fn` delegates to `Console::Telemetry::Emit::Traces::Span_Gated::Fn`; `Now::Fn` returns wall-clock Unix-epoch nanoseconds       |
+| `Telemetry::Traceparent`     | W3C `traceparent` build and parse                                                                                                                             |
+| `Telemetry::Tier`            | Calling Element identifier: `Mountain`, `Air`, `Echo`, `Rest`, `Grove`, `Mist`, `SideCar`, `Common`                                                           |
+| `Telemetry::Initialize`      | Stores the tier once and emits the session-start span; a second call warns and emits nothing                                                                  |
 
-- Sidecars import via `Common::Telemetry::*`; Mountain keeps compile-time
-  constants in `Binary/Build/Telemetry/*`.
-- Honors `Disable=true` / `Capture=false` to remove or silence telemetry.
+| Variable  | `.env.Land.Telemetry`   | Read by `Common`                 | Effect                                      |
+| --------- | ----------------------- | -------------------------------- | ------------------------------------------- |
+| `Pipe`    | `http://127.0.0.1:4318` | `Telemetry::Configuration::Load` | OTLP collector endpoint                     |
+| `Emit`    | `false`                 | `Telemetry::Configuration::Load` | OTLP exporter switch                        |
+| `Capture` | `false`                 | `Telemetry::Configuration::Load` | Master capture switch                       |
+| `Trace`   | empty                   | Not read by `Common`'s loader    | Span and element filter for the wider stack |
+| `Record`  | `0`                     | Not read by `Common`'s loader    | Gates `Mountain`'s dev-log file sink        |
+
+A set but unrecognised boolean reads as `false`, never as the fallback. Span
+timestamps are Unix-epoch nanoseconds; transport timestamps are Unix-epoch
+microseconds. The Land overlay `.env.Land.Telemetry` is a development sample;
+copy it to a gitignored local file to override.
 
 ---
 
 ## Service Domain Map 🗺️
 
 ```text
-Common/
-+-- Command/            - Command execution and registration
-+-- Configuration/      - Settings and configuration management
-+-- CustomEditor/       - Custom (webview-based) editor support
-+-- Debug/              - Debugging session management
-+-- Diagnostic/         - Diagnostics and problem markers
-+-- Document/           - Text document management
-+-- DTO/                - Shared data transfer objects
-+-- Effect/             - ActionEffect system
-+-- Environment/        - DI traits (Environment, Requires)
-+-- Error/              - CommonError enum
-+-- ExtensionManagement/ - Extension lifecycle
-+-- FileSystem/         - File and directory operations
-+-- IPC/                - Inter-process communication
-+-- Keybinding/         - Keyboard shortcut resolution
-+-- LanguageFeature/    - Language intelligence (hover, completion, etc.)
-+-- Search/             - File and text search
-+-- Secret/             - OS keychain-backed secrets
-+-- SourceControlManagement/ - Git and SCM integration
-+-- StatusBar/          - Status bar item management
-+-- Storage/            - Key-value storage
-+-- Synchronization/    - User data synchronization
-+-- Telemetry/          - OTLP-only telemetry (dev opt-in)
-+-- Terminal/           - PTY terminal management
-+-- Testing/            - Test controller
-+-- Transport/          - Agnostic communication layer
-+-- TreeView/           - Tree data provider
-+-- UserInterface/      - Dialogs, messages, quick pick
-+-- Webview/            - Webview panel management
-+-- Workspace/          - Workspace and folder management
+Configuration/Source/
++-- Communication/      Telemetry, Transport contracts
++-- Container/          TypeScript service-token container
++-- Contract/           Authentication, Chat, Command, Comments, Configuration,
+|                       CustomEditor, Debug, Decoration, Diagnostic, Document,
+|                       ExtensionManagement
++-- Domain/             Agent, LifecyclePhase, Probe, Profile, RouteShell, TauriConfig
++-- EffectSmol/         TypeScript Async result primitives
++-- Errors/             TypeScript tagged error factories
++-- PubSub/             TypeScript event bus
++-- Ref/                TypeScript state cell
++-- Result/             TypeScript Ok/Err narrowing helpers
++-- Runtime/            Assembly, Boundary, Build, DTO, Effect, Environment,
+|                       Error, Export, Home, Surface, Utility
++-- Services/           Project, Quality, Surface service contracts
++-- Workbench/          FileSystem, IPC, Keybinding, LanguageFeature,
+|                       LanguageModel, Localization, Notebook, Output,
+|                       Progress, Search, Secret
++-- Communication.rs    namespace router
++-- Container.ts        TypeScript entry
++-- Contract.rs         namespace router
++-- Domain.rs           namespace router
++-- EffectSmol.ts       TypeScript entry
++-- Errors.ts           TypeScript entry
++-- Library.rs          crate root
++-- PubSub.ts           TypeScript entry
++-- Ref.ts              TypeScript entry
++-- Result.ts           TypeScript entry
++-- Runtime.rs          namespace router
++-- Services.rs         namespace router
++-- Template.rs         Common's C! lexeme
++-- Workbench.rs        namespace router
 ```
 
 ---
 
 ## Related Documentation 📚
 
+- [DeepDive.md](./DeepDive.md) - component-level details and implementation
+  notes
+- [README.md](./README.md) - Element index, current shape and source map
 - [Mountain](https://github.com/CodeEditorLand/Mountain/tree/Current/Documentation/GitHub/Architecture.md) -
-  Trait implementations
+  concrete contract implementations and the Echo-backed `ApplicationRunTime`
 - [Echo](https://github.com/CodeEditorLand/Echo/tree/Current/Documentation/GitHub/Architecture.md) -
-  Task scheduler integration
-- [Air](https://github.com/CodeEditorLand/Air/tree/Current/Documentation/GitHub/Architecture.md) -
-  Background daemon (`Common` consumer)
+  work-stealing scheduler behind `Mountain`'s runtime
 - [RustInfrastructure](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/RustInfrastructure.md) -
-  `Rust` backend components
+  Rust backend components
+- [Building](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/Building.md) -
+  build flow and `Maintain` commands
 
 ---
 
