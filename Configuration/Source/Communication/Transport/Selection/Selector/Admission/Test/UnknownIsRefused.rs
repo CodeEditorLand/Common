@@ -1,0 +1,24 @@
+//! # Transport::Selector::Admission::Test::UnknownIsRefused: an unknown transport kind is refused
+
+use super::super::Decide::Fn as Decide;
+use super::super::Enum;
+use super::Support::Native;
+use crate::Transport::{
+	Environment::{Constraints, Requirement},
+	Type,
+};
+
+/// An unknown transport kind is refused.
+#[test]
+fn Fn() {
+	let Context = Native::Fn(
+		Requirement::Struct::default(),
+		Constraints::Struct::default(),
+		vec![Type::Enum::IPC],
+	);
+
+	assert!(matches!(
+		Decide(Type::Enum::Unknown, &Context),
+		Enum::Refused(_)
+	));
+}
