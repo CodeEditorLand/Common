@@ -1,0 +1,16 @@
+//! # Transport::Manifest::Entry::Reference::ShapeRef::New: a named shape owned by a source
+
+use super::super::super::Vocabulary::ShapeSource::Enum as ShapeSource;
+
+impl super::Struct {
+	/// A named shape owned by `Source`.
+	pub fn New(
+		Name:impl Into<String>,
+
+		SchemaId:impl Into<String>,
+
+		Source:ShapeSource,
+	) -> Self {
+		Self { Name:Name.into(), SchemaId:SchemaId.into(), Source }
+	}
+}
