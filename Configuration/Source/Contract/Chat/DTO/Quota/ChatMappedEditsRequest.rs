@@ -1,0 +1,25 @@
+//! # Chat::DTO::Quota::ChatMappedEditsRequest: One mapped-edits request
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;
+
+/// One mapped-edits request.
+#[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct Struct {
+	/// The code blocks to map, each `{ code, resource, markdownBeforeBlock?
+	/// }`.
+	pub CodeBlocks:Vec<Value>,
+
+	/// The optional location hint.
+	pub Location:Option<String>,
+
+	/// The chat request identifier, when any.
+	pub ChatRequestID:Option<String>,
+
+	/// The chat request model identifier, when any.
+	pub ChatRequestModel:Option<String>,
+
+	/// The chat session identifier, when any.
+	pub ChatSessionID:Option<String>,
+}
