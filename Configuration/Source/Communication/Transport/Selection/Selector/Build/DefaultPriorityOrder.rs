@@ -1,0 +1,26 @@
+//! # Transport::Selector::Build::DefaultPriorityOrder: gets the default priority order based on environment
+
+use crate::Transport::Type;
+
+impl super::super::Struct {
+	/// Gets the default priority order based on environment.
+	fn DefaultPriorityOrder() -> Vec<Type::Enum> {
+		let mut Order = Vec::new();
+
+		#[cfg(target_arch = "wasm32")]
+		{
+			Order.push(Type::Enum::WASM);
+
+			Order.push(Type::Enum::gRPC);
+		}
+
+		#[cfg(not(target_arch = "wasm32"))]
+		{
+			Order.push(Type::Enum::IPC);
+
+			Order.push(Type::Enum::gRPC);
+		}
+
+		Order
+	}
+}
