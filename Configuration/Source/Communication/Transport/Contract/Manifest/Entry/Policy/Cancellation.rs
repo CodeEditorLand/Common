@@ -1,0 +1,25 @@
+//! # Transport::Manifest::Entry::Policy::Cancellation: whether a row can be cancelled, and the method that cancels it
+
+use serde::{Deserialize, Serialize};
+
+/// Whether a row can be cancelled, and the method that cancels it.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Struct {
+	/// Whether cancellation is supported.
+	pub Supported:bool,
+
+	/// The cancel method/wire, empty when unsupported.
+	pub Method:String,
+}
+
+/// No cancellation.
+mod None;
+
+/// Cancellation through `Method`.
+mod Operation;
+
+/// `Default` is no cancellation.
+mod ImplDefault;
+
+/// Validate the cancellation policy.
+mod Validate;
