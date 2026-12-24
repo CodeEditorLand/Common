@@ -6,7 +6,7 @@
  * ## Contract
  *
  * - `default(Message?, Status?) -> Promise<Response>`: returns `new Response(JSON.stringify(Message), { headers: { "Content-Type": "application/json;charset=utf-8" }, status: Status ?? 200 })`.
- * - `Response` (named re-export): the `Response` class from `@cloudflare/workers-types/experimental/index.js`, loaded by top-level `await import`.
+ * - `Response`: the `Response` class from `@cloudflare/workers-types/experimental/index.js`, loaded by top-level `await import` into a module-local binding.
  *
  * ## Limits
  *
@@ -25,6 +25,6 @@ export default (async (...Option) =>
 		status: Option[1] ?? 200,
 	})) satisfies Interface as Interface;
 
-/** Cloudflare `Response` class re-exported for callers that build responses. */
-export const { Response } =
+/** Cloudflare `Response` class used to build JSON responses. */
+const { Response } =
 	await import("@cloudflare/workers-types/experimental/index.js");

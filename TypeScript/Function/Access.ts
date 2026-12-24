@@ -6,7 +6,7 @@
  * ## Contract
  *
  * - `default(Key, Identifier, KV, View) -> Promise<unknown>`: reads `{ Vector, Data }` as JSON from `KV.get(Identifier, { type: "json" })`, decrypts `Data` with `Key` and `Vector` through `./Decrypt.js`, parses the JSON, and returns its `View` property.
- * - `Uint8ArrayFromObject` (named re-export): the default export of `./Uint8ArrayFromObject.js`, loaded by top-level `await import`.
+ * - `Uint8ArrayFromObject`: the default export of `./Uint8ArrayFromObject.js`, loaded by top-level `await import` into a module-local binding to turn `Vector` and `Data` into bytes.
  * - Refuses nothing: any failure is caught by an empty `catch` and resolves `undefined` (mechanism: `try/catch`).
  *
  * ## Limits
@@ -44,6 +44,6 @@ export default (async (...[Key, Identifier, { get }, View]) => {
 	}
 }) satisfies Interface as Interface;
 
-/** Re-exported byte-map converter used to turn `Vector` and `Data` into bytes. */
-export const { default: Uint8ArrayFromObject } =
+/** Byte-map converter used to turn `Vector` and `Data` into bytes. */
+const { default: Uint8ArrayFromObject } =
 	await import("./Uint8ArrayFromObject.js");

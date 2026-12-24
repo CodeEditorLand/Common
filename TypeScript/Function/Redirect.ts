@@ -6,7 +6,7 @@
  * ## Contract
  *
  * - `default(URL?, Status?) -> Promise<Response>`: returns `Response.redirect(URL ?? "", Status ?? 302)`.
- * - `Response` (named re-export): the `Response` class from `@cloudflare/workers-types/experimental/index.js`, loaded by top-level `await import`.
+ * - `Response`: the `Response` class from `@cloudflare/workers-types/experimental/index.js`, loaded by top-level `await import` into a module-local binding.
  *
  * ## Limits
  *
@@ -24,6 +24,6 @@ export default (async (...Option) =>
 		Option[1] ?? 302,
 	)) satisfies Interface as Interface;
 
-/** Cloudflare `Response` class re-exported for callers that build responses. */
-export const { Response } =
+/** Cloudflare `Response` class used to build redirect responses. */
+const { Response } =
 	await import("@cloudflare/workers-types/experimental/index.js");
