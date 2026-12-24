@@ -1,0 +1,90 @@
+/**
+ * # Common/Configuration/Source/Container/Function/CreateMutableContainer.ts: creates a lazy override container over a frozen base.
+ *
+ * @module Common/Configuration/Container/Function/CreateMutableContainer
+ */
+
+import Resolve from "./Resolve.js";
+
+import type Entry from "../Type/Entry.js";
+
+import type ServiceFactory from "../Type/ServiceFactory.js";
+
+import type ServiceToken from "../Type/ServiceToken.js";
+
+import type ServiceContainer from "../Interface/ServiceContainer.js";
+
+/**
+ * Mutable variant for tests: wraps a frozen base and allows per-token
+ * overrides. An override replaces the base registration on purpose, and is
+ * resolved lazily under the same cycle, dependency and thenable rules.
+ */
+export default (base: ServiceContainer): ServiceContainer => {
+	const overrides = new Map<ServiceToken<unknown>, Entry>();
+
+	const cache = new Map<ServiceToken<unknown>, unknown>();
+
+	const resolving = new Set<ServiceToken<unknown>>();
+
+	let frozen = false;
+
+	const container: ServiceContainer = {
+		register(token, factory, opts = {}) {
+			if (frozen)
+				throw new Error(
+					`Container is frozen; cannot register ${String(token)}`,
+				);
+
+			overrides.set(token as ServiceToken<unknown>, {
+				deps: opts.deps ?? [],
+				factory: factory as ServiceFactory<unknown>,
+			});
+
+			cache.delete(token as ServiceToken<unknown>);
+
+			return this;
+		},
+
+		registerAll(entries) {
+			for (const [token, factory, deps] of entries)
+				this.register(token, factory, { deps: deps ?? [] });
+
+			return this;
+		},
+
+		get<T>(token: ServiceToken<T>): T {
+			if (!overrides.get(token as ServiceToken<unknown>))
+				return base.get(token);
+
+			return Resolve(
+				token,
+
+				(Key) => overrides.get(Key),
+
+				(Key) =>
+					overrides.has(Key) || base.has(Key as ServiceToken<never>),
+
+				cache,
+
+				resolving,
+
+				container,
+			);
+		},
+
+		has<T>(token: ServiceToken<T>): boolean {
+			return (
+				overrides.has(token as ServiceToken<unknown>) ||
+				base.has(token as ServiceToken<never>)
+			);
+		},
+
+		freeze() {
+			frozen = true;
+
+			return this;
+		},
+	};
+
+	return container;
+};
