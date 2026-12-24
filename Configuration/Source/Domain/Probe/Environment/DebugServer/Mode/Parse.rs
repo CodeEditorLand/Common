@@ -1,0 +1,31 @@
+//! # Common::Probe::DebugServer::Mode::Parse: parse the `DebugServer` variable into a Mode
+
+use super::Enum;
+
+/// Parse the `DebugServer` variable into a `Mode`, defaulting to `Off`.
+pub fn Fn() -> Enum {
+	match std::env::var(super::super::Constants::Variable::Const).ok().as_deref().map(str::trim)
+	{
+		None | Some("") | Some("0") | Some("false") | Some("off")
+		| Some("no") => Enum::Off,
+
+		Some(Value) => {
+			let Value = Value.to_ascii_lowercase();
+
+			match Value.as_str() {
+				"mountain" | "m" | "native" | "rust" => Enum::Mountain,
+
+				"cocoon" | "c" | "eh" | "extension-host" | "node" => {
+					Enum::Cocoon
+				},
+
+				"both" | "all" | "dual" => Enum::Both,
+
+				// Legacy compat: 1/true/on enables Mountain-only.
+				"1" | "true" | "on" | "yes" => Enum::Mountain,
+
+				_ => Enum::Off,
+			}
+		},
+	}
+}
