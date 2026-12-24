@@ -1,0 +1,15 @@
+//! # Localization::DTO::Bundle: One localization bundle
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;
+
+/// One localization bundle.
+#[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct Struct {
+	/// The bundle's message map, keyed by message key.
+	pub Contents:Value,
+
+	/// The bundle file's URI, when the bundle has one.
+	pub URI:Option<String>,
+}
