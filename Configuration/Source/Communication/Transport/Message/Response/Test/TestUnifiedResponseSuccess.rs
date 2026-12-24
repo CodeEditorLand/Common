@@ -1,0 +1,17 @@
+//! # Transport::Response::Test::TestUnifiedResponseSuccess: Success sets the success flag, correlation id and payload
+
+use super::super::Struct;
+
+/// `Success` sets the success flag, correlation id and payload.
+#[test]
+fn Fn() {
+	let Response = Struct::Success("req-123".to_string(), b"result".to_vec());
+
+	assert!(Response.Success);
+
+	assert_eq!(Response.CorrelationIdentifier, "req-123");
+
+	assert_eq!(Response.Payload, b"result");
+
+	assert!(Response.Error.is_none());
+}
