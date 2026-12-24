@@ -3,8 +3,8 @@
 //! ## Contract
 //!
 //! - `Common::Boundary_Tests!(Common)`: the shared boundary gate tests from
-//!   `Common::Boundary` (`Scan_Text`, `Deps_Of`, `Facades_Of`, `Report`,
-//!   `Check`).
+//!   `Common::Boundary` (`Scan::Scan_Text::Fn`, `Scan::Deps_Of::Fn`,
+//!   `Scan::Facades_Of::Fn`, `Report::Fn`, `Check::Fn`).
 //! - `MUST` the live Common tree have no forbidden references, research files,
 //!   forbidden dependencies, local ledgers or facades, `Silent == 0`,
 //!   `Plane_Declared`, and `Check` passes with the exact counts.
@@ -27,25 +27,4 @@
 
 Common::Boundary_Tests!(Common);
 
-#[test]
-fn Token_Exceptions_Allow_Only_The_Product_Owned_Writer() {
-	assert!(Common::Boundary::Token_Allowed(
-		"Configuration/Source/Schema.rs",
-		"Schema.json"
-	));
-
-	assert!(!Common::Boundary::Token_Allowed(
-		"Configuration/Source/Fact/VSCodeSchema.rs",
-		"Schema.json"
-	));
-
-	assert!(!Common::Boundary::Token_Allowed(
-		"Configuration/Source/Schema.rs",
-		"Dictionary.json"
-	));
-
-	assert!(!Common::Boundary::Token_Allowed(
-		"Configuration/Source/Schema.rs",
-		"Keys.json"
-	));
-}
+mod Token_Exceptions_Allow_Only_The_Product_Owned_Writer;
