@@ -1,0 +1,13 @@
+//! # Notebook::DTO::Document::NotebookRange: NotebookRange
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;
+
+#[serde(rename_all = "camelCase")]
+pub struct Struct {
+	/// The first cell index.
+	pub Start:u32,
+
+	/// The exclusive end cell index.
+	pub End:u32,
+}
