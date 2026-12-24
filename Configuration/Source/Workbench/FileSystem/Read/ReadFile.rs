@@ -12,11 +12,6 @@
 //! - Does not decode, validate or limit the file size; `Reader::Trait` owns the
 //!   operation and its error.
 
-use std::{path::PathBuf, sync::Arc};
-
-use crate::FileSystem::Reader;
-use crate::{Effect::Action, Error::Common};
-
 /// Builds an effect that reads the entire contents of the file at `Path` into
 /// a byte vector through `Reader::Trait`.
 ///
@@ -33,3 +28,8 @@ pub fn Fn(
 		Box::pin(async move { Reader.ReadFile(&PathClone).await })
 	}))
 }
+
+use std::{path::PathBuf, sync::Arc};
+
+use crate::FileSystem::Reader;
+use crate::{Effect::Action, Error::Common};

@@ -1,7 +1,5 @@
 //! # Probe::ToolInstall::Query::Dir: Resolves a directory row (`Absolute`, `HomeRelative`, `EnvDir`) to a
 
-use std::path::PathBuf;
-
 /// Resolves a directory row (`Absolute`, `HomeRelative`, `EnvDir`) to a
 /// `PathBuf`; returns `None` for base-relative rows or a missing `$HOME`.
 pub fn Fn(Row:&super::super::Shape::Root::Struct) -> Option<PathBuf> {
@@ -25,3 +23,5 @@ pub fn Fn(Row:&super::super::Shape::Root::Struct) -> Option<PathBuf> {
 		},
 	})
 }
+
+use std::path::PathBuf;

@@ -17,14 +17,6 @@
 //!   document update.
 //! - Propagates `Common::Enum` from `ApplyDocumentChanges` unchanged.
 
-use std::sync::Arc;
-
-use serde_json::Value;
-use url::Url;
-
-use super::Provider;
-use crate::{Effect::Action, Error::Common};
-
 /// Creates an effect that, when executed, will apply a collection of content
 /// changes to the document at the given URI. This is the primary mechanism
 /// for handling edits originating from the extension host.
@@ -77,3 +69,11 @@ pub fn Fn(
 		})
 	}))
 }
+
+use std::sync::Arc;
+
+use serde_json::Value;
+use url::Url;
+
+use super::Provider;
+use crate::{Effect::Action, Error::Common};

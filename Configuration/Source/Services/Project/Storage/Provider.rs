@@ -43,12 +43,6 @@
 //!   anything: a provider that does not override them reports the honest
 //!   refusal, and `GetStorageExpiry` reports "no expiry".
 
-use async_trait::async_trait;
-use serde_json::Value;
-
-use super::DTO;
-use crate::{Environment, Error::Common};
-
 /// An abstract service contract for an environment component that provides
 /// persistent key-value storage, similar to VS Code's Memento API.
 ///
@@ -308,3 +302,9 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		})
 	}
 }
+
+use async_trait::async_trait;
+use serde_json::Value;
+
+use super::DTO;
+use crate::{Environment, Error::Common};

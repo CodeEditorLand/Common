@@ -22,11 +22,6 @@
 //! Because: the search implementation (`grep-searcher`, an index, a remote
 //! service) is a performance decision that stays out of every caller.
 
-use async_trait::async_trait;
-use serde_json::Value;
-
-use crate::{Environment, Error::Common};
-
 /// An abstract service contract for an environment component that can perform
 /// text searches across the workspace.
 #[async_trait]
@@ -49,3 +44,8 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		OptionsValue:Value,
 	) -> Result<Value, Common::Enum>;
 }
+
+use async_trait::async_trait;
+use serde_json::Value;
+
+use crate::{Environment, Error::Common};

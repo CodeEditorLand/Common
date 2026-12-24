@@ -1,7 +1,5 @@
 //! # Common::Boundary::Files::Rust_Files: collects every `*.rs` under `Dir`, sorted
 
-use std::path::{Path, PathBuf};
-
 /// Collects every `*.rs` under `Dir`, sorted.
 pub fn Fn(Dir:&Path, Out:&mut Vec<PathBuf>) {
 	let Ok(Entries) = std::fs::read_dir(Dir) else {
@@ -28,3 +26,5 @@ pub fn Fn(Dir:&Path, Out:&mut Vec<PathBuf>) {
 
 	Out.extend(Found);
 }
+
+use std::path::{Path, PathBuf};

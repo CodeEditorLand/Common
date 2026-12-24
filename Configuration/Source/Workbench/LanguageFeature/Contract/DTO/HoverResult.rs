@@ -12,10 +12,6 @@
 //! - Nothing at this level: serializable data struct; the hover provider owns
 //!   result construction.
 
-use serde::{Deserialize, Serialize};
-
-use super::{MarkdownString, Range};
-
 /// A serializable struct that represents the content to be displayed in a
 /// hover tooltip, analogous to `vscode.Hover`.
 #[derive(Serialize, Deserialize, Debug, Clone)]
@@ -29,3 +25,7 @@ pub struct Struct {
 	#[serde(skip_serializing_if = "Option::is_none")]
 	pub Range:Option<Range::Struct>,
 }
+
+use serde::{Deserialize, Serialize};
+
+use super::{MarkdownString, Range};

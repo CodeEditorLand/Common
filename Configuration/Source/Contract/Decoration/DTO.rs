@@ -13,8 +13,6 @@
 //!
 //! - Does not resolve theme colours or render badges: the workbench owns both.
 
-use serde::{Deserialize, Serialize};
-
 /// One file decoration.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
@@ -31,3 +29,5 @@ pub struct FileDecoration {
 	/// Whether the decoration propagates to child resources.
 	pub Propagate:Option<bool>,
 }
+
+use serde::{Deserialize, Serialize};

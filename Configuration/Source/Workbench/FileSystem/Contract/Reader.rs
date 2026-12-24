@@ -15,13 +15,6 @@
 //! - Does not implement the operations, resolve paths or decode file contents;
 //!   implementations own them.
 
-use std::path::PathBuf;
-
-use async_trait::async_trait;
-
-use crate::FileSystem::DTO::{Stat, Type};
-use crate::{Environment, Error::Common};
-
 /// An abstract service contract for an environment component that can perform
 /// read-only filesystem operations.
 ///
@@ -59,3 +52,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		Path:&PathBuf,
 	) -> Result<Vec<(String, Type::Enum)>, Common::Enum>;
 }
+
+use std::path::PathBuf;
+
+use async_trait::async_trait;
+
+use crate::FileSystem::DTO::{Stat, Type};
+use crate::{Environment, Error::Common};

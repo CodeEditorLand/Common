@@ -1,7 +1,5 @@
 //! # Common::Boundary::Files::Named_Files: collects files under `Dir` whose file name is one of `Names`
 
-use std::path::Path;
-
 /// Collects files under `Dir` whose file name is one of `Names`.
 pub fn Fn(Dir:&Path, Names:&[&str], Out:&mut Vec<String>) {
 	let Ok(Entries) = std::fs::read_dir(Dir) else {
@@ -29,3 +27,5 @@ pub fn Fn(Dir:&Path, Names:&[&str], Out:&mut Vec<String>) {
 		}
 	}
 }
+
+use std::path::Path;

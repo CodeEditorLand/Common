@@ -1,9 +1,5 @@
 //! # IPC::Channel::Test::RouteMirrorAgrees: Route matches its TypeScript mirror
 
-use std::path::PathBuf;
-
-use super::super::super::Route;
-
 /// Guards against drift between `Route` and its TS mirror at
 /// `Element/Wind/Source/IPC/ChannelRouteMap.ts`. A standalone Common
 /// checkout has no Wind sibling: that is `NotEvaluated`, never agreement.
@@ -110,3 +106,7 @@ fn Fn() {
 		Route::Swallow.len()
 	);
 }
+
+use std::path::PathBuf;
+
+use super::super::super::Route;

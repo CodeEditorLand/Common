@@ -1,7 +1,5 @@
 //! # Build::Dev::Provider::Parse: Parse a provided boolean environment value
 
-use std::collections::HashMap;
-
 /// Parse a provided boolean environment value.
 pub(in crate::Runtime::Build::Dev) fn Fn(Value:&str) -> Option<bool> {
 	match Value.trim() {
@@ -12,3 +10,5 @@ pub(in crate::Runtime::Build::Dev) fn Fn(Value:&str) -> Option<bool> {
 		_ => None,
 	}
 }
+
+use std::collections::HashMap;

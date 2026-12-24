@@ -1,10 +1,5 @@
 //! # Workspace::DTO::Match::CaptureGroup: CaptureGroup
 
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
-use url::Url;
-use crate::Utility::URLSerializationHelper;
-
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
@@ -17,3 +12,8 @@ pub struct Struct {
 	/// Zero-based UTF-8 character offset where the group ends.
 	pub End:u64,
 }
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;
+use url::Url;
+use crate::Utility::URLSerializationHelper;

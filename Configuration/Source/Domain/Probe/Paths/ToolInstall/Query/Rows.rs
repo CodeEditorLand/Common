@@ -1,8 +1,8 @@
 //! # Probe::ToolInstall::Query::Rows: Rows belonging to `Tool`, in table (probe) order
 
-use std::path::PathBuf;
-
 /// Rows belonging to `Tool`, in table (probe) order.
 pub fn Fn(Tool:&str) -> impl Iterator<Item = &'static super::super::Shape::Root::Struct> {
 	super::super::Shape::Table::Const.iter().filter(move |Row| Row.Tool == Tool)
 }
+
+use std::path::PathBuf;

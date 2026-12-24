@@ -1,8 +1,5 @@
 //! # Progress::DTO::ProgressLocation: Where progress is shown
 
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
-
 /// Where progress is shown.
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[repr(u8)]
@@ -16,3 +13,6 @@ pub enum Enum {
 	/// A notification.
 	Notification = 15,
 }
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;

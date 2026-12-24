@@ -1,8 +1,5 @@
 //! # Transport::Manifest::Entry::Row::Entry::ValidateDirection: Kind and Direction must agree
 
-use super::super::super::Vocabulary::Direction::Enum as Direction;
-use super::super::super::Vocabulary::Kind::Enum as Kind;
-
 impl super::Struct {
 	/// `Kind` and `Direction` (and `ChannelId` for channel rows) must agree.
 	pub(super) fn ValidateDirection(&self) -> Result<(), String> {
@@ -69,3 +66,6 @@ impl super::Struct {
 		Ok(())
 	}
 }
+
+use super::super::super::Vocabulary::Direction::Enum as Direction;
+use super::super::super::Vocabulary::Kind::Enum as Kind;

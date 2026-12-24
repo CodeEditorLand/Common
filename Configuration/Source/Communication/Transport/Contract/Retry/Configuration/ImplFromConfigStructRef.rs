@@ -1,9 +1,5 @@
 //! # Transport::Retry::Configuration::FromConfigStructRef: Struct implementation
 
-use std::time::Duration;
-
-use super::Struct;
-
 /// Project the shared transport configuration onto the retry view.
 ///
 /// `Transport::Config` is the one place the numbers are declared; this type is
@@ -22,3 +18,7 @@ impl From<&crate::Transport::Config::Struct> for Struct {
 		}
 	}
 }
+
+use std::time::Duration;
+
+use super::Struct;

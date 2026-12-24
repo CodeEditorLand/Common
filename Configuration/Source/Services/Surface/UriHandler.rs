@@ -25,12 +25,6 @@
 //!   and delegates `OpenExternal`/`AsExternalUri` to
 //!   `Environment::Values::Trait`.
 
-use async_trait::async_trait;
-use serde_json::Value;
-use url::Url;
-
-use crate::{Environment, Error::Common};
-
 /// The URI handler and external-URI-opener contract for an environment
 /// component.
 #[async_trait]
@@ -87,3 +81,9 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	/// Resolves `URI` to an externally reachable URI.
 	async fn AsExternalUri(&self, URI:Url) -> Result<Url, Common::Enum>;
 }
+
+use async_trait::async_trait;
+use serde_json::Value;
+use url::Url;
+
+use crate::{Environment, Error::Common};

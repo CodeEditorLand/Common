@@ -1,10 +1,5 @@
 //! # Window::DTO::Tab::TabInputKind: The kind of a tab's input, matching VS Code's `TabInputKind`
 
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
-use url::Url;
-use crate::Utility::URLSerializationHelper;
-
 /// The kind of a tab's input, matching VS Code's `TabInputKind`.
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[repr(u8)]
@@ -45,3 +40,8 @@ pub enum Enum {
 	/// A multi-diff editor.
 	MultiDiffInput = 11,
 }
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;
+use url::Url;
+use crate::Utility::URLSerializationHelper;

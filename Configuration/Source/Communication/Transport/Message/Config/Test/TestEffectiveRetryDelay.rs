@@ -1,9 +1,5 @@
 //! # Transport::Config::Test::TestEffectiveRetryDelay: without jitter the delay doubles per attempt and saturates
 
-use std::time::Duration;
-
-use super::super::Struct;
-
 /// Without jitter the delay doubles per attempt and saturates at the
 /// configured maximum.
 #[test]
@@ -33,3 +29,7 @@ fn Fn() {
 		Duration::from_secs(10)
 	);
 }
+
+use std::time::Duration;
+
+use super::super::Struct;

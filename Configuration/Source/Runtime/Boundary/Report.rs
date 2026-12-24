@@ -1,7 +1,5 @@
 //! # Common::Boundary::Report: product-plane boundary report
 
-use std::path::Path;
-
 /// Product-plane boundary report.
 pub mod Summary;
 
@@ -23,3 +21,5 @@ pub mod With;
 pub fn Fn(Root:&Path) -> Result<Summary::Struct, String> {
 	With::Fn(Root, true)
 }
+
+use std::path::Path;

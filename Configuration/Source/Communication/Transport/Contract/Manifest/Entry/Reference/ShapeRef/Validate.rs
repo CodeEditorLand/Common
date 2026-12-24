@@ -1,8 +1,5 @@
 //! # Transport::Manifest::Entry::Reference::ShapeRef::Validate: validate the shape reference
 
-use crate::Transport::Manifest::Validate::CheckIdentifier;
-use super::super::super::Vocabulary::ShapeSource::Enum as ShapeSource;
-
 impl super::Struct {
 	/// Validate the shape reference: `Source = None` carries no name or schema
 	/// id; any other source names the shape and, when present, its schema id.
@@ -27,3 +24,6 @@ impl super::Struct {
 		Ok(())
 	}
 }
+
+use crate::Transport::Manifest::Validate::CheckIdentifier;
+use super::super::super::Vocabulary::ShapeSource::Enum as ShapeSource;

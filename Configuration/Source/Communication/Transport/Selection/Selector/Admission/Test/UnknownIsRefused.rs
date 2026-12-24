@@ -1,13 +1,5 @@
 //! # Transport::Selector::Admission::Test::UnknownIsRefused: an unknown transport kind is refused
 
-use super::super::Decide::Fn as Decide;
-use super::super::Enum;
-use super::Support::Native;
-use crate::Transport::{
-	Environment::{Constraints, Requirement},
-	Type,
-};
-
 /// An unknown transport kind is refused.
 #[test]
 fn Fn() {
@@ -22,3 +14,11 @@ fn Fn() {
 		Enum::Refused(_)
 	));
 }
+
+use super::super::Decide::Fn as Decide;
+use super::super::Enum;
+use super::Support::Native;
+use crate::Transport::{
+	Environment::{Constraints, Requirement},
+	Type,
+};

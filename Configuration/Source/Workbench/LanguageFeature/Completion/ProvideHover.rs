@@ -13,16 +13,6 @@
 //! - Nothing locally: `ProvideHover` returns its own error through
 //!   `Common::Enum`.
 
-use std::sync::Arc;
-
-use url::Url;
-
-use crate::LanguageFeature::{
-	DTO::{HoverResult, Position},
-	Registry,
-};
-use crate::{Effect::Action, Error::Common};
-
 /// Creates an effect that, when executed, will request hover information for a
 /// symbol at a given position in a document.
 ///
@@ -45,3 +35,13 @@ pub fn Fn(
 		)
 	}))
 }
+
+use std::sync::Arc;
+
+use url::Url;
+
+use crate::LanguageFeature::{
+	DTO::{HoverResult, Position},
+	Registry,
+};
+use crate::{Effect::Action, Error::Common};

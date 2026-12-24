@@ -23,10 +23,6 @@
 //! one contract names both so an extension can log without knowing which panel
 //! renders it.
 
-use async_trait::async_trait;
-
-use crate::{Environment, Error::Common};
-
 /// An abstract service contract for an environment component that can manage
 /// output channels.
 ///
@@ -111,3 +107,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		ChannelIdentifier:String,
 	) -> Result<(), Common::Enum>;
 }
+
+use async_trait::async_trait;
+
+use crate::{Environment, Error::Common};

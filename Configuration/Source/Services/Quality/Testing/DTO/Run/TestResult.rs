@@ -1,8 +1,5 @@
 //! # Testing::DTO::Run::TestResult: One per-test outcome record
 
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
-
 /// One per-test outcome record.
 ///
 /// Mirrors the Mountain `Environment::TestProvider::TestResult::Struct`
@@ -28,3 +25,6 @@ pub struct Struct {
 	/// Stack trace string, populated on failure.
 	pub StackTrace:Option<String>,
 }
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;

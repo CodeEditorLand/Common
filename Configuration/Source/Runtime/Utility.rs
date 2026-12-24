@@ -19,8 +19,6 @@
 /// Serializes and deserializes `url::Url` as a string, for DTO fields that
 /// carry a URL.
 pub mod URLSerializationHelper {
-	use serde::{self, Deserialize, Deserializer, Serializer};
-	use url::Url;
 
 	/// Serializes a URL as its string form.
 	pub fn serialize<S>(
@@ -47,4 +45,7 @@ pub mod URLSerializationHelper {
 		Url::parse(&String::deserialize(DeserializerInstance)?)
 			.map_err(serde::de::Error::custom)
 	}
+
+	use serde::{self, Deserialize, Deserializer, Serializer};
+	use url::Url;
 }

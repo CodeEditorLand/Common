@@ -1,10 +1,5 @@
 //! # Transport::Type::stdstrFromStr: Enum implementation
 
-use std::fmt;
-use serde::{Deserialize, Serialize};
-
-use super::Enum;
-
 impl std::str::FromStr for Enum {
 	type Err = anyhow::Error;
 
@@ -22,3 +17,8 @@ impl std::str::FromStr for Enum {
 		}
 	}
 }
+
+use std::fmt;
+use serde::{Deserialize, Serialize};
+
+use super::Enum;

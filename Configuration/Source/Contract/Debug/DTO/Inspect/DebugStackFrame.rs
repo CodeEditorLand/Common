@@ -1,8 +1,5 @@
 //! # Debug::DTO::Inspect::DebugStackFrame: One debug stack frame
 
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
-
 /// One debug stack frame.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
@@ -25,3 +22,6 @@ pub struct Struct {
 	/// The source column.
 	pub Column:u32,
 }
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;

@@ -13,11 +13,6 @@
 //! - Does not validate that `Value` matches the setting's expected type.
 //! - Holds no behaviour: it is a plain data struct.
 
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
-
-use crate::Configuration::DTO::ProviderScope;
-
 /// Configuration update: a key, a value, and the scope the change applies to.
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "camelCase")]
@@ -31,3 +26,8 @@ pub struct Struct {
 	/// Scope the change applies to.
 	pub Scope:ProviderScope::Enum,
 }
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;
+
+use crate::Configuration::DTO::ProviderScope;

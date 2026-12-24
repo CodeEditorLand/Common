@@ -1,11 +1,5 @@
 //! # FileSystem::DTO::Type::Bits::Record::Read::IsAdmissible: whether the value can describe a real filesystem entry
 
-use crate::FileSystem::DTO::Type::Bits::Directory::Const as Directory;
-use crate::FileSystem::DTO::Type::Bits::File::Const as File;
-use crate::FileSystem::DTO::Type::Bits::Known::Const as Known;
-use crate::FileSystem::DTO::Type::Bits::SymbolicLink::Const as SymbolicLink;
-use crate::FileSystem::DTO::Type::Bits::Unknown::Const as Unknown;
-
 impl super::super::Struct {
 	/// Whether the value can describe a real filesystem entry.
 	///
@@ -28,3 +22,9 @@ impl super::super::Struct {
 		}
 	}
 }
+
+use crate::FileSystem::DTO::Type::Bits::Directory::Const as Directory;
+use crate::FileSystem::DTO::Type::Bits::File::Const as File;
+use crate::FileSystem::DTO::Type::Bits::Known::Const as Known;
+use crate::FileSystem::DTO::Type::Bits::SymbolicLink::Const as SymbolicLink;
+use crate::FileSystem::DTO::Type::Bits::Unknown::Const as Unknown;

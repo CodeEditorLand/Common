@@ -14,11 +14,6 @@
 //! - Does not execute the effect: the returned `Action::Struct` runs when the
 //!   caller applies it with a provider.
 
-use std::{path::PathBuf, sync::Arc};
-
-use super::Provider;
-use crate::{Effect::Action, Error::Common};
-
 /// Builds an effect that reads the current workspace's configuration file path
 /// (for example the `.code-workspace` file) through `Provider::Trait`.
 ///
@@ -33,3 +28,8 @@ pub fn Fn()
 		)
 	}))
 }
+
+use std::{path::PathBuf, sync::Arc};
+
+use super::Provider;
+use crate::{Effect::Action, Error::Common};

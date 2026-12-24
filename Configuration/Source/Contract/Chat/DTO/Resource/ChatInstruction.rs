@@ -1,8 +1,5 @@
 //! # Chat::DTO::Resource::ChatInstruction: An instruction file resource
 
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
-
 /// An instruction file resource.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
@@ -31,3 +28,6 @@ pub struct Struct {
 	/// The optional apply pattern.
 	pub Pattern:Option<String>,
 }
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;

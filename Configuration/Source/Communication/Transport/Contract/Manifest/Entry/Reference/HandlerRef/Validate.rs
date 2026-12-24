@@ -1,7 +1,5 @@
 //! # Transport::Manifest::Entry::Reference::HandlerRef::Validate: validate the handler reference
 
-use crate::Transport::Manifest::Validate::CheckIdentifier;
-
 impl super::Struct {
 	/// Validate the handler reference: non-empty wire, module and function.
 	pub fn Validate(&self) -> Result<(), String> {
@@ -14,3 +12,5 @@ impl super::Struct {
 		Ok(())
 	}
 }
+
+use crate::Transport::Manifest::Validate::CheckIdentifier;

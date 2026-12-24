@@ -1,7 +1,5 @@
 //! # Terminal::ShellIntegration::DTO::ShellIntegration: One terminal's shell-integration state
 
-use serde::{Deserialize, Serialize};
-
 /// One terminal's shell-integration state.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
@@ -18,3 +16,5 @@ pub struct Struct {
 	/// The shell type.
 	pub ShellType:Option<super::TerminalShellType::Enum>,
 }
+
+use serde::{Deserialize, Serialize};

@@ -16,11 +16,6 @@
 //! - Does not execute the effect: the returned `Action::Struct` runs when the
 //!   caller applies it with a provider.
 
-use std::{path::PathBuf, sync::Arc};
-
-use super::{DTO::OpenDialog, Provider};
-use crate::{Effect::Action, Error::Common};
-
 /// Builds an effect that opens a native file or folder dialog through
 /// `Provider::Trait` and resolves to the chosen paths, or `None` when
 /// cancelled.
@@ -44,3 +39,8 @@ pub fn Fn(
 		Box::pin(async move { Provider.ShowOpenDialog(OptionsClone).await })
 	}))
 }
+
+use std::{path::PathBuf, sync::Arc};
+
+use super::{DTO::OpenDialog, Provider};
+use crate::{Effect::Action, Error::Common};

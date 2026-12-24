@@ -1,11 +1,5 @@
 //! # IPC::Channel::Test::RustAndTypeScriptTablesAgree: the Rust channel table matches its TS mirror
 
-use std::path::PathBuf;
-
-use super::super::Support::{Aliases, Declared};
-use crate::IPC::TypeScriptRegistry::Compare::Aliased::Fn as CompareAliased;
-use crate::IPC::TypeScriptRegistry::Compare::Outcome::Enum as Outcome;
-
 /// Guards against drift between this Rust enum and its TS mirror at
 /// `Element/Wind/Source/IPC/Channel.ts`. Both files are hand-edited, so
 /// the test reads the TS registry object and asserts the complete
@@ -37,3 +31,9 @@ fn Fn() {
 		},
 	}
 }
+
+use std::path::PathBuf;
+
+use super::super::Support::{Aliases, Declared};
+use crate::IPC::TypeScriptRegistry::Compare::Aliased::Fn as CompareAliased;
+use crate::IPC::TypeScriptRegistry::Compare::Outcome::Enum as Outcome;

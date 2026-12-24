@@ -16,11 +16,6 @@
 //! - Does not execute the effect: the returned `Action::Struct` runs when the
 //!   caller applies it with an applier.
 
-use std::sync::Arc;
-
-use super::EditApplier;
-use crate::{DTO, Effect::Action, Error::Common};
-
 /// Builds an effect that applies a `WorkspaceEdit` through `EditApplier::Trait`
 /// and resolves to whether the whole batch was applied.
 ///
@@ -47,3 +42,8 @@ pub fn Fn(
 		},
 	))
 }
+
+use std::sync::Arc;
+
+use super::EditApplier;
+use crate::{DTO, Effect::Action, Error::Common};

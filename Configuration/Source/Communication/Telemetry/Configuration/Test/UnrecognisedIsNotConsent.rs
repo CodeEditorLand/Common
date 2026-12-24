@@ -1,7 +1,5 @@
 //! # Telemetry::Configuration::Test::UnrecognisedIsNotConsent: unrecognised values parse to None
 
-use super::super::ParseBool::Fn as ParseBool;
-
 /// A typo, an empty string and an out-of-vocabulary number are not
 /// consent: each parses to `None`.
 #[test]
@@ -10,3 +8,5 @@ fn Fn() {
 		assert_eq!(ParseBool(Value), None, "{Value:?} must not parse");
 	}
 }
+
+use super::super::ParseBool::Fn as ParseBool;

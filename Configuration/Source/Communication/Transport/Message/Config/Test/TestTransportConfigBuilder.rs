@@ -1,9 +1,5 @@
 //! # Transport::Config::Test::TestTransportConfigBuilder: the builder overrides timeout, retry count and jitter
 
-use std::time::Duration;
-
-use super::super::Struct;
-
 /// The builder overrides timeout, retry count and jitter on the returned
 /// value.
 #[test]
@@ -19,3 +15,7 @@ fn Fn() {
 
 	assert!(!Configuration.RetryJitterEnabled);
 }
+
+use std::time::Duration;
+
+use super::super::Struct;

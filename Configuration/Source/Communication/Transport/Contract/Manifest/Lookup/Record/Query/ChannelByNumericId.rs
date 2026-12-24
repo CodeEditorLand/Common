@@ -1,7 +1,5 @@
 //! # Transport::Manifest::Lookup::Record::Query::ChannelByNumericId: find a channel by its non-zero numeric id
 
-use crate::Transport::Manifest::Entry::Channel;
-
 impl super::super::Struct {
 	/// Find a channel by its non-zero numeric id.
 	pub fn ChannelByNumericId(&self, NumericId:u32) -> Option<&Channel> {
@@ -12,3 +10,5 @@ impl super::super::Struct {
 		self.Channels.iter().find(|Each| Each.NumericId == NumericId)
 	}
 }
+
+use crate::Transport::Manifest::Entry::Channel;

@@ -18,14 +18,6 @@
 //! - Does not execute the effect: the returned `Action::Struct` runs when the
 //!   caller applies it with a provider.
 
-use std::sync::Arc;
-
-use serde_json::Value;
-use url::Url;
-
-use super::Provider;
-use crate::{Effect::Action, Error::Common};
-
 /// Builds an effect that searches the workspace for files matching include and
 /// exclude globs through `Provider::Trait`.
 ///
@@ -70,3 +62,11 @@ pub fn Fn(
 		})
 	}))
 }
+
+use std::sync::Arc;
+
+use serde_json::Value;
+use url::Url;
+
+use super::Provider;
+use crate::{Effect::Action, Error::Common};

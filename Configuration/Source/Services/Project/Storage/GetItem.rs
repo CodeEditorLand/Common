@@ -18,13 +18,6 @@
 //! - Legacy per-key model: `GetAllStorage` and `SetAllStorage` supersede it for
 //!   Cocoon.
 
-use std::sync::Arc;
-
-use serde_json::Value;
-
-use super::Provider;
-use crate::{Effect::Action, Error::Common};
-
 /// Creates an effect that, when executed, retrieves an item from either
 /// global or workspace-scoped Memento storage.
 ///
@@ -81,3 +74,10 @@ pub fn Fn(
 		})
 	}))
 }
+
+use std::sync::Arc;
+
+use serde_json::Value;
+
+use super::Provider;
+use crate::{Effect::Action, Error::Common};

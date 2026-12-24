@@ -1,9 +1,5 @@
 //! # IPC::Channel::Test::WitnessDetectsASwappedMapping: a swapped mapping keeps set equality and must still fail
 
-use crate::IPC::TypeScriptRegistry::Compare::AliasedSource::Fn as CompareAliasedSource;
-use crate::IPC::TypeScriptRegistry::Compare::Outcome::Enum as Outcome;
-use crate::IPC::TypeScriptRegistry::Compare::Source::Fn as CompareSource;
-
 /// A swapped mapping keeps set equality and must still fail.
 #[test]
 fn Fn() {
@@ -36,3 +32,7 @@ fn Fn() {
 		Other => panic!("expected aliased drift, got {Other:?}"),
 	}
 }
+
+use crate::IPC::TypeScriptRegistry::Compare::AliasedSource::Fn as CompareAliasedSource;
+use crate::IPC::TypeScriptRegistry::Compare::Outcome::Enum as Outcome;
+use crate::IPC::TypeScriptRegistry::Compare::Source::Fn as CompareSource;

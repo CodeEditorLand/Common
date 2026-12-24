@@ -1,16 +1,5 @@
 //! # Transport::Registry::GetAllMetrics: Struct method
 
-use std::{collections::HashMap, sync::Arc, time::Duration};
-use crate::Transport::{
-	Config, Context,
-	Environment::{Constraints, Info, Platform, Requirement},
-	Error, Request, Response, Selector,
-	Strategy::{Capabilities, Metrics, Trait as StrategyTrait},
-	Type,
-};
-
-use crate::Transport::Registry::Struct;
-
 impl Struct {
 	/// Gets metrics for all registered transports.
 	pub fn GetAllMetrics(&self) -> HashMap<String, Metrics::Struct> {
@@ -23,3 +12,14 @@ impl Struct {
 	Metrics
 	}
 }
+
+use std::{collections::HashMap, sync::Arc, time::Duration};
+use crate::Transport::{
+	Config, Context,
+	Environment::{Constraints, Info, Platform, Requirement},
+	Error, Request, Response, Selector,
+	Strategy::{Capabilities, Metrics, Trait as StrategyTrait},
+	Type,
+};
+
+use crate::Transport::Registry::Struct;

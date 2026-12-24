@@ -1,7 +1,5 @@
 //! # Transport::Manifest::Entry::Policy::Reconnect: a channel's reconnect policy
 
-use serde::{Deserialize, Serialize};
-
 /// A channel's reconnect policy.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Struct {
@@ -23,3 +21,5 @@ mod ImplDefault;
 
 /// Validate the reconnect policy.
 mod Validate;
+
+use serde::{Deserialize, Serialize};

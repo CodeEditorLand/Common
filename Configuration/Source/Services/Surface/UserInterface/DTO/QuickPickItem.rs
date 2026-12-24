@@ -14,8 +14,6 @@
 //!   ordering.
 //! - `Picked` and `AlwaysShow` are hints; this file does not enforce them.
 
-use serde::{Deserialize, Serialize};
-
 /// One selectable item in a quick pick list.
 #[derive(Serialize, Deserialize, Debug, Clone, Default)]
 #[serde(rename_all = "camelCase")]
@@ -41,3 +39,5 @@ pub struct Struct {
 	#[serde(skip_serializing_if = "Option::is_none")]
 	pub AlwaysShow:Option<bool>,
 }
+
+use serde::{Deserialize, Serialize};

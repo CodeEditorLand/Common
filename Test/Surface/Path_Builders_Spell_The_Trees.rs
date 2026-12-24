@@ -1,8 +1,5 @@
 //! # Common::Test::Surface::Path_Builders_Spell_The_Trees: surface test
 
-use Common::Surface::Identity::{Build, Classify, Kind};
-use Common::Surface::Path::{Build as PathBuild, Extract, Roots};
-
 #[test]
 fn Fn() {
 	let Surface = "VSCodeAPI/workspace/openTextDocument";
@@ -49,3 +46,6 @@ fn Fn() {
 		"Mountain/VSCodeAPI/workspace/openTextDocument"
 	);
 }
+
+use Common::Surface::Identity::{Build, Classify, Kind};
+use Common::Surface::Path::{Build as PathBuild, Extract, Roots};

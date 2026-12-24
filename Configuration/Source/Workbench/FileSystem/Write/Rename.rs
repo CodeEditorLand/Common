@@ -13,11 +13,6 @@
 //! - Does not perform the rename or decide what `Overwrite` means;
 //!   `Writer::Trait` owns the operation and its error.
 
-use std::{path::PathBuf, sync::Arc};
-
-use crate::FileSystem::Writer;
-use crate::{Effect::Action, Error::Common};
-
 /// Builds an effect that renames or moves an entry from `Source` to `Target`
 /// through `Writer::Trait`.
 ///
@@ -42,3 +37,8 @@ pub fn Fn(
 		})
 	}))
 }
+
+use std::{path::PathBuf, sync::Arc};
+
+use crate::FileSystem::Writer;
+use crate::{Effect::Action, Error::Common};

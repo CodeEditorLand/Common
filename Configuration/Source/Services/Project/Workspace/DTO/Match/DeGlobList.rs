@@ -1,10 +1,5 @@
 //! # Workspace::DTO::Match::DeGlobList: Deserialises a glob list sent as either one string or an array of strings
 
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
-use url::Url;
-use crate::Utility::URLSerializationHelper;
-
 /// Deserialises a glob list sent as either one string or an array of strings.
 ///
 /// Returns `None` when the field is absent, null, empty, or an empty array;
@@ -39,3 +34,8 @@ where
 		},
 	}
 }
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;
+use url::Url;
+use crate::Utility::URLSerializationHelper;

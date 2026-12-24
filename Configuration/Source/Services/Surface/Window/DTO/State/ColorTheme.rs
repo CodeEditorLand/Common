@@ -1,10 +1,5 @@
 //! # Window::DTO::State::ColorTheme: The active colour theme
 
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
-use url::Url;
-use crate::Utility::URLSerializationHelper;
-
 /// The active colour theme.
 #[derive(Serialize, Deserialize, Debug, Clone, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
@@ -18,3 +13,8 @@ pub struct Struct {
 	/// The theme's identifier.
 	pub ID:String,
 }
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;
+use url::Url;
+use crate::Utility::URLSerializationHelper;

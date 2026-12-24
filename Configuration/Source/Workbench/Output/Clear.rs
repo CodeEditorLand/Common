@@ -13,11 +13,6 @@
 //! - Nothing locally: `Manager.Clear` returns its own error through
 //!   `Common::Enum` for an unknown channel.
 
-use std::sync::Arc;
-
-use super::Manager;
-use crate::{Effect::Action, Error::Common};
-
 /// Creates an effect that, when executed, will clear the entire buffer of the
 /// specified output channel.
 ///
@@ -35,3 +30,8 @@ pub fn Fn(
 		Box::pin(async move { Capability.Clear(IdentifierClone).await })
 	}))
 }
+
+use std::sync::Arc;
+
+use super::Manager;
+use crate::{Effect::Action, Error::Common};

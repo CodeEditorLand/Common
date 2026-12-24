@@ -20,8 +20,6 @@
 //! shapes are declared once here instead of repeating the parse-or-refuse rule
 //! at each call site.
 
-use Lexeme::L;
-
 L! {
 	local C
 
@@ -40,3 +38,5 @@ L! {
 		})
 	};
 }
+
+use Lexeme::L;

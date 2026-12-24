@@ -1,9 +1,5 @@
 //! # IPC::Channel::Test::RoundTrip: every wire string parses back to its own variant
 
-use std::str::FromStr;
-
-use super::super::super::Enum;
-
 /// Every wire string parses back to its own variant.
 #[test]
 fn Fn() {
@@ -18,3 +14,7 @@ fn Fn() {
 		);
 	}
 }
+
+use std::str::FromStr;
+
+use super::super::super::Enum;

@@ -22,8 +22,6 @@
 //! Because: the enum can only name the four elementary values, so the
 //! combined bitmask needs its own type rather than a wider enum.
 
-use serde::{Deserialize, Serialize};
-
 /// The checked file-type bitmask.
 pub mod Bits;
 
@@ -52,3 +50,5 @@ pub enum Enum {
 	/// A symbolic link.
 	SymbolicLink = 64,
 }
+
+use serde::{Deserialize, Serialize};

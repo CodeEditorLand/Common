@@ -1,10 +1,5 @@
 //! # Transport::Timestamp::System::GeneratorTrait: Struct implementation
 
-use std::time::{SystemTime, UNIX_EPOCH};
-use crate::Transport::Timestamp::Generator;
-
-use super::Struct;
-
 impl Generator::Trait for Struct {
 	fn Now() -> super::super::Type {
 		SystemTime::now()
@@ -13,3 +8,8 @@ impl Generator::Trait for Struct {
 			.unwrap_or(0)
 	}
 }
+
+use std::time::{SystemTime, UNIX_EPOCH};
+use crate::Transport::Timestamp::Generator;
+
+use super::Struct;

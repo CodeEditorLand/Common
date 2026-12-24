@@ -1,7 +1,5 @@
 //! # Transport::Manifest::Entry::Reference::ProxyRef: a reference to one extension-host RPC proxy
 
-use serde::{Deserialize, Serialize};
-
 /// A reference to one extension-host RPC proxy (`Store::Contract::Proxy::Type`
 /// key).
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -18,3 +16,5 @@ mod New;
 
 /// Validate the proxy reference.
 mod Validate;
+
+use serde::{Deserialize, Serialize};

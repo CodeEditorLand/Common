@@ -13,11 +13,6 @@
 //! - Nothing locally: `Manager.Dispose` returns its own error through
 //!   `Common::Enum` for an unknown channel.
 
-use std::sync::Arc;
-
-use super::Manager;
-use crate::{Effect::Action, Error::Common};
-
 /// Creates an effect that, when executed, will dispose of the specified output
 /// channel, removing it and its content permanently from the application.
 ///
@@ -35,3 +30,8 @@ pub fn Fn(
 		Box::pin(async move { Capability.Dispose(IdentifierClone).await })
 	}))
 }
+
+use std::sync::Arc;
+
+use super::Manager;
+use crate::{Effect::Action, Error::Common};

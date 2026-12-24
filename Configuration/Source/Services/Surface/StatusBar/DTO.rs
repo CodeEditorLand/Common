@@ -21,9 +21,6 @@
 //!   `AccessibilityInformation` are opaque JSON values; this file does not
 //!   model their shapes.
 
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
-
 /// The complete state of a single status bar item.
 #[derive(Serialize, Deserialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
@@ -81,3 +78,6 @@ pub struct Struct {
 	#[serde(skip_serializing_if = "Option::is_none")]
 	pub AccessibilityInformation:Option<Value>,
 }
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;

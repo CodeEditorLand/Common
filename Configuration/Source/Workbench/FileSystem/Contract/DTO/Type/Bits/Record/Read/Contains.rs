@@ -1,7 +1,5 @@
 //! # FileSystem::DTO::Type::Bits::Record::Read::Contains: whether every bit of Flag is set
 
-use crate::FileSystem::DTO::Type::Bits::Unknown::Const as Unknown;
-
 impl super::super::Struct {
 	/// Whether every bit of `Flag` is set.
 	///
@@ -16,3 +14,5 @@ impl super::super::Struct {
 		}
 	}
 }
+
+use crate::FileSystem::DTO::Type::Bits::Unknown::Const as Unknown;

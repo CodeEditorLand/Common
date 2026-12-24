@@ -1,9 +1,5 @@
 //! # Transport::Selector::Test::DefaultSelectionPrefersIPCOnNative: without a required feature, the native priority order prefers IPC
 
-use super::super::Struct;
-use super::Support::Native;
-use crate::Transport::Environment::Requirement;
-
 /// Without a required feature, the native priority order still prefers IPC.
 #[test]
 fn Fn() {
@@ -14,3 +10,7 @@ fn Fn() {
 		"IPC"
 	);
 }
+
+use super::super::Struct;
+use super::Support::Native;
+use crate::Transport::Environment::Requirement;

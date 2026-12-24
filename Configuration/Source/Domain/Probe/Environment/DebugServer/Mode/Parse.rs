@@ -1,7 +1,5 @@
 //! # Common::Probe::DebugServer::Mode::Parse: parse the `DebugServer` variable into a Mode
 
-use super::Enum;
-
 /// Parse the `DebugServer` variable into a `Mode`, defaulting to `Off`.
 pub fn Fn() -> Enum {
 	match std::env::var(super::super::Constants::Variable::Const).ok().as_deref().map(str::trim)
@@ -29,3 +27,5 @@ pub fn Fn() -> Enum {
 		},
 	}
 }
+
+use super::Enum;

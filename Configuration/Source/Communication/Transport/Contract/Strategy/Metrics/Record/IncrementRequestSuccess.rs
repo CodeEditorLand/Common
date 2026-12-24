@@ -1,9 +1,5 @@
 //! # Transport::Strategy::Metrics::IncrementRequestSuccess: Struct method
 
-use crate::Transport::Strategy::Breaker;
-
-use super::super::Struct;
-
 impl Struct {
 	/// Increments the RequestsTotal and RequestsSuccessful counters.
 	pub fn IncrementRequestSuccess(&mut self) {
@@ -12,3 +8,7 @@ impl Struct {
 	self.RequestsSuccessful += 1;
 	}
 }
+
+use crate::Transport::Strategy::Breaker;
+
+use super::super::Struct;

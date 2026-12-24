@@ -30,10 +30,6 @@
 //! Because: a secret is namespaced by the extension that owns it, so one
 //! extension can never read another's.
 
-use async_trait::async_trait;
-
-use crate::{Environment, Error::Common};
-
 /// An abstract service contract for an environment component that handles the
 /// secure storage and retrieval of sensitive information like API tokens.
 ///
@@ -114,3 +110,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		})
 	}
 }
+
+use async_trait::async_trait;
+
+use crate::{Environment, Error::Common};

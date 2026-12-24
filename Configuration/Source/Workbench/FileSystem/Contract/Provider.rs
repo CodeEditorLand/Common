@@ -25,13 +25,6 @@
 //! - Does not replace `Reader`/`Writer`/`Watcher`: those are the host-local
 //!   filesystem contracts; this is the extension-contributed provider contract.
 
-use async_trait::async_trait;
-use serde_json::Value;
-use url::Url;
-
-use crate::FileSystem::DTO::Stat;
-use crate::{Environment, Error::Common};
-
 /// The file-system-provider contract for an environment component: scheme
 /// registration and provider resource operations.
 #[async_trait]
@@ -108,3 +101,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		Options:Value,
 	) -> Result<(), Common::Enum>;
 }
+
+use async_trait::async_trait;
+use serde_json::Value;
+use url::Url;
+
+use crate::FileSystem::DTO::Stat;
+use crate::{Environment, Error::Common};

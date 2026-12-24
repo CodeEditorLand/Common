@@ -1,8 +1,5 @@
 //! # Chat::DTO::Quota::ChatQuotaSnapshots: The quota snapshot data covering all categories
 
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
-
 /// The quota snapshot data covering all categories.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
@@ -40,3 +37,6 @@ pub struct Struct {
 	/// The weekly rate-limit snapshot.
 	pub WeeklyRateLimit:Option<super::ChatRateLimitSnapshot::Struct>,
 }
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;

@@ -1,9 +1,5 @@
 //! # Transport::Config::Test::MaximumBelowBaseStillWins: a maximum below the base delay is still the ceiling
 
-use std::time::Duration;
-
-use super::super::Struct;
-
 /// A maximum below the base delay is still the ceiling: the delay is
 /// clamped before any jitter is applied.
 #[test]
@@ -17,3 +13,7 @@ fn Fn() {
 		Duration::from_secs(2)
 	);
 }
+
+use std::time::Duration;
+
+use super::super::Struct;

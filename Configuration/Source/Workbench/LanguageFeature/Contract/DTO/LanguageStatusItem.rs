@@ -20,9 +20,6 @@
 //! - Does not validate the selector, command or accessibility information: they
 //!   stay opaque `Value`s because each has its own shape.
 
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
-
 /// The severity enum of a language status item.
 #[path = "LanguageStatusItem/LanguageStatusSeverity.rs"]
 pub mod LanguageStatusSeverity;
@@ -58,3 +55,6 @@ pub struct Struct {
 	/// Accessibility information for the item.
 	pub AccessibilityInformation:Option<Value>,
 }
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;

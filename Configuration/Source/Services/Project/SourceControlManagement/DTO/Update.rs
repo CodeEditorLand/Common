@@ -16,8 +16,6 @@
 //! - `AcceptInputCommand` is an opaque JSON value; this file does not model the
 //!   command shape.
 
-use serde::{Deserialize, Serialize};
-
 /// The properties of a provider to update.
 #[derive(Serialize, Deserialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
@@ -50,3 +48,5 @@ pub struct Struct {
 	#[serde(skip_serializing_if = "Option::is_none")]
 	pub Count:Option<u32>,
 }
+
+use serde::{Deserialize, Serialize};

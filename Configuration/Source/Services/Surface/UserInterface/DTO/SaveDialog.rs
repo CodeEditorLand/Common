@@ -14,10 +14,6 @@
 //! - Does not validate the options or run the dialog: the dialog provider owns
 //!   both.
 
-use serde::{Deserialize, Serialize};
-
-use super::Dialog;
-
 /// Options for a "Save" file dialog: the shared `Dialog::Struct` base plus the
 /// save-button label.
 #[derive(Serialize, Deserialize, Debug, Clone, Default)]
@@ -31,3 +27,7 @@ pub struct Struct {
 	#[serde(skip_serializing_if = "Option::is_none")]
 	pub SaveLabel:Option<String>,
 }
+
+use serde::{Deserialize, Serialize};
+
+use super::Dialog;

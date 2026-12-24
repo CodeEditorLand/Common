@@ -1,9 +1,5 @@
 //! # Transport::Manifest::Entry::Row::Entry::ValidateTransports: the primary Wire and the Transports list must agree
 
-use std::collections::HashSet;
-
-use super::super::super::Vocabulary::Wire::Enum as Wire;
-
 impl super::Struct {
 	/// The primary `Wire` and the `Transports` list must agree.
 	pub(super) fn ValidateTransports(&self) -> Result<(), String> {
@@ -53,3 +49,7 @@ impl super::Struct {
 		Ok(())
 	}
 }
+
+use std::collections::HashSet;
+
+use super::super::super::Vocabulary::Wire::Enum as Wire;

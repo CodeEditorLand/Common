@@ -1,9 +1,5 @@
 //! # IPC::Channel::Test::WitnessHonoursADeclaredAlias: a declared alias is honoured, an undeclared one is drift
 
-use super::super::Support::Aliases;
-use crate::IPC::TypeScriptRegistry::Compare::AliasedSource::Fn as CompareAliasedSource;
-use crate::IPC::TypeScriptRegistry::Compare::Outcome::Enum as Outcome;
-
 /// A property rename that keeps the wire is not drift when the alias is
 /// declared, and is drift when it is not.
 #[test]
@@ -36,3 +32,7 @@ fn Fn() {
 		Other => panic!("expected undeclared-alias drift, got {Other:?}"),
 	}
 }
+
+use super::super::Support::Aliases;
+use crate::IPC::TypeScriptRegistry::Compare::AliasedSource::Fn as CompareAliasedSource;
+use crate::IPC::TypeScriptRegistry::Compare::Outcome::Enum as Outcome;

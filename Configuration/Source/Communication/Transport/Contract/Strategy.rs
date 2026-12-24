@@ -17,10 +17,6 @@
 //! - `IsConnected` and `Metrics` are snapshots; `LatencyMilliseconds` is an
 //!   estimate, not a measurement.
 
-use async_trait::async_trait;
-
-use crate::Transport::{Config, Error, Request, Response, Type::Enum};
-
 /// Core transport strategy trait.
 ///
 /// Defines the essential operations that any transport mechanism must provide.
@@ -93,3 +89,7 @@ pub mod Metrics;
 /// Error-code and metrics tests.
 #[cfg(test)]
 pub mod Test;
+
+use async_trait::async_trait;
+
+use crate::Transport::{Config, Error, Request, Response, Type::Enum};

@@ -13,8 +13,6 @@
 //! - Does not validate the handle, identifier or label, and does not hold the
 //!   group's resources: the source control provider owns group construction.
 
-use serde::{Deserialize, Serialize};
-
 /// A named group of resources under one provider.
 #[derive(Serialize, Deserialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
@@ -29,3 +27,5 @@ pub struct Struct {
 	pub Label:String,
 	// Add other properties like `HideWhenEmpty`, etc.
 }
+
+use serde::{Deserialize, Serialize};

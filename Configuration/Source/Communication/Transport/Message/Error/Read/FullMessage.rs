@@ -1,10 +1,5 @@
 //! # Transport::Error::FullMessage: Struct method
 
-use std::fmt;
-use crate::Transport::Strategy::Code;
-
-use super::super::Struct;
-
 impl Struct {
 	/// Returns the full error message with all context included.
 	pub fn FullMessage(&self) -> String {
@@ -66,3 +61,8 @@ impl Struct {
 	MessageText.Finish()
 	}
 }
+
+use std::fmt;
+use crate::Transport::Strategy::Code;
+
+use super::super::Struct;

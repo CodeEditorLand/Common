@@ -19,16 +19,6 @@
 //! - `IsAllowed` reads `Constraints` only, not the allowed/forbidden lists in
 //!   `Transport::Config`.
 
-use std::collections::HashSet;
-use crate::Transport::{
-	Environment::{
-		Constraints as EnvironmentConstraints,
-		Info,
-		Requirement as EnvironmentRequirement,
-	},
-	Type,
-};
-
 /// Context information for transport selection.
 #[derive(Debug, Clone)]
 pub struct Struct {
@@ -54,8 +44,12 @@ mod Requirement;
 mod TransportAvailable;
 mod WithAvailableTransports;
 
-
-
-
-
-
+use std::collections::HashSet;
+use crate::Transport::{
+	Environment::{
+		Constraints as EnvironmentConstraints,
+		Info,
+		Requirement as EnvironmentRequirement,
+	},
+	Type,
+};

@@ -15,11 +15,6 @@
 //! - Does not execute the effect: the returned `Action::Struct` runs when the
 //!   caller applies it with a provider.
 
-use std::{path::PathBuf, sync::Arc};
-
-use super::Provider;
-use crate::{Effect::Action, Error::Common};
-
 /// Builds an effect that asks `Provider::Trait` to open a file path in an
 /// editor.
 ///
@@ -37,3 +32,8 @@ pub fn Fn(
 		Box::pin(async move { Capability.OpenFile(PathClone).await })
 	}))
 }
+
+use std::{path::PathBuf, sync::Arc};
+
+use super::Provider;
+use crate::{Effect::Action, Error::Common};

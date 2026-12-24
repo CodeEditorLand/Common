@@ -1,12 +1,5 @@
 //! # Effect::RunTime::Trait: Trait implementation
 
-use std::sync::Arc;
-use async_trait::async_trait;
-use crate::Effect::Action;
-use crate::{Environment::Requires, Error::Common};
-
-use super::Trait;
-
 /// A blanket implementation that allows a shared `Arc` of a runtime to also be
 /// used as a runtime.
 #[async_trait]
@@ -29,3 +22,10 @@ impl<TRunTime:Trait> Trait for Arc<TRunTime> {
 		(**self).Run(Effect).await
 	}
 }
+
+use std::sync::Arc;
+use async_trait::async_trait;
+use crate::Effect::Action;
+use crate::{Environment::Requires, Error::Common};
+
+use super::Trait;

@@ -1,11 +1,5 @@
 //! # Transport::Config::Default: Struct implementation
 
-use std::{collections::HashMap, time::Duration};
-use serde::{Deserialize, Serialize};
-use crate::Transport::Type;
-
-use super::super::Struct;
-
 impl Default for Struct {
 	fn default() -> Self {
 		Self {
@@ -37,3 +31,9 @@ impl Default for Struct {
 		}
 	}
 }
+
+use std::{collections::HashMap, time::Duration};
+use serde::{Deserialize, Serialize};
+use crate::Transport::Type;
+
+use super::super::Struct;

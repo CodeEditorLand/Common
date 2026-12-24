@@ -1,10 +1,5 @@
 //! # Window::DTO::Tab::Tab: One editor tab
 
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
-use url::Url;
-use crate::Utility::URLSerializationHelper;
-
 /// One editor tab.
 #[derive(Serialize, Deserialize, Debug, Clone, PartialEq)]
 #[serde(rename_all = "camelCase")]
@@ -33,3 +28,8 @@ pub struct Struct {
 	/// The opaque input payload for `InputKind`.
 	pub Input:Value,
 }
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;
+use url::Url;
+use crate::Utility::URLSerializationHelper;

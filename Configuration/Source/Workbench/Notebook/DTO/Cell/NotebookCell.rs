@@ -1,8 +1,5 @@
 //! # Notebook::DTO::Cell::NotebookCell: One live notebook cell
 
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
-
 /// One live notebook cell.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
@@ -22,3 +19,6 @@ pub struct Struct {
 	/// The cell's execution summary.
 	pub ExecutionSummary:Option<Value>,
 }
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;

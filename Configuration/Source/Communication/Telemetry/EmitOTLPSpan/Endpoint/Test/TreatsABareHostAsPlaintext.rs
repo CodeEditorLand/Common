@@ -1,8 +1,5 @@
 //! # Telemetry::EmitOTLPSpan::Endpoint::Test::TreatsABareHostAsPlaintext: a bare host with no scheme yields Plaintext
 
-use super::super::Parse::Fn as Parse;
-use super::super::Scheme::Enum as Scheme;
-
 /// A bare `host:port` with no scheme yields `Plaintext`.
 #[test]
 fn Fn() {
@@ -12,3 +9,6 @@ fn Fn() {
 
 	assert_eq!(Parsed.Scheme, Scheme::Plaintext);
 }
+
+use super::super::Parse::Fn as Parse;
+use super::super::Scheme::Enum as Scheme;

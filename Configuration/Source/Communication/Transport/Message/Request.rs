@@ -26,10 +26,6 @@
 //! - Nothing at this level: it is a plain data struct; `Validate` and the
 //!   transport own checking a request's consistency.
 
-use std::collections::HashMap;
-use serde::{Deserialize, Serialize};
-use crate::Transport::{Correlation, Timestamp, Type};
-
 /// A unified request message that can be sent over any transport.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Struct {
@@ -72,3 +68,7 @@ pub mod With;
 /// Request construction, builder and validation tests.
 #[cfg(test)]
 pub mod Test;
+
+use std::collections::HashMap;
+use serde::{Deserialize, Serialize};
+use crate::Transport::{Correlation, Timestamp, Type};

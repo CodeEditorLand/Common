@@ -29,12 +29,6 @@
 //!   delivery is out-of-band through the Sky event channel and the extension
 //!   host proxy.
 
-use async_trait::async_trait;
-use serde_json::Value;
-
-use super::DTO::{Overrides, Target};
-use crate::{Environment, Error::Common};
-
 /// An abstract service contract for an environment component that can provide
 /// the final, merged configuration values and handle requests to update those
 /// values in their persistent storage (e.g., `settings.json` files).
@@ -119,3 +113,9 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		})
 	}
 }
+
+use async_trait::async_trait;
+use serde_json::Value;
+
+use super::DTO::{Overrides, Target};
+use crate::{Environment, Error::Common};

@@ -17,8 +17,6 @@
 //!   the provider owns `stat` errors and each consumer owns its coercion
 //!   policy.
 
-use serde::{Deserialize, Serialize};
-
 pub mod Mapping {
 	//! # FileSystem::DTO::Stat::Mapping: the Stat and native IStat transfer
 	//!
@@ -141,8 +139,6 @@ pub mod Mapping {
 
 	#[cfg(test)]
 	mod Test {
-		use super::{Field, Loss, Obligations};
-		use crate::FileSystem::DTO::Stat::Struct;
 
 		/// A new field on the DTO must force a mapping decision.
 		#[test]
@@ -216,6 +212,9 @@ pub mod Mapping {
 					.any(|Obligation| Obligation.contains("MAX_SAFE_INTEGER"))
 			);
 		}
+
+		use super::{Field, Loss, Obligations};
+		use crate::FileSystem::DTO::Stat::Struct;
 	}
 }
 
@@ -244,3 +243,5 @@ pub struct Struct {
 	#[serde(skip_serializing_if = "Option::is_none")]
 	pub Permissions:Option<u32>,
 }
+
+use serde::{Deserialize, Serialize};

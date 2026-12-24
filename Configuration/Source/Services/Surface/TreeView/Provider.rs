@@ -25,11 +25,6 @@
 //! Because: the model is hybrid - push and pull directions share one contract
 //! so neither side reaches into the other.
 
-use async_trait::async_trait;
-use serde_json::Value;
-
-use crate::{Environment, Error::Common};
-
 /// An abstract service contract for an environment component that can manage
 /// the lifecycle and data flow for custom tree views.
 #[async_trait]
@@ -222,3 +217,8 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		StateValue:Value,
 	) -> Result<(), Common::Enum>;
 }
+
+use async_trait::async_trait;
+use serde_json::Value;
+
+use crate::{Environment, Error::Common};

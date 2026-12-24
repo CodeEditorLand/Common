@@ -14,11 +14,6 @@
 //!   count; `Provider::Trait` owns them.
 //! - Propagates `Common::Enum` from `SaveAllDocuments` unchanged.
 
-use std::sync::Arc;
-
-use super::Provider;
-use crate::{Effect::Action, Error::Common};
-
 /// Creates an effect that, when executed, will save all documents that have
 /// unsaved changes.
 ///
@@ -40,3 +35,8 @@ pub fn Fn(
 		)
 	}))
 }
+
+use std::sync::Arc;
+
+use super::Provider;
+use crate::{Effect::Action, Error::Common};

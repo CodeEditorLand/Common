@@ -16,13 +16,6 @@
 //! - Does not validate `Parameters` or make the 30000 ms timeout configurable;
 //!   `Provider::Trait` owns the call and its error.
 
-use std::sync::Arc;
-
-use serde_json::Value;
-
-use super::Provider;
-use crate::{Effect::Action, Error::Common};
-
 /// Builds an effect that proxies an RPC call to `TargetSideCarIdentifier`
 /// through `Provider::Trait::SendRequestToSideCar`.
 ///
@@ -65,3 +58,10 @@ pub fn Fn(
 		})
 	}))
 }
+
+use std::sync::Arc;
+
+use serde_json::Value;
+
+use super::Provider;
+use crate::{Effect::Action, Error::Common};

@@ -15,11 +15,6 @@
 //! - Does not track whether the pair was ever registered; the host's
 //!   `UnregisterCommand` decides what an unknown pair returns.
 
-use std::sync::Arc;
-
-use super::Executor;
-use crate::{Effect::Action, Error::Common};
-
 /// Creates an effect that withdraws the command named by `CommandIdentifier`
 /// from the host's command registry, for the sidecar named by
 /// `SideCarIdentifier`.
@@ -45,3 +40,8 @@ pub fn Fn(
 		})
 	}))
 }
+
+use std::sync::Arc;
+
+use super::Executor;
+use crate::{Effect::Action, Error::Common};

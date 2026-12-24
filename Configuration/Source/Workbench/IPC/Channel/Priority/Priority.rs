@@ -1,8 +1,5 @@
 //! # IPC::Channel::Priority::Priority: Echo scheduler lane for a channel
 
-use super::super::Enum;
-use super::Enum as Lane;
-
 impl Enum {
 	/// Echo scheduler lane for this channel: `High` for direct user action,
 	/// `Low` for background work, `Normal` otherwise.
@@ -102,3 +99,6 @@ impl Enum {
 		}
 	}
 }
+
+use super::super::Enum;
+use super::Enum as Lane;

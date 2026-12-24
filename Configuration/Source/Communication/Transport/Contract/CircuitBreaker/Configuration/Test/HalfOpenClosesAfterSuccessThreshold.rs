@@ -1,10 +1,5 @@
 //! # Transport::CircuitBreaker::Configuration::Test::HalfOpenClosesAfterSuccessThreshold: the breaker opens, probes half-open and closes after SuccessThreshold
 
-use std::time::Duration;
-
-use super::super::Struct;
-use super::super::super::Struct as Breaker;
-
 /// The breaker opens at `FailureThreshold`, allows a probe after
 /// `ResetTimeout` (half-open) and closes only after `SuccessThreshold`
 /// successful probes; a failure in half-open reopens it.
@@ -42,3 +37,8 @@ fn Fn() {
 
 	assert_eq!(Breaker.FailureCount, 0, "closed after two probes");
 }
+
+use std::time::Duration;
+
+use super::super::Struct;
+use super::super::super::Struct as Breaker;

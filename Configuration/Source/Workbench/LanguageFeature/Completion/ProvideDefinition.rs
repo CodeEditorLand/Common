@@ -13,16 +13,6 @@
 //! - Nothing locally: `ProvideDefinition` returns its own error through
 //!   `Common::Enum`.
 
-use std::sync::Arc;
-
-use url::Url;
-
-use crate::LanguageFeature::{
-	DTO::{Location, Position},
-	Registry,
-};
-use crate::{Effect::Action, Error::Common};
-
 /// Creates an effect that, when executed, will request definition locations.
 pub fn Fn(
 	DocumentURI:Url,
@@ -41,3 +31,13 @@ pub fn Fn(
 		})
 	}))
 }
+
+use std::sync::Arc;
+
+use url::Url;
+
+use crate::LanguageFeature::{
+	DTO::{Location, Position},
+	Registry,
+};
+use crate::{Effect::Action, Error::Common};

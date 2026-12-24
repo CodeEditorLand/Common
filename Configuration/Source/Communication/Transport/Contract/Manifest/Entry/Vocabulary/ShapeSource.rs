@@ -1,7 +1,5 @@
 //! # Transport::Manifest::Entry::Vocabulary::ShapeSource: where a shape reference is owned
 
-use serde::{Deserialize, Serialize};
-
 /// Where a shape reference is owned.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub enum Enum {
@@ -20,3 +18,5 @@ pub enum Enum {
 	/// No shape is attached to the row.
 	None,
 }
+
+use serde::{Deserialize, Serialize};

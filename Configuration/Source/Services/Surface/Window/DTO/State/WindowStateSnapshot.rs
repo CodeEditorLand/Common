@@ -1,10 +1,5 @@
 //! # Window::DTO::State::WindowStateSnapshot: The persisted main-window state wire shape
 
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
-use url::Url;
-use crate::Utility::URLSerializationHelper;
-
 /// The persisted main-window state wire shape.
 ///
 /// Mirrors the Mountain `ApplicationState::DTO::WindowStateDTO` payload:
@@ -32,3 +27,8 @@ pub struct Struct {
 
 /// The `Default` implementation of `WindowStateSnapshot`.
 pub mod ImplDefault;
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;
+use url::Url;
+use crate::Utility::URLSerializationHelper;

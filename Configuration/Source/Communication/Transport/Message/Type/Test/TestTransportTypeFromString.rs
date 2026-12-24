@@ -1,7 +1,5 @@
 //! # Transport::Type::Test::TestTransportTypeFromString: parsing is case-insensitive and an invalid spelling is refused
 
-use super::super::Enum;
-
 /// Parsing is case-insensitive and an invalid spelling is refused.
 #[test]
 fn Fn() {
@@ -15,3 +13,5 @@ fn Fn() {
 
 	assert!("invalid".parse::<Enum>().is_err());
 }
+
+use super::super::Enum;

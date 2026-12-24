@@ -1,7 +1,5 @@
 //! # Transport::Manifest::Entry::Row::Entry::Validate: validate this manifest row's own fields
 
-use crate::Transport::Manifest::Validate::CheckIdentifier;
-
 impl super::Struct {
 	/// Validate this manifest row's own fields.
 	///
@@ -38,3 +36,5 @@ impl super::Struct {
 		Ok(())
 	}
 }
+
+use crate::Transport::Manifest::Validate::CheckIdentifier;

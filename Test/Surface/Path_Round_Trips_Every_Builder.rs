@@ -1,8 +1,5 @@
 //! # Common::Test::Surface::Path_Round_Trips_Every_Builder: surface test
 
-use Common::Surface::Identity::{Build, Classify, Kind};
-use Common::Surface::Path::{Build as PathBuild, Extract, Roots};
-
 #[test]
 fn Fn() {
 	for Surface in [
@@ -50,3 +47,6 @@ fn Fn() {
 
 	assert_eq!(Extract::FromRest::Fn(&Rest), Some("AgentDirectories"));
 }
+
+use Common::Surface::Identity::{Build, Classify, Kind};
+use Common::Surface::Path::{Build as PathBuild, Extract, Roots};

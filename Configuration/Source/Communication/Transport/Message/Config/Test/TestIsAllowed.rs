@@ -1,8 +1,5 @@
 //! # Transport::Config::Test::TestIsAllowed: forbidding a transport wins over an empty allowed list
 
-use super::super::Struct;
-use crate::Transport::Type;
-
 /// Forbidding a transport wins over an empty allowed list; a non-empty
 /// allowed list restricts selection to its members.
 #[test]
@@ -25,3 +22,6 @@ fn Fn() {
 
 	assert!(Configuration.IsAllowed(Type::Enum::IPC));
 }
+
+use super::super::Struct;
+use crate::Transport::Type;

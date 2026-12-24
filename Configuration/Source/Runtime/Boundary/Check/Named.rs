@@ -1,7 +1,5 @@
 //! # Common::Boundary::Check::Named: hard boundary gate refusing as `<Name>_boundary refused: <detail>`
 
-use std::path::Path;
-
 /// Hard boundary gate refusing as `<Name>_boundary refused: <detail>`;
 /// `Silent_Scan` runs the silent-null scan when true.
 ///
@@ -23,3 +21,5 @@ pub fn Fn(
 		Err(format!("{Name}_boundary refused: {}", Summary.Detail()))
 	}
 }
+
+use std::path::Path;

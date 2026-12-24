@@ -1,7 +1,5 @@
 //! # Transport::Request::Test::TestUnifiedRequestValidation: Validate accepts a valid request and refuses an empty method or correlation id
 
-use super::super::Struct;
-
 /// `Validate` accepts a valid request and refuses an empty method or
 /// correlation id.
 #[test]
@@ -20,3 +18,5 @@ fn Fn() {
 
 	assert!(Request.Validate().is_err());
 }
+
+use super::super::Struct;

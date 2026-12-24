@@ -1,8 +1,5 @@
 //! # Build::Define::Table: The build-time defines every bundler substitutes, in one table
 
-use std::collections::HashMap;
-use crate::Build::{Dev, Increment};
-
 /// The build-time defines every bundler substitutes, in one table.
 pub const Const:&[(&str, &str, &str, &str)] = &[
 	// Dev flag and the disposable tracker: dev unless NODE_ENV is production.
@@ -22,3 +19,6 @@ pub const Const:&[(&str, &str, &str, &str)] = &[
 	("import.meta.env.Disable", "Disable", "", "Env"),
 	("import.meta.env.DisableUIFixes", "DisableUIFixes", "", "Env"),
 ];
+
+use std::collections::HashMap;
+use crate::Build::{Dev, Increment};

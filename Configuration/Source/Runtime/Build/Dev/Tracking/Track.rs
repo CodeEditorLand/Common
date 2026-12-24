@@ -1,7 +1,5 @@
 //! # Build::Dev::Tracking::Track: Resolve `__TRACK_DISPOSABLES__` for one environment
 
-use std::collections::HashMap;
-
 /// Provider::Resolve::Fn `__TRACK_DISPOSABLES__` for one environment.
 pub fn Fn(Env:&HashMap<String, String>) -> bool {
 	if let Some(Value) =
@@ -12,3 +10,5 @@ pub fn Fn(Env:&HashMap<String, String>) -> bool {
 
 	super::super::Provider::Resolve::Fn(Env)
 }
+
+use std::collections::HashMap;

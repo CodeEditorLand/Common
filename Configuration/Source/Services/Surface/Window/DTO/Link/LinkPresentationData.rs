@@ -1,10 +1,5 @@
 //! # Window::DTO::Link::LinkPresentationData: The presentation data for one resource link
 
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
-use url::Url;
-use crate::Utility::URLSerializationHelper;
-
 /// The presentation data for one resource link.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
@@ -39,3 +34,8 @@ pub struct Struct {
 	/// Whether the provider is still resolving the presentation.
 	pub IsLoading:Option<bool>,
 }
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;
+use url::Url;
+use crate::Utility::URLSerializationHelper;

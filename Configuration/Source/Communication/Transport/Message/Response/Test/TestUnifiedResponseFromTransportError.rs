@@ -1,8 +1,5 @@
 //! # Transport::Response::Test::TestUnifiedResponseFromTransportError: FromTransportError copies the code and message
 
-use super::super::Struct;
-use crate::Transport::{Error as TransportError, Strategy::Code::Enum::ConnectionFailed};
-
 /// `FromTransportError` copies the code and message from a transport error.
 #[test]
 fn Fn() {
@@ -19,3 +16,6 @@ fn Fn() {
 
 	assert!(Response.Error.as_ref().unwrap().Message.contains("Conn failed"));
 }
+
+use super::super::Struct;
+use crate::Transport::{Error as TransportError, Strategy::Code::Enum::ConnectionFailed};

@@ -15,14 +15,6 @@
 //!   `LanguageIdentifier`/`Content`; `Provider::Trait` owns them.
 //! - Propagates `Common::Enum` from `OpenDocument` unchanged.
 
-use std::sync::Arc;
-
-use serde_json::Value;
-use url::Url;
-
-use super::Provider;
-use crate::{Effect::Action, Error::Common};
-
 /// Creates an effect that, when executed, will open an existing document from a
 /// URI or create a new untitled document, potentially with initial content.
 ///
@@ -63,3 +55,11 @@ pub fn Fn(
 		})
 	}))
 }
+
+use std::sync::Arc;
+
+use serde_json::Value;
+use url::Url;
+
+use super::Provider;
+use crate::{Effect::Action, Error::Common};

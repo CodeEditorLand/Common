@@ -1,8 +1,5 @@
 //! # LanguageModel::DTO::Tool::LanguageModelToolDefinition: A tool registered with its definition (`lm.registerToolDefinition`)
 
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
-
 /// A tool registered with its definition (`lm.registerToolDefinition`).
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
@@ -40,3 +37,6 @@ pub struct Struct {
 	/// The toolset the tool belongs to.
 	pub ToolSet:Option<String>,
 }
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;

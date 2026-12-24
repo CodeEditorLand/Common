@@ -18,8 +18,6 @@
 //!   `Drift::Struct::Mismatched` rather than collapsed (mechanism:
 //!   `BBTreeMap::insert` result).
 
-use std::path::Path;
-
 /// Why a mirror and its declaration disagree.
 #[path = "Compare/Drift.rs"]
 pub mod Drift;
@@ -48,3 +46,5 @@ pub mod AliasedSource;
 pub(crate) fn Fn(Mirror:&Path, Expected:&[(String, String)]) -> Outcome::Enum {
 	Aliased::Fn(Mirror, Expected, &[])
 }
+
+use std::path::Path;

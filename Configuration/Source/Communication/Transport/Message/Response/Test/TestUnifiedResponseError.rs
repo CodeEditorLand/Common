@@ -1,8 +1,5 @@
 //! # Transport::Response::Test::TestUnifiedResponseError: Failure sets the error and clears the success flag
 
-use super::super::{Error, Struct};
-use crate::Transport::Strategy::Code::Enum::ConnectionFailed;
-
 /// `Failure` sets the error and clears the success flag.
 #[test]
 fn Fn() {
@@ -20,3 +17,6 @@ fn Fn() {
 
 	assert_eq!(Response.Error.as_ref().unwrap().Code, ConnectionFailed);
 }
+
+use super::super::{Error, Struct};
+use crate::Transport::Strategy::Code::Enum::ConnectionFailed;

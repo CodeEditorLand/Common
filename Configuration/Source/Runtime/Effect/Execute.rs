@@ -18,11 +18,6 @@
 //!   From<Common::Enum>` bound; `RunTime::Trait` owns execution.
 //! - Does not acquire the capability itself: the runtime owns the environment.
 
-use std::sync::Arc;
-
-use super::{Action, RunTime};
-use crate::{Environment::Requires, Error::Common};
-
 /// A generic effect execution helper that takes a runtime and an effect, and
 /// executes the effect using that runtime.
 ///
@@ -47,3 +42,8 @@ where
 	TOutput: Send + Sync + 'static, {
 	RunTime.Run(Effect).await
 }
+
+use std::sync::Arc;
+
+use super::{Action, RunTime};
+use crate::{Environment::Requires, Error::Common};

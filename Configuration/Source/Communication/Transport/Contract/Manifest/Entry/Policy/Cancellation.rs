@@ -1,7 +1,5 @@
 //! # Transport::Manifest::Entry::Policy::Cancellation: whether a row can be cancelled, and the method that cancels it
 
-use serde::{Deserialize, Serialize};
-
 /// Whether a row can be cancelled, and the method that cancels it.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Struct {
@@ -23,3 +21,5 @@ mod ImplDefault;
 
 /// Validate the cancellation policy.
 mod Validate;
+
+use serde::{Deserialize, Serialize};

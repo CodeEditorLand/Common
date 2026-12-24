@@ -1,8 +1,5 @@
 //! # Testing::DTO::Item::TestRunRequest: One test-run request
 
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
-
 /// One test-run request.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
@@ -16,3 +13,6 @@ pub struct Struct {
 	/// Whether this is a debug run.
 	pub IsDebug:bool,
 }
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;

@@ -1,7 +1,5 @@
 //! # Transport::Manifest::Entry::Vocabulary::Wire::Type: the existing transport family this wire belongs to
 
-use crate::Transport::Type as TransportType;
-
 impl super::Enum {
 	/// The existing transport family this wire belongs to.
 	pub fn Type(&self) -> TransportType::Enum {
@@ -17,3 +15,5 @@ impl super::Enum {
 		}
 	}
 }
+
+use crate::Transport::Type as TransportType;

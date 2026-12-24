@@ -1,10 +1,5 @@
 //! # Transport::Type::Default::DetectEnvironment: Struct method
 
-use crate::Transport::Type::{Detector, Detector::Trait as _, Enum};
-use crate::Transport::Environment::{BrowserCapabilities, Info, Platform};
-
-use super::Struct;
-
 /// Detects the host environment for `Type::Default::Struct`.
 impl Struct {
 	/// Detects the current environment information.
@@ -39,3 +34,8 @@ impl Struct {
 	}
 	}
 }
+
+use crate::Transport::Type::{Detector, Detector::Trait as _, Enum};
+use crate::Transport::Environment::{BrowserCapabilities, Info, Platform};
+
+use super::Struct;

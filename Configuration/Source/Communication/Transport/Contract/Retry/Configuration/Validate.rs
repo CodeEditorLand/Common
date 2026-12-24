@@ -1,9 +1,5 @@
 //! # Transport::Retry::Configuration::Validate: Struct method
 
-use std::time::Duration;
-
-use super::Struct;
-
 impl Struct {
 	/// Validates the retry timings.
 	///
@@ -36,3 +32,7 @@ impl Struct {
 	Ok(())
 	}
 }
+
+use std::time::Duration;
+
+use super::Struct;

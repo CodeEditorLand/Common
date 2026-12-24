@@ -14,13 +14,6 @@
 //! - Nothing locally: `Registry.RegisterProvider` returns its own error through
 //!   `Common::Enum`.
 
-use std::sync::Arc;
-
-use serde_json::Value;
-
-use crate::LanguageFeature::{DTO::ProviderType, Registry};
-use crate::{Effect::Action, Error::Common};
-
 /// Creates an effect that, when executed, will register a new language feature
 /// provider with the host's central registry.
 /// It uses the `LanguageFeatureProviderRegistry` capability from the
@@ -71,3 +64,10 @@ pub fn Fn(
 		})
 	}))
 }
+
+use std::sync::Arc;
+
+use serde_json::Value;
+
+use crate::LanguageFeature::{DTO::ProviderType, Registry};
+use crate::{Effect::Action, Error::Common};

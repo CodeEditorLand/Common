@@ -20,8 +20,6 @@
 //! - Nothing at the struct level: serializable data struct; `Coordinate` owns
 //!   the column checks.
 
-use serde::{Deserialize, Serialize};
-
 /// Checked UTF-16 and UTF-8 column conversion for a supplied line.
 pub mod Coordinate {
 	//! # LanguageFeature::DTO::Position::Coordinate: columns are not bytes
@@ -107,7 +105,6 @@ pub mod Coordinate {
 	/// out-of-range columns instead of clamping.
 	#[cfg(test)]
 	mod Test {
-		use super::{FromUtf8, FromUtf16};
 
 		#[test]
 		fn ASCIIIsIdentical() {
@@ -186,6 +183,8 @@ pub mod Coordinate {
 
 			assert_eq!(FromUtf8("abc", u32::MAX), None);
 		}
+
+		use super::{FromUtf8, FromUtf16};
 	}
 }
 
@@ -201,3 +200,5 @@ pub struct Struct {
 	/// The zero-based column number.
 	pub Column:u32,
 }
+
+use serde::{Deserialize, Serialize};

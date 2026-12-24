@@ -1,7 +1,5 @@
 //! # Transport::Error::Test::TestErrorIsRetryable: retryability delegates to the error code
 
-use super::super::Struct;
-
 /// Retryability delegates to the error code.
 #[test]
 fn Fn() {
@@ -9,3 +7,5 @@ fn Fn() {
 
 	assert!(!Struct::InvalidRequest("Bad params").IsRetryable());
 }
+
+use super::super::Struct;

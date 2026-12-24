@@ -1,11 +1,5 @@
 //! # IPC::Channel::Test::WitnessReportsAbsenceAsNotEvaluated: a mirror that was never read is NotEvaluated
 
-use std::path::PathBuf;
-
-use super::super::Support::Declared;
-use crate::IPC::TypeScriptRegistry::Compare::Fn as Compare;
-use crate::IPC::TypeScriptRegistry::Compare::Outcome::Enum as Outcome;
-
 /// A mirror that was never read is `NotEvaluated`, not `Agree`.
 #[test]
 fn Fn() {
@@ -20,3 +14,9 @@ fn Fn() {
 		Other => panic!("expected NotEvaluated, got {Other:?}"),
 	}
 }
+
+use std::path::PathBuf;
+
+use super::super::Support::Declared;
+use crate::IPC::TypeScriptRegistry::Compare::Fn as Compare;
+use crate::IPC::TypeScriptRegistry::Compare::Outcome::Enum as Outcome;

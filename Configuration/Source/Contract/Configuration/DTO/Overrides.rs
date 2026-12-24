@@ -16,9 +16,6 @@
 //! - Does not resolve the overrides: it is a serializable data struct and the
 //!   provider owns resolution.
 
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
-
 /// A serializable struct for specifying overrides when retrieving or inspecting
 /// configuration values.
 /// This allows for fetching settings that are specific to a particular resource
@@ -37,3 +34,6 @@ pub struct Struct {
 	#[serde(skip_serializing_if = "Option::is_none")]
 	pub OverrideIdentifier:Option<String>,
 }
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;

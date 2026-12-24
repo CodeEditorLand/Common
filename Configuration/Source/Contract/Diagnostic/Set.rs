@@ -14,13 +14,6 @@
 //!   `Diagnostic::Manager` owns the semantics.
 //! - Propagates `Common::Enum` from `SetDiagnostics` unchanged.
 
-use std::sync::Arc;
-
-use serde_json::Value;
-
-use super::Manager;
-use crate::{Effect::Action, Error::Common};
-
 /// Creates an effect that, when executed, will set or update diagnostics for a
 /// given owner.
 ///
@@ -49,3 +42,10 @@ pub fn Fn(
 		})
 	}))
 }
+
+use std::sync::Arc;
+
+use serde_json::Value;
+
+use super::Manager;
+use crate::{Effect::Action, Error::Common};

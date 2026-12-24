@@ -14,8 +14,6 @@
 //!   id and optional handle cross the wire.
 //! - Does not validate the update: the source control provider owns it.
 
-use serde::{Deserialize, Serialize};
-
 /// The new properties of one group.
 #[derive(Serialize, Deserialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
@@ -33,3 +31,5 @@ pub struct Struct {
 	pub Label:String,
 	// Other properties like `HideWhenEmpty` could be added here.
 }
+
+use serde::{Deserialize, Serialize};

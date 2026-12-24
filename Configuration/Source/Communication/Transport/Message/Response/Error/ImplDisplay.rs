@@ -1,11 +1,5 @@
 //! # Transport::Response::Error::Display: Struct implementation
 
-use std::collections::HashMap;
-use serde::{Deserialize, Serialize};
-use crate::Transport::Strategy::Code;
-
-use super::Struct;
-
 impl std::fmt::Display for Struct {
 	fn fmt(&self, Formatter:&mut std::fmt::Formatter<'_>) -> std::fmt::Result {
 		write!(Formatter, "{} (code: {:?})", self.Message, self.Code)?;
@@ -25,3 +19,9 @@ impl std::fmt::Display for Struct {
 		Ok(())
 	}
 }
+
+use std::collections::HashMap;
+use serde::{Deserialize, Serialize};
+use crate::Transport::Strategy::Code;
+
+use super::Struct;

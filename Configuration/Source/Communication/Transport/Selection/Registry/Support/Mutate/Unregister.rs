@@ -1,16 +1,5 @@
 //! # Transport::Registry::Unregister: Struct method
 
-use std::{collections::HashMap, sync::Arc, time::Duration};
-use crate::Transport::{
-	Config, Context,
-	Environment::{Constraints, Info, Platform, Requirement},
-	Error, Request, Response, Selector,
-	Strategy::{Capabilities, Metrics, Trait as StrategyTrait},
-	Type,
-};
-
-use crate::Transport::Registry::Struct;
-
 impl Struct {
 	/// Unregisters a transport from the registry.
 	///
@@ -42,3 +31,14 @@ impl Struct {
 	}
 	}
 }
+
+use std::{collections::HashMap, sync::Arc, time::Duration};
+use crate::Transport::{
+	Config, Context,
+	Environment::{Constraints, Info, Platform, Requirement},
+	Error, Request, Response, Selector,
+	Strategy::{Capabilities, Metrics, Trait as StrategyTrait},
+	Type,
+};
+
+use crate::Transport::Registry::Struct;

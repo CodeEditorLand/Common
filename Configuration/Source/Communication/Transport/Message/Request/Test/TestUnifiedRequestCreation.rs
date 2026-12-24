@@ -1,7 +1,5 @@
 //! # Transport::Request::Test::TestUnifiedRequestCreation: New sets a correlation id and leaves payload, metadata and hint empty
 
-use super::super::Struct;
-
 /// `New` sets a correlation id and leaves payload, metadata and hint
 /// empty.
 #[test]
@@ -18,3 +16,5 @@ fn Fn() {
 
 	assert!(Request.TransportHint.is_none());
 }
+
+use super::super::Struct;

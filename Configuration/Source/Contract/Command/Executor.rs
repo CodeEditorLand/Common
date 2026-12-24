@@ -17,11 +17,6 @@
 //! - Does not prescribe how commands are stored or dispatched, nor the shape of
 //!   a command's `Argument`; the implementation owns both.
 
-use async_trait::async_trait;
-use serde_json::Value;
-
-use crate::{Environment, Error::Common};
-
 /// An abstract service contract for an environment component that can execute
 /// and manage commands within the application.
 ///
@@ -85,3 +80,8 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	/// Returns `Common::Enum` when the host cannot produce the list.
 	async fn GetAllCommands(&self) -> Result<Vec<String>, Common::Enum>;
 }
+
+use async_trait::async_trait;
+use serde_json::Value;
+
+use crate::{Environment, Error::Common};

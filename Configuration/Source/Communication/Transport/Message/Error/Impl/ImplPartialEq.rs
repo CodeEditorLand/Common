@@ -1,10 +1,5 @@
 //! # Transport::Error::PartialEq: Struct implementation
 
-use std::fmt;
-use crate::Transport::Strategy::Code;
-
-use super::super::Struct;
-
 impl PartialEq for Struct {
 	fn eq(&self, Other:&Self) -> bool {
 		self.Code == Other.Code
@@ -16,3 +11,8 @@ impl PartialEq for Struct {
 			&& self.Context == Other.Context
 	}
 }
+
+use std::fmt;
+use crate::Transport::Strategy::Code;
+
+use super::super::Struct;

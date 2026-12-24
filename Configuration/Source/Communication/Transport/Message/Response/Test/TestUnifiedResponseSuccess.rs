@@ -1,7 +1,5 @@
 //! # Transport::Response::Test::TestUnifiedResponseSuccess: Success sets the success flag, correlation id and payload
 
-use super::super::Struct;
-
 /// `Success` sets the success flag, correlation id and payload.
 #[test]
 fn Fn() {
@@ -15,3 +13,5 @@ fn Fn() {
 
 	assert!(Response.Error.is_none());
 }
+
+use super::super::Struct;

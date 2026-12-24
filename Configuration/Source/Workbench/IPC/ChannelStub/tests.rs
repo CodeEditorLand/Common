@@ -1,11 +1,5 @@
 //! # IPC::ChannelStub::tests: stub table refusal tests
 
-use super::Table::Const as Table;
-use super::Declared::Fn as Declared;
-use super::Resolve::Fn as Resolve;
-use crate::Error::Common;
-use std::path::PathBuf;
-
 	/// The stub table is empty after the burn-down: every channel is served by
 	/// a Mountain handler, so `Declared` refuses any lookup by channel name.
 	#[test]
@@ -104,3 +98,9 @@ use std::path::PathBuf;
 			Table.len()
 		);
 	}
+
+use super::Table::Const as Table;
+use super::Declared::Fn as Declared;
+use super::Resolve::Fn as Resolve;
+use crate::Error::Common;
+use std::path::PathBuf;

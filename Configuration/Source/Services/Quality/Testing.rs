@@ -36,11 +36,6 @@
 //! contract names both halves so a caller never reaches into the extension
 //! host.
 
-use async_trait::async_trait;
-use serde_json::Value;
-
-use crate::{Environment, Error::Common};
-
 /// Data transfer objects for the test surface.
 pub mod DTO;
 
@@ -255,3 +250,8 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		})
 	}
 }
+
+use async_trait::async_trait;
+use serde_json::Value;
+
+use crate::{Environment, Error::Common};

@@ -27,12 +27,6 @@
 //!   and delegates `ProvideFileDecoration` to
 //!   `LanguageFeature::Registry::Trait`.
 
-use async_trait::async_trait;
-use serde_json::Value;
-use url::Url;
-
-use crate::{Environment, Error::Common};
-
 /// Data transfer objects for file decorations.
 #[path = "Decoration/DTO.rs"]
 pub mod DTO;
@@ -63,3 +57,9 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		ResourceURI:Url,
 	) -> Result<Option<Value>, Common::Enum>;
 }
+
+use async_trait::async_trait;
+use serde_json::Value;
+use url::Url;
+
+use crate::{Environment, Error::Common};

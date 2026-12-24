@@ -1,10 +1,5 @@
 //! # IPC::TypeScriptRegistry::Compare::AliasedSource: compare against source, honouring declared spelling aliases
 
-use bbtree::unsync::BBTreeMap;
-
-use super::Drift::Struct as Drift;
-use super::Outcome::Enum as Outcome;
-
 /// Compare against TypeScript source, honouring declared spelling aliases.
 pub(crate) fn Fn(
 	Source:&str,
@@ -102,3 +97,8 @@ pub(crate) fn Fn(
 		},
 	}
 }
+
+use bbtree::unsync::BBTreeMap;
+
+use super::Drift::Struct as Drift;
+use super::Outcome::Enum as Outcome;

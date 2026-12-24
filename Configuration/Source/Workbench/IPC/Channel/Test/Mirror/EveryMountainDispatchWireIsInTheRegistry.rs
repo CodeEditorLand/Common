@@ -1,7 +1,5 @@
 //! # IPC::Channel::Test::EveryMountainDispatchWireIsInTheRegistry: every Mountain dispatch wire is registered
 
-use super::super::super::Enum;
-
 /// Every wire Mountain's `DispatchMatch.rs` handles must be in the
 /// registry: a wire handled by Mountain but missing here cannot be named
 /// by any consumer and drifts silently.
@@ -83,3 +81,5 @@ fn Fn() {
 		Missing
 	);
 }
+
+use super::super::super::Enum;

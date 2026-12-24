@@ -10,9 +10,9 @@
 //! - `Generate` is infallible and does not check for collisions; uniqueness is
 //!   probabilistic.
 
-use crate::Transport::Correlation::Generator;
-
 /// Default correlation ID generator using UUID v4.
 pub struct Struct;
 
 mod ImplTrait;
+
+use crate::Transport::Correlation::Generator;

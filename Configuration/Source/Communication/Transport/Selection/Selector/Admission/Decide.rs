@@ -1,7 +1,5 @@
 //! # Transport::Selector::Admission::Decide: decide whether one transport may carry the request
 
-use crate::Transport::{Context, Type};
-
 /// Decide whether one transport may carry the request described by
 /// `Context`.
 pub fn Fn(TransportKind:Type::Enum, Context:&Context::Struct) -> super::Enum {
@@ -42,3 +40,5 @@ pub fn Fn(TransportKind:Type::Enum, Context:&Context::Struct) -> super::Enum {
 
 	super::Enum::Eligible
 }
+
+use crate::Transport::{Context, Type};

@@ -13,8 +13,6 @@
 //! - A second call never overwrites the stored tier; it is reported with
 //!   `log::warn!` instead of being silently discarded.
 
-use crate::Telemetry::{Capture, Client, Tier};
-
 /// Initializes the telemetry infrastructure for a given sidecar tier.
 ///
 /// Stores `Tier` in `Client::TierStatic` and emits the session-start span on
@@ -36,3 +34,5 @@ pub async fn Fn(Tier:Tier::Enum) {
 		},
 	}
 }
+
+use crate::Telemetry::{Capture, Client, Tier};

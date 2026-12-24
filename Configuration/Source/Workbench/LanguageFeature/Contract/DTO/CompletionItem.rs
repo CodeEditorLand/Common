@@ -12,9 +12,6 @@
 //! - Nothing at this level: serializable data struct; the completion provider
 //!   owns item construction.
 
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
-
 /// A serializable struct representing a single completion item, analogous to
 /// `vscode.CompletionItem`.
 #[derive(Serialize, Deserialize, Debug, Clone)]
@@ -67,3 +64,6 @@ pub struct Struct {
 	// command object
 	pub Command: Option<Value>,
 }
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;

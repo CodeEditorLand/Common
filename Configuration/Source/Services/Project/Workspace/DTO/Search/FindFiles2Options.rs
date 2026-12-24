@@ -1,10 +1,5 @@
 //! # Workspace::DTO::Search::FindFiles2Options: Options for `workspace.findFiles2`
 
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
-use url::Url;
-use crate::Utility::URLSerializationHelper;
-
 /// Options for `workspace.findFiles2`.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
@@ -27,3 +22,8 @@ pub struct Struct {
 	/// Whether glob matching is case-insensitive.
 	pub CaseInsensitive:Option<bool>,
 }
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;
+use url::Url;
+use crate::Utility::URLSerializationHelper;

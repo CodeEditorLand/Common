@@ -1,7 +1,5 @@
 //! # IPC::Channel::Test::UniqueWireStrings: no two variants share a wire string
 
-use super::super::super::Enum;
-
 /// No two variants share a wire string.
 #[test]
 fn Fn() {
@@ -15,3 +13,5 @@ fn Fn() {
 		);
 	}
 }
+
+use super::super::super::Enum;

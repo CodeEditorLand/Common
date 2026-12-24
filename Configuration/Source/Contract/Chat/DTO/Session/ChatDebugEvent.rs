@@ -1,8 +1,5 @@
 //! # Chat::DTO::Session::ChatDebugEvent: One chat debug event
 
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
-
 /// One chat debug event.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
@@ -16,3 +13,6 @@ pub struct Struct {
 	/// The event's payload.
 	pub Data:Option<Value>,
 }
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;

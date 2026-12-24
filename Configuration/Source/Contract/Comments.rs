@@ -31,12 +31,6 @@
 //!   is out-of-band through the Sky event channel.
 //! - Does not cover the comment-threads view beyond registration.
 
-use async_trait::async_trait;
-use serde_json::Value;
-use url::Url;
-
-use crate::{Environment, Error::Common};
-
 /// Data transfer objects for the comment surface.
 #[path = "Comments/DTO.rs"]
 pub mod DTO;
@@ -157,3 +151,9 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		})
 	}
 }
+
+use async_trait::async_trait;
+use serde_json::Value;
+use url::Url;
+
+use crate::{Environment, Error::Common};

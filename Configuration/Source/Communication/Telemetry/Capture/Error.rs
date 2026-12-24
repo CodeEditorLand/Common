@@ -14,8 +14,6 @@
 //! - Does not check the gate itself; `EmitOTLPSpan::Span::Fn` owns the gate.
 //! - Returns nothing: a failed emit is not reported to the caller.
 
-use crate::Telemetry::{Capture, Client};
-
 /// Captures an error span tagged with the current tier.
 ///
 /// # Parameters
@@ -31,3 +29,5 @@ pub fn Fn(Tag:&str, Message:&str) {
 		Some(vec![("error_tag", Tag), ("error_message", Message)]),
 	);
 }
+
+use crate::Telemetry::{Capture, Client};

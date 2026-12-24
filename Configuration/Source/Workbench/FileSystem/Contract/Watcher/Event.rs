@@ -10,10 +10,6 @@
 //! - Nothing at this level: plain data struct; the watcher owns event
 //!   construction and the notifier owns delivery.
 
-use std::path::PathBuf;
-
-use super::EventKind;
-
 /// A single watch event emitted from the underlying notifier.
 #[derive(Debug, Clone)]
 pub struct Struct {
@@ -26,3 +22,7 @@ pub struct Struct {
 	/// The path of the changed entry.
 	pub Path:PathBuf,
 }
+
+use std::path::PathBuf;
+
+use super::EventKind;

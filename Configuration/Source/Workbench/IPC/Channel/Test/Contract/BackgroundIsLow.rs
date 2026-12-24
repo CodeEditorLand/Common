@@ -1,7 +1,5 @@
 //! # IPC::Channel::Test::BackgroundIsLow: background work maps to Low
 
-use super::super::super::{Enum, Priority};
-
 /// Background work maps to `Low`.
 #[test]
 fn Fn() {
@@ -9,3 +7,5 @@ fn Fn() {
 
 	assert_eq!(Enum::LoggerInfo.Priority(), Priority::Enum::Low);
 }
+
+use super::super::super::{Enum, Priority};

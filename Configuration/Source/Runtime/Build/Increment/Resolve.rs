@@ -1,10 +1,5 @@
 //! # Build::Increment::Resolve: Resolve the canonical `__INCREMENT__` value for one environment
 
-use std::{
-	collections::HashMap,
-	time::{SystemTime, UNIX_EPOCH},
-};
-
 /// Resolve the canonical `__INCREMENT__` value for one environment.
 pub fn Fn(Env:&HashMap<String, String>) -> String {
 	if let Some(Resolved) = Env
@@ -51,3 +46,8 @@ pub fn Fn(Env:&HashMap<String, String>) -> String {
 		}
 	)
 }
+
+use std::{
+	collections::HashMap,
+	time::{SystemTime, UNIX_EPOCH},
+};

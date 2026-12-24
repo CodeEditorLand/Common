@@ -1,42 +1,5 @@
 //! # Common::Test::TransportManifest::Entry::Entry_Refuses_Malformed_Refs: Malformed shape, proxy, handler, effect-claim, channel-id and cancellation
 
-use Common::{
-	IPC::Channel::Priority,
-	Transport::{
-		Manifest::{
-			Entry::{
-				Backpressure,
-				BackpressureMode,
-				Cancellation,
-				Channel,
-				ChannelId,
-				ChannelKind,
-				Direction,
-				EffectClaimRef,
-				Entry,
-				HandlerRef,
-				Kind,
-				Plane,
-				PriorityFromName,
-				PriorityName,
-				ProxyRef,
-				Reconnect,
-				ShapeRef,
-				ShapeSource,
-				Wire,
-			},
-			Lookup::{self, Catalog},
-			Validate,
-		},
-		Type,
-	},
-};
-
-use super::super::Support::BaseChannel::Fn as BaseChannel;
-use super::super::Support::BaseEntry::Fn as BaseEntry;
-use super::super::Support::ChannelEntry::Fn as ChannelEntry;
-use super::super::Support::EventEntry::Fn as EventEntry;
-
 /// Malformed shape, proxy, handler, effect-claim, channel-id and cancellation
 /// values are refused.
 #[test]
@@ -128,3 +91,40 @@ fn Fn() {
 
 	assert!(Row.Validate().is_ok());
 }
+
+use Common::{
+	IPC::Channel::Priority,
+	Transport::{
+		Manifest::{
+			Entry::{
+				Backpressure,
+				BackpressureMode,
+				Cancellation,
+				Channel,
+				ChannelId,
+				ChannelKind,
+				Direction,
+				EffectClaimRef,
+				Entry,
+				HandlerRef,
+				Kind,
+				Plane,
+				PriorityFromName,
+				PriorityName,
+				ProxyRef,
+				Reconnect,
+				ShapeRef,
+				ShapeSource,
+				Wire,
+			},
+			Lookup::{self, Catalog},
+			Validate,
+		},
+		Type,
+	},
+};
+
+use super::super::Support::BaseChannel::Fn as BaseChannel;
+use super::super::Support::BaseEntry::Fn as BaseEntry;
+use super::super::Support::ChannelEntry::Fn as ChannelEntry;
+use super::super::Support::EventEntry::Fn as EventEntry;

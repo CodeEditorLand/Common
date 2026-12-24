@@ -16,14 +16,6 @@
 //! - Does not execute the effect: the returned `Action::Struct` runs when the
 //!   caller applies it with a provider.
 
-use std::sync::Arc;
-
-use super::{
-	DTO::{QuickPick, QuickPickItem},
-	Provider,
-};
-use crate::{Effect::Action, Error::Common};
-
 /// Builds an effect that shows a quick pick list through `Provider::Trait` and
 /// resolves to the selected labels, or `None` when cancelled.
 ///
@@ -53,3 +45,11 @@ pub fn Fn(
 		})
 	}))
 }
+
+use std::sync::Arc;
+
+use super::{
+	DTO::{QuickPick, QuickPickItem},
+	Provider,
+};
+use crate::{Effect::Action, Error::Common};

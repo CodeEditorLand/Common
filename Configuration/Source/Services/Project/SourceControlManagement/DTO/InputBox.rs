@@ -18,8 +18,6 @@
 //! - Does not validate or update the box: the source control provider owns box
 //!   updates.
 
-use serde::{Deserialize, Serialize};
-
 /// The serde default for `Enabled`.
 mod DefaultEnabled;
 
@@ -42,3 +40,5 @@ pub struct Struct {
 	#[serde(default = "DefaultEnabled::Fn")]
 	pub Enabled:bool,
 }
+
+use serde::{Deserialize, Serialize};

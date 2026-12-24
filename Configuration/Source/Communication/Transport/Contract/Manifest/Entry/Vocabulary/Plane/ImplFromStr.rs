@@ -1,9 +1,5 @@
 //! # Transport::Manifest::Entry::Vocabulary::Plane::ImplFromStr: FromStr parses the plane's declared spelling
 
-use std::str::FromStr;
-
-use anyhow::anyhow;
-
 impl FromStr for super::Enum {
 	type Err = anyhow::Error;
 
@@ -41,3 +37,7 @@ impl FromStr for super::Enum {
 		}
 	}
 }
+
+use std::str::FromStr;
+
+use anyhow::anyhow;

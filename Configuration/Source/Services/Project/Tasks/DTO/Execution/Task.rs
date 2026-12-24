@@ -1,8 +1,5 @@
 //! # Tasks::DTO::Execution::Task: One task contributed by a provider
 
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
-
 /// One task contributed by a provider.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
@@ -38,3 +35,6 @@ pub struct Struct {
 	/// Whether the task is a background task.
 	pub IsBackground:bool,
 }
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;

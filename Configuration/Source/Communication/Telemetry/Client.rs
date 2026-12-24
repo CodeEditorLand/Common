@@ -13,8 +13,8 @@
 //!   writes it.
 //! - A later `Initialize` call does not replace the tier.
 
-use std::sync::OnceLock;
-
 /// The `Tier` that called `Initialize`, captured for default `component`
 /// + `tier` enrichment on every span.
 pub static TierStatic:OnceLock<crate::Telemetry::Tier::Enum> = OnceLock::new();
+
+use std::sync::OnceLock;

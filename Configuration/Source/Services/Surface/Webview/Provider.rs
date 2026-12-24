@@ -45,11 +45,6 @@
 //! Because: the host owns the UI framework (Tauri, Electron) and the extension
 //! host owns the content, so one contract is the seam.
 
-use async_trait::async_trait;
-use serde_json::Value;
-
-use crate::{Environment, Error::Common};
-
 /// The webview-panel contract for an environment component: creating panels,
 /// setting their content and options, and managing their lifecycle.
 ///
@@ -367,3 +362,8 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		})
 	}
 }
+
+use async_trait::async_trait;
+use serde_json::Value;
+
+use crate::{Environment, Error::Common};

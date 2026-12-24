@@ -10,8 +10,6 @@
 //! - Nothing at this level: serializable data struct; consumers own range
 //!   validity checks.
 
-use serde::{Deserialize, Serialize};
-
 /// A serializable struct representing a range in a text document. A range is
 /// defined by its start and end positions and is a fundamental building block
 /// for operations like selections, highlights, and text edits.
@@ -30,3 +28,5 @@ pub struct Struct {
 	/// The ending column of the range (zero-based).
 	pub EndColumn:u32,
 }
+
+use serde::{Deserialize, Serialize};

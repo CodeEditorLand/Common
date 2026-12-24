@@ -1,7 +1,5 @@
 //! # Transport::Request::Test::MalformedPriorityIsRefused: a non-numeric priority is refused
 
-use super::super::Struct;
-
 /// A non-numeric priority is refused while a numeric one is accepted.
 #[test]
 fn Fn() {
@@ -14,3 +12,5 @@ fn Fn() {
 
 	assert!(Struct::New("valid.method").WithPriority(5).Validate().is_ok());
 }
+
+use super::super::Struct;

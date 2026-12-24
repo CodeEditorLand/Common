@@ -1,8 +1,5 @@
 //! # Transport::CircuitBreaker::Configuration::Test::DefaultsAgreeWithTheSharedDefaults: projected defaults equal Struct::default
 
-use super::super::Struct;
-use crate::Transport::Config;
-
 /// The projected defaults equal `Struct::default` for threshold and
 /// reset timeout.
 #[test]
@@ -15,3 +12,6 @@ fn Fn() {
 
 	assert_eq!(View.ResetTimeout, Fallback.ResetTimeout);
 }
+
+use super::super::Struct;
+use crate::Transport::Config;

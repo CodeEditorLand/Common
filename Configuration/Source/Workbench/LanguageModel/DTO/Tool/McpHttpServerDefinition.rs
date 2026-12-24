@@ -1,8 +1,5 @@
 //! # LanguageModel::DTO::Tool::McpHttpServerDefinition: An HTTP MCP server definition
 
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
-
 /// An HTTP MCP server definition.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
@@ -19,3 +16,6 @@ pub struct Struct {
 	/// The server's version.
 	pub Version:Option<String>,
 }
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;

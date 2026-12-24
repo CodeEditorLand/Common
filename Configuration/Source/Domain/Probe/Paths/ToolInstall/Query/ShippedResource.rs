@@ -1,7 +1,5 @@
 //! # Probe::ToolInstall::Query::ShippedResource: Returns the bundled relative path for `ExecutableName`
 
-use std::path::PathBuf;
-
 /// Returns the bundled relative path for `ExecutableName`.
 pub fn Fn(ExecutableName:&str) -> Option<&'static str> {
 	super::Rows::Fn(super::super::Environment::Shipped::Const)
@@ -11,3 +9,5 @@ pub fn Fn(ExecutableName:&str) -> Option<&'static str> {
 		})
 		.map(|Row| Row.Path)
 }
+
+use std::path::PathBuf;

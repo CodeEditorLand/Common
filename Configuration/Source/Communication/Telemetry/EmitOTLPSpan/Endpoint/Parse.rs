@@ -1,7 +1,5 @@
 //! # Telemetry::EmitOTLPSpan::Endpoint::Parse: split a collector endpoint into its host, path and scheme
 
-use super::Scheme::Enum as Scheme;
-
 /// Split a collector endpoint into its host, path and scheme.
 ///
 /// A bare host (no scheme) is treated as plaintext, matching the existing
@@ -59,3 +57,5 @@ pub(crate) fn Fn(Endpoint:&str) -> Result<super::Struct, &'static str> {
 
 	Ok(super::Struct { HostPort, Path, Scheme:Scheme::Plaintext })
 }
+
+use super::Scheme::Enum as Scheme;

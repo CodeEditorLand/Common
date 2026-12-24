@@ -14,11 +14,6 @@
 //! - Does not execute the effect: the returned `Action::Struct` runs when the
 //!   caller applies it with a provider.
 
-use std::sync::Arc;
-
-use super::Provider;
-use crate::{Effect::Action, Error::Common};
-
 /// Builds an effect that retrieves the display name of the current workspace
 /// through `Provider::Trait`.
 ///
@@ -31,3 +26,8 @@ pub fn Fn()
 		Box::pin(async move { Capability.GetWorkSpaceName().await })
 	}))
 }
+
+use std::sync::Arc;
+
+use super::Provider;
+use crate::{Effect::Action, Error::Common};

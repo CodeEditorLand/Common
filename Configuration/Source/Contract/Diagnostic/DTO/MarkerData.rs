@@ -1,8 +1,5 @@
 //! # Diagnostic::DTO::MarkerData: One diagnostic marker, compatible with VS Code's `IMarkerData`
 
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
-
 /// One diagnostic marker, compatible with VS Code's `IMarkerData`.
 ///
 /// Mirrors the Mountain `ApplicationState::DTO::MarkerDataDTO` wire payload:
@@ -54,3 +51,6 @@ pub struct Struct {
 	#[serde(skip_serializing_if = "Option::is_none")]
 	pub Origin:Option<String>,
 }
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;

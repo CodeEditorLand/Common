@@ -1,10 +1,5 @@
 //! # Window::DTO::Session::BrowserTab: One browser tab open in the workbench (proposed `window.browserTabs`
 
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
-use url::Url;
-use crate::Utility::URLSerializationHelper;
-
 /// One browser tab open in the workbench (proposed `window.browserTabs`
 /// surface).
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
@@ -28,3 +23,8 @@ pub struct Struct {
 	/// The tab's opaque state payload.
 	pub State:Option<Value>,
 }
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;
+use url::Url;
+use crate::Utility::URLSerializationHelper;

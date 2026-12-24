@@ -1,10 +1,5 @@
 //! # Transport::Error::InvalidRequest: Struct method
 
-use std::fmt;
-use crate::Transport::Strategy::Code;
-
-use super::super::super::Struct;
-
 /// Convenience constructors for common transport errors.
 impl Struct {
 	/// Invalid request error: bad parameters or format.
@@ -12,3 +7,8 @@ impl Struct {
 	Self::New(Code::Enum::InvalidRequest, Message)
 	}
 }
+
+use std::fmt;
+use crate::Transport::Strategy::Code;
+
+use super::super::super::Struct;

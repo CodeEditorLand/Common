@@ -13,8 +13,6 @@
 //! - Does not validate the input: the UI provider owns validation.
 //! - Does not mask the field itself: `IsPassword` is a flag the host reads.
 
-use serde::{Deserialize, Serialize};
-
 /// All options for one user input box.
 #[derive(Serialize, Deserialize, Debug, Clone, Default)]
 #[serde(rename_all = "camelCase")]
@@ -43,3 +41,5 @@ pub struct Struct {
 	#[serde(skip_serializing_if = "Option::is_none")]
 	pub IgnoreFocusOut:Option<bool>,
 }
+
+use serde::{Deserialize, Serialize};

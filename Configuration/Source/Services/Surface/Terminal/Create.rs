@@ -19,13 +19,6 @@
 //! effect names the request and the environment spawns the PTY and returns its
 //! identity.
 
-use std::sync::Arc;
-
-use serde_json::Value;
-
-use super::Provider;
-use crate::{Effect::Action, Error::Common};
-
 /// Creates an effect that, when executed, will create a new terminal instance
 /// based on the provided options.
 ///
@@ -50,3 +43,10 @@ pub fn Fn(
 		Box::pin(async move { Capability.CreateTerminal(OptionsClone).await })
 	}))
 }
+
+use std::sync::Arc;
+
+use serde_json::Value;
+
+use super::Provider;
+use crate::{Effect::Action, Error::Common};

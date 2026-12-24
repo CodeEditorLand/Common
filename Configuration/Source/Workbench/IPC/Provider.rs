@@ -30,12 +30,6 @@
 //!   provide no extra behaviour; an implementation that does not override them
 //!   keeps the plain request/notification semantics.
 
-use async_trait::async_trait;
-use serde_json::Value;
-use tokio::sync::watch;
-
-use crate::{Environment, Error::Common};
-
 /// An abstract service contract for an environment component that can
 /// communicate with external sidecar processes (like `Cocoon`).
 ///
@@ -185,3 +179,9 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		.await
 	}
 }
+
+use async_trait::async_trait;
+use serde_json::Value;
+use tokio::sync::watch;
+
+use crate::{Environment, Error::Common};

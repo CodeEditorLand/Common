@@ -16,11 +16,6 @@
 //! - Does not validate the handle, identifier, label or URI: the SCM provider
 //!   owns validation.
 
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
-
-use crate::SourceControlManagement::DTO::InputBox;
-
 /// The metadata of one registered provider.
 #[derive(Serialize, Deserialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
@@ -61,3 +56,8 @@ pub struct Struct {
 	#[serde(skip_serializing_if = "Option::is_none")]
 	pub InputBox:Option<InputBox::Struct>,
 }
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;
+
+use crate::SourceControlManagement::DTO::InputBox;

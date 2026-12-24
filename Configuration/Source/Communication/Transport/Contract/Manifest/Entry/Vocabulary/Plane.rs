@@ -1,7 +1,5 @@
 //! # Transport::Manifest::Entry::Vocabulary::Plane: the product plane that owns a manifest row
 
-use serde::{Deserialize, Serialize};
-
 /// The product plane that owns a manifest row: a typed view of
 /// `Store::Foundation::Vocabulary::Plane`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
@@ -56,3 +54,5 @@ mod ImplDisplay;
 
 /// `FromStr` parses the plane's declared spelling.
 mod ImplFromStr;
+
+use serde::{Deserialize, Serialize};

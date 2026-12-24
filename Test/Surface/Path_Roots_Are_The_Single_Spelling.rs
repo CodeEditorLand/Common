@@ -1,8 +1,5 @@
 //! # Common::Test::Surface::Path_Roots_Are_The_Single_Spelling: surface test
 
-use Common::Surface::Identity::{Build, Classify, Kind};
-use Common::Surface::Path::{Build as PathBuild, Extract, Roots};
-
 #[test]
 fn Fn() {
 	assert_eq!(Roots::Root::Const, "Configuration");
@@ -17,3 +14,6 @@ fn Fn() {
 
 	assert_eq!(Roots::RestGeneratedRoot::Const, "Configuration/Generated/Rest");
 }
+
+use Common::Surface::Identity::{Build, Classify, Kind};
+use Common::Surface::Path::{Build as PathBuild, Extract, Roots};

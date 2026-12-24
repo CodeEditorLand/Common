@@ -1,7 +1,5 @@
 //! # Transport::Manifest::Entry::Reference::EffectClaimRef: a reference to one effect claim
 
-use serde::{Deserialize, Serialize};
-
 /// A reference to one effect claim
 /// (`Rest::Fact::Upstream::EffectClaims::Contract::Row::Struct` key).
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -18,3 +16,5 @@ mod New;
 
 /// Validate the effect-claim reference.
 mod Validate;
+
+use serde::{Deserialize, Serialize};

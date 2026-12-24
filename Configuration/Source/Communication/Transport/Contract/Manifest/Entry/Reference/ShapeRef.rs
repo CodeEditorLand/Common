@@ -1,9 +1,5 @@
 //! # Transport::Manifest::Entry::Reference::ShapeRef: a reference to the payload shape of a manifest row
 
-use serde::{Deserialize, Serialize};
-
-use super::super::Vocabulary::ShapeSource;
-
 /// A reference to the payload shape of a manifest row.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Struct {
@@ -28,3 +24,7 @@ mod ImplDefault;
 
 /// Validate the shape reference.
 mod Validate;
+
+use serde::{Deserialize, Serialize};
+
+use super::super::Vocabulary::ShapeSource;

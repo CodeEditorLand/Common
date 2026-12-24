@@ -1,9 +1,5 @@
 //! # Transport::Manifest::Entry::Policy::Backpressure: a channel's backpressure policy
 
-use serde::{Deserialize, Serialize};
-
-use super::super::Vocabulary::BackpressureMode;
-
 /// A channel's backpressure policy.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Struct {
@@ -22,3 +18,7 @@ mod ImplDefault;
 
 /// Validate the backpressure policy.
 mod Validate;
+
+use serde::{Deserialize, Serialize};
+
+use super::super::Vocabulary::BackpressureMode;

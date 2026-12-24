@@ -1,10 +1,5 @@
 //! # Window::DTO::Editor::TextEditorRevealType: How a range is revealed in a text editor
 
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
-use url::Url;
-use crate::Utility::URLSerializationHelper;
-
 /// How a range is revealed in a text editor.
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[repr(u8)]
@@ -21,3 +16,8 @@ pub enum Enum {
 	/// Reveal at the top.
 	AtTop = 3,
 }
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;
+use url::Url;
+use crate::Utility::URLSerializationHelper;

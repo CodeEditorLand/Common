@@ -1,9 +1,5 @@
 //! # Transport::Retry::Configuration::Test::InvalidTimingsAreRefused: Validate accepts defaults and refuses invalid timings
 
-use std::time::Duration;
-
-use super::super::Struct;
-
 /// `Validate` accepts the defaults and refuses zero attempts, zero delays
 /// and a maximum delay below the base delay.
 #[test]
@@ -39,3 +35,7 @@ fn Fn() {
 		.is_err()
 	);
 }
+
+use std::time::Duration;
+
+use super::super::Struct;

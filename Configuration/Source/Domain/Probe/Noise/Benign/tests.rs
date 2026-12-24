@@ -1,7 +1,5 @@
 //! # Probe::Benign::tests: tests
 
-use super::Fn::Fn as Fn;
-
 
 	/// A Windows native path matches the same slash-based table row.
 	#[test]
@@ -24,3 +22,5 @@ use super::Fn::Fn as Fn;
 
 		assert!(!Fn("/home/user/notes.txt"));
 	}
+
+use super::Fn::Fn as Fn;

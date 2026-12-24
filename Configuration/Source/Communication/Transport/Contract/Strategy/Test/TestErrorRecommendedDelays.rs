@@ -1,7 +1,5 @@
 //! # Transport::Strategy::Test::TestErrorRecommendedDelays: the recommended delay for each retryable code and zero otherwise
 
-use super::super::Code;
-
 /// The recommended delay for each retryable code and zero otherwise.
 #[test]
 fn Fn() {
@@ -22,3 +20,5 @@ fn Fn() {
 		0
 	);
 }
+
+use super::super::Code;

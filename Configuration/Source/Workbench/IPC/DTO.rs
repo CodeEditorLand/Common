@@ -181,7 +181,6 @@ pub mod Target {
 	/// Proves every target prefix is unique, displayable and mapped.
 	#[cfg(test)]
 	mod Test {
-		use super::Enum;
 
 		/// Every target is declared once: a duplicate prefix would route two
 		/// targets to one handler set.
@@ -246,5 +245,7 @@ pub mod Target {
 			// 26 MainThread targets and 29 ExtHost targets.
 			assert_eq!(Enum::All().len(), 55);
 		}
+
+		use super::Enum;
 	}
 }

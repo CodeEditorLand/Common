@@ -1,10 +1,5 @@
 //! # Workspace::DTO::TextDiff::TextDiffOptions: Options for `workspace.getTextDiff`
 
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
-use url::Url;
-use crate::Utility::URLSerializationHelper;
-
 /// Options for `workspace.getTextDiff`.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
@@ -18,3 +13,8 @@ pub struct Struct {
 	/// Whether moved text blocks are computed.
 	pub ComputeMoves:Option<bool>,
 }
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;
+use url::Url;
+use crate::Utility::URLSerializationHelper;

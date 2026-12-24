@@ -8,8 +8,6 @@
 //! - `MUST NOT` renumber the values: Cocoon reads them as a wire contract
 //!   (mechanism: fixed assignments).
 
-use serde::{Deserialize, Serialize};
-
 /// The font style bits of one syntax-highlighting token.
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[repr(u8)]
@@ -29,3 +27,5 @@ pub enum Enum {
 	/// Strikethrough text.
 	Strikethrough = 8,
 }
+
+use serde::{Deserialize, Serialize};

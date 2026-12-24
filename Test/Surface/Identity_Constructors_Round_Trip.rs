@@ -1,8 +1,5 @@
 //! # Common::Test::Surface::Identity_Constructors_Round_Trip: surface test
 
-use Common::Surface::Identity::{Build, Classify, Kind};
-use Common::Surface::Path::{Build as PathBuild, Extract, Roots};
-
 #[test]
 fn Fn() {
 	let API = Build::VSCodeAPI::Fn("workspace", "openTextDocument");
@@ -64,3 +61,6 @@ fn Fn() {
 
 	assert_eq!(Classify::Check::Fn(&Module), Ok(Kind::Enum::VSCode));
 }
+
+use Common::Surface::Identity::{Build, Classify, Kind};
+use Common::Surface::Path::{Build as PathBuild, Extract, Roots};

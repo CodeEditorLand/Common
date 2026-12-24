@@ -1,8 +1,5 @@
 //! # Chat::DTO::Resource::ChatSkill: A skill resource
 
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
-
 /// A skill resource.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
@@ -34,3 +31,6 @@ pub struct Struct {
 	/// Whether the skill is excluded from model invocation.
 	pub DisableModelInvocation:bool,
 }
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;

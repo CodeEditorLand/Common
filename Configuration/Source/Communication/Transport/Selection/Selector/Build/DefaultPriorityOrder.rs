@@ -1,7 +1,5 @@
 //! # Transport::Selector::Build::DefaultPriorityOrder: gets the default priority order based on environment
 
-use crate::Transport::Type;
-
 impl super::super::Struct {
 	/// Gets the default priority order based on environment.
 	pub(super) fn DefaultPriorityOrder() -> Vec<Type::Enum> {
@@ -24,3 +22,5 @@ impl super::super::Struct {
 		Order
 	}
 }
+
+use crate::Transport::Type;

@@ -1,10 +1,5 @@
 //! # Window::DTO::Tab::TabGroups: The complete tab and tab-group state
 
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
-use url::Url;
-use crate::Utility::URLSerializationHelper;
-
 /// The complete tab and tab-group state.
 #[derive(Serialize, Deserialize, Debug, Clone, PartialEq)]
 #[serde(rename_all = "camelCase")]
@@ -15,3 +10,8 @@ pub struct Struct {
 	/// The active tab group.
 	pub ActiveTabGroup:super::TabGroup::Struct,
 }
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;
+use url::Url;
+use crate::Utility::URLSerializationHelper;

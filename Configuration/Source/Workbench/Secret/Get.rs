@@ -17,11 +17,6 @@
 //! - Does not decide whether a `None` means the key is absent or unreadable
 //!   beyond what the provider reports.
 
-use std::sync::Arc;
-
-use super::Provider;
-use crate::{Effect::Action, Error::Common};
-
 /// Creates an effect that, when executed, will retrieve a secret from the
 /// host's secure storage (e.g., OS keychain).
 ///
@@ -47,3 +42,8 @@ pub fn Fn(
 		})
 	}))
 }
+
+use std::sync::Arc;
+
+use super::Provider;
+use crate::{Effect::Action, Error::Common};

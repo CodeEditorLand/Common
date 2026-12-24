@@ -1,7 +1,5 @@
 //! # Probe::Root::Lookup::Resolve: Resolve a `Table` row, honouring its environment override when set
 
-use std::path::{Path, PathBuf};
-
 /// Resolve a `Root::Table::Const` row, honouring its environment override when set.
 pub fn Fn(Home:&Path, Suffix:&str) -> PathBuf {
 	let Variable = match Suffix {
@@ -18,3 +16,5 @@ pub fn Fn(Home:&Path, Suffix:&str) -> PathBuf {
 		None => Home.join(Suffix),
 	}
 }
+
+use std::path::{Path, PathBuf};

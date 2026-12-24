@@ -1,10 +1,5 @@
 //! # Window::DTO::Tab::TabGroup: One tab group
 
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
-use url::Url;
-use crate::Utility::URLSerializationHelper;
-
 /// One tab group.
 #[derive(Serialize, Deserialize, Debug, Clone, PartialEq)]
 #[serde(rename_all = "camelCase")]
@@ -18,3 +13,8 @@ pub struct Struct {
 	/// The tabs in this group, in display order.
 	pub Tabs:Vec<super::Tab::Struct>,
 }
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;
+use url::Url;
+use crate::Utility::URLSerializationHelper;

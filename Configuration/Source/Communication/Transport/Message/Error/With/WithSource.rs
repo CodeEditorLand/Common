@@ -1,10 +1,5 @@
 //! # Transport::Error::WithSource: Struct method
 
-use std::fmt;
-use crate::Transport::Strategy::Code;
-
-use super::super::Struct;
-
 impl Struct {
 	/// Sets the underlying source error.
 	pub fn WithSource(
@@ -17,3 +12,8 @@ impl Struct {
 	self
 	}
 }
+
+use std::fmt;
+use crate::Transport::Strategy::Code;
+
+use super::super::Struct;

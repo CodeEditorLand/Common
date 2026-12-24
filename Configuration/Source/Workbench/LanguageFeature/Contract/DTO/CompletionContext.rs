@@ -16,8 +16,6 @@
 //! - Nothing at this level: serializable data struct; the completion provider
 //!   owns request validation.
 
-use serde::{Deserialize, Serialize};
-
 /// The context in which a completion was requested, analogous to
 /// `vscode.CompletionContext`.
 #[derive(Serialize, Deserialize, Debug, Clone)]
@@ -46,8 +44,6 @@ pub mod TriggerKind {
 	//!
 	//! - No helper predicates or conversions; callers match the variants.
 
-	use serde::{Deserialize, Serialize};
-
 	/// The reason why code completion was triggered.
 	#[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq)]
 	pub enum Enum {
@@ -57,4 +53,8 @@ pub mod TriggerKind {
 		/// Completion was triggered explicitly by a command.
 		Invoke = 2,
 	}
+
+	use serde::{Deserialize, Serialize};
 }
+
+use serde::{Deserialize, Serialize};

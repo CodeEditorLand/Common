@@ -16,11 +16,6 @@
 //! - Does not guarantee a plaintext fallback or any storage format: the
 //!   provider owns the backend.
 
-use std::sync::Arc;
-
-use super::Provider;
-use crate::{Effect::Action, Error::Common};
-
 /// Creates an effect that, when executed, will store a secret in the host's
 /// secure storage (e.g., OS keychain).
 ///
@@ -52,3 +47,8 @@ pub fn Fn(
 		})
 	}))
 }
+
+use std::sync::Arc;
+
+use super::Provider;
+use crate::{Effect::Action, Error::Common};

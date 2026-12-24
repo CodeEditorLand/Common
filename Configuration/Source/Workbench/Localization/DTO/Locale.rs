@@ -1,8 +1,5 @@
 //! # Localization::DTO::Locale: One selectable UI locale
 
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
-
 /// One selectable UI locale.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
@@ -13,3 +10,6 @@ pub struct Struct {
 	/// The locale's display label.
 	pub Label:String,
 }
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;

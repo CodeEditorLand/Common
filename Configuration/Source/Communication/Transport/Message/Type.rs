@@ -15,9 +15,6 @@
 //! - `FromStr` rejects leading/trailing whitespace; the serde derive uses the
 //!   variant names, not `AsString`.
 
-use std::fmt;
-use serde::{Deserialize, Serialize};
-
 /// Transport type enumeration.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub enum Enum {
@@ -49,3 +46,6 @@ pub mod Detector;
 /// Enum round-trip and detector tests.
 #[cfg(test)]
 pub mod Test;
+
+use std::fmt;
+use serde::{Deserialize, Serialize};

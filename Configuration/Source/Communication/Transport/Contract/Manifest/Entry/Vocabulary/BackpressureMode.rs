@@ -1,7 +1,5 @@
 //! # Transport::Manifest::Entry::Vocabulary::BackpressureMode: how a channel handles a slow consumer
 
-use serde::{Deserialize, Serialize};
-
 /// How a channel handles a slow consumer.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub enum Enum {
@@ -17,3 +15,5 @@ pub enum Enum {
 	/// Drop the newest message when full.
 	DropNewest,
 }
+
+use serde::{Deserialize, Serialize};

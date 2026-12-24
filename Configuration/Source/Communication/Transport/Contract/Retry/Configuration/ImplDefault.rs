@@ -1,9 +1,5 @@
 //! # Transport::Retry::Configuration::Default: Struct implementation
 
-use std::time::Duration;
-
-use super::Struct;
-
 impl Default for Struct {
 	fn default() -> Self {
 		Self {
@@ -17,3 +13,7 @@ impl Default for Struct {
 		}
 	}
 }
+
+use std::time::Duration;
+
+use super::Struct;

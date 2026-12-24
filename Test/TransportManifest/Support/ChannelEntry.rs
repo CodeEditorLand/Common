@@ -1,5 +1,20 @@
 //! # Common::Test::TransportManifest::Support::ChannelEntry: A valid channel-call row bound to the `configuration` channel.
 
+/// A valid channel-call row bound to the `configuration` channel.
+pub(crate) fn Fn() -> Entry {
+	let mut Row = BaseEntry();
+
+	Row.ID = "channel:configuration:get".to_string();
+
+	Row.Kind = Kind::ChannelCall;
+
+	Row.ChannelId = Some(ChannelId::New("configuration"));
+
+	Row.Transports = vec![Wire::TauriChannel];
+
+	Row
+}
+
 use Common::{
 	IPC::Channel::Priority,
 	Transport::{
@@ -33,18 +48,3 @@ use Common::{
 };
 
 use super::BaseEntry::Fn as BaseEntry;
-
-/// A valid channel-call row bound to the `configuration` channel.
-pub(crate) fn Fn() -> Entry {
-	let mut Row = BaseEntry();
-
-	Row.ID = "channel:configuration:get".to_string();
-
-	Row.Kind = Kind::ChannelCall;
-
-	Row.ChannelId = Some(ChannelId::New("configuration"));
-
-	Row.Transports = vec![Wire::TauriChannel];
-
-	Row
-}

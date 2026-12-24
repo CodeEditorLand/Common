@@ -1,7 +1,5 @@
 //! # Transport::Environment::Platform::Current: Enum method
 
-use super::Enum;
-
 impl Enum {
 	/// Gets the current platform.
 	pub fn Current() -> Self {
@@ -22,3 +20,5 @@ impl Enum {
 	return Self::Unknown;
 	}
 }
+
+use super::Enum;

@@ -19,16 +19,6 @@
 //! - Does not distinguish a missing key from an inspection that found none
 //!   beyond the `Option` returned by the capability.
 
-use std::sync::Arc;
-
-use serde_json::Value;
-
-use super::{
-	DTO::{InspectResult, Overrides},
-	Inspector,
-};
-use crate::{Effect::Action, Error::Common};
-
 /// Creates an effect that, when executed, will inspect a configuration key to
 /// get its value from all relevant sources (e.g., default, user, workspace).
 /// Uses the `Inspector::Trait` capability from the environment to
@@ -87,3 +77,13 @@ pub fn Fn(
 		},
 	))
 }
+
+use std::sync::Arc;
+
+use serde_json::Value;
+
+use super::{
+	DTO::{InspectResult, Overrides},
+	Inspector,
+};
+use crate::{Effect::Action, Error::Common};

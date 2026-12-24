@@ -17,13 +17,6 @@
 //! - Does not execute the effect: the returned `Action::Struct` runs when the
 //!   caller applies it with a provider.
 
-use std::sync::Arc;
-
-use serde_json::Value;
-
-use super::super::Queries::Provider;
-use crate::{Effect::Action, Error::Common};
-
 /// Builds an effect that asks `Provider::Trait` to prompt the user to grant or
 /// deny trust to the current workspace.
 ///
@@ -45,3 +38,10 @@ pub fn Fn(
 		)
 	}))
 }
+
+use std::sync::Arc;
+
+use serde_json::Value;
+
+use super::super::Queries::Provider;
+use crate::{Effect::Action, Error::Common};

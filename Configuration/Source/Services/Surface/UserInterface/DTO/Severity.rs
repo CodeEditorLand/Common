@@ -13,8 +13,6 @@
 //! - Does not choose an icon or colour: the UI provider maps the severity to
 //!   its presentation.
 
-use serde::{Deserialize, Serialize};
-
 /// The severity of a message shown to the user; controls the notification's
 /// visual style (e.g., icon, color).
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, Hash)]
@@ -28,3 +26,5 @@ pub enum Enum {
 	/// An error message.
 	Error,
 }
+
+use serde::{Deserialize, Serialize};

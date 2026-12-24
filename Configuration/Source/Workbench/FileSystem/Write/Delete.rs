@@ -13,11 +13,6 @@
 //! - Does not delete anything or decide how `Recursive` and `UseTrash` are
 //!   honoured; `Writer::Trait` owns the operation and its error.
 
-use std::{path::PathBuf, sync::Arc};
-
-use crate::FileSystem::Writer;
-use crate::{Effect::Action, Error::Common};
-
 /// Builds an effect that deletes a file or directory at `Path` through
 /// `Writer::Trait`.
 ///
@@ -40,3 +35,8 @@ pub fn Fn(
 		)
 	}))
 }
+
+use std::{path::PathBuf, sync::Arc};
+
+use crate::FileSystem::Writer;
+use crate::{Effect::Action, Error::Common};

@@ -13,10 +13,6 @@
 //! - Nothing at this level: serializable data struct; the provider owns list
 //!   construction.
 
-use serde::{Deserialize, Serialize};
-
-use super::CompletionItem;
-
 /// A serializable struct representing a list of completion items, analogous to
 /// `vscode.CompletionList`.
 #[derive(Serialize, Deserialize, Debug, Clone)]
@@ -29,3 +25,7 @@ pub struct Struct {
 	#[serde(default, skip_serializing_if = "std::ops::Not::not")]
 	pub IsIncomplete:bool,
 }
+
+use serde::{Deserialize, Serialize};
+
+use super::CompletionItem;

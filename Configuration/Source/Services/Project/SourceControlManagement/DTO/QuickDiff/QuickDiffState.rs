@@ -1,8 +1,5 @@
 //! # SourceControlManagement::DTO::QuickDiff::QuickDiffState: One quick-diff result
 
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
-
 /// One quick-diff result.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
@@ -16,3 +13,6 @@ pub struct Struct {
 	/// The opaque changes between the original and the modified resource.
 	pub Changes:Vec<Value>,
 }
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;

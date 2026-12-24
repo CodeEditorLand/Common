@@ -1,8 +1,5 @@
 //! # Transport::Retry::Configuration::Test::DefaultsAgreeWithTheSharedDefaults: Default agrees with the shared configuration defaults
 
-use super::super::Struct;
-use crate::Transport::Config;
-
 /// The projected defaults equal `Struct::default` for every field.
 #[test]
 fn Fn() {
@@ -20,3 +17,6 @@ fn Fn() {
 
 	assert_eq!(View.JitterEnabled, Fallback.JitterEnabled);
 }
+
+use super::super::Struct;
+use crate::Transport::Config;

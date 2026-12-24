@@ -12,9 +12,6 @@
 //! - Does not validate URIs or edit shapes: the elements are untyped
 //!   `serde_json::Value`s and the applier owns validation.
 
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
-
 /// A batch of changes applied across multiple files in the workspace.
 #[derive(Serialize, Deserialize, Debug, Clone, Default)]
 #[serde(rename_all = "camelCase")]
@@ -23,3 +20,6 @@ pub struct Struct {
 	/// The structure is `[ [uri_dto, [text_edit_dto, ...]], ... ]`
 	pub Edits:Vec<(Value, Vec<Value>)>,
 }
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;

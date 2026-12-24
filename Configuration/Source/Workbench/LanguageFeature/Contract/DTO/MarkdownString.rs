@@ -13,11 +13,6 @@
 //! - Nothing at this level: serializable data struct; the renderer owns
 //!   sanitization and trust enforcement.
 
-use std::collections::HashMap;
-
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
-
 /// A serializable struct that represents a string containing markdown. It can
 /// optionally be marked as "trusted" to allow for command links and other
 /// active content. This is analogous to `vscode.MarkdownString`.
@@ -52,3 +47,8 @@ pub struct Struct {
 	#[serde(rename = "uris", skip_serializing_if = "Option::is_none")]
 	pub URIs:Option<HashMap<String, Value>>,
 }
+
+use std::collections::HashMap;
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;

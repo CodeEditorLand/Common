@@ -15,11 +15,6 @@
 //!   owns the store.
 //! - Propagates `Common::Enum` from `ClearDiagnostics` unchanged.
 
-use std::sync::Arc;
-
-use super::Manager;
-use crate::{Effect::Action, Error::Common};
-
 /// Creates an effect that, when executed, will clear all diagnostics for a
 /// given owner.
 ///
@@ -39,3 +34,8 @@ pub fn Fn(
 		Box::pin(async move { Capability.ClearDiagnostics(OwnerClone).await })
 	}))
 }
+
+use std::sync::Arc;
+
+use super::Manager;
+use crate::{Effect::Action, Error::Common};

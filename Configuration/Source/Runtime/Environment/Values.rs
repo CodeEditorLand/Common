@@ -27,12 +27,6 @@
 //! - Does not expose the `env.power` sub-API or data channels; those are
 //!   separate contracts (`Power`, `DataChannel`).
 
-use async_trait::async_trait;
-use serde_json::Value;
-use url::Url;
-
-use crate::{Environment, Error::Common};
-
 /// Data transfer objects for the `env` namespace.
 pub mod DTO;
 
@@ -142,3 +136,9 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		})
 	}
 }
+
+use async_trait::async_trait;
+use serde_json::Value;
+use url::Url;
+
+use crate::{Environment, Error::Common};

@@ -1,7 +1,5 @@
 //! # Telemetry::EmitOTLPSpan::Span::Test::CarriesTheProducerVersion: the version in the payload is the producer's own
 
-use serde_json::Value;
-
 /// The version in the payload is the producer's own, not a literal.
 #[test]
 fn Fn() {
@@ -20,3 +18,5 @@ fn Fn() {
 		env!("CARGO_PKG_VERSION")
 	);
 }
+
+use serde_json::Value;

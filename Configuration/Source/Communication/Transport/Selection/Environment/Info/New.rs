@@ -1,9 +1,5 @@
 //! # Transport::Environment::Info::New: Struct method
 
-use crate::Transport::Environment::{BrowserCapabilities, Platform};
-
-use super::Struct;
-
 impl Struct {
 	/// Creates a new environment info.
 	pub fn New(
@@ -18,3 +14,7 @@ impl Struct {
 	Self { BrowserCapabilities, IsDesktop, IsWeb, Platform }
 	}
 }
+
+use crate::Transport::Environment::{BrowserCapabilities, Platform};
+
+use super::Struct;

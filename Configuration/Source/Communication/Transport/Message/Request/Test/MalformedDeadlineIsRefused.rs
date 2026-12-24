@@ -1,7 +1,5 @@
 //! # Transport::Request::Test::MalformedDeadlineIsRefused: a deadline that cannot be parsed must be refused
 
-use super::super::Struct;
-
 /// A deadline that cannot be parsed must be refused: dropping it silently
 /// would run the request with no bound at all.
 #[test]
@@ -24,3 +22,5 @@ fn Fn() {
 		Struct::New("valid.method").WithTimeout(5000).Validate().is_ok()
 	);
 }
+
+use super::super::Struct;

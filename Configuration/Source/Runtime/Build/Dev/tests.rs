@@ -1,11 +1,5 @@
 //! # Build::Dev::tests: tests
 
-use super::Provider::Resolve::Fn as Resolve;
-
-use super::Tracking::Track::Fn as Track;
-
-use std::collections::HashMap;
-
 
 	fn Env(Pairs:&[(&str, &str)]) -> HashMap<String, String> {
 		Pairs
@@ -48,3 +42,9 @@ use std::collections::HashMap;
 
 		assert!(Track(&Env(&[("NODE_ENV", "development")])));
 	}
+
+use super::Provider::Resolve::Fn as Resolve;
+
+use super::Tracking::Track::Fn as Track;
+
+use std::collections::HashMap;

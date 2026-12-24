@@ -1,8 +1,5 @@
 //! # Transport::Request::Test::TestUnifiedRequestBuilder: builder setters store payload, metadata, timeout, priority and hint
 
-use super::super::Struct;
-use super::super::super::Type;
-
 /// Builder setters store payload, metadata, timeout, priority and hint.
 #[test]
 fn Fn() {
@@ -28,3 +25,6 @@ fn Fn() {
 
 	assert!(Request.Metadata.contains_key("traceparent"));
 }
+
+use super::super::Struct;
+use super::super::super::Type;

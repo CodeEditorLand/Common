@@ -556,9 +556,6 @@ DefineSkyEvents! {
 /// wires unique and agrees with the TypeScript mirror.
 #[cfg(test)]
 mod Test {
-	use std::str::FromStr;
-
-	use super::Enum;
 
 	/// The declaration as `(Variant, Wire)` pairs, in source order.
 	fn Declared() -> Vec<(String, String)> {
@@ -615,14 +612,14 @@ mod Test {
 	/// `NotEvaluated`, never agreement - the cross-language check did not run.
 	#[test]
 	fn RustAndTypeScriptTablesAgree() {
-		use std::path::PathBuf;
-
-		use crate::IPC::TypeScriptRegistry::{CompareAliased, Outcome};
-
 		/// The one property whose TypeScript spelling differs from the Rust
 		/// variant while binding the same wire. Declared, never inferred.
 		const Aliases:&[(&str, &str)] =
 			&[("TerminalProcessID", "TerminalProcessId")];
+
+		use std::path::PathBuf;
+
+		use crate::IPC::TypeScriptRegistry::{CompareAliased, Outcome};
 
 		match CompareAliased(
 			&PathBuf::from(env!("CARGO_MANIFEST_DIR"))
@@ -651,8 +648,6 @@ mod Test {
 	/// URI in backticks; only the live entry may survive.
 	#[test]
 	fn ScraperIgnoresCommentedOutEvents() {
-		use crate::IPC::TypeScriptRegistry::ScrapeTypeScriptWires;
-
 		let Wires =
 			ScrapeTypeScriptWires(include_str!("SkyEvent/Test/Commented.ts"));
 
@@ -662,6 +657,8 @@ mod Test {
 			"a comment contributed a phantom event: {:?}",
 			Wires
 		);
+
+		use crate::IPC::TypeScriptRegistry::ScrapeTypeScriptWires;
 	}
 
 	/// The same probe against the real registry: splice all three comment
@@ -671,10 +668,6 @@ mod Test {
 	/// shifting the TS set.
 	#[test]
 	fn CommentedURIsInTheRealRegistryStayOut() {
-		use std::{collections::HashSet, path::PathBuf};
-
-		use crate::IPC::TypeScriptRegistry::ScrapeTypeScriptWires;
-
 		let TSPath = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
 			.join("../Wind/Source/IPC/SkyEvent.ts");
 
@@ -709,6 +702,10 @@ mod Test {
 			"a commented URI in SkyEvent.ts became a phantom event: {:?}",
 			Phantom
 		);
+
+		use std::{collections::HashSet, path::PathBuf};
+
+		use crate::IPC::TypeScriptRegistry::ScrapeTypeScriptWires;
 	}
 
 	/// No two events share a wire string.
@@ -816,4 +813,8 @@ mod Test {
 			Missing
 		);
 	}
+
+	use std::str::FromStr;
+
+	use super::Enum;
 }

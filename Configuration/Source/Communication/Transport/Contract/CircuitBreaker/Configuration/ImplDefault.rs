@@ -1,7 +1,5 @@
 //! # Transport::CircuitBreaker::Configuration::ImplDefault: default thresholds
 
-use std::time::Duration;
-
 impl Default for super::Struct {
 	fn default() -> Self {
 		Self {
@@ -13,3 +11,5 @@ impl Default for super::Struct {
 		}
 	}
 }
+
+use std::time::Duration;

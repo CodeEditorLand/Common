@@ -13,13 +13,6 @@
 //! - Does not serialize, retry or interpret `Parameters`; `Provider::Trait`
 //!   owns delivery and the error.
 
-use std::sync::Arc;
-
-use serde_json::Value;
-
-use super::Provider;
-use crate::{Effect::Action, Error::Common};
-
 /// Builds an effect that sends a fire-and-forget notification to
 /// `SideCarIdentifier` through `Provider::Trait`.
 ///
@@ -52,3 +45,10 @@ pub fn Fn(
 		})
 	}))
 }
+
+use std::sync::Arc;
+
+use serde_json::Value;
+
+use super::Provider;
+use crate::{Effect::Action, Error::Common};

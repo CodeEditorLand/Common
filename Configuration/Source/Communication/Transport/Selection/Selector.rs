@@ -21,25 +21,6 @@
 //! - Nothing at this level: `Admission` owns eligibility rules and `Struct`
 //!   owns ranking.
 
-use std::{collections::HashSet, sync::Arc, time::Duration};
-
-use crate::Transport::{
-	Config,
-	Context,
-	Environment::{
-		BrowserCapabilities,
-		Constraints,
-		Info,
-		PerformanceLevel,
-		Platform,
-		ReliabilityLevel,
-		Requirement,
-	},
-	Error,
-	Strategy::{Metrics, Trait as StrategyTrait},
-	Type,
-};
-
 /// Hard eligibility before ranking.
 pub mod Admission;
 
@@ -61,3 +42,22 @@ pub struct Struct {
 /// Ranking and admission order tests.
 #[cfg(test)]
 mod Test;
+
+use std::{collections::HashSet, sync::Arc, time::Duration};
+
+use crate::Transport::{
+	Config,
+	Context,
+	Environment::{
+		BrowserCapabilities,
+		Constraints,
+		Info,
+		PerformanceLevel,
+		Platform,
+		ReliabilityLevel,
+		Requirement,
+	},
+	Error,
+	Strategy::{Metrics, Trait as StrategyTrait},
+	Type,
+};

@@ -9,8 +9,6 @@
 //! - Refuses an unknown discriminant on deserialization (mechanism: serde enum
 //!   deserialization).
 
-use serde::{Deserialize, Serialize};
-
 /// The severity of a language status item.
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[repr(u8)]
@@ -24,3 +22,5 @@ pub enum Enum {
 	/// An error.
 	Error = 2,
 }
+
+use serde::{Deserialize, Serialize};

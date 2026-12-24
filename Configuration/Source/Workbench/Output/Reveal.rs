@@ -13,11 +13,6 @@
 //! - Nothing locally: `Manager.Reveal` returns its own error through
 //!   `Common::Enum` for an unknown channel.
 
-use std::sync::Arc;
-
-use super::Manager;
-use crate::{Effect::Action, Error::Common};
-
 /// Creates an effect that, when executed, will reveal (open and focus) the
 /// specified output channel in the user interface.
 ///
@@ -41,3 +36,8 @@ pub fn Fn(
 		})
 	}))
 }
+
+use std::sync::Arc;
+
+use super::Manager;
+use crate::{Effect::Action, Error::Common};

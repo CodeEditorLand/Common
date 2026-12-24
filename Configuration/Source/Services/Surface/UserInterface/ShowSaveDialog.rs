@@ -16,11 +16,6 @@
 //! - Does not execute the effect: the returned `Action::Struct` runs when the
 //!   caller applies it with a provider.
 
-use std::{path::PathBuf, sync::Arc};
-
-use super::{DTO::SaveDialog, Provider};
-use crate::{Effect::Action, Error::Common};
-
 /// Builds an effect that opens a native save dialog through `Provider::Trait`
 /// and resolves to the chosen path, or `None` when cancelled.
 ///
@@ -41,3 +36,8 @@ pub fn Fn(
 		Box::pin(async move { Provider.ShowSaveDialog(OptionsClone).await })
 	}))
 }
+
+use std::{path::PathBuf, sync::Arc};
+
+use super::{DTO::SaveDialog, Provider};
+use crate::{Effect::Action, Error::Common};

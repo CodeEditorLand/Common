@@ -15,9 +15,6 @@
 //! - Nothing at this level: the registry owns provider-type matching; `Display`
 //!   prints the Rust variant name, not the wire name.
 
-use std::fmt;
-use serde::{Deserialize, Serialize};
-
 /// An enum that provides a unique identifier for each type of language feature.
 /// This is used to register and query for specific provider implementations.
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, Hash)]
@@ -198,7 +195,6 @@ mod ImplDisplay;
 /// that `Display` prints the Rust name rather than the wire name.
 #[cfg(test)]
 mod Test {
-	use super::Enum;
 
 	/// The discriminants are an owned wire contract: Cocoon and Mountain both
 	/// read them, so a renumbering would silently route a callback to the wrong
@@ -250,4 +246,9 @@ mod Test {
 
 		assert_eq!(format!("{}", Enum::ExternalURIOpener), "ExternalURIOpener");
 	}
+
+	use super::Enum;
 }
+
+use std::fmt;
+use serde::{Deserialize, Serialize};

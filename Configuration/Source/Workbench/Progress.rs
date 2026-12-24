@@ -25,11 +25,6 @@
 //!   (`sky://progress/start`, `sky://notification/progress-update`,
 //!   `sky://notification/progress-end`).
 
-use async_trait::async_trait;
-use serde_json::Value;
-
-use crate::{Environment, Error::Common};
-
 /// Data transfer objects for the progress surface.
 pub mod DTO;
 
@@ -57,3 +52,8 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	/// Ends the progress operation identified by `Handle`.
 	async fn EndProgress(&self, Handle:u32) -> Result<(), Common::Enum>;
 }
+
+use async_trait::async_trait;
+use serde_json::Value;
+
+use crate::{Environment, Error::Common};

@@ -24,8 +24,6 @@
 //! - Does not capture or clone arguments: the wrapped closure decides what it
 //!   clones on each `Apply`.
 
-use std::{future::Future, pin::Pin, sync::Arc};
-
 /// A one-shot asynchronous operation.
 pub mod Once;
 
@@ -66,3 +64,5 @@ mod Map;
 
 /// Clones the action by cloning the `Arc` pointer to the underlying function.
 mod ImplClone;
+
+use std::{future::Future, pin::Pin, sync::Arc};

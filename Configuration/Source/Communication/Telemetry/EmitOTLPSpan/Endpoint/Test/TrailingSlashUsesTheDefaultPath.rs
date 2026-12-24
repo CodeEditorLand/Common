@@ -1,7 +1,5 @@
 //! # Telemetry::EmitOTLPSpan::Endpoint::Test::TrailingSlashUsesTheDefaultPath: a trailing slash becomes /v1/traces
 
-use super::super::Parse::Fn as Parse;
-
 /// A trailing `/` path becomes `/v1/traces`.
 #[test]
 fn Fn() {
@@ -10,3 +8,5 @@ fn Fn() {
 		"/v1/traces"
 	);
 }
+
+use super::super::Parse::Fn as Parse;

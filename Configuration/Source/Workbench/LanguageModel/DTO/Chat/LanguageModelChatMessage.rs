@@ -1,8 +1,5 @@
 //! # LanguageModel::DTO::Chat::LanguageModelChatMessage: One language-model chat message
 
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
-
 /// One language-model chat message.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
@@ -17,3 +14,6 @@ pub struct Struct {
 	/// The message's optional name.
 	pub Name:Option<String>,
 }
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;

@@ -12,11 +12,6 @@
 //!
 //! - Does not guarantee order or membership: the host's registry decides both.
 
-use std::sync::Arc;
-
-use super::Executor;
-use crate::{Effect::Action, Error::Common};
-
 /// Creates an effect that retrieves every currently registered command
 /// identifier from the host's `GetAllCommands`, native and sidecar-proxied
 /// alike.
@@ -28,3 +23,8 @@ pub fn Fn()
 		Box::pin(async move { Capability.GetAllCommands().await })
 	}))
 }
+
+use std::sync::Arc;
+
+use super::Executor;
+use crate::{Effect::Action, Error::Common};

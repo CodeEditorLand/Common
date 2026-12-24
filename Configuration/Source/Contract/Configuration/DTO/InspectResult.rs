@@ -17,9 +17,6 @@
 //! - Does not guarantee that a non-`None` scope wins: `EffectiveValue` is
 //!   whatever the inspector merged.
 
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
-
 /// A serializable struct that represents the detailed breakdown of a
 /// configuration value from all possible sources.
 ///
@@ -86,3 +83,6 @@ pub struct Struct {
 	#[serde(skip_serializing_if = "Option::is_none")]
 	pub LanguageIdentifiers:Option<Vec<String>>,
 }
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;

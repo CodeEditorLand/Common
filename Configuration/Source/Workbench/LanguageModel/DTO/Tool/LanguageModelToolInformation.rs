@@ -1,8 +1,5 @@
 //! # LanguageModel::DTO::Tool::LanguageModelToolInformation: Information about one registered tool (`lm.tools`)
 
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
-
 /// Information about one registered tool (`lm.tools`).
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
@@ -22,3 +19,6 @@ pub struct Struct {
 	/// The full reference name used in agent definition files.
 	pub FullReferenceName:Option<String>,
 }
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;

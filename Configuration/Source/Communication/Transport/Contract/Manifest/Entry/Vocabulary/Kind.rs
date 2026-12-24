@@ -1,7 +1,5 @@
 //! # Transport::Manifest::Entry::Vocabulary::Kind: what a manifest row describes
 
-use serde::{Deserialize, Serialize};
-
 /// What a manifest row describes.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub enum Enum {
@@ -20,3 +18,5 @@ pub enum Enum {
 	/// An event delivered on a transport channel.
 	ChannelEvent,
 }
+
+use serde::{Deserialize, Serialize};

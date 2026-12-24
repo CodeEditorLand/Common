@@ -21,9 +21,6 @@
 //! - Nothing at this level: `Require` is infallible and does not report a
 //!   missing capability at runtime; the bound enforces it at compile time.
 
-use std::sync::Arc;
-use crate::Environment::Trait as EnvironmentTrait;
-
 /// A trait that enables an environment (`Self`) to provide a specific
 /// capability (`Capability`).
 ///
@@ -51,3 +48,6 @@ pub trait Trait<Capability:?Sized>: EnvironmentTrait {
 }
 
 mod ImplTrait;
+
+use std::sync::Arc;
+use crate::Environment::Trait as EnvironmentTrait;

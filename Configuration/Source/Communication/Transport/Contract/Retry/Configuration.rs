@@ -19,8 +19,6 @@
 //!   delays are scheduled and enforced.
 //! - Nothing at this level beyond that: it is a plain config struct.
 
-use std::time::Duration;
-
 /// Configuration for retry behaviour.
 #[derive(Debug, Clone)]
 pub struct Struct {
@@ -50,3 +48,5 @@ mod Validate;
 /// Projection and defaults tests.
 #[cfg(test)]
 mod Test;
+
+use std::time::Duration;

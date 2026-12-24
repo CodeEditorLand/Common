@@ -1,10 +1,5 @@
 //! # Transport::Error::WithContext: Struct method
 
-use std::fmt;
-use crate::Transport::Strategy::Code;
-
-use super::super::Struct;
-
 impl Struct {
 	/// Adds a context key-value pair to this error.
 	pub fn WithContext(mut self, Key:&str, Value:&str) -> Self {
@@ -13,3 +8,8 @@ impl Struct {
 	self
 	}
 }
+
+use std::fmt;
+use crate::Transport::Strategy::Code;
+
+use super::super::Struct;

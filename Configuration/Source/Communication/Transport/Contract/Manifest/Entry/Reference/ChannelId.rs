@@ -1,7 +1,5 @@
 //! # Transport::Manifest::Entry::Reference::ChannelId: a channel identifier
 
-use serde::{Deserialize, Serialize};
-
 /// A channel identifier: the channel name a `Channel` row is keyed by.
 #[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub struct Struct(pub String);
@@ -20,3 +18,5 @@ mod ImplFromString;
 
 /// `From<&str>` wraps the name.
 mod ImplFromStr;
+
+use serde::{Deserialize, Serialize};

@@ -24,11 +24,6 @@
 //! owns - extension contributions, the default map and `keybindings.json` -
 //! so one contract names the merge instead of each UI re-implementing it.
 
-use async_trait::async_trait;
-use serde_json::Value;
-
-use crate::{Environment, Error::Common};
-
 /// An abstract service contract for an environment component that can resolve
 /// the final, effective keymap for the application by merging default and
 /// user-defined keybindings.
@@ -110,3 +105,8 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		})
 	}
 }
+
+use async_trait::async_trait;
+use serde_json::Value;
+
+use crate::{Environment, Error::Common};

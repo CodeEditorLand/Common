@@ -1,7 +1,5 @@
 //! # Transport::Manifest::Lookup::Record::Build::New: build a catalog after validating every row, id and channel reference
 
-use crate::Transport::Manifest::Entry::{Channel, Entry};
-
 impl super::super::Struct {
 	/// Build a catalog after validating every row, id and channel reference.
 	///
@@ -18,3 +16,5 @@ impl super::super::Struct {
 		Ok(Self { Entries, Channels })
 	}
 }
+
+use crate::Transport::Manifest::Entry::{Channel, Entry};

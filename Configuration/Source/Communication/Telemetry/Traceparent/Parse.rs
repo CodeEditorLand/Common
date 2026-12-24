@@ -20,8 +20,6 @@
 //! Implementation detail: `IsLowerHex::Fn` and `IsNonZeroHex::Fn` are private
 //! helpers used only by `Fn`.
 
-use super::{Decoded, Version};
-
 /// True when `Value` is exactly `Length` lowercase hex digits.
 mod IsLowerHex;
 
@@ -63,3 +61,5 @@ pub fn Fn(Header:&str) -> Option<Decoded::Struct> {
 		TraceID:Parts[1].to_string(),
 	})
 }
+
+use super::{Decoded, Version};

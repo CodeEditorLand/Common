@@ -1,8 +1,5 @@
 //! # Notebook::DTO::Cell::NotebookCellKind: Whether a notebook cell is markup or code
 
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
-
 /// Whether a notebook cell is markup or code.
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[repr(u8)]
@@ -13,3 +10,6 @@ pub enum Enum {
 	/// A code cell.
 	Code = 2,
 }
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;

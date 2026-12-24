@@ -13,9 +13,6 @@
 //! - Nothing at this level: one infallible accessor; the runtime owns the
 //!   environment it hands out.
 
-use std::sync::Arc;
-use crate::Environment::Trait as EnvironmentTrait;
-
 /// A generic trait for any type that holds a shared, reference-counted pointer
 /// to an environment.
 ///
@@ -31,3 +28,6 @@ pub trait Trait {
 }
 
 mod ImplTrait;
+
+use std::sync::Arc;
+use crate::Environment::Trait as EnvironmentTrait;

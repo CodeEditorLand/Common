@@ -1,10 +1,5 @@
 //! # Transport::Error::Internal: Struct method
 
-use std::fmt;
-use crate::Transport::Strategy::Code;
-
-use super::super::Struct;
-
 /// Convenience constructors for common transport errors.
 impl Struct {
 	/// Internal error: something went wrong inside the transport.
@@ -12,3 +7,8 @@ impl Struct {
 	Self::New(Code::Enum::InternalError, Message)
 	}
 }
+
+use std::fmt;
+use crate::Transport::Strategy::Code;
+
+use super::super::Struct;

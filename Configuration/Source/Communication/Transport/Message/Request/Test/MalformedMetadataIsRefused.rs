@@ -1,7 +1,5 @@
 //! # Transport::Request::Test::MalformedMetadataIsRefused: empty keys, non-token keys and control characters are refused
 
-use super::super::Struct;
-
 /// Empty keys, non-token keys and values with control characters are
 /// refused.
 #[test]
@@ -37,3 +35,5 @@ fn Fn() {
 			.is_ok()
 	);
 }
+
+use super::super::Struct;

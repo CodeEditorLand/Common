@@ -30,12 +30,6 @@
 //!   `SubscriptionProvider` registry, which is bookkeeping only) and delivery
 //!   is out-of-band through the Sky event channel.
 
-use async_trait::async_trait;
-use serde_json::Value;
-use url::Url;
-
-use crate::{Environment, Error::Common};
-
 /// Data transfer objects for the localization surface.
 pub mod DTO;
 
@@ -109,3 +103,9 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		})
 	}
 }
+
+use async_trait::async_trait;
+use serde_json::Value;
+use url::Url;
+
+use crate::{Environment, Error::Common};

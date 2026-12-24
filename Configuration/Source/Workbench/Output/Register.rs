@@ -14,11 +14,6 @@
 //! - Nothing locally: `Manager.RegisterChannel` returns its own error through
 //!   `Common::Enum`.
 
-use std::sync::Arc;
-
-use super::Manager;
-use crate::{Effect::Action, Error::Common};
-
 /// Creates an effect that, when executed, will register a new output channel
 /// with the host application.
 ///
@@ -44,3 +39,8 @@ pub fn Fn(
 		})
 	}))
 }
+
+use std::sync::Arc;
+
+use super::Manager;
+use crate::{Effect::Action, Error::Common};

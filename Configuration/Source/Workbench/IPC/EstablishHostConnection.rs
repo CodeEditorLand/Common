@@ -13,13 +13,6 @@
 //! - Does not confirm the sidecar is listening or return a reply; the
 //!   provider's notification result is the only signal.
 
-use std::sync::Arc;
-
-use serde_json::Value;
-
-use super::{Notify, Provider};
-use crate::{Effect::Action, Error::Common};
-
 /// Builds an effect that sends the `$InitialHandshake` notification to
 /// `SideCarIdentifier` through `Notify::Fn`.
 ///
@@ -32,3 +25,10 @@ pub fn Fn(
 ) -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, ()> {
 	Notify::Fn(SideCarIdentifier, "$InitialHandshake".to_string(), Value::Null)
 }
+
+use std::sync::Arc;
+
+use serde_json::Value;
+
+use super::{Notify, Provider};
+use crate::{Effect::Action, Error::Common};

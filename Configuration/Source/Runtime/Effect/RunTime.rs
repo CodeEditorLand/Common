@@ -20,11 +20,6 @@
 //! - Does not report a missing capability at runtime: the bound rejects an
 //!   environment without it at compile time.
 
-use std::sync::Arc;
-use async_trait::async_trait;
-use crate::Effect::Action;
-use crate::{Environment::{Has, Requires}, Error::Common};
-
 /// The core trait for any runtime capable of executing actions.
 #[async_trait]
 pub trait Trait: Has::Trait + Send + Sync + 'static {
@@ -49,3 +44,8 @@ pub trait Trait: Has::Trait + Send + Sync + 'static {
 }
 
 mod ImplTrait;
+
+use std::sync::Arc;
+use async_trait::async_trait;
+use crate::Effect::Action;
+use crate::{Environment::{Has, Requires}, Error::Common};

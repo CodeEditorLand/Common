@@ -14,13 +14,6 @@
 //! - Does not execute the effect: the returned `Action::Struct` runs when the
 //!   caller applies it with a provider.
 
-use std::sync::Arc;
-
-use url::Url;
-
-use super::Provider;
-use crate::{Effect::Action, Error::Common};
-
 /// Builds an effect that retrieves every open workspace folder through
 /// `Provider::Trait`.
 ///
@@ -37,3 +30,10 @@ pub fn Fn() -> Action::Struct<
 		Box::pin(async move { Capability.GetWorkSpaceFoldersInfo().await })
 	}))
 }
+
+use std::sync::Arc;
+
+use url::Url;
+
+use super::Provider;
+use crate::{Effect::Action, Error::Common};

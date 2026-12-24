@@ -1,8 +1,5 @@
 //! # Transport::Error::Test::TestErrorContext: builder setters record method, correlation id and context
 
-use super::super::Struct;
-use crate::Transport::Strategy::Code;
-
 /// Builder setters record method, correlation id and context.
 #[test]
 fn Fn() {
@@ -20,3 +17,6 @@ fn Fn() {
 		Some(&"localhost:50051".to_string())
 	);
 }
+
+use super::super::Struct;
+use crate::Transport::Strategy::Code;

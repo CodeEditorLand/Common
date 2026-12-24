@@ -1,10 +1,5 @@
 //! # Workspace::DTO::Folder::WorkspaceFolder: One workspace folder in typed form
 
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
-use url::Url;
-use crate::Utility::URLSerializationHelper;
-
 /// One workspace folder in typed form.
 #[derive(Serialize, Deserialize, Debug, Clone, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
@@ -19,3 +14,8 @@ pub struct Struct {
 	/// The folder's zero-based index in the workspace.
 	pub Index:usize,
 }
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;
+use url::Url;
+use crate::Utility::URLSerializationHelper;

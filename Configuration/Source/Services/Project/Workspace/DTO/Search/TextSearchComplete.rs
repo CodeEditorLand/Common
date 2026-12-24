@@ -1,10 +1,5 @@
 //! # Workspace::DTO::Search::TextSearchComplete: Completion information for one text search
 
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
-use url::Url;
-use crate::Utility::URLSerializationHelper;
-
 /// Completion information for one text search.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
@@ -15,3 +10,8 @@ pub struct Struct {
 	/// An optional message from the provider.
 	pub Message:Option<String>,
 }
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;
+use url::Url;
+use crate::Utility::URLSerializationHelper;

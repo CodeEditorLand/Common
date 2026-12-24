@@ -1,10 +1,5 @@
 //! # Environment::Has::Trait: Trait implementation
 
-use std::sync::Arc;
-use crate::Environment::Trait as EnvironmentTrait;
-
-use super::Trait;
-
 /// A blanket implementation for `Arc<T>`. This allows code to treat an
 /// `Arc<TRunTime>` as if it were `TRunTime` for the purpose of getting the
 /// environment. This is required by the blanket runtime impl for
@@ -17,3 +12,8 @@ impl<T:Trait> Trait for Arc<T> {
 		(**self).GetEnvironment()
 	}
 }
+
+use std::sync::Arc;
+use crate::Environment::Trait as EnvironmentTrait;
+
+use super::Trait;

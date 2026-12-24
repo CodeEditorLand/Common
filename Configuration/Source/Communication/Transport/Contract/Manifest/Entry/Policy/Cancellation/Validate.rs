@@ -1,7 +1,5 @@
 //! # Transport::Manifest::Entry::Policy::Cancellation::Validate: validate the cancellation policy
 
-use crate::Transport::Manifest::Validate::CheckIdentifier;
-
 impl super::Struct {
 	/// Validate the cancellation policy: a supported row names its cancel
 	/// method; an unsupported row carries no method.
@@ -17,3 +15,5 @@ impl super::Struct {
 		Ok(())
 	}
 }
+
+use crate::Transport::Manifest::Validate::CheckIdentifier;

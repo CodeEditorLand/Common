@@ -1,7 +1,5 @@
 //! # Transport::Manifest::Entry::Vocabulary::Wire: the concrete carrier a manifest row can use
 
-use serde::{Deserialize, Serialize};
-
 /// The concrete carrier a manifest row can use.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub enum Enum {
@@ -50,3 +48,5 @@ mod ImplDisplay;
 
 /// `FromStr` parses the wire's declared spelling.
 mod ImplFromStr;
+
+use serde::{Deserialize, Serialize};

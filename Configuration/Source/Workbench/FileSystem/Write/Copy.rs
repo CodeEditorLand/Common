@@ -13,11 +13,6 @@
 //! - Does not perform the copy or decide what `Overwrite` means;
 //!   `Writer::Trait` owns the operation and its error.
 
-use std::{path::PathBuf, sync::Arc};
-
-use crate::FileSystem::Writer;
-use crate::{Effect::Action, Error::Common};
-
 /// Builds an effect that copies a file or directory from `Source` to `Target`
 /// through `Writer::Trait`.
 ///
@@ -42,3 +37,8 @@ pub fn Fn(
 		})
 	}))
 }
+
+use std::{path::PathBuf, sync::Arc};
+
+use crate::FileSystem::Writer;
+use crate::{Effect::Action, Error::Common};

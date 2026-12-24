@@ -1,7 +1,5 @@
 //! # Telemetry::Traceparent::Test::RoundTrip: Build output parses with a 32-hex trace ID and 16-hex span ID
 
-use super::super::{Build, Parse};
-
 /// `Build::Fn` produces a header that parses with 32-hex trace ID, 16-hex span
 /// ID and the sampled flag set.
 #[test]
@@ -16,3 +14,5 @@ fn Fn() {
 
 	assert!(Decoded.Sampled);
 }
+
+use super::super::{Build, Parse};

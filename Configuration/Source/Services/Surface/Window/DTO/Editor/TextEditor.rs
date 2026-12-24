@@ -1,10 +1,5 @@
 //! # Window::DTO::Editor::TextEditor: One text editor's observable state
 
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
-use url::Url;
-use crate::Utility::URLSerializationHelper;
-
 /// One text editor's observable state.
 #[derive(Serialize, Deserialize, Debug, Clone, PartialEq)]
 #[serde(rename_all = "camelCase")]
@@ -31,3 +26,8 @@ pub struct Struct {
 	/// The editor's visible ranges as opaque DTOs.
 	pub VisibleRanges:Vec<Value>,
 }
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;
+use url::Url;
+use crate::Utility::URLSerializationHelper;

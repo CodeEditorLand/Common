@@ -1,8 +1,5 @@
 //! # Tasks::DTO::Execution::TaskExecution: One running task execution
 
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
-
 /// One running task execution.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
@@ -22,3 +19,6 @@ pub struct Struct {
 	/// Whether the execution has finished.
 	pub IsCompleted:bool,
 }
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;

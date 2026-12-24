@@ -1,7 +1,5 @@
 //! # Transport::Error::Test::TestErrorFullMessage: FullMessage includes message, method, correlation id and transport kind
 
-use super::super::Struct;
-
 /// `FullMessage` includes message, method, correlation id and transport
 /// kind.
 #[test]
@@ -21,3 +19,5 @@ fn Fn() {
 
 	assert!(FullMessage.contains("transport: grpc"));
 }
+
+use super::super::Struct;

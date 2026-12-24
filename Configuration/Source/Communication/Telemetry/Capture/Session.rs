@@ -15,8 +15,6 @@
 //! - Not idempotent: every call emits another span; `Initialize::Fn` is the
 //!   caller that runs it once per process.
 
-use crate::Telemetry::{Capture, Client};
-
 /// Captures a session-start span for the current process.
 ///
 /// Emitted as `land:<tier>:session:start` with `pid`, `os`, and `arch`
@@ -34,3 +32,5 @@ pub fn Fn() {
 		]),
 	);
 }
+
+use crate::Telemetry::{Capture, Client};

@@ -1,8 +1,5 @@
 //! # Document::DTO::TextDocumentInfo: Open document metadata: URI, version and language identifier
 
-use serde::{Deserialize, Serialize};
-use crate::LanguageFeature::DTO::Range::Struct as RangeDTO;
-
 /// Open document metadata: URI, version and language identifier.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
@@ -18,3 +15,6 @@ pub struct Struct {
 	#[serde(rename = "language_id")]
 	pub LanguageID:String,
 }
+
+use serde::{Deserialize, Serialize};
+use crate::LanguageFeature::DTO::Range::Struct as RangeDTO;

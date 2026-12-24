@@ -1,7 +1,5 @@
 //! # Transport::Manifest::Lookup::Record: the validated, owned manifest catalog
 
-use crate::Transport::Manifest::Entry::{Channel, Entry};
-
 /// The validated, owned manifest catalog.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Struct {
@@ -20,3 +18,5 @@ pub mod Query;
 
 /// Filtered entry and channel lists.
 pub mod Filter;
+
+use crate::Transport::Manifest::Entry::{Channel, Entry};

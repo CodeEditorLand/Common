@@ -1,7 +1,5 @@
 //! # FileSystem::DTO::Type::Bits::Record: a checked file-type bitmask
 
-use serde::{Deserialize, Serialize};
-
 /// A checked file-type bitmask, serialised as its numeric value.
 #[derive(
 	Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, Hash, Default,
@@ -20,3 +18,5 @@ pub mod Read;
 
 /// `From` conversions.
 pub mod Impl;
+
+use serde::{Deserialize, Serialize};

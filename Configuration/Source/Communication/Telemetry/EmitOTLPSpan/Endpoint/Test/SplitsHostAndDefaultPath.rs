@@ -1,8 +1,5 @@
 //! # Telemetry::EmitOTLPSpan::Endpoint::Test::SplitsHostAndDefaultPath: http endpoint yields host, default path and Plaintext
 
-use super::super::Parse::Fn as Parse;
-use super::super::Scheme::Enum as Scheme;
-
 /// `http://127.0.0.1:4318` yields host `127.0.0.1:4318`, path
 /// `/v1/traces` and `Plaintext`.
 #[test]
@@ -15,3 +12,6 @@ fn Fn() {
 
 	assert_eq!(Parsed.Scheme, Scheme::Plaintext);
 }
+
+use super::super::Parse::Fn as Parse;
+use super::super::Scheme::Enum as Scheme;

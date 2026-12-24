@@ -54,11 +54,6 @@ pub mod Common {
 	//!   missing feature and points at the owning lane-owned Element; that
 	//!   Element supplies the behaviour.
 
-	use std::path::PathBuf;
-
-	use serde::{Deserialize, Serialize};
-	use thiserror::Error;
-
 	/// A common error enum for the application, encompassing all major
 	/// categories of failures that can occur during the execution of effects or
 	/// other operations.
@@ -385,7 +380,6 @@ pub mod Common {
 	/// split between Common and the lane-owned Element.
 	#[cfg(test)]
 	mod Test {
-		use super::Enum;
 
 		#[test]
 		fn NotImplementedDisplayNamesFeature() {
@@ -398,5 +392,12 @@ pub mod Common {
 			assert!(Message.contains("lane-owned Element"), "{Message}");
 			assert!(Message.contains("Common only reports"), "{Message}");
 		}
+
+		use super::Enum;
 	}
+
+	use std::path::PathBuf;
+
+	use serde::{Deserialize, Serialize};
+	use thiserror::Error;
 }

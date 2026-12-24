@@ -1,9 +1,5 @@
 //! # Transport::Strategy::Metrics::Test::ResetClearsTheState: Reset returns the breaker state to the initial one
 
-use crate::Transport::Strategy::Breaker;
-
-use super::super::Struct;
-
 /// `Reset` returns the breaker state to the initial one, not to a stale
 /// value.
 #[test]
@@ -16,3 +12,7 @@ fn Fn() {
 
 	assert_eq!(Metrics.CircuitBreaker(), Breaker::Enum::Closed);
 }
+
+use crate::Transport::Strategy::Breaker;
+
+use super::super::Struct;

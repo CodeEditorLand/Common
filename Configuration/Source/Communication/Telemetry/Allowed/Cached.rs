@@ -15,10 +15,6 @@
 //! Implementation detail: `Static::Static` is the one-slot cache used by `Fn`
 //! alone.
 
-use std::sync::OnceLock;
-
-use crate::Telemetry::Configuration;
-
 /// One-slot cache of the parsed configuration, filled on the first `Fn` call.
 mod Static;
 
@@ -27,3 +23,7 @@ mod Static;
 pub fn Fn() -> &'static Configuration::Struct {
 	Static::Static.get_or_init(Configuration::Fn)
 }
+
+use std::sync::OnceLock;
+
+use crate::Telemetry::Configuration;

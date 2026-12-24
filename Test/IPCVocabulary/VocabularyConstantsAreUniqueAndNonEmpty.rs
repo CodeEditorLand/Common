@@ -1,9 +1,5 @@
 //! # Common::Test::IPCVocabulary::VocabularyConstantsAreUniqueAndNonEmpty: the vocabulary holds no empty or duplicate wire strings
 
-use std::collections::BTreeSet;
-
-use super::Constants::Const as Constants;
-
 /// The vocabulary holds no empty or duplicate wire strings.
 #[test]
 fn Fn() {
@@ -20,3 +16,7 @@ fn Fn() {
 
 	assert_eq!(Seen.len(), Constants.len());
 }
+
+use std::collections::BTreeSet;
+
+use super::Constants::Const as Constants;

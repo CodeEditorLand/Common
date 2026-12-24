@@ -1,9 +1,5 @@
 //! # IPC::TypeScriptRegistry::Compare::Aliased: compare against a mirror with declared property aliases
 
-use std::path::Path;
-
-use super::Outcome::Enum as Outcome;
-
 /// Compare one declaration table against its mirror with an explicit table of
 /// consumer-local property spellings.
 ///
@@ -27,3 +23,7 @@ pub(crate) fn Fn(
 		},
 	}
 }
+
+use std::path::Path;
+
+use super::Outcome::Enum as Outcome;

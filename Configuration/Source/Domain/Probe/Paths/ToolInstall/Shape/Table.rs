@@ -1,7 +1,5 @@
 //! # Probe::ToolInstall::Shape::Table: Every hand-authored tool install root, in probe order per tool
 
-use std::path::PathBuf;
-
 /// Every hand-authored tool install root, in probe order per tool.
 pub const Const:&[super::Root::Struct] = &[
 	// Homebrew: Apple Silicon, Intel macOS, Linuxbrew.
@@ -75,3 +73,5 @@ pub const Const:&[super::Root::Struct] = &[
 	super::Root::Struct { Tool:super::super::Environment::Shipped::Const, Kind:super::Kind::Enum::ExecutableRelative, Path:"node" },
 	super::Root::Struct { Tool:super::super::Environment::Shipped::Const, Kind:super::Kind::Enum::ExecutableRelative, Path:"node.exe" },
 ];
+
+use std::path::PathBuf;

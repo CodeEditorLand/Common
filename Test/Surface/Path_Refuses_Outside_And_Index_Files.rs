@@ -1,8 +1,5 @@
 //! # Common::Test::Surface::Path_Refuses_Outside_And_Index_Files: surface test
 
-use Common::Surface::Identity::{Build, Classify, Kind};
-use Common::Surface::Path::{Build as PathBuild, Extract, Roots};
-
 #[test]
 fn Fn() {
 	assert_eq!(
@@ -52,3 +49,6 @@ fn Fn() {
 
 	assert_eq!(Extract::FromTile::Fn("Mountain", "Mountain/"), None);
 }
+
+use Common::Surface::Identity::{Build, Classify, Kind};
+use Common::Surface::Path::{Build as PathBuild, Extract, Roots};

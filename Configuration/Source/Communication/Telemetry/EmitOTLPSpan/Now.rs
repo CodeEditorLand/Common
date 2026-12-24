@@ -15,8 +15,6 @@
 //! - Truncates the nanosecond count to 64 bits (mechanism: `as u64`).
 //! - Resolution is the platform clock, not nanoseconds in practice.
 
-use std::time::{SystemTime, UNIX_EPOCH};
-
 /// The current wall-clock time in nanoseconds since the Unix epoch.
 pub fn Fn() -> u64 {
 	C!(SystemTime::now()
@@ -24,3 +22,5 @@ pub fn Fn() -> u64 {
 		.map(|D| D.as_nanos() as u64)
 		|> Default)
 }
+
+use std::time::{SystemTime, UNIX_EPOCH};

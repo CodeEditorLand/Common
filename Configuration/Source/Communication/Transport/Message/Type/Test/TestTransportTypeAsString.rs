@@ -1,7 +1,5 @@
 //! # Transport::Type::Test::TestTransportTypeAsString: the four canonical spellings are returned by AsString
 
-use super::super::Enum;
-
 /// The four canonical spellings are returned by `AsString`.
 #[test]
 fn Fn() {
@@ -13,3 +11,5 @@ fn Fn() {
 
 	assert_eq!(Enum::Unknown.AsString(), "unknown");
 }
+
+use super::super::Enum;

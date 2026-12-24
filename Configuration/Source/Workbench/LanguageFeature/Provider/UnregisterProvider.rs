@@ -11,11 +11,6 @@
 //! - Nothing locally: `Registry.UnregisterProvider` returns its own error
 //!   through `Common::Enum` for an unknown handle.
 
-use std::sync::Arc;
-
-use crate::LanguageFeature::Registry;
-use crate::{Effect::Action, Error::Common};
-
 /// Creates an effect that, when executed, will unregister a language feature
 /// provider from the host's central registry using its unique handle.
 /// It uses the `LanguageFeatureProviderRegistry` capability from the
@@ -34,3 +29,8 @@ pub fn Fn(
 		Box::pin(async move { Registry.UnregisterProvider(Handle).await })
 	}))
 }
+
+use std::sync::Arc;
+
+use crate::LanguageFeature::Registry;
+use crate::{Effect::Action, Error::Common};

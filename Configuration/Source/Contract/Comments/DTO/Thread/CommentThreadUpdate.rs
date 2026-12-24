@@ -1,8 +1,5 @@
 //! # Comments::DTO::Thread::CommentThreadUpdate: The fields an update may change on a comment thread
 
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
-
 /// The fields an update may change on a comment thread.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
@@ -28,3 +25,6 @@ pub struct Struct {
 	/// The replacement label.
 	pub Label:Option<String>,
 }
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;

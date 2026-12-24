@@ -1,10 +1,5 @@
 //! # Transport::Error::NotFound: Struct method
 
-use std::fmt;
-use crate::Transport::Strategy::Code;
-
-use super::super::super::Struct;
-
 /// Convenience constructors for common transport errors.
 impl Struct {
 	/// Not found error: resource or transport not found.
@@ -12,3 +7,8 @@ impl Struct {
 	Self::New(Code::Enum::NotFound, Message)
 	}
 }
+
+use std::fmt;
+use crate::Transport::Strategy::Code;
+
+use super::super::super::Struct;

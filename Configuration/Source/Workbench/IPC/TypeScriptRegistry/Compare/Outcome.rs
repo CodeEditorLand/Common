@@ -1,7 +1,5 @@
 //! # IPC::TypeScriptRegistry::Compare::Outcome: the result of comparing a declaration against a mirror
 
-use super::Drift::Struct as Drift;
-
 /// The result of comparing a declaration against a mirror.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) enum Enum {
@@ -15,3 +13,5 @@ pub(crate) enum Enum {
 	/// saw the consumer cannot claim the cross-language check passed.
 	NotEvaluated { Reason:String },
 }
+
+use super::Drift::Struct as Drift;

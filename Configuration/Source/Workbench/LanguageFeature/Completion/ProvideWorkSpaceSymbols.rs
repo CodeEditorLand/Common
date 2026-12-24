@@ -13,13 +13,6 @@
 //! - Nothing locally: `Registry.ProvideWorkSpaceSymbols` returns its own error
 //!   through `Common::Enum`.
 
-use std::sync::Arc;
-
-use serde_json::Value;
-
-use crate::LanguageFeature::Registry;
-use crate::{Effect::Action, Error::Common};
-
 /// Creates an effect that, when executed, will request workspace symbols.
 pub fn Fn(
 	Query:String,
@@ -32,3 +25,10 @@ pub fn Fn(
 		)
 	}))
 }
+
+use std::sync::Arc;
+
+use serde_json::Value;
+
+use crate::LanguageFeature::Registry;
+use crate::{Effect::Action, Error::Common};

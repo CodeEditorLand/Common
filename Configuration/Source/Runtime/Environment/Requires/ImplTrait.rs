@@ -1,10 +1,5 @@
 //! # Environment::Requires::Require: Trait method
 
-use std::sync::Arc;
-use crate::Environment::Trait as EnvironmentTrait;
-
-use super::Trait;
-
 /// A blanket implementation that allows an `Arc<TEnvironment>` to provide a
 /// capability if the inner environment `TEnvironment` can provide it.
 ///
@@ -19,3 +14,8 @@ impl<TEnvironment:Trait<Capability> + ?Sized, Capability:?Sized>
 	/// this same handle instead of allocating a fresh `Arc`.
 	fn Require(&self) -> Arc<Capability> { TEnvironment::Require_FromArc(self) }
 }
+
+use std::sync::Arc;
+use crate::Environment::Trait as EnvironmentTrait;
+
+use super::Trait;

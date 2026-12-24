@@ -1,7 +1,5 @@
 //! # Transport::Selector::Build::WithDetector: creates a new TransportSelector with custom environment detector
 
-use crate::Transport::Type;
-
 impl super::super::Struct {
 	/// Creates a new `TransportSelector` with custom environment detector.
 	pub fn WithDetector(
@@ -14,3 +12,5 @@ impl super::super::Struct {
 		}
 	}
 }
+
+use crate::Transport::Type;

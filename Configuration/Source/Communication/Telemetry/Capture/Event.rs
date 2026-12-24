@@ -14,8 +14,6 @@
 //! - Fire-and-forget: no delivery guarantee and no result returned.
 //! - A zero-duration span is emitted (start and end read back-to-back).
 
-use crate::Telemetry::EmitOTLPSpan;
-
 /// Captures a named event as an OTLP span.
 ///
 /// # Parameters
@@ -33,3 +31,5 @@ pub fn Fn(EventName:&str, Properties:Option<Vec<(&str, &str)>>) {
 		},
 	);
 }
+
+use crate::Telemetry::EmitOTLPSpan;

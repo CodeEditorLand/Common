@@ -1,16 +1,5 @@
 //! # Transport::Registry::AutoSelect: Struct method
 
-use std::{collections::HashMap, sync::Arc, time::Duration};
-use crate::Transport::{
-	Config, Context,
-	Environment::{Constraints, Info, Platform, Requirement},
-	Error, Request, Response, Selector,
-	Strategy::{Capabilities, Metrics, Trait as StrategyTrait},
-	Type,
-};
-
-use crate::Transport::Registry::Struct;
-
 impl Struct {
 	/// Automatically selects the best transport based on the provided context.
 	///
@@ -59,3 +48,14 @@ impl Struct {
 	Ok(SelectedName)
 	}
 }
+
+use std::{collections::HashMap, sync::Arc, time::Duration};
+use crate::Transport::{
+	Config, Context,
+	Environment::{Constraints, Info, Platform, Requirement},
+	Error, Request, Response, Selector,
+	Strategy::{Capabilities, Metrics, Trait as StrategyTrait},
+	Type,
+};
+
+use crate::Transport::Registry::Struct;

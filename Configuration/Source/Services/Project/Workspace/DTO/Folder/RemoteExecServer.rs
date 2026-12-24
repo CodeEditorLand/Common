@@ -1,10 +1,5 @@
 //! # Workspace::DTO::Folder::RemoteExecServer: The descriptor returned by `workspace.getRemoteExecServer`
 
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
-use url::Url;
-use crate::Utility::URLSerializationHelper;
-
 /// The descriptor returned by `workspace.getRemoteExecServer`.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
@@ -18,3 +13,8 @@ pub struct Struct {
 	/// The opaque environment descriptor, when available.
 	pub Environment:Option<Value>,
 }
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;
+use url::Url;
+use crate::Utility::URLSerializationHelper;

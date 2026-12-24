@@ -1,7 +1,5 @@
 //! # Transport::Response::Test::TestResponseValidation: Validate refuses an empty correlation id and a failure with no error
 
-use super::super::Struct;
-
 /// `Validate` refuses an empty correlation id and a failure with no error.
 #[test]
 fn Fn() {
@@ -23,3 +21,5 @@ fn Fn() {
 
 	assert!(Invalid2.Validate().is_err());
 }
+
+use super::super::Struct;

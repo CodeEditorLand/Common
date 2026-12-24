@@ -1,8 +1,5 @@
 //! # Debug::DTO::Adapter::DebugAdapterExecutable: An executable debug adapter descriptor
 
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
-
 /// An executable debug adapter descriptor.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
@@ -19,3 +16,6 @@ pub struct Struct {
 	/// The adapter's working directory.
 	pub CWD:Option<String>,
 }
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;

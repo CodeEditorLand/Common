@@ -1,11 +1,5 @@
 //! # Transport::Response::Error::WithDetail: Struct method
 
-use std::collections::HashMap;
-use serde::{Deserialize, Serialize};
-use crate::Transport::Strategy::Code;
-
-use super::Struct;
-
 impl Struct {
 	/// Adds a detail key-value pair to the error.
 	pub fn WithDetail(
@@ -20,3 +14,9 @@ impl Struct {
 	self
 	}
 }
+
+use std::collections::HashMap;
+use serde::{Deserialize, Serialize};
+use crate::Transport::Strategy::Code;
+
+use super::Struct;

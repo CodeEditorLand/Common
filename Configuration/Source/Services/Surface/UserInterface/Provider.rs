@@ -27,21 +27,6 @@
 //! - `ShowMessage` takes its options as an opaque `Value`, not
 //!   `Message::Struct` (mechanism: the parameter type).
 
-use std::path::PathBuf;
-
-use async_trait::async_trait;
-use serde_json::Value;
-
-use super::DTO::{
-	InputBox,
-	OpenDialog,
-	QuickPick,
-	QuickPickItem,
-	SaveDialog,
-	Severity,
-};
-use crate::{Environment, Error::Common};
-
 /// The modal-interaction contract for an environment component: messages,
 /// dialogs, quick pick lists and input boxes.
 ///
@@ -131,3 +116,18 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		Options:Option<InputBox::Struct>,
 	) -> Result<Option<String>, Common::Enum>;
 }
+
+use std::path::PathBuf;
+
+use async_trait::async_trait;
+use serde_json::Value;
+
+use super::DTO::{
+	InputBox,
+	OpenDialog,
+	QuickPick,
+	QuickPickItem,
+	SaveDialog,
+	Severity,
+};
+use crate::{Environment, Error::Common};

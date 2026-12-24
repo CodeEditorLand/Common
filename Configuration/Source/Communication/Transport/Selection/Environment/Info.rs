@@ -10,8 +10,6 @@
 //!
 //! - Does not detect the environment; the caller supplies the fields.
 
-use crate::Transport::Environment::{BrowserCapabilities, Platform};
-
 /// Environment information for transport selection.
 #[derive(Debug, Clone)]
 pub struct Struct {
@@ -29,3 +27,5 @@ pub struct Struct {
 }
 
 mod New;
+
+use crate::Transport::Environment::{BrowserCapabilities, Platform};

@@ -15,11 +15,6 @@
 //! - Does not validate the identifier, label, URI or handle: the SCM provider
 //!   owns creation validation.
 
-use serde::{Deserialize, Serialize};
-use url::Url;
-
-use crate::Utility::URLSerializationHelper;
-
 /// The metadata of a provider being created.
 #[derive(Serialize, Deserialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
@@ -50,3 +45,8 @@ pub struct Struct {
 	#[serde(default, skip_serializing_if = "Option::is_none")]
 	pub Handle:Option<u32>,
 }
+
+use serde::{Deserialize, Serialize};
+use url::Url;
+
+use crate::Utility::URLSerializationHelper;

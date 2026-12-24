@@ -1,11 +1,5 @@
 //! # Transport::Selector::Rank::CalculateScore: calculates a suitability score for a transport given the context
 
-use crate::Transport::{
-	Context,
-	Environment::PerformanceLevel,
-	Type,
-};
-
 impl super::super::Struct {
 	/// Calculates a suitability score for a transport given the context.
 	pub(super) fn CalculateScore(
@@ -89,3 +83,9 @@ impl super::super::Struct {
 		Score
 	}
 }
+
+use crate::Transport::{
+	Context,
+	Environment::PerformanceLevel,
+	Type,
+};

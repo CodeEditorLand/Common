@@ -1,8 +1,5 @@
 //! # Testing::DTO::Item::TestCoverageCount: TestCoverageCount
 
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
-
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
@@ -12,3 +9,6 @@ pub struct Struct {
 	/// The total count.
 	pub Total:u32,
 }
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;

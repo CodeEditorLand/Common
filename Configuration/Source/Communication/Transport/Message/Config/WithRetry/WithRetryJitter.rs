@@ -1,11 +1,5 @@
 //! # Transport::Config::WithRetryJitter: Struct method
 
-use std::{collections::HashMap, time::Duration};
-use serde::{Deserialize, Serialize};
-use crate::Transport::Type;
-
-use super::super::Struct;
-
 impl Struct {
 	/// Enables or disables retry jitter.
 	pub fn WithRetryJitter(mut self, Enabled:bool) -> Self {
@@ -14,3 +8,9 @@ impl Struct {
 	self
 	}
 }
+
+use std::{collections::HashMap, time::Duration};
+use serde::{Deserialize, Serialize};
+use crate::Transport::Type;
+
+use super::super::Struct;

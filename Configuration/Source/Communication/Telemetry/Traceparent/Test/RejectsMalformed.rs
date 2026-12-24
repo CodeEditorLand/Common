@@ -1,7 +1,5 @@
 //! # Telemetry::Traceparent::Test::RejectsMalformed: empty, non-numeric, short and version-01 headers are rejected
 
-use super::super::Parse;
-
 /// Empty, non-numeric, short and version-`01` headers are rejected.
 #[test]
 fn Fn() {
@@ -16,3 +14,5 @@ fn Fn() {
 			.is_none()
 	);
 }
+
+use super::super::Parse;

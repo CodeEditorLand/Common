@@ -13,11 +13,6 @@
 //! - Does not perform the `stat` or follow symbolic links; `Reader::Trait` owns
 //!   the operation and its error.
 
-use std::{path::PathBuf, sync::Arc};
-
-use crate::FileSystem::{DTO::Stat, Reader};
-use crate::{Effect::Action, Error::Common};
-
 /// Builds an effect that reads metadata for `Path` through `Reader::Trait`.
 ///
 /// # Errors
@@ -33,3 +28,8 @@ pub fn Fn(
 		Box::pin(async move { Reader.StatFile(&PathClone).await })
 	}))
 }
+
+use std::{path::PathBuf, sync::Arc};
+
+use crate::FileSystem::{DTO::Stat, Reader};
+use crate::{Effect::Action, Error::Common};

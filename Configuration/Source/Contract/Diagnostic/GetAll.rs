@@ -15,13 +15,6 @@
 //!   owns the encoding.
 //! - Does not validate `ResourceURIFilterOption`; the manager decodes it.
 
-use std::sync::Arc;
-
-use serde_json::Value;
-
-use super::Manager;
-use crate::{Effect::Action, Error::Common};
-
 /// Creates an effect that, when executed, will retrieve all diagnostics
 /// currently managed by the host, with an option to filter for a specific
 /// resource URI.
@@ -44,3 +37,10 @@ pub fn Fn(
 		Box::pin(async move { Capability.GetAllDiagnostics(FilterClone).await })
 	}))
 }
+
+use std::sync::Arc;
+
+use serde_json::Value;
+
+use super::Manager;
+use crate::{Effect::Action, Error::Common};

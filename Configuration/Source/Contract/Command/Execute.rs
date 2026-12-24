@@ -17,13 +17,6 @@
 //! - Does not check that `CommandIdentifier` is registered; the host's
 //!   `ExecuteCommand` reports an unknown command as `Common::Enum`.
 
-use std::sync::Arc;
-
-use serde_json::Value;
-
-use super::Executor;
-use crate::{Effect::Action, Error::Common};
-
 /// Creates an effect that runs the registered command named by
 /// `CommandIdentifier` (e.g. "FileSystem.ReadFile") with `Argument` and
 /// resolves with the command's return value.
@@ -47,3 +40,10 @@ pub fn Fn(
 		})
 	}))
 }
+
+use std::sync::Arc;
+
+use serde_json::Value;
+
+use super::Executor;
+use crate::{Effect::Action, Error::Common};

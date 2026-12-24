@@ -1,8 +1,5 @@
 //! # Common::Test::Surface::Identity_Classifies_Known_Families: surface test
 
-use Common::Surface::Identity::{Build, Classify, Kind};
-use Common::Surface::Path::{Build as PathBuild, Extract, Roots};
-
 #[test]
 fn Fn() {
 	assert_eq!(
@@ -31,3 +28,6 @@ fn Fn() {
 
 	assert_eq!(Classify::Classify::Fn("Other/fetchTasks"), Kind::Enum::Other);
 }
+
+use Common::Surface::Identity::{Build, Classify, Kind};
+use Common::Surface::Path::{Build as PathBuild, Extract, Roots};

@@ -1,8 +1,5 @@
 //! # Tasks::DTO::Option::TaskScope: The scope a task applies to
 
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
-
 /// The scope a task applies to.
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[repr(u8)]
@@ -16,3 +13,6 @@ pub enum Enum {
 	/// The task is available in a specific folder.
 	Folder = 3,
 }
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;

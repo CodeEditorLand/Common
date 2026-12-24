@@ -1,7 +1,5 @@
 //! # Transport::Manifest::Lookup::Record::Filter::EntriesForChannel: entries bound to a channel id
 
-use crate::Transport::Manifest::Entry::Entry;
-
 impl super::super::Struct {
 	/// Entries bound to a channel id, in declaration order.
 	pub fn EntriesForChannel(&self, Channel:&str) -> Vec<&Entry> {
@@ -13,3 +11,5 @@ impl super::super::Struct {
 			.collect()
 	}
 }
+
+use crate::Transport::Manifest::Entry::Entry;

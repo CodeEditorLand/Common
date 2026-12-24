@@ -16,9 +16,6 @@
 //!   `URIComponents` and `SourceControlResourceDecorations` shapes); this file
 //!   does not model their fields.
 
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
-
 /// One resource under source control.
 #[derive(Serialize, Deserialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
@@ -37,3 +34,6 @@ pub struct Struct {
 	/// Serialized `SourceControlResourceDecorations`.
 	pub Decorations:Value,
 }
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;

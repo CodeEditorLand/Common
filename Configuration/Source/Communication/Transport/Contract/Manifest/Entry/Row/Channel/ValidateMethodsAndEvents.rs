@@ -1,8 +1,5 @@
 //! # Transport::Manifest::Entry::Row::Channel::ValidateMethodsAndEvents: Kind and the method/event lists must agree
 
-use crate::Transport::Manifest::Validate::CheckUnique;
-use super::super::super::Vocabulary::ChannelKind::Enum as ChannelKind;
-
 impl super::Struct {
 	/// `Kind` and the method/event lists must agree.
 	pub(super) fn ValidateMethodsAndEvents(&self) -> Result<(), String> {
@@ -65,3 +62,6 @@ impl super::Struct {
 		Ok(())
 	}
 }
+
+use crate::Transport::Manifest::Validate::CheckUnique;
+use super::super::super::Vocabulary::ChannelKind::Enum as ChannelKind;

@@ -1,12 +1,5 @@
 //! # Transport::Response::Failure: Struct method
 
-use std::collections::HashMap;
-use serde::{Deserialize, Serialize};
-use crate::Transport::{Correlation, Strategy, Timestamp};
-use crate::Transport::Timestamp::Generator::Trait as _;
-
-use super::super::{Error, Struct};
-
 impl Struct {
 	/// Creates a new error response with the given correlation ID and error.
 	pub fn Failure(
@@ -31,3 +24,10 @@ impl Struct {
 	}
 	}
 }
+
+use std::collections::HashMap;
+use serde::{Deserialize, Serialize};
+use crate::Transport::{Correlation, Strategy, Timestamp};
+use crate::Transport::Timestamp::Generator::Trait as _;
+
+use super::super::{Error, Struct};

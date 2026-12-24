@@ -20,8 +20,6 @@
 //! Because: `Action::Struct` is replayable and clones captured arguments on
 //! every `Apply`; a request executed once can move them instead.
 
-use std::{future::Future, pin::Pin};
-
 /// A one-shot asynchronous operation.
 pub struct Struct<TCapability, TError, TOutput> {
 	/// The wrapped function. `None` only after `Execute` has taken it.
@@ -48,3 +46,5 @@ mod Execute;
 /// payloads rather than cloning them.
 #[cfg(test)]
 mod Test;
+
+use std::{future::Future, pin::Pin};

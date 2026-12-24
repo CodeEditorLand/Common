@@ -15,12 +15,6 @@
 //!   `Recursive`, `Overwrite`, `Create` and `UseTrash` are honoured;
 //!   implementations own them.
 
-use std::path::PathBuf;
-
-use async_trait::async_trait;
-
-use crate::{Environment, Error::Common};
-
 /// An abstract service contract for an environment component that can perform
 /// write and modification filesystem operations.
 ///
@@ -113,3 +107,9 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	/// already exists.
 	async fn CreateFile(&self, Path:&PathBuf) -> Result<(), Common::Enum>;
 }
+
+use std::path::PathBuf;
+
+use async_trait::async_trait;
+
+use crate::{Environment, Error::Common};

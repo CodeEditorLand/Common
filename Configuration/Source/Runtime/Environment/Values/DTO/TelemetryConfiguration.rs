@@ -1,7 +1,5 @@
 //! # Environment::Values::DTO::TelemetryConfiguration: The telemetry configuration the extension host exposes
 
-use serde::{Deserialize, Serialize};
-
 /// The telemetry configuration the extension host exposes.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
@@ -12,3 +10,5 @@ pub struct Struct {
 	/// Whether the telemetry configuration is user-controlled.
 	pub IsUserControlled:bool,
 }
+
+use serde::{Deserialize, Serialize};

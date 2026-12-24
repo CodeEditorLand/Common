@@ -1,7 +1,5 @@
 //! # Authentication::DTO::Session::AuthenticationSessionChangeEvent: The sessions added, removed and changed by one authentication event
 
-use serde::{Deserialize, Serialize};
-
 /// The sessions added, removed and changed by one authentication event.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
@@ -18,3 +16,5 @@ pub struct Struct {
 	/// The sessions whose state changed.
 	pub Changed:Vec<super::AuthenticationSession::Struct>,
 }
+
+use serde::{Deserialize, Serialize};

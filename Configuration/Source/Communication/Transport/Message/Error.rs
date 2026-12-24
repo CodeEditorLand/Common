@@ -23,9 +23,6 @@
 //! - Nothing at this level: it is the error value itself; `Display`/`Error`
 //!   expose it and transports return it from every fallible operation.
 
-use std::fmt;
-use crate::Transport::Strategy::Code;
-
 /// Unified transport error.
 #[derive(Debug)]
 pub struct Struct {
@@ -73,3 +70,6 @@ pub mod With;
 /// Error construction, context and rendering tests.
 #[cfg(test)]
 mod Test;
+
+use std::fmt;
+use crate::Transport::Strategy::Code;

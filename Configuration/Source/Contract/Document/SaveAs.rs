@@ -14,13 +14,6 @@
 //!   `Provider::Trait` owns the prompt and a cancelled save returns `None`.
 //! - Propagates `Common::Enum` from `SaveDocumentAs` unchanged.
 
-use std::sync::Arc;
-
-use url::Url;
-
-use super::Provider;
-use crate::{Effect::Action, Error::Common};
-
 /// Creates an effect that, when executed, will save a document to a new
 /// location.
 ///
@@ -48,3 +41,10 @@ pub fn Fn(
 		})
 	}))
 }
+
+use std::sync::Arc;
+
+use url::Url;
+
+use super::Provider;
+use crate::{Effect::Action, Error::Common};

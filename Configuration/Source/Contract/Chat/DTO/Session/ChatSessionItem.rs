@@ -1,8 +1,5 @@
 //! # Chat::DTO::Session::ChatSessionItem: One chat session item in the session list
 
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
-
 /// One chat session item in the session list.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
@@ -19,3 +16,6 @@ pub struct Struct {
 	/// The session's optional description.
 	pub Description:Option<String>,
 }
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;

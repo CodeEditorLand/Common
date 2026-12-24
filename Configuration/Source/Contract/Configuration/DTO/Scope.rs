@@ -18,8 +18,6 @@
 //!   representation is the variant name.
 //! - Does not resolve a value: `Configuration::Provider` owns precedence.
 
-use serde::{Deserialize, Serialize};
-
 pub mod Mapping {
 	//! # Configuration::DTO::Scope::Mapping: one missing member shifts every value
 	//!
@@ -41,8 +39,6 @@ pub mod Mapping {
 	//!
 	//! - Does not validate a raw discriminant beyond the arms it names; an
 	//!   unlisted value is `None`.
-
-	use super::Enum;
 
 	/// VS Code's internal `ConfigurationScope` discriminants.
 	pub mod Internal {
@@ -109,8 +105,6 @@ pub mod Mapping {
 	/// Proves every Common scope maps to its internal number and back, and
 	/// that raw `3` is refused.
 	mod Test {
-		use super::{FromInternal, Internal, ToInternal};
-		use crate::Configuration::DTO::Scope::Enum;
 
 		/// Every Common scope shifts by one after `Machine`, because the
 		/// internal enum inserts `ApplicationMachine` at `3`.
@@ -155,7 +149,12 @@ pub mod Mapping {
 				assert_eq!(FromInternal(ToInternal(Value)), Some(Value));
 			}
 		}
+
+		use super::{FromInternal, Internal, ToInternal};
+		use crate::Configuration::DTO::Scope::Enum;
 	}
+
+	use super::Enum;
 }
 
 /// An enum that describes the scope of a configuration value, as typically
@@ -191,3 +190,5 @@ pub enum Enum {
 	/// settings.
 	MachineOverridable = 6,
 }
+
+use serde::{Deserialize, Serialize};

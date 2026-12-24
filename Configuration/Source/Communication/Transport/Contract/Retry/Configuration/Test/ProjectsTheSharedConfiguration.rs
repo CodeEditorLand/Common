@@ -1,10 +1,5 @@
 //! # Transport::Retry::Configuration::Test::ProjectsTheSharedConfiguration: the shared configuration is the authority
 
-use std::time::Duration;
-
-use super::super::Struct;
-use crate::Transport::Config;
-
 /// The shared configuration is the authority; this view must not restate a
 /// different number.
 #[test]
@@ -25,3 +20,8 @@ fn Fn() {
 
 	assert!(!View.JitterEnabled);
 }
+
+use std::time::Duration;
+
+use super::super::Struct;
+use crate::Transport::Config;

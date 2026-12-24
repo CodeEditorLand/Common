@@ -1,7 +1,5 @@
 //! # Environment::Values::DTO::LogLevel: The extension host log level
 
-use serde::{Deserialize, Serialize};
-
 /// The extension host log level.
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[repr(u8)]
@@ -24,3 +22,5 @@ pub enum Enum {
 	/// Error logging.
 	Error = 5,
 }
+
+use serde::{Deserialize, Serialize};

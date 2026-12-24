@@ -10,10 +10,6 @@
 //! - Nothing at this level: serializable data struct; the applier owns range
 //!   validation.
 
-use serde::{Deserialize, Serialize};
-
-use super::Range;
-
 /// A serializable struct representing a text edit, analogous to
 /// `vscode.TextEdit`. It is the fundamental building block for formatting edits
 /// and workspace edits.
@@ -26,3 +22,7 @@ pub struct Struct {
 	/// The new text to be inserted.
 	pub NewText:String,
 }
+
+use serde::{Deserialize, Serialize};
+
+use super::Range;

@@ -17,8 +17,6 @@
 //! - Availability is a compile-time target decision, not a runtime probe.
 //! - `DetectEnvironment` never inspects the actual host beyond `cfg`.
 
-use crate::Transport::Type::{Detector, Detector::Trait as _, Enum};
-
 /// Default transport detector using environment detection.
 pub struct Struct;
 
@@ -26,4 +24,4 @@ mod DetectEnvironment;
 mod ImplTrait;
 mod ListAvailable;
 
-
+use crate::Transport::Type::{Detector, Detector::Trait as _, Enum};

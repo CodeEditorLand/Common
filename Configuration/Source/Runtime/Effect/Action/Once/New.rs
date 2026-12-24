@@ -1,7 +1,5 @@
 //! # Effect::Action::Once::New: creates a one-shot action from a function that consumes its arguments
 
-use std::{future::Future, pin::Pin};
-
 impl<TCapability, TError, TOutput> super::Struct<TCapability, TError, TOutput> {
 	/// Creates a one-shot action from a function that consumes its
 	/// arguments.
@@ -19,3 +17,5 @@ impl<TCapability, TError, TOutput> super::Struct<TCapability, TError, TOutput> {
 		Self { Function:Some(Function) }
 	}
 }
+
+use std::{future::Future, pin::Pin};

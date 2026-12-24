@@ -1,8 +1,5 @@
 //! # IPC::ChannelStub::Declared: Looks up the declared value for one stub method without executing it
 
-use serde_json::Value;
-use crate::Error::Common;
-
 /// Looks up the declared value for one stub method without executing it.
 ///
 /// Returns the declared JSON value verbatim (including `{"__Stub":...}`
@@ -31,3 +28,6 @@ pub fn Fn(Channel:&str, Method:&str) -> Result<Value, Common::Enum> {
 		}
 	})
 }
+
+use serde_json::Value;
+use crate::Error::Common;

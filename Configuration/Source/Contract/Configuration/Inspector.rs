@@ -17,11 +17,6 @@
 //! - Does not resolve precedence itself: implementations own the merge and the
 //!   settings-editor display; the `Option` type only expresses absence.
 
-use async_trait::async_trait;
-
-use super::DTO::{InspectResult, Overrides};
-use crate::{Environment, Error::Common};
-
 /// An abstract service contract for an environment component that can inspect
 /// a configuration key to provide details about its value in all relevant
 /// scopes (e.g., default, user, workspace) and its final effective value.
@@ -56,3 +51,8 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		Overrides:Overrides::Struct,
 	) -> Result<Option<InspectResult::Struct>, Common::Enum>;
 }
+
+use async_trait::async_trait;
+
+use super::DTO::{InspectResult, Overrides};
+use crate::{Environment, Error::Common};

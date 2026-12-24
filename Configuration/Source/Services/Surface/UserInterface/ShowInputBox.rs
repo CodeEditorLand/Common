@@ -16,11 +16,6 @@
 //! - Does not execute the effect: the returned `Action::Struct` runs when the
 //!   caller applies it with a provider.
 
-use std::sync::Arc;
-
-use super::{DTO::InputBox, Provider};
-use crate::{Effect::Action, Error::Common};
-
 /// Builds an effect that shows an input box through `Provider::Trait` and
 /// resolves to the entered text, or `None` when cancelled.
 ///
@@ -40,3 +35,8 @@ pub fn Fn(
 		Box::pin(async move { Provider.ShowInputBox(OptionsClone).await })
 	}))
 }
+
+use std::sync::Arc;
+
+use super::{DTO::InputBox, Provider};
+use crate::{Effect::Action, Error::Common};

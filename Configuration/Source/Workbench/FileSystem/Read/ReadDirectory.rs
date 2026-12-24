@@ -14,11 +14,6 @@
 //! - Does not order, filter or recurse into entries; `Reader::Trait` owns the
 //!   operation and its error.
 
-use std::{path::PathBuf, sync::Arc};
-
-use crate::FileSystem::{DTO::Type, Reader};
-use crate::{Effect::Action, Error::Common};
-
 /// Builds an effect that reads the entries of the directory at `Path` through
 /// `Reader::Trait`.
 ///
@@ -39,3 +34,8 @@ pub fn Fn(
 		Box::pin(async move { Reader.ReadDirectory(&PathClone).await })
 	}))
 }
+
+use std::{path::PathBuf, sync::Arc};
+
+use crate::FileSystem::{DTO::Type, Reader};
+use crate::{Effect::Action, Error::Common};

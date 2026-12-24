@@ -1,8 +1,5 @@
 //! # IPC::Channel::Test::WitnessDetectsADuplicate: a duplicate property is a mismatch
 
-use crate::IPC::TypeScriptRegistry::Compare::Outcome::Enum as Outcome;
-use crate::IPC::TypeScriptRegistry::Compare::Source::Fn as CompareSource;
-
 /// A duplicate property on either side is a mismatch, not a silent win for
 /// whichever occurrence is read last.
 #[test]
@@ -22,3 +19,6 @@ fn Fn() {
 		Other => panic!("expected drift, got {Other:?}"),
 	}
 }
+
+use crate::IPC::TypeScriptRegistry::Compare::Outcome::Enum as Outcome;
+use crate::IPC::TypeScriptRegistry::Compare::Source::Fn as CompareSource;

@@ -17,11 +17,6 @@
 //!   `CommandIdentifier` is unique; the host decides both.
 //! - Does not register a native Rust command; that registration is direct.
 
-use std::sync::Arc;
-
-use super::Executor;
-use crate::{Effect::Action, Error::Common};
-
 /// Creates an effect that registers the command named by `CommandIdentifier`
 /// (e.g. "MyExtension.DoSomething") as implemented in the sidecar named by
 /// `SideCarIdentifier`.
@@ -44,3 +39,8 @@ pub fn Fn(
 		})
 	}))
 }
+
+use std::sync::Arc;
+
+use super::Executor;
+use crate::{Effect::Action, Error::Common};

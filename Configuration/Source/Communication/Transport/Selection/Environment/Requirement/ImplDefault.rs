@@ -1,9 +1,5 @@
 //! # Transport::Environment::Requirement::Default: Struct implementation
 
-use crate::Transport::Environment::{PerformanceLevel, ReliabilityLevel};
-
-use super::Struct;
-
 impl Default for Struct {
 	fn default() -> Self {
 		Self {
@@ -21,3 +17,7 @@ impl Default for Struct {
 		}
 	}
 }
+
+use crate::Transport::Environment::{PerformanceLevel, ReliabilityLevel};
+
+use super::Struct;

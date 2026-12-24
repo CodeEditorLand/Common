@@ -1,8 +1,5 @@
 //! # Chat::DTO::Resource::ChatSlashCommand: A slash-command resource
 
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
-
 /// A slash-command resource.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
@@ -34,3 +31,6 @@ pub struct Struct {
 	/// Whether the command is shown as invocable.
 	pub UserInvocable:Option<bool>,
 }
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;

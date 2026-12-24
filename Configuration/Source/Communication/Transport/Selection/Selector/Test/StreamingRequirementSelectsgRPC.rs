@@ -1,9 +1,5 @@
 //! # Transport::Selector::Test::StreamingRequirementSelectsgRPC: with streaming required, admission excludes IPC before scoring
 
-use super::super::Struct;
-use super::Support::Native;
-use crate::Transport::Environment::Requirement;
-
 /// With streaming required, admission excludes IPC before scoring, so the
 /// only eligible candidate is gRPC.
 #[test]
@@ -19,3 +15,7 @@ fn Fn() {
 		"gRPC"
 	);
 }
+
+use super::super::Struct;
+use super::Support::Native;
+use crate::Transport::Environment::Requirement;

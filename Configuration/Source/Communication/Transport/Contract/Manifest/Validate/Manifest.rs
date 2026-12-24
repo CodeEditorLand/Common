@@ -1,9 +1,5 @@
 //! # Transport::Manifest::Validate::Manifest: validate the complete manifest
 
-use std::collections::HashSet;
-
-use crate::Transport::Manifest::Entry::{Channel, Entry};
-
 /// Validate the complete manifest: every entry and channel row, unique ids,
 /// and every entry `ChannelId` resolving to a channel row.
 pub fn Fn(Entries:&[Entry], Channels:&[Channel]) -> Result<(), String> {
@@ -27,3 +23,7 @@ pub fn Fn(Entries:&[Entry], Channels:&[Channel]) -> Result<(), String> {
 
 	Ok(())
 }
+
+use std::collections::HashSet;
+
+use crate::Transport::Manifest::Entry::{Channel, Entry};

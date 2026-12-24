@@ -17,9 +17,6 @@
 //! - `PortMapping` and `LocalResourceRoots` are opaque `Value`s; this file does
 //!   not model their shapes.
 
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
-
 /// The content and security options of a Webview.
 #[derive(Serialize, Deserialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
@@ -46,3 +43,6 @@ pub struct Struct {
 	#[serde(skip_serializing_if = "Option::is_none")]
 	pub LocalResourceRoots:Option<Value>,
 }
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;

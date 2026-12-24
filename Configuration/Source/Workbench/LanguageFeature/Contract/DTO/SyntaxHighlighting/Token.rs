@@ -6,8 +6,6 @@
 //!   the result's `ColorMap`, and `FontStyle` bitmask), fields serialised
 //!   `camelCase`.
 
-use serde::{Deserialize, Serialize};
-
 /// One colored run of characters.
 #[derive(
 	Serialize, Deserialize, Debug, Clone, Copy, Default, PartialEq, Eq,
@@ -23,3 +21,5 @@ pub struct Struct {
 	/// The font style bitmask (see `SyntaxHighlightingTokenFontStyle`).
 	pub FontStyle:u8,
 }
+
+use serde::{Deserialize, Serialize};

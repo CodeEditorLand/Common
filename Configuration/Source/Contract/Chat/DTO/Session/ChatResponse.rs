@@ -1,8 +1,5 @@
 //! # Chat::DTO::Session::ChatResponse: One chat response
 
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
-
 /// One chat response.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
@@ -13,3 +10,6 @@ pub struct Struct {
 	/// The response's metadata.
 	pub Metadata:Option<Value>,
 }
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;

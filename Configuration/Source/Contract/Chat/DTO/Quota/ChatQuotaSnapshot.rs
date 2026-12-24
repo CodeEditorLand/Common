@@ -1,8 +1,5 @@
 //! # Chat::DTO::Quota::ChatQuotaSnapshot: One category's quota snapshot
 
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
-
 /// One category's quota snapshot.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
@@ -28,3 +25,6 @@ pub struct Struct {
 	/// The remaining quota, when known.
 	pub QuotaRemaining:Option<f64>,
 }
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;

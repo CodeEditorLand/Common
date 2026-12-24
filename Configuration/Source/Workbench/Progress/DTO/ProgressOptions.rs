@@ -1,8 +1,5 @@
 //! # Progress::DTO::ProgressOptions: Options for a progress operation
 
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
-
 /// Options for a progress operation.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
@@ -19,3 +16,6 @@ pub struct Struct {
 	/// Extra location-specific options.
 	pub LocationOptions:Option<Value>,
 }
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;

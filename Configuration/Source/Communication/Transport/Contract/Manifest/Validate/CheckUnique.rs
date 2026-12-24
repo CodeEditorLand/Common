@@ -1,7 +1,5 @@
 //! # Transport::Manifest::Validate::CheckUnique: refuse duplicate names inside one method or event list
 
-use std::collections::HashSet;
-
 /// Refuse duplicate names inside one method or event list.
 pub(in crate::Communication::Transport::Contract::Manifest) fn Fn(
 	Label:&str,
@@ -20,3 +18,5 @@ pub(in crate::Communication::Transport::Contract::Manifest) fn Fn(
 
 	Ok(())
 }
+
+use std::collections::HashSet;

@@ -18,12 +18,6 @@
 //!   `UnregisterWatcher` is documented to resolve to `Ok(())`; the contract
 //!   does not enforce it.
 
-use std::path::PathBuf;
-
-use async_trait::async_trait;
-
-use crate::{Environment, Error::Common};
-
 /// An abstract service contract for registering and cancelling recursive
 /// filesystem watchers.
 #[async_trait]
@@ -70,3 +64,9 @@ pub mod Event;
 
 /// The kind of event a watcher observed.
 pub mod EventKind;
+
+use std::path::PathBuf;
+
+use async_trait::async_trait;
+
+use crate::{Environment, Error::Common};

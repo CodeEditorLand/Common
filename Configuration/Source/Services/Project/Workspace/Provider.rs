@@ -60,15 +60,6 @@
 //! Because: folders, trust state and configuration live in the host, so one
 //! contract answers every question and no caller re-derives the layout.
 
-use std::path::PathBuf;
-
-use async_trait::async_trait;
-use serde_json::Value;
-use url::Url;
-
-use super::DTO;
-use crate::{Environment, Error::Common};
-
 /// The workspace contract for an environment component: folders, name,
 /// configuration path, trust, file search and opening a file.
 ///
@@ -876,3 +867,12 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		})
 	}
 }
+
+use std::path::PathBuf;
+
+use async_trait::async_trait;
+use serde_json::Value;
+use url::Url;
+
+use super::DTO;
+use crate::{Environment, Error::Common};

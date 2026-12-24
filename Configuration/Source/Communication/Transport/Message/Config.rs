@@ -22,10 +22,6 @@
 //! - Jitter in `EffectiveRetryDelay` is derived from the system clock's
 //!   subsecond nanoseconds, not from a random source.
 
-use std::{collections::HashMap, time::Duration};
-use serde::{Deserialize, Serialize};
-use crate::Transport::Type;
-
 /// Global transport configuration.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Struct {
@@ -93,3 +89,7 @@ pub mod WithTransport;
 /// Transport configuration defaults, builder and retry-delay tests.
 #[cfg(test)]
 mod Test;
+
+use std::{collections::HashMap, time::Duration};
+use serde::{Deserialize, Serialize};
+use crate::Transport::Type;

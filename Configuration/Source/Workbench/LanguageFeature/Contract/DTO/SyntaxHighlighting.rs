@@ -18,8 +18,6 @@
 //! - Does not compute tokens or resolve the active theme: the host owns the
 //!   TextMate grammars and the colour map.
 
-use serde::{Deserialize, Serialize};
-
 /// The font style bits of one syntax-highlighting token.
 #[path = "SyntaxHighlighting/SyntaxHighlightingTokenFontStyle.rs"]
 pub mod SyntaxHighlightingTokenFontStyle;
@@ -38,3 +36,5 @@ pub struct Struct {
 	/// Maps a token foreground index to a CSS colour string.
 	pub ColorMap:Vec<String>,
 }
+
+use serde::{Deserialize, Serialize};

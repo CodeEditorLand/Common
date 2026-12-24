@@ -1,8 +1,5 @@
 //! # Tasks::DTO::Option::TaskPresentationOptions: Task terminal presentation options
 
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
-
 /// Execution::Task::Struct terminal presentation options.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
@@ -28,3 +25,6 @@ pub struct Struct {
 	/// Whether the task's output is shown in the terminal.
 	pub ShowReuseMessage:Option<bool>,
 }
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;

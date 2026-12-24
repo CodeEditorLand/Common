@@ -11,8 +11,6 @@
 //!
 //! - Does not enforce the constraints; the selection strategy owns enforcement.
 
-use crate::Transport::{Environment::{PerformanceLevel, ReliabilityLevel}, Type};
-
 /// Constraints a transport selection must respect.
 #[derive(Debug, Clone)]
 pub struct Struct {
@@ -30,3 +28,5 @@ pub struct Struct {
 }
 
 mod ImplDefault;
+
+use crate::Transport::{Environment::{PerformanceLevel, ReliabilityLevel}, Type};

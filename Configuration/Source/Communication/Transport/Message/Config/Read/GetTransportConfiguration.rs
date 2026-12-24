@@ -1,11 +1,5 @@
 //! # Transport::Config::GetTransportConfiguration: Struct method
 
-use std::{collections::HashMap, time::Duration};
-use serde::{Deserialize, Serialize};
-use crate::Transport::Type;
-
-use super::super::Struct;
-
 impl Struct {
 	/// Gets the transport-specific configuration for the given type, if any.
 	pub fn GetTransportConfiguration(
@@ -16,3 +10,9 @@ impl Struct {
 	self.TransportConfigurations.get(&TransportKind)
 	}
 }
+
+use std::{collections::HashMap, time::Duration};
+use serde::{Deserialize, Serialize};
+use crate::Transport::Type;
+
+use super::super::Struct;

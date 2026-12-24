@@ -1,8 +1,5 @@
 //! # Transport::Retry::Decision::Test::AnUnstartedMutationIsReplayable: a mutation that never reached the resource can be replayed safely
 
-use super::super::Decide::Fn as Decide;
-use super::super::{Commit, Effect, Enum};
-
 /// A mutation that never reached the resource can be replayed safely.
 #[test]
 fn Fn() {
@@ -11,3 +8,6 @@ fn Fn() {
 		Enum::Retry
 	);
 }
+
+use super::super::Decide::Fn as Decide;
+use super::super::{Commit, Effect, Enum};

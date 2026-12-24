@@ -1,9 +1,5 @@
 //! # FileSystem::DTO::Type::Bits::Test::IndividualFlags: Contains tests every bit for a normal flag
 
-use super::super::Directory::Const as Directory;
-use super::super::File::Const as File;
-use super::super::Struct;
-
 /// `Contains` tests every bit for a normal flag.
 #[test]
 fn Fn() {
@@ -21,3 +17,7 @@ fn Fn() {
 
 	assert!(!DirectoryEntry.IsFile());
 }
+
+use super::super::Directory::Const as Directory;
+use super::super::File::Const as File;
+use super::super::Struct;

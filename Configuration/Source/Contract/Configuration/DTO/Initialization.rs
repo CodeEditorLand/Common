@@ -16,9 +16,6 @@
 //! - Does not merge or validate the layers: it is a data struct and the sidecar
 //!   consumes it read-only.
 
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
-
 /// A serializable struct that represents the initial configuration data
 /// structure.
 /// This DTO is typically sent from the main application (`Mountain`) to a
@@ -57,3 +54,6 @@ pub struct Struct {
 	#[serde(skip_serializing_if = "Option::is_none")]
 	pub ConfigurationScopes:Option<Vec<(String, Value)>>,
 }
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;

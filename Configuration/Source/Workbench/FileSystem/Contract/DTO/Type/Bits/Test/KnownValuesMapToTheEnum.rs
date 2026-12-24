@@ -1,12 +1,5 @@
 //! # FileSystem::DTO::Type::Bits::Test::KnownValuesMapToTheEnum: each elementary value maps to its named variant
 
-use super::super::Directory::Const as Directory;
-use super::super::File::Const as File;
-use super::super::Struct;
-use super::super::SymbolicLink::Const as SymbolicLink;
-use super::super::Unknown::Const as Unknown;
-use crate::FileSystem::DTO::Type::Enum;
-
 /// Each elementary value maps to its named variant.
 #[test]
 fn Fn() {
@@ -21,3 +14,10 @@ fn Fn() {
 		Some(Enum::SymbolicLink)
 	);
 }
+
+use super::super::Directory::Const as Directory;
+use super::super::File::Const as File;
+use super::super::Struct;
+use super::super::SymbolicLink::Const as SymbolicLink;
+use super::super::Unknown::Const as Unknown;
+use crate::FileSystem::DTO::Type::Enum;

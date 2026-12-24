@@ -1,8 +1,5 @@
 //! # Transport::Manifest::Entry::Row::Channel::Validate: validate this channel row's own fields
 
-use crate::Transport::Manifest::Validate::CheckIdentifier;
-use super::super::super::Vocabulary::Wire::Enum as Wire;
-
 impl super::Struct {
 	/// Validate this channel row's own fields.
 	///
@@ -37,3 +34,6 @@ impl super::Struct {
 		Ok(())
 	}
 }
+
+use crate::Transport::Manifest::Validate::CheckIdentifier;
+use super::super::super::Vocabulary::Wire::Enum as Wire;

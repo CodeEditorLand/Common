@@ -1,13 +1,5 @@
 //! # Transport::Selector::Admission::Test::CrossNetworkExcludesIPC: cross-network requirement excludes local-only IPC
 
-use super::super::Decide::Fn as Decide;
-use super::super::Enum;
-use super::Support::Native;
-use crate::Transport::{
-	Environment::{Constraints, Requirement},
-	Type,
-};
-
 /// Cross-network requirement excludes local-only IPC.
 #[test]
 fn Fn() {
@@ -25,3 +17,11 @@ fn Fn() {
 
 	assert_eq!(Decide(Type::Enum::gRPC, &Context), Enum::Eligible);
 }
+
+use super::super::Decide::Fn as Decide;
+use super::super::Enum;
+use super::Support::Native;
+use crate::Transport::{
+	Environment::{Constraints, Requirement},
+	Type,
+};

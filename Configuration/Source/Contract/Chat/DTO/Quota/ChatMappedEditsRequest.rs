@@ -1,8 +1,5 @@
 //! # Chat::DTO::Quota::ChatMappedEditsRequest: One mapped-edits request
 
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
-
 /// One mapped-edits request.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
@@ -23,3 +20,6 @@ pub struct Struct {
 	/// The chat session identifier, when any.
 	pub ChatSessionID:Option<String>,
 }
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;

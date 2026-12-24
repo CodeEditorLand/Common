@@ -1,8 +1,5 @@
 //! # Debug::DTO::Inspect::DebugVariable: One debug variable
 
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
-
 /// One debug variable.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
@@ -19,3 +16,6 @@ pub struct Struct {
 	/// The variable's variables reference, when it is expandable.
 	pub VariablesReference:Option<u32>,
 }
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;

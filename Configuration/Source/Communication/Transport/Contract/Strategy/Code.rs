@@ -18,8 +18,6 @@
 //!   failure may be replayed.
 //! - The recommended delay is a constant hint, not a computed backoff.
 
-use serde::{Deserialize, Serialize};
-
 /// Transport-specific error codes.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[repr(u16)]
@@ -73,3 +71,4 @@ pub enum Enum {
 mod IsRetryable;
 mod RecommendedRetryDelayMilliseconds;
 
+use serde::{Deserialize, Serialize};

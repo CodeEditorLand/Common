@@ -1,10 +1,5 @@
 //! # Workspace::DTO::Match::TextMatch: One matching line with its preview, column ranges and context lines
 
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
-use url::Url;
-use crate::Utility::URLSerializationHelper;
-
 /// One matching line with its preview, column ranges and context lines.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
@@ -30,3 +25,8 @@ pub struct Struct {
 	#[serde(default, skip_serializing_if = "Vec::is_empty")]
 	pub ContextAfter:Vec<String>,
 }
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;
+use url::Url;
+use crate::Utility::URLSerializationHelper;

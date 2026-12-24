@@ -1,7 +1,5 @@
 //! # Effect::Action::Once::Test::ExecutesOnce: executing a one-shot action returns the wrapped function's result
 
-use super::super::Struct;
-
 /// Executing a one-shot action returns the wrapped function's result.
 #[test]
 fn Fn() {
@@ -15,3 +13,5 @@ fn Fn() {
 		Ok(42)
 	);
 }
+
+use super::super::Struct;

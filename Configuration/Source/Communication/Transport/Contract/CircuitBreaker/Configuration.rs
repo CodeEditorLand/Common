@@ -14,8 +14,6 @@
 //!   after the timeout) and `SuccessThreshold` (probes needed to close); it
 //!   has no background timer and evaluates the timeout at call time.
 
-use std::time::Duration;
-
 /// Configuration for the circuit breaker.
 #[derive(Debug, Clone)]
 pub struct Struct {
@@ -40,3 +38,5 @@ mod ImplFromConfigStructRef;
 /// Breaker threshold and state-machine tests.
 #[cfg(test)]
 mod Test;
+
+use std::time::Duration;

@@ -1,8 +1,5 @@
 //! # Chat::DTO::Session::ChatSessionStatus: The status of a chat session
 
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
-
 /// The status of a chat session.
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[repr(u8)]
@@ -19,3 +16,6 @@ pub enum Enum {
 	/// The session needs input.
 	NeedsInput = 3,
 }
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;

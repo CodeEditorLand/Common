@@ -1,7 +1,5 @@
 //! # Common::Boundary::Check: hard boundary gate
 
-use std::path::Path;
-
 /// Hard boundary gate refusing as `<Name>_boundary refused: <detail>`.
 pub mod Named;
 
@@ -13,3 +11,5 @@ pub mod Named;
 pub fn Fn(Root:&Path) -> Result<String, String> {
 	Named::Fn(Root, "common", true)
 }
+
+use std::path::Path;

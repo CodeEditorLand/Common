@@ -17,13 +17,6 @@
 //! - The provider also receives `TimeoutMilliseconds`; whichever deadline fires
 //!   first wins, and both map to `Common::Enum::IPCError`.
 
-use std::sync::Arc;
-
-use serde_json::Value;
-
-use super::Provider;
-use crate::{Effect::Action, Error::Common};
-
 /// Builds an effect that sends a request to `SideCarIdentifier` and resolves
 /// with the response through `Provider::Trait`.
 ///
@@ -81,3 +74,10 @@ pub fn Fn(
 		})
 	}))
 }
+
+use std::sync::Arc;
+
+use serde_json::Value;
+
+use super::Provider;
+use crate::{Effect::Action, Error::Common};

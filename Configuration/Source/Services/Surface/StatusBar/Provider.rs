@@ -23,12 +23,6 @@
 //!   spelling.
 //! - The tooltip is an opaque optional `Value` (an `IMarkdownStringDTO`).
 
-use async_trait::async_trait;
-use serde_json::Value;
-
-use super::DTO::Struct;
-use crate::{Environment, Error::Common};
-
 /// An abstract service contract for an environment component that can manage
 /// the state and rendering of status bar entries and temporary messages.
 ///
@@ -113,3 +107,9 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		EntryIdentifier:String,
 	) -> Result<Option<Value>, Common::Enum>;
 }
+
+use async_trait::async_trait;
+use serde_json::Value;
+
+use super::DTO::Struct;
+use crate::{Environment, Error::Common};

@@ -1,7 +1,5 @@
 //! # Probe::ToolInstall::Shape::Kind: Kind
 
-use std::path::PathBuf;
-
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 /// How a row's `Path` is anchored.
 pub enum Enum {
@@ -28,3 +26,5 @@ pub enum Enum {
 	/// `Path` is relative to the executable's directory.
 	ExecutableRelative,
 }
+
+use std::path::PathBuf;

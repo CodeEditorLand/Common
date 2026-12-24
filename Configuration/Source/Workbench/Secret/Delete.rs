@@ -15,11 +15,6 @@
 //! - Does not report whether the key existed: `DeleteSecret` resolves to `()`
 //!   either way (mechanism: return type).
 
-use std::sync::Arc;
-
-use super::Provider;
-use crate::{Effect::Action, Error::Common};
-
 /// Creates an effect that, when executed, will delete a secret from the host's
 /// secure storage (e.g., OS keychain).
 ///
@@ -44,3 +39,8 @@ pub fn Fn(
 		})
 	}))
 }
+
+use std::sync::Arc;
+
+use super::Provider;
+use crate::{Effect::Action, Error::Common};

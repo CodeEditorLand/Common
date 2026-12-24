@@ -1,9 +1,5 @@
 //! # FileSystem::DTO::Type::Bits::Test::SerdeIsNumeric: the wire value is a number, not a named variant
 
-use super::super::Directory::Const as Directory;
-use super::super::Struct;
-use super::super::SymbolicLink::Const as SymbolicLink;
-
 /// The wire value is a number, not a named variant: the field it
 /// mirrors is `Stat::Struct::FileType`, a raw `u8`.
 #[test]
@@ -17,3 +13,7 @@ fn Fn() {
 
 	assert_eq!(Decoded, Value);
 }
+
+use super::super::Directory::Const as Directory;
+use super::super::Struct;
+use super::super::SymbolicLink::Const as SymbolicLink;

@@ -27,11 +27,6 @@
 //! Because: a terminal is a native PTY owned by the host; one contract is the
 //! seam, so the UI never learns which PTY backend runs.
 
-use async_trait::async_trait;
-use serde_json::Value;
-
-use crate::{Environment, Error::Common};
-
 /// An abstract service contract for an environment component that can manage
 /// integrated terminal processes.
 ///
@@ -192,3 +187,8 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		})
 	}
 }
+
+use async_trait::async_trait;
+use serde_json::Value;
+
+use crate::{Environment, Error::Common};

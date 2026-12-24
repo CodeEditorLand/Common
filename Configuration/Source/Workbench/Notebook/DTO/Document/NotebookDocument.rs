@@ -1,8 +1,5 @@
 //! # Notebook::DTO::Document::NotebookDocument: One live notebook document
 
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
-
 /// One live notebook document.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
@@ -22,3 +19,6 @@ pub struct Struct {
 	/// The notebook's metadata.
 	pub Metadata:Option<Value>,
 }
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;

@@ -13,11 +13,6 @@
 //! - Does not create the directory or decide what `Recursive` means;
 //!   `Writer::Trait` owns the operation and its error.
 
-use std::{path::PathBuf, sync::Arc};
-
-use crate::FileSystem::Writer;
-use crate::{Effect::Action, Error::Common};
-
 /// Builds an effect that creates a directory at `Path` through `Writer::Trait`.
 ///
 /// # Errors
@@ -37,3 +32,8 @@ pub fn Fn(
 		)
 	}))
 }
+
+use std::{path::PathBuf, sync::Arc};
+
+use crate::FileSystem::Writer;
+use crate::{Effect::Action, Error::Common};

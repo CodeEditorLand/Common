@@ -1,7 +1,5 @@
 //! # Telemetry::EmitOTLPSpan::Endpoint::Test::KeepsAnExplicitPath: an explicit path is kept beside the host
 
-use super::super::Parse::Fn as Parse;
-
 /// An explicit `/v1/traces` path is kept beside the host.
 #[test]
 fn Fn() {
@@ -11,3 +9,5 @@ fn Fn() {
 
 	assert_eq!(Parsed.Path, "/v1/traces");
 }
+
+use super::super::Parse::Fn as Parse;

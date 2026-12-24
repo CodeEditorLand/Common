@@ -1,11 +1,5 @@
 //! # Transport::Response::WithMetadataMap: Struct method
 
-use std::collections::HashMap;
-use serde::{Deserialize, Serialize};
-use crate::Transport::{Correlation, Strategy, Timestamp};
-
-use super::super::{Error, Struct};
-
 impl Struct {
 	/// Sets the entire metadata map.
 	pub fn WithMetadataMap(mut self, Metadata:HashMap<String, String>) -> Self {
@@ -14,3 +8,9 @@ impl Struct {
 	self
 	}
 }
+
+use std::collections::HashMap;
+use serde::{Deserialize, Serialize};
+use crate::Transport::{Correlation, Strategy, Timestamp};
+
+use super::super::{Error, Struct};

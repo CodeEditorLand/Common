@@ -13,8 +13,6 @@
 //! - Reads the process-cached configuration; an environment change after the
 //!   first read is ignored.
 
-use super::Cached;
-
 /// Returns `true` if the OTLP pipe is enabled (debug build + `Capture` +
 /// `Emit`).
 pub fn Fn() -> bool {
@@ -26,3 +24,5 @@ pub fn Fn() -> bool {
 
 	C.Capture && C.Emit
 }
+
+use super::Cached;

@@ -12,8 +12,6 @@
 //! - Does not enforce the requirements; the selection strategy owns
 //!   enforcement.
 
-use crate::Transport::Environment::{PerformanceLevel, ReliabilityLevel};
-
 /// Requirements a transport selection must satisfy.
 #[derive(Debug, Clone)]
 pub struct Struct {
@@ -37,3 +35,5 @@ pub struct Struct {
 }
 
 mod ImplDefault;
+
+use crate::Transport::Environment::{PerformanceLevel, ReliabilityLevel};

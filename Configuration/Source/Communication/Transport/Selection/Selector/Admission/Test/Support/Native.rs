@@ -1,11 +1,5 @@
 //! # Transport::Selector::Admission::Test::Support::Native: one native context with the given requirements and available kinds
 
-use crate::Transport::{
-	Context,
-	Environment::{Constraints, Info, Platform, Requirement},
-	Type,
-};
-
 /// One native context with the given requirements and available kinds.
 pub(crate) fn Fn(
 	Requirement:Requirement::Struct,
@@ -21,3 +15,9 @@ pub(crate) fn Fn(
 	)
 	.WithAvailableTransports(Available)
 }
+
+use crate::Transport::{
+	Context,
+	Environment::{Constraints, Info, Platform, Requirement},
+	Type,
+};

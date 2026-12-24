@@ -37,12 +37,6 @@
 //!   delivery is out-of-band through the Sky event channel and the extension
 //!   host proxies.
 
-use async_trait::async_trait;
-use serde_json::Value;
-use url::Url;
-
-use crate::{Environment, Error::Common};
-
 /// Data transfer objects for the debug surface.
 #[path = "Debug/DTO.rs"]
 pub mod DTO;
@@ -412,3 +406,9 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		})
 	}
 }
+
+use async_trait::async_trait;
+use serde_json::Value;
+use url::Url;
+
+use crate::{Environment, Error::Common};

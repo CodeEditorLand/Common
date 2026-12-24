@@ -1,11 +1,5 @@
 //! # Transport::Manifest::Entry::Row::Channel: one transport channel row
 
-use serde::{Deserialize, Serialize};
-
-use super::super::Policy::{Backpressure, Cancellation, Reconnect};
-use super::super::Reference::{ChannelId, HandlerRef, ProxyRef};
-use super::super::Vocabulary::{ChannelKind, Wire};
-
 /// One transport channel row.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Struct {
@@ -53,3 +47,9 @@ mod Validate;
 
 /// `Kind` and the method/event lists must agree.
 mod ValidateMethodsAndEvents;
+
+use serde::{Deserialize, Serialize};
+
+use super::super::Policy::{Backpressure, Cancellation, Reconnect};
+use super::super::Reference::{ChannelId, HandlerRef, ProxyRef};
+use super::super::Vocabulary::{ChannelKind, Wire};

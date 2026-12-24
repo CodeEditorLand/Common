@@ -1,13 +1,5 @@
 //! # Transport::Selector::Admission::Test::StreamingExcludesRequestResponseTransports: a required feature cannot be traded against a score
 
-use super::super::Decide::Fn as Decide;
-use super::super::Enum;
-use super::Support::Native;
-use crate::Transport::{
-	Environment::{Constraints, Requirement},
-	Type,
-};
-
 /// The witness case: a required feature cannot be traded against a
 /// score.
 #[test]
@@ -26,3 +18,11 @@ fn Fn() {
 
 	assert_eq!(Decide(Type::Enum::gRPC, &Context), Enum::Eligible);
 }
+
+use super::super::Decide::Fn as Decide;
+use super::super::Enum;
+use super::Support::Native;
+use crate::Transport::{
+	Environment::{Constraints, Requirement},
+	Type,
+};

@@ -18,10 +18,6 @@
 //! - Does not validate the options or run the dialog: the dialog provider owns
 //!   both.
 
-use serde::{Deserialize, Serialize};
-
-use super::Dialog;
-
 /// Options for an "Open" file dialog: the shared base, selection flags and the
 /// open-button label.
 #[derive(Serialize, Deserialize, Debug, Clone, Default)]
@@ -54,3 +50,7 @@ pub struct Struct {
 	#[serde(skip_serializing_if = "Option::is_none")]
 	pub Properties:Option<Vec<String>>,
 }
+
+use serde::{Deserialize, Serialize};
+
+use super::Dialog;

@@ -17,10 +17,6 @@
 //! Because: a workspace edit spans many files, so one applier owns the outcome
 //! for the whole batch.
 
-use async_trait::async_trait;
-
-use crate::{DTO, Environment, Error::Common};
-
 /// The contract for an environment component that applies a `WorkspaceEdit`.
 ///
 /// A `WorkspaceEdit` can include text edits to multiple files, as well as file
@@ -47,3 +43,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		EditDTO:DTO::Struct,
 	) -> Result<bool, Common::Enum>;
 }
+
+use async_trait::async_trait;
+
+use crate::{DTO, Environment, Error::Common};

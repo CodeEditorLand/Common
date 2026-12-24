@@ -1,10 +1,5 @@
 //! # Workspace::DTO::Match::TextSearchRequestOptions: The `search:textSearch` provider-request options wire shape
 
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
-use url::Url;
-use crate::Utility::URLSerializationHelper;
-
 /// The `search:textSearch` provider-request options wire shape.
 ///
 /// Distinct from the trait-level `TextSearchOptions::Struct`: this mirrors the
@@ -81,3 +76,8 @@ pub struct Struct {
 	#[serde(default, skip_serializing_if = "Option::is_none")]
 	pub Folders:Option<Vec<String>>,
 }
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;
+use url::Url;
+use crate::Utility::URLSerializationHelper;

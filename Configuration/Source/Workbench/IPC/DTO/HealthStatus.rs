@@ -26,8 +26,6 @@ pub mod SeverityLevel {
 	//!
 	//! - Carries no numeric weight; the health monitor owns the penalty table.
 
-	use serde::{Deserialize, Serialize};
-
 	/// Severity of a health issue, ordered from `Low` to `Critical`.
 	#[derive(
 		Debug,
@@ -53,4 +51,6 @@ pub mod SeverityLevel {
 		/// Highest severity.
 		Critical,
 	}
+
+	use serde::{Deserialize, Serialize};
 }

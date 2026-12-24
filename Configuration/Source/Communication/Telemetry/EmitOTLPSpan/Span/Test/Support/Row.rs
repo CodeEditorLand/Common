@@ -1,7 +1,5 @@
 //! # Telemetry::EmitOTLPSpan::Span::Test::Support::Row: the one span object inside a payload built for these tests
 
-use serde_json::Value;
-
 /// The one span object inside a payload built for these tests.
 pub(crate) fn Fn(Name:&str, Attributes:&[(&str, &str)]) -> Value {
 	let Body = super::super::super::Payload::Fn(
@@ -18,3 +16,5 @@ pub(crate) fn Fn(Name:&str, Attributes:&[(&str, &str)]) -> Value {
 
 	Eliminated["resourceSpans"][0]["scopeSpans"][0]["spans"][0].clone()
 }
+
+use serde_json::Value;

@@ -1,10 +1,5 @@
 //! # Window::DTO::Share::ShareProvider: One share provider's metadata
 
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
-use url::Url;
-use crate::Utility::URLSerializationHelper;
-
 /// One share provider's metadata.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
@@ -18,3 +13,8 @@ pub struct Struct {
 	/// The provider's ordering priority.
 	pub Priority:i32,
 }
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;
+use url::Url;
+use crate::Utility::URLSerializationHelper;

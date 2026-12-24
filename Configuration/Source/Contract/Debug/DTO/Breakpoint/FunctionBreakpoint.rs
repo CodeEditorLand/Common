@@ -1,8 +1,5 @@
 //! # Debug::DTO::Breakpoint::FunctionBreakpoint: A function breakpoint
 
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
-
 /// A function breakpoint.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
@@ -13,3 +10,6 @@ pub struct Struct {
 	/// The function name to break on.
 	pub FunctionName:String,
 }
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;

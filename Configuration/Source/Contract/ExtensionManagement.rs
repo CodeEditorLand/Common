@@ -23,11 +23,6 @@
 //!   implementations own them.
 //! - Does not guarantee scan order or that an unscanned extension is present.
 
-use async_trait::async_trait;
-use serde_json::Value;
-
-use crate::{Environment, Error::Common};
-
 /// An abstract service contract for an environment component that can discover,
 /// parse, and provide information about installed extensions.
 #[async_trait]
@@ -186,3 +181,8 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		})
 	}
 }
+
+use async_trait::async_trait;
+use serde_json::Value;
+
+use crate::{Environment, Error::Common};

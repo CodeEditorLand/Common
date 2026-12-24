@@ -1,10 +1,5 @@
 //! # Transport::Error::Connection: Struct method
 
-use std::fmt;
-use crate::Transport::Strategy::Code;
-
-use super::super::Struct;
-
 /// Convenience constructors for common transport errors.
 impl Struct {
 	/// Connection error: failed to connect or lost connection.
@@ -13,3 +8,8 @@ impl Struct {
 		.WithTransportKind("unknown")
 	}
 }
+
+use std::fmt;
+use crate::Transport::Strategy::Code;
+
+use super::super::Struct;

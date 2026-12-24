@@ -1,13 +1,5 @@
 //! # Transport::Selector::Admission::Test::LatencyPreferenceDoesNotRefuse: a latency bound is a preference, not an admission rule
 
-use super::super::Decide::Fn as Decide;
-use super::super::Enum;
-use super::Support::Native;
-use crate::Transport::{
-	Environment::{Constraints, Requirement},
-	Type,
-};
-
 /// A latency bound is a preference, not an admission rule: a static
 /// estimate cannot prove a deadline.
 #[test]
@@ -26,3 +18,11 @@ fn Fn() {
 
 	assert_eq!(Decide(Type::Enum::gRPC, &Context), Enum::Eligible);
 }
+
+use super::super::Decide::Fn as Decide;
+use super::super::Enum;
+use super::Support::Native;
+use crate::Transport::{
+	Environment::{Constraints, Requirement},
+	Type,
+};

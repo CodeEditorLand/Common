@@ -1,10 +1,5 @@
 //! # Transport::Error::RateLimited: Struct method
 
-use std::fmt;
-use crate::Transport::Strategy::Code;
-
-use super::super::super::Struct;
-
 /// Convenience constructors for common transport errors.
 impl Struct {
 	/// Rate limited error: too many requests.
@@ -24,3 +19,8 @@ impl Struct {
 	Error
 	}
 }
+
+use std::fmt;
+use crate::Transport::Strategy::Code;
+
+use super::super::super::Struct;

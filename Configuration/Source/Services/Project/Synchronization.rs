@@ -17,11 +17,6 @@
 //!   with the local configuration.
 //! - Does not define conflict resolution or retry.
 
-use async_trait::async_trait;
-use serde_json::Value;
-
-use crate::{Environment, Error::Common};
-
 /// An abstract service contract for an environment component that can
 /// synchronize user data with a remote storage backend.
 #[async_trait]
@@ -49,3 +44,8 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	/// Returns `Err(Common::Enum)` when the pull fails.
 	async fn PullUserData(&self) -> Result<Value, Common::Enum>;
 }
+
+use async_trait::async_trait;
+use serde_json::Value;
+
+use crate::{Environment, Error::Common};

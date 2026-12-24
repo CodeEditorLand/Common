@@ -1,15 +1,5 @@
 //! # Transport::Manifest::Entry::Row::Entry: one transport manifest row
 
-use serde::{Deserialize, Serialize};
-
-use crate::IPC::Channel::Priority;
-use super::super::Policy::{Cancellation, Backpressure, Reconnect};
-use super::super::Priority::Serde as PrioritySerde;
-use super::super::Reference::{
-	ChannelId, EffectClaimRef, HandlerRef, ProxyRef, ShapeRef,
-};
-use super::super::Vocabulary::{Direction, Kind, Plane, Wire};
-
 /// One transport manifest row.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Struct {
@@ -66,3 +56,13 @@ mod ValidateTransports;
 
 /// `Kind` and `Direction` must agree.
 mod ValidateDirection;
+
+use serde::{Deserialize, Serialize};
+
+use crate::IPC::Channel::Priority;
+use super::super::Policy::{Cancellation, Backpressure, Reconnect};
+use super::super::Priority::Serde as PrioritySerde;
+use super::super::Reference::{
+	ChannelId, EffectClaimRef, HandlerRef, ProxyRef, ShapeRef,
+};
+use super::super::Vocabulary::{Direction, Kind, Plane, Wire};

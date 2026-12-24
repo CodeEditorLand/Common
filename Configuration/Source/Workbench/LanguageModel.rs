@@ -34,12 +34,6 @@
 //!   `ExtHostEmbeddings$acceptEmbeddingModels`).
 //! - Does not validate tool schemas or MCP server definitions.
 
-use async_trait::async_trait;
-use serde_json::Value;
-use url::Url;
-
-use crate::{Environment, Error::Common};
-
 /// Data transfer objects for the language-model surface.
 pub mod DTO;
 
@@ -221,3 +215,9 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		})
 	}
 }
+
+use async_trait::async_trait;
+use serde_json::Value;
+use url::Url;
+
+use crate::{Environment, Error::Common};

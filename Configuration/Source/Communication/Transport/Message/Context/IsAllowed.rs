@@ -1,12 +1,5 @@
 //! # Transport::Context::IsAllowed: Struct method
 
-use std::collections::HashSet;
-use crate::Transport::{
-	Environment::Constraints, Environment::Info, Environment::Requirement, Type,
-};
-
-use super::Struct;
-
 impl Struct {
 	/// Checks if a transport type is allowed by constraints.
 	pub fn IsAllowed(&self, TransportKind:Type::Enum) -> bool {
@@ -21,3 +14,10 @@ impl Struct {
 	}
 	}
 }
+
+use std::collections::HashSet;
+use crate::Transport::{
+	Environment::Constraints, Environment::Info, Environment::Requirement, Type,
+};
+
+use super::Struct;

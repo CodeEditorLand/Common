@@ -26,11 +26,6 @@
 //!   type from the terminal state, and writes `ExecuteCommand` into the
 //!   terminal's PTY input channel.
 
-use async_trait::async_trait;
-use serde_json::Value;
-
-use crate::{Environment, Error::Common};
-
 /// Data transfer objects for terminal shell integration.
 pub mod DTO;
 
@@ -71,3 +66,8 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		TerminalID:u64,
 	) -> Result<Option<DTO::TerminalShellType::Enum>, Common::Enum>;
 }
+
+use async_trait::async_trait;
+use serde_json::Value;
+
+use crate::{Environment, Error::Common};

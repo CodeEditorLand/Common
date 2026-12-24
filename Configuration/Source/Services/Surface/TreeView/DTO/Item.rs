@@ -17,9 +17,6 @@
 //! - No validation of handles, URIs or collapsible-state values; the tree view
 //!   host owns rendering and validation.
 
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
-
 /// The render description of a single tree-view item.
 #[derive(Serialize, Deserialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
@@ -78,3 +75,6 @@ pub struct Struct {
 	#[serde(skip_serializing_if = "Option::is_none")]
 	pub CheckboxState:Option<Value>,
 }
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;

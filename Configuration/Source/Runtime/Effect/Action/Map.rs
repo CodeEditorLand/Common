@@ -1,7 +1,5 @@
 //! # Effect::Action::Map: transforms the output of an effect from TOutput to TNewOutput
 
-use std::sync::Arc;
-
 impl<TCapability, TError, TOutput> super::Struct<TCapability, TError, TOutput> {
 	/// Transforms the output of an effect from `TOutput` to `TNewOutput`.
 	pub fn Map<TNewOutput, F>(
@@ -24,3 +22,5 @@ impl<TCapability, TError, TOutput> super::Struct<TCapability, TError, TOutput> {
 		}))
 	}
 }
+
+use std::sync::Arc;

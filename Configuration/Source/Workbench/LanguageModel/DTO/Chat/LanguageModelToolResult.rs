@@ -1,8 +1,5 @@
 //! # LanguageModel::DTO::Chat::LanguageModelToolResult: The result of one tool call
 
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
-
 /// The result of one tool call.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
@@ -11,3 +8,6 @@ pub struct Struct {
 	/// shape.
 	pub Content:Vec<Value>,
 }
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;

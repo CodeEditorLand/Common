@@ -1,11 +1,5 @@
 //! # Build::Increment::tests: tests
 
-use super::Resolve::Fn as Resolve;
-
-use super::Value::Fn as Value;
-
-use std::collections::HashMap;
-
 
 	fn Env(Pairs:&[(&str, &str)]) -> HashMap<String, String> {
 		Pairs
@@ -61,3 +55,9 @@ use std::collections::HashMap;
 			"DEVELOPMENT-already-resolved"
 		);
 	}
+
+use super::Resolve::Fn as Resolve;
+
+use super::Value::Fn as Value;
+
+use std::collections::HashMap;

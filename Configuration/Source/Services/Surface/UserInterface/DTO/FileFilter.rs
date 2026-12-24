@@ -16,8 +16,6 @@
 //! - Does not match a file name against `ExtensionList`: the dialog provider
 //!   owns filter matching.
 
-use serde::{Deserialize, Serialize};
-
 /// One selectable filter in a file dialog's "files of type" dropdown.
 #[derive(Serialize, Deserialize, Debug, Clone, Default)]
 #[serde(rename_all = "camelCase")]
@@ -30,3 +28,5 @@ pub struct Struct {
 	#[serde(alias = "extensions")]
 	pub ExtensionList:Vec<String>,
 }
+
+use serde::{Deserialize, Serialize};

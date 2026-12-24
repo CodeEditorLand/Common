@@ -1,7 +1,5 @@
 //! # IPC::TypeScriptRegistry::Compare::Source: compare against TypeScript source already in hand
 
-use super::Outcome::Enum as Outcome;
-
 /// Compare one declaration table against TypeScript source already in hand.
 pub(crate) fn Fn(
 	Source:&str,
@@ -10,3 +8,5 @@ pub(crate) fn Fn(
 ) -> Outcome {
 	super::AliasedSource::Fn(Source, Expected, &[])
 }
+
+use super::Outcome::Enum as Outcome;

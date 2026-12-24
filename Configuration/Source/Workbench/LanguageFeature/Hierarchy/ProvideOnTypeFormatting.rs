@@ -14,17 +14,6 @@
 //! - Nothing locally: `ProvideOnTypeFormattingEdits` returns its own error
 //!   through `Common::Enum`.
 
-use std::sync::Arc;
-
-use serde_json::Value;
-use url::Url;
-
-use crate::LanguageFeature::{
-	DTO::{Position, TextEdit},
-	Registry,
-};
-use crate::{Effect::Action, Error::Common};
-
 /// Creates an effect that, when executed, will request on-type formatting
 /// edits.
 pub fn Fn(
@@ -59,3 +48,14 @@ pub fn Fn(
 		})
 	}))
 }
+
+use std::sync::Arc;
+
+use serde_json::Value;
+use url::Url;
+
+use crate::LanguageFeature::{
+	DTO::{Position, TextEdit},
+	Registry,
+};
+use crate::{Effect::Action, Error::Common};

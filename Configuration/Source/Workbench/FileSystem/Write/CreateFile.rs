@@ -12,11 +12,6 @@
 //! - Does not create the file or define the error for an existing path;
 //!   `Writer::Trait` owns the operation.
 
-use std::{path::PathBuf, sync::Arc};
-
-use crate::FileSystem::Writer;
-use crate::{Effect::Action, Error::Common};
-
 /// Builds an effect that creates a new, empty file at `Path` through
 /// `Writer::Trait`.
 ///
@@ -33,3 +28,8 @@ pub fn Fn(
 		Box::pin(async move { Writer.CreateFile(&PathClone).await })
 	}))
 }
+
+use std::{path::PathBuf, sync::Arc};
+
+use crate::FileSystem::Writer;
+use crate::{Effect::Action, Error::Common};

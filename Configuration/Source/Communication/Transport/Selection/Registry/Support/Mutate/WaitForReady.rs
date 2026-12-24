@@ -1,16 +1,5 @@
 //! # Transport::Registry::WaitForReady: Struct method
 
-use std::{collections::HashMap, sync::Arc, time::Duration};
-use crate::Transport::{
-	Config, Context,
-	Environment::{Constraints, Info, Platform, Requirement},
-	Error, Request, Response, Selector,
-	Strategy::{Capabilities, Metrics, Trait as StrategyTrait},
-	Type,
-};
-
-use crate::Transport::Registry::Struct;
-
 impl Struct {
 	/// Waits for a transport to be ready (connected) with timeout.
 	pub async fn WaitForReady(
@@ -20,13 +9,13 @@ impl Struct {
 
 	Timeout:Duration,
 	) -> Result<(), Error::Struct> {
-	use tokio::time::Instant;
-
 	let Start = Instant::now();
 
 	let Transport = self.Get(Name).ok_or_else(|| {
 		Error::Struct::NotFound(format!("Transport '{}' not found", Name))
 	})?;
+
+	use tokio::time::Instant;
 
 	loop {
 		if Transport.IsConnected() {
@@ -43,3 +32,14 @@ impl Struct {
 	}
 	}
 }
+
+use std::{collections::HashMap, sync::Arc, time::Duration};
+use crate::Transport::{
+	Config, Context,
+	Environment::{Constraints, Info, Platform, Requirement},
+	Error, Request, Response, Selector,
+	Strategy::{Capabilities, Metrics, Trait as StrategyTrait},
+	Type,
+};
+
+use crate::Transport::Registry::Struct;

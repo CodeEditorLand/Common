@@ -23,16 +23,6 @@
 //! - Does not decode the target by a numeric cast: decoding uses `serde_json`'s
 //!   derived enum representation for `Target::Enum`.
 
-use std::sync::Arc;
-
-use serde_json::Value;
-
-use super::{
-	DTO::{Overrides, Target},
-	Provider,
-};
-use crate::{Effect::Action, Error::Common};
-
 /// Creates an effect that, when executed, will update a configuration value at
 /// a specific key and target scope (e.g., User or Workspace settings).
 /// Uses the `Provider::Trait` capability from the environment to perform
@@ -115,3 +105,13 @@ pub fn Fn(
 		})
 	}))
 }
+
+use std::sync::Arc;
+
+use serde_json::Value;
+
+use super::{
+	DTO::{Overrides, Target},
+	Provider,
+};
+use crate::{Effect::Action, Error::Common};

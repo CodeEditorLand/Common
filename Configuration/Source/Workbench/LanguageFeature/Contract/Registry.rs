@@ -44,23 +44,6 @@
 //!   `SubscriptionProvider` registry, which is bookkeeping only) and delivery
 //!   is out-of-band through the Sky event channel and extension host proxies.
 
-use async_trait::async_trait;
-use serde_json::Value;
-use url::Url;
-
-use crate::LanguageFeature::DTO::{
-	CompletionContext,
-	CompletionList,
-	HoverResult,
-	LanguageStatusItem,
-	Location,
-	Position,
-	ProviderType,
-	SyntaxHighlighting,
-	TextEdit,
-};
-use crate::{Environment, Error::Common};
-
 /// An abstract service contract for an environment component that can
 /// register, unregister, and invoke all types of language feature providers
 /// (e.g., for completions, hovers, definitions).
@@ -909,3 +892,20 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		})
 	}
 }
+
+use async_trait::async_trait;
+use serde_json::Value;
+use url::Url;
+
+use crate::LanguageFeature::DTO::{
+	CompletionContext,
+	CompletionList,
+	HoverResult,
+	LanguageStatusItem,
+	Location,
+	Position,
+	ProviderType,
+	SyntaxHighlighting,
+	TextEdit,
+};
+use crate::{Environment, Error::Common};

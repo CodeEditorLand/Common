@@ -14,8 +14,6 @@
 //! - Nothing at this level: it is a serializable data struct; the tree view
 //!   provider owns registration validation.
 
-use serde::{Deserialize, Serialize};
-
 /// The configuration options of a registered tree view.
 #[derive(Serialize, Deserialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
@@ -32,3 +30,5 @@ pub struct Struct {
 	#[serde(default)]
 	pub HasHandleDrop:bool,
 }
+
+use serde::{Deserialize, Serialize};

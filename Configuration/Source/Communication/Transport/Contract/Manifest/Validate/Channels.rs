@@ -1,9 +1,5 @@
 //! # Transport::Manifest::Validate::Channels: validate a collection of channels
 
-use std::collections::{HashMap, HashSet};
-
-use crate::Transport::Manifest::Entry::Channel;
-
 /// Validate a collection of channels: each row, unique channel ids and unique
 /// non-zero numeric channel ids.
 pub fn Fn(Channels:&[Channel]) -> Result<(), String> {
@@ -32,3 +28,7 @@ pub fn Fn(Channels:&[Channel]) -> Result<(), String> {
 
 	Ok(())
 }
+
+use std::collections::{HashMap, HashSet};
+
+use crate::Transport::Manifest::Entry::Channel;

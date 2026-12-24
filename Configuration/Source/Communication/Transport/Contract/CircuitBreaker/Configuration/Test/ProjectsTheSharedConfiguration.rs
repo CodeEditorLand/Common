@@ -1,10 +1,5 @@
 //! # Transport::CircuitBreaker::Configuration::Test::ProjectsTheSharedConfiguration: the view projects the shared threshold and reset timeout
 
-use std::time::Duration;
-
-use super::super::Struct;
-use crate::Transport::Config;
-
 /// The view projects the shared threshold and reset timeout and keeps
 /// the default success threshold.
 #[test]
@@ -21,3 +16,8 @@ fn Fn() {
 
 	assert_eq!(View.SuccessThreshold, 2);
 }
+
+use std::time::Duration;
+
+use super::super::Struct;
+use crate::Transport::Config;

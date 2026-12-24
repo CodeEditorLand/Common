@@ -1,7 +1,5 @@
 //! # IPC::Channel::Test::PriorityIsTotal: every variant maps to a priority lane
 
-use super::super::super::Enum;
-
 /// Every variant maps to a priority lane without panicking.
 #[test]
 fn Fn() {
@@ -12,3 +10,5 @@ fn Fn() {
 		let _Class = Variant.Priority();
 	}
 }
+
+use super::super::super::Enum;

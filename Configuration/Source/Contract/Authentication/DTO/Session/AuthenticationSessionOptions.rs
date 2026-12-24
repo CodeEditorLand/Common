@@ -1,7 +1,5 @@
 //! # Authentication::DTO::Session::AuthenticationSessionOptions: Options for requesting a session
 
-use serde::{Deserialize, Serialize};
-
 /// Options for requesting a session.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
@@ -18,3 +16,5 @@ pub struct Struct {
 	/// Whether to clear the stored session preference.
 	pub ClearSessionPreference:Option<bool>,
 }
+
+use serde::{Deserialize, Serialize};

@@ -1,11 +1,5 @@
 //! # Agent::Directory::tests: tests
 
-use super::Policy::Create::Fn as Create;
-
-use super::Policy::Enabled::Fn as Enabled;
-
-use super::Table::Rules::Const as Rules;
-
 
 	/// A row with no toggle is always enabled.
 	#[test]
@@ -41,3 +35,9 @@ use super::Table::Rules::Const as Rules;
 				.all(|Each| !Each.Family.is_empty() && !Each.Source.is_empty())
 		);
 	}
+
+use super::Policy::Create::Fn as Create;
+
+use super::Policy::Enabled::Fn as Enabled;
+
+use super::Table::Rules::Const as Rules;

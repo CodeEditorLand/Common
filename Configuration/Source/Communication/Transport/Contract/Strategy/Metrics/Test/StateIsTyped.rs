@@ -1,9 +1,5 @@
 //! # Transport::Strategy::Metrics::Test::StateIsTyped: setting a breaker state is reflected by CircuitBreaker
 
-use crate::Transport::Strategy::Breaker;
-
-use super::super::Struct;
-
 /// Setting a breaker state is reflected by `CircuitBreaker`.
 #[test]
 fn Fn() {
@@ -21,3 +17,7 @@ fn Fn() {
 
 	assert_eq!(Metrics.CircuitBreaker(), Breaker::Enum::Closed);
 }
+
+use crate::Transport::Strategy::Breaker;
+
+use super::super::Struct;

@@ -1,10 +1,5 @@
 //! # Window::DTO::Session::QuickPickSession: The observable state of a live quick-pick controller session
 
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
-use url::Url;
-use crate::Utility::URLSerializationHelper;
-
 /// The observable state of a live quick-pick controller session
 /// (`window.createQuickPick`).
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
@@ -40,3 +35,8 @@ pub struct Struct {
 	/// The validation severity (VS Code `QuickPickItemSeverity`).
 	pub Severity:Option<u8>,
 }
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;
+use url::Url;
+use crate::Utility::URLSerializationHelper;

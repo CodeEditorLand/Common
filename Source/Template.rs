@@ -28,13 +28,6 @@
 //! Because: each Element owns the shape of its own card while Maintain owns
 //! the layout and the write.
 
-use topcoat::{
-	context::Cx,
-	view::{View, view},
-};
-
-use crate::Template::Model::Struct as Model;
-
 /// The emoji this Element's index card leads with.
 pub const Emoji:&str = "🧑🏻‍🏭";
 
@@ -47,3 +40,10 @@ pub fn Template(Model:&Model) -> impl View + use<'_> {
 		(Emoji) " [**" (Model.Name.clone()) "**](" (Model.URL.clone()) ")"
 	}
 }
+
+use topcoat::{
+	context::Cx,
+	view::{View, view},
+};
+
+use crate::Template::Model::Struct as Model;

@@ -1,10 +1,5 @@
 //! # Surface::Path::Extract::FromTree: Extracts the surface id under `Prefix`, requiring a `/` separator and `.rs`
 
-use crate::Surface::Path::Roots::SourceRoot::Const as SourceRoot;
-use crate::Surface::Path::Roots::WaterGeneratedRoot::Const as WaterGeneratedRoot;
-use crate::Surface::Path::Roots::WaterOverrideRoot::Const as WaterOverrideRoot;
-use crate::Surface::Path::Roots::RestGeneratedRoot::Const as RestGeneratedRoot;
-
 /// Extracts the surface id under `Prefix`, requiring a `/` separator and `.rs`
 /// suffix, and optionally refusing index names.
 pub(super) fn Fn<'a>(
@@ -30,3 +25,8 @@ pub(super) fn Fn<'a>(
 
 	Some(Surface)
 }
+
+use crate::Surface::Path::Roots::SourceRoot::Const as SourceRoot;
+use crate::Surface::Path::Roots::WaterGeneratedRoot::Const as WaterGeneratedRoot;
+use crate::Surface::Path::Roots::WaterOverrideRoot::Const as WaterOverrideRoot;
+use crate::Surface::Path::Roots::RestGeneratedRoot::Const as RestGeneratedRoot;

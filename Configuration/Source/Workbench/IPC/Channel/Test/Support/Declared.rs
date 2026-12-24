@@ -1,7 +1,5 @@
 //! # IPC::Channel::Test::Support::Declared: the declaration as (Variant, Wire) pairs
 
-use crate::IPC::Channel::Enum;
-
 /// The declaration as `(Variant, Wire)` pairs, in source order.
 pub(crate) fn Fn() -> Vec<(String, String)> {
 	Enum::All()
@@ -11,3 +9,5 @@ pub(crate) fn Fn() -> Vec<(String, String)> {
 		})
 		.collect()
 }
+
+use crate::IPC::Channel::Enum;

@@ -21,11 +21,6 @@
 //! - Does not cache the answer: each `Apply` calls `IsWorkSpaceTrusted()`
 //!   again.
 
-use std::sync::Arc;
-
-use super::super::Queries::Provider;
-use crate::{Effect::Action, Error::Common};
-
 /// Builds the effect that asks the workspace provider whether the current
 /// workspace is trusted.
 ///
@@ -37,3 +32,8 @@ pub fn Fn() -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, bool> {
 		Box::pin(async move { Capability.IsWorkSpaceTrusted().await })
 	}))
 }
+
+use std::sync::Arc;
+
+use super::super::Queries::Provider;
+use crate::{Effect::Action, Error::Common};

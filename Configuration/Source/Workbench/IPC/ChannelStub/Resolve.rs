@@ -1,8 +1,5 @@
 //! # IPC::ChannelStub::Resolve: Refuses to execute a stub method, naming the lane-owned Elements that own
 
-use serde_json::Value;
-use crate::Error::Common;
-
 /// Refuses to execute a stub method, naming the lane-owned Elements that own
 /// the behaviour.
 ///
@@ -23,3 +20,5 @@ pub fn Fn(Channel:&str, Method:&str) -> Result<Value, Common::Enum> {
 	})
 }
 
+use serde_json::Value;
+use crate::Error::Common;

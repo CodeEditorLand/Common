@@ -18,13 +18,6 @@
 //!   owns the merge.
 //! - Does not validate `Section` or guarantee that a value exists.
 
-use std::sync::Arc;
-
-use serde_json::Value;
-
-use super::{DTO::Overrides, Provider};
-use crate::{Effect::Action, Error::Common};
-
 /// Creates an effect that, when executed, will retrieve the final, merged
 /// configuration value for a given section, applying any specified overrides.
 /// Uses the `Provider::Trait` capability from the environment to perform
@@ -75,3 +68,10 @@ pub fn Fn(
 		})
 	}))
 }
+
+use std::sync::Arc;
+
+use serde_json::Value;
+
+use super::{DTO::Overrides, Provider};
+use crate::{Effect::Action, Error::Common};

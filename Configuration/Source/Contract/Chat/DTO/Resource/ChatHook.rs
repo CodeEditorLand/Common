@@ -1,8 +1,5 @@
 //! # Chat::DTO::Resource::ChatHook: A hook configuration resource
 
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
-
 /// A hook configuration resource.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
@@ -22,3 +19,6 @@ pub struct Struct {
 	/// The contributing plugin URI when `Source` is `plugin`.
 	pub PluginURI:Option<String>,
 }
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;

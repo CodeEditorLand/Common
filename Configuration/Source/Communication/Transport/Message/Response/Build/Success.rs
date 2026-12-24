@@ -1,12 +1,5 @@
 //! # Transport::Response::Success: Struct method
 
-use std::collections::HashMap;
-use serde::{Deserialize, Serialize};
-use crate::Transport::{Correlation, Strategy, Timestamp};
-use crate::Transport::Timestamp::Generator::Trait as _;
-
-use super::super::{Error, Struct};
-
 impl Struct {
 	/// Creates a new successful response with the given correlation ID and
 	/// payload.
@@ -30,3 +23,10 @@ impl Struct {
 	}
 	}
 }
+
+use std::collections::HashMap;
+use serde::{Deserialize, Serialize};
+use crate::Transport::{Correlation, Strategy, Timestamp};
+use crate::Transport::Timestamp::Generator::Trait as _;
+
+use super::super::{Error, Struct};

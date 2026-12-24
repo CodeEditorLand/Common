@@ -25,8 +25,6 @@
 //! - The struct is not synchronized; concurrent recording is the caller's
 //!   responsibility.
 
-use crate::Transport::Strategy::Breaker;
-
 /// Transport performance metrics.
 #[derive(Debug, Clone, Default)]
 pub struct Struct {
@@ -84,3 +82,5 @@ pub mod Read;
 /// Breaker state and reset tests.
 #[cfg(test)]
 mod Test;
+
+use crate::Transport::Strategy::Breaker;

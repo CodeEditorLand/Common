@@ -1,7 +1,5 @@
 //! # Transport::Strategy::Test::TestRetryableErrorCodes: the retryable and non-retryable classifications are pinned
 
-use super::super::Code;
-
 /// The retryable and non-retryable classifications are pinned.
 #[test]
 fn Fn() {
@@ -15,3 +13,5 @@ fn Fn() {
 
 	assert!(!Code::Enum::NotFound.IsRetryable());
 }
+
+use super::super::Code;

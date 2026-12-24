@@ -1,12 +1,5 @@
 //! # Effect::Action::Once::Test::ConsumesItsPayload: the captured payload is moved into the operation
 
-use std::sync::{
-	Arc,
-	atomic::{AtomicUsize, Ordering},
-};
-
-use super::super::Struct;
-
 /// The captured payload is moved into the operation, not cloned: the
 /// drop counter reaches zero exactly once, after execution.
 #[test]
@@ -41,3 +34,10 @@ fn Fn() {
 
 	assert_eq!(Drops.load(Ordering::SeqCst), 1);
 }
+
+use std::sync::{
+	Arc,
+	atomic::{AtomicUsize, Ordering},
+};
+
+use super::super::Struct;

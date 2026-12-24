@@ -10,12 +10,6 @@
 //! - Nothing at this level: serializable data struct; the provider owns
 //!   location construction.
 
-use serde::{Deserialize, Serialize};
-use url::Url;
-
-use super::Range;
-use crate::Utility::URLSerializationHelper;
-
 /// A serializable struct representing a location, analogous to
 /// `vscode.Location`. It is a core building block for features like "Go to
 /// Definition" and "Find All References".
@@ -29,3 +23,9 @@ pub struct Struct {
 	/// The range within the resource.
 	pub Range:Range::Struct,
 }
+
+use serde::{Deserialize, Serialize};
+use url::Url;
+
+use super::Range;
+use crate::Utility::URLSerializationHelper;

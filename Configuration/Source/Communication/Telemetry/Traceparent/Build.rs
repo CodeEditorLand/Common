@@ -17,9 +17,6 @@
 //! Implementation detail: `FreshSpanID::Fn` is a private helper used only by
 //! `Fn`.
 
-use crate::Telemetry::EmitOTLPSpan;
-use super::{Sampled, TraceID, Version};
-
 /// Formats a fresh nonzero span identifier as 16 lowercase hex digits for one
 /// crossing.
 mod FreshSpanID;
@@ -41,3 +38,6 @@ pub fn Fn() -> String {
 /// Header build tests.
 #[cfg(test)]
 mod Test;
+
+use crate::Telemetry::EmitOTLPSpan;
+use super::{Sampled, TraceID, Version};

@@ -1,7 +1,5 @@
 //! # Transport::Selector::Rank::SelectBest: selects the best transport based on context and capabilities
 
-use crate::Transport::{Context, Error};
-
 impl super::super::Struct {
 	/// Selects the best transport based on context and capabilities.
 	///
@@ -44,3 +42,5 @@ impl super::super::Struct {
 			})
 	}
 }
+
+use crate::Transport::{Context, Error};

@@ -1,7 +1,5 @@
 //! # Telemetry::EmitOTLPSpan::Span::Test::EscapesAttributesAndName: strings round trip through the encoder
 
-use super::Support::Row;
-
 /// A quote, a backslash and a newline in a name or an attribute must round
 /// trip through the encoder, not break the body.
 #[test]
@@ -18,3 +16,5 @@ fn Fn() {
 		"value\nline"
 	);
 }
+
+use super::Support::Row;

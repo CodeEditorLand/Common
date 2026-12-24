@@ -1,7 +1,5 @@
 //! # Transport::Selector::Rank::EstimateLatencyMilliseconds: estimates typical latency for a transport type in milliseconds
 
-use crate::Transport::Type;
-
 impl super::super::Struct {
 	/// Estimates typical latency for a transport type in milliseconds.
 	pub(super) fn EstimateLatencyMilliseconds(&self, TransportKind:Type::Enum) -> u64 {
@@ -16,3 +14,5 @@ impl super::super::Struct {
 		}
 	}
 }
+
+use crate::Transport::Type;

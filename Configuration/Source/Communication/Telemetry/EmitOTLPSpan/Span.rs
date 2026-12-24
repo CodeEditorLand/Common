@@ -26,8 +26,6 @@
 //! - Fire-and-forget: no delivery guarantee and no result returned.
 //! - Attributes are string-valued only (`stringValue`).
 
-use crate::Telemetry::{Allowed, Client};
-
 /// Build the OTLP JSON body for one span.
 mod Payload;
 
@@ -64,3 +62,5 @@ pub fn Fn(Name:&str, StartNano:u64, EndNano:u64, Attributes:&[(&str, &str)]) {
 /// escapes strings, and stamps the producer version.
 #[cfg(test)]
 mod Test;
+
+use crate::Telemetry::{Allowed, Client};

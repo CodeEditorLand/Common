@@ -12,13 +12,6 @@
 //! - Does not write the file or define what `false` means; `Provider::Trait`
 //!   owns the save.
 
-use std::sync::Arc;
-
-use url::Url;
-
-use super::Provider;
-use crate::{Effect::Action, Error::Common};
-
 /// Creates an effect that, when executed, will save the document at the
 /// specified URI.
 ///
@@ -37,3 +30,10 @@ pub fn Fn(
 		Box::pin(async move { Capability.SaveDocument(URIClone).await })
 	}))
 }
+
+use std::sync::Arc;
+
+use url::Url;
+
+use super::Provider;
+use crate::{Effect::Action, Error::Common};

@@ -1,7 +1,5 @@
 //! # Probe::ToolInstall::Shape::Root: Root
 
-use std::path::PathBuf;
-
 #[derive(Debug)]
 /// One tool install root row.
 pub struct Struct {
@@ -15,3 +13,5 @@ pub struct Struct {
 	/// path, depending on `Shape::Kind::Enum`.
 	pub Path:&'static str,
 }
+
+use std::path::PathBuf;

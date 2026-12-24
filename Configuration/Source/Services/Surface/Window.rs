@@ -55,12 +55,6 @@
 //! - Does not cover `withProgress`, status-bar items or webview panels: those
 //!   live in `Output`, `StatusBar`, `UserInterface` and `Webview`.
 
-use async_trait::async_trait;
-use serde_json::Value;
-use url::Url;
-
-use crate::{Environment, Error::Common};
-
 /// Data transfer objects for the window and editor-tab surface.
 pub mod DTO;
 
@@ -687,3 +681,9 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		Ok(Vec::new())
 	}
 }
+
+use async_trait::async_trait;
+use serde_json::Value;
+use url::Url;
+
+use crate::{Environment, Error::Common};

@@ -1,8 +1,5 @@
 //! # Build::Define::Resolve: Resolve every row of `Table` for one environment
 
-use std::collections::HashMap;
-use crate::Build::{Dev, Increment};
-
 /// Resolve every row of `Table::Const` for one environment.
 ///
 /// Each returned literal is the JavaScript source the bundler substitutes:
@@ -41,3 +38,6 @@ pub fn Fn(Env:&HashMap<String, String>) -> Vec<(String, String)> {
 
 	Out
 }
+
+use std::collections::HashMap;
+use crate::Build::{Dev, Increment};

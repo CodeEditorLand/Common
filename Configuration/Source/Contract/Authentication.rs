@@ -35,11 +35,6 @@
 //!   host proxy out-of-band.
 //! - Does not validate tokens beyond the host's `ValidateToken` answer.
 
-use async_trait::async_trait;
-use serde_json::Value;
-
-use crate::{Environment, Error::Common};
-
 /// Data transfer objects for the authentication surface.
 #[path = "Authentication/DTO.rs"]
 pub mod DTO;
@@ -232,3 +227,8 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		})
 	}
 }
+
+use async_trait::async_trait;
+use serde_json::Value;
+
+use crate::{Environment, Error::Common};

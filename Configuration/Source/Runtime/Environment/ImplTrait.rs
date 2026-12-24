@@ -1,9 +1,5 @@
 //! # Environment::ImplTrait: blanket `Trait` implementation for `Arc<TEnvironment>`
 
-use std::sync::Arc;
-
-use super::Trait;
-
 /// A blanket implementation that allows a shared, reference-counted pointer to
 /// an environment (`Arc<TEnvironment>`) to also be treated as one.
 ///
@@ -11,3 +7,7 @@ use super::Trait;
 /// shared state to be passed around and used seamlessly without needing to
 /// constantly dereference `Arc` pointers.
 impl<TEnvironment:Trait + ?Sized> Trait for Arc<TEnvironment> {}
+
+use std::sync::Arc;
+
+use super::Trait;

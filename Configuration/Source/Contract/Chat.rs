@@ -44,11 +44,6 @@
 //! - Does not cover proposed chat APIs beyond the registration, query and
 //!   subscription surface declared here.
 
-use async_trait::async_trait;
-use serde_json::Value;
-
-use crate::{Environment, Error::Common};
-
 /// Data transfer objects for the chat surface.
 #[path = "Chat/DTO.rs"]
 pub mod DTO;
@@ -621,3 +616,8 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		})
 	}
 }
+
+use async_trait::async_trait;
+use serde_json::Value;
+
+use crate::{Environment, Error::Common};

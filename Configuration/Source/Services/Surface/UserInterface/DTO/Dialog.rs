@@ -21,10 +21,6 @@
 //! - Does not match a file name against `FilterList`: `FileFilter` carries the
 //!   display name and extensions, and the provider performs the match.
 
-use serde::{Deserialize, Serialize};
-
-use super::FileFilter;
-
 /// Options shared by the native open and save file dialogs.
 #[derive(Serialize, Deserialize, Debug, Clone, Default)]
 #[serde(rename_all = "camelCase")]
@@ -42,3 +38,7 @@ pub struct Struct {
 	#[serde(alias = "filters")]
 	pub FilterList:Option<Vec<FileFilter::Struct>>,
 }
+
+use serde::{Deserialize, Serialize};
+
+use super::FileFilter;

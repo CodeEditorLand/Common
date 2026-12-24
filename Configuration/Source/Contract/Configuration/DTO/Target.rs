@@ -22,8 +22,6 @@
 //! Because: Common's own numbering differs from both upstream numberings, so
 //! `Mapping` translates explicitly instead of casting.
 
-use serde::{Deserialize, Serialize};
-
 /// The checked translation between Common's target numbering and the two
 /// upstream `ConfigurationTarget` numberings.
 #[path = "Target/Mapping.rs"]
@@ -60,3 +58,5 @@ pub enum Enum {
 	/// target.
 	Policy = 7,
 }
+
+use serde::{Deserialize, Serialize};

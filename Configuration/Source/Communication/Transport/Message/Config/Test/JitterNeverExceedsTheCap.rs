@@ -1,9 +1,5 @@
 //! # Transport::Config::Test::JitterNeverExceedsTheCap: jitter never lifts the result above the configured ceiling
 
-use std::time::Duration;
-
-use super::super::Struct;
-
 /// Jitter is a fraction of the delay and never lifts the result above the
 /// configured ceiling.
 #[test]
@@ -32,3 +28,7 @@ fn Fn() {
 		}
 	}
 }
+
+use std::time::Duration;
+
+use super::super::Struct;

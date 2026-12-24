@@ -36,12 +36,6 @@
 //!   `SubscriptionProvider` registry, which is bookkeeping only) and delivery
 //!   is out-of-band through the Sky event channel and extension host proxies.
 
-use async_trait::async_trait;
-use serde_json::Value;
-
-use super::DTO;
-use crate::{Environment, Error::Common};
-
 /// An abstract service contract for an environment component that can manage
 /// Source Control Management providers contributed by extensions.
 #[async_trait]
@@ -265,3 +259,9 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		})
 	}
 }
+
+use async_trait::async_trait;
+use serde_json::Value;
+
+use super::DTO;
+use crate::{Environment, Error::Common};

@@ -13,14 +13,6 @@
 //! - Nothing locally: `PrepareDocumentPaste` returns its own error through
 //!   `Common::Enum`.
 
-use std::sync::Arc;
-
-use serde_json::Value;
-use url::Url;
-
-use crate::LanguageFeature::Registry;
-use crate::{Effect::Action, Error::Common};
-
 /// Creates an effect that, when executed, will prepare a paste operation.
 pub fn Fn(
 	DocumentURI:Url,
@@ -47,3 +39,11 @@ pub fn Fn(
 		})
 	}))
 }
+
+use std::sync::Arc;
+
+use serde_json::Value;
+use url::Url;
+
+use crate::LanguageFeature::Registry;
+use crate::{Effect::Action, Error::Common};

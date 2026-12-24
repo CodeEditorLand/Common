@@ -1,7 +1,5 @@
 //! # Probe::OSInfo::Table: Absolute paths of read-only POSIX OS-info files
 
-use std::path::Path;
-
 /// Absolute paths of read-only POSIX OS-info files.
 pub const Const:&[&str] = &[
 	"/etc/os-release",
@@ -20,3 +18,5 @@ pub const Const:&[&str] = &[
 	"/proc/self/status",
 	"/proc/self/cgroup",
 ];
+
+use std::path::Path;

@@ -31,15 +31,6 @@
 //! - `GetAllMetrics`/`GetHealthStatus` return `HashMap`s whose iteration order
 //!   is unspecified.
 
-use std::{collections::HashMap, sync::Arc, time::Duration};
-use crate::Transport::{
-	Config, Context,
-	Environment::{Constraints, Info, Platform, Requirement},
-	Error, Request, Response, Selector,
-	Strategy::{Capabilities, Metrics, Trait as StrategyTrait},
-	Type,
-};
-
 /// Name-keyed transport registry with an active selection and a selector.
 pub struct Struct {
 	/// Registered transports (name -> Arc\<dyn StrategyTrait\>)
@@ -82,17 +73,6 @@ mod Test {
 	//! ## Limits
 	//!
 	//! - Test-only; it uses mock transports, not real connections.
-
-	use async_trait::async_trait;
-
-	use crate::Transport::{
-			Config,
-			Error,
-			Request,
-			Response,
-			Strategy::{Capabilities, Metrics},
-		};
-	use super::*;
 
 	/// A new selector has a non-empty priority order.
 	#[test]
@@ -378,4 +358,24 @@ mod Test {
 
 		fn SupportsStreaming(&self) -> bool { false }
 	}
+
+	use async_trait::async_trait;
+
+	use crate::Transport::{
+			Config,
+			Error,
+			Request,
+			Response,
+			Strategy::{Capabilities, Metrics},
+		};
+	use super::*;
 }
+
+use std::{collections::HashMap, sync::Arc, time::Duration};
+use crate::Transport::{
+	Config, Context,
+	Environment::{Constraints, Info, Platform, Requirement},
+	Error, Request, Response, Selector,
+	Strategy::{Capabilities, Metrics, Trait as StrategyTrait},
+	Type,
+};

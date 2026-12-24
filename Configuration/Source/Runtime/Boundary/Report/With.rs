@@ -1,9 +1,5 @@
 //! # Common::Boundary::Report::With: build the boundary report with an optional silent-null scan
 
-use std::path::{Path, PathBuf};
-
-use super::Summary;
-
 /// Builds the boundary report for `Root`; `Silent_Scan` runs the
 /// `Store::Foundation::Discard::Scan_Source::Fn` scan when true.
 ///
@@ -119,3 +115,7 @@ pub fn Fn(Root:&Path, Silent_Scan:bool) -> Result<Summary::Struct, String> {
 
 	Ok(Summary)
 }
+
+use std::path::{Path, PathBuf};
+
+use super::Summary;

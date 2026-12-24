@@ -1,8 +1,5 @@
 //! # Comments::DTO::Thread::CommentThread: One comment thread
 
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
-
 /// One comment thread.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
@@ -31,3 +28,6 @@ pub struct Struct {
 	/// The thread's label.
 	pub Label:Option<String>,
 }
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;

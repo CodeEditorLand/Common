@@ -1,8 +1,5 @@
 //! # Testing::DTO::Item::TestItem: One test item in the test tree
 
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
-
 /// One test item in the test tree.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
@@ -31,3 +28,6 @@ pub struct Struct {
 	/// The item's optional error.
 	pub Error:Option<String>,
 }
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;

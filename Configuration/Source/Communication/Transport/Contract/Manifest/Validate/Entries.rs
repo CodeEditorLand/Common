@@ -1,9 +1,5 @@
 //! # Transport::Manifest::Validate::Entries: validate a collection of entries
 
-use std::collections::HashSet;
-
-use crate::Transport::Manifest::Entry::Entry;
-
 /// Validate a collection of entries: each row, then unique entry ids.
 pub fn Fn(Entries:&[Entry]) -> Result<(), String> {
 	let mut Seen:HashSet<&str> = HashSet::new();
@@ -18,3 +14,7 @@ pub fn Fn(Entries:&[Entry]) -> Result<(), String> {
 
 	Ok(())
 }
+
+use std::collections::HashSet;
+
+use crate::Transport::Manifest::Entry::Entry;

@@ -1,11 +1,5 @@
 //! # Transport::Request::Validate: Struct method
 
-use std::collections::HashMap;
-use serde::{Deserialize, Serialize};
-use crate::Transport::{Correlation, Timestamp, Type};
-
-use super::super::Struct;
-
 impl Struct {
 	/// Validates the request's method, correlation id and numeric metadata.
 	///
@@ -86,3 +80,9 @@ impl Struct {
 	Ok(())
 	}
 }
+
+use std::collections::HashMap;
+use serde::{Deserialize, Serialize};
+use crate::Transport::{Correlation, Timestamp, Type};
+
+use super::super::Struct;

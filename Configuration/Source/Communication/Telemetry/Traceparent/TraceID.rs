@@ -14,11 +14,11 @@
 //! - The inline `Test` module asserts agreement with the exporter and a
 //!   32-character identifier.
 
-use crate::Telemetry::EmitOTLPSpan;
-
 /// The trace ID this process reports, from the same source the OTLP exporter
 /// uses.
 pub fn Fn() -> String { EmitOTLPSpan::TraceID::Fn().to_string() }
 
 #[cfg(test)]
 mod Test;
+
+use crate::Telemetry::EmitOTLPSpan;

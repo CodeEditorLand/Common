@@ -12,7 +12,7 @@
 //!   by the exporter.
 //! - Does not record why the pipe closed or when it would reopen.
 
-use std::sync::atomic::AtomicBool;
-
 /// Whether the OTLP pipe is still considered reachable.
 pub(crate) static Static:AtomicBool = AtomicBool::new(true);
+
+use std::sync::atomic::AtomicBool;

@@ -1,8 +1,5 @@
 //! # Chat::DTO::Resource::ChatStatusItem: One chat status item
 
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
-
 /// One chat status item.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
@@ -28,3 +25,6 @@ pub struct Struct {
 	/// Accessibility information for the item.
 	pub AccessibilityInformation:Option<Value>,
 }
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;

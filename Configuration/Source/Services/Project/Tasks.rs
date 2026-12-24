@@ -31,11 +31,6 @@
 //! - Does not define the task execution payload in full: the DTO carries the
 //!   opaque definition and execution fields as `Value`.
 
-use async_trait::async_trait;
-use serde_json::Value;
-
-use crate::{Environment, Error::Common};
-
 /// Data transfer objects for the task surface.
 pub mod DTO;
 
@@ -145,3 +140,8 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		})
 	}
 }
+
+use async_trait::async_trait;
+use serde_json::Value;
+
+use crate::{Environment, Error::Common};

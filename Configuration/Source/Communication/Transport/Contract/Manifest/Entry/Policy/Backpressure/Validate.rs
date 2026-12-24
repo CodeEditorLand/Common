@@ -1,7 +1,5 @@
 //! # Transport::Manifest::Entry::Policy::Backpressure::Validate: validate the backpressure policy
 
-use super::super::super::Vocabulary::BackpressureMode::Enum as BackpressureMode;
-
 impl super::Struct {
 	/// Validate the backpressure policy: `None` has capacity zero; every
 	/// buffering mode has a non-zero capacity.
@@ -29,3 +27,5 @@ impl super::Struct {
 		Ok(())
 	}
 }
+
+use super::super::super::Vocabulary::BackpressureMode::Enum as BackpressureMode;

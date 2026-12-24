@@ -1,8 +1,5 @@
 //! # Chat::DTO::Resource::ChatCustomAgent: A custom chat agent resource
 
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
-
 /// A custom chat agent resource.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
@@ -47,3 +44,6 @@ pub struct Struct {
 	/// Whether the agent is enabled.
 	pub Enabled:bool,
 }
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;

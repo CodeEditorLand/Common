@@ -1,8 +1,5 @@
 //! # Testing::DTO::Item::TestResultState: The state of one test result
 
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
-
 /// The state of one test result.
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[repr(u8)]
@@ -25,3 +22,6 @@ pub enum Enum {
 	/// The test errored.
 	Errored = 5,
 }
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;

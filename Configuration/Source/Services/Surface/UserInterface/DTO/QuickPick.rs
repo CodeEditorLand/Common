@@ -14,8 +14,6 @@
 //!   `ShowQuickPick` (`QuickPickItem::Struct`).
 //! - Does not validate the options: the UI provider owns validation.
 
-use serde::{Deserialize, Serialize};
-
 /// All options for one quick pick list.
 #[derive(Serialize, Deserialize, Debug, Clone, Default)]
 #[serde(rename_all = "camelCase")]
@@ -36,3 +34,5 @@ pub struct Struct {
 	#[serde(skip_serializing_if = "Option::is_none")]
 	pub IgnoreFocusOut:Option<bool>,
 }
+
+use serde::{Deserialize, Serialize};

@@ -18,13 +18,6 @@
 //! - Does not execute the effect: the returned `Action::Struct` runs when the
 //!   caller applies it with a provider.
 
-use std::sync::Arc;
-
-use serde_json::Value;
-
-use super::{DTO::Severity, Provider};
-use crate::{Effect::Action, Error::Common};
-
 /// Builds an effect that shows a message through `Provider::Trait` and resolves
 /// to the clicked action button's title, or `None` when dismissed.
 ///
@@ -57,3 +50,10 @@ pub fn Fn(
 		})
 	}))
 }
+
+use std::sync::Arc;
+
+use serde_json::Value;
+
+use super::{DTO::Severity, Provider};
+use crate::{Effect::Action, Error::Common};

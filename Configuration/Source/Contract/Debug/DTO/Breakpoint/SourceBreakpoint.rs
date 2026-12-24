@@ -1,8 +1,5 @@
 //! # Debug::DTO::Breakpoint::SourceBreakpoint: A breakpoint in a source file
 
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
-
 /// A breakpoint in a source file.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
@@ -19,3 +16,6 @@ pub struct Struct {
 	/// The breakpoint's optional column.
 	pub Column:Option<u32>,
 }
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;

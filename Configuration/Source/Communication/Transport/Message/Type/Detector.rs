@@ -14,8 +14,6 @@
 //! - The trait defines no probing mechanism or caching contract; an
 //!   implementation decides how availability is determined.
 
-use super::Enum;
-
 /// Transport type detector.
 pub trait Trait: Send + Sync {
 	/// Detects the best available transport for the current environment.
@@ -27,3 +25,5 @@ pub trait Trait: Send + Sync {
 	/// Lists all available transports in the current environment.
 	fn ListAvailableTransports(&self) -> Vec<Enum>;
 }
+
+use super::Enum;

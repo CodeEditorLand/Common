@@ -28,8 +28,6 @@ pub mod MessagePriority {
 	//! - Serde encodes the variant names, not the discriminants; no queue or
 	//!   scheduler applies the priority here.
 
-	use serde::{Deserialize, Serialize};
-
 	/// Priority carried by an `IPCMessage` or `IPCCommand`.
 	#[derive(
 		Debug,
@@ -60,4 +58,6 @@ pub mod MessagePriority {
 		/// Defaults to `Normal`.
 		fn default() -> Self { Self::Normal }
 	}
+
+	use serde::{Deserialize, Serialize};
 }

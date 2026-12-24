@@ -15,10 +15,6 @@
 //! - Nothing at this level: it is a plain data type; the transport owns
 //!   classifying failures into codes.
 
-use std::collections::HashMap;
-use serde::{Deserialize, Serialize};
-use crate::Transport::Strategy::Code;
-
 /// Error information within a response.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Struct {
@@ -38,5 +34,6 @@ mod ImplError;
 mod New;
 mod WithDetail;
 
-
-
+use std::collections::HashMap;
+use serde::{Deserialize, Serialize};
+use crate::Transport::Strategy::Code;

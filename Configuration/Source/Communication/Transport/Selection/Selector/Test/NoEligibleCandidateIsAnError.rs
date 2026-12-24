@@ -1,12 +1,5 @@
 //! # Transport::Selector::Test::NoEligibleCandidateIsAnError: every candidate refused is an error, not a silent default
 
-use super::super::Struct;
-use crate::Transport::{
-	Context,
-	Environment::{Constraints, Info, Platform, Requirement},
-	Type,
-};
-
 /// Every candidate refused is an error, not a silent default.
 #[test]
 fn Fn() {
@@ -37,3 +30,10 @@ fn Fn() {
 			.is_err()
 	);
 }
+
+use super::super::Struct;
+use crate::Transport::{
+	Context,
+	Environment::{Constraints, Info, Platform, Requirement},
+	Type,
+};

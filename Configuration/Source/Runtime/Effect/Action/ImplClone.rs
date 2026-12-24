@@ -1,7 +1,5 @@
 //! # Effect::Action::ImplClone: clones the action by cloning the Arc pointer
 
-use std::sync::Arc;
-
 impl<TCapability, TError, TOutput> Clone
 	for super::Struct<TCapability, TError, TOutput>
 {
@@ -11,3 +9,5 @@ impl<TCapability, TError, TOutput> Clone
 		super::Struct { Function:Arc::clone(&self.Function) }
 	}
 }
+
+use std::sync::Arc;

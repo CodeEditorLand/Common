@@ -13,11 +13,6 @@
 //! - Nothing locally: `Manager.Close` returns its own error through
 //!   `Common::Enum` for an unknown channel.
 
-use std::sync::Arc;
-
-use super::Manager;
-use crate::{Effect::Action, Error::Common};
-
 /// Creates an effect that, when executed, will close the view of the specified
 /// output channel in the UI.
 ///
@@ -38,3 +33,8 @@ pub fn Fn(
 		Box::pin(async move { Capability.Close(IdentifierClone).await })
 	}))
 }
+
+use std::sync::Arc;
+
+use super::Manager;
+use crate::{Effect::Action, Error::Common};

@@ -5,8 +5,6 @@
 //! - `As_Str(self) -> &'static str`: returns the stable lowercase label for
 //!   each surface family.
 
-use super::Enum;
-
 impl Enum {
 	/// Stable lowercase label for reports.
 	pub fn As_Str(self) -> &'static str {
@@ -25,3 +23,5 @@ impl Enum {
 		}
 	}
 }
+
+use super::Enum;

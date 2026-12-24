@@ -1,7 +1,5 @@
 //! # Terminal::ShellIntegration::DTO::ShellExecution: One shell execution command line
 
-use serde::{Deserialize, Serialize};
-
 /// One shell execution command line.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
@@ -18,3 +16,5 @@ pub struct Struct {
 	/// The command's working directory.
 	pub Cwd:Option<String>,
 }
+
+use serde::{Deserialize, Serialize};

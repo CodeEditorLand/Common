@@ -1,10 +1,5 @@
 //! # Transport::Error::MessageTooLarge: Struct method
 
-use std::fmt;
-use crate::Transport::Strategy::Code;
-
-use super::super::super::Struct;
-
 /// Convenience constructors for common transport errors.
 impl Struct {
 	/// Message too large error.
@@ -17,3 +12,8 @@ impl Struct {
 	.WithContext("max_size", &MaximumSize.to_string())
 	}
 }
+
+use std::fmt;
+use crate::Transport::Strategy::Code;
+
+use super::super::super::Struct;

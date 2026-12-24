@@ -1,8 +1,5 @@
 //! # Transport::Retry::Decision::Test::AnUncertainMutationIsUnresolved: a timeout after an uncertain write is unresolved
 
-use super::super::Decide::Fn as Decide;
-use super::super::{Commit, Effect, Enum};
-
 /// A timeout after an uncertain write is unresolved, not retryable.
 #[test]
 fn Fn() {
@@ -11,3 +8,6 @@ fn Fn() {
 		Enum::Unresolved
 	);
 }
+
+use super::super::Decide::Fn as Decide;
+use super::super::{Commit, Effect, Enum};

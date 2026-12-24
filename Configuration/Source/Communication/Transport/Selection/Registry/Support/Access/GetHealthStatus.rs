@@ -1,16 +1,5 @@
 //! # Transport::Registry::GetHealthStatus: Struct method
 
-use std::{collections::HashMap, sync::Arc, time::Duration};
-use crate::Transport::{
-	Config, Context,
-	Environment::{Constraints, Info, Platform, Requirement},
-	Error, Request, Response, Selector,
-	Strategy::{Capabilities, Metrics, Trait as StrategyTrait},
-	Type,
-};
-
-use crate::Transport::Registry::Struct;
-
 impl Struct {
 	/// Gets health status (connected/not connected) for all transports.
 	pub fn GetHealthStatus(&self) -> HashMap<String, bool> {
@@ -23,3 +12,14 @@ impl Struct {
 	Status
 	}
 }
+
+use std::{collections::HashMap, sync::Arc, time::Duration};
+use crate::Transport::{
+	Config, Context,
+	Environment::{Constraints, Info, Platform, Requirement},
+	Error, Request, Response, Selector,
+	Strategy::{Capabilities, Metrics, Trait as StrategyTrait},
+	Type,
+};
+
+use crate::Transport::Registry::Struct;

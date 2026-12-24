@@ -1,7 +1,5 @@
 //! # IPC::Channel::Test::ScraperIgnoresCommentedOutChannels: a comment is not a channel
 
-use crate::IPC::TypeScriptRegistry::Scan::Wires::Fn as ScrapeTypeScriptWires;
-
 /// The scraper must not turn a comment into a channel. Proves the
 /// comment-stripping step works on both comment forms and on a doc
 /// comment that quotes a wire string in backticks.
@@ -17,3 +15,5 @@ fn Fn() {
 		Wires
 	);
 }
+
+use crate::IPC::TypeScriptRegistry::Scan::Wires::Fn as ScrapeTypeScriptWires;

@@ -1,11 +1,5 @@
 //! # Common::Test::IPCVocabulary::EveryVocabularyConstantThatNamesAChannelMatchesItsWire: every vocabulary constant that names a channel holds that channel's wire
 
-use Common::IPC::Channel::Enum;
-
-use super::Aliases::Const as Aliases;
-use super::Constants::Const as Constants;
-use super::Normalize::Fn as Normalize;
-
 /// Every vocabulary constant that names a channel holds that channel's wire.
 #[test]
 fn Fn() {
@@ -60,3 +54,9 @@ fn Fn() {
 		"every shared vocabulary wire must name-match a channel variant"
 	);
 }
+
+use Common::IPC::Channel::Enum;
+
+use super::Aliases::Const as Aliases;
+use super::Constants::Const as Constants;
+use super::Normalize::Fn as Normalize;

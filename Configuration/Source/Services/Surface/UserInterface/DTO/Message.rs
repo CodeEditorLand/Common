@@ -14,8 +14,6 @@
 //!   both.
 //! - `ItemList` carries button titles only: no identifiers and no callbacks.
 
-use serde::{Deserialize, Serialize};
-
 /// All options for one message shown via `ShowMessage`.
 #[derive(Serialize, Deserialize, Debug, Clone, Default)]
 #[serde(rename_all = "camelCase")]
@@ -38,3 +36,5 @@ pub struct Struct {
 	#[serde(skip_serializing_if = "Option::is_none")]
 	pub ItemList:Option<Vec<String>>,
 }
+
+use serde::{Deserialize, Serialize};

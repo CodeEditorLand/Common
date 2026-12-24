@@ -1,13 +1,5 @@
 //! # Build::Define::tests: tests
 
-use super::Table::Const as Table;
-
-use super::Resolve::Fn as Resolve;
-
-use super::Json::Fn as Json;
-
-	use std::{collections::HashMap, path::PathBuf};
-
 
 	/// Guards against drift between `Table` and its TS mirror at
 	/// `Element/Wind/Source/Configuration/Defines.ts`. A standalone Common
@@ -79,3 +71,11 @@ use super::Json::Fn as Json;
 
 		assert_eq!(Parsed["import.meta.env.Render"], "\"true\"");
 	}
+
+use super::Table::Const as Table;
+
+use super::Resolve::Fn as Resolve;
+
+use super::Json::Fn as Json;
+
+	use std::{collections::HashMap, path::PathBuf};

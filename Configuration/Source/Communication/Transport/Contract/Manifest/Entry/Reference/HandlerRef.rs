@@ -1,7 +1,5 @@
 //! # Transport::Manifest::Entry::Reference::HandlerRef: a reference to one handler row
 
-use serde::{Deserialize, Serialize};
-
 /// A reference to one handler row (`HandlerRegistry` key).
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Struct {
@@ -20,3 +18,5 @@ mod New;
 
 /// Validate the handler reference.
 mod Validate;
+
+use serde::{Deserialize, Serialize};

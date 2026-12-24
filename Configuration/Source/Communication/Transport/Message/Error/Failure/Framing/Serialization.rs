@@ -1,10 +1,5 @@
 //! # Transport::Error::Serialization: Struct method
 
-use std::fmt;
-use crate::Transport::Strategy::Code;
-
-use super::super::super::Struct;
-
 /// Convenience constructors for common transport errors.
 impl Struct {
 	/// Serialization error.
@@ -12,3 +7,8 @@ impl Struct {
 	Self::New(Code::Enum::SerializationError, Message)
 	}
 }
+
+use std::fmt;
+use crate::Transport::Strategy::Code;
+
+use super::super::super::Struct;

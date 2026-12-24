@@ -1,10 +1,5 @@
 //! # Workspace::DTO::Search::TextSearchQuery: The parameters of one text-search query
 
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
-use url::Url;
-use crate::Utility::URLSerializationHelper;
-
 /// The parameters of one text-search query.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
@@ -24,3 +19,8 @@ pub struct Struct {
 	/// Whether only whole-word matches are returned.
 	pub IsWordMatch:Option<bool>,
 }
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;
+use url::Url;
+use crate::Utility::URLSerializationHelper;

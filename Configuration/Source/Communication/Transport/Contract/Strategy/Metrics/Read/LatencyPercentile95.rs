@@ -1,9 +1,5 @@
 //! # Transport::Strategy::Metrics::LatencyPercentile95: Struct method
 
-use crate::Transport::Strategy::Breaker;
-
-use super::super::Struct;
-
 impl Struct {
 	/// Computes a 95th-percentile estimate from the stored `(count, sum, sum
 	/// of squares)`; returns `None` when fewer than 20 samples are recorded.
@@ -21,3 +17,7 @@ impl Struct {
 	Some(Mean + 1.645 * Variance.sqrt())
 	}
 }
+
+use crate::Transport::Strategy::Breaker;
+
+use super::super::Struct;

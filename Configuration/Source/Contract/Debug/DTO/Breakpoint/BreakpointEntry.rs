@@ -1,8 +1,5 @@
 //! # Debug::DTO::Breakpoint::BreakpointEntry: One breakpoint stored in Mountain's debug state
 
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
-
 /// One breakpoint stored in Mountain's debug state.
 ///
 /// Mirrors the flat `debug:addBreakpoints` IPC argument shape.
@@ -38,3 +35,6 @@ pub struct Struct {
 	#[serde(skip)]
 	pub Raw:Value,
 }
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;

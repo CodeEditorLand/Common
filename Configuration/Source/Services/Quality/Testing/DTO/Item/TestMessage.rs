@@ -1,8 +1,5 @@
 //! # Testing::DTO::Item::TestMessage: One test message
 
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
-
 /// One test message.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
@@ -16,3 +13,6 @@ pub struct Struct {
 	/// The stack frames associated with the message.
 	pub StackTrace:Vec<super::TestMessageStackFrame::Struct>,
 }
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;
