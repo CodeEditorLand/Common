@@ -1,0 +1,8 @@
+//! # IPC::Channel::Test::Support: shared channel-test fixtures
+
+/// The one property whose TypeScript spelling differs from the Rust variant
+/// while binding the same wire. Declared, never inferred.
+pub mod Aliases;
+
+/// The declaration as `(Variant, Wire)` pairs, in source order.
+pub mod Declared;
