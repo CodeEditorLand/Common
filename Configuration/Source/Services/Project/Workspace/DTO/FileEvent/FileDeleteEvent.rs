@@ -1,0 +1,14 @@
+//! # Workspace::DTO::FileEvent::FileDeleteEvent: The files a delete event applies to
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;
+use url::Url;
+use crate::Utility::URLSerializationHelper;
+
+/// The files a delete event applies to.
+#[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct Struct {
+	/// The URIs of the files that are being or were deleted.
+	pub Files:Vec<String>,
+}
