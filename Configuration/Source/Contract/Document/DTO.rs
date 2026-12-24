@@ -1,0 +1,28 @@
+//! # Document::DTO: document content-change and metadata data transfer objects
+//!
+//! ## Contract
+//!
+//! - `ModelContentChange::Struct`: one text change (`range`, `text`) matching the
+//!   Mountain `RPCModelContentChangeDTO` wire shape; `Range` reuses the
+//!   zero-based `LanguageFeature::DTO::Range::Struct`.
+//! - `TextDocumentInfo::Struct`: open-document metadata (`uri`, `version`,
+//!   `language_id`) matching the Mountain `RPC::Workspace::TextDocumentInfo::Struct`
+//!   wire shape.
+//! - `MUST` serialize the fields `camelCase`; `TextDocumentInfo::Struct` keeps the
+//!   wire's literal `language_id` key (mechanism: `#[serde(rename_all =
+//!   "camelCase")]` and `#[serde(rename = ...)]`).
+//!
+//! ## Limits
+//!
+//! - Does not validate ranges, URIs or language identifiers: the document
+//!   provider owns validation.
+//! - Does not track document contents or changes; these are plain carriers.
+
+/// One text change: the range to replace and the new text to insert.
+///
+/// `Text` may be empty for a deletion and `Range` may be empty for an
+/// insertion.
+pub mod ModelContentChange;
+
+/// Open document metadata: URI, version and language identifier.
+pub mod TextDocumentInfo;
