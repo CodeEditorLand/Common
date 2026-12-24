@@ -1,0 +1,19 @@
+//! # Transport::Retry::Configuration::Default: Struct implementation
+
+use std::time::Duration;
+
+use super::Struct;
+
+impl Default for Struct {
+	fn default() -> Self {
+		Self {
+			BaseDelay:Duration::from_millis(100),
+
+			JitterEnabled:true,
+
+			MaximumAttempts:3,
+
+			MaximumDelay:Duration::from_secs(10),
+		}
+	}
+}
