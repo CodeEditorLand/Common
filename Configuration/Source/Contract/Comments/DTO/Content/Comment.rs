@@ -1,0 +1,27 @@
+//! # Comments::DTO::Content::Comment: One comment in a thread
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;
+
+/// One comment in a thread.
+#[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct Struct {
+	/// The comment's body, as markdown or plain text.
+	pub Body:String,
+
+	/// The comment's author.
+	pub Author:super::CommentAuthorInformation::Struct,
+
+	/// The comment's mode.
+	pub Mode:Option<super::super::Thread::CommentMode::Enum>,
+
+	/// The comment's context value.
+	pub ContextValue:Option<String>,
+
+	/// The comment's label.
+	pub Label:Option<String>,
+
+	/// The comment's timestamp.
+	pub Timestamp:Option<String>,
+}
