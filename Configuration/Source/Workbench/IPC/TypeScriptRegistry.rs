@@ -51,9 +51,11 @@
 //! under `Scan` rather than at their own addresses.
 
 /// Comment-aware scraping of the TS registry mirrors.
+#[path = "TypeScriptRegistry/Scan.rs"]
 pub mod Scan;
 
 /// Comparison of a declaration table against its TS mirror.
+#[path = "TypeScriptRegistry/Compare.rs"]
 pub mod Compare;
 
 pub(crate) use Compare::Aliased::Fn as CompareAliased;

@@ -3,8 +3,8 @@
 use std::collections::HashMap;
 
 /// Parse a provided boolean environment value.
-pub(super) fn Fn(super::Value::Fn:&str) -> Option<bool> {
-	match super::Value::Fn.trim() {
+pub(in crate::Runtime::Build::Dev) fn Fn(Value:&str) -> Option<bool> {
+	match Value.trim() {
 		"true" => Some(true),
 
 		"false" => Some(false),

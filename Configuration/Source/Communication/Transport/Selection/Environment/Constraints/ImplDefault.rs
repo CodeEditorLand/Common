@@ -1,6 +1,6 @@
 //! # Transport::Environment::Constraints::Default: Struct implementation
 
-use crate::Transport::Environment::{super::Type, PerformanceLevel, ReliabilityLevel};
+use crate::Transport::{Environment::{PerformanceLevel, ReliabilityLevel}, Type};
 
 use super::Struct;
 

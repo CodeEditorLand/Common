@@ -4,7 +4,7 @@ use crate::Transport::Type;
 
 impl super::super::Struct {
 	/// Estimates typical latency for a transport type in milliseconds.
-	fn EstimateLatencyMilliseconds(&self, TransportKind:Type::Enum) -> u64 {
+	pub(super) fn EstimateLatencyMilliseconds(&self, TransportKind:Type::Enum) -> u64 {
 		match TransportKind {
 			Type::Enum::IPC => 1,
 

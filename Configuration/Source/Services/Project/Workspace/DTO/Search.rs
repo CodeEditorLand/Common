@@ -18,10 +18,13 @@
 //! Schema index: this file declares its children and holds no definition of its
 //! own.
 
+#[path = "Search/Shared.rs"]
 pub mod Shared;
 
+#[path = "Search/FileSearch.rs"]
 pub mod FileSearch;
 
+#[path = "Search/TextSearch.rs"]
 pub mod TextSearch;
 
 pub use Shared::*;

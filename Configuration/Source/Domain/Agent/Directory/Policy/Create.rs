@@ -6,7 +6,7 @@ pub fn Fn(Family:&str, Source:&str) -> (bool, &'static str) {
 		.iter()
 		.find(|Each| Each.Family == Family && Each.Source == Source)
 	{
-		Some(Each) => (Each.super::Create::Fn, Each.Toggle),
+		Some(Each) => (Each.Create, Each.Toggle),
 
 		None => (false, ""),
 	}

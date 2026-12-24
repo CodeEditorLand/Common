@@ -26,10 +26,13 @@
 //! - Does not model chat events; they cross the Sky event channel.
 
 /// chat session, request and response DTOs
+#[path = "DTO/Session.rs"]
 pub mod Session;
 
 /// chat resource, agent, instruction, skill, hook and plugin DTOs
+#[path = "DTO/Resource.rs"]
 pub mod Resource;
 
 /// chat quota, remote-agent-host and mapped-edit DTOs
+#[path = "DTO/Quota.rs"]
 pub mod Quota;

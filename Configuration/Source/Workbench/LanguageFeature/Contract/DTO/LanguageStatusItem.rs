@@ -24,6 +24,7 @@ use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
 /// The severity enum of a language status item.
+#[path = "LanguageStatusItem/LanguageStatusSeverity.rs"]
 pub mod LanguageStatusSeverity;
 
 /// One language status item.

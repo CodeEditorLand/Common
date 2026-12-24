@@ -6,10 +6,10 @@ use crate::Transport::Timestamp::Generator;
 use super::Struct;
 
 impl Generator::Trait for Struct {
-	fn Now() -> super::Type {
+	fn Now() -> super::super::Type {
 		SystemTime::now()
 			.duration_since(UNIX_EPOCH)
-			.map(|Duration| Duration.as_micros() as super::Type)
+			.map(|Duration| Duration.as_micros() as super::super::Type)
 			.unwrap_or(0)
 	}
 }

@@ -14,15 +14,15 @@ pub fn Fn(Env:&HashMap<String, String>) -> Vec<(String, String)> {
 		let Literal = match *Kind {
 			"Dev" => {
 				match *Define {
-					"__DEV__" => Dev::super::Resolve::Fn(Env).to_string(),
+					"__DEV__" => Dev::Provider::Resolve::Fn(Env).to_string(),
 
-					"__TRACK_DISPOSABLES__" => Dev::Track(Env).to_string(),
+					"__TRACK_DISPOSABLES__" => Dev::Tracking::Track::Fn(Env).to_string(),
 
 					_ => continue,
 				}
 			},
 
-			"Build" => format!("{:?}", Increment::super::Resolve::Fn(Env)),
+			"Build" => format!("{:?}", Increment::Resolve::Fn(Env)),
 
 			"Env" => {
 				format!(

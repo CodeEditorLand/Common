@@ -1279,12 +1279,15 @@ DefineChannels! {
 }
 
 /// The scheduling lane a channel maps to.
+#[path = "Channel/Priority.rs"]
 pub mod Priority;
 
 /// Route metadata for the IPC channel-route resolver.
+#[path = "Channel/Route.rs"]
 pub mod Route;
 
 /// Proves the channel table round-trips, keeps wires unique and agrees with
 /// the TypeScript mirror.
 #[cfg(test)]
+#[path = "Channel/Test.rs"]
 mod Test;

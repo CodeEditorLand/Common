@@ -32,13 +32,17 @@
 //!   owns their semantics.
 
 /// debug session and console DTOs
+#[path = "DTO/Session.rs"]
 pub mod Session;
 
 /// debug stack-frame, thread, scope and variable DTOs
+#[path = "DTO/Inspect.rs"]
 pub mod Inspect;
 
 /// breakpoint DTOs and their serde default
+#[path = "DTO/Breakpoint.rs"]
 pub mod Breakpoint;
 
 /// debug-adapter descriptor and server DTOs
+#[path = "DTO/Adapter.rs"]
 pub mod Adapter;

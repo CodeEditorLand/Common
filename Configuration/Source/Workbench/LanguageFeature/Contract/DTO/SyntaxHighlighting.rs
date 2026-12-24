@@ -21,9 +21,11 @@
 use serde::{Deserialize, Serialize};
 
 /// The font style bits of one syntax-highlighting token.
+#[path = "SyntaxHighlighting/SyntaxHighlightingTokenFontStyle.rs"]
 pub mod SyntaxHighlightingTokenFontStyle;
 
 /// One colored run of characters.
+#[path = "SyntaxHighlighting/Token.rs"]
 pub mod Token;
 
 /// The result of `languages.computeFullSyntaxHighlighting`.

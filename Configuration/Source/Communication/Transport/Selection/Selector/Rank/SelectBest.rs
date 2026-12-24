@@ -20,7 +20,7 @@ impl super::super::Struct {
 		let mut Candidates = Vec::new();
 
 		for TransportKind in self.PriorityOrder.iter() {
-			match super::super::Admission::Decide::Fn(*TransportKind, Context) {
+			match super::super::Admission::Fn(*TransportKind, Context) {
 				super::super::Admission::Enum::Refused(_) => continue,
 
 				super::super::Admission::Enum::Eligible => {},

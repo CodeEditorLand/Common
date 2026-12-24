@@ -22,7 +22,9 @@
 //! - Does not model events; they cross the Sky event channel.
 
 /// comment thread, state and change-event DTOs
+#[path = "DTO/Thread.rs"]
 pub mod Thread;
 
 /// comment content and author DTOs
+#[path = "DTO/Content.rs"]
 pub mod Content;

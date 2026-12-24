@@ -21,7 +21,12 @@
 
 use std::collections::HashSet;
 use crate::Transport::{
-	Environment::Constraints, Environment::Info, Environment::Requirement, Type,
+	Environment::{
+		Constraints as EnvironmentConstraints,
+		Info,
+		Requirement as EnvironmentRequirement,
+	},
+	Type,
 };
 
 /// Context information for transport selection.
@@ -31,10 +36,10 @@ pub struct Struct {
 	EnvironmentInfo:Info::Struct,
 
 	/// What the selection requires.
-	RequirementInfo:Requirement::Struct,
+	RequirementInfo:EnvironmentRequirement::Struct,
 
 	/// What the selection is constrained by.
-	ConstraintsInfo:Constraints::Struct,
+	ConstraintsInfo:EnvironmentConstraints::Struct,
 
 	/// Transport kinds available in this environment.
 	AvailableTransports:HashSet<Type::Enum>,
@@ -48,7 +53,6 @@ mod New;
 mod Requirement;
 mod TransportAvailable;
 mod WithAvailableTransports;
-
 
 
 

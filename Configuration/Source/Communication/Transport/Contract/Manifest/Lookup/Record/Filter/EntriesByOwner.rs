@@ -4,7 +4,7 @@ use crate::Transport::Manifest::Entry::{Entry, Plane};
 
 impl super::super::Struct {
 	/// Entries owned by one plane, in declaration order.
-	pub fn EntriesByOwner(&self, Owner:Plane::Enum) -> Vec<&Entry> {
+	pub fn EntriesByOwner(&self, Owner:Plane) -> Vec<&Entry> {
 		self.Entries.iter().filter(|Each| Each.Owner == Owner).collect()
 	}
 }

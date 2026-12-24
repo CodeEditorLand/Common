@@ -5,7 +5,7 @@ use super::super::super::Vocabulary::Kind::Enum as Kind;
 
 impl super::Struct {
 	/// `Kind` and `Direction` (and `ChannelId` for channel rows) must agree.
-	fn ValidateDirection(&self) -> Result<(), String> {
+	pub(super) fn ValidateDirection(&self) -> Result<(), String> {
 		match self.Kind {
 			Kind::Request | Kind::Notification => {
 				if self.Direction != Direction::ClientToHost {

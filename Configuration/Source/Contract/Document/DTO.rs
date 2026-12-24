@@ -22,7 +22,9 @@
 ///
 /// `Text` may be empty for a deletion and `Range` may be empty for an
 /// insertion.
+#[path = "DTO/ModelContentChange.rs"]
 pub mod ModelContentChange;
 
 /// Open document metadata: URI, version and language identifier.
+#[path = "DTO/TextDocumentInfo.rs"]
 pub mod TextDocumentInfo;

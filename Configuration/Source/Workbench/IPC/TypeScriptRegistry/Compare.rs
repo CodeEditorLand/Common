@@ -21,18 +21,23 @@
 use std::path::Path;
 
 /// Why a mirror and its declaration disagree.
+#[path = "Compare/Drift.rs"]
 pub mod Drift;
 
 /// The result of comparing a declaration against a mirror.
+#[path = "Compare/Outcome.rs"]
 pub mod Outcome;
 
 /// Compare one declaration table against its TypeScript mirror.
+#[path = "Compare/Aliased.rs"]
 pub mod Aliased;
 
 /// Compare one declaration table against TypeScript source already in hand.
+#[path = "Compare/Source.rs"]
 pub mod Source;
 
 /// Compare against TypeScript source, honouring declared spelling aliases.
+#[path = "Compare/AliasedSource.rs"]
 pub mod AliasedSource;
 
 /// Compare one declaration table against its TypeScript mirror.

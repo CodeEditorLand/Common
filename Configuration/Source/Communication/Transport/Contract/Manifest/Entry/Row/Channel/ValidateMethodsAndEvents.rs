@@ -5,7 +5,7 @@ use super::super::super::Vocabulary::ChannelKind::Enum as ChannelKind;
 
 impl super::Struct {
 	/// `Kind` and the method/event lists must agree.
-	fn ValidateMethodsAndEvents(&self) -> Result<(), String> {
+	pub(super) fn ValidateMethodsAndEvents(&self) -> Result<(), String> {
 		match self.Kind {
 			ChannelKind::Call => {
 				if self.Methods.is_empty() {

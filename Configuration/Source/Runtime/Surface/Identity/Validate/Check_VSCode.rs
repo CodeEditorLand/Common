@@ -1,7 +1,7 @@
 //! # Surface::Identity::Validate::Check_VSCode: validate the module-path, symbol and member segments of a VSCode id
 
 /// Validates the module-path, symbol and member segments of a `VSCode/` id.
-pub(in crate::Surface::Identity) fn Fn(Surface:&str, Rest:&str) -> Result<super::super::Kind::Enum, String> {
+pub(in crate::Runtime::Surface::Identity) fn Fn(Surface:&str, Rest:&str) -> Result<super::super::Kind::Enum, String> {
 	let Parts:Vec<&str> = Rest.split('/').collect();
 
 	if Parts.len() < 3 {

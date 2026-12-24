@@ -22,15 +22,19 @@
 //!   instead of agreement.
 
 /// Channel ids whose Mountain wire prefix differs from the channel id.
+#[path = "Route/Alias.rs"]
 pub mod Alias;
 
 /// Prefixes served by a `starts_with("prefix:")` predicate.
+#[path = "Route/Predicate.rs"]
 pub mod Predicate;
 
 /// Prefixes whose IPC family is governed by a tier capability.
+#[path = "Route/Tier.rs"]
 pub mod Tier;
 
 /// `(Channel, Kind, Owner)` provider policy rows.
+#[path = "Route/Swallow.rs"]
 pub mod Swallow;
 
 pub use Alias::Const as Alias;

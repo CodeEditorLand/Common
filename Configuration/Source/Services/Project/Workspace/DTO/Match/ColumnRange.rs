@@ -5,6 +5,7 @@ use serde_json::Value;
 use url::Url;
 use crate::Utility::URLSerializationHelper;
 
+#[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
 	/// Zero-based UTF-8 character offset where the match starts.

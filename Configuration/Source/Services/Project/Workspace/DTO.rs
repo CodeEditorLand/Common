@@ -40,16 +40,21 @@
 //!   cross the Sky event channel.
 
 /// workspace file-event payload DTOs
+#[path = "DTO/FileEvent.rs"]
 pub mod FileEvent;
 
 /// text-search request, match and capture DTOs
+#[path = "DTO/Match.rs"]
 pub mod Match;
 
 /// workspace.getTextDiff option and result DTOs
+#[path = "DTO/TextDiff.rs"]
 pub mod TextDiff;
 
 /// workspace folder, edit and remote-exec metadata DTOs
+#[path = "DTO/Folder.rs"]
 pub mod Folder;
 
 /// workspace file and text search query, option and result DTOs
+#[path = "DTO/Search.rs"]
 pub mod Search;

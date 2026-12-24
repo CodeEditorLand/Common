@@ -12,9 +12,11 @@
 //! Schema index: `DTO` declares the `DTO` namespace and its children.
 
 /// Health-status DTOs (`SeverityLevel`).
+#[path = "DTO/HealthStatus.rs"]
 pub mod HealthStatus;
 
 /// Message-type DTOs (`MessagePriority`).
+#[path = "DTO/MessageType.rs"]
 pub mod MessageType;
 
 pub mod Target {

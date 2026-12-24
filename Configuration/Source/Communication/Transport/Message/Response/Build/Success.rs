@@ -3,6 +3,7 @@
 use std::collections::HashMap;
 use serde::{Deserialize, Serialize};
 use crate::Transport::{Correlation, Strategy, Timestamp};
+use crate::Transport::Timestamp::Generator::Trait as _;
 
 use super::super::{Error, Struct};
 

@@ -6,7 +6,7 @@ use super::super::super::Vocabulary::Wire::Enum as Wire;
 
 impl super::Struct {
 	/// The primary `Wire` and the `Transports` list must agree.
-	fn ValidateTransports(&self) -> Result<(), String> {
+	pub(super) fn ValidateTransports(&self) -> Result<(), String> {
 		if self.Wire == Wire::None {
 			if !self.Transports.is_empty() {
 				return Err(format!(

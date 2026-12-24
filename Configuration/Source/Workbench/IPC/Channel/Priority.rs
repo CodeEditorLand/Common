@@ -27,4 +27,5 @@ pub enum Enum {
 }
 
 /// Echo scheduler lane for a channel.
+#[path = "Priority/Priority.rs"]
 mod Priority;

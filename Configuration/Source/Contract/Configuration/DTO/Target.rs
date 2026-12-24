@@ -26,6 +26,7 @@ use serde::{Deserialize, Serialize};
 
 /// The checked translation between Common's target numbering and the two
 /// upstream `ConfigurationTarget` numberings.
+#[path = "Target/Mapping.rs"]
 pub mod Mapping;
 
 /// An enum that defines the target level for a configuration update. This tells

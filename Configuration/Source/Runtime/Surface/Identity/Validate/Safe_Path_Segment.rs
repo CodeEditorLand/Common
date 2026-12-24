@@ -2,7 +2,7 @@
 
 /// Whether `Segment` is a non-empty module-path segment that is neither `.`
 /// nor `..` and contains no whitespace or control characters.
-pub(in crate::Surface::Identity) fn Fn(Segment:&str) -> bool {
+pub(in crate::Runtime::Surface::Identity) fn Fn(Segment:&str) -> bool {
 	!Segment.is_empty()
 		&& Segment != "."
 		&& Segment != ".."

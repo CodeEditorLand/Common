@@ -34,6 +34,7 @@ use url::Url;
 use crate::{Environment, Error::Common};
 
 /// Data transfer objects for file decorations.
+#[path = "Decoration/DTO.rs"]
 pub mod DTO;
 
 /// The file-decoration-provider contract for an environment component.

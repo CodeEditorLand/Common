@@ -22,9 +22,11 @@
 //!   entry map and the `GetAllDiagnostics` read.
 
 /// The URIs whose diagnostics changed.
+#[path = "DTO/DiagnosticChangeEvent.rs"]
 pub mod DiagnosticChangeEvent;
 
 /// One diagnostic collection.
+#[path = "DTO/DiagnosticCollection.rs"]
 pub mod DiagnosticCollection;
 
 /// One diagnostic marker, compatible with VS Code's `IMarkerData`.
@@ -32,4 +34,5 @@ pub mod DiagnosticCollection;
 /// Mirrors the Mountain `ApplicationState::DTO::MarkerDataDTO` wire payload:
 /// 1-based start/end positions plus optional source, code, model version,
 /// related information, tags and reporting origin.
+#[path = "DTO/MarkerData.rs"]
 pub mod MarkerData;

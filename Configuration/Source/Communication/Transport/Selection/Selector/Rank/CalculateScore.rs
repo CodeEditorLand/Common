@@ -8,7 +8,7 @@ use crate::Transport::{
 
 impl super::super::Struct {
 	/// Calculates a suitability score for a transport given the context.
-	fn CalculateScore(
+	pub(super) fn CalculateScore(
 		&self,
 
 		TransportKind:Type::Enum,

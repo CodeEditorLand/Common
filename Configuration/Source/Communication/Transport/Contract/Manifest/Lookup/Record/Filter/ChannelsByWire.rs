@@ -4,7 +4,7 @@ use crate::Transport::Manifest::Entry::{Channel, Wire};
 
 impl super::super::Struct {
 	/// Channels carried by `Wire`, in declaration order.
-	pub fn ChannelsByWire(&self, Wire:Wire::Enum) -> Vec<&Channel> {
+	pub fn ChannelsByWire(&self, Wire:Wire) -> Vec<&Channel> {
 		self.Channels.iter().filter(|Each| Each.Wire == Wire).collect()
 	}
 }

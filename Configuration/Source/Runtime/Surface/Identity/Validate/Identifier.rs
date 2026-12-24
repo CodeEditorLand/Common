@@ -2,7 +2,7 @@
 
 /// Whether `Segment` is an ASCII identifier (letter or `_`, then alphanumerics
 /// or `_`).
-pub(in crate::Surface::Identity) fn Fn(Segment:&str) -> bool {
+pub(in crate::Runtime::Surface::Identity) fn Fn(Segment:&str) -> bool {
 	let mut Chars = Segment.chars();
 
 	match Chars.next() {

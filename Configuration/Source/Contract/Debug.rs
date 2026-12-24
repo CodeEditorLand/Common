@@ -44,6 +44,7 @@ use url::Url;
 use crate::{Environment, Error::Common};
 
 /// Data transfer objects for the debug surface.
+#[path = "Debug/DTO.rs"]
 pub mod DTO;
 
 /// An abstract service contract for an environment component that can manage

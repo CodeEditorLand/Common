@@ -191,6 +191,7 @@ pub enum Enum {
 	StructuralDiff = 54,
 }
 
+#[path = "ProviderType/ImplDisplay.rs"]
 mod ImplDisplay;
 
 /// Proves the numeric discriminants and the two wire renames stay pinned, and

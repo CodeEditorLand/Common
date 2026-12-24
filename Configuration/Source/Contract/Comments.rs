@@ -38,6 +38,7 @@ use url::Url;
 use crate::{Environment, Error::Common};
 
 /// Data transfer objects for the comment surface.
+#[path = "Comments/DTO.rs"]
 pub mod DTO;
 
 /// The `comments` namespace contract for an environment component:

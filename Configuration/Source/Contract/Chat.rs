@@ -50,6 +50,7 @@ use serde_json::Value;
 use crate::{Environment, Error::Common};
 
 /// Data transfer objects for the chat surface.
+#[path = "Chat/DTO.rs"]
 pub mod DTO;
 
 /// The `chat` namespace contract for an environment component: participant

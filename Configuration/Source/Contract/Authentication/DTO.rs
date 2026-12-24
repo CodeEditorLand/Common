@@ -22,7 +22,9 @@
 //!   the reverse bridge.
 
 /// authentication account and provider-option DTOs
+#[path = "DTO/Account.rs"]
 pub mod Account;
 
 /// authentication session, option and change-event DTOs
+#[path = "DTO/Session.rs"]
 pub mod Session;

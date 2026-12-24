@@ -25,13 +25,17 @@
 
 /// Shared test fixtures: the alias table and the declared `(Variant, Wire)`
 /// rows.
+#[path = "Test/Support.rs"]
 mod Support;
 
 /// Channel table and priority lane tests.
+#[path = "Test/Contract.rs"]
 mod Contract;
 
 /// TypeScript mirror parity tests.
+#[path = "Test/Mirror.rs"]
 mod Mirror;
 
 /// Route mirror parity tests.
+#[path = "Test/Route.rs"]
 mod Route;

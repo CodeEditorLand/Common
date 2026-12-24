@@ -1,7 +1,7 @@
 //! # Build::Dev::Provider: development-flag parsing, resolution and value
 
 /// Parse a provided boolean environment value.
-mod Parse;
+pub(super) mod Parse;
 
 /// Resolve `__DEV__` for one environment.
 pub mod Resolve;

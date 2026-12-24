@@ -49,6 +49,7 @@
 //!   inert Common stub row.
 
 /// `(Channel, Methods JSON)` rows, in declaration order.
+#[path = "ChannelStub/Table.rs"]
 pub mod Table;
 
 /// Looks up the declared value for one stub method without executing it.
@@ -56,6 +57,7 @@ pub mod Table;
 /// Returns the declared JSON value verbatim (including `{"__Stub":...}`
 /// sentinels) or refuses with `Common::Enum::IPCError` when the channel has no
 /// row or the row does not declare `Method`.
+#[path = "ChannelStub/Declared.rs"]
 pub mod Declared;
 
 /// Refuses to execute a stub method, naming the lane-owned Elements that own
@@ -66,7 +68,9 @@ pub mod Declared;
 /// to Mountain's IPC router. A listed row returns
 /// `Common::Enum::NotImplemented`; an unlisted channel or method returns
 /// `Common::Enum::IPCError` from `Declared::Fn`.
+#[path = "ChannelStub/Resolve.rs"]
 pub mod Resolve;
 
 #[cfg(test)]
+#[path = "ChannelStub/tests.rs"]
 mod tests;

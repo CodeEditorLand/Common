@@ -14,13 +14,17 @@
 //!   same scan.
 
 /// Remove TypeScript comments while leaving literals untouched.
+#[path = "Scan/StripComments.rs"]
 pub mod StripComments;
 
 /// The `export default { ... }` body with the `as const` tail cut.
+#[path = "Scan/Body.rs"]
 pub mod Body;
 
 /// Scrape the `Property: "wire"` pairs out of a TS registry object.
+#[path = "Scan/Entries.rs"]
 pub mod Entries;
 
 /// Scrape the wire strings out of a TS registry object.
+#[path = "Scan/Wires.rs"]
 pub mod Wires;

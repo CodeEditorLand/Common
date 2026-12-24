@@ -41,6 +41,7 @@ use serde_json::Value;
 use crate::{Environment, Error::Common};
 
 /// Data transfer objects for the authentication surface.
+#[path = "Authentication/DTO.rs"]
 pub mod DTO;
 
 /// The `authentication` namespace contract for an environment component:

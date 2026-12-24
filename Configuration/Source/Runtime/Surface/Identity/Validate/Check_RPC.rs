@@ -1,7 +1,7 @@
 //! # Surface::Identity::Validate::Check_RPC: validate the shape and optional method segments of an RPC surface
 
 /// Validates the shape and optional method segments of an RPC surface.
-pub(in crate::Surface::Identity) fn Fn(Surface:&str, Rest:&str, Family:super::super::Kind::Enum) -> Result<super::super::Kind::Enum, String> {
+pub(in crate::Runtime::Surface::Identity) fn Fn(Surface:&str, Rest:&str, Family:super::super::Kind::Enum) -> Result<super::super::Kind::Enum, String> {
 	let Parts:Vec<&str> = Rest.split('/').collect();
 
 	match Parts.as_slice() {
