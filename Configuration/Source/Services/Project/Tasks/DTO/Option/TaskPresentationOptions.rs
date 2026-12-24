@@ -1,0 +1,30 @@
+//! # Tasks::DTO::Option::TaskPresentationOptions: Task terminal presentation options
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;
+
+/// Execution::Task::Struct terminal presentation options.
+#[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct Struct {
+	/// Whether the terminal is revealed.
+	pub Reveal:Option<super::TaskRevealKind::Enum>,
+
+	/// Whether the terminal panel is focused.
+	pub Focus:Option<bool>,
+
+	/// Whether the task runs in a shared panel.
+	pub Panel:Option<super::TaskPanelKind::Enum>,
+
+	/// Whether the terminal is cleared before running.
+	pub Clear:Option<bool>,
+
+	/// Whether the terminal is closed after running.
+	pub Close:Option<bool>,
+
+	/// Whether command echoing is shown.
+	pub Echo:Option<bool>,
+
+	/// Whether the task's output is shown in the terminal.
+	pub ShowReuseMessage:Option<bool>,
+}
