@@ -1,0 +1,34 @@
+//! # Transport: the transport-layer abstraction
+//!
+//! ## Contract
+//!
+//! - Declares the transport-layer children behind `Strategy::Trait`, covering
+//!   request/response/error types, configuration, context, selector,
+//!   environment, type detection, correlation, retry, circuit breaker, registry
+//!   and the typed manifest (`Manifest`).
+//!
+//! ## Limits
+//!
+//! - Nothing at this level: declaration file; each child owns its contract and
+//!   refusals.
+//!
+//! Schema index: `Transport` declares the `Transport` namespace and its
+//! children.
+
+
+/// transport error, request, response, config, context and type values
+pub mod Message;
+
+/// transport strategy, retry, circuit-breaker and manifest contracts
+pub mod Contract;
+
+/// transport selector, environment and registry
+pub mod Selection;
+
+/// request correlation and timestamp helpers
+pub mod Time;
+
+pub use Message::{Error, Request, Response, Config, Context, Type};
+pub use Contract::{Strategy, Retry, CircuitBreaker, Manifest};
+pub use Selection::{Selector, Environment, Registry};
+pub use Time::{Correlation, Timestamp};

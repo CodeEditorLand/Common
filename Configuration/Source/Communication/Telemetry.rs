@@ -1,0 +1,42 @@
+//! # Telemetry: the shared telemetry surface for every Rust Element
+//!
+//! ## Contract
+//!
+//! - Schema index: declares the `Telemetry` namespace and its `Allowed`,
+//!   `Capture`, `Client`, `Configuration`, `EmitOTLPSpan`, `Initialize`, `Tier`
+//!   and `Traceparent` children only.
+//! - `MUST NOT` define items here; each child owns its behaviour and refusals.
+//!
+//! ## Limits
+//!
+//! - Nothing at this level: declaration file; `Allowed` owns the gates,
+//!   `Configuration` the environment names, `Capture` and `EmitOTLPSpan` the
+//!   OTLP emit paths.
+//! - Capture is a no-op unless the build has `debug_assertions` and the runtime
+//!   gates are open: `Allowed::OTLP::Fn` returns `false` otherwise.
+//! - Mountain keeps its own compile-time OTLP constants
+//!   (`Binary/Build/Telemetry`); the other Elements import this module.
+
+/// OTLP event, error and session-start shapes.
+pub mod Capture;
+
+/// `OnceLock` holding the calling tier for span/event enrichment.
+pub mod Client;
+
+/// Runtime telemetry configuration reader.
+pub mod Configuration;
+
+/// Raw HTTP OTLP span exporter.
+pub mod EmitOTLPSpan;
+
+/// Telemetry initialization (call once during boot).
+pub mod Initialize;
+
+/// Per-pipe gate checks (`OTLP`, `Cached`).
+pub mod Allowed;
+
+/// Enum identifying the calling sidecar (Air, Echo, Rest, etc.).
+pub mod Tier;
+
+/// W3C Traceparent header for distributed tracing.
+pub mod Traceparent;
