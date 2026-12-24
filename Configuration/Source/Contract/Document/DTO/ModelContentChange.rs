@@ -1,0 +1,18 @@
+//! # Document::DTO::ModelContentChange: One text change: the range to replace and the new text to insert
+
+use serde::{Deserialize, Serialize};
+use crate::LanguageFeature::DTO::Range::Struct as RangeDTO;
+
+/// One text change: the range to replace and the new text to insert.
+///
+/// `Text` may be empty for a deletion and `Range` may be empty for an
+/// insertion.
+#[derive(Serialize, Deserialize, Debug, Clone)]
+#[serde(rename_all = "camelCase")]
+pub struct Struct {
+	/// The range of text to replace.
+	pub Range:RangeDTO,
+
+	/// The new text to insert (may be empty for a deletion).
+	pub Text:String,
+}
