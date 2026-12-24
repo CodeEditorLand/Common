@@ -1,0 +1,40 @@
+//! # Tasks::DTO::Execution::Task: One task contributed by a provider
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;
+
+/// One task contributed by a provider.
+#[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct Struct {
+	/// The task's definition, opaque because its shape depends on the task
+	/// type.
+	pub Definition:Value,
+
+	/// The task's scope.
+	pub Scope:Option<super::super::Option::TaskScope::Enum>,
+
+	/// The task's display name.
+	pub Name:String,
+
+	/// The task's type identifier.
+	pub Type:Option<String>,
+
+	/// The task's source (for example the contributing extension).
+	pub Source:Option<String>,
+
+	/// The task's execution specification, opaque to Common.
+	pub Execution:Option<Value>,
+
+	/// The task's presentation options.
+	pub Presentation:Option<super::super::Option::TaskPresentationOptions::Struct>,
+
+	/// The task's problem matchers.
+	pub ProblemMatchers:Vec<String>,
+
+	/// The task's detail text.
+	pub Detail:Option<String>,
+
+	/// Whether the task is a background task.
+	pub IsBackground:bool,
+}
