@@ -1,0 +1,24 @@
+//! # Notebook::DTO::Cell::NotebookCell: One live notebook cell
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;
+
+/// One live notebook cell.
+#[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct Struct {
+	/// The cell's zero-based index.
+	pub Index:u32,
+
+	/// The cell's kind.
+	pub Kind:Option<super::NotebookCellKind::Enum>,
+
+	/// The URI of the cell's backing text document.
+	pub DocumentURI:String,
+
+	/// The cell's metadata.
+	pub Metadata:Option<Value>,
+
+	/// The cell's execution summary.
+	pub ExecutionSummary:Option<Value>,
+}

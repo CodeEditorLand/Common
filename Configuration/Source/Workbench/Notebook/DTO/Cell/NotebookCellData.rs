@@ -1,0 +1,27 @@
+//! # Notebook::DTO::Cell::NotebookCellData: One notebook cell's data
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;
+
+/// One notebook cell's data.
+#[derive(Serialize, Deserialize, Debug, Clone, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct Struct {
+	/// The cell's kind.
+	pub Kind:super::NotebookCellKind::Enum,
+
+	/// The cell's source text.
+	pub Value:String,
+
+	/// The cell's language identifier.
+	pub LanguageID:String,
+
+	/// The cell's optional metadata.
+	pub Metadata:Option<Value>,
+
+	/// The cell's optional outputs.
+	pub Outputs:Option<Vec<super::NotebookCellOutput::Struct>>,
+
+	/// The cell's optional execution summary.
+	pub ExecutionSummary:Option<Value>,
+}
