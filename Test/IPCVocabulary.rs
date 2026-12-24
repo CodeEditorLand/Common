@@ -51,17 +51,22 @@
 )]
 
 /// Every `Store::Foundation::Vocabulary::IPC` constant, as `(name, value)`.
+#[path = "IPCVocabulary/Constants.rs"]
 mod Constants;
 
 /// Constants whose Rust name differs from the channel variant spelling while
 /// naming the same channel wire.
+#[path = "IPCVocabulary/Aliases.rs"]
 mod Aliases;
 
 /// A name with underscores removed and ASCII lowercased.
+#[path = "IPCVocabulary/Normalize.rs"]
 mod Normalize;
 
 /// Every vocabulary constant that names a channel holds that channel's wire.
+#[path = "IPCVocabulary/EveryVocabularyConstantThatNamesAChannelMatchesItsWire.rs"]
 mod EveryVocabularyConstantThatNamesAChannelMatchesItsWire;
 
 /// The vocabulary holds no empty or duplicate wire strings.
+#[path = "IPCVocabulary/VocabularyConstantsAreUniqueAndNonEmpty.rs"]
 mod VocabularyConstantsAreUniqueAndNonEmpty;

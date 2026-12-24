@@ -3,13 +3,13 @@
 	"Families": [
 		{
 			"Name": "Authentication",
-			"Source": "Element/Common/Configuration/Source/Authentication/DTO.rs",
+			"Source": "Element/Common/Configuration/Source/Contract/Authentication/DTO.rs",
 			"Structs": [
-				"AuthenticationAccount",
-				"AuthenticationSession",
-				"AuthenticationProviderOptions",
-				"AuthenticationSessionOptions",
-				"AuthenticationSessionChangeEvent"
+				"Account::AuthenticationAccount::Struct",
+				"Session::AuthenticationSession::Struct",
+				"Account::AuthenticationProviderOptions::Struct",
+				"Session::AuthenticationSessionOptions::Struct",
+				"Session::AuthenticationSessionChangeEvent::Struct"
 			],
 			"Outputs": {
 				"Sky": "Element/Sky/Source/Generated/DTO/Authentication.d.ts",
@@ -18,30 +18,30 @@
 		},
 		{
 			"Name": "Chat",
-			"Source": "Element/Common/Configuration/Source/Chat/DTO.rs",
+			"Source": "Element/Common/Configuration/Source/Contract/Chat/DTO.rs",
 			"Structs": [
-				"ChatSessionStatus",
-				"ChatCopyKind",
-				"ChatParticipant",
-				"ChatSessionItem",
-				"ChatSession",
-				"ChatRequest",
-				"ChatResponse",
-				"ChatDebugEvent",
-				"ChatResource",
-				"ChatCustomAgent",
-				"ChatInstruction",
-				"ChatSkill",
-				"ChatSlashCommand",
-				"ChatHook",
-				"ChatPlugin",
-				"ChatQuotaSnapshot",
-				"ChatRateLimitSnapshot",
-				"ChatQuotaSnapshots",
-				"ChatStatusItem",
-				"RemoteAgentHost",
-				"ChatMappedEditsRequest",
-				"ChatMappedEditsResult"
+				"Session::ChatSessionStatus::Enum",
+				"Session::ChatCopyKind::Enum",
+				"Session::ChatParticipant::Struct",
+				"Session::ChatSessionItem::Struct",
+				"Session::ChatSession::Struct",
+				"Session::ChatRequest::Struct",
+				"Session::ChatResponse::Struct",
+				"Session::ChatDebugEvent::Struct",
+				"Resource::ChatResource::Struct",
+				"Resource::ChatCustomAgent::Struct",
+				"Resource::ChatInstruction::Struct",
+				"Resource::ChatSkill::Struct",
+				"Resource::ChatSlashCommand::Struct",
+				"Resource::ChatHook::Struct",
+				"Resource::ChatPlugin::Struct",
+				"Quota::ChatQuotaSnapshot::Struct",
+				"Quota::ChatRateLimitSnapshot::Struct",
+				"Quota::ChatQuotaSnapshots::Struct",
+				"Resource::ChatStatusItem::Struct",
+				"Quota::RemoteAgentHost::Struct",
+				"Quota::ChatMappedEditsRequest::Struct",
+				"Quota::ChatMappedEditsResult::Struct"
 			],
 			"Outputs": {
 				"Sky": "Element/Sky/Source/Generated/DTO/Chat.d.ts",
@@ -50,17 +50,17 @@
 		},
 		{
 			"Name": "Comments",
-			"Source": "Element/Common/Configuration/Source/Comments/DTO.rs",
+			"Source": "Element/Common/Configuration/Source/Contract/Comments/DTO.rs",
 			"Structs": [
-				"CommentMode",
-				"CommentThreadState",
-				"CommentThreadCollapsibleState",
-				"CommentThreadApplicability",
-				"CommentAuthorInformation",
-				"Comment",
-				"CommentThread",
-				"CommentThreadUpdate",
-				"CommentThreadChangeEvent"
+				"Thread::CommentMode::Enum",
+				"Thread::CommentThreadState::Enum",
+				"Thread::CommentThreadCollapsibleState::Enum",
+				"Thread::CommentThreadApplicability::Enum",
+				"Content::CommentAuthorInformation::Struct",
+				"Content::Comment::Struct",
+				"Thread::CommentThread::Struct",
+				"Thread::CommentThreadUpdate::Struct",
+				"Thread::CommentThreadChangeEvent::Struct"
 			],
 			"Outputs": {
 				"Sky": "Element/Sky/Source/Generated/DTO/Comments.d.ts",
@@ -69,7 +69,7 @@
 		},
 		{
 			"Name": "Configuration",
-			"Source": "Element/Common/Configuration/Source/Configuration/DTO.rs",
+			"Source": "Element/Common/Configuration/Source/Contract/Configuration/DTO.rs",
 			"Structs": [
 				"Initialization::Struct",
 				"InspectResult::Struct",
@@ -86,25 +86,25 @@
 		},
 		{
 			"Name": "Debug",
-			"Source": "Element/Common/Configuration/Source/Debug/DTO.rs",
+			"Source": "Element/Common/Configuration/Source/Contract/Debug/DTO.rs",
 			"Structs": [
-				"DebugConfigurationProviderTriggerKind",
-				"DebugSession",
-				"Breakpoint",
-				"SourceBreakpoint",
-				"FunctionBreakpoint",
-				"DebugAdapterExecutable",
-				"DebugAdapterServer",
-				"DebugAdapterNamedPipeServer",
-				"DebugAdapterDescriptor",
-				"DebugStackFrame",
-				"DebugThread",
-				"DebugScope",
-				"DebugVariable",
-				"DebugSessionCustomEvent",
-				"DebugSessionOptions",
-				"DebugConsoleMessage",
-				"BreakpointEntry"
+				"Session::DebugConfigurationProviderTriggerKind::Enum",
+				"Session::DebugSession::Struct",
+				"Breakpoint::Breakpoint::Struct",
+				"Breakpoint::SourceBreakpoint::Struct",
+				"Breakpoint::FunctionBreakpoint::Struct",
+				"Adapter::DebugAdapterExecutable::Struct",
+				"Adapter::DebugAdapterServer::Struct",
+				"Adapter::DebugAdapterNamedPipeServer::Struct",
+				"Adapter::DebugAdapterDescriptor::Enum",
+				"Inspect::DebugStackFrame::Struct",
+				"Inspect::DebugThread::Struct",
+				"Inspect::DebugScope::Struct",
+				"Inspect::DebugVariable::Struct",
+				"Session::DebugSessionCustomEvent::Struct",
+				"Session::DebugSessionOptions::Struct",
+				"Session::DebugConsoleMessage::Struct",
+				"Breakpoint::BreakpointEntry::Struct"
 			],
 			"Outputs": {
 				"Sky": "Element/Sky/Source/Generated/DTO/Debug.d.ts",
@@ -113,7 +113,7 @@
 		},
 		{
 			"Name": "Decoration",
-			"Source": "Element/Common/Configuration/Source/Decoration/DTO.rs",
+			"Source": "Element/Common/Configuration/Source/Contract/Decoration/DTO.rs",
 			"Structs": ["FileDecoration"],
 			"Outputs": {
 				"Sky": "Element/Sky/Source/Generated/DTO/Decoration.d.ts",
@@ -122,11 +122,11 @@
 		},
 		{
 			"Name": "Diagnostic",
-			"Source": "Element/Common/Configuration/Source/Diagnostic/DTO.rs",
+			"Source": "Element/Common/Configuration/Source/Contract/Diagnostic/DTO.rs",
 			"Structs": [
-				"DiagnosticChangeEvent",
-				"DiagnosticCollection",
-				"MarkerData"
+				"DiagnosticChangeEvent::Struct",
+				"DiagnosticCollection::Struct",
+				"MarkerData::Struct"
 			],
 			"Outputs": {
 				"Sky": "Element/Sky/Source/Generated/DTO/Diagnostic.d.ts",
@@ -135,8 +135,8 @@
 		},
 		{
 			"Name": "Document",
-			"Source": "Element/Common/Configuration/Source/Document/DTO.rs",
-			"Structs": ["ModelContentChange", "TextDocumentInfo"],
+			"Source": "Element/Common/Configuration/Source/Contract/Document/DTO.rs",
+			"Structs": ["ModelContentChange::Struct", "TextDocumentInfo::Struct"],
 			"Outputs": {
 				"Sky": "Element/Sky/Source/Generated/DTO/Document.d.ts",
 				"Mountain": "Element/Mountain/Configuration/Generated/DTO/Document.rs"
@@ -144,7 +144,7 @@
 		},
 		{
 			"Name": "DTO",
-			"Source": "Element/Common/Configuration/Source/DTO.rs",
+			"Source": "Element/Common/Configuration/Source/Runtime/DTO.rs",
 			"Structs": ["Struct"],
 			"Outputs": {
 				"Sky": "Element/Sky/Source/Generated/DTO/DTO.d.ts",
@@ -153,12 +153,12 @@
 		},
 		{
 			"Name": "FileSystem",
-			"Source": "Element/Common/Configuration/Source/FileSystem/DTO.rs",
+			"Source": "Element/Common/Configuration/Source/Workbench/FileSystem/Contract/DTO.rs",
 			"Structs": [
-				"Stat::Loss",
-				"Stat::Field",
+				"Stat::Mapping::Loss",
+				"Stat::Mapping::Field",
 				"Stat::Struct",
-				"Type::Struct",
+				"Type::Bits::Record::Struct",
 				"Type::Enum"
 			],
 			"Outputs": {
@@ -168,7 +168,7 @@
 		},
 		{
 			"Name": "IPC",
-			"Source": "Element/Common/Configuration/Source/IPC/DTO.rs",
+			"Source": "Element/Common/Configuration/Source/Workbench/IPC/DTO.rs",
 			"Structs": [
 				"HealthStatus::SeverityLevel::Enum",
 				"MessageType::MessagePriority::Enum",
@@ -181,24 +181,24 @@
 		},
 		{
 			"Name": "LanguageFeature",
-			"Source": "Element/Common/Configuration/Source/LanguageFeature/DTO.rs",
+			"Source": "Element/Common/Configuration/Source/Workbench/LanguageFeature/Contract/DTO.rs",
 			"Structs": [
-				"CompletionContext::Struct",
-				"CompletionContext::Enum",
-				"CompletionItem::Struct",
-				"CompletionList::Struct",
-				"HoverResult::Struct",
-				"MarkdownString::Struct",
-				"Location::Struct",
-				"LanguageStatusItem::LanguageStatusSeverity",
-				"LanguageStatusItem::Struct",
-				"Position::Struct",
-				"ProviderType::Enum",
-				"Range::Struct",
-				"TextEdit::Struct",
-				"SyntaxHighlighting::SyntaxHighlightingTokenFontStyle",
-				"SyntaxHighlighting::Token",
-				"SyntaxHighlighting::Struct"
+				"Completion::CompletionContext::Struct",
+				"Completion::CompletionContext::TriggerKind::Enum",
+				"Completion::CompletionItem::Struct",
+				"Completion::CompletionList::Struct",
+				"Span::HoverResult::Struct",
+				"Span::MarkdownString::Struct",
+				"Span::Location::Struct",
+				"Language::LanguageStatusItem::LanguageStatusSeverity::Enum",
+				"Language::LanguageStatusItem::Struct",
+				"Span::Position::Struct",
+				"Language::ProviderType::Enum",
+				"Span::Range::Struct",
+				"Span::TextEdit::Struct",
+				"Language::SyntaxHighlighting::SyntaxHighlightingTokenFontStyle::Enum",
+				"Language::SyntaxHighlighting::Token::Struct",
+				"Language::SyntaxHighlighting::Struct"
 			],
 			"Outputs": {
 				"Sky": "Element/Sky/Source/Generated/DTO/LanguageFeature.d.ts",
@@ -207,18 +207,18 @@
 		},
 		{
 			"Name": "LanguageModel",
-			"Source": "Element/Common/Configuration/Source/LanguageModel/DTO.rs",
+			"Source": "Element/Common/Configuration/Source/Workbench/LanguageModel/DTO.rs",
 			"Structs": [
-				"LanguageModelChatMessageRole",
-				"LanguageModelChatMessage",
-				"LanguageModelChatTool",
-				"LanguageModelToolCall",
-				"LanguageModelToolResult",
-				"McpStdioServerDefinition",
-				"McpHttpServerDefinition",
-				"LanguageModelToolInformation",
-				"LanguageModelToolDefinition",
-				"LanguageModelProxy"
+				"Chat::LanguageModelChatMessageRole::Enum",
+				"Chat::LanguageModelChatMessage::Struct",
+				"Chat::LanguageModelChatTool::Struct",
+				"Chat::LanguageModelToolCall::Struct",
+				"Chat::LanguageModelToolResult::Struct",
+				"Tool::McpStdioServerDefinition::Struct",
+				"Tool::McpHttpServerDefinition::Struct",
+				"Tool::LanguageModelToolInformation::Struct",
+				"Tool::LanguageModelToolDefinition::Struct",
+				"Tool::LanguageModelProxy::Struct"
 			],
 			"Outputs": {
 				"Sky": "Element/Sky/Source/Generated/DTO/LanguageModel.d.ts",
@@ -227,8 +227,8 @@
 		},
 		{
 			"Name": "Localization",
-			"Source": "Element/Common/Configuration/Source/Localization/DTO.rs",
-			"Structs": ["Bundle", "Locale"],
+			"Source": "Element/Common/Configuration/Source/Workbench/Localization/DTO.rs",
+			"Structs": ["Bundle::Struct", "Locale::Struct"],
 			"Outputs": {
 				"Sky": "Element/Sky/Source/Generated/DTO/Localization.d.ts",
 				"Mountain": "Element/Mountain/Configuration/Generated/DTO/Localization.rs"
@@ -236,18 +236,18 @@
 		},
 		{
 			"Name": "Notebook",
-			"Source": "Element/Common/Configuration/Source/Notebook/DTO.rs",
+			"Source": "Element/Common/Configuration/Source/Workbench/Notebook/DTO.rs",
 			"Structs": [
-				"NotebookCellKind",
-				"NotebookCellExecutionState",
-				"NotebookControllerAffinity",
-				"NotebookRange",
-				"NotebookCellData",
-				"NotebookData",
-				"NotebookCellOutput",
-				"NotebookCellOutputItem",
-				"NotebookCell",
-				"NotebookDocument"
+				"Cell::NotebookCellKind::Enum",
+				"Cell::NotebookCellExecutionState::Enum",
+				"Document::NotebookControllerAffinity::Enum",
+				"Document::NotebookRange::Struct",
+				"Cell::NotebookCellData::Struct",
+				"Document::NotebookData::Struct",
+				"Cell::NotebookCellOutput::Struct",
+				"Cell::NotebookCellOutputItem::Struct",
+				"Cell::NotebookCell::Struct",
+				"Document::NotebookDocument::Struct"
 			],
 			"Outputs": {
 				"Sky": "Element/Sky/Source/Generated/DTO/Notebook.d.ts",
@@ -256,8 +256,8 @@
 		},
 		{
 			"Name": "Progress",
-			"Source": "Element/Common/Configuration/Source/Progress/DTO.rs",
-			"Structs": ["ProgressLocation", "ProgressOptions"],
+			"Source": "Element/Common/Configuration/Source/Workbench/Progress/DTO.rs",
+			"Structs": ["ProgressLocation::Enum", "ProgressOptions::Struct"],
 			"Outputs": {
 				"Sky": "Element/Sky/Source/Generated/DTO/Progress.d.ts",
 				"Mountain": "Element/Mountain/Configuration/Generated/DTO/Progress.rs"
@@ -265,15 +265,15 @@
 		},
 		{
 			"Name": "SourceControlManagement",
-			"Source": "Element/Common/Configuration/Source/SourceControlManagement/DTO.rs",
+			"Source": "Element/Common/Configuration/Source/Services/Project/SourceControlManagement/DTO.rs",
 			"Structs": [
 				"Create::Struct",
 				"Group::Struct",
 				"GroupUpdate::Struct",
 				"InputBox::Struct",
 				"Provider::Struct",
-				"QuickDiff::QuickDiffProvider",
-				"QuickDiff::QuickDiffState",
+				"QuickDiff::QuickDiffProvider::Struct",
+				"QuickDiff::QuickDiffState::Struct",
 				"Resource::Struct",
 				"Update::Struct"
 			],
@@ -284,7 +284,7 @@
 		},
 		{
 			"Name": "StatusBar",
-			"Source": "Element/Common/Configuration/Source/StatusBar/DTO.rs",
+			"Source": "Element/Common/Configuration/Source/Services/Surface/StatusBar/DTO.rs",
 			"Structs": ["Struct"],
 			"Outputs": {
 				"Sky": "Element/Sky/Source/Generated/DTO/StatusBar.d.ts",
@@ -293,8 +293,8 @@
 		},
 		{
 			"Name": "Storage",
-			"Source": "Element/Common/Configuration/Source/Storage/DTO.rs",
-			"Structs": ["StorageChangeEvent", "StorageEntry"],
+			"Source": "Element/Common/Configuration/Source/Services/Project/Storage/DTO.rs",
+			"Structs": ["StorageChangeEvent::Struct", "StorageEntry::Struct"],
 			"Outputs": {
 				"Sky": "Element/Sky/Source/Generated/DTO/Storage.d.ts",
 				"Mountain": "Element/Mountain/Configuration/Generated/DTO/Storage.rs"
@@ -302,16 +302,16 @@
 		},
 		{
 			"Name": "Tasks",
-			"Source": "Element/Common/Configuration/Source/Tasks/DTO.rs",
+			"Source": "Element/Common/Configuration/Source/Services/Project/Tasks/DTO.rs",
 			"Structs": [
-				"TaskScope",
-				"TaskRevealKind",
-				"TaskPanelKind",
-				"TaskRunOn",
-				"TaskPresentationOptions",
-				"Task",
-				"TaskExecution",
-				"TaskProcess"
+				"Option::TaskScope::Enum",
+				"Option::TaskRevealKind::Enum",
+				"Option::TaskPanelKind::Enum",
+				"Option::TaskRunOn::Enum",
+				"Option::TaskPresentationOptions::Struct",
+				"Execution::Task::Struct",
+				"Execution::TaskExecution::Struct",
+				"Execution::TaskProcess::Struct"
 			],
 			"Outputs": {
 				"Sky": "Element/Sky/Source/Generated/DTO/Tasks.d.ts",
@@ -320,17 +320,17 @@
 		},
 		{
 			"Name": "Testing",
-			"Source": "Element/Common/Configuration/Source/Testing/DTO.rs",
+			"Source": "Element/Common/Configuration/Source/Services/Quality/Testing/DTO.rs",
 			"Structs": [
-				"TestRunProfileKind",
-				"TestResultState",
-				"TestItem",
-				"TestRunRequest",
-				"TestMessage",
-				"TestMessageStackFrame",
-				"TestCoverageCount",
-				"TestRun",
-				"TestResult"
+				"Item::TestRunProfileKind::Enum",
+				"Item::TestResultState::Enum",
+				"Item::TestItem::Struct",
+				"Item::TestRunRequest::Struct",
+				"Item::TestMessage::Struct",
+				"Item::TestMessageStackFrame::Struct",
+				"Item::TestCoverageCount::Struct",
+				"Run::TestRun::Struct",
+				"Run::TestResult::Struct"
 			],
 			"Outputs": {
 				"Sky": "Element/Sky/Source/Generated/DTO/Testing.d.ts",
@@ -339,7 +339,7 @@
 		},
 		{
 			"Name": "TreeView",
-			"Source": "Element/Common/Configuration/Source/TreeView/DTO.rs",
+			"Source": "Element/Common/Configuration/Source/Services/Surface/TreeView/DTO.rs",
 			"Structs": ["Item::Struct", "Options::Struct"],
 			"Outputs": {
 				"Sky": "Element/Sky/Source/Generated/DTO/TreeView.d.ts",
@@ -348,17 +348,17 @@
 		},
 		{
 			"Name": "UserInterface",
-			"Source": "Element/Common/Configuration/Source/UserInterface/DTO.rs",
+			"Source": "Element/Common/Configuration/Source/Services/Surface/UserInterface/DTO.rs",
 			"Structs": [
-				"Dialog::Struct",
-				"FileFilter::Struct",
-				"InputBox::Struct",
-				"Message::Struct",
-				"Severity::Enum",
-				"OpenDialog::Struct",
-				"QuickPickItem::Struct",
-				"QuickPick::Struct",
-				"SaveDialog::Struct"
+				"Dialogs::Dialog::Struct",
+				"Dialogs::FileFilter::Struct",
+				"Prompts::InputBox::Struct",
+				"Dialogs::Message::Struct",
+				"Dialogs::Severity::Enum",
+				"Dialogs::OpenDialog::Struct",
+				"Prompts::QuickPickItem::Struct",
+				"Prompts::QuickPick::Struct",
+				"Dialogs::SaveDialog::Struct"
 			],
 			"Outputs": {
 				"Sky": "Element/Sky/Source/Generated/DTO/UserInterface.d.ts",
@@ -367,7 +367,7 @@
 		},
 		{
 			"Name": "Webview",
-			"Source": "Element/Common/Configuration/Source/Webview/DTO.rs",
+			"Source": "Element/Common/Configuration/Source/Services/Surface/Webview/DTO.rs",
 			"Structs": ["Struct"],
 			"Outputs": {
 				"Sky": "Element/Sky/Source/Generated/DTO/Webview.d.ts",
@@ -376,29 +376,29 @@
 		},
 		{
 			"Name": "Window",
-			"Source": "Element/Common/Configuration/Source/Window/DTO.rs",
+			"Source": "Element/Common/Configuration/Source/Services/Surface/Window/DTO.rs",
 			"Structs": [
-				"TabInputKind",
-				"ColorThemeKind",
-				"TextEditorSelectionChangeKind",
-				"TextEditorRevealType",
-				"Tab",
-				"TabGroup",
-				"TabGroups",
-				"TextEditor",
-				"WindowState",
-				"ColorTheme",
-				"BrowserTab",
-				"QuickPickSession",
-				"InputBoxSession",
-				"LinkPresentationStatus",
-				"LinkPresentationChanges",
-				"LinkPresentationData",
-				"LinkPresentationRule",
-				"ShareProvider",
-				"ShareableItem",
-				"ProfileContentHandler",
-				"WindowStateSnapshot"
+				"Tab::TabInputKind::Enum",
+				"State::ColorThemeKind::Enum",
+				"Editor::TextEditorSelectionChangeKind::Enum",
+				"Editor::TextEditorRevealType::Enum",
+				"Tab::Tab::Struct",
+				"Tab::TabGroup::Struct",
+				"Tab::TabGroups::Struct",
+				"Editor::TextEditor::Struct",
+				"State::WindowState::Struct",
+				"State::ColorTheme::Struct",
+				"Session::BrowserTab::Struct",
+				"Session::QuickPickSession::Struct",
+				"Session::InputBoxSession::Struct",
+				"Link::LinkPresentationStatus::Struct",
+				"Link::LinkPresentationChanges::Struct",
+				"Link::LinkPresentationData::Struct",
+				"Link::LinkPresentationRule::Struct",
+				"Share::ShareProvider::Struct",
+				"Share::ShareableItem::Struct",
+				"Share::ProfileContentHandler::Struct",
+				"State::WindowStateSnapshot::Struct"
 			],
 			"Outputs": {
 				"Sky": "Element/Sky/Source/Generated/DTO/Window.d.ts",
@@ -407,38 +407,38 @@
 		},
 		{
 			"Name": "Workspace",
-			"Source": "Element/Common/Configuration/Source/Workspace/DTO.rs",
+			"Source": "Element/Common/Configuration/Source/Services/Project/Workspace/DTO.rs",
 			"Structs": [
-				"WorkspaceFolder",
-				"WorkspaceFoldersChangeEvent",
-				"FileCreateEvent",
-				"FileDeleteEvent",
-				"FileRenamePair",
-				"FileRenameEvent",
-				"TextDiffOptions",
-				"TextDiffInnerChange",
-				"TextDiffChange",
-				"TextDiffMove",
-				"TextDiffComplete",
-				"TextDiffResponse",
-				"FindFiles2Options",
-				"ExcludeSettingOptions",
-				"WorkspaceEditUndoStep",
-				"RemoteExecServer",
-				"SearchOptions",
-				"FileSearchQuery",
-				"FileSearchOptions",
-				"TextSearchQuery",
-				"TextSearchPreviewOptions",
-				"TextSearchOptions",
-				"TextSearchRequestOptions",
-				"TextSearchResult",
-				"TextSearchComplete",
-				"ColumnRange",
-				"CaptureGroup",
-				"TextMatch",
-				"FileMatch",
-				"WorkspaceFolderRef"
+				"Folder::WorkspaceFolder::Struct",
+				"Folder::WorkspaceFoldersChangeEvent::Struct",
+				"FileEvent::FileCreateEvent::Struct",
+				"FileEvent::FileDeleteEvent::Struct",
+				"FileEvent::FileRenamePair::Struct",
+				"FileEvent::FileRenameEvent::Struct",
+				"TextDiff::TextDiffOptions::Struct",
+				"TextDiff::TextDiffInnerChange::Struct",
+				"TextDiff::TextDiffChange::Struct",
+				"TextDiff::TextDiffMove::Struct",
+				"TextDiff::TextDiffComplete::Struct",
+				"TextDiff::TextDiffResponse::Struct",
+				"Search::FileSearch::FindFiles2Options::Struct",
+				"Search::FileSearch::ExcludeSettingOptions::Enum",
+				"Folder::WorkspaceEditUndoStep::Struct",
+				"Folder::RemoteExecServer::Struct",
+				"Search::Shared::SearchOptions::Struct",
+				"Search::FileSearch::FileSearchQuery::Struct",
+				"Search::FileSearch::FileSearchOptions::Struct",
+				"Search::TextSearch::TextSearchQuery::Struct",
+				"Search::TextSearch::TextSearchPreviewOptions::Struct",
+				"Search::TextSearch::TextSearchOptions::Struct",
+				"Match::TextSearchRequestOptions::Struct",
+				"Search::TextSearch::TextSearchResult::Struct",
+				"Search::TextSearch::TextSearchComplete::Struct",
+				"Match::ColumnRange::Struct",
+				"Match::CaptureGroup::Struct",
+				"Match::TextMatch::Struct",
+				"Match::FileMatch::Struct",
+				"Folder::WorkspaceFolderRef::Struct"
 			],
 			"Outputs": {
 				"Sky": "Element/Sky/Source/Generated/DTO/Workspace.d.ts",

@@ -385,7 +385,7 @@ pub mod Common {
 	/// split between Common and the lane-owned Element.
 	#[cfg(test)]
 	mod Test {
-		use crate::Enum;
+		use super::Enum;
 
 		#[test]
 		fn NotImplementedDisplayNamesFeature() {

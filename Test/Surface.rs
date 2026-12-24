@@ -33,10 +33,17 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
+#[path = "Surface/Identity_Classifies_Known_Families.rs"]
 mod Identity_Classifies_Known_Families;
+#[path = "Surface/Identity_Checks_And_Validates.rs"]
 mod Identity_Checks_And_Validates;
+#[path = "Surface/Identity_Constructors_Round_Trip.rs"]
 mod Identity_Constructors_Round_Trip;
+#[path = "Surface/Path_Roots_Are_The_Single_Spelling.rs"]
 mod Path_Roots_Are_The_Single_Spelling;
+#[path = "Surface/Path_Builders_Spell_The_Trees.rs"]
 mod Path_Builders_Spell_The_Trees;
+#[path = "Surface/Path_Round_Trips_Every_Builder.rs"]
 mod Path_Round_Trips_Every_Builder;
+#[path = "Surface/Path_Refuses_Outside_And_Index_Files.rs"]
 mod Path_Refuses_Outside_And_Index_Files;

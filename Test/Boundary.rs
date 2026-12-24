@@ -27,4 +27,5 @@
 
 Common::Boundary_Tests!(Common);
 
+#[path = "Boundary/Token_Exceptions_Allow_Only_The_Product_Owned_Writer.rs"]
 mod Token_Exceptions_Allow_Only_The_Product_Owned_Writer;

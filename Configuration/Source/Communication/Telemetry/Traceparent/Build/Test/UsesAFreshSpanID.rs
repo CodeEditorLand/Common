@@ -1,16 +1,14 @@
 //! # Telemetry::Traceparent::Build::Test::UsesAFreshSpanID: 8 consecutive calls do not all return the same header
 
-use super::super::Fn;
-
 /// 8 consecutive calls do not all return the same header.
 #[test]
 fn Fn() {
-	let First = Fn();
+	let First = super::super::Fn();
 
 	let mut Different = false;
 
 	for _ in 0..8 {
-		if Fn() != First {
+		if super::super::Fn() != First {
 			Different = true;
 		}
 	}

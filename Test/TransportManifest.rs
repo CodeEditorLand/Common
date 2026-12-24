@@ -46,19 +46,25 @@
 
 /// Shared row fixtures: the valid request, channel-call, event and channel
 /// rows used as mutation bases.
+#[path = "TransportManifest/Support.rs"]
 mod Support;
 
 /// Wire and plane round-trip tests.
+#[path = "TransportManifest/Wire.rs"]
 mod Wire;
 
 /// Entry row serde, validation and shape tests.
+#[path = "TransportManifest/Entry.rs"]
 mod Entry;
 
 /// Channel row validation tests.
+#[path = "TransportManifest/Channel.rs"]
 mod Channel;
 
 /// Collection and manifest validation tests.
+#[path = "TransportManifest/Validate.rs"]
 mod Validate;
 
 /// Catalog lookup and refusal tests.
+#[path = "TransportManifest/Catalog.rs"]
 mod Catalog;

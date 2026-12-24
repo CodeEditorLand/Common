@@ -11,7 +11,7 @@ impl Struct {
 	pub fn FromTransportError(
 	CorrelationIdentifier:Correlation::Type,
 
-	TransportError:&super::super::Error::Struct,
+	TransportError:&crate::Transport::Error::Struct,
 	) -> Self {
 	Self::Failure(
 		CorrelationIdentifier,
