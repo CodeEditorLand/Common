@@ -1,0 +1,15 @@
+//! # Chat::DTO::Resource::ChatPlugin: An agent plugin resource
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;
+
+/// An agent plugin resource.
+#[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct Struct {
+	/// The plugin's URI.
+	pub URI:String,
+
+	/// Session types for which the plugin is offered.
+	pub SessionTypes:Vec<String>,
+}
