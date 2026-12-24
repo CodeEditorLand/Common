@@ -1,0 +1,15 @@
+//! # Chat::DTO::Session::ChatCopyKind: What a chat copy action copies
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;
+
+/// What a chat copy action copies.
+#[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[repr(u8)]
+pub enum Enum {
+	/// Copy the whole response.
+	Action = 1,
+
+	/// Copy a code block.
+	CodeBlock = 2,
+}
