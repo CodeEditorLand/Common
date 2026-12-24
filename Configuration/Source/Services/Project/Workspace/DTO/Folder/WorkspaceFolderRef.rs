@@ -1,0 +1,21 @@
+//! # Workspace::DTO::Folder::WorkspaceFolderRef: The RPC workspace-folder wire shape (`uri`, `name`)
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;
+use url::Url;
+use crate::Utility::URLSerializationHelper;
+
+/// The RPC workspace-folder wire shape (`uri`, `name`).
+///
+/// Distinct from the typed `WorkspaceFolder::Struct` (`URI` as `Url` plus `Index`);
+/// this matches the provider-side `RPC::Workspace::WorkspaceFolder::Struct::Struct`.
+#[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq, Eq)]
+#[serde(rename_all = "camelCase")]
+pub struct Struct {
+	/// Folder URI string.
+	#[serde(rename = "uri")]
+	pub URI:String,
+
+	/// Folder display name.
+	pub Name:String,
+}
