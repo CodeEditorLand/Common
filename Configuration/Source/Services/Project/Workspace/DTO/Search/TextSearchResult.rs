@@ -1,0 +1,20 @@
+//! # Workspace::DTO::Search::TextSearchResult: One text-search result
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;
+use url::Url;
+use crate::Utility::URLSerializationHelper;
+
+/// One text-search result.
+#[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct Struct {
+	/// The URI of the matching file.
+	pub URI:String,
+
+	/// The match range.
+	pub Range:Option<Value>,
+
+	/// The preview text.
+	pub Preview:Option<Value>,
+}
