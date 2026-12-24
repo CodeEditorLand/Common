@@ -1,0 +1,22 @@
+//! # Common::Test::IPCVocabulary::VocabularyConstantsAreUniqueAndNonEmpty: the vocabulary holds no empty or duplicate wire strings
+
+use std::collections::BTreeSet;
+
+use super::Constants::Const as Constants;
+
+/// The vocabulary holds no empty or duplicate wire strings.
+#[test]
+fn Fn() {
+	let mut Seen:BTreeSet<&str> = BTreeSet::new();
+
+	for (Name, Value) in Constants {
+		assert!(!Value.is_empty(), "Store::Foundation::Vocabulary::IPC::{Name} is empty");
+
+		assert!(
+			Seen.insert(*Value),
+			"duplicate Store::Foundation::Vocabulary::IPC value {Value:?} at {Name}"
+		);
+	}
+
+	assert_eq!(Seen.len(), Constants.len());
+}
