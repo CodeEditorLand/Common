@@ -1,0 +1,35 @@
+//! # LanguageFeature::ProvideDocumentSymbols: request document symbols
+//!
+//! ## Contract
+//!
+//! - `Fn(DocumentURI) -> Action::Struct<...>`: create an effect that requests
+//!   document symbols for `DocumentURI` from `Registry::Trait`, resolving to
+//!   `Option<Value>`.
+//! - `MUST NOT` parse the document locally; the effect forwards the URI to
+//!   `Registry::ProvideDocumentSymbols`.
+//!
+//! ## Limits
+//!
+//! - Nothing locally: `ProvideDocumentSymbols` returns its own error through
+//!   `Common::Enum`.
+
+use std::sync::Arc;
+
+use serde_json::Value;
+use url::Url;
+
+use crate::LanguageFeature::Registry;
+use crate::{Effect::Action, Error::Common};
+
+/// Creates an effect that, when executed, will request document symbols.
+pub fn Fn(
+	DocumentURI:Url,
+) -> Action::Struct<Arc<dyn Registry::Trait>, Common::Enum, Option<Value>> {
+	Action::Struct::New(Arc::new(move |Registry:Arc<dyn Registry::Trait>| {
+		let DocumentURIClone = DocumentURI.clone();
+
+		Box::pin(async move {
+			Registry.ProvideDocumentSymbols(DocumentURIClone).await
+		})
+	}))
+}

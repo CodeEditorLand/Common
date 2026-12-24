@@ -1,0 +1,47 @@
+//! # LanguageFeature::ProvideHover: request hover information
+//!
+//! ## Contract
+//!
+//! - `Fn(DocumentURI, PositionDTO) -> Action::Struct<...>`: create an effect
+//!   that requests hover information at `PositionDTO` from `Registry::Trait`,
+//!   resolving to `Option<HoverResult::Struct>`.
+//! - `MUST NOT` inspect the document locally; the effect forwards the URI and
+//!   position to `Registry::ProvideHover`.
+//!
+//! ## Limits
+//!
+//! - Nothing locally: `ProvideHover` returns its own error through
+//!   `Common::Enum`.
+
+use std::sync::Arc;
+
+use url::Url;
+
+use crate::LanguageFeature::{
+	DTO::{HoverResult, Position},
+	Registry,
+};
+use crate::{Effect::Action, Error::Common};
+
+/// Creates an effect that, when executed, will request hover information for a
+/// symbol at a given position in a document.
+///
+/// It uses the `LanguageFeatureProviderRegistry` capability from the
+/// environment to find and invoke the appropriate hover provider.
+pub fn Fn(
+	DocumentURI:Url,
+
+	PositionDTO:Position::Struct,
+) -> Action::Struct<
+	Arc<dyn Registry::Trait>,
+	Common::Enum,
+	Option<HoverResult::Struct>,
+> {
+	Action::Struct::New(Arc::new(move |Registry:Arc<dyn Registry::Trait>| {
+		let URIClone = DocumentURI.clone();
+
+		Box::pin(
+			async move { Registry.ProvideHover(URIClone, PositionDTO).await },
+		)
+	}))
+}
