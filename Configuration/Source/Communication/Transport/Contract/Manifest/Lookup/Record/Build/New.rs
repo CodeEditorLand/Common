@@ -1,0 +1,20 @@
+//! # Transport::Manifest::Lookup::Record::Build::New: build a catalog after validating every row, id and channel reference
+
+use crate::Transport::Manifest::Entry::{Channel, Entry};
+
+impl super::super::Struct {
+	/// Build a catalog after validating every row, id and channel reference.
+	///
+	/// # Errors
+	///
+	/// Returns the first `Validate::Manifest` refusal.
+	pub fn New(
+		Entries:Vec<Entry>,
+
+		Channels:Vec<Channel>,
+	) -> Result<Self, String> {
+		crate::Transport::Manifest::Validate::Manifest::Fn(&Entries, &Channels)?;
+
+		Ok(Self { Entries, Channels })
+	}
+}
