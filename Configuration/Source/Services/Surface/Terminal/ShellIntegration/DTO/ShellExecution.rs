@@ -1,0 +1,20 @@
+//! # Terminal::ShellIntegration::DTO::ShellExecution: One shell execution command line
+
+use serde::{Deserialize, Serialize};
+
+/// One shell execution command line.
+#[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq, Eq)]
+#[serde(rename_all = "camelCase")]
+pub struct Struct {
+	/// The full command line.
+	pub CommandLine:String,
+
+	/// The command name, when detected.
+	pub Command:Option<String>,
+
+	/// The command's arguments, when detected.
+	pub Args:Vec<String>,
+
+	/// The command's working directory.
+	pub Cwd:Option<String>,
+}
