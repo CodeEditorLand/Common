@@ -5,7 +5,7 @@
  *
  * ## Contract
  *
- * - `Ok<T>(value) -> AsyncOk<T>` and `Err<E>(type, cause?) -> AsyncErr<E>`: non-promise constructors matching `EffectSmol`'s shapes.
+ * - `Ok<T>(value) -> AsyncOk<T>` and `Err<E>(type, cause?) -> AsyncErr<E>`: non-promise constructors delegating to `EffectSmol/Function/Succeed` and `EffectSmol/Function/Fail`.
  * - `isOk(result)` and `isErr(result)`: type guards on `result.ok`.
  * - `unwrap(result) -> T`: returns `value`, or throws when `ok` is false.
  * - `unwrapErr(result) -> { type, cause? }`: returns the error, or throws when `ok` is true.
@@ -15,41 +15,17 @@
  *
  * - Does not preserve a narrow error type in `unwrap` (`AsyncErr<string>` only); `isOk` widens `E` to `string`.
  * - Does not wrap the thrown `unwrap`/`unwrapErr` errors as `AsyncErr`.
- * - Duplicates the shapes from `Async.succeed`/`Async.fail`; it adds only guards and throws.
+ * - Delegates the shapes to `Async.succeed`/`Async.fail`; it adds only guards and throws.
  */
 
-import type { AsyncErr, AsyncOk } from "./EffectSmol.js";
+export { default as Ok } from "./Result/Function/Ok.js";
 
-/** Returns an `AsyncOk<T>` with `ok: true`. */
-export const Ok = <T>(value: T): AsyncOk<T> => ({ ok: true, value }) as const;
+export { default as Err } from "./Result/Function/Err.js";
 
-/** Returns an `AsyncErr<E>` with `ok: false` and `error: { type, cause? }`. */
-export const Err = <E extends string>(type: E, cause?: unknown): AsyncErr<E> =>
-	({ error: { cause, type }, ok: false }) as const;
+export { default as isOk } from "./Result/Function/IsOk.js";
 
-/** Narrows a result to `AsyncOk<T>` when `ok` is true. */
-export const isOk = <T>(
-	result: AsyncOk<T> | AsyncErr<string>,
-): result is AsyncOk<T> => result.ok === true;
+export { default as isErr } from "./Result/Function/IsErr.js";
 
-/** Narrows a result to `AsyncErr<E>` when `ok` is false. */
-export const isErr = <E extends string>(
-	result: AsyncOk<unknown> | AsyncErr<E>,
-): result is AsyncErr<E> => result.ok === false;
+export { default as unwrap } from "./Result/Function/Unwrap.js";
 
-/** Returns `value`; throws an `Error` when the result is an `Err`. */
-export const unwrap = <T>(result: AsyncOk<T> | AsyncErr<string>): T => {
-	if (!result.ok)
-		throw new Error(`unwrap() called on Err: ${result.error.type}`);
-
-	return result.value;
-};
-
-/** Returns the error `{ type, cause? }`; throws an `Error` when the result is `Ok`. */
-export const unwrapErr = <E extends string>(
-	result: AsyncOk<unknown> | AsyncErr<E>,
-): { type: E; cause?: unknown } => {
-	if (result.ok) throw new Error("unwrapErr() called on Ok");
-
-	return result.error;
-};
+export { default as unwrapErr } from "./Result/Function/UnwrapErr.js";

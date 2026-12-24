@@ -1,0 +1,19 @@
+//! # Library::Domain: domain policy owners: agent, probe, profile, route shell, lifecycle and Tauri config
+
+/// The agent and prompt paths VS Code probes (one table, switchable rows).
+pub mod Agent;
+
+/// The optional-probe and third-party tool-state decisions.
+pub mod Probe;
+
+/// The user-data profile layout VS Code expects.
+pub mod Profile;
+
+/// The Sky shell variants mapped onto Wind's route catalog.
+pub mod RouteShell;
+
+/// VS Code's lifecycle phases reflected from its `LifecyclePhase` enum.
+pub mod LifecyclePhase;
+
+/// The config entries reflected from Mountain's Tauri configuration.
+pub mod TauriConfig;

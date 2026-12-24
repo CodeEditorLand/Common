@@ -16,55 +16,16 @@
  * - `Tagged` is structural: any object with the matching `type` literal is assignable.
  */
 
-/** Result shape discriminated by `type`; callers narrow on `error.type`. */
-export type Tagged<
-	E extends string,
-	R extends Record<string, unknown> = Record<string, unknown>,
-> = {
-	readonly type: E;
+export type { default as Tagged } from "./Errors/Type/Tagged.js";
 
-	readonly cause?: unknown;
-} & R;
+export { default as makeError } from "./Errors/Function/MakeError.js";
 
-/** Returns `{ type, ...extra }` as a plain tagged error object. */
-export const makeError = <
-	E extends string,
-	R extends Record<string, unknown> = Record<string, unknown>,
->(
-	type: E,
+export type { default as UnhandledError } from "./Errors/Type/UnhandledError.js";
 
-	extra?: R & { cause?: unknown },
-): Tagged<E, R> =>
-	({
-		type,
-		...extra,
-	}) as Tagged<E, R>;
+export type { default as TimeoutError } from "./Errors/Type/TimeoutError.js";
 
-// Common error types used throughout Land
-/** Tagged error carrying a message and optional cause. */
-export type UnhandledError = Tagged<"UnhandledError", { message: string }>;
+export type { default as NotFoundError } from "./Errors/Type/NotFoundError.js";
 
-/** Tagged error carrying the timeout duration in milliseconds. */
-export type TimeoutError = Tagged<"Timeout", { ms: number }>;
+export type { default as StateLockPoisoned } from "./Errors/Type/StateLockPoisoned.js";
 
-/** Tagged error carrying the missing identifier, when known. */
-export type NotFoundError = Tagged<"NotFound", { id?: string }>;
-
-/** Tagged error carrying the lock context string. */
-export type StateLockPoisoned = Tagged<
-	"StateLockPoisoned",
-	{ context: string }
->;
-
-/** Factories for the common tagged error variants. */
-export const Errors = {
-	notFound: (id?: string): NotFoundError => makeError("NotFound", { id }),
-
-	stateLockPoisoned: (context: string): StateLockPoisoned =>
-		makeError("StateLockPoisoned", { context }),
-
-	timeout: (ms: number): TimeoutError => makeError("Timeout", { ms }),
-
-	unhandled: (message: string, cause?: unknown): UnhandledError =>
-		makeError("UnhandledError", { cause, message }),
-} as const;
+export { default as Errors } from "./Errors/Value/Errors.js";
