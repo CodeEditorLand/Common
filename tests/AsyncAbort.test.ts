@@ -7,7 +7,7 @@
  *
  * - `Async.timeout(a, ms)` MUST settle `{ ok: false, error: { type: "Timeout" } }` when `a` is slower and MUST leave the underlying operation running.
  * - `Async.abortable(a, signal)` MUST pass the result through when the signal never fires, settle `Aborted` when it fires while waiting, and settle `Aborted` immediately for an already-aborted signal.
- * - `MUST` run under `vitest`, importing `Async` from `Configuration/Source/EffectSmol.ts`.
+ * - `MUST` run under `vitest`, importing `Async` from `Configuration/Source/EffectSmol/Value/Async.ts`.
  *
  * ## Limits
  *
@@ -17,7 +17,7 @@
 
 import { describe, expect, it } from "vitest";
 
-import { Async } from "../Configuration/Source/EffectSmol.js";
+import Async from "../Configuration/Source/EffectSmol/Value/Async.js";
 
 describe("Async.timeout", () => {
 	it("settles with Timeout when the operation is slower", async () => {

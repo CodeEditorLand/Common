@@ -19,11 +19,11 @@
 
 import { describe, expect, it } from "vitest";
 
-import {
-	createContainer,
-	createMutableContainer,
-	createToken,
-} from "../Configuration/Source/Container.js";
+import createContainer from "../Configuration/Source/Container/Function/CreateContainer.js";
+
+import createMutableContainer from "../Configuration/Source/Container/Function/CreateMutableContainer.js";
+
+import createToken from "../Configuration/Source/Container/Function/CreateToken.js";
 
 describe("Container", () => {
 	it("treats an identical re-registration as idempotent", () => {

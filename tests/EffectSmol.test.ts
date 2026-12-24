@@ -10,7 +10,7 @@
  * - `createRef` MUST return the initial value, apply `set`/`update`, and notify subscribers on `set` until unsubscribed.
  * - `createPubSub` MUST fan out to all subscribers, stop after unsubscribe, and track `subscriberCount`.
  * - `Ok`/`Err` MUST produce `AsyncOk`/`AsyncErr` shapes that `isOk`/`isErr` narrow.
- * - `MUST` run under `vitest`, importing from `Configuration/Source/*`.
+ * - `MUST` run under `vitest`, importing from `Configuration/Source/<Module>/...`.
  *
  * ## Limits
  *
@@ -21,20 +21,27 @@
 
 import { describe, expect, it } from "vitest";
 
-import {
-	createContainer,
-	createLayer,
-	createMockLayer,
-	createToken,
-} from "../Configuration/Source/Container.js";
+import createContainer from "../Configuration/Source/Container/Function/CreateContainer.js";
 
-import { Async } from "../Configuration/Source/EffectSmol.js";
+import createLayer from "../Configuration/Source/Container/Function/CreateLayer.js";
 
-import { createPubSub } from "../Configuration/Source/PubSub.js";
+import createMockLayer from "../Configuration/Source/Container/Function/CreateMockLayer.js";
 
-import { createRef } from "../Configuration/Source/Ref.js";
+import createToken from "../Configuration/Source/Container/Function/CreateToken.js";
 
-import { Err, isErr, isOk, Ok } from "../Configuration/Source/Result.js";
+import Async from "../Configuration/Source/EffectSmol/Value/Async.js";
+
+import createPubSub from "../Configuration/Source/PubSub/Function/CreatePubSub.js";
+
+import createRef from "../Configuration/Source/Ref/Function/CreateRef.js";
+
+import Err from "../Configuration/Source/Result/Function/Err.js";
+
+import isErr from "../Configuration/Source/Result/Function/IsErr.js";
+
+import isOk from "../Configuration/Source/Result/Function/IsOk.js";
+
+import Ok from "../Configuration/Source/Result/Function/Ok.js";
 
 // ──────────────────────────────────────────────
 // Async (replaces Effect<T, E>)
