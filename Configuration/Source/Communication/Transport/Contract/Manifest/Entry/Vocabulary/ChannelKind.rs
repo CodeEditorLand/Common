@@ -1,0 +1,16 @@
+//! # Transport::Manifest::Entry::Vocabulary::ChannelKind: what kind of channel a Channel row describes
+
+use serde::{Deserialize, Serialize};
+
+/// What kind of channel a `Channel` row describes.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
+pub enum Enum {
+	/// Methods only (`Methods` non-empty, `Events` empty).
+	Call,
+
+	/// Events only (`Events` non-empty, `Methods` empty).
+	Event,
+
+	/// Both methods and events.
+	Duplex,
+}

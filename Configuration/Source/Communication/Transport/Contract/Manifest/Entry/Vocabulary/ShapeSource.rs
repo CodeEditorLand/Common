@@ -1,0 +1,22 @@
+//! # Transport::Manifest::Entry::Vocabulary::ShapeSource: where a shape reference is owned
+
+use serde::{Deserialize, Serialize};
+
+/// Where a shape reference is owned.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
+pub enum Enum {
+	/// A Rest schema fact.
+	Rest,
+
+	/// A Water summary/MainContext shape.
+	Water,
+
+	/// A Common DTO or contract type.
+	Common,
+
+	/// A Vine protocol message.
+	Proto,
+
+	/// No shape is attached to the row.
+	None,
+}

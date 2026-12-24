@@ -1,0 +1,19 @@
+//! # Transport::Manifest::Entry::Vocabulary::BackpressureMode: how a channel handles a slow consumer
+
+use serde::{Deserialize, Serialize};
+
+/// How a channel handles a slow consumer.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
+pub enum Enum {
+	/// No buffering; the producer waits or refuses.
+	None,
+
+	/// Buffer up to `Capacity` messages.
+	Bounded,
+
+	/// Drop the oldest buffered message when full.
+	DropOldest,
+
+	/// Drop the newest message when full.
+	DropNewest,
+}
