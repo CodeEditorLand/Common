@@ -1,0 +1,20 @@
+//! # Window::DTO::Share::ProfileContentHandler: One profile-content handler's metadata
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;
+use url::Url;
+use crate::Utility::URLSerializationHelper;
+
+/// One profile-content handler's metadata.
+#[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq, Eq)]
+#[serde(rename_all = "camelCase")]
+pub struct Struct {
+	/// The handler's identifier.
+	pub ID:String,
+
+	/// The handler's display name.
+	pub Name:String,
+
+	/// The handler's optional description.
+	pub Description:Option<String>,
+}
