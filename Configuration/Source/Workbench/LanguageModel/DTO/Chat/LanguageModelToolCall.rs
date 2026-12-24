@@ -1,0 +1,18 @@
+//! # LanguageModel::DTO::Chat::LanguageModelToolCall: One tool call requested by a model
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;
+
+/// One tool call requested by a model.
+#[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct Struct {
+	/// The call's identifier.
+	pub CallID:String,
+
+	/// The tool's name.
+	pub Name:String,
+
+	/// The call's input.
+	pub Input:Value,
+}
