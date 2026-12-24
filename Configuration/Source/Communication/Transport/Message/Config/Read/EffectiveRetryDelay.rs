@@ -1,0 +1,48 @@
+//! # Transport::Config::EffectiveRetryDelay: Struct method
+
+use std::{collections::HashMap, time::Duration};
+use serde::{Deserialize, Serialize};
+use crate::Transport::Type;
+
+use super::super::Struct;
+
+impl Struct {
+	/// Gets the effective retry delay for a given attempt number, considering
+	/// jitter.
+	///
+	/// The configured maximum is a hard ceiling: jitter may shorten a delay,
+	/// never push it past the cap.
+	pub fn EffectiveRetryDelay(&self, Attempt:u32) -> Duration {
+	let mut Delay = self
+		.RetryBaseDelay
+		.checked_mul(1u32.checked_shl(Attempt.min(30)).unwrap_or(u32::MAX))
+		.unwrap_or(self.RetryMaximumDelay);
+
+	if Delay > self.RetryMaximumDelay {
+		Delay = self.RetryMaximumDelay;
+	}
+
+	if self.RetryJitterEnabled {
+		let Nanoseconds = std::time::SystemTime::now()
+			.duration_since(std::time::UNIX_EPOCH)
+			.map(|Duration| Duration.subsec_nanos())
+			.unwrap_or(0);
+
+		let JitterAmount = Delay.as_millis() as f64 * 0.25;
+
+		let AdjustedMilliseconds = (Delay.as_millis() as f64
+			+ ((Nanoseconds % 1000) as f64 / 500.0 - 1.0) * JitterAmount)
+			.max(1.0) as u64;
+
+		Delay = Duration::from_millis(AdjustedMilliseconds);
+	}
+
+	// Apply the cap after jitter as well: a positive jitter term must not
+	// turn a bounded backoff into an unbounded one.
+	if Delay > self.RetryMaximumDelay {
+		Delay = self.RetryMaximumDelay;
+	}
+
+	Delay
+	}
+}
