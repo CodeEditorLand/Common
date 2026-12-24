@@ -1,0 +1,22 @@
+//! # Transport::Request::Test::TestUnifiedRequestValidation: Validate accepts a valid request and refuses an empty method or correlation id
+
+use super::super::Struct;
+
+/// `Validate` accepts a valid request and refuses an empty method or
+/// correlation id.
+#[test]
+fn Fn() {
+	let mut Request = Struct::New("valid.method");
+
+	assert!(Request.Validate().is_ok());
+
+	Request.Method = String::new();
+
+	assert!(Request.Validate().is_err());
+
+	Request.Method = "valid.method".to_string();
+
+	Request.CorrelationIdentifier = Some("".to_string());
+
+	assert!(Request.Validate().is_err());
+}
