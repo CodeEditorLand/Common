@@ -1,0 +1,39 @@
+//! # Workspace::FoldersInfo: every open workspace folder
+//!
+//! ## Contract
+//!
+//! - `Fn() -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, Vec<(Url,
+//!   String, usize)>>`: builds an effect that calls
+//!   `Provider::Trait::GetWorkSpaceFoldersInfo` and resolves to each open
+//!   folder's URL, name and zero-based index.
+//!
+//! ## Limits
+//!
+//! - Does not enumerate the folders itself: `Workspace::Provider` answers and
+//!   returns its own error through `Common::Enum`.
+//! - Does not execute the effect: the returned `Action::Struct` runs when the
+//!   caller applies it with a provider.
+
+use std::sync::Arc;
+
+use url::Url;
+
+use super::Provider;
+use crate::{Effect::Action, Error::Common};
+
+/// Builds an effect that retrieves every open workspace folder through
+/// `Provider::Trait`.
+///
+/// # Returns
+/// An `Action::Struct` that resolves with a `Vec` of tuples, where each tuple
+/// contains the folder's `Url`, its name as a `String`, and its zero-based
+/// index.
+pub fn Fn() -> Action::Struct<
+	Arc<dyn Provider::Trait>,
+	Common::Enum,
+	Vec<(Url, String, usize)>,
+> {
+	Action::Struct::New(Arc::new(move |Capability:Arc<dyn Provider::Trait>| {
+		Box::pin(async move { Capability.GetWorkSpaceFoldersInfo().await })
+	}))
+}
