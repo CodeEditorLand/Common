@@ -1,0 +1,24 @@
+//! # Testing::DTO::Run::TestRun: One test run
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;
+
+/// One test run.
+#[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct Struct {
+	/// The run's host-assigned identifier.
+	pub ID:u32,
+
+	/// The controller that owns the run.
+	pub ControllerID:String,
+
+	/// The run's display name.
+	pub Name:Option<String>,
+
+	/// Whether this is a debug run.
+	pub IsDebug:bool,
+
+	/// Whether the run has completed.
+	pub Completed:bool,
+}
