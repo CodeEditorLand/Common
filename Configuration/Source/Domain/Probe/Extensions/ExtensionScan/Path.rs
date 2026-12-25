@@ -4,12 +4,12 @@
 //!
 //! - Declares two category routers and re-exports each so `Path::<Child>` keeps
 //!   naming every path leaf directly:
-//!   - `Builtin`: `ExtensionsDirectoryName`,
-//!     `ExecutableStaticExtensionsPath`, `ExecutableStaticApplicationPath`,
-//!     `StaticApplicationPath`, `StaticExtensionsPath`, `ResourcesPath`,
-//!     `ResourcesAppPath`, `SkyTargetPath`, `DependencyPath` and
-//!     `BuiltinScanPaths` (the directory segment every extensions root joins
-//!     and the ordered built-in scan paths).
+//!   - `Builtin`: `ExtensionsDirectoryName`, `ExecutableStaticExtensionsPath`,
+//!     `ExecutableStaticApplicationPath`, `StaticApplicationPath`,
+//!     `StaticExtensionsPath`, `ResourcesPath`, `ResourcesAppPath`,
+//!     `SkyTargetPath`, `DependencyPath` and `BuiltinScanPaths` (the directory
+//!     segment every extensions root joins and the ordered built-in scan
+//!     paths).
 //!   - `Legacy`: `LegacyUserRoot` (the pre-FIDDEE user root under `$HOME`).
 //! - `MUST NOT` hold any executable definition in this file.
 //!

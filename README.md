@@ -41,8 +41,8 @@
 
 # [**Common**][Common] 🧑🏻‍🏭
 
-**Plane / Owner** - Product plane, owner [`Common`][Common] 🧑🏻‍🏭: declares the shared
-contracts, DTOs, effect and environment system, transport and telemetry
+**Plane / Owner** - Product plane, owner [`Common`][Common] 🧑🏻‍🏭: declares the
+shared contracts, DTOs, effect and environment system, transport and telemetry
 vocabulary, and the product-plane boundary gate
 (`Configuration/Source/Runtime/Boundary.rs`); never reads `Research/Keys`,
 driver crates or `Research/` artifacts; the gate is exercised by
@@ -90,16 +90,17 @@ required."_
 
 ## Overview 📋
 
-[**Common**][Common] 🧑🏻‍🏭 is the architectural core of the [`Land`][Land] 🏞️ Code Editor and the shared
-vocabulary every Element speaks. It declares the async service contracts, the
-Rust effect and capability system, the shared DTO and error vocabulary, the
-transport contracts, the OTLP telemetry surface and the dependency-free
-TypeScript companions. Concrete hosts such as [`Mountain`][Mountain] ⛰️ implement the
-contracts; [`Common`][Common] 🧑🏻‍🏭 itself ships no backend.
+[**Common**][Common] 🧑🏻‍🏭 is the architectural core of the [`Land`][Land] 🏞️ Code
+Editor and the shared vocabulary every Element speaks. It declares the async
+service contracts, the Rust effect and capability system, the shared DTO and
+error vocabulary, the transport contracts, the OTLP telemetry surface and the
+dependency-free TypeScript companions. Concrete hosts such as
+[`Mountain`][Mountain] ⛰️ implement the contracts; [`Common`][Common] 🧑🏻‍🏭 itself
+ships no backend.
 
-[Common][Common] 🧑🏻‍🏭 gives the editor one shared vocabulary for services, data, errors and
-communication. Operations are described as values, so they can be tested without
-a running editor.
+[Common][Common] 🧑🏻‍🏭 gives the editor one shared vocabulary for services, data,
+errors and communication. Operations are described as values, so they can be
+tested without a running editor.
 
 Shared data shapes keep the host and its sidecars in step, while one transport
 contract hides the wire protocol. Telemetry stays opt-in, and one define table
@@ -129,8 +130,8 @@ It defines several things that the rest of the system depends on:
   `Environment::Values` is the `env` namespace contract.
 - **Data Transfer Objects (DTOs)** - Serde-compatible `Struct` and `Enum` rows
   per service domain plus the top-level `DTO` module, serialized in `camelCase`.
-  `Configuration/DTO.json` names each family's source and its generated [`Sky`][Sky] 🌌
-  and [`Mountain`][Mountain] ⛰️ outputs.
+  `Configuration/DTO.json` names each family's source and its generated
+  [`Sky`][Sky] 🌌 and [`Mountain`][Mountain] ⛰️ outputs.
 - **Unified error handling** - `Error::Common::Enum` covers filesystem,
   configuration, command, language-provider, test, TreeView/Webview, secret,
   serialization and general failures, with conversions from `std::io::Error`
@@ -141,18 +142,20 @@ It defines several things that the rest of the system depends on:
   disconnect, request, notification, streaming, capability and metrics
   operations without committing to a wire protocol. `Transport::Manifest` owns
   the typed row schema and static checks; concrete `gRPC`, `IPC` and `WASM`
-  strategies live in [`Grove`][Grove] 🌳, and the gRPC wire is the [`Vine`][Vine] 🌿 protocol.
+  strategies live in [`Grove`][Grove] 🌳, and the gRPC wire is the
+  [`Vine`][Vine] 🌿 protocol.
 - **Telemetry** - `Configuration/Source/Communication/Telemetry/` is the shared
   `OTLP` telemetry surface consumed by all `Rust` sidecars. Emission is
   development-only and opt-in: `Allowed::OTLP` requires `debug_assertions` plus
-  `Capture` and `Emit`. [`Common`][Common] 🧑🏻‍🏭's loader reads `Capture`, `Emit` and `Pipe` and
-  falls back to `false`, `false` and `http://127.0.0.1:4318`; the
+  `Capture` and `Emit`. [`Common`][Common] 🧑🏻‍🏭's loader reads `Capture`, `Emit`
+  and `Pipe` and falls back to `false`, `false` and `http://127.0.0.1:4318`; the
   `.env.Land.Telemetry` overlay ships `Emit=false`, `Capture=false`, `Trace=`
   empty and `Record=0`.
 - **Build defines** - `Build::Define::Table` is the shared JavaScript bundler
-  define vocabulary; [`Wind`][Wind] 🍃, [`Sky`][Sky] 🌌 and [`Cocoon`][Cocoon] 🦋 substitute it, and
-  [`Wind`][Wind] 🍃 mirrors it into `Element/Wind/Source/Configuration/Defines.ts` with
-  `ResolveDefines`. `Maintain Codegen Sync` writes the mirror.
+  define vocabulary; [`Wind`][Wind] 🍃, [`Sky`][Sky] 🌌 and
+  [`Cocoon`][Cocoon] 🦋 substitute it, and [`Wind`][Wind] 🍃 mirrors it into
+  `Element/Wind/Source/Configuration/Defines.ts` with `ResolveDefines`.
+  `Maintain Codegen Sync` writes the mirror.
 - **TypeScript companions** - `Configuration/Source/Container.ts`,
   `Configuration/Source/EffectSmol.ts`, `Configuration/Source/Errors.ts`,
   `Configuration/Source/PubSub.ts`, `Configuration/Source/Ref.ts` and
@@ -176,8 +179,8 @@ It defines several things that the rest of the system depends on:
    trait abstracts the wire protocol so the same handler code works over `gRPC`,
    `IPC` or `WASM` without changes.
 5. **Keep Bundlers in Lockstep** - One define table in
-   `Configuration/Source/Runtime/Build/Define.rs` is mirrored to [`Wind`][Wind] 🍃 so
-   [`Rest`][Rest] ⛱️ and `Vite` cannot drift.
+   `Configuration/Source/Runtime/Build/Define.rs` is mirrored to
+   [`Wind`][Wind] 🍃 so [`Rest`][Rest] ⛱️ and `Vite` cannot drift.
 6. **Guard the Product Plane** - The boundary gate refuses forbidden tokens,
    forbidden dependencies, local classification ledgers and `pub use` facades.
 
@@ -203,8 +206,9 @@ It defines several things that the rest of the system depends on:
 
 - **Channel and Event Registries.**
 
-    `Configuration/Source/Workbench/IPC/Channel.rs` defines 572 [Wind][Wind] 🍃↔[Mountain][Mountain] ⛰️
-    channels (568 `prefix:method` colon wires plus 4 non-colon wires) and
+    `Configuration/Source/Workbench/IPC/Channel.rs` defines 572
+    [Wind][Wind] 🍃↔[Mountain][Mountain] ⛰️ channels (568 `prefix:method` colon
+    wires plus 4 non-colon wires) and
     `Configuration/Source/Workbench/IPC/SkyEvent.rs` defines 182 `sky://`
     events; [`Wind`][Wind] 🍃 mirrors both tables. The `sky://` catalog has no
     `sky://chat/*` or `sky://languageModel/*` wire; chat and language-model
@@ -225,21 +229,24 @@ It defines several things that the rest of the system depends on:
 - **Transport-agnostic communication.**
 
     A transport contract separates handlers from the wire protocol. The same
-    handler code runs over gRPC, IPC or WASM. The gRPC wire is the [`Vine`][Vine] 🌿
-    protocol (loopback with a per-session token and optional TLS).
+    handler code runs over gRPC, IPC or WASM. The gRPC wire is the
+    [`Vine`][Vine] 🌿 protocol (loopback with a per-session token and optional
+    TLS).
 
 - **OTLP telemetry.**
 
     Shared OTLP telemetry is a no-op in release builds. `Allowed::OTLP` opens
-    only in a debug build when both `Capture` and `Emit` are true. [Common][Common] 🧑🏻‍🏭's
-    loader reads `Capture`, `Emit` and `Pipe` and falls back to `false`, `false`
-    and `http://127.0.0.1:4318`; the `.env.Land.Telemetry` overlay ships
-    `Emit=false`, `Capture=false`, `Trace=` empty and `Record=0`.
+    only in a debug build when both `Capture` and `Emit` are true.
+    [Common][Common] 🧑🏻‍🏭's loader reads `Capture`, `Emit` and `Pipe` and falls
+    back to `false`, `false` and `http://127.0.0.1:4318`; the
+    `.env.Land.Telemetry` overlay ships `Emit=false`, `Capture=false`, `Trace=`
+    empty and `Record=0`.
 
 - **Shared build define vocabulary.**
 
     One define table holds the shared build flags, render switch, telemetry keys
-    and diagnostic switches. `Maintain Codegen Sync` mirrors it to [`Wind`][Wind] 🍃.
+    and diagnostic switches. `Maintain Codegen Sync` mirrors it to
+    [`Wind`][Wind] 🍃.
 
 - **TypeScript runtime companions.**
 
@@ -265,7 +272,7 @@ It defines several things that the rest of the system depends on:
 | **Declarativism**           | Represent every operation as an `Effect::Action::Struct` value. The crate provides one constructor per operation.                     | `Configuration/Source/Runtime/Effect/`                                                                   |
 | **Composability**           | The action system and trait-based DI compose complex workflows from simple, reusable pieces.                                          | `Configuration/Source/Runtime/Environment/`, `Configuration/Source/Runtime/Effect/`                      |
 | **Contract-First**          | Define all data structures and error types first. These form the stable contract for all other components.                            | `Configuration/Source/Runtime/Error.rs`, `Configuration/Source/Runtime/DTO.rs`, `Configuration/DTO.json` |
-| **Single Define Table**     | Keep the bundler define vocabulary in one Rust table and mirror it to [`Wind`][Wind] 🍃 so bundlers cannot drift.                                | `Configuration/Source/Runtime/Build/Define.rs`                                                           |
+| **Single Define Table**     | Keep the bundler define vocabulary in one Rust table and mirror it to [`Wind`][Wind] 🍃 so bundlers cannot drift.                     | `Configuration/Source/Runtime/Build/Define.rs`                                                           |
 | **No Element Dependencies** | The manifest depends on Substrate crates and the external crates in `Cargo.toml`; no Element crate is a dependency.                   | `Cargo.toml`                                                                                             |
 | **Purity**                  | No `gRPC` server, network transport implementation or Tauri application logic; `tauri` supplies only `From<tauri::Error>`.            | `Cargo.toml`, `Configuration/Source/Runtime/Error.rs`                                                    |
 | **Boundary Gate**           | The product-plane boundary gate refuses forbidden tokens, forbidden dependencies, local classification ledgers and `pub use` facades. | `Configuration/Source/Runtime/Boundary.rs`                                                               |
@@ -328,15 +335,15 @@ graph LR
 
 **Connection paths:**
 
-| Path                                                         | Relationship                                                                                             | Use Case                                                     |
-| ------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
-| [`Mountain`][Mountain] ⛰️ → [`Common`][Common] 🧑🏻‍🏭                                  | Implements traits, consumes effects and DTOs                                                             | Primary consumer of all service definitions                  |
-| [`Grove`][Grove] 🌳 → [`Common`][Common] 🧑🏻‍🏭 transport layer                     | Owns the concrete transport strategies                                                                   | `gRPC`, `IPC` and `WASM` transports; the gRPC wire is [`Vine`][Vine] 🌿 |
-| [`Maintain`][Maintain] 💪🏻 → [`Common`][Common] 🧑🏻‍🏭 transport + build                | Derives transport manifest rows; reads build defines and policy tables                                   | Build, update and format CLI                                 |
-| [`Rest`][Rest] ⛱️ → [`Common`][Common] 🧑🏻‍🏭 policy tables                        | Reads `Agent`, `RouteShell`, `LifecyclePhase`, `TauriConfig`, `Build` and `IPC` vocabulary               | Route-shell, lifecycle and Tauri-config facts                |
-| [`Air`][Air] 🪁 / [`Echo`][Echo] 📣 / [`Mist`][Mist] 🌫️ / [`SideCar`][SideCar] 🚃 / [`Cache`][Cache] 📦 | Telemetry surface, `Probe` policy tables and the boundary gate                                           | Sidecar telemetry and product-plane checks                   |
-| [`Wind`][Wind] 🍃 / [`Sky`][Sky] 🌌 / [`Cocoon`][Cocoon] 🦋 → [`Common`][Common] 🧑🏻‍🏭 defines     | Substitute `Build::Define::Table`; [`Wind`][Wind] mirrors it into `Element/Wind/Source/Configuration/Defines.ts` | Bundler define parity                                        |
-| `tests/` + `Test/` → [`Common`][Common] 🧑🏻‍🏭                             | Runtime contract and assembly tests                                                                      | Fast, isolated unit and declaration tests                    |
+| Path                                                                                                    | Relationship                                                                                                     | Use Case                                                                |
+| ------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| [`Mountain`][Mountain] ⛰️ → [`Common`][Common] 🧑🏻‍🏭                                                       | Implements traits, consumes effects and DTOs                                                                     | Primary consumer of all service definitions                             |
+| [`Grove`][Grove] 🌳 → [`Common`][Common] 🧑🏻‍🏭 transport layer                                             | Owns the concrete transport strategies                                                                           | `gRPC`, `IPC` and `WASM` transports; the gRPC wire is [`Vine`][Vine] 🌿 |
+| [`Maintain`][Maintain] 💪🏻 → [`Common`][Common] 🧑🏻‍🏭 transport + build                                     | Derives transport manifest rows; reads build defines and policy tables                                           | Build, update and format CLI                                            |
+| [`Rest`][Rest] ⛱️ → [`Common`][Common] 🧑🏻‍🏭 policy tables                                                 | Reads `Agent`, `RouteShell`, `LifecyclePhase`, `TauriConfig`, `Build` and `IPC` vocabulary                       | Route-shell, lifecycle and Tauri-config facts                           |
+| [`Air`][Air] 🪁 / [`Echo`][Echo] 📣 / [`Mist`][Mist] 🌫️ / [`SideCar`][SideCar] 🚃 / [`Cache`][Cache] 📦 | Telemetry surface, `Probe` policy tables and the boundary gate                                                   | Sidecar telemetry and product-plane checks                              |
+| [`Wind`][Wind] 🍃 / [`Sky`][Sky] 🌌 / [`Cocoon`][Cocoon] 🦋 → [`Common`][Common] 🧑🏻‍🏭 defines             | Substitute `Build::Define::Table`; [`Wind`][Wind] mirrors it into `Element/Wind/Source/Configuration/Defines.ts` | Bundler define parity                                                   |
+| `tests/` + `Test/` → [`Common`][Common] 🧑🏻‍🏭                                                              | Runtime contract and assembly tests                                                                              | Fast, isolated unit and declaration tests                               |
 
 ---
 
@@ -364,12 +371,12 @@ graph LR
 | Transport          | `Configuration/Source/Communication/Transport.rs` + `Configuration/Source/Communication/Transport/`                                                                                                            | `Strategy::Trait`, `Retry`, `CircuitBreaker`, `Manifest`, `Selector`, `Environment`, `Registry`, `Correlation`, `Timestamp` and `Message`.                          |
 | Telemetry          | `Configuration/Source/Communication/Telemetry.rs` + `Configuration/Source/Communication/Telemetry/`                                                                                                            | `Allowed`, `Capture`, `Client`, `Configuration`, `EmitOTLPSpan`, `Initialize`, `Tier` and `Traceparent`.                                                            |
 | Domain             | `Configuration/Source/Domain.rs` + `Configuration/Source/Domain/`                                                                                                                                              | `Agent`, `Probe`, `Profile`, `RouteShell`, `LifecyclePhase` and `TauriConfig` policy tables.                                                                        |
-| DTO Inventory      | `Configuration/DTO.json`                                                                                                                                                                                       | DTO family inventory and each family's generated [`Sky`][Sky] 🌌 and [`Mountain`][Mountain] ⛰️ outputs.                                                                                      |
+| DTO Inventory      | `Configuration/DTO.json`                                                                                                                                                                                       | DTO family inventory and each family's generated [`Sky`][Sky] 🌌 and [`Mountain`][Mountain] ⛰️ outputs.                                                             |
 | Build Script       | `Configuration/Build.rs`                                                                                                                                                                                       | Emits the package version and build identity.                                                                                                                       |
 | TypeScript Runtime | `Configuration/Source/Container.ts`, `Configuration/Source/EffectSmol.ts`, `Configuration/Source/Errors.ts`, `Configuration/Source/PubSub.ts`, `Configuration/Source/Ref.ts`, `Configuration/Source/Result.ts` | Dependency-free runtime companions for the TypeScript side.                                                                                                         |
 | Workers Crypto API | `TypeScript/Function/`, `TypeScript/Interface/`                                                                                                                                                                | `Access`, `Decrypt`, `Encrypt`, `Get`, `Put`, `Redirect`, `Response`, `Uint8ArrayFromObject`.                                                                       |
 | Element Card       | `Source/Template.rs`                                                                                                                                                                                           | Index-card renderer for the Element (`🧑🏻‍🏭`).                                                                                                                         |
-| Scripts            | `Source/prepublishOnly.sh`, `Source/RestBinary.sh`                                                                                                                                                             | Compiles `Configuration/Source` with [Rest][Rest] ⛱️; resolves the [Rest][Rest] executable.                                                                                            |
+| Scripts            | `Source/prepublishOnly.sh`, `Source/RestBinary.sh`                                                                                                                                                             | Compiles `Configuration/Source` with [Rest][Rest] ⛱️; resolves the [Rest][Rest] executable.                                                                         |
 | Tests              | `Test/`, `tests/`                                                                                                                                                                                              | Rust targets `Assembly`, `Boundary`, `IPCVocabulary`, `Surface`, `TransportManifest`; Vitest tests `AsyncAbort`, `Container`, `EffectSmol`, `Uint8ArrayFromObject`. |
 
 ### Service Domains 📋
@@ -505,32 +512,33 @@ Element/Common/
 
 ## In the Land Project 🔌
 
-[`Common`][Common] 🧑🏻‍🏭 is the foundational contract layer upon which the entire native backend
-is built. It has no knowledge of its consumers, but they are entirely dependent
-on it.
+[`Common`][Common] 🧑🏻‍🏭 is the foundational contract layer upon which the entire
+native backend is built. It has no knowledge of its consumers, but they are
+entirely dependent on it.
 
-The Cargo consumers are [`Air`][Air] 🪁, [`Cache`][Cache] 📦, [`Echo`][Echo] 📣, [`Grove`][Grove] 🌳,
-[`Maintain`][Maintain] 💪🏻, [`Mist`][Mist] 🌫️, [`Mountain`][Mountain] ⛰️, [`Rest`][Rest] ⛱️, [`SideCar`][SideCar] 🚃 and [`Vine`][Vine] 🌿.
-The JavaScript bundlers [`Wind`][Wind] 🍃, [`Sky`][Sky] 🌌 and [`Cocoon`][Cocoon] 🦋 substitute the
-shared build defines; [`Wind`][Wind] 🍃 mirrors the define table into
-`Element/Wind/Source/Configuration/Defines.ts`.
+The Cargo consumers are [`Air`][Air] 🪁, [`Cache`][Cache] 📦, [`Echo`][Echo] 📣,
+[`Grove`][Grove] 🌳, [`Maintain`][Maintain] 💪🏻, [`Mist`][Mist] 🌫️,
+[`Mountain`][Mountain] ⛰️, [`Rest`][Rest] ⛱️, [`SideCar`][SideCar] 🚃 and
+[`Vine`][Vine] 🌿. The JavaScript bundlers [`Wind`][Wind] 🍃, [`Sky`][Sky] 🌌
+and [`Cocoon`][Cocoon] 🦋 substitute the shared build defines; [`Wind`][Wind] 🍃
+mirrors the define table into `Element/Wind/Source/Configuration/Defines.ts`.
 
 ### Integration 🔗
 
-| Consumer                                 | How [Common][Common] 🧑🏻‍🏭 is Used                                                                                                                                                                               |
-| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| [**Mountain**][Mountain] ⛰️                          | Primary consumer - implements the traits with concrete providers, runs `Effect::Action` values through its Echo-backed `ApplicationRunTime`, and consumes the DTO, transport and IPC vocabulary. |
-| [**Grove**][Grove] 🌳                             | Owns the concrete gRPC, IPC and WASM transport strategies; uses the shared error, trait and boundary vocabulary.                                                                                 |
-| [**Maintain**][Maintain] 💪🏻                          | Derives transport manifest rows from [Rest][Rest] ⛱️, [Water][Water] 💧 and [Common][Common] 🧑🏻‍🏭 facts; reads the policy tables and build defines; owns the build, update and format CLI.                                             |
-| [**Rest**][Rest] ⛱️                              | Reads the policy tables (`Agent`, `RouteShell`, `LifecyclePhase`, `TauriConfig`), the `IPC` vocabulary and the telemetry surface.                                                                |
-| [**Air**][Air] 🪁                               | Reads the `Probe` policy tables, initializes the shared telemetry surface and runs the product-plane boundary gate.                                                                              |
-| [**Echo**][Echo] 📣                              | Uses the telemetry capture surface and runs the product-plane boundary gate.                                                                                                                     |
-| [**Mist**][Mist] 🌫️                              | Uses the telemetry capture surface and runs the product-plane boundary gate.                                                                                                                     |
-| [**SideCar**][SideCar] 🚃                           | Initializes the shared telemetry surface and runs the product-plane boundary gate.                                                                                                               |
-| [**Cache**][Cache] 📦                             | Runs the product-plane boundary gate.                                                                                                                                                            |
-| [**Vine**][Vine] 🌿                              | Uses the `IPC` vocabulary and runs the product-plane boundary gate.                                                                                                                              |
-| [**Wind**][Wind] 🍃 / [**Sky**][Sky] 🌌 / [**Cocoon**][Cocoon] 🦋 | Substitute `Build::Define::Table`; [`Wind`][Wind] mirrors the table into `Element/Wind/Source/Configuration/Defines.ts` with `ResolveDefines`.                                                           |
-| **Tests**                                | Mock trait providers and the `tests/` runtime contracts enable isolated unit testing.                                                                                                            |
+| Consumer                                                          | How [Common][Common] 🧑🏻‍🏭 is Used                                                                                                                                                                  |
+| ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [**Mountain**][Mountain] ⛰️                                       | Primary consumer - implements the traits with concrete providers, runs `Effect::Action` values through its Echo-backed `ApplicationRunTime`, and consumes the DTO, transport and IPC vocabulary. |
+| [**Grove**][Grove] 🌳                                             | Owns the concrete gRPC, IPC and WASM transport strategies; uses the shared error, trait and boundary vocabulary.                                                                                 |
+| [**Maintain**][Maintain] 💪🏻                                       | Derives transport manifest rows from [Rest][Rest] ⛱️, [Water][Water] 💧 and [Common][Common] 🧑🏻‍🏭 facts; reads the policy tables and build defines; owns the build, update and format CLI.         |
+| [**Rest**][Rest] ⛱️                                               | Reads the policy tables (`Agent`, `RouteShell`, `LifecyclePhase`, `TauriConfig`), the `IPC` vocabulary and the telemetry surface.                                                                |
+| [**Air**][Air] 🪁                                                 | Reads the `Probe` policy tables, initializes the shared telemetry surface and runs the product-plane boundary gate.                                                                              |
+| [**Echo**][Echo] 📣                                               | Uses the telemetry capture surface and runs the product-plane boundary gate.                                                                                                                     |
+| [**Mist**][Mist] 🌫️                                               | Uses the telemetry capture surface and runs the product-plane boundary gate.                                                                                                                     |
+| [**SideCar**][SideCar] 🚃                                         | Initializes the shared telemetry surface and runs the product-plane boundary gate.                                                                                                               |
+| [**Cache**][Cache] 📦                                             | Runs the product-plane boundary gate.                                                                                                                                                            |
+| [**Vine**][Vine] 🌿                                               | Uses the `IPC` vocabulary and runs the product-plane boundary gate.                                                                                                                              |
+| [**Wind**][Wind] 🍃 / [**Sky**][Sky] 🌌 / [**Cocoon**][Cocoon] 🦋 | Substitute `Build::Define::Table`; [`Wind`][Wind] mirrors the table into `Element/Wind/Source/Configuration/Defines.ts` with `ResolveDefines`.                                                   |
+| **Tests**                                                         | Mock trait providers and the `tests/` runtime contracts enable isolated unit testing.                                                                                                            |
 
 ---
 
@@ -547,8 +555,9 @@ shared build defines; [`Wind`][Wind] 🍃 mirrors the define table into
   product-plane gate; `Test/Boundary.rs` runs `Common::Boundary_Tests!(Common)`.
   [`Common`][Common] 🧑🏻‍🏭 has no Element dependencies.
 - **Scripts:** `Source/prepublishOnly.sh` compiles `Configuration/Source` with
-  [Rest][Rest] ⛱️'s `Compile` verb; `Source/RestBinary.sh` resolves the [Rest][Rest] ⛱️ executable.
-  [`Maintain`][Maintain] 💪🏻 owns the build, update and format CLI.
+  [Rest][Rest] ⛱️'s `Compile` verb; `Source/RestBinary.sh` resolves the
+  [Rest][Rest] ⛱️ executable. [`Maintain`][Maintain] 💪🏻 owns the build, update
+  and format CLI.
 
 ---
 
@@ -564,7 +573,8 @@ shared build defines; [`Wind`][Wind] 🍃 mirrors the define table into
 
 ### Build 📦
 
-[`Common`][Common] 🧑🏻‍🏭 is a local workspace dependency within the [`Land`][Land] 🏞️ workspace:
+[`Common`][Common] 🧑🏻‍🏭 is a local workspace dependency within the
+[`Land`][Land] 🏞️ workspace:
 
 ```toml
 [dependencies]
@@ -578,10 +588,11 @@ pnpm install
 pnpm run type-check
 ```
 
-[`Maintain`][Maintain] 💪🏻 owns the full build, update and format CLI; builds are single-Variant
-through `Maintain Build --Variant <name>` or `Maintain Build --Profile <name>`.
-[`Common`][Common] 🧑🏻‍🏭 keeps `Source/prepublishOnly.sh` and `Source/RestBinary.sh` for the
-[Rest][Rest] ⛱️ compile step.
+[`Maintain`][Maintain] 💪🏻 owns the full build, update and format CLI; builds are
+single-Variant through `Maintain Build --Variant <name>` or
+`Maintain Build --Profile <name>`. [`Common`][Common] 🧑🏻‍🏭 keeps
+`Source/prepublishOnly.sh` and `Source/RestBinary.sh` for the [Rest][Rest] ⛱️
+compile step.
 
 ### Test 🧪
 
@@ -656,7 +667,7 @@ async fn SomeLogic(RunTime: Arc<impl RunTime::Trait>) -> Result<Vec<u8>, ErrorCo
 | `Composite`, `Compositional`, `Connective`, `Console`, `Hosted`, `Lexeme`, `Store` | Workspace substrates for lexemes, assembly, composition, telemetry, hosting and storage |
 | `Identity` (build)                                                                 | Emits the package version and build identity                                            |
 | `bbtree` (dev)                                                                     | Ordered map used by tests                                                               |
-| `@cloudflare/workers-types`, `@codeeditorland/rest`, `vitest` (dev)                | Workers types, [Rest][Rest] ⛱️ package and the TypeScript test runner                              |
+| `@cloudflare/workers-types`, `@codeeditorland/rest`, `vitest` (dev)                | Workers types, [Rest][Rest] ⛱️ package and the TypeScript test runner                   |
 
 ---
 
@@ -681,20 +692,20 @@ async fn SomeLogic(RunTime: Arc<impl RunTime::Trait>) -> Result<Vec<u8>, ErrorCo
 
 [Common][Common] 🧑🏻‍🏭 is designed to be compatible with:
 
-| Target                                   | Integration                                                                                                                  |
-| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| [**Mountain**][Mountain] ⛰️                          | Primary consumer - implements traits, executes effects, consumes DTOs and transport vocabulary                               |
-| [**Grove**][Grove] 🌳                             | Owns the concrete gRPC, IPC and WASM transport strategies; uses shared telemetry and error vocabulary                        |
-| [**Maintain**][Maintain] 💪🏻                          | Reads transport manifest contracts, environment, IPC, policy tables and build defines; owns the build, update and format CLI |
-| [**Rest**][Rest] ⛱️                              | Reads the policy tables, `IPC` vocabulary and telemetry surface                                                              |
-| [**Air**][Air] 🪁                               | Reads `Probe` policy tables, uses telemetry and the boundary gate                                                            |
-| [**Echo**][Echo] 📣                              | Uses the telemetry capture surface and boundary gate                                                                         |
-| [**Mist**][Mist] 🌫️                              | Uses the telemetry capture surface and boundary gate                                                                         |
-| [**SideCar**][SideCar] 🚃                           | Uses the telemetry surface and boundary gate                                                                                 |
-| [**Cache**][Cache] 📦                             | Uses the boundary gate                                                                                                       |
-| [**Vine**][Vine] 🌿                              | Uses the `IPC` vocabulary and boundary gate                                                                                  |
-| [**Wind**][Wind] 🍃 / [**Sky**][Sky] 🌌 / [**Cocoon**][Cocoon] 🦋 | Substitute the shared build defines; [`Wind`][Wind] mirrors the define table into `Element/Wind/Source/Configuration/Defines.ts`     |
-| **Tests**                                | Mock implementations and `vitest` / assembly tests enable isolated verification                                              |
+| Target                                                            | Integration                                                                                                                      |
+| ----------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| [**Mountain**][Mountain] ⛰️                                       | Primary consumer - implements traits, executes effects, consumes DTOs and transport vocabulary                                   |
+| [**Grove**][Grove] 🌳                                             | Owns the concrete gRPC, IPC and WASM transport strategies; uses shared telemetry and error vocabulary                            |
+| [**Maintain**][Maintain] 💪🏻                                       | Reads transport manifest contracts, environment, IPC, policy tables and build defines; owns the build, update and format CLI     |
+| [**Rest**][Rest] ⛱️                                               | Reads the policy tables, `IPC` vocabulary and telemetry surface                                                                  |
+| [**Air**][Air] 🪁                                                 | Reads `Probe` policy tables, uses telemetry and the boundary gate                                                                |
+| [**Echo**][Echo] 📣                                               | Uses the telemetry capture surface and boundary gate                                                                             |
+| [**Mist**][Mist] 🌫️                                               | Uses the telemetry capture surface and boundary gate                                                                             |
+| [**SideCar**][SideCar] 🚃                                         | Uses the telemetry surface and boundary gate                                                                                     |
+| [**Cache**][Cache] 📦                                             | Uses the boundary gate                                                                                                           |
+| [**Vine**][Vine] 🌿                                               | Uses the `IPC` vocabulary and boundary gate                                                                                      |
+| [**Wind**][Wind] 🍃 / [**Sky**][Sky] 🌌 / [**Cocoon**][Cocoon] 🦋 | Substitute the shared build defines; [`Wind`][Wind] mirrors the define table into `Element/Wind/Source/Configuration/Defines.ts` |
+| **Tests**                                                         | Mock implementations and `vitest` / assembly tests enable isolated verification                                                  |
 
 ---
 
@@ -735,10 +746,11 @@ async fn SomeLogic(RunTime: Arc<impl RunTime::Trait>) -> Result<Vec<u8>, ErrorCo
   version history
 - [Architecture Overview](https://Editor.Land/Doc/architecture) - internal
   module structure
-- [**Mountain**][Mountain] ⛰️ - primary consumer implementing [Common][Common] 🧑🏻‍🏭 traits -
+- [**Mountain**][Mountain] ⛰️ - primary consumer implementing
+  [Common][Common] 🧑🏻‍🏭 traits -
   [GitHub](https://github.com/CodeEditorLand/Mountain)
-- [**Grove**][Grove] 🌳 - `Rust`/`WASM` extension host and transport implementations -
-  [GitHub](https://github.com/CodeEditorLand/Grove)
+- [**Grove**][Grove] 🌳 - `Rust`/`WASM` extension host and transport
+  implementations - [GitHub](https://github.com/CodeEditorLand/Grove)
 - [**Cocoon**][Cocoon] 🦋 - vanilla `VS Code` extension host, single-process -
   [GitHub](https://github.com/CodeEditorLand/Cocoon)
 - [**Wind**][Wind] 🍃 - service layer and shared build defines -
@@ -783,9 +795,9 @@ for a history of changes.
 
 ## Funding & Acknowledgements 🙏🏻
 
-[**Land**][Land] 🏞️ is proud to be an open-source endeavor. Our journey is significantly
-supported by the organizations and projects that believe in the future of
-open-source software.
+[**Land**][Land] 🏞️ is proud to be an open-source endeavor. Our journey is
+significantly supported by the organizations and projects that believe in the
+future of open-source software.
 
 This project is funded through
 [NGI0 Commons Fund](https://NLnet.NL/commonsfund), a fund established by

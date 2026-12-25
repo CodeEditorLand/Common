@@ -1,14 +1,15 @@
 # [Common][Common] 🧑🏻‍🏭 Deep Dive
 
-[`Common`][Common] 🧑🏻‍🏭 is the shared contract and primitive Element for [`Land`][Land] 🏞️. This document
-goes beyond [Architecture.md](./Architecture.md) into the effect pipeline,
-capability resolution, DTO and error contracts, transport and telemetry gates,
-assembly and boundary checks, build defines, policy tables and the TypeScript
-companions.
+[`Common`][Common] 🧑🏻‍🏭 is the shared contract and primitive Element for
+[`Land`][Land] 🏞️. This document goes beyond
+[Architecture.md](./Architecture.md) into the effect pipeline, capability
+resolution, DTO and error contracts, transport and telemetry gates, assembly and
+boundary checks, build defines, policy tables and the TypeScript companions.
 
 The Rust crate root is `Configuration/Source/Library.rs`; the manifest is
-`Cargo.toml`; the build script is `Configuration/Build.rs`. [`Maintain`][Maintain] 💪🏻 owns the
-build, update and format CLI; [`Common`][Common] 🧑🏻‍🏭 keeps `Source/prepublishOnly.sh` and
+`Cargo.toml`; the build script is `Configuration/Build.rs`.
+[`Maintain`][Maintain] 💪🏻 owns the build, update and format CLI;
+[`Common`][Common] 🧑🏻‍🏭 keeps `Source/prepublishOnly.sh` and
 `Source/RestBinary.sh` as its helper scripts.
 
 ---
@@ -36,9 +37,10 @@ build, update and format CLI; [`Common`][Common] 🧑🏻‍🏭 keeps `Source
 
 ## Overview 📋
 
-[`Common`][Common] 🧑🏻‍🏭 gives every Element one vocabulary for services, data, errors,
-communication and telemetry. The crate is a library of contracts and supporting
-primitives; concrete hosts such as [`Mountain`][Mountain] ⛰️ implement the contracts.
+[`Common`][Common] 🧑🏻‍🏭 gives every Element one vocabulary for services, data,
+errors, communication and telemetry. The crate is a library of contracts and
+supporting primitives; concrete hosts such as [`Mountain`][Mountain] ⛰️
+implement the contracts.
 
 | Area                   | Owner                                                                                                                                                                                                                                          | What it provides                                                                                                             |
 | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
@@ -63,7 +65,7 @@ primitives; concrete hosts such as [`Mountain`][Mountain] ⛰️ implement the
 | **Universal Error Handling** | One `Error::Common::Enum` covers every service domain, with conversions from I/O, JSON, URL, UUID and Tauri errors.      | `Configuration/Source/Runtime/Error.rs`                                                                                      |
 | **Contract-First Design**    | DTOs, traits and error variants are defined before implementations.                                                      | `Configuration/Source/Runtime/DTO.rs`, `Configuration/DTO.json`                                                              |
 | **No Element Dependencies**  | The manifest depends on Substrate crates and external crates only; no Element crate is a dependency.                     | `Cargo.toml`                                                                                                                 |
-| **Single Define Table**      | Bundler defines live in one Rust table and are mirrored to [Wind][Wind] 🍃 so bundlers cannot drift.                                | `Configuration/Source/Runtime/Build/`                                                                                        |
+| **Single Define Table**      | Bundler defines live in one Rust table and are mirrored to [Wind][Wind] 🍃 so bundlers cannot drift.                     | `Configuration/Source/Runtime/Build/`                                                                                        |
 | **Purity**                   | No gRPC server, network transport implementation or Tauri application logic; `tauri` supplies only the error conversion. | `Cargo.toml`, `Configuration/Source/Runtime/Error.rs`                                                                        |
 | **Boundary Gate**            | The product-plane boundary gate refuses forbidden tokens, forbidden dependencies, local ledgers and facades.             | `Configuration/Source/Runtime/Boundary.rs`                                                                                   |
 
@@ -167,10 +169,11 @@ sequenceDiagram
 
 `Effect::Execute::Fn` delegates to `RunTime::Trait::Run` and requires
 `TRunTime::EnvironmentType: Requires::Trait<TCapabilityProvider>` and
-`TError: From<Common::Enum>`. [`Mountain`][Mountain] ⛰️'s `ApplicationRunTime` implements the
-trait: off an [Echo][Echo] 📣 worker it submits the effect at `Priority::Normal` and awaits
-a oneshot reply; when `Echo::Scheduler::InWorker::Fn()` is true it applies the
-effect inline to avoid stalling a bounded pool.
+`TError: From<Common::Enum>`. [`Mountain`][Mountain] ⛰️'s `ApplicationRunTime`
+implements the trait: off an [Echo][Echo] 📣 worker it submits the effect at
+`Priority::Normal` and awaits a oneshot reply; when
+`Echo::Scheduler::InWorker::Fn()` is true it applies the effect inline to avoid
+stalling a bounded pool.
 
 ### Cost Model ⚖️
 
@@ -239,9 +242,10 @@ graph TB
     end
 ```
 
-[`Mountain`][Mountain] ⛰️ implements the contracts with concrete providers (for example a
-`tokio`-backed `FileSystem::Reader::Trait`). [`Common`][Common] 🧑🏻‍🏭 declares the contracts and
-the bounds; it does not resolve a capability at run time.
+[`Mountain`][Mountain] ⛰️ implements the contracts with concrete providers (for
+example a `tokio`-backed `FileSystem::Reader::Trait`). [`Common`][Common] 🧑🏻‍🏭
+declares the contracts and the bounds; it does not resolve a capability at run
+time.
 
 ---
 
@@ -269,7 +273,8 @@ the bounds; it does not resolve a capability at run time.
   produce `InvalidArgument`.
 - `IsNotImplemented()` reports whether the value is the `NotImplemented`
   refusal. That variant names the missing feature and the lane-owned Element
-  that must provide the behaviour; [`Common`][Common] 🧑🏻‍🏭 only reports the refusal.
+  that must provide the behaviour; [`Common`][Common] 🧑🏻‍🏭 only reports the
+  refusal.
 - Conversions keep only the formatted message (`to_string()`); they do not chain
   the underlying source error.
 
@@ -311,7 +316,8 @@ pub struct Struct {
 | `Terminal::ShellIntegration::DTO::TerminalShellType::Enum` | `Unknown`, `Bash`, `Fish`, `PowerShell`, `Zsh`                                                        | `#[repr(u8)]`                                                                                                                                                   |
 
 `Configuration/DTO.json` is the DTO family inventory. Each family names its
-source module and its generated outputs for [Sky][Sky] 🌌 and [Mountain][Mountain] ⛰️.
+source module and its generated outputs for [Sky][Sky] 🌌 and
+[Mountain][Mountain] ⛰️.
 
 ```mermaid
 graph LR
@@ -383,10 +389,11 @@ fabricated empty result.
 | `Transport::Time::Timestamp`   | `Type = u64`, microseconds since the Unix epoch; `System::Struct::Now` returns `0` on a pre-epoch clock error                                                                                                                                          |
 | `Transport::Time::Correlation` | UUID correlation ids                                                                                                                                                                                                                                   |
 
-[`Maintain`][Maintain] 💪🏻 derives manifest rows from [Rest][Rest] ⛱️, [Water][Water] 💧 and [Common][Common] 🧑🏻‍🏭 facts and emits the
-tables; the manifest module owns the schema and static checks only. Concrete
-gRPC, IPC and WASM strategies live in [`Grove`][Grove] 🌳; the gRPC wire is the [`Vine`][Vine] 🌿
-protocol (loopback with a per-session token and optional TLS).
+[`Maintain`][Maintain] 💪🏻 derives manifest rows from [Rest][Rest] ⛱️,
+[Water][Water] 💧 and [Common][Common] 🧑🏻‍🏭 facts and emits the tables; the
+manifest module owns the schema and static checks only. Concrete gRPC, IPC and
+WASM strategies live in [`Grove`][Grove] 🌳; the gRPC wire is the
+[`Vine`][Vine] 🌿 protocol (loopback with a per-session token and optional TLS).
 
 ```mermaid
 graph LR
@@ -428,16 +435,16 @@ graph LR
 | `Telemetry::Capture::Session` | Emits `land:<tier>:session:start` with `pid`, `os` and `arch`; `Initialize` calls it once per process                                                                                                                                                                                                                        |
 | `Telemetry::EmitOTLPSpan`     | `Span::Fn` delegates to `Console::Telemetry::Emit::Traces::Span_Gated::Fn`; `Now::Fn` returns wall-clock Unix-epoch nanoseconds; the in-crate `Payload` builder uses `service.name` `land-editor-<Tier>`, `service.version` from `CARGO_PKG_VERSION` and `land.tier` (emission itself goes through Console's gated exporter) |
 | `Telemetry::Traceparent`      | Builds and parses W3C `traceparent`; rejects uppercase or all-zero identifiers                                                                                                                                                                                                                                               |
-| `Telemetry::Tier`             | [`Mountain`][Mountain] ⛰️, [`Air`][Air] 🪁, [`Echo`][Echo] 📣, [`Rest`][Rest] ⛱️, [`Grove`][Grove] 🌳, [`Mist`][Mist] 🌫️, [`SideCar`][SideCar] 🚃, [`Common`][Common] 🧑🏻‍🏭; `AsStr` returns the lowercase wire string                                                                                                                                                                                                           |
+| `Telemetry::Tier`             | [`Mountain`][Mountain] ⛰️, [`Air`][Air] 🪁, [`Echo`][Echo] 📣, [`Rest`][Rest] ⛱️, [`Grove`][Grove] 🌳, [`Mist`][Mist] 🌫️, [`SideCar`][SideCar] 🚃, [`Common`][Common] 🧑🏻‍🏭; `AsStr` returns the lowercase wire string                                                                                                          |
 | `Telemetry::Initialize`       | Stores the tier once and emits the session-start span; a second call warns and emits nothing                                                                                                                                                                                                                                 |
 
-| Variable  | `.env.Land.Telemetry`   | Read by [`Common`][Common] 🧑🏻‍🏭                 | Effect                                      |
-| --------- | ----------------------- | -------------------------------- | ------------------------------------------- |
-| `Pipe`    | `http://127.0.0.1:4318` | `Telemetry::Configuration::Load` | OTLP collector endpoint                     |
-| `Emit`    | `false`                 | `Telemetry::Configuration::Load` | OTLP exporter switch                        |
-| `Capture` | `false`                 | `Telemetry::Configuration::Load` | Master capture switch                       |
-| `Trace`   | empty                   | Not read by [`Common`][Common] 🧑🏻‍🏭's loader    | Span and element filter for the wider stack |
-| `Record`  | `0`                     | Not read by [`Common`][Common] 🧑🏻‍🏭's loader    | Gates [`Mountain`][Mountain] ⛰️'s dev-log file sink        |
+| Variable  | `.env.Land.Telemetry`   | Read by [`Common`][Common] 🧑🏻‍🏭              | Effect                                              |
+| --------- | ----------------------- | ------------------------------------------ | --------------------------------------------------- |
+| `Pipe`    | `http://127.0.0.1:4318` | `Telemetry::Configuration::Load`           | OTLP collector endpoint                             |
+| `Emit`    | `false`                 | `Telemetry::Configuration::Load`           | OTLP exporter switch                                |
+| `Capture` | `false`                 | `Telemetry::Configuration::Load`           | Master capture switch                               |
+| `Trace`   | empty                   | Not read by [`Common`][Common] 🧑🏻‍🏭's loader | Span and element filter for the wider stack         |
+| `Record`  | `0`                     | Not read by [`Common`][Common] 🧑🏻‍🏭's loader | Gates [`Mountain`][Mountain] ⛰️'s dev-log file sink |
 
 A set but unrecognised boolean reads as `false`, never as the fallback. Span
 timestamps are Unix-epoch nanoseconds; transport timestamps are Unix-epoch
@@ -448,29 +455,29 @@ microseconds. `Span::Fn` passes no error to the exporter, so the span status is
 
 ## Assembly, Export and Boundary 🏗️
 
-`Configuration/Source/Runtime/Assembly.rs` declares the [Common][Common] 🧑🏻‍🏭 assembly through
-`Compositional::Element_Assembly!`: twelve materials, `Requires: ["clock"]` and
-`Provides: ["contracts"]`.
+`Configuration/Source/Runtime/Assembly.rs` declares the [Common][Common] 🧑🏻‍🏭
+assembly through `Compositional::Element_Assembly!`: twelve materials,
+`Requires: ["clock"]` and `Provides: ["contracts"]`.
 
-| Material              | Division    | Operation | Input → Output     |
-| --------------------- | ----------- | --------- | ------------------ |
-| `Document`            | Notation    | Encode    | document → text    |
-| `Workspace`           | Archive     | Index     | root → workspace   |
-| `FileSystem`          | Archive     | Store     | path → entry       |
-| `Command`             | [Exchange][Exchange] 🔁    | Deliver   | request → response |
-| `ExtensionManagement` | Formation   | Bind      | parts → extension  |
-| `Terminal`            | Motion      | Invoke    | command → process  |
-| `Webview`             | Interaction | Render    | view → frame       |
-| `IPC`                 | [Exchange][Exchange] 🔁    | Route     | message → channel  |
-| `Diagnostic`          | Evidence    | Explain   | source → report    |
-| `Telemetry`           | Evidence    | Measure   | sample → series    |
-| `Keybinding`          | Formation   | Bind      | key → command      |
-| `Surface`             | Formation   | Bind      | identity → path    |
+| Material              | Division                | Operation | Input → Output     |
+| --------------------- | ----------------------- | --------- | ------------------ |
+| `Document`            | Notation                | Encode    | document → text    |
+| `Workspace`           | Archive                 | Index     | root → workspace   |
+| `FileSystem`          | Archive                 | Store     | path → entry       |
+| `Command`             | [Exchange][Exchange] 🔁 | Deliver   | request → response |
+| `ExtensionManagement` | Formation               | Bind      | parts → extension  |
+| `Terminal`            | Motion                  | Invoke    | command → process  |
+| `Webview`             | Interaction             | Render    | view → frame       |
+| `IPC`                 | [Exchange][Exchange] 🔁 | Route     | message → channel  |
+| `Diagnostic`          | Evidence                | Explain   | source → report    |
+| `Telemetry`           | Evidence                | Measure   | sample → series    |
+| `Keybinding`          | Formation               | Bind      | key → command      |
+| `Surface`             | Formation               | Bind      | identity → path    |
 
-`Configuration/Source/Runtime/Export.rs` declares [Common][Common] 🧑🏻‍🏭's custom export dialect
-`common.contract@0.1|contract,dto` and the `contract` and `dto` payload
-contracts. [Exchange][Exchange] 🔁 scans these constants from source; they are declarations,
-not a runtime registry.
+`Configuration/Source/Runtime/Export.rs` declares [Common][Common] 🧑🏻‍🏭's custom
+export dialect `common.contract@0.1|contract,dto` and the `contract` and `dto`
+payload contracts. [Exchange][Exchange] 🔁 scans these constants from source;
+they are declarations, not a runtime registry.
 
 `Configuration/Source/Runtime/Boundary.rs` is the product-plane boundary gate
 shared by every product Element:
@@ -488,9 +495,9 @@ shared by every product Element:
     Shortcuts.json
     ```
 
-- Forbidden dependencies are [`Water`][Water] 💧, `Schema`, `Policy`, `Extension`,
-  `Harness`, `Oracle`, `Shock`, `Coverage`, `Parity`, `Reverse`, `Flow`,
-  `Addon`, `Script`, `Compile`, `Keys`, `Research` and `Driver`.
+- Forbidden dependencies are [`Water`][Water] 💧, `Schema`, `Policy`,
+  `Extension`, `Harness`, `Oracle`, `Shock`, `Coverage`, `Parity`, `Reverse`,
+  `Flow`, `Addon`, `Script`, `Compile`, `Keys`, `Research` and `Driver`.
 - `Report::Fn(Root)` scans `Configuration/Source` and `Configuration/Build.rs`
   for forbidden references, forbidden files, forbidden dependencies, local
   classification ledgers and `pub use` facades, and requires `README.md` to
@@ -500,8 +507,8 @@ shared by every product Element:
   `<Name>_boundary refused: <detail>`.
 - `Scan::Scan_Text::Fn` strips line comments outside string and char literals;
   the gate scans text, not a Rust AST.
-- The token exception allows [Rest][Rest] ⛱️'s schema writer to write the schema artifact;
-  product reads of [Water][Water] 💧's ledger stay forbidden.
+- The token exception allows [Rest][Rest] ⛱️'s schema writer to write the schema
+  artifact; product reads of [Water][Water] 💧's ledger stay forbidden.
 
 `Configuration/Source/Runtime/Surface.rs` owns the surface identity grammar (the
 `VSCodeAPI`, `ExtHostRPC`, `MainThreadRPC`, `Node`, `VSCode` and `Other` forms)
@@ -520,13 +527,13 @@ metadata maps and the `InvalidArgument` refusal.
 - `Source/prepublishOnly.sh` resolves the [Rest][Rest] ⛱️ binary through
   `Source/RestBinary.sh` and runs [Rest][Rest] ⛱️'s `Compile` verb over
   `Configuration/Source` into `Target`.
-- [`Maintain`][Maintain] 💪🏻 owns the build, update and format CLI. Builds are single-Variant
-  through `Maintain Build --Variant <name>` or
+- [`Maintain`][Maintain] 💪🏻 owns the build, update and format CLI. Builds are
+  single-Variant through `Maintain Build --Variant <name>` or
   `Maintain Build --Profile <name>`.
 - `Configuration/Source/Runtime/Build/` owns the bundler define vocabulary:
-  `Build::Define::Table` is the shared define table mirrored to [Wind][Wind] 🍃's
-  configuration defines file; `Maintain Codegen Sync` writes the TypeScript
-  mirror and its `ResolveDefines` function.
+  `Build::Define::Table` is the shared define table mirrored to
+  [Wind][Wind] 🍃's configuration defines file; `Maintain Codegen Sync` writes
+  the TypeScript mirror and its `ResolveDefines` function.
 - `Build::Dev` is the Rust provider for the dev-only defines (`__DEV__`,
   `__TRACK_DISPOSABLES__`); `Build::Increment` provides `__INCREMENT__`.
 - `Build::Define::tests::DefineMirrorAgrees` asserts that every row and the row
@@ -540,17 +547,17 @@ metadata maps and the `InvalidArgument` refusal.
 Each module is a table or record shape; consumers read the table instead of
 re-listing paths or names.
 
-| Module                | Owner                                                                                         | Consumer                                                              |
-| --------------------- | --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
-| `Agent::Directory`    | Agent and prompt directories VS Code probes; rows are switchable with an environment variable | [`Mountain`][Mountain] ⛰️ `AppLifecycle` and `IPC::DevLog::IsBenignEnoent`           |
-| `Probe::Noise`        | Benign probe substrings, default ignore patterns, OS info and scratch paths                   | [`Air`][Air] 🪁 watcher/scanner and [`Mountain`][Mountain] ⛰️ dev-log probes                   |
-| `Probe::Paths`        | Home-relative roots, bundle segments, tool state and tool install roots                       | [`Mountain`][Mountain] ⛰️ `NodeResolver` and path security                           |
-| `Probe::Extensions`   | Extension scan policy, gallery and VSIX layout                                                | Extension scanner                                                     |
-| `Probe::Environment`  | Debug-server, diagnostics and terminal environment policy                                     | Terminal handlers and debug server                                    |
-| `Profile::Layout`     | User-data directories and default files under the app-data root                               | [`Mountain`][Mountain] ⛰️ `Binary::Main::AppLifecycle`                               |
-| `RouteShell::Row`     | [Sky][Sky] 🌌 shell variants mapped onto [Wind][Wind] 🍃's route catalog                                           | [`Rest`][Rest] ⛱️ `Fact::RouteShell` and the generated route-shell table         |
+| Module                | Owner                                                                                         | Consumer                                                                         |
+| --------------------- | --------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| `Agent::Directory`    | Agent and prompt directories VS Code probes; rows are switchable with an environment variable | [`Mountain`][Mountain] ⛰️ `AppLifecycle` and `IPC::DevLog::IsBenignEnoent`       |
+| `Probe::Noise`        | Benign probe substrings, default ignore patterns, OS info and scratch paths                   | [`Air`][Air] 🪁 watcher/scanner and [`Mountain`][Mountain] ⛰️ dev-log probes     |
+| `Probe::Paths`        | Home-relative roots, bundle segments, tool state and tool install roots                       | [`Mountain`][Mountain] ⛰️ `NodeResolver` and path security                       |
+| `Probe::Extensions`   | Extension scan policy, gallery and VSIX layout                                                | Extension scanner                                                                |
+| `Probe::Environment`  | Debug-server, diagnostics and terminal environment policy                                     | Terminal handlers and debug server                                               |
+| `Profile::Layout`     | User-data directories and default files under the app-data root                               | [`Mountain`][Mountain] ⛰️ `Binary::Main::AppLifecycle`                           |
+| `RouteShell::Row`     | [Sky][Sky] 🌌 shell variants mapped onto [Wind][Wind] 🍃's route catalog                      | [`Rest`][Rest] ⛱️ `Fact::RouteShell` and the generated route-shell table         |
 | `LifecyclePhase::Row` | VS Code lifecycle phases reflected as rows                                                    | [`Rest`][Rest] ⛱️ `Fact::LifecyclePhase` and the generated lifecycle-phase table |
-| `TauriConfig::Row`    | [Mountain][Mountain] ⛰️'s Tauri configuration entries reflected as key rows                                  | [`Rest`][Rest] ⛱️ `Fact::TauriConfig` and the generated Tauri-config table       |
+| `TauriConfig::Row`    | [Mountain][Mountain] ⛰️'s Tauri configuration entries reflected as key rows                   | [`Rest`][Rest] ⛱️ `Fact::TauriConfig` and the generated Tauri-config table       |
 
 ---
 
@@ -558,7 +565,8 @@ re-listing paths or names.
 
 The TypeScript entries beside the Rust source are dependency-free runtime
 helpers. They are TypeScript modules, not Rust types, and `EffectSmol` is not
-the Effect-TS library; neither [`Wind`][Wind] 🍃 nor [`Cocoon`][Cocoon] 🦋 depends on Effect-TS.
+the Effect-TS library; neither [`Wind`][Wind] 🍃 nor [`Cocoon`][Cocoon] 🦋
+depends on Effect-TS.
 
 | Entry                                | Contract                                                                                                                                                                                                                            | Limits                                                                                                                                                                              |
 | ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -644,7 +652,8 @@ pnpm run type-check
 ### Formatting and Verification ✅
 
 - Run `cargo test -p Common`, `pnpm test` and `pnpm run type-check`.
-- Format with the Land Prettier configuration and [`Maintain`][Maintain] 💪🏻's `Format` pass.
+- Format with the Land Prettier configuration and [`Maintain`][Maintain] 💪🏻's
+  `Format` pass.
 - Build with `Maintain Build --Variant <name>` or
   `Maintain Build --Profile <name>`.
 

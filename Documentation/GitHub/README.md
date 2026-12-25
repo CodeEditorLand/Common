@@ -1,10 +1,11 @@
 # [Common][Common] 🧑🏻‍🏭 - Shared Contracts and Primitives Element
 
-[`Common`][Common] 🧑🏻‍🏭 is the shared contract and primitive Element for [`Land`][Land] 🏞️. It declares
-the async service contracts, the Rust effect and capability system, the shared
-DTO and error vocabulary, the transport contracts, the OTLP telemetry surface
-and the dependency-free TypeScript companions. Concrete hosts such as [`Mountain`][Mountain] ⛰️
-implement the contracts; [`Common`][Common] 🧑🏻‍🏭 itself ships no backend.
+[`Common`][Common] 🧑🏻‍🏭 is the shared contract and primitive Element for
+[`Land`][Land] 🏞️. It declares the async service contracts, the Rust effect and
+capability system, the shared DTO and error vocabulary, the transport contracts,
+the OTLP telemetry surface and the dependency-free TypeScript companions.
+Concrete hosts such as [`Mountain`][Mountain] ⛰️ implement the contracts;
+[`Common`][Common] 🧑🏻‍🏭 itself ships no backend.
 
 Refer to [Architecture.md](./Architecture.md) for the architecture overview and
 [DeepDive.md](./DeepDive.md) for component-level details.
@@ -42,36 +43,40 @@ Refer to [Architecture.md](./Architecture.md) for the architecture overview and
   [`Mountain`][Mountain] ⛰️'s `ApplicationRunTime` is the Echo-backed runtime.
 - **DTOs and error model.** Each service owns a `DTO` module of `Struct` and
   `Enum` rows serialized in `camelCase`. `Configuration/DTO.json` is the family
-  inventory and names each family's generated [Sky][Sky] 🌌 and [Mountain][Mountain] ⛰️ outputs.
-  `Error::Common::Enum` is the single error type for every contract.
+  inventory and names each family's generated [Sky][Sky] 🌌 and
+  [Mountain][Mountain] ⛰️ outputs. `Error::Common::Enum` is the single error
+  type for every contract.
 - **Transport contracts.** `Configuration/Source/Communication/Transport/`
   declares `Strategy`, `Retry`, `CircuitBreaker`, `Manifest`, `Selector`,
   `Environment`, `Registry`, `Correlation` and `Timestamp`. Concrete gRPC, IPC
-  and WASM strategies live in [`Grove`][Grove] 🌳; the gRPC wire is the [`Vine`][Vine] 🌿 protocol
-  (loopback with a per-session token and optional TLS).
+  and WASM strategies live in [`Grove`][Grove] 🌳; the gRPC wire is the
+  [`Vine`][Vine] 🌿 protocol (loopback with a per-session token and optional
+  TLS).
 - **Telemetry.** OTLP only and development opt-in. `Telemetry::Allowed::OTLP`
   opens only in a debug build when both `Capture` and `Emit` are true.
   `.env.Land.Telemetry` ships `Pipe` = `http://127.0.0.1:4318`, `Emit` =
-  `false`, `Capture` = `false`, `Trace` empty and `Record` = `0`; [`Common`][Common] 🧑🏻‍🏭's
-  loader reads `Capture`, `Emit` and `Pipe` and falls back to `false`, `false`
-  and `http://127.0.0.1:4318`. Span timestamps are Unix-epoch nanoseconds;
-  transport timestamps are Unix-epoch microseconds.
+  `false`, `Capture` = `false`, `Trace` empty and `Record` = `0`;
+  [`Common`][Common] 🧑🏻‍🏭's loader reads `Capture`, `Emit` and `Pipe` and falls
+  back to `false`, `false` and `http://127.0.0.1:4318`. Span timestamps are
+  Unix-epoch nanoseconds; transport timestamps are Unix-epoch microseconds.
 - **TypeScript companions.** `EffectSmol` is a dependency-free `Async<T, E>`
-  result helper (not the Effect-TS library; neither [`Wind`][Wind] 🍃 nor [`Cocoon`][Cocoon] 🦋 depends
-  on Effect-TS). `Container`, `PubSub`, `Ref`, `Result` and `Errors` provide the
-  synchronous container, event bus, state cell, result narrowing and tagged
-  error helpers. `TypeScript/` holds the Workers crypto and access helpers.
+  result helper (not the Effect-TS library; neither [`Wind`][Wind] 🍃 nor
+  [`Cocoon`][Cocoon] 🦋 depends on Effect-TS). `Container`, `PubSub`, `Ref`,
+  `Result` and `Errors` provide the synchronous container, event bus, state
+  cell, result narrowing and tagged error helpers. `TypeScript/` holds the
+  Workers crypto and access helpers.
 - **Assembly, export and boundary.** `Configuration/Source/Runtime/Assembly.rs`
   declares twelve materials, `Requires: ["clock"]` and
   `Provides: ["contracts"]`. `Configuration/Source/Runtime/Export.rs` declares
   the `common.contract@0.1|contract,dto` dialect.
   `Configuration/Source/Runtime/Boundary.rs` is the product-plane boundary gate.
-- **Build.** [`Maintain`][Maintain] 💪🏻 owns the build, update and format CLI. Builds are
-  single-Variant through `Maintain Build --Variant <name>` or
-  `Maintain Build --Profile <name>`. [`Common`][Common] 🧑🏻‍🏭 keeps its helper scripts at
-  `Source/prepublishOnly.sh` (compiles `Configuration/Source` with [Rest][Rest] ⛱️) and
-  `Source/RestBinary.sh` (resolves the [Rest][Rest] ⛱️ binary); `Configuration/Build.rs`
-  emits the package version and build identity.
+- **Build.** [`Maintain`][Maintain] 💪🏻 owns the build, update and format CLI.
+  Builds are single-Variant through `Maintain Build --Variant <name>` or
+  `Maintain Build --Profile <name>`. [`Common`][Common] 🧑🏻‍🏭 keeps its helper
+  scripts at `Source/prepublishOnly.sh` (compiles `Configuration/Source` with
+  [Rest][Rest] ⛱️) and `Source/RestBinary.sh` (resolves the [Rest][Rest] ⛱️
+  binary); `Configuration/Build.rs` emits the package version and build
+  identity.
 - **Tests.** Rust targets live under `Test/` and are declared in `Cargo.toml`;
   the TypeScript suite lives under `tests/` and runs through `vitest`.
 
@@ -108,11 +113,11 @@ Refer to [Architecture.md](./Architecture.md) for the architecture overview and
 | `Configuration/Source/Ref.ts`                   | TypeScript state cell                                                                                                                             |
 | `Configuration/Source/Result.ts`                | TypeScript `Ok`/`Err` narrowing helpers                                                                                                           |
 | `Configuration/Source/Errors.ts`                | TypeScript tagged error factories                                                                                                                 |
-| `Configuration/Source/Template.rs`              | [Common][Common] 🧑🏻‍🏭's `C!` lexeme                                                                                                                              |
+| `Configuration/Source/Template.rs`              | [Common][Common] 🧑🏻‍🏭's `C!` lexeme                                                                                                                 |
 | `Configuration/DTO.json`                        | DTO family inventory and generated outputs                                                                                                        |
 | `Configuration/Build.rs`                        | Build script: package version and build identity                                                                                                  |
-| `Source/prepublishOnly.sh`                      | Compiles `Configuration/Source` with [Rest][Rest] ⛱️'s `Compile` verb                                                                                        |
-| `Source/RestBinary.sh`                          | Resolves the [Rest][Rest] ⛱️ executable for the Element scripts                                                                                              |
+| `Source/prepublishOnly.sh`                      | Compiles `Configuration/Source` with [Rest][Rest] ⛱️'s `Compile` verb                                                                             |
+| `Source/RestBinary.sh`                          | Resolves the [Rest][Rest] ⛱️ executable for the Element scripts                                                                                   |
 | `TypeScript/`                                   | Workers crypto and access helpers                                                                                                                 |
 | `Test/`                                         | Rust test targets: Assembly, Boundary, IPCVocabulary, Surface, TransportManifest                                                                  |
 | `tests/`                                        | Vitest tests: AsyncAbort, Container, EffectSmol, Uint8ArrayFromObject                                                                             |
@@ -121,29 +126,37 @@ Refer to [Architecture.md](./Architecture.md) for the architecture overview and
 
 ## Boundaries 🛡️
 
-- **Land context.** [`Land`][Land] 🏞️ comprises 17 Elements: [`Air`][Air] 🪁, [`Cache`][Cache] 📦, [`Cocoon`][Cocoon] 🦋,
-  [`Common`][Common] 🧑🏻‍🏭, [`Echo`][Echo] 📣, [`Exchange`][Exchange] 🔁, [`Grove`][Grove] 🌳, [`Maintain`][Maintain] 💪🏻, [`Mist`][Mist] 🌫️, [`Mountain`][Mountain] ⛰️, [`Rest`][Rest] ⛱️,
-  [`SideCar`][SideCar] 🚃, [`Sky`][Sky] 🌌, [`Vine`][Vine] 🌿, [`Water`][Water] 💧, [`Wind`][Wind] 🍃 and [`Worker`][Worker] 🍩. [`Rest`][Rest] ⛱️ owns the
-  compiled VS Code tree. There is no Output Element; `Output` in [`Common`][Common] 🧑🏻‍🏭 is the
-  output-channel service contract.
+- **Land context.** [`Land`][Land] 🏞️ comprises 17 Elements: [`Air`][Air] 🪁,
+  [`Cache`][Cache] 📦, [`Cocoon`][Cocoon] 🦋, [`Common`][Common] 🧑🏻‍🏭,
+  [`Echo`][Echo] 📣, [`Exchange`][Exchange] 🔁, [`Grove`][Grove] 🌳,
+  [`Maintain`][Maintain] 💪🏻, [`Mist`][Mist] 🌫️, [`Mountain`][Mountain] ⛰️,
+  [`Rest`][Rest] ⛱️, [`SideCar`][SideCar] 🚃, [`Sky`][Sky] 🌌,
+  [`Vine`][Vine] 🌿, [`Water`][Water] 💧, [`Wind`][Wind] 🍃 and
+  [`Worker`][Worker] 🍩. [`Rest`][Rest] ⛱️ owns the compiled VS Code tree. There
+  is no Output Element; `Output` in [`Common`][Common] 🧑🏻‍🏭 is the output-channel
+  service contract.
 - **No Element dependencies.** The manifest depends on Substrate crates and the
   external crates listed in `Cargo.toml`; no Element crate is a dependency. The
-  consumers are [`Air`][Air] 🪁, [`Cache`][Cache] 📦, [`Echo`][Echo] 📣, [`Grove`][Grove] 🌳, [`Maintain`][Maintain] 💪🏻, [`Mist`][Mist] 🌫️, [`Mountain`][Mountain] ⛰️,
-  [`Rest`][Rest] ⛱️, [`SideCar`][SideCar] 🚃 and [`Vine`][Vine] 🌿.
-- **Contracts, not implementations.** [`Common`][Common] 🧑🏻‍🏭 declares traits, DTOs, effects
-  and policy tables. [`Mountain`][Mountain] ⛰️ supplies the concrete providers. The crate has
-  no gRPC server, transport implementation or Tauri application logic.
+  consumers are [`Air`][Air] 🪁, [`Cache`][Cache] 📦, [`Echo`][Echo] 📣,
+  [`Grove`][Grove] 🌳, [`Maintain`][Maintain] 💪🏻, [`Mist`][Mist] 🌫️,
+  [`Mountain`][Mountain] ⛰️, [`Rest`][Rest] ⛱️, [`SideCar`][SideCar] 🚃 and
+  [`Vine`][Vine] 🌿.
+- **Contracts, not implementations.** [`Common`][Common] 🧑🏻‍🏭 declares traits,
+  DTOs, effects and policy tables. [`Mountain`][Mountain] ⛰️ supplies the
+  concrete providers. The crate has no gRPC server, transport implementation or
+  Tauri application logic.
 - **No `redb` or `oxc` dependency.** The manifest declares neither crate; the
   only OXC mention is a test assertion about the rendered route mirror.
-- **Concrete transports live in [`Grove`][Grove] 🌳.** [`Common`][Common] 🧑🏻‍🏭 owns the transport contract
-  and manifest schema; it does not dispatch, encode or select a transport at run
-  time.
+- **Concrete transports live in [`Grove`][Grove] 🌳.** [`Common`][Common] 🧑🏻‍🏭
+  owns the transport contract and manifest schema; it does not dispatch, encode
+  or select a transport at run time.
 - **Telemetry is OTLP-only and development opt-in.** Release builds emit
   nothing, and the OTLP gate requires `Capture` and `Emit`. `Record` gates
   [`Mountain`][Mountain] ⛰️'s dev-log file sink, not an OTLP payload mirror.
-- **Builds are single-Variant through [`Maintain`][Maintain] 💪🏻.** [`Common`][Common] 🧑🏻‍🏭 keeps its own
-  helper scripts (`Source/prepublishOnly.sh`, `Source/RestBinary.sh`); it does
-  not own the build, update or format CLI.
+- **Builds are single-Variant through [`Maintain`][Maintain] 💪🏻.**
+  [`Common`][Common] 🧑🏻‍🏭 keeps its own helper scripts
+  (`Source/prepublishOnly.sh`, `Source/RestBinary.sh`); it does not own the
+  build, update or format CLI.
 - **Boundary gate.** The product-plane gate refuses forbidden tokens, forbidden
   dependencies, local classification ledgers and facades; `README.md` must
   declare the Product plane.

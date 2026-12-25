@@ -1,21 +1,23 @@
 # Changelog - [Common][Common] 🧑🏻‍🏭
 
-[Common][Common] 🧑🏻‍🏭 is our abstract core library - the Rust crate that holds the trait
-definitions, the `ActionEffect` system, and the DTOs every other element in the
-fleet shares. If a shape is spoken across the IPC boundary, it lives here. This
-file records what we built in our voice, version by version. Format adapted from
-[Keep a Changelog](https://keepachangelog.com/).
+[Common][Common] 🧑🏻‍🏭 is our abstract core library - the Rust crate that holds the
+trait definitions, the `ActionEffect` system, and the DTOs every other element
+in the fleet shares. If a shape is spoken across the IPC boundary, it lives
+here. This file records what we built in our voice, version by version. Format
+adapted from [Keep a Changelog](https://keepachangelog.com/).
 
 ## [v2.1] - Full Workbench Lift
 
-We turned [Common][Common] 🧑🏻‍🏭 into the single source of truth for the language-feature
-provider surface and the transport vocabulary the rest of the fleet consumes.
+We turned [Common][Common] 🧑🏻‍🏭 into the single source of truth for the
+language-feature provider surface and the transport vocabulary the rest of the
+fleet consumes.
 
 ### Added
 
 - **PascalCase enforcement** across 34 Rust files in `Source/LanguageFeature/`,
   `Source/Transport/`, and `Source/TreeView/` (514 insertions, 705 deletions).
-  Brought [Common][Common] 🧑🏻‍🏭 in line with the project-wide naming rule end-to-end.
+  Brought [Common][Common] 🧑🏻‍🏭 in line with the project-wide naming rule
+  end-to-end.
 - **`EvaluatableExpression` + `InlineValues` provider types** in
   `ProviderType.rs` so the workbench's debug surface has the shapes it reaches
   for at evaluation time.
@@ -50,10 +52,10 @@ styling refreshed (98 CSS lines in TypeDoc assets). Minor updates in
 
 ## [v1.1] - Architecture Buildout
 
-We stood up [Common][Common] 🧑🏻‍🏭's Cloudflare Workers library with a crypto-operations focus,
-plus the first 8 generated TypeScript declaration files (`Function/*.d.ts`,
-`Interface/*.d.ts`). `Source/Function/Access.ts` moved to PascalCase in the same
-window.
+We stood up [Common][Common] 🧑🏻‍🏭's Cloudflare Workers library with a
+crypto-operations focus, plus the first 8 generated TypeScript declaration files
+(`Function/*.d.ts`, `Interface/*.d.ts`). `Source/Function/Access.ts` moved to
+PascalCase in the same window.
 
 ## [v1.0] - Integration Phase
 
