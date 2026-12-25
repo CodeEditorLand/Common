@@ -18,8 +18,8 @@
 //! - `MUST NOT` report a read failure as agreement: an unreadable mirror is
 //!   `Compare::Outcome::Enum::NotEvaluated`, never
 //!   `Compare::Outcome::Enum::Agree`.
-//! - Refuses a comment as a table entry: comments are stripped before the
-//!   scan, so quoted wire strings in prose are not counted (mechanism:
+//! - Refuses a comment as a table entry: comments are stripped before the scan,
+//!   so quoted wire strings in prose are not counted (mechanism:
 //!   `Scan::StripComments::Fn`).
 //! - Refuses a phantom entry from the type tail: the `as const` suffix is cut
 //!   before the body is read (mechanism: `Scan::Body::Fn`).
@@ -58,11 +58,15 @@ pub mod Scan;
 #[path = "TypeScriptRegistry/Compare.rs"]
 pub mod Compare;
 
-pub(crate) use Compare::Aliased::Fn as CompareAliased;
-pub(crate) use Compare::AliasedSource::Fn as CompareAliasedSource;
-pub(crate) use Compare::Drift::Struct as Drift;
-pub(crate) use Compare::Fn as Compare;
-pub(crate) use Compare::Outcome::Enum as Outcome;
-pub(crate) use Compare::Source::Fn as CompareSource;
-pub(crate) use Scan::Entries::Fn as ScrapeTypeScriptEntries;
-pub(crate) use Scan::Wires::Fn as ScrapeTypeScriptWires;
+pub(crate) use Compare::{
+	Aliased::Fn as CompareAliased,
+	AliasedSource::Fn as CompareAliasedSource,
+	Drift::Struct as Drift,
+	Fn as Compare,
+	Outcome::Enum as Outcome,
+	Source::Fn as CompareSource,
+};
+pub(crate) use Scan::{
+	Entries::Fn as ScrapeTypeScriptEntries,
+	Wires::Fn as ScrapeTypeScriptWires,
+};

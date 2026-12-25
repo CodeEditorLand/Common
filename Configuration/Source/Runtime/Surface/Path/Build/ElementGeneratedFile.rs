@@ -4,10 +4,16 @@
 /// `Configuration/Generated/Water/<Surface>.rs` for Mountain and
 /// `Configuration/Generated/<Surface>.rs` for Cocoon/Vine.
 pub fn Fn(Element:&str, Surface:&str) -> String {
-	format!("{}/{}.rs", super::super::Roots::ElementGeneratedRoot::Fn(Element), Surface)
+	format!(
+		"{}/{}.rs",
+		super::super::Roots::ElementGeneratedRoot::Fn(Element),
+		Surface
+	)
 }
 
-use crate::Surface::Path::Roots::SourceRoot::Const as SourceRoot;
-use crate::Surface::Path::Roots::WaterGeneratedRoot::Const as WaterGeneratedRoot;
-use crate::Surface::Path::Roots::WaterOverrideRoot::Const as WaterOverrideRoot;
-use crate::Surface::Path::Roots::RestGeneratedRoot::Const as RestGeneratedRoot;
+use crate::Surface::Path::Roots::{
+	RestGeneratedRoot::Const as RestGeneratedRoot,
+	SourceRoot::Const as SourceRoot,
+	WaterGeneratedRoot::Const as WaterGeneratedRoot,
+	WaterOverrideRoot::Const as WaterOverrideRoot,
+};

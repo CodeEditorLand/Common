@@ -2,9 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - Proves unknown, unavailable, forbidden, streaming, cross-network
-//!   and cross-process refusals, and that a latency bound does not
-//!   refuse.
+//! - Proves unknown, unavailable, forbidden, streaming, cross-network and
+//!   cross-process refusals, and that a latency bound does not refuse.
 //!
 //! ## Limits
 //!
@@ -14,9 +13,15 @@
 mod Support;
 
 mod UnknownIsRefused;
+
 mod UnavailableIsRefused;
+
 mod ForbiddenIsRefused;
+
 mod StreamingExcludesRequestResponseTransports;
+
 mod CrossNetworkExcludesIPC;
+
 mod CrossProcessExcludesWASM;
+
 mod LatencyPreferenceDoesNotRefuse;

@@ -19,8 +19,7 @@ fn Fn() {
 	assert_eq!(Decide(Type::Enum::gRPC, &Context), Enum::Eligible);
 }
 
-use super::super::Decide::Fn as Decide;
-use super::super::Enum;
+use super::super::{Decide::Fn as Decide, Enum};
 use crate::Transport::{
 	Context,
 	Environment::{Constraints, Info, Platform, Requirement},

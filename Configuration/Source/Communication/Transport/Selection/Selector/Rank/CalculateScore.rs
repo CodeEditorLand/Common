@@ -84,8 +84,4 @@ impl super::super::Struct {
 	}
 }
 
-use crate::Transport::{
-	Context,
-	Environment::PerformanceLevel,
-	Type,
-};
+use crate::Transport::{Context, Environment::PerformanceLevel, Type};

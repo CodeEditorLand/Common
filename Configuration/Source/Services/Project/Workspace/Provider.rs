@@ -570,10 +570,8 @@ pub trait Trait: Environment::Trait + Send + Sync {
 			.GetWorkSpaceFoldersInfo()
 			.await?
 			.into_iter()
-			.map(|(URI, Name, Index)| DTO::Folder::WorkspaceFolder::Struct {
-				URI,
-				Name,
-				Index,
+			.map(|(URI, Name, Index)| {
+				DTO::Folder::WorkspaceFolder::Struct { URI, Name, Index }
 			})
 			.collect())
 	}
@@ -585,7 +583,8 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		URI:Url,
-	) -> Result<Option<DTO::Folder::WorkspaceFolder::Struct>, Common::Enum> {
+	) -> Result<Option<DTO::Folder::WorkspaceFolder::Struct>, Common::Enum>
+	{
 		Ok(self.GetWorkSpaceFolderInfo(URI).await?.map(|(URI, Name, Index)| {
 			DTO::Folder::WorkspaceFolder::Struct { URI, Name, Index }
 		}))
@@ -616,7 +615,8 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		Authority:String,
-	) -> Result<Option<DTO::Folder::RemoteExecServer::Struct>, Common::Enum> {
+	) -> Result<Option<DTO::Folder::RemoteExecServer::Struct>, Common::Enum>
+	{
 		let _ = Authority;
 
 		Ok(None)

@@ -2,14 +2,13 @@
 //!
 //! ## Contract
 //!
-//! - `StripComments::Fn(Source) -> String`: removes `//` line comments and
-//!   `/* ... */` block comments while leaving quoted, single-quoted and
-//!   template literals untouched.
+//! - `StripComments::Fn(Source) -> String`: removes `//` line comments and `/*
+//!   ... */` block comments while leaving quoted, single-quoted and template
+//!   literals untouched.
 //! - `Body::Fn(Source) -> Option<String>`: the `export default { ... }` body,
 //!   with the `as const` type tail cut.
-//! - `Entries::Fn(Source) -> Vec<(String, String)>`: scrape the
-//!   `Property: "wire"` pairs out of an `export default { ... } as const`
-//!   registry object.
+//! - `Entries::Fn(Source) -> Vec<(String, String)>`: scrape the `Property:
+//!   "wire"` pairs out of an `export default { ... } as const` registry object.
 //! - `Wires::Fn(Source) -> Vec<String>`: return only the wire strings from the
 //!   same scan.
 

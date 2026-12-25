@@ -2,17 +2,17 @@
 //!
 //! ## Contract
 //!
-//! - `Struct` holds `FailureThreshold` (default `5`), `ResetTimeout`
-//!   (default 60 s) and `SuccessThreshold` (default `2`).
+//! - `Struct` holds `FailureThreshold` (default `5`), `ResetTimeout` (default
+//!   60 s) and `SuccessThreshold` (default `2`).
 //! - `From<&Transport::Config::Struct>` projects `FailureThreshold` and
-//!   `ResetTimeout` from the shared configuration and keeps
-//!   `SuccessThreshold` at its default (mechanism: `From` impl).
+//!   `ResetTimeout` from the shared configuration and keeps `SuccessThreshold`
+//!   at its default (mechanism: `From` impl).
 //!
 //! ## Limits
 //!
-//! - The breaker enforces `FailureThreshold`, `ResetTimeout` (half-open
-//!   after the timeout) and `SuccessThreshold` (probes needed to close); it
-//!   has no background timer and evaluates the timeout at call time.
+//! - The breaker enforces `FailureThreshold`, `ResetTimeout` (half-open after
+//!   the timeout) and `SuccessThreshold` (probes needed to close); it has no
+//!   background timer and evaluates the timeout at call time.
 
 /// Configuration for the circuit breaker.
 #[derive(Debug, Clone)]

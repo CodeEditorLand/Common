@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - Declares the `Prompts` children of `DTO`: `InputBox`, `QuickPickItem`
-//!   and `QuickPick`; each is read from `DTO/<Child>.rs`.
+//! - Declares the `Prompts` children of `DTO`: `InputBox`, `QuickPickItem` and
+//!   `QuickPick`; each is read from `DTO/<Child>.rs`.
 //!
 //! ## Limits
 //!

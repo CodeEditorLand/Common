@@ -15,7 +15,6 @@
 //! Schema index: `Transport` declares the `Transport` namespace and its
 //! children.
 
-
 /// transport error, request, response, config, context and type values
 pub mod Message;
 
@@ -28,7 +27,7 @@ pub mod Selection;
 /// request correlation and timestamp helpers
 pub mod Time;
 
-pub use Message::{Error, Request, Response, Config, Context, Type};
-pub use Contract::{Strategy, Retry, CircuitBreaker, Manifest};
-pub use Selection::{Selector, Environment, Registry};
+pub use Message::{Config, Context, Error, Request, Response, Type};
+pub use Contract::{CircuitBreaker, Manifest, Retry, Strategy};
+pub use Selection::{Environment, Registry, Selector};
 pub use Time::{Correlation, Timestamp};

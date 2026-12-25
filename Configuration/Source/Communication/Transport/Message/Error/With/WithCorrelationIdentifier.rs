@@ -3,17 +3,17 @@
 impl Struct {
 	/// Sets the correlation/request ID on this error.
 	pub fn WithCorrelationIdentifier(
-	mut self,
+		mut self,
 
-	CorrelationIdentifier:&str,
+		CorrelationIdentifier:&str,
 	) -> Self {
-	self.CorrelationIdentifier = Some(CorrelationIdentifier.to_string());
+		self.CorrelationIdentifier = Some(CorrelationIdentifier.to_string());
 
-	self
+		self
 	}
 }
 
 use std::fmt;
-use crate::Transport::Strategy::Code;
 
+use crate::Transport::Strategy::Code;
 use super::super::Struct;

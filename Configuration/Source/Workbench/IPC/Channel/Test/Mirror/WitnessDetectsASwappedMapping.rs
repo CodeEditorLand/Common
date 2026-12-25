@@ -33,6 +33,8 @@ fn Fn() {
 	}
 }
 
-use crate::IPC::TypeScriptRegistry::Compare::AliasedSource::Fn as CompareAliasedSource;
-use crate::IPC::TypeScriptRegistry::Compare::Outcome::Enum as Outcome;
-use crate::IPC::TypeScriptRegistry::Compare::Source::Fn as CompareSource;
+use crate::IPC::TypeScriptRegistry::Compare::{
+	AliasedSource::Fn as CompareAliasedSource,
+	Outcome::Enum as Outcome,
+	Source::Fn as CompareSource,
+};

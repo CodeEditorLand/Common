@@ -13,7 +13,9 @@ fn Fn() {
 	);
 
 	assert_eq!(
-		Classify::Check::Fn("ExtHostRPC/MainThreadCommandsShape/$executeCommand"),
+		Classify::Check::Fn(
+			"ExtHostRPC/MainThreadCommandsShape/$executeCommand"
+		),
 		Ok(Kind::Enum::ExtHostRPC)
 	);
 
@@ -48,10 +50,13 @@ fn Fn() {
 	assert!(Classify::Check::Fn("VSCodeAPI/workspace").is_err());
 
 	assert!(
-		Classify::Check::Fn("VSCodeAPI/workspace/openTextDocument/extra").is_err()
+		Classify::Check::Fn("VSCodeAPI/workspace/openTextDocument/extra")
+			.is_err()
 	);
 
-	assert!(Classify::Check::Fn("ExtHostRPC/MainThreadCommandsShape/$").is_err());
+	assert!(
+		Classify::Check::Fn("ExtHostRPC/MainThreadCommandsShape/$").is_err()
+	);
 
 	assert!(Classify::Check::Fn("MainThreadRPC/Shape/$method/extra").is_err());
 
@@ -70,5 +75,7 @@ fn Fn() {
 	assert!(!Classify::Valid::Fn(""));
 }
 
-use Common::Surface::Identity::{Build, Classify, Kind};
-use Common::Surface::Path::{Build as PathBuild, Extract, Roots};
+use Common::Surface::{
+	Identity::{Build, Classify, Kind},
+	Path::{Build as PathBuild, Extract, Roots},
+};

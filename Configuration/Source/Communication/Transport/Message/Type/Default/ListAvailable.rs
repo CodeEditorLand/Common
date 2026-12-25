@@ -6,5 +6,4 @@ impl Struct {
 }
 
 use crate::Transport::Type::{Detector, Detector::Trait as _, Enum};
-
 use super::Struct;

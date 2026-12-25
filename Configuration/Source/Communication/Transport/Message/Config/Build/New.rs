@@ -6,7 +6,8 @@ impl Struct {
 }
 
 use std::{collections::HashMap, time::Duration};
-use serde::{Deserialize, Serialize};
-use crate::Transport::Type;
 
+use serde::{Deserialize, Serialize};
+
+use crate::Transport::Type;
 use super::super::Struct;

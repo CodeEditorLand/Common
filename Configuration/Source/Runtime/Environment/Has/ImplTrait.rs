@@ -14,6 +14,6 @@ impl<T:Trait> Trait for Arc<T> {
 }
 
 use std::sync::Arc;
-use crate::Environment::Trait as EnvironmentTrait;
 
+use crate::Environment::Trait as EnvironmentTrait;
 use super::Trait;

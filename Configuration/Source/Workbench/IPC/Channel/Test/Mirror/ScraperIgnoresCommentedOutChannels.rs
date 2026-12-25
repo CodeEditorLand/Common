@@ -5,8 +5,7 @@
 /// comment that quotes a wire string in backticks.
 #[test]
 fn Fn() {
-	let Wires =
-		ScrapeTypeScriptWires(include_str!("../Commented.ts"));
+	let Wires = ScrapeTypeScriptWires(include_str!("../Commented.ts"));
 
 	assert_eq!(
 		Wires,

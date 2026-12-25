@@ -51,7 +51,6 @@ pub struct Struct {
 	pub Context:std::collections::HashMap<String, String>,
 }
 
-
 /// Error construction: `New`, `Connection` and `Internal`.
 pub mod Construct;
 
@@ -72,4 +71,5 @@ pub mod With;
 mod Test;
 
 use std::fmt;
+
 use crate::Transport::Strategy::Code;

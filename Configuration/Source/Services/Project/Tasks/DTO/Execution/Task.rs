@@ -24,7 +24,8 @@ pub struct Struct {
 	pub Execution:Option<Value>,
 
 	/// The task's presentation options.
-	pub Presentation:Option<super::super::Option::TaskPresentationOptions::Struct>,
+	pub Presentation:
+		Option<super::super::Option::TaskPresentationOptions::Struct>,
 
 	/// The task's problem matchers.
 	pub ProblemMatchers:Vec<String>,

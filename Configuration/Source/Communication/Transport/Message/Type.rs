@@ -32,10 +32,10 @@ pub enum Enum {
 }
 
 mod AsString;
+
 mod ImplDisplay;
+
 mod ImplFromStr;
-
-
 
 /// The default environment detector.
 pub mod Default;
@@ -48,4 +48,5 @@ pub mod Detector;
 pub mod Test;
 
 use std::fmt;
+
 use serde::{Deserialize, Serialize};

@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - Declares two category routers and re-exports each so `Path::<Child>`
-//!   keeps naming every path leaf directly:
+//! - Declares two category routers and re-exports each so `Path::<Child>` keeps
+//!   naming every path leaf directly:
 //!   - `Builtin`: `ExtensionsDirectoryName`, `StaticApplicationPath`,
 //!     `StaticExtensionsPath`, `ResourcesPath`, `ResourcesAppPath`,
 //!     `SkyTargetPath`, `DependencyPath` and `BuiltinScanPaths` (the directory
@@ -24,5 +24,4 @@ pub mod Builtin;
 pub mod Legacy;
 
 pub use Builtin::*;
-
 pub use Legacy::*;

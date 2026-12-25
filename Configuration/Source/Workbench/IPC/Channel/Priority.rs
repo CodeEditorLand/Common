@@ -8,9 +8,8 @@
 //!
 //! ## Limits
 //!
-//! - Does not order lanes numerically; Mountain's `mountain_ipc_invoke`
-//!   wrapper maps `Enum` to `Echo::Task::Priority` at the single submit
-//!   site.
+//! - Does not order lanes numerically; Mountain's `mountain_ipc_invoke` wrapper
+//!   maps `Enum` to `Echo::Task::Priority` at the single submit site.
 
 /// The scheduling lanes, isolated from `Echo::Task::Priority` so Common
 /// stays dependency-free on Echo.

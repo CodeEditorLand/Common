@@ -21,6 +21,4 @@ fn Fn() {
 	assert!(Parse::Fn(&format!("00-{Trace}-{Span}-0x")).is_none());
 }
 
-use super::super::Parse;
-use super::Span::Const as Span;
-use super::Trace::Const as Trace;
+use super::{super::Parse, Span::Const as Span, Trace::Const as Trace};

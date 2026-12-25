@@ -21,7 +21,9 @@
 pub struct Struct;
 
 mod DetectEnvironment;
+
 mod ImplTrait;
+
 mod ListAvailable;
 
 use crate::Transport::Type::{Detector, Detector::Trait as _, Enum};

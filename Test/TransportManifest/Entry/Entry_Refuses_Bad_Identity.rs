@@ -58,7 +58,9 @@ use Common::{
 	},
 };
 
-use super::super::Support::BaseChannel::Fn as BaseChannel;
-use super::super::Support::BaseEntry::Fn as BaseEntry;
-use super::super::Support::ChannelEntry::Fn as ChannelEntry;
-use super::super::Support::EventEntry::Fn as EventEntry;
+use super::super::Support::{
+	BaseChannel::Fn as BaseChannel,
+	BaseEntry::Fn as BaseEntry,
+	ChannelEntry::Fn as ChannelEntry,
+	EventEntry::Fn as EventEntry,
+};

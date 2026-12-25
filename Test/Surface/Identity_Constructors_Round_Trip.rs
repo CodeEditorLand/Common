@@ -14,8 +14,10 @@ fn Fn() {
 
 	assert_eq!(Classify::Check::Fn(&Shape), Ok(Kind::Enum::ExtHostRPC));
 
-	let Method =
-		Build::ExtHostRPC::Fn("MainThreadCommandsShape", Some("executeCommand"));
+	let Method = Build::ExtHostRPC::Fn(
+		"MainThreadCommandsShape",
+		Some("executeCommand"),
+	);
 
 	assert_eq!(Method, "ExtHostRPC/MainThreadCommandsShape/$executeCommand");
 
@@ -62,5 +64,7 @@ fn Fn() {
 	assert_eq!(Classify::Check::Fn(&Module), Ok(Kind::Enum::VSCode));
 }
 
-use Common::Surface::Identity::{Build, Classify, Kind};
-use Common::Surface::Path::{Build as PathBuild, Extract, Roots};
+use Common::Surface::{
+	Identity::{Build, Classify, Kind},
+	Path::{Build as PathBuild, Extract, Roots},
+};

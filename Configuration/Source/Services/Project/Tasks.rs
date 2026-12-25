@@ -64,7 +64,8 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		TaskType:Option<String>,
 	) -> Result<Vec<Value>, Common::Enum>;
 
-/// Executes a task and returns a `DTO::Execution::TaskExecution::Struct` value.
+	/// Executes a task and returns a `DTO::Execution::TaskExecution::Struct`
+	/// value.
 	async fn ExecuteTask(&self, Task:Value) -> Result<Value, Common::Enum>;
 
 	/// Terminates the running task identified by `TaskExecutionID`.
@@ -82,7 +83,8 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		TaskExecutionID:String,
-	) -> Result<Option<DTO::Execution::TaskExecution::Struct>, Common::Enum> {
+	) -> Result<Option<DTO::Execution::TaskExecution::Struct>, Common::Enum>
+	{
 		let _ = TaskExecutionID;
 
 		Ok(None)

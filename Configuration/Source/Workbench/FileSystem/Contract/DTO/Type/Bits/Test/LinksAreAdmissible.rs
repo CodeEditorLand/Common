@@ -25,7 +25,9 @@ fn Fn() {
 	assert_eq!(LinkToDirectory.ToEnum(), None);
 }
 
-use super::super::Directory::Const as Directory;
-use super::super::File::Const as File;
-use super::super::Struct;
-use super::super::SymbolicLink::Const as SymbolicLink;
+use super::super::{
+	Directory::Const as Directory,
+	File::Const as File,
+	Struct,
+	SymbolicLink::Const as SymbolicLink,
+};

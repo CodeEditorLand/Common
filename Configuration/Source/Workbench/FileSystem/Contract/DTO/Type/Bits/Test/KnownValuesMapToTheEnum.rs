@@ -9,15 +9,14 @@ fn Fn() {
 
 	assert_eq!(Struct::New(Directory).ToEnum(), Some(Enum::Directory));
 
-	assert_eq!(
-		Struct::New(SymbolicLink).ToEnum(),
-		Some(Enum::SymbolicLink)
-	);
+	assert_eq!(Struct::New(SymbolicLink).ToEnum(), Some(Enum::SymbolicLink));
 }
 
-use super::super::Directory::Const as Directory;
-use super::super::File::Const as File;
-use super::super::Struct;
-use super::super::SymbolicLink::Const as SymbolicLink;
-use super::super::Unknown::Const as Unknown;
+use super::super::{
+	Directory::Const as Directory,
+	File::Const as File,
+	Struct,
+	SymbolicLink::Const as SymbolicLink,
+	Unknown::Const as Unknown,
+};
 use crate::FileSystem::DTO::Type::Enum;

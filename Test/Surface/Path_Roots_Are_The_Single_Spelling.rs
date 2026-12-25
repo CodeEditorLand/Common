@@ -8,12 +8,17 @@ fn Fn() {
 
 	assert_eq!(Roots::GeneratedRoot::Const, "Configuration/Generated");
 
-	assert_eq!(Roots::WaterGeneratedRoot::Const, "Configuration/Generated/Water");
+	assert_eq!(
+		Roots::WaterGeneratedRoot::Const,
+		"Configuration/Generated/Water"
+	);
 
 	assert_eq!(Roots::WaterOverrideRoot::Const, "Configuration/Override/Water");
 
 	assert_eq!(Roots::RestGeneratedRoot::Const, "Configuration/Generated/Rest");
 }
 
-use Common::Surface::Identity::{Build, Classify, Kind};
-use Common::Surface::Path::{Build as PathBuild, Extract, Roots};
+use Common::Surface::{
+	Identity::{Build, Classify, Kind},
+	Path::{Build as PathBuild, Extract, Roots},
+};

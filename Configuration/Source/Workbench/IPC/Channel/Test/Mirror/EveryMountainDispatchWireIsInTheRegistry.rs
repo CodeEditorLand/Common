@@ -6,8 +6,8 @@
 ///
 /// An `Ack` reason (`Reason::New("Commands:EventAck")`) is the
 /// acknowledgement label, not an IPC wire, and is skipped; Mountain's
-/// dispatch wires are `Store::Foundation::Vocabulary::IPC::*` constants plus the few
-/// lowercase literal match arms.
+/// dispatch wires are `Store::Foundation::Vocabulary::IPC::*` constants plus
+/// the few lowercase literal match arms.
 ///
 /// A standalone Common checkout has no Mountain sibling; that is
 /// `NotEvaluated`, never agreement.
@@ -24,10 +24,8 @@ fn Fn() {
 		return;
 	};
 
-	let Known:std::collections::HashSet<String> = Enum::All()
-		.iter()
-		.map(|Variant| Variant.AsStr().to_string())
-		.collect();
+	let Known:std::collections::HashSet<String> =
+		Enum::All().iter().map(|Variant| Variant.AsStr().to_string()).collect();
 
 	let mut Missing:Vec<String> = Vec::new();
 
@@ -60,9 +58,10 @@ fn Fn() {
 			.is_some_and(|First| First.is_ascii_lowercase())
 			&& Prefix.chars().all(|Each| Each.is_ascii_alphanumeric()))
 			|| !(!Method.is_empty()
-				&& Method.chars().all(|Each| {
-					Each.is_ascii_alphanumeric() || Each == '_'
-				})) {
+				&& Method
+					.chars()
+					.all(|Each| Each.is_ascii_alphanumeric() || Each == '_'))
+		{
 			continue;
 		}
 

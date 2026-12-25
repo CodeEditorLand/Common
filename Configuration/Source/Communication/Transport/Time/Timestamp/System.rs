@@ -19,4 +19,5 @@ pub struct Struct;
 mod ImplTrait;
 
 use std::time::{SystemTime, UNIX_EPOCH};
+
 use crate::Transport::Timestamp::Generator;

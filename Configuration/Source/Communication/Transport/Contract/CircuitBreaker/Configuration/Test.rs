@@ -11,5 +11,7 @@
 //!   closes only after `SuccessThreshold` successful probes.
 
 mod ProjectsTheSharedConfiguration;
+
 mod DefaultsAgreeWithTheSharedDefaults;
+
 mod HalfOpenClosesAfterSuccessThreshold;

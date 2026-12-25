@@ -6,7 +6,9 @@
 /// `Strategy::Code::IsRetryable`). It is necessary but not sufficient.
 pub fn Fn(
 	Effect:super::Effect::Enum,
+
 	Commit:super::Commit::Enum,
+
 	Retryable:bool,
 ) -> super::Enum {
 	if !Retryable {

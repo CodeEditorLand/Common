@@ -18,10 +18,7 @@ fn Fn() {
 
 	match CompareAliasedSource(Fixture, &Expected, &[]) {
 		Outcome::Drift(Drift) => {
-			assert_eq!(
-				Drift.OnlyInRust,
-				vec!["LanguagesGetEncodedLanguageID"]
-			);
+			assert_eq!(Drift.OnlyInRust, vec!["LanguagesGetEncodedLanguageID"]);
 
 			assert_eq!(
 				Drift.OnlyInTypeScript,
@@ -34,5 +31,7 @@ fn Fn() {
 }
 
 use super::super::Support::Aliases;
-use crate::IPC::TypeScriptRegistry::Compare::AliasedSource::Fn as CompareAliasedSource;
-use crate::IPC::TypeScriptRegistry::Compare::Outcome::Enum as Outcome;
+use crate::IPC::TypeScriptRegistry::Compare::{
+	AliasedSource::Fn as CompareAliasedSource,
+	Outcome::Enum as Outcome,
+};

@@ -15,7 +15,6 @@
 //! Schema index: `FileSystem` declares the `FileSystem` namespace and its
 //! children.
 
-
 /// filesystem reader, writer, watcher, provider and DTO contracts
 pub mod Contract;
 
@@ -25,6 +24,14 @@ pub mod Read;
 /// filesystem write, copy, create, delete and rename effect constructors
 pub mod Write;
 
-pub use Contract::{Reader, Writer, Watcher, Provider, DTO};
+pub use Contract::{DTO, Provider, Reader, Watcher, Writer};
 pub use Read::{ReadDirectory, ReadFile, StatFile};
-pub use Write::{Copy, CreateDirectory, CreateFile, Delete, Rename, WriteFileBytes, WriteFileString};
+pub use Write::{
+	Copy,
+	CreateDirectory,
+	CreateFile,
+	Delete,
+	Rename,
+	WriteFileBytes,
+	WriteFileString,
+};

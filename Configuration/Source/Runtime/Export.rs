@@ -2,10 +2,11 @@
 //!
 //! ## Contract
 //!
-//! - `DIALECT::Const`: `common.contract@0.1|contract,dto`, the dialect Common owns for
-//!   its service contracts and DTO vocabulary beyond the Assembly capabilities.
-//! - `EXPORTS::Const`: the payload contracts for `contract` and `dto`, in the Exchange
-//!   `operation|inputs|outputs|requires|provides` grammar.
+//! - `DIALECT::Const`: `common.contract@0.1|contract,dto`, the dialect Common
+//!   owns for its service contracts and DTO vocabulary beyond the Assembly
+//!   capabilities.
+//! - `EXPORTS::Const`: the payload contracts for `contract` and `dto`, in the
+//!   Exchange `operation|inputs|outputs|requires|provides` grammar.
 //! - `MUST` keep the value parseable by
 //!   `Composite::Vocabulary::Dialect::Dialect::Struct::Parse`.
 //!

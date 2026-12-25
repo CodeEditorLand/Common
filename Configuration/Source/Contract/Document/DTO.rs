@@ -2,14 +2,14 @@
 //!
 //! ## Contract
 //!
-//! - `ModelContentChange::Struct`: one text change (`range`, `text`) matching the
-//!   Mountain `RPCModelContentChangeDTO` wire shape; `Range` reuses the
+//! - `ModelContentChange::Struct`: one text change (`range`, `text`) matching
+//!   the Mountain `RPCModelContentChangeDTO` wire shape; `Range` reuses the
 //!   zero-based `LanguageFeature::DTO::Range::Struct`.
 //! - `TextDocumentInfo::Struct`: open-document metadata (`uri`, `version`,
-//!   `language_id`) matching the Mountain `RPC::Workspace::TextDocumentInfo::Struct`
-//!   wire shape.
-//! - `MUST` serialize the fields `camelCase`; `TextDocumentInfo::Struct` keeps the
-//!   wire's literal `language_id` key (mechanism: `#[serde(rename_all =
+//!   `language_id`) matching the Mountain
+//!   `RPC::Workspace::TextDocumentInfo::Struct` wire shape.
+//! - `MUST` serialize the fields `camelCase`; `TextDocumentInfo::Struct` keeps
+//!   the wire's literal `language_id` key (mechanism: `#[serde(rename_all =
 //!   "camelCase")]` and `#[serde(rename = ...)]`).
 //!
 //! ## Limits

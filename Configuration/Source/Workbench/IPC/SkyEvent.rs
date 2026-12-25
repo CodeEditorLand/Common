@@ -556,7 +556,6 @@ DefineSkyEvents! {
 /// wires unique and agrees with the TypeScript mirror.
 #[cfg(test)]
 mod Test {
-
 	/// The declaration as `(Variant, Wire)` pairs, in source order.
 	fn Declared() -> Vec<(String, String)> {
 		Enum::All()

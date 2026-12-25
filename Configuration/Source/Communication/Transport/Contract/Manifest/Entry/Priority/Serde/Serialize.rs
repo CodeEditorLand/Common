@@ -1,11 +1,7 @@
 //! # Transport::Manifest::Entry::Priority::Serde::Serialize: serialize a priority lane by its declared name
 
 /// Serialize a priority lane by its declared name.
-pub fn Fn<S>(
-	Value:&Priority::Enum,
-
-	State:S,
-) -> Result<S::Ok, S::Error>
+pub fn Fn<S>(Value:&Priority::Enum, State:S) -> Result<S::Ok, S::Error>
 where
 	S: Serializer, {
 	State.serialize_str(super::super::Name::Fn(Value))

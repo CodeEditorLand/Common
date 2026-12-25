@@ -1,6 +1,5 @@
 //! # Common::Test::TransportManifest::Support::BaseEntry: A valid request row used as the mutation base.
 
-
 /// A valid request row used as the mutation base.
 pub(crate) fn Fn() -> Entry {
 	Entry {

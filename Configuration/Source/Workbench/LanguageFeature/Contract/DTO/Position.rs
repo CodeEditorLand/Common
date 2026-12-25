@@ -105,7 +105,6 @@ pub mod Coordinate {
 	/// out-of-range columns instead of clamping.
 	#[cfg(test)]
 	mod Test {
-
 		#[test]
 		fn ASCIIIsIdentical() {
 			for Column in 0..=3 {

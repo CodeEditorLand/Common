@@ -1,7 +1,11 @@
 //! # Surface::Identity::Validate::Check_VSCode: validate the module-path, symbol and member segments of a VSCode id
 
 /// Validates the module-path, symbol and member segments of a `VSCode/` id.
-pub(in crate::Runtime::Surface::Identity) fn Fn(Surface:&str, Rest:&str) -> Result<super::super::Kind::Enum, String> {
+pub(in crate::Runtime::Surface::Identity) fn Fn(
+	Surface:&str,
+
+	Rest:&str,
+) -> Result<super::super::Kind::Enum, String> {
 	let Parts:Vec<&str> = Rest.split('/').collect();
 
 	if Parts.len() < 3 {
@@ -20,7 +24,10 @@ pub(in crate::Runtime::Surface::Identity) fn Fn(Surface:&str, Rest:&str) -> Resu
 		));
 	}
 
-	if Parts[..Parts.len() - 2].iter().any(|Part| !super::Safe_Path_Segment::Fn(*Part)) {
+	if Parts[..Parts.len() - 2]
+		.iter()
+		.any(|Part| !super::Safe_Path_Segment::Fn(*Part))
+	{
 		return Err(format!(
 			"surface id `{Surface}` is not VSCode/<module-path>/<Symbol>/<member>"
 		));

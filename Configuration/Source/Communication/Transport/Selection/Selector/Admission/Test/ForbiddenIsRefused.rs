@@ -16,9 +16,10 @@ fn Fn() {
 	assert!(matches!(Decide(Type::Enum::IPC, &Context), Enum::Refused(_)));
 }
 
-use super::super::Decide::Fn as Decide;
-use super::super::Enum;
-use super::Support::Native;
+use super::{
+	super::{Decide::Fn as Decide, Enum},
+	Support::Native,
+};
 use crate::Transport::{
 	Environment::{Constraints, Requirement},
 	Type,

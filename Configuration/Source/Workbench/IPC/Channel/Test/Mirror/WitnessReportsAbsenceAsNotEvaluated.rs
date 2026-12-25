@@ -18,5 +18,7 @@ fn Fn() {
 use std::path::PathBuf;
 
 use super::super::Support::Declared;
-use crate::IPC::TypeScriptRegistry::Compare::Fn as Compare;
-use crate::IPC::TypeScriptRegistry::Compare::Outcome::Enum as Outcome;
+use crate::IPC::TypeScriptRegistry::Compare::{
+	Fn as Compare,
+	Outcome::Enum as Outcome,
+};

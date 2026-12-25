@@ -8,7 +8,11 @@
 //!   `/v1/traces`, treats a bare host as plaintext and refuses `https://`.
 
 mod SplitsHostAndDefaultPath;
+
 mod KeepsAnExplicitPath;
+
 mod TreatsABareHostAsPlaintext;
+
 mod TrailingSlashUsesTheDefaultPath;
+
 mod RefusesTLS;

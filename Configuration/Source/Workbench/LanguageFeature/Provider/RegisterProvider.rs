@@ -69,5 +69,8 @@ use std::sync::Arc;
 
 use serde_json::Value;
 
-use crate::LanguageFeature::{DTO::ProviderType, Registry};
-use crate::{Effect::Action, Error::Common};
+use crate::{
+	Effect::Action,
+	Error::Common,
+	LanguageFeature::{DTO::ProviderType, Registry},
+};

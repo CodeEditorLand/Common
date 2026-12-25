@@ -2,20 +2,20 @@
 //!
 //! ## Contract
 //!
-//! - `Struct<TCapability, TError, TOutput>` owns its `FnOnce` until
-//!   `Execute` consumes it.
+//! - `Struct<TCapability, TError, TOutput>` owns its `FnOnce` until `Execute`
+//!   consumes it.
 //! - `Struct::New(Function) -> Self` stores the function in `Some`.
 //! - `Struct::Execute(mut self, Capability: TCapability) -> Result<TOutput,
 //!   TError>` takes the function and awaits it.
 //! - `MUST` move captured arguments: `New` takes a `FnOnce` (mechanism:
 //!   `FnOnce` bound).
-//! - Refuses a second execution: `Execute` takes `self` by value and the
-//!   type is not `Clone` (mechanism: type).
+//! - Refuses a second execution: `Execute` takes `self` by value and the type
+//!   is not `Clone` (mechanism: type).
 //!
 //! ## Limits
 //!
-//! - Does not make execution idempotent: a retry after an uncertain commit
-//!   is still a separate decision (see `Transport::Retry::Decision`).
+//! - Does not make execution idempotent: a retry after an uncertain commit is
+//!   still a separate decision (see `Transport::Retry::Decision`).
 //!
 //! Because: `Action::Struct` is replayable and clones captured arguments on
 //! every `Apply`; a request executed once can move them instead.
@@ -28,9 +28,7 @@ pub struct Struct<TCapability, TError, TOutput> {
 			dyn FnOnce(
 					TCapability,
 				) -> Pin<
-					Box<
-						dyn Future<Output = Result<TOutput, TError>> + Send,
-					>,
+					Box<dyn Future<Output = Result<TOutput, TError>> + Send>,
 				> + Send,
 		>,
 	>,

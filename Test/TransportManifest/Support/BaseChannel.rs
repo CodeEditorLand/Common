@@ -1,6 +1,5 @@
 //! # Common::Test::TransportManifest::Support::BaseChannel: A valid call-kind channel row.
 
-
 /// A valid call-kind channel row.
 pub(crate) fn Fn() -> Channel {
 	Channel {

@@ -48,8 +48,11 @@ use std::sync::Arc;
 use serde_json::Value;
 use url::Url;
 
-use crate::LanguageFeature::{
-	DTO::{Location, Position},
-	Registry,
+use crate::{
+	Effect::Action,
+	Error::Common,
+	LanguageFeature::{
+		DTO::{Location, Position},
+		Registry,
+	},
 };
-use crate::{Effect::Action, Error::Common};

@@ -24,8 +24,8 @@ impl<TRunTime:Trait> Trait for Arc<TRunTime> {
 }
 
 use std::sync::Arc;
-use async_trait::async_trait;
-use crate::Effect::Action;
-use crate::{Environment::Requires, Error::Common};
 
+use async_trait::async_trait;
+
+use crate::{Effect::Action, Environment::Requires, Error::Common};
 use super::Trait;

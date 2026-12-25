@@ -14,7 +14,10 @@ pub fn Fn(Root:&Path, Silent_Scan:bool) -> Result<Summary::Struct, String> {
 
 	let mut Files:Vec<PathBuf> = Vec::new();
 
-	super::super::Files::Rust_Files::Fn(&Configuration.join("Source"), &mut Files);
+	super::super::Files::Rust_Files::Fn(
+		&Configuration.join("Source"),
+		&mut Files,
+	);
 
 	let Build = Configuration.join("Build.rs");
 
@@ -70,11 +73,12 @@ pub fn Fn(Root:&Path, Silent_Scan:bool) -> Result<Summary::Struct, String> {
 		}
 
 		if Silent_Scan {
-			Summary.Silent += Store::Foundation::Discard::Scan_Source::Fn(&Text)
-				.map_err(|Error| {
-					format!("boundary: {}: {Error}", Path.display())
-				})?
-				.Silent;
+			Summary.Silent +=
+				Store::Foundation::Discard::Scan_Source::Fn(&Text)
+					.map_err(|Error| {
+						format!("boundary: {}: {Error}", Path.display())
+					})?
+					.Silent;
 		}
 	}
 

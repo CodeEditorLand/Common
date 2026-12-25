@@ -18,6 +18,7 @@ pub mod WaterOverrideRoot;
 /// Build-generated Rest table tree.
 pub mod RestGeneratedRoot;
 
-/// The generated root for `Element`: Mountain uses `Roots::WaterGeneratedRoot::Const`,
-/// Cocoon/Vine use `Roots::GeneratedRoot::Const`.
+/// The generated root for `Element`: Mountain uses
+/// `Roots::WaterGeneratedRoot::Const`, Cocoon/Vine use
+/// `Roots::GeneratedRoot::Const`.
 pub mod ElementGeneratedRoot;

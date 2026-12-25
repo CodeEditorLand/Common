@@ -40,8 +40,11 @@ use std::sync::Arc;
 
 use url::Url;
 
-use crate::LanguageFeature::{
-	DTO::{HoverResult, Position},
-	Registry,
+use crate::{
+	Effect::Action,
+	Error::Common,
+	LanguageFeature::{
+		DTO::{HoverResult, Position},
+		Registry,
+	},
 };
-use crate::{Effect::Action, Error::Common};

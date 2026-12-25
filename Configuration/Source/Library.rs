@@ -38,7 +38,6 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-
 /// Common's local `C!` lexeme for string-keyed metadata maps and the
 /// `InvalidArgument` refusal.
 #[macro_use]
@@ -56,15 +55,73 @@ pub mod Services;
 /// crate runtime contracts, build metadata, gates and shared types
 pub mod Runtime;
 
-/// domain policy owners: agent, probe, profile, route shell, lifecycle and Tauri config
+/// domain policy owners: agent, probe, profile, route shell, lifecycle and
+/// Tauri config
 pub mod Domain;
 
 /// transport layer and telemetry
 pub mod Communication;
 
-pub use Contract::{Authentication, Chat, Command, Comments, Configuration, CustomEditor, Debug, Decoration, Diagnostic, Document, ExtensionManagement};
-pub use Workbench::{FileSystem, IPC, Keybinding, LanguageFeature, LanguageModel, Localization, Notebook, Output, Progress, Search, Secret};
-pub use Services::{SourceControlManagement, StatusBar, Storage, Synchronization, Tasks, Terminal, Testing, TreeView, UserInterface, UriHandler, Webview, Window, Workspace};
-pub use Runtime::{Assembly, Boundary, Build, Effect, Environment, Error, Utility, Export, Home, Surface, DTO};
-pub use Domain::{Agent, Probe, Profile, RouteShell, LifecyclePhase, TauriConfig};
-pub use Communication::{Transport, Telemetry};
+pub use Contract::{
+	Authentication,
+	Chat,
+	Command,
+	Comments,
+	Configuration,
+	CustomEditor,
+	Debug,
+	Decoration,
+	Diagnostic,
+	Document,
+	ExtensionManagement,
+};
+pub use Workbench::{
+	FileSystem,
+	IPC,
+	Keybinding,
+	LanguageFeature,
+	LanguageModel,
+	Localization,
+	Notebook,
+	Output,
+	Progress,
+	Search,
+	Secret,
+};
+pub use Services::{
+	SourceControlManagement,
+	StatusBar,
+	Storage,
+	Synchronization,
+	Tasks,
+	Terminal,
+	Testing,
+	TreeView,
+	UriHandler,
+	UserInterface,
+	Webview,
+	Window,
+	Workspace,
+};
+pub use Runtime::{
+	Assembly,
+	Boundary,
+	Build,
+	DTO,
+	Effect,
+	Environment,
+	Error,
+	Export,
+	Home,
+	Surface,
+	Utility,
+};
+pub use Domain::{
+	Agent,
+	LifecyclePhase,
+	Probe,
+	Profile,
+	RouteShell,
+	TauriConfig,
+};
+pub use Communication::{Telemetry, Transport};

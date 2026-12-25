@@ -49,4 +49,4 @@ mod Decide;
 #[cfg(test)]
 mod Test;
 
-pub use Decide::Fn as Fn;
+pub use Decide::Fn;

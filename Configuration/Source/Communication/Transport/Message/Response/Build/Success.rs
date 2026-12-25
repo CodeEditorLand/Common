@@ -4,29 +4,34 @@ impl Struct {
 	/// Creates a new successful response with the given correlation ID and
 	/// payload.
 	pub fn Success(
-	CorrelationIdentifier:Correlation::Type,
+		CorrelationIdentifier:Correlation::Type,
 
-	Payload:Vec<u8>,
+		Payload:Vec<u8>,
 	) -> Self {
-	Self {
-		CorrelationIdentifier,
+		Self {
+			CorrelationIdentifier,
 
-		Error:None,
+			Error:None,
 
-		GeneratedAt:Timestamp::System::Struct::Now(),
+			GeneratedAt:Timestamp::System::Struct::Now(),
 
-		Metadata:HashMap::new(),
+			Metadata:HashMap::new(),
 
-		Payload,
+			Payload,
 
-		Success:true,
-	}
+			Success:true,
+		}
 	}
 }
 
 use std::collections::HashMap;
-use serde::{Deserialize, Serialize};
-use crate::Transport::{Correlation, Strategy, Timestamp};
-use crate::Transport::Timestamp::Generator::Trait as _;
 
+use serde::{Deserialize, Serialize};
+
+use crate::Transport::{
+	Correlation,
+	Strategy,
+	Timestamp,
+	Timestamp::Generator::Trait as _,
+};
 use super::super::{Error, Struct};

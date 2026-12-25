@@ -68,7 +68,8 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		Comments:Vec<Value>,
 	) -> Result<u32, Common::Enum>;
 
-/// Applies a `DTO::Thread::CommentThreadUpdate::Struct` value to a comment thread.
+	/// Applies a `DTO::Thread::CommentThreadUpdate::Struct` value to a comment
+	/// thread.
 	async fn UpdateCommentThread(
 		&self,
 

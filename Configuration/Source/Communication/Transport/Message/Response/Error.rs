@@ -30,10 +30,15 @@ pub struct Struct {
 }
 
 mod ImplDisplay;
+
 mod ImplError;
+
 mod New;
+
 mod WithDetail;
 
 use std::collections::HashMap;
+
 use serde::{Deserialize, Serialize};
+
 use crate::Transport::Strategy::Code;

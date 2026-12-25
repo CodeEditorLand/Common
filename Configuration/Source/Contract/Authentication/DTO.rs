@@ -2,12 +2,14 @@
 //!
 //! ## Contract
 //!
-//! - `Session::AuthenticationSession::Struct`, `Account::AuthenticationAccount::Struct`,
-//!   `Account::AuthenticationProviderOptions::Struct` and `Session::AuthenticationSessionOptions::Struct`:
-//!   serializable shapes for the `authentication` namespace, fields serialised
-//!   `camelCase`.
-//! - `Session::AuthenticationSessionChangeEvent::Struct`: the added, removed and changed
-//!   sessions of one `authentication.onDidChangeSessions` notification.
+//! - `Session::AuthenticationSession::Struct`,
+//!   `Account::AuthenticationAccount::Struct`,
+//!   `Account::AuthenticationProviderOptions::Struct` and
+//!   `Session::AuthenticationSessionOptions::Struct`: serializable shapes for
+//!   the `authentication` namespace, fields serialised `camelCase`.
+//! - `Session::AuthenticationSessionChangeEvent::Struct`: the added, removed
+//!   and changed sessions of one `authentication.onDidChangeSessions`
+//!   notification.
 //! - `MUST` keep `Scopes` as the scope strings the provider granted (mechanism:
 //!   `Vec<String>` field).
 //! - `MUST` keep `AccessToken` out of any display or log surface: the DTO is a

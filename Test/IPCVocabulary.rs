@@ -20,8 +20,8 @@
 //! - `Store` sits below `Common`, so `Store::Foundation::Vocabulary::IPC`
 //!   cannot import `Channel`; `Channel.rs`'s `Variant => "wire"` rows are also
 //!   read at source level by `Derive::Channel::Extract::Fn::Fn` and
-//!   `Mountain::Lower::Protocol::Wire::Channel::Declared::Fn`, which require string
-//!   literals. This test guards value parity; it does not remove the two
+//!   `Mountain::Lower::Protocol::Wire::Channel::Declared::Fn`, which require
+//!   string literals. This test guards value parity; it does not remove the two
 //!   declarations.
 //! - `Constants::Const` is an explicit mirror of the
 //!   `Store::Foundation::Vocabulary::IPC` constants: a new constant is covered

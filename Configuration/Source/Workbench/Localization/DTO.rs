@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Bundle::Struct`: a serializable bundle carrier holding the bundle's message
-//!   contents and its source URI, fields serialised `camelCase`.
+//! - `Bundle::Struct`: a serializable bundle carrier holding the bundle's
+//!   message contents and its source URI, fields serialised `camelCase`.
 //! - `Locale::Struct`: one selectable UI locale (`ID`, `Label`).
 //! - `MUST` keep `Contents` as a JSON object keyed by message key (mechanism:
 //!   `Value` field).

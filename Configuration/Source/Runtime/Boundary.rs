@@ -29,8 +29,7 @@
 //!   classification ledgers (`Configuration/Classification.json`,
 //!   `Configuration/RouteState.json`), `pub use` facades, the silent-null scan
 //!   (`Store::Foundation::Discard::Scan_Source::Fn`), and requires `README.md`
-//!   to declare the
-//!   Product plane.
+//!   to declare the Product plane.
 //! - `Report::With::Fn(Root, Silent_Scan) -> Result<Summary::Struct, String>`:
 //!   the same report with the silent-null scan optional (an Element without a
 //!   `Store` dependency passes `false`).
@@ -43,8 +42,8 @@
 //! - `Boundary_Tests!(<Crate>)`: expands the shared boundary test functions in
 //!   an Element's `Test/Boundary.rs`.
 //! - `Boundary_Helper_Tests!(<Crate>)`: expands the shared helper tests
-//!   (`Scan::Scan_Text::Fn`, `Scan::Deps_Of::Fn`, `Scan::Facades_Of::Fn`) for
-//!   a variant gate whose `Report` signature differs.
+//!   (`Scan::Scan_Text::Fn`, `Scan::Deps_Of::Fn`, `Scan::Facades_Of::Fn`) for a
+//!   variant gate whose `Report` signature differs.
 //! - `Files::Rust_Files::Fn(Dir, Out)` and `Files::Named_Files::Fn(Dir, Names,
 //!   Out)`: recursive file collectors shared by the Element boundary gates;
 //!   `Rust_Files` appends in sorted path order and `Named_Files` reports
@@ -89,19 +88,23 @@ pub mod Rule;
 /// Boundary text and manifest scanners.
 pub mod Scan;
 
-pub use Check::Fn as Check;
-pub use Check::Named::Fn as Check_Named;
-pub use Files::Named_Files::Fn as Named_Files;
-pub use Files::Rust_Files::Fn as Rust_Files;
-pub use Report::Detail_Prefix::Fn as Detail_Prefix;
-pub use Report::Fn as Report;
-pub use Report::Passed_Base::Fn as Passed_Base;
-pub use Report::Summary::Struct as Summary;
-pub use Report::With::Fn as Report_With;
-pub use Rule::ForbiddenDeps::Const as FORBIDDEN_DEPS;
-pub use Rule::ForbiddenTokens::Const as FORBIDDEN_TOKENS;
-pub use Rule::TokenAllowed::Fn as Token_Allowed;
-pub use Rule::TokenExceptions::Const as TOKEN_EXCEPTIONS;
-pub use Scan::Deps_Of::Fn as Deps_Of;
-pub use Scan::Facades_Of::Fn as Facades_Of;
-pub use Scan::Scan_Text::Fn as Scan_Text;
+pub use Check::{Fn as Check, Named::Fn as Check_Named};
+pub use Files::{Named_Files::Fn as Named_Files, Rust_Files::Fn as Rust_Files};
+pub use Report::{
+	Detail_Prefix::Fn as Detail_Prefix,
+	Fn as Report,
+	Passed_Base::Fn as Passed_Base,
+	Summary::Struct as Summary,
+	With::Fn as Report_With,
+};
+pub use Rule::{
+	ForbiddenDeps::Const as FORBIDDEN_DEPS,
+	ForbiddenTokens::Const as FORBIDDEN_TOKENS,
+	TokenAllowed::Fn as Token_Allowed,
+	TokenExceptions::Const as TOKEN_EXCEPTIONS,
+};
+pub use Scan::{
+	Deps_Of::Fn as Deps_Of,
+	Facades_Of::Fn as Facades_Of,
+	Scan_Text::Fn as Scan_Text,
+};

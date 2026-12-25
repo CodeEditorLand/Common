@@ -7,5 +7,4 @@ impl super::super::Struct {
 	}
 }
 
-use crate::IPC::Channel::Priority;
-use crate::Transport::Manifest::Entry::Entry;
+use crate::{IPC::Channel::Priority, Transport::Manifest::Entry::Entry};

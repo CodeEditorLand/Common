@@ -54,4 +54,4 @@ mod Load;
 #[cfg(test)]
 mod Test;
 
-pub use Load::Fn as Fn;
+pub use Load::Fn;

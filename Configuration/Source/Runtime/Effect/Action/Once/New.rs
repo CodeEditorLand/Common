@@ -8,9 +8,7 @@ impl<TCapability, TError, TOutput> super::Struct<TCapability, TError, TOutput> {
 			dyn FnOnce(
 					TCapability,
 				) -> Pin<
-					Box<
-						dyn Future<Output = Result<TOutput, TError>> + Send,
-					>,
+					Box<dyn Future<Output = Result<TOutput, TError>> + Send>,
 				> + Send,
 		>,
 	) -> Self {

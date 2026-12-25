@@ -136,7 +136,10 @@
 		{
 			"Name": "Document",
 			"Source": "Element/Common/Configuration/Source/Contract/Document/DTO.rs",
-			"Structs": ["ModelContentChange::Struct", "TextDocumentInfo::Struct"],
+			"Structs": [
+				"ModelContentChange::Struct",
+				"TextDocumentInfo::Struct"
+			],
 			"Outputs": {
 				"Sky": "Element/Sky/Source/Generated/DTO/Document.d.ts",
 				"Mountain": "Element/Mountain/Configuration/Generated/DTO/Document.rs"

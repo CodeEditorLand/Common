@@ -2,10 +2,11 @@
 //!
 //! ## Contract
 //!
-//! - `Table::Const: &[(&str, &str, &str, &str)]`: the `(Define, Env, Default, Kind)`
-//!   rows the JavaScript bundlers share; `Define` is the identifier the bundler
-//!   substitutes (`__DEV__`, `import.meta.env.Beam`), `Env` the variable that
-//!   supplies the value, `Default` the fallback, `Kind` the derivation.
+//! - `Table::Const: &[(&str, &str, &str, &str)]`: the `(Define, Env, Default,
+//!   Kind)` rows the JavaScript bundlers share; `Define` is the identifier the
+//!   bundler substitutes (`__DEV__`, `import.meta.env.Beam`), `Env` the
+//!   variable that supplies the value, `Default` the fallback, `Kind` the
+//!   derivation.
 //! - `Kind` is one of `Dev` (`true` unless `NODE_ENV=production` and not
 //!   `TAURI_ENV_DEBUG=true`), `Build` (`DEVELOPMENT-`/`PRODUCTION-` plus
 //!   `Increment`) or `Env` (the JSON string of `Env[Env] ?? Default`); the the
@@ -20,10 +21,10 @@
 //! - `MUST` mirror this table into
 //!   `Element/Wind/Source/Configuration/Defines.ts`:
 //!   `tests::DefineMirrorAgrees` asserts every row and the row count.
-//! - `Resolve::Fn(Env) -> Vec<(String, String)>`: returns `(Define, Literal)` for
-//!   every row, where `Literal` is the JavaScript literal the bundlers
-//!   substitute; `Json::Fn(Env)` serializes that map for the TypeScript mirror's
-//!   `__LAND_DEFINES__` pass-through.
+//! - `Resolve::Fn(Env) -> Vec<(String, String)>`: returns `(Define, Literal)`
+//!   for every row, where `Literal` is the JavaScript literal the bundlers
+//!   substitute; `Json::Fn(Env)` serializes that map for the TypeScript
+//!   mirror's `__LAND_DEFINES__` pass-through.
 //!
 //! ## Limits
 //!

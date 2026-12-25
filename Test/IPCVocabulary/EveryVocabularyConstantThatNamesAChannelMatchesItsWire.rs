@@ -57,6 +57,8 @@ fn Fn() {
 
 use Common::IPC::Channel::Enum;
 
-use super::Aliases::Const as Aliases;
-use super::Constants::Const as Constants;
-use super::Normalize::Fn as Normalize;
+use super::{
+	Aliases::Const as Aliases,
+	Constants::Const as Constants,
+	Normalize::Fn as Normalize,
+};

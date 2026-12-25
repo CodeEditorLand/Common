@@ -60,9 +60,9 @@ mod ValidateDirection;
 use serde::{Deserialize, Serialize};
 
 use crate::IPC::Channel::Priority;
-use super::super::Policy::{Cancellation, Backpressure, Reconnect};
-use super::super::Priority::Serde as PrioritySerde;
-use super::super::Reference::{
-	ChannelId, EffectClaimRef, HandlerRef, ProxyRef, ShapeRef,
+use super::super::{
+	Policy::{Backpressure, Cancellation, Reconnect},
+	Priority::Serde as PrioritySerde,
+	Reference::{ChannelId, EffectClaimRef, HandlerRef, ProxyRef, ShapeRef},
+	Vocabulary::{Direction, Kind, Plane, Wire},
 };
-use super::super::Vocabulary::{Direction, Kind, Plane, Wire};

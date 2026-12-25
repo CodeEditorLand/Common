@@ -2,8 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `LanguageStatusSeverity::Enum`: fixed discriminant enum mirroring VS Code's
-//!   `LanguageStatusSeverity` (`Information = 0`, `Warning = 1`, `Error = 2`).
+//! - `LanguageStatusSeverity::Enum`: fixed discriminant enum mirroring VS
+//!   Code's `LanguageStatusSeverity` (`Information = 0`, `Warning = 1`, `Error
+//!   = 2`).
 //! - `Struct`: the serializable state of one
 //!   `languages.createLanguageStatusItem` item (`ID`, optional `Name`,
 //!   `Selector`, `Severity`, `Text`, optional `Detail`, `Busy`, optional

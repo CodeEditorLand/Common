@@ -26,12 +26,11 @@ pub fn Fn(Env:&HashMap<String, String>) -> String {
 				true => String::from("Unversioned"),
 
 				false => {
-					let Millis = SystemTime::now()
+					SystemTime::now()
 						.duration_since(UNIX_EPOCH)
 						.map(|Each| Each.as_millis())
-						.unwrap_or(0);
-
-					Millis.to_string()
+						.unwrap_or(0)
+						.to_string()
 				},
 			}
 		},

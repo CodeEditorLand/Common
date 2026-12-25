@@ -207,7 +207,8 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	/// Returns every registered quick-diff provider.
 	async fn GetQuickDiffProviders(
 		&self,
-	) -> Result<Vec<DTO::QuickDiff::QuickDiffProvider::Struct>, Common::Enum> {
+	) -> Result<Vec<DTO::QuickDiff::QuickDiffProvider::Struct>, Common::Enum>
+	{
 		Ok(Vec::new())
 	}
 

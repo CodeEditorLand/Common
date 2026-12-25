@@ -3,13 +3,13 @@
 impl Enum {
 	/// Returns `true` if this error code is retryable.
 	pub fn IsRetryable(&self) -> bool {
-	matches!(
-		self,
-		Enum::ConnectionFailed
-			| Enum::Timeout
-			| Enum::RateLimited
-			| Enum::RemoteError
-	)
+		matches!(
+			self,
+			Enum::ConnectionFailed
+				| Enum::Timeout
+				| Enum::RateLimited
+				| Enum::RemoteError
+		)
 	}
 }
 

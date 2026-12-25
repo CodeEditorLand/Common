@@ -3,13 +3,13 @@
 impl Struct {
 	/// Sets the transport type on this error.
 	pub fn WithTransportKind(mut self, TransportKind:&str) -> Self {
-	self.TransportKind = TransportKind.to_string();
+		self.TransportKind = TransportKind.to_string();
 
-	self
+		self
 	}
 }
 
 use std::fmt;
-use crate::Transport::Strategy::Code;
 
+use crate::Transport::Strategy::Code;
 use super::super::Struct;

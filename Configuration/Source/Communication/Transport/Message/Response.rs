@@ -48,7 +48,6 @@ pub struct Struct {
 	pub GeneratedAt:Timestamp::Type,
 }
 
-
 /// Response construction.
 pub mod Build;
 
@@ -69,5 +68,7 @@ pub mod Error;
 pub mod Test;
 
 use std::collections::HashMap;
+
 use serde::{Deserialize, Serialize};
+
 use crate::Transport::{Correlation, Strategy, Timestamp};

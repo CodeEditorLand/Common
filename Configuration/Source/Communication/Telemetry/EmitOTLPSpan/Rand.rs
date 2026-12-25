@@ -3,8 +3,8 @@
 //! ## Contract
 //!
 //! - `Fn() -> u64`: returns a nonzero random 64-bit span identifier, delegated
-//!   to `Console::Telemetry::Runtime::Identity::Identifier::Fn` (mechanism: that function loops until
-//!   the random `u64` is nonzero).
+//!   to `Console::Telemetry::Runtime::Identity::Identifier::Fn` (mechanism:
+//!   that function loops until the random `u64` is nonzero).
 //!
 //! ## Limits
 //!
@@ -13,7 +13,9 @@
 //!   digits).
 
 /// A random nonzero 64-bit span identifier.
-pub(crate) fn Fn() -> u64 { Console::Telemetry::Runtime::Identity::Identifier::Fn() }
+pub(crate) fn Fn() -> u64 {
+	Console::Telemetry::Runtime::Identity::Identifier::Fn()
+}
 
 /// Proves the identifier is never zero and repeats rarely across 64 calls.
 #[cfg(test)]

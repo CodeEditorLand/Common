@@ -6,7 +6,9 @@ pub fn Fn(Row:&super::super::Shape::Root::Struct) -> Option<PathBuf> {
 	Some(match Row.Kind {
 		super::super::Shape::Kind::Enum::Absolute => PathBuf::from(Row.Path),
 
-		super::super::Shape::Kind::Enum::HomeRelative => PathBuf::from(super::Home::Fn()?).join(Row.Path),
+		super::super::Shape::Kind::Enum::HomeRelative => {
+			PathBuf::from(super::Home::Fn()?).join(Row.Path)
+		},
 
 		super::super::Shape::Kind::Enum::EnvDir { Env, HomeFallback } => {
 			let RootDir = match std::env::var(Env) {
@@ -18,7 +20,8 @@ pub fn Fn(Row:&super::super::Shape::Root::Struct) -> Option<PathBuf> {
 			if Row.Path.is_empty() { RootDir } else { RootDir.join(Row.Path) }
 		},
 
-		super::super::Shape::Kind::Enum::ResourceRelative | super::super::Shape::Kind::Enum::ExecutableRelative => {
+		super::super::Shape::Kind::Enum::ResourceRelative
+		| super::super::Shape::Kind::Enum::ExecutableRelative => {
 			return None;
 		},
 	})

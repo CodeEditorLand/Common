@@ -62,10 +62,8 @@ fn Fn() {
 		.next()
 		.unwrap_or(&Text);
 
-	let AfterPredicate = Text
-		.split("export const RoutePredicatePrefixes")
-		.nth(1)
-		.unwrap_or("");
+	let AfterPredicate =
+		Text.split("export const RoutePredicatePrefixes").nth(1).unwrap_or("");
 
 	let TierSection = AfterPredicate
 		.split("export const ChannelRouteTier")

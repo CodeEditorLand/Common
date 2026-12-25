@@ -3,23 +3,27 @@
 impl Struct {
 	/// Gets health status (connected/not connected) for all transports.
 	pub fn GetHealthStatus(&self) -> HashMap<String, bool> {
-	let mut Status = HashMap::new();
+		let mut Status = HashMap::new();
 
-	for (Name, Transport) in &self.Transports {
-		Status.insert(Name.clone(), Transport.IsConnected());
-	}
+		for (Name, Transport) in &self.Transports {
+			Status.insert(Name.clone(), Transport.IsConnected());
+		}
 
-	Status
+		Status
 	}
 }
 
 use std::{collections::HashMap, sync::Arc, time::Duration};
+
 use crate::Transport::{
-	Config, Context,
+	Config,
+	Context,
 	Environment::{Constraints, Info, Platform, Requirement},
-	Error, Request, Response, Selector,
+	Error,
+	Registry::Struct,
+	Request,
+	Response,
+	Selector,
 	Strategy::{Capabilities, Metrics, Trait as StrategyTrait},
 	Type,
 };
-
-use crate::Transport::Registry::Struct;

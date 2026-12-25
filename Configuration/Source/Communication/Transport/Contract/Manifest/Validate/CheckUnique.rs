@@ -3,7 +3,9 @@
 /// Refuse duplicate names inside one method or event list.
 pub(in crate::Communication::Transport::Contract::Manifest) fn Fn(
 	Label:&str,
+
 	Row:&str,
+
 	Names:&[String],
 ) -> Result<(), String> {
 	let mut Seen:HashSet<&str> = HashSet::new();

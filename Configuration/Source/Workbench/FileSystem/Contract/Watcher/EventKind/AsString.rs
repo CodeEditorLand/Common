@@ -3,13 +3,13 @@
 impl Enum {
 	/// The lowercase wire spelling of the kind.
 	pub fn AsString(&self) -> &'static str {
-	match self {
-		Enum::Create => "create",
+		match self {
+			Enum::Create => "create",
 
-		Enum::Change => "change",
+			Enum::Change => "change",
 
-		Enum::Delete => "delete",
-	}
+			Enum::Delete => "delete",
+		}
 	}
 }
 

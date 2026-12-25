@@ -171,7 +171,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	/// Returns every registered tool's information.
 	async fn GetTools(
 		&self,
-	) -> Result<Vec<DTO::Tool::LanguageModelToolInformation::Struct>, Common::Enum> {
+	) -> Result<
+		Vec<DTO::Tool::LanguageModelToolInformation::Struct>,
+		Common::Enum,
+	> {
 		Ok(Vec::new())
 	}
 

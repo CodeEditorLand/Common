@@ -37,8 +37,8 @@
 //!   `Transport::Type::Enum::Unknown`: the existing family enum has no
 //!   WebSocket family and this module does not widen it.
 //! - The reference structs (`ProxyRef`, `HandlerRef`, `EffectClaimRef`) are
-//!   keys into their owning tables, not copies of `Store::Contract::Proxy::Type`,
-//!   `HandlerRegistry` rows or
+//!   keys into their owning tables, not copies of
+//!   `Store::Contract::Proxy::Type`, `HandlerRegistry` rows or
 //!   `Rest::Fact::Upstream::EffectClaims::Contract::Row::Struct`.
 //! - The row types are plain declarations: `Validate` owns consistency checks
 //!   and `Lookup` owns resolution; nothing here dispatches or encodes.
@@ -60,22 +60,29 @@ pub mod Policy;
 /// Priority lane name helpers and the serde adapter.
 pub mod Priority;
 
-pub use Policy::Backpressure::Struct as Backpressure;
-pub use Policy::Cancellation::Struct as Cancellation;
-pub use Policy::Reconnect::Struct as Reconnect;
-pub use Priority::FromName::Fn as PriorityFromName;
-pub use Priority::Name::Fn as PriorityName;
-pub use Reference::ChannelId::Struct as ChannelId;
-pub use Reference::EffectClaimRef::Struct as EffectClaimRef;
-pub use Reference::HandlerRef::Struct as HandlerRef;
-pub use Reference::ProxyRef::Struct as ProxyRef;
-pub use Reference::ShapeRef::Struct as ShapeRef;
-pub use Row::Channel::Struct as Channel;
-pub use Row::Entry::Struct as Entry;
-pub use Vocabulary::BackpressureMode::Enum as BackpressureMode;
-pub use Vocabulary::ChannelKind::Enum as ChannelKind;
-pub use Vocabulary::Direction::Enum as Direction;
-pub use Vocabulary::Kind::Enum as Kind;
-pub use Vocabulary::Plane::Enum as Plane;
-pub use Vocabulary::ShapeSource::Enum as ShapeSource;
-pub use Vocabulary::Wire::Enum as Wire;
+pub use Policy::{
+	Backpressure::Struct as Backpressure,
+	Cancellation::Struct as Cancellation,
+	Reconnect::Struct as Reconnect,
+};
+pub use Priority::{
+	FromName::Fn as PriorityFromName,
+	Name::Fn as PriorityName,
+};
+pub use Reference::{
+	ChannelId::Struct as ChannelId,
+	EffectClaimRef::Struct as EffectClaimRef,
+	HandlerRef::Struct as HandlerRef,
+	ProxyRef::Struct as ProxyRef,
+	ShapeRef::Struct as ShapeRef,
+};
+pub use Row::{Channel::Struct as Channel, Entry::Struct as Entry};
+pub use Vocabulary::{
+	BackpressureMode::Enum as BackpressureMode,
+	ChannelKind::Enum as ChannelKind,
+	Direction::Enum as Direction,
+	Kind::Enum as Kind,
+	Plane::Enum as Plane,
+	ShapeSource::Enum as ShapeSource,
+	Wire::Enum as Wire,
+};

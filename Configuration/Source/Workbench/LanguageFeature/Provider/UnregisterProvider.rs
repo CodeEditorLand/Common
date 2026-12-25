@@ -32,5 +32,4 @@ pub fn Fn(
 
 use std::sync::Arc;
 
-use crate::LanguageFeature::Registry;
-use crate::{Effect::Action, Error::Common};
+use crate::{Effect::Action, Error::Common, LanguageFeature::Registry};

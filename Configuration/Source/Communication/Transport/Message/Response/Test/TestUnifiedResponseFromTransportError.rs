@@ -18,4 +18,7 @@ fn Fn() {
 }
 
 use super::super::Struct;
-use crate::Transport::{Error as TransportError, Strategy::Code::Enum::ConnectionFailed};
+use crate::Transport::{
+	Error as TransportError,
+	Strategy::Code::Enum::ConnectionFailed,
+};

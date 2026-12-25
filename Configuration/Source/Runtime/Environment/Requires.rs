@@ -50,4 +50,5 @@ pub trait Trait<Capability:?Sized>: EnvironmentTrait {
 mod ImplTrait;
 
 use std::sync::Arc;
+
 use crate::Environment::Trait as EnvironmentTrait;

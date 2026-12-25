@@ -2,11 +2,14 @@
 //!
 //! ## Contract
 //!
-//! - `Disable::Variable_Disable::Const`, `Disable::Variable_DisableUIFixes::Const`, `Disable::Variable_Inspect::Const`,
-//!   `Trace::Variable_Trace::Const`, `Trace::Variable_Record::Const`, `Trace::Variable_Smoke::Const`,
-//!   `Trace::Variable_DebugLog::Const`, `Preview::Variable_ResearchPreview::Const`, `Preview::Variable_RUST_LOG::Const`: the
-//!   environment-variable names Mountain's diagnostics, logging and debug gates
-//!   read.
+//! - `Disable::Variable_Disable::Const`,
+//!   `Disable::Variable_DisableUIFixes::Const`,
+//!   `Disable::Variable_Inspect::Const`, `Trace::Variable_Trace::Const`,
+//!   `Trace::Variable_Record::Const`, `Trace::Variable_Smoke::Const`,
+//!   `Trace::Variable_DebugLog::Const`,
+//!   `Preview::Variable_ResearchPreview::Const`,
+//!   `Preview::Variable_RUST_LOG::Const`: the environment-variable names
+//!   Mountain's diagnostics, logging and debug gates read.
 //! - `Preview::Variables::Const:&[&str]`: every name above in one table.
 //! - `MUST` be the one owner of those spellings; Mountain's diagnostics gates,
 //!   dev-log sink, log-level resolver and lifecycle setup read these constants,

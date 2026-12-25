@@ -181,7 +181,6 @@ pub mod Target {
 	/// Proves every target prefix is unique, displayable and mapped.
 	#[cfg(test)]
 	mod Test {
-
 		/// Every target is declared once: a duplicate prefix would route two
 		/// targets to one handler set.
 		#[test]

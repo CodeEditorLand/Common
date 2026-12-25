@@ -4,8 +4,8 @@
 //!
 //! - `Fn(Name, StartNano, EndNano, Attributes)`: when `Allowed::OTLP::Fn()` is
 //!   `true`, resolves the tier (`Client::TierStatic`, fallback `common`) and
-//!   delegates one span to `Console::Telemetry::Emit::Traces::Span_Gated::Fn` with its gate
-//!   forced open.
+//!   delegates one span to `Console::Telemetry::Emit::Traces::Span_Gated::Fn`
+//!   with its gate forced open.
 //! - `MUST NOT` emit when `Allowed::OTLP::Fn()` is `false` (mechanism: early
 //!   `return`).
 //! - `MUST` pass no error to the exporter, so the span status is `Unset` (code
@@ -20,7 +20,8 @@
 //! ## Limits
 //!
 //! - `Payload` is private and exercised only by the test module: `Fn` does not
-//!   call it, because emission goes through `Console::Telemetry::Emit::Traces::Span_Gated::Fn`.
+//!   call it, because emission goes through
+//!   `Console::Telemetry::Emit::Traces::Span_Gated::Fn`.
 //! - Does not consult `Available::Static` or `Endpoint::Parse::Fn`: the breaker
 //!   flag and the endpoint splitter are not on the emit path.
 //! - Fire-and-forget: no delivery guarantee and no result returned.
@@ -31,8 +32,8 @@ mod Payload;
 
 /// Emit one OTLP span as a raw HTTP POST to the OTLP collector.
 ///
-/// Delegates to `Console::Telemetry::Emit::Traces::Span_Gated::Fn` with the gate forced open
-/// once `Allowed::OTLP::Fn()` has passed.
+/// Delegates to `Console::Telemetry::Emit::Traces::Span_Gated::Fn` with the
+/// gate forced open once `Allowed::OTLP::Fn()` has passed.
 ///
 /// `StartNano` / `EndNano` are wall-clock (not monotonic) nanosecond
 /// timestamps - use `Now::Fn()` from the caller's start.

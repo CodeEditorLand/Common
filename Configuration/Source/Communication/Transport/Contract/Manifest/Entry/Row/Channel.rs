@@ -50,6 +50,8 @@ mod ValidateMethodsAndEvents;
 
 use serde::{Deserialize, Serialize};
 
-use super::super::Policy::{Backpressure, Cancellation, Reconnect};
-use super::super::Reference::{ChannelId, HandlerRef, ProxyRef};
-use super::super::Vocabulary::{ChannelKind, Wire};
+use super::super::{
+	Policy::{Backpressure, Cancellation, Reconnect},
+	Reference::{ChannelId, HandlerRef, ProxyRef},
+	Vocabulary::{ChannelKind, Wire},
+};

@@ -139,7 +139,6 @@ pub mod Mapping {
 
 	#[cfg(test)]
 	mod Test {
-
 		/// A new field on the DTO must force a mapping decision.
 		#[test]
 		fn EveryDtoFieldIsMapped() {

@@ -8,5 +8,7 @@ impl super::super::Struct {
 	}
 }
 
-use crate::FileSystem::DTO::Type::Bits::Directory::Const as Directory;
-use crate::FileSystem::DTO::Type::Bits::File::Const as File;
+use crate::FileSystem::DTO::Type::Bits::{
+	Directory::Const as Directory,
+	File::Const as File,
+};

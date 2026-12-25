@@ -100,5 +100,4 @@ pub(crate) fn Fn(
 
 use bbtree::unsync::BBTreeMap;
 
-use super::Drift::Struct as Drift;
-use super::Outcome::Enum as Outcome;
+use super::{Drift::Struct as Drift, Outcome::Enum as Outcome};

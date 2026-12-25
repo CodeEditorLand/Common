@@ -2,9 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - `Identity_*` tests: `Common::Surface::Identity::Classify::Check::Fn`, `Classify::Classify::Fn` and
-//!   `Classify::Valid::Fn` accept every grammar family, the constructors round-trip through
-//!   `Check`, and malformed known-prefix ids refuse.
+//! - `Identity_*` tests: `Common::Surface::Identity::Classify::Check::Fn`,
+//!   `Classify::Classify::Fn` and `Classify::Valid::Fn` accept every grammar
+//!   family, the constructors round-trip through `Check`, and malformed
+//!   known-prefix ids refuse.
 //! - `Path_*` tests: every builder round-trips through its `From*` extractor,
 //!   index files are refused where documented, and tile ids round-trip.
 //! - `MUST` fail when a family classifies differently from its grammar or a

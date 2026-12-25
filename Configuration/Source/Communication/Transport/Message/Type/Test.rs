@@ -15,5 +15,7 @@
 //!   `TestTransportTypeFromString`, `TestDefaultDetector`.
 
 mod TestTransportTypeAsString;
+
 mod TestTransportTypeFromString;
+
 mod TestDefaultDetector;

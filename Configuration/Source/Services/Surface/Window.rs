@@ -25,9 +25,9 @@
 //! - `MUST` answer `Ok(None)` for an absent active editor, tab, terminal or
 //!   theme and `Err(Common::Enum)` only for a host failure (mechanism:
 //!   `Result<Option<_>, Common::Enum>`).
-//! - `MUST` carry tab input as the `DTO::Tab::TabInputKind::Enum` discriminant plus an
-//!   opaque `Value` payload, because each input kind has a different payload
-//!   (mechanism: `DTO::Tab::Tab::Struct`).
+//! - `MUST` carry tab input as the `DTO::Tab::TabInputKind::Enum` discriminant
+//!   plus an opaque `Value` payload, because each input kind has a different
+//!   payload (mechanism: `DTO::Tab::Tab::Struct`).
 //! - `OnDidChangeActiveTextEditor`, `OnDidChangeVisibleTextEditors`,
 //!   `OnDidChangeTextEditorSelection`, `OnDidChangeTextEditorVisibleRanges`,
 //!   `OnDidChangeTextEditorOptions`, `OnDidChangeTextEditorViewColumn`,
@@ -84,18 +84,29 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	) -> Result<DTO::Editor::TextEditor::Struct, Common::Enum>;
 
 	/// Returns the active tab, or `None` when no tab is active.
-	async fn GetActiveTab(&self) -> Result<Option<DTO::Tab::Tab::Struct>, Common::Enum>;
+	async fn GetActiveTab(
+		&self,
+	) -> Result<Option<DTO::Tab::Tab::Struct>, Common::Enum>;
 
-	/// Returns every tab and tab group as a `DTO::Tab::TabGroups::Struct` value.
-	async fn GetTabs(&self) -> Result<DTO::Tab::TabGroups::Struct, Common::Enum>;
+	/// Returns every tab and tab group as a `DTO::Tab::TabGroups::Struct`
+	/// value.
+	async fn GetTabs(
+		&self,
+	) -> Result<DTO::Tab::TabGroups::Struct, Common::Enum>;
 
 	/// Returns every tab group as a `DTO::Tab::TabGroups::Struct` value.
-	async fn GetTabGroups(&self) -> Result<DTO::Tab::TabGroups::Struct, Common::Enum>;
+	async fn GetTabGroups(
+		&self,
+	) -> Result<DTO::Tab::TabGroups::Struct, Common::Enum>;
 
-	/// Returns the current window state as a `DTO::State::WindowState::Struct` value.
-	async fn GetWindowState(&self) -> Result<DTO::State::WindowState::Struct, Common::Enum>;
+	/// Returns the current window state as a `DTO::State::WindowState::Struct`
+	/// value.
+	async fn GetWindowState(
+		&self,
+	) -> Result<DTO::State::WindowState::Struct, Common::Enum>;
 
-	/// Returns the active colour theme as a `DTO::State::ColorTheme::Struct` value.
+	/// Returns the active colour theme as a `DTO::State::ColorTheme::Struct`
+	/// value.
 	async fn GetActiveColorTheme(
 		&self,
 	) -> Result<DTO::State::ColorTheme::Struct, Common::Enum>;
@@ -298,7 +309,8 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		SessionID:u32,
-	) -> Result<Option<DTO::Session::QuickPickSession::Struct>, Common::Enum> {
+	) -> Result<Option<DTO::Session::QuickPickSession::Struct>, Common::Enum>
+	{
 		let _ = SessionID;
 
 		Ok(None)
@@ -310,7 +322,8 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		SessionID:u32,
-	) -> Result<Option<DTO::Session::InputBoxSession::Struct>, Common::Enum> {
+	) -> Result<Option<DTO::Session::InputBoxSession::Struct>, Common::Enum>
+	{
 		let _ = SessionID;
 
 		Ok(None)
@@ -582,7 +595,8 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	/// providers.
 	async fn GetLinkPresentationRules(
 		&self,
-	) -> Result<Vec<DTO::Link::LinkPresentationRule::Struct>, Common::Enum> {
+	) -> Result<Vec<DTO::Link::LinkPresentationRule::Struct>, Common::Enum>
+	{
 		Ok(Vec::new())
 	}
 

@@ -84,8 +84,8 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	) -> Result<(), Common::Enum>;
 
 	/// Creates a new session for `ProviderID` and returns a
-/// `DTO::Session::AuthenticationSession::Struct` value. `Options` is forwarded to the
-	/// provider (an object or `None`).
+	/// `DTO::Session::AuthenticationSession::Struct` value. `Options` is
+	/// forwarded to the provider (an object or `None`).
 	async fn CreateSession(
 		&self,
 
@@ -124,7 +124,8 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		Scopes:Vec<String>,
 
 		Options:Option<Value>,
-	) -> Result<Vec<DTO::Session::AuthenticationSession::Struct>, Common::Enum> {
+	) -> Result<Vec<DTO::Session::AuthenticationSession::Struct>, Common::Enum>
+	{
 		let _ = (ProviderID, Scopes, Options);
 
 		Ok(Vec::new())

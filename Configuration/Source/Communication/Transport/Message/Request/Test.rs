@@ -3,12 +3,12 @@
 //! ## Contract
 //!
 //! - Proves `New` fills a correlation id and timestamp and leaves payload,
-//!   metadata and hint empty; builder setters round-trip; `Validate`
-//!   accepts a valid request and refuses an empty method, empty correlation
-//!   id, malformed/zero `timeout_ms`, malformed `priority`, an empty or
-//!   non-token metadata key and a metadata value with a control character.
-//! - `MUST NOT` accept a malformed or zero deadline: the refusal tests pin
-//!   that `Validate` returns `Err`.
+//!   metadata and hint empty; builder setters round-trip; `Validate` accepts a
+//!   valid request and refuses an empty method, empty correlation id,
+//!   malformed/zero `timeout_ms`, malformed `priority`, an empty or non-token
+//!   metadata key and a metadata value with a control character.
+//! - `MUST NOT` accept a malformed or zero deadline: the refusal tests pin that
+//!   `Validate` returns `Err`.
 //!
 //! ## Limits
 //!
@@ -19,8 +19,13 @@
 //!   `MalformedMetadataIsRefused`.
 
 mod TestUnifiedRequestCreation;
+
 mod TestUnifiedRequestBuilder;
+
 mod TestUnifiedRequestValidation;
+
 mod MalformedDeadlineIsRefused;
+
 mod MalformedPriorityIsRefused;
+
 mod MalformedMetadataIsRefused;

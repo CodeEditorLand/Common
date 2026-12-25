@@ -3,18 +3,17 @@
 impl Struct {
 	/// Creates a new environment info.
 	pub fn New(
-	Platform:Platform::Enum,
+		Platform:Platform::Enum,
 
-	IsWeb:bool,
+		IsWeb:bool,
 
-	IsDesktop:bool,
+		IsDesktop:bool,
 
-	BrowserCapabilities:Option<BrowserCapabilities::Struct>,
+		BrowserCapabilities:Option<BrowserCapabilities::Struct>,
 	) -> Self {
-	Self { BrowserCapabilities, IsDesktop, IsWeb, Platform }
+		Self { BrowserCapabilities, IsDesktop, IsWeb, Platform }
 	}
 }
 
 use crate::Transport::Environment::{BrowserCapabilities, Platform};
-
 use super::Struct;

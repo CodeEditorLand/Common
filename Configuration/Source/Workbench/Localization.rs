@@ -70,7 +70,9 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	}
 
 	/// Returns every selectable locale.
-	async fn GetLocales(&self) -> Result<Vec<DTO::Locale::Struct>, Common::Enum> {
+	async fn GetLocales(
+		&self,
+	) -> Result<Vec<DTO::Locale::Struct>, Common::Enum> {
 		Ok(Vec::new())
 	}
 

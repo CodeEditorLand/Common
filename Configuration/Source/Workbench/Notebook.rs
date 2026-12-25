@@ -126,7 +126,8 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	/// Returns every open notebook document.
 	async fn GetNotebookDocuments(
 		&self,
-	) -> Result<Vec<DTO::Document::NotebookDocument::Struct>, Common::Enum> {
+	) -> Result<Vec<DTO::Document::NotebookDocument::Struct>, Common::Enum>
+	{
 		Ok(Vec::new())
 	}
 
@@ -135,7 +136,8 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		URI:Url,
-	) -> Result<Option<DTO::Document::NotebookDocument::Struct>, Common::Enum> {
+	) -> Result<Option<DTO::Document::NotebookDocument::Struct>, Common::Enum>
+	{
 		let _ = URI;
 
 		Ok(None)

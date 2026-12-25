@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - Schema index: declares the `DTO` namespace and its three category
-//!   routers, each re-exported so `DTO::<Child>` keeps every old path:
+//! - Schema index: declares the `DTO` namespace and its three category routers,
+//!   each re-exported so `DTO::<Child>` keeps every old path:
 //!   - `Completion`: `CompletionContext`, `CompletionItem`, `CompletionList`.
 //!   - `Span`: `HoverResult`, `MarkdownString`, `Location`, `Position`,
 //!     `Range`, `TextEdit`.
@@ -22,7 +22,5 @@ pub mod Span;
 pub mod Language;
 
 pub use Completion::*;
-
 pub use Span::*;
-
 pub use Language::*;

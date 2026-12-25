@@ -39,7 +39,10 @@ fn Fn() {
 		"Configuration/Generated/RPC.rs"
 	);
 
-	assert_eq!(PathBuild::Module::Fn(Surface), "VSCodeAPI_workspace_openTextDocument");
+	assert_eq!(
+		PathBuild::Module::Fn(Surface),
+		"VSCodeAPI_workspace_openTextDocument"
+	);
 
 	assert_eq!(
 		PathBuild::TileID::Fn("Mountain", Surface),
@@ -47,5 +50,7 @@ fn Fn() {
 	);
 }
 
-use Common::Surface::Identity::{Build, Classify, Kind};
-use Common::Surface::Path::{Build as PathBuild, Extract, Roots};
+use Common::Surface::{
+	Identity::{Build, Classify, Kind},
+	Path::{Build as PathBuild, Extract, Roots},
+};

@@ -3,28 +3,31 @@
 impl Struct {
 	/// Creates a new request with the given method.
 	pub fn New(Method:impl Into<String>) -> Self {
-	Self {
-		CorrelationIdentifier:Some(Correlation::UUID::Struct::Generate()),
+		Self {
+			CorrelationIdentifier:Some(Correlation::UUID::Struct::Generate()),
 
-		CreatedAt:Timestamp::System::Struct::Now(),
+			CreatedAt:Timestamp::System::Struct::Now(),
 
-		Metadata:HashMap::new(),
+			Metadata:HashMap::new(),
 
-		Method:Method.into(),
+			Method:Method.into(),
 
-		Payload:Vec::new(),
+			Payload:Vec::new(),
 
-		TransportHint:None,
-	}
+			TransportHint:None,
+		}
 	}
 }
 
 use std::collections::HashMap;
-use serde::{Deserialize, Serialize};
-use crate::Transport::{Correlation, Timestamp, Type};
-use crate::Transport::{
-	Correlation::Generator::Trait as _,
-	Timestamp::Generator::Trait as _,
-};
 
+use serde::{Deserialize, Serialize};
+
+use crate::Transport::{
+	Correlation,
+	Correlation::Generator::Trait as _,
+	Timestamp,
+	Timestamp::Generator::Trait as _,
+	Type,
+};
 use super::super::Struct;

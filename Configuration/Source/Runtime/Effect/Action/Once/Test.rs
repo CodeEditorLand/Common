@@ -2,10 +2,11 @@
 //!
 //! ## Contract
 //!
-//! - `ExecutesOnce`: executing a one-shot action returns the wrapped
-//!   function's result.
+//! - `ExecutesOnce`: executing a one-shot action returns the wrapped function's
+//!   result.
 //! - `ConsumesItsPayload`: the captured payload is moved into the operation,
 //!   not cloned.
 
 mod ExecutesOnce;
+
 mod ConsumesItsPayload;

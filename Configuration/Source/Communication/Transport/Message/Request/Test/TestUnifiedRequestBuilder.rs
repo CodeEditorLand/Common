@@ -26,5 +26,4 @@ fn Fn() {
 	assert!(Request.Metadata.contains_key("traceparent"));
 }
 
-use super::super::Struct;
-use super::super::super::Type;
+use super::super::{super::Type, Struct};

@@ -10,5 +10,4 @@ fn Fn() {
 	);
 }
 
-use super::super::Decide::Fn as Decide;
-use super::super::{Commit, Effect, Enum};
+use super::super::{Commit, Decide::Fn as Decide, Effect, Enum};

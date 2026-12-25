@@ -19,7 +19,6 @@
 /// Serializes and deserializes `url::Url` as a string, for DTO fields that
 /// carry a URL.
 pub mod URLSerializationHelper {
-
 	/// Serializes a URL as its string form.
 	pub fn serialize<S>(
 		URLInstance:&Url,

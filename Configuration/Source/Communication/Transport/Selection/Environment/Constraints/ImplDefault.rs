@@ -14,6 +14,8 @@ impl Default for Struct {
 	}
 }
 
-use crate::Transport::{Environment::{PerformanceLevel, ReliabilityLevel}, Type};
-
+use crate::Transport::{
+	Environment::{PerformanceLevel, ReliabilityLevel},
+	Type,
+};
 use super::Struct;

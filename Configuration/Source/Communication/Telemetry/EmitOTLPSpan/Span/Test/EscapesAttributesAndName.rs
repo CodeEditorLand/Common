@@ -11,10 +11,7 @@ fn Fn() {
 
 	assert_eq!(Span["attributes"][0]["key"], "key\"x");
 
-	assert_eq!(
-		Span["attributes"][0]["value"]["stringValue"],
-		"value\nline"
-	);
+	assert_eq!(Span["attributes"][0]["value"]["stringValue"], "value\nline");
 }
 
 use super::Support::Row;

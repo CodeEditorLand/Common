@@ -11,6 +11,5 @@ fn Fn() {
 	);
 }
 
-use super::super::Struct;
-use super::Support::Native;
+use super::{super::Struct, Support::Native};
 use crate::Transport::Environment::Requirement;

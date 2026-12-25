@@ -7,9 +7,7 @@ fn Fn() {
 	assert!(Struct::default().Validate().is_ok());
 
 	assert!(
-		Struct { MaximumAttempts:0, ..Struct::default() }
-			.Validate()
-			.is_err()
+		Struct { MaximumAttempts:0, ..Struct::default() }.Validate().is_err()
 	);
 
 	assert!(

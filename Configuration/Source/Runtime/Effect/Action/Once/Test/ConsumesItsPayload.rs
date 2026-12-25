@@ -14,16 +14,15 @@ fn Fn() {
 
 	let Owned = Payload(Arc::clone(&Drops));
 
-	let Action =
-		Struct::<(), String, usize>::New(Box::new(move |_| {
-			let Owned = Owned;
+	let Action = Struct::<(), String, usize>::New(Box::new(move |_| {
+		let Owned = Owned;
 
-			Box::pin(async move {
-				drop(Owned);
+		Box::pin(async move {
+			drop(Owned);
 
-				Ok(1)
-			})
-		}));
+			Ok(1)
+		})
+	}));
 
 	assert_eq!(Drops.load(Ordering::SeqCst), 0);
 

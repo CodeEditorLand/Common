@@ -4,7 +4,9 @@
 ///
 /// Returns `None` when the field is absent, null, empty, or an empty array;
 /// non-string array entries are dropped.
-pub(super) fn Fn<'de, D>(Deserializer:D) -> Result<Option<Vec<String>>, D::Error>
+pub(super) fn Fn<'de, D>(
+	Deserializer:D,
+) -> Result<Option<Vec<String>>, D::Error>
 where
 	D: serde::Deserializer<'de>, {
 	use serde::de::Error as _;
@@ -38,4 +40,5 @@ where
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use url::Url;
+
 use crate::Utility::URLSerializationHelper;

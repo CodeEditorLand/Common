@@ -43,10 +43,13 @@ fn Fn() {
 		}
 	}
 
-	let Rest = PathBuild::RestFile::Fn("AgentDirectories");
-
-	assert_eq!(Extract::FromRest::Fn(&Rest), Some("AgentDirectories"));
+	assert_eq!(
+		Extract::FromRest::Fn(&PathBuild::RestFile::Fn("AgentDirectories")),
+		Some("AgentDirectories")
+	);
 }
 
-use Common::Surface::Identity::{Build, Classify, Kind};
-use Common::Surface::Path::{Build as PathBuild, Extract, Roots};
+use Common::Surface::{
+	Identity::{Build, Classify, Kind},
+	Path::{Build as PathBuild, Extract, Roots},
+};

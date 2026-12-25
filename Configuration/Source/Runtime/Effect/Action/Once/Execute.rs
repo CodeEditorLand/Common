@@ -17,10 +17,8 @@ impl<TCapability, TError, TOutput> super::Struct<TCapability, TError, TOutput> {
 
 		Capability:TCapability,
 	) -> Result<TOutput, TError> {
-		self.Function
-			.take()
-			.expect("a one-shot action executes exactly once")(
-			Capability
+		self.Function.take().expect("a one-shot action executes exactly once")(
+			Capability,
 		)
 		.await
 	}

@@ -6,10 +6,7 @@
 fn Fn() {
 	let Expected = vec![("A".to_string(), "wire:a".to_string())];
 
-	match CompareSource(
-		include_str!("../Duplicate.ts"),
-		&Expected,
-	) {
+	match CompareSource(include_str!("../Duplicate.ts"), &Expected) {
 		Outcome::Drift(Drift) => {
 			assert_eq!(Drift.Mismatched.len(), 1);
 
@@ -20,5 +17,7 @@ fn Fn() {
 	}
 }
 
-use crate::IPC::TypeScriptRegistry::Compare::Outcome::Enum as Outcome;
-use crate::IPC::TypeScriptRegistry::Compare::Source::Fn as CompareSource;
+use crate::IPC::TypeScriptRegistry::Compare::{
+	Outcome::Enum as Outcome,
+	Source::Fn as CompareSource,
+};

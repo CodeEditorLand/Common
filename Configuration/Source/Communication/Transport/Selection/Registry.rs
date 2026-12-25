@@ -45,21 +45,6 @@ pub struct Struct {
 
 mod Support;
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 #[cfg(test)]
 mod Test {
 	//! # Transport::Registry::Test: registration, selection and auto-select
@@ -362,20 +347,25 @@ mod Test {
 	use async_trait::async_trait;
 
 	use crate::Transport::{
-			Config,
-			Error,
-			Request,
-			Response,
-			Strategy::{Capabilities, Metrics},
-		};
+		Config,
+		Error,
+		Request,
+		Response,
+		Strategy::{Capabilities, Metrics},
+	};
 	use super::*;
 }
 
 use std::{collections::HashMap, sync::Arc, time::Duration};
+
 use crate::Transport::{
-	Config, Context,
+	Config,
+	Context,
 	Environment::{Constraints, Info, Platform, Requirement},
-	Error, Request, Response, Selector,
+	Error,
+	Request,
+	Response,
+	Selector,
 	Strategy::{Capabilities, Metrics, Trait as StrategyTrait},
 	Type,
 };

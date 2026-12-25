@@ -105,7 +105,6 @@ pub mod Mapping {
 	/// Proves every Common scope maps to its internal number and back, and
 	/// that raw `3` is refused.
 	mod Test {
-
 		/// Every Common scope shifts by one after `Machine`, because the
 		/// internal enum inserts `ApplicationMachine` at `3`.
 		#[test]

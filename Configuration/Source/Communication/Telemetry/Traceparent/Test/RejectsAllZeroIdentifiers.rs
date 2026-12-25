@@ -9,6 +9,4 @@ fn Fn() {
 	assert!(Parse::Fn(&format!("00-{Trace}-{}-01", "0".repeat(16))).is_none());
 }
 
-use super::super::Parse;
-use super::Span::Const as Span;
-use super::Trace::Const as Trace;
+use super::{super::Parse, Span::Const as Span, Trace::Const as Trace};

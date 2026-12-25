@@ -36,15 +36,23 @@ pub struct Struct {
 }
 
 mod Constraints;
+
 mod Detect;
+
 mod Environment;
+
 mod IsAllowed;
+
 mod New;
+
 mod Requirement;
+
 mod TransportAvailable;
+
 mod WithAvailableTransports;
 
 use std::collections::HashSet;
+
 use crate::Transport::{
 	Environment::{
 		Constraints as EnvironmentConstraints,

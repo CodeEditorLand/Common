@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `QuickDiffProvider::Struct`: the descriptor of one registered quick-diff provider
-//!   (`Handle`, `SideCarIdentifier`, `Scheme`, optional `Label`), fields
-//!   serialised `camelCase`.
+//! - `QuickDiffProvider::Struct`: the descriptor of one registered quick-diff
+//!   provider (`Handle`, `SideCarIdentifier`, `Scheme`, optional `Label`),
+//!   fields serialised `camelCase`.
 //! - `QuickDiffState::Struct`: one quick-diff result (`ModifiedURI`, optional
 //!   `OriginalURI`, opaque `Changes`), fields serialised `camelCase`.
 //! - `MUST` keep `Changes` as opaque values because each edit kind has its own

@@ -19,6 +19,7 @@ impl std::str::FromStr for Enum {
 }
 
 use std::fmt;
+
 use serde::{Deserialize, Serialize};
 
 use super::Enum;

@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Table::Const:&[&str]`: the path substrings an `ENOENT` probe on which is benign
-//!   noise, outside the agent and prompt family (those come from Rest's
+//! - `Table::Const:&[&str]`: the path substrings an `ENOENT` probe on which is
+//!   benign noise, outside the agent and prompt family (those come from Rest's
 //!   `promptLocations` fact through the generated `AgentDirectories` table).
 //! - `Fn::Fn(Path:&str) -> bool`: `true` when the `/`-normalised form of `Path`
 //!   (backslashes replaced by `/`) contains any substring in `Table::Const`.

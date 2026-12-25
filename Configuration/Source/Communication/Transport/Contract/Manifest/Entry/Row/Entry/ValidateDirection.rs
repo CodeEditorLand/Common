@@ -67,5 +67,7 @@ impl super::Struct {
 	}
 }
 
-use super::super::super::Vocabulary::Direction::Enum as Direction;
-use super::super::super::Vocabulary::Kind::Enum as Kind;
+use super::super::super::Vocabulary::{
+	Direction::Enum as Direction,
+	Kind::Enum as Kind,
+};

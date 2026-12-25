@@ -8,9 +8,9 @@
 //! - `DiagnosticCollection::Struct`: the observable state of one
 //!   `languages.createDiagnosticCollection` collection (`Handle`, `Name` and
 //!   `EntryCount`), fields serialised `camelCase`.
-//! - `MarkerData::Struct`: the `IMarkerData`-compatible marker wire shape (`severity`,
-//!   one-based start/end line and column, `message`, `source`, `code`,
-//!   `modelVersionId`, `relatedInformation`, `tags`, `origin`), fields
+//! - `MarkerData::Struct`: the `IMarkerData`-compatible marker wire shape
+//!   (`severity`, one-based start/end line and column, `message`, `source`,
+//!   `code`, `modelVersionId`, `relatedInformation`, `tags`, `origin`), fields
 //!   serialised `camelCase` with the optional fields omitted when `None` and an
 //!   empty `Message` omitted.
 //! - `MUST` keep `URIs` as string URIs so the event payload stays a flat

@@ -13,5 +13,4 @@ fn Fn() {
 	assert_eq!(Parsed.Scheme, Scheme::Plaintext);
 }
 
-use super::super::Parse::Fn as Parse;
-use super::super::Scheme::Enum as Scheme;
+use super::super::{Parse::Fn as Parse, Scheme::Enum as Scheme};

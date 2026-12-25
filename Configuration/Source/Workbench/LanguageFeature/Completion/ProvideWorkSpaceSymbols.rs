@@ -30,5 +30,4 @@ use std::sync::Arc;
 
 use serde_json::Value;
 
-use crate::LanguageFeature::Registry;
-use crate::{Effect::Action, Error::Common};
+use crate::{Effect::Action, Error::Common, LanguageFeature::Registry};

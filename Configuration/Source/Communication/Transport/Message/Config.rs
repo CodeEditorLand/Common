@@ -70,7 +70,6 @@ pub struct Struct {
 	pub ForbiddenTransports:Vec<Type::Enum>,
 }
 
-
 /// Construction and defaults.
 pub mod Build;
 
@@ -91,5 +90,7 @@ pub mod WithTransport;
 mod Test;
 
 use std::{collections::HashMap, time::Duration};
+
 use serde::{Deserialize, Serialize};
+
 use crate::Transport::Type;

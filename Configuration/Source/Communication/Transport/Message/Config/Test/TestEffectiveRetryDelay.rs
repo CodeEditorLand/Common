@@ -24,10 +24,7 @@ fn Fn() {
 		Duration::from_millis(400)
 	);
 
-	assert_eq!(
-		Configuration.EffectiveRetryDelay(10),
-		Duration::from_secs(10)
-	);
+	assert_eq!(Configuration.EffectiveRetryDelay(10), Duration::from_secs(10));
 }
 
 use std::time::Duration;

@@ -11,7 +11,9 @@ impl super::super::Struct {
 
 		Channels:Vec<Channel>,
 	) -> Result<Self, String> {
-		crate::Transport::Manifest::Validate::Manifest::Fn(&Entries, &Channels)?;
+		crate::Transport::Manifest::Validate::Manifest::Fn(
+			&Entries, &Channels,
+		)?;
 
 		Ok(Self { Entries, Channels })
 	}

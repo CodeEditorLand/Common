@@ -11,6 +11,9 @@
 //! - Test-only; it asserts no transport behaviour.
 
 mod TestTransportErrorConstruction;
+
 mod TestErrorContext;
+
 mod TestErrorIsRetryable;
+
 mod TestErrorFullMessage;

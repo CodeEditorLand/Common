@@ -4,15 +4,17 @@
 //!
 //! - `Kind::Enum`: the six surface families - `VSCodeAPI`, `ExtHostRPC`,
 //!   `MainThreadRPC`, `Node`, `VSCode` and `Other`.
-//! - `Classify::Classify::Fn(<Surface>) -> Kind::Enum`: selects the family by prefix.
-//! - `Classify::Check::Fn(<Surface>) -> Result<Kind::Enum, String>`: validates the grammar
-//!   `VSCodeAPI/<namespace>/<member>`, `ExtHostRPC/<Shape>[/$<method>]`,
-//!   `MainThreadRPC/<Shape>[/$<method>]`, `Node/<builtin>`,
-//!   `VSCode/<module-path>/<Symbol>/<member>` or `Other`.
-//! - `Classify::Valid::Fn(<Surface>) -> bool`: `Classify::Check::Fn` collapsed to a boolean.
+//! - `Classify::Classify::Fn(<Surface>) -> Kind::Enum`: selects the family by
+//!   prefix.
+//! - `Classify::Check::Fn(<Surface>) -> Result<Kind::Enum, String>`: validates
+//!   the grammar `VSCodeAPI/<namespace>/<member>`,
+//!   `ExtHostRPC/<Shape>[/$<method>]`, `MainThreadRPC/<Shape>[/$<method>]`,
+//!   `Node/<builtin>`, `VSCode/<module-path>/<Symbol>/<member>` or `Other`.
+//! - `Classify::Valid::Fn(<Surface>) -> bool`: `Classify::Check::Fn` collapsed
+//!   to a boolean.
 //! - Constructors `Build::VSCodeAPI::Fn`, `Build::ExtHostRPC::Fn`,
-//!   `Build::MainThreadRPC::Fn`, `Build::Node::Fn` and `Build::VSCode::Fn` build the
-//!   canonical id for each family.
+//!   `Build::MainThreadRPC::Fn`, `Build::Node::Fn` and `Build::VSCode::Fn`
+//!   build the canonical id for each family.
 //! - `Kind::As_Str`: stable lowercase label for reports.
 //! - `MUST` accept the shape-level `ExtHostRPC/<Shape>` and
 //!   `MainThreadRPC/<Shape>` handler surfaces beside the method-level form.

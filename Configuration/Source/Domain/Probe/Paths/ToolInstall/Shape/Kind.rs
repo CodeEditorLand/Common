@@ -9,8 +9,9 @@ pub enum Enum {
 	/// `Path` is joined to `$HOME`.
 	HomeRelative,
 
-	/// Shape::Root::Struct comes from `Env` when set, else `$HOME` + `HomeFallback`; `Path` is
-	/// a suffix joined to that root (empty for the root itself).
+	/// Shape::Root::Struct comes from `Env` when set, else `$HOME` +
+	/// `HomeFallback`; `Path` is a suffix joined to that root (empty for the
+	/// root itself).
 	EnvDir {
 		/// Environment variable naming the root.
 		Env:&'static str,

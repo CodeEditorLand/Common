@@ -3,20 +3,21 @@
 impl Struct {
 	/// Adds a detail key-value pair to the error.
 	pub fn WithDetail(
-	mut self,
+		mut self,
 
-	Key:impl Into<String>,
+		Key:impl Into<String>,
 
-	Value:impl Into<String>,
+		Value:impl Into<String>,
 	) -> Self {
-	self.Details.insert(Key.into(), Value.into());
+		self.Details.insert(Key.into(), Value.into());
 
-	self
+		self
 	}
 }
 
 use std::collections::HashMap;
-use serde::{Deserialize, Serialize};
-use crate::Transport::Strategy::Code;
 
+use serde::{Deserialize, Serialize};
+
+use crate::Transport::Strategy::Code;
 use super::Struct;

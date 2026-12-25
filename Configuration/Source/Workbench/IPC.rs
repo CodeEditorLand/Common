@@ -28,8 +28,8 @@
 //!
 //! ## Categories
 //!
-//! - `Protocol` groups `Channel`, `ChannelStub`, `DTO`, `SkyEvent`, `Wire`
-//!   and the test-only `TypeScriptRegistry`.
+//! - `Protocol` groups `Channel`, `ChannelStub`, `DTO`, `SkyEvent`, `Wire` and
+//!   the test-only `TypeScriptRegistry`.
 //! - `Effect` groups `EstablishHostConnection`, `Notify`, `Provider`, `Proxy`
 //!   and `Request`.
 //!
@@ -44,8 +44,6 @@ pub mod Protocol;
 pub mod Effect;
 
 pub use Protocol::*;
-
 pub use Effect::*;
-
 #[cfg(test)]
 pub(crate) use Protocol::TypeScriptRegistry;

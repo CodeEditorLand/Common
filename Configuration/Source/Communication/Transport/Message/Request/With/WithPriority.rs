@@ -3,14 +3,15 @@
 impl Struct {
 	/// Sets the request priority.
 	pub fn WithPriority(mut self, Priority:u32) -> Self {
-	self.Metadata.insert("priority".to_string(), Priority.to_string());
+		self.Metadata.insert("priority".to_string(), Priority.to_string());
 
-	self
+		self
 	}
 }
 
 use std::collections::HashMap;
-use serde::{Deserialize, Serialize};
-use crate::Transport::{Correlation, Timestamp, Type};
 
+use serde::{Deserialize, Serialize};
+
+use crate::Transport::{Correlation, Timestamp, Type};
 use super::super::Struct;

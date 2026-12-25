@@ -3,29 +3,30 @@
 impl Struct {
 	/// Creates a new transport selection context.
 	pub fn New(
-	EnvironmentInfo:Info::Struct,
+		EnvironmentInfo:Info::Struct,
 
-	RequirementInfo:Requirement::Struct,
+		RequirementInfo:Requirement::Struct,
 
-	ConstraintsInfo:Constraints::Struct,
+		ConstraintsInfo:Constraints::Struct,
 	) -> Self {
-	Self {
-		AvailableTransports:Type::Default::Struct::ListAvailable()
-			.into_iter()
-			.collect(),
+		Self {
+			AvailableTransports:Type::Default::Struct::ListAvailable()
+				.into_iter()
+				.collect(),
 
-		ConstraintsInfo,
+			ConstraintsInfo,
 
-		EnvironmentInfo,
+			EnvironmentInfo,
 
-		RequirementInfo,
-	}
+			RequirementInfo,
+		}
 	}
 }
 
 use std::collections::HashSet;
-use crate::Transport::{
-	Environment::Constraints, Environment::Info, Environment::Requirement, Type,
-};
 
+use crate::Transport::{
+	Environment::{Constraints, Info, Requirement},
+	Type,
+};
 use super::Struct;

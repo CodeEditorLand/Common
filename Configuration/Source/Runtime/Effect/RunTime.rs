@@ -46,6 +46,11 @@ pub trait Trait: Has::Trait + Send + Sync + 'static {
 mod ImplTrait;
 
 use std::sync::Arc;
+
 use async_trait::async_trait;
-use crate::Effect::Action;
-use crate::{Environment::{Has, Requires}, Error::Common};
+
+use crate::{
+	Effect::Action,
+	Environment::{Has, Requires},
+	Error::Common,
+};

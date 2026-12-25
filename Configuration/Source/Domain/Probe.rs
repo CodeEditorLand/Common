@@ -22,7 +22,6 @@
 //! which other tools' state are safe; one shared table keeps every Element's
 //! copy from drifting.
 
-
 /// benign-probe, ignore, OS-info and scratch path policy tables
 pub mod Noise;
 
@@ -36,6 +35,6 @@ pub mod Extensions;
 pub mod Environment;
 
 pub use Noise::{Benign, Ignore, OSInfo, Scratch};
-pub use Paths::{Root, Bundle, Segment, ToolState, ToolInstall};
+pub use Paths::{Bundle, Root, Segment, ToolInstall, ToolState};
 pub use Extensions::{ExtensionScan, Gallery, VSIX};
 pub use Environment::{DebugServer, Diagnostics, Terminal};

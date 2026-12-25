@@ -5,9 +5,9 @@
 //! - `Mode::Enum`: `Off`, `Mountain`, `Cocoon` or `Both`.
 //! - `Mode::Parse::Fn() -> Mode::Enum`: parse the `DebugServer` variable:
 //!   `mountain`/`m`/`native`/`rust` -> `Mountain`,
-//!   `cocoon`/`c`/`eh`/`extension-host`/`node` -> `Cocoon`,
-//!   `both`/`all`/`dual` -> `Both`, legacy `1`/`true`/`on`/`yes` -> `Mountain`;
-//!   unset, `0`, `false`, `off`, `no` or any unknown value -> `Off`.
+//!   `cocoon`/`c`/`eh`/`extension-host`/`node` -> `Cocoon`, `both`/`all`/`dual`
+//!   -> `Both`, legacy `1`/`true`/`on`/`yes` -> `Mountain`; unset, `0`,
+//!   `false`, `off`, `no` or any unknown value -> `Off`.
 //! - `Query::Active::Fn() -> bool`: `true` when the `DebugServer` variable is
 //!   set to a non-empty value other than `0` (the startup log gate).
 //! - `Query::MountainPort::Fn() -> u16`: `DebugServerPortMountain`, then
@@ -42,15 +42,19 @@ pub mod Mode;
 /// DebugServer activation, layer and port queries.
 pub mod Query;
 
-pub use Constants::DefaultPortCocoon::Const as DefaultPortCocoon;
-pub use Constants::DefaultPortMountain::Const as DefaultPortMountain;
-pub use Constants::PortCocoonVariable::Const as PortCocoonVariable;
-pub use Constants::PortMountainVariable::Const as PortMountainVariable;
-pub use Constants::PortVariable::Const as PortVariable;
-pub use Constants::Variable::Const as Variable;
+pub use Constants::{
+	DefaultPortCocoon::Const as DefaultPortCocoon,
+	DefaultPortMountain::Const as DefaultPortMountain,
+	PortCocoonVariable::Const as PortCocoonVariable,
+	PortMountainVariable::Const as PortMountainVariable,
+	PortVariable::Const as PortVariable,
+	Variable::Const as Variable,
+};
 pub use Mode::Parse::Fn as Mode;
-pub use Query::Active::Fn as Active;
-pub use Query::CocoonEnabled::Fn as CocoonEnabled;
-pub use Query::CocoonPort::Fn as CocoonPort;
-pub use Query::MountainEnabled::Fn as MountainEnabled;
-pub use Query::MountainPort::Fn as MountainPort;
+pub use Query::{
+	Active::Fn as Active,
+	CocoonEnabled::Fn as CocoonEnabled,
+	CocoonPort::Fn as CocoonPort,
+	MountainEnabled::Fn as MountainEnabled,
+	MountainPort::Fn as MountainPort,
+};

@@ -18,9 +18,7 @@ fn Fn() {
 			.is_err()
 	);
 
-	assert!(
-		Struct::New("valid.method").WithTimeout(5000).Validate().is_ok()
-	);
+	assert!(Struct::New("valid.method").WithTimeout(5000).Validate().is_ok());
 }
 
 use super::super::Struct;

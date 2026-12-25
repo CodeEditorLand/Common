@@ -3,14 +3,15 @@
 impl Struct {
 	/// Sets the preferred transport type.
 	pub fn WithTransportHint(mut self, TransportKind:Type::Enum) -> Self {
-	self.TransportHint = Some(TransportKind);
+		self.TransportHint = Some(TransportKind);
 
-	self
+		self
 	}
 }
 
 use std::collections::HashMap;
-use serde::{Deserialize, Serialize};
-use crate::Transport::{Correlation, Timestamp, Type};
 
+use serde::{Deserialize, Serialize};
+
+use crate::Transport::{Correlation, Timestamp, Type};
 use super::super::Struct;

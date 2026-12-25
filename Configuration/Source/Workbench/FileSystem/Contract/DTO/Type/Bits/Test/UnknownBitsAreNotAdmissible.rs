@@ -9,5 +9,4 @@ fn Fn() {
 	assert!(!Struct::New(4).IsAdmissible());
 }
 
-use super::super::File::Const as File;
-use super::super::Struct;
+use super::super::{File::Const as File, Struct};

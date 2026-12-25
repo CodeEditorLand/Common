@@ -1,6 +1,7 @@
 //! # Transport::Config::Read: effective timeout, retry delay and transport allowance reads
 
-/// Gets the effective retry delay for a given attempt number, considering jitter.
+/// Gets the effective retry delay for a given attempt number, considering
+/// jitter.
 pub mod EffectiveRetryDelay;
 
 /// Gets the effective timeout for a request.

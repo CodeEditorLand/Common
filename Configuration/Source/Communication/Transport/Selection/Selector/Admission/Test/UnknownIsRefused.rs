@@ -9,15 +9,13 @@ fn Fn() {
 		vec![Type::Enum::IPC],
 	);
 
-	assert!(matches!(
-		Decide(Type::Enum::Unknown, &Context),
-		Enum::Refused(_)
-	));
+	assert!(matches!(Decide(Type::Enum::Unknown, &Context), Enum::Refused(_)));
 }
 
-use super::super::Decide::Fn as Decide;
-use super::super::Enum;
-use super::Support::Native;
+use super::{
+	super::{Decide::Fn as Decide, Enum},
+	Support::Native,
+};
 use crate::Transport::{
 	Environment::{Constraints, Requirement},
 	Type,

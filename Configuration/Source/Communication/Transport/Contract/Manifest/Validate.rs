@@ -16,9 +16,9 @@
 //!   only, `Event` has events only, `Duplex` has both; names are non-empty,
 //!   unique and whitespace-free).
 //! - `Entries::Fn(&[Entry])`, `Channels::Fn(&[Channel])` and
-//!   `Manifest::Fn(&[Entry], &[Channel])`: validate every row, refuse
-//!   duplicate entry ids, duplicate channel ids, duplicate non-zero numeric
-//!   channel ids and an entry `ChannelId` that resolves to no `Channel` row.
+//!   `Manifest::Fn(&[Entry], &[Channel])`: validate every row, refuse duplicate
+//!   entry ids, duplicate channel ids, duplicate non-zero numeric channel ids
+//!   and an entry `ChannelId` that resolves to no `Channel` row.
 //! - `MUST NOT` accept a malformed row: every refusal above returns `Err`
 //!   naming the offending row (mechanism: `Result`).
 //! - The flat `Validate::Entries`, `Validate::Channels` and

@@ -3,31 +3,36 @@
 impl Struct {
 	/// Creates a new error response with the given correlation ID and error.
 	pub fn Failure(
-	CorrelationIdentifier:Correlation::Type,
+		CorrelationIdentifier:Correlation::Type,
 
-	Error:Error::Struct,
+		Error:Error::Struct,
 
-	Payload:Option<Vec<u8>>,
+		Payload:Option<Vec<u8>>,
 	) -> Self {
-	Self {
-		CorrelationIdentifier,
+		Self {
+			CorrelationIdentifier,
 
-		Error:Some(Error),
+			Error:Some(Error),
 
-		GeneratedAt:Timestamp::System::Struct::Now(),
+			GeneratedAt:Timestamp::System::Struct::Now(),
 
-		Metadata:HashMap::new(),
+			Metadata:HashMap::new(),
 
-		Payload:C!(Payload |> Default),
+			Payload:C!(Payload |> Default),
 
-		Success:false,
-	}
+			Success:false,
+		}
 	}
 }
 
 use std::collections::HashMap;
-use serde::{Deserialize, Serialize};
-use crate::Transport::{Correlation, Strategy, Timestamp};
-use crate::Transport::Timestamp::Generator::Trait as _;
 
+use serde::{Deserialize, Serialize};
+
+use crate::Transport::{
+	Correlation,
+	Strategy,
+	Timestamp,
+	Timestamp::Generator::Trait as _,
+};
 use super::super::{Error, Struct};

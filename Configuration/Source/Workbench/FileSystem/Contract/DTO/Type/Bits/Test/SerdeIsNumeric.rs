@@ -8,12 +8,13 @@ fn Fn() {
 
 	assert_eq!(serde_json::to_string(&Value).expect("serialise"), "66");
 
-	let Decoded:Struct =
-		serde_json::from_str("66").expect("deserialise");
+	let Decoded:Struct = serde_json::from_str("66").expect("deserialise");
 
 	assert_eq!(Decoded, Value);
 }
 
-use super::super::Directory::Const as Directory;
-use super::super::Struct;
-use super::super::SymbolicLink::Const as SymbolicLink;
+use super::super::{
+	Directory::Const as Directory,
+	Struct,
+	SymbolicLink::Const as SymbolicLink,
+};

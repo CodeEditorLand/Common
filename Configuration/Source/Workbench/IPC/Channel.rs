@@ -11,14 +11,14 @@
 //!   (mechanism: `DefineChannels!` macro).
 //! - `MUST` keep every wire unique (mechanism: `UniqueWireStrings` test).
 //! - `MUST` own the wire string for every channel shared with
-//!   `Store::Foundation::Vocabulary::IPC`: those constants mirror this table and MUST hold
-//!   the same value (mechanism: `Common::Test::IPCVocabulary`,
+//!   `Store::Foundation::Vocabulary::IPC`: those constants mirror this table
+//!   and MUST hold the same value (mechanism: `Common::Test::IPCVocabulary`,
 //!   `Test/IPCVocabulary.rs`).
 //! - Refuses an unknown wire string: `FromStr` returns `Err(String)` naming the
 //!   wire (mechanism: `match` in `FromStr`).
 //!
-//! - `Route::Alias::Const`, `Route::Predicate::Const`, `Route::Tier::Const`
-//!   and `Route::Swallow::Const` own the channel-route tables (the flat
+//! - `Route::Alias::Const`, `Route::Predicate::Const`, `Route::Tier::Const` and
+//!   `Route::Swallow::Const` own the channel-route tables (the flat
 //!   `Route::Alias`, `Route::Predicate`, `Route::Tier` and `Route::Swallow`
 //!   aliases keep direct callers working).
 //!
@@ -27,11 +27,12 @@
 //! - Does not validate the TypeScript mirror at run time; the
 //!   `Channel::Test::RustAndTypeScriptTablesAgree::Fn` test reports
 //!   `NotEvaluated` when the Wind sibling is absent.
-//! - Cannot reference `Store::Foundation::Vocabulary::IPC` from the `DefineChannels!`
-//!   table: `Store` sits below `Common`, and `Derive::Channel::Extract` and
+//! - Cannot reference `Store::Foundation::Vocabulary::IPC` from the
+//!   `DefineChannels!` table: `Store` sits below `Common`, and
+//!   `Derive::Channel::Extract` and
 //!   `Mountain::Lower::Protocol::Channel::Declared` read the `Variant =>
-//!   "wire"` rows as source-level string literals. The `DefineChannels!`
-//!   macro and its table therefore stay in this file.
+//!   "wire"` rows as source-level string literals. The `DefineChannels!` macro
+//!   and its table therefore stay in this file.
 //!
 //! Because: the generator is shared in `IPC::Wire`; the local macro keeps the
 //! table under the name the source extractors read.
@@ -50,6 +51,7 @@ macro_rules! DefineChannels {
 		}
 	};
 }
+
 DefineChannels! {
 
 	// --- Cocoon bridge ---

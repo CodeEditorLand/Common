@@ -3,8 +3,20 @@
 /// Every hand-authored tool install root, in probe order per tool.
 pub const Const:&[super::Root::Struct] = &[
 	// Homebrew: Apple Silicon, Intel macOS, Linuxbrew.
-	super::Root::Struct { Tool:super::super::Environment::Homebrew::Const, Kind:super::Kind::Enum::Absolute, Path:"/opt/homebrew/bin" },
-	super::Root::Struct { Tool:super::super::Environment::Homebrew::Const, Kind:super::Kind::Enum::Absolute, Path:"/usr/local/bin" },
+	super::Root::Struct {
+		Tool:super::super::Environment::Homebrew::Const,
+
+		Kind:super::Kind::Enum::Absolute,
+
+		Path:"/opt/homebrew/bin",
+	},
+	super::Root::Struct {
+		Tool:super::super::Environment::Homebrew::Const,
+
+		Kind:super::Kind::Enum::Absolute,
+
+		Path:"/usr/local/bin",
+	},
 	super::Root::Struct {
 		Tool:super::super::Environment::Homebrew::Const,
 
@@ -16,7 +28,11 @@ pub const Const:&[super::Root::Struct] = &[
 	super::Root::Struct {
 		Tool:super::super::Environment::Fnm::Const,
 
-		Kind:super::Kind::Enum::EnvDir { Env:"FNM_MULTISHELL_PATH", HomeFallback:None },
+		Kind:super::Kind::Enum::EnvDir {
+			Env:"FNM_MULTISHELL_PATH",
+
+			HomeFallback:None,
+		},
 
 		Path:"bin",
 	},
@@ -38,7 +54,11 @@ pub const Const:&[super::Root::Struct] = &[
 	super::Root::Struct {
 		Tool:super::super::Environment::Volta::Const,
 
-		Kind:super::Kind::Enum::EnvDir { Env:"VOLTA_HOME", HomeFallback:Some(".volta") },
+		Kind:super::Kind::Enum::EnvDir {
+			Env:"VOLTA_HOME",
+
+			HomeFallback:Some(".volta"),
+		},
 
 		Path:"bin",
 	},
@@ -46,7 +66,11 @@ pub const Const:&[super::Root::Struct] = &[
 	super::Root::Struct {
 		Tool:super::super::Environment::Asdf::Const,
 
-		Kind:super::Kind::Enum::EnvDir { Env:"ASDF_DATA_DIR", HomeFallback:Some(".asdf") },
+		Kind:super::Kind::Enum::EnvDir {
+			Env:"ASDF_DATA_DIR",
+
+			HomeFallback:Some(".asdf"),
+		},
 
 		Path:"shims",
 	},
@@ -62,16 +86,44 @@ pub const Const:&[super::Root::Struct] = &[
 	super::Root::Struct {
 		Tool:super::super::Environment::NvmVersions::Const,
 
-		Kind:super::Kind::Enum::EnvDir { Env:"NVM_DIR", HomeFallback:Some(".nvm") },
+		Kind:super::Kind::Enum::EnvDir {
+			Env:"NVM_DIR",
+
+			HomeFallback:Some(".nvm"),
+		},
 
 		Path:"versions/node",
 	},
 	// Shipped: Tauri resource layout, then the sibling layout beside the
 	// executable, then the Tauri externalBin sidecar.
-	super::Root::Struct { Tool:super::super::Environment::Shipped::Const, Kind:super::Kind::Enum::ResourceRelative, Path:"Node/bin/node" },
-	super::Root::Struct { Tool:super::super::Environment::Shipped::Const, Kind:super::Kind::Enum::ResourceRelative, Path:"Node/node.exe" },
-	super::Root::Struct { Tool:super::super::Environment::Shipped::Const, Kind:super::Kind::Enum::ExecutableRelative, Path:"node" },
-	super::Root::Struct { Tool:super::super::Environment::Shipped::Const, Kind:super::Kind::Enum::ExecutableRelative, Path:"node.exe" },
+	super::Root::Struct {
+		Tool:super::super::Environment::Shipped::Const,
+
+		Kind:super::Kind::Enum::ResourceRelative,
+
+		Path:"Node/bin/node",
+	},
+	super::Root::Struct {
+		Tool:super::super::Environment::Shipped::Const,
+
+		Kind:super::Kind::Enum::ResourceRelative,
+
+		Path:"Node/node.exe",
+	},
+	super::Root::Struct {
+		Tool:super::super::Environment::Shipped::Const,
+
+		Kind:super::Kind::Enum::ExecutableRelative,
+
+		Path:"node",
+	},
+	super::Root::Struct {
+		Tool:super::super::Environment::Shipped::Const,
+
+		Kind:super::Kind::Enum::ExecutableRelative,
+
+		Path:"node.exe",
+	},
 ];
 
 use std::path::PathBuf;

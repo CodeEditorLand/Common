@@ -8,15 +8,14 @@
 //!   `ActiveConnections`/`PendingRequests` gauges.
 //! - `Build::New::Fn() -> Self` and `Build::Reset::Fn() -> ()`: start or
 //!   restore the default state, including `Closed` breaker and no histogram.
-//! - `Read::SuccessRate::Fn() -> Option<f64>` and
-//!   `Read::AverageLatency::Fn() -> Option<f64>`: return `None` when there is
-//!   no denominator/sample.
+//! - `Read::SuccessRate::Fn() -> Option<f64>` and `Read::AverageLatency::Fn()
+//!   -> Option<f64>`: return `None` when there is no denominator/sample.
 //! - `Read::LatencyPercentile95::Fn() -> Option<f64>`: returns `None` when the
 //!   histogram is absent or has fewer than 20 samples; otherwise computes an
 //!   estimate from the stored `(count, sum, sum of squares)`.
 //! - `Record::RecordLatency::Fn`, `Record::IncrementRequestSuccess::Fn`,
-//!   `Record::IncrementRequestFailure::Fn`, `Record::SetCircuitBreakerState::Fn`
-//!   update the matching counter/state.
+//!   `Record::IncrementRequestFailure::Fn`,
+//!   `Record::SetCircuitBreakerState::Fn` update the matching counter/state.
 //!
 //! ## Limits
 //!

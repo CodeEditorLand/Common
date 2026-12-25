@@ -52,7 +52,6 @@ pub struct Struct {
 	pub TransportHint:Option<Type::Enum>,
 }
 
-
 /// Request construction.
 pub mod Build;
 
@@ -70,5 +69,7 @@ pub mod With;
 pub mod Test;
 
 use std::collections::HashMap;
+
 use serde::{Deserialize, Serialize};
+
 use crate::Transport::{Correlation, Timestamp, Type};

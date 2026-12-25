@@ -3,7 +3,8 @@
 /// Every enum variant survives a round trip through `Bits::Struct`.
 #[test]
 fn Fn() {
-	for Value in [Enum::Unknown, Enum::File, Enum::Directory, Enum::SymbolicLink]
+	for Value in
+		[Enum::Unknown, Enum::File, Enum::Directory, Enum::SymbolicLink]
 	{
 		let Bits = Struct::from(Value);
 

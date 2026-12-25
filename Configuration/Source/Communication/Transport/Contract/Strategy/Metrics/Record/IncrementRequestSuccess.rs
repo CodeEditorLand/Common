@@ -3,12 +3,11 @@
 impl Struct {
 	/// Increments the RequestsTotal and RequestsSuccessful counters.
 	pub fn IncrementRequestSuccess(&mut self) {
-	self.RequestsTotal += 1;
+		self.RequestsTotal += 1;
 
-	self.RequestsSuccessful += 1;
+		self.RequestsSuccessful += 1;
 	}
 }
 
 use crate::Transport::Strategy::Breaker;
-
 use super::super::Struct;

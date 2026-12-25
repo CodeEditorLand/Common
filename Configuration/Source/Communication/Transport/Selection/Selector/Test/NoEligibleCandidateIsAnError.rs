@@ -5,20 +5,13 @@
 fn Fn() {
 	let mut Constraints = Constraints::Struct::default();
 
-	Constraints
-		.ForbiddenTransports
-		.extend([Type::Enum::IPC, Type::Enum::gRPC]);
+	Constraints.ForbiddenTransports.extend([Type::Enum::IPC, Type::Enum::gRPC]);
 
 	assert!(
 		Struct::New()
 			.SelectBest(
 				&Context::Struct::New(
-					Info::Struct::New(
-						Platform::Enum::MacOS,
-						false,
-						true,
-						None
-					),
+					Info::Struct::New(Platform::Enum::MacOS, false, true, None),
 					Requirement::Struct::default(),
 					Constraints,
 				)

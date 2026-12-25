@@ -6,8 +6,9 @@ impl Struct {
 }
 
 use std::collections::HashSet;
-use crate::Transport::{
-	Environment::Constraints, Environment::Info, Environment::Requirement, Type,
-};
 
+use crate::Transport::{
+	Environment::{Constraints, Info, Requirement},
+	Type,
+};
 use super::Struct;

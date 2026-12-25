@@ -29,4 +29,7 @@ pub struct Struct {
 
 mod ImplDefault;
 
-use crate::Transport::{Environment::{PerformanceLevel, ReliabilityLevel}, Type};
+use crate::Transport::{
+	Environment::{PerformanceLevel, ReliabilityLevel},
+	Type,
+};

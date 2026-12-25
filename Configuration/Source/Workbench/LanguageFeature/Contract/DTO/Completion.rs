@@ -3,8 +3,7 @@
 //! ## Contract
 //!
 //! - Declares the `Completion` children of `DTO`: `CompletionContext`,
-//!   `CompletionItem` and `CompletionList`; each is read from
-//!   `DTO/<Child>.rs`.
+//!   `CompletionItem` and `CompletionList`; each is read from `DTO/<Child>.rs`.
 //!
 //! ## Limits
 //!

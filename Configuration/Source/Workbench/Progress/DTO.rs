@@ -4,10 +4,11 @@
 //!
 //! - `ProgressLocation::Enum`: fixed discriminant enum mirroring VS Code's
 //!   `ProgressLocation::Enum`.
-//! - `ProgressOptions::Struct`: serializable progress options, fields serialised
-//!   `camelCase`.
-//! - `MUST NOT` renumber `ProgressLocation::Enum`: Cocoon reads the discriminant as a
-//!   wire contract (mechanism: `#[repr(u8)]` and fixed assignments).
+//! - `ProgressOptions::Struct`: serializable progress options, fields
+//!   serialised `camelCase`.
+//! - `MUST NOT` renumber `ProgressLocation::Enum`: Cocoon reads the
+//!   discriminant as a wire contract (mechanism: `#[repr(u8)]` and fixed
+//!   assignments).
 //! - Refuses an unknown discriminant on deserialization (mechanism: serde enum
 //!   deserialization).
 //!

@@ -5,5 +5,4 @@ impl Generator::Trait for Struct {
 }
 
 use crate::Transport::Correlation::Generator;
-
 use super::Struct;

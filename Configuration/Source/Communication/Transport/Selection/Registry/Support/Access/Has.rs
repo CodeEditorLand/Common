@@ -6,12 +6,16 @@ impl Struct {
 }
 
 use std::{collections::HashMap, sync::Arc, time::Duration};
+
 use crate::Transport::{
-	Config, Context,
+	Config,
+	Context,
 	Environment::{Constraints, Info, Platform, Requirement},
-	Error, Request, Response, Selector,
+	Error,
+	Registry::Struct,
+	Request,
+	Response,
+	Selector,
 	Strategy::{Capabilities, Metrics, Trait as StrategyTrait},
 	Type,
 };
-
-use crate::Transport::Registry::Struct;

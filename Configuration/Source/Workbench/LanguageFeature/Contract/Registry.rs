@@ -897,15 +897,18 @@ use async_trait::async_trait;
 use serde_json::Value;
 use url::Url;
 
-use crate::LanguageFeature::DTO::{
-	CompletionContext,
-	CompletionList,
-	HoverResult,
-	LanguageStatusItem,
-	Location,
-	Position,
-	ProviderType,
-	SyntaxHighlighting,
-	TextEdit,
+use crate::{
+	Environment,
+	Error::Common,
+	LanguageFeature::DTO::{
+		CompletionContext,
+		CompletionList,
+		HoverResult,
+		LanguageStatusItem,
+		Location,
+		Position,
+		ProviderType,
+		SyntaxHighlighting,
+		TextEdit,
+	},
 };
-use crate::{Environment, Error::Common};

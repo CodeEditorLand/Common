@@ -4,20 +4,19 @@ impl Struct {
 	/// Computes a 95th-percentile estimate from the stored `(count, sum, sum
 	/// of squares)`; returns `None` when fewer than 20 samples are recorded.
 	pub fn LatencyPercentile95(&self) -> Option<f64> {
-	let (Count, Sum, SumSquared) = self.LatencyMillisecondsHistogram?;
+		let (Count, Sum, SumSquared) = self.LatencyMillisecondsHistogram?;
 
-	if Count < 20 {
-		return None;
-	}
+		if Count < 20 {
+			return None;
+		}
 
-	let Mean = Sum / Count as f64;
+		let Mean = Sum / Count as f64;
 
-	let Variance = (SumSquared / Count as f64 - Mean * Mean).max(0.0);
+		let Variance = (SumSquared / Count as f64 - Mean * Mean).max(0.0);
 
-	Some(Mean + 1.645 * Variance.sqrt())
+		Some(Mean + 1.645 * Variance.sqrt())
 	}
 }
 
 use crate::Transport::Strategy::Breaker;
-
 use super::super::Struct;

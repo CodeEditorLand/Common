@@ -41,14 +41,22 @@ fn Fn() {
 
 	assert_eq!(Extract::FromSource::Fn("Other/Foo.rs"), None);
 
-	assert_eq!(Extract::FromGenerated::Fn("Configuration/Generated/Water/.rs"), None);
+	assert_eq!(
+		Extract::FromGenerated::Fn("Configuration/Generated/Water/.rs"),
+		None
+	);
 
-	assert_eq!(Extract::FromRest::Fn("Configuration/Generated/Rest/Foo.txt"), None);
+	assert_eq!(
+		Extract::FromRest::Fn("Configuration/Generated/Rest/Foo.txt"),
+		None
+	);
 
 	assert_eq!(Extract::FromTile::Fn("Mountain", "Vine/Foo"), None);
 
 	assert_eq!(Extract::FromTile::Fn("Mountain", "Mountain/"), None);
 }
 
-use Common::Surface::Identity::{Build, Classify, Kind};
-use Common::Surface::Path::{Build as PathBuild, Extract, Roots};
+use Common::Surface::{
+	Identity::{Build, Classify, Kind},
+	Path::{Build as PathBuild, Extract, Roots},
+};

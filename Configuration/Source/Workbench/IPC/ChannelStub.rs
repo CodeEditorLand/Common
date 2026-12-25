@@ -2,13 +2,14 @@
 //!
 //! ## Contract
 //!
-//! - `Table::Const: &[(&str, &str)]` holds `(Channel, Methods JSON)` rows for channels
-//!   the workbench calls that have no Mountain handler; it is the authored
-//!   source for Wind's generated `ChannelStubMap.ts`.
-//! - `Table::Const` is empty after the burn-down: every channel without a Mountain
-//!   handler is an ack-only event channel declared in `IPC::Channel` and
-//!   hydrated/routed by the lane-owned Wind service, so no authored stub row
-//!   remains (mechanism: `Declared::Fn` and `Resolve::Fn` refuse every lookup).
+//! - `Table::Const: &[(&str, &str)]` holds `(Channel, Methods JSON)` rows for
+//!   channels the workbench calls that have no Mountain handler; it is the
+//!   authored source for Wind's generated `ChannelStubMap.ts`.
+//! - `Table::Const` is empty after the burn-down: every channel without a
+//!   Mountain handler is an ack-only event channel declared in `IPC::Channel`
+//!   and hydrated/routed by the lane-owned Wind service, so no authored stub
+//!   row remains (mechanism: `Declared::Fn` and `Resolve::Fn` refuse every
+//!   lookup).
 //! - `MUST` encode `undefined` as `{"__Stub":"Undefined"}` and a settled
 //!   Promise as `{"__Stub":"Resolved","Value":...}` (mechanism: documented JSON
 //!   sentinel convention).
@@ -17,15 +18,15 @@
 //!   test).
 //! - `Declared::Fn(Channel, Method) -> Result<Value, Common::Enum>` returns the
 //!   declared value for a listed channel/method and refuses an unlisted channel
-//!   or method with `Common::Enum::IPCError` naming both (mechanism: `Table::Const`
-//!   lookup, `serde_json` parse and the `Declared::Fn*` tests).
-//! - `Resolve::Fn(Channel, Method) -> Result<Value, Common::Enum>` is the honest
-//!   dispatch refusal: every row in `Table::Const` is an inert workbench stub, so
-//!   `Resolve::Fn` refuses it with `Common::Enum::NotImplemented` naming the
-//!   channel, method and the lane-owned Elements that own the behaviour (Wind
-//!   hydration, Mountain handlers); unlisted channels/methods are refused with
-//!   `Common::Enum::IPCError` (mechanism: `Table::Const` lookup and the `Resolve::Fn*`
-//!   tests).
+//!   or method with `Common::Enum::IPCError` naming both (mechanism:
+//!   `Table::Const` lookup, `serde_json` parse and the `Declared::Fn*` tests).
+//! - `Resolve::Fn(Channel, Method) -> Result<Value, Common::Enum>` is the
+//!   honest dispatch refusal: every row in `Table::Const` is an inert workbench
+//!   stub, so `Resolve::Fn` refuses it with `Common::Enum::NotImplemented`
+//!   naming the channel, method and the lane-owned Elements that own the
+//!   behaviour (Wind hydration, Mountain handlers); unlisted channels/methods
+//!   are refused with `Common::Enum::IPCError` (mechanism: `Table::Const`
+//!   lookup and the `Resolve::Fn*` tests).
 //! - `MUST NOT` answer an unlisted channel or method silently, and `MUST NOT`
 //!   report a stub row as executed (mechanism: `Resolve::Fn` returns `Err`).
 //!

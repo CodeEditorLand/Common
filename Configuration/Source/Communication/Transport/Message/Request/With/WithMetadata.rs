@@ -3,20 +3,21 @@
 impl Struct {
 	/// Adds a metadata key-value pair.
 	pub fn WithMetadata(
-	mut self,
+		mut self,
 
-	Key:impl Into<String>,
+		Key:impl Into<String>,
 
-	Value:impl Into<String>,
+		Value:impl Into<String>,
 	) -> Self {
-	self.Metadata.insert(Key.into(), Value.into());
+		self.Metadata.insert(Key.into(), Value.into());
 
-	self
+		self
 	}
 }
 
 use std::collections::HashMap;
-use serde::{Deserialize, Serialize};
-use crate::Transport::{Correlation, Timestamp, Type};
 
+use serde::{Deserialize, Serialize};
+
+use crate::Transport::{Correlation, Timestamp, Type};
 use super::super::Struct;

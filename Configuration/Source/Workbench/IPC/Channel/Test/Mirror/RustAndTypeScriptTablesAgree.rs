@@ -35,5 +35,7 @@ fn Fn() {
 use std::path::PathBuf;
 
 use super::super::Support::{Aliases, Declared};
-use crate::IPC::TypeScriptRegistry::Compare::Aliased::Fn as CompareAliased;
-use crate::IPC::TypeScriptRegistry::Compare::Outcome::Enum as Outcome;
+use crate::IPC::TypeScriptRegistry::Compare::{
+	Aliased::Fn as CompareAliased,
+	Outcome::Enum as Outcome,
+};

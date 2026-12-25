@@ -5,14 +5,15 @@
 //! - `Table::Const:&[&str]`: absolute paths of world-readable OS-info files
 //!   (`/etc/os-release`, `/proc/version`, ...) that extensions probe to branch
 //!   on distro or kernel.
-//! - `Fn::Fn(Path:&Path) -> bool`: `true` when `Path` equals any row of `Table::Const`.
+//! - `Fn::Fn(Path:&Path) -> bool`: `true` when `Path` equals any row of
+//!   `Table::Const`.
 //! - `MUST` match by full path equality only: no prefix, substring or
 //!   filesystem access (mechanism: `Path` equality against each row).
 //!
 //! ## Limits
 //!
-//! - Does not cover directory trees or files outside `Table::Const`; those return
-//!   `false`.
+//! - Does not cover directory trees or files outside `Table::Const`; those
+//!   return `false`.
 //! - The list is static; a new OS-info file must be added to `Table::Const`.
 //!
 //! Because: `PathSecurity` listed these system files by hand; one shared table

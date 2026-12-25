@@ -2,9 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - Proves admission excludes IPC when streaming is required, native
-//!   default selection prefers IPC, and all-refused candidates are an
-//!   error.
+//! - Proves admission excludes IPC when streaming is required, native default
+//!   selection prefers IPC, and all-refused candidates are an error.
 //!
 //! ## Limits
 //!
@@ -14,5 +13,7 @@
 mod Support;
 
 mod StreamingRequirementSelectsgRPC;
+
 mod DefaultSelectionPrefersIPCOnNative;
+
 mod NoEligibleCandidateIsAnError;

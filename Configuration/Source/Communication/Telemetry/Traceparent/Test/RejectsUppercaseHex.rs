@@ -13,6 +13,4 @@ fn Fn() {
 	);
 }
 
-use super::super::Parse;
-use super::Span::Const as Span;
-use super::Trace::Const as Trace;
+use super::{super::Parse, Span::Const as Span, Trace::Const as Trace};

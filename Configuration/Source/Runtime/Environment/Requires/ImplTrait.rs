@@ -16,6 +16,6 @@ impl<TEnvironment:Trait<Capability> + ?Sized, Capability:?Sized>
 }
 
 use std::sync::Arc;
-use crate::Environment::Trait as EnvironmentTrait;
 
+use crate::Environment::Trait as EnvironmentTrait;
 use super::Trait;

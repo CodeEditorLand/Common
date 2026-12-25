@@ -3,8 +3,8 @@
 //! ## Contract
 //!
 //! - `Boundary_Helper_Tests!(<Crate>)`: expands the shared helper tests
-//!   (`Scan::Scan_Text::Fn`, `Scan::Deps_Of::Fn`, `Scan::Facades_Of::Fn`) for
-//!   a variant gate whose `Report` signature differs.
+//!   (`Scan::Scan_Text::Fn`, `Scan::Deps_Of::Fn`, `Scan::Facades_Of::Fn`) for a
+//!   variant gate whose `Report` signature differs.
 
 /// Generates the shared helper tests for a boundary gate variant whose
 /// `Report` signature differs from the standard one.

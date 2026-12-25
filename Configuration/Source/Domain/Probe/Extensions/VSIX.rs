@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `PayloadPrefix::Const:&str`: the top-level directory every VSIX payload entry
-//!   lives under (`extension/`).
+//! - `PayloadPrefix::Const:&str`: the top-level directory every VSIX payload
+//!   entry lives under (`extension/`).
 //! - `ManifestEntry::Const:&str`: the manifest path inside a VSIX
 //!   (`extension/package.json`).
 //! - `MUST` be the one owner of the archive layout; Mountain's

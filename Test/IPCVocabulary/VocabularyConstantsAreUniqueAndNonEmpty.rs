@@ -6,7 +6,10 @@ fn Fn() {
 	let mut Seen:BTreeSet<&str> = BTreeSet::new();
 
 	for (Name, Value) in Constants {
-		assert!(!Value.is_empty(), "Store::Foundation::Vocabulary::IPC::{Name} is empty");
+		assert!(
+			!Value.is_empty(),
+			"Store::Foundation::Vocabulary::IPC::{Name} is empty"
+		);
 
 		assert!(
 			Seen.insert(*Value),

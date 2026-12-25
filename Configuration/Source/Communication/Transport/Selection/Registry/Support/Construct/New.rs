@@ -3,23 +3,27 @@
 impl Struct {
 	/// Creates a new, empty transport registry.
 	pub fn New() -> Self {
-	Self {
-		Active:None,
+		Self {
+			Active:None,
 
-		Selector:Selector::Struct::New(),
+			Selector:Selector::Struct::New(),
 
-		Transports:HashMap::new(),
-	}
+			Transports:HashMap::new(),
+		}
 	}
 }
 
 use std::{collections::HashMap, sync::Arc, time::Duration};
+
 use crate::Transport::{
-	Config, Context,
+	Config,
+	Context,
 	Environment::{Constraints, Info, Platform, Requirement},
-	Error, Request, Response, Selector,
+	Error,
+	Registry::Struct,
+	Request,
+	Response,
+	Selector,
 	Strategy::{Capabilities, Metrics, Trait as StrategyTrait},
 	Type,
 };
-
-use crate::Transport::Registry::Struct;

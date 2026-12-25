@@ -29,5 +29,7 @@ fn Fn() {
 	assert_eq!(Classify::Classify::Fn("Other/fetchTasks"), Kind::Enum::Other);
 }
 
-use Common::Surface::Identity::{Build, Classify, Kind};
-use Common::Surface::Path::{Build as PathBuild, Extract, Roots};
+use Common::Surface::{
+	Identity::{Build, Classify, Kind},
+	Path::{Build as PathBuild, Extract, Roots},
+};

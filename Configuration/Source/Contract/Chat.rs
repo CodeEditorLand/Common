@@ -465,24 +465,31 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	}
 
 	/// Returns every skill resource.
-	async fn GetSkills(&self) -> Result<Vec<DTO::Resource::ChatSkill::Struct>, Common::Enum> {
+	async fn GetSkills(
+		&self,
+	) -> Result<Vec<DTO::Resource::ChatSkill::Struct>, Common::Enum> {
 		Ok(Vec::new())
 	}
 
 	/// Returns every slash-command resource.
 	async fn GetSlashCommands(
 		&self,
-	) -> Result<Vec<DTO::Resource::ChatSlashCommand::Struct>, Common::Enum> {
+	) -> Result<Vec<DTO::Resource::ChatSlashCommand::Struct>, Common::Enum>
+	{
 		Ok(Vec::new())
 	}
 
 	/// Returns every hook configuration resource.
-	async fn GetHooks(&self) -> Result<Vec<DTO::Resource::ChatHook::Struct>, Common::Enum> {
+	async fn GetHooks(
+		&self,
+	) -> Result<Vec<DTO::Resource::ChatHook::Struct>, Common::Enum> {
 		Ok(Vec::new())
 	}
 
 	/// Returns every installed agent plugin.
-	async fn GetPlugins(&self) -> Result<Vec<DTO::Resource::ChatPlugin::Struct>, Common::Enum> {
+	async fn GetPlugins(
+		&self,
+	) -> Result<Vec<DTO::Resource::ChatPlugin::Struct>, Common::Enum> {
 		Ok(Vec::new())
 	}
 

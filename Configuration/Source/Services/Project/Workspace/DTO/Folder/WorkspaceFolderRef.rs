@@ -2,8 +2,9 @@
 
 /// The RPC workspace-folder wire shape (`uri`, `name`).
 ///
-/// Distinct from the typed `WorkspaceFolder::Struct` (`URI` as `Url` plus `Index`);
-/// this matches the provider-side `RPC::Workspace::WorkspaceFolder::Struct::Struct`.
+/// Distinct from the typed `WorkspaceFolder::Struct` (`URI` as `Url` plus
+/// `Index`); this matches the provider-side
+/// `RPC::Workspace::WorkspaceFolder::Struct::Struct`.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
@@ -18,4 +19,5 @@ pub struct Struct {
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use url::Url;
+
 use crate::Utility::URLSerializationHelper;

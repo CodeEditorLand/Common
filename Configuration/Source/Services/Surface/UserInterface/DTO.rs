@@ -20,5 +20,4 @@ pub mod Dialogs;
 pub mod Prompts;
 
 pub use Dialogs::*;
-
 pub use Prompts::*;

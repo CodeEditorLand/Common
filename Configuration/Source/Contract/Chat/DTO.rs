@@ -2,18 +2,24 @@
 //!
 //! ## Contract
 //!
-//! - `Session::ChatSessionStatus::Enum` and `Session::ChatCopyKind::Enum`: fixed discriminant enums mirroring
-//!   VS Code's chat enums.
-//! - `Session::ChatParticipant::Struct`, `Session::ChatSessionItem::Struct`, `Session::ChatSession::Struct`, `Session::ChatRequest::Struct`,
-//!   `Session::ChatResponse::Struct` and `Session::ChatDebugEvent::Struct`: serializable shapes for the `chat`
-//!   namespace, fields serialised `camelCase`.
-//! - `Resource::ChatResource::Struct`, `Resource::ChatCustomAgent::Struct`, `Resource::ChatInstruction::Struct`, `Resource::ChatSkill::Struct`,
-//!   `Resource::ChatSlashCommand::Struct`, `Resource::ChatHook::Struct` and `Resource::ChatPlugin::Struct`: the chat-resource shapes
-//!   returned by the `chat.get*` queries.
-//! - `Quota::ChatQuotaSnapshot::Struct`, `Quota::ChatRateLimitSnapshot::Struct`, `Quota::ChatQuotaSnapshots::Struct`,
-//!   `Resource::ChatStatusItem::Struct`, `Quota::RemoteAgentHost::Struct`, `Quota::ChatMappedEditsRequest::Struct` and
-//!   `Quota::ChatMappedEditsResult::Struct`: the quota, status-item, remote-agent-host and
-//!   mapped-edits shapes.
+//! - `Session::ChatSessionStatus::Enum` and `Session::ChatCopyKind::Enum`:
+//!   fixed discriminant enums mirroring VS Code's chat enums.
+//! - `Session::ChatParticipant::Struct`, `Session::ChatSessionItem::Struct`,
+//!   `Session::ChatSession::Struct`, `Session::ChatRequest::Struct`,
+//!   `Session::ChatResponse::Struct` and `Session::ChatDebugEvent::Struct`:
+//!   serializable shapes for the `chat` namespace, fields serialised
+//!   `camelCase`.
+//! - `Resource::ChatResource::Struct`, `Resource::ChatCustomAgent::Struct`,
+//!   `Resource::ChatInstruction::Struct`, `Resource::ChatSkill::Struct`,
+//!   `Resource::ChatSlashCommand::Struct`, `Resource::ChatHook::Struct` and
+//!   `Resource::ChatPlugin::Struct`: the chat-resource shapes returned by the
+//!   `chat.get*` queries.
+//! - `Quota::ChatQuotaSnapshot::Struct`,
+//!   `Quota::ChatRateLimitSnapshot::Struct`,
+//!   `Quota::ChatQuotaSnapshots::Struct`, `Resource::ChatStatusItem::Struct`,
+//!   `Quota::RemoteAgentHost::Struct`, `Quota::ChatMappedEditsRequest::Struct`
+//!   and `Quota::ChatMappedEditsResult::Struct`: the quota, status-item,
+//!   remote-agent-host and mapped-edits shapes.
 //! - `MUST NOT` renumber the enums: Cocoon reads the discriminants as a wire
 //!   contract (mechanism: `#[repr(u8)]` and fixed assignments).
 //! - Refuses an unknown discriminant on deserialization (mechanism: serde enum

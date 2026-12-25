@@ -11,6 +11,9 @@
 mod Support;
 
 mod UsesTheOTLPFieldNames;
+
 mod StatusIsUnset;
+
 mod EscapesAttributesAndName;
+
 mod CarriesTheProducerVersion;

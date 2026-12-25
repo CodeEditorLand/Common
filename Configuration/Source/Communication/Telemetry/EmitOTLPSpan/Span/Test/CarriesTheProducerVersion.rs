@@ -3,8 +3,15 @@
 /// The version in the payload is the producer's own, not a literal.
 #[test]
 fn Fn() {
-	let Body =
-		super::super::Payload::Fn("ipc:request", "trace", "span", 1, 2, &[], "common");
+	let Body = super::super::Payload::Fn(
+		"ipc:request",
+		"trace",
+		"span",
+		1,
+		2,
+		&[],
+		"common",
+	);
 
 	let Parsed:Value = serde_json::from_str(&Body).expect("valid JSON");
 

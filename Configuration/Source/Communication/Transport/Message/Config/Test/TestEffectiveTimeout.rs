@@ -7,10 +7,7 @@ fn Fn() {
 	let Configuration =
 		Struct::default().WithDefaultTimeout(Duration::from_secs(30));
 
-	assert_eq!(
-		Configuration.EffectiveTimeout(None),
-		Duration::from_secs(30)
-	);
+	assert_eq!(Configuration.EffectiveTimeout(None), Duration::from_secs(30));
 
 	assert_eq!(
 		Configuration.EffectiveTimeout(Some(5000)),

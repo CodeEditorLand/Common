@@ -20,8 +20,8 @@
 //! - Does not resolve the host (no DNS lookup); validates only that the host is
 //!   non-empty and that the port parses to `1..=65535`.
 //! - Does not handle a missing collector: `Span::Fn` delegates endpoint
-//!   handling to `Console::Telemetry::Emit::Traces::Span_Gated::Fn`, so nothing in this crate
-//!   calls `Parse::Fn`.
+//!   handling to `Console::Telemetry::Emit::Traces::Span_Gated::Fn`, so nothing
+//!   in this crate calls `Parse::Fn`.
 
 /// The transport the endpoint names.
 pub mod Scheme;

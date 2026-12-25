@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `ForbiddenTokens::Const`: research/driver artifacts the product plane
-//!   must never reference (`Keys.json`, `Keys.rs`, `Research/`, `Policy.json`,
+//! - `ForbiddenTokens::Const`: research/driver artifacts the product plane must
+//!   never reference (`Keys.json`, `Keys.rs`, `Research/`, `Policy.json`,
 //!   `Schema.json`, `Dictionary.json`, `Protocol.json`, `Shortcuts.json`).
 //! - `TokenExceptions::Const` / `TokenAllowed::Fn(File, Token)`: product-owned
 //!   writers that legitimately name one forbidden artifact: Rest's

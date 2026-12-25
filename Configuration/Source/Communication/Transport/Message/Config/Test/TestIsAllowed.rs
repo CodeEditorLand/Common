@@ -8,8 +8,7 @@ fn Fn() {
 
 	assert!(Configuration.IsAllowed(Type::Enum::gRPC));
 
-	let Configuration =
-		Configuration.WithForbiddenTransport(Type::Enum::gRPC);
+	let Configuration = Configuration.WithForbiddenTransport(Type::Enum::gRPC);
 
 	assert!(!Configuration.IsAllowed(Type::Enum::gRPC));
 

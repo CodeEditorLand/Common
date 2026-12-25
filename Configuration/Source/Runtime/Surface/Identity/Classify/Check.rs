@@ -9,7 +9,10 @@ pub fn Fn(Surface:&str) -> Result<super::super::Kind::Enum, String> {
 	if let Some(Rest) = Surface.strip_prefix("VSCodeAPI/") {
 		let Parts:Vec<&str> = Rest.split('/').collect();
 
-		if Parts.len() != 2 || !super::super::Validate::Identifier::Fn(Parts[0]) || !super::super::Validate::Identifier::Fn(Parts[1]) {
+		if Parts.len() != 2
+			|| !super::super::Validate::Identifier::Fn(Parts[0])
+			|| !super::super::Validate::Identifier::Fn(Parts[1])
+		{
 			return Err(format!(
 				"surface id `{Surface}` is not VSCodeAPI/<namespace>/<member>"
 			));
@@ -19,11 +22,19 @@ pub fn Fn(Surface:&str) -> Result<super::super::Kind::Enum, String> {
 	}
 
 	if let Some(Rest) = Surface.strip_prefix("ExtHostRPC/") {
-		return super::super::Validate::Check_RPC::Fn(Surface, Rest, super::super::Kind::Enum::ExtHostRPC);
+		return super::super::Validate::Check_RPC::Fn(
+			Surface,
+			Rest,
+			super::super::Kind::Enum::ExtHostRPC,
+		);
 	}
 
 	if let Some(Rest) = Surface.strip_prefix("MainThreadRPC/") {
-		return super::super::Validate::Check_RPC::Fn(Surface, Rest, super::super::Kind::Enum::MainThreadRPC);
+		return super::super::Validate::Check_RPC::Fn(
+			Surface,
+			Rest,
+			super::super::Kind::Enum::MainThreadRPC,
+		);
 	}
 
 	if let Some(Rest) = Surface.strip_prefix("Node/") {

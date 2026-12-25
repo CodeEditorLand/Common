@@ -195,7 +195,6 @@ mod ImplDisplay;
 /// that `Display` prints the Rust name rather than the wire name.
 #[cfg(test)]
 mod Test {
-
 	/// The discriminants are an owned wire contract: Cocoon and Mountain both
 	/// read them, so a renumbering would silently route a callback to the wrong
 	/// provider kind.
@@ -251,4 +250,5 @@ mod Test {
 }
 
 use std::fmt;
+
 use serde::{Deserialize, Serialize};

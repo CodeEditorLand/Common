@@ -100,5 +100,4 @@ impl Enum {
 	}
 }
 
-use super::super::Enum;
-use super::Enum as Lane;
+use super::{super::Enum, Enum as Lane};

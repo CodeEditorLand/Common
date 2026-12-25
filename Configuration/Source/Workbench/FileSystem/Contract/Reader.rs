@@ -57,5 +57,8 @@ use std::path::PathBuf;
 
 use async_trait::async_trait;
 
-use crate::FileSystem::DTO::{Stat, Type};
-use crate::{Environment, Error::Common};
+use crate::{
+	Environment,
+	Error::Common,
+	FileSystem::DTO::{Stat, Type},
+};

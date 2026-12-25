@@ -4,38 +4,39 @@
 impl Struct {
 	/// Detects the current environment information.
 	pub fn DetectEnvironment() -> Info::Struct {
-	let CurrentPlatform = Platform::Enum::Current();
+		let CurrentPlatform = Platform::Enum::Current();
 
-	let Environment = Info::Struct {
-		BrowserCapabilities:None,
+		let Environment = Info::Struct {
+			BrowserCapabilities:None,
 
-		IsDesktop:!cfg!(target_arch = "wasm32"),
+			IsDesktop:!cfg!(target_arch = "wasm32"),
 
-		IsWeb:false,
+			IsWeb:false,
 
-		Platform:CurrentPlatform,
-	};
+			Platform:CurrentPlatform,
+		};
 
-	#[cfg(target_arch = "wasm32")]
-	{
-		Info::Struct {
-			BrowserCapabilities:Some(BrowserCapabilities::Struct::default()),
+		#[cfg(target_arch = "wasm32")]
+		{
+			Info::Struct {
+				BrowserCapabilities:Some(BrowserCapabilities::Struct::default()),
 
-			IsDesktop:false,
+				IsDesktop:false,
 
-			IsWeb:true,
-			..Environment
+				IsWeb:true,
+				..Environment
+			}
 		}
-	}
 
-	#[cfg(not(target_arch = "wasm32"))]
-	{
-		Environment
-	}
+		#[cfg(not(target_arch = "wasm32"))]
+		{
+			Environment
+		}
 	}
 }
 
-use crate::Transport::Type::{Detector, Detector::Trait as _, Enum};
-use crate::Transport::Environment::{BrowserCapabilities, Info, Platform};
-
+use crate::Transport::{
+	Environment::{BrowserCapabilities, Info, Platform},
+	Type::{Detector, Detector::Trait as _, Enum},
+};
 use super::Struct;

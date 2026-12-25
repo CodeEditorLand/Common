@@ -194,7 +194,9 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	}
 
 	/// Returns every known test run.
-	async fn GetTestRuns(&self) -> Result<Vec<DTO::Run::TestRun::Struct>, Common::Enum> {
+	async fn GetTestRuns(
+		&self,
+	) -> Result<Vec<DTO::Run::TestRun::Struct>, Common::Enum> {
 		Ok(Vec::new())
 	}
 

@@ -17,4 +17,5 @@ pub struct Struct {
 }
 
 use serde::{Deserialize, Serialize};
+
 use crate::LanguageFeature::DTO::Range::Struct as RangeDTO;

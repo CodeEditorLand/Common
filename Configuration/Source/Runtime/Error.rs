@@ -380,7 +380,6 @@ pub mod Common {
 	/// split between Common and the lane-owned Element.
 	#[cfg(test)]
 	mod Test {
-
 		#[test]
 		fn NotImplementedDisplayNamesFeature() {
 			let Message = Enum::NotImplemented {

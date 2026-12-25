@@ -6,8 +6,10 @@
 /// sentinels) or refuses with `Common::Enum::IPCError` when the channel has no
 /// row or the row does not declare `Method`.
 pub fn Fn(Channel:&str, Method:&str) -> Result<Value, Common::Enum> {
-	let (_, Methods) =
-		super::Table::Const.iter().find(|(Name, _)| *Name == Channel).ok_or_else(|| {
+	let (_, Methods) = super::Table::Const
+		.iter()
+		.find(|(Name, _)| *Name == Channel)
+		.ok_or_else(|| {
 			Common::Enum::IPCError {
 				Description:format!(
 					"No stub row for channel '{Channel}'; unhandled-channel dispatch \
@@ -30,4 +32,5 @@ pub fn Fn(Channel:&str, Method:&str) -> Result<Value, Common::Enum> {
 }
 
 use serde_json::Value;
+
 use crate::Error::Common;

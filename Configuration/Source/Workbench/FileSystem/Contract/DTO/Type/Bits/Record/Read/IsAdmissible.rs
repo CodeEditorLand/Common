@@ -23,8 +23,10 @@ impl super::super::Struct {
 	}
 }
 
-use crate::FileSystem::DTO::Type::Bits::Directory::Const as Directory;
-use crate::FileSystem::DTO::Type::Bits::File::Const as File;
-use crate::FileSystem::DTO::Type::Bits::Known::Const as Known;
-use crate::FileSystem::DTO::Type::Bits::SymbolicLink::Const as SymbolicLink;
-use crate::FileSystem::DTO::Type::Bits::Unknown::Const as Unknown;
+use crate::FileSystem::DTO::Type::Bits::{
+	Directory::Const as Directory,
+	File::Const as File,
+	Known::Const as Known,
+	SymbolicLink::Const as SymbolicLink,
+	Unknown::Const as Unknown,
+};

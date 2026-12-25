@@ -3,6 +3,7 @@
 /// Refuse an empty identifier or one carrying whitespace/control characters.
 pub(in crate::Communication::Transport::Contract::Manifest) fn Fn(
 	Label:&str,
+
 	Value:&str,
 ) -> Result<(), String> {
 	if Value.is_empty() {
