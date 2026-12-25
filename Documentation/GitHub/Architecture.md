@@ -1,6 +1,6 @@
-# Common Architecture
+# [Common][Common] 🧑🏻‍🏭 Architecture
 
-`Common` is the shared contract and primitive Element for `Land`. It is an
+[`Common`][Common] 🧑🏻‍🏭 is the shared contract and primitive Element for [`Land`][Land] 🏞️. It is an
 abstract library: every application capability is declared as an async trait,
 operations are described as values, and the shared data, error, transport and
 telemetry vocabulary lives here. No concrete backend implementation lives in the
@@ -11,8 +11,8 @@ companions sit beside it at `Configuration/Source/EffectSmol.ts`,
 `Configuration/Source/Container.ts`, `Configuration/Source/Errors.ts`,
 `Configuration/Source/PubSub.ts`, `Configuration/Source/Ref.ts` and
 `Configuration/Source/Result.ts`. The manifest is `Cargo.toml`; the build script
-is `Configuration/Build.rs`. `Maintain` owns the build, update and format CLI;
-`Common` keeps its helper scripts at `Source/prepublishOnly.sh` and
+is `Configuration/Build.rs`. [`Maintain`][Maintain] 💪🏻 owns the build, update and format CLI;
+[`Common`][Common] 🧑🏻‍🏭 keeps its helper scripts at `Source/prepublishOnly.sh` and
 `Source/RestBinary.sh`.
 
 ---
@@ -60,12 +60,12 @@ graph TB
 
 ## Overview 📋
 
-`Common` defines the architectural language of the native ecosystem:
+[`Common`][Common] 🧑🏻‍🏭 defines the architectural language of the native ecosystem:
 
 - Every service interface, data contract, transport contract and telemetry emit
   path originates here.
-- `Mountain` implements the contracts; `Air`, `Cache`, `Echo`, `Grove`,
-  `Maintain`, `Mist`, `Rest`, `SideCar` and `Vine` consume the shared
+- [`Mountain`][Mountain] ⛰️ implements the contracts; [`Air`][Air] 🪁, [`Cache`][Cache] 📦, [`Echo`][Echo] 📣, [`Grove`][Grove] 🌳,
+  [`Maintain`][Maintain] 💪🏻, [`Mist`][Mist] 🌫️, [`Rest`][Rest] ⛱️, [`SideCar`][SideCar] 🚃 and [`Vine`][Vine] 🌿 consume the shared
   vocabulary.
 - The crate carries no gRPC server, transport implementation or Tauri
   application logic. The `tauri` crate supplies only the `From<tauri::Error>`
@@ -78,9 +78,9 @@ graph TB
 | Crate root             | `Configuration/Source/Library.rs`                                                                                         |
 | Workspace dependencies | Substrate crates `Composite`, `Compositional`, `Connective`, `Console`, `Hosted`, `Lexeme`, `Store`                       |
 | External dependencies  | `anyhow`, `async-trait`, `futures`, `log`, `rand`, `serde`, `serde_json`, `tauri`, `thiserror`, `tokio`, `url`, `uuid`    |
-| Consumers              | `Air`, `Cache`, `Echo`, `Grove`, `Maintain`, `Mist`, `Mountain`, `Rest`, `SideCar`, `Vine`                                |
-| Build                  | `Maintain Build --Variant <name>` or `Maintain Build --Profile <name>`; `Maintain` owns the build, update and format CLI  |
-| Helper scripts         | `Source/prepublishOnly.sh` (compiles `Configuration/Source` with Rest), `Source/RestBinary.sh` (resolves the Rest binary) |
+| Consumers              | [`Air`][Air] 🪁, [`Cache`][Cache] 📦, [`Echo`][Echo] 📣, [`Grove`][Grove] 🌳, [`Maintain`][Maintain] 💪🏻, [`Mist`][Mist] 🌫️, [`Mountain`][Mountain] ⛰️, [`Rest`][Rest] ⛱️, [`SideCar`][SideCar] 🚃, [`Vine`][Vine] 🌿                                |
+| Build                  | `Maintain Build --Variant <name>` or `Maintain Build --Profile <name>`; [`Maintain`][Maintain] 💪🏻 owns the build, update and format CLI  |
+| Helper scripts         | `Source/prepublishOnly.sh` (compiles `Configuration/Source` with [Rest][Rest] ⛱️), `Source/RestBinary.sh` (resolves the [Rest][Rest] binary) |
 
 ---
 
@@ -95,7 +95,7 @@ graph TB
 | **Contract-First Design**    | DTOs, traits and error variants are declared before any implementation.                                                               | `Configuration/Source/Contract/`, `Configuration/Source/Workbench/`, `Configuration/Source/Services/`, `Configuration/Source/Runtime/DTO.rs` |
 | **No Element Dependencies**  | The crate depends on Substrate crates and the external crates in `Cargo.toml`; no Element crate is a dependency.                      | `Cargo.toml`                                                                                                                                 |
 | **Shared Policy Tables**     | Probe, profile, agent, route-shell, lifecycle and Tauri-config policy live in one owner.                                              | `Configuration/Source/Domain/`                                                                                                               |
-| **Bundler Parity**           | One define table is mirrored to Wind so bundlers cannot drift.                                                                        | `Configuration/Source/Runtime/Build/`                                                                                                        |
+| **Bundler Parity**           | One define table is mirrored to [Wind][Wind] 🍃 so bundlers cannot drift.                                                                        | `Configuration/Source/Runtime/Build/`                                                                                                        |
 
 ---
 
@@ -230,14 +230,14 @@ where
 }
 ```
 
-`Mountain`'s `ApplicationRunTime` is the Echo-backed implementation of
+[`Mountain`][Mountain] ⛰️'s `ApplicationRunTime` is the Echo-backed implementation of
 `Effect::RunTime::Trait`.
 
 ---
 
 ## Environment and Dependency Injection 🧩
 
-`Common` implements compile-time dependency injection through the `Environment`
+[`Common`][Common] 🧑🏻‍🏭 implements compile-time dependency injection through the `Environment`
 namespace:
 
 ```rust
@@ -287,8 +287,8 @@ Arc<C> (for example Arc<dyn FileSystem::Reader::Trait>)
 Effect::Action::Struct::Apply(Capability)
 ```
 
-`Mountain` supplies the concrete capability implementations (for example the
-`tokio`-backed filesystem reader). `Common` declares the contract only.
+[`Mountain`][Mountain] ⛰️ supplies the concrete capability implementations (for example the
+`tokio`-backed filesystem reader). [`Common`][Common] 🧑🏻‍🏭 declares the contract only.
 
 ---
 
@@ -297,8 +297,8 @@ Effect::Action::Struct::Apply(Capability)
 DTOs are per-service `DTO` modules made of `Struct` and `Enum` rows serialized
 with `serde` in `camelCase`. The top-level workspace-edit DTO is
 `Configuration/Source/Runtime/DTO.rs`; the family inventory is
-`Configuration/DTO.json`, which names each family's source and its generated Sky
-and Mountain outputs.
+`Configuration/DTO.json`, which names each family's source and its generated [Sky][Sky] 🌌
+and [Mountain][Mountain] ⛰️ outputs.
 
 | DTO                                                        | Module                                                                                     | Shape                                                                                                 | Used by                  |
 | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------- | ------------------------ |
@@ -360,7 +360,7 @@ pub enum Enum {
   produce `InvalidArgument`.
 - `IsNotImplemented()` reports whether the value is the `NotImplemented`
   refusal. That variant names the missing feature and the lane-owned Element
-  that must provide the behaviour; `Common` only reports the refusal.
+  that must provide the behaviour; [`Common`][Common] 🧑🏻‍🏭 only reports the refusal.
 - Conversions keep only the formatted message; they do not chain the underlying
   source error.
 
@@ -370,7 +370,7 @@ pub enum Enum {
 
 `Configuration/Source/Communication/Transport` declares the transport contract
 without a concrete transport implementation. Concrete gRPC, IPC and WASM
-strategies live in `Grove`; the gRPC wire is the `Vine` protocol (loopback with
+strategies live in [`Grove`][Grove] 🌳; the gRPC wire is the [`Vine`][Vine] 🌿 protocol (loopback with
 a per-session token and optional TLS).
 
 ```mermaid
@@ -414,7 +414,7 @@ pub trait Trait: Send + Sync {
 | `Transport::Message`                  | `Request`, `Response`, `Error`, `Config`, `Context` and `Type` values                                                                                                                                                |
 | `Transport::Contract::Retry`          | `Decision::Decide` decides whether a failure may be replayed from the effect kind (`ReadOnly`, `Mutating`, `Unknown`) and commit state (`NotStarted`, `Committed`, `Unknown`); an uncertain mutation is `Unresolved` |
 | `Transport::Contract::CircuitBreaker` | Circuit-breaker state and configuration                                                                                                                                                                              |
-| `Transport::Contract::Manifest`       | Typed manifest rows (`Entry`, `Channel`, `Wire`), validation and lookup; `Maintain` derives manifest rows from Rest, Water and Common facts                                                                          |
+| `Transport::Contract::Manifest`       | Typed manifest rows (`Entry`, `Channel`, `Wire`), validation and lookup; [`Maintain`][Maintain] 💪🏻 derives manifest rows from [Rest][Rest] ⛱️, [Water][Water] 💧 and [Common][Common] 🧑🏻‍🏭 facts                                                                          |
 | `Transport::Selection`                | `Selector`, `Environment` and `Registry`; selection admits candidates before ranking, with a default priority order of `WASM`, then `gRPC` on `wasm32` or `IPC`, then `gRPC` elsewhere                               |
 | `Transport::Time`                     | `Correlation` (UUID correlation ids) and `Timestamp` (`u64` microseconds since the Unix epoch)                                                                                                                       |
 
@@ -440,16 +440,16 @@ are true. Release builds emit nothing.
 | `Telemetry::Capture`         | `Event` emits a named span; `Error` emits `land:<tier>:error`; `Session` emits `land:<tier>:session:start` with `pid`, `os` and `arch`                        |
 | `Telemetry::EmitOTLPSpan`    | Raw OTLP span emission; `Span::Fn` delegates to `Console::Telemetry::Emit::Traces::Span_Gated::Fn`; `Now::Fn` returns wall-clock Unix-epoch nanoseconds       |
 | `Telemetry::Traceparent`     | W3C `traceparent` build and parse                                                                                                                             |
-| `Telemetry::Tier`            | Calling Element identifier: `Mountain`, `Air`, `Echo`, `Rest`, `Grove`, `Mist`, `SideCar`, `Common`                                                           |
+| `Telemetry::Tier`            | Calling Element identifier: [`Mountain`][Mountain] ⛰️, [`Air`][Air] 🪁, [`Echo`][Echo] 📣, [`Rest`][Rest] ⛱️, [`Grove`][Grove] 🌳, [`Mist`][Mist] 🌫️, [`SideCar`][SideCar] 🚃, [`Common`][Common] 🧑🏻‍🏭                                                           |
 | `Telemetry::Initialize`      | Stores the tier once and emits the session-start span; a second call warns and emits nothing                                                                  |
 
-| Variable  | `.env.Land.Telemetry`   | Read by `Common`                 | Effect                                      |
+| Variable  | `.env.Land.Telemetry`   | Read by [`Common`][Common] 🧑🏻‍🏭                 | Effect                                      |
 | --------- | ----------------------- | -------------------------------- | ------------------------------------------- |
 | `Pipe`    | `http://127.0.0.1:4318` | `Telemetry::Configuration::Load` | OTLP collector endpoint                     |
 | `Emit`    | `false`                 | `Telemetry::Configuration::Load` | OTLP exporter switch                        |
 | `Capture` | `false`                 | `Telemetry::Configuration::Load` | Master capture switch                       |
-| `Trace`   | empty                   | Not read by `Common`'s loader    | Span and element filter for the wider stack |
-| `Record`  | `0`                     | Not read by `Common`'s loader    | Gates `Mountain`'s dev-log file sink        |
+| `Trace`   | empty                   | Not read by [`Common`][Common] 🧑🏻‍🏭's loader    | Span and element filter for the wider stack |
+| `Record`  | `0`                     | Not read by [`Common`][Common] 🧑🏻‍🏭's loader    | Gates [`Mountain`][Mountain] ⛰️'s dev-log file sink        |
 
 A set but unrecognised boolean reads as `false`, never as the fallback. Span
 timestamps are Unix-epoch nanoseconds; transport timestamps are Unix-epoch
@@ -502,14 +502,14 @@ Configuration/Source/
 - [DeepDive.md](./DeepDive.md) - component-level details and implementation
   notes
 - [README.md](./README.md) - Element index, current shape and source map
-- [Mountain](https://github.com/CodeEditorLand/Mountain/tree/Current/Documentation/GitHub/Architecture.md) -
+- [Mountain](https://github.com/CodeEditorLand/Mountain/tree/Current/Documentation/GitHub/Architecture.md) ⛰️ -
   concrete contract implementations and the Echo-backed `ApplicationRunTime`
-- [Echo](https://github.com/CodeEditorLand/Echo/tree/Current/Documentation/GitHub/Architecture.md) -
-  work-stealing scheduler behind `Mountain`'s runtime
+- [Echo](https://github.com/CodeEditorLand/Echo/tree/Current/Documentation/GitHub/Architecture.md) 📣 -
+  work-stealing scheduler behind [`Mountain`][Mountain] ⛰️'s runtime
 - [RustInfrastructure](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/RustInfrastructure.md) -
   Rust backend components
 - [Building](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/Building.md) -
-  build flow and `Maintain` commands
+  build flow and [`Maintain`][Maintain] 💪🏻 commands
 
 ---
 
@@ -517,3 +517,27 @@ Configuration/Source/
 ([Source/Open@Editor.Land](mailto:Source/Open@Editor.Land)) |
 [GitHub Repository](https://github.com/CodeEditorLand/Common) |
 [Report an Issue](https://github.com/CodeEditorLand/Common/issues)
+
+---
+
+## Reference Links 🔗
+
+[Air]: https://GitHub.Com/CodeEditorLand/Air
+[Cache]: https://GitHub.Com/CodeEditorLand/Cache
+[Cocoon]: https://GitHub.Com/CodeEditorLand/Cocoon
+[Common]: https://GitHub.Com/CodeEditorLand/Common
+[Echo]: https://GitHub.Com/CodeEditorLand/Echo
+[Editor]: https://GitHub.Com/DependencyCodeEditorLand/Editor
+[Exchange]: https://GitHub.Com/CodeEditorLand/Exchange
+[Grove]: https://GitHub.Com/CodeEditorLand/Grove
+[Land]: https://GitHub.Com/CodeEditorLand/Land
+[Maintain]: https://GitHub.Com/CodeEditorLand/Maintain
+[Mist]: https://GitHub.Com/CodeEditorLand/Mist
+[Mountain]: https://GitHub.Com/CodeEditorLand/Mountain
+[Rest]: https://GitHub.Com/CodeEditorLand/Rest
+[SideCar]: https://GitHub.Com/CodeEditorLand/SideCar
+[Sky]: https://GitHub.Com/CodeEditorLand/Sky
+[Vine]: https://GitHub.Com/CodeEditorLand/Vine
+[Water]: https://GitHub.Com/CodeEditorLand/Water
+[Wind]: https://GitHub.Com/CodeEditorLand/Wind
+[Worker]: https://GitHub.Com/CodeEditorLand/Worker

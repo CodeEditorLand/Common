@@ -1,6 +1,6 @@
-# Changelog - Common
+# Changelog - [Common][Common] 🧑🏻‍🏭
 
-Common is our abstract core library - the Rust crate that holds the trait
+[Common][Common] 🧑🏻‍🏭 is our abstract core library - the Rust crate that holds the trait
 definitions, the `ActionEffect` system, and the DTOs every other element in the
 fleet shares. If a shape is spoken across the IPC boundary, it lives here. This
 file records what we built in our voice, version by version. Format adapted from
@@ -8,14 +8,14 @@ file records what we built in our voice, version by version. Format adapted from
 
 ## [v2.1] - Full Workbench Lift
 
-We turned Common into the single source of truth for the language-feature
+We turned [Common][Common] 🧑🏻‍🏭 into the single source of truth for the language-feature
 provider surface and the transport vocabulary the rest of the fleet consumes.
 
 ### Added
 
 - **PascalCase enforcement** across 34 Rust files in `Source/LanguageFeature/`,
   `Source/Transport/`, and `Source/TreeView/` (514 insertions, 705 deletions).
-  Brought Common in line with the project-wide naming rule end-to-end.
+  Brought [Common][Common] 🧑🏻‍🏭 in line with the project-wide naming rule end-to-end.
 - **`EvaluatableExpression` + `InlineValues` provider types** in
   `ProviderType.rs` so the workbench's debug surface has the shapes it reaches
   for at evaluation time.
@@ -50,7 +50,7 @@ styling refreshed (98 CSS lines in TypeDoc assets). Minor updates in
 
 ## [v1.1] - Architecture Buildout
 
-We stood up Common's Cloudflare Workers library with a crypto-operations focus,
+We stood up [Common][Common] 🧑🏻‍🏭's Cloudflare Workers library with a crypto-operations focus,
 plus the first 8 generated TypeScript declaration files (`Function/*.d.ts`,
 `Interface/*.d.ts`). `Source/Function/Access.ts` moved to PascalCase in the same
 window.
@@ -99,3 +99,27 @@ The first scaffold:
 - **Cloudflare Workers API type definitions**.
 - **TypeDoc documentation pipeline**.
 - **GitHub Actions workflows** + Dependabot configuration.
+
+---
+
+## Reference Links 🔗
+
+[Air]: https://GitHub.Com/CodeEditorLand/Air
+[Cache]: https://GitHub.Com/CodeEditorLand/Cache
+[Cocoon]: https://GitHub.Com/CodeEditorLand/Cocoon
+[Common]: https://GitHub.Com/CodeEditorLand/Common
+[Echo]: https://GitHub.Com/CodeEditorLand/Echo
+[Editor]: https://GitHub.Com/DependencyCodeEditorLand/Editor
+[Exchange]: https://GitHub.Com/CodeEditorLand/Exchange
+[Grove]: https://GitHub.Com/CodeEditorLand/Grove
+[Land]: https://GitHub.Com/CodeEditorLand/Land
+[Maintain]: https://GitHub.Com/CodeEditorLand/Maintain
+[Mist]: https://GitHub.Com/CodeEditorLand/Mist
+[Mountain]: https://GitHub.Com/CodeEditorLand/Mountain
+[Rest]: https://GitHub.Com/CodeEditorLand/Rest
+[SideCar]: https://GitHub.Com/CodeEditorLand/SideCar
+[Sky]: https://GitHub.Com/CodeEditorLand/Sky
+[Vine]: https://GitHub.Com/CodeEditorLand/Vine
+[Water]: https://GitHub.Com/CodeEditorLand/Water
+[Wind]: https://GitHub.Com/CodeEditorLand/Wind
+[Worker]: https://GitHub.Com/CodeEditorLand/Worker

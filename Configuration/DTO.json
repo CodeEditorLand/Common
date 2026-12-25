@@ -217,8 +217,8 @@
 				"Chat::LanguageModelChatTool::Struct",
 				"Chat::LanguageModelToolCall::Struct",
 				"Chat::LanguageModelToolResult::Struct",
-				"Tool::McpStdioServerDefinition::Struct",
-				"Tool::McpHttpServerDefinition::Struct",
+				"Tool::MCPStdioServerDefinition::Struct",
+				"Tool::MCPHTTPServerDefinition::Struct",
 				"Tool::LanguageModelToolInformation::Struct",
 				"Tool::LanguageModelToolDefinition::Struct",
 				"Tool::LanguageModelProxy::Struct"
