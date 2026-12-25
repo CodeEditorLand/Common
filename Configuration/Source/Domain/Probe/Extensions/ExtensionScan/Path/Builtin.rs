@@ -3,6 +3,7 @@
 //! ## Contract
 //!
 //! - Declares the `Builtin` children of `Path`: `ExtensionsDirectoryName`,
+//!   `ExecutableStaticExtensionsPath`, `ExecutableStaticApplicationPath`,
 //!   `StaticApplicationPath`, `StaticExtensionsPath`, `ResourcesPath`,
 //!   `ResourcesAppPath`, `SkyTargetPath`, `DependencyPath` and
 //!   `BuiltinScanPaths`; each is read from `Path/<Child>.rs`.
@@ -14,6 +15,16 @@
 /// Directory name every extensions root is joined with.
 #[path = "ExtensionsDirectoryName.rs"]
 pub mod ExtensionsDirectoryName;
+
+/// Executable-relative path of the portable package's `Static/extensions`
+/// root (`Mountain.exe` sits in `app/` beside `Static/`).
+#[path = "ExecutableStaticExtensionsPath.rs"]
+pub mod ExecutableStaticExtensionsPath;
+
+/// Executable-relative path of the portable package's canonical
+/// `Static/Application/extensions` root.
+#[path = "ExecutableStaticApplicationPath.rs"]
+pub mod ExecutableStaticApplicationPath;
 
 /// Executable-relative path of the canonical Tauri bundle resources layout.
 #[path = "StaticApplicationPath.rs"]
