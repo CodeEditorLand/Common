@@ -23,7 +23,7 @@
 //!   `tests::DefineMirrorAgrees` asserts every row and the row count.
 //! - `Resolve::Fn(Env) -> Vec<(String, String)>`: returns `(Define, Literal)`
 //!   for every row, where `Literal` is the JavaScript literal the bundlers
-//!   substitute; `Json::Fn(Env)` serializes that map for the TypeScript
+//!   substitute; `JSON::Fn(Env)` serializes that map for the TypeScript
 //!   mirror's `__LAND_DEFINES__` pass-through.
 //!
 //! ## Limits
@@ -46,7 +46,7 @@ pub mod Table;
 pub mod Resolve;
 
 /// Serialize `Resolve::Fn(Env)` as a JSON object for the TypeScript mirror.
-pub mod Json;
+pub mod JSON;
 
 #[cfg(test)]
 mod tests;

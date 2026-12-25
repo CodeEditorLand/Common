@@ -20,7 +20,7 @@ pub(crate) fn Fn() -> Entry {
 
 	Row.EffectClaim = None;
 
-	Row.Transports = vec![Wire::TauriEvents, Wire::GrpcNative];
+	Row.Transports = vec![Wire::TauriEvents, Wire::gRPCNative];
 
 	Row.Priority = Priority::Enum::Low;
 
@@ -38,7 +38,7 @@ use Common::{
 				BackpressureMode,
 				Cancellation,
 				Channel,
-				ChannelId,
+				ChannelID,
 				ChannelKind,
 				Direction,
 				EffectClaimRef,

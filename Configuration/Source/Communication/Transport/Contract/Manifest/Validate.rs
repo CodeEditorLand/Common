@@ -4,8 +4,8 @@
 //!
 //! - `Entry::Validate() -> Result<(), String>`: refuses an empty or
 //!   whitespace-bearing `ID`, a malformed `Shape`/`Proxy`/`Handler`/
-//!   `EffectClaim`/`ChannelId`, an inconsistent `Cancellation`, a `Wire`/`Kind`
-//!   direction mismatch, a `ChannelCall`/`ChannelEvent` without a `ChannelId`,
+//!   `EffectClaim`/`ChannelID`, an inconsistent `Cancellation`, a `Wire`/`Kind`
+//!   direction mismatch, a `ChannelCall`/`ChannelEvent` without a `ChannelID`,
 //!   a concrete `Wire` missing from `Transports`, `Wire::None` with a non-empty
 //!   `Transports`, `Wire::None` inside `Transports` and duplicate transports
 //!   (mechanism: `Result`).
@@ -18,7 +18,7 @@
 //! - `Entries::Fn(&[Entry])`, `Channels::Fn(&[Channel])` and
 //!   `Manifest::Fn(&[Entry], &[Channel])`: validate every row, refuse duplicate
 //!   entry ids, duplicate channel ids, duplicate non-zero numeric channel ids
-//!   and an entry `ChannelId` that resolves to no `Channel` row.
+//!   and an entry `ChannelID` that resolves to no `Channel` row.
 //! - `MUST NOT` accept a malformed row: every refusal above returns `Err`
 //!   naming the offending row (mechanism: `Result`).
 //! - The flat `Validate::Entries`, `Validate::Channels` and
@@ -43,7 +43,7 @@ pub mod Entries;
 pub mod Channels;
 
 /// Validate the complete manifest: every entry and channel row, unique ids,
-/// and every entry `ChannelId` resolving to a channel row.
+/// and every entry `ChannelID` resolving to a channel row.
 pub mod Manifest;
 
 /// Refuse an empty identifier or one carrying whitespace/control characters.

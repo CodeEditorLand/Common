@@ -14,33 +14,33 @@ fn Fn() {
 
 	let mut Second = BaseChannel();
 
-	Second.ID = ChannelId::New("configurationTwo");
+	Second.ID = ChannelID::New("configurationTwo");
 
-	Second.NumericId = 1002;
+	Second.NumericID = 1002;
 
 	assert!(Validate::Channels(&[First.clone(), Second.clone()]).is_ok());
 
 	let mut DuplicateID = First.clone();
 
-	DuplicateID.NumericId = 2002;
+	DuplicateID.NumericID = 2002;
 
 	assert!(Validate::Channels(&[First.clone(), DuplicateID]).is_err());
 
 	let mut DuplicateNumeric = First.clone();
 
-	DuplicateNumeric.ID = ChannelId::New("configurationTwo");
+	DuplicateNumeric.ID = ChannelID::New("configurationTwo");
 
 	assert!(Validate::Channels(&[First.clone(), DuplicateNumeric]).is_err());
 
 	let mut ZeroOne = First.clone();
 
-	ZeroOne.NumericId = 0;
+	ZeroOne.NumericID = 0;
 
 	let mut ZeroTwo = First.clone();
 
-	ZeroTwo.ID = ChannelId::New("configurationTwo");
+	ZeroTwo.ID = ChannelID::New("configurationTwo");
 
-	ZeroTwo.NumericId = 0;
+	ZeroTwo.NumericID = 0;
 
 	assert!(Validate::Channels(&[ZeroOne, ZeroTwo]).is_ok());
 }
@@ -54,7 +54,7 @@ use Common::{
 				BackpressureMode,
 				Cancellation,
 				Channel,
-				ChannelId,
+				ChannelID,
 				ChannelKind,
 				Direction,
 				EffectClaimRef,

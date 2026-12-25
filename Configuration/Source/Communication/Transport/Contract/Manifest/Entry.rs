@@ -4,13 +4,13 @@
 //!
 //! - `Row::Entry::Struct` is one manifest row: `ID`, `Kind`, `Direction`,
 //!   primary `Wire`, `Shape`, optional `Proxy`, required `Handler`, optional
-//!   `EffectClaim`, optional `ChannelId`, `Cancellation`, `Priority`, `Owner`
+//!   `EffectClaim`, optional `ChannelID`, `Cancellation`, `Priority`, `Owner`
 //!   and the `Transports` that can carry it.
 //! - `Row::Channel::Struct` is one transport channel row: `ID`, `Wire`,
-//!   `NumericId`, `Kind`, `Methods`, `Events`, optional `Proxy`/`Handler`,
+//!   `NumericID`, `Kind`, `Methods`, `Events`, optional `Proxy`/`Handler`,
 //!   `Cancellation`, `Backpressure` and `Reconnect`.
-//! - `Vocabulary::Wire::Enum` names the concrete carrier: `GrpcNative`,
-//!   `GrpcWeb`, `TauriIPC`, `TauriChannel`, `TauriEvents`, `WebSocket`,
+//! - `Vocabulary::Wire::Enum` names the concrete carrier: `gRPCNative`,
+//!   `gRPCWeb`, `TauriIPC`, `TauriChannel`, `TauriEvents`, `WebSocket`,
 //!   `ElectronIPC` or `None`. `Wire::Type() -> Transport::Type::Enum` maps it
 //!   onto the existing transport-family enum (`gRPC`, `IPC`, `WASM`, `Unknown`)
 //!   so no second family enum exists.
@@ -27,7 +27,7 @@
 //!   (mechanism: derives plus `Priority::Serde`).
 //! - The flat `Entry::*` names (`Entry`, `Channel`, `Kind`, `Direction`,
 //!   `Wire`, `Plane`, `ShapeSource`, `ShapeRef`, `ProxyRef`, `HandlerRef`,
-//!   `EffectClaimRef`, `ChannelId`, `Cancellation`, `Backpressure`,
+//!   `EffectClaimRef`, `ChannelID`, `Cancellation`, `Backpressure`,
 //!   `BackpressureMode`, `Reconnect`, `ChannelKind`, `PriorityName`,
 //!   `PriorityFromName`) remain as aliases for direct callers.
 //!
@@ -51,7 +51,7 @@ pub mod Row;
 pub mod Vocabulary;
 
 /// Reference structs: `ShapeRef`, `ProxyRef`, `HandlerRef`, `EffectClaimRef`
-/// and `ChannelId`.
+/// and `ChannelID`.
 pub mod Reference;
 
 /// Channel policy structs: `Cancellation`, `Backpressure` and `Reconnect`.
@@ -70,7 +70,7 @@ pub use Priority::{
 	Name::Fn as PriorityName,
 };
 pub use Reference::{
-	ChannelId::Struct as ChannelId,
+	ChannelID::Struct as ChannelID,
 	EffectClaimRef::Struct as EffectClaimRef,
 	HandlerRef::Struct as HandlerRef,
 	ProxyRef::Struct as ProxyRef,

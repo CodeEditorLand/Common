@@ -1,7 +1,7 @@
 //! # Library::Services: surface-facing service contracts
 
 /// Surface-facing service contracts (`StatusBar`, `Terminal`, `TreeView`,
-/// `UriHandler`, `UserInterface`, `Webview`, `Window`).
+/// `URIHandler`, `UserInterface`, `Webview`, `Window`).
 pub mod Surface;
 
 /// Testing service contracts (`Testing`).
@@ -23,7 +23,7 @@ pub use Surface::{
 	StatusBar,
 	Terminal,
 	TreeView,
-	UriHandler,
+	URIHandler,
 	UserInterface,
 	Webview,
 	Window,

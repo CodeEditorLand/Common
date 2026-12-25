@@ -1,12 +1,12 @@
-//! # UriHandler: the URI handler and external-URI-opener contract
+//! # URIHandler: the URI handler and external-URI-opener contract
 //!
 //! ## Contract
 //!
 //! - `Trait: Environment::Trait + Send + Sync` declares the
 //!   `window.registerUriHandler`, `window.registerExternalUriOpener` and
-//!   `env.openExternal`/`env.asExternalUri` surface: `RegisterUriHandler`,
-//!   `UnregisterUriHandler`, `RegisterExternalUriOpener`,
-//!   `UnregisterExternalUriOpener`, `OpenExternal` and `AsExternalUri`.
+//!   `env.openExternal`/`env.asExternalUri` surface: `RegisterURIHandler`,
+//!   `UnregisterURIHandler`, `RegisterExternalURIOpener`,
+//!   `UnregisterExternalURIOpener`, `OpenExternal` and `AsExternalURI`.
 //! - `MUST` return `Ok(false)` for an external open the host refused
 //!   (mechanism: `Result<bool, Common::Enum>`).
 //! - `MUST` allocate handler handles in the host and return them (mechanism:
@@ -21,8 +21,8 @@
 //!   channel.
 //! - Does not cover contributed URI opener metadata beyond registration.
 //! - Host implementation: Mountain's `Environment/OrphanProvider.rs` stores URI
-//!   handlers and external openers in `Feature.MainThread.Services.UriOpeners`
-//!   and delegates `OpenExternal`/`AsExternalUri` to
+//!   handlers and external openers in `Feature.MainThread.Services.URIOpeners`
+//!   and delegates `OpenExternal`/`AsExternalURI` to
 //!   `Environment::Values::Trait`.
 
 /// The URI handler and external-URI-opener contract for an environment
@@ -30,7 +30,7 @@
 #[async_trait]
 pub trait Trait: Environment::Trait + Send + Sync {
 	/// Registers a URI handler for `Scheme`.
-	async fn RegisterUriHandler(
+	async fn RegisterURIHandler(
 		&self,
 
 		Scheme:String,
@@ -41,14 +41,14 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	) -> Result<u32, Common::Enum>;
 
 	/// Removes the URI handler identified by `Handle`.
-	async fn UnregisterUriHandler(
+	async fn UnregisterURIHandler(
 		&self,
 
 		Handle:u32,
 	) -> Result<(), Common::Enum>;
 
 	/// Registers an external URI opener for the given schemes.
-	async fn RegisterExternalUriOpener(
+	async fn RegisterExternalURIOpener(
 		&self,
 
 		OpenerID:String,
@@ -63,7 +63,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	) -> Result<(), Common::Enum>;
 
 	/// Removes the external URI opener identified by `OpenerID`.
-	async fn UnregisterExternalUriOpener(
+	async fn UnregisterExternalURIOpener(
 		&self,
 
 		OpenerID:String,
@@ -79,7 +79,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	) -> Result<bool, Common::Enum>;
 
 	/// Resolves `URI` to an externally reachable URI.
-	async fn AsExternalUri(&self, URI:Url) -> Result<Url, Common::Enum>;
+	async fn AsExternalURI(&self, URI:Url) -> Result<Url, Common::Enum>;
 }
 
 use async_trait::async_trait;

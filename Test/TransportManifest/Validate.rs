@@ -5,6 +5,6 @@
 #[path = "Validate/Validate_Collections_Refuse_Duplicates.rs"]
 mod Validate_Collections_Refuse_Duplicates;
 
-/// The manifest check resolves every entry `ChannelId` to a channel row.
-#[path = "Validate/Validate_Manifest_Resolves_Channel_Ids.rs"]
-mod Validate_Manifest_Resolves_Channel_Ids;
+/// The manifest check resolves every entry `ChannelID` to a channel row.
+#[path = "Validate/Validate_Manifest_Resolves_Channel_IDs.rs"]
+mod Validate_Manifest_Resolves_Channel_IDs;

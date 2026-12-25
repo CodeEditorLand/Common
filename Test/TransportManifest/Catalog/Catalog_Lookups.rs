@@ -6,11 +6,11 @@
 fn Fn() {
 	let mut Filesystem = BaseChannel();
 
-	Filesystem.ID = ChannelId::New("localFilesystem");
+	Filesystem.ID = ChannelID::New("localFilesystem");
 
 	Filesystem.Wire = Wire::TauriIPC;
 
-	Filesystem.NumericId = 1002;
+	Filesystem.NumericID = 1002;
 
 	Filesystem.Kind = ChannelKind::Duplex;
 
@@ -32,20 +32,20 @@ fn Fn() {
 	assert!(Catalog.Entry("missing").is_none());
 
 	assert_eq!(
-		Catalog.Channel("configuration").map(|Each| Each.NumericId),
+		Catalog.Channel("configuration").map(|Each| Each.NumericID),
 		Some(1001)
 	);
 
 	assert!(Catalog.Channel("missing").is_none());
 
 	assert_eq!(
-		Catalog.ChannelByNumericId(1002).map(|Each| Each.ID.AsStr()),
+		Catalog.ChannelByNumericID(1002).map(|Each| Each.ID.AsStr()),
 		Some("localFilesystem")
 	);
 
-	assert!(Catalog.ChannelByNumericId(0).is_none());
+	assert!(Catalog.ChannelByNumericID(0).is_none());
 
-	assert!(Catalog.ChannelByNumericId(9999).is_none());
+	assert!(Catalog.ChannelByNumericID(9999).is_none());
 
 	assert_eq!(Catalog.EntriesByKind(Kind::Request).len(), 1);
 
@@ -71,7 +71,7 @@ fn Fn() {
 
 	assert_eq!(Catalog.EntriesByWire(Wire::TauriEvents).len(), 1);
 
-	assert_eq!(Catalog.EntriesByWire(Wire::GrpcNative).len(), 0);
+	assert_eq!(Catalog.EntriesByWire(Wire::gRPCNative).len(), 0);
 
 	assert_eq!(Catalog.EntriesForChannel("configuration").len(), 1);
 
@@ -109,7 +109,7 @@ use Common::{
 				BackpressureMode,
 				Cancellation,
 				Channel,
-				ChannelId,
+				ChannelID,
 				ChannelKind,
 				Direction,
 				EffectClaimRef,

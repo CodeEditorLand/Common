@@ -8,7 +8,7 @@
 //! - `Entry::Entry` names one callable, notifiable, emittable or channel row;
 //!   `Entry::Channel` names one transport channel and its methods, events,
 //!   cancellation, backpressure and reconnect policy.
-//! - `Entry::Wire` names the concrete carrier (`GrpcNative`, `GrpcWeb`,
+//! - `Entry::Wire` names the concrete carrier (`gRPCNative`, `gRPCWeb`,
 //!   `TauriIPC`, `TauriChannel`, `TauriEvents`, `WebSocket`, `ElectronIPC`,
 //!   `None`) and maps onto the existing `Transport::Type::Enum` through
 //!   `Wire::Type()`; no parallel transport-family enum is declared here.

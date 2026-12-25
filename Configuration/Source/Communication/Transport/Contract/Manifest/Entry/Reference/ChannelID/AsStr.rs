@@ -1,4 +1,4 @@
-//! # Transport::Manifest::Entry::Reference::ChannelId::AsStr: the channel name
+//! # Transport::Manifest::Entry::Reference::ChannelID::AsStr: the channel name
 
 impl super::Struct {
 	/// The channel name.

@@ -15,9 +15,9 @@
 //!   `OnDidChangeNotebookCellExecutionState`, `SearchInNotebooks`,
 //!   `ExecuteCells` and `CancelCells` are provided methods with honest
 //!   empty/absent defaults or `Common::Enum::NotImplemented`.
-//! - `MUST` return the canonical `Url` of an opened notebook and `Ok(false)`
+//! - `MUST` return the canonical `URL` of an opened notebook and `Ok(false)`
 //!   for a save that did not complete (mechanism: `Result`).
-//! - `MUST` identify a notebook by `Url` and a provider by the handle the
+//! - `MUST` identify a notebook by `URL` and a provider by the handle the
 //!   extension host assigned (mechanism: shared parameter types).
 //! - Refuses a failed notebook operation with `Common::Enum` (mechanism:
 //!   `Result`).
@@ -41,7 +41,7 @@ pub mod DTO;
 /// document lifecycle and notebook provider registration.
 #[async_trait]
 pub trait Trait: Environment::Trait + Send + Sync {
-	/// Opens a notebook document and returns its canonical `Url`.
+	/// Opens a notebook document and returns its canonical `URL`.
 	async fn OpenNotebookDocument(
 		&self,
 

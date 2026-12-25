@@ -7,7 +7,8 @@ pub struct Struct {
 	pub Name:String,
 
 	/// The owning schema id, or empty when the source carries no schema id.
-	pub SchemaId:String,
+	#[serde(rename = "SchemaId")]
+	pub SchemaID:String,
 
 	/// Which owner the shape comes from.
 	pub Source:ShapeSource::Enum,

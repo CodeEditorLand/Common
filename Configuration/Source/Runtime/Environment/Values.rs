@@ -52,7 +52,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	async fn GetAppHost(&self) -> Result<String, Common::Enum>;
 
 	/// Returns the application URI scheme.
-	async fn GetUriScheme(&self) -> Result<String, Common::Enum>;
+	async fn GetURIScheme(&self) -> Result<String, Common::Enum>;
 
 	/// Returns the clipboard's current text.
 	async fn GetClipboard(&self) -> Result<String, Common::Enum>;
@@ -67,7 +67,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	async fn GetRemoteName(&self) -> Result<Option<String>, Common::Enum>;
 
 	/// Returns the UI kind.
-	async fn GetUiKind(&self) -> Result<DTO::UiKind::Enum, Common::Enum>;
+	async fn GetUIKind(&self) -> Result<DTO::UIKind::Enum, Common::Enum>;
 
 	/// Returns the current log level.
 	async fn GetLogLevel(&self) -> Result<DTO::LogLevel::Enum, Common::Enum>;
@@ -82,7 +82,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	) -> Result<bool, Common::Enum>;
 
 	/// Resolves `URI` to an externally reachable URI.
-	async fn AsExternalUri(&self, URI:Url) -> Result<Url, Common::Enum>;
+	async fn AsExternalURI(&self, URI:Url) -> Result<Url, Common::Enum>;
 
 	/// Subscribes to `env.onDidChangeShell` for `ListenerHandle`.
 	async fn OnDidChangeShell(

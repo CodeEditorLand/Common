@@ -7,12 +7,12 @@
 //!   `Validate::Manifest` and refuses a malformed or duplicate-id manifest.
 //! - `Catalog::Entry(ID)` and `Catalog::Channel(ID)`: id lookup, `None` when
 //!   absent (mechanism: linear scan).
-//! - `Catalog::ChannelByNumericId(NumericId)`: non-zero numeric channel id
+//! - `Catalog::ChannelByNumericID(NumericID)`: non-zero numeric channel id
 //!   lookup, `None` when absent or zero.
 //! - `Catalog::EntriesByKind(Kind)`, `EntriesByOwner(Plane)`,
 //!   `EntriesByPriority(Priority::Enum)` and `EntriesByWire(Wire)`: filtered
 //!   entry lists in declaration order; `EntriesByWire` reads the primary
-//!   `Entry::Wire`, `EntriesForChannel(Channel)` reads `Entry::ChannelId`.
+//!   `Entry::Wire`, `EntriesForChannel(Channel)` reads `Entry::ChannelID`.
 //! - `Catalog::ChannelsByWire(Wire)` and `ChannelForMethod(Method)`: filtered
 //!   channel lists and the first channel whose `Methods` names `Method`.
 //! - `FindEntry::Fn(Entries, ID)` and `FindChannel::Fn(Channels, ID)`:

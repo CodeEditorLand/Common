@@ -4,7 +4,7 @@
 //!
 //! - `Fn(IncludePatternDTO, ExcludePatternDTO, MaxResults, UseIgnoreFiles,
 //!   FollowSymlinks) -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum,
-//!   Vec<Url>>`: builds an effect that calls
+//!   Vec<URL>>`: builds an effect that calls
 //!   `Provider::Trait::FindFilesInWorkSpace` and resolves to the matching file
 //!   URIs.
 //! - `MUST` clone `IncludePatternDTO` and `ExcludePatternDTO` on every
@@ -31,7 +31,7 @@
 /// * `FollowSymlinks`: Whether to follow symbolic links during the search.
 ///
 /// # Returns
-/// An `Action::Struct` that resolves with a `Vec<Url>` of the matching file
+/// An `Action::Struct` that resolves with a `Vec<URL>` of the matching file
 /// URIs.
 pub fn Fn(
 	IncludePatternDTO:Value,

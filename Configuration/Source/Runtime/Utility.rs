@@ -5,10 +5,10 @@
 //! - `URLSerializationHelper::serialize(URLInstance, SerializerInstance) ->
 //!   Result<S::Ok, S::Error>`: writes the URL's string form through
 //!   `Serializer::serialize_str`.
-//! - `URLSerializationHelper::deserialize(DeserializerInstance) -> Result<Url,
+//! - `URLSerializationHelper::deserialize(DeserializerInstance) -> Result<URL,
 //!   D::Error>`: reads a string and parses it as a `url::Url`.
 //! - Refuses a value that is not a string or not a parsable URL (mechanism:
-//!   `String::deserialize` and `Url::parse(...).map_err(...)`).
+//!   `String::deserialize` and `URL::parse(...).map_err(...)`).
 //!
 //! ## Limits
 //!

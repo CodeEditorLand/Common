@@ -8,7 +8,7 @@ pub(crate) fn Fn() -> Entry {
 
 	Row.Kind = Kind::ChannelCall;
 
-	Row.ChannelId = Some(ChannelId::New("configuration"));
+	Row.ChannelID = Some(ChannelID::New("configuration"));
 
 	Row.Transports = vec![Wire::TauriChannel];
 
@@ -24,7 +24,7 @@ use Common::{
 				BackpressureMode,
 				Cancellation,
 				Channel,
-				ChannelId,
+				ChannelID,
 				ChannelKind,
 				Direction,
 				EffectClaimRef,

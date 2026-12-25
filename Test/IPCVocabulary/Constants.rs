@@ -97,7 +97,7 @@ pub(crate) const Const:&[(&str, &str)] = &[
 
 	("Label_Get_Base", Store::Foundation::Vocabulary::IPC::Label_Get_Base),
 
-	("Label_Get_Uri", Store::Foundation::Vocabulary::IPC::Label_Get_Uri),
+	("Label_Get_Uri", Store::Foundation::Vocabulary::IPC::Label_Get_URI),
 
 	("Label_Get_Workspace", Store::Foundation::Vocabulary::IPC::Label_Get_Workspace),
 
@@ -245,9 +245,9 @@ pub(crate) const Const:&[(&str, &str)] = &[
 
 	("Encryption_Encrypt", Store::Foundation::Vocabulary::IPC::Encryption_Encrypt),
 
-	("Env_As_External_Uri", Store::Foundation::Vocabulary::IPC::Env_As_External_Uri),
+	("Env_As_External_Uri", Store::Foundation::Vocabulary::IPC::Env_As_External_URI),
 
-	("Env_Resolve_External_Uri", Store::Foundation::Vocabulary::IPC::Env_Resolve_External_Uri),
+	("Env_Resolve_External_Uri", Store::Foundation::Vocabulary::IPC::Env_Resolve_External_URI),
 
 	("Environment_Get", Store::Foundation::Vocabulary::IPC::Environment_Get),
 
@@ -351,87 +351,87 @@ pub(crate) const Const:&[(&str, &str)] = &[
 
 	("Languages_Get_All", Store::Foundation::Vocabulary::IPC::Languages_Get_All),
 
-	("Languages_Get_Encoded_Language_Id", Store::Foundation::Vocabulary::IPC::Languages_Get_Encoded_Language_Id),
+	("Languages_Get_Encoded_Language_Id", Store::Foundation::Vocabulary::IPC::Languages_Get_Encoded_Language_ID),
 
 	("Languages_Get_Languages", Store::Foundation::Vocabulary::IPC::Languages_Get_Languages),
 
-	("Local_Pty_Acknowledge_Data_Event", Store::Foundation::Vocabulary::IPC::Local_Pty_Acknowledge_Data_Event),
+	("Local_Pty_Acknowledge_Data_Event", Store::Foundation::Vocabulary::IPC::Local_PTY_Acknowledge_Data_Event),
 
-	("Local_Pty_Attach_To_Process", Store::Foundation::Vocabulary::IPC::Local_Pty_Attach_To_Process),
+	("Local_Pty_Attach_To_Process", Store::Foundation::Vocabulary::IPC::Local_PTY_Attach_To_Process),
 
-	("Local_Pty_Create_Process", Store::Foundation::Vocabulary::IPC::Local_Pty_Create_Process),
+	("Local_Pty_Create_Process", Store::Foundation::Vocabulary::IPC::Local_PTY_Create_Process),
 
-	("Local_Pty_Detach_From_Process", Store::Foundation::Vocabulary::IPC::Local_Pty_Detach_From_Process),
+	("Local_Pty_Detach_From_Process", Store::Foundation::Vocabulary::IPC::Local_PTY_Detach_From_Process),
 
-	("Local_Pty_Dispose", Store::Foundation::Vocabulary::IPC::Local_Pty_Dispose),
+	("Local_Pty_Dispose", Store::Foundation::Vocabulary::IPC::Local_PTY_Dispose),
 
-	("Local_Pty_Free_Port_Kill_Process", Store::Foundation::Vocabulary::IPC::Local_Pty_Free_Port_Kill_Process),
+	("Local_Pty_Free_Port_Kill_Process", Store::Foundation::Vocabulary::IPC::Local_PTY_Free_Port_Kill_Process),
 
-	("Local_Pty_Get_Backend_OS", Store::Foundation::Vocabulary::IPC::Local_Pty_Get_Backend_OS),
+	("Local_Pty_Get_Backend_OS", Store::Foundation::Vocabulary::IPC::Local_PTY_Get_Backend_OS),
 
-	("Local_Pty_Get_Default_System_Shell", Store::Foundation::Vocabulary::IPC::Local_Pty_Get_Default_System_Shell),
+	("Local_Pty_Get_Default_System_Shell", Store::Foundation::Vocabulary::IPC::Local_PTY_Get_Default_System_Shell),
 
-	("Local_Pty_Get_Environment", Store::Foundation::Vocabulary::IPC::Local_Pty_Get_Environment),
+	("Local_Pty_Get_Environment", Store::Foundation::Vocabulary::IPC::Local_PTY_Get_Environment),
 
-	("Local_Pty_Get_Latency", Store::Foundation::Vocabulary::IPC::Local_Pty_Get_Latency),
+	("Local_Pty_Get_Latency", Store::Foundation::Vocabulary::IPC::Local_PTY_Get_Latency),
 
-	("Local_Pty_Get_Performance_Marks", Store::Foundation::Vocabulary::IPC::Local_Pty_Get_Performance_Marks),
+	("Local_Pty_Get_Performance_Marks", Store::Foundation::Vocabulary::IPC::Local_PTY_Get_Performance_Marks),
 
-	("Local_Pty_Get_Profiles", Store::Foundation::Vocabulary::IPC::Local_Pty_Get_Profiles),
+	("Local_Pty_Get_Profiles", Store::Foundation::Vocabulary::IPC::Local_PTY_Get_Profiles),
 
-	("Local_Pty_Get_Revived_Pty_New_Id", Store::Foundation::Vocabulary::IPC::Local_Pty_Get_Revived_Pty_New_Id),
+	("Local_Pty_Get_Revived_Pty_New_Id", Store::Foundation::Vocabulary::IPC::Local_PTY_Get_Revived_PTY_New_ID),
 
-	("Local_Pty_Get_Terminal_Layout_Info", Store::Foundation::Vocabulary::IPC::Local_Pty_Get_Terminal_Layout_Info),
+	("Local_Pty_Get_Terminal_Layout_Info", Store::Foundation::Vocabulary::IPC::Local_PTY_Get_Terminal_Layout_Info),
 
-	("Local_Pty_Input", Store::Foundation::Vocabulary::IPC::Local_Pty_Input),
+	("Local_Pty_Input", Store::Foundation::Vocabulary::IPC::Local_PTY_Input),
 
-	("Local_Pty_Install_Auto_Reply", Store::Foundation::Vocabulary::IPC::Local_Pty_Install_Auto_Reply),
+	("Local_Pty_Install_Auto_Reply", Store::Foundation::Vocabulary::IPC::Local_PTY_Install_Auto_Reply),
 
-	("Local_Pty_List_Processes", Store::Foundation::Vocabulary::IPC::Local_Pty_List_Processes),
+	("Local_Pty_List_Processes", Store::Foundation::Vocabulary::IPC::Local_PTY_List_Processes),
 
-	("Local_Pty_Orphan_Question_Reply", Store::Foundation::Vocabulary::IPC::Local_Pty_Orphan_Question_Reply),
+	("Local_Pty_Orphan_Question_Reply", Store::Foundation::Vocabulary::IPC::Local_PTY_Orphan_Question_Reply),
 
-	("Local_Pty_Process_Binary", Store::Foundation::Vocabulary::IPC::Local_Pty_Process_Binary),
+	("Local_Pty_Process_Binary", Store::Foundation::Vocabulary::IPC::Local_PTY_Process_Binary),
 
-	("Local_Pty_Reduce_Connection_Grace_Time", Store::Foundation::Vocabulary::IPC::Local_Pty_Reduce_Connection_Grace_Time),
+	("Local_Pty_Reduce_Connection_Grace_Time", Store::Foundation::Vocabulary::IPC::Local_PTY_Reduce_Connection_Grace_Time),
 
-	("Local_Pty_Refresh_Property", Store::Foundation::Vocabulary::IPC::Local_Pty_Refresh_Property),
+	("Local_Pty_Refresh_Property", Store::Foundation::Vocabulary::IPC::Local_PTY_Refresh_Property),
 
-	("Local_Pty_Resize", Store::Foundation::Vocabulary::IPC::Local_Pty_Resize),
+	("Local_Pty_Resize", Store::Foundation::Vocabulary::IPC::Local_PTY_Resize),
 
-	("Local_Pty_Revive_Terminal_Processes", Store::Foundation::Vocabulary::IPC::Local_Pty_Revive_Terminal_Processes),
+	("Local_Pty_Revive_Terminal_Processes", Store::Foundation::Vocabulary::IPC::Local_PTY_Revive_Terminal_Processes),
 
-	("Local_Pty_Serialize_Terminal_State", Store::Foundation::Vocabulary::IPC::Local_Pty_Serialize_Terminal_State),
+	("Local_Pty_Serialize_Terminal_State", Store::Foundation::Vocabulary::IPC::Local_PTY_Serialize_Terminal_State),
 
-	("Local_Pty_Set_Active", Store::Foundation::Vocabulary::IPC::Local_Pty_Set_Active),
+	("Local_Pty_Set_Active", Store::Foundation::Vocabulary::IPC::Local_PTY_Set_Active),
 
-	("Local_Pty_Set_Cwd", Store::Foundation::Vocabulary::IPC::Local_Pty_Set_Cwd),
+	("Local_Pty_Set_Cwd", Store::Foundation::Vocabulary::IPC::Local_PTY_Set_Cwd),
 
-	("Local_Pty_Set_Interacted", Store::Foundation::Vocabulary::IPC::Local_Pty_Set_Interacted),
+	("Local_Pty_Set_Interacted", Store::Foundation::Vocabulary::IPC::Local_PTY_Set_Interacted),
 
-	("Local_Pty_Set_Shell_Integration_Active", Store::Foundation::Vocabulary::IPC::Local_Pty_Set_Shell_Integration_Active),
+	("Local_Pty_Set_Shell_Integration_Active", Store::Foundation::Vocabulary::IPC::Local_PTY_Set_Shell_Integration_Active),
 
-	("Local_Pty_Set_Terminal_Layout_Info", Store::Foundation::Vocabulary::IPC::Local_Pty_Set_Terminal_Layout_Info),
+	("Local_Pty_Set_Terminal_Layout_Info", Store::Foundation::Vocabulary::IPC::Local_PTY_Set_Terminal_Layout_Info),
 
-	("Local_Pty_Shell_Execution_End", Store::Foundation::Vocabulary::IPC::Local_Pty_Shell_Execution_End),
+	("Local_Pty_Shell_Execution_End", Store::Foundation::Vocabulary::IPC::Local_PTY_Shell_Execution_End),
 
-	("Local_Pty_Shell_Execution_Start", Store::Foundation::Vocabulary::IPC::Local_Pty_Shell_Execution_Start),
+	("Local_Pty_Shell_Execution_Start", Store::Foundation::Vocabulary::IPC::Local_PTY_Shell_Execution_Start),
 
-	("Local_Pty_Shutdown", Store::Foundation::Vocabulary::IPC::Local_Pty_Shutdown),
+	("Local_Pty_Shutdown", Store::Foundation::Vocabulary::IPC::Local_PTY_Shutdown),
 
-	("Local_Pty_Spawn", Store::Foundation::Vocabulary::IPC::Local_Pty_Spawn),
+	("Local_Pty_Spawn", Store::Foundation::Vocabulary::IPC::Local_PTY_Spawn),
 
-	("Local_Pty_Start", Store::Foundation::Vocabulary::IPC::Local_Pty_Start),
+	("Local_Pty_Start", Store::Foundation::Vocabulary::IPC::Local_PTY_Start),
 
-	("Local_Pty_Uninstall_All_Auto_Replies", Store::Foundation::Vocabulary::IPC::Local_Pty_Uninstall_All_Auto_Replies),
+	("Local_Pty_Uninstall_All_Auto_Replies", Store::Foundation::Vocabulary::IPC::Local_PTY_Uninstall_All_Auto_Replies),
 
-	("Local_Pty_Update_Icon", Store::Foundation::Vocabulary::IPC::Local_Pty_Update_Icon),
+	("Local_Pty_Update_Icon", Store::Foundation::Vocabulary::IPC::Local_PTY_Update_Icon),
 
-	("Local_Pty_Update_Property", Store::Foundation::Vocabulary::IPC::Local_Pty_Update_Property),
+	("Local_Pty_Update_Property", Store::Foundation::Vocabulary::IPC::Local_PTY_Update_Property),
 
-	("Local_Pty_Update_Title", Store::Foundation::Vocabulary::IPC::Local_Pty_Update_Title),
+	("Local_Pty_Update_Title", Store::Foundation::Vocabulary::IPC::Local_PTY_Update_Title),
 
-	("Local_Pty_Write", Store::Foundation::Vocabulary::IPC::Local_Pty_Write),
+	("Local_Pty_Write", Store::Foundation::Vocabulary::IPC::Local_PTY_Write),
 
 	("Log_Create_Logger", Store::Foundation::Vocabulary::IPC::Log_Create_Logger),
 
@@ -497,7 +497,7 @@ pub(crate) const Const:&[(&str, &str)] = &[
 
 	("Native_Host_Focus_Window", Store::Foundation::Vocabulary::IPC::Native_Host_Focus_Window),
 
-	("Native_Host_Get_Active_Window_Id", Store::Foundation::Vocabulary::IPC::Native_Host_Get_Active_Window_Id),
+	("Native_Host_Get_Active_Window_Id", Store::Foundation::Vocabulary::IPC::Native_Host_Get_Active_Window_ID),
 
 	("Native_Host_Get_Current_Thermal_State", Store::Foundation::Vocabulary::IPC::Native_Host_Get_Current_Thermal_State),
 
@@ -513,7 +513,7 @@ pub(crate) const Const:&[(&str, &str)] = &[
 
 	("Native_Host_Get_OS_Virtual_Machine_Hint", Store::Foundation::Vocabulary::IPC::Native_Host_Get_OS_Virtual_Machine_Hint),
 
-	("Native_Host_Get_Process_Id", Store::Foundation::Vocabulary::IPC::Native_Host_Get_Process_Id),
+	("Native_Host_Get_Process_Id", Store::Foundation::Vocabulary::IPC::Native_Host_Get_Process_ID),
 
 	("Native_Host_Get_System_Idle_State", Store::Foundation::Vocabulary::IPC::Native_Host_Get_System_Idle_State),
 
@@ -681,7 +681,7 @@ pub(crate) const Const:&[(&str, &str)] = &[
 
 	("Process_Get_Arch", Store::Foundation::Vocabulary::IPC::Process_Get_Arch),
 
-	("Process_Get_Cpu_Info", Store::Foundation::Vocabulary::IPC::Process_Get_Cpu_Info),
+	("Process_Get_Cpu_Info", Store::Foundation::Vocabulary::IPC::Process_Get_CPU_Info),
 
 	("Process_Get_Exec_Path", Store::Foundation::Vocabulary::IPC::Process_Get_Exec_Path),
 
@@ -779,9 +779,9 @@ pub(crate) const Const:&[(&str, &str)] = &[
 
 	("Update_Quit_And_Install", Store::Foundation::Vocabulary::IPC::Update_Quit_And_Install),
 
-	("Url_Open_External", Store::Foundation::Vocabulary::IPC::Url_Open_External),
+	("Url_Open_External", Store::Foundation::Vocabulary::IPC::URL_Open_External),
 
-	("Url_Register_External_Uri_Opener", Store::Foundation::Vocabulary::IPC::Url_Register_External_Uri_Opener),
+	("Url_Register_External_Uri_Opener", Store::Foundation::Vocabulary::IPC::URL_Register_External_URI_Opener),
 
 	("Window_Get_Active_Window_Count", Store::Foundation::Vocabulary::IPC::Window_Get_Active_Window_Count),
 

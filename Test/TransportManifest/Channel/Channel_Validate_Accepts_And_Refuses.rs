@@ -7,13 +7,13 @@ fn Fn() {
 
 	let mut Row = BaseChannel();
 
-	Row.ID = ChannelId::New(String::new());
+	Row.ID = ChannelID::New(String::new());
 
 	assert!(Row.Validate().is_err());
 
 	let mut Row = BaseChannel();
 
-	Row.ID = ChannelId::New("configuration channel");
+	Row.ID = ChannelID::New("configuration channel");
 
 	assert!(Row.Validate().is_err());
 
@@ -170,7 +170,7 @@ use Common::{
 				BackpressureMode,
 				Cancellation,
 				Channel,
-				ChannelId,
+				ChannelID,
 				ChannelKind,
 				Direction,
 				EffectClaimRef,

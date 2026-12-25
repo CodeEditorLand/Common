@@ -3,11 +3,11 @@
 /// A valid call-kind channel row.
 pub(crate) fn Fn() -> Channel {
 	Channel {
-		ID:ChannelId::New("configuration"),
+		ID:ChannelID::New("configuration"),
 
 		Wire:Wire::TauriChannel,
 
-		NumericId:1001,
+		NumericID:1001,
 
 		Kind:ChannelKind::Call,
 
@@ -40,7 +40,7 @@ use Common::{
 				BackpressureMode,
 				Cancellation,
 				Channel,
-				ChannelId,
+				ChannelID,
 				ChannelKind,
 				Direction,
 				EffectClaimRef,

@@ -7,4 +7,4 @@ pub mod Entry;
 pub mod Channel;
 
 /// Find a channel by its non-zero numeric id.
-pub mod ChannelByNumericId;
+pub mod ChannelByNumericID;

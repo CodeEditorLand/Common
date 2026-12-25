@@ -1,10 +1,10 @@
 //! # LanguageModel::DTO::Tool: MCP server definition, tool information and proxy DTOs
 
 /// A stdio MCP server definition.
-pub mod McpStdioServerDefinition;
+pub mod MCPStdioServerDefinition;
 
 /// An HTTP MCP server definition.
-pub mod McpHttpServerDefinition;
+pub mod MCPHTTPServerDefinition;
 
 /// Information about one registered tool (`lm.tools`).
 pub mod LanguageModelToolInformation;

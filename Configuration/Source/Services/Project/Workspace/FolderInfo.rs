@@ -3,7 +3,7 @@
 //! ## Contract
 //!
 //! - `Fn(URIToMatch) -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum,
-//!   Option<(Url, String, usize)>>`: builds an effect that calls
+//!   Option<(URL, String, usize)>>`: builds an effect that calls
 //!   `Provider::Trait::GetWorkSpaceFolderInfo` and resolves to the folder's
 //!   URL, name and index, or `None` when no open folder contains the URI.
 //! - `MUST` clone `URIToMatch` on every execution so the effect can be applied
@@ -23,12 +23,12 @@
 /// file.
 ///
 /// # Parameters
-/// * `URIToMatch`: The `Url` of the resource (e.g., a file) for which to find
+/// * `URIToMatch`: The `URL` of the resource (e.g., a file) for which to find
 ///   the containing workspace folder.
 ///
 /// # Returns
 /// An `Action::Struct` that resolves with an `Option` containing a tuple of the
-/// folder's `Url`, name, and index, or `None` if the URI is not within any
+/// folder's `URL`, name, and index, or `None` if the URI is not within any
 /// open workspace folder.
 pub fn Fn(
 	URIToMatch:Url,

@@ -1,4 +1,4 @@
-//! # LanguageModel::DTO::Tool::McpStdioServerDefinition: A stdio MCP server definition
+//! # LanguageModel::DTO::Tool::MCPStdioServerDefinition: A stdio MCP server definition
 
 /// A stdio MCP server definition.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]

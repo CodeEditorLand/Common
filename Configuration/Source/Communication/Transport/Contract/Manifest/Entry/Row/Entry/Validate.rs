@@ -23,8 +23,8 @@ impl super::Struct {
 			Claim.Validate()?;
 		}
 
-		if let Some(ChannelId) = &self.ChannelId {
-			CheckIdentifier::Fn("channel id", ChannelId.AsStr())?;
+		if let Some(ChannelID) = &self.ChannelID {
+			CheckIdentifier::Fn("channel id", ChannelID.AsStr())?;
 		}
 
 		self.Cancellation.Validate()?;

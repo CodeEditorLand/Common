@@ -62,7 +62,7 @@ fn json_contains_the_resolved_map() {
 		.collect();
 
 	let Parsed:serde_json::Value =
-		serde_json::from_str(&Json(&Env)).expect("valid JSON");
+		serde_json::from_str(&JSON(&Env)).expect("valid JSON");
 
 	assert_eq!(Parsed["__DEV__"], "false");
 
@@ -71,4 +71,4 @@ fn json_contains_the_resolved_map() {
 
 use std::{collections::HashMap, path::PathBuf};
 
-use super::{Json::Fn as Json, Resolve::Fn as Resolve, Table::Const as Table};
+use super::{JSON::Fn as JSON, Resolve::Fn as Resolve, Table::Const as Table};

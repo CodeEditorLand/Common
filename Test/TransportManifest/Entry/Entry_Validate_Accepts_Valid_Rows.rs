@@ -16,7 +16,7 @@ fn Fn() {
 		"MainThreadConfigurationShape",
 	));
 
-	Row.ChannelId = None;
+	Row.ChannelID = None;
 
 	Row.Shape = ShapeRef::None();
 
@@ -36,7 +36,7 @@ use Common::{
 				BackpressureMode,
 				Cancellation,
 				Channel,
-				ChannelId,
+				ChannelID,
 				ChannelKind,
 				Direction,
 				EffectClaimRef,

@@ -18,7 +18,7 @@ pub fn Fn(Env:&HashMap<String, String>) -> String {
 		.map(|Each| Each.trim())
 		.filter(|Each| !Each.is_empty());
 
-	let Id = match Supplied {
+	let ID = match Supplied {
 		Some(Each) => Each.to_string(),
 
 		None => {
@@ -37,7 +37,7 @@ pub fn Fn(Env:&HashMap<String, String>) -> String {
 	};
 
 	format!(
-		"{}-{Id}",
+		"{}-{ID}",
 		match Production {
 			true => "PRODUCTION",
 

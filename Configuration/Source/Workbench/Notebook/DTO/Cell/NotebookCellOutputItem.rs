@@ -5,7 +5,8 @@
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
 	/// The output item's MIME type.
-	pub Mime:String,
+	#[serde(rename = "mime")]
+	pub MIME:String,
 
 	/// The output item's data, base64-encoded when binary.
 	pub Value:String,

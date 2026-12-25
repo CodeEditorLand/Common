@@ -30,7 +30,7 @@ pub(crate) fn Fn() -> Entry {
 			"configuration:get",
 		)),
 
-		ChannelId:None,
+		ChannelID:None,
 
 		Cancellation:Cancellation::Operation("$cancel"),
 
@@ -38,7 +38,7 @@ pub(crate) fn Fn() -> Entry {
 
 		Owner:Plane::Tauri,
 
-		Transports:vec![Wire::TauriChannel, Wire::GrpcNative],
+		Transports:vec![Wire::TauriChannel, Wire::gRPCNative],
 	}
 }
 
@@ -51,7 +51,7 @@ use Common::{
 				BackpressureMode,
 				Cancellation,
 				Channel,
-				ChannelId,
+				ChannelID,
 				ChannelKind,
 				Direction,
 				EffectClaimRef,

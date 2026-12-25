@@ -13,7 +13,7 @@ pub struct Struct {
 /// Build a catalog after validating every row, id and channel reference.
 pub mod Build;
 
-/// Id lookups by entry, channel and numeric channel id.
+/// ID lookups by entry, channel and numeric channel id.
 pub mod Query;
 
 /// Filtered entry and channel lists.

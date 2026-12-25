@@ -3,7 +3,7 @@
 //! ## Contract
 //!
 //! - `Folder::WorkspaceFolder::Struct`: a typed workspace folder (`URI`,
-//!   `Name`, `Index`) replacing the legacy `(Url, String, usize)` tuple in new
+//!   `Name`, `Index`) replacing the legacy `(URL, String, usize)` tuple in new
 //!   call sites.
 //! - `Folder::WorkspaceFoldersChangeEvent::Struct`: the folders added and
 //!   removed by one `onDidChangeWorkspaceFolders` notification.

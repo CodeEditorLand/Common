@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Fn() -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, Vec<(Url,
+//! - `Fn() -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, Vec<(URL,
 //!   String, usize)>>`: builds an effect that calls
 //!   `Provider::Trait::GetWorkSpaceFoldersInfo` and resolves to each open
 //!   folder's URL, name and zero-based index.
@@ -19,7 +19,7 @@
 ///
 /// # Returns
 /// An `Action::Struct` that resolves with a `Vec` of tuples, where each tuple
-/// contains the folder's `Url`, its name as a `String`, and its zero-based
+/// contains the folder's `URL`, its name as a `String`, and its zero-based
 /// index.
 pub fn Fn() -> Action::Struct<
 	Arc<dyn Provider::Trait>,

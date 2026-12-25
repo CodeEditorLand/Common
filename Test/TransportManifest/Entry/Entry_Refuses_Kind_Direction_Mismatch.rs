@@ -25,7 +25,7 @@ fn Fn() {
 
 	let mut Row = ChannelEntry();
 
-	Row.ChannelId = None;
+	Row.ChannelID = None;
 
 	assert!(Row.Validate().is_err());
 
@@ -47,7 +47,7 @@ fn Fn() {
 
 	assert!(Row.Validate().is_err());
 
-	Row.ChannelId = Some(ChannelId::New("configuration"));
+	Row.ChannelID = Some(ChannelID::New("configuration"));
 
 	assert!(Row.Validate().is_ok());
 
@@ -69,7 +69,7 @@ use Common::{
 				BackpressureMode,
 				Cancellation,
 				Channel,
-				ChannelId,
+				ChannelID,
 				ChannelKind,
 				Direction,
 				EffectClaimRef,

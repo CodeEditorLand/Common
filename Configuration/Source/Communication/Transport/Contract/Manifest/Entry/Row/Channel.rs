@@ -4,14 +4,15 @@
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Struct {
 	/// Stable channel id.
-	pub ID:ChannelId::Struct,
+	pub ID:ChannelID::Struct,
 
 	/// The primary carrier.
 	pub Wire:Wire::Enum,
 
 	/// The numeric channel id used on the wire; zero when the carrier has no
 	/// numeric id.
-	pub NumericId:u32,
+	#[serde(rename = "NumericId")]
+	pub NumericID:u32,
 
 	/// What kind of channel this is.
 	pub Kind:ChannelKind::Enum,
@@ -52,6 +53,6 @@ use serde::{Deserialize, Serialize};
 
 use super::super::{
 	Policy::{Backpressure, Cancellation, Reconnect},
-	Reference::{ChannelId, HandlerRef, ProxyRef},
+	Reference::{ChannelID, HandlerRef, ProxyRef},
 	Vocabulary::{ChannelKind, Wire},
 };

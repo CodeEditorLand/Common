@@ -1,6 +1,6 @@
-//! # Common::Test::TransportManifest::Validate::Validate_Manifest_Resolves_Channel_Ids: The manifest check resolves every entry `ChannelId` to a channel row.
+//! # Common::Test::TransportManifest::Validate::Validate_Manifest_Resolves_Channel_IDs: The manifest check resolves every entry `ChannelID` to a channel row.
 
-/// The manifest check resolves every entry `ChannelId` to a channel row.
+/// The manifest check resolves every entry `ChannelID` to a channel row.
 #[test]
 fn Fn() {
 	let ChannelRow = BaseChannel();
@@ -17,7 +17,7 @@ fn Fn() {
 
 	let mut Unknown = ChannelEntry();
 
-	Unknown.ChannelId = Some(ChannelId::New("missing"));
+	Unknown.ChannelID = Some(ChannelID::New("missing"));
 
 	assert!(Validate::Manifest(&[Unknown], &[ChannelRow]).is_err());
 
@@ -33,7 +33,7 @@ use Common::{
 				BackpressureMode,
 				Cancellation,
 				Channel,
-				ChannelId,
+				ChannelID,
 				ChannelKind,
 				Direction,
 				EffectClaimRef,

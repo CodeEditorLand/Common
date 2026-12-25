@@ -10,7 +10,7 @@ pub mod Terminal;
 pub mod TreeView;
 
 /// URI handler and external-URI-opener contract.
-pub mod UriHandler;
+pub mod URIHandler;
 
 /// User interface dialogs, messages, quick pick, and input box.
 pub mod UserInterface;

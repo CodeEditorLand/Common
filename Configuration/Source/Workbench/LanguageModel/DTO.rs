@@ -8,8 +8,8 @@
 //!   `Chat::LanguageModelChatTool::Struct`,
 //!   `Chat::LanguageModelToolCall::Struct`,
 //!   `Chat::LanguageModelToolResult::Struct`,
-//!   `Tool::McpStdioServerDefinition::Struct` and
-//!   `Tool::McpHttpServerDefinition::Struct`: serializable shapes for the `lm`
+//!   `Tool::MCPStdioServerDefinition::Struct` and
+//!   `Tool::MCPHTTPServerDefinition::Struct`: serializable shapes for the `lm`
 //!   namespace, fields serialised `camelCase`.
 //! - `Tool::LanguageModelToolInformation::Struct`,
 //!   `Tool::LanguageModelToolDefinition::Struct` and

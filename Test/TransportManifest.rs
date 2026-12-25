@@ -14,7 +14,7 @@
 //!   backpressure and reconnect policies are refused.
 //! - `Validate_*` / `Catalog_*`: collection validation refuses duplicate ids
 //!   and duplicate non-zero numeric ids; the manifest check refuses an
-//!   unresolved `ChannelId`; `Catalog` lookups find rows by id, numeric id,
+//!   unresolved `ChannelID`; `Catalog` lookups find rows by id, numeric id,
 //!   kind, owner, priority, wire, channel and method.
 //! - `MUST` fail when a row is accepted despite violating the contract or when
 //!   a lookup returns a wrong or default row (mechanism:

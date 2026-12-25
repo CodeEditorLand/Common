@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `UiKind::Enum`: fixed discriminant enum mirroring VS Code's `UIKind`.
+//! - `UIKind::Enum`: fixed discriminant enum mirroring VS Code's `UIKind`.
 //! - `LogLevel::Enum`: fixed discriminant enum mirroring VS Code's
 //!   `LogLevel::Enum`.
 //! - `TelemetryConfiguration::Struct`: serializable telemetry state, fields
@@ -17,7 +17,7 @@
 //! - Does not validate or persist telemetry consent: the host owns it.
 
 /// The kind of UI the extension host runs in.
-pub mod UiKind;
+pub mod UIKind;
 
 /// The extension host log level.
 pub mod LogLevel;

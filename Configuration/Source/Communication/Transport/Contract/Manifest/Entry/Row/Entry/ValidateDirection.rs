@@ -1,7 +1,7 @@
 //! # Transport::Manifest::Entry::Row::Entry::ValidateDirection: Kind and Direction must agree
 
 impl super::Struct {
-	/// `Kind` and `Direction` (and `ChannelId` for channel rows) must agree.
+	/// `Kind` and `Direction` (and `ChannelID` for channel rows) must agree.
 	pub(super) fn ValidateDirection(&self) -> Result<(), String> {
 		match self.Kind {
 			Kind::Request | Kind::Notification => {
@@ -34,7 +34,7 @@ impl super::Struct {
 					));
 				}
 
-				if self.ChannelId.is_none() {
+				if self.ChannelID.is_none() {
 					return Err(format!(
 						"entry {}: ChannelCall requires a ChannelId",
 						self.ID
@@ -54,7 +54,7 @@ impl super::Struct {
 					));
 				}
 
-				if self.ChannelId.is_none() {
+				if self.ChannelID.is_none() {
 					return Err(format!(
 						"entry {}: ChannelEvent requires a ChannelId",
 						self.ID

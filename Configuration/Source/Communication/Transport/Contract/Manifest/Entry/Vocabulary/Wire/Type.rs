@@ -4,7 +4,7 @@ impl super::Enum {
 	/// The existing transport family this wire belongs to.
 	pub fn Type(&self) -> TransportType::Enum {
 		match self {
-			Self::GrpcNative | Self::GrpcWeb => TransportType::Enum::gRPC,
+			Self::gRPCNative | Self::gRPCWeb => TransportType::Enum::gRPC,
 
 			Self::TauriIPC
 			| Self::TauriChannel

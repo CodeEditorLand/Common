@@ -13,4 +13,4 @@ pub mod HandlerRef;
 pub mod EffectClaimRef;
 
 /// A channel identifier.
-pub mod ChannelId;
+pub mod ChannelID;

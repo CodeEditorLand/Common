@@ -6,8 +6,8 @@
 //!   `registerFileSystemProvider` surface: `RegisterFileSystemProvider`,
 //!   `UnregisterFileSystemProvider`, `ReadFile`, `WriteFile`, `Stat`,
 //!   `ReadDirectory`, `CreateDirectory`, `Delete`, `Rename` and `Copy`.
-//! - `MUST` address a provider resource by its `Url`, never by a local
-//!   `PathBuf`: a provider may serve a non-`file` scheme (mechanism: `Url`
+//! - `MUST` address a provider resource by its `URL`, never by a local
+//!   `PathBuf`: a provider may serve a non-`file` scheme (mechanism: `URL`
 //!   parameter type).
 //! - `MUST` return `DTO::Stat::Struct` metadata and the raw bytes for a read
 //!   (mechanism: return types).

@@ -2,12 +2,12 @@
 //!
 //! ## Contract
 //!
-//! - `GetWorkSpaceFoldersInfo() -> Result<Vec<(Url, String, usize)>,
+//! - `GetWorkSpaceFoldersInfo() -> Result<Vec<(URL, String, usize)>,
 //!   Common::Enum>`: every open folder as `(FolderURI, FolderName,
 //!   FolderIndex)`.
-//! - `GetWorkSpaceFolderInfo(URIToMatch) -> Result<Option<(Url, String,
+//! - `GetWorkSpaceFolderInfo(URIToMatch) -> Result<Option<(URL, String,
 //!   usize)>, Common::Enum>`: the open folder containing `URIToMatch`, or
-//!   `None`; the argument is a `Url`, not a path (mechanism: type).
+//!   `None`; the argument is a `URL`, not a path (mechanism: type).
 //! - `GetWorkSpaceName() -> Result<Option<String>, Common::Enum>`: the current
 //!   workspace's display name, or `None`.
 //! - `GetWorkSpaceConfigurationPath() -> Result<Option<PathBuf>,
@@ -18,7 +18,7 @@
 //! - `RequestWorkSpaceTrust(Options) -> Result<bool, Common::Enum>`: prompts
 //!   the user and returns their answer.
 //! - `FindFilesInWorkSpace(IncludePatternDTO, ExcludePatternDTO, MaxResults,
-//!   UseIgnoreFiles, FollowSymlinks) -> Result<Vec<Url>, Common::Enum>`: the
+//!   UseIgnoreFiles, FollowSymlinks) -> Result<Vec<URL>, Common::Enum>`: the
 //!   files matching the include and exclude globs.
 //! - `OpenFile(Path) -> Result<(), Common::Enum>`: asks the host to open a file
 //!   path in an editor.
@@ -459,7 +459,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	}
 
 	/// Registers a canonical-URI provider for `Scheme`.
-	async fn RegisterCanonicalUriProvider(
+	async fn RegisterCanonicalURIProvider(
 		&self,
 
 		Scheme:String,

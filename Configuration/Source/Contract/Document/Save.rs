@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(URI: Url) -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum,
+//! - `Fn(URI: URL) -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum,
 //!   bool>`: builds an effect that calls `Provider::Trait::SaveDocument(URI)`.
 //! - `MUST NOT` swallow a failure: the effect returns the provider's
 //!   `Result<bool, Common::Enum>` unchanged (mechanism: `Result`).
@@ -16,7 +16,7 @@
 /// specified URI.
 ///
 /// # Parameters
-/// * `URI`: The `Url` of the document to save.
+/// * `URI`: The `URL` of the document to save.
 ///
 /// # Returns
 /// An `Action::Struct` that resolves with a `bool` indicating whether the save

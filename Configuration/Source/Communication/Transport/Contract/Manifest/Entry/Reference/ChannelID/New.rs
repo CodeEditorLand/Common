@@ -1,4 +1,4 @@
-//! # Transport::Manifest::Entry::Reference::ChannelId::New: a channel id with the given name
+//! # Transport::Manifest::Entry::Reference::ChannelID::New: a channel id with the given name
 
 impl super::Struct {
 	/// A channel id with the given name.

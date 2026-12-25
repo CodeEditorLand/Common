@@ -31,7 +31,7 @@ pub struct Struct {
 
 	/// The channel this row belongs to, when any.
 	#[serde(skip_serializing_if = "Option::is_none")]
-	pub ChannelId:Option<ChannelId::Struct>,
+	pub ChannelID:Option<ChannelID::Struct>,
 
 	/// Cancellation policy.
 	pub Cancellation:Cancellation::Struct,
@@ -63,6 +63,6 @@ use crate::IPC::Channel::Priority;
 use super::super::{
 	Policy::{Backpressure, Cancellation, Reconnect},
 	Priority::Serde as PrioritySerde,
-	Reference::{ChannelId, EffectClaimRef, HandlerRef, ProxyRef, ShapeRef},
+	Reference::{ChannelID, EffectClaimRef, HandlerRef, ProxyRef, ShapeRef},
 	Vocabulary::{Direction, Kind, Plane, Wire},
 };

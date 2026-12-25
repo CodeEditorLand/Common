@@ -1,4 +1,4 @@
-//! # Build::Define::Json: Serialize `Resolve(Env)` as a JSON object for the TypeScript mirror
+//! # Build::Define::JSON: Serialize `Resolve(Env)` as a JSON object for the TypeScript mirror
 
 /// Serialize `Resolve::Fn(Env)` as a JSON object for the TypeScript mirror.
 pub fn Fn(Env:&HashMap<String, String>) -> String {

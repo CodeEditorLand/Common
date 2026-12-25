@@ -6,7 +6,7 @@ impl super::super::Struct {
 		self.Entries
 			.iter()
 			.filter(|Each| {
-				Each.ChannelId.as_ref().is_some_and(|ID| ID.AsStr() == Channel)
+				Each.ChannelID.as_ref().is_some_and(|ID| ID.AsStr() == Channel)
 			})
 			.collect()
 	}

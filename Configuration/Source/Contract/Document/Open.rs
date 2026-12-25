@@ -4,10 +4,10 @@
 //!
 //! - `Fn(URIComponentsDTO: Value, LanguageIdentifier: Option<String>, Content:
 //!   Option<String>) -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum,
-//!   Url>`: builds an effect that calls `Provider::Trait::OpenDocument` with
+//!   URL>`: builds an effect that calls `Provider::Trait::OpenDocument` with
 //!   all three arguments.
-//! - `MUST` return the canonical `Url` of the opened document (mechanism:
-//!   return type `Url` from `Provider::Trait::OpenDocument`).
+//! - `MUST` return the canonical `URL` of the opened document (mechanism:
+//!   return type `URL` from `Provider::Trait::OpenDocument`).
 //!
 //! ## Limits
 //!
@@ -28,7 +28,7 @@
 ///
 /// # Returns
 ///
-/// An `Action::Struct` that resolves with the canonical `Url` of the opened
+/// An `Action::Struct` that resolves with the canonical `URL` of the opened
 /// document. The effect propagates `Common::Enum` from `OpenDocument`.
 pub fn Fn(
 	URIComponentsDTO:Value,

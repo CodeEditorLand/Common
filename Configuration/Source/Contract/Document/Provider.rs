@@ -5,9 +5,9 @@
 //! - `Trait: Environment::Trait + Send + Sync` declares `OpenDocument`,
 //!   `SaveDocument`, `SaveDocumentAs`, `SaveAllDocuments` and
 //!   `ApplyDocumentChanges`; each returns `Result<_, Common::Enum>`.
-//! - `MUST` use the `Url` returned by `OpenDocument` as the document's key:
+//! - `MUST` use the `URL` returned by `OpenDocument` as the document's key:
 //!   `SaveDocument`, `SaveDocumentAs` and `ApplyDocumentChanges` accept that
-//!   `Url` (mechanism: shared `Url` parameter type).
+//!   `URL` (mechanism: shared `URL` parameter type).
 //! - `MUST NOT` hold a second copy of a document: the trait exposes no clone or
 //!   store operation (mechanism: surface).
 //! - `OnDidOpenDocument`, `OnDidCloseDocument`, `OnDidChangeDocument`,
@@ -47,7 +47,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	/// * `Content`: Optional initial content for a new, untitled document.
 	///
 	/// # Returns
-	/// A `Result` containing the canonical `Url` of the opened document.
+	/// A `Result` containing the canonical `URL` of the opened document.
 	///
 	/// # Errors
 	///

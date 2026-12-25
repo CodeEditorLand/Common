@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(URI: Url, NewVersionIdentifier: i64, ChangesDTOCollection: Value,
+//! - `Fn(URI: URL, NewVersionIdentifier: i64, ChangesDTOCollection: Value,
 //!   IsDirtyAfterChange: bool, IsUndoing: bool, IsRedoing: bool) ->
 //!   Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, ()>`: builds an
 //!   effect that calls `Provider::Trait::ApplyDocumentChanges` with all six
@@ -22,7 +22,7 @@
 /// for handling edits originating from the extension host.
 ///
 /// # Parameters
-/// * `URI`: The `Url` of the document to modify.
+/// * `URI`: The `URL` of the document to modify.
 /// * `NewVersionIdentifier`: The new version ID of the document after the
 ///   change is applied.
 /// * `ChangesDTOCollection`: A DTO representing the set of text changes to

@@ -1,4 +1,4 @@
-//! # Environment::Values::DTO::UiKind: The kind of UI the extension host runs in
+//! # Environment::Values::DTO::UIKind: The kind of UI the extension host runs in
 
 /// The kind of UI the extension host runs in.
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, Hash)]

@@ -2,11 +2,11 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(OriginalURI: Url, NewTargetURI: Option<Url>) -> Action::Struct<
-//!   Arc<dyn Provider::Trait>, Common::Enum, Option<Url>>`: builds an effect
+//! - `Fn(OriginalURI: URL, NewTargetURI: Option<URL>) -> Action::Struct<
+//!   Arc<dyn Provider::Trait>, Common::Enum, Option<URL>>`: builds an effect
 //!   that calls `Provider::Trait::SaveDocumentAs(OriginalURI, NewTargetURI)`.
 //! - `MUST` forward `NewTargetURI` unchanged: `None` asks the provider to
-//!   prompt rather than guessing a target (mechanism: `Option<Url>` parameter).
+//!   prompt rather than guessing a target (mechanism: `Option<URL>` parameter).
 //!
 //! ## Limits
 //!
@@ -18,13 +18,13 @@
 /// location.
 ///
 /// # Parameters
-/// * `OriginalURI`: The `Url` of the document to save.
-/// * `NewTargetURI`: An optional `Url` for the new save location. If `None`, a
+/// * `OriginalURI`: The `URL` of the document to save.
+/// * `NewTargetURI`: An optional `URL` for the new save location. If `None`, a
 ///   save dialog should be shown to the user.
 ///
 /// # Returns
-/// An `Action::Struct` that resolves with an `Option<Url>`, containing the
-/// final `Url` of the saved file or `None` if the operation was cancelled. The
+/// An `Action::Struct` that resolves with an `Option<URL>`, containing the
+/// final `URL` of the saved file or `None` if the operation was cancelled. The
 /// effect propagates `Common::Enum` from `SaveDocumentAs`.
 pub fn Fn(
 	OriginalURI:Url,

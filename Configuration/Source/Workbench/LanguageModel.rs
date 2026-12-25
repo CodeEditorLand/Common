@@ -5,7 +5,7 @@
 //! - `Trait: Environment::Trait + Send + Sync` declares the `lm` namespace
 //!   surface: `SelectChatModels`, `RegisterLanguageModelChatProvider`,
 //!   `RegisterTool`, `InvokeTool`, `ComputeEmbeddings`,
-//!   `RegisterEmbeddingsProvider` and `RegisterMcpServerDefinitionProvider`.
+//!   `RegisterEmbeddingsProvider` and `RegisterMCPServerDefinitionProvider`.
 //! - `RegisterLanguageModelProxyProvider`, `RegisterIgnoredFileProvider`,
 //!   `RegisterToolDefinition`, `IsFileIgnored`, `OnDidChangeChatModels` and
 //!   `OnDidChangeEmbeddingModels` are provided methods with honest defaults;
@@ -100,7 +100,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	) -> Result<(), Common::Enum>;
 
 	/// Registers an MCP server definition provider.
-	async fn RegisterMcpServerDefinitionProvider(
+	async fn RegisterMCPServerDefinitionProvider(
 		&self,
 
 		ProviderID:String,

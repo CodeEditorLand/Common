@@ -3,9 +3,9 @@
 /// Every wire maps to the existing transport family and round-trips by name.
 #[test]
 fn Fn() {
-	assert_eq!(Wire::GrpcNative.Type(), Type::Enum::gRPC);
+	assert_eq!(Wire::gRPCNative.Type(), Type::Enum::gRPC);
 
-	assert_eq!(Wire::GrpcWeb.Type(), Type::Enum::gRPC);
+	assert_eq!(Wire::gRPCWeb.Type(), Type::Enum::gRPC);
 
 	assert_eq!(Wire::TauriIPC.Type(), Type::Enum::IPC);
 
@@ -19,11 +19,11 @@ fn Fn() {
 
 	assert_eq!(Wire::None.Type(), Type::Enum::Unknown);
 
-	assert!(Wire::GrpcNative.IsGrpc());
+	assert!(Wire::gRPCNative.IsgRPC());
 
-	assert!(Wire::GrpcWeb.IsGrpc());
+	assert!(Wire::gRPCWeb.IsgRPC());
 
-	assert!(!Wire::TauriIPC.IsGrpc());
+	assert!(!Wire::TauriIPC.IsgRPC());
 
 	assert!(Wire::TauriIPC.IsTauri());
 
@@ -38,8 +38,8 @@ fn Fn() {
 	assert!(!Wire::None.IsConcrete());
 
 	for Variant in [
-		Wire::GrpcNative,
-		Wire::GrpcWeb,
+		Wire::gRPCNative,
+		Wire::gRPCWeb,
 		Wire::TauriIPC,
 		Wire::TauriChannel,
 		Wire::TauriEvents,
@@ -69,7 +69,7 @@ use Common::{
 				BackpressureMode,
 				Cancellation,
 				Channel,
-				ChannelId,
+				ChannelID,
 				ChannelKind,
 				Direction,
 				EffectClaimRef,

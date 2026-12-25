@@ -1,7 +1,7 @@
 //! # Transport::Manifest::Validate::Manifest: validate the complete manifest
 
 /// Validate the complete manifest: every entry and channel row, unique ids,
-/// and every entry `ChannelId` resolving to a channel row.
+/// and every entry `ChannelID` resolving to a channel row.
 pub fn Fn(Entries:&[Entry], Channels:&[Channel]) -> Result<(), String> {
 	super::Entries::Fn(Entries)?;
 
@@ -11,11 +11,11 @@ pub fn Fn(Entries:&[Entry], Channels:&[Channel]) -> Result<(), String> {
 		Channels.iter().map(|Each| Each.ID.AsStr()).collect();
 
 	for Entry in Entries {
-		if let Some(ChannelId) = &Entry.ChannelId {
-			if !Known.contains(ChannelId.AsStr()) {
+		if let Some(ChannelID) = &Entry.ChannelID {
+			if !Known.contains(ChannelID.AsStr()) {
 				return Err(format!(
 					"entry {}: ChannelId {} does not resolve to a Channel",
-					Entry.ID, ChannelId
+					Entry.ID, ChannelID
 				));
 			}
 		}

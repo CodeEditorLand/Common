@@ -6,7 +6,7 @@ impl super::Struct {
 		Self {
 			Name:String::new(),
 
-			SchemaId:String::new(),
+			SchemaID:String::new(),
 
 			Source:super::super::super::Vocabulary::ShapeSource::Enum::None,
 		}

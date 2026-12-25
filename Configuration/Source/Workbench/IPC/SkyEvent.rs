@@ -136,7 +136,7 @@ DefineSkyEvents! {
 
 	// Fired by `MainThreadEditors` when `setHtml` updates an inset.
 	// Payload: `{ handle, html }`.
-	EditorInsetSetHtml                            => "sky://editor/inset-set-html",
+	EditorInsetSetHTML                            => "sky://editor/inset-set-html",
 
 	// Fired by `MainThreadEditors` when `setOptions` updates an inset.
 	// Payload: `{ handle, options }`.

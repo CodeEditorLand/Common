@@ -1,4 +1,4 @@
-//! # Transport::Manifest::Entry::Reference::ChannelId: a channel identifier
+//! # Transport::Manifest::Entry::Reference::ChannelID: a channel identifier
 
 /// A channel identifier: the channel name a `Channel` row is keyed by.
 #[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]

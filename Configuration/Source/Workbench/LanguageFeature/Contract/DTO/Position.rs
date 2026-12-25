@@ -4,9 +4,9 @@
 //!
 //! - `Struct`: serializable zero-based `LineNumber` and `Column` position, with
 //!   camelCase wire keys.
-//! - `Coordinate::FromUtf16(Line, Column) -> Option<u32>`: convert a UTF-16
+//! - `Coordinate::FromUTF16(Line, Column) -> Option<u32>`: convert a UTF-16
 //!   code-unit column to a UTF-8 byte column.
-//! - `Coordinate::FromUtf8(Line, Column) -> Option<u32>`: convert a UTF-8 byte
+//! - `Coordinate::FromUTF8(Line, Column) -> Option<u32>`: convert a UTF-8 byte
 //!   column to a UTF-16 code-unit column.
 //! - Refuses a column inside a character or past the end of the line with
 //!   `None` (mechanism: `Option`/`match`); never clamps.
@@ -26,9 +26,9 @@ pub mod Coordinate {
 	//!
 	//! ## Contract
 	//!
-	//! - `FromUtf16(Line, Column) -> Option<u32>`: convert a UTF-16 code-unit
+	//! - `FromUTF16(Line, Column) -> Option<u32>`: convert a UTF-16 code-unit
 	//!   column to a UTF-8 byte column.
-	//! - `FromUtf8(Line, Column) -> Option<u32>`: convert a UTF-8 byte column
+	//! - `FromUTF8(Line, Column) -> Option<u32>`: convert a UTF-8 byte column
 	//!   to a UTF-16 code-unit column.
 	//! - Refuses a column inside a character or out of range with `None`
 	//!   (mechanism: `Option`/`match`); never clamps to the nearest boundary.
@@ -46,7 +46,7 @@ pub mod Coordinate {
 	///
 	/// Returns `None` when the column falls inside a character or past the end
 	/// of the line.
-	pub fn FromUtf16(Line:&str, Column:u32) -> Option<u32> {
+	pub fn FromUTF16(Line:&str, Column:u32) -> Option<u32> {
 		// The result is a `u32`; a line longer than that cannot be addressed.
 		if Line.len() > u32::MAX as usize {
 			return None;
@@ -80,7 +80,7 @@ pub mod Coordinate {
 	///
 	/// Returns `None` when the column is not a character boundary or is past
 	/// the end of the line.
-	pub fn FromUtf8(Line:&str, Column:u32) -> Option<u32> {
+	pub fn FromUTF8(Line:&str, Column:u32) -> Option<u32> {
 		// The result is a `u32`; a line longer than that cannot be addressed.
 		if Line.len() > u32::MAX as usize {
 			return None;
@@ -108,9 +108,9 @@ pub mod Coordinate {
 		#[test]
 		fn ASCIIIsIdentical() {
 			for Column in 0..=3 {
-				assert_eq!(FromUtf16("abc", Column), Some(Column));
+				assert_eq!(FromUTF16("abc", Column), Some(Column));
 
-				assert_eq!(FromUtf8("abc", Column), Some(Column));
+				assert_eq!(FromUTF8("abc", Column), Some(Column));
 			}
 		}
 
@@ -120,17 +120,17 @@ pub mod Coordinate {
 		fn AstralCharacterDiffers() {
 			let Line = "a😀b";
 
-			assert_eq!(FromUtf16(Line, 0), Some(0));
+			assert_eq!(FromUTF16(Line, 0), Some(0));
 
-			assert_eq!(FromUtf16(Line, 1), Some(1));
+			assert_eq!(FromUTF16(Line, 1), Some(1));
 
-			assert_eq!(FromUtf16(Line, 3), Some(5));
+			assert_eq!(FromUTF16(Line, 3), Some(5));
 
-			assert_eq!(FromUtf16(Line, 4), Some(6));
+			assert_eq!(FromUTF16(Line, 4), Some(6));
 
-			assert_eq!(FromUtf8(Line, 5), Some(3));
+			assert_eq!(FromUTF8(Line, 5), Some(3));
 
-			assert_eq!(FromUtf8(Line, 6), Some(4));
+			assert_eq!(FromUTF8(Line, 6), Some(4));
 		}
 
 		/// A column inside the surrogate pair, or inside the emoji's bytes, is
@@ -139,13 +139,13 @@ pub mod Coordinate {
 		fn InsideACharacterIsRefused() {
 			let Line = "a😀b";
 
-			assert_eq!(FromUtf16(Line, 2), None);
+			assert_eq!(FromUTF16(Line, 2), None);
 
-			assert_eq!(FromUtf8(Line, 2), None);
+			assert_eq!(FromUTF8(Line, 2), None);
 
-			assert_eq!(FromUtf8(Line, 3), None);
+			assert_eq!(FromUTF8(Line, 3), None);
 
-			assert_eq!(FromUtf8(Line, 4), None);
+			assert_eq!(FromUTF8(Line, 4), None);
 		}
 
 		/// A combining mark is its own character: the boundary between `e` and
@@ -154,36 +154,36 @@ pub mod Coordinate {
 		fn CombiningMarkHasItsOwnBoundary() {
 			let Line = "e\u{0301}x";
 
-			assert_eq!(FromUtf16(Line, 1), Some(1));
+			assert_eq!(FromUTF16(Line, 1), Some(1));
 
-			assert_eq!(FromUtf16(Line, 2), Some(3));
+			assert_eq!(FromUTF16(Line, 2), Some(3));
 
-			assert_eq!(FromUtf8(Line, 3), Some(2));
+			assert_eq!(FromUTF8(Line, 3), Some(2));
 		}
 
 		#[test]
 		fn EmptyLine() {
-			assert_eq!(FromUtf16("", 0), Some(0));
+			assert_eq!(FromUTF16("", 0), Some(0));
 
-			assert_eq!(FromUtf8("", 0), Some(0));
+			assert_eq!(FromUTF8("", 0), Some(0));
 
-			assert_eq!(FromUtf16("", 1), None);
+			assert_eq!(FromUTF16("", 1), None);
 
-			assert_eq!(FromUtf8("", 1), None);
+			assert_eq!(FromUTF8("", 1), None);
 		}
 
 		#[test]
 		fn OutOfRangeIsRefused() {
-			assert_eq!(FromUtf16("abc", 4), None);
+			assert_eq!(FromUTF16("abc", 4), None);
 
-			assert_eq!(FromUtf16("abc", u32::MAX), None);
+			assert_eq!(FromUTF16("abc", u32::MAX), None);
 
-			assert_eq!(FromUtf8("abc", 4), None);
+			assert_eq!(FromUTF8("abc", 4), None);
 
-			assert_eq!(FromUtf8("abc", u32::MAX), None);
+			assert_eq!(FromUTF8("abc", u32::MAX), None);
 		}
 
-		use super::{FromUtf8, FromUtf16};
+		use super::{FromUTF8, FromUTF16};
 	}
 }
 

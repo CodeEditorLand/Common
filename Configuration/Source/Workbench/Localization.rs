@@ -3,14 +3,14 @@
 //! ## Contract
 //!
 //! - `Trait: Environment::Trait + Send + Sync` declares the `l10n` namespace
-//!   surface: `GetBundle`, `Translate` and `GetUri`.
+//!   surface: `GetBundle`, `Translate` and `GetURI`.
 //! - `GetLocale`, `GetLocales`, `RegisterLocalizationBundle` and
 //!   `OnDidChangeLocale` are provided methods with honest empty defaults or
 //!   `Common::Enum::NotImplemented`.
 //! - `MUST` return the bundle contents as a JSON object keyed by message key
 //!   (mechanism: `Value` return of `GetBundle`).
 //! - `MUST` return `Ok(None)` for a bundle with no file URI (mechanism:
-//!   `GetUri` return type).
+//!   `GetURI` return type).
 //! - Refuses a failed localization operation with `Common::Enum` (mechanism:
 //!   `Result`).
 //!
@@ -58,7 +58,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	) -> Result<String, Common::Enum>;
 
 	/// Returns the URI of the bundle file for `BundleID`, or `None`.
-	async fn GetUri(
+	async fn GetURI(
 		&self,
 
 		BundleID:String,

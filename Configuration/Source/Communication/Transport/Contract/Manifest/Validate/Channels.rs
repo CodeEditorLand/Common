@@ -14,13 +14,13 @@ pub fn Fn(Channels:&[Channel]) -> Result<(), String> {
 			return Err(format!("duplicate channel id: {}", Channel.ID));
 		}
 
-		if Channel.NumericId != 0 {
+		if Channel.NumericID != 0 {
 			if let Some(Other) =
-				Numeric.insert(Channel.NumericId, Channel.ID.AsStr())
+				Numeric.insert(Channel.NumericID, Channel.ID.AsStr())
 			{
 				return Err(format!(
 					"duplicate numeric channel id {}: {} and {}",
-					Channel.NumericId, Other, Channel.ID
+					Channel.NumericID, Other, Channel.ID
 				));
 			}
 		}

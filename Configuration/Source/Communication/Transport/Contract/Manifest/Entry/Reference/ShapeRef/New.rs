@@ -5,11 +5,11 @@ impl super::Struct {
 	pub fn New(
 		Name:impl Into<String>,
 
-		SchemaId:impl Into<String>,
+		SchemaID:impl Into<String>,
 
 		Source:ShapeSource,
 	) -> Self {
-		Self { Name:Name.into(), SchemaId:SchemaId.into(), Source }
+		Self { Name:Name.into(), SchemaID:SchemaID.into(), Source }
 	}
 }
 

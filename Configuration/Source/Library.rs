@@ -97,7 +97,7 @@ pub use Services::{
 	Terminal,
 	Testing,
 	TreeView,
-	UriHandler,
+	URIHandler,
 	UserInterface,
 	Webview,
 	Window,

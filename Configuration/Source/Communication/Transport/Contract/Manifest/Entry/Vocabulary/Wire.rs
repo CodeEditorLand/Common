@@ -4,10 +4,12 @@
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub enum Enum {
 	/// Native gRPC over HTTP/2 (Node, Server, Cocoon, Worker).
-	GrpcNative,
+	#[serde(rename = "GrpcNative")]
+	gRPCNative,
 
 	/// gRPC-Web/Connect over HTTP (browser, Tauri WebView).
-	GrpcWeb,
+	#[serde(rename = "GrpcWeb")]
+	gRPCWeb,
 
 	/// Tauri IPC command invocation.
 	TauriIPC,
@@ -31,11 +33,14 @@ pub enum Enum {
 /// The wire's declared spelling.
 mod AsStr;
 
+/// The Rust variant spelling used by generated code.
+mod Rust;
+
 /// The existing transport family this wire belongs to.
 mod Type;
 
 /// Whether this is a gRPC wire.
-mod IsGrpc;
+mod IsgRPC;
 
 /// Whether this is a Tauri wire.
 mod IsTauri;

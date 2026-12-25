@@ -1,4 +1,4 @@
-//! # LanguageModel::DTO::Tool::McpHttpServerDefinition: An HTTP MCP server definition
+//! # LanguageModel::DTO::Tool::MCPHTTPServerDefinition: An HTTP MCP server definition
 
 /// An HTTP MCP server definition.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]

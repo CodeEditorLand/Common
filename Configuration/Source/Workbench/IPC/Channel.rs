@@ -775,7 +775,7 @@ DefineChannels! {
 
 	LanguageHandleInlineCompletionRejection       => "language:handleInlineCompletionRejection",
 
-	LanguageHandleInlineCompletionSetCurrentModelId => "language:handleInlineCompletionSetCurrentModelId",
+	LanguageHandleInlineCompletionSetCurrentModelID => "language:handleInlineCompletionSetCurrentModelId",
 
 	LanguageHandleInlineCompletionSetProviderOption => "language:handleInlineCompletionSetProviderOption",
 

@@ -7,8 +7,8 @@
 //!   Value) -> Result<(), Common::Enum>`,
 //!   `UnregisterCustomEditorProvider(&self, ViewType: String) -> Result<(),
 //!   Common::Enum>`, `OnSaveCustomDocument(&self, ViewType: String,
-//!   ResourceURI: Url) -> Result<(), Common::Enum>` and
-//!   `ResolveCustomEditor(&self, ViewType: String, ResourceURI: Url,
+//!   ResourceURI: URL) -> Result<(), Common::Enum>` and
+//!   `ResolveCustomEditor(&self, ViewType: String, ResourceURI: URL,
 //!   WebviewPanelHandle: String) -> Result<(), Common::Enum>`.
 //! - `MUST` key a provider and its callbacks by the `ViewType` it registered
 //!   with (mechanism: every method takes `ViewType: String`).
