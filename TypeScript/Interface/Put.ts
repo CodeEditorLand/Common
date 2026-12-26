@@ -14,7 +14,6 @@
  * - `unknown` erases the shape: the type neither requires a `Map` input nor promises a plain-object output.
  */
 export default interface Interface {
-
 	/**
 	 * The function converts a nested Map object into a nested plain JavaScript object.
 	 *

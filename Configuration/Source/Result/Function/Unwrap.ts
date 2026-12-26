@@ -10,9 +10,7 @@ import type AsyncOk from "../../EffectSmol/Type/AsyncOk.js";
 
 /** Returns `value`; throws an `Error` when the result is an `Err`. */
 export default <T>(result: AsyncOk<T> | AsyncErr<string>): T => {
-
 	if (!result.ok)
-
 		throw new Error(`unwrap() called on Err: ${result.error.type}`);
 
 	return result.value;
