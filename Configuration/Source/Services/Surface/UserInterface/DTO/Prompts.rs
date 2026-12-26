@@ -17,6 +17,6 @@ pub mod InputBox;
 #[path = "QuickPickItem.rs"]
 pub mod QuickPickItem;
 
-/// DTO for quick pick options (placeholder, matchOnDescription).
+/// DTO for quick pick options (placeholder, matchOnDescription, matchOnDetail).
 #[path = "QuickPick.rs"]
 pub mod QuickPick;

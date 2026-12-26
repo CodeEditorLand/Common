@@ -5,7 +5,7 @@
  *
  * ## Contract
  *
- * - `Get(Instance: { [key: string]: any }) -> Promise<Map<any, any>>`: default-exported call-signature interface.
+ * - `Get(Instance: { [key: string]: any }) -> Promise<Map<any, any> | string>`: default-exported call-signature interface; a `string` input resolves to that string unchanged.
  *
  * ## Limits
  *
@@ -20,7 +20,7 @@ export default interface Interface {
 	 * be any string, and the values can be of any type.
 	 *
 	 */
-	(Instance: { [key: string]: any }): Promise<Map<any, any>>;
+	(Instance: { [key: string]: any }): Promise<Map<any, any> | string>;
 }
 
 //# sourceMappingURL=Get.d.ts.map

@@ -13,8 +13,9 @@
 //!   OTLP gate, `Endpoint::Parse::Fn` the endpoint split, `TraceID::Fn` and
 //!   `Rand::Fn` the identifiers, `Now::Fn` the clock.
 //! - `Span::Fn` delegates emission to
-//!   `Console::Telemetry::Emit::Traces::Span_Gated::Fn`, so `Available` and
-//!   `Endpoint` are not on the current emit path.
+//!   `Console::Telemetry::Emit::Traces::Span_Gated::Fn`; it reads the
+//!   `Available` breaker flag before delegating, while `Endpoint` is not on the
+//!   current emit path.
 
 /// The circuit-breaker flag for the OTLP pipe.
 pub mod Available;

@@ -724,6 +724,10 @@ mod Test {
 	/// Every concrete `sky://` wire Mountain or Vine emits must be in the
 	/// registry; dynamic templates containing `{}` are skipped. A standalone
 	/// Common checkout has no siblings: `NotEvaluated`, never agreement.
+	///
+	/// Test-only files and directories (`Test`, `Tests`, `tests`) are skipped:
+	/// their fixture wires (`sky://test/...`, wildcard filters) are never
+	/// emitted by a production bridge.
 	#[test]
 	fn EveryMountainEmitWireIsInTheRegistry() {
 		let Roots = [
@@ -766,6 +770,17 @@ mod Test {
 						continue;
 					}
 
+					// Test fixtures name synthetic wires (`sky://test/...`,
+					// wildcard patterns) that no emitter ever sends.
+					if Path
+						.file_name()
+						.and_then(|Name| Name.to_str())
+						.is_some_and(|Name| {
+							matches!(Name, "Test" | "Tests" | "tests")
+						}) {
+						continue;
+					}
+
 					Stack.push(Path);
 
 					continue;
@@ -773,6 +788,13 @@ mod Test {
 
 				if Path.extension().and_then(|Each| Each.to_str()) != Some("rs")
 				{
+					continue;
+				}
+
+				// Test-only files carry fixture wires, not emitted wires.
+				if Path.file_stem().and_then(|Name| Name.to_str()).is_some_and(
+					|Name| matches!(Name, "Test" | "Tests" | "tests"),
+				) {
 					continue;
 				}
 

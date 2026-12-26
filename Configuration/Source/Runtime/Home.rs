@@ -4,7 +4,7 @@
 //!
 //! - `Root::Fn() -> &'static Path`: returns `env!("CARGO_MANIFEST_DIR")`.
 //! - `Source::Fn() -> PathBuf`: returns
-//!   `Root::Fn().join("Configuration").join("Source::Fn")`.
+//!   `Root::Fn().join("Configuration").join("Source")`.
 //!
 //! ## Limits
 //!

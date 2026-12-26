@@ -7,9 +7,10 @@
 //!
 //! ## Limits
 //!
-//! - Nothing in this crate reads or clears the flag: `Span::Fn` delegates to
-//!   `Console::Telemetry::Emit::Traces::Span_Gated::Fn`, so the breaker is not
-//!   currently enforced by the exporter.
+//! - `Span::Fn` reads the flag and refuses emission while it is `false`, but
+//!   nothing in this crate clears it: `Span::Fn` delegates delivery to
+//!   `Console::Telemetry::Emit::Traces::Span_Gated::Fn`, so only the exporter
+//!   that observes a failure can open the breaker.
 //! - Does not record why the pipe closed or when it would reopen.
 
 /// Whether the OTLP pipe is still considered reachable.

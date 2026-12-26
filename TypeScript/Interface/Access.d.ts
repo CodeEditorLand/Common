@@ -37,7 +37,7 @@ export default interface Interface {
 		KV: KVNamespace,
 
 		View: string,
-	): unknown;
+	): Promise<unknown>;
 }
 
 //# sourceMappingURL=Access.d.ts.map

@@ -5,13 +5,13 @@
  *
  * ## Contract
  *
- * - `Interface` (default export): `(Key: JsonWebKey["k"], Identifier: ReturnType<Crypto["randomUUID"]>, KV: KVNamespace, View: string) -> unknown`.
+ * - `Interface` (default export): `(Key: JsonWebKey["k"], Identifier: ReturnType<Crypto["randomUUID"]>, KV: KVNamespace, View: string) -> Promise<unknown>`.
  * - `MUST` be implemented by `TypeScript/Function/Access.ts` (mechanism: `satisfies Interface`).
  *
  * ## Limits
  *
  * - Declaration only: no runtime code; `TypeScript/Function/Access` owns the read, decrypt, and view selection.
- * - Return type `unknown` erases the accessed view's type; `Key` may be `undefined` (`JsonWebKey["k"]`); the type expresses no refusal.
+ * - The resolved value type `unknown` erases the accessed view's type; `Key` may be `undefined` (`JsonWebKey["k"]`); the type expresses no refusal (a failure resolves `undefined` instead of rejecting).
  */
 
 import type {
@@ -31,5 +31,5 @@ export default interface Interface {
 		KV: KVNamespace,
 
 		View: string,
-	): unknown;
+	): Promise<unknown>;
 }

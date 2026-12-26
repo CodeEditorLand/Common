@@ -3,15 +3,22 @@
 //! ## Contract
 //!
 //! - `Struct` holds the options for one input box: `Title`, `PlaceHolder`,
-//!   `Value`, `Prompt`, `IsPassword` and `IgnoreFocusOut`.
+//!   `Value`, `ValueSelection`, `Prompt`, `IsPassword` and `IgnoreFocusOut`.
 //! - `MUST` serialize the fields `camelCase` and omit every `Option` field that
 //!   is `None` (mechanism: `#[serde(rename_all = "camelCase")]` and
 //!   `#[serde(skip_serializing_if = "Option::is_none")]`).
+//! - `ValueSelection` carries the optional `[start, end]` character-offset pair
+//!   that preselects a range of `Value` when the box opens (VS Code
+//!   `InputBoxOptions.valueSelection`); it serialises as a two-number JSON
+//!   array under `valueSelection` and refuses a non-pair or negative offset
+//!   (mechanism: `Option<(u32, u32)>`).
 //!
 //! ## Limits
 //!
 //! - Does not validate the input: the UI provider owns validation.
 //! - Does not mask the field itself: `IsPassword` is a flag the host reads.
+//! - Does not clamp `ValueSelection` to the length of `Value`: the provider
+//!   owns the text and decides how an out-of-range selection is presented.
 
 /// All options for one user input box.
 #[derive(Serialize, Deserialize, Debug, Clone, Default)]
@@ -29,6 +36,11 @@ pub struct Struct {
 	#[serde(skip_serializing_if = "Option::is_none")]
 	pub Value:Option<String>,
 
+	/// The initial selection range `[start, end]` (character offsets inside
+	/// `Value`), or `None` when the box opens without a selection.
+	#[serde(skip_serializing_if = "Option::is_none")]
+	pub ValueSelection:Option<(u32, u32)>,
+
 	/// A descriptive prompt message shown to the user.
 	#[serde(skip_serializing_if = "Option::is_none")]
 	pub Prompt:Option<String>,
@@ -40,6 +52,99 @@ pub struct Struct {
 	/// If `true`, the input box will not close when it loses focus.
 	#[serde(skip_serializing_if = "Option::is_none")]
 	pub IgnoreFocusOut:Option<bool>,
+}
+
+/// Wire-shape tests for the input-box options.
+#[cfg(test)]
+mod Test {
+	/// Every option serialises under its camelCase wire name, and
+	/// `ValueSelection` is a two-number array.
+	#[test]
+	fn AllOptionsSerializeCamelCase() {
+		let Options = Struct {
+			Title:Some("Name".to_string()),
+
+			PlaceHolder:Some("Type a name".to_string()),
+
+			Value:Some("hello".to_string()),
+
+			ValueSelection:Some((2, 5)),
+
+			Prompt:Some("Pick a name".to_string()),
+
+			IsPassword:Some(true),
+
+			IgnoreFocusOut:Some(true),
+		};
+
+		let Json = serde_json::to_value(&Options).expect("serialise");
+
+		assert_eq!(Json["title"], "Name");
+
+		assert_eq!(Json["placeHolder"], "Type a name");
+
+		assert_eq!(Json["value"], "hello");
+
+		assert_eq!(Json["valueSelection"], serde_json::json!([2, 5]));
+
+		assert_eq!(Json["prompt"], "Pick a name");
+
+		assert_eq!(Json["isPassword"], true);
+
+		assert_eq!(Json["ignoreFocusOut"], true);
+
+		assert_eq!(Json.as_object().expect("object").len(), 7);
+	}
+
+	/// A default box serialises to `{}`: every option is omitted while `None`.
+	#[test]
+	fn NoneOptionsAreOmitted() {
+		let Json =
+			serde_json::to_string(&Struct::default()).expect("serialise");
+
+		assert_eq!(Json, "{}");
+	}
+
+	/// The wire `valueSelection` pair round-trips into the tuple field.
+	#[test]
+	fn ValueSelectionRoundTrips() {
+		let Decoded:Struct =
+			serde_json::from_str(r#"{"value":"hello","valueSelection":[2,5]}"#)
+				.expect("deserialise");
+
+		assert_eq!(Decoded.Value.as_deref(), Some("hello"));
+
+		assert_eq!(Decoded.ValueSelection, Some((2, 5)));
+	}
+
+	/// An absent `valueSelection` stays `None`: the field is optional.
+	#[test]
+	fn AbsentValueSelectionStaysNone() {
+		let Decoded:Struct =
+			serde_json::from_str(r#"{"value":"hello"}"#).expect("deserialise");
+
+		assert_eq!(Decoded.ValueSelection, None);
+	}
+
+	/// `valueSelection` is an ordered pair: a non-array, a wrong-length array
+	/// or a negative/fractional offset is refused rather than coerced.
+	#[test]
+	fn MalformedValueSelectionIsRefused() {
+		for Bad in [
+			r#"{"valueSelection":"2,5"}"#,
+			r#"{"valueSelection":[2]}"#,
+			r#"{"valueSelection":[2,5,7]}"#,
+			r#"{"valueSelection":[-1,5]}"#,
+			r#"{"valueSelection":[2,5.5]}"#,
+		] {
+			assert!(
+				serde_json::from_str::<Struct>(Bad).is_err(),
+				"expected refusal for {Bad}"
+			);
+		}
+	}
+
+	use super::Struct;
 }
 
 use serde::{Deserialize, Serialize};

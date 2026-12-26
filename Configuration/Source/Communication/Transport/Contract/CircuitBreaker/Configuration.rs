@@ -20,12 +20,12 @@ pub struct Struct {
 	/// Number of consecutive failures before the circuit opens.
 	pub FailureThreshold:u32,
 
-	/// Duration to wait before transitioning to half-open (not consulted
-	/// by the breaker's current state machine).
+	/// Duration to wait before transitioning to half-open: an open circuit
+	/// admits probe requests once this has elapsed since it opened.
 	pub ResetTimeout:Duration,
 
-	/// Successful requests in half-open state required to close the
-	/// circuit (not consulted by the breaker's current state machine).
+	/// Successful probe requests in half-open state required to close the
+	/// circuit.
 	pub SuccessThreshold:u32,
 }
 

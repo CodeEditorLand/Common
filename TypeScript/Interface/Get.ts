@@ -5,13 +5,14 @@
  *
  * ## Contract
  *
- * - `Get(Instance: { [key: string]: any }) -> Promise<Map<any, any>>`: default-exported call-signature interface.
+ * - `Get(Instance: { [key: string]: any }) -> Promise<Map<any, any> | string>`: default-exported call-signature interface.
  * - `MUST` be implemented by `TypeScript/Function/Get.ts` (mechanism: `satisfies Interface`).
+ * - `MUST` return a `string` input unchanged; only non-string inputs produce a `Map` (mechanism: the `typeof Instance === "string"` guard in `Function/Get`).
  *
  * ## Limits
  *
  * - Declaration only: no runtime code; `TypeScript/Function/Get` owns the conversion.
- * - Does not state refusal rules or value types (`any` keys and values); arrays and primitives are not excluded by the type.
+ * - Does not state refusal rules or value types (`any` keys and values); arrays and primitives are not excluded by the input type, and the `Map` branch does not express nested `Map` values.
  */
 export default interface Interface {
 	/**
@@ -21,5 +22,5 @@ export default interface Interface {
 	 * be any string, and the values can be of any type.
 	 *
 	 */
-	(Instance: { [key: string]: any }): Promise<Map<any, any>>;
+	(Instance: { [key: string]: any }): Promise<Map<any, any> | string>;
 }
