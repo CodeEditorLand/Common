@@ -9,7 +9,6 @@
 /// `Common::Enum::NotImplemented`; an unlisted channel or method returns
 /// `Common::Enum::IPCError` from `Declared::Fn`.
 pub fn Fn(Channel:&str, Method:&str) -> Result<Value, Common::Enum> {
-
 	super::Declared::Fn(Channel, Method)?;
 
 	Err(Common::Enum::NotImplemented {

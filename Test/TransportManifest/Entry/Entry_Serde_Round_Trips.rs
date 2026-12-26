@@ -3,7 +3,6 @@
 /// The full entry row round-trips through serde with the declared spellings.
 #[test]
 fn Fn() {
-
 	let Original = BaseEntry();
 
 	let Text = serde_json::to_string(&Original).expect("serialize");

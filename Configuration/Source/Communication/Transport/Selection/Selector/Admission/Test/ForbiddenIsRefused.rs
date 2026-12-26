@@ -3,16 +3,13 @@
 /// A transport forbidden by policy is refused.
 #[test]
 fn Fn() {
-
 	let mut Constraints = Constraints::Struct::default();
 
 	Constraints.ForbiddenTransports.push(Type::Enum::IPC);
 
 	let Context = Native::Fn(
 		Requirement::Struct::default(),
-
 		Constraints,
-
 		vec![Type::Enum::IPC, Type::Enum::gRPC],
 	);
 
@@ -23,7 +20,6 @@ use super::{
 	super::{Decide::Fn as Decide, Enum},
 	Support::Native,
 };
-
 use crate::Transport::{
 	Environment::{Constraints, Requirement},
 	Type,

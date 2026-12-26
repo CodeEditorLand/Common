@@ -1,7 +1,6 @@
 //! # Transport::Registry::GetHealthStatus: Struct method
 
 impl Struct {
-
 	/// Gets health status (connected/not connected) for all transports.
 	pub fn GetHealthStatus(&self) -> HashMap<String, bool> {
 		let mut Status = HashMap::new();

@@ -27,7 +27,6 @@
 /// Transport performance metrics.
 #[derive(Debug, Clone, Default)]
 pub struct Struct {
-
 	/// Total number of requests sent (including retries).
 	pub RequestsTotal:u64,
 

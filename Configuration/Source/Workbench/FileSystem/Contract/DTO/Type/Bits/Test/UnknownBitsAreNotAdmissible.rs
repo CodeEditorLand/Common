@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	assert!(!Struct::New(128).IsAdmissible());
 
 	assert!(!Struct::New(File | 128).IsAdmissible());

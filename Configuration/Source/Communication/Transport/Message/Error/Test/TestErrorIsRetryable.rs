@@ -3,7 +3,6 @@
 /// Retryability delegates to the error code.
 #[test]
 fn Fn() {
-
 	assert!(Struct::Connection("Connection failed").IsRetryable());
 
 	assert!(!Struct::InvalidRequest("Bad params").IsRetryable());

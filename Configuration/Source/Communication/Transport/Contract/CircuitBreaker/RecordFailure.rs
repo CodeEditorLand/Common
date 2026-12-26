@@ -1,7 +1,6 @@
 //! # Transport::CircuitBreaker::RecordFailure: records a failed request, potentially opening the circuit
 
 impl super::Struct {
-
 	/// Records a failed request, potentially opening the circuit; a failure in
 	/// half-open reopens it and restarts `ResetTimeout`.
 	pub fn RecordFailure(&mut self) {

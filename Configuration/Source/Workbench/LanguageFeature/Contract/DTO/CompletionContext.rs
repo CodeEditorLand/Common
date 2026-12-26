@@ -21,7 +21,6 @@
 #[derive(Serialize, Deserialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
-
 	/// The kind of trigger that initiated the completion request.
 	pub TriggerKind:TriggerKind::Enum,
 

@@ -3,7 +3,6 @@
 /// How a Windows shell row's path is anchored.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Enum {
-
 	/// `%SystemRoot%`.
 	SystemRoot,
 

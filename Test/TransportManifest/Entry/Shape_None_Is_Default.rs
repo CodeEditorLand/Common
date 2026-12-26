@@ -4,7 +4,6 @@
 /// with a name is refused.
 #[test]
 fn Fn() {
-
 	assert_eq!(ShapeRef::default(), ShapeRef::None());
 
 	assert!(ShapeRef::None().Validate().is_ok());

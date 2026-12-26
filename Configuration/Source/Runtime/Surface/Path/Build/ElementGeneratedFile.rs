@@ -4,12 +4,9 @@
 /// `Configuration/Generated/Water/<Surface>.rs` for Mountain and
 /// `Configuration/Generated/<Surface>.rs` for Cocoon/Vine.
 pub fn Fn(Element:&str, Surface:&str) -> String {
-
 	format!(
 		"{}/{}.rs",
-
 		super::super::Roots::ElementGeneratedRoot::Fn(Element),
-
 		Surface
 	)
 }

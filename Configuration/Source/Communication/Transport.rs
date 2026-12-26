@@ -28,9 +28,6 @@ pub mod Selection;
 pub mod Time;
 
 pub use Message::{Config, Context, Error, Request, Response, Type};
-
 pub use Contract::{CircuitBreaker, Manifest, Retry, Strategy};
-
 pub use Selection::{Environment, Registry, Selector};
-
 pub use Time::{Correlation, Timestamp};

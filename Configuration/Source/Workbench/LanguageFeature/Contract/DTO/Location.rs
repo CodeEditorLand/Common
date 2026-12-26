@@ -16,7 +16,6 @@
 #[derive(Serialize, Deserialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
-
 	/// The URI of the resource.
 	#[serde(with = "URLSerializationHelper")]
 	pub URI:Url,
@@ -26,9 +25,7 @@ pub struct Struct {
 }
 
 use serde::{Deserialize, Serialize};
-
 use url::Url;
 
 use super::Range;
-
 use crate::Utility::URLSerializationHelper;

@@ -4,7 +4,6 @@
 /// is not. A one-character or non-hex flags field is rejected.
 #[test]
 fn Fn() {
-
 	assert!(
 		Parse::Fn(&format!("00-{Trace}-{Span}-03")).expect("parse").Sampled
 	);

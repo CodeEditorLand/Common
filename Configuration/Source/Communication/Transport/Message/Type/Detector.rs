@@ -16,7 +16,6 @@
 
 /// Transport type detector.
 pub trait Trait: Send + Sync {
-
 	/// Detects the best available transport for the current environment.
 	fn DetectBestTransport(&self) -> Enum;
 

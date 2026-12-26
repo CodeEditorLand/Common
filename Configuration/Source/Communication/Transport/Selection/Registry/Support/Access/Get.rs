@@ -1,7 +1,6 @@
 //! # Transport::Registry::Get: Struct method
 
 impl Struct {
-
 	/// Gets a specific transport by name.
 	pub fn Get(&self, Name:&str) -> Option<Arc<dyn StrategyTrait>> {
 		self.Transports.get(Name).cloned()

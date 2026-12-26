@@ -3,7 +3,6 @@
 /// The concrete carrier a manifest row can use.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub enum Enum {
-
 	/// Native gRPC over HTTP/2 (Node, Server, Cocoon, Worker).
 	#[serde(rename = "GrpcNative")]
 	gRPCNative,

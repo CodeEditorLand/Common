@@ -2,12 +2,10 @@
 
 /// Resolve the canonical `__INCREMENT__` value for one environment.
 pub fn Fn(Env:&HashMap<String, String>) -> String {
-
 	if let Some(Resolved) = Env
 		.get("__INCREMENT__")
 		.map(|Each| Each.trim())
 		.filter(|Each| !Each.is_empty())
-
 	{
 		return Resolved.to_string();
 	}
@@ -40,7 +38,6 @@ pub fn Fn(Env:&HashMap<String, String>) -> String {
 
 	format!(
 		"{}-{ID}",
-
 		match Production {
 			true => "PRODUCTION",
 

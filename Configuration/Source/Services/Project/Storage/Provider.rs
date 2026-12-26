@@ -51,7 +51,6 @@
 /// state from workspace-specific state.
 #[async_trait]
 pub trait Trait: Environment::Trait + Send + Sync {
-
 	/// Retrieves a value from storage for a given key and scope.
 	///
 	/// # Parameters
@@ -305,9 +304,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 }
 
 use async_trait::async_trait;
-
 use serde_json::Value;
 
 use super::DTO;
-
 use crate::{Environment, Error::Common};

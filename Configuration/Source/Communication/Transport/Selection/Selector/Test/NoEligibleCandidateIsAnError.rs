@@ -3,7 +3,6 @@
 /// Every candidate refused is an error, not a silent default.
 #[test]
 fn Fn() {
-
 	let mut Constraints = Constraints::Struct::default();
 
 	Constraints.ForbiddenTransports.extend([Type::Enum::IPC, Type::Enum::gRPC]);
@@ -13,14 +12,11 @@ fn Fn() {
 			.SelectBest(
 				&Context::Struct::New(
 					Info::Struct::New(Platform::Enum::MacOS, false, true, None),
-
 					Requirement::Struct::default(),
-
 					Constraints,
 				)
 				.WithAvailableTransports(vec![
 					Type::Enum::IPC,
-
 					Type::Enum::gRPC
 				])
 			)
@@ -29,7 +25,6 @@ fn Fn() {
 }
 
 use super::super::Struct;
-
 use crate::Transport::{
 	Context,
 	Environment::{Constraints, Info, Platform, Requirement},

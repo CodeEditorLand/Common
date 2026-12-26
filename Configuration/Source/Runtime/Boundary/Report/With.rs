@@ -8,7 +8,6 @@
 /// Returns an error when `Cargo.toml` or `README.md` is unreadable or a source
 /// file cannot be read or scanned.
 pub fn Fn(Root:&Path, Silent_Scan:bool) -> Result<Summary::Struct, String> {
-
 	let Configuration = Root.join("Configuration");
 
 	let mut Summary = Summary::Struct::default();
@@ -17,7 +16,6 @@ pub fn Fn(Root:&Path, Silent_Scan:bool) -> Result<Summary::Struct, String> {
 
 	super::super::Files::Rust_Files::Fn(
 		&Configuration.join("Source"),
-
 		&mut Files,
 	);
 
@@ -37,7 +35,6 @@ pub fn Fn(Root:&Path, Silent_Scan:bool) -> Result<Summary::Struct, String> {
 		if std::fs::canonicalize(Path)
 			.ok()
 			.is_some_and(|Item| Some(&Item) == Own.as_ref())
-
 		{
 			continue;
 		}
@@ -67,7 +64,6 @@ pub fn Fn(Root:&Path, Silent_Scan:bool) -> Result<Summary::Struct, String> {
 			.ok()
 			.and_then(|Rest| Rest.to_str())
 			.is_some_and(|Rest| Rest.starts_with("Source"))
-
 		{
 			for (Line, Text) in super::super::Scan::Facades_Of::Fn(&Text) {
 				Summary
@@ -90,17 +86,13 @@ pub fn Fn(Root:&Path, Silent_Scan:bool) -> Result<Summary::Struct, String> {
 
 	super::super::Files::Named_Files::Fn(
 		&Configuration,
-
 		&["Keys.json", "Keys.rs"],
-
 		&mut Research,
 	);
 
 	super::super::Files::Named_Files::Fn(
 		&Root.join("Source"),
-
 		&["Keys.json", "Keys.rs"],
-
 		&mut Research,
 	);
 

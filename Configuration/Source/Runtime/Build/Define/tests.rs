@@ -5,7 +5,6 @@
 /// checkout has no Wind sibling: that is `NotEvaluated`, never agreement.
 #[test]
 fn DefineMirrorAgrees() {
-
 	let At = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
 		.join("../Wind/Source/Configuration/Defines.ts");
 
@@ -27,14 +26,12 @@ fn DefineMirrorAgrees() {
 
 	assert_eq!(
 		Text.lines().filter(|Line| Line.starts_with("\t\tDefine: ")).count(),
-
 		Table.len()
 	);
 }
 
 #[test]
 fn resolve_returns_every_provider_owned_literal() {
-
 	let Env:HashMap<String, String> =
 		[("NODE_ENV", "development"), ("Render", "false")]
 			.into_iter()
@@ -49,7 +46,6 @@ fn resolve_returns_every_provider_owned_literal() {
 
 	assert!(Rows.contains(&(
 		"import.meta.env.Render".to_string(),
-
 		"\"false\"".to_string()
 	)));
 
@@ -60,7 +56,6 @@ fn resolve_returns_every_provider_owned_literal() {
 
 #[test]
 fn json_contains_the_resolved_map() {
-
 	let Env:HashMap<String, String> = [("NODE_ENV", "production")]
 		.into_iter()
 		.map(|(Key, Value)| (Key.to_string(), Value.to_string()))

@@ -2,7 +2,6 @@
 
 /// Surface id from a manual source file path.
 pub fn Fn(File:&str) -> Option<&str> {
-
 	super::FromTree::Fn(super::super::Roots::SourceRoot::Const, File, false)
 }
 

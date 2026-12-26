@@ -1,7 +1,6 @@
 //! # IPC::Channel::Priority::Priority: Echo scheduler lane for a channel
 
 impl Enum {
-
 	/// Echo scheduler lane for this channel: `High` for direct user action,
 	/// `Low` for background work, `Normal` otherwise.
 	pub fn Priority(&self) -> Lane {

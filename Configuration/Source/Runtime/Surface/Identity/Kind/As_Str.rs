@@ -6,7 +6,6 @@
 //!   each surface family.
 
 impl Enum {
-
 	/// Stable lowercase label for reports.
 	pub fn As_Str(self) -> &'static str {
 		match self {

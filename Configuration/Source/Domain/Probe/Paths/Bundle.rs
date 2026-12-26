@@ -19,11 +19,8 @@
 /// Executable-parent-relative bundled extension roots.
 pub const Table:&[&str] = &[
 	"extensions",
-
 	"../Resources/extensions",
-
 	"../Resources/app/extensions",
-
 	// Canonical bundle layout: tauri.conf.json maps Sky's
 	// Static/Application/extensions into
 	// Contents/Resources/Static/Application/extensions.

@@ -18,7 +18,6 @@
 pub fn Fn(
 	ItemDTO:Value,
 ) -> Action::Struct<Arc<dyn Registry::Trait>, Common::Enum, Option<Value>> {
-
 	Action::Struct::New(Arc::new(move |Registry:Arc<dyn Registry::Trait>| {
 		let ItemDTOClone = ItemDTO.clone();
 

@@ -21,7 +21,6 @@
 /// One config entry row reflected from Mountain's `tauri.conf.json`.
 #[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct Row {
-
 	/// The dotted path of the entry (e.g. `identifier`, `bundle.icon[0]`).
 	pub Key:String,
 

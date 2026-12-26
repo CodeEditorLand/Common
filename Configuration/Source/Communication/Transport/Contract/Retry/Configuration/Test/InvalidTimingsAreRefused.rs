@@ -4,7 +4,6 @@
 /// and a maximum delay below the base delay.
 #[test]
 fn Fn() {
-
 	assert!(Struct::default().Validate().is_ok());
 
 	assert!(

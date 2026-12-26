@@ -3,7 +3,6 @@
 /// 64 calls produce more than 60 distinct identifiers.
 #[test]
 fn Fn() {
-
 	let mut Seen = std::collections::HashSet::new();
 
 	for _ in 0..64 {

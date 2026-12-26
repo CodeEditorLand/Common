@@ -3,12 +3,9 @@
 /// `Failure` sets the error and clears the success flag.
 #[test]
 fn Fn() {
-
 	let Response = Struct::Failure(
 		"req-456".to_string(),
-
 		Error::Struct::New(ConnectionFailed, "Connection timeout"),
-
 		None,
 	);
 
@@ -22,5 +19,4 @@ fn Fn() {
 }
 
 use super::super::{Error, Struct};
-
 use crate::Transport::Strategy::Code::Enum::ConnectionFailed;

@@ -2,7 +2,6 @@
 
 /// Reads telemetry configuration from environment variables at runtime.
 pub fn Fn() -> super::Struct {
-
 	super::Struct {
 		Capture:super::ReadBool::Fn("Capture", false),
 

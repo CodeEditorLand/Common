@@ -2,7 +2,6 @@
 
 /// Tile id for `Surface` under `Element`: `<Element>/<Surface>`.
 pub fn Fn(Element:&str, Surface:&str) -> String {
-
 	format!("{Element}/{Surface}")
 }
 

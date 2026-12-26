@@ -59,23 +59,14 @@ pub mod Scan;
 pub mod Compare;
 
 pub(crate) use Compare::{
-
 	Aliased::Fn as CompareAliased,
-
 	AliasedSource::Fn as CompareAliasedSource,
-
 	Drift::Struct as Drift,
-
 	Fn as Compare,
-
 	Outcome::Enum as Outcome,
-
 	Source::Fn as CompareSource,
 };
-
 pub(crate) use Scan::{
-
 	Entries::Fn as ScrapeTypeScriptEntries,
-
 	Wires::Fn as ScrapeTypeScriptWires,
 };

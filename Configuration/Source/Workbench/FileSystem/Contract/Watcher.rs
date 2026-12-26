@@ -22,7 +22,6 @@
 /// filesystem watchers.
 #[async_trait]
 pub trait Trait: Environment::Trait + Send + Sync {
-
 	/// Registers a new watcher.
 	///
 	/// `Handle` is a caller-supplied identifier (e.g. `"watcher:7"`) that must

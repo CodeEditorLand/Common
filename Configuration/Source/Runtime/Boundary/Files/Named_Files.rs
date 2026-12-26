@@ -2,7 +2,6 @@
 
 /// Collects files under `Dir` whose file name is one of `Names`.
 pub fn Fn(Dir:&Path, Names:&[&str], Out:&mut Vec<String>) {
-
 	let Ok(Entries) = std::fs::read_dir(Dir) else {
 		return;
 	};

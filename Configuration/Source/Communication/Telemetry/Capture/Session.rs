@@ -20,19 +20,14 @@
 /// Emitted as `land:<tier>:session:start` with `pid`, `os`, and `arch`
 /// attributes. Called once during boot by `Initialize::Fn`.
 pub fn Fn() {
-
 	Capture::Event::Fn(
 		&format!(
 			"land:{}:session:start",
-
 			Client::TierStatic.get().map(|T| T.AsStr()).unwrap_or("common")
 		),
-
 		Some(vec![
 			("pid", format!("{}", std::process::id()).as_str()),
-
 			("os", std::env::consts::OS),
-
 			("arch", std::env::consts::ARCH),
 		]),
 	);

@@ -3,9 +3,7 @@
 /// Home-relative application-support roots gated on a Land segment.
 pub const Const:&[&str] = &[
 	super::MacAppSupport::Const,
-
 	super::XdgConfig::Const,
-
 	super::XdgData::Const,
 ];
 

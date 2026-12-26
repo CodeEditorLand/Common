@@ -44,7 +44,6 @@ pub mod AliasedSource;
 /// duplicate property on either side is reported as a mismatch rather than
 /// silently collapsed.
 pub(crate) fn Fn(Mirror:&Path, Expected:&[(String, String)]) -> Outcome::Enum {
-
 	Aliased::Fn(Mirror, Expected, &[])
 }
 

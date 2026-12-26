@@ -3,7 +3,6 @@
 /// Each elementary value maps to its named variant.
 #[test]
 fn Fn() {
-
 	assert_eq!(Struct::New(Unknown).ToEnum(), Some(Enum::Unknown));
 
 	assert_eq!(Struct::New(File).ToEnum(), Some(Enum::File));
@@ -20,5 +19,4 @@ use super::super::{
 	SymbolicLink::Const as SymbolicLink,
 	Unknown::Const as Unknown,
 };
-
 use crate::FileSystem::DTO::Type::Enum;

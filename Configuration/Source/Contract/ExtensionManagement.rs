@@ -27,7 +27,6 @@
 /// parse, and provide information about installed extensions.
 #[async_trait]
 pub trait Trait: Environment::Trait + Send + Sync {
-
 	/// Scans the predefined extension directories, parses the `package.json`
 	/// for each found extension, and populates the internal state with the
 	/// results.
@@ -184,7 +183,6 @@ pub trait Trait: Environment::Trait + Send + Sync {
 }
 
 use async_trait::async_trait;
-
 use serde_json::Value;
 
 use crate::{Environment, Error::Common};

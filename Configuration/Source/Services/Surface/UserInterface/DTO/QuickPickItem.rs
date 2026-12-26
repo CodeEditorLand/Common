@@ -18,7 +18,6 @@
 #[derive(Serialize, Deserialize, Debug, Clone, Default)]
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
-
 	/// The primary text label for the item.
 	pub Label:String,
 

@@ -2,18 +2,12 @@
 
 #[test]
 fn Fn() {
-
 	for Surface in [
 		"VSCodeAPI/workspace/openTextDocument",
-
 		"ExtHostRPC/MainThreadCommandsShape",
-
 		"ExtHostRPC/MainThreadCommandsShape/$executeCommand",
-
 		"MainThreadRPC/MainThreadCommandsShape/$executeCommand",
-
 		"Node/fs",
-
 		"VSCode/vs/workbench/Foo/bar",
 	] {
 		let Source = PathBuild::SourceFile::Fn(Surface);
@@ -40,7 +34,6 @@ fn Fn() {
 
 			assert_eq!(
 				Extract::FromElementGenerated::Fn(Element, &Element_Generated),
-
 				Some(Surface)
 			);
 
@@ -52,7 +45,6 @@ fn Fn() {
 
 	assert_eq!(
 		Extract::FromRest::Fn(&PathBuild::RestFile::Fn("AgentDirectories")),
-
 		Some("AgentDirectories")
 	);
 }

@@ -1,7 +1,6 @@
 //! # FileSystem::DTO::Type::Bits::Record::Read::IsDirectory: whether the entry is a directory
 
 impl super::super::Struct {
-
 	/// Whether the entry is a directory.
 	pub fn IsDirectory(&self) -> bool {
 		self.Contains(Directory) && !self.Contains(File)

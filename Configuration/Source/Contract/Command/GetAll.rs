@@ -18,9 +18,7 @@
 ///
 /// Propagates the host's `Common::Enum` when `GetAllCommands` fails.
 pub fn Fn()
-
 -> Action::Struct<Arc<dyn Executor::Trait>, Common::Enum, Vec<String>> {
-
 	Action::Struct::New(Arc::new(move |Capability:Arc<dyn Executor::Trait>| {
 		Box::pin(async move { Capability.GetAllCommands().await })
 	}))
@@ -29,5 +27,4 @@ pub fn Fn()
 use std::sync::Arc;
 
 use super::Executor;
-
 use crate::{Effect::Action, Error::Common};

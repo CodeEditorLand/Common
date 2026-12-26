@@ -1,7 +1,6 @@
 //! # Transport::Manifest::Lookup::Record::Build::New: build a catalog after validating every row, id and channel reference
 
 impl super::super::Struct {
-
 	/// Build a catalog after validating every row, id and channel reference.
 	///
 	/// # Errors

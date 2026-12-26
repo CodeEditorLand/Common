@@ -3,7 +3,6 @@
 /// A channel's backpressure policy.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Struct {
-
 	/// The policy mode.
 	pub Mode:BackpressureMode::Enum,
 

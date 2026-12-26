@@ -2,15 +2,12 @@
 
 /// Parse the `DebugServer` variable into a `Mode`, defaulting to `Off`.
 pub fn Fn() -> Enum {
-
 	match std::env::var(super::super::Constants::Variable::Const)
 		.ok()
 		.as_deref()
 		.map(str::trim)
-
 	{
 		None | Some("") | Some("0") | Some("false") | Some("off")
-
 		| Some("no") => Enum::Off,
 
 		Some(Value) => {

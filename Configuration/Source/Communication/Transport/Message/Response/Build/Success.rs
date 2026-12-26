@@ -1,7 +1,6 @@
 //! # Transport::Response::Success: Struct method
 
 impl Struct {
-
 	/// Creates a new successful response with the given correlation ID and
 	/// payload.
 	pub fn Success(
@@ -35,5 +34,4 @@ use crate::Transport::{
 	Timestamp,
 	Timestamp::Generator::Trait as _,
 };
-
 use super::super::{Error, Struct};

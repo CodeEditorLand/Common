@@ -20,7 +20,6 @@
 #[derive(Serialize, Deserialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
-
 	/// The handle of the provider that owns this resource.
 	pub ProviderHandle:u32,
 
@@ -37,5 +36,4 @@ pub struct Struct {
 }
 
 use serde::{Deserialize, Serialize};
-
 use serde_json::Value;

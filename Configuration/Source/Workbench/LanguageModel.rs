@@ -41,7 +41,6 @@ pub mod DTO;
 /// selection, tool invocation, embeddings and MCP server definitions.
 #[async_trait]
 pub trait Trait: Environment::Trait + Send + Sync {
-
 	/// Selects chat models matching the opaque `Selector` value.
 	async fn SelectChatModels(
 		&self,
@@ -174,9 +173,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 	) -> Result<
 		Vec<DTO::Tool::LanguageModelToolInformation::Struct>,
-
 		Common::Enum,
-
 	> {
 		Ok(Vec::new())
 	}
@@ -223,9 +220,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 }
 
 use async_trait::async_trait;
-
 use serde_json::Value;
-
 use url::Url;
 
 use crate::{Environment, Error::Common};

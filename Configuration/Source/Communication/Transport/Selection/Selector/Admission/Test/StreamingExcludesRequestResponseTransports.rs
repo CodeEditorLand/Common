@@ -4,16 +4,13 @@
 /// score.
 #[test]
 fn Fn() {
-
 	let mut Requirement = Requirement::Struct::default();
 
 	Requirement.StreamingRequired = true;
 
 	let Context = Native::Fn(
 		Requirement,
-
 		Constraints::Struct::default(),
-
 		vec![Type::Enum::IPC, Type::Enum::gRPC],
 	);
 
@@ -26,7 +23,6 @@ use super::{
 	super::{Decide::Fn as Decide, Enum},
 	Support::Native,
 };
-
 use crate::Transport::{
 	Environment::{Constraints, Requirement},
 	Type,

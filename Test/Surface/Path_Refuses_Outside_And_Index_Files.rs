@@ -2,16 +2,13 @@
 
 #[test]
 fn Fn() {
-
 	assert_eq!(
 		Extract::FromGenerated::Fn("Configuration/Generated/Water/Module.rs"),
-
 		None
 	);
 
 	assert_eq!(
 		Extract::FromGenerated::Fn("Configuration/Generated/Water/Matrix.rs"),
-
 		None
 	);
 
@@ -19,29 +16,24 @@ fn Fn() {
 		Extract::FromGenerated::Fn(
 			"Configuration/Generated/Water/ILanguageFeaturesService.rs"
 		),
-
 		None
 	);
 
 	assert_eq!(
 		Extract::FromOverride::Fn("Configuration/Override/Water/Module.rs"),
-
 		None
 	);
 
 	assert_eq!(
 		Extract::FromElementGenerated::Fn(
 			"Cocoon",
-
 			"Configuration/Generated/Module.rs"
 		),
-
 		None
 	);
 
 	assert_eq!(
 		Extract::FromSource::Fn("Configuration/Source/Module.rs"),
-
 		Some("Module")
 	);
 
@@ -51,13 +43,11 @@ fn Fn() {
 
 	assert_eq!(
 		Extract::FromGenerated::Fn("Configuration/Generated/Water/.rs"),
-
 		None
 	);
 
 	assert_eq!(
 		Extract::FromRest::Fn("Configuration/Generated/Rest/Foo.txt"),
-
 		None
 	);
 

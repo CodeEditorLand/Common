@@ -5,7 +5,6 @@
 /// successful probes; a failure in half-open reopens it.
 #[test]
 fn Fn() {
-
 	let mut Breaker = Breaker::New(Struct {
 		FailureThreshold:2,
 

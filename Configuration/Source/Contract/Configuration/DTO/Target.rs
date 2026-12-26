@@ -36,7 +36,6 @@ pub mod Mapping;
 /// internally); `Mapping` owns the checked translation.
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum Enum {
-
 	/// Target the user settings file for the local machine.
 	UserLocal = 1,
 

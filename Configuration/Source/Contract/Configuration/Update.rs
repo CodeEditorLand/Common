@@ -54,7 +54,6 @@ pub fn Fn(
 
 	ScopeToLanguage:Option<bool>,
 ) -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, ()> {
-
 	Action::Struct::New(Arc::new(move |Capability:Arc<dyn Provider::Trait>| {
 		let KeyClone = Key.clone();
 
@@ -66,9 +65,7 @@ pub fn Fn(
 			Capability
 				.UpdateConfigurationValue(
 					KeyClone,
-
 					ValueToSetClone,
-
 					{
 						let Eliminated:Target::Enum =
 							serde_json::from_value(Value::from(TargetAsU32))
@@ -78,7 +75,6 @@ pub fn Fn(
 
 										Reason:format!(
 											"Failed to parse Target::Enum from u32 {}: {}",
-
 											TargetAsU32, Error
 										),
 									}
@@ -86,7 +82,6 @@ pub fn Fn(
 
 						Eliminated
 					},
-
 					{
 						let Eliminated:Overrides::Struct =
 							serde_json::from_value(OverridesValueClone)
@@ -97,7 +92,6 @@ pub fn Fn(
 
 										Reason:format!(
 											"Failed to parse Overrides::Struct: {}",
-
 											Error
 										),
 									}
@@ -105,7 +99,6 @@ pub fn Fn(
 
 						Eliminated
 					},
-
 					ScopeToLanguage,
 				)
 				.await
@@ -121,5 +114,4 @@ use super::{
 	DTO::{Overrides, Target},
 	Provider,
 };
-
 use crate::{Effect::Action, Error::Common};

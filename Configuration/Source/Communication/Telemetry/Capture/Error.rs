@@ -21,14 +21,11 @@
 ///   `"parse_failure"`).
 /// * `Message` - A human-readable error description.
 pub fn Fn(Tag:&str, Message:&str) {
-
 	Capture::Event::Fn(
 		&format!(
 			"land:{}:error",
-
 			Client::TierStatic.get().map(|T| T.AsStr()).unwrap_or("common")
 		),
-
 		Some(vec![("error_tag", Tag), ("error_message", Message)]),
 	);
 }

@@ -24,7 +24,6 @@
 pub fn Fn(
 	URI:Url,
 ) -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, bool> {
-
 	Action::Struct::New(Arc::new(move |Capability:Arc<dyn Provider::Trait>| {
 		let URIClone = URI.clone();
 
@@ -37,5 +36,4 @@ use std::sync::Arc;
 use url::Url;
 
 use super::Provider;
-
 use crate::{Effect::Action, Error::Common};
