@@ -19,7 +19,9 @@
 //! - `Session::BrowserTab::Struct`, `Session::QuickPickSession::Struct` and
 //!   `Session::InputBoxSession::Struct`: serializable shapes for the proposed
 //!   browser-tab surface and the live quick-pick / input-box controller
-//!   sessions.
+//!   sessions. `InputBoxSession::Struct` carries the additive optional
+//!   `ValueSelection` (`[start, end]`) and `Busy` live-controller fields,
+//!   omitted while `None`.
 //! - `Link::LinkPresentationStatus::Struct`,
 //!   `Link::LinkPresentationData::Struct`,
 //!   `Link::LinkPresentationRule::Struct`, `Share::ShareProvider::Struct`,
