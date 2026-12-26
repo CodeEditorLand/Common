@@ -334,7 +334,9 @@ mod Test {
 	impl Trait for RecordingProvider {
 		async fn SetDiagnostics(
 			&self,
+
 			_Owner:String,
+
 			_EntriesDTOValue:Value,
 		) -> Result<(), Common::Enum> {
 			Ok(())
@@ -342,6 +344,7 @@ mod Test {
 
 		async fn ClearDiagnostics(
 			&self,
+
 			_Owner:String,
 		) -> Result<(), Common::Enum> {
 			Ok(())
@@ -349,6 +352,7 @@ mod Test {
 
 		async fn GetAllDiagnostics(
 			&self,
+
 			ResourceURIFilterOption:Option<Value>,
 		) -> Result<Value, Common::Enum> {
 			*self.LastFilter.lock().expect("lock") =
@@ -360,7 +364,7 @@ mod Test {
 				},
 
 				Some(Value::Object(Map)) if Map.contains_key("export") => {
-					serde_json::json!({ "version": 1, "format": "json" })
+					serde_json::json!({ "format": "json", "version": 1 })
 				},
 
 				Some(Value::Object(Map)) if Map.contains_key("suppress") => {

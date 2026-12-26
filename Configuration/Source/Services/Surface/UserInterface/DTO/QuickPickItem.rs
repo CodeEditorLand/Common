@@ -118,7 +118,7 @@ mod Test {
 			Tooltip:Some(serde_json::json!("Open the file")),
 
 			ResourceUri:Some(
-				serde_json::json!({ "scheme": "file", "path": "/w/main.rs" }),
+				serde_json::json!({ "path": "/w/main.rs", "scheme": "file" }),
 			),
 
 			Handle:Some(7),

@@ -194,7 +194,7 @@ mod Test {
 		] {
 			let mut Json = Base.clone();
 
-			Json[Key] = Bad;
+			Json.as_object_mut().expect("object").insert(Key.to_string(), Bad);
 
 			assert!(
 				serde_json::from_value::<Struct>(Json).is_err(),
