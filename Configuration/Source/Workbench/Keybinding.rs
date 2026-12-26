@@ -29,6 +29,7 @@
 /// user-defined keybindings.
 #[async_trait]
 pub trait Trait: Environment::Trait + Send + Sync {
+
 	/// Resolves the complete list of active keybinding rules.
 	///
 	/// Reads default keybindings contributed by extensions, merges them with
@@ -107,6 +108,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 }
 
 use async_trait::async_trait;
+
 use serde_json::Value;
 
 use crate::{Environment, Error::Common};

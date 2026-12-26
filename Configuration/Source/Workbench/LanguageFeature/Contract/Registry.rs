@@ -51,6 +51,7 @@
 /// dozens of separate provider traits, simplifying the overall architecture.
 #[async_trait]
 pub trait Trait: Environment::Trait + Send + Sync {
+
 	// --- Provider Management ---
 
 	/// Registers a new language feature provider.
@@ -546,9 +547,13 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	) -> Result<Option<Value /* StructuralDiffDTO */>, Common::Enum> {
 		let _ = (
 			OriginalURI,
+
 			OriginalVersionDTO,
+
 			ModifiedURI,
+
 			ModifiedVersionDTO,
+
 			ContextDTO,
 		);
 
@@ -894,7 +899,9 @@ pub trait Trait: Environment::Trait + Send + Sync {
 }
 
 use async_trait::async_trait;
+
 use serde_json::Value;
+
 use url::Url;
 
 use crate::{

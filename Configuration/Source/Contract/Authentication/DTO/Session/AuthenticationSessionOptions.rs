@@ -4,6 +4,7 @@
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
+
 	/// Whether to create a session when none exists.
 	pub CreateIfNone:Option<bool>,
 

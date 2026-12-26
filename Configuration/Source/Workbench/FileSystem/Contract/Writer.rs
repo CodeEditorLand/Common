@@ -23,6 +23,7 @@
 /// allows capabilities to be granted on a need-to-know basis.
 #[async_trait]
 pub trait Trait: Environment::Trait + Send + Sync {
+
 	/// Writes byte content to a file.
 	///
 	/// # Errors

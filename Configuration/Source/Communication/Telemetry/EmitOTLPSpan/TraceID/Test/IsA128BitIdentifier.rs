@@ -3,6 +3,7 @@
 /// The value is 32 ASCII hex digits with at least one nonzero digit.
 #[test]
 fn Fn() {
+
 	let Value = super::super::Fn();
 
 	assert_eq!(Value.len(), 32);

@@ -3,6 +3,7 @@
 /// Direct user actions map to `High`.
 #[test]
 fn Fn() {
+
 	assert_eq!(Enum::CommandsExecute.Priority(), Priority::Enum::High);
 
 	assert_eq!(Enum::ExtensionsInstall.Priority(), Priority::Enum::High);

@@ -1,6 +1,7 @@
 //! # Transport::Registry::SetSelector: Struct method
 
 impl Struct {
+
 	/// Sets the selector to use for auto-selection.
 	pub fn SetSelector(&mut self, Selector:Selector::Struct) {
 		self.Selector = Selector;

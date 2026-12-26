@@ -1,6 +1,7 @@
 //! # Transport::Environment::Platform::Current: Enum method
 
 impl Enum {
+
 	/// Gets the current platform.
 	pub fn Current() -> Self {
 		#[cfg(target_os = "windows")]

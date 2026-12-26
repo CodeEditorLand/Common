@@ -33,6 +33,7 @@ pub mod DTO;
 /// The `env` namespace contract for an environment component.
 #[async_trait]
 pub trait Trait: Environment::Trait + Send + Sync {
+
 	/// Returns the host's stable machine identifier.
 	async fn GetMachineID(&self) -> Result<String, Common::Enum>;
 
@@ -138,7 +139,9 @@ pub trait Trait: Environment::Trait + Send + Sync {
 }
 
 use async_trait::async_trait;
+
 use serde_json::Value;
+
 use url::Url;
 
 use crate::{Environment, Error::Common};

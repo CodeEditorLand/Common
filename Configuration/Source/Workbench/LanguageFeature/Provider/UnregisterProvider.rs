@@ -25,6 +25,7 @@
 pub fn Fn(
 	Handle:u32,
 ) -> Action::Struct<Arc<dyn Registry::Trait>, Common::Enum, ()> {
+
 	Action::Struct::New(Arc::new(move |Registry:Arc<dyn Registry::Trait>| {
 		Box::pin(async move { Registry.UnregisterProvider(Handle).await })
 	}))

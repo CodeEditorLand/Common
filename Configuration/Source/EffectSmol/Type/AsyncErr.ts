@@ -6,6 +6,7 @@
 
 /** Failed `Async` value carrying `ok: false` and a tagged error. */
 type Type<E extends string = string> = {
+
 	readonly ok: false;
 
 	readonly error: { readonly type: E; readonly cause?: unknown };

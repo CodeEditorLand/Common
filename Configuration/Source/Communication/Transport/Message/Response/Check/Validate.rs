@@ -1,6 +1,7 @@
 //! # Transport::Response::Validate: Struct method
 
 impl Struct {
+
 	/// Validates the response's correlation id and success/error agreement.
 	///
 	/// # Errors
@@ -19,6 +20,7 @@ impl Struct {
 
 		C!(Guard(
 			self.Success || self.Error.is_some(),
+
 			"error response must have error field".to_string()
 		));
 
@@ -31,4 +33,5 @@ use std::collections::HashMap;
 use serde::{Deserialize, Serialize};
 
 use crate::Transport::{Correlation, Strategy, Timestamp};
+
 use super::super::{Error, Struct};

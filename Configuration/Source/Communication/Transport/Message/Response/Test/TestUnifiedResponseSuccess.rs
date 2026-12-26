@@ -3,6 +3,7 @@
 /// `Success` sets the success flag, correlation id and payload.
 #[test]
 fn Fn() {
+
 	let Response = Struct::Success("req-123".to_string(), b"result".to_vec());
 
 	assert!(Response.Success);

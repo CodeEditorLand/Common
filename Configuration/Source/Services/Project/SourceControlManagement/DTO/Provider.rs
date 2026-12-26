@@ -20,6 +20,7 @@
 #[derive(Serialize, Deserialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
+
 	/// The host-assigned handle that identifies this provider.
 	pub Handle:u32,
 
@@ -58,6 +59,7 @@ pub struct Struct {
 }
 
 use serde::{Deserialize, Serialize};
+
 use serde_json::Value;
 
 use crate::SourceControlManagement::DTO::InputBox;

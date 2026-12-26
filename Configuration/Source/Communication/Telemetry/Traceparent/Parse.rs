@@ -29,6 +29,7 @@ mod IsNonZeroHex;
 /// Parse a `traceparent` header value. Returns `None` if the input does not
 /// match the W3C version-00 layout.
 pub fn Fn(Header:&str) -> Option<Decoded::Struct> {
+
 	let Parts:Vec<&str> = Header.split('-').collect();
 
 	if Parts.len() != 4 {

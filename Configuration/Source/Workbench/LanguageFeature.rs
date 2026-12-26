@@ -32,37 +32,67 @@ pub mod Hierarchy;
 pub mod Edit;
 
 pub use Contract::{DTO, Registry};
+
 pub use Provider::{RegisterProvider, UnregisterProvider};
+
 pub use Completion::{
+
 	ProvideCompletions,
+
 	ProvideDefinition,
+
 	ProvideDocumentSymbols,
+
 	ProvideHover,
+
 	ProvideReferences,
+
 	ProvideRenameEdits,
+
 	ProvideWorkSpaceSymbols,
 };
+
 pub use Format::{
+
 	ProvideCodeLenses,
+
 	ProvideDocumentFormatting,
+
 	ProvideFoldingRanges,
+
 	ProvideInlayHints,
+
 	ProvideSelectionRanges,
+
 	ProvideSemanticTokens,
+
 	ProvideSignatureHelp,
 };
+
 pub use Hierarchy::{
+
 	ProvideCallHierarchy,
+
 	ProvideDocumentHighlights,
+
 	ProvideLinkedEditingRanges,
+
 	ProvideOnTypeFormatting,
+
 	ProvideTypeHierarchy,
 };
+
 pub use Edit::{
+
 	PrepareDocumentPaste,
+
 	ProvideCodeActions,
+
 	ProvideDocumentOnDropEdits,
+
 	ProvideInlineEdits,
+
 	ProvideMappedEdits,
+
 	ProvidePasteEdits,
 };

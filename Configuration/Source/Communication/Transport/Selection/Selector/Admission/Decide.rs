@@ -3,6 +3,7 @@
 /// Decide whether one transport may carry the request described by
 /// `Context`.
 pub fn Fn(TransportKind:Type::Enum, Context:&Context::Struct) -> super::Enum {
+
 	if TransportKind == Type::Enum::Unknown {
 		return super::Enum::Refused("unknown transport kind");
 	}

@@ -20,6 +20,7 @@ import type ServiceContainer from "../Interface/ServiceContainer.js";
  * resolved lazily under the same cycle, dependency and thenable rules.
  */
 export default (base: ServiceContainer): ServiceContainer => {
+
 	const overrides = new Map<ServiceToken<unknown>, Entry>();
 
 	const cache = new Map<ServiceToken<unknown>, unknown>();
@@ -31,6 +32,7 @@ export default (base: ServiceContainer): ServiceContainer => {
 	const container: ServiceContainer = {
 		register(token, factory, opts = {}) {
 			if (frozen)
+
 				throw new Error(
 					`Container is frozen; cannot register ${String(token)}`,
 				);
@@ -47,6 +49,7 @@ export default (base: ServiceContainer): ServiceContainer => {
 
 		registerAll(entries) {
 			for (const [token, factory, deps] of entries)
+
 				this.register(token, factory, { deps: deps ?? [] });
 
 			return this;
@@ -54,6 +57,7 @@ export default (base: ServiceContainer): ServiceContainer => {
 
 		get<T>(token: ServiceToken<T>): T {
 			if (!overrides.get(token as ServiceToken<unknown>))
+
 				return base.get(token);
 
 			return Resolve(

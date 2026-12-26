@@ -22,6 +22,7 @@
 
 /// A one-shot asynchronous operation.
 pub struct Struct<TCapability, TError, TOutput> {
+
 	/// The wrapped function. `None` only after `Execute` has taken it.
 	Function: Option<
 		Box<
@@ -29,8 +30,11 @@ pub struct Struct<TCapability, TError, TOutput> {
 					TCapability,
 				) -> Pin<
 					Box<dyn Future<Output = Result<TOutput, TError>> + Send>,
+
 				> + Send,
+
 		>,
+
 	>,
 }
 

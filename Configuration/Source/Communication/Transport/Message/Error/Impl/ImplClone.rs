@@ -1,6 +1,7 @@
 //! # Transport::Error::Clone: Struct implementation
 
 impl Clone for Struct {
+
 	fn clone(&self) -> Self {
 		Self {
 			Code:self.Code,
@@ -25,4 +26,5 @@ impl Clone for Struct {
 use std::fmt;
 
 use crate::Transport::Strategy::Code;
+
 use super::super::Struct;

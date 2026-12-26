@@ -5,6 +5,7 @@
 /// `//` comments are not facts and are skipped, except inside string and char
 /// literals where `//` is ordinary code.
 pub fn Fn(Text:&str) -> Vec<(usize, &'static str)> {
+
 	let mut Out = Vec::new();
 
 	for (Index, Line) in Text.lines().enumerate() {

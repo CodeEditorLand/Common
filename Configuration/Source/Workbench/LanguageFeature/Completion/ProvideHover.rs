@@ -24,9 +24,13 @@ pub fn Fn(
 	PositionDTO:Position::Struct,
 ) -> Action::Struct<
 	Arc<dyn Registry::Trait>,
+
 	Common::Enum,
+
 	Option<HoverResult::Struct>,
+
 > {
+
 	Action::Struct::New(Arc::new(move |Registry:Arc<dyn Registry::Trait>| {
 		let URIClone = DocumentURI.clone();
 

@@ -4,6 +4,7 @@
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
+
 	/// The URI of the agent file.
 	pub URI:String,
 
@@ -46,4 +47,5 @@ pub struct Struct {
 }
 
 use serde::{Deserialize, Serialize};
+
 use serde_json::Value;

@@ -8,6 +8,7 @@ pub(in crate::Communication::Transport::Contract::Manifest) fn Fn(
 
 	Names:&[String],
 ) -> Result<(), String> {
+
 	let mut Seen:HashSet<&str> = HashSet::new();
 
 	for Name in Names {

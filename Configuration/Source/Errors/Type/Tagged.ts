@@ -7,8 +7,11 @@
 /** Result shape discriminated by `type`; callers narrow on `error.type`. */
 type Type<
 	E extends string,
+
 	R extends Record<string, unknown> = Record<string, unknown>,
+
 > = {
+
 	readonly type: E;
 
 	readonly cause?: unknown;

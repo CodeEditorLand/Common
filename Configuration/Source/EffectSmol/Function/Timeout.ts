@@ -23,6 +23,7 @@ export default async <T, E extends string>(
 
 	ms: number,
 ): Async<T, E | "Timeout"> => {
+
 	let timer: ReturnType<typeof setTimeout> | undefined;
 
 	const timeout = new Promise<AsyncErr<"Timeout">>((resolve) => {

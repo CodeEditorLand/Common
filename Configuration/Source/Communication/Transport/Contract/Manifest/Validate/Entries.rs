@@ -2,6 +2,7 @@
 
 /// Validate a collection of entries: each row, then unique entry ids.
 pub fn Fn(Entries:&[Entry]) -> Result<(), String> {
+
 	let mut Seen:HashSet<&str> = HashSet::new();
 
 	for Entry in Entries {

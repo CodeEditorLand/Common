@@ -1,6 +1,7 @@
 //! # Transport::Error::WithCorrelationIdentifier: Struct method
 
 impl Struct {
+
 	/// Sets the correlation/request ID on this error.
 	pub fn WithCorrelationIdentifier(
 		mut self,
@@ -16,4 +17,5 @@ impl Struct {
 use std::fmt;
 
 use crate::Transport::Strategy::Code;
+
 use super::super::Struct;

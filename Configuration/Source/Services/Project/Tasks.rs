@@ -38,6 +38,7 @@ pub mod DTO;
 /// registration, task discovery and task execution.
 #[async_trait]
 pub trait Trait: Environment::Trait + Send + Sync {
+
 	/// Registers a task provider for `TaskType`.
 	async fn RegisterTaskProvider(
 		&self,
@@ -144,6 +145,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 }
 
 use async_trait::async_trait;
+
 use serde_json::Value;
 
 use crate::{Environment, Error::Common};

@@ -37,6 +37,7 @@
 /// underlying transport mechanism to send and receive messages.
 #[async_trait]
 pub trait Trait: Environment::Trait + Send + Sync {
+
 	/// Sends a notification (a fire-and-forget message) to a specified
 	/// sidecar. Does not wait for a response.
 	///
@@ -92,8 +93,11 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		self.SendRequestToSideCar(
 			SideCarIdentifier,
+
 			Method,
+
 			Parameters,
+
 			TimeoutMilliseconds,
 		)
 		.await
@@ -113,7 +117,9 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		for (Method, Parameters) in Notifications {
 			self.SendNotificationToSideCar(
 				SideCarIdentifier.clone(),
+
 				Method,
+
 				Parameters,
 			)
 			.await?;
@@ -143,8 +149,11 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		self.SendRequestToSideCar(
 			SideCarIdentifier,
+
 			Method,
+
 			Parameters,
+
 			TimeoutMilliseconds,
 		)
 		.await
@@ -172,8 +181,11 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		self.SendRequestToSideCar(
 			SideCarIdentifier,
+
 			Method,
+
 			Parameters,
+
 			TimeoutMilliseconds,
 		)
 		.await
@@ -181,7 +193,9 @@ pub trait Trait: Environment::Trait + Send + Sync {
 }
 
 use async_trait::async_trait;
+
 use serde_json::Value;
+
 use tokio::sync::watch;
 
 use crate::{Environment, Error::Common};

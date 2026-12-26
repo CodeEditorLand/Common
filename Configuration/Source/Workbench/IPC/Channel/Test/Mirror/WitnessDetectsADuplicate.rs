@@ -4,6 +4,7 @@
 /// whichever occurrence is read last.
 #[test]
 fn Fn() {
+
 	let Expected = vec![("A".to_string(), "wire:a".to_string())];
 
 	match CompareSource(include_str!("../Duplicate.ts"), &Expected) {

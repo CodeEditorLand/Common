@@ -3,6 +3,7 @@
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 /// How a row's `Path` is anchored.
 pub enum Enum {
+
 	/// `Path` is an absolute directory.
 	Absolute,
 

@@ -9,6 +9,7 @@ pub(super) fn Fn<'de, D>(
 ) -> Result<Option<Vec<String>>, D::Error>
 where
 	D: serde::Deserializer<'de>, {
+
 	use serde::de::Error as _;
 
 	match Option::<Value>::deserialize(Deserializer)? {
@@ -31,6 +32,7 @@ where
 		Some(Other) => {
 			Err(D::Error::custom(format!(
 				"expected string or string[]; got {}",
+
 				Other
 			)))
 		},
@@ -38,7 +40,9 @@ where
 }
 
 use serde::{Deserialize, Serialize};
+
 use serde_json::Value;
+
 use url::Url;
 
 use crate::Utility::URLSerializationHelper;

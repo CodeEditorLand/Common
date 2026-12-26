@@ -3,6 +3,7 @@
 /// Reads one boolean switch: unset uses `Fallback`, a set value is parsed by
 /// `ParseBool::Fn`, and an unrecognised value reads as `false`.
 pub(super) fn Fn(Key:&str, Fallback:bool) -> bool {
+
 	match std::env::var(Key) {
 		Ok(Value) => {
 			// Unreadable means disabled, not the fallback: an operator who set

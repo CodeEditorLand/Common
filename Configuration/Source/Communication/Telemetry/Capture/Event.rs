@@ -20,10 +20,14 @@
 /// * `EventName` - The span name (e.g., `"land:echo:session:start"`).
 /// * `Properties` - Optional key-value pairs of additional span attributes.
 pub fn Fn(EventName:&str, Properties:Option<Vec<(&str, &str)>>) {
+
 	EmitOTLPSpan::Span::Fn(
 		EventName,
+
 		EmitOTLPSpan::Now::Fn(),
+
 		EmitOTLPSpan::Now::Fn(),
+
 		&{
 			let Eliminated:Vec<(&str, &str)> = Properties.unwrap_or_default();
 

@@ -4,6 +4,7 @@
 /// make an impossible value representable.
 #[test]
 fn Fn() {
+
 	assert!(!Struct::New(File | Directory).IsAdmissible());
 }
 

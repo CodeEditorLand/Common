@@ -4,6 +4,7 @@
 /// the default success threshold.
 #[test]
 fn Fn() {
+
 	let Shared = Config::Struct::default()
 		.WithCircuitBreakerThreshold(9)
 		.WithCircuitBreakerResetTimeout(Duration::from_secs(15));
@@ -20,4 +21,5 @@ fn Fn() {
 use std::time::Duration;
 
 use super::super::Struct;
+
 use crate::Transport::Config;

@@ -3,6 +3,7 @@
 /// One path Land adds beside the upstream fact rows.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Struct {
+
 	/// The home-relative path.
 	pub Path:&'static str,
 

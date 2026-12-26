@@ -3,6 +3,7 @@
 /// Which way a manifest row flows between client and host.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub enum Enum {
+
 	/// Client/renderer to host/Mountain.
 	ClientToHost,
 

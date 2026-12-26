@@ -21,6 +21,7 @@
 #[derive(Serialize, Deserialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
+
 	/// Enables the use of `vscode:command:` URIs within the Webview.
 	#[serde(rename = "enableCommandUris")]
 	pub EnableCommandURIs:Option<bool>,
@@ -45,4 +46,5 @@ pub struct Struct {
 }
 
 use serde::{Deserialize, Serialize};
+
 use serde_json::Value;

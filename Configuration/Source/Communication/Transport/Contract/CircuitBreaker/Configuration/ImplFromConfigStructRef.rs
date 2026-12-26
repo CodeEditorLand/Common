@@ -6,6 +6,7 @@
 /// type is the breaker's view of them. `SuccessThreshold` has no shared
 /// field, so it keeps its own default.
 impl From<&crate::Transport::Config::Struct> for super::Struct {
+
 	fn from(Config:&crate::Transport::Config::Struct) -> Self {
 		Self {
 			FailureThreshold:Config.CircuitBreakerFailureThreshold,

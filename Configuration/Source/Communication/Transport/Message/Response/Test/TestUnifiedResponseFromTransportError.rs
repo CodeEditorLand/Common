@@ -3,6 +3,7 @@
 /// `FromTransportError` copies the code and message from a transport error.
 #[test]
 fn Fn() {
+
 	let TransportErrorValue =
 		TransportError::Struct::New(ConnectionFailed, "Conn failed")
 			.WithMethod("test.method");
@@ -18,6 +19,7 @@ fn Fn() {
 }
 
 use super::super::Struct;
+
 use crate::Transport::{
 	Error as TransportError,
 	Strategy::Code::Enum::ConnectionFailed,

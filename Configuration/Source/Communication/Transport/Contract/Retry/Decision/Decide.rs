@@ -11,6 +11,7 @@ pub fn Fn(
 
 	Retryable:bool,
 ) -> super::Enum {
+
 	if !Retryable {
 		return super::Enum::DoNotRetry;
 	}

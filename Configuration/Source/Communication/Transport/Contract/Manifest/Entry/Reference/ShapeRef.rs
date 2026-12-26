@@ -3,6 +3,7 @@
 /// A reference to the payload shape of a manifest row.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Struct {
+
 	/// The shape name (e.g. a method or message name).
 	pub Name:String,
 

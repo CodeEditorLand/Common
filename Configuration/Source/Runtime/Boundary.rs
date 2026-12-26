@@ -89,22 +89,38 @@ pub mod Rule;
 pub mod Scan;
 
 pub use Check::{Fn as Check, Named::Fn as Check_Named};
+
 pub use Files::{Named_Files::Fn as Named_Files, Rust_Files::Fn as Rust_Files};
+
 pub use Report::{
+
 	Detail_Prefix::Fn as Detail_Prefix,
+
 	Fn as Report,
+
 	Passed_Base::Fn as Passed_Base,
+
 	Summary::Struct as Summary,
+
 	With::Fn as Report_With,
 };
+
 pub use Rule::{
+
 	ForbiddenDeps::Const as FORBIDDEN_DEPS,
+
 	ForbiddenTokens::Const as FORBIDDEN_TOKENS,
+
 	TokenAllowed::Fn as Token_Allowed,
+
 	TokenExceptions::Const as TOKEN_EXCEPTIONS,
 };
+
 pub use Scan::{
+
 	Deps_Of::Fn as Deps_Of,
+
 	Facades_Of::Fn as Facades_Of,
+
 	Scan_Text::Fn as Scan_Text,
 };

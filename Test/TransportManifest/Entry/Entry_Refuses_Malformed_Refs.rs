@@ -4,6 +4,7 @@
 /// values are refused.
 #[test]
 fn Fn() {
+
 	let mut Row = BaseEntry();
 
 	Row.Proxy = Some(ProxyRef::New("", "MainThreadConfigurationShape"));

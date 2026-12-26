@@ -22,6 +22,7 @@
 /// Configuration for retry behaviour.
 #[derive(Debug, Clone)]
 pub struct Struct {
+
 	/// Maximum number of retry attempts.
 	pub MaximumAttempts:u32,
 

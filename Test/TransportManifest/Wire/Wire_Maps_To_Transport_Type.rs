@@ -3,6 +3,7 @@
 /// Every wire maps to the existing transport family and round-trips by name.
 #[test]
 fn Fn() {
+
 	assert_eq!(Wire::gRPCNative.Type(), Type::Enum::gRPC);
 
 	assert_eq!(Wire::gRPCWeb.Type(), Type::Enum::gRPC);
@@ -39,18 +40,28 @@ fn Fn() {
 
 	for Variant in [
 		Wire::gRPCNative,
+
 		Wire::gRPCWeb,
+
 		Wire::TauriIPC,
+
 		Wire::TauriChannel,
+
 		Wire::TauriEvents,
+
 		Wire::WebSocket,
+
 		Wire::ElectronIPC,
+
 		Wire::None,
 	] {
 		assert_eq!(
 			Variant,
+
 			Variant.AsStr().parse::<Wire>().expect("wire round-trip"),
+
 			"{} failed round-trip",
+
 			Variant.AsStr()
 		);
 	}

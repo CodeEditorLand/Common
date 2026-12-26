@@ -28,5 +28,7 @@ pub mod FileSearch;
 pub mod TextSearch;
 
 pub use Shared::*;
+
 pub use FileSearch::*;
+
 pub use TextSearch::*;

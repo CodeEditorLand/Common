@@ -4,6 +4,7 @@
 /// metrics enabled.
 #[test]
 fn Fn() {
+
 	let Configuration = Struct::default();
 
 	assert_eq!(Configuration.DefaultTimeout, Duration::from_secs(30));

@@ -2,13 +2,16 @@
 
 #[test]
 fn Fn() {
+
 	assert_eq!(
 		Classify::Classify::Fn("VSCodeAPI/workspace/openTextDocument"),
+
 		Kind::Enum::VSCodeAPI
 	);
 
 	assert_eq!(
 		Classify::Classify::Fn("ExtHostRPC/MainThreadCommandsShape"),
+
 		Kind::Enum::ExtHostRPC
 	);
 
@@ -16,6 +19,7 @@ fn Fn() {
 		Classify::Classify::Fn(
 			"MainThreadRPC/MainThreadCommandsShape/$executeCommand"
 		),
+
 		Kind::Enum::MainThreadRPC
 	);
 
@@ -23,6 +27,7 @@ fn Fn() {
 
 	assert_eq!(
 		Classify::Classify::Fn("VSCode/vs/workbench/Foo/bar"),
+
 		Kind::Enum::VSCode
 	);
 

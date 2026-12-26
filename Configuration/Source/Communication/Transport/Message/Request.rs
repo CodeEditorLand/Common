@@ -29,6 +29,7 @@
 /// A unified request message that can be sent over any transport.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Struct {
+
 	/// Unique correlation ID for request/response matching.
 	#[serde(skip_serializing_if = "Option::is_none")]
 	pub CorrelationIdentifier:Option<Correlation::Type>,

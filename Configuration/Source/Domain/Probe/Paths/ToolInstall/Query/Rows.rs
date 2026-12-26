@@ -4,6 +4,7 @@
 pub fn Fn(
 	Tool:&str,
 ) -> impl Iterator<Item = &'static super::super::Shape::Root::Struct> {
+
 	super::super::Shape::Table::Const.iter().filter(move |Row| Row.Tool == Tool)
 }
 

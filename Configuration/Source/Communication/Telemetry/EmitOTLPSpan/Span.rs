@@ -44,17 +44,24 @@ mod Payload;
 /// * `EndNano` - Wall-clock end timestamp in nanoseconds.
 /// * `Attributes` - Key-value pairs of span attributes.
 pub fn Fn(Name:&str, StartNano:u64, EndNano:u64, Attributes:&[(&str, &str)]) {
+
 	if !Allowed::OTLP::Fn() {
 		return;
 	}
 
 	Console::Telemetry::Emit::Traces::Span_Gated::Fn(
 		Name,
+
 		Client::TierStatic.get().map(|T| T.AsStr()).unwrap_or("common"),
+
 		StartNano,
+
 		EndNano,
+
 		Attributes,
+
 		None,
+
 		true,
 	);
 }

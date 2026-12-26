@@ -1,6 +1,7 @@
 //! # Effect::Action::Once::New: creates a one-shot action from a function that consumes its arguments
 
 impl<TCapability, TError, TOutput> super::Struct<TCapability, TError, TOutput> {
+
 	/// Creates a one-shot action from a function that consumes its
 	/// arguments.
 	pub fn New(
@@ -9,7 +10,9 @@ impl<TCapability, TError, TOutput> super::Struct<TCapability, TError, TOutput> {
 					TCapability,
 				) -> Pin<
 					Box<dyn Future<Output = Result<TOutput, TError>> + Send>,
+
 				> + Send,
+
 		>,
 	) -> Self {
 		Self { Function:Some(Function) }

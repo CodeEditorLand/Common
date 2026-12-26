@@ -2,6 +2,7 @@
 
 /// `pub use` facade lines found in product source, line-numbered.
 pub fn Fn(Text:&str) -> Vec<(usize, String)> {
+
 	let mut Out:Vec<(usize, String)> = Vec::new();
 
 	for (Index, Line) in Text.lines().enumerate() {

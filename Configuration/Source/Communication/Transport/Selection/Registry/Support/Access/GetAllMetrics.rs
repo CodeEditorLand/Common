@@ -1,6 +1,7 @@
 //! # Transport::Registry::GetAllMetrics: Struct method
 
 impl Struct {
+
 	/// Gets metrics for all registered transports.
 	pub fn GetAllMetrics(&self) -> HashMap<String, Metrics::Struct> {
 		let mut Metrics = HashMap::new();

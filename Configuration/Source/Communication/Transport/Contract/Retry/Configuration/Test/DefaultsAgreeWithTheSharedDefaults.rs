@@ -3,6 +3,7 @@
 /// The projected defaults equal `Struct::default` for every field.
 #[test]
 fn Fn() {
+
 	let Shared = Config::Struct::default();
 
 	let View = Struct::from(&Shared);
@@ -19,4 +20,5 @@ fn Fn() {
 }
 
 use super::super::Struct;
+
 use crate::Transport::Config;

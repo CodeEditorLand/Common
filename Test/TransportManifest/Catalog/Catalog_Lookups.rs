@@ -4,6 +4,7 @@
 /// wire, channel and method; absent keys return `None`.
 #[test]
 fn Fn() {
+
 	let mut Filesystem = BaseChannel();
 
 	Filesystem.ID = ChannelID::New("localFilesystem");
@@ -20,12 +21,14 @@ fn Fn() {
 
 	let Catalog = Catalog::New(
 		vec![BaseEntry(), EventEntry(), ChannelEntry()],
+
 		vec![BaseChannel(), Filesystem],
 	)
 	.expect("valid catalog");
 
 	assert_eq!(
 		Catalog.Entry("ipc:configuration:get").map(|Each| Each.ID.as_str()),
+
 		Some("ipc:configuration:get")
 	);
 
@@ -33,6 +36,7 @@ fn Fn() {
 
 	assert_eq!(
 		Catalog.Channel("configuration").map(|Each| Each.NumericID),
+
 		Some(1001)
 	);
 
@@ -40,6 +44,7 @@ fn Fn() {
 
 	assert_eq!(
 		Catalog.ChannelByNumericID(1002).map(|Each| Each.ID.AsStr()),
+
 		Some("localFilesystem")
 	);
 
@@ -83,6 +88,7 @@ fn Fn() {
 
 	assert_eq!(
 		Catalog.ChannelForMethod("readFile").map(|Each| Each.ID.AsStr()),
+
 		Some("localFilesystem")
 	);
 

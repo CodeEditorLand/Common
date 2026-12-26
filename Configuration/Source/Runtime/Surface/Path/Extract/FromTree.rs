@@ -9,6 +9,7 @@ pub(super) fn Fn<'a>(
 
 	RefuseIndex:bool,
 ) -> Option<&'a str> {
+
 	let Relative = File.strip_prefix(Prefix)?.strip_prefix('/')?;
 
 	let Surface = Relative.strip_suffix(".rs")?;
@@ -19,6 +20,7 @@ pub(super) fn Fn<'a>(
 
 	if RefuseIndex
 		&& matches!(Surface, "Module" | "Matrix" | "ILanguageFeaturesService")
+
 	{
 		return None;
 	}

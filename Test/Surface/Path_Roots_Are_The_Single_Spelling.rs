@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	assert_eq!(Roots::Root::Const, "Configuration");
 
 	assert_eq!(Roots::SourceRoot::Const, "Configuration/Source");
@@ -10,6 +11,7 @@ fn Fn() {
 
 	assert_eq!(
 		Roots::WaterGeneratedRoot::Const,
+
 		"Configuration/Generated/Water"
 	);
 

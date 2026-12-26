@@ -1,6 +1,7 @@
 //! # Transport::Error::FullMessage: Struct method
 
 impl Struct {
+
 	/// Returns the full error message with all context included.
 	pub fn FullMessage(&self) -> String {
 		let mut MessageText = Hosted::Text::Builder::Struct::New();
@@ -19,6 +20,7 @@ impl Struct {
 			Some(CorrelationIdentifier) => {
 				MessageText.Text(&format!(
 					" (correlation_id: {})",
+
 					CorrelationIdentifier
 				));
 			},
@@ -42,6 +44,7 @@ impl Struct {
 
 			MessageText.Text(&format!(
 				" (context: {{{}}})",
+
 				Entries
 					.iter()
 					.map(|(Key, Value)| format!("{}={}", Key, Value))
@@ -65,4 +68,5 @@ impl Struct {
 use std::fmt;
 
 use crate::Transport::Strategy::Code;
+
 use super::super::Struct;

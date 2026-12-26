@@ -29,6 +29,7 @@ pub mod LanguageStatusSeverity;
 #[derive(Serialize, Deserialize, Debug, Clone, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
+
 	/// The item's identifier.
 	pub ID:String,
 
@@ -58,4 +59,5 @@ pub struct Struct {
 }
 
 use serde::{Deserialize, Serialize};
+
 use serde_json::Value;

@@ -10,6 +10,7 @@ import type ServiceToken from "../Type/ServiceToken.js";
 
 /** One token, factory, and declared dependencies; the container does not consume it itself. */
 export default interface Interface<T> {
+
 	readonly token: ServiceToken<T>;
 
 	readonly factory: ServiceFactory<T>;

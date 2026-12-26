@@ -3,6 +3,7 @@
 /// Why a mirror and its declaration disagree.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) struct Struct {
+
 	/// Variants the Rust table declares that the mirror lacks.
 	pub OnlyInRust:Vec<String>,
 

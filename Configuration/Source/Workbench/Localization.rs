@@ -37,6 +37,7 @@ pub mod DTO;
 /// lookup, translation and bundle URI resolution.
 #[async_trait]
 pub trait Trait: Environment::Trait + Send + Sync {
+
 	/// Returns the bundle for `BundleID`, optionally for `Locale`.
 	async fn GetBundle(
 		&self,
@@ -107,7 +108,9 @@ pub trait Trait: Environment::Trait + Send + Sync {
 }
 
 use async_trait::async_trait;
+
 use serde_json::Value;
+
 use url::Url;
 
 use crate::{Environment, Error::Common};
