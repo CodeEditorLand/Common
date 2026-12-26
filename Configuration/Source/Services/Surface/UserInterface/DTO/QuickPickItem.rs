@@ -170,24 +170,21 @@ mod Test {
 	/// fields: the extension is additive on the wire.
 	#[test]
 	fn HistoricItemWireShapeIsUnchanged() {
-		let Item = Struct {
-			Label:"Plain".to_string(),
-
-			Description:Some("Desc".to_string()),
-
-			Detail:None,
-
-			Picked:Some(false),
-
-			AlwaysShow:Some(false),
-
-			..Default::default()
-		};
-
-		let Json = serde_json::to_value(&Item).expect("serialise");
-
 		assert_eq!(
-			Json,
+			serde_json::to_value(&Struct {
+				Label:"Plain".to_string(),
+
+				Description:Some("Desc".to_string()),
+
+				Detail:None,
+
+				Picked:Some(false),
+
+				AlwaysShow:Some(false),
+
+				..Default::default()
+			})
+			.expect("serialise"),
 			serde_json::json!({
 				"label": "Plain",
 				"description": "Desc",
@@ -202,7 +199,7 @@ mod Test {
 	/// numeric handle round-trip unchanged.
 	#[test]
 	fn ExtendedFieldsRoundTrip() {
-		let Wire = r#"{
+		let Decoded:Struct = serde_json::from_str(r#"{
 			"label": "Group",
 			"type": "separator",
 			"iconPath": { "id": "sync~spin" },
@@ -210,9 +207,7 @@ mod Test {
 			"tooltip": { "value": "**Group**", "isTrusted": false },
 			"resourceUri": { "scheme": "file", "path": "/w/a.rs" },
 			"handle": 9
-		}"#;
-
-		let Decoded:Struct = serde_json::from_str(Wire).expect("deserialise");
+		}"#).expect("deserialise");
 
 		assert_eq!(Decoded.Label, "Group");
 

@@ -99,10 +99,10 @@ mod Test {
 	/// A default box serialises to `{}`: every option is omitted while `None`.
 	#[test]
 	fn NoneOptionsAreOmitted() {
-		let Json =
-			serde_json::to_string(&Struct::default()).expect("serialise");
-
-		assert_eq!(Json, "{}");
+		assert_eq!(
+			serde_json::to_string(&Struct::default()).expect("serialise"),
+			"{}"
+		);
 	}
 
 	/// The wire `valueSelection` pair round-trips into the tuple field.

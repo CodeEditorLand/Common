@@ -105,28 +105,25 @@ mod Test {
 	/// while `None`.
 	#[test]
 	fn NoneOptionsAreOmitted() {
-		let Json =
-			serde_json::to_string(&Struct::default()).expect("serialise");
-
-		assert_eq!(Json, "{}");
+		assert_eq!(
+			serde_json::to_string(&Struct::default()).expect("serialise"),
+			"{}"
+		);
 	}
 
 	/// A message built from only the historic fields serialises exactly those
 	/// fields: the two ext-host hints are additive on the wire.
 	#[test]
 	fn HistoricMessageWireShapeIsUnchanged() {
-		let Options = Struct {
-			Title:Some("Title".to_string()),
-
-			Detail:Some("Detail".to_string()),
-
-			..Default::default()
-		};
-
-		let Json = serde_json::to_value(&Options).expect("serialise");
-
 		assert_eq!(
-			Json,
+			serde_json::to_value(&Struct {
+				Title:Some("Title".to_string()),
+
+				Detail:Some("Detail".to_string()),
+
+				..Default::default()
+			})
+			.expect("serialise"),
 			serde_json::json!({ "title": "Title", "detail": "Detail" })
 		);
 	}

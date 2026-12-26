@@ -87,10 +87,10 @@ mod Test {
 	/// while `None`.
 	#[test]
 	fn NoneOptionsAreOmitted() {
-		let Json =
-			serde_json::to_string(&Struct::default()).expect("serialise");
-
-		assert_eq!(Json, "{}");
+		assert_eq!(
+			serde_json::to_string(&Struct::default()).expect("serialise"),
+			"{}"
+		);
 	}
 
 	/// The ext-host `matchOnDescription` / `matchOnDetail` flags deserialise

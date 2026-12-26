@@ -151,19 +151,19 @@ mod Test {
 	/// `None`; the stored fields are preserved.
 	#[test]
 	fn AbsentLiveControllerFieldsStayNone() {
-		let Historic = serde_json::to_value(&Struct {
-			ID:4,
+		let Decoded:Struct = serde_json::from_value(
+			serde_json::to_value(&Struct {
+				ID:4,
 
-			Value:"typed".to_string(),
+				Value:"typed".to_string(),
 
-			Password:true,
+				Password:true,
 
-			..Default::default()
-		})
-		.expect("serialise historic");
-
-		let Decoded:Struct =
-			serde_json::from_value(Historic).expect("deserialise historic");
+				..Default::default()
+			})
+			.expect("serialise historic"),
+		)
+		.expect("deserialise historic");
 
 		assert_eq!(Decoded.ID, 4);
 

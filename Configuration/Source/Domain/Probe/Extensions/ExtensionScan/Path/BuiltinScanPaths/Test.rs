@@ -7,19 +7,21 @@
 fn bundled_static_roots_are_ordered() {
 	let Paths = super::Const;
 
-	let ExtensionsAt = Paths
-		.iter()
-		.position(|Each| {
-			*Each == super::super::ExecutableStaticExtensionsPath::Const
-		})
-		.expect("Static/extensions missing from BuiltinScanPaths");
-
-	let ApplicationAt = Paths
-		.iter()
-		.position(|Each| {
-			*Each == super::super::ExecutableStaticApplicationPath::Const
-		})
-		.expect("Static/Application/extensions missing from BuiltinScanPaths");
-
-	assert!(ExtensionsAt < ApplicationAt);
+	assert!(
+		Paths
+			.iter()
+			.position(|Each| {
+				*Each == super::super::ExecutableStaticExtensionsPath::Const
+			})
+			.expect("Static/extensions missing from BuiltinScanPaths")
+			< Paths
+				.iter()
+				.position(|Each| {
+					*Each
+						== super::super::ExecutableStaticApplicationPath::Const
+				})
+				.expect(
+					"Static/Application/extensions missing from BuiltinScanPaths"
+				)
+	);
 }
