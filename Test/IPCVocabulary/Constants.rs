@@ -219,6 +219,8 @@ pub(crate) const Const:&[(&str, &str)] = &[
 
 	("Debug_Add_Breakpoints", Store::Foundation::Vocabulary::IPC::Debug_Add_Breakpoints),
 
+	("Debug_As_Debug_Source_URI", Store::Foundation::Vocabulary::IPC::Debug_As_Debug_Source_URI),
+
 	("Debug_Get_Breakpoints", Store::Foundation::Vocabulary::IPC::Debug_Get_Breakpoints),
 
 	("Debug_Get_Sessions", Store::Foundation::Vocabulary::IPC::Debug_Get_Sessions),
@@ -355,9 +357,13 @@ pub(crate) const Const:&[(&str, &str)] = &[
 
 	("Languages_Get_Languages", Store::Foundation::Vocabulary::IPC::Languages_Get_Languages),
 
+	("Local_Pty_Accept_Detach_Instance_Reply", Store::Foundation::Vocabulary::IPC::Local_PTY_Accept_Detach_Instance_Reply),
+
 	("Local_Pty_Acknowledge_Data_Event", Store::Foundation::Vocabulary::IPC::Local_PTY_Acknowledge_Data_Event),
 
 	("Local_Pty_Attach_To_Process", Store::Foundation::Vocabulary::IPC::Local_PTY_Attach_To_Process),
+
+	("Local_Pty_Clear_Buffer", Store::Foundation::Vocabulary::IPC::Local_PTY_Clear_Buffer),
 
 	("Local_Pty_Create_Process", Store::Foundation::Vocabulary::IPC::Local_PTY_Create_Process),
 
@@ -369,9 +375,13 @@ pub(crate) const Const:&[(&str, &str)] = &[
 
 	("Local_Pty_Get_Backend_OS", Store::Foundation::Vocabulary::IPC::Local_PTY_Get_Backend_OS),
 
+	("Local_Pty_Get_Cwd", Store::Foundation::Vocabulary::IPC::Local_PTY_Get_Cwd),
+
 	("Local_Pty_Get_Default_System_Shell", Store::Foundation::Vocabulary::IPC::Local_PTY_Get_Default_System_Shell),
 
 	("Local_Pty_Get_Environment", Store::Foundation::Vocabulary::IPC::Local_PTY_Get_Environment),
+
+	("Local_Pty_Get_Initial_Cwd", Store::Foundation::Vocabulary::IPC::Local_PTY_Get_Initial_Cwd),
 
 	("Local_Pty_Get_Latency", Store::Foundation::Vocabulary::IPC::Local_PTY_Get_Latency),
 
@@ -382,6 +392,8 @@ pub(crate) const Const:&[(&str, &str)] = &[
 	("Local_Pty_Get_Revived_Pty_New_Id", Store::Foundation::Vocabulary::IPC::Local_PTY_Get_Revived_PTY_New_ID),
 
 	("Local_Pty_Get_Terminal_Layout_Info", Store::Foundation::Vocabulary::IPC::Local_PTY_Get_Terminal_Layout_Info),
+
+	("Local_Pty_Get_WSL_Path", Store::Foundation::Vocabulary::IPC::Local_PTY_Get_WSL_Path),
 
 	("Local_Pty_Input", Store::Foundation::Vocabulary::IPC::Local_PTY_Input),
 
@@ -397,9 +409,13 @@ pub(crate) const Const:&[(&str, &str)] = &[
 
 	("Local_Pty_Refresh_Property", Store::Foundation::Vocabulary::IPC::Local_PTY_Refresh_Property),
 
+	("Local_Pty_Request_Detach_Instance", Store::Foundation::Vocabulary::IPC::Local_PTY_Request_Detach_Instance),
+
 	("Local_Pty_Resize", Store::Foundation::Vocabulary::IPC::Local_PTY_Resize),
 
 	("Local_Pty_Revive_Terminal_Processes", Store::Foundation::Vocabulary::IPC::Local_PTY_Revive_Terminal_Processes),
+
+	("Local_Pty_Send_Signal", Store::Foundation::Vocabulary::IPC::Local_PTY_Send_Signal),
 
 	("Local_Pty_Serialize_Terminal_State", Store::Foundation::Vocabulary::IPC::Local_PTY_Serialize_Terminal_State),
 
@@ -409,15 +425,23 @@ pub(crate) const Const:&[(&str, &str)] = &[
 
 	("Local_Pty_Set_Interacted", Store::Foundation::Vocabulary::IPC::Local_PTY_Set_Interacted),
 
+	("Local_Pty_Set_Next_Command_ID", Store::Foundation::Vocabulary::IPC::Local_PTY_Set_Next_Command_ID),
+
+	("Local_Pty_Set_Parent_Window", Store::Foundation::Vocabulary::IPC::Local_PTY_Set_Parent_Window),
+
 	("Local_Pty_Set_Shell_Integration_Active", Store::Foundation::Vocabulary::IPC::Local_PTY_Set_Shell_Integration_Active),
 
 	("Local_Pty_Set_Terminal_Layout_Info", Store::Foundation::Vocabulary::IPC::Local_PTY_Set_Terminal_Layout_Info),
+
+	("Local_Pty_Set_Unicode_Version", Store::Foundation::Vocabulary::IPC::Local_PTY_Set_Unicode_Version),
 
 	("Local_Pty_Shell_Execution_End", Store::Foundation::Vocabulary::IPC::Local_PTY_Shell_Execution_End),
 
 	("Local_Pty_Shell_Execution_Start", Store::Foundation::Vocabulary::IPC::Local_PTY_Shell_Execution_Start),
 
 	("Local_Pty_Shutdown", Store::Foundation::Vocabulary::IPC::Local_PTY_Shutdown),
+
+	("Local_Pty_Shutdown_All", Store::Foundation::Vocabulary::IPC::Local_PTY_Shutdown_All),
 
 	("Local_Pty_Spawn", Store::Foundation::Vocabulary::IPC::Local_PTY_Spawn),
 

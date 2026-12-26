@@ -588,6 +588,8 @@ DefineChannels! {
 
 	DebugAddBreakpoints                           => "debug:addBreakpoints",
 
+	DebugAsDebugSourceURI                         => "debug:asDebugSourceUri",
+
 	DebugRemoveBreakpoints                        => "debug:removeBreakpoints",
 
 	// --- Tasks ---
@@ -1035,9 +1037,13 @@ DefineChannels! {
 	ExtensionHostStarterWaitForExit               => "extensionHostStarter:waitForExit",
 
 	// Local PTY service (prefix-matched by Mountain's dispatcher).
+	LocalPTYAcceptDetachInstanceReply             => "localPty:acceptDetachInstanceReply",
+
 	LocalPTYAcknowledgeDataEvent                  => "localPty:acknowledgeDataEvent",
 
 	LocalPTYAttachToProcess                       => "localPty:attachToProcess",
+
+	LocalPTYClearBuffer                           => "localPty:clearBuffer",
 
 	LocalPTYCreateProcess                         => "localPty:createProcess",
 
@@ -1049,9 +1055,13 @@ DefineChannels! {
 
 	LocalPTYGetBackendOS                          => "localPty:getBackendOS",
 
+	LocalPTYGetCwd                                => "localPty:getCwd",
+
 	LocalPTYGetDefaultSystemShell                 => "localPty:getDefaultSystemShell",
 
 	LocalPTYGetEnvironment                        => "localPty:getEnvironment",
+
+	LocalPTYGetInitialCwd                         => "localPty:getInitialCwd",
 
 	LocalPTYGetLatency                            => "localPty:getLatency",
 
@@ -1062,6 +1072,8 @@ DefineChannels! {
 	LocalPTYGetRevivedPTYNewID                    => "localPty:getRevivedPtyNewId",
 
 	LocalPTYGetTerminalLayoutInfo                 => "localPty:getTerminalLayoutInfo",
+
+	LocalPTYGetWSLPath                            => "localPty:getWslPath",
 
 	LocalPTYInput                                 => "localPty:input",
 
@@ -1077,15 +1089,27 @@ DefineChannels! {
 
 	LocalPTYRefreshProperty                       => "localPty:refreshProperty",
 
+	LocalPTYRequestDetachInstance                 => "localPty:requestDetachInstance",
+
 	LocalPTYResize                                => "localPty:resize",
 
 	LocalPTYReviveTerminalProcesses               => "localPty:reviveTerminalProcesses",
 
+	LocalPTYSendSignal                            => "localPty:sendSignal",
+
 	LocalPTYSerializeTerminalState                => "localPty:serializeTerminalState",
+
+	LocalPTYSetNextCommandID                      => "localPty:setNextCommandId",
+
+	LocalPTYSetParentWindow                       => "localPty:setParentWindow",
 
 	LocalPTYSetTerminalLayoutInfo                 => "localPty:setTerminalLayoutInfo",
 
+	LocalPTYSetUnicodeVersion                     => "localPty:setUnicodeVersion",
+
 	LocalPTYShutdown                              => "localPty:shutdown",
+
+	LocalPTYShutdownAll                           => "localPty:shutdownAll",
 
 	LocalPTYSpawn                                 => "localPty:spawn",
 

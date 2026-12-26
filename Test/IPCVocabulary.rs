@@ -8,7 +8,7 @@
 //!   MUST hold that variant's `AsStr()` wire (mechanism: the `Constants::Const`
 //!   table and the normalized-name lookup, with `Aliases::Const` for the one
 //!   channel whose spellings differ).
-//! - `MUST` keep the 405 shared wire strings identical in both files: the
+//! - `MUST` keep the 417 shared wire strings identical in both files: the
 //!   channel registry owns them and `Store::Foundation::Vocabulary::IPC`
 //!   mirrors them for Mountain and Rest dispatch (mechanism: the `Shared` count
 //!   and equality against `Matched`).
