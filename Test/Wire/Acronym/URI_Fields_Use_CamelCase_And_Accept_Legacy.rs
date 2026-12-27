@@ -1,4 +1,4 @@
-//! # Common::Test::Wire::Acronym::Uri_Fields_Use_CamelCase_And_Accept_Legacy
+//! # Common::Test::Wire::Acronym::URI_Fields_Use_CamelCase_And_Accept_Legacy
 //!
 //! ## Contract
 //!
@@ -34,14 +34,14 @@ fn Fn() {
 		SessionTypes:vec!["local".to_string()],
 	};
 
-	let Json = RoundTrip::Json::Fn(&Resource);
+	let JSON = RoundTrip::JSON::Fn(&Resource);
 
 	assert_eq!(
-		Wire::Key::Fn(&Json, "uri"),
+		Wire::Key::Fn(&JSON, "uri"),
 		serde_json::json!("file:///resource.md")
 	);
 
-	Wire::Absent::Fn(&Json, "uRI");
+	Wire::Absent::Fn(&JSON, "uRI");
 
 	RoundTrip::Legacy::Fn(
 		serde_json::json!({
@@ -58,21 +58,21 @@ fn Fn() {
 		NewURI:"file:///b.ts".to_string(),
 	};
 
-	let Json = RoundTrip::Json::Fn(&Pair);
+	let JSON = RoundTrip::JSON::Fn(&Pair);
 
 	assert_eq!(
-		Wire::Key::Fn(&Json, "oldUri"),
+		Wire::Key::Fn(&JSON, "oldUri"),
 		serde_json::json!("file:///a.ts")
 	);
 
 	assert_eq!(
-		Wire::Key::Fn(&Json, "newUri"),
+		Wire::Key::Fn(&JSON, "newUri"),
 		serde_json::json!("file:///b.ts")
 	);
 
-	Wire::Absent::Fn(&Json, "oldURI");
+	Wire::Absent::Fn(&JSON, "oldURI");
 
-	Wire::Absent::Fn(&Json, "newURI");
+	Wire::Absent::Fn(&JSON, "newURI");
 
 	RoundTrip::Legacy::Fn(
 		serde_json::json!({
@@ -90,14 +90,14 @@ fn Fn() {
 		Index:0,
 	};
 
-	let Json = RoundTrip::Json::Fn(&Folder);
+	let JSON = RoundTrip::JSON::Fn(&Folder);
 
 	assert_eq!(
-		Wire::Key::Fn(&Json, "uri"),
+		Wire::Key::Fn(&JSON, "uri"),
 		serde_json::json!("file:///workspace")
 	);
 
-	Wire::Absent::Fn(&Json, "uRI");
+	Wire::Absent::Fn(&JSON, "uRI");
 
 	RoundTrip::Legacy::Fn(
 		serde_json::json!({
@@ -114,14 +114,14 @@ fn Fn() {
 		Name:"workspace".to_string(),
 	};
 
-	let Json = RoundTrip::Json::Fn(&FolderRef);
+	let JSON = RoundTrip::JSON::Fn(&FolderRef);
 
 	assert_eq!(
-		Wire::Key::Fn(&Json, "uri"),
+		Wire::Key::Fn(&JSON, "uri"),
 		serde_json::json!("file:///workspace")
 	);
 
-	Wire::Absent::Fn(&Json, "uRI");
+	Wire::Absent::Fn(&JSON, "uRI");
 
 	RoundTrip::Legacy::Fn(
 		serde_json::json!({
@@ -145,14 +145,14 @@ fn Fn() {
 		},
 	};
 
-	let Json = RoundTrip::Json::Fn(&Place);
+	let JSON = RoundTrip::JSON::Fn(&Place);
 
 	assert_eq!(
-		Wire::Key::Fn(&Json, "uri"),
+		Wire::Key::Fn(&JSON, "uri"),
 		serde_json::json!("file:///doc.ts")
 	);
 
-	Wire::Absent::Fn(&Json, "uRI");
+	Wire::Absent::Fn(&JSON, "uRI");
 
 	RoundTrip::Legacy::Fn(
 		serde_json::json!({

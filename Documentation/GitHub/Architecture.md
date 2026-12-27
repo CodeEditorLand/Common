@@ -152,7 +152,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 | `Services`  | `Surface::StatusBar`               | `StatusBar::Provider::Trait`                                                                                          | Status bar items                   |
 | `Services`  | `Surface::Terminal`                | `Terminal::Provider::Trait`, `Terminal::ShellIntegration::Trait`                                                      | Terminals                          |
 | `Services`  | `Surface::TreeView`                | `TreeView::Provider::Trait`                                                                                           | Tree views                         |
-| `Services`  | `Surface::UriHandler`              | `UriHandler::Trait`                                                                                                   | External URI handling              |
+| `Services`  | `Surface::URIHandler`              | `URIHandler::Trait`                                                                                                   | External URI handling              |
 | `Services`  | `Surface::UserInterface`           | `UserInterface::Provider::Trait`                                                                                      | Dialogs, messages and prompts      |
 | `Services`  | `Surface::Webview`                 | `Webview::Provider::Trait`                                                                                            | Webview panels                     |
 | `Services`  | `Surface::Window`                  | `Window::Trait`                                                                                                       | Window and editor surface          |

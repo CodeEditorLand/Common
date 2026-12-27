@@ -1,4 +1,4 @@
-//! # Common::Test::Wire::SourceControl::QuickDiffState_Uri_Fields_Use_CamelCase
+//! # Common::Test::Wire::SourceControl::QuickDiffState_URI_Fields_Use_CamelCase
 //!
 //! ## Contract
 //!
@@ -19,21 +19,21 @@ fn Fn() {
 		Changes:vec![serde_json::json!({ "modified": "x" })],
 	};
 
-	let Json = RoundTrip::Json::Fn(&State);
+	let JSON = RoundTrip::JSON::Fn(&State);
 
 	assert_eq!(
-		Wire::Key::Fn(&Json, "modifiedUri"),
+		Wire::Key::Fn(&JSON, "modifiedUri"),
 		serde_json::json!("file:///modified.ts")
 	);
 
 	assert_eq!(
-		Wire::Key::Fn(&Json, "originalUri"),
+		Wire::Key::Fn(&JSON, "originalUri"),
 		serde_json::json!("file:///original.ts")
 	);
 
-	Wire::Absent::Fn(&Json, "modifiedURI");
+	Wire::Absent::Fn(&JSON, "modifiedURI");
 
-	Wire::Absent::Fn(&Json, "originalURI");
+	Wire::Absent::Fn(&JSON, "originalURI");
 
 	RoundTrip::Legacy::Fn(
 		serde_json::json!({

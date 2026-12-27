@@ -12,7 +12,9 @@
 //! ## Limits
 //!
 //! - Line-based scan of the audited file list only; does not parse full Rust.
-//! - Fields spelled `ResourceUri` (mixed-case `Uri`) are not acronym fields.
+//! - Fields spelled with a non-uppercase acronym suffix (for example `Uri` or
+//!   `Id`) are not acronym fields; canonical fields end in `URI`, `URL` or
+//!   `ID`.
 //! - The audited list is the source-control, notification, session and acronym
 //!   DTO families fixed by the serde casing pass; add a file here when its DTO
 //!   joins the wire contract.

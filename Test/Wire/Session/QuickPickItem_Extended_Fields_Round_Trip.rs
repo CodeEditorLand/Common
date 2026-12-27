@@ -35,7 +35,7 @@ fn Fn() {
 
 		Tooltip:Some(serde_json::json!("Open the file")),
 
-		ResourceUri:Some(serde_json::json!({
+		ResourceURI:Some(serde_json::json!({
 			"path": "/w/main.rs",
 			"scheme": "file"
 		})),
@@ -43,27 +43,27 @@ fn Fn() {
 		Handle:Some(7),
 	};
 
-	let Json = RoundTrip::Json::Fn(&Item);
+	let JSON = RoundTrip::JSON::Fn(&Item);
 
-	assert_eq!(Wire::Key::Fn(&Json, "label"), serde_json::json!("main.rs"));
+	assert_eq!(Wire::Key::Fn(&JSON, "label"), serde_json::json!("main.rs"));
 
-	assert_eq!(Wire::Key::Fn(&Json, "description"), serde_json::json!("src"));
+	assert_eq!(Wire::Key::Fn(&JSON, "description"), serde_json::json!("src"));
 
-	assert_eq!(Wire::Key::Fn(&Json, "detail"), serde_json::json!("Modified"));
+	assert_eq!(Wire::Key::Fn(&JSON, "detail"), serde_json::json!("Modified"));
 
-	assert_eq!(Wire::Key::Fn(&Json, "picked"), serde_json::json!(true));
+	assert_eq!(Wire::Key::Fn(&JSON, "picked"), serde_json::json!(true));
 
-	assert_eq!(Wire::Key::Fn(&Json, "alwaysShow"), serde_json::json!(true));
+	assert_eq!(Wire::Key::Fn(&JSON, "alwaysShow"), serde_json::json!(true));
 
-	assert_eq!(Wire::Key::Fn(&Json, "type"), serde_json::json!("item"));
+	assert_eq!(Wire::Key::Fn(&JSON, "type"), serde_json::json!("item"));
 
 	assert_eq!(
-		Wire::Key::Fn(&Json, "iconPath"),
+		Wire::Key::Fn(&JSON, "iconPath"),
 		serde_json::json!({ "id": "file-code" })
 	);
 
 	assert_eq!(
-		Wire::Key::Fn(&Json, "buttons"),
+		Wire::Key::Fn(&JSON, "buttons"),
 		serde_json::json!([{
 			"handle": 3,
 			"iconPathDto": { "id": "gear" },
@@ -72,23 +72,23 @@ fn Fn() {
 	);
 
 	assert_eq!(
-		Wire::Key::Fn(&Json, "tooltip"),
+		Wire::Key::Fn(&JSON, "tooltip"),
 		serde_json::json!("Open the file")
 	);
 
 	assert_eq!(
-		Wire::Key::Fn(&Json, "resourceUri"),
+		Wire::Key::Fn(&JSON, "resourceUri"),
 		serde_json::json!({ "path": "/w/main.rs", "scheme": "file" })
 	);
 
-	assert_eq!(Wire::Key::Fn(&Json, "handle"), serde_json::json!(7));
+	assert_eq!(Wire::Key::Fn(&JSON, "handle"), serde_json::json!(7));
 
-	assert_eq!(Json.as_object().expect("object").len(), 11);
+	assert_eq!(JSON.as_object().expect("object").len(), 11);
 
-	Wire::Absent::Fn(&Json, "kind");
+	Wire::Absent::Fn(&JSON, "kind");
 
 	assert_eq!(
-		RoundTrip::Json::Fn(&QuickPickItem::default()),
+		RoundTrip::JSON::Fn(&QuickPickItem::default()),
 		serde_json::json!({ "label": "" })
 	);
 
@@ -126,7 +126,7 @@ fn Fn() {
 	};
 
 	assert_eq!(
-		RoundTrip::Json::Fn(&Historic),
+		RoundTrip::JSON::Fn(&Historic),
 		serde_json::json!({
 			"label": "Plain",
 			"description": "Desc",

@@ -77,23 +77,23 @@ mod Test {
 			IgnoreFocusOut:Some(true),
 		};
 
-		let Json = serde_json::to_value(&Options).expect("serialise");
+		let JSON = serde_json::to_value(&Options).expect("serialise");
 
-		assert_eq!(Json["title"], "Name");
+		assert_eq!(JSON["title"], "Name");
 
-		assert_eq!(Json["placeHolder"], "Type a name");
+		assert_eq!(JSON["placeHolder"], "Type a name");
 
-		assert_eq!(Json["value"], "hello");
+		assert_eq!(JSON["value"], "hello");
 
-		assert_eq!(Json["valueSelection"], serde_json::json!([2, 5]));
+		assert_eq!(JSON["valueSelection"], serde_json::json!([2, 5]));
 
-		assert_eq!(Json["prompt"], "Pick a name");
+		assert_eq!(JSON["prompt"], "Pick a name");
 
-		assert_eq!(Json["isPassword"], true);
+		assert_eq!(JSON["isPassword"], true);
 
-		assert_eq!(Json["ignoreFocusOut"], true);
+		assert_eq!(JSON["ignoreFocusOut"], true);
 
-		assert_eq!(Json.as_object().expect("object").len(), 7);
+		assert_eq!(JSON.as_object().expect("object").len(), 7);
 	}
 
 	/// A default box serialises to `{}`: every option is omitted while `None`.

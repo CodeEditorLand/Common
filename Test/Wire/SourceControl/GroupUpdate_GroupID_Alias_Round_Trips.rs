@@ -1,4 +1,4 @@
-//! # Common::Test::Wire::SourceControl::GroupUpdate_GroupId_Alias_Round_Trips
+//! # Common::Test::Wire::SourceControl::GroupUpdate_GroupID_Alias_Round_Trips
 //!
 //! ## Contract
 //!
@@ -18,15 +18,15 @@ fn Fn() {
 		Label:"Changes".to_string(),
 	};
 
-	let Json = RoundTrip::Json::Fn(&Update);
+	let JSON = RoundTrip::JSON::Fn(&Update);
 
-	assert_eq!(Wire::Key::Fn(&Json, "groupId"), serde_json::json!("changes"));
+	assert_eq!(Wire::Key::Fn(&JSON, "groupId"), serde_json::json!("changes"));
 
-	assert_eq!(Wire::Key::Fn(&Json, "label"), serde_json::json!("Changes"));
+	assert_eq!(Wire::Key::Fn(&JSON, "label"), serde_json::json!("Changes"));
 
-	assert_eq!(Wire::Key::Fn(&Json, "providerHandle"), serde_json::json!(7));
+	assert_eq!(Wire::Key::Fn(&JSON, "providerHandle"), serde_json::json!(7));
 
-	Wire::Absent::Fn(&Json, "groupID");
+	Wire::Absent::Fn(&JSON, "groupID");
 
 	RoundTrip::Legacy::Fn(
 		serde_json::json!({
@@ -45,5 +45,5 @@ fn Fn() {
 		Label:"Staged".to_string(),
 	};
 
-	Wire::Absent::Fn(&RoundTrip::Json::Fn(&No_Handle), "providerHandle");
+	Wire::Absent::Fn(&RoundTrip::JSON::Fn(&No_Handle), "providerHandle");
 }

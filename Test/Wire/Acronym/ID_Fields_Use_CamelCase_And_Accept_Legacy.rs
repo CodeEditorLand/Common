@@ -1,4 +1,4 @@
-//! # Common::Test::Wire::Acronym::Id_Fields_Use_CamelCase_And_Accept_Legacy
+//! # Common::Test::Wire::Acronym::ID_Fields_Use_CamelCase_And_Accept_Legacy
 //!
 //! ## Contract
 //!
@@ -21,11 +21,11 @@ fn Fn() {
 
 	let Thread = DebugThread { ID:7, Name:"main".to_string() };
 
-	let Json = RoundTrip::Json::Fn(&Thread);
+	let JSON = RoundTrip::JSON::Fn(&Thread);
 
-	assert_eq!(Json, serde_json::json!({ "id": 7, "name": "main" }));
+	assert_eq!(JSON, serde_json::json!({ "id": 7, "name": "main" }));
 
-	Wire::Absent::Fn(&Json, "iD");
+	Wire::Absent::Fn(&JSON, "iD");
 
 	RoundTrip::Legacy::Fn(
 		serde_json::json!({ "iD": 7, "name": "main" }),
@@ -46,18 +46,18 @@ fn Fn() {
 		State:None,
 	};
 
-	let Json = RoundTrip::Json::Fn(&Tab);
+	let JSON = RoundTrip::JSON::Fn(&Tab);
 
-	assert_eq!(Wire::Key::Fn(&Json, "id"), serde_json::json!("tab-1"));
+	assert_eq!(Wire::Key::Fn(&JSON, "id"), serde_json::json!("tab-1"));
 
 	assert_eq!(
-		Wire::Key::Fn(&Json, "url"),
+		Wire::Key::Fn(&JSON, "url"),
 		serde_json::json!("https://example.test/")
 	);
 
-	Wire::Absent::Fn(&Json, "iD");
+	Wire::Absent::Fn(&JSON, "iD");
 
-	Wire::Absent::Fn(&Json, "uRL");
+	Wire::Absent::Fn(&JSON, "uRL");
 
 	RoundTrip::Legacy::Fn(
 		serde_json::json!({
@@ -79,11 +79,11 @@ fn Fn() {
 		..Default::default()
 	};
 
-	let Json = RoundTrip::Json::Fn(&Box);
+	let JSON = RoundTrip::JSON::Fn(&Box);
 
-	assert_eq!(Wire::Key::Fn(&Json, "id"), serde_json::json!(7));
+	assert_eq!(Wire::Key::Fn(&JSON, "id"), serde_json::json!(7));
 
-	Wire::Absent::Fn(&Json, "iD");
+	Wire::Absent::Fn(&JSON, "iD");
 
 	RoundTrip::Legacy::Fn(
 		serde_json::json!({
@@ -97,11 +97,11 @@ fn Fn() {
 	let Pick =
 		QuickPickSession { ID:9, Value:"o".to_string(), ..Default::default() };
 
-	let Json = RoundTrip::Json::Fn(&Pick);
+	let JSON = RoundTrip::JSON::Fn(&Pick);
 
-	assert_eq!(Wire::Key::Fn(&Json, "id"), serde_json::json!(9));
+	assert_eq!(Wire::Key::Fn(&JSON, "id"), serde_json::json!(9));
 
-	Wire::Absent::Fn(&Json, "iD");
+	Wire::Absent::Fn(&JSON, "iD");
 
 	RoundTrip::Legacy::Fn(
 		serde_json::json!({

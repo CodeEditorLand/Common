@@ -7,7 +7,7 @@ pub struct Struct {
 	pub Name:String,
 
 	/// The owning schema id, or empty when the source carries no schema id.
-	#[serde(rename = "SchemaId")]
+	#[serde(rename = "SchemaID")]
 	pub SchemaID:String,
 
 	/// Which owner the shape comes from.

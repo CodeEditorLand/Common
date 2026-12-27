@@ -34,18 +34,18 @@ fn Fn() {
 		Enabled:true,
 	};
 
-	let Json = RoundTrip::Json::Fn(&Box);
+	let JSON = RoundTrip::JSON::Fn(&Box);
 
-	assert_eq!(Wire::Key::Fn(&Json, "value"), serde_json::json!("draft"));
+	assert_eq!(Wire::Key::Fn(&JSON, "value"), serde_json::json!("draft"));
 
 	assert_eq!(
-		Wire::Key::Fn(&Json, "placeholder"),
+		Wire::Key::Fn(&JSON, "placeholder"),
 		serde_json::json!("Message")
 	);
 
-	assert_eq!(Wire::Key::Fn(&Json, "visible"), serde_json::json!(true));
+	assert_eq!(Wire::Key::Fn(&JSON, "visible"), serde_json::json!(true));
 
-	assert_eq!(Wire::Key::Fn(&Json, "enabled"), serde_json::json!(true));
+	assert_eq!(Wire::Key::Fn(&JSON, "enabled"), serde_json::json!(true));
 
 	let Hidden = InputBox {
 		Value:"".to_string(),
@@ -57,5 +57,5 @@ fn Fn() {
 		Enabled:true,
 	};
 
-	Wire::Absent::Fn(&RoundTrip::Json::Fn(&Hidden), "placeholder");
+	Wire::Absent::Fn(&RoundTrip::JSON::Fn(&Hidden), "placeholder");
 }

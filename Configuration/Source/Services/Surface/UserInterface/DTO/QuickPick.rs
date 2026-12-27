@@ -66,21 +66,21 @@ mod Test {
 			IgnoreFocusOut:Some(true),
 		};
 
-		let Json = serde_json::to_value(&Options).expect("serialise");
+		let JSON = serde_json::to_value(&Options).expect("serialise");
 
-		assert_eq!(Json["title"], "Pick one");
+		assert_eq!(JSON["title"], "Pick one");
 
-		assert_eq!(Json["placeHolder"], "Type to filter");
+		assert_eq!(JSON["placeHolder"], "Type to filter");
 
-		assert_eq!(Json["matchOnDescription"], true);
+		assert_eq!(JSON["matchOnDescription"], true);
 
-		assert_eq!(Json["matchOnDetail"], true);
+		assert_eq!(JSON["matchOnDetail"], true);
 
-		assert_eq!(Json["canPickMany"], true);
+		assert_eq!(JSON["canPickMany"], true);
 
-		assert_eq!(Json["ignoreFocusOut"], true);
+		assert_eq!(JSON["ignoreFocusOut"], true);
 
-		assert_eq!(Json.as_object().expect("object").len(), 6);
+		assert_eq!(JSON.as_object().expect("object").len(), 6);
 	}
 
 	/// A default options value serialises to `{}`: every field is omitted

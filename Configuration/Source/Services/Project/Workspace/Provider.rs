@@ -471,7 +471,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		let _ = (Scheme, ProviderHandle, SideCarIdentifier);
 
 		Err(Common::Enum::NotImplemented {
-			FeatureName:"Workspace::RegisterCanonicalUriProvider".to_string(),
+			FeatureName:"Workspace::RegisterCanonicalURIProvider".to_string(),
 		})
 	}
 

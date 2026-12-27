@@ -11,7 +11,7 @@ pub struct Struct {
 
 	/// The numeric channel id used on the wire; zero when the carrier has no
 	/// numeric id.
-	#[serde(rename = "NumericId")]
+	#[serde(rename = "NumericID")]
 	pub NumericID:u32,
 
 	/// What kind of channel this is.

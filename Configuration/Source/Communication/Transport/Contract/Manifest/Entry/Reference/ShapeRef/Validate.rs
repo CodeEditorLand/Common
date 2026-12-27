@@ -7,7 +7,7 @@ impl super::Struct {
 		if self.Source == ShapeSource::None {
 			if !self.Name.is_empty() || !self.SchemaID.is_empty() {
 				return Err(
-					"shape with Source=None must have an empty Name and SchemaId"
+					"shape with Source=None must have an empty Name and SchemaID"
 						.to_string(),
 				);
 			}

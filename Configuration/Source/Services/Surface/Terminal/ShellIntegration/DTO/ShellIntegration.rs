@@ -5,7 +5,8 @@
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
 	/// The shell's current working directory.
-	pub Cwd:Option<String>,
+	#[serde(rename = "cwd")]
+	pub CWD:Option<String>,
 
 	/// Whether the shell integration is trusted.
 	pub IsTrusted:bool,

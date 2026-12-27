@@ -1,4 +1,4 @@
-//! # Common::Test::Wire::SourceControl::Create_RootUri_Helper_Alias_Round_Trips
+//! # Common::Test::Wire::SourceControl::Create_RootURI_Helper_Alias_Round_Trips
 //!
 //! ## Contract
 //!
@@ -34,28 +34,28 @@ fn Fn() {
 		InputBoxDocumentURI:Some(Document.clone()),
 	};
 
-	let Json = RoundTrip::Json::Fn(&Made);
+	let JSON = RoundTrip::JSON::Fn(&Made);
 
-	assert_eq!(Wire::Key::Fn(&Json, "id"), serde_json::json!("git"));
+	assert_eq!(Wire::Key::Fn(&JSON, "id"), serde_json::json!("git"));
 
 	assert_eq!(
-		Wire::Key::Fn(&Json, "rootUri"),
+		Wire::Key::Fn(&JSON, "rootUri"),
 		serde_json::json!("file:///workspace")
 	);
 
-	assert_eq!(Wire::Key::Fn(&Json, "handle"), serde_json::json!(5));
+	assert_eq!(Wire::Key::Fn(&JSON, "handle"), serde_json::json!(5));
 
-	assert_eq!(Wire::Key::Fn(&Json, "parentHandle"), serde_json::json!(2));
+	assert_eq!(Wire::Key::Fn(&JSON, "parentHandle"), serde_json::json!(2));
 
-	assert_eq!(Wire::Key::Fn(&Json, "iconPath"), Icon);
+	assert_eq!(Wire::Key::Fn(&JSON, "iconPath"), Icon);
 
-	assert_eq!(Wire::Key::Fn(&Json, "inputBoxDocumentUri"), Document);
+	assert_eq!(Wire::Key::Fn(&JSON, "inputBoxDocumentUri"), Document);
 
-	Wire::Absent::Fn(&Json, "inputBoxDocumentURI");
+	Wire::Absent::Fn(&JSON, "inputBoxDocumentURI");
 
-	Wire::Absent::Fn(&Json, "iD");
+	Wire::Absent::Fn(&JSON, "iD");
 
-	Wire::Absent::Fn(&Json, "rootURI");
+	Wire::Absent::Fn(&JSON, "rootURI");
 
 	RoundTrip::Legacy::Fn(
 		serde_json::json!({
@@ -86,7 +86,7 @@ fn Fn() {
 		InputBoxDocumentURI:None,
 	};
 
-	let Sparse = RoundTrip::Json::Fn(&No_Handle);
+	let Sparse = RoundTrip::JSON::Fn(&No_Handle);
 
 	Wire::Absent::Fn(&Sparse, "handle");
 

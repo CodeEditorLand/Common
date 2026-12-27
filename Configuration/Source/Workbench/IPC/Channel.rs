@@ -460,7 +460,7 @@ DefineChannels! {
 	// --- Local PTY (Sky Bridge -> Mountain TerminalRouter) ---
 	LocalPTYSetActive                             => "localPty:setActive",
 
-	LocalPTYSetCwd                                => "localPty:setCwd",
+	LocalPTYSetCWD                                => "localPty:setCwd",
 
 	LocalPTYSetInteracted                         => "localPty:setInteracted",
 
@@ -835,7 +835,7 @@ DefineChannels! {
 
 	ProcessGetExecPath                            => "process:getExecPath",
 
-	ProcessGetPid                                 => "process:getPid",
+	ProcessGetPID                                 => "process:getPid",
 
 	ProcessGetPlatform                            => "process:getPlatform",
 
@@ -1059,13 +1059,13 @@ DefineChannels! {
 
 	LocalPTYGetBackendOS                          => "localPty:getBackendOS",
 
-	LocalPTYGetCwd                                => "localPty:getCwd",
+	LocalPTYGetCWD                                => "localPty:getCwd",
 
 	LocalPTYGetDefaultSystemShell                 => "localPty:getDefaultSystemShell",
 
 	LocalPTYGetEnvironment                        => "localPty:getEnvironment",
 
-	LocalPTYGetInitialCwd                         => "localPty:getInitialCwd",
+	LocalPTYGetInitialCWD                         => "localPty:getInitialCwd",
 
 	LocalPTYGetLatency                            => "localPty:getLatency",
 

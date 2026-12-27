@@ -25,30 +25,30 @@ fn Fn() {
 		NotificationID:Some("notif-42".to_string()),
 	};
 
-	let Json = RoundTrip::Json::Fn(&Options);
+	let JSON = RoundTrip::JSON::Fn(&Options);
 
-	assert_eq!(Wire::Key::Fn(&Json, "title"), serde_json::json!("Heads up"));
+	assert_eq!(Wire::Key::Fn(&JSON, "title"), serde_json::json!("Heads up"));
 
-	assert_eq!(Wire::Key::Fn(&Json, "isModal"), serde_json::json!(true));
+	assert_eq!(Wire::Key::Fn(&JSON, "isModal"), serde_json::json!(true));
 
 	assert_eq!(
-		Wire::Key::Fn(&Json, "detail"),
+		Wire::Key::Fn(&JSON, "detail"),
 		serde_json::json!("Something happened")
 	);
 
 	assert_eq!(
-		Wire::Key::Fn(&Json, "itemList"),
+		Wire::Key::Fn(&JSON, "itemList"),
 		serde_json::json!(["Retry", "Dismiss"])
 	);
 
-	assert_eq!(Wire::Key::Fn(&Json, "useCustom"), serde_json::json!(true));
+	assert_eq!(Wire::Key::Fn(&JSON, "useCustom"), serde_json::json!(true));
 
 	assert_eq!(
-		Wire::Key::Fn(&Json, "notificationId"),
+		Wire::Key::Fn(&JSON, "notificationId"),
 		serde_json::json!("notif-42")
 	);
 
-	assert_eq!(Json.as_object().expect("object").len(), 6);
+	assert_eq!(JSON.as_object().expect("object").len(), 6);
 
-	Wire::Absent::Fn(&Json, "notificationID");
+	Wire::Absent::Fn(&JSON, "notificationID");
 }

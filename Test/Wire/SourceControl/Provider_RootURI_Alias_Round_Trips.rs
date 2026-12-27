@@ -1,4 +1,4 @@
-//! # Common::Test::Wire::SourceControl::Provider_RootUri_Alias_Round_Trips
+//! # Common::Test::Wire::SourceControl::Provider_RootURI_Alias_Round_Trips
 //!
 //! ## Contract
 //!
@@ -43,31 +43,31 @@ fn Fn() {
 		InputBox:None,
 	};
 
-	let Json = RoundTrip::Json::Fn(&Full);
+	let JSON = RoundTrip::JSON::Fn(&Full);
 
-	assert_eq!(Wire::Key::Fn(&Json, "rootUri"), Root);
+	assert_eq!(Wire::Key::Fn(&JSON, "rootUri"), Root);
 
-	Wire::Absent::Fn(&Json, "rootURI");
+	Wire::Absent::Fn(&JSON, "rootURI");
 
-	assert_eq!(Wire::Key::Fn(&Json, "parentHandle"), serde_json::json!(3));
+	assert_eq!(Wire::Key::Fn(&JSON, "parentHandle"), serde_json::json!(3));
 
-	assert_eq!(Wire::Key::Fn(&Json, "iconPath"), Icon);
+	assert_eq!(Wire::Key::Fn(&JSON, "iconPath"), Icon);
 
-	assert_eq!(Wire::Key::Fn(&Json, "inputBoxDocumentUri"), Document);
+	assert_eq!(Wire::Key::Fn(&JSON, "inputBoxDocumentUri"), Document);
 
-	Wire::Absent::Fn(&Json, "inputBoxDocumentURI");
+	Wire::Absent::Fn(&JSON, "inputBoxDocumentURI");
 
-	assert_eq!(Wire::Key::Fn(&Json, "identifier"), serde_json::json!("git"));
+	assert_eq!(Wire::Key::Fn(&JSON, "identifier"), serde_json::json!("git"));
 
-	assert_eq!(Wire::Key::Fn(&Json, "label"), serde_json::json!("Git"));
+	assert_eq!(Wire::Key::Fn(&JSON, "label"), serde_json::json!("Git"));
 
-	assert_eq!(Wire::Key::Fn(&Json, "count"), serde_json::json!(3));
+	assert_eq!(Wire::Key::Fn(&JSON, "count"), serde_json::json!(3));
 
-	Wire::Absent::Fn(&Json, "commitTemplate");
+	Wire::Absent::Fn(&JSON, "commitTemplate");
 
-	Wire::Absent::Fn(&Json, "acceptInputCommand");
+	Wire::Absent::Fn(&JSON, "acceptInputCommand");
 
-	Wire::Absent::Fn(&Json, "inputBox");
+	Wire::Absent::Fn(&JSON, "inputBox");
 
 	RoundTrip::Legacy::Fn(
 		serde_json::json!({

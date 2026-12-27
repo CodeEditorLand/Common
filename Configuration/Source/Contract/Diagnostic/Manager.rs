@@ -428,7 +428,7 @@ mod Test {
 	/// `ExportDiagnostics` sets `export: "json"` by default and forwards an
 	/// explicit format name.
 	#[tokio::test]
-	async fn ExportDiagnosticsDefaultsToJson() {
+	async fn ExportDiagnosticsDefaultsToJSON() {
 		let Provider = RecordingProvider::New();
 
 		let Answer = Provider.ExportDiagnostics(None).await.expect("export");

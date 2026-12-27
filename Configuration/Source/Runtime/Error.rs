@@ -371,8 +371,8 @@ pub mod Common {
 
 	/// Converts invalid UTF-8 text into `Enum::SerializationError`.
 	impl From<std::string::FromUtf8Error> for Enum {
-		fn from(Utf8Error:std::string::FromUtf8Error) -> Self {
-			Enum::SerializationError { Description:Utf8Error.to_string() }
+		fn from(UTF8Error:std::string::FromUtf8Error) -> Self {
+			Enum::SerializationError { Description:UTF8Error.to_string() }
 		}
 	}
 

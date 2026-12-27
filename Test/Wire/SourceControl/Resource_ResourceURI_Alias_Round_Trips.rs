@@ -1,4 +1,4 @@
-//! # Common::Test::Wire::SourceControl::Resource_ResourceUri_Alias_Round_Trips
+//! # Common::Test::Wire::SourceControl::Resource_ResourceURI_Alias_Round_Trips
 //!
 //! ## Contract
 //!
@@ -22,19 +22,19 @@ fn Fn() {
 		Decorations:serde_json::json!({ "strikeThrough": true }),
 	};
 
-	let Json = RoundTrip::Json::Fn(&Changed);
+	let JSON = RoundTrip::JSON::Fn(&Changed);
 
-	assert_eq!(Wire::Key::Fn(&Json, "resourceUri"), URI);
+	assert_eq!(Wire::Key::Fn(&JSON, "resourceUri"), URI);
 
-	Wire::Absent::Fn(&Json, "resourceURI");
+	Wire::Absent::Fn(&JSON, "resourceURI");
 
 	assert_eq!(
-		Wire::Key::Fn(&Json, "groupIdentifier"),
+		Wire::Key::Fn(&JSON, "groupIdentifier"),
 		serde_json::json!("changes")
 	);
 
 	assert_eq!(
-		Wire::Key::Fn(&Json, "decorations"),
+		Wire::Key::Fn(&JSON, "decorations"),
 		serde_json::json!({ "strikeThrough": true })
 	);
 

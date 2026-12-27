@@ -36,7 +36,7 @@ impl super::Struct {
 
 				if self.ChannelID.is_none() {
 					return Err(format!(
-						"entry {}: ChannelCall requires a ChannelId",
+						"entry {}: ChannelCall requires a ChannelID",
 						self.ID
 					));
 				}
@@ -56,7 +56,7 @@ impl super::Struct {
 
 				if self.ChannelID.is_none() {
 					return Err(format!(
-						"entry {}: ChannelEvent requires a ChannelId",
+						"entry {}: ChannelEvent requires a ChannelID",
 						self.ID
 					));
 				}

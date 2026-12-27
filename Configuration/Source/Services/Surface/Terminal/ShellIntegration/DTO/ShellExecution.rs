@@ -14,7 +14,8 @@ pub struct Struct {
 	pub Args:Vec<String>,
 
 	/// The command's working directory.
-	pub Cwd:Option<String>,
+	#[serde(rename = "cwd")]
+	pub CWD:Option<String>,
 }
 
 use serde::{Deserialize, Serialize};

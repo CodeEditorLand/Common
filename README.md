@@ -115,7 +115,7 @@ It defines several things that the rest of the system depends on:
   `ExtensionManagement`, `FileSystem`, `IPC`, `Keybinding`, `LanguageFeature`,
   `LanguageModel`, `Localization`, `Notebook`, `Output`, `Progress`, `Search`,
   `Secret`, `SourceControlManagement`, `Storage`, `Synchronization`, `Tasks`,
-  `Workspace`, `Testing`, `StatusBar`, `Terminal`, `TreeView`, `UriHandler`,
+  `Workspace`, `Testing`, `StatusBar`, `Terminal`, `TreeView`, `URIHandler`,
   `UserInterface`, `Webview` and `Window`. Each trait says _what_ needs to
   happen, never _how_.
 - **Effect system** - `Effect::Action::Struct` describes an async operation as a
@@ -421,7 +421,7 @@ constructor.
 | `Services`  | `Surface::StatusBar`               | `StatusBar::Provider::Trait`                                                                                          | Status bar items                   |
 | `Services`  | `Surface::Terminal`                | `Terminal::Provider::Trait`, `Terminal::ShellIntegration::Trait`                                                      | Terminals                          |
 | `Services`  | `Surface::TreeView`                | `TreeView::Provider::Trait`                                                                                           | Tree views                         |
-| `Services`  | `Surface::UriHandler`              | `UriHandler::Trait`                                                                                                   | External URI handling              |
+| `Services`  | `Surface::URIHandler`              | `URIHandler::Trait`                                                                                                   | External URI handling              |
 | `Services`  | `Surface::UserInterface`           | `UserInterface::Provider::Trait`                                                                                      | Dialogs, messages and prompts      |
 | `Services`  | `Surface::Webview`                 | `Webview::Provider::Trait`                                                                                            | Webview panels                     |
 | `Services`  | `Surface::Window`                  | `Window::Trait`                                                                                                       | Window and editor surface          |
@@ -448,7 +448,7 @@ Element/Common/
 │       ├── Services.rs               # Services namespace router (Project / Quality / Surface)
 │       ├── Services/                 # Project (SourceControlManagement, Storage, Synchronization,
 │       │                             # Tasks, Workspace), Quality (Testing), Surface (StatusBar,
-│       │                             # Terminal, TreeView, UriHandler, UserInterface, Webview, Window)
+│       │                             # Terminal, TreeView, URIHandler, UserInterface, Webview, Window)
 │       ├── Runtime.rs                # Runtime namespace router
 │       ├── Runtime/
 │       │   ├── Assembly.rs           # Composite assembly declaration (12 materials)

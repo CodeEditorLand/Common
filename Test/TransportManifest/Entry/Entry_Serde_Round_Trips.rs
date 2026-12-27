@@ -28,7 +28,7 @@ fn Fn() {
 
 	assert!(Value.get("Proxy").is_none());
 
-	assert!(Value.get("ChannelId").is_none());
+	assert!(Value.get("ChannelID").is_none());
 }
 
 use Common::{

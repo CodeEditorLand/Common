@@ -362,7 +362,7 @@ three namespaces are:
 | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `Contract`  | `Authentication`, `Chat`, `Command`, `Comments`, `Configuration`, `CustomEditor`, `Debug`, `Decoration`, `Diagnostic`, `Document`, `ExtensionManagement`                                                              |
 | `Workbench` | `FileSystem`, `IPC`, `Keybinding`, `LanguageFeature`, `LanguageModel`, `Localization`, `Notebook`, `Output`, `Progress`, `Search`, `Secret`                                                                           |
-| `Services`  | `Project` (`SourceControlManagement`, `Storage`, `Synchronization`, `Tasks`, `Workspace`), `Quality` (`Testing`), `Surface` (`StatusBar`, `Terminal`, `TreeView`, `UriHandler`, `UserInterface`, `Webview`, `Window`) |
+| `Services`  | `Project` (`SourceControlManagement`, `Storage`, `Synchronization`, `Tasks`, `Workspace`), `Quality` (`Testing`), `Surface` (`StatusBar`, `Terminal`, `TreeView`, `URIHandler`, `UserInterface`, `Webview`, `Window`) |
 
 `Configuration/Source/Contract.rs` splits its modules into the `Service` and
 `Editor` category routers; `Configuration/Source/Services.rs` splits its modules

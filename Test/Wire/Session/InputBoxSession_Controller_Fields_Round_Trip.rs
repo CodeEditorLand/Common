@@ -34,33 +34,33 @@ fn Fn() {
 		Busy:Some(true),
 	};
 
-	let Json = RoundTrip::Json::Fn(&Full);
+	let JSON = RoundTrip::JSON::Fn(&Full);
 
-	assert_eq!(Wire::Key::Fn(&Json, "value"), serde_json::json!("hello"));
+	assert_eq!(Wire::Key::Fn(&JSON, "value"), serde_json::json!("hello"));
 
-	assert_eq!(Wire::Key::Fn(&Json, "password"), serde_json::json!(true));
+	assert_eq!(Wire::Key::Fn(&JSON, "password"), serde_json::json!(true));
 
 	assert_eq!(
-		Wire::Key::Fn(&Json, "validationMessage"),
+		Wire::Key::Fn(&JSON, "validationMessage"),
 		serde_json::json!("Required")
 	);
 
 	assert_eq!(
-		Wire::Key::Fn(&Json, "valueSelection"),
+		Wire::Key::Fn(&JSON, "valueSelection"),
 		serde_json::json!([2, 5])
 	);
 
-	assert_eq!(Wire::Key::Fn(&Json, "busy"), serde_json::json!(true));
+	assert_eq!(Wire::Key::Fn(&JSON, "busy"), serde_json::json!(true));
 
-	assert_eq!(Json.as_object().expect("object").len(), 10);
+	assert_eq!(JSON.as_object().expect("object").len(), 10);
 
-	let Default_Json = RoundTrip::Json::Fn(&Session::default());
+	let Default_JSON = RoundTrip::JSON::Fn(&Session::default());
 
-	let Object = Default_Json.as_object().expect("object");
+	let Object = Default_JSON.as_object().expect("object");
 
-	Wire::Absent::Fn(&Default_Json, "valueSelection");
+	Wire::Absent::Fn(&Default_JSON, "valueSelection");
 
-	Wire::Absent::Fn(&Default_Json, "busy");
+	Wire::Absent::Fn(&Default_JSON, "busy");
 
 	assert_eq!(Object.len(), 8);
 
@@ -76,14 +76,14 @@ fn Fn() {
 		..Default::default()
 	};
 
-	let Json = RoundTrip::Json::Fn(&Edge);
+	let JSON = RoundTrip::JSON::Fn(&Edge);
 
 	assert_eq!(
-		Wire::Key::Fn(&Json, "valueSelection"),
+		Wire::Key::Fn(&JSON, "valueSelection"),
 		serde_json::json!([1, 1])
 	);
 
-	assert_eq!(Wire::Key::Fn(&Json, "busy"), serde_json::json!(false));
+	assert_eq!(Wire::Key::Fn(&JSON, "busy"), serde_json::json!(false));
 
 	let Absent:Session =
 		serde_json::from_value(serde_json::to_value(&Edge).expect("serialise"))
@@ -104,12 +104,12 @@ fn Fn() {
 		("busy", serde_json::json!("yes")),
 		("busy", serde_json::json!(1)),
 	] {
-		let mut Json = Base.clone();
+		let mut JSON = Base.clone();
 
-		Json.as_object_mut().expect("object").insert(Key.to_string(), Bad);
+		JSON.as_object_mut().expect("object").insert(Key.to_string(), Bad);
 
 		assert!(
-			serde_json::from_value::<Session>(Json).is_err(),
+			serde_json::from_value::<Session>(JSON).is_err(),
 			"expected refusal for {Key}"
 		);
 	}

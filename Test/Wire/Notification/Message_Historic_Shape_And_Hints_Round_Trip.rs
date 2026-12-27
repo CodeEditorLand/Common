@@ -27,7 +27,7 @@ fn Fn() {
 	};
 
 	assert_eq!(
-		RoundTrip::Json::Fn(&Historic),
+		RoundTrip::JSON::Fn(&Historic),
 		serde_json::json!({ "title": "Title", "detail": "Detail" })
 	);
 
@@ -42,12 +42,12 @@ fn Fn() {
 
 	assert_eq!(Decoded.NotificationID.as_deref(), Some("ext-7"));
 
-	let Json = RoundTrip::Json::Fn(&Decoded);
+	let JSON = RoundTrip::JSON::Fn(&Decoded);
 
-	assert_eq!(Wire::Key::Fn(&Json, "useCustom"), serde_json::json!(false));
+	assert_eq!(Wire::Key::Fn(&JSON, "useCustom"), serde_json::json!(false));
 
 	assert_eq!(
-		Wire::Key::Fn(&Json, "notificationId"),
+		Wire::Key::Fn(&JSON, "notificationId"),
 		serde_json::json!("ext-7")
 	);
 

@@ -52,7 +52,7 @@ DefineSkyEvents! {
 	ConfigurationChanged                          => "sky://configuration/changed",
 
 	// --- Debug ---
-	DebugDapMessage                               => "sky://debug/dap-message",
+	DebugDAPMessage                               => "sky://debug/dap-message",
 
 	DebugRegister                                 => "sky://debug/register",
 
@@ -382,16 +382,16 @@ DefineSkyEvents! {
 	// --- AI settings search ---
 	// Fired by `MainThreadLanguageModels` when an ext-host provider registers
 	// or unregisters. Payload: `{ handle }`.
-	AiSettingsSearchProviderRegistered            => "sky://aiSettingsSearch/providerRegistered",
+	AISettingsSearchProviderRegistered            => "sky://aiSettingsSearch/providerRegistered",
 
-	AiSettingsSearchProviderUnregistered          => "sky://aiSettingsSearch/providerUnregistered",
+	AISettingsSearchProviderUnregistered          => "sky://aiSettingsSearch/providerUnregistered",
 
 	// Fired when a provider returns a result. Payload: `{ handle, result }`.
-	AiSettingsSearchResult                        => "sky://aiSettingsSearch/result",
+	AISettingsSearchResult                        => "sky://aiSettingsSearch/result",
 
 	// Fired after `startAiSettingsSearch` fans out to every provider.
 	// Payload: `{ providers, query }`.
-	AiSettingsSearchStarted                       => "sky://aiSettingsSearch/started",
+	AISettingsSearchStarted                       => "sky://aiSettingsSearch/started",
 
 	// --- Comments ---
 	// Fired by MainThreadServices' comment arms and by
