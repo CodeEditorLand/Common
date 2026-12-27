@@ -14,7 +14,7 @@ fn Fn() {
 
 	Request.Method = "valid.method".to_string();
 
-	Request.CorrelationIdentifier = Some("".to_string());
+	Request.CorrelationID = Some("".to_string());
 
 	assert!(Request.Validate().is_err());
 }

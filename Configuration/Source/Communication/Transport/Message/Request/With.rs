@@ -1,7 +1,7 @@
 //! # Transport::Request::With: chainable request setters
 
 /// Sets the correlation identifier.
-pub mod WithCorrelationIdentifier;
+pub mod WithCorrelationID;
 
 /// Sets one metadata entry.
 pub mod WithMetadata;

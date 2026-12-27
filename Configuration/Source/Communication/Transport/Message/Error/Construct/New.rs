@@ -8,7 +8,7 @@ impl Struct {
 
 			Context:std::collections::HashMap::new(),
 
-			CorrelationIdentifier:None,
+			CorrelationID:None,
 
 			Message:Message.into(),
 

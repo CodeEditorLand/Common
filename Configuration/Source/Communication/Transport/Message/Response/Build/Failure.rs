@@ -3,14 +3,14 @@
 impl Struct {
 	/// Creates a new error response with the given correlation ID and error.
 	pub fn Failure(
-		CorrelationIdentifier:Correlation::Type,
+		CorrelationID:Correlation::Type,
 
 		Error:Error::Struct,
 
 		Payload:Option<Vec<u8>>,
 	) -> Self {
 		Self {
-			CorrelationIdentifier,
+			CorrelationID,
 
 			Error:Some(Error),
 

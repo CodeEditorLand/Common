@@ -3,12 +3,12 @@
 impl Struct {
 	/// Creates a new error response from a transport error.
 	pub fn FromTransportError(
-		CorrelationIdentifier:Correlation::Type,
+		CorrelationID:Correlation::Type,
 
 		TransportError:&crate::Transport::Error::Struct,
 	) -> Self {
 		Self::Failure(
-			CorrelationIdentifier,
+			CorrelationID,
 			Error::Struct {
 				Code:TransportError.Code,
 				Details:HashMap::new(),

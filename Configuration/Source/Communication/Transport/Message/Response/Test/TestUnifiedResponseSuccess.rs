@@ -7,7 +7,7 @@ fn Fn() {
 
 	assert!(Response.Success);
 
-	assert_eq!(Response.CorrelationIdentifier, "req-123");
+	assert_eq!(Response.CorrelationID, "req-123");
 
 	assert_eq!(Response.Payload, b"result");
 

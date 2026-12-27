@@ -7,7 +7,7 @@ impl Clone for Struct {
 
 			Context:self.Context.clone(),
 
-			CorrelationIdentifier:self.CorrelationIdentifier.clone(),
+			CorrelationID:self.CorrelationID.clone(),
 
 			Message:self.Message.clone(),
 

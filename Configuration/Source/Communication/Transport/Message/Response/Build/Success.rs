@@ -4,12 +4,12 @@ impl Struct {
 	/// Creates a new successful response with the given correlation ID and
 	/// payload.
 	pub fn Success(
-		CorrelationIdentifier:Correlation::Type,
+		CorrelationID:Correlation::Type,
 
 		Payload:Vec<u8>,
 	) -> Self {
 		Self {
-			CorrelationIdentifier,
+			CorrelationID,
 
 			Error:None,
 

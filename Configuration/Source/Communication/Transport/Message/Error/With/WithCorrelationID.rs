@@ -1,13 +1,13 @@
-//! # Transport::Error::WithCorrelationIdentifier: Struct method
+//! # Transport::Error::WithCorrelationID: Struct method
 
 impl Struct {
 	/// Sets the correlation/request ID on this error.
-	pub fn WithCorrelationIdentifier(
+	pub fn WithCorrelationID(
 		mut self,
 
-		CorrelationIdentifier:&str,
+		CorrelationID:&str,
 	) -> Self {
-		self.CorrelationIdentifier = Some(CorrelationIdentifier.to_string());
+		self.CorrelationID = Some(CorrelationID.to_string());
 
 		self
 	}

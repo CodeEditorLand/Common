@@ -4,7 +4,7 @@
 //!
 //! - `Struct::New(Code, Message) -> Self`: builds an error with no source,
 //!   method, correlation id, transport kind, retry count or context.
-//! - `WithTransportKind`/`WithMethod`/`WithCorrelationIdentifier`/
+//! - `WithTransportKind`/`WithMethod`/`WithCorrelationID`/
 //!   `WithRetryAttempt`/`WithContext`/`WithSource`: chainable setters for the
 //!   matching field.
 //! - `IsRetryable() -> bool` and `RetryDelayMilliseconds() -> u64` delegate to
@@ -42,7 +42,7 @@ pub struct Struct {
 	pub Method:Option<String>,
 
 	/// The correlation/request ID for tracing.
-	pub CorrelationIdentifier:Option<String>,
+	pub CorrelationID:Option<String>,
 
 	/// Number of retry attempts before this failure.
 	pub RetryAttempt:u32,

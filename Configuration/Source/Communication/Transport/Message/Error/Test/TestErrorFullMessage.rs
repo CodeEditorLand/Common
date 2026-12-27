@@ -6,7 +6,7 @@
 fn Fn() {
 	let Error = Struct::Timeout("Operation timed out")
 		.WithMethod("get_file")
-		.WithCorrelationIdentifier("abc-123")
+		.WithCorrelationID("abc-123")
 		.WithTransportKind("grpc");
 
 	let FullMessage = Error.FullMessage();

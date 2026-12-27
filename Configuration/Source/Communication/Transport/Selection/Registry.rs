@@ -289,7 +289,7 @@ mod Test {
 			Request:Request::Struct,
 		) -> Result<Response::Struct, Error::Struct> {
 			Ok(Response::Struct::Success(
-				C!(Request.CorrelationIdentifier.clone() |> Default),
+				C!(Request.CorrelationID.clone() |> Default),
 				Vec::new(),
 			))
 		}
@@ -353,7 +353,7 @@ mod Test {
 			Request:Request::Struct,
 		) -> Result<Response::Struct, Error::Struct> {
 			Ok(Response::Struct::Success(
-				C!(Request.CorrelationIdentifier.clone() |> Default),
+				C!(Request.CorrelationID.clone() |> Default),
 				Vec::new(),
 			))
 		}

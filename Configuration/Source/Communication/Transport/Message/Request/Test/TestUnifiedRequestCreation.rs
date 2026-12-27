@@ -8,7 +8,7 @@ fn Fn() {
 
 	assert!(!Request.Method.is_empty());
 
-	assert!(Request.CorrelationIdentifier.is_some());
+	assert!(Request.CorrelationID.is_some());
 
 	assert_eq!(Request.Payload, Vec::<u8>::new());
 

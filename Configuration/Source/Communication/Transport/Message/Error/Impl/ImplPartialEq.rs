@@ -6,7 +6,7 @@ impl PartialEq for Struct {
 			&& self.Message == Other.Message
 			&& self.TransportKind == Other.TransportKind
 			&& self.Method == Other.Method
-			&& self.CorrelationIdentifier == Other.CorrelationIdentifier
+			&& self.CorrelationID == Other.CorrelationID
 			&& self.RetryAttempt == Other.RetryAttempt
 			&& self.Context == Other.Context
 	}

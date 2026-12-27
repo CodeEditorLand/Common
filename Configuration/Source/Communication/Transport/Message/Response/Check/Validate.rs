@@ -5,11 +5,11 @@ impl Struct {
 	///
 	/// # Errors
 	///
-	/// Returns a message when `CorrelationIdentifier` is empty, when
+	/// Returns a message when `CorrelationID` is empty, when
 	/// `Success` is `true` and `Error` is set, or when `Success` is `false`
 	/// and `Error` is absent.
 	pub fn Validate(&self) -> Result<(), String> {
-		if self.CorrelationIdentifier.is_empty() {
+		if self.CorrelationID.is_empty() {
 			return Err("correlation_id cannot be empty".to_string());
 		}
 

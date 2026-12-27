@@ -11,7 +11,7 @@ fn Fn() {
 
 	assert!(!Response.Success);
 
-	assert_eq!(Response.CorrelationIdentifier, "req-456");
+	assert_eq!(Response.CorrelationID, "req-456");
 
 	assert!(Response.Error.is_some());
 

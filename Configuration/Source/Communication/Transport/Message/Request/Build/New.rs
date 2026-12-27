@@ -4,7 +4,7 @@ impl Struct {
 	/// Creates a new request with the given method.
 	pub fn New(Method:impl Into<String>) -> Self {
 		Self {
-			CorrelationIdentifier:Some(Correlation::UUID::Struct::Generate()),
+			CorrelationID:Some(Correlation::UUID::Struct::Generate()),
 
 			CreatedAt:Timestamp::System::Struct::Now(),
 

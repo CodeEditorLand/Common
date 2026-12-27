@@ -5,12 +5,12 @@
 fn Fn() {
 	let Error = Struct::New(Code::Enum::Timeout, "Request timed out")
 		.WithMethod("ping")
-		.WithCorrelationIdentifier("12345")
+		.WithCorrelationID("12345")
 		.WithContext("endpoint", "localhost:50051");
 
 	assert_eq!(Error.Method, Some("ping".to_string()));
 
-	assert_eq!(Error.CorrelationIdentifier, Some("12345".to_string()));
+	assert_eq!(Error.CorrelationID, Some("12345".to_string()));
 
 	assert_eq!(
 		Error.Context.get("endpoint"),

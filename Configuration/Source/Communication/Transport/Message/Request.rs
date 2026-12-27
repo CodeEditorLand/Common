@@ -4,13 +4,13 @@
 //!
 //! - `Struct::New(Method) -> Self`: generates a correlation id and creation
 //!   timestamp; metadata and payload are empty and no transport hint is set.
-//! - `WithCorrelationIdentifier`/`WithPayload`/`WithMetadata`/
+//! - `WithCorrelationID`/`WithPayload`/`WithMetadata`/
 //!   `WithMetadataMap`/`WithTransportHint`: chainable setters; `WithTimeout`
 //!   and `WithPriority` write `timeout_ms` and `priority` into `Metadata`.
 //! - `TimeoutMilliseconds() -> Option<u64>` and `Priority() -> Option<u32>`:
 //!   parse those metadata keys; an absent key yields `None`.
 //! - `Validate() -> Result<(), String>`: refuses an empty `Method`, an empty
-//!   `CorrelationIdentifier` when present, a non-numeric or zero `timeout_ms`,
+//!   `CorrelationID` when present, a non-numeric or zero `timeout_ms`,
 //!   a non-numeric `priority`, an empty or non-token metadata key and a
 //!   metadata value containing a control character (mechanism: `Result`).
 //! - `MUST NOT` treat a present but unparseable `timeout_ms` as "no deadline":
@@ -30,8 +30,13 @@
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Struct {
 	/// Unique correlation ID for request/response matching.
-	#[serde(skip_serializing_if = "Option::is_none")]
-	pub CorrelationIdentifier:Option<Correlation::Type>,
+	#[serde(
+		rename = "correlationID",
+		alias = "CorrelationIdentifier",
+		alias = "correlationId",
+		skip_serializing_if = "Option::is_none"
+	)]
+	pub CorrelationID:Option<Correlation::Type>,
 
 	/// The method to invoke, using dot notation (e.g., "fileSystem.readFile").
 	pub Method:String,

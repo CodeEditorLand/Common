@@ -15,11 +15,11 @@ impl Struct {
 			None => {},
 		}
 
-		match &self.CorrelationIdentifier {
-			Some(CorrelationIdentifier) => {
+		match &self.CorrelationID {
+			Some(CorrelationID) => {
 				MessageText.Text(&format!(
 					" (correlation_id: {})",
-					CorrelationIdentifier
+					CorrelationID
 				));
 			},
 

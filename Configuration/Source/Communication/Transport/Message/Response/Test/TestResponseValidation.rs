@@ -9,7 +9,7 @@ fn Fn() {
 
 	let mut Invalid = Response.clone();
 
-	Invalid.CorrelationIdentifier = String::new();
+	Invalid.CorrelationID = String::new();
 
 	assert!(Invalid.Validate().is_err());
 

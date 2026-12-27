@@ -1,13 +1,13 @@
-//! # Transport::Request::WithCorrelationIdentifier: Struct method
+//! # Transport::Request::WithCorrelationID: Struct method
 
 impl Struct {
 	/// Sets the correlation ID explicitly.
-	pub fn WithCorrelationIdentifier(
+	pub fn WithCorrelationID(
 		mut self,
 
-		CorrelationIdentifier:Correlation::Type,
+		CorrelationID:Correlation::Type,
 	) -> Self {
-		self.CorrelationIdentifier = Some(CorrelationIdentifier);
+		self.CorrelationID = Some(CorrelationID);
 
 		self
 	}

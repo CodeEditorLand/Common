@@ -5,7 +5,7 @@ impl Struct {
 	///
 	/// # Errors
 	///
-	/// Returns a message when `Method` is empty, `CorrelationIdentifier` is
+	/// Returns a message when `Method` is empty, `CorrelationID` is
 	/// present but empty, `timeout_ms` is not a positive number, or
 	/// `priority` is not a number.
 	pub fn Validate(&self) -> Result<(), String> {
@@ -13,7 +13,7 @@ impl Struct {
 			return Err("method cannot be empty".to_string());
 		}
 
-		match &self.CorrelationIdentifier {
+		match &self.CorrelationID {
 			Some(Identifier) => {
 				if Identifier.is_empty() {
 					return Err("correlation_id cannot be empty if specified"

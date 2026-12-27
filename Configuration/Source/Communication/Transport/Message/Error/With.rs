@@ -4,7 +4,7 @@
 pub mod WithContext;
 
 /// Sets the correlation/request id.
-pub mod WithCorrelationIdentifier;
+pub mod WithCorrelationID;
 
 /// Sets the invoked method.
 pub mod WithMethod;
