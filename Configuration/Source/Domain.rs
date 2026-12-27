@@ -17,3 +17,7 @@ pub mod LifecyclePhase;
 
 /// The config entries reflected from Mountain's Tauri configuration.
 pub mod TauriConfig;
+
+/// The typed runtime availability vocabulary and pure resolvers shared by the
+/// generated FeatureCore manifest and Mountain's runtime diagnostics.
+pub mod FeatureAvailability;
