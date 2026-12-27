@@ -375,13 +375,13 @@ pub(crate) const Const:&[(&str, &str)] = &[
 
 	("Local_PTY_Get_Backend_OS", Store::Foundation::Vocabulary::IPC::Local_PTY_Get_Backend_OS),
 
-	("Local_PTY_Get_CWD", Store::Foundation::Vocabulary::IPC::Local_PTY_Get_Cwd),
+	("Local_PTY_Get_CWD", Store::Foundation::Vocabulary::IPC::Local_PTY_Get_CWD),
 
 	("Local_PTY_Get_Default_System_Shell", Store::Foundation::Vocabulary::IPC::Local_PTY_Get_Default_System_Shell),
 
 	("Local_PTY_Get_Environment", Store::Foundation::Vocabulary::IPC::Local_PTY_Get_Environment),
 
-	("Local_PTY_Get_Initial_CWD", Store::Foundation::Vocabulary::IPC::Local_PTY_Get_Initial_Cwd),
+	("Local_PTY_Get_Initial_CWD", Store::Foundation::Vocabulary::IPC::Local_PTY_Get_Initial_CWD),
 
 	("Local_PTY_Get_Latency", Store::Foundation::Vocabulary::IPC::Local_PTY_Get_Latency),
 
@@ -421,7 +421,7 @@ pub(crate) const Const:&[(&str, &str)] = &[
 
 	("Local_PTY_Set_Active", Store::Foundation::Vocabulary::IPC::Local_PTY_Set_Active),
 
-	("Local_PTY_Set_CWD", Store::Foundation::Vocabulary::IPC::Local_PTY_Set_Cwd),
+	("Local_PTY_Set_CWD", Store::Foundation::Vocabulary::IPC::Local_PTY_Set_CWD),
 
 	("Local_PTY_Set_Interacted", Store::Foundation::Vocabulary::IPC::Local_PTY_Set_Interacted),
 
@@ -711,7 +711,7 @@ pub(crate) const Const:&[(&str, &str)] = &[
 
 	("Process_Get_Memory_Info", Store::Foundation::Vocabulary::IPC::Process_Get_Memory_Info),
 
-	("Process_Get_PID", Store::Foundation::Vocabulary::IPC::Process_Get_Pid),
+	("Process_Get_PID", Store::Foundation::Vocabulary::IPC::Process_Get_PID),
 
 	("Process_Get_Platform", Store::Foundation::Vocabulary::IPC::Process_Get_Platform),
 
@@ -725,11 +725,11 @@ pub(crate) const Const:&[(&str, &str)] = &[
 
 	("Quick_Input_Show_Quick_Pick", Store::Foundation::Vocabulary::IPC::Quick_Input_Show_Quick_Pick),
 
-	("SCM_Create_Source_Control", Store::Foundation::Vocabulary::IPC::Scm_Create_Source_Control),
+	("SCM_Create_Source_Control", Store::Foundation::Vocabulary::IPC::SCM_Create_Source_Control),
 
-	("SCM_Get_Source_Controls", Store::Foundation::Vocabulary::IPC::Scm_Get_Source_Controls),
+	("SCM_Get_Source_Controls", Store::Foundation::Vocabulary::IPC::SCM_Get_Source_Controls),
 
-	("SCM_Set_Active_Provider", Store::Foundation::Vocabulary::IPC::Scm_Set_Active_Provider),
+	("SCM_Set_Active_Provider", Store::Foundation::Vocabulary::IPC::SCM_Set_Active_Provider),
 
 	("Storage_Close", Store::Foundation::Vocabulary::IPC::Storage_Close),
 
