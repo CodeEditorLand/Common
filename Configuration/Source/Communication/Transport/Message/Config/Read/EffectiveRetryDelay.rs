@@ -5,16 +5,15 @@ impl Struct {
 	/// jitter.
 	///
 	/// The configured maximum is a hard ceiling: jitter may shorten a delay,
-	/// never push it past the cap.
+	/// never push it past the cap. The doubling and its saturation are owned
+	/// by `Hosted::Backoff::Exponential`; jitter and the post-jitter cap stay
+	/// local because they are transport policy.
 	pub fn EffectiveRetryDelay(&self, Attempt:u32) -> Duration {
-		let mut Delay = self
-			.RetryBaseDelay
-			.checked_mul(1u32.checked_shl(Attempt.min(30)).unwrap_or(u32::MAX))
-			.unwrap_or(self.RetryMaximumDelay);
-
-		if Delay > self.RetryMaximumDelay {
-			Delay = self.RetryMaximumDelay;
-		}
+		let mut Delay = Hosted::Backoff::Exponential::Fn(
+			Attempt,
+			self.RetryBaseDelay,
+			self.RetryMaximumDelay,
+		);
 
 		if self.RetryJitterEnabled {
 			let Nanoseconds = std::time::SystemTime::now()
