@@ -2,10 +2,7 @@
 
 impl Generator::Trait for Struct {
 	fn Now() -> super::super::Type {
-		SystemTime::now()
-			.duration_since(UNIX_EPOCH)
-			.map(|Duration| Duration.as_micros() as super::super::Type)
-			.unwrap_or(0)
+		Hosted::Time::Now_Micros::Fn() as super::super::Type
 	}
 }
 

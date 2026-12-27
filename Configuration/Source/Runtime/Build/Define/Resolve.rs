@@ -25,14 +25,13 @@ pub fn Fn(Env:&HashMap<String, String>) -> Vec<(String, String)> {
 					}
 				},
 
-				"Build" => format!("{:?}", Increment::Resolve::Fn(Env)),
+				"Build" => Literal(&Increment::Resolve::Fn(Env)),
 
 				"Env" => {
-					format!(
-						"{:?}",
-						Env.get(*EnvName)
+					Literal(
+						&Env.get(*EnvName)
 							.cloned()
-							.unwrap_or_else(|| (*Default).to_string())
+							.unwrap_or_else(|| (*Default).to_string()),
 					)
 				},
 
@@ -47,3 +46,11 @@ pub fn Fn(Env:&HashMap<String, String>) -> Vec<(String, String)> {
 use std::collections::HashMap;
 
 use crate::Build::{Dev, Increment};
+
+/// One JavaScript string literal for a define value, through the same
+/// serde_json string encoder the other define literals use. JSON string syntax
+/// is valid JavaScript, and unlike Rust `Debug` it never emits `\u{...}`
+/// escapes that JavaScript does not accept.
+fn Literal(Value:&str) -> String {
+	serde_json::to_string(Value).expect("a string always serializes")
+}

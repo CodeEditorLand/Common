@@ -12,7 +12,7 @@ impl<TCapability, TError, TOutput> super::Struct<TCapability, TError, TOutput> {
 				> + Send,
 		>,
 	) -> Self {
-		Self { Function:Some(Function) }
+		Self { Function }
 	}
 }
 

@@ -63,13 +63,11 @@ log = { workspace = true }
 rand = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }
-tauri = { workspace = true, features = [
-	"wry",
-	"tray-icon",
-	"devtools",
-	"rustls-tls",
-	"compression",
-], default-features = false }
+# Common only names `tauri::Error` (Runtime/Error.rs). Declaring wry /
+# tray-icon / devtools / rustls-tls / compression here used to re-enable
+# those features for the whole workspace build (Cargo features are additive),
+# defeating Mountain's release-only pruning. Keep this feature-free.
+tauri = { workspace = true, default-features = false }
 thiserror = { workspace = true }
 tokio = { workspace = true, features = ["full"] }
 url = { workspace = true }
@@ -77,6 +75,9 @@ uuid = { workspace = true, features = ["v4"] }
 
 [build-dependencies]
 Identity = { workspace = true }
+
+[dev-dependencies]
+TestSupport = { workspace = true }
 
 # Tests live under Test/ (not Cargo's default tests/), so each target is declared here.
 [[test]]
@@ -98,3 +99,7 @@ path = "Test/Surface.rs"
 [[test]]
 name = "TransportManifest"
 path = "Test/TransportManifest.rs"
+
+[[test]]
+name = "Wire"
+path = "Test/Wire.rs"

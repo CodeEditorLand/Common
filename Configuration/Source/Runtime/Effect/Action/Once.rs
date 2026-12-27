@@ -4,9 +4,9 @@
 //!
 //! - `Struct<TCapability, TError, TOutput>` owns its `FnOnce` until `Execute`
 //!   consumes it.
-//! - `Struct::New(Function) -> Self` stores the function in `Some`.
-//! - `Struct::Execute(mut self, Capability: TCapability) -> Result<TOutput,
-//!   TError>` takes the function and awaits it.
+//! - `Struct::New(Function) -> Self` stores the function directly.
+//! - `Struct::Execute(self, Capability: TCapability) -> Result<TOutput,
+//!   TError>` calls the stored function and awaits it.
 //! - `MUST` move captured arguments: `New` takes a `FnOnce` (mechanism:
 //!   `FnOnce` bound).
 //! - Refuses a second execution: `Execute` takes `self` by value and the type
@@ -22,15 +22,14 @@
 
 /// A one-shot asynchronous operation.
 pub struct Struct<TCapability, TError, TOutput> {
-	/// The wrapped function. `None` only after `Execute` has taken it.
-	Function: Option<
-		Box<
-			dyn FnOnce(
-					TCapability,
-				) -> Pin<
-					Box<dyn Future<Output = Result<TOutput, TError>> + Send>,
-				> + Send,
-		>,
+	/// The wrapped function; owning it directly makes "already taken"
+	/// unrepresentable, so `Execute` needs no runtime presence check.
+	Function: Box<
+		dyn FnOnce(
+				TCapability,
+			) -> Pin<
+				Box<dyn Future<Output = Result<TOutput, TError>> + Send>,
+			> + Send,
 	>,
 }
 
