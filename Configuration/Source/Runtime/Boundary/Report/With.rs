@@ -103,8 +103,7 @@ pub fn Fn(Root:&Path, Silent_Scan:bool) -> Result<Summary::Struct, String> {
 	Summary.Research_Files = Research;
 
 	Summary.Research_Deps = super::super::Scan::Deps_Of::Fn(
-		&std::fs::read_to_string(Root.join("Cargo.toml"))
-			.map_err(|Error| format!("boundary: Cargo.toml: {Error}"))?,
+		&C!((std::fs::read_to_string(Root.join("Cargo.toml"))) |> Context("boundary: Cargo.toml"))?,
 	);
 
 	for Name in ["Classification.json", "RouteState.json"] {
@@ -113,8 +112,7 @@ pub fn Fn(Root:&Path, Silent_Scan:bool) -> Result<Summary::Struct, String> {
 		}
 	}
 
-	Summary.Plane_Declared = std::fs::read_to_string(Root.join("README.md"))
-		.map_err(|Error| format!("boundary: README.md: {Error}"))?
+	Summary.Plane_Declared = C!((std::fs::read_to_string(Root.join("README.md"))) |> Context("boundary: README.md"))?
 		.contains("Product plane");
 
 	Ok(Summary)
