@@ -3,7 +3,8 @@
 //! ## Contract
 //!
 //! - `Struct`: the serializable metadata sent when an extension creates a
-//!   source control provider: `ID`, `Label`, `RootURI` and optional `Handle`.
+//!   source control provider: `ID`, `Label`, `RootURI` and optional `Handle`,
+//!   `ParentHandle`, `IconPath` and `InputBoxDocumentURI`.
 //! - `MUST` serialize `ID` as `id` and `RootURI` as `rootUri` through
 //!   `URLSerializationHelper` (mechanism: `#[serde(rename = "id")]` and
 //!   `#[serde(rename = "rootUri", alias = "rootURI", with =
@@ -11,8 +12,9 @@
 //!   that `rename_all = "camelCase"` derives for the `RootURI` field, which is
 //!   what older callers and the compiled DTO emitted before the explicit
 //!   rename.
-//! - `MUST` carry an optional caller-supplied `Handle` and omit it when `None`
-//!   (mechanism: `#[serde(default, skip_serializing_if = "Option::is_none")]`).
+//! - `MUST` carry an optional caller-supplied `Handle`, `ParentHandle`,
+//!   `IconPath` and `InputBoxDocumentURI` and omit each when `None` (mechanism:
+//!   `#[serde(default, skip_serializing_if = "Option::is_none")]`).
 //!
 //! ## Limits
 //!
@@ -52,9 +54,31 @@ pub struct Struct {
 	/// handle (none currently) still work via Mountain-side allocation.
 	#[serde(default, skip_serializing_if = "Option::is_none")]
 	pub Handle:Option<u32>,
+
+	/// Caller-supplied parent provider handle for a nested repository (for
+	/// example a git submodule). Omitted when the provider has no parent.
+	#[serde(default, skip_serializing_if = "Option::is_none")]
+	pub ParentHandle:Option<u32>,
+
+	/// The provider icon (`IconPathDto`: a `UriComponents`, a
+	/// `{ light, dark }` URI pair or a `ThemeIcon`). Opaque JSON passed
+	/// through to the host so replay keeps the registered icon.
+	#[serde(default, skip_serializing_if = "Option::is_none")]
+	pub IconPath:Option<Value>,
+
+	/// The URI of the text model backing the provider's input box
+	/// (`UriComponents`). Serialized `inputBoxDocumentUri`.
+	#[serde(
+		rename = "inputBoxDocumentUri",
+		alias = "inputBoxDocumentURI",
+		default,
+		skip_serializing_if = "Option::is_none"
+	)]
+	pub InputBoxDocumentURI:Option<Value>,
 }
 
 use serde::{Deserialize, Serialize};
+use serde_json::Value;
 use url::Url;
 
 use crate::Utility::URLSerializationHelper;

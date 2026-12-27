@@ -2,8 +2,9 @@
 
 impl Enum {
 	/// Echo scheduler lane for this channel: `High` for direct user action,
-	/// `Low` for background work, `Normal` otherwise.
-	pub fn Priority(&self) -> Lane {
+	/// `Low` for background work, `Normal` otherwise. `const` so static
+	/// command descriptor tables can derive their lane at compile time.
+	pub const fn Priority(&self) -> Lane {
 		use Enum::*;
 
 		match self {

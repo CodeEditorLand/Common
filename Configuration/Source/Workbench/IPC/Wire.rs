@@ -4,7 +4,9 @@
 //!
 //! - `DefineWireEnum!` expands a `Variant => "wire"` table into a `pub enum
 //!   Enum` with `Name`, `AsStr`, `All`, `Display` and (with `From =
-//!   Some("<error>: {}")`) `FromStr` implementations.
+//!   Some("<error>: {}")`) `FromStr` implementations. `Name`, `AsStr` and `All`
+//!   are `const fn`, so a `static` table built from these enums can assert
+//!   wire/lane consistency in a `const` context.
 //! - `MUST` derive `Clone, Copy, Debug, Eq, Hash, PartialEq` on the generated
 //!   enum (mechanism: the macro's derive list).
 //! - `MUST` keep the wire string in the table, never derived from the Rust
@@ -61,21 +63,21 @@ macro_rules! DefineWireEnum {
 			/// A caller that needs the name (a log line, a diagnostic, a
 			/// generated table) reads this instead of `Debug` formatting, so
 			/// the spelling cannot be changed by a derive attribute.
-			pub fn Name(&self) -> &'static str {
+			pub const fn Name(&self) -> &'static str {
 				match self {
 					$(Self::$Variant => stringify!($Variant),)*
 				}
 			}
 
 			/// Wire string produced on the transport.
-			pub fn AsStr(&self) -> &'static str {
+			pub const fn AsStr(&self) -> &'static str {
 				match self {
 					$(Self::$Variant => $Wire,)*
 				}
 			}
 
 			/// Full set of variants, in declaration order.
-			pub fn All() -> &'static [Self] {
+			pub const fn All() -> &'static [Self] {
 				&[$(Self::$Variant,)*]
 			}
 		}

@@ -48,5 +48,8 @@ pub mod Resolve;
 /// Serialize `Resolve::Fn(Env)` as a JSON object for the TypeScript mirror.
 pub mod JSON;
 
+/// Snapshot only the process variables the define resolvers inspect.
+pub mod Environment;
+
 #[cfg(test)]
 mod tests;

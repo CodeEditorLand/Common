@@ -2,9 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - `Provider::Struct` serializes `rootUri` (never `rootURI`), omits every
-//!   `None` option, defaults `identifier` to empty when omitted, and accepts
-//!   the legacy `rootURI` spelling.
+//! - `Provider::Struct` serializes `rootUri` (never `rootURI`), `parentHandle`,
+//!   `iconPath` and `inputBoxDocumentUri` (never `inputBoxDocumentURI`), omits
+//!   every `None` option, defaults `identifier` to empty when omitted, and
+//!   accepts the legacy `rootURI`/`inputBoxDocumentURI` spellings.
 
 #[test]
 fn Fn() {
@@ -12,6 +13,11 @@ fn Fn() {
 	use TestSupport::{RoundTrip, Wire};
 
 	let Root = serde_json::json!({ "path": "/workspace", "scheme": "file" });
+
+	let Icon = serde_json::json!({ "id": "git", "color": "themeColor" });
+
+	let Document =
+		serde_json::json!({ "path": "/input", "scheme": "vscode-scm" });
 
 	let Full = Provider {
 		Handle:7,
@@ -21,6 +27,12 @@ fn Fn() {
 		Label:"Git".to_string(),
 
 		RootURI:Some(Root.clone()),
+
+		ParentHandle:Some(3),
+
+		IconPath:Some(Icon.clone()),
+
+		InputBoxDocumentURI:Some(Document.clone()),
 
 		Count:Some(3),
 
@@ -36,6 +48,14 @@ fn Fn() {
 	assert_eq!(Wire::Key::Fn(&Json, "rootUri"), Root);
 
 	Wire::Absent::Fn(&Json, "rootURI");
+
+	assert_eq!(Wire::Key::Fn(&Json, "parentHandle"), serde_json::json!(3));
+
+	assert_eq!(Wire::Key::Fn(&Json, "iconPath"), Icon);
+
+	assert_eq!(Wire::Key::Fn(&Json, "inputBoxDocumentUri"), Document);
+
+	Wire::Absent::Fn(&Json, "inputBoxDocumentURI");
 
 	assert_eq!(Wire::Key::Fn(&Json, "identifier"), serde_json::json!("git"));
 
@@ -53,8 +73,11 @@ fn Fn() {
 		serde_json::json!({
 			"count": 3,
 			"handle": 7,
+			"iconPath": Icon,
 			"identifier": "git",
+			"inputBoxDocumentURI": Document,
 			"label": "Git",
+			"parentHandle": 3,
 			"rootURI": Root
 		}),
 		&Full,
@@ -70,4 +93,10 @@ fn Fn() {
 	assert_eq!(Defaulted.Identifier, "");
 
 	assert_eq!(Defaulted.RootURI, None);
+
+	assert_eq!(Defaulted.ParentHandle, None);
+
+	assert_eq!(Defaulted.IconPath, None);
+
+	assert_eq!(Defaulted.InputBoxDocumentURI, None);
 }
