@@ -5,6 +5,7 @@
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
 	/// The URI of the hook configuration file.
+	#[serde(rename = "uri", alias = "uRI")]
 	pub URI:String,
 
 	/// Session types for which the hook is offered.
@@ -14,9 +15,11 @@ pub struct Struct {
 	pub Source:String,
 
 	/// The contributing extension identifier when `Source` is `extension`.
+	#[serde(rename = "extensionId", alias = "extensionID")]
 	pub ExtensionID:Option<String>,
 
 	/// The contributing plugin URI when `Source` is `plugin`.
+	#[serde(rename = "pluginUri", alias = "pluginURI")]
 	pub PluginURI:Option<String>,
 }
 

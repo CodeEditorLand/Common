@@ -5,6 +5,7 @@
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
 	/// The session's identifier.
+	#[serde(rename = "id", alias = "iD")]
 	pub ID:String,
 
 	/// The session's display title.

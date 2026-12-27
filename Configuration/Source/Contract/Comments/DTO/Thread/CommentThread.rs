@@ -5,6 +5,7 @@
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
 	/// The thread's URI.
+	#[serde(rename = "uri", alias = "uRI")]
 	pub URI:String,
 
 	/// The thread's range, opaque because it is a document range DTO.

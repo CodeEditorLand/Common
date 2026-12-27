@@ -5,6 +5,7 @@
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
 	/// The account's stable identifier.
+	#[serde(rename = "id", alias = "iD")]
 	pub ID:String,
 
 	/// The account's display label.

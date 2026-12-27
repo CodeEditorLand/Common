@@ -11,6 +11,7 @@ pub struct Struct {
 	pub Value:String,
 
 	/// The cell's language identifier.
+	#[serde(rename = "languageId", alias = "languageID")]
 	pub LanguageID:String,
 
 	/// The cell's optional metadata.

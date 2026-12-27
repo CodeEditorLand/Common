@@ -9,7 +9,7 @@
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
 	/// Folder URI string.
-	#[serde(rename = "uri")]
+	#[serde(rename = "uri", alias = "uRI")]
 	pub URI:String,
 
 	/// Folder display name.

@@ -5,6 +5,7 @@
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
 	/// The call's identifier.
+	#[serde(rename = "callId", alias = "callID")]
 	pub CallID:String,
 
 	/// The tool's name.

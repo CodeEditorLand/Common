@@ -5,6 +5,7 @@
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
 	/// The URI of the resource to share.
+	#[serde(rename = "resourceUri", alias = "resourceURI")]
 	pub ResourceURI:String,
 
 	/// The optional selection within the resource.

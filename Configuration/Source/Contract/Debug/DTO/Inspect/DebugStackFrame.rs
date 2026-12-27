@@ -5,15 +5,18 @@
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
 	/// The frame's identifier.
+	#[serde(rename = "id", alias = "iD")]
 	pub ID:u32,
 
 	/// The frame's thread identifier.
+	#[serde(rename = "threadId", alias = "threadID")]
 	pub ThreadID:u32,
 
 	/// The frame's display name.
 	pub Name:String,
 
 	/// The source URI.
+	#[serde(rename = "sourceUri", alias = "sourceURI")]
 	pub SourceURI:Option<String>,
 
 	/// The source line.

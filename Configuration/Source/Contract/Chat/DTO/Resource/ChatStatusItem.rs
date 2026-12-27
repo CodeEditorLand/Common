@@ -5,6 +5,7 @@
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
 	/// The item's identifier.
+	#[serde(rename = "id", alias = "iD")]
 	pub ID:String,
 
 	/// The text shown for the item.

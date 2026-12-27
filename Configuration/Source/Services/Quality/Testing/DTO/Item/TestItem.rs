@@ -5,12 +5,14 @@
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
 	/// The item's identifier.
+	#[serde(rename = "id", alias = "iD")]
 	pub ID:String,
 
 	/// The item's display label.
 	pub Label:String,
 
 	/// The item's URI, when it maps to a resource.
+	#[serde(rename = "uri", alias = "uRI")]
 	pub URI:Option<String>,
 
 	/// The item's children.

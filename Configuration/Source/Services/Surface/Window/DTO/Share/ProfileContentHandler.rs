@@ -5,6 +5,7 @@
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
 	/// The handler's identifier.
+	#[serde(rename = "id", alias = "iD")]
 	pub ID:String,
 
 	/// The handler's display name.

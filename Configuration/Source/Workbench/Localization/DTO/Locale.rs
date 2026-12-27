@@ -5,6 +5,7 @@
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
 	/// The locale identifier (for example `en`, `de`).
+	#[serde(rename = "id", alias = "iD")]
 	pub ID:String,
 
 	/// The locale's display label.

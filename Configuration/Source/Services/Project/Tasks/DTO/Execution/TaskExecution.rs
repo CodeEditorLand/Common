@@ -5,12 +5,14 @@
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
 	/// The execution identifier the host assigned.
+	#[serde(rename = "id", alias = "iD")]
 	pub ID:String,
 
 	/// The task being executed.
 	pub Task:super::Task::Struct,
 
 	/// The execution's process ID, when running.
+	#[serde(rename = "processId", alias = "processID")]
 	pub ProcessID:Option<u32>,
 
 	/// The execution's exit code, when finished.

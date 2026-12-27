@@ -61,7 +61,11 @@ pub struct Struct {
 	/// The item kind: `"item"` for a regular entry or `"separator"` for a
 	/// section header (VS Code `QuickPickItemKind`). Serialized as `type`, the
 	/// wire name the Sky quick-input bridge reads.
-	#[serde(rename = "type", skip_serializing_if = "Option::is_none")]
+	#[serde(
+		rename = "type",
+		alias = "kind",
+		skip_serializing_if = "Option::is_none"
+	)]
 	pub Kind:Option<String>,
 
 	/// Optional icon: a ThemeIcon (`{ "id": "..." }`) or a URI component /

@@ -36,7 +36,11 @@ pub struct Struct {
 	pub Code:Option<Value>,
 
 	/// Document version the marker is associated with.
-	#[serde(skip_serializing_if = "Option::is_none")]
+	#[serde(
+		rename = "modelVersionId",
+		alias = "modelVersionID",
+		skip_serializing_if = "Option::is_none"
+	)]
 	pub ModelVersionID:Option<u64>,
 
 	/// Related diagnostic information.

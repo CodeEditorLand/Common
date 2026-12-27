@@ -8,6 +8,7 @@ pub struct Struct {
 	pub Label:String,
 
 	/// The server's URI.
+	#[serde(rename = "uri", alias = "uRI")]
 	pub URI:String,
 
 	/// Extra HTTP headers.

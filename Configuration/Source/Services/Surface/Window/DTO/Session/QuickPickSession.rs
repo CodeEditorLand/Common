@@ -27,6 +27,7 @@
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
 	/// The host-assigned session identifier.
+	#[serde(rename = "id", alias = "iD")]
 	pub ID:u32,
 
 	/// The session's items, opaque because each item kind has its own shape.

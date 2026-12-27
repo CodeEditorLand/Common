@@ -8,6 +8,7 @@ pub struct Struct {
 	pub Breakpoint:super::Breakpoint::Struct,
 
 	/// The source URI.
+	#[serde(rename = "uri", alias = "uRI")]
 	pub URI:String,
 
 	/// The breakpoint's line.

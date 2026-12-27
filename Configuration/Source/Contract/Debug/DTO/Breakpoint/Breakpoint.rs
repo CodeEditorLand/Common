@@ -5,6 +5,7 @@
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
 	/// The breakpoint's identifier.
+	#[serde(rename = "id", alias = "iD")]
 	pub ID:String,
 
 	/// Whether the breakpoint is enabled.

@@ -60,6 +60,7 @@ pub struct Struct {
 	#[serde(
 		default,
 		rename = "__searchId",
+		alias = "searchID",
 		skip_serializing_if = "Option::is_none"
 	)]
 	pub SearchID:Option<u64>,
@@ -68,6 +69,7 @@ pub struct Struct {
 	#[serde(
 		default,
 		rename = "clientId",
+		alias = "clientID",
 		skip_serializing_if = "Option::is_none"
 	)]
 	pub ClientID:Option<String>,

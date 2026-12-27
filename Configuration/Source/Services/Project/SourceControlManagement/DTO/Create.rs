@@ -24,7 +24,7 @@
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
 	/// The unique identifier for this source control provider.
-	#[serde(rename = "id")]
+	#[serde(rename = "id", alias = "iD")]
 	pub ID:String,
 
 	/// The human-readable label for this provider (e.g., "Git").

@@ -5,6 +5,7 @@
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
 	/// The participant's identifier.
+	#[serde(rename = "id", alias = "iD")]
 	pub ID:String,
 
 	/// The participant's display name.

@@ -5,6 +5,7 @@
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
 	/// The notebook's URI.
+	#[serde(rename = "uri", alias = "uRI")]
 	pub URI:String,
 
 	/// The notebook's type.

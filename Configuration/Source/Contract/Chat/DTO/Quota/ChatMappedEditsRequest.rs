@@ -12,12 +12,14 @@ pub struct Struct {
 	pub Location:Option<String>,
 
 	/// The chat request identifier, when any.
+	#[serde(rename = "chatRequestId", alias = "chatRequestID")]
 	pub ChatRequestID:Option<String>,
 
 	/// The chat request model identifier, when any.
 	pub ChatRequestModel:Option<String>,
 
 	/// The chat session identifier, when any.
+	#[serde(rename = "chatSessionId", alias = "chatSessionID")]
 	pub ChatSessionID:Option<String>,
 }
 

@@ -8,6 +8,7 @@ pub struct Struct {
 	pub Name:String,
 
 	/// The process identifier, when running.
+	#[serde(rename = "processId", alias = "processID")]
 	pub ProcessID:Option<u32>,
 
 	/// The process exit code, when finished.

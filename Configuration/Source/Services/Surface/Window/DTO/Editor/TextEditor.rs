@@ -5,7 +5,11 @@
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
 	/// The URI of the edited document.
-	#[serde(with = "URLSerializationHelper")]
+	#[serde(
+		rename = "documentUri",
+		alias = "documentURI",
+		with = "URLSerializationHelper"
+	)]
 	pub DocumentURI:Url,
 
 	/// The view column the editor occupies.

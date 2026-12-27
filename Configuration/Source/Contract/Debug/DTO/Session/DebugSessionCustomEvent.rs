@@ -5,6 +5,7 @@
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
 	/// The session that emitted the event.
+	#[serde(rename = "sessionId", alias = "sessionID")]
 	pub SessionID:String,
 
 	/// The event's name.

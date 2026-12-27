@@ -54,6 +54,7 @@ pub struct Struct {
 	/// under the exact wire name `notificationId`.
 	#[serde(
 		rename = "notificationId",
+		alias = "notificationID",
 		skip_serializing_if = "Option::is_none"
 	)]
 	pub NotificationID:Option<String>,

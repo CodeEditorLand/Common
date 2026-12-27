@@ -5,9 +5,11 @@
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
 	/// The identifier of the provider selected by this rule.
+	#[serde(rename = "id", alias = "iD")]
 	pub ID:String,
 
 	/// The regular expression matched against the canonical URI string.
+	#[serde(rename = "uriPattern", alias = "uRIPattern")]
 	pub URIPattern:String,
 
 	/// The semantic kind produced by the provider.

@@ -36,7 +36,7 @@ pub struct Struct {
 
 	/// The root URI of the repository this provider is managing. Serialized
 	/// `URIComponents`.
-	#[serde(rename = "rootUri")]
+	#[serde(rename = "rootUri", alias = "rootURI")]
 	pub RootURI:Option<Value>,
 
 	/// An optional count of changed resources, often displayed as a badge.

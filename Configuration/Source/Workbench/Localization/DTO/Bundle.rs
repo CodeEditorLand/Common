@@ -8,6 +8,7 @@ pub struct Struct {
 	pub Contents:Value,
 
 	/// The bundle file's URI, when the bundle has one.
+	#[serde(rename = "uri", alias = "uRI")]
 	pub URI:Option<String>,
 }
 

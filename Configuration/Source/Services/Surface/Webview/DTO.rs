@@ -22,7 +22,7 @@
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
 	/// Enables the use of `vscode:command:` URIs within the Webview.
-	#[serde(rename = "enableCommandUris")]
+	#[serde(rename = "enableCommandUris", alias = "enableCommandURIs")]
 	pub EnableCommandURIs:Option<bool>,
 
 	/// Enables the execution of scripts within the Webview.

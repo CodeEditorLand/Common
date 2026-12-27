@@ -5,6 +5,7 @@
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
 	/// The provider's unique identifier.
+	#[serde(rename = "id", alias = "iD")]
 	pub ID:String,
 
 	/// The provider's display label.

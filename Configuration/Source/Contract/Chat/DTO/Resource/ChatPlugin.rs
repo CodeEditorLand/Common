@@ -5,6 +5,7 @@
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
 	/// The plugin's URI.
+	#[serde(rename = "uri", alias = "uRI")]
 	pub URI:String,
 
 	/// Session types for which the plugin is offered.

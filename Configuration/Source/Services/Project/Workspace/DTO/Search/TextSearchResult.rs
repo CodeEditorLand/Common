@@ -5,6 +5,7 @@
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
 	/// The URI of the matching file.
+	#[serde(rename = "uri", alias = "uRI")]
 	pub URI:String,
 
 	/// The match range.

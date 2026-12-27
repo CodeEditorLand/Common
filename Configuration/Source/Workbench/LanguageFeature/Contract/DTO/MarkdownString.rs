@@ -34,17 +34,29 @@ pub struct Struct {
 
 	/// A flag to indicate that this markdown string might contain HTML tags
 	/// that need to be rendered.
-	#[serde(rename = "supportHtml", skip_serializing_if = "Option::is_none")]
+	#[serde(
+		rename = "supportHtml",
+		alias = "supportHTML",
+		skip_serializing_if = "Option::is_none"
+	)]
 	pub SupportHTML:Option<bool>,
 
 	/// An optional base URI to resolve relative paths against, especially for
 	/// images. Serialized `URIComponents`.
-	#[serde(rename = "baseUri", skip_serializing_if = "Option::is_none")]
+	#[serde(
+		rename = "baseUri",
+		alias = "baseURI",
+		skip_serializing_if = "Option::is_none"
+	)]
 	pub BaseURI:Option<Value>,
 
 	/// A map of URIs that are allowed to be accessed, for sanitization
 	/// purposes.
-	#[serde(rename = "uris", skip_serializing_if = "Option::is_none")]
+	#[serde(
+		rename = "uris",
+		alias = "uRIs",
+		skip_serializing_if = "Option::is_none"
+	)]
 	pub URIs:Option<HashMap<String, Value>>,
 }
 

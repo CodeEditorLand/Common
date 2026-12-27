@@ -5,6 +5,7 @@
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
 	/// The proxy's URI.
+	#[serde(rename = "uri", alias = "uRI")]
 	pub URI:String,
 
 	/// The proxy's key.

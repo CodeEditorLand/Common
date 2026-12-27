@@ -8,6 +8,7 @@ pub struct Struct {
 	pub Label:String,
 
 	/// The frame's URI.
+	#[serde(rename = "uri", alias = "uRI")]
 	pub URI:Option<String>,
 
 	/// The frame's position.

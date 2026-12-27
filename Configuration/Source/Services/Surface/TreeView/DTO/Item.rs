@@ -40,7 +40,11 @@ pub struct Struct {
 
 	/// The URI of the resource represented by this item. Serialized
 	/// `URIComponents`.
-	#[serde(rename = "resourceUri", skip_serializing_if = "Option::is_none")]
+	#[serde(
+		rename = "resourceUri",
+		alias = "resourceURI",
+		skip_serializing_if = "Option::is_none"
+	)]
 	pub ResourceURI:Option<Value>,
 
 	/// The tooltip to show when hovering over the item. Serialized `string` or

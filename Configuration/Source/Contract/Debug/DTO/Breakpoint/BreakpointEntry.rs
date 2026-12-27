@@ -7,7 +7,7 @@
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
 	/// Opaque identifier assigned by VS Code (a UUID string).
-	#[serde(rename = "id")]
+	#[serde(rename = "id", alias = "iD")]
 	pub ID:String,
 
 	/// Breakpoint::Breakpoint::Struct kind: `source`, `function`, `data`, etc.
@@ -15,7 +15,7 @@ pub struct Struct {
 	pub Kind:String,
 
 	/// Source URI string (present for source breakpoints).
-	#[serde(default, rename = "uri")]
+	#[serde(default, rename = "uri", alias = "uRI")]
 	pub URI:String,
 
 	/// One-based line number (present for source breakpoints).

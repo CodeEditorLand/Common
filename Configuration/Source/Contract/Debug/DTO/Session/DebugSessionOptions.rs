@@ -5,6 +5,7 @@
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
 	/// The session that owns this session, when it is a child.
+	#[serde(rename = "parentSessionId", alias = "parentSessionID")]
 	pub ParentSessionID:Option<String>,
 
 	/// Whether the parent session owns the child's lifecycle.
@@ -13,13 +14,16 @@ pub struct Struct {
 	/// Whether the session runs without debugging.
 	pub NoDebug:Option<bool>,
 
-	/// Whether the debug UI is suppressed.
+	/// Whether the debug UI is suppressed. Keeps VS Code's `suppressDebugUI`
+	/// spelling, which `rename_all = "camelCase"` already derives from this
+	/// field name.
 	pub SuppressDebugUI:Option<bool>,
 
 	/// The console mode.
 	pub ConsoleMode:Option<String>,
 
 	/// The test run identifier, when the session serves a test run.
+	#[serde(rename = "testRunId", alias = "testRunID")]
 	pub TestRunID:Option<String>,
 }
 

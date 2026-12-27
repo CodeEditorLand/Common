@@ -24,7 +24,7 @@ pub struct Struct {
 	pub ProviderHandle:Option<u32>,
 
 	/// The unique identifier for the group within its provider.
-	#[serde(rename = "groupId")]
+	#[serde(rename = "groupId", alias = "groupID")]
 	pub GroupID:String,
 
 	/// The new human-readable label for the group.

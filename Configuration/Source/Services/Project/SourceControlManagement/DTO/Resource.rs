@@ -27,7 +27,7 @@ pub struct Struct {
 	pub GroupIdentifier:String,
 
 	/// The URI of the resource. Serialized `URIComponents`.
-	#[serde(rename = "resourceUri")]
+	#[serde(rename = "resourceUri", alias = "resourceURI")]
 	pub ResourceURI:Value,
 
 	/// A DTO for decorations like color, tooltip, and file status icons.

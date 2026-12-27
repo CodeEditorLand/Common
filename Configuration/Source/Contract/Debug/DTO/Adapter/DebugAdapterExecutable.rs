@@ -14,6 +14,7 @@ pub struct Struct {
 	pub Env:Option<Value>,
 
 	/// The adapter's working directory.
+	#[serde(rename = "cwd", alias = "cWD")]
 	pub CWD:Option<String>,
 }
 

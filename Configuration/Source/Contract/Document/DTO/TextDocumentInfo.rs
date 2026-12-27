@@ -5,14 +5,14 @@
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
 	/// Document URI.
-	#[serde(rename = "uri")]
+	#[serde(rename = "uri", alias = "uRI")]
 	pub URI:String,
 
 	/// Document version number.
 	pub Version:i32,
 
 	/// Language identifier of the document.
-	#[serde(rename = "language_id")]
+	#[serde(rename = "language_id", alias = "languageID")]
 	pub LanguageID:String,
 }
 

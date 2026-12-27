@@ -5,6 +5,7 @@
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
 	/// The provider whose sessions changed.
+	#[serde(rename = "providerId", alias = "providerID")]
 	pub ProviderID:String,
 
 	/// The sessions added.

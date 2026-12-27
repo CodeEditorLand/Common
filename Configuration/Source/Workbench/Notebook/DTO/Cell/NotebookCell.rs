@@ -11,6 +11,7 @@ pub struct Struct {
 	pub Kind:Option<super::NotebookCellKind::Enum>,
 
 	/// The URI of the cell's backing text document.
+	#[serde(rename = "documentUri", alias = "documentURI")]
 	pub DocumentURI:String,
 
 	/// The cell's metadata.

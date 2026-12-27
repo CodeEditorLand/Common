@@ -5,6 +5,7 @@
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
 	/// The URI of the resource file.
+	#[serde(rename = "uri", alias = "uRI")]
 	pub URI:String,
 
 	/// The display name.
@@ -20,9 +21,11 @@ pub struct Struct {
 	pub SessionTypes:Vec<String>,
 
 	/// The contributing extension identifier when `Source` is `extension`.
+	#[serde(rename = "extensionId", alias = "extensionID")]
 	pub ExtensionID:Option<String>,
 
 	/// The contributing plugin URI when `Source` is `plugin`.
+	#[serde(rename = "pluginUri", alias = "pluginURI")]
 	pub PluginURI:Option<String>,
 
 	/// Optional hint describing accepted arguments.

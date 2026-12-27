@@ -30,6 +30,7 @@ pub mod LanguageStatusSeverity;
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
 	/// The item's identifier.
+	#[serde(rename = "id", alias = "iD")]
 	pub ID:String,
 
 	/// The item's short display name.

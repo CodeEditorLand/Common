@@ -11,6 +11,7 @@ pub struct Struct {
 	pub Label:String,
 
 	/// The theme's identifier.
+	#[serde(rename = "id", alias = "iD")]
 	pub ID:String,
 }
 
