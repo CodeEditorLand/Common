@@ -33,7 +33,6 @@ pub struct Struct {
 	#[serde(
 		rename = "correlationID",
 		alias = "CorrelationIdentifier",
-		alias = "correlationId",
 		skip_serializing_if = "Option::is_none"
 	)]
 	pub CorrelationID:Option<Correlation::Type>,

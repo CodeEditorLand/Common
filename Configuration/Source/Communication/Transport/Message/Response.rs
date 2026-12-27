@@ -28,8 +28,7 @@ pub struct Struct {
 	/// Correlation ID matching the request.
 	#[serde(
 		rename = "correlationID",
-		alias = "CorrelationIdentifier",
-		alias = "correlationId"
+		alias = "CorrelationIdentifier"
 	)]
 	pub CorrelationID:Correlation::Type,
 
