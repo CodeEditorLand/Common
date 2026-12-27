@@ -13,8 +13,7 @@
 //! - Refuses a `TargetAsU32` that does not decode into `Target::Enum`: returns
 //!   `Common::Enum::InvalidArgument` naming `Target` and the unknown value
 //!   (mechanism: explicit `match` over the declared discriminants, because the
-//!   derived serde form of `Target::Enum` is the variant name, not the
-//!   number).
+//!   derived serde form of `Target::Enum` is the variant name, not the number).
 //! - Refuses an `OverridesValue` that is not a valid `Overrides::Struct`:
 //!   returns `Common::Enum::InvalidArgument` naming `OverridesValue` and the
 //!   parse error (mechanism: `serde_json::from_value` + `map_err`).
@@ -68,7 +67,9 @@ pub fn Fn(
 			Capability
 				.UpdateConfigurationValue(
 					KeyClone,
+
 					ValueToSetClone,
+
 					{
 						let Eliminated:Target::Enum = match TargetAsU32 {
 							1 => Target::Enum::UserLocal,
@@ -91,6 +92,7 @@ pub fn Fn(
 
 									Reason:format!(
 										"Failed to parse Target::Enum from u32 {}: unknown configuration target",
+
 										Unknown
 									),
 								});
@@ -99,6 +101,7 @@ pub fn Fn(
 
 						Eliminated
 					},
+
 					{
 						let Eliminated:Overrides::Struct =
 							serde_json::from_value(OverridesValueClone)
@@ -109,6 +112,7 @@ pub fn Fn(
 
 										Reason:format!(
 											"Failed to parse Overrides::Struct: {}",
+
 											Error
 										),
 									}
@@ -116,6 +120,7 @@ pub fn Fn(
 
 						Eliminated
 					},
+
 					ScopeToLanguage,
 				)
 				.await

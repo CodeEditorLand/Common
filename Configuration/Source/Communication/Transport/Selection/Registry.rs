@@ -29,8 +29,9 @@
 //! - `Unregister` does not disconnect the transport; it drops the registry's
 //!   `Arc`.
 //! - Registered transports live in an ordered `BBTreeMap`, so `List` and
-//!   `AutoSelect` see names in ascending order. `GetAllMetrics`/`GetHealthStatus`
-//!   still return `HashMap`s whose iteration order is unspecified.
+//!   `AutoSelect` see names in ascending order.
+//!   `GetAllMetrics`/`GetHealthStatus` still return `HashMap`s whose iteration
+//!   order is unspecified.
 
 /// Name-keyed transport registry with an active selection and a selector.
 pub struct Struct {

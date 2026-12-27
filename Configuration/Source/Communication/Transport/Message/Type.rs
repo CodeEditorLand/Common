@@ -17,7 +17,16 @@
 
 /// Transport type enumeration.
 #[derive(
-	Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize
+	Debug,
+	Clone,
+	Copy,
+	PartialEq,
+	Eq,
+	PartialOrd,
+	Ord,
+	Hash,
+	Serialize,
+	Deserialize,
 )]
 pub enum Enum {
 	/// gRPC over HTTP/2

@@ -13,13 +13,14 @@ use crate::{
 	Environment,
 	Error::Common,
 };
-
 use super::Fn as Update;
 
 /// Records the arguments the update effect forwarded to the provider.
 #[derive(Default)]
 struct RecordingProvider {
-	Last:Mutex<Option<(String, Value, Target::Enum, Overrides::Struct, Option<bool>)>>,
+	Last: Mutex<
+		Option<(String, Value, Target::Enum, Overrides::Struct, Option<bool>)>,
+	>,
 }
 
 impl Environment::Trait for RecordingProvider {}
@@ -84,12 +85,8 @@ async fn NumericTargetsDecodeToTheirDeclaredVariants() {
 		.await
 		.expect("update should succeed");
 
-		let Recorded = Provider
-			.Last
-			.lock()
-			.expect("lock")
-			.clone()
-			.expect("recorded");
+		let Recorded =
+			Provider.Last.lock().expect("lock").clone().expect("recorded");
 
 		assert_eq!(Recorded.0, "editor.tabSize");
 
