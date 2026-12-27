@@ -27,7 +27,7 @@
 //!
 //! - Does not resolve symlinks or check existence; the consumer compares
 //!   prefixes.
-//! - The `${Lodge}` override and `~/.fcd` root come from elsewhere.
+//! - The `${Lodge}` override and `~/.fiddee` root come from elsewhere.
 //!
 //! Because: `PathSecurity` built the `.land` / Application-Support / XDG root
 //! list by hand; one shared table names the decision for every Element.
