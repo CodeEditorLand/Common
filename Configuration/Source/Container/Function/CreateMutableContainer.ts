@@ -17,7 +17,9 @@ import type ServiceContainer from "../Interface/ServiceContainer.js";
 /**
  * Mutable variant for tests: wraps a frozen base and allows per-token
  * overrides. An override replaces the base registration on purpose, and is
- * resolved lazily under the same cycle, dependency and thenable rules.
+ * resolved lazily under the same cycle, dependency and thenable rules. Any
+ * registration clears the override cache, so a dependent already resolved from
+ * an earlier override cannot keep serving the stale instance.
  */
 export default (base: ServiceContainer): ServiceContainer => {
 	const overrides = new Map<ServiceToken<unknown>, Entry>();
@@ -40,7 +42,11 @@ export default (base: ServiceContainer): ServiceContainer => {
 				factory: factory as ServiceFactory<unknown>,
 			});
 
-			cache.delete(token as ServiceToken<unknown>);
+			// An override can change what every already-resolved dependent
+			// returned, not only the re-registered token. Drop the whole
+			// override cache so those dependents resolve again against the
+			// new registration.
+			cache.clear();
 
 			return this;
 		},

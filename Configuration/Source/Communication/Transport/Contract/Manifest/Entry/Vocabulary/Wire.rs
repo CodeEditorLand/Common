@@ -1,7 +1,9 @@
 //! # Transport::Manifest::Entry::Vocabulary::Wire: the concrete carrier a manifest row can use
 
 /// The concrete carrier a manifest row can use.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[derive(
+	Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize
+)]
 pub enum Enum {
 	/// Native gRPC over HTTP/2 (Node, Server, Cocoon, Worker).
 	#[serde(rename = "GrpcNative")]

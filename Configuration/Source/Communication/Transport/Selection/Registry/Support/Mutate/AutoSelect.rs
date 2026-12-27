@@ -18,29 +18,19 @@ impl Struct {
 		let SelectedName = match self.Transports.contains_key(&SelectedKind) {
 			true => SelectedKind,
 
-			false => {
-				let mut Candidates:Vec<&String> = self
-					.Transports
-					.iter()
-					.filter(|(_, Transport)| {
-						Transport.TransportKind().AsString() == SelectedKind
-					})
-					.map(|(Name, _)| Name)
-					.collect();
-
-				Candidates.sort();
-
-				match Candidates.first() {
-					Some(Name) => (*Name).clone(),
-
-					None => {
-						return Err(Error::Struct::NotFound(format!(
-							"No registered transport of kind '{}'",
-							SelectedKind
-						)));
-					},
-				}
-			},
+			false => self
+				.Transports
+				.iter()
+				.find(|(_, Transport)| {
+					Transport.TransportKind().AsString() == SelectedKind
+				})
+				.map(|(Name, _)| Name.clone())
+				.ok_or_else(|| {
+					Error::Struct::NotFound(format!(
+						"No registered transport of kind '{}'",
+						SelectedKind
+					))
+				})?,
 		};
 
 		self.Select(&SelectedName).await?;

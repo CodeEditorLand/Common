@@ -11,8 +11,10 @@
 //! - `MUST` parse both arguments before invoking the capability (mechanism: `?`
 //!   on each parse `Result`).
 //! - Refuses a `TargetAsU32` that does not decode into `Target::Enum`: returns
-//!   `Common::Enum::InvalidArgument` naming `Target` and the parse error
-//!   (mechanism: `serde_json::from_value` + `map_err`).
+//!   `Common::Enum::InvalidArgument` naming `Target` and the unknown value
+//!   (mechanism: explicit `match` over the declared discriminants, because the
+//!   derived serde form of `Target::Enum` is the variant name, not the
+//!   number).
 //! - Refuses an `OverridesValue` that is not a valid `Overrides::Struct`:
 //!   returns `Common::Enum::InvalidArgument` naming `OverridesValue` and the
 //!   parse error (mechanism: `serde_json::from_value` + `map_err`).
@@ -20,8 +22,9 @@
 //! ## Limits
 //!
 //! - Does not validate `Key` or `ValueToSet`; `Provider::Trait` owns the write.
-//! - Does not decode the target by a numeric cast: decoding uses `serde_json`'s
-//!   derived enum representation for `Target::Enum`.
+//! - Does not decode the target by a cast or through serde: `Target::Enum`
+//!   serializes as variant names, so the numeric wire value is matched
+//!   explicitly against the discriminants declared in `DTO::Target`.
 
 /// Creates an effect that, when executed, will update a configuration value at
 /// a specific key and target scope (e.g., User or Workspace settings).
@@ -67,18 +70,32 @@ pub fn Fn(
 					KeyClone,
 					ValueToSetClone,
 					{
-						let Eliminated:Target::Enum =
-							serde_json::from_value(Value::from(TargetAsU32))
-								.map_err(|Error| {
-									Common::Enum::InvalidArgument {
-										ArgumentName:"Target".to_string(),
+						let Eliminated:Target::Enum = match TargetAsU32 {
+							1 => Target::Enum::UserLocal,
 
-										Reason:format!(
-											"Failed to parse Target::Enum from u32 {}: {}",
-											TargetAsU32, Error
-										),
-									}
-								})?;
+							2 => Target::Enum::User,
+
+							3 => Target::Enum::Workspace,
+
+							4 => Target::Enum::WorkspaceFolder,
+
+							5 => Target::Enum::Default,
+
+							6 => Target::Enum::Memory,
+
+							7 => Target::Enum::Policy,
+
+							Unknown => {
+								return Err(Common::Enum::InvalidArgument {
+									ArgumentName:"Target".to_string(),
+
+									Reason:format!(
+										"Failed to parse Target::Enum from u32 {}: unknown configuration target",
+										Unknown
+									),
+								});
+							},
+						};
 
 						Eliminated
 					},
@@ -105,6 +122,10 @@ pub fn Fn(
 		})
 	}))
 }
+
+#[cfg(test)]
+#[path = "Update/Test.rs"]
+mod Test;
 
 use std::sync::Arc;
 

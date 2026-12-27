@@ -57,6 +57,7 @@ Store = { workspace = true }
 # --- External crates ---
 anyhow = { workspace = true }
 async-trait = { workspace = true }
+bbtree = { workspace = true }
 futures = { workspace = true }
 log = { workspace = true }
 rand = { workspace = true }
@@ -76,9 +77,6 @@ uuid = { workspace = true, features = ["v4"] }
 
 [build-dependencies]
 Identity = { workspace = true }
-
-[dev-dependencies]
-bbtree = { workspace = true }
 
 # Tests live under Test/ (not Cargo's default tests/), so each target is declared here.
 [[test]]

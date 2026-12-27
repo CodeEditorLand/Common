@@ -570,6 +570,10 @@ DefineChannels! {
 
 	TreeVisibilityChanged                         => "tree:visibilityChanged",
 
+	TreeCheckboxChanged                           => "tree:checkboxChanged",
+
+	TreeHasResolve                                => "tree:hasResolve",
+
 	// --- SCM (Source Control Management) ---
 	SCMCreateSourceControl                        => "scm:createSourceControl",
 

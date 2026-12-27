@@ -7,7 +7,7 @@ pub fn Fn(Entries:&[Entry], Channels:&[Channel]) -> Result<(), String> {
 
 	super::Channels::Fn(Channels)?;
 
-	let Known:HashSet<&str> =
+	let Known:BBTreeSet<&str> =
 		Channels.iter().map(|Each| Each.ID.AsStr()).collect();
 
 	for Entry in Entries {
@@ -24,6 +24,6 @@ pub fn Fn(Entries:&[Entry], Channels:&[Channel]) -> Result<(), String> {
 	Ok(())
 }
 
-use std::collections::HashSet;
+use bbtree::unsync::BBTreeSet;
 
 use crate::Transport::Manifest::Entry::{Channel, Entry};

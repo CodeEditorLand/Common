@@ -32,7 +32,7 @@ pub struct Struct {
 	ConstraintsInfo:EnvironmentConstraints::Struct,
 
 	/// Transport kinds available in this environment.
-	AvailableTransports:HashSet<Type::Enum>,
+	AvailableTransports:BBTreeSet<Type::Enum>,
 }
 
 mod Constraints;
@@ -51,7 +51,7 @@ mod TransportAvailable;
 
 mod WithAvailableTransports;
 
-use std::collections::HashSet;
+use bbtree::unsync::BBTreeSet;
 
 use crate::Transport::{
 	Environment::{

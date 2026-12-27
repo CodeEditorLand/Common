@@ -28,13 +28,14 @@
 //!   distinct spellings of the same transport are not normalised.
 //! - `Unregister` does not disconnect the transport; it drops the registry's
 //!   `Arc`.
-//! - `GetAllMetrics`/`GetHealthStatus` return `HashMap`s whose iteration order
-//!   is unspecified.
+//! - Registered transports live in an ordered `BBTreeMap`, so `List` and
+//!   `AutoSelect` see names in ascending order. `GetAllMetrics`/`GetHealthStatus`
+//!   still return `HashMap`s whose iteration order is unspecified.
 
 /// Name-keyed transport registry with an active selection and a selector.
 pub struct Struct {
 	/// Registered transports (name -> Arc\<dyn StrategyTrait\>)
-	Transports:HashMap<String, Arc<dyn StrategyTrait>>,
+	Transports:BBTreeMap<String, Arc<dyn StrategyTrait>>,
 
 	/// Currently active transport name
 	Active:Option<String>,
@@ -130,6 +131,57 @@ mod Test {
 				.Register("mock".to_string(), Arc::new(MockTransport::New()))
 				.is_err()
 		);
+	}
+
+	/// The registry lists names in sorted order and reports metrics and health
+	/// for every registered transport.
+	#[tokio::test]
+	async fn ListAndMetricsCoverEveryRegisteredTransport() {
+		let mut Registry = Struct::New();
+
+		Registry
+			.Register("zeta".to_string(), Arc::new(MockTransport::New()))
+			.expect("register zeta");
+
+		Registry
+			.Register("alpha".to_string(), Arc::new(MockIPC::New()))
+			.expect("register alpha");
+
+		assert_eq!(
+			Registry.List(),
+			vec!["alpha".to_string(), "zeta".to_string()]
+		);
+
+		let Health = Registry.GetHealthStatus();
+
+		assert_eq!(Health.len(), 2);
+
+		assert_eq!(Health.get("alpha"), Some(&true));
+
+		assert_eq!(Health.get("zeta"), Some(&true));
+
+		assert_eq!(Registry.GetAllMetrics().len(), 2);
+
+		Registry.Unregister("alpha").await.expect("unregister alpha");
+
+		assert_eq!(Registry.List(), vec!["zeta".to_string()]);
+
+		assert!(!Registry.GetHealthStatus().contains_key("alpha"));
+	}
+
+	/// `WithAvailableTransports` replaces the detected available set.
+	#[test]
+	fn WithAvailableTransportsReplacesTheAvailableSet() {
+		let Context = Context::Struct::New(
+			Info::Struct::New(Platform::Enum::Linux, false, true, None),
+			Requirement::Struct::default(),
+			Constraints::Struct::default(),
+		)
+		.WithAvailableTransports(vec![Type::Enum::IPC]);
+
+		assert!(Context.TransportAvailable(Type::Enum::IPC));
+
+		assert!(!Context.TransportAvailable(Type::Enum::gRPC));
 	}
 
 	/// Removing the active transport must clear the active name: a removed
@@ -356,7 +408,9 @@ mod Test {
 	use super::*;
 }
 
-use std::{collections::HashMap, sync::Arc, time::Duration};
+use std::{sync::Arc, time::Duration};
+
+use bbtree::unsync::BBTreeMap;
 
 use crate::Transport::{
 	Config,

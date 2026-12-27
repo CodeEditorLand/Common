@@ -28,7 +28,7 @@ impl super::Struct {
 			));
 		}
 
-		let mut Seen:HashSet<Wire> = HashSet::new();
+		let mut Seen:BBTreeSet<Wire> = BBTreeSet::new();
 
 		for Transport in &self.Transports {
 			if *Transport == Wire::None {
@@ -50,6 +50,6 @@ impl super::Struct {
 	}
 }
 
-use std::collections::HashSet;
+use bbtree::unsync::BBTreeSet;
 
 use super::super::super::Vocabulary::Wire::Enum as Wire;

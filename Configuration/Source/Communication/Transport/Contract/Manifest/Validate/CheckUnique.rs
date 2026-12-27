@@ -8,7 +8,7 @@ pub(in crate::Communication::Transport::Contract::Manifest) fn Fn(
 
 	Names:&[String],
 ) -> Result<(), String> {
-	let mut Seen:HashSet<&str> = HashSet::new();
+	let mut Seen:BBTreeSet<&str> = BBTreeSet::new();
 
 	for Name in Names {
 		super::CheckIdentifier::Fn(Label, Name)?;
@@ -21,4 +21,4 @@ pub(in crate::Communication::Transport::Contract::Manifest) fn Fn(
 	Ok(())
 }
 
-use std::collections::HashSet;
+use bbtree::unsync::BBTreeSet;

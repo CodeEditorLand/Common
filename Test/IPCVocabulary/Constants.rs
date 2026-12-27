@@ -781,11 +781,15 @@ pub(crate) const Const:&[(&str, &str)] = &[
 
 	("Themes_Get_Color_Theme", Store::Foundation::Vocabulary::IPC::Themes_Get_Color_Theme),
 
+	("Tree_Checkbox_Changed", Store::Foundation::Vocabulary::IPC::Tree_Checkbox_Changed),
+
 	("Tree_Collapse_Element", Store::Foundation::Vocabulary::IPC::Tree_Collapse_Element),
 
 	("Tree_Expand_Element", Store::Foundation::Vocabulary::IPC::Tree_Expand_Element),
 
 	("Tree_Get_Children", Store::Foundation::Vocabulary::IPC::Tree_Get_Children),
+
+	("Tree_Has_Resolve", Store::Foundation::Vocabulary::IPC::Tree_Has_Resolve),
 
 	("Tree_Reveal", Store::Foundation::Vocabulary::IPC::Tree_Reveal),
 

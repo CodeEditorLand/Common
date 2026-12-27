@@ -8,12 +8,14 @@ impl Struct {
 
 			Selector:Selector::Struct::New(),
 
-			Transports:HashMap::new(),
+			Transports:BBTreeMap::new(),
 		}
 	}
 }
 
-use std::{collections::HashMap, sync::Arc, time::Duration};
+use std::{sync::Arc, time::Duration};
+
+use bbtree::unsync::BBTreeMap;
 
 use crate::Transport::{
 	Config,

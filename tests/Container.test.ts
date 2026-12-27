@@ -185,4 +185,60 @@ describe("Mutable container", () => {
 
 		expect(createMutableContainer(base).get(Token)).toBe(3);
 	});
+
+	it("invalidates resolved dependents when an override is re-registered", () => {
+		const Dependency = createToken<number>("MutableDependency");
+
+		const Dependent = createToken<number>("MutableDependent");
+
+		const base = createContainer();
+
+		base.register(Dependency, () => 1);
+
+		const container = createMutableContainer(base);
+
+		container.register(Dependency, () => 10);
+
+		container.register(
+			Dependent,
+
+			() => container.get(Dependency) * 2,
+
+			{ deps: [Dependency] },
+		);
+
+		expect(container.get(Dependent)).toBe(20);
+
+		container.register(Dependency, () => 20);
+
+		expect(container.get(Dependency)).toBe(20);
+
+		expect(container.get(Dependent)).toBe(40);
+	});
+
+	it("invalidates a dependent resolved before its dependency is overridden", () => {
+		const Dependency = createToken<number>("LateDependency");
+
+		const Dependent = createToken<number>("LateDependent");
+
+		const base = createContainer();
+
+		base.register(Dependency, () => 1);
+
+		const container = createMutableContainer(base);
+
+		container.register(
+			Dependent,
+
+			() => container.get(Dependency) + 1,
+
+			{ deps: [Dependency] },
+		);
+
+		expect(container.get(Dependent)).toBe(2);
+
+		container.register(Dependency, () => 9);
+
+		expect(container.get(Dependent)).toBe(10);
+	});
 });

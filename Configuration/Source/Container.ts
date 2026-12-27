@@ -18,7 +18,7 @@
  *
  * - Does not support async factories, scopes, disposal, or dependency-order guarantees beyond declared `deps` checks.
  * - Does not validate declared dependencies at registration time; a missing dependency throws only on `get`.
- * - On the mutable container, `register` always overwrites without conflict detection and clears only that token's cached instance, not dependents already resolved from it.
+ * - On the mutable container, `register` always overwrites without conflict detection and clears the whole override cache, so dependents already resolved from the previous override are rebuilt on their next `get`; unoverridden tokens still fall through to the base container's own cache.
  * - Does not make tokens private: `Symbol.for` shares one token per name across the process.
  */
 
