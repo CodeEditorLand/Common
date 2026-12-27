@@ -51,9 +51,9 @@ mod Test {
 		assert_eq!(Decoded, Folder);
 
 		let Legacy:Struct = serde_json::from_value(serde_json::json!({
-			"uRI": "file:///workspace",
+			"index": 0,
 			"name": "workspace",
-			"index": 0
+			"uRI": "file:///workspace"
 		}))
 		.expect("legacy spelling");
 

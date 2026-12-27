@@ -70,12 +70,12 @@ mod Test {
 		assert_eq!(Decoded, Tab);
 
 		let Legacy:Struct = serde_json::from_value(serde_json::json!({
-			"iD": "tab-1",
-			"uRL": "https://example.test/",
-			"title": "Example",
-			"viewColumn": 1,
 			"active": true,
-			"state": null
+			"iD": "tab-1",
+			"state": null,
+			"title": "Example",
+			"uRL": "https://example.test/",
+			"viewColumn": 1
 		}))
 		.expect("legacy spelling");
 

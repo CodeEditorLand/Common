@@ -42,9 +42,9 @@ mod Test {
 		assert!(Json.get("uRI").is_none());
 
 		let Legacy:Struct = serde_json::from_value(serde_json::json!({
+			"sessionTypes": ["local"],
 			"uRI": "file:///resource.md",
-			"when": "chat",
-			"sessionTypes": ["local"]
+			"when": "chat"
 		}))
 		.expect("legacy spelling");
 

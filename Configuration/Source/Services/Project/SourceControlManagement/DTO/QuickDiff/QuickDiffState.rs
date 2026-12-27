@@ -47,9 +47,9 @@ mod Test {
 		assert!(Json.get("originalURI").is_none());
 
 		let Legacy:Struct = serde_json::from_value(serde_json::json!({
+			"changes": [{ "modified": "x" }],
 			"modifiedURI": "file:///modified.ts",
-			"originalURI": "file:///original.ts",
-			"changes": [{ "modified": "x" }]
+			"originalURI": "file:///original.ts"
 		}))
 		.expect("legacy spelling");
 

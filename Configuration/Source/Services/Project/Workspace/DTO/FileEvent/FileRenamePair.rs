@@ -50,8 +50,8 @@ mod Test {
 		assert_eq!(Decoded, Pair);
 
 		let Legacy:Struct = serde_json::from_value(serde_json::json!({
-			"oldURI": "file:///a.ts",
-			"newURI": "file:///b.ts"
+			"newURI": "file:///b.ts",
+			"oldURI": "file:///a.ts"
 		}))
 		.expect("legacy spelling");
 

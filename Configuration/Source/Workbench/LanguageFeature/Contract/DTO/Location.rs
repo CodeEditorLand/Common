@@ -69,13 +69,13 @@ mod Test {
 		assert_eq!(Decoded.Range.StartLineNumber, 1);
 
 		let Legacy:Struct = serde_json::from_value(serde_json::json!({
-			"uRI": "file:///doc.ts",
 			"range": {
-				"startLineNumber": 1,
-				"startColumn": 2,
+				"endColumn": 4,
 				"endLineNumber": 3,
-				"endColumn": 4
-			}
+				"startColumn": 2,
+				"startLineNumber": 1
+			},
+			"uRI": "file:///doc.ts"
 		}))
 		.expect("legacy spelling");
 
