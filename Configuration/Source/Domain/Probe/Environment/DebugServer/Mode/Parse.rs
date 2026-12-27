@@ -23,7 +23,9 @@ pub fn Fn() -> Enum {
 				"both" | "all" | "dual" => Enum::Both,
 
 				// Legacy compat: 1/true/on enables Mountain-only.
-				"1" | "true" | "on" | "yes" => Enum::Mountain,
+				_ if Hosted::Text::Flag::Parse(&Value) == Some(true) => {
+					Enum::Mountain
+				},
 
 				_ => Enum::Off,
 			}

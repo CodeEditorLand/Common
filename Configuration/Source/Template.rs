@@ -2,12 +2,14 @@
 //!
 //! ## Contract
 //!
-//! - `Meta_Option(Value, Key)` and `Meta_Text(Value, Key)`: extract an optional
-//!   parsed value or a cloned string from a string-keyed metadata map.
-//! - `Require_Argument(Value, Name, Reason)`: returns the value or
+//! - `C!` inherits the shared Factory lexicon and adds three crate-specific
+//!   shapes: `Meta_Option(Value, Key)` and `Meta_Text(Value, Key)` extract an
+//!   optional parsed value or a cloned string from a string-keyed metadata map,
+//!   and `Require_Argument(Value, Name, Reason)` returns the value or
 //!   `Error::Common::Enum::InvalidArgument` naming the argument and reason.
-//! - Refuses a shape whose fold fails at the shape's name span (mechanism: `L!`
-//!   expansion); `C!` has only these three arms.
+//! - Refuses a shape outside the shared Factory lexicon and these three shapes
+//!   (mechanism: `L!` shape table); a shape whose fold fails is reported at the
+//!   shape's name span.
 //!
 //! ## Limits
 //!
