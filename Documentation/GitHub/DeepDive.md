@@ -399,9 +399,9 @@ WASM strategies live in [`Grove`][Grove] 🌳; the gRPC wire is the
 graph LR
     WIND["Wind TypeScript frontend"] --> DTO["Common DTOs"]
     DTO --> TRANSPORT["Transport contracts"]
-    TRANSPORT --> GRPC["Vine gRPC"]
+    TRANSPORT --> gRPC["Vine gRPC"]
     TRANSPORT --> TAURI["Tauri command"]
-    GRPC --> MOUNTAIN["Mountain contract implementations"]
+    gRPC --> MOUNTAIN["Mountain contract implementations"]
     TAURI --> MOUNTAIN
     MOUNTAIN --> RESULT["Typed result or Error::Common::Enum"]
 ```
