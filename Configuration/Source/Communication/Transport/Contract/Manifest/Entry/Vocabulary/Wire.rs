@@ -15,11 +15,11 @@
 )]
 pub enum Enum {
 	/// Native gRPC over HTTP/2 (Node, Server, Cocoon, Worker).
-	#[serde(rename = "GrpcNative")]
+	#[serde(rename = "gRPCNative")]
 	gRPCNative,
 
 	/// gRPC-Web/Connect over HTTP (browser, Tauri WebView).
-	#[serde(rename = "GrpcWeb")]
+	#[serde(rename = "gRPCWeb")]
 	gRPCWeb,
 
 	/// Tauri IPC command invocation.

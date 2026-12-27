@@ -424,7 +424,7 @@ pub trait Trait: Send + Sync {
 
 `Transport::Manifest` owns the schema and its static checks only; it does not
 dispatch, emit, encode or select a transport at run time. The `Wire` vocabulary
-is `GrpcNative`, `GrpcWeb`, `TauriIPC`, `TauriChannel`, `TauriEvents`,
+is `gRPCNative`, `gRPCWeb`, `TauriIPC`, `TauriChannel`, `TauriEvents`,
 `WebSocket`, `ElectronIPC` and `None`, mapped onto `Transport::Type::Enum`.
 
 ---

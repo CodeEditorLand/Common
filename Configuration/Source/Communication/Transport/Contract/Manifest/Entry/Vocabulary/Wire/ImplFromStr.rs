@@ -5,9 +5,9 @@ impl FromStr for super::Enum {
 
 	fn from_str(Input:&str) -> Result<Self, Self::Err> {
 		match Input {
-			"GrpcNative" => Ok(Self::gRPCNative),
+			"gRPCNative" => Ok(Self::gRPCNative),
 
-			"GrpcWeb" => Ok(Self::gRPCWeb),
+			"gRPCWeb" => Ok(Self::gRPCWeb),
 
 			"TauriIPC" => Ok(Self::TauriIPC),
 

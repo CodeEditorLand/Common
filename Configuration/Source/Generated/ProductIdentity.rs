@@ -25,8 +25,8 @@ pub const ProductCommit:&str = "dev";
 /// ProductQuality projected from Element/Sky/Public/product.json.
 pub const ProductQuality:&str = "development";
 
-/// ProductUrlProtocol projected from Element/Sky/Public/product.json.
-pub const ProductUrlProtocol:&str = "fiddee";
+/// ProductURLProtocol projected from Element/Sky/Public/product.json.
+pub const ProductURLProtocol:&str = "fiddee";
 
 /// ProductServerApplicationName projected from Element/Sky/Public/product.json.
 pub const ProductServerApplicationName:&str = "fiddee-server";

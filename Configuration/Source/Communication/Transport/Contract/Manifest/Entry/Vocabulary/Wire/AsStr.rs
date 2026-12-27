@@ -4,9 +4,9 @@ impl super::Enum {
 	/// The wire's declared spelling.
 	pub fn AsStr(&self) -> &'static str {
 		match self {
-			Self::gRPCNative => "GrpcNative",
+			Self::gRPCNative => "gRPCNative",
 
-			Self::gRPCWeb => "GrpcWeb",
+			Self::gRPCWeb => "gRPCWeb",
 
 			Self::TauriIPC => "TauriIPC",
 
