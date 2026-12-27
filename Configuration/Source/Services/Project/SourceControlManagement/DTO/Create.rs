@@ -4,9 +4,13 @@
 //!
 //! - `Struct`: the serializable metadata sent when an extension creates a
 //!   source control provider: `ID`, `Label`, `RootURI` and optional `Handle`.
-//! - `MUST` serialize `ID` as `id` and `RootURI` through
+//! - `MUST` serialize `ID` as `id` and `RootURI` as `rootUri` through
 //!   `URLSerializationHelper` (mechanism: `#[serde(rename = "id")]` and
-//!   `#[serde(with = "URLSerializationHelper")]`).
+//!   `#[serde(rename = "rootUri", alias = "rootURI", with =
+//!   "URLSerializationHelper")]`). The alias accepts the `rootURI` spelling
+//!   that `rename_all = "camelCase"` derives for the `RootURI` field, which is
+//!   what older callers and the compiled DTO emitted before the explicit
+//!   rename.
 //! - `MUST` carry an optional caller-supplied `Handle` and omit it when `None`
 //!   (mechanism: `#[serde(default, skip_serializing_if = "Option::is_none")]`).
 //!
@@ -27,7 +31,11 @@ pub struct Struct {
 	pub Label:String,
 
 	/// The root URI of the repository this provider is managing.
-	#[serde(with = "URLSerializationHelper")]
+	#[serde(
+		rename = "rootUri",
+		alias = "rootURI",
+		with = "URLSerializationHelper"
+	)]
 	pub RootURI:Url,
 
 	/// Caller-supplied provider handle. Cocoon uses a process-local
