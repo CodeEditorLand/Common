@@ -59,6 +59,9 @@ pub mod Runtime;
 /// Tauri config
 pub mod Domain;
 
+/// generated projections owned by Maintain Codegen
+pub mod Generated;
+
 /// transport layer and telemetry
 pub mod Communication;
 
