@@ -46,6 +46,7 @@ default = []
 
 [dependencies]
 # --- Workspace crates ---
+Composite = { workspace = true }
 Compositional = { workspace = true }
 Console = { workspace = true }
 Hosted = { workspace = true }
