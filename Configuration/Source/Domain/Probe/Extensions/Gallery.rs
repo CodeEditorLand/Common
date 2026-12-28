@@ -7,6 +7,10 @@
 //!   document `Element/Sky/Public/product.json` (embedded at compile time and
 //!   parsed with `serde_json`). An absent or malformed document yields `""`
 //!   rather than a panic.
+//! - `Trusted_Signer_SHA256()`: the configured VSIX signer-certificate SHA-256
+//!   pins (`extensionsGallery.trustedSignerSHA256`, a string or an array of
+//!   64-hex strings). Empty when the product pins none; callers stay
+//!   fail-closed on an empty list.
 //! - `MUST` be the one owner of the gallery endpoints: `Mountain`'s
 //!   `ExtensionManagement::Gallery` builds every endpoint from these functions,
 //!   and Rest's build script emits the renderer boot fallback from the same
@@ -57,3 +61,18 @@ pub fn Item_URL() -> &'static str { Field("itemUrl") }
 
 /// The asset resource template (`extensionsGallery.resourceUrlTemplate`).
 pub fn Resource_URL_Template() -> &'static str { Field("resourceUrlTemplate") }
+
+/// The configured VSIX signer-certificate SHA-256 pins
+/// (`extensionsGallery.trustedSignerSHA256`). A single string or an array of
+/// strings is accepted; every other shape yields an empty list.
+pub fn Trusted_Signer_SHA256() -> Vec<&'static str> {
+	match Parsed().get("trustedSignerSHA256") {
+		Some(serde_json::Value::String(Text)) => vec![Text.as_str()],
+
+		Some(serde_json::Value::Array(Items)) => {
+			Items.iter().filter_map(serde_json::Value::as_str).collect()
+		},
+
+		_ => Vec::new(),
+	}
+}
