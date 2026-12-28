@@ -22,7 +22,9 @@ export default async <T, E extends string>(
 
 	signal: AbortSignal,
 ): Async<T, E | "Aborted"> => {
+
 	if (signal.aborted)
+
 		return Fail(
 			"Aborted",
 

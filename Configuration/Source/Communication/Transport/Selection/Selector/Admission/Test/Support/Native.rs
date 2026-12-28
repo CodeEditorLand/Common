@@ -8,9 +8,12 @@ pub(crate) fn Fn(
 
 	Available:Vec<Type::Enum>,
 ) -> Context::Struct {
+
 	Context::Struct::New(
 		Info::Struct::New(Platform::Enum::MacOS, false, true, None),
+
 		Requirement,
+
 		Constraints,
 	)
 	.WithAvailableTransports(Available)

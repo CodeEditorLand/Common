@@ -1,6 +1,7 @@
 //! # Transport::Strategy::Metrics::AverageLatency: Struct method
 
 impl Struct {
+
 	/// Computes the average request latency in milliseconds.
 	pub fn AverageLatency(&self) -> Option<f64> {
 		let (Count, Sum, _) = self.LatencyMillisecondsHistogram?;
@@ -10,4 +11,5 @@ impl Struct {
 }
 
 use crate::Transport::Strategy::Breaker;
+
 use super::super::Struct;

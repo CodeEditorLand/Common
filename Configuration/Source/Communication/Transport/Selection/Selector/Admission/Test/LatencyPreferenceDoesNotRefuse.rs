@@ -4,13 +4,16 @@
 /// estimate cannot prove a deadline.
 #[test]
 fn Fn() {
+
 	let mut Requirement = Requirement::Struct::default();
 
 	Requirement.MaximumLatencyMilliseconds = Some(1);
 
 	let Context = Native::Fn(
 		Requirement,
+
 		Constraints::Struct::default(),
+
 		vec![Type::Enum::IPC, Type::Enum::gRPC],
 	);
 
@@ -23,6 +26,7 @@ use super::{
 	super::{Decide::Fn as Decide, Enum},
 	Support::Native,
 };
+
 use crate::Transport::{
 	Environment::{Constraints, Requirement},
 	Type,

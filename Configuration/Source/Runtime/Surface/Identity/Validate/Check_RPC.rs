@@ -8,6 +8,7 @@ pub(in crate::Runtime::Surface::Identity) fn Fn(
 
 	Family:super::super::Kind::Enum,
 ) -> Result<super::super::Kind::Enum, String> {
+
 	let Parts:Vec<&str> = Rest.split('/').collect();
 
 	match Parts.as_slice() {
@@ -15,6 +16,7 @@ pub(in crate::Runtime::Surface::Identity) fn Fn(
 
 		[Shape, Method]
 			if super::Identifier::Fn(*Shape)
+
 				&& (*Method)
 					.strip_prefix('$')
 					.is_some_and(super::Identifier::Fn) =>

@@ -18,6 +18,7 @@
 /// Stores `Tier` in `Client::TierStatic` and emits the session-start span on
 /// the first call; a second call warns and emits nothing.
 pub async fn Fn(Tier:Tier::Enum) {
+
 	match Client::TierStatic.set(Tier) {
 		Ok(()) => {
 			Capture::Session::Fn();

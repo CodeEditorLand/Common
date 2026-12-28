@@ -2,6 +2,7 @@
 
 /// Serialize `Resolve::Fn(Env)` as a JSON object for the TypeScript mirror.
 pub fn Fn(Env:&HashMap<String, String>) -> String {
+
 	serde_json::Value::Object({
 		let Eliminated:serde_json::Map<String, serde_json::Value> =
 			super::Resolve::Fn(Env)

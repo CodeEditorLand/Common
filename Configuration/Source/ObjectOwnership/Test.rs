@@ -2,6 +2,7 @@ use super::{Dom, Family, Find, IdShape, Render, Table, Validate};
 
 #[test]
 fn Authored_Table_Validates_And_Covers_Every_Family() {
+
 	Validate::Table(Table::Rows).expect("authored table validates");
 
 	for Family in Family::Enum::ALL {
@@ -10,6 +11,7 @@ fn Authored_Table_Validates_And_Covers_Every_Family() {
 
 	assert_eq!(
 		Find::By_Slug("scm-provider").map(|Row| Row.Family),
+
 		Some(Family::Enum::SCMProvider)
 	);
 
@@ -18,6 +20,7 @@ fn Authored_Table_Validates_And_Covers_Every_Family() {
 
 #[test]
 fn Dom_Handles_Round_Trip_For_Every_Row() {
+
 	for Row in Table::Rows {
 		let Id = match Row.Id_Shape {
 			IdShape::Enum::NumericHandle => "42",
@@ -29,7 +32,9 @@ fn Dom_Handles_Round_Trip_For_Every_Row() {
 
 		assert!(
 			Dom::Validate_Id(Row, Id),
+
 			"{} refuses {Id}",
+
 			Row.Family.As_Str()
 		);
 
@@ -63,6 +68,7 @@ fn Dom_Handles_Round_Trip_For_Every_Row() {
 
 #[test]
 fn Duplicate_Prefix_And_Missing_Family_Are_Refused() {
+
 	let mut Duplicated = Table::Rows.to_vec();
 
 	Duplicated[1].Dom_Prefix = Duplicated[0].Dom_Prefix;
@@ -76,11 +82,13 @@ fn Duplicate_Prefix_And_Missing_Family_Are_Refused() {
 
 #[test]
 fn Render_Emits_Every_Family_And_Helper() {
+
 	let Rust = Render::Rust();
 
 	assert!(
 		Rust.contains(&format!(
 			"pub const Count:usize = {};",
+
 			Table::Rows.len()
 		))
 	);
@@ -96,7 +104,9 @@ fn Render_Emits_Every_Family_And_Helper() {
 	for Row in Table::Rows {
 		assert!(Rust.contains(&format!(
 			"pub const {}:&str = \"{}\";",
+
 			Row.Symbol,
+
 			Row.Family.As_Str()
 		)));
 

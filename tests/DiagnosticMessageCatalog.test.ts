@@ -75,6 +75,7 @@ describe("generated diagnostic message catalog", () => {
 		expect(
 			RenderDiagnosticMessage(
 				DiagnosticEvent.MistMalformedReplySuppressed,
+
 				{ Suppressed: 3 },
 			),
 		).toBe("[MistWS] suppressed 3 malformed reply warning(s)");
@@ -82,6 +83,7 @@ describe("generated diagnostic message catalog", () => {
 		expect(
 			RenderDiagnosticMessage(
 				DiagnosticEvent.BridgeHandlerFailed,
+
 				{ FailureName: "TypeError", Source: "Notification.ts" },
 			),
 		).toBe(
@@ -115,17 +117,19 @@ describe("generated diagnostic message catalog", () => {
 		expect(
 			ProjectDiagnosticTelemetry(
 				DiagnosticEvent.MistRequestTimeout,
+
 				"[MistWS] RPC timed out",
 			),
 		).toEqual({
-			event: "land:{tier}:error",
-			error_tag: "wind.mist.request-timeout",
 			error_message: "[MistWS] RPC timed out",
+			error_tag: "wind.mist.request-timeout",
+			event: "land:{tier}:error",
 		});
 
 		expect(
 			ProjectDiagnosticTelemetry(
 				DiagnosticEvent.MountainSkyEmitDelivered,
+
 				"trace",
 			),
 		).toBeUndefined();
@@ -145,12 +149,13 @@ describe("generated diagnostic message catalog", () => {
 		expect(
 			ProjectErrorTelemetry(
 				"common.filesystem.not-found",
+
 				"Resource not found: /tmp/a",
 			),
 		).toEqual({
-			event: "land:{tier}:error",
-			error_tag: "common.filesystem.not-found",
 			error_message: "Resource not found: /tmp/a",
+			error_tag: "common.filesystem.not-found",
+			event: "land:{tier}:error",
 		});
 
 		expect(ProjectErrorLog("common.filesystem.not-found")).toEqual({
@@ -171,6 +176,7 @@ describe("generated diagnostic message catalog", () => {
 
 		expect(Row?.Fields.map((Field) => Field.Name)).toEqual([
 			"Path",
+
 			"Description",
 		]);
 

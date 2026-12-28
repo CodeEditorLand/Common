@@ -1,6 +1,7 @@
 //! # Transport::Selector::Build::DefaultPriorityOrder: gets the default priority order based on environment
 
 impl super::super::Struct {
+
 	/// Gets the default priority order based on environment.
 	pub(super) fn DefaultPriorityOrder() -> Vec<Type::Enum> {
 		let mut Order = Vec::new();

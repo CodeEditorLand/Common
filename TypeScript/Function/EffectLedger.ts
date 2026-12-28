@@ -53,6 +53,7 @@ export const EffectLedgerTextLimit = 256;
 
 /** Optional detail supplied when recording one effect. */
 export interface EffectDetail {
+
 	/** Correlation/request identifier. */
 	readonly requestId?: string;
 
@@ -77,6 +78,7 @@ export interface EffectDetail {
 
 /** One retained effect entry. */
 export interface EffectEntry {
+
 	/** Effect kind. */
 	readonly kind: EffectKind;
 
@@ -95,6 +97,7 @@ export interface EffectEntry {
 
 /** One aggregated counter row. */
 export interface EffectCounter {
+
 	/** Effect kind. */
 	readonly kind: EffectKind;
 
@@ -107,6 +110,7 @@ export interface EffectCounter {
 
 /** One duplicate-target row. */
 export interface EffectDuplicate {
+
 	/** Effect kind. */
 	readonly kind: EffectKind;
 
@@ -122,6 +126,7 @@ export interface EffectDuplicate {
 
 /** One expected-once violation. */
 export interface EffectLedgerViolation {
+
 	/** Effect kind. */
 	readonly kind: EffectKind;
 
@@ -140,6 +145,7 @@ export interface EffectLedgerViolation {
 
 /** External wire snapshot of the ledger. */
 export interface EffectLedgerSnapshot {
+
 	/** Schema identifier. */
 	readonly schema: typeof EffectLedgerSchema;
 
@@ -160,7 +166,9 @@ export interface EffectLedgerSnapshot {
 }
 
 interface LedgerState {
+
 	readonly entries: EffectEntry[];
+
 	evicted: number;
 }
 
@@ -168,6 +176,7 @@ const StateKey = "__LAND_EFFECT_LEDGER__";
 
 /** Clip one identifier to the ledger text bound. */
 const Clip = (Value: unknown): string => {
+
 	const Text = typeof Value === "string" ? Value.trim() : "";
 
 	return Text.slice(0, EffectLedgerTextLimit);
@@ -175,6 +184,7 @@ const Clip = (Value: unknown): string => {
 
 /** Normalize one correlation/target identifier, falling back to `Fallback`. */
 const Normalize = (Value: unknown, Fallback: string): string => {
+
 	const Text = Clip(Value);
 
 	return Text || Clip(Fallback);
@@ -182,6 +192,7 @@ const Normalize = (Value: unknown, Fallback: string): string => {
 
 /** The process-wide ledger state. */
 const LedgerState = (): LedgerState => {
+
 	const Root = globalThis as any;
 
 	let Current: LedgerState | undefined = Root[StateKey];
@@ -197,6 +208,7 @@ const LedgerState = (): LedgerState => {
 
 /** The conformance mirror object, created only when enabled or already present. */
 const Conformance = (): any => {
+
 	const Root = globalThis as any;
 
 	const Existing = Root.__LAND_CONFORMANCE__;
@@ -215,13 +227,20 @@ const Conformance = (): any => {
 /** Append one record to the matching conformance array when the mirror exists. */
 const Mirror = (
 	Target: any,
+
 	Kind: EffectKind,
+
 	RequestID: string,
+
 	CorrelationID: string | undefined,
+
 	ID: string,
+
 	Increment: number,
+
 	Detail: EffectDetail,
 ): void => {
+
 	if (!Target) return;
 
 	const State = LedgerState();
@@ -240,66 +259,69 @@ const Mirror = (
 
 	if (Kind === "Toast") {
 		Push("notifications", {
-			kind: Kind,
-
-			requestId: RequestID,
-
 			correlationId: CorrelationID,
-
-			id: ID,
 
 			count: Increment,
 
+			id: ID,
+
+			kind: Kind,
+
 			message: Detail.message,
+
+			requestId: RequestID,
 		});
 	} else if (Kind === "Dialog") {
 		Push("dialogs", {
-			kind: Kind,
-
-			requestId: RequestID,
-
 			correlationId: CorrelationID,
-
-			id: ID,
 
 			count: Increment,
 
-			title: Detail.title,
+			id: ID,
+
+			kind: Kind,
 
 			message: Detail.message,
+
+			requestId: RequestID,
+
+			title: Detail.title,
 		});
 	} else if (Kind === "CommandExecuted") {
 		Push("commands", {
-			kind: Kind,
-
-			requestId: RequestID,
-
-			correlationId: CorrelationID,
-
-			id: ID,
-
-			count: Increment,
-
 			command: ID,
 
 			commandId: ID,
+
+			correlationId: CorrelationID,
+
+			count: Increment,
+
+			id: ID,
+
+			kind: Kind,
+
+			requestId: RequestID,
 		});
 	}
 };
 
 /** Record one applied effect for a correlation/request. */
 export const RecordEffect = (Kind: EffectKind, Detail: EffectDetail = {}): void => {
+
 	if (!(EffectKinds as readonly string[]).includes(Kind)) return;
 
 	const RawCorrelation = Clip(Detail.requestId) || Clip(Detail.correlationId);
 
 	const RequestID = Normalize(
 		RawCorrelation || Clip(Detail.id) || Clip(Detail.handle),
+
 		"uncorrelated",
 	);
 
 	const Target = Normalize(
 		Clip(Detail.id) || Clip(Detail.handle),
+
 		RequestID,
 	);
 
@@ -308,6 +330,7 @@ export const RecordEffect = (Kind: EffectKind, Detail: EffectDetail = {}): void 
 	const Increment =
 		typeof Detail.count === "number" && Number.isFinite(Detail.count) && Detail.count > 0
 			? Math.floor(Detail.count)
+
 			: 1;
 
 	const State = LedgerState();
@@ -348,6 +371,7 @@ export const RecordEffect = (Kind: EffectKind, Detail: EffectDetail = {}): void 
 
 /** Retained total of `Kind` effects recorded for `RequestID`. */
 export const CountEffect = (Kind: EffectKind, RequestID: string): number => {
+
 	const Request = Clip(RequestID);
 
 	return LedgerState()
@@ -359,6 +383,7 @@ export const CountEffect = (Kind: EffectKind, RequestID: string): number => {
 
 /** Snapshot of the ledger as external wire JSON. */
 export const SnapshotEffectLedger = (): EffectLedgerSnapshot => {
+
 	const State = LedgerState();
 
 	const Counters: EffectCounter[] = [];
@@ -380,39 +405,40 @@ export const SnapshotEffectLedger = (): EffectLedgerSnapshot => {
 				)
 				.reduce((Total, Entry) => Total + Entry.count, 0);
 
-			Counters.push({ kind: Kind, requestId: RequestID, count: Count });
+			Counters.push({ count: Count, kind: Kind, requestId: RequestID });
 		}
 	}
 
 	const Duplicates: EffectDuplicate[] = State.entries
 		.filter((Entry) => Entry.count > 1)
 		.map((Entry) => ({
-			kind: Entry.kind,
-
-			requestId: Entry.requestId,
+			count: Entry.count,
 
 			id: Entry.id,
 
-			count: Entry.count,
+			kind: Entry.kind,
+
+			requestId: Entry.requestId,
 		}));
 
 	return {
-		schema: EffectLedgerSchema,
-
 		capacity: EffectLedgerCapacity,
-
-		entries: State.entries.map((Entry) => ({ ...Entry })),
 
 		counters: Counters,
 
 		duplicates: Duplicates,
 
+		entries: State.entries.map((Entry) => ({ ...Entry })),
+
 		evicted: State.evicted,
+
+		schema: EffectLedgerSchema,
 	};
 };
 
 /** Every expected-once violation: non-one counters plus duplicate targets. */
 export const EffectLedgerViolations = (): EffectLedgerViolation[] => {
+
 	const Current = SnapshotEffectLedger();
 
 	const Violations: EffectLedgerViolation[] = [];
@@ -420,28 +446,28 @@ export const EffectLedgerViolations = (): EffectLedgerViolation[] => {
 	for (const Counter of Current.counters) {
 		if (Counter.count !== 1) {
 			Violations.push({
-				kind: Counter.kind,
-
-				requestId: Counter.requestId,
-
 				count: Counter.count,
 
+				kind: Counter.kind,
+
 				reason: "count-not-one",
+
+				requestId: Counter.requestId,
 			});
 		}
 	}
 
 	for (const Duplicate of Current.duplicates) {
 		Violations.push({
-			kind: Duplicate.kind,
-
-			requestId: Duplicate.requestId,
+			count: Duplicate.count,
 
 			id: Duplicate.id,
 
-			count: Duplicate.count,
+			kind: Duplicate.kind,
 
 			reason: "duplicate-id",
+
+			requestId: Duplicate.requestId,
 		});
 	}
 
@@ -450,6 +476,7 @@ export const EffectLedgerViolations = (): EffectLedgerViolation[] => {
 
 /** Attach the ledger to the conformance mirror when it exists or is enabled. */
 export const InstallEffectLedger = (): void => {
+
 	const Target = Conformance();
 
 	if (!Target) return;
@@ -459,6 +486,7 @@ export const InstallEffectLedger = (): void => {
 
 /** Clear every retained entry, the eviction counter and the mirrored arrays. */
 export const ClearEffectLedger = (): void => {
+
 	const State = LedgerState();
 
 	State.entries.length = 0;

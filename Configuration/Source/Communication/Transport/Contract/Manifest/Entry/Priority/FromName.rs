@@ -2,6 +2,7 @@
 
 /// Parse a `Priority::Enum` from its declared lane name.
 pub fn Fn(Name:&str) -> Option<Priority::Enum> {
+
 	match Name {
 		"High" => Some(Priority::Enum::High),
 

@@ -4,6 +4,7 @@
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[repr(u8)]
 pub enum Enum {
+
 	/// Copy the whole response.
 	Action = 1,
 
@@ -12,4 +13,5 @@ pub enum Enum {
 }
 
 use serde::{Deserialize, Serialize};
+
 use serde_json::Value;

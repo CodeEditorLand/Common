@@ -9,6 +9,7 @@
 impl<TEnvironment:Trait<Capability> + ?Sized, Capability:?Sized>
 	Trait<Capability> for Arc<TEnvironment>
 {
+
 	/// Fulfills the requirement through the environment's
 	/// `Require_FromArc` hook, which lets an `Arc`-backed environment reuse
 	/// this same handle instead of allocating a fresh `Arc`.
@@ -18,4 +19,5 @@ impl<TEnvironment:Trait<Capability> + ?Sized, Capability:?Sized>
 use std::sync::Arc;
 
 use crate::Environment::Trait as EnvironmentTrait;
+
 use super::Trait;

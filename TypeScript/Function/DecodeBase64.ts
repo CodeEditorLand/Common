@@ -18,6 +18,7 @@
 
 /** Decodes one base64 string into bytes (`undefined` when invalid or unsupported). */
 export default (Text: string): Uint8Array | undefined => {
+
 	if (typeof Text !== "string") return undefined;
 
 	const Compact = Text.replace(/\s+/g, "");

@@ -4,6 +4,7 @@
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[repr(u8)]
 pub enum Enum {
+
 	/// The source control view.
 	SourceControl = 1,
 
@@ -15,4 +16,5 @@ pub enum Enum {
 }
 
 use serde::{Deserialize, Serialize};
+
 use serde_json::Value;

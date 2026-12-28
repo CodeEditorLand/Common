@@ -26,9 +26,13 @@ pub fn Fn(
 	CancellationTokenValue:Option<Value>,
 ) -> Action::Struct<
 	Arc<dyn Registry::Trait>,
+
 	Common::Enum,
+
 	Option<CompletionList::Struct>,
+
 > {
+
 	Action::Struct::New(Arc::new(move |Registry:Arc<dyn Registry::Trait>| {
 		let URIClone = DocumentURI.clone();
 
@@ -43,8 +47,11 @@ pub fn Fn(
 			Registry
 				.ProvideCompletions(
 					URIClone,
+
 					PositionClone,
+
 					ContextClone,
+
 					TokenClone,
 				)
 				.await
@@ -55,6 +62,7 @@ pub fn Fn(
 use std::sync::Arc;
 
 use serde_json::Value;
+
 use url::Url;
 
 use crate::{

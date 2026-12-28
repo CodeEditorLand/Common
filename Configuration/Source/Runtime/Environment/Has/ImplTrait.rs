@@ -5,6 +5,7 @@
 /// environment. This is required by the blanket runtime impl for
 /// `Arc<TRunTime>` which has a `where Self: Has` bound.
 impl<T:Trait> Trait for Arc<T> {
+
 	type EnvironmentType = T::EnvironmentType;
 
 	/// Delegates to the inner value's `GetEnvironment`.
@@ -16,4 +17,5 @@ impl<T:Trait> Trait for Arc<T> {
 use std::sync::Arc;
 
 use crate::Environment::Trait as EnvironmentTrait;
+
 use super::Trait;

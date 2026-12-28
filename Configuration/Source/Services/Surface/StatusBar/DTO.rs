@@ -25,6 +25,7 @@
 #[derive(Serialize, Deserialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
+
 	/// An internal, host-generated unique ID for this entry instance.
 	pub EntryIdentifier:String,
 
@@ -80,4 +81,5 @@ pub struct Struct {
 }
 
 use serde::{Deserialize, Serialize};
+
 use serde_json::Value;

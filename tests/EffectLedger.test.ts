@@ -40,6 +40,7 @@ import {
 const Root = globalThis as any;
 
 const Reset = (): void => {
+
 	ClearEffectLedger();
 
 	delete Root.__LAND_CONFORMANCE__;
@@ -51,7 +52,7 @@ afterEach(Reset);
 
 describe("EffectLedger", () => {
 	it("records one effect once and reports no violations", () => {
-		RecordEffect("Toast", { requestId: "r1", id: "toast-1" });
+		RecordEffect("Toast", { id: "toast-1", requestId: "r1" });
 
 		expect(CountEffect("Toast", "r1")).toBe(1);
 
@@ -62,17 +63,17 @@ describe("EffectLedger", () => {
 		expect(Snapshot.entries).toHaveLength(1);
 
 		expect(Snapshot.entries[0]).toMatchObject({
-			kind: "Toast",
-
-			requestId: "r1",
+			count: 1,
 
 			id: "toast-1",
 
-			count: 1,
+			kind: "Toast",
+
+			requestId: "r1",
 		});
 
 		expect(Snapshot.counters).toEqual([
-			{ kind: "Toast", requestId: "r1", count: 1 },
+			{ count: 1, kind: "Toast", requestId: "r1" },
 		]);
 
 		expect(Snapshot.duplicates).toEqual([]);
@@ -81,9 +82,9 @@ describe("EffectLedger", () => {
 	});
 
 	it("flags an identical duplicate with a count and both violation reasons", () => {
-		RecordEffect("Dialog", { requestId: "r2", id: "dialog-1" });
+		RecordEffect("Dialog", { id: "dialog-1", requestId: "r2" });
 
-		RecordEffect("Dialog", { requestId: "r2", id: "dialog-1" });
+		RecordEffect("Dialog", { id: "dialog-1", requestId: "r2" });
 
 		expect(CountEffect("Dialog", "r2")).toBe(2);
 
@@ -94,7 +95,7 @@ describe("EffectLedger", () => {
 		expect(Snapshot.entries[0].count).toBe(2);
 
 		expect(Snapshot.duplicates).toEqual([
-			{ kind: "Dialog", requestId: "r2", id: "dialog-1", count: 2 },
+			{ count: 2, id: "dialog-1", kind: "Dialog", requestId: "r2" },
 		]);
 
 		const Violations = EffectLedgerViolations();
@@ -109,38 +110,38 @@ describe("EffectLedger", () => {
 	});
 
 	it("flags two different targets for one request as a non-one counter", () => {
-		RecordEffect("Toast", { requestId: "r3", id: "toast-a" });
+		RecordEffect("Toast", { id: "toast-a", requestId: "r3" });
 
-		RecordEffect("Toast", { requestId: "r3", id: "toast-b" });
+		RecordEffect("Toast", { id: "toast-b", requestId: "r3" });
 
 		const Snapshot = SnapshotEffectLedger();
 
 		expect(Snapshot.entries).toHaveLength(2);
 
 		expect(Snapshot.counters).toEqual([
-			{ kind: "Toast", requestId: "r3", count: 2 },
+			{ count: 2, kind: "Toast", requestId: "r3" },
 		]);
 
 		expect(EffectLedgerViolations()).toEqual([
 			{
-				kind: "Toast",
-
-				requestId: "r3",
-
 				count: 2,
 
+				kind: "Toast",
+
 				reason: "count-not-one",
+
+				requestId: "r3",
 			},
 		]);
 	});
 
 	it("mirrors conformance arrays only when the mirror is enabled", () => {
 		RecordEffect("Toast", {
-			requestId: "r4",
-
 			id: "toast-4",
 
 			message: "LAND_CONFORMANCE_TOAST",
+
+			requestId: "r4",
 		});
 
 		expect(Root.__LAND_CONFORMANCE__).toBeUndefined();
@@ -150,35 +151,35 @@ describe("EffectLedger", () => {
 		InstallEffectLedger();
 
 		RecordEffect("Toast", {
-			requestId: "r4",
-
 			id: "toast-4",
 
 			message: "LAND_CONFORMANCE_TOAST",
+
+			requestId: "r4",
 		});
 
 		RecordEffect("Dialog", {
-			requestId: "r5",
-
 			id: "dialog-5",
+
+			requestId: "r5",
 
 			title: "LAND_CONFORMANCE_DIALOG",
 		});
 
-		RecordEffect("CommandExecuted", { requestId: "r6", id: "prettier.format" });
+		RecordEffect("CommandExecuted", { id: "prettier.format", requestId: "r6" });
 
 		const Mirror = Root.__LAND_CONFORMANCE__;
 
 		expect(Mirror.notifications).toHaveLength(1);
 
 		expect(Mirror.notifications[0]).toMatchObject({
-			kind: "Toast",
-
-			requestId: "r4",
-
 			id: "toast-4",
 
+			kind: "Toast",
+
 			message: "LAND_CONFORMANCE_TOAST",
+
+			requestId: "r4",
 		});
 
 		expect(Mirror.dialogs).toHaveLength(1);
@@ -194,13 +195,13 @@ describe("EffectLedger", () => {
 		expect(Mirror.commands).toHaveLength(1);
 
 		expect(Mirror.commands[0]).toMatchObject({
-			kind: "CommandExecuted",
-
-			requestId: "r6",
-
 			command: "prettier.format",
 
 			commandId: "prettier.format",
+
+			kind: "CommandExecuted",
+
+			requestId: "r6",
 		});
 
 		expect(Mirror.effects.entries).toBe(
@@ -221,9 +222,9 @@ describe("EffectLedger", () => {
 	it("stays bounded and counts evictions", () => {
 		for (let Index = 0; Index < EffectLedgerCapacity + 3; Index += 1) {
 			RecordEffect("ProviderRegistered", {
-				requestId: `provider-${Index}`,
-
 				id: `handle-${Index}`,
+
+				requestId: `provider-${Index}`,
 			});
 		}
 
@@ -238,6 +239,7 @@ describe("EffectLedger", () => {
 		expect(
 			CountEffect(
 				"ProviderRegistered",
+
 				`provider-${EffectLedgerCapacity + 2}`,
 			),
 		).toBe(1);
@@ -265,11 +267,11 @@ describe("EffectLedger", () => {
 		const Snapshot = SnapshotEffectLedger();
 
 		expect(Snapshot.entries[0]).toMatchObject({
+			id: "uncorrelated",
+
 			kind: "FileStaged",
 
 			requestId: "uncorrelated",
-
-			id: "uncorrelated",
 		});
 
 		RecordEffect("NotAKind" as any, { requestId: "ignored" });

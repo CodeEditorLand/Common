@@ -54,6 +54,7 @@ import RecordDiagnostic, {
 } from "../TypeScript/Function/RecordDiagnostic.js";
 
 type FakeTarget = {
+
 	addEventListener: (
 		Type: string,
 
@@ -71,6 +72,7 @@ type FakeTarget = {
 
 /** Create one deterministic event target with observable listener counts. */
 const CreateFakeTarget = (): FakeTarget => {
+
 	const Listeners = new Map<string, Set<() => void>>();
 
 	return {
@@ -104,6 +106,7 @@ const CreateFakeTarget = (): FakeTarget => {
 
 /** Let pending promise continuations run until the next manual clock interaction. */
 const Flush = async (): Promise<void> => {
+
 	for (let Index = 0; Index < 8; Index += 1) await Promise.resolve();
 };
 

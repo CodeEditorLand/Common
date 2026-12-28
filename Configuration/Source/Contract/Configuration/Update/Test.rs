@@ -3,6 +3,7 @@
 use std::sync::{Arc, Mutex};
 
 use async_trait::async_trait;
+
 use serde_json::{Value, json};
 
 use crate::{
@@ -13,13 +14,16 @@ use crate::{
 	Environment,
 	Error::Common,
 };
+
 use super::Fn as Update;
 
 /// Records the arguments the update effect forwarded to the provider.
 #[derive(Default)]
 struct RecordingProvider {
+
 	Last: Mutex<
 		Option<(String, Value, Target::Enum, Overrides::Struct, Option<bool>)>,
+
 	>,
 }
 
@@ -27,6 +31,7 @@ impl Environment::Trait for RecordingProvider {}
 
 #[async_trait]
 impl Provider::Trait for RecordingProvider {
+
 	async fn GetConfigurationValue(
 		&self,
 
@@ -61,13 +66,20 @@ impl Provider::Trait for RecordingProvider {
 /// value, and the key, value, overrides and language flag are forwarded.
 #[tokio::test]
 async fn NumericTargetsDecodeToTheirDeclaredVariants() {
+
 	for (Wire, Expected) in [
 		(1u32, Target::Enum::UserLocal),
+
 		(2, Target::Enum::User),
+
 		(3, Target::Enum::Workspace),
+
 		(4, Target::Enum::WorkspaceFolder),
+
 		(5, Target::Enum::Default),
+
 		(6, Target::Enum::Memory),
+
 		(7, Target::Enum::Policy),
 	] {
 		let Provider = Arc::new(RecordingProvider::default());
@@ -76,9 +88,13 @@ async fn NumericTargetsDecodeToTheirDeclaredVariants() {
 
 		Update(
 			"editor.tabSize".to_string(),
+
 			json!(8),
+
 			Wire,
+
 			json!({ "overrideIdentifier": "rust" }),
+
 			Some(true),
 		)
 		.Apply(Capability)
@@ -104,6 +120,7 @@ async fn NumericTargetsDecodeToTheirDeclaredVariants() {
 /// provider is invoked.
 #[tokio::test]
 async fn UnknownNumericTargetIsRefusedBeforeTheProviderRuns() {
+
 	for Wire in [0u32, 8, u32::MAX] {
 		let Provider = Arc::new(RecordingProvider::default());
 
@@ -111,9 +128,13 @@ async fn UnknownNumericTargetIsRefusedBeforeTheProviderRuns() {
 
 		let Error = Update(
 			"editor.tabSize".to_string(),
+
 			json!(8),
+
 			Wire,
+
 			json!({}),
+
 			None,
 		)
 		.Apply(Capability)

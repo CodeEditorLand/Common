@@ -15,5 +15,6 @@
  * - Not referenced directly by `TypeScript/Function/Uint8ArrayFromObject`; it reaches the implementation through `Interface/Uint8ArrayFromObject`.
  */
 export default interface Interface {
+
 	[key: number]: number;
 }

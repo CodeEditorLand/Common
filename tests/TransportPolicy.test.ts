@@ -69,18 +69,27 @@ describe("TransportPolicy", () => {
 		const GRPC = ResolveCarrier(Carrier.gRPC);
 
 		expect(GRPC.Framing).toBe(Framing.GRPCLengthPrefixed);
+
 		expect(GRPC.Correlation).toBe(Correlation.RequestIdentifier);
+
 		expect(GRPC.Cancellation).toBe(Cancellation.GRPCCancel);
+
 		expect(GRPC.ErrorShape).toBe(ErrorShape.RPCError);
+
 		expect(GRPC.Backpressure).toBe(Backpressure.Bounded);
+
 		expect(GRPC.Capacity).toBe(1024);
+
 		expect(GRPC.Coalescing).toBe(Coalescing.Bounded);
 
 		const TAURI = ResolveCarrier(Carrier.TauriIPC);
 
 		expect(TAURI.Correlation).toBe(Correlation.CorrelationID);
+
 		expect(TAURI.Cancellation).toBe(Cancellation.TauriCancelEnvelope);
+
 		expect(TAURI.Backpressure).toBe(Backpressure.DropOldest);
+
 		expect(TAURI.Capacity).toBe(1024);
 	});
 
@@ -118,14 +127,19 @@ describe("TransportPolicy", () => {
 
 		for (const Channel of [
 			"sky://decorations/changed",
+
 			"sky://diagnostics/changed",
 		]) {
 			const Row = ResolveCoalescing(Channel);
 
 			expect(Row?.Mode).toBe(Coalescing.MergeByKey);
+
 			expect(Row?.Capacity).toBe(4096);
+
 			expect(Row?.WindowMilliseconds).toBe(8);
+
 			expect(Row?.MaxItems).toBe(4096);
+
 			expect(Row?.MaxBytes).toBe(8 * 1024 * 1024);
 		}
 
@@ -144,8 +158,11 @@ describe("TransportPolicy", () => {
 		const Row = ResolveChannel("file:readFile");
 
 		expect(Row?.Carrier).toBe(Carrier.TauriIPC);
+
 		expect(Row?.Backpressure).toBe(Backpressure.DropOldest);
+
 		expect(Row?.Capacity).toBe(1024);
+
 		expect(Row?.Coalescing).toBe(Coalescing.None);
 
 		expect(ResolveChannel("missing:wire")).toBeUndefined();
@@ -153,19 +170,33 @@ describe("TransportPolicy", () => {
 
 	it("keeps the authored limit constants", () => {
 		expect(GRPC_FRAME_HEADER_BYTES).toBe(5);
+
 		expect(GRPC_FRAME_LENGTH_OFFSET).toBe(1);
+
 		expect(GRPC_FRAME_LENGTH_BYTES).toBe(4);
+
 		expect(GRPC_FRAME_FLAG_MESSAGE).toBe(0);
+
 		expect(GRPC_FRAME_FLAG_TRAILERS).toBe(0x80);
+
 		expect(GRPC_FRAME_FLAG_END_STREAM).toBe(2);
+
 		expect(LENGTH_PREFIX_HEADER_BYTES).toBe(4);
+
 		expect(GRPC_SINK_CAPACITY).toBe(1024);
+
 		expect(GRPC_MAX_MESSAGE_BYTES).toBe(4 * 1024 * 1024);
+
 		expect(GRPC_NOTIFICATION_QUEUE_CAPACITY).toBe(1024);
+
 		expect(TAURI_OUTBOUND_QUEUE_CAPACITY).toBe(1024);
+
 		expect(TAURI_COALESCE_CAPACITY).toBe(4096);
+
 		expect(TAURI_COALESCE_WINDOW_MILLISECONDS).toBe(8);
+
 		expect(TAURI_COALESCE_MAX_ITEMS).toBe(4096);
+
 		expect(TAURI_COALESCE_MAX_BYTES).toBe(8 * 1024 * 1024);
 	});
 });

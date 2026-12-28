@@ -21,6 +21,7 @@
 /// One terminal OSC handler row.
 #[derive(Clone, Copy, Debug)]
 pub struct Row {
+
 	/// Upstream protocol family.
 	pub Protocol:Protocol,
 
@@ -61,6 +62,7 @@ pub struct Row {
 /// Upstream OSC protocol family.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Protocol {
+
 	/// FinalTerm sequences (`OSC 133`).
 	FinalTerm,
 
@@ -80,6 +82,7 @@ pub enum Protocol {
 /// Semantic action of an OSC sequence.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Action {
+
 	/// Prompt start (`A`).
 	PromptStart,
 
@@ -138,6 +141,7 @@ pub enum Action {
 /// Nonce policy for an OSC sequence.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Nonce {
+
 	/// No nonce is carried.
 	None,
 

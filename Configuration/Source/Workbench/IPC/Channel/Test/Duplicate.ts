@@ -1,4 +1,5 @@
 export default {
+
 	A: "wire:a",
 
 	A: "wire:a",

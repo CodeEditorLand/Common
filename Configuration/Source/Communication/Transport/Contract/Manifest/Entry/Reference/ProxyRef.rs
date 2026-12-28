@@ -4,6 +4,7 @@
 /// key).
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Struct {
+
 	/// The proxy name (`createProxyIdentifier('MainThreadX')`).
 	pub ID:String,
 

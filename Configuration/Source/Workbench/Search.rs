@@ -26,6 +26,7 @@
 /// text searches across the workspace.
 #[async_trait]
 pub trait Trait: Environment::Trait + Send + Sync {
+
 	/// Performs a text search across all workspace folders.
 	///
 	/// # Parameters
@@ -46,6 +47,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 }
 
 use async_trait::async_trait;
+
 use serde_json::Value;
 
 use crate::{Environment, Error::Common};

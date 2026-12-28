@@ -31,6 +31,7 @@ pub mod Commit;
 /// The retry verdict.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Enum {
+
 	/// Replay the operation.
 	Retry,
 

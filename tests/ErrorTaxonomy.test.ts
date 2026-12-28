@@ -44,14 +44,17 @@ const LandRoot = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
 
 const RustTaxonomy = readFileSync(
 	resolve(LandRoot, "Substrate/Hosted/Source/ErrorTaxonomy.rs"),
+
 	"utf8",
 );
 
 const GeneratedRust = readFileSync(
 	resolve(
 		LandRoot,
+
 		"Element/Common/Configuration/Source/Generated/ErrorTaxonomy.rs",
 	),
+
 	"utf8",
 );
 

@@ -3,8 +3,10 @@
 /// A mutation that never reached the resource can be replayed safely.
 #[test]
 fn Fn() {
+
 	assert_eq!(
 		Decide(Effect::Enum::Mutating, Commit::Enum::NotStarted, true),
+
 		Enum::Retry
 	);
 }

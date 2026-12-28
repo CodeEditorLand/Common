@@ -1,6 +1,7 @@
 //! # Transport::Registry::List: Struct method
 
 impl Struct {
+
 	/// Lists all registered transport names, sorted.
 	pub fn List(&self) -> Vec<String> {
 		let mut Names:Vec<String> = self.Transports.keys().cloned().collect();

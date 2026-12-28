@@ -17,7 +17,9 @@ import {
  */
 export default async (
 	ms: number,
+
 	Clock: Clock = SystemClock,
 ): Promise<void> => {
+
 	await ClockSleep(Clock, ms);
 };

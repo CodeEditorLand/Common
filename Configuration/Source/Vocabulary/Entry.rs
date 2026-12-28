@@ -17,6 +17,7 @@
 /// One typed identifier row of the derived vocabulary table.
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct Entry {
+
 	/// The store-backed vocabulary that owns the identifier.
 	pub Vocabulary:Vocabulary,
 
@@ -31,6 +32,7 @@ pub struct Entry {
 }
 
 impl Entry {
+
 	/// The stable redb row key `<Vocabulary>/<ExactIdentifier>`.
 	pub fn Key(&self) -> String {
 		format!("{}/{}", self.Vocabulary.Name(), self.Identifier)
@@ -41,7 +43,9 @@ impl Entry {
 		if Row.Kind != Store::Derived::Kind::Enum::IdentifierVocabulary {
 			return Err(format!(
 				"identifier vocabulary row `{}` has kind `{}`, not `IdentifierVocabulary`",
+
 				Row.Key,
+
 				Row.Kind.Name()
 			));
 		}
@@ -62,6 +66,7 @@ impl Entry {
 		if Identifier.is_empty() {
 			return Err(format!(
 				"identifier vocabulary row `{}` has an empty Identifier",
+
 				Row.Key
 			));
 		}
@@ -71,6 +76,7 @@ impl Entry {
 		if Member.is_empty() {
 			return Err(format!(
 				"identifier vocabulary row `{}` has an empty Member",
+
 				Row.Key
 			));
 		}
@@ -94,6 +100,7 @@ impl Entry {
 			if !Seen.insert((Each.Vocabulary, Each.Identifier.clone())) {
 				return Err(format!(
 					"identifier vocabulary repeats `{}`",
+
 					Each.Key()
 				));
 			}
@@ -106,6 +113,7 @@ impl Entry {
 }
 
 fn Text(Row:&Store::Derived::Row::Type, Name:&str) -> Result<String, String> {
+
 	for Column in &Row.Values {
 		if Column.Name == Name {
 			return match &Column.Value {
@@ -114,6 +122,7 @@ fn Text(Row:&Store::Derived::Row::Type, Name:&str) -> Result<String, String> {
 				_ => {
 					return Err(format!(
 						"identifier vocabulary row `{}` column `{Name}` must be text",
+
 						Row.Key
 					));
 				},
@@ -123,6 +132,7 @@ fn Text(Row:&Store::Derived::Row::Type, Name:&str) -> Result<String, String> {
 
 	Err(format!(
 		"identifier vocabulary row `{}` lacks column `{Name}`",
+
 		Row.Key
 	))
 }
@@ -132,6 +142,7 @@ fn Unsigned(
 
 	Name:&str,
 ) -> Result<usize, String> {
+
 	for Column in &Row.Values {
 		if Column.Name == Name {
 			return match &Column.Value {
@@ -139,6 +150,7 @@ fn Unsigned(
 					usize::try_from(*Value).map_err(|_| {
 						format!(
 							"identifier vocabulary row `{}` column `{Name}` exceeds usize",
+
 							Row.Key
 						)
 					})
@@ -147,6 +159,7 @@ fn Unsigned(
 				_ => {
 					return Err(format!(
 						"identifier vocabulary row `{}` column `{Name}` must be unsigned",
+
 						Row.Key
 					));
 				},
@@ -156,6 +169,7 @@ fn Unsigned(
 
 	Err(format!(
 		"identifier vocabulary row `{}` lacks column `{Name}`",
+
 		Row.Key
 	))
 }

@@ -6,6 +6,7 @@
 #[derive(Serialize, Deserialize, Debug, Clone, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
+
 	/// Opaque identifier assigned by VS Code (a UUID string).
 	#[serde(rename = "id", alias = "iD")]
 	pub ID:String,
@@ -37,4 +38,5 @@ pub struct Struct {
 }
 
 use serde::{Deserialize, Serialize};
+
 use serde_json::Value;

@@ -1,6 +1,7 @@
 //! # Transport::Config::Default: Struct implementation
 
 impl Default for Struct {
+
 	fn default() -> Self {
 		Self {
 			AllowedTransports:Vec::new(),
@@ -37,4 +38,5 @@ use std::{collections::HashMap, time::Duration};
 use serde::{Deserialize, Serialize};
 
 use crate::Transport::Type;
+
 use super::super::Struct;

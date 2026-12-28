@@ -8,7 +8,9 @@
 
 #[test]
 fn Fn() {
+
 	use Common::SourceControlManagement::DTO::InputBox::Struct as InputBox;
+
 	use TestSupport::{RoundTrip, Wire};
 
 	let Defaulted:InputBox = serde_json::from_value(serde_json::json!({
@@ -40,6 +42,7 @@ fn Fn() {
 
 	assert_eq!(
 		Wire::Key::Fn(&JSON, "placeholder"),
+
 		serde_json::json!("Message")
 	);
 

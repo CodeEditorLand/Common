@@ -101,11 +101,11 @@ describe("generated path layout", () => {
 
 	it("refuses unclean relative paths", () => {
 		const Unclean = [
-			{ entry: "Absolute", category: "Storage", base: "AppData", relative: "/User" },
-			{ entry: "Backslash", category: "Storage", base: "AppData", relative: "User\\settings.json" },
-			{ entry: "Trailing", category: "Storage", base: "AppData", relative: "User/" },
-			{ entry: "Traversal", category: "Storage", base: "AppData", relative: "User/../Target" },
-			{ entry: "Empty", category: "Storage", base: "AppData", relative: "" },
+			{ base: "AppData", category: "Storage", entry: "Absolute", relative: "/User" },
+			{ base: "AppData", category: "Storage", entry: "Backslash", relative: "User\\settings.json" },
+			{ base: "AppData", category: "Storage", entry: "Trailing", relative: "User/" },
+			{ base: "AppData", category: "Storage", entry: "Traversal", relative: "User/../Target" },
+			{ base: "AppData", category: "Storage", entry: "Empty", relative: "" },
 		] as const;
 
 		for (const Row of Unclean) {

@@ -12,6 +12,7 @@ import type Async from "../Type/Async.js";
 
 /** Runs `fn` synchronously and wraps its value; a thrown error becomes `UnhandledError`. */
 export default async <T>(fn: () => T): Async<T> => {
+
 	try {
 		return Succeed(fn());
 	} catch (cause) {

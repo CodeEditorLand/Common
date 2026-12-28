@@ -1,6 +1,7 @@
 //! # Transport::Config::EffectiveRetryDelay: Struct method
 
 impl Struct {
+
 	/// Gets the effective retry delay for a given attempt number, considering
 	/// jitter.
 	///
@@ -11,7 +12,9 @@ impl Struct {
 	pub fn EffectiveRetryDelay(&self, Attempt:u32) -> Duration {
 		let mut Delay = Hosted::Backoff::Exponential::Fn(
 			Attempt,
+
 			self.RetryBaseDelay,
+
 			self.RetryMaximumDelay,
 		);
 
@@ -45,4 +48,5 @@ use std::{collections::HashMap, time::Duration};
 use serde::{Deserialize, Serialize};
 
 use crate::Transport::Type;
+
 use super::super::Struct;

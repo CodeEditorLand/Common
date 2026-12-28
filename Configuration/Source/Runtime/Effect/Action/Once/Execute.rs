@@ -1,6 +1,7 @@
 //! # Effect::Action::Once::Execute: executes the action with the provided capability, consuming it
 
 impl<TCapability, TError, TOutput> super::Struct<TCapability, TError, TOutput> {
+
 	/// Executes the action with the provided capability, consuming it.
 	///
 	/// # Errors

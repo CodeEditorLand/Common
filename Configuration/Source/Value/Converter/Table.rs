@@ -16,6 +16,7 @@
 /// Every authored value-type converter family, in family order.
 pub const Rows:&[Row::Struct] = &[
 	Row::Struct {
+
 		Family:"Position",
 
 		Upstream:"Position",
@@ -33,25 +34,38 @@ pub const Rows:&[Row::Struct] = &[
 		Fields:&[
 			Field {
 				Upstream:"line",
+
 				Wire:"lineNumber",
+
 				DTO:"LineNumber",
+
 				Kind:Kind::Number,
+
 				Transform:Transform::Identity,
+
 				Wire_Transform:Transform::SubtractOne,
 			},
+
 			Field {
 				Upstream:"character",
+
 				Wire:"column",
+
 				DTO:"Column",
+
 				Kind:Kind::Number,
+
 				Transform:Transform::Identity,
+
 				Wire_Transform:Transform::SubtractOne,
 			},
 		],
 
 		Defaults:&[],
 	},
+
 	Row::Struct {
+
 		Family:"Range",
 
 		Upstream:"Range",
@@ -69,41 +83,66 @@ pub const Rows:&[Row::Struct] = &[
 		Fields:&[
 			Field {
 				Upstream:"start.line",
+
 				Wire:"startLineNumber",
+
 				DTO:"StartLineNumber",
+
 				Kind:Kind::Number,
+
 				Transform:Transform::Identity,
+
 				Wire_Transform:Transform::SubtractOne,
 			},
+
 			Field {
 				Upstream:"start.character",
+
 				Wire:"startColumn",
+
 				DTO:"StartColumn",
+
 				Kind:Kind::Number,
+
 				Transform:Transform::Identity,
+
 				Wire_Transform:Transform::SubtractOne,
 			},
+
 			Field {
 				Upstream:"end.line",
+
 				Wire:"endLineNumber",
+
 				DTO:"EndLineNumber",
+
 				Kind:Kind::Number,
+
 				Transform:Transform::Identity,
+
 				Wire_Transform:Transform::SubtractOne,
 			},
+
 			Field {
 				Upstream:"end.character",
+
 				Wire:"endColumn",
+
 				DTO:"EndColumn",
+
 				Kind:Kind::Number,
+
 				Transform:Transform::Identity,
+
 				Wire_Transform:Transform::SubtractOne,
 			},
 		],
 
 		Defaults:&[],
 	},
+
 	Row::Struct {
+
 		Family:"Selection",
 
 		Upstream:"Selection",
@@ -121,41 +160,66 @@ pub const Rows:&[Row::Struct] = &[
 		Fields:&[
 			Field {
 				Upstream:"anchor.line",
+
 				Wire:"selectionStartLineNumber",
+
 				DTO:"selectionStartLineNumber",
+
 				Kind:Kind::Number,
+
 				Transform:Transform::AddOne,
+
 				Wire_Transform:Transform::Identity,
 			},
+
 			Field {
 				Upstream:"anchor.character",
+
 				Wire:"selectionStartColumn",
+
 				DTO:"selectionStartColumn",
+
 				Kind:Kind::Number,
+
 				Transform:Transform::AddOne,
+
 				Wire_Transform:Transform::Identity,
 			},
+
 			Field {
 				Upstream:"active.line",
+
 				Wire:"positionLineNumber",
+
 				DTO:"positionLineNumber",
+
 				Kind:Kind::Number,
+
 				Transform:Transform::AddOne,
+
 				Wire_Transform:Transform::Identity,
 			},
+
 			Field {
 				Upstream:"active.character",
+
 				Wire:"positionColumn",
+
 				DTO:"positionColumn",
+
 				Kind:Kind::Number,
+
 				Transform:Transform::AddOne,
+
 				Wire_Transform:Transform::Identity,
 			},
 		],
 
 		Defaults:&[],
 	},
+
 	Row::Struct {
+
 		Family:"Location",
 
 		Upstream:"Location",
@@ -173,25 +237,38 @@ pub const Rows:&[Row::Struct] = &[
 		Fields:&[
 			Field {
 				Upstream:"uri",
+
 				Wire:"uri",
+
 				DTO:"URI",
+
 				Kind:Kind::Url,
+
 				Transform:Transform::Identity,
+
 				Wire_Transform:Transform::Identity,
 			},
+
 			Field {
 				Upstream:"range",
+
 				Wire:"range",
+
 				DTO:"Range",
+
 				Kind:Kind::Range,
+
 				Transform:Transform::Identity,
+
 				Wire_Transform:Transform::Identity,
 			},
 		],
 
 		Defaults:&[],
 	},
+
 	Row::Struct {
+
 		Family:"TextEdit",
 
 		Upstream:"TextEdit",
@@ -209,25 +286,38 @@ pub const Rows:&[Row::Struct] = &[
 		Fields:&[
 			Field {
 				Upstream:"range",
+
 				Wire:"range",
+
 				DTO:"Range",
+
 				Kind:Kind::Range,
+
 				Transform:Transform::Identity,
+
 				Wire_Transform:Transform::Identity,
 			},
+
 			Field {
 				Upstream:"newText",
+
 				Wire:"newText",
+
 				DTO:"NewText",
+
 				Kind:Kind::Text,
+
 				Transform:Transform::Identity,
+
 				Wire_Transform:Transform::Identity,
 			},
 		],
 
 		Defaults:&[],
 	},
+
 	Row::Struct {
+
 		Family:"Diagnostic",
 
 		Upstream:"Diagnostic",
@@ -245,92 +335,154 @@ pub const Rows:&[Row::Struct] = &[
 		Fields:&[
 			Field {
 				Upstream:"range.start.line",
+
 				Wire:"startLineNumber",
+
 				DTO:"StartLineNumber",
+
 				Kind:Kind::Number,
+
 				Transform:Transform::AddOne,
+
 				Wire_Transform:Transform::Identity,
 			},
+
 			Field {
 				Upstream:"range.start.character",
+
 				Wire:"startColumn",
+
 				DTO:"StartColumn",
+
 				Kind:Kind::Number,
+
 				Transform:Transform::AddOne,
+
 				Wire_Transform:Transform::Identity,
 			},
+
 			Field {
 				Upstream:"range.end.line",
+
 				Wire:"endLineNumber",
+
 				DTO:"EndLineNumber",
+
 				Kind:Kind::Number,
+
 				Transform:Transform::AddOne,
+
 				Wire_Transform:Transform::Identity,
 			},
+
 			Field {
 				Upstream:"range.end.character",
+
 				Wire:"endColumn",
+
 				DTO:"EndColumn",
+
 				Kind:Kind::Number,
+
 				Transform:Transform::AddOne,
+
 				Wire_Transform:Transform::Identity,
 			},
+
 			Field {
 				Upstream:"message",
+
 				Wire:"message",
+
 				DTO:"Message",
+
 				Kind:Kind::Text,
+
 				Transform:Transform::Identity,
+
 				Wire_Transform:Transform::Identity,
 			},
+
 			Field {
 				Upstream:"severity",
+
 				Wire:"severity",
+
 				DTO:"Severity",
+
 				Kind:Kind::Number,
+
 				Transform:Transform::Severity,
+
 				Wire_Transform:Transform::Identity,
 			},
+
 			Field {
 				Upstream:"source",
+
 				Wire:"source",
+
 				DTO:"Source",
+
 				Kind:Kind::OptionalText,
+
 				Transform:Transform::Identity,
+
 				Wire_Transform:Transform::Identity,
 			},
+
 			Field {
 				Upstream:"code",
+
 				Wire:"code",
+
 				DTO:"Code",
+
 				Kind:Kind::OptionalOpaque,
+
 				Transform:Transform::Identity,
+
 				Wire_Transform:Transform::Identity,
 			},
+
 			Field {
 				Upstream:"tags",
+
 				Wire:"tags",
+
 				DTO:"Tags",
+
 				Kind:Kind::OptionalNumberList,
+
 				Transform:Transform::Identity,
+
 				Wire_Transform:Transform::Identity,
 			},
+
 			Field {
 				Upstream:"relatedInformation",
+
 				Wire:"relatedInformation",
+
 				DTO:"RelatedInformation",
+
 				Kind:Kind::OptionalOpaque,
+
 				Transform:Transform::Identity,
+
 				Wire_Transform:Transform::Identity,
 			},
 		],
 
 		Defaults:&[
 			("ModelVersionID", "modelVersionId", "None"),
+
 			("Origin", "origin", "None"),
 		],
 	},
+
 	Row::Struct {
+
 		Family:"MarkdownString",
 
 		Upstream:"MarkdownString",
@@ -348,49 +500,80 @@ pub const Rows:&[Row::Struct] = &[
 		Fields:&[
 			Field {
 				Upstream:"value",
+
 				Wire:"value",
+
 				DTO:"Value",
+
 				Kind:Kind::Text,
+
 				Transform:Transform::Identity,
+
 				Wire_Transform:Transform::Identity,
 			},
+
 			Field {
 				Upstream:"isTrusted",
+
 				Wire:"isTrusted",
+
 				DTO:"IsTrusted",
+
 				Kind:Kind::OptionalBoolean,
+
 				Transform:Transform::Identity,
+
 				Wire_Transform:Transform::Identity,
 			},
+
 			Field {
 				Upstream:"supportThemeIcons",
+
 				Wire:"supportThemeIcons",
+
 				DTO:"SupportThemeIcons",
+
 				Kind:Kind::OptionalBoolean,
+
 				Transform:Transform::Identity,
+
 				Wire_Transform:Transform::Identity,
 			},
+
 			Field {
 				Upstream:"supportHtml",
+
 				Wire:"supportHtml",
+
 				DTO:"SupportHTML",
+
 				Kind:Kind::OptionalBoolean,
+
 				Transform:Transform::Identity,
+
 				Wire_Transform:Transform::Identity,
 			},
+
 			Field {
 				Upstream:"baseUri",
+
 				Wire:"baseUri",
+
 				DTO:"BaseURI",
+
 				Kind:Kind::OptionalOpaque,
+
 				Transform:Transform::Identity,
+
 				Wire_Transform:Transform::Identity,
 			},
 		],
 
 		Defaults:&[("URIs", "uris", "None")],
 	},
+
 	Row::Struct {
+
 		Family:"NotebookRange",
 
 		Upstream:"NotebookRange",
@@ -408,25 +591,38 @@ pub const Rows:&[Row::Struct] = &[
 		Fields:&[
 			Field {
 				Upstream:"start",
+
 				Wire:"start",
+
 				DTO:"Start",
+
 				Kind:Kind::Number,
+
 				Transform:Transform::Identity,
+
 				Wire_Transform:Transform::Identity,
 			},
+
 			Field {
 				Upstream:"end",
+
 				Wire:"end",
+
 				DTO:"End",
+
 				Kind:Kind::Number,
+
 				Transform:Transform::Identity,
+
 				Wire_Transform:Transform::Identity,
 			},
 		],
 
 		Defaults:&[],
 	},
+
 	Row::Struct {
+
 		Family:"DebugThread",
 
 		Upstream:"Thread",
@@ -444,25 +640,38 @@ pub const Rows:&[Row::Struct] = &[
 		Fields:&[
 			Field {
 				Upstream:"id",
+
 				Wire:"id",
+
 				DTO:"ID",
+
 				Kind:Kind::Number,
+
 				Transform:Transform::Identity,
+
 				Wire_Transform:Transform::Identity,
 			},
+
 			Field {
 				Upstream:"name",
+
 				Wire:"name",
+
 				DTO:"Name",
+
 				Kind:Kind::Text,
+
 				Transform:Transform::Identity,
+
 				Wire_Transform:Transform::Identity,
 			},
 		],
 
 		Defaults:&[],
 	},
+
 	Row::Struct {
+
 		Family:"DebugStackFrame",
 
 		Upstream:"StackFrame",
@@ -480,42 +689,71 @@ pub const Rows:&[Row::Struct] = &[
 		Fields:&[
 			Field {
 				Upstream:"id",
+
 				Wire:"id",
+
 				DTO:"ID",
+
 				Kind:Kind::Number,
+
 				Transform:Transform::Identity,
+
 				Wire_Transform:Transform::Identity,
 			},
+
 			Field {
 				Upstream:"name",
+
 				Wire:"name",
+
 				DTO:"Name",
+
 				Kind:Kind::Text,
+
 				Transform:Transform::Identity,
+
 				Wire_Transform:Transform::Identity,
 			},
+
 			Field {
 				Upstream:"source.path",
+
 				Wire:"sourceUri",
+
 				DTO:"SourceURI",
+
 				Kind:Kind::OptionalText,
+
 				Transform:Transform::Identity,
+
 				Wire_Transform:Transform::Identity,
 			},
+
 			Field {
 				Upstream:"line",
+
 				Wire:"line",
+
 				DTO:"Line",
+
 				Kind:Kind::Number,
+
 				Transform:Transform::Identity,
+
 				Wire_Transform:Transform::Identity,
 			},
+
 			Field {
 				Upstream:"column",
+
 				Wire:"column",
+
 				DTO:"Column",
+
 				Kind:Kind::Number,
+
 				Transform:Transform::Identity,
+
 				Wire_Transform:Transform::Identity,
 			},
 		],

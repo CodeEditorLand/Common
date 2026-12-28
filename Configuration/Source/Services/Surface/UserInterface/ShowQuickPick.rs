@@ -35,6 +35,7 @@ pub fn Fn(
 	Options:Option<QuickPick::Struct>,
 ) -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, Option<Vec<String>>>
 {
+
 	Action::Struct::New(Arc::new(move |Provider:Arc<dyn Provider::Trait>| {
 		let ItemClone = Item.clone();
 
@@ -52,4 +53,5 @@ use super::{
 	DTO::{QuickPick, QuickPickItem},
 	Provider,
 };
+
 use crate::{Effect::Action, Error::Common};

@@ -16,13 +16,18 @@
 
 /// Validate the authored value-converter table.
 pub fn Fn() -> Result<(), String> {
+
 	let mut Seen:Vec<&str> = Vec::new();
 
 	for Row in Table::Rows {
 		if Row.Family.is_empty()
+
 			|| Row.Upstream.is_empty()
+
 			|| Row.Source.is_empty()
+
 			|| Row.DTO_Type.is_empty()
+
 		{
 			return Err(format!("value converter row `{}` has an empty name, upstream, source or DTO type", Row.Family));
 		}
@@ -52,7 +57,9 @@ pub fn Fn() -> Result<(), String> {
 		for Field in Row.Fields {
 			for (Label, Path) in [
 				("upstream", Field.Upstream),
+
 				("wire", Field.Wire),
+
 				("DTO", Field.DTO),
 			] {
 				if Path.is_empty() {
@@ -71,8 +78,10 @@ pub fn Fn() -> Result<(), String> {
 			Mapped.push(Field.DTO);
 
 			if !Field.Kind.Is_Numeric()
+
 				&& (Field.Transform != Transform::Enum::Identity
 					|| Field.Wire_Transform != Transform::Enum::Identity)
+
 			{
 				return Err(format!("value converter family `{}` field `{}` has a transform on a non-numeric kind", Row.Family, Field.DTO));
 			}

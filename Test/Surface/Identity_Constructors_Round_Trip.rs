@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	let API = Build::VSCodeAPI::Fn("workspace", "openTextDocument");
 
 	assert_eq!(API, "VSCodeAPI/workspace/openTextDocument");
@@ -16,6 +17,7 @@ fn Fn() {
 
 	let Method = Build::ExtHostRPC::Fn(
 		"MainThreadCommandsShape",
+
 		Some("executeCommand"),
 	);
 
@@ -31,16 +33,19 @@ fn Fn() {
 
 	let Main_Method = Build::MainThreadRPC::Fn(
 		"MainThreadCommandsShape",
+
 		Some("executeCommand"),
 	);
 
 	assert_eq!(
 		Main_Method,
+
 		"MainThreadRPC/MainThreadCommandsShape/$executeCommand"
 	);
 
 	assert_eq!(
 		Classify::Check::Fn(&Main_Method),
+
 		Ok(Kind::Enum::MainThreadRPC)
 	);
 
@@ -52,12 +57,15 @@ fn Fn() {
 
 	let Module = Build::VSCode::Fn(
 		"vs/workbench/services/extHostExtensionService",
+
 		"ExtHostExtensionService",
+
 		"activate",
 	);
 
 	assert_eq!(
 		Module,
+
 		"VSCode/vs/workbench/services/extHostExtensionService/ExtHostExtensionService/activate"
 	);
 

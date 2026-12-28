@@ -1,6 +1,7 @@
 //! # Transport::Registry::ActiveName: Struct method
 
 impl Struct {
+
 	/// Gets the name of the currently active transport.
 	pub fn ActiveName(&self) -> Option<&str> { self.Active.as_deref() }
 }

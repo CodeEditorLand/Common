@@ -1,6 +1,7 @@
 //! # Transport::Error::WithRetryAttempt: Struct method
 
 impl Struct {
+
 	/// Sets the retry attempt count.
 	pub fn WithRetryAttempt(mut self, RetryAttempt:u32) -> Self {
 		self.RetryAttempt = RetryAttempt;
@@ -12,4 +13,5 @@ impl Struct {
 use std::fmt;
 
 use crate::Transport::Strategy::Code;
+
 use super::super::Struct;

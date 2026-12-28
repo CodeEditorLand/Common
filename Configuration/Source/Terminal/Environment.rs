@@ -35,6 +35,7 @@
 /// One terminal environment fact.
 #[derive(Clone, Copy, Debug)]
 pub struct Row {
+
 	/// Environment key or key prefix.
 	pub Key:&'static str,
 
@@ -64,6 +65,7 @@ pub struct Row {
 /// Environment row kind.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Kind {
+
 	/// Drop inherited keys with this prefix.
 	StripPrefix,
 
@@ -80,6 +82,7 @@ pub enum Kind {
 /// Merge layer.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Layer {
+
 	/// Inherited process environment.
 	Inherited,
 
@@ -108,6 +111,7 @@ pub enum Layer {
 /// The merged environment and the launch keys removed from the child command.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Merged {
+
 	/// Final merged environment map.
 	pub Environment:HashMap<String, String>,
 
@@ -132,6 +136,7 @@ pub fn Merge<Collection>(
 ) -> Merged
 where
 	Collection: FnOnce(&mut HashMap<String, String>), {
+
 	let mut Map:HashMap<String, String> = HashMap::new();
 
 	for (Key, Value) in Inherited {
@@ -196,13 +201,17 @@ where
 /// Applies the `Set` rows of `Layer` that match `Host`.
 fn ApplyLayer(
 	Host:super::Platform::Enum,
+
 	Map:&mut HashMap<String, String>,
+
 	Layer:Layer,
 ) {
+
 	for Each in super::Table::EnvironmentRows {
 		if Each.Layer == Layer
 			&& Each.Kind == Kind::Set
 			&& super::Platform::MatchesFor(Host, Each.Platform)
+
 		{
 			Set(Host, Map, Each.Key, Each.Value);
 		}
@@ -212,10 +221,14 @@ fn ApplyLayer(
 /// Inserts `Key`=`Value`, replacing a case-variant on Windows.
 pub fn Set(
 	Host:super::Platform::Enum,
+
 	Environment:&mut HashMap<String, String>,
+
 	Key:&str,
+
 	Value:&str,
 ) {
+
 	Remove(Host, Environment, Key);
 
 	Environment.insert(Key.to_string(), Value.to_string());
@@ -224,9 +237,12 @@ pub fn Set(
 /// Removes `Key`, matching names ASCII-case-insensitively on Windows.
 pub fn Remove(
 	Host:super::Platform::Enum,
+
 	Environment:&mut HashMap<String, String>,
+
 	Key:&str,
 ) {
+
 	if Host == super::Platform::Enum::Windows {
 		Environment.retain(|Existing, _| !Existing.eq_ignore_ascii_case(Key));
 	} else {
@@ -236,6 +252,7 @@ pub fn Remove(
 
 /// Whether `Key` starts with a stripped internal prefix.
 pub fn IsInternalKey(Key:&str) -> bool {
+
 	super::Table::EnvironmentRows
 		.iter()
 		.any(|Each| Each.Kind == Kind::StripPrefix && Key.starts_with(Each.Key))

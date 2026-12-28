@@ -3,6 +3,7 @@
 /// The result of comparing a declaration against a mirror.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) enum Enum {
+
 	/// Every variant and its wire string agree.
 	Agree,
 

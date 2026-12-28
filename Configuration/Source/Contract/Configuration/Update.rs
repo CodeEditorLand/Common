@@ -56,6 +56,7 @@ pub fn Fn(
 
 	ScopeToLanguage:Option<bool>,
 ) -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, ()> {
+
 	Action::Struct::New(Arc::new(move |Capability:Arc<dyn Provider::Trait>| {
 		let KeyClone = Key.clone();
 
@@ -140,4 +141,5 @@ use super::{
 	DTO::{Overrides, Target},
 	Provider,
 };
+
 use crate::{Effect::Action, Error::Common};

@@ -22,6 +22,7 @@
 pub fn Fn(
 	Path:PathBuf,
 ) -> Action::Struct<Arc<dyn Writer::Trait>, Common::Enum, ()> {
+
 	Action::Struct::New(Arc::new(move |Writer:Arc<dyn Writer::Trait>| {
 		let PathClone = Path.clone();
 

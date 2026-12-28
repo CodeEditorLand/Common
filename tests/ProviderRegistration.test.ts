@@ -77,6 +77,7 @@ describe("ProviderRegistration", () => {
 
 		const Refused = Broker.RegisterLanguageFeature(
 			"handle:7",
+
 			"cocoon-main",
 		);
 
@@ -128,6 +129,7 @@ describe("ProviderRegistration", () => {
 
 		const Refused = Broker.UnregisterDebug(
 			"configuration:4",
+
 			"cocoon-other",
 		);
 
@@ -176,6 +178,7 @@ describe("ProviderRegistration", () => {
 		expect(
 			GlobalProviderRegistrationBroker.RegisterWebview(
 				"view:global",
+
 				"Sky/Bridge",
 			).Ok,
 		).toBe(true);
@@ -183,6 +186,7 @@ describe("ProviderRegistration", () => {
 		expect(
 			GlobalProviderRegistrationBroker.Contains(
 				"webviews",
+
 				"identifier:view:global",
 			),
 		).toBe(true);

@@ -34,93 +34,150 @@ import {
 
 /** One registered object. */
 export type ObjectOwnershipEntry<Value = unknown> = {
+
 	readonly Family: ObjectOwnershipFamily;
+
 	readonly Id: string;
+
 	readonly Key: string;
+
 	readonly Owner: string;
+
 	readonly Value: Value;
+
 	readonly DomHandle: string | undefined;
+
 	readonly Sequence: number;
 };
 
 /** Answer to a successful register or update. */
 export type ObjectOwnershipReceipt = {
+
 	readonly Key: string;
+
 	readonly Owner: string;
+
 	readonly Sequence: number;
 };
 
 /** Typed refusal of one ownership operation. */
 export type ObjectOwnershipRejection =
 	| {
+
 			readonly Code: typeof ErrorCode.ProviderRegistration;
+
 			readonly Kind: "Duplicate";
+
 			readonly Family: string;
+
 			readonly Id: string;
+
 			readonly ExistingOwner: string;
+
 			readonly AttemptingOwner: string;
 	  }
+
 	| {
+
 			readonly Code: typeof ErrorCode.ProviderRegistration;
+
 			readonly Kind: "NotOwner";
+
 			readonly Family: string;
+
 			readonly Id: string;
+
 			readonly ExistingOwner: string;
+
 			readonly AttemptingOwner: string;
 	  }
+
 	| {
+
 			readonly Code: typeof ErrorCode.ProviderRegistration;
+
 			readonly Kind: "Unknown";
+
 			readonly Family: string;
+
 			readonly Id: string;
 	  }
+
 	| {
+
 			readonly Code: typeof ErrorCode.ProviderRegistration;
+
 			readonly Kind: "DomConflict";
+
 			readonly Handle: string;
+
 			readonly ExistingKey: string;
+
 			readonly AttemptingKey: string;
 	  }
+
 	| {
+
 			readonly Code: typeof ErrorCode.InvalidArgument;
+
 			readonly Kind: "InvalidKey";
+
 			readonly Family: string;
+
 			readonly Id: string;
 	  }
+
 	| {
+
 			readonly Code: typeof ErrorCode.InvalidArgument;
+
 			readonly Kind: "InvalidOwner";
+
 			readonly Owner: string;
 	  }
+
 	| {
+
 			readonly Code: typeof ErrorCode.InvalidArgument;
+
 			readonly Kind: "InvalidDom";
+
 			readonly Handle: string;
 	  };
 
 /** Result of one ownership operation. */
 export type ObjectOwnershipOutcome<Value> =
 	| { readonly Ok: true; readonly Value: Value }
+
 	| { readonly Ok: false; readonly Rejection: ObjectOwnershipRejection };
 
 /** Lifetime counters of one registry. */
 export type ObjectOwnershipCounters = {
+
 	readonly Registrations: number;
+
 	readonly Updates: number;
+
 	readonly Disposals: number;
+
 	readonly DuplicatesRefused: number;
+
 	readonly OrphansDetected: number;
 };
 
 /** Result of one DOM-handle audit. */
 export type ObjectOwnershipDomAudit = {
+
 	readonly Orphans: readonly string[];
+
 	readonly Missing: readonly string[];
+
 	readonly Duplicates: readonly string[];
 };
 
 /** One ordered ownership ledger. */
 export class ObjectOwnershipRegistry<Value = unknown> {
+
 	private readonly Items = new Map<string, ObjectOwnershipEntry<Value>>();
 
 	private readonly DomHandles = new Map<string, string>();
@@ -128,24 +185,31 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 	private Sequence = 0;
 
 	private CountersState = {
-		Registrations: 0,
-		Updates: 0,
 		Disposals: 0,
+
 		DuplicatesRefused: 0,
+
 		OrphansDetected: 0,
+
+		Registrations: 0,
+
+		Updates: 0,
 	};
 
 	/** Registers a new object exclusively. */
 	Register(
 		Family: ObjectOwnershipFamily,
+
 		Id: string,
+
 		Owner: string,
+
 		Value: Value,
 	): ObjectOwnershipOutcome<ObjectOwnershipReceipt> {
 		const Key = ObjectOwnershipKey(Family, Id);
 
 		if (!ObjectOwnershipIdValid(Family, Id)) {
-			return { Ok: false, Rejection: { Code: ErrorCode.InvalidArgument, Kind: "InvalidKey", Family, Id } };
+			return { Ok: false, Rejection: { Code: ErrorCode.InvalidArgument, Family, Id, Kind: "InvalidKey" } };
 		}
 
 		if (!OwnerIsValid(Owner)) {
@@ -157,18 +221,25 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 		if (Existing !== undefined) {
 			this.CountersState = {
 				...this.CountersState,
+
 				DuplicatesRefused: this.CountersState.DuplicatesRefused + 1,
 			};
 
 			return {
 				Ok: false,
+
 				Rejection: {
-					Code: ErrorCode.ProviderRegistration,
-					Kind: "Duplicate",
-					Family,
-					Id,
-					ExistingOwner: Existing.Owner,
 					AttemptingOwner: Owner,
+
+					Code: ErrorCode.ProviderRegistration,
+
+					ExistingOwner: Existing.Owner,
+
+					Family,
+
+					Id,
+
+					Kind: "Duplicate",
 				},
 			};
 		}
@@ -176,19 +247,26 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 		this.Sequence += 1;
 
 		const Entry: ObjectOwnershipEntry<Value> = {
-			Family,
-			Id,
-			Key,
-			Owner,
-			Value,
 			DomHandle: undefined,
+
+			Family,
+
+			Id,
+
+			Key,
+
+			Owner,
+
 			Sequence: this.Sequence,
+
+			Value,
 		};
 
 		this.Items.set(Key, Entry);
 
 		this.CountersState = {
 			...this.CountersState,
+
 			Registrations: this.CountersState.Registrations + 1,
 		};
 
@@ -198,14 +276,17 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 	/** Registers the object or replaces the value of the same owner. */
 	Upsert(
 		Family: ObjectOwnershipFamily,
+
 		Id: string,
+
 		Owner: string,
+
 		Value: Value,
 	): ObjectOwnershipOutcome<ObjectOwnershipReceipt> {
 		const Key = ObjectOwnershipKey(Family, Id);
 
 		if (!ObjectOwnershipIdValid(Family, Id)) {
-			return { Ok: false, Rejection: { Code: ErrorCode.InvalidArgument, Kind: "InvalidKey", Family, Id } };
+			return { Ok: false, Rejection: { Code: ErrorCode.InvalidArgument, Family, Id, Kind: "InvalidKey" } };
 		}
 
 		if (!OwnerIsValid(Owner)) {
@@ -218,18 +299,25 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 			if (Existing.Owner !== Owner) {
 				this.CountersState = {
 					...this.CountersState,
+
 					DuplicatesRefused: this.CountersState.DuplicatesRefused + 1,
 				};
 
 				return {
 					Ok: false,
+
 					Rejection: {
-						Code: ErrorCode.ProviderRegistration,
-						Kind: "Duplicate",
-						Family,
-						Id,
-						ExistingOwner: Existing.Owner,
 						AttemptingOwner: Owner,
+
+						Code: ErrorCode.ProviderRegistration,
+
+						ExistingOwner: Existing.Owner,
+
+						Family,
+
+						Id,
+
+						Kind: "Duplicate",
 					},
 				};
 			}
@@ -238,6 +326,7 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 
 			this.CountersState = {
 				...this.CountersState,
+
 				Updates: this.CountersState.Updates + 1,
 			};
 
@@ -250,8 +339,11 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 	/** Replaces the value of an object owned by `Owner`. */
 	Update(
 		Family: ObjectOwnershipFamily,
+
 		Id: string,
+
 		Owner: string,
+
 		Value: Value,
 	): ObjectOwnershipOutcome<ObjectOwnershipReceipt> {
 		const Key = ObjectOwnershipKey(Family, Id);
@@ -259,19 +351,25 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 		const Existing = this.Items.get(Key);
 
 		if (Existing === undefined) {
-			return { Ok: false, Rejection: { Code: ErrorCode.ProviderRegistration, Kind: "Unknown", Family, Id } };
+			return { Ok: false, Rejection: { Code: ErrorCode.ProviderRegistration, Family, Id, Kind: "Unknown" } };
 		}
 
 		if (Existing.Owner !== Owner) {
 			return {
 				Ok: false,
+
 				Rejection: {
-					Code: ErrorCode.ProviderRegistration,
-					Kind: "NotOwner",
-					Family,
-					Id,
-					ExistingOwner: Existing.Owner,
 					AttemptingOwner: Owner,
+
+					Code: ErrorCode.ProviderRegistration,
+
+					ExistingOwner: Existing.Owner,
+
+					Family,
+
+					Id,
+
+					Kind: "NotOwner",
 				},
 			};
 		}
@@ -280,6 +378,7 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 
 		this.CountersState = {
 			...this.CountersState,
+
 			Updates: this.CountersState.Updates + 1,
 		};
 
@@ -289,7 +388,9 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 	/** Removes an object when `Owner` is its owner. */
 	Dispose(
 		Family: ObjectOwnershipFamily,
+
 		Id: string,
+
 		Owner: string,
 	): ObjectOwnershipOutcome<ObjectOwnershipEntry<Value>> {
 		const Key = ObjectOwnershipKey(Family, Id);
@@ -297,19 +398,25 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 		const Existing = this.Items.get(Key);
 
 		if (Existing === undefined) {
-			return { Ok: false, Rejection: { Code: ErrorCode.ProviderRegistration, Kind: "Unknown", Family, Id } };
+			return { Ok: false, Rejection: { Code: ErrorCode.ProviderRegistration, Family, Id, Kind: "Unknown" } };
 		}
 
 		if (Existing.Owner !== Owner) {
 			return {
 				Ok: false,
+
 				Rejection: {
-					Code: ErrorCode.ProviderRegistration,
-					Kind: "NotOwner",
-					Family,
-					Id,
-					ExistingOwner: Existing.Owner,
 					AttemptingOwner: Owner,
+
+					Code: ErrorCode.ProviderRegistration,
+
+					ExistingOwner: Existing.Owner,
+
+					Family,
+
+					Id,
+
+					Kind: "NotOwner",
 				},
 			};
 		}
@@ -320,6 +427,7 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 
 		this.CountersState = {
 			...this.CountersState,
+
 			Disposals: this.CountersState.Disposals + 1,
 		};
 
@@ -342,6 +450,7 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 
 		this.CountersState = {
 			...this.CountersState,
+
 			Disposals: this.CountersState.Disposals + Removed,
 		};
 
@@ -358,6 +467,7 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 
 		this.CountersState = {
 			...this.CountersState,
+
 			Disposals: this.CountersState.Disposals + Removed,
 		};
 
@@ -367,8 +477,11 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 	/** Associates a unique DOM handle with a registered object. */
 	AttachDom(
 		Family: ObjectOwnershipFamily,
+
 		Id: string,
+
 		Owner: string,
+
 		Handle: string,
 	): ObjectOwnershipOutcome<true> {
 		const Key = ObjectOwnershipKey(Family, Id);
@@ -376,25 +489,31 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 		const Existing = this.Items.get(Key);
 
 		if (Existing === undefined) {
-			return { Ok: false, Rejection: { Code: ErrorCode.ProviderRegistration, Kind: "Unknown", Family, Id } };
+			return { Ok: false, Rejection: { Code: ErrorCode.ProviderRegistration, Family, Id, Kind: "Unknown" } };
 		}
 
 		if (Existing.Owner !== Owner) {
 			return {
 				Ok: false,
+
 				Rejection: {
-					Code: ErrorCode.ProviderRegistration,
-					Kind: "NotOwner",
-					Family,
-					Id,
-					ExistingOwner: Existing.Owner,
 					AttemptingOwner: Owner,
+
+					Code: ErrorCode.ProviderRegistration,
+
+					ExistingOwner: Existing.Owner,
+
+					Family,
+
+					Id,
+
+					Kind: "NotOwner",
 				},
 			};
 		}
 
 		if (!/^[A-Za-z0-9._:-]+$/.test(Handle)) {
-			return { Ok: false, Rejection: { Code: ErrorCode.InvalidArgument, Kind: "InvalidDom", Handle } };
+			return { Ok: false, Rejection: { Code: ErrorCode.InvalidArgument, Handle, Kind: "InvalidDom" } };
 		}
 
 		const ExistingKey = this.DomHandles.get(Handle);
@@ -402,12 +521,17 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 		if (ExistingKey !== undefined && ExistingKey !== Key) {
 			return {
 				Ok: false,
+
 				Rejection: {
-					Code: ErrorCode.ProviderRegistration,
-					Kind: "DomConflict",
-					Handle,
-					ExistingKey,
 					AttemptingKey: Key,
+
+					Code: ErrorCode.ProviderRegistration,
+
+					ExistingKey,
+
+					Handle,
+
+					Kind: "DomConflict",
 				},
 			};
 		}
@@ -426,7 +550,9 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 	/** Removes the DOM handle associated with a registered object. */
 	DetachDom(
 		Family: ObjectOwnershipFamily,
+
 		Id: string,
+
 		Owner: string,
 	): ObjectOwnershipOutcome<string | undefined> {
 		const Key = ObjectOwnershipKey(Family, Id);
@@ -434,19 +560,25 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 		const Existing = this.Items.get(Key);
 
 		if (Existing === undefined) {
-			return { Ok: false, Rejection: { Code: ErrorCode.ProviderRegistration, Kind: "Unknown", Family, Id } };
+			return { Ok: false, Rejection: { Code: ErrorCode.ProviderRegistration, Family, Id, Kind: "Unknown" } };
 		}
 
 		if (Existing.Owner !== Owner) {
 			return {
 				Ok: false,
+
 				Rejection: {
-					Code: ErrorCode.ProviderRegistration,
-					Kind: "NotOwner",
-					Family,
-					Id,
-					ExistingOwner: Existing.Owner,
 					AttemptingOwner: Owner,
+
+					Code: ErrorCode.ProviderRegistration,
+
+					ExistingOwner: Existing.Owner,
+
+					Family,
+
+					Id,
+
+					Kind: "NotOwner",
 				},
 			};
 		}
@@ -533,15 +665,17 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 
 		this.CountersState = {
 			...this.CountersState,
+
 			OrphansDetected: this.CountersState.OrphansDetected + Orphans.length,
 		};
 
-		return { Orphans, Missing, Duplicates };
+		return { Duplicates, Missing, Orphans };
 	}
 }
 
 /** Whether owner text is non-empty and printable. */
 function OwnerIsValid(Owner: string): boolean {
+
 	return Owner.trim().length > 0 && !/[\u0000-\u001f\u007f]/.test(Owner);
 }
 

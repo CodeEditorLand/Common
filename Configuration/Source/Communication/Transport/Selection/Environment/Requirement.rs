@@ -15,6 +15,7 @@
 /// Requirements a transport selection must satisfy.
 #[derive(Debug, Clone)]
 pub struct Struct {
+
 	/// Whether bidirectional streaming is required
 	pub StreamingRequired:bool,
 

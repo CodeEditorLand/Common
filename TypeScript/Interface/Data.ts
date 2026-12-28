@@ -16,6 +16,7 @@
 import type _Object from "./Object.js";
 
 export default interface Interface {
+
 	/** Initialization vector paired with `Data`. */
 	Vector: _Object;
 

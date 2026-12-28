@@ -77,7 +77,9 @@ describe("ObjectOwnership contract", () => {
 	it("audits family-scoped observed DOM handles", () => {
 		const Audit = AuditObjectOwnershipDomHandles(
 			"scm-provider",
+
 			["scm0", "scm1"],
+
 			["scm1", "scm1", "scm9", "terminal-1"],
 		);
 

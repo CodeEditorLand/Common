@@ -99,7 +99,7 @@ const RelativeImportBaseline: readonly string[] = [];
 const RustPathBaseline: readonly string[] = [
 	"Element/Mountain/Configuration/Source/Command/Registry.rs:37 -> Element/Rest/Configuration/Generated/ContributionRegistry.rs",
 
-	"Element/Mountain/Configuration/Source/Library.rs:315 -> Element/Rest/Configuration/Generated/ConfigurationModel.rs",
+	"Element/Mountain/Configuration/Source/Library.rs:343 -> Element/Rest/Configuration/Generated/ConfigurationModel.rs",
 ];
 
 /**
@@ -127,6 +127,7 @@ const RustIncludePattern = /include!\s*\(\s*"([^"]+)"\s*\)/g;
 const PackageImportPattern = /^(@codeeditorland\/[a-z0-9-]+)(?:\/|$)/;
 
 type ElementManifest = {
+
 	readonly Owner: string;
 
 	readonly Directory: string;
@@ -138,9 +139,12 @@ type ElementManifest = {
 
 const CollectFiles = (
 	Directory: string,
+
 	Extensions: ReadonlySet<string>,
+
 	Out: string[],
 ): void => {
+
 	let Entries: string[];
 
 	try {
@@ -162,6 +166,7 @@ const CollectFiles = (
 
 		if (Stats.isDirectory()) {
 			if (!SkippedDirectories.has(Entry))
+
 				CollectFiles(Full, Extensions, Out);
 
 			continue;
@@ -183,6 +188,7 @@ const OwnerOf = (RelativePath: string): string =>
 	RelativePath.split("/")[1] ?? "";
 
 const ReadElementManifests = (): readonly ElementManifest[] => {
+
 	const Manifests: ElementManifest[] = [];
 
 	for (const Entry of readdirSync(ElementRoot)) {
@@ -233,6 +239,7 @@ const ReadElementManifests = (): readonly ElementManifest[] => {
 };
 
 const ReadElementScripts = (): readonly string[] => {
+
 	const Files: string[] = [];
 
 	const Extensions = new Set(ScriptExtensions);
@@ -297,6 +304,7 @@ describe("dependency boundary", () => {
 		const ByName = new Map(
 			Manifests.filter((Each) => Each.Name).map((Each) => [
 				Each.Name as string,
+
 				Each,
 			]),
 		);

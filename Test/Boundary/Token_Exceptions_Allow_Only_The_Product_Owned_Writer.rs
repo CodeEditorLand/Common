@@ -2,23 +2,28 @@
 
 #[test]
 fn Fn() {
+
 	assert!(Common::Boundary::Token_Allowed(
 		"Configuration/Source/Schema.rs",
+
 		"Schema.json"
 	));
 
 	assert!(!Common::Boundary::Token_Allowed(
 		"Configuration/Source/Fact/VSCodeSchema.rs",
+
 		"Schema.json"
 	));
 
 	assert!(!Common::Boundary::Token_Allowed(
 		"Configuration/Source/Schema.rs",
+
 		"Dictionary.json"
 	));
 
 	assert!(!Common::Boundary::Token_Allowed(
 		"Configuration/Source/Schema.rs",
+
 		"Keys.json"
 	));
 }

@@ -36,6 +36,7 @@ const Product_JSON:&str =
 
 /// The parsed `extensionsGallery` object of the authored product document.
 fn Parsed() -> &'static serde_json::Map<String, serde_json::Value> {
+
 	static GALLERY:OnceLock<serde_json::Map<String, serde_json::Value>> =
 		OnceLock::new();
 
@@ -50,6 +51,7 @@ fn Parsed() -> &'static serde_json::Map<String, serde_json::Value> {
 
 /// One string field of the gallery object, or `""` when absent.
 fn Field(Name:&str) -> &'static str {
+
 	Parsed().get(Name).and_then(serde_json::Value::as_str).unwrap_or("")
 }
 
@@ -66,6 +68,7 @@ pub fn Resource_URL_Template() -> &'static str { Field("resourceUrlTemplate") }
 /// (`extensionsGallery.trustedSignerSHA256`). A single string or an array of
 /// strings is accepted; every other shape yields an empty list.
 pub fn Trusted_Signer_SHA256() -> Vec<&'static str> {
+
 	match Parsed().get("trustedSignerSHA256") {
 		Some(serde_json::Value::String(Text)) => vec![Text.as_str()],
 

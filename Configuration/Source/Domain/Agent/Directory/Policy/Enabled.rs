@@ -2,6 +2,7 @@
 
 /// Whether a toggle variable leaves its row switched on.
 pub fn Fn(Toggle:&str) -> bool {
+
 	if Toggle.is_empty() {
 		return true;
 	}
@@ -10,6 +11,7 @@ pub fn Fn(Toggle:&str) -> bool {
 		Some(Value) => {
 			!matches!(
 				Value.to_ascii_lowercase().as_str(),
+
 				"0" | "false" | "off" | "no"
 			)
 		},

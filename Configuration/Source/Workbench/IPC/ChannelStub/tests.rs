@@ -4,6 +4,7 @@
 /// a Mountain handler, so `Declared` refuses any lookup by channel name.
 #[test]
 fn DeclaredRefusesWhenTableEmpty() {
+
 	match Declared("policy", "serialize") {
 		Err(Common::Enum::IPCError { Description }) => {
 			assert!(Description.contains("policy"), "{Description}");
@@ -17,6 +18,7 @@ fn DeclaredRefusesWhenTableEmpty() {
 /// answering silently.
 #[test]
 fn DeclaredRefusesUnknownMethodWhenTableEmpty() {
+
 	match Declared("userDataSync", "hasLocalData") {
 		Err(Common::Enum::IPCError { Description }) => {
 			assert!(Description.contains("userDataSync"), "{Description}");
@@ -30,6 +32,7 @@ fn DeclaredRefusesUnknownMethodWhenTableEmpty() {
 /// pretending a stub ran.
 #[test]
 fn ResolveRefusesWhenTableEmpty() {
+
 	match Resolve("policy", "serialize") {
 		Err(Common::Enum::IPCError { Description }) => {
 			assert!(Description.contains("policy"), "{Description}");
@@ -42,6 +45,7 @@ fn ResolveRefusesWhenTableEmpty() {
 /// An unlisted channel is refused by name, never answered silently.
 #[test]
 fn ResolveRefusesUnknownChannel() {
+
 	match Resolve("noSuchChannel", "noSuchMethod") {
 		Err(Common::Enum::IPCError { Description }) => {
 			assert!(Description.contains("noSuchChannel"), "{Description}");
@@ -55,6 +59,7 @@ fn ResolveRefusesUnknownChannel() {
 /// silently.
 #[test]
 fn ResolveRefusesUnknownMethod() {
+
 	match Resolve("userDataSync", "noSuchMethod") {
 		Err(Common::Enum::IPCError { Description }) => {
 			assert!(Description.contains("userDataSync"), "{Description}");
@@ -69,6 +74,7 @@ fn ResolveRefusesUnknownMethod() {
 /// checkout has no Wind sibling: that is `NotEvaluated`, never agreement.
 #[test]
 fn StubMirrorAgrees() {
+
 	let At = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
 		.join("../Wind/Source/IPC/ChannelStubMap.ts");
 
@@ -87,12 +93,14 @@ fn StubMirrorAgrees() {
 			Text.contains(&format!(
 				"	{{ Channel: \"{Channel}\", Methods: {Methods} }},\n"
 			)),
+
 			"stub row {Channel} missing from ChannelStubMap.ts"
 		);
 	}
 
 	assert_eq!(
 		Text.lines().filter(|Line| Line.starts_with("	{ Channel: ")).count(),
+
 		Table.len()
 	);
 }
@@ -104,4 +112,5 @@ use super::{
 	Resolve::Fn as Resolve,
 	Table::Const as Table,
 };
+
 use crate::Error::Common;

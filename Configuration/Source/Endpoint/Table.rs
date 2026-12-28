@@ -25,6 +25,7 @@ use super::Row::Row;
 /// The one authored endpoint table.
 pub const Rows:&[Row] = &[
 	Row {
+
 		Service:"MountainGRPC",
 
 		DefaultPort:50051,
@@ -39,7 +40,9 @@ pub const Rows:&[Row] = &[
 
 		Owner:"Mountain/Vine",
 	},
+
 	Row {
+
 		Service:"CocoonGRPC",
 
 		DefaultPort:50052,
@@ -54,7 +57,9 @@ pub const Rows:&[Row] = &[
 
 		Owner:"Cocoon/Mountain",
 	},
+
 	Row {
+
 		Service:"AirGRPC",
 
 		DefaultPort:50053,
@@ -69,7 +74,9 @@ pub const Rows:&[Row] = &[
 
 		Owner:"Air/Vine",
 	},
+
 	Row {
+
 		Service:"GroveGRPC",
 
 		DefaultPort:50050,
@@ -84,7 +91,9 @@ pub const Rows:&[Row] = &[
 
 		Owner:"Grove",
 	},
+
 	Row {
+
 		Service:"MountainDebugREPL",
 
 		DefaultPort:5051,
@@ -99,7 +108,9 @@ pub const Rows:&[Row] = &[
 
 		Owner:"Mountain",
 	},
+
 	Row {
+
 		Service:"MountainDebugREPLProbe",
 
 		DefaultPort:5052,
@@ -114,7 +125,9 @@ pub const Rows:&[Row] = &[
 
 		Owner:"Mountain/Test",
 	},
+
 	Row {
+
 		Service:"WebView2CDP",
 
 		DefaultPort:9222,
@@ -129,7 +142,9 @@ pub const Rows:&[Row] = &[
 
 		Owner:"Mountain",
 	},
+
 	Row {
+
 		Service:"NodeInspectorCDP",
 
 		DefaultPort:9229,

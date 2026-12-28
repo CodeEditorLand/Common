@@ -294,6 +294,7 @@ describe("ResolveURIScheme adapter", () => {
 
 		const ResolvedSky = ResolveURIScheme(
 			"sky://decorations/changed",
+
 			Origin.Wind,
 		);
 
@@ -348,6 +349,7 @@ describe("ResolveURIScheme adapter", () => {
 		expect(
 			OriginMayUseURIScheme(
 				"vscode-userdata:/User/a.json",
+
 				Origin.ExtHost,
 			),
 		).toBe(false);

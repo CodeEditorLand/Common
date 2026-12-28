@@ -37,37 +37,44 @@ declare const IdentityBrand: unique symbol;
 
 /** Typed request identifier. */
 export type RequestID = string & {
+
 	readonly [IdentityBrand]: "RequestID";
 };
 
 /** Typed session identifier. */
 export type SessionID = string & {
+
 	readonly [IdentityBrand]: "SessionID";
 };
 
 /** Typed run identifier. */
 export type RunID = string & {
+
 	readonly [IdentityBrand]: "RunID";
 };
 
 /** Typed correlation identifier. */
 export type CorrelationID = string & {
+
 	readonly [IdentityBrand]: "CorrelationID";
 };
 
 /** Typed UUID text. */
 export type UUID = string & {
+
 	readonly [IdentityBrand]: "UUID";
 };
 
 /** Monotonic counter. */
 export interface Counter {
+
 	Next(): number;
 
 	Current(): number;
 }
 
 const RequireNonBlank = (Value: string, Name: string): string => {
+
 	if (typeof Value !== "string" || Value.trim().length === 0) {
 		throw new TypeError(`${Name} must be a non-blank string`);
 	}
@@ -95,18 +102,21 @@ export const CreateCorrelationID = (Value: string): CorrelationID =>
 export const ParseRequestID = (Value: unknown): RequestID | undefined =>
 	typeof Value === "string" && Value.trim().length > 0
 		? (Value as unknown as RequestID)
+
 		: undefined;
 
 /** Parse a `SessionID`, returning `undefined` for a non-string or blank value. */
 export const ParseSessionID = (Value: unknown): SessionID | undefined =>
 	typeof Value === "string" && Value.trim().length > 0
 		? (Value as unknown as SessionID)
+
 		: undefined;
 
 /** Parse a `RunID`, returning `undefined` for a non-string or blank value. */
 export const ParseRunID = (Value: unknown): RunID | undefined =>
 	typeof Value === "string" && Value.trim().length > 0
 		? (Value as unknown as RunID)
+
 		: undefined;
 
 /** Parse a `CorrelationID`, returning `undefined` for a non-string or blank value. */
@@ -115,6 +125,7 @@ export const ParseCorrelationID = (
 ): CorrelationID | undefined =>
 	typeof Value === "string" && Value.trim().length > 0
 		? (Value as unknown as CorrelationID)
+
 		: undefined;
 
 /** Whether `Value` is a non-blank string. */
@@ -127,6 +138,7 @@ export const ParseUUID = (Value: unknown): UUID | undefined =>
 
 /** Create `Length` random bytes. */
 export const RandomBytes = (Length: number): Uint8Array => {
+
 	if (!Number.isInteger(Length) || Length < 0) {
 		throw new RangeError("Length must be a non-negative integer");
 	}
@@ -156,6 +168,7 @@ export const RandomHex = (ByteLength: number = 4): string =>
 
 /** Mint a random UUID v4 string. */
 export const MintUUID = (): UUID => {
+
 	const Crypto = globalThis.crypto;
 
 	if (typeof Crypto?.randomUUID === "function") {
@@ -199,6 +212,7 @@ export const MintCorrelationID = (): CorrelationID =>
 
 /** Create a monotonic counter whose first `Next` returns `Start + 1`. */
 export const CreateCounter = (Start: number = 0): Counter => {
+
 	let Value = Start;
 
 	return {
@@ -218,6 +232,7 @@ export const CreateCorrelationIDMint = (
 
 	Salt?: string,
 ): (() => CorrelationID) => {
+
 	const ValidPrefix = RequireNonBlank(Prefix, "Prefix");
 
 	const FixedSalt =

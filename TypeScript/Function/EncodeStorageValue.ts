@@ -23,6 +23,7 @@
 
 /** Encodes one storage value as JSON state text (`undefined` when not storable). */
 export default (Value: unknown): string | undefined => {
+
 	if (Value === undefined) return undefined;
 
 	try {

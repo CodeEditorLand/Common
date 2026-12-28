@@ -7,4 +7,5 @@ pub mod Serialize;
 pub mod Deserialize;
 
 pub use Deserialize::Fn as deserialize;
+
 pub use Serialize::Fn as serialize;

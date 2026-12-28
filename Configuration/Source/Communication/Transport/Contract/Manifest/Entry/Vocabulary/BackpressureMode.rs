@@ -3,6 +3,7 @@
 /// How a channel handles a slow consumer.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub enum Enum {
+
 	/// No buffering; the producer waits or refuses.
 	None,
 

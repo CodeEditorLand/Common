@@ -42,31 +42,38 @@ const LandRoot = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
 const SchemaSource = readFileSync(
 	resolve(
 		LandRoot,
+
 		"Element/Common/Configuration/Source/Communication/Telemetry/Schema.rs",
 	),
+
 	"utf8",
 );
 
 const GeneratedRust = readFileSync(
 	resolve(
 		LandRoot,
+
 		"Element/Common/Configuration/Source/Generated/TelemetrySchema.rs",
 	),
+
 	"utf8",
 );
 
 const GeneratedTypeScript = readFileSync(
 	resolve(LandRoot, "Element/Common/TypeScript/Generated/TelemetrySchema.ts"),
+
 	"utf8",
 );
 
 const EventsBlock = SchemaSource.slice(
 	SchemaSource.indexOf("pub const EVENTS"),
+
 	SchemaSource.indexOf("pub const MARKS"),
 );
 
 const MarksBlock = SchemaSource.slice(
 	SchemaSource.indexOf("pub const MARKS"),
+
 	SchemaSource.indexOf("pub fn MarkVariant"),
 );
 
@@ -84,6 +91,7 @@ const AuthoredMarks = [...MarksBlock.matchAll(/"(land:[^"]+)"/g)].map(
 );
 
 function Files(At: string, Suffix: string): string[] {
+
 	const Out: string[] = [];
 
 	for (const Entry of readdirSync(At)) {
@@ -94,6 +102,7 @@ function Files(At: string, Suffix: string): string[] {
 			Entry === "Documentation" ||
 			Entry === "Generated"
 		)
+
 			continue;
 
 		const Full = join(At, Entry);
@@ -263,12 +272,19 @@ describe("generated telemetry schema", () => {
 
 		for (const Tier of [
 			"mountain",
+
 			"air",
+
 			"echo",
+
 			"rest",
+
 			"grove",
+
 			"mist",
+
 			"sidecar",
+
 			"common",
 		]) {
 			expect(
@@ -298,6 +314,7 @@ describe("generated telemetry schema", () => {
 		expect(
 			ValidateTelemetryEvent(
 				TelemetryIPCSpanName("file:readFile", false),
+
 				{ "ipc.command": "file:readFile" },
 			),
 		).toMatchObject({ Ok: true });
@@ -305,6 +322,7 @@ describe("generated telemetry schema", () => {
 		expect(
 			ValidateTelemetryEvent(
 				TelemetryIPCSpanName("file:readFile", true),
+
 				{ "ipc.command": "file:readFile" },
 			),
 		).toMatchObject({ Ok: true });
@@ -312,6 +330,7 @@ describe("generated telemetry schema", () => {
 		expect(
 			ValidateTelemetryEvent(
 				TelemetryIPCSpanName("file:readFile", false),
+
 				{},
 			),
 		).toEqual({ Ok: false, Refusal: "missing-property" });
@@ -319,6 +338,7 @@ describe("generated telemetry schema", () => {
 		expect(
 			ValidateTelemetryEvent(
 				TelemetryIPCSpanName("file:readFile", false),
+
 				{ extra: "x", "ipc.command": "file:readFile" },
 			),
 		).toEqual({ Ok: false, Refusal: "unknown-property" });
@@ -367,7 +387,9 @@ describe("telemetry call-site drift", () => {
 
 				if (InString) {
 					if (Escaped) Escaped = false;
+
 					else if (Char === "\\") Escaped = true;
+
 					else if (Char === InString) InString = null;
 
 					continue;
@@ -380,6 +402,7 @@ describe("telemetry call-site drift", () => {
 				}
 
 				if (Char === "(") Depth++;
+
 				else if (Char === ")") {
 					Depth--;
 
@@ -400,6 +423,7 @@ describe("telemetry call-site drift", () => {
 
 		for (const File of Files(
 			resolve(LandRoot, "Element/Mountain/Configuration/Source"),
+
 			".rs",
 		)) {
 			const Text = readFileSync(File, "utf8");
@@ -408,6 +432,7 @@ describe("telemetry call-site drift", () => {
 				/otel_(?:span|event)!\s*\(\s*"([^"]+)"/g,
 			)) {
 				if (!ResolveTelemetryEvent(Match[1]))
+
 					Unknown.push(`${File}: ${Match[1]}`);
 			}
 		}
@@ -444,6 +469,7 @@ describe("telemetry call-site drift", () => {
 				const EventExpression = Invocation.split(",")[0]?.trim() ?? "";
 
 				if (EventExpression.startsWith('"'))
+
 					Offenders.push(
 						`${File}: literal event name ${EventExpression}`,
 					);
@@ -454,11 +480,13 @@ describe("telemetry call-site drift", () => {
 					) &&
 					!/^&?SpanName\b/.test(EventExpression)
 				)
+
 					Offenders.push(
 						`${File}: untyped event expression ${EventExpression}`,
 					);
 
 				if (HandAttributeKey.test(Invocation))
+
 					Offenders.push(
 						`${File}: hand attribute key in ${EventExpression}`,
 					);
@@ -595,7 +623,9 @@ describe("telemetry call-site drift", () => {
 				const First = Invocation.trim().split(",")[0]?.trim() ?? "";
 
 				if (First.startsWith('"') && First.endsWith('"'))
+
 					Literals.push(First.slice(1, -1));
+
 				else Dynamic.push(First);
 			}
 		}
@@ -616,6 +646,7 @@ describe("telemetry call-site drift", () => {
 
 		for (const File of Files(
 			resolve(LandRoot, "Element/Sky/Source"),
+
 			".ts",
 		).concat(Files(resolve(LandRoot, "Element/Sky/Source"), ".astro"))) {
 			const Text = readFileSync(File, "utf8");
@@ -626,6 +657,7 @@ describe("telemetry call-site drift", () => {
 				if (Name.endsWith(":") || Name.includes("${")) continue;
 
 				if (!ResolveTelemetryEvent(Name))
+
 					Unknown.push(`${File}: ${Name}`);
 			}
 		}
@@ -659,6 +691,7 @@ describe("telemetry call-site drift", () => {
 				const First = Invocation.trim().split(",")[0]?.trim() ?? "";
 
 				if (/^["'`]land:/.test(First) && !First.includes("${"))
+
 					Offenders.push(`${File}: literal mark name ${First}`);
 			}
 
@@ -685,6 +718,7 @@ describe("telemetry call-site drift", () => {
 				(Text.includes("TelemetryEvents.") || HasStaticLandMark) &&
 				!Text.includes("Generated/TelemetrySchema.js")
 			)
+
 				Offenders.push(
 					`${File}: mark site without the generated telemetry schema import`,
 				);

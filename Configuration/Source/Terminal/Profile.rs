@@ -19,6 +19,7 @@
 /// One named terminal profile row.
 #[derive(Clone, Copy, Debug)]
 pub struct Row {
+
 	/// Profile name (`PowerShell`, `Git Bash`, `bash`, ...).
 	pub Name:&'static str,
 
@@ -53,6 +54,7 @@ pub struct Row {
 /// How upstream derives the profile's executable paths.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Source {
+
 	/// Enumerated PowerShell installations (`ProfileSource.Pwsh`).
 	PowerShell,
 

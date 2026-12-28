@@ -14,6 +14,7 @@ import Unhandled from "../Function/Unhandled.js";
 
 /** Factories for the common tagged error variants. */
 export default {
+
 	notFound: NotFound,
 
 	stateLockPoisoned: StateLockPoisoned,

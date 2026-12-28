@@ -1,6 +1,7 @@
 //! # Transport::Type::stdstrFromStr: Enum implementation
 
 impl std::str::FromStr for Enum {
+
 	type Err = anyhow::Error;
 
 	fn from_str(Input:&str) -> Result<Self, Self::Err> {
