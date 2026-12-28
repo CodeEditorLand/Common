@@ -273,6 +273,11 @@ DefineSkyEvents! {
 
 	TerminalPropertyChanged                       => "sky://terminal/property-changed",
 
+	// Replay history for a live reattach or a revived terminal. Payload:
+	// `{ id, event: { events: [{ cols, rows, data }], commands } }`, consumed
+	// by Wind's `localPty.onProcessReplay` bridge row.
+	TerminalReplay                                => "sky://terminal/replay",
+
 	TerminalResize                                => "sky://terminal/resize",
 
 	TerminalShow                                  => "sky://terminal/show",

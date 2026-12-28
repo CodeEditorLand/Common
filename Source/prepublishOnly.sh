@@ -14,3 +14,17 @@ RestBinary="$(Resolve_Rest "$ScriptDir")"
 	--Module esmodule \
 	--Target esnext \
 	--Exclude "node_modules,.d.ts,/test/"
+
+# Shared TypeScript functions are the authored source for `Target/Function` and
+# `Target/Interface`; Node consumers import
+# `@codeeditorland/common/Target/Function/<Name>.js`.
+"$RestBinary" Compile \
+	--Input TypeScript \
+	--Output Target \
+	--Module esmodule \
+	--Target esnext \
+	--Exclude "node_modules,.d.ts,/test/"
+
+# Emit declarations beside the compiled functions so TypeScript consumers
+# resolve `@codeeditorland/common/Target/Function/<Name>.js` with their types.
+tsc -p tsconfig.json
