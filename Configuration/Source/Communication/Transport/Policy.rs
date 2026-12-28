@@ -1,0 +1,1835 @@
+//! # Transport::Policy: the one authored transport envelope, framing, correlation, cancellation, error, backpressure and coalescing policy
+//!
+//! ## Contract
+//!
+//! - `Carrier`: the closed transport set `gRPC`, `WebSocket`, `MessagePort`,
+//!   `TauriIPC`, `Stdio` and `IPC`.
+//! - `CarrierPolicy`: one row per carrier naming its framing, envelope kind,
+//!   correlation strategy, cancellation strategy, error shape, backpressure
+//!   mode and capacity, and coalescing mode.
+//! - `EnvelopeField`: one row per `(Carrier, FieldRole)` naming the wire field
+//!   and its type; `MessagePort` and `Stdio` carry upstream opaque bytes and
+//!   declare no Land envelope fields.
+//! - `CoalescingPolicy`: one row per coalescable renderer channel naming the
+//!   bounded merge window, capacity and flush ceilings.
+//! - `Limits`: the one authored set of frame, queue, budget and timeout numbers
+//!   consumed by the carrier adapters.
+//! - `Channel_Policy` rows are projected from the Common IPC channel registry
+//!   by Common's build script; this module owns the carrier, envelope and
+//!   coalescing tables and the pure renderers for both projections.
+//! - `Validate` refuses a missing/duplicate carrier or role, an inconsistent
+//!   capacity, an empty field or channel, and a non-positive limit.
+//! - `Render_Rust` and `Render_TypeScript`: pure functions of this table plus
+//!   the channel wires; Common's build script writes both checked-in
+//!   projections and reruns when this file or the channel registry changes.
+//!
+//! ## Limits
+//!
+//! - Pure `std` only: no I/O, no clock, no serialization crate; the build
+//!   script owns reading the channel registry and writing the projections.
+//! - A policy row declares the contract; carrier adapters still own the I/O
+//!   loop, and `MessagePort`/`Stdio` framing remains upstream VS Code's opaque
+//!   byte protocol.
+//!
+//! Because: framing constants, correlation field names, queue capacities,
+//! coalescing ceilings and cancellation field names were repeated in Wind,
+//! Mountain, Grove, Vine and Cocoon; one authored table plus one generated
+//! projection keeps every carrier on the same policy.
+
+/// Schema identifier stamped into both projections.
+pub const Schema:&str = "Land.TransportPolicy/1";
+
+/// Version stamped into both projections.
+pub const Version:&str = "1.0.0";
+
+/// Authored owner of the policy table.
+pub const Owner:&str = "Common::Transport::Policy";
+
+/// One transport carrier.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub enum Carrier {
+	/// Native or web gRPC through the Vine envelope protocol.
+	gRPC,
+
+	/// Structured JSON messages over a WebSocket.
+	WebSocket,
+
+	/// Message-oriented bytes over a `MessagePort`.
+	MessagePort,
+
+	/// Tauri invoke arguments and Tauri events.
+	TauriIPC,
+
+	/// Length-prefixed bytes over child stdin/stdout.
+	Stdio,
+
+	/// Length-prefixed JSON `TransportMessage` frames over a socket or pipe.
+	IPC,
+}
+
+impl Carrier {
+	/// Every carrier in table order.
+	pub const All:&'static [Carrier] = &[
+		Carrier::gRPC,
+		Carrier::WebSocket,
+		Carrier::MessagePort,
+		Carrier::TauriIPC,
+		Carrier::Stdio,
+		Carrier::IPC,
+	];
+
+	/// Canonical carrier spelling.
+	pub const fn As_Str(self) -> &'static str {
+		match self {
+			Carrier::gRPC => "gRPC",
+			Carrier::WebSocket => "WebSocket",
+			Carrier::MessagePort => "MessagePort",
+			Carrier::TauriIPC => "TauriIPC",
+			Carrier::Stdio => "stdio",
+			Carrier::IPC => "IPC",
+		}
+	}
+}
+
+/// How one carrier frames a message on its byte stream.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub enum Framing {
+	/// One flag byte, a 4-byte big-endian length, then the body (gRPC).
+	GRPCLengthPrefixed,
+
+	/// A 4-byte big-endian length header, then the body.
+	LengthPrefixed,
+
+	/// One message per carrier send; no Land length prefix.
+	StructuredMessage,
+}
+
+impl Framing {
+	/// Every framing in table order.
+	pub const All:&'static [Framing] = &[
+		Framing::GRPCLengthPrefixed,
+		Framing::LengthPrefixed,
+		Framing::StructuredMessage,
+	];
+
+	/// Canonical framing spelling.
+	pub const fn As_Str(self) -> &'static str {
+		match self {
+			Framing::GRPCLengthPrefixed => "gRPCLengthPrefixed",
+			Framing::LengthPrefixed => "lengthPrefixed",
+			Framing::StructuredMessage => "structuredMessage",
+		}
+	}
+}
+
+/// Which envelope schema a carrier carries.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub enum EnvelopeKind {
+	/// Vine's `Envelope` oneof over `GenericRequest`/`GenericResponse`/
+	/// `GenericNotification`/`CancelOperationRequest`.
+	Vine,
+
+	/// A JSON-RPC-style `{ id, method, params }` / `{ id, result, error }`
+	/// message.
+	JSONRPC,
+
+	/// Tauri's `{ correlationID, method, params }` request, event and cancel
+	/// envelopes.
+	Tauri,
+
+	/// Grove's JSON `TransportMessage` wrapper.
+	JSONMessage,
+
+	/// Upstream VS Code's opaque byte protocol.
+	OpaqueBytes,
+}
+
+impl EnvelopeKind {
+	/// Every envelope kind in table order.
+	pub const All:&'static [EnvelopeKind] = &[
+		EnvelopeKind::Vine,
+		EnvelopeKind::JSONRPC,
+		EnvelopeKind::Tauri,
+		EnvelopeKind::JSONMessage,
+		EnvelopeKind::OpaqueBytes,
+	];
+
+	/// Canonical envelope kind spelling.
+	pub const fn As_Str(self) -> &'static str {
+		match self {
+			EnvelopeKind::Vine => "vine",
+			EnvelopeKind::JSONRPC => "JSONRPC",
+			EnvelopeKind::Tauri => "tauri",
+			EnvelopeKind::JSONMessage => "JSONMessage",
+			EnvelopeKind::OpaqueBytes => "opaqueBytes",
+		}
+	}
+}
+
+/// How a response is matched to its request.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub enum Correlation {
+	/// Vine's numeric `request_identifier`.
+	RequestIdentifier,
+
+	/// Tauri's string `correlationID` sibling.
+	CorrelationID,
+
+	/// WebSocket's numeric `id`.
+	NumericID,
+
+	/// Grove's `message_id`.
+	MessageID,
+
+	/// No Land-level correlation; the upstream protocol owns it.
+	None,
+}
+
+impl Correlation {
+	/// Every correlation strategy in table order.
+	pub const All:&'static [Correlation] = &[
+		Correlation::RequestIdentifier,
+		Correlation::CorrelationID,
+		Correlation::NumericID,
+		Correlation::MessageID,
+		Correlation::None,
+	];
+
+	/// Canonical correlation spelling.
+	pub const fn As_Str(self) -> &'static str {
+		match self {
+			Correlation::RequestIdentifier => "requestIdentifier",
+			Correlation::CorrelationID => "correlationID",
+			Correlation::NumericID => "numericID",
+			Correlation::MessageID => "messageID",
+			Correlation::None => "none",
+		}
+	}
+}
+
+/// How an in-flight operation is cancelled.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub enum Cancellation {
+	/// Vine's `CancelOperation`/`Cancel` RPC carrying the request identifier.
+	GRPCCancel,
+
+	/// Tauri's `Cancel` envelope carrying `CorrelationID` and `Reason`.
+	TauriCancelEnvelope,
+
+	/// No Land-level cancellation; the upstream protocol owns it.
+	None,
+}
+
+impl Cancellation {
+	/// Every cancellation strategy in table order.
+	pub const All:&'static [Cancellation] = &[
+		Cancellation::GRPCCancel,
+		Cancellation::TauriCancelEnvelope,
+		Cancellation::None,
+	];
+
+	/// Canonical cancellation spelling.
+	pub const fn As_Str(self) -> &'static str {
+		match self {
+			Cancellation::GRPCCancel => "gRPCCancel",
+			Cancellation::TauriCancelEnvelope => "tauriCancelEnvelope",
+			Cancellation::None => "none",
+		}
+	}
+}
+
+/// The error payload a carrier returns.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub enum ErrorShape {
+	/// Vine's `RPCError { code, message, data }`.
+	RPCError,
+
+	/// A JSON-RPC-style `error` field.
+	JSONError,
+
+	/// A structured transport error object.
+	StructuredError,
+
+	/// Upstream VS Code's opaque error bytes.
+	OpaqueBytes,
+}
+
+impl ErrorShape {
+	/// Every error shape in table order.
+	pub const All:&'static [ErrorShape] = &[
+		ErrorShape::RPCError,
+		ErrorShape::JSONError,
+		ErrorShape::StructuredError,
+		ErrorShape::OpaqueBytes,
+	];
+
+	/// Canonical error shape spelling.
+	pub const fn As_Str(self) -> &'static str {
+		match self {
+			ErrorShape::RPCError => "rpcError",
+			ErrorShape::JSONError => "JSONError",
+			ErrorShape::StructuredError => "structuredError",
+			ErrorShape::OpaqueBytes => "opaqueBytes",
+		}
+	}
+}
+
+/// What a slow consumer sees.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub enum Backpressure {
+	/// Bounded queue; admission refuses or waits at capacity.
+	Bounded,
+
+	/// Bounded queue; the oldest entry is evicted at capacity.
+	DropOldest,
+
+	/// No Land-level queue bound.
+	None,
+}
+
+impl Backpressure {
+	/// Every backpressure mode in table order.
+	pub const All:&'static [Backpressure] =
+		&[Backpressure::Bounded, Backpressure::DropOldest, Backpressure::None];
+
+	/// Canonical backpressure spelling.
+	pub const fn As_Str(self) -> &'static str {
+		match self {
+			Backpressure::Bounded => "bounded",
+			Backpressure::DropOldest => "dropOldest",
+			Backpressure::None => "none",
+		}
+	}
+}
+
+/// How repeated notifications may be folded.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub enum Coalescing {
+	/// Merge consecutive events with the same key inside one bounded window.
+	MergeByKey,
+
+	/// A bounded notification queue folds batches before delivery.
+	Bounded,
+
+	/// No Land-level coalescing.
+	None,
+}
+
+impl Coalescing {
+	/// Every coalescing mode in table order.
+	pub const All:&'static [Coalescing] =
+		&[Coalescing::MergeByKey, Coalescing::Bounded, Coalescing::None];
+
+	/// Canonical coalescing spelling.
+	pub const fn As_Str(self) -> &'static str {
+		match self {
+			Coalescing::MergeByKey => "mergeByKey",
+			Coalescing::Bounded => "bounded",
+			Coalescing::None => "none",
+		}
+	}
+}
+
+/// The semantic role of one envelope field.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub enum FieldRole {
+	/// Request/response correlation identifier.
+	Correlation,
+
+	/// Cancellation correlation identifier.
+	CancelCorrelation,
+
+	/// Method or operation name.
+	Method,
+
+	/// Request parameters or payload bytes.
+	Parameters,
+
+	/// Response result bytes.
+	Result,
+
+	/// Error payload.
+	Error,
+
+	/// Typed request-origin provenance.
+	Origin,
+
+	/// Envelope payload kind.
+	Kind,
+
+	/// Cancel envelope type.
+	Type,
+
+	/// Cancellation reason.
+	Reason,
+
+	/// Tombstone registry channel.
+	Channel,
+
+	/// Grove message type.
+	MessageType,
+
+	/// Grove message identifier.
+	MessageID,
+
+	/// Grove message timestamp.
+	Timestamp,
+
+	/// Grove message payload.
+	Payload,
+
+	/// Grove optional metadata.
+	Metadata,
+
+	/// Vine request identifier.
+	RequestIdentifier,
+
+	/// Vine stream channel identifier.
+	ChannelID,
+
+	/// Vine request arm.
+	Request,
+
+	/// Vine response arm.
+	Response,
+
+	/// Vine notification arm.
+	Notification,
+
+	/// Vine cancel arm.
+	Cancel,
+
+	/// Error code.
+	Code,
+
+	/// Error message.
+	Message,
+
+	/// Error data bytes.
+	Data,
+
+	/// Request parameter bytes.
+	Parameter,
+
+	/// Request identifier to cancel.
+	RequestIdentifierToCancel,
+}
+
+impl FieldRole {
+	/// Every field role in table order.
+	pub const All:&'static [FieldRole] = &[
+		FieldRole::Correlation,
+		FieldRole::CancelCorrelation,
+		FieldRole::Method,
+		FieldRole::Parameters,
+		FieldRole::Result,
+		FieldRole::Error,
+		FieldRole::Origin,
+		FieldRole::Kind,
+		FieldRole::Type,
+		FieldRole::Reason,
+		FieldRole::Channel,
+		FieldRole::MessageType,
+		FieldRole::MessageID,
+		FieldRole::Timestamp,
+		FieldRole::Payload,
+		FieldRole::Metadata,
+		FieldRole::RequestIdentifier,
+		FieldRole::ChannelID,
+		FieldRole::Request,
+		FieldRole::Response,
+		FieldRole::Notification,
+		FieldRole::Cancel,
+		FieldRole::Code,
+		FieldRole::Message,
+		FieldRole::Data,
+		FieldRole::Parameter,
+		FieldRole::RequestIdentifierToCancel,
+	];
+
+	/// Canonical field role spelling.
+	pub const fn As_Str(self) -> &'static str {
+		match self {
+			FieldRole::Correlation => "correlation",
+			FieldRole::CancelCorrelation => "cancelCorrelation",
+			FieldRole::Method => "method",
+			FieldRole::Parameters => "parameters",
+			FieldRole::Result => "result",
+			FieldRole::Error => "error",
+			FieldRole::Origin => "origin",
+			FieldRole::Kind => "kind",
+			FieldRole::Type => "type",
+			FieldRole::Reason => "reason",
+			FieldRole::Channel => "channel",
+			FieldRole::MessageType => "messageType",
+			FieldRole::MessageID => "messageID",
+			FieldRole::Timestamp => "timestamp",
+			FieldRole::Payload => "payload",
+			FieldRole::Metadata => "metadata",
+			FieldRole::RequestIdentifier => "requestIdentifier",
+			FieldRole::ChannelID => "channelID",
+			FieldRole::Request => "request",
+			FieldRole::Response => "response",
+			FieldRole::Notification => "notification",
+			FieldRole::Cancel => "cancel",
+			FieldRole::Code => "code",
+			FieldRole::Message => "message",
+			FieldRole::Data => "data",
+			FieldRole::Parameter => "parameter",
+			FieldRole::RequestIdentifierToCancel => "requestIdentifierToCancel",
+		}
+	}
+}
+
+/// One carrier's policy row.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct CarrierPolicy {
+	/// The carrier.
+	pub Carrier:Carrier,
+
+	/// How the carrier frames messages.
+	pub Framing:Framing,
+
+	/// Which envelope schema the carrier carries.
+	pub Envelope:EnvelopeKind,
+
+	/// How responses are correlated.
+	pub Correlation:Correlation,
+
+	/// How in-flight work is cancelled.
+	pub Cancellation:Cancellation,
+
+	/// What error payload the carrier returns.
+	pub ErrorShape:ErrorShape,
+
+	/// What a slow consumer sees.
+	pub Backpressure:Backpressure,
+
+	/// Backpressure capacity in frames or messages; zero only for `None`.
+	pub Capacity:u32,
+
+	/// How repeated notifications may be folded.
+	pub Coalescing:Coalescing,
+}
+
+/// Every carrier policy row in `Carrier::All()` order.
+pub const CARRIER_POLICIES:&[CarrierPolicy] = &[
+	CarrierPolicy {
+		Carrier:Carrier::gRPC,
+		Framing:Framing::GRPCLengthPrefixed,
+		Envelope:EnvelopeKind::Vine,
+		Correlation:Correlation::RequestIdentifier,
+		Cancellation:Cancellation::GRPCCancel,
+		ErrorShape:ErrorShape::RPCError,
+		Backpressure:Backpressure::Bounded,
+		Capacity:1024,
+		Coalescing:Coalescing::Bounded,
+	},
+	CarrierPolicy {
+		Carrier:Carrier::WebSocket,
+		Framing:Framing::StructuredMessage,
+		Envelope:EnvelopeKind::JSONRPC,
+		Correlation:Correlation::NumericID,
+		Cancellation:Cancellation::None,
+		ErrorShape:ErrorShape::JSONError,
+		Backpressure:Backpressure::None,
+		Capacity:0,
+		Coalescing:Coalescing::None,
+	},
+	CarrierPolicy {
+		Carrier:Carrier::MessagePort,
+		Framing:Framing::StructuredMessage,
+		Envelope:EnvelopeKind::OpaqueBytes,
+		Correlation:Correlation::None,
+		Cancellation:Cancellation::None,
+		ErrorShape:ErrorShape::OpaqueBytes,
+		Backpressure:Backpressure::None,
+		Capacity:0,
+		Coalescing:Coalescing::None,
+	},
+	CarrierPolicy {
+		Carrier:Carrier::TauriIPC,
+		Framing:Framing::StructuredMessage,
+		Envelope:EnvelopeKind::Tauri,
+		Correlation:Correlation::CorrelationID,
+		Cancellation:Cancellation::TauriCancelEnvelope,
+		ErrorShape:ErrorShape::StructuredError,
+		Backpressure:Backpressure::DropOldest,
+		Capacity:1024,
+		Coalescing:Coalescing::None,
+	},
+	CarrierPolicy {
+		Carrier:Carrier::Stdio,
+		Framing:Framing::LengthPrefixed,
+		Envelope:EnvelopeKind::OpaqueBytes,
+		Correlation:Correlation::None,
+		Cancellation:Cancellation::None,
+		ErrorShape:ErrorShape::OpaqueBytes,
+		Backpressure:Backpressure::None,
+		Capacity:0,
+		Coalescing:Coalescing::None,
+	},
+	CarrierPolicy {
+		Carrier:Carrier::IPC,
+		Framing:Framing::LengthPrefixed,
+		Envelope:EnvelopeKind::JSONMessage,
+		Correlation:Correlation::MessageID,
+		Cancellation:Cancellation::None,
+		ErrorShape:ErrorShape::StructuredError,
+		Backpressure:Backpressure::None,
+		Capacity:0,
+		Coalescing:Coalescing::None,
+	},
+];
+
+/// One envelope field row.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct EnvelopeField {
+	/// The carrier whose envelope declares the field.
+	pub Carrier:Carrier,
+
+	/// The semantic role of the field.
+	pub Role:FieldRole,
+
+	/// The wire field name.
+	pub Field:&'static str,
+
+	/// The wire value type.
+	pub Type:&'static str,
+
+	/// Whether the field may be absent.
+	pub Optional:bool,
+}
+
+/// Every envelope field row in carrier then role order.
+pub const ENVELOPE_FIELDS:&[EnvelopeField] = &[
+	EnvelopeField {
+		Carrier:Carrier::gRPC,
+		Role:FieldRole::Request,
+		Field:"request",
+		Type:"bytes",
+		Optional:true,
+	},
+	EnvelopeField {
+		Carrier:Carrier::gRPC,
+		Role:FieldRole::Response,
+		Field:"response",
+		Type:"bytes",
+		Optional:true,
+	},
+	EnvelopeField {
+		Carrier:Carrier::gRPC,
+		Role:FieldRole::Notification,
+		Field:"notification",
+		Type:"bytes",
+		Optional:true,
+	},
+	EnvelopeField {
+		Carrier:Carrier::gRPC,
+		Role:FieldRole::Cancel,
+		Field:"cancel",
+		Type:"bytes",
+		Optional:true,
+	},
+	EnvelopeField {
+		Carrier:Carrier::gRPC,
+		Role:FieldRole::ChannelID,
+		Field:"channel_id",
+		Type:"number",
+		Optional:true,
+	},
+	EnvelopeField {
+		Carrier:Carrier::gRPC,
+		Role:FieldRole::RequestIdentifier,
+		Field:"request_identifier",
+		Type:"number",
+		Optional:false,
+	},
+	EnvelopeField {
+		Carrier:Carrier::gRPC,
+		Role:FieldRole::Method,
+		Field:"method",
+		Type:"string",
+		Optional:false,
+	},
+	EnvelopeField {
+		Carrier:Carrier::gRPC,
+		Role:FieldRole::Parameter,
+		Field:"parameter",
+		Type:"bytes",
+		Optional:false,
+	},
+	EnvelopeField {
+		Carrier:Carrier::gRPC,
+		Role:FieldRole::Result,
+		Field:"result",
+		Type:"bytes",
+		Optional:false,
+	},
+	EnvelopeField {
+		Carrier:Carrier::gRPC,
+		Role:FieldRole::Error,
+		Field:"error",
+		Type:"message",
+		Optional:true,
+	},
+	EnvelopeField {
+		Carrier:Carrier::gRPC,
+		Role:FieldRole::Code,
+		Field:"code",
+		Type:"number",
+		Optional:false,
+	},
+	EnvelopeField {
+		Carrier:Carrier::gRPC,
+		Role:FieldRole::Message,
+		Field:"message",
+		Type:"string",
+		Optional:false,
+	},
+	EnvelopeField {
+		Carrier:Carrier::gRPC,
+		Role:FieldRole::Data,
+		Field:"data",
+		Type:"bytes",
+		Optional:false,
+	},
+	EnvelopeField {
+		Carrier:Carrier::gRPC,
+		Role:FieldRole::RequestIdentifierToCancel,
+		Field:"request_identifier_to_cancel",
+		Type:"number",
+		Optional:false,
+	},
+	EnvelopeField {
+		Carrier:Carrier::WebSocket,
+		Role:FieldRole::Correlation,
+		Field:"id",
+		Type:"number",
+		Optional:false,
+	},
+	EnvelopeField {
+		Carrier:Carrier::WebSocket,
+		Role:FieldRole::Method,
+		Field:"method",
+		Type:"string",
+		Optional:false,
+	},
+	EnvelopeField {
+		Carrier:Carrier::WebSocket,
+		Role:FieldRole::Parameters,
+		Field:"params",
+		Type:"array",
+		Optional:false,
+	},
+	EnvelopeField {
+		Carrier:Carrier::WebSocket,
+		Role:FieldRole::Result,
+		Field:"result",
+		Type:"any",
+		Optional:true,
+	},
+	EnvelopeField {
+		Carrier:Carrier::WebSocket,
+		Role:FieldRole::Error,
+		Field:"error",
+		Type:"string",
+		Optional:true,
+	},
+	EnvelopeField {
+		Carrier:Carrier::TauriIPC,
+		Role:FieldRole::Correlation,
+		Field:"correlationID",
+		Type:"string",
+		Optional:false,
+	},
+	EnvelopeField {
+		Carrier:Carrier::TauriIPC,
+		Role:FieldRole::Method,
+		Field:"method",
+		Type:"string",
+		Optional:false,
+	},
+	EnvelopeField {
+		Carrier:Carrier::TauriIPC,
+		Role:FieldRole::Parameters,
+		Field:"params",
+		Type:"array",
+		Optional:false,
+	},
+	EnvelopeField {
+		Carrier:Carrier::TauriIPC,
+		Role:FieldRole::Origin,
+		Field:"Origin",
+		Type:"string",
+		Optional:true,
+	},
+	EnvelopeField {
+		Carrier:Carrier::TauriIPC,
+		Role:FieldRole::Channel,
+		Field:"channel",
+		Type:"string",
+		Optional:false,
+	},
+	EnvelopeField {
+		Carrier:Carrier::TauriIPC,
+		Role:FieldRole::Kind,
+		Field:"Kind",
+		Type:"string",
+		Optional:false,
+	},
+	EnvelopeField {
+		Carrier:Carrier::TauriIPC,
+		Role:FieldRole::Type,
+		Field:"Type",
+		Type:"string",
+		Optional:false,
+	},
+	EnvelopeField {
+		Carrier:Carrier::TauriIPC,
+		Role:FieldRole::CancelCorrelation,
+		Field:"CorrelationID",
+		Type:"string",
+		Optional:false,
+	},
+	EnvelopeField {
+		Carrier:Carrier::TauriIPC,
+		Role:FieldRole::Reason,
+		Field:"Reason",
+		Type:"string",
+		Optional:false,
+	},
+	EnvelopeField {
+		Carrier:Carrier::IPC,
+		Role:FieldRole::MessageType,
+		Field:"message_type",
+		Type:"string",
+		Optional:false,
+	},
+	EnvelopeField {
+		Carrier:Carrier::IPC,
+		Role:FieldRole::MessageID,
+		Field:"message_id",
+		Type:"string",
+		Optional:false,
+	},
+	EnvelopeField {
+		Carrier:Carrier::IPC,
+		Role:FieldRole::Timestamp,
+		Field:"timestamp",
+		Type:"number",
+		Optional:false,
+	},
+	EnvelopeField {
+		Carrier:Carrier::IPC,
+		Role:FieldRole::Payload,
+		Field:"payload",
+		Type:"bytes",
+		Optional:false,
+	},
+	EnvelopeField {
+		Carrier:Carrier::IPC,
+		Role:FieldRole::Metadata,
+		Field:"metadata",
+		Type:"object",
+		Optional:true,
+	},
+];
+
+/// One coalescable channel policy row.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct CoalescingPolicy {
+	/// The renderer event channel.
+	pub Channel:&'static str,
+
+	/// The merge mode.
+	pub Mode:Coalescing,
+
+	/// Maximum pending envelopes before the caller emits inline.
+	pub Capacity:u32,
+
+	/// Maximum delay from the first buffered event to its flush.
+	pub WindowMilliseconds:u32,
+
+	/// Maximum envelopes folded into one flush pass.
+	pub MaxItems:u32,
+
+	/// Maximum estimated payload bytes folded into one flush pass.
+	pub MaxBytes:u32,
+}
+
+/// Every coalescable renderer channel row.
+pub const COALESCING_POLICIES:&[CoalescingPolicy] = &[
+	CoalescingPolicy {
+		Channel:"sky://decorations/changed",
+		Mode:Coalescing::MergeByKey,
+		Capacity:4096,
+		WindowMilliseconds:8,
+		MaxItems:4096,
+		MaxBytes:8 * 1024 * 1024,
+	},
+	CoalescingPolicy {
+		Channel:"sky://diagnostics/changed",
+		Mode:Coalescing::MergeByKey,
+		Capacity:4096,
+		WindowMilliseconds:8,
+		MaxItems:4096,
+		MaxBytes:8 * 1024 * 1024,
+	},
+	CoalescingPolicy {
+		Channel:"sky://scm/command",
+		Mode:Coalescing::MergeByKey,
+		Capacity:4096,
+		WindowMilliseconds:8,
+		MaxItems:4096,
+		MaxBytes:8 * 1024 * 1024,
+	},
+];
+
+/// gRPC frame header size in bytes (flag plus length).
+pub const GRPC_FRAME_HEADER_BYTES:usize = 5;
+
+/// gRPC frame length offset in bytes.
+pub const GRPC_FRAME_LENGTH_OFFSET:usize = 1;
+
+/// gRPC frame length width in bytes.
+pub const GRPC_FRAME_LENGTH_BYTES:usize = 4;
+
+/// gRPC uncompressed message frame flag.
+pub const GRPC_FRAME_FLAG_MESSAGE:u8 = 0;
+
+/// gRPC-Web trailer frame flag.
+pub const GRPC_FRAME_FLAG_TRAILERS:u8 = 0x80;
+
+/// Connect end-stream frame flag.
+pub const GRPC_FRAME_FLAG_END_STREAM:u8 = 2;
+
+/// Length-prefixed framing header size in bytes.
+pub const LENGTH_PREFIX_HEADER_BYTES:usize = 4;
+
+/// gRPC outbound sink capacity per multiplexer.
+pub const GRPC_SINK_CAPACITY:usize = 1024;
+
+/// gRPC concurrent connection ceiling.
+pub const GRPC_MAX_CONNECTIONS:usize = 100;
+
+/// gRPC concurrent pending request ceiling.
+pub const GRPC_MAX_PENDING_REQUESTS:usize = 4096;
+
+/// gRPC concurrent reverse-RPC task ceiling.
+pub const GRPC_MAX_REVERSE_TASKS:usize = 64;
+
+/// Largest encoded gRPC message in bytes (4 MiB).
+pub const GRPC_MAX_MESSAGE_BYTES:usize = 4 * 1024 * 1024;
+
+/// Default gRPC request timeout in milliseconds.
+pub const GRPC_DEFAULT_REQUEST_TIMEOUT_MILLISECONDS:u64 = 5_000;
+
+/// Total gRPC connect budget in milliseconds.
+pub const GRPC_CONNECT_BUDGET_MILLISECONDS:u64 = 30_000;
+
+/// gRPC accepted-connection slot wait in milliseconds.
+pub const GRPC_CONNECTION_TIMEOUT_MILLISECONDS:u64 = 30_000;
+
+/// How long a gRPC cancellation frame may wait for queue capacity.
+pub const GRPC_CANCEL_BUDGET_MILLISECONDS:u64 = 1_000;
+
+/// How long a gRPC notification may wait for queue capacity.
+pub const GRPC_NOTIFY_BUDGET_MILLISECONDS:u64 = 5_000;
+
+/// Bounded gRPC notification coalescer queue capacity.
+pub const GRPC_NOTIFICATION_QUEUE_CAPACITY:usize = 1024;
+
+/// Tauri IPC outbound queue capacity while the connection is down.
+pub const TAURI_OUTBOUND_QUEUE_CAPACITY:usize = 1024;
+
+/// Tauri renderer coalescer pending envelope capacity.
+pub const TAURI_COALESCE_CAPACITY:usize = 4096;
+
+/// Tauri renderer coalescer flush window in milliseconds.
+pub const TAURI_COALESCE_WINDOW_MILLISECONDS:u64 = 8;
+
+/// Tauri renderer coalescer maximum envelopes per flush pass.
+pub const TAURI_COALESCE_MAX_ITEMS:usize = 4096;
+
+/// Tauri renderer coalescer maximum estimated payload bytes per flush pass.
+pub const TAURI_COALESCE_MAX_BYTES:usize = 8 * 1024 * 1024;
+
+/// Tauri invoke command carrying one request.
+pub const TAURI_REQUEST_COMMAND:&str = "MountainIPCInvoke";
+
+/// Tauri invoke command carrying one received message or cancel envelope.
+pub const TAURI_RECEIVE_COMMAND:&str = "MountainIPCReceiveMessage";
+
+/// Tauri command and event carrying one framed channel message.
+pub const TAURI_CHANNEL_FRAME_COMMAND:&str = "MountainChannelFrame";
+
+/// Tombstone registry channel stamped on a Wind cancel envelope.
+pub const TAURI_CANCEL_CHANNEL:&str = "wind";
+
+/// Cancel envelope kind.
+pub const TAURI_CANCEL_KIND:&str = "Cancel";
+
+/// Cancel envelope type.
+pub const TAURI_CANCEL_TYPE:&str = "cancel";
+
+/// Tauri request correlation field.
+pub const TAURI_CORRELATION_FIELD:&str = "correlationID";
+
+/// Tauri request method field.
+pub const TAURI_METHOD_FIELD:&str = "method";
+
+/// Tauri request parameters field.
+pub const TAURI_PARAMETERS_FIELD:&str = "params";
+
+/// Tauri optional origin field.
+pub const TAURI_ORIGIN_FIELD:&str = "Origin";
+
+/// Tauri cancel envelope channel field.
+pub const TAURI_CANCEL_CHANNEL_FIELD:&str = "channel";
+
+/// Tauri cancel envelope kind field.
+pub const TAURI_CANCEL_KIND_FIELD:&str = "Kind";
+
+/// Tauri cancel envelope type field.
+pub const TAURI_CANCEL_TYPE_FIELD:&str = "Type";
+
+/// Tauri cancel envelope correlation field.
+pub const TAURI_CANCEL_CORRELATION_FIELD:&str = "CorrelationID";
+
+/// Tauri cancel envelope reason field.
+pub const TAURI_CANCEL_REASON_FIELD:&str = "Reason";
+
+/// WebSocket request correlation field.
+pub const WEB_SOCKET_ID_FIELD:&str = "id";
+
+/// WebSocket request method field.
+pub const WEB_SOCKET_METHOD_FIELD:&str = "method";
+
+/// WebSocket request parameters field.
+pub const WEB_SOCKET_PARAMETERS_FIELD:&str = "params";
+
+/// WebSocket response result field.
+pub const WEB_SOCKET_RESULT_FIELD:&str = "result";
+
+/// WebSocket response error field.
+pub const WEB_SOCKET_ERROR_FIELD:&str = "error";
+
+/// Validate the authored policy tables.
+///
+/// # Errors
+///
+/// Returns a refusal naming the first inconsistent row.
+pub fn Validate() -> Result<(), String> {
+	if Schema.is_empty() || Version.is_empty() || Owner.is_empty() {
+		return Err(String::from(
+			"transport policy: schema, version and owner must be non-empty",
+		));
+	}
+
+	if CARRIER_POLICIES.len() != Carrier::All().len() {
+		return Err(String::from(
+			"transport policy: one carrier policy row is required per carrier",
+		));
+	}
+
+	for (Index, Row) in CARRIER_POLICIES.iter().enumerate() {
+		if Row.Carrier != Carrier::All()[Index] {
+			return Err(format!(
+				"transport policy: carrier row {} is out of order",
+				Row.Carrier.As_Str()
+			));
+		}
+
+		if Row.Backpressure == Backpressure::None && Row.Capacity != 0 {
+			return Err(format!(
+				"transport policy: carrier {} has capacity without backpressure",
+				Row.Carrier.As_Str()
+			));
+		}
+
+		if Row.Backpressure != Backpressure::None && Row.Capacity == 0 {
+			return Err(format!(
+				"transport policy: carrier {} has backpressure without capacity",
+				Row.Carrier.As_Str()
+			));
+		}
+	}
+
+	let mut SeenFields:Vec<(Carrier, FieldRole)> = Vec::new();
+
+	for Row in ENVELOPE_FIELDS {
+		if Row.Field.is_empty() || Row.Type.is_empty() {
+			return Err(format!(
+				"transport policy: carrier {} has an empty envelope field",
+				Row.Carrier.As_Str()
+			));
+		}
+
+		if SeenFields.contains(&(Row.Carrier, Row.Role)) {
+			return Err(format!(
+				"transport policy: carrier {} repeats field role {}",
+				Row.Carrier.As_Str(),
+				Row.Role.As_Str()
+			));
+		}
+
+		SeenFields.push((Row.Carrier, Row.Role));
+	}
+
+	if COALESCING_POLICIES.is_empty() {
+		return Err(String::from(
+			"transport policy: at least one coalescing row is required",
+		));
+	}
+
+	let mut SeenChannels:Vec<&str> = Vec::new();
+
+	for Row in COALESCING_POLICIES {
+		if Row.Channel.is_empty() {
+			return Err(String::from(
+				"transport policy: coalescing channel must be non-empty",
+			));
+		}
+
+		if SeenChannels.contains(&Row.Channel) {
+			return Err(format!(
+				"transport policy: coalescing channel {} is repeated",
+				Row.Channel
+			));
+		}
+
+		if Row.Capacity == 0
+			|| Row.WindowMilliseconds == 0
+			|| Row.MaxItems == 0
+			|| Row.MaxBytes == 0
+		{
+			return Err(format!(
+				"transport policy: coalescing channel {} has a zero bound",
+				Row.Channel
+			));
+		}
+
+		SeenChannels.push(Row.Channel);
+	}
+
+	if GRPC_FRAME_HEADER_BYTES
+		!= GRPC_FRAME_LENGTH_OFFSET + GRPC_FRAME_LENGTH_BYTES
+	{
+		return Err(String::from(
+			"transport policy: gRPC frame header layout is inconsistent",
+		));
+	}
+
+	if LENGTH_PREFIX_HEADER_BYTES == 0
+		|| GRPC_SINK_CAPACITY == 0
+		|| GRPC_MAX_CONNECTIONS == 0
+		|| GRPC_MAX_PENDING_REQUESTS == 0
+		|| GRPC_MAX_REVERSE_TASKS == 0
+		|| GRPC_MAX_MESSAGE_BYTES == 0
+		|| GRPC_DEFAULT_REQUEST_TIMEOUT_MILLISECONDS == 0
+		|| GRPC_CONNECT_BUDGET_MILLISECONDS == 0
+		|| GRPC_CONNECTION_TIMEOUT_MILLISECONDS == 0
+		|| GRPC_CANCEL_BUDGET_MILLISECONDS == 0
+		|| GRPC_NOTIFY_BUDGET_MILLISECONDS == 0
+		|| GRPC_NOTIFICATION_QUEUE_CAPACITY == 0
+		|| TAURI_OUTBOUND_QUEUE_CAPACITY == 0
+		|| TAURI_COALESCE_CAPACITY == 0
+		|| TAURI_COALESCE_WINDOW_MILLISECONDS == 0
+		|| TAURI_COALESCE_MAX_ITEMS == 0
+		|| TAURI_COALESCE_MAX_BYTES == 0
+	{
+		return Err(String::from(
+			"transport policy: every limit must be positive",
+		));
+	}
+
+	Ok(())
+}
+
+/// Validate the projected channel wire list.
+///
+/// # Errors
+///
+/// Returns a refusal naming the first empty or repeated wire.
+pub fn Validate_Wires(Wires:&[String]) -> Result<(), String> {
+	let mut Seen:Vec<&str> = Vec::new();
+
+	for Wire in Wires {
+		if Wire.is_empty() {
+			return Err(String::from(
+				"transport policy: channel wire must be non-empty",
+			));
+		}
+
+		if Seen.contains(&Wire.as_str()) {
+			return Err(format!(
+				"transport policy: channel wire {Wire} is repeated"
+			));
+		}
+
+		Seen.push(Wire.as_str());
+	}
+
+	Ok(())
+}
+
+/// Escape one static string for a Rust or TypeScript string literal.
+fn Escape(Text:&str) -> String {
+	Text.replace('\\', "\\\\").replace('"', "\\\"")
+}
+
+/// Append one generated Rust enum with `All` and `As_Str`.
+fn Push_Rust_Enum(Out:&mut String, Name:&str, Variants:&[(&str, &str)]) {
+	Out.push_str("#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]\n");
+	Out.push_str("pub enum ");
+	Out.push_str(Name);
+	Out.push_str(" {\n");
+
+	for (Variant, _) in Variants {
+		Out.push('\t');
+		Out.push_str(Variant);
+		Out.push_str(",\n\n");
+	}
+
+	Out.push_str("}\n\n");
+	Out.push_str("impl ");
+	Out.push_str(Name);
+	Out.push_str(
+		" {\n\t/// Every value in table order.\n\tpub const All:&'static [",
+	);
+	Out.push_str(Name);
+	Out.push_str("] = &[\n");
+
+	for (Variant, _) in Variants {
+		Out.push_str("\t\t");
+		Out.push_str(Name);
+		Out.push_str("::");
+		Out.push_str(Variant);
+		Out.push_str(",\n\n");
+	}
+
+	Out.push_str("\t];\n\n\t/// Canonical spelling.\n\tpub const fn As_Str(self) -> &'static str {\n\t\tmatch self {\n");
+
+	for (Variant, Text) in Variants {
+		Out.push_str("\t\t\t");
+		Out.push_str(Name);
+		Out.push_str("::");
+		Out.push_str(Variant);
+		Out.push_str(" => \"");
+		Out.push_str(&Escape(Text));
+		Out.push_str("\",\n\n");
+	}
+
+	Out.push_str("\t\t}\n\t}\n}\n\n");
+}
+
+/// Append one generated TypeScript enum object and type alias.
+fn Push_TypeScript_Enum(Out:&mut String, Name:&str, Variants:&[(&str, &str)]) {
+	Out.push_str("export const ");
+	Out.push_str(Name);
+	Out.push_str(" = {\n");
+
+	for (Variant, Text) in Variants {
+		Out.push('\t');
+		Out.push_str(Variant);
+		Out.push_str(": \"");
+		Out.push_str(&Escape(Text));
+		Out.push_str("\",\n\n");
+	}
+
+	Out.push_str("} as const;\n\n");
+	Out.push_str("export type ");
+	Out.push_str(Name);
+	Out.push_str(" = (typeof ");
+	Out.push_str(Name);
+	Out.push_str(")[keyof typeof ");
+	Out.push_str(Name);
+	Out.push_str("];\n\n");
+}
+
+/// Render the generated Rust transport-policy projection.
+pub fn Render_Rust(Wires:&[String]) -> String {
+	let mut Out = String::new();
+
+	Out.push_str("//! # TransportPolicy: generated transport envelope, framing, correlation, cancellation, error, backpressure and coalescing policy\n//!\n//! Projected from `Common::Transport::Policy` and `Common::IPC::Channel` by Common's build script;\n//! consume through `Common::Generated::TransportPolicy`. Do not edit by hand.\n//!\n//! ## Contract\n//!\n//! - `CARRIER_POLICIES` holds one row per carrier; `ResolveCarrier` returns its row.\n//! - `ENVELOPE_FIELDS` holds one row per carrier field role; `ResolveField` returns it.\n//! - `COALESCING_POLICIES` holds the coalescable renderer channels; `ResolveCoalescing` returns a row.\n//! - `CHANNEL_POLICIES` holds one row per Common IPC channel wire; `ResolveChannel` returns it.\n//! - The limit constants are the single authored frame, queue, budget and timeout numbers.\n//!\n//! ## Limits\n//!\n//! - Declares policy only; carrier adapters own their I/O loops.\n\n");
+
+	Out.push_str("/// Schema identifier stamped into the projection.\npub const Schema:&str = \"");
+	Out.push_str(Schema);
+	Out.push_str("\";\n\n/// Projection version.\npub const Version:&str = \"");
+	Out.push_str(Version);
+	Out.push_str("\";\n\n");
+
+	Push_Rust_Enum(
+		&mut Out,
+		"Carrier",
+		&[
+			("gRPC", Carrier::gRPC.As_Str()),
+			("WebSocket", Carrier::WebSocket.As_Str()),
+			("MessagePort", Carrier::MessagePort.As_Str()),
+			("TauriIPC", Carrier::TauriIPC.As_Str()),
+			("Stdio", Carrier::Stdio.As_Str()),
+			("IPC", Carrier::IPC.As_Str()),
+		],
+	);
+
+	Push_Rust_Enum(
+		&mut Out,
+		"Framing",
+		&[
+			("GRPCLengthPrefixed", Framing::GRPCLengthPrefixed.As_Str()),
+			("LengthPrefixed", Framing::LengthPrefixed.As_Str()),
+			("StructuredMessage", Framing::StructuredMessage.As_Str()),
+		],
+	);
+
+	Push_Rust_Enum(
+		&mut Out,
+		"EnvelopeKind",
+		&[
+			("Vine", EnvelopeKind::Vine.As_Str()),
+			("JSONRPC", EnvelopeKind::JSONRPC.As_Str()),
+			("Tauri", EnvelopeKind::Tauri.As_Str()),
+			("JSONMessage", EnvelopeKind::JSONMessage.As_Str()),
+			("OpaqueBytes", EnvelopeKind::OpaqueBytes.As_Str()),
+		],
+	);
+
+	Push_Rust_Enum(
+		&mut Out,
+		"Correlation",
+		&[
+			("RequestIdentifier", Correlation::RequestIdentifier.As_Str()),
+			("CorrelationID", Correlation::CorrelationID.As_Str()),
+			("NumericID", Correlation::NumericID.As_Str()),
+			("MessageID", Correlation::MessageID.As_Str()),
+			("None", Correlation::None.As_Str()),
+		],
+	);
+
+	Push_Rust_Enum(
+		&mut Out,
+		"Cancellation",
+		&[
+			("GRPCCancel", Cancellation::GRPCCancel.As_Str()),
+			("TauriCancelEnvelope", Cancellation::TauriCancelEnvelope.As_Str()),
+			("None", Cancellation::None.As_Str()),
+		],
+	);
+
+	Push_Rust_Enum(
+		&mut Out,
+		"ErrorShape",
+		&[
+			("RPCError", ErrorShape::RPCError.As_Str()),
+			("JSONError", ErrorShape::JSONError.As_Str()),
+			("StructuredError", ErrorShape::StructuredError.As_Str()),
+			("OpaqueBytes", ErrorShape::OpaqueBytes.As_Str()),
+		],
+	);
+
+	Push_Rust_Enum(
+		&mut Out,
+		"Backpressure",
+		&[
+			("Bounded", Backpressure::Bounded.As_Str()),
+			("DropOldest", Backpressure::DropOldest.As_Str()),
+			("None", Backpressure::None.As_Str()),
+		],
+	);
+
+	Push_Rust_Enum(
+		&mut Out,
+		"Coalescing",
+		&[
+			("MergeByKey", Coalescing::MergeByKey.As_Str()),
+			("Bounded", Coalescing::Bounded.As_Str()),
+			("None", Coalescing::None.As_Str()),
+		],
+	);
+
+	Push_Rust_Enum(
+		&mut Out,
+		"FieldRole",
+		&[
+			("Correlation", FieldRole::Correlation.As_Str()),
+			("CancelCorrelation", FieldRole::CancelCorrelation.As_Str()),
+			("Method", FieldRole::Method.As_Str()),
+			("Parameters", FieldRole::Parameters.As_Str()),
+			("Result", FieldRole::Result.As_Str()),
+			("Error", FieldRole::Error.As_Str()),
+			("Origin", FieldRole::Origin.As_Str()),
+			("Kind", FieldRole::Kind.As_Str()),
+			("Type", FieldRole::Type.As_Str()),
+			("Reason", FieldRole::Reason.As_Str()),
+			("Channel", FieldRole::Channel.As_Str()),
+			("MessageType", FieldRole::MessageType.As_Str()),
+			("MessageID", FieldRole::MessageID.As_Str()),
+			("Timestamp", FieldRole::Timestamp.As_Str()),
+			("Payload", FieldRole::Payload.As_Str()),
+			("Metadata", FieldRole::Metadata.As_Str()),
+			("RequestIdentifier", FieldRole::RequestIdentifier.As_Str()),
+			("ChannelID", FieldRole::ChannelID.As_Str()),
+			("Request", FieldRole::Request.As_Str()),
+			("Response", FieldRole::Response.As_Str()),
+			("Notification", FieldRole::Notification.As_Str()),
+			("Cancel", FieldRole::Cancel.As_Str()),
+			("Code", FieldRole::Code.As_Str()),
+			("Message", FieldRole::Message.As_Str()),
+			("Data", FieldRole::Data.As_Str()),
+			("Parameter", FieldRole::Parameter.As_Str()),
+			(
+				"RequestIdentifierToCancel",
+				FieldRole::RequestIdentifierToCancel.As_Str(),
+			),
+		],
+	);
+
+	Out.push_str("/// One carrier's policy row.\n#[derive(Clone, Copy, Debug, PartialEq, Eq)]\npub struct CarrierPolicy {\n\t/// The carrier.\n\tpub Carrier:Carrier,\n\n\t/// How the carrier frames messages.\n\tpub Framing:Framing,\n\n\t/// Which envelope schema the carrier carries.\n\tpub Envelope:EnvelopeKind,\n\n\t/// How responses are correlated.\n\tpub Correlation:Correlation,\n\n\t/// How in-flight work is cancelled.\n\tpub Cancellation:Cancellation,\n\n\t/// What error payload the carrier returns.\n\tpub ErrorShape:ErrorShape,\n\n\t/// What a slow consumer sees.\n\tpub Backpressure:Backpressure,\n\n\t/// Backpressure capacity; zero only for `None`.\n\tpub Capacity:u32,\n\n\t/// How repeated notifications may be folded.\n\tpub Coalescing:Coalescing,\n}\n\n");
+
+	Out.push_str("/// Every carrier policy row in `Carrier::All()` order.\npub const CARRIER_POLICIES:&[CarrierPolicy] = &[\n");
+
+	for Row in CARRIER_POLICIES {
+		Out.push_str("\tCarrierPolicy {\n\t\tCarrier:Carrier::");
+		Out.push_str(&Carrier_Identifier(Row.Carrier));
+		Out.push_str(",\n\n\t\tFraming:Framing::");
+		Out.push_str(&Framing_Identifier(Row.Framing));
+		Out.push_str(",\n\n\t\tEnvelope:EnvelopeKind::");
+		Out.push_str(&Envelope_Identifier(Row.Envelope));
+		Out.push_str(",\n\n\t\tCorrelation:Correlation::");
+		Out.push_str(&Correlation_Identifier(Row.Correlation));
+		Out.push_str(",\n\n\t\tCancellation:Cancellation::");
+		Out.push_str(&Cancellation_Identifier(Row.Cancellation));
+		Out.push_str(",\n\n\t\tErrorShape:ErrorShape::");
+		Out.push_str(&ErrorShape_Identifier(Row.ErrorShape));
+		Out.push_str(",\n\n\t\tBackpressure:Backpressure::");
+		Out.push_str(&Backpressure_Identifier(Row.Backpressure));
+		Out.push_str(",\n\n\t\tCapacity:");
+		Out.push_str(&Row.Capacity.to_string());
+		Out.push_str(",\n\n\t\tCoalescing:Coalescing::");
+		Out.push_str(&Coalescing_Identifier(Row.Coalescing));
+		Out.push_str(",\n\t},\n\n");
+	}
+
+	Out.push_str("];\n\n/// Resolve one carrier's policy row.\npub fn ResolveCarrier(Value:Carrier) -> &'static CarrierPolicy {\n\t&CARRIER_POLICIES[Value as usize]\n}\n\n");
+
+	Out.push_str("/// One envelope field row.\n#[derive(Clone, Copy, Debug, PartialEq, Eq)]\npub struct EnvelopeField {\n\t/// The carrier whose envelope declares the field.\n\tpub Carrier:Carrier,\n\n\t/// The semantic role of the field.\n\tpub Role:FieldRole,\n\n\t/// The wire field name.\n\tpub Field:&'static str,\n\n\t/// The wire value type.\n\tpub Type:&'static str,\n\n\t/// Whether the field may be absent.\n\tpub Optional:bool,\n}\n\n");
+
+	Out.push_str("/// Every envelope field row in carrier then role order.\npub const ENVELOPE_FIELDS:&[EnvelopeField] = &[\n");
+
+	for Row in ENVELOPE_FIELDS {
+		Out.push_str("\tEnvelopeField {\n\t\tCarrier:Carrier::");
+		Out.push_str(&Carrier_Identifier(Row.Carrier));
+		Out.push_str(",\n\n\t\tRole:FieldRole::");
+		Out.push_str(&FieldRole_Identifier(Row.Role));
+		Out.push_str(",\n\n\t\tField:\"");
+		Out.push_str(&Escape(Row.Field));
+		Out.push_str("\",\n\n\t\tType:\"");
+		Out.push_str(&Escape(Row.Type));
+		Out.push_str("\",\n\n\t\tOptional:");
+		Out.push_str(if Row.Optional { "true" } else { "false" });
+		Out.push_str(",\n\t},\n\n");
+	}
+
+	Out.push_str("];\n\n/// Resolve one envelope field row.\npub fn ResolveField(Carrier:Carrier, Role:FieldRole) -> Option<&'static EnvelopeField> {\n\tENVELOPE_FIELDS.iter().find(|Each| Each.Carrier == Carrier && Each.Role == Role)\n}\n\n");
+
+	Out.push_str("/// One coalescable channel policy row.\n#[derive(Clone, Copy, Debug, PartialEq, Eq)]\npub struct CoalescingPolicy {\n\t/// The renderer event channel.\n\tpub Channel:&'static str,\n\n\t/// The merge mode.\n\tpub Mode:Coalescing,\n\n\t/// Maximum pending envelopes before the caller emits inline.\n\tpub Capacity:u32,\n\n\t/// Maximum delay from the first buffered event to its flush.\n\tpub WindowMilliseconds:u32,\n\n\t/// Maximum envelopes folded into one flush pass.\n\tpub MaxItems:u32,\n\n\t/// Maximum estimated payload bytes folded into one flush pass.\n\tpub MaxBytes:u32,\n}\n\n");
+
+	Out.push_str("/// Every coalescable renderer channel row.\npub const COALESCING_POLICIES:&[CoalescingPolicy] = &[\n");
+
+	for Row in COALESCING_POLICIES {
+		Out.push_str("\tCoalescingPolicy {\n\t\tChannel:\"");
+		Out.push_str(&Escape(Row.Channel));
+		Out.push_str("\",\n\n\t\tMode:Coalescing::");
+		Out.push_str(&Coalescing_Identifier(Row.Mode));
+		Out.push_str(",\n\n\t\tCapacity:");
+		Out.push_str(&Row.Capacity.to_string());
+		Out.push_str(",\n\n\t\tWindowMilliseconds:");
+		Out.push_str(&Row.WindowMilliseconds.to_string());
+		Out.push_str(",\n\n\t\tMaxItems:");
+		Out.push_str(&Row.MaxItems.to_string());
+		Out.push_str(",\n\n\t\tMaxBytes:");
+		Out.push_str(&Row.MaxBytes.to_string());
+		Out.push_str(",\n\t},\n\n");
+	}
+
+	Out.push_str("];\n\n/// Resolve one coalescable channel policy row.\npub fn ResolveCoalescing(Channel:&str) -> Option<&'static CoalescingPolicy> {\n\tCOALESCING_POLICIES.iter().find(|Each| Each.Channel == Channel)\n}\n\n");
+
+	Out.push_str("/// One Common IPC channel's policy row.\n#[derive(Clone, Copy, Debug, PartialEq, Eq)]\npub struct ChannelPolicy {\n\t/// The channel wire string.\n\tpub Wire:&'static str,\n\n\t/// The carrier.\n\tpub Carrier:Carrier,\n\n\t/// What a slow consumer sees.\n\tpub Backpressure:Backpressure,\n\n\t/// Backpressure capacity in frames or messages.\n\tpub Capacity:u32,\n\n\t/// How repeated notifications may be folded.\n\tpub Coalescing:Coalescing,\n}\n\n");
+
+	Out.push_str("/// Every Common IPC channel's policy row in registry order.\npub const CHANNEL_POLICIES:&[ChannelPolicy] = &[\n");
+
+	for Wire in Wires {
+		Out.push_str("\tChannelPolicy {\n\t\tWire:\"");
+		Out.push_str(&Escape(Wire));
+		Out.push_str("\",\n\n\t\tCarrier:Carrier::TauriIPC,\n\n\t\tBackpressure:Backpressure::DropOldest,\n\n\t\tCapacity:1024,\n\n\t\tCoalescing:Coalescing::None,\n\t},\n\n");
+	}
+
+	Out.push_str("];\n\n/// Resolve one channel policy row by its wire string.\npub fn ResolveChannel(Wire:&str) -> Option<&'static ChannelPolicy> {\n\tCHANNEL_POLICIES.iter().find(|Each| Each.Wire == Wire)\n}\n\n");
+
+	Out.push_str("/// gRPC frame header size in bytes (flag plus length).\npub const GRPC_FRAME_HEADER_BYTES:usize = 5;\n\n");
+	Out.push_str("/// gRPC frame length offset in bytes.\npub const GRPC_FRAME_LENGTH_OFFSET:usize = 1;\n\n");
+	Out.push_str("/// gRPC frame length width in bytes.\npub const GRPC_FRAME_LENGTH_BYTES:usize = 4;\n\n");
+	Out.push_str("/// gRPC uncompressed message frame flag.\npub const GRPC_FRAME_FLAG_MESSAGE:u8 = 0;\n\n");
+	Out.push_str("/// gRPC-Web trailer frame flag.\npub const GRPC_FRAME_FLAG_TRAILERS:u8 = 0x80;\n\n");
+	Out.push_str("/// Connect end-stream frame flag.\npub const GRPC_FRAME_FLAG_END_STREAM:u8 = 2;\n\n");
+	Out.push_str("/// Length-prefixed framing header size in bytes.\npub const LENGTH_PREFIX_HEADER_BYTES:usize = 4;\n\n");
+	Out.push_str("/// gRPC outbound sink capacity per multiplexer.\npub const GRPC_SINK_CAPACITY:usize = 1024;\n\n");
+	Out.push_str("/// gRPC concurrent connection ceiling.\npub const GRPC_MAX_CONNECTIONS:usize = 100;\n\n");
+	Out.push_str("/// gRPC concurrent pending request ceiling.\npub const GRPC_MAX_PENDING_REQUESTS:usize = 4096;\n\n");
+	Out.push_str("/// gRPC concurrent reverse-RPC task ceiling.\npub const GRPC_MAX_REVERSE_TASKS:usize = 64;\n\n");
+	Out.push_str("/// Largest encoded gRPC message in bytes (4 MiB).\npub const GRPC_MAX_MESSAGE_BYTES:usize = 4 * 1024 * 1024;\n\n");
+	Out.push_str("/// Default gRPC request timeout in milliseconds.\npub const GRPC_DEFAULT_REQUEST_TIMEOUT_MILLISECONDS:u64 = 5_000;\n\n");
+	Out.push_str("/// Total gRPC connect budget in milliseconds.\npub const GRPC_CONNECT_BUDGET_MILLISECONDS:u64 = 30_000;\n\n");
+	Out.push_str("/// gRPC accepted-connection slot wait in milliseconds.\npub const GRPC_CONNECTION_TIMEOUT_MILLISECONDS:u64 = 30_000;\n\n");
+	Out.push_str("/// How long a gRPC cancellation frame may wait for queue capacity.\npub const GRPC_CANCEL_BUDGET_MILLISECONDS:u64 = 1_000;\n\n");
+	Out.push_str("/// How long a gRPC notification may wait for queue capacity.\npub const GRPC_NOTIFY_BUDGET_MILLISECONDS:u64 = 5_000;\n\n");
+	Out.push_str("/// Bounded gRPC notification coalescer queue capacity.\npub const GRPC_NOTIFICATION_QUEUE_CAPACITY:usize = 1024;\n\n");
+	Out.push_str("/// Tauri IPC outbound queue capacity while the connection is down.\npub const TAURI_OUTBOUND_QUEUE_CAPACITY:usize = 1024;\n\n");
+	Out.push_str("/// Tauri renderer coalescer pending envelope capacity.\npub const TAURI_COALESCE_CAPACITY:usize = 4096;\n\n");
+	Out.push_str("/// Tauri renderer coalescer flush window in milliseconds.\npub const TAURI_COALESCE_WINDOW_MILLISECONDS:u64 = 8;\n\n");
+	Out.push_str("/// Tauri renderer coalescer maximum envelopes per flush pass.\npub const TAURI_COALESCE_MAX_ITEMS:usize = 4096;\n\n");
+	Out.push_str("/// Tauri renderer coalescer maximum estimated payload bytes per flush pass.\npub const TAURI_COALESCE_MAX_BYTES:usize = 8 * 1024 * 1024;\n\n");
+	Out.push_str("/// Tauri invoke command carrying one request.\npub const TAURI_REQUEST_COMMAND:&str = \"MountainIPCInvoke\";\n\n");
+	Out.push_str("/// Tauri invoke command carrying one received message or cancel envelope.\npub const TAURI_RECEIVE_COMMAND:&str = \"MountainIPCReceiveMessage\";\n\n");
+	Out.push_str("/// Tauri command and event carrying one framed channel message.\npub const TAURI_CHANNEL_FRAME_COMMAND:&str = \"MountainChannelFrame\";\n\n");
+	Out.push_str("/// Tombstone registry channel stamped on a Wind cancel envelope.\npub const TAURI_CANCEL_CHANNEL:&str = \"wind\";\n\n");
+	Out.push_str("/// Cancel envelope kind.\npub const TAURI_CANCEL_KIND:&str = \"Cancel\";\n\n");
+	Out.push_str(
+		"/// Cancel envelope type.\npub const TAURI_CANCEL_TYPE:&str = \"cancel\";\n",
+	);
+
+	Out
+}
+
+/// Render the generated TypeScript transport-policy projection.
+pub fn Render_TypeScript(Wires:&[String]) -> String {
+	let mut Out = String::new();
+
+	Out.push_str("/**\n * # TransportPolicy: generated transport envelope, framing, correlation, cancellation, error, backpressure and coalescing policy\n *\n * Projected from `Common::Transport::Policy` and `Common::IPC::Channel` by Common's build script.\n * Consume through `@codeeditorland/common/Generated/TransportPolicy.js`. Do not edit by hand.\n *\n * ## Contract\n *\n * - `CARRIER_POLICIES` holds one row per carrier; `ResolveCarrier` returns its row.\n * - `ENVELOPE_FIELDS` holds one row per carrier field role; `ResolveField` returns it.\n * - `COALESCING_POLICIES` holds the coalescable renderer channels; `ResolveCoalescing` returns a row.\n * - `CHANNEL_POLICIES` holds one row per Common IPC channel wire; `ResolveChannel` returns it.\n * - The limit constants are the single authored frame, queue, budget and timeout numbers.\n *\n * ## Limits\n *\n * - Declares policy only; carrier adapters own their I/O loops.\n */\n\n");
+
+	Out.push_str("export const Schema = \"");
+	Out.push_str(Schema);
+	Out.push_str("\";\n\nexport const Version = \"");
+	Out.push_str(Version);
+	Out.push_str("\";\n\n");
+
+	Push_TypeScript_Enum(
+		&mut Out,
+		"Carrier",
+		&[
+			("gRPC", Carrier::gRPC.As_Str()),
+			("WebSocket", Carrier::WebSocket.As_Str()),
+			("MessagePort", Carrier::MessagePort.As_Str()),
+			("TauriIPC", Carrier::TauriIPC.As_Str()),
+			("Stdio", Carrier::Stdio.As_Str()),
+			("IPC", Carrier::IPC.As_Str()),
+		],
+	);
+
+	Push_TypeScript_Enum(
+		&mut Out,
+		"Framing",
+		&[
+			("GRPCLengthPrefixed", Framing::GRPCLengthPrefixed.As_Str()),
+			("LengthPrefixed", Framing::LengthPrefixed.As_Str()),
+			("StructuredMessage", Framing::StructuredMessage.As_Str()),
+		],
+	);
+
+	Push_TypeScript_Enum(
+		&mut Out,
+		"EnvelopeKind",
+		&[
+			("Vine", EnvelopeKind::Vine.As_Str()),
+			("JSONRPC", EnvelopeKind::JSONRPC.As_Str()),
+			("Tauri", EnvelopeKind::Tauri.As_Str()),
+			("JSONMessage", EnvelopeKind::JSONMessage.As_Str()),
+			("OpaqueBytes", EnvelopeKind::OpaqueBytes.As_Str()),
+		],
+	);
+
+	Push_TypeScript_Enum(
+		&mut Out,
+		"Correlation",
+		&[
+			("RequestIdentifier", Correlation::RequestIdentifier.As_Str()),
+			("CorrelationID", Correlation::CorrelationID.As_Str()),
+			("NumericID", Correlation::NumericID.As_Str()),
+			("MessageID", Correlation::MessageID.As_Str()),
+			("None", Correlation::None.As_Str()),
+		],
+	);
+
+	Push_TypeScript_Enum(
+		&mut Out,
+		"Cancellation",
+		&[
+			("GRPCCancel", Cancellation::GRPCCancel.As_Str()),
+			("TauriCancelEnvelope", Cancellation::TauriCancelEnvelope.As_Str()),
+			("None", Cancellation::None.As_Str()),
+		],
+	);
+
+	Push_TypeScript_Enum(
+		&mut Out,
+		"ErrorShape",
+		&[
+			("RPCError", ErrorShape::RPCError.As_Str()),
+			("JSONError", ErrorShape::JSONError.As_Str()),
+			("StructuredError", ErrorShape::StructuredError.As_Str()),
+			("OpaqueBytes", ErrorShape::OpaqueBytes.As_Str()),
+		],
+	);
+
+	Push_TypeScript_Enum(
+		&mut Out,
+		"Backpressure",
+		&[
+			("Bounded", Backpressure::Bounded.As_Str()),
+			("DropOldest", Backpressure::DropOldest.As_Str()),
+			("None", Backpressure::None.As_Str()),
+		],
+	);
+
+	Push_TypeScript_Enum(
+		&mut Out,
+		"Coalescing",
+		&[
+			("MergeByKey", Coalescing::MergeByKey.As_Str()),
+			("Bounded", Coalescing::Bounded.As_Str()),
+			("None", Coalescing::None.As_Str()),
+		],
+	);
+
+	Push_TypeScript_Enum(
+		&mut Out,
+		"FieldRole",
+		&[
+			("Correlation", FieldRole::Correlation.As_Str()),
+			("CancelCorrelation", FieldRole::CancelCorrelation.As_Str()),
+			("Method", FieldRole::Method.As_Str()),
+			("Parameters", FieldRole::Parameters.As_Str()),
+			("Result", FieldRole::Result.As_Str()),
+			("Error", FieldRole::Error.As_Str()),
+			("Origin", FieldRole::Origin.As_Str()),
+			("Kind", FieldRole::Kind.As_Str()),
+			("Type", FieldRole::Type.As_Str()),
+			("Reason", FieldRole::Reason.As_Str()),
+			("Channel", FieldRole::Channel.As_Str()),
+			("MessageType", FieldRole::MessageType.As_Str()),
+			("MessageID", FieldRole::MessageID.As_Str()),
+			("Timestamp", FieldRole::Timestamp.As_Str()),
+			("Payload", FieldRole::Payload.As_Str()),
+			("Metadata", FieldRole::Metadata.As_Str()),
+			("RequestIdentifier", FieldRole::RequestIdentifier.As_Str()),
+			("ChannelID", FieldRole::ChannelID.As_Str()),
+			("Request", FieldRole::Request.As_Str()),
+			("Response", FieldRole::Response.As_Str()),
+			("Notification", FieldRole::Notification.As_Str()),
+			("Cancel", FieldRole::Cancel.As_Str()),
+			("Code", FieldRole::Code.As_Str()),
+			("Message", FieldRole::Message.As_Str()),
+			("Data", FieldRole::Data.As_Str()),
+			("Parameter", FieldRole::Parameter.As_Str()),
+			(
+				"RequestIdentifierToCancel",
+				FieldRole::RequestIdentifierToCancel.As_Str(),
+			),
+		],
+	);
+
+	Out.push_str("export interface CarrierPolicy {\n\treadonly Carrier: Carrier;\n\n\treadonly Framing: Framing;\n\n\treadonly Envelope: EnvelopeKind;\n\n\treadonly Correlation: Correlation;\n\n\treadonly Cancellation: Cancellation;\n\n\treadonly ErrorShape: ErrorShape;\n\n\treadonly Backpressure: Backpressure;\n\n\treadonly Capacity: number;\n\n\treadonly Coalescing: Coalescing;\n}\n\n");
+	Out.push_str(
+		"export const CARRIER_POLICIES: readonly CarrierPolicy[] = [\n",
+	);
+
+	for Row in CARRIER_POLICIES {
+		Out.push_str("\t{ Carrier: Carrier.");
+		Out.push_str(&Carrier_Identifier(Row.Carrier));
+		Out.push_str(", Framing: Framing.");
+		Out.push_str(&Framing_Identifier(Row.Framing));
+		Out.push_str(", Envelope: EnvelopeKind.");
+		Out.push_str(&Envelope_Identifier(Row.Envelope));
+		Out.push_str(", Correlation: Correlation.");
+		Out.push_str(&Correlation_Identifier(Row.Correlation));
+		Out.push_str(", Cancellation: Cancellation.");
+		Out.push_str(&Cancellation_Identifier(Row.Cancellation));
+		Out.push_str(", ErrorShape: ErrorShape.");
+		Out.push_str(&ErrorShape_Identifier(Row.ErrorShape));
+		Out.push_str(", Backpressure: Backpressure.");
+		Out.push_str(&Backpressure_Identifier(Row.Backpressure));
+		Out.push_str(", Capacity: ");
+		Out.push_str(&Row.Capacity.to_string());
+		Out.push_str(", Coalescing: Coalescing.");
+		Out.push_str(&Coalescing_Identifier(Row.Coalescing));
+		Out.push_str(" },\n");
+	}
+
+	Out.push_str("];\n\nexport const ResolveCarrier = (Value: Carrier): CarrierPolicy => CARRIER_POLICIES.find((Row) => Row.Carrier === Value) ?? CARRIER_POLICIES[0]!;\n\n");
+
+	Out.push_str("export interface EnvelopeField {\n\treadonly Carrier: Carrier;\n\n\treadonly Role: FieldRole;\n\n\treadonly Field: string;\n\n\treadonly Type: string;\n\n\treadonly Optional: boolean;\n}\n\n");
+	Out.push_str(
+		"export const ENVELOPE_FIELDS: readonly EnvelopeField[] = [\n",
+	);
+
+	for Row in ENVELOPE_FIELDS {
+		Out.push_str("\t{ Carrier: Carrier.");
+		Out.push_str(&Carrier_Identifier(Row.Carrier));
+		Out.push_str(", Role: FieldRole.");
+		Out.push_str(&FieldRole_Identifier(Row.Role));
+		Out.push_str(", Field: \"");
+		Out.push_str(&Escape(Row.Field));
+		Out.push_str("\", Type: \"");
+		Out.push_str(&Escape(Row.Type));
+		Out.push_str("\", Optional: ");
+		Out.push_str(if Row.Optional { "true" } else { "false" });
+		Out.push_str(" },\n");
+	}
+
+	Out.push_str("];\n\nexport const ResolveField = (CarrierValue: Carrier, RoleValue: FieldRole): EnvelopeField | undefined => ENVELOPE_FIELDS.find((Row) => Row.Carrier === CarrierValue && Row.Role === RoleValue);\n\n");
+
+	Out.push_str("export interface CoalescingPolicy {\n\treadonly Channel: string;\n\n\treadonly Mode: Coalescing;\n\n\treadonly Capacity: number;\n\n\treadonly WindowMilliseconds: number;\n\n\treadonly MaxItems: number;\n\n\treadonly MaxBytes: number;\n}\n\n");
+	Out.push_str(
+		"export const COALESCING_POLICIES: readonly CoalescingPolicy[] = [\n",
+	);
+
+	for Row in COALESCING_POLICIES {
+		Out.push_str("\t{ Channel: \"");
+		Out.push_str(&Escape(Row.Channel));
+		Out.push_str("\", Mode: Coalescing.");
+		Out.push_str(&Coalescing_Identifier(Row.Mode));
+		Out.push_str(", Capacity: ");
+		Out.push_str(&Row.Capacity.to_string());
+		Out.push_str(", WindowMilliseconds: ");
+		Out.push_str(&Row.WindowMilliseconds.to_string());
+		Out.push_str(", MaxItems: ");
+		Out.push_str(&Row.MaxItems.to_string());
+		Out.push_str(", MaxBytes: ");
+		Out.push_str(&Row.MaxBytes.to_string());
+		Out.push_str(" },\n");
+	}
+
+	Out.push_str("];\n\nexport const ResolveCoalescing = (Channel: string): CoalescingPolicy | undefined => COALESCING_POLICIES.find((Row) => Row.Channel === Channel);\n\n");
+
+	Out.push_str("export interface ChannelPolicy {\n\treadonly Wire: string;\n\n\treadonly Carrier: Carrier;\n\n\treadonly Backpressure: Backpressure;\n\n\treadonly Capacity: number;\n\n\treadonly Coalescing: Coalescing;\n}\n\n");
+	Out.push_str(
+		"export const CHANNEL_POLICIES: readonly ChannelPolicy[] = [\n",
+	);
+
+	for Wire in Wires {
+		Out.push_str("\t{ Wire: \"");
+		Out.push_str(&Escape(Wire));
+		Out.push_str("\", Carrier: Carrier.TauriIPC, Backpressure: Backpressure.DropOldest, Capacity: 1024, Coalescing: Coalescing.None },\n");
+	}
+
+	Out.push_str("];\n\nexport const ResolveChannel = (Wire: string): ChannelPolicy | undefined => CHANNEL_POLICIES.find((Row) => Row.Wire === Wire);\n\n");
+
+	Out.push_str("export const GRPC_FRAME_HEADER_BYTES = 5;\n\nexport const GRPC_FRAME_LENGTH_OFFSET = 1;\n\nexport const GRPC_FRAME_LENGTH_BYTES = 4;\n\nexport const GRPC_FRAME_FLAG_MESSAGE = 0;\n\nexport const GRPC_FRAME_FLAG_TRAILERS = 0x80;\n\nexport const GRPC_FRAME_FLAG_END_STREAM = 2;\n\nexport const LENGTH_PREFIX_HEADER_BYTES = 4;\n\nexport const GRPC_SINK_CAPACITY = 1024;\n\nexport const GRPC_MAX_CONNECTIONS = 100;\n\nexport const GRPC_MAX_PENDING_REQUESTS = 4096;\n\nexport const GRPC_MAX_REVERSE_TASKS = 64;\n\nexport const GRPC_MAX_MESSAGE_BYTES = 4 * 1024 * 1024;\n\nexport const GRPC_DEFAULT_REQUEST_TIMEOUT_MILLISECONDS = 5_000;\n\nexport const GRPC_CONNECT_BUDGET_MILLISECONDS = 30_000;\n\nexport const GRPC_CONNECTION_TIMEOUT_MILLISECONDS = 30_000;\n\nexport const GRPC_CANCEL_BUDGET_MILLISECONDS = 1_000;\n\nexport const GRPC_NOTIFY_BUDGET_MILLISECONDS = 5_000;\n\nexport const GRPC_NOTIFICATION_QUEUE_CAPACITY = 1024;\n\nexport const TAURI_OUTBOUND_QUEUE_CAPACITY = 1024;\n\nexport const TAURI_COALESCE_CAPACITY = 4096;\n\nexport const TAURI_COALESCE_WINDOW_MILLISECONDS = 8;\n\nexport const TAURI_COALESCE_MAX_ITEMS = 4096;\n\nexport const TAURI_COALESCE_MAX_BYTES = 8 * 1024 * 1024;\n\nexport const TAURI_REQUEST_COMMAND = \"MountainIPCInvoke\";\n\nexport const TAURI_RECEIVE_COMMAND = \"MountainIPCReceiveMessage\";\n\nexport const TAURI_CHANNEL_FRAME_COMMAND = \"MountainChannelFrame\";\n\nexport const TAURI_CANCEL_CHANNEL = \"wind\";\n\nexport const TAURI_CANCEL_KIND = \"Cancel\";\n\nexport const TAURI_CANCEL_TYPE = \"cancel\";\n");
+
+	Out
+}
+
+fn Carrier_Identifier(Carrier:Carrier) -> &'static str {
+	match Carrier {
+		Carrier::gRPC => "gRPC",
+		Carrier::WebSocket => "WebSocket",
+		Carrier::MessagePort => "MessagePort",
+		Carrier::TauriIPC => "TauriIPC",
+		Carrier::Stdio => "Stdio",
+		Carrier::IPC => "IPC",
+	}
+}
+
+fn Framing_Identifier(Framing:Framing) -> &'static str {
+	match Framing {
+		Framing::GRPCLengthPrefixed => "GRPCLengthPrefixed",
+		Framing::LengthPrefixed => "LengthPrefixed",
+		Framing::StructuredMessage => "StructuredMessage",
+	}
+}
+
+fn Envelope_Identifier(Envelope:EnvelopeKind) -> &'static str {
+	match Envelope {
+		EnvelopeKind::Vine => "Vine",
+		EnvelopeKind::JSONRPC => "JSONRPC",
+		EnvelopeKind::Tauri => "Tauri",
+		EnvelopeKind::JSONMessage => "JSONMessage",
+		EnvelopeKind::OpaqueBytes => "OpaqueBytes",
+	}
+}
+
+fn Correlation_Identifier(Correlation:Correlation) -> &'static str {
+	match Correlation {
+		Correlation::RequestIdentifier => "RequestIdentifier",
+		Correlation::CorrelationID => "CorrelationID",
+		Correlation::NumericID => "NumericID",
+		Correlation::MessageID => "MessageID",
+		Correlation::None => "None",
+	}
+}
+
+fn Cancellation_Identifier(Cancellation:Cancellation) -> &'static str {
+	match Cancellation {
+		Cancellation::GRPCCancel => "GRPCCancel",
+		Cancellation::TauriCancelEnvelope => "TauriCancelEnvelope",
+		Cancellation::None => "None",
+	}
+}
+
+fn ErrorShape_Identifier(ErrorShape:ErrorShape) -> &'static str {
+	match ErrorShape {
+		ErrorShape::RPCError => "RPCError",
+		ErrorShape::JSONError => "JSONError",
+		ErrorShape::StructuredError => "StructuredError",
+		ErrorShape::OpaqueBytes => "OpaqueBytes",
+	}
+}
+
+fn Backpressure_Identifier(Backpressure:Backpressure) -> &'static str {
+	match Backpressure {
+		Backpressure::Bounded => "Bounded",
+		Backpressure::DropOldest => "DropOldest",
+		Backpressure::None => "None",
+	}
+}
+
+fn Coalescing_Identifier(Coalescing:Coalescing) -> &'static str {
+	match Coalescing {
+		Coalescing::MergeByKey => "MergeByKey",
+		Coalescing::Bounded => "Bounded",
+		Coalescing::None => "None",
+	}
+}
+
+fn FieldRole_Identifier(Role:FieldRole) -> &'static str {
+	match Role {
+		FieldRole::Correlation => "Correlation",
+		FieldRole::CancelCorrelation => "CancelCorrelation",
+		FieldRole::Method => "Method",
+		FieldRole::Parameters => "Parameters",
+		FieldRole::Result => "Result",
+		FieldRole::Error => "Error",
+		FieldRole::Origin => "Origin",
+		FieldRole::Kind => "Kind",
+		FieldRole::Type => "Type",
+		FieldRole::Reason => "Reason",
+		FieldRole::Channel => "Channel",
+		FieldRole::MessageType => "MessageType",
+		FieldRole::MessageID => "MessageID",
+		FieldRole::Timestamp => "Timestamp",
+		FieldRole::Payload => "Payload",
+		FieldRole::Metadata => "Metadata",
+		FieldRole::RequestIdentifier => "RequestIdentifier",
+		FieldRole::ChannelID => "ChannelID",
+		FieldRole::Request => "Request",
+		FieldRole::Response => "Response",
+		FieldRole::Notification => "Notification",
+		FieldRole::Cancel => "Cancel",
+		FieldRole::Code => "Code",
+		FieldRole::Message => "Message",
+		FieldRole::Data => "Data",
+		FieldRole::Parameter => "Parameter",
+		FieldRole::RequestIdentifierToCancel => "RequestIdentifierToCancel",
+	}
+}

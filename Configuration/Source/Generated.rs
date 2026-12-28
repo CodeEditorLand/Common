@@ -11,9 +11,14 @@
 //! - `ObjectOwnership`: per-object ownership family constants projected from
 //!   `Common::ObjectOwnership::Table` by `Maintain Codegen ObjectOwnership`.
 //! - `TerminalRegistry`: shell, profile, OSC, environment, PTY and persistence
-//!   constants projected from `Common::Terminal::Table` by
-//!   `Maintain Codegen TerminalRegistry` and mirrored by
+//!   constants projected from `Common::Terminal::Table` by `Maintain Codegen
+//!   TerminalRegistry` and mirrored by
 //!   `Element/Common/TypeScript/Generated/TerminalRegistry.ts`.
+//! - `ValueConverters`: upstream wire value converters (`Position`, `Range`,
+//!   `Location`, `TextEdit`, `Diagnostic`, `MarkdownString`, `NotebookRange`,
+//!   debug `Thread` and `StackFrame`) projected from
+//!   `Common::Value::Converter::Table` by `Maintain Codegen ValueConverters`
+//!   and mirrored by `Element/Common/TypeScript/Generated/ValueConverters.ts`.
 //! - `IdentifierVocabulary`: the folded compile-time `LanguageID` enum, the
 //!   typed `Vocabulary` enum and the re-exported `Entry`/`View` BTreeMap read
 //!   model over the store-backed VS Code identifier rows in
@@ -35,6 +40,10 @@
 //!   `Maintain.Codegen.DTO` (`dto/3`). Mountain/Vine producers construct these
 //!   Rust structs directly; Sky consumers decode the matching TypeScript
 //!   codecs.
+//! - `TransportPolicy`: the carrier, envelope-field, coalescing, channel and
+//!   limit policy projected from `Common::Transport::Policy` and the Common IPC
+//!   channel registry by Common's build script, mirrored by
+//!   `Element/Common/TypeScript/Generated/TransportPolicy.ts`.
 //!
 //! ## Limits
 //!
@@ -52,6 +61,8 @@ pub mod ObjectOwnership;
 
 pub mod TerminalRegistry;
 
+pub mod ValueConverters;
+
 pub mod IdentifierVocabulary;
 
 pub mod ContextKey;
@@ -66,3 +77,5 @@ pub mod ServiceRegistry;
 pub mod NLS;
 
 pub mod Contract;
+
+pub mod TransportPolicy;

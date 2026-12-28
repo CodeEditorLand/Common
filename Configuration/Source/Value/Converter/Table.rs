@@ -386,17 +386,9 @@ pub const Rows:&[Row::Struct] = &[
 				Transform:Transform::Identity,
 				Wire_Transform:Transform::Identity,
 			},
-			Field {
-				Upstream:"uris",
-				Wire:"uris",
-				DTO:"URIs",
-				Kind:Kind::OptionalRecord,
-				Transform:Transform::Identity,
-				Wire_Transform:Transform::Identity,
-			},
 		],
 
-		Defaults:&[],
+		Defaults:&[("URIs", "uris", "None")],
 	},
 	Row::Struct {
 		Family:"NotebookRange",

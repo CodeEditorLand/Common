@@ -26,6 +26,14 @@
 //!   `TypeScript/Generated/ProviderRegistration/ProviderRegistration.ts`) with
 //!   `rerun-if-changed` on the table and write-if-changed so unchanged inputs
 //!   stay cached. An invalid table fails this build.
+//! - Validates the one authored transport policy in
+//!   `Configuration/Source/Communication/Transport/Policy.rs`, projects one
+//!   channel policy row per wire in
+//!   `Configuration/Source/Workbench/IPC/Channel.rs`, then emits the generated
+//!   typed Rust and TypeScript projections
+//!   (`Configuration/Source/Generated/TransportPolicy.rs` and
+//!   `TypeScript/Generated/TransportPolicy.ts`) with `rerun-if-changed` on both
+//!   sources and write-if-changed so unchanged inputs stay cached.
 //! - Refuses an unreadable manifest or an identity capture failure (mechanism:
 //!   `Result` propagated with `?`).
 //!
@@ -80,6 +88,18 @@ const GeneratedProviderRegistrationRust:&str =
 const GeneratedProviderRegistrationTypeScript:&str =
 	"TypeScript/Generated/ProviderRegistration/ProviderRegistration.ts";
 
+const TransportPolicySource:&str =
+	"Configuration/Source/Communication/Transport/Policy.rs";
+
+const ChannelRegistrySource:&str =
+	"Configuration/Source/Workbench/IPC/Channel.rs";
+
+const GeneratedTransportPolicyRust:&str =
+	"Configuration/Source/Generated/TransportPolicy.rs";
+
+const GeneratedTransportPolicyTypeScript:&str =
+	"TypeScript/Generated/TransportPolicy.ts";
+
 fn main() -> Result<(), Box<dyn std::error::Error>> {
 	Identity::Emit::Standard::Fn()?;
 
@@ -88,6 +108,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 	EmitTelemetrySchema()?;
 
 	EmitProviderRegistration()?;
+
+	EmitTransportPolicy()?;
 
 	Ok(())
 }
@@ -147,6 +169,92 @@ fn EmitProviderRegistration() -> Result<(), Box<dyn std::error::Error>> {
 	Ok(())
 }
 
+fn EmitTransportPolicy() -> Result<(), Box<dyn std::error::Error>> {
+	println!("cargo:rerun-if-changed={TransportPolicySource}");
+
+	println!("cargo:rerun-if-changed={ChannelRegistrySource}");
+
+	TransportPolicy::Validate().map_err(|Reason| {
+		std::io::Error::new(std::io::ErrorKind::InvalidData, Reason)
+	})?;
+
+	let Wires = ReadChannelWires()?;
+
+	TransportPolicy::Validate_Wires(&Wires).map_err(|Reason| {
+		std::io::Error::new(std::io::ErrorKind::InvalidData, Reason)
+	})?;
+
+	EmitProjection(
+		GeneratedTransportPolicyRust,
+		&TransportPolicy::Render_Rust(&Wires),
+	)?;
+
+	EmitProjection(
+		GeneratedTransportPolicyTypeScript,
+		&TransportPolicy::Render_TypeScript(&Wires),
+	)?;
+
+	Ok(())
+}
+
+fn ReadChannelWires() -> Result<Vec<String>, Box<dyn std::error::Error>> {
+	let Text = std::fs::read_to_string(ChannelRegistrySource)?;
+
+	let mut Wires = Vec::new();
+
+	let mut Inside = false;
+
+	for Line in Text.lines() {
+		let Trimmed = Line.trim();
+
+		if !Inside {
+			if Trimmed == "DefineChannels! {" {
+				Inside = true;
+			}
+
+			continue;
+		}
+
+		if Line.starts_with('}') {
+			break;
+		}
+
+		if Trimmed.is_empty() || Trimmed.starts_with("//") {
+			continue;
+		}
+
+		let Some((_, Right)) = Trimmed.split_once("=>") else {
+			continue;
+		};
+
+		let Literal = Right.trim().trim_end_matches(',').trim();
+
+		let Some(Wire) =
+			Literal.strip_prefix('"').and_then(|Each| Each.strip_suffix('"'))
+		else {
+			return Err(std::io::Error::new(
+				std::io::ErrorKind::InvalidData,
+				format!(
+					"transport policy: malformed channel wire row `{Trimmed}`"
+				),
+			)
+			.into());
+		};
+
+		Wires.push(Wire.to_string());
+	}
+
+	if Wires.is_empty() {
+		return Err(std::io::Error::new(
+			std::io::ErrorKind::InvalidData,
+			"transport policy: no channel wires were read",
+		)
+		.into());
+	}
+
+	Ok(Wires)
+}
+
 #[path = "../../../Substrate/Hosted/Source/ErrorTaxonomy.rs"]
 mod ErrorTaxonomy;
 
@@ -155,3 +263,6 @@ mod TelemetrySchema;
 
 #[path = "Source/Provider/Registration.rs"]
 mod ProviderRegistration;
+
+#[path = "Source/Communication/Transport/Policy.rs"]
+mod TransportPolicy;

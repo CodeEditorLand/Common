@@ -6,26 +6,24 @@
 //!   diagnostics, decorations, source control management, quick diff, tests,
 //!   debug, webviews, terminals, tasks, comments, notebooks, chat).
 //! - `Key_Kind`: `Handle`, `Identifier` or `Selector`.
-//! - `Rows`: one authored row per family naming its canonical `Name`, key
-//!   kind, whether the registration carries a document selector, the owning
-//!   Element state (`Owner`), the state map it is stored in (`Storage`) and
-//!   its `Docs`.
+//! - `Rows`: one authored row per family naming its canonical `Name`, key kind,
+//!   whether the registration carries a document selector, the owning Element
+//!   state (`Owner`), the state map it is stored in (`Storage`) and its `Docs`.
 //! - `Validate`: refuses a missing/duplicate family or name, empty owner,
 //!   storage or docs, and a selector flag on a selector-keyed family.
 //! - `Render_Rust` and `Render_TypeScript`: pure functions of `Rows`; Common's
 //!   build script validates the table, writes both checked-in projections and
 //!   reruns when this file changes.
 //! - Both projections expose the same family names, key kinds, canonical key
-//!   text (`handle:<n>`, `identifier:<text>`, `selector:<text>`), refusal
-//!   codes and duplicate/replace/unregister/release semantics.
+//!   text (`handle:<n>`, `identifier:<text>`, `selector:<text>`), refusal codes
+//!   and duplicate/replace/unregister/release semantics.
 //!
 //! ## Limits
 //!
 //! - Pure `std` only: no I/O, no clock, no serialization crate; the build
 //!   script owns writing the rendered files.
-//! - The broker stores ownership identity, not the provider payload; the
-//!   owning state map named by `Storage` keeps the payload keyed by the same
-//!   key.
+//! - The broker stores ownership identity, not the provider payload; the owning
+//!   state map named by `Storage` keeps the payload keyed by the same key.
 
 /// Schema identifier stamped into both projections.
 pub const Schema:&str = "Land.ProviderRegistration/1";
@@ -117,10 +115,7 @@ impl Family {
 
 	/// Parses the canonical family name.
 	pub fn From_Str(Text:&str) -> Option<Self> {
-		Self::All
-			.iter()
-			.copied()
-			.find(|Each| Each.As_Str() == Text)
+		Self::All.iter().copied().find(|Each| Each.As_Str() == Text)
 	}
 
 	/// The family's authored row.
@@ -512,8 +507,7 @@ pub enum Family {\n",
 	for Row in Rows {
 		Out.push_str(&format!(
 			"\t\t\tFamily::{:?} => {:?},\n\n",
-			Row.Family,
-			Row.Name
+			Row.Family, Row.Name
 		));
 	}
 
@@ -635,17 +629,20 @@ impl Provider_Registration {\n\
 		let Symbol = Symbol(Row.Family);
 
 		let (Parameter, Value) = match Row.Key_Kind {
-			Key_Kind::Handle => ("Handle:u64", "Key::Handle(Handle)".to_string()),
+			Key_Kind::Handle => {
+				("Handle:u64", "Key::Handle(Handle)".to_string())
+			},
 
-			Key_Kind::Identifier => (
-				"ID:&str",
-				"Key::Identifier(ID.to_string())".to_string(),
-			),
+			Key_Kind::Identifier => {
+				("ID:&str", "Key::Identifier(ID.to_string())".to_string())
+			},
 
-			Key_Kind::Selector => (
-				"Selector:&str",
-				"Key::Selector(Selector.to_string())".to_string(),
-			),
+			Key_Kind::Selector => {
+				(
+					"Selector:&str",
+					"Key::Selector(Selector.to_string())".to_string(),
+				)
+			},
 		};
 
 		Out.push_str(&format!(
@@ -707,8 +704,7 @@ pub fn Render_TypeScript() -> String {
 	Out.push_str(&format!(
 		"export const ProviderRegistrationSchema = {:?};\n\n\
 export const ProviderRegistrationVersion = {:?};\n\n",
-		Schema,
-		Version
+		Schema, Version
 	));
 
 	Out.push_str("export type ProviderRegistrationFamily =\n");
@@ -1046,22 +1042,28 @@ export class ProviderRegistrationBroker {\n\
 		let Symbol = Symbol(Row.Family);
 
 		let (Parameter, Value) = match Row.Key_Kind {
-			Key_Kind::Handle => (
-				"Handle: number",
-				format!(
-					"ProviderRegistrationKeyText(\"handle\", Handle)"
-				),
-			),
+			Key_Kind::Handle => {
+				(
+					"Handle: number",
+					format!("ProviderRegistrationKeyText(\"handle\", Handle)"),
+				)
+			},
 
-			Key_Kind::Identifier => (
-				"ID: string",
-				"ProviderRegistrationKeyText(\"identifier\", ID)".to_string(),
-			),
+			Key_Kind::Identifier => {
+				(
+					"ID: string",
+					"ProviderRegistrationKeyText(\"identifier\", ID)"
+						.to_string(),
+				)
+			},
 
-			Key_Kind::Selector => (
-				"Selector: string",
-				"ProviderRegistrationKeyText(\"selector\", Selector)".to_string(),
-			),
+			Key_Kind::Selector => {
+				(
+					"Selector: string",
+					"ProviderRegistrationKeyText(\"selector\", Selector)"
+						.to_string(),
+				)
+			},
 		};
 
 		Out.push_str(&format!(

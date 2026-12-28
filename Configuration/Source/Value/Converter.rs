@@ -18,16 +18,22 @@
 //!   existence and DTO field existence are checked by the generator against
 //!   the pinned upstream sources and the derived DTO project.
 
+#[path = "Converter/Field.rs"]
 pub mod Field;
 
+#[path = "Converter/Kind.rs"]
 pub mod Kind;
 
+#[path = "Converter/Row.rs"]
 pub mod Row;
 
+#[path = "Converter/Table.rs"]
 pub mod Table;
 
+#[path = "Converter/Transform.rs"]
 pub mod Transform;
 
+#[path = "Converter/Validate.rs"]
 pub mod Validate;
 
 /// One resolved converter row by family name.

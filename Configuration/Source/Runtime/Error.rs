@@ -333,6 +333,83 @@ pub mod Common {
 		}
 	}
 
+	/// Converts one typed file-operation error from `Hosted::File::Port` into
+	/// the application error enum while preserving the stable taxonomy code.
+	impl From<Hosted::File::Port::Error::Enum> for Enum {
+		fn from(Error:Hosted::File::Port::Error::Enum) -> Self {
+			use Hosted::File::Port::Error::Enum as Port_Error;
+
+			match Error {
+				Port_Error::Not_Found(Path) => Enum::FileSystemNotFound(Path),
+
+				Port_Error::Permission_Denied { Path, Reason } => {
+					Enum::FileSystemPermissionDenied { Path, Reason }
+				},
+
+				Port_Error::Already_Exists(Path) => {
+					Enum::FileSystemFileExists(Path)
+				},
+
+				Port_Error::Not_A_Directory(Path) => {
+					Enum::FileSystemNotADirectory(Path)
+				},
+
+				Port_Error::Is_A_Directory(Path) => {
+					Enum::FileSystemIsADirectory(Path)
+				},
+
+				Port_Error::IO { Path, Description } => {
+					Enum::FileSystemIO { Path, Description }
+				},
+
+				Port_Error::Invalid_Path { Path, Reason } => {
+					Enum::InvalidArgument {
+						ArgumentName:"Path".to_string(),
+
+						Reason:format!(
+							"Invalid path '{}': {}",
+							Path.display(),
+							Reason
+						),
+					}
+				},
+
+				Port_Error::Not_Supported { Operation, Reason } => {
+					Enum::FeatureNotAvailable {
+						FeatureName:format!(
+							"{}: {}",
+							Operation.As_Str(),
+							Reason
+						),
+					}
+				},
+
+				Port_Error::Remote {
+					Operation,
+					Description,
+				} => Enum::IPCError {
+					Description:format!(
+						"Remote operation '{}' failed: {}",
+						Operation.As_Str(),
+						Description
+					),
+				},
+
+				Port_Error::Unexpected_Response {
+					Operation,
+					Expected,
+				} => Enum::Unknown {
+					Description:format!(
+						"Operation '{}' returned an unexpected response; \
+						 expected {}",
+						Operation.As_Str(),
+						Expected
+					),
+				},
+			}
+		}
+	}
+
 	/// Converts a `serde_json::Error` into an `Enum::SerializationError`.
 	impl From<serde_json::Error> for Enum {
 		fn from(SerdeError:serde_json::Error) -> Self {

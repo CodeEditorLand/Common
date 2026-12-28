@@ -33,6 +33,9 @@
  * - `SetDiagnosticSink(<Sink> | undefined)`: replaces the output sink; the
  *   default sink renders human-readable text to `console.warn`/`info`/`debug`
  *   by severity.
+ * - `RecordDiagnosticDefault(<Code>[, <Fields>[, <Correlation>]])` records the
+ *   same record with the message rendered from the code's generated default
+ *   template in `DiagnosticMessageCatalog`.
  *
  * ## Limits
  *
@@ -52,6 +55,7 @@ import { SystemClock, type Clock } from "./Clock.js";
 
 import {
 	DiagnosticEventRegistry,
+	RenderDiagnosticMessage,
 	type DiagnosticEventCode,
 	type DiagnosticEventDefinition,
 	type DiagnosticSeverity,
@@ -404,6 +408,37 @@ const RecordDiagnostic = (
 };
 
 export default RecordDiagnostic;
+
+/** Record one structured diagnostic event using the code's generated default message template. */
+export const RecordDiagnosticDefault = (
+	Code: DiagnosticEventCode,
+
+	Fields?: DiagnosticFieldMap,
+
+	Correlation?: DiagnosticCorrelation,
+): DiagnosticRecord => {
+	const Values: Record<string, string | number | boolean> = {};
+
+	for (const Key of Object.keys(Fields ?? {}).sort()) {
+		const Value = Fields?.[Key];
+
+		if (
+			Value !== undefined &&
+			(typeof Value === "string" ||
+				(typeof Value === "number" && Number.isFinite(Value)) ||
+				typeof Value === "boolean")
+		) {
+			Values[Key] = Value;
+		}
+	}
+
+	return RecordDiagnostic(
+		Code,
+		RenderDiagnosticMessage(Code, Values),
+		Fields,
+		Correlation,
+	);
+};
 
 /** Run `Action` with the ambient correlation extended by `Correlation`. */
 export const WithDiagnosticCorrelation = <Result>(

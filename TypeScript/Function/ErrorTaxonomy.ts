@@ -157,9 +157,13 @@ export function ResolveErrorCode(Code: string): ErrorDescriptor {
 	return FindError(Code) ?? UnknownDescriptor;
 }
 
-export function RenderErrorMessage(CodeOrDescriptor: ErrorCode | ErrorDescriptor, Values: Readonly<Record<string, string | number>> = {}): string {
-	const Template = typeof CodeOrDescriptor === "string" ? ResolveErrorCode(CodeOrDescriptor).messageTemplate : CodeOrDescriptor.messageTemplate;
+export function RenderMessageTemplate(Template: string, Values: Readonly<Record<string, string | number | boolean>> = {}): string {
 	return Template.replace(/\{([A-Za-z0-9_]+)\}/g, (Whole: string, Name: string): string => (Object.hasOwn(Values, Name) ? String(Values[Name]) : Whole));
+}
+
+export function RenderErrorMessage(CodeOrDescriptor: ErrorCode | ErrorDescriptor, Values: Readonly<Record<string, string | number | boolean>> = {}): string {
+	const Template = typeof CodeOrDescriptor === "string" ? ResolveErrorCode(CodeOrDescriptor).messageTemplate : CodeOrDescriptor.messageTemplate;
+	return RenderMessageTemplate(Template, Values);
 }
 
 const GRPCFallbacks: Readonly<Record<number, ErrorCode>> = {
@@ -404,4 +408,85 @@ export function ParseWireError(Value: unknown): ErrorWire {
 		}
 	}
 	return SerializeError(Value, UnknownErrorCode);
+}
+
+export type ErrorFieldKind = "string" | "integer" | "boolean";
+
+export interface ErrorCatalogFieldDescriptor {
+	readonly Name: string;
+	readonly Kind: ErrorFieldKind;
+	readonly Required: boolean;
+}
+
+export interface ErrorCatalogRow {
+	readonly Code: string;
+	readonly Variant: string;
+	readonly Family: "error";
+	readonly Severity: ErrorSeverity;
+	readonly DefaultTemplate: string;
+	readonly Fields: readonly ErrorCatalogFieldDescriptor[];
+	readonly NLSKey: string;
+	readonly Telemetry: {
+		readonly Event: string;
+		readonly Tag: string;
+		readonly TagProperty: "error_tag";
+		readonly MessageProperty: "error_message";
+	};
+	readonly Log: {
+		readonly Event: string;
+		readonly Level: ErrorSeverity;
+		readonly Tag: string;
+	};
+}
+
+export function MessageLogTag(Code: string): string {
+	const Parts = Code.split(".");
+	if (Code.startsWith("mountain.")) return Parts[1] ?? "mountain";
+	return Parts[0] ?? "error";
+}
+
+export function TemplateFieldDescriptors(Template: string): readonly ErrorCatalogFieldDescriptor[] {
+	const Names: string[] = [];
+	for (const Match of Template.matchAll(/\{([A-Za-z0-9_]+)\}/g)) {
+		const Name = Match[1];
+		if (Name !== undefined && !Names.includes(Name)) Names.push(Name);
+	}
+	return Names.map((Name): ErrorCatalogFieldDescriptor => ({ Name, Kind: "string", Required: true }));
+}
+
+export function BuildErrorMessageCatalog(): readonly ErrorCatalogRow[] {
+	return ErrorCodes.map((Code: ErrorCode): ErrorCatalogRow => {
+		const Descriptor = ErrorTaxonomy[Code];
+		const Event = Descriptor.severity === "warn" || Descriptor.severity === "error" ? "land:{tier}:error" : "";
+		return {
+			Code: Descriptor.code,
+			Variant: Descriptor.variant,
+			Family: "error",
+			Severity: Descriptor.severity,
+			DefaultTemplate: Descriptor.messageTemplate,
+			Fields: TemplateFieldDescriptors(Descriptor.messageTemplate),
+			NLSKey: `error.${Descriptor.code}`,
+			Telemetry: { Event, Tag: Descriptor.code, TagProperty: "error_tag", MessageProperty: "error_message" },
+			Log: { Event: Descriptor.code, Level: Descriptor.severity, Tag: MessageLogTag(Descriptor.code) },
+		};
+	});
+}
+
+export function RenderDefaultErrorMessage(CodeOrDescriptor: ErrorCode | ErrorDescriptor, Values: Readonly<Record<string, string | number | boolean>> = {}): string {
+	return RenderErrorMessage(CodeOrDescriptor, Values);
+}
+
+export function ErrorNLSKey(Code: ErrorCode): string {
+	return `error.${Code}`;
+}
+
+export function ProjectErrorTelemetry(Code: ErrorCode, Message: string): { readonly event: string; readonly error_tag: string; readonly error_message: string } | undefined {
+	const Descriptor = ErrorTaxonomy[Code];
+	if (Descriptor.severity !== "warn" && Descriptor.severity !== "error") return undefined;
+	return { event: "land:{tier}:error", error_tag: Descriptor.code, error_message: Message };
+}
+
+export function ProjectErrorLog(Code: ErrorCode): { readonly Event: string; readonly Level: ErrorSeverity; readonly Tag: string } {
+	const Descriptor = ErrorTaxonomy[Code];
+	return { Event: Descriptor.code, Level: Descriptor.severity, Tag: MessageLogTag(Descriptor.code) };
 }

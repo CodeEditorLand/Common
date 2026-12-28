@@ -419,3 +419,67 @@ use std::path::PathBuf;
 use Hosted::ErrorTaxonomy::{Category, Entry, Severity};
 
 use crate::Error::Common::Enum;
+
+impl Code {
+	/// Stable NLS key for the default message template.
+	pub fn NLS_Key(self) -> String {
+		Hosted::ErrorTaxonomy::NLS_Key(self.As_Str())
+	}
+
+	/// Default message template for this code.
+	pub fn Default_Template(self) -> &'static str {
+		self.Entry().Message
+	}
+
+	/// Declared field names of the default template, in first-seen order.
+	pub fn Fields(self) -> Vec<&'static str> {
+		Hosted::ErrorTaxonomy::Field_Names(self.Entry())
+	}
+
+	/// Render the default message template with `{Placeholder}` values; unknown placeholders stay verbatim.
+	pub fn Render_Default(self, Values: &[(&str, &str)]) -> String {
+		Hosted::ErrorTaxonomy::Render_Message(self.Entry(), Values)
+	}
+
+	/// Telemetry event template for this code; empty when it is not telemetry-emitted.
+	pub fn Telemetry_Event(self) -> &'static str {
+		Hosted::ErrorTaxonomy::Telemetry_Event(self.Severity())
+	}
+
+	/// Structured log projection tag for this code.
+	pub fn Log_Tag(self) -> &'static str {
+		Hosted::ErrorTaxonomy::Log_Tag(self.As_Str())
+	}
+}
+
+#[cfg(test)]
+mod Message_Catalog_Test {
+	use super::*;
+
+	#[test]
+	fn Formatter_Accessors_Read_The_One_Taxonomy() {
+		assert_eq!(
+			Code::FileSystemNotFound.NLS_Key(),
+			"error.common.filesystem.not-found"
+		);
+
+		assert_eq!(
+			Code::FileSystemNotFound.Default_Template(),
+			"Resource not found: {Path}"
+		);
+
+		assert_eq!(
+			Code::FileSystemNotFound.Render_Default(&[("Path", "/tmp/a")]),
+			"Resource not found: /tmp/a"
+		);
+
+		assert_eq!(
+			Code::FileSystemNotFound.Telemetry_Event(),
+			"land:{tier}:error"
+		);
+
+		assert_eq!(Code::FileSystemNotFound.Log_Tag(), "common");
+
+		assert_eq!(Code::FileSystemIO.Fields(), vec!["Path", "Description"]);
+	}
+}

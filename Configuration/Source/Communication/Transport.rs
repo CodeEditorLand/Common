@@ -27,6 +27,10 @@ pub mod Selection;
 /// request correlation and timestamp helpers
 pub mod Time;
 
+/// the one authored transport envelope, framing, correlation, cancellation,
+/// error, backpressure and coalescing policy
+pub mod Policy;
+
 pub use Message::{Config, Context, Error, Request, Response, Type};
 pub use Contract::{CircuitBreaker, Manifest, Retry, Strategy};
 pub use Selection::{Environment, Registry, Selector};
