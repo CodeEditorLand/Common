@@ -43,6 +43,7 @@ export default (Text: string): Uint8Array | undefined => {
 		try {
 			return new Uint8Array(NodeBuffer.from(Padded, "base64"));
 		} catch {
+			/* swallow-policy: justified expected decoder failure; caller falls back */
 			return undefined;
 		}
 	}
@@ -61,6 +62,7 @@ export default (Text: string): Uint8Array | undefined => {
 
 			return Decoded;
 		} catch {
+			/* swallow-policy: justified expected decoder failure; caller falls back */
 			return undefined;
 		}
 	}

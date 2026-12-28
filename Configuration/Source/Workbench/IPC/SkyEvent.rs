@@ -191,7 +191,14 @@ DefineSkyEvents! {
 	InputBoxShow                                  => "sky://input-box/show",
 
 	// --- Language ---
+	// Fired by Mountain's Cocoon GenericRequest language round-trips; Sky's
+	// `MainThreadLanguages` replies with `{ tokens, colorMap }` (compute) or
+	// `{ type, range }` (tokens at position).
+	LanguageComputeFullSyntaxHighlighting         => "sky://language/computeFullSyntaxHighlighting",
+
 	LanguageConfigure                             => "sky://language/configure",
+
+	LanguageTokensAtPosition                      => "sky://language/tokensAtPosition",
 
 	LanguagesSetDocumentLanguage                  => "sky://languages/setDocumentLanguage",
 
@@ -414,6 +421,28 @@ DefineSkyEvents! {
 	CommandRegister                               => "sky://command/register",
 
 	CommandsExecuted                              => "sky://commands/executed",
+
+	// --- Chat ---
+	// Fired by `MainThreadChat`'s CreateEffect mirror; consumed by Sky's
+	// `InstallChatAgents` bridge. Payloads: `{ handle, id, ... }` for agent
+	// events, `{ requestId, chunks }` for progress and `{ requestId, kind }`
+	// for anchor-resolve.
+	ChatAgentRegistered                           => "sky://chat/agent-registered",
+
+	ChatAgentUpdated                              => "sky://chat/agent-updated",
+
+	ChatAgentUnregistered                         => "sky://chat/agent-unregistered",
+
+	ChatAnchorResolve                             => "sky://chat/anchor-resolve",
+
+	ChatProgress                                  => "sky://chat/progress",
+
+	ChatProgressComplete                          => "sky://chat/progress-complete",
+
+	// --- Tunnel ---
+	// Fired by `MainThreadServices`' tunnel-provider effect when an extension
+	// tunnel provider appears or disappears. Payload: `{ active, features }`.
+	TunnelProviderChanged                         => "sky://tunnel/provider-changed",
 
 	// --- AI settings search ---
 	// Fired by `MainThreadLanguageModels` when an ext-host provider registers
@@ -781,28 +810,12 @@ mod Test {
 
 	/// Every concrete `sky://` wire a first-party Sky listener registers must
 	/// be in the registry. Dynamic templates, generated files and test
-	/// fixtures are skipped; the few provider-forwarded wires that are not
-	/// `SkyEvent` variants are declared in `OutsideTable` with their reason.
+	/// fixtures are skipped.
 	///
 	/// A standalone Common checkout has no Sky sibling: `NotEvaluated`, never
 	/// agreement.
 	#[test]
 	fn EverySkyListenerWireIsInTheRegistry() {
-		/// Wires Sky listens to that are deliberately not `SkyEvent` variants:
-		/// chat-agent and tunnel events are provider-forwarded, and the two
-		/// language tokens are optional capability probes.
-		const OutsideTable:&[&str] = &[
-			"sky://chat/agent-registered",
-			"sky://chat/agent-updated",
-			"sky://chat/agent-unregistered",
-			"sky://chat/anchor-resolve",
-			"sky://chat/progress",
-			"sky://chat/progress-complete",
-			"sky://language/computeFullSyntaxHighlighting",
-			"sky://language/tokensAtPosition",
-			"sky://tunnel/provider-changed",
-		];
-
 		let Root = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"))
 			.join("../Sky/Source");
 
@@ -815,7 +828,6 @@ mod Test {
 		let Known:std::collections::HashSet<String> = Enum::All()
 			.iter()
 			.map(|Variant| Variant.AsStr().to_string())
-			.chain(OutsideTable.iter().map(|Each| (*Each).to_string()))
 			.collect();
 
 		let mut Stack:Vec<std::path::PathBuf> = vec![Root];

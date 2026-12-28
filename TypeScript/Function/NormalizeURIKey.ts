@@ -126,6 +126,7 @@ const NormalizeURIKey = (Value: unknown): string | undefined => {
 				Parsed.hash.replace(/^#/, ""),
 			);
 		} catch {
+			/* swallow-policy: justified expected malformed URI fallback */
 			return undefined;
 		}
 	}

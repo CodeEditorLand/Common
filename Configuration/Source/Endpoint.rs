@@ -2,18 +2,22 @@
 //!
 //! ## Contract
 //!
-//! - `Row::Struct`: `Service`, `DefaultPort`, `EnvironmentOverride`, `Aliases`,
-//!   `Protocol` and `Owner` — the only declaration of a fixed loopback port.
+//! - `Row::Struct`: `Service`, `DefaultPort`, `Host`, `EnvironmentOverride`,
+//!   `Aliases`, `Protocol` and `Owner` — the only declaration of a fixed
+//!   loopback port.
 //! - `Table::Rows`: the authored rows for Mountain gRPC, Cocoon gRPC, Air gRPC,
-//!   the Mountain DebugREPL server, its functional-smoke probe default, the
-//!   WebView2 debug CDP listener and the Node inspector/CDP harness default.
+//!   Grove gRPC, the Mountain DebugREPL server, its functional-smoke probe
+//!   default, the WebView2 debug CDP listener and the Node inspector/CDP
+//!   harness default. `Common::Generated::Endpoint` projects each row to
+//!   `*_DefaultPort`, `*_DefaultHost`, `*_DefaultAddress` (`host:port`),
+//!   `*_LoopbackV6Address` (`[::1]:port`) and `*_EnvironmentOverride`.
 //! - `Validate::Fn(Rows) -> Result<(), Error>`: refuses empty fields, a port
 //!   outside `1..=65535`, a duplicate service, a duplicate default port
 //!   (duplicate binding) and a duplicate override/alias name.
 //! - `Resolve::Fn(Rows, Service, Lookup) -> Result<u16, Error>`: resolves the
 //!   environment override (or alias), refuses an unparseable or zero value, and
 //!   falls back to the row's default port when no override is set.
-//! - `MountainGRPC`, `CocoonGRPC`, `AirGRPC`, `MountainDebugREPL`,
+//! - `MountainGRPC`, `CocoonGRPC`, `AirGRPC`, `GroveGRPC`, `MountainDebugREPL`,
 //!   `MountainDebugREPLProbe`, `WebView2CDP` and `NodeInspectorCDP` name the
 //!   fixed services; dynamic ephemeral listeners (`0` = ephemeral) stay
 //!   runtime-resolved and are not constants here.

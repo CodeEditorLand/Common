@@ -40,7 +40,7 @@ export default (async (...[Key, Identifier, { get }, View]) => {
 			).toString(),
 		)[View];
 	} catch {
-		// Access failures are non-critical; swallow silently
+		// swallow-policy: justified non-critical access fallback
 	}
 }) satisfies Interface as Interface;
 

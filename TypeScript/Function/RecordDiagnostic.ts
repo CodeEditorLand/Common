@@ -247,7 +247,7 @@ const DefaultSink: DiagnosticSink = (Record) => {
 			console.debug(Line);
 		}
 	} catch {
-		// swallow-policy: the default console sink is best-effort; a missing console must not break the caller.
+		// swallow-policy: justified — the default console sink is best-effort; a missing console must not break the caller.
 	}
 };
 
@@ -317,7 +317,7 @@ const RecordDiagnostic = (
 	try {
 		Store.Sink(Record);
 	} catch {
-		// swallow-policy: a failing sink must not turn a diagnostic into a caller failure.
+		// swallow-policy: justified — a failing sink must not turn a diagnostic into a caller failure.
 	}
 
 	return Record;

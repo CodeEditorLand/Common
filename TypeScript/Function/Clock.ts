@@ -135,7 +135,7 @@ export const CreateSystemClock = (): Clock => {
 				return Performance.now() as number;
 			}
 		} catch {
-			/* no monotonic host clock */
+			/* swallow-policy: justified expected host without performance.now; falls back to Date.now */
 		}
 
 		return undefined;
@@ -464,7 +464,7 @@ export const Sleep = (
 				Signal.addEventListener("abort", OnAbort, { once: true });
 			}
 		} catch {
-			/* signal may not support listeners */
+			/* swallow-policy: justified expected signal without addEventListener support */
 		}
 
 		Timer = ScheduleTimeout(Clock, () => Finish("Elapsed"), DelayMs);
@@ -517,7 +517,7 @@ export const WithTimeout = <Value>(
 				Signal.addEventListener("abort", OnAbort, { once: true });
 			}
 		} catch {
-			/* signal may not support listeners */
+			/* swallow-policy: justified expected signal without addEventListener support */
 		}
 
 		if (Clock.SupportsTimers()) {

@@ -5,6 +5,10 @@
 //! - `DefineChannels!` expands the variant -> wire table into `Enum` and its
 //!   `Name`, `AsStr`, `All`, `Display` and `FromStr` implementations through
 //!   the shared `IPC::Wire::DefineWireEnum!` generator.
+//! - `DefineChannels!` also emits one Rust constant per wire in `Wire`
+//!   (`Wire::<Variant>: &'static str`) and `Enum::Wire()`, an exhaustive match
+//!   linking each variant to its generated constant, so a new table row cannot
+//!   omit its constant and a stale arm is a compile error.
 //! - `Enum::Priority(&self) -> Priority::Enum` maps a channel to its Echo
 //!   scheduler lane (`High` user action, `Low` background, `Normal` rest).
 //! - `Enum::All() -> &'static [Self]` returns the variants in declaration order
@@ -49,13 +53,34 @@ macro_rules! DefineChannels {
 
 			$($Variant => $Wire,)*
 		}
+
+		/// One generated Rust constant per IPC channel wire.
+		pub mod Wire {
+			$(
+				#[doc = concat!("`", $Wire, "`")]
+				pub const $Variant:&str = $Wire;
+			)*
+		}
+
+		impl Enum {
+			/// The generated `Wire` constant for this channel.
+			pub const fn Wire(&self) -> &'static str {
+				match self {
+					$(Self::$Variant => Wire::$Variant,)*
+				}
+			}
+		}
 	};
 }
 
 DefineChannels! {
 
 	// --- Cocoon bridge ---
+	CocoonExtensionActivated                     => "cocoon:extensionActivated",
+
 	CocoonExtensionHostMessage                    => "cocoon:extensionHostMessage",
+
+	CocoonExtensionHostReply                      => "cocoon:extensionHostReply",
 
 	CocoonNotify                                  => "cocoon:notify",
 

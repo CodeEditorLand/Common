@@ -28,6 +28,7 @@ export default (Value: unknown): string | undefined => {
 	try {
 		return JSON.stringify(Value);
 	} catch {
+		/* swallow-policy: justified expected non-serializable value fallback */
 		return undefined;
 	}
 };

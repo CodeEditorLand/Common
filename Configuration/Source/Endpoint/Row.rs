@@ -2,8 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Struct`: `Service` (stable identifier), `DefaultPort`, the primary
-//!   `EnvironmentOverride`, additional `Aliases`, `Protocol` and `Owner`.
+//! - `Struct`: `Service` (stable identifier), `DefaultPort`, the default
+//!   loopback `Host`, the primary `EnvironmentOverride`, additional `Aliases`,
+//!   `Protocol` and `Owner`.
 //!
 //! ## Limits
 //!
@@ -17,6 +18,9 @@ pub struct Row {
 
 	/// Default loopback port (`1..=65535`).
 	pub DefaultPort:u16,
+
+	/// Default loopback host (`127.0.0.1` or `[::1]`).
+	pub Host:&'static str,
 
 	/// Primary environment variable overriding the port.
 	pub EnvironmentOverride:&'static str,

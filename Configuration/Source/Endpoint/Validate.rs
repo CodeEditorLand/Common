@@ -3,9 +3,9 @@
 //! ## Contract
 //!
 //! - `Fn(Rows) -> Result<(), Error>`: checks every row has non-empty `Service`,
-//!   `EnvironmentOverride`, `Protocol` and `Owner`, a default port above zero,
-//!   and that services, default ports and environment names (override plus
-//!   aliases) are each unique across the table.
+//!   `Host`, `EnvironmentOverride`, `Protocol` and `Owner`, a default port
+//!   above zero, and that services, default ports and environment names
+//!   (override plus aliases) are each unique across the table.
 //!
 //! ## Limits
 //!
@@ -26,6 +26,7 @@ pub fn Fn(Rows:&[Row]) -> Result<(), Error> {
 	for Each in Rows {
 		for (Name, Value) in [
 			("Service", Each.Service),
+			("Host", Each.Host),
 			("EnvironmentOverride", Each.EnvironmentOverride),
 			("Protocol", Each.Protocol),
 			("Owner", Each.Owner),

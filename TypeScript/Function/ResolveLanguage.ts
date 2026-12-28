@@ -97,7 +97,9 @@ export const ResolveLanguage = (
 
 				if (NonEmpty(Value)) return NormalizeLanguage(Value);
 			}
-		} catch {}
+		} catch {
+			/* swallow-policy: justified expected invalid NLS JSON fallback */
+		}
 	}
 
 	for (const Key of [
