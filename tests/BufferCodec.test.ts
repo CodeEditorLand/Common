@@ -52,9 +52,7 @@ describe("DecodeBase64", () => {
 
 		expect(Array.from(DecodeBase64("aGVsbG8")!)).toEqual(HelloBytes);
 
-		expect(Array.from(DecodeBase64("aGVs\r\nbG8=")!)).toEqual(
-			HelloBytes,
-		);
+		expect(Array.from(DecodeBase64("aGVs\r\nbG8=")!)).toEqual(HelloBytes);
 
 		expect(Array.from(DecodeBase64("AA==")!)).toEqual([0]);
 
@@ -120,9 +118,7 @@ describe("EncodeBytesBase64", () => {
 
 		const View = All.subarray(10, 20);
 
-		const ExpectedView = Buffer.from(All.slice(10, 20)).toString(
-			"base64",
-		);
+		const ExpectedView = Buffer.from(All.slice(10, 20)).toString("base64");
 
 		expect(EncodeBytesBase64(All)).toBe(ExpectedAll);
 
@@ -142,6 +138,7 @@ describe("EncodeBytesBase64", () => {
 	it("chunks large inputs on the btoa path", () => {
 		const Large = Uint8Array.from(
 			{ length: 20000 },
+
 			(_, Index) => Index & 0xff,
 		);
 
@@ -201,28 +198,22 @@ describe("BufferBytes", () => {
 			104, 105,
 		]);
 
-		expect(Array.from(BufferBytes({ data: "aGk=" })!)).toEqual([
-			104, 105,
-		]);
+		expect(Array.from(BufferBytes({ data: "aGk=" })!)).toEqual([104, 105]);
 
 		expect(Array.from(BufferBytes({ data: new Uint8Array([6]) })!)).toEqual(
 			[6],
 		);
 
-		expect(Array.from(BufferBytes({ bytes: "aGk=" })!)).toEqual([
-			104, 105,
-		]);
+		expect(Array.from(BufferBytes({ bytes: "aGk=" })!)).toEqual([104, 105]);
 
 		expect(Array.from(BufferBytes({ bytes: [7, 8] })!)).toEqual([7, 8]);
 
-		expect(
-			Array.from(BufferBytes({ buffer: { buffer: [9] } })!),
-		).toEqual([9]);
+		expect(Array.from(BufferBytes({ buffer: { buffer: [9] } })!)).toEqual([
+			9,
+		]);
 
 		expect(
-			Array.from(
-				BufferBytes({ buffer: "invalid!", base64: "aGk=" })!,
-			),
+			Array.from(BufferBytes({ base64: "aGk=", buffer: "invalid!" })!),
 		).toEqual([104, 105]);
 
 		expect(BufferBytes({})).toBeUndefined();

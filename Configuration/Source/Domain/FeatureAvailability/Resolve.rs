@@ -10,12 +10,11 @@
 //!   - a disabled feature or a declared `Unavailable` state resolves
 //!     `Unavailable`;
 //!   - a compiled `ReactorFeature` resolves `Reactor` (the reactor slice is
-//!     active even when a non-reactor profile snapshot declared another
-//!     state);
-//!   - a declared `Reactor` whose gate is not compiled resolves `Degraded`
-//!     when the non-reactor path is present (`NonReactorFeature` empty or
-//!     compiled) and `Unavailable` otherwise, setting `Degraded` so callers
-//!     emit a fallback/degradation counter and warning;
+//!     active even when a non-reactor profile snapshot declared another state);
+//!   - a declared `Reactor` whose gate is not compiled resolves `Degraded` when
+//!     the non-reactor path is present (`NonReactorFeature` empty or compiled)
+//!     and `Unavailable` otherwise, setting `Degraded` so callers emit a
+//!     fallback/degradation counter and warning;
 //!   - any other declared state is kept when its non-reactor gate is empty or
 //!     compiled, and resolves `Unavailable` when that gate is absent.
 //! - An empty gate name means "no gate": `ReactorFeature == ""` is never
@@ -53,12 +52,17 @@ pub struct Resolution {
 /// and compiled Cargo gates.
 pub fn Fn(
 	Declared:Availability,
+
 	Enabled:bool,
+
 	ReactorFeature:&str,
+
 	NonReactorFeature:&str,
+
 	Compiled:&dyn Fn(&str) -> bool,
 ) -> Resolution {
-	let ReactorCompiled = !ReactorFeature.is_empty() && Compiled(ReactorFeature);
+	let ReactorCompiled =
+		!ReactorFeature.is_empty() && Compiled(ReactorFeature);
 
 	let NonReactorCompiled =
 		NonReactorFeature.is_empty() || Compiled(NonReactorFeature);
@@ -66,9 +70,13 @@ pub fn Fn(
 	if !Enabled || Declared == Availability::Unavailable {
 		return Resolution {
 			State:Availability::Unavailable,
+
 			Declared,
+
 			ReactorCompiled,
+
 			NonReactorCompiled,
+
 			Degraded:false,
 		};
 	}
@@ -76,9 +84,13 @@ pub fn Fn(
 	if ReactorCompiled {
 		return Resolution {
 			State:Availability::Reactor,
+
 			Declared,
+
 			ReactorCompiled,
+
 			NonReactorCompiled,
+
 			Degraded:false,
 		};
 	}
@@ -92,9 +104,13 @@ pub fn Fn(
 
 		return Resolution {
 			State,
+
 			Declared,
+
 			ReactorCompiled,
+
 			NonReactorCompiled,
+
 			Degraded:State == Availability::Degraded,
 		};
 	}
@@ -102,18 +118,26 @@ pub fn Fn(
 	if !NonReactorCompiled {
 		return Resolution {
 			State:Availability::Unavailable,
+
 			Declared,
+
 			ReactorCompiled,
+
 			NonReactorCompiled,
+
 			Degraded:false,
 		};
 	}
 
 	Resolution {
 		State:Declared,
+
 		Declared,
+
 		ReactorCompiled,
+
 		NonReactorCompiled,
+
 		Degraded:false,
 	}
 }

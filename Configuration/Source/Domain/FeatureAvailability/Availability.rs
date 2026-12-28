@@ -3,8 +3,8 @@
 //! ## Contract
 //!
 //! - The enum has exactly the nine canonical states shared with Maintain's
-//!   `FeatureCore::Model::Availability`: `Native`, `Reactor`, `Legacy`,
-//!   `Echo`, `UpstreamShim`, `Extension`, `Cocoon`, `Unavailable`, `Degraded`.
+//!   `FeatureCore::Model::Availability`: `Native`, `Reactor`, `Legacy`, `Echo`,
+//!   `UpstreamShim`, `Extension`, `Cocoon`, `Unavailable`, `Degraded`.
 //! - `Key()` returns the canonical spelling used in generated tables, JSON
 //!   artifacts and diagnostics; `Parse` accepts exactly those spellings and
 //!   returns `None` for anything else.
@@ -13,8 +13,8 @@
 //!
 //! ## Limits
 //!
-//! - No serialization framework dependency: callers render `Key()` into JSON
-//!   or generated Rust string tables.
+//! - No serialization framework dependency: callers render `Key()` into JSON or
+//!   generated Rust string tables.
 
 /// Runtime availability state for one feature or capability.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
@@ -86,10 +86,7 @@ impl Availability {
 
 	/// Parses a canonical key; an unknown key returns `None`.
 	pub fn Parse(Value:&str) -> Option<Availability> {
-		Availability::ALL
-			.iter()
-			.copied()
-			.find(|Each| Each.Key() == Value)
+		Availability::ALL.iter().copied().find(|Each| Each.Key() == Value)
 	}
 
 	/// Whether this state is an explicit degraded fallback.

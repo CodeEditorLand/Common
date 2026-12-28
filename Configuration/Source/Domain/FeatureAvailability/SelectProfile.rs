@@ -2,15 +2,15 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(Candidates, Compiled, Flavor)` returns the index into `Candidates`
-//!   of the generated profile snapshot that matches the compiled build.
+//! - `Fn(Candidates, Compiled, Flavor)` returns the index into `Candidates` of
+//!   the generated profile snapshot that matches the compiled build.
 //! - A candidate matches when every Cargo feature it lists is compiled. Among
 //!   matching candidates the one with the most compiled features wins; a
 //!   non-empty `Flavor` hint prefers candidates of that flavor before count,
 //!   and declaration order breaks remaining ties.
 //! - When no candidate is a full subset, the candidate with the largest
-//!   compiled intersection wins (same flavor and declaration-order tie
-//!   breaks). `None` only for an empty candidate list.
+//!   compiled intersection wins (same flavor and declaration-order tie breaks).
+//!   `None` only for an empty candidate list.
 //! - `Ambiguous` reports whether more than one candidate tied for the winning
 //!   match, so the caller can surface a warning naming the tied profiles.
 //!
@@ -49,7 +49,9 @@ pub struct Selection {
 /// Picks the generated profile snapshot that matches the compiled build.
 pub fn Fn(
 	Candidates:&[Candidate<'_>],
+
 	Compiled:&dyn Fn(&str) -> bool,
+
 	Flavor:Option<&str>,
 ) -> Option<Selection> {
 	let Score = |Candidate:&Candidate<'_>| -> (bool, usize) {
@@ -65,7 +67,8 @@ pub fn Fn(
 	};
 
 	let FlavorMatches = |Candidate:&Candidate<'_>| -> bool {
-		Flavor.map(|Each| !Each.is_empty() && Each == Candidate.Flavor)
+		Flavor
+			.map(|Each| !Each.is_empty() && Each == Candidate.Flavor)
 			.unwrap_or(false)
 	};
 
@@ -77,39 +80,55 @@ pub fn Fn(
 		let CandidateKey = (FlavorMatches(Candidate), Exact, Matched);
 
 		Best = match Best {
-			None => Some((Index, Exact, FlavorMatches(Candidate), Matched, false)),
+			None => {
+				Some((Index, Exact, FlavorMatches(Candidate), Matched, false))
+			},
 
-			Some((BestIndex, BestExact, BestFlavor, BestMatched, BestAmbiguous)) => {
+			Some((
+				BestIndex,
+				BestExact,
+				BestFlavor,
+				BestMatched,
+				BestAmbiguous,
+			)) => {
 				let BestKey = (BestFlavor, BestExact, BestMatched);
 
 				match CandidateKey.cmp(&BestKey) {
 					std::cmp::Ordering::Greater => {
-						Some((Index, Exact, FlavorMatches(Candidate), Matched, false))
+						Some((
+							Index,
+							Exact,
+							FlavorMatches(Candidate),
+							Matched,
+							false,
+						))
 					},
 
-					std::cmp::Ordering::Equal => Some((
-						BestIndex,
-						BestExact,
-						BestFlavor,
-						BestMatched,
-						true,
-					)),
+					std::cmp::Ordering::Equal => {
+						Some((
+							BestIndex,
+							BestExact,
+							BestFlavor,
+							BestMatched,
+							true,
+						))
+					},
 
-					std::cmp::Ordering::Less => Some((
-						BestIndex,
-						BestExact,
-						BestFlavor,
-						BestMatched,
-						BestAmbiguous,
-					)),
+					std::cmp::Ordering::Less => {
+						Some((
+							BestIndex,
+							BestExact,
+							BestFlavor,
+							BestMatched,
+							BestAmbiguous,
+						))
+					},
 				}
 			},
 		};
 	}
 
-	Best.map(|(Index, Exact, _, _, Ambiguous)| Selection {
-		Index,
-		Ambiguous,
-		Exact,
+	Best.map(|(Index, Exact, _, _, Ambiguous)| {
+		Selection { Index, Ambiguous, Exact }
 	})
 }

@@ -17,10 +17,8 @@ impl Struct {
 
 		match &self.CorrelationID {
 			Some(CorrelationID) => {
-				MessageText.Text(&format!(
-					" (correlation_id: {})",
-					CorrelationID
-				));
+				MessageText
+					.Text(&format!(" (correlation_id: {})", CorrelationID));
 			},
 
 			None => {},

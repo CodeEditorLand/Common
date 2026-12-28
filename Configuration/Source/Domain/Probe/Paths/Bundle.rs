@@ -24,17 +24,23 @@
 /// Executable-parent-relative bundled extension roots.
 pub const Table:&[&str] = &[
 	"extensions",
+
 	"../Resources/extensions",
+
 	"../Resources/app/extensions",
+
 	// Portable package layout: `Mountain.exe` and `Static/extensions` share
 	// the `app` directory. These are the primary built-in roots on Windows
 	// and must be trusted before the live scanner reads them.
 	super::super::Extensions::ExtensionScan::Path::ExecutableStaticExtensionsPath::Const,
+
 	super::super::Extensions::ExtensionScan::Path::ExecutableStaticApplicationPath::Const,
+
 	// Canonical bundle layouts: `Resources/Static/extensions` and
 	// `Resources/Static/Application/extensions` (tauri.conf.json maps Sky's
 	// Static/Application/extensions into the latter).
 	super::super::Extensions::ExtensionScan::Path::StaticExtensionsPath::Const,
+
 	super::super::Extensions::ExtensionScan::Path::StaticApplicationPath::Const,
 ];
 

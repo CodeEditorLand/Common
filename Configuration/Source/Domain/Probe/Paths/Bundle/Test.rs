@@ -8,12 +8,16 @@ fn bundle_table_includes_portable_static_roots() {
 
 	for Expected in [
 		super::super::super::Extensions::ExtensionScan::Path::ExecutableStaticExtensionsPath::Const,
+
 		super::super::super::Extensions::ExtensionScan::Path::ExecutableStaticApplicationPath::Const,
+
 		super::super::super::Extensions::ExtensionScan::Path::StaticExtensionsPath::Const,
+
 		super::super::super::Extensions::ExtensionScan::Path::StaticApplicationPath::Const,
 	] {
 		assert!(
 			Table.contains(&Expected),
+
 			"missing bundled extension root {Expected}"
 		);
 	}

@@ -24,11 +24,7 @@ export default (Text: string): Uint8Array | undefined => {
 
 	if (!/^[A-Za-z0-9+/]*={0,2}$/.test(Compact)) return undefined;
 
-	const Padding = Compact.endsWith("==")
-		? 2
-		: Compact.endsWith("=")
-			? 1
-			: 0;
+	const Padding = Compact.endsWith("==") ? 2 : Compact.endsWith("=") ? 1 : 0;
 
 	const Body =
 		Padding > 0 ? Compact.slice(0, Compact.length - Padding) : Compact;

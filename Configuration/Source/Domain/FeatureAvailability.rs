@@ -11,11 +11,10 @@
 //! - `Resolve::Fn`: pure resolver from a snapshot feature's declared
 //!   availability and compiled Cargo gates to the runtime `Resolution`
 //!   (`State`, `Declared`, `ReactorCompiled`, `NonReactorCompiled`,
-//!   `Degraded`). Reactor and non-reactor builds therefore report accurately:
-//!   a compiled reactor gate reports `Reactor`; a declared reactor feature
-//!   whose gate is absent and whose non-reactor path is present reports
-//!   `Degraded`; an enabled feature with no compiled gate reports
-//!   `Unavailable`.
+//!   `Degraded`). Reactor and non-reactor builds therefore report accurately: a
+//!   compiled reactor gate reports `Reactor`; a declared reactor feature whose
+//!   gate is absent and whose non-reactor path is present reports `Degraded`;
+//!   an enabled feature with no compiled gate reports `Unavailable`.
 //! - `SelectProfile::Fn`: pure selector that picks the generated profile
 //!   snapshot matching the compiled build when no explicit profile override is
 //!   set (all Cargo features compiled, largest set wins; a flavor hint breaks

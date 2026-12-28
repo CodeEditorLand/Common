@@ -14,7 +14,7 @@ fn Fn() {
 
 	let Root = serde_json::json!({ "path": "/workspace", "scheme": "file" });
 
-	let Icon = serde_json::json!({ "id": "git", "color": "themeColor" });
+	let Icon = serde_json::json!({ "color": "themeColor", "id": "git" });
 
 	let Document =
 		serde_json::json!({ "path": "/input", "scheme": "vscode-scm" });

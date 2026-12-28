@@ -2,9 +2,11 @@
 //!
 //! Run explicitly with `cargo test -p Common --lib FeatureAvailability`.
 
-use super::Availability::Availability;
-use super::Resolve;
-use super::SelectProfile::{self, Candidate};
+use super::{
+	Availability::Availability,
+	Resolve,
+	SelectProfile::{self, Candidate},
+};
 
 fn CompiledFrom(Names:&'static [&'static str]) -> impl Fn(&str) -> bool {
 	move |Name| Names.iter().any(|Each| *Each == Name)
@@ -31,10 +33,7 @@ fn every_canonical_key_parses_back_to_its_state() {
 		Some(Availability::UpstreamShim)
 	);
 
-	assert_eq!(
-		Availability::Parse("Extension"),
-		Some(Availability::Extension)
-	);
+	assert_eq!(Availability::Parse("Extension"), Some(Availability::Extension));
 
 	assert_eq!(Availability::Parse("Cocoon"), Some(Availability::Cocoon));
 
@@ -54,13 +53,8 @@ fn every_canonical_key_parses_back_to_its_state() {
 fn a_compiled_reactor_gate_reports_reactor() {
 	let Compiled = CompiledFrom(&["ReactorIPC"]);
 
-	let Result = Resolve::Fn(
-		Availability::Reactor,
-		true,
-		"ReactorIPC",
-		"",
-		&Compiled,
-	);
+	let Result =
+		Resolve::Fn(Availability::Reactor, true, "ReactorIPC", "", &Compiled);
 
 	assert_eq!(Result.State, Availability::Reactor);
 
@@ -77,13 +71,8 @@ fn a_compiled_reactor_gate_reports_reactor() {
 fn a_manual_reactor_gate_on_a_legacy_snapshot_still_reports_reactor() {
 	let Compiled = CompiledFrom(&["ReactorIPC"]);
 
-	let Result = Resolve::Fn(
-		Availability::Legacy,
-		true,
-		"ReactorIPC",
-		"",
-		&Compiled,
-	);
+	let Result =
+		Resolve::Fn(Availability::Legacy, true, "ReactorIPC", "", &Compiled);
 
 	assert_eq!(Result.State, Availability::Reactor);
 
@@ -96,13 +85,8 @@ fn a_manual_reactor_gate_on_a_legacy_snapshot_still_reports_reactor() {
 fn a_missing_reactor_gate_with_a_present_non_reactor_path_reports_degraded() {
 	let Compiled = CompiledFrom(&[]);
 
-	let Result = Resolve::Fn(
-		Availability::Reactor,
-		true,
-		"ReactorIPC",
-		"",
-		&Compiled,
-	);
+	let Result =
+		Resolve::Fn(Availability::Reactor, true, "ReactorIPC", "", &Compiled);
 
 	assert_eq!(Result.State, Availability::Degraded);
 
@@ -114,7 +98,8 @@ fn a_missing_reactor_gate_with_a_present_non_reactor_path_reports_degraded() {
 }
 
 #[test]
-fn a_missing_reactor_gate_with_a_missing_non_reactor_gate_reports_unavailable() {
+fn a_missing_reactor_gate_with_a_missing_non_reactor_gate_reports_unavailable()
+{
 	let Compiled = CompiledFrom(&[]);
 
 	let Result = Resolve::Fn(
@@ -140,13 +125,8 @@ fn a_non_reactor_build_keeps_its_declared_state() {
 		Availability::Echo,
 		Availability::UpstreamShim,
 	] {
-		let Result = Resolve::Fn(
-			Declared,
-			true,
-			"ReactorIPC",
-			"RouteIPC",
-			&Compiled,
-		);
+		let Result =
+			Resolve::Fn(Declared, true, "ReactorIPC", "RouteIPC", &Compiled);
 
 		assert_eq!(Result.State, Declared);
 
@@ -179,13 +159,8 @@ fn an_enabled_feature_whose_gate_is_not_compiled_reports_unavailable() {
 fn a_disabled_feature_reports_unavailable() {
 	let Compiled = CompiledFrom(&["ReactorIPC"]);
 
-	let Result = Resolve::Fn(
-		Availability::Reactor,
-		false,
-		"ReactorIPC",
-		"",
-		&Compiled,
-	);
+	let Result =
+		Resolve::Fn(Availability::Reactor, false, "ReactorIPC", "", &Compiled);
 
 	assert_eq!(Result.State, Availability::Unavailable);
 
@@ -212,24 +187,31 @@ fn select_profile_prefers_the_largest_fully_compiled_candidate() {
 	let Candidates = [
 		Candidate {
 			Name:"debug",
+
 			Flavor:"Debug",
+
 			CargoFeatures:&["RouteWindow", "DevLog"],
 		},
 		Candidate {
 			Name:"debug-reactor",
+
 			Flavor:"Debug",
+
 			CargoFeatures:&["RouteWindow", "DevLog", "ReactorIPC"],
 		},
 		Candidate {
 			Name:"release",
+
 			Flavor:"Release",
+
 			CargoFeatures:&["RouteWindow", "ReactorIPC", "ReactorTerminal"],
 		},
 	];
 
 	let Compiled = CompiledFrom(&["RouteWindow", "DevLog", "ReactorIPC"]);
 
-	let Selection = SelectProfile::Fn(&Candidates, &Compiled, None).expect("a match");
+	let Selection =
+		SelectProfile::Fn(&Candidates, &Compiled, None).expect("a match");
 
 	assert_eq!(Selection.Index, 1);
 
@@ -243,20 +225,24 @@ fn select_profile_prefers_a_matching_flavor_hint() {
 	let Candidates = [
 		Candidate {
 			Name:"debug",
+
 			Flavor:"Debug",
+
 			CargoFeatures:&["RouteWindow"],
 		},
 		Candidate {
 			Name:"release",
+
 			Flavor:"Release",
+
 			CargoFeatures:&["RouteWindow"],
 		},
 	];
 
 	let Compiled = CompiledFrom(&["RouteWindow"]);
 
-	let Selection =
-		SelectProfile::Fn(&Candidates, &Compiled, Some("Release")).expect("a match");
+	let Selection = SelectProfile::Fn(&Candidates, &Compiled, Some("Release"))
+		.expect("a match");
 
 	assert_eq!(Selection.Index, 1);
 
@@ -268,19 +254,24 @@ fn select_profile_reports_ambiguous_ties() {
 	let Candidates = [
 		Candidate {
 			Name:"debug",
+
 			Flavor:"Debug",
+
 			CargoFeatures:&["RouteWindow"],
 		},
 		Candidate {
 			Name:"debug-bundled",
+
 			Flavor:"Debug",
+
 			CargoFeatures:&["RouteWindow"],
 		},
 	];
 
 	let Compiled = CompiledFrom(&["RouteWindow"]);
 
-	let Selection = SelectProfile::Fn(&Candidates, &Compiled, None).expect("a match");
+	let Selection =
+		SelectProfile::Fn(&Candidates, &Compiled, None).expect("a match");
 
 	assert_eq!(Selection.Index, 0);
 
@@ -294,19 +285,24 @@ fn select_profile_falls_back_to_the_largest_compiled_intersection() {
 	let Candidates = [
 		Candidate {
 			Name:"minimal",
+
 			Flavor:"Debug",
+
 			CargoFeatures:&["RouteWindow", "RouteCocoon"],
 		},
 		Candidate {
 			Name:"full",
+
 			Flavor:"Debug",
+
 			CargoFeatures:&["RouteWindow", "RouteIPC", "RouteCocoon"],
 		},
 	];
 
 	let Compiled = CompiledFrom(&["RouteWindow", "RouteIPC"]);
 
-	let Selection = SelectProfile::Fn(&Candidates, &Compiled, None).expect("a match");
+	let Selection =
+		SelectProfile::Fn(&Candidates, &Compiled, None).expect("a match");
 
 	assert_eq!(Selection.Index, 1);
 

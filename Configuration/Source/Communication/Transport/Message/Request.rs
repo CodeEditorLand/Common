@@ -10,9 +10,9 @@
 //! - `TimeoutMilliseconds() -> Option<u64>` and `Priority() -> Option<u32>`:
 //!   parse those metadata keys; an absent key yields `None`.
 //! - `Validate() -> Result<(), String>`: refuses an empty `Method`, an empty
-//!   `CorrelationID` when present, a non-numeric or zero `timeout_ms`,
-//!   a non-numeric `priority`, an empty or non-token metadata key and a
-//!   metadata value containing a control character (mechanism: `Result`).
+//!   `CorrelationID` when present, a non-numeric or zero `timeout_ms`, a
+//!   non-numeric `priority`, an empty or non-token metadata key and a metadata
+//!   value containing a control character (mechanism: `Result`).
 //! - `MUST NOT` treat a present but unparseable `timeout_ms` as "no deadline":
 //!   `Validate` rejects it.
 //!

@@ -2,12 +2,11 @@
 //!
 //! ## Contract
 //!
-//! - `Success(CorrelationID, Payload) -> Self` and
-//!   `Failure(CorrelationID, Error, Payload) -> Self`: build a reply
-//!   stamped with the current timestamp; `Failure` uses an empty payload when
-//!   `Payload` is `None`.
-//! - `FromTransportError(CorrelationID, TransportError) -> Self`:
-//!   builds a failure carrying the transport error's code and message only; the
+//! - `Success(CorrelationID, Payload) -> Self` and `Failure(CorrelationID,
+//!   Error, Payload) -> Self`: build a reply stamped with the current
+//!   timestamp; `Failure` uses an empty payload when `Payload` is `None`.
+//! - `FromTransportError(CorrelationID, TransportError) -> Self`: builds a
+//!   failure carrying the transport error's code and message only; the
 //!   transport error's details and context are dropped.
 //! - `IsSuccess() -> bool` and `IsError() -> bool` read the `Success` flag;
 //!   `ErrorCode() -> Option<Strategy::Code::Enum>` reads the error's code.
@@ -26,10 +25,7 @@
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Struct {
 	/// Correlation ID matching the request.
-	#[serde(
-		rename = "correlationID",
-		alias = "CorrelationIdentifier"
-	)]
+	#[serde(rename = "correlationID", alias = "CorrelationIdentifier")]
 	pub CorrelationID:Correlation::Type,
 
 	/// Success flag indicating whether the operation completed successfully.
