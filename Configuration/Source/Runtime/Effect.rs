@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - Declares `Action`, `Execute` and `RunTime`.
+//! - Declares `Action`, `Execute`, `RunTime` and the process-wide
+//!   `Ledger` (runtime user-visible effect ledger and double-effect detector).
 //! - `MUST NOT` execute an effect without a capability: `Action::Struct` is
 //!   parameterized by `TCapability` and run through `RunTime::Trait`
 //!   (mechanism: type).
@@ -16,6 +17,9 @@
 
 /// The effect value (`Struct`) and its one-shot sibling (`Once`).
 pub mod Action;
+
+/// The process-wide user-visible effect ledger and double-effect detector.
+pub mod Ledger;
 
 /// The runtime trait for providing capabilities and executing effects.
 pub mod RunTime;

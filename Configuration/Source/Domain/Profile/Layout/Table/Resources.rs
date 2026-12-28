@@ -3,15 +3,56 @@
 /// The default-profile JSON resource keys paired with their app-data-relative
 /// paths.
 pub const Const:&[(&str, &str)] = &[
-	("agentPluginsHome", "User/agent-plugins"),
-	("cacheHome", "User/profiles/.cache/__default__profile__"),
-	("extensionsResource", "User/extensions.json"),
-	("globalStorageHome", "User/globalStorage"),
-	("keybindingsResource", "User/keybindings.json"),
-	("languageModelsResource", "User/chatLanguageModels.json"),
-	("mcpResource", "User/mcp.json"),
-	("promptsHome", "User/prompts"),
-	("settingsResource", "User/settings.json"),
-	("snippetsHome", "User/snippets"),
-	("tasksResource", "User/tasks.json"),
+	(
+		"agentPluginsHome",
+		super::super::Resolve::Relative(
+			super::super::Entry::AgentPluginsDirectory,
+		),
+	),
+	(
+		"cacheHome",
+		super::super::Resolve::Relative(
+			super::super::Entry::DefaultProfileCacheDirectory,
+		),
+	),
+	(
+		"extensionsResource",
+		super::super::Resolve::Relative(super::super::Entry::ExtensionsFile),
+	),
+	(
+		"globalStorageHome",
+		super::super::Resolve::Relative(
+			super::super::Entry::GlobalStorageDirectory,
+		),
+	),
+	(
+		"keybindingsResource",
+		super::super::Resolve::Relative(super::super::Entry::KeybindingsFile),
+	),
+	(
+		"languageModelsResource",
+		super::super::Resolve::Relative(
+			super::super::Entry::LanguageModelsFile,
+		),
+	),
+	(
+		"mcpResource",
+		super::super::Resolve::Relative(super::super::Entry::MCPFile),
+	),
+	(
+		"promptsHome",
+		super::super::Resolve::Relative(super::super::Entry::PromptsDirectory),
+	),
+	(
+		"settingsResource",
+		super::super::Resolve::Relative(super::super::Entry::SettingsFile),
+	),
+	(
+		"snippetsHome",
+		super::super::Resolve::Relative(super::super::Entry::SnippetsDirectory),
+	),
+	(
+		"tasksResource",
+		super::super::Resolve::Relative(super::super::Entry::TasksFile),
+	),
 ];

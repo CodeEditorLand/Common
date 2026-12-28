@@ -5,7 +5,8 @@
 //! - Crate root: declares every Common module - `Template`, `Assembly`,
 //!   `Build`, `Effect`, `Environment`, `Error`, `Utility`, the service
 //!   contracts, `Transport`, `Telemetry`, `Home`, `Agent`, `Probe`, `Profile`,
-//!   `Surface` and `DTO` - and sets the crate-root attributes.
+//!   `Surface`, `DTO`, `Endpoint`, `URI` and `Terminal` - and sets the
+//!   crate-root attributes.
 //! - `MUST` keep the house-style `allow` list crate-wide: identifiers are
 //!   PascalCase and `clippy::single_match` is expected in every module.
 //! - `MUST NOT` define a concrete backend here: the crate declares contracts,
@@ -65,6 +66,15 @@ pub mod Endpoint;
 /// the one authored URI-scheme, authority/path, handler and origin policy
 /// registry
 pub mod URI;
+
+/// the one authored per-object ownership family contract (status items, SCM
+/// providers, commands, webviews, terminals, tests, debug and language
+/// providers)
+pub mod ObjectOwnership;
+
+/// the one typed terminal-profile, shell, environment, OSC, PTY and
+/// persistence registry and its resolution/env-merge owners
+pub mod Terminal;
 
 /// generated projections owned by Maintain Codegen
 pub mod Generated;

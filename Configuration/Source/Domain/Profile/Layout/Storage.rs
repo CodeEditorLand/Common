@@ -18,6 +18,15 @@ pub mod WorkspaceStorageDir;
 /// The memento storage file name inside a workspace storage directory.
 pub mod WorkspaceStorageFile;
 
+/// The global storage directory name under the user directory.
+pub mod GlobalStorageLeaf;
+
+/// The workspace storage directory name under the user directory.
+pub mod WorkspaceStorageLeaf;
+
+/// The new-install marker inside global storage.
+pub mod InstallMarkerFile;
+
 /// The default profile identifier.
 pub mod DefaultProfileID;
 

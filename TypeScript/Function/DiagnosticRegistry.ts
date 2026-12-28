@@ -242,6 +242,23 @@ export const DiagnosticEventRegistry = {
 		Summary:
 			"Mountain failed to run the notebook close effect for sky:notebook:closed",
 	},
+	"mountain.ipc.request-fallback": {
+		Severity: "warn",
+		Summary: "Mountain IPC request fell back after a renderer failure",
+	},
+	"mountain.filewatcher.warning": {
+		Severity: "warn",
+		Summary:
+			"Mountain file watcher dropped or failed to forward a filesystem event",
+	},
+	"hosted.authorization.allowed": {
+		Severity: "info",
+		Summary: "Authorization policy allowed an action",
+	},
+	"hosted.authorization.refused": {
+		Severity: "warn",
+		Summary: "Authorization policy prompted or denied an action",
+	},
 } as const satisfies Readonly<Record<string, DiagnosticEventDefinition>>;
 
 /** Stable event code. */
@@ -313,4 +330,8 @@ export const DiagnosticEvent = {
 	MountainDiagnosticLogWarning: "mountain.diagnostic.warning",
 	MountainDiagnosticLogError: "mountain.diagnostic.error",
 	MountainNotebookCloseEffectFailed: "mountain.ipc.notebook-close-failed",
+	MountainIPCRequestFallback: "mountain.ipc.request-fallback",
+	MountainFileWatcherWarning: "mountain.filewatcher.warning",
+	AuthorizationAllowed: "hosted.authorization.allowed",
+	AuthorizationRefused: "hosted.authorization.refused",
 } as const satisfies Readonly<Record<string, DiagnosticEventCode>>;

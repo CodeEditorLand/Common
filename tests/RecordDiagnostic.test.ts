@@ -194,7 +194,7 @@ describe("RecordDiagnostic", () => {
 			Variant: Match[1] as string,
 		}));
 
-		expect(RustRows).toHaveLength(53);
+		expect(RustRows).toHaveLength(57);
 
 		expect(Object.keys(DiagnosticEventRegistry).sort()).toEqual(
 			RustRows.map((Row) => Row.Code).sort(),

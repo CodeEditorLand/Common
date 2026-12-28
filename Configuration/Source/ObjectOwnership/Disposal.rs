@@ -1,0 +1,42 @@
+//! # Common::ObjectOwnership::Disposal: when a family's objects are disposed
+//!
+//! ## Contract
+//!
+//! - `Enum`: `Explicit` (the owner disposes each object by id, for example a
+//!   disposed webview or terminal exit), `OwnerScope` (every object of one
+//!   owner is disposed together, for example an extension deactivation or
+//!   language provider unregister) and `SessionScope` (objects live for the
+//!   extension-host session and are cleared when the session resets).
+//! - Every family has exactly one disposal policy; `Hosted::Object::Registry`
+//!   provides `Dispose`, `Dispose_Owner` and `Clear` for the three policies.
+//!
+//! ## Limits
+//!
+//! - Disposal policy is static contract data; session generation fencing stays
+//!   with `Hosted::SessionScope`.
+
+/// When a family's objects are disposed.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Enum {
+	/// The owner disposes each object by id.
+	Explicit,
+
+	/// Every object of one owner is disposed together.
+	OwnerScope,
+
+	/// Objects live for the extension-host session.
+	SessionScope,
+}
+
+impl Enum {
+	/// Stable name used by generated projections and diagnostics.
+	pub const fn As_Str(self) -> &'static str {
+		match self {
+			Self::Explicit => "Explicit",
+
+			Self::OwnerScope => "OwnerScope",
+
+			Self::SessionScope => "SessionScope",
+		}
+	}
+}

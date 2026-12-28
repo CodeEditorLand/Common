@@ -8,6 +8,10 @@
 //!   `Common::Endpoint::Table` by `Maintain Codegen Endpoint`.
 //! - `URISchemeRegistry`: scheme constants projected from
 //!   `Common::URI::Scheme::Table` by `Maintain Codegen URISchemeRegistry`.
+//! - `TerminalRegistry`: shell, profile, OSC, environment, PTY and persistence
+//!   constants projected from `Common::Terminal::Table` by
+//!   `Maintain Codegen TerminalRegistry` and mirrored by
+//!   `Element/Common/TypeScript/Generated/TerminalRegistry.ts`.
 //! - `IdentifierVocabulary`: the folded compile-time `LanguageID` enum, the
 //!   typed `Vocabulary` enum and the re-exported `Entry`/`View` BTreeMap read
 //!   model over the store-backed VS Code identifier rows in
@@ -39,6 +43,10 @@ pub mod ProductIdentity;
 pub mod Endpoint;
 
 pub mod URISchemeRegistry;
+
+pub mod ObjectOwnership;
+
+pub mod TerminalRegistry;
 
 pub mod IdentifierVocabulary;
 

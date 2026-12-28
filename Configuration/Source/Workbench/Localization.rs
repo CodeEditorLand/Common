@@ -42,6 +42,11 @@ pub mod LocaleLabels;
 /// `l10n` bundle paths.
 pub mod Resolver;
 
+/// The shared runtime UI-language normalization and resolution owner.
+pub mod Language;
+
+pub use Language::{Language_Environment, NormalizeLanguage, ResolveLanguage};
+
 /// The `l10n` namespace contract for an environment component: bundle
 /// lookup, translation and bundle URI resolution.
 #[async_trait]
