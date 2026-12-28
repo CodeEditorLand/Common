@@ -240,3 +240,5 @@ pub fn IsInternalKey(Key:&str) -> bool {
 		.iter()
 		.any(|Each| Each.Kind == Kind::StripPrefix && Key.starts_with(Each.Key))
 }
+
+use std::collections::HashMap;

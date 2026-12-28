@@ -524,4 +524,9 @@ pub const Rows:&[Row::Struct] = &[
 	},
 ];
 
-use super::{Field, Kind, Row, Transform};
+use super::{
+	Field::Struct as Field,
+	Kind::Enum as Kind,
+	Row,
+	Transform::Enum as Transform,
+};

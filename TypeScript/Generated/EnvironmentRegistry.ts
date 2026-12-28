@@ -4,6 +4,8 @@ const ReadRaw = (Name: string): string | undefined => process.env[Name];
 
 export const ReadEnvironmentText = (Name: string): string | undefined => ReadRaw(Name);
 
+export const ReadEnvironment = (): Record<string, string | undefined> => process.env;
+
 const ReadBoolean = (Name: string, Default: boolean): boolean => {
 	const Value = ReadRaw(Name);
 

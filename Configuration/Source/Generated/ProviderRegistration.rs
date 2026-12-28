@@ -414,262 +414,262 @@ impl Provider_Registration {
 
 	/// Registers a `languageFeatures` key; a duplicate is refused.
 	pub fn Register_LanguageFeature(&self, ID:&str, Owner:&str) -> Result<Outcome, Refusal> {
-		self.Register(Family::"languageFeatures", Key::Identifier(ID.to_string()), Owner)
+		self.Register(Family::LanguageFeatures, Key::Identifier(ID.to_string()), Owner)
 	}
 
 	/// Replaces a `languageFeatures` key owned by the same owner.
 	pub fn Replace_LanguageFeature(&self, ID:&str, Owner:&str) -> Result<Outcome, Refusal> {
-		self.Replace(Family::"languageFeatures", Key::Identifier(ID.to_string()), Owner)
+		self.Replace(Family::LanguageFeatures, Key::Identifier(ID.to_string()), Owner)
 	}
 
 	/// Removes a `languageFeatures` key without an owner check.
 	pub fn Release_LanguageFeature(&self, ID:&str) -> Option<Entry> {
-		self.Release(Family::"languageFeatures", Key::Identifier(ID.to_string()))
+		self.Release(Family::LanguageFeatures, Key::Identifier(ID.to_string()))
 	}
 
 	/// Removes a `languageFeatures` key when `Owner` holds it.
 	pub fn Unregister_LanguageFeature(&self, ID:&str, Owner:&str) -> Result<Entry, Refusal> {
-		self.Unregister(Family::"languageFeatures", Key::Identifier(ID.to_string()), Owner)
+		self.Unregister(Family::LanguageFeatures, Key::Identifier(ID.to_string()), Owner)
 	}
 
 	/// Registers a `diagnostics` key; a duplicate is refused.
 	pub fn Register_Diagnostic(&self, ID:&str, Owner:&str) -> Result<Outcome, Refusal> {
-		self.Register(Family::"diagnostics", Key::Identifier(ID.to_string()), Owner)
+		self.Register(Family::Diagnostics, Key::Identifier(ID.to_string()), Owner)
 	}
 
 	/// Replaces a `diagnostics` key owned by the same owner.
 	pub fn Replace_Diagnostic(&self, ID:&str, Owner:&str) -> Result<Outcome, Refusal> {
-		self.Replace(Family::"diagnostics", Key::Identifier(ID.to_string()), Owner)
+		self.Replace(Family::Diagnostics, Key::Identifier(ID.to_string()), Owner)
 	}
 
 	/// Removes a `diagnostics` key without an owner check.
 	pub fn Release_Diagnostic(&self, ID:&str) -> Option<Entry> {
-		self.Release(Family::"diagnostics", Key::Identifier(ID.to_string()))
+		self.Release(Family::Diagnostics, Key::Identifier(ID.to_string()))
 	}
 
 	/// Removes a `diagnostics` key when `Owner` holds it.
 	pub fn Unregister_Diagnostic(&self, ID:&str, Owner:&str) -> Result<Entry, Refusal> {
-		self.Unregister(Family::"diagnostics", Key::Identifier(ID.to_string()), Owner)
+		self.Unregister(Family::Diagnostics, Key::Identifier(ID.to_string()), Owner)
 	}
 
 	/// Registers a `decorations` key; a duplicate is refused.
 	pub fn Register_Decoration(&self, ID:&str, Owner:&str) -> Result<Outcome, Refusal> {
-		self.Register(Family::"decorations", Key::Identifier(ID.to_string()), Owner)
+		self.Register(Family::Decorations, Key::Identifier(ID.to_string()), Owner)
 	}
 
 	/// Replaces a `decorations` key owned by the same owner.
 	pub fn Replace_Decoration(&self, ID:&str, Owner:&str) -> Result<Outcome, Refusal> {
-		self.Replace(Family::"decorations", Key::Identifier(ID.to_string()), Owner)
+		self.Replace(Family::Decorations, Key::Identifier(ID.to_string()), Owner)
 	}
 
 	/// Removes a `decorations` key without an owner check.
 	pub fn Release_Decoration(&self, ID:&str) -> Option<Entry> {
-		self.Release(Family::"decorations", Key::Identifier(ID.to_string()))
+		self.Release(Family::Decorations, Key::Identifier(ID.to_string()))
 	}
 
 	/// Removes a `decorations` key when `Owner` holds it.
 	pub fn Unregister_Decoration(&self, ID:&str, Owner:&str) -> Result<Entry, Refusal> {
-		self.Unregister(Family::"decorations", Key::Identifier(ID.to_string()), Owner)
+		self.Unregister(Family::Decorations, Key::Identifier(ID.to_string()), Owner)
 	}
 
 	/// Registers a `sourceControlManagement` key; a duplicate is refused.
 	pub fn Register_SourceControl(&self, ID:&str, Owner:&str) -> Result<Outcome, Refusal> {
-		self.Register(Family::"sourceControlManagement", Key::Identifier(ID.to_string()), Owner)
+		self.Register(Family::SourceControlManagement, Key::Identifier(ID.to_string()), Owner)
 	}
 
 	/// Replaces a `sourceControlManagement` key owned by the same owner.
 	pub fn Replace_SourceControl(&self, ID:&str, Owner:&str) -> Result<Outcome, Refusal> {
-		self.Replace(Family::"sourceControlManagement", Key::Identifier(ID.to_string()), Owner)
+		self.Replace(Family::SourceControlManagement, Key::Identifier(ID.to_string()), Owner)
 	}
 
 	/// Removes a `sourceControlManagement` key without an owner check.
 	pub fn Release_SourceControl(&self, ID:&str) -> Option<Entry> {
-		self.Release(Family::"sourceControlManagement", Key::Identifier(ID.to_string()))
+		self.Release(Family::SourceControlManagement, Key::Identifier(ID.to_string()))
 	}
 
 	/// Removes a `sourceControlManagement` key when `Owner` holds it.
 	pub fn Unregister_SourceControl(&self, ID:&str, Owner:&str) -> Result<Entry, Refusal> {
-		self.Unregister(Family::"sourceControlManagement", Key::Identifier(ID.to_string()), Owner)
+		self.Unregister(Family::SourceControlManagement, Key::Identifier(ID.to_string()), Owner)
 	}
 
 	/// Registers a `quickDiff` key; a duplicate is refused.
 	pub fn Register_QuickDiff(&self, ID:&str, Owner:&str) -> Result<Outcome, Refusal> {
-		self.Register(Family::"quickDiff", Key::Identifier(ID.to_string()), Owner)
+		self.Register(Family::QuickDiff, Key::Identifier(ID.to_string()), Owner)
 	}
 
 	/// Replaces a `quickDiff` key owned by the same owner.
 	pub fn Replace_QuickDiff(&self, ID:&str, Owner:&str) -> Result<Outcome, Refusal> {
-		self.Replace(Family::"quickDiff", Key::Identifier(ID.to_string()), Owner)
+		self.Replace(Family::QuickDiff, Key::Identifier(ID.to_string()), Owner)
 	}
 
 	/// Removes a `quickDiff` key without an owner check.
 	pub fn Release_QuickDiff(&self, ID:&str) -> Option<Entry> {
-		self.Release(Family::"quickDiff", Key::Identifier(ID.to_string()))
+		self.Release(Family::QuickDiff, Key::Identifier(ID.to_string()))
 	}
 
 	/// Removes a `quickDiff` key when `Owner` holds it.
 	pub fn Unregister_QuickDiff(&self, ID:&str, Owner:&str) -> Result<Entry, Refusal> {
-		self.Unregister(Family::"quickDiff", Key::Identifier(ID.to_string()), Owner)
+		self.Unregister(Family::QuickDiff, Key::Identifier(ID.to_string()), Owner)
 	}
 
 	/// Registers a `tests` key; a duplicate is refused.
 	pub fn Register_Test(&self, ID:&str, Owner:&str) -> Result<Outcome, Refusal> {
-		self.Register(Family::"tests", Key::Identifier(ID.to_string()), Owner)
+		self.Register(Family::Tests, Key::Identifier(ID.to_string()), Owner)
 	}
 
 	/// Replaces a `tests` key owned by the same owner.
 	pub fn Replace_Test(&self, ID:&str, Owner:&str) -> Result<Outcome, Refusal> {
-		self.Replace(Family::"tests", Key::Identifier(ID.to_string()), Owner)
+		self.Replace(Family::Tests, Key::Identifier(ID.to_string()), Owner)
 	}
 
 	/// Removes a `tests` key without an owner check.
 	pub fn Release_Test(&self, ID:&str) -> Option<Entry> {
-		self.Release(Family::"tests", Key::Identifier(ID.to_string()))
+		self.Release(Family::Tests, Key::Identifier(ID.to_string()))
 	}
 
 	/// Removes a `tests` key when `Owner` holds it.
 	pub fn Unregister_Test(&self, ID:&str, Owner:&str) -> Result<Entry, Refusal> {
-		self.Unregister(Family::"tests", Key::Identifier(ID.to_string()), Owner)
+		self.Unregister(Family::Tests, Key::Identifier(ID.to_string()), Owner)
 	}
 
 	/// Registers a `debug` key; a duplicate is refused.
 	pub fn Register_Debug(&self, ID:&str, Owner:&str) -> Result<Outcome, Refusal> {
-		self.Register(Family::"debug", Key::Identifier(ID.to_string()), Owner)
+		self.Register(Family::Debug, Key::Identifier(ID.to_string()), Owner)
 	}
 
 	/// Replaces a `debug` key owned by the same owner.
 	pub fn Replace_Debug(&self, ID:&str, Owner:&str) -> Result<Outcome, Refusal> {
-		self.Replace(Family::"debug", Key::Identifier(ID.to_string()), Owner)
+		self.Replace(Family::Debug, Key::Identifier(ID.to_string()), Owner)
 	}
 
 	/// Removes a `debug` key without an owner check.
 	pub fn Release_Debug(&self, ID:&str) -> Option<Entry> {
-		self.Release(Family::"debug", Key::Identifier(ID.to_string()))
+		self.Release(Family::Debug, Key::Identifier(ID.to_string()))
 	}
 
 	/// Removes a `debug` key when `Owner` holds it.
 	pub fn Unregister_Debug(&self, ID:&str, Owner:&str) -> Result<Entry, Refusal> {
-		self.Unregister(Family::"debug", Key::Identifier(ID.to_string()), Owner)
+		self.Unregister(Family::Debug, Key::Identifier(ID.to_string()), Owner)
 	}
 
 	/// Registers a `webviews` key; a duplicate is refused.
 	pub fn Register_Webview(&self, ID:&str, Owner:&str) -> Result<Outcome, Refusal> {
-		self.Register(Family::"webviews", Key::Identifier(ID.to_string()), Owner)
+		self.Register(Family::Webviews, Key::Identifier(ID.to_string()), Owner)
 	}
 
 	/// Replaces a `webviews` key owned by the same owner.
 	pub fn Replace_Webview(&self, ID:&str, Owner:&str) -> Result<Outcome, Refusal> {
-		self.Replace(Family::"webviews", Key::Identifier(ID.to_string()), Owner)
+		self.Replace(Family::Webviews, Key::Identifier(ID.to_string()), Owner)
 	}
 
 	/// Removes a `webviews` key without an owner check.
 	pub fn Release_Webview(&self, ID:&str) -> Option<Entry> {
-		self.Release(Family::"webviews", Key::Identifier(ID.to_string()))
+		self.Release(Family::Webviews, Key::Identifier(ID.to_string()))
 	}
 
 	/// Removes a `webviews` key when `Owner` holds it.
 	pub fn Unregister_Webview(&self, ID:&str, Owner:&str) -> Result<Entry, Refusal> {
-		self.Unregister(Family::"webviews", Key::Identifier(ID.to_string()), Owner)
+		self.Unregister(Family::Webviews, Key::Identifier(ID.to_string()), Owner)
 	}
 
 	/// Registers a `terminals` key; a duplicate is refused.
 	pub fn Register_Terminal(&self, ID:&str, Owner:&str) -> Result<Outcome, Refusal> {
-		self.Register(Family::"terminals", Key::Identifier(ID.to_string()), Owner)
+		self.Register(Family::Terminals, Key::Identifier(ID.to_string()), Owner)
 	}
 
 	/// Replaces a `terminals` key owned by the same owner.
 	pub fn Replace_Terminal(&self, ID:&str, Owner:&str) -> Result<Outcome, Refusal> {
-		self.Replace(Family::"terminals", Key::Identifier(ID.to_string()), Owner)
+		self.Replace(Family::Terminals, Key::Identifier(ID.to_string()), Owner)
 	}
 
 	/// Removes a `terminals` key without an owner check.
 	pub fn Release_Terminal(&self, ID:&str) -> Option<Entry> {
-		self.Release(Family::"terminals", Key::Identifier(ID.to_string()))
+		self.Release(Family::Terminals, Key::Identifier(ID.to_string()))
 	}
 
 	/// Removes a `terminals` key when `Owner` holds it.
 	pub fn Unregister_Terminal(&self, ID:&str, Owner:&str) -> Result<Entry, Refusal> {
-		self.Unregister(Family::"terminals", Key::Identifier(ID.to_string()), Owner)
+		self.Unregister(Family::Terminals, Key::Identifier(ID.to_string()), Owner)
 	}
 
 	/// Registers a `tasks` key; a duplicate is refused.
 	pub fn Register_Task(&self, Handle:u64, Owner:&str) -> Result<Outcome, Refusal> {
-		self.Register(Family::"tasks", Key::Handle(Handle), Owner)
+		self.Register(Family::Tasks, Key::Handle(Handle), Owner)
 	}
 
 	/// Replaces a `tasks` key owned by the same owner.
 	pub fn Replace_Task(&self, Handle:u64, Owner:&str) -> Result<Outcome, Refusal> {
-		self.Replace(Family::"tasks", Key::Handle(Handle), Owner)
+		self.Replace(Family::Tasks, Key::Handle(Handle), Owner)
 	}
 
 	/// Removes a `tasks` key without an owner check.
 	pub fn Release_Task(&self, Handle:u64) -> Option<Entry> {
-		self.Release(Family::"tasks", Key::Handle(Handle))
+		self.Release(Family::Tasks, Key::Handle(Handle))
 	}
 
 	/// Removes a `tasks` key when `Owner` holds it.
 	pub fn Unregister_Task(&self, Handle:u64, Owner:&str) -> Result<Entry, Refusal> {
-		self.Unregister(Family::"tasks", Key::Handle(Handle), Owner)
+		self.Unregister(Family::Tasks, Key::Handle(Handle), Owner)
 	}
 
 	/// Registers a `comments` key; a duplicate is refused.
 	pub fn Register_Comment(&self, ID:&str, Owner:&str) -> Result<Outcome, Refusal> {
-		self.Register(Family::"comments", Key::Identifier(ID.to_string()), Owner)
+		self.Register(Family::Comments, Key::Identifier(ID.to_string()), Owner)
 	}
 
 	/// Replaces a `comments` key owned by the same owner.
 	pub fn Replace_Comment(&self, ID:&str, Owner:&str) -> Result<Outcome, Refusal> {
-		self.Replace(Family::"comments", Key::Identifier(ID.to_string()), Owner)
+		self.Replace(Family::Comments, Key::Identifier(ID.to_string()), Owner)
 	}
 
 	/// Removes a `comments` key without an owner check.
 	pub fn Release_Comment(&self, ID:&str) -> Option<Entry> {
-		self.Release(Family::"comments", Key::Identifier(ID.to_string()))
+		self.Release(Family::Comments, Key::Identifier(ID.to_string()))
 	}
 
 	/// Removes a `comments` key when `Owner` holds it.
 	pub fn Unregister_Comment(&self, ID:&str, Owner:&str) -> Result<Entry, Refusal> {
-		self.Unregister(Family::"comments", Key::Identifier(ID.to_string()), Owner)
+		self.Unregister(Family::Comments, Key::Identifier(ID.to_string()), Owner)
 	}
 
 	/// Registers a `notebooks` key; a duplicate is refused.
 	pub fn Register_Notebook(&self, ID:&str, Owner:&str) -> Result<Outcome, Refusal> {
-		self.Register(Family::"notebooks", Key::Identifier(ID.to_string()), Owner)
+		self.Register(Family::Notebooks, Key::Identifier(ID.to_string()), Owner)
 	}
 
 	/// Replaces a `notebooks` key owned by the same owner.
 	pub fn Replace_Notebook(&self, ID:&str, Owner:&str) -> Result<Outcome, Refusal> {
-		self.Replace(Family::"notebooks", Key::Identifier(ID.to_string()), Owner)
+		self.Replace(Family::Notebooks, Key::Identifier(ID.to_string()), Owner)
 	}
 
 	/// Removes a `notebooks` key without an owner check.
 	pub fn Release_Notebook(&self, ID:&str) -> Option<Entry> {
-		self.Release(Family::"notebooks", Key::Identifier(ID.to_string()))
+		self.Release(Family::Notebooks, Key::Identifier(ID.to_string()))
 	}
 
 	/// Removes a `notebooks` key when `Owner` holds it.
 	pub fn Unregister_Notebook(&self, ID:&str, Owner:&str) -> Result<Entry, Refusal> {
-		self.Unregister(Family::"notebooks", Key::Identifier(ID.to_string()), Owner)
+		self.Unregister(Family::Notebooks, Key::Identifier(ID.to_string()), Owner)
 	}
 
 	/// Registers a `chat` key; a duplicate is refused.
 	pub fn Register_Chat(&self, ID:&str, Owner:&str) -> Result<Outcome, Refusal> {
-		self.Register(Family::"chat", Key::Identifier(ID.to_string()), Owner)
+		self.Register(Family::Chat, Key::Identifier(ID.to_string()), Owner)
 	}
 
 	/// Replaces a `chat` key owned by the same owner.
 	pub fn Replace_Chat(&self, ID:&str, Owner:&str) -> Result<Outcome, Refusal> {
-		self.Replace(Family::"chat", Key::Identifier(ID.to_string()), Owner)
+		self.Replace(Family::Chat, Key::Identifier(ID.to_string()), Owner)
 	}
 
 	/// Removes a `chat` key without an owner check.
 	pub fn Release_Chat(&self, ID:&str) -> Option<Entry> {
-		self.Release(Family::"chat", Key::Identifier(ID.to_string()))
+		self.Release(Family::Chat, Key::Identifier(ID.to_string()))
 	}
 
 	/// Removes a `chat` key when `Owner` holds it.
 	pub fn Unregister_Chat(&self, ID:&str, Owner:&str) -> Result<Entry, Refusal> {
-		self.Unregister(Family::"chat", Key::Identifier(ID.to_string()), Owner)
+		self.Unregister(Family::Chat, Key::Identifier(ID.to_string()), Owner)
 	}
 
 }

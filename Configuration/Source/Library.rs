@@ -124,7 +124,6 @@ pub use Services::{
 	Storage,
 	Synchronization,
 	Tasks,
-	Terminal,
 	Testing,
 	TreeView,
 	URIHandler,

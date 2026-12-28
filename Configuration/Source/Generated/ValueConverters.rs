@@ -121,9 +121,9 @@ pub fn Position_FromWire(Value:&Value) -> Option<crate::LanguageFeature::DTO::Po
 pub fn Position_ToWire(From:&crate::LanguageFeature::DTO::Position::Struct) -> Value {
 	let mut Out = Map::new();
 
-	Out.insert("lineNumber".to_string(), Value::from(From.LineNumber.saturating_add_signed(1i64)));
+	Out.insert("lineNumber".to_string(), Value::from(From.LineNumber.saturating_add_signed(1i32)));
 
-	Out.insert("column".to_string(), Value::from(From.Column.saturating_add_signed(1i64)));
+	Out.insert("column".to_string(), Value::from(From.Column.saturating_add_signed(1i32)));
 
 	Value::Object(Out)
 }
@@ -142,13 +142,13 @@ pub fn Range_FromWire(Value:&Value) -> Option<crate::LanguageFeature::DTO::Range
 pub fn Range_ToWire(From:&crate::LanguageFeature::DTO::Range::Struct) -> Value {
 	let mut Out = Map::new();
 
-	Out.insert("startLineNumber".to_string(), Value::from(From.StartLineNumber.saturating_add_signed(1i64)));
+	Out.insert("startLineNumber".to_string(), Value::from(From.StartLineNumber.saturating_add_signed(1i32)));
 
-	Out.insert("startColumn".to_string(), Value::from(From.StartColumn.saturating_add_signed(1i64)));
+	Out.insert("startColumn".to_string(), Value::from(From.StartColumn.saturating_add_signed(1i32)));
 
-	Out.insert("endLineNumber".to_string(), Value::from(From.EndLineNumber.saturating_add_signed(1i64)));
+	Out.insert("endLineNumber".to_string(), Value::from(From.EndLineNumber.saturating_add_signed(1i32)));
 
-	Out.insert("endColumn".to_string(), Value::from(From.EndColumn.saturating_add_signed(1i64)));
+	Out.insert("endColumn".to_string(), Value::from(From.EndColumn.saturating_add_signed(1i32)));
 
 	Value::Object(Out)
 }
@@ -213,17 +213,17 @@ pub fn Diagnostic_FromWire(Value:&Value) -> Option<crate::Diagnostic::DTO::Marke
 pub fn Diagnostic_ToWire(From:&crate::Diagnostic::DTO::MarkerData::Struct) -> Value {
 	let mut Out = Map::new();
 
-	Out.insert("startLineNumber".to_string(), Value::from(From.StartLineNumber.saturating_add_signed(0i64)));
+	Out.insert("startLineNumber".to_string(), Value::from(From.StartLineNumber.saturating_add_signed(0i32)));
 
-	Out.insert("startColumn".to_string(), Value::from(From.StartColumn.saturating_add_signed(0i64)));
+	Out.insert("startColumn".to_string(), Value::from(From.StartColumn.saturating_add_signed(0i32)));
 
-	Out.insert("endLineNumber".to_string(), Value::from(From.EndLineNumber.saturating_add_signed(0i64)));
+	Out.insert("endLineNumber".to_string(), Value::from(From.EndLineNumber.saturating_add_signed(0i32)));
 
-	Out.insert("endColumn".to_string(), Value::from(From.EndColumn.saturating_add_signed(0i64)));
+	Out.insert("endColumn".to_string(), Value::from(From.EndColumn.saturating_add_signed(0i32)));
 
 	Out.insert("message".to_string(), Value::String(From.Message.clone()));
 
-	Out.insert("severity".to_string(), Value::from(From.Severity.saturating_add_signed(0i64)));
+	Out.insert("severity".to_string(), Value::from(From.Severity.saturating_add_signed(0i32)));
 
 	if let Some(Each) = &From.Source { Out.insert("source".to_string(), Value::String(Each.clone())); }
 
@@ -277,9 +277,9 @@ pub fn NotebookRange_FromWire(Value:&Value) -> Option<crate::Notebook::DTO::Docu
 pub fn NotebookRange_ToWire(From:&crate::Notebook::DTO::Document::NotebookRange::Struct) -> Value {
 	let mut Out = Map::new();
 
-	Out.insert("start".to_string(), Value::from(From.Start.saturating_add_signed(0i64)));
+	Out.insert("start".to_string(), Value::from(From.Start.saturating_add_signed(0i32)));
 
-	Out.insert("end".to_string(), Value::from(From.End.saturating_add_signed(0i64)));
+	Out.insert("end".to_string(), Value::from(From.End.saturating_add_signed(0i32)));
 
 	Value::Object(Out)
 }
@@ -296,7 +296,7 @@ pub fn DebugThread_FromWire(Value:&Value) -> Option<crate::Debug::DTO::Inspect::
 pub fn DebugThread_ToWire(From:&crate::Debug::DTO::Inspect::DebugThread::Struct) -> Value {
 	let mut Out = Map::new();
 
-	Out.insert("id".to_string(), Value::from(From.ID.saturating_add_signed(0i64)));
+	Out.insert("id".to_string(), Value::from(From.ID.saturating_add_signed(0i32)));
 
 	Out.insert("name".to_string(), Value::String(From.Name.clone()));
 
@@ -319,15 +319,15 @@ pub fn DebugStackFrame_FromWire(Value:&Value) -> Option<crate::Debug::DTO::Inspe
 pub fn DebugStackFrame_ToWire(From:&crate::Debug::DTO::Inspect::DebugStackFrame::Struct) -> Value {
 	let mut Out = Map::new();
 
-	Out.insert("id".to_string(), Value::from(From.ID.saturating_add_signed(0i64)));
+	Out.insert("id".to_string(), Value::from(From.ID.saturating_add_signed(0i32)));
 
 	Out.insert("name".to_string(), Value::String(From.Name.clone()));
 
 	if let Some(Each) = &From.SourceURI { Out.insert("sourceUri".to_string(), Value::String(Each.clone())); }
 
-	Out.insert("line".to_string(), Value::from(From.Line.saturating_add_signed(0i64)));
+	Out.insert("line".to_string(), Value::from(From.Line.saturating_add_signed(0i32)));
 
-	Out.insert("column".to_string(), Value::from(From.Column.saturating_add_signed(0i64)));
+	Out.insert("column".to_string(), Value::from(From.Column.saturating_add_signed(0i32)));
 
 	Value::Object(Out)
 }

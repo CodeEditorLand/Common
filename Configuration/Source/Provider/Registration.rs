@@ -663,13 +663,13 @@ impl Provider_Registration {\n\
 \t\tself.Unregister(Family::{:?}, {Value}, Owner)\n\
 \t}}\n",
 			Row.Name,
+			Row.Family,
 			Row.Name,
+			Row.Family,
 			Row.Name,
+			Row.Family,
 			Row.Name,
-			Row.Name,
-			Row.Name,
-			Row.Name,
-			Row.Name,
+			Row.Family,
 		));
 	}
 

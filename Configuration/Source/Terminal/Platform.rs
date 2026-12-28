@@ -20,7 +20,7 @@
 //!   so Windows and Unix behavior are both testable on any host.
 
 /// The platform a terminal registry row applies to.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum Enum {
 	/// Applies on every platform.
 	Any,
