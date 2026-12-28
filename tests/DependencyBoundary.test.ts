@@ -86,7 +86,7 @@ const RelativeImportBaseline: readonly string[] = [];
  * projection instead of a directive reaching into Rest's ignored output tree.
  */
 const RustPathBaseline: readonly string[] = [
-	"Element/Mountain/Configuration/Source/Command/Registry.rs:35 -> Element/Rest/Configuration/Generated/ContributionRegistry.rs",
+	"Element/Mountain/Configuration/Source/Command/Registry.rs:37 -> Element/Rest/Configuration/Generated/ContributionRegistry.rs",
 	"Element/Mountain/Configuration/Source/Library.rs:315 -> Element/Rest/Configuration/Generated/ConfigurationModel.rs",
 ];
 

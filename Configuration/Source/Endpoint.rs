@@ -4,19 +4,19 @@
 //!
 //! - `Row::Struct`: `Service`, `DefaultPort`, `EnvironmentOverride`, `Aliases`,
 //!   `Protocol` and `Owner` — the only declaration of a fixed loopback port.
-//! - `Table::Rows`: the authored rows for Mountain gRPC, Cocoon gRPC, the
-//!   Mountain DebugREPL server, its functional-smoke probe default and the Node
-//!   inspector/CDP harness default.
+//! - `Table::Rows`: the authored rows for Mountain gRPC, Cocoon gRPC, Air gRPC,
+//!   the Mountain DebugREPL server, its functional-smoke probe default, the
+//!   WebView2 debug CDP listener and the Node inspector/CDP harness default.
 //! - `Validate::Fn(Rows) -> Result<(), Error>`: refuses empty fields, a port
 //!   outside `1..=65535`, a duplicate service, a duplicate default port
 //!   (duplicate binding) and a duplicate override/alias name.
 //! - `Resolve::Fn(Rows, Service, Lookup) -> Result<u16, Error>`: resolves the
 //!   environment override (or alias), refuses an unparseable or zero value, and
 //!   falls back to the row's default port when no override is set.
-//! - `MountainGRPC`, `CocoonGRPC`, `MountainDebugREPL`,
-//!   `MountainDebugREPLProbe` and `NodeInspectorCDP` name the fixed services;
-//!   dynamic CDP/HTTP listeners (`0` = ephemeral) stay runtime-resolved and are
-//!   not constants here.
+//! - `MountainGRPC`, `CocoonGRPC`, `AirGRPC`, `MountainDebugREPL`,
+//!   `MountainDebugREPLProbe`, `WebView2CDP` and `NodeInspectorCDP` name the
+//!   fixed services; dynamic ephemeral listeners (`0` = ephemeral) stay
+//!   runtime-resolved and are not constants here.
 //!
 //! ## Limits
 //!
@@ -28,6 +28,8 @@
 //! - The DebugREPL server (`DebugREPLPort`, 5051) and the functional-smoke
 //!   probe (`LAND_REPL_PORT`, 5052) are separate rows because their defaults
 //!   currently differ; the table makes that drift explicit and validated.
+//! - Air's existing full-address override `AIR_GRPC_BIND_ADDRESS` is not a
+//!   port-only override; `AIR_GRPC_PORT` names the canonical port override.
 //!
 //! Schema index: this file declares its children and holds no definition of
 //! its own.

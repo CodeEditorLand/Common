@@ -242,8 +242,12 @@ describe("telemetry call-site drift", () => {
 		)) {
 			const Text = readFileSync(File, "utf8");
 
+			const Code = Text.split("\n")
+				.filter((Line) => !/^\s*\/\//.test(Line))
+				.join("\n");
+
 			for (const Invocation of Invocations(
-				Text,
+				Code,
 				/otel_(?:span|event)!\s*\(/g,
 			)) {
 				Count++;
@@ -339,6 +343,61 @@ describe("telemetry call-site drift", () => {
 		expect(EventEmit).toContain("Event::Resolve(Name)");
 	});
 
+	it("Cocoon OTLP bridge validates first-party land:* spans against the generated schema", () => {
+		const Source = readFileSync(
+			resolve(
+				LandRoot,
+				"Element/Cocoon/Source/Telemetry/OTLPBridge/Function/CaptureSpan.ts",
+			),
+			"utf8",
+		);
+
+		expect(Source).toContain("ResolveTelemetryEvent");
+		expect(Source).toContain('Name.startsWith("land:")');
+	});
+
+	it("direct Mountain emitter literals are limited to the documented deferred rows", () => {
+		const Deferred = new Set([
+			"mountain:feature:availability",
+			"mountain:feature:fallback",
+			"mountain.feature.fallback",
+		]);
+
+		const Literals: string[] = [];
+
+		const Dynamic: string[] = [];
+
+		for (const File of Files(
+			resolve(LandRoot, "Element/Mountain/Configuration/Source"),
+			".rs",
+		)) {
+			const Text = readFileSync(File, "utf8")
+				.split("\n")
+				.filter((Line) => !/^\s*\/\//.test(Line))
+				.join("\n");
+
+			for (const Invocation of Invocations(
+				Text,
+				/Diagnostics::Emit::(?:EmitSpan|EmitEvent|EmitMetric)::Fn\(/g,
+			)) {
+				const First = Invocation.trim().split(",")[0]?.trim() ?? "";
+
+				if (First.startsWith('"') && First.endsWith('"'))
+					Literals.push(First.slice(1, -1));
+				else Dynamic.push(First);
+			}
+		}
+
+		expect([...new Set(Literals)].sort()).toEqual(
+			[...Deferred].sort(),
+		);
+		expect(Dynamic.sort()).toEqual([
+			"Metric.name.as_str()",
+			"Name",
+			"Span.name.as_str()",
+		]);
+	});
+
 	it("every literal land:* mark in Sky resolves to a generated mark row", () => {
 		const Unknown: string[] = [];
 
@@ -380,18 +439,29 @@ describe("telemetry call-site drift", () => {
 			)) {
 				const First = Invocation.trim().split(",")[0]?.trim() ?? "";
 
-				if (/^["']/.test(First))
+				if (/^["'`]land:/.test(First) && !First.includes("${"))
 					Offenders.push(`${File}: literal mark name ${First}`);
-
-				if (/^`/.test(First) && !First.includes("${"))
-					Offenders.push(
-						`${File}: static template mark name ${First}`,
-					);
 			}
+
+			const HasStaticLandMark = [
+				...Text.matchAll(/performance\.(?:mark|measure)\(/g),
+			].some((Match) => {
+				const Rest = Text.slice(Match.index ?? 0);
+
+				const Open = Rest.indexOf("(");
+
+				const First = Rest.slice(Open + 1).trim().split(",")[0]?.trim();
+
+				return (
+					First !== undefined &&
+					/^["'`]land:/.test(First) &&
+					!First.includes("${")
+				);
+			});
 
 			if (
 				(Text.includes("TelemetryEvents.") ||
-					/performance\.(?:mark|measure)\([^)]*land:/.test(Text)) &&
+					HasStaticLandMark) &&
 				!Text.includes("Generated/TelemetrySchema.js")
 			)
 				Offenders.push(

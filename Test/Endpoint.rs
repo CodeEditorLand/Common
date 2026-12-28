@@ -41,7 +41,7 @@ fn Authored_Table_Is_Valid_And_Carries_The_Fixed_Defaults() {
 	let Ports:Vec<u16> =
 		Table::Rows.iter().map(|Each| Each.DefaultPort).collect();
 
-	assert_eq!(Ports, vec![50051, 50052, 5051, 5052, 9229]);
+	assert_eq!(Ports, vec![50051, 50052, 50053, 5051, 5052, 9222, 9229]);
 
 	assert!(Table::Rows.iter().all(|Each| !Each.Protocol.is_empty()));
 

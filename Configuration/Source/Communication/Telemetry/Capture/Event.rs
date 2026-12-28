@@ -13,9 +13,9 @@
 //!   helper.
 //! - `MUST NOT` emit when `Allowed::OTLP::Fn()` is `false` (mechanism:
 //!   `EmitOTLPSpan::Span::Fn` early return).
-//! - There is no unvalidated string emit entry: callers either pass a
-//!   generated `Event` row through `Typed` or a schema name through `Try_Fn`,
-//!   which returns the refusal instead of bypassing validation.
+//! - There is no unvalidated string emit entry: callers either pass a generated
+//!   `Event` row through `Typed` or a schema name through `Try_Fn`, which
+//!   returns the refusal instead of bypassing validation.
 //!
 //! ## Limits
 //!

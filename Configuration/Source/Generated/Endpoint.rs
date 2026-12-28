@@ -15,6 +15,12 @@ pub const CocoonGRPC_DefaultPort:u16 = 50052;
 /// `CocoonGRPC` primary environment override.
 pub const CocoonGRPC_EnvironmentOverride:&str = "COCOON_GRPC_PORT";
 
+/// `AirGRPC` (gRPC) default port owned by Air/Vine.
+pub const AirGRPC_DefaultPort:u16 = 50053;
+
+/// `AirGRPC` primary environment override.
+pub const AirGRPC_EnvironmentOverride:&str = "AIR_GRPC_PORT";
+
 /// `MountainDebugREPL` (TCP) default port owned by Mountain.
 pub const MountainDebugREPL_DefaultPort:u16 = 5051;
 
@@ -27,6 +33,12 @@ pub const MountainDebugREPLProbe_DefaultPort:u16 = 5052;
 /// `MountainDebugREPLProbe` primary environment override.
 pub const MountainDebugREPLProbe_EnvironmentOverride:&str = "LAND_REPL_PORT";
 
+/// `WebView2CDP` (CDP) default port owned by Mountain.
+pub const WebView2CDP_DefaultPort:u16 = 9222;
+
+/// `WebView2CDP` primary environment override.
+pub const WebView2CDP_EnvironmentOverride:&str = "CdpPort";
+
 /// `NodeInspectorCDP` (CDP) default port owned by Water/Harness.
 pub const NodeInspectorCDP_DefaultPort:u16 = 9229;
 
@@ -34,4 +46,4 @@ pub const NodeInspectorCDP_DefaultPort:u16 = 9229;
 pub const NodeInspectorCDP_EnvironmentOverride:&str = "LAND_CDP_PORT";
 
 /// Number of fixed endpoints.
-pub const Count:usize = 5;
+pub const Count:usize = 7;

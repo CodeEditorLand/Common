@@ -22,8 +22,10 @@ export interface EndpointRow {
 export const Endpoints: readonly EndpointRow[] = [
 	{ Service: "MountainGRPC", DefaultPort: 50051, EnvironmentOverride: "NetworkMountainPort", Aliases: ["MOUNTAIN_GRPC_PORT", "LAND_MOUNTAIN_GRPC"], Protocol: "gRPC", Owner: "Mountain/Vine" },
 	{ Service: "CocoonGRPC", DefaultPort: 50052, EnvironmentOverride: "COCOON_GRPC_PORT", Aliases: ["NetworkCocoonPort"], Protocol: "gRPC", Owner: "Cocoon/Mountain" },
+	{ Service: "AirGRPC", DefaultPort: 50053, EnvironmentOverride: "AIR_GRPC_PORT", Aliases: [], Protocol: "gRPC", Owner: "Air/Vine" },
 	{ Service: "MountainDebugREPL", DefaultPort: 5051, EnvironmentOverride: "DebugREPLPort", Aliases: [], Protocol: "TCP", Owner: "Mountain" },
 	{ Service: "MountainDebugREPLProbe", DefaultPort: 5052, EnvironmentOverride: "LAND_REPL_PORT", Aliases: [], Protocol: "TCP", Owner: "Mountain/Test" },
+	{ Service: "WebView2CDP", DefaultPort: 9222, EnvironmentOverride: "CdpPort", Aliases: [], Protocol: "CDP", Owner: "Mountain" },
 	{ Service: "NodeInspectorCDP", DefaultPort: 9229, EnvironmentOverride: "LAND_CDP_PORT", Aliases: [], Protocol: "CDP", Owner: "Water/Harness" },
 ];
 
@@ -35,6 +37,10 @@ export const CocoonGRPC_DefaultPort = 50052;
 
 export const CocoonGRPC_EnvironmentOverride = "COCOON_GRPC_PORT";
 
+export const AirGRPC_DefaultPort = 50053;
+
+export const AirGRPC_EnvironmentOverride = "AIR_GRPC_PORT";
+
 export const MountainDebugREPL_DefaultPort = 5051;
 
 export const MountainDebugREPL_EnvironmentOverride = "DebugREPLPort";
@@ -42,6 +48,10 @@ export const MountainDebugREPL_EnvironmentOverride = "DebugREPLPort";
 export const MountainDebugREPLProbe_DefaultPort = 5052;
 
 export const MountainDebugREPLProbe_EnvironmentOverride = "LAND_REPL_PORT";
+
+export const WebView2CDP_DefaultPort = 9222;
+
+export const WebView2CDP_EnvironmentOverride = "CdpPort";
 
 export const NodeInspectorCDP_DefaultPort = 9229;
 

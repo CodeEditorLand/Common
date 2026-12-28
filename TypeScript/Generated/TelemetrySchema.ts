@@ -533,3 +533,4 @@ export function TelemetryErrorName(Tier: string): string {
 export function TelemetryIPCSpanName(Command: string, Error: boolean): string {
 	return Error ? `land:mountain:ipc:${Command}:error` : `land:mountain:ipc:${Command}`;
 }
+

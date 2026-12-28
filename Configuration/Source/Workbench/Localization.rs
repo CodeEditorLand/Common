@@ -37,6 +37,11 @@ pub mod DTO;
 /// locale registry (`Maintain Tools NLS`).
 pub mod LocaleLabels;
 
+/// The one runtime localization resolver over the generated NLS bundles and
+/// locale registry, shared `Hosted::ExtensionManifest` message helpers and
+/// `l10n` bundle paths.
+pub mod Resolver;
+
 /// The `l10n` namespace contract for an environment component: bundle
 /// lookup, translation and bundle URI resolution.
 #[async_trait]

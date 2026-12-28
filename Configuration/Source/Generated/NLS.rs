@@ -2,9 +2,11 @@
 //!
 //! ## Contract
 //!
-//! - `PackageBundles`: typed extension manifest NLS message rows projected from
-//!   the pinned upstream `extensions/*/package.nls*.json` bundles by the
-//!   `tools.nls` derivation domain (`Maintain Tools NLS`).
+//! - `PackageBundles`: typed extension manifest NLS message rows and the
+//!   sorted distinct typed message keys (`Message_Key`, `MESSAGE_KEYS`,
+//!   `Find_Message_Key`) projected from the pinned upstream
+//!   `extensions/*/package.nls*.json` bundles by the `tools.nls` derivation
+//!   domain (`Maintain Tools NLS`).
 //! - `Locales`: the upstream `build/lib/i18n.ts` locale rows folded with the
 //!   authored `Common::Localization::LocaleLabels` display-label registry.
 //!

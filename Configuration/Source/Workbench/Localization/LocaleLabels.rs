@@ -19,9 +19,8 @@
 //!   the consumer.
 //!
 //! Because: one registry in the localization contract owner holds the display
-//! labels; Mountain's
-//! `LocalizationProvider::LocaleLabel` and every generated projection consume
-//! it instead of keeping a private `match` table.
+//! labels; `Common::Localization::Resolver::Locale_Label` and every generated
+//! projection consume it instead of keeping a private `match` table.
 
 /// Locale identifier alias (lowercase) to display label, sorted by alias.
 pub const LOCALE_LABELS:&[(&str, &str)] = &[

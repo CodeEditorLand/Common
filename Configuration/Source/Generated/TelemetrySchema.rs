@@ -1806,3 +1806,4 @@ pub fn IpcSpanName(Command:&str, Error:bool) -> String {
 pub fn Validate_Event(Id:&str, Properties:&[(&str, &str)]) -> Result<(), crate::Telemetry::Schema::Refusal> {
 	crate::Telemetry::Schema::Validate_Event(Id, Properties)
 }
+

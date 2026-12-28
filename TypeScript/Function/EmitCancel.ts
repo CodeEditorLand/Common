@@ -13,6 +13,10 @@
  *   `SystemClock`.
  * - `MUST` never await the invoke, never throw when the invoke rejects and
  *   never throw when the invoke throws synchronously.
+ * - A rejected or synchronously thrown invoke is recorded through the shared
+ *   `RecordDiagnostic` owner as `DiagnosticEvent.WindCancelFailed` with
+ *   `Channel`, `FailureName` and `Source` fields; the caller is still never
+ *   interrupted.
  * - `Channel` scopes Mountain's tombstone registry (`wind` or `sky`); each
  *   Element binds only its own channel and does not keep a local envelope copy.
  *
@@ -25,6 +29,7 @@
  */
 
 import { SystemClock, type Clock } from "./Clock.js";
+import RecordDiagnostic, { DiagnosticEvent } from "./RecordDiagnostic.js";
 
 /** Tauri invoke signature the envelope needs. */
 export type CancelInvoke = (
@@ -62,6 +67,28 @@ export const EmitCancel = (
 
 				timestamp: Clock.WallMillis(),
 			},
-		}).catch(() => {});
-	} catch {}
+		}).catch((Failure: unknown) => {
+			RecordDiagnostic(
+				DiagnosticEvent.WindCancelFailed,
+				Failure instanceof Error ? Failure.message : String(Failure),
+				{
+					FailureName:
+						Failure instanceof Error ? Failure.name : typeof Failure,
+					Channel,
+					Source: "EmitCancel.ts:Invoke",
+				},
+			);
+		});
+	} catch (Failure) {
+		RecordDiagnostic(
+			DiagnosticEvent.WindCancelFailed,
+			Failure instanceof Error ? Failure.message : String(Failure),
+			{
+				FailureName:
+					Failure instanceof Error ? Failure.name : typeof Failure,
+				Channel,
+				Source: "EmitCancel.ts:InvokeSync",
+			},
+		);
+	}
 };
