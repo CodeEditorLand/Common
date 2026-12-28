@@ -7,17 +7,91 @@
 //!   (`LAND_BUILD_IDENTITY`, `LAND_BUILD_IDENTITY_JSON`) for this package.
 //! - `MUST` derive the identity through `Identity::Emit::Fn`, so the watch list
 //!   and the hashed list are the same list.
+//! - Emits the generated error-taxonomy projections (`Configuration/Source/
+//!   Generated/ErrorTaxonomy.rs` and `TypeScript/Function/ErrorTaxonomy.ts`)
+//!   from the one authored table in `Substrate/Hosted/Source/ErrorTaxonomy.rs`
+//!   with `rerun-if-changed` on that source, write-if-changed so unchanged
+//!   inputs stay cached.
+//! - Validates the one authored telemetry schema in
+//!   `Configuration/Source/Communication/Telemetry/Schema.rs`, then emits the
+//!   generated typed Rust and TypeScript projections
+//!   (`Configuration/Source/Generated/TelemetrySchema.rs` and
+//!   `TypeScript/Generated/TelemetrySchema.ts`) with `rerun-if-changed` on the
+//!   schema, write-if-changed so unchanged inputs stay cached. An invalid
+//!   schema fails this build.
 //! - Refuses an unreadable manifest or an identity capture failure (mechanism:
 //!   `Result` propagated with `?`).
 //!
 //! ## Limits
 //!
 //! - Does not own the identity derivation; the `Identity` crate owns it.
+//! - Does not own the taxonomy; `Hosted::ErrorTaxonomy` owns the rows and
+//!   renderers and this script only writes the projections.
 //! - Does not decide the package version; it only requires `Cargo.toml` to
 //!   state one.
+
+const TaxonomySource:&str = "../../../Substrate/Hosted/Source/ErrorTaxonomy.rs";
+
+const GeneratedRust:&str = "Configuration/Source/Generated/ErrorTaxonomy.rs";
+
+const GeneratedTypeScript:&str = "TypeScript/Function/ErrorTaxonomy.ts";
+
+const TelemetrySchemaSource:&str =
+	"Configuration/Source/Communication/Telemetry/Schema.rs";
+
+const GeneratedTelemetryRust:&str =
+	"Configuration/Source/Generated/TelemetrySchema.rs";
+
+const GeneratedTelemetryTypeScript:&str =
+	"TypeScript/Generated/TelemetrySchema.ts";
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
 	Identity::Emit::Standard::Fn()?;
 
+	EmitErrorTaxonomy()?;
+
+	EmitTelemetrySchema()?;
+
 	Ok(())
 }
+
+fn EmitErrorTaxonomy() -> Result<(), Box<dyn std::error::Error>> {
+	println!("cargo:rerun-if-changed={TaxonomySource}");
+
+	EmitProjection(GeneratedRust, &ErrorTaxonomy::Render_Rust())?;
+
+	EmitProjection(GeneratedTypeScript, &ErrorTaxonomy::Render_TypeScript())?;
+
+	Ok(())
+}
+
+fn EmitProjection(Path:&str, Content:&str) -> std::io::Result<()> {
+	if std::fs::read_to_string(Path).ok().as_deref() != Some(Content) {
+		std::fs::write(Path, Content)?;
+	}
+
+	Ok(())
+}
+
+fn EmitTelemetrySchema() -> Result<(), Box<dyn std::error::Error>> {
+	println!("cargo:rerun-if-changed={TelemetrySchemaSource}");
+
+	TelemetrySchema::Validate().map_err(|Reason| {
+		std::io::Error::new(std::io::ErrorKind::InvalidData, Reason)
+	})?;
+
+	EmitProjection(GeneratedTelemetryRust, &TelemetrySchema::Render_Rust())?;
+
+	EmitProjection(
+		GeneratedTelemetryTypeScript,
+		&TelemetrySchema::Render_TypeScript(),
+	)?;
+
+	Ok(())
+}
+
+#[path = "../../../Substrate/Hosted/Source/ErrorTaxonomy.rs"]
+mod ErrorTaxonomy;
+
+#[path = "Source/Communication/Telemetry/Schema.rs"]
+mod TelemetrySchema;

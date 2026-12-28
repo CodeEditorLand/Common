@@ -4,9 +4,43 @@
 //!
 //! - `ProductIdentity`: product identity constants projected from
 //!   `Element/Sky/Public/product.json` by `Maintain Codegen Identity`.
+//! - `Endpoint`: fixed-endpoint constants projected from
+//!   `Common::Endpoint::Table` by `Maintain Codegen Endpoint`.
+//! - `IdentifierVocabulary`: the folded compile-time `LanguageID` enum, the
+//!   typed `Vocabulary` enum and the re-exported `Entry`/`View` BTreeMap read
+//!   model over the store-backed VS Code identifier rows in
+//!   `Target/Knowledge.redb`, projected by `Maintain Codegen Identity`.
+//! - `ErrorTaxonomy`: the closed `Code` enum, wire accessors and
+//!   `Error_Common::Enum` conversions projected from the one authored table in
+//!   `Substrate/Hosted/Source/ErrorTaxonomy.rs` by Common's build script.
+//! - `TelemetrySchema`: the closed `Event` enum, property/attribute constants
+//!   and OTel/1DS mapping table projected from the one authored table in
+//!   `Common::Telemetry::Schema` by Common's build script.
+//! - `ServiceRegistry`: typed service identifiers and lookup table projected
+//!   from `Element/Sky/Model/Services.json` by `Maintain Codegen Services`.
+//! - `Contract`: the generated cross-language contract DTOs/codecs projected
+//!   from the one authored `Maintain::Contract` schema by
+//!   `Maintain.Codegen.DTO` (`dto/3`). Mountain/Vine producers construct these
+//!   Rust structs directly; Sky consumers decode the matching TypeScript
+//!   codecs.
 //!
 //! ## Limits
 //!
 //! - Nothing at this level: declaration file; each child owns its own contract.
 
 pub mod ProductIdentity;
+
+pub mod Endpoint;
+
+pub mod IdentifierVocabulary;
+
+pub mod ErrorTaxonomy;
+
+pub mod TelemetrySchema;
+
+pub mod ServiceRegistry;
+
+/// Typed NLS projections owned by Maintain Tools NLS.
+pub mod NLS;
+
+pub mod Contract;

@@ -20,15 +20,19 @@
 /// Emitted as `land:<tier>:session:start` with `pid`, `os`, and `arch`
 /// attributes. Called once during boot by `Initialize::Fn`.
 pub fn Fn() {
-	Capture::Event::Fn(
-		&format!(
-			"land:{}:session:start",
-			Client::TierStatic.get().map(|T| T.AsStr()).unwrap_or("common")
-		),
+	let Tier = Client::TierStatic.get().map(|T| T.AsStr()).unwrap_or("common");
+
+	let Pid = format!("{}", std::process::id());
+
+	let _ = Capture::Event::Try_Fn(
+		&crate::Generated::TelemetrySchema::SessionStartName(Tier),
 		Some(vec![
-			("pid", format!("{}", std::process::id()).as_str()),
-			("os", std::env::consts::OS),
-			("arch", std::env::consts::ARCH),
+			(crate::Generated::TelemetrySchema::Keys::PID, Pid.as_str()),
+			(crate::Generated::TelemetrySchema::Keys::OS, std::env::consts::OS),
+			(
+				crate::Generated::TelemetrySchema::Keys::Arch,
+				std::env::consts::ARCH,
+			),
 		]),
 	);
 }

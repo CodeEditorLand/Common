@@ -19,6 +19,14 @@
 	"license": "CC0-1.0",
 	"private": false,
 	"exports": {
+		"./Target/Function/*.js": {
+			"types": "./TypeScript/Function/*.ts",
+			"default": "./Target/Function/*.js"
+		},
+		"./Generated/*.js": {
+			"types": "./TypeScript/Generated/*.ts",
+			"default": "./Target/Generated/*.js"
+		},
 		"./*": "./*"
 	},
 	"scripts": {
@@ -28,7 +36,6 @@
 	},
 	"devDependencies": {
 		"@cloudflare/workers-types": "5.20261223.1",
-		"@codeeditorland/rest": "0.0.1",
 		"vitest": "5.1.2"
 	},
 	"publishConfig": {

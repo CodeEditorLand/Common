@@ -9,6 +9,14 @@
  *   string, URI component record (`{scheme, authority, path, query, fragment}`),
  *   tagged URI (`{external}` / `{href}`), or native path record (`{fsPath}` /
  *   `{path}` without a scheme, treated as `file`).
+ * - `NormalizeURIComponents(Value, StrictDecode?) -> any`: converts a URI
+ *   string, component record, tagged URI (`{external}` / `{href}`), or native
+ *   path record (`{fsPath}` / `{path}`) into the five-field URI component
+ *   record (`{scheme, authority, path, query, fragment}`) the ext host and
+ *   workbench consume. It keeps component case, decodes a string pathname
+ *   tolerantly (malformed escapes stay raw) unless `StrictDecode` is set, and
+ *   returns nullish, non-URI, empty or unparseable input unchanged. This is the
+ *   single component DTO converter; Cocoon and Sky delegate to it.
  * - Key shape is `scheme://authority/path[?query][#fragment]`; scheme and
  *   authority are lowercased, the path is percent-decoded (malformed escapes
  *   stay raw), backslashes become `/`, a leading Windows drive letter is
@@ -28,8 +36,12 @@
  * - `{fsPath}` is a native path and is not percent-decoded; `{path}` on a
  *   component record is decoded because component paths travel encoded on
  *   some wire paths.
- * - This is a comparison key, not a URI serializer: it never emits a string
- *   suitable for `URI.parse`.
+ * - `NormalizeURIKey` is a comparison key, not a URI serializer: it never emits
+ *   a string suitable for `URI.parse`.
+ * - `NormalizeURIComponents` is a DTO converter, not a comparison key: it keeps
+ *   the original scheme/authority case and the raw component path. With
+ *   `StrictDecode` it throws on an unparseable URL or malformed path escape so
+ *   strict callers can reject the input.
  */
 
 const SchemePattern = /^[a-zA-Z][a-zA-Z0-9+.-]*:/;
@@ -172,3 +184,99 @@ const NormalizeURIKey = (Value: unknown): string | undefined => {
 };
 
 export default NormalizeURIKey;
+
+/**
+ * Converts a URI string or URI DTO shape into the five-field component record.
+ * With `StrictDecode`, throws instead of keeping an unparseable URL or a
+ * malformed percent escape raw.
+ */
+export const NormalizeURIComponents = (
+	Value: any,
+	StrictDecode = false,
+): any => {
+	if (Value === null || Value === undefined) return Value;
+
+	if (
+		typeof Value === "object" &&
+		typeof Value.scheme === "string" &&
+		typeof Value.path === "string"
+	) {
+		return {
+			authority: Value.authority ?? "",
+
+			fragment: Value.fragment ?? "",
+
+			path: Value.path,
+
+			query: Value.query ?? "",
+
+			scheme: Value.scheme,
+		};
+	}
+
+	if (typeof Value === "object") {
+		// Legacy DTO spellings: `{ fsPath }`, `{ path }`, `{ href }`,
+		// `{ external }`.
+		for (const Key of ["href", "external"]) {
+			if (typeof Value[Key] === "string") {
+				return NormalizeURIComponents(Value[Key], StrictDecode);
+			}
+		}
+
+		const Native =
+			typeof Value.fsPath === "string"
+				? Value.fsPath
+				: typeof Value.path === "string"
+					? Value.path
+					: undefined;
+
+		if (Native !== undefined) {
+			let Slashed = Native.replace(/\\/g, "/");
+
+			if (!Slashed.startsWith("/")) Slashed = `/${Slashed}`;
+
+			return {
+				authority: "",
+
+				fragment: "",
+
+				path: Slashed,
+
+				query: "",
+
+				scheme:
+					typeof Value.scheme === "string" ? Value.scheme : "file",
+			};
+		}
+	}
+
+	if (typeof Value !== "string" || Value.length === 0) return Value;
+
+	try {
+		const Parsed = new URL(Value);
+
+		let Pathname = Parsed.pathname || "";
+
+		if (StrictDecode) {
+			Pathname = decodeURIComponent(Pathname);
+		} else {
+			Pathname = DecodePercentText(Pathname);
+		}
+
+		return {
+			authority: Parsed.host || "",
+
+			fragment: Parsed.hash ? Parsed.hash.slice(1) : "",
+
+			path: Pathname,
+
+			query: Parsed.search ? Parsed.search.slice(1) : "",
+
+			scheme: Parsed.protocol.replace(/:$/, ""),
+		};
+	} catch (Error) {
+		if (StrictDecode) throw Error;
+
+		return Value;
+	}
+};

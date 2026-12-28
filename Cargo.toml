@@ -102,3 +102,7 @@ path = "Test/TransportManifest.rs"
 [[test]]
 name = "Wire"
 path = "Test/Wire.rs"
+
+[[test]]
+name = "Endpoint"
+path = "Test/Endpoint.rs"

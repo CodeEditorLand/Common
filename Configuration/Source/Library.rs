@@ -59,8 +59,14 @@ pub mod Runtime;
 /// Tauri config
 pub mod Domain;
 
+/// the one authored table of fixed network endpoints
+pub mod Endpoint;
+
 /// generated projections owned by Maintain Codegen
 pub mod Generated;
+
+/// typed read model over the derived identifier vocabulary rows
+pub mod Vocabulary;
 
 /// transport layer and telemetry
 pub mod Communication;

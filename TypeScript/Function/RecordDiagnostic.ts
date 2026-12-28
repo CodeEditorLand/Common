@@ -5,14 +5,19 @@
  *
  * ## Contract
  *
- * - `DiagnosticEventRegistry` is the stable registry of event codes; each entry
- *   carries a default `Severity` (`debug`, `info`, `warn`, `error`) and a
- *   one-line `Summary`. `DiagnosticEvent` names the same codes for call sites.
+ * - `DiagnosticEventRegistry` and `DiagnosticEvent` are generated from the
+ *   single authored Rust table in
+ *   `Substrate/Hosted/Source/Diagnostic/CodeRegistry.rs` and re-exported here
+ *   from the generated `DiagnosticRegistry.ts`; each entry carries a default
+ *   `Severity` (`debug`, `info`, `warn`, `error`) and a one-line `Summary`.
  * - `RecordDiagnostic(<Code>, <Message>[, <Fields>[, <Correlation>]]) -> DiagnosticRecord`:
  *   normalizes one event (bounded message, bounded primitive fields, severity
  *   from the registry), merges the ambient correlation with the explicit one,
- *   updates bounded process-local counters and recent events, and forwards the
- *   record to the configured sink. It MUST NOT throw.
+ *   stamps `TimestampMillis` from the configured `Clock` (wall-clock epoch
+ *   milliseconds), updates bounded process-local counters and recent events,
+ *   and forwards the record to the configured sink. It MUST NOT throw.
+ * - `SetDiagnosticClock(<Clock> | undefined)`: injects the clock used for
+ *   `TimestampMillis`; `undefined` restores the process `SystemClock`.
  * - `WithDiagnosticCorrelation(<Correlation>, <Action>)`: runs `Action` with the
  *   ambient correlation extended by `Correlation`, restoring the previous
  *   correlation in `finally`; nested calls inherit outer IDs and may override
@@ -32,6 +37,8 @@
  * ## Limits
  *
  * - Process-local only; no persistence, timers, stack capture or transport.
+ *   Timestamps come from the injected `Clock` (default `SystemClock`), so tests
+ *   can inject `CreateManualClock` for deterministic readings.
  * - At most `MaximumDiagnosticCode` distinct codes and `MaximumDiagnosticRecent`
  *   recent events are retained; overflow increments `Dropped` while existing
  *   codes still aggregate. The sink still receives every event.
@@ -41,110 +48,16 @@
  *   dropped. Keys are sorted in both renderers for deterministic output.
  */
 
-/** Severity levels in increasing order of importance. */
-export type DiagnosticSeverity = "debug" | "info" | "warn" | "error";
+import { SystemClock, type Clock } from "./Clock.js";
 
-/** One stable event definition: default severity and one-line summary. */
-export interface DiagnosticEventDefinition {
-	readonly Severity: DiagnosticSeverity;
-	readonly Summary: string;
-}
+import {
+	DiagnosticEventRegistry,
+	type DiagnosticEventCode,
+	type DiagnosticEventDefinition,
+	type DiagnosticSeverity,
+} from "./DiagnosticRegistry.js";
 
-/** Stable registry of structured diagnostic event codes shared across Elements. */
-export const DiagnosticEventRegistry = {
-	"sky.bridge.diagnostic-delivery-failed": {
-		Severity: "warn",
-		Summary: "SkyBridge could not deliver a diagnostic line to Mountain",
-	},
-	"sky.bridge.handler-failed": {
-		Severity: "error",
-		Summary: "A SkyBridge channel handler threw",
-	},
-	"sky.bridge.listener-register-failed": {
-		Severity: "error",
-		Summary: "A SkyBridge channel listener could not be registered",
-	},
-	"sky.bridge.replay-events-failed": {
-		Severity: "warn",
-		Summary: "SkyBridge replay-events invocation failed",
-	},
-	"sky.progress.resolve-service": {
-		Severity: "warn",
-		Summary: "Sky progress could not read the workbench Progress service",
-	},
-	"sky.progress.with-progress": {
-		Severity: "error",
-		Summary: "Sky progress withProgress threw or rejected",
-	},
-	"sky.progress.report-pending": {
-		Severity: "warn",
-		Summary: "Sky progress could not replay a pending progress update",
-	},
-	"sky.progress.report-update": {
-		Severity: "warn",
-		Summary: "Sky progress could not report a progress update",
-	},
-	"sky.progress.notify-cancel": {
-		Severity: "warn",
-		Summary: "Sky progress could not deliver the cancellation notification",
-	},
-	"wind.mist.malformed-reply": {
-		Severity: "warn",
-		Summary: "MistWebSocketTransport dropped a malformed reply",
-	},
-	"wind.mist.malformed-reply-suppressed": {
-		Severity: "info",
-		Summary: "MistWebSocketTransport suppressed repeated malformed-reply warnings",
-	},
-	"wind.mist.invoke-disconnected": {
-		Severity: "warn",
-		Summary: "MistWebSocketTransport refused an RPC while disconnected",
-	},
-	"wind.mist.request-timeout": {
-		Severity: "warn",
-		Summary: "MistWebSocketTransport timed out waiting for a reply",
-	},
-	"cocoon.bridge.request-failed": {
-		Severity: "error",
-		Summary: "Cocoon could not complete a bridged request",
-	},
-	"mountain.ipc.dispatch-failed": {
-		Severity: "error",
-		Summary: "Mountain IPC dispatch failed",
-	},
-	"mountain.lifecycle.startup-failed": {
-		Severity: "error",
-		Summary: "Mountain runtime startup failed",
-	},
-	"mountain.lifecycle.shutdown-failed": {
-		Severity: "error",
-		Summary: "Mountain runtime shutdown failed",
-	},
-} as const satisfies Readonly<Record<string, DiagnosticEventDefinition>>;
-
-/** Stable event code. */
-export type DiagnosticEventCode = keyof typeof DiagnosticEventRegistry;
-
-/** Ergonomic names for the stable event codes. */
-export const DiagnosticEvent = {
-	BridgeDiagnosticDeliveryFailed: "sky.bridge.diagnostic-delivery-failed",
-	BridgeHandlerFailed: "sky.bridge.handler-failed",
-	BridgeListenerRegisterFailed: "sky.bridge.listener-register-failed",
-	BridgeReplayEventsFailed: "sky.bridge.replay-events-failed",
-	ProgressResolveServiceFailed: "sky.progress.resolve-service",
-	ProgressWithProgressFailed: "sky.progress.with-progress",
-	ProgressReportPendingFailed: "sky.progress.report-pending",
-	ProgressReportUpdateFailed: "sky.progress.report-update",
-	ProgressNotifyCancelFailed: "sky.progress.notify-cancel",
-	MistMalformedReply: "wind.mist.malformed-reply",
-	MistMalformedReplySuppressed: "wind.mist.malformed-reply-suppressed",
-	MistInvokeDisconnected: "wind.mist.invoke-disconnected",
-	MistRequestTimeout: "wind.mist.request-timeout",
-	CocoonBridgeRequestFailed: "cocoon.bridge.request-failed",
-	MountainIPCDispatchFailed: "mountain.ipc.dispatch-failed",
-	MountainLifecycleStartupFailed: "mountain.lifecycle.startup-failed",
-	MountainLifecycleShutdownFailed: "mountain.lifecycle.shutdown-failed",
-} as const satisfies Readonly<Record<string, DiagnosticEventCode>>;
+export * from "./DiagnosticRegistry.js";
 
 /** Primitive field value retained on a diagnostic record. */
 export type DiagnosticFieldValue = string | number | boolean;
@@ -254,7 +167,8 @@ const NormalizeCorrelation = (
 		NormalizeIdentifier(Explicit?.SessionID) ??
 		NormalizeIdentifier(Ambient.SessionID);
 	const RunID =
-		NormalizeIdentifier(Explicit?.RunID) ?? NormalizeIdentifier(Ambient.RunID);
+		NormalizeIdentifier(Explicit?.RunID) ??
+		NormalizeIdentifier(Ambient.RunID);
 	const RequestID =
 		NormalizeIdentifier(Explicit?.RequestID) ??
 		NormalizeIdentifier(Ambient.RequestID);
@@ -288,7 +202,9 @@ export const RenderDiagnosticJSON = (Record: DiagnosticRecord): string => {
 		severity: Record.Severity,
 		code: Record.Code,
 		message: Record.Message,
-		...(Record.SessionID === undefined ? {} : { sessionID: Record.SessionID }),
+		...(Record.SessionID === undefined
+			? {}
+			: { sessionID: Record.SessionID }),
 		...(Record.RunID === undefined ? {} : { runID: Record.RunID }),
 		...(Record.RequestID === undefined
 			? {}
@@ -342,6 +258,7 @@ const Store: {
 	Recent: DiagnosticRecord[];
 	Correlation: DiagnosticCorrelation;
 	Sink: DiagnosticSink;
+	Clock: Clock;
 } = {
 	Total: 0,
 	Dropped: 0,
@@ -349,6 +266,7 @@ const Store: {
 	Recent: [],
 	Correlation: {},
 	Sink: DefaultSink,
+	Clock: SystemClock,
 };
 
 /** Record one structured diagnostic event; never throws. */
@@ -366,7 +284,7 @@ const RecordDiagnostic = (
 	const Severity: DiagnosticSeverity = Definition?.Severity ?? "info";
 	const Merged = NormalizeCorrelation(Store.Correlation, Correlation);
 	const Record: DiagnosticRecord = {
-		TimestampMillis: Date.now(),
+		TimestampMillis: Store.Clock.WallMillis(),
 		Severity,
 		Code,
 		Message: BoundText(Message, MaximumDiagnosticMessage),
@@ -445,7 +363,7 @@ export const ReadDiagnostic = (
 	};
 };
 
-/** Clear every counter, recent event and the ambient correlation; the sink stays configured. */
+/** Clear every counter, recent event and the ambient correlation; the sink and clock stay configured. */
 export const ResetDiagnostic = (): void => {
 	Store.Total = 0;
 	Store.Dropped = 0;
@@ -457,4 +375,9 @@ export const ResetDiagnostic = (): void => {
 /** Replace the output sink; `undefined` restores the default human-readable console sink. */
 export const SetDiagnosticSink = (Sink?: DiagnosticSink): void => {
 	Store.Sink = Sink ?? DefaultSink;
+};
+
+/** Replace the timestamp clock; `undefined` restores the process `SystemClock`. */
+export const SetDiagnosticClock = (Clock?: Clock): void => {
+	Store.Clock = Clock ?? SystemClock;
 };

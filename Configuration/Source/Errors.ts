@@ -8,6 +8,10 @@
  * - `makeError<E, R>(type, extra?) -> Tagged<E, R>`: returns `{ type, ...extra }`; errors are plain objects, not classes.
  * - `Errors.notFound(id?)`, `Errors.timeout(ms)`, `Errors.stateLockPoisoned(context)`, `Errors.unhandled(message, cause?)` return the matching `Tagged` shapes.
  * - Callers MUST discriminate on `error.type` (mechanism: literal `type` in each `Tagged` variant).
+ * - `SerializeError`/`ParseWireError` and the `ErrorTaxonomy` lookup helpers are
+ *   re-exported from the generated `TypeScript/Function/ErrorTaxonomy.ts`; the
+ *   generated serializer maps tagged errors, thrown strings, `Error` instances
+ *   and wire payloads onto the one stable error-code taxonomy.
  *
  * ## Limits
  *
@@ -29,3 +33,27 @@ export type { default as NotFoundError } from "./Errors/Type/NotFoundError.js";
 export type { default as StateLockPoisoned } from "./Errors/Type/StateLockPoisoned.js";
 
 export { default as Errors } from "./Errors/Value/Errors.js";
+
+export {
+	ErrorCodes,
+	ErrorTaxonomy,
+	FindError,
+	FromGRPCStatus,
+	FromHTTPStatus,
+	FromLegacyErrorType,
+	FromRPCCode,
+	FromTauriCode,
+	ParseWireError,
+	RenderErrorMessage,
+	ResolveErrorCode,
+	SerializeError,
+	UnknownErrorCode,
+} from "../../TypeScript/Function/ErrorTaxonomy.js";
+
+export type {
+	ErrorCategory,
+	ErrorCode,
+	ErrorDescriptor,
+	ErrorSeverity,
+	ErrorWire,
+} from "../../TypeScript/Function/ErrorTaxonomy.js";

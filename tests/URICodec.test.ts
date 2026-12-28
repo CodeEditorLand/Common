@@ -19,7 +19,7 @@
  *
  * - StatusBar/SourceControl/Storage-entry DTO normalization is owned by the
  *   generated CrossLanguage contract codecs
- *   (`Element/Sky/Source/Generated/Contract/CrossLanguage.ts`), not by
+ *   (`Element/Common/TypeScript/Generated/Contract/CrossLanguage.ts`), not by
  *   hand-written Common normalizers.
  * - Does not exercise Mountain/Sky runtime senders; the wire shapes are taken
  *   from the static inventory in the consolidation report.
@@ -31,7 +31,9 @@ import DecodeStorageValue from "../TypeScript/Function/DecodeStorageValue.js";
 
 import EncodeStorageValue from "../TypeScript/Function/EncodeStorageValue.js";
 
-import NormalizeURIKey from "../TypeScript/Function/NormalizeURIKey.js";
+import NormalizeURIKey, {
+	NormalizeURIComponents,
+} from "../TypeScript/Function/NormalizeURIKey.js";
 
 describe("NormalizeURIKey", () => {
 	it("maps renderer text, components, tagged external/href and fsPath to one Windows drive key", () => {
@@ -129,6 +131,159 @@ describe("NormalizeURIKey", () => {
 			{},
 		]) {
 			expect(NormalizeURIKey(Invalid)).toBeUndefined();
+		}
+	});
+});
+
+describe("NormalizeURIComponents", () => {
+	it("decodes Windows drive URLs and percent-encoded path segments into components", () => {
+		expect(
+			NormalizeURIComponents(
+				"file:///D%3A/Developer/work/a%20b.ts?x=1#L2",
+			),
+		).toEqual({
+			authority: "",
+
+			fragment: "L2",
+
+			path: "/D:/Developer/work/a b.ts",
+
+			query: "x=1",
+
+			scheme: "file",
+		});
+
+		expect(NormalizeURIComponents("file:///D:/a/b.ts")).toMatchObject({
+			authority: "",
+
+			fragment: "",
+
+			path: "/D:/a/b.ts",
+
+			query: "",
+
+			scheme: "file",
+		});
+	});
+
+	it("converts tagged external/href and native fsPath records to the same component shape", () => {
+		const Expected = {
+			authority: "",
+
+			fragment: "",
+
+			path: "/D:/Developer/work/a.ts",
+
+			query: "",
+
+			scheme: "file",
+		};
+
+		expect(
+			NormalizeURIComponents({ external: "file:///D:/Developer/work/a.ts" }),
+		).toEqual(Expected);
+
+		expect(
+			NormalizeURIComponents({ href: "file:///D:/Developer/work/a.ts" }),
+		).toEqual(Expected);
+
+		expect(
+			NormalizeURIComponents({
+				fsPath: "D:\\Developer\\work\\a.ts",
+			}),
+		).toEqual(Expected);
+
+		expect(
+			NormalizeURIComponents({
+				path: "D:\\Developer\\work\\a.ts",
+			}),
+		).toEqual(Expected);
+
+		// A `{scheme, path}` component record keeps its raw path (Cocoon's
+		// component DTO contract); only native `{fsPath}`/`{path}` records and
+		// URL text are slash-normalized.
+		expect(
+			NormalizeURIComponents({
+				path: "D:\\Developer\\work\\a.ts",
+
+				scheme: "file",
+			}),
+		).toMatchObject({
+			path: "D:\\Developer\\work\\a.ts",
+
+			scheme: "file",
+		});
+	});
+
+	it("keeps component case and raw component paths while defaulting absent fields", () => {
+		expect(
+			NormalizeURIComponents({
+				authority: "SERVER",
+
+				fragment: "Frag",
+
+				path: "/D%3A/Developer/a%20b.ts",
+
+				query: "Ref=HEAD",
+
+				scheme: "FILE",
+			}),
+		).toEqual({
+			authority: "SERVER",
+
+			fragment: "Frag",
+
+			path: "/D%3A/Developer/a%20b.ts",
+
+			query: "Ref=HEAD",
+
+			scheme: "FILE",
+		});
+
+		expect(
+			NormalizeURIComponents({ path: "/a", scheme: "untitled" }),
+		).toEqual({
+			authority: "",
+
+			fragment: "",
+
+			path: "/a",
+
+			query: "",
+
+			scheme: "untitled",
+		});
+	});
+
+	it("keeps malformed escapes raw by default and throws only in strict mode", () => {
+		expect(NormalizeURIComponents("file:///D:/bad%ZZ.ts")).toMatchObject({
+			path: "/D:/bad%ZZ.ts",
+
+			scheme: "file",
+		});
+
+		expect(() =>
+			NormalizeURIComponents("file:///D:/bad%ZZ.ts", true),
+		).toThrow();
+
+		expect(() =>
+			NormalizeURIComponents("not a uri", true),
+		).toThrow();
+
+		expect(NormalizeURIComponents("not a uri")).toBe("not a uri");
+	});
+
+	it("returns nullish, empty and non-URI values unchanged", () => {
+		for (const Value of [
+			null,
+			undefined,
+			"",
+			42,
+			{},
+			{ scheme: "file" },
+			{ fsPath: 42 },
+		]) {
+			expect(NormalizeURIComponents(Value)).toEqual(Value);
 		}
 	});
 });

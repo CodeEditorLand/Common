@@ -33,6 +33,10 @@
 /// Data transfer objects for the localization surface.
 pub mod DTO;
 
+/// Authored locale display-label aliases folded into the generated NLS
+/// locale registry (`Maintain Tools NLS`).
+pub mod LocaleLabels;
+
 /// The `l10n` namespace contract for an environment component: bundle
 /// lookup, translation and bundle URI resolution.
 #[async_trait]

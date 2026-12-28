@@ -12,7 +12,9 @@
 //!   (`severity`, one-based start/end line and column, `message`, `source`,
 //!   `code`, `modelVersionId`, `relatedInformation`, `tags`, `origin`), fields
 //!   serialised `camelCase` with the optional fields omitted when `None` and an
-//!   empty `Message` omitted.
+//!   empty `Message` omitted; owns marker construction and position/source
+//!   validation so every Element shares one marker implementation.
+//! - `MarkerSeverity::Enum`: the numeric VS Code marker severity wire values.
 //! - `MUST` keep `URIs` as string URIs so the event payload stays a flat
 //!   serializable carrier (mechanism: `Vec<String>` field).
 //!
@@ -36,3 +38,7 @@ pub mod DiagnosticCollection;
 /// related information, tags and reporting origin.
 #[path = "DTO/MarkerData.rs"]
 pub mod MarkerData;
+
+/// Marker severity levels aligned with VS Code's numeric wire values.
+#[path = "DTO/MarkerSeverity.rs"]
+pub mod MarkerSeverity;

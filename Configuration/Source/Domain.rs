@@ -9,6 +9,10 @@ pub mod Probe;
 /// The user-data profile layout VS Code expects.
 pub mod Profile;
 
+/// The authored build-route presets, profiles and overlays shared by Mountain,
+/// Vine, Water and Maintain.
+pub mod Route;
+
 /// The Sky shell variants mapped onto Wind's route catalog.
 pub mod RouteShell;
 

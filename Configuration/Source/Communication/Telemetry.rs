@@ -3,8 +3,8 @@
 //! ## Contract
 //!
 //! - Schema index: declares the `Telemetry` namespace and its `Allowed`,
-//!   `Capture`, `Client`, `Configuration`, `EmitOTLPSpan`, `Initialize`, `Tier`
-//!   and `Traceparent` children only.
+//!   `Capture`, `Client`, `Configuration`, `EmitOTLPSpan`, `Initialize`,
+//!   `Schema`, `Tier` and `Traceparent` children only.
 //! - `MUST NOT` define items here; each child owns its behaviour and refusals.
 //!
 //! ## Limits
@@ -34,6 +34,10 @@ pub mod Initialize;
 
 /// Per-pipe gate checks (`OTLP`, `Cached`).
 pub mod Allowed;
+
+/// One authored telemetry schema: events, typed properties, severity/privacy
+/// and OTel/1DS mappings.
+pub mod Schema;
 
 /// Enum identifying the calling sidecar (Air, Echo, Rest, etc.).
 pub mod Tier;

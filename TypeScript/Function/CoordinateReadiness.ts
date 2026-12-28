@@ -13,10 +13,18 @@
  * ## Limits
  *
  * - No ambient polling: `FallbackIntervalMs`/`MaxFallbackChecks` exist only for legacy callers that explicitly opt in to a bounded fallback check.
- * - Timers are taken from the ambient realm; a host without `setTimeout` only gets immediate checks and event-driven wakeups.
+ * - Timers come from the injected `Clock` (`Options.Clock`, default `SystemClock`) through `ScheduleInterval`/`ScheduleTimeout`; a test injects `CreateManualClock` to drive fallback checks and timeouts deterministically. A clock without timer support only gets immediate checks and event-driven wakeups.
+ * - Cancellation is final: `Dispose`, `Cancel`, timeout expiry and `AbortSignal` clear every clock timer and listener they own.
  * - The gate never interprets the context; callers supply `Read`, `IsReady` and each apply closure reads its own handles at dispatch time.
  * - The sequencer orders only frames that carry an explicit numeric sequence; transports without sequence numbers keep their arrival order.
  */
+
+import {
+	ScheduleInterval,
+	ScheduleTimeout,
+	SystemClock,
+	type Clock,
+} from "./Clock.js";
 
 /** Minimal event target shared by the readiness gate and wait (`window`, `globalThis`, or a test fake). */
 export type ReadinessEventTarget = {
@@ -108,6 +116,9 @@ export interface ReadinessGateOptions<Context = unknown> {
 
 	/** Maximum fallback checks; default 0 (event-only, no timer). */
 	MaxFallbackChecks?: number | undefined;
+
+	/** Clock that schedules the legacy fallback interval; default `SystemClock`. */
+	Clock?: Clock | undefined;
 }
 
 /** Handle returned by `CreateReadinessGate`. */
@@ -175,6 +186,8 @@ export const CreateReadinessGate = <Context = unknown>(
 ): ReadinessGate<Context> => {
 	const Events = Options.Events;
 
+	const Clock = Options.Clock ?? SystemClock;
+
 	const MaxPending = Options.MaxPending ?? 4096;
 
 	const Overflow: ReadinessOverflow = Options.Overflow ?? "DropOldest";
@@ -189,7 +202,7 @@ export const CreateReadinessGate = <Context = unknown>(
 
 	const Pending: Entry[] = [];
 
-	let Timer: ReturnType<typeof setInterval> | undefined;
+	let Timer: ReturnType<typeof ScheduleInterval> | undefined;
 
 	let FallbackChecks = 0;
 
@@ -242,7 +255,7 @@ export const CreateReadinessGate = <Context = unknown>(
 	/** Stop the optional fallback timer and reset its check budget. */
 	const StopTimer = (): void => {
 		if (Timer !== undefined) {
-			clearInterval(Timer);
+			Timer.Cancel();
 
 			Timer = undefined;
 		}
@@ -316,17 +329,23 @@ export const CreateReadinessGate = <Context = unknown>(
 
 		FallbackChecks = 0;
 
-		Timer = setInterval(() => {
-			FallbackChecks += 1;
+		Timer = ScheduleInterval(
+			Clock,
+			() => {
+				FallbackChecks += 1;
 
-			Counters.PollAttempts += 1;
+				Counters.PollAttempts += 1;
 
-			Flush();
+				Flush();
 
-			if (Pending.length === 0 || FallbackChecks > MaxFallbackChecks) {
-				StopTimer();
-			}
-		}, FallbackIntervalMs);
+				if (Pending.length === 0 || FallbackChecks > MaxFallbackChecks) {
+					StopTimer();
+				}
+			},
+			FallbackIntervalMs,
+		);
+
+		if (!Timer.IsActive()) Timer = undefined;
 	};
 
 	/** Insert or replace a pending call; keyed entries keep their original position. */
@@ -523,6 +542,9 @@ export interface ReadinessWaitOptions<Context = unknown, Value = Context> {
 
 	/** Optional legacy fallback check interval in ms; default 0 (event-only, no timer). */
 	FallbackIntervalMs?: number | undefined;
+
+	/** Clock that schedules the timeout and legacy fallback interval; default `SystemClock`. */
+	Clock?: Clock | undefined;
 }
 
 /**
@@ -547,7 +569,9 @@ export const WaitForReadiness = async <Context = unknown, Value = Context>(
 
 	if (Options.Signal?.aborted) return undefined;
 
-	if (typeof setTimeout !== "function") return undefined;
+	const Clock = Options.Clock ?? SystemClock;
+
+	if (!Clock.SupportsTimers()) return undefined;
 
 	const TimeoutMs = Options.TimeoutMs ?? 30000;
 
@@ -560,9 +584,9 @@ export const WaitForReadiness = async <Context = unknown, Value = Context>(
 	return await new Promise<Value | undefined>((Finish) => {
 		let Done = false;
 
-		let Timer: ReturnType<typeof setTimeout> | undefined;
+		let Timer: ReturnType<typeof ScheduleTimeout> | undefined;
 
-		let Fallback: ReturnType<typeof setInterval> | undefined;
+		let Fallback: ReturnType<typeof ScheduleInterval> | undefined;
 
 		const Detach: Array<() => void> = [];
 
@@ -572,9 +596,9 @@ export const WaitForReadiness = async <Context = unknown, Value = Context>(
 
 			Done = true;
 
-			if (Timer !== undefined) clearTimeout(Timer);
+			Timer?.Cancel();
 
-			if (Fallback !== undefined) clearInterval(Fallback);
+			Fallback?.Cancel();
 
 			for (const Remove of Detach) {
 				try {
@@ -627,9 +651,11 @@ export const WaitForReadiness = async <Context = unknown, Value = Context>(
 			/* signal may not support listeners */
 		}
 
-		Timer = setTimeout(() => Complete(Check()), TimeoutMs);
+		Timer = ScheduleTimeout(Clock, () => Complete(Check()), TimeoutMs);
 
-		if (FallbackIntervalMs > 0) Fallback = setInterval(OnCheck, FallbackIntervalMs);
+		if (FallbackIntervalMs > 0) {
+			Fallback = ScheduleInterval(Clock, OnCheck, FallbackIntervalMs);
+		}
 	});
 };
 

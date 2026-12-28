@@ -17,9 +17,8 @@
  * ## Limits
  *
  * - Does not normalize `Date`/`Map`/`Set`; JSON semantics apply.
- * - This is the canonical encoder; Cocoon's `ExtHostCallbackRawStateOf`
- *   currently returns raw strings unchanged (legacy behavior) and should adopt
- *   this function when the storage payloads are migrated.
+ * - This is the canonical encoder; Cocoon's `ExtHostCallbackAcceptValueRoute`
+ *   consumes it for `ExtHostStorage.$acceptValue` state text.
  */
 
 /** Encodes one storage value as JSON state text (`undefined` when not storable). */
