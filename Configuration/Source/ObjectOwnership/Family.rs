@@ -13,7 +13,7 @@
 //! ## Limits
 //!
 //! - The family vocabulary is compile-time data; runtime registrations live in
-//!   `Hosted::Object::Registry`.
+//!   `Hosted::Object::Registry::Registry`.
 
 use std::fmt::{Display, Formatter, Result as Format_Result};
 

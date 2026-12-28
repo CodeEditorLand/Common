@@ -38,11 +38,11 @@ export interface ProviderRegistrationRow {
 export const ProviderRegistrationRows: readonly ProviderRegistrationRow[] = [
 	{
 		Family: "languageFeatures",
-		KeyKind: "handle",
+		KeyKind: "identifier",
 		Selector: true,
 		Owner: "Mountain/ExtensionState::ProviderRegistration",
 		Storage: "LanguageProviders",
-		Docs: "Language-feature providers keyed by the minted provider handle; selector matching stays in ProviderRegistration::GetProvidersForDocument.",
+		Docs: "Language-feature providers keyed by scoped identifier (handle:<n> for Mountain provider handles, registry:<registryKey> for Sky registry entries); selector matching stays in ProviderRegistration::GetProvidersForDocument.",
 	},
 	{
 		Family: "diagnostics",
@@ -435,20 +435,20 @@ export class ProviderRegistrationBroker {
 	}
 
 
-	RegisterLanguageFeature(Handle: number, Owner: string): ProviderRegistrationResult {
-		return this.Register("languageFeatures", ProviderRegistrationKeyText("handle", Handle), Owner);
+	RegisterLanguageFeature(ID: string, Owner: string): ProviderRegistrationResult {
+		return this.Register("languageFeatures", ProviderRegistrationKeyText("identifier", ID), Owner);
 	}
 
-	ReplaceLanguageFeature(Handle: number, Owner: string): ProviderRegistrationResult {
-		return this.Replace("languageFeatures", ProviderRegistrationKeyText("handle", Handle), Owner);
+	ReplaceLanguageFeature(ID: string, Owner: string): ProviderRegistrationResult {
+		return this.Replace("languageFeatures", ProviderRegistrationKeyText("identifier", ID), Owner);
 	}
 
-	ReleaseLanguageFeature(Handle: number): ProviderRegistrationEntry | undefined {
-		return this.Release("languageFeatures", ProviderRegistrationKeyText("handle", Handle));
+	ReleaseLanguageFeature(ID: string): ProviderRegistrationEntry | undefined {
+		return this.Release("languageFeatures", ProviderRegistrationKeyText("identifier", ID));
 	}
 
-	UnregisterLanguageFeature(Handle: number, Owner: string): ProviderRegistrationResult {
-		return this.Unregister("languageFeatures", ProviderRegistrationKeyText("handle", Handle), Owner);
+	UnregisterLanguageFeature(ID: string, Owner: string): ProviderRegistrationResult {
+		return this.Unregister("languageFeatures", ProviderRegistrationKeyText("identifier", ID), Owner);
 	}
 
 	RegisterDiagnostic(ID: string, Owner: string): ProviderRegistrationResult {

@@ -72,10 +72,13 @@ describe("ProviderRegistration", () => {
 		const Broker = new ProviderRegistrationBroker();
 
 		expect(
-			Broker.RegisterLanguageFeature(7, "cocoon-main").Ok,
+			Broker.RegisterLanguageFeature("handle:7", "cocoon-main").Ok,
 		).toBe(true);
 
-		const Refused = Broker.RegisterLanguageFeature(7, "cocoon-main");
+		const Refused = Broker.RegisterLanguageFeature(
+			"handle:7",
+			"cocoon-main",
+		);
 
 		expect(Refused.Ok).toBe(false);
 

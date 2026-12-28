@@ -17,10 +17,11 @@
 //!   `Maintain Codegen ObjectOwnership`; the generated files are
 //!   `Element/Common/Configuration/Source/Generated/ObjectOwnership.rs` and
 //!   `Element/Common/TypeScript/Generated/ObjectOwnership.ts`.
-//! - Runtime enforcement lives in `Hosted::Object::Registry` (one owner per
-//!   object, exclusive/upsert registration, owner-scoped update/disposal, DOM
-//!   association conflict and orphan audit); Mountain and Sky registries call
-//!   that ledger with the family slug and DOM handle from this contract.
+//! - Runtime enforcement lives in `Hosted::Object::Registry::Registry` (one
+//!   owner per object, exclusive/upsert registration, owner-scoped
+//!   update/disposal, DOM association conflict and orphan audit); Mountain and
+//!   Sky registries call that ledger with the family slug and DOM handle from
+//!   this contract.
 //!
 //! ## Limits
 //!

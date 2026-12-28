@@ -180,7 +180,7 @@ pub fn Table(Rows:&[Row]) -> Result<(), String> {
 
 	for (Index, Left) in Prefix_List.iter().enumerate() {
 		for Right in Prefix_List.iter().skip(Index + 1) {
-			if Left.starts_with(Right) || Right.starts_with(Left) {
+			if (*Left).starts_with(*Right) || (*Right).starts_with(*Left) {
 				return Err(format!(
 					"ambiguous DOM prefixes `{Left}` and `{Right}`"
 				));

@@ -7,8 +7,9 @@
 //!   owner is disposed together, for example an extension deactivation or
 //!   language provider unregister) and `SessionScope` (objects live for the
 //!   extension-host session and are cleared when the session resets).
-//! - Every family has exactly one disposal policy; `Hosted::Object::Registry`
-//!   provides `Dispose`, `Dispose_Owner` and `Clear` for the three policies.
+//! - Every family has exactly one disposal policy;
+//!   `Hosted::Object::Registry::Registry` provides `Dispose`, `Dispose_Owner`
+//!   and `Clear` for the three policies.
 //!
 //! ## Limits
 //!

@@ -18,8 +18,8 @@
 //! ## Limits
 //!
 //! - Static contract only; runtime object ownership lives in
-//!   `Hosted::Object::Registry` (Rust) and the generated TypeScript audit
-//!   helpers plus the TypeScript registry mirror.
+//!   `Hosted::Object::Registry::Registry` (Rust) and the generated TypeScript
+//!   audit helpers plus the TypeScript registry mirror.
 //! - The SCM row records the stock renderer contract: Mountain no longer
 //!   mirrors SCM provider state (the single-owner closure removed Mountain SCM
 //!   replay providers); only the stock MainThreadSCM provider ids and the

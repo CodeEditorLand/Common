@@ -80,6 +80,9 @@ pub mod ObjectOwnership;
 /// persistence registry and its resolution/env-merge owners
 pub mod Terminal;
 
+/// the one authored VS Code value-type conversion policy
+pub mod Value;
+
 /// generated projections owned by Maintain Codegen
 pub mod Generated;
 

@@ -124,7 +124,7 @@ pub const Rows:&[Row] = &[
 
 		Name:"languageFeatures",
 
-		Key_Kind:Key_Kind::Handle,
+		Key_Kind:Key_Kind::Identifier,
 
 		Selector:true,
 
@@ -132,7 +132,7 @@ pub const Rows:&[Row] = &[
 
 		Storage:"LanguageProviders",
 
-		Docs:"Language-feature providers keyed by the minted provider handle; selector matching stays in ProviderRegistration::GetProvidersForDocument.",
+		Docs:"Language-feature providers keyed by scoped identifier (handle:<n> for Mountain provider handles, registry:<registryKey> for Sky registry entries); selector matching stays in ProviderRegistration::GetProvidersForDocument.",
 	},
 	Row {
 		Family:Family::Diagnostics,
@@ -320,7 +320,7 @@ pub const Rows:&[Row] = &[
 pub fn Row_Of(Family:Family) -> &'static Row { Family.Row() }
 
 /// Typed provider-registration broker over the authored family table.
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct Provider_Registration {
 	Broker:Arc<Broker>,
 }
@@ -413,23 +413,23 @@ impl Provider_Registration {
 	}
 
 	/// Registers a `languageFeatures` key; a duplicate is refused.
-	pub fn Register_LanguageFeature(&self, Handle:u64, Owner:&str) -> Result<Outcome, Refusal> {
-		self.Register(Family::LanguageFeatures, Key::Handle(Handle), Owner)
+	pub fn Register_LanguageFeature(&self, ID:&str, Owner:&str) -> Result<Outcome, Refusal> {
+		self.Register(Family::LanguageFeatures, Key::Identifier(ID.to_string()), Owner)
 	}
 
 	/// Replaces a `languageFeatures` key owned by the same owner.
-	pub fn Replace_LanguageFeature(&self, Handle:u64, Owner:&str) -> Result<Outcome, Refusal> {
-		self.Replace(Family::LanguageFeatures, Key::Handle(Handle), Owner)
+	pub fn Replace_LanguageFeature(&self, ID:&str, Owner:&str) -> Result<Outcome, Refusal> {
+		self.Replace(Family::LanguageFeatures, Key::Identifier(ID.to_string()), Owner)
 	}
 
 	/// Removes a `languageFeatures` key without an owner check.
-	pub fn Release_LanguageFeature(&self, Handle:u64) -> Option<Entry> {
-		self.Release(Family::LanguageFeatures, Key::Handle(Handle))
+	pub fn Release_LanguageFeature(&self, ID:&str) -> Option<Entry> {
+		self.Release(Family::LanguageFeatures, Key::Identifier(ID.to_string()))
 	}
 
 	/// Removes a `languageFeatures` key when `Owner` holds it.
-	pub fn Unregister_LanguageFeature(&self, Handle:u64, Owner:&str) -> Result<Entry, Refusal> {
-		self.Unregister(Family::LanguageFeatures, Key::Handle(Handle), Owner)
+	pub fn Unregister_LanguageFeature(&self, ID:&str, Owner:&str) -> Result<Entry, Refusal> {
+		self.Unregister(Family::LanguageFeatures, Key::Identifier(ID.to_string()), Owner)
 	}
 
 	/// Registers a `diagnostics` key; a duplicate is refused.

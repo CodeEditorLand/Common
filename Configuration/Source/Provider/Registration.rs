@@ -182,7 +182,7 @@ pub const Rows:&[Row] = &[
 
 		Name:"languageFeatures",
 
-		Key_Kind:Key_Kind::Handle,
+		Key_Kind:Key_Kind::Identifier,
 
 		Selector:true,
 
@@ -190,7 +190,7 @@ pub const Rows:&[Row] = &[
 
 		Storage:"LanguageProviders",
 
-		Docs:"Language-feature providers keyed by the minted provider handle; selector matching stays in ProviderRegistration::GetProvidersForDocument.",
+		Docs:"Language-feature providers keyed by scoped identifier (handle:<n> for Mountain provider handles, registry:<registryKey> for Sky registry entries); selector matching stays in ProviderRegistration::GetProvidersForDocument.",
 	},
 	Row {
 		Family:Family::Diagnostics,
@@ -561,7 +561,7 @@ pub struct Row {\n\
 
 	Out.push_str(
 		"/// Typed provider-registration broker over the authored family table.\n\
-#[derive(Clone)]\n\
+#[derive(Clone, Debug)]\n\
 pub struct Provider_Registration {\n\
 \tBroker:Arc<Broker>,\n\
 }\n\n\
