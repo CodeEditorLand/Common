@@ -15,6 +15,10 @@ pub mod ChannelStub;
 #[path = "DTO.rs"]
 pub mod DTO;
 
+/// Typed request-origin provenance shared by Wind, Mountain and Sky.
+#[path = "Origin.rs"]
+pub mod Origin;
+
 /// Enumerated Mountain to Sky/Wind event identifiers.
 #[path = "SkyEvent.rs"]
 pub mod SkyEvent;

@@ -5,6 +5,11 @@
 //! - `DefineSkyEvents!` expands the variant -> wire table into `Enum` and its
 //!   `Name`, `AsStr`, `All`, `Display` and `FromStr` implementations through
 //!   the shared `IPC::Wire::DefineWireEnum!` generator.
+//! - `DefineSkyEvents!` also emits one Rust constant per wire in `Wire`
+//!   (`Wire::<Variant>: &'static str`) and the typed `Enum::Emit(Payload,
+//!   Sink)` helper, which hands the event's wire and payload to the sink.
+//!   `Enum::Wire()` links each enum variant to its generated constant by an
+//!   exhaustive match, so a new table row cannot omit its constant.
 //! - `Enum::All() -> &'static [Self]` returns the events in declaration order
 //!   (mechanism: `DefineSkyEvents!` macro).
 //! - `MUST` prefix every wire with `sky://` and keep every wire unique
@@ -32,6 +37,32 @@ macro_rules! DefineSkyEvents {
 			From = Some("unknown Sky event: {}"),
 
 			$($Variant => $Wire,)*
+		}
+
+		/// One generated Rust constant per Sky event wire.
+		pub mod Wire {
+			$(
+				#[doc = concat!("`", $Wire, "`")]
+				pub const $Variant:&str = $Wire;
+			)*
+		}
+
+		impl Enum {
+			/// The generated `Wire` constant for this event.
+			pub const fn Wire(&self) -> &'static str {
+				match self {
+					$(Self::$Variant => Wire::$Variant,)*
+				}
+			}
+
+			/// Emit this event through a caller-supplied sink as
+			/// `(wire, payload)`.
+			pub fn Emit<Payload, Sink>(&self, Payload:Payload, Sink:Sink)
+			where
+				Sink:FnOnce(&'static str, Payload),
+			{
+				Sink(self.Wire(), Payload);
+			}
 		}
 	};
 }
@@ -724,6 +755,148 @@ mod Test {
 				Variant.AsStr()
 			);
 		}
+	}
+
+	/// Every generated `Wire` constant equals its enum wire, and `Emit` hands
+	/// that wire and the payload to the sink.
+	#[test]
+	fn WireConstantsAndEmitAgreeWithEnum() {
+		for Variant in Enum::All() {
+			assert_eq!(
+				Variant.AsStr(),
+				Variant.Wire(),
+				"{} Wire constant drifted from AsStr",
+				Variant.Name()
+			);
+		}
+
+		let mut Seen:Option<(&'static str, u32)> = None;
+
+		Enum::ThemeChange.Emit(7u32, |Wire, Payload| {
+			Seen = Some((Wire, Payload));
+		});
+
+		assert_eq!(Seen, Some((Enum::ThemeChange.AsStr(), 7)));
+	}
+
+	/// Every concrete `sky://` wire a first-party Sky listener registers must
+	/// be in the registry. Dynamic templates, generated files and test
+	/// fixtures are skipped; the few provider-forwarded wires that are not
+	/// `SkyEvent` variants are declared in `OutsideTable` with their reason.
+	///
+	/// A standalone Common checkout has no Sky sibling: `NotEvaluated`, never
+	/// agreement.
+	#[test]
+	fn EverySkyListenerWireIsInTheRegistry() {
+		/// Wires Sky listens to that are deliberately not `SkyEvent` variants:
+		/// chat-agent and tunnel events are provider-forwarded, and the two
+		/// language tokens are optional capability probes.
+		const OutsideTable:&[&str] = &[
+			"sky://chat/agent-registered",
+			"sky://chat/agent-updated",
+			"sky://chat/agent-unregistered",
+			"sky://chat/anchor-resolve",
+			"sky://chat/progress",
+			"sky://chat/progress-complete",
+			"sky://language/computeFullSyntaxHighlighting",
+			"sky://language/tokensAtPosition",
+			"sky://tunnel/provider-changed",
+		];
+
+		let Root = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+			.join("../Sky/Source");
+
+		if !Root.is_dir() {
+			println!("NotEvaluated: the Sky source tree is absent");
+
+			return;
+		}
+
+		let Known:std::collections::HashSet<String> = Enum::All()
+			.iter()
+			.map(|Variant| Variant.AsStr().to_string())
+			.chain(OutsideTable.iter().map(|Each| (*Each).to_string()))
+			.collect();
+
+		let mut Stack:Vec<std::path::PathBuf> = vec![Root];
+
+		let mut Missing:Vec<String> = Vec::new();
+
+		C!(While_Some(Stack.pop(), Dir, {
+			let Ok(Entries) = std::fs::read_dir(&Dir) else {
+				continue;
+			};
+
+			for Entry in Entries.flatten() {
+				let Path = Entry.path();
+
+				if Path.is_dir() {
+					if Path
+						.file_name()
+						.and_then(|Name| Name.to_str())
+						.is_some_and(|Name| {
+							matches!(
+								Name,
+								"Generated"
+									| "Test"
+									| "Tests"
+									| "tests"
+									| "node_modules"
+									| "Target"
+									| "target"
+									| "dist"
+							)
+						}) {
+						continue;
+					}
+
+					Stack.push(Path);
+
+					continue;
+				}
+
+				if !matches!(
+					Path.extension().and_then(|Each| Each.to_str()),
+					Some("ts") | Some("tsx")
+				) {
+					continue;
+				}
+
+				if Path.file_stem().and_then(|Name| Name.to_str()).is_some_and(
+					|Name| matches!(Name, "Test" | "Tests" | "tests"),
+				) {
+					continue;
+				}
+
+				let Ok(Text) = std::fs::read_to_string(&Path) else {
+					continue;
+				};
+
+				for Part in Text.split('"') {
+					if !Part.starts_with("sky://")
+						|| Part.contains('{')
+						|| Part.contains('$')
+						|| Part.contains('\\')
+					{
+						continue;
+					}
+
+					if !Known.contains(Part) {
+						Missing.push(Part.to_string());
+					}
+				}
+			}
+		}));
+
+		Missing.sort();
+
+		Missing.dedup();
+
+		assert!(
+			Missing.is_empty(),
+			"Sky listener sky:// wires missing from SkyEvent.rs: {:?}",
+			Missing
+		);
 	}
 
 	/// Every concrete `sky://` wire Mountain or Vine emits must be in the

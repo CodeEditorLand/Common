@@ -1,0 +1,174 @@
+/**
+ * # Common/TypeScript/Function/NormalizeURIKey.ts: canonical comparison key for URI strings and URI DTO shapes.
+ *
+ * @module NormalizeURIKey
+ *
+ * ## Contract
+ *
+ * - `default(Value) -> string | undefined`: returns one canonical key for a URI
+ *   string, URI component record (`{scheme, authority, path, query, fragment}`),
+ *   tagged URI (`{external}` / `{href}`), or native path record (`{fsPath}` /
+ *   `{path}` without a scheme, treated as `file`).
+ * - Key shape is `scheme://authority/path[?query][#fragment]`; scheme and
+ *   authority are lowercased, the path is percent-decoded (malformed escapes
+ *   stay raw), backslashes become `/`, a leading Windows drive letter is
+ *   lowercased and prefixed with `/`, and a `file` UNC path splits its host
+ *   into the authority.
+ * - Renderer URI components (`{scheme:"file", path:"/D:/..."}`), renderer URL
+ *   text (`file:///d%3A/...`), and Mountain tagged `{external}` URIs all map
+ *   to the same key (`file:///d:/...`).
+ * - Returns `undefined` for non-URI strings (including plain native paths and
+ *   Windows drive paths such as `D:\...`), arrays, nullish values, and objects
+ *   that carry none of the recognized shapes.
+ *
+ * ## Limits
+ *
+ * - Query and fragment are kept verbatim (apart from a leading `?`/`#`), so
+ *   query-parameter order is significant.
+ * - `{fsPath}` is a native path and is not percent-decoded; `{path}` on a
+ *   component record is decoded because component paths travel encoded on
+ *   some wire paths.
+ * - This is a comparison key, not a URI serializer: it never emits a string
+ *   suitable for `URI.parse`.
+ */
+
+const SchemePattern = /^[a-zA-Z][a-zA-Z0-9+.-]*:/;
+
+const DecodePercentText = (Text: string): string => {
+	try {
+		return decodeURIComponent(Text);
+	} catch {
+		return Text;
+	}
+};
+
+/** Normalizes separators, drive-letter case and the leading slash of a drive path. */
+const NormalizePathText = (Path: string, Decode: boolean): string => {
+	let Normalized = Decode ? DecodePercentText(Path) : Path;
+
+	Normalized = Normalized.replace(/\\/g, "/");
+
+	if (/^[A-Za-z]:/.test(Normalized)) Normalized = `/${Normalized}`;
+
+	if (/^\/[A-Za-z]:/.test(Normalized)) {
+		Normalized =
+			"/" + Normalized[1]!.toLowerCase() + Normalized.slice(2);
+	}
+
+	return Normalized;
+};
+
+const KeyOfComponents = (
+	Scheme: string,
+	Authority: string,
+	Path: string,
+	Query: string,
+	Fragment: string,
+): string => {
+	const LowerScheme = Scheme.toLowerCase();
+
+	let LowerAuthority = Authority.toLowerCase();
+
+	let NormalizedPath = Path;
+
+	if (LowerScheme === "file" && NormalizedPath.startsWith("//")) {
+		const Match = /^\/\/([^/]+)(\/.*)?$/.exec(NormalizedPath);
+
+		if (Match) {
+			LowerAuthority = Match[1]!.toLowerCase();
+
+			NormalizedPath = Match[2] ?? "/";
+		}
+	}
+
+	const QueryText =
+		Query.length > 0 ? `?${Query.replace(/^\?/, "")}` : "";
+
+	const FragmentText =
+		Fragment.length > 0 ? `#${Fragment.replace(/^#/, "")}` : "";
+
+	return `${LowerScheme}://${LowerAuthority}${NormalizedPath}${QueryText}${FragmentText}`;
+};
+
+/** Returns the canonical comparison key for a URI string or URI DTO shape. */
+const NormalizeURIKey = (Value: unknown): string | undefined => {
+	if (typeof Value === "string") {
+		// A Windows drive path (`D:\...`, `D:/...`) looks like a one-letter
+		// scheme; it is a native path, not a URI, and yields no key.
+		if (/^[A-Za-z]:[\\/]/.test(Value)) return undefined;
+
+		if (!SchemePattern.test(Value)) return undefined;
+
+		try {
+			const Parsed = new URL(Value);
+
+			return KeyOfComponents(
+				Parsed.protocol.replace(/:$/, ""),
+
+				Parsed.host,
+
+				NormalizePathText(Parsed.pathname || "", true),
+
+				Parsed.search.replace(/^\?/, ""),
+
+				Parsed.hash.replace(/^#/, ""),
+			);
+		} catch {
+			return undefined;
+		}
+	}
+
+	if (!Value || typeof Value !== "object" || Array.isArray(Value)) {
+		return undefined;
+	}
+
+	const Record = Value as Record<string, unknown>;
+
+	if (
+		typeof Record.scheme === "string" &&
+		typeof Record.path === "string"
+	) {
+		return KeyOfComponents(
+			Record.scheme,
+
+			typeof Record.authority === "string" ? Record.authority : "",
+
+			NormalizePathText(Record.path, true),
+
+			typeof Record.query === "string" ? Record.query : "",
+
+			typeof Record.fragment === "string" ? Record.fragment : "",
+		);
+	}
+
+	for (const Tagged of ["external", "href"]) {
+		if (typeof Record[Tagged] === "string") {
+			return NormalizeURIKey(Record[Tagged]);
+		}
+	}
+
+	const Native =
+		typeof Record.fsPath === "string"
+			? Record.fsPath
+			: typeof Record.path === "string"
+				? Record.path
+				: undefined;
+
+	if (Native !== undefined) {
+		const Scheme =
+			typeof Record.scheme === "string" ? Record.scheme : "file";
+
+		let Path = NormalizePathText(
+			Native,
+			typeof Record.fsPath !== "string",
+		);
+
+		if (!Path.startsWith("/")) Path = `/${Path}`;
+
+		return KeyOfComponents(Scheme, "", Path, "", "");
+	}
+
+	return undefined;
+};
+
+export default NormalizeURIKey;
