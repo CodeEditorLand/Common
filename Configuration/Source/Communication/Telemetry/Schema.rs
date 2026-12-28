@@ -37,8 +37,11 @@ pub const OWNER:&str = "Common::Telemetry::Schema";
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum Privacy {
 	Public,
+
 	Operational,
+
 	Identifier,
+
 	Sensitive,
 }
 
@@ -47,8 +50,11 @@ impl Privacy {
 	pub fn AsStr(self) -> &'static str {
 		match self {
 			Privacy::Public => "public",
+
 			Privacy::Operational => "operational",
+
 			Privacy::Identifier => "identifier",
+
 			Privacy::Sensitive => "sensitive",
 		}
 	}
@@ -58,8 +64,11 @@ impl Privacy {
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum Severity {
 	Debug,
+
 	Info,
+
 	Warn,
+
 	Error,
 }
 
@@ -68,8 +77,11 @@ impl Severity {
 	pub fn AsStr(self) -> &'static str {
 		match self {
 			Severity::Debug => "debug",
+
 			Severity::Info => "info",
+
 			Severity::Warn => "warn",
+
 			Severity::Error => "error",
 		}
 	}
@@ -79,7 +91,9 @@ impl Severity {
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum PropertyType {
 	String,
+
 	Integer,
+
 	Boolean,
 }
 
@@ -88,7 +102,9 @@ impl PropertyType {
 	pub fn AsStr(self) -> &'static str {
 		match self {
 			PropertyType::String => "string",
+
 			PropertyType::Integer => "integer",
+
 			PropertyType::Boolean => "boolean",
 		}
 	}
@@ -98,7 +114,9 @@ impl PropertyType {
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum EventKind {
 	Span,
+
 	Event,
+
 	Mark,
 }
 
@@ -107,7 +125,9 @@ impl EventKind {
 	pub fn AsStr(self) -> &'static str {
 		match self {
 			EventKind::Span => "span",
+
 			EventKind::Event => "event",
+
 			EventKind::Mark => "mark",
 		}
 	}
@@ -117,8 +137,11 @@ impl EventKind {
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum Refusal {
 	UnknownEvent,
+
 	UnknownProperty,
+
 	MissingProperty,
+
 	InvalidPropertyValue,
 }
 
@@ -127,8 +150,11 @@ impl Refusal {
 	pub fn AsStr(self) -> &'static str {
 		match self {
 			Refusal::UnknownEvent => "unknown-event",
+
 			Refusal::UnknownProperty => "unknown-property",
+
 			Refusal::MissingProperty => "missing-property",
+
 			Refusal::InvalidPropertyValue => "invalid-property-value",
 		}
 	}
@@ -138,10 +164,15 @@ impl Refusal {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Property {
 	pub Key:&'static str,
+
 	pub Type:PropertyType,
+
 	pub Required:bool,
+
 	pub Privacy:Privacy,
+
 	pub OTelAttribute:&'static str,
+
 	pub OneDSKey:&'static str,
 }
 
@@ -149,13 +180,21 @@ pub struct Property {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Event {
 	pub Id:&'static str,
+
 	pub Variant:&'static str,
+
 	pub Kind:EventKind,
+
 	pub Severity:Severity,
+
 	pub Privacy:Privacy,
+
 	pub OTelName:&'static str,
+
 	pub OneDSName:&'static str,
+
 	pub ErrorSuffix:bool,
+
 	pub Properties:&'static [Property],
 }
 
@@ -165,88 +204,136 @@ pub const TIERS:&[&str] =
 
 const fn Text(
 	Key:&'static str,
+
 	Required:bool,
+
 	Privacy:Privacy,
+
 	OTelAttribute:&'static str,
 ) -> Property {
 	Property {
 		Key,
+
 		Type:PropertyType::String,
+
 		Required,
+
 		Privacy,
+
 		OTelAttribute,
+
 		OneDSKey:Key,
 	}
 }
 
 const fn Whole(
 	Key:&'static str,
+
 	Required:bool,
+
 	Privacy:Privacy,
+
 	OTelAttribute:&'static str,
 ) -> Property {
 	Property {
 		Key,
+
 		Type:PropertyType::Integer,
+
 		Required,
+
 		Privacy,
+
 		OTelAttribute,
+
 		OneDSKey:Key,
 	}
 }
 
 const fn Flag(
 	Key:&'static str,
+
 	Required:bool,
+
 	Privacy:Privacy,
+
 	OTelAttribute:&'static str,
 ) -> Property {
 	Property {
 		Key,
+
 		Type:PropertyType::Boolean,
+
 		Required,
+
 		Privacy,
+
 		OTelAttribute,
+
 		OneDSKey:Key,
 	}
 }
 
 const fn Span(
 	Id:&'static str,
+
 	Variant:&'static str,
+
 	Severity:Severity,
+
 	Privacy:Privacy,
+
 	Properties:&'static [Property],
 ) -> Event {
 	Event {
 		Id,
+
 		Variant,
+
 		Kind:EventKind::Span,
+
 		Severity,
+
 		Privacy,
+
 		OTelName:Id,
+
 		OneDSName:Id,
+
 		ErrorSuffix:false,
+
 		Properties,
 	}
 }
 
 const fn Point(
 	Id:&'static str,
+
 	Variant:&'static str,
+
 	Severity:Severity,
+
 	Privacy:Privacy,
+
 	Properties:&'static [Property],
 ) -> Event {
 	Event {
 		Id,
+
 		Variant,
+
 		Kind:EventKind::Event,
+
 		Severity,
+
 		Privacy,
+
 		OTelName:Id,
+
 		OneDSName:Id,
+
 		ErrorSuffix:false,
+
 		Properties,
 	}
 }
@@ -310,13 +397,21 @@ pub const EVENTS:&[Event] = &[
 	// Mountain IPC: one span per non-high-frequency invocation.
 	Event {
 		Id:"land:mountain:ipc:{command}",
+
 		Variant:"MountainIPC",
+
 		Kind:EventKind::Span,
+
 		Severity:Severity::Info,
+
 		Privacy:Privacy::Operational,
+
 		OTelName:"land:mountain:ipc:{command}",
+
 		OneDSName:"land:mountain:ipc:{command}",
+
 		ErrorSuffix:true,
+
 		Properties:&[Text(
 			"ipc.command",
 			true,
@@ -854,39 +949,73 @@ fn Word(Segment:&str) -> String {
 
 	let Canonical = match Lower.as_str() {
 		"browserproxy" => "BrowserProxy",
+
 		"browsertest" => "BrowserTest",
+
 		"browser" => "Browser",
+
 		"skybridge" => "SkyBridge",
+
 		"workbench" => "Workbench",
+
 		"preload" => "Preload",
+
 		"electron" => "Electron",
+
 		"bundled" => "Bundled",
+
 		"sessions" => "Sessions",
+
 		"mountain" => "Mountain",
+
 		"bootstrap" => "Bootstrap",
+
 		"installed" => "Installed",
+
 		"disabled" => "Disabled",
+
 		"missing" => "Missing",
+
 		"resolved" => "Resolved",
+
 		"skipped" => "Skipped",
+
 		"eventually" => "Eventually",
+
 		"unavailable" => "Unavailable",
+
 		"restored" => "Restored",
+
 		"imported" => "Imported",
+
 		"loaded" => "Loaded",
+
 		"import" => "Import",
+
 		"start" => "Start",
+
 		"done" => "Done",
+
 		"error" => "Error",
+
 		"proxy" => "Proxy",
+
 		"probe" => "Probe",
+
 		"phase" => "Phase",
+
 		"script" => "Script",
+
 		"invoke" => "Invoke",
+
 		"wind" => "Wind",
+
 		"mode" => "Mode",
+
 		"tauri" => "Tauri",
+
 		"check" => "Check",
+
 		_ => {
 			return {
 				let mut Out = String::new();
@@ -934,13 +1063,21 @@ pub fn KeyVariant(Key:&str) -> String {
 
 		let Canonical = match Lower.as_str() {
 			"ipc" => "IPC",
+
 			"rpc" => "RPC",
+
 			"uris" => "URIs",
+
 			"id" => "ID",
+
 			"os" => "OS",
+
 			"pid" => "PID",
+
 			"exthost" => "ExtHost",
+
 			"sidecar" => "SideCar",
+
 			_ => {
 				let mut Chars = Lower.chars();
 
@@ -1142,6 +1279,7 @@ pub fn ResolveMark(Id:&str) -> Option<&'static str> {
 /// Validate a property set against a declared property table.
 pub fn Validate_Properties(
 	Declared:&[Property],
+
 	Properties:&[(&str, &str)],
 ) -> Result<(), Refusal> {
 	for (Key, Value) in Properties {
@@ -1151,11 +1289,13 @@ pub fn Validate_Properties(
 
 		match Prop.Type {
 			PropertyType::String => {},
+
 			PropertyType::Integer => {
 				if Value.parse::<i64>().is_err() {
 					return Err(Refusal::InvalidPropertyValue);
 				}
 			},
+
 			PropertyType::Boolean => {
 				if *Value != "true" && *Value != "false" {
 					return Err(Refusal::InvalidPropertyValue);
@@ -1177,6 +1317,7 @@ pub fn Validate_Properties(
 /// Validate an event id and its property set against the schema.
 pub fn Validate_Event(
 	Id:&str,
+
 	Properties:&[(&str, &str)],
 ) -> Result<(), Refusal> {
 	if let Some(Row) = Resolve(Id) {
@@ -1202,6 +1343,7 @@ pub fn ErrorName(Tier:&str) -> String { format!("land:{}:error", Tier) }
 pub fn IpcSpanName(Command:&str, Error:bool) -> String {
 	match Error {
 		true => format!("land:mountain:ipc:{}:error", Command),
+
 		false => format!("land:mountain:ipc:{}", Command),
 	}
 }
@@ -1212,22 +1354,33 @@ pub fn Digest() -> String {
 
 	for Each in EVENTS {
 		Feed(&mut Hash, Each.Id);
+
 		Feed(&mut Hash, Each.Variant);
+
 		Feed(&mut Hash, Each.Kind.AsStr());
+
 		Feed(&mut Hash, Each.Severity.AsStr());
+
 		Feed(&mut Hash, Each.Privacy.AsStr());
+
 		Feed(&mut Hash, Each.OTelName);
+
 		Feed(&mut Hash, Each.OneDSName);
 
 		for Prop in Each.Properties {
 			Feed(&mut Hash, Prop.Key);
+
 			Feed(&mut Hash, Prop.Type.AsStr());
+
 			Feed(
 				&mut Hash,
 				if Prop.Required { "required" } else { "optional" },
 			);
+
 			Feed(&mut Hash, Prop.Privacy.AsStr());
+
 			Feed(&mut Hash, Prop.OTelAttribute);
+
 			Feed(&mut Hash, Prop.OneDSKey);
 		}
 	}
@@ -1237,6 +1390,7 @@ pub fn Digest() -> String {
 
 		for Prop in MarkProperties(Id) {
 			Feed(&mut Hash, Prop.Key);
+
 			Feed(&mut Hash, Prop.Type.AsStr());
 		}
 	}
@@ -1267,13 +1421,21 @@ fn EscapeTypeScript(Text:&str) -> String {
 fn MarkRow(Id:&'static str) -> Event {
 	Event {
 		Id,
+
 		Variant:"",
+
 		Kind:EventKind::Mark,
+
 		Severity:Severity::Info,
+
 		Privacy:Privacy::Public,
+
 		OTelName:Id,
+
 		OneDSName:Id,
+
 		ErrorSuffix:false,
+
 		Properties:&[],
 	}
 }
@@ -1283,15 +1445,19 @@ pub fn Render_Rust() -> String {
 	let mut Out = String::new();
 
 	Out.push_str("// @generated by Common::Telemetry::Schema from Element/Common/Configuration/Source/Communication/Telemetry/Schema.rs; do not edit.\n");
+
 	Out.push_str(&format!(
 		"// Schema version {} digest {}.\n",
 		VERSION,
 		Digest()
 	));
+
 	Out.push_str("//! # Common::Generated::TelemetrySchema: generated typed telemetry events, constants and OTel/1DS mapping tables\n//!\n//! ## Contract\n//!\n//! - `Event` is the closed enum generated from `Telemetry::Schema::EVENTS` and `MARKS`.\n//! - `Id`, `OTelName`, `OneDSName`, `Severity`, `Privacy`, `Kind` and `Properties` project each authored row.\n//! - `From_Str` and `Resolve` map wire ids back to the closed enum; `Validate_Properties` rejects unknown properties, missing required properties and mistyped values.\n//! - `Keys`, `OTelAttributes` and `OneDSKeys` are the generated constants consumers pass instead of hand strings.\n//!\n//! ## Limits\n//!\n//! - Generated: edit the schema in `Element/Common/Configuration/Source/Communication/Telemetry/Schema.rs` and rebuild Common.\n\n");
 
 	Out.push_str(&format!("/// Schema version authored in `Telemetry::Schema`.\npub const SCHEMA_VERSION:&str = \"{}\";\n\n", VERSION));
+
 	Out.push_str(&format!("/// FNV-1a 64-bit digest of the authored schema rows.\npub const SCHEMA_DIGEST:&str = \"{}\";\n\n", Digest()));
+
 	Out.push_str("/// Owner of the authored rows.\npub const SCHEMA_OWNER:&str = \"Common::Telemetry::Schema\";\n\n");
 
 	// Closed Event enum.
@@ -1321,6 +1487,7 @@ pub fn Render_Rust() -> String {
 
 	// Id
 	Out.push_str("\t/// Stable wire event id (templates keep their `{tier}` or `{command}` placeholder).\n\tpub fn Id(self) -> &'static str {\n\t\tmatch self {\n");
+
 	for Each in EVENTS {
 		Out.push_str(&format!(
 			"\t\t\tEvent::{} => \"{}\",\n",
@@ -1328,6 +1495,7 @@ pub fn Render_Rust() -> String {
 			EscapeRust(Each.Id)
 		));
 	}
+
 	for Id in MARKS {
 		Out.push_str(&format!(
 			"\t\t\tEvent::{} => \"{}\",\n",
@@ -1335,24 +1503,30 @@ pub fn Render_Rust() -> String {
 			EscapeRust(Id)
 		));
 	}
+
 	Out.push_str("\t\t}\n\t}\n\n");
 
 	// Variant
 	Out.push_str("\t/// Generated Rust/TS variant name.\n\tpub fn Variant(self) -> &'static str {\n\t\tmatch self {\n");
+
 	for Each in EVENTS {
 		Out.push_str(&format!(
 			"\t\t\tEvent::{} => \"{}\",\n",
 			Each.Variant, Each.Variant
 		));
 	}
+
 	for Id in MARKS {
 		let V = MarkVariant(Id);
+
 		Out.push_str(&format!("\t\t\tEvent::{} => \"{}\",\n", V, V));
 	}
+
 	Out.push_str("\t\t}\n\t}\n\n");
 
 	// Kind
 	Out.push_str("\t/// Emitted record kind.\n\tpub fn Kind(self) -> crate::Telemetry::Schema::EventKind {\n\t\tmatch self {\n");
+
 	for Each in EVENTS {
 		Out.push_str(&format!(
 			"\t\t\tEvent::{} => crate::Telemetry::Schema::EventKind::{},\n",
@@ -1364,16 +1538,19 @@ pub fn Render_Rust() -> String {
 			}
 		));
 	}
+
 	for Id in MARKS {
 		Out.push_str(&format!(
 			"\t\t\tEvent::{} => crate::Telemetry::Schema::EventKind::Mark,\n",
 			MarkVariant(Id)
 		));
 	}
+
 	Out.push_str("\t\t}\n\t}\n\n");
 
 	// Severity
 	Out.push_str("\t/// Authored severity class.\n\tpub fn Severity(self) -> crate::Telemetry::Schema::Severity {\n\t\tmatch self {\n");
+
 	for Each in EVENTS {
 		Out.push_str(&format!(
 			"\t\t\tEvent::{} => crate::Telemetry::Schema::Severity::{},\n",
@@ -1386,16 +1563,19 @@ pub fn Render_Rust() -> String {
 			}
 		));
 	}
+
 	for Id in MARKS {
 		Out.push_str(&format!(
 			"\t\t\tEvent::{} => crate::Telemetry::Schema::Severity::Info,\n",
 			MarkVariant(Id)
 		));
 	}
+
 	Out.push_str("\t\t}\n\t}\n\n");
 
 	// Privacy
 	Out.push_str("\t/// Authored privacy class.\n\tpub fn Privacy(self) -> crate::Telemetry::Schema::Privacy {\n\t\tmatch self {\n");
+
 	for Each in EVENTS {
 		Out.push_str(&format!(
 			"\t\t\tEvent::{} => crate::Telemetry::Schema::Privacy::{},\n",
@@ -1408,16 +1588,19 @@ pub fn Render_Rust() -> String {
 			}
 		));
 	}
+
 	for Id in MARKS {
 		Out.push_str(&format!(
 			"\t\t\tEvent::{} => crate::Telemetry::Schema::Privacy::Public,\n",
 			MarkVariant(Id)
 		));
 	}
+
 	Out.push_str("\t\t}\n\t}\n\n");
 
 	// OTelName
 	Out.push_str("\t/// OTel span name projected from the row.\n\tpub fn OTelName(self) -> &'static str {\n\t\tmatch self {\n");
+
 	for Each in EVENTS {
 		Out.push_str(&format!(
 			"\t\t\tEvent::{} => \"{}\",\n",
@@ -1425,6 +1608,7 @@ pub fn Render_Rust() -> String {
 			EscapeRust(Each.OTelName)
 		));
 	}
+
 	for Id in MARKS {
 		Out.push_str(&format!(
 			"\t\t\tEvent::{} => \"{}\",\n",
@@ -1432,10 +1616,12 @@ pub fn Render_Rust() -> String {
 			EscapeRust(Id)
 		));
 	}
+
 	Out.push_str("\t\t}\n\t}\n\n");
 
 	// OneDSName
 	Out.push_str("\t/// 1DS event name projected from the row.\n\tpub fn OneDSName(self) -> &'static str {\n\t\tmatch self {\n");
+
 	for Each in EVENTS {
 		Out.push_str(&format!(
 			"\t\t\tEvent::{} => \"{}\",\n",
@@ -1443,6 +1629,7 @@ pub fn Render_Rust() -> String {
 			EscapeRust(Each.OneDSName)
 		));
 	}
+
 	for Id in MARKS {
 		Out.push_str(&format!(
 			"\t\t\tEvent::{} => \"{}\",\n",
@@ -1450,18 +1637,22 @@ pub fn Render_Rust() -> String {
 			EscapeRust(Id)
 		));
 	}
+
 	Out.push_str("\t\t}\n\t}\n\n");
 
 	// Properties
 	Out.push_str("\t/// Declared typed properties for the row.\n\tpub fn Properties(self) -> &'static [crate::Telemetry::Schema::Property] {\n\t\tmatch self {\n");
+
 	for Each in EVENTS {
 		Out.push_str(&format!(
 			"\t\t\tEvent::{} => crate::Generated::TelemetrySchema::PROPERTIES_{},\n",
 			Each.Variant, Each.Variant
 		));
 	}
+
 	for Id in MARKS {
 		let V = MarkVariant(Id);
+
 		if *Id == "land:browserproxy:proxy:probe" {
 			Out.push_str(&format!(
 				"\t\t\tEvent::{} => crate::Telemetry::Schema::MARK_PROBE_PROPERTIES,\n",
@@ -1471,10 +1662,12 @@ pub fn Render_Rust() -> String {
 			Out.push_str(&format!("\t\t\tEvent::{} => &[],\n", V));
 		}
 	}
+
 	Out.push_str("\t\t}\n\t}\n\n");
 
 	// From_Str
 	Out.push_str("\t/// Resolve one exact static wire id; templated ids use `Resolve`.\n\tpub fn From_Str(Id:&str) -> Option<Event> {\n\t\tmatch Id {\n");
+
 	for Each in EVENTS {
 		if !Each.Id.contains('{') {
 			Out.push_str(&format!(
@@ -1484,6 +1677,7 @@ pub fn Render_Rust() -> String {
 			));
 		}
 	}
+
 	for Id in MARKS {
 		Out.push_str(&format!(
 			"\t\t\t\"{}\" => Some(Event::{}),\n",
@@ -1491,6 +1685,7 @@ pub fn Render_Rust() -> String {
 			MarkVariant(Id)
 		));
 	}
+
 	Out.push_str("\t\t\t_ => None,\n\t\t}\n\t}\n\n");
 
 	// Resolve
@@ -1505,45 +1700,61 @@ pub fn Render_Rust() -> String {
 			"const PROPERTIES_{}:&[crate::Telemetry::Schema::Property] = &[\n",
 			Each.Variant
 		));
+
 		for Prop in Each.Properties {
 			let Ty = match Prop.Type {
 				PropertyType::String => "String",
+
 				PropertyType::Integer => "Integer",
+
 				PropertyType::Boolean => "Boolean",
 			};
+
 			let Pv = match Prop.Privacy {
 				Privacy::Public => "Public",
+
 				Privacy::Operational => "Operational",
+
 				Privacy::Identifier => "Identifier",
+
 				Privacy::Sensitive => "Sensitive",
 			};
+
 			Out.push_str(&format!("\tcrate::Telemetry::Schema::Property {{ Key:\"{}\", Type:crate::Telemetry::Schema::PropertyType::{}, Required:{}, Privacy:crate::Telemetry::Schema::Privacy::{}, OTelAttribute:\"{}\", OneDSKey:\"{}\" }},\n", EscapeRust(Prop.Key), Ty, Prop.Required, Pv, EscapeRust(Prop.OTelAttribute), EscapeRust(Prop.OneDSKey)));
 		}
+
 		Out.push_str("];\n\n");
 	}
 
 	// Keys constants (deduped).
 	let mut SeenKeys:Vec<&'static str> = Vec::new();
+
 	let mut KeyConsts:Vec<(String, &'static str)> = Vec::new();
+
 	for Each in EVENTS {
 		for Prop in Each.Properties {
 			if !SeenKeys.contains(&Prop.Key) {
 				SeenKeys.push(Prop.Key);
+
 				KeyConsts.push((KeyVariant(Prop.Key), Prop.Key));
 			}
 		}
 	}
+
 	for Id in MARKS {
 		for Prop in MarkProperties(Id) {
 			if !SeenKeys.contains(&Prop.Key) {
 				SeenKeys.push(Prop.Key);
+
 				KeyConsts.push((KeyVariant(Prop.Key), Prop.Key));
 			}
 		}
 	}
+
 	KeyConsts.sort_by(|A, B| A.0.cmp(&B.0));
 
 	Out.push_str("/// Generated property-key constants; pass these instead of hand strings.\npub mod Keys {\n");
+
 	for (Const, Key) in &KeyConsts {
 		Out.push_str(&format!(
 			"\tpub const {}:&str = \"{}\";\n",
@@ -1551,32 +1762,40 @@ pub fn Render_Rust() -> String {
 			EscapeRust(Key)
 		));
 	}
+
 	Out.push_str("}\n\n");
 
 	// OTel attribute constants.
 	let mut SeenAttrs:Vec<&'static str> = Vec::new();
+
 	let mut AttrConsts:Vec<(String, &'static str)> = Vec::new();
+
 	for Each in EVENTS {
 		for Prop in Each.Properties {
 			if !SeenAttrs.contains(&Prop.OTelAttribute) {
 				SeenAttrs.push(Prop.OTelAttribute);
+
 				AttrConsts
 					.push((KeyVariant(Prop.OTelAttribute), Prop.OTelAttribute));
 			}
 		}
 	}
+
 	for Id in MARKS {
 		for Prop in MarkProperties(Id) {
 			if !SeenAttrs.contains(&Prop.OTelAttribute) {
 				SeenAttrs.push(Prop.OTelAttribute);
+
 				AttrConsts
 					.push((KeyVariant(Prop.OTelAttribute), Prop.OTelAttribute));
 			}
 		}
 	}
+
 	AttrConsts.sort_by(|A, B| A.0.cmp(&B.0));
 
 	Out.push_str("/// Generated OTel attribute-name constants; pass these instead of hand strings.\npub mod OTelAttributes {\n");
+
 	for (Const, Attr) in &AttrConsts {
 		Out.push_str(&format!(
 			"\tpub const {}:&str = \"{}\";\n",
@@ -1584,30 +1803,38 @@ pub fn Render_Rust() -> String {
 			EscapeRust(Attr)
 		));
 	}
+
 	Out.push_str("}\n\n");
 
 	// OneDS key constants.
 	let mut SeenOneDS:Vec<&'static str> = Vec::new();
+
 	let mut OneDSConsts:Vec<(String, &'static str)> = Vec::new();
+
 	for Each in EVENTS {
 		for Prop in Each.Properties {
 			if !SeenOneDS.contains(&Prop.OneDSKey) {
 				SeenOneDS.push(Prop.OneDSKey);
+
 				OneDSConsts.push((KeyVariant(Prop.OneDSKey), Prop.OneDSKey));
 			}
 		}
 	}
+
 	for Id in MARKS {
 		for Prop in MarkProperties(Id) {
 			if !SeenOneDS.contains(&Prop.OneDSKey) {
 				SeenOneDS.push(Prop.OneDSKey);
+
 				OneDSConsts.push((KeyVariant(Prop.OneDSKey), Prop.OneDSKey));
 			}
 		}
 	}
+
 	OneDSConsts.sort_by(|A, B| A.0.cmp(&B.0));
 
 	Out.push_str("/// Generated 1DS property-key constants; pass these instead of hand strings.\npub mod OneDSKeys {\n");
+
 	for (Const, Key) in &OneDSConsts {
 		Out.push_str(&format!(
 			"\tpub const {}:&str = \"{}\";\n",
@@ -1615,14 +1842,17 @@ pub fn Render_Rust() -> String {
 			EscapeRust(Key)
 		));
 	}
+
 	Out.push_str("}\n\n");
 
 	// Mapping table.
 	Out.push_str("/// One row of the generated OTel / 1DS mapping table.\n#[derive(Clone, Copy, Debug)]\npub struct Mapping {\n\tpub Event:Event,\n\tpub Kind:&'static str,\n\tpub Severity:&'static str,\n\tpub Privacy:&'static str,\n\tpub OTelName:&'static str,\n\tpub OneDSName:&'static str,\n\tpub OTelAttributes:&'static [(&'static str, &'static str)],\n\tpub OneDSKeys:&'static [(&'static str, &'static str)],\n}\n\n");
 
 	Out.push_str("/// Closed OTel and 1DS mapping table for every generated event.\npub const MAPPINGS:&[Mapping] = &[\n");
+
 	for Each in EVENTS {
 		Out.push_str(&format!("\tMapping {{ Event:Event::{}, Kind:\"{}\", Severity:\"{}\", Privacy:\"{}\", OTelName:\"{}\", OneDSName:\"{}\", OTelAttributes:&[", Each.Variant, Each.Kind.AsStr(), Each.Severity.AsStr(), Each.Privacy.AsStr(), EscapeRust(Each.OTelName), EscapeRust(Each.OneDSName)));
+
 		for Prop in Each.Properties {
 			Out.push_str(&format!(
 				"(\"{}\", \"{}\"), ",
@@ -1630,7 +1860,9 @@ pub fn Render_Rust() -> String {
 				EscapeRust(Prop.OTelAttribute)
 			));
 		}
+
 		Out.push_str("], OneDSKeys:&[");
+
 		for Prop in Each.Properties {
 			Out.push_str(&format!(
 				"(\"{}\", \"{}\"), ",
@@ -1638,8 +1870,10 @@ pub fn Render_Rust() -> String {
 				EscapeRust(Prop.OneDSKey)
 			));
 		}
+
 		Out.push_str("] },\n");
 	}
+
 	for Id in MARKS {
 		let Attrs = if *Id == "land:browserproxy:proxy:probe" {
 			"OTelAttributes:&[(\"available\", \"available\")], OneDSKeys:&[(\"available\", \"available\")]"
@@ -1649,11 +1883,14 @@ pub fn Render_Rust() -> String {
 
 		Out.push_str(&format!("\tMapping {{ Event:Event::{}, Kind:\"mark\", Severity:\"info\", Privacy:\"public\", OTelName:\"{}\", OneDSName:\"{}\", {} }},\n", MarkVariant(Id), EscapeRust(Id), EscapeRust(Id), Attrs));
 	}
+
 	Out.push_str("];\n\n");
 
 	// Dynamic name helpers.
 	Out.push_str("/// OTel span name for a session-start event of one tier.\npub fn SessionStartName(Tier:&str) -> String {\n\tcrate::Telemetry::Schema::SessionStartName(Tier)\n}\n\n");
+
 	Out.push_str("/// OTel span name for an error event of one tier.\npub fn ErrorName(Tier:&str) -> String {\n\tcrate::Telemetry::Schema::ErrorName(Tier)\n}\n\n");
+
 	Out.push_str("/// OTel span name for one Mountain IPC invocation outcome.\npub fn IpcSpanName(Command:&str, Error:bool) -> String {\n\tcrate::Telemetry::Schema::IpcSpanName(Command, Error)\n}\n\n");
 
 	Out.push_str("/// Validate one wire event id and its properties against the schema.\npub fn Validate_Event(Id:&str, Properties:&[(&str, &str)]) -> Result<(), crate::Telemetry::Schema::Refusal> {\n\tcrate::Telemetry::Schema::Validate_Event(Id, Properties)\n}\n\n");
@@ -1666,17 +1903,20 @@ pub fn Render_TypeScript() -> String {
 	let mut Out = String::new();
 
 	Out.push_str("// @generated by Common::Telemetry::Schema from Element/Common/Configuration/Source/Communication/Telemetry/Schema.rs; do not edit.\n");
+
 	Out.push_str(&format!(
 		"// Schema version {} digest {}.\n",
 		VERSION,
 		Digest()
 	));
+
 	Out.push_str("/**\n * # Common/TypeScript/Generated/TelemetrySchema.ts: generated typed telemetry event constructors, constants and OTel/1DS mapping tables.\n *\n * @module Common/TypeScript/Generated/TelemetrySchema\n *\n * ## Contract\n *\n * - `TelemetryEvents` maps generated variant names to wire event ids; `TelemetryAttributes` and `TelemetryOneDSKeys` are the generated property constants.\n * - `TelemetryEventTable` and `TelemetryMappings` project every authored row.\n * - `ResolveTelemetryEvent`, `ValidateTelemetryEvent` and `CreateTelemetryEvent` accept only schema events and declared properties; unknown events, unknown properties, missing required properties and mistyped values are refused.\n * - `TelemetrySessionStartName`, `TelemetryErrorName` and `TelemetryIPCSpanName` build the templated OTel names.\n *\n * ## Limits\n *\n * - Generated: edit the schema in `Element/Common/Configuration/Source/Communication/Telemetry/Schema.rs` and rebuild Common.\n */\n\n");
 
 	Out.push_str(&format!(
 		"export const TelemetrySchemaVersion = \"{}\" as const;\n\n",
 		VERSION
 	));
+
 	Out.push_str(&format!(
 		"export const TelemetrySchemaDigest = \"{}\" as const;\n\n",
 		Digest()
@@ -1684,6 +1924,7 @@ pub fn Render_TypeScript() -> String {
 
 	// Events constants object.
 	Out.push_str("export const TelemetryEvents = {\n");
+
 	for Each in EVENTS {
 		Out.push_str(&format!(
 			"\t{}: \"{}\",\n",
@@ -1691,6 +1932,7 @@ pub fn Render_TypeScript() -> String {
 			EscapeTypeScript(Each.Id)
 		));
 	}
+
 	for Id in MARKS {
 		Out.push_str(&format!(
 			"\t{}: \"{}\",\n",
@@ -1698,97 +1940,126 @@ pub fn Render_TypeScript() -> String {
 			EscapeTypeScript(Id)
 		));
 	}
+
 	Out.push_str("} as const;\n\n");
 
 	Out.push_str("export type TelemetryEventName = (typeof TelemetryEvents)[keyof typeof TelemetryEvents];\n\n");
 
 	// Property constants.
 	let mut SeenKeys:Vec<&'static str> = Vec::new();
+
 	let mut KeyConsts:Vec<(String, &'static str)> = Vec::new();
+
 	for Each in EVENTS {
 		for Prop in Each.Properties {
 			if !SeenKeys.contains(&Prop.Key) {
 				SeenKeys.push(Prop.Key);
+
 				KeyConsts.push((KeyVariant(Prop.Key), Prop.Key));
 			}
 		}
 	}
+
 	for Id in MARKS {
 		for Prop in MarkProperties(Id) {
 			if !SeenKeys.contains(&Prop.Key) {
 				SeenKeys.push(Prop.Key);
+
 				KeyConsts.push((KeyVariant(Prop.Key), Prop.Key));
 			}
 		}
 	}
+
 	KeyConsts.sort_by(|A, B| A.0.cmp(&B.0));
 
 	Out.push_str("export const TelemetryAttributes = {\n");
+
 	for (Const, Key) in &KeyConsts {
 		Out.push_str(&format!("\t{}: \"{}\",\n", Const, EscapeTypeScript(Key)));
 	}
+
 	Out.push_str("} as const;\n\n");
 
 	let mut SeenOneDS:Vec<&'static str> = Vec::new();
+
 	let mut OneDSConsts:Vec<(String, &'static str)> = Vec::new();
+
 	for Each in EVENTS {
 		for Prop in Each.Properties {
 			if !SeenOneDS.contains(&Prop.OneDSKey) {
 				SeenOneDS.push(Prop.OneDSKey);
+
 				OneDSConsts.push((KeyVariant(Prop.OneDSKey), Prop.OneDSKey));
 			}
 		}
 	}
+
 	for Id in MARKS {
 		for Prop in MarkProperties(Id) {
 			if !SeenOneDS.contains(&Prop.OneDSKey) {
 				SeenOneDS.push(Prop.OneDSKey);
+
 				OneDSConsts.push((KeyVariant(Prop.OneDSKey), Prop.OneDSKey));
 			}
 		}
 	}
+
 	OneDSConsts.sort_by(|A, B| A.0.cmp(&B.0));
 
 	Out.push_str("export const TelemetryOneDSKeys = {\n");
+
 	for (Const, Key) in &OneDSConsts {
 		Out.push_str(&format!("\t{}: \"{}\",\n", Const, EscapeTypeScript(Key)));
 	}
+
 	Out.push_str("} as const;\n\n");
 
 	// Types.
 	Out.push_str("export interface TelemetryPropertyDefinition {\n\treadonly Key: string;\n\treadonly Type: \"string\" | \"integer\" | \"boolean\";\n\treadonly Required: boolean;\n\treadonly Privacy: \"public\" | \"operational\" | \"identifier\" | \"sensitive\";\n\treadonly OTelAttribute: string;\n\treadonly OneDSKey: string;\n}\n\n");
+
 	Out.push_str("export interface TelemetryEventDefinition {\n\treadonly Id: string;\n\treadonly Variant: string;\n\treadonly Kind: \"span\" | \"event\" | \"mark\";\n\treadonly Severity: \"debug\" | \"info\" | \"warn\" | \"error\";\n\treadonly Privacy: \"public\" | \"operational\" | \"identifier\" | \"sensitive\";\n\treadonly OTelName: string;\n\treadonly OneDSName: string;\n\treadonly Properties: readonly TelemetryPropertyDefinition[];\n}\n\n");
+
 	Out.push_str("export interface TelemetryMapping {\n\treadonly Event: string;\n\treadonly Kind: string;\n\treadonly Severity: string;\n\treadonly Privacy: string;\n\treadonly OTelName: string;\n\treadonly OneDSName: string;\n\treadonly OTelAttributes: readonly (readonly [string, string])[];\n\treadonly OneDSKeys: readonly (readonly [string, string])[];\n}\n\n");
+
 	Out.push_str("export type TelemetryValidation = { readonly Ok: true; readonly Event: TelemetryEventDefinition } | { readonly Ok: false; readonly Refusal: \"unknown-event\" | \"unknown-property\" | \"missing-property\" | \"invalid-property-value\" };\n\n");
 
 	// Table.
 	Out.push_str(
 		"export const TelemetryEventTable: readonly TelemetryEventDefinition[] = [\n",
 	);
+
 	for Each in EVENTS {
 		Out.push_str(&format!("\t{{ Id: \"{}\", Variant: \"{}\", Kind: \"{}\", Severity: \"{}\", Privacy: \"{}\", OTelName: \"{}\", OneDSName: \"{}\", Properties: [", EscapeTypeScript(Each.Id), Each.Variant, Each.Kind.AsStr(), Each.Severity.AsStr(), Each.Privacy.AsStr(), EscapeTypeScript(Each.OTelName), EscapeTypeScript(Each.OneDSName)));
+
 		for Prop in Each.Properties {
 			Out.push_str(&format!("{{ Key: \"{}\", Type: \"{}\", Required: {}, Privacy: \"{}\", OTelAttribute: \"{}\", OneDSKey: \"{}\" }}, ", EscapeTypeScript(Prop.Key), Prop.Type.AsStr(), Prop.Required, Prop.Privacy.AsStr(), EscapeTypeScript(Prop.OTelAttribute), EscapeTypeScript(Prop.OneDSKey)));
 		}
+
 		Out.push_str("] },\n");
 	}
+
 	for Id in MARKS {
 		let V = MarkVariant(Id);
+
 		let Props = if *Id == "land:browserproxy:proxy:probe" {
 			"Properties: [{ Key: \"available\", Type: \"boolean\", Required: false, Privacy: \"operational\", OTelAttribute: \"available\", OneDSKey: \"available\" }] "
 		} else {
 			"Properties: [] "
 		};
+
 		Out.push_str(&format!("\t{{ Id: \"{}\", Variant: \"{}\", Kind: \"mark\", Severity: \"info\", Privacy: \"public\", OTelName: \"{}\", OneDSName: \"{}\", {} }},\n", EscapeTypeScript(Id), V, EscapeTypeScript(Id), EscapeTypeScript(Id), Props));
 	}
+
 	Out.push_str("];\n\n");
 
 	// Mapping table.
 	Out.push_str(
 		"export const TelemetryMappings: readonly TelemetryMapping[] = [\n",
 	);
+
 	for Each in EVENTS {
 		Out.push_str(&format!("\t{{ Event: \"{}\", Kind: \"{}\", Severity: \"{}\", Privacy: \"{}\", OTelName: \"{}\", OneDSName: \"{}\", OTelAttributes: [", Each.Variant, Each.Kind.AsStr(), Each.Severity.AsStr(), Each.Privacy.AsStr(), EscapeTypeScript(Each.OTelName), EscapeTypeScript(Each.OneDSName)));
+
 		for Prop in Each.Properties {
 			Out.push_str(&format!(
 				"[\"{}\", \"{}\"], ",
@@ -1796,7 +2067,9 @@ pub fn Render_TypeScript() -> String {
 				EscapeTypeScript(Prop.OTelAttribute)
 			));
 		}
+
 		Out.push_str("], OneDSKeys: [");
+
 		for Prop in Each.Properties {
 			Out.push_str(&format!(
 				"[\"{}\", \"{}\"], ",
@@ -1804,8 +2077,10 @@ pub fn Render_TypeScript() -> String {
 				EscapeTypeScript(Prop.OneDSKey)
 			));
 		}
+
 		Out.push_str("] },\n");
 	}
+
 	for Id in MARKS {
 		let Attrs = if *Id == "land:browserproxy:proxy:probe" {
 			"OTelAttributes: [[\"available\", \"available\"]], OneDSKeys: [[\"available\", \"available\"]]"
@@ -1815,10 +2090,12 @@ pub fn Render_TypeScript() -> String {
 
 		Out.push_str(&format!("\t{{ Event: \"{}\", Kind: \"mark\", Severity: \"info\", Privacy: \"public\", OTelName: \"{}\", OneDSName: \"{}\", {} }},\n", MarkVariant(Id), EscapeTypeScript(Id), EscapeTypeScript(Id), Attrs));
 	}
+
 	Out.push_str("];\n\n");
 
 	// Functions.
 	Out.push_str("const Tiers = [\"mountain\", \"air\", \"echo\", \"rest\", \"grove\", \"mist\", \"sidecar\", \"common\"] as const;\n\n");
+
 	Out.push_str("const IsCommand = (Command: string): boolean => Command.length > 0 && /^[A-Za-z0-9_.:-]+$/.test(Command);\n\n");
 
 	Out.push_str("export function ResolveTelemetryEvent(Name: string): TelemetryEventDefinition | undefined {\n\tconst Exact = TelemetryEventTable.find((Each) => !Each.Id.includes(\"{\") && Each.Id === Name);\n\n\tif (Exact) return Exact;\n\n\tif (Name.startsWith(\"land:mountain:ipc:\")) {\n\t\tconst Tail = Name.slice(\"land:mountain:ipc:\".length);\n\n\t\tconst Command = Tail.endsWith(\":error\") ? Tail.slice(0, -\":error\".length) : Tail;\n\n\t\tif (IsCommand(Command)) return TelemetryEventTable.find((Each) => Each.Variant === \"MountainIPC\");\n\t}\n\n\tfor (const Suffix of [\":session:start\", \":error\"]) {\n\t\tif (Name.startsWith(\"land:\") && Name.endsWith(Suffix)) {\n\t\t\tconst Tier = Name.slice(\"land:\".length, -Suffix.length);\n\n\t\t\tif ((Tiers as readonly string[]).includes(Tier)) {\n\t\t\t\treturn TelemetryEventTable.find((Each) => Each.Id === `land:{tier}${Suffix}`);\n\t\t\t}\n\t\t}\n\t}\n\n\treturn undefined;\n}\n\n");
@@ -1828,7 +2105,9 @@ pub fn Render_TypeScript() -> String {
 	Out.push_str("export function CreateTelemetryEvent(Name: TelemetryEventName | string, Properties: Record<string, string> = {}): TelemetryEventDefinition {\n\tconst Result = ValidateTelemetryEvent(Name, Properties);\n\n\tif (!Result.Ok) throw new Error(`telemetry schema refused ${Name}: ${Result.Refusal}`);\n\n\treturn Result.Event;\n}\n\n");
 
 	Out.push_str("export function TelemetrySessionStartName(Tier: string): string {\n\treturn `land:${Tier}:session:start`;\n}\n\n");
+
 	Out.push_str("export function TelemetryErrorName(Tier: string): string {\n\treturn `land:${Tier}:error`;\n}\n\n");
+
 	Out.push_str("export function TelemetryIPCSpanName(Command: string, Error: boolean): string {\n\treturn Error ? `land:mountain:ipc:${Command}:error` : `land:mountain:ipc:${Command}`;\n}\n\n");
 
 	Out

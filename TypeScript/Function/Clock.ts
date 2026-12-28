@@ -93,8 +93,16 @@ export interface RetryOptions {
 
 /** Outcome of `Retry`. */
 export type RetryOutcome<Value> =
-	| { readonly Kind: "Completed"; readonly Value: Value; readonly Attempts: number }
-	| { readonly Kind: "Failed"; readonly Error: unknown; readonly Attempts: number }
+	| {
+			readonly Kind: "Completed";
+			readonly Value: Value;
+			readonly Attempts: number;
+	  }
+	| {
+			readonly Kind: "Failed";
+			readonly Error: unknown;
+			readonly Attempts: number;
+	  }
 	| { readonly Kind: "Cancelled"; readonly Attempts: number };
 
 /** Trailing-edge debounce bound to one injected clock. */
@@ -197,7 +205,10 @@ export const CreateSystemClock = (): Clock => {
 
 			NextHandle += 1;
 
-			const Timer = Global.setInterval(Callback, NormalizeDelay(IntervalMs));
+			const Timer = Global.setInterval(
+				Callback,
+				NormalizeDelay(IntervalMs),
+			);
 
 			Intervals.set(Handle, Timer);
 
@@ -222,6 +233,7 @@ export const SystemClock: Clock = CreateSystemClock();
 /** Create a deterministic manual clock starting at `StartMillis` wall time and `StartUptime` uptime. */
 export const CreateManualClock = (
 	StartMillis = 0,
+
 	StartUptime = 0,
 ): ManualClock => {
 	let Wall = Number.isFinite(StartMillis) ? StartMillis : 0;
@@ -234,9 +246,13 @@ export const CreateManualClock = (
 
 	type Entry = {
 		Handle: number;
+
 		Due: number;
+
 		Interval: number | undefined;
+
 		Order: number;
+
 		Callback: () => void;
 	};
 
@@ -244,7 +260,9 @@ export const CreateManualClock = (
 
 	const Schedule = (
 		Callback: () => void,
+
 		DelayMs: number,
+
 		IntervalMs: number | undefined,
 	): number => {
 		const Handle = NextHandle;
@@ -252,11 +270,11 @@ export const CreateManualClock = (
 		NextHandle += 1;
 
 		Entries.set(Handle, {
-			Handle,
+			Callback,
 			Due: Uptime + NormalizeDelay(DelayMs),
+			Handle,
 			Interval: IntervalMs,
 			Order: NextOrder,
-			Callback,
 		});
 
 		NextOrder += 1;
@@ -328,34 +346,38 @@ export const CreateManualClock = (
 	};
 
 	return {
-		WallMillis: () => Wall,
-
-		Uptime: () => Uptime,
-
-		SupportsTimers: () => true,
-
-		SetTimeout: (Callback, DelayMs) => Schedule(Callback, DelayMs, undefined),
-
-		ClearTimeout: (Handle) => Clear(Handle),
-
-		SetInterval: (Callback, IntervalMs) => Schedule(Callback, IntervalMs, IntervalMs),
+		Advance,
 
 		ClearInterval: (Handle) => Clear(Handle),
 
-		Advance,
+		ClearTimeout: (Handle) => Clear(Handle),
+
+		PendingTimers: () => Entries.size,
+
+		SetInterval: (Callback, IntervalMs) =>
+			Schedule(Callback, IntervalMs, IntervalMs),
+
+		SetTimeout: (Callback, DelayMs) =>
+			Schedule(Callback, DelayMs, undefined),
 
 		SetWallMillis: (Millis) => {
 			Wall = Number.isFinite(Millis) ? Millis : 0;
 		},
 
-		PendingTimers: () => Entries.size,
+		SupportsTimers: () => true,
+
+		Uptime: () => Uptime,
+
+		WallMillis: () => Wall,
 	};
 };
 
 /** Schedule one cancellable timeout on `Clock`. */
 export const ScheduleTimeout = (
 	Clock: Clock,
+
 	Callback: () => void,
+
 	DelayMs: number,
 ): Timer => {
 	let Active = true;
@@ -392,7 +414,9 @@ export const ScheduleTimeout = (
 /** Schedule one cancellable interval on `Clock`. */
 export const ScheduleInterval = (
 	Clock: Clock,
+
 	Callback: () => void,
+
 	IntervalMs: number,
 ): Timer => {
 	let Active = true;
@@ -423,7 +447,9 @@ export const ScheduleInterval = (
 /** Sleep `DelayMs` on `Clock`, settling early as `"Cancelled"` when `Signal` aborts. */
 export const Sleep = (
 	Clock: Clock,
+
 	DelayMs: number,
+
 	Signal?: AbortSignal,
 ): Promise<SleepOutcome> => {
 	if (Signal?.aborted) return Promise.resolve("Cancelled");
@@ -476,8 +502,11 @@ export const Sleep = (
 /** Race `Operation` against `TimeoutMs` measured by the injected `Clock`. */
 export const WithTimeout = <Value>(
 	Clock: Clock,
+
 	Operation: Promise<Value>,
+
 	TimeoutMs: number,
+
 	Signal?: AbortSignal,
 ): Promise<TimeoutOutcome<Value>> => {
 	if (Signal?.aborted) return Promise.resolve({ Kind: "Cancelled" });
@@ -523,7 +552,9 @@ export const WithTimeout = <Value>(
 		if (Clock.SupportsTimers()) {
 			Timer = ScheduleTimeout(
 				Clock,
+
 				() => Complete({ Kind: "TimedOut" }),
+
 				TimeoutMs,
 			);
 
@@ -549,7 +580,9 @@ export const WithTimeout = <Value>(
 /** Run `Operation` up to `Options.Attempts` times, delaying retries through the injected clock. */
 export const Retry = async <Value>(
 	Clock: Clock,
+
 	Operation: (Attempt: number) => Promise<Value>,
+
 	Options: RetryOptions,
 ): Promise<RetryOutcome<Value>> => {
 	const Attempts = Number.isFinite(Options.Attempts)
@@ -558,16 +591,16 @@ export const Retry = async <Value>(
 
 	for (let Attempt = 1; Attempt <= Attempts; Attempt += 1) {
 		if (Options.Signal?.aborted) {
-			return { Kind: "Cancelled", Attempts: Attempt - 1 };
+			return { Attempts: Attempt - 1, Kind: "Cancelled" };
 		}
 
 		try {
 			const Value = await Operation(Attempt);
 
-			return { Kind: "Completed", Value, Attempts: Attempt };
+			return { Attempts: Attempt, Kind: "Completed", Value };
 		} catch (Error) {
 			if (Attempt >= Attempts) {
-				return { Kind: "Failed", Error, Attempts: Attempt };
+				return { Attempts: Attempt, Error, Kind: "Failed" };
 			}
 
 			const Delay =
@@ -578,18 +611,20 @@ export const Retry = async <Value>(
 			const Slept = await Sleep(Clock, Delay, Options.Signal);
 
 			if (Slept !== "Elapsed") {
-				return { Kind: "Cancelled", Attempts: Attempt };
+				return { Attempts: Attempt, Kind: "Cancelled" };
 			}
 		}
 	}
 
-	return { Kind: "Cancelled", Attempts: 0 };
+	return { Attempts: 0, Kind: "Cancelled" };
 };
 
 /** Create a trailing-edge debounce bound to `Clock`. */
 export const CreateDebounce = <Arguments extends unknown[] = []>(
 	Clock: Clock,
+
 	Callback: (...Arguments: Arguments) => void,
+
 	DelayMs: number,
 ): Debounce<Arguments> => {
 	let Timer: Timer | undefined;
@@ -689,13 +724,16 @@ export const FormatUTCMillis = (Millis: number): string =>
 /** Format epoch milliseconds in a fixed offset from UTC in minutes. */
 export const FormatLocalMillis = (
 	Millis: number,
+
 	OffsetMinutes: number,
 ): string => {
 	const Raw = Number.isFinite(OffsetMinutes) ? Math.trunc(OffsetMinutes) : 0;
 
 	const Offset = Math.max(-1439, Math.min(1439, Raw));
 
-	const ISO = new Date(NormalizeMillis(Millis) + Offset * 60_000).toISOString();
+	const ISO = new Date(
+		NormalizeMillis(Millis) + Offset * 60_000,
+	).toISOString();
 
 	return ISO.slice(0, -1) + FormatOffset(Offset);
 };

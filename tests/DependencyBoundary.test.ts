@@ -47,16 +47,27 @@ const LandRoot = resolve(ElementRoot, "..");
 
 const SkippedDirectories = new Set([
 	"Target",
+
 	"target",
+
 	"node_modules",
+
 	"Generated",
+
 	"Test",
+
 	"tests",
+
 	"Documentation",
+
 	"dist",
+
 	".astro",
+
 	".turbo",
+
 	".git",
+
 	"Dependency",
 ]);
 
@@ -87,6 +98,7 @@ const RelativeImportBaseline: readonly string[] = [];
  */
 const RustPathBaseline: readonly string[] = [
 	"Element/Mountain/Configuration/Source/Command/Registry.rs:37 -> Element/Rest/Configuration/Generated/ContributionRegistry.rs",
+
 	"Element/Mountain/Configuration/Source/Library.rs:315 -> Element/Rest/Configuration/Generated/ConfigurationModel.rs",
 ];
 
@@ -101,6 +113,7 @@ const RustPathBaseline: readonly string[] = [
  */
 const UndeclaredPackageBaseline: readonly string[] = [
 	"Rest|@codeeditorland/wind|Element/Rest/Configuration/Source/Rewrite/Polyfill/FileProtocol.ts",
+
 	"Rest|@codeeditorland/wind|Element/Rest/Configuration/Source/Rewrite/Polyfill/IPCRenderer.ts",
 ];
 
@@ -123,7 +136,11 @@ type ElementManifest = {
 	readonly Declared: ReadonlySet<string>;
 };
 
-const CollectFiles = (Directory: string, Extensions: ReadonlySet<string>, Out: string[]): void => {
+const CollectFiles = (
+	Directory: string,
+	Extensions: ReadonlySet<string>,
+	Out: string[],
+): void => {
 	let Entries: string[];
 
 	try {
@@ -144,7 +161,8 @@ const CollectFiles = (Directory: string, Extensions: ReadonlySet<string>, Out: s
 		}
 
 		if (Stats.isDirectory()) {
-			if (!SkippedDirectories.has(Entry)) CollectFiles(Full, Extensions, Out);
+			if (!SkippedDirectories.has(Entry))
+				CollectFiles(Full, Extensions, Out);
 
 			continue;
 		}
@@ -161,7 +179,8 @@ const CollectFiles = (Directory: string, Extensions: ReadonlySet<string>, Out: s
 
 const ToPosix = (Value: string): string => Value.replaceAll("\\", "/");
 
-const OwnerOf = (RelativePath: string): string => RelativePath.split("/")[1] ?? "";
+const OwnerOf = (RelativePath: string): string =>
+	RelativePath.split("/")[1] ?? "";
 
 const ReadElementManifests = (): readonly ElementManifest[] => {
 	const Manifests: ElementManifest[] = [];
@@ -177,14 +196,20 @@ const ReadElementManifests = (): readonly ElementManifest[] => {
 
 		let Manifest: {
 			name?: string;
+
 			dependencies?: Record<string, string>;
+
 			devDependencies?: Record<string, string>;
+
 			peerDependencies?: Record<string, string>;
+
 			optionalDependencies?: Record<string, string>;
 		};
 
 		try {
-			Manifest = JSON.parse(readFileSync(join(Directory, "package.json"), "utf8"));
+			Manifest = JSON.parse(
+				readFileSync(join(Directory, "package.json"), "utf8"),
+			);
 		} catch {
 			continue;
 		}
@@ -196,7 +221,12 @@ const ReadElementManifests = (): readonly ElementManifest[] => {
 			...Object.keys(Manifest.optionalDependencies ?? {}),
 		]);
 
-		Manifests.push({ Owner: Entry, Directory, Name: Manifest.name, Declared });
+		Manifests.push({
+			Declared,
+			Directory,
+			Name: Manifest.name,
+			Owner: Entry,
+		});
 	}
 
 	return Manifests;
@@ -252,7 +282,9 @@ describe("dependency boundary", () => {
 
 				if (TargetOwner === Owner) continue;
 
-				Observed.push(`${Owner}->${TargetOwner}|${RelativeFile}|${Specifier}`);
+				Observed.push(
+					`${Owner}->${TargetOwner}|${RelativeFile}|${Specifier}`,
+				);
 			}
 		}
 
@@ -263,7 +295,10 @@ describe("dependency boundary", () => {
 		const Manifests = ReadElementManifests();
 
 		const ByName = new Map(
-			Manifests.filter((Each) => Each.Name).map((Each) => [Each.Name as string, Each]),
+			Manifests.filter((Each) => Each.Name).map((Each) => [
+				Each.Name as string,
+				Each,
+			]),
 		);
 
 		const Observed = new Set<string>();
@@ -273,7 +308,9 @@ describe("dependency boundary", () => {
 
 			const Owner = OwnerOf(RelativeFile);
 
-			const OwnerManifest = Manifests.find((Each) => Each.Owner === Owner);
+			const OwnerManifest = Manifests.find(
+				(Each) => Each.Owner === Owner,
+			);
 
 			if (!OwnerManifest) continue;
 
@@ -300,7 +337,9 @@ describe("dependency boundary", () => {
 			}
 		}
 
-		expect([...Observed].sort()).toEqual([...UndeclaredPackageBaseline].sort());
+		expect([...Observed].sort()).toEqual(
+			[...UndeclaredPackageBaseline].sort(),
+		);
 	});
 
 	it("flags cross-Element Rust path and include directives", () => {
@@ -345,9 +384,13 @@ describe("dependency boundary", () => {
 
 					if (TargetOwner === Owner) continue;
 
-					const Line = Text.slice(0, Match.index).split(/\r?\n/).length;
+					const Line = Text.slice(0, Match.index).split(
+						/\r?\n/,
+					).length;
 
-					Violations.push(`${RelativeFile}:${Line} -> ${RelativeTarget}`);
+					Violations.push(
+						`${RelativeFile}:${Line} -> ${RelativeTarget}`,
+					);
 				}
 			}
 		}
@@ -361,25 +404,32 @@ describe("dependency boundary", () => {
 		) as { exports?: Record<string, unknown> };
 
 		expect(Manifest.exports?.["./Target/Function/*.js"]).toEqual({
-			types: "./TypeScript/Function/*.ts",
 			default: "./Target/Function/*.js",
+			types: "./TypeScript/Function/*.ts",
 		});
 
 		expect(Manifest.exports?.["./*"]).toBe("./*");
 	});
 
 	it("keeps the workspace manifest edges acyclic and declared", () => {
-		const ReadManifest = (Owner: string): Record<string, Record<string, string>> =>
+		const ReadManifest = (
+			Owner: string,
+		): Record<string, Record<string, string>> =>
 			JSON.parse(
 				readFileSync(join(ElementRoot, Owner, "package.json"), "utf8"),
 			) as Record<string, Record<string, string>>;
 
-		const Declared = (Manifest: Record<string, Record<string, string>>): Set<string> =>
+		const Declared = (
+			Manifest: Record<string, Record<string, string>>,
+		): Set<string> =>
 			new Set(
 				[
 					"dependencies",
+
 					"devDependencies",
+
 					"peerDependencies",
+
 					"optionalDependencies",
 				].flatMap((Field) => Object.keys(Manifest[Field] ?? {})),
 			);
@@ -433,10 +483,15 @@ describe("dependency boundary", () => {
 
 		for (const Method of [
 			"New",
+
 			"ValidatePosition",
+
 			"SetSource",
+
 			"GetSeverity",
+
 			"Error",
+
 			"Warning",
 		]) {
 			expect(MarkerContract).toContain(`pub fn ${Method}(`);
@@ -475,9 +530,7 @@ describe("dependency boundary", () => {
 				`Element/Vine/Configuration/Source/Route/Table/${Table}.rs`,
 			);
 
-			expect(Vine).toContain(
-				`&Common::Domain::Route::${Table}::Const;`,
-			);
+			expect(Vine).toContain(`&Common::Domain::Route::${Table}::Const;`);
 
 			expect(Vine).not.toMatch(/pub const Const:[^=]+= &\[/);
 		}

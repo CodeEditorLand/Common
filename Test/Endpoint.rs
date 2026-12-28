@@ -20,17 +20,26 @@ use Common::Endpoint::{
 
 fn Row_Of(
 	Service:&str,
+
 	Port:u16,
+
 	Override:&str,
+
 	Aliases:&'static [&'static str],
 ) -> Row {
 	Row {
 		Service:Box::leak(Service.to_string().into_boxed_str()),
+
 		DefaultPort:Port,
+
 		Host:"127.0.0.1",
+
 		EnvironmentOverride:Box::leak(Override.to_string().into_boxed_str()),
+
 		Aliases,
+
 		Protocol:"gRPC",
+
 		Owner:"Test",
 	}
 }
@@ -42,10 +51,7 @@ fn Authored_Table_Is_Valid_And_Carries_The_Fixed_Defaults() {
 	let Ports:Vec<u16> =
 		Table::Rows.iter().map(|Each| Each.DefaultPort).collect();
 
-	assert_eq!(
-		Ports,
-		vec![50051, 50052, 50053, 50050, 5051, 5052, 9222, 9229]
-	);
+	assert_eq!(Ports, vec![50051, 50052, 50053, 50050, 5051, 5052, 9222, 9229]);
 
 	assert!(Table::Rows.iter().all(|Each| !Each.Host.is_empty()));
 

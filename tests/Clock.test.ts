@@ -40,7 +40,10 @@ import {
 	WaitForReadiness,
 } from "../TypeScript/Function/CoordinateReadiness.js";
 
-import { CancelCommand, EmitCancel } from "../TypeScript/Function/EmitCancel.js";
+import {
+	CancelCommand,
+	EmitCancel,
+} from "../TypeScript/Function/EmitCancel.js";
 
 import RecordDiagnostic, {
 	DiagnosticEvent,
@@ -53,7 +56,9 @@ import RecordDiagnostic, {
 type FakeTarget = {
 	addEventListener: (
 		Type: string,
+
 		Handler: () => void,
+
 		Options?: { once?: boolean },
 	) => void;
 
@@ -104,7 +109,9 @@ const Flush = async (): Promise<void> => {
 
 afterEach(() => {
 	SetDiagnosticClock(undefined);
+
 	SetDiagnosticSink(undefined);
+
 	ResetDiagnostic();
 });
 
@@ -113,22 +120,27 @@ describe("manual clock", () => {
 		const Clock = CreateManualClock(1_700_000_000_000);
 
 		expect(Clock.WallMillis()).toBe(1_700_000_000_000);
+
 		expect(Clock.Uptime()).toBe(0);
+
 		expect(Clock.SupportsTimers()).toBe(true);
 
 		Clock.Advance(250);
 
 		expect(Clock.WallMillis()).toBe(1_700_000_000_250);
+
 		expect(Clock.Uptime()).toBe(250);
 
 		Clock.SetWallMillis(1_000);
 
 		expect(Clock.WallMillis()).toBe(1_000);
+
 		expect(Clock.Uptime()).toBe(250);
 
 		Clock.Advance(750);
 
 		expect(Clock.WallMillis()).toBe(1_750);
+
 		expect(Clock.Uptime()).toBe(1_000);
 	});
 
@@ -139,17 +151,24 @@ describe("manual clock", () => {
 
 		const First = ScheduleTimeout(
 			Clock,
+
 			() => {
 				Fired += 1;
 			},
+
 			100,
 		);
 
 		expect(First.IsActive()).toBe(true);
+
 		expect(Clock.PendingTimers()).toBe(1);
+
 		expect(First.Cancel()).toBe(true);
+
 		expect(First.Cancel()).toBe(false);
+
 		expect(First.IsActive()).toBe(false);
+
 		expect(Clock.PendingTimers()).toBe(0);
 
 		Clock.Advance(200);
@@ -158,9 +177,11 @@ describe("manual clock", () => {
 
 		const Second = ScheduleTimeout(
 			Clock,
+
 			() => {
 				Fired += 1;
 			},
+
 			100,
 		);
 
@@ -171,8 +192,11 @@ describe("manual clock", () => {
 		Clock.Advance(1);
 
 		expect(Fired).toBe(1);
+
 		expect(Second.IsActive()).toBe(false);
+
 		expect(Second.Cancel()).toBe(false);
+
 		expect(Clock.PendingTimers()).toBe(0);
 	});
 
@@ -183,23 +207,28 @@ describe("manual clock", () => {
 
 		const Interval = ScheduleInterval(
 			Clock,
+
 			() => {
 				Ticks += 1;
 			},
+
 			50,
 		);
 
 		Clock.Advance(120);
 
 		expect(Ticks).toBe(2);
+
 		expect(Clock.Uptime()).toBe(120);
 
 		expect(Interval.Cancel()).toBe(true);
+
 		expect(Interval.Cancel()).toBe(false);
 
 		Clock.Advance(200);
 
 		expect(Ticks).toBe(2);
+
 		expect(Clock.PendingTimers()).toBe(0);
 	});
 
@@ -207,6 +236,7 @@ describe("manual clock", () => {
 		const Clock = CreateSystemClock();
 
 		expect(Clock.SupportsTimers()).toBe(true);
+
 		expect(Clock.WallMillis()).toBeGreaterThan(0);
 
 		const Before = Clock.Uptime();
@@ -238,6 +268,7 @@ describe("sleep, timeout and retry", () => {
 		Clock.Advance(1);
 
 		await expect(Elapsed).resolves.toBe("Elapsed");
+
 		expect(Clock.PendingTimers()).toBe(0);
 
 		const Controller = new AbortController();
@@ -249,14 +280,19 @@ describe("sleep, timeout and retry", () => {
 		Controller.abort();
 
 		await expect(Cancelled).resolves.toBe("Cancelled");
+
 		expect(Clock.PendingTimers()).toBe(0);
 
 		const Already = new AbortController();
 
 		Already.abort();
 
-		await expect(Sleep(Clock, 10, Already.signal)).resolves.toBe("Cancelled");
+		await expect(Sleep(Clock, 10, Already.signal)).resolves.toBe(
+			"Cancelled",
+		);
+
 		await expect(Sleep(Clock, 0)).resolves.toBe("Elapsed");
+
 		await expect(Sleep(Clock, -5)).resolves.toBe("Elapsed");
 	});
 
@@ -272,6 +308,7 @@ describe("sleep, timeout and retry", () => {
 		Clock.Advance(100);
 
 		await expect(Timed).resolves.toEqual({ Kind: "TimedOut" });
+
 		expect(Clock.PendingTimers()).toBe(0);
 	});
 
@@ -293,15 +330,19 @@ describe("sleep, timeout and retry", () => {
 		Controller.abort();
 
 		await expect(Cancelled).resolves.toEqual({ Kind: "Cancelled" });
+
 		expect(Clock.PendingTimers()).toBe(0);
 
 		const Failing = WithTimeout(
 			Clock,
+
 			Promise.reject(new Error("operation failed")),
+
 			100,
 		);
 
 		await expect(Failing).rejects.toThrow("operation failed");
+
 		expect(Clock.PendingTimers()).toBe(0);
 	});
 
@@ -312,6 +353,7 @@ describe("sleep, timeout and retry", () => {
 
 		const Attempt = Retry(
 			Clock,
+
 			async () => {
 				Calls += 1;
 
@@ -319,12 +361,14 @@ describe("sleep, timeout and retry", () => {
 
 				return "done";
 			},
+
 			{ Attempts: 3, DelayMs: (Failed) => Failed * 100 },
 		);
 
 		await Flush();
 
 		expect(Calls).toBe(1);
+
 		expect(Clock.PendingTimers()).toBe(1);
 
 		Clock.Advance(100);
@@ -332,14 +376,15 @@ describe("sleep, timeout and retry", () => {
 		await Flush();
 
 		expect(Calls).toBe(2);
+
 		expect(Clock.PendingTimers()).toBe(1);
 
 		Clock.Advance(200);
 
 		await expect(Attempt).resolves.toEqual({
+			Attempts: 3,
 			Kind: "Completed",
 			Value: "done",
-			Attempts: 3,
 		});
 
 		expect(Clock.PendingTimers()).toBe(0);
@@ -347,20 +392,24 @@ describe("sleep, timeout and retry", () => {
 		await expect(
 			Retry(
 				Clock,
+
 				async () => {
 					throw new Error("permanent");
 				},
+
 				{ Attempts: 1, DelayMs: 10 },
 			),
-		).resolves.toMatchObject({ Kind: "Failed", Attempts: 1 });
+		).resolves.toMatchObject({ Attempts: 1, Kind: "Failed" });
 
 		const Controller = new AbortController();
 
 		const Waiting = Retry(
 			Clock,
+
 			async () => {
 				throw new Error("again");
 			},
+
 			{ Attempts: 3, DelayMs: 500, Signal: Controller.signal },
 		);
 
@@ -368,7 +417,11 @@ describe("sleep, timeout and retry", () => {
 
 		Controller.abort();
 
-		await expect(Waiting).resolves.toEqual({ Kind: "Cancelled", Attempts: 1 });
+		await expect(Waiting).resolves.toEqual({
+			Attempts: 1,
+			Kind: "Cancelled",
+		});
+
 		expect(Clock.PendingTimers()).toBe(0);
 	});
 });
@@ -381,9 +434,11 @@ describe("debounce", () => {
 
 		const Debounced = CreateDebounce<[string]>(
 			Clock,
+
 			(Value) => {
 				Delivered.push(Value);
 			},
+
 			100,
 		);
 
@@ -400,12 +455,15 @@ describe("debounce", () => {
 		Clock.Advance(40);
 
 		expect(Delivered).toEqual(["b"]);
+
 		expect(Debounced.IsPending()).toBe(false);
+
 		expect(Clock.PendingTimers()).toBe(0);
 
 		Debounced.Trigger("c");
 
 		expect(Debounced.Cancel()).toBe(true);
+
 		expect(Debounced.Cancel()).toBe(false);
 
 		Clock.Advance(200);
@@ -415,8 +473,11 @@ describe("debounce", () => {
 		Debounced.Trigger("d");
 
 		expect(Debounced.Flush()).toBe(true);
+
 		expect(Debounced.Flush()).toBe(false);
+
 		expect(Delivered).toEqual(["b", "d"]);
+
 		expect(Clock.PendingTimers()).toBe(0);
 
 		Debounced.Trigger("e");
@@ -424,6 +485,7 @@ describe("debounce", () => {
 		Debounced.Dispose();
 
 		expect(Debounced.IsPending()).toBe(false);
+
 		expect(Clock.PendingTimers()).toBe(0);
 
 		Debounced.Trigger("f");
@@ -431,6 +493,7 @@ describe("debounce", () => {
 		Clock.Advance(500);
 
 		expect(Delivered).toEqual(["b", "d"]);
+
 		expect(Debounced.Flush()).toBe(false);
 	});
 });
@@ -438,17 +501,29 @@ describe("debounce", () => {
 describe("timestamp formatting", () => {
 	it("renders canonical UTC and fixed-offset local timestamps", () => {
 		expect(FormatUTCMillis(0)).toBe("1970-01-01T00:00:00.000Z");
-		expect(FormatUTCMillis(1_700_000_000_000)).toBe("2023-11-14T22:13:20.000Z");
+
+		expect(FormatUTCMillis(1_700_000_000_000)).toBe(
+			"2023-11-14T22:13:20.000Z",
+		);
+
 		expect(FormatLocalMillis(1_700_000_000_000, 120)).toBe(
 			"2023-11-15T00:13:20.000+02:00",
 		);
+
 		expect(FormatLocalMillis(1_700_000_000_000, -300)).toBe(
 			"2023-11-14T17:13:20.000-05:00",
 		);
+
 		expect(FormatLocalMillis(0, 0)).toBe("1970-01-01T00:00:00.000+00:00");
+
 		expect(FormatLocalMillis(0, -60)).toBe("1969-12-31T23:00:00.000-01:00");
-		expect(FormatUTCMillis(1_709_164_800_000)).toBe("2024-02-29T00:00:00.000Z");
+
+		expect(FormatUTCMillis(1_709_164_800_000)).toBe(
+			"2024-02-29T00:00:00.000Z",
+		);
+
 		expect(FormatOffset(330)).toBe("+05:30");
+
 		expect(FormatOffset(-300)).toBe("-05:00");
 	});
 
@@ -458,8 +533,11 @@ describe("timestamp formatting", () => {
 		const Offset = LocalOffsetMinutes(Millis);
 
 		expect(Number.isInteger(Offset)).toBe(true);
+
 		expect(Offset).toBeGreaterThanOrEqual(-840);
+
 		expect(Offset).toBeLessThanOrEqual(840);
+
 		expect(FormatSystemLocalMillis(Millis)).toBe(
 			FormatLocalMillis(Millis, Offset),
 		);
@@ -475,13 +553,13 @@ describe("dependency-injected readiness and diagnostics", () => {
 		let Ready = false;
 
 		const Gate = CreateReadinessGate<{ Ready: boolean }>({
-			Read: () => ({ Ready }),
-			IsReady: (Context) => Context?.Ready === true,
-			Events: ["ready"],
-			Target,
 			Clock,
+			Events: ["ready"],
 			FallbackIntervalMs: 100,
+			IsReady: (Context) => Context?.Ready === true,
 			MaxFallbackChecks: 2,
+			Read: () => ({ Ready }),
+			Target,
 		});
 
 		let Applied = 0;
@@ -495,6 +573,7 @@ describe("dependency-injected readiness and diagnostics", () => {
 		Clock.Advance(100);
 
 		expect(Gate.Stats().PollAttempts).toBe(1);
+
 		expect(Applied).toBe(0);
 
 		Ready = true;
@@ -502,19 +581,22 @@ describe("dependency-injected readiness and diagnostics", () => {
 		Clock.Advance(100);
 
 		expect(Applied).toBe(1);
+
 		expect(Gate.PendingCount()).toBe(0);
+
 		expect(Clock.PendingTimers()).toBe(0);
+
 		expect(Target.Count("ready")).toBe(0);
 
 		const WaitClock = CreateManualClock(0);
 
 		const Wait = WaitForReadiness<{ Ready: boolean }, string>({
+			Clock: WaitClock,
+			Events: ["ready"],
 			Read: () => ({ Ready: false }),
 			Resolve: () => undefined,
-			Events: ["ready"],
 			Target: CreateFakeTarget(),
 			TimeoutMs: 500,
-			Clock: WaitClock,
 		});
 
 		expect(WaitClock.PendingTimers()).toBe(1);
@@ -535,23 +617,30 @@ describe("dependency-injected readiness and diagnostics", () => {
 
 		WaitClock.Advance(1);
 
-		await expect(Observed).resolves.toEqual({ Done: true, Value: undefined });
+		await expect(Observed).resolves.toEqual({
+			Done: true,
+			Value: undefined,
+		});
+
 		expect(WaitClock.PendingTimers()).toBe(0);
 	});
 
 	it("stamps cancel envelopes from the injected clock", () => {
 		const Clock = CreateManualClock(1_234);
 
-		let Captured: { Command: string; Args?: Record<string, any> } | undefined;
+		let Captured:
+			{ Command: string; Args?: Record<string, any> } | undefined;
 
 		const Invoke = (Command: string, Args?: Record<string, unknown>) => {
-			Captured = { Command, Args: Args as Record<string, any> };
+			Captured = { Args: Args as Record<string, any>, Command };
+
 			return Promise.resolve();
 		};
 
 		EmitCancel(Invoke, "wind", "corr-1", "stop", Clock);
 
 		expect(Captured?.Command).toBe(CancelCommand);
+
 		expect(Captured?.Args?.message.timestamp).toBe(1_234);
 
 		Clock.Advance(50);
@@ -563,6 +652,7 @@ describe("dependency-injected readiness and diagnostics", () => {
 
 	it("stamps diagnostic records from the injected clock", () => {
 		ResetDiagnostic();
+
 		SetDiagnosticSink(() => {});
 
 		const Clock = CreateManualClock(1_700_000_000_123);
@@ -571,6 +661,7 @@ describe("dependency-injected readiness and diagnostics", () => {
 
 		const First = RecordDiagnostic(
 			DiagnosticEvent.MistRequestTimeout,
+
 			"timed out",
 		);
 
@@ -580,12 +671,17 @@ describe("dependency-injected readiness and diagnostics", () => {
 
 		const Second = RecordDiagnostic(
 			DiagnosticEvent.MistRequestTimeout,
+
 			"timed out again",
 		);
 
 		expect(Second.TimestampMillis).toBe(1_700_000_000_200);
-		expect(ReadDiagnostic().Recent.map((Record) => Record.TimestampMillis)).toEqual([
+
+		expect(
+			ReadDiagnostic().Recent.map((Record) => Record.TimestampMillis),
+		).toEqual([
 			1_700_000_000_123,
+
 			1_700_000_000_200,
 		]);
 	});

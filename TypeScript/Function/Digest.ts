@@ -33,6 +33,7 @@ const NormalizeLimit = (Length: number, Limit: number | undefined): number => {
 /** Lowercase 8-character FNV-1a 32-bit hex digest of a bounded byte prefix. */
 export const DigestFNV1a32 = (
 	Bytes: Uint8Array,
+
 	Limit?: number,
 ): string => {
 	const End = NormalizeLimit(Bytes.length, Limit);
@@ -51,6 +52,7 @@ export const DigestFNV1a32 = (
 /** Lowercase 16-character FNV-1a 64-bit hex digest of a bounded byte prefix. */
 export const DigestFNV1a64 = (
 	Bytes: Uint8Array,
+
 	Limit?: number,
 ): string => {
 	const End = NormalizeLimit(Bytes.length, Limit);
@@ -80,9 +82,9 @@ export const DigestSHA256 = async (Bytes: Uint8Array): Promise<string> => {
 		await Subtle.digest("SHA-256", new Uint8Array(Bytes)),
 	);
 
-	return Array.from(Hash, (Byte) =>
-		Byte.toString(16).padStart(2, "0"),
-	).join("");
+	return Array.from(Hash, (Byte) => Byte.toString(16).padStart(2, "0")).join(
+		"",
+	);
 };
 
 /** Lowercase 64-character SHA-256 hex digest of the UTF-8 encoding of `Text`. */

@@ -58,8 +58,10 @@ macro_rules! DefineSkyEvents {
 			/// Emit this event through a caller-supplied sink as
 			/// `(wire, payload)`.
 			pub fn Emit<Payload, Sink>(&self, Payload:Payload, Sink:Sink)
+
 			where
 				Sink:FnOnce(&'static str, Payload),
+
 			{
 				Sink(self.Wire(), Payload);
 			}

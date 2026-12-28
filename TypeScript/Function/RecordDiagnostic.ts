@@ -70,19 +70,28 @@ export type DiagnosticFieldMap = Readonly<
 /** Correlation IDs identifying the session, run and request that produced an event. */
 export interface DiagnosticCorrelation {
 	readonly SessionID?: string;
+
 	readonly RunID?: string;
+
 	readonly RequestID?: string;
 }
 
 /** One normalized diagnostic event. */
 export interface DiagnosticRecord {
 	readonly TimestampMillis: number;
+
 	readonly Severity: DiagnosticSeverity;
+
 	readonly Code: DiagnosticEventCode;
+
 	readonly Message: string;
+
 	readonly Fields: Readonly<Record<string, DiagnosticFieldValue>>;
+
 	readonly SessionID?: string;
+
 	readonly RunID?: string;
+
 	readonly RequestID?: string;
 }
 
@@ -92,9 +101,13 @@ export type DiagnosticSink = (Record: DiagnosticRecord) => void;
 /** Defensive snapshot returned by `ReadDiagnostic`. */
 export interface DiagnosticSnapshot {
 	readonly Total: number;
+
 	readonly Dropped: number;
+
 	readonly Distinct: number;
+
 	readonly Counters: Readonly<Record<string, number>>;
+
 	readonly Recent: readonly DiagnosticRecord[];
 }
 
@@ -120,6 +133,7 @@ const ForbiddenFieldKeys = new Set(["__proto__", "constructor", "prototype"]);
 
 const BoundText = (Value: unknown, Maximum: number): string => {
 	const Text = typeof Value === "string" ? Value : "";
+
 	return Text.length > Maximum ? Text.slice(0, Maximum) : Text;
 };
 
@@ -127,51 +141,71 @@ const NormalizeFields = (
 	Fields: DiagnosticFieldMap | undefined,
 ): Readonly<Record<string, DiagnosticFieldValue>> => {
 	const Normalized: Record<string, DiagnosticFieldValue> = {};
+
 	if (Fields === undefined || Fields === null || typeof Fields !== "object") {
 		return Normalized;
 	}
+
 	const Keys = Object.keys(Fields).sort();
+
 	let Count = 0;
+
 	for (const RawKey of Keys) {
 		if (Count >= MaximumDiagnosticField) break;
+
 		const Key = BoundText(RawKey, MaximumDiagnosticFieldText);
+
 		if (Key.length === 0 || ForbiddenFieldKeys.has(Key)) continue;
+
 		const Value = Fields[RawKey];
+
 		if (Value === undefined) continue;
+
 		if (typeof Value === "string") {
 			Normalized[Key] = BoundText(Value, MaximumDiagnosticFieldText);
+
 			Count += 1;
 		} else if (typeof Value === "number") {
 			if (!Number.isFinite(Value)) continue;
+
 			Normalized[Key] = Value;
+
 			Count += 1;
 		} else if (typeof Value === "boolean") {
 			Normalized[Key] = Value;
+
 			Count += 1;
 		}
 	}
+
 	return Normalized;
 };
 
 const NormalizeIdentifier = (Value: unknown): string | undefined => {
 	if (typeof Value !== "string") return undefined;
+
 	const Bounded = BoundText(Value, MaximumDiagnosticIdentifier);
+
 	return Bounded.length > 0 ? Bounded : undefined;
 };
 
 const NormalizeCorrelation = (
 	Ambient: DiagnosticCorrelation,
+
 	Explicit: DiagnosticCorrelation | undefined,
 ): DiagnosticCorrelation => {
 	const SessionID =
 		NormalizeIdentifier(Explicit?.SessionID) ??
 		NormalizeIdentifier(Ambient.SessionID);
+
 	const RunID =
 		NormalizeIdentifier(Explicit?.RunID) ??
 		NormalizeIdentifier(Ambient.RunID);
+
 	const RequestID =
 		NormalizeIdentifier(Explicit?.RequestID) ??
 		NormalizeIdentifier(Ambient.RequestID);
+
 	return {
 		...(SessionID === undefined ? {} : { SessionID }),
 		...(RunID === undefined ? {} : { RunID }),
@@ -182,25 +216,37 @@ const NormalizeCorrelation = (
 /** Canonical wire shape emitted by `RenderDiagnosticJSON`. */
 interface DiagnosticJSONPayload {
 	timestampMillis: number;
+
 	severity: DiagnosticSeverity;
+
 	code: DiagnosticEventCode;
+
 	message: string;
+
 	sessionID?: string;
+
 	runID?: string;
+
 	requestID?: string;
+
 	fields: Record<string, DiagnosticFieldValue>;
 }
 
 /** Render one record as a single-line canonical JSON object. */
 export const RenderDiagnosticJSON = (Record: DiagnosticRecord): string => {
 	const Fields: Record<string, DiagnosticFieldValue> = {};
+
 	for (const Key of Object.keys(Record.Fields).sort()) {
 		Fields[Key] = Record.Fields[Key] as DiagnosticFieldValue;
 	}
+
 	const Payload: DiagnosticJSONPayload = {
 		timestampMillis: Record.TimestampMillis,
+
 		severity: Record.Severity,
+
 		code: Record.Code,
+
 		message: Record.Message,
 		...(Record.SessionID === undefined
 			? {}
@@ -209,8 +255,10 @@ export const RenderDiagnosticJSON = (Record: DiagnosticRecord): string => {
 		...(Record.RequestID === undefined
 			? {}
 			: { requestID: Record.RequestID }),
+
 		fields: Fields,
 	};
+
 	return JSON.stringify(Payload);
 };
 
@@ -218,27 +266,35 @@ export const RenderDiagnosticJSON = (Record: DiagnosticRecord): string => {
 export const RenderDiagnosticText = (Record: DiagnosticRecord): string => {
 	const Parts: string[] = [
 		`[${Record.Severity.toUpperCase()}]`,
+
 		Record.Code,
+
 		JSON.stringify(Record.Message),
 	];
+
 	if (Record.SessionID !== undefined) {
 		Parts.push(`sessionID=${JSON.stringify(Record.SessionID)}`);
 	}
+
 	if (Record.RunID !== undefined) {
 		Parts.push(`runID=${JSON.stringify(Record.RunID)}`);
 	}
+
 	if (Record.RequestID !== undefined) {
 		Parts.push(`requestID=${JSON.stringify(Record.RequestID)}`);
 	}
+
 	for (const Key of Object.keys(Record.Fields).sort()) {
 		Parts.push(`${Key}=${JSON.stringify(Record.Fields[Key])}`);
 	}
+
 	return Parts.join(" ");
 };
 
 const DefaultSink: DiagnosticSink = (Record) => {
 	try {
 		const Line = RenderDiagnosticText(Record);
+
 		if (Record.Severity === "error" || Record.Severity === "warn") {
 			console.warn(Line);
 		} else if (Record.Severity === "info") {
@@ -253,27 +309,42 @@ const DefaultSink: DiagnosticSink = (Record) => {
 
 const Store: {
 	Total: number;
+
 	Dropped: number;
+
 	Counters: Map<string, number>;
+
 	Recent: DiagnosticRecord[];
+
 	Correlation: DiagnosticCorrelation;
+
 	Sink: DiagnosticSink;
+
 	Clock: Clock;
 } = {
-	Total: 0,
-	Dropped: 0,
-	Counters: new Map<string, number>(),
-	Recent: [],
-	Correlation: {},
-	Sink: DefaultSink,
 	Clock: SystemClock,
+
+	Correlation: {},
+
+	Counters: new Map<string, number>(),
+
+	Dropped: 0,
+
+	Recent: [],
+
+	Sink: DefaultSink,
+
+	Total: 0,
 };
 
 /** Record one structured diagnostic event; never throws. */
 const RecordDiagnostic = (
 	Code: DiagnosticEventCode,
+
 	Message: string,
+
 	Fields?: DiagnosticFieldMap,
+
 	Correlation?: DiagnosticCorrelation,
 ): DiagnosticRecord => {
 	const Definition = (
@@ -281,13 +352,20 @@ const RecordDiagnostic = (
 			Record<string, DiagnosticEventDefinition>
 		>
 	)[Code];
+
 	const Severity: DiagnosticSeverity = Definition?.Severity ?? "info";
+
 	const Merged = NormalizeCorrelation(Store.Correlation, Correlation);
+
 	const Record: DiagnosticRecord = {
 		TimestampMillis: Store.Clock.WallMillis(),
+
 		Severity,
+
 		Code,
+
 		Message: BoundText(Message, MaximumDiagnosticMessage),
+
 		Fields: NormalizeFields(Fields),
 		...(Merged.SessionID === undefined
 			? {}
@@ -301,6 +379,7 @@ const RecordDiagnostic = (
 	Store.Total += 1;
 
 	const Existing = Store.Counters.get(Code);
+
 	if (Existing !== undefined) {
 		Store.Counters.set(Code, Existing + 1);
 	} else if (Store.Counters.size < MaximumDiagnosticCode) {
@@ -310,6 +389,7 @@ const RecordDiagnostic = (
 	}
 
 	Store.Recent.push(Record);
+
 	if (Store.Recent.length > MaximumDiagnosticRecent) {
 		Store.Recent.splice(0, Store.Recent.length - MaximumDiagnosticRecent);
 	}
@@ -328,10 +408,13 @@ export default RecordDiagnostic;
 /** Run `Action` with the ambient correlation extended by `Correlation`. */
 export const WithDiagnosticCorrelation = <Result>(
 	Correlation: DiagnosticCorrelation,
+
 	Action: () => Result,
 ): Result => {
 	const Previous = Store.Correlation;
+
 	Store.Correlation = NormalizeCorrelation(Previous, Correlation);
+
 	try {
 		return Action();
 	} finally {
@@ -344,31 +427,43 @@ export const ReadDiagnostic = (
 	Code?: DiagnosticEventCode,
 ): DiagnosticSnapshot => {
 	const Counters: Record<string, number> = {};
+
 	for (const [EntryCode, Count] of Store.Counters) {
 		if (Code !== undefined && EntryCode !== Code) continue;
+
 		Counters[EntryCode] = Count;
 	}
+
 	const Recent =
 		Code === undefined
 			? Store.Recent.map((Record) => ({ ...Record }))
 			: Store.Recent.filter((Record) => Record.Code === Code).map(
 					(Record) => ({ ...Record }),
 				);
+
 	return {
-		Total: Store.Total,
-		Dropped: Store.Dropped,
-		Distinct: Store.Counters.size,
 		Counters,
+
+		Distinct: Store.Counters.size,
+
+		Dropped: Store.Dropped,
+
 		Recent,
+
+		Total: Store.Total,
 	};
 };
 
 /** Clear every counter, recent event and the ambient correlation; the sink and clock stay configured. */
 export const ResetDiagnostic = (): void => {
 	Store.Total = 0;
+
 	Store.Dropped = 0;
+
 	Store.Counters.clear();
+
 	Store.Recent.length = 0;
+
 	Store.Correlation = {};
 };
 

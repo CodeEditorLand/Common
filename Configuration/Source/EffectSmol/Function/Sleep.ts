@@ -15,6 +15,9 @@ import {
  * (second argument, default `SystemClock`); a test injects `CreateManualClock`
  * and advances it instead of sleeping on the host timer.
  */
-export default async (ms: number, Clock: Clock = SystemClock): Promise<void> => {
+export default async (
+	ms: number,
+	Clock: Clock = SystemClock,
+): Promise<void> => {
 	await ClockSleep(Clock, ms);
 };

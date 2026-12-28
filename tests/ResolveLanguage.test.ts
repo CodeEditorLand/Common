@@ -66,13 +66,13 @@ describe("ResolveLanguage", () => {
 	it("prefers the configured locale over every environment candidate", () => {
 		expect(
 			ResolveLanguage("de_DE.UTF-8", {
+				LANG: "es_ES",
+
 				VSCODE_NLS_CONFIG: JSON.stringify({
 					resolvedLanguage: "zh_CN",
 				}),
 
 				VSLANG: "fr_FR",
-
-				LANG: "es_ES",
 			}),
 		).toBe("de");
 	});
@@ -112,29 +112,29 @@ describe("ResolveLanguage", () => {
 	it("ignores malformed NLS config and falls through VSLANG, LC_ALL, LC_MESSAGES, LANG", () => {
 		expect(
 			ResolveLanguage(undefined, {
-				VSCODE_NLS_CONFIG: "{not json",
-
-				VSLANG: "fr_FR",
+				LANG: "C",
 
 				LC_ALL: "pt_BR.UTF-8",
 
-				LANG: "C",
+				VSCODE_NLS_CONFIG: "{not json",
+
+				VSLANG: "fr_FR",
 			}),
 		).toBe("fr");
 
 		expect(
 			ResolveLanguage(undefined, {
-				LC_ALL: "pt_BR.UTF-8",
-
 				LANG: "C",
+
+				LC_ALL: "pt_BR.UTF-8",
 			}),
 		).toBe("pt-br");
 
 		expect(
 			ResolveLanguage(undefined, {
-				LC_MESSAGES: "zh_TW.UTF-8",
-
 				LANG: "C",
+
+				LC_MESSAGES: "zh_TW.UTF-8",
 			}),
 		).toBe("zh-tw");
 
@@ -146,9 +146,7 @@ describe("ResolveLanguage", () => {
 		// host fallback, matching the previous Wind/Cocoon behavior.
 		expect(ResolveLanguage(undefined, { LANG: "C" }, "fr_CA")).toBe("en");
 
-		expect(ResolveLanguage(undefined, { LANG: "   " }, "fr_CA")).toBe(
-			"fr",
-		);
+		expect(ResolveLanguage(undefined, { LANG: "   " }, "fr_CA")).toBe("fr");
 
 		expect(ResolveLanguage(undefined, {}, "en_US")).toBe("en");
 

@@ -71,7 +71,9 @@ impl View {
 	/// Resolve one exact identifier string; `None` when unknown.
 	pub fn Lookup(
 		&self,
+
 		Vocabulary:Vocabulary,
+
 		Identifier:&str,
 	) -> Option<&Entry> {
 		self.Entries.get(&Vocabulary).and_then(|Each| Each.get(Identifier))
@@ -80,7 +82,9 @@ impl View {
 	/// The deterministic member name of one exact identifier string.
 	pub fn Member(
 		&self,
+
 		Vocabulary:Vocabulary,
+
 		Identifier:&str,
 	) -> Option<&str> {
 		self.Lookup(Vocabulary, Identifier).map(|Each| Each.Member.as_str())

@@ -44,7 +44,10 @@ describe("NormalizeURIKey", () => {
 		);
 
 		expect(
-			NormalizeURIKey({ scheme: "file", path: "/D:/Developer/work/a.ts" }),
+			NormalizeURIKey({
+				path: "/D:/Developer/work/a.ts",
+				scheme: "file",
+			}),
 		).toBe(Expected);
 
 		expect(
@@ -57,24 +60,32 @@ describe("NormalizeURIKey", () => {
 
 		expect(
 			NormalizeURIKey({
-				scheme: "file",
 				fsPath: "D:\\Developer\\work\\a.ts",
+				scheme: "file",
 			}),
 		).toBe(Expected);
 
 		expect(
-			NormalizeURIKey({ scheme: "file", path: "/d%3A/Developer/work/a.ts" }),
+			NormalizeURIKey({
+				path: "/d%3A/Developer/work/a.ts",
+				scheme: "file",
+			}),
 		).toBe(Expected);
 	});
 
 	it("decodes percent-encoded path segments and keeps malformed escapes raw", () => {
-		expect(NormalizeURIKey("file:///c%3A/Source/Z%C3%BCrich%20or%20Zurich.ts")).toBe(
-			NormalizeURIKey({ scheme: "file", path: "/C:/Source/Zürich or Zurich.ts" }),
+		expect(
+			NormalizeURIKey("file:///c%3A/Source/Z%C3%BCrich%20or%20Zurich.ts"),
+		).toBe(
+			NormalizeURIKey({
+				path: "/C:/Source/Zürich or Zurich.ts",
+				scheme: "file",
+			}),
 		);
 
-		expect(NormalizeURIKey({ scheme: "file", path: "/c%3A/bad%ZZ.ts" })).toBe(
-			"file:///c%3A/bad%ZZ.ts",
-		);
+		expect(
+			NormalizeURIKey({ path: "/c%3A/bad%ZZ.ts", scheme: "file" }),
+		).toBe("file:///c%3A/bad%ZZ.ts");
 
 		expect(NormalizeURIKey("file:///c%3A/bad%ZZ.ts")).toBe(
 			"file:///c%3A/bad%ZZ.ts",
@@ -83,7 +94,11 @@ describe("NormalizeURIKey", () => {
 
 	it("normalizes scheme and authority case and splits a file UNC host", () => {
 		expect(
-			NormalizeURIKey({ scheme: "FILE", authority: "SERVER", path: "/share/x" }),
+			NormalizeURIKey({
+				authority: "SERVER",
+				path: "/share/x",
+				scheme: "FILE",
+			}),
 		).toBe("file://server/share/x");
 
 		expect(NormalizeURIKey("FILE://SERVER/share/x")).toBe(
@@ -91,11 +106,15 @@ describe("NormalizeURIKey", () => {
 		);
 
 		expect(
-			NormalizeURIKey({ scheme: "file", fsPath: "\\\\SERVER\\share\\x" }),
+			NormalizeURIKey({ fsPath: "\\\\SERVER\\share\\x", scheme: "file" }),
 		).toBe("file://server/share/x");
 
 		expect(
-			NormalizeURIKey({ scheme: "vscode-remote", authority: "SSH-remote+Host", path: "/a" }),
+			NormalizeURIKey({
+				authority: "SSH-remote+Host",
+				path: "/a",
+				scheme: "vscode-remote",
+			}),
 		).toBe("vscode-remote://ssh-remote+host/a");
 	});
 
@@ -106,28 +125,36 @@ describe("NormalizeURIKey", () => {
 
 		expect(
 			NormalizeURIKey({
-				scheme: "git",
+				fragment: "#L1",
 				path: "/C:/repo/a.ts",
 				query: "?ref=HEAD",
-				fragment: "#L1",
+				scheme: "git",
 			}),
 		).toBe(Expected);
 
 		expect(NormalizeURIKey("untitled:Untitled-1")).toBe(
-			NormalizeURIKey({ scheme: "untitled", path: "Untitled-1" }),
+			NormalizeURIKey({ path: "Untitled-1", scheme: "untitled" }),
 		);
 	});
 
 	it("returns undefined for non-URI input", () => {
 		for (const Invalid of [
 			"D:\\Developer\\a.ts",
+
 			"/tmp/a.ts",
+
 			"",
+
 			null,
+
 			undefined,
+
 			42,
+
 			["file:///d%3A/a.ts"],
+
 			{ scheme: "file" },
+
 			{},
 		]) {
 			expect(NormalizeURIKey(Invalid)).toBeUndefined();
@@ -180,7 +207,9 @@ describe("NormalizeURIComponents", () => {
 		};
 
 		expect(
-			NormalizeURIComponents({ external: "file:///D:/Developer/work/a.ts" }),
+			NormalizeURIComponents({
+				external: "file:///D:/Developer/work/a.ts",
+			}),
 		).toEqual(Expected);
 
 		expect(
@@ -266,9 +295,7 @@ describe("NormalizeURIComponents", () => {
 			NormalizeURIComponents("file:///D:/bad%ZZ.ts", true),
 		).toThrow();
 
-		expect(() =>
-			NormalizeURIComponents("not a uri", true),
-		).toThrow();
+		expect(() => NormalizeURIComponents("not a uri", true)).toThrow();
 
 		expect(NormalizeURIComponents("not a uri")).toBe("not a uri");
 	});
@@ -276,11 +303,17 @@ describe("NormalizeURIComponents", () => {
 	it("returns nullish, empty and non-URI values unchanged", () => {
 		for (const Value of [
 			null,
+
 			undefined,
+
 			"",
+
 			42,
+
 			{},
+
 			{ scheme: "file" },
+
 			{ fsPath: 42 },
 		]) {
 			expect(NormalizeURIComponents(Value)).toEqual(Value);
@@ -292,13 +325,21 @@ describe("storage value codec", () => {
 	it("round-trips every JSON value including strings", () => {
 		for (const Value of [
 			"hello",
+
 			"123",
+
 			"",
+
 			123,
+
 			true,
+
 			false,
+
 			null,
+
 			{ Key: [1, 2, { Nested: "x" }] },
+
 			[1, "x"],
 		]) {
 			const Text = EncodeStorageValue(Value);

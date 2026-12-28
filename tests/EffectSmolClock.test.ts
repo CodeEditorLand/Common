@@ -73,9 +73,9 @@ describe("EffectSmol timers on the injected clock", () => {
 		Clock.Advance(1);
 
 		await expect(Pending).resolves.toEqual({
-			ok: false,
-
 			error: { cause: "timed out after 50ms", type: "Timeout" },
+
+			ok: false,
 		});
 
 		expect(Clock.PendingTimers()).toBe(0);

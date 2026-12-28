@@ -102,12 +102,7 @@ export const ResolveLanguage = (
 		}
 	}
 
-	for (const Key of [
-		"VSLANG",
-		"LC_ALL",
-		"LC_MESSAGES",
-		"LANG",
-	] as const) {
+	for (const Key of ["VSLANG", "LC_ALL", "LC_MESSAGES", "LANG"] as const) {
 		const Value = Environment?.[Key];
 
 		if (NonEmpty(Value)) return NormalizeLanguage(Value);

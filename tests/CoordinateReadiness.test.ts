@@ -26,7 +26,9 @@ import {
 type FakeTarget = {
 	addEventListener: (
 		Type: string,
+
 		Handler: (Event?: any) => void,
+
 		Options?: { once?: boolean },
 	) => void;
 
@@ -83,11 +85,11 @@ describe("shared readiness gate", () => {
 		const Order: string[] = [];
 
 		const Gate = CreateReadinessGate<{ Ready: boolean }>({
-			Read: () => (Ready ? { Ready: true } : {}),
+			Events: ["workbench-ready", "services-ready"],
 
 			IsReady: (Context) => Context?.Ready === true,
 
-			Events: ["workbench-ready", "services-ready"],
+			Read: () => (Ready ? { Ready: true } : {}),
 
 			Target,
 		});
@@ -141,11 +143,11 @@ describe("shared readiness gate", () => {
 		const Applied: string[] = [];
 
 		const Gate = CreateReadinessGate<{ Ready: boolean }>({
-			Read: () => ({ Ready: false }),
+			Events: ["ready"],
 
 			IsReady: () => false,
 
-			Events: ["ready"],
+			Read: () => ({ Ready: false }),
 
 			Target,
 		});
@@ -193,9 +195,9 @@ describe("shared readiness gate", () => {
 		let Attempts = 0;
 
 		const Gate = CreateReadinessGate<{ Ready: boolean }>({
-			Read: () => ({ Ready: true }),
-
 			Events: ["ready"],
+
+			Read: () => ({ Ready: true }),
 
 			Target,
 		});
@@ -237,11 +239,11 @@ describe("shared readiness gate", () => {
 		const Target = CreateFakeTarget();
 
 		const EventOnly = CreateReadinessGate<{ Ready: boolean }>({
-			Read: () => ({ Ready: false }),
+			Events: ["ready"],
 
 			IsReady: () => false,
 
-			Events: ["ready"],
+			Read: () => ({ Ready: false }),
 
 			Target,
 		});
@@ -257,17 +259,17 @@ describe("shared readiness gate", () => {
 		EventOnly.Dispose();
 
 		const Fallback = CreateReadinessGate<{ Ready: boolean }>({
-			Read: () => ({ Ready: false }),
-
-			IsReady: () => false,
-
 			Events: ["ready"],
-
-			Target,
 
 			FallbackIntervalMs: 50,
 
+			IsReady: () => false,
+
 			MaxFallbackChecks: 2,
+
+			Read: () => ({ Ready: false }),
+
+			Target,
 		});
 
 		Fallback.WhenReady(() => {});
@@ -291,11 +293,11 @@ describe("shared readiness wait", () => {
 		let Value: string | undefined;
 
 		const Pending = WaitForReadiness<{ Value?: string }, string>({
+			Events: ["workbench-ready", "services-ready"],
+
 			Read: () => ({ Value }),
 
 			Resolve: (Context) => Context?.Value,
-
-			Events: ["workbench-ready", "services-ready"],
 
 			Target,
 
@@ -337,11 +339,11 @@ describe("shared readiness wait", () => {
 		let Settled = false;
 
 		const Pending = WaitForReadiness<{ Ready: boolean }, string>({
+			Events: ["workbench-ready", "services-ready"],
+
 			Read: () => ({ Ready }),
 
 			Resolve: (Context) => (Context?.Ready ? "services" : undefined),
-
-			Events: ["workbench-ready", "services-ready"],
 
 			Target,
 
@@ -379,17 +381,17 @@ describe("shared readiness wait", () => {
 		const Controller = new AbortController();
 
 		const Pending = WaitForReadiness<Record<string, never>, string>({
+			Events: ["ready"],
+
 			Read: () => ({}),
 
 			Resolve: () => undefined,
 
-			Events: ["ready"],
+			Signal: Controller.signal,
 
 			Target,
 
 			TimeoutMs: 1000,
-
-			Signal: Controller.signal,
 		});
 
 		expect(Target.Count("ready")).toBe(1);
@@ -413,11 +415,11 @@ describe("shared readiness wait", () => {
 		const Target = CreateFakeTarget();
 
 		const Pending = WaitForReadiness<Record<string, never>, string>({
+			Events: ["ready"],
+
 			Read: () => ({}),
 
 			Resolve: () => undefined,
-
-			Events: ["ready"],
 
 			Target,
 
@@ -437,11 +439,11 @@ describe("shared readiness wait", () => {
 		const Target = CreateFakeTarget();
 
 		const Ready = await WaitForReadiness<{ Value: string }, string>({
+			Events: ["ready"],
+
 			Read: () => ({ Value: "now" }),
 
 			Resolve: (Context) => Context?.Value,
-
-			Events: ["ready"],
 
 			Target,
 		});
@@ -459,23 +461,23 @@ describe("shared ordered event sequencer", () => {
 		const Delivered: string[] = [];
 
 		const Sequencer = CreateEventSequencer<string>({
-			Events: ["frame"],
-
-			Target,
-
-			ReadSequence: (Event: any) => Event?.Sequence,
-
-			ReadFrame: (Event: any) => Event?.Frame,
-
 			Deliver: (Frame, Sequence) => {
 				Delivered.push(`${Sequence}:${Frame}`);
 			},
+
+			Events: ["frame"],
+
+			ReadFrame: (Event: any) => Event?.Frame,
+
+			ReadSequence: (Event: any) => Event?.Sequence,
+
+			Target,
 		});
 
-		Target.Dispatch("frame", { Sequence: 2, Frame: "two" });
+		Target.Dispatch("frame", { Frame: "two", Sequence: 2 });
 
 		// Duplicate of a buffered frame must not replace the first copy.
-		Target.Dispatch("frame", { Sequence: 2, Frame: "two-duplicate" });
+		Target.Dispatch("frame", { Frame: "two-duplicate", Sequence: 2 });
 
 		expect(Delivered).toEqual([]);
 
@@ -484,21 +486,21 @@ describe("shared ordered event sequencer", () => {
 		expect(Sequencer.Stats().Duplicate).toBe(1);
 
 		// Delayed predecessor arrives: only it can be delivered so far.
-		Target.Dispatch("frame", { Sequence: 0, Frame: "zero" });
+		Target.Dispatch("frame", { Frame: "zero", Sequence: 0 });
 
 		expect(Delivered).toEqual(["0:zero"]);
 
 		expect(Sequencer.BufferedCount()).toBe(1);
 
 		// Missing sequence 1 arrives: buffered 2 drains right behind it.
-		Target.Dispatch("frame", { Sequence: 1, Frame: "one" });
+		Target.Dispatch("frame", { Frame: "one", Sequence: 1 });
 
 		expect(Delivered).toEqual(["0:zero", "1:one", "2:two"]);
 
 		expect(Sequencer.BufferedCount()).toBe(0);
 
 		// Late duplicate of an already delivered frame is dropped.
-		Target.Dispatch("frame", { Sequence: 1, Frame: "one-late" });
+		Target.Dispatch("frame", { Frame: "one-late", Sequence: 1 });
 
 		expect(Delivered).toEqual(["0:zero", "1:one", "2:two"]);
 
@@ -514,7 +516,7 @@ describe("shared ordered event sequencer", () => {
 		expect(Target.Count("frame")).toBe(0);
 
 		// Cancellation is final: late frames are ignored.
-		Target.Dispatch("frame", { Sequence: 3, Frame: "three" });
+		Target.Dispatch("frame", { Frame: "three", Sequence: 3 });
 
 		expect(Delivered).toEqual(["0:zero", "1:one", "2:two"]);
 
@@ -527,22 +529,22 @@ describe("shared ordered event sequencer", () => {
 		const Delivered: string[] = [];
 
 		const Sequencer = CreateEventSequencer<string>({
-			Events: ["frame"],
-
-			Target,
-
-			ReadSequence: (Event: any) => Event?.Sequence,
-
-			ReadFrame: (Event: any) => Event?.Frame,
-
 			Deliver: (Frame, Sequence) => {
 				Delivered.push(`${Sequence}:${Frame}`);
 			},
+
+			Events: ["frame"],
+
+			ReadFrame: (Event: any) => Event?.Frame,
+
+			ReadSequence: (Event: any) => Event?.Sequence,
+
+			Target,
 		});
 
-		Target.Dispatch("frame", { Sequence: 2, Frame: "two" });
+		Target.Dispatch("frame", { Frame: "two", Sequence: 2 });
 
-		Target.Dispatch("frame", { Sequence: 0, Frame: "zero" });
+		Target.Dispatch("frame", { Frame: "zero", Sequence: 0 });
 
 		expect(Delivered).toEqual(["0:zero"]);
 
@@ -557,7 +559,7 @@ describe("shared ordered event sequencer", () => {
 		expect(Sequencer.Stats()).toMatchObject({ Cancelled: 1, Delivered: 1 });
 
 		// Late predecessor after cancel must not deliver the discarded frame.
-		Target.Dispatch("frame", { Sequence: 1, Frame: "one" });
+		Target.Dispatch("frame", { Frame: "one", Sequence: 1 });
 
 		expect(Delivered).toEqual(["0:zero"]);
 
@@ -570,35 +572,35 @@ describe("shared ordered event sequencer", () => {
 		const Delivered: number[] = [];
 
 		const Sequencer = CreateEventSequencer<number>({
-			Events: ["frame"],
-
-			Target,
-
-			ReadSequence: (Event: any) => Event?.Sequence,
-
-			ReadFrame: (Event: any) => Event?.Frame,
-
-			MaxBuffered: 2,
-
-			Overflow: "DropOldest",
-
 			Deliver: (Frame, Sequence) => {
 				if (Frame === 1) throw new Error("receiver failed");
 
 				Delivered.push(Frame);
 			},
+
+			Events: ["frame"],
+
+			MaxBuffered: 2,
+
+			Overflow: "DropOldest",
+
+			ReadFrame: (Event: any) => Event?.Frame,
+
+			ReadSequence: (Event: any) => Event?.Sequence,
+
+			Target,
 		});
 
-		Target.Dispatch("frame", { Sequence: 3, Frame: 3 });
+		Target.Dispatch("frame", { Frame: 3, Sequence: 3 });
 
-		Target.Dispatch("frame", { Sequence: 4, Frame: 4 });
+		Target.Dispatch("frame", { Frame: 4, Sequence: 4 });
 
-		Target.Dispatch("frame", { Sequence: 5, Frame: 5 });
+		Target.Dispatch("frame", { Frame: 5, Sequence: 5 });
 
 		expect(Sequencer.Stats()).toMatchObject({ Buffered: 2, Dropped: 1 });
 
 		for (const Sequence of [0, 1, 2]) {
-			Target.Dispatch("frame", { Sequence, Frame: Sequence });
+			Target.Dispatch("frame", { Frame: Sequence, Sequence });
 		}
 
 		expect(Delivered).toEqual([0, 2, 4, 5]);

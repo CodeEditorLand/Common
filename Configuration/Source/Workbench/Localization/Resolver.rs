@@ -499,9 +499,9 @@ mod Test {
 	#[test]
 	fn Flatten_Bundle_Keeps_Message_Only_And_Refuses_Non_Objects() {
 		let Flat = Flatten_Bundle(&json!({
-			"plain": "Plain",
-			"commented": { "message": "Commented", "comment": "note" },
+			"commented": { "comment": "note", "message": "Commented" },
 			"number": 7,
+			"plain": "Plain",
 			"withoutMessage": { "comment": "ignored" }
 		}))
 		.expect("object bundle");
@@ -545,10 +545,10 @@ mod Test {
 	#[test]
 	fn Resolve_Manifest_Replaces_Whole_String_Placeholders_And_Counts() {
 		let mut Manifest = json!({
-			"displayName": "%displayName%",
+			"array": ["%displayName%", 5],
 			"description": "prefix %displayName%",
-			"nested": { "title": "%missing%" },
-			"array": ["%displayName%", 5]
+			"displayName": "%displayName%",
+			"nested": { "title": "%missing%" }
 		});
 
 		let Messages = Messages(&[("displayName", "Windows Bat")]);

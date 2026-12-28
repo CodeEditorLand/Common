@@ -35,7 +35,9 @@ export interface SessionScope<Key, Value = true> {
 	/** Inserts or replaces `Key` only while `Generation` is current. */
 	InsertAtGeneration(
 		Generation: number,
+
 		Key: Key,
+
 		Value: Value,
 	): FencedOutcome<Value | undefined>;
 
@@ -51,6 +53,7 @@ export interface SessionScope<Key, Value = true> {
 	/** Returns the value stored under `Key` only while `Generation` is current. */
 	GetAtGeneration(
 		Generation: number,
+
 		Key: Key,
 	): FencedOutcome<Value | undefined>;
 
@@ -66,6 +69,7 @@ export interface SessionScope<Key, Value = true> {
 	/** Removes `Key` only while `Generation` is current. */
 	RemoveAtGeneration(
 		Generation: number,
+
 		Key: Key,
 	): FencedOutcome<Value | undefined>;
 
@@ -100,9 +104,11 @@ export function CreateSessionScope<Key, Value = true>(): SessionScope<
 		Generation === CurrentGeneration
 			? undefined
 			: {
-					Kind: "Stale",
-					Supplied: Generation,
 					Current: CurrentGeneration,
+
+					Kind: "Stale",
+
+					Supplied: Generation,
 				};
 
 	return {
@@ -118,7 +124,9 @@ export function CreateSessionScope<Key, Value = true>(): SessionScope<
 
 		InsertAtGeneration(
 			Generation: number,
+
 			Key: Key,
+
 			Value: Value,
 		): FencedOutcome<Value | undefined> {
 			const Stale = Check<Value | undefined>(Generation);
@@ -156,6 +164,7 @@ export function CreateSessionScope<Key, Value = true>(): SessionScope<
 
 		GetAtGeneration(
 			Generation: number,
+
 			Key: Key,
 		): FencedOutcome<Value | undefined> {
 			const Stale = Check<Value | undefined>(Generation);
@@ -169,6 +178,7 @@ export function CreateSessionScope<Key, Value = true>(): SessionScope<
 
 		ContainsAtGeneration(
 			Generation: number,
+
 			Key: Key,
 		): FencedOutcome<boolean> {
 			const Stale = Check<boolean>(Generation);
@@ -188,6 +198,7 @@ export function CreateSessionScope<Key, Value = true>(): SessionScope<
 
 		RemoveAtGeneration(
 			Generation: number,
+
 			Key: Key,
 		): FencedOutcome<Value | undefined> {
 			const Stale = Check<Value | undefined>(Generation);

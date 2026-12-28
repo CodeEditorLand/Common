@@ -6,10 +6,16 @@
 //!   `Element/Sky/Public/product.json` by `Maintain Codegen Identity`.
 //! - `Endpoint`: fixed-endpoint constants projected from
 //!   `Common::Endpoint::Table` by `Maintain Codegen Endpoint`.
+//! - `URISchemeRegistry`: scheme constants projected from
+//!   `Common::URI::Scheme::Table` by `Maintain Codegen URISchemeRegistry`.
 //! - `IdentifierVocabulary`: the folded compile-time `LanguageID` enum, the
 //!   typed `Vocabulary` enum and the re-exported `Entry`/`View` BTreeMap read
 //!   model over the store-backed VS Code identifier rows in
 //!   `Target/Knowledge.redb`, projected by `Maintain Codegen Identity`.
+//! - `ContextKey`: the shared sorted catalog of the 1,281 context keys declared
+//!   by pinned upstream VS Code (`CONTEXT_KEYS` and `Contains`), projected by
+//!   `Maintain Codegen Identity` and mirrored by
+//!   `Element/Common/TypeScript/Generated/ContextKey.ts`.
 //! - `ErrorTaxonomy`: the closed `Code` enum, wire accessors and
 //!   `Error_Common::Enum` conversions projected from the one authored table in
 //!   `Substrate/Hosted/Source/ErrorTaxonomy.rs` by Common's build script.
@@ -32,7 +38,11 @@ pub mod ProductIdentity;
 
 pub mod Endpoint;
 
+pub mod URISchemeRegistry;
+
 pub mod IdentifierVocabulary;
+
+pub mod ContextKey;
 
 pub mod ErrorTaxonomy;
 

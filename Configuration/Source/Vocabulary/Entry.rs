@@ -52,6 +52,7 @@ impl Entry {
 			Vocabulary::Parse(&Vocabulary_Name).ok_or_else(|| {
 				format!(
 					"identifier vocabulary row `{}` names unknown vocabulary `{Vocabulary_Name}`",
+
 					Row.Key
 				)
 			})?;
@@ -128,6 +129,7 @@ fn Text(Row:&Store::Derived::Row::Type, Name:&str) -> Result<String, String> {
 
 fn Unsigned(
 	Row:&Store::Derived::Row::Type,
+
 	Name:&str,
 ) -> Result<usize, String> {
 	for Column in &Row.Values {

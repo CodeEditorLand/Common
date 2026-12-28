@@ -26,6 +26,7 @@
 /// Validates and emits one named event; refuses unknown events and properties.
 pub fn Try_Fn(
 	EventName:&str,
+
 	Properties:Option<Vec<(&str, &str)>>,
 ) -> Result<(), crate::Telemetry::Schema::Refusal> {
 	let Provided:Vec<(&str, &str)> = Properties.unwrap_or_default();
@@ -40,6 +41,7 @@ pub fn Try_Fn(
 /// Validates and emits one generated static event row.
 pub fn Typed(
 	Event:crate::Generated::TelemetrySchema::Event,
+
 	Properties:Option<Vec<(&str, &str)>>,
 ) {
 	let Provided:Vec<(&str, &str)> = Properties.unwrap_or_default();

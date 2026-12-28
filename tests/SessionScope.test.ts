@@ -67,6 +67,7 @@ describe("SessionScope", () => {
 
 		expect(Scope.Entries()).toEqual([
 			["terminal.b", 9],
+
 			["terminal.a", 1],
 		]);
 
@@ -114,7 +115,7 @@ describe("SessionScope", () => {
 
 		expect(Second).toBe(First + 1);
 
-		const Stale = { Kind: "Stale", Supplied: First, Current: Second };
+		const Stale = { Current: Second, Kind: "Stale", Supplied: First };
 
 		expect(Scope.InsertAtGeneration(First, "stale", 2)).toEqual(Stale);
 

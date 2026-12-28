@@ -29,11 +29,13 @@
  */
 
 import { SystemClock, type Clock } from "./Clock.js";
+
 import RecordDiagnostic, { DiagnosticEvent } from "./RecordDiagnostic.js";
 
 /** Tauri invoke signature the envelope needs. */
 export type CancelInvoke = (
 	Command: string,
+
 	Args?: Record<string, unknown>,
 ) => Promise<unknown>;
 
@@ -43,9 +45,13 @@ export const CancelCommand = "MountainIPCReceiveMessage";
 /** Send a fire-and-forget `Cancel` envelope for `CorrelationID`. */
 export const EmitCancel = (
 	Invoke: CancelInvoke,
+
 	Channel: string,
+
 	CorrelationID: string,
+
 	Reason: string,
+
 	Clock: Clock = SystemClock,
 ): void => {
 	try {
@@ -70,11 +76,15 @@ export const EmitCancel = (
 		}).catch((Failure: unknown) => {
 			RecordDiagnostic(
 				DiagnosticEvent.WindCancelFailed,
+
 				Failure instanceof Error ? Failure.message : String(Failure),
+
 				{
-					FailureName:
-						Failure instanceof Error ? Failure.name : typeof Failure,
 					Channel,
+					FailureName:
+						Failure instanceof Error
+							? Failure.name
+							: typeof Failure,
 					Source: "EmitCancel.ts:Invoke",
 				},
 			);
@@ -82,11 +92,13 @@ export const EmitCancel = (
 	} catch (Failure) {
 		RecordDiagnostic(
 			DiagnosticEvent.WindCancelFailed,
+
 			Failure instanceof Error ? Failure.message : String(Failure),
+
 			{
+				Channel,
 				FailureName:
 					Failure instanceof Error ? Failure.name : typeof Failure,
-				Channel,
 				Source: "EmitCancel.ts:InvokeSync",
 			},
 		);

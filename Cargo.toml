@@ -106,3 +106,7 @@ path = "Test/Wire.rs"
 [[test]]
 name = "Endpoint"
 path = "Test/Endpoint.rs"
+
+[[test]]
+name = "URIScheme"
+path = "Test/URIScheme.rs"

@@ -43,11 +43,13 @@ export default async <T, E extends string>(
 	const timeout = new Promise<AsyncErr<"Timeout">>((resolve) => {
 		timer = ScheduleTimeout(
 			Clock,
+
 			() => {
 				if (Settled) return;
 
 				resolve(Fail("Timeout", `timed out after ${ms}ms`));
 			},
+
 			ms,
 		);
 

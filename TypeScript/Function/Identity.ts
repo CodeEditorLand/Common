@@ -63,6 +63,7 @@ export type UUID = string & {
 /** Monotonic counter. */
 export interface Counter {
 	Next(): number;
+
 	Current(): number;
 }
 
@@ -109,7 +110,9 @@ export const ParseRunID = (Value: unknown): RunID | undefined =>
 		: undefined;
 
 /** Parse a `CorrelationID`, returning `undefined` for a non-string or blank value. */
-export const ParseCorrelationID = (Value: unknown): CorrelationID | undefined =>
+export const ParseCorrelationID = (
+	Value: unknown,
+): CorrelationID | undefined =>
 	typeof Value === "string" && Value.trim().length > 0
 		? (Value as unknown as CorrelationID)
 		: undefined;
@@ -199,27 +202,26 @@ export const CreateCounter = (Start: number = 0): Counter => {
 	let Value = Start;
 
 	return {
+		Current: (): number => Value,
+
 		Next: (): number => {
 			Value += 1;
 
 			return Value;
 		},
-
-		Current: (): number => Value,
 	};
 };
 
 /** Create a salted monotonic correlation-id mint for one prefix. */
 export const CreateCorrelationIDMint = (
 	Prefix: string,
+
 	Salt?: string,
 ): (() => CorrelationID) => {
 	const ValidPrefix = RequireNonBlank(Prefix, "Prefix");
 
 	const FixedSalt =
-		Salt === undefined
-			? RandomHex(4)
-			: RequireNonBlank(Salt, "Salt");
+		Salt === undefined ? RandomHex(4) : RequireNonBlank(Salt, "Salt");
 
 	const Counter = CreateCounter();
 

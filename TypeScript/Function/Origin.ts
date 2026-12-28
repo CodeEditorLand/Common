@@ -20,10 +20,14 @@
 /** Closed set of request origins. */
 export const Origin = {
 	ExtHost: "extHost",
-	Wind: "wind",
+
 	Mountain: "mountain",
-	Test: "test",
+
 	Native: "native",
+
+	Test: "test",
+
+	Wind: "wind",
 } as const;
 
 /** Typed request origin. */
@@ -35,7 +39,9 @@ export const OriginField = "Origin";
 /** Stamped round-trip request envelope (reuses Mountain's existing shape). */
 export interface OriginEnvelope<T = unknown> {
 	readonly Origin: Origin;
+
 	readonly RequestIdentifier: string;
+
 	readonly Payload: T;
 }
 
@@ -45,8 +51,11 @@ export type OriginProvenance = "stamped" | "legacy";
 /** Resolved provenance of one incoming frame. */
 export interface ResolvedOrigin<T = unknown> {
 	readonly Origin: Origin;
+
 	readonly Provenance: OriginProvenance;
+
 	readonly Payload: T;
+
 	readonly RequestIdentifier: string | undefined;
 }
 
@@ -87,6 +96,7 @@ export const IsWrappedEnvelope = (Raw: unknown): boolean =>
 /** Stamp a frame with its origin, reusing its existing envelope shape. */
 export const StampOrigin = <T>(
 	OriginValue: Origin,
+
 	Frame: T,
 ): T & { Origin: Origin } => {
 	if (Frame && typeof Frame === "object" && !Array.isArray(Frame)) {
@@ -97,6 +107,7 @@ export const StampOrigin = <T>(
 
 	return {
 		[OriginField]: OriginValue,
+
 		Payload: Frame,
 	} as unknown as T & { Origin: Origin };
 };
@@ -104,17 +115,20 @@ export const StampOrigin = <T>(
 /** Build a stamped round-trip envelope without adding another wrapper layer. */
 export const CreateOriginEnvelope = <T>(
 	OriginValue: Origin,
+
 	RequestIdentifier: string,
+
 	Payload: T,
 ): OriginEnvelope<T> => ({
 	Origin: OriginValue,
-	RequestIdentifier,
 	Payload,
+	RequestIdentifier,
 });
 
 /** Shape-only fallback for unstamped legacy frames. */
 export const LegacyOriginOf = (
 	Raw: unknown,
+
 	Fallback: Origin = Origin.Wind,
 ): Origin => {
 	if (IsWrappedEnvelope(Raw)) return Origin.ExtHost;
@@ -134,6 +148,7 @@ export const LegacyOriginOf = (
 /** Resolve typed provenance; a stamped origin wins, unstamped frames use the legacy shape fallback. */
 export const ResolveOrigin = <T = unknown>(
 	Raw: unknown,
+
 	Fallback: Origin = Origin.Wind,
 ): ResolvedOrigin<T> => {
 	const Stamped = ReadOrigin(Raw);
@@ -149,8 +164,11 @@ export const ResolveOrigin = <T = unknown>(
 
 	return {
 		Origin: Stamped ?? LegacyOriginOf(Raw, Fallback),
-		Provenance: Stamped ? "stamped" : "legacy",
+
 		Payload,
+
+		Provenance: Stamped ? "stamped" : "legacy",
+
 		RequestIdentifier: ReadRequestIdentifier(Raw),
 	};
 };

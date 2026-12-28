@@ -3,64 +3,23 @@
 // Source: Element/Maintain/Configuration/Source/Contract/Facts.rs (sha256 6065401bf1cf22a2e003ae71a82b993ca1a4b13be2b13c207bd291f2d9fc9238).
 // Contracts: StatusBar, SourceControl, Storage, Terminal, Task, Debug, Notebook, Comments, Webview, Authentication, Telemetry, TreeView, Output, Configuration, Workspace, Chat, Testing.
 
-/** Any JSON wire value (opaque to these contracts). */
-export type JsonValue = null | boolean | number | string | JsonValue[] | { [Key: string]: JsonValue };
+import {
+	ExpectArray,
+	ExpectBoolean,
+	ExpectJSON,
+	ExpectNumber,
+	ExpectRecord,
+	ExpectString,
+	FailBoundary,
+	type JsonValue,
+} from "../../Function/Boundary.js";
+
+export type { JsonValue };
 
 /** Runtime codec: encode validates and emits canonical wire JSON; decode validates and rejects drift. */
 export interface Codec<T> {
 	encode(Value: T): JsonValue;
 	decode(Wire: unknown): T;
-}
-
-function Fail(Path: string, Message: string): never {
-	throw new Error(`${Path}: ${Message}`);
-}
-
-function IsRecord(Value: unknown): Value is Record<string, unknown> {
-	return typeof Value === "object" && Value !== null && !Array.isArray(Value);
-}
-
-function ExpectRecord(Value: unknown, Path: string): Record<string, unknown> {
-	if (!IsRecord(Value)) Fail(Path, "expected an object");
-	return Value;
-}
-
-function ExpectArray(Value: unknown, Path: string): unknown[] {
-	if (!Array.isArray(Value)) Fail(Path, "expected an array");
-	return Value;
-}
-
-function ExpectString(Value: unknown, Path: string): string {
-	if (typeof Value !== "string") Fail(Path, "expected a string");
-	return Value;
-}
-
-function ExpectNumber(Value: unknown, Path: string): number {
-	if (typeof Value !== "number" || !Number.isFinite(Value)) Fail(Path, "expected a finite number");
-	return Value;
-}
-
-function ExpectBoolean(Value: unknown, Path: string): boolean {
-	if (typeof Value !== "boolean") Fail(Path, "expected a boolean");
-	return Value;
-}
-
-function ExpectJSON(Value: unknown, Path: string): JsonValue {
-	if (Value === null || typeof Value === "string" || typeof Value === "boolean") return Value;
-	if (typeof Value === "number") {
-		if (!Number.isFinite(Value)) Fail(Path, "expected a finite JSON number");
-		return Value;
-	}
-	if (Array.isArray(Value)) return Value.map((Item, Index) => ExpectJSON(Item, `${Path}[${Index}]`));
-	if (IsRecord(Value)) {
-		const Out: Record<string, JsonValue> = {};
-		for (const [Key, Item] of Object.entries(Value)) {
-			if (Item === undefined) Fail(`${Path}.${Key}`, "undefined is not a JSON value");
-			Out[Key] = ExpectJSON(Item, `${Path}.${Key}`);
-		}
-		return Out;
-	}
-	return Fail(Path, "expected a JSON value");
 }
 
 /** Upstream IAccessibilityInformation carried by a status bar entry. */
@@ -82,18 +41,18 @@ export const AccessibilityInformationCodec: Codec<AccessibilityInformation> = {
 		const Fields = ExpectRecord(Wire, "AccessibilityInformation");
 		const Known = new Set<string>(["label", "role"]);
 		for (const Key of Object.keys(Fields)) {
-			if (!Known.has(Key)) Fail(`AccessibilityInformation.${Key}`, "unknown field");
+			if (!Known.has(Key)) FailBoundary(`AccessibilityInformation.${Key}`, "unknown field", "UnknownField");
 		}
 		const Out: Record<string, unknown> = {};
 		{
 			let Raw = Fields["label"];
-			if (Raw === undefined) Fail("AccessibilityInformation.label", "missing required field");
-			else if (Raw === null) Fail("AccessibilityInformation.label", "null is not allowed");
+			if (Raw === undefined) FailBoundary("AccessibilityInformation.label", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("AccessibilityInformation.label", "null is not allowed", "NullNotAllowed");
 			else Out["label"] = ExpectString(Raw, "AccessibilityInformation.label");
 		}
 		{
 			let Raw = Fields["role"];
-			if (Raw === null) Fail("AccessibilityInformation.role", "null is not allowed");
+			if (Raw === null) FailBoundary("AccessibilityInformation.role", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["role"] = ExpectString(Raw, "AccessibilityInformation.role");
 		}
 		return Out as unknown as AccessibilityInformation;
@@ -137,51 +96,51 @@ export const StatusBarItemDTOCodec: Codec<StatusBarItemDTO> = {
 		const Fields = ExpectRecord(Wire, "StatusBarItemDTO");
 		const Known = new Set<string>(["entryId", "alignLeft", "priority", "name", "text", "tooltip", "command", "accessibilityInformation"]);
 		for (const Key of Object.keys(Fields)) {
-			if (!Known.has(Key)) Fail(`StatusBarItemDTO.${Key}`, "unknown field");
+			if (!Known.has(Key)) FailBoundary(`StatusBarItemDTO.${Key}`, "unknown field", "UnknownField");
 		}
 		const Out: Record<string, unknown> = {};
 		{
 			let Raw = Fields["entryId"];
-			if (Raw === undefined) Fail("StatusBarItemDTO.entryId", "missing required field");
-			else if (Raw === null) Fail("StatusBarItemDTO.entryId", "null is not allowed");
+			if (Raw === undefined) FailBoundary("StatusBarItemDTO.entryId", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("StatusBarItemDTO.entryId", "null is not allowed", "NullNotAllowed");
 			else Out["entryId"] = ExpectString(Raw, "StatusBarItemDTO.entryId");
 		}
 		{
 			let Raw = Fields["alignLeft"];
-			if (Raw === undefined) Fail("StatusBarItemDTO.alignLeft", "missing required field");
-			else if (Raw === null) Fail("StatusBarItemDTO.alignLeft", "null is not allowed");
+			if (Raw === undefined) FailBoundary("StatusBarItemDTO.alignLeft", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("StatusBarItemDTO.alignLeft", "null is not allowed", "NullNotAllowed");
 			else Out["alignLeft"] = ExpectBoolean(Raw, "StatusBarItemDTO.alignLeft");
 		}
 		{
 			let Raw = Fields["priority"];
-			if (Raw === null) Fail("StatusBarItemDTO.priority", "null is not allowed");
+			if (Raw === null) FailBoundary("StatusBarItemDTO.priority", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["priority"] = ExpectNumber(Raw, "StatusBarItemDTO.priority");
 		}
 		{
 			let Raw = Fields["name"];
-			if (Raw === undefined) Fail("StatusBarItemDTO.name", "missing required field");
-			else if (Raw === null) Fail("StatusBarItemDTO.name", "null is not allowed");
+			if (Raw === undefined) FailBoundary("StatusBarItemDTO.name", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("StatusBarItemDTO.name", "null is not allowed", "NullNotAllowed");
 			else Out["name"] = ExpectString(Raw, "StatusBarItemDTO.name");
 		}
 		{
 			let Raw = Fields["text"];
-			if (Raw === undefined) Fail("StatusBarItemDTO.text", "missing required field");
-			else if (Raw === null) Fail("StatusBarItemDTO.text", "null is not allowed");
+			if (Raw === undefined) FailBoundary("StatusBarItemDTO.text", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("StatusBarItemDTO.text", "null is not allowed", "NullNotAllowed");
 			else Out["text"] = ExpectString(Raw, "StatusBarItemDTO.text");
 		}
 		{
 			let Raw = Fields["tooltip"];
-			if (Raw === null) Fail("StatusBarItemDTO.tooltip", "null is not allowed");
+			if (Raw === null) FailBoundary("StatusBarItemDTO.tooltip", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["tooltip"] = ExpectString(Raw, "StatusBarItemDTO.tooltip");
 		}
 		{
 			let Raw = Fields["command"];
-			if (Raw === null) Fail("StatusBarItemDTO.command", "null is not allowed");
+			if (Raw === null) FailBoundary("StatusBarItemDTO.command", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["command"] = ExpectString(Raw, "StatusBarItemDTO.command");
 		}
 		{
 			let Raw = Fields["accessibilityInformation"];
-			if (Raw === null) Fail("StatusBarItemDTO.accessibilityInformation", "null is not allowed");
+			if (Raw === null) FailBoundary("StatusBarItemDTO.accessibilityInformation", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["accessibilityInformation"] = AccessibilityInformationCodec.decode(Raw);
 		}
 		return Out as unknown as StatusBarItemDTO;
@@ -252,21 +211,21 @@ export const StatusBarEntryPayloadCodec: Codec<StatusBarEntryPayload> = {
 		const Fields = ExpectRecord(Wire, "StatusBarEntryPayload");
 		const Known = new Set<string>(["id", "handle", "entryID", "text", "tooltip", "command", "name", "extensionId", "itemId", "alignment", "priority", "visible", "color", "backgroundColor", "accessibilityInformation"]);
 		for (const Key of Object.keys(Fields)) {
-			if (!Known.has(Key)) Fail(`StatusBarEntryPayload.${Key}`, "unknown field");
+			if (!Known.has(Key)) FailBoundary(`StatusBarEntryPayload.${Key}`, "unknown field", "UnknownField");
 		}
 		const Out: Record<string, unknown> = {};
 		{
 			let Raw = Fields["id"];
 			if (Raw === undefined) Raw = Fields["handle"];
 			if (Raw === undefined) Raw = Fields["entryID"];
-			if (Raw === undefined) Fail("StatusBarEntryPayload.id", "missing required field");
-			else if (Raw === null) Fail("StatusBarEntryPayload.id", "null is not allowed");
+			if (Raw === undefined) FailBoundary("StatusBarEntryPayload.id", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("StatusBarEntryPayload.id", "null is not allowed", "NullNotAllowed");
 			else Out["id"] = ExpectString(Raw, "StatusBarEntryPayload.id");
 		}
 		{
 			let Raw = Fields["text"];
-			if (Raw === undefined) Fail("StatusBarEntryPayload.text", "missing required field");
-			else if (Raw === null) Fail("StatusBarEntryPayload.text", "null is not allowed");
+			if (Raw === undefined) FailBoundary("StatusBarEntryPayload.text", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("StatusBarEntryPayload.text", "null is not allowed", "NullNotAllowed");
 			else Out["text"] = ExpectString(Raw, "StatusBarEntryPayload.text");
 		}
 		{
@@ -287,7 +246,7 @@ export const StatusBarEntryPayloadCodec: Codec<StatusBarEntryPayload> = {
 		}
 		{
 			let Raw = Fields["itemId"];
-			if (Raw === null) Fail("StatusBarEntryPayload.itemId", "null is not allowed");
+			if (Raw === null) FailBoundary("StatusBarEntryPayload.itemId", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["itemId"] = ExpectString(Raw, "StatusBarEntryPayload.itemId");
 		}
 		{
@@ -300,7 +259,7 @@ export const StatusBarEntryPayloadCodec: Codec<StatusBarEntryPayload> = {
 		}
 		{
 			let Raw = Fields["visible"];
-			if (Raw === null) Fail("StatusBarEntryPayload.visible", "null is not allowed");
+			if (Raw === null) FailBoundary("StatusBarEntryPayload.visible", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["visible"] = ExpectBoolean(Raw, "StatusBarEntryPayload.visible");
 		}
 		{
@@ -340,17 +299,17 @@ export const SCMGroupFeaturesCodec: Codec<SCMGroupFeatures> = {
 		const Fields = ExpectRecord(Wire, "SCMGroupFeatures");
 		const Known = new Set<string>(["hideWhenEmpty", "contextValue"]);
 		for (const Key of Object.keys(Fields)) {
-			if (!Known.has(Key)) Fail(`SCMGroupFeatures.${Key}`, "unknown field");
+			if (!Known.has(Key)) FailBoundary(`SCMGroupFeatures.${Key}`, "unknown field", "UnknownField");
 		}
 		const Out: Record<string, unknown> = {};
 		{
 			let Raw = Fields["hideWhenEmpty"];
-			if (Raw === null) Fail("SCMGroupFeatures.hideWhenEmpty", "null is not allowed");
+			if (Raw === null) FailBoundary("SCMGroupFeatures.hideWhenEmpty", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["hideWhenEmpty"] = ExpectBoolean(Raw, "SCMGroupFeatures.hideWhenEmpty");
 		}
 		{
 			let Raw = Fields["contextValue"];
-			if (Raw === null) Fail("SCMGroupFeatures.contextValue", "null is not allowed");
+			if (Raw === null) FailBoundary("SCMGroupFeatures.contextValue", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["contextValue"] = ExpectString(Raw, "SCMGroupFeatures.contextValue");
 		}
 		return Out as unknown as SCMGroupFeatures;
@@ -363,7 +322,7 @@ export type SCMRawResource = [handle: number, resourceUri: JsonValue, icons: Jso
 export const SCMRawResourceCodec: Codec<SCMRawResource> = {
 	encode(Value: SCMRawResource): JsonValue {
 		const Items = ExpectArray(Value, "SCMRawResource");
-		if (Items.length !== 10) Fail("SCMRawResource", `expected 10 slots, received ${Items.length}`);
+		if (Items.length !== 10) FailBoundary("SCMRawResource", `expected 10 slots, received ${Items.length}`);
 		return [
 			ExpectNumber(Items[0], "SCMRawResource[0]"),
 			ExpectJSON(Items[1], "SCMRawResource[1]"),
@@ -379,7 +338,7 @@ export const SCMRawResourceCodec: Codec<SCMRawResource> = {
 	},
 	decode(Wire: unknown): SCMRawResource {
 		const Items = ExpectArray(Wire, "SCMRawResource");
-		if (Items.length !== 10) Fail("SCMRawResource", `expected 10 slots, received ${Items.length}`);
+		if (Items.length !== 10) FailBoundary("SCMRawResource", `expected 10 slots, received ${Items.length}`);
 		return [
 			ExpectNumber(Items[0], "SCMRawResource[0]"),
 			ExpectJSON(Items[1], "SCMRawResource[1]"),
@@ -401,7 +360,7 @@ export type SCMRawResourceSplice = [start: number, deleteCount: number, resource
 export const SCMRawResourceSpliceCodec: Codec<SCMRawResourceSplice> = {
 	encode(Value: SCMRawResourceSplice): JsonValue {
 		const Items = ExpectArray(Value, "SCMRawResourceSplice");
-		if (Items.length !== 3) Fail("SCMRawResourceSplice", `expected 3 slots, received ${Items.length}`);
+		if (Items.length !== 3) FailBoundary("SCMRawResourceSplice", `expected 3 slots, received ${Items.length}`);
 		return [
 			ExpectNumber(Items[0], "SCMRawResourceSplice[0]"),
 			ExpectNumber(Items[1], "SCMRawResourceSplice[1]"),
@@ -410,7 +369,7 @@ export const SCMRawResourceSpliceCodec: Codec<SCMRawResourceSplice> = {
 	},
 	decode(Wire: unknown): SCMRawResourceSplice {
 		const Items = ExpectArray(Wire, "SCMRawResourceSplice");
-		if (Items.length !== 3) Fail("SCMRawResourceSplice", `expected 3 slots, received ${Items.length}`);
+		if (Items.length !== 3) FailBoundary("SCMRawResourceSplice", `expected 3 slots, received ${Items.length}`);
 		return [
 			ExpectNumber(Items[0], "SCMRawResourceSplice[0]"),
 			ExpectNumber(Items[1], "SCMRawResourceSplice[1]"),
@@ -425,7 +384,7 @@ export type SCMRawResourceSplices = [handle: number, splices: SCMRawResourceSpli
 export const SCMRawResourceSplicesCodec: Codec<SCMRawResourceSplices> = {
 	encode(Value: SCMRawResourceSplices): JsonValue {
 		const Items = ExpectArray(Value, "SCMRawResourceSplices");
-		if (Items.length !== 2) Fail("SCMRawResourceSplices", `expected 2 slots, received ${Items.length}`);
+		if (Items.length !== 2) FailBoundary("SCMRawResourceSplices", `expected 2 slots, received ${Items.length}`);
 		return [
 			ExpectNumber(Items[0], "SCMRawResourceSplices[0]"),
 			ExpectArray(Items[1], "SCMRawResourceSplices[1]").map((Item, Index) => SCMRawResourceSpliceCodec.encode(Item)),
@@ -433,7 +392,7 @@ export const SCMRawResourceSplicesCodec: Codec<SCMRawResourceSplices> = {
 	},
 	decode(Wire: unknown): SCMRawResourceSplices {
 		const Items = ExpectArray(Wire, "SCMRawResourceSplices");
-		if (Items.length !== 2) Fail("SCMRawResourceSplices", `expected 2 slots, received ${Items.length}`);
+		if (Items.length !== 2) FailBoundary("SCMRawResourceSplices", `expected 2 slots, received ${Items.length}`);
 		return [
 			ExpectNumber(Items[0], "SCMRawResourceSplices[0]"),
 			ExpectArray(Items[1], "SCMRawResourceSplices[1]").map((Item, Index) => SCMRawResourceSpliceCodec.decode(Item)),
@@ -447,7 +406,7 @@ export type SCMGroupRegistration = [handle: number, id: string, label: string, f
 export const SCMGroupRegistrationCodec: Codec<SCMGroupRegistration> = {
 	encode(Value: SCMGroupRegistration): JsonValue {
 		const Items = ExpectArray(Value, "SCMGroupRegistration");
-		if (Items.length !== 5) Fail("SCMGroupRegistration", `expected 5 slots, received ${Items.length}`);
+		if (Items.length !== 5) FailBoundary("SCMGroupRegistration", `expected 5 slots, received ${Items.length}`);
 		return [
 			ExpectNumber(Items[0], "SCMGroupRegistration[0]"),
 			ExpectString(Items[1], "SCMGroupRegistration[1]"),
@@ -458,7 +417,7 @@ export const SCMGroupRegistrationCodec: Codec<SCMGroupRegistration> = {
 	},
 	decode(Wire: unknown): SCMGroupRegistration {
 		const Items = ExpectArray(Wire, "SCMGroupRegistration");
-		if (Items.length !== 5) Fail("SCMGroupRegistration", `expected 5 slots, received ${Items.length}`);
+		if (Items.length !== 5) FailBoundary("SCMGroupRegistration", `expected 5 slots, received ${Items.length}`);
 		return [
 			ExpectNumber(Items[0], "SCMGroupRegistration[0]"),
 			ExpectString(Items[1], "SCMGroupRegistration[1]"),
@@ -494,31 +453,31 @@ export const SCMResourceGroupPayloadCodec: Codec<SCMResourceGroupPayload> = {
 		const Fields = ExpectRecord(Wire, "SCMResourceGroupPayload");
 		const Known = new Set<string>(["groupHandle", "groupId", "providerId", "resourceStates", "scmHandle"]);
 		for (const Key of Object.keys(Fields)) {
-			if (!Known.has(Key)) Fail(`SCMResourceGroupPayload.${Key}`, "unknown field");
+			if (!Known.has(Key)) FailBoundary(`SCMResourceGroupPayload.${Key}`, "unknown field", "UnknownField");
 		}
 		const Out: Record<string, unknown> = {};
 		{
 			let Raw = Fields["groupHandle"];
-			if (Raw === undefined) Fail("SCMResourceGroupPayload.groupHandle", "missing required field");
-			else if (Raw === null) Fail("SCMResourceGroupPayload.groupHandle", "null is not allowed");
+			if (Raw === undefined) FailBoundary("SCMResourceGroupPayload.groupHandle", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("SCMResourceGroupPayload.groupHandle", "null is not allowed", "NullNotAllowed");
 			else Out["groupHandle"] = ExpectString(Raw, "SCMResourceGroupPayload.groupHandle");
 		}
 		{
 			let Raw = Fields["groupId"];
-			if (Raw === undefined) Fail("SCMResourceGroupPayload.groupId", "missing required field");
-			else if (Raw === null) Fail("SCMResourceGroupPayload.groupId", "null is not allowed");
+			if (Raw === undefined) FailBoundary("SCMResourceGroupPayload.groupId", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("SCMResourceGroupPayload.groupId", "null is not allowed", "NullNotAllowed");
 			else Out["groupId"] = ExpectString(Raw, "SCMResourceGroupPayload.groupId");
 		}
 		{
 			let Raw = Fields["providerId"];
-			if (Raw === undefined) Fail("SCMResourceGroupPayload.providerId", "missing required field");
-			else if (Raw === null) Fail("SCMResourceGroupPayload.providerId", "null is not allowed");
+			if (Raw === undefined) FailBoundary("SCMResourceGroupPayload.providerId", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("SCMResourceGroupPayload.providerId", "null is not allowed", "NullNotAllowed");
 			else Out["providerId"] = ExpectString(Raw, "SCMResourceGroupPayload.providerId");
 		}
 		{
 			let Raw = Fields["resourceStates"];
-			if (Raw === undefined) Fail("SCMResourceGroupPayload.resourceStates", "missing required field");
-			else if (Raw === null) Fail("SCMResourceGroupPayload.resourceStates", "null is not allowed");
+			if (Raw === undefined) FailBoundary("SCMResourceGroupPayload.resourceStates", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("SCMResourceGroupPayload.resourceStates", "null is not allowed", "NullNotAllowed");
 			else Out["resourceStates"] = ExpectArray(Raw, "SCMResourceGroupPayload.resourceStates").map((Item, Index) => ExpectJSON(Item, `${"SCMResourceGroupPayload.resourceStates"}[${Index}]`));
 		}
 		{
@@ -546,18 +505,18 @@ export const StorageEntryDTOCodec: Codec<StorageEntryDTO> = {
 		const Fields = ExpectRecord(Wire, "StorageEntryDTO");
 		const Known = new Set<string>(["key", "value"]);
 		for (const Key of Object.keys(Fields)) {
-			if (!Known.has(Key)) Fail(`StorageEntryDTO.${Key}`, "unknown field");
+			if (!Known.has(Key)) FailBoundary(`StorageEntryDTO.${Key}`, "unknown field", "UnknownField");
 		}
 		const Out: Record<string, unknown> = {};
 		{
 			let Raw = Fields["key"];
-			if (Raw === undefined) Fail("StorageEntryDTO.key", "missing required field");
-			else if (Raw === null) Fail("StorageEntryDTO.key", "null is not allowed");
+			if (Raw === undefined) FailBoundary("StorageEntryDTO.key", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("StorageEntryDTO.key", "null is not allowed", "NullNotAllowed");
 			else Out["key"] = ExpectString(Raw, "StorageEntryDTO.key");
 		}
 		{
 			let Raw = Fields["value"];
-			if (Raw === undefined) Fail("StorageEntryDTO.value", "missing required field");
+			if (Raw === undefined) FailBoundary("StorageEntryDTO.value", "missing required field", "MissingField");
 			else if (Raw === null) Out["value"] = null;
 			else Out["value"] = ExpectJSON(Raw, "StorageEntryDTO.value");
 		}
@@ -582,19 +541,19 @@ export const StorageChangeEventDTOCodec: Codec<StorageChangeEventDTO> = {
 		const Fields = ExpectRecord(Wire, "StorageChangeEventDTO");
 		const Known = new Set<string>(["isGlobalScope", "keys"]);
 		for (const Key of Object.keys(Fields)) {
-			if (!Known.has(Key)) Fail(`StorageChangeEventDTO.${Key}`, "unknown field");
+			if (!Known.has(Key)) FailBoundary(`StorageChangeEventDTO.${Key}`, "unknown field", "UnknownField");
 		}
 		const Out: Record<string, unknown> = {};
 		{
 			let Raw = Fields["isGlobalScope"];
-			if (Raw === undefined) Fail("StorageChangeEventDTO.isGlobalScope", "missing required field");
-			else if (Raw === null) Fail("StorageChangeEventDTO.isGlobalScope", "null is not allowed");
+			if (Raw === undefined) FailBoundary("StorageChangeEventDTO.isGlobalScope", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("StorageChangeEventDTO.isGlobalScope", "null is not allowed", "NullNotAllowed");
 			else Out["isGlobalScope"] = ExpectBoolean(Raw, "StorageChangeEventDTO.isGlobalScope");
 		}
 		{
 			let Raw = Fields["keys"];
-			if (Raw === undefined) Fail("StorageChangeEventDTO.keys", "missing required field");
-			else if (Raw === null) Fail("StorageChangeEventDTO.keys", "null is not allowed");
+			if (Raw === undefined) FailBoundary("StorageChangeEventDTO.keys", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("StorageChangeEventDTO.keys", "null is not allowed", "NullNotAllowed");
 			else Out["keys"] = ExpectArray(Raw, "StorageChangeEventDTO.keys").map((Item, Index) => ExpectString(Item, `${"StorageChangeEventDTO.keys"}[${Index}]`));
 		}
 		return Out as unknown as StorageChangeEventDTO;
@@ -698,17 +657,17 @@ export const TerminalLaunchConfigCodec: Codec<TerminalLaunchConfig> = {
 		const Fields = ExpectRecord(Wire, "TerminalLaunchConfig");
 		const Known = new Set<string>(["name", "shellPath", "shellArgs", "cwd", "env", "icon", "color", "initialText", "waitOnExit", "strictEnv", "hideFromUser", "isExtensionCustomPtyTerminal", "forceShellIntegration", "isFeatureTerminal", "isRemoteResolverTerminal", "isExtensionOwnedTerminal", "useShellEnvironment", "location", "isTransient", "shellIntegrationNonce", "titleTemplate"]);
 		for (const Key of Object.keys(Fields)) {
-			if (!Known.has(Key)) Fail(`TerminalLaunchConfig.${Key}`, "unknown field");
+			if (!Known.has(Key)) FailBoundary(`TerminalLaunchConfig.${Key}`, "unknown field", "UnknownField");
 		}
 		const Out: Record<string, unknown> = {};
 		{
 			let Raw = Fields["name"];
-			if (Raw === null) Fail("TerminalLaunchConfig.name", "null is not allowed");
+			if (Raw === null) FailBoundary("TerminalLaunchConfig.name", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["name"] = ExpectString(Raw, "TerminalLaunchConfig.name");
 		}
 		{
 			let Raw = Fields["shellPath"];
-			if (Raw === null) Fail("TerminalLaunchConfig.shellPath", "null is not allowed");
+			if (Raw === null) FailBoundary("TerminalLaunchConfig.shellPath", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["shellPath"] = ExpectString(Raw, "TerminalLaunchConfig.shellPath");
 		}
 		{
@@ -729,57 +688,57 @@ export const TerminalLaunchConfigCodec: Codec<TerminalLaunchConfig> = {
 		}
 		{
 			let Raw = Fields["color"];
-			if (Raw === null) Fail("TerminalLaunchConfig.color", "null is not allowed");
+			if (Raw === null) FailBoundary("TerminalLaunchConfig.color", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["color"] = ExpectString(Raw, "TerminalLaunchConfig.color");
 		}
 		{
 			let Raw = Fields["initialText"];
-			if (Raw === null) Fail("TerminalLaunchConfig.initialText", "null is not allowed");
+			if (Raw === null) FailBoundary("TerminalLaunchConfig.initialText", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["initialText"] = ExpectString(Raw, "TerminalLaunchConfig.initialText");
 		}
 		{
 			let Raw = Fields["waitOnExit"];
-			if (Raw === null) Fail("TerminalLaunchConfig.waitOnExit", "null is not allowed");
+			if (Raw === null) FailBoundary("TerminalLaunchConfig.waitOnExit", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["waitOnExit"] = ExpectBoolean(Raw, "TerminalLaunchConfig.waitOnExit");
 		}
 		{
 			let Raw = Fields["strictEnv"];
-			if (Raw === null) Fail("TerminalLaunchConfig.strictEnv", "null is not allowed");
+			if (Raw === null) FailBoundary("TerminalLaunchConfig.strictEnv", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["strictEnv"] = ExpectBoolean(Raw, "TerminalLaunchConfig.strictEnv");
 		}
 		{
 			let Raw = Fields["hideFromUser"];
-			if (Raw === null) Fail("TerminalLaunchConfig.hideFromUser", "null is not allowed");
+			if (Raw === null) FailBoundary("TerminalLaunchConfig.hideFromUser", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["hideFromUser"] = ExpectBoolean(Raw, "TerminalLaunchConfig.hideFromUser");
 		}
 		{
 			let Raw = Fields["isExtensionCustomPtyTerminal"];
-			if (Raw === null) Fail("TerminalLaunchConfig.isExtensionCustomPtyTerminal", "null is not allowed");
+			if (Raw === null) FailBoundary("TerminalLaunchConfig.isExtensionCustomPtyTerminal", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["isExtensionCustomPtyTerminal"] = ExpectBoolean(Raw, "TerminalLaunchConfig.isExtensionCustomPtyTerminal");
 		}
 		{
 			let Raw = Fields["forceShellIntegration"];
-			if (Raw === null) Fail("TerminalLaunchConfig.forceShellIntegration", "null is not allowed");
+			if (Raw === null) FailBoundary("TerminalLaunchConfig.forceShellIntegration", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["forceShellIntegration"] = ExpectBoolean(Raw, "TerminalLaunchConfig.forceShellIntegration");
 		}
 		{
 			let Raw = Fields["isFeatureTerminal"];
-			if (Raw === null) Fail("TerminalLaunchConfig.isFeatureTerminal", "null is not allowed");
+			if (Raw === null) FailBoundary("TerminalLaunchConfig.isFeatureTerminal", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["isFeatureTerminal"] = ExpectBoolean(Raw, "TerminalLaunchConfig.isFeatureTerminal");
 		}
 		{
 			let Raw = Fields["isRemoteResolverTerminal"];
-			if (Raw === null) Fail("TerminalLaunchConfig.isRemoteResolverTerminal", "null is not allowed");
+			if (Raw === null) FailBoundary("TerminalLaunchConfig.isRemoteResolverTerminal", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["isRemoteResolverTerminal"] = ExpectBoolean(Raw, "TerminalLaunchConfig.isRemoteResolverTerminal");
 		}
 		{
 			let Raw = Fields["isExtensionOwnedTerminal"];
-			if (Raw === null) Fail("TerminalLaunchConfig.isExtensionOwnedTerminal", "null is not allowed");
+			if (Raw === null) FailBoundary("TerminalLaunchConfig.isExtensionOwnedTerminal", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["isExtensionOwnedTerminal"] = ExpectBoolean(Raw, "TerminalLaunchConfig.isExtensionOwnedTerminal");
 		}
 		{
 			let Raw = Fields["useShellEnvironment"];
-			if (Raw === null) Fail("TerminalLaunchConfig.useShellEnvironment", "null is not allowed");
+			if (Raw === null) FailBoundary("TerminalLaunchConfig.useShellEnvironment", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["useShellEnvironment"] = ExpectBoolean(Raw, "TerminalLaunchConfig.useShellEnvironment");
 		}
 		{
@@ -788,17 +747,17 @@ export const TerminalLaunchConfigCodec: Codec<TerminalLaunchConfig> = {
 		}
 		{
 			let Raw = Fields["isTransient"];
-			if (Raw === null) Fail("TerminalLaunchConfig.isTransient", "null is not allowed");
+			if (Raw === null) FailBoundary("TerminalLaunchConfig.isTransient", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["isTransient"] = ExpectBoolean(Raw, "TerminalLaunchConfig.isTransient");
 		}
 		{
 			let Raw = Fields["shellIntegrationNonce"];
-			if (Raw === null) Fail("TerminalLaunchConfig.shellIntegrationNonce", "null is not allowed");
+			if (Raw === null) FailBoundary("TerminalLaunchConfig.shellIntegrationNonce", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["shellIntegrationNonce"] = ExpectString(Raw, "TerminalLaunchConfig.shellIntegrationNonce");
 		}
 		{
 			let Raw = Fields["titleTemplate"];
-			if (Raw === null) Fail("TerminalLaunchConfig.titleTemplate", "null is not allowed");
+			if (Raw === null) FailBoundary("TerminalLaunchConfig.titleTemplate", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["titleTemplate"] = ExpectString(Raw, "TerminalLaunchConfig.titleTemplate");
 		}
 		return Out as unknown as TerminalLaunchConfig;
@@ -822,19 +781,19 @@ export const ITerminalDimensionsDtoCodec: Codec<ITerminalDimensionsDto> = {
 		const Fields = ExpectRecord(Wire, "ITerminalDimensionsDto");
 		const Known = new Set<string>(["columns", "rows"]);
 		for (const Key of Object.keys(Fields)) {
-			if (!Known.has(Key)) Fail(`ITerminalDimensionsDto.${Key}`, "unknown field");
+			if (!Known.has(Key)) FailBoundary(`ITerminalDimensionsDto.${Key}`, "unknown field", "UnknownField");
 		}
 		const Out: Record<string, unknown> = {};
 		{
 			let Raw = Fields["columns"];
-			if (Raw === undefined) Fail("ITerminalDimensionsDto.columns", "missing required field");
-			else if (Raw === null) Fail("ITerminalDimensionsDto.columns", "null is not allowed");
+			if (Raw === undefined) FailBoundary("ITerminalDimensionsDto.columns", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("ITerminalDimensionsDto.columns", "null is not allowed", "NullNotAllowed");
 			else Out["columns"] = ExpectNumber(Raw, "ITerminalDimensionsDto.columns");
 		}
 		{
 			let Raw = Fields["rows"];
-			if (Raw === undefined) Fail("ITerminalDimensionsDto.rows", "missing required field");
-			else if (Raw === null) Fail("ITerminalDimensionsDto.rows", "null is not allowed");
+			if (Raw === undefined) FailBoundary("ITerminalDimensionsDto.rows", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("ITerminalDimensionsDto.rows", "null is not allowed", "NullNotAllowed");
 			else Out["rows"] = ExpectNumber(Raw, "ITerminalDimensionsDto.rows");
 		}
 		return Out as unknown as ITerminalDimensionsDto;
@@ -864,30 +823,30 @@ export const ITerminalLinkDtoCodec: Codec<ITerminalLinkDto> = {
 		const Fields = ExpectRecord(Wire, "ITerminalLinkDto");
 		const Known = new Set<string>(["id", "startIndex", "length", "label"]);
 		for (const Key of Object.keys(Fields)) {
-			if (!Known.has(Key)) Fail(`ITerminalLinkDto.${Key}`, "unknown field");
+			if (!Known.has(Key)) FailBoundary(`ITerminalLinkDto.${Key}`, "unknown field", "UnknownField");
 		}
 		const Out: Record<string, unknown> = {};
 		{
 			let Raw = Fields["id"];
-			if (Raw === undefined) Fail("ITerminalLinkDto.id", "missing required field");
-			else if (Raw === null) Fail("ITerminalLinkDto.id", "null is not allowed");
+			if (Raw === undefined) FailBoundary("ITerminalLinkDto.id", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("ITerminalLinkDto.id", "null is not allowed", "NullNotAllowed");
 			else Out["id"] = ExpectNumber(Raw, "ITerminalLinkDto.id");
 		}
 		{
 			let Raw = Fields["startIndex"];
-			if (Raw === undefined) Fail("ITerminalLinkDto.startIndex", "missing required field");
-			else if (Raw === null) Fail("ITerminalLinkDto.startIndex", "null is not allowed");
+			if (Raw === undefined) FailBoundary("ITerminalLinkDto.startIndex", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("ITerminalLinkDto.startIndex", "null is not allowed", "NullNotAllowed");
 			else Out["startIndex"] = ExpectNumber(Raw, "ITerminalLinkDto.startIndex");
 		}
 		{
 			let Raw = Fields["length"];
-			if (Raw === undefined) Fail("ITerminalLinkDto.length", "missing required field");
-			else if (Raw === null) Fail("ITerminalLinkDto.length", "null is not allowed");
+			if (Raw === undefined) FailBoundary("ITerminalLinkDto.length", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("ITerminalLinkDto.length", "null is not allowed", "NullNotAllowed");
 			else Out["length"] = ExpectNumber(Raw, "ITerminalLinkDto.length");
 		}
 		{
 			let Raw = Fields["label"];
-			if (Raw === null) Fail("ITerminalLinkDto.label", "null is not allowed");
+			if (Raw === null) FailBoundary("ITerminalLinkDto.label", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["label"] = ExpectString(Raw, "ITerminalLinkDto.label");
 		}
 		return Out as unknown as ITerminalLinkDto;
@@ -913,18 +872,18 @@ export const ITerminalQuickFixTerminalCommandDtoCodec: Codec<ITerminalQuickFixTe
 		const Fields = ExpectRecord(Wire, "ITerminalQuickFixTerminalCommandDto");
 		const Known = new Set<string>(["terminalCommand", "shouldExecute"]);
 		for (const Key of Object.keys(Fields)) {
-			if (!Known.has(Key)) Fail(`ITerminalQuickFixTerminalCommandDto.${Key}`, "unknown field");
+			if (!Known.has(Key)) FailBoundary(`ITerminalQuickFixTerminalCommandDto.${Key}`, "unknown field", "UnknownField");
 		}
 		const Out: Record<string, unknown> = {};
 		{
 			let Raw = Fields["terminalCommand"];
-			if (Raw === undefined) Fail("ITerminalQuickFixTerminalCommandDto.terminalCommand", "missing required field");
-			else if (Raw === null) Fail("ITerminalQuickFixTerminalCommandDto.terminalCommand", "null is not allowed");
+			if (Raw === undefined) FailBoundary("ITerminalQuickFixTerminalCommandDto.terminalCommand", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("ITerminalQuickFixTerminalCommandDto.terminalCommand", "null is not allowed", "NullNotAllowed");
 			else Out["terminalCommand"] = ExpectString(Raw, "ITerminalQuickFixTerminalCommandDto.terminalCommand");
 		}
 		{
 			let Raw = Fields["shouldExecute"];
-			if (Raw === null) Fail("ITerminalQuickFixTerminalCommandDto.shouldExecute", "null is not allowed");
+			if (Raw === null) FailBoundary("ITerminalQuickFixTerminalCommandDto.shouldExecute", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["shouldExecute"] = ExpectBoolean(Raw, "ITerminalQuickFixTerminalCommandDto.shouldExecute");
 		}
 		return Out as unknown as ITerminalQuickFixTerminalCommandDto;
@@ -952,30 +911,30 @@ export const ITerminalCommandDtoCodec: Codec<ITerminalCommandDto> = {
 		const Fields = ExpectRecord(Wire, "ITerminalCommandDto");
 		const Known = new Set<string>(["commandLine", "cwd", "exitCode", "output"]);
 		for (const Key of Object.keys(Fields)) {
-			if (!Known.has(Key)) Fail(`ITerminalCommandDto.${Key}`, "unknown field");
+			if (!Known.has(Key)) FailBoundary(`ITerminalCommandDto.${Key}`, "unknown field", "UnknownField");
 		}
 		const Out: Record<string, unknown> = {};
 		{
 			let Raw = Fields["commandLine"];
-			if (Raw === undefined) Fail("ITerminalCommandDto.commandLine", "missing required field");
+			if (Raw === undefined) FailBoundary("ITerminalCommandDto.commandLine", "missing required field", "MissingField");
 			else if (Raw === null) Out["commandLine"] = null;
 			else Out["commandLine"] = ExpectJSON(Raw, "ITerminalCommandDto.commandLine");
 		}
 		{
 			let Raw = Fields["cwd"];
-			if (Raw === undefined) Fail("ITerminalCommandDto.cwd", "missing required field");
+			if (Raw === undefined) FailBoundary("ITerminalCommandDto.cwd", "missing required field", "MissingField");
 			else if (Raw === null) Out["cwd"] = null;
 			else Out["cwd"] = ExpectJSON(Raw, "ITerminalCommandDto.cwd");
 		}
 		{
 			let Raw = Fields["exitCode"];
-			if (Raw === undefined) Fail("ITerminalCommandDto.exitCode", "missing required field");
+			if (Raw === undefined) FailBoundary("ITerminalCommandDto.exitCode", "missing required field", "MissingField");
 			else if (Raw === null) Out["exitCode"] = null;
 			else Out["exitCode"] = ExpectJSON(Raw, "ITerminalCommandDto.exitCode");
 		}
 		{
 			let Raw = Fields["output"];
-			if (Raw === undefined) Fail("ITerminalCommandDto.output", "missing required field");
+			if (Raw === undefined) FailBoundary("ITerminalCommandDto.output", "missing required field", "MissingField");
 			else if (Raw === null) Out["output"] = null;
 			else Out["output"] = ExpectJSON(Raw, "ITerminalCommandDto.output");
 		}
@@ -1000,19 +959,19 @@ export const ITerminalCompletionContextDtoCodec: Codec<ITerminalCompletionContex
 		const Fields = ExpectRecord(Wire, "ITerminalCompletionContextDto");
 		const Known = new Set<string>(["commandLine", "cursorIndex"]);
 		for (const Key of Object.keys(Fields)) {
-			if (!Known.has(Key)) Fail(`ITerminalCompletionContextDto.${Key}`, "unknown field");
+			if (!Known.has(Key)) FailBoundary(`ITerminalCompletionContextDto.${Key}`, "unknown field", "UnknownField");
 		}
 		const Out: Record<string, unknown> = {};
 		{
 			let Raw = Fields["commandLine"];
-			if (Raw === undefined) Fail("ITerminalCompletionContextDto.commandLine", "missing required field");
-			else if (Raw === null) Fail("ITerminalCompletionContextDto.commandLine", "null is not allowed");
+			if (Raw === undefined) FailBoundary("ITerminalCompletionContextDto.commandLine", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("ITerminalCompletionContextDto.commandLine", "null is not allowed", "NullNotAllowed");
 			else Out["commandLine"] = ExpectString(Raw, "ITerminalCompletionContextDto.commandLine");
 		}
 		{
 			let Raw = Fields["cursorIndex"];
-			if (Raw === undefined) Fail("ITerminalCompletionContextDto.cursorIndex", "missing required field");
-			else if (Raw === null) Fail("ITerminalCompletionContextDto.cursorIndex", "null is not allowed");
+			if (Raw === undefined) FailBoundary("ITerminalCompletionContextDto.cursorIndex", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("ITerminalCompletionContextDto.cursorIndex", "null is not allowed", "NullNotAllowed");
 			else Out["cursorIndex"] = ExpectNumber(Raw, "ITerminalCompletionContextDto.cursorIndex");
 		}
 		return Out as unknown as ITerminalCompletionContextDto;
@@ -1064,47 +1023,47 @@ export const ITaskPresentationOptionsDTOCodec: Codec<ITaskPresentationOptionsDTO
 		const Fields = ExpectRecord(Wire, "ITaskPresentationOptionsDTO");
 		const Known = new Set<string>(["reveal", "echo", "focus", "panel", "showReuseMessage", "clear", "group", "close"]);
 		for (const Key of Object.keys(Fields)) {
-			if (!Known.has(Key)) Fail(`ITaskPresentationOptionsDTO.${Key}`, "unknown field");
+			if (!Known.has(Key)) FailBoundary(`ITaskPresentationOptionsDTO.${Key}`, "unknown field", "UnknownField");
 		}
 		const Out: Record<string, unknown> = {};
 		{
 			let Raw = Fields["reveal"];
-			if (Raw === null) Fail("ITaskPresentationOptionsDTO.reveal", "null is not allowed");
+			if (Raw === null) FailBoundary("ITaskPresentationOptionsDTO.reveal", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["reveal"] = ExpectNumber(Raw, "ITaskPresentationOptionsDTO.reveal");
 		}
 		{
 			let Raw = Fields["echo"];
-			if (Raw === null) Fail("ITaskPresentationOptionsDTO.echo", "null is not allowed");
+			if (Raw === null) FailBoundary("ITaskPresentationOptionsDTO.echo", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["echo"] = ExpectBoolean(Raw, "ITaskPresentationOptionsDTO.echo");
 		}
 		{
 			let Raw = Fields["focus"];
-			if (Raw === null) Fail("ITaskPresentationOptionsDTO.focus", "null is not allowed");
+			if (Raw === null) FailBoundary("ITaskPresentationOptionsDTO.focus", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["focus"] = ExpectBoolean(Raw, "ITaskPresentationOptionsDTO.focus");
 		}
 		{
 			let Raw = Fields["panel"];
-			if (Raw === null) Fail("ITaskPresentationOptionsDTO.panel", "null is not allowed");
+			if (Raw === null) FailBoundary("ITaskPresentationOptionsDTO.panel", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["panel"] = ExpectNumber(Raw, "ITaskPresentationOptionsDTO.panel");
 		}
 		{
 			let Raw = Fields["showReuseMessage"];
-			if (Raw === null) Fail("ITaskPresentationOptionsDTO.showReuseMessage", "null is not allowed");
+			if (Raw === null) FailBoundary("ITaskPresentationOptionsDTO.showReuseMessage", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["showReuseMessage"] = ExpectBoolean(Raw, "ITaskPresentationOptionsDTO.showReuseMessage");
 		}
 		{
 			let Raw = Fields["clear"];
-			if (Raw === null) Fail("ITaskPresentationOptionsDTO.clear", "null is not allowed");
+			if (Raw === null) FailBoundary("ITaskPresentationOptionsDTO.clear", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["clear"] = ExpectBoolean(Raw, "ITaskPresentationOptionsDTO.clear");
 		}
 		{
 			let Raw = Fields["group"];
-			if (Raw === null) Fail("ITaskPresentationOptionsDTO.group", "null is not allowed");
+			if (Raw === null) FailBoundary("ITaskPresentationOptionsDTO.group", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["group"] = ExpectString(Raw, "ITaskPresentationOptionsDTO.group");
 		}
 		{
 			let Raw = Fields["close"];
-			if (Raw === null) Fail("ITaskPresentationOptionsDTO.close", "null is not allowed");
+			if (Raw === null) FailBoundary("ITaskPresentationOptionsDTO.close", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["close"] = ExpectBoolean(Raw, "ITaskPresentationOptionsDTO.close");
 		}
 		return Out as unknown as ITaskPresentationOptionsDTO;
@@ -1146,18 +1105,18 @@ export const ITaskSourceDTOCodec: Codec<ITaskSourceDTO> = {
 		const Fields = ExpectRecord(Wire, "ITaskSourceDTO");
 		const Known = new Set<string>(["label", "extensionId", "scope", "color", "icon", "hide"]);
 		for (const Key of Object.keys(Fields)) {
-			if (!Known.has(Key)) Fail(`ITaskSourceDTO.${Key}`, "unknown field");
+			if (!Known.has(Key)) FailBoundary(`ITaskSourceDTO.${Key}`, "unknown field", "UnknownField");
 		}
 		const Out: Record<string, unknown> = {};
 		{
 			let Raw = Fields["label"];
-			if (Raw === undefined) Fail("ITaskSourceDTO.label", "missing required field");
-			else if (Raw === null) Fail("ITaskSourceDTO.label", "null is not allowed");
+			if (Raw === undefined) FailBoundary("ITaskSourceDTO.label", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("ITaskSourceDTO.label", "null is not allowed", "NullNotAllowed");
 			else Out["label"] = ExpectString(Raw, "ITaskSourceDTO.label");
 		}
 		{
 			let Raw = Fields["extensionId"];
-			if (Raw === null) Fail("ITaskSourceDTO.extensionId", "null is not allowed");
+			if (Raw === null) FailBoundary("ITaskSourceDTO.extensionId", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["extensionId"] = ExpectString(Raw, "ITaskSourceDTO.extensionId");
 		}
 		{
@@ -1166,17 +1125,17 @@ export const ITaskSourceDTOCodec: Codec<ITaskSourceDTO> = {
 		}
 		{
 			let Raw = Fields["color"];
-			if (Raw === null) Fail("ITaskSourceDTO.color", "null is not allowed");
+			if (Raw === null) FailBoundary("ITaskSourceDTO.color", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["color"] = ExpectString(Raw, "ITaskSourceDTO.color");
 		}
 		{
 			let Raw = Fields["icon"];
-			if (Raw === null) Fail("ITaskSourceDTO.icon", "null is not allowed");
+			if (Raw === null) FailBoundary("ITaskSourceDTO.icon", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["icon"] = ExpectString(Raw, "ITaskSourceDTO.icon");
 		}
 		{
 			let Raw = Fields["hide"];
-			if (Raw === null) Fail("ITaskSourceDTO.hide", "null is not allowed");
+			if (Raw === null) FailBoundary("ITaskSourceDTO.hide", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["hide"] = ExpectBoolean(Raw, "ITaskSourceDTO.hide");
 		}
 		return Out as unknown as ITaskSourceDTO;
@@ -1200,18 +1159,18 @@ export const ITaskExecutionDTOCodec: Codec<ITaskExecutionDTO> = {
 		const Fields = ExpectRecord(Wire, "ITaskExecutionDTO");
 		const Known = new Set<string>(["id", "task"]);
 		for (const Key of Object.keys(Fields)) {
-			if (!Known.has(Key)) Fail(`ITaskExecutionDTO.${Key}`, "unknown field");
+			if (!Known.has(Key)) FailBoundary(`ITaskExecutionDTO.${Key}`, "unknown field", "UnknownField");
 		}
 		const Out: Record<string, unknown> = {};
 		{
 			let Raw = Fields["id"];
-			if (Raw === undefined) Fail("ITaskExecutionDTO.id", "missing required field");
-			else if (Raw === null) Fail("ITaskExecutionDTO.id", "null is not allowed");
+			if (Raw === undefined) FailBoundary("ITaskExecutionDTO.id", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("ITaskExecutionDTO.id", "null is not allowed", "NullNotAllowed");
 			else Out["id"] = ExpectString(Raw, "ITaskExecutionDTO.id");
 		}
 		{
 			let Raw = Fields["task"];
-			if (Raw === undefined) Fail("ITaskExecutionDTO.task", "missing required field");
+			if (Raw === undefined) FailBoundary("ITaskExecutionDTO.task", "missing required field", "MissingField");
 			else if (Raw === null) Out["task"] = null;
 			else Out["task"] = ExpectJSON(Raw, "ITaskExecutionDTO.task");
 		}
@@ -1236,19 +1195,19 @@ export const ITaskProcessStartedDTOCodec: Codec<ITaskProcessStartedDTO> = {
 		const Fields = ExpectRecord(Wire, "ITaskProcessStartedDTO");
 		const Known = new Set<string>(["id", "processId"]);
 		for (const Key of Object.keys(Fields)) {
-			if (!Known.has(Key)) Fail(`ITaskProcessStartedDTO.${Key}`, "unknown field");
+			if (!Known.has(Key)) FailBoundary(`ITaskProcessStartedDTO.${Key}`, "unknown field", "UnknownField");
 		}
 		const Out: Record<string, unknown> = {};
 		{
 			let Raw = Fields["id"];
-			if (Raw === undefined) Fail("ITaskProcessStartedDTO.id", "missing required field");
-			else if (Raw === null) Fail("ITaskProcessStartedDTO.id", "null is not allowed");
+			if (Raw === undefined) FailBoundary("ITaskProcessStartedDTO.id", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("ITaskProcessStartedDTO.id", "null is not allowed", "NullNotAllowed");
 			else Out["id"] = ExpectString(Raw, "ITaskProcessStartedDTO.id");
 		}
 		{
 			let Raw = Fields["processId"];
-			if (Raw === undefined) Fail("ITaskProcessStartedDTO.processId", "missing required field");
-			else if (Raw === null) Fail("ITaskProcessStartedDTO.processId", "null is not allowed");
+			if (Raw === undefined) FailBoundary("ITaskProcessStartedDTO.processId", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("ITaskProcessStartedDTO.processId", "null is not allowed", "NullNotAllowed");
 			else Out["processId"] = ExpectNumber(Raw, "ITaskProcessStartedDTO.processId");
 		}
 		return Out as unknown as ITaskProcessStartedDTO;
@@ -1272,18 +1231,18 @@ export const ITaskProcessEndedDTOCodec: Codec<ITaskProcessEndedDTO> = {
 		const Fields = ExpectRecord(Wire, "ITaskProcessEndedDTO");
 		const Known = new Set<string>(["id", "exitCode"]);
 		for (const Key of Object.keys(Fields)) {
-			if (!Known.has(Key)) Fail(`ITaskProcessEndedDTO.${Key}`, "unknown field");
+			if (!Known.has(Key)) FailBoundary(`ITaskProcessEndedDTO.${Key}`, "unknown field", "UnknownField");
 		}
 		const Out: Record<string, unknown> = {};
 		{
 			let Raw = Fields["id"];
-			if (Raw === undefined) Fail("ITaskProcessEndedDTO.id", "missing required field");
-			else if (Raw === null) Fail("ITaskProcessEndedDTO.id", "null is not allowed");
+			if (Raw === undefined) FailBoundary("ITaskProcessEndedDTO.id", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("ITaskProcessEndedDTO.id", "null is not allowed", "NullNotAllowed");
 			else Out["id"] = ExpectString(Raw, "ITaskProcessEndedDTO.id");
 		}
 		{
 			let Raw = Fields["exitCode"];
-			if (Raw === undefined) Fail("ITaskProcessEndedDTO.exitCode", "missing required field");
+			if (Raw === undefined) FailBoundary("ITaskProcessEndedDTO.exitCode", "missing required field", "MissingField");
 			else if (Raw === null) Out["exitCode"] = null;
 			else Out["exitCode"] = ExpectJSON(Raw, "ITaskProcessEndedDTO.exitCode");
 		}
@@ -1312,17 +1271,17 @@ export const ITaskFilterDTOCodec: Codec<ITaskFilterDTO> = {
 		const Fields = ExpectRecord(Wire, "ITaskFilterDTO");
 		const Known = new Set<string>(["version", "type"]);
 		for (const Key of Object.keys(Fields)) {
-			if (!Known.has(Key)) Fail(`ITaskFilterDTO.${Key}`, "unknown field");
+			if (!Known.has(Key)) FailBoundary(`ITaskFilterDTO.${Key}`, "unknown field", "UnknownField");
 		}
 		const Out: Record<string, unknown> = {};
 		{
 			let Raw = Fields["version"];
-			if (Raw === null) Fail("ITaskFilterDTO.version", "null is not allowed");
+			if (Raw === null) FailBoundary("ITaskFilterDTO.version", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["version"] = ExpectString(Raw, "ITaskFilterDTO.version");
 		}
 		{
 			let Raw = Fields["type"];
-			if (Raw === null) Fail("ITaskFilterDTO.type", "null is not allowed");
+			if (Raw === null) FailBoundary("ITaskFilterDTO.type", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["type"] = ExpectString(Raw, "ITaskFilterDTO.type");
 		}
 		return Out as unknown as ITaskFilterDTO;
@@ -1348,25 +1307,25 @@ export const ITaskSystemInfoDTOCodec: Codec<ITaskSystemInfoDTO> = {
 		const Fields = ExpectRecord(Wire, "ITaskSystemInfoDTO");
 		const Known = new Set<string>(["scheme", "authority", "platform"]);
 		for (const Key of Object.keys(Fields)) {
-			if (!Known.has(Key)) Fail(`ITaskSystemInfoDTO.${Key}`, "unknown field");
+			if (!Known.has(Key)) FailBoundary(`ITaskSystemInfoDTO.${Key}`, "unknown field", "UnknownField");
 		}
 		const Out: Record<string, unknown> = {};
 		{
 			let Raw = Fields["scheme"];
-			if (Raw === undefined) Fail("ITaskSystemInfoDTO.scheme", "missing required field");
-			else if (Raw === null) Fail("ITaskSystemInfoDTO.scheme", "null is not allowed");
+			if (Raw === undefined) FailBoundary("ITaskSystemInfoDTO.scheme", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("ITaskSystemInfoDTO.scheme", "null is not allowed", "NullNotAllowed");
 			else Out["scheme"] = ExpectString(Raw, "ITaskSystemInfoDTO.scheme");
 		}
 		{
 			let Raw = Fields["authority"];
-			if (Raw === undefined) Fail("ITaskSystemInfoDTO.authority", "missing required field");
-			else if (Raw === null) Fail("ITaskSystemInfoDTO.authority", "null is not allowed");
+			if (Raw === undefined) FailBoundary("ITaskSystemInfoDTO.authority", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("ITaskSystemInfoDTO.authority", "null is not allowed", "NullNotAllowed");
 			else Out["authority"] = ExpectString(Raw, "ITaskSystemInfoDTO.authority");
 		}
 		{
 			let Raw = Fields["platform"];
-			if (Raw === undefined) Fail("ITaskSystemInfoDTO.platform", "missing required field");
-			else if (Raw === null) Fail("ITaskSystemInfoDTO.platform", "null is not allowed");
+			if (Raw === undefined) FailBoundary("ITaskSystemInfoDTO.platform", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("ITaskSystemInfoDTO.platform", "null is not allowed", "NullNotAllowed");
 			else Out["platform"] = ExpectString(Raw, "ITaskSystemInfoDTO.platform");
 		}
 		return Out as unknown as ITaskSystemInfoDTO;
@@ -1392,25 +1351,25 @@ export const IDebugConfigurationCodec: Codec<IDebugConfiguration> = {
 		const Fields = ExpectRecord(Wire, "IDebugConfiguration");
 		const Known = new Set<string>(["type", "name", "request"]);
 		for (const Key of Object.keys(Fields)) {
-			if (!Known.has(Key)) Fail(`IDebugConfiguration.${Key}`, "unknown field");
+			if (!Known.has(Key)) FailBoundary(`IDebugConfiguration.${Key}`, "unknown field", "UnknownField");
 		}
 		const Out: Record<string, unknown> = {};
 		{
 			let Raw = Fields["type"];
-			if (Raw === undefined) Fail("IDebugConfiguration.type", "missing required field");
-			else if (Raw === null) Fail("IDebugConfiguration.type", "null is not allowed");
+			if (Raw === undefined) FailBoundary("IDebugConfiguration.type", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("IDebugConfiguration.type", "null is not allowed", "NullNotAllowed");
 			else Out["type"] = ExpectString(Raw, "IDebugConfiguration.type");
 		}
 		{
 			let Raw = Fields["name"];
-			if (Raw === undefined) Fail("IDebugConfiguration.name", "missing required field");
-			else if (Raw === null) Fail("IDebugConfiguration.name", "null is not allowed");
+			if (Raw === undefined) FailBoundary("IDebugConfiguration.name", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("IDebugConfiguration.name", "null is not allowed", "NullNotAllowed");
 			else Out["name"] = ExpectString(Raw, "IDebugConfiguration.name");
 		}
 		{
 			let Raw = Fields["request"];
-			if (Raw === undefined) Fail("IDebugConfiguration.request", "missing required field");
-			else if (Raw === null) Fail("IDebugConfiguration.request", "null is not allowed");
+			if (Raw === undefined) FailBoundary("IDebugConfiguration.request", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("IDebugConfiguration.request", "null is not allowed", "NullNotAllowed");
 			else Out["request"] = ExpectString(Raw, "IDebugConfiguration.request");
 		}
 		return Out as unknown as IDebugConfiguration;
@@ -1470,7 +1429,7 @@ export const IStartDebuggingOptionsCodec: Codec<IStartDebuggingOptions> = {
 		const Fields = ExpectRecord(Wire, "IStartDebuggingOptions");
 		const Known = new Set<string>(["parentSessionID", "lifecycleManagedByParent", "repl", "noDebug", "compact", "suppressDebugToolbar", "suppressDebugStatusbar", "suppressDebugView", "suppressSaveBeforeStart", "testRun"]);
 		for (const Key of Object.keys(Fields)) {
-			if (!Known.has(Key)) Fail(`IStartDebuggingOptions.${Key}`, "unknown field");
+			if (!Known.has(Key)) FailBoundary(`IStartDebuggingOptions.${Key}`, "unknown field", "UnknownField");
 		}
 		const Out: Record<string, unknown> = {};
 		{
@@ -1479,7 +1438,7 @@ export const IStartDebuggingOptionsCodec: Codec<IStartDebuggingOptions> = {
 		}
 		{
 			let Raw = Fields["lifecycleManagedByParent"];
-			if (Raw === null) Fail("IStartDebuggingOptions.lifecycleManagedByParent", "null is not allowed");
+			if (Raw === null) FailBoundary("IStartDebuggingOptions.lifecycleManagedByParent", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["lifecycleManagedByParent"] = ExpectBoolean(Raw, "IStartDebuggingOptions.lifecycleManagedByParent");
 		}
 		{
@@ -1488,32 +1447,32 @@ export const IStartDebuggingOptionsCodec: Codec<IStartDebuggingOptions> = {
 		}
 		{
 			let Raw = Fields["noDebug"];
-			if (Raw === null) Fail("IStartDebuggingOptions.noDebug", "null is not allowed");
+			if (Raw === null) FailBoundary("IStartDebuggingOptions.noDebug", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["noDebug"] = ExpectBoolean(Raw, "IStartDebuggingOptions.noDebug");
 		}
 		{
 			let Raw = Fields["compact"];
-			if (Raw === null) Fail("IStartDebuggingOptions.compact", "null is not allowed");
+			if (Raw === null) FailBoundary("IStartDebuggingOptions.compact", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["compact"] = ExpectBoolean(Raw, "IStartDebuggingOptions.compact");
 		}
 		{
 			let Raw = Fields["suppressDebugToolbar"];
-			if (Raw === null) Fail("IStartDebuggingOptions.suppressDebugToolbar", "null is not allowed");
+			if (Raw === null) FailBoundary("IStartDebuggingOptions.suppressDebugToolbar", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["suppressDebugToolbar"] = ExpectBoolean(Raw, "IStartDebuggingOptions.suppressDebugToolbar");
 		}
 		{
 			let Raw = Fields["suppressDebugStatusbar"];
-			if (Raw === null) Fail("IStartDebuggingOptions.suppressDebugStatusbar", "null is not allowed");
+			if (Raw === null) FailBoundary("IStartDebuggingOptions.suppressDebugStatusbar", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["suppressDebugStatusbar"] = ExpectBoolean(Raw, "IStartDebuggingOptions.suppressDebugStatusbar");
 		}
 		{
 			let Raw = Fields["suppressDebugView"];
-			if (Raw === null) Fail("IStartDebuggingOptions.suppressDebugView", "null is not allowed");
+			if (Raw === null) FailBoundary("IStartDebuggingOptions.suppressDebugView", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["suppressDebugView"] = ExpectBoolean(Raw, "IStartDebuggingOptions.suppressDebugView");
 		}
 		{
 			let Raw = Fields["suppressSaveBeforeStart"];
-			if (Raw === null) Fail("IStartDebuggingOptions.suppressSaveBeforeStart", "null is not allowed");
+			if (Raw === null) FailBoundary("IStartDebuggingOptions.suppressSaveBeforeStart", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["suppressSaveBeforeStart"] = ExpectBoolean(Raw, "IStartDebuggingOptions.suppressSaveBeforeStart");
 		}
 		{
@@ -1549,42 +1508,42 @@ export const IDebugSessionFullDtoCodec: Codec<IDebugSessionFullDto> = {
 		const Fields = ExpectRecord(Wire, "IDebugSessionFullDto");
 		const Known = new Set<string>(["id", "type", "name", "parent", "folderUri", "configuration"]);
 		for (const Key of Object.keys(Fields)) {
-			if (!Known.has(Key)) Fail(`IDebugSessionFullDto.${Key}`, "unknown field");
+			if (!Known.has(Key)) FailBoundary(`IDebugSessionFullDto.${Key}`, "unknown field", "UnknownField");
 		}
 		const Out: Record<string, unknown> = {};
 		{
 			let Raw = Fields["id"];
-			if (Raw === undefined) Fail("IDebugSessionFullDto.id", "missing required field");
+			if (Raw === undefined) FailBoundary("IDebugSessionFullDto.id", "missing required field", "MissingField");
 			else if (Raw === null) Out["id"] = null;
 			else Out["id"] = ExpectJSON(Raw, "IDebugSessionFullDto.id");
 		}
 		{
 			let Raw = Fields["type"];
-			if (Raw === undefined) Fail("IDebugSessionFullDto.type", "missing required field");
-			else if (Raw === null) Fail("IDebugSessionFullDto.type", "null is not allowed");
+			if (Raw === undefined) FailBoundary("IDebugSessionFullDto.type", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("IDebugSessionFullDto.type", "null is not allowed", "NullNotAllowed");
 			else Out["type"] = ExpectString(Raw, "IDebugSessionFullDto.type");
 		}
 		{
 			let Raw = Fields["name"];
-			if (Raw === undefined) Fail("IDebugSessionFullDto.name", "missing required field");
-			else if (Raw === null) Fail("IDebugSessionFullDto.name", "null is not allowed");
+			if (Raw === undefined) FailBoundary("IDebugSessionFullDto.name", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("IDebugSessionFullDto.name", "null is not allowed", "NullNotAllowed");
 			else Out["name"] = ExpectString(Raw, "IDebugSessionFullDto.name");
 		}
 		{
 			let Raw = Fields["parent"];
-			if (Raw === undefined) Fail("IDebugSessionFullDto.parent", "missing required field");
+			if (Raw === undefined) FailBoundary("IDebugSessionFullDto.parent", "missing required field", "MissingField");
 			else if (Raw === null) Out["parent"] = null;
 			else Out["parent"] = ExpectJSON(Raw, "IDebugSessionFullDto.parent");
 		}
 		{
 			let Raw = Fields["folderUri"];
-			if (Raw === undefined) Fail("IDebugSessionFullDto.folderUri", "missing required field");
+			if (Raw === undefined) FailBoundary("IDebugSessionFullDto.folderUri", "missing required field", "MissingField");
 			else if (Raw === null) Out["folderUri"] = null;
 			else Out["folderUri"] = ExpectJSON(Raw, "IDebugSessionFullDto.folderUri");
 		}
 		{
 			let Raw = Fields["configuration"];
-			if (Raw === undefined) Fail("IDebugSessionFullDto.configuration", "missing required field");
+			if (Raw === undefined) FailBoundary("IDebugSessionFullDto.configuration", "missing required field", "MissingField");
 			else if (Raw === null) Out["configuration"] = null;
 			else Out["configuration"] = ExpectJSON(Raw, "IDebugSessionFullDto.configuration");
 		}
@@ -1609,18 +1568,18 @@ export const NotebookOutputItemDtoCodec: Codec<NotebookOutputItemDto> = {
 		const Fields = ExpectRecord(Wire, "NotebookOutputItemDto");
 		const Known = new Set<string>(["mime", "valueBytes"]);
 		for (const Key of Object.keys(Fields)) {
-			if (!Known.has(Key)) Fail(`NotebookOutputItemDto.${Key}`, "unknown field");
+			if (!Known.has(Key)) FailBoundary(`NotebookOutputItemDto.${Key}`, "unknown field", "UnknownField");
 		}
 		const Out: Record<string, unknown> = {};
 		{
 			let Raw = Fields["mime"];
-			if (Raw === undefined) Fail("NotebookOutputItemDto.mime", "missing required field");
-			else if (Raw === null) Fail("NotebookOutputItemDto.mime", "null is not allowed");
+			if (Raw === undefined) FailBoundary("NotebookOutputItemDto.mime", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("NotebookOutputItemDto.mime", "null is not allowed", "NullNotAllowed");
 			else Out["mime"] = ExpectString(Raw, "NotebookOutputItemDto.mime");
 		}
 		{
 			let Raw = Fields["valueBytes"];
-			if (Raw === undefined) Fail("NotebookOutputItemDto.valueBytes", "missing required field");
+			if (Raw === undefined) FailBoundary("NotebookOutputItemDto.valueBytes", "missing required field", "MissingField");
 			else if (Raw === null) Out["valueBytes"] = null;
 			else Out["valueBytes"] = ExpectJSON(Raw, "NotebookOutputItemDto.valueBytes");
 		}
@@ -1649,19 +1608,19 @@ export const NotebookOutputDtoCodec: Codec<NotebookOutputDto> = {
 		const Fields = ExpectRecord(Wire, "NotebookOutputDto");
 		const Known = new Set<string>(["items", "outputId", "metadata"]);
 		for (const Key of Object.keys(Fields)) {
-			if (!Known.has(Key)) Fail(`NotebookOutputDto.${Key}`, "unknown field");
+			if (!Known.has(Key)) FailBoundary(`NotebookOutputDto.${Key}`, "unknown field", "UnknownField");
 		}
 		const Out: Record<string, unknown> = {};
 		{
 			let Raw = Fields["items"];
-			if (Raw === undefined) Fail("NotebookOutputDto.items", "missing required field");
-			else if (Raw === null) Fail("NotebookOutputDto.items", "null is not allowed");
+			if (Raw === undefined) FailBoundary("NotebookOutputDto.items", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("NotebookOutputDto.items", "null is not allowed", "NullNotAllowed");
 			else Out["items"] = ExpectArray(Raw, "NotebookOutputDto.items").map((Item, Index) => NotebookOutputItemDtoCodec.decode(Item));
 		}
 		{
 			let Raw = Fields["outputId"];
-			if (Raw === undefined) Fail("NotebookOutputDto.outputId", "missing required field");
-			else if (Raw === null) Fail("NotebookOutputDto.outputId", "null is not allowed");
+			if (Raw === undefined) FailBoundary("NotebookOutputDto.outputId", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("NotebookOutputDto.outputId", "null is not allowed", "NullNotAllowed");
 			else Out["outputId"] = ExpectString(Raw, "NotebookOutputDto.outputId");
 		}
 		{
@@ -1703,37 +1662,37 @@ export const NotebookCellDataDtoCodec: Codec<NotebookCellDataDto> = {
 		const Fields = ExpectRecord(Wire, "NotebookCellDataDto");
 		const Known = new Set<string>(["source", "language", "mime", "cellKind", "outputs", "metadata", "internalMetadata"]);
 		for (const Key of Object.keys(Fields)) {
-			if (!Known.has(Key)) Fail(`NotebookCellDataDto.${Key}`, "unknown field");
+			if (!Known.has(Key)) FailBoundary(`NotebookCellDataDto.${Key}`, "unknown field", "UnknownField");
 		}
 		const Out: Record<string, unknown> = {};
 		{
 			let Raw = Fields["source"];
-			if (Raw === undefined) Fail("NotebookCellDataDto.source", "missing required field");
-			else if (Raw === null) Fail("NotebookCellDataDto.source", "null is not allowed");
+			if (Raw === undefined) FailBoundary("NotebookCellDataDto.source", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("NotebookCellDataDto.source", "null is not allowed", "NullNotAllowed");
 			else Out["source"] = ExpectString(Raw, "NotebookCellDataDto.source");
 		}
 		{
 			let Raw = Fields["language"];
-			if (Raw === undefined) Fail("NotebookCellDataDto.language", "missing required field");
-			else if (Raw === null) Fail("NotebookCellDataDto.language", "null is not allowed");
+			if (Raw === undefined) FailBoundary("NotebookCellDataDto.language", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("NotebookCellDataDto.language", "null is not allowed", "NullNotAllowed");
 			else Out["language"] = ExpectString(Raw, "NotebookCellDataDto.language");
 		}
 		{
 			let Raw = Fields["mime"];
-			if (Raw === undefined) Fail("NotebookCellDataDto.mime", "missing required field");
+			if (Raw === undefined) FailBoundary("NotebookCellDataDto.mime", "missing required field", "MissingField");
 			else if (Raw === null) Out["mime"] = null;
 			else Out["mime"] = ExpectJSON(Raw, "NotebookCellDataDto.mime");
 		}
 		{
 			let Raw = Fields["cellKind"];
-			if (Raw === undefined) Fail("NotebookCellDataDto.cellKind", "missing required field");
+			if (Raw === undefined) FailBoundary("NotebookCellDataDto.cellKind", "missing required field", "MissingField");
 			else if (Raw === null) Out["cellKind"] = null;
 			else Out["cellKind"] = ExpectJSON(Raw, "NotebookCellDataDto.cellKind");
 		}
 		{
 			let Raw = Fields["outputs"];
-			if (Raw === undefined) Fail("NotebookCellDataDto.outputs", "missing required field");
-			else if (Raw === null) Fail("NotebookCellDataDto.outputs", "null is not allowed");
+			if (Raw === undefined) FailBoundary("NotebookCellDataDto.outputs", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("NotebookCellDataDto.outputs", "null is not allowed", "NullNotAllowed");
 			else Out["outputs"] = ExpectArray(Raw, "NotebookCellDataDto.outputs").map((Item, Index) => NotebookOutputDtoCodec.decode(Item));
 		}
 		{
@@ -1765,18 +1724,18 @@ export const NotebookDataDtoCodec: Codec<NotebookDataDto> = {
 		const Fields = ExpectRecord(Wire, "NotebookDataDto");
 		const Known = new Set<string>(["cells", "metadata"]);
 		for (const Key of Object.keys(Fields)) {
-			if (!Known.has(Key)) Fail(`NotebookDataDto.${Key}`, "unknown field");
+			if (!Known.has(Key)) FailBoundary(`NotebookDataDto.${Key}`, "unknown field", "UnknownField");
 		}
 		const Out: Record<string, unknown> = {};
 		{
 			let Raw = Fields["cells"];
-			if (Raw === undefined) Fail("NotebookDataDto.cells", "missing required field");
-			else if (Raw === null) Fail("NotebookDataDto.cells", "null is not allowed");
+			if (Raw === undefined) FailBoundary("NotebookDataDto.cells", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("NotebookDataDto.cells", "null is not allowed", "NullNotAllowed");
 			else Out["cells"] = ExpectArray(Raw, "NotebookDataDto.cells").map((Item, Index) => NotebookCellDataDtoCodec.decode(Item));
 		}
 		{
 			let Raw = Fields["metadata"];
-			if (Raw === undefined) Fail("NotebookDataDto.metadata", "missing required field");
+			if (Raw === undefined) FailBoundary("NotebookDataDto.metadata", "missing required field", "MissingField");
 			else if (Raw === null) Out["metadata"] = null;
 			else Out["metadata"] = ExpectJSON(Raw, "NotebookDataDto.metadata");
 		}
@@ -1823,54 +1782,54 @@ export const NotebookCellDtoCodec: Codec<NotebookCellDto> = {
 		const Fields = ExpectRecord(Wire, "NotebookCellDto");
 		const Known = new Set<string>(["handle", "uri", "eol", "source", "language", "mime", "cellKind", "outputs", "metadata", "internalMetadata"]);
 		for (const Key of Object.keys(Fields)) {
-			if (!Known.has(Key)) Fail(`NotebookCellDto.${Key}`, "unknown field");
+			if (!Known.has(Key)) FailBoundary(`NotebookCellDto.${Key}`, "unknown field", "UnknownField");
 		}
 		const Out: Record<string, unknown> = {};
 		{
 			let Raw = Fields["handle"];
-			if (Raw === undefined) Fail("NotebookCellDto.handle", "missing required field");
-			else if (Raw === null) Fail("NotebookCellDto.handle", "null is not allowed");
+			if (Raw === undefined) FailBoundary("NotebookCellDto.handle", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("NotebookCellDto.handle", "null is not allowed", "NullNotAllowed");
 			else Out["handle"] = ExpectNumber(Raw, "NotebookCellDto.handle");
 		}
 		{
 			let Raw = Fields["uri"];
-			if (Raw === undefined) Fail("NotebookCellDto.uri", "missing required field");
+			if (Raw === undefined) FailBoundary("NotebookCellDto.uri", "missing required field", "MissingField");
 			else if (Raw === null) Out["uri"] = null;
 			else Out["uri"] = ExpectJSON(Raw, "NotebookCellDto.uri");
 		}
 		{
 			let Raw = Fields["eol"];
-			if (Raw === undefined) Fail("NotebookCellDto.eol", "missing required field");
-			else if (Raw === null) Fail("NotebookCellDto.eol", "null is not allowed");
+			if (Raw === undefined) FailBoundary("NotebookCellDto.eol", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("NotebookCellDto.eol", "null is not allowed", "NullNotAllowed");
 			else Out["eol"] = ExpectString(Raw, "NotebookCellDto.eol");
 		}
 		{
 			let Raw = Fields["source"];
-			if (Raw === undefined) Fail("NotebookCellDto.source", "missing required field");
+			if (Raw === undefined) FailBoundary("NotebookCellDto.source", "missing required field", "MissingField");
 			else if (Raw === null) Out["source"] = null;
 			else Out["source"] = ExpectJSON(Raw, "NotebookCellDto.source");
 		}
 		{
 			let Raw = Fields["language"];
-			if (Raw === undefined) Fail("NotebookCellDto.language", "missing required field");
-			else if (Raw === null) Fail("NotebookCellDto.language", "null is not allowed");
+			if (Raw === undefined) FailBoundary("NotebookCellDto.language", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("NotebookCellDto.language", "null is not allowed", "NullNotAllowed");
 			else Out["language"] = ExpectString(Raw, "NotebookCellDto.language");
 		}
 		{
 			let Raw = Fields["mime"];
-			if (Raw === null) Fail("NotebookCellDto.mime", "null is not allowed");
+			if (Raw === null) FailBoundary("NotebookCellDto.mime", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["mime"] = ExpectString(Raw, "NotebookCellDto.mime");
 		}
 		{
 			let Raw = Fields["cellKind"];
-			if (Raw === undefined) Fail("NotebookCellDto.cellKind", "missing required field");
+			if (Raw === undefined) FailBoundary("NotebookCellDto.cellKind", "missing required field", "MissingField");
 			else if (Raw === null) Out["cellKind"] = null;
 			else Out["cellKind"] = ExpectJSON(Raw, "NotebookCellDto.cellKind");
 		}
 		{
 			let Raw = Fields["outputs"];
-			if (Raw === undefined) Fail("NotebookCellDto.outputs", "missing required field");
-			else if (Raw === null) Fail("NotebookCellDto.outputs", "null is not allowed");
+			if (Raw === undefined) FailBoundary("NotebookCellDto.outputs", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("NotebookCellDto.outputs", "null is not allowed", "NullNotAllowed");
 			else Out["outputs"] = ExpectArray(Raw, "NotebookCellDto.outputs").map((Item, Index) => NotebookOutputDtoCodec.decode(Item));
 		}
 		{
@@ -1910,7 +1869,7 @@ export const CommentProviderFeaturesCodec: Codec<CommentProviderFeatures> = {
 		const Fields = ExpectRecord(Wire, "CommentProviderFeatures");
 		const Known = new Set<string>(["reactionGroup", "reactionHandler", "options"]);
 		for (const Key of Object.keys(Fields)) {
-			if (!Known.has(Key)) Fail(`CommentProviderFeatures.${Key}`, "unknown field");
+			if (!Known.has(Key)) FailBoundary(`CommentProviderFeatures.${Key}`, "unknown field", "UnknownField");
 		}
 		const Out: Record<string, unknown> = {};
 		{
@@ -1919,7 +1878,7 @@ export const CommentProviderFeaturesCodec: Codec<CommentProviderFeatures> = {
 		}
 		{
 			let Raw = Fields["reactionHandler"];
-			if (Raw === null) Fail("CommentProviderFeatures.reactionHandler", "null is not allowed");
+			if (Raw === null) FailBoundary("CommentProviderFeatures.reactionHandler", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["reactionHandler"] = ExpectBoolean(Raw, "CommentProviderFeatures.reactionHandler");
 		}
 		{
@@ -1977,25 +1936,25 @@ export const CommentChangesCodec: Codec<CommentChanges> = {
 		const Fields = ExpectRecord(Wire, "CommentChanges");
 		const Known = new Set<string>(["uniqueIdInThread", "body", "userName", "userIconPath", "contextValue", "commentReactions", "label", "mode", "state", "timestamp"]);
 		for (const Key of Object.keys(Fields)) {
-			if (!Known.has(Key)) Fail(`CommentChanges.${Key}`, "unknown field");
+			if (!Known.has(Key)) FailBoundary(`CommentChanges.${Key}`, "unknown field", "UnknownField");
 		}
 		const Out: Record<string, unknown> = {};
 		{
 			let Raw = Fields["uniqueIdInThread"];
-			if (Raw === undefined) Fail("CommentChanges.uniqueIdInThread", "missing required field");
-			else if (Raw === null) Fail("CommentChanges.uniqueIdInThread", "null is not allowed");
+			if (Raw === undefined) FailBoundary("CommentChanges.uniqueIdInThread", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("CommentChanges.uniqueIdInThread", "null is not allowed", "NullNotAllowed");
 			else Out["uniqueIdInThread"] = ExpectNumber(Raw, "CommentChanges.uniqueIdInThread");
 		}
 		{
 			let Raw = Fields["body"];
-			if (Raw === undefined) Fail("CommentChanges.body", "missing required field");
+			if (Raw === undefined) FailBoundary("CommentChanges.body", "missing required field", "MissingField");
 			else if (Raw === null) Out["body"] = null;
 			else Out["body"] = ExpectJSON(Raw, "CommentChanges.body");
 		}
 		{
 			let Raw = Fields["userName"];
-			if (Raw === undefined) Fail("CommentChanges.userName", "missing required field");
-			else if (Raw === null) Fail("CommentChanges.userName", "null is not allowed");
+			if (Raw === undefined) FailBoundary("CommentChanges.userName", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("CommentChanges.userName", "null is not allowed", "NullNotAllowed");
 			else Out["userName"] = ExpectString(Raw, "CommentChanges.userName");
 		}
 		{
@@ -2004,7 +1963,7 @@ export const CommentChangesCodec: Codec<CommentChanges> = {
 		}
 		{
 			let Raw = Fields["contextValue"];
-			if (Raw === null) Fail("CommentChanges.contextValue", "null is not allowed");
+			if (Raw === null) FailBoundary("CommentChanges.contextValue", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["contextValue"] = ExpectString(Raw, "CommentChanges.contextValue");
 		}
 		{
@@ -2013,7 +1972,7 @@ export const CommentChangesCodec: Codec<CommentChanges> = {
 		}
 		{
 			let Raw = Fields["label"];
-			if (Raw === null) Fail("CommentChanges.label", "null is not allowed");
+			if (Raw === null) FailBoundary("CommentChanges.label", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["label"] = ExpectString(Raw, "CommentChanges.label");
 		}
 		{
@@ -2026,7 +1985,7 @@ export const CommentChangesCodec: Codec<CommentChanges> = {
 		}
 		{
 			let Raw = Fields["timestamp"];
-			if (Raw === null) Fail("CommentChanges.timestamp", "null is not allowed");
+			if (Raw === null) FailBoundary("CommentChanges.timestamp", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["timestamp"] = ExpectString(Raw, "CommentChanges.timestamp");
 		}
 		return Out as unknown as CommentChanges;
@@ -2050,19 +2009,19 @@ export const WebviewInputDtoCodec: Codec<WebviewInputDto> = {
 		const Fields = ExpectRecord(Wire, "WebviewInputDto");
 		const Known = new Set<string>(["kind", "viewType"]);
 		for (const Key of Object.keys(Fields)) {
-			if (!Known.has(Key)) Fail(`WebviewInputDto.${Key}`, "unknown field");
+			if (!Known.has(Key)) FailBoundary(`WebviewInputDto.${Key}`, "unknown field", "UnknownField");
 		}
 		const Out: Record<string, unknown> = {};
 		{
 			let Raw = Fields["kind"];
-			if (Raw === undefined) Fail("WebviewInputDto.kind", "missing required field");
+			if (Raw === undefined) FailBoundary("WebviewInputDto.kind", "missing required field", "MissingField");
 			else if (Raw === null) Out["kind"] = null;
 			else Out["kind"] = ExpectJSON(Raw, "WebviewInputDto.kind");
 		}
 		{
 			let Raw = Fields["viewType"];
-			if (Raw === undefined) Fail("WebviewInputDto.viewType", "missing required field");
-			else if (Raw === null) Fail("WebviewInputDto.viewType", "null is not allowed");
+			if (Raw === undefined) FailBoundary("WebviewInputDto.viewType", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("WebviewInputDto.viewType", "null is not allowed", "NullNotAllowed");
 			else Out["viewType"] = ExpectString(Raw, "WebviewInputDto.viewType");
 		}
 		return Out as unknown as WebviewInputDto;
@@ -2090,7 +2049,7 @@ export const WebviewPanelShowOptionsCodec: Codec<WebviewPanelShowOptions> = {
 		const Fields = ExpectRecord(Wire, "WebviewPanelShowOptions");
 		const Known = new Set<string>(["viewColumn", "preserveFocus"]);
 		for (const Key of Object.keys(Fields)) {
-			if (!Known.has(Key)) Fail(`WebviewPanelShowOptions.${Key}`, "unknown field");
+			if (!Known.has(Key)) FailBoundary(`WebviewPanelShowOptions.${Key}`, "unknown field", "UnknownField");
 		}
 		const Out: Record<string, unknown> = {};
 		{
@@ -2099,7 +2058,7 @@ export const WebviewPanelShowOptionsCodec: Codec<WebviewPanelShowOptions> = {
 		}
 		{
 			let Raw = Fields["preserveFocus"];
-			if (Raw === null) Fail("WebviewPanelShowOptions.preserveFocus", "null is not allowed");
+			if (Raw === null) FailBoundary("WebviewPanelShowOptions.preserveFocus", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["preserveFocus"] = ExpectBoolean(Raw, "WebviewPanelShowOptions.preserveFocus");
 		}
 		return Out as unknown as WebviewPanelShowOptions;
@@ -2123,18 +2082,18 @@ export const WebviewExtensionDescriptionCodec: Codec<WebviewExtensionDescription
 		const Fields = ExpectRecord(Wire, "WebviewExtensionDescription");
 		const Known = new Set<string>(["id", "location"]);
 		for (const Key of Object.keys(Fields)) {
-			if (!Known.has(Key)) Fail(`WebviewExtensionDescription.${Key}`, "unknown field");
+			if (!Known.has(Key)) FailBoundary(`WebviewExtensionDescription.${Key}`, "unknown field", "UnknownField");
 		}
 		const Out: Record<string, unknown> = {};
 		{
 			let Raw = Fields["id"];
-			if (Raw === undefined) Fail("WebviewExtensionDescription.id", "missing required field");
+			if (Raw === undefined) FailBoundary("WebviewExtensionDescription.id", "missing required field", "MissingField");
 			else if (Raw === null) Out["id"] = null;
 			else Out["id"] = ExpectJSON(Raw, "WebviewExtensionDescription.id");
 		}
 		{
 			let Raw = Fields["location"];
-			if (Raw === undefined) Fail("WebviewExtensionDescription.location", "missing required field");
+			if (Raw === undefined) FailBoundary("WebviewExtensionDescription.location", "missing required field", "MissingField");
 			else if (Raw === null) Out["location"] = null;
 			else Out["location"] = ExpectJSON(Raw, "WebviewExtensionDescription.location");
 		}
@@ -2159,19 +2118,19 @@ export const IWebviewPortMappingCodec: Codec<IWebviewPortMapping> = {
 		const Fields = ExpectRecord(Wire, "IWebviewPortMapping");
 		const Known = new Set<string>(["webviewPort", "extensionHostPort"]);
 		for (const Key of Object.keys(Fields)) {
-			if (!Known.has(Key)) Fail(`IWebviewPortMapping.${Key}`, "unknown field");
+			if (!Known.has(Key)) FailBoundary(`IWebviewPortMapping.${Key}`, "unknown field", "UnknownField");
 		}
 		const Out: Record<string, unknown> = {};
 		{
 			let Raw = Fields["webviewPort"];
-			if (Raw === undefined) Fail("IWebviewPortMapping.webviewPort", "missing required field");
-			else if (Raw === null) Fail("IWebviewPortMapping.webviewPort", "null is not allowed");
+			if (Raw === undefined) FailBoundary("IWebviewPortMapping.webviewPort", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("IWebviewPortMapping.webviewPort", "null is not allowed", "NullNotAllowed");
 			else Out["webviewPort"] = ExpectNumber(Raw, "IWebviewPortMapping.webviewPort");
 		}
 		{
 			let Raw = Fields["extensionHostPort"];
-			if (Raw === undefined) Fail("IWebviewPortMapping.extensionHostPort", "missing required field");
-			else if (Raw === null) Fail("IWebviewPortMapping.extensionHostPort", "null is not allowed");
+			if (Raw === undefined) FailBoundary("IWebviewPortMapping.extensionHostPort", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("IWebviewPortMapping.extensionHostPort", "null is not allowed", "NullNotAllowed");
 			else Out["extensionHostPort"] = ExpectNumber(Raw, "IWebviewPortMapping.extensionHostPort");
 		}
 		return Out as unknown as IWebviewPortMapping;
@@ -2211,17 +2170,17 @@ export const IWebviewContentOptionsCodec: Codec<IWebviewContentOptions> = {
 		const Fields = ExpectRecord(Wire, "IWebviewContentOptions");
 		const Known = new Set<string>(["enableScripts", "enableForms", "enableCommandUris", "localResourceRoots", "portMapping"]);
 		for (const Key of Object.keys(Fields)) {
-			if (!Known.has(Key)) Fail(`IWebviewContentOptions.${Key}`, "unknown field");
+			if (!Known.has(Key)) FailBoundary(`IWebviewContentOptions.${Key}`, "unknown field", "UnknownField");
 		}
 		const Out: Record<string, unknown> = {};
 		{
 			let Raw = Fields["enableScripts"];
-			if (Raw === null) Fail("IWebviewContentOptions.enableScripts", "null is not allowed");
+			if (Raw === null) FailBoundary("IWebviewContentOptions.enableScripts", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["enableScripts"] = ExpectBoolean(Raw, "IWebviewContentOptions.enableScripts");
 		}
 		{
 			let Raw = Fields["enableForms"];
-			if (Raw === null) Fail("IWebviewContentOptions.enableForms", "null is not allowed");
+			if (Raw === null) FailBoundary("IWebviewContentOptions.enableForms", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["enableForms"] = ExpectBoolean(Raw, "IWebviewContentOptions.enableForms");
 		}
 		{
@@ -2261,17 +2220,17 @@ export const IWebviewPanelOptionsCodec: Codec<IWebviewPanelOptions> = {
 		const Fields = ExpectRecord(Wire, "IWebviewPanelOptions");
 		const Known = new Set<string>(["enableFindWidget", "retainContextWhenHidden"]);
 		for (const Key of Object.keys(Fields)) {
-			if (!Known.has(Key)) Fail(`IWebviewPanelOptions.${Key}`, "unknown field");
+			if (!Known.has(Key)) FailBoundary(`IWebviewPanelOptions.${Key}`, "unknown field", "UnknownField");
 		}
 		const Out: Record<string, unknown> = {};
 		{
 			let Raw = Fields["enableFindWidget"];
-			if (Raw === null) Fail("IWebviewPanelOptions.enableFindWidget", "null is not allowed");
+			if (Raw === null) FailBoundary("IWebviewPanelOptions.enableFindWidget", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["enableFindWidget"] = ExpectBoolean(Raw, "IWebviewPanelOptions.enableFindWidget");
 		}
 		{
 			let Raw = Fields["retainContextWhenHidden"];
-			if (Raw === null) Fail("IWebviewPanelOptions.retainContextWhenHidden", "null is not allowed");
+			if (Raw === null) FailBoundary("IWebviewPanelOptions.retainContextWhenHidden", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["retainContextWhenHidden"] = ExpectBoolean(Raw, "IWebviewPanelOptions.retainContextWhenHidden");
 		}
 		return Out as unknown as IWebviewPanelOptions;
@@ -2311,32 +2270,32 @@ export const CustomEditorProviderCapabilitiesCodec: Codec<CustomEditorProviderCa
 		const Fields = ExpectRecord(Wire, "CustomEditorProviderCapabilities");
 		const Known = new Set<string>(["supportsMove", "supportsNavigation", "supportsOutline", "supportsInlineDiff", "supportsSideBySideDiff"]);
 		for (const Key of Object.keys(Fields)) {
-			if (!Known.has(Key)) Fail(`CustomEditorProviderCapabilities.${Key}`, "unknown field");
+			if (!Known.has(Key)) FailBoundary(`CustomEditorProviderCapabilities.${Key}`, "unknown field", "UnknownField");
 		}
 		const Out: Record<string, unknown> = {};
 		{
 			let Raw = Fields["supportsMove"];
-			if (Raw === null) Fail("CustomEditorProviderCapabilities.supportsMove", "null is not allowed");
+			if (Raw === null) FailBoundary("CustomEditorProviderCapabilities.supportsMove", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["supportsMove"] = ExpectBoolean(Raw, "CustomEditorProviderCapabilities.supportsMove");
 		}
 		{
 			let Raw = Fields["supportsNavigation"];
-			if (Raw === null) Fail("CustomEditorProviderCapabilities.supportsNavigation", "null is not allowed");
+			if (Raw === null) FailBoundary("CustomEditorProviderCapabilities.supportsNavigation", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["supportsNavigation"] = ExpectBoolean(Raw, "CustomEditorProviderCapabilities.supportsNavigation");
 		}
 		{
 			let Raw = Fields["supportsOutline"];
-			if (Raw === null) Fail("CustomEditorProviderCapabilities.supportsOutline", "null is not allowed");
+			if (Raw === null) FailBoundary("CustomEditorProviderCapabilities.supportsOutline", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["supportsOutline"] = ExpectBoolean(Raw, "CustomEditorProviderCapabilities.supportsOutline");
 		}
 		{
 			let Raw = Fields["supportsInlineDiff"];
-			if (Raw === null) Fail("CustomEditorProviderCapabilities.supportsInlineDiff", "null is not allowed");
+			if (Raw === null) FailBoundary("CustomEditorProviderCapabilities.supportsInlineDiff", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["supportsInlineDiff"] = ExpectBoolean(Raw, "CustomEditorProviderCapabilities.supportsInlineDiff");
 		}
 		{
 			let Raw = Fields["supportsSideBySideDiff"];
-			if (Raw === null) Fail("CustomEditorProviderCapabilities.supportsSideBySideDiff", "null is not allowed");
+			if (Raw === null) FailBoundary("CustomEditorProviderCapabilities.supportsSideBySideDiff", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["supportsSideBySideDiff"] = ExpectBoolean(Raw, "CustomEditorProviderCapabilities.supportsSideBySideDiff");
 		}
 		return Out as unknown as CustomEditorProviderCapabilities;
@@ -2364,31 +2323,31 @@ export const CustomEditorDiffInitDataCodec: Codec<CustomEditorDiffInitData> = {
 		const Fields = ExpectRecord(Wire, "CustomEditorDiffInitData");
 		const Known = new Set<string>(["title", "contentOptions", "options", "active"]);
 		for (const Key of Object.keys(Fields)) {
-			if (!Known.has(Key)) Fail(`CustomEditorDiffInitData.${Key}`, "unknown field");
+			if (!Known.has(Key)) FailBoundary(`CustomEditorDiffInitData.${Key}`, "unknown field", "UnknownField");
 		}
 		const Out: Record<string, unknown> = {};
 		{
 			let Raw = Fields["title"];
-			if (Raw === undefined) Fail("CustomEditorDiffInitData.title", "missing required field");
-			else if (Raw === null) Fail("CustomEditorDiffInitData.title", "null is not allowed");
+			if (Raw === undefined) FailBoundary("CustomEditorDiffInitData.title", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("CustomEditorDiffInitData.title", "null is not allowed", "NullNotAllowed");
 			else Out["title"] = ExpectString(Raw, "CustomEditorDiffInitData.title");
 		}
 		{
 			let Raw = Fields["contentOptions"];
-			if (Raw === undefined) Fail("CustomEditorDiffInitData.contentOptions", "missing required field");
-			else if (Raw === null) Fail("CustomEditorDiffInitData.contentOptions", "null is not allowed");
+			if (Raw === undefined) FailBoundary("CustomEditorDiffInitData.contentOptions", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("CustomEditorDiffInitData.contentOptions", "null is not allowed", "NullNotAllowed");
 			else Out["contentOptions"] = IWebviewContentOptionsCodec.decode(Raw);
 		}
 		{
 			let Raw = Fields["options"];
-			if (Raw === undefined) Fail("CustomEditorDiffInitData.options", "missing required field");
-			else if (Raw === null) Fail("CustomEditorDiffInitData.options", "null is not allowed");
+			if (Raw === undefined) FailBoundary("CustomEditorDiffInitData.options", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("CustomEditorDiffInitData.options", "null is not allowed", "NullNotAllowed");
 			else Out["options"] = IWebviewPanelOptionsCodec.decode(Raw);
 		}
 		{
 			let Raw = Fields["active"];
-			if (Raw === undefined) Fail("CustomEditorDiffInitData.active", "missing required field");
-			else if (Raw === null) Fail("CustomEditorDiffInitData.active", "null is not allowed");
+			if (Raw === undefined) FailBoundary("CustomEditorDiffInitData.active", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("CustomEditorDiffInitData.active", "null is not allowed", "NullNotAllowed");
 			else Out["active"] = ExpectBoolean(Raw, "CustomEditorDiffInitData.active");
 		}
 		return Out as unknown as CustomEditorDiffInitData;
@@ -2416,31 +2375,31 @@ export const IWebviewInitDataCodec: Codec<IWebviewInitData> = {
 		const Fields = ExpectRecord(Wire, "IWebviewInitData");
 		const Known = new Set<string>(["title", "webviewOptions", "panelOptions", "serializeBuffersForPostMessage"]);
 		for (const Key of Object.keys(Fields)) {
-			if (!Known.has(Key)) Fail(`IWebviewInitData.${Key}`, "unknown field");
+			if (!Known.has(Key)) FailBoundary(`IWebviewInitData.${Key}`, "unknown field", "UnknownField");
 		}
 		const Out: Record<string, unknown> = {};
 		{
 			let Raw = Fields["title"];
-			if (Raw === undefined) Fail("IWebviewInitData.title", "missing required field");
-			else if (Raw === null) Fail("IWebviewInitData.title", "null is not allowed");
+			if (Raw === undefined) FailBoundary("IWebviewInitData.title", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("IWebviewInitData.title", "null is not allowed", "NullNotAllowed");
 			else Out["title"] = ExpectString(Raw, "IWebviewInitData.title");
 		}
 		{
 			let Raw = Fields["webviewOptions"];
-			if (Raw === undefined) Fail("IWebviewInitData.webviewOptions", "missing required field");
-			else if (Raw === null) Fail("IWebviewInitData.webviewOptions", "null is not allowed");
+			if (Raw === undefined) FailBoundary("IWebviewInitData.webviewOptions", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("IWebviewInitData.webviewOptions", "null is not allowed", "NullNotAllowed");
 			else Out["webviewOptions"] = IWebviewContentOptionsCodec.decode(Raw);
 		}
 		{
 			let Raw = Fields["panelOptions"];
-			if (Raw === undefined) Fail("IWebviewInitData.panelOptions", "missing required field");
-			else if (Raw === null) Fail("IWebviewInitData.panelOptions", "null is not allowed");
+			if (Raw === undefined) FailBoundary("IWebviewInitData.panelOptions", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("IWebviewInitData.panelOptions", "null is not allowed", "NullNotAllowed");
 			else Out["panelOptions"] = IWebviewPanelOptionsCodec.decode(Raw);
 		}
 		{
 			let Raw = Fields["serializeBuffersForPostMessage"];
-			if (Raw === undefined) Fail("IWebviewInitData.serializeBuffersForPostMessage", "missing required field");
-			else if (Raw === null) Fail("IWebviewInitData.serializeBuffersForPostMessage", "null is not allowed");
+			if (Raw === undefined) FailBoundary("IWebviewInitData.serializeBuffersForPostMessage", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("IWebviewInitData.serializeBuffersForPostMessage", "null is not allowed", "NullNotAllowed");
 			else Out["serializeBuffersForPostMessage"] = ExpectBoolean(Raw, "IWebviewInitData.serializeBuffersForPostMessage");
 		}
 		return Out as unknown as IWebviewInitData;
@@ -2480,22 +2439,22 @@ export const WebviewContentOptionsDTOCodec: Codec<WebviewContentOptionsDTO> = {
 		const Fields = ExpectRecord(Wire, "WebviewContentOptionsDTO");
 		const Known = new Set<string>(["enableCommandUris", "enableScripts", "enableForms", "portMapping", "localResourceRoots"]);
 		for (const Key of Object.keys(Fields)) {
-			if (!Known.has(Key)) Fail(`WebviewContentOptionsDTO.${Key}`, "unknown field");
+			if (!Known.has(Key)) FailBoundary(`WebviewContentOptionsDTO.${Key}`, "unknown field", "UnknownField");
 		}
 		const Out: Record<string, unknown> = {};
 		{
 			let Raw = Fields["enableCommandUris"];
-			if (Raw === null) Fail("WebviewContentOptionsDTO.enableCommandUris", "null is not allowed");
+			if (Raw === null) FailBoundary("WebviewContentOptionsDTO.enableCommandUris", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["enableCommandUris"] = ExpectBoolean(Raw, "WebviewContentOptionsDTO.enableCommandUris");
 		}
 		{
 			let Raw = Fields["enableScripts"];
-			if (Raw === null) Fail("WebviewContentOptionsDTO.enableScripts", "null is not allowed");
+			if (Raw === null) FailBoundary("WebviewContentOptionsDTO.enableScripts", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["enableScripts"] = ExpectBoolean(Raw, "WebviewContentOptionsDTO.enableScripts");
 		}
 		{
 			let Raw = Fields["enableForms"];
-			if (Raw === null) Fail("WebviewContentOptionsDTO.enableForms", "null is not allowed");
+			if (Raw === null) FailBoundary("WebviewContentOptionsDTO.enableForms", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["enableForms"] = ExpectBoolean(Raw, "WebviewContentOptionsDTO.enableForms");
 		}
 		{
@@ -2531,12 +2490,12 @@ export const AuthenticationForceNewSessionOptionsCodec: Codec<AuthenticationForc
 		const Fields = ExpectRecord(Wire, "AuthenticationForceNewSessionOptions");
 		const Known = new Set<string>(["detail", "sessionToRecreate"]);
 		for (const Key of Object.keys(Fields)) {
-			if (!Known.has(Key)) Fail(`AuthenticationForceNewSessionOptions.${Key}`, "unknown field");
+			if (!Known.has(Key)) FailBoundary(`AuthenticationForceNewSessionOptions.${Key}`, "unknown field", "UnknownField");
 		}
 		const Out: Record<string, unknown> = {};
 		{
 			let Raw = Fields["detail"];
-			if (Raw === null) Fail("AuthenticationForceNewSessionOptions.detail", "null is not allowed");
+			if (Raw === null) FailBoundary("AuthenticationForceNewSessionOptions.detail", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["detail"] = ExpectString(Raw, "AuthenticationForceNewSessionOptions.detail");
 		}
 		{
@@ -2572,12 +2531,12 @@ export const AuthenticationInteractiveOptionsCodec: Codec<AuthenticationInteract
 		const Fields = ExpectRecord(Wire, "AuthenticationInteractiveOptions");
 		const Known = new Set<string>(["detail", "learnMore", "sessionToRecreate"]);
 		for (const Key of Object.keys(Fields)) {
-			if (!Known.has(Key)) Fail(`AuthenticationInteractiveOptions.${Key}`, "unknown field");
+			if (!Known.has(Key)) FailBoundary(`AuthenticationInteractiveOptions.${Key}`, "unknown field", "UnknownField");
 		}
 		const Out: Record<string, unknown> = {};
 		{
 			let Raw = Fields["detail"];
-			if (Raw === null) Fail("AuthenticationInteractiveOptions.detail", "null is not allowed");
+			if (Raw === null) FailBoundary("AuthenticationInteractiveOptions.detail", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["detail"] = ExpectString(Raw, "AuthenticationInteractiveOptions.detail");
 		}
 		{
@@ -2623,25 +2582,25 @@ export const IRegisterAuthenticationProviderDetailsCodec: Codec<IRegisterAuthent
 		const Fields = ExpectRecord(Wire, "IRegisterAuthenticationProviderDetails");
 		const Known = new Set<string>(["id", "label", "supportsMultipleAccounts", "supportedAuthorizationServers", "supportsChallenges", "resourceServer"]);
 		for (const Key of Object.keys(Fields)) {
-			if (!Known.has(Key)) Fail(`IRegisterAuthenticationProviderDetails.${Key}`, "unknown field");
+			if (!Known.has(Key)) FailBoundary(`IRegisterAuthenticationProviderDetails.${Key}`, "unknown field", "UnknownField");
 		}
 		const Out: Record<string, unknown> = {};
 		{
 			let Raw = Fields["id"];
-			if (Raw === undefined) Fail("IRegisterAuthenticationProviderDetails.id", "missing required field");
-			else if (Raw === null) Fail("IRegisterAuthenticationProviderDetails.id", "null is not allowed");
+			if (Raw === undefined) FailBoundary("IRegisterAuthenticationProviderDetails.id", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("IRegisterAuthenticationProviderDetails.id", "null is not allowed", "NullNotAllowed");
 			else Out["id"] = ExpectString(Raw, "IRegisterAuthenticationProviderDetails.id");
 		}
 		{
 			let Raw = Fields["label"];
-			if (Raw === undefined) Fail("IRegisterAuthenticationProviderDetails.label", "missing required field");
-			else if (Raw === null) Fail("IRegisterAuthenticationProviderDetails.label", "null is not allowed");
+			if (Raw === undefined) FailBoundary("IRegisterAuthenticationProviderDetails.label", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("IRegisterAuthenticationProviderDetails.label", "null is not allowed", "NullNotAllowed");
 			else Out["label"] = ExpectString(Raw, "IRegisterAuthenticationProviderDetails.label");
 		}
 		{
 			let Raw = Fields["supportsMultipleAccounts"];
-			if (Raw === undefined) Fail("IRegisterAuthenticationProviderDetails.supportsMultipleAccounts", "missing required field");
-			else if (Raw === null) Fail("IRegisterAuthenticationProviderDetails.supportsMultipleAccounts", "null is not allowed");
+			if (Raw === undefined) FailBoundary("IRegisterAuthenticationProviderDetails.supportsMultipleAccounts", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("IRegisterAuthenticationProviderDetails.supportsMultipleAccounts", "null is not allowed", "NullNotAllowed");
 			else Out["supportsMultipleAccounts"] = ExpectBoolean(Raw, "IRegisterAuthenticationProviderDetails.supportsMultipleAccounts");
 		}
 		{
@@ -2650,7 +2609,7 @@ export const IRegisterAuthenticationProviderDetailsCodec: Codec<IRegisterAuthent
 		}
 		{
 			let Raw = Fields["supportsChallenges"];
-			if (Raw === null) Fail("IRegisterAuthenticationProviderDetails.supportsChallenges", "null is not allowed");
+			if (Raw === null) FailBoundary("IRegisterAuthenticationProviderDetails.supportsChallenges", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["supportsChallenges"] = ExpectBoolean(Raw, "IRegisterAuthenticationProviderDetails.supportsChallenges");
 		}
 		{
@@ -2686,22 +2645,22 @@ export const IMcpAuthenticationOptionsCodec: Codec<IMcpAuthenticationOptions> = 
 		const Fields = ExpectRecord(Wire, "IMcpAuthenticationOptions");
 		const Known = new Set<string>(["errorOnUserInteraction", "forceNewRegistration", "clientId"]);
 		for (const Key of Object.keys(Fields)) {
-			if (!Known.has(Key)) Fail(`IMcpAuthenticationOptions.${Key}`, "unknown field");
+			if (!Known.has(Key)) FailBoundary(`IMcpAuthenticationOptions.${Key}`, "unknown field", "UnknownField");
 		}
 		const Out: Record<string, unknown> = {};
 		{
 			let Raw = Fields["errorOnUserInteraction"];
-			if (Raw === null) Fail("IMcpAuthenticationOptions.errorOnUserInteraction", "null is not allowed");
+			if (Raw === null) FailBoundary("IMcpAuthenticationOptions.errorOnUserInteraction", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["errorOnUserInteraction"] = ExpectBoolean(Raw, "IMcpAuthenticationOptions.errorOnUserInteraction");
 		}
 		{
 			let Raw = Fields["forceNewRegistration"];
-			if (Raw === null) Fail("IMcpAuthenticationOptions.forceNewRegistration", "null is not allowed");
+			if (Raw === null) FailBoundary("IMcpAuthenticationOptions.forceNewRegistration", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["forceNewRegistration"] = ExpectBoolean(Raw, "IMcpAuthenticationOptions.forceNewRegistration");
 		}
 		{
 			let Raw = Fields["clientId"];
-			if (Raw === null) Fail("IMcpAuthenticationOptions.clientId", "null is not allowed");
+			if (Raw === null) FailBoundary("IMcpAuthenticationOptions.clientId", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["clientId"] = ExpectString(Raw, "IMcpAuthenticationOptions.clientId");
 		}
 		return Out as unknown as IMcpAuthenticationOptions;
@@ -2725,18 +2684,18 @@ export const IAuthMetadataSourceCodec: Codec<IAuthMetadataSource> = {
 		const Fields = ExpectRecord(Wire, "IAuthMetadataSource");
 		const Known = new Set<string>(["resourceMetadataSource", "serverMetadataSource"]);
 		for (const Key of Object.keys(Fields)) {
-			if (!Known.has(Key)) Fail(`IAuthMetadataSource.${Key}`, "unknown field");
+			if (!Known.has(Key)) FailBoundary(`IAuthMetadataSource.${Key}`, "unknown field", "UnknownField");
 		}
 		const Out: Record<string, unknown> = {};
 		{
 			let Raw = Fields["resourceMetadataSource"];
-			if (Raw === undefined) Fail("IAuthMetadataSource.resourceMetadataSource", "missing required field");
+			if (Raw === undefined) FailBoundary("IAuthMetadataSource.resourceMetadataSource", "missing required field", "MissingField");
 			else if (Raw === null) Out["resourceMetadataSource"] = null;
 			else Out["resourceMetadataSource"] = ExpectJSON(Raw, "IAuthMetadataSource.resourceMetadataSource");
 		}
 		{
 			let Raw = Fields["serverMetadataSource"];
-			if (Raw === undefined) Fail("IAuthMetadataSource.serverMetadataSource", "missing required field");
+			if (Raw === undefined) FailBoundary("IAuthMetadataSource.serverMetadataSource", "missing required field", "MissingField");
 			else if (Raw === null) Out["serverMetadataSource"] = null;
 			else Out["serverMetadataSource"] = ExpectJSON(Raw, "IAuthMetadataSource.serverMetadataSource");
 		}
@@ -2761,19 +2720,19 @@ export const TelemetryConfigurationDTOCodec: Codec<TelemetryConfigurationDTO> = 
 		const Fields = ExpectRecord(Wire, "TelemetryConfigurationDTO");
 		const Known = new Set<string>(["isEnabled", "isUserControlled"]);
 		for (const Key of Object.keys(Fields)) {
-			if (!Known.has(Key)) Fail(`TelemetryConfigurationDTO.${Key}`, "unknown field");
+			if (!Known.has(Key)) FailBoundary(`TelemetryConfigurationDTO.${Key}`, "unknown field", "UnknownField");
 		}
 		const Out: Record<string, unknown> = {};
 		{
 			let Raw = Fields["isEnabled"];
-			if (Raw === undefined) Fail("TelemetryConfigurationDTO.isEnabled", "missing required field");
-			else if (Raw === null) Fail("TelemetryConfigurationDTO.isEnabled", "null is not allowed");
+			if (Raw === undefined) FailBoundary("TelemetryConfigurationDTO.isEnabled", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("TelemetryConfigurationDTO.isEnabled", "null is not allowed", "NullNotAllowed");
 			else Out["isEnabled"] = ExpectBoolean(Raw, "TelemetryConfigurationDTO.isEnabled");
 		}
 		{
 			let Raw = Fields["isUserControlled"];
-			if (Raw === undefined) Fail("TelemetryConfigurationDTO.isUserControlled", "missing required field");
-			else if (Raw === null) Fail("TelemetryConfigurationDTO.isUserControlled", "null is not allowed");
+			if (Raw === undefined) FailBoundary("TelemetryConfigurationDTO.isUserControlled", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("TelemetryConfigurationDTO.isUserControlled", "null is not allowed", "NullNotAllowed");
 			else Out["isUserControlled"] = ExpectBoolean(Raw, "TelemetryConfigurationDTO.isUserControlled");
 		}
 		return Out as unknown as TelemetryConfigurationDTO;
@@ -2799,12 +2758,12 @@ export const ITreeItemLabelCodec: Codec<ITreeItemLabel> = {
 		const Fields = ExpectRecord(Wire, "ITreeItemLabel");
 		const Known = new Set<string>(["label", "highlights"]);
 		for (const Key of Object.keys(Fields)) {
-			if (!Known.has(Key)) Fail(`ITreeItemLabel.${Key}`, "unknown field");
+			if (!Known.has(Key)) FailBoundary(`ITreeItemLabel.${Key}`, "unknown field", "UnknownField");
 		}
 		const Out: Record<string, unknown> = {};
 		{
 			let Raw = Fields["label"];
-			if (Raw === undefined) Fail("ITreeItemLabel.label", "missing required field");
+			if (Raw === undefined) FailBoundary("ITreeItemLabel.label", "missing required field", "MissingField");
 			else if (Raw === null) Out["label"] = null;
 			else Out["label"] = ExpectJSON(Raw, "ITreeItemLabel.label");
 		}
@@ -2839,18 +2798,18 @@ export const ITreeItemCheckboxStateCodec: Codec<ITreeItemCheckboxState> = {
 		const Fields = ExpectRecord(Wire, "ITreeItemCheckboxState");
 		const Known = new Set<string>(["isChecked", "tooltip", "accessibilityInformation"]);
 		for (const Key of Object.keys(Fields)) {
-			if (!Known.has(Key)) Fail(`ITreeItemCheckboxState.${Key}`, "unknown field");
+			if (!Known.has(Key)) FailBoundary(`ITreeItemCheckboxState.${Key}`, "unknown field", "UnknownField");
 		}
 		const Out: Record<string, unknown> = {};
 		{
 			let Raw = Fields["isChecked"];
-			if (Raw === undefined) Fail("ITreeItemCheckboxState.isChecked", "missing required field");
-			else if (Raw === null) Fail("ITreeItemCheckboxState.isChecked", "null is not allowed");
+			if (Raw === undefined) FailBoundary("ITreeItemCheckboxState.isChecked", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("ITreeItemCheckboxState.isChecked", "null is not allowed", "NullNotAllowed");
 			else Out["isChecked"] = ExpectBoolean(Raw, "ITreeItemCheckboxState.isChecked");
 		}
 		{
 			let Raw = Fields["tooltip"];
-			if (Raw === null) Fail("ITreeItemCheckboxState.tooltip", "null is not allowed");
+			if (Raw === null) FailBoundary("ITreeItemCheckboxState.tooltip", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["tooltip"] = ExpectString(Raw, "ITreeItemCheckboxState.tooltip");
 		}
 		{
@@ -2878,19 +2837,19 @@ export const ITreeChildrenErrorDtoCodec: Codec<ITreeChildrenErrorDto> = {
 		const Fields = ExpectRecord(Wire, "ITreeChildrenErrorDto");
 		const Known = new Set<string>(["index", "message"]);
 		for (const Key of Object.keys(Fields)) {
-			if (!Known.has(Key)) Fail(`ITreeChildrenErrorDto.${Key}`, "unknown field");
+			if (!Known.has(Key)) FailBoundary(`ITreeChildrenErrorDto.${Key}`, "unknown field", "UnknownField");
 		}
 		const Out: Record<string, unknown> = {};
 		{
 			let Raw = Fields["index"];
-			if (Raw === undefined) Fail("ITreeChildrenErrorDto.index", "missing required field");
-			else if (Raw === null) Fail("ITreeChildrenErrorDto.index", "null is not allowed");
+			if (Raw === undefined) FailBoundary("ITreeChildrenErrorDto.index", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("ITreeChildrenErrorDto.index", "null is not allowed", "NullNotAllowed");
 			else Out["index"] = ExpectNumber(Raw, "ITreeChildrenErrorDto.index");
 		}
 		{
 			let Raw = Fields["message"];
-			if (Raw === undefined) Fail("ITreeChildrenErrorDto.message", "missing required field");
-			else if (Raw === null) Fail("ITreeChildrenErrorDto.message", "null is not allowed");
+			if (Raw === undefined) FailBoundary("ITreeChildrenErrorDto.message", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("ITreeChildrenErrorDto.message", "null is not allowed", "NullNotAllowed");
 			else Out["message"] = ExpectString(Raw, "ITreeChildrenErrorDto.message");
 		}
 		return Out as unknown as ITreeChildrenErrorDto;
@@ -2916,25 +2875,25 @@ export const TreeViewOptionsDTOCodec: Codec<TreeViewOptionsDTO> = {
 		const Fields = ExpectRecord(Wire, "TreeViewOptionsDTO");
 		const Known = new Set<string>(["canSelectMany", "hasHandleDrag", "hasHandleDrop"]);
 		for (const Key of Object.keys(Fields)) {
-			if (!Known.has(Key)) Fail(`TreeViewOptionsDTO.${Key}`, "unknown field");
+			if (!Known.has(Key)) FailBoundary(`TreeViewOptionsDTO.${Key}`, "unknown field", "UnknownField");
 		}
 		const Out: Record<string, unknown> = {};
 		{
 			let Raw = Fields["canSelectMany"];
-			if (Raw === undefined) Fail("TreeViewOptionsDTO.canSelectMany", "missing required field");
-			else if (Raw === null) Fail("TreeViewOptionsDTO.canSelectMany", "null is not allowed");
+			if (Raw === undefined) FailBoundary("TreeViewOptionsDTO.canSelectMany", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("TreeViewOptionsDTO.canSelectMany", "null is not allowed", "NullNotAllowed");
 			else Out["canSelectMany"] = ExpectBoolean(Raw, "TreeViewOptionsDTO.canSelectMany");
 		}
 		{
 			let Raw = Fields["hasHandleDrag"];
-			if (Raw === undefined) Fail("TreeViewOptionsDTO.hasHandleDrag", "missing required field");
-			else if (Raw === null) Fail("TreeViewOptionsDTO.hasHandleDrag", "null is not allowed");
+			if (Raw === undefined) FailBoundary("TreeViewOptionsDTO.hasHandleDrag", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("TreeViewOptionsDTO.hasHandleDrag", "null is not allowed", "NullNotAllowed");
 			else Out["hasHandleDrag"] = ExpectBoolean(Raw, "TreeViewOptionsDTO.hasHandleDrag");
 		}
 		{
 			let Raw = Fields["hasHandleDrop"];
-			if (Raw === undefined) Fail("TreeViewOptionsDTO.hasHandleDrop", "missing required field");
-			else if (Raw === null) Fail("TreeViewOptionsDTO.hasHandleDrop", "null is not allowed");
+			if (Raw === undefined) FailBoundary("TreeViewOptionsDTO.hasHandleDrop", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("TreeViewOptionsDTO.hasHandleDrop", "null is not allowed", "NullNotAllowed");
 			else Out["hasHandleDrop"] = ExpectBoolean(Raw, "TreeViewOptionsDTO.hasHandleDrop");
 		}
 		return Out as unknown as TreeViewOptionsDTO;
@@ -2958,22 +2917,22 @@ export const OutputCreateDTOCodec: Codec<OutputCreateDTO> = {
 		const Fields = ExpectRecord(Wire, "OutputCreateDTO");
 		const Known = new Set<string>(["id", "handle", "channel", "name", "label"]);
 		for (const Key of Object.keys(Fields)) {
-			if (!Known.has(Key)) Fail(`OutputCreateDTO.${Key}`, "unknown field");
+			if (!Known.has(Key)) FailBoundary(`OutputCreateDTO.${Key}`, "unknown field", "UnknownField");
 		}
 		const Out: Record<string, unknown> = {};
 		{
 			let Raw = Fields["id"];
 			if (Raw === undefined) Raw = Fields["handle"];
 			if (Raw === undefined) Raw = Fields["channel"];
-			if (Raw === undefined) Fail("OutputCreateDTO.id", "missing required field");
-			else if (Raw === null) Fail("OutputCreateDTO.id", "null is not allowed");
+			if (Raw === undefined) FailBoundary("OutputCreateDTO.id", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("OutputCreateDTO.id", "null is not allowed", "NullNotAllowed");
 			else Out["id"] = ExpectString(Raw, "OutputCreateDTO.id");
 		}
 		{
 			let Raw = Fields["name"];
 			if (Raw === undefined) Raw = Fields["label"];
-			if (Raw === undefined) Fail("OutputCreateDTO.name", "missing required field");
-			else if (Raw === null) Fail("OutputCreateDTO.name", "null is not allowed");
+			if (Raw === undefined) FailBoundary("OutputCreateDTO.name", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("OutputCreateDTO.name", "null is not allowed", "NullNotAllowed");
 			else Out["name"] = ExpectString(Raw, "OutputCreateDTO.name");
 		}
 		return Out as unknown as OutputCreateDTO;
@@ -2997,22 +2956,22 @@ export const OutputAppendDTOCodec: Codec<OutputAppendDTO> = {
 		const Fields = ExpectRecord(Wire, "OutputAppendDTO");
 		const Known = new Set<string>(["channel", "name", "handle", "value", "text"]);
 		for (const Key of Object.keys(Fields)) {
-			if (!Known.has(Key)) Fail(`OutputAppendDTO.${Key}`, "unknown field");
+			if (!Known.has(Key)) FailBoundary(`OutputAppendDTO.${Key}`, "unknown field", "UnknownField");
 		}
 		const Out: Record<string, unknown> = {};
 		{
 			let Raw = Fields["channel"];
 			if (Raw === undefined) Raw = Fields["name"];
 			if (Raw === undefined) Raw = Fields["handle"];
-			if (Raw === undefined) Fail("OutputAppendDTO.channel", "missing required field");
-			else if (Raw === null) Fail("OutputAppendDTO.channel", "null is not allowed");
+			if (Raw === undefined) FailBoundary("OutputAppendDTO.channel", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("OutputAppendDTO.channel", "null is not allowed", "NullNotAllowed");
 			else Out["channel"] = ExpectString(Raw, "OutputAppendDTO.channel");
 		}
 		{
 			let Raw = Fields["value"];
 			if (Raw === undefined) Raw = Fields["text"];
-			if (Raw === undefined) Fail("OutputAppendDTO.value", "missing required field");
-			else if (Raw === null) Fail("OutputAppendDTO.value", "null is not allowed");
+			if (Raw === undefined) FailBoundary("OutputAppendDTO.value", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("OutputAppendDTO.value", "null is not allowed", "NullNotAllowed");
 			else Out["value"] = ExpectString(Raw, "OutputAppendDTO.value");
 		}
 		return Out as unknown as OutputAppendDTO;
@@ -3036,22 +2995,22 @@ export const OutputReplaceDTOCodec: Codec<OutputReplaceDTO> = {
 		const Fields = ExpectRecord(Wire, "OutputReplaceDTO");
 		const Known = new Set<string>(["channel", "name", "handle", "value", "text"]);
 		for (const Key of Object.keys(Fields)) {
-			if (!Known.has(Key)) Fail(`OutputReplaceDTO.${Key}`, "unknown field");
+			if (!Known.has(Key)) FailBoundary(`OutputReplaceDTO.${Key}`, "unknown field", "UnknownField");
 		}
 		const Out: Record<string, unknown> = {};
 		{
 			let Raw = Fields["channel"];
 			if (Raw === undefined) Raw = Fields["name"];
 			if (Raw === undefined) Raw = Fields["handle"];
-			if (Raw === undefined) Fail("OutputReplaceDTO.channel", "missing required field");
-			else if (Raw === null) Fail("OutputReplaceDTO.channel", "null is not allowed");
+			if (Raw === undefined) FailBoundary("OutputReplaceDTO.channel", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("OutputReplaceDTO.channel", "null is not allowed", "NullNotAllowed");
 			else Out["channel"] = ExpectString(Raw, "OutputReplaceDTO.channel");
 		}
 		{
 			let Raw = Fields["value"];
 			if (Raw === undefined) Raw = Fields["text"];
-			if (Raw === undefined) Fail("OutputReplaceDTO.value", "missing required field");
-			else if (Raw === null) Fail("OutputReplaceDTO.value", "null is not allowed");
+			if (Raw === undefined) FailBoundary("OutputReplaceDTO.value", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("OutputReplaceDTO.value", "null is not allowed", "NullNotAllowed");
 			else Out["value"] = ExpectString(Raw, "OutputReplaceDTO.value");
 		}
 		return Out as unknown as OutputReplaceDTO;
@@ -3073,15 +3032,15 @@ export const OutputClearDTOCodec: Codec<OutputClearDTO> = {
 		const Fields = ExpectRecord(Wire, "OutputClearDTO");
 		const Known = new Set<string>(["channel", "name", "handle"]);
 		for (const Key of Object.keys(Fields)) {
-			if (!Known.has(Key)) Fail(`OutputClearDTO.${Key}`, "unknown field");
+			if (!Known.has(Key)) FailBoundary(`OutputClearDTO.${Key}`, "unknown field", "UnknownField");
 		}
 		const Out: Record<string, unknown> = {};
 		{
 			let Raw = Fields["channel"];
 			if (Raw === undefined) Raw = Fields["name"];
 			if (Raw === undefined) Raw = Fields["handle"];
-			if (Raw === undefined) Fail("OutputClearDTO.channel", "missing required field");
-			else if (Raw === null) Fail("OutputClearDTO.channel", "null is not allowed");
+			if (Raw === undefined) FailBoundary("OutputClearDTO.channel", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("OutputClearDTO.channel", "null is not allowed", "NullNotAllowed");
 			else Out["channel"] = ExpectString(Raw, "OutputClearDTO.channel");
 		}
 		return Out as unknown as OutputClearDTO;
@@ -3111,7 +3070,7 @@ export const OutputShowDTOCodec: Codec<OutputShowDTO> = {
 		const Fields = ExpectRecord(Wire, "OutputShowDTO");
 		const Known = new Set<string>(["channel", "name", "handle", "id", "preserveFocus", "visible"]);
 		for (const Key of Object.keys(Fields)) {
-			if (!Known.has(Key)) Fail(`OutputShowDTO.${Key}`, "unknown field");
+			if (!Known.has(Key)) FailBoundary(`OutputShowDTO.${Key}`, "unknown field", "UnknownField");
 		}
 		const Out: Record<string, unknown> = {};
 		{
@@ -3119,18 +3078,18 @@ export const OutputShowDTOCodec: Codec<OutputShowDTO> = {
 			if (Raw === undefined) Raw = Fields["name"];
 			if (Raw === undefined) Raw = Fields["handle"];
 			if (Raw === undefined) Raw = Fields["id"];
-			if (Raw === undefined) Fail("OutputShowDTO.channel", "missing required field");
-			else if (Raw === null) Fail("OutputShowDTO.channel", "null is not allowed");
+			if (Raw === undefined) FailBoundary("OutputShowDTO.channel", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("OutputShowDTO.channel", "null is not allowed", "NullNotAllowed");
 			else Out["channel"] = ExpectString(Raw, "OutputShowDTO.channel");
 		}
 		{
 			let Raw = Fields["preserveFocus"];
-			if (Raw === null) Fail("OutputShowDTO.preserveFocus", "null is not allowed");
+			if (Raw === null) FailBoundary("OutputShowDTO.preserveFocus", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["preserveFocus"] = ExpectBoolean(Raw, "OutputShowDTO.preserveFocus");
 		}
 		{
 			let Raw = Fields["visible"];
-			if (Raw === null) Fail("OutputShowDTO.visible", "null is not allowed");
+			if (Raw === null) FailBoundary("OutputShowDTO.visible", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["visible"] = ExpectBoolean(Raw, "OutputShowDTO.visible");
 		}
 		return Out as unknown as OutputShowDTO;
@@ -3152,15 +3111,15 @@ export const OutputHideDTOCodec: Codec<OutputHideDTO> = {
 		const Fields = ExpectRecord(Wire, "OutputHideDTO");
 		const Known = new Set<string>(["channel", "name", "handle"]);
 		for (const Key of Object.keys(Fields)) {
-			if (!Known.has(Key)) Fail(`OutputHideDTO.${Key}`, "unknown field");
+			if (!Known.has(Key)) FailBoundary(`OutputHideDTO.${Key}`, "unknown field", "UnknownField");
 		}
 		const Out: Record<string, unknown> = {};
 		{
 			let Raw = Fields["channel"];
 			if (Raw === undefined) Raw = Fields["name"];
 			if (Raw === undefined) Raw = Fields["handle"];
-			if (Raw === undefined) Fail("OutputHideDTO.channel", "missing required field");
-			else if (Raw === null) Fail("OutputHideDTO.channel", "null is not allowed");
+			if (Raw === undefined) FailBoundary("OutputHideDTO.channel", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("OutputHideDTO.channel", "null is not allowed", "NullNotAllowed");
 			else Out["channel"] = ExpectString(Raw, "OutputHideDTO.channel");
 		}
 		return Out as unknown as OutputHideDTO;
@@ -3182,15 +3141,15 @@ export const OutputDisposeDTOCodec: Codec<OutputDisposeDTO> = {
 		const Fields = ExpectRecord(Wire, "OutputDisposeDTO");
 		const Known = new Set<string>(["channel", "name", "handle"]);
 		for (const Key of Object.keys(Fields)) {
-			if (!Known.has(Key)) Fail(`OutputDisposeDTO.${Key}`, "unknown field");
+			if (!Known.has(Key)) FailBoundary(`OutputDisposeDTO.${Key}`, "unknown field", "UnknownField");
 		}
 		const Out: Record<string, unknown> = {};
 		{
 			let Raw = Fields["channel"];
 			if (Raw === undefined) Raw = Fields["name"];
 			if (Raw === undefined) Raw = Fields["handle"];
-			if (Raw === undefined) Fail("OutputDisposeDTO.channel", "missing required field");
-			else if (Raw === null) Fail("OutputDisposeDTO.channel", "null is not allowed");
+			if (Raw === undefined) FailBoundary("OutputDisposeDTO.channel", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("OutputDisposeDTO.channel", "null is not allowed", "NullNotAllowed");
 			else Out["channel"] = ExpectString(Raw, "OutputDisposeDTO.channel");
 		}
 		return Out as unknown as OutputDisposeDTO;
@@ -3230,7 +3189,7 @@ export const ITextEditorConfigurationUpdateCodec: Codec<ITextEditorConfiguration
 		const Fields = ExpectRecord(Wire, "ITextEditorConfigurationUpdate");
 		const Known = new Set<string>(["tabSize", "indentSize", "insertSpaces", "cursorStyle", "lineNumbers"]);
 		for (const Key of Object.keys(Fields)) {
-			if (!Known.has(Key)) Fail(`ITextEditorConfigurationUpdate.${Key}`, "unknown field");
+			if (!Known.has(Key)) FailBoundary(`ITextEditorConfigurationUpdate.${Key}`, "unknown field", "UnknownField");
 		}
 		const Out: Record<string, unknown> = {};
 		{
@@ -3282,42 +3241,42 @@ export const IResolvedTextEditorConfigurationCodec: Codec<IResolvedTextEditorCon
 		const Fields = ExpectRecord(Wire, "IResolvedTextEditorConfiguration");
 		const Known = new Set<string>(["tabSize", "indentSize", "originalIndentSize", "insertSpaces", "cursorStyle", "lineNumbers"]);
 		for (const Key of Object.keys(Fields)) {
-			if (!Known.has(Key)) Fail(`IResolvedTextEditorConfiguration.${Key}`, "unknown field");
+			if (!Known.has(Key)) FailBoundary(`IResolvedTextEditorConfiguration.${Key}`, "unknown field", "UnknownField");
 		}
 		const Out: Record<string, unknown> = {};
 		{
 			let Raw = Fields["tabSize"];
-			if (Raw === undefined) Fail("IResolvedTextEditorConfiguration.tabSize", "missing required field");
-			else if (Raw === null) Fail("IResolvedTextEditorConfiguration.tabSize", "null is not allowed");
+			if (Raw === undefined) FailBoundary("IResolvedTextEditorConfiguration.tabSize", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("IResolvedTextEditorConfiguration.tabSize", "null is not allowed", "NullNotAllowed");
 			else Out["tabSize"] = ExpectNumber(Raw, "IResolvedTextEditorConfiguration.tabSize");
 		}
 		{
 			let Raw = Fields["indentSize"];
-			if (Raw === undefined) Fail("IResolvedTextEditorConfiguration.indentSize", "missing required field");
-			else if (Raw === null) Fail("IResolvedTextEditorConfiguration.indentSize", "null is not allowed");
+			if (Raw === undefined) FailBoundary("IResolvedTextEditorConfiguration.indentSize", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("IResolvedTextEditorConfiguration.indentSize", "null is not allowed", "NullNotAllowed");
 			else Out["indentSize"] = ExpectNumber(Raw, "IResolvedTextEditorConfiguration.indentSize");
 		}
 		{
 			let Raw = Fields["originalIndentSize"];
-			if (Raw === undefined) Fail("IResolvedTextEditorConfiguration.originalIndentSize", "missing required field");
+			if (Raw === undefined) FailBoundary("IResolvedTextEditorConfiguration.originalIndentSize", "missing required field", "MissingField");
 			else if (Raw === null) Out["originalIndentSize"] = null;
 			else Out["originalIndentSize"] = ExpectJSON(Raw, "IResolvedTextEditorConfiguration.originalIndentSize");
 		}
 		{
 			let Raw = Fields["insertSpaces"];
-			if (Raw === undefined) Fail("IResolvedTextEditorConfiguration.insertSpaces", "missing required field");
-			else if (Raw === null) Fail("IResolvedTextEditorConfiguration.insertSpaces", "null is not allowed");
+			if (Raw === undefined) FailBoundary("IResolvedTextEditorConfiguration.insertSpaces", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("IResolvedTextEditorConfiguration.insertSpaces", "null is not allowed", "NullNotAllowed");
 			else Out["insertSpaces"] = ExpectBoolean(Raw, "IResolvedTextEditorConfiguration.insertSpaces");
 		}
 		{
 			let Raw = Fields["cursorStyle"];
-			if (Raw === undefined) Fail("IResolvedTextEditorConfiguration.cursorStyle", "missing required field");
+			if (Raw === undefined) FailBoundary("IResolvedTextEditorConfiguration.cursorStyle", "missing required field", "MissingField");
 			else if (Raw === null) Out["cursorStyle"] = null;
 			else Out["cursorStyle"] = ExpectJSON(Raw, "IResolvedTextEditorConfiguration.cursorStyle");
 		}
 		{
 			let Raw = Fields["lineNumbers"];
-			if (Raw === undefined) Fail("IResolvedTextEditorConfiguration.lineNumbers", "missing required field");
+			if (Raw === undefined) FailBoundary("IResolvedTextEditorConfiguration.lineNumbers", "missing required field", "MissingField");
 			else if (Raw === null) Out["lineNumbers"] = null;
 			else Out["lineNumbers"] = ExpectJSON(Raw, "IResolvedTextEditorConfiguration.lineNumbers");
 		}
@@ -3342,19 +3301,19 @@ export const IWorkspaceFolderLocationDtoCodec: Codec<IWorkspaceFolderLocationDto
 		const Fields = ExpectRecord(Wire, "IWorkspaceFolderLocationDto");
 		const Known = new Set<string>(["uri", "name"]);
 		for (const Key of Object.keys(Fields)) {
-			if (!Known.has(Key)) Fail(`IWorkspaceFolderLocationDto.${Key}`, "unknown field");
+			if (!Known.has(Key)) FailBoundary(`IWorkspaceFolderLocationDto.${Key}`, "unknown field", "UnknownField");
 		}
 		const Out: Record<string, unknown> = {};
 		{
 			let Raw = Fields["uri"];
-			if (Raw === undefined) Fail("IWorkspaceFolderLocationDto.uri", "missing required field");
+			if (Raw === undefined) FailBoundary("IWorkspaceFolderLocationDto.uri", "missing required field", "MissingField");
 			else if (Raw === null) Out["uri"] = null;
 			else Out["uri"] = ExpectJSON(Raw, "IWorkspaceFolderLocationDto.uri");
 		}
 		{
 			let Raw = Fields["name"];
-			if (Raw === undefined) Fail("IWorkspaceFolderLocationDto.name", "missing required field");
-			else if (Raw === null) Fail("IWorkspaceFolderLocationDto.name", "null is not allowed");
+			if (Raw === undefined) FailBoundary("IWorkspaceFolderLocationDto.name", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("IWorkspaceFolderLocationDto.name", "null is not allowed", "NullNotAllowed");
 			else Out["name"] = ExpectString(Raw, "IWorkspaceFolderLocationDto.name");
 		}
 		return Out as unknown as IWorkspaceFolderLocationDto;
@@ -3378,19 +3337,19 @@ export const IWorkspaceFolderLocationsDtoCodec: Codec<IWorkspaceFolderLocationsD
 		const Fields = ExpectRecord(Wire, "IWorkspaceFolderLocationsDto");
 		const Known = new Set<string>(["folder", "locations"]);
 		for (const Key of Object.keys(Fields)) {
-			if (!Known.has(Key)) Fail(`IWorkspaceFolderLocationsDto.${Key}`, "unknown field");
+			if (!Known.has(Key)) FailBoundary(`IWorkspaceFolderLocationsDto.${Key}`, "unknown field", "UnknownField");
 		}
 		const Out: Record<string, unknown> = {};
 		{
 			let Raw = Fields["folder"];
-			if (Raw === undefined) Fail("IWorkspaceFolderLocationsDto.folder", "missing required field");
+			if (Raw === undefined) FailBoundary("IWorkspaceFolderLocationsDto.folder", "missing required field", "MissingField");
 			else if (Raw === null) Out["folder"] = null;
 			else Out["folder"] = ExpectJSON(Raw, "IWorkspaceFolderLocationsDto.folder");
 		}
 		{
 			let Raw = Fields["locations"];
-			if (Raw === undefined) Fail("IWorkspaceFolderLocationsDto.locations", "missing required field");
-			else if (Raw === null) Fail("IWorkspaceFolderLocationsDto.locations", "null is not allowed");
+			if (Raw === undefined) FailBoundary("IWorkspaceFolderLocationsDto.locations", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("IWorkspaceFolderLocationsDto.locations", "null is not allowed", "NullNotAllowed");
 			else Out["locations"] = ExpectArray(Raw, "IWorkspaceFolderLocationsDto.locations").map((Item, Index) => IWorkspaceFolderLocationDtoCodec.decode(Item));
 		}
 		return Out as unknown as IWorkspaceFolderLocationsDto;
@@ -3422,24 +3381,24 @@ export const IWorkspaceEditEntryMetadataDtoCodec: Codec<IWorkspaceEditEntryMetad
 		const Fields = ExpectRecord(Wire, "IWorkspaceEditEntryMetadataDto");
 		const Known = new Set<string>(["needsConfirmation", "label", "description", "iconPath"]);
 		for (const Key of Object.keys(Fields)) {
-			if (!Known.has(Key)) Fail(`IWorkspaceEditEntryMetadataDto.${Key}`, "unknown field");
+			if (!Known.has(Key)) FailBoundary(`IWorkspaceEditEntryMetadataDto.${Key}`, "unknown field", "UnknownField");
 		}
 		const Out: Record<string, unknown> = {};
 		{
 			let Raw = Fields["needsConfirmation"];
-			if (Raw === undefined) Fail("IWorkspaceEditEntryMetadataDto.needsConfirmation", "missing required field");
-			else if (Raw === null) Fail("IWorkspaceEditEntryMetadataDto.needsConfirmation", "null is not allowed");
+			if (Raw === undefined) FailBoundary("IWorkspaceEditEntryMetadataDto.needsConfirmation", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("IWorkspaceEditEntryMetadataDto.needsConfirmation", "null is not allowed", "NullNotAllowed");
 			else Out["needsConfirmation"] = ExpectBoolean(Raw, "IWorkspaceEditEntryMetadataDto.needsConfirmation");
 		}
 		{
 			let Raw = Fields["label"];
-			if (Raw === undefined) Fail("IWorkspaceEditEntryMetadataDto.label", "missing required field");
-			else if (Raw === null) Fail("IWorkspaceEditEntryMetadataDto.label", "null is not allowed");
+			if (Raw === undefined) FailBoundary("IWorkspaceEditEntryMetadataDto.label", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("IWorkspaceEditEntryMetadataDto.label", "null is not allowed", "NullNotAllowed");
 			else Out["label"] = ExpectString(Raw, "IWorkspaceEditEntryMetadataDto.label");
 		}
 		{
 			let Raw = Fields["description"];
-			if (Raw === null) Fail("IWorkspaceEditEntryMetadataDto.description", "null is not allowed");
+			if (Raw === null) FailBoundary("IWorkspaceEditEntryMetadataDto.description", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["description"] = ExpectString(Raw, "IWorkspaceEditEntryMetadataDto.description");
 		}
 		{
@@ -3477,12 +3436,12 @@ export const IChatDebugEventCommonDtoCodec: Codec<IChatDebugEventCommonDto> = {
 		const Fields = ExpectRecord(Wire, "IChatDebugEventCommonDto");
 		const Known = new Set<string>(["id", "sessionResource", "created", "parentEventId"]);
 		for (const Key of Object.keys(Fields)) {
-			if (!Known.has(Key)) Fail(`IChatDebugEventCommonDto.${Key}`, "unknown field");
+			if (!Known.has(Key)) FailBoundary(`IChatDebugEventCommonDto.${Key}`, "unknown field", "UnknownField");
 		}
 		const Out: Record<string, unknown> = {};
 		{
 			let Raw = Fields["id"];
-			if (Raw === null) Fail("IChatDebugEventCommonDto.id", "null is not allowed");
+			if (Raw === null) FailBoundary("IChatDebugEventCommonDto.id", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["id"] = ExpectString(Raw, "IChatDebugEventCommonDto.id");
 		}
 		{
@@ -3491,13 +3450,13 @@ export const IChatDebugEventCommonDtoCodec: Codec<IChatDebugEventCommonDto> = {
 		}
 		{
 			let Raw = Fields["created"];
-			if (Raw === undefined) Fail("IChatDebugEventCommonDto.created", "missing required field");
-			else if (Raw === null) Fail("IChatDebugEventCommonDto.created", "null is not allowed");
+			if (Raw === undefined) FailBoundary("IChatDebugEventCommonDto.created", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("IChatDebugEventCommonDto.created", "null is not allowed", "NullNotAllowed");
 			else Out["created"] = ExpectNumber(Raw, "IChatDebugEventCommonDto.created");
 		}
 		{
 			let Raw = Fields["parentEventId"];
-			if (Raw === null) Fail("IChatDebugEventCommonDto.parentEventId", "null is not allowed");
+			if (Raw === null) FailBoundary("IChatDebugEventCommonDto.parentEventId", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["parentEventId"] = ExpectString(Raw, "IChatDebugEventCommonDto.parentEventId");
 		}
 		return Out as unknown as IChatDebugEventCommonDto;
@@ -3521,19 +3480,19 @@ export const IChatDebugMessageSectionDtoCodec: Codec<IChatDebugMessageSectionDto
 		const Fields = ExpectRecord(Wire, "IChatDebugMessageSectionDto");
 		const Known = new Set<string>(["name", "content"]);
 		for (const Key of Object.keys(Fields)) {
-			if (!Known.has(Key)) Fail(`IChatDebugMessageSectionDto.${Key}`, "unknown field");
+			if (!Known.has(Key)) FailBoundary(`IChatDebugMessageSectionDto.${Key}`, "unknown field", "UnknownField");
 		}
 		const Out: Record<string, unknown> = {};
 		{
 			let Raw = Fields["name"];
-			if (Raw === undefined) Fail("IChatDebugMessageSectionDto.name", "missing required field");
-			else if (Raw === null) Fail("IChatDebugMessageSectionDto.name", "null is not allowed");
+			if (Raw === undefined) FailBoundary("IChatDebugMessageSectionDto.name", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("IChatDebugMessageSectionDto.name", "null is not allowed", "NullNotAllowed");
 			else Out["name"] = ExpectString(Raw, "IChatDebugMessageSectionDto.name");
 		}
 		{
 			let Raw = Fields["content"];
-			if (Raw === undefined) Fail("IChatDebugMessageSectionDto.content", "missing required field");
-			else if (Raw === null) Fail("IChatDebugMessageSectionDto.content", "null is not allowed");
+			if (Raw === undefined) FailBoundary("IChatDebugMessageSectionDto.content", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("IChatDebugMessageSectionDto.content", "null is not allowed", "NullNotAllowed");
 			else Out["content"] = ExpectString(Raw, "IChatDebugMessageSectionDto.content");
 		}
 		return Out as unknown as IChatDebugMessageSectionDto;
@@ -3569,27 +3528,27 @@ export const ILanguageModelChatSelectorDtoCodec: Codec<ILanguageModelChatSelecto
 		const Fields = ExpectRecord(Wire, "ILanguageModelChatSelectorDto");
 		const Known = new Set<string>(["vendor", "family", "version", "id"]);
 		for (const Key of Object.keys(Fields)) {
-			if (!Known.has(Key)) Fail(`ILanguageModelChatSelectorDto.${Key}`, "unknown field");
+			if (!Known.has(Key)) FailBoundary(`ILanguageModelChatSelectorDto.${Key}`, "unknown field", "UnknownField");
 		}
 		const Out: Record<string, unknown> = {};
 		{
 			let Raw = Fields["vendor"];
-			if (Raw === null) Fail("ILanguageModelChatSelectorDto.vendor", "null is not allowed");
+			if (Raw === null) FailBoundary("ILanguageModelChatSelectorDto.vendor", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["vendor"] = ExpectString(Raw, "ILanguageModelChatSelectorDto.vendor");
 		}
 		{
 			let Raw = Fields["family"];
-			if (Raw === null) Fail("ILanguageModelChatSelectorDto.family", "null is not allowed");
+			if (Raw === null) FailBoundary("ILanguageModelChatSelectorDto.family", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["family"] = ExpectString(Raw, "ILanguageModelChatSelectorDto.family");
 		}
 		{
 			let Raw = Fields["version"];
-			if (Raw === null) Fail("ILanguageModelChatSelectorDto.version", "null is not allowed");
+			if (Raw === null) FailBoundary("ILanguageModelChatSelectorDto.version", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["version"] = ExpectString(Raw, "ILanguageModelChatSelectorDto.version");
 		}
 		{
 			let Raw = Fields["id"];
-			if (Raw === null) Fail("ILanguageModelChatSelectorDto.id", "null is not allowed");
+			if (Raw === null) FailBoundary("ILanguageModelChatSelectorDto.id", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["id"] = ExpectString(Raw, "ILanguageModelChatSelectorDto.id");
 		}
 		return Out as unknown as ILanguageModelChatSelectorDto;
@@ -3633,44 +3592,44 @@ export const IQuotaSnapshotDtoCodec: Codec<IQuotaSnapshotDto> = {
 		const Fields = ExpectRecord(Wire, "IQuotaSnapshotDto");
 		const Known = new Set<string>(["percentRemaining", "unlimited", "hasQuota", "resetAt", "usageBasedBilling", "entitlement", "quotaRemaining"]);
 		for (const Key of Object.keys(Fields)) {
-			if (!Known.has(Key)) Fail(`IQuotaSnapshotDto.${Key}`, "unknown field");
+			if (!Known.has(Key)) FailBoundary(`IQuotaSnapshotDto.${Key}`, "unknown field", "UnknownField");
 		}
 		const Out: Record<string, unknown> = {};
 		{
 			let Raw = Fields["percentRemaining"];
-			if (Raw === undefined) Fail("IQuotaSnapshotDto.percentRemaining", "missing required field");
-			else if (Raw === null) Fail("IQuotaSnapshotDto.percentRemaining", "null is not allowed");
+			if (Raw === undefined) FailBoundary("IQuotaSnapshotDto.percentRemaining", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("IQuotaSnapshotDto.percentRemaining", "null is not allowed", "NullNotAllowed");
 			else Out["percentRemaining"] = ExpectNumber(Raw, "IQuotaSnapshotDto.percentRemaining");
 		}
 		{
 			let Raw = Fields["unlimited"];
-			if (Raw === undefined) Fail("IQuotaSnapshotDto.unlimited", "missing required field");
-			else if (Raw === null) Fail("IQuotaSnapshotDto.unlimited", "null is not allowed");
+			if (Raw === undefined) FailBoundary("IQuotaSnapshotDto.unlimited", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("IQuotaSnapshotDto.unlimited", "null is not allowed", "NullNotAllowed");
 			else Out["unlimited"] = ExpectBoolean(Raw, "IQuotaSnapshotDto.unlimited");
 		}
 		{
 			let Raw = Fields["hasQuota"];
-			if (Raw === null) Fail("IQuotaSnapshotDto.hasQuota", "null is not allowed");
+			if (Raw === null) FailBoundary("IQuotaSnapshotDto.hasQuota", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["hasQuota"] = ExpectBoolean(Raw, "IQuotaSnapshotDto.hasQuota");
 		}
 		{
 			let Raw = Fields["resetAt"];
-			if (Raw === null) Fail("IQuotaSnapshotDto.resetAt", "null is not allowed");
+			if (Raw === null) FailBoundary("IQuotaSnapshotDto.resetAt", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["resetAt"] = ExpectNumber(Raw, "IQuotaSnapshotDto.resetAt");
 		}
 		{
 			let Raw = Fields["usageBasedBilling"];
-			if (Raw === null) Fail("IQuotaSnapshotDto.usageBasedBilling", "null is not allowed");
+			if (Raw === null) FailBoundary("IQuotaSnapshotDto.usageBasedBilling", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["usageBasedBilling"] = ExpectBoolean(Raw, "IQuotaSnapshotDto.usageBasedBilling");
 		}
 		{
 			let Raw = Fields["entitlement"];
-			if (Raw === null) Fail("IQuotaSnapshotDto.entitlement", "null is not allowed");
+			if (Raw === null) FailBoundary("IQuotaSnapshotDto.entitlement", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["entitlement"] = ExpectNumber(Raw, "IQuotaSnapshotDto.entitlement");
 		}
 		{
 			let Raw = Fields["quotaRemaining"];
-			if (Raw === null) Fail("IQuotaSnapshotDto.quotaRemaining", "null is not allowed");
+			if (Raw === null) FailBoundary("IQuotaSnapshotDto.quotaRemaining", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["quotaRemaining"] = ExpectNumber(Raw, "IQuotaSnapshotDto.quotaRemaining");
 		}
 		return Out as unknown as IQuotaSnapshotDto;
@@ -3698,24 +3657,24 @@ export const IRateLimitSnapshotDtoCodec: Codec<IRateLimitSnapshotDto> = {
 		const Fields = ExpectRecord(Wire, "IRateLimitSnapshotDto");
 		const Known = new Set<string>(["percentRemaining", "unlimited", "resetDate"]);
 		for (const Key of Object.keys(Fields)) {
-			if (!Known.has(Key)) Fail(`IRateLimitSnapshotDto.${Key}`, "unknown field");
+			if (!Known.has(Key)) FailBoundary(`IRateLimitSnapshotDto.${Key}`, "unknown field", "UnknownField");
 		}
 		const Out: Record<string, unknown> = {};
 		{
 			let Raw = Fields["percentRemaining"];
-			if (Raw === undefined) Fail("IRateLimitSnapshotDto.percentRemaining", "missing required field");
-			else if (Raw === null) Fail("IRateLimitSnapshotDto.percentRemaining", "null is not allowed");
+			if (Raw === undefined) FailBoundary("IRateLimitSnapshotDto.percentRemaining", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("IRateLimitSnapshotDto.percentRemaining", "null is not allowed", "NullNotAllowed");
 			else Out["percentRemaining"] = ExpectNumber(Raw, "IRateLimitSnapshotDto.percentRemaining");
 		}
 		{
 			let Raw = Fields["unlimited"];
-			if (Raw === undefined) Fail("IRateLimitSnapshotDto.unlimited", "missing required field");
-			else if (Raw === null) Fail("IRateLimitSnapshotDto.unlimited", "null is not allowed");
+			if (Raw === undefined) FailBoundary("IRateLimitSnapshotDto.unlimited", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("IRateLimitSnapshotDto.unlimited", "null is not allowed", "NullNotAllowed");
 			else Out["unlimited"] = ExpectBoolean(Raw, "IRateLimitSnapshotDto.unlimited");
 		}
 		{
 			let Raw = Fields["resetDate"];
-			if (Raw === null) Fail("IRateLimitSnapshotDto.resetDate", "null is not allowed");
+			if (Raw === null) FailBoundary("IRateLimitSnapshotDto.resetDate", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["resetDate"] = ExpectString(Raw, "IRateLimitSnapshotDto.resetDate");
 		}
 		return Out as unknown as IRateLimitSnapshotDto;
@@ -3755,48 +3714,48 @@ export const IChatSessionDtoCodec: Codec<IChatSessionDto> = {
 		const Fields = ExpectRecord(Wire, "IChatSessionDto");
 		const Known = new Set<string>(["resource", "title", "history", "hasActiveResponseCallback", "hasRequestHandler", "hasForkHandler", "supportsInterruption", "options"]);
 		for (const Key of Object.keys(Fields)) {
-			if (!Known.has(Key)) Fail(`IChatSessionDto.${Key}`, "unknown field");
+			if (!Known.has(Key)) FailBoundary(`IChatSessionDto.${Key}`, "unknown field", "UnknownField");
 		}
 		const Out: Record<string, unknown> = {};
 		{
 			let Raw = Fields["resource"];
-			if (Raw === undefined) Fail("IChatSessionDto.resource", "missing required field");
+			if (Raw === undefined) FailBoundary("IChatSessionDto.resource", "missing required field", "MissingField");
 			else if (Raw === null) Out["resource"] = null;
 			else Out["resource"] = ExpectJSON(Raw, "IChatSessionDto.resource");
 		}
 		{
 			let Raw = Fields["title"];
-			if (Raw === null) Fail("IChatSessionDto.title", "null is not allowed");
+			if (Raw === null) FailBoundary("IChatSessionDto.title", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["title"] = ExpectString(Raw, "IChatSessionDto.title");
 		}
 		{
 			let Raw = Fields["history"];
-			if (Raw === undefined) Fail("IChatSessionDto.history", "missing required field");
+			if (Raw === undefined) FailBoundary("IChatSessionDto.history", "missing required field", "MissingField");
 			else if (Raw === null) Out["history"] = null;
 			else Out["history"] = ExpectJSON(Raw, "IChatSessionDto.history");
 		}
 		{
 			let Raw = Fields["hasActiveResponseCallback"];
-			if (Raw === undefined) Fail("IChatSessionDto.hasActiveResponseCallback", "missing required field");
-			else if (Raw === null) Fail("IChatSessionDto.hasActiveResponseCallback", "null is not allowed");
+			if (Raw === undefined) FailBoundary("IChatSessionDto.hasActiveResponseCallback", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("IChatSessionDto.hasActiveResponseCallback", "null is not allowed", "NullNotAllowed");
 			else Out["hasActiveResponseCallback"] = ExpectBoolean(Raw, "IChatSessionDto.hasActiveResponseCallback");
 		}
 		{
 			let Raw = Fields["hasRequestHandler"];
-			if (Raw === undefined) Fail("IChatSessionDto.hasRequestHandler", "missing required field");
-			else if (Raw === null) Fail("IChatSessionDto.hasRequestHandler", "null is not allowed");
+			if (Raw === undefined) FailBoundary("IChatSessionDto.hasRequestHandler", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("IChatSessionDto.hasRequestHandler", "null is not allowed", "NullNotAllowed");
 			else Out["hasRequestHandler"] = ExpectBoolean(Raw, "IChatSessionDto.hasRequestHandler");
 		}
 		{
 			let Raw = Fields["hasForkHandler"];
-			if (Raw === undefined) Fail("IChatSessionDto.hasForkHandler", "missing required field");
-			else if (Raw === null) Fail("IChatSessionDto.hasForkHandler", "null is not allowed");
+			if (Raw === undefined) FailBoundary("IChatSessionDto.hasForkHandler", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("IChatSessionDto.hasForkHandler", "null is not allowed", "NullNotAllowed");
 			else Out["hasForkHandler"] = ExpectBoolean(Raw, "IChatSessionDto.hasForkHandler");
 		}
 		{
 			let Raw = Fields["supportsInterruption"];
-			if (Raw === undefined) Fail("IChatSessionDto.supportsInterruption", "missing required field");
-			else if (Raw === null) Fail("IChatSessionDto.supportsInterruption", "null is not allowed");
+			if (Raw === undefined) FailBoundary("IChatSessionDto.supportsInterruption", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("IChatSessionDto.supportsInterruption", "null is not allowed", "NullNotAllowed");
 			else Out["supportsInterruption"] = ExpectBoolean(Raw, "IChatSessionDto.supportsInterruption");
 		}
 		{
@@ -3830,18 +3789,18 @@ export const IChatNewSessionRequestDtoCodec: Codec<IChatNewSessionRequestDto> = 
 		const Fields = ExpectRecord(Wire, "IChatNewSessionRequestDto");
 		const Known = new Set<string>(["prompt", "command", "initialSessionOptions"]);
 		for (const Key of Object.keys(Fields)) {
-			if (!Known.has(Key)) Fail(`IChatNewSessionRequestDto.${Key}`, "unknown field");
+			if (!Known.has(Key)) FailBoundary(`IChatNewSessionRequestDto.${Key}`, "unknown field", "UnknownField");
 		}
 		const Out: Record<string, unknown> = {};
 		{
 			let Raw = Fields["prompt"];
-			if (Raw === undefined) Fail("IChatNewSessionRequestDto.prompt", "missing required field");
-			else if (Raw === null) Fail("IChatNewSessionRequestDto.prompt", "null is not allowed");
+			if (Raw === undefined) FailBoundary("IChatNewSessionRequestDto.prompt", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("IChatNewSessionRequestDto.prompt", "null is not allowed", "NullNotAllowed");
 			else Out["prompt"] = ExpectString(Raw, "IChatNewSessionRequestDto.prompt");
 		}
 		{
 			let Raw = Fields["command"];
-			if (Raw === null) Fail("IChatNewSessionRequestDto.command", "null is not allowed");
+			if (Raw === null) FailBoundary("IChatNewSessionRequestDto.command", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["command"] = ExpectString(Raw, "IChatNewSessionRequestDto.command");
 		}
 		{
@@ -3869,7 +3828,7 @@ export const ChatSessionContentContextDtoCodec: Codec<ChatSessionContentContextD
 		const Fields = ExpectRecord(Wire, "ChatSessionContentContextDto");
 		const Known = new Set<string>(["initialSessionOptions"]);
 		for (const Key of Object.keys(Fields)) {
-			if (!Known.has(Key)) Fail(`ChatSessionContentContextDto.${Key}`, "unknown field");
+			if (!Known.has(Key)) FailBoundary(`ChatSessionContentContextDto.${Key}`, "unknown field", "UnknownField");
 		}
 		const Out: Record<string, unknown> = {};
 		{
@@ -3909,55 +3868,55 @@ export const ITestRunProfileCodec: Codec<ITestRunProfile> = {
 		const Fields = ExpectRecord(Wire, "ITestRunProfile");
 		const Known = new Set<string>(["controllerId", "profileId", "label", "group", "isDefault", "tag", "hasConfigurationHandler", "supportsContinuousRun"]);
 		for (const Key of Object.keys(Fields)) {
-			if (!Known.has(Key)) Fail(`ITestRunProfile.${Key}`, "unknown field");
+			if (!Known.has(Key)) FailBoundary(`ITestRunProfile.${Key}`, "unknown field", "UnknownField");
 		}
 		const Out: Record<string, unknown> = {};
 		{
 			let Raw = Fields["controllerId"];
-			if (Raw === undefined) Fail("ITestRunProfile.controllerId", "missing required field");
-			else if (Raw === null) Fail("ITestRunProfile.controllerId", "null is not allowed");
+			if (Raw === undefined) FailBoundary("ITestRunProfile.controllerId", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("ITestRunProfile.controllerId", "null is not allowed", "NullNotAllowed");
 			else Out["controllerId"] = ExpectString(Raw, "ITestRunProfile.controllerId");
 		}
 		{
 			let Raw = Fields["profileId"];
-			if (Raw === undefined) Fail("ITestRunProfile.profileId", "missing required field");
-			else if (Raw === null) Fail("ITestRunProfile.profileId", "null is not allowed");
+			if (Raw === undefined) FailBoundary("ITestRunProfile.profileId", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("ITestRunProfile.profileId", "null is not allowed", "NullNotAllowed");
 			else Out["profileId"] = ExpectNumber(Raw, "ITestRunProfile.profileId");
 		}
 		{
 			let Raw = Fields["label"];
-			if (Raw === undefined) Fail("ITestRunProfile.label", "missing required field");
-			else if (Raw === null) Fail("ITestRunProfile.label", "null is not allowed");
+			if (Raw === undefined) FailBoundary("ITestRunProfile.label", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("ITestRunProfile.label", "null is not allowed", "NullNotAllowed");
 			else Out["label"] = ExpectString(Raw, "ITestRunProfile.label");
 		}
 		{
 			let Raw = Fields["group"];
-			if (Raw === undefined) Fail("ITestRunProfile.group", "missing required field");
+			if (Raw === undefined) FailBoundary("ITestRunProfile.group", "missing required field", "MissingField");
 			else if (Raw === null) Out["group"] = null;
 			else Out["group"] = ExpectJSON(Raw, "ITestRunProfile.group");
 		}
 		{
 			let Raw = Fields["isDefault"];
-			if (Raw === undefined) Fail("ITestRunProfile.isDefault", "missing required field");
-			else if (Raw === null) Fail("ITestRunProfile.isDefault", "null is not allowed");
+			if (Raw === undefined) FailBoundary("ITestRunProfile.isDefault", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("ITestRunProfile.isDefault", "null is not allowed", "NullNotAllowed");
 			else Out["isDefault"] = ExpectBoolean(Raw, "ITestRunProfile.isDefault");
 		}
 		{
 			let Raw = Fields["tag"];
-			if (Raw === undefined) Fail("ITestRunProfile.tag", "missing required field");
+			if (Raw === undefined) FailBoundary("ITestRunProfile.tag", "missing required field", "MissingField");
 			else if (Raw === null) Out["tag"] = null;
 			else Out["tag"] = ExpectJSON(Raw, "ITestRunProfile.tag");
 		}
 		{
 			let Raw = Fields["hasConfigurationHandler"];
-			if (Raw === undefined) Fail("ITestRunProfile.hasConfigurationHandler", "missing required field");
-			else if (Raw === null) Fail("ITestRunProfile.hasConfigurationHandler", "null is not allowed");
+			if (Raw === undefined) FailBoundary("ITestRunProfile.hasConfigurationHandler", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("ITestRunProfile.hasConfigurationHandler", "null is not allowed", "NullNotAllowed");
 			else Out["hasConfigurationHandler"] = ExpectBoolean(Raw, "ITestRunProfile.hasConfigurationHandler");
 		}
 		{
 			let Raw = Fields["supportsContinuousRun"];
-			if (Raw === undefined) Fail("ITestRunProfile.supportsContinuousRun", "missing required field");
-			else if (Raw === null) Fail("ITestRunProfile.supportsContinuousRun", "null is not allowed");
+			if (Raw === undefined) FailBoundary("ITestRunProfile.supportsContinuousRun", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("ITestRunProfile.supportsContinuousRun", "null is not allowed", "NullNotAllowed");
 			else Out["supportsContinuousRun"] = ExpectBoolean(Raw, "ITestRunProfile.supportsContinuousRun");
 		}
 		return Out as unknown as ITestRunProfile;
@@ -3983,24 +3942,24 @@ export const ITestRunProfileReferenceCodec: Codec<ITestRunProfileReference> = {
 		const Fields = ExpectRecord(Wire, "ITestRunProfileReference");
 		const Known = new Set<string>(["controllerId", "profileId", "group"]);
 		for (const Key of Object.keys(Fields)) {
-			if (!Known.has(Key)) Fail(`ITestRunProfileReference.${Key}`, "unknown field");
+			if (!Known.has(Key)) FailBoundary(`ITestRunProfileReference.${Key}`, "unknown field", "UnknownField");
 		}
 		const Out: Record<string, unknown> = {};
 		{
 			let Raw = Fields["controllerId"];
-			if (Raw === undefined) Fail("ITestRunProfileReference.controllerId", "missing required field");
-			else if (Raw === null) Fail("ITestRunProfileReference.controllerId", "null is not allowed");
+			if (Raw === undefined) FailBoundary("ITestRunProfileReference.controllerId", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("ITestRunProfileReference.controllerId", "null is not allowed", "NullNotAllowed");
 			else Out["controllerId"] = ExpectString(Raw, "ITestRunProfileReference.controllerId");
 		}
 		{
 			let Raw = Fields["profileId"];
-			if (Raw === undefined) Fail("ITestRunProfileReference.profileId", "missing required field");
-			else if (Raw === null) Fail("ITestRunProfileReference.profileId", "null is not allowed");
+			if (Raw === undefined) FailBoundary("ITestRunProfileReference.profileId", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("ITestRunProfileReference.profileId", "null is not allowed", "NullNotAllowed");
 			else Out["profileId"] = ExpectNumber(Raw, "ITestRunProfileReference.profileId");
 		}
 		{
 			let Raw = Fields["group"];
-			if (Raw === undefined) Fail("ITestRunProfileReference.group", "missing required field");
+			if (Raw === undefined) FailBoundary("ITestRunProfileReference.group", "missing required field", "MissingField");
 			else if (Raw === null) Out["group"] = null;
 			else Out["group"] = ExpectJSON(Raw, "ITestRunProfileReference.group");
 		}
@@ -4029,12 +3988,12 @@ export const ITestControllerPatchCodec: Codec<ITestControllerPatch> = {
 		const Fields = ExpectRecord(Wire, "ITestControllerPatch");
 		const Known = new Set<string>(["label", "capabilities"]);
 		for (const Key of Object.keys(Fields)) {
-			if (!Known.has(Key)) Fail(`ITestControllerPatch.${Key}`, "unknown field");
+			if (!Known.has(Key)) FailBoundary(`ITestControllerPatch.${Key}`, "unknown field", "UnknownField");
 		}
 		const Out: Record<string, unknown> = {};
 		{
 			let Raw = Fields["label"];
-			if (Raw === null) Fail("ITestControllerPatch.label", "null is not allowed");
+			if (Raw === null) FailBoundary("ITestControllerPatch.label", "null is not allowed", "NullNotAllowed");
 			if (Raw !== undefined) Out["label"] = ExpectString(Raw, "ITestControllerPatch.label");
 		}
 		{
@@ -4076,31 +4035,31 @@ export const ExtensionRunTestsRequestCodec: Codec<ExtensionRunTestsRequest> = {
 		const Fields = ExpectRecord(Wire, "ExtensionRunTestsRequest");
 		const Known = new Set<string>(["id", "include", "exclude", "controllerId", "profile", "persist", "preserveFocus", "continuous"]);
 		for (const Key of Object.keys(Fields)) {
-			if (!Known.has(Key)) Fail(`ExtensionRunTestsRequest.${Key}`, "unknown field");
+			if (!Known.has(Key)) FailBoundary(`ExtensionRunTestsRequest.${Key}`, "unknown field", "UnknownField");
 		}
 		const Out: Record<string, unknown> = {};
 		{
 			let Raw = Fields["id"];
-			if (Raw === undefined) Fail("ExtensionRunTestsRequest.id", "missing required field");
-			else if (Raw === null) Fail("ExtensionRunTestsRequest.id", "null is not allowed");
+			if (Raw === undefined) FailBoundary("ExtensionRunTestsRequest.id", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("ExtensionRunTestsRequest.id", "null is not allowed", "NullNotAllowed");
 			else Out["id"] = ExpectString(Raw, "ExtensionRunTestsRequest.id");
 		}
 		{
 			let Raw = Fields["include"];
-			if (Raw === undefined) Fail("ExtensionRunTestsRequest.include", "missing required field");
+			if (Raw === undefined) FailBoundary("ExtensionRunTestsRequest.include", "missing required field", "MissingField");
 			else if (Raw === null) Out["include"] = null;
 			else Out["include"] = ExpectJSON(Raw, "ExtensionRunTestsRequest.include");
 		}
 		{
 			let Raw = Fields["exclude"];
-			if (Raw === undefined) Fail("ExtensionRunTestsRequest.exclude", "missing required field");
+			if (Raw === undefined) FailBoundary("ExtensionRunTestsRequest.exclude", "missing required field", "MissingField");
 			else if (Raw === null) Out["exclude"] = null;
 			else Out["exclude"] = ExpectJSON(Raw, "ExtensionRunTestsRequest.exclude");
 		}
 		{
 			let Raw = Fields["controllerId"];
-			if (Raw === undefined) Fail("ExtensionRunTestsRequest.controllerId", "missing required field");
-			else if (Raw === null) Fail("ExtensionRunTestsRequest.controllerId", "null is not allowed");
+			if (Raw === undefined) FailBoundary("ExtensionRunTestsRequest.controllerId", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("ExtensionRunTestsRequest.controllerId", "null is not allowed", "NullNotAllowed");
 			else Out["controllerId"] = ExpectString(Raw, "ExtensionRunTestsRequest.controllerId");
 		}
 		{
@@ -4109,20 +4068,20 @@ export const ExtensionRunTestsRequestCodec: Codec<ExtensionRunTestsRequest> = {
 		}
 		{
 			let Raw = Fields["persist"];
-			if (Raw === undefined) Fail("ExtensionRunTestsRequest.persist", "missing required field");
-			else if (Raw === null) Fail("ExtensionRunTestsRequest.persist", "null is not allowed");
+			if (Raw === undefined) FailBoundary("ExtensionRunTestsRequest.persist", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("ExtensionRunTestsRequest.persist", "null is not allowed", "NullNotAllowed");
 			else Out["persist"] = ExpectBoolean(Raw, "ExtensionRunTestsRequest.persist");
 		}
 		{
 			let Raw = Fields["preserveFocus"];
-			if (Raw === undefined) Fail("ExtensionRunTestsRequest.preserveFocus", "missing required field");
-			else if (Raw === null) Fail("ExtensionRunTestsRequest.preserveFocus", "null is not allowed");
+			if (Raw === undefined) FailBoundary("ExtensionRunTestsRequest.preserveFocus", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("ExtensionRunTestsRequest.preserveFocus", "null is not allowed", "NullNotAllowed");
 			else Out["preserveFocus"] = ExpectBoolean(Raw, "ExtensionRunTestsRequest.preserveFocus");
 		}
 		{
 			let Raw = Fields["continuous"];
-			if (Raw === undefined) Fail("ExtensionRunTestsRequest.continuous", "missing required field");
-			else if (Raw === null) Fail("ExtensionRunTestsRequest.continuous", "null is not allowed");
+			if (Raw === undefined) FailBoundary("ExtensionRunTestsRequest.continuous", "missing required field", "MissingField");
+			else if (Raw === null) FailBoundary("ExtensionRunTestsRequest.continuous", "null is not allowed", "NullNotAllowed");
 			else Out["continuous"] = ExpectBoolean(Raw, "ExtensionRunTestsRequest.continuous");
 		}
 		return Out as unknown as ExtensionRunTestsRequest;

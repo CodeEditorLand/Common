@@ -48,29 +48,45 @@ export type BoundaryUnknownFieldPolicy = "Reject" | "Strip" | "Keep";
 
 export interface BoundaryLimit {
 	readonly MaxBytes: number;
+
 	readonly MaxDepth: number;
+
 	readonly MaxNodes: number;
+
 	readonly MaxStringLength: number;
+
 	readonly MaxArrayLength: number;
+
 	readonly MaxObjectKeys: number;
+
 	readonly ForbiddenKeys: readonly string[];
+
 	readonly UnknownFields: BoundaryUnknownFieldPolicy;
 }
 
 export const DefaultBoundaryLimit: BoundaryLimit = {
-	MaxBytes: 8 * 1024 * 1024,
-	MaxDepth: 64,
-	MaxNodes: 100_000,
-	MaxStringLength: 1024 * 1024,
-	MaxArrayLength: 65_536,
-	MaxObjectKeys: 4096,
 	ForbiddenKeys: ["__proto__", "constructor", "prototype"],
+
+	MaxArrayLength: 65_536,
+
+	MaxBytes: 8 * 1024 * 1024,
+
+	MaxDepth: 64,
+
+	MaxNodes: 100_000,
+
+	MaxObjectKeys: 4096,
+
+	MaxStringLength: 1024 * 1024,
+
 	UnknownFields: "Reject",
 };
 
 const NormalizeCount = (
 	Value: number | undefined,
+
 	Fallback: number,
+
 	Maximum = Number.MAX_SAFE_INTEGER,
 ): number =>
 	Value === undefined || !Number.isFinite(Value)
@@ -88,25 +104,32 @@ const NormalizePolicy = (
 export const ResolveBoundaryLimit = (
 	Limit?: Partial<BoundaryLimit>,
 ): BoundaryLimit => ({
-	MaxBytes: NormalizeCount(Limit?.MaxBytes, DefaultBoundaryLimit.MaxBytes),
-	MaxDepth: NormalizeCount(Limit?.MaxDepth, DefaultBoundaryLimit.MaxDepth, 1024),
-	MaxNodes: NormalizeCount(Limit?.MaxNodes, DefaultBoundaryLimit.MaxNodes),
-	MaxStringLength: NormalizeCount(
-		Limit?.MaxStringLength,
-		DefaultBoundaryLimit.MaxStringLength,
-	),
-	MaxArrayLength: NormalizeCount(
-		Limit?.MaxArrayLength,
-		DefaultBoundaryLimit.MaxArrayLength,
-	),
-	MaxObjectKeys: NormalizeCount(
-		Limit?.MaxObjectKeys,
-		DefaultBoundaryLimit.MaxObjectKeys,
-	),
 	ForbiddenKeys:
 		Limit?.ForbiddenKeys === undefined
 			? DefaultBoundaryLimit.ForbiddenKeys
 			: Limit.ForbiddenKeys,
+	MaxArrayLength: NormalizeCount(
+		Limit?.MaxArrayLength,
+
+		DefaultBoundaryLimit.MaxArrayLength,
+	),
+	MaxBytes: NormalizeCount(Limit?.MaxBytes, DefaultBoundaryLimit.MaxBytes),
+	MaxDepth: NormalizeCount(
+		Limit?.MaxDepth,
+		DefaultBoundaryLimit.MaxDepth,
+		1024,
+	),
+	MaxNodes: NormalizeCount(Limit?.MaxNodes, DefaultBoundaryLimit.MaxNodes),
+	MaxObjectKeys: NormalizeCount(
+		Limit?.MaxObjectKeys,
+
+		DefaultBoundaryLimit.MaxObjectKeys,
+	),
+	MaxStringLength: NormalizeCount(
+		Limit?.MaxStringLength,
+
+		DefaultBoundaryLimit.MaxStringLength,
+	),
 	UnknownFields: NormalizePolicy(Limit?.UnknownFields),
 });
 
@@ -127,7 +150,9 @@ export type BoundaryErrorCode =
 
 export interface BoundaryDiagnostic {
 	readonly Code: BoundaryErrorCode;
+
 	readonly Path: string;
+
 	readonly Message: string;
 }
 
@@ -152,7 +177,7 @@ export class BoundaryError extends Error {
 	}
 
 	toDiagnostic(): BoundaryDiagnostic {
-		return { Code: this.Code, Path: this.Path, Message: this.Message };
+		return { Code: this.Code, Message: this.Message, Path: this.Path };
 	}
 
 	/** Maps this failure onto the shared error taxonomy serialization code. */
@@ -167,7 +192,9 @@ export const IsBoundaryError = (Value: unknown): Value is BoundaryError =>
 /** Throws one typed boundary error at `Path`. */
 export const FailBoundary = (
 	Path: string,
+
 	Message: string,
+
 	Code: BoundaryErrorCode = "InvalidType",
 ): never => {
 	throw new BoundaryError(Code, Path, Message);
@@ -175,30 +202,40 @@ export const FailBoundary = (
 
 const DefineProperty = (
 	Target: Record<string, unknown>,
+
 	Key: string,
+
 	Value: unknown,
 ): void => {
 	Object.defineProperty(Target, Key, {
-		value: Value,
-		enumerable: true,
-		writable: true,
 		configurable: true,
+		enumerable: true,
+		value: Value,
+		writable: true,
 	});
 };
 
 const VisitJSON = (
 	Value: unknown,
+
 	Path: string,
+
 	Depth: number,
+
 	Limit: BoundaryLimit,
+
 	Forbidden: ReadonlySet<string>,
+
 	Ancestors: Set<object>,
+
 	State: { Nodes: number },
 ): JsonValue => {
 	if (Depth > Limit.MaxDepth) {
 		return FailBoundary(
 			Path,
+
 			`JSON depth exceeds limit ${Limit.MaxDepth}`,
+
 			"DepthExceeded",
 		);
 	}
@@ -208,7 +245,9 @@ const VisitJSON = (
 	if (State.Nodes > Limit.MaxNodes) {
 		return FailBoundary(
 			Path,
+
 			`JSON node count exceeds limit ${Limit.MaxNodes}`,
+
 			"NodeCountExceeded",
 		);
 	}
@@ -219,7 +258,9 @@ const VisitJSON = (
 		if (Value.length > Limit.MaxStringLength) {
 			return FailBoundary(
 				Path,
+
 				`string length exceeds limit ${Limit.MaxStringLength}`,
+
 				"SizeExceeded",
 			);
 		}
@@ -233,7 +274,9 @@ const VisitJSON = (
 		if (!Number.isFinite(Value)) {
 			return FailBoundary(
 				Path,
+
 				"expected a finite JSON number",
+
 				"NonFiniteNumber",
 			);
 		}
@@ -243,13 +286,19 @@ const VisitJSON = (
 
 	if (Array.isArray(Value)) {
 		if (Ancestors.has(Value)) {
-			return FailBoundary(Path, "cyclic array is not a JSON value", "Cycle");
+			return FailBoundary(
+				Path,
+				"cyclic array is not a JSON value",
+				"Cycle",
+			);
 		}
 
 		if (Value.length > Limit.MaxArrayLength) {
 			return FailBoundary(
 				Path,
+
 				`array length exceeds limit ${Limit.MaxArrayLength}`,
+
 				"SizeExceeded",
 			);
 		}
@@ -262,7 +311,9 @@ const VisitJSON = (
 			if (!(Index in Value)) {
 				FailBoundary(
 					`${Path}[${Index}]`,
+
 					"sparse array hole is not a JSON value",
+
 					"InvalidType",
 				);
 			}
@@ -270,11 +321,17 @@ const VisitJSON = (
 			Out.push(
 				VisitJSON(
 					Value[Index],
+
 					`${Path}[${Index}]`,
+
 					Depth + 1,
+
 					Limit,
+
 					Forbidden,
+
 					Ancestors,
+
 					State,
 				),
 			);
@@ -287,7 +344,11 @@ const VisitJSON = (
 
 	if (typeof Value === "object") {
 		if (Ancestors.has(Value)) {
-			return FailBoundary(Path, "cyclic object is not a JSON value", "Cycle");
+			return FailBoundary(
+				Path,
+				"cyclic object is not a JSON value",
+				"Cycle",
+			);
 		}
 
 		const Source = Value as Record<string, unknown>;
@@ -297,7 +358,9 @@ const VisitJSON = (
 		if (Keys.length > Limit.MaxObjectKeys) {
 			return FailBoundary(
 				Path,
+
 				`object key count exceeds limit ${Limit.MaxObjectKeys}`,
+
 				"SizeExceeded",
 			);
 		}
@@ -312,7 +375,9 @@ const VisitJSON = (
 			if (Forbidden.has(Key)) {
 				FailBoundary(
 					KeyPath,
+
 					`forbidden key "${Key}"`,
+
 					"ForbiddenKey",
 				);
 			}
@@ -320,7 +385,9 @@ const VisitJSON = (
 			if (Key.length > Limit.MaxStringLength) {
 				FailBoundary(
 					KeyPath,
+
 					`key length exceeds limit ${Limit.MaxStringLength}`,
+
 					"SizeExceeded",
 				);
 			}
@@ -328,19 +395,31 @@ const VisitJSON = (
 			const Item = Source[Key];
 
 			if (Item === undefined) {
-				FailBoundary(KeyPath, "undefined is not a JSON value", "InvalidType");
+				FailBoundary(
+					KeyPath,
+					"undefined is not a JSON value",
+					"InvalidType",
+				);
 			}
 
 			DefineProperty(
 				Out,
+
 				Key,
+
 				VisitJSON(
 					Item,
+
 					KeyPath,
+
 					Depth + 1,
+
 					Limit,
+
 					Forbidden,
+
 					Ancestors,
+
 					State,
 				),
 			);
@@ -351,7 +430,10 @@ const VisitJSON = (
 		return Out as { [Key: string]: JsonValue };
 	}
 
-	return FailBoundary(Path, `expected a JSON value, received ${typeof Value}`);
+	return FailBoundary(
+		Path,
+		`expected a JSON value, received ${typeof Value}`,
+	);
 };
 
 const UTF8ByteLength = (Text: string): number => {
@@ -375,18 +457,26 @@ const UTF8ByteLength = (Text: string): number => {
 /** Validates and clones one already-parsed value as strict JSON. */
 export const ExpectJSON = (
 	Value: unknown,
+
 	Path = "$",
+
 	PartialLimit?: Partial<BoundaryLimit>,
 ): JsonValue => {
 	const Limit = ResolveBoundaryLimit(PartialLimit);
 
 	return VisitJSON(
 		Value,
+
 		Path,
+
 		0,
+
 		Limit,
+
 		new Set(Limit.ForbiddenKeys),
+
 		new Set<object>(),
+
 		{ Nodes: 0 },
 	);
 };
@@ -394,7 +484,9 @@ export const ExpectJSON = (
 /** Throws a typed `BoundaryError` unless `Value` is strict JSON within limits. */
 export const CheckBoundaryJSON = (
 	Value: unknown,
+
 	Path = "$",
+
 	PartialLimit?: Partial<BoundaryLimit>,
 ): void => {
 	ExpectJSON(Value, Path, PartialLimit);
@@ -407,6 +499,7 @@ export type BoundaryDecodeResult =
 /** Strictly decodes JSON text into a typed result; never throws. */
 export const DecodeBoundaryJSON = (
 	Text: unknown,
+
 	PartialLimit?: Partial<BoundaryLimit>,
 ): BoundaryDecodeResult => {
 	const Limit = ResolveBoundaryLimit(PartialLimit);
@@ -414,10 +507,13 @@ export const DecodeBoundaryJSON = (
 	if (typeof Text !== "string") {
 		return {
 			Accept: false,
+
 			Diagnostic: {
 				Code: "InvalidType",
-				Path: "$",
+
 				Message: "expected JSON text as a string",
+
+				Path: "$",
 			},
 		};
 	}
@@ -427,10 +523,13 @@ export const DecodeBoundaryJSON = (
 	if (Bytes > Limit.MaxBytes) {
 		return {
 			Accept: false,
+
 			Diagnostic: {
 				Code: "SizeExceeded",
-				Path: "$",
+
 				Message: `JSON text is ${Bytes} bytes, exceeds limit ${Limit.MaxBytes}`,
+
+				Path: "$",
 			},
 		};
 	}
@@ -442,10 +541,13 @@ export const DecodeBoundaryJSON = (
 	} catch {
 		return {
 			Accept: false,
+
 			Diagnostic: {
 				Code: "MalformedJSON",
-				Path: "$",
+
 				Message: "payload is not valid JSON",
+
+				Path: "$",
 			},
 		};
 	}
@@ -453,11 +555,17 @@ export const DecodeBoundaryJSON = (
 	try {
 		const Value = VisitJSON(
 			Parsed,
+
 			"$",
+
 			0,
+
 			Limit,
+
 			new Set(Limit.ForbiddenKeys),
+
 			new Set<object>(),
+
 			{ Nodes: 0 },
 		);
 
@@ -469,10 +577,13 @@ export const DecodeBoundaryJSON = (
 
 		return {
 			Accept: false,
+
 			Diagnostic: {
 				Code: "InvalidType",
-				Path: "$",
+
 				Message: "unexpected JSON inspection failure",
+
+				Path: "$",
 			},
 		};
 	}
@@ -481,6 +592,7 @@ export const DecodeBoundaryJSON = (
 /** Validates a JSON value and returns canonical compact JSON text. */
 export const EncodeBoundaryJSON = (
 	Value: unknown,
+
 	PartialLimit?: Partial<BoundaryLimit>,
 ): string => {
 	const Limit = ResolveBoundaryLimit(PartialLimit);
@@ -492,7 +604,9 @@ export const EncodeBoundaryJSON = (
 	if (typeof Text !== "string") {
 		return FailBoundary(
 			"$",
+
 			"value cannot be serialized as JSON",
+
 			"NotSerializable",
 		);
 	}
@@ -502,7 +616,9 @@ export const EncodeBoundaryJSON = (
 	if (Bytes > Limit.MaxBytes) {
 		return FailBoundary(
 			"$",
+
 			`encoded JSON is ${Bytes} bytes, exceeds limit ${Limit.MaxBytes}`,
+
 			"SizeExceeded",
 		);
 	}
@@ -513,8 +629,11 @@ export const EncodeBoundaryJSON = (
 /** Requires a plain object; rejects forbidden keys and applies unknown-field policy. */
 export const ExpectRecord = (
 	Value: unknown,
+
 	Path: string,
+
 	AllowedFields?: readonly string[],
+
 	PartialLimit?: Partial<BoundaryLimit>,
 ): Record<string, unknown> => {
 	if (typeof Value !== "object" || Value === null || Array.isArray(Value)) {
@@ -536,20 +655,27 @@ export const ExpectRecord = (
 	if (Keys.length > Limit.MaxObjectKeys) {
 		return FailBoundary(
 			Path,
+
 			`object key count exceeds limit ${Limit.MaxObjectKeys}`,
+
 			"SizeExceeded",
 		);
 	}
 
 	const Forbidden = new Set(Limit.ForbiddenKeys);
 
-	const Allowed = AllowedFields === undefined ? undefined : new Set(AllowedFields);
+	const Allowed =
+		AllowedFields === undefined ? undefined : new Set(AllowedFields);
 
 	let Strip = false;
 
 	for (const Key of Keys) {
 		if (Forbidden.has(Key)) {
-			FailBoundary(`${Path}.${Key}`, `forbidden key "${Key}"`, "ForbiddenKey");
+			FailBoundary(
+				`${Path}.${Key}`,
+				`forbidden key "${Key}"`,
+				"ForbiddenKey",
+			);
 		}
 
 		if (Allowed !== undefined && !Allowed.has(Key)) {
@@ -581,7 +707,8 @@ export const ExpectArray = (Value: unknown, Path: string): unknown[] => {
 
 /** Requires a string. */
 export const ExpectString = (Value: unknown, Path: string): string => {
-	if (typeof Value !== "string") return FailBoundary(Path, "expected a string");
+	if (typeof Value !== "string")
+		return FailBoundary(Path, "expected a string");
 
 	return Value;
 };
@@ -589,7 +716,11 @@ export const ExpectString = (Value: unknown, Path: string): string => {
 /** Requires a finite number. */
 export const ExpectNumber = (Value: unknown, Path: string): number => {
 	if (typeof Value !== "number" || !Number.isFinite(Value)) {
-		return FailBoundary(Path, "expected a finite number", "NonFiniteNumber");
+		return FailBoundary(
+			Path,
+			"expected a finite number",
+			"NonFiniteNumber",
+		);
 	}
 
 	return Value;

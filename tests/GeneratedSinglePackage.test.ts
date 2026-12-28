@@ -149,15 +149,15 @@ describe("generated single package", () => {
 		) as { exports?: Record<string, unknown> };
 
 		expect(Manifest.exports?.["./Generated/*.js"]).toEqual({
-			types: "./TypeScript/Generated/*.ts",
-
 			default: "./Target/Generated/*.js",
+
+			types: "./TypeScript/Generated/*.ts",
 		});
 
 		expect(Manifest.exports?.["./Target/Function/*.js"]).toEqual({
-			types: "./TypeScript/Function/*.ts",
-
 			default: "./Target/Function/*.js",
+
+			types: "./TypeScript/Function/*.ts",
 		});
 	});
 });

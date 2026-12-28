@@ -62,6 +62,10 @@ pub mod Domain;
 /// the one authored table of fixed network endpoints
 pub mod Endpoint;
 
+/// the one authored URI-scheme, authority/path, handler and origin policy
+/// registry
+pub mod URI;
+
 /// generated projections owned by Maintain Codegen
 pub mod Generated;
 

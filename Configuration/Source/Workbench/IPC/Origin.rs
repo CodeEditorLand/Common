@@ -63,7 +63,7 @@ impl Origin {
 	}
 
 	/// Parse a camelCase wire string; unknown or empty text is `None`.
-	pub fn FromStr(Text: &str) -> Option<Self> {
+	pub fn FromStr(Text:&str) -> Option<Self> {
 		match Text {
 			"extHost" => Some(Self::ExtHost),
 
@@ -81,37 +81,34 @@ impl Origin {
 }
 
 /// Read a valid stamped origin; `None` means an unstamped legacy frame.
-pub fn ReadOrigin(Stamped: Option<&str>) -> Option<Origin> {
+pub fn ReadOrigin(Stamped:Option<&str>) -> Option<Origin> {
 	Stamped.and_then(Origin::FromStr)
 }
 
 /// Shape-only fallback for unstamped legacy frames.
 pub fn LegacyOriginOf(
-	Wrapped: bool,
+	Wrapped:bool,
 
-	PreserveFocus: bool,
+	PreserveFocus:bool,
 
-	Fallback: Origin,
+	Fallback:Origin,
 ) -> Origin {
-	if Wrapped || PreserveFocus {
-		Origin::ExtHost
-	} else {
-		Fallback
-	}
+	if Wrapped || PreserveFocus { Origin::ExtHost } else { Fallback }
 }
 
 /// Resolve provenance: a valid stamp always wins, unstamped frames fall back to
 /// the historical shape guess.
 pub fn ResolveOrigin(
-	Stamped: Option<&str>,
+	Stamped:Option<&str>,
 
-	Wrapped: bool,
+	Wrapped:bool,
 
-	PreserveFocus: bool,
+	PreserveFocus:bool,
 
-	Fallback: Origin,
+	Fallback:Origin,
 ) -> Origin {
-	ReadOrigin(Stamped).unwrap_or_else(|| LegacyOriginOf(Wrapped, PreserveFocus, Fallback))
+	ReadOrigin(Stamped)
+		.unwrap_or_else(|| LegacyOriginOf(Wrapped, PreserveFocus, Fallback))
 }
 
 #[cfg(test)]

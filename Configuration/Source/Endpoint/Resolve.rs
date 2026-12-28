@@ -18,7 +18,9 @@ use super::{Error::Enum as Error, Row::Row, Validate};
 /// Resolves the effective port for one service.
 pub fn Fn<Lookup>(
 	Rows:&[Row],
+
 	Service:&str,
+
 	Lookup:Lookup,
 ) -> Result<u16, Error>
 where

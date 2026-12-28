@@ -331,6 +331,7 @@ export const CreateReadinessGate = <Context = unknown>(
 
 		Timer = ScheduleInterval(
 			Clock,
+
 			() => {
 				FallbackChecks += 1;
 
@@ -338,10 +339,14 @@ export const CreateReadinessGate = <Context = unknown>(
 
 				Flush();
 
-				if (Pending.length === 0 || FallbackChecks > MaxFallbackChecks) {
+				if (
+					Pending.length === 0 ||
+					FallbackChecks > MaxFallbackChecks
+				) {
 					StopTimer();
 				}
 			},
+
 			FallbackIntervalMs,
 		);
 
@@ -636,7 +641,9 @@ export const WaitForReadiness = async <Context = unknown, Value = Context>(
 				try {
 					Target.addEventListener(Event, OnCheck);
 
-					Detach.push(() => Target.removeEventListener(Event, OnCheck));
+					Detach.push(() =>
+						Target.removeEventListener(Event, OnCheck),
+					);
 				} catch {
 					/* skip this event */
 				}

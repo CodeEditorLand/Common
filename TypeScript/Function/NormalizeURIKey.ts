@@ -63,8 +63,7 @@ const NormalizePathText = (Path: string, Decode: boolean): string => {
 	if (/^[A-Za-z]:/.test(Normalized)) Normalized = `/${Normalized}`;
 
 	if (/^\/[A-Za-z]:/.test(Normalized)) {
-		Normalized =
-			"/" + Normalized[1]!.toLowerCase() + Normalized.slice(2);
+		Normalized = "/" + Normalized[1]!.toLowerCase() + Normalized.slice(2);
 	}
 
 	return Normalized;
@@ -72,9 +71,13 @@ const NormalizePathText = (Path: string, Decode: boolean): string => {
 
 const KeyOfComponents = (
 	Scheme: string,
+
 	Authority: string,
+
 	Path: string,
+
 	Query: string,
+
 	Fragment: string,
 ): string => {
 	const LowerScheme = Scheme.toLowerCase();
@@ -93,8 +96,7 @@ const KeyOfComponents = (
 		}
 	}
 
-	const QueryText =
-		Query.length > 0 ? `?${Query.replace(/^\?/, "")}` : "";
+	const QueryText = Query.length > 0 ? `?${Query.replace(/^\?/, "")}` : "";
 
 	const FragmentText =
 		Fragment.length > 0 ? `#${Fragment.replace(/^#/, "")}` : "";
@@ -137,10 +139,7 @@ const NormalizeURIKey = (Value: unknown): string | undefined => {
 
 	const Record = Value as Record<string, unknown>;
 
-	if (
-		typeof Record.scheme === "string" &&
-		typeof Record.path === "string"
-	) {
+	if (typeof Record.scheme === "string" && typeof Record.path === "string") {
 		return KeyOfComponents(
 			Record.scheme,
 
@@ -173,6 +172,7 @@ const NormalizeURIKey = (Value: unknown): string | undefined => {
 
 		let Path = NormalizePathText(
 			Native,
+
 			typeof Record.fsPath !== "string",
 		);
 
@@ -193,6 +193,7 @@ export default NormalizeURIKey;
  */
 export const NormalizeURIComponents = (
 	Value: any,
+
 	StrictDecode = false,
 ): any => {
 	if (Value === null || Value === undefined) return Value;
