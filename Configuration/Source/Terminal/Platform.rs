@@ -4,13 +4,13 @@
 //!
 //! - `Enum`: `Any`, `Windows` or `Unix` — the platform a terminal registry row
 //!   applies to.
-//! - `Current() -> Enum`: compile-time host platform through
-//!   `Hosted::Platform` (`Windows` when `Is_Windows`, otherwise `Unix`).
+//! - `Current() -> Enum`: compile-time host platform through `Hosted::Platform`
+//!   (`Windows` when `Is_Windows`, otherwise `Unix`).
 //! - `Key(Enum) -> &'static str`: the `terminal.integrated.*` platform suffix
 //!   (`windows`, `osx` or `linux`); `Any` resolves through `Current()`.
-//! - `Parse(&str) -> Enum`: maps a platform key (`windows`/`win32` -> `Windows`,
-//!   `osx`/`darwin`/`linux`/anything else -> `Unix`) for callers that carry a
-//!   platform key.
+//! - `Parse(&str) -> Enum`: maps a platform key (`windows`/`win32` ->
+//!   `Windows`, `osx`/`darwin`/`linux`/anything else -> `Unix`) for callers
+//!   that carry a platform key.
 //! - `Matches(Enum) -> bool`: whether the compile-time host satisfies the row's
 //!   platform (`Any` matches everywhere).
 //!
@@ -40,11 +40,7 @@ pub fn IsMacOS() -> bool { Hosted::Platform::Is_MacOS::Const }
 
 /// The compile-time host platform.
 pub fn Current() -> Enum {
-	if IsWindows() {
-		Enum::Windows
-	} else {
-		Enum::Unix
-	}
+	if IsWindows() { Enum::Windows } else { Enum::Unix }
 }
 
 /// Whether the compile-time host satisfies `Required`.

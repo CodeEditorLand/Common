@@ -145,7 +145,10 @@ pub fn Table() -> Result<(), Error> {
 		}
 
 		if Each.Upstream.trim().is_empty() {
-			return Err(Error::Empty("Profile.Upstream", Each.Name.to_string()));
+			return Err(Error::Empty(
+				"Profile.Upstream",
+				Each.Name.to_string(),
+			));
 		}
 	}
 
@@ -324,33 +327,21 @@ pub fn Table() -> Result<(), Error> {
 		};
 
 		if Each.Ps != ExpectedPs {
-			return Err(Error::Invalid(
-				"Osc.Ps",
-				Each.Symbol.to_string(),
-			));
+			return Err(Error::Invalid("Osc.Ps", Each.Symbol.to_string()));
 		}
 
 		if Each.LandCode.is_empty()
 			&& Each.Protocol != super::Osc::Protocol::SetCwd
 		{
-			return Err(Error::Empty(
-				"Osc.LandCode",
-				Each.Symbol.to_string(),
-			));
+			return Err(Error::Empty("Osc.LandCode", Each.Symbol.to_string()));
 		}
 
 		if Each.Handled && Each.Protocol != super::Osc::Protocol::VSCode {
-			return Err(Error::Invalid(
-				"Osc.Handled",
-				Each.Symbol.to_string(),
-			));
+			return Err(Error::Invalid("Osc.Handled", Each.Symbol.to_string()));
 		}
 
 		if Each.Format.trim().is_empty() || Each.Upstream.trim().is_empty() {
-			return Err(Error::Empty(
-				"Osc.Format",
-				Each.Symbol.to_string(),
-			));
+			return Err(Error::Empty("Osc.Format", Each.Symbol.to_string()));
 		}
 	}
 
@@ -405,10 +396,7 @@ pub fn Table() -> Result<(), Error> {
 		}
 
 		if Each.Owner.trim().is_empty() || Each.Upstream.trim().is_empty() {
-			return Err(Error::Empty(
-				"Persistence.Owner",
-				Each.ID.to_string(),
-			));
+			return Err(Error::Empty("Persistence.Owner", Each.ID.to_string()));
 		}
 
 		if Each.Kind == super::Persistence::Kind::StorageKey {

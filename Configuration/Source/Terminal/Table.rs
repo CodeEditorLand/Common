@@ -1516,7 +1516,8 @@ pub fn FallbackFor(
 	Platform:super::Platform::Enum,
 ) -> Option<&'static super::DefaultStep::Row> {
 	DefaultStepRows.iter().find(|Each| {
-		Each.Platform == Platform && Each.Kind == super::DefaultStep::Kind::Fallback
+		Each.Platform == Platform
+			&& Each.Kind == super::DefaultStep::Kind::Fallback
 	})
 }
 
@@ -1550,10 +1551,6 @@ pub fn PersistenceOfID(ID:&str) -> Option<&'static super::Persistence::Row> {
 }
 
 /// Looks up a persistence row by setting key.
-pub fn PersistenceOfKey(
-	Key:&str,
-) -> Option<&'static super::Persistence::Row> {
-	PersistenceRows
-		.iter()
-		.find(|Each| !Each.Key.is_empty() && Each.Key == Key)
+pub fn PersistenceOfKey(Key:&str) -> Option<&'static super::Persistence::Row> {
+	PersistenceRows.iter().find(|Each| !Each.Key.is_empty() && Each.Key == Key)
 }

@@ -5,9 +5,9 @@
 //! - `Enum`: `Extension` (an extension owns the object; runtime owner text is
 //!   `extension:<id>`), `StockRenderer` (the stock renderer owns the object;
 //!   runtime owner text is `stock:renderer`), `Mountain` (a Mountain subsystem
-//!   owns the object; runtime owner text is `mountain:<subsystem>`), `Core`
-//!   (a core owner; runtime owner text is `core:<subsystem>`) and `Test` (a
-//!   test fixture owns the object; runtime owner text is `test:<name>`).
+//!   owns the object; runtime owner text is `mountain:<subsystem>`), `Core` (a
+//!   core owner; runtime owner text is `core:<subsystem>`) and `Test` (a test
+//!   fixture owns the object; runtime owner text is `test:<name>`).
 //! - The runtime owner string is supplied per registration; this row records
 //!   the family's default owner class only.
 //!

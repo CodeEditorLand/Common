@@ -3,14 +3,15 @@
 //! ## Contract
 //!
 //! - `Row`: one terminal setting or storage key: stable `ID`, generated
-//!   `Symbol` (`Setting_<Symbol>`), `Key`, `Kind`, value `ValueType`, `Default`,
-//!   `EnumValues`, configuration `Scope`, whether Land currently consumes it
-//!   (`Implemented`), `Owner` and upstream citation.
-//! - `Kind`: `Setting`, `PlatformSetting` (key gets a `.windows`/`.osx`/`.linux`
-//!   suffix at read time), `LegacySetting` (Land-only legacy key) or
-//!   `StorageKey` (owned by another registry, `Key` empty).
-//! - `ValueType`: `Boolean`, `String`, `Integer`, `Number`, `Object`, `Array` or
-//!   `Dynamic` (default depends on product quality or runtime input).
+//!   `Symbol` (`Setting_<Symbol>`), `Key`, `Kind`, value `ValueType`,
+//!   `Default`, `EnumValues`, configuration `Scope`, whether Land currently
+//!   consumes it (`Implemented`), `Owner` and upstream citation.
+//! - `Kind`: `Setting`, `PlatformSetting` (key gets a
+//!   `.windows`/`.osx`/`.linux` suffix at read time), `LegacySetting`
+//!   (Land-only legacy key) or `StorageKey` (owned by another registry, `Key`
+//!   empty).
+//! - `ValueType`: `Boolean`, `String`, `Integer`, `Number`, `Object`, `Array`
+//!   or `Dynamic` (default depends on product quality or runtime input).
 //!
 //! ## Limits
 //!

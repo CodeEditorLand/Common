@@ -27,7 +27,8 @@ pub struct Row {
 	/// Canonical shell family id (normalized executable stem).
 	pub ID:&'static str,
 
-	/// Generated Rust constant suffix (`Shell_<Symbol>`) and TypeScript symbol.
+	/// Generated Rust constant suffix (`Shell_<Symbol>`) and TypeScript
+	/// symbol.
 	pub Symbol:&'static str,
 
 	/// Upstream enum variant spelling (`Sh`, `Bash`, `PowerShell`, ...).
@@ -36,8 +37,8 @@ pub struct Row {
 	/// Upstream shell-family group.
 	pub Family:Family,
 
-	/// Vanilla `extHostTypes.TerminalShellType` numeric value when the shell is
-	/// one of the 14 upstream values.
+	/// Vanilla `extHostTypes.TerminalShellType` numeric value when the shell
+	/// is one of the 14 upstream values.
 	pub VanillaValue:Option<u8>,
 
 	/// Lowercase TypeScript keys (whitespace/separators stripped) that map to
@@ -116,7 +117,8 @@ pub enum InjectionKind {
 	/// Append `--init-command source "<script>"` (fish).
 	InitCommand,
 
-	/// Create a temporary `ZDOTDIR` with a `.zshrc` that sources the script (zsh).
+	/// Create a temporary `ZDOTDIR` with a `.zshrc` that sources the script
+	/// (zsh).
 	ZdotDir,
 
 	/// Append `-NoExit -Command . "<script>"` (PowerShell).

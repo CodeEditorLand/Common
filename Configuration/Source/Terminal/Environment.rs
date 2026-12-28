@@ -5,10 +5,10 @@
 //! - `Row`: one terminal environment fact: `Key`, `Symbol`, `Value`, `Kind`
 //!   (`StripPrefix`, `Set`, `Dynamic` or `Gate`), `Layer` (`Inherited`,
 //!   `Identity`, `Collection`, `Normalize`, `TerminalType`, `ShellIntegration`,
-//!   `Nonce`, `Launch`), `Platform`, whether Land implements it
-//!   (`Implemented`) and the upstream citation.
-//! - `Merge(Platform, Inherited, ApplyCollection, Integration, Nonce, Overrides)`:
-//!   applies the layers in upstream/Land order:
+//!   `Nonce`, `Launch`), `Platform`, whether Land implements it (`Implemented`)
+//!   and the upstream citation.
+//! - `Merge(Platform, Inherited, ApplyCollection, Integration, Nonce,
+//!   Overrides)`: applies the layers in upstream/Land order:
 //!   1. inherited variables, dropping `VSCODE_*` and `ELECTRON_*`;
 //!   2. terminal identity keys (`TERM_PROGRAM=vscode`, `COLORTERM=truecolor`);
 //!   3. the caller's extension collection closure;
@@ -131,8 +131,7 @@ pub fn Merge<Collection>(
 	Overrides:Option<&HashMap<String, Option<String>>>,
 ) -> Merged
 where
-	Collection: FnOnce(&mut HashMap<String, String>),
-{
+	Collection: FnOnce(&mut HashMap<String, String>), {
 	let mut Map:HashMap<String, String> = HashMap::new();
 
 	for (Key, Value) in Inherited {
@@ -191,11 +190,7 @@ where
 		}
 	}
 
-	Merged {
-		Environment:Map,
-
-		Removed,
-	}
+	Merged { Environment:Map, Removed }
 }
 
 /// Applies the `Set` rows of `Layer` that match `Host`.
@@ -241,7 +236,7 @@ pub fn Remove(
 
 /// Whether `Key` starts with a stripped internal prefix.
 pub fn IsInternalKey(Key:&str) -> bool {
-	super::Table::EnvironmentRows.iter().any(|Each| {
-		Each.Kind == Kind::StripPrefix && Key.starts_with(Each.Key)
-	})
+	super::Table::EnvironmentRows
+		.iter()
+		.any(|Each| Each.Kind == Kind::StripPrefix && Key.starts_with(Each.Key))
 }

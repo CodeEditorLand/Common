@@ -5,12 +5,11 @@
 //! - `Rust()`: renders the typed Rust constant projection
 //!   `Element/Common/Configuration/Source/Generated/ObjectOwnership.rs` from
 //!   `Table::Rows`.
-//! - `TypeScript()`: renders the typed TypeScript contract, key/DOM helpers
-//!   and DOM-handle audit
-//!   `Element/Common/TypeScript/Generated/ObjectOwnership.ts` from
-//!   `Table::Rows`.
-//! - Both renderers are deterministic and depend only on the authored table,
-//!   so `Maintain Codegen ObjectOwnership` and the `object-ownership` validator
+//! - `TypeScript()`: renders the typed TypeScript contract, key/DOM helpers and
+//!   DOM-handle audit `Element/Common/TypeScript/Generated/ObjectOwnership.ts`
+//!   from `Table::Rows`.
+//! - Both renderers are deterministic and depend only on the authored table, so
+//!   `Maintain Codegen ObjectOwnership` and the `object-ownership` validator
 //!   compare the same bytes.
 //!
 //! ## Limits
@@ -19,10 +18,7 @@
 //!   first. It does not read the runtime registries; the generator and
 //!   validator check their paths and symbols against the repository root.
 
-use super::{
-	Row::Row,
-	Table::Rows,
-};
+use super::{Row::Row, Table::Rows};
 
 /// Renders the generated Rust projection.
 pub fn Rust() -> String {

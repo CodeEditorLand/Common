@@ -15,8 +15,7 @@
 //!
 //! - Runtime registry file existence and symbol presence are checked by the
 //!   `Maintain Codegen ObjectOwnership` generator and the `object-ownership`
-//!   validator, which have the repository root; this table validation is
-//!   pure.
+//!   validator, which have the repository root; this table validation is pure.
 
 use std::collections::BTreeSet;
 

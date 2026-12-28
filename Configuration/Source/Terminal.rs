@@ -4,14 +4,14 @@
 //!
 //! - `Shell`, `Profile`, `DefaultStep`, `Environment`, `Osc`, `Pty` and
 //!   `Persistence` declare the terminal facts Land consumes from the pinned
-//!   upstream VS Code sources (`Dependency/Microsoft/Dependency/Editor/src/vs/...`)
-//!   and from Land's own terminal behavior. Every row cites its upstream file
-//!   and line range.
+//!   upstream VS Code sources
+//!   (`Dependency/Microsoft/Dependency/Editor/src/vs/...`) and from Land's own
+//!   terminal behavior. Every row cites its upstream file and line range.
 //! - `Table::ShellRows`, `ProfileRows`, `DefaultStepRows`, `EnvironmentRows`,
 //!   `OscRows`, `PtyRows` and `PersistenceRows` are the only declarations of
-//!   shell families, profile names, platform-default resolution order,
-//!   terminal environment keys, OSC 633/133/1337/7/9 handlers, PTY backends and
-//!   terminal persistence keys. `Validate::Table` refuses duplicates, unknown
+//!   shell families, profile names, platform-default resolution order, terminal
+//!   environment keys, OSC 633/133/1337/7/9 handlers, PTY backends and terminal
+//!   persistence keys. `Validate::Table` refuses duplicates, unknown
 //!   profile/shell references and malformed rows.
 //! - `Resolve` is the one profile-resolution owner: `ShellName`,
 //!   `ResolveNamedShell`, `ProfileEntry`, `PlatformDefaultProfile`,
@@ -44,14 +44,22 @@
 //! ## Upstream provenance
 //!
 //! - Shell families: `vs/platform/terminal/common/terminal.ts:144-172`.
-//! - Vanilla shell type numbers: `vs/workbench/api/common/extHostTypes.ts:861-876`.
-//! - Auto-detected profiles: `vs/platform/terminal/node/terminalProfiles.ts:100-147,411-451`.
-//! - Shell integration args/env: `vs/platform/terminal/node/terminalEnvironment.ts:52-277,315-341`.
-//! - Terminal identity environment: `vs/workbench/contrib/terminal/common/terminalEnvironment.ts:25-73`.
-//! - OSC shell-integration sequences: `vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:39-323`.
-//! - PTY backends: `vs/platform/terminal/node/terminalProcess.ts:23,161-162,257,322`.
-//! - Persistence settings: `vs/workbench/contrib/terminal/common/terminalConfiguration.ts:470-671`,
-//!   `vs/platform/terminal/common/terminalPlatformConfiguration.ts:135-228,390-406,454-477`.
+//! - Vanilla shell type numbers:
+//!   `vs/workbench/api/common/extHostTypes.ts:861-876`.
+//! - Auto-detected profiles:
+//!   `vs/platform/terminal/node/terminalProfiles.ts:100-147,411-451`.
+//! - Shell integration args/env:
+//!   `vs/platform/terminal/node/terminalEnvironment.ts:52-277,315-341`.
+//! - Terminal identity environment:
+//!   `vs/workbench/contrib/terminal/common/terminalEnvironment.ts:25-73`.
+//! - OSC shell-integration sequences:
+//!   `vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:39-323`.
+//! - PTY backends:
+//!   `vs/platform/terminal/node/terminalProcess.ts:23,161-162,257,322`.
+//! - Persistence settings:
+//!   `vs/workbench/contrib/terminal/common/terminalConfiguration.ts:470-671`,
+//!   `vs/platform/terminal/common/terminalPlatformConfiguration.ts:135-228,
+//!   390-406,454-477`.
 
 #[path = "Terminal/DefaultStep.rs"]
 pub mod DefaultStep;

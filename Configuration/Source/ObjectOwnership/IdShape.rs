@@ -34,8 +34,7 @@ impl Enum {
 	pub fn Allows(self, Id:&str) -> bool {
 		match self {
 			Self::NumericHandle => {
-				!Id.is_empty()
-					&& Id.bytes().all(|Byte| Byte.is_ascii_digit())
+				!Id.is_empty() && Id.bytes().all(|Byte| Byte.is_ascii_digit())
 			},
 
 			Self::StableIdentifier | Self::Mixed => true,

@@ -11,11 +11,7 @@
 //! - Static table lookup only; every family in `Family::Enum::ALL` has exactly
 //!   one row (enforced by `Validate::Table`).
 
-use super::{
-	Family::Enum as Family,
-	Row::Row,
-	Table::Rows,
-};
+use super::{Family::Enum as Family, Row::Row, Table::Rows};
 
 /// Returns the authored row for `Family`.
 pub fn Fn(Family:Family) -> Option<&'static Row> {

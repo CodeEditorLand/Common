@@ -28,7 +28,9 @@ pub fn Key(Row:&Row, Id:&str) -> String {
 }
 
 /// `<Dom_Prefix><Id>` DOM handle for the family.
-pub fn Dom_ID(Row:&Row, Id:&str) -> String { format!("{}{}", Row.Dom_Prefix, Id) }
+pub fn Dom_ID(Row:&Row, Id:&str) -> String {
+	format!("{}{}", Row.Dom_Prefix, Id)
+}
 
 /// Extracts the family id from a DOM handle, or `None` when malformed.
 pub fn Parse_Dom_ID(Row:&Row, Dom_Handle:&str) -> Option<String> {

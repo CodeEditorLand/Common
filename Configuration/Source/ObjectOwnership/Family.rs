@@ -5,8 +5,8 @@
 //! - `Enum`: the eight owned object families: `StatusItem`, `SCMProvider`,
 //!   `Command`, `Webview`, `Terminal`, `Test`, `Debug` and `LanguageProvider`.
 //! - `As_Str()` returns the stable kebab slug used in registry keys and DOM
-//!   prefixes (`status-item`, `scm-provider`, `command`, `webview`,
-//!   `terminal`, `test`, `debug`, `language-provider`).
+//!   prefixes (`status-item`, `scm-provider`, `command`, `webview`, `terminal`,
+//!   `test`, `debug`, `language-provider`).
 //! - `From_Str(Slug)` resolves a slug to its family.
 //! - `ALL` lists every family in table order.
 //!
@@ -81,10 +81,7 @@ impl Enum {
 
 	/// Resolves a stable slug to its family.
 	pub fn From_Str(Slug:&str) -> Option<Self> {
-		Self::ALL
-			.iter()
-			.copied()
-			.find(|Each| Each.As_Str() == Slug)
+		Self::ALL.iter().copied().find(|Each| Each.As_Str() == Slug)
 	}
 }
 

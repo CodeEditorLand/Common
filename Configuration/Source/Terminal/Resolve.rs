@@ -13,8 +13,8 @@
 //!   candidate lists on Windows and default candidates elsewhere; an unknown
 //!   name falls back to `Probe::FindExecutable(Name)`.
 //! - `ProfileEntry(Profiles, Name) -> Option<Resolved>`: reads one named
-//!   `terminal.integrated.profiles.<platform>` entry (string path or
-//!   `{ path, args }` object).
+//!   `terminal.integrated.profiles.<platform>` entry (string path or `{ path,
+//!   args }` object).
 //! - `PlatformDefaultProfile(Probe, Platform) -> Option<Resolved>`: runs the
 //!   ordered `Table::DefaultStepRows` (`Environment`, `Path`, `Absolute`) and
 //!   returns the Windows fallback row at the end; returns `None` on Unix so
@@ -137,10 +137,7 @@ pub fn ResolveNamedShell(
 }
 
 /// Reads one named entry from `terminal.integrated.profiles.<platform>`.
-pub fn ProfileEntry(
-	Profiles:Option<&Value>,
-	Name:&str,
-) -> Option<Resolved> {
+pub fn ProfileEntry(Profiles:Option<&Value>, Name:&str) -> Option<Resolved> {
 	let Entry = Profiles?.as_object()?.get(Name)?;
 
 	if Entry.is_null() {
@@ -268,13 +265,7 @@ pub fn ResolveDefaultProfile(
 		}
 
 		if let Some(Path) = ResolveNamedShell(Probe, Platform, Name) {
-			return Resolved {
-				Args:Vec::new(),
-
-				Name:Name.to_string(),
-
-				Path,
-			};
+			return Resolved { Args:Vec::new(), Name:Name.to_string(), Path };
 		}
 	}
 
@@ -292,13 +283,7 @@ pub fn ResolveDefaultProfile(
 		};
 	}
 
-	Resolved {
-		Args:Vec::new(),
-
-		Name:"sh".to_string(),
-
-		Path:"sh".to_string(),
-	}
+	Resolved { Args:Vec::new(), Name:"sh".to_string(), Path:"sh".to_string() }
 }
 
 /// Resolves the automation profile, falling back to the default profile.

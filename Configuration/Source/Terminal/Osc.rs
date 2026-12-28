@@ -14,9 +14,9 @@
 //!
 //! ## Limits
 //!
-//! - `Handled` records Land's current Sky OSC relay (`InstallProgressTerminalWorkSpace.ts`);
-//!   unhandled rows are upstream facts kept for future consumers and do not
-//!   claim runtime parsing.
+//! - `Handled` records Land's current Sky OSC relay
+//!   (`InstallProgressTerminalWorkSpace.ts`); unhandled rows are upstream facts
+//!   kept for future consumers and do not claim runtime parsing.
 
 /// One terminal OSC handler row.
 #[derive(Clone, Copy, Debug)]
@@ -44,7 +44,8 @@ pub struct Row {
 	/// Upstream sequence format.
 	pub Format:&'static str,
 
-	/// Land sequence format when it differs from `Format` (empty when identical).
+	/// Land sequence format when it differs from `Format` (empty when
+	/// identical).
 	pub LandFormat:&'static str,
 
 	/// Nonce policy for the sequence.

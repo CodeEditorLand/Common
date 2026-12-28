@@ -2,11 +2,11 @@
 //!
 //! ## Contract
 //!
-//! - `Table::Rows`: the authored family rows for status item ids, SCM
-//!   provider ids/handles, command ids, webview/terminal/test/debug handles and
-//!   language provider handles. Each row names the family's id shape,
-//!   registration policy, disposal policy, owner class, authority, runtime
-//!   registries, DOM prefix and DOM attribute.
+//! - `Table::Rows`: the authored family rows for status item ids, SCM provider
+//!   ids/handles, command ids, webview/terminal/test/debug handles and language
+//!   provider handles. Each row names the family's id shape, registration
+//!   policy, disposal policy, owner class, authority, runtime registries, DOM
+//!   prefix and DOM attribute.
 //! - `Validate::Table`: uniqueness and completeness gate (unique families,
 //!   symbols and DOM prefixes, unambiguous prefixes, every family present,
 //!   runtime registry rows complete, sample DOM handle round-trips).

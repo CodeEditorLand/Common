@@ -8,6 +8,8 @@
 //!   `Common::Endpoint::Table` by `Maintain Codegen Endpoint`.
 //! - `URISchemeRegistry`: scheme constants projected from
 //!   `Common::URI::Scheme::Table` by `Maintain Codegen URISchemeRegistry`.
+//! - `ObjectOwnership`: per-object ownership family constants projected from
+//!   `Common::ObjectOwnership::Table` by `Maintain Codegen ObjectOwnership`.
 //! - `TerminalRegistry`: shell, profile, OSC, environment, PTY and persistence
 //!   constants projected from `Common::Terminal::Table` by
 //!   `Maintain Codegen TerminalRegistry` and mirrored by
@@ -43,6 +45,8 @@ pub mod ProductIdentity;
 pub mod Endpoint;
 
 pub mod URISchemeRegistry;
+
+pub mod ProviderRegistration;
 
 pub mod ObjectOwnership;
 

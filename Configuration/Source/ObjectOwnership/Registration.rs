@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Enum`: `Exclusive` (a second registration for an owned id is refused)
-//!   and `Upsert` (the same owner may replace the value of an already-owned id;
-//!   a different owner is still refused).
+//! - `Enum`: `Exclusive` (a second registration for an owned id is refused) and
+//!   `Upsert` (the same owner may replace the value of an already-owned id; a
+//!   different owner is still refused).
 //! - Every family has exactly one registration policy; duplicate attempts are
 //!   reported through `Hosted::Object::Rejection::Duplicate` and counted in
 //!   `Hosted::Object::Counters::Duplicates_Refused`.

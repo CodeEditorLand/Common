@@ -3,10 +3,10 @@
 //! ## Contract
 //!
 //! - `Rows`: the only authored list of owned object families (status item ids,
-//!   SCM provider ids/handles, command ids, webview/terminal/test/debug
-//!   handles and language provider handles). Each row names its id shape,
-//!   registration policy, disposal policy, owner class, authority, runtime
-//!   registries, DOM prefix and DOM attribute.
+//!   SCM provider ids/handles, command ids, webview/terminal/test/debug handles
+//!   and language provider handles). Each row names its id shape, registration
+//!   policy, disposal policy, owner class, authority, runtime registries, DOM
+//!   prefix and DOM attribute.
 //! - The runtime registries named by each row are the existing owners of the
 //!   object payloads; the generated Rust and TypeScript projections and the
 //!   `object-ownership` validator derive from this table and verify every
@@ -31,10 +31,7 @@ use super::{
 	IdShape::Enum as IdShape,
 	OwnerRole::Enum as OwnerRole,
 	Registration::Enum as Registration,
-	Row::{
-		Row,
-		Runtime_Registry,
-	},
+	Row::{Row, Runtime_Registry},
 };
 
 const StatusItem_Registries:&[Runtime_Registry] = &[

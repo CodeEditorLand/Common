@@ -19,6 +19,13 @@
 //!   `TypeScript/Generated/TelemetrySchema.ts`) with `rerun-if-changed` on the
 //!   schema, write-if-changed so unchanged inputs stay cached. An invalid
 //!   schema fails this build.
+//! - Validates the one authored provider-registration family table in
+//!   `Configuration/Source/Provider/Registration.rs`, then emits the generated
+//!   typed Rust and TypeScript adapters
+//!   (`Configuration/Source/Generated/ProviderRegistration.rs` and
+//!   `TypeScript/Generated/ProviderRegistration/ProviderRegistration.ts`) with
+//!   `rerun-if-changed` on the table and write-if-changed so unchanged inputs
+//!   stay cached. An invalid table fails this build.
 //! - Refuses an unreadable manifest or an identity capture failure (mechanism:
 //!   `Result` propagated with `?`).
 //!
@@ -64,12 +71,23 @@ const GeneratedTelemetryRust:&str =
 const GeneratedTelemetryTypeScript:&str =
 	"TypeScript/Generated/TelemetrySchema.ts";
 
+const ProviderRegistrationSource:&str =
+	"Configuration/Source/Provider/Registration.rs";
+
+const GeneratedProviderRegistrationRust:&str =
+	"Configuration/Source/Generated/ProviderRegistration.rs";
+
+const GeneratedProviderRegistrationTypeScript:&str =
+	"TypeScript/Generated/ProviderRegistration/ProviderRegistration.ts";
+
 fn main() -> Result<(), Box<dyn std::error::Error>> {
 	Identity::Emit::Standard::Fn()?;
 
 	EmitErrorTaxonomy()?;
 
 	EmitTelemetrySchema()?;
+
+	EmitProviderRegistration()?;
 
 	Ok(())
 }
@@ -109,8 +127,31 @@ fn EmitTelemetrySchema() -> Result<(), Box<dyn std::error::Error>> {
 	Ok(())
 }
 
+fn EmitProviderRegistration() -> Result<(), Box<dyn std::error::Error>> {
+	println!("cargo:rerun-if-changed={ProviderRegistrationSource}");
+
+	ProviderRegistration::Validate().map_err(|Reason| {
+		std::io::Error::new(std::io::ErrorKind::InvalidData, Reason)
+	})?;
+
+	EmitProjection(
+		GeneratedProviderRegistrationRust,
+		&ProviderRegistration::Render_Rust(),
+	)?;
+
+	EmitProjection(
+		GeneratedProviderRegistrationTypeScript,
+		&ProviderRegistration::Render_TypeScript(),
+	)?;
+
+	Ok(())
+}
+
 #[path = "../../../Substrate/Hosted/Source/ErrorTaxonomy.rs"]
 mod ErrorTaxonomy;
 
 #[path = "Source/Communication/Telemetry/Schema.rs"]
 mod TelemetrySchema;
+
+#[path = "Source/Provider/Registration.rs"]
+mod ProviderRegistration;

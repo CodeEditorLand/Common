@@ -1,12 +1,4 @@
-use super::{
-	Dom,
-	Family,
-	Find,
-	IdShape,
-	Render,
-	Table,
-	Validate,
-};
+use super::{Dom, Family, Find, IdShape, Render, Table, Validate};
 
 #[test]
 fn Authored_Table_Validates_And_Covers_Every_Family() {
@@ -16,7 +8,10 @@ fn Authored_Table_Validates_And_Covers_Every_Family() {
 		assert!(Find::Fn(*Family).is_some(), "missing row for {Family}");
 	}
 
-	assert_eq!(Find::By_Slug("scm-provider").map(|Row| Row.Family), Some(Family::Enum::SCMProvider));
+	assert_eq!(
+		Find::By_Slug("scm-provider").map(|Row| Row.Family),
+		Some(Family::Enum::SCMProvider)
+	);
 
 	assert!(Find::By_Slug("no-such-family").is_none());
 }
@@ -27,10 +22,16 @@ fn Dom_Handles_Round_Trip_For_Every_Row() {
 		let Id = match Row.Id_Shape {
 			IdShape::Enum::NumericHandle => "42",
 
-			IdShape::Enum::StableIdentifier | IdShape::Enum::Mixed => "object-42",
+			IdShape::Enum::StableIdentifier | IdShape::Enum::Mixed => {
+				"object-42"
+			},
 		};
 
-		assert!(Dom::Validate_Id(Row, Id), "{} refuses {Id}", Row.Family.As_Str());
+		assert!(
+			Dom::Validate_Id(Row, Id),
+			"{} refuses {Id}",
+			Row.Family.As_Str()
+		);
 
 		let Handle = Dom::Dom_ID(Row, Id);
 
@@ -77,7 +78,12 @@ fn Duplicate_Prefix_And_Missing_Family_Are_Refused() {
 fn Render_Emits_Every_Family_And_Helper() {
 	let Rust = Render::Rust();
 
-	assert!(Rust.contains(&format!("pub const Count:usize = {};", Table::Rows.len())));
+	assert!(
+		Rust.contains(&format!(
+			"pub const Count:usize = {};",
+			Table::Rows.len()
+		))
+	);
 
 	let TypeScript = Render::TypeScript();
 
@@ -88,7 +94,11 @@ fn Render_Emits_Every_Family_And_Helper() {
 	assert!(TypeScript.contains("export const ParseObjectOwnershipDomId"));
 
 	for Row in Table::Rows {
-		assert!(Rust.contains(&format!("pub const {}:&str = \"{}\";", Row.Symbol, Row.Family.As_Str())));
+		assert!(Rust.contains(&format!(
+			"pub const {}:&str = \"{}\";",
+			Row.Symbol,
+			Row.Family.As_Str()
+		)));
 
 		assert!(TypeScript.contains(&format!("Symbol: \"{}\"", Row.Symbol)));
 	}

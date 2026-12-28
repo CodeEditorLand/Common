@@ -67,6 +67,10 @@ pub mod Endpoint;
 /// registry
 pub mod URI;
 
+/// the one authored provider-registration family table and typed broker
+/// adapter projections
+pub mod Provider;
+
 /// the one authored per-object ownership family contract (status items, SCM
 /// providers, commands, webviews, terminals, tests, debug and language
 /// providers)

@@ -229,7 +229,8 @@ fn Platform_Default_Order_Is_Table_Driven() {
 	assert_eq!(Default.Name, "PowerShell");
 	assert_eq!(Default.Path, "C:/pwsh.exe");
 
-	let Powershell = FakeProbe::New().WithExecutable("powershell", "C:/powershell.exe");
+	let Powershell =
+		FakeProbe::New().WithExecutable("powershell", "C:/powershell.exe");
 
 	let Default = super::Resolve::PlatformDefaultProfile(
 		&Powershell,
@@ -240,7 +241,8 @@ fn Platform_Default_Order_Is_Table_Driven() {
 	assert_eq!(Default.Name, "Windows PowerShell");
 	assert_eq!(Default.Path, "C:/powershell.exe");
 
-	let Comspec = FakeProbe::New().WithEnvironment("COMSPEC", "C:/Windows/cmd.exe");
+	let Comspec =
+		FakeProbe::New().WithEnvironment("COMSPEC", "C:/Windows/cmd.exe");
 
 	let Default = super::Resolve::PlatformDefaultProfile(
 		&Comspec,
@@ -285,7 +287,10 @@ fn Platform_Default_Order_Is_Table_Driven() {
 	assert_eq!(Default.Path, "/bin/zsh");
 
 	assert_eq!(
-		super::Resolve::PlatformDefaultProfile(&Empty, super::Platform::Enum::Unix),
+		super::Resolve::PlatformDefaultProfile(
+			&Empty,
+			super::Platform::Enum::Unix
+		),
 		None
 	);
 
@@ -312,12 +317,11 @@ fn ResolveAutomationProfile_Prefers_Configured_Path() {
 		Args:Vec::new(),
 	};
 
-	let Automation = json!({ "path": "/opt/pwsh", "args": ["-NoProfile"], "name": "Task" });
+	let Automation =
+		json!({ "path": "/opt/pwsh", "args": ["-NoProfile"], "name": "Task" });
 
-	let Resolved = super::Resolve::ResolveAutomationProfile(
-		Some(&Automation),
-		&Default,
-	);
+	let Resolved =
+		super::Resolve::ResolveAutomationProfile(Some(&Automation), &Default);
 
 	assert_eq!(Resolved.Name, "Task");
 	assert_eq!(Resolved.Path, "/opt/pwsh");
@@ -358,14 +362,32 @@ fn Environment_Merge_Orders_Layers_On_Windows() {
 
 	assert_eq!(Merged.Environment.get("VSCODE_PID"), None);
 	assert_eq!(Merged.Environment.get("ELECTRON_RUN_AS_NODE"), None);
-	assert_eq!(Merged.Environment.get("TERM_PROGRAM").map(String::as_str), Some("vscode"));
-	assert_eq!(Merged.Environment.get("COLORTERM").map(String::as_str), Some("truecolor"));
+	assert_eq!(
+		Merged.Environment.get("TERM_PROGRAM").map(String::as_str),
+		Some("vscode")
+	);
+	assert_eq!(
+		Merged.Environment.get("COLORTERM").map(String::as_str),
+		Some("truecolor")
+	);
 	assert_eq!(Merged.Environment.get("TERM"), None);
-	assert_eq!(Merged.Environment.get("Path").map(String::as_str), Some("C:/bin"));
+	assert_eq!(
+		Merged.Environment.get("Path").map(String::as_str),
+		Some("C:/bin")
+	);
 	assert_eq!(Merged.Environment.get("PATH"), None);
-	assert_eq!(Merged.Environment.get("EXTENSION_ONLY").map(String::as_str), Some("yes"));
-	assert_eq!(Merged.Environment.get("ZDOTDIR").map(String::as_str), Some("C:/tmp/z"));
-	assert_eq!(Merged.Environment.get("VSCODE_NONCE").map(String::as_str), Some("abc"));
+	assert_eq!(
+		Merged.Environment.get("EXTENSION_ONLY").map(String::as_str),
+		Some("yes")
+	);
+	assert_eq!(
+		Merged.Environment.get("ZDOTDIR").map(String::as_str),
+		Some("C:/tmp/z")
+	);
+	assert_eq!(
+		Merged.Environment.get("VSCODE_NONCE").map(String::as_str),
+		Some("abc")
+	);
 	assert_eq!(Merged.Environment.get("KEEP").map(String::as_str), Some("2"));
 	assert_eq!(Merged.Environment.get("REMOVE"), None);
 	assert_eq!(Merged.Removed, vec!["REMOVE".to_string()]);
@@ -389,10 +411,22 @@ fn Environment_Merge_Keeps_Case_Variants_On_Unix() {
 	);
 
 	assert_eq!(Merged.Environment.get("VSCODE_PID"), None);
-	assert_eq!(Merged.Environment.get("Path").map(String::as_str), Some("/bin"));
-	assert_eq!(Merged.Environment.get("PATH").map(String::as_str), Some("/usr/bin"));
-	assert_eq!(Merged.Environment.get("TERM").map(String::as_str), Some("xterm-256color"));
-	assert_eq!(Merged.Environment.get("VSCODE_NONCE").map(String::as_str), Some("nonce"));
+	assert_eq!(
+		Merged.Environment.get("Path").map(String::as_str),
+		Some("/bin")
+	);
+	assert_eq!(
+		Merged.Environment.get("PATH").map(String::as_str),
+		Some("/usr/bin")
+	);
+	assert_eq!(
+		Merged.Environment.get("TERM").map(String::as_str),
+		Some("xterm-256color")
+	);
+	assert_eq!(
+		Merged.Environment.get("VSCODE_NONCE").map(String::as_str),
+		Some("nonce")
+	);
 	assert!(Merged.Removed.is_empty());
 }
 
@@ -427,9 +461,19 @@ fn Environment_Set_And_Remove_Fold_Case_On_Windows() {
 
 	let mut Unix:HashMap<String, String> = HashMap::new();
 
-	super::Environment::Set(super::Platform::Enum::Unix, &mut Unix, "Path", "full");
+	super::Environment::Set(
+		super::Platform::Enum::Unix,
+		&mut Unix,
+		"Path",
+		"full",
+	);
 
-	super::Environment::Set(super::Platform::Enum::Unix, &mut Unix, "PATH", "reduced");
+	super::Environment::Set(
+		super::Platform::Enum::Unix,
+		&mut Unix,
+		"PATH",
+		"reduced",
+	);
 
 	assert_eq!(Unix.len(), 2);
 }
@@ -451,10 +495,7 @@ fn Osc_Rows_Keep_EnvJson_And_EnvJSON_Compatibility() {
 
 	assert!(!super::Table::OscOf(133, "A").unwrap().Handled);
 
-	assert!(super::Table::OscOf(633, "P")
-		.unwrap()
-		.LandFormat
-		.contains("cwd="));
+	assert!(super::Table::OscOf(633, "P").unwrap().LandFormat.contains("cwd="));
 }
 
 #[test]
