@@ -3,11 +3,11 @@
 //! ## Contract
 //!
 //! - `Fn(Tag, Message)`: emits the span `land:<tier>:error` with `error_tag` =
-//!   `Tag` and `error_message` = `Message`, through `Capture::Event::Fn`.
+//!   `Tag` and `error_message` = `Message`, through `Capture::Event::Try_Fn`.
 //! - `MUST` fall back to the tier `common` when `Client::TierStatic` is unset
 //!   (mechanism: `unwrap_or("common")`).
 //! - `MUST NOT` emit anything when the OTLP gate is closed (mechanism:
-//!   `Capture::Event::Fn` delegates to the gated span exporter).
+//!   `Capture::Event::Try_Fn` delegates to the gated span exporter).
 //!
 //! ## Limits
 //!

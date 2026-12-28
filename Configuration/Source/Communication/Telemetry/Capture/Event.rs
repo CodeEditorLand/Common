@@ -7,29 +7,21 @@
 //!   `EmitOTLPSpan::Span::Fn`; an unknown event, unknown property, missing
 //!   required property or mistyped value is refused with `Err(Refusal)` and
 //!   nothing is emitted.
-//! - `Fn(EventName, Properties)`: same as `Try_Fn` for callers that do not
-//!   inspect the refusal; a refused event is dropped.
 //! - `Typed(Event, Properties)`: emits one generated
 //!   `Common::Generated::TelemetrySchema::Event` row after validating its
 //!   properties; dynamic `{command}` rows use `Try_Fn` with the generated name
 //!   helper.
 //! - `MUST NOT` emit when `Allowed::OTLP::Fn()` is `false` (mechanism:
 //!   `EmitOTLPSpan::Span::Fn` early return).
+//! - There is no unvalidated string emit entry: callers either pass a
+//!   generated `Event` row through `Typed` or a schema name through `Try_Fn`,
+//!   which returns the refusal instead of bypassing validation.
 //!
 //! ## Limits
 //!
 //! - `Properties` values are strings only.
 //! - Fire-and-forget: no delivery guarantee and no result returned.
 //! - A zero-duration span is emitted (start and end read back-to-back).
-
-/// Captures a named event as an OTLP span.
-///
-/// # Parameters
-/// * `EventName` - A wire event id authored in `Telemetry::Schema`.
-/// * `Properties` - Optional key-value pairs of additional span attributes.
-pub fn Fn(EventName:&str, Properties:Option<Vec<(&str, &str)>>) {
-	let _ = Try_Fn(EventName, Properties);
-}
 
 /// Validates and emits one named event; refuses unknown events and properties.
 pub fn Try_Fn(

@@ -3,11 +3,11 @@
 //! ## Contract
 //!
 //! - `Fn()`: emits the span `land:<tier>:session:start` with `pid`, `os` and
-//!   `arch` attributes, through `Capture::Event::Fn`.
+//!   `arch` attributes, through `Capture::Event::Try_Fn`.
 //! - `MUST` fall back to the tier `common` when `Client::TierStatic` is unset
 //!   (mechanism: `unwrap_or("common")`).
 //! - `MUST NOT` emit anything when the OTLP gate is closed (mechanism:
-//!   `Capture::Event::Fn` delegates to the gated span exporter).
+//!   `Capture::Event::Try_Fn` delegates to the gated span exporter).
 //!
 //! ## Limits
 //!

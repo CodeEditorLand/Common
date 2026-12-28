@@ -3,7 +3,8 @@
 //! ## Contract
 //!
 //! - `Struct` implements `Generator::Trait`; `Generate() -> Type` mints a fresh
-//!   UUID v4 string per call (mechanism: `uuid::Uuid::new_v4().to_string()`).
+//!   UUID v4 string per call through the shared `Hosted::Identity::UUID::Mint`
+//!   owner.
 //!
 //! ## Limits
 //!

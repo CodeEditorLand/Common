@@ -1533,6 +1533,14 @@ pub fn Render_Rust() -> String {
 			}
 		}
 	}
+	for Id in MARKS {
+		for Prop in MarkProperties(Id) {
+			if !SeenKeys.contains(&Prop.Key) {
+				SeenKeys.push(Prop.Key);
+				KeyConsts.push((KeyVariant(Prop.Key), Prop.Key));
+			}
+		}
+	}
 	KeyConsts.sort_by(|A, B| A.0.cmp(&B.0));
 
 	Out.push_str("/// Generated property-key constants; pass these instead of hand strings.\npub mod Keys {\n");
@@ -1557,6 +1565,15 @@ pub fn Render_Rust() -> String {
 			}
 		}
 	}
+	for Id in MARKS {
+		for Prop in MarkProperties(Id) {
+			if !SeenAttrs.contains(&Prop.OTelAttribute) {
+				SeenAttrs.push(Prop.OTelAttribute);
+				AttrConsts
+					.push((KeyVariant(Prop.OTelAttribute), Prop.OTelAttribute));
+			}
+		}
+	}
 	AttrConsts.sort_by(|A, B| A.0.cmp(&B.0));
 
 	Out.push_str("/// Generated OTel attribute-name constants; pass these instead of hand strings.\npub mod OTelAttributes {\n");
@@ -1574,6 +1591,14 @@ pub fn Render_Rust() -> String {
 	let mut OneDSConsts:Vec<(String, &'static str)> = Vec::new();
 	for Each in EVENTS {
 		for Prop in Each.Properties {
+			if !SeenOneDS.contains(&Prop.OneDSKey) {
+				SeenOneDS.push(Prop.OneDSKey);
+				OneDSConsts.push((KeyVariant(Prop.OneDSKey), Prop.OneDSKey));
+			}
+		}
+	}
+	for Id in MARKS {
+		for Prop in MarkProperties(Id) {
 			if !SeenOneDS.contains(&Prop.OneDSKey) {
 				SeenOneDS.push(Prop.OneDSKey);
 				OneDSConsts.push((KeyVariant(Prop.OneDSKey), Prop.OneDSKey));
@@ -1688,6 +1713,14 @@ pub fn Render_TypeScript() -> String {
 			}
 		}
 	}
+	for Id in MARKS {
+		for Prop in MarkProperties(Id) {
+			if !SeenKeys.contains(&Prop.Key) {
+				SeenKeys.push(Prop.Key);
+				KeyConsts.push((KeyVariant(Prop.Key), Prop.Key));
+			}
+		}
+	}
 	KeyConsts.sort_by(|A, B| A.0.cmp(&B.0));
 
 	Out.push_str("export const TelemetryAttributes = {\n");
@@ -1700,6 +1733,14 @@ pub fn Render_TypeScript() -> String {
 	let mut OneDSConsts:Vec<(String, &'static str)> = Vec::new();
 	for Each in EVENTS {
 		for Prop in Each.Properties {
+			if !SeenOneDS.contains(&Prop.OneDSKey) {
+				SeenOneDS.push(Prop.OneDSKey);
+				OneDSConsts.push((KeyVariant(Prop.OneDSKey), Prop.OneDSKey));
+			}
+		}
+	}
+	for Id in MARKS {
+		for Prop in MarkProperties(Id) {
 			if !SeenOneDS.contains(&Prop.OneDSKey) {
 				SeenOneDS.push(Prop.OneDSKey);
 				OneDSConsts.push((KeyVariant(Prop.OneDSKey), Prop.OneDSKey));

@@ -6,7 +6,7 @@
 //!   and emits the session-start OTLP span once; a second call logs a warning
 //!   naming the kept tier and emits nothing (idempotent across calls).
 //! - `MUST NOT` emit when `Allowed::OTLP::Fn()` is `false` (mechanism:
-//!   `Capture::Event::Fn` and `EmitOTLPSpan::Span::Fn` return early).
+//!   `Capture::Event::Try_Fn` and `EmitOTLPSpan::Span::Fn` return early).
 //!
 //! ## Limits
 //!

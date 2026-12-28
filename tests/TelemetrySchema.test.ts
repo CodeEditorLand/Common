@@ -31,6 +31,7 @@ import {
 	TelemetryEvents,
 	TelemetryIPCSpanName,
 	TelemetryMappings,
+	TelemetryOneDSKeys,
 	TelemetrySchemaDigest,
 	TelemetrySessionStartName,
 	ValidateTelemetryEvent,
@@ -125,6 +126,11 @@ describe("generated telemetry schema", () => {
 		expect(TelemetryAttributes.PID).toBe("pid");
 		expect(TelemetryAttributes.OS).toBe("os");
 		expect(TelemetryAttributes.Arch).toBe("arch");
+		expect(TelemetryAttributes.Available).toBe("available");
+		expect(TelemetryOneDSKeys.Available).toBe("available");
+		expect(GeneratedRust).toContain(
+			'pub const Available:&str = "available";',
+		);
 	});
 
 	it("rejects unknown events, unknown properties, missing required properties and mistyped values", () => {
@@ -163,6 +169,51 @@ describe("generated telemetry schema", () => {
 });
 
 describe("telemetry call-site drift", () => {
+	function Invocations(Text: string, Pattern: RegExp): string[] {
+		const Out: string[] = [];
+
+		for (const Match of Text.matchAll(Pattern)) {
+			const Open = (Match.index ?? 0) + Match[0].lastIndexOf("(");
+
+			let Depth = 0;
+
+			let InString: string | null = null;
+
+			let Escaped = false;
+
+			for (let Index = Open; Index < Text.length; Index++) {
+				const Char = Text[Index];
+
+				if (InString) {
+					if (Escaped) Escaped = false;
+					else if (Char === "\\") Escaped = true;
+					else if (Char === InString) InString = null;
+
+					continue;
+				}
+
+				if (Char === '"' || Char === "'" || Char === "`") {
+					InString = Char;
+
+					continue;
+				}
+
+				if (Char === "(") Depth++;
+				else if (Char === ")") {
+					Depth--;
+
+					if (Depth === 0) {
+						Out.push(Text.slice(Open + 1, Index));
+
+						break;
+					}
+				}
+			}
+		}
+
+		return Out;
+	}
+
 	it("every remaining Mountain otel_span!/otel_event! literal resolves to a schema row", () => {
 		const Unknown: string[] = [];
 
@@ -176,6 +227,117 @@ describe("telemetry call-site drift", () => {
 
 		expect(Unknown).toEqual([]);
 	}, 60000);
+
+	it("Mountain otel_span!/otel_event! call sites use generated event and attribute constants", () => {
+		const HandAttributeKey =
+			/\(\s*"(?:address|arch|diagnostics\.[a-z_]+|error|error_message|error_tag|event\.name|exthost\.[a-z]+|extension\.[a-z]+|handle|ipc\.command|lifecycle\.[a-z]+|method|os|outcome|pid|port|rpc\.[a-z]+|sidecar|telemetry\.source|tile\.[a-z]+|track\.[a-z]+|update\.[a-z]+|validation|viewType|worker_count)"/;
+
+		const Offenders: string[] = [];
+
+		let Count = 0;
+
+		for (const File of Files(
+			resolve(LandRoot, "Element/Mountain/Configuration/Source"),
+			".rs",
+		)) {
+			const Text = readFileSync(File, "utf8");
+
+			for (const Invocation of Invocations(
+				Text,
+				/otel_(?:span|event)!\s*\(/g,
+			)) {
+				Count++;
+
+				const EventExpression =
+					Invocation.split(",")[0]?.trim() ?? "";
+
+				if (EventExpression.startsWith('"'))
+					Offenders.push(
+						`${File}: literal event name ${EventExpression}`,
+					);
+
+				if (
+					!EventExpression.includes(
+						"Common::Generated::TelemetrySchema::Event::",
+					) &&
+					!/^&?SpanName\b/.test(EventExpression)
+				)
+					Offenders.push(
+						`${File}: untyped event expression ${EventExpression}`,
+					);
+
+				if (HandAttributeKey.test(Invocation))
+					Offenders.push(
+						`${File}: hand attribute key in ${EventExpression}`,
+					);
+			}
+		}
+
+		expect(Count).toBeGreaterThan(25);
+		expect(Offenders).toEqual([]);
+	}, 60000);
+
+	it("Mountain IPC span labels use the generated ipc.command constant", () => {
+		const RecordSource = readFileSync(
+			resolve(
+				LandRoot,
+				"Element/Mountain/Configuration/Source/IPC/ReactorObservation/Record.rs",
+			),
+			"utf8",
+		);
+
+		expect(RecordSource).not.toContain('("ipc.command"');
+		expect(RecordSource).toContain("OTelAttributes::IPCCommand");
+	});
+
+	it("Common Capture::Event exposes no unvalidated string emit entry", () => {
+		const Source = readFileSync(
+			resolve(
+				LandRoot,
+				"Element/Common/Configuration/Source/Communication/Telemetry/Capture/Event.rs",
+			),
+			"utf8",
+		);
+
+		expect(Source).not.toMatch(/pub fn Fn\s*\(/);
+		expect(Source).toContain("pub fn Try_Fn");
+		expect(Source).toContain("pub fn Typed");
+	});
+
+	it("Mountain instrumentation macros route through schema-checked emitters", () => {
+		const Root = resolve(
+			LandRoot,
+			"Element/Mountain/Configuration/Source/Diagnostics",
+		);
+
+		const SpanMacro = readFileSync(
+			resolve(Root, "Macro/OTelSpan.rs"),
+			"utf8",
+		);
+
+		const EventMacro = readFileSync(
+			resolve(Root, "Macro/OTelEvent.rs"),
+			"utf8",
+		);
+
+		expect(SpanMacro).toContain("EmitSpan::Checked");
+		expect(SpanMacro).not.toContain("EmitSpan::Fn");
+		expect(EventMacro).toContain("EmitEvent::Checked");
+		expect(EventMacro).not.toContain("EmitEvent::Fn");
+
+		const SpanEmit = readFileSync(
+			resolve(Root, "Emit/EmitSpan.rs"),
+			"utf8",
+		);
+
+		const EventEmit = readFileSync(
+			resolve(Root, "Emit/EmitEvent.rs"),
+			"utf8",
+		);
+
+		expect(SpanEmit).toContain("Event::Resolve(Name)");
+		expect(EventEmit).toContain("Event::Resolve(Name)");
+	});
 
 	it("every literal land:* mark in Sky resolves to a generated mark row", () => {
 		const Unknown: string[] = [];
@@ -194,4 +356,50 @@ describe("telemetry call-site drift", () => {
 
 		expect(Unknown).toEqual([]);
 	});
+
+	it("Sky mark and measure call sites use generated TelemetryEvents constants", () => {
+		const Offenders: string[] = [];
+
+		let GeneratedUses = 0;
+
+		const SkyFiles = Files(
+			resolve(LandRoot, "Element/Sky/Source"),
+			".ts",
+		).concat(Files(resolve(LandRoot, "Element/Sky/Source"), ".astro"));
+
+		for (const File of SkyFiles) {
+			const Text = readFileSync(File, "utf8");
+
+			GeneratedUses += [
+				...Text.matchAll(/TelemetryEvents\.[A-Za-z0-9_]+/g),
+			].length;
+
+			for (const Invocation of Invocations(
+				Text,
+				/performance\.(?:mark|measure)\(/g,
+			)) {
+				const First = Invocation.trim().split(",")[0]?.trim() ?? "";
+
+				if (/^["']/.test(First))
+					Offenders.push(`${File}: literal mark name ${First}`);
+
+				if (/^`/.test(First) && !First.includes("${"))
+					Offenders.push(
+						`${File}: static template mark name ${First}`,
+					);
+			}
+
+			if (
+				(Text.includes("TelemetryEvents.") ||
+					/performance\.(?:mark|measure)\([^)]*land:/.test(Text)) &&
+				!Text.includes("Generated/TelemetrySchema.js")
+			)
+				Offenders.push(
+					`${File}: mark site without the generated telemetry schema import`,
+				);
+		}
+
+		expect(GeneratedUses).toBeGreaterThanOrEqual(50);
+		expect(Offenders).toEqual([]);
+	}, 60000);
 });

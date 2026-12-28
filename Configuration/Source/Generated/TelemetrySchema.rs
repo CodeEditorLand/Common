@@ -1536,6 +1536,7 @@ const PROPERTIES_TelemetryPublicLog:&[crate::Telemetry::Schema::Property] = &[
 pub mod Keys {
 	pub const Address:&str = "address";
 	pub const Arch:&str = "arch";
+	pub const Available:&str = "available";
 	pub const DiagnosticsChangedURIs:&str = "diagnostics.changed_uris";
 	pub const DiagnosticsClearedURIs:&str = "diagnostics.cleared_uris";
 	pub const DiagnosticsEntries:&str = "diagnostics.entries";
@@ -1580,6 +1581,7 @@ pub mod Keys {
 pub mod OTelAttributes {
 	pub const Address:&str = "address";
 	pub const Arch:&str = "arch";
+	pub const Available:&str = "available";
 	pub const DiagnosticsChangedURIs:&str = "diagnostics.changed_uris";
 	pub const DiagnosticsClearedURIs:&str = "diagnostics.cleared_uris";
 	pub const DiagnosticsEntries:&str = "diagnostics.entries";
@@ -1624,6 +1626,7 @@ pub mod OTelAttributes {
 pub mod OneDSKeys {
 	pub const Address:&str = "address";
 	pub const Arch:&str = "arch";
+	pub const Available:&str = "available";
 	pub const DiagnosticsChangedURIs:&str = "diagnostics.changed_uris";
 	pub const DiagnosticsClearedURIs:&str = "diagnostics.cleared_uris";
 	pub const DiagnosticsEntries:&str = "diagnostics.entries";
@@ -1803,4 +1806,3 @@ pub fn IpcSpanName(Command:&str, Error:bool) -> String {
 pub fn Validate_Event(Id:&str, Properties:&[(&str, &str)]) -> Result<(), crate::Telemetry::Schema::Refusal> {
 	crate::Telemetry::Schema::Validate_Event(Id, Properties)
 }
-

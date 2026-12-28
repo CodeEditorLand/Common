@@ -132,6 +132,7 @@ export type TelemetryEventName = (typeof TelemetryEvents)[keyof typeof Telemetry
 export const TelemetryAttributes = {
 	Address: "address",
 	Arch: "arch",
+	Available: "available",
 	DiagnosticsChangedURIs: "diagnostics.changed_uris",
 	DiagnosticsClearedURIs: "diagnostics.cleared_uris",
 	DiagnosticsEntries: "diagnostics.entries",
@@ -175,6 +176,7 @@ export const TelemetryAttributes = {
 export const TelemetryOneDSKeys = {
 	Address: "address",
 	Arch: "arch",
+	Available: "available",
 	DiagnosticsChangedURIs: "diagnostics.changed_uris",
 	DiagnosticsClearedURIs: "diagnostics.cleared_uris",
 	DiagnosticsEntries: "diagnostics.entries",
@@ -531,4 +533,3 @@ export function TelemetryErrorName(Tier: string): string {
 export function TelemetryIPCSpanName(Command: string, Error: boolean): string {
 	return Error ? `land:mountain:ipc:${Command}:error` : `land:mountain:ipc:${Command}`;
 }
-
