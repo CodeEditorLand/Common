@@ -17,7 +17,6 @@
 pub fn Fn(
 	Query:String,
 ) -> Action::Struct<Arc<dyn Registry::Trait>, Common::Enum, Option<Value>> {
-
 	Action::Struct::New(Arc::new(move |Registry:Arc<dyn Registry::Trait>| {
 		let QueryClone = Query.clone();
 

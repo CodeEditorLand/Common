@@ -96,9 +96,9 @@ describe("generated diagnostic message catalog", () => {
 			}),
 		).toBe("Resource not found: /tmp/a");
 
-		expect(
-			RenderMessageCatalog("common.filesystem.not-found"),
-		).toBe("Resource not found: {Path}");
+		expect(RenderMessageCatalog("common.filesystem.not-found")).toBe(
+			"Resource not found: {Path}",
+		);
 
 		expect(RenderMessageCatalog("unknown.code")).toBe("unknown.code");
 

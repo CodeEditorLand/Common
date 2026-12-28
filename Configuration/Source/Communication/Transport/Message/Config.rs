@@ -25,7 +25,6 @@
 /// Global transport configuration.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Struct {
-
 	/// Default timeout for requests that don't specify one.
 	pub DefaultTimeout:Duration,
 

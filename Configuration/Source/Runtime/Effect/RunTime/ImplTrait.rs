@@ -4,7 +4,6 @@
 /// used as a runtime.
 #[async_trait]
 impl<TRunTime:Trait> Trait for Arc<TRunTime> {
-
 	/// Delegates to the wrapped runtime's `Run`.
 	///
 	/// # Errors
@@ -17,11 +16,8 @@ impl<TRunTime:Trait> Trait for Arc<TRunTime> {
 	) -> Result<TOutput, TError>
 	where
 		TCapabilityProvider: ?Sized + Send + Sync + 'static,
-
 		Self::EnvironmentType: Requires::Trait<TCapabilityProvider>,
-
 		TError: From<Common::Enum> + Send + Sync + 'static,
-
 		TOutput: Send + Sync + 'static, {
 		(**self).Run(Effect).await
 	}
@@ -32,5 +28,4 @@ use std::sync::Arc;
 use async_trait::async_trait;
 
 use crate::{Effect::Action, Environment::Requires, Error::Common};
-
 use super::Trait;

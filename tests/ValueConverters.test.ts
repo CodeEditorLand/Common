@@ -47,17 +47,26 @@ describe("ValueConverters", () => {
 	it("round-trips Position over a coordinate grid", () => {
 		for (let Line = 0; Line < 8; Line++) {
 			for (let Character = 0; Character < 8; Character++) {
-				const DTO = PositionFromUpstream({ character: Character, line: Line });
+				const DTO = PositionFromUpstream({
+					character: Character,
+					line: Line,
+				});
 
 				expect(DTO).toEqual({ column: Character, lineNumber: Line });
 
-				expect(PositionToUpstream(DTO)).toEqual({ character: Character, line: Line });
+				expect(PositionToUpstream(DTO)).toEqual({
+					character: Character,
+					line: Line,
+				});
 			}
 		}
 	});
 
 	it("reads the private Position field spelling", () => {
-		expect(PositionFromUpstream({ _character: 5, _line: 2 })).toEqual({ column: 5, lineNumber: 2 });
+		expect(PositionFromUpstream({ _character: 5, _line: 2 })).toEqual({
+			column: 5,
+			lineNumber: 2,
+		});
 	});
 
 	it("rejects a non-position value instead of defaulting", () => {
@@ -68,9 +77,18 @@ describe("ValueConverters", () => {
 
 	it("round-trips Range and accepts the private field spelling", () => {
 		const Ranges = [
-			{ end: { character: 1, line: 0 }, start: { character: 0, line: 0 } },
-			{ end: { character: 5, line: 4 }, start: { character: 3, line: 2 } },
-			{ _end: { _character: 4, _line: 3 }, _start: { _character: 2, _line: 1 } },
+			{
+				end: { character: 1, line: 0 },
+				start: { character: 0, line: 0 },
+			},
+			{
+				end: { character: 5, line: 4 },
+				start: { character: 3, line: 2 },
+			},
+			{
+				_end: { _character: 4, _line: 3 },
+				_start: { _character: 2, _line: 1 },
+			},
 		];
 
 		for (const Range of Ranges) {
@@ -83,7 +101,10 @@ describe("ValueConverters", () => {
 	});
 
 	it("maps Selection anchor/active to the one-based vanilla selection wire and back", () => {
-		const Selection = { active: { character: 4, line: 3 }, anchor: { character: 2, line: 1 } };
+		const Selection = {
+			active: { character: 4, line: 3 },
+			anchor: { character: 2, line: 1 },
+		};
 
 		const DTO = SelectionFromUpstream(Selection);
 
@@ -101,12 +122,20 @@ describe("ValueConverters", () => {
 		const URI = { toString: () => "file:///workspace/a.ts" };
 
 		const DTO = LocationFromUpstream({
-			range: { end: { character: 2, line: 1 }, start: { character: 0, line: 0 } },
+			range: {
+				end: { character: 2, line: 1 },
+				start: { character: 0, line: 0 },
+			},
 			uri: URI,
 		});
 
 		expect(DTO).toEqual({
-			range: { endColumn: 2, endLineNumber: 1, startColumn: 0, startLineNumber: 0 },
+			range: {
+				endColumn: 2,
+				endLineNumber: 1,
+				startColumn: 0,
+				startLineNumber: 0,
+			},
 			uri: "file:///workspace/a.ts",
 		});
 
@@ -122,17 +151,28 @@ describe("ValueConverters", () => {
 	it("round-trips TextEdit", () => {
 		const DTO = TextEditFromUpstream({
 			newText: "replacement",
-			range: { end: { character: 2, line: 0 }, start: { character: 1, line: 0 } },
+			range: {
+				end: { character: 2, line: 0 },
+				start: { character: 1, line: 0 },
+			},
 		});
 
 		expect(DTO).toEqual({
 			newText: "replacement",
-			range: { endColumn: 2, endLineNumber: 0, startColumn: 1, startLineNumber: 0 },
+			range: {
+				endColumn: 2,
+				endLineNumber: 0,
+				startColumn: 1,
+				startLineNumber: 0,
+			},
 		});
 
 		expect(TextEditToUpstream(DTO)).toEqual({
 			newText: "replacement",
-			range: { end: { character: 2, line: 0 }, start: { character: 1, line: 0 } },
+			range: {
+				end: { character: 2, line: 0 },
+				start: { character: 1, line: 0 },
+			},
 		});
 	});
 
@@ -148,7 +188,10 @@ describe("ValueConverters", () => {
 			const DTO = DiagnosticFromUpstream({
 				code: "c",
 				message: "m",
-				range: { end: { character: 1, line: 1 }, start: { character: 0, line: 0 } },
+				range: {
+					end: { character: 1, line: 1 },
+					start: { character: 0, line: 0 },
+				},
 				relatedInformation: [{ message: "r" }],
 				severity: Upstream,
 				source: "s",
@@ -173,7 +216,10 @@ describe("ValueConverters", () => {
 			expect(Back).toEqual({
 				code: "c",
 				message: "m",
-				range: { end: { character: 1, line: 1 }, start: { character: 0, line: 0 } },
+				range: {
+					end: { character: 1, line: 1 },
+					start: { character: 0, line: 0 },
+				},
 				relatedInformation: [{ message: "r" }],
 				severity: Upstream,
 				source: "s",
@@ -186,7 +232,10 @@ describe("ValueConverters", () => {
 		expect(
 			DiagnosticFromUpstream({
 				message: "m",
-				range: { end: { character: 0, line: 0 }, start: { character: 0, line: 0 } },
+				range: {
+					end: { character: 0, line: 0 },
+					start: { character: 0, line: 0 },
+				},
 				severity: 9,
 			}),
 		).toBeUndefined();

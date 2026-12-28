@@ -8,9 +8,7 @@
 
 #[test]
 fn Fn() {
-
 	use Common::SourceControlManagement::DTO::QuickDiff::QuickDiffState::Struct as QuickDiffState;
-
 	use TestSupport::{RoundTrip, Wire};
 
 	let State = QuickDiffState {
@@ -25,13 +23,11 @@ fn Fn() {
 
 	assert_eq!(
 		Wire::Key::Fn(&JSON, "modifiedUri"),
-
 		serde_json::json!("file:///modified.ts")
 	);
 
 	assert_eq!(
 		Wire::Key::Fn(&JSON, "originalUri"),
-
 		serde_json::json!("file:///original.ts")
 	);
 
@@ -45,7 +41,6 @@ fn Fn() {
 			"modifiedURI": "file:///modified.ts",
 			"originalURI": "file:///original.ts"
 		}),
-
 		&State,
 	);
 }

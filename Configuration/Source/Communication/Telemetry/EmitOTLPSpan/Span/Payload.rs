@@ -23,7 +23,6 @@ pub(super) fn Fn(
 
 	Tier:&str,
 ) -> String {
-
 	let AttributesJSON:Vec<serde_json::Value> = Attributes
 		.iter()
 		.map(|(Key, Value)| {

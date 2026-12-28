@@ -4,7 +4,6 @@
 #[derive(Serialize, Deserialize, Debug, Clone, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
-
 	/// Whether this group is the active group.
 	pub IsActive:bool,
 
@@ -16,9 +15,7 @@ pub struct Struct {
 }
 
 use serde::{Deserialize, Serialize};
-
 use serde_json::Value;
-
 use url::Url;
 
 use crate::Utility::URLSerializationHelper;

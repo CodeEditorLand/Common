@@ -19,7 +19,6 @@
 /// Runtime availability state for one feature or capability.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum Availability {
-
 	/// Rust-native implementation active.
 	Native,
 
@@ -49,25 +48,16 @@ pub enum Availability {
 }
 
 impl Availability {
-
 	/// Every state in canonical declaration order.
 	pub const ALL:&'static [Availability] = &[
 		Availability::Native,
-
 		Availability::Reactor,
-
 		Availability::Legacy,
-
 		Availability::Echo,
-
 		Availability::UpstreamShim,
-
 		Availability::Extension,
-
 		Availability::Cocoon,
-
 		Availability::Unavailable,
-
 		Availability::Degraded,
 	];
 
@@ -110,7 +100,6 @@ impl Availability {
 	pub fn Is_Fallback(&self) -> bool {
 		matches!(
 			self,
-
 			Availability::Legacy
 				| Availability::Echo
 				| Availability::Unavailable
@@ -120,7 +109,6 @@ impl Availability {
 }
 
 impl std::fmt::Display for Availability {
-
 	fn fmt(&self, Formatter:&mut std::fmt::Formatter<'_>) -> std::fmt::Result {
 		Formatter.write_str(self.Key())
 	}

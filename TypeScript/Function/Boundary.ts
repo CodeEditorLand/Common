@@ -49,7 +49,6 @@ export type JsonValue =
 export type BoundaryUnknownFieldPolicy = "Reject" | "Strip" | "Keep";
 
 export interface BoundaryLimit {
-
 	readonly MaxBytes: number;
 
 	readonly MaxDepth: number;
@@ -68,7 +67,6 @@ export interface BoundaryLimit {
 }
 
 export const DefaultBoundaryLimit: BoundaryLimit = {
-
 	ForbiddenKeys: ["__proto__", "constructor", "prototype"],
 
 	MaxArrayLength: 65_536,
@@ -94,7 +92,6 @@ const NormalizeCount = (
 	Maximum = Number.MAX_SAFE_INTEGER,
 ): number =>
 	Value === undefined || !Number.isFinite(Value)
-
 		? Fallback
 		: Math.min(Maximum, Math.max(0, Math.floor(Value)));
 
@@ -156,7 +153,6 @@ export type BoundaryErrorCode =
 	| "InvalidLimit";
 
 export interface BoundaryDiagnostic {
-
 	readonly Code: BoundaryErrorCode;
 
 	readonly Path: string;
@@ -166,7 +162,6 @@ export interface BoundaryDiagnostic {
 
 /** Typed boundary failure with a stable code and value path. */
 export class BoundaryError extends Error {
-
 	readonly Code: BoundaryErrorCode;
 
 	readonly Path: string;
@@ -206,7 +201,6 @@ export const FailBoundary = (
 
 	Code: BoundaryErrorCode = "InvalidType",
 ): never => {
-
 	throw new BoundaryError(Code, Path, Message);
 };
 
@@ -217,7 +211,6 @@ const DefineProperty = (
 
 	Value: unknown,
 ): void => {
-
 	Object.defineProperty(Target, Key, {
 		configurable: true,
 		enumerable: true,
@@ -241,7 +234,6 @@ const VisitJSON = (
 
 	State: { Nodes: number },
 ): JsonValue => {
-
 	if (Depth > Limit.MaxDepth) {
 		return FailBoundary(
 			Path,
@@ -456,16 +448,13 @@ const VisitJSON = (
 };
 
 const UTF8ByteLength = (Text: string): number => {
-
 	let Bytes = 0;
 
 	for (let Index = 0; Index < Text.length; Index += 1) {
 		const Code = Text.charCodeAt(Index);
 
 		if (Code < 0x80) Bytes += 1;
-
 		else if (Code < 0x800) Bytes += 2;
-
 		else if (Code >= 0xd800 && Code <= 0xdbff) {
 			Bytes += 4;
 
@@ -484,7 +473,6 @@ export const ExpectJSON = (
 
 	PartialLimit?: Partial<BoundaryLimit>,
 ): JsonValue => {
-
 	const Limit = ResolveBoundaryLimit(PartialLimit);
 
 	return VisitJSON(
@@ -512,13 +500,11 @@ export const CheckBoundaryJSON = (
 
 	PartialLimit?: Partial<BoundaryLimit>,
 ): void => {
-
 	ExpectJSON(Value, Path, PartialLimit);
 };
 
 export type BoundaryDecodeResult =
 	| { readonly Accept: true; readonly Value: JsonValue }
-
 	| { readonly Accept: false; readonly Diagnostic: BoundaryDiagnostic };
 
 /** Strictly decodes JSON text into a typed result; never throws. */
@@ -527,7 +513,6 @@ export const DecodeBoundaryJSON = (
 
 	PartialLimit?: Partial<BoundaryLimit>,
 ): BoundaryDecodeResult => {
-
 	const Limit = ResolveBoundaryLimit(PartialLimit);
 
 	if (typeof Text !== "string") {
@@ -621,7 +606,6 @@ export const EncodeBoundaryJSON = (
 
 	PartialLimit?: Partial<BoundaryLimit>,
 ): string => {
-
 	const Limit = ResolveBoundaryLimit(PartialLimit);
 
 	const Normalized = ExpectJSON(Value, "$", Limit);
@@ -663,7 +647,6 @@ export const ExpectRecord = (
 
 	PartialLimit?: Partial<BoundaryLimit>,
 ): Record<string, unknown> => {
-
 	if (typeof Value !== "object" || Value === null || Array.isArray(Value)) {
 		return FailBoundary(Path, "expected an object");
 	}
@@ -730,7 +713,6 @@ export const ExpectRecord = (
 
 /** Requires a dense array of JSON values. */
 export const ExpectArray = (Value: unknown, Path: string): unknown[] => {
-
 	if (!Array.isArray(Value)) return FailBoundary(Path, "expected an array");
 
 	return Value;
@@ -738,9 +720,7 @@ export const ExpectArray = (Value: unknown, Path: string): unknown[] => {
 
 /** Requires a string. */
 export const ExpectString = (Value: unknown, Path: string): string => {
-
 	if (typeof Value !== "string")
-
 		return FailBoundary(Path, "expected a string");
 
 	return Value;
@@ -748,7 +728,6 @@ export const ExpectString = (Value: unknown, Path: string): string => {
 
 /** Requires a finite number. */
 export const ExpectNumber = (Value: unknown, Path: string): number => {
-
 	if (typeof Value !== "number" || !Number.isFinite(Value)) {
 		return FailBoundary(
 			Path,
@@ -764,7 +743,6 @@ export const ExpectNumber = (Value: unknown, Path: string): number => {
 
 /** Requires a boolean. */
 export const ExpectBoolean = (Value: unknown, Path: string): boolean => {
-
 	if (typeof Value !== "boolean") {
 		return FailBoundary(Path, "expected a boolean");
 	}

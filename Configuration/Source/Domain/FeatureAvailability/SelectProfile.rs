@@ -23,7 +23,6 @@
 /// One generated profile candidate for selection.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Candidate<'a> {
-
 	/// Generated profile name.
 	pub Name:&'a str,
 
@@ -37,7 +36,6 @@ pub struct Candidate<'a> {
 /// The selected candidate and whether the choice was ambiguous.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Selection {
-
 	/// Index into the candidate slice.
 	pub Index:usize,
 
@@ -56,7 +54,6 @@ pub fn Fn(
 
 	Flavor:Option<&str>,
 ) -> Option<Selection> {
-
 	let Score = |Candidate:&Candidate<'_>| -> (bool, usize) {
 		let Listed = Candidate.CargoFeatures.len();
 
@@ -89,13 +86,9 @@ pub fn Fn(
 
 			Some((
 				BestIndex,
-
 				BestExact,
-
 				BestFlavor,
-
 				BestMatched,
-
 				BestAmbiguous,
 			)) => {
 				let BestKey = (BestFlavor, BestExact, BestMatched);
@@ -104,13 +97,9 @@ pub fn Fn(
 					std::cmp::Ordering::Greater => {
 						Some((
 							Index,
-
 							Exact,
-
 							FlavorMatches(Candidate),
-
 							Matched,
-
 							false,
 						))
 					},
@@ -118,13 +107,9 @@ pub fn Fn(
 					std::cmp::Ordering::Equal => {
 						Some((
 							BestIndex,
-
 							BestExact,
-
 							BestFlavor,
-
 							BestMatched,
-
 							true,
 						))
 					},
@@ -132,13 +117,9 @@ pub fn Fn(
 					std::cmp::Ordering::Less => {
 						Some((
 							BestIndex,
-
 							BestExact,
-
 							BestFlavor,
-
 							BestMatched,
-
 							BestAmbiguous,
 						))
 					},

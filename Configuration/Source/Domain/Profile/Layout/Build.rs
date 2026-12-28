@@ -112,6 +112,5 @@ pub mod BuiltinExtensionCacheDirectory {
 
 /// Returns the repository-relative `Target/<Profile>` output directory.
 pub fn ProfileOutputDirectory(Profile:&str) -> String {
-
 	format!("{}/{}", TargetDirectory::Const, Profile)
 }

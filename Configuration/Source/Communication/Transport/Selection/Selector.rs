@@ -32,7 +32,6 @@ pub mod Rank;
 
 /// Selection strategy for automatic transport selection.
 pub struct Struct {
-
 	/// Environment detector for auto-selection
 	EnvironmentDetector:Box<dyn Type::Detector::Trait + Send + Sync>,
 

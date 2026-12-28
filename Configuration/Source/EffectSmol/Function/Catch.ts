@@ -14,7 +14,6 @@ export default async <T, E extends string>(
 
 	fn: (error: { type: E; cause?: unknown }) => Async<T>,
 ): Async<T> => {
-
 	const r = await a;
 
 	if (!r.ok) return fn(r.error as { type: E; cause?: unknown });

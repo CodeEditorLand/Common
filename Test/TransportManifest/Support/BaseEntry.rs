@@ -2,7 +2,6 @@
 
 /// A valid request row used as the mutation base.
 pub(crate) fn Fn() -> Entry {
-
 	Entry {
 		ID:"ipc:configuration:get".to_string(),
 
@@ -14,9 +13,7 @@ pub(crate) fn Fn() -> Entry {
 
 		Shape:ShapeRef::New(
 			"ConfigurationGet",
-
 			"rest:configuration:get",
-
 			ShapeSource::Rest,
 		),
 
@@ -24,15 +21,12 @@ pub(crate) fn Fn() -> Entry {
 
 		Handler:HandlerRef::New(
 			"configuration:get",
-
 			"Configuration::Get",
-
 			"Fn",
 		),
 
 		EffectClaim:Some(EffectClaimRef::New(
 			"Configuration",
-
 			"configuration:get",
 		)),
 

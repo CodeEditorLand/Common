@@ -19,14 +19,9 @@
 /// Ordered component sequences identifying bundled build-output trees.
 pub const Table:&[&[&str]] = &[
 	&["Sky", "Target", "Static", "Application", "extensions"],
-
 	&["Dependency", "Microsoft", "Dependency", "Editor", "extensions"],
-
 	&["Sky", "Target"],
-
 	&["Rest", "Target"],
-
 	&["Dependency", "Microsoft", "Dependency", "Editor", "out"],
-
 	&["Dependency", "Microsoft", "Dependency", "Editor", "product.json"],
 ];

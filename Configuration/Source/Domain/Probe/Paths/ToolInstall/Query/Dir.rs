@@ -3,7 +3,6 @@
 /// Resolves a directory row (`Absolute`, `HomeRelative`, `EnvDir`) to a
 /// `PathBuf`; returns `None` for base-relative rows or a missing `$HOME`.
 pub fn Fn(Row:&super::super::Shape::Root::Struct) -> Option<PathBuf> {
-
 	Some(match Row.Kind {
 		super::super::Shape::Kind::Enum::Absolute => PathBuf::from(Row.Path),
 

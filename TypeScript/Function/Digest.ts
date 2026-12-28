@@ -25,7 +25,6 @@
  */
 
 const NormalizeLimit = (Length: number, Limit: number | undefined): number => {
-
 	if (Limit === undefined || !Number.isFinite(Limit)) return Length;
 
 	return Math.min(Length, Math.max(0, Math.floor(Limit)));
@@ -37,7 +36,6 @@ export const DigestFNV1a32 = (
 
 	Limit?: number,
 ): string => {
-
 	const End = NormalizeLimit(Bytes.length, Limit);
 
 	let Hash = 0x811c9dc5;
@@ -57,7 +55,6 @@ export const DigestFNV1a64 = (
 
 	Limit?: number,
 ): string => {
-
 	const End = NormalizeLimit(Bytes.length, Limit);
 
 	let Hash = 0xcbf29ce484222325n;
@@ -75,7 +72,6 @@ export const DigestFNV1a64 = (
 
 /** Lowercase 64-character SHA-256 hex digest of bytes. */
 export const DigestSHA256 = async (Bytes: Uint8Array): Promise<string> => {
-
 	const Subtle = globalThis.crypto?.subtle;
 
 	if (!Subtle) {

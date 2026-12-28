@@ -5,7 +5,6 @@
 /// the real built-in tree wins.
 #[test]
 fn bundled_static_roots_are_ordered() {
-
 	let Paths = super::Const;
 
 	assert!(

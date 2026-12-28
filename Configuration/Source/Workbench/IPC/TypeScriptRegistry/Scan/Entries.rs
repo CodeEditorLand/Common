@@ -7,7 +7,6 @@
 /// is skipped rather than guessed. Keys and wire strings are ASCII by
 /// construction, so the byte-wise scan cannot split a character.
 pub(crate) fn Fn(Source:&str) -> Vec<(String, String)> {
-
 	let Body =
 		C!(Take_Some_Or(super::Body::Fn(Source), Value, return Vec::new()));
 
@@ -27,9 +26,7 @@ pub(crate) fn Fn(Source:&str) -> Vec<(String, String)> {
 		let KeyStart = Index;
 
 		while Index < Bytes.len()
-
 			&& (Bytes[Index].is_ascii_alphanumeric() || Bytes[Index] == b'_')
-
 		{
 			Index += 1;
 		}

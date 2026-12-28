@@ -7,7 +7,6 @@
 ///
 /// Returns the `Report::With` error or the refusal detail with every count.
 pub fn Fn(Root:&Path, Name:&str, Silent_Scan:bool) -> Result<String, String> {
-
 	let Summary = super::super::Report::With::Fn(Root, Silent_Scan)?;
 
 	if Summary.Passed() {

@@ -20,7 +20,6 @@
 /// Every path-layout row in entry order.
 pub const All:&[Row] = &[
 	Row {
-
 		Entry:Entry::UserDirectory,
 
 		Category:Category::Storage,
@@ -29,9 +28,7 @@ pub const All:&[Row] = &[
 
 		Relative:"User",
 	},
-
 	Row {
-
 		Entry:Entry::GlobalStorageDirectory,
 
 		Category:Category::Storage,
@@ -40,9 +37,7 @@ pub const All:&[Row] = &[
 
 		Relative:"User/globalStorage",
 	},
-
 	Row {
-
 		Entry:Entry::GlobalStorageFile,
 
 		Category:Category::Storage,
@@ -51,9 +46,7 @@ pub const All:&[Row] = &[
 
 		Relative:"User/globalStorage.json",
 	},
-
 	Row {
-
 		Entry:Entry::GlobalStateFile,
 
 		Category:Category::Storage,
@@ -62,9 +55,7 @@ pub const All:&[Row] = &[
 
 		Relative:"User/globalStorage/global.json",
 	},
-
 	Row {
-
 		Entry:Entry::InstallMarkerFile,
 
 		Category:Category::Storage,
@@ -73,9 +64,7 @@ pub const All:&[Row] = &[
 
 		Relative:"User/globalStorage/storage.json",
 	},
-
 	Row {
-
 		Entry:Entry::ProfilesDirectory,
 
 		Category:Category::Storage,
@@ -84,9 +73,7 @@ pub const All:&[Row] = &[
 
 		Relative:"User/profiles",
 	},
-
 	Row {
-
 		Entry:Entry::DefaultProfileDirectory,
 
 		Category:Category::Storage,
@@ -95,9 +82,7 @@ pub const All:&[Row] = &[
 
 		Relative:"User/profiles/__default__profile__",
 	},
-
 	Row {
-
 		Entry:Entry::DefaultProfileCacheDirectory,
 
 		Category:Category::Storage,
@@ -106,9 +91,7 @@ pub const All:&[Row] = &[
 
 		Relative:"User/profiles/.cache/__default__profile__",
 	},
-
 	Row {
-
 		Entry:Entry::WorkspaceStorageDirectory,
 
 		Category:Category::Storage,
@@ -117,9 +100,7 @@ pub const All:&[Row] = &[
 
 		Relative:"User/workspaceStorage",
 	},
-
 	Row {
-
 		Entry:Entry::WorkspaceStorageFile,
 
 		Category:Category::Storage,
@@ -128,9 +109,7 @@ pub const All:&[Row] = &[
 
 		Relative:"storage.json",
 	},
-
 	Row {
-
 		Entry:Entry::ChatImagesDirectory,
 
 		Category:Category::Storage,
@@ -139,9 +118,7 @@ pub const All:&[Row] = &[
 
 		Relative:"User/workspaceStorage/vscode-chat-images",
 	},
-
 	Row {
-
 		Entry:Entry::KeybindingsLeaf,
 
 		Category:Category::Storage,
@@ -150,9 +127,7 @@ pub const All:&[Row] = &[
 
 		Relative:"keybindings.json",
 	},
-
 	Row {
-
 		Entry:Entry::GlobalStorageLeaf,
 
 		Category:Category::Storage,
@@ -161,9 +136,7 @@ pub const All:&[Row] = &[
 
 		Relative:"globalStorage",
 	},
-
 	Row {
-
 		Entry:Entry::WorkspaceStorageLeaf,
 
 		Category:Category::Storage,
@@ -172,9 +145,7 @@ pub const All:&[Row] = &[
 
 		Relative:"workspaceStorage",
 	},
-
 	Row {
-
 		Entry:Entry::SettingsFile,
 
 		Category:Category::Storage,
@@ -183,9 +154,7 @@ pub const All:&[Row] = &[
 
 		Relative:"User/settings.json",
 	},
-
 	Row {
-
 		Entry:Entry::KeybindingsFile,
 
 		Category:Category::Storage,
@@ -194,9 +163,7 @@ pub const All:&[Row] = &[
 
 		Relative:"User/keybindings.json",
 	},
-
 	Row {
-
 		Entry:Entry::TasksFile,
 
 		Category:Category::Storage,
@@ -205,9 +172,7 @@ pub const All:&[Row] = &[
 
 		Relative:"User/tasks.json",
 	},
-
 	Row {
-
 		Entry:Entry::ExtensionsFile,
 
 		Category:Category::Storage,
@@ -216,9 +181,7 @@ pub const All:&[Row] = &[
 
 		Relative:"User/extensions.json",
 	},
-
 	Row {
-
 		Entry:Entry::MCPFile,
 
 		Category:Category::Storage,
@@ -227,9 +190,7 @@ pub const All:&[Row] = &[
 
 		Relative:"User/mcp.json",
 	},
-
 	Row {
-
 		Entry:Entry::LanguageModelsFile,
 
 		Category:Category::Storage,
@@ -238,9 +199,7 @@ pub const All:&[Row] = &[
 
 		Relative:"User/chatLanguageModels.json",
 	},
-
 	Row {
-
 		Entry:Entry::AgentPluginsDirectory,
 
 		Category:Category::Storage,
@@ -249,9 +208,7 @@ pub const All:&[Row] = &[
 
 		Relative:"User/agent-plugins",
 	},
-
 	Row {
-
 		Entry:Entry::ExtensionsDirectory,
 
 		Category:Category::Storage,
@@ -260,9 +217,7 @@ pub const All:&[Row] = &[
 
 		Relative:"User/extensions",
 	},
-
 	Row {
-
 		Entry:Entry::PromptsDirectory,
 
 		Category:Category::Storage,
@@ -271,9 +226,7 @@ pub const All:&[Row] = &[
 
 		Relative:"User/prompts",
 	},
-
 	Row {
-
 		Entry:Entry::SnippetsDirectory,
 
 		Category:Category::Storage,
@@ -282,9 +235,7 @@ pub const All:&[Row] = &[
 
 		Relative:"User/snippets",
 	},
-
 	Row {
-
 		Entry:Entry::CacheDirectory,
 
 		Category:Category::Storage,
@@ -293,9 +244,7 @@ pub const All:&[Row] = &[
 
 		Relative:"User/caches",
 	},
-
 	Row {
-
 		Entry:Entry::ConfigurationDefaultsOverridesDirectory,
 
 		Category:Category::Storage,
@@ -304,9 +253,7 @@ pub const All:&[Row] = &[
 
 		Relative:"CachedConfigurations/defaults/__default__profile__-configurationDefaultsOverrides",
 	},
-
 	Row {
-
 		Entry:Entry::LogsDirectory,
 
 		Category:Category::Runtime,
@@ -315,9 +262,7 @@ pub const All:&[Row] = &[
 
 		Relative:"logs",
 	},
-
 	Row {
-
 		Entry:Entry::HomeDataDirectory,
 
 		Category:Category::Storage,
@@ -326,9 +271,7 @@ pub const All:&[Row] = &[
 
 		Relative:super::super::Product::DataFolderName::Const,
 	},
-
 	Row {
-
 		Entry:Entry::TargetDirectory,
 
 		Category:Category::Build,
@@ -337,9 +280,7 @@ pub const All:&[Row] = &[
 
 		Relative:"Target",
 	},
-
 	Row {
-
 		Entry:Entry::StoreFile,
 
 		Category:Category::Build,
@@ -348,9 +289,7 @@ pub const All:&[Row] = &[
 
 		Relative:"Target/Knowledge.redb",
 	},
-
 	Row {
-
 		Entry:Entry::GeneratedDirectory,
 
 		Category:Category::Build,
@@ -359,9 +298,7 @@ pub const All:&[Row] = &[
 
 		Relative:".config/land/generated",
 	},
-
 	Row {
-
 		Entry:Entry::GeneratedProfilesDirectory,
 
 		Category:Category::Build,
@@ -370,9 +307,7 @@ pub const All:&[Row] = &[
 
 		Relative:".config/land/generated/profiles",
 	},
-
 	Row {
-
 		Entry:Entry::GeneratedProfileDescriptorsFile,
 
 		Category:Category::Build,
@@ -381,9 +316,7 @@ pub const All:&[Row] = &[
 
 		Relative:".config/land/generated/Profile_Descriptors.rs",
 	},
-
 	Row {
-
 		Entry:Entry::GeneratedPairingsFile,
 
 		Category:Category::Build,
@@ -392,9 +325,7 @@ pub const All:&[Row] = &[
 
 		Relative:".config/land/generated/pairings.toml",
 	},
-
 	Row {
-
 		Entry:Entry::GeneratedAliasesFile,
 
 		Category:Category::Build,
@@ -403,9 +334,7 @@ pub const All:&[Row] = &[
 
 		Relative:".config/land/generated/aliases.toml",
 	},
-
 	Row {
-
 		Entry:Entry::GeneratedKnowledgeDCEDirectory,
 
 		Category:Category::Build,
@@ -414,9 +343,7 @@ pub const All:&[Row] = &[
 
 		Relative:".config/land/generated/knowledge-dce",
 	},
-
 	Row {
-
 		Entry:Entry::GeneratedOwnershipFile,
 
 		Category:Category::Build,
@@ -425,9 +352,7 @@ pub const All:&[Row] = &[
 
 		Relative:".config/land/generated/ownership/Ownership.toml",
 	},
-
 	Row {
-
 		Entry:Entry::GeneratedContributionGraphCertificate,
 
 		Category:Category::Build,
@@ -436,9 +361,7 @@ pub const All:&[Row] = &[
 
 		Relative:".config/land/generated/contribution-graph/Certificate.json",
 	},
-
 	Row {
-
 		Entry:Entry::GeneratedPlatformFreezeCertificate,
 
 		Category:Category::Build,
@@ -447,9 +370,7 @@ pub const All:&[Row] = &[
 
 		Relative:".config/land/generated/platform-freeze/Certificate.json",
 	},
-
 	Row {
-
 		Entry:Entry::BuiltinExtensionCacheDirectory,
 
 		Category:Category::Build,
@@ -458,9 +379,7 @@ pub const All:&[Row] = &[
 
 		Relative:"Target/Cache/BuiltinExtension",
 	},
-
 	Row {
-
 		Entry:Entry::ProductManifest,
 
 		Category:Category::Manifest,
@@ -469,9 +388,7 @@ pub const All:&[Row] = &[
 
 		Relative:"Element/Sky/Public/product.json",
 	},
-
 	Row {
-
 		Entry:Entry::TauriConfiguration,
 
 		Category:Category::Manifest,
@@ -480,9 +397,7 @@ pub const All:&[Row] = &[
 
 		Relative:"Element/Mountain/tauri.conf.json",
 	},
-
 	Row {
-
 		Entry:Entry::CargoManifest,
 
 		Category:Category::Manifest,
@@ -491,9 +406,7 @@ pub const All:&[Row] = &[
 
 		Relative:"Cargo.toml",
 	},
-
 	Row {
-
 		Entry:Entry::PackageManifest,
 
 		Category:Category::Manifest,
@@ -502,9 +415,7 @@ pub const All:&[Row] = &[
 
 		Relative:"package.json",
 	},
-
 	Row {
-
 		Entry:Entry::TargetTempDirectory,
 
 		Category:Category::TestOutput,
@@ -513,9 +424,7 @@ pub const All:&[Row] = &[
 
 		Relative:"Target/tmp",
 	},
-
 	Row {
-
 		Entry:Entry::TestBuildCertificateFile,
 
 		Category:Category::TestOutput,
@@ -524,9 +433,7 @@ pub const All:&[Row] = &[
 
 		Relative:"Target/land-test/TestBuildContract.certificate.json",
 	},
-
 	Row {
-
 		Entry:Entry::VerifyManifestFile,
 
 		Category:Category::TestOutput,

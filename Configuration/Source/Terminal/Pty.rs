@@ -17,7 +17,6 @@
 /// One PTY backend registry row.
 #[derive(Clone, Copy, Debug)]
 pub struct Row {
-
 	/// Backend id.
 	pub ID:&'static str,
 
@@ -43,7 +42,6 @@ pub struct Row {
 /// Backend implementation status.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Status {
-
 	/// Land implements the backend.
 	Implemented,
 

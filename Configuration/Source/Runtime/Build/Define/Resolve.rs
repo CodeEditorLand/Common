@@ -5,13 +5,11 @@
 /// Each returned literal is the JavaScript source the bundler substitutes:
 /// `true`/`false` for `Dev`, a quoted string for `Build` and `Env`.
 pub fn Fn(Env:&HashMap<String, String>) -> Vec<(String, String)> {
-
 	let mut Out = Vec::with_capacity(super::Table::Const.len());
 
 	for (Define, EnvName, Default, Kind) in super::Table::Const {
 		Out.push((
 			(*Define).to_string(),
-
 			match *Kind {
 				"Dev" => {
 					match *Define {
@@ -54,6 +52,5 @@ use crate::Build::{Dev, Increment};
 /// is valid JavaScript, and unlike Rust `Debug` it never emits `\u{...}`
 /// escapes that JavaScript does not accept.
 fn Literal(Value:&str) -> String {
-
 	serde_json::to_string(Value).expect("a string always serializes")
 }

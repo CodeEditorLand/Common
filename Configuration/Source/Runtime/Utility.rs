@@ -46,6 +46,5 @@ pub mod URLSerializationHelper {
 	}
 
 	use serde::{self, Deserialize, Deserializer, Serializer};
-
 	use url::Url;
 }

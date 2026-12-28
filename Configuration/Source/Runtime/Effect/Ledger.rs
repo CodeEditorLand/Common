@@ -7,9 +7,9 @@
 //!   `ProviderRegistered`. `Kind::ALL`, `Kind::Text` and `Kind::Parse` are the
 //!   one wire table.
 //! - `Record(Kind, RequestID, ID)`: records one applied effect for the
-//!   correlation/request `RequestID` on target `ID`. An identical
-//!   `(Kind, RequestID, ID)` triple increments the retained entry's `Count`
-//!   (the duplicate detector's evidence) instead of appending a second entry.
+//!   correlation/request `RequestID` on target `ID`. An identical `(Kind,
+//!   RequestID, ID)` triple increments the retained entry's `Count` (the
+//!   duplicate detector's evidence) instead of appending a second entry.
 //! - `Count(Kind, RequestID) -> u64`: retained total for one kind and
 //!   correlation (sum of merged entry counts).
 //! - `Clear()`: drops every entry and the eviction counter.
@@ -29,8 +29,8 @@
 //!   aggregation is the probe's job (Mountain DebugREPL `effects` form plus
 //!   Sky's `globalThis.__LAND_CONFORMANCE__` mirror).
 //! - Identical `(Kind, RequestID, ID)` records merge into one entry with a
-//!   count; a double effect with a different target stays a separate entry
-//!   and is caught by the `count-not-one` counter check.
+//!   count; a double effect with a different target stays a separate entry and
+//!   is caught by the `count-not-one` counter check.
 //! - No clock, IO, task spawn or payload inspection; recording never panics.
 
 /// Schema identifier of the ledger snapshot.
@@ -45,7 +45,6 @@ pub const TEXT_LIMIT:usize = 256;
 /// One user-visible effect kind.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum Kind {
-
 	/// One text edit applied to an open document.
 	EditApplied,
 
@@ -69,21 +68,14 @@ pub enum Kind {
 }
 
 impl Kind {
-
 	/// Every effect kind in catalog order.
 	pub const ALL:[Kind; 7] = [
 		Kind::EditApplied,
-
 		Kind::WorkspaceEdit,
-
 		Kind::Dialog,
-
 		Kind::Toast,
-
 		Kind::CommandExecuted,
-
 		Kind::FileStaged,
-
 		Kind::ProviderRegistered,
 	];
 
@@ -115,7 +107,6 @@ impl Kind {
 /// One retained effect entry.
 #[derive(Clone, Debug, PartialEq, Eq)]
 struct Entry {
-
 	/// Effect kind.
 	Kind:Kind,
 
@@ -131,7 +122,6 @@ struct Entry {
 
 /// Bounded process-wide ledger state.
 struct State {
-
 	/// Retained entries, oldest first.
 	Entries:VecDeque<Entry>,
 
@@ -144,7 +134,6 @@ static LEDGER:OnceLock<Mutex<State>> = OnceLock::new();
 
 /// Lock the ledger, initializing it once and recovering poisoning.
 fn Shared() -> MutexGuard<'static, State> {
-
 	LEDGER
 		.get_or_init(|| {
 			Mutex::new(State { Entries:VecDeque::new(), Evicted:0 })
@@ -158,7 +147,6 @@ fn Clip(Text:&str) -> String { Text.chars().take(TEXT_LIMIT).collect() }
 
 /// Normalize one correlation/target identifier, falling back to `Fallback`.
 fn Normalize(Text:&str, Fallback:&str) -> String {
-
 	let Clipped = Clip(Text.trim());
 
 	if Clipped.is_empty() { Clip(Fallback) } else { Clipped }
@@ -166,21 +154,15 @@ fn Normalize(Text:&str, Fallback:&str) -> String {
 
 /// Record one applied effect for `RequestID` on target `ID`.
 pub fn Record(Kind:Kind, RequestID:&str, ID:&str) {
-
 	let Request = Normalize(RequestID, "uncorrelated");
 
 	let Target = Normalize(ID, &Request);
 
 	let mut State = Shared();
 
-	if let Some(Entry) = State
-		.Entries
-		.iter_mut()
-		.find(|Each| {
-			Each.Kind == Kind && Each.RequestID == Request && Each.ID == Target
-		})
-
-	{
+	if let Some(Entry) = State.Entries.iter_mut().find(|Each| {
+		Each.Kind == Kind && Each.RequestID == Request && Each.ID == Target
+	}) {
 		Entry.Count = Entry.Count.saturating_add(1);
 
 		return;
@@ -205,7 +187,6 @@ pub fn Record(Kind:Kind, RequestID:&str, ID:&str) {
 
 /// Retained total of `Kind` effects recorded for `RequestID`.
 pub fn Count(Kind:Kind, RequestID:&str) -> u64 {
-
 	let Request = Clip(RequestID.trim());
 
 	Shared()
@@ -218,7 +199,6 @@ pub fn Count(Kind:Kind, RequestID:&str) -> u64 {
 
 /// Clear every retained effect entry and the eviction counter.
 pub fn Clear() {
-
 	let mut State = Shared();
 
 	State.Entries.clear();
@@ -228,7 +208,6 @@ pub fn Clear() {
 
 /// Snapshot of the ledger as external wire JSON.
 pub fn Snapshot() -> Value {
-
 	let State = Shared();
 
 	let Entries:Vec<Value> = State
@@ -262,9 +241,7 @@ pub fn Snapshot() -> Value {
 			let Count:u64 = State
 				.Entries
 				.iter()
-				.filter(|Each| {
-					Each.Kind == Kind && Each.RequestID == RequestID
-				})
+				.filter(|Each| Each.Kind == Kind && Each.RequestID == RequestID)
 				.map(|Each| Each.Count)
 				.sum();
 
@@ -303,14 +280,14 @@ pub fn Snapshot() -> Value {
 /// Every expected-once violation: counters whose total is not one and every
 /// duplicate target.
 pub fn Violations() -> Vec<Value> {
-
 	let Current = Snapshot();
 
 	let mut Violations:Vec<Value> = Vec::new();
 
 	if let Some(Counters) = Current.get("counters").and_then(Value::as_array) {
 		for Counter in Counters {
-			let Count = Counter.get("count").and_then(Value::as_u64).unwrap_or(0);
+			let Count =
+				Counter.get("count").and_then(Value::as_u64).unwrap_or(0);
 
 			if Count != 1 {
 				Violations.push(json!({
@@ -323,7 +300,9 @@ pub fn Violations() -> Vec<Value> {
 		}
 	}
 
-	if let Some(Duplicates) = Current.get("duplicates").and_then(Value::as_array) {
+	if let Some(Duplicates) =
+		Current.get("duplicates").and_then(Value::as_array)
+	{
 		for Duplicate in Duplicates {
 			Violations.push(json!({
 				"count":Duplicate.get("count").cloned().unwrap_or(Value::Null),
@@ -395,9 +374,7 @@ mod Test {
 		assert_eq!(Counter["count"], 2);
 
 		assert!(
-			Violations()
-				.iter()
-				.any(|Each| Each["reason"] == "count-not-one")
+			Violations().iter().any(|Each| Each["reason"] == "count-not-one")
 		);
 
 		Clear();
@@ -412,20 +389,14 @@ mod Test {
 		for Index in 0..(CAPACITY + 5) {
 			Record(
 				Kind::CommandExecuted,
-
 				&format!("r-{Index}"),
-
 				&format!("c-{Index}"),
 			);
 		}
 
 		let Current = Snapshot();
 
-		assert_eq!(
-			Current["entries"].as_array().map(Vec::len),
-
-			Some(CAPACITY)
-		);
+		assert_eq!(Current["entries"].as_array().map(Vec::len), Some(CAPACITY));
 
 		assert_eq!(Current["evicted"], 5);
 
@@ -439,11 +410,7 @@ mod Test {
 
 		let Entry = &Current["entries"].as_array().expect("entries array")[0];
 
-		assert_eq!(
-			Entry["requestId"].as_str().map(str::len),
-
-			Some(TEXT_LIMIT)
-		);
+		assert_eq!(Entry["requestId"].as_str().map(str::len), Some(TEXT_LIMIT));
 
 		Clear();
 	}

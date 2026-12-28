@@ -3,7 +3,6 @@
 /// A mirror that was never read is `NotEvaluated`, not `Agree`.
 #[test]
 fn Fn() {
-
 	let Missing = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
 		.join("../Wind/Source/IPC/ThisFileDoesNotExist.ts");
 
@@ -19,7 +18,6 @@ fn Fn() {
 use std::path::PathBuf;
 
 use super::super::Support::Declared;
-
 use crate::IPC::TypeScriptRegistry::Compare::{
 	Fn as Compare,
 	Outcome::Enum as Outcome,

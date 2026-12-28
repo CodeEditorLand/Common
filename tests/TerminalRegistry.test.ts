@@ -71,11 +71,17 @@ describe("generated terminal registry", () => {
 
 		expect(new Set(TerminalShells.map((Each) => Each.ID)).size).toBe(21);
 
-		expect(new Set(TerminalShells.map((Each) => Each.Symbol)).size).toBe(21);
+		expect(new Set(TerminalShells.map((Each) => Each.Symbol)).size).toBe(
+			21,
+		);
 
-		expect(new Set(TerminalOscRows.map((Each) => Each.Symbol)).size).toBe(24);
+		expect(new Set(TerminalOscRows.map((Each) => Each.Symbol)).size).toBe(
+			24,
+		);
 
-		expect(new Set(TerminalProfiles.map((Each) => Each.Name)).size).toBe(12);
+		expect(new Set(TerminalProfiles.map((Each) => Each.Name)).size).toBe(
+			12,
+		);
 	});
 
 	it("keeps the 15 vanilla TerminalShellType entries", () => {
@@ -145,13 +151,13 @@ describe("generated terminal registry", () => {
 	});
 
 	it("returns ordered default steps and platform fallbacks", () => {
-		expect(TerminalDefaultStepsFor("Windows").map((Each) => Each.Order)).toEqual(
-			[0, 1, 2, 3],
-		);
+		expect(
+			TerminalDefaultStepsFor("Windows").map((Each) => Each.Order),
+		).toEqual([0, 1, 2, 3]);
 
-		expect(TerminalDefaultStepsFor("Unix").map((Each) => Each.Order)).toEqual(
-			[0, 1, 2, 3, 4, 5, 6, 7, 8],
-		);
+		expect(
+			TerminalDefaultStepsFor("Unix").map((Each) => Each.Order),
+		).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8]);
 
 		expect(TerminalFallbackFor("Windows")?.Value).toBe("cmd.exe");
 
@@ -171,9 +177,13 @@ describe("generated terminal registry", () => {
 	it("owns environment, PTY and persistence rows", () => {
 		expect(FindTerminalEnvironmentRow("TermProgram")?.Value).toBe("vscode");
 
-		expect(FindTerminalEnvironmentRow("VSCodeNonce")?.Key).toBe("VSCODE_NONCE");
+		expect(FindTerminalEnvironmentRow("VSCodeNonce")?.Key).toBe(
+			"VSCODE_NONCE",
+		);
 
-		expect(FindTerminalPtyBackend("portable-pty")?.Status).toBe("Implemented");
+		expect(FindTerminalPtyBackend("portable-pty")?.Status).toBe(
+			"Implemented",
+		);
 
 		expect(FindTerminalPtyBackend("node-pty")?.Status).toBe("UpstreamOnly");
 

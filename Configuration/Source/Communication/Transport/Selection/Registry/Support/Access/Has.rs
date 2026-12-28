@@ -1,7 +1,6 @@
 //! # Transport::Registry::Has: Struct method
 
 impl Struct {
-
 	/// Checks if a transport with the given name is registered.
 	pub fn Has(&self, Name:&str) -> bool { self.Transports.contains_key(Name) }
 }

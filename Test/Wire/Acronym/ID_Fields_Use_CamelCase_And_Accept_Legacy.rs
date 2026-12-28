@@ -9,7 +9,6 @@
 
 #[test]
 fn Fn() {
-
 	use Common::{
 		Debug::DTO::Inspect::DebugThread::Struct as DebugThread,
 		Window::DTO::Session::{
@@ -18,7 +17,6 @@ fn Fn() {
 			QuickPickSession::Struct as QuickPickSession,
 		},
 	};
-
 	use TestSupport::{RoundTrip, Wire};
 
 	let Thread = DebugThread { ID:7, Name:"main".to_string() };
@@ -31,7 +29,6 @@ fn Fn() {
 
 	RoundTrip::Legacy::Fn(
 		serde_json::json!({ "iD": 7, "name": "main" }),
-
 		&Thread,
 	);
 
@@ -55,7 +52,6 @@ fn Fn() {
 
 	assert_eq!(
 		Wire::Key::Fn(&JSON, "url"),
-
 		serde_json::json!("https://example.test/")
 	);
 
@@ -72,7 +68,6 @@ fn Fn() {
 			"uRL": "https://example.test/",
 			"viewColumn": 1
 		}),
-
 		&Tab,
 	);
 
@@ -96,7 +91,6 @@ fn Fn() {
 			"password": false,
 			"value": "hello"
 		}),
-
 		&Box,
 	);
 
@@ -118,7 +112,6 @@ fn Fn() {
 			"selectedItems": [],
 			"value": "o"
 		}),
-
 		&Pick,
 	);
 }

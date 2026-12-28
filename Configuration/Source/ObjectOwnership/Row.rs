@@ -30,7 +30,6 @@ use super::{
 /// One runtime registry that holds a family's objects.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Runtime_Registry {
-
 	/// Repository-relative forward-slash path of the runtime registry file.
 	pub Path:&'static str,
 
@@ -44,7 +43,6 @@ pub struct Runtime_Registry {
 /// One per-object ownership family contract row.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Row {
-
 	/// Owned object family.
 	pub Family:Family,
 

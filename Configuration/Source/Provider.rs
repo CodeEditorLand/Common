@@ -6,8 +6,9 @@
 //!   `Selector`, `Owner`, `Storage`, `Docs`), validation and the pure Rust and
 //!   TypeScript renderers for the generated adapters.
 //! - The generated adapters are `Common::Generated::ProviderRegistration` and
-//!   `Element/Common/TypeScript/Generated/ProviderRegistration/ProviderRegistration.ts`;
-//!   both are written by Common's build script from this table.
+//!   `Element/Common/TypeScript/Generated/ProviderRegistration/
+//!   ProviderRegistration.ts`; both are written by Common's build script from
+//!   this table.
 //!
 //! ## Limits
 //!

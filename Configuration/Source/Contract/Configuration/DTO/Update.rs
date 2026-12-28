@@ -17,7 +17,6 @@
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
-
 	/// Configuration setting key.
 	pub Key:String,
 
@@ -29,7 +28,6 @@ pub struct Struct {
 }
 
 use serde::{Deserialize, Serialize};
-
 use serde_json::Value;
 
 use crate::Configuration::DTO::ProviderScope;

@@ -40,7 +40,5 @@ pub mod FindEntry;
 pub mod FindChannel;
 
 pub use FindChannel::Fn as FindChannel;
-
 pub use FindEntry::Fn as FindEntry;
-
 pub use Record::Struct as Catalog;

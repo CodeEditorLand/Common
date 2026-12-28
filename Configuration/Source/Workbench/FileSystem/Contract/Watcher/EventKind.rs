@@ -13,7 +13,6 @@
 /// The kind of event a watcher observed.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Enum {
-
 	/// A new entry appeared.
 	Create,
 

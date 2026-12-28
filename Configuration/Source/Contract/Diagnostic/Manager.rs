@@ -58,7 +58,6 @@
 /// "typescript-linter") and associated with specific resource URIs.
 #[async_trait]
 pub trait Trait: Environment::Trait + Send + Sync {
-
 	/// Sets or updates diagnostics for multiple resources from a specific
 	/// owner.
 	///
@@ -404,7 +403,6 @@ mod Test {
 
 		assert_eq!(
 			Provider.Last(),
-
 			Some(serde_json::json!({ "history": true }))
 		);
 
@@ -423,7 +421,6 @@ mod Test {
 
 		assert_eq!(
 			Provider.Last(),
-
 			Some(serde_json::json!({ "history": Options }))
 		);
 	}
@@ -438,7 +435,6 @@ mod Test {
 
 		assert_eq!(
 			Provider.Last(),
-
 			Some(serde_json::json!({ "export": "json" }))
 		);
 
@@ -453,7 +449,6 @@ mod Test {
 
 		assert_eq!(
 			Provider.Last(),
-
 			Some(serde_json::json!({ "export": "sarif" }))
 		);
 	}
@@ -473,7 +468,6 @@ mod Test {
 
 		assert_eq!(
 			Provider.Last(),
-
 			Some(serde_json::json!({ "suppress": Rules }))
 		);
 
@@ -482,7 +476,6 @@ mod Test {
 		Provider
 			.GetDiagnosticsSuppressed(
 				Some(serde_json::json!({ "owner": "eslint" })),
-
 				serde_json::json!(true),
 			)
 			.await
@@ -490,7 +483,6 @@ mod Test {
 
 		assert_eq!(
 			Provider.Last(),
-
 			Some(serde_json::json!({ "owner": "eslint", "suppress": true }))
 		);
 
@@ -499,7 +491,6 @@ mod Test {
 		Provider
 			.GetDiagnosticsSuppressed(
 				Some(serde_json::json!("file:///w/a.rs")),
-
 				serde_json::json!(true),
 			)
 			.await
@@ -507,7 +498,6 @@ mod Test {
 
 		assert_eq!(
 			Provider.Last(),
-
 			Some(
 				serde_json::json!({ "uri": "file:///w/a.rs", "suppress": true })
 			)
@@ -515,18 +505,14 @@ mod Test {
 	}
 
 	use async_trait::async_trait;
-
 	use serde_json::Value;
 
 	use super::Trait;
-
 	use crate::{Environment, Error::Common};
 }
 
 use async_trait::async_trait;
-
 use serde_json::Value;
 
 use super::DTO;
-
 use crate::{Environment, Error::Common};

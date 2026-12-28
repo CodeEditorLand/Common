@@ -32,7 +32,6 @@
 pub fn Fn(
 	EditDTO:DTO::Struct,
 ) -> Action::Struct<Arc<dyn EditApplier::Trait>, Common::Enum, bool> {
-
 	Action::Struct::New(Arc::new(
 		move |Capability:Arc<dyn EditApplier::Trait>| {
 			let EditDTOClone = EditDTO.clone();
@@ -47,5 +46,4 @@ pub fn Fn(
 use std::sync::Arc;
 
 use super::EditApplier;
-
 use crate::{DTO, Effect::Action, Error::Common};

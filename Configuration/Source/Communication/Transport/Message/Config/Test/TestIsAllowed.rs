@@ -4,7 +4,6 @@
 /// allowed list restricts selection to its members.
 #[test]
 fn Fn() {
-
 	let Configuration = Struct::default();
 
 	assert!(Configuration.IsAllowed(Type::Enum::gRPC));
@@ -24,5 +23,4 @@ fn Fn() {
 }
 
 use super::super::Struct;
-
 use crate::Transport::Type;

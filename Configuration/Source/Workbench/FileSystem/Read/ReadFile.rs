@@ -22,7 +22,6 @@
 pub fn Fn(
 	Path:PathBuf,
 ) -> Action::Struct<Arc<dyn Reader::Trait>, Common::Enum, Vec<u8>> {
-
 	Action::Struct::New(Arc::new(move |Reader:Arc<dyn Reader::Trait>| {
 		let PathClone = Path.clone();
 

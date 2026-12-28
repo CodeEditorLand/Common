@@ -1,7 +1,6 @@
 //! # Transport::Registry::Unregister: Struct method
 
 impl Struct {
-
 	/// Unregisters a transport from the registry.
 	///
 	/// Removing the active transport clears the active name: a removed instance
@@ -26,7 +25,6 @@ impl Struct {
 			None => {
 				Err(Error::Struct::NotFound(format!(
 					"Transport '{}' not found",
-
 					Name
 				)))
 			},

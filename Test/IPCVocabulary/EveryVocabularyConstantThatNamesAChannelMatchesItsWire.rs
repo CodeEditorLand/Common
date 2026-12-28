@@ -3,7 +3,6 @@
 /// Every vocabulary constant that names a channel holds that channel's wire.
 #[test]
 fn Fn() {
-
 	let Channels:Vec<(&str, &str, String)> = Enum::All()
 		.iter()
 		.map(|Variant| {
@@ -29,11 +28,9 @@ fn Fn() {
 
 		if let Some((VariantName, Wire, _)) =
 			Channels.iter().find(|(_, _, Norm)| *Norm == Key)
-
 		{
 			assert_eq!(
 				Value, *Wire,
-
 				"Store::Foundation::Vocabulary::IPC::{Name} = {Value:?} disagrees with \
 				 Channel::{VariantName} = {Wire:?}"
 			);
@@ -48,14 +45,12 @@ fn Fn() {
 
 	assert_eq!(
 		Shared, 419,
-
 		"expected 419 Store::Foundation::Vocabulary::IPC constants to share a \
 		 Channel wire; update this ledger with the registry"
 	);
 
 	assert_eq!(
 		Matched, Shared,
-
 		"every shared vocabulary wire must name-match a channel variant"
 	);
 }

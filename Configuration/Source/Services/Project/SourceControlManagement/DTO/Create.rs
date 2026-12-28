@@ -25,7 +25,6 @@
 #[derive(Serialize, Deserialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
-
 	/// The unique identifier for this source control provider.
 	#[serde(rename = "id", alias = "iD")]
 	pub ID:String,
@@ -42,8 +41,8 @@ pub struct Struct {
 	pub RootURI:Url,
 
 	/// Caller-supplied provider handle. Cocoon uses a process-local sequential
-	/// allocator (`NextProviderHandle()` in `SCMNamespace.ts`) and includes the
-	/// same handle on every subsequent provider/group update notification.
+	/// allocator (`NextProviderHandle()` in `SCMNamespace.ts`) and includes
+	/// the same handle on every subsequent provider/group update notification.
 	/// When present, the stock renderer keys its provider state under this
 	/// handle so group-update lookups resolve; allocating a fresh handle here
 	/// would key provider state under a value the ext host never references.

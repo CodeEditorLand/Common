@@ -7,12 +7,10 @@ pub fn Fn(
 
 	Fallback:&str,
 ) -> String {
-
 	match Root {
 		super::super::WindowsShape::WindowsRoot::Enum::SystemRoot => {
 			super::EnvOr::Fn(
 				super::super::WindowsEnv::SystemRootVariable::Const,
-
 				Fallback,
 			)
 		},
@@ -20,7 +18,6 @@ pub fn Fn(
 		super::super::WindowsShape::WindowsRoot::Enum::ProgramFiles => {
 			super::EnvOr::Fn(
 				super::super::WindowsEnv::ProgramFilesVariable::Const,
-
 				Fallback,
 			)
 		},
@@ -28,7 +25,6 @@ pub fn Fn(
 		super::super::WindowsShape::WindowsRoot::Enum::LocalAppData => {
 			super::EnvOr::Fn(
 				super::super::WindowsEnv::LocalAppDataVariable::Const,
-
 				Fallback,
 			)
 		},

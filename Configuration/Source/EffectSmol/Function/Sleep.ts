@@ -20,6 +20,5 @@ export default async (
 
 	Clock: Clock = SystemClock,
 ): Promise<void> => {
-
 	await ClockSleep(Clock, ms);
 };

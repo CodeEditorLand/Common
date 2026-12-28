@@ -4,7 +4,6 @@
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
-
 	/// The response's parts, opaque because each part kind has its own shape.
 	pub Parts:Vec<Value>,
 
@@ -13,5 +12,4 @@ pub struct Struct {
 }
 
 use serde::{Deserialize, Serialize};
-
 use serde_json::Value;

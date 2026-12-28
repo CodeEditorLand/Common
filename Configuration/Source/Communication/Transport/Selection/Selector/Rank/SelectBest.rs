@@ -1,7 +1,6 @@
 //! # Transport::Selector::Rank::SelectBest: selects the best transport based on context and capabilities
 
 impl super::super::Struct {
-
 	/// Selects the best transport based on context and capabilities.
 	///
 	/// Admission runs first: a transport that cannot meet a required feature is

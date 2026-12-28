@@ -37,7 +37,6 @@ pub const Owner:&str = "Common::Provider::Registration";
 /// One provider-registration family.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum Family {
-
 	LanguageFeatures,
 
 	Diagnostics,
@@ -66,33 +65,20 @@ pub enum Family {
 }
 
 impl Family {
-
 	/// Every family in table order.
 	pub const All:&'static [Family] = &[
 		Family::LanguageFeatures,
-
 		Family::Diagnostics,
-
 		Family::Decorations,
-
 		Family::SourceControlManagement,
-
 		Family::QuickDiff,
-
 		Family::Tests,
-
 		Family::Debug,
-
 		Family::Webviews,
-
 		Family::Terminals,
-
 		Family::Tasks,
-
 		Family::Comments,
-
 		Family::Notebooks,
-
 		Family::Chat,
 	];
 
@@ -139,7 +125,6 @@ impl Family {
 /// Registration key kind.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum Key_Kind {
-
 	Handle,
 
 	Identifier,
@@ -148,7 +133,6 @@ pub enum Key_Kind {
 }
 
 impl Key_Kind {
-
 	/// Canonical lowercase key-kind word.
 	pub const fn As_Str(self) -> &'static str {
 		match self {
@@ -163,7 +147,6 @@ impl Key_Kind {
 
 /// One authored provider-registration family row.
 pub struct Row {
-
 	/// Family this row declares.
 	pub Family:Family,
 
@@ -190,7 +173,6 @@ pub struct Row {
 /// The one authored provider-registration family table.
 pub const Rows:&[Row] = &[
 	Row {
-
 		Family:Family::LanguageFeatures,
 
 		Name:"languageFeatures",
@@ -205,9 +187,7 @@ pub const Rows:&[Row] = &[
 
 		Docs:"Language-feature providers keyed by scoped identifier (handle:<n> for Mountain provider handles, registry:<registryKey> for Sky registry entries); selector matching stays in ProviderRegistration::GetProvidersForDocument.",
 	},
-
 	Row {
-
 		Family:Family::Diagnostics,
 
 		Name:"diagnostics",
@@ -222,9 +202,7 @@ pub const Rows:&[Row] = &[
 
 		Docs:"Diagnostic collections keyed by owner id; repeated sets by the same owner replace that owner's collection.",
 	},
-
 	Row {
-
 		Family:Family::Decorations,
 
 		Name:"decorations",
@@ -239,9 +217,7 @@ pub const Rows:&[Row] = &[
 
 		Docs:"Decoration type keys lazily registered by the decorations state; the first registration wins and a duplicate is refused.",
 	},
-
 	Row {
-
 		Family:Family::SourceControlManagement,
 
 		Name:"sourceControlManagement",
@@ -256,9 +232,7 @@ pub const Rows:&[Row] = &[
 
 		Docs:"SCM provider ids; the SCM single-owner closure removed Mountain SCM state, so the row keeps the typed id key for providers that register through the broker.",
 	},
-
 	Row {
-
 		Family:Family::QuickDiff,
 
 		Name:"quickDiff",
@@ -273,9 +247,7 @@ pub const Rows:&[Row] = &[
 
 		Docs:"Quick-diff providers keyed by provider id; the document selector is part of the stored registration.",
 	},
-
 	Row {
-
 		Family:Family::Tests,
 
 		Name:"tests",
@@ -290,9 +262,7 @@ pub const Rows:&[Row] = &[
 
 		Docs:"Test controllers keyed by controller identifier; the controller mirror is MainThread.Testing.Controllers.",
 	},
-
 	Row {
-
 		Family:Family::Debug,
 
 		Name:"debug",
@@ -307,9 +277,7 @@ pub const Rows:&[Row] = &[
 
 		Docs:"Debug configuration providers and adapter descriptor factories keyed by scoped provider handle (configuration:<handle>, factory:<handle>); per-debug-type order stays in DebugConfigurationProviderLists.",
 	},
-
 	Row {
-
 		Family:Family::Webviews,
 
 		Name:"webviews",
@@ -324,9 +292,7 @@ pub const Rows:&[Row] = &[
 
 		Docs:"Webview view providers and panel serializers keyed by view:<id> or serializer:<viewType>; the stored registration carries the sidecar and handle.",
 	},
-
 	Row {
-
 		Family:Family::Terminals,
 
 		Name:"terminals",
@@ -341,9 +307,7 @@ pub const Rows:&[Row] = &[
 
 		Docs:"Terminal quick-fix and completion providers keyed by scoped provider handle; terminal profiles belong to the terminal-profile owner.",
 	},
-
 	Row {
-
 		Family:Family::Tasks,
 
 		Name:"tasks",
@@ -358,9 +322,7 @@ pub const Rows:&[Row] = &[
 
 		Docs:"Ext-host task providers keyed by their numeric provider handle; the task type is the owner identity.",
 	},
-
 	Row {
-
 		Family:Family::Comments,
 
 		Name:"comments",
@@ -375,9 +337,7 @@ pub const Rows:&[Row] = &[
 
 		Docs:"Comment controllers keyed by their minted handle text; comment threads stay under CommentThreads.",
 	},
-
 	Row {
-
 		Family:Family::Notebooks,
 
 		Name:"notebooks",
@@ -392,9 +352,7 @@ pub const Rows:&[Row] = &[
 
 		Docs:"Notebook serializer, controller, renderer, status-bar and kernel source-action providers keyed by scoped handle or id.",
 	},
-
 	Row {
-
 		Family:Family::Chat,
 
 		Name:"chat",
@@ -416,7 +374,6 @@ pub fn Row_Of(Family:Family) -> &'static Row { Family.Row() }
 
 /// Validates the authored family table.
 pub fn Validate() -> Result<(), String> {
-
 	let mut Names:Vec<&'static str> = Vec::new();
 
 	for Row in Rows {
@@ -427,11 +384,8 @@ pub fn Validate() -> Result<(), String> {
 		if Row.Name != Row.Family.As_Str() {
 			return Err(format!(
 				"{:?}: Name '{}' does not match As_Str '{}'",
-
 				Row.Family,
-
 				Row.Name,
-
 				Row.Family.As_Str()
 			));
 		}
@@ -457,7 +411,6 @@ pub fn Validate() -> Result<(), String> {
 		if Row.Key_Kind == Key_Kind::Selector && !Row.Selector {
 			return Err(format!(
 				"{}: a selector-keyed family must set Selector",
-
 				Row.Name
 			));
 		}
@@ -467,7 +420,6 @@ pub fn Validate() -> Result<(), String> {
 		if Rows.get(*Family as usize).map(|Row| Row.Family) != Some(*Family) {
 			return Err(format!(
 				"{:?}: row order does not match Family::All",
-
 				Family
 			));
 		}
@@ -476,9 +428,7 @@ pub fn Validate() -> Result<(), String> {
 	if Rows.len() != Family::All.len() {
 		return Err(format!(
 			"table has {} rows for {} families",
-
 			Rows.len(),
-
 			Family::All.len()
 		));
 	}
@@ -488,7 +438,6 @@ pub fn Validate() -> Result<(), String> {
 
 /// Symbol used in generated typed adapter method names.
 fn Symbol(Family:Family) -> &'static str {
-
 	match Family {
 		Family::LanguageFeatures => "LanguageFeature",
 
@@ -520,7 +469,6 @@ fn Symbol(Family:Family) -> &'static str {
 
 /// Renders the typed Rust adapter.
 pub fn Render_Rust() -> String {
-
 	let mut Out = String::from(
 		"//! # ProviderRegistration: generated typed provider-registration adapters\n\
 //!\n\
@@ -560,7 +508,6 @@ pub enum Family {\n",
 	for Row in Rows {
 		Out.push_str(&format!(
 			"\t\t\tFamily::{:?} => {:?},\n\n",
-
 			Row.Family, Row.Name
 		));
 	}
@@ -596,17 +543,11 @@ pub struct Row {\n\
 \t\tDocs:{:?},\n\
 \t}},\n",
 			Row.Family,
-
 			Row.Name,
-
 			Row.Key_Kind,
-
 			Row.Selector,
-
 			Row.Owner,
-
 			Row.Storage,
-
 			Row.Docs
 		));
 	}
@@ -700,7 +641,6 @@ impl Provider_Registration {\n\
 			Key_Kind::Selector => {
 				(
 					"Selector:&str",
-
 					"Key::Selector(Selector.to_string())".to_string(),
 				)
 			},
@@ -760,7 +700,6 @@ use Hosted::Registration::{\n\
 
 /// Renders the typed TypeScript adapter.
 pub fn Render_TypeScript() -> String {
-
 	let mut Out = String::from(
 		"/**\n\
  * # ProviderRegistration: generated typed provider-registration adapters\n\
@@ -781,9 +720,7 @@ export const ProviderRegistrationVersion = {:?};\n\n",
 	for (Index, Row) in Rows.iter().enumerate() {
 		Out.push_str(&format!(
 			"\t| {:?}{}\n",
-
 			Row.Name,
-
 			if Index + 1 == Rows.len() { ";" } else { "" }
 		));
 	}
@@ -814,15 +751,10 @@ export const ProviderRegistrationVersion = {:?};\n\n",
 \t\tDocs: {:?},\n\
 \t}},\n",
 			Row.Name,
-
 			Row.Key_Kind.As_Str(),
-
 			Row.Selector,
-
 			Row.Owner,
-
 			Row.Storage,
-
 			Row.Docs
 		));
 	}
@@ -1121,7 +1053,6 @@ export class ProviderRegistrationBroker {\n\
 			Key_Kind::Handle => {
 				(
 					"Handle: number",
-
 					format!("ProviderRegistrationKeyText(\"handle\", Handle)"),
 				)
 			},
@@ -1129,7 +1060,6 @@ export class ProviderRegistrationBroker {\n\
 			Key_Kind::Identifier => {
 				(
 					"ID: string",
-
 					"ProviderRegistrationKeyText(\"identifier\", ID)"
 						.to_string(),
 				)
@@ -1138,7 +1068,6 @@ export class ProviderRegistrationBroker {\n\
 			Key_Kind::Selector => {
 				(
 					"Selector: string",
-
 					"ProviderRegistrationKeyText(\"selector\", Selector)"
 						.to_string(),
 				)
@@ -1230,7 +1159,6 @@ mod Test {
 	fn CheckedInProjectionsMatchTheRenderers() {
 		assert_eq!(
 			include_str!("../Generated/ProviderRegistration.rs"),
-
 			Render_Rust()
 		);
 
@@ -1238,7 +1166,6 @@ mod Test {
 			include_str!(
 				"../../../TypeScript/Generated/ProviderRegistration/ProviderRegistration.ts"
 			),
-
 			Render_TypeScript()
 		);
 	}

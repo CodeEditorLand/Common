@@ -29,7 +29,6 @@
 /// the lifecycle and data flow for custom tree views.
 #[async_trait]
 pub trait Trait: Environment::Trait + Send + Sync {
-
 	// --- Methods called BY the extension host (PUSH) ---
 
 	/// Informs the host that a new tree data provider has been registered by
@@ -220,7 +219,6 @@ pub trait Trait: Environment::Trait + Send + Sync {
 }
 
 use async_trait::async_trait;
-
 use serde_json::Value;
 
 use crate::{Environment, Error::Common};

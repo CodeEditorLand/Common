@@ -40,7 +40,6 @@ import {
 const Root = globalThis as any;
 
 const Reset = (): void => {
-
 	ClearEffectLedger();
 
 	delete Root.__LAND_CONFORMANCE__;
@@ -166,7 +165,10 @@ describe("EffectLedger", () => {
 			title: "LAND_CONFORMANCE_DIALOG",
 		});
 
-		RecordEffect("CommandExecuted", { id: "prettier.format", requestId: "r6" });
+		RecordEffect("CommandExecuted", {
+			id: "prettier.format",
+			requestId: "r6",
+		});
 
 		const Mirror = Root.__LAND_CONFORMANCE__;
 

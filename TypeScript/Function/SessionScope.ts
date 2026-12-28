@@ -22,12 +22,10 @@
 /** Result of an operation whose generation no longer matches the scope. */
 export type FencedOutcome<Value> =
 	| { Kind: "Applied"; Value: Value }
-
 	| { Kind: "Stale"; Supplied: number; Current: number };
 
 /** Generation-fenced typed map, or set when `Value` is the default `true`. */
 export interface SessionScope<Key, Value = true> {
-
 	/** Returns the current generation fence. */
 	Generation(): number;
 
@@ -94,10 +92,8 @@ export interface SessionScope<Key, Value = true> {
 /** Creates one empty generation-fenced scope at generation `0`. */
 export function CreateSessionScope<Key, Value = true>(): SessionScope<
 	Key,
-
 	Value
 > {
-
 	let Entries = new Map<Key, Value>();
 
 	let CurrentGeneration = 0;

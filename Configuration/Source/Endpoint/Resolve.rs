@@ -25,7 +25,6 @@ pub fn Fn<Lookup>(
 ) -> Result<u16, Error>
 where
 	Lookup: Fn(&str) -> Option<String>, {
-
 	Validate::Fn(Rows)?;
 
 	let Row = Rows
@@ -35,7 +34,6 @@ where
 
 	for Name in std::iter::once(Row.EnvironmentOverride)
 		.chain(Row.Aliases.iter().copied())
-
 	{
 		if let Some(Value) = Lookup(Name) {
 			let Trimmed = Value.trim();

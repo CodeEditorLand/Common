@@ -1,7 +1,6 @@
 //! # Transport::Type::Default::DetectorTrait: Struct implementation
 
 impl Detector::Trait for Struct {
-
 	fn DetectBestTransport(&self) -> Enum {
 		#[cfg(target_arch = "wasm32")]
 		{
@@ -66,5 +65,4 @@ impl Detector::Trait for Struct {
 }
 
 use crate::Transport::Type::{Detector, Detector::Trait as _, Enum};
-
 use super::Struct;

@@ -15,20 +15,14 @@ pub fn Fn(
 
 	Facades:usize,
 ) -> String {
-
 	format!(
 		"files {} scanned; forbidden refs {} files {} deps {}; local ledgers {} \
 		 facades {}",
 		Files_Scanned,
-
 		Forbidden_Refs,
-
 		Research_Files,
-
 		Research_Deps,
-
 		Local_Ledgers,
-
 		Facades,
 	)
 }

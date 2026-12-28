@@ -3,41 +3,25 @@
 /// Every plane round-trips by name and an unknown plane is refused.
 #[test]
 fn Fn() {
-
 	for Variant in [
 		Plane::RendererMain,
-
 		Plane::RendererExtHost,
-
 		Plane::ExtHostMain,
-
 		Plane::SharedProcess,
-
 		Plane::SkyBridge,
-
 		Plane::Tauri,
-
 		Plane::Contribution,
-
 		Plane::Service,
-
 		Plane::Host,
-
 		Plane::Artifact,
-
 		Plane::Proxy,
-
 		Plane::Route,
-
 		Plane::Boundary,
 	] {
 		assert_eq!(
 			Variant,
-
 			Variant.AsStr().parse::<Plane>().expect("plane round-trip"),
-
 			"{} failed round-trip",
-
 			Variant.AsStr()
 		);
 	}

@@ -5,7 +5,6 @@
 /// Reads only the three variables `Resolve` inspects instead of snapshotting
 /// the entire process environment into a map on every call.
 pub fn Fn() -> bool {
-
 	let mut Env = HashMap::with_capacity(3);
 
 	for Key in ["__DEV__", "NODE_ENV", "TAURI_ENV_DEBUG"] {

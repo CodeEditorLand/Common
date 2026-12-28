@@ -4,10 +4,8 @@
 /// not be applied again.
 #[test]
 fn Fn() {
-
 	assert_eq!(
 		Decide(Effect::Enum::Mutating, Commit::Enum::Committed, true),
-
 		Enum::DoNotRetry
 	);
 }

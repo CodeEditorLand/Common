@@ -127,7 +127,6 @@ const RustIncludePattern = /include!\s*\(\s*"([^"]+)"\s*\)/g;
 const PackageImportPattern = /^(@codeeditorland\/[a-z0-9-]+)(?:\/|$)/;
 
 type ElementManifest = {
-
 	readonly Owner: string;
 
 	readonly Directory: string;
@@ -144,7 +143,6 @@ const CollectFiles = (
 
 	Out: string[],
 ): void => {
-
 	let Entries: string[];
 
 	try {
@@ -166,7 +164,6 @@ const CollectFiles = (
 
 		if (Stats.isDirectory()) {
 			if (!SkippedDirectories.has(Entry))
-
 				CollectFiles(Full, Extensions, Out);
 
 			continue;
@@ -188,7 +185,6 @@ const OwnerOf = (RelativePath: string): string =>
 	RelativePath.split("/")[1] ?? "";
 
 const ReadElementManifests = (): readonly ElementManifest[] => {
-
 	const Manifests: ElementManifest[] = [];
 
 	for (const Entry of readdirSync(ElementRoot)) {
@@ -239,7 +235,6 @@ const ReadElementManifests = (): readonly ElementManifest[] => {
 };
 
 const ReadElementScripts = (): readonly string[] => {
-
 	const Files: string[] = [];
 
 	const Extensions = new Set(ScriptExtensions);

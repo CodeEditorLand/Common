@@ -4,7 +4,6 @@
 /// (`Rest::Fact::Upstream::EffectClaims::Contract::Row::Struct` key).
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Struct {
-
 	/// The claim domain module name (e.g. `Configuration`).
 	pub Domain:String,
 

@@ -2,7 +2,6 @@
 
 /// Compare one declaration table against TypeScript source already in hand.
 pub(crate) fn Fn(Source:&str, Expected:&[(String, String)]) -> Outcome {
-
 	super::AliasedSource::Fn(Source, Expected, &[])
 }
 

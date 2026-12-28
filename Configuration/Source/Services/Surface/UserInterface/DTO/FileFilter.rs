@@ -20,7 +20,6 @@
 #[derive(Serialize, Deserialize, Debug, Clone, Default)]
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
-
 	/// The human-readable name of the filter (e.g., "Image Files").
 	pub Name:String,
 

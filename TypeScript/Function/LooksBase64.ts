@@ -15,7 +15,6 @@
 
 /** Whether `Text` looks like padded standard base64. */
 export default (Text: string): boolean => {
-
 	const Compact = Text.replace(/\s+/g, "");
 
 	return (

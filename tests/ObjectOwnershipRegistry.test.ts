@@ -35,19 +35,23 @@ import {
 	ValidateObjectOwnershipDomId,
 } from "../TypeScript/Generated/ObjectOwnership.js";
 
-import {
-	ObjectOwnershipRegistry,
-} from "../TypeScript/Function/ObjectOwnershipRegistry.js";
+import { ObjectOwnershipRegistry } from "../TypeScript/Function/ObjectOwnershipRegistry.js";
 
 describe("ObjectOwnership contract", () => {
 	it("carries eight unique family rows with unambiguous prefixes", () => {
 		expect(ObjectOwnershipRows.length).toBe(8);
 
-		expect(new Set(ObjectOwnershipRows.map((Row) => Row.Family)).size).toBe(8);
+		expect(new Set(ObjectOwnershipRows.map((Row) => Row.Family)).size).toBe(
+			8,
+		);
 
-		expect(new Set(ObjectOwnershipRows.map((Row) => Row.Symbol)).size).toBe(8);
+		expect(new Set(ObjectOwnershipRows.map((Row) => Row.Symbol)).size).toBe(
+			8,
+		);
 
-		expect(new Set(ObjectOwnershipRows.map((Row) => Row.DomPrefix)).size).toBe(8);
+		expect(
+			new Set(ObjectOwnershipRows.map((Row) => Row.DomPrefix)).size,
+		).toBe(8);
 
 		for (const Row of ObjectOwnershipRows) {
 			expect(Row.RuntimeRegistries.length).toBeGreaterThan(0);
@@ -61,13 +65,19 @@ describe("ObjectOwnership contract", () => {
 
 		expect(ParseObjectOwnershipDomId("scm-provider", "scm0")).toBe("0");
 
-		expect(ParseObjectOwnershipDomId("scm-provider", "status.foo")).toBeUndefined();
+		expect(
+			ParseObjectOwnershipDomId("scm-provider", "status.foo"),
+		).toBeUndefined();
 
 		expect(ObjectOwnershipDomId("scm-provider", "abc")).toBeUndefined();
 
-		expect(ValidateObjectOwnershipDomId("terminal", "12", "terminal-12")).toBe(true);
+		expect(
+			ValidateObjectOwnershipDomId("terminal", "12", "terminal-12"),
+		).toBe(true);
 
-		expect(ValidateObjectOwnershipDomId("terminal", "12", "terminal-13")).toBe(false);
+		expect(
+			ValidateObjectOwnershipDomId("terminal", "12", "terminal-13"),
+		).toBe(false);
 
 		expect(ObjectOwnershipKey("command", "workbench.action.save")).toBe(
 			"command:workbench.action.save",
@@ -95,11 +105,21 @@ describe("ObjectOwnershipRegistry", () => {
 	it("refuses duplicate registrations and counts them", () => {
 		const Ledger = new ObjectOwnershipRegistry();
 
-		const First = Ledger.Register("status-item", "entry-1", "extension:one", undefined);
+		const First = Ledger.Register(
+			"status-item",
+			"entry-1",
+			"extension:one",
+			undefined,
+		);
 
 		expect(First.Ok).toBe(true);
 
-		const Second = Ledger.Register("status-item", "entry-1", "extension:two", undefined);
+		const Second = Ledger.Register(
+			"status-item",
+			"entry-1",
+			"extension:two",
+			undefined,
+		);
 
 		expect(Second.Ok).toBe(false);
 
@@ -121,35 +141,68 @@ describe("ObjectOwnershipRegistry", () => {
 	it("upserts only the same owner and updates/disposes only the owner", () => {
 		const Ledger = new ObjectOwnershipRegistry<string>();
 
-		Ledger.Register("command", "workbench.action.save", "extension:one", "first");
+		Ledger.Register(
+			"command",
+			"workbench.action.save",
+			"extension:one",
+			"first",
+		);
 
-		const Updated = Ledger.Upsert("command", "workbench.action.save", "extension:one", "second");
+		const Updated = Ledger.Upsert(
+			"command",
+			"workbench.action.save",
+			"extension:one",
+			"second",
+		);
 
 		expect(Updated.Ok).toBe(true);
 
-		expect(Ledger.Get("command", "workbench.action.save")?.Value).toBe("second");
+		expect(Ledger.Get("command", "workbench.action.save")?.Value).toBe(
+			"second",
+		);
 
-		const Refused = Ledger.Upsert("command", "workbench.action.save", "extension:two", "third");
+		const Refused = Ledger.Upsert(
+			"command",
+			"workbench.action.save",
+			"extension:two",
+			"third",
+		);
 
 		expect(Refused.Ok).toBe(false);
 
-		const WrongUpdate = Ledger.Update("command", "workbench.action.save", "extension:two", "fourth");
+		const WrongUpdate = Ledger.Update(
+			"command",
+			"workbench.action.save",
+			"extension:two",
+			"fourth",
+		);
 
 		expect(WrongUpdate.Ok).toBe(false);
 
-		const WrongDispose = Ledger.Dispose("command", "workbench.action.save", "extension:two");
+		const WrongDispose = Ledger.Dispose(
+			"command",
+			"workbench.action.save",
+			"extension:two",
+		);
 
 		expect(WrongDispose.Ok).toBe(false);
 
 		expect(Ledger.Len()).toBe(1);
 
-		const Removed = Ledger.Dispose("command", "workbench.action.save", "extension:one");
+		const Removed = Ledger.Dispose(
+			"command",
+			"workbench.action.save",
+			"extension:one",
+		);
 
 		expect(Removed.Ok).toBe(true);
 
 		expect(Ledger.IsEmpty()).toBe(true);
 
-		expect(Ledger.Dispose("command", "workbench.action.save", "extension:one").Ok).toBe(false);
+		expect(
+			Ledger.Dispose("command", "workbench.action.save", "extension:one")
+				.Ok,
+		).toBe(false);
 
 		expect(Ledger.Counters().Disposals).toBe(1);
 	});
@@ -179,15 +232,24 @@ describe("ObjectOwnershipRegistry", () => {
 
 		Ledger.Register("scm-provider", "1", "stock:renderer", undefined);
 
-		expect(Ledger.AttachDom("scm-provider", "0", "stock:renderer", "scm0").Ok).toBe(true);
+		expect(
+			Ledger.AttachDom("scm-provider", "0", "stock:renderer", "scm0").Ok,
+		).toBe(true);
 
-		const Conflict = Ledger.AttachDom("scm-provider", "1", "stock:renderer", "scm0");
+		const Conflict = Ledger.AttachDom(
+			"scm-provider",
+			"1",
+			"stock:renderer",
+			"scm0",
+		);
 
 		expect(Conflict.Ok).toBe(false);
 
 		if (!Conflict.Ok) expect(Conflict.Rejection.Kind).toBe("DomConflict");
 
-		expect(Ledger.AttachDom("scm-provider", "1", "stock:renderer", "scm1").Ok).toBe(true);
+		expect(
+			Ledger.AttachDom("scm-provider", "1", "stock:renderer", "scm1").Ok,
+		).toBe(true);
 
 		const Audit = Ledger.AuditDom(["scm1", "scm1", "scm9"]);
 
@@ -199,7 +261,9 @@ describe("ObjectOwnershipRegistry", () => {
 
 		expect(Ledger.Counters().OrphansDetected).toBe(1);
 
-		expect(Ledger.DetachDom("scm-provider", "1", "stock:renderer").Ok).toBe(true);
+		expect(Ledger.DetachDom("scm-provider", "1", "stock:renderer").Ok).toBe(
+			true,
+		);
 
 		expect(Ledger.DomHandleOf("scm-provider", "1")).toBeUndefined();
 	});
@@ -211,13 +275,21 @@ describe("ObjectOwnershipRegistry", () => {
 
 		Ledger.Register("command", "a", "extension:two", undefined);
 
-		expect(Ledger.Entries().map((Entry) => Entry.Key)).toEqual(["command:a", "webview:b"]);
+		expect(Ledger.Entries().map((Entry) => Entry.Key)).toEqual([
+			"command:a",
+			"webview:b",
+		]);
 
 		expect(Ledger.Clear()).toBe(2);
 
 		expect(Ledger.IsEmpty()).toBe(true);
 
-		const Next = Ledger.Register("webview", "b", "extension:one", undefined);
+		const Next = Ledger.Register(
+			"webview",
+			"b",
+			"extension:one",
+			undefined,
+		);
 
 		expect(Next.Ok).toBe(true);
 

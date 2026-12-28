@@ -35,9 +35,6 @@ pub mod Extensions;
 pub mod Environment;
 
 pub use Noise::{Benign, Ignore, OSInfo, Scratch};
-
 pub use Paths::{Bundle, Root, Segment, ToolInstall, ToolState};
-
 pub use Extensions::{ExtensionScan, Gallery, VSIX};
-
 pub use Environment::{DebugServer, Diagnostics, Terminal};

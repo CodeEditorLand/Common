@@ -4,7 +4,6 @@
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
-
 	/// The proxy's URI.
 	#[serde(rename = "uri", alias = "uRI")]
 	pub URI:String,
@@ -14,5 +13,4 @@ pub struct Struct {
 }
 
 use serde::{Deserialize, Serialize};
-
 use serde_json::Value;

@@ -22,7 +22,5 @@ pub mod Span;
 pub mod Language;
 
 pub use Completion::*;
-
 pub use Span::*;
-
 pub use Language::*;

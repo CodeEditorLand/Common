@@ -36,7 +36,6 @@
 
 /** Host locale environment candidates read by the caller. */
 export type LanguageEnvironment = {
-
 	readonly VSCODE_NLS_CONFIG?: string | undefined;
 
 	readonly VSLANG?: string | undefined;
@@ -53,7 +52,6 @@ const NonEmpty = (Value: unknown): Value is string =>
 
 /** Normalizes one locale identifier to the VS Code language-pack spelling. */
 export const NormalizeLanguage = (Value: unknown): string => {
-
 	const Raw = typeof Value === "string" ? Value.trim() : "";
 
 	if (Raw.length === 0) return "en";
@@ -63,14 +61,12 @@ export const NormalizeLanguage = (Value: unknown): string => {
 		.toLowerCase();
 
 	if (Normalized.length === 0 || Normalized === "c" || Normalized === "posix")
-
 		return "en";
 
 	if (Normalized === "en" || Normalized.startsWith("en-")) return "en";
 
 	if (Normalized === "zh" || Normalized.startsWith("zh-")) {
 		return Normalized.includes("hant") || /-(tw|hk|mo)$/.test(Normalized)
-
 			? "zh-tw"
 			: "zh-cn";
 	}
@@ -88,7 +84,6 @@ export const ResolveLanguage = (
 
 	Fallback?: unknown,
 ): string => {
-
 	if (NonEmpty(Configured)) return NormalizeLanguage(Configured);
 
 	const NLS = Environment?.VSCODE_NLS_CONFIG;

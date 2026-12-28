@@ -32,7 +32,6 @@ pub mod DTO;
 /// The terminal shell-integration contract for an environment component.
 #[async_trait]
 pub trait Trait: Environment::Trait + Send + Sync {
-
 	/// Registers a shell-integration provider for `TerminalID`.
 	async fn RegisterShellIntegration(
 		&self,
@@ -69,7 +68,6 @@ pub trait Trait: Environment::Trait + Send + Sync {
 }
 
 use async_trait::async_trait;
-
 use serde_json::Value;
 
 use crate::{Environment, Error::Common};

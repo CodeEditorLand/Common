@@ -30,7 +30,6 @@
 pub fn Fn(
 	Options:Option<SaveDialog::Struct>,
 ) -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, Option<PathBuf>> {
-
 	Action::Struct::New(Arc::new(move |Provider:Arc<dyn Provider::Trait>| {
 		let OptionsClone = Options.clone();
 
@@ -41,5 +40,4 @@ pub fn Fn(
 use std::{path::PathBuf, sync::Arc};
 
 use super::{DTO::SaveDialog, Provider};
-
 use crate::{Effect::Action, Error::Common};

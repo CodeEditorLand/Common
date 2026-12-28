@@ -3,7 +3,6 @@
 /// The header has four parts and the span ID has a nonzero hex digit.
 #[test]
 fn Fn() {
-
 	let Header = super::super::Fn();
 
 	let Parts:Vec<&str> = Header.split('-').collect();

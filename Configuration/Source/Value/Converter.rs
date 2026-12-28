@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Table::Rows`: one authored row per upstream value type, naming the
-//!   pinned upstream source, the Land DTO contract path, the field paths on
-//!   both sides and the transform each field needs.
+//! - `Table::Rows`: one authored row per upstream value type, naming the pinned
+//!   upstream source, the Land DTO contract path, the field paths on both sides
+//!   and the transform each field needs.
 //! - `Validate::Fn() -> Result<(), String>`: refuses duplicate family names,
 //!   empty fields, invalid DTO/wire field names and transforms that do not fit
 //!   the field kind.
@@ -15,8 +15,8 @@
 //! ## Limits
 //!
 //! - The table carries field paths and transforms only; upstream declaration
-//!   existence and DTO field existence are checked by the generator against
-//!   the pinned upstream sources and the derived DTO project.
+//!   existence and DTO field existence are checked by the generator against the
+//!   pinned upstream sources and the derived DTO project.
 
 #[path = "Converter/Field.rs"]
 pub mod Field;
@@ -38,43 +38,30 @@ pub mod Validate;
 
 /// One resolved converter row by family name.
 pub fn Row_Of(Family:&str) -> Option<&'static Row::Struct> {
-
 	Table::Rows.iter().find(|Each| Each.Family == Family)
 }
 
 #[cfg(test)]
 mod Test {
 	#[test]
-	fn TableIsValid() {
-		super::Validate::Fn().expect("value converter table");
-	}
+	fn TableIsValid() { super::Validate::Fn().expect("value converter table"); }
 
 	#[test]
 	fn EveryRequiredFamilyIsPresent() {
 		for Name in [
 			"Position",
-
 			"Range",
-
 			"Selection",
-
 			"Location",
-
 			"TextEdit",
-
 			"Diagnostic",
-
 			"MarkdownString",
-
 			"NotebookRange",
-
 			"DebugThread",
-
 			"DebugStackFrame",
 		] {
 			assert!(
 				super::Row_Of(Name).is_some(),
-
 				"missing converter family {Name}"
 			);
 		}
@@ -92,11 +79,7 @@ mod Test {
 
 		assert_eq!(Line.Transform, super::Transform::Enum::Identity);
 
-		assert_eq!(
-			Line.Wire_Transform,
-
-			super::Transform::Enum::SubtractOne
-		);
+		assert_eq!(Line.Wire_Transform, super::Transform::Enum::SubtractOne);
 	}
 
 	use super::Table;

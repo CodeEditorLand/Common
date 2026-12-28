@@ -35,7 +35,6 @@
 /// managing their lifecycle.
 #[async_trait]
 pub trait Trait: Environment::Trait + Send + Sync {
-
 	/// Creates a new terminal instance with the given options.
 	///
 	/// # Parameters
@@ -73,7 +72,6 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	/// # Parameters
 	/// * `TerminalID`: The unique identifier of the terminal to dispose of.
 	async fn DisposeTerminal(&self, TerminalID:u64)
-
 	-> Result<(), Common::Enum>;
 
 	/// Shows a terminal in the UI, optionally giving it focus.
@@ -191,7 +189,6 @@ pub trait Trait: Environment::Trait + Send + Sync {
 }
 
 use async_trait::async_trait;
-
 use serde_json::Value;
 
 use crate::{Environment, Error::Common};

@@ -19,7 +19,6 @@
 /// One URI resolved against the scheme registry.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Resolved {
-
 	/// Lowercased scheme.
 	pub Scheme:String,
 
@@ -41,7 +40,6 @@ pub struct Resolved {
 
 /// Resolves one URI text against the registry.
 pub fn Fn(Text:&str, Origin:&str) -> Result<Resolved, Error> {
-
 	let Scheme =
 		Extract::Fn(Text).ok_or_else(|| Error::InvalidURI(Text.to_string()))?;
 
@@ -65,7 +63,6 @@ pub fn Fn(Text:&str, Origin:&str) -> Result<Resolved, Error> {
 
 /// Splits URI text after the first colon into authority and path.
 fn Split(Text:&str) -> (String, String) {
-
 	let Trimmed = Text.trim();
 
 	let Rest = match Trimmed.find(':') {

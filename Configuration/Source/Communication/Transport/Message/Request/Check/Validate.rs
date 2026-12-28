@@ -1,7 +1,6 @@
 //! # Transport::Request::Validate: Struct method
 
 impl Struct {
-
 	/// Validates the request's method, correlation id and numeric metadata.
 	///
 	/// # Errors
@@ -66,7 +65,6 @@ impl Struct {
 
 			if !Key.bytes().all(|Byte| {
 				Byte.is_ascii_alphanumeric()
-
 					|| matches!(Byte, b'_' | b'-' | b'.')
 			}) {
 				return Err(format!("metadata key is not a token: {Key}"));
@@ -88,5 +86,4 @@ use std::collections::HashMap;
 use serde::{Deserialize, Serialize};
 
 use crate::Transport::{Correlation, Timestamp, Type};
-
 use super::super::Struct;

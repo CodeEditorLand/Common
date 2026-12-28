@@ -24,7 +24,6 @@
 /// One shell family registry row.
 #[derive(Clone, Copy, Debug)]
 pub struct Row {
-
 	/// Canonical shell family id (normalized executable stem).
 	pub ID:&'static str,
 
@@ -80,7 +79,6 @@ pub struct Row {
 /// Upstream shell-family group.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Family {
-
 	/// `PosixShellType`.
 	Posix,
 
@@ -94,7 +92,6 @@ pub enum Family {
 /// Land `TerminalShellType` DTO mapping.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum LandType {
-
 	/// `Unknown`.
 	Unknown,
 
@@ -114,7 +111,6 @@ pub enum LandType {
 /// How Land injects shell integration for a shell family.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum InjectionKind {
-
 	/// Append `--init-file <script>` after the user's arguments (bash).
 	ArgsAfter,
 
@@ -132,7 +128,6 @@ pub enum InjectionKind {
 /// One shell integration injection recipe.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Integration {
-
 	/// Bundled script file name under `scripts/shell-integration`.
 	pub Script:&'static str,
 

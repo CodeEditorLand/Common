@@ -4,8 +4,8 @@
 //!
 //! - `Struct`: names the upstream dotted path, the extHost wire path, the DTO
 //!   field, the value kind and the upstream/wire transforms.
-//! - `MUST` keep the upstream path relative to the upstream value object; a
-//!   dot traverses a nested object (for example `range.start.line`).
+//! - `MUST` keep the upstream path relative to the upstream value object; a dot
+//!   traverses a nested object (for example `range.start.line`).
 //! - `MUST` keep the wire path relative to the extHost wire object; a dot
 //!   traverses a nested object (for example `range`).
 //!
@@ -18,7 +18,6 @@
 /// One field conversion row.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Struct {
-
 	/// The upstream VS Code dotted path.
 	pub Upstream:&'static str,
 

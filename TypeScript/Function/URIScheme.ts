@@ -42,7 +42,6 @@ import type { URISchemeRow } from "../Generated/URISchemeRegistry.js";
 
 /** One URI resolved against the generated scheme registry. */
 export interface ResolvedURIScheme {
-
 	readonly Row: URISchemeRow;
 
 	readonly Key: string;
@@ -66,7 +65,6 @@ export const ResolveURIScheme = (
 
 	RequestOrigin: Origin = Origin.Wind,
 ): ResolvedURIScheme | undefined => {
-
 	const Key = NormalizeURIKey(Value);
 
 	if (Key === undefined) return undefined;
@@ -78,7 +76,6 @@ export const ResolveURIScheme = (
 	const Scheme =
 		typeof Components.scheme === "string"
 			? Components.scheme.toLowerCase()
-
 			: "";
 
 	if (!IsURISchemeSyntax(Scheme)) return undefined;
@@ -115,7 +112,6 @@ export const OriginMayUseURIScheme = (
 
 	RequestOrigin: Origin,
 ): boolean => {
-
 	const Resolved = ResolveURIScheme(Value, RequestOrigin);
 
 	return Resolved !== undefined && Resolved.OriginAllowed;

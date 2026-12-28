@@ -35,11 +35,8 @@ const NativeOrigins:&[&str] = &["native", "mountain"];
 
 const FileCapabilities:&[Capability] = &[
 	Capability::Read,
-
 	Capability::Write,
-
 	Capability::Hierarchical,
-
 	Capability::Document,
 ];
 
@@ -78,11 +75,8 @@ const InMemoryCapabilities:&[Capability] =
 
 const CustomCapabilities:&[Capability] = &[
 	Capability::Read,
-
 	Capability::Write,
-
 	Capability::Document,
-
 	Capability::ExtensionOwned,
 ];
 
@@ -91,7 +85,6 @@ const DocumentOnlyCapabilities:&[Capability] = &[Capability::Document];
 /// The one authored URI-scheme table.
 pub const Rows:&[Row] = &[
 	Row {
-
 		Scheme:"file",
 
 		Symbol:"File",
@@ -116,9 +109,7 @@ pub const Rows:&[Row] = &[
 
 		Docs:"Local disk file; optional UNC authority and an absolute drive or root path.",
 	},
-
 	Row {
-
 		Scheme:"untitled",
 
 		Symbol:"Untitled",
@@ -143,9 +134,7 @@ pub const Rows:&[Row] = &[
 
 		Docs:"In-memory untitled document; no authority and an opaque document name.",
 	},
-
 	Row {
-
 		Scheme:"sky",
 
 		Symbol:"Sky",
@@ -170,9 +159,7 @@ pub const Rows:&[Row] = &[
 
 		Docs:"Renderer event channel; optional category authority and any channel path.",
 	},
-
 	Row {
-
 		Scheme:"cocoon",
 
 		Symbol:"Cocoon",
@@ -197,9 +184,7 @@ pub const Rows:&[Row] = &[
 
 		Docs:"Extension-host RPC channel; no authority and an opaque method path.",
 	},
-
 	Row {
-
 		Scheme:"vscode-remote",
 
 		Symbol:"VSCodeRemote",
@@ -224,9 +209,7 @@ pub const Rows:&[Row] = &[
 
 		Docs:"Remote workspace resource; the authority names the remote host and the path is absolute.",
 	},
-
 	Row {
-
 		Scheme:"vscode-userdata",
 
 		Symbol:"VSCodeUserData",
@@ -251,9 +234,7 @@ pub const Rows:&[Row] = &[
 
 		Docs:"User-data settings resource; no authority and an absolute profile path.",
 	},
-
 	Row {
-
 		Scheme:"vscode-settings",
 
 		Symbol:"VSCodeSettings",
@@ -278,9 +259,7 @@ pub const Rows:&[Row] = &[
 
 		Docs:"Settings editor resource; no authority and an absolute path.",
 	},
-
 	Row {
-
 		Scheme:"vscode-notebook-cell",
 
 		Symbol:"VSCodeNotebookCell",
@@ -305,9 +284,7 @@ pub const Rows:&[Row] = &[
 
 		Docs:"Notebook cell resource; no authority and a notebook cell path.",
 	},
-
 	Row {
-
 		Scheme:"vscode-webview",
 
 		Symbol:"VSCodeWebview",
@@ -332,9 +309,7 @@ pub const Rows:&[Row] = &[
 
 		Docs:"Webview host page; the authority names the webview and the path is an absolute shell asset.",
 	},
-
 	Row {
-
 		Scheme:"vscode-webview-resource",
 
 		Symbol:"VSCodeWebviewResource",
@@ -359,9 +334,7 @@ pub const Rows:&[Row] = &[
 
 		Docs:"Webview resource proxy; the authority is ignored and the path maps to vscode-file.",
 	},
-
 	Row {
-
 		Scheme:"vscode-resource",
 
 		Symbol:"VSCodeResource",
@@ -386,9 +359,7 @@ pub const Rows:&[Row] = &[
 
 		Docs:"Legacy webview resource scheme; same handling as vscode-webview-resource.",
 	},
-
 	Row {
-
 		Scheme:"vscode-file",
 
 		Symbol:"VSCodeFile",
@@ -413,9 +384,7 @@ pub const Rows:&[Row] = &[
 
 		Docs:"Workbench shell asset; the authority is vscode-app and the path is an absolute embedded asset.",
 	},
-
 	Row {
-
 		Scheme:"vscode",
 
 		Symbol:"VSCode",
@@ -440,9 +409,7 @@ pub const Rows:&[Row] = &[
 
 		Docs:"VS Code deep-link scheme; optional authority and any target path.",
 	},
-
 	Row {
-
 		Scheme:"webview-panel",
 
 		Symbol:"WebviewPanel",
@@ -467,9 +434,7 @@ pub const Rows:&[Row] = &[
 
 		Docs:"Webview panel resource; optional authority and any path.",
 	},
-
 	Row {
-
 		Scheme:"fcd",
 
 		Symbol:"Fcd",
@@ -494,9 +459,7 @@ pub const Rows:&[Row] = &[
 
 		Docs:"Land localhost service scheme registered by the Tauri window builder.",
 	},
-
 	Row {
-
 		Scheme:"land",
 
 		Symbol:"Land",
@@ -521,9 +484,7 @@ pub const Rows:&[Row] = &[
 
 		Docs:"Land product deep-link scheme.",
 	},
-
 	Row {
-
 		Scheme:"fiddee",
 
 		Symbol:"Fiddee",
@@ -548,9 +509,7 @@ pub const Rows:&[Row] = &[
 
 		Docs:"Fiddee product deep-link scheme.",
 	},
-
 	Row {
-
 		Scheme:"tauri",
 
 		Symbol:"Tauri",
@@ -575,9 +534,7 @@ pub const Rows:&[Row] = &[
 
 		Docs:"Tauri internal webview scheme; always allowed for webview navigation.",
 	},
-
 	Row {
-
 		Scheme:"asset",
 
 		Symbol:"Asset",
@@ -602,9 +559,7 @@ pub const Rows:&[Row] = &[
 
 		Docs:"Tauri embedded asset scheme; always allowed for webview navigation.",
 	},
-
 	Row {
-
 		Scheme:"ipc",
 
 		Symbol:"IPC",
@@ -629,9 +584,7 @@ pub const Rows:&[Row] = &[
 
 		Docs:"Tauri IPC scheme; always allowed for webview navigation.",
 	},
-
 	Row {
-
 		Scheme:"data",
 
 		Symbol:"Data",
@@ -656,9 +609,7 @@ pub const Rows:&[Row] = &[
 
 		Docs:"Data URL scheme; always allowed for webview navigation.",
 	},
-
 	Row {
-
 		Scheme:"blob",
 
 		Symbol:"Blob",
@@ -683,9 +634,7 @@ pub const Rows:&[Row] = &[
 
 		Docs:"Blob URL scheme; always allowed for webview navigation.",
 	},
-
 	Row {
-
 		Scheme:"about",
 
 		Symbol:"About",
@@ -710,9 +659,7 @@ pub const Rows:&[Row] = &[
 
 		Docs:"About URL scheme; always allowed for webview navigation.",
 	},
-
 	Row {
-
 		Scheme:"http",
 
 		Symbol:"HTTP",
@@ -737,9 +684,7 @@ pub const Rows:&[Row] = &[
 
 		Docs:"HTTP URL opened by the OS; webview navigation only to loopback hosts.",
 	},
-
 	Row {
-
 		Scheme:"https",
 
 		Symbol:"HTTPS",
@@ -764,9 +709,7 @@ pub const Rows:&[Row] = &[
 
 		Docs:"HTTPS URL opened by the OS; webview navigation only to loopback hosts.",
 	},
-
 	Row {
-
 		Scheme:"mailto",
 
 		Symbol:"Mailto",
@@ -791,9 +734,7 @@ pub const Rows:&[Row] = &[
 
 		Docs:"Mailto URL opened by the OS.",
 	},
-
 	Row {
-
 		Scheme:"ftp",
 
 		Symbol:"FTP",
@@ -818,9 +759,7 @@ pub const Rows:&[Row] = &[
 
 		Docs:"FTP URL opened by the OS.",
 	},
-
 	Row {
-
 		Scheme:"ftps",
 
 		Symbol:"FTPS",
@@ -845,9 +784,7 @@ pub const Rows:&[Row] = &[
 
 		Docs:"FTPS URL opened by the OS.",
 	},
-
 	Row {
-
 		Scheme:"tel",
 
 		Symbol:"Tel",
@@ -872,9 +809,7 @@ pub const Rows:&[Row] = &[
 
 		Docs:"Telephone URL opened by the OS.",
 	},
-
 	Row {
-
 		Scheme:"callto",
 
 		Symbol:"Callto",
@@ -899,9 +834,7 @@ pub const Rows:&[Row] = &[
 
 		Docs:"Callto URL opened by the OS.",
 	},
-
 	Row {
-
 		Scheme:"sms",
 
 		Symbol:"Sms",
@@ -926,9 +859,7 @@ pub const Rows:&[Row] = &[
 
 		Docs:"SMS URL opened by the OS.",
 	},
-
 	Row {
-
 		Scheme:"ssh",
 
 		Symbol:"SSH",
@@ -953,9 +884,7 @@ pub const Rows:&[Row] = &[
 
 		Docs:"SSH URL opened by the OS.",
 	},
-
 	Row {
-
 		Scheme:"slack",
 
 		Symbol:"Slack",
@@ -980,9 +909,7 @@ pub const Rows:&[Row] = &[
 
 		Docs:"Slack URL opened by the OS.",
 	},
-
 	Row {
-
 		Scheme:"teams",
 
 		Symbol:"Teams",
@@ -1007,9 +934,7 @@ pub const Rows:&[Row] = &[
 
 		Docs:"Teams URL opened by the OS.",
 	},
-
 	Row {
-
 		Scheme:"zoommtg",
 
 		Symbol:"Zoommtg",
@@ -1034,9 +959,7 @@ pub const Rows:&[Row] = &[
 
 		Docs:"Zoom meeting URL opened by the OS.",
 	},
-
 	Row {
-
 		Scheme:"x-github-client",
 
 		Symbol:"XGitHubClient",
@@ -1061,9 +984,7 @@ pub const Rows:&[Row] = &[
 
 		Docs:"GitHub Desktop client URL opened by the OS.",
 	},
-
 	Row {
-
 		Scheme:"github-windows",
 
 		Symbol:"GitHubWindows",
@@ -1088,9 +1009,7 @@ pub const Rows:&[Row] = &[
 
 		Docs:"GitHub Windows client URL opened by the OS.",
 	},
-
 	Row {
-
 		Scheme:"vsls",
 
 		Symbol:"Vsls",
@@ -1115,9 +1034,7 @@ pub const Rows:&[Row] = &[
 
 		Docs:"VS Live Share URL opened by the OS.",
 	},
-
 	Row {
-
 		Scheme:"git",
 
 		Symbol:"Git",
@@ -1142,9 +1059,7 @@ pub const Rows:&[Row] = &[
 
 		Docs:"Git extension resource; no authority and any revision path.",
 	},
-
 	Row {
-
 		Scheme:"inmemory",
 
 		Symbol:"InMemory",
@@ -1169,9 +1084,7 @@ pub const Rows:&[Row] = &[
 
 		Docs:"In-memory extension-host resource; optional authority and any path.",
 	},
-
 	Row {
-
 		Scheme:"vscode-*",
 
 		Symbol:"VSCodeFamily",
@@ -1196,9 +1109,7 @@ pub const Rows:&[Row] = &[
 
 		Docs:"Any other vscode-* workbench resource; optional authority and any path.",
 	},
-
 	Row {
-
 		Scheme:"*",
 
 		Symbol:"Custom",

@@ -3,7 +3,6 @@
 /// 8 consecutive calls do not all return the same header.
 #[test]
 fn Fn() {
-
 	let First = super::super::Fn();
 
 	let mut Different = false;

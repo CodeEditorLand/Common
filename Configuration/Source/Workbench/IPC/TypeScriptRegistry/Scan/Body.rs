@@ -2,7 +2,6 @@
 
 /// The `export default { ... }` body, with the `as const` type tail cut.
 pub(super) fn Fn(Source:&str) -> Option<String> {
-
 	let Stripped = super::StripComments::Fn(Source);
 
 	let Start = Stripped.find("export default")?;

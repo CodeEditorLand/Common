@@ -3,7 +3,6 @@
 /// Mountain's generated file for `Surface`:
 /// `Configuration/Generated/Water/<Surface>.rs`.
 pub fn Fn(Surface:&str) -> String {
-
 	format!("{WaterGeneratedRoot}/{Surface}.rs")
 }
 

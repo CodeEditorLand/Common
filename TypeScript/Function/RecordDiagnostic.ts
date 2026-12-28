@@ -73,7 +73,6 @@ export type DiagnosticFieldMap = Readonly<
 
 /** Correlation IDs identifying the session, run and request that produced an event. */
 export interface DiagnosticCorrelation {
-
 	readonly SessionID?: string;
 
 	readonly RunID?: string;
@@ -83,7 +82,6 @@ export interface DiagnosticCorrelation {
 
 /** One normalized diagnostic event. */
 export interface DiagnosticRecord {
-
 	readonly TimestampMillis: number;
 
 	readonly Severity: DiagnosticSeverity;
@@ -106,7 +104,6 @@ export type DiagnosticSink = (Record: DiagnosticRecord) => void;
 
 /** Defensive snapshot returned by `ReadDiagnostic`. */
 export interface DiagnosticSnapshot {
-
 	readonly Total: number;
 
 	readonly Dropped: number;
@@ -139,7 +136,6 @@ export const MaximumDiagnosticIdentifier = 128;
 const ForbiddenFieldKeys = new Set(["__proto__", "constructor", "prototype"]);
 
 const BoundText = (Value: unknown, Maximum: number): string => {
-
 	const Text = typeof Value === "string" ? Value : "";
 
 	return Text.length > Maximum ? Text.slice(0, Maximum) : Text;
@@ -148,7 +144,6 @@ const BoundText = (Value: unknown, Maximum: number): string => {
 const NormalizeFields = (
 	Fields: DiagnosticFieldMap | undefined,
 ): Readonly<Record<string, DiagnosticFieldValue>> => {
-
 	const Normalized: Record<string, DiagnosticFieldValue> = {};
 
 	if (Fields === undefined || Fields === null || typeof Fields !== "object") {
@@ -191,7 +186,6 @@ const NormalizeFields = (
 };
 
 const NormalizeIdentifier = (Value: unknown): string | undefined => {
-
 	if (typeof Value !== "string") return undefined;
 
 	const Bounded = BoundText(Value, MaximumDiagnosticIdentifier);
@@ -204,7 +198,6 @@ const NormalizeCorrelation = (
 
 	Explicit: DiagnosticCorrelation | undefined,
 ): DiagnosticCorrelation => {
-
 	const SessionID =
 		NormalizeIdentifier(Explicit?.SessionID) ??
 		NormalizeIdentifier(Ambient.SessionID);
@@ -226,7 +219,6 @@ const NormalizeCorrelation = (
 
 /** Canonical wire shape emitted by `RenderDiagnosticJSON`. */
 interface DiagnosticJSONPayload {
-
 	timestampMillis: number;
 
 	severity: DiagnosticSeverity;
@@ -246,7 +238,6 @@ interface DiagnosticJSONPayload {
 
 /** Render one record as a single-line canonical JSON object. */
 export const RenderDiagnosticJSON = (Record: DiagnosticRecord): string => {
-
 	const Fields: Record<string, DiagnosticFieldValue> = {};
 
 	for (const Key of Object.keys(Record.Fields).sort()) {
@@ -277,7 +268,6 @@ export const RenderDiagnosticJSON = (Record: DiagnosticRecord): string => {
 
 /** Render one record as a human-readable `[SEVERITY] code "message" ...` line. */
 export const RenderDiagnosticText = (Record: DiagnosticRecord): string => {
-
 	const Parts: string[] = [
 		`[${Record.Severity.toUpperCase()}]`,
 
@@ -306,7 +296,6 @@ export const RenderDiagnosticText = (Record: DiagnosticRecord): string => {
 };
 
 const DefaultSink: DiagnosticSink = (Record) => {
-
 	try {
 		const Line = RenderDiagnosticText(Record);
 
@@ -323,7 +312,6 @@ const DefaultSink: DiagnosticSink = (Record) => {
 };
 
 const Store: {
-
 	Total: number;
 
 	Dropped: number;
@@ -338,7 +326,6 @@ const Store: {
 
 	Clock: Clock;
 } = {
-
 	Clock: SystemClock,
 
 	Correlation: {},
@@ -364,7 +351,6 @@ const RecordDiagnostic = (
 
 	Correlation?: DiagnosticCorrelation,
 ): DiagnosticRecord => {
-
 	const Definition = (
 		DiagnosticEventRegistry as Readonly<
 			Record<string, DiagnosticEventDefinition>
@@ -431,7 +417,6 @@ export const RecordDiagnosticDefault = (
 
 	Correlation?: DiagnosticCorrelation,
 ): DiagnosticRecord => {
-
 	const Values: Record<string, string | number | boolean> = {};
 
 	for (const Key of Object.keys(Fields ?? {}).sort()) {
@@ -464,7 +449,6 @@ export const WithDiagnosticCorrelation = <Result>(
 
 	Action: () => Result,
 ): Result => {
-
 	const Previous = Store.Correlation;
 
 	Store.Correlation = NormalizeCorrelation(Previous, Correlation);
@@ -480,7 +464,6 @@ export const WithDiagnosticCorrelation = <Result>(
 export const ReadDiagnostic = (
 	Code?: DiagnosticEventCode,
 ): DiagnosticSnapshot => {
-
 	const Counters: Record<string, number> = {};
 
 	for (const [EntryCode, Count] of Store.Counters) {
@@ -492,7 +475,6 @@ export const ReadDiagnostic = (
 	const Recent =
 		Code === undefined
 			? Store.Recent.map((Record) => ({ ...Record }))
-
 			: Store.Recent.filter((Record) => Record.Code === Code).map(
 					(Record) => ({ ...Record }),
 				);
@@ -512,7 +494,6 @@ export const ReadDiagnostic = (
 
 /** Clear every counter, recent event and the ambient correlation; the sink and clock stay configured. */
 export const ResetDiagnostic = (): void => {
-
 	Store.Total = 0;
 
 	Store.Dropped = 0;
@@ -526,12 +507,10 @@ export const ResetDiagnostic = (): void => {
 
 /** Replace the output sink; `undefined` restores the default human-readable console sink. */
 export const SetDiagnosticSink = (Sink?: DiagnosticSink): void => {
-
 	Store.Sink = Sink ?? DefaultSink;
 };
 
 /** Replace the timestamp clock; `undefined` restores the process `SystemClock`. */
 export const SetDiagnosticClock = (Clock?: Clock): void => {
-
 	Store.Clock = Clock ?? SystemClock;
 };

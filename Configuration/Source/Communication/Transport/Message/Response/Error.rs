@@ -18,7 +18,6 @@
 /// Error information within a response.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Struct {
-
 	/// Error code indicating the failure type.
 	pub Code:Code::Enum,
 

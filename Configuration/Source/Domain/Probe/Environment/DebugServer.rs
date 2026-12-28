@@ -43,31 +43,18 @@ pub mod Mode;
 pub mod Query;
 
 pub use Constants::{
-
 	DefaultPortCocoon::Const as DefaultPortCocoon,
-
 	DefaultPortMountain::Const as DefaultPortMountain,
-
 	PortCocoonVariable::Const as PortCocoonVariable,
-
 	PortMountainVariable::Const as PortMountainVariable,
-
 	PortVariable::Const as PortVariable,
-
 	Variable::Const as Variable,
 };
-
 pub use Mode::Parse::Fn as Mode;
-
 pub use Query::{
-
 	Active::Fn as Active,
-
 	CocoonEnabled::Fn as CocoonEnabled,
-
 	CocoonPort::Fn as CocoonPort,
-
 	MountainEnabled::Fn as MountainEnabled,
-
 	MountainPort::Fn as MountainPort,
 };

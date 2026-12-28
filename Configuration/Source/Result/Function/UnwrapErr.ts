@@ -12,7 +12,6 @@ import type AsyncOk from "../../EffectSmol/Type/AsyncOk.js";
 export default <E extends string>(
 	result: AsyncOk<unknown> | AsyncErr<E>,
 ): { type: E; cause?: unknown } => {
-
 	if (result.ok) throw new Error("unwrapErr() called on Ok");
 
 	return result.error;

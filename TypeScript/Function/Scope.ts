@@ -39,7 +39,6 @@ export type CancellationReason =
 
 /** Armed cleanup guard returned by `CancellationScope.Defer`. */
 export interface CleanupGuard {
-
 	/** Removes the cleanup without running it; returns whether it was armed. */
 	Disarm(): boolean;
 
@@ -52,7 +51,6 @@ export interface CleanupGuard {
 
 /** Immutable observation snapshot of one scope node. */
 export interface CancellationSnapshot {
-
 	/** Whether the node is cancelled (including deadline expiry). */
 	readonly Cancelled: boolean;
 
@@ -74,7 +72,6 @@ export interface CancellationSnapshot {
 
 /** One node of the typed cancellation/disposal tree. */
 export interface CancellationScope {
-
 	/** Signal aborted with the typed reason when this scope is cancelled. */
 	readonly Signal: AbortSignal;
 
@@ -135,7 +132,6 @@ export interface CancellationScope {
 
 /** Mutable state of one scope node. */
 type NodeState = {
-
 	Cancelled: CancellationReason | undefined;
 
 	Deadline: number | undefined;
@@ -147,7 +143,6 @@ type NodeState = {
 
 /** One cleanup slot shared between a scope and its guard. */
 type CleanupSlot = {
-
 	ID: number;
 
 	Callback: (() => void) | undefined;
@@ -155,7 +150,6 @@ type CleanupSlot = {
 
 /** One scope node. */
 type Node = {
-
 	State: NodeState;
 
 	Controller: AbortController;
@@ -196,7 +190,6 @@ const NormalizeDelay = (Milliseconds: number): number =>
 
 /** Cancel one node, its descendants and run cleanups once in LIFO order. */
 const Finish = (Node: Node, Reason: CancellationReason): boolean => {
-
 	if (Node.State.Cancelled !== undefined) return false;
 
 	Node.State.Cancelled = Reason;
@@ -234,7 +227,6 @@ const Finish = (Node: Node, Reason: CancellationReason): boolean => {
 const DeadlineOwner = (
 	Node: Node,
 ): { Owner: Node; Deadline: number } | undefined => {
-
 	let Best: { Owner: Node; Deadline: number } | undefined;
 
 	let Current: Node | undefined = Node;
@@ -257,7 +249,6 @@ const DeadlineOwner = (
 
 /** Milliseconds left before the tightest deadline, or `undefined`. */
 const Remaining = (Node: Node): number | undefined => {
-
 	const Tightest = DeadlineOwner(Node);
 
 	if (Tightest === undefined) return undefined;
@@ -267,7 +258,6 @@ const Remaining = (Node: Node): number | undefined => {
 
 /** Expire an elapsed deadline and return the typed reason, or `undefined`. */
 const Check = (Node: Node): CancellationReason | undefined => {
-
 	if (Node.State.Cancelled !== undefined) return Node.State.Cancelled;
 
 	let Ancestor = Node.Parent;
@@ -298,7 +288,6 @@ const Check = (Node: Node): CancellationReason | undefined => {
 
 /** Depth of one node in the tree (a root has depth zero). */
 const Depth = (Node: Node): number => {
-
 	let Depth = 0;
 
 	let Current = Node.Parent;
@@ -314,7 +303,6 @@ const Depth = (Node: Node): number => {
 
 /** Build (or return the cached) handle for one node. */
 const BuildHandle = (Node: Node): CancellationScope => {
-
 	if (Node.Handle !== undefined) return Node.Handle;
 
 	const Scope: CancellationScope = {

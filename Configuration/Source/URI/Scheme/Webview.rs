@@ -14,7 +14,6 @@
 
 /// Whether `Scheme` is a valid, non-reserved custom protocol scheme.
 pub fn IsValidCustomProtocol(Scheme:&str) -> bool {
-
 	if Scheme.is_empty() || Scheme.len() > 32 {
 		return false;
 	}
@@ -29,9 +28,7 @@ pub fn IsValidCustomProtocol(Scheme:&str) -> bool {
 
 	if !Characters.all(|Character| {
 		Character.is_ascii_lowercase()
-
 			|| Character.is_ascii_digit()
-
 			|| matches!(Character, '+' | '-' | '.')
 	}) {
 		return false;

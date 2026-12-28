@@ -1,7 +1,6 @@
 //! # Transport::Context::WithAvailableTransports: Struct method
 
 impl Struct {
-
 	/// Sets custom available transports (for testing or override).
 	pub fn WithAvailableTransports(
 		mut self,
@@ -20,5 +19,4 @@ use crate::Transport::{
 	Environment::{Constraints, Info, Requirement},
 	Type,
 };
-
 use super::Struct;

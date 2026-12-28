@@ -4,7 +4,6 @@
 /// so the live extension scan can read `app/Static/extensions`.
 #[test]
 fn bundle_table_includes_portable_static_roots() {
-
 	let Table = super::Table;
 
 	for Expected in [

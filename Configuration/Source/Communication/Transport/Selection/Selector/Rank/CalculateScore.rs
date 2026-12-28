@@ -1,7 +1,6 @@
 //! # Transport::Selector::Rank::CalculateScore: calculates a suitability score for a transport given the context
 
 impl super::super::Struct {
-
 	/// Calculates a suitability score for a transport given the context.
 	pub(super) fn CalculateScore(
 		&self,
@@ -13,7 +12,6 @@ impl super::super::Struct {
 		let mut Score = 0.0;
 
 		match self.PriorityOrder.iter().position(|Kind| *Kind == TransportKind)
-
 		{
 			Some(Position) => {
 				Score += (self.PriorityOrder.len() - Position) as f64 * 10.0;
@@ -71,7 +69,6 @@ impl super::super::Struct {
 		match Requirement.MaximumLatencyMilliseconds {
 			Some(MaximumLatency) => {
 				match self.EstimateLatencyMilliseconds(TransportKind)
-
 					<= MaximumLatency
 				{
 					true => Score += 20.0,

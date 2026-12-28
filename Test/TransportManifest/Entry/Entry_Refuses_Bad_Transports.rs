@@ -3,7 +3,6 @@
 /// The primary wire and the transports list must agree.
 #[test]
 fn Fn() {
-
 	let mut Row = BaseEntry();
 
 	Row.Transports = Vec::new();

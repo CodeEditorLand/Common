@@ -13,7 +13,6 @@
 /// One fixed network endpoint.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Row {
-
 	/// Stable service identifier.
 	pub Service:&'static str,
 

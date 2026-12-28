@@ -43,7 +43,6 @@ pub mod DTO;
 /// provider registration, session lookup and session lifecycle.
 #[async_trait]
 pub trait Trait: Environment::Trait + Send + Sync {
-
 	/// Returns the session for `ProviderID`, or `None` when none exists.
 	async fn GetSession(
 		&self,
@@ -231,7 +230,6 @@ pub trait Trait: Environment::Trait + Send + Sync {
 }
 
 use async_trait::async_trait;
-
 use serde_json::Value;
 
 use crate::{Environment, Error::Common};

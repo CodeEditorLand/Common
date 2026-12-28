@@ -16,7 +16,6 @@ import type ServiceContainer from "../Interface/ServiceContainer.js";
 
 /** Creates an empty container; each container owns its own registry and cache. */
 export default (): ServiceContainer => {
-
 	const registry = new Map<ServiceToken<unknown>, Entry>();
 
 	const cache = new Map<ServiceToken<unknown>, unknown>();
@@ -28,7 +27,6 @@ export default (): ServiceContainer => {
 	const container: ServiceContainer = {
 		register(token, factory, opts = {}) {
 			if (frozen)
-
 				throw new Error(
 					`Container is frozen; cannot register ${String(token)}`,
 				);
@@ -56,7 +54,6 @@ export default (): ServiceContainer => {
 
 		registerAll(entries) {
 			for (const [token, factory, deps] of entries)
-
 				this.register(token, factory, { deps: deps ?? [] });
 
 			return this;

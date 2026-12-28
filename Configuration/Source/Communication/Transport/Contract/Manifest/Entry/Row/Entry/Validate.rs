@@ -1,7 +1,6 @@
 //! # Transport::Manifest::Entry::Row::Entry::Validate: validate this manifest row's own fields
 
 impl super::Struct {
-
 	/// Validate this manifest row's own fields.
 	///
 	/// # Errors

@@ -9,9 +9,7 @@ import type Tagged from "../Type/Tagged.js";
 /** Returns `{ type, ...extra }` as a plain tagged error object. */
 export default <
 	E extends string,
-
 	R extends Record<string, unknown> = Record<string, unknown>,
-
 >(
 	type: E,
 

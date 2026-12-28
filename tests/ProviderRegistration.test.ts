@@ -99,9 +99,7 @@ describe("ProviderRegistration", () => {
 	it("replaces only for the same owner", () => {
 		const Broker = new ProviderRegistrationBroker();
 
-		expect(Broker.ReplaceWebview("view:tree", "cocoon-main").Ok).toBe(
-			true,
-		);
+		expect(Broker.ReplaceWebview("view:tree", "cocoon-main").Ok).toBe(true);
 
 		const Updated = Broker.ReplaceWebview("view:tree", "cocoon-main");
 
@@ -123,9 +121,9 @@ describe("ProviderRegistration", () => {
 	it("checks the owner on unregister and releases without one", () => {
 		const Broker = new ProviderRegistrationBroker();
 
-		expect(
-			Broker.RegisterDebug("configuration:4", "cocoon-main").Ok,
-		).toBe(true);
+		expect(Broker.RegisterDebug("configuration:4", "cocoon-main").Ok).toBe(
+			true,
+		);
 
 		const Refused = Broker.UnregisterDebug(
 			"configuration:4",

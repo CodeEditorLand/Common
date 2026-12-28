@@ -9,9 +9,7 @@
 
 #[test]
 fn Fn() {
-
 	use Common::UserInterface::DTO::QuickPickItem::Struct as QuickPickItem;
-
 	use TestSupport::{RoundTrip, Wire};
 
 	let Item = QuickPickItem {
@@ -61,13 +59,11 @@ fn Fn() {
 
 	assert_eq!(
 		Wire::Key::Fn(&JSON, "iconPath"),
-
 		serde_json::json!({ "id": "file-code" })
 	);
 
 	assert_eq!(
 		Wire::Key::Fn(&JSON, "buttons"),
-
 		serde_json::json!([{
 			"handle": 3,
 			"iconPathDto": { "id": "gear" },
@@ -77,13 +73,11 @@ fn Fn() {
 
 	assert_eq!(
 		Wire::Key::Fn(&JSON, "tooltip"),
-
 		serde_json::json!("Open the file")
 	);
 
 	assert_eq!(
 		Wire::Key::Fn(&JSON, "resourceUri"),
-
 		serde_json::json!({ "path": "/w/main.rs", "scheme": "file" })
 	);
 
@@ -95,7 +89,6 @@ fn Fn() {
 
 	assert_eq!(
 		RoundTrip::JSON::Fn(&QuickPickItem::default()),
-
 		serde_json::json!({ "label": "" })
 	);
 
@@ -117,7 +110,6 @@ fn Fn() {
 			"resourceUri": { "path": "/w/main.rs", "scheme": "file" },
 			"tooltip": "Open the file"
 		}),
-
 		&Item,
 	);
 
@@ -135,7 +127,6 @@ fn Fn() {
 
 	assert_eq!(
 		RoundTrip::JSON::Fn(&Historic),
-
 		serde_json::json!({
 			"label": "Plain",
 			"description": "Desc",

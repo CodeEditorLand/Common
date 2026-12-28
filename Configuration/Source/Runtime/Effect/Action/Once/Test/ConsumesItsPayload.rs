@@ -4,7 +4,6 @@
 /// drop counter reaches zero exactly once, after execution.
 #[test]
 fn Fn() {
-
 	let Drops = Arc::new(AtomicUsize::new(0));
 
 	struct Payload(Arc<AtomicUsize>);

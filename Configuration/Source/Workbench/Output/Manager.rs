@@ -31,7 +31,6 @@
 /// processes.
 #[async_trait]
 pub trait Trait: Environment::Trait + Send + Sync {
-
 	/// Registers a new output channel with the host.
 	///
 	/// # Parameters
@@ -79,7 +78,6 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 	/// Clears all content from the specified output channel.
 	async fn Clear(&self, ChannelIdentifier:String)
-
 	-> Result<(), Common::Enum>;
 
 	/// Reveals (opens and focuses) the specified output channel in the UI.
@@ -99,7 +97,6 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	/// Closes the view of the specified output channel in the UI, but does not
 	/// dispose of it. The channel can be revealed again later.
 	async fn Close(&self, ChannelIdentifier:String)
-
 	-> Result<(), Common::Enum>;
 
 	/// Disposes of the specified output channel, removing it and its content

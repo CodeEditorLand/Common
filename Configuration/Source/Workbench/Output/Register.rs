@@ -29,7 +29,6 @@ pub fn Fn(
 
 	LanguageIdentifier:Option<String>,
 ) -> Action::Struct<Arc<dyn Manager::Trait>, Common::Enum, String> {
-
 	Action::Struct::New(Arc::new(move |Capability:Arc<dyn Manager::Trait>| {
 		let NameClone = Name.clone();
 
@@ -44,5 +43,4 @@ pub fn Fn(
 use std::sync::Arc;
 
 use super::Manager;
-
 use crate::{Effect::Action, Error::Common};

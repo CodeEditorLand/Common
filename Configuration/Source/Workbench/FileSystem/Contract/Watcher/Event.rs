@@ -13,7 +13,6 @@
 /// A single watch event emitted from the underlying notifier.
 #[derive(Debug, Clone)]
 pub struct Struct {
-
 	/// The caller-supplied watcher identifier this event belongs to.
 	pub Handle:String,
 

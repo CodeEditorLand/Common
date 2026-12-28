@@ -2,7 +2,6 @@
 
 /// Selects the surface family by prefix; `Other` when no known prefix matches.
 pub fn Fn(Surface:&str) -> super::super::Kind::Enum {
-
 	if Surface.starts_with("VSCodeAPI/") {
 		super::super::Kind::Enum::VSCodeAPI
 	} else if Surface.starts_with("ExtHostRPC/") {

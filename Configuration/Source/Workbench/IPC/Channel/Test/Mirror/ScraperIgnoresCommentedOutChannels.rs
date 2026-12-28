@@ -5,16 +5,12 @@
 /// comment that quotes a wire string in backticks.
 #[test]
 fn Fn() {
-
 	let Wires = ScrapeTypeScriptWires(include_str!("../Commented.ts"));
 
 	assert_eq!(
 		Wires,
-
 		vec!["live:channel".to_string()],
-
 		"a comment contributed a phantom channel: {:?}",
-
 		Wires
 	);
 }

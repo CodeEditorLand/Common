@@ -26,7 +26,6 @@
 /// A circuit breaker wrapping one transport.
 #[derive(Debug, Clone)]
 pub struct Struct {
-
 	/// Breaker thresholds.
 	Configuration:Configuration::Struct,
 

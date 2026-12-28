@@ -9,20 +9,16 @@
 
 #[test]
 fn Fn() {
-
 	let (Scanned, Violations) = Acronym_Fields();
 
 	assert!(
 		Violations.is_empty(),
-
 		"acronym DTO fields missing an explicit rename+alias:\n{}",
-
 		Violations.join("\n")
 	);
 
 	assert!(
 		Scanned >= 20,
-
 		"expected at least 20 audited acronym fields, scanned {Scanned}"
 	);
 }

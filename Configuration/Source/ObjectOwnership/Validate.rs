@@ -31,7 +31,6 @@ use super::{
 
 /// Validates the authored per-object ownership family table.
 pub fn Table(Rows:&[Row]) -> Result<(), String> {
-
 	let mut Families:BTreeSet<Family> = BTreeSet::new();
 
 	let mut Symbols:BTreeSet<&'static str> = BTreeSet::new();
@@ -46,9 +45,7 @@ pub fn Table(Rows:&[Row]) -> Result<(), String> {
 		if Row.Symbol.is_empty() || !Symbols.insert(Row.Symbol) {
 			return Err(format!(
 				"family {} has an empty or duplicate symbol `{}`",
-
 				Row.Family.As_Str(),
-
 				Row.Symbol
 			));
 		}
@@ -56,7 +53,6 @@ pub fn Table(Rows:&[Row]) -> Result<(), String> {
 		if Row.Authority.trim().is_empty() {
 			return Err(format!(
 				"family {} has an empty authority",
-
 				Row.Family.As_Str()
 			));
 		}
@@ -64,7 +60,6 @@ pub fn Table(Rows:&[Row]) -> Result<(), String> {
 		if Row.Docs.trim().is_empty() {
 			return Err(format!(
 				"family {} has empty docs",
-
 				Row.Family.As_Str()
 			));
 		}
@@ -72,7 +67,6 @@ pub fn Table(Rows:&[Row]) -> Result<(), String> {
 		if Row.Dom_Attribute.trim().is_empty() {
 			return Err(format!(
 				"family {} has an empty DOM attribute",
-
 				Row.Family.As_Str()
 			));
 		}
@@ -80,9 +74,7 @@ pub fn Table(Rows:&[Row]) -> Result<(), String> {
 		if !Dom::Prefix_Is_Valid(Row.Dom_Prefix) {
 			return Err(format!(
 				"family {} has an invalid DOM prefix `{}`",
-
 				Row.Family.As_Str(),
-
 				Row.Dom_Prefix
 			));
 		}
@@ -90,9 +82,7 @@ pub fn Table(Rows:&[Row]) -> Result<(), String> {
 		if !Prefixes.insert(Row.Dom_Prefix) {
 			return Err(format!(
 				"family {} has a duplicate DOM prefix `{}`",
-
 				Row.Family.As_Str(),
-
 				Row.Dom_Prefix
 			));
 		}
@@ -100,22 +90,17 @@ pub fn Table(Rows:&[Row]) -> Result<(), String> {
 		if Row.Runtime_Registries.is_empty() {
 			return Err(format!(
 				"family {} names no runtime registry",
-
 				Row.Family.As_Str()
 			));
 		}
 
 		for Registry in Row.Runtime_Registries {
 			if Registry.Path.trim().is_empty()
-
 				|| Registry.Symbol.trim().is_empty()
-
 				|| Registry.Role.trim().is_empty()
-
 			{
 				return Err(format!(
 					"family {} has an incomplete runtime registry row",
-
 					Row.Family.As_Str()
 				));
 			}
@@ -130,7 +115,6 @@ pub fn Table(Rows:&[Row]) -> Result<(), String> {
 		if !Dom::Validate_Id(Row, Sample) {
 			return Err(format!(
 				"family {} refuses its own sample id `{Sample}`",
-
 				Row.Family.As_Str()
 			));
 		}
@@ -140,7 +124,6 @@ pub fn Table(Rows:&[Row]) -> Result<(), String> {
 		if Dom::Parse_Dom_ID(Row, &Handle).as_deref() != Some(Sample) {
 			return Err(format!(
 				"family {} DOM handle `{Handle}` does not round-trip",
-
 				Row.Family.As_Str()
 			));
 		}
@@ -148,38 +131,32 @@ pub fn Table(Rows:&[Row]) -> Result<(), String> {
 		if !Dom::Validate_Dom_Handle(Row, Sample, &Handle) {
 			return Err(format!(
 				"family {} DOM handle `{Handle}` fails validation",
-
 				Row.Family.As_Str()
 			));
 		}
 
 		if !matches!(
 			Row.Registration,
-
 			Registration::Exclusive | Registration::Upsert
 		) {
 			return Err(format!(
 				"family {} has an unknown registration policy",
-
 				Row.Family.As_Str()
 			));
 		}
 
 		if !matches!(
 			Row.Disposal,
-
 			Disposal::Explicit | Disposal::OwnerScope | Disposal::SessionScope
 		) {
 			return Err(format!(
 				"family {} has an unknown disposal policy",
-
 				Row.Family.As_Str()
 			));
 		}
 
 		if !matches!(
 			Row.Owner_Role,
-
 			OwnerRole::Extension
 				| OwnerRole::StockRenderer
 				| OwnerRole::Mountain
@@ -188,7 +165,6 @@ pub fn Table(Rows:&[Row]) -> Result<(), String> {
 		) {
 			return Err(format!(
 				"family {} has an unknown owner role",
-
 				Row.Family.As_Str()
 			));
 		}

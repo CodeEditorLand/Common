@@ -3,29 +3,24 @@
 /// A row with no toggle is always enabled.
 #[test]
 fn EmptyToggleIsEnabled() {
-
 	assert!(Enabled(""));
 }
 
 /// The two personal agent sources are created; a workspace source is not.
 #[test]
 fn PersonalAgentsAreCreated() {
-
 	assert_eq!(
 		Create("DEFAULT_AGENT_SOURCE_FOLDERS", "ClaudePersonal"),
-
 		(true, "AgentClaude")
 	);
 
 	assert_eq!(
 		Create("DEFAULT_AGENT_SOURCE_FOLDERS", "CopilotPersonal"),
-
 		(true, "AgentCopilot")
 	);
 
 	assert_eq!(
 		Create("DEFAULT_AGENT_SOURCE_FOLDERS", "GitHubWorkspace"),
-
 		(false, "")
 	);
 }
@@ -33,7 +28,6 @@ fn PersonalAgentsAreCreated() {
 /// Every rule names a family and a source.
 #[test]
 fn RulesAreComplete() {
-
 	assert!(
 		Rules
 			.iter()

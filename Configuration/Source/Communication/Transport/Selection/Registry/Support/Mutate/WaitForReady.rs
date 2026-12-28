@@ -1,7 +1,6 @@
 //! # Transport::Registry::WaitForReady: Struct method
 
 impl Struct {
-
 	/// Waits for a transport to be ready (connected) with timeout.
 	pub async fn WaitForReady(
 		&self,

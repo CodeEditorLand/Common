@@ -30,7 +30,6 @@
 pub fn Fn(
 	Options:Option<Value>,
 ) -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, bool> {
-
 	Action::Struct::New(Arc::new(move |Capability:Arc<dyn Provider::Trait>| {
 		let OptionsClone = Options.clone();
 
@@ -45,5 +44,4 @@ use std::sync::Arc;
 use serde_json::Value;
 
 use super::super::Queries::Provider;
-
 use crate::{Effect::Action, Error::Common};

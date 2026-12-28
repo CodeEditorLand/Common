@@ -12,7 +12,6 @@
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[repr(u8)]
 pub enum Enum {
-
 	/// No font style.
 	None = 0,
 

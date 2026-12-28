@@ -1,7 +1,6 @@
 //! # Transport::Selector::Build::WithDetector: creates a new TransportSelector with custom environment detector
 
 impl super::super::Struct {
-
 	/// Creates a new `TransportSelector` with custom environment detector.
 	pub fn WithDetector(
 		Detector:Box<dyn Type::Detector::Trait + Send + Sync>,

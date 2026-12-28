@@ -18,7 +18,6 @@
 /// One capability a URI scheme exposes.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Enum {
-
 	/// Readable resource.
 	Read,
 
@@ -58,13 +57,11 @@ pub enum Enum {
 
 /// Whether `Row` declares `Capability`.
 pub fn Has(Row:&super::Row::Row, Capability:Enum) -> bool {
-
 	Row.Capabilities.iter().any(|Each| *Each == Capability)
 }
 
 /// Whether `Scheme` is an external-open scheme.
 pub fn ExternalOpen(Scheme:&str) -> bool {
-
 	super::Table::Rows.iter().any(|Each| {
 		Each.Match == super::Row::Match::Exact
 			&& Each.Scheme == Scheme

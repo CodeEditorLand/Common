@@ -105,8 +105,7 @@ describe("TransportPolicy", () => {
 		).toBe("correlationID");
 
 		expect(
-			ResolveField(Carrier.TauriIPC, FieldRole.CancelCorrelation)
-				?.Field,
+			ResolveField(Carrier.TauriIPC, FieldRole.CancelCorrelation)?.Field,
 		).toBe("CorrelationID");
 
 		expect(
@@ -151,9 +150,9 @@ describe("TransportPolicy", () => {
 	it("carries one policy row per channel wire", () => {
 		expect(CHANNEL_POLICIES.length).toBeGreaterThan(0);
 
-		expect(
-			new Set(CHANNEL_POLICIES.map((Row) => Row.Wire)).size,
-		).toBe(CHANNEL_POLICIES.length);
+		expect(new Set(CHANNEL_POLICIES.map((Row) => Row.Wire)).size).toBe(
+			CHANNEL_POLICIES.length,
+		);
 
 		const Row = ResolveChannel("file:readFile");
 
