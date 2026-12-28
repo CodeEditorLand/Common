@@ -16,6 +16,8 @@
 //!   and duplicate non-zero numeric ids; the manifest check refuses an
 //!   unresolved `ChannelID`; `Catalog` lookups find rows by id, numeric id,
 //!   kind, owner, priority, wire, channel and method.
+//! - `Policy`: the generated transport policy agrees with the authored table
+//!   and carries one row per channel wire in registry order.
 //! - `MUST` fail when a row is accepted despite violating the contract or when
 //!   a lookup returns a wrong or default row (mechanism:
 //!   `assert!`/`assert_eq!`).
@@ -68,3 +70,7 @@ mod Validate;
 /// Catalog lookup and refusal tests.
 #[path = "TransportManifest/Catalog.rs"]
 mod Catalog;
+
+/// Generated transport policy agreement tests.
+#[path = "TransportManifest/Policy.rs"]
+mod Policy;

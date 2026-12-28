@@ -2,8 +2,7 @@
 
 /// Parse the `DebugServer` variable into a `Mode`, defaulting to `Off`.
 pub fn Fn() -> Enum {
-	match std::env::var(super::super::Constants::Variable::Const)
-		.ok()
+	match Hosted::Environment::Read::String(super::super::Constants::Variable::Const)
 		.as_deref()
 		.map(str::trim)
 	{

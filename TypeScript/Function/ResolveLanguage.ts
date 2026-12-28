@@ -24,7 +24,7 @@
  * ## Limits
  *
  * - Reads no environment, CLI or navigator itself: `Environment` and `Fallback`
- *   are supplied by the host (`process.env` in Cocoon, `HostProcess.userEnv` and
+ *   are supplied by the host (the process environment in Cocoon, `HostProcess.userEnv` and
  *   `navigator.language` in Wind).
  * - Malformed `VSCODE_NLS_CONFIG` JSON is ignored and the next candidate wins.
  * - A present `C`/`POSIX` environment candidate normalizes to `en` and wins

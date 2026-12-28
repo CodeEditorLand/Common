@@ -7,7 +7,7 @@
  * ## Contract
  *
  * - Generated from `Substrate/Hosted/Source/ErrorTaxonomy.rs`; regenerate by building Common, never hand-edit.
- * - `ErrorCode` is the closed union of stable codes; `ErrorTaxonomy` maps each to category, severity, message template and gRPC/HTTP/Tauri/RPC codes.
+ * - `ErrorCode` is the closed union of stable codes and its value projection names every code by its taxonomy variant (`ErrorCode.<Variant>`); `ErrorTaxonomy` maps each to category, severity, message template and gRPC/HTTP/Tauri/RPC codes.
  * - `SerializeError` turns thrown strings, `Error` instances, legacy tagged errors and wire payloads into one `ErrorWire` with a known code; unknown codes resolve to `common.internal.unknown` with `rawCode` preserved.
  * - `ParseWireError` is the inverse and is idempotent for every `ErrorWire`.
  *
@@ -18,6 +18,43 @@
  */
 
 export const UnknownErrorCode = "common.internal.unknown" as const;
+
+export const ErrorCode = {
+	FileSystemIO: "common.filesystem.io",
+	FileSystemNotFound: "common.filesystem.not-found",
+	FileSystemPermissionDenied: "common.filesystem.permission-denied",
+	FileSystemFileExists: "common.filesystem.already-exists",
+	FileSystemNotADirectory: "common.filesystem.not-directory",
+	FileSystemIsADirectory: "common.filesystem.is-directory",
+	ConfigurationUpdate: "common.configuration.update",
+	ConfigurationLoad: "common.configuration.load",
+	InvalidArgument: "common.argument.invalid",
+	NotImplemented: "common.feature.not-implemented",
+	StateLockPoisoned: "common.state.lock-poisoned",
+	IPCError: "common.ipc.failed",
+	AccessDenied: "common.access.denied",
+	CommandExecution: "common.command.execution",
+	CommandNotFound: "common.command.not-found",
+	FeatureNotAvailable: "common.feature.unavailable",
+	ProviderRegistration: "common.provider.registration",
+	ProviderInvocation: "common.provider.invocation",
+	TestRunNotFound: "common.test.run-not-found",
+	TestControllerNotFound: "common.test.controller-not-found",
+	TreeViewProviderNotFound: "common.view.provider-not-found",
+	WebviewNotFound: "common.webview.not-found",
+	ExternalServiceError: "common.external-service.failed",
+	SecretsAccess: "common.secret.access",
+	UserInterfaceInteraction: "common.user-interface.failed",
+	SerializationError: "common.serialization.failed",
+	Unknown: "common.internal.unknown",
+	Timeout: "common.transport.timeout",
+	Cancelled: "common.transport.cancelled",
+	Unavailable: "common.transport.unavailable",
+	InvalidFrame: "common.transport.invalid-frame",
+	MethodNotFound: "common.rpc.method-not-found",
+	HandlerFailed: "common.rpc.handler-failed",
+	InvokeFailed: "common.tauri.invoke-failed",
+} as const;
 
 export type ErrorCode =
 	| "common.filesystem.io"

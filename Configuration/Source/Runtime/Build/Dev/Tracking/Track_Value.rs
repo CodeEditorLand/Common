@@ -10,7 +10,7 @@ pub fn Fn() -> bool {
 	for Key in
 		["__TRACK_DISPOSABLES__", "__DEV__", "NODE_ENV", "TAURI_ENV_DEBUG"]
 	{
-		if let Ok(Value) = std::env::var(Key) {
+		if let Some(Value) = Hosted::Environment::Read::String(Key) {
 			Env.insert(Key.to_string(), Value);
 		}
 	}

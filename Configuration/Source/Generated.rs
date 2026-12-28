@@ -51,6 +51,8 @@
 
 pub mod ProductIdentity;
 
+pub mod BuildInfo;
+
 pub mod Endpoint;
 
 pub mod URISchemeRegistry;

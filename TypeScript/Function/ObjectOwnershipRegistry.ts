@@ -23,6 +23,8 @@
  *   handles.
  */
 
+import { ErrorCode } from "./ErrorTaxonomy.js";
+
 import {
 	ObjectOwnershipIdValid,
 	ObjectOwnershipKey,
@@ -51,7 +53,7 @@ export type ObjectOwnershipReceipt = {
 /** Typed refusal of one ownership operation. */
 export type ObjectOwnershipRejection =
 	| {
-			readonly Code: "common.provider.registration";
+			readonly Code: typeof ErrorCode.ProviderRegistration;
 			readonly Kind: "Duplicate";
 			readonly Family: string;
 			readonly Id: string;
@@ -59,7 +61,7 @@ export type ObjectOwnershipRejection =
 			readonly AttemptingOwner: string;
 	  }
 	| {
-			readonly Code: "common.provider.registration";
+			readonly Code: typeof ErrorCode.ProviderRegistration;
 			readonly Kind: "NotOwner";
 			readonly Family: string;
 			readonly Id: string;
@@ -67,31 +69,31 @@ export type ObjectOwnershipRejection =
 			readonly AttemptingOwner: string;
 	  }
 	| {
-			readonly Code: "common.provider.registration";
+			readonly Code: typeof ErrorCode.ProviderRegistration;
 			readonly Kind: "Unknown";
 			readonly Family: string;
 			readonly Id: string;
 	  }
 	| {
-			readonly Code: "common.provider.registration";
+			readonly Code: typeof ErrorCode.ProviderRegistration;
 			readonly Kind: "DomConflict";
 			readonly Handle: string;
 			readonly ExistingKey: string;
 			readonly AttemptingKey: string;
 	  }
 	| {
-			readonly Code: "common.argument.invalid";
+			readonly Code: typeof ErrorCode.InvalidArgument;
 			readonly Kind: "InvalidKey";
 			readonly Family: string;
 			readonly Id: string;
 	  }
 	| {
-			readonly Code: "common.argument.invalid";
+			readonly Code: typeof ErrorCode.InvalidArgument;
 			readonly Kind: "InvalidOwner";
 			readonly Owner: string;
 	  }
 	| {
-			readonly Code: "common.argument.invalid";
+			readonly Code: typeof ErrorCode.InvalidArgument;
 			readonly Kind: "InvalidDom";
 			readonly Handle: string;
 	  };
@@ -143,11 +145,11 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 		const Key = ObjectOwnershipKey(Family, Id);
 
 		if (!ObjectOwnershipIdValid(Family, Id)) {
-			return { Ok: false, Rejection: { Code: "common.argument.invalid", Kind: "InvalidKey", Family, Id } };
+			return { Ok: false, Rejection: { Code: ErrorCode.InvalidArgument, Kind: "InvalidKey", Family, Id } };
 		}
 
 		if (!OwnerIsValid(Owner)) {
-			return { Ok: false, Rejection: { Code: "common.argument.invalid", Kind: "InvalidOwner", Owner } };
+			return { Ok: false, Rejection: { Code: ErrorCode.InvalidArgument, Kind: "InvalidOwner", Owner } };
 		}
 
 		const Existing = this.Items.get(Key);
@@ -161,7 +163,7 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 			return {
 				Ok: false,
 				Rejection: {
-					Code: "common.provider.registration",
+					Code: ErrorCode.ProviderRegistration,
 					Kind: "Duplicate",
 					Family,
 					Id,
@@ -203,11 +205,11 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 		const Key = ObjectOwnershipKey(Family, Id);
 
 		if (!ObjectOwnershipIdValid(Family, Id)) {
-			return { Ok: false, Rejection: { Code: "common.argument.invalid", Kind: "InvalidKey", Family, Id } };
+			return { Ok: false, Rejection: { Code: ErrorCode.InvalidArgument, Kind: "InvalidKey", Family, Id } };
 		}
 
 		if (!OwnerIsValid(Owner)) {
-			return { Ok: false, Rejection: { Code: "common.argument.invalid", Kind: "InvalidOwner", Owner } };
+			return { Ok: false, Rejection: { Code: ErrorCode.InvalidArgument, Kind: "InvalidOwner", Owner } };
 		}
 
 		const Existing = this.Items.get(Key);
@@ -222,7 +224,7 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 				return {
 					Ok: false,
 					Rejection: {
-						Code: "common.provider.registration",
+						Code: ErrorCode.ProviderRegistration,
 						Kind: "Duplicate",
 						Family,
 						Id,
@@ -257,14 +259,14 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 		const Existing = this.Items.get(Key);
 
 		if (Existing === undefined) {
-			return { Ok: false, Rejection: { Code: "common.provider.registration", Kind: "Unknown", Family, Id } };
+			return { Ok: false, Rejection: { Code: ErrorCode.ProviderRegistration, Kind: "Unknown", Family, Id } };
 		}
 
 		if (Existing.Owner !== Owner) {
 			return {
 				Ok: false,
 				Rejection: {
-					Code: "common.provider.registration",
+					Code: ErrorCode.ProviderRegistration,
 					Kind: "NotOwner",
 					Family,
 					Id,
@@ -295,14 +297,14 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 		const Existing = this.Items.get(Key);
 
 		if (Existing === undefined) {
-			return { Ok: false, Rejection: { Code: "common.provider.registration", Kind: "Unknown", Family, Id } };
+			return { Ok: false, Rejection: { Code: ErrorCode.ProviderRegistration, Kind: "Unknown", Family, Id } };
 		}
 
 		if (Existing.Owner !== Owner) {
 			return {
 				Ok: false,
 				Rejection: {
-					Code: "common.provider.registration",
+					Code: ErrorCode.ProviderRegistration,
 					Kind: "NotOwner",
 					Family,
 					Id,
@@ -374,14 +376,14 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 		const Existing = this.Items.get(Key);
 
 		if (Existing === undefined) {
-			return { Ok: false, Rejection: { Code: "common.provider.registration", Kind: "Unknown", Family, Id } };
+			return { Ok: false, Rejection: { Code: ErrorCode.ProviderRegistration, Kind: "Unknown", Family, Id } };
 		}
 
 		if (Existing.Owner !== Owner) {
 			return {
 				Ok: false,
 				Rejection: {
-					Code: "common.provider.registration",
+					Code: ErrorCode.ProviderRegistration,
 					Kind: "NotOwner",
 					Family,
 					Id,
@@ -392,7 +394,7 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 		}
 
 		if (!/^[A-Za-z0-9._:-]+$/.test(Handle)) {
-			return { Ok: false, Rejection: { Code: "common.argument.invalid", Kind: "InvalidDom", Handle } };
+			return { Ok: false, Rejection: { Code: ErrorCode.InvalidArgument, Kind: "InvalidDom", Handle } };
 		}
 
 		const ExistingKey = this.DomHandles.get(Handle);
@@ -401,7 +403,7 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 			return {
 				Ok: false,
 				Rejection: {
-					Code: "common.provider.registration",
+					Code: ErrorCode.ProviderRegistration,
 					Kind: "DomConflict",
 					Handle,
 					ExistingKey,
@@ -432,14 +434,14 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 		const Existing = this.Items.get(Key);
 
 		if (Existing === undefined) {
-			return { Ok: false, Rejection: { Code: "common.provider.registration", Kind: "Unknown", Family, Id } };
+			return { Ok: false, Rejection: { Code: ErrorCode.ProviderRegistration, Kind: "Unknown", Family, Id } };
 		}
 
 		if (Existing.Owner !== Owner) {
 			return {
 				Ok: false,
 				Rejection: {
-					Code: "common.provider.registration",
+					Code: ErrorCode.ProviderRegistration,
 					Kind: "NotOwner",
 					Family,
 					Id,

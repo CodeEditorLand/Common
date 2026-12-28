@@ -8,7 +8,7 @@ pub fn Fn() -> bool {
 	let mut Env = HashMap::with_capacity(3);
 
 	for Key in ["__DEV__", "NODE_ENV", "TAURI_ENV_DEBUG"] {
-		if let Ok(Value) = std::env::var(Key) {
+		if let Some(Value) = Hosted::Environment::Read::String(Key) {
 			Env.insert(Key.to_string(), Value);
 		}
 	}

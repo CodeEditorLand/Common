@@ -12,11 +12,12 @@
 //! - `MUST` pass no error to the exporter, so the span status is `Unset` (code
 //!   0) (mechanism: the `None` error argument).
 //! - `Payload::Fn(...) -> String`: builds the OTLP JSON body for one span:
-//!   `resourceSpans` with `service.name` `land-editor-<Tier>`,
-//!   `service.version` from `CARGO_PKG_VERSION`, `land.tier`, scope
-//!   `land.<Tier>`, and one span with `kind` 1, status code 0 and the OTLP
-//!   field names `traceId` and `spanId` (mechanism: `serde_json::json!` escapes
-//!   every string).
+//!   `resourceSpans` with `service.name` `land-editor-<Tier>`, the
+//!   `Common::Generated::BuildInfo::Telemetry_Attributes` projection
+//!   (`service.version`, `land.build.channel`, `land.build.kind`,
+//!   `land.build.platform`), `land.tier`, scope `land.<Tier>`, and one span
+//!   with `kind` 1, status code 0 and the OTLP field names `traceId` and
+//!   `spanId` (mechanism: `serde_json::json!` escapes every string).
 //!
 //! ## Limits
 //!

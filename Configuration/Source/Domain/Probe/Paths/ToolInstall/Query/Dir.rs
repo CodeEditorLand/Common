@@ -11,10 +11,10 @@ pub fn Fn(Row:&super::super::Shape::Root::Struct) -> Option<PathBuf> {
 		},
 
 		super::super::Shape::Kind::Enum::EnvDir { Env, HomeFallback } => {
-			let RootDir = match std::env::var(Env) {
-				Ok(Value) => PathBuf::from(Value),
+			let RootDir = match Hosted::Environment::Read::String(Env) {
+				Some(Value) => PathBuf::from(Value),
 
-				Err(_) => PathBuf::from(super::Home::Fn()?).join(HomeFallback?),
+				None => PathBuf::from(super::Home::Fn()?).join(HomeFallback?),
 			};
 
 			if Row.Path.is_empty() { RootDir } else { RootDir.join(Row.Path) }

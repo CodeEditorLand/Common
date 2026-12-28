@@ -35,16 +35,30 @@ pub(super) fn Fn(
 
 	let ServiceName = format!("land-editor-{}", Tier);
 
-	let Version = env!("CARGO_PKG_VERSION");
+	let Version = crate::Generated::BuildInfo::Version;
+
+	let mut ResourceAttributes:Vec<serde_json::Value> =
+		vec![serde_json::json!({
+			"key": "service.name",
+			"value": { "stringValue": ServiceName },
+		})];
+
+	for &(Key, Value) in crate::Generated::BuildInfo::Telemetry_Attributes {
+		ResourceAttributes.push(serde_json::json!({
+			"key": Key,
+			"value": { "stringValue": Value },
+		}));
+	}
+
+	ResourceAttributes.push(serde_json::json!({
+		"key": "land.tier",
+		"value": { "stringValue": Tier },
+	}));
 
 	serde_json::json!({
 		"resourceSpans": [{
 			"resource": {
-				"attributes": [
-					{ "key": "service.name", "value": { "stringValue": ServiceName } },
-					{ "key": "service.version", "value": { "stringValue": Version } },
-					{ "key": "land.tier", "value": { "stringValue": Tier } },
-				]
+				"attributes": ResourceAttributes
 			},
 			"scopeSpans": [{
 				"scope": {

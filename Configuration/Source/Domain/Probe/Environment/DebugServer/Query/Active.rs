@@ -2,7 +2,7 @@
 
 /// Whether the `DebugServer` variable asks for any layer at all.
 pub fn Fn() -> bool {
-	std::env::var(super::super::Constants::Variable::Const)
+	Hosted::Environment::Read::String(super::super::Constants::Variable::Const)
 		.map(|Value| Value != "0" && !Value.is_empty())
 		.unwrap_or(false)
 }

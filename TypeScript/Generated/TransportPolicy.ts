@@ -282,7 +282,6 @@ export interface CoalescingPolicy {
 export const COALESCING_POLICIES: readonly CoalescingPolicy[] = [
 	{ Channel: "sky://decorations/changed", Mode: Coalescing.MergeByKey, Capacity: 4096, WindowMilliseconds: 8, MaxItems: 4096, MaxBytes: 8388608 },
 	{ Channel: "sky://diagnostics/changed", Mode: Coalescing.MergeByKey, Capacity: 4096, WindowMilliseconds: 8, MaxItems: 4096, MaxBytes: 8388608 },
-	{ Channel: "sky://scm/command", Mode: Coalescing.MergeByKey, Capacity: 4096, WindowMilliseconds: 8, MaxItems: 4096, MaxBytes: 8388608 },
 ];
 
 export const ResolveCoalescing = (Channel: string): CoalescingPolicy | undefined => COALESCING_POLICIES.find((Row) => Row.Channel === Channel);
@@ -949,3 +948,31 @@ export const TAURI_CANCEL_CHANNEL = "wind";
 export const TAURI_CANCEL_KIND = "Cancel";
 
 export const TAURI_CANCEL_TYPE = "cancel";
+
+export const TAURI_CORRELATION_FIELD = "correlationID";
+
+export const TAURI_METHOD_FIELD = "method";
+
+export const TAURI_PARAMETERS_FIELD = "params";
+
+export const TAURI_ORIGIN_FIELD = "Origin";
+
+export const TAURI_CANCEL_CHANNEL_FIELD = "channel";
+
+export const TAURI_CANCEL_KIND_FIELD = "Kind";
+
+export const TAURI_CANCEL_TYPE_FIELD = "Type";
+
+export const TAURI_CANCEL_CORRELATION_FIELD = "CorrelationID";
+
+export const TAURI_CANCEL_REASON_FIELD = "Reason";
+
+export const WEB_SOCKET_ID_FIELD = "id";
+
+export const WEB_SOCKET_METHOD_FIELD = "method";
+
+export const WEB_SOCKET_PARAMETERS_FIELD = "params";
+
+export const WEB_SOCKET_RESULT_FIELD = "result";
+
+export const WEB_SOCKET_ERROR_FIELD = "error";

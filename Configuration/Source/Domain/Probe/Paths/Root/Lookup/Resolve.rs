@@ -15,7 +15,7 @@ pub fn Fn(Home:&Path, Suffix:&str) -> PathBuf {
 		_ => None,
 	};
 
-	match Variable.and_then(|Name| std::env::var(Name).ok()) {
+	match Variable.and_then(|Name| Hosted::Environment::Read::String(Name)) {
 		Some(Value) => PathBuf::from(Value),
 
 		None => Home.join(Suffix),

@@ -6,14 +6,14 @@ pub fn Fn(Toggle:&str) -> bool {
 		return true;
 	}
 
-	match std::env::var(Toggle) {
-		Ok(Value) => {
+	match Hosted::Environment::Read::String(Toggle) {
+		Some(Value) => {
 			!matches!(
 				Value.to_ascii_lowercase().as_str(),
 				"0" | "false" | "off" | "no"
 			)
 		},
 
-		Err(_) => true,
+		None => true,
 	}
 }

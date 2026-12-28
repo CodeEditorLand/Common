@@ -32,6 +32,16 @@ import { SystemClock, type Clock } from "./Clock.js";
 
 import RecordDiagnostic, { DiagnosticEvent } from "./RecordDiagnostic.js";
 
+import {
+	TAURI_CANCEL_CORRELATION_FIELD,
+	TAURI_CANCEL_KIND,
+	TAURI_CANCEL_KIND_FIELD,
+	TAURI_CANCEL_REASON_FIELD,
+	TAURI_CANCEL_TYPE,
+	TAURI_CANCEL_TYPE_FIELD,
+	TAURI_RECEIVE_COMMAND,
+} from "../Generated/TransportPolicy.js";
+
 /** Tauri invoke signature the envelope needs. */
 export type CancelInvoke = (
 	Command: string,
@@ -40,7 +50,7 @@ export type CancelInvoke = (
 ) => Promise<unknown>;
 
 /** Tauri command that carries an envelope, including a cancel. */
-export const CancelCommand = "MountainIPCReceiveMessage";
+export const CancelCommand = TAURI_RECEIVE_COMMAND;
 
 /** Send a fire-and-forget `Cancel` envelope for `CorrelationID`. */
 export const EmitCancel = (
@@ -60,13 +70,13 @@ export const EmitCancel = (
 				channel: Channel,
 
 				data: {
-					CorrelationID: CorrelationID,
+					[TAURI_CANCEL_CORRELATION_FIELD]: CorrelationID,
 
-					Kind: "Cancel",
+					[TAURI_CANCEL_KIND_FIELD]: TAURI_CANCEL_KIND,
 
-					Reason,
+					[TAURI_CANCEL_REASON_FIELD]: Reason,
 
-					Type: "cancel",
+					[TAURI_CANCEL_TYPE_FIELD]: TAURI_CANCEL_TYPE,
 				},
 
 				sender: Channel,

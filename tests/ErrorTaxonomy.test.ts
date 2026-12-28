@@ -24,6 +24,7 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
 import {
+	ErrorCode,
 	ErrorCodes,
 	ErrorTaxonomy,
 	FindError,
@@ -77,6 +78,16 @@ describe("generated error taxonomy", () => {
 		expect(new Set(ErrorCodes).size).toBe(ErrorCodes.length);
 
 		expect(ErrorTaxonomy[UnknownErrorCode].variant).toBe("Unknown");
+	});
+
+	it("projects a named ErrorCode constant for every taxonomy row", () => {
+		const Entries = Object.entries(ErrorCode);
+
+		expect(Entries.length).toBe(ErrorCodes.length);
+
+		for (const [Variant, Code] of Entries) {
+			expect(ErrorTaxonomy[Code].variant).toBe(Variant);
+		}
 	});
 
 	it("keeps gRPC/HTTP/Tauri/RPC mappings on every descriptor", () => {

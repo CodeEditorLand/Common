@@ -384,27 +384,25 @@ pub mod Common {
 					}
 				},
 
-				Port_Error::Remote {
-					Operation,
-					Description,
-				} => Enum::IPCError {
-					Description:format!(
-						"Remote operation '{}' failed: {}",
-						Operation.As_Str(),
-						Description
-					),
+				Port_Error::Remote { Operation, Description } => {
+					Enum::IPCError {
+						Description:format!(
+							"Remote operation '{}' failed: {}",
+							Operation.As_Str(),
+							Description
+						),
+					}
 				},
 
-				Port_Error::Unexpected_Response {
-					Operation,
-					Expected,
-				} => Enum::Unknown {
-					Description:format!(
-						"Operation '{}' returned an unexpected response; \
+				Port_Error::Unexpected_Response { Operation, Expected } => {
+					Enum::Unknown {
+						Description:format!(
+							"Operation '{}' returned an unexpected response; \
 						 expected {}",
-						Operation.As_Str(),
-						Expected
-					),
+							Operation.As_Str(),
+							Expected
+						),
+					}
 				},
 			}
 		}

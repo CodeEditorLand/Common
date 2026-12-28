@@ -75,7 +75,7 @@ DefineSkyEvents! {
 	// every `.emit("sky://...")` site plus resolved helper callers. The legacy,
 	// unreachable typed gRPC handlers under
 	// `Element/Mountain/Configuration/Source/RPC/CocoonService/` (`Auth`,
-	// `Debug`, `FileSystem`, `Output`, `SCM`, `Task`, `Terminal`, `TreeView`,
+	// `Debug`, `FileSystem`, `Output`, `Task`, `Terminal`, `TreeView`,
 	// `Window`, `Workspace`) carry `//! ## Legacy` and are excluded from that
 	// scan (`Vine.proto`'s `CocoonService` exposes only the four generic RPCs).
 	// Every wire below has a live emitter; the dead `sky://task/execute` and
@@ -257,23 +257,6 @@ DefineSkyEvents! {
 	QuickPickHide                                 => "sky://quickpick/hide",
 
 	QuickPickShow                                 => "sky://quickpick/show",
-
-	// --- Source Control ---
-	SCMGroupChanged                               => "sky://scm/group/changed",
-
-	SCMProviderAdded                              => "sky://scm/provider/added",
-
-	SCMProviderChanged                            => "sky://scm/provider/changed",
-
-	SCMProviderRemoved                            => "sky://scm/provider/removed",
-
-	SCMRegister                                   => "sky://scm/register",
-
-	SCMUpdateGroup                                => "sky://scm/updateGroup",
-
-	// Main-thread SCM operations without a dedicated channel; Sky answers on
-	// the same wire (round-trip request).
-	SCMCommand                                    => "sky://scm/command",
 
 	// --- Status bar ---
 	// Canonical prefix is `sky://statusbar/` (no hyphen). The earlier
@@ -523,8 +506,6 @@ DefineSkyEvents! {
 
 	LanguageServerStatus                          => "sky://language/server-status",
 
-	SCMRegisterGroup                              => "sky://scm/registerGroup",
-
 	SearchProgress                                => "sky://search/progress",
 
 	StorageChanged                                => "sky://storage/changed",
@@ -602,8 +583,6 @@ DefineSkyEvents! {
 
 	// --- Vine notifications ---
 	CommandUnregister                             => "sky://command/unregister",
-
-	SCMUnregister                                 => "sky://scm/unregister",
 
 	SecurityIncident                              => "sky://security/incident",
 

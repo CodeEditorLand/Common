@@ -128,21 +128,6 @@ describe("RecordDiagnostic", () => {
 		});
 
 		expect(
-			DiagnosticEventRegistry[DiagnosticEvent.SCMRegisterFailed],
-		).toEqual({
-			Severity: "error",
-			Summary:
-				"Sky SCM provider registration was rejected; CustomEvent fallback kept",
-		});
-
-		expect(
-			DiagnosticEventRegistry[DiagnosticEvent.SCMEmitterFailed],
-		).toEqual({
-			Severity: "warn",
-			Summary: "Sky SCM shim emitter fire failed",
-		});
-
-		expect(
 			DiagnosticEventRegistry[DiagnosticEvent.BridgeServiceCallFailed],
 		).toEqual({
 			Severity: "warn",
@@ -194,7 +179,7 @@ describe("RecordDiagnostic", () => {
 			Variant: Match[1] as string,
 		}));
 
-		expect(RustRows).toHaveLength(57);
+		expect(RustRows).toHaveLength(46);
 
 		expect(Object.keys(DiagnosticEventRegistry).sort()).toEqual(
 			RustRows.map((Row) => Row.Code).sort(),

@@ -1,9 +1,9 @@
 /**
- * # ProviderRegistration: generated typed provider-registration adapters
- *
- * Projected from `Common::Provider::Registration` by Common's build script.
- * Do not edit by hand.
- */
+* # ProviderRegistration: generated typed provider-registration adapters
+*
+* Projected from `Common::Provider::Registration` by Common's build script.
+* Do not edit by hand.
+*/
 
 export const ProviderRegistrationSchema = "Land.ProviderRegistration/1";
 
@@ -433,7 +433,6 @@ export class ProviderRegistrationBroker {
 	CurrentGeneration(): number {
 		return this.Generation;
 	}
-
 
 	RegisterLanguageFeature(ID: string, Owner: string): ProviderRegistrationResult {
 		return this.Register("languageFeatures", ProviderRegistrationKeyText("identifier", ID), Owner);

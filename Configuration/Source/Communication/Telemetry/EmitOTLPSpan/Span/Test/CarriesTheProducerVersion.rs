@@ -22,7 +22,7 @@ fn Fn() {
 			.iter()
 			.find(|Entry| Entry["key"] == "service.version")
 			.expect("service.version")["value"]["stringValue"],
-		env!("CARGO_PKG_VERSION")
+		crate::Generated::BuildInfo::Version
 	);
 }
 

@@ -61,7 +61,7 @@ pub fn Keys() -> Vec<&'static str> {
 }
 
 fn Copy_Key(Env:&mut HashMap<String, String>, Key:&str) {
-	if let Ok(Value) = std::env::var(Key) {
+	if let Some(Value) = Hosted::Environment::Read::String(Key) {
 		Env.insert(Key.to_string(), Value);
 	}
 }

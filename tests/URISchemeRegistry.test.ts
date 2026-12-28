@@ -292,7 +292,10 @@ describe("ResolveURIScheme adapter", () => {
 
 		expect(ResolvedUntitled?.Valid).toBe(true);
 
-		const ResolvedSky = ResolveURIScheme("sky://scm/register", Origin.Wind);
+		const ResolvedSky = ResolveURIScheme(
+			"sky://decorations/changed",
+			Origin.Wind,
+		);
 
 		expect(ResolvedSky?.Row.Symbol).toBe("Sky");
 

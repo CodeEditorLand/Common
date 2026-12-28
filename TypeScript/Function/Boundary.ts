@@ -36,6 +36,8 @@
  *   array holes, non-finite numbers and cycles are rejected, not coerced.
  */
 
+import { ErrorCode } from "./ErrorTaxonomy.js";
+
 export type JsonValue =
 	| null
 	| boolean
@@ -182,7 +184,7 @@ export class BoundaryError extends Error {
 
 	/** Maps this failure onto the shared error taxonomy serialization code. */
 	TaxonomyCode(): string {
-		return "common.serialization.failed";
+		return ErrorCode.SerializationError;
 	}
 }
 

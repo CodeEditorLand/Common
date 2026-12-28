@@ -27,9 +27,8 @@ pub struct Struct {
 	pub Handle:u32,
 
 	/// The provider id ("git", "github", "hg", ...). Used as the
-	/// `scmID` field on the `sky://scm/register` event payload so
-	/// replay-on-late-listener (Sky boot race) can re-emit with
-	/// the original id Cocoon's `SCMShimRegistry` keys against.
+	/// `scmID` field on the provider registration payload so the
+	/// renderer can key providers against the original id.
 	/// Defaults to empty for backwards-compat with old DTOs.
 	#[serde(default)]
 	pub Identifier:String,

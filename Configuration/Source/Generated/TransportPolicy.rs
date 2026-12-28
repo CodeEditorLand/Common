@@ -550,7 +550,7 @@ pub struct CarrierPolicy {
 	pub Coalescing:Coalescing,
 }
 
-/// Every carrier policy row in `Carrier::All()` order.
+/// Every carrier policy row in `Carrier::All` order.
 pub const CARRIER_POLICIES:&[CarrierPolicy] = &[
 	CarrierPolicy {
 		Carrier:Carrier::gRPC,
@@ -1143,20 +1143,6 @@ pub const COALESCING_POLICIES:&[CoalescingPolicy] = &[
 
 	CoalescingPolicy {
 		Channel:"sky://diagnostics/changed",
-
-		Mode:Coalescing::MergeByKey,
-
-		Capacity:4096,
-
-		WindowMilliseconds:8,
-
-		MaxItems:4096,
-
-		MaxBytes:8388608,
-	},
-
-	CoalescingPolicy {
-		Channel:"sky://scm/command",
 
 		Mode:Coalescing::MergeByKey,
 
@@ -8346,3 +8332,44 @@ pub const TAURI_CANCEL_KIND:&str = "Cancel";
 
 /// Cancel envelope type.
 pub const TAURI_CANCEL_TYPE:&str = "cancel";
+/// Tauri request correlation field.
+pub const TAURI_CORRELATION_FIELD:&str = "correlationID";
+
+/// Tauri request method field.
+pub const TAURI_METHOD_FIELD:&str = "method";
+
+/// Tauri request parameters field.
+pub const TAURI_PARAMETERS_FIELD:&str = "params";
+
+/// Tauri optional origin field.
+pub const TAURI_ORIGIN_FIELD:&str = "Origin";
+
+/// Tauri cancel envelope channel field.
+pub const TAURI_CANCEL_CHANNEL_FIELD:&str = "channel";
+
+/// Tauri cancel envelope kind field.
+pub const TAURI_CANCEL_KIND_FIELD:&str = "Kind";
+
+/// Tauri cancel envelope type field.
+pub const TAURI_CANCEL_TYPE_FIELD:&str = "Type";
+
+/// Tauri cancel envelope correlation field.
+pub const TAURI_CANCEL_CORRELATION_FIELD:&str = "CorrelationID";
+
+/// Tauri cancel envelope reason field.
+pub const TAURI_CANCEL_REASON_FIELD:&str = "Reason";
+
+/// WebSocket request correlation field.
+pub const WEB_SOCKET_ID_FIELD:&str = "id";
+
+/// WebSocket request method field.
+pub const WEB_SOCKET_METHOD_FIELD:&str = "method";
+
+/// WebSocket request parameters field.
+pub const WEB_SOCKET_PARAMETERS_FIELD:&str = "params";
+
+/// WebSocket response result field.
+pub const WEB_SOCKET_RESULT_FIELD:&str = "result";
+
+/// WebSocket response error field.
+pub const WEB_SOCKET_ERROR_FIELD:&str = "error";
