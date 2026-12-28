@@ -33,9 +33,9 @@ pub mod DiagnosticCollection;
 
 /// One diagnostic marker, compatible with VS Code's `IMarkerData`.
 ///
-/// Mirrors the Mountain `ApplicationState::DTO::MarkerDataDTO` wire payload:
-/// 1-based start/end positions plus optional source, code, model version,
-/// related information, tags and reporting origin.
+/// The one diagnostic marker wire payload: 1-based start/end positions plus
+/// optional source, code, model version, related information, tags and
+/// reporting origin.
 #[path = "DTO/MarkerData.rs"]
 pub mod MarkerData;
 

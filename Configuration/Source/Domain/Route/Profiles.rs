@@ -2,7 +2,7 @@
 
 /// Every existing build profile mapped onto a preset (never discarded).
 ///
-/// The one authored table: Mountain's `Route::Table::Profiles`, Vine's
+/// The one authored table: Mountain's route lookups import it directly, Vine's
 /// `Route::Table::Profiles` and Water's
 /// `Policy::Surface::RouteRecord::Constants::Profiles` re-export it; Maintain's
 /// `Build::Resolution::Route::Parse` reads this file. Mountain's

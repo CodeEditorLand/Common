@@ -3,7 +3,7 @@
 /// Existing `.env.Land.*` overlays: route implication (`Some` preset) or
 /// `None` when the overlay only tunes tiers/runtime and leaves the route alone.
 ///
-/// The one authored table: Mountain's `Route::Table::Overlays`, Vine's
+/// The one authored table: Mountain's route lookups import it directly, Vine's
 /// `Route::Table::Overlays` and Water's
 /// `Policy::Surface::RouteRecord::Constants::Overlays` re-export it; Maintain's
 /// `Build::Resolution::Route::Parse` reads this file.

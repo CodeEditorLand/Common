@@ -2,9 +2,9 @@
 
 /// Named route presets, sorted by name.
 ///
-/// The one authored table: Mountain's `Route::Table::Presets` and Water's
-/// `Policy::Surface::RouteRecord::Constants::Presets` re-export it; Maintain's
-/// `Build::Resolution::Route::Parse` reads this file. Mountain's
+/// The one authored table: Mountain's route lookups and Water's
+/// `Policy::Surface::RouteRecord::Constants::Presets` import it directly;
+/// Maintain's `Build::Resolution::Route::Parse` reads this file. Mountain's
 /// `Test/RouteGenerated.rs` pins each preset's dimensions against Water's
 /// generated rows.
 pub const Const:[(&str, &str, &str, &str, &str, &str); 23] = [

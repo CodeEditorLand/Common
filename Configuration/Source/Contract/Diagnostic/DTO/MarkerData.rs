@@ -4,8 +4,7 @@
 ///
 /// The one marker implementation for every Element: 1-based start/end
 /// positions plus optional source, code, model version, related information,
-/// tags and reporting origin. Mountain's `ApplicationState::DTO::MarkerDataDTO`
-/// re-exports this type instead of declaring a second struct.
+/// tags and reporting origin. Consumers import this owner directly.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
@@ -212,6 +211,9 @@ impl Struct {
 		}
 	}
 }
+
+#[cfg(test)]
+mod Test;
 
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
