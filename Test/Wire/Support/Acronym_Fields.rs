@@ -49,6 +49,7 @@ pub fn Fn() -> (usize, Vec<String>) {
 			"Services/Surface/Window/DTO/Session/QuickPickSession.rs",
 			"Workbench/LanguageFeature/Contract/DTO/Location.rs",
 		];
+
 		Eliminated
 	} {
 		let Full = Root.join(Relative);

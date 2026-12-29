@@ -320,8 +320,11 @@ describe("sleep, timeout and retry", () => {
 
 		const Cancelled = WithTimeout(
 			Clock,
+
 			new Promise<number>(() => {}),
+
 			100,
+
 			Controller.signal,
 		);
 

@@ -368,6 +368,7 @@ describe("dependency boundary", () => {
 
 			for (const Pattern of [
 				/#\[path\s*=\s*"([^"]+)"\]/g,
+
 				/include!\s*\(\s*"([^"]+)"\s*\)/g,
 			]) {
 				Pattern.lastIndex = 0;
@@ -378,6 +379,7 @@ describe("dependency boundary", () => {
 					const RelativeTarget = ToPosix(
 						relative(
 							LandRoot,
+
 							resolve(dirname(File), Match[1] ?? ""),
 						),
 					);

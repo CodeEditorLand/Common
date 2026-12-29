@@ -463,6 +463,7 @@ describe("Boundary property and fuzz", () => {
 				typeof DecodeBoundaryJSON(
 					Text.slice(0, Cut) +
 						Alphabet[Math.floor(Next() * Alphabet.length)]!,
+
 					{
 						MaxDepth: 16,
 						MaxNodes: 200,

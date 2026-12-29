@@ -258,6 +258,7 @@ describe("ResolveURIScheme adapter", () => {
 	it("resolves normalized keys and reports origin and authority/path validity", () => {
 		const ResolvedFile = ResolveURIScheme(
 			"file:///d%3A/Developer/work/a.ts",
+
 			Origin.Wind,
 		);
 

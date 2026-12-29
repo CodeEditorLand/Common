@@ -171,6 +171,7 @@ const StateKey = "__LAND_EFFECT_LEDGER__";
 const Clip = (Value: unknown): string => {
 	return (typeof Value === "string" ? Value.trim() : "").slice(
 		0,
+
 		EffectLedgerTextLimit,
 	);
 };

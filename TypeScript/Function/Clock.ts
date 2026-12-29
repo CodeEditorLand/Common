@@ -211,6 +211,7 @@ export const CreateSystemClock = (): Clock => {
 
 			Intervals.set(
 				Handle,
+
 				Global.setInterval(
 					Callback,
 
@@ -612,9 +613,11 @@ export const Retry = async <Value>(
 			if (
 				(await Sleep(
 					Clock,
+
 					typeof Options.DelayMs === "function"
 						? Options.DelayMs(Attempt)
 						: Options.DelayMs,
+
 					Options.Signal,
 				)) !== "Elapsed"
 			) {
