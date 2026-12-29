@@ -1,19 +1,21 @@
 /**
- * # Common/tests/EnvironmentRegistry.test.ts: generated environment registry reader split tests.
+ * # Common/tests/EnvironmentRegistry.test.ts: generated environment registry reader and owner split tests.
  *
  * @module Common/tests/EnvironmentRegistry
  *
  * ## Contract
  *
  * - The generic `ReadEnvironment`/`ReadEnvironmentText` accessors and the raw
- *   `process.env` helper live in `EnvironmentRegistry/Reader.ts`; the main
- *   `EnvironmentRegistry.ts` projection re-exports the generic accessors and
- *   keeps the typed per-variable readers.
+ *   `process.env` helper live in `EnvironmentRegistry/Reader.ts`; each owner's
+ *   typed accessors live in `EnvironmentRegistry/<Owner>.ts`; the main
+ *   `EnvironmentRegistry.ts` projection re-exports both.
  */
 
 import { describe, expect, it } from "vitest";
 
 import * as GeneratedEnvironmentRegistry from "../TypeScript/Generated/EnvironmentRegistry.js";
+
+import { ReadLandDriveDelayMilliseconds } from "../TypeScript/Generated/EnvironmentRegistry/Cocoon.js";
 
 import {
 	ReadEnvironment,
@@ -21,11 +23,15 @@ import {
 } from "../TypeScript/Generated/EnvironmentRegistry/Reader.js";
 
 describe("EnvironmentRegistry", () => {
-	it("re-exports the compact reader module from the main projection", () => {
+	it("re-exports the compact reader and owner modules from the main projection", () => {
 		expect(GeneratedEnvironmentRegistry.ReadEnvironment).toBe(ReadEnvironment);
 
 		expect(GeneratedEnvironmentRegistry.ReadEnvironmentText).toBe(
 			ReadEnvironmentText,
+		);
+
+		expect(GeneratedEnvironmentRegistry.ReadLandDriveDelayMilliseconds).toBe(
+			ReadLandDriveDelayMilliseconds,
 		);
 
 		expect(ReadEnvironment()).toBe(process.env);
@@ -37,9 +43,7 @@ describe("EnvironmentRegistry", () => {
 		try {
 			process.env.LAND_DRIVE_DELAY_MS = "250";
 
-			expect(GeneratedEnvironmentRegistry.ReadLandDriveDelayMilliseconds()).toBe(
-				250,
-			);
+			expect(ReadLandDriveDelayMilliseconds()).toBe(250);
 
 			expect(ReadEnvironmentText("LAND_DRIVE_DELAY_MS")).toBe("250");
 		} finally {
