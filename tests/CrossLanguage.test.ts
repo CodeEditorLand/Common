@@ -14,7 +14,11 @@
  *   family module does not evaluate the other contract families.
  * - The compatibility barrel (`CrossLanguage.ts`) re-exports the same codec
  *   bindings (object identity) as the per-family modules and the shared
- *   `Codec`/`JSONValue` module.
+ *   `Codec`/`JSONValue` module, and does not expose the internal compact
+ *   `CodecRuntime` helpers.
+ * - The generated compact runtime preserves the strict boundary contract for
+ *   structs, tuples, arrays, referenced codecs, aliases and optional/nullable
+ *   fields.
  * - Shared cross-family DTO types and their codecs (`AccessibilityInformation`)
  *   live in one family module and are reused by other family modules only
  *   through the generated imports.
@@ -34,9 +38,20 @@ import * as Output from "../TypeScript/Generated/Contract/CrossLanguage/Output.j
 import {
 	AccessibilityInformationCodec,
 	StatusBarEntryPayloadCodec,
+	StatusBarItemDTOCodec,
 } from "../TypeScript/Generated/Contract/CrossLanguage/StatusBar.js";
 
-import { ITreeItemCheckboxStateCodec } from "../TypeScript/Generated/Contract/CrossLanguage/TreeView.js";
+import {
+	SCMRawResourceCodec,
+	SCMRawResourceSpliceCodec,
+} from "../TypeScript/Generated/Contract/CrossLanguage/SourceControl.js";
+
+import { StorageChangeEventDTOCodec } from "../TypeScript/Generated/Contract/CrossLanguage/Storage.js";
+
+import {
+	ITreeItemCheckboxStateCodec,
+	ITreeItemLabelCodec,
+} from "../TypeScript/Generated/Contract/CrossLanguage/TreeView.js";
 
 describe("CrossLanguage Output family module", () => {
 	it("decodes canonical and legacy Output payloads and encodes canonical wire JSON", () => {
@@ -108,6 +123,35 @@ describe("CrossLanguage Output family module", () => {
 		});
 	});
 
+	it("preserves compact runtime boundary errors and omission semantics", () => {
+		expect(() => Output.OutputCreateDTOCodec.decode({})).toThrow(
+			"OutputCreateDTO.id: missing required field",
+		);
+
+		expect(() =>
+			Output.OutputCreateDTOCodec.decode({ id: null, name: "Git" }),
+		).toThrow("OutputCreateDTO.id: null is not allowed");
+
+		expect(() =>
+			Output.OutputCreateDTOCodec.decode({
+				id: "git",
+				name: "Git",
+				extra: true,
+			}),
+		).toThrow("OutputCreateDTO.extra: unknown field");
+
+		expect(() =>
+			Output.OutputShowDTOCodec.decode({
+				channel: "git",
+				preserveFocus: null,
+			}),
+		).toThrow("OutputShowDTO.preserveFocus: null is not allowed");
+
+		expect(
+			Output.OutputShowDTOCodec.encode({ channel: "git", visible: true }),
+		).toEqual({ channel: "git", visible: true });
+	});
+
 	it("carries only the Output family and not other contract families", () => {
 		expect("OutputCreateDTOCodec" in Output).toBe(true);
 
@@ -138,6 +182,77 @@ describe("CrossLanguage compatibility barrel", () => {
 		expect(Barrel.ITreeItemCheckboxStateCodec).toBe(
 			ITreeItemCheckboxStateCodec,
 		);
+
+		expect("Define_Codec" in Barrel).toBe(false);
+
+		expect("Define_Tuple_Codec" in Barrel).toBe(false);
+
+		expect("CodecRuntime" in Barrel).toBe(false);
+	});
+});
+
+describe("CrossLanguage compact runtime arrays, tuples and nullable fields", () => {
+	it("round-trips arrays, tuples and referenced codecs through the shared runtime", () => {
+		expect(
+			StorageChangeEventDTOCodec.decode({
+				isGlobalScope: false,
+				keys: ["a", "b"],
+			}),
+		).toEqual({ isGlobalScope: false, keys: ["a", "b"] });
+
+		expect(() =>
+			StorageChangeEventDTOCodec.decode({
+				isGlobalScope: false,
+				keys: [1],
+			}),
+		).toThrow("StorageChangeEventDTO.keys[0]: expected a string");
+
+		const Raw = [
+			1,
+			{ scheme: "file" },
+			{},
+			"tip",
+			false,
+			true,
+			"ctx",
+			null,
+			null,
+			null,
+		];
+
+		expect(SCMRawResourceCodec.decode(Raw)).toEqual(Raw);
+
+		expect(SCMRawResourceCodec.encode(Raw)).toEqual(Raw);
+
+		expect(() => SCMRawResourceCodec.decode([1])).toThrow(
+			"SCMRawResource: expected 10 slots, received 1",
+		);
+
+		const Splice = SCMRawResourceSpliceCodec.decode([0, 1, [Raw]]);
+
+		expect(Splice).toEqual([0, 1, [Raw]]);
+
+		expect(SCMRawResourceSpliceCodec.encode(Splice)).toEqual([0, 1, [Raw]]);
+	});
+
+	it("omits optional nullable fields on both sides", () => {
+		const Payload = { id: "entry-1", text: "Ready" };
+
+		expect(
+			StatusBarEntryPayloadCodec.decode({
+				...Payload,
+				name: null,
+				priority: null,
+			}),
+		).toEqual(Payload);
+
+		expect(
+			StatusBarEntryPayloadCodec.encode({
+				...Payload,
+				name: null,
+				priority: null,
+			}),
+		).toEqual(Payload);
 	});
 });
 
@@ -168,5 +283,31 @@ describe("CrossLanguage shared DTO types", () => {
 			tooltip: "Include",
 			accessibilityInformation: { label: "Include" },
 		});
+	});
+
+	it("accepts null for required JSON fields and round-trips referenced codecs", () => {
+		expect(ITreeItemLabelCodec.decode({ label: null })).toEqual({
+			label: null,
+		});
+
+		expect(ITreeItemLabelCodec.encode({ label: null })).toEqual({
+			label: null,
+		});
+
+		expect(() => ITreeItemLabelCodec.decode({})).toThrow(
+			"ITreeItemLabel.label: missing required field",
+		);
+
+		const Entry = {
+			entryId: "entry-1",
+			alignLeft: true,
+			name: "Ready",
+			text: "$(check) Ready",
+			accessibilityInformation: { label: "Ready" },
+		};
+
+		expect(StatusBarItemDTOCodec.decode(Entry)).toEqual(Entry);
+
+		expect(StatusBarItemDTOCodec.encode(Entry)).toEqual(Entry);
 	});
 });

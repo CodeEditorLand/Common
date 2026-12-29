@@ -53,7 +53,7 @@
 //!   table by `Maintain Codegen Services`.
 //! - `Contract`: the generated cross-language contract DTOs/codecs projected
 //!   from the one authored `Maintain::Contract` schema by
-//!   `Maintain.Codegen.DTO` (`dto/6`). Mountain/Vine producers construct these
+//!   `Maintain.Codegen.DTO` (`dto/7`). Mountain/Vine producers construct these
 //!   Rust structs directly; Sky consumers decode the matching TypeScript
 //!   codecs.
 //! - `TransportPolicy`: the carrier, envelope-field, coalescing, channel and
