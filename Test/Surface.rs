@@ -7,7 +7,8 @@
 //!   family, the constructors round-trip through `Check`, and malformed
 //!   known-prefix ids refuse.
 //! - `Path_*` tests: every builder round-trips through its `From*` extractor,
-//!   index files are refused where documented, and tile ids round-trip.
+//!   paths outside the trees or without a `.rs` suffix are refused, and tile
+//!   ids round-trip.
 //! - `MUST` fail when a family classifies differently from its grammar or a
 //!   builder/extractor pair drifts (mechanism: `assert_eq!`).
 //!
@@ -46,5 +47,5 @@ mod Path_Roots_Are_The_Single_Spelling;
 mod Path_Builders_Spell_The_Trees;
 #[path = "Surface/Path_Round_Trips_Every_Builder.rs"]
 mod Path_Round_Trips_Every_Builder;
-#[path = "Surface/Path_Refuses_Outside_And_Index_Files.rs"]
-mod Path_Refuses_Outside_And_Index_Files;
+#[path = "Surface/Path_Refuses_Outside_And_Malformed_Files.rs"]
+mod Path_Refuses_Outside_And_Malformed_Files;

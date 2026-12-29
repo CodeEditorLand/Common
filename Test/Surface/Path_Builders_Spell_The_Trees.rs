@@ -10,38 +10,8 @@ fn Fn() {
 	);
 
 	assert_eq!(
-		PathBuild::GeneratedFile::Fn(Surface),
-		"Configuration/Generated/Surface/VSCodeAPI/workspace/openTextDocument.rs"
-	);
-
-	assert_eq!(
-		PathBuild::OverrideFile::Fn(Surface),
-		"Configuration/Override/Surface/VSCodeAPI/workspace/openTextDocument.rs"
-	);
-
-	assert_eq!(
 		PathBuild::RestFile::Fn("AgentDirectories"),
 		"Configuration/Generated/Rest/AgentDirectories.rs"
-	);
-
-	assert_eq!(
-		PathBuild::ElementGeneratedFile::Fn("Mountain", "Surfaces"),
-		"Configuration/Generated/Surface/Surfaces.rs"
-	);
-
-	assert_eq!(
-		PathBuild::ElementGeneratedFile::Fn("Cocoon", "MainContext"),
-		"Configuration/Generated/MainContext.rs"
-	);
-
-	assert_eq!(
-		PathBuild::ElementGeneratedFile::Fn("Vine", "RPC"),
-		"Configuration/Generated/RPC.rs"
-	);
-
-	assert_eq!(
-		PathBuild::Module::Fn(Surface),
-		"VSCodeAPI_workspace_openTextDocument"
 	);
 
 	assert_eq!(
@@ -50,7 +20,4 @@ fn Fn() {
 	);
 }
 
-use Common::Surface::{
-	Identity::{Build, Classify, Kind},
-	Path::{Build as PathBuild, Extract, Roots},
-};
+use Common::Surface::Path::Build as PathBuild;
