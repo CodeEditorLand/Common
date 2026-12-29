@@ -32,7 +32,11 @@
 //!   `Substrate/Hosted/Source/ErrorTaxonomy.rs` by Common's build script.
 //! - `TelemetrySchema`: the closed `Event` enum, property/attribute constants
 //!   and OTel/1DS mapping table projected from the one authored table in
-//!   `Common::Telemetry::Schema` by Common's build script.
+//!   `Common::Telemetry::Schema` by Common's build script. The compact
+//!   event/attribute constants module
+//!   `Element/Common/TypeScript/Generated/TelemetrySchema/Constants.ts` is
+//!   re-exported by the main TypeScript projection, which keeps the event
+//!   table, mappings and validators.
 //! - `ServiceRegistry`: typed service identifiers and lookup table projected
 //!   from the typed `Maintain::Codegen::Generator::Services::Record::Manifest`
 //!   table by `Maintain Codegen Services`.

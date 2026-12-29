@@ -16,9 +16,11 @@
 //!   `Configuration/Source/Communication/Telemetry/Schema.rs`, then emits the
 //!   generated typed Rust and TypeScript projections
 //!   (`Configuration/Source/Generated/TelemetrySchema.rs` and
-//!   `TypeScript/Generated/TelemetrySchema.ts`) with `rerun-if-changed` on the
-//!   schema, write-if-changed so unchanged inputs stay cached. An invalid
-//!   schema fails this build.
+//!   `TypeScript/Generated/TelemetrySchema.ts`), plus the compact
+//!   event/attribute constants module
+//!   `TypeScript/Generated/TelemetrySchema/Constants.ts` re-exported by the
+//!   main projection, with `rerun-if-changed` on the schema, write-if-changed
+//!   so unchanged inputs stay cached. An invalid schema fails this build.
 //! - Validates the one authored provider-registration family table in
 //!   `Configuration/Source/Provider/Registration.rs`, then emits the generated
 //!   typed Rust and TypeScript adapters
@@ -158,6 +160,15 @@ fn EmitTelemetrySchema() -> Result<(), Box<dyn std::error::Error>> {
 			Eliminated
 		},
 		&TelemetrySchema::Render_TypeScript(),
+	)?;
+
+	EmitProjection(
+		{
+			let Eliminated:&str =
+				"TypeScript/Generated/TelemetrySchema/Constants.ts";
+			Eliminated
+		},
+		&TelemetrySchema::Render_TypeScript_Constants(),
 	)?;
 
 	Ok(())

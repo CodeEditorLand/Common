@@ -27,6 +27,8 @@
 //!   `TransportPolicy/Policy.ts` module, the main `TransportPolicy.ts` channel
 //!   projection that re-exports it, and the compact scalar-constant
 //!   `TransportPolicy/Constants.ts` module re-exported by the main projection.
+//!   The Rust projection packs `CHANNEL_POLICIES` through a shared channel-wire
+//!   array and one const `Build_Channels` builder.
 //!
 //! ## Limits
 //!

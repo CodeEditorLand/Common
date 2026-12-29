@@ -296,3 +296,4 @@ export const COALESCING_POLICIES: readonly CoalescingPolicy[] = [
 ];
 
 export const ResolveCoalescing = (Channel: string): CoalescingPolicy | undefined => COALESCING_POLICIES.find((Row) => Row.Channel === Channel);
+

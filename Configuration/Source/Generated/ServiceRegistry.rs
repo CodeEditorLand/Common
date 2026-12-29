@@ -282,6 +282,7 @@ pub enum ServiceIdentifier {
 	ObservableValueAlias,
 }
 
+/// Every generated identifier in manifest order.
 const IDENTIFIERS:&[ServiceIdentifier] = &[
 	ServiceIdentifier::Notification,
 	ServiceIdentifier::QuickInput,
@@ -446,6 +447,7 @@ const fn Text(Pool:&[&'static str], Column:&[u16], Index:usize) -> &'static str 
 	Pool[Column[Index] as usize]
 }
 
+/// Shared service string pool.
 const STRINGS:&[&'static str] = &[
 	"Notification",
 	"notificationService",
@@ -787,6 +789,7 @@ const STRINGS:&[&'static str] = &[
 	"observableValue",
 ];
 
+/// Packed column KEY in row order.
 const KEY:&[u16] = &[
 	0, 4, 8, 9, 13, 14, 18, 22, 23, 27, 28, 32, 33, 37, 38, 42,
 	46, 49, 50, 54, 58, 59, 62, 65, 69, 70, 72, 76, 77, 81, 82, 86,
@@ -798,6 +801,7 @@ const KEY:&[u16] = &[
 	309, 313, 314, 318, 319, 322, 323, 324, 325, 326, 327, 328, 329, 333, 337,
 ];
 
+/// Packed column SERVICE_ID in row order.
 const SERVICE_ID:&[u16] = &[
 	1, 5, 5, 10, 10, 15, 19, 19, 24, 24, 29, 29, 34, 34, 39, 43,
 	47, 43, 51, 55, 55, 60, 63, 66, 66, 71, 73, 73, 78, 78, 83, 87,
@@ -809,6 +813,7 @@ const SERVICE_ID:&[u16] = &[
 	310, 44, 315, 315, 320, 320, 44, 44, 44, 44, 44, 44, 330, 334, 44,
 ];
 
+/// Packed column SYMBOL in row order.
 const SYMBOL:&[u16] = &[
 	2, 6, 6, 11, 11, 16, 20, 20, 25, 25, 30, 30, 35, 35, 40, 44,
 	48, 44, 52, 56, 56, 44, 44, 67, 67, 44, 74, 74, 79, 79, 84, 88,
@@ -820,6 +825,7 @@ const SYMBOL:&[u16] = &[
 	311, 44, 316, 316, 321, 321, 44, 44, 44, 44, 44, 44, 331, 335, 44,
 ];
 
+/// Packed column MODULE in row order.
 const MODULE:&[u16] = &[
 	3, 7, 7, 12, 12, 17, 21, 21, 26, 26, 31, 31, 36, 36, 41, 45,
 	45, 45, 53, 57, 57, 61, 64, 68, 68, 68, 75, 75, 80, 80, 85, 89,

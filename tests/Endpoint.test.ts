@@ -1,0 +1,45 @@
+/**
+ * # Common/tests/Endpoint.test.ts: generated fixed-endpoint table and compact constants tests.
+ *
+ * @module Common/tests/Endpoint
+ *
+ * ## Contract
+ *
+ * - The scalar endpoint constants live in `Endpoint/Constants.ts`; the main
+ *   `Endpoint.ts` projection re-exports them and keeps the table and resolvers.
+ * - `EndpointDefaultPort` and `EndpointEnvironmentOverride` resolve through the
+ *   generated table.
+ */
+
+import { describe, expect, it } from "vitest";
+
+import * as GeneratedEndpoint from "../TypeScript/Generated/Endpoint.js";
+
+import {
+	CocoongRPC_DefaultPort,
+	MountaingRPC_DefaultPort,
+} from "../TypeScript/Generated/Endpoint/Constants.js";
+
+describe("Endpoint", () => {
+	it("re-exports the compact constants module from the main projection", () => {
+		expect(GeneratedEndpoint.MountaingRPC_DefaultPort).toBe(
+			MountaingRPC_DefaultPort,
+		);
+
+		expect(GeneratedEndpoint.CocoongRPC_DefaultPort).toBe(
+			CocoongRPC_DefaultPort,
+		);
+
+		expect(MountaingRPC_DefaultPort).toBe(50051);
+
+		expect(CocoongRPC_DefaultPort).toBe(50052);
+	});
+
+	it("resolves default ports and environment overrides from the table", () => {
+		expect(GeneratedEndpoint.EndpointDefaultPort("MountaingRPC")).toBe(50051);
+
+		expect(GeneratedEndpoint.EndpointEnvironmentOverride("CocoongRPC")).toBe(
+			"COCOON_GRPC_PORT",
+		);
+	});
+});
