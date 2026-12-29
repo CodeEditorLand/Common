@@ -27,8 +27,8 @@
 //!   it validates the shape of the id only.
 //! - `Other` is a catch-all and does not prove the id names a real surface.
 //!
-//! Because: Water, Mountain and Cocoon all key rows by surface id; one grammar
-//! keeps the prefix and segment spelling identical.
+//! Because: Mountain keys rows by surface id and Maintain emits them; one
+//! grammar keeps the prefix and segment spelling identical.
 
 /// The surface id family selected by the id's prefix.
 pub mod Kind;
