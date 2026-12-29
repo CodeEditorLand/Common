@@ -16,6 +16,9 @@
  *   resolves the Tauri IPC policy.
  * - The limit constants keep the authored framing, queue and coalescing
  *   values.
+ * - The carrier policy enums, rows and resolvers live in the compact generated
+ *   `TransportPolicy/Policy.ts` module; the main `TransportPolicy.ts`
+ *   projection re-exports the same bindings and keeps `CHANNEL_POLICIES`.
  * - The scalar constants live in the compact generated
  *   `TransportPolicy/Constants.ts` module; the policy projection re-exports
  *   the same bindings for existing consumers.
@@ -32,7 +35,6 @@ import {
 	Cancellation,
 	Carrier,
 	CARRIER_POLICIES,
-	CHANNEL_POLICIES,
 	Coalescing,
 	COALESCING_POLICIES,
 	Correlation,
@@ -40,11 +42,23 @@ import {
 	ErrorShape,
 	FieldRole,
 	Framing,
-	LENGTH_PREFIX_HEADER_BYTES as PolicyLengthPrefixHeaderBytes,
 	ResolveCarrier,
-	ResolveChannel,
 	ResolveCoalescing,
 	ResolveField,
+} from "../TypeScript/Generated/TransportPolicy/Policy.js";
+
+import {
+	Backpressure as PolicyBackpressure,
+	CARRIER_POLICIES as PolicyCarrierPolicies,
+	Carrier as PolicyCarrier,
+	CHANNEL_POLICIES,
+	COALESCING_POLICIES as PolicyCoalescingPolicies,
+	ENVELOPE_FIELDS as PolicyEnvelopeFields,
+	LENGTH_PREFIX_HEADER_BYTES as PolicyLengthPrefixHeaderBytes,
+	ResolveCarrier as PolicyResolveCarrier,
+	ResolveChannel,
+	ResolveCoalescing as PolicyResolveCoalescing,
+	ResolveField as PolicyResolveField,
 } from "../TypeScript/Generated/TransportPolicy.js";
 
 import {
@@ -218,5 +232,23 @@ describe("TransportPolicy", () => {
 		expect(PolicyLengthPrefixHeaderBytes).toBe(
 			LENGTH_PREFIX_HEADER_BYTES,
 		);
+	});
+
+	it("re-exports the compact carrier policy module from the policy projection", () => {
+		expect(PolicyBackpressure).toBe(Backpressure);
+
+		expect(PolicyCarrier).toBe(Carrier);
+
+		expect(PolicyCarrierPolicies).toBe(CARRIER_POLICIES);
+
+		expect(PolicyCoalescingPolicies).toBe(COALESCING_POLICIES);
+
+		expect(PolicyEnvelopeFields).toBe(ENVELOPE_FIELDS);
+
+		expect(PolicyResolveCarrier).toBe(ResolveCarrier);
+
+		expect(PolicyResolveCoalescing).toBe(ResolveCoalescing);
+
+		expect(PolicyResolveField).toBe(ResolveField);
 	});
 });

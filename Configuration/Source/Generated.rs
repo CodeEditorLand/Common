@@ -44,8 +44,11 @@
 //! - `TransportPolicy`: the carrier, envelope-field, coalescing, channel and
 //!   limit policy projected from `Common::Transport::Policy` and the Common IPC
 //!   channel registry by Common's build script, mirrored by
-//!   `Element/Common/TypeScript/Generated/TransportPolicy.ts`; the scalar
-//!   constants live in the compact generated
+//!   `Element/Common/TypeScript/Generated/TransportPolicy.ts`. The compact
+//!   carrier, envelope-field and coalescing policy module
+//!   `Element/Common/TypeScript/Generated/TransportPolicy/Policy.ts` is
+//!   re-exported by the main projection, which keeps `CHANNEL_POLICIES` and
+//!   `ResolveChannel`; the scalar constants live in the compact generated
 //!   `Element/Common/TypeScript/Generated/TransportPolicy/Constants.ts` module
 //!   re-exported by the policy projection.
 //!

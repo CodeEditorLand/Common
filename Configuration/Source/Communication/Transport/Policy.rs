@@ -19,9 +19,14 @@
 //!   coalescing tables and the pure renderers for both projections.
 //! - `Validate` refuses a missing/duplicate carrier or role, an inconsistent
 //!   capacity, an empty field or channel, and a non-positive limit.
-//! - `Render_Rust` and `Render_TypeScript`: pure functions of this table plus
-//!   the channel wires; Common's build script writes both checked-in
-//!   projections and reruns when this file or the channel registry changes.
+//! - `Render_Rust`, `Render_TypeScript_Policy`, `Render_TypeScript` and
+//!   `Render_TypeScript_Constants`: pure functions of this table plus the
+//!   channel wires; Common's build script writes the checked-in projections and
+//!   reruns when this file or the channel registry changes. The TypeScript
+//!   projection is split into a compact carrier/envelope-field/coalescing
+//!   `TransportPolicy/Policy.ts` module, the main `TransportPolicy.ts` channel
+//!   projection that re-exports it, and the compact scalar-constant
+//!   `TransportPolicy/Constants.ts` module re-exported by the main projection.
 //!
 //! ## Limits
 //!
@@ -1882,11 +1887,18 @@ pub fn Render_Rust(Wires:&[String]) -> String {
 	Out
 }
 
-/// Render the generated TypeScript transport-policy projection.
-pub fn Render_TypeScript(Wires:&[String]) -> String {
+/// Render the generated TypeScript carrier, envelope-field and coalescing
+/// policy module.
+///
+/// This compact module carries the enums, the `CARRIER_POLICIES`,
+/// `ENVELOPE_FIELDS` and `COALESCING_POLICIES` rows and their resolvers; the
+/// main `TransportPolicy.ts` projection re-exports it, while
+/// `CHANNEL_POLICIES` stays in the main projection because it is projected
+/// from the Common IPC channel registry.
+pub fn Render_TypeScript_Policy() -> String {
 	let mut Out = String::new();
 
-	Out.push_str("/**\n * # TransportPolicy: generated transport envelope, framing, correlation, cancellation, error, backpressure and coalescing policy\n *\n * Projected from `Common::Transport::Policy` and `Common::IPC::Channel` by Common's build script.\n * Consume through `@codeeditorland/common/Generated/TransportPolicy.js`. Do not edit by hand.\n *\n * ## Contract\n *\n * - `CARRIER_POLICIES` holds one row per carrier; `ResolveCarrier` returns its row.\n * - `ENVELOPE_FIELDS` holds one row per carrier field role; `ResolveField` returns it.\n * - `COALESCING_POLICIES` holds the coalescable renderer channels; `ResolveCoalescing` returns a row.\n * - `CHANNEL_POLICIES` holds one row per Common IPC channel wire; `ResolveChannel` returns it.\n * - The limit constants are the single authored frame, queue, budget and timeout numbers; they live in `TransportPolicy/Constants.ts` and are re-exported here for constant-only consumers.\n *\n * ## Limits\n *\n * - Declares policy only; carrier adapters own their I/O loops.\n */\n\n");
+	Out.push_str("/**\n * # TransportPolicy/Policy: generated carrier, envelope-field and coalescing policy.\n *\n * Projected from `Common::Transport::Policy` by Common's build script; consume\n * through `@codeeditorland/common/Generated/TransportPolicy/Policy.js`.\n * Do not edit by hand. The main `TransportPolicy.ts` projection re-exports this\n * module so existing consumers keep one import path; `CHANNEL_POLICIES` and\n * `ResolveChannel` stay in the main projection because they are projected from\n * the Common IPC channel registry.\n *\n * ## Contract\n *\n * - `CARRIER_POLICIES` holds one row per carrier; `ResolveCarrier` returns its row.\n * - `ENVELOPE_FIELDS` holds one row per carrier field role; `ResolveField` returns it.\n * - `COALESCING_POLICIES` holds the coalescable renderer channels; `ResolveCoalescing` returns a row.\n *\n * ## Limits\n *\n * - Declares policy only; carrier adapters own their I/O loops.\n */\n\n");
 
 	Out.push_str("export const Schema = \"");
 
@@ -2138,6 +2150,22 @@ pub fn Render_TypeScript(Wires:&[String]) -> String {
 	}
 
 	Out.push_str("];\n\nexport const ResolveCoalescing = (Channel: string): CoalescingPolicy | undefined => COALESCING_POLICIES.find((Row) => Row.Channel === Channel);\n\n");
+
+	Out
+}
+
+/// Render the generated TypeScript transport-policy projection.
+///
+/// The carrier, envelope-field and coalescing policy rows live in the compact
+/// `TransportPolicy/Policy.ts` module re-exported here; this projection owns the
+/// channel policy rows projected from the Common IPC channel registry and
+/// re-exports the scalar constants module for existing consumers.
+pub fn Render_TypeScript(Wires:&[String]) -> String {
+	let mut Out = String::new();
+
+	Out.push_str("/**\n * # TransportPolicy: generated transport envelope, framing, correlation, cancellation, error, backpressure and coalescing policy\n *\n * Projected from `Common::Transport::Policy` and `Common::IPC::Channel` by Common's build script.\n * Consume through `@codeeditorland/common/Generated/TransportPolicy.js`. Do not edit by hand.\n *\n * ## Contract\n *\n * - The carrier, envelope-field and coalescing policy rows and resolvers live in `TransportPolicy/Policy.ts` and are re-exported here for existing consumers.\n * - `CHANNEL_POLICIES` holds one row per Common IPC channel wire; `ResolveChannel` returns it.\n * - The limit constants are the single authored frame, queue, budget and timeout numbers; they live in `TransportPolicy/Constants.ts` and are re-exported here for constant-only consumers.\n *\n * ## Limits\n *\n * - Declares policy only; carrier adapters own their I/O loops.\n */\n\n");
+
+	Out.push_str("import {\n\tBackpressure,\n\tCarrier,\n\tCoalescing,\n} from \"./TransportPolicy/Policy.js\";\n\nexport * from \"./TransportPolicy/Policy.js\";\n\n");
 
 	Out.push_str("export interface ChannelPolicy {\n\treadonly Wire: string;\n\n\treadonly Carrier: Carrier;\n\n\treadonly Backpressure: Backpressure;\n\n\treadonly Capacity: number;\n\n\treadonly Coalescing: Coalescing;\n}\n\n");
 
