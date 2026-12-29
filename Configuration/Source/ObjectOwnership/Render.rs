@@ -74,18 +74,21 @@ fn Escape_TypeScript(Text:&str) -> String {
 
 /// One rendered TypeScript row literal.
 fn TypeScript_Row(Row:&Row) -> String {
-	let Registries:Vec<String> = Row
-		.Runtime_Registries
-		.iter()
-		.map(|Registry| {
-			format!(
-				"{{ Path: \"{}\", Symbol: \"{}\", Role: \"{}\" }}",
-				Escape_TypeScript(Registry.Path),
-				Escape_TypeScript(Registry.Symbol),
-				Escape_TypeScript(Registry.Role)
-			)
-		})
-		.collect();
+	let mut Registries = String::new();
+
+	for (Index, Registry) in Row.Runtime_Registries.iter().enumerate() {
+		if Index > 0 {
+			let _ = write!(Registries, ", ");
+		}
+
+		let _ = write!(
+			Registries,
+			"{{ Path: \"{}\", Symbol: \"{}\", Role: \"{}\" }}",
+			Escape_TypeScript(Registry.Path),
+			Escape_TypeScript(Registry.Symbol),
+			Escape_TypeScript(Registry.Role)
+		);
+	}
 
 	format!(
 		"\t{{ Family: \"{}\", Symbol: \"{}\", IDShape: \"{}\", Registration: \"{}\", Disposal: \"{}\", OwnerRole: \"{}\", Authority: \"{}\", RuntimeRegistries: [{}], DomPrefix: \"{}\", DomAttribute: \"{}\", Docs: \"{}\" }},",
@@ -96,7 +99,7 @@ fn TypeScript_Row(Row:&Row) -> String {
 		Row.Disposal.As_Str(),
 		Row.Owner_Role.As_Str(),
 		Escape_TypeScript(Row.Authority),
-		Registries.join(", "),
+		Registries,
 		Escape_TypeScript(Row.Dom_Prefix),
 		Escape_TypeScript(Row.Dom_Attribute),
 		Escape_TypeScript(Row.Docs)

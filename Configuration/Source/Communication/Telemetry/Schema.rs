@@ -1633,13 +1633,17 @@ fn Push_Column(Out:&mut String, Name:&str, Values:&[u16]) {
 	let _ = write!(Out, "const {}:&[u16] = &[\n", Name);
 
 	for Chunk in Values.chunks(16) {
-		let Line:Vec<String> = Chunk.iter().map(|Each| Each.to_string()).collect();
+		let _ = write!(Out, "\t");
 
-		Out.push_str("\t");
+		for (Index, Each) in Chunk.iter().enumerate() {
+			if Index > 0 {
+				let _ = write!(Out, ", ");
+			}
 
-		Out.push_str(&Line.join(", "));
+			let _ = write!(Out, "{}", Each);
+		}
 
-		Out.push_str(",\n");
+		let _ = write!(Out, ",\n");
 	}
 
 	Out.push_str("];\n\n");
