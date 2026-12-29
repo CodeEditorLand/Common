@@ -1,6 +1,7 @@
-//! # Surface::Path::Roots::GeneratedRoot: Cocoon/Vine Water-generated tree root
+//! # Surface::Path::Roots::GeneratedRoot: Shared generated tree root (`Configuration/Generated`)
 
-/// Cocoon/Vine Water-generated tree root.
+/// Shared generated tree root (`Configuration/Generated`), the parent of the
+/// Surface and Rest generated trees.
 pub const Const:&str = "Configuration/Generated";
 
 use crate::Surface::Path::Roots::{

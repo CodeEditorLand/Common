@@ -1,4 +1,4 @@
-//! # Surface::Path::Roots: tree roots and the generated-root selector
+//! # Surface::Path::Roots: tree roots
 
 /// Root of the Configuration trees, relative to the Element root.
 pub mod Root;
@@ -6,19 +6,14 @@ pub mod Root;
 /// Hand-authored source tree.
 pub mod SourceRoot;
 
-/// Cocoon/Vine Water-generated tree root.
+/// Shared generated tree root (`Configuration/Generated`).
 pub mod GeneratedRoot;
 
-/// Mountain's Water-generated tile tree.
+/// Mountain's Maintain-generated surface tree root.
 pub mod SurfaceGeneratedRoot;
 
-/// Mountain's authored override tree.
+/// Mountain's authored override tree root.
 pub mod SurfaceOverrideRoot;
 
 /// Build-generated Rest table tree.
 pub mod RestGeneratedRoot;
-
-/// The generated root for `Element`: Mountain uses
-/// `Roots::SurfaceGeneratedRoot::Const`, Cocoon/Vine use
-/// `Roots::GeneratedRoot::Const`.
-pub mod ElementGeneratedRoot;

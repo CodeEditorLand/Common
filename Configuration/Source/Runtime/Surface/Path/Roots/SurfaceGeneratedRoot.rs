@@ -1,6 +1,7 @@
-//! # Surface::Path::Roots::SurfaceGeneratedRoot: Mountain's Water-generated tile tree
+//! # Surface::Path::Roots::SurfaceGeneratedRoot: Mountain's Maintain-generated surface tree root
 
-/// Mountain's Water-generated tile tree.
+/// Mountain's Maintain-generated surface tree root; Maintain Codegen
+/// Surface/Protocol/LanguageFeatureSurface own the fixed table files under it.
 pub const Const:&str = "Configuration/Generated/Surface";
 
 use crate::Surface::Path::Roots::{
