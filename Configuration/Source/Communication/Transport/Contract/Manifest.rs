@@ -14,6 +14,9 @@
 //!   `Wire::Type()`; no parallel transport-family enum is declared here.
 //! - The `Entry::Entry` row's `Priority` is the existing
 //!   `IPC::Channel::Priority::Enum`, not a second lane enum.
+//! - `Entry::Compact` is the borrowed static row representation used by the
+//!   generated tables (`&'static str`, Copy enums and `&'static` slices); its
+//!   `Build` maps one compact row at a time into the owned rows.
 //! - `MUST` validate every row before lookup: `Lookup::Catalog::New` calls
 //!   `Validate::Manifest` and refuses duplicate ids, unresolved channel ids and
 //!   malformed rows (mechanism: `Result`).

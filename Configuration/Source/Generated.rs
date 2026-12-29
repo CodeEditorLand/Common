@@ -34,10 +34,11 @@
 //!   and OTel/1DS mapping table projected from the one authored table in
 //!   `Common::Telemetry::Schema` by Common's build script.
 //! - `ServiceRegistry`: typed service identifiers and lookup table projected
-//!   from `Element/Sky/Model/Services.json` by `Maintain Codegen Services`.
+//!   from the typed `Maintain::Codegen::Generator::Services::Record::Manifest`
+//!   table by `Maintain Codegen Services`.
 //! - `Contract`: the generated cross-language contract DTOs/codecs projected
 //!   from the one authored `Maintain::Contract` schema by
-//!   `Maintain.Codegen.DTO` (`dto/3`). Mountain/Vine producers construct these
+//!   `Maintain.Codegen.DTO` (`dto/5`). Mountain/Vine producers construct these
 //!   Rust structs directly; Sky consumers decode the matching TypeScript
 //!   codecs.
 //! - `TransportPolicy`: the carrier, envelope-field, coalescing, channel and

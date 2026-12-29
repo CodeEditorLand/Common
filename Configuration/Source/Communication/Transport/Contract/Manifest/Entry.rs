@@ -30,6 +30,10 @@
 //!   `EffectClaimRef`, `ChannelID`, `Cancellation`, `Backpressure`,
 //!   `BackpressureMode`, `Reconnect`, `ChannelKind`, `PriorityName`,
 //!   `PriorityFromName`) remain as aliases for direct callers.
+//! - `Compact` is the borrowed static representation of the same rows
+//!   (`&'static str`, Copy enums and `&'static` slices); its `Build` maps one
+//!   compact row at a time into the owned rows and reuses the existing
+//!   `None()` policy owners.
 //!
 //! ## Limits
 //!
@@ -45,6 +49,9 @@
 
 /// The manifest row types: `Entry` and `Channel`.
 pub mod Row;
+
+/// The compact borrowed row tables and their owned-row builder.
+pub mod Compact;
 
 /// The row vocabulary enums: `Kind`, `Direction`, `Wire`, `Plane`,
 /// `ShapeSource`, `BackpressureMode` and `ChannelKind`.
