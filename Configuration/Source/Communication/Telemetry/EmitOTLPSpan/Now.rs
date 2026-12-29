@@ -5,8 +5,8 @@
 //! - `Fn() -> u64`: returns the current wall-clock (not monotonic) time in
 //!   nanoseconds since the Unix epoch, the unit of the OTLP JSON timestamp
 //!   fields.
-//! - `MUST NOT` panic on a pre-epoch clock: a `duration_since` error yields `0`
-//!   (mechanism: the `Default` atom, `unwrap_or_default`).
+//! - `MUST NOT` panic on a pre-epoch clock: `Hosted::Time` clamps a pre-epoch
+//!   reading to `0`.
 //!
 //! ## Limits
 //!
@@ -17,5 +17,3 @@
 
 /// The current wall-clock time in nanoseconds since the Unix epoch.
 pub fn Fn() -> u64 { Hosted::Time::Now_Nanos::Fn() as u64 }
-
-use std::time::{SystemTime, UNIX_EPOCH};

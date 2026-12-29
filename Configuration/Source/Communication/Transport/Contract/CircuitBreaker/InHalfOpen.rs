@@ -6,7 +6,8 @@ impl super::Struct {
 	pub(super) fn InHalfOpen(&self) -> bool {
 		self.IsOpen
 			&& self.OpenedAt.is_some_and(|At| {
-				At.elapsed() >= self.Configuration.ResetTimeout
+				self.Clock.Uptime().saturating_sub(At)
+					>= self.Configuration.ResetTimeout
 			})
 	}
 }

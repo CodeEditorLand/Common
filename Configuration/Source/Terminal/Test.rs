@@ -25,9 +25,9 @@ fn Table_Is_Valid_And_Pinned() {
 
 	assert_eq!(super::Table::EnvironmentRows.len(), 18);
 
-	assert_eq!(super::Table::OscRows.len(), 24);
+	assert_eq!(super::Table::OSCRows.len(), 24);
 
-	assert_eq!(super::Table::PtyRows.len(), 4);
+	assert_eq!(super::Table::PTYRows.len(), 4);
 
 	assert_eq!(super::Table::PersistenceRows.len(), 18);
 }
@@ -527,10 +527,10 @@ fn Environment_Set_And_Remove_Fold_Case_On_Windows() {
 }
 
 #[test]
-fn Osc_Rows_Keep_EnvJson_And_EnvJSON_Compatibility() {
-	let Upstream = super::Table::OscOf(633, "EnvJson").unwrap();
+fn OSC_Rows_Keep_EnvJson_And_EnvJSON_Compatibility() {
+	let Upstream = super::Table::OSCOf(633, "EnvJson").unwrap();
 
-	let Land = super::Table::OscOf(633, "EnvJSON").unwrap();
+	let Land = super::Table::OSCOf(633, "EnvJSON").unwrap();
 
 	assert_eq!(Upstream.Symbol, "VSCode_EnvironmentJSON");
 
@@ -542,13 +542,13 @@ fn Osc_Rows_Keep_EnvJson_And_EnvJSON_Compatibility() {
 
 	assert!(Upstream.Handled);
 
-	assert!(Upstream.Nonce == super::Osc::Nonce::Required);
+	assert!(Upstream.Nonce == super::OSC::Nonce::Required);
 
-	assert!(super::Table::OscOf(633, "A").unwrap().Handled);
+	assert!(super::Table::OSCOf(633, "A").unwrap().Handled);
 
-	assert!(!super::Table::OscOf(133, "A").unwrap().Handled);
+	assert!(!super::Table::OSCOf(133, "A").unwrap().Handled);
 
-	assert!(super::Table::OscOf(633, "P").unwrap().LandFormat.contains("cwd="));
+	assert!(super::Table::OSCOf(633, "P").unwrap().LandFormat.contains("cwd="));
 }
 
 #[test]

@@ -1,4 +1,4 @@
-//! # Common::Terminal::Pty: one PTY backend registry row
+//! # Common::Terminal::PTY: one PTY backend registry row
 //!
 //! ## Contract
 //!

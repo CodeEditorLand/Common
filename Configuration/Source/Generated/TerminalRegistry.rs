@@ -104,79 +104,79 @@ pub const Profile_Fish:&str = "fish";
 pub const Profile_Sh:&str = "sh";
 
 /// `OSC 133 ; A ST` (FinalTerm 133).
-pub const Osc_FinalTerm_PromptStart:&str = "A";
+pub const OSC_FinalTerm_PromptStart:&str = "A";
 
 /// `OSC 133 ; B ST` (FinalTerm 133).
-pub const Osc_FinalTerm_CommandStart:&str = "B";
+pub const OSC_FinalTerm_CommandStart:&str = "B";
 
 /// `OSC 133 ; C ST` (FinalTerm 133).
-pub const Osc_FinalTerm_CommandExecuted:&str = "C";
+pub const OSC_FinalTerm_CommandExecuted:&str = "C";
 
 /// `OSC 133 ; D [; <ExitCode>] ST` (FinalTerm 133).
-pub const Osc_FinalTerm_CommandFinished:&str = "D";
+pub const OSC_FinalTerm_CommandFinished:&str = "D";
 
 /// `OSC 633 ; A ST` (VSCode 633).
-pub const Osc_VSCode_PromptStart:&str = "A";
+pub const OSC_VSCode_PromptStart:&str = "A";
 
 /// `OSC 633 ; B ST` (VSCode 633).
-pub const Osc_VSCode_CommandStart:&str = "B";
+pub const OSC_VSCode_CommandStart:&str = "B";
 
 /// `OSC 633 ; C ST` (VSCode 633).
-pub const Osc_VSCode_CommandExecuted:&str = "C";
+pub const OSC_VSCode_CommandExecuted:&str = "C";
 
 /// `OSC 633 ; D [; <ExitCode>] ST` (VSCode 633).
-pub const Osc_VSCode_CommandFinished:&str = "D";
+pub const OSC_VSCode_CommandFinished:&str = "D";
 
 /// `OSC 633 ; E [; <CommandLine> [; <Nonce>]] ST` (VSCode 633).
-pub const Osc_VSCode_CommandLine:&str = "E";
+pub const OSC_VSCode_CommandLine:&str = "E";
 
 /// `OSC 633 ; F ST` (VSCode 633).
-pub const Osc_VSCode_ContinuationStart:&str = "F";
+pub const OSC_VSCode_ContinuationStart:&str = "F";
 
 /// `OSC 633 ; G ST` (VSCode 633).
-pub const Osc_VSCode_ContinuationEnd:&str = "G";
+pub const OSC_VSCode_ContinuationEnd:&str = "G";
 
 /// `OSC 633 ; H ST` (VSCode 633).
-pub const Osc_VSCode_RightPromptStart:&str = "H";
+pub const OSC_VSCode_RightPromptStart:&str = "H";
 
 /// `OSC 633 ; I ST` (VSCode 633).
-pub const Osc_VSCode_RightPromptEnd:&str = "I";
+pub const OSC_VSCode_RightPromptEnd:&str = "I";
 
 /// `OSC 633 ; P ; <Property>=<Value> ST` (VSCode 633).
-pub const Osc_VSCode_Property:&str = "P";
+pub const OSC_VSCode_Property:&str = "P";
 
 /// `OSC 633 ; SetMark [; Id=<string>] [; Hidden] ST` (VSCode 633).
-pub const Osc_VSCode_SetMark:&str = "SetMark";
+pub const OSC_VSCode_SetMark:&str = "SetMark";
 
 /// `OSC 633 ; EnvJson ; <Environment> ; <Nonce> ST` (VSCode 633).
-pub const Osc_VSCode_EnvironmentJSON:&str = "EnvJson";
+pub const OSC_VSCode_EnvironmentJSON:&str = "EnvJson";
 
 /// Land parser code for `VSCode_EnvironmentJSON`.
-pub const OscLand_VSCode_EnvironmentJSON:&str = "EnvJSON";
+pub const OSCLand_VSCode_EnvironmentJSON:&str = "EnvJSON";
 
 /// `OSC 633 ; EnvSingleDelete ; <EnvironmentKey> ; <EnvironmentValue> [; <Nonce>] ST` (VSCode 633).
-pub const Osc_VSCode_EnvironmentDelete:&str = "EnvSingleDelete";
+pub const OSC_VSCode_EnvironmentDelete:&str = "EnvSingleDelete";
 
 /// `OSC 633 ; EnvSingleStart ; <Clear> [; <Nonce>] ST` (VSCode 633).
-pub const Osc_VSCode_EnvironmentStart:&str = "EnvSingleStart";
+pub const OSC_VSCode_EnvironmentStart:&str = "EnvSingleStart";
 
 /// `OSC 633 ; EnvSingleEntry ; <EnvironmentKey> ; <EnvironmentValue> [; <Nonce>] ST` (VSCode 633).
-pub const Osc_VSCode_EnvironmentEntry:&str = "EnvSingleEntry";
+pub const OSC_VSCode_EnvironmentEntry:&str = "EnvSingleEntry";
 
 /// `OSC 633 ; EnvSingleEnd [; <Nonce>] ST` (VSCode 633).
-pub const Osc_VSCode_EnvironmentEnd:&str = "EnvSingleEnd";
+pub const OSC_VSCode_EnvironmentEnd:&str = "EnvSingleEnd";
 
 /// `OSC 1337 ; SetMark ST` (ITerm 1337).
-pub const Osc_ITerm_SetMark:&str = "SetMark";
+pub const OSC_ITerm_SetMark:&str = "SetMark";
 
 /// `OSC 1337 ; CurrentDir=<Cwd> ST` (ITerm 1337).
-pub const Osc_ITerm_CurrentDirectory:&str = "CurrentDir";
+pub const OSC_ITerm_CurrentDirectory:&str = "CurrentDir";
 
 /// `OSC 7 ; scheme://cwd ST` (SetCWD 7).
-pub const Osc_SetCWD:&str = "";
+pub const OSC_SetCWD:&str = "";
 
 /// `OSC 9 ; 9 ; <cwd> ST` (SetWindowsFriendlyCWD 9).
-pub const Osc_SetWindowsFriendlyCWD:&str = "9";
+pub const OSC_SetWindowsFriendlyCWD:&str = "9";
 
 /// `VSCODE_` environment key (StripPrefix).
 pub const Environment_VSCodePrefix:&str = "VSCODE_";
@@ -329,7 +329,7 @@ pub const DefaultStepCount:usize = 15;
 pub const EnvironmentCount:usize = 18;
 
 /// Number of OSC rows.
-pub const OscCount:usize = 24;
+pub const OSCCount:usize = 24;
 
 /// Number of PTY backend rows.
 pub const PTYCount:usize = 4;

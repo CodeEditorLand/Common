@@ -1,4 +1,4 @@
-use super::{Dom, Family, Find, IdShape, Render, Table, Validate};
+use super::{Dom, Family, Find, IDShape, Render, Table, Validate};
 
 #[test]
 fn Authored_Table_Validates_And_Covers_Every_Family() {
@@ -19,40 +19,40 @@ fn Authored_Table_Validates_And_Covers_Every_Family() {
 #[test]
 fn Dom_Handles_Round_Trip_For_Every_Row() {
 	for Row in Table::Rows {
-		let Id = match Row.Id_Shape {
-			IdShape::Enum::NumericHandle => "42",
+		let ID = match Row.ID_Shape {
+			IDShape::Enum::NumericHandle => "42",
 
-			IdShape::Enum::StableIdentifier | IdShape::Enum::Mixed => {
+			IDShape::Enum::StableIdentifier | IDShape::Enum::Mixed => {
 				"object-42"
 			},
 		};
 
 		assert!(
-			Dom::Validate_Id(Row, Id),
-			"{} refuses {Id}",
+			Dom::Validate_ID(Row, ID),
+			"{} refuses {ID}",
 			Row.Family.As_Str()
 		);
 
-		let Handle = Dom::Dom_ID(Row, Id);
+		let Handle = Dom::Dom_ID(Row, ID);
 
-		assert_eq!(Handle, format!("{}{}", Row.Dom_Prefix, Id));
+		assert_eq!(Handle, format!("{}{}", Row.Dom_Prefix, ID));
 
-		assert_eq!(Dom::Parse_Dom_ID(Row, &Handle).as_deref(), Some(Id));
+		assert_eq!(Dom::Parse_Dom_ID(Row, &Handle).as_deref(), Some(ID));
 
-		assert!(Dom::Validate_Dom_Handle(Row, Id, &Handle));
+		assert!(Dom::Validate_Dom_Handle(Row, ID, &Handle));
 
-		assert!(!Dom::Validate_Dom_Handle(Row, Id, "unrelated-handle"));
+		assert!(!Dom::Validate_Dom_Handle(Row, ID, "unrelated-handle"));
 
-		assert_eq!(Dom::Key(Row, Id), format!("{}:{Id}", Row.Family.As_Str()));
+		assert_eq!(Dom::Key(Row, ID), format!("{}:{ID}", Row.Family.As_Str()));
 	}
 
 	let Numeric = Find::By_Slug("scm-provider").expect("scm row");
 
-	assert!(Dom::Validate_Id(Numeric, "0"));
+	assert!(Dom::Validate_ID(Numeric, "0"));
 
-	assert!(!Dom::Validate_Id(Numeric, "scm0"));
+	assert!(!Dom::Validate_ID(Numeric, "scm0"));
 
-	assert!(!Dom::Validate_Id(Numeric, "1a"));
+	assert!(!Dom::Validate_ID(Numeric, "1a"));
 
 	assert_eq!(Dom::Dom_ID(Numeric, "0"), "scm0");
 
@@ -91,7 +91,7 @@ fn Render_Emits_Every_Family_And_Helper() {
 
 	assert!(TypeScript.contains("export const AuditObjectOwnershipDomHandles"));
 
-	assert!(TypeScript.contains("export const ParseObjectOwnershipDomId"));
+	assert!(TypeScript.contains("export const ParseObjectOwnershipDomID"));
 
 	for Row in Table::Rows {
 		assert!(Rust.contains(&format!(

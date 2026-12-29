@@ -1,4 +1,4 @@
-//! # Common::ObjectOwnership::IdShape: the id/handle shape of an object family
+//! # Common::ObjectOwnership::IDShape: the id/handle shape of an object family
 //!
 //! ## Contract
 //!
@@ -7,9 +7,9 @@
 //!   handle, for example `scm<handle>` or a language provider handle) and
 //!   `Mixed` (a family whose objects carry either form, for example test
 //!   controller ids and `test-run-<N>` handles).
-//! - `Allows(Id)` reports whether `Id` matches the shape; base validity
+//! - `Allows(ID)` reports whether `ID` matches the shape; base validity
 //!   (non-empty printable text without path separators) is checked by
-//!   `Dom::Validate_Id`.
+//!   `Dom::Validate_ID`.
 //!
 //! ## Limits
 //!
@@ -30,11 +30,11 @@ pub enum Enum {
 }
 
 impl Enum {
-	/// Reports whether `Id` matches this shape.
-	pub fn Allows(self, Id:&str) -> bool {
+	/// Reports whether `ID` matches this shape.
+	pub fn Allows(self, ID:&str) -> bool {
 		match self {
 			Self::NumericHandle => {
-				!Id.is_empty() && Id.bytes().all(|Byte| Byte.is_ascii_digit())
+				!ID.is_empty() && ID.bytes().all(|Byte| Byte.is_ascii_digit())
 			},
 
 			Self::StableIdentifier | Self::Mixed => true,

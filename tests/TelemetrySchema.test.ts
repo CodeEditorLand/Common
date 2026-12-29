@@ -80,10 +80,10 @@ const MarksBlock = SchemaSource.slice(
 const AuthoredEvents = [
 	...[
 		...EventsBlock.matchAll(/(?:Span|Point)\(\s*"([^"]+)",\s*"([^"]+)"/g),
-	].map((Match) => ({ Id: Match[1], Variant: Match[2] })),
+	].map((Match) => ({ ID: Match[1], Variant: Match[2] })),
 	...[
-		...EventsBlock.matchAll(/Id:\s*"([^"]+)",\s*Variant:\s*"([^"]+)"/g),
-	].map((Match) => ({ Id: Match[1], Variant: Match[2] })),
+		...EventsBlock.matchAll(/ID:\s*"([^"]+)",\s*Variant:\s*"([^"]+)"/g),
+	].map((Match) => ({ ID: Match[1], Variant: Match[2] })),
 ];
 
 const AuthoredMarks = [...MarksBlock.matchAll(/"(land:[^"]+)"/g)].map(
@@ -130,21 +130,21 @@ describe("generated telemetry schema", () => {
 		for (const Row of AuthoredEvents) {
 			expect(
 				TelemetryEvents[Row.Variant as keyof typeof TelemetryEvents],
-			).toBe(Row.Id);
+			).toBe(Row.ID);
 
-			if (!Row.Id.includes("{")) {
-				expect(ResolveTelemetryEvent(Row.Id)?.Variant).toBe(
+			if (!Row.ID.includes("{")) {
+				expect(ResolveTelemetryEvent(Row.ID)?.Variant).toBe(
 					Row.Variant,
 				);
 			}
 		}
 
-		for (const Id of AuthoredMarks) {
-			const Row = ResolveTelemetryEvent(Id);
+		for (const ID of AuthoredMarks) {
+			const Row = ResolveTelemetryEvent(ID);
 
 			expect(Row?.Kind).toBe("mark");
 
-			expect(Row?.Id).toBe(Id);
+			expect(Row?.ID).toBe(ID);
 		}
 
 		for (const Row of TelemetryEventTable) {

@@ -86,10 +86,10 @@ fn TypeScript_Row(Row:&Row) -> String {
 		.collect();
 
 	format!(
-		"\t{{ Family: \"{}\", Symbol: \"{}\", IdShape: \"{}\", Registration: \"{}\", Disposal: \"{}\", OwnerRole: \"{}\", Authority: \"{}\", RuntimeRegistries: [{}], DomPrefix: \"{}\", DomAttribute: \"{}\", Docs: \"{}\" }},",
+		"\t{{ Family: \"{}\", Symbol: \"{}\", IDShape: \"{}\", Registration: \"{}\", Disposal: \"{}\", OwnerRole: \"{}\", Authority: \"{}\", RuntimeRegistries: [{}], DomPrefix: \"{}\", DomAttribute: \"{}\", Docs: \"{}\" }},",
 		Row.Family.As_Str(),
 		Escape_TypeScript(Row.Symbol),
-		Row.Id_Shape.As_Str(),
+		Row.ID_Shape.As_Str(),
 		Row.Registration.As_Str(),
 		Row.Disposal.As_Str(),
 		Row.Owner_Role.As_Str(),
@@ -125,7 +125,7 @@ export type ObjectOwnershipFamily =
 	| "debug"
 	| "language-provider";
 
-export type ObjectOwnershipIdShape =
+export type ObjectOwnershipIDShape =
 	| "StableIdentifier"
 	| "NumericHandle"
 	| "Mixed";
@@ -157,7 +157,7 @@ export interface ObjectOwnershipRow {
 
 	readonly Symbol: string;
 
-	readonly IdShape: ObjectOwnershipIdShape;
+	readonly IDShape: ObjectOwnershipIDShape;
 
 	readonly Registration: ObjectOwnershipRegistration;
 
@@ -196,53 +196,53 @@ export const ObjectOwnershipRowOf = (
 
 export const ObjectOwnershipKey = (
 	Family: ObjectOwnershipFamily,
-	Id: string,
-): string => `${Family}:${Id}`;
+	ID: string,
+): string => `${Family}:${ID}`;
 
-export const ObjectOwnershipIdValid = (
+export const ObjectOwnershipIDValid = (
 	Family: ObjectOwnershipFamily,
-	Id: string,
+	ID: string,
 ): boolean => {
 	const Row = ObjectOwnershipRowOf(Family);
 
-	if (!Row || Id.length === 0) return false;
+	if (!Row || ID.length === 0) return false;
 
-	if (/[\s\/\\]/.test(Id) || /[\u0000-\u001f\u007f]/.test(Id)) return false;
+	if (/[\s\/\\]/.test(ID) || /[\u0000-\u001f\u007f]/.test(ID)) return false;
 
-	if (Row.IdShape === "NumericHandle") return /^[0-9]+$/.test(Id);
+	if (Row.IDShape === "NumericHandle") return /^[0-9]+$/.test(ID);
 
 	return true;
 };
 
-export const ObjectOwnershipDomId = (
+export const ObjectOwnershipDomID = (
 	Family: ObjectOwnershipFamily,
-	Id: string,
+	ID: string,
 ): string | undefined => {
 	const Row = ObjectOwnershipRowOf(Family);
 
-	if (!Row || !ObjectOwnershipIdValid(Family, Id)) return undefined;
+	if (!Row || !ObjectOwnershipIDValid(Family, ID)) return undefined;
 
-	return `${Row.DomPrefix}${Id}`;
+	return `${Row.DomPrefix}${ID}`;
 };
 
-export const ParseObjectOwnershipDomId = (
+export const ParseObjectOwnershipDomID = (
 	Family: ObjectOwnershipFamily,
-	DomId: string,
+	DomID: string,
 ): string | undefined => {
 	const Row = ObjectOwnershipRowOf(Family);
 
-	if (!Row || !DomId.startsWith(Row.DomPrefix)) return undefined;
+	if (!Row || !DomID.startsWith(Row.DomPrefix)) return undefined;
 
-	const Id = DomId.slice(Row.DomPrefix.length);
+	const ID = DomID.slice(Row.DomPrefix.length);
 
-	return ObjectOwnershipIdValid(Family, Id) ? Id : undefined;
+	return ObjectOwnershipIDValid(Family, ID) ? ID : undefined;
 };
 
-export const ValidateObjectOwnershipDomId = (
+export const ValidateObjectOwnershipDomID = (
 	Family: ObjectOwnershipFamily,
-	Id: string,
-	DomId: string,
-): boolean => ObjectOwnershipDomId(Family, Id) === DomId;
+	ID: string,
+	DomID: string,
+): boolean => ObjectOwnershipDomID(Family, ID) === DomID;
 
 export interface ObjectOwnershipDomAudit {
 	readonly Orphans: readonly string[];

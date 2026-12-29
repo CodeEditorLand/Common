@@ -12,15 +12,15 @@
 //! - `DefaultStepRows`: the ordered platform-default steps for Windows and Unix
 //!   plus their fallback rows.
 //! - `EnvironmentRows`: terminal environment keys/prefixes and merge layers.
-//! - `OscRows`: the 23 upstream OSC shell-integration sequences (`133`, `633`,
+//! - `OSCRows`: the 23 upstream OSC shell-integration sequences (`133`, `633`,
 //!   `1337`, `7`, `9`) with Land's `EnvJSON` compatibility code.
-//! - `PtyRows`: the `portable-pty`, `node-pty`, `conpty` and removed `winpty`
+//! - `PTYRows`: the `portable-pty`, `node-pty`, `conpty` and removed `winpty`
 //!   backends.
 //! - `PersistenceRows`: the terminal persistence/settings keys; the
 //!   `terminal:layoutInfo` storage row names `Common::IPC::Channel` as owner
 //!   and carries no duplicate literal.
 //! - Lookups (`ShellOfID`, `ShellOfAlias`, `ProfileOfName`, `DefaultStepsFor`,
-//!   `FallbackFor`, `EnvironmentOfSymbol`, `OscOf`, `OscOfSymbol`, `PtyOfID`,
+//!   `FallbackFor`, `EnvironmentOfSymbol`, `OSCOf`, `OSCOfSymbol`, `PTYOfID`,
 //!   `PersistenceOfID`, `PersistenceOfKey`) are linear scans over the static
 //!   rows; `Validate::Table` pins uniqueness.
 //!
@@ -1504,9 +1504,9 @@ pub const EnvironmentRows:&[super::Environment::Row] = &[
 ];
 
 /// The upstream OSC shell-integration sequences.
-pub const OscRows:&[super::Osc::Row] = &[
-	super::Osc::Row {
-		Protocol:super::Osc::Protocol::FinalTerm,
+pub const OSCRows:&[super::OSC::Row] = &[
+	super::OSC::Row {
+		Protocol:super::OSC::Protocol::FinalTerm,
 
 		Ps:133,
 
@@ -1516,20 +1516,20 @@ pub const OscRows:&[super::Osc::Row] = &[
 
 		Symbol:"FinalTerm_PromptStart",
 
-		Action:super::Osc::Action::PromptStart,
+		Action:super::OSC::Action::PromptStart,
 
 		Format:"OSC 133 ; A ST",
 
 		LandFormat:"",
 
-		Nonce:super::Osc::Nonce::None,
+		Nonce:super::OSC::Nonce::None,
 
 		Handled:false,
 
 		Upstream:"vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:60-66",
 	},
-	super::Osc::Row {
-		Protocol:super::Osc::Protocol::FinalTerm,
+	super::OSC::Row {
+		Protocol:super::OSC::Protocol::FinalTerm,
 
 		Ps:133,
 
@@ -1539,20 +1539,20 @@ pub const OscRows:&[super::Osc::Row] = &[
 
 		Symbol:"FinalTerm_CommandStart",
 
-		Action:super::Osc::Action::CommandStart,
+		Action:super::OSC::Action::CommandStart,
 
 		Format:"OSC 133 ; B ST",
 
 		LandFormat:"",
 
-		Nonce:super::Osc::Nonce::None,
+		Nonce:super::OSC::Nonce::None,
 
 		Handled:false,
 
 		Upstream:"vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:68-73",
 	},
-	super::Osc::Row {
-		Protocol:super::Osc::Protocol::FinalTerm,
+	super::OSC::Row {
+		Protocol:super::OSC::Protocol::FinalTerm,
 
 		Ps:133,
 
@@ -1562,20 +1562,20 @@ pub const OscRows:&[super::Osc::Row] = &[
 
 		Symbol:"FinalTerm_CommandExecuted",
 
-		Action:super::Osc::Action::CommandExecuted,
+		Action:super::OSC::Action::CommandExecuted,
 
 		Format:"OSC 133 ; C ST",
 
 		LandFormat:"",
 
-		Nonce:super::Osc::Nonce::None,
+		Nonce:super::OSC::Nonce::None,
 
 		Handled:false,
 
 		Upstream:"vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:75-80",
 	},
-	super::Osc::Row {
-		Protocol:super::Osc::Protocol::FinalTerm,
+	super::OSC::Row {
+		Protocol:super::OSC::Protocol::FinalTerm,
 
 		Ps:133,
 
@@ -1585,20 +1585,20 @@ pub const OscRows:&[super::Osc::Row] = &[
 
 		Symbol:"FinalTerm_CommandFinished",
 
-		Action:super::Osc::Action::CommandFinished,
+		Action:super::OSC::Action::CommandFinished,
 
 		Format:"OSC 133 ; D [; <ExitCode>] ST",
 
 		LandFormat:"",
 
-		Nonce:super::Osc::Nonce::None,
+		Nonce:super::OSC::Nonce::None,
 
 		Handled:false,
 
 		Upstream:"vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:82-88",
 	},
-	super::Osc::Row {
-		Protocol:super::Osc::Protocol::VSCode,
+	super::OSC::Row {
+		Protocol:super::OSC::Protocol::VSCode,
 
 		Ps:633,
 
@@ -1608,20 +1608,20 @@ pub const OscRows:&[super::Osc::Row] = &[
 
 		Symbol:"VSCode_PromptStart",
 
-		Action:super::Osc::Action::PromptStart,
+		Action:super::OSC::Action::PromptStart,
 
 		Format:"OSC 633 ; A ST",
 
 		LandFormat:"",
 
-		Nonce:super::Osc::Nonce::None,
+		Nonce:super::OSC::Nonce::None,
 
 		Handled:true,
 
 		Upstream:"vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:103-111",
 	},
-	super::Osc::Row {
-		Protocol:super::Osc::Protocol::VSCode,
+	super::OSC::Row {
+		Protocol:super::OSC::Protocol::VSCode,
 
 		Ps:633,
 
@@ -1631,20 +1631,20 @@ pub const OscRows:&[super::Osc::Row] = &[
 
 		Symbol:"VSCode_CommandStart",
 
-		Action:super::Osc::Action::CommandStart,
+		Action:super::OSC::Action::CommandStart,
 
 		Format:"OSC 633 ; B ST",
 
 		LandFormat:"",
 
-		Nonce:super::Osc::Nonce::None,
+		Nonce:super::OSC::Nonce::None,
 
 		Handled:true,
 
 		Upstream:"vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:113-120",
 	},
-	super::Osc::Row {
-		Protocol:super::Osc::Protocol::VSCode,
+	super::OSC::Row {
+		Protocol:super::OSC::Protocol::VSCode,
 
 		Ps:633,
 
@@ -1654,20 +1654,20 @@ pub const OscRows:&[super::Osc::Row] = &[
 
 		Symbol:"VSCode_CommandExecuted",
 
-		Action:super::Osc::Action::CommandExecuted,
+		Action:super::OSC::Action::CommandExecuted,
 
 		Format:"OSC 633 ; C ST",
 
 		LandFormat:"",
 
-		Nonce:super::Osc::Nonce::None,
+		Nonce:super::OSC::Nonce::None,
 
 		Handled:true,
 
 		Upstream:"vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:122-129",
 	},
-	super::Osc::Row {
-		Protocol:super::Osc::Protocol::VSCode,
+	super::OSC::Row {
+		Protocol:super::OSC::Protocol::VSCode,
 
 		Ps:633,
 
@@ -1677,20 +1677,20 @@ pub const OscRows:&[super::Osc::Row] = &[
 
 		Symbol:"VSCode_CommandFinished",
 
-		Action:super::Osc::Action::CommandFinished,
+		Action:super::OSC::Action::CommandFinished,
 
 		Format:"OSC 633 ; D [; <ExitCode>] ST",
 
 		LandFormat:"",
 
-		Nonce:super::Osc::Nonce::None,
+		Nonce:super::OSC::Nonce::None,
 
 		Handled:true,
 
 		Upstream:"vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:131-141",
 	},
-	super::Osc::Row {
-		Protocol:super::Osc::Protocol::VSCode,
+	super::OSC::Row {
+		Protocol:super::OSC::Protocol::VSCode,
 
 		Ps:633,
 
@@ -1700,20 +1700,20 @@ pub const OscRows:&[super::Osc::Row] = &[
 
 		Symbol:"VSCode_CommandLine",
 
-		Action:super::Osc::Action::CommandLine,
+		Action:super::OSC::Action::CommandLine,
 
 		Format:"OSC 633 ; E [; <CommandLine> [; <Nonce>]] ST",
 
 		LandFormat:"",
 
-		Nonce:super::Osc::Nonce::Optional,
+		Nonce:super::OSC::Nonce::Optional,
 
 		Handled:true,
 
 		Upstream:"vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:143-169",
 	},
-	super::Osc::Row {
-		Protocol:super::Osc::Protocol::VSCode,
+	super::OSC::Row {
+		Protocol:super::OSC::Protocol::VSCode,
 
 		Ps:633,
 
@@ -1723,20 +1723,20 @@ pub const OscRows:&[super::Osc::Row] = &[
 
 		Symbol:"VSCode_ContinuationStart",
 
-		Action:super::Osc::Action::ContinuationStart,
+		Action:super::OSC::Action::ContinuationStart,
 
 		Format:"OSC 633 ; F ST",
 
 		LandFormat:"",
 
-		Nonce:super::Osc::Nonce::None,
+		Nonce:super::OSC::Nonce::None,
 
 		Handled:false,
 
 		Upstream:"vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:171-178",
 	},
-	super::Osc::Row {
-		Protocol:super::Osc::Protocol::VSCode,
+	super::OSC::Row {
+		Protocol:super::OSC::Protocol::VSCode,
 
 		Ps:633,
 
@@ -1746,20 +1746,20 @@ pub const OscRows:&[super::Osc::Row] = &[
 
 		Symbol:"VSCode_ContinuationEnd",
 
-		Action:super::Osc::Action::ContinuationEnd,
+		Action:super::OSC::Action::ContinuationEnd,
 
 		Format:"OSC 633 ; G ST",
 
 		LandFormat:"",
 
-		Nonce:super::Osc::Nonce::None,
+		Nonce:super::OSC::Nonce::None,
 
 		Handled:false,
 
 		Upstream:"vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:180-187",
 	},
-	super::Osc::Row {
-		Protocol:super::Osc::Protocol::VSCode,
+	super::OSC::Row {
+		Protocol:super::OSC::Protocol::VSCode,
 
 		Ps:633,
 
@@ -1769,20 +1769,20 @@ pub const OscRows:&[super::Osc::Row] = &[
 
 		Symbol:"VSCode_RightPromptStart",
 
-		Action:super::Osc::Action::RightPromptStart,
+		Action:super::OSC::Action::RightPromptStart,
 
 		Format:"OSC 633 ; H ST",
 
 		LandFormat:"",
 
-		Nonce:super::Osc::Nonce::None,
+		Nonce:super::OSC::Nonce::None,
 
 		Handled:false,
 
 		Upstream:"vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:189-196",
 	},
-	super::Osc::Row {
-		Protocol:super::Osc::Protocol::VSCode,
+	super::OSC::Row {
+		Protocol:super::OSC::Protocol::VSCode,
 
 		Ps:633,
 
@@ -1792,20 +1792,20 @@ pub const OscRows:&[super::Osc::Row] = &[
 
 		Symbol:"VSCode_RightPromptEnd",
 
-		Action:super::Osc::Action::RightPromptEnd,
+		Action:super::OSC::Action::RightPromptEnd,
 
 		Format:"OSC 633 ; I ST",
 
 		LandFormat:"",
 
-		Nonce:super::Osc::Nonce::None,
+		Nonce:super::OSC::Nonce::None,
 
 		Handled:false,
 
 		Upstream:"vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:198-205",
 	},
-	super::Osc::Row {
-		Protocol:super::Osc::Protocol::VSCode,
+	super::OSC::Row {
+		Protocol:super::OSC::Protocol::VSCode,
 
 		Ps:633,
 
@@ -1815,20 +1815,20 @@ pub const OscRows:&[super::Osc::Row] = &[
 
 		Symbol:"VSCode_Property",
 
-		Action:super::Osc::Action::Property,
+		Action:super::OSC::Action::Property,
 
 		Format:"OSC 633 ; P ; <Property>=<Value> ST",
 
 		LandFormat:"OSC 633 ; P ; cwd=<path> ST",
 
-		Nonce:super::Osc::Nonce::None,
+		Nonce:super::OSC::Nonce::None,
 
 		Handled:true,
 
 		Upstream:"vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:207-227",
 	},
-	super::Osc::Row {
-		Protocol:super::Osc::Protocol::VSCode,
+	super::OSC::Row {
+		Protocol:super::OSC::Protocol::VSCode,
 
 		Ps:633,
 
@@ -1838,20 +1838,20 @@ pub const OscRows:&[super::Osc::Row] = &[
 
 		Symbol:"VSCode_SetMark",
 
-		Action:super::Osc::Action::SetMark,
+		Action:super::OSC::Action::SetMark,
 
 		Format:"OSC 633 ; SetMark [; Id=<string>] [; Hidden] ST",
 
 		LandFormat:"",
 
-		Nonce:super::Osc::Nonce::None,
+		Nonce:super::OSC::Nonce::None,
 
 		Handled:false,
 
 		Upstream:"vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:229-239",
 	},
-	super::Osc::Row {
-		Protocol:super::Osc::Protocol::VSCode,
+	super::OSC::Row {
+		Protocol:super::OSC::Protocol::VSCode,
 
 		Ps:633,
 
@@ -1861,20 +1861,20 @@ pub const OscRows:&[super::Osc::Row] = &[
 
 		Symbol:"VSCode_EnvironmentJSON",
 
-		Action:super::Osc::Action::EnvironmentJSON,
+		Action:super::OSC::Action::EnvironmentJSON,
 
 		Format:"OSC 633 ; EnvJson ; <Environment> ; <Nonce> ST",
 
 		LandFormat:"OSC 633 ; EnvJSON ; <Environment> ; <Nonce> ST",
 
-		Nonce:super::Osc::Nonce::Required,
+		Nonce:super::OSC::Nonce::Required,
 
 		Handled:true,
 
 		Upstream:"vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:241-253; Land Sky InstallProgressTerminalWorkSpace.ts:2406-2408 (EnvJSON compatibility)",
 	},
-	super::Osc::Row {
-		Protocol:super::Osc::Protocol::VSCode,
+	super::OSC::Row {
+		Protocol:super::OSC::Protocol::VSCode,
 
 		Ps:633,
 
@@ -1884,20 +1884,20 @@ pub const OscRows:&[super::Osc::Row] = &[
 
 		Symbol:"VSCode_EnvironmentDelete",
 
-		Action:super::Osc::Action::EnvironmentDelete,
+		Action:super::OSC::Action::EnvironmentDelete,
 
 		Format:"OSC 633 ; EnvSingleDelete ; <EnvironmentKey> ; <EnvironmentValue> [; <Nonce>] ST",
 
 		LandFormat:"",
 
-		Nonce:super::Osc::Nonce::Optional,
+		Nonce:super::OSC::Nonce::Optional,
 
 		Handled:false,
 
 		Upstream:"vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:255-265",
 	},
-	super::Osc::Row {
-		Protocol:super::Osc::Protocol::VSCode,
+	super::OSC::Row {
+		Protocol:super::OSC::Protocol::VSCode,
 
 		Ps:633,
 
@@ -1907,20 +1907,20 @@ pub const OscRows:&[super::Osc::Row] = &[
 
 		Symbol:"VSCode_EnvironmentStart",
 
-		Action:super::Osc::Action::EnvironmentStart,
+		Action:super::OSC::Action::EnvironmentStart,
 
 		Format:"OSC 633 ; EnvSingleStart ; <Clear> [; <Nonce>] ST",
 
 		LandFormat:"",
 
-		Nonce:super::Osc::Nonce::Optional,
+		Nonce:super::OSC::Nonce::Optional,
 
 		Handled:true,
 
 		Upstream:"vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:267-278",
 	},
-	super::Osc::Row {
-		Protocol:super::Osc::Protocol::VSCode,
+	super::OSC::Row {
+		Protocol:super::OSC::Protocol::VSCode,
 
 		Ps:633,
 
@@ -1930,20 +1930,20 @@ pub const OscRows:&[super::Osc::Row] = &[
 
 		Symbol:"VSCode_EnvironmentEntry",
 
-		Action:super::Osc::Action::EnvironmentEntry,
+		Action:super::OSC::Action::EnvironmentEntry,
 
 		Format:"OSC 633 ; EnvSingleEntry ; <EnvironmentKey> ; <EnvironmentValue> [; <Nonce>] ST",
 
 		LandFormat:"",
 
-		Nonce:super::Osc::Nonce::Optional,
+		Nonce:super::OSC::Nonce::Optional,
 
 		Handled:true,
 
 		Upstream:"vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:280-290",
 	},
-	super::Osc::Row {
-		Protocol:super::Osc::Protocol::VSCode,
+	super::OSC::Row {
+		Protocol:super::OSC::Protocol::VSCode,
 
 		Ps:633,
 
@@ -1953,20 +1953,20 @@ pub const OscRows:&[super::Osc::Row] = &[
 
 		Symbol:"VSCode_EnvironmentEnd",
 
-		Action:super::Osc::Action::EnvironmentEnd,
+		Action:super::OSC::Action::EnvironmentEnd,
 
 		Format:"OSC 633 ; EnvSingleEnd [; <Nonce>] ST",
 
 		LandFormat:"",
 
-		Nonce:super::Osc::Nonce::Optional,
+		Nonce:super::OSC::Nonce::Optional,
 
 		Handled:true,
 
 		Upstream:"vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:292-303",
 	},
-	super::Osc::Row {
-		Protocol:super::Osc::Protocol::ITerm,
+	super::OSC::Row {
+		Protocol:super::OSC::Protocol::ITerm,
 
 		Ps:1337,
 
@@ -1976,20 +1976,20 @@ pub const OscRows:&[super::Osc::Row] = &[
 
 		Symbol:"ITerm_SetMark",
 
-		Action:super::Osc::Action::SetMark,
+		Action:super::OSC::Action::SetMark,
 
 		Format:"OSC 1337 ; SetMark ST",
 
 		LandFormat:"",
 
-		Nonce:super::Osc::Nonce::None,
+		Nonce:super::OSC::Nonce::None,
 
 		Handled:false,
 
 		Upstream:"vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:309-315",
 	},
-	super::Osc::Row {
-		Protocol:super::Osc::Protocol::ITerm,
+	super::OSC::Row {
+		Protocol:super::OSC::Protocol::ITerm,
 
 		Ps:1337,
 
@@ -1999,20 +1999,20 @@ pub const OscRows:&[super::Osc::Row] = &[
 
 		Symbol:"ITerm_CurrentDirectory",
 
-		Action:super::Osc::Action::CurrentDirectory,
+		Action:super::OSC::Action::CurrentDirectory,
 
 		Format:"OSC 1337 ; CurrentDir=<Cwd> ST",
 
 		LandFormat:"",
 
-		Nonce:super::Osc::Nonce::None,
+		Nonce:super::OSC::Nonce::None,
 
 		Handled:false,
 
 		Upstream:"vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:317-322",
 	},
-	super::Osc::Row {
-		Protocol:super::Osc::Protocol::SetCWD,
+	super::OSC::Row {
+		Protocol:super::OSC::Protocol::SetCWD,
 
 		Ps:7,
 
@@ -2022,20 +2022,20 @@ pub const OscRows:&[super::Osc::Row] = &[
 
 		Symbol:"SetCWD",
 
-		Action:super::Osc::Action::CurrentDirectory,
+		Action:super::OSC::Action::CurrentDirectory,
 
 		Format:"OSC 7 ; scheme://cwd ST",
 
 		LandFormat:"",
 
-		Nonce:super::Osc::Nonce::None,
+		Nonce:super::OSC::Nonce::None,
 
 		Handled:false,
 
 		Upstream:"vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:717-730",
 	},
-	super::Osc::Row {
-		Protocol:super::Osc::Protocol::SetWindowsFriendlyCWD,
+	super::OSC::Row {
+		Protocol:super::OSC::Protocol::SetWindowsFriendlyCWD,
 
 		Ps:9,
 
@@ -2045,13 +2045,13 @@ pub const OscRows:&[super::Osc::Row] = &[
 
 		Symbol:"SetWindowsFriendlyCWD",
 
-		Action:super::Osc::Action::SetWindowsFriendlyCWD,
+		Action:super::OSC::Action::SetWindowsFriendlyCWD,
 
 		Format:"OSC 9 ; 9 ; <cwd> ST",
 
 		LandFormat:"",
 
-		Nonce:super::Osc::Nonce::None,
+		Nonce:super::OSC::Nonce::None,
 
 		Handled:false,
 
@@ -2060,13 +2060,13 @@ pub const OscRows:&[super::Osc::Row] = &[
 ];
 
 /// The PTY backends.
-pub const PtyRows:&[super::Pty::Row] = &[
-	super::Pty::Row {
+pub const PTYRows:&[super::PTY::Row] = &[
+	super::PTY::Row {
 		ID:"portable-pty",
 
 		Symbol:"PortablePTY",
 
-		Status:super::Pty::Status::Implemented,
+		Status:super::PTY::Status::Implemented,
 
 		Platforms:super::Platform::Enum::Any,
 
@@ -2076,12 +2076,12 @@ pub const PtyRows:&[super::Pty::Row] = &[
 
 		Upstream:"Land TerminalProvider/Contract/ImplTerminalProvider.rs:272-289",
 	},
-	super::Pty::Row {
+	super::PTY::Row {
 		ID:"node-pty",
 
 		Symbol:"NodePTY",
 
-		Status:super::Pty::Status::UpstreamOnly,
+		Status:super::PTY::Status::UpstreamOnly,
 
 		Platforms:super::Platform::Enum::Any,
 
@@ -2091,12 +2091,12 @@ pub const PtyRows:&[super::Pty::Row] = &[
 
 		Upstream:"vs/platform/terminal/node/terminalProcess.ts:23,322",
 	},
-	super::Pty::Row {
+	super::PTY::Row {
 		ID:"conpty",
 
 		Symbol:"ConPTY",
 
-		Status:super::Pty::Status::UpstreamOnly,
+		Status:super::PTY::Status::UpstreamOnly,
 
 		Platforms:super::Platform::Enum::Windows,
 
@@ -2106,12 +2106,12 @@ pub const PtyRows:&[super::Pty::Row] = &[
 
 		Upstream:"vs/platform/terminal/node/terminalProcess.ts:161-162",
 	},
-	super::Pty::Row {
+	super::PTY::Row {
 		ID:"winpty",
 
 		Symbol:"WinPTY",
 
-		Status:super::Pty::Status::Removed,
+		Status:super::PTY::Status::Removed,
 
 		Platforms:super::Platform::Enum::Windows,
 
@@ -2591,20 +2591,20 @@ pub fn EnvironmentOfSymbol(
 }
 
 /// Looks up an OSC row by `Ps` and either upstream or Land code.
-pub fn OscOf(Ps:u16, Code:&str) -> Option<&'static super::Osc::Row> {
-	OscRows.iter().find(|Each| {
+pub fn OSCOf(Ps:u16, Code:&str) -> Option<&'static super::OSC::Row> {
+	OSCRows.iter().find(|Each| {
 		Each.Ps == Ps && (Each.Code == Code || Each.LandCode == Code)
 	})
 }
 
 /// Looks up an OSC row by symbol.
-pub fn OscOfSymbol(Symbol:&str) -> Option<&'static super::Osc::Row> {
-	OscRows.iter().find(|Each| Each.Symbol == Symbol)
+pub fn OSCOfSymbol(Symbol:&str) -> Option<&'static super::OSC::Row> {
+	OSCRows.iter().find(|Each| Each.Symbol == Symbol)
 }
 
 /// Looks up a PTY backend row by id.
-pub fn PtyOfID(ID:&str) -> Option<&'static super::Pty::Row> {
-	PtyRows.iter().find(|Each| Each.ID == ID)
+pub fn PTYOfID(ID:&str) -> Option<&'static super::PTY::Row> {
+	PTYRows.iter().find(|Each| Each.ID == ID)
 }
 
 /// Looks up a persistence row by stable id.

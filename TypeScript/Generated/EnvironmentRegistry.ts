@@ -96,7 +96,7 @@ export const ReadLandRuntimeMaximumBlocking = (): number | undefined => ReadInte
 
 export const MAINTAIN_WORKERS = "MAINTAIN_WORKERS";
 
-/** MAINTAIN_WORKERS: Worker limit for Maintain and Rest rayon and tokio pools; zero, unset or invalid uses the machine default. */
+/** MAINTAIN_WORKERS: Worker cap for Maintain and Rest rayon and tokio pools; zero, unset or invalid uses memory-aware adaptive sizing. */
 export const ReadMaintainWorkers = (): number | undefined => ReadInteger(MAINTAIN_WORKERS);
 
 export const LAND_REACTOR_LANES_INTERACTIVE_CAPACITY = "LAND_REACTOR_LANES_INTERACTIVE_CAPACITY";
@@ -332,7 +332,7 @@ export const ReadVSCodeNLSConfiguration = (): string | undefined => ReadRaw(VSCO
 export const VSCODE_EXTHOST_IPC_HOOK = "VSCODE_EXTHOST_IPC_HOOK";
 
 /** VSCODE_EXTHOST_IPC_HOOK: VS Code extension host IPC hook path. */
-export const ReadVSCodeExtHostIPCHook = (): string | undefined => ReadRaw(VSCODE_EXTHOST_IPC_HOOK);
+export const ReadVSCodeExtensionHostIPCHook = (): string | undefined => ReadRaw(VSCODE_EXTHOST_IPC_HOOK);
 
 export const VSCODE_PARENT_PID = "VSCODE_PARENT_PID";
 

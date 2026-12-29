@@ -1170,6 +1170,104 @@ pub const COALESCING_POLICIES:&[CoalescingPolicy] = &[
 		MaxBytes:8388608,
 	},
 
+	CoalescingPolicy {
+		Channel:"sky://statusbar/create",
+
+		Mode:Coalescing::MergeByKey,
+
+		Capacity:4096,
+
+		WindowMilliseconds:8,
+
+		MaxItems:4096,
+
+		MaxBytes:8388608,
+	},
+
+	CoalescingPolicy {
+		Channel:"sky://statusbar/set-entry",
+
+		Mode:Coalescing::MergeByKey,
+
+		Capacity:4096,
+
+		WindowMilliseconds:8,
+
+		MaxItems:4096,
+
+		MaxBytes:8388608,
+	},
+
+	CoalescingPolicy {
+		Channel:"sky://statusbar/update",
+
+		Mode:Coalescing::MergeByKey,
+
+		Capacity:4096,
+
+		WindowMilliseconds:8,
+
+		MaxItems:4096,
+
+		MaxBytes:8388608,
+	},
+
+	CoalescingPolicy {
+		Channel:"sky://statusbar/dispose",
+
+		Mode:Coalescing::MergeByKey,
+
+		Capacity:4096,
+
+		WindowMilliseconds:8,
+
+		MaxItems:4096,
+
+		MaxBytes:8388608,
+	},
+
+	CoalescingPolicy {
+		Channel:"sky://statusbar/dispose-entry",
+
+		Mode:Coalescing::MergeByKey,
+
+		Capacity:4096,
+
+		WindowMilliseconds:8,
+
+		MaxItems:4096,
+
+		MaxBytes:8388608,
+	},
+
+	CoalescingPolicy {
+		Channel:"sky://statusbar/set-message",
+
+		Mode:Coalescing::MergeByKey,
+
+		Capacity:4096,
+
+		WindowMilliseconds:8,
+
+		MaxItems:4096,
+
+		MaxBytes:8388608,
+	},
+
+	CoalescingPolicy {
+		Channel:"sky://statusbar/dispose-message",
+
+		Mode:Coalescing::MergeByKey,
+
+		Capacity:4096,
+
+		WindowMilliseconds:8,
+
+		MaxItems:4096,
+
+		MaxBytes:8388608,
+	},
+
 ];
 
 /// Resolve one coalescable channel policy row.

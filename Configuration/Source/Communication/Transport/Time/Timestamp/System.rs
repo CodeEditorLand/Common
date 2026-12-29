@@ -2,10 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - `Struct::Now() -> Type` reads `SystemTime::now()` and converts it to
-//!   microseconds since the Unix epoch.
+//! - `Struct::Now() -> Type` reads `Hosted::Time::Now_Micros::Fn()` and
+//!   converts it to microseconds since the Unix epoch.
 //! - Refuses a pre-epoch clock error by returning `0` (mechanism:
-//!   `unwrap_or(0)`).
+//!   `Hosted::Time` clamps pre-epoch readings to `0`).
 //!
 //! ## Limits
 //!
@@ -17,7 +17,5 @@
 pub struct Struct;
 
 mod ImplTrait;
-
-use std::time::{SystemTime, UNIX_EPOCH};
 
 use crate::Transport::Timestamp::Generator;

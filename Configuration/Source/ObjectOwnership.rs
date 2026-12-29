@@ -11,7 +11,7 @@
 //!   symbols and DOM prefixes, unambiguous prefixes, every family present,
 //!   runtime registry rows complete, sample DOM handle round-trips).
 //! - `Find::Fn` / `Find::By_Slug`: row lookup by family or slug.
-//! - `Dom::{Key, Dom_ID, Parse_Dom_ID, Validate_Id, Validate_Dom_Handle}`:
+//! - `Dom::{Key, Dom_ID, Parse_Dom_ID, Validate_ID, Validate_Dom_Handle}`:
 //!   stable registry key and DOM handle helpers derived from a row.
 //! - `Render::{Rust, TypeScript}`: deterministic projections consumed by
 //!   `Maintain Codegen ObjectOwnership`; the generated files are
@@ -44,8 +44,8 @@ pub mod Family;
 #[path = "ObjectOwnership/Find.rs"]
 pub mod Find;
 
-#[path = "ObjectOwnership/IdShape.rs"]
-pub mod IdShape;
+#[path = "ObjectOwnership/IDShape.rs"]
+pub mod IDShape;
 
 #[path = "ObjectOwnership/OwnerRole.rs"]
 pub mod OwnerRole;

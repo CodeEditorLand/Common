@@ -29,12 +29,12 @@ import { ObjectOwnershipRegistry } from "../TypeScript/Function/ObjectOwnershipR
 
 import {
 	AuditObjectOwnershipDomHandles,
-	ObjectOwnershipDomId,
+	ObjectOwnershipDomID,
 	ObjectOwnershipKey,
 	ObjectOwnershipRowOf,
 	ObjectOwnershipRows,
-	ParseObjectOwnershipDomId,
-	ValidateObjectOwnershipDomId,
+	ParseObjectOwnershipDomID,
+	ValidateObjectOwnershipDomID,
 } from "../TypeScript/Generated/ObjectOwnership.js";
 
 describe("ObjectOwnership contract", () => {
@@ -61,22 +61,22 @@ describe("ObjectOwnership contract", () => {
 	});
 
 	it("round-trips DOM handles and enforces numeric handle shape", () => {
-		expect(ObjectOwnershipDomId("scm-provider", "0")).toBe("scm0");
+		expect(ObjectOwnershipDomID("scm-provider", "0")).toBe("scm0");
 
-		expect(ParseObjectOwnershipDomId("scm-provider", "scm0")).toBe("0");
+		expect(ParseObjectOwnershipDomID("scm-provider", "scm0")).toBe("0");
 
 		expect(
-			ParseObjectOwnershipDomId("scm-provider", "status.foo"),
+			ParseObjectOwnershipDomID("scm-provider", "status.foo"),
 		).toBeUndefined();
 
-		expect(ObjectOwnershipDomId("scm-provider", "abc")).toBeUndefined();
+		expect(ObjectOwnershipDomID("scm-provider", "abc")).toBeUndefined();
 
 		expect(
-			ValidateObjectOwnershipDomId("terminal", "12", "terminal-12"),
+			ValidateObjectOwnershipDomID("terminal", "12", "terminal-12"),
 		).toBe(true);
 
 		expect(
-			ValidateObjectOwnershipDomId("terminal", "12", "terminal-13"),
+			ValidateObjectOwnershipDomID("terminal", "12", "terminal-13"),
 		).toBe(false);
 
 		expect(ObjectOwnershipKey("command", "workbench.action.save")).toBe(

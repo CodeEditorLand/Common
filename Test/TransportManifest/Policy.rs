@@ -154,12 +154,19 @@ fn Fn() {
 
 	assert!(ResolveField(Carrier::Stdio, FieldRole::Correlation).is_none());
 
-	assert_eq!(COALESCING_POLICIES.len(), 3);
+	assert_eq!(COALESCING_POLICIES.len(), 10);
 
 	for Channel in [
 		"sky://decorations/changed",
 		"sky://diagnostics/changed",
 		"sky://configuration/changed",
+		"sky://statusbar/create",
+		"sky://statusbar/set-entry",
+		"sky://statusbar/update",
+		"sky://statusbar/dispose",
+		"sky://statusbar/dispose-entry",
+		"sky://statusbar/set-message",
+		"sky://statusbar/dispose-message",
 	] {
 		let Row = ResolveCoalescing(Channel).expect("coalescing row");
 

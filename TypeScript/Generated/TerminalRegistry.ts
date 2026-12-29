@@ -220,14 +220,14 @@ export const TerminalEnvironmentRows: readonly TerminalEnvironmentRow[] = [
 	{ Key: "LAND_SHELL_INTEGRATION", Symbol: "LandShellIntegrationGate", Value: "0", Kind: "Gate", Layer: "ShellIntegration", Platform: "Any", Implemented: true, Upstream: "Land Terminal/Computation/Compute.rs:9-16 (LAND_SHELL_INTEGRATION=0 disables injection)" },
 ];
 
-export type TerminalOscProtocol =
+export type TerminalOSCProtocol =
 	| "FinalTerm"
 	| "VSCode"
 	| "ITerm"
 	| "SetCWD"
 	| "SetWindowsFriendlyCWD";
 
-export type TerminalOscAction =
+export type TerminalOSCAction =
 	| "PromptStart"
 	| "CommandStart"
 	| "CommandExecuted"
@@ -247,10 +247,10 @@ export type TerminalOscAction =
 	| "CurrentDirectory"
 	| "SetWindowsFriendlyCWD";
 
-export type TerminalOscNonce = "None" | "Optional" | "Required";
+export type TerminalOSCNonce = "None" | "Optional" | "Required";
 
-export interface TerminalOscRow {
-	readonly Protocol: TerminalOscProtocol;
+export interface TerminalOSCRow {
+	readonly Protocol: TerminalOSCProtocol;
 
 	readonly Ps: number;
 
@@ -260,20 +260,20 @@ export interface TerminalOscRow {
 
 	readonly Symbol: string;
 
-	readonly Action: TerminalOscAction;
+	readonly Action: TerminalOSCAction;
 
 	readonly Format: string;
 
 	readonly LandFormat: string;
 
-	readonly Nonce: TerminalOscNonce;
+	readonly Nonce: TerminalOSCNonce;
 
 	readonly Handled: boolean;
 
 	readonly Upstream: string;
 }
 
-export const TerminalOscRows: readonly TerminalOscRow[] = [
+export const TerminalOSCRows: readonly TerminalOSCRow[] = [
 	{ Protocol: "FinalTerm", Ps: 133, Code: "A", LandCode: "A", Symbol: "FinalTerm_PromptStart", Action: "PromptStart", Format: "OSC 133 ; A ST", LandFormat: "", Nonce: "None", Handled: false, Upstream: "vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:60-66" },
 	{ Protocol: "FinalTerm", Ps: 133, Code: "B", LandCode: "B", Symbol: "FinalTerm_CommandStart", Action: "CommandStart", Format: "OSC 133 ; B ST", LandFormat: "", Nonce: "None", Handled: false, Upstream: "vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:68-73" },
 	{ Protocol: "FinalTerm", Ps: 133, Code: "C", LandCode: "C", Symbol: "FinalTerm_CommandExecuted", Action: "CommandExecuted", Format: "OSC 133 ; C ST", LandFormat: "", Nonce: "None", Handled: false, Upstream: "vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:75-80" },
@@ -300,14 +300,14 @@ export const TerminalOscRows: readonly TerminalOscRow[] = [
 	{ Protocol: "SetWindowsFriendlyCWD", Ps: 9, Code: "9", LandCode: "9", Symbol: "SetWindowsFriendlyCWD", Action: "SetWindowsFriendlyCWD", Format: "OSC 9 ; 9 ; <cwd> ST", LandFormat: "", Nonce: "None", Handled: false, Upstream: "vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:704" },
 ];
 
-export type TerminalPtyStatus = "Implemented" | "UpstreamOnly" | "Removed";
+export type TerminalPTYStatus = "Implemented" | "UpstreamOnly" | "Removed";
 
-export interface TerminalPtyBackendRow {
+export interface TerminalPTYBackendRow {
 	readonly ID: string;
 
 	readonly Symbol: string;
 
-	readonly Status: TerminalPtyStatus;
+	readonly Status: TerminalPTYStatus;
 
 	readonly Platforms: TerminalPlatform;
 
@@ -318,7 +318,7 @@ export interface TerminalPtyBackendRow {
 	readonly Upstream: string;
 }
 
-export const TerminalPtyBackends: readonly TerminalPtyBackendRow[] = [
+export const TerminalPTYBackends: readonly TerminalPTYBackendRow[] = [
 	{ ID: "portable-pty", Symbol: "PortablePTY", Status: "Implemented", Platforms: "Any", Owner: "Mountain/TerminalProvider::CreateTerminal", Spawn: "portable_pty::NativePtySystem::openpty + CommandBuilder::spawn_command", Upstream: "Land TerminalProvider/Contract/ImplTerminalProvider.rs:272-289" },
 	{ ID: "node-pty", Symbol: "NodePTY", Status: "UpstreamOnly", Platforms: "Any", Owner: "VS Code ptyHost (vs/platform/terminal/node/terminalProcess.ts)", Spawn: "node-pty spawn(executable, args, options)", Upstream: "vs/platform/terminal/node/terminalProcess.ts:23,322" },
 	{ ID: "conpty", Symbol: "ConPTY", Status: "UpstreamOnly", Platforms: "Windows", Owner: "node-pty Windows backend", Spawn: "node-pty useConpty (Windows build >= 18309)", Upstream: "vs/platform/terminal/node/terminalProcess.ts:161-162" },
@@ -447,34 +447,34 @@ export const FindTerminalEnvironmentRow = (
 ): TerminalEnvironmentRow | undefined =>
 	TerminalEnvironmentRows.find((Each) => Each.Symbol === Symbol);
 
-export const FindTerminalOscRow = (
+export const FindTerminalOSCRow = (
 	Ps: number,
 	Code: string,
-): TerminalOscRow | undefined =>
-	TerminalOscRows.find(
+): TerminalOSCRow | undefined =>
+	TerminalOSCRows.find(
 		(Each) =>
 			Each.Ps === Ps && (Each.Code === Code || Each.LandCode === Code),
 	);
 
-export const FindTerminalPtyBackend = (
+export const FindTerminalPTYBackend = (
 	ID: string,
-): TerminalPtyBackendRow | undefined =>
-	TerminalPtyBackends.find((Each) => Each.ID === ID);
+): TerminalPTYBackendRow | undefined =>
+	TerminalPTYBackends.find((Each) => Each.ID === ID);
 
 export const FindTerminalPersistenceRow = (
 	ID: string,
 ): TerminalPersistenceRow | undefined =>
 	TerminalPersistenceRows.find((Each) => Each.ID === ID);
 
-export const TerminalOscPrefix = "\x1b]";
+export const TerminalOSCPrefix = "\x1b]";
 
-export const TerminalOscBell = "\x07";
+export const TerminalOSCBell = "\x07";
 
-export const TerminalOscVSCodePs = 633;
+export const TerminalOSCVSCodePs = 633;
 
-export const TerminalOscVSCodePrefix = "\x1b]633;";
+export const TerminalOSCVSCodePrefix = "\x1b]633;";
 
-export const TerminalOscVSCodeCodes = {
+export const TerminalOSCVSCodeCodes = {
 	PromptStart: "A",
 	CommandStart: "B",
 	CommandExecuted: "C",

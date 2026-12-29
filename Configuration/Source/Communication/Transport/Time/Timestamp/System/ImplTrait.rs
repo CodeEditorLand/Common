@@ -6,7 +6,5 @@ impl Generator::Trait for Struct {
 	}
 }
 
-use std::time::{SystemTime, UNIX_EPOCH};
-
 use crate::Transport::Timestamp::Generator;
 use super::Struct;

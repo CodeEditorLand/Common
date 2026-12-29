@@ -2,8 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - `Struct::New(Configuration)`, `IsClosed()`, `RecordSuccess()` and
-//!   `RecordFailure()` track consecutive failures for one transport.
+//! - `Struct::New(Configuration)` / `With_Clock(Configuration, Clock)`,
+//!   `IsClosed()`, `RecordSuccess()` and `RecordFailure()` track consecutive
+//!   failures for one transport; the open and half-open instants are monotonic
+//!   uptime readings from the injected `Hosted::Time::Clock`.
 //! - `MUST` open the circuit once `FailureCount >=
 //!   Configuration.FailureThreshold` (mechanism: comparison in
 //!   `RecordFailure`); opening records the time in `OpenedAt`.
@@ -20,14 +22,17 @@
 //! ## Limits
 //!
 //! - Does not execute requests or decide retries; it only records outcomes.
-//! - The half-open check uses `Instant::elapsed` at call time; there is no
-//!   background timer.
+//! - The half-open check reads the injected clock's uptime at call time; there
+//!   is no background timer.
 
 /// A circuit breaker wrapping one transport.
-#[derive(Debug, Clone)]
+#[derive(Clone)]
 pub struct Struct {
 	/// Breaker thresholds.
 	Configuration:Configuration::Struct,
+
+	/// Injected monotonic clock for the open timeout.
+	Clock:Arc<dyn Hosted::Time::Clock>,
 
 	/// Consecutive failures since the last recorded success.
 	FailureCount:u32,
@@ -35,8 +40,8 @@ pub struct Struct {
 	/// Whether the circuit is currently open.
 	IsOpen:bool,
 
-	/// When the circuit last opened (for `ResetTimeout`).
-	OpenedAt:Option<std::time::Instant>,
+	/// Uptime when the circuit last opened (for `ResetTimeout`).
+	OpenedAt:Option<std::time::Duration>,
 
 	/// Successful probes recorded since the circuit became half-open.
 	HalfOpenSuccesses:u32,
@@ -59,3 +64,18 @@ mod RecordSuccess;
 
 /// Records a failed request, potentially opening the circuit.
 mod RecordFailure;
+
+use std::sync::Arc;
+
+impl std::fmt::Debug for Struct {
+	fn fmt(&self, Formatter:&mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+		Formatter
+			.debug_struct("Struct")
+			.field("Configuration", &self.Configuration)
+			.field("FailureCount", &self.FailureCount)
+			.field("IsOpen", &self.IsOpen)
+			.field("OpenedAt", &self.OpenedAt)
+			.field("HalfOpenSuccesses", &self.HalfOpenSuccesses)
+			.finish()
+	}
+}

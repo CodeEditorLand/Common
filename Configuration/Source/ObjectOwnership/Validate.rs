@@ -23,7 +23,7 @@ use super::{
 	Disposal::Enum as Disposal,
 	Dom,
 	Family::Enum as Family,
-	IdShape::Enum as IdShape,
+	IDShape::Enum as IDShape,
 	OwnerRole::Enum as OwnerRole,
 	Registration::Enum as Registration,
 	Row::Row,
@@ -106,13 +106,13 @@ pub fn Table(Rows:&[Row]) -> Result<(), String> {
 			}
 		}
 
-		let Sample = match Row.Id_Shape {
-			IdShape::NumericHandle => "0",
+		let Sample = match Row.ID_Shape {
+			IDShape::NumericHandle => "0",
 
-			IdShape::StableIdentifier | IdShape::Mixed => "sample-id",
+			IDShape::StableIdentifier | IDShape::Mixed => "sample-id",
 		};
 
-		if !Dom::Validate_Id(Row, Sample) {
+		if !Dom::Validate_ID(Row, Sample) {
 			return Err(format!(
 				"family {} refuses its own sample id `{Sample}`",
 				Row.Family.As_Str()

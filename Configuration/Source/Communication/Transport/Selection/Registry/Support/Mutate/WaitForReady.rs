@@ -9,20 +9,20 @@ impl Struct {
 
 		Timeout:Duration,
 	) -> Result<(), Error::Struct> {
-		let Start = Instant::now();
+		let Clock = Hosted::Time::System_Clock::New();
+
+		let Start = Clock.Uptime();
 
 		let Transport = self.Get(Name).ok_or_else(|| {
 			Error::Struct::NotFound(format!("Transport '{}' not found", Name))
 		})?;
-
-		use tokio::time::Instant;
 
 		loop {
 			if Transport.IsConnected() {
 				return Ok(());
 			}
 
-			if Start.elapsed() >= Timeout {
+			if Clock.Uptime().saturating_sub(Start) >= Timeout {
 				return Err(Error::Struct::Timeout(
 					"Transport did not become ready within timeout",
 				));

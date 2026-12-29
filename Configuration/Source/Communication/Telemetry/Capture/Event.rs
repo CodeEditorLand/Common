@@ -50,7 +50,7 @@ pub fn Typed(
 		return;
 	}
 
-	let Name = Event.Id();
+	let Name = Event.ID();
 
 	if Name.contains('{') {
 		return;

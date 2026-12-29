@@ -17,7 +17,7 @@ export type ObjectOwnershipFamily =
 	| "debug"
 	| "language-provider";
 
-export type ObjectOwnershipIdShape =
+export type ObjectOwnershipIDShape =
 	| "StableIdentifier"
 	| "NumericHandle"
 	| "Mixed";
@@ -49,7 +49,7 @@ export interface ObjectOwnershipRow {
 
 	readonly Symbol: string;
 
-	readonly IdShape: ObjectOwnershipIdShape;
+	readonly IDShape: ObjectOwnershipIDShape;
 
 	readonly Registration: ObjectOwnershipRegistration;
 
@@ -69,14 +69,14 @@ export interface ObjectOwnershipRow {
 }
 
 export const ObjectOwnershipRows: readonly ObjectOwnershipRow[] = [
-	{ Family: "status-item", Symbol: "StatusItem", IdShape: "StableIdentifier", Registration: "Upsert", Disposal: "Explicit", OwnerRole: "Extension", Authority: "Mountain/StatusBarProvider + Sky/InstallStatusbar (stock renderer owns native entries)", RuntimeRegistries: [{ Path: "Element/Mountain/Configuration/Source/ApplicationState/State/FeatureState/Diagnostics/Markers.rs", Symbol: "ActiveStatusBarItems", Role: "authoritative status bar entry map declaration" }, { Path: "Element/Mountain/Configuration/Source/Environment/Interface/StatusBarProvider/EntryManagement/SetStatusBarEntryImpl.rs", Symbol: "ActiveStatusBarItems", Role: "status bar entry upsert path" }, { Path: "Element/Sky/Source/Function/Sky/Bridge/InstallStatusbar.ts", Symbol: "MessageAccessors", Role: "transient status message accessor mirror" }], DomPrefix: "status.", DomAttribute: "id", Docs: "Status bar entry id and transient status message id; extension entries upsert by id, transient messages are owned by Mountain/Vine." },
-	{ Family: "scm-provider", Symbol: "SCMProvider", IdShape: "NumericHandle", Registration: "Exclusive", Disposal: "SessionScope", OwnerRole: "StockRenderer", Authority: "Stock renderer MainThreadSCM + git extension provider", RuntimeRegistries: [{ Path: "Element/Cocoon/Source/Protocol/Generated/MainThreadProtocol.ts", Symbol: "MainThreadSCMShape", Role: "stock renderer SCM ownership rows" }, { Path: "Element/Mountain/Test/App/FunctionalSmoke.mjs", Symbol: "orphanDomScmHandles", Role: "SCM DOM handle orphan audit probe" }], DomPrefix: "scm", DomAttribute: "id", Docs: "SCM provider handle rendered as scm<handle>; stock MainThreadSCM owns providers, Mountain keeps only native git data side effects." },
-	{ Family: "command", Symbol: "Command", IdShape: "StableIdentifier", Registration: "Exclusive", Disposal: "OwnerScope", OwnerRole: "Extension", Authority: "Common/Rest ContributionRegistry + Mountain Command/Registry", RuntimeRegistries: [{ Path: "Element/Mountain/Configuration/Generated/Rest/Commands.rs", Symbol: "pub const ALL", Role: "generated full command catalogue" }, { Path: "Element/Rest/Configuration/Generated/ContributionRegistry.rs", Symbol: "CONTRIBUTION_COMMANDS", Role: "generated runtime command gateway rows" }, { Path: "Element/Mountain/Configuration/Source/Command/Registry.rs", Symbol: "Contribution_Command_Of", Role: "runtime command gateway lookup" }, { Path: "Element/Mountain/Configuration/Source/Command/Bootstrap/Registration/RegisterNativeCommands.rs", Symbol: "RouteHandlers", Role: "native command registration path" }], DomPrefix: "command.", DomAttribute: "data-command-id", Docs: "Command id from generated contribution rows plus native and extension registrations; duplicate ids are refused by the ledger and the command-id uniqueness gate." },
-	{ Family: "webview", Symbol: "Webview", IdShape: "StableIdentifier", Registration: "Exclusive", Disposal: "Explicit", OwnerRole: "Extension", Authority: "Mountain/WebviewProvider + WebviewState", RuntimeRegistries: [{ Path: "Element/Mountain/Configuration/Source/ApplicationState/State/FeatureState/Surface/Webviews/WebviewState.rs", Symbol: "ActiveWebviews", Role: "webview state map keyed by webview handle" }, { Path: "Element/Mountain/Configuration/Source/Environment/Interface/WebviewProvider/Contract/ImplWebviewProvider.rs", Symbol: "Webviews.Contains", Role: "webview handle existence check" }], DomPrefix: "webview-", DomAttribute: "id", Docs: "Webview panel or view handle; one owner per handle, disposed with the panel." },
-	{ Family: "terminal", Symbol: "Terminal", IdShape: "NumericHandle", Registration: "Exclusive", Disposal: "Explicit", OwnerRole: "Extension", Authority: "Mountain/TerminalProvider + Terminals TerminalState", RuntimeRegistries: [{ Path: "Element/Mountain/Configuration/Source/ApplicationState/State/FeatureState/Surface/Terminals.rs", Symbol: "ActiveTerminals", Role: "terminal state map keyed by terminal id" }, { Path: "Element/Mountain/Configuration/Source/Environment/Runtime/TerminalProvider/Contract/ImplTerminalProvider.rs", Symbol: "TerminalState", Role: "terminal provider lifecycle owner" }], DomPrefix: "terminal-", DomAttribute: "id", Docs: "Terminal instance id minted by TerminalState.GetNextTerminalIdentifier; one owner per instance, disposed on exit." },
-	{ Family: "test", Symbol: "Test", IdShape: "Mixed", Registration: "Exclusive", Disposal: "Explicit", OwnerRole: "Extension", Authority: "Mountain/TestProvider + MainThread.Testing", RuntimeRegistries: [{ Path: "Element/Mountain/Configuration/Source/Environment/Runtime/TestProvider/Contract/ImplTesting.rs", Symbol: "TestFollowupProviders", Role: "test followup provider handles" }, { Path: "Element/Mountain/Configuration/Source/Environment/Runtime/TestProvider.rs", Symbol: "CreateTestRun", Role: "test run handle minting" }, { Path: "Element/Mountain/Configuration/Source/ApplicationState/State/FeatureState/Runtime/MainThreadFeatures/Testing/TestingState.rs", Symbol: "NextRunID", Role: "test run id counter and run registry" }, { Path: "Element/Mountain/Configuration/Source/ApplicationState/State/FeatureState/Runtime/MainThreadFeatures/Features/ServiceState.rs", Symbol: "TestFollowupProviders", Role: "shared test followup provider registry" }], DomPrefix: "test-", DomAttribute: "id", Docs: "Test controller id, test-run-<N> run handle and followup provider handle; one owner per controller and run." },
-	{ Family: "debug", Symbol: "Debug", IdShape: "Mixed", Registration: "Exclusive", Disposal: "Explicit", OwnerRole: "Extension", Authority: "Mountain/DebugState + DebugProvider", RuntimeRegistries: [{ Path: "Element/Mountain/Configuration/Source/ApplicationState/State/FeatureState/Runtime/Debug/DebugState.rs", Symbol: "DebugAdapterHandles", Role: "debug session, adapter handle and breakpoint state maps" }, { Path: "Element/Mountain/Configuration/Source/ApplicationState/State/FeatureState/Runtime/Debug/DebugState/RegisterDebugConfigurationProvider.rs", Symbol: "ProviderHandle", Role: "debug configuration provider handle registration" }], DomPrefix: "debug-", DomAttribute: "id", Docs: "Debug session id, adapter handle, configuration provider handle and breakpoint id; one owner per session and provider handle." },
-	{ Family: "language-provider", Symbol: "LanguageProvider", IdShape: "NumericHandle", Registration: "Exclusive", Disposal: "OwnerScope", OwnerRole: "Extension", Authority: "Mountain/ExtensionState ProviderRegistration + LanguageFeatureProvider", RuntimeRegistries: [{ Path: "Element/Mountain/Configuration/Source/ApplicationState/State/ExtensionState/ProviderRegistration.rs", Symbol: "LanguageProviders", Role: "language provider state map keyed by u32 handle" }, { Path: "Element/Mountain/Configuration/Source/ApplicationState/State/ExtensionState/ProviderRegistration/RegisterProvider.rs", Symbol: "RegisterProvider", Role: "language provider registration path" }, { Path: "Element/Mountain/Configuration/Source/Environment/Language/LanguageFeatureProvider/Registration/RegisterProvider.rs", Symbol: "RegisterProvider", Role: "language feature provider registration path" }], DomPrefix: "language-", DomAttribute: "id", Docs: "Language provider handle minted by ExtensionRegistry.GetNextProviderHandle and stored in ProviderRegistration; unregister or extension deactivation disposes the handle." },
+	{ Family: "status-item", Symbol: "StatusItem", IDShape: "StableIdentifier", Registration: "Upsert", Disposal: "Explicit", OwnerRole: "Extension", Authority: "Mountain/StatusBarProvider + Sky/InstallStatusbar (stock renderer owns native entries)", RuntimeRegistries: [{ Path: "Element/Mountain/Configuration/Source/ApplicationState/State/FeatureState/Diagnostics/Markers.rs", Symbol: "ActiveStatusBarItems", Role: "authoritative status bar entry map declaration" }, { Path: "Element/Mountain/Configuration/Source/Environment/Interface/StatusBarProvider/EntryManagement/SetStatusBarEntryImpl.rs", Symbol: "ActiveStatusBarItems", Role: "status bar entry upsert path" }, { Path: "Element/Sky/Source/Function/Sky/Bridge/InstallStatusbar.ts", Symbol: "MessageAccessors", Role: "transient status message accessor mirror" }], DomPrefix: "status.", DomAttribute: "id", Docs: "Status bar entry id and transient status message id; extension entries upsert by id, transient messages are owned by Mountain/Vine." },
+	{ Family: "scm-provider", Symbol: "SCMProvider", IDShape: "NumericHandle", Registration: "Exclusive", Disposal: "SessionScope", OwnerRole: "StockRenderer", Authority: "Stock renderer MainThreadSCM + git extension provider", RuntimeRegistries: [{ Path: "Element/Cocoon/Source/Protocol/Generated/MainThreadProtocol.ts", Symbol: "MainThreadSCMShape", Role: "stock renderer SCM ownership rows" }, { Path: "Element/Mountain/Test/App/FunctionalSmoke.mjs", Symbol: "orphanDomScmHandles", Role: "SCM DOM handle orphan audit probe" }], DomPrefix: "scm", DomAttribute: "id", Docs: "SCM provider handle rendered as scm<handle>; stock MainThreadSCM owns providers, Mountain keeps only native git data side effects." },
+	{ Family: "command", Symbol: "Command", IDShape: "StableIdentifier", Registration: "Exclusive", Disposal: "OwnerScope", OwnerRole: "Extension", Authority: "Common/Rest ContributionRegistry + Mountain Command/Registry", RuntimeRegistries: [{ Path: "Element/Mountain/Configuration/Generated/Rest/Commands.rs", Symbol: "pub const ALL", Role: "generated full command catalogue" }, { Path: "Element/Rest/Configuration/Generated/ContributionRegistry.rs", Symbol: "CONTRIBUTION_COMMANDS", Role: "generated runtime command gateway rows" }, { Path: "Element/Mountain/Configuration/Source/Command/Registry.rs", Symbol: "Contribution_Command_Of", Role: "runtime command gateway lookup" }, { Path: "Element/Mountain/Configuration/Source/Command/Bootstrap/Registration/RegisterNativeCommands.rs", Symbol: "RouteHandlers", Role: "native command registration path" }], DomPrefix: "command.", DomAttribute: "data-command-id", Docs: "Command id from generated contribution rows plus native and extension registrations; duplicate ids are refused by the ledger and the command-id uniqueness gate." },
+	{ Family: "webview", Symbol: "Webview", IDShape: "StableIdentifier", Registration: "Exclusive", Disposal: "Explicit", OwnerRole: "Extension", Authority: "Mountain/WebviewProvider + WebviewState", RuntimeRegistries: [{ Path: "Element/Mountain/Configuration/Source/ApplicationState/State/FeatureState/Surface/Webviews/WebviewState.rs", Symbol: "ActiveWebviews", Role: "webview state map keyed by webview handle" }, { Path: "Element/Mountain/Configuration/Source/Environment/Interface/WebviewProvider/Contract/ImplWebviewProvider.rs", Symbol: "Webviews.Contains", Role: "webview handle existence check" }], DomPrefix: "webview-", DomAttribute: "id", Docs: "Webview panel or view handle; one owner per handle, disposed with the panel." },
+	{ Family: "terminal", Symbol: "Terminal", IDShape: "NumericHandle", Registration: "Exclusive", Disposal: "Explicit", OwnerRole: "Extension", Authority: "Mountain/TerminalProvider + Terminals TerminalState", RuntimeRegistries: [{ Path: "Element/Mountain/Configuration/Source/ApplicationState/State/FeatureState/Surface/Terminals.rs", Symbol: "ActiveTerminals", Role: "terminal state map keyed by terminal id" }, { Path: "Element/Mountain/Configuration/Source/Environment/Runtime/TerminalProvider/Contract/ImplTerminalProvider.rs", Symbol: "TerminalState", Role: "terminal provider lifecycle owner" }], DomPrefix: "terminal-", DomAttribute: "id", Docs: "Terminal instance id minted by TerminalState.GetNextTerminalIdentifier; one owner per instance, disposed on exit." },
+	{ Family: "test", Symbol: "Test", IDShape: "Mixed", Registration: "Exclusive", Disposal: "Explicit", OwnerRole: "Extension", Authority: "Mountain/TestProvider + MainThread.Testing", RuntimeRegistries: [{ Path: "Element/Mountain/Configuration/Source/Environment/Runtime/TestProvider/Contract/ImplTesting.rs", Symbol: "TestFollowupProviders", Role: "test followup provider handles" }, { Path: "Element/Mountain/Configuration/Source/Environment/Runtime/TestProvider.rs", Symbol: "CreateTestRun", Role: "test run handle minting" }, { Path: "Element/Mountain/Configuration/Source/ApplicationState/State/FeatureState/Runtime/MainThreadFeatures/Testing/TestingState.rs", Symbol: "NextRunID", Role: "test run id counter and run registry" }, { Path: "Element/Mountain/Configuration/Source/ApplicationState/State/FeatureState/Runtime/MainThreadFeatures/Features/ServiceState.rs", Symbol: "TestFollowupProviders", Role: "shared test followup provider registry" }], DomPrefix: "test-", DomAttribute: "id", Docs: "Test controller id, test-run-<N> run handle and followup provider handle; one owner per controller and run." },
+	{ Family: "debug", Symbol: "Debug", IDShape: "Mixed", Registration: "Exclusive", Disposal: "Explicit", OwnerRole: "Extension", Authority: "Mountain/DebugState + DebugProvider", RuntimeRegistries: [{ Path: "Element/Mountain/Configuration/Source/ApplicationState/State/FeatureState/Runtime/Debug/DebugState.rs", Symbol: "DebugAdapterHandles", Role: "debug session, adapter handle and breakpoint state maps" }, { Path: "Element/Mountain/Configuration/Source/ApplicationState/State/FeatureState/Runtime/Debug/DebugState/RegisterDebugConfigurationProvider.rs", Symbol: "ProviderHandle", Role: "debug configuration provider handle registration" }], DomPrefix: "debug-", DomAttribute: "id", Docs: "Debug session id, adapter handle, configuration provider handle and breakpoint id; one owner per session and provider handle." },
+	{ Family: "language-provider", Symbol: "LanguageProvider", IDShape: "NumericHandle", Registration: "Exclusive", Disposal: "OwnerScope", OwnerRole: "Extension", Authority: "Mountain/ExtensionState ProviderRegistration + LanguageFeatureProvider", RuntimeRegistries: [{ Path: "Element/Mountain/Configuration/Source/ApplicationState/State/ExtensionState/ProviderRegistration.rs", Symbol: "LanguageProviders", Role: "language provider state map keyed by u32 handle" }, { Path: "Element/Mountain/Configuration/Source/ApplicationState/State/ExtensionState/ProviderRegistration/RegisterProvider.rs", Symbol: "RegisterProvider", Role: "language provider registration path" }, { Path: "Element/Mountain/Configuration/Source/Environment/Language/LanguageFeatureProvider/Registration/RegisterProvider.rs", Symbol: "RegisterProvider", Role: "language feature provider registration path" }], DomPrefix: "language-", DomAttribute: "id", Docs: "Language provider handle minted by ExtensionRegistry.GetNextProviderHandle and stored in ProviderRegistration; unregister or extension deactivation disposes the handle." },
 ];
 
 export const ObjectOwnershipRowOf = (
@@ -86,53 +86,53 @@ export const ObjectOwnershipRowOf = (
 
 export const ObjectOwnershipKey = (
 	Family: ObjectOwnershipFamily,
-	Id: string,
-): string => `${Family}:${Id}`;
+	ID: string,
+): string => `${Family}:${ID}`;
 
-export const ObjectOwnershipIdValid = (
+export const ObjectOwnershipIDValid = (
 	Family: ObjectOwnershipFamily,
-	Id: string,
+	ID: string,
 ): boolean => {
 	const Row = ObjectOwnershipRowOf(Family);
 
-	if (!Row || Id.length === 0) return false;
+	if (!Row || ID.length === 0) return false;
 
-	if (/[\s\/\\]/.test(Id) || /[\u0000-\u001f\u007f]/.test(Id)) return false;
+	if (/[\s\/\\]/.test(ID) || /[\u0000-\u001f\u007f]/.test(ID)) return false;
 
-	if (Row.IdShape === "NumericHandle") return /^[0-9]+$/.test(Id);
+	if (Row.IDShape === "NumericHandle") return /^[0-9]+$/.test(ID);
 
 	return true;
 };
 
-export const ObjectOwnershipDomId = (
+export const ObjectOwnershipDomID = (
 	Family: ObjectOwnershipFamily,
-	Id: string,
+	ID: string,
 ): string | undefined => {
 	const Row = ObjectOwnershipRowOf(Family);
 
-	if (!Row || !ObjectOwnershipIdValid(Family, Id)) return undefined;
+	if (!Row || !ObjectOwnershipIDValid(Family, ID)) return undefined;
 
-	return `${Row.DomPrefix}${Id}`;
+	return `${Row.DomPrefix}${ID}`;
 };
 
-export const ParseObjectOwnershipDomId = (
+export const ParseObjectOwnershipDomID = (
 	Family: ObjectOwnershipFamily,
-	DomId: string,
+	DomID: string,
 ): string | undefined => {
 	const Row = ObjectOwnershipRowOf(Family);
 
-	if (!Row || !DomId.startsWith(Row.DomPrefix)) return undefined;
+	if (!Row || !DomID.startsWith(Row.DomPrefix)) return undefined;
 
-	const Id = DomId.slice(Row.DomPrefix.length);
+	const ID = DomID.slice(Row.DomPrefix.length);
 
-	return ObjectOwnershipIdValid(Family, Id) ? Id : undefined;
+	return ObjectOwnershipIDValid(Family, ID) ? ID : undefined;
 };
 
-export const ValidateObjectOwnershipDomId = (
+export const ValidateObjectOwnershipDomID = (
 	Family: ObjectOwnershipFamily,
-	Id: string,
-	DomId: string,
-): boolean => ObjectOwnershipDomId(Family, Id) === DomId;
+	ID: string,
+	DomID: string,
+): boolean => ObjectOwnershipDomID(Family, ID) === DomID;
 
 export interface ObjectOwnershipDomAudit {
 	readonly Orphans: readonly string[];

@@ -3,7 +3,7 @@
 //! ## Contract
 //!
 //! - `Row`: the complete static contract for one object family: `Family`,
-//!   `Symbol`, `Id_Shape`, `Registration`, `Disposal`, `Owner_Role`,
+//!   `Symbol`, `ID_Shape`, `Registration`, `Disposal`, `Owner_Role`,
 //!   `Authority`, `Runtime_Registries`, `Dom_Prefix`, `Dom_Attribute` and
 //!   `Docs`.
 //! - `Runtime_Registry`: one runtime registry that holds the family's objects:
@@ -11,7 +11,7 @@
 //!   and the `Role` the registry plays (state map, generated catalogue, DOM
 //!   mirror or audit probe). The generator and validator refuse a row whose
 //!   runtime registry path or symbol is absent.
-//! - `Dom_Prefix` is the prefix of the family's DOM handle (`<Dom_Prefix><Id>`)
+//! - `Dom_Prefix` is the prefix of the family's DOM handle (`<Dom_Prefix><ID>`)
 //!   and `Dom_Attribute` names the attribute or selector convention that
 //!   carries it.
 //!
@@ -22,7 +22,7 @@
 use super::{
 	Disposal::Enum as Disposal,
 	Family::Enum as Family,
-	IdShape::Enum as IdShape,
+	IDShape::Enum as IDShape,
 	OwnerRole::Enum as OwnerRole,
 	Registration::Enum as Registration,
 };
@@ -49,8 +49,8 @@ pub struct Row {
 	/// Generated Rust and TypeScript constant name.
 	pub Symbol:&'static str,
 
-	/// Id/handle shape of the family.
-	pub Id_Shape:IdShape,
+	/// ID/handle shape of the family.
+	pub ID_Shape:IDShape,
 
 	/// How the family accepts a registration.
 	pub Registration:Registration,
@@ -67,7 +67,7 @@ pub struct Row {
 	/// Runtime registries that hold the family's objects.
 	pub Runtime_Registries:&'static [Runtime_Registry],
 
-	/// Prefix of the family's DOM handle (`<Dom_Prefix><Id>`).
+	/// Prefix of the family's DOM handle (`<Dom_Prefix><ID>`).
 	pub Dom_Prefix:&'static str,
 
 	/// Attribute or selector convention carrying the DOM handle.

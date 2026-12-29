@@ -28,7 +28,7 @@
 use super::{
 	Disposal::Enum as Disposal,
 	Family::Enum as Family,
-	IdShape::Enum as IdShape,
+	IDShape::Enum as IDShape,
 	OwnerRole::Enum as OwnerRole,
 	Registration::Enum as Registration,
 	Row::{Row, Runtime_Registry},
@@ -219,7 +219,7 @@ pub const Rows:&[Row] = &[
 
 		Symbol:"StatusItem",
 
-		Id_Shape:IdShape::StableIdentifier,
+		ID_Shape:IDShape::StableIdentifier,
 
 		Registration:Registration::Upsert,
 
@@ -242,7 +242,7 @@ pub const Rows:&[Row] = &[
 
 		Symbol:"SCMProvider",
 
-		Id_Shape:IdShape::NumericHandle,
+		ID_Shape:IDShape::NumericHandle,
 
 		Registration:Registration::Exclusive,
 
@@ -265,7 +265,7 @@ pub const Rows:&[Row] = &[
 
 		Symbol:"Command",
 
-		Id_Shape:IdShape::StableIdentifier,
+		ID_Shape:IDShape::StableIdentifier,
 
 		Registration:Registration::Exclusive,
 
@@ -288,7 +288,7 @@ pub const Rows:&[Row] = &[
 
 		Symbol:"Webview",
 
-		Id_Shape:IdShape::StableIdentifier,
+		ID_Shape:IDShape::StableIdentifier,
 
 		Registration:Registration::Exclusive,
 
@@ -311,7 +311,7 @@ pub const Rows:&[Row] = &[
 
 		Symbol:"Terminal",
 
-		Id_Shape:IdShape::NumericHandle,
+		ID_Shape:IDShape::NumericHandle,
 
 		Registration:Registration::Exclusive,
 
@@ -334,7 +334,7 @@ pub const Rows:&[Row] = &[
 
 		Symbol:"Test",
 
-		Id_Shape:IdShape::Mixed,
+		ID_Shape:IDShape::Mixed,
 
 		Registration:Registration::Exclusive,
 
@@ -357,7 +357,7 @@ pub const Rows:&[Row] = &[
 
 		Symbol:"Debug",
 
-		Id_Shape:IdShape::Mixed,
+		ID_Shape:IDShape::Mixed,
 
 		Registration:Registration::Exclusive,
 
@@ -380,7 +380,7 @@ pub const Rows:&[Row] = &[
 
 		Symbol:"LanguageProvider",
 
-		Id_Shape:IdShape::NumericHandle,
+		ID_Shape:IDShape::NumericHandle,
 
 		Registration:Registration::Exclusive,
 

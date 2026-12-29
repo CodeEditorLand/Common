@@ -10,8 +10,9 @@
  *   backpressure and coalescing policy.
  * - `ENVELOPE_FIELDS` carries the Tauri, WebSocket, gRPC and IPC wire field
  *   names; opaque carriers declare none.
- * - `COALESCING_POLICIES` carries the three bounded renderer channels with
- *   the shared merge window and flush ceilings.
+ * - `COALESCING_POLICIES` carries the ten bounded renderer channels
+ *   (decorations, diagnostics, configuration and the seven status-bar
+ *   mutations) with the shared merge window and flush ceilings.
  * - `CHANNEL_POLICIES` carries every channel wire once and `ResolveChannel`
  *   resolves the Tauri IPC policy.
  * - The limit constants keep the authored framing, queue and coalescing
@@ -149,7 +150,7 @@ describe("TransportPolicy", () => {
 	});
 
 	it("carries the coalescable renderer channels", () => {
-		expect(COALESCING_POLICIES).toHaveLength(3);
+		expect(COALESCING_POLICIES).toHaveLength(10);
 
 		for (const Channel of [
 			"sky://decorations/changed",
@@ -157,6 +158,20 @@ describe("TransportPolicy", () => {
 			"sky://diagnostics/changed",
 
 			"sky://configuration/changed",
+
+			"sky://statusbar/create",
+
+			"sky://statusbar/set-entry",
+
+			"sky://statusbar/update",
+
+			"sky://statusbar/dispose",
+
+			"sky://statusbar/dispose-entry",
+
+			"sky://statusbar/set-message",
+
+			"sky://statusbar/dispose-message",
 		]) {
 			const Row = ResolveCoalescing(Channel);
 

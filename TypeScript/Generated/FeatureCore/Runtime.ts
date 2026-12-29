@@ -5,7 +5,11 @@
 //
 // One typed runtime capability API projected from the canonical FeatureCore
 // graph. Rust mirror: Element/Mountain/Configuration/Generated/FeatureCore/Manifest.rs
-// (`Generated_FeatureCore::Runtime`).
+// (`Generated_FeatureCore::Runtime`). The capability/tier vocabulary lives in
+// the compact `Capability.ts` module and is re-exported here so existing imports
+// keep working; constant-only consumers import `Capability.js` directly.
+
+import { IsCapabilityName } from "./Capability.js";
 
 export const FeatureCoreSchema = "land.feature-core/1";
 export const FeatureCoreVersion = "feature-core/3";
@@ -182,196 +186,10 @@ export const FeatureNames: readonly FeatureName[] = [
 	"rpm"
 ];
 
-/** Capability names declared by the canonical registry. */
-export const CapabilityName = {
-	RemoteProcedureCall: "RemoteProcedureCall",
-	HTTPProxy: "HTTPProxy",
-	Logger: "Logger",
-	FileSystem: "FileSystem",
-	FindFiles: "FindFiles",
-	Glob: "Glob",
-	FileWatcher: "FileWatcher",
-	SchemeAssets: "SchemeAssets",
-	Configuration: "Configuration",
-	Diagnostics: "Diagnostics",
-	Clipboard: "Clipboard",
-	OpenExternal: "OpenExternal",
-	DocumentMirror: "DocumentMirror",
-	ExtensionActivation: "ExtensionActivation",
-	ExtensionScan: "ExtensionScan",
-	ModuleCache: "ModuleCache",
-	Telemetry: "Telemetry",
-	IPC: "IPC",
-	Terminal: "Terminal",
-	SCM: "SCM",
-	Debug: "Debug",
-	LanguageFeatures: "LanguageFeatures",
-	Search: "Search",
-	OutputChannel: "OutputChannel",
-	NativeHost: "NativeHost",
-	TreeView: "TreeView",
-	Storage: "Storage",
-	Model: "Model",
-	Tasks: "Tasks",
-	Auth: "Auth",
-	Encryption: "Encryption",
-	ExtensionHost: "ExtensionHost",
-	WebSocket: "WebSocket"
-} as const;
-
-export type CapabilityName = (typeof CapabilityName)[keyof typeof CapabilityName];
-
-export const CapabilityNames: readonly CapabilityName[] = [
-	"RemoteProcedureCall",
-	"HTTPProxy",
-	"Logger",
-	"FileSystem",
-	"FindFiles",
-	"Glob",
-	"FileWatcher",
-	"SchemeAssets",
-	"Configuration",
-	"Diagnostics",
-	"Clipboard",
-	"OpenExternal",
-	"DocumentMirror",
-	"ExtensionActivation",
-	"ExtensionScan",
-	"ModuleCache",
-	"Telemetry",
-	"IPC",
-	"Terminal",
-	"SCM",
-	"Debug",
-	"LanguageFeatures",
-	"Search",
-	"OutputChannel",
-	"NativeHost",
-	"TreeView",
-	"Storage",
-	"Model",
-	"Tasks",
-	"Auth",
-	"Encryption",
-	"ExtensionHost",
-	"WebSocket"
-];
-
-/** Capability domain, default and allowed values (registry order). */
-export const CapabilityDomain: Readonly<Record<CapabilityName, string>> = {
-	RemoteProcedureCall: "Transport",
-	HTTPProxy: "Transport",
-	Logger: "Diagnostics",
-	FileSystem: "Host",
-	FindFiles: "Workbench",
-	Glob: "Workbench",
-	FileWatcher: "Host",
-	SchemeAssets: "Host",
-	Configuration: "Workbench",
-	Diagnostics: "Workbench",
-	Clipboard: "Host",
-	OpenExternal: "Host",
-	DocumentMirror: "Workbench",
-	ExtensionActivation: "ExtensionHost",
-	ExtensionScan: "ExtensionHost",
-	ModuleCache: "ExtensionHost",
-	Telemetry: "Diagnostics",
-	IPC: "Transport",
-	Terminal: "Host",
-	SCM: "Host",
-	Debug: "Host",
-	LanguageFeatures: "Workbench",
-	Search: "Workbench",
-	OutputChannel: "Workbench",
-	NativeHost: "Host",
-	TreeView: "Workbench",
-	Storage: "Host",
-	Model: "Workbench",
-	Tasks: "Host",
-	Auth: "Host",
-	Encryption: "Host",
-	ExtensionHost: "ExtensionHost",
-	WebSocket: "Transport"
-};
-
-export const CapabilityDefault: Readonly<Record<CapabilityName, string>> = {
-	RemoteProcedureCall: "gRPC",
-	HTTPProxy: "HandRolled",
-	Logger: "Standard",
-	FileSystem: "Layer2",
-	FindFiles: "Layer3",
-	Glob: "JavaScript",
-	FileWatcher: "Layer4",
-	SchemeAssets: "Embedded",
-	Configuration: "Cache",
-	Diagnostics: "Full",
-	Clipboard: "Layer3",
-	OpenExternal: "Layer3",
-	DocumentMirror: "Full",
-	ExtensionActivation: "Parallel8",
-	ExtensionScan: "Sequential",
-	ModuleCache: "Simple",
-	Telemetry: "Synchronous",
-	IPC: "Mountain",
-	Terminal: "Mountain",
-	SCM: "Mountain",
-	Debug: "Mountain",
-	LanguageFeatures: "Mountain",
-	Search: "Mountain",
-	OutputChannel: "Mountain",
-	NativeHost: "Mountain",
-	TreeView: "Mountain",
-	Storage: "Mountain",
-	Model: "Mountain",
-	Tasks: "Node",
-	Auth: "Node",
-	Encryption: "Mountain",
-	ExtensionHost: "Process",
-	WebSocket: "Disabled"
-};
-
-export const CapabilityValues: Readonly<Record<CapabilityName, readonly string[]>> = {
-	RemoteProcedureCall: ["gRPC", "SharedMemory"],
-	HTTPProxy: ["HandRolled", "Hyper"],
-	Logger: ["Standard", "Ring"],
-	FileSystem: ["Layer2", "Layer3", "Layer4"],
-	FindFiles: ["Layer3", "Layer4"],
-	Glob: ["JavaScript", "Native"],
-	FileWatcher: ["Stub", "Layer4"],
-	SchemeAssets: ["Embedded", "FileSystem", "Hybrid"],
-	Configuration: ["Cache", "Eager"],
-	Diagnostics: ["Full", "Delta"],
-	Clipboard: ["Layer3", "Layer4", "Layer5"],
-	OpenExternal: ["Layer3", "Layer4"],
-	DocumentMirror: ["Full", "Lazy"],
-	ExtensionActivation: ["Sequential", "Parallel4", "Parallel8", "Parallel16"],
-	ExtensionScan: ["Sequential", "Parallel"],
-	ModuleCache: ["Off", "Simple", "Shared"],
-	Telemetry: ["Synchronous", "Batched", "Off"],
-	IPC: ["Mountain", "NodeDeferred", "Node"],
-	Terminal: ["Mountain", "Node"],
-	SCM: ["Mountain", "Node"],
-	Debug: ["Mountain", "Node"],
-	LanguageFeatures: ["Mountain", "Node"],
-	Search: ["Mountain", "Node"],
-	OutputChannel: ["Mountain", "Node"],
-	NativeHost: ["Mountain", "Node"],
-	TreeView: ["Mountain", "Node"],
-	Storage: ["Mountain", "Node"],
-	Model: ["Mountain", "Node"],
-	Tasks: ["Mountain", "Node", "WebSocket"],
-	Auth: ["Mountain", "Node", "WebSocket"],
-	Encryption: ["Mountain", "Node"],
-	ExtensionHost: ["Process", "Disabled"],
-	WebSocket: ["Disabled", "Mountain", "Mist"]
-};
+export * from "./Capability.js";
 
 export function IsFeatureName(Value: string): Value is FeatureName {
 	return (FeatureNames as readonly string[]).includes(Value);
-}
-
-export function IsCapabilityName(Value: string): Value is CapabilityName {
-	return (CapabilityNames as readonly string[]).includes(Value);
 }
 
 /** Typed shell/workbench/extension-host/transport kind of one profile. */
@@ -1301,22 +1119,6 @@ export function CapabilityValue(Profile: string, Capability: string): string | u
 	const Values = ProfileCapabilities[Profile];
 	if (Values === undefined) return undefined;
 	return Values[Capability];
-}
-
-/** Default value of one declared capability; unknown capability names return `undefined`. */
-export function CapabilityDefaultOf(Capability: string): string | undefined {
-	return IsCapabilityName(Capability) ? CapabilityDefault[Capability] : undefined;
-}
-
-/** Allowed values of one declared capability; unknown capability names return `undefined`. */
-export function CapabilityValuesOf(Capability: string): readonly string[] | undefined {
-	return IsCapabilityName(Capability) ? CapabilityValues[Capability] : undefined;
-}
-
-/** Whether a value is allowed for one declared capability; unknown capability names accept nothing. */
-export function CapabilityAccepts(Capability: string, Value: string): boolean {
-	const Allowed = CapabilityValuesOf(Capability);
-	return Allowed !== undefined && Allowed.includes(Value);
 }
 
 /** Whether one generated profile enables the registry feature `Feature`; unknown names return `false`. */

@@ -3,7 +3,7 @@
  *
  * ## Contract
  *
- * - One ordered ownership ledger keyed by the generated `<Family>:<Id>` key:
+ * - One ordered ownership ledger keyed by the generated `<Family>:<ID>` key:
  *   one owner per object, exclusive `Register`, same-owner `Upsert`/`Update`,
  *   owner-only `Dispose`, owner-scope `DisposeOwner`, unique DOM handle
  *   association through `AttachDom`/`DetachDom`, and `AuditDom` reporting
@@ -24,7 +24,7 @@
  */
 
 import {
-	ObjectOwnershipIdValid,
+	ObjectOwnershipIDValid,
 	ObjectOwnershipKey,
 	ObjectOwnershipRowOf,
 	type ObjectOwnershipFamily,
@@ -36,7 +36,7 @@ import { ErrorCode } from "./ErrorTaxonomy.js";
 export type ObjectOwnershipEntry<Value = unknown> = {
 	readonly Family: ObjectOwnershipFamily;
 
-	readonly Id: string;
+	readonly ID: string;
 
 	readonly Key: string;
 
@@ -67,7 +67,7 @@ export type ObjectOwnershipRejection =
 
 			readonly Family: string;
 
-			readonly Id: string;
+			readonly ID: string;
 
 			readonly ExistingOwner: string;
 
@@ -80,7 +80,7 @@ export type ObjectOwnershipRejection =
 
 			readonly Family: string;
 
-			readonly Id: string;
+			readonly ID: string;
 
 			readonly ExistingOwner: string;
 
@@ -93,7 +93,7 @@ export type ObjectOwnershipRejection =
 
 			readonly Family: string;
 
-			readonly Id: string;
+			readonly ID: string;
 	  }
 	| {
 			readonly Code: typeof ErrorCode.ProviderRegistration;
@@ -113,7 +113,7 @@ export type ObjectOwnershipRejection =
 
 			readonly Family: string;
 
-			readonly Id: string;
+			readonly ID: string;
 	  }
 	| {
 			readonly Code: typeof ErrorCode.InvalidArgument;
@@ -181,15 +181,15 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 	Register(
 		Family: ObjectOwnershipFamily,
 
-		Id: string,
+		ID: string,
 
 		Owner: string,
 
 		Value: Value,
 	): ObjectOwnershipOutcome<ObjectOwnershipReceipt> {
-		const Key = ObjectOwnershipKey(Family, Id);
+		const Key = ObjectOwnershipKey(Family, ID);
 
-		if (!ObjectOwnershipIdValid(Family, Id)) {
+		if (!ObjectOwnershipIDValid(Family, ID)) {
 			return {
 				Ok: false,
 
@@ -198,7 +198,7 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 
 					Family,
 
-					Id,
+					ID,
 
 					Kind: "InvalidKey",
 				},
@@ -240,7 +240,7 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 
 					Family,
 
-					Id,
+					ID,
 
 					Kind: "Duplicate",
 				},
@@ -254,7 +254,7 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 
 			Family,
 
-			Id,
+			ID,
 
 			Key,
 
@@ -280,15 +280,15 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 	Upsert(
 		Family: ObjectOwnershipFamily,
 
-		Id: string,
+		ID: string,
 
 		Owner: string,
 
 		Value: Value,
 	): ObjectOwnershipOutcome<ObjectOwnershipReceipt> {
-		const Key = ObjectOwnershipKey(Family, Id);
+		const Key = ObjectOwnershipKey(Family, ID);
 
-		if (!ObjectOwnershipIdValid(Family, Id)) {
+		if (!ObjectOwnershipIDValid(Family, ID)) {
 			return {
 				Ok: false,
 
@@ -297,7 +297,7 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 
 					Family,
 
-					Id,
+					ID,
 
 					Kind: "InvalidKey",
 				},
@@ -340,7 +340,7 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 
 						Family,
 
-						Id,
+						ID,
 
 						Kind: "Duplicate",
 					},
@@ -362,20 +362,20 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 			};
 		}
 
-		return this.Register(Family, Id, Owner, Value);
+		return this.Register(Family, ID, Owner, Value);
 	}
 
 	/** Replaces the value of an object owned by `Owner`. */
 	Update(
 		Family: ObjectOwnershipFamily,
 
-		Id: string,
+		ID: string,
 
 		Owner: string,
 
 		Value: Value,
 	): ObjectOwnershipOutcome<ObjectOwnershipReceipt> {
-		const Key = ObjectOwnershipKey(Family, Id);
+		const Key = ObjectOwnershipKey(Family, ID);
 
 		const Existing = this.Items.get(Key);
 
@@ -388,7 +388,7 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 
 					Family,
 
-					Id,
+					ID,
 
 					Kind: "Unknown",
 				},
@@ -408,7 +408,7 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 
 					Family,
 
-					Id,
+					ID,
 
 					Kind: "NotOwner",
 				},
@@ -430,11 +430,11 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 	Dispose(
 		Family: ObjectOwnershipFamily,
 
-		Id: string,
+		ID: string,
 
 		Owner: string,
 	): ObjectOwnershipOutcome<ObjectOwnershipEntry<Value>> {
-		const Key = ObjectOwnershipKey(Family, Id);
+		const Key = ObjectOwnershipKey(Family, ID);
 
 		const Existing = this.Items.get(Key);
 
@@ -447,7 +447,7 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 
 					Family,
 
-					Id,
+					ID,
 
 					Kind: "Unknown",
 				},
@@ -467,7 +467,7 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 
 					Family,
 
-					Id,
+					ID,
 
 					Kind: "NotOwner",
 				},
@@ -533,13 +533,13 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 	AttachDom(
 		Family: ObjectOwnershipFamily,
 
-		Id: string,
+		ID: string,
 
 		Owner: string,
 
 		Handle: string,
 	): ObjectOwnershipOutcome<true> {
-		const Key = ObjectOwnershipKey(Family, Id);
+		const Key = ObjectOwnershipKey(Family, ID);
 
 		const Existing = this.Items.get(Key);
 
@@ -552,7 +552,7 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 
 					Family,
 
-					Id,
+					ID,
 
 					Kind: "Unknown",
 				},
@@ -572,7 +572,7 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 
 					Family,
 
-					Id,
+					ID,
 
 					Kind: "NotOwner",
 				},
@@ -628,11 +628,11 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 	DetachDom(
 		Family: ObjectOwnershipFamily,
 
-		Id: string,
+		ID: string,
 
 		Owner: string,
 	): ObjectOwnershipOutcome<string | undefined> {
-		const Key = ObjectOwnershipKey(Family, Id);
+		const Key = ObjectOwnershipKey(Family, ID);
 
 		const Existing = this.Items.get(Key);
 
@@ -645,7 +645,7 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 
 					Family,
 
-					Id,
+					ID,
 
 					Kind: "Unknown",
 				},
@@ -665,7 +665,7 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 
 					Family,
 
-					Id,
+					ID,
 
 					Kind: "NotOwner",
 				},
@@ -685,24 +685,24 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 	Get(
 		Family: ObjectOwnershipFamily,
 
-		Id: string,
+		ID: string,
 	): ObjectOwnershipEntry<Value> | undefined {
-		return this.Items.get(ObjectOwnershipKey(Family, Id));
+		return this.Items.get(ObjectOwnershipKey(Family, ID));
 	}
 
 	/** Reports whether an object is registered under the family/id key. */
-	Contains(Family: ObjectOwnershipFamily, Id: string): boolean {
-		return this.Items.has(ObjectOwnershipKey(Family, Id));
+	Contains(Family: ObjectOwnershipFamily, ID: string): boolean {
+		return this.Items.has(ObjectOwnershipKey(Family, ID));
 	}
 
 	/** Returns the owner of the object under the family/id key. */
-	OwnerOf(Family: ObjectOwnershipFamily, Id: string): string | undefined {
-		return this.Items.get(ObjectOwnershipKey(Family, Id))?.Owner;
+	OwnerOf(Family: ObjectOwnershipFamily, ID: string): string | undefined {
+		return this.Items.get(ObjectOwnershipKey(Family, ID))?.Owner;
 	}
 
 	/** Returns the DOM handle associated with the object. */
-	DomHandleOf(Family: ObjectOwnershipFamily, Id: string): string | undefined {
-		return this.Items.get(ObjectOwnershipKey(Family, Id))?.DomHandle;
+	DomHandleOf(Family: ObjectOwnershipFamily, ID: string): string | undefined {
+		return this.Items.get(ObjectOwnershipKey(Family, ID))?.DomHandle;
 	}
 
 	/** Returns every registered object in ascending key order. */

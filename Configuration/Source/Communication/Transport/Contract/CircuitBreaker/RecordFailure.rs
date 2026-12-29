@@ -8,7 +8,7 @@ impl super::Struct {
 			if self.InHalfOpen() {
 				self.HalfOpenSuccesses = 0;
 
-				self.OpenedAt = Some(std::time::Instant::now());
+				self.OpenedAt = Some(self.Clock.Uptime());
 			}
 
 			return;
@@ -19,7 +19,7 @@ impl super::Struct {
 		if self.FailureCount >= self.Configuration.FailureThreshold {
 			self.IsOpen = true;
 
-			self.OpenedAt = Some(std::time::Instant::now());
+			self.OpenedAt = Some(self.Clock.Uptime());
 
 			self.HalfOpenSuccesses = 0;
 		}

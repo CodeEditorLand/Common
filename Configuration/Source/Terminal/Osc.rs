@@ -1,4 +1,4 @@
-//! # Common::Terminal::Osc: one terminal OSC handler row
+//! # Common::Terminal::OSC: one terminal OSC handler row
 //!
 //! ## Contract
 //!
@@ -35,7 +35,7 @@ pub struct Row {
 	/// `EnvJson` -> `EnvJSON`).
 	pub LandCode:&'static str,
 
-	/// Generated Rust constant suffix (`Osc_<Symbol>`).
+	/// Generated Rust constant suffix (`OSC_<Symbol>`).
 	pub Symbol:&'static str,
 
 	/// Semantic action.

@@ -16,7 +16,4 @@ pub fn Fn() -> String {
 	super::Resolve::Fn(&Env)
 }
 
-use std::{
-	collections::HashMap,
-	time::{SystemTime, UNIX_EPOCH},
-};
+use std::collections::HashMap;

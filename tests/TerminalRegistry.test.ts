@@ -6,12 +6,12 @@
  * ## Contract
  *
  * - `TerminalShells`, `TerminalProfiles`, `TerminalDefaultSteps`,
- *   `TerminalEnvironmentRows`, `TerminalOscRows`, `TerminalPtyBackends` and
+ *   `TerminalEnvironmentRows`, `TerminalOSCRows`, `TerminalPTYBackends` and
  *   `TerminalPersistenceRows` carry the pinned upstream facts and Land behavior
  *   with unique ids and symbols.
  * - `TerminalShellTypeValues` keeps the 15 vanilla `extHostTypes`
  *   `TerminalShellType` entries Cocoon consumes.
- * - `FindTerminalOscRow(633, "EnvJson")` and `FindTerminalOscRow(633, "EnvJSON")`
+ * - `FindTerminalOSCRow(633, "EnvJson")` and `FindTerminalOSCRow(633, "EnvJSON")`
  *   resolve the same compatibility row; the Land parser code stays `EnvJSON`.
  * - `TerminalDefaultStepsFor` returns the ordered non-fallback steps and
  *   `TerminalFallbackFor` returns the platform fallback.
@@ -28,25 +28,25 @@ import { describe, expect, it } from "vitest";
 
 import {
 	FindTerminalEnvironmentRow,
-	FindTerminalOscRow,
+	FindTerminalOSCRow,
 	FindTerminalPersistenceRow,
 	FindTerminalProfile,
-	FindTerminalPtyBackend,
+	FindTerminalPTYBackend,
 	FindTerminalShell,
 	FindTerminalShellByID,
 	ResolveTerminalPlatform,
 	TerminalDefaultStepsFor,
 	TerminalEnvironmentRows,
 	TerminalFallbackFor,
-	TerminalOscBell,
-	TerminalOscPrefix,
-	TerminalOscRows,
-	TerminalOscVSCodeCodes,
-	TerminalOscVSCodePrefix,
+	TerminalOSCBell,
+	TerminalOSCPrefix,
+	TerminalOSCRows,
+	TerminalOSCVSCodeCodes,
+	TerminalOSCVSCodePrefix,
 	TerminalPersistenceRows,
 	TerminalPlatformMatches,
 	TerminalProfiles,
-	TerminalPtyBackends,
+	TerminalPTYBackends,
 	TerminalShells,
 	TerminalShellTypeValues,
 } from "../TypeScript/Generated/TerminalRegistry.js";
@@ -63,9 +63,9 @@ describe("generated terminal registry", () => {
 
 		expect(TerminalEnvironmentRows).toHaveLength(18);
 
-		expect(TerminalOscRows).toHaveLength(24);
+		expect(TerminalOSCRows).toHaveLength(24);
 
-		expect(TerminalPtyBackends).toHaveLength(4);
+		expect(TerminalPTYBackends).toHaveLength(4);
 
 		expect(TerminalPersistenceRows).toHaveLength(18);
 
@@ -75,7 +75,7 @@ describe("generated terminal registry", () => {
 			21,
 		);
 
-		expect(new Set(TerminalOscRows.map((Each) => Each.Symbol)).size).toBe(
+		expect(new Set(TerminalOSCRows.map((Each) => Each.Symbol)).size).toBe(
 			24,
 		);
 
@@ -123,9 +123,9 @@ describe("generated terminal registry", () => {
 	});
 
 	it("keeps EnvJson and EnvJSON on the same compatibility row", () => {
-		const Upstream = FindTerminalOscRow(633, "EnvJson");
+		const Upstream = FindTerminalOSCRow(633, "EnvJson");
 
-		const Land = FindTerminalOscRow(633, "EnvJSON");
+		const Land = FindTerminalOSCRow(633, "EnvJSON");
 
 		expect(Upstream?.Symbol).toBe("VSCode_EnvironmentJSON");
 
@@ -137,17 +137,17 @@ describe("generated terminal registry", () => {
 
 		expect(Upstream?.Handled).toBe(true);
 
-		expect(FindTerminalOscRow(133, "A")?.Handled).toBe(false);
+		expect(FindTerminalOSCRow(133, "A")?.Handled).toBe(false);
 
-		expect(FindTerminalOscRow(633, "P")?.LandFormat).toContain("cwd=");
+		expect(FindTerminalOSCRow(633, "P")?.LandFormat).toContain("cwd=");
 
-		expect(TerminalOscVSCodeCodes.EnvironmentJSON).toBe("EnvJSON");
+		expect(TerminalOSCVSCodeCodes.EnvironmentJSON).toBe("EnvJSON");
 
-		expect(TerminalOscPrefix).toBe("\x1b]");
+		expect(TerminalOSCPrefix).toBe("\x1b]");
 
-		expect(TerminalOscBell).toBe("\x07");
+		expect(TerminalOSCBell).toBe("\x07");
 
-		expect(TerminalOscVSCodePrefix).toBe("\x1b]633;");
+		expect(TerminalOSCVSCodePrefix).toBe("\x1b]633;");
 	});
 
 	it("returns ordered default steps and platform fallbacks", () => {
@@ -181,13 +181,13 @@ describe("generated terminal registry", () => {
 			"VSCODE_NONCE",
 		);
 
-		expect(FindTerminalPtyBackend("portable-pty")?.Status).toBe(
+		expect(FindTerminalPTYBackend("portable-pty")?.Status).toBe(
 			"Implemented",
 		);
 
-		expect(FindTerminalPtyBackend("node-pty")?.Status).toBe("UpstreamOnly");
+		expect(FindTerminalPTYBackend("node-pty")?.Status).toBe("UpstreamOnly");
 
-		expect(FindTerminalPtyBackend("winpty")?.Status).toBe("Removed");
+		expect(FindTerminalPTYBackend("winpty")?.Status).toBe("Removed");
 
 		expect(FindTerminalPersistenceRow("DefaultProfile")?.Key).toBe(
 			"terminal.integrated.defaultProfile",

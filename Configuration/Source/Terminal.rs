@@ -2,13 +2,13 @@
 //!
 //! ## Contract
 //!
-//! - `Shell`, `Profile`, `DefaultStep`, `Environment`, `Osc`, `Pty` and
+//! - `Shell`, `Profile`, `DefaultStep`, `Environment`, `OSC`, `PTY` and
 //!   `Persistence` declare the terminal facts Land consumes from the pinned
 //!   upstream VS Code sources
 //!   (`Dependency/Microsoft/Dependency/Editor/src/vs/...`) and from Land's own
 //!   terminal behavior. Every row cites its upstream file and line range.
 //! - `Table::ShellRows`, `ProfileRows`, `DefaultStepRows`, `EnvironmentRows`,
-//!   `OscRows`, `PtyRows` and `PersistenceRows` are the only declarations of
+//!   `OSCRows`, `PTYRows` and `PersistenceRows` are the only declarations of
 //!   shell families, profile names, platform-default resolution order, terminal
 //!   environment keys, OSC 633/133/1337/7/9 handlers, PTY backends and terminal
 //!   persistence keys. `Validate::Table` refuses duplicates, unknown
@@ -67,8 +67,8 @@ pub mod DefaultStep;
 #[path = "Terminal/Environment.rs"]
 pub mod Environment;
 
-#[path = "Terminal/Osc.rs"]
-pub mod Osc;
+#[path = "Terminal/OSC.rs"]
+pub mod OSC;
 
 #[path = "Terminal/Persistence.rs"]
 pub mod Persistence;
@@ -79,8 +79,8 @@ pub mod Platform;
 #[path = "Terminal/Profile.rs"]
 pub mod Profile;
 
-#[path = "Terminal/Pty.rs"]
-pub mod Pty;
+#[path = "Terminal/PTY.rs"]
+pub mod PTY;
 
 #[path = "Terminal/Resolve.rs"]
 pub mod Resolve;

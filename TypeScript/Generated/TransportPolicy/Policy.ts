@@ -286,7 +286,13 @@ export const COALESCING_POLICIES: readonly CoalescingPolicy[] = [
 	{ Channel: "sky://decorations/changed", Mode: Coalescing.MergeByKey, Capacity: 4096, WindowMilliseconds: 8, MaxItems: 4096, MaxBytes: 8388608 },
 	{ Channel: "sky://diagnostics/changed", Mode: Coalescing.MergeByKey, Capacity: 4096, WindowMilliseconds: 8, MaxItems: 4096, MaxBytes: 8388608 },
 	{ Channel: "sky://configuration/changed", Mode: Coalescing.MergeByKey, Capacity: 4096, WindowMilliseconds: 8, MaxItems: 4096, MaxBytes: 8388608 },
+	{ Channel: "sky://statusbar/create", Mode: Coalescing.MergeByKey, Capacity: 4096, WindowMilliseconds: 8, MaxItems: 4096, MaxBytes: 8388608 },
+	{ Channel: "sky://statusbar/set-entry", Mode: Coalescing.MergeByKey, Capacity: 4096, WindowMilliseconds: 8, MaxItems: 4096, MaxBytes: 8388608 },
+	{ Channel: "sky://statusbar/update", Mode: Coalescing.MergeByKey, Capacity: 4096, WindowMilliseconds: 8, MaxItems: 4096, MaxBytes: 8388608 },
+	{ Channel: "sky://statusbar/dispose", Mode: Coalescing.MergeByKey, Capacity: 4096, WindowMilliseconds: 8, MaxItems: 4096, MaxBytes: 8388608 },
+	{ Channel: "sky://statusbar/dispose-entry", Mode: Coalescing.MergeByKey, Capacity: 4096, WindowMilliseconds: 8, MaxItems: 4096, MaxBytes: 8388608 },
+	{ Channel: "sky://statusbar/set-message", Mode: Coalescing.MergeByKey, Capacity: 4096, WindowMilliseconds: 8, MaxItems: 4096, MaxBytes: 8388608 },
+	{ Channel: "sky://statusbar/dispose-message", Mode: Coalescing.MergeByKey, Capacity: 4096, WindowMilliseconds: 8, MaxItems: 4096, MaxBytes: 8388608 },
 ];
 
 export const ResolveCoalescing = (Channel: string): CoalescingPolicy | undefined => COALESCING_POLICIES.find((Row) => Row.Channel === Channel);
-

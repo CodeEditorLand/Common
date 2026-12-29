@@ -5,13 +5,18 @@
 /// successful probes; a failure in half-open reopens it.
 #[test]
 fn Fn() {
-	let mut Breaker = Breaker::New(Struct {
-		FailureThreshold:2,
+	let Clock = Arc::new(Manual_Clock::New(0));
 
-		ResetTimeout:Duration::from_millis(10),
+	let mut Breaker = Breaker::With_Clock(
+		Struct {
+			FailureThreshold:2,
 
-		SuccessThreshold:2,
-	});
+			ResetTimeout:Duration::from_millis(10),
+
+			SuccessThreshold:2,
+		},
+		Clock.clone(),
+	);
 
 	Breaker.RecordFailure();
 
@@ -21,7 +26,7 @@ fn Fn() {
 
 	assert!(!Breaker.IsClosed());
 
-	std::thread::sleep(Duration::from_millis(15));
+	Clock.Advance_Millis(15);
 
 	assert!(Breaker.IsClosed(), "half-open probe allowed");
 
@@ -38,6 +43,11 @@ fn Fn() {
 	assert_eq!(Breaker.FailureCount, 0, "closed after two probes");
 }
 
-use std::time::Duration;
+use std::{
+	sync::Arc,
+	time::Duration,
+};
+
+use Hosted::Time::Manual_Clock;
 
 use super::super::{super::Struct as Breaker, Struct};

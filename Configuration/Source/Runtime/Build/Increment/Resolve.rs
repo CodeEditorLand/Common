@@ -26,11 +26,7 @@ pub fn Fn(Env:&HashMap<String, String>) -> String {
 				true => String::from("Unversioned"),
 
 				false => {
-					SystemTime::now()
-						.duration_since(UNIX_EPOCH)
-						.map(|Each| Each.as_millis())
-						.unwrap_or(0)
-						.to_string()
+					Hosted::Time::Now_Millis::Fn().to_string()
 				},
 			}
 		},
@@ -46,7 +42,4 @@ pub fn Fn(Env:&HashMap<String, String>) -> String {
 	)
 }
 
-use std::{
-	collections::HashMap,
-	time::{SystemTime, UNIX_EPOCH},
-};
+use std::collections::HashMap;

@@ -302,77 +302,77 @@ pub fn Table() -> Result<(), Error> {
 		}
 	}
 
-	let mut OscSymbols:BTreeSet<&'static str> = BTreeSet::new();
+	let mut OSCSymbols:BTreeSet<&'static str> = BTreeSet::new();
 
-	let mut OscKeys:BTreeSet<(u16, &'static str)> = BTreeSet::new();
+	let mut OSCKeys:BTreeSet<(u16, &'static str)> = BTreeSet::new();
 
-	for Each in super::Table::OscRows {
-		if !OscSymbols.insert(Each.Symbol) {
+	for Each in super::Table::OSCRows {
+		if !OSCSymbols.insert(Each.Symbol) {
 			return Err(Error::Duplicate(
-				"Osc.Symbol",
+				"OSC.Symbol",
 				Each.Symbol.to_string(),
 			));
 		}
 
-		if !OscKeys.insert((Each.Ps, Each.Code)) {
+		if !OSCKeys.insert((Each.Ps, Each.Code)) {
 			return Err(Error::Duplicate(
-				"Osc.Key",
+				"OSC.Key",
 				format!("{}:{}", Each.Ps, Each.Code),
 			));
 		}
 
 		if Each.Ps
 			!= (match Each.Protocol {
-				super::Osc::Protocol::FinalTerm => 133,
+				super::OSC::Protocol::FinalTerm => 133,
 
-				super::Osc::Protocol::VSCode => 633,
+				super::OSC::Protocol::VSCode => 633,
 
-				super::Osc::Protocol::ITerm => 1337,
+				super::OSC::Protocol::ITerm => 1337,
 
-				super::Osc::Protocol::SetCWD => 7,
+				super::OSC::Protocol::SetCWD => 7,
 
-				super::Osc::Protocol::SetWindowsFriendlyCWD => 9,
+				super::OSC::Protocol::SetWindowsFriendlyCWD => 9,
 			}) {
-			return Err(Error::Invalid("Osc.Ps", Each.Symbol.to_string()));
+			return Err(Error::Invalid("OSC.Ps", Each.Symbol.to_string()));
 		}
 
 		if Each.LandCode.is_empty()
-			&& Each.Protocol != super::Osc::Protocol::SetCWD
+			&& Each.Protocol != super::OSC::Protocol::SetCWD
 		{
-			return Err(Error::Empty("Osc.LandCode", Each.Symbol.to_string()));
+			return Err(Error::Empty("OSC.LandCode", Each.Symbol.to_string()));
 		}
 
-		if Each.Handled && Each.Protocol != super::Osc::Protocol::VSCode {
-			return Err(Error::Invalid("Osc.Handled", Each.Symbol.to_string()));
+		if Each.Handled && Each.Protocol != super::OSC::Protocol::VSCode {
+			return Err(Error::Invalid("OSC.Handled", Each.Symbol.to_string()));
 		}
 
 		if Each.Format.trim().is_empty() || Each.Upstream.trim().is_empty() {
-			return Err(Error::Empty("Osc.Format", Each.Symbol.to_string()));
+			return Err(Error::Empty("OSC.Format", Each.Symbol.to_string()));
 		}
 	}
 
-	let mut PtyIDs:BTreeSet<&'static str> = BTreeSet::new();
+	let mut PTYIDs:BTreeSet<&'static str> = BTreeSet::new();
 
-	let mut PtySymbols:BTreeSet<&'static str> = BTreeSet::new();
+	let mut PTYSymbols:BTreeSet<&'static str> = BTreeSet::new();
 
-	for Each in super::Table::PtyRows {
+	for Each in super::Table::PTYRows {
 		if Each.ID.is_empty() {
-			return Err(Error::Empty("Pty.ID", Each.Symbol.to_string()));
+			return Err(Error::Empty("PTY.ID", Each.Symbol.to_string()));
 		}
 
-		if !PtyIDs.insert(Each.ID) {
-			return Err(Error::Duplicate("Pty.ID", Each.ID.to_string()));
+		if !PTYIDs.insert(Each.ID) {
+			return Err(Error::Duplicate("PTY.ID", Each.ID.to_string()));
 		}
 
-		if !PtySymbols.insert(Each.Symbol) {
+		if !PTYSymbols.insert(Each.Symbol) {
 			return Err(Error::Duplicate(
-				"Pty.Symbol",
+				"PTY.Symbol",
 				Each.Symbol.to_string(),
 			));
 		}
 
 		if Each.Owner.trim().is_empty() || Each.Upstream.trim().is_empty() {
-			return Err(Error::Empty("Pty.Owner", Each.ID.to_string()));
+			return Err(Error::Empty("PTY.Owner", Each.ID.to_string()));
 		}
 	}
 
