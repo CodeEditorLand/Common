@@ -38,7 +38,7 @@ pub struct Row {
 	/// Environment key or key prefix.
 	pub Key:&'static str,
 
-	/// Generated Rust constant suffix (`Env_<Symbol>`).
+	/// Generated Rust constant suffix (`Environment_<Symbol>`).
 	pub Symbol:&'static str,
 
 	/// Fixed value (`Set` rows), placeholder (`Dynamic`), or empty

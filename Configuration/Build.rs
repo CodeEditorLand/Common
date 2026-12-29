@@ -116,17 +116,19 @@ fn EmitErrorTaxonomy() -> Result<(), Box<dyn std::error::Error>> {
 }
 
 fn EmitProjection(Path:&str, Content:&str) -> std::io::Result<()> {
-	if std::fs::read_to_string(Path).ok().as_deref() != Some(Content) {
-		if let Some(Parent) = std::path::Path::new(Path).parent() {
-			if !Parent.as_os_str().is_empty() {
-				std::fs::create_dir_all(Parent)?;
-			}
-		}
+	let Banner = Provenance_Versioned::Fn("Common Build", "1");
 
-		std::fs::write(Path, Content)?;
-	}
+	let Content = match Content.starts_with(&Banner) {
+		true => Content.to_string(),
 
-	Ok(())
+		false => format!("{Banner}\n{Content}"),
+	};
+
+	Hosted::File::WriteChanged::Fn(std::path::Path::new(Path), &Content)
+		.map(|_| ())
+		.map_err(|Cause| {
+			std::io::Error::new(std::io::ErrorKind::Other, Cause)
+		})
 }
 
 fn EmitTelemetrySchema() -> Result<(), Box<dyn std::error::Error>> {
@@ -287,3 +289,6 @@ mod ProviderRegistration;
 
 #[path = "Source/Communication/Transport/Policy.rs"]
 mod TransportPolicy;
+
+#[path = "../../../Substrate/Hosted/Source/Provenance/Line/Versioned.rs"]
+mod Provenance_Versioned;

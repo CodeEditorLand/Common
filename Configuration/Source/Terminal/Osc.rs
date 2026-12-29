@@ -4,7 +4,7 @@
 //!
 //! - `Row`: one OSC shell-integration sequence from the pinned upstream
 //!   `shellIntegrationAddon.ts`: protocol (`FinalTerm` 133, `VSCode` 633,
-//!   `ITerm` 1337, `SetCwd` 7, `SetWindowsFriendlyCwd` 9), `Ps`, upstream
+//!   `ITerm` 1337, `SetCWD` 7, `SetWindowsFriendlyCWD` 9), `Ps`, upstream
 //!   `Code`, Land parser `LandCode` (identical except the upstream `EnvJson`
 //!   sequence Land matches as `EnvJSON`), generated `Symbol`, `Action`,
 //!   upstream `Format`, Land `LandFormat` when it differs, `Nonce` policy,
@@ -28,7 +28,7 @@ pub struct Row {
 	pub Ps:u16,
 
 	/// Upstream sequence code token (`A`, `EnvJson`, `SetMark`, ...; empty for
-	/// `SetCwd`/`SetWindowsFriendlyCwd`).
+	/// `SetCWD`/`SetWindowsFriendlyCWD`).
 	pub Code:&'static str,
 
 	/// Code token Land's parser expects (identical to `Code` except
@@ -71,10 +71,10 @@ pub enum Protocol {
 	ITerm,
 
 	/// `OSC 7 ; scheme://cwd ST`.
-	SetCwd,
+	SetCWD,
 
 	/// `OSC 9 ; 9 ; <cwd> ST`.
-	SetWindowsFriendlyCwd,
+	SetWindowsFriendlyCWD,
 }
 
 /// Semantic action of an OSC sequence.
@@ -132,7 +132,7 @@ pub enum Action {
 	CurrentDirectory,
 
 	/// Windows-friendly current directory report.
-	SetWindowsFriendlyCwd,
+	SetWindowsFriendlyCWD,
 }
 
 /// Nonce policy for an OSC sequence.

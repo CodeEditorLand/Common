@@ -1,18 +1,17 @@
-//! # Transport::Manifest::Entry::Compact: borrowed static manifest rows and their owned-row builder
+//! # Transport::Manifest::Entry::Compact: packed static manifest columns and their owned-row builder
 //!
 //! ## Contract
 //!
-//! - `Entry::Struct` and `Channel::Struct` are the compact borrowed forms of
-//!   `Row::Entry::Struct` and `Row::Channel::Struct`: `&'static str`
-//!   references, Copy vocabulary enums and `&'static` slices for `Transports`,
-//!   `Methods` and `Events`.
-//! - `Reference` owns the compact `&'static str` shape, proxy, handler and
-//!   effect-claim references.
-//! - `Build::Entries::Fn` and `Build::Channels::Fn` map one compact row at a
+//! - `Columns::Entry::Struct` and `Columns::Channel::Struct` are the packed
+//!   static forms of `Row::Entry::Struct` and `Row::Channel::Struct`: parallel
+//!   columns over one shared `Strings` pool, `u16` string indices, Copy
+//!   vocabulary enums and flat index lists for `Transports`, `Methods` and
+//!   `Events`.
+//! - `Build::Entries::Fn` and `Build::Channels::Fn` map one packed row at a
 //!   time into the owned rows, allocating each `String`/`Vec` and using the
 //!   existing `Cancellation::None()`, `Backpressure::None()` and
 //!   `Reconnect::None()` policy owners.
-//! - `MUST` preserve row order and every value: the compact rows are a
+//! - `MUST` preserve row order and every value: the columns are a
 //!   representation of the same manifest, not a second manifest.
 //!
 //! ## Limits
@@ -25,14 +24,8 @@
 //! Schema index: `Compact` declares its children and owns no definition of its
 //! own.
 
-/// Build the owned manifest rows from the compact borrowed rows.
+/// Build the owned manifest rows from the packed column tables.
 pub mod Build;
 
-/// One compact borrowed transport channel row.
-pub mod Channel;
-
-/// One compact borrowed transport manifest row.
-pub mod Entry;
-
-/// Compact borrowed reference structs used by the compact rows.
-pub mod Reference;
+/// The packed transport manifest column tables.
+pub mod Columns;

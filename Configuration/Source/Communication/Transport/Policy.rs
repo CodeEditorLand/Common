@@ -100,7 +100,7 @@ impl Carrier {
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum Framing {
 	/// One flag byte, a 4-byte big-endian length, then the body (gRPC).
-	GRPCLengthPrefixed,
+	gRPCLengthPrefixed,
 
 	/// A 4-byte big-endian length header, then the body.
 	LengthPrefixed,
@@ -112,7 +112,7 @@ pub enum Framing {
 impl Framing {
 	/// Every framing in table order.
 	pub const All:&'static [Framing] = &[
-		Framing::GRPCLengthPrefixed,
+		Framing::gRPCLengthPrefixed,
 		Framing::LengthPrefixed,
 		Framing::StructuredMessage,
 	];
@@ -120,7 +120,7 @@ impl Framing {
 	/// Canonical framing spelling.
 	pub const fn As_Str(self) -> &'static str {
 		match self {
-			Framing::GRPCLengthPrefixed => "gRPCLengthPrefixed",
+			Framing::gRPCLengthPrefixed => "gRPCLengthPrefixed",
 
 			Framing::LengthPrefixed => "lengthPrefixed",
 
@@ -226,7 +226,7 @@ impl Correlation {
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum Cancellation {
 	/// Vine's `CancelOperation`/`Cancel` RPC carrying the request identifier.
-	GRPCCancel,
+	gRPCCancel,
 
 	/// Tauri's `Cancel` envelope carrying `CorrelationID` and `Reason`.
 	TauriCancelEnvelope,
@@ -238,7 +238,7 @@ pub enum Cancellation {
 impl Cancellation {
 	/// Every cancellation strategy in table order.
 	pub const All:&'static [Cancellation] = &[
-		Cancellation::GRPCCancel,
+		Cancellation::gRPCCancel,
 		Cancellation::TauriCancelEnvelope,
 		Cancellation::None,
 	];
@@ -246,7 +246,7 @@ impl Cancellation {
 	/// Canonical cancellation spelling.
 	pub const fn As_Str(self) -> &'static str {
 		match self {
-			Cancellation::GRPCCancel => "gRPCCancel",
+			Cancellation::gRPCCancel => "gRPCCancel",
 
 			Cancellation::TauriCancelEnvelope => "tauriCancelEnvelope",
 
@@ -567,13 +567,13 @@ pub const CARRIER_POLICIES:&[CarrierPolicy] = &[
 	CarrierPolicy {
 		Carrier:Carrier::gRPC,
 
-		Framing:Framing::GRPCLengthPrefixed,
+		Framing:Framing::gRPCLengthPrefixed,
 
 		Envelope:EnvelopeKind::Vine,
 
 		Correlation:Correlation::RequestIdentifier,
 
-		Cancellation:Cancellation::GRPCCancel,
+		Cancellation:Cancellation::gRPCCancel,
 
 		ErrorShape:ErrorShape::RPCError,
 
@@ -596,9 +596,9 @@ pub const CARRIER_POLICIES:&[CarrierPolicy] = &[
 
 		ErrorShape:ErrorShape::JSONError,
 
-		Backpressure:Backpressure::None,
+		Backpressure:Backpressure::Bounded,
 
-		Capacity:0,
+		Capacity:4096,
 
 		Coalescing:Coalescing::None,
 	},
@@ -1116,61 +1116,74 @@ pub const COALESCING_POLICIES:&[CoalescingPolicy] = &[
 
 		MaxBytes:8 * 1024 * 1024,
 	},
+	CoalescingPolicy {
+		Channel:"sky://configuration/changed",
+
+		Mode:Coalescing::MergeByKey,
+
+		Capacity:4096,
+
+		WindowMilliseconds:8,
+
+		MaxItems:4096,
+
+		MaxBytes:8 * 1024 * 1024,
+	},
 ];
 
 /// gRPC frame header size in bytes (flag plus length).
-pub const GRPC_FRAME_HEADER_BYTES:usize = 5;
+pub const gRPC_FRAME_HEADER_BYTES:usize = 5;
 
 /// gRPC frame length offset in bytes.
-pub const GRPC_FRAME_LENGTH_OFFSET:usize = 1;
+pub const gRPC_FRAME_LENGTH_OFFSET:usize = 1;
 
 /// gRPC frame length width in bytes.
-pub const GRPC_FRAME_LENGTH_BYTES:usize = 4;
+pub const gRPC_FRAME_LENGTH_BYTES:usize = 4;
 
 /// gRPC uncompressed message frame flag.
-pub const GRPC_FRAME_FLAG_MESSAGE:u8 = 0;
+pub const gRPC_FRAME_FLAG_MESSAGE:u8 = 0;
 
 /// gRPC-Web trailer frame flag.
-pub const GRPC_FRAME_FLAG_TRAILERS:u8 = 0x80;
+pub const gRPC_FRAME_FLAG_TRAILERS:u8 = 0x80;
 
 /// Connect end-stream frame flag.
-pub const GRPC_FRAME_FLAG_END_STREAM:u8 = 2;
+pub const gRPC_FRAME_FLAG_END_STREAM:u8 = 2;
 
 /// Length-prefixed framing header size in bytes.
 pub const LENGTH_PREFIX_HEADER_BYTES:usize = 4;
 
 /// gRPC outbound sink capacity per multiplexer.
-pub const GRPC_SINK_CAPACITY:usize = 1024;
+pub const gRPC_SINK_CAPACITY:usize = 1024;
 
 /// gRPC concurrent connection ceiling.
-pub const GRPC_MAX_CONNECTIONS:usize = 100;
+pub const gRPC_MAX_CONNECTIONS:usize = 100;
 
 /// gRPC concurrent pending request ceiling.
-pub const GRPC_MAX_PENDING_REQUESTS:usize = 4096;
+pub const gRPC_MAX_PENDING_REQUESTS:usize = 4096;
 
 /// gRPC concurrent reverse-RPC task ceiling.
-pub const GRPC_MAX_REVERSE_TASKS:usize = 64;
+pub const gRPC_MAX_REVERSE_TASKS:usize = 64;
 
 /// Largest encoded gRPC message in bytes (4 MiB).
-pub const GRPC_MAX_MESSAGE_BYTES:usize = 4 * 1024 * 1024;
+pub const gRPC_MAX_MESSAGE_BYTES:usize = 4 * 1024 * 1024;
 
 /// Default gRPC request timeout in milliseconds.
-pub const GRPC_DEFAULT_REQUEST_TIMEOUT_MILLISECONDS:u64 = 5_000;
+pub const gRPC_DEFAULT_REQUEST_TIMEOUT_MILLISECONDS:u64 = 5_000;
 
 /// Total gRPC connect budget in milliseconds.
-pub const GRPC_CONNECT_BUDGET_MILLISECONDS:u64 = 30_000;
+pub const gRPC_CONNECT_BUDGET_MILLISECONDS:u64 = 30_000;
 
 /// gRPC accepted-connection slot wait in milliseconds.
-pub const GRPC_CONNECTION_TIMEOUT_MILLISECONDS:u64 = 30_000;
+pub const gRPC_CONNECTION_TIMEOUT_MILLISECONDS:u64 = 30_000;
 
 /// How long a gRPC cancellation frame may wait for queue capacity.
-pub const GRPC_CANCEL_BUDGET_MILLISECONDS:u64 = 1_000;
+pub const gRPC_CANCEL_BUDGET_MILLISECONDS:u64 = 1_000;
 
 /// How long a gRPC notification may wait for queue capacity.
-pub const GRPC_NOTIFY_BUDGET_MILLISECONDS:u64 = 5_000;
+pub const gRPC_NOTIFY_BUDGET_MILLISECONDS:u64 = 5_000;
 
 /// Bounded gRPC notification coalescer queue capacity.
-pub const GRPC_NOTIFICATION_QUEUE_CAPACITY:usize = 1024;
+pub const gRPC_NOTIFICATION_QUEUE_CAPACITY:usize = 1024;
 
 /// Tauri IPC outbound queue capacity while the connection is down.
 pub const TAURI_OUTBOUND_QUEUE_CAPACITY:usize = 1024;
@@ -1345,8 +1358,8 @@ pub fn Validate() -> Result<(), String> {
 		SeenChannels.push(Row.Channel);
 	}
 
-	if GRPC_FRAME_HEADER_BYTES
-		!= GRPC_FRAME_LENGTH_OFFSET + GRPC_FRAME_LENGTH_BYTES
+	if gRPC_FRAME_HEADER_BYTES
+		!= gRPC_FRAME_LENGTH_OFFSET + gRPC_FRAME_LENGTH_BYTES
 	{
 		return Err(String::from(
 			"transport policy: gRPC frame header layout is inconsistent",
@@ -1354,17 +1367,17 @@ pub fn Validate() -> Result<(), String> {
 	}
 
 	if LENGTH_PREFIX_HEADER_BYTES == 0
-		|| GRPC_SINK_CAPACITY == 0
-		|| GRPC_MAX_CONNECTIONS == 0
-		|| GRPC_MAX_PENDING_REQUESTS == 0
-		|| GRPC_MAX_REVERSE_TASKS == 0
-		|| GRPC_MAX_MESSAGE_BYTES == 0
-		|| GRPC_DEFAULT_REQUEST_TIMEOUT_MILLISECONDS == 0
-		|| GRPC_CONNECT_BUDGET_MILLISECONDS == 0
-		|| GRPC_CONNECTION_TIMEOUT_MILLISECONDS == 0
-		|| GRPC_CANCEL_BUDGET_MILLISECONDS == 0
-		|| GRPC_NOTIFY_BUDGET_MILLISECONDS == 0
-		|| GRPC_NOTIFICATION_QUEUE_CAPACITY == 0
+		|| gRPC_SINK_CAPACITY == 0
+		|| gRPC_MAX_CONNECTIONS == 0
+		|| gRPC_MAX_PENDING_REQUESTS == 0
+		|| gRPC_MAX_REVERSE_TASKS == 0
+		|| gRPC_MAX_MESSAGE_BYTES == 0
+		|| gRPC_DEFAULT_REQUEST_TIMEOUT_MILLISECONDS == 0
+		|| gRPC_CONNECT_BUDGET_MILLISECONDS == 0
+		|| gRPC_CONNECTION_TIMEOUT_MILLISECONDS == 0
+		|| gRPC_CANCEL_BUDGET_MILLISECONDS == 0
+		|| gRPC_NOTIFY_BUDGET_MILLISECONDS == 0
+		|| gRPC_NOTIFICATION_QUEUE_CAPACITY == 0
 		|| TAURI_OUTBOUND_QUEUE_CAPACITY == 0
 		|| TAURI_COALESCE_CAPACITY == 0
 		|| TAURI_COALESCE_WINDOW_MILLISECONDS == 0
@@ -1546,7 +1559,7 @@ pub fn Render_Rust(Wires:&[String]) -> String {
 		&mut Out,
 		"Framing",
 		&[
-			("GRPCLengthPrefixed", Framing::GRPCLengthPrefixed.As_Str()),
+			("gRPCLengthPrefixed", Framing::gRPCLengthPrefixed.As_Str()),
 			("LengthPrefixed", Framing::LengthPrefixed.As_Str()),
 			("StructuredMessage", Framing::StructuredMessage.As_Str()),
 		],
@@ -1580,7 +1593,7 @@ pub fn Render_Rust(Wires:&[String]) -> String {
 		&mut Out,
 		"Cancellation",
 		&[
-			("GRPCCancel", Cancellation::GRPCCancel.As_Str()),
+			("gRPCCancel", Cancellation::gRPCCancel.As_Str()),
 			("TauriCancelEnvelope", Cancellation::TauriCancelEnvelope.As_Str()),
 			("None", Cancellation::None.As_Str()),
 		],
@@ -1778,41 +1791,41 @@ pub fn Render_Rust(Wires:&[String]) -> String {
 
 	Out.push_str("];\n\n/// Resolve one channel policy row by its wire string.\npub fn ResolveChannel(Wire:&str) -> Option<&'static ChannelPolicy> {\n\tCHANNEL_POLICIES.iter().find(|Each| Each.Wire == Wire)\n}\n\n");
 
-	Out.push_str("/// gRPC frame header size in bytes (flag plus length).\npub const GRPC_FRAME_HEADER_BYTES:usize = 5;\n\n");
+	Out.push_str("/// gRPC frame header size in bytes (flag plus length).\npub const gRPC_FRAME_HEADER_BYTES:usize = 5;\n\n");
 
-	Out.push_str("/// gRPC frame length offset in bytes.\npub const GRPC_FRAME_LENGTH_OFFSET:usize = 1;\n\n");
+	Out.push_str("/// gRPC frame length offset in bytes.\npub const gRPC_FRAME_LENGTH_OFFSET:usize = 1;\n\n");
 
-	Out.push_str("/// gRPC frame length width in bytes.\npub const GRPC_FRAME_LENGTH_BYTES:usize = 4;\n\n");
+	Out.push_str("/// gRPC frame length width in bytes.\npub const gRPC_FRAME_LENGTH_BYTES:usize = 4;\n\n");
 
-	Out.push_str("/// gRPC uncompressed message frame flag.\npub const GRPC_FRAME_FLAG_MESSAGE:u8 = 0;\n\n");
+	Out.push_str("/// gRPC uncompressed message frame flag.\npub const gRPC_FRAME_FLAG_MESSAGE:u8 = 0;\n\n");
 
-	Out.push_str("/// gRPC-Web trailer frame flag.\npub const GRPC_FRAME_FLAG_TRAILERS:u8 = 0x80;\n\n");
+	Out.push_str("/// gRPC-Web trailer frame flag.\npub const gRPC_FRAME_FLAG_TRAILERS:u8 = 0x80;\n\n");
 
-	Out.push_str("/// Connect end-stream frame flag.\npub const GRPC_FRAME_FLAG_END_STREAM:u8 = 2;\n\n");
+	Out.push_str("/// Connect end-stream frame flag.\npub const gRPC_FRAME_FLAG_END_STREAM:u8 = 2;\n\n");
 
 	Out.push_str("/// Length-prefixed framing header size in bytes.\npub const LENGTH_PREFIX_HEADER_BYTES:usize = 4;\n\n");
 
-	Out.push_str("/// gRPC outbound sink capacity per multiplexer.\npub const GRPC_SINK_CAPACITY:usize = 1024;\n\n");
+	Out.push_str("/// gRPC outbound sink capacity per multiplexer.\npub const gRPC_SINK_CAPACITY:usize = 1024;\n\n");
 
-	Out.push_str("/// gRPC concurrent connection ceiling.\npub const GRPC_MAX_CONNECTIONS:usize = 100;\n\n");
+	Out.push_str("/// gRPC concurrent connection ceiling.\npub const gRPC_MAX_CONNECTIONS:usize = 100;\n\n");
 
-	Out.push_str("/// gRPC concurrent pending request ceiling.\npub const GRPC_MAX_PENDING_REQUESTS:usize = 4096;\n\n");
+	Out.push_str("/// gRPC concurrent pending request ceiling.\npub const gRPC_MAX_PENDING_REQUESTS:usize = 4096;\n\n");
 
-	Out.push_str("/// gRPC concurrent reverse-RPC task ceiling.\npub const GRPC_MAX_REVERSE_TASKS:usize = 64;\n\n");
+	Out.push_str("/// gRPC concurrent reverse-RPC task ceiling.\npub const gRPC_MAX_REVERSE_TASKS:usize = 64;\n\n");
 
-	Out.push_str("/// Largest encoded gRPC message in bytes (4 MiB).\npub const GRPC_MAX_MESSAGE_BYTES:usize = 4 * 1024 * 1024;\n\n");
+	Out.push_str("/// Largest encoded gRPC message in bytes (4 MiB).\npub const gRPC_MAX_MESSAGE_BYTES:usize = 4 * 1024 * 1024;\n\n");
 
-	Out.push_str("/// Default gRPC request timeout in milliseconds.\npub const GRPC_DEFAULT_REQUEST_TIMEOUT_MILLISECONDS:u64 = 5_000;\n\n");
+	Out.push_str("/// Default gRPC request timeout in milliseconds.\npub const gRPC_DEFAULT_REQUEST_TIMEOUT_MILLISECONDS:u64 = 5_000;\n\n");
 
-	Out.push_str("/// Total gRPC connect budget in milliseconds.\npub const GRPC_CONNECT_BUDGET_MILLISECONDS:u64 = 30_000;\n\n");
+	Out.push_str("/// Total gRPC connect budget in milliseconds.\npub const gRPC_CONNECT_BUDGET_MILLISECONDS:u64 = 30_000;\n\n");
 
-	Out.push_str("/// gRPC accepted-connection slot wait in milliseconds.\npub const GRPC_CONNECTION_TIMEOUT_MILLISECONDS:u64 = 30_000;\n\n");
+	Out.push_str("/// gRPC accepted-connection slot wait in milliseconds.\npub const gRPC_CONNECTION_TIMEOUT_MILLISECONDS:u64 = 30_000;\n\n");
 
-	Out.push_str("/// How long a gRPC cancellation frame may wait for queue capacity.\npub const GRPC_CANCEL_BUDGET_MILLISECONDS:u64 = 1_000;\n\n");
+	Out.push_str("/// How long a gRPC cancellation frame may wait for queue capacity.\npub const gRPC_CANCEL_BUDGET_MILLISECONDS:u64 = 1_000;\n\n");
 
-	Out.push_str("/// How long a gRPC notification may wait for queue capacity.\npub const GRPC_NOTIFY_BUDGET_MILLISECONDS:u64 = 5_000;\n\n");
+	Out.push_str("/// How long a gRPC notification may wait for queue capacity.\npub const gRPC_NOTIFY_BUDGET_MILLISECONDS:u64 = 5_000;\n\n");
 
-	Out.push_str("/// Bounded gRPC notification coalescer queue capacity.\npub const GRPC_NOTIFICATION_QUEUE_CAPACITY:usize = 1024;\n\n");
+	Out.push_str("/// Bounded gRPC notification coalescer queue capacity.\npub const gRPC_NOTIFICATION_QUEUE_CAPACITY:usize = 1024;\n\n");
 
 	Out.push_str("/// Tauri IPC outbound queue capacity while the connection is down.\npub const TAURI_OUTBOUND_QUEUE_CAPACITY:usize = 1024;\n\n");
 
@@ -1902,7 +1915,7 @@ pub fn Render_TypeScript(Wires:&[String]) -> String {
 		&mut Out,
 		"Framing",
 		&[
-			("GRPCLengthPrefixed", Framing::GRPCLengthPrefixed.As_Str()),
+			("gRPCLengthPrefixed", Framing::gRPCLengthPrefixed.As_Str()),
 			("LengthPrefixed", Framing::LengthPrefixed.As_Str()),
 			("StructuredMessage", Framing::StructuredMessage.As_Str()),
 		],
@@ -1936,7 +1949,7 @@ pub fn Render_TypeScript(Wires:&[String]) -> String {
 		&mut Out,
 		"Cancellation",
 		&[
-			("GRPCCancel", Cancellation::GRPCCancel.As_Str()),
+			("gRPCCancel", Cancellation::gRPCCancel.As_Str()),
 			("TauriCancelEnvelope", Cancellation::TauriCancelEnvelope.As_Str()),
 			("None", Cancellation::None.As_Str()),
 		],
@@ -2142,7 +2155,7 @@ pub fn Render_TypeScript(Wires:&[String]) -> String {
 
 	Out.push_str("];\n\nexport const ResolveChannel = (Wire: string): ChannelPolicy | undefined => CHANNEL_POLICIES.find((Row) => Row.Wire === Wire);\n\n");
 
-	Out.push_str("export const GRPC_FRAME_HEADER_BYTES = 5;\n\nexport const GRPC_FRAME_LENGTH_OFFSET = 1;\n\nexport const GRPC_FRAME_LENGTH_BYTES = 4;\n\nexport const GRPC_FRAME_FLAG_MESSAGE = 0;\n\nexport const GRPC_FRAME_FLAG_TRAILERS = 0x80;\n\nexport const GRPC_FRAME_FLAG_END_STREAM = 2;\n\nexport const LENGTH_PREFIX_HEADER_BYTES = 4;\n\nexport const GRPC_SINK_CAPACITY = 1024;\n\nexport const GRPC_MAX_CONNECTIONS = 100;\n\nexport const GRPC_MAX_PENDING_REQUESTS = 4096;\n\nexport const GRPC_MAX_REVERSE_TASKS = 64;\n\nexport const GRPC_MAX_MESSAGE_BYTES = 4 * 1024 * 1024;\n\nexport const GRPC_DEFAULT_REQUEST_TIMEOUT_MILLISECONDS = 5_000;\n\nexport const GRPC_CONNECT_BUDGET_MILLISECONDS = 30_000;\n\nexport const GRPC_CONNECTION_TIMEOUT_MILLISECONDS = 30_000;\n\nexport const GRPC_CANCEL_BUDGET_MILLISECONDS = 1_000;\n\nexport const GRPC_NOTIFY_BUDGET_MILLISECONDS = 5_000;\n\nexport const GRPC_NOTIFICATION_QUEUE_CAPACITY = 1024;\n\nexport const TAURI_OUTBOUND_QUEUE_CAPACITY = 1024;\n\nexport const TAURI_COALESCE_CAPACITY = 4096;\n\nexport const TAURI_COALESCE_WINDOW_MILLISECONDS = 8;\n\nexport const TAURI_COALESCE_MAX_ITEMS = 4096;\n\nexport const TAURI_COALESCE_MAX_BYTES = 8 * 1024 * 1024;\n\nexport const TAURI_REQUEST_COMMAND = \"MountainIPCInvoke\";\n\nexport const TAURI_RECEIVE_COMMAND = \"MountainIPCReceiveMessage\";\n\nexport const TAURI_CHANNEL_FRAME_COMMAND = \"MountainChannelFrame\";\n\nexport const TAURI_CANCEL_CHANNEL = \"wind\";\n\nexport const TAURI_CANCEL_KIND = \"Cancel\";\n\nexport const TAURI_CANCEL_TYPE = \"cancel\";\n\nexport const TAURI_CORRELATION_FIELD = \"correlationID\";\n\nexport const TAURI_METHOD_FIELD = \"method\";\n\nexport const TAURI_PARAMETERS_FIELD = \"params\";\n\nexport const TAURI_ORIGIN_FIELD = \"Origin\";\n\nexport const TAURI_CANCEL_CHANNEL_FIELD = \"channel\";\n\nexport const TAURI_CANCEL_KIND_FIELD = \"Kind\";\n\nexport const TAURI_CANCEL_TYPE_FIELD = \"Type\";\n\nexport const TAURI_CANCEL_CORRELATION_FIELD = \"CorrelationID\";\n\nexport const TAURI_CANCEL_REASON_FIELD = \"Reason\";\n\nexport const WEB_SOCKET_ID_FIELD = \"id\";\n\nexport const WEB_SOCKET_METHOD_FIELD = \"method\";\n\nexport const WEB_SOCKET_PARAMETERS_FIELD = \"params\";\n\nexport const WEB_SOCKET_RESULT_FIELD = \"result\";\n\nexport const WEB_SOCKET_ERROR_FIELD = \"error\";\n");
+	Out.push_str("export const gRPC_FRAME_HEADER_BYTES = 5;\n\nexport const gRPC_FRAME_LENGTH_OFFSET = 1;\n\nexport const gRPC_FRAME_LENGTH_BYTES = 4;\n\nexport const gRPC_FRAME_FLAG_MESSAGE = 0;\n\nexport const gRPC_FRAME_FLAG_TRAILERS = 0x80;\n\nexport const gRPC_FRAME_FLAG_END_STREAM = 2;\n\nexport const LENGTH_PREFIX_HEADER_BYTES = 4;\n\nexport const gRPC_SINK_CAPACITY = 1024;\n\nexport const gRPC_MAX_CONNECTIONS = 100;\n\nexport const gRPC_MAX_PENDING_REQUESTS = 4096;\n\nexport const gRPC_MAX_REVERSE_TASKS = 64;\n\nexport const gRPC_MAX_MESSAGE_BYTES = 4 * 1024 * 1024;\n\nexport const gRPC_DEFAULT_REQUEST_TIMEOUT_MILLISECONDS = 5_000;\n\nexport const gRPC_CONNECT_BUDGET_MILLISECONDS = 30_000;\n\nexport const gRPC_CONNECTION_TIMEOUT_MILLISECONDS = 30_000;\n\nexport const gRPC_CANCEL_BUDGET_MILLISECONDS = 1_000;\n\nexport const gRPC_NOTIFY_BUDGET_MILLISECONDS = 5_000;\n\nexport const gRPC_NOTIFICATION_QUEUE_CAPACITY = 1024;\n\nexport const TAURI_OUTBOUND_QUEUE_CAPACITY = 1024;\n\nexport const TAURI_COALESCE_CAPACITY = 4096;\n\nexport const TAURI_COALESCE_WINDOW_MILLISECONDS = 8;\n\nexport const TAURI_COALESCE_MAX_ITEMS = 4096;\n\nexport const TAURI_COALESCE_MAX_BYTES = 8 * 1024 * 1024;\n\nexport const TAURI_REQUEST_COMMAND = \"MountainIPCInvoke\";\n\nexport const TAURI_RECEIVE_COMMAND = \"MountainIPCReceiveMessage\";\n\nexport const TAURI_CHANNEL_FRAME_COMMAND = \"MountainChannelFrame\";\n\nexport const TAURI_CANCEL_CHANNEL = \"wind\";\n\nexport const TAURI_CANCEL_KIND = \"Cancel\";\n\nexport const TAURI_CANCEL_TYPE = \"cancel\";\n\nexport const TAURI_CORRELATION_FIELD = \"correlationID\";\n\nexport const TAURI_METHOD_FIELD = \"method\";\n\nexport const TAURI_PARAMETERS_FIELD = \"params\";\n\nexport const TAURI_ORIGIN_FIELD = \"Origin\";\n\nexport const TAURI_CANCEL_CHANNEL_FIELD = \"channel\";\n\nexport const TAURI_CANCEL_KIND_FIELD = \"Kind\";\n\nexport const TAURI_CANCEL_TYPE_FIELD = \"Type\";\n\nexport const TAURI_CANCEL_CORRELATION_FIELD = \"CorrelationID\";\n\nexport const TAURI_CANCEL_REASON_FIELD = \"Reason\";\n\nexport const WEB_SOCKET_ID_FIELD = \"id\";\n\nexport const WEB_SOCKET_METHOD_FIELD = \"method\";\n\nexport const WEB_SOCKET_PARAMETERS_FIELD = \"params\";\n\nexport const WEB_SOCKET_RESULT_FIELD = \"result\";\n\nexport const WEB_SOCKET_ERROR_FIELD = \"error\";\n");
 
 	Out
 }
@@ -2165,7 +2178,7 @@ fn Carrier_Identifier(Carrier:Carrier) -> &'static str {
 
 fn Framing_Identifier(Framing:Framing) -> &'static str {
 	match Framing {
-		Framing::GRPCLengthPrefixed => "GRPCLengthPrefixed",
+		Framing::gRPCLengthPrefixed => "gRPCLengthPrefixed",
 
 		Framing::LengthPrefixed => "LengthPrefixed",
 
@@ -2203,7 +2216,7 @@ fn Correlation_Identifier(Correlation:Correlation) -> &'static str {
 
 fn Cancellation_Identifier(Cancellation:Cancellation) -> &'static str {
 	match Cancellation {
-		Cancellation::GRPCCancel => "GRPCCancel",
+		Cancellation::gRPCCancel => "gRPCCancel",
 
 		Cancellation::TauriCancelEnvelope => "TauriCancelEnvelope",
 

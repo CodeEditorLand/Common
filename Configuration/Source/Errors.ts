@@ -38,7 +38,7 @@ export {
 	ErrorCodes,
 	ErrorTaxonomy,
 	FindError,
-	FromGRPCStatus,
+	FromgRPCStatus,
 	FromHTTPStatus,
 	FromLegacyErrorType,
 	FromRPCCode,

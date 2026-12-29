@@ -66,13 +66,14 @@ serde_json = { workspace = true }
 # tray-icon / devtools / rustls-tls / compression here used to re-enable
 # those features for the whole workspace build (Cargo features are additive),
 # defeating Mountain's release-only pruning. Keep this feature-free.
-tauri = { workspace = true, default-features = false }
+tauri = { workspace = true }
 thiserror = { workspace = true }
-tokio = { workspace = true, features = ["full"] }
+tokio = { workspace = true }
 url = { workspace = true }
 uuid = { workspace = true, features = ["v4"] }
 
 [build-dependencies]
+Hosted = { workspace = true }
 Identity = { workspace = true }
 
 [dev-dependencies]

@@ -20,7 +20,7 @@ pub struct Row {
 	/// Backend id.
 	pub ID:&'static str,
 
-	/// Generated Rust constant suffix (`Pty_<Symbol>`).
+	/// Generated Rust constant suffix (`PTY_<Symbol>`).
 	pub Symbol:&'static str,
 
 	/// Whether Land implements the backend.

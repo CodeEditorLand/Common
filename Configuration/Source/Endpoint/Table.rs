@@ -25,7 +25,7 @@ use super::Row::Row;
 /// The one authored endpoint table.
 pub const Rows:&[Row] = &[
 	Row {
-		Service:"MountainGRPC",
+		Service:"MountaingRPC",
 
 		DefaultPort:50051,
 
@@ -40,7 +40,7 @@ pub const Rows:&[Row] = &[
 		Owner:"Mountain/Vine",
 	},
 	Row {
-		Service:"CocoonGRPC",
+		Service:"CocoongRPC",
 
 		DefaultPort:50052,
 
@@ -55,7 +55,7 @@ pub const Rows:&[Row] = &[
 		Owner:"Cocoon/Mountain",
 	},
 	Row {
-		Service:"AirGRPC",
+		Service:"AirgRPC",
 
 		DefaultPort:50053,
 
@@ -70,7 +70,7 @@ pub const Rows:&[Row] = &[
 		Owner:"Air/Vine",
 	},
 	Row {
-		Service:"GroveGRPC",
+		Service:"GrovegRPC",
 
 		DefaultPort:50050,
 

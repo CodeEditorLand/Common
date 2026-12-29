@@ -30,10 +30,10 @@
 //!   `EffectClaimRef`, `ChannelID`, `Cancellation`, `Backpressure`,
 //!   `BackpressureMode`, `Reconnect`, `ChannelKind`, `PriorityName`,
 //!   `PriorityFromName`) remain as aliases for direct callers.
-//! - `Compact` is the borrowed static representation of the same rows
-//!   (`&'static str`, Copy enums and `&'static` slices); its `Build` maps one
-//!   compact row at a time into the owned rows and reuses the existing `None()`
-//!   policy owners.
+//! - `Compact` is the packed static representation of the same rows (parallel
+//!   columns over one `Strings` pool, `u16` string indices, Copy enums and flat
+//!   index lists); its `Build` maps one packed row at a time into the owned
+//!   rows and reuses the existing `None()` policy owners.
 //!
 //! ## Limits
 //!

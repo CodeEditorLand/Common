@@ -329,15 +329,15 @@ pub fn Table() -> Result<(), Error> {
 
 				super::Osc::Protocol::ITerm => 1337,
 
-				super::Osc::Protocol::SetCwd => 7,
+				super::Osc::Protocol::SetCWD => 7,
 
-				super::Osc::Protocol::SetWindowsFriendlyCwd => 9,
+				super::Osc::Protocol::SetWindowsFriendlyCWD => 9,
 			}) {
 			return Err(Error::Invalid("Osc.Ps", Each.Symbol.to_string()));
 		}
 
 		if Each.LandCode.is_empty()
-			&& Each.Protocol != super::Osc::Protocol::SetCwd
+			&& Each.Protocol != super::Osc::Protocol::SetCWD
 		{
 			return Err(Error::Empty("Osc.LandCode", Each.Symbol.to_string()));
 		}

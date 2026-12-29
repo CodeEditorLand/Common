@@ -170,100 +170,100 @@ pub const Osc_VSCode_EnvironmentEnd:&str = "EnvSingleEnd";
 pub const Osc_ITerm_SetMark:&str = "SetMark";
 
 /// `OSC 1337 ; CurrentDir=<Cwd> ST` (ITerm 1337).
-pub const Osc_ITerm_CurrentDir:&str = "CurrentDir";
+pub const Osc_ITerm_CurrentDirectory:&str = "CurrentDir";
 
-/// `OSC 7 ; scheme://cwd ST` (SetCwd 7).
-pub const Osc_SetCwd:&str = "";
+/// `OSC 7 ; scheme://cwd ST` (SetCWD 7).
+pub const Osc_SetCWD:&str = "";
 
-/// `OSC 9 ; 9 ; <cwd> ST` (SetWindowsFriendlyCwd 9).
-pub const Osc_SetWindowsFriendlyCwd:&str = "9";
+/// `OSC 9 ; 9 ; <cwd> ST` (SetWindowsFriendlyCWD 9).
+pub const Osc_SetWindowsFriendlyCWD:&str = "9";
 
 /// `VSCODE_` environment key (StripPrefix).
-pub const Env_VSCodePrefix:&str = "VSCODE_";
+pub const Environment_VSCodePrefix:&str = "VSCODE_";
 
 /// `ELECTRON_` environment key (StripPrefix).
-pub const Env_ElectronPrefix:&str = "ELECTRON_";
+pub const Environment_ElectronPrefix:&str = "ELECTRON_";
 
 /// `TERM_PROGRAM` environment key (Set).
-pub const Env_TermProgram:&str = "TERM_PROGRAM";
+pub const Environment_TermProgram:&str = "TERM_PROGRAM";
 
 /// Fixed value for `TermProgram`.
-pub const EnvValue_TermProgram:&str = "vscode";
+pub const EnvironmentValue_TermProgram:&str = "vscode";
 
 /// `TERM_PROGRAM_VERSION` environment key (Dynamic).
-pub const Env_TermProgramVersion:&str = "TERM_PROGRAM_VERSION";
+pub const Environment_TermProgramVersion:&str = "TERM_PROGRAM_VERSION";
 
 /// `COLORTERM` environment key (Set).
-pub const Env_Colorterm:&str = "COLORTERM";
+pub const Environment_Colorterm:&str = "COLORTERM";
 
 /// Fixed value for `Colorterm`.
-pub const EnvValue_Colorterm:&str = "truecolor";
+pub const EnvironmentValue_Colorterm:&str = "truecolor";
 
 /// `LANG` environment key (Dynamic).
-pub const Env_Lang:&str = "LANG";
+pub const Environment_Lang:&str = "LANG";
 
 /// `TERM` environment key (Set).
-pub const Env_Term:&str = "TERM";
+pub const Environment_Term:&str = "TERM";
 
 /// Fixed value for `Term`.
-pub const EnvValue_Term:&str = "xterm-256color";
+pub const EnvironmentValue_Term:&str = "xterm-256color";
 
 /// `VSCODE_NONCE` environment key (Dynamic).
-pub const Env_VSCodeNonce:&str = "VSCODE_NONCE";
+pub const Environment_VSCodeNonce:&str = "VSCODE_NONCE";
 
 /// `VSCODE_INJECTION` environment key (Set).
-pub const Env_VSCodeInjection:&str = "VSCODE_INJECTION";
+pub const Environment_VSCodeInjection:&str = "VSCODE_INJECTION";
 
 /// Fixed value for `VSCodeInjection`.
-pub const EnvValue_VSCodeInjection:&str = "1";
+pub const EnvironmentValue_VSCodeInjection:&str = "1";
 
 /// `VSCODE_SHELL_ENV_REPORTING` environment key (Set).
-pub const Env_VSCodeShellEnvReporting:&str = "VSCODE_SHELL_ENV_REPORTING";
+pub const Environment_VSCodeShellEnvironmentReporting:&str = "VSCODE_SHELL_ENV_REPORTING";
 
-/// Fixed value for `VSCodeShellEnvReporting`.
-pub const EnvValue_VSCodeShellEnvReporting:&str = "PATH,VIRTUAL_ENV,HOME,SHELL,PWD";
+/// Fixed value for `VSCodeShellEnvironmentReporting`.
+pub const EnvironmentValue_VSCodeShellEnvironmentReporting:&str = "PATH,VIRTUAL_ENV,HOME,SHELL,PWD";
 
 /// `VSCODE_STABLE` environment key (Dynamic).
-pub const Env_VSCodeStable:&str = "VSCODE_STABLE";
+pub const Environment_VSCodeStable:&str = "VSCODE_STABLE";
 
 /// `VSCODE_SHELL_LOGIN` environment key (Set).
-pub const Env_VSCodeShellLogin:&str = "VSCODE_SHELL_LOGIN";
+pub const Environment_VSCodeShellLogin:&str = "VSCODE_SHELL_LOGIN";
 
 /// Fixed value for `VSCodeShellLogin`.
-pub const EnvValue_VSCodeShellLogin:&str = "1";
+pub const EnvironmentValue_VSCodeShellLogin:&str = "1";
 
 /// `VSCODE_A11Y_MODE` environment key (Dynamic).
-pub const Env_VSCodeA11yMode:&str = "VSCODE_A11Y_MODE";
+pub const Environment_VSCodeAccessibilityMode:&str = "VSCODE_A11Y_MODE";
 
 /// `VSCODE_PATH_PREFIX` environment key (Dynamic).
-pub const Env_VSCodePathPrefix:&str = "VSCODE_PATH_PREFIX";
+pub const Environment_VSCodePathPrefix:&str = "VSCODE_PATH_PREFIX";
 
 /// `ZDOTDIR` environment key (Dynamic).
-pub const Env_ZdotDir:&str = "ZDOTDIR";
+pub const Environment_ZdotDirectory:&str = "ZDOTDIR";
 
 /// `USER_ZDOTDIR` environment key (Dynamic).
-pub const Env_UserZdotDir:&str = "USER_ZDOTDIR";
+pub const Environment_UserZdotDirectory:&str = "USER_ZDOTDIR";
 
 /// `VSCODE_SHELL_INTEGRATION` environment key (Set).
-pub const Env_VSCodeShellIntegration:&str = "VSCODE_SHELL_INTEGRATION";
+pub const Environment_VSCodeShellIntegration:&str = "VSCODE_SHELL_INTEGRATION";
 
 /// Fixed value for `VSCodeShellIntegration`.
-pub const EnvValue_VSCodeShellIntegration:&str = "1";
+pub const EnvironmentValue_VSCodeShellIntegration:&str = "1";
 
 /// `LAND_SHELL_INTEGRATION` environment key (Gate).
-pub const Env_LandShellIntegrationGate:&str = "LAND_SHELL_INTEGRATION";
+pub const Environment_LandShellIntegrationGate:&str = "LAND_SHELL_INTEGRATION";
 
 /// `portable-pty` PTY backend (Implemented).
-pub const Pty_PortablePty:&str = "portable-pty";
+pub const PTY_PortablePTY:&str = "portable-pty";
 
 /// `node-pty` PTY backend (UpstreamOnly).
-pub const Pty_NodePty:&str = "node-pty";
+pub const PTY_NodePTY:&str = "node-pty";
 
 /// `conpty` PTY backend (UpstreamOnly).
-pub const Pty_ConPty:&str = "conpty";
+pub const PTY_ConPTY:&str = "conpty";
 
 /// `winpty` PTY backend (Removed).
-pub const Pty_WinPty:&str = "winpty";
+pub const PTY_WinPTY:&str = "winpty";
 
 /// `terminal.integrated.enablePersistentSessions` persistence key (Setting).
 pub const Setting_EnablePersistentSessions:&str = "terminal.integrated.enablePersistentSessions";
@@ -275,7 +275,7 @@ pub const Setting_PersistentSessionReviveProcess:&str = "terminal.integrated.per
 pub const Setting_PersistentSessionScrollback:&str = "terminal.integrated.persistentSessionScrollback";
 
 /// `terminal.integrated.inheritEnv` persistence key (Setting).
-pub const Setting_InheritEnv:&str = "terminal.integrated.inheritEnv";
+pub const Setting_InheritEnvironment:&str = "terminal.integrated.inheritEnv";
 
 /// `terminal.integrated.environmentChangesRelaunch` persistence key (Setting).
 pub const Setting_EnvironmentChangesRelaunch:&str = "terminal.integrated.environmentChangesRelaunch";
@@ -308,13 +308,13 @@ pub const Setting_AutomationProfile:&str = "terminal.integrated.automationProfil
 pub const Setting_AgentHostProfile:&str = "terminal.integrated.agentHostProfile";
 
 /// `terminal.integrated.env` persistence key (PlatformSetting).
-pub const Setting_Env:&str = "terminal.integrated.env";
+pub const Setting_Environment:&str = "terminal.integrated.env";
 
 /// `terminal.integrated.shell` persistence key (LegacySetting).
 pub const Setting_Shell:&str = "terminal.integrated.shell";
 
 /// `terminal.integrated.shellArgs` persistence key (LegacySetting).
-pub const Setting_ShellArgs:&str = "terminal.integrated.shellArgs";
+pub const Setting_ShellArguments:&str = "terminal.integrated.shellArgs";
 
 /// Number of shell rows.
 pub const ShellCount:usize = 21;
@@ -332,7 +332,7 @@ pub const EnvironmentCount:usize = 18;
 pub const OscCount:usize = 24;
 
 /// Number of PTY backend rows.
-pub const PtyCount:usize = 4;
+pub const PTYCount:usize = 4;
 
 /// Number of persistence rows.
 pub const PersistenceCount:usize = 18;

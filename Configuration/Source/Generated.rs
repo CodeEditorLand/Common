@@ -77,6 +77,7 @@ pub mod TelemetrySchema;
 pub mod ServiceRegistry;
 
 /// Typed NLS projections owned by Maintain Tools NLS.
+#[path = "NLS.rs"]
 pub mod NLS;
 
 pub mod Contract;

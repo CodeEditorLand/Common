@@ -100,7 +100,7 @@ pub const ShellRows:&[super::Shell::Row] = &[
 
 		Integration:Some(super::Shell::Integration {
 			Script:"bash.rc",
-			Kind:super::Shell::InjectionKind::ArgsAfter,
+			Kind:super::Shell::InjectionKind::ArgumentsAfter,
 		}),
 
 		Upstream:"vs/platform/terminal/common/terminal.ts:144-152 (PosixShellType.Bash); vs/workbench/api/common/extHostTypes.ts:861-876; Land Terminal/Computation/Compute.rs",
@@ -230,7 +230,7 @@ pub const ShellRows:&[super::Shell::Row] = &[
 
 		Integration:Some(super::Shell::Integration {
 			Script:"zsh.zsh",
-			Kind:super::Shell::InjectionKind::ZdotDir,
+			Kind:super::Shell::InjectionKind::ZdotDirectory,
 		}),
 
 		Upstream:"vs/platform/terminal/common/terminal.ts:144-152 (PosixShellType.Zsh); vs/workbench/api/common/extHostTypes.ts:861-876; Land Terminal/Computation/Compute.rs",
@@ -1351,7 +1351,7 @@ pub const EnvironmentRows:&[super::Environment::Row] = &[
 	super::Environment::Row {
 		Key:"VSCODE_SHELL_ENV_REPORTING",
 
-		Symbol:"VSCodeShellEnvReporting",
+		Symbol:"VSCodeShellEnvironmentReporting",
 
 		Value:"PATH,VIRTUAL_ENV,HOME,SHELL,PWD",
 
@@ -1402,7 +1402,7 @@ pub const EnvironmentRows:&[super::Environment::Row] = &[
 	super::Environment::Row {
 		Key:"VSCODE_A11Y_MODE",
 
-		Symbol:"VSCodeA11yMode",
+		Symbol:"VSCodeAccessibilityMode",
 
 		Value:"<0|1>",
 
@@ -1436,7 +1436,7 @@ pub const EnvironmentRows:&[super::Environment::Row] = &[
 	super::Environment::Row {
 		Key:"ZDOTDIR",
 
-		Symbol:"ZdotDir",
+		Symbol:"ZdotDirectory",
 
 		Value:"<temp>",
 
@@ -1453,7 +1453,7 @@ pub const EnvironmentRows:&[super::Environment::Row] = &[
 	super::Environment::Row {
 		Key:"USER_ZDOTDIR",
 
-		Symbol:"UserZdotDir",
+		Symbol:"UserZdotDirectory",
 
 		Value:"<original>",
 
@@ -1997,7 +1997,7 @@ pub const OscRows:&[super::Osc::Row] = &[
 
 		LandCode:"CurrentDir",
 
-		Symbol:"ITerm_CurrentDir",
+		Symbol:"ITerm_CurrentDirectory",
 
 		Action:super::Osc::Action::CurrentDirectory,
 
@@ -2012,7 +2012,7 @@ pub const OscRows:&[super::Osc::Row] = &[
 		Upstream:"vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:317-322",
 	},
 	super::Osc::Row {
-		Protocol:super::Osc::Protocol::SetCwd,
+		Protocol:super::Osc::Protocol::SetCWD,
 
 		Ps:7,
 
@@ -2020,7 +2020,7 @@ pub const OscRows:&[super::Osc::Row] = &[
 
 		LandCode:"",
 
-		Symbol:"SetCwd",
+		Symbol:"SetCWD",
 
 		Action:super::Osc::Action::CurrentDirectory,
 
@@ -2035,7 +2035,7 @@ pub const OscRows:&[super::Osc::Row] = &[
 		Upstream:"vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:717-730",
 	},
 	super::Osc::Row {
-		Protocol:super::Osc::Protocol::SetWindowsFriendlyCwd,
+		Protocol:super::Osc::Protocol::SetWindowsFriendlyCWD,
 
 		Ps:9,
 
@@ -2043,9 +2043,9 @@ pub const OscRows:&[super::Osc::Row] = &[
 
 		LandCode:"9",
 
-		Symbol:"SetWindowsFriendlyCwd",
+		Symbol:"SetWindowsFriendlyCWD",
 
-		Action:super::Osc::Action::SetWindowsFriendlyCwd,
+		Action:super::Osc::Action::SetWindowsFriendlyCWD,
 
 		Format:"OSC 9 ; 9 ; <cwd> ST",
 
@@ -2064,7 +2064,7 @@ pub const PtyRows:&[super::Pty::Row] = &[
 	super::Pty::Row {
 		ID:"portable-pty",
 
-		Symbol:"PortablePty",
+		Symbol:"PortablePTY",
 
 		Status:super::Pty::Status::Implemented,
 
@@ -2079,7 +2079,7 @@ pub const PtyRows:&[super::Pty::Row] = &[
 	super::Pty::Row {
 		ID:"node-pty",
 
-		Symbol:"NodePty",
+		Symbol:"NodePTY",
 
 		Status:super::Pty::Status::UpstreamOnly,
 
@@ -2094,7 +2094,7 @@ pub const PtyRows:&[super::Pty::Row] = &[
 	super::Pty::Row {
 		ID:"conpty",
 
-		Symbol:"ConPty",
+		Symbol:"ConPTY",
 
 		Status:super::Pty::Status::UpstreamOnly,
 
@@ -2109,7 +2109,7 @@ pub const PtyRows:&[super::Pty::Row] = &[
 	super::Pty::Row {
 		ID:"winpty",
 
-		Symbol:"WinPty",
+		Symbol:"WinPTY",
 
 		Status:super::Pty::Status::Removed,
 
@@ -2197,7 +2197,7 @@ pub const PersistenceRows:&[super::Persistence::Row] = &[
 	super::Persistence::Row {
 		ID:"InheritEnv",
 
-		Symbol:"InheritEnv",
+		Symbol:"InheritEnvironment",
 
 		Key:"terminal.integrated.inheritEnv",
 
@@ -2450,7 +2450,7 @@ pub const PersistenceRows:&[super::Persistence::Row] = &[
 	super::Persistence::Row {
 		ID:"Env",
 
-		Symbol:"Env",
+		Symbol:"Environment",
 
 		Key:"terminal.integrated.env",
 
@@ -2496,7 +2496,7 @@ pub const PersistenceRows:&[super::Persistence::Row] = &[
 	super::Persistence::Row {
 		ID:"ShellArgs",
 
-		Symbol:"ShellArgs",
+		Symbol:"ShellArguments",
 
 		Key:"terminal.integrated.shellArgs",
 

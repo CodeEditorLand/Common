@@ -12,8 +12,8 @@
 //! - `Family`: `Posix`, `Windows` or `General`.
 //! - `LandType`: `Unknown`, `Bash`, `Fish`, `PowerShell` or `Zsh` — the values
 //!   of `Common::Terminal::ShellIntegration::DTO::TerminalShellType::Enum`.
-//! - `InjectionKind`: `ArgsAfter` (bash `--init-file`), `InitCommand` (fish
-//!   `--init-command source`), `ZdotDir` (zsh temporary `ZDOTDIR`) or
+//! - `InjectionKind`: `ArgumentsAfter` (bash `--init-file`), `InitCommand` (fish
+//!   `--init-command source`), `ZdotDirectory` (zsh temporary `ZDOTDIR`) or
 //!   `PowerShell` (`-NoExit -Command . <script>`).
 //!
 //! ## Limits
@@ -112,14 +112,14 @@ pub enum LandType {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum InjectionKind {
 	/// Append `--init-file <script>` after the user's arguments (bash).
-	ArgsAfter,
+	ArgumentsAfter,
 
 	/// Append `--init-command source "<script>"` (fish).
 	InitCommand,
 
 	/// Create a temporary `ZDOTDIR` with a `.zshrc` that sources the script
 	/// (zsh).
-	ZdotDir,
+	ZdotDirectory,
 
 	/// Append `-NoExit -Command . "<script>"` (PowerShell).
 	PowerShell,

@@ -3,7 +3,7 @@
 //! ## Contract
 //!
 //! - `TargetTempDirectory::Const`: `Target/tmp`, the shared target temporary
-//!   root Rest tests stage under and `Maintain Tools PruneIncremental` scans.
+//!   root Rest tests stage under and `Maintain Clean` scans.
 //! - `TestBuildCertificateFile::Const`: the build-only test-build contract
 //!   certificate, never checked in.
 //! - `VerifyManifestFile::Const`: the build verification manifest.

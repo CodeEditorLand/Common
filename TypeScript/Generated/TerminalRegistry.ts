@@ -18,9 +18,9 @@ export type TerminalShellLandType =
 	| "Zsh";
 
 export type TerminalInjectionKind =
-	| "ArgsAfter"
+	| "ArgumentsAfter"
 	| "InitCommand"
-	| "ZdotDir"
+	| "ZdotDirectory"
 	| "PowerShell";
 
 export interface TerminalIntegration {
@@ -63,11 +63,11 @@ export interface TerminalShellRow {
 
 export const TerminalShells: readonly TerminalShellRow[] = [
 	{ ID: "sh", Symbol: "Sh", UpstreamName: "Sh", Family: "Posix", VanillaValue: 1, VanillaKeys: ["sh"], LandType: "Unknown", ProfileName: "sh", Aliases: ["sh", "sh.exe"], Executables: ["sh"], WindowsExecutables: [], EnvironmentFirst: null, GitBashProbe: false, Integration: null, Upstream: "vs/platform/terminal/common/terminal.ts:144-152 (PosixShellType.Sh); vs/workbench/api/common/extHostTypes.ts:861-876 (TerminalShellType.Sh)" },
-	{ ID: "bash", Symbol: "Bash", UpstreamName: "Bash", Family: "Posix", VanillaValue: 2, VanillaKeys: ["bash"], LandType: "Bash", ProfileName: "bash", Aliases: ["bash", "bash.exe"], Executables: ["bash"], WindowsExecutables: [], EnvironmentFirst: null, GitBashProbe: false, Integration: { Script: "bash.rc", Kind: "ArgsAfter" }, Upstream: "vs/platform/terminal/common/terminal.ts:144-152 (PosixShellType.Bash); vs/workbench/api/common/extHostTypes.ts:861-876; Land Terminal/Computation/Compute.rs" },
+	{ ID: "bash", Symbol: "Bash", UpstreamName: "Bash", Family: "Posix", VanillaValue: 2, VanillaKeys: ["bash"], LandType: "Bash", ProfileName: "bash", Aliases: ["bash", "bash.exe"], Executables: ["bash"], WindowsExecutables: [], EnvironmentFirst: null, GitBashProbe: false, Integration: { Script: "bash.rc", Kind: "ArgumentsAfter" }, Upstream: "vs/platform/terminal/common/terminal.ts:144-152 (PosixShellType.Bash); vs/workbench/api/common/extHostTypes.ts:861-876; Land Terminal/Computation/Compute.rs" },
 	{ ID: "fish", Symbol: "Fish", UpstreamName: "Fish", Family: "Posix", VanillaValue: 3, VanillaKeys: ["fish"], LandType: "Fish", ProfileName: "fish", Aliases: ["fish", "fish.exe"], Executables: ["fish"], WindowsExecutables: [], EnvironmentFirst: null, GitBashProbe: false, Integration: { Script: "fish.fish", Kind: "InitCommand" }, Upstream: "vs/platform/terminal/common/terminal.ts:144-152 (PosixShellType.Fish); vs/workbench/api/common/extHostTypes.ts:861-876; Land Terminal/Computation/Compute.rs" },
 	{ ID: "csh", Symbol: "Csh", UpstreamName: "Csh", Family: "Posix", VanillaValue: 4, VanillaKeys: ["csh"], LandType: "Unknown", ProfileName: "csh", Aliases: [], Executables: [], WindowsExecutables: [], EnvironmentFirst: null, GitBashProbe: false, Integration: null, Upstream: "vs/platform/terminal/common/terminal.ts:144-152 (PosixShellType.Csh); vs/workbench/api/common/extHostTypes.ts:861-876" },
 	{ ID: "ksh", Symbol: "Ksh", UpstreamName: "Ksh", Family: "Posix", VanillaValue: 5, VanillaKeys: ["ksh"], LandType: "Unknown", ProfileName: "ksh", Aliases: [], Executables: [], WindowsExecutables: [], EnvironmentFirst: null, GitBashProbe: false, Integration: null, Upstream: "vs/platform/terminal/common/terminal.ts:144-152 (PosixShellType.Ksh); vs/workbench/api/common/extHostTypes.ts:861-876" },
-	{ ID: "zsh", Symbol: "Zsh", UpstreamName: "Zsh", Family: "Posix", VanillaValue: 6, VanillaKeys: ["zsh"], LandType: "Zsh", ProfileName: "zsh", Aliases: ["zsh", "zsh.exe"], Executables: ["zsh"], WindowsExecutables: [], EnvironmentFirst: null, GitBashProbe: false, Integration: { Script: "zsh.zsh", Kind: "ZdotDir" }, Upstream: "vs/platform/terminal/common/terminal.ts:144-152 (PosixShellType.Zsh); vs/workbench/api/common/extHostTypes.ts:861-876; Land Terminal/Computation/Compute.rs" },
+	{ ID: "zsh", Symbol: "Zsh", UpstreamName: "Zsh", Family: "Posix", VanillaValue: 6, VanillaKeys: ["zsh"], LandType: "Zsh", ProfileName: "zsh", Aliases: ["zsh", "zsh.exe"], Executables: ["zsh"], WindowsExecutables: [], EnvironmentFirst: null, GitBashProbe: false, Integration: { Script: "zsh.zsh", Kind: "ZdotDirectory" }, Upstream: "vs/platform/terminal/common/terminal.ts:144-152 (PosixShellType.Zsh); vs/workbench/api/common/extHostTypes.ts:861-876; Land Terminal/Computation/Compute.rs" },
 	{ ID: "cmd", Symbol: "CommandPrompt", UpstreamName: "CommandPrompt", Family: "Windows", VanillaValue: 7, VanillaKeys: ["cmd", "commandprompt"], LandType: "Unknown", ProfileName: "Command Prompt", Aliases: ["command prompt", "cmd", "cmd.exe"], Executables: ["cmd"], WindowsExecutables: [], EnvironmentFirst: "COMSPEC", GitBashProbe: false, Integration: null, Upstream: "vs/platform/terminal/common/terminal.ts:153-157 (WindowsShellType.CommandPrompt); vs/workbench/api/common/extHostTypes.ts:861-876; Land Terminal/Discovery/ResolveNamedShell.rs" },
 	{ ID: "gitbash", Symbol: "GitBash", UpstreamName: "GitBash", Family: "Windows", VanillaValue: 8, VanillaKeys: ["gitbash"], LandType: "Unknown", ProfileName: "Git Bash", Aliases: ["git bash"], Executables: ["bash"], WindowsExecutables: [], EnvironmentFirst: null, GitBashProbe: true, Integration: null, Upstream: "vs/platform/terminal/common/terminal.ts:153-157 (WindowsShellType.GitBash); vs/platform/terminal/node/terminalProfiles.ts:111-115,296-301; Land Terminal/Discovery/GitBashPath.rs" },
 	{ ID: "wsl", Symbol: "Wsl", UpstreamName: "Wsl", Family: "Windows", VanillaValue: null, VanillaKeys: [], LandType: "Unknown", ProfileName: "WSL", Aliases: [], Executables: [], WindowsExecutables: [], EnvironmentFirst: null, GitBashProbe: false, Integration: null, Upstream: "vs/platform/terminal/common/terminal.ts:153-157 (WindowsShellType.Wsl); vs/platform/terminal/node/terminalProfiles.ts:357-399" },
@@ -209,13 +209,13 @@ export const TerminalEnvironmentRows: readonly TerminalEnvironmentRow[] = [
 	{ Key: "TERM", Symbol: "Term", Value: "xterm-256color", Kind: "Set", Layer: "TerminalType", Platform: "Unix", Implemented: true, Upstream: "vs/platform/terminal/node/ptyService.ts (node-pty xterm-256color); Land TerminalProvider/Contract/ImplTerminalProvider.rs" },
 	{ Key: "VSCODE_NONCE", Symbol: "VSCodeNonce", Value: "<nonce>", Kind: "Dynamic", Layer: "Nonce", Platform: "Any", Implemented: true, Upstream: "vs/platform/terminal/node/terminalEnvironment.ts:91-93 (envMixin VSCODE_NONCE)" },
 	{ Key: "VSCODE_INJECTION", Symbol: "VSCodeInjection", Value: "1", Kind: "Set", Layer: "ShellIntegration", Platform: "Any", Implemented: false, Upstream: "vs/platform/terminal/node/terminalEnvironment.ts:87-89 (envMixin VSCODE_INJECTION)" },
-	{ Key: "VSCODE_SHELL_ENV_REPORTING", Symbol: "VSCodeShellEnvReporting", Value: "PATH,VIRTUAL_ENV,HOME,SHELL,PWD", Kind: "Set", Layer: "ShellIntegration", Platform: "Any", Implemented: false, Upstream: "vs/platform/terminal/node/terminalEnvironment.ts:94-105 (scopedDownShellEnvs)" },
+	{ Key: "VSCODE_SHELL_ENV_REPORTING", Symbol: "VSCodeShellEnvironmentReporting", Value: "PATH,VIRTUAL_ENV,HOME,SHELL,PWD", Kind: "Set", Layer: "ShellIntegration", Platform: "Any", Implemented: false, Upstream: "vs/platform/terminal/node/terminalEnvironment.ts:94-105 (scopedDownShellEnvs)" },
 	{ Key: "VSCODE_STABLE", Symbol: "VSCodeStable", Value: "<1|0>", Kind: "Dynamic", Layer: "ShellIntegration", Platform: "Any", Implemented: false, Upstream: "vs/platform/terminal/node/terminalEnvironment.ts:122,137,159,193" },
 	{ Key: "VSCODE_SHELL_LOGIN", Symbol: "VSCodeShellLogin", Value: "1", Kind: "Set", Layer: "ShellIntegration", Platform: "Any", Implemented: false, Upstream: "vs/platform/terminal/node/terminalEnvironment.ts:128,150,199" },
-	{ Key: "VSCODE_A11Y_MODE", Symbol: "VSCodeA11yMode", Value: "<0|1>", Kind: "Dynamic", Layer: "ShellIntegration", Platform: "Windows", Implemented: false, Upstream: "vs/platform/terminal/node/terminalEnvironment.ts:110" },
+	{ Key: "VSCODE_A11Y_MODE", Symbol: "VSCodeAccessibilityMode", Value: "<0|1>", Kind: "Dynamic", Layer: "ShellIntegration", Platform: "Windows", Implemented: false, Upstream: "vs/platform/terminal/node/terminalEnvironment.ts:110" },
 	{ Key: "VSCODE_PATH_PREFIX", Symbol: "VSCodePathPrefix", Value: "<prepends>", Kind: "Dynamic", Layer: "ShellIntegration", Platform: "Any", Implemented: false, Upstream: "vs/platform/terminal/node/terminalEnvironment.ts:291-313 (addEnvMixinPathPrefix)" },
-	{ Key: "ZDOTDIR", Symbol: "ZdotDir", Value: "<temp>", Kind: "Dynamic", Layer: "ShellIntegration", Platform: "Unix", Implemented: true, Upstream: "vs/platform/terminal/node/terminalEnvironment.ts:252; Land Terminal/Computation/Compute.rs zsh ZDOTDIR" },
-	{ Key: "USER_ZDOTDIR", Symbol: "UserZdotDir", Value: "<original>", Kind: "Dynamic", Layer: "ShellIntegration", Platform: "Unix", Implemented: false, Upstream: "vs/platform/terminal/node/terminalEnvironment.ts:253-254" },
+	{ Key: "ZDOTDIR", Symbol: "ZdotDirectory", Value: "<temp>", Kind: "Dynamic", Layer: "ShellIntegration", Platform: "Unix", Implemented: true, Upstream: "vs/platform/terminal/node/terminalEnvironment.ts:252; Land Terminal/Computation/Compute.rs zsh ZDOTDIR" },
+	{ Key: "USER_ZDOTDIR", Symbol: "UserZdotDirectory", Value: "<original>", Kind: "Dynamic", Layer: "ShellIntegration", Platform: "Unix", Implemented: false, Upstream: "vs/platform/terminal/node/terminalEnvironment.ts:253-254" },
 	{ Key: "VSCODE_SHELL_INTEGRATION", Symbol: "VSCodeShellIntegration", Value: "1", Kind: "Set", Layer: "ShellIntegration", Platform: "Any", Implemented: true, Upstream: "Land Mountain/scripts/shell-integration/*.sh|*.fish|*.ps1 read VSCODE_SHELL_INTEGRATION; Land Terminal/Computation/Compute.rs" },
 	{ Key: "LAND_SHELL_INTEGRATION", Symbol: "LandShellIntegrationGate", Value: "0", Kind: "Gate", Layer: "ShellIntegration", Platform: "Any", Implemented: true, Upstream: "Land Terminal/Computation/Compute.rs:9-16 (LAND_SHELL_INTEGRATION=0 disables injection)" },
 ];
@@ -224,8 +224,8 @@ export type TerminalOscProtocol =
 	| "FinalTerm"
 	| "VSCode"
 	| "ITerm"
-	| "SetCwd"
-	| "SetWindowsFriendlyCwd";
+	| "SetCWD"
+	| "SetWindowsFriendlyCWD";
 
 export type TerminalOscAction =
 	| "PromptStart"
@@ -245,7 +245,7 @@ export type TerminalOscAction =
 	| "EnvironmentEntry"
 	| "EnvironmentEnd"
 	| "CurrentDirectory"
-	| "SetWindowsFriendlyCwd";
+	| "SetWindowsFriendlyCWD";
 
 export type TerminalOscNonce = "None" | "Optional" | "Required";
 
@@ -295,9 +295,9 @@ export const TerminalOscRows: readonly TerminalOscRow[] = [
 	{ Protocol: "VSCode", Ps: 633, Code: "EnvSingleEntry", LandCode: "EnvSingleEntry", Symbol: "VSCode_EnvironmentEntry", Action: "EnvironmentEntry", Format: "OSC 633 ; EnvSingleEntry ; <EnvironmentKey> ; <EnvironmentValue> [; <Nonce>] ST", LandFormat: "", Nonce: "Optional", Handled: true, Upstream: "vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:280-290" },
 	{ Protocol: "VSCode", Ps: 633, Code: "EnvSingleEnd", LandCode: "EnvSingleEnd", Symbol: "VSCode_EnvironmentEnd", Action: "EnvironmentEnd", Format: "OSC 633 ; EnvSingleEnd [; <Nonce>] ST", LandFormat: "", Nonce: "Optional", Handled: true, Upstream: "vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:292-303" },
 	{ Protocol: "ITerm", Ps: 1337, Code: "SetMark", LandCode: "SetMark", Symbol: "ITerm_SetMark", Action: "SetMark", Format: "OSC 1337 ; SetMark ST", LandFormat: "", Nonce: "None", Handled: false, Upstream: "vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:309-315" },
-	{ Protocol: "ITerm", Ps: 1337, Code: "CurrentDir", LandCode: "CurrentDir", Symbol: "ITerm_CurrentDir", Action: "CurrentDirectory", Format: "OSC 1337 ; CurrentDir=<Cwd> ST", LandFormat: "", Nonce: "None", Handled: false, Upstream: "vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:317-322" },
-	{ Protocol: "SetCwd", Ps: 7, Code: "", LandCode: "", Symbol: "SetCwd", Action: "CurrentDirectory", Format: "OSC 7 ; scheme://cwd ST", LandFormat: "", Nonce: "None", Handled: false, Upstream: "vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:717-730" },
-	{ Protocol: "SetWindowsFriendlyCwd", Ps: 9, Code: "9", LandCode: "9", Symbol: "SetWindowsFriendlyCwd", Action: "SetWindowsFriendlyCwd", Format: "OSC 9 ; 9 ; <cwd> ST", LandFormat: "", Nonce: "None", Handled: false, Upstream: "vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:704" },
+	{ Protocol: "ITerm", Ps: 1337, Code: "CurrentDir", LandCode: "CurrentDir", Symbol: "ITerm_CurrentDirectory", Action: "CurrentDirectory", Format: "OSC 1337 ; CurrentDir=<Cwd> ST", LandFormat: "", Nonce: "None", Handled: false, Upstream: "vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:317-322" },
+	{ Protocol: "SetCWD", Ps: 7, Code: "", LandCode: "", Symbol: "SetCWD", Action: "CurrentDirectory", Format: "OSC 7 ; scheme://cwd ST", LandFormat: "", Nonce: "None", Handled: false, Upstream: "vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:717-730" },
+	{ Protocol: "SetWindowsFriendlyCWD", Ps: 9, Code: "9", LandCode: "9", Symbol: "SetWindowsFriendlyCWD", Action: "SetWindowsFriendlyCWD", Format: "OSC 9 ; 9 ; <cwd> ST", LandFormat: "", Nonce: "None", Handled: false, Upstream: "vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:704" },
 ];
 
 export type TerminalPtyStatus = "Implemented" | "UpstreamOnly" | "Removed";
@@ -319,10 +319,10 @@ export interface TerminalPtyBackendRow {
 }
 
 export const TerminalPtyBackends: readonly TerminalPtyBackendRow[] = [
-	{ ID: "portable-pty", Symbol: "PortablePty", Status: "Implemented", Platforms: "Any", Owner: "Mountain/TerminalProvider::CreateTerminal", Spawn: "portable_pty::NativePtySystem::openpty + CommandBuilder::spawn_command", Upstream: "Land TerminalProvider/Contract/ImplTerminalProvider.rs:272-289" },
-	{ ID: "node-pty", Symbol: "NodePty", Status: "UpstreamOnly", Platforms: "Any", Owner: "VS Code ptyHost (vs/platform/terminal/node/terminalProcess.ts)", Spawn: "node-pty spawn(executable, args, options)", Upstream: "vs/platform/terminal/node/terminalProcess.ts:23,322" },
-	{ ID: "conpty", Symbol: "ConPty", Status: "UpstreamOnly", Platforms: "Windows", Owner: "node-pty Windows backend", Spawn: "node-pty useConpty (Windows build >= 18309)", Upstream: "vs/platform/terminal/node/terminalProcess.ts:161-162" },
-	{ ID: "winpty", Symbol: "WinPty", Status: "Removed", Platforms: "Windows", Owner: "removed upstream", Spawn: "", Upstream: "vs/platform/terminal/node/terminalProcess.ts:257 (Winpty has been removed)" },
+	{ ID: "portable-pty", Symbol: "PortablePTY", Status: "Implemented", Platforms: "Any", Owner: "Mountain/TerminalProvider::CreateTerminal", Spawn: "portable_pty::NativePtySystem::openpty + CommandBuilder::spawn_command", Upstream: "Land TerminalProvider/Contract/ImplTerminalProvider.rs:272-289" },
+	{ ID: "node-pty", Symbol: "NodePTY", Status: "UpstreamOnly", Platforms: "Any", Owner: "VS Code ptyHost (vs/platform/terminal/node/terminalProcess.ts)", Spawn: "node-pty spawn(executable, args, options)", Upstream: "vs/platform/terminal/node/terminalProcess.ts:23,322" },
+	{ ID: "conpty", Symbol: "ConPTY", Status: "UpstreamOnly", Platforms: "Windows", Owner: "node-pty Windows backend", Spawn: "node-pty useConpty (Windows build >= 18309)", Upstream: "vs/platform/terminal/node/terminalProcess.ts:161-162" },
+	{ ID: "winpty", Symbol: "WinPTY", Status: "Removed", Platforms: "Windows", Owner: "removed upstream", Spawn: "", Upstream: "vs/platform/terminal/node/terminalProcess.ts:257 (Winpty has been removed)" },
 ];
 
 export type TerminalPersistenceKind =
@@ -368,7 +368,7 @@ export const TerminalPersistenceRows: readonly TerminalPersistenceRow[] = [
 	{ ID: "EnablePersistentSessions", Symbol: "EnablePersistentSessions", Key: "terminal.integrated.enablePersistentSessions", Kind: "Setting", ValueType: "Boolean", Default: "true", EnumValues: [], Scope: "window", Implemented: false, Owner: "Mountain/TerminalProvider (layout storage)", Upstream: "vs/workbench/contrib/terminal/common/terminalConfiguration.ts:567-571" },
 	{ ID: "PersistentSessionReviveProcess", Symbol: "PersistentSessionReviveProcess", Key: "terminal.integrated.persistentSessionReviveProcess", Kind: "Setting", ValueType: "String", Default: "onExit", EnumValues: ["onExit", "onExitAndWindowClose", "never"], Scope: "window", Implemented: false, Owner: "Mountain/TerminalProvider (layout storage)", Upstream: "vs/workbench/contrib/terminal/common/terminalConfiguration.ts:572-582" },
 	{ ID: "PersistentSessionScrollback", Symbol: "PersistentSessionScrollback", Key: "terminal.integrated.persistentSessionScrollback", Kind: "Setting", ValueType: "Number", Default: "100", EnumValues: [], Scope: "application", Implemented: false, Owner: "Mountain/TerminalProvider (layout storage)", Upstream: "vs/platform/terminal/common/terminalPlatformConfiguration.ts:401-406" },
-	{ ID: "InheritEnv", Symbol: "InheritEnv", Key: "terminal.integrated.inheritEnv", Kind: "Setting", ValueType: "Boolean", Default: "true", EnumValues: [], Scope: "application", Implemented: false, Owner: "Mountain/TerminalProvider", Upstream: "vs/platform/terminal/common/terminalPlatformConfiguration.ts:395-400" },
+	{ ID: "InheritEnv", Symbol: "InheritEnvironment", Key: "terminal.integrated.inheritEnv", Kind: "Setting", ValueType: "Boolean", Default: "true", EnumValues: [], Scope: "application", Implemented: false, Owner: "Mountain/TerminalProvider", Upstream: "vs/platform/terminal/common/terminalPlatformConfiguration.ts:395-400" },
 	{ ID: "EnvironmentChangesRelaunch", Symbol: "EnvironmentChangesRelaunch", Key: "terminal.integrated.environmentChangesRelaunch", Kind: "Setting", ValueType: "Boolean", Default: "true", EnumValues: [], Scope: "window", Implemented: false, Owner: "Mountain/TerminalProvider", Upstream: "vs/workbench/contrib/terminal/common/terminalConfiguration.ts:487-491" },
 	{ ID: "UseWslProfiles", Symbol: "UseWslProfiles", Key: "terminal.integrated.useWslProfiles", Kind: "Setting", ValueType: "Boolean", Default: "true", EnumValues: [], Scope: "window", Implemented: false, Owner: "Mountain/TerminalProvider (WSL profiles not implemented)", Upstream: "vs/platform/terminal/common/terminalPlatformConfiguration.ts:390-394" },
 	{ ID: "WindowsUseConptyDll", Symbol: "WindowsUseConptyDll", Key: "terminal.integrated.windowsUseConptyDll", Kind: "Setting", ValueType: "Boolean", Default: "true", EnumValues: [], Scope: "window", Implemented: false, Owner: "Mountain/TerminalProvider (portable-pty backend)", Upstream: "vs/workbench/contrib/terminal/common/terminalConfiguration.ts:497-502" },
@@ -379,9 +379,9 @@ export const TerminalPersistenceRows: readonly TerminalPersistenceRow[] = [
 	{ ID: "Profiles", Symbol: "Profiles", Key: "terminal.integrated.profiles", Kind: "PlatformSetting", ValueType: "Object", Default: "{}", EnumValues: [], Scope: "window", Implemented: true, Owner: "Mountain/EnvironmentProvider/Identity/ResolveTerminalProfiles", Upstream: "vs/platform/terminal/common/terminalPlatformConfiguration.ts:228-249; vs/platform/terminal/common/terminal.ts:37-39" },
 	{ ID: "AutomationProfile", Symbol: "AutomationProfile", Key: "terminal.integrated.automationProfile", Kind: "PlatformSetting", ValueType: "Object", Default: "null", EnumValues: [], Scope: "window", Implemented: true, Owner: "Mountain/EnvironmentProvider/Identity/ResolveTerminalProfiles", Upstream: "vs/platform/terminal/common/terminalPlatformConfiguration.ts:135-170; vs/platform/terminal/common/terminal.ts:31-33" },
 	{ ID: "AgentHostProfile", Symbol: "AgentHostProfile", Key: "terminal.integrated.agentHostProfile", Kind: "PlatformSetting", ValueType: "Object", Default: "null", EnumValues: [], Scope: "window", Implemented: false, Owner: "not consumed", Upstream: "vs/platform/terminal/common/terminalPlatformConfiguration.ts:171-227; vs/platform/terminal/common/terminal.ts:34-36" },
-	{ ID: "Env", Symbol: "Env", Key: "terminal.integrated.env", Kind: "PlatformSetting", ValueType: "Object", Default: "{}", EnumValues: [], Scope: "window", Implemented: false, Owner: "not consumed", Upstream: "vs/workbench/contrib/terminal/common/terminalConfiguration.ts:470-486; vs/platform/terminal/common/terminal.ts:95-97" },
+	{ ID: "Env", Symbol: "Environment", Key: "terminal.integrated.env", Kind: "PlatformSetting", ValueType: "Object", Default: "{}", EnumValues: [], Scope: "window", Implemented: false, Owner: "not consumed", Upstream: "vs/workbench/contrib/terminal/common/terminalConfiguration.ts:470-486; vs/platform/terminal/common/terminal.ts:95-97" },
 	{ ID: "Shell", Symbol: "Shell", Key: "terminal.integrated.shell", Kind: "LegacySetting", ValueType: "String", Default: "", EnumValues: [], Scope: "window", Implemented: true, Owner: "Mountain/EnvironmentProvider/Identity/ResolveTerminalProfiles", Upstream: "Land legacy support in Terminal/Profiles/ResolveDefaultProfile.rs; upstream deprecates in favor of defaultProfile" },
-	{ ID: "ShellArgs", Symbol: "ShellArgs", Key: "terminal.integrated.shellArgs", Kind: "LegacySetting", ValueType: "Array", Default: "[]", EnumValues: [], Scope: "window", Implemented: true, Owner: "Mountain/EnvironmentProvider/Identity/ResolveTerminalProfiles", Upstream: "Land legacy support in Terminal/Profiles/ResolveDefaultProfile.rs; upstream deprecates in favor of defaultProfile" },
+	{ ID: "ShellArgs", Symbol: "ShellArguments", Key: "terminal.integrated.shellArgs", Kind: "LegacySetting", ValueType: "Array", Default: "[]", EnumValues: [], Scope: "window", Implemented: true, Owner: "Mountain/EnvironmentProvider/Identity/ResolveTerminalProfiles", Upstream: "Land legacy support in Terminal/Profiles/ResolveDefaultProfile.rs; upstream deprecates in favor of defaultProfile" },
 	{ ID: "TerminalLayoutInfo", Symbol: "TerminalLayoutInfo", Key: "", Kind: "StorageKey", ValueType: "Object", Default: "null", EnumValues: [], Scope: "workspace", Implemented: true, Owner: "Common::IPC::Channel::Wire::Terminal_Layout_Info", Upstream: "Land IPC/ReactorDomainCommands/Runtime/Execute.rs:788-817,962-983; Common Workbench/IPC/Channel.rs:1329" },
 ];
 

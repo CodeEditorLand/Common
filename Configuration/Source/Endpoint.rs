@@ -17,7 +17,7 @@
 //! - `Resolve::Fn(Rows, Service, Lookup) -> Result<u16, Error>`: resolves the
 //!   environment override (or alias), refuses an unparseable or zero value, and
 //!   falls back to the row's default port when no override is set.
-//! - `MountainGRPC`, `CocoonGRPC`, `AirGRPC`, `GroveGRPC`, `MountainDebugREPL`,
+//! - `MountaingRPC`, `CocoongRPC`, `AirgRPC`, `GrovegRPC`, `MountainDebugREPL`,
 //!   `MountainDebugREPLProbe`, `WebView2CDP` and `NodeInspectorCDP` name the
 //!   fixed services; dynamic ephemeral listeners (`0` = ephemeral) stay
 //!   runtime-resolved and are not constants here.

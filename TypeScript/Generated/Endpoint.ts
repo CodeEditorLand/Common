@@ -23,55 +23,55 @@ export interface EndpointRow {
 }
 
 export const Endpoints: readonly EndpointRow[] = [
-	{ Service: "MountainGRPC", DefaultPort: 50051, Host: "127.0.0.1", EnvironmentOverride: "NetworkMountainPort", Aliases: ["MOUNTAIN_GRPC_PORT", "LAND_MOUNTAIN_GRPC"], Protocol: "gRPC", Owner: "Mountain/Vine" },
-	{ Service: "CocoonGRPC", DefaultPort: 50052, Host: "127.0.0.1", EnvironmentOverride: "COCOON_GRPC_PORT", Aliases: ["NetworkCocoonPort"], Protocol: "gRPC", Owner: "Cocoon/Mountain" },
-	{ Service: "AirGRPC", DefaultPort: 50053, Host: "[::1]", EnvironmentOverride: "AIR_GRPC_PORT", Aliases: [], Protocol: "gRPC", Owner: "Air/Vine" },
-	{ Service: "GroveGRPC", DefaultPort: 50050, Host: "127.0.0.1", EnvironmentOverride: "GROVE_GRPC_PORT", Aliases: [], Protocol: "gRPC", Owner: "Grove" },
+	{ Service: "MountaingRPC", DefaultPort: 50051, Host: "127.0.0.1", EnvironmentOverride: "NetworkMountainPort", Aliases: ["MOUNTAIN_GRPC_PORT", "LAND_MOUNTAIN_GRPC"], Protocol: "gRPC", Owner: "Mountain/Vine" },
+	{ Service: "CocoongRPC", DefaultPort: 50052, Host: "127.0.0.1", EnvironmentOverride: "COCOON_GRPC_PORT", Aliases: ["NetworkCocoonPort"], Protocol: "gRPC", Owner: "Cocoon/Mountain" },
+	{ Service: "AirgRPC", DefaultPort: 50053, Host: "[::1]", EnvironmentOverride: "AIR_GRPC_PORT", Aliases: [], Protocol: "gRPC", Owner: "Air/Vine" },
+	{ Service: "GrovegRPC", DefaultPort: 50050, Host: "127.0.0.1", EnvironmentOverride: "GROVE_GRPC_PORT", Aliases: [], Protocol: "gRPC", Owner: "Grove" },
 	{ Service: "MountainDebugREPL", DefaultPort: 5051, Host: "127.0.0.1", EnvironmentOverride: "DebugREPLPort", Aliases: [], Protocol: "TCP", Owner: "Mountain" },
 	{ Service: "MountainDebugREPLProbe", DefaultPort: 5052, Host: "127.0.0.1", EnvironmentOverride: "LAND_REPL_PORT", Aliases: [], Protocol: "TCP", Owner: "Mountain/Test" },
 	{ Service: "WebView2CDP", DefaultPort: 9222, Host: "127.0.0.1", EnvironmentOverride: "CdpPort", Aliases: [], Protocol: "CDP", Owner: "Mountain" },
 	{ Service: "NodeInspectorCDP", DefaultPort: 9229, Host: "127.0.0.1", EnvironmentOverride: "LAND_CDP_PORT", Aliases: [], Protocol: "CDP", Owner: "Water/Harness" },
 ];
 
-export const MountainGRPC_DefaultPort = 50051;
+export const MountaingRPC_DefaultPort = 50051;
 
-export const MountainGRPC_DefaultHost = "127.0.0.1";
+export const MountaingRPC_DefaultHost = "127.0.0.1";
 
-export const MountainGRPC_DefaultAddress = "127.0.0.1:50051";
+export const MountaingRPC_DefaultAddress = "127.0.0.1:50051";
 
-export const MountainGRPC_LoopbackV6Address = "[::1]:50051";
+export const MountaingRPC_LoopbackV6Address = "[::1]:50051";
 
-export const MountainGRPC_EnvironmentOverride = "NetworkMountainPort";
+export const MountaingRPC_EnvironmentOverride = "NetworkMountainPort";
 
-export const CocoonGRPC_DefaultPort = 50052;
+export const CocoongRPC_DefaultPort = 50052;
 
-export const CocoonGRPC_DefaultHost = "127.0.0.1";
+export const CocoongRPC_DefaultHost = "127.0.0.1";
 
-export const CocoonGRPC_DefaultAddress = "127.0.0.1:50052";
+export const CocoongRPC_DefaultAddress = "127.0.0.1:50052";
 
-export const CocoonGRPC_LoopbackV6Address = "[::1]:50052";
+export const CocoongRPC_LoopbackV6Address = "[::1]:50052";
 
-export const CocoonGRPC_EnvironmentOverride = "COCOON_GRPC_PORT";
+export const CocoongRPC_EnvironmentOverride = "COCOON_GRPC_PORT";
 
-export const AirGRPC_DefaultPort = 50053;
+export const AirgRPC_DefaultPort = 50053;
 
-export const AirGRPC_DefaultHost = "[::1]";
+export const AirgRPC_DefaultHost = "[::1]";
 
-export const AirGRPC_DefaultAddress = "[::1]:50053";
+export const AirgRPC_DefaultAddress = "[::1]:50053";
 
-export const AirGRPC_LoopbackV6Address = "[::1]:50053";
+export const AirgRPC_LoopbackV6Address = "[::1]:50053";
 
-export const AirGRPC_EnvironmentOverride = "AIR_GRPC_PORT";
+export const AirgRPC_EnvironmentOverride = "AIR_GRPC_PORT";
 
-export const GroveGRPC_DefaultPort = 50050;
+export const GrovegRPC_DefaultPort = 50050;
 
-export const GroveGRPC_DefaultHost = "127.0.0.1";
+export const GrovegRPC_DefaultHost = "127.0.0.1";
 
-export const GroveGRPC_DefaultAddress = "127.0.0.1:50050";
+export const GrovegRPC_DefaultAddress = "127.0.0.1:50050";
 
-export const GroveGRPC_LoopbackV6Address = "[::1]:50050";
+export const GrovegRPC_LoopbackV6Address = "[::1]:50050";
 
-export const GroveGRPC_EnvironmentOverride = "GROVE_GRPC_PORT";
+export const GrovegRPC_EnvironmentOverride = "GROVE_GRPC_PORT";
 
 export const MountainDebugREPL_DefaultPort = 5051;
 

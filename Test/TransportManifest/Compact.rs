@@ -1,5 +1,5 @@
-//! # Common::Test::TransportManifest::Compact: compact borrowed row tables map to the owned rows
+//! # Common::Test::TransportManifest::Compact: packed column tables map to the owned rows
 
-/// Compact entry and channel rows map to the owned rows.
-#[path = "Compact/Compact_Map_Rows_To_Owned.rs"]
-mod Compact_Map_Rows_To_Owned;
+/// Packed entry and channel columns map to the owned rows.
+#[path = "Compact/Compact_Map_Columns_To_Owned.rs"]
+mod Compact_Map_Columns_To_Owned;

@@ -94,9 +94,9 @@ fn Duplicate_Binding_And_Override_Are_Refused() {
 fn Resolve_Prefers_Primary_Then_Alias_Then_Default() {
 	let Unset = |_:&str| None;
 
-	assert_eq!(Resolve::Fn(Table::Rows, "MountainGRPC", Unset), Ok(50051));
+	assert_eq!(Resolve::Fn(Table::Rows, "MountaingRPC", Unset), Ok(50051));
 
-	assert_eq!(Resolve::Fn(Table::Rows, "CocoonGRPC", Unset), Ok(50052));
+	assert_eq!(Resolve::Fn(Table::Rows, "CocoongRPC", Unset), Ok(50052));
 
 	assert_eq!(
 		Resolve::Fn(Table::Rows, "MountainDebugREPLProbe", Unset),
@@ -109,18 +109,18 @@ fn Resolve_Prefers_Primary_Then_Alias_Then_Default() {
 		(Name == "NetworkMountainPort").then(|| "51051".to_string())
 	};
 
-	assert_eq!(Resolve::Fn(Table::Rows, "MountainGRPC", Primary), Ok(51051));
+	assert_eq!(Resolve::Fn(Table::Rows, "MountaingRPC", Primary), Ok(51051));
 
 	let Alias = |Name:&str| {
 		(Name == "MOUNTAIN_GRPC_PORT").then(|| " 51052 ".to_string())
 	};
 
-	assert_eq!(Resolve::Fn(Table::Rows, "MountainGRPC", Alias), Ok(51052));
+	assert_eq!(Resolve::Fn(Table::Rows, "MountaingRPC", Alias), Ok(51052));
 
 	let Runtime =
 		|Name:&str| (Name == "COCOON_GRPC_PORT").then(|| "51053".to_string());
 
-	assert_eq!(Resolve::Fn(Table::Rows, "CocoonGRPC", Runtime), Ok(51053));
+	assert_eq!(Resolve::Fn(Table::Rows, "CocoongRPC", Runtime), Ok(51053));
 }
 
 #[test]
@@ -128,7 +128,7 @@ fn Resolve_Refuses_Invalid_Overrides_And_Unknown_Services() {
 	let Invalid = |_:&str| Some("not-a-port".to_string());
 
 	assert_eq!(
-		Resolve::Fn(Table::Rows, "MountainGRPC", Invalid),
+		Resolve::Fn(Table::Rows, "MountaingRPC", Invalid),
 		Err(Error::Invalid_Override(
 			"NetworkMountainPort=not-a-port".to_string()
 		))
@@ -137,7 +137,7 @@ fn Resolve_Refuses_Invalid_Overrides_And_Unknown_Services() {
 	let Zero = |_:&str| Some("0".to_string());
 
 	assert!(matches!(
-		Resolve::Fn(Table::Rows, "CocoonGRPC", Zero),
+		Resolve::Fn(Table::Rows, "CocoongRPC", Zero),
 		Err(Error::Invalid_Override(_))
 	));
 

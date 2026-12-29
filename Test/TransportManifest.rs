@@ -16,9 +16,9 @@
 //!   and duplicate non-zero numeric ids; the manifest check refuses an
 //!   unresolved `ChannelID`; `Catalog` lookups find rows by id, numeric id,
 //!   kind, owner, priority, wire, channel and method.
-//! - `Compact`: the borrowed static rows map one row at a time into the owned
-//!   entries and channels with the same values and the existing `None()` policy
-//!   defaults.
+//! - `Compact`: the packed static columns map one row at a time into the owned
+//!   entries and channels with the same values, the absent-value index 0 and
+//!   the existing `None()` policy defaults.
 //! - `Policy`: the generated transport policy agrees with the authored table
 //!   and carries one row per channel wire in registry order.
 //! - `MUST` fail when a row is accepted despite violating the contract or when

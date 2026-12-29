@@ -16,10 +16,7 @@ impl Struct {
 		);
 
 		if self.RetryJitterEnabled {
-			let Nanoseconds = std::time::SystemTime::now()
-				.duration_since(std::time::UNIX_EPOCH)
-				.map(|Duration| Duration.subsec_nanos())
-				.unwrap_or(0);
+			let Nanoseconds = Hosted::Time::Now_Nanos::Fn();
 
 			let JitterAmount = Delay.as_millis() as f64 * 0.25;
 

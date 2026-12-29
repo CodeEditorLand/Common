@@ -1,52 +1,98 @@
-//! # Transport::Manifest::Entry::Compact::Build::Entries: build the owned manifest entries from the compact borrowed rows
+//! # Transport::Manifest::Entry::Compact::Build::Entries: build the owned manifest entries from the packed entry columns
 
-/// Build one owned manifest entry per compact row, in declaration order.
-pub fn Fn(Rows:&[super::super::Entry::Struct]) -> Vec<Entry> {
-	Rows.iter()
-		.map(|Row| {
+/// Build one owned manifest entry per packed column row, in declaration order.
+pub fn Fn(Columns:&super::super::Columns::Entry::Struct) -> Vec<Entry> {
+	let Strings = Columns.Strings;
+
+	let Count = Columns.ID.len();
+
+	(0..Count)
+		.map(|Index| {
+			let Shape = match Columns.ShapeSource[Index] {
+				ShapeSource::None => ShapeRef::None(),
+
+				Source => ShapeRef::New(
+					Text(Strings, Columns.ShapeName, Index),
+
+					Text(Strings, Columns.ShapeSchemaID, Index),
+
+					Source,
+				),
+			};
+
+			let Proxy = Optional(Strings, Columns.ProxyID, Index).map(|ID| {
+				ProxyRef::New(ID, Text(Strings, Columns.ProxyInterface, Index))
+			});
+
+			let EffectClaim =
+				Optional(Strings, Columns.EffectClaimDomain, Index).map(|Domain| {
+					EffectClaimRef::New(
+						Domain,
+						Text(Strings, Columns.EffectClaimMethod, Index),
+					)
+				});
+
+			let ChannelID = Optional(Strings, Columns.ChannelID, Index)
+				.map(|ID| ChannelID::New(ID));
+
+			let Start = Columns.TransportStart[Index] as usize;
+
+			let End = Columns.TransportStart[Index + 1] as usize;
+
 			Entry {
-				ID:String::from(Row.ID),
+				ID:String::from(Text(Strings, Columns.ID, Index)),
 
-				Kind:Row.Kind,
+				Kind:Columns.Kind[Index],
 
-				Direction:Row.Direction,
+				Direction:Columns.Direction[Index],
 
-				Wire:Row.Wire,
+				Wire:Columns.Wire[Index],
 
-				Shape:match Row.Shape {
-					Some(Shape) => {
-						ShapeRef::New(Shape.Name, Shape.SchemaID, Shape.Source)
-					},
+				Shape:Shape,
 
-					None => ShapeRef::None(),
-				},
-
-				Proxy:Row
-					.Proxy
-					.map(|Proxy| ProxyRef::New(Proxy.ID, Proxy.Interface)),
+				Proxy:Proxy,
 
 				Handler:HandlerRef::New(
-					Row.Handler.Wire,
-					Row.Handler.Module,
-					Row.Handler.Function,
+					Text(Strings, Columns.HandlerWire, Index),
+
+					Text(Strings, Columns.HandlerModule, Index),
+
+					Text(Strings, Columns.HandlerFunction, Index),
 				),
 
-				EffectClaim:Row.EffectClaim.map(|Claim| {
-					EffectClaimRef::New(Claim.Domain, Claim.Method)
-				}),
+				EffectClaim:EffectClaim,
 
-				ChannelID:Row.ChannelID.map(|ID| ChannelID::New(ID)),
+				ChannelID:ChannelID,
 
 				Cancellation:Cancellation::None(),
 
-				Priority:Row.Priority,
+				Priority:Columns.Priority[Index],
 
-				Owner:Row.Owner,
+				Owner:Columns.Owner[Index],
 
-				Transports:Row.Transports.to_vec(),
+				Transports:Columns.Transports[Start..End].to_vec(),
 			}
 		})
 		.collect()
+}
+
+/// The string at `Column[Index]` in the shared pool.
+fn Text(Strings:&[&'static str], Column:&[u16], Index:usize) -> &'static str {
+	Strings[Column[Index] as usize]
+}
+
+/// The string at `Column[Index]`, or `None` when the index is the absent
+/// value 0.
+fn Optional(
+	Strings:&[&'static str],
+	Column:&[u16],
+	Index:usize,
+) -> Option<&'static str> {
+	match Text(Strings, Column, Index) {
+		"" => None,
+
+		Value => Some(Value),
+	}
 }
 
 use crate::Transport::Manifest::Entry::{
@@ -57,4 +103,5 @@ use crate::Transport::Manifest::Entry::{
 	HandlerRef,
 	ProxyRef,
 	ShapeRef,
+	ShapeSource,
 };

@@ -28,7 +28,7 @@ import {
 	ErrorCodes,
 	ErrorTaxonomy,
 	FindError,
-	FromGRPCStatus,
+	FromgRPCStatus,
 	FromHTTPStatus,
 	FromLegacyErrorType,
 	FromRPCCode,
@@ -124,11 +124,11 @@ describe("generated error taxonomy", () => {
 			UnknownErrorCode,
 		);
 
-		expect(FromGRPCStatus(5).code).toBe("common.filesystem.not-found");
+		expect(FromgRPCStatus(5).code).toBe("common.filesystem.not-found");
 
-		expect(FromGRPCStatus(4).code).toBe("common.transport.timeout");
+		expect(FromgRPCStatus(4).code).toBe("common.transport.timeout");
 
-		expect(FromGRPCStatus(99).code).toBe(UnknownErrorCode);
+		expect(FromgRPCStatus(99).code).toBe(UnknownErrorCode);
 
 		expect(FromHTTPStatus(404).code).toBe("common.filesystem.not-found");
 

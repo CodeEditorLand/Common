@@ -19,7 +19,9 @@
 //!   by `Tools::NLS`.
 
 /// Generated extension manifest NLS bundle projection.
+#[path = "Generated/NLS/PackageBundles.rs"]
 pub mod PackageBundles;
 
 /// Generated locale registry projection.
+#[path = "Generated/NLS/Locales.rs"]
 pub mod Locales;

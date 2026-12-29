@@ -464,7 +464,7 @@ pub const EVENTS:&[Event] = &[
 	),
 	Span(
 		"lifecycle:config:initialize",
-		"LifecycleConfigInitialize",
+		"LifecycleConfigurationInitialize",
 		Severity::Info,
 		Privacy::Operational,
 		&[],
@@ -478,7 +478,7 @@ pub const EVENTS:&[Event] = &[
 	),
 	Span(
 		"lifecycle:config:remerge-after-extension-scan",
-		"LifecycleConfigRemergeAfterExtensionScan",
+		"LifecycleConfigurationRemergeAfterExtensionScan",
 		Severity::Info,
 		Privacy::Operational,
 		&[],
@@ -1334,7 +1334,7 @@ pub fn SessionStartName(Tier:&str) -> String {
 pub fn ErrorName(Tier:&str) -> String { format!("land:{}:error", Tier) }
 
 /// OTel span name for one Mountain IPC invocation outcome.
-pub fn IpcSpanName(Command:&str, Error:bool) -> String {
+pub fn IPCSpanName(Command:&str, Error:bool) -> String {
 	match Error {
 		true => format!("land:mountain:ipc:{}:error", Command),
 
@@ -1885,7 +1885,7 @@ pub fn Render_Rust() -> String {
 
 	Out.push_str("/// OTel span name for an error event of one tier.\npub fn ErrorName(Tier:&str) -> String {\n\tcrate::Telemetry::Schema::ErrorName(Tier)\n}\n\n");
 
-	Out.push_str("/// OTel span name for one Mountain IPC invocation outcome.\npub fn IpcSpanName(Command:&str, Error:bool) -> String {\n\tcrate::Telemetry::Schema::IpcSpanName(Command, Error)\n}\n\n");
+	Out.push_str("/// OTel span name for one Mountain IPC invocation outcome.\npub fn IPCSpanName(Command:&str, Error:bool) -> String {\n\tcrate::Telemetry::Schema::IPCSpanName(Command, Error)\n}\n\n");
 
 	Out.push_str("/// Validate one wire event id and its properties against the schema.\npub fn Validate_Event(Id:&str, Properties:&[(&str, &str)]) -> Result<(), crate::Telemetry::Schema::Refusal> {\n\tcrate::Telemetry::Schema::Validate_Event(Id, Properties)\n}\n\n");
 

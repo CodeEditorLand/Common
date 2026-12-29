@@ -37,15 +37,15 @@ import {
 	ErrorShape,
 	FieldRole,
 	Framing,
-	GRPC_FRAME_FLAG_END_STREAM,
-	GRPC_FRAME_FLAG_MESSAGE,
-	GRPC_FRAME_FLAG_TRAILERS,
-	GRPC_FRAME_HEADER_BYTES,
-	GRPC_FRAME_LENGTH_BYTES,
-	GRPC_FRAME_LENGTH_OFFSET,
-	GRPC_MAX_MESSAGE_BYTES,
-	GRPC_NOTIFICATION_QUEUE_CAPACITY,
-	GRPC_SINK_CAPACITY,
+	gRPC_FRAME_FLAG_END_STREAM,
+	gRPC_FRAME_FLAG_MESSAGE,
+	gRPC_FRAME_FLAG_TRAILERS,
+	gRPC_FRAME_HEADER_BYTES,
+	gRPC_FRAME_LENGTH_BYTES,
+	gRPC_FRAME_LENGTH_OFFSET,
+	gRPC_MAX_MESSAGE_BYTES,
+	gRPC_NOTIFICATION_QUEUE_CAPACITY,
+	gRPC_SINK_CAPACITY,
 	LENGTH_PREFIX_HEADER_BYTES,
 	ResolveCarrier,
 	ResolveChannel,
@@ -66,21 +66,21 @@ describe("TransportPolicy", () => {
 			CARRIER_POLICIES.length,
 		);
 
-		const GRPC = ResolveCarrier(Carrier.gRPC);
+		const gRPC = ResolveCarrier(Carrier.gRPC);
 
-		expect(GRPC.Framing).toBe(Framing.GRPCLengthPrefixed);
+		expect(gRPC.Framing).toBe(Framing.gRPCLengthPrefixed);
 
-		expect(GRPC.Correlation).toBe(Correlation.RequestIdentifier);
+		expect(gRPC.Correlation).toBe(Correlation.RequestIdentifier);
 
-		expect(GRPC.Cancellation).toBe(Cancellation.GRPCCancel);
+		expect(gRPC.Cancellation).toBe(Cancellation.gRPCCancel);
 
-		expect(GRPC.ErrorShape).toBe(ErrorShape.RPCError);
+		expect(gRPC.ErrorShape).toBe(ErrorShape.RPCError);
 
-		expect(GRPC.Backpressure).toBe(Backpressure.Bounded);
+		expect(gRPC.Backpressure).toBe(Backpressure.Bounded);
 
-		expect(GRPC.Capacity).toBe(1024);
+		expect(gRPC.Capacity).toBe(1024);
 
-		expect(GRPC.Coalescing).toBe(Coalescing.Bounded);
+		expect(gRPC.Coalescing).toBe(Coalescing.Bounded);
 
 		const TAURI = ResolveCarrier(Carrier.TauriIPC);
 
@@ -91,6 +91,12 @@ describe("TransportPolicy", () => {
 		expect(TAURI.Backpressure).toBe(Backpressure.DropOldest);
 
 		expect(TAURI.Capacity).toBe(1024);
+
+		const SOCKET = ResolveCarrier(Carrier.WebSocket);
+
+		expect(SOCKET.Backpressure).toBe(Backpressure.Bounded);
+
+		expect(SOCKET.Capacity).toBe(4096);
 	});
 
 	it("declares the envelope fields and opaque carriers", () => {
@@ -122,12 +128,14 @@ describe("TransportPolicy", () => {
 	});
 
 	it("carries the coalescable renderer channels", () => {
-		expect(COALESCING_POLICIES).toHaveLength(2);
+		expect(COALESCING_POLICIES).toHaveLength(3);
 
 		for (const Channel of [
 			"sky://decorations/changed",
 
 			"sky://diagnostics/changed",
+
+			"sky://configuration/changed",
 		]) {
 			const Row = ResolveCoalescing(Channel);
 
@@ -168,25 +176,25 @@ describe("TransportPolicy", () => {
 	});
 
 	it("keeps the authored limit constants", () => {
-		expect(GRPC_FRAME_HEADER_BYTES).toBe(5);
+		expect(gRPC_FRAME_HEADER_BYTES).toBe(5);
 
-		expect(GRPC_FRAME_LENGTH_OFFSET).toBe(1);
+		expect(gRPC_FRAME_LENGTH_OFFSET).toBe(1);
 
-		expect(GRPC_FRAME_LENGTH_BYTES).toBe(4);
+		expect(gRPC_FRAME_LENGTH_BYTES).toBe(4);
 
-		expect(GRPC_FRAME_FLAG_MESSAGE).toBe(0);
+		expect(gRPC_FRAME_FLAG_MESSAGE).toBe(0);
 
-		expect(GRPC_FRAME_FLAG_TRAILERS).toBe(0x80);
+		expect(gRPC_FRAME_FLAG_TRAILERS).toBe(0x80);
 
-		expect(GRPC_FRAME_FLAG_END_STREAM).toBe(2);
+		expect(gRPC_FRAME_FLAG_END_STREAM).toBe(2);
 
 		expect(LENGTH_PREFIX_HEADER_BYTES).toBe(4);
 
-		expect(GRPC_SINK_CAPACITY).toBe(1024);
+		expect(gRPC_SINK_CAPACITY).toBe(1024);
 
-		expect(GRPC_MAX_MESSAGE_BYTES).toBe(4 * 1024 * 1024);
+		expect(gRPC_MAX_MESSAGE_BYTES).toBe(4 * 1024 * 1024);
 
-		expect(GRPC_NOTIFICATION_QUEUE_CAPACITY).toBe(1024);
+		expect(gRPC_NOTIFICATION_QUEUE_CAPACITY).toBe(1024);
 
 		expect(TAURI_OUTBOUND_QUEUE_CAPACITY).toBe(1024);
 

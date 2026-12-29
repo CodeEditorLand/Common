@@ -26,15 +26,15 @@ fn Fn() {
 		ErrorShape,
 		FieldRole,
 		Framing,
-		GRPC_FRAME_FLAG_END_STREAM,
-		GRPC_FRAME_FLAG_MESSAGE,
-		GRPC_FRAME_FLAG_TRAILERS,
-		GRPC_FRAME_HEADER_BYTES,
-		GRPC_FRAME_LENGTH_BYTES,
-		GRPC_FRAME_LENGTH_OFFSET,
-		GRPC_MAX_MESSAGE_BYTES,
-		GRPC_NOTIFICATION_QUEUE_CAPACITY,
-		GRPC_SINK_CAPACITY,
+		gRPC_FRAME_FLAG_END_STREAM,
+		gRPC_FRAME_FLAG_MESSAGE,
+		gRPC_FRAME_FLAG_TRAILERS,
+		gRPC_FRAME_HEADER_BYTES,
+		gRPC_FRAME_LENGTH_BYTES,
+		gRPC_FRAME_LENGTH_OFFSET,
+		gRPC_MAX_MESSAGE_BYTES,
+		gRPC_NOTIFICATION_QUEUE_CAPACITY,
+		gRPC_SINK_CAPACITY,
 		LENGTH_PREFIX_HEADER_BYTES,
 		ResolveCarrier,
 		ResolveChannel,
@@ -53,21 +53,21 @@ fn Fn() {
 		assert_eq!(ResolveCarrier(*Value).Carrier, *Value);
 	}
 
-	let GRPC = ResolveCarrier(Carrier::gRPC);
+	let gRPC = ResolveCarrier(Carrier::gRPC);
 
-	assert_eq!(GRPC.Framing, Framing::GRPCLengthPrefixed);
+	assert_eq!(gRPC.Framing, Framing::gRPCLengthPrefixed);
 
-	assert_eq!(GRPC.Correlation, Correlation::RequestIdentifier);
+	assert_eq!(gRPC.Correlation, Correlation::RequestIdentifier);
 
-	assert_eq!(GRPC.Cancellation, Cancellation::GRPCCancel);
+	assert_eq!(gRPC.Cancellation, Cancellation::gRPCCancel);
 
-	assert_eq!(GRPC.ErrorShape, ErrorShape::RPCError);
+	assert_eq!(gRPC.ErrorShape, ErrorShape::RPCError);
 
-	assert_eq!(GRPC.Backpressure, Backpressure::Bounded);
+	assert_eq!(gRPC.Backpressure, Backpressure::Bounded);
 
-	assert_eq!(GRPC.Capacity, 1024);
+	assert_eq!(gRPC.Capacity, 1024);
 
-	assert_eq!(GRPC.Coalescing, Coalescing::Bounded);
+	assert_eq!(gRPC.Coalescing, Coalescing::Bounded);
 
 	let TAURI = ResolveCarrier(Carrier::TauriIPC);
 
@@ -88,6 +88,10 @@ fn Fn() {
 	assert_eq!(SOCKET.Correlation, Correlation::NumericID);
 
 	assert_eq!(SOCKET.ErrorShape, ErrorShape::JSONError);
+
+	assert_eq!(SOCKET.Backpressure, Backpressure::Bounded);
+
+	assert_eq!(SOCKET.Capacity, 4096);
 
 	let PORT = ResolveCarrier(Carrier::MessagePort);
 
@@ -150,9 +154,13 @@ fn Fn() {
 
 	assert!(ResolveField(Carrier::Stdio, FieldRole::Correlation).is_none());
 
-	assert_eq!(COALESCING_POLICIES.len(), 2);
+	assert_eq!(COALESCING_POLICIES.len(), 3);
 
-	for Channel in ["sky://decorations/changed", "sky://diagnostics/changed"] {
+	for Channel in [
+		"sky://decorations/changed",
+		"sky://diagnostics/changed",
+		"sky://configuration/changed",
+	] {
 		let Row = ResolveCoalescing(Channel).expect("coalescing row");
 
 		assert_eq!(Row.Mode, Coalescing::MergeByKey);
@@ -205,25 +213,25 @@ fn Fn() {
 		.is_err()
 	);
 
-	assert_eq!(GRPC_FRAME_HEADER_BYTES, 5);
+	assert_eq!(gRPC_FRAME_HEADER_BYTES, 5);
 
-	assert_eq!(GRPC_FRAME_LENGTH_OFFSET, 1);
+	assert_eq!(gRPC_FRAME_LENGTH_OFFSET, 1);
 
-	assert_eq!(GRPC_FRAME_LENGTH_BYTES, 4);
+	assert_eq!(gRPC_FRAME_LENGTH_BYTES, 4);
 
-	assert_eq!(GRPC_FRAME_FLAG_MESSAGE, 0);
+	assert_eq!(gRPC_FRAME_FLAG_MESSAGE, 0);
 
-	assert_eq!(GRPC_FRAME_FLAG_TRAILERS, 0x80);
+	assert_eq!(gRPC_FRAME_FLAG_TRAILERS, 0x80);
 
-	assert_eq!(GRPC_FRAME_FLAG_END_STREAM, 2);
+	assert_eq!(gRPC_FRAME_FLAG_END_STREAM, 2);
 
 	assert_eq!(LENGTH_PREFIX_HEADER_BYTES, 4);
 
-	assert_eq!(GRPC_SINK_CAPACITY, 1024);
+	assert_eq!(gRPC_SINK_CAPACITY, 1024);
 
-	assert_eq!(GRPC_MAX_MESSAGE_BYTES, 4 * 1024 * 1024);
+	assert_eq!(gRPC_MAX_MESSAGE_BYTES, 4 * 1024 * 1024);
 
-	assert_eq!(GRPC_NOTIFICATION_QUEUE_CAPACITY, 1024);
+	assert_eq!(gRPC_NOTIFICATION_QUEUE_CAPACITY, 1024);
 
 	assert_eq!(TAURI_OUTBOUND_QUEUE_CAPACITY, 1024);
 

@@ -297,17 +297,17 @@ export const ReadLandActivateEvent = (): string | undefined => ReadRaw(LAND_ACTI
 export const LAND_MOUNTAIN_GRPC = "LAND_MOUNTAIN_GRPC";
 
 /** LAND_MOUNTAIN_GRPC: Full Mountain gRPC address override. */
-export const ReadLandMountainGRPC = (): string | undefined => ReadRaw(LAND_MOUNTAIN_GRPC);
+export const ReadLandMountaingRPC = (): string | undefined => ReadRaw(LAND_MOUNTAIN_GRPC);
 
 export const MOUNTAIN_GRPC_HOST = "MOUNTAIN_GRPC_HOST";
 
 /** MOUNTAIN_GRPC_HOST: Mountain gRPC host. */
-export const ReadMountainGRPCHost = (): string | undefined => ReadRaw(MOUNTAIN_GRPC_HOST);
+export const ReadMountaingRPCHost = (): string | undefined => ReadRaw(MOUNTAIN_GRPC_HOST);
 
 export const MOUNTAIN_GRPC_PORT = "MOUNTAIN_GRPC_PORT";
 
 /** MOUNTAIN_GRPC_PORT: Mountain gRPC port. */
-export const ReadMountainGRPCPort = (): number | undefined => ReadInteger(MOUNTAIN_GRPC_PORT);
+export const ReadMountaingRPCPort = (): number | undefined => ReadInteger(MOUNTAIN_GRPC_PORT);
 
 export const MOUNTAIN_TLS_CA = "MOUNTAIN_TLS_CA";
 
@@ -322,7 +322,7 @@ export const ReadVineAuthToken = (): string | undefined => ReadRaw(VINE_AUTH_TOK
 export const COCOON_GRPC_PORT = "COCOON_GRPC_PORT";
 
 /** COCOON_GRPC_PORT: Cocoon gRPC stream port. */
-export const ReadCocoonGRPCPort = (): number | undefined => ReadInteger(COCOON_GRPC_PORT);
+export const ReadCocoongRPCPort = (): number | undefined => ReadInteger(COCOON_GRPC_PORT);
 
 export const VSCODE_NLS_CONFIG = "VSCODE_NLS_CONFIG";
 
