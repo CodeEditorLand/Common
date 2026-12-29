@@ -11,3 +11,5 @@ impl super::Struct {
 			})
 	}
 }
+
+use Hosted::Time::Clock as _;
