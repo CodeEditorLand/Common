@@ -6,8 +6,8 @@
 //!   (`VSCodeAPI/<namespace>/<member>`, `ExtHostRPC/<Shape>[/$<method>]`,
 //!   `MainThreadRPC/<Shape>[/$<method>]`, `Node/<builtin>`,
 //!   `VSCode/<module-path>/<Symbol>/<member>` and `Other`).
-//! - `Path`: owns the tree roots (`SourceRoot`, `WaterGeneratedRoot`,
-//!   `WaterOverrideRoot`, `RestGeneratedRoot`, `GeneratedRoot`), the file
+//! - `Path`: owns the tree roots (`SourceRoot`, `SurfaceGeneratedRoot`,
+//!   `SurfaceOverrideRoot`, `RestGeneratedRoot`, `GeneratedRoot`), the file
 //!   builders (`SourceFile`, `GeneratedFile`, `OverrideFile`, `RestFile`,
 //!   `ElementGeneratedFile`, `Module`, `TileID`) and their `From*` extractors.
 //! - `MUST` keep every consumer spelling these ids and paths through this

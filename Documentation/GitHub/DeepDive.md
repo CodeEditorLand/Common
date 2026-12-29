@@ -390,8 +390,10 @@ fabricated empty result.
 | `Transport::Time::Timestamp`   | `Type = u64`, microseconds since the Unix epoch; `System::Struct::Now` returns `0` on a pre-epoch clock error                                                                                                                                          |
 | `Transport::Time::Correlation` | UUID correlation ids                                                                                                                                                                                                                                   |
 
-[`Maintain`][Maintain] 💪🏻 derives manifest rows from [Rest][Rest] ⛱️,
-[Water][Water] 💧 and [Common][Common] 🧑🏻‍🏭 facts and emits the tables; the
+[`Maintain`][Maintain] 💪🏻 derives manifest rows from [Rest][Rest] ⛱️ facts,
+[Common][Common] 🧑🏻‍🏭 IPC/SkyEvent registries and Domain Route tables, the
+derived protocol rows in `Target/Knowledge.redb`, and Maintain's ReverseRoutes,
+HandlerRegistry, EffectClaims and ChannelServer tables, and emits the tables; the
 manifest module owns the schema and static checks only. Concrete gRPC, IPC and
 WASM strategies live in [`Grove`][Grove] 🌳; the gRPC wire is the
 [`Vine`][Vine] 🌿 protocol (loopback with a per-session token and optional TLS).

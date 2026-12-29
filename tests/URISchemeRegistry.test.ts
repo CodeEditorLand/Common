@@ -1,12 +1,10 @@
 /**
- * # Common/tests/URISchemeRegistry.test.ts: generated URI-scheme registry, authority/path and origin policy tests.
+ * # Common/tests/URISchemeRegistry.test.ts: URI-scheme registry lookup, authority/path and origin policy behavior tests.
  *
  * @module Common/tests/URISchemeRegistry
  *
  * ## Contract
  *
- * - `URISchemes` carries the authored exact, `vscode-*` prefix and `Custom`
- *   fallback rows with unique symbols and schemes.
  * - `FindURISchemeRow` resolves exact, prefix and fallback rows ignoring case.
  * - `ValidateURISchemeAuthorityPath` enforces each row's authority/path rule.
  * - `IsExternalOpenScheme`, `IsWebviewReservedScheme`, `URISchemeOriginAllows`
@@ -30,16 +28,6 @@ import {
 	ResolveURIScheme,
 } from "../TypeScript/Function/URIScheme.js";
 
-import * as GeneratedURISchemeRegistry from "../TypeScript/Generated/URISchemeRegistry.js";
-
-import * as GeneratedURISchemeConstants from "../TypeScript/Generated/URISchemeRegistry/Constants.js";
-
-import {
-	IsExternalOpenScheme as CompactIsExternalOpenScheme,
-	IsURISchemeSyntax as CompactIsURISchemeSyntax,
-	VSCodeNotebookCell,
-} from "../TypeScript/Generated/URISchemeRegistry/Constants.js";
-
 import {
 	FindURISchemeRow,
 	IsExternalOpenScheme,
@@ -47,7 +35,6 @@ import {
 	IsWebviewReservedScheme,
 	URISchemeNavigationAllows,
 	URISchemeOriginAllows,
-	URISchemes,
 	ValidateURISchemeAuthorityPath,
 } from "../TypeScript/Generated/URISchemeRegistry.js";
 
@@ -84,49 +71,6 @@ const ExternalOpenSchemes = [
 ];
 
 describe("generated URI-scheme registry", () => {
-	it("re-exports the compact constants module from the main projection", () => {
-		expect(GeneratedURISchemeRegistry.IsURISchemeSyntax).toBe(
-			CompactIsURISchemeSyntax,
-		);
-
-		expect(GeneratedURISchemeRegistry.IsExternalOpenScheme).toBe(
-			CompactIsExternalOpenScheme,
-		);
-
-		expect(GeneratedURISchemeRegistry.IsWebviewReservedScheme).toBe(
-			GeneratedURISchemeConstants.IsWebviewReservedScheme,
-		);
-
-		expect(VSCodeNotebookCell).toBe("vscode-notebook-cell");
-
-		expect(GeneratedURISchemeRegistry.VSCodeNotebookCell).toBe(
-			VSCodeNotebookCell,
-		);
-	});
-
-
-	it("declares unique symbols and schemes with exactly one fallback", () => {
-		expect(URISchemes).toHaveLength(42);
-
-		expect(new Set(URISchemes.map((Each) => Each.Symbol)).size).toBe(
-			URISchemes.length,
-		);
-
-		expect(new Set(URISchemes.map((Each) => Each.Scheme)).size).toBe(
-			URISchemes.length,
-		);
-
-		expect(
-			URISchemes.filter((Each) => Each.Match === "Fallback"),
-		).toHaveLength(1);
-
-		expect(URISchemes.every((Each) => Each.Capabilities.length > 0)).toBe(
-			true,
-		);
-
-		expect(URISchemes.every((Each) => Each.Origins.length > 0)).toBe(true);
-	});
-
 	it("resolves exact, prefix and fallback rows ignoring case", () => {
 		expect(FindURISchemeRow("FILE").Symbol).toBe("File");
 

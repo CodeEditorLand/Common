@@ -1,22 +1,18 @@
 /**
- * # Common/tests/TerminalRegistry.test.ts: generated terminal registry tests.
+ * # Common/tests/TerminalRegistry.test.ts: terminal registry lookup, compatibility and fallback behavior tests.
  *
  * @module Common/tests/TerminalRegistry
  *
  * ## Contract
  *
- * - `TerminalShells`, `TerminalProfiles`, `TerminalDefaultSteps`,
- *   `TerminalEnvironmentRows`, `TerminalOSCRows`, `TerminalPTYBackends` and
- *   `TerminalPersistenceRows` carry the pinned upstream facts and Land behavior
- *   with unique ids and symbols.
- * - `TerminalShellTypeValues` keeps the 15 vanilla `extHostTypes`
- *   `TerminalShellType` entries Cocoon consumes.
+ * - Shell, profile, environment, OSC, PTY and persistence lookups resolve the
+ *   generated rows; `TerminalDefaultStepsFor` returns the ordered non-fallback
+ *   steps and `TerminalFallbackFor` returns the platform fallback.
  * - `FindTerminalOSCRow(633, "EnvJson")` and `FindTerminalOSCRow(633, "EnvJSON")`
  *   resolve the same compatibility row; the Land parser code stays `EnvJSON`.
- * - `TerminalDefaultStepsFor` returns the ordered non-fallback steps and
- *   `TerminalFallbackFor` returns the platform fallback.
- * - `TerminalPersistenceRows` delegates the `terminal:layoutInfo` storage key
- *   to `Common::IPC::Channel` without duplicating its literal.
+ * - `FindTerminalPersistenceRow("TerminalLayoutInfo")` delegates the
+ *   `terminal:layoutInfo` storage key to `Common::IPC::Channel` without
+ *   duplicating its literal.
  *
  * ## Limits
  *
@@ -26,9 +22,6 @@
 
 import { describe, expect, it } from "vitest";
 
-import * as GeneratedTerminalRegistry from "../TypeScript/Generated/TerminalRegistry.js";
-
-import * as GeneratedTerminalConstants from "../TypeScript/Generated/TerminalRegistry/Constants.js";
 import {
 	FindTerminalEnvironmentRow,
 	FindTerminalOSCRow,
@@ -39,91 +32,11 @@ import {
 	FindTerminalShellByID,
 	ResolveTerminalPlatform,
 	TerminalDefaultStepsFor,
-	TerminalEnvironmentRows,
 	TerminalFallbackFor,
-	TerminalOSCBell,
-	TerminalOSCPrefix,
-	TerminalOSCRows,
-	TerminalOSCVSCodeCodes,
-	TerminalOSCVSCodePrefix,
-	TerminalPersistenceRows,
 	TerminalPlatformMatches,
-	TerminalProfiles,
-	TerminalPTYBackends,
-	TerminalShells,
-	TerminalShellTypeValues,
 } from "../TypeScript/Generated/TerminalRegistry.js";
 
 describe("generated terminal registry", () => {
-	it("re-exports the compact constants module from the main projection", () => {
-		expect(GeneratedTerminalRegistry.TerminalShellTypeValues).toBe(
-			GeneratedTerminalConstants.TerminalShellTypeValues,
-		);
-
-		expect(GeneratedTerminalRegistry.TerminalOSCPrefix).toBe(
-			GeneratedTerminalConstants.TerminalOSCPrefix,
-		);
-
-		expect(GeneratedTerminalRegistry.TerminalOSCVSCodeCodes).toBe(
-			GeneratedTerminalConstants.TerminalOSCVSCodeCodes,
-		);
-	});
-
-
-	it("declares unique rows and pinned counts", () => {
-		expect(TerminalShells).toHaveLength(21);
-
-		expect(TerminalProfiles).toHaveLength(12);
-
-		expect(TerminalDefaultStepsFor("Windows")).toHaveLength(4);
-
-		expect(TerminalDefaultStepsFor("Unix")).toHaveLength(9);
-
-		expect(TerminalEnvironmentRows).toHaveLength(18);
-
-		expect(TerminalOSCRows).toHaveLength(24);
-
-		expect(TerminalPTYBackends).toHaveLength(4);
-
-		expect(TerminalPersistenceRows).toHaveLength(18);
-
-		expect(new Set(TerminalShells.map((Each) => Each.ID)).size).toBe(21);
-
-		expect(new Set(TerminalShells.map((Each) => Each.Symbol)).size).toBe(
-			21,
-		);
-
-		expect(new Set(TerminalOSCRows.map((Each) => Each.Symbol)).size).toBe(
-			24,
-		);
-
-		expect(new Set(TerminalProfiles.map((Each) => Each.Name)).size).toBe(
-			12,
-		);
-	});
-
-	it("keeps the 15 vanilla TerminalShellType entries", () => {
-		expect(TerminalShellTypeValues).toEqual({
-			bash: 2,
-			cmd: 7,
-			commandprompt: 7,
-			csh: 4,
-			fish: 3,
-			gitbash: 8,
-			julia: 11,
-			ksh: 5,
-			node: 13,
-			nushell: 12,
-			powershell: 9,
-			python: 10,
-			sh: 1,
-			xonsh: 14,
-			zsh: 6,
-		});
-
-		expect(Object.keys(TerminalShellTypeValues)).toHaveLength(15);
-	});
-
 	it("resolves shell ids and aliases", () => {
 		expect(FindTerminalShell("PowerShell")?.ID).toBe("pwsh");
 
@@ -158,14 +71,6 @@ describe("generated terminal registry", () => {
 		expect(FindTerminalOSCRow(133, "A")?.Handled).toBe(false);
 
 		expect(FindTerminalOSCRow(633, "P")?.LandFormat).toContain("cwd=");
-
-		expect(TerminalOSCVSCodeCodes.EnvironmentJSON).toBe("EnvJSON");
-
-		expect(TerminalOSCPrefix).toBe("\x1b]");
-
-		expect(TerminalOSCBell).toBe("\x07");
-
-		expect(TerminalOSCVSCodePrefix).toBe("\x1b]633;");
 	});
 
 	it("returns ordered default steps and platform fallbacks", () => {

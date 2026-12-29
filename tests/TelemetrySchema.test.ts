@@ -1,17 +1,16 @@
 /**
- * # Common/tests/TelemetrySchema.test.ts: generated telemetry-schema contract and drift tests.
+ * # Common/tests/TelemetrySchema.test.ts: telemetry-schema runtime validation and call-site drift tests.
  *
  * @module Common/tests/TelemetrySchema.test
  *
  * ## Contract
  *
- * - The generated `TelemetrySchema.ts`, its compact `TelemetrySchema/Constants.ts` module and `TelemetrySchema.rs` agree with the authored rows in `Communication/Telemetry/Schema.rs` and carry the same provenance digest; the main projection re-exports the compact constants.
  * - Unknown events, unknown properties, missing required properties and mistyped values are refused.
  * - Every hand-string event name still used at a Mountain `otel_span!`/`otel_event!` call site and every literal `land:*` mark in Sky resolves to a schema row.
  *
  * ## Limits
  *
- * - Reads the authored Rust rows statically; does not run the Rust renderer (the standalone rustc harness and Common build script cover rendering).
+ * - Reads Mountain/Sky source statically for call-site drift; does not run the Rust renderer (the Common build script validates and renders the projections).
  */
 
 import { readdirSync, readFileSync, statSync } from "node:fs";
@@ -22,89 +21,16 @@ import { fileURLToPath } from "node:url";
 
 import { describe, expect, it } from "vitest";
 
-import * as GeneratedSchema from "../TypeScript/Generated/TelemetrySchema.js";
-
 import {
 	CreateTelemetryEvent,
 	ResolveTelemetryEvent,
 	TelemetryErrorName,
-	TelemetryEventTable,
 	TelemetryIPCSpanName,
-	TelemetryMappings,
 	TelemetrySessionStartName,
 	ValidateTelemetryEvent,
 } from "../TypeScript/Generated/TelemetrySchema.js";
 
-import * as GeneratedTelemetryConstants from "../TypeScript/Generated/TelemetrySchema/Constants.js";
-
-import {
-	TelemetryAttributes,
-	TelemetryEvents,
-	TelemetryOneDSKeys,
-	TelemetrySchemaDigest,
-	TelemetrySchemaVersion,
-} from "../TypeScript/Generated/TelemetrySchema/Constants.js";
-
 const LandRoot = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
-
-const SchemaSource = readFileSync(
-	resolve(
-		LandRoot,
-
-		"Element/Common/Configuration/Source/Communication/Telemetry/Schema.rs",
-	),
-
-	"utf8",
-);
-
-const GeneratedRust = readFileSync(
-	resolve(
-		LandRoot,
-
-		"Element/Common/Configuration/Source/Generated/TelemetrySchema.rs",
-	),
-
-	"utf8",
-);
-
-const GeneratedTypeScript = readFileSync(
-	resolve(LandRoot, "Element/Common/TypeScript/Generated/TelemetrySchema.ts"),
-
-	"utf8",
-);
-
-const GeneratedTelemetryConstantsSource = readFileSync(
-	resolve(
-		LandRoot,
-		"Element/Common/TypeScript/Generated/TelemetrySchema/Constants.ts",
-	),
-	"utf8",
-);
-
-const EventsBlock = SchemaSource.slice(
-	SchemaSource.indexOf("pub const EVENTS"),
-
-	SchemaSource.indexOf("pub const MARKS"),
-);
-
-const MarksBlock = SchemaSource.slice(
-	SchemaSource.indexOf("pub const MARKS"),
-
-	SchemaSource.indexOf("pub fn MarkVariant"),
-);
-
-const AuthoredEvents = [
-	...[
-		...EventsBlock.matchAll(/(?:Span|Point)\(\s*"([^"]+)",\s*"([^"]+)"/g),
-	].map((Match) => ({ ID: Match[1], Variant: Match[2] })),
-	...[
-		...EventsBlock.matchAll(/ID:\s*"([^"]+)",\s*Variant:\s*"([^"]+)"/g),
-	].map((Match) => ({ ID: Match[1], Variant: Match[2] })),
-];
-
-const AuthoredMarks = [...MarksBlock.matchAll(/"(land:[^"]+)"/g)].map(
-	(Match) => Match[1],
-);
 
 function Files(At: string, Suffix: string): string[] {
 	const Out: string[] = [];
@@ -132,132 +58,6 @@ function Files(At: string, Suffix: string): string[] {
 }
 
 describe("generated telemetry schema", () => {
-	it("projects every authored event and browser mark one-to-one", () => {
-		const AuthoredCount = AuthoredEvents.length + AuthoredMarks.length;
-
-		expect(AuthoredEvents.length).toBeGreaterThanOrEqual(40);
-
-		expect(AuthoredMarks.length).toBeGreaterThanOrEqual(55);
-
-		expect(TelemetryEventTable.length).toBe(AuthoredCount);
-
-		expect(TelemetryMappings.length).toBe(AuthoredCount);
-
-		for (const Row of AuthoredEvents) {
-			expect(
-				TelemetryEvents[Row.Variant as keyof typeof TelemetryEvents],
-			).toBe(Row.ID);
-
-			if (!Row.ID.includes("{")) {
-				expect(ResolveTelemetryEvent(Row.ID)?.Variant).toBe(
-					Row.Variant,
-				);
-			}
-		}
-
-		for (const ID of AuthoredMarks) {
-			const Row = ResolveTelemetryEvent(ID);
-
-			expect(Row?.Kind).toBe("mark");
-
-			expect(Row?.ID).toBe(ID);
-		}
-
-		for (const Row of TelemetryEventTable) {
-			const Mapping = TelemetryMappings.find(
-				(Each) => Each.Event === Row.Variant,
-			);
-
-			expect(Mapping).toBeDefined();
-
-			expect(Mapping?.OTelName).toBe(Row.OTelName);
-
-			expect(Mapping?.OneDSName).toBe(Row.OneDSName);
-
-			expect(Mapping?.OTelAttributes.length).toBe(Row.Properties.length);
-
-			expect(Mapping?.OneDSKeys.length).toBe(Row.Properties.length);
-		}
-	});
-
-	it("carries the same provenance digest in the authored Rust projection and the TS projection", () => {
-		expect(GeneratedRust).toContain(
-			`pub const SCHEMA_DIGEST:&str = "${TelemetrySchemaDigest}";`,
-		);
-
-		expect(GeneratedTypeScript).toContain(
-			`// Schema version 1.0.0 digest ${TelemetrySchemaDigest}.`,
-		);
-
-		expect(GeneratedRust).toContain(
-			"// @generated by Common::Telemetry::Schema",
-		);
-
-		expect(GeneratedTypeScript).toContain(
-			"// @generated by Common::Telemetry::Schema",
-		);
-	});
-
-		it("re-exports the compact constants module from the main projection", () => {
-		expect(GeneratedTypeScript).toContain(
-			'export * from "./TelemetrySchema/Constants.js";',
-		);
-
-		expect(GeneratedTypeScript).not.toContain("export const TelemetryEvents = {");
-
-		expect(GeneratedTelemetryConstantsSource).toContain(
-			"export const TelemetryEvents = {",
-		);
-
-		expect(GeneratedTelemetryConstantsSource).toContain(
-			`// Schema version 1.0.0 digest ${TelemetrySchemaDigest}.`,
-		);
-
-		expect(GeneratedSchema.TelemetryEvents).toBe(
-			GeneratedTelemetryConstants.TelemetryEvents,
-		);
-
-		expect(GeneratedSchema.TelemetryAttributes).toBe(
-			GeneratedTelemetryConstants.TelemetryAttributes,
-		);
-
-		expect(GeneratedSchema.TelemetryOneDSKeys).toBe(
-			GeneratedTelemetryConstants.TelemetryOneDSKeys,
-		);
-
-		expect(GeneratedSchema.TelemetrySchemaDigest).toBe(TelemetrySchemaDigest);
-
-		expect(GeneratedSchema.TelemetrySchemaVersion).toBe(TelemetrySchemaVersion);
-	});
-
-	it("exposes generated property constants instead of hand strings", () => {
-		expect(TelemetryAttributes.IPCCommand).toBe("ipc.command");
-
-		expect(TelemetryAttributes.Address).toBe("address");
-
-		expect(TelemetryAttributes.Port).toBe("port");
-
-		expect(TelemetryAttributes.WorkerCount).toBe("worker_count");
-
-		expect(TelemetryAttributes.ErrorTag).toBe("error_tag");
-
-		expect(TelemetryAttributes.ErrorMessage).toBe("error_message");
-
-		expect(TelemetryAttributes.PID).toBe("pid");
-
-		expect(TelemetryAttributes.OS).toBe("os");
-
-		expect(TelemetryAttributes.Arch).toBe("arch");
-
-		expect(TelemetryAttributes.Available).toBe("available");
-
-		expect(TelemetryOneDSKeys.Available).toBe("available");
-
-		expect(GeneratedRust).toContain(
-			'pub const Available:&str = "available";',
-		);
-	});
-
 	it("rejects unknown events, unknown properties, missing required properties and mistyped values", () => {
 		expect(
 			ValidateTelemetryEvent("land:mist:server:start", {

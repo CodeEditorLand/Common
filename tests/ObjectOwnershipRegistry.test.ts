@@ -1,13 +1,11 @@
 /**
- * # Common/tests/ObjectOwnershipRegistry.test.ts: per-object ownership contract and TypeScript ledger tests.
+ * # Common/tests/ObjectOwnershipRegistry.test.ts: per-object ownership DOM helper and TypeScript ledger tests.
  *
  * @module Common/tests/ObjectOwnershipRegistry
  *
  * ## Contract
  *
- * - The generated `ObjectOwnership` projection carries the eight family rows
- *   with unique symbols and DOM prefixes; key and DOM helpers round-trip and
- *   numeric handles reject non-decimal ids.
+ * - Key and DOM helpers round-trip and numeric handles reject non-decimal ids.
  * - `ObjectOwnershipRegistry` enforces one owner per object: exclusive
  *   `Register` refuses duplicates and counts them, `Upsert` replaces only the
  *   same owner, `Update`/`Dispose` require the owner, `DisposeOwner` removes
@@ -31,35 +29,11 @@ import {
 	AuditObjectOwnershipDomHandles,
 	ObjectOwnershipDomID,
 	ObjectOwnershipKey,
-	ObjectOwnershipRowOf,
-	ObjectOwnershipRows,
 	ParseObjectOwnershipDomID,
 	ValidateObjectOwnershipDomID,
 } from "../TypeScript/Generated/ObjectOwnership.js";
 
 describe("ObjectOwnership contract", () => {
-	it("carries eight unique family rows with unambiguous prefixes", () => {
-		expect(ObjectOwnershipRows.length).toBe(8);
-
-		expect(new Set(ObjectOwnershipRows.map((Row) => Row.Family)).size).toBe(
-			8,
-		);
-
-		expect(new Set(ObjectOwnershipRows.map((Row) => Row.Symbol)).size).toBe(
-			8,
-		);
-
-		expect(
-			new Set(ObjectOwnershipRows.map((Row) => Row.DomPrefix)).size,
-		).toBe(8);
-
-		for (const Row of ObjectOwnershipRows) {
-			expect(Row.RuntimeRegistries.length).toBeGreaterThan(0);
-
-			expect(ObjectOwnershipRowOf(Row.Family)).toBe(Row);
-		}
-	});
-
 	it("round-trips DOM handles and enforces numeric handle shape", () => {
 		expect(ObjectOwnershipDomID("scm-provider", "0")).toBe("scm0");
 

@@ -17,9 +17,10 @@
  *   `@codeeditorland/common/Target/Function/<Name>.js` subpath resolves its types from
  *   `TypeScript/Function/<Name>.ts` and its runtime from the Rest-compiled
  *   `Target/Function/<Name>.js`.
- * - `keeps the shared Rust route and marker contracts owned by Common`: Mountain, Vine
- *   and Water re-export Common's authored route tables and marker type instead of
- *   maintaining parallel definitions, and Maintain parses Common's table directory.
+ * - `keeps the shared Rust route and marker contracts owned by Common`: Mountain reads
+ *   Common's authored route tables and marker DTO directly, Vine and Water re-export
+ *   them instead of maintaining parallel definitions, and Maintain parses Common's
+ *   table directory.
  * - `flags cross-Element Rust path and include directives`: a Rust `#[path = "..."]` or
  *   `include!("...")` that resolves into another Element is reported; only the two
  *   active-lane Mountain→Rest configuration directives remain in `RustPathBaseline`.
@@ -463,26 +464,32 @@ describe("dependency boundary", () => {
 		const Read = (RelativePath: string): string =>
 			readFileSync(join(LandRoot, RelativePath), "utf8");
 
-		const Marker = Read(
-			"Element/Mountain/Configuration/Source/ApplicationState/DTO/Marker/MarkerDataDTO.rs",
+		const MarkerContract = Read(
+			"Element/Common/Configuration/Source/Contract/Diagnostic/DTO/MarkerData.rs",
 		);
 
-		expect(Marker).toContain(
-			"pub use Common::Contract::Diagnostic::DTO::MarkerData::Struct;",
-		);
-
-		expect(Marker).not.toContain("pub struct Struct");
+		expect(MarkerContract).toContain("pub struct Struct");
 
 		expect(
 			Read(
-				"Element/Mountain/Configuration/Source/ApplicationState/DTO/Marker/MarkerSeverity.rs",
+				"Element/Common/Configuration/Source/Contract/Diagnostic/DTO/MarkerSeverity.rs",
 			),
-		).toContain(
-			"pub use Common::Contract::Diagnostic::DTO::MarkerSeverity::Enum;",
+		).toContain("pub enum Enum");
+
+		const MountainDiagnostics = Read(
+			"Element/Mountain/Configuration/Source/IPC/ReactorConformance/VSCode/Diagnostics.rs",
 		);
 
-		const MarkerContract = Read(
-			"Element/Common/Configuration/Source/Contract/Diagnostic/DTO/MarkerData.rs",
+		expect(MountainDiagnostics).toContain(
+			"use Common::Contract::Diagnostic::DTO::{",
+		);
+
+		expect(MountainDiagnostics).toContain(
+			"MarkerData::Struct as MarkerDataDTO",
+		);
+
+		expect(MountainDiagnostics).toContain(
+			"MarkerSeverity::Enum as MarkerSeverity",
 		);
 
 		for (const Method of [
@@ -508,16 +515,6 @@ describe("dependency boundary", () => {
 				),
 			).toContain("pub const Const:");
 
-			const Mountain = Read(
-				`Element/Mountain/Configuration/Source/Route/Table/${Table}.rs`,
-			);
-
-			expect(Mountain).toContain(
-				`pub use Common::Domain::Route::${Table}::Const;`,
-			);
-
-			expect(Mountain).not.toContain("pub const Const:");
-
 			const Water = Read(
 				`Element/Water/Policy/Source/Surface/RouteRecord/Constants/${Table}.rs`,
 			);
@@ -527,6 +524,22 @@ describe("dependency boundary", () => {
 			);
 
 			expect(Water).not.toContain("pub const Const:");
+		}
+
+		for (const [Lookup, Table] of [
+			["Preset", "Presets"],
+
+			["Profile_Route", "Profiles"],
+
+			["Overlay_Route", "Overlays"],
+		]) {
+			const Mountain = Read(
+				`Element/Mountain/Configuration/Source/Route/Lookup/${Lookup}.rs`,
+			);
+
+			expect(Mountain).toContain(`use Common::Domain::Route::${Table};`);
+
+			expect(Mountain).not.toContain("pub const Const:");
 		}
 
 		for (const Table of ["Profiles", "Overlays"]) {
