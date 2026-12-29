@@ -192,10 +192,14 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 		if (!ObjectOwnershipIdValid(Family, Id)) {
 			return {
 				Ok: false,
+
 				Rejection: {
 					Code: ErrorCode.InvalidArgument,
+
 					Family,
+
 					Id,
+
 					Kind: "InvalidKey",
 				},
 			};
@@ -204,9 +208,12 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 		if (!OwnerIsValid(Owner)) {
 			return {
 				Ok: false,
+
 				Rejection: {
 					Code: ErrorCode.InvalidArgument,
+
 					Kind: "InvalidOwner",
+
 					Owner,
 				},
 			};
@@ -284,10 +291,14 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 		if (!ObjectOwnershipIdValid(Family, Id)) {
 			return {
 				Ok: false,
+
 				Rejection: {
 					Code: ErrorCode.InvalidArgument,
+
 					Family,
+
 					Id,
+
 					Kind: "InvalidKey",
 				},
 			};
@@ -296,9 +307,12 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 		if (!OwnerIsValid(Owner)) {
 			return {
 				Ok: false,
+
 				Rejection: {
 					Code: ErrorCode.InvalidArgument,
+
 					Kind: "InvalidOwner",
+
 					Owner,
 				},
 			};
@@ -343,6 +357,7 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 
 			return {
 				Ok: true,
+
 				Value: { Key, Owner, Sequence: Existing.Sequence },
 			};
 		}
@@ -367,10 +382,14 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 		if (Existing === undefined) {
 			return {
 				Ok: false,
+
 				Rejection: {
 					Code: ErrorCode.ProviderRegistration,
+
 					Family,
+
 					Id,
+
 					Kind: "Unknown",
 				},
 			};
@@ -422,10 +441,14 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 		if (Existing === undefined) {
 			return {
 				Ok: false,
+
 				Rejection: {
 					Code: ErrorCode.ProviderRegistration,
+
 					Family,
+
 					Id,
+
 					Kind: "Unknown",
 				},
 			};
@@ -523,10 +546,14 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 		if (Existing === undefined) {
 			return {
 				Ok: false,
+
 				Rejection: {
 					Code: ErrorCode.ProviderRegistration,
+
 					Family,
+
 					Id,
+
 					Kind: "Unknown",
 				},
 			};
@@ -555,9 +582,12 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 		if (!/^[A-Za-z0-9._:-]+$/.test(Handle)) {
 			return {
 				Ok: false,
+
 				Rejection: {
 					Code: ErrorCode.InvalidArgument,
+
 					Handle,
+
 					Kind: "InvalidDom",
 				},
 			};
@@ -609,10 +639,14 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 		if (Existing === undefined) {
 			return {
 				Ok: false,
+
 				Rejection: {
 					Code: ErrorCode.ProviderRegistration,
+
 					Family,
+
 					Id,
+
 					Kind: "Unknown",
 				},
 			};
@@ -650,6 +684,7 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 	/** Returns the registered object under the family/id key. */
 	Get(
 		Family: ObjectOwnershipFamily,
+
 		Id: string,
 	): ObjectOwnershipEntry<Value> | undefined {
 		return this.Items.get(ObjectOwnershipKey(Family, Id));

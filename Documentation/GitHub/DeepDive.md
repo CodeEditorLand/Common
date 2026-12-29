@@ -63,7 +63,7 @@ implement the contracts.
 | **Declarative Effects**      | An operation is an `Effect::Action::Struct` value; description and execution are separate.                               | `Configuration/Source/Runtime/Effect/`                                                                                       |
 | **Trait-Based DI**           | Capabilities are injected through `Environment::Requires::Trait`; a missing capability is a compile-time error.          | `Configuration/Source/Runtime/Environment/`                                                                                  |
 | **Universal Error Handling** | One `Error::Common::Enum` covers every service domain, with conversions from I/O, JSON, URL, UUID and Tauri errors.      | `Configuration/Source/Runtime/Error.rs`                                                                                      |
-| **Contract-First Design**    | DTOs, traits and error variants are defined before implementations.                                                      | `Configuration/Source/Runtime/DTO.rs`, `Configuration/DTO.json`                                                              |
+| **Contract-First Design**    | DTOs, traits and error variants are defined before implementations.                                                      | `Configuration/Source/Runtime/DTO.rs`, Maintain's typed `Derive::DTO::Manifest` family table                                 |
 | **No Element Dependencies**  | The manifest depends on Substrate crates and external crates only; no Element crate is a dependency.                     | `Cargo.toml`                                                                                                                 |
 | **Single Define Table**      | Bundler defines live in one Rust table and are mirrored to [Wind][Wind] 🍃 so bundlers cannot drift.                     | `Configuration/Source/Runtime/Build/`                                                                                        |
 | **Purity**                   | No gRPC server, network transport implementation or Tauri application logic; `tauri` supplies only the error conversion. | `Cargo.toml`, `Configuration/Source/Runtime/Error.rs`                                                                        |
@@ -315,13 +315,14 @@ pub struct Struct {
 | `Configuration::DTO`                                       | `Initialization`, `InspectResult`, `Overrides`, `ProviderScope`, `Scope`, `Target`, `Update`          | Configuration operations                                                                                                                                        |
 | `Terminal::ShellIntegration::DTO::TerminalShellType::Enum` | `Unknown`, `Bash`, `Fish`, `PowerShell`, `Zsh`                                                        | `#[repr(u8)]`                                                                                                                                                   |
 
-`Configuration/DTO.json` is the DTO family inventory. Each family names its
-source module and its generated outputs for [Sky][Sky] 🌌 and
-[Mountain][Mountain] ⛰️.
+Maintain's typed `Derive::DTO::Manifest` family table
+(`Element/Maintain/Configuration/Source/Derive/DTO/Manifest/Family.rs`) is the
+DTO family inventory. Each family names its source module and its generated
+outputs for [Sky][Sky] 🌌 and [Mountain][Mountain] ⛰️.
 
 ```mermaid
 graph LR
-    SRC["Contract / Workbench / Services DTO.rs"] --> INVENTORY["Configuration/DTO.json"]
+    SRC["Contract / Workbench / Services DTO.rs"] --> INVENTORY["Derive::DTO::Manifest::Family"]
     INVENTORY --> SKY["Sky generated DTO .d.ts"]
     INVENTORY --> MOUNTAIN["Mountain generated DTO .rs"]
     INVENTORY --> CONSUMERS["Other Element consumers"]

@@ -297,6 +297,7 @@ const Mirror = (
 /** Record one applied effect for a correlation/request. */
 export const RecordEffect = (
 	Kind: EffectKind,
+
 	Detail: EffectDetail = {},
 ): void => {
 	if (!(EffectKinds as readonly string[]).includes(Kind)) return;
@@ -359,11 +360,17 @@ export const RecordEffect = (
 
 	Mirror(
 		Conformance(),
+
 		Kind,
+
 		RequestID,
+
 		CorrelationID,
+
 		Target,
+
 		Increment,
+
 		Detail,
 	);
 };

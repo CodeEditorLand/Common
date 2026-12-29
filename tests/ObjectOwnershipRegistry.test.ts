@@ -107,8 +107,11 @@ describe("ObjectOwnershipRegistry", () => {
 
 		const First = Ledger.Register(
 			"status-item",
+
 			"entry-1",
+
 			"extension:one",
+
 			undefined,
 		);
 
@@ -116,8 +119,11 @@ describe("ObjectOwnershipRegistry", () => {
 
 		const Second = Ledger.Register(
 			"status-item",
+
 			"entry-1",
+
 			"extension:two",
+
 			undefined,
 		);
 
@@ -143,15 +149,21 @@ describe("ObjectOwnershipRegistry", () => {
 
 		Ledger.Register(
 			"command",
+
 			"workbench.action.save",
+
 			"extension:one",
+
 			"first",
 		);
 
 		const Updated = Ledger.Upsert(
 			"command",
+
 			"workbench.action.save",
+
 			"extension:one",
+
 			"second",
 		);
 
@@ -163,8 +175,11 @@ describe("ObjectOwnershipRegistry", () => {
 
 		const Refused = Ledger.Upsert(
 			"command",
+
 			"workbench.action.save",
+
 			"extension:two",
+
 			"third",
 		);
 
@@ -172,8 +187,11 @@ describe("ObjectOwnershipRegistry", () => {
 
 		const WrongUpdate = Ledger.Update(
 			"command",
+
 			"workbench.action.save",
+
 			"extension:two",
+
 			"fourth",
 		);
 
@@ -181,7 +199,9 @@ describe("ObjectOwnershipRegistry", () => {
 
 		const WrongDispose = Ledger.Dispose(
 			"command",
+
 			"workbench.action.save",
+
 			"extension:two",
 		);
 
@@ -191,7 +211,9 @@ describe("ObjectOwnershipRegistry", () => {
 
 		const Removed = Ledger.Dispose(
 			"command",
+
 			"workbench.action.save",
+
 			"extension:one",
 		);
 
@@ -238,8 +260,11 @@ describe("ObjectOwnershipRegistry", () => {
 
 		const Conflict = Ledger.AttachDom(
 			"scm-provider",
+
 			"1",
+
 			"stock:renderer",
+
 			"scm0",
 		);
 
@@ -277,6 +302,7 @@ describe("ObjectOwnershipRegistry", () => {
 
 		expect(Ledger.Entries().map((Entry) => Entry.Key)).toEqual([
 			"command:a",
+
 			"webview:b",
 		]);
 
@@ -286,8 +312,11 @@ describe("ObjectOwnershipRegistry", () => {
 
 		const Next = Ledger.Register(
 			"webview",
+
 			"b",
+
 			"extension:one",
+
 			undefined,
 		);
 

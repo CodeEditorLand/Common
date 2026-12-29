@@ -130,8 +130,10 @@ It defines several things that the rest of the system depends on:
   `Environment::Values` is the `env` namespace contract.
 - **Data Transfer Objects (DTOs)** - Serde-compatible `Struct` and `Enum` rows
   per service domain plus the top-level `DTO` module, serialized in `camelCase`.
-  `Configuration/DTO.json` names each family's source and its generated
-  [`Sky`][Sky] 🌌 and [`Mountain`][Mountain] ⛰️ outputs.
+  Maintain's typed `Derive::DTO::Manifest` family table
+  (`Element/Maintain/Configuration/Source/Derive/DTO/Manifest/Family.rs`) names
+  each family's source and its generated [`Sky`][Sky] 🌌 and
+  [`Mountain`][Mountain] ⛰️ outputs.
 - **Unified error handling** - `Error::Common::Enum` covers filesystem,
   configuration, command, language-provider, test, TreeView/Webview, secret,
   serialization and general failures, with conversions from `std::io::Error`
@@ -266,16 +268,16 @@ It defines several things that the rest of the system depends on:
 
 ## Core Architecture Principles 🏗️
 
-| Principle                   | Description                                                                                                                           | Key Components                                                                                           |
-| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| **Abstraction**             | Define every application capability as an abstract `async trait`. No concrete backend lives in the Rust contracts.                    | `Configuration/Source/Contract/`, `Configuration/Source/Workbench/`, `Configuration/Source/Services/`    |
-| **Declarativism**           | Represent every operation as an `Effect::Action::Struct` value. The crate provides one constructor per operation.                     | `Configuration/Source/Runtime/Effect/`                                                                   |
-| **Composability**           | The action system and trait-based DI compose complex workflows from simple, reusable pieces.                                          | `Configuration/Source/Runtime/Environment/`, `Configuration/Source/Runtime/Effect/`                      |
-| **Contract-First**          | Define all data structures and error types first. These form the stable contract for all other components.                            | `Configuration/Source/Runtime/Error.rs`, `Configuration/Source/Runtime/DTO.rs`, `Configuration/DTO.json` |
-| **Single Define Table**     | Keep the bundler define vocabulary in one Rust table and mirror it to [`Wind`][Wind] 🍃 so bundlers cannot drift.                     | `Configuration/Source/Runtime/Build/Define.rs`                                                           |
-| **No Element Dependencies** | The manifest depends on Substrate crates and the external crates in `Cargo.toml`; no Element crate is a dependency.                   | `Cargo.toml`                                                                                             |
-| **Purity**                  | No `gRPC` server, network transport implementation or Tauri application logic; `tauri` supplies only `From<tauri::Error>`.            | `Cargo.toml`, `Configuration/Source/Runtime/Error.rs`                                                    |
-| **Boundary Gate**           | The product-plane boundary gate refuses forbidden tokens, forbidden dependencies, local classification ledgers and `pub use` facades. | `Configuration/Source/Runtime/Boundary.rs`                                                               |
+| Principle                   | Description                                                                                                                           | Key Components                                                                                                                        |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| **Abstraction**             | Define every application capability as an abstract `async trait`. No concrete backend lives in the Rust contracts.                    | `Configuration/Source/Contract/`, `Configuration/Source/Workbench/`, `Configuration/Source/Services/`                                 |
+| **Declarativism**           | Represent every operation as an `Effect::Action::Struct` value. The crate provides one constructor per operation.                     | `Configuration/Source/Runtime/Effect/`                                                                                                |
+| **Composability**           | The action system and trait-based DI compose complex workflows from simple, reusable pieces.                                          | `Configuration/Source/Runtime/Environment/`, `Configuration/Source/Runtime/Effect/`                                                   |
+| **Contract-First**          | Define all data structures and error types first. These form the stable contract for all other components.                            | `Configuration/Source/Runtime/Error.rs`, `Configuration/Source/Runtime/DTO.rs`, Maintain's typed `Derive::DTO::Manifest` family table |
+| **Single Define Table**     | Keep the bundler define vocabulary in one Rust table and mirror it to [`Wind`][Wind] 🍃 so bundlers cannot drift.                     | `Configuration/Source/Runtime/Build/Define.rs`                                                                                        |
+| **No Element Dependencies** | The manifest depends on Substrate crates and the external crates in `Cargo.toml`; no Element crate is a dependency.                   | `Cargo.toml`                                                                                                                          |
+| **Purity**                  | No `gRPC` server, network transport implementation or Tauri application logic; `tauri` supplies only `From<tauri::Error>`.            | `Cargo.toml`, `Configuration/Source/Runtime/Error.rs`                                                                                 |
+| **Boundary Gate**           | The product-plane boundary gate refuses forbidden tokens, forbidden dependencies, local classification ledgers and `pub use` facades. | `Configuration/Source/Runtime/Boundary.rs`                                                                                            |
 
 ---
 
@@ -371,7 +373,7 @@ graph LR
 | Transport          | `Configuration/Source/Communication/Transport.rs` + `Configuration/Source/Communication/Transport/`                                                                                                            | `Strategy::Trait`, `Retry`, `CircuitBreaker`, `Manifest`, `Selector`, `Environment`, `Registry`, `Correlation`, `Timestamp` and `Message`.                          |
 | Telemetry          | `Configuration/Source/Communication/Telemetry.rs` + `Configuration/Source/Communication/Telemetry/`                                                                                                            | `Allowed`, `Capture`, `Client`, `Configuration`, `EmitOTLPSpan`, `Initialize`, `Tier` and `Traceparent`.                                                            |
 | Domain             | `Configuration/Source/Domain.rs` + `Configuration/Source/Domain/`                                                                                                                                              | `Agent`, `Probe`, `Profile`, `RouteShell`, `LifecyclePhase` and `TauriConfig` policy tables.                                                                        |
-| DTO Inventory      | `Configuration/DTO.json`                                                                                                                                                                                       | DTO family inventory and each family's generated [`Sky`][Sky] 🌌 and [`Mountain`][Mountain] ⛰️ outputs.                                                             |
+| DTO Inventory      | `Element/Maintain/Configuration/Source/Derive/DTO/Manifest/Family.rs`                                                                                                                                          | Typed DTO family inventory and each family's generated [`Sky`][Sky] 🌌 and [`Mountain`][Mountain] ⛰️ outputs.                                                       |
 | Build Script       | `Configuration/Build.rs`                                                                                                                                                                                       | Emits the package version and build identity.                                                                                                                       |
 | TypeScript Runtime | `Configuration/Source/Container.ts`, `Configuration/Source/EffectSmol.ts`, `Configuration/Source/Errors.ts`, `Configuration/Source/PubSub.ts`, `Configuration/Source/Ref.ts`, `Configuration/Source/Result.ts` | Dependency-free runtime companions for the TypeScript side.                                                                                                         |
 | Workers Crypto API | `TypeScript/Function/`, `TypeScript/Interface/`                                                                                                                                                                | `Access`, `Decrypt`, `Encrypt`, `Get`, `Put`, `Redirect`, `Response`, `Uint8ArrayFromObject`.                                                                       |
@@ -434,7 +436,6 @@ constructor.
 Element/Common/
 ├── Configuration/
 │   ├── Build.rs                      # Build script: package version and build identity
-│   ├── DTO.json                      # DTO family inventory and generated outputs
 │   └── Source/
 │       ├── Library.rs                # Crate root and module index
 │       ├── Template.rs               # Common's C! lexeme
@@ -733,7 +734,7 @@ async fn SomeLogic(RunTime: Arc<impl RunTime::Trait>) -> Result<Vec<u8>, ErrorCo
   product-plane checks
 - [Build Defines](https://github.com/CodeEditorLand/Common/tree/Current/Configuration/Source/Runtime/Build/Define.rs) -
   shared bundler define table
-- [DTO Inventory](https://github.com/CodeEditorLand/Common/tree/Current/Configuration/DTO.json) -
+- [DTO Inventory](https://github.com/CodeEditorLand/Maintain/tree/Current/Configuration/Source/Derive/DTO/Manifest/Family.rs) -
   DTO families and generated outputs
 
 ---
