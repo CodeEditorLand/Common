@@ -38,13 +38,13 @@
 
 import { ErrorCode } from "./ErrorTaxonomy/Constants.js";
 
-export type JsonValue =
+export type JSONValue =
 	| null
 	| boolean
 	| number
 	| string
-	| JsonValue[]
-	| { [Key: string]: JsonValue };
+	| JSONValue[]
+	| { [Key: string]: JSONValue };
 
 export type BoundaryUnknownFieldPolicy = "Reject" | "Strip" | "Keep";
 
@@ -233,7 +233,7 @@ const VisitJSON = (
 	Ancestors: Set<object>,
 
 	State: { Nodes: number },
-): JsonValue => {
+): JSONValue => {
 	if (Depth > Limit.MaxDepth) {
 		return FailBoundary(
 			Path,
@@ -311,7 +311,7 @@ const VisitJSON = (
 
 		Ancestors.add(Value);
 
-		const Out: JsonValue[] = [];
+		const Out: JSONValue[] = [];
 
 		for (let Index = 0; Index < Value.length; Index += 1) {
 			if (!(Index in Value)) {
@@ -437,7 +437,7 @@ const VisitJSON = (
 
 		Ancestors.delete(Value);
 
-		return Out as { [Key: string]: JsonValue };
+		return Out as { [Key: string]: JSONValue };
 	}
 
 	return FailBoundary(
@@ -472,7 +472,7 @@ export const ExpectJSON = (
 	Path = "$",
 
 	PartialLimit?: Partial<BoundaryLimit>,
-): JsonValue => {
+): JSONValue => {
 	const Limit = ResolveBoundaryLimit(PartialLimit);
 
 	return VisitJSON(
@@ -504,7 +504,7 @@ export const CheckBoundaryJSON = (
 };
 
 export type BoundaryDecodeResult =
-	| { readonly Accept: true; readonly Value: JsonValue }
+	| { readonly Accept: true; readonly Value: JSONValue }
 	| { readonly Accept: false; readonly Diagnostic: BoundaryDiagnostic };
 
 /** Strictly decodes JSON text into a typed result; never throws. */

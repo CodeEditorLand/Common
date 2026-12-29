@@ -34,7 +34,11 @@ impl Provider::Trait for RecordingProvider {
 
 		_Overrides:Overrides::Struct,
 	) -> Result<Value, Common::Enum> {
-		Ok(Value::Null)
+		Store::Foundation::Discard::Ack_With::Fn::<Common::Enum>(
+			Store::Foundation::Discard::Reason::Struct::New(
+				"Test:RecordingProvider:GetConfigurationValue",
+			),
+		)
 	}
 
 	async fn UpdateConfigurationValue(

@@ -15,7 +15,7 @@ import {
 
 import {
 	type Codec,
-	type JsonValue,
+	type JSONValue,
 } from "./Shared.js";
 
 /** Upstream SCMGroupFeatures: optional feature flags of one source control resource group. */
@@ -25,8 +25,8 @@ export interface SCMGroupFeatures {
 }
 
 export const SCMGroupFeaturesCodec: Codec<SCMGroupFeatures> = {
-	encode(Value: SCMGroupFeatures): JsonValue {
-		const Wire: Record<string, JsonValue> = {};
+	encode(Value: SCMGroupFeatures): JSONValue {
+		const Wire: Record<string, JSONValue> = {};
 		if (Value.hideWhenEmpty !== undefined) {
 			Wire["hideWhenEmpty"] = ExpectBoolean(Value.hideWhenEmpty, "SCMGroupFeatures.hideWhenEmpty");
 		}
@@ -57,10 +57,10 @@ export const SCMGroupFeaturesCodec: Codec<SCMGroupFeatures> = {
 };
 
 /** Upstream SCMRawResource: the 10-slot positional resource tuple carried by $registerGroups and $spliceResourceStates. Slot names come from the upstream comments; UriComponents, ThemeIcon, ICommandDto and IMarkdownString are opaque JSON owned by other codecs. */
-export type SCMRawResource = [handle: number, resourceUri: JsonValue, icons: JsonValue, tooltip: string, strikeThrough: boolean, faded: boolean, contextValue: string, command: JsonValue, multiFileDiffEditorOriginalUri: JsonValue, multiFileDiffEditorModifiedUri: JsonValue];
+export type SCMRawResource = [handle: number, resourceUri: JSONValue, icons: JSONValue, tooltip: string, strikeThrough: boolean, faded: boolean, contextValue: string, command: JSONValue, multiFileDiffEditorOriginalUri: JSONValue, multiFileDiffEditorModifiedUri: JSONValue];
 
 export const SCMRawResourceCodec: Codec<SCMRawResource> = {
-	encode(Value: SCMRawResource): JsonValue {
+	encode(Value: SCMRawResource): JSONValue {
 		const Items = ExpectArray(Value, "SCMRawResource");
 		if (Items.length !== 10) FailBoundary("SCMRawResource", `expected 10 slots, received ${Items.length}`);
 		return [
@@ -98,7 +98,7 @@ export const SCMRawResourceCodec: Codec<SCMRawResource> = {
 export type SCMRawResourceSplice = [start: number, deleteCount: number, resources: SCMRawResource[]];
 
 export const SCMRawResourceSpliceCodec: Codec<SCMRawResourceSplice> = {
-	encode(Value: SCMRawResourceSplice): JsonValue {
+	encode(Value: SCMRawResourceSplice): JSONValue {
 		const Items = ExpectArray(Value, "SCMRawResourceSplice");
 		if (Items.length !== 3) FailBoundary("SCMRawResourceSplice", `expected 3 slots, received ${Items.length}`);
 		return [
@@ -122,7 +122,7 @@ export const SCMRawResourceSpliceCodec: Codec<SCMRawResourceSplice> = {
 export type SCMRawResourceSplices = [handle: number, splices: SCMRawResourceSplice[]];
 
 export const SCMRawResourceSplicesCodec: Codec<SCMRawResourceSplices> = {
-	encode(Value: SCMRawResourceSplices): JsonValue {
+	encode(Value: SCMRawResourceSplices): JSONValue {
 		const Items = ExpectArray(Value, "SCMRawResourceSplices");
 		if (Items.length !== 2) FailBoundary("SCMRawResourceSplices", `expected 2 slots, received ${Items.length}`);
 		return [
@@ -144,7 +144,7 @@ export const SCMRawResourceSplicesCodec: Codec<SCMRawResourceSplices> = {
 export type SCMGroupRegistration = [handle: number, id: string, label: string, features: SCMGroupFeatures, multiDiffEditorEnableViewChanges: boolean];
 
 export const SCMGroupRegistrationCodec: Codec<SCMGroupRegistration> = {
-	encode(Value: SCMGroupRegistration): JsonValue {
+	encode(Value: SCMGroupRegistration): JSONValue {
 		const Items = ExpectArray(Value, "SCMGroupRegistration");
 		if (Items.length !== 5) FailBoundary("SCMGroupRegistration", `expected 5 slots, received ${Items.length}`);
 		return [

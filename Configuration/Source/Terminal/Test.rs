@@ -527,7 +527,7 @@ fn Environment_Set_And_Remove_Fold_Case_On_Windows() {
 }
 
 #[test]
-fn OSC_Rows_Keep_EnvJson_And_EnvJSON_Compatibility() {
+fn OSC_Rows_Keep_Upstream_EnvironmentJSON_Compatibility() {
 	let Upstream = super::Table::OSCOf(633, "EnvJson").unwrap();
 
 	let Land = super::Table::OSCOf(633, "EnvJSON").unwrap();

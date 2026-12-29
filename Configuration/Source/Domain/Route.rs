@@ -8,19 +8,21 @@
 //! - `Overlays::Const`: the 13 `.env.Land.*` overlay -> implied route rows
 //!   (`None` for tier-only overlays that leave the route unchanged).
 //! - `MUST` keep these literal tuple tables as the single authored source:
-//!   Mountain's `Route::Table`, Vine's `Route::Table`, Water's
-//!   `Policy::Surface::RouteRecord::Constants` and Maintain's
-//!   `Build::Resolution::Route::Parse` re-export or parse these files instead
-//!   of maintaining parallel copies.
+//!   Mountain's route lookups (`Route::Lookup::{Preset, Profile_Route,
+//!   Overlay_Route}`), Vine's `Route::Table::{Profiles, Overlays}` views and
+//!   Maintain's `Build::Resolution::Route::Parse`,
+//!   `Derive::Transport::Extract::Entry::CommonRoute` and
+//!   `Implementation::Derive::Fn` read or re-export these files instead of
+//!   maintaining parallel copies.
 //!
 //! ## Limits
 //!
-//! - Data only: resolution, validation and policy selection stay in Mountain,
-//!   Vine and Water; this module does not read the environment or build a
-//!   `Record`.
+//! - Data only: resolution and validation stay in Mountain, policy resolution
+//!   stays in Vine, and parsing and derivation stay in Maintain; this module
+//!   does not read the environment or build a `Record`.
 //!
 //! Because: route profiles, presets and overlays were mirrored by hand in
-//! Mountain, Vine and Water; one Common owner removes the drift surface.
+//! Mountain and Vine; one Common owner removes the drift surface.
 
 /// `.env.Land.*` overlay names and their implied route preset.
 pub mod Overlays;

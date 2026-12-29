@@ -14,18 +14,18 @@ import {
 
 import {
 	type Codec,
-	type JsonValue,
+	type JSONValue,
 } from "./Shared.js";
 
 /** One stored key/value pair (Common Storage::DTO::StorageEntry::Struct, camelCase wire). value is arbitrary JSON (the Memento payload). */
 export interface StorageEntryDTO {
 	key: string;
-	value: JsonValue;
+	value: JSONValue;
 }
 
 export const StorageEntryDTOCodec: Codec<StorageEntryDTO> = {
-	encode(Value: StorageEntryDTO): JsonValue {
-		const Wire: Record<string, JsonValue> = {};
+	encode(Value: StorageEntryDTO): JSONValue {
+		const Wire: Record<string, JSONValue> = {};
 		Wire["key"] = ExpectString(Value.key, "StorageEntryDTO.key");
 		Wire["value"] = ExpectJSON(Value.value, "StorageEntryDTO.value");
 		return Wire;
@@ -60,8 +60,8 @@ export interface StorageChangeEventDTO {
 }
 
 export const StorageChangeEventDTOCodec: Codec<StorageChangeEventDTO> = {
-	encode(Value: StorageChangeEventDTO): JsonValue {
-		const Wire: Record<string, JsonValue> = {};
+	encode(Value: StorageChangeEventDTO): JSONValue {
+		const Wire: Record<string, JSONValue> = {};
 		Wire["isGlobalScope"] = ExpectBoolean(Value.isGlobalScope, "StorageChangeEventDTO.isGlobalScope");
 		Wire["keys"] = ExpectArray(Value.keys, "StorageChangeEventDTO.keys").map((Item, Index) => ExpectString(Item, `${"StorageChangeEventDTO.keys"}[${Index}]`));
 		return Wire;

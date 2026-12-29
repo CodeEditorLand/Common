@@ -14,18 +14,18 @@ import {
 
 import {
 	type Codec,
-	type JsonValue,
+	type JSONValue,
 } from "./Shared.js";
 
 /** Upstream IWorkspaceFolderLocationDto: folder uri and name. */
 export interface IWorkspaceFolderLocationDto {
-	uri: JsonValue;
+	uri: JSONValue;
 	name: string;
 }
 
 export const IWorkspaceFolderLocationDtoCodec: Codec<IWorkspaceFolderLocationDto> = {
-	encode(Value: IWorkspaceFolderLocationDto): JsonValue {
-		const Wire: Record<string, JsonValue> = {};
+	encode(Value: IWorkspaceFolderLocationDto): JSONValue {
+		const Wire: Record<string, JSONValue> = {};
 		Wire["uri"] = ExpectJSON(Value.uri, "IWorkspaceFolderLocationDto.uri");
 		Wire["name"] = ExpectString(Value.name, "IWorkspaceFolderLocationDto.name");
 		return Wire;
@@ -55,13 +55,13 @@ export const IWorkspaceFolderLocationDtoCodec: Codec<IWorkspaceFolderLocationDto
 
 /** Upstream IWorkspaceFolderLocationsDto: one folder and its locations. */
 export interface IWorkspaceFolderLocationsDto {
-	folder: JsonValue;
+	folder: JSONValue;
 	locations: IWorkspaceFolderLocationDto[];
 }
 
 export const IWorkspaceFolderLocationsDtoCodec: Codec<IWorkspaceFolderLocationsDto> = {
-	encode(Value: IWorkspaceFolderLocationsDto): JsonValue {
-		const Wire: Record<string, JsonValue> = {};
+	encode(Value: IWorkspaceFolderLocationsDto): JSONValue {
+		const Wire: Record<string, JSONValue> = {};
 		Wire["folder"] = ExpectJSON(Value.folder, "IWorkspaceFolderLocationsDto.folder");
 		Wire["locations"] = ExpectArray(Value.locations, "IWorkspaceFolderLocationsDto.locations").map((Item, Index) => IWorkspaceFolderLocationDtoCodec.encode(Item));
 		return Wire;
@@ -94,12 +94,12 @@ export interface IWorkspaceEditEntryMetadataDto {
 	needsConfirmation: boolean;
 	label: string;
 	description?: string;
-	iconPath?: JsonValue;
+	iconPath?: JSONValue;
 }
 
 export const IWorkspaceEditEntryMetadataDtoCodec: Codec<IWorkspaceEditEntryMetadataDto> = {
-	encode(Value: IWorkspaceEditEntryMetadataDto): JsonValue {
-		const Wire: Record<string, JsonValue> = {};
+	encode(Value: IWorkspaceEditEntryMetadataDto): JSONValue {
+		const Wire: Record<string, JSONValue> = {};
 		Wire["needsConfirmation"] = ExpectBoolean(Value.needsConfirmation, "IWorkspaceEditEntryMetadataDto.needsConfirmation");
 		Wire["label"] = ExpectString(Value.label, "IWorkspaceEditEntryMetadataDto.label");
 		if (Value.description !== undefined) {

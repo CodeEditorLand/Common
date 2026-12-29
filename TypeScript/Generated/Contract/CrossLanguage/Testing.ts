@@ -14,7 +14,7 @@ import {
 
 import {
 	type Codec,
-	type JsonValue,
+	type JSONValue,
 } from "./Shared.js";
 
 /** Upstream ITestRunProfile: a test controller run profile. */
@@ -22,16 +22,16 @@ export interface ITestRunProfile {
 	controllerId: string;
 	profileId: number;
 	label: string;
-	group: JsonValue;
+	group: JSONValue;
 	isDefault: boolean;
-	tag: JsonValue;
+	tag: JSONValue;
 	hasConfigurationHandler: boolean;
 	supportsContinuousRun: boolean;
 }
 
 export const ITestRunProfileCodec: Codec<ITestRunProfile> = {
-	encode(Value: ITestRunProfile): JsonValue {
-		const Wire: Record<string, JsonValue> = {};
+	encode(Value: ITestRunProfile): JSONValue {
+		const Wire: Record<string, JSONValue> = {};
 		Wire["controllerId"] = ExpectString(Value.controllerId, "ITestRunProfile.controllerId");
 		Wire["profileId"] = ExpectNumber(Value.profileId, "ITestRunProfile.profileId");
 		Wire["label"] = ExpectString(Value.label, "ITestRunProfile.label");
@@ -105,12 +105,12 @@ export const ITestRunProfileCodec: Codec<ITestRunProfile> = {
 export interface ITestRunProfileReference {
 	controllerId: string;
 	profileId: number;
-	group: JsonValue;
+	group: JSONValue;
 }
 
 export const ITestRunProfileReferenceCodec: Codec<ITestRunProfileReference> = {
-	encode(Value: ITestRunProfileReference): JsonValue {
-		const Wire: Record<string, JsonValue> = {};
+	encode(Value: ITestRunProfileReference): JSONValue {
+		const Wire: Record<string, JSONValue> = {};
 		Wire["controllerId"] = ExpectString(Value.controllerId, "ITestRunProfileReference.controllerId");
 		Wire["profileId"] = ExpectNumber(Value.profileId, "ITestRunProfileReference.profileId");
 		Wire["group"] = ExpectJSON(Value.group, "ITestRunProfileReference.group");
@@ -148,12 +148,12 @@ export const ITestRunProfileReferenceCodec: Codec<ITestRunProfileReference> = {
 /** Upstream ITestControllerPatch: partial test controller update. */
 export interface ITestControllerPatch {
 	label?: string;
-	capabilities?: JsonValue;
+	capabilities?: JSONValue;
 }
 
 export const ITestControllerPatchCodec: Codec<ITestControllerPatch> = {
-	encode(Value: ITestControllerPatch): JsonValue {
-		const Wire: Record<string, JsonValue> = {};
+	encode(Value: ITestControllerPatch): JSONValue {
+		const Wire: Record<string, JSONValue> = {};
 		if (Value.label !== undefined) {
 			Wire["label"] = ExpectString(Value.label, "ITestControllerPatch.label");
 		}
@@ -185,18 +185,18 @@ export const ITestControllerPatchCodec: Codec<ITestControllerPatch> = {
 /** Upstream ExtensionRunTestsRequest: extension-initiated test run request. */
 export interface ExtensionRunTestsRequest {
 	id: string;
-	include: JsonValue;
-	exclude: JsonValue;
+	include: JSONValue;
+	exclude: JSONValue;
 	controllerId: string;
-	profile?: JsonValue;
+	profile?: JSONValue;
 	persist: boolean;
 	preserveFocus: boolean;
 	continuous: boolean;
 }
 
 export const ExtensionRunTestsRequestCodec: Codec<ExtensionRunTestsRequest> = {
-	encode(Value: ExtensionRunTestsRequest): JsonValue {
-		const Wire: Record<string, JsonValue> = {};
+	encode(Value: ExtensionRunTestsRequest): JSONValue {
+		const Wire: Record<string, JSONValue> = {};
 		Wire["id"] = ExpectString(Value.id, "ExtensionRunTestsRequest.id");
 		Wire["include"] = ExpectJSON(Value.include, "ExtensionRunTestsRequest.include");
 		Wire["exclude"] = ExpectJSON(Value.exclude, "ExtensionRunTestsRequest.exclude");

@@ -27,5 +27,11 @@
 
 Common::Boundary_Tests!(Common);
 
-#[path = "Boundary/Token_Exceptions_Allow_Only_The_Product_Owned_Writer.rs"]
-mod Token_Exceptions_Allow_Only_The_Product_Owned_Writer;
+#[path = "Boundary/Facades_Allow_Barrels_And_Refuse_Cross_Plane_Reexports.rs"]
+mod Facades_Allow_Barrels_And_Refuse_Cross_Plane_Reexports;
+
+#[path = "Boundary/Research_Files_Exclude_Product_Source_And_Allowed_Paths.rs"]
+mod Research_Files_Exclude_Product_Source_And_Allowed_Paths;
+
+#[path = "Boundary/Token_Exceptions_Allow_Only_The_Product_Owned_Sites.rs"]
+mod Token_Exceptions_Allow_Only_The_Product_Owned_Sites;

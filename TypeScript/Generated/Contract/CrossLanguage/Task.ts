@@ -14,7 +14,7 @@ import {
 
 import {
 	type Codec,
-	type JsonValue,
+	type JSONValue,
 } from "./Shared.js";
 
 /** Upstream ITaskPresentationOptionsDTO: task terminal presentation options. */
@@ -30,8 +30,8 @@ export interface ITaskPresentationOptionsDTO {
 }
 
 export const ITaskPresentationOptionsDTOCodec: Codec<ITaskPresentationOptionsDTO> = {
-	encode(Value: ITaskPresentationOptionsDTO): JsonValue {
-		const Wire: Record<string, JsonValue> = {};
+	encode(Value: ITaskPresentationOptionsDTO): JSONValue {
+		const Wire: Record<string, JSONValue> = {};
 		if (Value.reveal !== undefined) {
 			Wire["reveal"] = ExpectNumber(Value.reveal, "ITaskPresentationOptionsDTO.reveal");
 		}
@@ -113,15 +113,15 @@ export const ITaskPresentationOptionsDTOCodec: Codec<ITaskPresentationOptionsDTO
 export interface ITaskSourceDTO {
 	label: string;
 	extensionId?: string;
-	scope?: JsonValue;
+	scope?: JSONValue;
 	color?: string;
 	icon?: string;
 	hide?: boolean;
 }
 
 export const ITaskSourceDTOCodec: Codec<ITaskSourceDTO> = {
-	encode(Value: ITaskSourceDTO): JsonValue {
-		const Wire: Record<string, JsonValue> = {};
+	encode(Value: ITaskSourceDTO): JSONValue {
+		const Wire: Record<string, JSONValue> = {};
 		Wire["label"] = ExpectString(Value.label, "ITaskSourceDTO.label");
 		if (Value.extensionId !== undefined) {
 			Wire["extensionId"] = ExpectString(Value.extensionId, "ITaskSourceDTO.extensionId");
@@ -184,12 +184,12 @@ export const ITaskSourceDTOCodec: Codec<ITaskSourceDTO> = {
 /** Upstream ITaskExecutionDTO: execution id plus the task payload. */
 export interface ITaskExecutionDTO {
 	id: string;
-	task: JsonValue;
+	task: JSONValue;
 }
 
 export const ITaskExecutionDTOCodec: Codec<ITaskExecutionDTO> = {
-	encode(Value: ITaskExecutionDTO): JsonValue {
-		const Wire: Record<string, JsonValue> = {};
+	encode(Value: ITaskExecutionDTO): JSONValue {
+		const Wire: Record<string, JSONValue> = {};
 		Wire["id"] = ExpectString(Value.id, "ITaskExecutionDTO.id");
 		Wire["task"] = ExpectJSON(Value.task, "ITaskExecutionDTO.task");
 		return Wire;
@@ -224,8 +224,8 @@ export interface ITaskProcessStartedDTO {
 }
 
 export const ITaskProcessStartedDTOCodec: Codec<ITaskProcessStartedDTO> = {
-	encode(Value: ITaskProcessStartedDTO): JsonValue {
-		const Wire: Record<string, JsonValue> = {};
+	encode(Value: ITaskProcessStartedDTO): JSONValue {
+		const Wire: Record<string, JSONValue> = {};
 		Wire["id"] = ExpectString(Value.id, "ITaskProcessStartedDTO.id");
 		Wire["processId"] = ExpectNumber(Value.processId, "ITaskProcessStartedDTO.processId");
 		return Wire;
@@ -256,12 +256,12 @@ export const ITaskProcessStartedDTOCodec: Codec<ITaskProcessStartedDTO> = {
 /** Upstream ITaskProcessEndedDTO: process end notification with optional exit code. */
 export interface ITaskProcessEndedDTO {
 	id: string;
-	exitCode: JsonValue;
+	exitCode: JSONValue;
 }
 
 export const ITaskProcessEndedDTOCodec: Codec<ITaskProcessEndedDTO> = {
-	encode(Value: ITaskProcessEndedDTO): JsonValue {
-		const Wire: Record<string, JsonValue> = {};
+	encode(Value: ITaskProcessEndedDTO): JSONValue {
+		const Wire: Record<string, JSONValue> = {};
 		Wire["id"] = ExpectString(Value.id, "ITaskProcessEndedDTO.id");
 		Wire["exitCode"] = ExpectJSON(Value.exitCode, "ITaskProcessEndedDTO.exitCode");
 		return Wire;
@@ -296,8 +296,8 @@ export interface ITaskFilterDTO {
 }
 
 export const ITaskFilterDTOCodec: Codec<ITaskFilterDTO> = {
-	encode(Value: ITaskFilterDTO): JsonValue {
-		const Wire: Record<string, JsonValue> = {};
+	encode(Value: ITaskFilterDTO): JSONValue {
+		const Wire: Record<string, JSONValue> = {};
 		if (Value.version !== undefined) {
 			Wire["version"] = ExpectString(Value.version, "ITaskFilterDTO.version");
 		}
@@ -335,8 +335,8 @@ export interface ITaskSystemInfoDTO {
 }
 
 export const ITaskSystemInfoDTOCodec: Codec<ITaskSystemInfoDTO> = {
-	encode(Value: ITaskSystemInfoDTO): JsonValue {
-		const Wire: Record<string, JsonValue> = {};
+	encode(Value: ITaskSystemInfoDTO): JSONValue {
+		const Wire: Record<string, JSONValue> = {};
 		Wire["scheme"] = ExpectString(Value.scheme, "ITaskSystemInfoDTO.scheme");
 		Wire["authority"] = ExpectString(Value.authority, "ITaskSystemInfoDTO.authority");
 		Wire["platform"] = ExpectString(Value.platform, "ITaskSystemInfoDTO.platform");

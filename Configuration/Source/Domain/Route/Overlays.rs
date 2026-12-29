@@ -4,9 +4,10 @@
 /// `None` when the overlay only tunes tiers/runtime and leaves the route alone.
 ///
 /// The one authored table: Mountain's route lookups import it directly, Vine's
-/// `Route::Table::Overlays` and Water's
-/// `Policy::Surface::RouteRecord::Constants::Overlays` re-export it; Maintain's
-/// `Build::Resolution::Route::Parse` reads this file.
+/// `Route::Table::Overlays` re-exports it; Maintain's
+/// `Build::Resolution::Route::Parse`,
+/// `Derive::Transport::Extract::Entry::CommonRoute` and
+/// `Implementation::Derive::Fn` read it directly.
 pub const Const:[(&str, Option<&str>); 13] = [
 	("Bundled", Some("Bundled")),
 	("Diagnostics", None),

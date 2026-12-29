@@ -15,10 +15,12 @@ pub struct Struct {
 	/// Forbidden dependency names declared in `Cargo.toml`.
 	pub Research_Deps:Vec<String>,
 
-	/// Local classification ledgers that must live in Water instead.
+	/// Local classification ledgers that must not live in the product plane;
+	/// generated facts belong to Maintain-owned generated tables.
 	pub Local_Ledgers:Vec<String>,
 
-	/// `pub use` facade lines under `Configuration/Source` (must be none).
+	/// Cross-plane `pub use` facade lines under `Configuration/Source` (none
+	/// after `Rule::FacadeAllowed` filtering; local barrels are allowed).
 	pub Facades:Vec<String>,
 
 	/// Silent-null scan count over `Configuration/Source`.

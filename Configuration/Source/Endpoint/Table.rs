@@ -9,8 +9,9 @@
 //!   Grove gRPC `50050` (`GROVE_GRPC_PORT`, gRPC, Grove); Mountain DebugREPL
 //!   server `5051` (`DebugREPLPort`, TCP, Mountain); its functional-smoke probe
 //!   default `5052` (`LAND_REPL_PORT`, TCP, Mountain/Test); the WebView2 debug
-//!   CDP listener `9222` (`CdpPort`, CDP, Mountain, debug builds only); Node
-//!   inspector/CDP `9229` (`LAND_CDP_PORT`, CDP, Water/Harness).
+//!   CDP listener `9222` (`CdpPort`, CDP, Mountain, debug builds only), the
+//!   single CDP endpoint the functional-smoke harness and attach-only scenarios
+//!   target.
 //! - `MUST` pass `Validate::Fn`; duplicate bindings or overrides are refused.
 //!
 //! ## Limits
@@ -128,20 +129,5 @@ pub const Rows:&[Row] = &[
 		Protocol:"CDP",
 
 		Owner:"Mountain",
-	},
-	Row {
-		Service:"NodeInspectorCDP",
-
-		DefaultPort:9229,
-
-		Host:"127.0.0.1",
-
-		EnvironmentOverride:"LAND_CDP_PORT",
-
-		Aliases:&[],
-
-		Protocol:"CDP",
-
-		Owner:"Water/Harness",
 	},
 ];

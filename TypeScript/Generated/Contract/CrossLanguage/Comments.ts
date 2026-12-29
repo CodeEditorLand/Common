@@ -14,19 +14,19 @@ import {
 
 import {
 	type Codec,
-	type JsonValue,
+	type JSONValue,
 } from "./Shared.js";
 
 /** Upstream CommentProviderFeatures: optional comment controller features. */
 export interface CommentProviderFeatures {
-	reactionGroup?: JsonValue;
+	reactionGroup?: JSONValue;
 	reactionHandler?: boolean;
-	options?: JsonValue;
+	options?: JSONValue;
 }
 
 export const CommentProviderFeaturesCodec: Codec<CommentProviderFeatures> = {
-	encode(Value: CommentProviderFeatures): JsonValue {
-		const Wire: Record<string, JsonValue> = {};
+	encode(Value: CommentProviderFeatures): JSONValue {
+		const Wire: Record<string, JSONValue> = {};
 		if (Value.reactionGroup !== undefined && Value.reactionGroup !== null) {
 			Wire["reactionGroup"] = ExpectJSON(Value.reactionGroup, "CommentProviderFeatures.reactionGroup");
 		}
@@ -65,20 +65,20 @@ export const CommentProviderFeaturesCodec: Codec<CommentProviderFeatures> = {
 /** Upstream CommentChanges: one comment's changed fields. */
 export interface CommentChanges {
 	uniqueIdInThread: number;
-	body: JsonValue;
+	body: JSONValue;
 	userName: string;
-	userIconPath?: JsonValue;
+	userIconPath?: JSONValue;
 	contextValue?: string;
-	commentReactions?: JsonValue;
+	commentReactions?: JSONValue;
 	label?: string;
-	mode?: JsonValue;
-	state?: JsonValue;
+	mode?: JSONValue;
+	state?: JSONValue;
 	timestamp?: string;
 }
 
 export const CommentChangesCodec: Codec<CommentChanges> = {
-	encode(Value: CommentChanges): JsonValue {
-		const Wire: Record<string, JsonValue> = {};
+	encode(Value: CommentChanges): JSONValue {
+		const Wire: Record<string, JSONValue> = {};
 		Wire["uniqueIdInThread"] = ExpectNumber(Value.uniqueIdInThread, "CommentChanges.uniqueIdInThread");
 		Wire["body"] = ExpectJSON(Value.body, "CommentChanges.body");
 		Wire["userName"] = ExpectString(Value.userName, "CommentChanges.userName");

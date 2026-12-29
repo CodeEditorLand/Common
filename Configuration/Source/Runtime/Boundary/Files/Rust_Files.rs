@@ -1,8 +1,8 @@
-//! # Common::Boundary::Files::Rust_Files: collects every `*.rs` under `Dir`, sorted
+//! # Common::Boundary::Files::Rust_Files: collects every `*.rs` under `Directory`, sorted
 
-/// Collects every `*.rs` under `Dir`, sorted.
-pub fn Fn(Dir:&Path, Out:&mut Vec<PathBuf>) {
-	let Ok(Entries) = std::fs::read_dir(Dir) else {
+/// Collects every `*.rs` under `Directory`, sorted.
+pub fn Fn(Directory:&Path, Out:&mut Vec<PathBuf>) {
+	let Ok(Entries) = std::fs::read_dir(Directory) else {
 		return;
 	};
 

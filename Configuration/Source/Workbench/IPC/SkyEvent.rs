@@ -657,10 +657,10 @@ mod Test {
 	/// `NotEvaluated`, never agreement - the cross-language check did not run.
 	#[test]
 	fn RustAndTypeScriptTablesAgree() {
-		/// The one property whose TypeScript spelling differs from the Rust
-		/// variant while binding the same wire. Declared, never inferred.
-		const Aliases:&[(&str, &str)] =
-			&[("TerminalProcessID", "TerminalProcessId")];
+		/// The Sky event spelling-alias ledger: the TypeScript mirror uses the
+		/// same canonical variant names as the Rust enum, so no property
+		/// differs today. Declared, never inferred.
+		const Aliases:&[(&str, &str)] = &[];
 
 		use std::path::PathBuf;
 

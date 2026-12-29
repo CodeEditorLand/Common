@@ -5,13 +5,13 @@
 // Shared runtime codec surface and the DTO types referenced across contract families.
 
 import {
-	type JsonValue,
+	type JSONValue,
 } from "../../../Function/Boundary.js";
 
-export type { JsonValue };
+export type { JSONValue };
 
 /** Runtime codec: encode validates and emits canonical wire JSON; decode validates and rejects drift. */
 export interface Codec<T> {
-	encode(Value: T): JsonValue;
+	encode(Value: T): JSONValue;
 	decode(Wire: unknown): T;
 }

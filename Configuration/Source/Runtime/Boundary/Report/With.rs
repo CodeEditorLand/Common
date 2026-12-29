@@ -27,15 +27,27 @@ pub fn Fn(Root:&Path, Silent_Scan:bool) -> Result<Summary::Struct, String> {
 
 	Files.sort();
 
-	let Own =
-		std::fs::canonicalize(Configuration.join("Source").join("Boundary.rs"))
-			.ok();
+	let Own_Directories:Vec<PathBuf> = [
+		Configuration.join("Source").join("Boundary"),
+		Configuration.join("Source").join("Runtime").join("Boundary"),
+	]
+	.iter()
+	.filter_map(|Directory| std::fs::canonicalize(Directory).ok())
+	.collect();
+
+	let Own_Files:Vec<PathBuf> = [
+		Configuration.join("Source").join("Boundary.rs"),
+		Configuration.join("Source").join("Runtime").join("Boundary.rs"),
+	]
+	.iter()
+	.filter_map(|File| std::fs::canonicalize(File).ok())
+	.collect();
 
 	for Path in Files.iter() {
-		if std::fs::canonicalize(Path)
-			.ok()
-			.is_some_and(|Item| Some(&Item) == Own.as_ref())
-		{
+		if std::fs::canonicalize(Path).ok().is_some_and(|Item| {
+			Own_Files.contains(&Item)
+				|| Own_Directories.iter().any(|Directory| Item.starts_with(Directory))
+		}) {
 			continue;
 		}
 
@@ -66,6 +78,12 @@ pub fn Fn(Root:&Path, Silent_Scan:bool) -> Result<Summary::Struct, String> {
 			.is_some_and(|Rest| Rest.starts_with("Source"))
 		{
 			for (Line, Text) in super::super::Scan::Facades_Of::Fn(&Text) {
+				if let Some(Root) = super::super::Rule::FacadeRoot::Fn(&Text) {
+					if super::super::Rule::FacadeAllowed::Fn(&Relative, &Root) {
+						continue;
+					}
+				}
+
 				Summary
 					.Facades
 					.push(format!("{}:{}: {}", Relative, Line, Text));
@@ -84,17 +102,7 @@ pub fn Fn(Root:&Path, Silent_Scan:bool) -> Result<Summary::Struct, String> {
 
 	let mut Research:Vec<String> = Vec::new();
 
-	super::super::Files::Named_Files::Fn(
-		&Configuration,
-		&["Keys.json", "Keys.rs"],
-		&mut Research,
-	);
-
-	super::super::Files::Named_Files::Fn(
-		&Root.join("Source"),
-		&["Keys.json", "Keys.rs"],
-		&mut Research,
-	);
+	super::super::Files::Research_Files::Fn(Root, &mut Research);
 
 	Research.sort();
 

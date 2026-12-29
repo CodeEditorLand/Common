@@ -189,7 +189,7 @@ mod Test {
 			"de"
 		);
 
-		let Nls = Language_Environment {
+		let NLS = Language_Environment {
 			VSCODE_NLS_CONFIG:Some(
 				r#"{"resolvedLanguage":"zh_CN","userLocale":"fr","locale":"de"}"#
 					.to_string(),
@@ -197,16 +197,16 @@ mod Test {
 			..Language_Environment::default()
 		};
 
-		assert_eq!(ResolveLanguage(None, &Nls, None), "zh-cn");
+		assert_eq!(ResolveLanguage(None, &NLS, None), "zh-cn");
 
-		let Invalid_Nls = Language_Environment {
+		let Invalid_NLS = Language_Environment {
 			VSCODE_NLS_CONFIG:Some("not-json".to_string()),
 
 			VSLANG:Some("fr_FR".to_string()),
 			..Language_Environment::default()
 		};
 
-		assert_eq!(ResolveLanguage(None, &Invalid_Nls, None), "fr");
+		assert_eq!(ResolveLanguage(None, &Invalid_NLS, None), "fr");
 
 		let Posix = Language_Environment {
 			VSLANG:Some("  ".to_string()),

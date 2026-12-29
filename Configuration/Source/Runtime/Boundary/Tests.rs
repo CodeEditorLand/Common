@@ -100,16 +100,16 @@ macro_rules! Boundary_Tests {
 		}
 
 		#[test]
-		fn Facades_Of_Reports_Pub_Use_Lines() {
-			let Text = "pub use crate::X;\n	pub use Other::Y as Z;\nuse crate::Q;\n// pub use in comment\n";
+		fn Facades_Of_Reports_Only_Cross_Plane_Pub_Use_Lines() {
+			let Text = "pub use State::*;\npub use crate::X;\npub use ::Store::Cache::FactScan::Clear;\npub use Hosted::Execution::Capacity::{Background};\nuse crate::Q;\n// pub use Hosted::X in comment\n";
 
 			let Hits = $Crate::Boundary::Scan::Facades_Of::Fn(Text);
 
 			assert_eq!(Hits.len(), 2, "{Hits:?}");
 
-			assert_eq!(Hits[0].0, 1);
+			assert_eq!(Hits[0].0, 3);
 
-			assert_eq!(Hits[1].0, 2);
+			assert_eq!(Hits[1].0, 4);
 		}
 
 		#[test]

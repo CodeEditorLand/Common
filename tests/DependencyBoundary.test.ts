@@ -18,8 +18,8 @@
  *   `TypeScript/Function/<Name>.ts` and its runtime from the Rest-compiled
  *   `Target/Function/<Name>.js`.
  * - `keeps the shared Rust route and marker contracts owned by Common`: Mountain reads
- *   Common's authored route tables and marker DTO directly, Vine and Water re-export
- *   them instead of maintaining parallel definitions, and Maintain parses Common's
+ *   Common's authored route tables and marker DTO directly, Vine re-exports the route
+ *   tables instead of maintaining parallel definitions, and Maintain parses Common's
  *   table directory.
  * - `flags cross-Element Rust path and include directives`: a Rust `#[path = "..."]` or
  *   `include!("...")` that resolves into another Element is reported; only the two
@@ -514,16 +514,6 @@ describe("dependency boundary", () => {
 					`Element/Common/Configuration/Source/Domain/Route/${Table}.rs`,
 				),
 			).toContain("pub const Const:");
-
-			const Water = Read(
-				`Element/Water/Policy/Source/Surface/RouteRecord/Constants/${Table}.rs`,
-			);
-
-			expect(Water).toContain(
-				`pub use Common::Domain::Route::${Table}::Const;`,
-			);
-
-			expect(Water).not.toContain("pub const Const:");
 		}
 
 		for (const [Lookup, Table] of [
@@ -540,6 +530,8 @@ describe("dependency boundary", () => {
 			expect(Mountain).toContain(`use Common::Domain::Route::${Table};`);
 
 			expect(Mountain).not.toContain("pub const Const:");
+
+			expect(Mountain).not.toContain("Water");
 		}
 
 		for (const Table of ["Profiles", "Overlays"]) {
@@ -550,6 +542,8 @@ describe("dependency boundary", () => {
 			expect(Vine).toContain(`&Common::Domain::Route::${Table}::Const;`);
 
 			expect(Vine).not.toMatch(/pub const Const:[^=]+= &\[/);
+
+			expect(Vine).not.toContain("Water");
 		}
 
 		expect(

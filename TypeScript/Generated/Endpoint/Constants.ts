@@ -77,13 +77,3 @@ export const WebView2CDP_LoopbackV6Address = "[::1]:9222";
 
 export const WebView2CDP_EnvironmentOverride = "CdpPort";
 
-export const NodeInspectorCDP_DefaultPort = 9229;
-
-export const NodeInspectorCDP_DefaultHost = "127.0.0.1";
-
-export const NodeInspectorCDP_DefaultAddress = "127.0.0.1:9229";
-
-export const NodeInspectorCDP_LoopbackV6Address = "[::1]:9229";
-
-export const NodeInspectorCDP_EnvironmentOverride = "LAND_CDP_PORT";
-

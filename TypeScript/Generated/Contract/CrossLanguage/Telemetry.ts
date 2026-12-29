@@ -11,7 +11,7 @@ import {
 
 import {
 	type Codec,
-	type JsonValue,
+	type JSONValue,
 } from "./Shared.js";
 
 /** Common Environment::Values::DTO::TelemetryConfiguration::Struct: telemetry enablement and user control flags. */
@@ -21,8 +21,8 @@ export interface TelemetryConfigurationDTO {
 }
 
 export const TelemetryConfigurationDTOCodec: Codec<TelemetryConfigurationDTO> = {
-	encode(Value: TelemetryConfigurationDTO): JsonValue {
-		const Wire: Record<string, JsonValue> = {};
+	encode(Value: TelemetryConfigurationDTO): JSONValue {
+		const Wire: Record<string, JSONValue> = {};
 		Wire["isEnabled"] = ExpectBoolean(Value.isEnabled, "TelemetryConfigurationDTO.isEnabled");
 		Wire["isUserControlled"] = ExpectBoolean(Value.isUserControlled, "TelemetryConfigurationDTO.isUserControlled");
 		return Wire;

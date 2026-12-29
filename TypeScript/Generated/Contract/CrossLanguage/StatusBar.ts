@@ -14,7 +14,7 @@ import {
 
 import {
 	type Codec,
-	type JsonValue,
+	type JSONValue,
 } from "./Shared.js";
 
 /** Upstream IAccessibilityInformation carried by a status bar entry. */
@@ -24,8 +24,8 @@ export interface AccessibilityInformation {
 }
 
 export const AccessibilityInformationCodec: Codec<AccessibilityInformation> = {
-	encode(Value: AccessibilityInformation): JsonValue {
-		const Wire: Record<string, JsonValue> = {};
+	encode(Value: AccessibilityInformation): JSONValue {
+		const Wire: Record<string, JSONValue> = {};
 		Wire["label"] = ExpectString(Value.label, "AccessibilityInformation.label");
 		if (Value.role !== undefined) {
 			Wire["role"] = ExpectString(Value.role, "AccessibilityInformation.role");
@@ -67,8 +67,8 @@ export interface StatusBarItemDTO {
 }
 
 export const StatusBarItemDTOCodec: Codec<StatusBarItemDTO> = {
-	encode(Value: StatusBarItemDTO): JsonValue {
-		const Wire: Record<string, JsonValue> = {};
+	encode(Value: StatusBarItemDTO): JSONValue {
+		const Wire: Record<string, JSONValue> = {};
 		Wire["entryId"] = ExpectString(Value.entryId, "StatusBarItemDTO.entryId");
 		Wire["alignLeft"] = ExpectBoolean(Value.alignLeft, "StatusBarItemDTO.alignLeft");
 		if (Value.priority !== undefined) {
@@ -147,24 +147,24 @@ export interface StatusBarEntryPayload {
 	/** Canonical entry id. Decode also accepts handle and entryID. */
 	id: string;
 	text: string;
-	tooltip?: JsonValue;
-	command?: JsonValue;
+	tooltip?: JSONValue;
+	command?: JSONValue;
 	name?: string | null;
 	extensionId?: string | null;
 	itemId?: string;
 	/** 0 or 1, or "right"/"RIGHT" from older producers. */
-	alignment?: JsonValue;
+	alignment?: JSONValue;
 	priority?: number | null;
 	/** false disposes the entry. */
 	visible?: boolean;
-	color?: JsonValue;
-	backgroundColor?: JsonValue;
-	accessibilityInformation?: JsonValue;
+	color?: JSONValue;
+	backgroundColor?: JSONValue;
+	accessibilityInformation?: JSONValue;
 }
 
 export const StatusBarEntryPayloadCodec: Codec<StatusBarEntryPayload> = {
-	encode(Value: StatusBarEntryPayload): JsonValue {
-		const Wire: Record<string, JsonValue> = {};
+	encode(Value: StatusBarEntryPayload): JSONValue {
+		const Wire: Record<string, JSONValue> = {};
 		Wire["id"] = ExpectString(Value.id, "StatusBarEntryPayload.id");
 		Wire["text"] = ExpectString(Value.text, "StatusBarEntryPayload.text");
 		if (Value.tooltip !== undefined && Value.tooltip !== null) {

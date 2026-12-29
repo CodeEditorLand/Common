@@ -13,18 +13,18 @@ import {
 
 import {
 	type Codec,
-	type JsonValue,
+	type JSONValue,
 } from "./Shared.js";
 
 /** Upstream AuthenticationForceNewSessionOptions. */
 export interface AuthenticationForceNewSessionOptions {
 	detail?: string;
-	sessionToRecreate?: JsonValue;
+	sessionToRecreate?: JSONValue;
 }
 
 export const AuthenticationForceNewSessionOptionsCodec: Codec<AuthenticationForceNewSessionOptions> = {
-	encode(Value: AuthenticationForceNewSessionOptions): JsonValue {
-		const Wire: Record<string, JsonValue> = {};
+	encode(Value: AuthenticationForceNewSessionOptions): JSONValue {
+		const Wire: Record<string, JSONValue> = {};
 		if (Value.detail !== undefined) {
 			Wire["detail"] = ExpectString(Value.detail, "AuthenticationForceNewSessionOptions.detail");
 		}
@@ -56,13 +56,13 @@ export const AuthenticationForceNewSessionOptionsCodec: Codec<AuthenticationForc
 /** Upstream AuthenticationInteractiveOptions. */
 export interface AuthenticationInteractiveOptions {
 	detail?: string;
-	learnMore?: JsonValue;
-	sessionToRecreate?: JsonValue;
+	learnMore?: JSONValue;
+	sessionToRecreate?: JSONValue;
 }
 
 export const AuthenticationInteractiveOptionsCodec: Codec<AuthenticationInteractiveOptions> = {
-	encode(Value: AuthenticationInteractiveOptions): JsonValue {
-		const Wire: Record<string, JsonValue> = {};
+	encode(Value: AuthenticationInteractiveOptions): JSONValue {
+		const Wire: Record<string, JSONValue> = {};
 		if (Value.detail !== undefined) {
 			Wire["detail"] = ExpectString(Value.detail, "AuthenticationInteractiveOptions.detail");
 		}
@@ -103,14 +103,14 @@ export interface IRegisterAuthenticationProviderDetails {
 	id: string;
 	label: string;
 	supportsMultipleAccounts: boolean;
-	supportedAuthorizationServers?: JsonValue;
+	supportedAuthorizationServers?: JSONValue;
 	supportsChallenges?: boolean;
-	resourceServer?: JsonValue;
+	resourceServer?: JSONValue;
 }
 
 export const IRegisterAuthenticationProviderDetailsCodec: Codec<IRegisterAuthenticationProviderDetails> = {
-	encode(Value: IRegisterAuthenticationProviderDetails): JsonValue {
-		const Wire: Record<string, JsonValue> = {};
+	encode(Value: IRegisterAuthenticationProviderDetails): JSONValue {
+		const Wire: Record<string, JSONValue> = {};
 		Wire["id"] = ExpectString(Value.id, "IRegisterAuthenticationProviderDetails.id");
 		Wire["label"] = ExpectString(Value.label, "IRegisterAuthenticationProviderDetails.label");
 		Wire["supportsMultipleAccounts"] = ExpectBoolean(Value.supportsMultipleAccounts, "IRegisterAuthenticationProviderDetails.supportsMultipleAccounts");
@@ -175,8 +175,8 @@ export interface IMcpAuthenticationOptions {
 }
 
 export const IMcpAuthenticationOptionsCodec: Codec<IMcpAuthenticationOptions> = {
-	encode(Value: IMcpAuthenticationOptions): JsonValue {
-		const Wire: Record<string, JsonValue> = {};
+	encode(Value: IMcpAuthenticationOptions): JSONValue {
+		const Wire: Record<string, JSONValue> = {};
 		if (Value.errorOnUserInteraction !== undefined) {
 			Wire["errorOnUserInteraction"] = ExpectBoolean(Value.errorOnUserInteraction, "IMcpAuthenticationOptions.errorOnUserInteraction");
 		}
@@ -216,13 +216,13 @@ export const IMcpAuthenticationOptionsCodec: Codec<IMcpAuthenticationOptions> = 
 
 /** Upstream IAuthMetadataSource: which metadata source authenticated a resource. */
 export interface IAuthMetadataSource {
-	resourceMetadataSource: JsonValue;
-	serverMetadataSource: JsonValue;
+	resourceMetadataSource: JSONValue;
+	serverMetadataSource: JSONValue;
 }
 
 export const IAuthMetadataSourceCodec: Codec<IAuthMetadataSource> = {
-	encode(Value: IAuthMetadataSource): JsonValue {
-		const Wire: Record<string, JsonValue> = {};
+	encode(Value: IAuthMetadataSource): JSONValue {
+		const Wire: Record<string, JSONValue> = {};
 		Wire["resourceMetadataSource"] = ExpectJSON(Value.resourceMetadataSource, "IAuthMetadataSource.resourceMetadataSource");
 		Wire["serverMetadataSource"] = ExpectJSON(Value.serverMetadataSource, "IAuthMetadataSource.serverMetadataSource");
 		return Wire;

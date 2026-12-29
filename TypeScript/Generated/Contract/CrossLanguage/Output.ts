@@ -12,7 +12,7 @@ import {
 
 import {
 	type Codec,
-	type JsonValue,
+	type JSONValue,
 } from "./Shared.js";
 
 /** sky://output/create payload: canonical { id, name }; decoders accept legacy handle/channel for id and label for name. */
@@ -22,8 +22,8 @@ export interface OutputCreateDTO {
 }
 
 export const OutputCreateDTOCodec: Codec<OutputCreateDTO> = {
-	encode(Value: OutputCreateDTO): JsonValue {
-		const Wire: Record<string, JsonValue> = {};
+	encode(Value: OutputCreateDTO): JSONValue {
+		const Wire: Record<string, JSONValue> = {};
 		Wire["id"] = ExpectString(Value.id, "OutputCreateDTO.id");
 		Wire["name"] = ExpectString(Value.name, "OutputCreateDTO.name");
 		return Wire;
@@ -61,8 +61,8 @@ export interface OutputAppendDTO {
 }
 
 export const OutputAppendDTOCodec: Codec<OutputAppendDTO> = {
-	encode(Value: OutputAppendDTO): JsonValue {
-		const Wire: Record<string, JsonValue> = {};
+	encode(Value: OutputAppendDTO): JSONValue {
+		const Wire: Record<string, JSONValue> = {};
 		Wire["channel"] = ExpectString(Value.channel, "OutputAppendDTO.channel");
 		Wire["value"] = ExpectString(Value.value, "OutputAppendDTO.value");
 		return Wire;
@@ -100,8 +100,8 @@ export interface OutputReplaceDTO {
 }
 
 export const OutputReplaceDTOCodec: Codec<OutputReplaceDTO> = {
-	encode(Value: OutputReplaceDTO): JsonValue {
-		const Wire: Record<string, JsonValue> = {};
+	encode(Value: OutputReplaceDTO): JSONValue {
+		const Wire: Record<string, JSONValue> = {};
 		Wire["channel"] = ExpectString(Value.channel, "OutputReplaceDTO.channel");
 		Wire["value"] = ExpectString(Value.value, "OutputReplaceDTO.value");
 		return Wire;
@@ -138,8 +138,8 @@ export interface OutputClearDTO {
 }
 
 export const OutputClearDTOCodec: Codec<OutputClearDTO> = {
-	encode(Value: OutputClearDTO): JsonValue {
-		const Wire: Record<string, JsonValue> = {};
+	encode(Value: OutputClearDTO): JSONValue {
+		const Wire: Record<string, JSONValue> = {};
 		Wire["channel"] = ExpectString(Value.channel, "OutputClearDTO.channel");
 		return Wire;
 	},
@@ -170,8 +170,8 @@ export interface OutputShowDTO {
 }
 
 export const OutputShowDTOCodec: Codec<OutputShowDTO> = {
-	encode(Value: OutputShowDTO): JsonValue {
-		const Wire: Record<string, JsonValue> = {};
+	encode(Value: OutputShowDTO): JSONValue {
+		const Wire: Record<string, JSONValue> = {};
 		Wire["channel"] = ExpectString(Value.channel, "OutputShowDTO.channel");
 		if (Value.preserveFocus !== undefined) {
 			Wire["preserveFocus"] = ExpectBoolean(Value.preserveFocus, "OutputShowDTO.preserveFocus");
@@ -217,8 +217,8 @@ export interface OutputHideDTO {
 }
 
 export const OutputHideDTOCodec: Codec<OutputHideDTO> = {
-	encode(Value: OutputHideDTO): JsonValue {
-		const Wire: Record<string, JsonValue> = {};
+	encode(Value: OutputHideDTO): JSONValue {
+		const Wire: Record<string, JSONValue> = {};
 		Wire["channel"] = ExpectString(Value.channel, "OutputHideDTO.channel");
 		return Wire;
 	},
@@ -247,8 +247,8 @@ export interface OutputDisposeDTO {
 }
 
 export const OutputDisposeDTOCodec: Codec<OutputDisposeDTO> = {
-	encode(Value: OutputDisposeDTO): JsonValue {
-		const Wire: Record<string, JsonValue> = {};
+	encode(Value: OutputDisposeDTO): JSONValue {
+		const Wire: Record<string, JSONValue> = {};
 		Wire["channel"] = ExpectString(Value.channel, "OutputDisposeDTO.channel");
 		return Wire;
 	},

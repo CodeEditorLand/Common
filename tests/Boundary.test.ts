@@ -39,7 +39,7 @@ import {
 	FailBoundary,
 	IsBoundaryError,
 	ResolveBoundaryLimit,
-	type JsonValue,
+	type JSONValue,
 } from "../TypeScript/Function/Boundary.js";
 
 const CaptureError = (Action: () => unknown): BoundaryError => {
@@ -64,7 +64,7 @@ const CreateRandom = (Seed: number): (() => number) => {
 	};
 };
 
-const RandomJSON = (Next: () => number, Depth: number): JsonValue => {
+const RandomJSON = (Next: () => number, Depth: number): JSONValue => {
 	const Pick = Math.floor(Next() * (Depth <= 0 ? 5 : 8));
 
 	if (Pick === 0) return null;
@@ -84,7 +84,7 @@ const RandomJSON = (Next: () => number, Depth: number): JsonValue => {
 		);
 	}
 
-	const Out: { [Key: string]: JsonValue } = {};
+	const Out: { [Key: string]: JSONValue } = {};
 
 	const Count = Math.floor(Next() * 5);
 
@@ -97,7 +97,7 @@ const RandomJSON = (Next: () => number, Depth: number): JsonValue => {
 
 describe("Boundary encode/decode", () => {
 	it("round-trips representative JSON values through UTF-8 text", () => {
-		const Samples: JsonValue[] = [
+		const Samples: JSONValue[] = [
 			null,
 			true,
 			false,

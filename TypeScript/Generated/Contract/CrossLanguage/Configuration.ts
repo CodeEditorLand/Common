@@ -13,21 +13,21 @@ import {
 
 import {
 	type Codec,
-	type JsonValue,
+	type JSONValue,
 } from "./Shared.js";
 
 /** Upstream ITextEditorConfigurationUpdate: per-editor configuration update. */
 export interface ITextEditorConfigurationUpdate {
-	tabSize?: JsonValue;
-	indentSize?: JsonValue;
-	insertSpaces?: JsonValue;
-	cursorStyle?: JsonValue;
-	lineNumbers?: JsonValue;
+	tabSize?: JSONValue;
+	indentSize?: JSONValue;
+	insertSpaces?: JSONValue;
+	cursorStyle?: JSONValue;
+	lineNumbers?: JSONValue;
 }
 
 export const ITextEditorConfigurationUpdateCodec: Codec<ITextEditorConfigurationUpdate> = {
-	encode(Value: ITextEditorConfigurationUpdate): JsonValue {
-		const Wire: Record<string, JsonValue> = {};
+	encode(Value: ITextEditorConfigurationUpdate): JSONValue {
+		const Wire: Record<string, JSONValue> = {};
 		if (Value.tabSize !== undefined && Value.tabSize !== null) {
 			Wire["tabSize"] = ExpectJSON(Value.tabSize, "ITextEditorConfigurationUpdate.tabSize");
 		}
@@ -80,15 +80,15 @@ export const ITextEditorConfigurationUpdateCodec: Codec<ITextEditorConfiguration
 export interface IResolvedTextEditorConfiguration {
 	tabSize: number;
 	indentSize: number;
-	originalIndentSize: JsonValue;
+	originalIndentSize: JSONValue;
 	insertSpaces: boolean;
-	cursorStyle: JsonValue;
-	lineNumbers: JsonValue;
+	cursorStyle: JSONValue;
+	lineNumbers: JSONValue;
 }
 
 export const IResolvedTextEditorConfigurationCodec: Codec<IResolvedTextEditorConfiguration> = {
-	encode(Value: IResolvedTextEditorConfiguration): JsonValue {
-		const Wire: Record<string, JsonValue> = {};
+	encode(Value: IResolvedTextEditorConfiguration): JSONValue {
+		const Wire: Record<string, JSONValue> = {};
 		Wire["tabSize"] = ExpectNumber(Value.tabSize, "IResolvedTextEditorConfiguration.tabSize");
 		Wire["indentSize"] = ExpectNumber(Value.indentSize, "IResolvedTextEditorConfiguration.indentSize");
 		Wire["originalIndentSize"] = ExpectJSON(Value.originalIndentSize, "IResolvedTextEditorConfiguration.originalIndentSize");

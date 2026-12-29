@@ -33,7 +33,6 @@ export const Endpoints: readonly EndpointRow[] = [
 	{ Service: "MountainDebugREPL", DefaultPort: 5051, Host: "127.0.0.1", EnvironmentOverride: "DebugREPLPort", Aliases: [], Protocol: "TCP", Owner: "Mountain" },
 	{ Service: "MountainDebugREPLProbe", DefaultPort: 5052, Host: "127.0.0.1", EnvironmentOverride: "LAND_REPL_PORT", Aliases: [], Protocol: "TCP", Owner: "Mountain/Test" },
 	{ Service: "WebView2CDP", DefaultPort: 9222, Host: "127.0.0.1", EnvironmentOverride: "CdpPort", Aliases: [], Protocol: "CDP", Owner: "Mountain" },
-	{ Service: "NodeInspectorCDP", DefaultPort: 9229, Host: "127.0.0.1", EnvironmentOverride: "LAND_CDP_PORT", Aliases: [], Protocol: "CDP", Owner: "Water/Harness" },
 ];
 
 const Find = (Service: string): EndpointRow => {

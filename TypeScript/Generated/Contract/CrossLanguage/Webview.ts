@@ -14,18 +14,18 @@ import {
 
 import {
 	type Codec,
-	type JsonValue,
+	type JSONValue,
 } from "./Shared.js";
 
 /** Upstream WebviewInputDto: webview editor input kind and view type. */
 export interface WebviewInputDto {
-	kind: JsonValue;
+	kind: JSONValue;
 	viewType: string;
 }
 
 export const WebviewInputDtoCodec: Codec<WebviewInputDto> = {
-	encode(Value: WebviewInputDto): JsonValue {
-		const Wire: Record<string, JsonValue> = {};
+	encode(Value: WebviewInputDto): JSONValue {
+		const Wire: Record<string, JSONValue> = {};
 		Wire["kind"] = ExpectJSON(Value.kind, "WebviewInputDto.kind");
 		Wire["viewType"] = ExpectString(Value.viewType, "WebviewInputDto.viewType");
 		return Wire;
@@ -55,13 +55,13 @@ export const WebviewInputDtoCodec: Codec<WebviewInputDto> = {
 
 /** Upstream WebviewPanelShowOptions: panel show options. */
 export interface WebviewPanelShowOptions {
-	viewColumn?: JsonValue;
+	viewColumn?: JSONValue;
 	preserveFocus?: boolean;
 }
 
 export const WebviewPanelShowOptionsCodec: Codec<WebviewPanelShowOptions> = {
-	encode(Value: WebviewPanelShowOptions): JsonValue {
-		const Wire: Record<string, JsonValue> = {};
+	encode(Value: WebviewPanelShowOptions): JSONValue {
+		const Wire: Record<string, JSONValue> = {};
 		if (Value.viewColumn !== undefined && Value.viewColumn !== null) {
 			Wire["viewColumn"] = ExpectJSON(Value.viewColumn, "WebviewPanelShowOptions.viewColumn");
 		}
@@ -92,13 +92,13 @@ export const WebviewPanelShowOptionsCodec: Codec<WebviewPanelShowOptions> = {
 
 /** Upstream WebviewExtensionDescription: owning extension id and location. */
 export interface WebviewExtensionDescription {
-	id: JsonValue;
-	location: JsonValue;
+	id: JSONValue;
+	location: JSONValue;
 }
 
 export const WebviewExtensionDescriptionCodec: Codec<WebviewExtensionDescription> = {
-	encode(Value: WebviewExtensionDescription): JsonValue {
-		const Wire: Record<string, JsonValue> = {};
+	encode(Value: WebviewExtensionDescription): JSONValue {
+		const Wire: Record<string, JSONValue> = {};
 		Wire["id"] = ExpectJSON(Value.id, "WebviewExtensionDescription.id");
 		Wire["location"] = ExpectJSON(Value.location, "WebviewExtensionDescription.location");
 		return Wire;
@@ -133,8 +133,8 @@ export interface IWebviewPortMapping {
 }
 
 export const IWebviewPortMappingCodec: Codec<IWebviewPortMapping> = {
-	encode(Value: IWebviewPortMapping): JsonValue {
-		const Wire: Record<string, JsonValue> = {};
+	encode(Value: IWebviewPortMapping): JSONValue {
+		const Wire: Record<string, JSONValue> = {};
 		Wire["webviewPort"] = ExpectNumber(Value.webviewPort, "IWebviewPortMapping.webviewPort");
 		Wire["extensionHostPort"] = ExpectNumber(Value.extensionHostPort, "IWebviewPortMapping.extensionHostPort");
 		return Wire;
@@ -166,14 +166,14 @@ export const IWebviewPortMappingCodec: Codec<IWebviewPortMapping> = {
 export interface IWebviewContentOptions {
 	enableScripts?: boolean;
 	enableForms?: boolean;
-	enableCommandUris?: JsonValue;
-	localResourceRoots?: JsonValue;
-	portMapping?: JsonValue;
+	enableCommandUris?: JSONValue;
+	localResourceRoots?: JSONValue;
+	portMapping?: JSONValue;
 }
 
 export const IWebviewContentOptionsCodec: Codec<IWebviewContentOptions> = {
-	encode(Value: IWebviewContentOptions): JsonValue {
-		const Wire: Record<string, JsonValue> = {};
+	encode(Value: IWebviewContentOptions): JSONValue {
+		const Wire: Record<string, JSONValue> = {};
 		if (Value.enableScripts !== undefined) {
 			Wire["enableScripts"] = ExpectBoolean(Value.enableScripts, "IWebviewContentOptions.enableScripts");
 		}
@@ -231,8 +231,8 @@ export interface IWebviewPanelOptions {
 }
 
 export const IWebviewPanelOptionsCodec: Codec<IWebviewPanelOptions> = {
-	encode(Value: IWebviewPanelOptions): JsonValue {
-		const Wire: Record<string, JsonValue> = {};
+	encode(Value: IWebviewPanelOptions): JSONValue {
+		const Wire: Record<string, JSONValue> = {};
 		if (Value.enableFindWidget !== undefined) {
 			Wire["enableFindWidget"] = ExpectBoolean(Value.enableFindWidget, "IWebviewPanelOptions.enableFindWidget");
 		}
@@ -272,8 +272,8 @@ export interface CustomEditorProviderCapabilities {
 }
 
 export const CustomEditorProviderCapabilitiesCodec: Codec<CustomEditorProviderCapabilities> = {
-	encode(Value: CustomEditorProviderCapabilities): JsonValue {
-		const Wire: Record<string, JsonValue> = {};
+	encode(Value: CustomEditorProviderCapabilities): JSONValue {
+		const Wire: Record<string, JSONValue> = {};
 		if (Value.supportsMove !== undefined) {
 			Wire["supportsMove"] = ExpectBoolean(Value.supportsMove, "CustomEditorProviderCapabilities.supportsMove");
 		}
@@ -336,8 +336,8 @@ export interface CustomEditorDiffInitData {
 }
 
 export const CustomEditorDiffInitDataCodec: Codec<CustomEditorDiffInitData> = {
-	encode(Value: CustomEditorDiffInitData): JsonValue {
-		const Wire: Record<string, JsonValue> = {};
+	encode(Value: CustomEditorDiffInitData): JSONValue {
+		const Wire: Record<string, JSONValue> = {};
 		Wire["title"] = ExpectString(Value.title, "CustomEditorDiffInitData.title");
 		Wire["contentOptions"] = IWebviewContentOptionsCodec.encode(Value.contentOptions);
 		Wire["options"] = IWebviewPanelOptionsCodec.encode(Value.options);
@@ -388,8 +388,8 @@ export interface IWebviewInitData {
 }
 
 export const IWebviewInitDataCodec: Codec<IWebviewInitData> = {
-	encode(Value: IWebviewInitData): JsonValue {
-		const Wire: Record<string, JsonValue> = {};
+	encode(Value: IWebviewInitData): JSONValue {
+		const Wire: Record<string, JSONValue> = {};
 		Wire["title"] = ExpectString(Value.title, "IWebviewInitData.title");
 		Wire["webviewOptions"] = IWebviewContentOptionsCodec.encode(Value.webviewOptions);
 		Wire["panelOptions"] = IWebviewPanelOptionsCodec.encode(Value.panelOptions);
@@ -436,13 +436,13 @@ export interface WebviewContentOptionsDTO {
 	enableCommandUris?: boolean;
 	enableScripts?: boolean;
 	enableForms?: boolean;
-	portMapping?: JsonValue;
-	localResourceRoots?: JsonValue;
+	portMapping?: JSONValue;
+	localResourceRoots?: JSONValue;
 }
 
 export const WebviewContentOptionsDTOCodec: Codec<WebviewContentOptionsDTO> = {
-	encode(Value: WebviewContentOptionsDTO): JsonValue {
-		const Wire: Record<string, JsonValue> = {};
+	encode(Value: WebviewContentOptionsDTO): JSONValue {
+		const Wire: Record<string, JSONValue> = {};
 		if (Value.enableCommandUris !== undefined) {
 			Wire["enableCommandUris"] = ExpectBoolean(Value.enableCommandUris, "WebviewContentOptionsDTO.enableCommandUris");
 		}

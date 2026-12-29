@@ -14,18 +14,18 @@ import {
 
 import {
 	type Codec,
-	type JsonValue,
+	type JSONValue,
 } from "./Shared.js";
 
 /** Upstream ITreeItemLabel: tree item label with optional highlights. */
 export interface ITreeItemLabel {
-	label: JsonValue;
-	highlights?: JsonValue;
+	label: JSONValue;
+	highlights?: JSONValue;
 }
 
 export const ITreeItemLabelCodec: Codec<ITreeItemLabel> = {
-	encode(Value: ITreeItemLabel): JsonValue {
-		const Wire: Record<string, JsonValue> = {};
+	encode(Value: ITreeItemLabel): JSONValue {
+		const Wire: Record<string, JSONValue> = {};
 		Wire["label"] = ExpectJSON(Value.label, "ITreeItemLabel.label");
 		if (Value.highlights !== undefined && Value.highlights !== null) {
 			Wire["highlights"] = ExpectJSON(Value.highlights, "ITreeItemLabel.highlights");
@@ -57,12 +57,12 @@ export const ITreeItemLabelCodec: Codec<ITreeItemLabel> = {
 export interface ITreeItemCheckboxState {
 	isChecked: boolean;
 	tooltip?: string;
-	accessibilityInformation?: JsonValue;
+	accessibilityInformation?: JSONValue;
 }
 
 export const ITreeItemCheckboxStateCodec: Codec<ITreeItemCheckboxState> = {
-	encode(Value: ITreeItemCheckboxState): JsonValue {
-		const Wire: Record<string, JsonValue> = {};
+	encode(Value: ITreeItemCheckboxState): JSONValue {
+		const Wire: Record<string, JSONValue> = {};
 		Wire["isChecked"] = ExpectBoolean(Value.isChecked, "ITreeItemCheckboxState.isChecked");
 		if (Value.tooltip !== undefined) {
 			Wire["tooltip"] = ExpectString(Value.tooltip, "ITreeItemCheckboxState.tooltip");
@@ -105,8 +105,8 @@ export interface ITreeChildrenErrorDto {
 }
 
 export const ITreeChildrenErrorDtoCodec: Codec<ITreeChildrenErrorDto> = {
-	encode(Value: ITreeChildrenErrorDto): JsonValue {
-		const Wire: Record<string, JsonValue> = {};
+	encode(Value: ITreeChildrenErrorDto): JSONValue {
+		const Wire: Record<string, JSONValue> = {};
 		Wire["index"] = ExpectNumber(Value.index, "ITreeChildrenErrorDto.index");
 		Wire["message"] = ExpectString(Value.message, "ITreeChildrenErrorDto.message");
 		return Wire;
@@ -142,8 +142,8 @@ export interface TreeViewOptionsDTO {
 }
 
 export const TreeViewOptionsDTOCodec: Codec<TreeViewOptionsDTO> = {
-	encode(Value: TreeViewOptionsDTO): JsonValue {
-		const Wire: Record<string, JsonValue> = {};
+	encode(Value: TreeViewOptionsDTO): JSONValue {
+		const Wire: Record<string, JSONValue> = {};
 		Wire["canSelectMany"] = ExpectBoolean(Value.canSelectMany, "TreeViewOptionsDTO.canSelectMany");
 		Wire["hasHandleDrag"] = ExpectBoolean(Value.hasHandleDrag, "TreeViewOptionsDTO.hasHandleDrag");
 		Wire["hasHandleDrop"] = ExpectBoolean(Value.hasHandleDrop, "TreeViewOptionsDTO.hasHandleDrop");

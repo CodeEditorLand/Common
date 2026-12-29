@@ -41,5 +41,11 @@ describe("Endpoint", () => {
 		expect(GeneratedEndpoint.EndpointEnvironmentOverride("CocoongRPC")).toBe(
 			"COCOON_GRPC_PORT",
 		);
+
+		expect(GeneratedEndpoint.EndpointDefaultPort("WebView2CDP")).toBe(9222);
+
+		expect(
+			GeneratedEndpoint.EndpointEnvironmentOverride("WebView2CDP"),
+		).toBe("CdpPort");
 	});
 });

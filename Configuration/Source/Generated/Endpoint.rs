@@ -109,20 +109,5 @@ pub const WebView2CDP_LoopbackV6Address:&str = "[::1]:9222";
 /// `WebView2CDP` primary environment override.
 pub const WebView2CDP_EnvironmentOverride:&str = "CdpPort";
 
-/// `NodeInspectorCDP` (CDP) default port owned by Water/Harness.
-pub const NodeInspectorCDP_DefaultPort:u16 = 9229;
-
-/// `NodeInspectorCDP` default loopback host.
-pub const NodeInspectorCDP_DefaultHost:&str = "127.0.0.1";
-
-/// `NodeInspectorCDP` default loopback address (`host:port`).
-pub const NodeInspectorCDP_DefaultAddress:&str = "127.0.0.1:9229";
-
-/// `NodeInspectorCDP` loopback IPv6 address (`[::1]:port`).
-pub const NodeInspectorCDP_LoopbackV6Address:&str = "[::1]:9229";
-
-/// `NodeInspectorCDP` primary environment override.
-pub const NodeInspectorCDP_EnvironmentOverride:&str = "LAND_CDP_PORT";
-
 /// Number of fixed endpoints.
-pub const Count:usize = 8;
+pub const Count:usize = 7;

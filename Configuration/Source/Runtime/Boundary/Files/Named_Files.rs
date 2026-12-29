@@ -1,8 +1,8 @@
-//! # Common::Boundary::Files::Named_Files: collects files under `Dir` whose file name is one of `Names`
+//! # Common::Boundary::Files::Named_Files: collects files under `Directory` whose file name is one of `Names`
 
-/// Collects files under `Dir` whose file name is one of `Names`.
-pub fn Fn(Dir:&Path, Names:&[&str], Out:&mut Vec<String>) {
-	let Ok(Entries) = std::fs::read_dir(Dir) else {
+/// Collects files under `Directory` whose file name is one of `Names`.
+pub fn Fn(Directory:&Path, Names:&[&str], Out:&mut Vec<String>) {
+	let Ok(Entries) = std::fs::read_dir(Directory) else {
 		return;
 	};
 

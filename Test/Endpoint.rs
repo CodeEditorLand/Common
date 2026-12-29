@@ -51,7 +51,7 @@ fn Authored_Table_Is_Valid_And_Carries_The_Fixed_Defaults() {
 	let Ports:Vec<u16> =
 		Table::Rows.iter().map(|Each| Each.DefaultPort).collect();
 
-	assert_eq!(Ports, vec![50051, 50052, 50053, 50050, 5051, 5052, 9222, 9229]);
+	assert_eq!(Ports, vec![50051, 50052, 50053, 50050, 5051, 5052, 9222]);
 
 	assert!(Table::Rows.iter().all(|Each| !Each.Host.is_empty()));
 
@@ -103,7 +103,11 @@ fn Resolve_Prefers_Primary_Then_Alias_Then_Default() {
 		Ok(5052)
 	);
 
-	assert_eq!(Resolve::Fn(Table::Rows, "NodeInspectorCDP", Unset), Ok(9229));
+	assert_eq!(Resolve::Fn(Table::Rows, "WebView2CDP", Unset), Ok(9222));
+
+	let CDP = |Name:&str| (Name == "CdpPort").then(|| "9333".to_string());
+
+	assert_eq!(Resolve::Fn(Table::Rows, "WebView2CDP", CDP), Ok(9333));
 
 	let Primary = |Name:&str| {
 		(Name == "NetworkMountainPort").then(|| "51051".to_string())

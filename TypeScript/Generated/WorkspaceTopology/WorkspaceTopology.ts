@@ -291,31 +291,31 @@ export const ExternalPins: readonly TopologyExternalPin[] = [
 export const TsconfigPaths: readonly TopologyTsconfigPaths[] = [
 	{
 		File: "Element/Common/tsconfig.json",
-		Paths: {"@Function/*":["./TypeScript/Function/*"]}},
+		Paths: {"@Function/*":["./TypeScript/Function/*"]},
 	},
 	{
 		File: "Element/Sky/tsconfig.json",
-		Paths: {"@codeeditorland/common/Target/Function/*":["../Common/Target/Function/*"]},"@codeeditorland/common/Generated/*.js":["../Common/TypeScript/Generated/*.ts"]},"@Function/*":["../Common/TypeScript/Function/*"]},"@codeeditorland/rest/Target/Microsoft/VSCode/out/vs/base/common/platform.js":["./Source/Types/Upstream/Platform.d.ts"]},"@codeeditorland/rest/Target/Microsoft/VSCode/out/vs/base/common/uri.js":["./Source/Types/Upstream/URI.d.ts"]}},
+		Paths: {"@codeeditorland/common/Target/Function/*":["../Common/Target/Function/*"],"@codeeditorland/common/Generated/*.js":["../Common/TypeScript/Generated/*.ts"],"@Function/*":["../Common/TypeScript/Function/*"],"@codeeditorland/rest/Target/Microsoft/VSCode/out/vs/base/common/platform.js":["./Source/Types/Upstream/Platform.d.ts"],"@codeeditorland/rest/Target/Microsoft/VSCode/out/vs/base/common/uri.js":["./Source/Types/Upstream/URI.d.ts"]},
 	},
 	{
 		File: "Element/Wind/tsconfig.json",
-		Paths: {"@codeeditorland/common/Target/Function/*":["../Common/Target/Function/*"]},"@codeeditorland/common/Generated/*.js":["../Common/TypeScript/Generated/*.ts"]},"@Function/*":["../Common/TypeScript/Function/*"]},"@codeeditorland/rest/Target/Microsoft/VSCode/out/vs/base/common/uri.js":["./Source/Types/Rest/Generated/base/common/uri.d.ts"]},"@codeeditorland/rest/Target/Microsoft/VSCode/out/vs/platform/files/common/files.js":["./Source/Types/Upstream/FileSystemProviderErrorCode.d.ts"]},"@codeeditorland/rest/Target/Microsoft/VSCode/out/vs/base/common/glob.js":["./Source/Types/Upstream/Glob.d.ts"]},"@codeeditorland/rest/*":["../Rest/*"]}},
+		Paths: {"@codeeditorland/common/Target/Function/*":["../Common/Target/Function/*"],"@codeeditorland/common/Generated/*.js":["../Common/TypeScript/Generated/*.ts"],"@Function/*":["../Common/TypeScript/Function/*"],"@codeeditorland/rest/Target/Microsoft/VSCode/out/vs/base/common/uri.js":["./Source/Types/Rest/Generated/base/common/uri.d.ts"],"@codeeditorland/rest/Target/Microsoft/VSCode/out/vs/platform/files/common/files.js":["./Source/Types/Upstream/FileSystemProviderErrorCode.d.ts"],"@codeeditorland/rest/Target/Microsoft/VSCode/out/vs/base/common/glob.js":["./Source/Types/Upstream/Glob.d.ts"],"@codeeditorland/rest/*":["../Rest/*"]},
 	},
 	{
 		File: "Element/Cocoon/tsconfig.json",
-		Paths: {"@codeeditorland/common/Target/Function/*":["../Common/Target/Function/*"]},"@codeeditorland/common/Generated/*.js":["../Common/TypeScript/Generated/*.ts"]},"@codeeditorland/rest/*":["../Rest/*"]},"vscode":["../../Dependency/Microsoft/Dependency/Editor/src/vscode-dts/vscode.d.ts"]}},
+		Paths: {"@codeeditorland/common/Target/Function/*":["../Common/Target/Function/*"],"@codeeditorland/common/Generated/*.js":["../Common/TypeScript/Generated/*.ts"],"@codeeditorland/rest/*":["../Rest/*"],"vscode":["../../Dependency/Microsoft/Dependency/Editor/src/vscode-dts/vscode.d.ts"]},
 	},
 	{
 		File: "Element/Common/tsconfig.base.json",
-		Paths: {"@Asset/*":["./Source/Asset/*"]},"@Class/*":["./Source/Class/*"]},"@Component/*":["./Source/Component/*"]},"@Context/*":["./Source/Context/*"]},"@Element/*":["./Source/Element/*"]},"@Function/*":["./Source/Function/*"]},"@Interface/*":["./Source/Interface/*"]},"@Layout/*":["./Source/Layout/*"]},"@Library/*":["./Source/Library/*"]},"@Notation/*":["./Source/Notation/*"]},"@Option/*":["./Source/Option/*"]},"@Page/*":["./Source/pages/*"]},"@Script/*":["./Source/Script/*"]},"@Stylesheet/*":["./Source/Stylesheet/*"]},"@Target/*":["./Source/Target/*"]},"@Test/*":["./Source/Test/*"]},"@Type/*":["./Source/Type/*"]},"@Variable/*":["./Source/Variable/*"]}},
+		Paths: {"@Asset/*":["./Source/Asset/*"],"@Class/*":["./Source/Class/*"],"@Component/*":["./Source/Component/*"],"@Context/*":["./Source/Context/*"],"@Element/*":["./Source/Element/*"],"@Function/*":["./Source/Function/*"],"@Interface/*":["./Source/Interface/*"],"@Layout/*":["./Source/Layout/*"],"@Library/*":["./Source/Library/*"],"@Notation/*":["./Source/Notation/*"],"@Option/*":["./Source/Option/*"],"@Page/*":["./Source/pages/*"],"@Script/*":["./Source/Script/*"],"@Stylesheet/*":["./Source/Stylesheet/*"],"@Target/*":["./Source/Target/*"],"@Test/*":["./Source/Test/*"],"@Type/*":["./Source/Type/*"],"@Variable/*":["./Source/Variable/*"]},
 	},
 	{
 		File: "Element/Echo/tsconfig.base.json",
-		Paths: {"@Asset/*":["./Source/Asset/*"]},"@Class/*":["./Source/Class/*"]},"@Component/*":["./Source/Component/*"]},"@Context/*":["./Source/Context/*"]},"@Element/*":["./Source/Element/*"]},"@Function/*":["./Source/Function/*"]},"@Interface/*":["./Source/Interface/*"]},"@Layout/*":["./Source/Layout/*"]},"@Library/*":["./Source/Library/*"]},"@Notation/*":["./Source/Notation/*"]},"@Option/*":["./Source/Option/*"]},"@Page/*":["./Source/pages/*"]},"@Script/*":["./Source/Script/*"]},"@Stylesheet/*":["./Source/Stylesheet/*"]},"@Target/*":["./Source/Target/*"]},"@Test/*":["./Source/Test/*"]},"@Type/*":["./Source/Type/*"]},"@Variable/*":["./Source/Variable/*"]}},
+		Paths: {"@Asset/*":["./Source/Asset/*"],"@Class/*":["./Source/Class/*"],"@Component/*":["./Source/Component/*"],"@Context/*":["./Source/Context/*"],"@Element/*":["./Source/Element/*"],"@Function/*":["./Source/Function/*"],"@Interface/*":["./Source/Interface/*"],"@Layout/*":["./Source/Layout/*"],"@Library/*":["./Source/Library/*"],"@Notation/*":["./Source/Notation/*"],"@Option/*":["./Source/Option/*"],"@Page/*":["./Source/pages/*"],"@Script/*":["./Source/Script/*"],"@Stylesheet/*":["./Source/Stylesheet/*"],"@Target/*":["./Source/Target/*"],"@Test/*":["./Source/Test/*"],"@Type/*":["./Source/Type/*"],"@Variable/*":["./Source/Variable/*"]},
 	},
 	{
 		File: "Element/Worker/tsconfig.base.json",
-		Paths: {"@Asset/*":["./Source/Asset/*"]},"@Class/*":["./Source/Class/*"]},"@Component/*":["./Source/Component/*"]},"@Context/*":["./Source/Context/*"]},"@Element/*":["./Source/Element/*"]},"@Function/*":["./Source/Function/*"]},"@Interface/*":["./Source/Interface/*"]},"@Layout/*":["./Source/Layout/*"]},"@Library/*":["./Source/Library/*"]},"@Notation/*":["./Source/Notation/*"]},"@Option/*":["./Source/Option/*"]},"@Page/*":["./Source/pages/*"]},"@Script/*":["./Source/Script/*"]},"@Stylesheet/*":["./Source/Stylesheet/*"]},"@Target/*":["./Source/Target/*"]},"@Test/*":["./Source/Test/*"]},"@Type/*":["./Source/Type/*"]},"@Variable/*":["./Source/Variable/*"]}},
+		Paths: {"@Asset/*":["./Source/Asset/*"],"@Class/*":["./Source/Class/*"],"@Component/*":["./Source/Component/*"],"@Context/*":["./Source/Context/*"],"@Element/*":["./Source/Element/*"],"@Function/*":["./Source/Function/*"],"@Interface/*":["./Source/Interface/*"],"@Layout/*":["./Source/Layout/*"],"@Library/*":["./Source/Library/*"],"@Notation/*":["./Source/Notation/*"],"@Option/*":["./Source/Option/*"],"@Page/*":["./Source/pages/*"],"@Script/*":["./Source/Script/*"],"@Stylesheet/*":["./Source/Stylesheet/*"],"@Target/*":["./Source/Target/*"],"@Test/*":["./Source/Test/*"],"@Type/*":["./Source/Type/*"],"@Variable/*":["./Source/Variable/*"]},
 	},
 ];
 

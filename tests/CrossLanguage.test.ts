@@ -14,7 +14,7 @@
  *   family module does not evaluate the other contract families.
  * - The compatibility barrel (`CrossLanguage.ts`) re-exports the same codec
  *   bindings (object identity) as the per-family modules and the shared
- *   `Codec`/`JsonValue` module.
+ *   `Codec`/`JSONValue` module.
  * - Shared cross-family DTO types and their codecs (`AccessibilityInformation`)
  *   live in one family module and are reused by other family modules only
  *   through the generated imports.

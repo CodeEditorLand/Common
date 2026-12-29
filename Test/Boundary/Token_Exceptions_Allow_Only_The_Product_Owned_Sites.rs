@@ -1,14 +1,24 @@
-//! # Common::Test::Boundary::Token_Exceptions_Allow_Only_The_Product_Owned_Writer
+//! # Common::Test::Boundary::Token_Exceptions_Allow_Only_The_Product_Owned_Sites
 
 #[test]
 fn Fn() {
 	assert!(Common::Boundary::Token_Allowed(
+		"Configuration/Source/Schema/Operation/Fn_With_Model.rs",
+		"Schema.json"
+	));
+
+	assert!(!Common::Boundary::Token_Allowed(
 		"Configuration/Source/Schema.rs",
 		"Schema.json"
 	));
 
 	assert!(Common::Boundary::Token_Allowed(
 		"Configuration/Source/Library.rs",
+		"Keys.rs"
+	));
+
+	assert!(Common::Boundary::Token_Allowed(
+		"Configuration/Generated/Fact/Keys.rs",
 		"Keys.rs"
 	));
 
@@ -23,12 +33,12 @@ fn Fn() {
 	));
 
 	assert!(!Common::Boundary::Token_Allowed(
-		"Configuration/Source/Schema.rs",
+		"Configuration/Source/Schema/Operation/Fn_With_Model.rs",
 		"Dictionary.json"
 	));
 
 	assert!(!Common::Boundary::Token_Allowed(
-		"Configuration/Source/Schema.rs",
+		"Configuration/Source/Schema/Operation/Fn_With_Model.rs",
 		"Keys.json"
 	));
 }

@@ -153,7 +153,7 @@ fn Webview_Navigation_And_Custom_Protocol_Policy_Derive_From_Rows() {
 }
 
 #[test]
-fn Resolve_Reports_Origin_And_Refuses_Invalid_Uris() {
+fn Resolve_Reports_Origin_And_Refuses_Invalid_URIs() {
 	let File = Resolve::Fn("file:///D:/a.ts", "wind").expect("file");
 
 	assert_eq!(File.Scheme, "file");

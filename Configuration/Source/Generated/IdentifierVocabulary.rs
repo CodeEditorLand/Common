@@ -106,7 +106,7 @@ pub enum LanguageID {
 	/// `csharp`
 	Csharp,
 	/// `css`
-	Css,
+	CSS,
 	/// `cuda-cpp`
 	CudaCpp,
 	/// `dart`
@@ -134,7 +134,7 @@ pub enum LanguageID {
 	/// `hlsl`
 	Hlsl,
 	/// `html`
-	Html,
+	HTML,
 	/// `ignore`
 	Ignore,
 	/// `ini`
@@ -150,9 +150,9 @@ pub enum LanguageID {
 	/// `javascriptreact`
 	Javascriptreact,
 	/// `json`
-	Json,
+	JSON,
 	/// `jsonc`
-	Jsonc,
+	JSONC,
 	/// `jsonl`
 	Jsonl,
 	/// `jsx-tags`
@@ -218,13 +218,13 @@ pub enum LanguageID {
 	/// `snippets`
 	Snippets,
 	/// `sql`
-	Sql,
+	SQL,
 	/// `swift`
 	Swift,
 	/// `tex`
 	Tex,
 	/// `toml`
-	Toml,
+	TOML,
 	/// `typescript`
 	Typescript,
 	/// `typescriptreact`
@@ -232,11 +232,11 @@ pub enum LanguageID {
 	/// `vb`
 	Vb,
 	/// `xml`
-	Xml,
+	XML,
 	/// `xsl`
 	Xsl,
 	/// `yaml`
-	Yaml,
+	YAML,
 }
 
 impl LanguageID {
@@ -251,7 +251,7 @@ impl LanguageID {
 		LanguageID::Cpp,
 		LanguageID::CppEmbeddedLatex,
 		LanguageID::Csharp,
-		LanguageID::Css,
+		LanguageID::CSS,
 		LanguageID::CudaCpp,
 		LanguageID::Dart,
 		LanguageID::Diff,
@@ -265,7 +265,7 @@ impl LanguageID {
 		LanguageID::Groovy,
 		LanguageID::Handlebars,
 		LanguageID::Hlsl,
-		LanguageID::Html,
+		LanguageID::HTML,
 		LanguageID::Ignore,
 		LanguageID::Ini,
 		LanguageID::Instructions,
@@ -273,8 +273,8 @@ impl LanguageID {
 		LanguageID::Java,
 		LanguageID::Javascript,
 		LanguageID::Javascriptreact,
-		LanguageID::Json,
-		LanguageID::Jsonc,
+		LanguageID::JSON,
+		LanguageID::JSONC,
 		LanguageID::Jsonl,
 		LanguageID::JsxTags,
 		LanguageID::Julia,
@@ -307,16 +307,16 @@ impl LanguageID {
 		LanguageID::Shellscript,
 		LanguageID::Skill,
 		LanguageID::Snippets,
-		LanguageID::Sql,
+		LanguageID::SQL,
 		LanguageID::Swift,
 		LanguageID::Tex,
-		LanguageID::Toml,
+		LanguageID::TOML,
 		LanguageID::Typescript,
 		LanguageID::Typescriptreact,
 		LanguageID::Vb,
-		LanguageID::Xml,
+		LanguageID::XML,
 		LanguageID::Xsl,
-		LanguageID::Yaml,
+		LanguageID::YAML,
 	];
 
 	/// The exact language identifier string.
@@ -331,7 +331,7 @@ impl LanguageID {
 			LanguageID::Cpp => "cpp",
 			LanguageID::CppEmbeddedLatex => "cpp_embedded_latex",
 			LanguageID::Csharp => "csharp",
-			LanguageID::Css => "css",
+			LanguageID::CSS => "css",
 			LanguageID::CudaCpp => "cuda-cpp",
 			LanguageID::Dart => "dart",
 			LanguageID::Diff => "diff",
@@ -345,7 +345,7 @@ impl LanguageID {
 			LanguageID::Groovy => "groovy",
 			LanguageID::Handlebars => "handlebars",
 			LanguageID::Hlsl => "hlsl",
-			LanguageID::Html => "html",
+			LanguageID::HTML => "html",
 			LanguageID::Ignore => "ignore",
 			LanguageID::Ini => "ini",
 			LanguageID::Instructions => "instructions",
@@ -353,8 +353,8 @@ impl LanguageID {
 			LanguageID::Java => "java",
 			LanguageID::Javascript => "javascript",
 			LanguageID::Javascriptreact => "javascriptreact",
-			LanguageID::Json => "json",
-			LanguageID::Jsonc => "jsonc",
+			LanguageID::JSON => "json",
+			LanguageID::JSONC => "jsonc",
 			LanguageID::Jsonl => "jsonl",
 			LanguageID::JsxTags => "jsx-tags",
 			LanguageID::Julia => "julia",
@@ -387,16 +387,16 @@ impl LanguageID {
 			LanguageID::Shellscript => "shellscript",
 			LanguageID::Skill => "skill",
 			LanguageID::Snippets => "snippets",
-			LanguageID::Sql => "sql",
+			LanguageID::SQL => "sql",
 			LanguageID::Swift => "swift",
 			LanguageID::Tex => "tex",
-			LanguageID::Toml => "toml",
+			LanguageID::TOML => "toml",
 			LanguageID::Typescript => "typescript",
 			LanguageID::Typescriptreact => "typescriptreact",
 			LanguageID::Vb => "vb",
-			LanguageID::Xml => "xml",
+			LanguageID::XML => "xml",
 			LanguageID::Xsl => "xsl",
-			LanguageID::Yaml => "yaml",
+			LanguageID::YAML => "yaml",
 		}
 	}
 

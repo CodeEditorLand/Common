@@ -14,20 +14,20 @@ import {
 
 import {
 	type Codec,
-	type JsonValue,
+	type JSONValue,
 } from "./Shared.js";
 
 /** Upstream IChatDebugEventCommonDto: common chat debug event fields. */
 export interface IChatDebugEventCommonDto {
 	id?: string;
-	sessionResource?: JsonValue;
+	sessionResource?: JSONValue;
 	created: number;
 	parentEventId?: string;
 }
 
 export const IChatDebugEventCommonDtoCodec: Codec<IChatDebugEventCommonDto> = {
-	encode(Value: IChatDebugEventCommonDto): JsonValue {
-		const Wire: Record<string, JsonValue> = {};
+	encode(Value: IChatDebugEventCommonDto): JSONValue {
+		const Wire: Record<string, JSONValue> = {};
 		if (Value.id !== undefined) {
 			Wire["id"] = ExpectString(Value.id, "IChatDebugEventCommonDto.id");
 		}
@@ -78,8 +78,8 @@ export interface IChatDebugMessageSectionDto {
 }
 
 export const IChatDebugMessageSectionDtoCodec: Codec<IChatDebugMessageSectionDto> = {
-	encode(Value: IChatDebugMessageSectionDto): JsonValue {
-		const Wire: Record<string, JsonValue> = {};
+	encode(Value: IChatDebugMessageSectionDto): JSONValue {
+		const Wire: Record<string, JSONValue> = {};
 		Wire["name"] = ExpectString(Value.name, "IChatDebugMessageSectionDto.name");
 		Wire["content"] = ExpectString(Value.content, "IChatDebugMessageSectionDto.content");
 		return Wire;
@@ -116,8 +116,8 @@ export interface ILanguageModelChatSelectorDto {
 }
 
 export const ILanguageModelChatSelectorDtoCodec: Codec<ILanguageModelChatSelectorDto> = {
-	encode(Value: ILanguageModelChatSelectorDto): JsonValue {
-		const Wire: Record<string, JsonValue> = {};
+	encode(Value: ILanguageModelChatSelectorDto): JSONValue {
+		const Wire: Record<string, JSONValue> = {};
 		if (Value.vendor !== undefined) {
 			Wire["vendor"] = ExpectString(Value.vendor, "ILanguageModelChatSelectorDto.vendor");
 		}
@@ -175,8 +175,8 @@ export interface IQuotaSnapshotDto {
 }
 
 export const IQuotaSnapshotDtoCodec: Codec<IQuotaSnapshotDto> = {
-	encode(Value: IQuotaSnapshotDto): JsonValue {
-		const Wire: Record<string, JsonValue> = {};
+	encode(Value: IQuotaSnapshotDto): JSONValue {
+		const Wire: Record<string, JSONValue> = {};
 		Wire["percentRemaining"] = ExpectNumber(Value.percentRemaining, "IQuotaSnapshotDto.percentRemaining");
 		Wire["unlimited"] = ExpectBoolean(Value.unlimited, "IQuotaSnapshotDto.unlimited");
 		if (Value.hasQuota !== undefined) {
@@ -252,8 +252,8 @@ export interface IRateLimitSnapshotDto {
 }
 
 export const IRateLimitSnapshotDtoCodec: Codec<IRateLimitSnapshotDto> = {
-	encode(Value: IRateLimitSnapshotDto): JsonValue {
-		const Wire: Record<string, JsonValue> = {};
+	encode(Value: IRateLimitSnapshotDto): JSONValue {
+		const Wire: Record<string, JSONValue> = {};
 		Wire["percentRemaining"] = ExpectNumber(Value.percentRemaining, "IRateLimitSnapshotDto.percentRemaining");
 		Wire["unlimited"] = ExpectBoolean(Value.unlimited, "IRateLimitSnapshotDto.unlimited");
 		if (Value.resetDate !== undefined) {
@@ -291,19 +291,19 @@ export const IRateLimitSnapshotDtoCodec: Codec<IRateLimitSnapshotDto> = {
 
 /** Upstream IChatSessionDto: chat session content description. */
 export interface IChatSessionDto {
-	resource: JsonValue;
+	resource: JSONValue;
 	title?: string;
-	history: JsonValue;
+	history: JSONValue;
 	hasActiveResponseCallback: boolean;
 	hasRequestHandler: boolean;
 	hasForkHandler: boolean;
 	supportsInterruption: boolean;
-	options?: JsonValue;
+	options?: JSONValue;
 }
 
 export const IChatSessionDtoCodec: Codec<IChatSessionDto> = {
-	encode(Value: IChatSessionDto): JsonValue {
-		const Wire: Record<string, JsonValue> = {};
+	encode(Value: IChatSessionDto): JSONValue {
+		const Wire: Record<string, JSONValue> = {};
 		Wire["resource"] = ExpectJSON(Value.resource, "IChatSessionDto.resource");
 		if (Value.title !== undefined) {
 			Wire["title"] = ExpectString(Value.title, "IChatSessionDto.title");
@@ -378,12 +378,12 @@ export const IChatSessionDtoCodec: Codec<IChatSessionDto> = {
 export interface IChatNewSessionRequestDto {
 	prompt: string;
 	command?: string;
-	initialSessionOptions?: JsonValue;
+	initialSessionOptions?: JSONValue;
 }
 
 export const IChatNewSessionRequestDtoCodec: Codec<IChatNewSessionRequestDto> = {
-	encode(Value: IChatNewSessionRequestDto): JsonValue {
-		const Wire: Record<string, JsonValue> = {};
+	encode(Value: IChatNewSessionRequestDto): JSONValue {
+		const Wire: Record<string, JSONValue> = {};
 		Wire["prompt"] = ExpectString(Value.prompt, "IChatNewSessionRequestDto.prompt");
 		if (Value.command !== undefined) {
 			Wire["command"] = ExpectString(Value.command, "IChatNewSessionRequestDto.command");
@@ -421,12 +421,12 @@ export const IChatNewSessionRequestDtoCodec: Codec<IChatNewSessionRequestDto> = 
 
 /** Upstream ChatSessionContentContextDto: chat session content context. */
 export interface ChatSessionContentContextDto {
-	initialSessionOptions?: JsonValue;
+	initialSessionOptions?: JSONValue;
 }
 
 export const ChatSessionContentContextDtoCodec: Codec<ChatSessionContentContextDto> = {
-	encode(Value: ChatSessionContentContextDto): JsonValue {
-		const Wire: Record<string, JsonValue> = {};
+	encode(Value: ChatSessionContentContextDto): JSONValue {
+		const Wire: Record<string, JSONValue> = {};
 		if (Value.initialSessionOptions !== undefined && Value.initialSessionOptions !== null) {
 			Wire["initialSessionOptions"] = ExpectJSON(Value.initialSessionOptions, "ChatSessionContentContextDto.initialSessionOptions");
 		}

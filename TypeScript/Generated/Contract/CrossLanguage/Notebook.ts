@@ -14,18 +14,18 @@ import {
 
 import {
 	type Codec,
-	type JsonValue,
+	type JSONValue,
 } from "./Shared.js";
 
 /** Upstream NotebookOutputItemDto: one output item with mime type and bytes. */
 export interface NotebookOutputItemDto {
 	mime: string;
-	valueBytes: JsonValue;
+	valueBytes: JSONValue;
 }
 
 export const NotebookOutputItemDtoCodec: Codec<NotebookOutputItemDto> = {
-	encode(Value: NotebookOutputItemDto): JsonValue {
-		const Wire: Record<string, JsonValue> = {};
+	encode(Value: NotebookOutputItemDto): JSONValue {
+		const Wire: Record<string, JSONValue> = {};
 		Wire["mime"] = ExpectString(Value.mime, "NotebookOutputItemDto.mime");
 		Wire["valueBytes"] = ExpectJSON(Value.valueBytes, "NotebookOutputItemDto.valueBytes");
 		return Wire;
@@ -57,12 +57,12 @@ export const NotebookOutputItemDtoCodec: Codec<NotebookOutputItemDto> = {
 export interface NotebookOutputDto {
 	items: NotebookOutputItemDto[];
 	outputId: string;
-	metadata?: JsonValue;
+	metadata?: JSONValue;
 }
 
 export const NotebookOutputDtoCodec: Codec<NotebookOutputDto> = {
-	encode(Value: NotebookOutputDto): JsonValue {
-		const Wire: Record<string, JsonValue> = {};
+	encode(Value: NotebookOutputDto): JSONValue {
+		const Wire: Record<string, JSONValue> = {};
 		Wire["items"] = ExpectArray(Value.items, "NotebookOutputDto.items").map((Item, Index) => NotebookOutputItemDtoCodec.encode(Item));
 		Wire["outputId"] = ExpectString(Value.outputId, "NotebookOutputDto.outputId");
 		if (Value.metadata !== undefined && Value.metadata !== null) {
@@ -101,16 +101,16 @@ export const NotebookOutputDtoCodec: Codec<NotebookOutputDto> = {
 export interface NotebookCellDataDto {
 	source: string;
 	language: string;
-	mime: JsonValue;
-	cellKind: JsonValue;
+	mime: JSONValue;
+	cellKind: JSONValue;
 	outputs: NotebookOutputDto[];
-	metadata?: JsonValue;
-	internalMetadata?: JsonValue;
+	metadata?: JSONValue;
+	internalMetadata?: JSONValue;
 }
 
 export const NotebookCellDataDtoCodec: Codec<NotebookCellDataDto> = {
-	encode(Value: NotebookCellDataDto): JsonValue {
-		const Wire: Record<string, JsonValue> = {};
+	encode(Value: NotebookCellDataDto): JSONValue {
+		const Wire: Record<string, JSONValue> = {};
 		Wire["source"] = ExpectString(Value.source, "NotebookCellDataDto.source");
 		Wire["language"] = ExpectString(Value.language, "NotebookCellDataDto.language");
 		Wire["mime"] = ExpectJSON(Value.mime, "NotebookCellDataDto.mime");
@@ -176,12 +176,12 @@ export const NotebookCellDataDtoCodec: Codec<NotebookCellDataDto> = {
 /** Upstream NotebookDataDto: serialized notebook cells and metadata. */
 export interface NotebookDataDto {
 	cells: NotebookCellDataDto[];
-	metadata: JsonValue;
+	metadata: JSONValue;
 }
 
 export const NotebookDataDtoCodec: Codec<NotebookDataDto> = {
-	encode(Value: NotebookDataDto): JsonValue {
-		const Wire: Record<string, JsonValue> = {};
+	encode(Value: NotebookDataDto): JSONValue {
+		const Wire: Record<string, JSONValue> = {};
 		Wire["cells"] = ExpectArray(Value.cells, "NotebookDataDto.cells").map((Item, Index) => NotebookCellDataDtoCodec.encode(Item));
 		Wire["metadata"] = ExpectJSON(Value.metadata, "NotebookDataDto.metadata");
 		return Wire;
@@ -212,20 +212,20 @@ export const NotebookDataDtoCodec: Codec<NotebookDataDto> = {
 /** Upstream NotebookCellDto: live notebook cell description. */
 export interface NotebookCellDto {
 	handle: number;
-	uri: JsonValue;
+	uri: JSONValue;
 	eol: string;
-	source: JsonValue;
+	source: JSONValue;
 	language: string;
 	mime?: string;
-	cellKind: JsonValue;
+	cellKind: JSONValue;
 	outputs: NotebookOutputDto[];
-	metadata?: JsonValue;
-	internalMetadata?: JsonValue;
+	metadata?: JSONValue;
+	internalMetadata?: JSONValue;
 }
 
 export const NotebookCellDtoCodec: Codec<NotebookCellDto> = {
-	encode(Value: NotebookCellDto): JsonValue {
-		const Wire: Record<string, JsonValue> = {};
+	encode(Value: NotebookCellDto): JSONValue {
+		const Wire: Record<string, JSONValue> = {};
 		Wire["handle"] = ExpectNumber(Value.handle, "NotebookCellDto.handle");
 		Wire["uri"] = ExpectJSON(Value.uri, "NotebookCellDto.uri");
 		Wire["eol"] = ExpectString(Value.eol, "NotebookCellDto.eol");

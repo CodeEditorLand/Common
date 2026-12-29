@@ -13,7 +13,7 @@ import {
 
 import {
 	type Codec,
-	type JsonValue,
+	type JSONValue,
 } from "./Shared.js";
 
 /** Upstream IDebugConfiguration: debug type, name and request (the upstream index signature is not a named field). */
@@ -24,8 +24,8 @@ export interface IDebugConfiguration {
 }
 
 export const IDebugConfigurationCodec: Codec<IDebugConfiguration> = {
-	encode(Value: IDebugConfiguration): JsonValue {
-		const Wire: Record<string, JsonValue> = {};
+	encode(Value: IDebugConfiguration): JSONValue {
+		const Wire: Record<string, JSONValue> = {};
 		Wire["type"] = ExpectString(Value.type, "IDebugConfiguration.type");
 		Wire["name"] = ExpectString(Value.name, "IDebugConfiguration.name");
 		Wire["request"] = ExpectString(Value.request, "IDebugConfiguration.request");
@@ -62,21 +62,21 @@ export const IDebugConfigurationCodec: Codec<IDebugConfiguration> = {
 
 /** Upstream IStartDebuggingOptions: options passed with $startDebugging. */
 export interface IStartDebuggingOptions {
-	parentSessionID?: JsonValue;
+	parentSessionID?: JSONValue;
 	lifecycleManagedByParent?: boolean;
-	repl?: JsonValue;
+	repl?: JSONValue;
 	noDebug?: boolean;
 	compact?: boolean;
 	suppressDebugToolbar?: boolean;
 	suppressDebugStatusbar?: boolean;
 	suppressDebugView?: boolean;
 	suppressSaveBeforeStart?: boolean;
-	testRun?: JsonValue;
+	testRun?: JSONValue;
 }
 
 export const IStartDebuggingOptionsCodec: Codec<IStartDebuggingOptions> = {
-	encode(Value: IStartDebuggingOptions): JsonValue {
-		const Wire: Record<string, JsonValue> = {};
+	encode(Value: IStartDebuggingOptions): JSONValue {
+		const Wire: Record<string, JSONValue> = {};
 		if (Value.parentSessionID !== undefined && Value.parentSessionID !== null) {
 			Wire["parentSessionID"] = ExpectJSON(Value.parentSessionID, "IStartDebuggingOptions.parentSessionID");
 		}
@@ -169,17 +169,17 @@ export const IStartDebuggingOptionsCodec: Codec<IStartDebuggingOptions> = {
 
 /** Upstream IDebugSessionFullDto: full debug session description. */
 export interface IDebugSessionFullDto {
-	id: JsonValue;
+	id: JSONValue;
 	type: string;
 	name: string;
-	parent: JsonValue;
-	folderUri: JsonValue;
-	configuration: JsonValue;
+	parent: JSONValue;
+	folderUri: JSONValue;
+	configuration: JSONValue;
 }
 
 export const IDebugSessionFullDtoCodec: Codec<IDebugSessionFullDto> = {
-	encode(Value: IDebugSessionFullDto): JsonValue {
-		const Wire: Record<string, JsonValue> = {};
+	encode(Value: IDebugSessionFullDto): JSONValue {
+		const Wire: Record<string, JSONValue> = {};
 		Wire["id"] = ExpectJSON(Value.id, "IDebugSessionFullDto.id");
 		Wire["type"] = ExpectString(Value.type, "IDebugSessionFullDto.type");
 		Wire["name"] = ExpectString(Value.name, "IDebugSessionFullDto.name");

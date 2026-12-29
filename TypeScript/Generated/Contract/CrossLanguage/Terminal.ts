@@ -14,17 +14,17 @@ import {
 
 import {
 	type Codec,
-	type JsonValue,
+	type JSONValue,
 } from "./Shared.js";
 
 /** Upstream TerminalLaunchConfig: the options passed with $createTerminal. Complex unions (shellArgs, cwd, env, icon, location) stay opaque JSON; every scalar keeps its upstream type and optionality. */
 export interface TerminalLaunchConfig {
 	name?: string;
 	shellPath?: string;
-	shellArgs?: JsonValue;
-	cwd?: JsonValue;
-	env?: JsonValue;
-	icon?: JsonValue;
+	shellArgs?: JSONValue;
+	cwd?: JSONValue;
+	env?: JSONValue;
+	icon?: JSONValue;
 	color?: string;
 	initialText?: string;
 	waitOnExit?: boolean;
@@ -36,15 +36,15 @@ export interface TerminalLaunchConfig {
 	isRemoteResolverTerminal?: boolean;
 	isExtensionOwnedTerminal?: boolean;
 	useShellEnvironment?: boolean;
-	location?: JsonValue;
+	location?: JSONValue;
 	isTransient?: boolean;
 	shellIntegrationNonce?: string;
 	titleTemplate?: string;
 }
 
 export const TerminalLaunchConfigCodec: Codec<TerminalLaunchConfig> = {
-	encode(Value: TerminalLaunchConfig): JsonValue {
-		const Wire: Record<string, JsonValue> = {};
+	encode(Value: TerminalLaunchConfig): JSONValue {
+		const Wire: Record<string, JSONValue> = {};
 		if (Value.name !== undefined) {
 			Wire["name"] = ExpectString(Value.name, "TerminalLaunchConfig.name");
 		}
@@ -228,8 +228,8 @@ export interface ITerminalDimensionsDto {
 }
 
 export const ITerminalDimensionsDtoCodec: Codec<ITerminalDimensionsDto> = {
-	encode(Value: ITerminalDimensionsDto): JsonValue {
-		const Wire: Record<string, JsonValue> = {};
+	encode(Value: ITerminalDimensionsDto): JSONValue {
+		const Wire: Record<string, JSONValue> = {};
 		Wire["columns"] = ExpectNumber(Value.columns, "ITerminalDimensionsDto.columns");
 		Wire["rows"] = ExpectNumber(Value.rows, "ITerminalDimensionsDto.rows");
 		return Wire;
@@ -266,8 +266,8 @@ export interface ITerminalLinkDto {
 }
 
 export const ITerminalLinkDtoCodec: Codec<ITerminalLinkDto> = {
-	encode(Value: ITerminalLinkDto): JsonValue {
-		const Wire: Record<string, JsonValue> = {};
+	encode(Value: ITerminalLinkDto): JSONValue {
+		const Wire: Record<string, JSONValue> = {};
 		Wire["id"] = ExpectNumber(Value.id, "ITerminalLinkDto.id");
 		Wire["startIndex"] = ExpectNumber(Value.startIndex, "ITerminalLinkDto.startIndex");
 		Wire["length"] = ExpectNumber(Value.length, "ITerminalLinkDto.length");
@@ -317,8 +317,8 @@ export interface ITerminalQuickFixTerminalCommandDto {
 }
 
 export const ITerminalQuickFixTerminalCommandDtoCodec: Codec<ITerminalQuickFixTerminalCommandDto> = {
-	encode(Value: ITerminalQuickFixTerminalCommandDto): JsonValue {
-		const Wire: Record<string, JsonValue> = {};
+	encode(Value: ITerminalQuickFixTerminalCommandDto): JSONValue {
+		const Wire: Record<string, JSONValue> = {};
 		Wire["terminalCommand"] = ExpectString(Value.terminalCommand, "ITerminalQuickFixTerminalCommandDto.terminalCommand");
 		if (Value.shouldExecute !== undefined) {
 			Wire["shouldExecute"] = ExpectBoolean(Value.shouldExecute, "ITerminalQuickFixTerminalCommandDto.shouldExecute");
@@ -349,15 +349,15 @@ export const ITerminalQuickFixTerminalCommandDtoCodec: Codec<ITerminalQuickFixTe
 
 /** Upstream ITerminalCommandDto: a finished terminal command (all four fields are declared required but may carry undefined). */
 export interface ITerminalCommandDto {
-	commandLine: JsonValue;
-	cwd: JsonValue;
-	exitCode: JsonValue;
-	output: JsonValue;
+	commandLine: JSONValue;
+	cwd: JSONValue;
+	exitCode: JSONValue;
+	output: JSONValue;
 }
 
 export const ITerminalCommandDtoCodec: Codec<ITerminalCommandDto> = {
-	encode(Value: ITerminalCommandDto): JsonValue {
-		const Wire: Record<string, JsonValue> = {};
+	encode(Value: ITerminalCommandDto): JSONValue {
+		const Wire: Record<string, JSONValue> = {};
 		Wire["commandLine"] = ExpectJSON(Value.commandLine, "ITerminalCommandDto.commandLine");
 		Wire["cwd"] = ExpectJSON(Value.cwd, "ITerminalCommandDto.cwd");
 		Wire["exitCode"] = ExpectJSON(Value.exitCode, "ITerminalCommandDto.exitCode");
@@ -406,8 +406,8 @@ export interface ITerminalCompletionContextDto {
 }
 
 export const ITerminalCompletionContextDtoCodec: Codec<ITerminalCompletionContextDto> = {
-	encode(Value: ITerminalCompletionContextDto): JsonValue {
-		const Wire: Record<string, JsonValue> = {};
+	encode(Value: ITerminalCompletionContextDto): JSONValue {
+		const Wire: Record<string, JSONValue> = {};
 		Wire["commandLine"] = ExpectString(Value.commandLine, "ITerminalCompletionContextDto.commandLine");
 		Wire["cursorIndex"] = ExpectNumber(Value.cursorIndex, "ITerminalCompletionContextDto.cursorIndex");
 		return Wire;
