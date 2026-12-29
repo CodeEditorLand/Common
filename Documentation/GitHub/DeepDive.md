@@ -498,9 +498,12 @@ shared by every product Element:
     Shortcuts.json
     ```
 
-- Forbidden dependencies are [`Water`][Water] 💧, `Schema`, `Policy`,
-  `Extension`, `Harness`, `Oracle`, `Shock`, `Coverage`, `Parity`, `Reverse`,
-  `Flow`, `Addon`, `Script`, `Compile`, `Keys`, `Research` and `Driver`.
+- Forbidden dependencies are [`Water`][Water] 💧 (the retired research archive
+  excluded from the workspace) and `Schema`, `Policy`, `Extension`, `Harness`,
+  `Oracle`, `Shock`, `Coverage`, `Parity`, `Reverse`, `Flow`, `Addon`, `Script`,
+  `Compile`, `Keys`, `Research` and `Driver`; `Compile` is Maintain's build-time
+  proc macro (`Element/Maintain/Compile`), which product Elements never depend
+  on directly.
 - `Report::Fn(Root)` scans `Configuration/Source` and `Configuration/Build.rs`
   for forbidden references, forbidden files, forbidden dependencies, local
   classification ledgers and `pub use` facades, and requires `README.md` to
@@ -511,7 +514,8 @@ shared by every product Element:
 - `Scan::Scan_Text::Fn` strips line comments outside string and char literals;
   the gate scans text, not a Rust AST.
 - The token exception allows [Rest][Rest] ⛱️'s schema writer to write the schema
-  artifact; product reads of [Water][Water] 💧's ledger stay forbidden.
+  artifact; every other forbidden-token reference stays forbidden, and product
+  gates read the [`Maintain`][Maintain] 💪🏻-owned generated tables.
 
 `Configuration/Source/Runtime/Surface.rs` owns the surface identity grammar (the
 `VSCodeAPI`, `ExtHostRPC`, `MainThreadRPC`, `Node`, `VSCode` and `Other` forms)
