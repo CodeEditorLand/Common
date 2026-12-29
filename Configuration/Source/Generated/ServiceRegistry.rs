@@ -282,7 +282,6 @@ pub enum ServiceIdentifier {
 	ObservableValueAlias,
 }
 
-
 const IDENTIFIERS:&[ServiceIdentifier] = &[
 	ServiceIdentifier::Notification,
 	ServiceIdentifier::QuickInput,
