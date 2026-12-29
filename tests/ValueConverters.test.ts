@@ -20,6 +20,12 @@
 
 import { describe, expect, it } from "vitest";
 
+import * as GeneratedValueConverters from "../TypeScript/Generated/ValueConverters.js";
+
+import {
+	SelectionFromUpstream as CompactSelectionFromUpstream,
+	SelectionToUpstream as CompactSelectionToUpstream,
+} from "../TypeScript/Generated/ValueConverters/Selection.js";
 import {
 	DebugStackFrameFromUpstream,
 	DebugStackFrameToUpstream,
@@ -44,6 +50,21 @@ import {
 } from "../TypeScript/Generated/ValueConverters.js";
 
 describe("ValueConverters", () => {
+	it("re-exports the per-family converter modules from the barrel", () => {
+		expect(GeneratedValueConverters.SelectionFromUpstream).toBe(
+			CompactSelectionFromUpstream,
+		);
+
+		expect(GeneratedValueConverters.SelectionToUpstream).toBe(
+			CompactSelectionToUpstream,
+		);
+
+		expect(GeneratedValueConverters.PositionFromUpstream).toBeDefined();
+
+		expect(GeneratedValueConverters.DebugStackFrameToUpstream).toBeDefined();
+	});
+
+
 	it("round-trips Position over a coordinate grid", () => {
 		for (let Line = 0; Line < 8; Line++) {
 			for (let Character = 0; Character < 8; Character++) {

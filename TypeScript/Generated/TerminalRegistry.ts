@@ -3,7 +3,8 @@
  * # TerminalRegistry: generated terminal profile, shell, environment, OSC, PTY and persistence registry
  *
  * Projected from `Common::Terminal::Table` by `Maintain Codegen TerminalRegistry`.
- * Do not edit by hand.
+ * Do not edit by hand. The terminal OSC and shell-type constants live in
+ * `TerminalRegistry/Constants.ts` and are re-exported here for existing consumers.
  */
 
 export type TerminalPlatform = "Any" | "Windows" | "Unix";
@@ -466,47 +467,4 @@ export const FindTerminalPersistenceRow = (
 ): TerminalPersistenceRow | undefined =>
 	TerminalPersistenceRows.find((Each) => Each.ID === ID);
 
-export const TerminalOSCPrefix = "\x1b]";
-
-export const TerminalOSCBell = "\x07";
-
-export const TerminalOSCVSCodePs = 633;
-
-export const TerminalOSCVSCodePrefix = "\x1b]633;";
-
-export const TerminalOSCVSCodeCodes = {
-	PromptStart: "A",
-	CommandStart: "B",
-	CommandExecuted: "C",
-	CommandFinished: "D",
-	CommandLine: "E",
-	ContinuationStart: "F",
-	ContinuationEnd: "G",
-	RightPromptStart: "H",
-	RightPromptEnd: "I",
-	Property: "P",
-	SetMark: "SetMark",
-	EnvironmentJSON: "EnvJSON",
-	EnvironmentDelete: "EnvSingleDelete",
-	EnvironmentStart: "EnvSingleStart",
-	EnvironmentEntry: "EnvSingleEntry",
-	EnvironmentEnd: "EnvSingleEnd",
-} as const;
-
-export const TerminalShellTypeValues: Readonly<Record<string, number>> = {
-	bash: 2,
-	cmd: 7,
-	commandprompt: 7,
-	csh: 4,
-	fish: 3,
-	gitbash: 8,
-	julia: 11,
-	ksh: 5,
-	node: 13,
-	nushell: 12,
-	powershell: 9,
-	python: 10,
-	sh: 1,
-	xonsh: 14,
-	zsh: 6,
-};
+export * from "./TerminalRegistry/Constants.js";

@@ -30,6 +30,16 @@ import {
 	ResolveURIScheme,
 } from "../TypeScript/Function/URIScheme.js";
 
+import * as GeneratedURISchemeRegistry from "../TypeScript/Generated/URISchemeRegistry.js";
+
+import * as GeneratedURISchemeConstants from "../TypeScript/Generated/URISchemeRegistry/Constants.js";
+
+import {
+	IsExternalOpenScheme as CompactIsExternalOpenScheme,
+	IsURISchemeSyntax as CompactIsURISchemeSyntax,
+	VSCodeNotebookCell,
+} from "../TypeScript/Generated/URISchemeRegistry/Constants.js";
+
 import {
 	FindURISchemeRow,
 	IsExternalOpenScheme,
@@ -74,6 +84,27 @@ const ExternalOpenSchemes = [
 ];
 
 describe("generated URI-scheme registry", () => {
+	it("re-exports the compact constants module from the main projection", () => {
+		expect(GeneratedURISchemeRegistry.IsURISchemeSyntax).toBe(
+			CompactIsURISchemeSyntax,
+		);
+
+		expect(GeneratedURISchemeRegistry.IsExternalOpenScheme).toBe(
+			CompactIsExternalOpenScheme,
+		);
+
+		expect(GeneratedURISchemeRegistry.IsWebviewReservedScheme).toBe(
+			GeneratedURISchemeConstants.IsWebviewReservedScheme,
+		);
+
+		expect(VSCodeNotebookCell).toBe("vscode-notebook-cell");
+
+		expect(GeneratedURISchemeRegistry.VSCodeNotebookCell).toBe(
+			VSCodeNotebookCell,
+		);
+	});
+
+
 	it("declares unique symbols and schemes with exactly one fallback", () => {
 		expect(URISchemes).toHaveLength(42);
 

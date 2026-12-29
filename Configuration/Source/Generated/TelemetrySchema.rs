@@ -1063,8 +1063,8 @@ const fn Build_Mappings() -> [Mapping; 102] {
 			Privacy:Privacy_Word(EVENT_PRIVACY[Index]),
 			OTelName:Text(STRINGS, EVENT_OTEL, Index),
 			OneDSName:Text(STRINGS, EVENT_ONEDS, Index),
-			OTelAttributes:&OTEL_PAIRS[Start..End],
-			OneDSKeys:&ONEDS_PAIRS[Start..End],
+			OTelAttributes:OTEL_PAIRS.split_at(Start).1.split_at(End - Start).0,
+			OneDSKeys:ONEDS_PAIRS.split_at(Start).1.split_at(End - Start).0,
 		};
 
 		Index += 1;

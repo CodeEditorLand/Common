@@ -3,8 +3,11 @@
  * # URISchemeRegistry: generated URI-scheme, authority/path, handler and origin policy table
  *
  * Projected from `Common::URI::Scheme::Table` by `Maintain Codegen URISchemeRegistry`.
- * Do not edit by hand.
+ * Do not edit by hand. The scheme symbol constants and compact policy predicate sets live in
+ * `URISchemeRegistry/Constants.ts` and are re-exported here for existing consumers.
  */
+
+export * from "./URISchemeRegistry/Constants.js";
 
 export type URISchemeFamily =
 	| "File"
@@ -133,16 +136,6 @@ export const FindURISchemeRow = (Scheme: string): URISchemeRow => {
 
 	return FindExact(Lower) ?? FindPrefix(Lower) ?? FindFallback();
 };
-
-export const IsURISchemeSyntax = (Scheme: string): boolean =>
-	/^[A-Za-z][A-Za-z0-9+.-]*$/.test(Scheme);
-
-export const IsWebviewReservedScheme = (Scheme: string): boolean =>
-	FindExact(Scheme.toLowerCase())?.Reserved === true;
-
-export const IsExternalOpenScheme = (Scheme: string): boolean =>
-	FindExact(Scheme.toLowerCase())?.Capabilities.includes("ExternalOpen") ===
-	true;
 
 export const URISchemeOriginAllows = (
 	Scheme: string,

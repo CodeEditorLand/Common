@@ -26,6 +26,9 @@
 
 import { describe, expect, it } from "vitest";
 
+import * as GeneratedTerminalRegistry from "../TypeScript/Generated/TerminalRegistry.js";
+
+import * as GeneratedTerminalConstants from "../TypeScript/Generated/TerminalRegistry/Constants.js";
 import {
 	FindTerminalEnvironmentRow,
 	FindTerminalOSCRow,
@@ -52,6 +55,21 @@ import {
 } from "../TypeScript/Generated/TerminalRegistry.js";
 
 describe("generated terminal registry", () => {
+	it("re-exports the compact constants module from the main projection", () => {
+		expect(GeneratedTerminalRegistry.TerminalShellTypeValues).toBe(
+			GeneratedTerminalConstants.TerminalShellTypeValues,
+		);
+
+		expect(GeneratedTerminalRegistry.TerminalOSCPrefix).toBe(
+			GeneratedTerminalConstants.TerminalOSCPrefix,
+		);
+
+		expect(GeneratedTerminalRegistry.TerminalOSCVSCodeCodes).toBe(
+			GeneratedTerminalConstants.TerminalOSCVSCodeCodes,
+		);
+	});
+
+
 	it("declares unique rows and pinned counts", () => {
 		expect(TerminalShells).toHaveLength(21);
 
