@@ -9,7 +9,9 @@
  * - `Errors.notFound(id?)`, `Errors.timeout(ms)`, `Errors.stateLockPoisoned(context)`, `Errors.unhandled(message, cause?)` return the matching `Tagged` shapes.
  * - Callers MUST discriminate on `error.type` (mechanism: literal `type` in each `Tagged` variant).
  * - `SerializeError`/`ParseWireError` and the `ErrorTaxonomy` lookup helpers are
- *   re-exported from the generated `TypeScript/Function/ErrorTaxonomy.ts`; the
+ *   re-exported from the generated `TypeScript/Function/ErrorTaxonomy.ts`
+ *   (which re-exports the compact `ErrorCode`/`UnknownErrorCode`/
+ *   `RenderMessageTemplate` constants from `ErrorTaxonomy/Constants.ts`); the
  *   generated serializer maps tagged errors, thrown strings, `Error` instances
  *   and wire payloads onto the one stable error-code taxonomy.
  *

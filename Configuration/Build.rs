@@ -8,10 +8,11 @@
 //! - `MUST` derive the identity through `Identity::Emit::Fn`, so the watch list
 //!   and the hashed list are the same list.
 //! - Emits the generated error-taxonomy projections (`Configuration/Source/
-//!   Generated/ErrorTaxonomy.rs` and `TypeScript/Function/ErrorTaxonomy.ts`)
-//!   from the one authored table in `Substrate/Hosted/Source/ErrorTaxonomy.rs`
-//!   with `rerun-if-changed` on that source, write-if-changed so unchanged
-//!   inputs stay cached.
+//!   Generated/ErrorTaxonomy.rs`, `TypeScript/Function/ErrorTaxonomy.ts` and
+//!   the compact `TypeScript/Function/ErrorTaxonomy/Constants.ts` re-exported
+//!   by the main projection) from the one authored table in
+//!   `Substrate/Hosted/Source/ErrorTaxonomy.rs` with `rerun-if-changed` on
+//!   that source, write-if-changed so unchanged inputs stay cached.
 //! - Validates the one authored telemetry schema in
 //!   `Configuration/Source/Communication/Telemetry/Schema.rs`, then emits the
 //!   generated typed Rust and TypeScript projections
@@ -117,6 +118,15 @@ fn EmitErrorTaxonomy() -> Result<(), Box<dyn std::error::Error>> {
 			Eliminated
 		},
 		&ErrorTaxonomy::Render_TypeScript(),
+	)?;
+
+	EmitProjection(
+		{
+			let Eliminated:&str =
+				"TypeScript/Function/ErrorTaxonomy/Constants.ts";
+			Eliminated
+		},
+		&ErrorTaxonomy::Render_TypeScript_Constants(),
 	)?;
 
 	Ok(())

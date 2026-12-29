@@ -41,13 +41,14 @@ pub fn Fn() -> String {
 	Out.push_str("export const PathLayoutRows = [\n");
 
 	for Row in Rows::All {
-		Out.push_str(&format!(
+		let _ = write!(
+			Out,
 			"\t{{ entry: \"{}\", category: \"{}\", base: \"{}\", relative: \"{}\" }},\n",
 			Row.Entry.Key(),
 			Row.Category.Key(),
 			Row.Base.Key(),
 			Row.Relative
-		));
+		);
 	}
 
 	Out.push_str("] as const;\n\n");
@@ -57,11 +58,12 @@ pub fn Fn() -> String {
 	Out.push_str("export const PathLayout = {\n");
 
 	for Row in Rows::All {
-		Out.push_str(&format!(
+		let _ = write!(
+			Out,
 			"\t{}: \"{}\",\n",
 			Row.Entry.Key(),
 			Row.Relative
-		));
+		);
 	}
 
 	Out.push_str("} as const;\n\n");
@@ -75,11 +77,12 @@ pub fn Fn() -> String {
 	Out.push_str("export const PathLayoutBase = {\n");
 
 	for Row in Rows::All {
-		Out.push_str(&format!(
+		let _ = write!(
+			Out,
 			"\t{}: \"{}\",\n",
 			Row.Entry.Key(),
 			Row.Base.Key()
-		));
+		);
 	}
 
 	Out.push_str("} as const;\n\n");
@@ -89,11 +92,12 @@ pub fn Fn() -> String {
 	Out.push_str("export const PathLayoutCategory = {\n");
 
 	for Row in Rows::All {
-		Out.push_str(&format!(
+		let _ = write!(
+			Out,
 			"\t{}: \"{}\",\n",
 			Row.Entry.Key(),
 			Row.Category.Key()
-		));
+		);
 	}
 
 	Out.push_str("} as const;\n\n");
@@ -148,3 +152,5 @@ pub fn Fn() -> String {
 
 	Out
 }
+
+use std::fmt::Write as _;

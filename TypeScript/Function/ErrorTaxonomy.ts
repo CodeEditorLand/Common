@@ -8,7 +8,7 @@
  * ## Contract
  *
  * - Generated from `Substrate/Hosted/Source/ErrorTaxonomy.rs`; regenerate by building Common, never hand-edit.
- * - `ErrorCode` is the closed union of stable codes and its value projection names every code by its taxonomy variant (`ErrorCode.<Variant>`); `ErrorTaxonomy` maps each to category, severity, message template and gRPC/HTTP/Tauri/RPC codes.
+ * - Re-exports the compact `ErrorCode`/`UnknownErrorCode`/`RenderMessageTemplate` constants from `ErrorTaxonomy/Constants.ts`; `ErrorTaxonomy` maps each to category, severity, message template and gRPC/HTTP/Tauri/RPC codes.
  * - `SerializeError` turns thrown strings, `Error` instances, legacy tagged errors and wire payloads into one `ErrorWire` with a known code; unknown codes resolve to `common.internal.unknown` with `rawCode` preserved.
  * - `ParseWireError` is the inverse and is idempotent for every `ErrorWire`.
  *
@@ -18,81 +18,9 @@
  * - Serializer never throws; unknown shapes stringify safely into the fallback code.
  */
 
-export const UnknownErrorCode = "common.internal.unknown" as const;
+import { RenderMessageTemplate, UnknownErrorCode, type ErrorCode } from "./ErrorTaxonomy/Constants.js";
 
-export const ErrorCode = {
-	FileSystemIO: "common.filesystem.io",
-	FileSystemNotFound: "common.filesystem.not-found",
-	FileSystemPermissionDenied: "common.filesystem.permission-denied",
-	FileSystemFileExists: "common.filesystem.already-exists",
-	FileSystemNotADirectory: "common.filesystem.not-directory",
-	FileSystemIsADirectory: "common.filesystem.is-directory",
-	ConfigurationUpdate: "common.configuration.update",
-	ConfigurationLoad: "common.configuration.load",
-	InvalidArgument: "common.argument.invalid",
-	NotImplemented: "common.feature.not-implemented",
-	StateLockPoisoned: "common.state.lock-poisoned",
-	IPCError: "common.ipc.failed",
-	AccessDenied: "common.access.denied",
-	CommandExecution: "common.command.execution",
-	CommandNotFound: "common.command.not-found",
-	FeatureNotAvailable: "common.feature.unavailable",
-	ProviderRegistration: "common.provider.registration",
-	ProviderInvocation: "common.provider.invocation",
-	TestRunNotFound: "common.test.run-not-found",
-	TestControllerNotFound: "common.test.controller-not-found",
-	TreeViewProviderNotFound: "common.view.provider-not-found",
-	WebviewNotFound: "common.webview.not-found",
-	ExternalServiceError: "common.external-service.failed",
-	SecretsAccess: "common.secret.access",
-	UserInterfaceInteraction: "common.user-interface.failed",
-	SerializationError: "common.serialization.failed",
-	Unknown: "common.internal.unknown",
-	Timeout: "common.transport.timeout",
-	Cancelled: "common.transport.cancelled",
-	Unavailable: "common.transport.unavailable",
-	InvalidFrame: "common.transport.invalid-frame",
-	MethodNotFound: "common.rpc.method-not-found",
-	HandlerFailed: "common.rpc.handler-failed",
-	InvokeFailed: "common.tauri.invoke-failed",
-} as const;
-
-export type ErrorCode =
-	| "common.filesystem.io"
-	| "common.filesystem.not-found"
-	| "common.filesystem.permission-denied"
-	| "common.filesystem.already-exists"
-	| "common.filesystem.not-directory"
-	| "common.filesystem.is-directory"
-	| "common.configuration.update"
-	| "common.configuration.load"
-	| "common.argument.invalid"
-	| "common.feature.not-implemented"
-	| "common.state.lock-poisoned"
-	| "common.ipc.failed"
-	| "common.access.denied"
-	| "common.command.execution"
-	| "common.command.not-found"
-	| "common.feature.unavailable"
-	| "common.provider.registration"
-	| "common.provider.invocation"
-	| "common.test.run-not-found"
-	| "common.test.controller-not-found"
-	| "common.view.provider-not-found"
-	| "common.webview.not-found"
-	| "common.external-service.failed"
-	| "common.secret.access"
-	| "common.user-interface.failed"
-	| "common.serialization.failed"
-	| "common.internal.unknown"
-	| "common.transport.timeout"
-	| "common.transport.cancelled"
-	| "common.transport.unavailable"
-	| "common.transport.invalid-frame"
-	| "common.rpc.method-not-found"
-	| "common.rpc.handler-failed"
-	| "common.tauri.invoke-failed"
-;
+export * from "./ErrorTaxonomy/Constants.js";
 
 export type ErrorCategory =
 	| "filesystem"
@@ -193,10 +121,6 @@ export function FindError(Code: string): ErrorDescriptor | undefined {
 
 export function ResolveErrorCode(Code: string): ErrorDescriptor {
 	return FindError(Code) ?? UnknownDescriptor;
-}
-
-export function RenderMessageTemplate(Template: string, Values: Readonly<Record<string, string | number | boolean>> = {}): string {
-	return Template.replace(/\{([A-Za-z0-9_]+)\}/g, (Whole: string, Name: string): string => (Object.hasOwn(Values, Name) ? String(Values[Name]) : Whole));
 }
 
 export function RenderErrorMessage(CodeOrDescriptor: ErrorCode | ErrorDescriptor, Values: Readonly<Record<string, string | number | boolean>> = {}): string {

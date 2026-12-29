@@ -36,7 +36,7 @@
  *   array holes, non-finite numbers and cycles are rejected, not coerced.
  */
 
-import { ErrorCode } from "./ErrorTaxonomy.js";
+import { ErrorCode } from "./ErrorTaxonomy/Constants.js";
 
 export type JsonValue =
 	| null

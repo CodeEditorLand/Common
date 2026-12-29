@@ -477,13 +477,14 @@ pub fn Render_Rust() -> String {
 //! hand.\n\n",
 	);
 
-	Out.push_str(&format!(
+	let _ = write!(
+		Out,
 		"/// Schema identifier stamped into the projections.\npub const Schema:&str = {:?};\n\n\
 /// Projection version.\npub const Version:&str = {:?};\n\n",
 		Schema,
 
 		Version
-	));
+	);
 
 	Out.push_str(
 		"/// Family of provider registrations.\n\
@@ -492,7 +493,7 @@ pub enum Family {\n",
 	);
 
 	for Family in Family::All {
-		Out.push_str(&format!("\t{:?},\n\n", Family));
+		let _ = write!(Out, "\t{:?},\n\n", Family);
 	}
 
 	Out.push_str("}\n\nimpl Family {\n");
@@ -500,16 +501,17 @@ pub enum Family {\n",
 	Out.push_str("\t/// Every family in table order.\n\tpub const All:&'static [Family] = &[\n");
 
 	for Family in Family::All {
-		Out.push_str(&format!("\t\tFamily::{:?},\n", Family));
+		let _ = write!(Out, "\t\tFamily::{:?},\n", Family);
 	}
 
 	Out.push_str("\t];\n\n\t/// Canonical family name.\n\tpub const fn As_Str(self) -> &'static str {\n\t\tmatch self {\n");
 
 	for Row in Rows {
-		Out.push_str(&format!(
+		let _ = write!(
+			Out,
 			"\t\t\tFamily::{:?} => {:?},\n\n",
 			Row.Family, Row.Name
-		));
+		);
 	}
 
 	Out.push_str("\t\t}\n\t}\n\n\t/// Parses the canonical family name.\n\tpub fn From_Str(Text:&str) -> Option<Self> {\n\t\tSelf::All.iter().copied().find(|Each| Each.As_Str() == Text)\n\t}\n\n");
@@ -532,7 +534,8 @@ pub struct Row {\n\
 	Out.push_str("/// The one authored provider-registration family table.\npub const Rows:&[Row] = &[\n");
 
 	for Row in Rows {
-		Out.push_str(&format!(
+		let _ = write!(
+			Out,
 			"\tRow {{\n\
 \t\tFamily:Family::{:?},\n\n\
 \t\tName:{:?},\n\n\
@@ -549,7 +552,7 @@ pub struct Row {\n\
 			Row.Owner,
 			Row.Storage,
 			Row.Docs
-		));
+		);
 	}
 
 	Out.push_str("];\n\n/// Returns the row for `Family`.\npub fn Row_Of(Family:Family) -> &'static Row { Family.Row() }\n\n");
@@ -646,7 +649,8 @@ impl Provider_Registration {\n\
 			},
 		};
 
-		Out.push_str(&format!(
+		let _ = write!(
+			Out,
 			"\n\t/// Registers a `{}` key; a duplicate is refused.\n\
 \tpub fn Register_{Symbol}(&self, {Parameter}, Owner:&str) -> Result<Outcome, Refusal> {{\n\
 \t\tself.Register(Family::{:?}, {Value}, Owner)\n\
@@ -678,7 +682,7 @@ impl Provider_Registration {\n\
 			Row.Name,
 
 			Row.Family,
-		));
+		);
 	}
 
 	Out.push_str("\n}\n\nimpl Default for Provider_Registration {\n\tfn default() -> Self { Self::New() }\n}\n\n");
@@ -709,20 +713,22 @@ pub fn Render_TypeScript() -> String {
  */\n\n",
 	);
 
-	Out.push_str(&format!(
+	let _ = write!(
+		Out,
 		"export const ProviderRegistrationSchema = {:?};\n\n\
 export const ProviderRegistrationVersion = {:?};\n\n",
 		Schema, Version
-	));
+	);
 
 	Out.push_str("export type ProviderRegistrationFamily =\n");
 
 	for (Index, Row) in Rows.iter().enumerate() {
-		Out.push_str(&format!(
+		let _ = write!(
+			Out,
 			"\t| {:?}{}\n",
 			Row.Name,
 			if Index + 1 == Rows.len() { ";" } else { "" }
-		));
+		);
 	}
 
 	Out.push_str("\nexport type ProviderRegistrationKeyKind = \"handle\" | \"identifier\" | \"selector\";\n\n");
@@ -741,7 +747,8 @@ export const ProviderRegistrationVersion = {:?};\n\n",
 	Out.push_str("export const ProviderRegistrationRows: readonly ProviderRegistrationRow[] = [\n");
 
 	for Row in Rows {
-		Out.push_str(&format!(
+		let _ = write!(
+			Out,
 			"\t{{\n\
 \t\tFamily: {:?},\n\
 \t\tKeyKind: {:?},\n\
@@ -756,7 +763,7 @@ export const ProviderRegistrationVersion = {:?};\n\n",
 			Row.Owner,
 			Row.Storage,
 			Row.Docs
-		));
+		);
 	}
 
 	Out.push_str("];\n\n");
@@ -1074,7 +1081,8 @@ export class ProviderRegistrationBroker {\n\
 			},
 		};
 
-		Out.push_str(&format!(
+		let _ = write!(
+			Out,
 			"\n\tRegister{Symbol}({Parameter}, Owner: string): ProviderRegistrationResult {{\n\
 \t\treturn this.Register({:?}, {Value}, Owner);\n\
 \t}}\n\n\
@@ -1094,7 +1102,7 @@ export class ProviderRegistrationBroker {\n\
 			Row.Name,
 
 			Row.Name,
-		));
+		);
 	}
 
 	Out.push_str("\n}\n\nexport const GlobalProviderRegistrationBroker = new ProviderRegistrationBroker();\n");
@@ -1170,3 +1178,5 @@ mod Test {
 		);
 	}
 }
+
+use std::fmt::Write as _;

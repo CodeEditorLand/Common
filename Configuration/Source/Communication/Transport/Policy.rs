@@ -1889,7 +1889,7 @@ pub fn Render_Rust(Wires:&[String]) -> String {
 
 	Out.push_str("];\n\n");
 
-	Out.push_str(&format!("const fn Build_Channels() -> [ChannelPolicy; {}] {{\n\tlet mut Rows:[ChannelPolicy; {}] = [ChannelPolicy {{\n\t\tWire:\"\",\n\t\tCarrier:Carrier::TauriIPC,\n\t\tBackpressure:Backpressure::DropOldest,\n\t\tCapacity:1024,\n\t\tCoalescing:Coalescing::None,\n\t}}; {}];\n\n\tlet mut Index = 0usize;\n\n\twhile Index < {} {{\n\t\tRows[Index] = ChannelPolicy {{\n\t\t\tWire:CHANNEL_WIRES[Index],\n\t\t\tCarrier:Carrier::TauriIPC,\n\t\t\tBackpressure:Backpressure::DropOldest,\n\t\t\tCapacity:1024,\n\t\t\tCoalescing:Coalescing::None,\n\t\t}};\n\n\t\tIndex += 1;\n\t}}\n\n\tRows\n}}\n\n", Wires.len(), Wires.len(), Wires.len(), Wires.len()));
+	let _ = write!(Out, "const fn Build_Channels() -> [ChannelPolicy; {}] {{\n\tlet mut Rows:[ChannelPolicy; {}] = [ChannelPolicy {{\n\t\tWire:\"\",\n\t\tCarrier:Carrier::TauriIPC,\n\t\tBackpressure:Backpressure::DropOldest,\n\t\tCapacity:1024,\n\t\tCoalescing:Coalescing::None,\n\t}}; {}];\n\n\tlet mut Index = 0usize;\n\n\twhile Index < {} {{\n\t\tRows[Index] = ChannelPolicy {{\n\t\t\tWire:CHANNEL_WIRES[Index],\n\t\t\tCarrier:Carrier::TauriIPC,\n\t\t\tBackpressure:Backpressure::DropOldest,\n\t\t\tCapacity:1024,\n\t\t\tCoalescing:Coalescing::None,\n\t\t}};\n\n\t\tIndex += 1;\n\t}}\n\n\tRows\n}}\n\n", Wires.len(), Wires.len(), Wires.len(), Wires.len());
 
 	Out.push_str("/// Every Common IPC channel's policy row in registry order.\npub const CHANNEL_POLICIES:&[ChannelPolicy] = &Build_Channels();\n\n/// Resolve one channel policy row by its wire string.\npub fn ResolveChannel(Wire:&str) -> Option<&'static ChannelPolicy> {\n\tCHANNEL_POLICIES.iter().find(|Each| Each.Wire == Wire)\n}\n\n");
 
@@ -2539,3 +2539,5 @@ fn FieldRole_Identifier(Role:FieldRole) -> &'static str {
 		FieldRole::RequestIdentifierToCancel => "RequestIdentifierToCancel",
 	}
 }
+
+use std::fmt::Write as _;

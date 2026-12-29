@@ -10,7 +10,7 @@
  * - `WithDiagnosticCorrelation` propagates session/run/request IDs through nested calls, lets explicit IDs override, and restores the previous correlation after return or throw.
  * - Distinct counters stop at `MaximumDiagnosticCode` while `Dropped` increments; `Recent` stays bounded at `MaximumDiagnosticRecent`.
  * - A throwing sink never escapes `RecordDiagnostic`; `ReadDiagnostic(Code)` filters counters and recent events.
- * - The TypeScript registry is identical to the authored Rust rows in `Substrate/Hosted/Source/Diagnostic.rs` (code, alias, severity and summary).
+ * - The full TypeScript registry in `DiagnosticRegistry.ts` is identical to the authored Rust rows in `Substrate/Hosted/Source/Diagnostic.rs` (code, alias, severity and summary); `RecordDiagnostic.ts` re-exports only the compact `DiagnosticRegistry/Constants.ts` module so startup never evaluates that registry.
  *
  * ## Limits
  *
@@ -28,7 +28,6 @@ import { beforeEach, describe, expect, it } from "vitest";
 
 import RecordDiagnostic, {
 	DiagnosticEvent,
-	DiagnosticEventRegistry,
 	MaximumDiagnosticCode,
 	MaximumDiagnosticField,
 	MaximumDiagnosticFieldText,
@@ -41,6 +40,8 @@ import RecordDiagnostic, {
 	SetDiagnosticSink,
 	WithDiagnosticCorrelation,
 } from "../TypeScript/Function/RecordDiagnostic.js";
+
+import { DiagnosticEventRegistry } from "../TypeScript/Function/DiagnosticRegistry.js";
 
 const LandRoot = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
 

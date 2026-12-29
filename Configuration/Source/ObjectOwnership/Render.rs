@@ -27,7 +27,8 @@ pub fn Rust() -> String {
 	);
 
 	for Row in Rows {
-		Output.push_str(&format!(
+		let _ = write!(
+			Output,
 			"/// `{}` owned by {}; registration {}; disposal {}; DOM prefix `{}`.\npub const {}:&str = {:?};\n\n",
 			Row.Family.As_Str(),
 			Row.Authority,
@@ -36,13 +37,14 @@ pub fn Rust() -> String {
 			Row.Dom_Prefix,
 			Row.Symbol,
 			Row.Family.As_Str()
-		));
+		);
 	}
 
-	Output.push_str(&format!(
+	let _ = write!(
+		Output,
 		"/// Number of object-ownership family rows.\npub const Count:usize = {};\n",
 		Rows.len()
-	));
+	);
 
 	Output
 }
@@ -290,3 +292,5 @@ export const AuditObjectOwnershipDomHandles = (
 
 	Output
 }
+
+use std::fmt::Write as _;

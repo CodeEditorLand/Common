@@ -5,11 +5,14 @@
  *
  * ## Contract
  *
- * - `DiagnosticEventRegistry` and `DiagnosticEvent` are generated from the
- *   single authored Rust table in
- *   `Substrate/Hosted/Source/Diagnostic/CodeRegistry.rs` and re-exported here
- *   from the generated `DiagnosticRegistry.ts`; each entry carries a default
- *   `Severity` (`debug`, `info`, `warn`, `error`) and a one-line `Summary`.
+ * - `DiagnosticEvent`, `DiagnosticEventCode`, `DiagnosticSeverity`,
+ *   `DiagnosticEventSeverity`, `DiagnosticDefaultTemplate` and
+ *   `RenderDiagnosticMessage` are generated from the single authored Rust
+ *   table in `Substrate/Hosted/Source/Diagnostic/CodeRegistry.rs` and
+ *   re-exported here from the compact generated
+ *   `DiagnosticRegistry/Constants.ts`; the full `DiagnosticEventRegistry`
+ *   (severity and one-line summary per code) and the message catalogs stay in
+ *   `DiagnosticRegistry.ts` so startup never evaluates them.
  * - `RecordDiagnostic(<Code>, <Message>[, <Fields>[, <Correlation>]]) -> DiagnosticRecord`:
  *   normalizes one event (bounded message, bounded primitive fields, severity
  *   from the registry), merges the ambient correlation with the explicit one,
@@ -35,7 +38,7 @@
  *   by severity.
  * - `RecordDiagnosticDefault(<Code>[, <Fields>[, <Correlation>]])` records the
  *   same record with the message rendered from the code's generated default
- *   template in `DiagnosticMessageCatalog`.
+ *   template in `DiagnosticDefaultTemplate`.
  *
  * ## Limits
  *
@@ -54,14 +57,13 @@
 import { SystemClock, type Clock } from "./Clock.js";
 
 import {
-	DiagnosticEventRegistry,
+	DiagnosticEventSeverity,
 	RenderDiagnosticMessage,
 	type DiagnosticEventCode,
-	type DiagnosticEventDefinition,
 	type DiagnosticSeverity,
-} from "./DiagnosticRegistry.js";
+} from "./DiagnosticRegistry/Constants.js";
 
-export * from "./DiagnosticRegistry.js";
+export * from "./DiagnosticRegistry/Constants.js";
 
 /** Primitive field value retained on a diagnostic record. */
 export type DiagnosticFieldValue = string | number | boolean;
@@ -351,10 +353,10 @@ const RecordDiagnostic = (
 ): DiagnosticRecord => {
 	const Severity: DiagnosticSeverity =
 		(
-			DiagnosticEventRegistry as Readonly<
-				Record<string, DiagnosticEventDefinition>
+			DiagnosticEventSeverity as Readonly<
+				Record<string, DiagnosticSeverity>
 			>
-		)[Code]?.Severity ?? "info";
+		)[Code] ?? "info";
 
 	const Merged = NormalizeCorrelation(Store.Correlation, Correlation);
 
