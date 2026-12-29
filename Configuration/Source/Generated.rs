@@ -3,22 +3,33 @@
 //! ## Contract
 //!
 //! - `ProductIdentity`: product identity constants projected from
-//!   `Element/Sky/Public/product.json` by `Maintain Codegen Identity`.
+//!   `Element/Sky/Public/product.json` by `Maintain Codegen Identity`; the
+//!   compact `ProductIdentity/Constants.ts` scalar module is re-exported by
+//!   the main TypeScript projection.
 //! - `Endpoint`: fixed-endpoint constants projected from
-//!   `Common::Endpoint::Table` by `Maintain Codegen Endpoint`.
+//!   `Common::Endpoint::Table` by `Maintain Codegen Endpoint`; the compact
+//!   `Endpoint/Constants.ts` scalar module is re-exported by the main
+//!   TypeScript projection.
 //! - `URISchemeRegistry`: scheme constants projected from
-//!   `Common::URI::Scheme::Table` by `Maintain Codegen URISchemeRegistry`.
+//!   `Common::URI::Scheme::Table` by `Maintain Codegen URISchemeRegistry`; the
+//!   compact `URISchemeRegistry/Constants.ts` symbol and policy-predicate
+//!   module is re-exported by the main TypeScript projection.
 //! - `ObjectOwnership`: per-object ownership family constants projected from
 //!   `Common::ObjectOwnership::Table` by `Maintain Codegen ObjectOwnership`.
 //! - `TerminalRegistry`: shell, profile, OSC, environment, PTY and persistence
 //!   constants projected from `Common::Terminal::Table` by `Maintain Codegen
 //!   TerminalRegistry` and mirrored by
-//!   `Element/Common/TypeScript/Generated/TerminalRegistry.ts`.
+//!   `Element/Common/TypeScript/Generated/TerminalRegistry.ts`; the compact
+//!   `TerminalRegistry/Constants.ts` OSC and shell-type module is re-exported
+//!   by the main TypeScript projection.
 //! - `ValueConverters`: upstream wire value converters (`Position`, `Range`,
 //!   `Location`, `TextEdit`, `Diagnostic`, `MarkdownString`, `NotebookRange`,
 //!   debug `Thread` and `StackFrame`) projected from
 //!   `Common::Value::Converter::Table` by `Maintain Codegen ValueConverters`
-//!   and mirrored by `Element/Common/TypeScript/Generated/ValueConverters.ts`.
+//!   and mirrored by `Element/Common/TypeScript/Generated/ValueConverters.ts`,
+//!   a compatibility barrel re-exporting one module per converter family and
+//!   the shared helper module under
+//!   `Element/Common/TypeScript/Generated/ValueConverters/`.
 //! - `IdentifierVocabulary`: the folded compile-time `LanguageID` enum, the
 //!   typed `Vocabulary` enum and the re-exported `Entry`/`View` BTreeMap read
 //!   model over the store-backed VS Code identifier rows in

@@ -7,37 +7,7 @@
 //   - Output plugins that need to reference product identity
 //   - Cocoon's extension host init data
 //
-/** Short display name (e.g. "FIDDEE") */
-export const ProductNameShort: string = "FIDDEE";
-/** Long display name (e.g. "FIDDEE") */
-export const ProductNameLong: string = "FIDDEE";
-/** Filesystem-safe app name (e.g. "fiddee") */
-export const ProductApplicationName: string = "fiddee";
-/** User data folder name (e.g. ".fiddee") */
-export const ProductDataFolderName: string = ".fiddee";
-/** Semver version string (e.g. "1.118.0") */
-export const ProductVersion: string = "1.118.0";
-/** Build commit hash (e.g. "dev" or a SHA) */
-export const ProductCommit: string = "dev";
-/** Release quality ("stable" | "insider" | "development") */
-export const ProductQuality: string = "development";
-/** URL protocol scheme (e.g. "fiddee") */
-export const ProductURLProtocol: string = "fiddee";
-/** Server application name (e.g. "fiddee-server") */
-export const ProductServerApplicationName: string = "fiddee-server";
-/** Embedder identifier (e.g. "fiddee-desktop") */
-export const ProductEmbedderIdentifier: string = "fiddee-desktop";
-/** macOS bundle identifier (e.g. "fiddee.editor") */
-export const ProductDarwinBundleIdentifier: string = "fiddee.editor";
-/** Server data folder name (e.g. ".land-server") */
-export const ProductServerDataFolderName: string = ".fiddee-server";
-/** Extension gallery configuration */
-export const ProductExtensionsGallery = {
-	"serviceUrl": "https://open-vsx.org/api",
-	"itemUrl": "https://open-vsx.org/extension/{publisher}/{name}",
-	"resourceUrlTemplate": "https://open-vsx.org/api/{publisher}/{name}/{version}/file/{path}",
-	"trustedSignerSHA256": []
-} as const;
+export * from "./ProductIdentity/Constants.js";
 /** Complete product configuration object */
 export const ProductConfiguration = {
 	"nameShort": "FIDDEE",
