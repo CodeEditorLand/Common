@@ -50,7 +50,6 @@ fn Fn() {
 	assert_eq!(CARRIER_POLICIES.len(), Carrier::All().len());
 
 	for Value in Carrier::All() {
-
 		assert_eq!(ResolveCarrier(*Value).Carrier, *Value);
 	}
 

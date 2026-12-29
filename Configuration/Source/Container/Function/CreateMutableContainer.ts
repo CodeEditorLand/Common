@@ -4,15 +4,11 @@
  * @module Common/Configuration/Container/Function/CreateMutableContainer
  */
 
-import Resolve from "./Resolve.js";
-
-import type Entry from "../Type/Entry.js";
-
-import type ServiceFactory from "../Type/ServiceFactory.js";
-
-import type ServiceToken from "../Type/ServiceToken.js";
-
 import type ServiceContainer from "../Interface/ServiceContainer.js";
+import type Entry from "../Type/Entry.js";
+import type ServiceFactory from "../Type/ServiceFactory.js";
+import type ServiceToken from "../Type/ServiceToken.js";
+import Resolve from "./Resolve.js";
 
 /**
  * Mutable variant for tests: wraps a frozen base and allows per-token

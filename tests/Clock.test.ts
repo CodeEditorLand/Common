@@ -34,17 +34,14 @@ import {
 	Sleep,
 	WithTimeout,
 } from "../TypeScript/Function/Clock.js";
-
 import {
 	CreateReadinessGate,
 	WaitForReadiness,
 } from "../TypeScript/Function/CoordinateReadiness.js";
-
 import {
 	CancelCommand,
 	EmitCancel,
 } from "../TypeScript/Function/EmitCancel.js";
-
 import RecordDiagnostic, {
 	DiagnosticEvent,
 	ReadDiagnostic,
@@ -321,7 +318,12 @@ describe("sleep, timeout and retry", () => {
 
 		const Controller = new AbortController();
 
-		const Cancelled = WithTimeout(Clock, new Promise<number>(() => {}), 100, Controller.signal);
+		const Cancelled = WithTimeout(
+			Clock,
+			new Promise<number>(() => {}),
+			100,
+			Controller.signal,
+		);
 
 		Controller.abort();
 
@@ -329,13 +331,15 @@ describe("sleep, timeout and retry", () => {
 
 		expect(Clock.PendingTimers()).toBe(0);
 
-		await expect(WithTimeout(
-			Clock,
+		await expect(
+			WithTimeout(
+				Clock,
 
-			Promise.reject(new Error("operation failed")),
+				Promise.reject(new Error("operation failed")),
 
-			100,
-		)).rejects.toThrow("operation failed");
+				100,
+			),
+		).rejects.toThrow("operation failed");
 
 		expect(Clock.PendingTimers()).toBe(0);
 	});
@@ -623,7 +627,8 @@ describe("dependency-injected readiness and diagnostics", () => {
 		const Clock = CreateManualClock(1_234);
 
 		let Captured:
-			{ Command: string; Args?: Record<string, any> } | undefined;
+			| { Command: string; Args?: Record<string, any> }
+			| undefined;
 
 		const Invoke = (Command: string, Args?: Record<string, unknown>) => {
 			Captured = { Args: Args as Record<string, any>, Command };
@@ -653,19 +658,23 @@ describe("dependency-injected readiness and diagnostics", () => {
 
 		SetDiagnosticClock(Clock);
 
-		expect(RecordDiagnostic(
-			DiagnosticEvent.MistRequestTimeout,
+		expect(
+			RecordDiagnostic(
+				DiagnosticEvent.MistRequestTimeout,
 
-			"timed out",
-		).TimestampMillis).toBe(1_700_000_000_123);
+				"timed out",
+			).TimestampMillis,
+		).toBe(1_700_000_000_123);
 
 		Clock.Advance(77);
 
-		expect(RecordDiagnostic(
-			DiagnosticEvent.MistRequestTimeout,
+		expect(
+			RecordDiagnostic(
+				DiagnosticEvent.MistRequestTimeout,
 
-			"timed out again",
-		).TimestampMillis).toBe(1_700_000_000_200);
+				"timed out again",
+			).TimestampMillis,
+		).toBe(1_700_000_000_200);
 
 		expect(
 			ReadDiagnostic().Recent.map((Record) => Record.TimestampMillis),

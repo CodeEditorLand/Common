@@ -947,7 +947,6 @@ pub fn MarkVariant(Id:&str) -> String {
 fn Word(Segment:&str) -> String {
 	let Lower = Segment.to_ascii_lowercase();
 
-
 	(match Lower.as_str() {
 		"browserproxy" => "BrowserProxy",
 
@@ -1046,7 +1045,8 @@ fn Word(Segment:&str) -> String {
 				Out
 			};
 		},
-	}).to_string()
+	})
+	.to_string()
 }
 
 /// Canonical generated constant name for a property key.
@@ -1214,10 +1214,10 @@ pub fn Resolve(Id:&str) -> Option<&'static Event> {
 	}
 
 	if Id.ends_with(":error") && Id.starts_with("land:mountain:ipc:") {
-
-		if IsCommand(Id
-			.trim_start_matches("land:mountain:ipc:")
-			.trim_end_matches(":error")) {
+		if IsCommand(
+			Id.trim_start_matches("land:mountain:ipc:")
+				.trim_end_matches(":error"),
+		) {
 			return EVENTS.iter().find(|Each| Each.Variant == "MountainIPC");
 		}
 	}
@@ -1226,7 +1226,6 @@ pub fn Resolve(Id:&str) -> Option<&'static Event> {
 		if Each.Id == "land:{tier}:session:start"
 			|| Each.Id == "land:{tier}:error"
 		{
-
 			let Suffix = if Each.Id.ends_with("session:start") {
 				":session:start"
 			} else {
@@ -1244,7 +1243,6 @@ pub fn Resolve(Id:&str) -> Option<&'static Event> {
 		}
 
 		if Each.Variant == "MountainIPC" {
-
 			if let Some(Command) = Id.strip_prefix("land:mountain:ipc:") {
 				if !Command.ends_with(":error") && IsCommand(Command) {
 					return Some(Each);

@@ -362,14 +362,17 @@ mod Test {
 
 		Record(Kind::Dialog, "r2", "dialog-b");
 
-
-
-		assert_eq!(Snapshot()["counters"]
-			.as_array()
-			.expect("counters array")
-			.iter()
-			.find(|Each| Each["kind"] == "Dialog" && Each["requestId"] == "r2")
-			.expect("dialog counter")["count"], 2);
+		assert_eq!(
+			Snapshot()["counters"]
+				.as_array()
+				.expect("counters array")
+				.iter()
+				.find(|Each| {
+					Each["kind"] == "Dialog" && Each["requestId"] == "r2"
+				})
+				.expect("dialog counter")["count"],
+			2
+		);
 
 		assert!(
 			Violations().iter().any(|Each| Each["reason"] == "count-not-one")
@@ -403,8 +406,6 @@ mod Test {
 		let Long = "x".repeat(TEXT_LIMIT + 10);
 
 		Record(Kind::ProviderRegistered, &Long, &Long);
-
-
 
 		assert_eq!((&Snapshot()["entries"].as_array().expect("entries array")[0])["requestId"].as_str().map(str::len), Some(TEXT_LIMIT));
 

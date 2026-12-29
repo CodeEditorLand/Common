@@ -14,10 +14,8 @@
  * - Reads the authored Rust rows statically; does not run the Rust renderer (the standalone rustc harness and Common build script cover rendering).
  */
 
-import { readFileSync, readdirSync, statSync } from "node:fs";
-
+import { readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
-
 import { fileURLToPath } from "node:url";
 
 import { describe, expect, it } from "vitest";
@@ -27,8 +25,8 @@ import {
 	ResolveTelemetryEvent,
 	TelemetryAttributes,
 	TelemetryErrorName,
-	TelemetryEventTable,
 	TelemetryEvents,
+	TelemetryEventTable,
 	TelemetryIPCSpanName,
 	TelemetryMappings,
 	TelemetryOneDSKeys,
@@ -444,7 +442,8 @@ describe("telemetry call-site drift", () => {
 
 			".rs",
 		)) {
-			const Code = readFileSync(File, "utf8").split("\n")
+			const Code = readFileSync(File, "utf8")
+				.split("\n")
 				.filter((Line) => !/^\s*\/\//.test(Line))
 				.join("\n");
 
@@ -472,7 +471,11 @@ describe("telemetry call-site drift", () => {
 						`${File}: untyped event expression ${EventExpression}`,
 					);
 
-				if (/\(\s*"(?:address|arch|diagnostics\.[a-z_]+|error|error_message|error_tag|event\.name|exthost\.[a-z]+|extension\.[a-z]+|handle|ipc\.command|lifecycle\.[a-z]+|method|os|outcome|pid|port|rpc\.[a-z]+|sidecar|telemetry\.source|tile\.[a-z]+|track\.[a-z]+|update\.[a-z]+|validation|viewType|worker_count)"/.test(Invocation))
+				if (
+					/\(\s*"(?:address|arch|diagnostics\.[a-z_]+|error|error_message|error_tag|event\.name|exthost\.[a-z]+|extension\.[a-z]+|handle|ipc\.command|lifecycle\.[a-z]+|method|os|outcome|pid|port|rpc\.[a-z]+|sidecar|telemetry\.source|tile\.[a-z]+|track\.[a-z]+|update\.[a-z]+|validation|viewType|worker_count)"/.test(
+						Invocation,
+					)
+				)
 					Offenders.push(
 						`${File}: hand attribute key in ${EventExpression}`,
 					);

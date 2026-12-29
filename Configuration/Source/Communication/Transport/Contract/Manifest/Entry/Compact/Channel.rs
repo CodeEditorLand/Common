@@ -5,7 +5,6 @@
 /// `&'static` name slices.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Struct {
-
 	/// Stable channel id.
 	pub ID:&'static str,
 
@@ -32,6 +31,7 @@ pub struct Struct {
 	pub Handler:Option<Handler>,
 }
 
-use super::super::Vocabulary::{ChannelKind, Wire};
-
-use super::Reference::{Handler, Proxy};
+use super::{
+	super::Vocabulary::{ChannelKind, Wire},
+	Reference::{Handler, Proxy},
+};

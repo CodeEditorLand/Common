@@ -4,18 +4,15 @@
  * @module Common/Configuration/EffectSmol/Function/Timeout
  */
 
-import Fail from "./Fail.js";
-
 import {
 	ScheduleTimeout,
 	SystemClock,
 	type Clock,
 	type Timer,
 } from "../../../../TypeScript/Function/Clock.js";
-
 import type Async from "../Type/Async.js";
-
 import type AsyncErr from "../Type/AsyncErr.js";
+import Fail from "./Fail.js";
 
 /**
  * Settle with `Timeout` when the operation does not finish within `ms`.

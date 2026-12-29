@@ -34,9 +34,7 @@
  */
 
 import { readdirSync, readFileSync, statSync } from "node:fs";
-
 import { dirname, join, relative, resolve } from "node:path";
-
 import { fileURLToPath } from "node:url";
 
 import { describe, expect, it } from "vitest";
@@ -268,7 +266,9 @@ describe("dependency boundary", () => {
 
 				if (!Specifier.startsWith(".")) continue;
 
-				const RelativeTarget = ToPosix(relative(LandRoot, resolve(dirname(File), Specifier)));
+				const RelativeTarget = ToPosix(
+					relative(LandRoot, resolve(dirname(File), Specifier)),
+				);
 
 				if (!RelativeTarget.startsWith("Element/")) continue;
 
@@ -316,7 +316,10 @@ describe("dependency boundary", () => {
 			let Match: RegExpExecArray | null;
 
 			while ((Match = ScriptImportPattern.exec(Text)) !== null) {
-				const PackageMatch = /^(@codeeditorland\/[a-z0-9-]+)(?:\/|$)/.exec(Match[1] ?? "");
+				const PackageMatch =
+					/^(@codeeditorland\/[a-z0-9-]+)(?:\/|$)/.exec(
+						Match[1] ?? "",
+					);
 
 				if (!PackageMatch) continue;
 
@@ -363,22 +366,30 @@ describe("dependency boundary", () => {
 
 			const Text = readFileSync(File, "utf8");
 
-			for (const Pattern of [/#\[path\s*=\s*"([^"]+)"\]/g, /include!\s*\(\s*"([^"]+)"\s*\)/g]) {
+			for (const Pattern of [
+				/#\[path\s*=\s*"([^"]+)"\]/g,
+				/include!\s*\(\s*"([^"]+)"\s*\)/g,
+			]) {
 				Pattern.lastIndex = 0;
 
 				let Match: RegExpExecArray | null;
 
 				while ((Match = Pattern.exec(Text)) !== null) {
-					const RelativeTarget = ToPosix(relative(LandRoot, resolve(dirname(File), Match[1] ?? "")));
+					const RelativeTarget = ToPosix(
+						relative(
+							LandRoot,
+							resolve(dirname(File), Match[1] ?? ""),
+						),
+					);
 
 					if (!RelativeTarget.startsWith("Element/")) continue;
 
 					if (OwnerOf(RelativeTarget) === Owner) continue;
 
 					Violations.push(
-						`${RelativeFile}:${Text.slice(0, Match.index).split(
-						/\r?\n/,
-					).length} -> ${RelativeTarget}`,
+						`${RelativeFile}:${
+							Text.slice(0, Match.index).split(/\r?\n/).length
+						} -> ${RelativeTarget}`,
 					);
 				}
 			}

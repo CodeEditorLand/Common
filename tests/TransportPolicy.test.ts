@@ -26,12 +26,12 @@ import { describe, expect, it } from "vitest";
 
 import {
 	Backpressure,
+	Cancellation,
+	Carrier,
 	CARRIER_POLICIES,
 	CHANNEL_POLICIES,
-	COALESCING_POLICIES,
-	Carrier,
-	Cancellation,
 	Coalescing,
+	COALESCING_POLICIES,
 	Correlation,
 	ENVELOPE_FIELDS,
 	ErrorShape,

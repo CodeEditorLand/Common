@@ -18,9 +18,7 @@
 import { describe, expect, it } from "vitest";
 
 import Sleep from "../Configuration/Source/EffectSmol/Function/Sleep.js";
-
 import Timeout from "../Configuration/Source/EffectSmol/Function/Timeout.js";
-
 import { CreateManualClock } from "../TypeScript/Function/Clock.js";
 
 describe("EffectSmol timers on the injected clock", () => {
@@ -82,13 +80,15 @@ describe("EffectSmol timers on the injected clock", () => {
 	it("Timeout cancels its clock timer when the operation completes first", async () => {
 		const Clock = CreateManualClock(0);
 
-		expect(await Timeout(
-			Promise.resolve({ ok: true as const, value: 7 }),
+		expect(
+			await Timeout(
+				Promise.resolve({ ok: true as const, value: 7 }),
 
-			100,
+				100,
 
-			Clock,
-		)).toEqual({ ok: true, value: 7 });
+				Clock,
+			),
+		).toEqual({ ok: true, value: 7 });
 
 		expect(Clock.PendingTimers()).toBe(0);
 	});

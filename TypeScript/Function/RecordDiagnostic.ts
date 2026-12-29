@@ -52,7 +52,6 @@
  */
 
 import { SystemClock, type Clock } from "./Clock.js";
-
 import {
 	DiagnosticEventRegistry,
 	RenderDiagnosticMessage,
@@ -244,7 +243,7 @@ export const RenderDiagnosticJSON = (Record: DiagnosticRecord): string => {
 		Fields[Key] = Record.Fields[Key] as DiagnosticFieldValue;
 	}
 
-	return JSON.stringify(({
+	return JSON.stringify({
 		timestampMillis: Record.TimestampMillis,
 
 		severity: Record.Severity,
@@ -261,7 +260,7 @@ export const RenderDiagnosticJSON = (Record: DiagnosticRecord): string => {
 			: { requestID: Record.RequestID }),
 
 		fields: Fields,
-	} satisfies DiagnosticJSONPayload));
+	} satisfies DiagnosticJSONPayload);
 };
 
 /** Render one record as a human-readable `[SEVERITY] code "message" ...` line. */
@@ -349,11 +348,12 @@ const RecordDiagnostic = (
 
 	Correlation?: DiagnosticCorrelation,
 ): DiagnosticRecord => {
-	const Severity: DiagnosticSeverity = (
-		DiagnosticEventRegistry as Readonly<
-			Record<string, DiagnosticEventDefinition>
-		>
-	)[Code]?.Severity ?? "info";
+	const Severity: DiagnosticSeverity =
+		(
+			DiagnosticEventRegistry as Readonly<
+				Record<string, DiagnosticEventDefinition>
+			>
+		)[Code]?.Severity ?? "info";
 
 	const Merged = NormalizeCorrelation(Store.Correlation, Correlation);
 

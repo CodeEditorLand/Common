@@ -5,7 +5,6 @@
  */
 
 import type ServiceFactory from "../Type/ServiceFactory.js";
-
 import type ServiceToken from "../Type/ServiceToken.js";
 
 /** One token, factory, and declared dependencies; the container does not consume it itself. */

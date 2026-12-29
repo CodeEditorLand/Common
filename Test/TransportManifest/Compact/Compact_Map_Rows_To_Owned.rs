@@ -1,35 +1,49 @@
 //! # Common::Test::TransportManifest::Compact::Compact_Map_Rows_To_Owned: Compact rows map to the owned rows.
 
-/// Compact entry and channel rows map to the same owned rows as the constructors.
+/// Compact entry and channel rows map to the same owned rows as the
+/// constructors.
 #[test]
 fn Fn() {
 	let EntryRow = CompactEntry {
-		ID: "IPC/example:request",
-		Kind: Kind::ChannelCall,
-		Direction: Direction::ClientToHost,
-		Wire: Wire::TauriIPC,
-		Shape: Some(CompactShape {
-			Name: "ExampleShape",
-			SchemaID: "ExampleSchema",
-			Source: ShapeSource::Water,
+		ID:"IPC/example:request",
+
+		Kind:Kind::ChannelCall,
+
+		Direction:Direction::ClientToHost,
+
+		Wire:Wire::TauriIPC,
+
+		Shape:Some(CompactShape {
+			Name:"ExampleShape",
+			SchemaID:"ExampleSchema",
+			Source:ShapeSource::Water,
 		}),
-		Proxy: Some(CompactProxy {
-			ID: "MainThreadExample",
-			Interface: "MainThreadExampleShape",
+
+		Proxy:Some(CompactProxy {
+			ID:"MainThreadExample",
+			Interface:"MainThreadExampleShape",
 		}),
-		Handler: CompactHandler {
-			Wire: "example:request",
-			Module: "Example::Module",
-			Function: "Fn",
+
+		Handler:CompactHandler {
+			Wire:"example:request",
+
+			Module:"Example::Module",
+
+			Function:"Fn",
 		},
-		EffectClaim: Some(CompactEffectClaim {
-			Domain: "Example",
-			Method: "request",
+
+		EffectClaim:Some(CompactEffectClaim {
+			Domain:"Example",
+			Method:"request",
 		}),
-		ChannelID: Some("IPC/example"),
-		Priority: Priority::High,
-		Owner: Plane::Tauri,
-		Transports: &[Wire::TauriIPC, Wire::gRPCWeb],
+
+		ChannelID:Some("IPC/example"),
+
+		Priority:Priority::High,
+
+		Owner:Plane::Tauri,
+
+		Transports:&[Wire::TauriIPC, Wire::gRPCWeb],
 	};
 
 	let Entries = Build::Entries::Fn(&[EntryRow]);
@@ -77,22 +91,35 @@ fn Fn() {
 	assert_eq!(Owned.Transports, vec![Wire::TauriIPC, Wire::gRPCWeb]);
 
 	let EmptyRow = CompactEntry {
-		ID: "Handler/example",
-		Kind: Kind::Request,
-		Direction: Direction::ClientToHost,
-		Wire: Wire::TauriIPC,
-		Shape: None,
-		Proxy: None,
-		Handler: CompactHandler {
-			Wire: "example",
-			Module: "Example::Module",
-			Function: "Fn",
+		ID:"Handler/example",
+
+		Kind:Kind::Request,
+
+		Direction:Direction::ClientToHost,
+
+		Wire:Wire::TauriIPC,
+
+		Shape:None,
+
+		Proxy:None,
+
+		Handler:CompactHandler {
+			Wire:"example",
+
+			Module:"Example::Module",
+
+			Function:"Fn",
 		},
-		EffectClaim: None,
-		ChannelID: None,
-		Priority: Priority::Normal,
-		Owner: Plane::Tauri,
-		Transports: &[Wire::TauriIPC],
+
+		EffectClaim:None,
+
+		ChannelID:None,
+
+		Priority:Priority::Normal,
+
+		Owner:Plane::Tauri,
+
+		Transports:&[Wire::TauriIPC],
 	};
 
 	let EmptyEntries = Build::Entries::Fn(&[EmptyRow]);
@@ -106,14 +133,21 @@ fn Fn() {
 	assert_eq!(EmptyEntries[0].ChannelID, None);
 
 	let ChannelRow = CompactChannel {
-		ID: "IPC/example",
-		Wire: Wire::TauriIPC,
-		NumericID: 0,
-		Kind: ChannelKind::Call,
-		Methods: &["example:request"],
-		Events: &[],
-		Proxy: None,
-		Handler: None,
+		ID:"IPC/example",
+
+		Wire:Wire::TauriIPC,
+
+		NumericID:0,
+
+		Kind:ChannelKind::Call,
+
+		Methods:&["example:request"],
+
+		Events:&[],
+
+		Proxy:None,
+
+		Handler:None,
 	};
 
 	let Channels = Build::Channels::Fn(&[ChannelRow]);

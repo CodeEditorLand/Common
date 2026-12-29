@@ -27,7 +27,6 @@ import {
 	RenderDiagnosticMessage,
 	RenderMessageCatalog,
 } from "../TypeScript/Function/DiagnosticRegistry.js";
-
 import {
 	BuildErrorMessageCatalog,
 	ErrorNLSKey,

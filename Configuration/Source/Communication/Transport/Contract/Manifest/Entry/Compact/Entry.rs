@@ -5,7 +5,6 @@
 /// `&'static` transports slice.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Struct {
-
 	/// Stable row id.
 	pub ID:&'static str,
 
@@ -43,8 +42,8 @@ pub struct Struct {
 	pub Transports:&'static [Wire::Enum],
 }
 
-use super::super::Vocabulary::{Direction, Kind, Plane, Wire};
-
-use super::Reference::{EffectClaim, Handler, Proxy, Shape};
-
+use super::{
+	super::Vocabulary::{Direction, Kind, Plane, Wire},
+	Reference::{EffectClaim, Handler, Proxy, Shape},
+};
 use crate::IPC::Channel::Priority;

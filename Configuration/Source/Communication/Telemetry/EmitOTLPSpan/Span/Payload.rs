@@ -35,7 +35,6 @@ pub(super) fn Fn(
 
 	let ServiceName = format!("land-editor-{}", Tier);
 
-
 	let mut ResourceAttributes:Vec<serde_json::Value> =
 		vec![serde_json::json!({
 			"key": "service.name",

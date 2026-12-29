@@ -90,7 +90,6 @@ pub fn Table(Rows:&[Row]) -> Result<(), Error> {
 
 				let mut Characters = Prefix.chars();
 
-
 				if !(match Characters.next() {
 					Some(First) if First.is_ascii_alphabetic() => {
 						Characters.all(|Character| {
@@ -165,7 +164,6 @@ pub fn AuthorityPath(Row:&Row, Authority:&str, Path:&str) -> Result<(), Error> {
 
 		_ => {},
 	}
-
 
 	if !(match Row.Path {
 		PathRule::Any => true,

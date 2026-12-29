@@ -42,7 +42,6 @@ where
 				continue;
 			}
 
-
 			return Ok(Trimmed
 				.parse::<u16>()
 				.ok()

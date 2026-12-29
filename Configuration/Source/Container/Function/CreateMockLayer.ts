@@ -5,7 +5,6 @@
  */
 
 import type Layer from "../Interface/Layer.js";
-
 import type ServiceToken from "../Type/ServiceToken.js";
 
 /** Creates a `Layer<T>` whose factory always returns `mock` with no dependencies. */

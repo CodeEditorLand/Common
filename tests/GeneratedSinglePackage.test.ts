@@ -24,11 +24,8 @@
  */
 
 import { createHash } from "node:crypto";
-
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
-
 import { dirname, join, relative, resolve } from "node:path";
-
 import { fileURLToPath } from "node:url";
 
 import { describe, expect, it } from "vitest";
@@ -81,14 +78,14 @@ function Relative(At: string): string {
 describe("generated single package", () => {
 	it("contains no byte-identical mirror of a Common generated artifact in another Element", () => {
 		const CommonArtifacts = ((): string[] => {
-	const Out: string[] = [];
+			const Out: string[] = [];
 
-	for (const Root of CommonGeneratedRoots) {
-		if (existsSync(Root)) Walk(Root, Out);
-	}
+			for (const Root of CommonGeneratedRoots) {
+				if (existsSync(Root)) Walk(Root, Out);
+			}
 
-	return Out;
-})().map((At) => ({
+			return Out;
+		})().map((At) => ({
 			At,
 
 			Hash: Sha256(At),
@@ -113,18 +110,20 @@ describe("generated single package", () => {
 		const Mirrors: string[] = [];
 
 		for (const Candidate of ((): string[] => {
-	const Out: string[] = [];
+			const Out: string[] = [];
 
-	for (const Entry of readdirSync(ElementRoot, { withFileTypes: true })) {
-		if (!Entry.isDirectory() || Entry.name === "Common") continue;
+			for (const Entry of readdirSync(ElementRoot, {
+				withFileTypes: true,
+			})) {
+				if (!Entry.isDirectory() || Entry.name === "Common") continue;
 
-		if (SkippedDirectories.has(Entry.name)) continue;
+				if (SkippedDirectories.has(Entry.name)) continue;
 
-		Walk(join(ElementRoot, Entry.name), Out);
-	}
+				Walk(join(ElementRoot, Entry.name), Out);
+			}
 
-	return Out;
-})()) {
+			return Out;
+		})()) {
 			if (!Sizes.has(statSync(Candidate).size)) continue;
 
 			const Owners = ByHash.get(Sha256(Candidate));

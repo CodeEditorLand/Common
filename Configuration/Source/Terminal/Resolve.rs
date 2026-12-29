@@ -97,7 +97,6 @@ pub fn ResolveNamedShell(
 
 	Name:&str,
 ) -> Option<String> {
-
 	if let Some(Row) = super::Table::ShellOfAlias(&Name.trim().to_lowercase()) {
 		if let Some(EnvKey) = Row.EnvironmentFirst {
 			if let Some(Value) = Probe.Environment(EnvKey) {

@@ -75,8 +75,12 @@ impl Entry {
 			));
 		}
 
-
-		Ok(Entry { Vocabulary, Member, Identifier, Ordinal: Unsigned(Row, "Ordinal")? })
+		Ok(Entry {
+			Vocabulary,
+			Member,
+			Identifier,
+			Ordinal:Unsigned(Row, "Ordinal")?,
+		})
 	}
 
 	/// Project every typed derived row into an identifier entry.

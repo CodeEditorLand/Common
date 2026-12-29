@@ -18,9 +18,7 @@
  */
 
 import { readFileSync } from "node:fs";
-
 import { dirname, join, resolve } from "node:path";
-
 import { fileURLToPath } from "node:url";
 
 import { describe, expect, it } from "vitest";
@@ -75,8 +73,10 @@ describe("generated context-key catalog", () => {
 
 		expect(Rust).toContain("pub fn Contains(ID:&str) -> bool");
 
-		expect([...Rust.matchAll(/^\t"((?:[^"\\]|\\.)*)",$/gm)].map(
-			(Each) => JSON.parse(`"${Each[1]}"`),
-		)).toEqual([...ContextKeys]);
+		expect(
+			[...Rust.matchAll(/^\t"((?:[^"\\]|\\.)*)",$/gm)].map((Each) =>
+				JSON.parse(`"${Each[1]}"`),
+			),
+		).toEqual([...ContextKeys]);
 	});
 });

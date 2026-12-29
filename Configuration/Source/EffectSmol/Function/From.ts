@@ -4,11 +4,9 @@
  * @module Common/Configuration/EffectSmol/Function/From
  */
 
-import Fail from "./Fail.js";
-
-import Succeed from "./Succeed.js";
-
 import type Async from "../Type/Async.js";
+import Fail from "./Fail.js";
+import Succeed from "./Succeed.js";
 
 /** Runs `fn` and wraps its resolved value; a thrown error becomes `UnhandledError`. */
 export default async <T>(fn: () => Promise<T>): Async<T> => {

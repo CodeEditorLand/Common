@@ -3,7 +3,6 @@
 /// A compact borrowed reference to the payload shape of a manifest row.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Shape {
-
 	/// The shape name.
 	pub Name:&'static str,
 
@@ -17,7 +16,6 @@ pub struct Shape {
 /// A compact borrowed reference to one extension-host RPC proxy.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Proxy {
-
 	/// The proxy name.
 	pub ID:&'static str,
 
@@ -28,7 +26,6 @@ pub struct Proxy {
 /// A compact borrowed reference to one handler row.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Handler {
-
 	/// The wire name the handler is registered under.
 	pub Wire:&'static str,
 
@@ -42,7 +39,6 @@ pub struct Handler {
 /// A compact borrowed reference to one effect claim.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct EffectClaim {
-
 	/// The claim domain module name.
 	pub Domain:&'static str,
 

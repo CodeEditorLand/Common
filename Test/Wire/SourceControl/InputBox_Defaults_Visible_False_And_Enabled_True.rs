@@ -47,14 +47,16 @@ fn Fn() {
 
 	assert_eq!(Wire::Key::Fn(&JSON, "enabled"), serde_json::json!(true));
 
+	Wire::Absent::Fn(
+		&RoundTrip::JSON::Fn(&InputBox {
+			Value:"".to_string(),
 
-	Wire::Absent::Fn(&RoundTrip::JSON::Fn(&InputBox {
-		Value:"".to_string(),
+			Placeholder:None,
 
-		Placeholder:None,
+			Visible:false,
 
-		Visible:false,
-
-		Enabled:true,
-	}), "placeholder");
+			Enabled:true,
+		}),
+		"placeholder",
+	);
 }

@@ -24,6 +24,16 @@
 import { describe, expect, it } from "vitest";
 
 import {
+	DigestFNV1a32,
+	DigestFNV1a64,
+	DigestSHA256,
+	DigestSHA256Text,
+} from "../TypeScript/Function/Digest.js";
+import {
+	CancelCommand,
+	EmitCancel,
+} from "../TypeScript/Function/EmitCancel.js";
+import {
 	CreateCorrelationID,
 	CreateCorrelationIDMint,
 	CreateCounter,
@@ -48,18 +58,6 @@ import {
 	type RunID,
 	type SessionID,
 } from "../TypeScript/Function/Identity.js";
-
-import {
-	DigestFNV1a32,
-	DigestFNV1a64,
-	DigestSHA256,
-	DigestSHA256Text,
-} from "../TypeScript/Function/Digest.js";
-
-import {
-	CancelCommand,
-	EmitCancel,
-} from "../TypeScript/Function/EmitCancel.js";
 
 describe("Common typed identity", () => {
 	it("preserves text and refuses blank identifiers", () => {
@@ -284,15 +282,20 @@ describe("Common cancel envelope owner", () => {
 			Command: string;
 		}> = [];
 
-		EmitCancel(async (
-			Command: string,
+		EmitCancel(
+			async (
+				Command: string,
 
-			Args?: Record<string, unknown>,
-		): Promise<unknown> => {
-			Calls.push({ Args, Command });
+				Args?: Record<string, unknown>,
+			): Promise<unknown> => {
+				Calls.push({ Args, Command });
 
-			return undefined;
-		}, "sky", "sky-a1b2c3d4-7", "aborted");
+				return undefined;
+			},
+			"sky",
+			"sky-a1b2c3d4-7",
+			"aborted",
+		);
 
 		expect(Calls).toHaveLength(1);
 

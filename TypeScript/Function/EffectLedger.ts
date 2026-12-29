@@ -169,7 +169,10 @@ const StateKey = "__LAND_EFFECT_LEDGER__";
 
 /** Clip one identifier to the ledger text bound. */
 const Clip = (Value: unknown): string => {
-	return (typeof Value === "string" ? Value.trim() : "").slice(0, EffectLedgerTextLimit);
+	return (typeof Value === "string" ? Value.trim() : "").slice(
+		0,
+		EffectLedgerTextLimit,
+	);
 };
 
 /** Normalize one correlation/target identifier, falling back to `Fallback`. */
@@ -339,7 +342,7 @@ export const RecordEffect = (
 			State.evicted += 1;
 		}
 
-		State.entries.push(({
+		State.entries.push({
 			kind: Kind,
 
 			requestId: RequestID,
@@ -349,7 +352,7 @@ export const RecordEffect = (
 			id: Target,
 
 			count: Increment,
-		} satisfies EffectEntry));
+		} satisfies EffectEntry);
 	}
 
 	Mirror(
@@ -396,12 +399,17 @@ export const SnapshotEffectLedger = (): EffectLedgerSnapshot => {
 		).sort();
 
 		for (const RequestID of Requests) {
-			Counters.push({ count: State.entries
-				.filter(
-					(Entry) =>
-						Entry.kind === Kind && Entry.requestId === RequestID,
-				)
-				.reduce((Total, Entry) => Total + Entry.count, 0), kind: Kind, requestId: RequestID });
+			Counters.push({
+				count: State.entries
+					.filter(
+						(Entry) =>
+							Entry.kind === Kind &&
+							Entry.requestId === RequestID,
+					)
+					.reduce((Total, Entry) => Total + Entry.count, 0),
+				kind: Kind,
+				requestId: RequestID,
+			});
 		}
 	}
 
@@ -410,17 +418,17 @@ export const SnapshotEffectLedger = (): EffectLedgerSnapshot => {
 
 		counters: Counters,
 
-		duplicates: (State.entries
-		.filter((Entry) => Entry.count > 1)
-		.map((Entry) => ({
-			count: Entry.count,
+		duplicates: State.entries
+			.filter((Entry) => Entry.count > 1)
+			.map((Entry) => ({
+				count: Entry.count,
 
-			id: Entry.id,
+				id: Entry.id,
 
-			kind: Entry.kind,
+				kind: Entry.kind,
 
-			requestId: Entry.requestId,
-		})) satisfies EffectDuplicate[]),
+				requestId: Entry.requestId,
+			})) satisfies EffectDuplicate[],
 
 		entries: State.entries.map((Entry) => ({ ...Entry })),
 

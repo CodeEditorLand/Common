@@ -28,10 +28,6 @@
  *   inject `CreateManualClock` for deterministic timestamps.
  */
 
-import { SystemClock, type Clock } from "./Clock.js";
-
-import RecordDiagnostic, { DiagnosticEvent } from "./RecordDiagnostic.js";
-
 import {
 	TAURI_CANCEL_CORRELATION_FIELD,
 	TAURI_CANCEL_KIND,
@@ -41,6 +37,8 @@ import {
 	TAURI_CANCEL_TYPE_FIELD,
 	TAURI_RECEIVE_COMMAND,
 } from "../Generated/TransportPolicy.js";
+import { SystemClock, type Clock } from "./Clock.js";
+import RecordDiagnostic, { DiagnosticEvent } from "./RecordDiagnostic.js";
 
 /** Tauri invoke signature the envelope needs. */
 export type CancelInvoke = (

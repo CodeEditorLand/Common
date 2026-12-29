@@ -23,8 +23,8 @@ import { describe, expect, it } from "vitest";
 import {
 	GlobalProviderRegistrationBroker,
 	ProviderRegistrationBroker,
-	ProviderRegistrationRows,
 	ProviderRegistrationRowOf,
+	ProviderRegistrationRows,
 } from "../TypeScript/Generated/ProviderRegistration/ProviderRegistration.js";
 
 describe("ProviderRegistration", () => {

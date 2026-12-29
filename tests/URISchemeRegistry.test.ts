@@ -21,15 +21,12 @@
 
 import { describe, expect, it } from "vitest";
 
-import { Origin } from "../TypeScript/Function/Origin.js";
-
 import NormalizeURIKey from "../TypeScript/Function/NormalizeURIKey.js";
-
+import { Origin } from "../TypeScript/Function/Origin.js";
 import {
 	OriginMayUseURIScheme,
 	ResolveURIScheme,
 } from "../TypeScript/Function/URIScheme.js";
-
 import {
 	FindURISchemeRow,
 	IsExternalOpenScheme,
@@ -259,7 +256,10 @@ describe("generated URI-scheme registry", () => {
 
 describe("ResolveURIScheme adapter", () => {
 	it("resolves normalized keys and reports origin and authority/path validity", () => {
-		const ResolvedFile = ResolveURIScheme("file:///d%3A/Developer/work/a.ts", Origin.Wind);
+		const ResolvedFile = ResolveURIScheme(
+			"file:///d%3A/Developer/work/a.ts",
+			Origin.Wind,
+		);
 
 		expect(ResolvedFile?.Key).toBe(
 			NormalizeURIKey({
@@ -300,11 +300,13 @@ describe("ResolveURIScheme adapter", () => {
 
 		expect(ResolvedSky?.Valid).toBe(true);
 
-		expect(ResolveURIScheme(
-			"vscode-remote://ssh-remote+host/a",
+		expect(
+			ResolveURIScheme(
+				"vscode-remote://ssh-remote+host/a",
 
-			Origin.Wind,
-		)?.Valid).toBe(true);
+				Origin.Wind,
+			)?.Valid,
+		).toBe(true);
 
 		const ResolvedCustom = ResolveURIScheme(
 			"my-extension:/a/b",

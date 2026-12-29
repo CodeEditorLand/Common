@@ -209,11 +209,14 @@ export const CreateSystemClock = (): Clock => {
 
 			NextHandle += 1;
 
-			Intervals.set(Handle, Global.setInterval(
-				Callback,
+			Intervals.set(
+				Handle,
+				Global.setInterval(
+					Callback,
 
-				NormalizeDelay(IntervalMs),
-			));
+					NormalizeDelay(IntervalMs),
+				),
+			);
 
 			return Handle;
 		},
@@ -606,9 +609,15 @@ export const Retry = async <Value>(
 				return { Attempts: Attempt, Error, Kind: "Failed" };
 			}
 
-			if ((await Sleep(Clock, typeof Options.DelayMs === "function"
-					? Options.DelayMs(Attempt)
-					: Options.DelayMs, Options.Signal)) !== "Elapsed") {
+			if (
+				(await Sleep(
+					Clock,
+					typeof Options.DelayMs === "function"
+						? Options.DelayMs(Attempt)
+						: Options.DelayMs,
+					Options.Signal,
+				)) !== "Elapsed"
+			) {
 				return { Attempts: Attempt, Kind: "Cancelled" };
 			}
 		}
@@ -725,9 +734,11 @@ export const FormatLocalMillis = (
 
 	const Offset = Math.max(-1439, Math.min(1439, Raw));
 
-	return new Date(
-		NormalizeMillis(Millis) + Offset * 60_000,
-	).toISOString().slice(0, -1) + FormatOffset(Offset);
+	return (
+		new Date(NormalizeMillis(Millis) + Offset * 60_000)
+			.toISOString()
+			.slice(0, -1) + FormatOffset(Offset)
+	);
 };
 
 /** Host UTC offset in minutes at `Millis` (positive east of UTC). */

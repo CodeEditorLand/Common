@@ -29,25 +29,28 @@ pub fn Fn() -> (usize, Vec<String>) {
 
 	let mut Violations = Vec::new();
 
-	for Relative in { let Eliminated: [&str; 17] = [
-	"Contract/Chat/DTO/Resource/ChatResource.rs",
-	"Contract/Debug/DTO/Inspect/DebugThread.rs",
-	"Contract/Diagnostic/DTO/DiagnosticChangeEvent.rs",
-	"Services/Project/SourceControlManagement/DTO/Create.rs",
-	"Services/Project/SourceControlManagement/DTO/GroupUpdate.rs",
-	"Services/Project/SourceControlManagement/DTO/Provider.rs",
-	"Services/Project/SourceControlManagement/DTO/QuickDiff/QuickDiffState.rs",
-	"Services/Project/SourceControlManagement/DTO/Resource.rs",
-	"Services/Project/Workspace/DTO/FileEvent/FileRenamePair.rs",
-	"Services/Project/Workspace/DTO/Folder/WorkspaceFolder.rs",
-	"Services/Project/Workspace/DTO/Folder/WorkspaceFolderRef.rs",
-	"Services/Surface/UserInterface/DTO/Message.rs",
-	"Services/Surface/UserInterface/DTO/QuickPickItem.rs",
-	"Services/Surface/Window/DTO/Session/BrowserTab.rs",
-	"Services/Surface/Window/DTO/Session/InputBoxSession.rs",
-	"Services/Surface/Window/DTO/Session/QuickPickSession.rs",
-	"Workbench/LanguageFeature/Contract/DTO/Location.rs",
-]; Eliminated } {
+	for Relative in {
+		let Eliminated:[&str; 17] = [
+			"Contract/Chat/DTO/Resource/ChatResource.rs",
+			"Contract/Debug/DTO/Inspect/DebugThread.rs",
+			"Contract/Diagnostic/DTO/DiagnosticChangeEvent.rs",
+			"Services/Project/SourceControlManagement/DTO/Create.rs",
+			"Services/Project/SourceControlManagement/DTO/GroupUpdate.rs",
+			"Services/Project/SourceControlManagement/DTO/Provider.rs",
+			"Services/Project/SourceControlManagement/DTO/QuickDiff/QuickDiffState.rs",
+			"Services/Project/SourceControlManagement/DTO/Resource.rs",
+			"Services/Project/Workspace/DTO/FileEvent/FileRenamePair.rs",
+			"Services/Project/Workspace/DTO/Folder/WorkspaceFolder.rs",
+			"Services/Project/Workspace/DTO/Folder/WorkspaceFolderRef.rs",
+			"Services/Surface/UserInterface/DTO/Message.rs",
+			"Services/Surface/UserInterface/DTO/QuickPickItem.rs",
+			"Services/Surface/Window/DTO/Session/BrowserTab.rs",
+			"Services/Surface/Window/DTO/Session/InputBoxSession.rs",
+			"Services/Surface/Window/DTO/Session/QuickPickSession.rs",
+			"Workbench/LanguageFeature/Contract/DTO/Location.rs",
+		];
+		Eliminated
+	} {
 		let Full = Root.join(Relative);
 
 		let Text = std::fs::read_to_string(&Full)
@@ -84,11 +87,12 @@ pub fn Fn() -> (usize, Vec<String>) {
 					if let Some(Expected) = Camel(Name) {
 						Scanned += 1;
 
-
 						let Aliased = Pending.contains("alias = \"");
 
 						if !Pending
-							.contains(&format!("rename = \"{Expected}\"")) || !Aliased {
+							.contains(&format!("rename = \"{Expected}\""))
+							|| !Aliased
+						{
 							Violations.push(format!(
 								"{Relative}::{Name}: expected rename = \
 								 \"{Expected}\" and alias = \"...\"; attribute was \
@@ -119,13 +123,13 @@ fn Camel(Name:&str) -> Option<String> {
 			continue;
 		};
 
-
 		if !(Prefix.is_empty()
 			|| (Prefix
 				.chars()
 				.next()
 				.is_some_and(|First| First.is_ascii_uppercase())
-				&& Prefix.chars().all(|Each| Each.is_ascii_alphanumeric()))) {
+				&& Prefix.chars().all(|Each| Each.is_ascii_alphanumeric())))
+		{
 			return None;
 		}
 
@@ -153,6 +157,5 @@ fn Camel(Name:&str) -> Option<String> {
 
 	None
 }
-
 
 use std::path::Path;

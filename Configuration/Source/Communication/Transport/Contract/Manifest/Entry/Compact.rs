@@ -3,9 +3,9 @@
 //! ## Contract
 //!
 //! - `Entry::Struct` and `Channel::Struct` are the compact borrowed forms of
-//!   `Row::Entry::Struct` and `Row::Channel::Struct`: `&'static str` references,
-//!   Copy vocabulary enums and `&'static` slices for `Transports`, `Methods`
-//!   and `Events`.
+//!   `Row::Entry::Struct` and `Row::Channel::Struct`: `&'static str`
+//!   references, Copy vocabulary enums and `&'static` slices for `Transports`,
+//!   `Methods` and `Events`.
 //! - `Reference` owns the compact `&'static str` shape, proxy, handler and
 //!   effect-claim references.
 //! - `Build::Entries::Fn` and `Build::Channels::Fn` map one compact row at a

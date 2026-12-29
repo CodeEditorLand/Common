@@ -4,11 +4,9 @@
  * @module Common/Configuration/EffectSmol/Function/Abortable
  */
 
-import Fail from "./Fail.js";
-
 import type Async from "../Type/Async.js";
-
 import type AsyncErr from "../Type/AsyncErr.js";
+import Fail from "./Fail.js";
 
 /**
  * Settle with `Aborted` when `signal` fires.

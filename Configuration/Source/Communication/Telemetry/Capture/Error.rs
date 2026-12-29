@@ -21,9 +21,10 @@
 ///   `"parse_failure"`).
 /// * `Message` - A human-readable error description.
 pub fn Fn(Tag:&str, Message:&str) {
-
 	let _ = Capture::Event::Try_Fn(
-		&crate::Generated::TelemetrySchema::ErrorName(Client::TierStatic.get().map(|T| T.AsStr()).unwrap_or("common")),
+		&crate::Generated::TelemetrySchema::ErrorName(
+			Client::TierStatic.get().map(|T| T.AsStr()).unwrap_or("common"),
+		),
 		Some(vec![
 			(crate::Generated::TelemetrySchema::Keys::ErrorTag, Tag),
 			(crate::Generated::TelemetrySchema::Keys::ErrorMessage, Message),

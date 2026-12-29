@@ -25,6 +25,7 @@
 
 import { describe, expect, it } from "vitest";
 
+import { ObjectOwnershipRegistry } from "../TypeScript/Function/ObjectOwnershipRegistry.js";
 import {
 	AuditObjectOwnershipDomHandles,
 	ObjectOwnershipDomId,
@@ -34,8 +35,6 @@ import {
 	ParseObjectOwnershipDomId,
 	ValidateObjectOwnershipDomId,
 } from "../TypeScript/Generated/ObjectOwnership.js";
-
-import { ObjectOwnershipRegistry } from "../TypeScript/Function/ObjectOwnershipRegistry.js";
 
 describe("ObjectOwnership contract", () => {
 	it("carries eight unique family rows with unambiguous prefixes", () => {
@@ -105,15 +104,17 @@ describe("ObjectOwnershipRegistry", () => {
 	it("refuses duplicate registrations and counts them", () => {
 		const Ledger = new ObjectOwnershipRegistry();
 
-		expect(Ledger.Register(
-			"status-item",
+		expect(
+			Ledger.Register(
+				"status-item",
 
-			"entry-1",
+				"entry-1",
 
-			"extension:one",
+				"extension:one",
 
-			undefined,
-		).Ok).toBe(true);
+				undefined,
+			).Ok,
+		).toBe(true);
 
 		const Second = Ledger.Register(
 			"status-item",
@@ -155,57 +156,67 @@ describe("ObjectOwnershipRegistry", () => {
 			"first",
 		);
 
-		expect(Ledger.Upsert(
-			"command",
+		expect(
+			Ledger.Upsert(
+				"command",
 
-			"workbench.action.save",
+				"workbench.action.save",
 
-			"extension:one",
+				"extension:one",
 
-			"second",
-		).Ok).toBe(true);
+				"second",
+			).Ok,
+		).toBe(true);
 
 		expect(Ledger.Get("command", "workbench.action.save")?.Value).toBe(
 			"second",
 		);
 
-		expect(Ledger.Upsert(
-			"command",
+		expect(
+			Ledger.Upsert(
+				"command",
 
-			"workbench.action.save",
+				"workbench.action.save",
 
-			"extension:two",
+				"extension:two",
 
-			"third",
-		).Ok).toBe(false);
+				"third",
+			).Ok,
+		).toBe(false);
 
-		expect(Ledger.Update(
-			"command",
+		expect(
+			Ledger.Update(
+				"command",
 
-			"workbench.action.save",
+				"workbench.action.save",
 
-			"extension:two",
+				"extension:two",
 
-			"fourth",
-		).Ok).toBe(false);
+				"fourth",
+			).Ok,
+		).toBe(false);
 
-		expect(Ledger.Dispose(
-			"command",
+		expect(
+			Ledger.Dispose(
+				"command",
 
-			"workbench.action.save",
+				"workbench.action.save",
 
-			"extension:two",
-		).Ok).toBe(false);
+				"extension:two",
+			).Ok,
+		).toBe(false);
 
 		expect(Ledger.Len()).toBe(1);
 
-		expect(Ledger.Dispose(
-			"command",
+		expect(
+			Ledger.Dispose(
+				"command",
 
-			"workbench.action.save",
+				"workbench.action.save",
 
-			"extension:one",
-		).Ok).toBe(true);
+				"extension:one",
+			).Ok,
+		).toBe(true);
 
 		expect(Ledger.IsEmpty()).toBe(true);
 

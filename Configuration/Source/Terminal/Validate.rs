@@ -321,18 +321,18 @@ pub fn Table() -> Result<(), Error> {
 			));
 		}
 
+		if Each.Ps
+			!= (match Each.Protocol {
+				super::Osc::Protocol::FinalTerm => 133,
 
-		if Each.Ps != (match Each.Protocol {
-			super::Osc::Protocol::FinalTerm => 133,
+				super::Osc::Protocol::VSCode => 633,
 
-			super::Osc::Protocol::VSCode => 633,
+				super::Osc::Protocol::ITerm => 1337,
 
-			super::Osc::Protocol::ITerm => 1337,
+				super::Osc::Protocol::SetCwd => 7,
 
-			super::Osc::Protocol::SetCwd => 7,
-
-			super::Osc::Protocol::SetWindowsFriendlyCwd => 9,
-		}) {
+				super::Osc::Protocol::SetWindowsFriendlyCwd => 9,
+			}) {
 			return Err(Error::Invalid("Osc.Ps", Each.Symbol.to_string()));
 		}
 

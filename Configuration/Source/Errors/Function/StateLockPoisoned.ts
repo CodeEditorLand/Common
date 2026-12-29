@@ -4,9 +4,8 @@
  * @module Common/Configuration/Errors/Function/StateLockPoisoned
  */
 
-import MakeError from "./MakeError.js";
-
 import type StateLockPoisoned from "../Type/StateLockPoisoned.js";
+import MakeError from "./MakeError.js";
 
 /** Returns a `StateLockPoisoned` tagged error carrying the lock context. */
 export default (context: string): StateLockPoisoned =>

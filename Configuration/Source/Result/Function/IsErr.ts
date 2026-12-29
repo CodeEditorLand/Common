@@ -5,7 +5,6 @@
  */
 
 import type AsyncErr from "../../EffectSmol/Type/AsyncErr.js";
-
 import type AsyncOk from "../../EffectSmol/Type/AsyncOk.js";
 
 /** Narrows a result to `AsyncErr<E>` when `ok` is false. */

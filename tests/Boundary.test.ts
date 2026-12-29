@@ -110,7 +110,10 @@ describe("Boundary encode/decode", () => {
 		];
 
 		for (const Sample of Samples) {
-			expect(DecodeBoundaryJSON(EncodeBoundaryJSON(Sample))).toEqual({ Accept: true, Value: Sample });
+			expect(DecodeBoundaryJSON(EncodeBoundaryJSON(Sample))).toEqual({
+				Accept: true,
+				Value: Sample,
+			});
 		}
 	});
 
@@ -239,7 +242,11 @@ describe("Boundary encode/decode", () => {
 	});
 
 	it("rejects prototype-pollution keys at direct and nested levels and keeps Object.prototype clean", () => {
-		expect(DecodeBoundaryJSON('{"a":{"__proto__":{"polluted":true}},"constructor":1}')).toMatchObject({
+		expect(
+			DecodeBoundaryJSON(
+				'{"a":{"__proto__":{"polluted":true}},"constructor":1}',
+			),
+		).toMatchObject({
 			Accept: false,
 			Diagnostic: { Code: "ForbiddenKey" },
 		});
@@ -452,11 +459,16 @@ describe("Boundary property and fuzz", () => {
 
 			const Cut = Math.floor(Next() * (Text.length + 1));
 
-			expect(typeof DecodeBoundaryJSON(Text.slice(0, Cut) +
-				Alphabet[Math.floor(Next() * Alphabet.length)]!, {
-				MaxDepth: 16,
-				MaxNodes: 200,
-			}).Accept).toBe("boolean");
+			expect(
+				typeof DecodeBoundaryJSON(
+					Text.slice(0, Cut) +
+						Alphabet[Math.floor(Next() * Alphabet.length)]!,
+					{
+						MaxDepth: 16,
+						MaxNodes: 200,
+					},
+				).Accept,
+			).toBe("boolean");
 		}
 	});
 });

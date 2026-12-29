@@ -3,46 +3,48 @@
 /// Build one owned manifest entry per compact row, in declaration order.
 pub fn Fn(Rows:&[super::super::Entry::Struct]) -> Vec<Entry> {
 	Rows.iter()
-		.map(|Row| Entry {
-			ID:String::from(Row.ID),
+		.map(|Row| {
+			Entry {
+				ID:String::from(Row.ID),
 
-			Kind:Row.Kind,
+				Kind:Row.Kind,
 
-			Direction:Row.Direction,
+				Direction:Row.Direction,
 
-			Wire:Row.Wire,
+				Wire:Row.Wire,
 
-			Shape:match Row.Shape {
-				Some(Shape) => {
-					ShapeRef::New(Shape.Name, Shape.SchemaID, Shape.Source)
+				Shape:match Row.Shape {
+					Some(Shape) => {
+						ShapeRef::New(Shape.Name, Shape.SchemaID, Shape.Source)
+					},
+
+					None => ShapeRef::None(),
 				},
 
-				None => ShapeRef::None(),
-			},
+				Proxy:Row
+					.Proxy
+					.map(|Proxy| ProxyRef::New(Proxy.ID, Proxy.Interface)),
 
-			Proxy:Row
-				.Proxy
-				.map(|Proxy| ProxyRef::New(Proxy.ID, Proxy.Interface)),
+				Handler:HandlerRef::New(
+					Row.Handler.Wire,
+					Row.Handler.Module,
+					Row.Handler.Function,
+				),
 
-			Handler:HandlerRef::New(
-				Row.Handler.Wire,
-				Row.Handler.Module,
-				Row.Handler.Function,
-			),
+				EffectClaim:Row.EffectClaim.map(|Claim| {
+					EffectClaimRef::New(Claim.Domain, Claim.Method)
+				}),
 
-			EffectClaim:Row.EffectClaim.map(|Claim| {
-				EffectClaimRef::New(Claim.Domain, Claim.Method)
-			}),
+				ChannelID:Row.ChannelID.map(|ID| ChannelID::New(ID)),
 
-			ChannelID:Row.ChannelID.map(|ID| ChannelID::New(ID)),
+				Cancellation:Cancellation::None(),
 
-			Cancellation:Cancellation::None(),
+				Priority:Row.Priority,
 
-			Priority:Row.Priority,
+				Owner:Row.Owner,
 
-			Owner:Row.Owner,
-
-			Transports:Row.Transports.to_vec(),
+				Transports:Row.Transports.to_vec(),
+			}
 		})
 		.collect()
 }

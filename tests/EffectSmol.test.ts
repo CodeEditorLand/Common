@@ -22,25 +22,15 @@
 import { describe, expect, it } from "vitest";
 
 import createContainer from "../Configuration/Source/Container/Function/CreateContainer.js";
-
 import createLayer from "../Configuration/Source/Container/Function/CreateLayer.js";
-
 import createMockLayer from "../Configuration/Source/Container/Function/CreateMockLayer.js";
-
 import createToken from "../Configuration/Source/Container/Function/CreateToken.js";
-
 import Async from "../Configuration/Source/EffectSmol/Value/Async.js";
-
 import createPubSub from "../Configuration/Source/PubSub/Function/CreatePubSub.js";
-
 import createRef from "../Configuration/Source/Ref/Function/CreateRef.js";
-
 import Err from "../Configuration/Source/Result/Function/Err.js";
-
 import isErr from "../Configuration/Source/Result/Function/IsErr.js";
-
 import isOk from "../Configuration/Source/Result/Function/IsOk.js";
-
 import Ok from "../Configuration/Source/Result/Function/Ok.js";
 
 // ──────────────────────────────────────────────

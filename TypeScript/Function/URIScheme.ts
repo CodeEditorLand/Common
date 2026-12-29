@@ -27,18 +27,15 @@
  *   validity check `Valid`.
  */
 
-import NormalizeURIKey, { NormalizeURIComponents } from "./NormalizeURIKey.js";
-
-import { Origin } from "./Origin.js";
-
 import {
 	FindURISchemeRow,
 	IsURISchemeSyntax,
 	URISchemeOriginAllows,
 	ValidateURISchemeAuthorityPath,
+	type URISchemeRow,
 } from "../Generated/URISchemeRegistry.js";
-
-import type { URISchemeRow } from "../Generated/URISchemeRegistry.js";
+import NormalizeURIKey, { NormalizeURIComponents } from "./NormalizeURIKey.js";
+import { Origin } from "./Origin.js";
 
 /** One URI resolved against the generated scheme registry. */
 export interface ResolvedURIScheme {

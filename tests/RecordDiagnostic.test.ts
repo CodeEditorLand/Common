@@ -19,9 +19,7 @@
  */
 
 import { readFileSync } from "node:fs";
-
 import { dirname, resolve } from "node:path";
-
 import { fileURLToPath } from "node:url";
 
 import { beforeEach, describe, expect, it } from "vitest";
@@ -322,20 +320,14 @@ describe("RecordDiagnostic", () => {
 			"delivery failed",
 		);
 
-		expect(Object.keys(JSON.parse(RenderDiagnosticJSON(Record)) as Record<
-			string,
-			unknown
-		>)).toEqual([
-			"timestampMillis",
-
-			"severity",
-
-			"code",
-
-			"message",
-
-			"fields",
-		]);
+		expect(
+			Object.keys(
+				JSON.parse(RenderDiagnosticJSON(Record)) as Record<
+					string,
+					unknown
+				>,
+			),
+		).toEqual(["timestampMillis", "severity", "code", "message", "fields"]);
 
 		expect(RenderDiagnosticText(Record)).toBe(
 			'[WARN] sky.bridge.diagnostic-delivery-failed "delivery failed"',
@@ -423,11 +415,13 @@ describe("RecordDiagnostic", () => {
 			}),
 		).toThrow("boom");
 
-		expect(RecordDiagnostic(
-			DiagnosticEvent.MistInvokeDisconnected,
+		expect(
+			RecordDiagnostic(
+				DiagnosticEvent.MistInvokeDisconnected,
 
-			"after throw",
-		)).not.toHaveProperty("SessionID");
+				"after throw",
+			),
+		).not.toHaveProperty("SessionID");
 	});
 
 	it("bounds distinct counters and recent events", () => {

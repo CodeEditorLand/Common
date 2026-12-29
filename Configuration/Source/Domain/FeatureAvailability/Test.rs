@@ -171,14 +171,17 @@ fn a_disabled_feature_reports_unavailable() {
 fn a_declared_unavailable_feature_stays_unavailable() {
 	let Compiled = CompiledFrom(&[]);
 
-
-	assert_eq!(Resolve::Fn(
-		Availability::Unavailable,
-		true,
-		"ReactorIPC",
-		"",
-		&Compiled,
-	).State, Availability::Unavailable);
+	assert_eq!(
+		Resolve::Fn(
+			Availability::Unavailable,
+			true,
+			"ReactorIPC",
+			"",
+			&Compiled,
+		)
+		.State,
+		Availability::Unavailable
+	);
 }
 
 #[test]

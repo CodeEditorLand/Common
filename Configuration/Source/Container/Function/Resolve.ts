@@ -4,13 +4,10 @@
  * @module Common/Configuration/Container/Function/Resolve
  */
 
-import IsThenable from "./IsThenable.js";
-
-import type Entry from "../Type/Entry.js";
-
-import type ServiceToken from "../Type/ServiceToken.js";
-
 import type ServiceContainer from "../Interface/ServiceContainer.js";
+import type Entry from "../Type/Entry.js";
+import type ServiceToken from "../Type/ServiceToken.js";
+import IsThenable from "./IsThenable.js";
 
 /**
  * Resolve one token through a registry.

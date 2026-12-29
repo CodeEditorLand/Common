@@ -76,11 +76,10 @@ export const DigestSHA256 = async (Bytes: Uint8Array): Promise<string> => {
 		throw new Error("DigestSHA256 requires Web Crypto subtle");
 	}
 
-	return Array.from(new Uint8Array(
-		await Subtle.digest("SHA-256", new Uint8Array(Bytes)),
-	), (Byte) => Byte.toString(16).padStart(2, "0")).join(
-		"",
-	);
+	return Array.from(
+		new Uint8Array(await Subtle.digest("SHA-256", new Uint8Array(Bytes))),
+		(Byte) => Byte.toString(16).padStart(2, "0"),
+	).join("");
 };
 
 /** Lowercase 64-character SHA-256 hex digest of the UTF-8 encoding of `Text`. */

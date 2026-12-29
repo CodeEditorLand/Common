@@ -4,13 +4,10 @@
  * @module Common/Configuration/EffectSmol/Function/Map
  */
 
-import Succeed from "./Succeed.js";
-
 import type Async from "../Type/Async.js";
-
 import type AsyncErr from "../Type/AsyncErr.js";
-
 import type AsyncOk from "../Type/AsyncOk.js";
+import Succeed from "./Succeed.js";
 
 /** Transforms an ok value with `fn`; an error passes through unchanged. */
 export default async <T, U, E extends string>(
