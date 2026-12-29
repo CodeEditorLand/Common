@@ -16,6 +16,7 @@
  */
 
 import type Interface from "../Interface/Access.js";
+
 import type Data from "../Interface/Data.js";
 
 /** Returns the decrypted `View` property, or `undefined` when any step fails. */

@@ -26,6 +26,7 @@
 import { describe, expect, it } from "vitest";
 
 import { ObjectOwnershipRegistry } from "../TypeScript/Function/ObjectOwnershipRegistry.js";
+
 import {
 	AuditObjectOwnershipDomHandles,
 	ObjectOwnershipDomId,

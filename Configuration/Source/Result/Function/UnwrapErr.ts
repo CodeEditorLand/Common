@@ -5,6 +5,7 @@
  */
 
 import type AsyncErr from "../../EffectSmol/Type/AsyncErr.js";
+
 import type AsyncOk from "../../EffectSmol/Type/AsyncOk.js";
 
 /** Returns the error `{ type, cause? }`; throws an `Error` when the result is `Ok`. */

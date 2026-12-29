@@ -5,6 +5,7 @@
  */
 
 import type AsyncErr from "./AsyncErr.js";
+
 import type AsyncOk from "./AsyncOk.js";
 
 /** Promise of an `AsyncOk<T>` or `AsyncErr<E>`; failures are values. */

@@ -5,8 +5,11 @@
  */
 
 import type ServiceContainer from "../Interface/ServiceContainer.js";
+
 import type Entry from "../Type/Entry.js";
+
 import type ServiceToken from "../Type/ServiceToken.js";
+
 import IsThenable from "./IsThenable.js";
 
 /**

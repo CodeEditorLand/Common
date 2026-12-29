@@ -5,7 +5,9 @@
  */
 
 import type Async from "../Type/Async.js";
+
 import Fail from "./Fail.js";
+
 import Succeed from "./Succeed.js";
 
 /** Runs `fn` synchronously and wraps its value; a thrown error becomes `UnhandledError`. */

@@ -19,6 +19,7 @@
 import { describe, expect, it } from "vitest";
 
 import { CreateManualClock } from "../TypeScript/Function/Clock.js";
+
 import { CreateScope } from "../TypeScript/Function/Scope.js";
 
 describe("cancellation scope tree", () => {

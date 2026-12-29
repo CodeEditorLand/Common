@@ -22,11 +22,14 @@
 import { describe, expect, it } from "vitest";
 
 import NormalizeURIKey from "../TypeScript/Function/NormalizeURIKey.js";
+
 import { Origin } from "../TypeScript/Function/Origin.js";
+
 import {
 	OriginMayUseURIScheme,
 	ResolveURIScheme,
 } from "../TypeScript/Function/URIScheme.js";
+
 import {
 	FindURISchemeRow,
 	IsExternalOpenScheme,

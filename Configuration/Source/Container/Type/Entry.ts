@@ -5,6 +5,7 @@
  */
 
 import type ServiceFactory from "./ServiceFactory.js";
+
 import type ServiceToken from "./ServiceToken.js";
 
 /** One registered service. */

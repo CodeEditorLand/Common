@@ -5,8 +5,11 @@
  */
 
 import NotFound from "../Function/NotFound.js";
+
 import StateLockPoisoned from "../Function/StateLockPoisoned.js";
+
 import Timeout from "../Function/Timeout.js";
+
 import Unhandled from "../Function/Unhandled.js";
 
 /** Factories for the common tagged error variants. */

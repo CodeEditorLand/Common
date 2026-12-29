@@ -34,14 +34,17 @@ import {
 	Sleep,
 	WithTimeout,
 } from "../TypeScript/Function/Clock.js";
+
 import {
 	CreateReadinessGate,
 	WaitForReadiness,
 } from "../TypeScript/Function/CoordinateReadiness.js";
+
 import {
 	CancelCommand,
 	EmitCancel,
 } from "../TypeScript/Function/EmitCancel.js";
+
 import RecordDiagnostic, {
 	DiagnosticEvent,
 	ReadDiagnostic,
@@ -630,8 +633,7 @@ describe("dependency-injected readiness and diagnostics", () => {
 		const Clock = CreateManualClock(1_234);
 
 		let Captured:
-			| { Command: string; Args?: Record<string, any> }
-			| undefined;
+			{ Command: string; Args?: Record<string, any> } | undefined;
 
 		const Invoke = (Command: string, Args?: Record<string, unknown>) => {
 			Captured = { Args: Args as Record<string, any>, Command };

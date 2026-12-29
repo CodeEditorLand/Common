@@ -5,6 +5,7 @@
  */
 
 import type TimeoutError from "../Type/TimeoutError.js";
+
 import MakeError from "./MakeError.js";
 
 /** Returns a `Timeout` tagged error carrying the duration in milliseconds. */

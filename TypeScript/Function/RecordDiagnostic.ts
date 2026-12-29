@@ -52,6 +52,7 @@
  */
 
 import { SystemClock, type Clock } from "./Clock.js";
+
 import {
 	DiagnosticEventRegistry,
 	RenderDiagnosticMessage,

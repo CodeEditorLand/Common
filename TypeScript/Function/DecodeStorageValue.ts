@@ -23,8 +23,7 @@
  */
 
 export type StorageValue =
-	| { Kind: "JSON"; Value: unknown }
-	| { Kind: "RawText"; Text: string };
+	{ Kind: "JSON"; Value: unknown } | { Kind: "RawText"; Text: string };
 
 /** Decodes raw storage state text (or an already-decoded value) into a typed result. */
 export default (Raw: unknown): StorageValue => {

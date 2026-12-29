@@ -29,6 +29,7 @@ import {
 	ObjectOwnershipRowOf,
 	type ObjectOwnershipFamily,
 } from "../Generated/ObjectOwnership.js";
+
 import { ErrorCode } from "./ErrorTaxonomy.js";
 
 /** One registered object. */

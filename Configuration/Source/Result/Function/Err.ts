@@ -5,6 +5,7 @@
  */
 
 import Fail from "../../EffectSmol/Function/Fail.js";
+
 import type AsyncErr from "../../EffectSmol/Type/AsyncErr.js";
 
 /** Returns an `AsyncErr<E>` with `ok: false` and `error: { type, cause? }`. */

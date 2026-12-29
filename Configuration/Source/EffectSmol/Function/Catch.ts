@@ -5,6 +5,7 @@
  */
 
 import type Async from "../Type/Async.js";
+
 import type AsyncOk from "../Type/AsyncOk.js";
 
 /** Calls `fn` with the error when `a` failed; an ok value passes through unchanged. */
