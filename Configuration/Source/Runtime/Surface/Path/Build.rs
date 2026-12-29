@@ -4,18 +4,18 @@
 pub mod SourceFile;
 
 /// Mountain's generated file for `Surface`:
-/// `Configuration/Generated/Water/<Surface>.rs`.
+/// `Configuration/Generated/Surface/<Surface>.rs`.
 pub mod GeneratedFile;
 
 /// Mountain's override file for `Surface`:
-/// `Configuration/Override/Water/<Surface>.rs`.
+/// `Configuration/Override/Surface/<Surface>.rs`.
 pub mod OverrideFile;
 
 /// Rest-generated table file: `Configuration/Generated/Rest/<Table>.rs`.
 pub mod RestFile;
 
 /// Generated file for `Element` under its Water root:
-/// `Configuration/Generated/Water/<Surface>.rs` for Mountain and
+/// `Configuration/Generated/Surface/<Surface>.rs` for Mountain and
 /// `Configuration/Generated/<Surface>.rs` for Cocoon/Vine.
 pub mod ElementGeneratedFile;
 

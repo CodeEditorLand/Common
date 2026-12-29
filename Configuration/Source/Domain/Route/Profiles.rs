@@ -5,9 +5,8 @@
 /// The one authored table: Mountain's route lookups import it directly, Vine's
 /// `Route::Table::Profiles` and Water's
 /// `Policy::Surface::RouteRecord::Constants::Profiles` re-export it; Maintain's
-/// `Build::Resolution::Route::Parse` reads this file. Mountain's
-/// `Test/RouteGenerated.rs` proves the rows equal Water's generated
-/// `Kind: "Profile"` rows in `Generated::Index::Route::ROUTES`.
+/// `Build::Resolution::Route::Parse` and `Derive::Implementation` read it
+/// directly.
 pub const Const:[(&str, &str); 39] = [
 	// Existing profiles.
 	("bundler-preparation", "Bundled"),

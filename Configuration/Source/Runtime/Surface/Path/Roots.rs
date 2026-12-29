@@ -10,15 +10,15 @@ pub mod SourceRoot;
 pub mod GeneratedRoot;
 
 /// Mountain's Water-generated tile tree.
-pub mod WaterGeneratedRoot;
+pub mod SurfaceGeneratedRoot;
 
 /// Mountain's authored override tree.
-pub mod WaterOverrideRoot;
+pub mod SurfaceOverrideRoot;
 
 /// Build-generated Rest table tree.
 pub mod RestGeneratedRoot;
 
 /// The generated root for `Element`: Mountain uses
-/// `Roots::WaterGeneratedRoot::Const`, Cocoon/Vine use
+/// `Roots::SurfaceGeneratedRoot::Const`, Cocoon/Vine use
 /// `Roots::GeneratedRoot::Const`.
 pub mod ElementGeneratedRoot;

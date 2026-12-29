@@ -9,11 +9,11 @@ fn Fn() {
 	assert_eq!(Roots::GeneratedRoot::Const, "Configuration/Generated");
 
 	assert_eq!(
-		Roots::WaterGeneratedRoot::Const,
-		"Configuration/Generated/Water"
+		Roots::SurfaceGeneratedRoot::Const,
+		"Configuration/Generated/Surface"
 	);
 
-	assert_eq!(Roots::WaterOverrideRoot::Const, "Configuration/Override/Water");
+	assert_eq!(Roots::SurfaceOverrideRoot::Const, "Configuration/Override/Surface");
 
 	assert_eq!(Roots::RestGeneratedRoot::Const, "Configuration/Generated/Rest");
 }

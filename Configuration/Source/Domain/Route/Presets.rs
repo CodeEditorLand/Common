@@ -4,9 +4,8 @@
 ///
 /// The one authored table: Mountain's route lookups and Water's
 /// `Policy::Surface::RouteRecord::Constants::Presets` import it directly;
-/// Maintain's `Build::Resolution::Route::Parse` reads this file. Mountain's
-/// `Test/RouteGenerated.rs` pins each preset's dimensions against Water's
-/// generated rows.
+/// Maintain's `Build::Resolution::Route::Parse` and `Derive::Implementation`
+/// read it directly.
 pub const Const:[(&str, &str, &str, &str, &str, &str); 23] = [
 	(
 		"Bundled",

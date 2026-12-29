@@ -25,7 +25,7 @@
 //! ## Limits
 //!
 //! - No generator or Codegen lives here: Maintain derives manifest rows from
-//!   Rest/Water/Common facts and emits the tables; this module owns the schema
+//!   Rest and Common facts and emits the tables; this module owns the schema
 //!   and its static checks only.
 //! - A manifest row is a declaration; nothing here dispatches, emits, encodes
 //!   or selects a transport at run time.

@@ -11,12 +11,12 @@ fn Fn() {
 
 	assert_eq!(
 		PathBuild::GeneratedFile::Fn(Surface),
-		"Configuration/Generated/Water/VSCodeAPI/workspace/openTextDocument.rs"
+		"Configuration/Generated/Surface/VSCodeAPI/workspace/openTextDocument.rs"
 	);
 
 	assert_eq!(
 		PathBuild::OverrideFile::Fn(Surface),
-		"Configuration/Override/Water/VSCodeAPI/workspace/openTextDocument.rs"
+		"Configuration/Override/Surface/VSCodeAPI/workspace/openTextDocument.rs"
 	);
 
 	assert_eq!(
@@ -26,7 +26,7 @@ fn Fn() {
 
 	assert_eq!(
 		PathBuild::ElementGeneratedFile::Fn("Mountain", "Surfaces"),
-		"Configuration/Generated/Water/Surfaces.rs"
+		"Configuration/Generated/Surface/Surfaces.rs"
 	);
 
 	assert_eq!(

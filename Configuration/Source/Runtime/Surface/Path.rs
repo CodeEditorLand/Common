@@ -5,9 +5,9 @@
 //! - Constants: `Roots::Root::Const` (`Configuration`),
 //!   `Roots::SourceRoot::Const` (`Configuration/Source`),
 //!   `Roots::GeneratedRoot::Const` (`Configuration/Generated`, the Cocoon/Vine
-//!   Water root), `Roots::WaterGeneratedRoot::Const`
-//!   (`Configuration/Generated/Water`), `Roots::WaterOverrideRoot::Const`
-//!   (`Configuration/Override/Water`) and `Roots::RestGeneratedRoot::Const`
+//!   Water root), `Roots::SurfaceGeneratedRoot::Const`
+//!   (`Configuration/Generated/Surface`), `Roots::SurfaceOverrideRoot::Const`
+//!   (`Configuration/Override/Surface`) and `Roots::RestGeneratedRoot::Const`
 //!   (`Configuration/Generated/Rest`).
 //! - `Build::SourceFile::Fn(<Surface>)`, `Build::GeneratedFile::Fn(<Surface>)`,
 //!   `Build::OverrideFile::Fn(<Surface>)`, `Build::RestFile::Fn(<Table>)`,
@@ -23,10 +23,10 @@
 //! - `MUST` keep one spelling of every root, the `.rs` suffix and the
 //!   `<Element>/<Surface>` tile prefix.
 //! - Refuses paths outside the tree, paths without a `.rs` suffix, empty
-//!   surfaces, and `Build::Module::Fn`/`Matrix`/`ILanguageFeaturesService`
-//!   table files in the Generated, Override and Element-generated trees with
-//!   `None` (mechanism: `strip_*`/`match`); `Extract::FromTile::Fn` refuses an
-//!   id without the `<Element>/` prefix or with an empty surface (mechanism:
+//!   surfaces, and `Module`/`ILanguageFeaturesService` table files in the
+//!   Generated, Override and Element-generated trees with `None` (mechanism:
+//!   `strip_*`/`match`); `Extract::FromTile::Fn` refuses an id without the
+//!   `<Element>/` prefix or with an empty surface (mechanism:
 //!   `strip_prefix`/`then_some`).
 //!
 //! ## Limits

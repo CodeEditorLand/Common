@@ -17,9 +17,7 @@ pub(super) fn Fn<'a>(
 		return None;
 	}
 
-	if RefuseIndex
-		&& matches!(Surface, "Module" | "Matrix" | "ILanguageFeaturesService")
-	{
+	if RefuseIndex && matches!(Surface, "Module" | "ILanguageFeaturesService") {
 		return None;
 	}
 
@@ -29,6 +27,6 @@ pub(super) fn Fn<'a>(
 use crate::Surface::Path::Roots::{
 	RestGeneratedRoot::Const as RestGeneratedRoot,
 	SourceRoot::Const as SourceRoot,
-	WaterGeneratedRoot::Const as WaterGeneratedRoot,
-	WaterOverrideRoot::Const as WaterOverrideRoot,
+	SurfaceGeneratedRoot::Const as SurfaceGeneratedRoot,
+	SurfaceOverrideRoot::Const as SurfaceOverrideRoot,
 };

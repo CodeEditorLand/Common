@@ -6,8 +6,8 @@ pub enum Enum {
 	/// A Rest schema fact.
 	Rest,
 
-	/// A Water summary/MainContext shape.
-	Water,
+	/// A derived ExtHostRPC protocol shape.
+	Protocol,
 
 	/// A Common DTO or contract type.
 	Common,

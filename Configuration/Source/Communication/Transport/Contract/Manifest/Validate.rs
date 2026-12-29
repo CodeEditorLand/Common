@@ -27,7 +27,7 @@
 //! ## Limits
 //!
 //! - Checks declaration consistency only; it does not read generated tables,
-//!   Rest/Water facts or source files, and does not prove that a handler, proxy
+//!   Rest facts or source files, and does not prove that a handler, proxy
 //!   or effect claim exists in its owning table.
 //! - Identifiers are checked for emptiness and whitespace/control characters,
 //!   not for a per-kind grammar: a method may contain `$`, a wire may contain

@@ -30,7 +30,7 @@ fn Fn() {
 
 		Wire:&[Wire::TauriIPC, Wire::TauriIPC],
 
-		ShapeSource:&[ShapeSource::Water, ShapeSource::None],
+		ShapeSource:&[ShapeSource::Protocol, ShapeSource::None],
 
 		ShapeName:&[2, 0],
 
@@ -77,7 +77,7 @@ fn Fn() {
 
 	assert_eq!(
 		Owned.Shape,
-		ShapeRef::New("ExampleShape", "ExampleSchema", ShapeSource::Water)
+		ShapeRef::New("ExampleShape", "ExampleSchema", ShapeSource::Protocol)
 	);
 
 	assert_eq!(

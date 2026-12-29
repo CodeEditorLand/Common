@@ -9,7 +9,7 @@ fn Fn() {
 	assert!(ShapeRef::None().Validate().is_ok());
 
 	assert!(
-		ShapeRef::New("ConfigurationGet", "", ShapeSource::Water)
+		ShapeRef::New("ConfigurationGet", "", ShapeSource::Protocol)
 			.Validate()
 			.is_ok()
 	);
