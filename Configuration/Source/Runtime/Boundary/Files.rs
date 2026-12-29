@@ -2,11 +2,11 @@
 //!
 //! ## Contract
 //!
-//! - `Rust_Files::Fn(Directory, Out)`: appends every `*.rs` under `Directory` in sorted
-//!   path order.
-//! - `Named_Files::Fn(Directory, Names, Out)`: appends files under `Directory` whose file
-//!   name is one of `Names`, reporting `/`-normalised paths so a report row is
-//!   identical on every OS.
+//! - `Rust_Files::Fn(Directory, Out)`: appends every `*.rs` under `Directory`
+//!   in sorted path order.
+//! - `Named_Files::Fn(Directory, Names, Out)`: appends files under `Directory`
+//!   whose file name is one of `Names`, reporting `/`-normalised paths so a
+//!   report row is identical on every OS.
 //! - `Research_Files::Fn(Root, Out)`: appends research-named files
 //!   (`Keys.json`, `Keys.rs`) under `Root`'s `Configuration` and `Source`
 //!   trees, excluding product source modules and product-owned allowed paths.
