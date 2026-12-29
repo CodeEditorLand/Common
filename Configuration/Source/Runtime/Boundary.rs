@@ -9,14 +9,18 @@
 //! - `Rule::TokenExceptions::Const` / `Rule::TokenAllowed::Fn(File, Token)`:
 //!   product-owned writers that legitimately name one forbidden artifact:
 //!   Rest's `Configuration/Source/Schema.rs` owns the schema model and writes
-//!   `Schema.json` when Water calls it. The writer is allowed; product reads of
-//!   Water's ledger stay forbidden.
+//!   `Schema.json`, and Mountain's `Configuration/Source/Library.rs` includes
+//!   the Maintain FactKeys generated `Configuration/Generated/Fact/Keys.rs`
+//!   table. Only those pairs are allowed; every other reference stays
+//!   forbidden.
 //! - `Rule::ForbiddenDeps::Const`: research/driver crates a product Element
 //!   must never depend on (`Water`, `Schema`, `Policy`, `Extension`, `Harness`,
 //!   `Oracle`, `Shock`, `Coverage`, `Parity`, `Reverse`, `Flow`, `Addon`,
 //!   `Script`, `Compile`, `Keys`, `Research`, `Driver`).
 //! - `Scan::Scan_Text::Fn(Text) -> Vec<(usize, &'static str)>`: line-numbered
-//!   forbidden token hits in code lines; `//` comments are not facts.
+//!   forbidden token hits in code lines; `//` comments are not facts and a
+//!   token matches only as a whole file-name token (`StorageKeys.rs` is not
+//!   `Keys.rs`).
 //! - `Scan::Deps_Of::Fn(Manifest) -> Vec<String>`: forbidden dependency names
 //!   declared under `[dependencies]`, `[build-dependencies]` or
 //!   `[dev-dependencies]`, including target-specific tables, subtables and

@@ -24,6 +24,22 @@ macro_rules! Boundary_Helper_Tests {
 		}
 
 		#[test]
+		fn Scan_Text_Matches_Whole_Filename_Tokens() {
+			let Text = "let a = \"../Generated/Fact/Keys.rs\";\nlet b = \"StorageKeys.rs\";\nlet c = \"DebugOnceKeys.rs\";\nlet d = \"Keys.rs\";\nlet e = \"Research/Keys.json\";\n";
+
+			assert_eq!(
+				$Crate::Boundary::Scan::Scan_Text::Fn(Text),
+
+				vec![
+					(1, "Keys.rs"),
+					(4, "Keys.rs"),
+					(5, "Keys.json"),
+					(5, "Research/"),
+				]
+			);
+		}
+
+		#[test]
 		fn Deps_Of_Reports_Only_Forbidden_Product_Dependencies() {
 			let Manifest = concat!(
 				"[package]\nname = \"",

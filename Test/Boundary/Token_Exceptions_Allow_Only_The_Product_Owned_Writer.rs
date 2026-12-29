@@ -7,6 +7,16 @@ fn Fn() {
 		"Schema.json"
 	));
 
+	assert!(Common::Boundary::Token_Allowed(
+		"Configuration/Source/Library.rs",
+		"Keys.rs"
+	));
+
+	assert!(!Common::Boundary::Token_Allowed(
+		"Configuration/Source/Other.rs",
+		"Keys.rs"
+	));
+
 	assert!(!Common::Boundary::Token_Allowed(
 		"Configuration/Source/Fact/VSCodeSchema.rs",
 		"Schema.json"

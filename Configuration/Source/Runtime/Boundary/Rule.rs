@@ -7,9 +7,10 @@
 //!   `Schema.json`, `Dictionary.json`, `Protocol.json`, `Shortcuts.json`).
 //! - `TokenExceptions::Const` / `TokenAllowed::Fn(File, Token)`: product-owned
 //!   writers that legitimately name one forbidden artifact: Rest's
-//!   `Configuration/Source/Schema.rs` owns the schema model and writes
-//!   `Schema.json` when Water calls it. The writer is allowed; product reads of
-//!   Water's ledger stay forbidden.
+//!   `Configuration/Source/Schema.rs` owns the schema model, and Mountain's
+//!   `Configuration/Source/Library.rs` includes the Maintain FactKeys generated
+//!   `Configuration/Generated/Fact/Keys.rs` table. Only those pairs are
+//!   allowed; every other reference stays forbidden.
 //! - `ForbiddenDeps::Const`: research/driver crates a product Element must
 //!   never depend on (`Water`, `Schema`, `Policy`, `Extension`, `Harness`,
 //!   `Oracle`, `Shock`, `Coverage`, `Parity`, `Reverse`, `Flow`, `Addon`,
