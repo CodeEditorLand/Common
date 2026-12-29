@@ -31,9 +31,11 @@
 //!   channel policy row per wire in
 //!   `Configuration/Source/Workbench/IPC/Channel.rs`, then emits the generated
 //!   typed Rust and TypeScript projections
-//!   (`Configuration/Source/Generated/TransportPolicy.rs` and
-//!   `TypeScript/Generated/TransportPolicy.ts`) with `rerun-if-changed` on both
-//!   sources and write-if-changed so unchanged inputs stay cached.
+//!   (`Configuration/Source/Generated/TransportPolicy.rs`,
+//!   `TypeScript/Generated/TransportPolicy.ts` and the compact scalar-constant
+//!   module `TypeScript/Generated/TransportPolicy/Constants.ts` re-exported by
+//!   the main TypeScript projection) with `rerun-if-changed` on both sources and
+//!   write-if-changed so unchanged inputs stay cached.
 //! - Refuses an unreadable manifest or an identity capture failure (mechanism:
 //!   `Result` propagated with `?`).
 //!
@@ -215,6 +217,15 @@ fn EmitTransportPolicy() -> Result<(), Box<dyn std::error::Error>> {
 			Eliminated
 		},
 		&TransportPolicy::Render_TypeScript(&Wires),
+	)?;
+
+	EmitProjection(
+		{
+			let Eliminated:&str =
+				"TypeScript/Generated/TransportPolicy/Constants.ts";
+			Eliminated
+		},
+		&TransportPolicy::Render_TypeScript_Constants(),
 	)?;
 
 	Ok(())

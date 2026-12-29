@@ -1886,7 +1886,7 @@ pub fn Render_Rust(Wires:&[String]) -> String {
 pub fn Render_TypeScript(Wires:&[String]) -> String {
 	let mut Out = String::new();
 
-	Out.push_str("/**\n * # TransportPolicy: generated transport envelope, framing, correlation, cancellation, error, backpressure and coalescing policy\n *\n * Projected from `Common::Transport::Policy` and `Common::IPC::Channel` by Common's build script.\n * Consume through `@codeeditorland/common/Generated/TransportPolicy.js`. Do not edit by hand.\n *\n * ## Contract\n *\n * - `CARRIER_POLICIES` holds one row per carrier; `ResolveCarrier` returns its row.\n * - `ENVELOPE_FIELDS` holds one row per carrier field role; `ResolveField` returns it.\n * - `COALESCING_POLICIES` holds the coalescable renderer channels; `ResolveCoalescing` returns a row.\n * - `CHANNEL_POLICIES` holds one row per Common IPC channel wire; `ResolveChannel` returns it.\n * - The limit constants are the single authored frame, queue, budget and timeout numbers.\n *\n * ## Limits\n *\n * - Declares policy only; carrier adapters own their I/O loops.\n */\n\n");
+	Out.push_str("/**\n * # TransportPolicy: generated transport envelope, framing, correlation, cancellation, error, backpressure and coalescing policy\n *\n * Projected from `Common::Transport::Policy` and `Common::IPC::Channel` by Common's build script.\n * Consume through `@codeeditorland/common/Generated/TransportPolicy.js`. Do not edit by hand.\n *\n * ## Contract\n *\n * - `CARRIER_POLICIES` holds one row per carrier; `ResolveCarrier` returns its row.\n * - `ENVELOPE_FIELDS` holds one row per carrier field role; `ResolveField` returns it.\n * - `COALESCING_POLICIES` holds the coalescable renderer channels; `ResolveCoalescing` returns a row.\n * - `CHANNEL_POLICIES` holds one row per Common IPC channel wire; `ResolveChannel` returns it.\n * - The limit constants are the single authored frame, queue, budget and timeout numbers; they live in `TransportPolicy/Constants.ts` and are re-exported here for constant-only consumers.\n *\n * ## Limits\n *\n * - Declares policy only; carrier adapters own their I/O loops.\n */\n\n");
 
 	Out.push_str("export const Schema = \"");
 
@@ -2155,7 +2155,108 @@ pub fn Render_TypeScript(Wires:&[String]) -> String {
 
 	Out.push_str("];\n\nexport const ResolveChannel = (Wire: string): ChannelPolicy | undefined => CHANNEL_POLICIES.find((Row) => Row.Wire === Wire);\n\n");
 
-	Out.push_str("export const gRPC_FRAME_HEADER_BYTES = 5;\n\nexport const gRPC_FRAME_LENGTH_OFFSET = 1;\n\nexport const gRPC_FRAME_LENGTH_BYTES = 4;\n\nexport const gRPC_FRAME_FLAG_MESSAGE = 0;\n\nexport const gRPC_FRAME_FLAG_TRAILERS = 0x80;\n\nexport const gRPC_FRAME_FLAG_END_STREAM = 2;\n\nexport const LENGTH_PREFIX_HEADER_BYTES = 4;\n\nexport const gRPC_SINK_CAPACITY = 1024;\n\nexport const gRPC_MAX_CONNECTIONS = 100;\n\nexport const gRPC_MAX_PENDING_REQUESTS = 4096;\n\nexport const gRPC_MAX_REVERSE_TASKS = 64;\n\nexport const gRPC_MAX_MESSAGE_BYTES = 4 * 1024 * 1024;\n\nexport const gRPC_DEFAULT_REQUEST_TIMEOUT_MILLISECONDS = 5_000;\n\nexport const gRPC_CONNECT_BUDGET_MILLISECONDS = 30_000;\n\nexport const gRPC_CONNECTION_TIMEOUT_MILLISECONDS = 30_000;\n\nexport const gRPC_CANCEL_BUDGET_MILLISECONDS = 1_000;\n\nexport const gRPC_NOTIFY_BUDGET_MILLISECONDS = 5_000;\n\nexport const gRPC_NOTIFICATION_QUEUE_CAPACITY = 1024;\n\nexport const TAURI_OUTBOUND_QUEUE_CAPACITY = 1024;\n\nexport const TAURI_COALESCE_CAPACITY = 4096;\n\nexport const TAURI_COALESCE_WINDOW_MILLISECONDS = 8;\n\nexport const TAURI_COALESCE_MAX_ITEMS = 4096;\n\nexport const TAURI_COALESCE_MAX_BYTES = 8 * 1024 * 1024;\n\nexport const TAURI_REQUEST_COMMAND = \"MountainIPCInvoke\";\n\nexport const TAURI_RECEIVE_COMMAND = \"MountainIPCReceiveMessage\";\n\nexport const TAURI_CHANNEL_FRAME_COMMAND = \"MountainChannelFrame\";\n\nexport const TAURI_CANCEL_CHANNEL = \"wind\";\n\nexport const TAURI_CANCEL_KIND = \"Cancel\";\n\nexport const TAURI_CANCEL_TYPE = \"cancel\";\n\nexport const TAURI_CORRELATION_FIELD = \"correlationID\";\n\nexport const TAURI_METHOD_FIELD = \"method\";\n\nexport const TAURI_PARAMETERS_FIELD = \"params\";\n\nexport const TAURI_ORIGIN_FIELD = \"Origin\";\n\nexport const TAURI_CANCEL_CHANNEL_FIELD = \"channel\";\n\nexport const TAURI_CANCEL_KIND_FIELD = \"Kind\";\n\nexport const TAURI_CANCEL_TYPE_FIELD = \"Type\";\n\nexport const TAURI_CANCEL_CORRELATION_FIELD = \"CorrelationID\";\n\nexport const TAURI_CANCEL_REASON_FIELD = \"Reason\";\n\nexport const WEB_SOCKET_ID_FIELD = \"id\";\n\nexport const WEB_SOCKET_METHOD_FIELD = \"method\";\n\nexport const WEB_SOCKET_PARAMETERS_FIELD = \"params\";\n\nexport const WEB_SOCKET_RESULT_FIELD = \"result\";\n\nexport const WEB_SOCKET_ERROR_FIELD = \"error\";\n");
+	Out.push_str("export * from \"./TransportPolicy/Constants.js\";\n");
+
+	Out
+}
+
+/// Render the generated TypeScript transport-policy scalar constants module.
+///
+/// The frame, queue, budget, timeout and field constants are the only part of
+/// the policy that constant-only consumers need; emitting them as a separate
+/// generated module keeps those consumers off the policy tables. The main
+/// TransportPolicy.ts projection re-exports this module so existing consumers
+/// keep one import path.
+pub fn Render_TypeScript_Constants() -> String {
+	let mut Out = String::new();
+
+	Out.push_str("/**\n * # TransportPolicy/Constants: generated transport framing, queue, budget, timeout and field constants.\n *\n * Projected from `Common::Transport::Policy` by Common's build script; consume\n * through `@codeeditorland/common/Generated/TransportPolicy/Constants.js`.\n * Do not edit by hand. The main `TransportPolicy.ts` projection re-exports this\n * module so existing consumers keep one import path.\n */\n\n");
+
+	Out.push_str(r#"export const gRPC_FRAME_HEADER_BYTES = 5;
+
+export const gRPC_FRAME_LENGTH_OFFSET = 1;
+
+export const gRPC_FRAME_LENGTH_BYTES = 4;
+
+export const gRPC_FRAME_FLAG_MESSAGE = 0;
+
+export const gRPC_FRAME_FLAG_TRAILERS = 0x80;
+
+export const gRPC_FRAME_FLAG_END_STREAM = 2;
+
+export const LENGTH_PREFIX_HEADER_BYTES = 4;
+
+export const gRPC_SINK_CAPACITY = 1024;
+
+export const gRPC_MAX_CONNECTIONS = 100;
+
+export const gRPC_MAX_PENDING_REQUESTS = 4096;
+
+export const gRPC_MAX_REVERSE_TASKS = 64;
+
+export const gRPC_MAX_MESSAGE_BYTES = 4 * 1024 * 1024;
+
+export const gRPC_DEFAULT_REQUEST_TIMEOUT_MILLISECONDS = 5_000;
+
+export const gRPC_CONNECT_BUDGET_MILLISECONDS = 30_000;
+
+export const gRPC_CONNECTION_TIMEOUT_MILLISECONDS = 30_000;
+
+export const gRPC_CANCEL_BUDGET_MILLISECONDS = 1_000;
+
+export const gRPC_NOTIFY_BUDGET_MILLISECONDS = 5_000;
+
+export const gRPC_NOTIFICATION_QUEUE_CAPACITY = 1024;
+
+export const TAURI_OUTBOUND_QUEUE_CAPACITY = 1024;
+
+export const TAURI_COALESCE_CAPACITY = 4096;
+
+export const TAURI_COALESCE_WINDOW_MILLISECONDS = 8;
+
+export const TAURI_COALESCE_MAX_ITEMS = 4096;
+
+export const TAURI_COALESCE_MAX_BYTES = 8 * 1024 * 1024;
+
+export const TAURI_REQUEST_COMMAND = "MountainIPCInvoke";
+
+export const TAURI_RECEIVE_COMMAND = "MountainIPCReceiveMessage";
+
+export const TAURI_CHANNEL_FRAME_COMMAND = "MountainChannelFrame";
+
+export const TAURI_CANCEL_CHANNEL = "wind";
+
+export const TAURI_CANCEL_KIND = "Cancel";
+
+export const TAURI_CANCEL_TYPE = "cancel";
+
+export const TAURI_CORRELATION_FIELD = "correlationID";
+
+export const TAURI_METHOD_FIELD = "method";
+
+export const TAURI_PARAMETERS_FIELD = "params";
+
+export const TAURI_ORIGIN_FIELD = "Origin";
+
+export const TAURI_CANCEL_CHANNEL_FIELD = "channel";
+
+export const TAURI_CANCEL_KIND_FIELD = "Kind";
+
+export const TAURI_CANCEL_TYPE_FIELD = "Type";
+
+export const TAURI_CANCEL_CORRELATION_FIELD = "CorrelationID";
+
+export const TAURI_CANCEL_REASON_FIELD = "Reason";
+
+export const WEB_SOCKET_ID_FIELD = "id";
+
+export const WEB_SOCKET_METHOD_FIELD = "method";
+
+export const WEB_SOCKET_PARAMETERS_FIELD = "params";
+
+export const WEB_SOCKET_RESULT_FIELD = "result";
+
+export const WEB_SOCKET_ERROR_FIELD = "error";"#);
 
 	Out
 }

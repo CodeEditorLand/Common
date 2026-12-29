@@ -473,11 +473,6 @@ export const CargoWorkspaceDependencies: readonly TopologyWorkspaceDependency[] 
 		Path: "Element/Water/Events",
 	},
 	{
-		Key: "Exchange",
-		Package: "Exchange",
-		Path: "Element/Exchange",
-	},
-	{
 		Key: "Flow",
 		Package: "Flow",
 		Path: "Element/Water/Flow",
@@ -486,11 +481,6 @@ export const CargoWorkspaceDependencies: readonly TopologyWorkspaceDependency[] 
 		Key: "Grammar",
 		Package: "Grammar",
 		Path: "Element/Maintain/Grammar",
-	},
-	{
-		Key: "Grove",
-		Package: "Grove",
-		Path: "Element/Grove",
 	},
 	{
 		Key: "Harness",
@@ -521,11 +511,6 @@ export const CargoWorkspaceDependencies: readonly TopologyWorkspaceDependency[] 
 		Key: "Mist",
 		Package: "Mist",
 		Path: "Element/Mist",
-	},
-	{
-		Key: "Mountain",
-		Package: "Mountain",
-		Path: "Element/Mountain",
 	},
 	{
 		Key: "Node",
@@ -568,11 +553,6 @@ export const CargoWorkspaceDependencies: readonly TopologyWorkspaceDependency[] 
 		Path: "Element/Water/Shock",
 	},
 	{
-		Key: "SideCar",
-		Package: "SideCar",
-		Path: "Element/SideCar",
-	},
-	{
 		Key: "Surface",
 		Package: "Surface",
 		Path: "Element/Water/Surface",
@@ -601,11 +581,6 @@ export const CargoWorkspaceDependencies: readonly TopologyWorkspaceDependency[] 
 		Key: "Compositional",
 		Package: "Compositional",
 		Path: "Substrate/Compositional",
-	},
-	{
-		Key: "Connective",
-		Package: "Connective",
-		Path: "Substrate/Connective",
 	},
 	{
 		Key: "Console",

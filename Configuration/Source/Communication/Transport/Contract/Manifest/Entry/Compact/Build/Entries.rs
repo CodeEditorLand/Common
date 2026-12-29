@@ -32,7 +32,7 @@ pub fn Fn(Columns:&super::super::Columns::Entry::Struct) -> Vec<Entry> {
 					)
 				});
 
-			let ChannelID = Optional(Strings, Columns.ChannelID, Index)
+			let RowChannelID = Optional(Strings, Columns.ChannelID, Index)
 				.map(|ID| ChannelID::New(ID));
 
 			let Start = Columns.TransportStart[Index] as usize;
@@ -62,7 +62,7 @@ pub fn Fn(Columns:&super::super::Columns::Entry::Struct) -> Vec<Entry> {
 
 				EffectClaim:EffectClaim,
 
-				ChannelID:ChannelID,
+				ChannelID:RowChannelID,
 
 				Cancellation:Cancellation::None(),
 

@@ -16,6 +16,9 @@
  *   resolves the Tauri IPC policy.
  * - The limit constants keep the authored framing, queue and coalescing
  *   values.
+ * - The scalar constants live in the compact generated
+ *   `TransportPolicy/Constants.ts` module; the policy projection re-exports
+ *   the same bindings for existing consumers.
  *
  * ## Limits
  *
@@ -37,6 +40,14 @@ import {
 	ErrorShape,
 	FieldRole,
 	Framing,
+	LENGTH_PREFIX_HEADER_BYTES as PolicyLengthPrefixHeaderBytes,
+	ResolveCarrier,
+	ResolveChannel,
+	ResolveCoalescing,
+	ResolveField,
+} from "../TypeScript/Generated/TransportPolicy.js";
+
+import {
 	gRPC_FRAME_FLAG_END_STREAM,
 	gRPC_FRAME_FLAG_MESSAGE,
 	gRPC_FRAME_FLAG_TRAILERS,
@@ -47,16 +58,12 @@ import {
 	gRPC_NOTIFICATION_QUEUE_CAPACITY,
 	gRPC_SINK_CAPACITY,
 	LENGTH_PREFIX_HEADER_BYTES,
-	ResolveCarrier,
-	ResolveChannel,
-	ResolveCoalescing,
-	ResolveField,
 	TAURI_COALESCE_CAPACITY,
 	TAURI_COALESCE_MAX_BYTES,
 	TAURI_COALESCE_MAX_ITEMS,
 	TAURI_COALESCE_WINDOW_MILLISECONDS,
 	TAURI_OUTBOUND_QUEUE_CAPACITY,
-} from "../TypeScript/Generated/TransportPolicy.js";
+} from "../TypeScript/Generated/TransportPolicy/Constants.js";
 
 describe("TransportPolicy", () => {
 	it("carries one policy row per carrier", () => {
@@ -205,5 +212,11 @@ describe("TransportPolicy", () => {
 		expect(TAURI_COALESCE_MAX_ITEMS).toBe(4096);
 
 		expect(TAURI_COALESCE_MAX_BYTES).toBe(8 * 1024 * 1024);
+	});
+
+	it("re-exports the compact scalar constants module from the policy projection", () => {
+		expect(PolicyLengthPrefixHeaderBytes).toBe(
+			LENGTH_PREFIX_HEADER_BYTES,
+		);
 	});
 });

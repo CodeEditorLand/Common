@@ -8,7 +8,7 @@
  * - `Clock` separates wall-clock readings (`WallMillis`, which may jump when the host adjusts its clock) from monotonic `Uptime` (never moves backwards). It also owns timer scheduling (`SetTimeout`/`ClearTimeout`, `SetInterval`/`ClearInterval`) and reports `SupportsTimers()`.
  * - `SystemClock` reads `Date.now()` for wall time, `performance.now()` (or a wall anchor fallback) for uptime and schedules on the host's ambient timers. `CreateSystemClock()` builds an isolated instance with its own handle table.
  * - `CreateManualClock(StartMillis?, StartUptime?)` returns a deterministic `ManualClock`: `Advance(Milliseconds)` moves wall time and uptime together and fires due timers in due-time/insertion order (intervals reschedule), while `SetWallMillis(Millis)` moves wall time only so tests can prove wall jumps do not affect monotonic deadlines. Nothing reads the host clock or schedules host timers.
- * - `ScheduleTimeout(Clock, Callback, DelayMs)` and `ScheduleInterval(Clock, Callback, IntervalMs)` return a `Timer` whose `Cancel()` clears the underlying clock timer exactly once and whose `IsActive()` reports whether it can still fire. `Sleep(Clock, DelayMs, Signal?)` resolves `"Elapsed"`, `"Cancelled"` (abort before or during the wait) or `"Unavailable"` (clock cannot schedule timers).
+ * - `ScheduleTimeout(Clock, Callback, DelayMs)` and `ScheduleInterval(Clock, Callback, IntervalMs)` return a `Timer` whose `Cancel()` clears the underlying clock timer exactly once, whose `IsActive()` reports whether it can still fire, and whose `Unreference()` marks the host handle unreferenced where the host supports it (Node; a no-op elsewhere). `Sleep(Clock, DelayMs, Signal?)` resolves `"Elapsed"`, `"Cancelled"` (abort before or during the wait) or `"Unavailable"` (clock cannot schedule timers).
  * - `WithTimeout(Clock, Operation, TimeoutMs, Signal?)` races a promise against the injected clock and resolves `{ Kind: "Completed", Value }`, `{ Kind: "TimedOut" }` or `{ Kind: "Cancelled" }`; a rejected operation rejects the returned promise after clearing the timer.
  * - `Retry(Clock, Operation, Options)` runs up to `Attempts` calls, waits `DelayMs` between failures through `Sleep(Clock, ...)` and resolves `{ Kind: "Completed", Value, Attempts }`, `{ Kind: "Failed", Error, Attempts }` or `{ Kind: "Cancelled", Attempts }`.
  * - `CreateDebounce(Clock, Callback, DelayMs)` returns a trailing-edge debounce: every `Trigger(...Arguments)` replaces the pending arguments and restarts the single timer; `Flush()` invokes the callback immediately with the latest arguments if pending; `Cancel()` drops pending work without invoking; `Dispose()` cancels and refuses later triggers.
@@ -47,6 +47,9 @@ export interface Clock {
 
 	/** Clear a handle returned by `SetInterval`. */
 	ClearInterval(Handle: ClockTimerHandle): void;
+
+	/** Mark a timeout or interval handle unreferenced where the host supports it (Node); a no-op elsewhere. */
+	Unreference?(Handle: ClockTimerHandle): void;
 }
 
 /** Deterministic test clock with explicit advancement and scheduled timers. */
@@ -68,6 +71,9 @@ export interface Timer {
 
 	/** Whether the timer can still fire. */
 	IsActive(): boolean;
+
+	/** Mark the underlying host handle unreferenced where supported (Node); a no-op elsewhere. */
+	Unreference(): void;
 }
 
 /** Why a cancellable sleep finished. */
@@ -230,6 +236,20 @@ export const CreateSystemClock = (): Clock => {
 
 				Global.clearInterval(Timer);
 			}
+		},
+
+		Unreference(Handle) {
+			const Timeout = Timeouts.get(Handle);
+
+			if (Timeout !== undefined) {
+				(Timeout as { unref?: () => void }).unref?.();
+
+				return;
+			}
+
+			const Interval = Intervals.get(Handle);
+
+			(Interval as { unref?: () => void } | undefined)?.unref?.();
 		},
 	};
 };
@@ -415,6 +435,10 @@ export const ScheduleTimeout = (
 		},
 
 		IsActive: () => Active,
+
+		Unreference: () => {
+			if (Handle !== 0) Clock.Unreference?.(Handle);
+		},
 	};
 };
 
@@ -448,6 +472,10 @@ export const ScheduleInterval = (
 		},
 
 		IsActive: () => Active,
+
+		Unreference: () => {
+			if (Handle !== 0) Clock.Unreference?.(Handle);
+		},
 	};
 };
 

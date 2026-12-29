@@ -68,7 +68,7 @@ serde_json = { workspace = true }
 # defeating Mountain's release-only pruning. Keep this feature-free.
 tauri = { workspace = true }
 thiserror = { workspace = true }
-tokio = { workspace = true }
+tokio = { workspace = true, features = ["sync", "time"] }
 url = { workspace = true }
 uuid = { workspace = true, features = ["v4"] }
 
@@ -78,6 +78,7 @@ Identity = { workspace = true }
 
 [dev-dependencies]
 TestSupport = { workspace = true }
+tokio = { workspace = true, features = ["macros", "rt-multi-thread"] }
 
 # Tests live under Test/ (not Cargo's default tests/), so each target is declared here.
 [[test]]

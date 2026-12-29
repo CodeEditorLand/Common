@@ -3,7 +3,6 @@
 //! ## Contract
 //!
 //! - `Trait: Environment::Trait + Send + Sync` declares
-//!   `ScanForExtensions(&self) -> Result<(), Common::Enum>`,
 //!   `GetExtensions(&self) -> Result<Vec<Value>, Common::Enum>` and
 //!   `GetExtension(&self, ExtensionID: String) -> Result<Option<Value>,
 //!   Common::Enum>`.
@@ -11,7 +10,7 @@
 //!   (mechanism: `GetExtension` takes `ExtensionID: String`).
 //! - `MUST NOT` expose a concrete store: the contract returns parsed JSON
 //!   metadata (mechanism: `Vec<Value>` / `Option<Value>` return types).
-//! - Refuses a failed scan or lookup with `Common::Enum` (mechanism: `Result`).
+//! - Refuses a failed lookup with `Common::Enum` (mechanism: `Result`).
 //! - `ActivateExtension`, `DeactivateExtension`, `InstallExtension`,
 //!   `UninstallExtension` and `SetExtensionEnabled` default to an honest
 //!   `Common::Enum::NotImplemented` refusal; `GetExtensionManifest` defaults to
@@ -27,18 +26,6 @@
 /// parse, and provide information about installed extensions.
 #[async_trait]
 pub trait Trait: Environment::Trait + Send + Sync {
-	/// Scans the predefined extension directories, parses the `package.json`
-	/// for each found extension, and populates the internal state with the
-	/// results.
-	///
-	/// This is typically a long-running operation that should be performed
-	/// during application startup.
-	///
-	/// # Errors
-	///
-	/// Returns `Common::Enum` when the scan fails.
-	async fn ScanForExtensions(&self) -> Result<(), Common::Enum>;
-
 	/// Retrieves the metadata for all successfully scanned extensions.
 	///
 	/// # Returns

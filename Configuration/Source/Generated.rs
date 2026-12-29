@@ -38,13 +38,16 @@
 //!   table by `Maintain Codegen Services`.
 //! - `Contract`: the generated cross-language contract DTOs/codecs projected
 //!   from the one authored `Maintain::Contract` schema by
-//!   `Maintain.Codegen.DTO` (`dto/5`). Mountain/Vine producers construct these
+//!   `Maintain.Codegen.DTO` (`dto/6`). Mountain/Vine producers construct these
 //!   Rust structs directly; Sky consumers decode the matching TypeScript
 //!   codecs.
 //! - `TransportPolicy`: the carrier, envelope-field, coalescing, channel and
 //!   limit policy projected from `Common::Transport::Policy` and the Common IPC
 //!   channel registry by Common's build script, mirrored by
-//!   `Element/Common/TypeScript/Generated/TransportPolicy.ts`.
+//!   `Element/Common/TypeScript/Generated/TransportPolicy.ts`; the scalar
+//!   constants live in the compact generated
+//!   `Element/Common/TypeScript/Generated/TransportPolicy/Constants.ts` module
+//!   re-exported by the policy projection.
 //!
 //! ## Limits
 //!

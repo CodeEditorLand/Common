@@ -19,7 +19,8 @@
  *
  * - StatusBar/SourceControl/Storage-entry DTO normalization is owned by the
  *   generated CrossLanguage contract codecs
- *   (`Element/Common/TypeScript/Generated/Contract/CrossLanguage.ts`), not by
+ *   (`Element/Common/TypeScript/Generated/Contract/CrossLanguage/<Family>.ts`,
+ *   re-exported by the `CrossLanguage.ts` compatibility barrel), not by
  *   hand-written Common normalizers.
  * - Does not exercise Mountain/Sky runtime senders; the wire shapes are taken
  *   from the static inventory in the consolidation report.

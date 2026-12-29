@@ -36,7 +36,7 @@ import {
 	TAURI_CANCEL_TYPE,
 	TAURI_CANCEL_TYPE_FIELD,
 	TAURI_RECEIVE_COMMAND,
-} from "../Generated/TransportPolicy.js";
+} from "../Generated/TransportPolicy/Constants.js";
 
 import { SystemClock, type Clock } from "./Clock.js";
 

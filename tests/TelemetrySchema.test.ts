@@ -224,6 +224,19 @@ describe("generated telemetry schema", () => {
 		});
 
 		expect(
+			ValidateTelemetryEvent(
+				"lifecycle:config:remerge-after-extension-scan",
+				{},
+			),
+		).toEqual({ Ok: false, Refusal: "unknown-event" });
+
+		expect(
+			ResolveTelemetryEvent(
+				"lifecycle:config:remerge-after-extension-scan",
+			),
+		).toBeUndefined();
+
+		expect(
 			ValidateTelemetryEvent("land:mist:server:start", {
 				address: "127.0.0.1:9",
 				bogus: "1",

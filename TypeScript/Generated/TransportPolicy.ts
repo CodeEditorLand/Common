@@ -11,7 +11,7 @@
  * - `ENVELOPE_FIELDS` holds one row per carrier field role; `ResolveField` returns it.
  * - `COALESCING_POLICIES` holds the coalescable renderer channels; `ResolveCoalescing` returns a row.
  * - `CHANNEL_POLICIES` holds one row per Common IPC channel wire; `ResolveChannel` returns it.
- * - The limit constants are the single authored frame, queue, budget and timeout numbers.
+ * - The limit constants are the single authored frame, queue, budget and timeout numbers; they live in `TransportPolicy/Constants.ts` and are re-exported here for constant-only consumers.
  *
  * ## Limits
  *
@@ -893,88 +893,4 @@ export const CHANNEL_POLICIES: readonly ChannelPolicy[] = [
 
 export const ResolveChannel = (Wire: string): ChannelPolicy | undefined => CHANNEL_POLICIES.find((Row) => Row.Wire === Wire);
 
-export const gRPC_FRAME_HEADER_BYTES = 5;
-
-export const gRPC_FRAME_LENGTH_OFFSET = 1;
-
-export const gRPC_FRAME_LENGTH_BYTES = 4;
-
-export const gRPC_FRAME_FLAG_MESSAGE = 0;
-
-export const gRPC_FRAME_FLAG_TRAILERS = 0x80;
-
-export const gRPC_FRAME_FLAG_END_STREAM = 2;
-
-export const LENGTH_PREFIX_HEADER_BYTES = 4;
-
-export const gRPC_SINK_CAPACITY = 1024;
-
-export const gRPC_MAX_CONNECTIONS = 100;
-
-export const gRPC_MAX_PENDING_REQUESTS = 4096;
-
-export const gRPC_MAX_REVERSE_TASKS = 64;
-
-export const gRPC_MAX_MESSAGE_BYTES = 4 * 1024 * 1024;
-
-export const gRPC_DEFAULT_REQUEST_TIMEOUT_MILLISECONDS = 5_000;
-
-export const gRPC_CONNECT_BUDGET_MILLISECONDS = 30_000;
-
-export const gRPC_CONNECTION_TIMEOUT_MILLISECONDS = 30_000;
-
-export const gRPC_CANCEL_BUDGET_MILLISECONDS = 1_000;
-
-export const gRPC_NOTIFY_BUDGET_MILLISECONDS = 5_000;
-
-export const gRPC_NOTIFICATION_QUEUE_CAPACITY = 1024;
-
-export const TAURI_OUTBOUND_QUEUE_CAPACITY = 1024;
-
-export const TAURI_COALESCE_CAPACITY = 4096;
-
-export const TAURI_COALESCE_WINDOW_MILLISECONDS = 8;
-
-export const TAURI_COALESCE_MAX_ITEMS = 4096;
-
-export const TAURI_COALESCE_MAX_BYTES = 8 * 1024 * 1024;
-
-export const TAURI_REQUEST_COMMAND = "MountainIPCInvoke";
-
-export const TAURI_RECEIVE_COMMAND = "MountainIPCReceiveMessage";
-
-export const TAURI_CHANNEL_FRAME_COMMAND = "MountainChannelFrame";
-
-export const TAURI_CANCEL_CHANNEL = "wind";
-
-export const TAURI_CANCEL_KIND = "Cancel";
-
-export const TAURI_CANCEL_TYPE = "cancel";
-
-export const TAURI_CORRELATION_FIELD = "correlationID";
-
-export const TAURI_METHOD_FIELD = "method";
-
-export const TAURI_PARAMETERS_FIELD = "params";
-
-export const TAURI_ORIGIN_FIELD = "Origin";
-
-export const TAURI_CANCEL_CHANNEL_FIELD = "channel";
-
-export const TAURI_CANCEL_KIND_FIELD = "Kind";
-
-export const TAURI_CANCEL_TYPE_FIELD = "Type";
-
-export const TAURI_CANCEL_CORRELATION_FIELD = "CorrelationID";
-
-export const TAURI_CANCEL_REASON_FIELD = "Reason";
-
-export const WEB_SOCKET_ID_FIELD = "id";
-
-export const WEB_SOCKET_METHOD_FIELD = "method";
-
-export const WEB_SOCKET_PARAMETERS_FIELD = "params";
-
-export const WEB_SOCKET_RESULT_FIELD = "result";
-
-export const WEB_SOCKET_ERROR_FIELD = "error";
+export * from "./TransportPolicy/Constants.js";

@@ -477,13 +477,6 @@ pub const EVENTS:&[Event] = &[
 		&[],
 	),
 	Span(
-		"lifecycle:config:remerge-after-extension-scan",
-		"LifecycleConfigurationRemergeAfterExtensionScan",
-		Severity::Info,
-		Privacy::Operational,
-		&[],
-	),
-	Span(
 		"lifecycle:vine:start",
 		"LifecycleVineStart",
 		Severity::Info,

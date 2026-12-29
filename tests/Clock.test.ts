@@ -6,6 +6,7 @@
  * ## Contract
  *
  * - `CreateManualClock` advances wall time and monotonic uptime together, `SetWallMillis` moves wall time only, and due timeouts/intervals fire in order with cancellation.
+ * - `Timer.Unreference()` marks a scheduled timer unreferenced without cancelling it.
  * - `Sleep`, `WithTimeout` and `Retry` settle through the injected clock and abort signals without sleeping on the host clock.
  * - `CreateDebounce` coalesces to the latest arguments, restarts the delay, and honours `Flush`, `Cancel` and `Dispose`.
  * - `FormatUTCMillis`, `FormatLocalMillis`, `FormatOffset` and `LocalOffsetMinutes` render canonical UTC and fixed-offset timestamps.
@@ -230,6 +231,52 @@ describe("manual clock", () => {
 		expect(Ticks).toBe(2);
 
 		expect(Clock.PendingTimers()).toBe(0);
+	});
+
+	it("marks scheduled timers unreferenced without cancelling them", () => {
+		const Clock = CreateManualClock(0);
+
+		let Fired = 0;
+
+		const Timeout = ScheduleTimeout(
+			Clock,
+
+			() => {
+				Fired += 1;
+			},
+
+			25,
+		);
+
+		Timeout.Unreference();
+
+		expect(Timeout.IsActive()).toBe(true);
+
+		expect(Clock.PendingTimers()).toBe(1);
+
+		Clock.Advance(25);
+
+		expect(Fired).toBe(1);
+
+		const Interval = ScheduleInterval(
+			Clock,
+
+			() => {
+				Fired += 1;
+			},
+
+			10,
+		);
+
+		Interval.Unreference();
+
+		expect(Interval.IsActive()).toBe(true);
+
+		Clock.Advance(10);
+
+		expect(Fired).toBe(2);
+
+		Interval.Cancel();
 	});
 
 	it("exposes a monotonic system clock with real wall time", () => {

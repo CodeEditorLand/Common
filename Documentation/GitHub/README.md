@@ -44,7 +44,7 @@ Refer to [Architecture.md](./Architecture.md) for the architecture overview and
 - **DTOs and error model.** Each service owns a `DTO` module of `Struct` and
   `Enum` rows serialized in `camelCase`. Maintain's typed
   `Derive::DTO::Manifest` family table
-  (`Element/Maintain/Configuration/Source/Derive/DTO/Manifest/Family.rs`) is the
+  (`Element/Maintain/Derive/Source/DTO/Manifest/Family.rs`) is the
   family inventory and names each family's generated [Sky][Sky] 🌌 and
   [Mountain][Mountain] ⛰️ outputs. `Error::Common::Enum` is the single error
   type for every contract.
@@ -116,7 +116,7 @@ Refer to [Architecture.md](./Architecture.md) for the architecture overview and
 | `Configuration/Source/Result.ts`                     | TypeScript `Ok`/`Err` narrowing helpers                                                                                                           |
 | `Configuration/Source/Errors.ts`                     | TypeScript tagged error factories                                                                                                                 |
 | `Configuration/Source/Template.rs`                   | [Common][Common] 🧑🏻‍🏭's `C!` lexeme                                                                                                                 |
-| `Element/Maintain/.../Derive/DTO/Manifest/Family.rs` | Typed DTO family inventory and generated outputs                                                                                                  |
+| `Element/Maintain/Derive/Source/DTO/Manifest/Family.rs` | Typed DTO family inventory and generated outputs                                                                                               |
 | `Configuration/Build.rs`                             | Build script: package version and build identity                                                                                                  |
 | `Source/prepublishOnly.sh`                           | Compiles `Configuration/Source` with [Rest][Rest] ⛱️'s `Compile` verb                                                                             |
 | `Source/RestBinary.sh`                               | Resolves the [Rest][Rest] ⛱️ executable for the Element scripts                                                                                   |
