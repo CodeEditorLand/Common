@@ -75,10 +75,8 @@ describe("generated context-key catalog", () => {
 
 		expect(Rust).toContain("pub fn Contains(ID:&str) -> bool");
 
-		const RustIds = [...Rust.matchAll(/^\t"((?:[^"\\]|\\.)*)",$/gm)].map(
+		expect([...Rust.matchAll(/^\t"((?:[^"\\]|\\.)*)",$/gm)].map(
 			(Each) => JSON.parse(`"${Each[1]}"`),
-		);
-
-		expect(RustIds).toEqual([...ContextKeys]);
+		)).toEqual([...ContextKeys]);
 	});
 });

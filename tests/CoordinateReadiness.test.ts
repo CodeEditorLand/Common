@@ -438,7 +438,7 @@ describe("shared readiness wait", () => {
 	it("returns an immediately defined value without attaching listeners", async () => {
 		const Target = CreateFakeTarget();
 
-		const Ready = await WaitForReadiness<{ Value: string }, string>({
+		expect(await WaitForReadiness<{ Value: string }, string>({
 			Events: ["ready"],
 
 			Read: () => ({ Value: "now" }),
@@ -446,9 +446,7 @@ describe("shared readiness wait", () => {
 			Resolve: (Context) => Context?.Value,
 
 			Target,
-		});
-
-		expect(Ready).toBe("now");
+		})).toBe("now");
 
 		expect(Target.Count("ready")).toBe(0);
 	});

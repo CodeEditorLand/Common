@@ -435,9 +435,6 @@ describe("telemetry call-site drift", () => {
 	}, 60000);
 
 	it("Mountain otel_span!/otel_event! call sites use generated event and attribute constants", () => {
-		const HandAttributeKey =
-			/\(\s*"(?:address|arch|diagnostics\.[a-z_]+|error|error_message|error_tag|event\.name|exthost\.[a-z]+|extension\.[a-z]+|handle|ipc\.command|lifecycle\.[a-z]+|method|os|outcome|pid|port|rpc\.[a-z]+|sidecar|telemetry\.source|tile\.[a-z]+|track\.[a-z]+|update\.[a-z]+|validation|viewType|worker_count)"/;
-
 		const Offenders: string[] = [];
 
 		let Count = 0;
@@ -447,9 +444,7 @@ describe("telemetry call-site drift", () => {
 
 			".rs",
 		)) {
-			const Text = readFileSync(File, "utf8");
-
-			const Code = Text.split("\n")
+			const Code = readFileSync(File, "utf8").split("\n")
 				.filter((Line) => !/^\s*\/\//.test(Line))
 				.join("\n");
 
@@ -477,7 +472,7 @@ describe("telemetry call-site drift", () => {
 						`${File}: untyped event expression ${EventExpression}`,
 					);
 
-				if (HandAttributeKey.test(Invocation))
+				if (/\(\s*"(?:address|arch|diagnostics\.[a-z_]+|error|error_message|error_tag|event\.name|exthost\.[a-z]+|extension\.[a-z]+|handle|ipc\.command|lifecycle\.[a-z]+|method|os|outcome|pid|port|rpc\.[a-z]+|sidecar|telemetry\.source|tile\.[a-z]+|track\.[a-z]+|update\.[a-z]+|validation|viewType|worker_count)"/.test(Invocation))
 					Offenders.push(
 						`${File}: hand attribute key in ${EventExpression}`,
 					);

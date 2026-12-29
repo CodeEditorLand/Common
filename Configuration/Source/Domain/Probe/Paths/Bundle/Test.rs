@@ -4,7 +4,6 @@
 /// so the live extension scan can read `app/Static/extensions`.
 #[test]
 fn bundle_table_includes_portable_static_roots() {
-	let Table = super::Table;
 
 	for Expected in [
 		super::super::super::Extensions::ExtensionScan::Path::ExecutableStaticExtensionsPath::Const,
@@ -16,7 +15,7 @@ fn bundle_table_includes_portable_static_roots() {
 		super::super::super::Extensions::ExtensionScan::Path::StaticApplicationPath::Const,
 	] {
 		assert!(
-			Table.contains(&Expected),
+			super::Table.contains(&Expected),
 
 			"missing bundled extension root {Expected}"
 		);

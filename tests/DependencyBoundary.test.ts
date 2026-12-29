@@ -120,12 +120,6 @@ const UndeclaredPackageBaseline: readonly string[] = [
 const ScriptImportPattern =
 	/(?:from\s+|import\s*\(\s*|import\s+|require\s*\(\s*)["']([^"']+)["']/g;
 
-const RustPathPattern = /#\[path\s*=\s*"([^"]+)"\]/g;
-
-const RustIncludePattern = /include!\s*\(\s*"([^"]+)"\s*\)/g;
-
-const PackageImportPattern = /^(@codeeditorland\/[a-z0-9-]+)(?:\/|$)/;
-
 type ElementManifest = {
 	readonly Owner: string;
 
@@ -274,9 +268,7 @@ describe("dependency boundary", () => {
 
 				if (!Specifier.startsWith(".")) continue;
 
-				const Target = resolve(dirname(File), Specifier);
-
-				const RelativeTarget = ToPosix(relative(LandRoot, Target));
+				const RelativeTarget = ToPosix(relative(LandRoot, resolve(dirname(File), Specifier)));
 
 				if (!RelativeTarget.startsWith("Element/")) continue;
 
@@ -324,7 +316,7 @@ describe("dependency boundary", () => {
 			let Match: RegExpExecArray | null;
 
 			while ((Match = ScriptImportPattern.exec(Text)) !== null) {
-				const PackageMatch = PackageImportPattern.exec(Match[1] ?? "");
+				const PackageMatch = /^(@codeeditorland\/[a-z0-9-]+)(?:\/|$)/.exec(Match[1] ?? "");
 
 				if (!PackageMatch) continue;
 
@@ -371,28 +363,22 @@ describe("dependency boundary", () => {
 
 			const Text = readFileSync(File, "utf8");
 
-			for (const Pattern of [RustPathPattern, RustIncludePattern]) {
+			for (const Pattern of [/#\[path\s*=\s*"([^"]+)"\]/g, /include!\s*\(\s*"([^"]+)"\s*\)/g]) {
 				Pattern.lastIndex = 0;
 
 				let Match: RegExpExecArray | null;
 
 				while ((Match = Pattern.exec(Text)) !== null) {
-					const Target = resolve(dirname(File), Match[1] ?? "");
-
-					const RelativeTarget = ToPosix(relative(LandRoot, Target));
+					const RelativeTarget = ToPosix(relative(LandRoot, resolve(dirname(File), Match[1] ?? "")));
 
 					if (!RelativeTarget.startsWith("Element/")) continue;
 
-					const TargetOwner = OwnerOf(RelativeTarget);
-
-					if (TargetOwner === Owner) continue;
-
-					const Line = Text.slice(0, Match.index).split(
-						/\r?\n/,
-					).length;
+					if (OwnerOf(RelativeTarget) === Owner) continue;
 
 					Violations.push(
-						`${RelativeFile}:${Line} -> ${RelativeTarget}`,
+						`${RelativeFile}:${Text.slice(0, Match.index).split(
+						/\r?\n/,
+					).length} -> ${RelativeTarget}`,
 					);
 				}
 			}

@@ -275,9 +275,7 @@ describe("cancellation scope tree", () => {
 
 		const Guard = Root.Defer(() => {});
 
-		const Before = Root.Snapshot();
-
-		expect(Before).toEqual({
+		expect(Root.Snapshot()).toEqual({
 			Cancelled: false,
 			Children: 1,
 			Cleanups: 1,

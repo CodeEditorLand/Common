@@ -119,14 +119,12 @@ describe("ValueConverters", () => {
 	});
 
 	it("round-trips Location through a URI-like value", () => {
-		const URI = { toString: () => "file:///workspace/a.ts" };
-
 		const DTO = LocationFromUpstream({
 			range: {
 				end: { character: 2, line: 1 },
 				start: { character: 0, line: 0 },
 			},
-			uri: URI,
+			uri: { toString: () => "file:///workspace/a.ts" },
 		});
 
 		expect(DTO).toEqual({
@@ -211,9 +209,7 @@ describe("ValueConverters", () => {
 				tags: [1],
 			});
 
-			const Back = DiagnosticToUpstream(DTO);
-
-			expect(Back).toEqual({
+			expect(DiagnosticToUpstream(DTO)).toEqual({
 				code: "c",
 				message: "m",
 				range: {

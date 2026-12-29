@@ -35,7 +35,6 @@ pub(super) fn Fn(
 
 	let ServiceName = format!("land-editor-{}", Tier);
 
-	let Version = crate::Generated::BuildInfo::Version;
 
 	let mut ResourceAttributes:Vec<serde_json::Value> =
 		vec![serde_json::json!({
@@ -63,7 +62,7 @@ pub(super) fn Fn(
 			"scopeSpans": [{
 				"scope": {
 					"name": format!("land.{}", Tier),
-					"version": Version,
+					"version": crate::Generated::BuildInfo::Version,
 				},
 				"spans": [{
 					"attributes": AttributesJSON,

@@ -42,15 +42,14 @@ where
 				continue;
 			}
 
-			let Port = Trimmed
+
+			return Ok(Trimmed
 				.parse::<u16>()
 				.ok()
 				.filter(|Each| *Each > 0)
 				.ok_or_else(|| {
 					Error::Invalid_Override(format!("{Name}={Value}"))
-				})?;
-
-			return Ok(Port);
+				})?);
 		}
 	}
 

@@ -209,13 +209,11 @@ export const CreateSystemClock = (): Clock => {
 
 			NextHandle += 1;
 
-			const Timer = Global.setInterval(
+			Intervals.set(Handle, Global.setInterval(
 				Callback,
 
 				NormalizeDelay(IntervalMs),
-			);
-
-			Intervals.set(Handle, Timer);
+			));
 
 			return Handle;
 		},
@@ -608,14 +606,9 @@ export const Retry = async <Value>(
 				return { Attempts: Attempt, Error, Kind: "Failed" };
 			}
 
-			const Delay =
-				typeof Options.DelayMs === "function"
+			if ((await Sleep(Clock, typeof Options.DelayMs === "function"
 					? Options.DelayMs(Attempt)
-					: Options.DelayMs;
-
-			const Slept = await Sleep(Clock, Delay, Options.Signal);
-
-			if (Slept !== "Elapsed") {
+					: Options.DelayMs, Options.Signal)) !== "Elapsed") {
 				return { Attempts: Attempt, Kind: "Cancelled" };
 			}
 		}
@@ -711,11 +704,7 @@ export const FormatOffset = (OffsetMinutes: number): string => {
 
 	const Absolute = Math.abs(Offset);
 
-	const Hours = String(Math.floor(Absolute / 60)).padStart(2, "0");
-
-	const Minutes = String(Absolute % 60).padStart(2, "0");
-
-	return `${Sign}${Hours}:${Minutes}`;
+	return `${Sign}${String(Math.floor(Absolute / 60)).padStart(2, "0")}:${String(Absolute % 60).padStart(2, "0")}`;
 };
 
 /** Clamp epoch milliseconds to a finite non-negative integer. */
@@ -736,11 +725,9 @@ export const FormatLocalMillis = (
 
 	const Offset = Math.max(-1439, Math.min(1439, Raw));
 
-	const ISO = new Date(
+	return new Date(
 		NormalizeMillis(Millis) + Offset * 60_000,
-	).toISOString();
-
-	return ISO.slice(0, -1) + FormatOffset(Offset);
+	).toISOString().slice(0, -1) + FormatOffset(Offset);
 };
 
 /** Host UTC offset in minutes at `Millis` (positive east of UTC). */

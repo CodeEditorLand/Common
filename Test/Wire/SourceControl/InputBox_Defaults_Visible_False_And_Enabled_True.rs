@@ -47,7 +47,8 @@ fn Fn() {
 
 	assert_eq!(Wire::Key::Fn(&JSON, "enabled"), serde_json::json!(true));
 
-	let Hidden = InputBox {
+
+	Wire::Absent::Fn(&RoundTrip::JSON::Fn(&InputBox {
 		Value:"".to_string(),
 
 		Placeholder:None,
@@ -55,7 +56,5 @@ fn Fn() {
 		Visible:false,
 
 		Enabled:true,
-	};
-
-	Wire::Absent::Fn(&RoundTrip::JSON::Fn(&Hidden), "placeholder");
+	}), "placeholder");
 }

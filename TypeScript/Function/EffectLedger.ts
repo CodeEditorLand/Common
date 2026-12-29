@@ -169,16 +169,12 @@ const StateKey = "__LAND_EFFECT_LEDGER__";
 
 /** Clip one identifier to the ledger text bound. */
 const Clip = (Value: unknown): string => {
-	const Text = typeof Value === "string" ? Value.trim() : "";
-
-	return Text.slice(0, EffectLedgerTextLimit);
+	return (typeof Value === "string" ? Value.trim() : "").slice(0, EffectLedgerTextLimit);
 };
 
 /** Normalize one correlation/target identifier, falling back to `Fallback`. */
 const Normalize = (Value: unknown, Fallback: string): string => {
-	const Text = Clip(Value);
-
-	return Text || Clip(Fallback);
+	return Clip(Value) || Clip(Fallback);
 };
 
 /** The process-wide ledger state. */
@@ -343,7 +339,7 @@ export const RecordEffect = (
 			State.evicted += 1;
 		}
 
-		const Entry: EffectEntry = {
+		State.entries.push(({
 			kind: Kind,
 
 			requestId: RequestID,
@@ -353,9 +349,7 @@ export const RecordEffect = (
 			id: Target,
 
 			count: Increment,
-		};
-
-		State.entries.push(Entry);
+		} satisfies EffectEntry));
 	}
 
 	Mirror(
@@ -402,18 +396,21 @@ export const SnapshotEffectLedger = (): EffectLedgerSnapshot => {
 		).sort();
 
 		for (const RequestID of Requests) {
-			const Count = State.entries
+			Counters.push({ count: State.entries
 				.filter(
 					(Entry) =>
 						Entry.kind === Kind && Entry.requestId === RequestID,
 				)
-				.reduce((Total, Entry) => Total + Entry.count, 0);
-
-			Counters.push({ count: Count, kind: Kind, requestId: RequestID });
+				.reduce((Total, Entry) => Total + Entry.count, 0), kind: Kind, requestId: RequestID });
 		}
 	}
 
-	const Duplicates: EffectDuplicate[] = State.entries
+	return {
+		capacity: EffectLedgerCapacity,
+
+		counters: Counters,
+
+		duplicates: (State.entries
 		.filter((Entry) => Entry.count > 1)
 		.map((Entry) => ({
 			count: Entry.count,
@@ -423,14 +420,7 @@ export const SnapshotEffectLedger = (): EffectLedgerSnapshot => {
 			kind: Entry.kind,
 
 			requestId: Entry.requestId,
-		}));
-
-	return {
-		capacity: EffectLedgerCapacity,
-
-		counters: Counters,
-
-		duplicates: Duplicates,
+		})) satisfies EffectDuplicate[]),
 
 		entries: State.entries.map((Entry) => ({ ...Entry })),
 

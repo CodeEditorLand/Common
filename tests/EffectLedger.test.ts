@@ -39,15 +39,13 @@ import {
 
 const Root = globalThis as any;
 
-const Reset = (): void => {
+afterEach((): void => {
 	ClearEffectLedger();
 
 	delete Root.__LAND_CONFORMANCE__;
 
 	delete Root.__LAND_CONFORMANCE_ENABLED__;
-};
-
-afterEach(Reset);
+});
 
 describe("EffectLedger", () => {
 	it("records one effect once and reports no violations", () => {
@@ -266,9 +264,7 @@ describe("EffectLedger", () => {
 
 		RecordEffect("FileStaged", {});
 
-		const Snapshot = SnapshotEffectLedger();
-
-		expect(Snapshot.entries[0]).toMatchObject({
+		expect(SnapshotEffectLedger().entries[0]).toMatchObject({
 			id: "uncorrelated",
 
 			kind: "FileStaged",

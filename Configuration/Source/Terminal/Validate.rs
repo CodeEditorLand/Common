@@ -321,7 +321,8 @@ pub fn Table() -> Result<(), Error> {
 			));
 		}
 
-		let ExpectedPs = match Each.Protocol {
+
+		if Each.Ps != (match Each.Protocol {
 			super::Osc::Protocol::FinalTerm => 133,
 
 			super::Osc::Protocol::VSCode => 633,
@@ -331,9 +332,7 @@ pub fn Table() -> Result<(), Error> {
 			super::Osc::Protocol::SetCwd => 7,
 
 			super::Osc::Protocol::SetWindowsFriendlyCwd => 9,
-		};
-
-		if Each.Ps != ExpectedPs {
+		}) {
 			return Err(Error::Invalid("Osc.Ps", Each.Symbol.to_string()));
 		}
 

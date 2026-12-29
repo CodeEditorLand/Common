@@ -78,7 +78,9 @@ function Relative(At: string): string {
 	return relative(LandRoot, At).replaceAll("\\", "/");
 }
 
-function CommonGeneratedFiles(): string[] {
+describe("generated single package", () => {
+	it("contains no byte-identical mirror of a Common generated artifact in another Element", () => {
+		const CommonArtifacts = ((): string[] => {
 	const Out: string[] = [];
 
 	for (const Root of CommonGeneratedRoots) {
@@ -86,25 +88,7 @@ function CommonGeneratedFiles(): string[] {
 	}
 
 	return Out;
-}
-
-function OtherElementFiles(): string[] {
-	const Out: string[] = [];
-
-	for (const Entry of readdirSync(ElementRoot, { withFileTypes: true })) {
-		if (!Entry.isDirectory() || Entry.name === "Common") continue;
-
-		if (SkippedDirectories.has(Entry.name)) continue;
-
-		Walk(join(ElementRoot, Entry.name), Out);
-	}
-
-	return Out;
-}
-
-describe("generated single package", () => {
-	it("contains no byte-identical mirror of a Common generated artifact in another Element", () => {
-		const CommonArtifacts = CommonGeneratedFiles().map((At) => ({
+})().map((At) => ({
 			At,
 
 			Hash: Sha256(At),
@@ -128,7 +112,19 @@ describe("generated single package", () => {
 
 		const Mirrors: string[] = [];
 
-		for (const Candidate of OtherElementFiles()) {
+		for (const Candidate of ((): string[] => {
+	const Out: string[] = [];
+
+	for (const Entry of readdirSync(ElementRoot, { withFileTypes: true })) {
+		if (!Entry.isDirectory() || Entry.name === "Common") continue;
+
+		if (SkippedDirectories.has(Entry.name)) continue;
+
+		Walk(join(ElementRoot, Entry.name), Out);
+	}
+
+	return Out;
+})()) {
 			if (!Sizes.has(statSync(Candidate).size)) continue;
 
 			const Owners = ByHash.get(Sha256(Candidate));

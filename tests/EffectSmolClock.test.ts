@@ -60,9 +60,7 @@ describe("EffectSmol timers on the injected clock", () => {
 	it("Timeout resolves as a Timeout failure when the manual clock crosses the deadline", async () => {
 		const Clock = CreateManualClock(0);
 
-		const Never = new Promise<never>(() => {});
-
-		const Pending = Timeout(Never, 50, Clock);
+		const Pending = Timeout(new Promise<never>(() => {}), 50, Clock);
 
 		Clock.Advance(49);
 
@@ -84,15 +82,13 @@ describe("EffectSmol timers on the injected clock", () => {
 	it("Timeout cancels its clock timer when the operation completes first", async () => {
 		const Clock = CreateManualClock(0);
 
-		const Result = await Timeout(
+		expect(await Timeout(
 			Promise.resolve({ ok: true as const, value: 7 }),
 
 			100,
 
 			Clock,
-		);
-
-		expect(Result).toEqual({ ok: true, value: 7 });
+		)).toEqual({ ok: true, value: 7 });
 
 		expect(Clock.PendingTimers()).toBe(0);
 	});

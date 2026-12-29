@@ -444,7 +444,8 @@ for (const [Variant, Code] of Object.entries(DiagnosticEvent)) {
 	VariantByCode[Code] = Variant;
 }
 
-function BuildDiagnosticMessageCatalog(): Record<string, MessageCatalogRow> {
+/** Generated message catalog rows for every diagnostic code. */
+export const DiagnosticMessageCatalog: Readonly<Record<string, MessageCatalogRow>> = Object.freeze(((): Record<string, MessageCatalogRow> => {
 	const Rows: Record<string, MessageCatalogRow> = {};
 	for (const [Code, Definition] of Object.entries(DiagnosticMessageDefinitions)) {
 		const Severity: DiagnosticSeverity = DiagnosticEventRegistry[Code as DiagnosticEventCode]?.Severity ?? "info";
@@ -462,10 +463,7 @@ function BuildDiagnosticMessageCatalog(): Record<string, MessageCatalogRow> {
 		};
 	}
 	return Rows;
-}
-
-/** Generated message catalog rows for every diagnostic code. */
-export const DiagnosticMessageCatalog: Readonly<Record<string, MessageCatalogRow>> = Object.freeze(BuildDiagnosticMessageCatalog());
+})());
 
 const ErrorMessageCatalog: Record<string, MessageCatalogRow> = {};
 for (const Row of BuildErrorMessageCatalog()) {

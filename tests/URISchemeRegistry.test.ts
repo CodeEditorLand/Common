@@ -259,9 +259,7 @@ describe("generated URI-scheme registry", () => {
 
 describe("ResolveURIScheme adapter", () => {
 	it("resolves normalized keys and reports origin and authority/path validity", () => {
-		const FileURI = "file:///d%3A/Developer/work/a.ts";
-
-		const ResolvedFile = ResolveURIScheme(FileURI, Origin.Wind);
+		const ResolvedFile = ResolveURIScheme("file:///d%3A/Developer/work/a.ts", Origin.Wind);
 
 		expect(ResolvedFile?.Key).toBe(
 			NormalizeURIKey({
@@ -302,13 +300,11 @@ describe("ResolveURIScheme adapter", () => {
 
 		expect(ResolvedSky?.Valid).toBe(true);
 
-		const ResolvedRemote = ResolveURIScheme(
+		expect(ResolveURIScheme(
 			"vscode-remote://ssh-remote+host/a",
 
 			Origin.Wind,
-		);
-
-		expect(ResolvedRemote?.Valid).toBe(true);
+		)?.Valid).toBe(true);
 
 		const ResolvedCustom = ResolveURIScheme(
 			"my-extension:/a/b",

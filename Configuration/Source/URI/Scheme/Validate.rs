@@ -90,7 +90,8 @@ pub fn Table(Rows:&[Row]) -> Result<(), Error> {
 
 				let mut Characters = Prefix.chars();
 
-				let Valid = match Characters.next() {
+
+				if !(match Characters.next() {
 					Some(First) if First.is_ascii_alphabetic() => {
 						Characters.all(|Character| {
 							Character.is_ascii_alphanumeric()
@@ -99,9 +100,7 @@ pub fn Table(Rows:&[Row]) -> Result<(), Error> {
 					},
 
 					_ => false,
-				};
-
-				if !Valid {
+				}) {
 					return Err(Error::InvalidPattern(Each.Scheme.to_string()));
 				}
 			},
@@ -167,15 +166,14 @@ pub fn AuthorityPath(Row:&Row, Authority:&str, Path:&str) -> Result<(), Error> {
 		_ => {},
 	}
 
-	let Valid = match Row.Path {
+
+	if !(match Row.Path {
 		PathRule::Any => true,
 
 		PathRule::Absolute => Path.starts_with('/') || IsDrivePath(Path),
 
 		PathRule::Opaque => !Path.is_empty() && !Path.starts_with('/'),
-	};
-
-	if !Valid {
+	}) {
 		return Err(Error::PathNotAllowed(Row.Scheme.to_string()));
 	}
 

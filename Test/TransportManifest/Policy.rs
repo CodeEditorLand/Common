@@ -50,9 +50,8 @@ fn Fn() {
 	assert_eq!(CARRIER_POLICIES.len(), Carrier::All().len());
 
 	for Value in Carrier::All() {
-		let Row = ResolveCarrier(*Value);
 
-		assert_eq!(Row.Carrier, *Value);
+		assert_eq!(ResolveCarrier(*Value).Carrier, *Value);
 	}
 
 	let GRPC = ResolveCarrier(Carrier::gRPC);

@@ -66,27 +66,17 @@
 
 const TaxonomySource:&str = "../../../Substrate/Hosted/Source/ErrorTaxonomy.rs";
 
-const GeneratedRust:&str = "Configuration/Source/Generated/ErrorTaxonomy.rs";
 
-const GeneratedTypeScript:&str = "TypeScript/Function/ErrorTaxonomy.ts";
 
 const TelemetrySchemaSource:&str =
 	"Configuration/Source/Communication/Telemetry/Schema.rs";
 
-const GeneratedTelemetryRust:&str =
-	"Configuration/Source/Generated/TelemetrySchema.rs";
 
-const GeneratedTelemetryTypeScript:&str =
-	"TypeScript/Generated/TelemetrySchema.ts";
 
 const ProviderRegistrationSource:&str =
 	"Configuration/Source/Provider/Registration.rs";
 
-const GeneratedProviderRegistrationRust:&str =
-	"Configuration/Source/Generated/ProviderRegistration.rs";
 
-const GeneratedProviderRegistrationTypeScript:&str =
-	"TypeScript/Generated/ProviderRegistration/ProviderRegistration.ts";
 
 const TransportPolicySource:&str =
 	"Configuration/Source/Communication/Transport/Policy.rs";
@@ -94,11 +84,7 @@ const TransportPolicySource:&str =
 const ChannelRegistrySource:&str =
 	"Configuration/Source/Workbench/IPC/Channel.rs";
 
-const GeneratedTransportPolicyRust:&str =
-	"Configuration/Source/Generated/TransportPolicy.rs";
 
-const GeneratedTransportPolicyTypeScript:&str =
-	"TypeScript/Generated/TransportPolicy.ts";
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
 	Identity::Emit::Standard::Fn()?;
@@ -117,9 +103,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 fn EmitErrorTaxonomy() -> Result<(), Box<dyn std::error::Error>> {
 	println!("cargo:rerun-if-changed={TaxonomySource}");
 
-	EmitProjection(GeneratedRust, &ErrorTaxonomy::Render_Rust())?;
+	EmitProjection({ let Eliminated: &str = "Configuration/Source/Generated/ErrorTaxonomy.rs"; Eliminated }, &ErrorTaxonomy::Render_Rust())?;
 
-	EmitProjection(GeneratedTypeScript, &ErrorTaxonomy::Render_TypeScript())?;
+	EmitProjection({ let Eliminated: &str = "TypeScript/Function/ErrorTaxonomy.ts"; Eliminated }, &ErrorTaxonomy::Render_TypeScript())?;
 
 	Ok(())
 }
@@ -139,10 +125,10 @@ fn EmitTelemetrySchema() -> Result<(), Box<dyn std::error::Error>> {
 		std::io::Error::new(std::io::ErrorKind::InvalidData, Reason)
 	})?;
 
-	EmitProjection(GeneratedTelemetryRust, &TelemetrySchema::Render_Rust())?;
+	EmitProjection({ let Eliminated: &str = "Configuration/Source/Generated/TelemetrySchema.rs"; Eliminated }, &TelemetrySchema::Render_Rust())?;
 
 	EmitProjection(
-		GeneratedTelemetryTypeScript,
+		{ let Eliminated: &str = "TypeScript/Generated/TelemetrySchema.ts"; Eliminated },
 		&TelemetrySchema::Render_TypeScript(),
 	)?;
 
@@ -157,12 +143,12 @@ fn EmitProviderRegistration() -> Result<(), Box<dyn std::error::Error>> {
 	})?;
 
 	EmitProjection(
-		GeneratedProviderRegistrationRust,
+		{ let Eliminated: &str = "Configuration/Source/Generated/ProviderRegistration.rs"; Eliminated },
 		&ProviderRegistration::Render_Rust(),
 	)?;
 
 	EmitProjection(
-		GeneratedProviderRegistrationTypeScript,
+		{ let Eliminated: &str = "TypeScript/Generated/ProviderRegistration/ProviderRegistration.ts"; Eliminated },
 		&ProviderRegistration::Render_TypeScript(),
 	)?;
 
@@ -185,12 +171,12 @@ fn EmitTransportPolicy() -> Result<(), Box<dyn std::error::Error>> {
 	})?;
 
 	EmitProjection(
-		GeneratedTransportPolicyRust,
+		{ let Eliminated: &str = "Configuration/Source/Generated/TransportPolicy.rs"; Eliminated },
 		&TransportPolicy::Render_Rust(&Wires),
 	)?;
 
 	EmitProjection(
-		GeneratedTransportPolicyTypeScript,
+		{ let Eliminated: &str = "TypeScript/Generated/TransportPolicy.ts"; Eliminated },
 		&TransportPolicy::Render_TypeScript(&Wires),
 	)?;
 

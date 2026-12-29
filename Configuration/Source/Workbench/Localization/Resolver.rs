@@ -410,16 +410,15 @@ mod Test {
 			Some(PathBuf::from("user/bat/package.nls.json"))
 		);
 
-		let Assembled = Assemble_Extension_Messages(
+
+		assert_eq!(
+			Assemble_Extension_Messages(
 			"bat",
 			false,
 			Some(Messages(&[("displayName", "My Bat")])),
 			&[],
 		)
-		.expect("installed bundle");
-
-		assert_eq!(
-			Assembled.get("displayName").and_then(Value::as_str),
+		.expect("installed bundle").get("displayName").and_then(Value::as_str),
 			Some("My Bat")
 		);
 	}
@@ -442,16 +441,15 @@ mod Test {
 			))
 		);
 
-		let Assembled = Assemble_Extension_Messages(
+
+		assert_eq!(
+			Assemble_Extension_Messages(
 			"ms-vscode.js-debug",
 			true,
 			Some(Messages(&[("displayName", "JavaScript Debugger")])),
 			&[],
 		)
-		.expect("installed bundle");
-
-		assert_eq!(
-			Assembled.get("displayName").and_then(Value::as_str),
+		.expect("installed bundle").get("displayName").and_then(Value::as_str),
 			Some("JavaScript Debugger")
 		);
 	}

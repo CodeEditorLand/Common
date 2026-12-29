@@ -37,9 +37,7 @@ const ReadEnum = (
 
 	Default: string,
 ): string => {
-	const Value = ReadRaw(Name);
-
-	const Trimmed = Value?.trim();
+	const Trimmed = ReadRaw(Name)?.trim();
 
 	return Trimmed !== undefined && Allowed.includes(Trimmed) ? Trimmed : Default;
 };

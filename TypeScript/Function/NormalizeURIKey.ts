@@ -44,8 +44,6 @@
  *   strict callers can reject the input.
  */
 
-const SchemePattern = /^[a-zA-Z][a-zA-Z0-9+.-]*:/;
-
 const DecodePercentText = (Text: string): string => {
 	try {
 		return decodeURIComponent(Text);
@@ -96,12 +94,7 @@ const KeyOfComponents = (
 		}
 	}
 
-	const QueryText = Query.length > 0 ? `?${Query.replace(/^\?/, "")}` : "";
-
-	const FragmentText =
-		Fragment.length > 0 ? `#${Fragment.replace(/^#/, "")}` : "";
-
-	return `${LowerScheme}://${LowerAuthority}${NormalizedPath}${QueryText}${FragmentText}`;
+	return `${LowerScheme}://${LowerAuthority}${NormalizedPath}${Query.length > 0 ? `?${Query.replace(/^\?/, "")}` : ""}${Fragment.length > 0 ? `#${Fragment.replace(/^#/, "")}` : ""}`;
 };
 
 /** Returns the canonical comparison key for a URI string or URI DTO shape. */
@@ -111,7 +104,7 @@ const NormalizeURIKey = (Value: unknown): string | undefined => {
 		// scheme; it is a native path, not a URI, and yields no key.
 		if (/^[A-Za-z]:[\\/]/.test(Value)) return undefined;
 
-		if (!SchemePattern.test(Value)) return undefined;
+		if (!/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(Value)) return undefined;
 
 		try {
 			const Parsed = new URL(Value);

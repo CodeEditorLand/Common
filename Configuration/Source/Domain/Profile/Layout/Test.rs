@@ -68,9 +68,8 @@ fn StorageConstantsPreserveValues() {
 #[test]
 fn BuildAndManifestConstantsDeriveFromRows() {
 	for Each in super::Entry::All {
-		let Relative = super::Resolve::Relative(*Each);
 
-		assert!(!Relative.is_empty(), "{} has a row", Each.Key());
+		assert!(!super::Resolve::Relative(*Each).is_empty(), "{} has a row", Each.Key());
 	}
 
 	assert_eq!(super::Build::TargetDirectory::Const, "Target");
@@ -235,10 +234,9 @@ fn TableProjectionsPreserveOrder() {
 /// projection.
 #[test]
 fn RenderedTypeScriptMatchesCheckedIn() {
-	let Rendered = super::Project::Fn();
 
 	assert_eq!(
-		Rendered,
+		super::Project::Fn(),
 		include_str!("../../../../../TypeScript/Generated/PathLayout.ts")
 	);
 }

@@ -310,9 +310,7 @@ describe("RecordDiagnostic", () => {
 
 		expect(Parsed.timestampMillis).toBe(Record.TimestampMillis);
 
-		const Text = RenderDiagnosticText(Record);
-
-		expect(Text).toBe(
+		expect(RenderDiagnosticText(Record)).toBe(
 			'[WARN] wind.mist.request-timeout "RPC timed out \\"quoted\\"" sessionID="session-1" runID="run-2" requestID="request-3" id=7 method="getThing"',
 		);
 	});
@@ -324,12 +322,10 @@ describe("RecordDiagnostic", () => {
 			"delivery failed",
 		);
 
-		const Parsed = JSON.parse(RenderDiagnosticJSON(Record)) as Record<
+		expect(Object.keys(JSON.parse(RenderDiagnosticJSON(Record)) as Record<
 			string,
 			unknown
-		>;
-
-		expect(Object.keys(Parsed)).toEqual([
+		>)).toEqual([
 			"timestampMillis",
 
 			"severity",
@@ -427,13 +423,11 @@ describe("RecordDiagnostic", () => {
 			}),
 		).toThrow("boom");
 
-		const Record = RecordDiagnostic(
+		expect(RecordDiagnostic(
 			DiagnosticEvent.MistInvokeDisconnected,
 
 			"after throw",
-		);
-
-		expect(Record).not.toHaveProperty("SessionID");
+		)).not.toHaveProperty("SessionID");
 	});
 
 	it("bounds distinct counters and recent events", () => {

@@ -194,9 +194,7 @@ describe("Common typed identity", () => {
 
 		expect(Counter.Current()).toBe(2);
 
-		const Started = CreateCounter(10);
-
-		expect(Started.Next()).toBe(11);
+		expect(CreateCounter(10).Next()).toBe(11);
 
 		expect(RandomBytes(7)).toHaveLength(7);
 
@@ -286,7 +284,7 @@ describe("Common cancel envelope owner", () => {
 			Command: string;
 		}> = [];
 
-		const Invoke = async (
+		EmitCancel(async (
 			Command: string,
 
 			Args?: Record<string, unknown>,
@@ -294,9 +292,7 @@ describe("Common cancel envelope owner", () => {
 			Calls.push({ Args, Command });
 
 			return undefined;
-		};
-
-		EmitCancel(Invoke, "sky", "sky-a1b2c3d4-7", "aborted");
+		}, "sky", "sky-a1b2c3d4-7", "aborted");
 
 		expect(Calls).toHaveLength(1);
 

@@ -59,12 +59,10 @@ export const DigestFNV1a64 = (
 
 	let Hash = 0xcbf29ce484222325n;
 
-	const Prime = 0x100000001b3n;
-
 	for (let Index = 0; Index < End; Index += 1) {
 		Hash ^= BigInt(Bytes[Index]!);
 
-		Hash = BigInt.asUintN(64, Hash * Prime);
+		Hash = BigInt.asUintN(64, Hash * 0x100000001b3n);
 	}
 
 	return Hash.toString(16).padStart(16, "0");
@@ -78,11 +76,9 @@ export const DigestSHA256 = async (Bytes: Uint8Array): Promise<string> => {
 		throw new Error("DigestSHA256 requires Web Crypto subtle");
 	}
 
-	const Hash = new Uint8Array(
+	return Array.from(new Uint8Array(
 		await Subtle.digest("SHA-256", new Uint8Array(Bytes)),
-	);
-
-	return Array.from(Hash, (Byte) => Byte.toString(16).padStart(2, "0")).join(
+	), (Byte) => Byte.toString(16).padStart(2, "0")).join(
 		"",
 	);
 };

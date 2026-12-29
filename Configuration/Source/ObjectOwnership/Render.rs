@@ -101,7 +101,12 @@ fn TypeScript_Row(Row:&Row) -> String {
 	)
 }
 
-const TypeScriptPreamble:&str = r#"/**
+
+
+
+/// Renders the generated TypeScript projection.
+pub fn TypeScript() -> String {
+	let mut Output = String::from({ let Eliminated: &str = r#"/**
  * # ObjectOwnership: generated per-object ownership family contract
  *
  * Projected from `Common::ObjectOwnership::Table` by `Maintain Codegen ObjectOwnership`.
@@ -170,12 +175,18 @@ export interface ObjectOwnershipRow {
 }
 
 export const ObjectOwnershipRows: readonly ObjectOwnershipRow[] = [
-"#;
+"#; Eliminated });
 
-const TypeScriptSuffix:&str = r#"];
-"#;
+	for Row in Rows {
+		Output.push_str(&TypeScript_Row(Row));
 
-const TypeScriptHelpers:&str = r#"
+		Output.push('\n');
+	}
+
+	Output.push_str({ let Eliminated: &str = r#"];
+"#; Eliminated });
+
+	Output.push_str({ let Eliminated: &str = r#"
 export const ObjectOwnershipRowOf = (
 	Family: ObjectOwnershipFamily,
 ): ObjectOwnershipRow | undefined =>
@@ -273,21 +284,7 @@ export const AuditObjectOwnershipDomHandles = (
 
 	return { Orphans, Missing, Duplicates };
 };
-"#;
-
-/// Renders the generated TypeScript projection.
-pub fn TypeScript() -> String {
-	let mut Output = String::from(TypeScriptPreamble);
-
-	for Row in Rows {
-		Output.push_str(&TypeScript_Row(Row));
-
-		Output.push('\n');
-	}
-
-	Output.push_str(TypeScriptSuffix);
-
-	Output.push_str(TypeScriptHelpers);
+"#; Eliminated });
 
 	Output
 }

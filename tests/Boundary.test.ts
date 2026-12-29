@@ -79,9 +79,7 @@ const RandomJSON = (Next: () => number, Depth: number): JsonValue => {
 	if (Pick === 4) return Next() * 1000;
 
 	if (Pick === 5) {
-		const Length = Math.floor(Next() * 5);
-
-		return Array.from({ length: Length }, () =>
+		return Array.from({ length: Math.floor(Next() * 5) }, () =>
 			RandomJSON(Next, Depth - 1),
 		);
 	}
@@ -112,11 +110,7 @@ describe("Boundary encode/decode", () => {
 		];
 
 		for (const Sample of Samples) {
-			const Text = EncodeBoundaryJSON(Sample);
-
-			const Decoded = DecodeBoundaryJSON(Text);
-
-			expect(Decoded).toEqual({ Accept: true, Value: Sample });
+			expect(DecodeBoundaryJSON(EncodeBoundaryJSON(Sample))).toEqual({ Accept: true, Value: Sample });
 		}
 	});
 
@@ -245,12 +239,7 @@ describe("Boundary encode/decode", () => {
 	});
 
 	it("rejects prototype-pollution keys at direct and nested levels and keeps Object.prototype clean", () => {
-		const Polluting =
-			'{"a":{"__proto__":{"polluted":true}},"constructor":1}';
-
-		const Result = DecodeBoundaryJSON(Polluting);
-
-		expect(Result).toMatchObject({
+		expect(DecodeBoundaryJSON('{"a":{"__proto__":{"polluted":true}},"constructor":1}')).toMatchObject({
 			Accept: false,
 			Diagnostic: { Code: "ForbiddenKey" },
 		});
@@ -426,9 +415,7 @@ describe("Boundary property and fuzz", () => {
 		for (let Iteration = 0; Iteration < 300; Iteration += 1) {
 			const Sample = RandomJSON(Next, 4);
 
-			const Text = EncodeBoundaryJSON(Sample);
-
-			const Decoded = DecodeBoundaryJSON(Text);
+			const Decoded = DecodeBoundaryJSON(EncodeBoundaryJSON(Sample));
 
 			expect(Decoded.Accept).toBe(true);
 
@@ -465,16 +452,11 @@ describe("Boundary property and fuzz", () => {
 
 			const Cut = Math.floor(Next() * (Text.length + 1));
 
-			const Mutated =
-				Text.slice(0, Cut) +
-				Alphabet[Math.floor(Next() * Alphabet.length)]!;
-
-			const Result = DecodeBoundaryJSON(Mutated, {
+			expect(typeof DecodeBoundaryJSON(Text.slice(0, Cut) +
+				Alphabet[Math.floor(Next() * Alphabet.length)]!, {
 				MaxDepth: 16,
 				MaxNodes: 200,
-			});
-
-			expect(typeof Result.Accept).toBe("boolean");
+			}).Accept).toBe("boolean");
 		}
 	});
 });

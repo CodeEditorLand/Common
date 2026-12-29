@@ -94,12 +94,10 @@ fn URL_FromWire(Value:&Value) -> Option<Url> {
 			} else if let Some(Inner) = Object.get("value").and_then(Value::as_str) {
 				Inner.to_string()
 			} else {
-				let Authority = Object.get("authority").and_then(Value::as_str).unwrap_or("");
 				let Path = Object.get("path").and_then(Value::as_str).unwrap_or("");
 				let Query = Object.get("query").and_then(Value::as_str).unwrap_or("");
 				let Fragment = Object.get("fragment").and_then(Value::as_str).unwrap_or("");
-				let Scheme = Object.get("scheme").and_then(Value::as_str).unwrap_or("file");
-				Hosted::URL::Build::Fn(Scheme, Authority, Path, Query, Fragment)
+				Hosted::URL::Build::Fn(Object.get("scheme").and_then(Value::as_str).unwrap_or("file"), Object.get("authority").and_then(Value::as_str).unwrap_or(""), Path, Query, Fragment)
 			}
 		},
 
@@ -380,9 +378,8 @@ mod Test {
 
 		assert_eq!(super::Location_ToWire(&Location), json!({"uri": "file:///a", "range": {"startLineNumber": 1, "startColumn": 1, "endLineNumber": 1, "endColumn": 2}}));
 
-		let Edit = super::TextEdit_FromWire(&json!({"range": {"startLineNumber": 1, "startColumn": 1, "endLineNumber": 1, "endColumn": 2}, "newText": "x"})).expect("edit");
 
-		assert_eq!(Edit.NewText, "x");
+		assert_eq!(super::TextEdit_FromWire(&json!({"range": {"startLineNumber": 1, "startColumn": 1, "endLineNumber": 1, "endColumn": 2}, "newText": "x"})).expect("edit").NewText, "x");
 
 		let Markdown = super::MarkdownString_FromWire(&json!({"value": "v", "isTrusted": true, "supportHtml": true})).expect("markdown");
 
@@ -390,13 +387,11 @@ mod Test {
 
 		assert_eq!(Markdown.IsTrusted, Some(true));
 
-		let Notebook = super::NotebookRange_FromWire(&json!({"start": 1, "end": 3})).expect("notebook");
 
-		assert_eq!(Notebook.End, 3);
+		assert_eq!(super::NotebookRange_FromWire(&json!({"start": 1, "end": 3})).expect("notebook").End, 3);
 
-		let Thread = super::DebugThread_FromWire(&json!({"id": 7, "name": "main"})).expect("thread");
 
-		assert_eq!(Thread.ID, 7);
+		assert_eq!(super::DebugThread_FromWire(&json!({"id": 7, "name": "main"})).expect("thread").ID, 7);
 
 		let Frame = super::DebugStackFrame_FromWire(&json!({"id": 8, "name": "f", "sourceUri": "file:///a", "line": 2, "column": 3})).expect("frame");
 

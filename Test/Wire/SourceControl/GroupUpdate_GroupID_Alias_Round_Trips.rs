@@ -37,13 +37,12 @@ fn Fn() {
 		&Update,
 	);
 
-	let No_Handle = GroupUpdate {
+
+	Wire::Absent::Fn(&RoundTrip::JSON::Fn(&GroupUpdate {
 		ProviderHandle:None,
 
 		GroupID:"staged".to_string(),
 
 		Label:"Staged".to_string(),
-	};
-
-	Wire::Absent::Fn(&RoundTrip::JSON::Fn(&No_Handle), "providerHandle");
+	}), "providerHandle");
 }

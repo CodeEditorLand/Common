@@ -105,7 +105,7 @@ describe("ObjectOwnershipRegistry", () => {
 	it("refuses duplicate registrations and counts them", () => {
 		const Ledger = new ObjectOwnershipRegistry();
 
-		const First = Ledger.Register(
+		expect(Ledger.Register(
 			"status-item",
 
 			"entry-1",
@@ -113,9 +113,7 @@ describe("ObjectOwnershipRegistry", () => {
 			"extension:one",
 
 			undefined,
-		);
-
-		expect(First.Ok).toBe(true);
+		).Ok).toBe(true);
 
 		const Second = Ledger.Register(
 			"status-item",
@@ -157,7 +155,7 @@ describe("ObjectOwnershipRegistry", () => {
 			"first",
 		);
 
-		const Updated = Ledger.Upsert(
+		expect(Ledger.Upsert(
 			"command",
 
 			"workbench.action.save",
@@ -165,15 +163,13 @@ describe("ObjectOwnershipRegistry", () => {
 			"extension:one",
 
 			"second",
-		);
-
-		expect(Updated.Ok).toBe(true);
+		).Ok).toBe(true);
 
 		expect(Ledger.Get("command", "workbench.action.save")?.Value).toBe(
 			"second",
 		);
 
-		const Refused = Ledger.Upsert(
+		expect(Ledger.Upsert(
 			"command",
 
 			"workbench.action.save",
@@ -181,11 +177,9 @@ describe("ObjectOwnershipRegistry", () => {
 			"extension:two",
 
 			"third",
-		);
+		).Ok).toBe(false);
 
-		expect(Refused.Ok).toBe(false);
-
-		const WrongUpdate = Ledger.Update(
+		expect(Ledger.Update(
 			"command",
 
 			"workbench.action.save",
@@ -193,31 +187,25 @@ describe("ObjectOwnershipRegistry", () => {
 			"extension:two",
 
 			"fourth",
-		);
+		).Ok).toBe(false);
 
-		expect(WrongUpdate.Ok).toBe(false);
-
-		const WrongDispose = Ledger.Dispose(
+		expect(Ledger.Dispose(
 			"command",
 
 			"workbench.action.save",
 
 			"extension:two",
-		);
-
-		expect(WrongDispose.Ok).toBe(false);
+		).Ok).toBe(false);
 
 		expect(Ledger.Len()).toBe(1);
 
-		const Removed = Ledger.Dispose(
+		expect(Ledger.Dispose(
 			"command",
 
 			"workbench.action.save",
 
 			"extension:one",
-		);
-
-		expect(Removed.Ok).toBe(true);
+		).Ok).toBe(true);
 
 		expect(Ledger.IsEmpty()).toBe(true);
 

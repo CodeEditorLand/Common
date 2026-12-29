@@ -299,9 +299,7 @@ describe("sleep, timeout and retry", () => {
 	it("times out a pending operation and cleans its timer", async () => {
 		const Clock = CreateManualClock(0);
 
-		const Never = new Promise<string>(() => {});
-
-		const Timed = WithTimeout(Clock, Never, 100);
+		const Timed = WithTimeout(Clock, new Promise<string>(() => {}), 100);
 
 		expect(Clock.PendingTimers()).toBe(1);
 
@@ -323,9 +321,7 @@ describe("sleep, timeout and retry", () => {
 
 		const Controller = new AbortController();
 
-		const Never = new Promise<number>(() => {});
-
-		const Cancelled = WithTimeout(Clock, Never, 100, Controller.signal);
+		const Cancelled = WithTimeout(Clock, new Promise<number>(() => {}), 100, Controller.signal);
 
 		Controller.abort();
 
@@ -333,15 +329,13 @@ describe("sleep, timeout and retry", () => {
 
 		expect(Clock.PendingTimers()).toBe(0);
 
-		const Failing = WithTimeout(
+		await expect(WithTimeout(
 			Clock,
 
 			Promise.reject(new Error("operation failed")),
 
 			100,
-		);
-
-		await expect(Failing).rejects.toThrow("operation failed");
+		)).rejects.toThrow("operation failed");
 
 		expect(Clock.PendingTimers()).toBe(0);
 	});
@@ -659,23 +653,19 @@ describe("dependency-injected readiness and diagnostics", () => {
 
 		SetDiagnosticClock(Clock);
 
-		const First = RecordDiagnostic(
+		expect(RecordDiagnostic(
 			DiagnosticEvent.MistRequestTimeout,
 
 			"timed out",
-		);
-
-		expect(First.TimestampMillis).toBe(1_700_000_000_123);
+		).TimestampMillis).toBe(1_700_000_000_123);
 
 		Clock.Advance(77);
 
-		const Second = RecordDiagnostic(
+		expect(RecordDiagnostic(
 			DiagnosticEvent.MistRequestTimeout,
 
 			"timed out again",
-		);
-
-		expect(Second.TimestampMillis).toBe(1_700_000_000_200);
+		).TimestampMillis).toBe(1_700_000_000_200);
 
 		expect(
 			ReadDiagnostic().Recent.map((Record) => Record.TimestampMillis),

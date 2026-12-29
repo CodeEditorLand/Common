@@ -608,9 +608,7 @@ export const EncodeBoundaryJSON = (
 ): string => {
 	const Limit = ResolveBoundaryLimit(PartialLimit);
 
-	const Normalized = ExpectJSON(Value, "$", Limit);
-
-	const Text = JSON.stringify(Normalized);
+	const Text = JSON.stringify(ExpectJSON(Value, "$", Limit));
 
 	if (typeof Text !== "string") {
 		return FailBoundary(

@@ -109,7 +109,8 @@ async fn UnknownNumericTargetIsRefusedBeforeTheProviderRuns() {
 
 		let Capability:Arc<dyn Provider::Trait> = Provider.clone();
 
-		let Error = Update(
+
+		match Update(
 			"editor.tabSize".to_string(),
 			json!(8),
 			Wire,
@@ -118,9 +119,7 @@ async fn UnknownNumericTargetIsRefusedBeforeTheProviderRuns() {
 		)
 		.Apply(Capability)
 		.await
-		.expect_err("unknown target must be refused");
-
-		match Error {
+		.expect_err("unknown target must be refused") {
 			Common::Enum::InvalidArgument { ArgumentName, Reason } => {
 				assert_eq!(ArgumentName, "Target");
 

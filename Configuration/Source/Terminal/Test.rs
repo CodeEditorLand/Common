@@ -439,15 +439,14 @@ fn Environment_Merge_Orders_Layers_On_Windows() {
 
 #[test]
 fn Environment_Merge_Keeps_Case_Variants_On_Unix() {
-	let Inherited = vec![
-		("VSCODE_PID".to_string(), "1".to_string()),
-		("Path".to_string(), "/bin".to_string()),
-		("PATH".to_string(), "/usr/bin".to_string()),
-	];
 
 	let Merged = super::Environment::Merge(
 		super::Platform::Enum::Unix,
-		Inherited,
+		vec![
+		("VSCODE_PID".to_string(), "1".to_string()),
+		("Path".to_string(), "/bin".to_string()),
+		("PATH".to_string(), "/usr/bin".to_string()),
+	],
 		|_| {},
 		&[],
 		"nonce",
