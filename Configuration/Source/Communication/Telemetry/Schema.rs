@@ -14,7 +14,9 @@
 //!   declared type (mechanism: `Refusal`).
 //! - `Render_Rust()` and `Render_TypeScript()` are pure functions of this
 //!   table; Common's build script validates the schema, writes both checked-in
-//!   projections and reruns when this file changes.
+//!   projections and reruns when this file changes. Both projections share one
+//!   packed string pool, parallel `u16` columns and const `fn` builders instead
+//!   of per-row literals.
 //! - `Digest()` is the FNV-1a 64-bit provenance stamp carried in both generated
 //!   projections.
 //!
@@ -1427,6 +1429,230 @@ fn MarkRow(ID:&'static str) -> Event {
 	}
 }
 
+/// Packed event and property columns shared by both generated projections.
+struct Packed {
+	Pool:Vec<String>,
+
+	Event_ID:Vec<u16>,
+
+	Event_Variant:Vec<u16>,
+
+	Event_Kind:Vec<u16>,
+
+	Event_Severity:Vec<u16>,
+
+	Event_Privacy:Vec<u16>,
+
+	Event_OTel:Vec<u16>,
+
+	Event_OneDS:Vec<u16>,
+
+	Event_Prop_Start:Vec<u16>,
+
+	Prop_Key:Vec<u16>,
+
+	Prop_Type:Vec<u16>,
+
+	Prop_Required:Vec<u16>,
+
+	Prop_Privacy:Vec<u16>,
+
+	Prop_OTel:Vec<u16>,
+
+	Prop_OneDS:Vec<u16>,
+
+	Event_Count:usize,
+
+	Property_Count:usize,
+}
+
+/// Intern one string into the shared pool and return its `u16` index.
+fn Intern(Pool:&mut Vec<String>, Value:&str) -> u16 {
+	if let Some(Index) = Pool.iter().position(|Each| Each == Value) {
+		return Index as u16;
+	}
+
+	Pool.push(Value.to_string());
+
+	(Pool.len() - 1) as u16
+}
+
+/// Pack the authored events, marks and properties into one string pool and
+/// parallel `u16` columns.
+fn Pack() -> Packed {
+	let mut Packed = Packed {
+		Pool:Vec::new(),
+
+		Event_ID:Vec::new(),
+
+		Event_Variant:Vec::new(),
+
+		Event_Kind:Vec::new(),
+
+		Event_Severity:Vec::new(),
+
+		Event_Privacy:Vec::new(),
+
+		Event_OTel:Vec::new(),
+
+		Event_OneDS:Vec::new(),
+
+		Event_Prop_Start:Vec::new(),
+
+		Prop_Key:Vec::new(),
+
+		Prop_Type:Vec::new(),
+
+		Prop_Required:Vec::new(),
+
+		Prop_Privacy:Vec::new(),
+
+		Prop_OTel:Vec::new(),
+
+		Prop_OneDS:Vec::new(),
+
+		Event_Count:0,
+
+		Property_Count:0,
+	};
+
+	let Marks:Vec<Event> = MARKS.iter().map(|ID| MarkRow(ID)).collect();
+
+	for (Offset, Each) in EVENTS.iter().chain(Marks.iter()).enumerate() {
+		let Is_Mark = Offset >= EVENTS.len();
+
+		let ID = Intern(&mut Packed.Pool, Each.ID);
+
+		Packed.Event_ID.push(ID);
+
+		let Variant_Text = if Is_Mark { MarkVariant(Each.ID) } else { Each.Variant.to_string() };
+
+		let Variant = Intern(&mut Packed.Pool, &Variant_Text);
+
+		Packed.Event_Variant.push(Variant);
+
+		Packed.Event_Kind.push(match Each.Kind {
+			EventKind::Span => 0,
+
+			EventKind::Event => 1,
+
+			EventKind::Mark => 2,
+		});
+
+		Packed.Event_Severity.push(match Each.Severity {
+			Severity::Debug => 0,
+
+			Severity::Info => 1,
+
+			Severity::Warn => 2,
+
+			Severity::Error => 3,
+		});
+
+		Packed.Event_Privacy.push(match Each.Privacy {
+			Privacy::Public => 0,
+
+			Privacy::Operational => 1,
+
+			Privacy::Identifier => 2,
+
+			Privacy::Sensitive => 3,
+		});
+
+		let OTel = Intern(&mut Packed.Pool, Each.OTelName);
+
+		Packed.Event_OTel.push(OTel);
+
+		let OneDS = Intern(&mut Packed.Pool, Each.OneDSName);
+
+		Packed.Event_OneDS.push(OneDS);
+
+		Packed.Event_Prop_Start.push(Packed.Prop_Key.len() as u16);
+
+		let Properties = if Is_Mark { MarkProperties(Each.ID) } else { Each.Properties };
+
+		for Prop in Properties {
+			let Key = Intern(&mut Packed.Pool, Prop.Key);
+
+			Packed.Prop_Key.push(Key);
+
+			Packed.Prop_Type.push(match Prop.Type {
+				PropertyType::String => 0,
+
+				PropertyType::Integer => 1,
+
+				PropertyType::Boolean => 2,
+			});
+
+			Packed.Prop_Required.push(if Prop.Required { 1 } else { 0 });
+
+			Packed.Prop_Privacy.push(match Prop.Privacy {
+				Privacy::Public => 0,
+
+				Privacy::Operational => 1,
+
+				Privacy::Identifier => 2,
+
+				Privacy::Sensitive => 3,
+			});
+
+			let OTelAttribute = Intern(&mut Packed.Pool, Prop.OTelAttribute);
+
+			Packed.Prop_OTel.push(OTelAttribute);
+
+			let OneDSKey = Intern(&mut Packed.Pool, Prop.OneDSKey);
+
+			Packed.Prop_OneDS.push(OneDSKey);
+		}
+	}
+
+	Packed.Event_Prop_Start.push(Packed.Prop_Key.len() as u16);
+
+	Packed.Event_Count = Packed.Event_ID.len();
+
+	Packed.Property_Count = Packed.Prop_Key.len();
+
+	Packed
+}
+
+/// Append one `&[&'static str]` pool declaration, one value per line.
+fn Push_Pool(Out:&mut String, Name:&str, Values:&[String]) {
+	Out.push_str(&format!("const {}:&[&'static str] = &[\n", Name));
+
+	for Value in Values {
+		Out.push_str(&format!("\t\"{}\",\n", EscapeRust(Value)));
+	}
+
+	Out.push_str("];\n\n");
+}
+
+/// Append one `&[u16]` column declaration, sixteen values per line.
+fn Push_Column(Out:&mut String, Name:&str, Values:&[u16]) {
+	Out.push_str(&format!("const {}:&[u16] = &[\n", Name));
+
+	for Chunk in Values.chunks(16) {
+		let Line:Vec<String> = Chunk.iter().map(|Each| Each.to_string()).collect();
+
+		Out.push_str("\t");
+
+		Out.push_str(&Line.join(", "));
+
+		Out.push_str(",\n");
+	}
+
+	Out.push_str("];\n\n");
+}
+
+/// Append one TypeScript string-pool declaration.
+fn Push_TypeScript_Pool(Out:&mut String, Name:&str, Values:&[String]) {
+	Out.push_str(&format!("const {} = [\n", Name));
+
+	for Value in Values {
+		Out.push_str(&format!("\t\"{}\",\n", EscapeTypeScript(Value)));
+	}
+
+	Out.push_str("] as const;\n\n");
+}
 /// Render the checked-in Rust projection from the authored rows.
 pub fn Render_Rust() -> String {
 	let mut Out = String::new();
@@ -1472,208 +1698,40 @@ pub fn Render_Rust() -> String {
 
 	Out.push_str("\t];\n\n");
 
+	// Pack the rows once; the accessors, property slices and mapping table all
+	// read the same shared string pool and parallel u16 columns.
+	let Packed = Pack();
+
+	let Event_Count = Packed.Event_Count;
+
+	let Property_Count = Packed.Property_Count;
+
 	// ID
-	Out.push_str("\t/// Stable wire event id (templates keep their `{tier}` or `{command}` placeholder).\n\tpub fn ID(self) -> &'static str {\n\t\tmatch self {\n");
-
-	for Each in EVENTS {
-		Out.push_str(&format!(
-			"\t\t\tEvent::{} => \"{}\",\n",
-			Each.Variant,
-			EscapeRust(Each.ID)
-		));
-	}
-
-	for ID in MARKS {
-		Out.push_str(&format!(
-			"\t\t\tEvent::{} => \"{}\",\n",
-			MarkVariant(ID),
-			EscapeRust(ID)
-		));
-	}
-
-	Out.push_str("\t\t}\n\t}\n\n");
+	Out.push_str("\t/// Stable wire event id (templates keep their `{tier}` or `{command}` placeholder).\n\tpub fn ID(self) -> &'static str {\n\t\tSTRINGS[EVENT_ID[self as usize] as usize]\n\t}\n\n");
 
 	// Variant
-	Out.push_str("\t/// Generated Rust/TS variant name.\n\tpub fn Variant(self) -> &'static str {\n\t\tmatch self {\n");
-
-	for Each in EVENTS {
-		Out.push_str(&format!(
-			"\t\t\tEvent::{} => \"{}\",\n",
-			Each.Variant, Each.Variant
-		));
-	}
-
-	for ID in MARKS {
-		let V = MarkVariant(ID);
-
-		Out.push_str(&format!("\t\t\tEvent::{} => \"{}\",\n", V, V));
-	}
-
-	Out.push_str("\t\t}\n\t}\n\n");
+	Out.push_str("\t/// Generated Rust/TS variant name.\n\tpub fn Variant(self) -> &'static str {\n\t\tSTRINGS[EVENT_VARIANT[self as usize] as usize]\n\t}\n\n");
 
 	// Kind
-	Out.push_str("\t/// Emitted record kind.\n\tpub fn Kind(self) -> crate::Telemetry::Schema::EventKind {\n\t\tmatch self {\n");
-
-	for Each in EVENTS {
-		Out.push_str(&format!(
-			"\t\t\tEvent::{} => crate::Telemetry::Schema::EventKind::{},\n",
-			Each.Variant,
-			match Each.Kind {
-				EventKind::Span => "Span",
-				EventKind::Event => "Event",
-				EventKind::Mark => "Mark",
-			}
-		));
-	}
-
-	for ID in MARKS {
-		Out.push_str(&format!(
-			"\t\t\tEvent::{} => crate::Telemetry::Schema::EventKind::Mark,\n",
-			MarkVariant(ID)
-		));
-	}
-
-	Out.push_str("\t\t}\n\t}\n\n");
+	Out.push_str("\t/// Emitted record kind.\n\tpub fn Kind(self) -> crate::Telemetry::Schema::EventKind {\n\t\tKind_Of(EVENT_KIND[self as usize])\n\t}\n\n");
 
 	// Severity
-	Out.push_str("\t/// Authored severity class.\n\tpub fn Severity(self) -> crate::Telemetry::Schema::Severity {\n\t\tmatch self {\n");
-
-	for Each in EVENTS {
-		Out.push_str(&format!(
-			"\t\t\tEvent::{} => crate::Telemetry::Schema::Severity::{},\n",
-			Each.Variant,
-			match Each.Severity {
-				Severity::Debug => "Debug",
-				Severity::Info => "Info",
-				Severity::Warn => "Warn",
-				Severity::Error => "Error",
-			}
-		));
-	}
-
-	for ID in MARKS {
-		Out.push_str(&format!(
-			"\t\t\tEvent::{} => crate::Telemetry::Schema::Severity::Info,\n",
-			MarkVariant(ID)
-		));
-	}
-
-	Out.push_str("\t\t}\n\t}\n\n");
+	Out.push_str("\t/// Authored severity class.\n\tpub fn Severity(self) -> crate::Telemetry::Schema::Severity {\n\t\tSeverity_Of(EVENT_SEVERITY[self as usize])\n\t}\n\n");
 
 	// Privacy
-	Out.push_str("\t/// Authored privacy class.\n\tpub fn Privacy(self) -> crate::Telemetry::Schema::Privacy {\n\t\tmatch self {\n");
-
-	for Each in EVENTS {
-		Out.push_str(&format!(
-			"\t\t\tEvent::{} => crate::Telemetry::Schema::Privacy::{},\n",
-			Each.Variant,
-			match Each.Privacy {
-				Privacy::Public => "Public",
-				Privacy::Operational => "Operational",
-				Privacy::Identifier => "Identifier",
-				Privacy::Sensitive => "Sensitive",
-			}
-		));
-	}
-
-	for ID in MARKS {
-		Out.push_str(&format!(
-			"\t\t\tEvent::{} => crate::Telemetry::Schema::Privacy::Public,\n",
-			MarkVariant(ID)
-		));
-	}
-
-	Out.push_str("\t\t}\n\t}\n\n");
+	Out.push_str("\t/// Authored privacy class.\n\tpub fn Privacy(self) -> crate::Telemetry::Schema::Privacy {\n\t\tPrivacy_Of(EVENT_PRIVACY[self as usize])\n\t}\n\n");
 
 	// OTelName
-	Out.push_str("\t/// OTel span name projected from the row.\n\tpub fn OTelName(self) -> &'static str {\n\t\tmatch self {\n");
-
-	for Each in EVENTS {
-		Out.push_str(&format!(
-			"\t\t\tEvent::{} => \"{}\",\n",
-			Each.Variant,
-			EscapeRust(Each.OTelName)
-		));
-	}
-
-	for ID in MARKS {
-		Out.push_str(&format!(
-			"\t\t\tEvent::{} => \"{}\",\n",
-			MarkVariant(ID),
-			EscapeRust(ID)
-		));
-	}
-
-	Out.push_str("\t\t}\n\t}\n\n");
+	Out.push_str("\t/// OTel span name projected from the row.\n\tpub fn OTelName(self) -> &'static str {\n\t\tSTRINGS[EVENT_OTEL[self as usize] as usize]\n\t}\n\n");
 
 	// OneDSName
-	Out.push_str("\t/// 1DS event name projected from the row.\n\tpub fn OneDSName(self) -> &'static str {\n\t\tmatch self {\n");
-
-	for Each in EVENTS {
-		Out.push_str(&format!(
-			"\t\t\tEvent::{} => \"{}\",\n",
-			Each.Variant,
-			EscapeRust(Each.OneDSName)
-		));
-	}
-
-	for ID in MARKS {
-		Out.push_str(&format!(
-			"\t\t\tEvent::{} => \"{}\",\n",
-			MarkVariant(ID),
-			EscapeRust(ID)
-		));
-	}
-
-	Out.push_str("\t\t}\n\t}\n\n");
+	Out.push_str("\t/// 1DS event name projected from the row.\n\tpub fn OneDSName(self) -> &'static str {\n\t\tSTRINGS[EVENT_ONEDS[self as usize] as usize]\n\t}\n\n");
 
 	// Properties
-	Out.push_str("\t/// Declared typed properties for the row.\n\tpub fn Properties(self) -> &'static [crate::Telemetry::Schema::Property] {\n\t\tmatch self {\n");
-
-	for Each in EVENTS {
-		Out.push_str(&format!(
-			"\t\t\tEvent::{} => crate::Generated::TelemetrySchema::PROPERTIES_{},\n",
-			Each.Variant, Each.Variant
-		));
-	}
-
-	for ID in MARKS {
-		let V = MarkVariant(ID);
-
-		if *ID == "land:browserproxy:proxy:probe" {
-			Out.push_str(&format!(
-				"\t\t\tEvent::{} => crate::Telemetry::Schema::MARK_PROBE_PROPERTIES,\n",
-				V
-			));
-		} else {
-			Out.push_str(&format!("\t\t\tEvent::{} => &[],\n", V));
-		}
-	}
-
-	Out.push_str("\t\t}\n\t}\n\n");
+	Out.push_str("\t/// Declared typed properties for the row.\n\tpub fn Properties(self) -> &'static [crate::Telemetry::Schema::Property] {\n\t\tlet Index = self as usize;\n\t\tlet Start = EVENT_PROP_START[Index] as usize;\n\t\tlet End = EVENT_PROP_START[Index + 1] as usize;\n\t\t&PROPERTIES[Start..End]\n\t}\n\n");
 
 	// From_Str
-	Out.push_str("\t/// Resolve one exact static wire id; templated ids use `Resolve`.\n\tpub fn From_Str(ID:&str) -> Option<Event> {\n\t\tmatch ID {\n");
-
-	for Each in EVENTS {
-		if !Each.ID.contains('{') {
-			Out.push_str(&format!(
-				"\t\t\t\"{}\" => Some(Event::{}),\n",
-				EscapeRust(Each.ID),
-				Each.Variant
-			));
-		}
-	}
-
-	for ID in MARKS {
-		Out.push_str(&format!(
-			"\t\t\t\"{}\" => Some(Event::{}),\n",
-			EscapeRust(ID),
-			MarkVariant(ID)
-		));
-	}
-
-	Out.push_str("\t\t\t_ => None,\n\t\t}\n\t}\n\n");
+	Out.push_str("\t/// Resolve one exact static wire id; templated ids use `Resolve`.\n\tpub fn From_Str(ID:&str) -> Option<Event> {\n\t\tlet mut Index = 0usize;\n\t\twhile Index < Self::ALL.len() {\n\t\t\tlet Wire = STRINGS[EVENT_ID[Index] as usize];\n\t\t\tif !Wire.contains('{') && Wire == ID {\n\t\t\t\treturn Some(Self::ALL[Index]);\n\t\t\t}\n\t\t\tIndex += 1;\n\t\t}\n\t\tNone\n\t}\n\n");
 
 	// Resolve
 	Out.push_str("\t/// Resolve a static or templated wire id to its authored row.\n\tpub fn Resolve(ID:&str) -> Option<Event> {\n\t\tif let Some(Found) = Self::From_Str(ID) {\n\t\t\treturn Some(Found);\n\t\t}\n\n\t\tlet Row = crate::Telemetry::Schema::Resolve(ID)?;\n\n\t\tmatch Row.Variant {\n\t\t\t\"SessionStart\" => Some(Event::SessionStart),\n\t\t\t\"Error\" => Some(Event::Error),\n\t\t\t\"MountainIPC\" => Some(Event::MountainIPC),\n\t\t\t_ => None,\n\t\t}\n\t}\n\n");
@@ -1681,37 +1739,50 @@ pub fn Render_Rust() -> String {
 	// Validate_Properties
 	Out.push_str("\t/// Validate a property set against this row; unknown, missing required and mistyped values are refused.\n\tpub fn Validate_Properties(self, Properties:&[(&str, &str)]) -> Result<(), crate::Telemetry::Schema::Refusal> {\n\t\tcrate::Telemetry::Schema::Validate_Properties(self.Properties(), Properties)\n\t}\n}\n\n");
 
-	// Property tables
-	for Each in EVENTS {
-		Out.push_str(&format!(
-			"const PROPERTIES_{}:&[crate::Telemetry::Schema::Property] = &[\n",
-			Each.Variant
-		));
+	// Shared string pool and packed event/property columns.
+	Push_Pool(&mut Out, "STRINGS", &Packed.Pool);
 
-		for Prop in Each.Properties {
-			let Ty = match Prop.Type {
-				PropertyType::String => "String",
+	Push_Column(&mut Out, "EVENT_ID", &Packed.Event_ID);
 
-				PropertyType::Integer => "Integer",
+	Push_Column(&mut Out, "EVENT_VARIANT", &Packed.Event_Variant);
 
-				PropertyType::Boolean => "Boolean",
-			};
+	Push_Column(&mut Out, "EVENT_KIND", &Packed.Event_Kind);
 
-			let Pv = match Prop.Privacy {
-				Privacy::Public => "Public",
+	Push_Column(&mut Out, "EVENT_SEVERITY", &Packed.Event_Severity);
 
-				Privacy::Operational => "Operational",
+	Push_Column(&mut Out, "EVENT_PRIVACY", &Packed.Event_Privacy);
 
-				Privacy::Identifier => "Identifier",
+	Push_Column(&mut Out, "EVENT_OTEL", &Packed.Event_OTel);
 
-				Privacy::Sensitive => "Sensitive",
-			};
+	Push_Column(&mut Out, "EVENT_ONEDS", &Packed.Event_OneDS);
 
-			Out.push_str(&format!("\tcrate::Telemetry::Schema::Property {{ Key:\"{}\", Type:crate::Telemetry::Schema::PropertyType::{}, Required:{}, Privacy:crate::Telemetry::Schema::Privacy::{}, OTelAttribute:\"{}\", OneDSKey:\"{}\" }},\n", EscapeRust(Prop.Key), Ty, Prop.Required, Pv, EscapeRust(Prop.OTelAttribute), EscapeRust(Prop.OneDSKey)));
-		}
+	Push_Column(&mut Out, "EVENT_PROP_START", &Packed.Event_Prop_Start);
 
-		Out.push_str("];\n\n");
-	}
+	Push_Column(&mut Out, "PROP_KEY", &Packed.Prop_Key);
+
+	Push_Column(&mut Out, "PROP_TYPE", &Packed.Prop_Type);
+
+	Push_Column(&mut Out, "PROP_REQUIRED", &Packed.Prop_Required);
+
+	Push_Column(&mut Out, "PROP_PRIVACY", &Packed.Prop_Privacy);
+
+	Push_Column(&mut Out, "PROP_OTEL", &Packed.Prop_OTel);
+
+	Push_Column(&mut Out, "PROP_ONEDS", &Packed.Prop_OneDS);
+
+	Out.push_str("const fn Text(Pool:&[&'static str], Column:&[u16], Index:usize) -> &'static str {\n\tPool[Column[Index] as usize]\n}\n\n");
+
+	Out.push_str("const fn Kind_Of(Code:u16) -> crate::Telemetry::Schema::EventKind {\n\tmatch Code {\n\t\t0 => crate::Telemetry::Schema::EventKind::Span,\n\t\t1 => crate::Telemetry::Schema::EventKind::Event,\n\t\t_ => crate::Telemetry::Schema::EventKind::Mark,\n\t}\n}\n\n");
+
+	Out.push_str("const fn Severity_Of(Code:u16) -> crate::Telemetry::Schema::Severity {\n\tmatch Code {\n\t\t0 => crate::Telemetry::Schema::Severity::Debug,\n\t\t1 => crate::Telemetry::Schema::Severity::Info,\n\t\t2 => crate::Telemetry::Schema::Severity::Warn,\n\t\t_ => crate::Telemetry::Schema::Severity::Error,\n\t}\n}\n\n");
+
+	Out.push_str("const fn Privacy_Of(Code:u16) -> crate::Telemetry::Schema::Privacy {\n\tmatch Code {\n\t\t0 => crate::Telemetry::Schema::Privacy::Public,\n\t\t1 => crate::Telemetry::Schema::Privacy::Operational,\n\t\t2 => crate::Telemetry::Schema::Privacy::Identifier,\n\t\t_ => crate::Telemetry::Schema::Privacy::Sensitive,\n\t}\n}\n\n");
+
+	Out.push_str("const fn Property_Type_Of(Code:u16) -> crate::Telemetry::Schema::PropertyType {\n\tmatch Code {\n\t\t0 => crate::Telemetry::Schema::PropertyType::String,\n\t\t1 => crate::Telemetry::Schema::PropertyType::Integer,\n\t\t_ => crate::Telemetry::Schema::PropertyType::Boolean,\n\t}\n}\n\n");
+
+	Out.push_str(&format!("const fn Build_Properties() -> [crate::Telemetry::Schema::Property; {Property_Count}] {{\n\tlet mut Rows:[crate::Telemetry::Schema::Property; {Property_Count}] = [crate::Telemetry::Schema::Property {{\n\t\tKey:\"\",\n\t\tType:crate::Telemetry::Schema::PropertyType::String,\n\t\tRequired:false,\n\t\tPrivacy:crate::Telemetry::Schema::Privacy::Public,\n\t\tOTelAttribute:\"\",\n\t\tOneDSKey:\"\",\n\t}}; {Property_Count}];\n\n\tlet mut Index = 0usize;\n\n\twhile Index < {Property_Count} {{\n\t\tRows[Index] = crate::Telemetry::Schema::Property {{\n\t\t\tKey:Text(STRINGS, PROP_KEY, Index),\n\t\t\tType:Property_Type_Of(PROP_TYPE[Index]),\n\t\t\tRequired:PROP_REQUIRED[Index] != 0,\n\t\t\tPrivacy:Privacy_Of(PROP_PRIVACY[Index]),\n\t\t\tOTelAttribute:Text(STRINGS, PROP_OTEL, Index),\n\t\t\tOneDSKey:Text(STRINGS, PROP_ONEDS, Index),\n\t\t}};\n\n\t\tIndex += 1;\n\t}}\n\n\tRows\n}}\n\n"));
+
+	Out.push_str("const PROPERTIES:&[crate::Telemetry::Schema::Property] = &Build_Properties();\n\n");
 
 	// Keys constants (deduped).
 	let mut SeenKeys:Vec<&'static str> = Vec::new();
@@ -1832,46 +1903,20 @@ pub fn Render_Rust() -> String {
 
 	Out.push_str("}\n\n");
 
-	// Mapping table.
+	// Mapping table, built from the same packed columns.
 	Out.push_str("/// One row of the generated OTel / 1DS mapping table.\n#[derive(Clone, Copy, Debug)]\npub struct Mapping {\n\tpub Event:Event,\n\tpub Kind:&'static str,\n\tpub Severity:&'static str,\n\tpub Privacy:&'static str,\n\tpub OTelName:&'static str,\n\tpub OneDSName:&'static str,\n\tpub OTelAttributes:&'static [(&'static str, &'static str)],\n\tpub OneDSKeys:&'static [(&'static str, &'static str)],\n}\n\n");
 
-	Out.push_str("/// Closed OTel and 1DS mapping table for every generated event.\npub const MAPPINGS:&[Mapping] = &[\n");
+	Out.push_str(&format!("const fn Build_Pairs(Left:&[u16], Right:&[u16]) -> [(&'static str, &'static str); {Property_Count}] {{\n\tlet mut Out:[(&'static str, &'static str); {Property_Count}] = [(\"\", \"\"); {Property_Count}];\n\n\tlet mut Index = 0usize;\n\n\twhile Index < {Property_Count} {{\n\t\tOut[Index] = (Text(STRINGS, Left, Index), Text(STRINGS, Right, Index));\n\n\t\tIndex += 1;\n\t}}\n\n\tOut\n}}\n\n"));
 
-	for Each in EVENTS {
-		Out.push_str(&format!("\tMapping {{ Event:Event::{}, Kind:\"{}\", Severity:\"{}\", Privacy:\"{}\", OTelName:\"{}\", OneDSName:\"{}\", OTelAttributes:&[", Each.Variant, Each.Kind.AsStr(), Each.Severity.AsStr(), Each.Privacy.AsStr(), EscapeRust(Each.OTelName), EscapeRust(Each.OneDSName)));
+	Out.push_str("const OTEL_PAIRS:&[(&'static str, &'static str)] = &Build_Pairs(PROP_KEY, PROP_OTEL);\n\nconst ONEDS_PAIRS:&[(&'static str, &'static str)] = &Build_Pairs(PROP_KEY, PROP_ONEDS);\n\n");
 
-		for Prop in Each.Properties {
-			Out.push_str(&format!(
-				"(\"{}\", \"{}\"), ",
-				EscapeRust(Prop.Key),
-				EscapeRust(Prop.OTelAttribute)
-			));
-		}
+	Out.push_str("const fn Kind_Word(Code:u16) -> &'static str {\n\tmatch Code {\n\t\t0 => \"span\",\n\t\t1 => \"event\",\n\t\t_ => \"mark\",\n\t}\n}\n\nconst fn Severity_Word(Code:u16) -> &'static str {\n\tmatch Code {\n\t\t0 => \"debug\",\n\t\t1 => \"info\",\n\t\t2 => \"warn\",\n\t\t_ => \"error\",\n\t}\n}\n\nconst fn Privacy_Word(Code:u16) -> &'static str {\n\tmatch Code {\n\t\t0 => \"public\",\n\t\t1 => \"operational\",\n\t\t2 => \"identifier\",\n\t\t_ => \"sensitive\",\n\t}\n}\n\n");
 
-		Out.push_str("], OneDSKeys:&[");
+	let First = EVENTS[0].Variant;
 
-		for Prop in Each.Properties {
-			Out.push_str(&format!(
-				"(\"{}\", \"{}\"), ",
-				EscapeRust(Prop.Key),
-				EscapeRust(Prop.OneDSKey)
-			));
-		}
+	Out.push_str(&format!("const fn Build_Mappings() -> [Mapping; {Event_Count}] {{\n\tlet mut Rows:[Mapping; {Event_Count}] = [Mapping {{ Event:Event::{First}, Kind:\"\", Severity:\"\", Privacy:\"\", OTelName:\"\", OneDSName:\"\", OTelAttributes:&[], OneDSKeys:&[] }}; {Event_Count}];\n\n\tlet mut Index = 0usize;\n\n\twhile Index < {Event_Count} {{\n\t\tlet Start = EVENT_PROP_START[Index] as usize;\n\n\t\tlet End = EVENT_PROP_START[Index + 1] as usize;\n\n\t\tRows[Index] = Mapping {{\n\t\t\tEvent:Event::ALL[Index],\n\t\t\tKind:Kind_Word(EVENT_KIND[Index]),\n\t\t\tSeverity:Severity_Word(EVENT_SEVERITY[Index]),\n\t\t\tPrivacy:Privacy_Word(EVENT_PRIVACY[Index]),\n\t\t\tOTelName:Text(STRINGS, EVENT_OTEL, Index),\n\t\t\tOneDSName:Text(STRINGS, EVENT_ONEDS, Index),\n\t\t\tOTelAttributes:&OTEL_PAIRS[Start..End],\n\t\t\tOneDSKeys:&ONEDS_PAIRS[Start..End],\n\t\t}};\n\n\t\tIndex += 1;\n\t}}\n\n\tRows\n}}\n\n"));
 
-		Out.push_str("] },\n");
-	}
-
-	for ID in MARKS {
-		let Attrs = if *ID == "land:browserproxy:proxy:probe" {
-			"OTelAttributes:&[(\"available\", \"available\")], OneDSKeys:&[(\"available\", \"available\")]"
-		} else {
-			"OTelAttributes:&[], OneDSKeys:&[]"
-		};
-
-		Out.push_str(&format!("\tMapping {{ Event:Event::{}, Kind:\"mark\", Severity:\"info\", Privacy:\"public\", OTelName:\"{}\", OneDSName:\"{}\", {} }},\n", MarkVariant(ID), EscapeRust(ID), EscapeRust(ID), Attrs));
-	}
-
-	Out.push_str("];\n\n");
+	Out.push_str("/// Closed OTel and 1DS mapping table for every generated event.\npub const MAPPINGS:&[Mapping] = &Build_Mappings();\n\n");
 
 	// Dynamic name helpers.
 	Out.push_str("/// OTel span name for a session-start event of one tier.\npub fn SessionStartName(Tier:&str) -> String {\n\tcrate::Telemetry::Schema::SessionStartName(Tier)\n}\n\n");
@@ -2010,75 +2055,35 @@ pub fn Render_TypeScript() -> String {
 
 	Out.push_str("export type TelemetryValidation = { readonly Ok: true; readonly Event: TelemetryEventDefinition } | { readonly Ok: false; readonly Refusal: \"unknown-event\" | \"unknown-property\" | \"missing-property\" | \"invalid-property-value\" };\n\n");
 
-	// Table.
-	Out.push_str(
-		"export const TelemetryEventTable: readonly TelemetryEventDefinition[] = [\n",
-	);
+	// Compact rows: one shared string pool plus positional columns; the event
+	// table and mapping table are decoded from the same packed data.
+	let Packed = Pack();
 
-	for Each in EVENTS {
-		Out.push_str(&format!("\t{{ ID: \"{}\", Variant: \"{}\", Kind: \"{}\", Severity: \"{}\", Privacy: \"{}\", OTelName: \"{}\", OneDSName: \"{}\", Properties: [", EscapeTypeScript(Each.ID), Each.Variant, Each.Kind.AsStr(), Each.Severity.AsStr(), Each.Privacy.AsStr(), EscapeTypeScript(Each.OTelName), EscapeTypeScript(Each.OneDSName)));
+	Push_TypeScript_Pool(&mut Out, "TelemetryStrings", &Packed.Pool);
 
-		for Prop in Each.Properties {
-			Out.push_str(&format!("{{ Key: \"{}\", Type: \"{}\", Required: {}, Privacy: \"{}\", OTelAttribute: \"{}\", OneDSKey: \"{}\" }}, ", EscapeTypeScript(Prop.Key), Prop.Type.AsStr(), Prop.Required, Prop.Privacy.AsStr(), EscapeTypeScript(Prop.OTelAttribute), EscapeTypeScript(Prop.OneDSKey)));
-		}
+	Out.push_str("const TelemetryKinds = [\"span\", \"event\", \"mark\"] as const;\n\nconst TelemetrySeverities = [\"debug\", \"info\", \"warn\", \"error\"] as const;\n\nconst TelemetryPrivacies = [\"public\", \"operational\", \"identifier\", \"sensitive\"] as const;\n\nconst TelemetryPropertyTypes = [\"string\", \"integer\", \"boolean\"] as const;\n\n");
 
-		Out.push_str("] },\n");
-	}
+	Out.push_str("const TelemetryPropertyColumns: readonly (readonly [number, number, number, number, number, number])[] = [\n");
 
-	for ID in MARKS {
-		let V = MarkVariant(ID);
-
-		let Props = if *ID == "land:browserproxy:proxy:probe" {
-			"Properties: [{ Key: \"available\", Type: \"boolean\", Required: false, Privacy: \"operational\", OTelAttribute: \"available\", OneDSKey: \"available\" }] "
-		} else {
-			"Properties: [] "
-		};
-
-		Out.push_str(&format!("\t{{ ID: \"{}\", Variant: \"{}\", Kind: \"mark\", Severity: \"info\", Privacy: \"public\", OTelName: \"{}\", OneDSName: \"{}\", {} }},\n", EscapeTypeScript(ID), V, EscapeTypeScript(ID), EscapeTypeScript(ID), Props));
+	for Index in 0..Packed.Property_Count {
+		Out.push_str(&format!("\t[{}, {}, {}, {}, {}, {}],\n", Packed.Prop_Key[Index], Packed.Prop_Type[Index], Packed.Prop_Required[Index], Packed.Prop_Privacy[Index], Packed.Prop_OTel[Index], Packed.Prop_OneDS[Index]));
 	}
 
 	Out.push_str("];\n\n");
 
-	// Mapping table.
-	Out.push_str(
-		"export const TelemetryMappings: readonly TelemetryMapping[] = [\n",
-	);
+	Out.push_str("const TelemetryPropertyTable: readonly TelemetryPropertyDefinition[] = TelemetryPropertyColumns.map((Row) => ({\n\tKey: TelemetryStrings[Row[0]]!,\n\tType: TelemetryPropertyTypes[Row[1]]!,\n\tRequired: Row[2] === 1,\n\tPrivacy: TelemetryPrivacies[Row[3]]!,\n\tOTelAttribute: TelemetryStrings[Row[4]]!,\n\tOneDSKey: TelemetryStrings[Row[5]]!,\n}));\n\n");
 
-	for Each in EVENTS {
-		Out.push_str(&format!("\t{{ Event: \"{}\", Kind: \"{}\", Severity: \"{}\", Privacy: \"{}\", OTelName: \"{}\", OneDSName: \"{}\", OTelAttributes: [", Each.Variant, Each.Kind.AsStr(), Each.Severity.AsStr(), Each.Privacy.AsStr(), EscapeTypeScript(Each.OTelName), EscapeTypeScript(Each.OneDSName)));
+	Out.push_str("const TelemetryEventColumns: readonly (readonly [number, number, number, number, number, number, number, number])[] = [\n");
 
-		for Prop in Each.Properties {
-			Out.push_str(&format!(
-				"[\"{}\", \"{}\"], ",
-				EscapeTypeScript(Prop.Key),
-				EscapeTypeScript(Prop.OTelAttribute)
-			));
-		}
-
-		Out.push_str("], OneDSKeys: [");
-
-		for Prop in Each.Properties {
-			Out.push_str(&format!(
-				"[\"{}\", \"{}\"], ",
-				EscapeTypeScript(Prop.Key),
-				EscapeTypeScript(Prop.OneDSKey)
-			));
-		}
-
-		Out.push_str("] },\n");
-	}
-
-	for ID in MARKS {
-		let Attrs = if *ID == "land:browserproxy:proxy:probe" {
-			"OTelAttributes: [[\"available\", \"available\"]], OneDSKeys: [[\"available\", \"available\"]]"
-		} else {
-			"OTelAttributes: [], OneDSKeys: []"
-		};
-
-		Out.push_str(&format!("\t{{ Event: \"{}\", Kind: \"mark\", Severity: \"info\", Privacy: \"public\", OTelName: \"{}\", OneDSName: \"{}\", {} }},\n", MarkVariant(ID), EscapeTypeScript(ID), EscapeTypeScript(ID), Attrs));
+	for Index in 0..Packed.Event_Count {
+		Out.push_str(&format!("\t[{}, {}, {}, {}, {}, {}, {}, {}],\n", Packed.Event_ID[Index], Packed.Event_Variant[Index], Packed.Event_Kind[Index], Packed.Event_Severity[Index], Packed.Event_Privacy[Index], Packed.Event_OTel[Index], Packed.Event_OneDS[Index], Packed.Event_Prop_Start[Index]));
 	}
 
 	Out.push_str("];\n\n");
+
+	Out.push_str("export const TelemetryEventTable: readonly TelemetryEventDefinition[] = TelemetryEventColumns.map((Row, Index) => {\n\tconst End = Index + 1 < TelemetryEventColumns.length ? TelemetryEventColumns[Index + 1]![7] : TelemetryPropertyTable.length;\n\n\treturn {\n\t\tID: TelemetryStrings[Row[0]]!,\n\t\tVariant: TelemetryStrings[Row[1]]!,\n\t\tKind: TelemetryKinds[Row[2]]!,\n\t\tSeverity: TelemetrySeverities[Row[3]]!,\n\t\tPrivacy: TelemetryPrivacies[Row[4]]!,\n\t\tOTelName: TelemetryStrings[Row[5]]!,\n\t\tOneDSName: TelemetryStrings[Row[6]]!,\n\t\tProperties: TelemetryPropertyTable.slice(Row[7], End),\n\t};\n});\n\n");
+
+	Out.push_str("export const TelemetryMappings: readonly TelemetryMapping[] = TelemetryEventTable.map((Each) => ({\n\tEvent: Each.Variant,\n\tKind: Each.Kind,\n\tSeverity: Each.Severity,\n\tPrivacy: Each.Privacy,\n\tOTelName: Each.OTelName,\n\tOneDSName: Each.OneDSName,\n\tOTelAttributes: Each.Properties.map((Prop) => [Prop.Key, Prop.OTelAttribute] as const),\n\tOneDSKeys: Each.Properties.map((Prop) => [Prop.Key, Prop.OneDSKey] as const),\n}));\n\n");
 
 	// Functions.
 	Out.push_str("const Tiers = [\"mountain\", \"air\", \"echo\", \"rest\", \"grove\", \"mist\", \"sidecar\", \"common\"] as const;\n\n");

@@ -1875,17 +1875,21 @@ pub fn Render_Rust(Wires:&[String]) -> String {
 
 	Out.push_str("/// One Common IPC channel's policy row.\n#[derive(Clone, Copy, Debug, PartialEq, Eq)]\npub struct ChannelPolicy {\n\t/// The channel wire string.\n\tpub Wire:&'static str,\n\n\t/// The carrier.\n\tpub Carrier:Carrier,\n\n\t/// What a slow consumer sees.\n\tpub Backpressure:Backpressure,\n\n\t/// Backpressure capacity in frames or messages.\n\tpub Capacity:u32,\n\n\t/// How repeated notifications may be folded.\n\tpub Coalescing:Coalescing,\n}\n\n");
 
-	Out.push_str("/// Every Common IPC channel's policy row in registry order.\npub const CHANNEL_POLICIES:&[ChannelPolicy] = &[\n");
+	Out.push_str("/// Every Common IPC channel wire in registry order.\nconst CHANNEL_WIRES:&[&str] = &[\n");
 
 	for Wire in Wires {
-		Out.push_str("\tChannelPolicy {\n\t\tWire:\"");
+		Out.push_str("\t\"");
 
 		Out.push_str(&Escape(Wire));
 
-		Out.push_str("\",\n\n\t\tCarrier:Carrier::TauriIPC,\n\n\t\tBackpressure:Backpressure::DropOldest,\n\n\t\tCapacity:1024,\n\n\t\tCoalescing:Coalescing::None,\n\t},\n\n");
+		Out.push_str("\",\n");
 	}
 
-	Out.push_str("];\n\n/// Resolve one channel policy row by its wire string.\npub fn ResolveChannel(Wire:&str) -> Option<&'static ChannelPolicy> {\n\tCHANNEL_POLICIES.iter().find(|Each| Each.Wire == Wire)\n}\n\n");
+	Out.push_str("];\n\n");
+
+	Out.push_str(&format!("const fn Build_Channels() -> [ChannelPolicy; {}] {{\n\tlet mut Rows:[ChannelPolicy; {}] = [ChannelPolicy {{\n\t\tWire:\"\",\n\t\tCarrier:Carrier::TauriIPC,\n\t\tBackpressure:Backpressure::DropOldest,\n\t\tCapacity:1024,\n\t\tCoalescing:Coalescing::None,\n\t}}; {}];\n\n\tlet mut Index = 0usize;\n\n\twhile Index < {} {{\n\t\tRows[Index] = ChannelPolicy {{\n\t\t\tWire:CHANNEL_WIRES[Index],\n\t\t\tCarrier:Carrier::TauriIPC,\n\t\t\tBackpressure:Backpressure::DropOldest,\n\t\t\tCapacity:1024,\n\t\t\tCoalescing:Coalescing::None,\n\t\t}};\n\n\t\tIndex += 1;\n\t}}\n\n\tRows\n}}\n\n", Wires.len(), Wires.len(), Wires.len(), Wires.len()));
+
+	Out.push_str("/// Every Common IPC channel's policy row in registry order.\npub const CHANNEL_POLICIES:&[ChannelPolicy] = &Build_Channels();\n\n/// Resolve one channel policy row by its wire string.\npub fn ResolveChannel(Wire:&str) -> Option<&'static ChannelPolicy> {\n\tCHANNEL_POLICIES.iter().find(|Each| Each.Wire == Wire)\n}\n\n");
 
 	Out.push_str("/// gRPC frame header size in bytes (flag plus length).\npub const gRPC_FRAME_HEADER_BYTES:usize = 5;\n\n");
 
