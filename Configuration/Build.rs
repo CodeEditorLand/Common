@@ -112,6 +112,12 @@ fn EmitErrorTaxonomy() -> Result<(), Box<dyn std::error::Error>> {
 
 fn EmitProjection(Path:&str, Content:&str) -> std::io::Result<()> {
 	if std::fs::read_to_string(Path).ok().as_deref() != Some(Content) {
+		if let Some(Parent) = std::path::Path::new(Path).parent() {
+			if !Parent.as_os_str().is_empty() {
+				std::fs::create_dir_all(Parent)?;
+			}
+		}
+
 		std::fs::write(Path, Content)?;
 	}
 
