@@ -381,8 +381,6 @@ pub struct Catalog<S:Schema> {
 	pub Instances:Vec<Instance<S>>,
 }
 
-/// Compatibility alias: `Knowledge<S>` is `Catalog<S>`.
-pub type Knowledge<S> = Catalog<S>;
 
 impl<S:Schema> Catalog<S> {
 	/// Builds a catalog from typed instances.
@@ -722,22 +720,71 @@ pub mod Process {
 		}
 	}
 }
-/// A typed in-memory buffer of instances for one schema, parameterized by backing/layout/policy/codec/provenance/measurement/capability/cursor.
-pub struct Buffer<S:Schema, Backing = VecBacking, Layout = RowLayout, Policy = OwnedPolicy, Codec = IdentityCodec, Provenance = UpstreamVersionProvenance, Measurement = CountMeasurement, Capability = NoCapability, Cursor = ReadCursor> {
-	/// Buffered typed instances.
-	pub Instances:Vec<Instance<S>>,
-	Marker:std::marker::PhantomData<fn() -> (Backing, Layout, Policy, Codec, Provenance, Measurement, Capability, Cursor)>,
+/// The one BufferBacking strategy trait: one generic parameter `B` carries layout/policy/codec/version/measurement/cursor/capability and storage.
+pub trait BufferBacking<S:Schema> {
+	/// Row layout marker.
+	type Layout;
+	/// Ownership/lifetime policy marker.
+	type Policy;
+	/// Codec marker (wire codecs only at boundaries).
+	type Codec;
+	/// Version/provenance marker.
+	type Version;
+	/// Measurement marker.
+	type Measurement;
+	/// Cursor/window marker.
+	type Cursor;
+	/// Capability marker.
+	type Capability;
+	/// Storage type owned by the backing.
+	type Storage;
+	/// Backing label.
+	fn Name() -> &'static str;
 }
 
-impl<S:Schema, Backing, Layout, Policy, Codec, Provenance, Measurement, Capability, Cursor> Default for Buffer<S, Backing, Layout, Policy, Codec, Provenance, Measurement, Capability, Cursor> {
+/// Vec-backed owned buffer (default).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)] pub struct VecBacking;
+impl<S:Schema> BufferBacking<S> for VecBacking { type Layout = RowLayout; type Policy = OwnedPolicy; type Codec = IdentityCodec; type Version = UpstreamVersionProvenance; type Measurement = CountMeasurement; type Cursor = ReadCursor; type Capability = NoCapability; type Storage = Vec<Instance<S>>; fn Name() -> &'static str { "Vec" } }
+/// Ring-backed bounded buffer.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)] pub struct RingBacking;
+impl<S:Schema> BufferBacking<S> for RingBacking { type Layout = RowLayout; type Policy = BoundedPolicy; type Codec = IdentityCodec; type Version = UpstreamVersionProvenance; type Measurement = CountMeasurement; type Cursor = StreamCursor; type Capability = NoCapability; type Storage = Vec<Instance<S>>; fn Name() -> &'static str { "Ring" } }
+/// Bytes-backed wire boundary buffer (codec boundaries only).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)] pub struct BytesBacking;
+impl<S:Schema> BufferBacking<S> for BytesBacking { type Layout = PackedLayout; type Policy = OwnedPolicy; type Codec = HostedBoundaryCodec; type Version = UpstreamVersionProvenance; type Measurement = CountMeasurement; type Cursor = ReadCursor; type Capability = NoCapability; type Storage = Vec<Instance<S>>; fn Name() -> &'static str { "Bytes" } }
+/// Columnar buffer.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)] pub struct ColumnarBacking;
+impl<S:Schema> BufferBacking<S> for ColumnarBacking { type Layout = ColumnarLayout; type Policy = OwnedPolicy; type Codec = IdentityCodec; type Version = UpstreamVersionProvenance; type Measurement = WeightMeasurement; type Cursor = IndexCursor; type Capability = CapabilityLabel; type Storage = Vec<Instance<S>>; fn Name() -> &'static str { "Columnar" } }
+/// Redb-backed versioned buffer.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)] pub struct RedbBacking;
+impl<S:Schema> BufferBacking<S> for RedbBacking { type Layout = RowLayout; type Policy = VersionedPolicy; type Codec = IdentityCodec; type Version = UpstreamVersionProvenance; type Measurement = SupportScoreMeasurement; type Cursor = SeekCursor; type Capability = CapabilityLabel; type Storage = Vec<Instance<S>>; fn Name() -> &'static str { "Redb" } }
+/// Mmap-backed borrowed buffer.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)] pub struct MmapBacking;
+impl<S:Schema> BufferBacking<S> for MmapBacking { type Layout = SparseLayout; type Policy = BorrowedPolicy; type Codec = IdentityCodec; type Version = UpstreamVersionProvenance; type Measurement = CountMeasurement; type Cursor = SeekCursor; type Capability = NoCapability; type Storage = Vec<Instance<S>>; fn Name() -> &'static str { "Mmap" } }
+/// Stream-backed append-only buffer.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)] pub struct StreamBacking;
+impl<S:Schema> BufferBacking<S> for StreamBacking { type Layout = PackedLayout; type Policy = AppendOnlyPolicy; type Codec = HostedBoundaryCodec; type Version = UpstreamVersionProvenance; type Measurement = CountMeasurement; type Cursor = StreamCursor; type Capability = NoCapability; type Storage = Vec<Instance<S>>; fn Name() -> &'static str { "Stream" } }
+/// Shard-backed coverage buffer.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)] pub struct ShardBacking;
+impl<S:Schema> BufferBacking<S> for ShardBacking { type Layout = ColumnarLayout; type Policy = VersionedPolicy; type Codec = IdentityCodec; type Version = UpstreamVersionProvenance; type Measurement = CoverageMeasurement; type Cursor = IndexCursor; type Capability = CapabilityLabel; type Storage = Vec<Instance<S>>; fn Name() -> &'static str { "Shard" } }
+
+/// A typed view/window/cursor over instances of one schema with ONE backing strategy parameter.
+pub struct Buffer<S:Schema, B:BufferBacking<S> = VecBacking> {
+	/// Buffered typed instances (the view window).
+	pub Instances:Vec<Instance<S>>,
+	Marker:std::marker::PhantomData<fn() -> B>,
+}
+
+impl<S:Schema, B:BufferBacking<S>> Default for Buffer<S, B> {
 	fn default() -> Self { Self { Instances:Vec::new(), Marker:std::marker::PhantomData } }
 }
 
-impl<S:Schema, Backing, Layout, Policy, Codec, Provenance, Measurement, Capability, Cursor> Buffer<S, Backing, Layout, Policy, Codec, Provenance, Measurement, Capability, Cursor> {
-	/// Creates an empty buffer.
+impl<S:Schema, B:BufferBacking<S>> Buffer<S, B> {
+	/// Creates an empty buffer view.
 	pub fn New() -> Self { Self { Instances:Vec::new(), Marker:std::marker::PhantomData } }
-	/// Creates a buffer from typed instances.
+	/// Creates a buffer view from typed instances.
 	pub fn From(Instances:Vec<Instance<S>>) -> Self { Self { Instances, Marker:std::marker::PhantomData } }
+	/// Backing label.
+	pub fn Backing_Name() -> &'static str { B::Name() }
 	/// Number of buffered instances.
 	pub fn Len(&self) -> usize { self.Instances.len() }
 	/// Whether the buffer is empty.
@@ -745,22 +792,22 @@ impl<S:Schema, Backing, Layout, Policy, Codec, Provenance, Measurement, Capabili
 	/// Appends one instance.
 	pub fn Append(&mut self, Instance:Instance<S>) { self.Instances.push(Instance); }
 	/// Extends the buffer with another buffer's instances.
-	pub fn Extend(&mut self, Other:Buffer<S>) { self.Instances.extend(Other.Instances); }
+	pub fn Extend(&mut self, Other:Buffer<S, B>) { self.Instances.extend(Other.Instances); }
 	/// Merges another buffer, skipping duplicate instance ids.
-	pub fn Merge(&mut self, Other:Buffer<S>) {
+	pub fn Merge(&mut self, Other:Buffer<S, B>) {
 		let Existing:std::collections::BTreeSet<String> = self.Instances.iter().map(|Each| Each.ID.clone()).collect();
 		for Each in Other.Instances { if !Existing.contains(&Each.ID) { self.Instances.push(Each); } }
 	}
 	/// Drains every buffered instance.
 	pub fn Drain(&mut self) -> Vec<Instance<S>> { std::mem::take(&mut self.Instances) }
-	/// Clones a range of buffered instances.
+	/// Clones a range of buffered instances (typed window).
 	pub fn Slice(&self, Range:std::ops::Range<usize>) -> Vec<Instance<S>>
 	where
 		S::Row:Clone,
 		S::Policy:Clone,
 		S::Provenance:Clone,
 	{
-		self.Instances.iter().filter(|_| true).skip(Range.start).take(Range.end.saturating_sub(Range.start)).map(|Each| Instance::With_Policy(Each.ID.clone(), Each.Row.clone(), Each.Policy.clone(), Each.Provenance.clone())).collect()
+		self.Instances.iter().skip(Range.start).take(Range.end.saturating_sub(Range.start)).map(|Each| Instance::With_Policy(Each.ID.clone(), Each.Row.clone(), Each.Policy.clone(), Each.Provenance.clone())).collect()
 	}
 	/// Filters buffered instances by predicate.
 	pub fn Filter<F:Fn(&Instance<S>) -> bool>(&self, Predicate:F) -> Vec<&Instance<S>> {
@@ -808,10 +855,63 @@ impl<S:Schema, Backing, Layout, Policy, Codec, Provenance, Measurement, Capabili
 	}
 }
 
-/// Typed buffer aliases for Catalog/Knowledge collections.
-pub type KnowledgeBuffer<S> = Buffer<S>;
-pub type CatalogBuffer<S> = Buffer<S>;
+/// Capability extension traits gating Buffer operations.
+pub trait ReadBuffer<S:Schema> { fn Read(&self) -> &[Instance<S>]; }
+impl<S:Schema, B:BufferBacking<S>> ReadBuffer<S> for Buffer<S, B> { fn Read(&self) -> &[Instance<S>] { &self.Instances } }
+pub trait WriteBuffer<S:Schema> { fn Write(&mut self, Instance:Instance<S>); }
+impl<S:Schema, B:BufferBacking<S>> WriteBuffer<S> for Buffer<S, B> { fn Write(&mut self, Instance:Instance<S>) { self.Instances.push(Instance); } }
+pub trait SeekBuffer<S:Schema> { fn Seek(&self, Index:usize) -> Option<&Instance<S>>; }
+impl<S:Schema, B:BufferBacking<S>> SeekBuffer<S> for Buffer<S, B> { fn Seek(&self, Index:usize) -> Option<&Instance<S>> { self.Instances.get(Index) } }
+pub trait StreamBuffer<S:Schema> { fn Stream(&self) -> impl Iterator<Item = &Instance<S>>; }
+impl<S:Schema, B:BufferBacking<S>> StreamBuffer<S> for Buffer<S, B> { fn Stream(&self) -> impl Iterator<Item = &Instance<S>> { self.Instances.iter() } }
+pub trait FoldBuffer<S:Schema> { fn Fold_Count(&self, Predicate:&dyn Fn(&Instance<S>) -> bool) -> usize; }
+impl<S:Schema, B:BufferBacking<S>> FoldBuffer<S> for Buffer<S, B> { fn Fold_Count(&self, Predicate:&dyn Fn(&Instance<S>) -> bool) -> usize { self.Instances.iter().filter(|Each| Predicate(Each)).count() } }
+pub trait IndexBuffer<S:Schema> { fn Index_Of(&self, ID:&str) -> Option<usize>; }
+impl<S:Schema, B:BufferBacking<S>> IndexBuffer<S> for Buffer<S, B> { fn Index_Of(&self, ID:&str) -> Option<usize> { self.Instances.iter().position(|Each| Each.ID == ID) } }
 
+/// Knowledge/Catalog owns storage/sharding/version/provenance/measurement; Buffer is its typed view.
+pub struct Knowledge<S:Schema> {
+	/// Known typed instances.
+	pub Instances:Vec<Instance<S>>,
+	/// Schema/version label.
+	pub Version:String,
+	/// Provenance label.
+	pub Provenance:String,
+	/// Sharding label.
+	pub Shard:String,
+}
+impl<S:Schema> Default for Knowledge<S> { fn default() -> Self { Self { Instances:Vec::new(), Version:String::from("1"), Provenance:String::new(), Shard:String::from("Default") } } }
+impl<S:Schema> Knowledge<S> {
+	/// Creates an empty knowledge collection with default metadata.
+	pub fn New() -> Self { Self::default() }
+	/// Number of known instances.
+	pub fn Len(&self) -> usize { self.Instances.len() }
+	/// Adds one instance.
+	pub fn Push(&mut self, Instance:Instance<S>) { self.Instances.push(Instance); }
+	/// Typed buffer view over the knowledge instances.
+	pub fn View(&self) -> Buffer<S, VecBacking>
+	where
+		S::Row:Clone,
+		S::Policy:Clone,
+		S::Provenance:Clone,
+	{
+		Buffer::From(self.Instances.iter().map(|Each| Instance::With_Policy(Each.ID.clone(), Each.Row.clone(), Each.Policy.clone(), Each.Provenance.clone())).collect())
+	}
+	/// Catalog measurement by node kind.
+	pub fn Measure(&self) -> super::Graph::Evaluation {
+		let mut By_Kind = std::collections::BTreeMap::new();
+		for Each in &self.Instances { *By_Kind.entry(Each.Kind.As_Str().to_string()).or_insert(0) += 1; }
+		super::Graph::Evaluation { Nodes:self.Instances.len(), Edges:0, By_Kind, By_Relation:std::collections::BTreeMap::new() }
+	}
+}
+
+/// Typed buffer aliases.
+pub type CatalogBuffer<S> = Buffer<S, VecBacking>;
+pub type WireBuffer<S> = Buffer<S, BytesBacking>;
+pub type ProcessBuffer<S> = Buffer<S, VecBacking>;
+pub type StreamBufferType<S> = Buffer<S, StreamBacking>;
+pub type GraphBuffer<S> = Buffer<S, VecBacking>;
+pub type EdgeBuffer<R> = Vec<super::Graph::Edge<R>>;
 /// Buffer property marker trait.
 pub trait BufferProperty { fn Name() -> &'static str; }
 
@@ -971,7 +1071,7 @@ pub mod ProcessPipeline {
 		if Pipeline.Stages.is_empty() { return Err(format!("process pipeline `{}`: needs at least one stage", Pipeline.ID)); }
 		for (Position, Stage) in Pipeline.Stages.iter().enumerate() {
 			if Stage.Process.trim().is_empty() || Stage.Input_Buffer.trim().is_empty() || Stage.Output_Buffer.trim().is_empty() { return Err(format!("process pipeline `{}`: stage {Position} needs process and input/output buffers", Pipeline.ID)); }
-			if let Some(Next) = Pipeline.Stages.get(Position + 1) { if Next.Input_Buffer != Stage.Output_Buffer { return Err(format!("process pipeline `{}`: stage {Position} output `{}` does not feed next input `{}"", Pipeline.ID, Stage.Output_Buffer, Next.Input_Buffer)); } }
+			if let Some(Next) = Pipeline.Stages.get(Position + 1) { if Next.Input_Buffer != Stage.Output_Buffer { return Err(format!("process pipeline `{}`: stage {Position} output `{}` does not feed next input `{}`", Pipeline.ID, Stage.Output_Buffer, Next.Input_Buffer)); } }
 		}
 		if Pipeline.Stages[0].Input_Buffer != Pipeline.Input_Schema { return Err(format!("process pipeline `{}`: first stage input does not match input schema", Pipeline.ID)); }
 		if Pipeline.Stages[Pipeline.Stages.len() - 1].Output_Buffer != Pipeline.Output_Schema { return Err(format!("process pipeline `{}`: last stage output does not match output schema", Pipeline.ID)); }

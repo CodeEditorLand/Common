@@ -1,4 +1,4 @@
-//! # Common::Provider::Registration: the one authored provider-registration family table
+//! # Common::Provider::Registration: the derived provider-registration family table
 //!
 //! ## Contract
 //!
@@ -9,7 +9,9 @@
 //!   family contract has one vocabulary; this table keeps the provider-specific
 //!   key kind, selector, storage and docs helpers.
 //! - `Key_Kind`: `Handle`, `Identifier` or `Selector`.
-//! - `Rows`: one authored row per family naming its canonical `Name`, key kind,
+//! - `Rows`: the generated projection derived from versioned upstream VS Code
+//!   facts by `Maintain Codegen ObjectOwnership` (`ProviderRegistrationTable.rs`);
+//!   one row per family naming its canonical `Name`, key kind,
 //!   whether the registration carries a document selector, the owning Element
 //!   state (`Owner`), the state map it is stored in (`Storage`) and its `Docs`.
 //! - `Validate`: refuses a missing/duplicate family or name, empty owner,

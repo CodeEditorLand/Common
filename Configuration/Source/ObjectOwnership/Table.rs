@@ -1,8 +1,10 @@
-//! # Common::ObjectOwnership::Table: the one authored per-object ownership family table
+//! # Common::ObjectOwnership::Table: the derived per-object ownership family table
 //!
 //! ## Contract
 //!
-//! - `Rows`: the only authored list of owned object families (status item ids,
+//! - `Rows`: the generated projection of the owned object families derived from
+//!   versioned upstream VS Code facts by `Maintain Codegen ObjectOwnership`
+//!   (`ObjectOwnershipTable.rs`); the family set is (status item ids,
 //!   SCM provider ids/handles, command ids, webview/terminal/test/debug handles,
 //!   language provider handles, diagnostics, decorations, tasks, comments,
 //!   notebooks and chat). Each row names its id shape, registration
