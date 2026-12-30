@@ -104,6 +104,10 @@ pub mod SurfaceTaxonomy;
 /// transport layer and telemetry
 pub mod Communication;
 
+/// the one authored product-disable policy owner projected into
+/// SurfaceDescriptor DisablePolicy rows
+pub mod Disable;
+
 pub use Contract::{
 	Authentication,
 	Chat,

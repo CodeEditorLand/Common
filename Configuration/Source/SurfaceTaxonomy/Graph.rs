@@ -12,9 +12,10 @@
 //!   Versions, Measures) live here as typed proposals for the core fold, and
 //!   the core Owns/Encodes/Routes/Guards/Verifies/Implements/Projects markers are
 //!   reused unchanged.
-//! - Schema extends the core Kind trait with the generated-family metadata
-//!   (Kinds, Count) so Cell<S: Schema> / Contract<S: Schema> are aliases of the
-//!   core Node<K> and Graph<S, R> is the core Graph<K, R>; Describe, Validate,
+//! - Schema is the core Surface::Schema trait (Role compatibility alias):
+//!   Instance<S: Schema> (Specialization compatibility alias) is the core
+//!   Node<S> typed hole; Cell/Contract/Hole/Node are the core compatibility
+//!   aliases and Graph<S, R> is the core Graph<K, R>. Describe, Validate,
 //!   Transform, Verify, Measure, Project, Compose and Evaluate are generic over
 //!   the Schema/Relation pair and delegate to the core Graph where homogeneous.
 //! - TypedGraph is the closed heterogeneous composition of core Node<K> and
@@ -128,16 +129,17 @@ pub use super::super::Surface::Schema::Schema as Role;
 /// Kind (meta) -> Schema (knowable category) -> Instance<S> (known typed hole)
 /// -> Fact/Row (data) -> Catalog/Knowledge (all known) -> Graph (instances +
 /// relations).
-pub type Instance<S> = super::super::Surface::Schema::Node<S>;
+pub type Instance<S:super::super::Surface::Schema::Schema> = super::super::Surface::Schema::Node<S>;
 
 /// Specialization<R> compatibility alias of Instance<R>.
-pub type Specialization<R> = Instance<R>;
+pub type Specialization<R:super::super::Surface::Schema::Schema> = Instance<R>;
 
 /// Canonical alias: one typed relation edge of schema R.
-pub type ContractEdge<R> = super::super::Surface::Graph::Edge<R>;
+pub type ContractEdge<R:super::super::Surface::Graph::Relation> = super::super::Surface::Graph::Edge<R>;
 
 /// Canonical alias: one homogeneous typed graph of schema S and relation R.
-pub type Graph<S, R> = super::super::Surface::Graph::Graph<S, R>;
+pub type Graph<S:super::super::Surface::Schema::Schema, R:super::super::Surface::Graph::Relation> =
+	super::super::Surface::Graph::Graph<S, R>;
 
 /// Typed Kind specialization for NodeKind::Type (Row = normalized TypeShape).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]

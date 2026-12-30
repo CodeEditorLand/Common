@@ -1,13 +1,17 @@
 //! # Common::SurfaceTaxonomy: the complete Surface-adjacent type taxonomy and shape graph
 //!
-//! ## Naming stack (user decision)
+//! ## Naming (user decision)
 //!
-//! Kind (meta) -> Schema (knowable category; the core Surface::Schema trait,
-//! with Role as its compatibility alias) -> Instance<S: Schema> (the single
-//! generic primitive / known typed hole carrying S::Row, S::Policy and
-//! S::Provenance; Specialization<S> is its compatibility alias) -> Fact/Row
-//! (typed data) -> Catalog/Knowledge (all known facts: ShapeCatalog) -> Graph
-//! (instances + Relation edges: core Graph<K, R> and TypedGraph).
+//! Two names: Schema (one trait: associated Row/Policy/Provenance/Kind plus
+//! Columns/ALL/COUNT/Visitors; the generated knowable category) and
+//! Instance<S: Schema> (one runtime wrapper carrying row/policy/provenance; the
+//! single generic primitive). Kind is the enum/associated const inside Schema;
+//! Fact/Row/Node/Edge/Catalog/Knowledge/Graph are aliases/views/methods over
+//! Instance<S> or S::Row (ShapeCatalog is the catalog of typed facts); Role,
+//! Specialization, Node, Hole, Cell and Contract are compatibility aliases
+//! only. One trait, one struct, one operation set (Describe/Validate/Transform/
+//! Verify/Measure/Project), one gate; schemas/rows/ALL/COUNT/visitors are
+//! generated from VS Code facts.
 //!
 //! ## Decision (type graph)
 //!

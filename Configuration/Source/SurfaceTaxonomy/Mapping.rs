@@ -394,10 +394,10 @@ pub struct SurfaceRow {
 pub mod Surface {
 	/// Every pattern specialization row in stable pattern order.
 	pub fn Rows() -> Vec<super::SurfaceRow> {
-		use super::super::Surface::Graph::NodeKind::Enum as Node;
-		use super::super::Surface::Graph::RelationKind::Enum as Relation;
-		use super::super::Surface::Kind::Enum as Kind;
-		use super::super::Surface::Pattern::Enum as Pattern;
+		use super::super::super::Surface::Graph::NodeKind::Enum as Node;
+		use super::super::super::Surface::Graph::RelationKind::Enum as Relation;
+		use super::super::super::Surface::Kind::Enum as Kind;
+		use super::super::super::Surface::Pattern::Enum as Pattern;
 
 		vec![
 			super::SurfaceRow {
@@ -600,13 +600,13 @@ pub mod Surface {
 	}
 
 	/// The specialization row of one pattern, or None.
-	pub fn Of(Pattern:super::super::Surface::Pattern::Enum) -> Option<super::SurfaceRow> {
+	pub fn Of(Pattern:super::super::super::Surface::Pattern::Enum) -> Option<super::SurfaceRow> {
 		Rows().into_iter().find(|Each| Each.Pattern == Pattern)
 	}
 
 	/// Every surface kind mapped by the specialization rows.
-	pub fn Surface_Kinds() -> Vec<super::super::Surface::Kind::Enum> {
-		let mut Out:Vec<super::super::Surface::Kind::Enum> = Vec::new();
+	pub fn Surface_Kinds() -> Vec<super::super::super::Surface::Kind::Enum> {
+		let mut Out:Vec<super::super::super::Surface::Kind::Enum> = Vec::new();
 
 		for Row in Rows() {
 			if !Out.contains(&Row.SurfaceKind) {

@@ -97,8 +97,8 @@ pub mod ShapeCategory {
 		}
 
 		/// The default surface kind of the category.
-		pub const fn Surface_Kind(self) -> super::super::Surface::Kind::Enum {
-			use super::super::Surface::Kind::Enum as Kind;
+		pub const fn Surface_Kind(self) -> super::super::super::Surface::Kind::Enum {
+			use super::super::super::Surface::Kind::Enum as Kind;
 
 			match self {
 				Enum::Declaration => Kind::BuildDerivation,
@@ -121,8 +121,8 @@ pub mod ShapeCategory {
 		}
 
 		/// The default pattern of the category.
-		pub const fn Pattern(self) -> super::super::Surface::Pattern::Enum {
-			use super::super::Surface::Pattern::Enum as Pattern;
+		pub const fn Pattern(self) -> super::super::super::Surface::Pattern::Enum {
+			use super::super::super::Surface::Pattern::Enum as Pattern;
 
 			match self {
 				Enum::Declaration => Pattern::LocalOnly,
@@ -145,8 +145,8 @@ pub mod ShapeCategory {
 		}
 
 		/// The default universal node kind of the category.
-		pub const fn Node_Kind(self) -> super::super::Surface::Graph::NodeKind::Enum {
-			use super::super::Surface::Graph::NodeKind::Enum as Node;
+		pub const fn Node_Kind(self) -> super::super::super::Surface::Graph::NodeKind::Enum {
+			use super::super::super::Surface::Graph::NodeKind::Enum as Node;
 
 			match self {
 				Enum::Declaration => Node::Type,
@@ -169,8 +169,8 @@ pub mod ShapeCategory {
 		}
 
 		/// The default universal relation of the category.
-		pub const fn Relation_Kind(self) -> super::super::Surface::Graph::RelationKind::Enum {
-			use super::super::Surface::Graph::RelationKind::Enum as Relation;
+		pub const fn Relation_Kind(self) -> super::super::super::Surface::Graph::RelationKind::Enum {
+			use super::super::super::Surface::Graph::RelationKind::Enum as Relation;
 
 			match self {
 				Enum::Declaration => Relation::Contains,
@@ -696,8 +696,8 @@ pub mod Map {
 	pub fn Of(Fact:&super::ShapeFact) -> super::ShapeMapping {
 		match Fact {
 			super::ShapeFact::Surface(Row) => super::ShapeMapping {
-				NodeKind:super::super::Surface::Graph::NodeKind::Enum::SurfaceBoundary,
-				RelationKind:super::super::Surface::Graph::RelationKind::Enum::Owns,
+				NodeKind:super::super::super::Surface::Graph::NodeKind::Enum::SurfaceBoundary,
+				RelationKind:super::super::super::Surface::Graph::RelationKind::Enum::Owns,
 				Pattern:Row.Pattern,
 				SurfaceKind:Row.Kind,
 				Owner:Row.Owner.clone(),
@@ -737,7 +737,7 @@ pub mod Map {
 
 	/// Default mapping of one closed shape category.
 	pub fn For_Category(Category:super::ShapeCategory::Enum) -> super::ShapeMapping {
-		use super::super::Surface::Pattern::Enum as Pattern;
+		use super::super::super::Surface::Pattern::Enum as Pattern;
 
 		let NodeKind = Category.Node_Kind();
 
@@ -788,11 +788,11 @@ pub mod Map {
 	pub fn For_Type_Kind(Kind:super::super::TypeShape::TypeKind::Enum) -> super::ShapeMapping {
 		let mut Out = For_Category(super::ShapeCategory::Enum::Declaration);
 
-		Out.NodeKind = super::super::Surface::Graph::NodeKind::Enum::Type;
+		Out.NodeKind = super::super::super::Surface::Graph::NodeKind::Enum::Type;
 
-		Out.RelationKind = super::super::Surface::Graph::RelationKind::Enum::Contains;
+		Out.RelationKind = super::super::super::Surface::Graph::RelationKind::Enum::Contains;
 
-		Out.Pattern = super::super::Surface::Pattern::Enum::LocalOnly;
+		Out.Pattern = super::super::super::Surface::Pattern::Enum::LocalOnly;
 
 		Out.Capability = Kind.As_Str().to_string();
 
@@ -936,7 +936,7 @@ pub mod Extract {
 
 	/// Builds a catalog from canonical SurfaceDescriptor rows; every row is
 	/// carried unchanged as the typed Surface variant.
-	pub fn Descriptor_Rows(Rows:&[super::super::Surface::Descriptor::Struct]) -> super::ShapeCatalog {
+	pub fn Descriptor_Rows(Rows:&[super::super::super::Surface::Descriptor::Struct]) -> super::ShapeCatalog {
 		let mut Out = super::ShapeCatalog::New();
 
 		for Row in Rows {
