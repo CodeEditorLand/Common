@@ -214,13 +214,13 @@ It defines several things that the rest of the system depends on:
 
 - **Channel and Event Registries.**
 
-    `Configuration/Source/Workbench/IPC/Channel.rs` defines 572
-    [Wind][Wind] 🍃↔[Mountain][Mountain] ⛰️ channels (568 `prefix:method` colon
+    `Configuration/Source/Workbench/IPC/Channel.rs` defines 581
+    [Wind][Wind] 🍃↔[Mountain][Mountain] ⛰️ channels (577 `prefix:method` colon
     wires plus 4 non-colon wires) and
-    `Configuration/Source/Workbench/IPC/SkyEvent.rs` defines 182 `sky://`
+    `Configuration/Source/Workbench/IPC/SkyEvent.rs` defines 170 `sky://`
     events; [`Wind`][Wind] 🍃 mirrors both tables. The `sky://` catalog has no
     `sky://chat/*` or `sky://languageModel/*` wire; chat and language-model
-    state is not bridged over `sky://`.
+    state is owned by the stock renderer and not bridged over `sky://`.
 
 - **Provider contracts and language-feature types.**
 

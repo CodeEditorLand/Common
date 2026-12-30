@@ -33,37 +33,37 @@ describe("ProviderRegistration", () => {
 
 		expect(new Set(Names).size).toBe(Names.length);
 
-		expect(Names).toContain("languageFeatures");
+		expect(Names).toContain("language-provider");
 
-		expect(Names).toContain("diagnostics");
+		expect(Names).toContain("diagnostic");
 
-		expect(Names).toContain("decorations");
+		expect(Names).toContain("decoration");
 
-		expect(Names).toContain("sourceControlManagement");
+		expect(Names).toContain("scm-provider");
 
-		expect(Names).toContain("quickDiff");
-
-		expect(Names).toContain("tests");
+		expect(Names).toContain("test");
 
 		expect(Names).toContain("debug");
 
-		expect(Names).toContain("webviews");
+		expect(Names).toContain("webview");
 
-		expect(Names).toContain("terminals");
+		expect(Names).toContain("terminal");
 
-		expect(Names).toContain("tasks");
+		expect(Names).toContain("task");
 
-		expect(Names).toContain("comments");
+		expect(Names).toContain("comment");
 
-		expect(Names).toContain("notebooks");
+		expect(Names).toContain("notebook");
 
 		expect(Names).toContain("chat");
 
-		expect(ProviderRegistrationRowOf("languageFeatures")?.KeyKind).toBe(
+		expect(Names).not.toContain("quickDiff");
+
+		expect(ProviderRegistrationRowOf("language-provider")?.KeyKind).toBe(
 			"identifier",
 		);
 
-		expect(ProviderRegistrationRowOf("webviews")?.KeyKind).toBe(
+		expect(ProviderRegistrationRowOf("webview")?.KeyKind).toBe(
 			"identifier",
 		);
 
@@ -119,7 +119,7 @@ describe("ProviderRegistration", () => {
 
 		if (!Refused.Ok) expect(Refused.Refusal.Kind).toBe("duplicate");
 
-		expect(Broker.Owner("webviews", "identifier:view:tree")).toBe(
+		expect(Broker.Owner("webview", "identifier:view:tree")).toBe(
 			"cocoon-main",
 		);
 	});
@@ -157,7 +157,7 @@ describe("ProviderRegistration", () => {
 	it("refuses a wrong key kind and an unknown family", () => {
 		const Broker = new ProviderRegistrationBroker();
 
-		const WrongKind = Broker.Register("webviews", "handle:3", "owner");
+		const WrongKind = Broker.Register("webview", "handle:3", "owner");
 
 		expect(WrongKind.Ok).toBe(false);
 
@@ -189,7 +189,7 @@ describe("ProviderRegistration", () => {
 
 		expect(
 			GlobalProviderRegistrationBroker.Contains(
-				"webviews",
+				"webview",
 
 				"identifier:view:global",
 			),

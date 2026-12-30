@@ -1,0 +1,137 @@
+//! # Surface::Closure::Conform: closure conformance and negative-control invariants
+//!
+//! ## Contract
+//!
+//! - `Is_Derived_Source` accepts only an upstream fact table (`Target/Knowledge.redb#...`)
+//!   or a shared derivation owner id (`Store::Derived::`, `Upstream.`, `Derived.`,
+//!   `Maintain.`, `Rest.`); a hand-defined source is refused.
+//! - `Descriptor(Row)` runs the core `Surface::Validate::Descriptor`, then requires
+//!   an upstream-derived `Source`, concrete `Tests`/`Certificate` anchors (never
+//!   empty, `None` or `Pending` on a `Verified` row), explicit disable decisions
+//!   (`Implementation::Disabled` stays below `Reachable` with `Verification::None`)
+//!   and a non-empty closure plan for every open gap.
+//! - `Rows(Rows)` validates every row and refuses duplicate addresses;
+//!   `Coverage(Rows, Required)` additionally requires exactly one row per
+//!   required `(Kind, Shape, Member)` boundary member.
+//! - `MUST` stay pure and reuse the core `Validate` checks; no second validator
+//!   vocabulary lives here.
+//!
+//! ## Limits
+//!
+//! - Policy and provenance grammar only; it does not read facts, files or the
+//!   store.
+
+/// Source prefixes that prove a descriptor row is upstream-derived or derived by
+/// a shared owner rather than hand-defined.
+pub const Derived_Source_Prefixes: &[&str] = &[
+	"Target/Knowledge.redb#",
+	"Store::Derived::",
+	"Upstream.",
+	"Derived.",
+	"Maintain.",
+	"Rest.",
+];
+
+/// Whether `Source` names an upstream fact table or a shared derivation producer.
+pub fn Is_Derived_Source(Source: &str) -> bool {
+	let Text = Source.trim();
+
+	if Text.is_empty() {
+		return false;
+	}
+
+	Derived_Source_Prefixes
+		.iter()
+		.any(|Prefix| Text.starts_with(Prefix))
+}
+
+/// Conformance of one descriptor row: core validation, upstream-derived source,
+/// concrete test/certificate anchors, explicit disable decisions and a non-empty
+/// closure plan for every open gap.
+pub fn Descriptor(Row: &SurfaceDescriptor) -> Result<(), String> {
+	CoreValidate::Descriptor(Row)?;
+
+	if !Is_Derived_Source(&Row.Source) {
+		return Err(format!(
+			"surface-closure `{}`: source `{}` is hand-defined; expected an upstream fact table (`Target/Knowledge.redb#...`) or a shared derivation owner id",
+			Row.ID, Row.Source
+		));
+	}
+
+	for (Name, Value) in [("Tests", &Row.Tests), ("Certificate", &Row.Certificate)] {
+		if Value.trim().is_empty() || Value == "None" {
+			return Err(format!(
+				"surface-closure `{}`: {Name} must name a concrete anchor",
+				Row.ID
+			));
+		}
+	}
+
+	if Row.State == Lifecycle::Enum::Verified {
+		if Row.Verification == Verification::Enum::None {
+			return Err(format!(
+				"surface-closure `{}`: verified row has no verification evidence",
+				Row.ID
+			));
+		}
+
+		if Row.Tests == "Pending" || Row.Certificate == "Pending" {
+			return Err(format!(
+				"surface-closure `{}`: verified row still has pending tests or certificate",
+				Row.ID
+			));
+		}
+	}
+
+	if Row.Implementation.Is_Disabled()
+		&& (Row.State >= Lifecycle::Enum::Reachable
+			|| Row.Verification != Verification::Enum::None)
+	{
+		return Err(format!(
+			"surface-closure `{}`: disabled row must stay below Reachable with verification None",
+			Row.ID
+		));
+	}
+
+	if let Some(Gap) = Plan::Of(Row) {
+		if Gap.Steps.is_empty() {
+			return Err(format!(
+				"surface-closure `{}`: open gap `{}` has no closure steps",
+				Row.ID,
+				Gap.Kind.As_Str()
+			));
+		}
+	}
+
+	Ok(())
+}
+
+/// Conformance of every row plus uniqueness.
+pub fn Rows(Rows: &[SurfaceDescriptor]) -> Result<(), String> {
+	CoreValidate::Rows(Rows)?;
+
+	for Row in Rows {
+		Descriptor(Row)?;
+	}
+
+	Ok(())
+}
+
+/// Conformance plus exactly-one-row coverage of every required boundary member.
+pub fn Coverage(
+	Rows: &[SurfaceDescriptor],
+	Required: &[(SurfaceKind, &str, &str)],
+) -> Result<(), String> {
+	CoreValidate::Rows(Rows)?;
+
+	for Row in Rows {
+		Descriptor(Row)?;
+	}
+
+	CoreValidate::Coverage(Rows, Required)
+}
+
+use super::super::Validate as CoreValidate;
+use super::super::{Implementation, Lifecycle, SurfaceDescriptor, SurfaceKind, Verification};
+use super::Plan;
+

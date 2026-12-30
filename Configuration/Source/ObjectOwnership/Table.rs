@@ -3,8 +3,9 @@
 //! ## Contract
 //!
 //! - `Rows`: the only authored list of owned object families (status item ids,
-//!   SCM provider ids/handles, command ids, webview/terminal/test/debug handles
-//!   and language provider handles). Each row names its id shape, registration
+//!   SCM provider ids/handles, command ids, webview/terminal/test/debug handles,
+//!   language provider handles, diagnostics, decorations, tasks, comments,
+//!   notebooks and chat). Each row names its id shape, registration
 //!   policy, disposal policy, owner class, authority, runtime registries, DOM
 //!   prefix and DOM attribute.
 //! - The runtime registries named by each row are the existing owners of the
@@ -212,6 +213,107 @@ const LanguageProvider_Registries:&[Runtime_Registry] = &[
 	},
 ];
 
+const Diagnostic_Registries:&[Runtime_Registry] = &[
+	Runtime_Registry {
+		Path:"Element/Mountain/Configuration/Source/ApplicationState/State/FeatureState/Diagnostics/Diagnostics.rs",
+
+		Symbol:"DiagnosticsMap",
+
+		Role:"diagnostic collection map keyed by owner id",
+	},
+	Runtime_Registry {
+		Path:"Element/Mountain/Configuration/Source/ApplicationState/State/FeatureState/Diagnostics/Diagnostics/SetByOwner.rs",
+
+		Symbol:"Registrations",
+
+		Role:"diagnostic owner registration path",
+	},
+];
+
+const Decoration_Registries:&[Runtime_Registry] = &[
+	Runtime_Registry {
+		Path:"Element/Mountain/Configuration/Source/ApplicationState/State/FeatureState/Editor/Decorations/DecorationsState.rs",
+
+		Symbol:"KnownTypeKeys",
+
+		Role:"decoration type key set",
+	},
+	Runtime_Registry {
+		Path:"Element/Mountain/Configuration/Source/ApplicationState/State/FeatureState/Editor/Decorations/DecorationsState/RegisterTypeKey.rs",
+
+		Symbol:"RegisterTypeKey",
+
+		Role:"decoration type key registration path",
+	},
+];
+
+const Task_Registries:&[Runtime_Registry] = &[
+	Runtime_Registry {
+		Path:"Element/Mountain/Configuration/Source/ApplicationState/State/FeatureState/Runtime/Tasks.rs",
+
+		Symbol:"TaskProviders",
+
+		Role:"ext-host task provider map keyed by provider handle",
+	},
+	Runtime_Registry {
+		Path:"Element/Mountain/Configuration/Source/ApplicationState/State/FeatureState/Runtime/Tasks/RegisterProvider.rs",
+
+		Symbol:"RegisterProvider",
+
+		Role:"task provider registration path",
+	},
+];
+
+const Comment_Registries:&[Runtime_Registry] = &[
+	Runtime_Registry {
+		Path:"Element/Mountain/Configuration/Source/ApplicationState/State/FeatureState/Runtime/MainThreadFeatures/Features/ServiceState.rs",
+
+		Symbol:"CommentControllers",
+
+		Role:"comment controller registry",
+	},
+	Runtime_Registry {
+		Path:"Element/Mountain/Configuration/Source/Environment/Language/CommentsProvider.rs",
+
+		Symbol:"CommentControllers",
+
+		Role:"comment controller registration path",
+	},
+];
+
+const Notebook_Registries:&[Runtime_Registry] = &[
+	Runtime_Registry {
+		Path:"Element/Mountain/Configuration/Source/ApplicationState/State/FeatureState/Runtime/MainThreadFeatures/Features/NotebookState.rs",
+
+		Symbol:"Serializers",
+
+		Role:"notebook serializer and controller registry",
+	},
+	Runtime_Registry {
+		Path:"Element/Mountain/Configuration/Source/Environment/Core/NotebookProvider.rs",
+
+		Symbol:"HydrateNotebookFromEnvironment",
+
+		Role:"notebook provider hydration path",
+	},
+];
+
+const Chat_Registries:&[Runtime_Registry] = &[
+	Runtime_Registry {
+		Path:"Element/Mountain/Configuration/Source/ApplicationState/State/FeatureState/Runtime/MainThreadFeatures/Features/ChatState.rs",
+
+		Symbol:"Agents",
+
+		Role:"chat agent and provider registry",
+	},
+	Runtime_Registry {
+		Path:"Element/Mountain/Configuration/Source/ApplicationState/State/FeatureState/Runtime/MainThreadFeatures/Features/ChatState/ImplDefault.rs",
+
+		Symbol:"Registrations",
+
+		Role:"chat provider registration ledger",
+	},
+];
 /// The one authored per-object ownership family table.
 pub const Rows:&[Row] = &[
 	Row {
@@ -397,5 +499,143 @@ pub const Rows:&[Row] = &[
 		Dom_Attribute:"id",
 
 		Docs:"Language provider handle minted by ExtensionRegistry.GetNextProviderHandle and stored in ProviderRegistration; unregister or extension deactivation disposes the handle.",
+	},
+	Row {
+		Family:Family::Diagnostic,
+
+		Symbol:"Diagnostic",
+
+		ID_Shape:IDShape::StableIdentifier,
+
+		Registration:Registration::Exclusive,
+
+		Disposal:Disposal::Explicit,
+
+		Owner_Role:OwnerRole::Extension,
+
+		Authority:"Mountain/FeatureState::Diagnostics + ProviderRegistration",
+
+		Runtime_Registries:Diagnostic_Registries,
+
+		Dom_Prefix:"diagnostic-",
+
+		Dom_Attribute:"id",
+
+		Docs:"Diagnostic collection owner id; repeated sets by the same owner replace that owner's collection.",
+	},
+	Row {
+		Family:Family::Decoration,
+
+		Symbol:"Decoration",
+
+		ID_Shape:IDShape::StableIdentifier,
+
+		Registration:Registration::Exclusive,
+
+		Disposal:Disposal::Explicit,
+
+		Owner_Role:OwnerRole::Extension,
+
+		Authority:"Mountain/FeatureState::Decorations + DecorationsState",
+
+		Runtime_Registries:Decoration_Registries,
+
+		Dom_Prefix:"decoration-",
+
+		Dom_Attribute:"id",
+
+		Docs:"Decoration type keys lazily registered by the decorations state; the first registration wins and a duplicate is refused.",
+	},
+	Row {
+		Family:Family::Task,
+
+		Symbol:"Task",
+
+		ID_Shape:IDShape::NumericHandle,
+
+		Registration:Registration::Exclusive,
+
+		Disposal:Disposal::Explicit,
+
+		Owner_Role:OwnerRole::Extension,
+
+		Authority:"Mountain/FeatureState::Tasks + TaskProvider",
+
+		Runtime_Registries:Task_Registries,
+
+		Dom_Prefix:"task-",
+
+		Dom_Attribute:"id",
+
+		Docs:"Ext-host task providers keyed by their numeric provider handle; the task type is the owner identity.",
+	},
+	Row {
+		Family:Family::Comment,
+
+		Symbol:"Comment",
+
+		ID_Shape:IDShape::StableIdentifier,
+
+		Registration:Registration::Exclusive,
+
+		Disposal:Disposal::Explicit,
+
+		Owner_Role:OwnerRole::Extension,
+
+		Authority:"Mountain/MainThread.Services CommentControllers + CommentsProvider",
+
+		Runtime_Registries:Comment_Registries,
+
+		Dom_Prefix:"comment-",
+
+		Dom_Attribute:"id",
+
+		Docs:"Comment controllers keyed by their minted handle text; comment threads stay under CommentThreads.",
+	},
+	Row {
+		Family:Family::Notebook,
+
+		Symbol:"Notebook",
+
+		ID_Shape:IDShape::Mixed,
+
+		Registration:Registration::Exclusive,
+
+		Disposal:Disposal::Explicit,
+
+		Owner_Role:OwnerRole::Extension,
+
+		Authority:"Mountain/FeatureState::MainThread.Notebooks + NotebookProvider",
+
+		Runtime_Registries:Notebook_Registries,
+
+		Dom_Prefix:"notebook-",
+
+		Dom_Attribute:"id",
+
+		Docs:"Notebook serializer, controller, renderer, status-bar and kernel source-action providers keyed by scoped handle or id.",
+	},
+	Row {
+		Family:Family::Chat,
+
+		Symbol:"Chat",
+
+		ID_Shape:IDShape::Mixed,
+
+		Registration:Registration::Exclusive,
+
+		Disposal:Disposal::Explicit,
+
+		Owner_Role:OwnerRole::Extension,
+
+		Authority:"Mountain/FeatureState::MainThread.Chat + ChatState",
+
+		Runtime_Registries:Chat_Registries,
+
+		Dom_Prefix:"chat-",
+
+		Dom_Attribute:"id",
+
+		Docs:"Chat agent, completion, participant, customization, prompt-file, session-content, context, debug-log and custom-agent providers keyed by scoped id or handle text.",
 	},
 ];

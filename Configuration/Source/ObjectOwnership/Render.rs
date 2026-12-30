@@ -126,7 +126,13 @@ export type ObjectOwnershipFamily =
 	| "terminal"
 	| "test"
 	| "debug"
-	| "language-provider";
+	| "language-provider"
+	| "diagnostic"
+	| "decoration"
+	| "task"
+	| "comment"
+	| "notebook"
+	| "chat";
 
 export type ObjectOwnershipIDShape =
 	| "StableIdentifier"

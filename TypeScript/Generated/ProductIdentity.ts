@@ -113,7 +113,6 @@ export const ProductConfiguration = {
 		"vscode.search-result": ["documentFiltersExclusive"],
 		"vscode.simple-browser": ["externalUriOpener"],
 		"vscode.terminal-suggest": ["terminalCompletionProvider", "terminalShellEnv"],
-		"vscode.tunnel-forwarding": ["resolvers", "tunnelFactory"],
 		"vscode.typescript-language-features": [
 			"codeActionAI",
 			"codeActionRanges",

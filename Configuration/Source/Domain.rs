@@ -28,3 +28,9 @@ pub mod TauriConfig;
 /// The typed runtime availability vocabulary and pure resolvers shared by the
 /// generated FeatureCore manifest and Mountain's runtime diagnostics.
 pub mod FeatureAvailability;
+
+/// The platform code-signature verifier for update packages on each host.
+pub mod PlatformSignature;
+
+/// The detached Ed25519 verifier for update packages and manifests.
+pub mod UpdateSignature;

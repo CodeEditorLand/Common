@@ -11,18 +11,17 @@ export const ProviderRegistrationSchema = "Land.ProviderRegistration/1";
 export const ProviderRegistrationVersion = "1.0.0";
 
 export type ProviderRegistrationFamily =
-	| "languageFeatures"
-	| "diagnostics"
-	| "decorations"
-	| "sourceControlManagement"
-	| "quickDiff"
-	| "tests"
+	| "language-provider"
+	| "diagnostic"
+	| "decoration"
+	| "scm-provider"
+	| "test"
 	| "debug"
-	| "webviews"
-	| "terminals"
-	| "tasks"
-	| "comments"
-	| "notebooks"
+	| "webview"
+	| "terminal"
+	| "task"
+	| "comment"
+	| "notebook"
 	| "chat";
 
 export type ProviderRegistrationKeyKind = "handle" | "identifier" | "selector";
@@ -49,9 +48,6 @@ const ProviderRegistrationStrings = [
 	"Mountain/Sky SCM single owner",
 	"none (SCM registration closed)",
 	"SCM provider ids; the SCM single-owner closure removed Mountain SCM state, so the row keeps the typed id key for providers that register through the broker.",
-	"Mountain/MainThread.Services",
-	"QuickDiffProviders",
-	"Quick-diff providers keyed by provider id; the document selector is part of the stored registration.",
 	"Mountain/TestProviderState + MainThread.Testing",
 	"Controllers",
 	"Test controllers keyed by controller identifier; the controller mirror is MainThread.Testing.Controllers.",
@@ -61,6 +57,7 @@ const ProviderRegistrationStrings = [
 	"Mountain/FeatureState::Webviews",
 	"ViewProviders / Serializers",
 	"Webview view providers and panel serializers keyed by view:<id> or serializer:<viewType>; the stored registration carries the sidecar and handle.",
+	"Mountain/MainThread.Services",
 	"TerminalQuickFixProviders / TerminalCompletionProviders",
 	"Terminal quick-fix and completion providers keyed by scoped provider handle; terminal profiles belong to the terminal-profile owner.",
 	"Mountain/FeatureState::Tasks",
@@ -77,19 +74,18 @@ const ProviderRegistrationStrings = [
 ] as const;
 
 const ProviderRegistrationColumns: readonly (readonly [ProviderRegistrationFamily, ProviderRegistrationKeyKind, number, number, number, number])[] = [
-	["languageFeatures", "identifier", 1, 0, 1, 2],
-	["diagnostics", "identifier", 0, 3, 4, 5],
-	["decorations", "identifier", 0, 6, 7, 8],
-	["sourceControlManagement", "identifier", 0, 9, 10, 11],
-	["quickDiff", "identifier", 1, 12, 13, 14],
-	["tests", "identifier", 0, 15, 16, 17],
-	["debug", "identifier", 0, 18, 19, 20],
-	["webviews", "identifier", 0, 21, 22, 23],
-	["terminals", "identifier", 0, 12, 24, 25],
-	["tasks", "handle", 0, 26, 27, 28],
-	["comments", "identifier", 0, 12, 29, 30],
-	["notebooks", "identifier", 0, 31, 32, 33],
-	["chat", "identifier", 0, 34, 35, 36],
+	["language-provider", "identifier", 1, 0, 1, 2],
+	["diagnostic", "identifier", 0, 3, 4, 5],
+	["decoration", "identifier", 0, 6, 7, 8],
+	["scm-provider", "identifier", 0, 9, 10, 11],
+	["test", "identifier", 0, 12, 13, 14],
+	["debug", "identifier", 0, 15, 16, 17],
+	["webview", "identifier", 0, 18, 19, 20],
+	["terminal", "identifier", 0, 21, 22, 23],
+	["task", "handle", 0, 24, 25, 26],
+	["comment", "identifier", 0, 21, 27, 28],
+	["notebook", "identifier", 0, 29, 30, 31],
+	["chat", "identifier", 0, 32, 33, 34],
 ];
 
 export const ProviderRegistrationRows: readonly ProviderRegistrationRow[] = ProviderRegistrationColumns.map(([Family, KeyKind, Selector, Owner, Storage, Docs]) => ({
@@ -102,19 +98,18 @@ export const ProviderRegistrationRows: readonly ProviderRegistrationRow[] = Prov
 }));
 
 const ProviderRegistrationOrder: readonly number[] = [
-	12,
-	10,
-	6,
+	11,
+	9,
+	5,
 	2,
 	1,
 	0,
-	11,
-	4,
+	10,
 	3,
-	9,
 	8,
-	5,
 	7,
+	4,
+	6,
 ];
 
 export const ProviderRegistrationRowOf = (
@@ -420,99 +415,83 @@ export class ProviderRegistrationBroker {
 	}
 
 	RegisterLanguageFeature(ID: string, Owner: string): ProviderRegistrationResult {
-		return this.Register("languageFeatures", ProviderRegistrationKeyText("identifier", ID), Owner);
+		return this.Register("language-provider", ProviderRegistrationKeyText("identifier", ID), Owner);
 	}
 
 	ReplaceLanguageFeature(ID: string, Owner: string): ProviderRegistrationResult {
-		return this.Replace("languageFeatures", ProviderRegistrationKeyText("identifier", ID), Owner);
+		return this.Replace("language-provider", ProviderRegistrationKeyText("identifier", ID), Owner);
 	}
 
 	ReleaseLanguageFeature(ID: string): ProviderRegistrationEntry | undefined {
-		return this.Release("languageFeatures", ProviderRegistrationKeyText("identifier", ID));
+		return this.Release("language-provider", ProviderRegistrationKeyText("identifier", ID));
 	}
 
 	UnregisterLanguageFeature(ID: string, Owner: string): ProviderRegistrationResult {
-		return this.Unregister("languageFeatures", ProviderRegistrationKeyText("identifier", ID), Owner);
+		return this.Unregister("language-provider", ProviderRegistrationKeyText("identifier", ID), Owner);
 	}
 
 	RegisterDiagnostic(ID: string, Owner: string): ProviderRegistrationResult {
-		return this.Register("diagnostics", ProviderRegistrationKeyText("identifier", ID), Owner);
+		return this.Register("diagnostic", ProviderRegistrationKeyText("identifier", ID), Owner);
 	}
 
 	ReplaceDiagnostic(ID: string, Owner: string): ProviderRegistrationResult {
-		return this.Replace("diagnostics", ProviderRegistrationKeyText("identifier", ID), Owner);
+		return this.Replace("diagnostic", ProviderRegistrationKeyText("identifier", ID), Owner);
 	}
 
 	ReleaseDiagnostic(ID: string): ProviderRegistrationEntry | undefined {
-		return this.Release("diagnostics", ProviderRegistrationKeyText("identifier", ID));
+		return this.Release("diagnostic", ProviderRegistrationKeyText("identifier", ID));
 	}
 
 	UnregisterDiagnostic(ID: string, Owner: string): ProviderRegistrationResult {
-		return this.Unregister("diagnostics", ProviderRegistrationKeyText("identifier", ID), Owner);
+		return this.Unregister("diagnostic", ProviderRegistrationKeyText("identifier", ID), Owner);
 	}
 
 	RegisterDecoration(ID: string, Owner: string): ProviderRegistrationResult {
-		return this.Register("decorations", ProviderRegistrationKeyText("identifier", ID), Owner);
+		return this.Register("decoration", ProviderRegistrationKeyText("identifier", ID), Owner);
 	}
 
 	ReplaceDecoration(ID: string, Owner: string): ProviderRegistrationResult {
-		return this.Replace("decorations", ProviderRegistrationKeyText("identifier", ID), Owner);
+		return this.Replace("decoration", ProviderRegistrationKeyText("identifier", ID), Owner);
 	}
 
 	ReleaseDecoration(ID: string): ProviderRegistrationEntry | undefined {
-		return this.Release("decorations", ProviderRegistrationKeyText("identifier", ID));
+		return this.Release("decoration", ProviderRegistrationKeyText("identifier", ID));
 	}
 
 	UnregisterDecoration(ID: string, Owner: string): ProviderRegistrationResult {
-		return this.Unregister("decorations", ProviderRegistrationKeyText("identifier", ID), Owner);
+		return this.Unregister("decoration", ProviderRegistrationKeyText("identifier", ID), Owner);
 	}
 
 	RegisterSourceControl(ID: string, Owner: string): ProviderRegistrationResult {
-		return this.Register("sourceControlManagement", ProviderRegistrationKeyText("identifier", ID), Owner);
+		return this.Register("scm-provider", ProviderRegistrationKeyText("identifier", ID), Owner);
 	}
 
 	ReplaceSourceControl(ID: string, Owner: string): ProviderRegistrationResult {
-		return this.Replace("sourceControlManagement", ProviderRegistrationKeyText("identifier", ID), Owner);
+		return this.Replace("scm-provider", ProviderRegistrationKeyText("identifier", ID), Owner);
 	}
 
 	ReleaseSourceControl(ID: string): ProviderRegistrationEntry | undefined {
-		return this.Release("sourceControlManagement", ProviderRegistrationKeyText("identifier", ID));
+		return this.Release("scm-provider", ProviderRegistrationKeyText("identifier", ID));
 	}
 
 	UnregisterSourceControl(ID: string, Owner: string): ProviderRegistrationResult {
-		return this.Unregister("sourceControlManagement", ProviderRegistrationKeyText("identifier", ID), Owner);
-	}
-
-	RegisterQuickDiff(ID: string, Owner: string): ProviderRegistrationResult {
-		return this.Register("quickDiff", ProviderRegistrationKeyText("identifier", ID), Owner);
-	}
-
-	ReplaceQuickDiff(ID: string, Owner: string): ProviderRegistrationResult {
-		return this.Replace("quickDiff", ProviderRegistrationKeyText("identifier", ID), Owner);
-	}
-
-	ReleaseQuickDiff(ID: string): ProviderRegistrationEntry | undefined {
-		return this.Release("quickDiff", ProviderRegistrationKeyText("identifier", ID));
-	}
-
-	UnregisterQuickDiff(ID: string, Owner: string): ProviderRegistrationResult {
-		return this.Unregister("quickDiff", ProviderRegistrationKeyText("identifier", ID), Owner);
+		return this.Unregister("scm-provider", ProviderRegistrationKeyText("identifier", ID), Owner);
 	}
 
 	RegisterTest(ID: string, Owner: string): ProviderRegistrationResult {
-		return this.Register("tests", ProviderRegistrationKeyText("identifier", ID), Owner);
+		return this.Register("test", ProviderRegistrationKeyText("identifier", ID), Owner);
 	}
 
 	ReplaceTest(ID: string, Owner: string): ProviderRegistrationResult {
-		return this.Replace("tests", ProviderRegistrationKeyText("identifier", ID), Owner);
+		return this.Replace("test", ProviderRegistrationKeyText("identifier", ID), Owner);
 	}
 
 	ReleaseTest(ID: string): ProviderRegistrationEntry | undefined {
-		return this.Release("tests", ProviderRegistrationKeyText("identifier", ID));
+		return this.Release("test", ProviderRegistrationKeyText("identifier", ID));
 	}
 
 	UnregisterTest(ID: string, Owner: string): ProviderRegistrationResult {
-		return this.Unregister("tests", ProviderRegistrationKeyText("identifier", ID), Owner);
+		return this.Unregister("test", ProviderRegistrationKeyText("identifier", ID), Owner);
 	}
 
 	RegisterDebug(ID: string, Owner: string): ProviderRegistrationResult {
@@ -532,83 +511,83 @@ export class ProviderRegistrationBroker {
 	}
 
 	RegisterWebview(ID: string, Owner: string): ProviderRegistrationResult {
-		return this.Register("webviews", ProviderRegistrationKeyText("identifier", ID), Owner);
+		return this.Register("webview", ProviderRegistrationKeyText("identifier", ID), Owner);
 	}
 
 	ReplaceWebview(ID: string, Owner: string): ProviderRegistrationResult {
-		return this.Replace("webviews", ProviderRegistrationKeyText("identifier", ID), Owner);
+		return this.Replace("webview", ProviderRegistrationKeyText("identifier", ID), Owner);
 	}
 
 	ReleaseWebview(ID: string): ProviderRegistrationEntry | undefined {
-		return this.Release("webviews", ProviderRegistrationKeyText("identifier", ID));
+		return this.Release("webview", ProviderRegistrationKeyText("identifier", ID));
 	}
 
 	UnregisterWebview(ID: string, Owner: string): ProviderRegistrationResult {
-		return this.Unregister("webviews", ProviderRegistrationKeyText("identifier", ID), Owner);
+		return this.Unregister("webview", ProviderRegistrationKeyText("identifier", ID), Owner);
 	}
 
 	RegisterTerminal(ID: string, Owner: string): ProviderRegistrationResult {
-		return this.Register("terminals", ProviderRegistrationKeyText("identifier", ID), Owner);
+		return this.Register("terminal", ProviderRegistrationKeyText("identifier", ID), Owner);
 	}
 
 	ReplaceTerminal(ID: string, Owner: string): ProviderRegistrationResult {
-		return this.Replace("terminals", ProviderRegistrationKeyText("identifier", ID), Owner);
+		return this.Replace("terminal", ProviderRegistrationKeyText("identifier", ID), Owner);
 	}
 
 	ReleaseTerminal(ID: string): ProviderRegistrationEntry | undefined {
-		return this.Release("terminals", ProviderRegistrationKeyText("identifier", ID));
+		return this.Release("terminal", ProviderRegistrationKeyText("identifier", ID));
 	}
 
 	UnregisterTerminal(ID: string, Owner: string): ProviderRegistrationResult {
-		return this.Unregister("terminals", ProviderRegistrationKeyText("identifier", ID), Owner);
+		return this.Unregister("terminal", ProviderRegistrationKeyText("identifier", ID), Owner);
 	}
 
 	RegisterTask(Handle: number, Owner: string): ProviderRegistrationResult {
-		return this.Register("tasks", ProviderRegistrationKeyText("handle", Handle), Owner);
+		return this.Register("task", ProviderRegistrationKeyText("handle", Handle), Owner);
 	}
 
 	ReplaceTask(Handle: number, Owner: string): ProviderRegistrationResult {
-		return this.Replace("tasks", ProviderRegistrationKeyText("handle", Handle), Owner);
+		return this.Replace("task", ProviderRegistrationKeyText("handle", Handle), Owner);
 	}
 
 	ReleaseTask(Handle: number): ProviderRegistrationEntry | undefined {
-		return this.Release("tasks", ProviderRegistrationKeyText("handle", Handle));
+		return this.Release("task", ProviderRegistrationKeyText("handle", Handle));
 	}
 
 	UnregisterTask(Handle: number, Owner: string): ProviderRegistrationResult {
-		return this.Unregister("tasks", ProviderRegistrationKeyText("handle", Handle), Owner);
+		return this.Unregister("task", ProviderRegistrationKeyText("handle", Handle), Owner);
 	}
 
 	RegisterComment(ID: string, Owner: string): ProviderRegistrationResult {
-		return this.Register("comments", ProviderRegistrationKeyText("identifier", ID), Owner);
+		return this.Register("comment", ProviderRegistrationKeyText("identifier", ID), Owner);
 	}
 
 	ReplaceComment(ID: string, Owner: string): ProviderRegistrationResult {
-		return this.Replace("comments", ProviderRegistrationKeyText("identifier", ID), Owner);
+		return this.Replace("comment", ProviderRegistrationKeyText("identifier", ID), Owner);
 	}
 
 	ReleaseComment(ID: string): ProviderRegistrationEntry | undefined {
-		return this.Release("comments", ProviderRegistrationKeyText("identifier", ID));
+		return this.Release("comment", ProviderRegistrationKeyText("identifier", ID));
 	}
 
 	UnregisterComment(ID: string, Owner: string): ProviderRegistrationResult {
-		return this.Unregister("comments", ProviderRegistrationKeyText("identifier", ID), Owner);
+		return this.Unregister("comment", ProviderRegistrationKeyText("identifier", ID), Owner);
 	}
 
 	RegisterNotebook(ID: string, Owner: string): ProviderRegistrationResult {
-		return this.Register("notebooks", ProviderRegistrationKeyText("identifier", ID), Owner);
+		return this.Register("notebook", ProviderRegistrationKeyText("identifier", ID), Owner);
 	}
 
 	ReplaceNotebook(ID: string, Owner: string): ProviderRegistrationResult {
-		return this.Replace("notebooks", ProviderRegistrationKeyText("identifier", ID), Owner);
+		return this.Replace("notebook", ProviderRegistrationKeyText("identifier", ID), Owner);
 	}
 
 	ReleaseNotebook(ID: string): ProviderRegistrationEntry | undefined {
-		return this.Release("notebooks", ProviderRegistrationKeyText("identifier", ID));
+		return this.Release("notebook", ProviderRegistrationKeyText("identifier", ID));
 	}
 
 	UnregisterNotebook(ID: string, Owner: string): ProviderRegistrationResult {
-		return this.Unregister("notebooks", ProviderRegistrationKeyText("identifier", ID), Owner);
+		return this.Unregister("notebook", ProviderRegistrationKeyText("identifier", ID), Owner);
 	}
 
 	RegisterChat(ID: string, Owner: string): ProviderRegistrationResult {

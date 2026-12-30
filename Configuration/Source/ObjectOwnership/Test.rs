@@ -1,4 +1,51 @@
-use super::{Dom, Family, Find, IDShape, Render, Table, Validate};
+use super::{Dom, Family, Find, IDShape, Project, Render, Table, Validate};
+
+#[test]
+fn Provider_Registration_Families_Use_Ownership_Slugs() {
+	for Row in crate::Provider::Registration::Rows {
+		let Ownership = Find::By_Slug(Row.Name)
+			.unwrap_or_else(|| panic!("provider family {} has no ownership row", Row.Name));
+
+		assert_eq!(Ownership.Family.As_Str(), Row.Name);
+	}
+}
+
+#[test]
+fn Ownership_And_Provider_Rows_Project_To_Valid_Surface_Descriptors() {
+	let Ownership = Project::Fn();
+
+	assert_eq!(Ownership.len(), Table::Rows.len());
+
+	Project::Validate().expect("ownership descriptors validate");
+
+	let Provider = crate::Provider::Projection::Fn();
+
+	assert_eq!(Provider.len(), crate::Provider::Registration::Rows.len());
+
+	crate::Provider::Projection::Validate().expect("provider descriptors validate");
+
+	assert_eq!(Provider.len(), 12);
+
+	for Row in &Provider {
+		assert!(
+			Ownership.iter().any(|Owned| Owned.Family == Row.Family),
+			"provider family {} has an ownership descriptor",
+			Row.Family
+		);
+	}
+
+	let mut IDs:Vec<&str> = Ownership
+		.iter()
+		.chain(Provider.iter())
+		.map(|Row| Row.ID.as_str())
+		.collect();
+
+	IDs.sort();
+
+	IDs.dedup();
+
+	assert_eq!(IDs.len(), Ownership.len() + Provider.len());
+}
 
 #[test]
 fn Authored_Table_Validates_And_Covers_Every_Family() {

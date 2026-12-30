@@ -26,8 +26,25 @@
 //!   defaults (and implements the session lifecycle) over the authentication
 //!   provider/session registries and the ext-host reverse routes; the defaults
 //!   above remain the contract for an environment without that provider.
+//! - Renderer-attached ownership: the stock workbench
+//!   `MainThreadAuthentication` and `IAuthenticationService` own provider
+//!   registration and session lifecycle; Mountain's `AuthenticationProvider`
+//!   is the fallback used when the renderer cannot reply, and the four legacy
+//!   `auth:*` provider-relay wires forward to Cocoon (which has no `auth:*`
+//!   route) until a follow-up task serves them natively or retires them.
+//! - Built-in providers: only the shipped built-ins register providers;
+//!   `github-authentication` ships (GitHub device-code/PAT flow for the
+//!   `fiddee` URI scheme), while `microsoft-authentication` is withheld by the
+//!   typed Rest `Exclude::BuiltIn` decision (blocked on its Azure MSAL closure)
+//!   and `copilot` is withheld (proprietary bundled build; no
+//!   `defaultChatAgent`), so Microsoft account sign-in is absent rather than
+//!   advertised.
 //! - Does not own the OAuth flow, token refresh or credential storage: the
-//!   extension host and the host's secret storage own them.
+//!   extension host and the host's secret storage own them. The browser
+//!   workbench currently stores secrets (and therefore authentication
+//!   sessions) in `LocalStorageSecretStorageProvider` with `TransparentCrypto`
+//!   in the webview storage rather than Mountain's OS keyring; a follow-up
+//!   task owns a native keyring-backed secret storage provider.
 //! - Does not deliver event payloads itself: `OnDidChangeSessions` records a
 //!   listener handle (Mountain records it in the reserved
 //!   `SubscriptionProvider` registry, which is bookkeeping only) and

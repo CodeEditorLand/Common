@@ -11,3 +11,6 @@ pub mod GlobalStateFile;
 
 /// The user-settings key controlling VS Code's workspace-trust gate.
 pub mod TrustSettingKey;
+
+/// The user-settings key controlling VS Code's built-in AI features.
+pub mod ChatAIDisabledSettingKey;

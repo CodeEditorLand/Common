@@ -28,5 +28,23 @@ pub const Debug:&str = "debug";
 /// `language-provider` owned by Mountain/ExtensionState ProviderRegistration + LanguageFeatureProvider; registration Exclusive; disposal OwnerScope; DOM prefix `language-`.
 pub const LanguageProvider:&str = "language-provider";
 
+/// `diagnostic` owned by Mountain/FeatureState::Diagnostics + ProviderRegistration; registration Exclusive; disposal Explicit; DOM prefix `diagnostic-`.
+pub const Diagnostic:&str = "diagnostic";
+
+/// `decoration` owned by Mountain/FeatureState::Decorations + DecorationsState; registration Exclusive; disposal Explicit; DOM prefix `decoration-`.
+pub const Decoration:&str = "decoration";
+
+/// `task` owned by Mountain/FeatureState::Tasks + TaskProvider; registration Exclusive; disposal Explicit; DOM prefix `task-`.
+pub const Task:&str = "task";
+
+/// `comment` owned by Mountain/MainThread.Services CommentControllers + CommentsProvider; registration Exclusive; disposal Explicit; DOM prefix `comment-`.
+pub const Comment:&str = "comment";
+
+/// `notebook` owned by Mountain/FeatureState::MainThread.Notebooks + NotebookProvider; registration Exclusive; disposal Explicit; DOM prefix `notebook-`.
+pub const Notebook:&str = "notebook";
+
+/// `chat` owned by Mountain/FeatureState::MainThread.Chat + ChatState; registration Exclusive; disposal Explicit; DOM prefix `chat-`.
+pub const Chat:&str = "chat";
+
 /// Number of object-ownership family rows.
-pub const Count:usize = 8;
+pub const Count:usize = 14;

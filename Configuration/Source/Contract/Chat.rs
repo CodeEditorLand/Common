@@ -31,16 +31,21 @@
 //!
 //! ## Limits
 //!
-//! - Mountain's `Environment::ChatProvider` overrides the provider
-//!   registration, resource getter and `OnDid*` defaults over the MainThread
-//!   chat and service registries; the defaults above remain the contract for an
-//!   environment without that provider.
+//! - No environment provider implements this contract in Land: the extension
+//!   host's chat flows are owned by the stock renderer's
+//!   `MainThreadChatAgents2`/`MainThreadChatSessions` customers, which Cocoon
+//!   raw-relays to the stock workbench. The defaults above therefore return
+//!   `NotImplemented` or empty lists explicitly instead of a silent stub.
+//!   Land ships no chat model backend, agent host or `defaultChatAgent`; the
+//!   workbench keeps chat setup, entitlements and the chat view hidden unless
+//!   an installed extension contributes a participant with its own model
+//!   provider.
 //! - Does not run language models, own chat history or stream tokens: the host
 //!   and `LanguageModel` own model execution.
 //! - Does not deliver event payloads itself: the `OnDid*` subscriptions record
-//!   a listener handle (Mountain records it in the reserved
-//!   `SubscriptionProvider` registry, which is bookkeeping only) and delivery
-//!   is out-of-band through the Sky event channel.
+//!   a listener handle (the reserved `SubscriptionProvider` registry, which is
+//!   bookkeeping only) and delivery is out-of-band; there is no chat Sky event
+//!   channel.
 //! - Does not cover proposed chat APIs beyond the registration, query and
 //!   subscription surface declared here.
 

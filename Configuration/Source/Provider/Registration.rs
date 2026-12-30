@@ -3,8 +3,11 @@
 //! ## Contract
 //!
 //! - `Family`: the closed provider-registration family set (language features,
-//!   diagnostics, decorations, source control management, quick diff, tests,
-//!   debug, webviews, terminals, tasks, comments, notebooks, chat).
+//!   diagnostics, decorations, source control management, tests, debug,
+//!   webviews, terminals, tasks, comments, notebooks, chat). Each `Name` is the
+//!   matching `Common::ObjectOwnership::Family::Enum` slug, so the ownership
+//!   family contract has one vocabulary; this table keeps the provider-specific
+//!   key kind, selector, storage and docs helpers.
 //! - `Key_Kind`: `Handle`, `Identifier` or `Selector`.
 //! - `Rows`: one authored row per family naming its canonical `Name`, key kind,
 //!   whether the registration carries a document selector, the owning Element
@@ -45,8 +48,6 @@ pub enum Family {
 
 	SourceControlManagement,
 
-	QuickDiff,
-
 	Tests,
 
 	Debug,
@@ -71,7 +72,6 @@ impl Family {
 		Family::Diagnostics,
 		Family::Decorations,
 		Family::SourceControlManagement,
-		Family::QuickDiff,
 		Family::Tests,
 		Family::Debug,
 		Family::Webviews,
@@ -85,29 +85,27 @@ impl Family {
 	/// Canonical lowercase family name.
 	pub const fn As_Str(self) -> &'static str {
 		match self {
-			Family::LanguageFeatures => "languageFeatures",
+			Family::LanguageFeatures => "language-provider",
 
-			Family::Diagnostics => "diagnostics",
+			Family::Diagnostics => "diagnostic",
 
-			Family::Decorations => "decorations",
+			Family::Decorations => "decoration",
 
-			Family::SourceControlManagement => "sourceControlManagement",
+			Family::SourceControlManagement => "scm-provider",
 
-			Family::QuickDiff => "quickDiff",
-
-			Family::Tests => "tests",
+			Family::Tests => "test",
 
 			Family::Debug => "debug",
 
-			Family::Webviews => "webviews",
+			Family::Webviews => "webview",
 
-			Family::Terminals => "terminals",
+			Family::Terminals => "terminal",
 
-			Family::Tasks => "tasks",
+			Family::Tasks => "task",
 
-			Family::Comments => "comments",
+			Family::Comments => "comment",
 
-			Family::Notebooks => "notebooks",
+			Family::Notebooks => "notebook",
 
 			Family::Chat => "chat",
 		}
@@ -176,7 +174,7 @@ pub const Rows:&[Row] = &[
 	Row {
 		Family:Family::LanguageFeatures,
 
-		Name:"languageFeatures",
+		Name:"language-provider",
 
 		Key_Kind:Key_Kind::Identifier,
 
@@ -191,7 +189,7 @@ pub const Rows:&[Row] = &[
 	Row {
 		Family:Family::Diagnostics,
 
-		Name:"diagnostics",
+		Name:"diagnostic",
 
 		Key_Kind:Key_Kind::Identifier,
 
@@ -206,7 +204,7 @@ pub const Rows:&[Row] = &[
 	Row {
 		Family:Family::Decorations,
 
-		Name:"decorations",
+		Name:"decoration",
 
 		Key_Kind:Key_Kind::Identifier,
 
@@ -221,7 +219,7 @@ pub const Rows:&[Row] = &[
 	Row {
 		Family:Family::SourceControlManagement,
 
-		Name:"sourceControlManagement",
+		Name:"scm-provider",
 
 		Key_Kind:Key_Kind::Identifier,
 
@@ -234,24 +232,9 @@ pub const Rows:&[Row] = &[
 		Docs:"SCM provider ids; the SCM single-owner closure removed Mountain SCM state, so the row keeps the typed id key for providers that register through the broker.",
 	},
 	Row {
-		Family:Family::QuickDiff,
-
-		Name:"quickDiff",
-
-		Key_Kind:Key_Kind::Identifier,
-
-		Selector:true,
-
-		Owner:"Mountain/MainThread.Services",
-
-		Storage:"QuickDiffProviders",
-
-		Docs:"Quick-diff providers keyed by provider id; the document selector is part of the stored registration.",
-	},
-	Row {
 		Family:Family::Tests,
 
-		Name:"tests",
+		Name:"test",
 
 		Key_Kind:Key_Kind::Identifier,
 
@@ -281,7 +264,7 @@ pub const Rows:&[Row] = &[
 	Row {
 		Family:Family::Webviews,
 
-		Name:"webviews",
+		Name:"webview",
 
 		Key_Kind:Key_Kind::Identifier,
 
@@ -296,7 +279,7 @@ pub const Rows:&[Row] = &[
 	Row {
 		Family:Family::Terminals,
 
-		Name:"terminals",
+		Name:"terminal",
 
 		Key_Kind:Key_Kind::Identifier,
 
@@ -311,7 +294,7 @@ pub const Rows:&[Row] = &[
 	Row {
 		Family:Family::Tasks,
 
-		Name:"tasks",
+		Name:"task",
 
 		Key_Kind:Key_Kind::Handle,
 
@@ -326,7 +309,7 @@ pub const Rows:&[Row] = &[
 	Row {
 		Family:Family::Comments,
 
-		Name:"comments",
+		Name:"comment",
 
 		Key_Kind:Key_Kind::Identifier,
 
@@ -341,7 +324,7 @@ pub const Rows:&[Row] = &[
 	Row {
 		Family:Family::Notebooks,
 
-		Name:"notebooks",
+		Name:"notebook",
 
 		Key_Kind:Key_Kind::Identifier,
 
@@ -447,8 +430,6 @@ fn Symbol(Family:Family) -> &'static str {
 		Family::Decorations => "Decoration",
 
 		Family::SourceControlManagement => "SourceControl",
-
-		Family::QuickDiff => "QuickDiff",
 
 		Family::Tests => "Test",
 
@@ -609,7 +590,7 @@ pub struct Row {\n\
 
 	let _ = write!(
 		Out,
-		"const fn Build_Rows() -> [Row; {Count}] {{\n\tlet mut Rows:[Row; {Count}] = [Row {{\n\t\tFamily:Family::{First_Family:?},\n\t\tName:\"\",\n\t\tKey_Kind:Key_Kind::Handle,\n\t\tSelector:false,\n\t\tOwner:\"\",\n\t\tStorage:\"\",\n\t\tDocs:\"\",\n\t}}; {Count}];\n\n\tlet mut Index = 0usize;\n\n\twhile Index < {Count} {{\n\t\tRows[Index] = Row {{\n\t\t\tFamily:Family::All[Index],\n\t\t\tName:Text(STRINGS, NAME, Index),\n\t\t\tKey_Kind:KEY_KIND[Index],\n\t\t\tSelector:SELECTOR[Index] != 0,\n\t\t\tOwner:Text(STRINGS, OWNER, Index),\n\t\t\tStorage:Text(STRINGS, STORAGE, Index),\n\t\t\tDocs:Text(STRINGS, DOCS, Index),\n\t\t}};\n\n\t\tIndex += 1;\n\t}}\n\n\tRows\n}}\n\n/// The one authored provider-registration family table.\npub const Rows:&[Row] = &Build_Rows();\n\n"
+		"const fn Build_Rows() -> [Row; {Count}] {{\n\tlet mut Built:[Row; {Count}] = [Row {{\n\t\tFamily:Family::{First_Family:?},\n\t\tName:\"\",\n\t\tKey_Kind:Key_Kind::Handle,\n\t\tSelector:false,\n\t\tOwner:\"\",\n\t\tStorage:\"\",\n\t\tDocs:\"\",\n\t}}; {Count}];\n\n\tlet mut Index = 0usize;\n\n\twhile Index < {Count} {{\n\t\tBuilt[Index] = Row {{\n\t\t\tFamily:Family::All[Index],\n\t\t\tName:Text(STRINGS, NAME, Index),\n\t\t\tKey_Kind:KEY_KIND[Index],\n\t\t\tSelector:SELECTOR[Index] != 0,\n\t\t\tOwner:Text(STRINGS, OWNER, Index),\n\t\t\tStorage:Text(STRINGS, STORAGE, Index),\n\t\t\tDocs:Text(STRINGS, DOCS, Index),\n\t\t}};\n\n\t\tIndex += 1;\n\t}}\n\n\tBuilt\n}}\n\n/// The one authored provider-registration family table.\npub const Rows:&[Row] = &Build_Rows();\n\n"
 	);
 
 	Out.push_str("/// Returns the row for `Family`.\npub fn Row_Of(Family:Family) -> &'static Row { Family.Row() }\n\n");
@@ -1222,7 +1203,7 @@ mod Test {
 			Names.push(Row.Name);
 		}
 
-		assert_eq!(Names.len(), 13);
+		assert_eq!(Names.len(), 12);
 	}
 
 	#[test]

@@ -5,8 +5,8 @@
  *
  * ## Contract
  *
- * - `DecodeBase64` returns identical bytes through the Node `Buffer` path and the `atob` path, tolerates whitespace, accepts optional padding, and returns `undefined` for invalid input or when no codec exists.
- * - `EncodeBytesBase64` returns identical padded base64 through the Node `Buffer` path and the `btoa` path, honours view offsets, round-trips every byte value, and throws `Common:BufferCodec:Base64Unavailable` without a codec.
+ * - `DecodeBase64` returns identical bytes through the Node `Buffer` path, the `atob` path and the pure-JS fallback, tolerates whitespace, accepts optional padding, and returns `undefined` for invalid input.
+ * - `EncodeBytesBase64` returns identical padded base64 through the Node `Buffer` path, the `btoa` path and the pure-JS fallback, honours view offsets and round-trips every byte value without any ambient codec.
  * - `BufferBytes` extracts bytes from strings, `ArrayBuffer`, views, byte arrays and buffer-shaped records, and returns `undefined` for unsupported input.
  * - `LooksBase64` accepts only non-empty padded standard base64 after whitespace stripping.
  * - `MUST` restore every stubbed global after each test.
@@ -87,14 +87,26 @@ describe("DecodeBase64", () => {
 		}
 	});
 
-	it("returns undefined when neither Buffer nor atob exists", () => {
+	it("decodes identical bytes through the pure-JS fallback when neither Buffer nor atob exists", () => {
 		vi.stubGlobal("Buffer", undefined);
 
 		vi.stubGlobal("atob", undefined);
 
-		expect(DecodeBase64("aGVsbG8=")).toBeUndefined();
+		expect(Array.from(DecodeBase64("aGVsbG8=")!)).toEqual(HelloBytes);
 
-		expect(DecodeBase64("")).toBeUndefined();
+		expect(Array.from(DecodeBase64("aGVsbG8")!)).toEqual(HelloBytes);
+
+		expect(Array.from(DecodeBase64("AA==")!)).toEqual([0]);
+
+		expect(Array.from(DecodeBase64("AAA=")!)).toEqual([0, 0]);
+
+		expect(Array.from(DecodeBase64("AAAA")!)).toEqual([0, 0, 0]);
+
+		expect(Array.from(DecodeBase64("")!)).toEqual([]);
+
+		for (const Text of ["not base64!", "A", "AA=", "AA===", "aGVsbG8==", "_-4="]) {
+			expect(DecodeBase64(Text), `pure-JS path: ${Text}`).toBeUndefined();
+		}
 	});
 });
 
@@ -149,14 +161,30 @@ describe("EncodeBytesBase64", () => {
 		expect(EncodeBytesBase64(Large)).toBe(Expected);
 	});
 
-	it("throws Common:BufferCodec:Base64Unavailable without a codec", () => {
+	it("encodes identical padded base64 through the pure-JS fallback when neither Buffer nor btoa exists", () => {
+		const All = Uint8Array.from({ length: 256 }, (_, Index) => Index);
+
+		const ExpectedAll = Buffer.from(All).toString("base64");
+
+		const ExpectedView = Buffer.from(All.slice(10, 20)).toString("base64");
+
+		const Large = Uint8Array.from({ length: 20000 }, (_, Index) => Index & 0xff);
+
+		const ExpectedLarge = Buffer.from(Large).toString("base64");
+
 		vi.stubGlobal("Buffer", undefined);
 
 		vi.stubGlobal("btoa", undefined);
 
-		expect(() => EncodeBytesBase64(new Uint8Array([1]))).toThrow(
-			"Common:BufferCodec:Base64Unavailable",
-		);
+		expect(EncodeBytesBase64(new Uint8Array([1]))).toBe("AQ==");
+
+		expect(EncodeBytesBase64(new Uint8Array(0))).toBe("");
+
+		expect(EncodeBytesBase64(All)).toBe(ExpectedAll);
+
+		expect(EncodeBytesBase64(All.subarray(10, 20))).toBe(ExpectedView);
+
+		expect(EncodeBytesBase64(Large)).toBe(ExpectedLarge);
 	});
 });
 

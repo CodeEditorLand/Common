@@ -407,28 +407,6 @@ DefineSkyEvents! {
 
 	CommandsExecuted                              => "sky://commands/executed",
 
-	// --- Chat ---
-	// Fired by `MainThreadChat`'s CreateEffect mirror; consumed by Sky's
-	// `InstallChatAgents` bridge. Payloads: `{ handle, id, ... }` for agent
-	// events, `{ requestId, chunks }` for progress and `{ requestId, kind }`
-	// for anchor-resolve.
-	ChatAgentRegistered                           => "sky://chat/agent-registered",
-
-	ChatAgentUpdated                              => "sky://chat/agent-updated",
-
-	ChatAgentUnregistered                         => "sky://chat/agent-unregistered",
-
-	ChatAnchorResolve                             => "sky://chat/anchor-resolve",
-
-	ChatProgress                                  => "sky://chat/progress",
-
-	ChatProgressComplete                          => "sky://chat/progress-complete",
-
-	// --- Tunnel ---
-	// Fired by `MainThreadServices`' tunnel-provider effect when an extension
-	// tunnel provider appears or disappears. Payload: `{ active, features }`.
-	TunnelProviderChanged                         => "sky://tunnel/provider-changed",
-
 	// --- AI settings search ---
 	// Fired by `MainThreadLanguageModels` when an ext-host provider registers
 	// or unregisters. Payload: `{ handle }`.
@@ -451,47 +429,31 @@ DefineSkyEvents! {
 	CommentsThreadsChanged                       => "sky://comments/threads-changed",
 
 	// --- Notebook ---
-	// Fired by MainThreadNotebooks after a notebook document is created/opened
-	// (including a serializer-hydrated document). Payload: `{ uri, viewType,
-	// cells?, metadata? }`.
+	// Fired by `Environment/Core/NotebookProvider.rs` (`OpenNotebookDocument`)
+	// and `MainThreadNotebooks::Document::HydrateNotebookFromEnvironment::Fn`
+	// after a Mountain-origin notebook document is created/opened (including a
+	// serializer-hydrated document). Stock `MainThreadNotebookDocuments` owns
+	// the ext-host open flow. Payload: `{ uri, viewType, cells?, metadata? }`.
 	NotebookOpened                               => "sky://notebook/opened",
 
-	// Fired by MainThreadNotebooks' close-notebook effect after the document,
-	// its editors and its executions are evicted. Payload: `{ uri }`.
+	// Fired by `MainThreadNotebooks::Kernel::CloseNotebook::Fn` (the
+	// `sky:notebook:closed` IPC arm) after the document, its editors and its
+	// executions are evicted. Payload: `{ uri }`.
 	NotebookClosed                               => "sky://notebook/closed",
 
 	// Fired per cell after the status-bar providers are pulled for an opened
-	// notebook. Payload: `{ cacheId, index, items, uri }`.
+	// Mountain-origin notebook (`MainThreadNotebooks::Document::ProvideCellStatusBar`).
+	// Stock `MainThreadNotebooks` owns the ext-host status-bar flow. Payload:
+	// `{ cacheId, index, items, uri }`.
 	NotebookCellStatusBar                        => "sky://notebook/cell-status-bar",
 
-	// Fired by MainThreadNotebooks after a notebook editor's selections,
-	// options or visible ranges change. Payload: `{ editorId, properties }`.
-	NotebookEditorPropertiesChanged              => "sky://notebook/editor-properties-changed",
-
-	// Fired by MainThreadNotebooks when a notebook document model changes.
-	// Payload: `{ uri, versionId, dirty, rawEvents, newMetadata }`.
-	NotebookDocumentChanged                      => "sky://notebook/document-changed",
-
-	// Fired by MainThreadNotebooks' `addKernel` after a kernel controller is
-	// stored. Payload: `{ handle, ...kernel data }` (`id`, `notebookType`,
-	// `label`, `description`, `detail`, `supportedLanguages`, `extensionId`,
-	// `extensionLocation`, `preloads`, `supportsInterrupt`,
-	// `supportsExecutionOrder`, `hasVariableProvider`).
-	NotebookKernelRegistered                     => "sky://notebook/kernel-registered",
-
-	// Fired by MainThreadNotebooks' `updateKernel` with the merged kernel
-	// plus `handle`. Payload: `{ handle, ...kernel data }`.
-	NotebookKernelUpdated                        => "sky://notebook/kernel-updated",
-
-	// Fired by MainThreadNotebooks' `removeKernel` after the kernel, its
-	// messages and source actions are evicted. Payload: `{ handle }`.
-	NotebookKernelRemoved                        => "sky://notebook/kernel-removed",
-
-	// Fired by MainThreadNotebooks' `updateNotebookPriority` after the
-	// kernel's notebook affinity map changes. Payload: `{ handle, uri,
-	// priority }`.
-	NotebookKernelAffinity                       => "sky://notebook/kernel-affinity",
-
+	// The former editor-properties-changed, document-changed and
+	// kernel-registered/updated/removed/affinity channels were emitted only by
+	// MainThread notebook arms that the stock-renderer ownership gate refuses
+	// (all `MainThreadNotebook*` rows are StockRenderer, MountainForward=false);
+	// stock `MainThreadNotebookDocuments`/`MainThreadNotebookEditors`/
+	// `MainThreadNotebookKernels` own those ext-host flows and the dead
+	// variants were removed.
 	DebugBreakpointsChanged                       => "sky://debug/breakpointsChanged",
 
 	DebugSessionEnd                               => "sky://debug/sessionEnd",

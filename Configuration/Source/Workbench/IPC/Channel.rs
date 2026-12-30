@@ -401,12 +401,6 @@ DefineChannels! {
 	// --- Process ---
 	ProcessGetMemoryInfo                          => "process:getMemoryInfo",
 
-	ProcessDestroyTunnel                          => "process:destroyTunnel",
-
-	ProcessSetAddress                             => "process:setAddress",
-
-	ProcessSetTunnelInUse                         => "process:setTunnelInUse",
-
 	// --- Progress ---
 	ProgressBegin                                 => "progress:begin",
 
@@ -1014,14 +1008,6 @@ DefineChannels! {
 	UtilityProcessWorkerCreate                    => "utilityProcessWorker:createWorker",
 
 	UtilityProcessWorkerDispose                   => "utilityProcessWorker:disposeWorker",
-
-	ProcessCreateTunnel                           => "process:createTunnel",
-
-	ProcessStartTunnel                            => "process:startTunnel",
-
-	RemoteTunnelGetStatus                         => "remoteTunnel:getTunnelStatus",
-
-	RemoteTunnelGetMode                           => "remoteTunnel:getMode",
 
 	PlaywrightInitialize                          => "playwright:__initialize",
 

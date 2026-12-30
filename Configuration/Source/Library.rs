@@ -92,6 +92,10 @@ pub mod Generated;
 /// typed read model over the derived identifier vocabulary rows
 pub mod Vocabulary;
 
+/// the canonical Surface/Bridge framework core: SurfaceKind, Pattern,
+/// SurfaceDescriptor/Verified Contract Unit, Surface<P>/Bridge<P> and Measurement
+pub mod Surface;
+
 /// transport layer and telemetry
 pub mod Communication;
 

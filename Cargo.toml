@@ -56,10 +56,12 @@ Store = { workspace = true }
 # --- External crates ---
 anyhow = { workspace = true }
 async-trait = { workspace = true }
+base64 = { workspace = true }
 bbtree = { workspace = true }
 futures = { workspace = true }
 log = { workspace = true }
 rand = { workspace = true }
+ring = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }
 # Common only names `tauri::Error` (Runtime/Error.rs). Declaring wry /
@@ -79,6 +81,15 @@ Identity = { workspace = true }
 [dev-dependencies]
 TestSupport = { workspace = true }
 tokio = { workspace = true, features = ["macros", "rt-multi-thread"] }
+
+# Windows Authenticode verification (`WinVerifyTrust`) for update packages
+# through `Common::Domain::PlatformSignature`.
+[target."cfg(windows)".dependencies]
+windows-sys = { workspace = true, features = [
+	"Win32_Foundation",
+	"Win32_Security_Cryptography",
+	"Win32_Security_WinTrust"
+] }
 
 # Tests live under Test/ (not Cargo's default tests/), so each target is declared here.
 [[test]]

@@ -69,4 +69,33 @@ pub struct Graph {
 	pub TotalBytes:u64,
 }
 
+impl Graph {
+	/// Builds the canonical graph from `Nodes`: stable path order, schema,
+	/// metadata digest, count and total byte length.
+	pub fn Assemble(mut Nodes: Vec<Node>) -> Self {
+		Nodes.sort_by(|Left, Right| Left.Path.cmp(&Right.Path));
+
+		let Digest = super::Digest::Fn(&Nodes);
+
+		let Count = Nodes.len();
+
+		let TotalBytes = Nodes
+			.iter()
+			.map(|Each| Each.Bytes)
+			.fold(0u64, u64::saturating_add);
+
+		Self {
+			Schema:SCHEMA.to_string(),
+
+			Digest,
+
+			Nodes,
+
+			Count,
+
+			TotalBytes,
+		}
+	}
+}
+
 use serde::{Deserialize, Serialize};

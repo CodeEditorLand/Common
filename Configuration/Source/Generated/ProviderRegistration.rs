@@ -22,8 +22,6 @@ pub enum Family {
 
 	SourceControlManagement,
 
-	QuickDiff,
-
 	Tests,
 
 	Debug,
@@ -44,19 +42,18 @@ pub enum Family {
 
 /// Family indices sorted by canonical family name for binary-search lookup.
 const FAMILY_ORDER:&[u16] = &[
-	12,
-	10,
-	6,
+	11,
+	9,
+	5,
 	2,
 	1,
 	0,
-	11,
-	4,
+	10,
 	3,
-	9,
 	8,
-	5,
 	7,
+	4,
+	6,
 ];
 
 impl Family {
@@ -66,7 +63,6 @@ impl Family {
 		Family::Diagnostics,
 		Family::Decorations,
 		Family::SourceControlManagement,
-		Family::QuickDiff,
 		Family::Tests,
 		Family::Debug,
 		Family::Webviews,
@@ -80,29 +76,27 @@ impl Family {
 	/// Canonical family name.
 	pub const fn As_Str(self) -> &'static str {
 		match self {
-			Family::LanguageFeatures => "languageFeatures",
+			Family::LanguageFeatures => "language-provider",
 
-			Family::Diagnostics => "diagnostics",
+			Family::Diagnostics => "diagnostic",
 
-			Family::Decorations => "decorations",
+			Family::Decorations => "decoration",
 
-			Family::SourceControlManagement => "sourceControlManagement",
+			Family::SourceControlManagement => "scm-provider",
 
-			Family::QuickDiff => "quickDiff",
-
-			Family::Tests => "tests",
+			Family::Tests => "test",
 
 			Family::Debug => "debug",
 
-			Family::Webviews => "webviews",
+			Family::Webviews => "webview",
 
-			Family::Terminals => "terminals",
+			Family::Terminals => "terminal",
 
-			Family::Tasks => "tasks",
+			Family::Tasks => "task",
 
-			Family::Comments => "comments",
+			Family::Comments => "comment",
 
-			Family::Notebooks => "notebooks",
+			Family::Notebooks => "notebook",
 
 			Family::Chat => "chat",
 
@@ -153,27 +147,23 @@ pub struct Row {
 
 /// Shared provider-registration string pool.
 const STRINGS:&[&'static str] = &[
-	"languageFeatures",
+	"language-provider",
 	"Mountain/ExtensionState::ProviderRegistration",
 	"LanguageProviders",
 	"Language-feature providers keyed by scoped identifier (handle:<n> for Mountain provider handles, registry:<registryKey> for Sky registry entries); selector matching stays in ProviderRegistration::GetProvidersForDocument.",
-	"diagnostics",
+	"diagnostic",
 	"Mountain/FeatureState::Diagnostics",
 	"DiagnosticsMap",
 	"Diagnostic collections keyed by owner id; repeated sets by the same owner replace that owner's collection.",
-	"decorations",
+	"decoration",
 	"Mountain/FeatureState::Decorations",
 	"KnownTypeKeys",
 	"Decoration type keys lazily registered by the decorations state; the first registration wins and a duplicate is refused.",
-	"sourceControlManagement",
+	"scm-provider",
 	"Mountain/Sky SCM single owner",
 	"none (SCM registration closed)",
 	"SCM provider ids; the SCM single-owner closure removed Mountain SCM state, so the row keeps the typed id key for providers that register through the broker.",
-	"quickDiff",
-	"Mountain/MainThread.Services",
-	"QuickDiffProviders",
-	"Quick-diff providers keyed by provider id; the document selector is part of the stored registration.",
-	"tests",
+	"test",
 	"Mountain/TestProviderState + MainThread.Testing",
 	"Controllers",
 	"Test controllers keyed by controller identifier; the controller mirror is MainThread.Testing.Controllers.",
@@ -181,21 +171,22 @@ const STRINGS:&[&'static str] = &[
 	"Mountain/FeatureState::Debug",
 	"DebugConfigurationProviders / DebugAdapterDescriptorFactories",
 	"Debug configuration providers and adapter descriptor factories keyed by scoped provider handle (configuration:<handle>, factory:<handle>); per-debug-type order stays in DebugConfigurationProviderLists.",
-	"webviews",
+	"webview",
 	"Mountain/FeatureState::Webviews",
 	"ViewProviders / Serializers",
 	"Webview view providers and panel serializers keyed by view:<id> or serializer:<viewType>; the stored registration carries the sidecar and handle.",
-	"terminals",
+	"terminal",
+	"Mountain/MainThread.Services",
 	"TerminalQuickFixProviders / TerminalCompletionProviders",
 	"Terminal quick-fix and completion providers keyed by scoped provider handle; terminal profiles belong to the terminal-profile owner.",
-	"tasks",
+	"task",
 	"Mountain/FeatureState::Tasks",
 	"TaskProviders",
 	"Ext-host task providers keyed by their numeric provider handle; the task type is the owner identity.",
-	"comments",
+	"comment",
 	"CommentControllers",
 	"Comment controllers keyed by their minted handle text; comment threads stay under CommentThreads.",
-	"notebooks",
+	"notebook",
 	"Mountain/FeatureState::MainThread.Notebooks",
 	"Serializers / Controllers / Renderers / CellStatusBarProviders / KernelSourceActionProviders",
 	"Notebook serializer, controller, renderer, status-bar and kernel source-action providers keyed by scoped handle or id.",
@@ -207,32 +198,31 @@ const STRINGS:&[&'static str] = &[
 
 /// Packed column NAME in row order.
 const NAME:&[u16] = &[
-	0, 4, 8, 12, 16, 20, 24, 28, 32, 35, 39, 42, 46,
+	0, 4, 8, 12, 16, 20, 24, 28, 32, 36, 39, 43,
 ];
 
 /// Packed column OWNER in row order.
 const OWNER:&[u16] = &[
-	1, 5, 9, 13, 17, 21, 25, 29, 17, 36, 17, 43, 47,
+	1, 5, 9, 13, 17, 21, 25, 29, 33, 29, 40, 44,
 ];
 
 /// Packed column STORAGE in row order.
 const STORAGE:&[u16] = &[
-	2, 6, 10, 14, 18, 22, 26, 30, 33, 37, 40, 44, 48,
+	2, 6, 10, 14, 18, 22, 26, 30, 34, 37, 41, 45,
 ];
 
 /// Packed column DOCS in row order.
 const DOCS:&[u16] = &[
-	3, 7, 11, 15, 19, 23, 27, 31, 34, 38, 41, 45, 49,
+	3, 7, 11, 15, 19, 23, 27, 31, 35, 38, 42, 46,
 ];
 
 /// Packed column SELECTOR in row order.
 const SELECTOR:&[u16] = &[
-	1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0,
+	1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 ];
 
 /// Packed key kind in row order.
 const KEY_KIND:&[Key_Kind] = &[
-	Key_Kind::Identifier,
 	Key_Kind::Identifier,
 	Key_Kind::Identifier,
 	Key_Kind::Identifier,
@@ -251,8 +241,8 @@ const fn Text(Pool:&[&'static str], Column:&[u16], Index:usize) -> &'static str 
 	Pool[Column[Index] as usize]
 }
 
-const fn Build_Rows() -> [Row; 13] {
-	let mut Rows:[Row; 13] = [Row {
+const fn Build_Rows() -> [Row; 12] {
+	let mut Built:[Row; 12] = [Row {
 		Family:Family::LanguageFeatures,
 		Name:"",
 		Key_Kind:Key_Kind::Handle,
@@ -260,12 +250,12 @@ const fn Build_Rows() -> [Row; 13] {
 		Owner:"",
 		Storage:"",
 		Docs:"",
-	}; 13];
+	}; 12];
 
 	let mut Index = 0usize;
 
-	while Index < 13 {
-		Rows[Index] = Row {
+	while Index < 12 {
+		Built[Index] = Row {
 			Family:Family::All[Index],
 			Name:Text(STRINGS, NAME, Index),
 			Key_Kind:KEY_KIND[Index],
@@ -278,7 +268,7 @@ const fn Build_Rows() -> [Row; 13] {
 		Index += 1;
 	}
 
-	Rows
+	Built
 }
 
 /// The one authored provider-registration family table.
@@ -380,122 +370,102 @@ impl Provider_Registration {
 		Entries
 	}
 
-	/// Registers a `languageFeatures` key; a duplicate is refused.
+	/// Registers a `language-provider` key; a duplicate is refused.
 	pub fn Register_LanguageFeature(&self, ID:&str, Owner:&str) -> Result<Outcome, Refusal> {
 		self.Register(Family::LanguageFeatures, Key::Identifier(ID.to_string()), Owner)
 	}
 
-	/// Replaces a `languageFeatures` key owned by the same owner.
+	/// Replaces a `language-provider` key owned by the same owner.
 	pub fn Replace_LanguageFeature(&self, ID:&str, Owner:&str) -> Result<Outcome, Refusal> {
 		self.Replace(Family::LanguageFeatures, Key::Identifier(ID.to_string()), Owner)
 	}
 
-	/// Removes a `languageFeatures` key without an owner check.
+	/// Removes a `language-provider` key without an owner check.
 	pub fn Release_LanguageFeature(&self, ID:&str) -> Option<Entry> {
 		self.Release(Family::LanguageFeatures, Key::Identifier(ID.to_string()))
 	}
 
-	/// Removes a `languageFeatures` key when `Owner` holds it.
+	/// Removes a `language-provider` key when `Owner` holds it.
 	pub fn Unregister_LanguageFeature(&self, ID:&str, Owner:&str) -> Result<Entry, Refusal> {
 		self.Unregister(Family::LanguageFeatures, Key::Identifier(ID.to_string()), Owner)
 	}
 
-	/// Registers a `diagnostics` key; a duplicate is refused.
+	/// Registers a `diagnostic` key; a duplicate is refused.
 	pub fn Register_Diagnostic(&self, ID:&str, Owner:&str) -> Result<Outcome, Refusal> {
 		self.Register(Family::Diagnostics, Key::Identifier(ID.to_string()), Owner)
 	}
 
-	/// Replaces a `diagnostics` key owned by the same owner.
+	/// Replaces a `diagnostic` key owned by the same owner.
 	pub fn Replace_Diagnostic(&self, ID:&str, Owner:&str) -> Result<Outcome, Refusal> {
 		self.Replace(Family::Diagnostics, Key::Identifier(ID.to_string()), Owner)
 	}
 
-	/// Removes a `diagnostics` key without an owner check.
+	/// Removes a `diagnostic` key without an owner check.
 	pub fn Release_Diagnostic(&self, ID:&str) -> Option<Entry> {
 		self.Release(Family::Diagnostics, Key::Identifier(ID.to_string()))
 	}
 
-	/// Removes a `diagnostics` key when `Owner` holds it.
+	/// Removes a `diagnostic` key when `Owner` holds it.
 	pub fn Unregister_Diagnostic(&self, ID:&str, Owner:&str) -> Result<Entry, Refusal> {
 		self.Unregister(Family::Diagnostics, Key::Identifier(ID.to_string()), Owner)
 	}
 
-	/// Registers a `decorations` key; a duplicate is refused.
+	/// Registers a `decoration` key; a duplicate is refused.
 	pub fn Register_Decoration(&self, ID:&str, Owner:&str) -> Result<Outcome, Refusal> {
 		self.Register(Family::Decorations, Key::Identifier(ID.to_string()), Owner)
 	}
 
-	/// Replaces a `decorations` key owned by the same owner.
+	/// Replaces a `decoration` key owned by the same owner.
 	pub fn Replace_Decoration(&self, ID:&str, Owner:&str) -> Result<Outcome, Refusal> {
 		self.Replace(Family::Decorations, Key::Identifier(ID.to_string()), Owner)
 	}
 
-	/// Removes a `decorations` key without an owner check.
+	/// Removes a `decoration` key without an owner check.
 	pub fn Release_Decoration(&self, ID:&str) -> Option<Entry> {
 		self.Release(Family::Decorations, Key::Identifier(ID.to_string()))
 	}
 
-	/// Removes a `decorations` key when `Owner` holds it.
+	/// Removes a `decoration` key when `Owner` holds it.
 	pub fn Unregister_Decoration(&self, ID:&str, Owner:&str) -> Result<Entry, Refusal> {
 		self.Unregister(Family::Decorations, Key::Identifier(ID.to_string()), Owner)
 	}
 
-	/// Registers a `sourceControlManagement` key; a duplicate is refused.
+	/// Registers a `scm-provider` key; a duplicate is refused.
 	pub fn Register_SourceControl(&self, ID:&str, Owner:&str) -> Result<Outcome, Refusal> {
 		self.Register(Family::SourceControlManagement, Key::Identifier(ID.to_string()), Owner)
 	}
 
-	/// Replaces a `sourceControlManagement` key owned by the same owner.
+	/// Replaces a `scm-provider` key owned by the same owner.
 	pub fn Replace_SourceControl(&self, ID:&str, Owner:&str) -> Result<Outcome, Refusal> {
 		self.Replace(Family::SourceControlManagement, Key::Identifier(ID.to_string()), Owner)
 	}
 
-	/// Removes a `sourceControlManagement` key without an owner check.
+	/// Removes a `scm-provider` key without an owner check.
 	pub fn Release_SourceControl(&self, ID:&str) -> Option<Entry> {
 		self.Release(Family::SourceControlManagement, Key::Identifier(ID.to_string()))
 	}
 
-	/// Removes a `sourceControlManagement` key when `Owner` holds it.
+	/// Removes a `scm-provider` key when `Owner` holds it.
 	pub fn Unregister_SourceControl(&self, ID:&str, Owner:&str) -> Result<Entry, Refusal> {
 		self.Unregister(Family::SourceControlManagement, Key::Identifier(ID.to_string()), Owner)
 	}
 
-	/// Registers a `quickDiff` key; a duplicate is refused.
-	pub fn Register_QuickDiff(&self, ID:&str, Owner:&str) -> Result<Outcome, Refusal> {
-		self.Register(Family::QuickDiff, Key::Identifier(ID.to_string()), Owner)
-	}
-
-	/// Replaces a `quickDiff` key owned by the same owner.
-	pub fn Replace_QuickDiff(&self, ID:&str, Owner:&str) -> Result<Outcome, Refusal> {
-		self.Replace(Family::QuickDiff, Key::Identifier(ID.to_string()), Owner)
-	}
-
-	/// Removes a `quickDiff` key without an owner check.
-	pub fn Release_QuickDiff(&self, ID:&str) -> Option<Entry> {
-		self.Release(Family::QuickDiff, Key::Identifier(ID.to_string()))
-	}
-
-	/// Removes a `quickDiff` key when `Owner` holds it.
-	pub fn Unregister_QuickDiff(&self, ID:&str, Owner:&str) -> Result<Entry, Refusal> {
-		self.Unregister(Family::QuickDiff, Key::Identifier(ID.to_string()), Owner)
-	}
-
-	/// Registers a `tests` key; a duplicate is refused.
+	/// Registers a `test` key; a duplicate is refused.
 	pub fn Register_Test(&self, ID:&str, Owner:&str) -> Result<Outcome, Refusal> {
 		self.Register(Family::Tests, Key::Identifier(ID.to_string()), Owner)
 	}
 
-	/// Replaces a `tests` key owned by the same owner.
+	/// Replaces a `test` key owned by the same owner.
 	pub fn Replace_Test(&self, ID:&str, Owner:&str) -> Result<Outcome, Refusal> {
 		self.Replace(Family::Tests, Key::Identifier(ID.to_string()), Owner)
 	}
 
-	/// Removes a `tests` key without an owner check.
+	/// Removes a `test` key without an owner check.
 	pub fn Release_Test(&self, ID:&str) -> Option<Entry> {
 		self.Release(Family::Tests, Key::Identifier(ID.to_string()))
 	}
 
-	/// Removes a `tests` key when `Owner` holds it.
+	/// Removes a `test` key when `Owner` holds it.
 	pub fn Unregister_Test(&self, ID:&str, Owner:&str) -> Result<Entry, Refusal> {
 		self.Unregister(Family::Tests, Key::Identifier(ID.to_string()), Owner)
 	}
@@ -520,102 +490,102 @@ impl Provider_Registration {
 		self.Unregister(Family::Debug, Key::Identifier(ID.to_string()), Owner)
 	}
 
-	/// Registers a `webviews` key; a duplicate is refused.
+	/// Registers a `webview` key; a duplicate is refused.
 	pub fn Register_Webview(&self, ID:&str, Owner:&str) -> Result<Outcome, Refusal> {
 		self.Register(Family::Webviews, Key::Identifier(ID.to_string()), Owner)
 	}
 
-	/// Replaces a `webviews` key owned by the same owner.
+	/// Replaces a `webview` key owned by the same owner.
 	pub fn Replace_Webview(&self, ID:&str, Owner:&str) -> Result<Outcome, Refusal> {
 		self.Replace(Family::Webviews, Key::Identifier(ID.to_string()), Owner)
 	}
 
-	/// Removes a `webviews` key without an owner check.
+	/// Removes a `webview` key without an owner check.
 	pub fn Release_Webview(&self, ID:&str) -> Option<Entry> {
 		self.Release(Family::Webviews, Key::Identifier(ID.to_string()))
 	}
 
-	/// Removes a `webviews` key when `Owner` holds it.
+	/// Removes a `webview` key when `Owner` holds it.
 	pub fn Unregister_Webview(&self, ID:&str, Owner:&str) -> Result<Entry, Refusal> {
 		self.Unregister(Family::Webviews, Key::Identifier(ID.to_string()), Owner)
 	}
 
-	/// Registers a `terminals` key; a duplicate is refused.
+	/// Registers a `terminal` key; a duplicate is refused.
 	pub fn Register_Terminal(&self, ID:&str, Owner:&str) -> Result<Outcome, Refusal> {
 		self.Register(Family::Terminals, Key::Identifier(ID.to_string()), Owner)
 	}
 
-	/// Replaces a `terminals` key owned by the same owner.
+	/// Replaces a `terminal` key owned by the same owner.
 	pub fn Replace_Terminal(&self, ID:&str, Owner:&str) -> Result<Outcome, Refusal> {
 		self.Replace(Family::Terminals, Key::Identifier(ID.to_string()), Owner)
 	}
 
-	/// Removes a `terminals` key without an owner check.
+	/// Removes a `terminal` key without an owner check.
 	pub fn Release_Terminal(&self, ID:&str) -> Option<Entry> {
 		self.Release(Family::Terminals, Key::Identifier(ID.to_string()))
 	}
 
-	/// Removes a `terminals` key when `Owner` holds it.
+	/// Removes a `terminal` key when `Owner` holds it.
 	pub fn Unregister_Terminal(&self, ID:&str, Owner:&str) -> Result<Entry, Refusal> {
 		self.Unregister(Family::Terminals, Key::Identifier(ID.to_string()), Owner)
 	}
 
-	/// Registers a `tasks` key; a duplicate is refused.
+	/// Registers a `task` key; a duplicate is refused.
 	pub fn Register_Task(&self, Handle:u64, Owner:&str) -> Result<Outcome, Refusal> {
 		self.Register(Family::Tasks, Key::Handle(Handle), Owner)
 	}
 
-	/// Replaces a `tasks` key owned by the same owner.
+	/// Replaces a `task` key owned by the same owner.
 	pub fn Replace_Task(&self, Handle:u64, Owner:&str) -> Result<Outcome, Refusal> {
 		self.Replace(Family::Tasks, Key::Handle(Handle), Owner)
 	}
 
-	/// Removes a `tasks` key without an owner check.
+	/// Removes a `task` key without an owner check.
 	pub fn Release_Task(&self, Handle:u64) -> Option<Entry> {
 		self.Release(Family::Tasks, Key::Handle(Handle))
 	}
 
-	/// Removes a `tasks` key when `Owner` holds it.
+	/// Removes a `task` key when `Owner` holds it.
 	pub fn Unregister_Task(&self, Handle:u64, Owner:&str) -> Result<Entry, Refusal> {
 		self.Unregister(Family::Tasks, Key::Handle(Handle), Owner)
 	}
 
-	/// Registers a `comments` key; a duplicate is refused.
+	/// Registers a `comment` key; a duplicate is refused.
 	pub fn Register_Comment(&self, ID:&str, Owner:&str) -> Result<Outcome, Refusal> {
 		self.Register(Family::Comments, Key::Identifier(ID.to_string()), Owner)
 	}
 
-	/// Replaces a `comments` key owned by the same owner.
+	/// Replaces a `comment` key owned by the same owner.
 	pub fn Replace_Comment(&self, ID:&str, Owner:&str) -> Result<Outcome, Refusal> {
 		self.Replace(Family::Comments, Key::Identifier(ID.to_string()), Owner)
 	}
 
-	/// Removes a `comments` key without an owner check.
+	/// Removes a `comment` key without an owner check.
 	pub fn Release_Comment(&self, ID:&str) -> Option<Entry> {
 		self.Release(Family::Comments, Key::Identifier(ID.to_string()))
 	}
 
-	/// Removes a `comments` key when `Owner` holds it.
+	/// Removes a `comment` key when `Owner` holds it.
 	pub fn Unregister_Comment(&self, ID:&str, Owner:&str) -> Result<Entry, Refusal> {
 		self.Unregister(Family::Comments, Key::Identifier(ID.to_string()), Owner)
 	}
 
-	/// Registers a `notebooks` key; a duplicate is refused.
+	/// Registers a `notebook` key; a duplicate is refused.
 	pub fn Register_Notebook(&self, ID:&str, Owner:&str) -> Result<Outcome, Refusal> {
 		self.Register(Family::Notebooks, Key::Identifier(ID.to_string()), Owner)
 	}
 
-	/// Replaces a `notebooks` key owned by the same owner.
+	/// Replaces a `notebook` key owned by the same owner.
 	pub fn Replace_Notebook(&self, ID:&str, Owner:&str) -> Result<Outcome, Refusal> {
 		self.Replace(Family::Notebooks, Key::Identifier(ID.to_string()), Owner)
 	}
 
-	/// Removes a `notebooks` key without an owner check.
+	/// Removes a `notebook` key without an owner check.
 	pub fn Release_Notebook(&self, ID:&str) -> Option<Entry> {
 		self.Release(Family::Notebooks, Key::Identifier(ID.to_string()))
 	}
 
-	/// Removes a `notebooks` key when `Owner` holds it.
+	/// Removes a `notebook` key when `Owner` holds it.
 	pub fn Unregister_Notebook(&self, ID:&str, Owner:&str) -> Result<Entry, Refusal> {
 		self.Unregister(Family::Notebooks, Key::Identifier(ID.to_string()), Owner)
 	}

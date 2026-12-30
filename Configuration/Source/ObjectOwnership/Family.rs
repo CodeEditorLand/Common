@@ -2,11 +2,13 @@
 //!
 //! ## Contract
 //!
-//! - `Enum`: the eight owned object families: `StatusItem`, `SCMProvider`,
-//!   `Command`, `Webview`, `Terminal`, `Test`, `Debug` and `LanguageProvider`.
+//! - `Enum`: the owned object families: `StatusItem`, `SCMProvider`,
+//!   `Command`, `Webview`, `Terminal`, `Test`, `Debug`, `LanguageProvider`,
+//!   `Diagnostic`, `Decoration`, `Task`, `Comment`, `Notebook` and `Chat`.
 //! - `As_Str()` returns the stable kebab slug used in registry keys and DOM
 //!   prefixes (`status-item`, `scm-provider`, `command`, `webview`, `terminal`,
-//!   `test`, `debug`, `language-provider`).
+//!   `test`, `debug`, `language-provider`, `diagnostic`, `decoration`, `task`,
+//!   `comment`, `notebook`, `chat`).
 //! - `From_Str(Slug)` resolves a slug to its family.
 //! - `ALL` lists every family in table order.
 //!
@@ -43,6 +45,24 @@ pub enum Enum {
 
 	/// Language provider handle.
 	LanguageProvider,
+
+	/// Diagnostic collection owner id.
+	Diagnostic,
+
+	/// Decoration type key.
+	Decoration,
+
+	/// Ext-host task provider handle.
+	Task,
+
+	/// Comment controller handle.
+	Comment,
+
+	/// Notebook serializer, controller, renderer and kernel provider id.
+	Notebook,
+
+	/// Chat agent, completion, session and context provider id.
+	Chat,
 }
 
 impl Enum {
@@ -56,6 +76,12 @@ impl Enum {
 		Enum::Test,
 		Enum::Debug,
 		Enum::LanguageProvider,
+		Enum::Diagnostic,
+		Enum::Decoration,
+		Enum::Task,
+		Enum::Comment,
+		Enum::Notebook,
+		Enum::Chat,
 	];
 
 	/// Stable kebab slug used in registry keys and DOM prefixes.
@@ -76,6 +102,18 @@ impl Enum {
 			Self::Debug => "debug",
 
 			Self::LanguageProvider => "language-provider",
+
+			Self::Diagnostic => "diagnostic",
+
+			Self::Decoration => "decoration",
+
+			Self::Task => "task",
+
+			Self::Comment => "comment",
+
+			Self::Notebook => "notebook",
+
+			Self::Chat => "chat",
 		}
 	}
 

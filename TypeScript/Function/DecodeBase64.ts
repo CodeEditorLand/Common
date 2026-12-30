@@ -7,16 +7,61 @@
  *
  * - `default(Text) -> Uint8Array | undefined`: strips all whitespace and accepts standard RFC 4648 base64 with optional `=` padding, returning the decoded bytes.
  * - Returns `undefined` for non-base64 characters, malformed padding, or a body whose length is `1 mod 4`.
- * - Uses Node's `Buffer` when `globalThis.Buffer.from` is a function, otherwise `globalThis.atob`; both paths return the same bytes for accepted input.
+ * - Uses Node's `Buffer` when `globalThis.Buffer.from` is a function, otherwise `globalThis.atob`, otherwise a built-in pure-JS RFC 4648 decoder; every path returns the same bytes for accepted input and no ambient codec is required.
  * - An empty or whitespace-only string decodes to an empty `Uint8Array`.
  *
  * ## Limits
  *
  * - Base64url (`-`, `_`) is not accepted.
- * - Returns `undefined` when neither codec exists; callers that need an error throw their own.
  */
 
-/** Decodes one base64 string into bytes (`undefined` when invalid or unsupported). */
+/** RFC 4648 standard base64 alphabet. */
+const Alphabet =
+	"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+
+/** Value of each alphabet character, built once for the pure-JS decoder. */
+const Lookup = (() => {
+	const Table = new Int16Array(128).fill(-1);
+
+	for (let Index = 0; Index < Alphabet.length; Index += 1) {
+		Table[Alphabet.charCodeAt(Index)] = Index;
+	}
+
+	return Table;
+})();
+
+/** Pure-JS RFC 4648 decoder for validated, padded input. */
+function DecodeWithAlphabet(Padded: string, BodyLength: number): Uint8Array {
+	const Decoded = new Uint8Array(Math.floor((BodyLength * 3) / 4));
+
+	let Written = 0;
+
+	for (let Index = 0; Index < Padded.length; Index += 4) {
+		const First = Lookup[Padded.charCodeAt(Index)]!;
+
+		const Second = Lookup[Padded.charCodeAt(Index + 1)]!;
+
+		const ThirdCode = Padded.charCodeAt(Index + 2);
+
+		const FourthCode = Padded.charCodeAt(Index + 3);
+
+		const Third = ThirdCode === 61 ? 0 : Lookup[ThirdCode]!;
+
+		const Fourth = FourthCode === 61 ? 0 : Lookup[FourthCode]!;
+
+		const Triple = (First << 18) | (Second << 12) | (Third << 6) | Fourth;
+
+		if (Written < Decoded.length) Decoded[Written++] = (Triple >> 16) & 0xff;
+
+		if (Written < Decoded.length) Decoded[Written++] = (Triple >> 8) & 0xff;
+
+		if (Written < Decoded.length) Decoded[Written++] = Triple & 0xff;
+	}
+
+	return Decoded;
+}
+
+/** Decodes one base64 string into bytes (`undefined` when invalid). */
 export default (Text: string): Uint8Array | undefined => {
 	if (typeof Text !== "string") return undefined;
 
@@ -67,5 +112,5 @@ export default (Text: string): Uint8Array | undefined => {
 		}
 	}
 
-	return undefined;
+	return DecodeWithAlphabet(Padded, Body.length);
 };

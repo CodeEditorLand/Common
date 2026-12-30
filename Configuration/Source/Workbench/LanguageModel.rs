@@ -19,17 +19,18 @@
 //!
 //! ## Limits
 //!
-//! - Mountain's `Environment::LanguageModelProvider` overrides the proxy,
-//!   ignored-file, tool-definition, `GetTools`, `IsFileIgnored` and `OnDid*`
-//!   defaults over the language-model registries; the defaults above remain the
-//!   contract for an environment without that provider.
+//! - No environment provider implements this contract in Land: the extension
+//!   host's language-model flows are owned by the stock renderer's
+//!   `MainThreadLanguageModels`/`MainThreadLanguageModelTools`/
+//!   `MainThreadEmbeddings` customers, which Cocoon raw-relays to the stock
+//!   workbench. The defaults above therefore return `NotImplemented` or empty
+//!   lists explicitly instead of a silent stub; Land ships no model backend.
 //! - Does not call a model vendor directly or own token accounting: the host
 //!   and the registered providers own model execution.
 //! - Does not deliver event payloads itself: the `OnDidChange*` subscriptions
-//!   record a listener handle (Mountain records it in the reserved
-//!   `SubscriptionProvider` registry, which is bookkeeping only) and delivery
-//!   is out-of-band through the Cocoon reverse notifications sent by Mountain's
-//!   `MainThreadLanguageModels` refresh helpers
+//!   record a listener handle (the reserved `SubscriptionProvider` registry,
+//!   which is bookkeeping only) and delivery is out-of-band through the
+//!   Cocoon reverse notifications sent by the refresh helpers
 //!   (`ExtHostChatProvider$onChatModelsChange`,
 //!   `ExtHostEmbeddings$acceptEmbeddingModels`).
 //! - Does not validate tool schemas or MCP server definitions.

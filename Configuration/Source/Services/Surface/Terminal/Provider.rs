@@ -40,7 +40,12 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	/// # Parameters
 	/// * `OptionsValue`: A `serde_json::Value` DTO representing
 	///   `TerminalOptions`, which can specify the name, shell path, arguments,
-	///   etc.
+	///   etc. Native launches fold the workbench `localPty:createProcess`
+	///   options into it: `shellIntegrationNonce` is the renderer's
+	///   `options.shellIntegration.nonce` (reused as `VSCODE_NONCE` so the stock
+	///   `ShellIntegrationAddon` trusts OSC 633 reports) and
+	///   `shellIntegrationEnabled` is `options.shellIntegration.enabled`
+	///   (`false` skips shell-integration script injection).
 	///
 	/// # Returns
 	/// A `Result` containing a JSON `Value` with details of the created

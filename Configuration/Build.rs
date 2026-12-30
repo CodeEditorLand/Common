@@ -1,12 +1,15 @@
-//! # Common::Build: emit the package version and build identity
+//! # Common::Build: emit the generated Common projections
 //!
 //! ## Contract
 //!
-//! - `main() -> Result<(), Box<dyn std::error::Error>>`: emits
-//!   `CARGO_PKG_VERSION` from the manifest and the identity directives
-//!   (`LAND_BUILD_IDENTITY`, `LAND_BUILD_IDENTITY_JSON`) for this package.
-//! - `MUST` derive the identity through `Identity::Emit::Fn`, so the watch list
-//!   and the hashed list are the same list.
+//! - `main() -> Result<(), Box<dyn std::error::Error>>`: emits the generated
+//!   projections with `rerun-if-changed` on their authored sources and
+//!   write-if-changed so unchanged inputs stay cached.
+//! - `MUST NOT` capture a package-wide build identity here: the identity
+//!   inventory watches and hashes `Configuration/`, which contains the
+//!   generated projections this script writes, so each regeneration flipped the
+//!   identity and forced a rebuild; Cargo supplies `CARGO_PKG_VERSION` and no
+//!   Common source consumes `LAND_BUILD_IDENTITY`.
 //! - Emits the generated error-taxonomy projections (`Configuration/Source/
 //!   Generated/ErrorTaxonomy.rs`, `TypeScript/Function/ErrorTaxonomy.ts` and
 //!   the compact `TypeScript/Function/ErrorTaxonomy/Constants.ts` re-exported
@@ -47,16 +50,15 @@
 //!   `TypeScript/Generated/TransportPolicy/Constants.ts` re-exported by the
 //!   main TypeScript projection) with `rerun-if-changed` on both sources and
 //!   write-if-changed so unchanged inputs stay cached.
-//! - Refuses an unreadable manifest or an identity capture failure (mechanism:
-//!   `Result` propagated with `?`).
+//! - Refuses an invalid schema, table or policy or a projection write failure
+//!   (mechanism: `Result` propagated with `?`).
 //!
 //! ## Limits
 //!
-//! - Does not own the identity derivation; the `Identity` crate owns it.
 //! - Does not own the taxonomy; `Hosted::ErrorTaxonomy` owns the rows and
 //!   renderers and this script only writes the projections.
-//! - Does not decide the package version; it only requires `Cargo.toml` to
-//!   state one.
+//! - Does not read `Cargo.toml`; Cargo supplies `CARGO_PKG_VERSION` to the
+//!   crate.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(
@@ -92,8 +94,6 @@ const ChannelRegistrySource:&str =
 	"Configuration/Source/Workbench/IPC/Channel.rs";
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-	Identity::Emit::Standard::Fn()?;
-
 	EmitErrorTaxonomy()?;
 
 	EmitTelemetrySchema()?;

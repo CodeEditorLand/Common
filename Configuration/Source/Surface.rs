@@ -1,0 +1,70 @@
+//! # Common::Surface: the canonical Surface/Bridge framework core
+//!
+//! ## Contract
+//!
+//! - `Kind::Enum` (`SurfaceKind`) is the closed taxonomy of typed VS Code
+//!   surfaces: `ExtensionAPI`, `MainThreadProtocol`, `HostBoundaryIPC`,
+//!   `WorkbenchService`, `Contribution`, `Provider`, `ObjectHandle`, `State`,
+//!   `Effect`, `UserInterfaceLocalOnly`, `BuildDerivation`, `ExternalProtocol`.
+//! - `Pattern::Enum` is the closed pattern set (`RequestResponse`,
+//!   `Notification`, `Event`, `Stream`, `ProviderRegistration`, `ObjectHandle`,
+//!   `StateSnapshot`, `Effect`, `Callback`, `Command`, `WebviewMessage`,
+//!   `ExternalProtocol`, `Derivation`, `LocalOnly`).
+//! - `Pattern::SurfacePattern` is the one generic contract trait with
+//!   associated `Request`, `Response`, `Event`, `StreamItem`, `Handle`, `Key`,
+//!   `Value`, `Arguments` and `Result` types; `Pattern::CommunicationPattern`
+//!   is its communication specialization and every pattern marker implements
+//!   the same primitive.
+//! - `Descriptor::Struct` (`SurfaceDescriptor` / `SurfaceUnit` /
+//!   `FunctionalityUnit`) is the data row: typed address, type signature,
+//!   owner, policy, provenance, measurement and verified-contract state.
+//! - `State::{Lifecycle, Implementation, Verification}` carry the
+//!   Verified Contract Unit state, implementation kind and verification level
+//!   with portable scores.
+//! - `Measurement::Struct` counts rows by kind/pattern/family/owner/state and
+//!   computes the weighted support score; `Disabled` is reported separately
+//!   from `Missing`/`Stub`.
+//! - `Runtime::{Surface, Bridge, Codec, OwnerGate, Router, EffectLedger, Gate,
+//!   JsonCodec}` is the one generic factory and its primitives: `Surface<P>`
+//!   is the single primitive with `Describe`/`Validate`/`Route`/`Execute`/
+//!   `Verify`/`Project`; `Bridge<P>` is its communication specialization.
+//! - `Validate` owns the row, uniqueness and coverage checks the validator
+//!   and gate call; no parallel descriptor table exists.
+//!
+//! ## Limits
+//!
+//! - Declaration, derivation and static validation only; runtime transport
+//!   and dispatch remain with the owning Elements and Hosted primitives.
+//! - No generator lives here: `DeriveTransport::Transport::Project::SurfaceDescriptor`
+//!   derives the rows from the existing transport model, Store::Upstream
+//!   facts and Store::Derived rows, and `CodegenTransport::Output::Transport::Fn`
+//!   emits the typed Rust/TS projections and `Store::Derived::SurfaceDescriptor`
+//!   rows.
+
+pub mod Descriptor;
+
+pub mod Kind;
+
+pub mod Measurement;
+
+pub mod Pattern;
+
+pub mod Runtime;
+
+pub mod State;
+
+pub mod Validate;
+
+#[cfg(test)]
+#[path = "Surface/Test.rs"]
+mod Test;
+
+pub use Descriptor::Struct as SurfaceDescriptor;
+pub use Descriptor::Struct as SurfaceUnit;
+pub use Descriptor::Struct as FunctionalityUnit;
+pub use Kind::Enum as SurfaceKind;
+pub use Measurement::Struct as SurfaceMeasurement;
+pub use Pattern::Enum as SurfacePatternKind;
+pub use Pattern::{CommunicationPattern, SurfacePattern};
+pub use Runtime::{Bridge, Surface, Surface as SurfaceContract};
+pub use State::{Implementation, Lifecycle, Verification};
