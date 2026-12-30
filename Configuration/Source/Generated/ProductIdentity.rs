@@ -39,3 +39,15 @@ pub const ProductDarwinBundleIdentifier:&str = "fiddee.editor";
 
 /// ProductServerDataFolderName projected from Element/Sky/Public/product.json.
 pub const ProductServerDataFolderName:&str = ".fiddee-server";
+
+/// ProductExtensionsGalleryServiceURL projected from Element/Sky/Public/product.json.
+pub const ProductExtensionsGalleryServiceURL:&str = "https://open-vsx.org/api";
+
+/// ProductExtensionsGalleryItemURL projected from Element/Sky/Public/product.json.
+pub const ProductExtensionsGalleryItemURL:&str = "https://open-vsx.org/extension/{publisher}/{name}";
+
+/// ProductExtensionsGalleryResourceURLTemplate projected from Element/Sky/Public/product.json.
+pub const ProductExtensionsGalleryResourceURLTemplate:&str = "https://open-vsx.org/api/{publisher}/{name}/{version}/file/{path}";
+
+/// ProductExtensionsGalleryTrustedSignerSHA256 projected from Element/Sky/Public/product.json.
+pub const ProductExtensionsGalleryTrustedSignerSHA256:&[&str] = &[];

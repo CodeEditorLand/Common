@@ -84,7 +84,7 @@ const Command_Registries:&[Runtime_Registry] = &[
 		Role:"generated full command catalogue",
 	},
 	Runtime_Registry {
-		Path:"Element/Rest/Configuration/Generated/ContributionRegistry.rs",
+		Path:"Element/Mountain/Configuration/Generated/ContributionRegistry.rs",
 
 		Symbol:"CONTRIBUTION_COMMANDS",
 

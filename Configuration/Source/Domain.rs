@@ -9,6 +9,9 @@ pub mod Probe;
 /// The user-data profile layout VS Code expects.
 pub mod Profile;
 
+/// The typed host environment descriptor schema and its TypeScript projection.
+pub mod EnvironmentDescriptor;
+
 /// The authored build-route presets, profiles and overlays shared by Mountain,
 /// Vine, Water and Maintain.
 pub mod Route;

@@ -13,6 +13,11 @@
 //!   by the main projection) from the one authored table in
 //!   `Substrate/Hosted/Source/ErrorTaxonomy.rs` with `rerun-if-changed` on that
 //!   source, write-if-changed so unchanged inputs stay cached.
+//! - Calls the `Hosted` owner's public renderers
+//!   (`Hosted::ErrorTaxonomy::Render_Rust`, `Render_TypeScript`,
+//!   `Render_TypeScript_Constants` and
+//!   `Hosted::Provenance::Line::Versioned::Fn`) through the build-dependency;
+//!   it never path-includes Hosted source.
 //! - Validates the one authored telemetry schema in
 //!   `Configuration/Source/Communication/Telemetry/Schema.rs`, then emits the
 //!   generated typed Rust and TypeScript projections
@@ -109,7 +114,7 @@ fn EmitErrorTaxonomy() -> Result<(), Box<dyn std::error::Error>> {
 				"Configuration/Source/Generated/ErrorTaxonomy.rs";
 			Eliminated
 		},
-		&ErrorTaxonomy::Render_Rust(),
+		&Hosted::ErrorTaxonomy::Render_Rust(),
 	)?;
 
 	EmitProjection(
@@ -117,7 +122,7 @@ fn EmitErrorTaxonomy() -> Result<(), Box<dyn std::error::Error>> {
 			let Eliminated:&str = "TypeScript/Function/ErrorTaxonomy.ts";
 			Eliminated
 		},
-		&ErrorTaxonomy::Render_TypeScript(),
+		&Hosted::ErrorTaxonomy::Render_TypeScript(),
 	)?;
 
 	EmitProjection(
@@ -126,14 +131,14 @@ fn EmitErrorTaxonomy() -> Result<(), Box<dyn std::error::Error>> {
 				"TypeScript/Function/ErrorTaxonomy/Constants.ts";
 			Eliminated
 		},
-		&ErrorTaxonomy::Render_TypeScript_Constants(),
+		&Hosted::ErrorTaxonomy::Render_TypeScript_Constants(),
 	)?;
 
 	Ok(())
 }
 
 fn EmitProjection(Path:&str, Content:&str) -> std::io::Result<()> {
-	let Banner = Provenance_Versioned::Fn("Common Build", "1");
+	let Banner = Hosted::Provenance::Line::Versioned::Fn("Common Build", "1");
 
 	let Content = match Content.starts_with(&Banner) {
 		true => Content.to_string(),
@@ -320,9 +325,6 @@ fn ReadChannelWires() -> Result<Vec<String>, Box<dyn std::error::Error>> {
 	Ok(Wires)
 }
 
-#[path = "../../../Substrate/Hosted/Source/ErrorTaxonomy.rs"]
-mod ErrorTaxonomy;
-
 #[path = "Source/Communication/Telemetry/Schema.rs"]
 mod TelemetrySchema;
 
@@ -331,6 +333,3 @@ mod ProviderRegistration;
 
 #[path = "Source/Communication/Transport/Policy.rs"]
 mod TransportPolicy;
-
-#[path = "../../../Substrate/Hosted/Source/Provenance/Line/Versioned.rs"]
-mod Provenance_Versioned;

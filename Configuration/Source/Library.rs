@@ -147,6 +147,7 @@ pub use Runtime::{
 };
 pub use Domain::{
 	Agent,
+	EnvironmentDescriptor,
 	LifecyclePhase,
 	Probe,
 	Profile,

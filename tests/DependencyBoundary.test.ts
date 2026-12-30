@@ -22,8 +22,8 @@
  *   tables instead of maintaining parallel definitions, and Maintain parses Common's
  *   table directory.
  * - `flags cross-Element Rust path and include directives`: a Rust `#[path = "..."]` or
- *   `include!("...")` that resolves into another Element is reported; only the two
- *   active-lane Mountain→Rest configuration directives remain in `RustPathBaseline`.
+ *   `include!("...")` that resolves into another Element is reported; the baseline is
+ *   empty — every cross-Element Rust path/include edge is forbidden.
  *
  * ## Limits
  *
@@ -92,16 +92,12 @@ const ScriptExtensions = [".ts", ".mts", ".js", ".mjs", ".tsx", ".astro"];
 const RelativeImportBaseline: readonly string[] = [];
 
 /**
- * Cross-Element Rust path/include directives introduced by active lanes outside
- * this remediation's owned files. Neither is irreducible: the Rest-generated
- * configuration artifacts need one owner under Mountain/Common or a generated
- * projection instead of a directive reaching into Rest's ignored output tree.
+ * Cross-Element Rust path/include directives. The burn-down is complete: the
+ * Rest-generated configuration projections now live in Mountain's generated
+ * tree and are compiled from inside the Mountain crate root, so the baseline
+ * is empty and new cross-Element directives fail.
  */
-const RustPathBaseline: readonly string[] = [
-	"Element/Mountain/Configuration/Source/Command/Registry.rs:37 -> Element/Rest/Configuration/Generated/ContributionRegistry.rs",
-
-	"Element/Mountain/Configuration/Source/Library.rs:343 -> Element/Rest/Configuration/Generated/ConfigurationModel.rs",
-];
+const RustPathBaseline: readonly string[] = [];
 
 /**
  * Existing Element package imports without a matching `package.json` declaration.
