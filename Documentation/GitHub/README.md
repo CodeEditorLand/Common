@@ -43,7 +43,7 @@ Refer to [Architecture.md](./Architecture.md) for the architecture overview and
   [`Mountain`][Mountain] ⛰️'s `ApplicationRunTime` is the Echo-backed runtime.
 - **DTOs and error model.** Each service owns a `DTO` module of `Struct` and
   `Enum` rows serialized in `camelCase`. Maintain's typed
-  `Derive::DTO::Manifest` family table
+  `DeriveDTO::DTO::Manifest` family table
   (`Element/Maintain/DeriveDTO/Source/DTO/Manifest/Family.rs`) is the family
   inventory and names each family's generated [Sky][Sky] 🌌 and
   [Mountain][Mountain] ⛰️ outputs. `Error::Common::Enum` is the single error
