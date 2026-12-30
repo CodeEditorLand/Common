@@ -409,6 +409,6 @@ impl LanguageID {
 	}
 }
 
-/// One typed identifier row and the BTreeMap read model over the stored
+/// One typed identifier row and the BBTreeMap read model over the stored
 /// rows.
 pub use crate::Vocabulary::{Entry::Entry, View::View};

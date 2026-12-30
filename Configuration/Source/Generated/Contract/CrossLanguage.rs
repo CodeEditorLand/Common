@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - Generated from `Element/Maintain/Codegen/Source/Contract/Facts.rs` (sha256 `65b038df73750bafeb55463184c4e5888478e967aba0ea5ac93a426d65e313c8`) by
+//! - Generated from `Element/Maintain/CodegenContract/Source/Contract/Facts.rs` (sha256 `65b038df73750bafeb55463184c4e5888478e967aba0ea5ac93a426d65e313c8`) by
 //!   `Maintain Codegen DTO` (`Maintain.Codegen.DTO`, `dto/7`);
 //!   `MUST NOT` be edited by hand. Regen: `cargo run -q -p Maintain -- Codegen DTO`.
 //! - Wire field names are camelCase; Rust fields are snake_case with serde `rename_all = "camelCase"`,

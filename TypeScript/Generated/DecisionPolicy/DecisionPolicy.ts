@@ -8,31 +8,35 @@ export interface OperationClassDecision {
 	readonly Reason: string;
 }
 
-export const OperationClasses: Readonly<Record<string, OperationClassDecision>> = {
-	"Boot.ServiceReadiness": { TimeoutMilliseconds: 5000, RetryMilliseconds: 0, Reason: "Service readiness wait budget; replaces Sky WaitForServices/WaitForHostInvoke/WaitForTauriInvoke defaults" },
-	"Bridge.ServiceReadiness.Retry": { TimeoutMilliseconds: 0, RetryMilliseconds: 500, Reason: "Service readiness poll interval; replaces InstallTaskService.ts retry literal" },
-	"Bridge.WiringRetry": { TimeoutMilliseconds: 0, RetryMilliseconds: 250, Reason: "Sky bridge wiring retry delay; replaces InstallSkyBridge.ts literal" },
-	"DebugREPL.Call": { TimeoutMilliseconds: 30000, RetryMilliseconds: 0, Reason: "DebugREPL call form timeout; replaces Forms/Call.rs literal" },
-	"DebugREPL.Eval": { TimeoutMilliseconds: 5000, RetryMilliseconds: 0, Reason: "DebugREPL eval form timeout; replaces Forms/Eval.rs literal" },
-	"DebugREPL.Snapshot": { TimeoutMilliseconds: 5000, RetryMilliseconds: 0, Reason: "DebugREPL snapshot form timeout; replaces Snapshot/Commands.rs and Snapshot/Icons.rs literals" },
-	"DebugREPL.Snapshot.Documents": { TimeoutMilliseconds: 2000, RetryMilliseconds: 0, Reason: "DebugREPL document snapshot timeout; replaces Snapshot/Documents.rs literal" },
-	"DebugREPL.UI": { TimeoutMilliseconds: 15000, RetryMilliseconds: 0, Reason: "DebugREPL UI form timeout; replaces Forms/UI.rs literal" },
-	"Document.MissingRetry": { TimeoutMilliseconds: 400, RetryMilliseconds: 80, Reason: "Transient missing-document provider retry budget and initial backoff; replaces RetryMissingDocument.ts defaults" },
-	"ProblemMatcher.Ready": { TimeoutMilliseconds: 1500, RetryMilliseconds: 0, Reason: "Problem matcher readiness timeout; replaces InstallTaskService.ts literal" },
-	"Relay.Activation": { TimeoutMilliseconds: 30000, RetryMilliseconds: 0, Reason: "Relay extension activation-critical call budget; replaces CreateRelay.ts activation default literal" },
-	"Relay.Request": { TimeoutMilliseconds: 5000, RetryMilliseconds: 0, Reason: "Default Cocoon Relay RPC timeout; replaces CreateRelay.ts default literal" },
-	"Relay.RetryBase": { TimeoutMilliseconds: 0, RetryMilliseconds: 20, Reason: "Relay flow-controller exponential retry base delay; replaces Flow/Limits.ts RetryBaseDelayMs literal" },
-	"Relay.RetryCap": { TimeoutMilliseconds: 0, RetryMilliseconds: 200, Reason: "Relay flow-controller exponential retry delay ceiling; replaces Flow/Limits.ts RetryMaxDelayMs literal" },
-	"Relay.ShowMessage": { TimeoutMilliseconds: 300000, RetryMilliseconds: 0, Reason: "Relay showMessage user-reply wait budget; replaces CreateRelay.ts showMessage default literal" },
-	"Rpc.EditorFlow.ResolveEditorIDForURI": { TimeoutMilliseconds: 4000, RetryMilliseconds: 0, Reason: "Editor identifier resolution timeout; replaces ResolveEditorIDForURI.ts default" },
-	"Rpc.Notification": { TimeoutMilliseconds: 5000, RetryMilliseconds: 0, Reason: "Notification relay timeout; replaces RelayNotificationToMountain.ts literal" },
-	"Rpc.ReactorBestEffort.Backoff": { TimeoutMilliseconds: 0, RetryMilliseconds: 25, Reason: "Best-effort reactor backoff; replaces ReactorBestEffort/Config.rs constant" },
-	"Rpc.Request": { TimeoutMilliseconds: 15000, RetryMilliseconds: 0, Reason: "UI request relay timeout; replaces InstallUIRequests.ts and InstallTests.ts literals" },
-	"Search.CancelPoll": { TimeoutMilliseconds: 25, RetryMilliseconds: 0, Reason: "Search cancellation poll interval; replaces SearchLane.rs constant" },
-	"Storage.Flush": { TimeoutMilliseconds: 1500, RetryMilliseconds: 0, Reason: "Storage flush timeout; replaces Cocoon Main.ts literal" },
-	"Telemetry.RetryBase": { TimeoutMilliseconds: 0, RetryMilliseconds: 100, Reason: "OTLP retry base delay; replaces CaptureSpan.ts literal" },
-	"Telemetry.RetryCap": { TimeoutMilliseconds: 0, RetryMilliseconds: 2000, Reason: "OTLP retry cap delay; replaces CaptureSpan.ts literal" },
-};
+const OperationClassRows: readonly (readonly [string, number, number, string])[] = [
+	["Boot.ServiceReadiness", 5000, 0, "Service readiness wait budget; replaces Sky WaitForServices/WaitForHostInvoke/WaitForTauriInvoke defaults"],
+	["Bridge.ServiceReadiness.Retry", 0, 500, "Service readiness poll interval; replaces InstallTaskService.ts retry literal"],
+	["Bridge.WiringRetry", 0, 250, "Sky bridge wiring retry delay; replaces InstallSkyBridge.ts literal"],
+	["DebugREPL.Call", 30000, 0, "DebugREPL call form timeout; replaces Forms/Call.rs literal"],
+	["DebugREPL.Eval", 5000, 0, "DebugREPL eval form timeout; replaces Forms/Eval.rs literal"],
+	["DebugREPL.Snapshot", 5000, 0, "DebugREPL snapshot form timeout; replaces Snapshot/Commands.rs and Snapshot/Icons.rs literals"],
+	["DebugREPL.Snapshot.Documents", 2000, 0, "DebugREPL document snapshot timeout; replaces Snapshot/Documents.rs literal"],
+	["DebugREPL.UI", 15000, 0, "DebugREPL UI form timeout; replaces Forms/UI.rs literal"],
+	["Document.MissingRetry", 400, 80, "Transient missing-document provider retry budget and initial backoff; replaces RetryMissingDocument.ts defaults"],
+	["ProblemMatcher.Ready", 1500, 0, "Problem matcher readiness timeout; replaces InstallTaskService.ts literal"],
+	["Relay.Activation", 30000, 0, "Relay extension activation-critical call budget; replaces CreateRelay.ts activation default literal"],
+	["Relay.Request", 5000, 0, "Default Cocoon Relay RPC timeout; replaces CreateRelay.ts default literal"],
+	["Relay.RetryBase", 0, 20, "Relay flow-controller exponential retry base delay; replaces Flow/Limits.ts RetryBaseDelayMs literal"],
+	["Relay.RetryCap", 0, 200, "Relay flow-controller exponential retry delay ceiling; replaces Flow/Limits.ts RetryMaxDelayMs literal"],
+	["Relay.ShowMessage", 300000, 0, "Relay showMessage user-reply wait budget; replaces CreateRelay.ts showMessage default literal"],
+	["Rpc.EditorFlow.ResolveEditorIDForURI", 4000, 0, "Editor identifier resolution timeout; replaces ResolveEditorIDForURI.ts default"],
+	["Rpc.Notification", 5000, 0, "Notification relay timeout; replaces RelayNotificationToMountain.ts literal"],
+	["Rpc.ReactorBestEffort.Backoff", 0, 25, "Best-effort reactor backoff; replaces ReactorBestEffort/Config.rs constant"],
+	["Rpc.Request", 15000, 0, "UI request relay timeout; replaces InstallUIRequests.ts and InstallTests.ts literals"],
+	["Search.CancelPoll", 25, 0, "Search cancellation poll interval; replaces SearchLane.rs constant"],
+	["Storage.Flush", 1500, 0, "Storage flush timeout; replaces Cocoon Main.ts literal"],
+	["Telemetry.RetryBase", 0, 100, "OTLP retry base delay; replaces CaptureSpan.ts literal"],
+	["Telemetry.RetryCap", 0, 2000, "OTLP retry cap delay; replaces CaptureSpan.ts literal"],
+];
+
+export const OperationClasses: Readonly<Record<string, OperationClassDecision>> = Object.fromEntries(
+	OperationClassRows.map(([Key, TimeoutMilliseconds, RetryMilliseconds, Reason]): [string, OperationClassDecision] => [Key, { TimeoutMilliseconds, RetryMilliseconds, Reason }]),
+);
 
 export const LookupOperationClass = (Class: string): OperationClassDecision | undefined => OperationClasses[Class];
 

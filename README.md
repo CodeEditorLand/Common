@@ -663,18 +663,18 @@ async fn SomeLogic(RunTime: Arc<impl RunTime::Trait>) -> Result<Vec<u8>, ErrorCo
 
 ### Key Dependencies 🧩
 
-| Crate / package                                                                    | Purpose                                                                                 |
-| ---------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| `serde`, `serde_json`                                                              | Serialization for all DTOs and error payloads                                           |
-| `tokio`                                                                            | Async runtime for trait definitions and tests                                           |
-| `async-trait`                                                                      | Enables `async fn` in trait definitions                                                 |
-| `thiserror`                                                                        | Derive macro for `Error::Common::Enum`                                                  |
-| `url`, `uuid`, `futures`, `anyhow`, `log`, `rand`                                  | Supporting types for URLs, IDs, streams, errors and logging                             |
-| `tauri`                                                                            | `From<tauri::Error>` conversion; Tauri wire kinds in the transport manifest vocabulary  |
-| `Composite`, `Compositional`, `Connective`, `Console`, `Hosted`, `Lexeme`, `Store` | Workspace substrates for lexemes, assembly, composition, telemetry, hosting and storage |
-| `Identity` (build)                                                                 | Emits the package version and build identity                                            |
-| `bbtree` (dev)                                                                     | Ordered map used by tests                                                               |
-| `@cloudflare/workers-types`, `@codeeditorland/rest`, `vitest` (dev)                | Workers types, [Rest][Rest] ⛱️ package and the TypeScript test runner                   |
+| Crate / package                                                      | Purpose                                                                                 |
+| -------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| `serde`, `serde_json`                                                | Serialization for all DTOs and error payloads                                           |
+| `tokio`                                                              | Async runtime for trait definitions and tests                                           |
+| `async-trait`                                                        | Enables `async fn` in trait definitions                                                 |
+| `thiserror`                                                          | Derive macro for `Error::Common::Enum`                                                  |
+| `url`, `uuid`, `futures`, `anyhow`, `log`, `rand`                    | Supporting types for URLs, IDs, streams, errors and logging                             |
+| `tauri`                                                              | `From<tauri::Error>` conversion; Tauri wire kinds in the transport manifest vocabulary  |
+| `Composite`, `Compositional`, `Console`, `Hosted`, `Lexeme`, `Store` | Workspace substrates for lexemes, assembly, composition, telemetry, hosting and storage |
+| `Identity` (build)                                                   | Emits the package version and build identity                                            |
+| `bbtree`                                                             | Ordered map substrate for transport messages, registries and endpoint validation        |
+| `@cloudflare/workers-types`, `@types/node`, `vitest` (dev)           | Workers types, Node type definitions and the TypeScript test runner                     |
 
 ---
 
