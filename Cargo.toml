@@ -70,8 +70,7 @@ tauri = { workspace = true }
 thiserror = { workspace = true }
 tokio = { workspace = true, features = ["sync", "time"] }
 url = { workspace = true }
-uuid = { workspace = true, features = ["v4"] }
-walkdir = { workspace = true }
+uuid = { workspace = true }
 
 [build-dependencies]
 Hosted = { workspace = true }

@@ -301,7 +301,7 @@ DTOs are per-service `DTO` modules made of `Struct` and `Enum` rows serialized
 with `serde` in `camelCase`. The top-level workspace-edit DTO is
 `Configuration/Source/Runtime/DTO.rs`; the family inventory is Maintain's typed
 `Derive::DTO::Manifest` family table
-(`Element/Maintain/Derive/Source/DTO/Manifest/Family.rs`), which names each
+(`Element/Maintain/DeriveDTO/Source/DTO/Manifest/Family.rs`), which names each
 family's source and its generated [Sky][Sky] 🌌 and [Mountain][Mountain] ⛰️
 outputs.
 

@@ -740,7 +740,7 @@ async fn SomeLogic(RunTime: Arc<impl RunTime::Trait>) -> Result<Vec<u8>, ErrorCo
   product-plane checks
 - [Build Defines](https://github.com/CodeEditorLand/Common/tree/Current/Configuration/Source/Runtime/Build/Define.rs) -
   shared bundler define table
-- [DTO Inventory](https://github.com/CodeEditorLand/Maintain/tree/Current/Derive/Source/DTO/Manifest/Family.rs) -
+- [DTO Inventory](https://github.com/CodeEditorLand/Maintain/tree/Current/DeriveDTO/Source/DTO/Manifest/Family.rs) -
   DTO families and generated outputs
 
 ---

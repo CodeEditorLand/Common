@@ -2,25 +2,20 @@
 
 /// Collects every `*.rs` under `Directory`, sorted.
 pub fn Fn(Directory:&Path, Out:&mut Vec<PathBuf>) {
-	let Ok(Entries) = std::fs::read_dir(Directory) else {
-		return;
+	let Options = Hosted::Scan::Options::Struct {
+		Extensions:&["rs"],
+		Suffixes:&[],
+		Skip_Directories:&[],
+		Skip_Directory_Prefix:&[],
+		Skip_File:None,
+		Excluded:&[],
+		Root:None,
+		Max_Bytes:None,
+		Follow_Links:true,
+		Refuse_Errors:false,
 	};
 
-	let mut Paths:Vec<PathBuf> =
-		Entries.flatten().map(|Entry| Entry.path()).collect();
-
-	Paths.sort();
-
-	let mut Found:Vec<PathBuf> = Vec::new();
-
-	for Path in Paths {
-		if Path.is_dir() {
-			self::Fn(&Path, &mut Found);
-		} else if Path.extension().and_then(|Item| Item.to_str()) == Some("rs")
-		{
-			Found.push(Path);
-		}
-	}
+	let mut Found = Hosted::Scan::Files::Fn(Directory, &Options);
 
 	Found.sort();
 

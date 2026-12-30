@@ -316,7 +316,7 @@ pub struct Struct {
 | `Terminal::ShellIntegration::DTO::TerminalShellType::Enum` | `Unknown`, `Bash`, `Fish`, `PowerShell`, `Zsh`                                                        | `#[repr(u8)]`                                                                                                                                                   |
 
 Maintain's typed `Derive::DTO::Manifest` family table
-(`Element/Maintain/Derive/Source/DTO/Manifest/Family.rs`) is the DTO family
+(`Element/Maintain/DeriveDTO/Source/DTO/Manifest/Family.rs`) is the DTO family
 inventory. Each family names its source module and its generated outputs for
 [Sky][Sky] 🌌 and [Mountain][Mountain] ⛰️.
 
