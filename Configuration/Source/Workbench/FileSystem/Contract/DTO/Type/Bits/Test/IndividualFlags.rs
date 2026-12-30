@@ -3,6 +3,7 @@
 /// `Contains` tests every bit for a normal flag.
 #[test]
 fn Fn() {
+
 	let FileEntry = Struct::New(File);
 
 	assert!(FileEntry.IsFile());

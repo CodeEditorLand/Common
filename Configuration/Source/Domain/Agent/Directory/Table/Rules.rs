@@ -3,6 +3,7 @@
 /// The safeguard rules, keyed by the upstream family and source member.
 pub const Const:&[super::super::Type::Rule::Struct] = &[
 	super::super::Type::Rule::Struct {
+
 		Family:super::super::Toggle::Family_Agents::Const,
 
 		Source:"ClaudePersonal",
@@ -11,7 +12,9 @@ pub const Const:&[super::super::Type::Rule::Struct] = &[
 
 		Toggle:super::super::Toggle::Toggle_Claude::Const,
 	},
+
 	super::super::Type::Rule::Struct {
+
 		Family:super::super::Toggle::Family_Agents::Const,
 
 		Source:"CopilotPersonal",

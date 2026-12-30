@@ -1,6 +1,7 @@
 //! # Transport::Manifest::Entry::Reference::ShapeRef::New: a named shape owned by a source
 
 impl super::Struct {
+
 	/// A named shape owned by `Source`.
 	pub fn New(
 		Name:impl Into<String>,

@@ -4,6 +4,7 @@
 /// otherwise collapse into one accidental trace.
 #[test]
 fn Fn() {
+
 	assert!(Parse::Fn(&format!("00-{}-{Span}-01", "0".repeat(32))).is_none());
 
 	assert!(Parse::Fn(&format!("00-{Trace}-{}-01", "0".repeat(16))).is_none());

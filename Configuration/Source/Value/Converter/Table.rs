@@ -16,6 +16,7 @@
 /// Every authored value-type converter family, in family order.
 pub const Rows:&[Row::Struct] = &[
 	Row::Struct {
+
 		Family:"Position",
 
 		Upstream:"Position",
@@ -44,6 +45,7 @@ pub const Rows:&[Row::Struct] = &[
 
 				Wire_Transform:Transform::SubtractOne,
 			},
+
 			Field {
 				Upstream:"character",
 
@@ -61,7 +63,9 @@ pub const Rows:&[Row::Struct] = &[
 
 		Defaults:&[],
 	},
+
 	Row::Struct {
+
 		Family:"Range",
 
 		Upstream:"Range",
@@ -90,6 +94,7 @@ pub const Rows:&[Row::Struct] = &[
 
 				Wire_Transform:Transform::SubtractOne,
 			},
+
 			Field {
 				Upstream:"start.character",
 
@@ -103,6 +108,7 @@ pub const Rows:&[Row::Struct] = &[
 
 				Wire_Transform:Transform::SubtractOne,
 			},
+
 			Field {
 				Upstream:"end.line",
 
@@ -116,6 +122,7 @@ pub const Rows:&[Row::Struct] = &[
 
 				Wire_Transform:Transform::SubtractOne,
 			},
+
 			Field {
 				Upstream:"end.character",
 
@@ -133,7 +140,9 @@ pub const Rows:&[Row::Struct] = &[
 
 		Defaults:&[],
 	},
+
 	Row::Struct {
+
 		Family:"Selection",
 
 		Upstream:"Selection",
@@ -162,6 +171,7 @@ pub const Rows:&[Row::Struct] = &[
 
 				Wire_Transform:Transform::Identity,
 			},
+
 			Field {
 				Upstream:"anchor.character",
 
@@ -175,6 +185,7 @@ pub const Rows:&[Row::Struct] = &[
 
 				Wire_Transform:Transform::Identity,
 			},
+
 			Field {
 				Upstream:"active.line",
 
@@ -188,6 +199,7 @@ pub const Rows:&[Row::Struct] = &[
 
 				Wire_Transform:Transform::Identity,
 			},
+
 			Field {
 				Upstream:"active.character",
 
@@ -205,7 +217,9 @@ pub const Rows:&[Row::Struct] = &[
 
 		Defaults:&[],
 	},
+
 	Row::Struct {
+
 		Family:"Location",
 
 		Upstream:"Location",
@@ -234,6 +248,7 @@ pub const Rows:&[Row::Struct] = &[
 
 				Wire_Transform:Transform::Identity,
 			},
+
 			Field {
 				Upstream:"range",
 
@@ -251,7 +266,9 @@ pub const Rows:&[Row::Struct] = &[
 
 		Defaults:&[],
 	},
+
 	Row::Struct {
+
 		Family:"TextEdit",
 
 		Upstream:"TextEdit",
@@ -280,6 +297,7 @@ pub const Rows:&[Row::Struct] = &[
 
 				Wire_Transform:Transform::Identity,
 			},
+
 			Field {
 				Upstream:"newText",
 
@@ -297,7 +315,9 @@ pub const Rows:&[Row::Struct] = &[
 
 		Defaults:&[],
 	},
+
 	Row::Struct {
+
 		Family:"Diagnostic",
 
 		Upstream:"Diagnostic",
@@ -326,6 +346,7 @@ pub const Rows:&[Row::Struct] = &[
 
 				Wire_Transform:Transform::Identity,
 			},
+
 			Field {
 				Upstream:"range.start.character",
 
@@ -339,6 +360,7 @@ pub const Rows:&[Row::Struct] = &[
 
 				Wire_Transform:Transform::Identity,
 			},
+
 			Field {
 				Upstream:"range.end.line",
 
@@ -352,6 +374,7 @@ pub const Rows:&[Row::Struct] = &[
 
 				Wire_Transform:Transform::Identity,
 			},
+
 			Field {
 				Upstream:"range.end.character",
 
@@ -365,6 +388,7 @@ pub const Rows:&[Row::Struct] = &[
 
 				Wire_Transform:Transform::Identity,
 			},
+
 			Field {
 				Upstream:"message",
 
@@ -378,6 +402,7 @@ pub const Rows:&[Row::Struct] = &[
 
 				Wire_Transform:Transform::Identity,
 			},
+
 			Field {
 				Upstream:"severity",
 
@@ -391,6 +416,7 @@ pub const Rows:&[Row::Struct] = &[
 
 				Wire_Transform:Transform::Identity,
 			},
+
 			Field {
 				Upstream:"source",
 
@@ -404,6 +430,7 @@ pub const Rows:&[Row::Struct] = &[
 
 				Wire_Transform:Transform::Identity,
 			},
+
 			Field {
 				Upstream:"code",
 
@@ -417,6 +444,7 @@ pub const Rows:&[Row::Struct] = &[
 
 				Wire_Transform:Transform::Identity,
 			},
+
 			Field {
 				Upstream:"tags",
 
@@ -430,6 +458,7 @@ pub const Rows:&[Row::Struct] = &[
 
 				Wire_Transform:Transform::Identity,
 			},
+
 			Field {
 				Upstream:"relatedInformation",
 
@@ -447,10 +476,13 @@ pub const Rows:&[Row::Struct] = &[
 
 		Defaults:&[
 			("ModelVersionID", "modelVersionId", "None"),
+
 			("Origin", "origin", "None"),
 		],
 	},
+
 	Row::Struct {
+
 		Family:"MarkdownString",
 
 		Upstream:"MarkdownString",
@@ -479,6 +511,7 @@ pub const Rows:&[Row::Struct] = &[
 
 				Wire_Transform:Transform::Identity,
 			},
+
 			Field {
 				Upstream:"isTrusted",
 
@@ -492,6 +525,7 @@ pub const Rows:&[Row::Struct] = &[
 
 				Wire_Transform:Transform::Identity,
 			},
+
 			Field {
 				Upstream:"supportThemeIcons",
 
@@ -505,6 +539,7 @@ pub const Rows:&[Row::Struct] = &[
 
 				Wire_Transform:Transform::Identity,
 			},
+
 			Field {
 				Upstream:"supportHtml",
 
@@ -518,6 +553,7 @@ pub const Rows:&[Row::Struct] = &[
 
 				Wire_Transform:Transform::Identity,
 			},
+
 			Field {
 				Upstream:"baseUri",
 
@@ -535,7 +571,9 @@ pub const Rows:&[Row::Struct] = &[
 
 		Defaults:&[("URIs", "uris", "None")],
 	},
+
 	Row::Struct {
+
 		Family:"NotebookRange",
 
 		Upstream:"NotebookRange",
@@ -564,6 +602,7 @@ pub const Rows:&[Row::Struct] = &[
 
 				Wire_Transform:Transform::Identity,
 			},
+
 			Field {
 				Upstream:"end",
 
@@ -581,7 +620,9 @@ pub const Rows:&[Row::Struct] = &[
 
 		Defaults:&[],
 	},
+
 	Row::Struct {
+
 		Family:"DebugThread",
 
 		Upstream:"Thread",
@@ -610,6 +651,7 @@ pub const Rows:&[Row::Struct] = &[
 
 				Wire_Transform:Transform::Identity,
 			},
+
 			Field {
 				Upstream:"name",
 
@@ -627,7 +669,9 @@ pub const Rows:&[Row::Struct] = &[
 
 		Defaults:&[],
 	},
+
 	Row::Struct {
+
 		Family:"DebugStackFrame",
 
 		Upstream:"StackFrame",
@@ -656,6 +700,7 @@ pub const Rows:&[Row::Struct] = &[
 
 				Wire_Transform:Transform::Identity,
 			},
+
 			Field {
 				Upstream:"name",
 
@@ -669,6 +714,7 @@ pub const Rows:&[Row::Struct] = &[
 
 				Wire_Transform:Transform::Identity,
 			},
+
 			Field {
 				Upstream:"source.path",
 
@@ -682,6 +728,7 @@ pub const Rows:&[Row::Struct] = &[
 
 				Wire_Transform:Transform::Identity,
 			},
+
 			Field {
 				Upstream:"line",
 
@@ -695,6 +742,7 @@ pub const Rows:&[Row::Struct] = &[
 
 				Wire_Transform:Transform::Identity,
 			},
+
 			Field {
 				Upstream:"column",
 

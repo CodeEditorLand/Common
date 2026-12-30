@@ -1,6 +1,7 @@
 //! # Transport::Manifest::Entry::Vocabulary::Wire::Type: the existing transport family this wire belongs to
 
 impl super::Enum {
+
 	/// The existing transport family this wire belongs to.
 	pub fn Type(&self) -> TransportType::Enum {
 		match self {

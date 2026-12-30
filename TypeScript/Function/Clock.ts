@@ -27,6 +27,7 @@ export type ClockTimerHandle = number;
 
 /** Injectable clock: wall time, monotonic uptime and timer scheduling. */
 export interface Clock {
+
 	/** Wall-clock milliseconds since the Unix epoch (may jump with host adjustments). */
 	WallMillis(): number;
 
@@ -54,6 +55,7 @@ export interface Clock {
 
 /** Deterministic test clock with explicit advancement and scheduled timers. */
 export interface ManualClock extends Clock {
+
 	/** Advance wall time and monotonic uptime by `Milliseconds`, firing due timers in order. */
 	Advance(Milliseconds: number): void;
 
@@ -66,6 +68,7 @@ export interface ManualClock extends Clock {
 
 /** Handle for one cancellable scheduled timer. */
 export interface Timer {
+
 	/** Cancel the timer; returns `true` only on the first successful cancellation of an active timer. */
 	Cancel(): boolean;
 
@@ -82,11 +85,14 @@ export type SleepOutcome = "Elapsed" | "Cancelled" | "Unavailable";
 /** Outcome of racing a promise against an injected clock timeout. */
 export type TimeoutOutcome<Value> =
 	| { readonly Kind: "Completed"; readonly Value: Value }
+
 	| { readonly Kind: "TimedOut" }
+
 	| { readonly Kind: "Cancelled" };
 
 /** Options for `Retry`. */
 export interface RetryOptions {
+
 	/** Total attempts, clamped to at least one. */
 	Attempts: number;
 
@@ -100,23 +106,28 @@ export interface RetryOptions {
 /** Outcome of `Retry`. */
 export type RetryOutcome<Value> =
 	| {
+
 			readonly Kind: "Completed";
 
 			readonly Value: Value;
 
 			readonly Attempts: number;
 	  }
+
 	| {
+
 			readonly Kind: "Failed";
 
 			readonly Error: unknown;
 
 			readonly Attempts: number;
 	  }
+
 	| { readonly Kind: "Cancelled"; readonly Attempts: number };
 
 /** Trailing-edge debounce bound to one injected clock. */
 export interface Debounce<Arguments extends unknown[] = []> {
+
 	/** Record the latest arguments and restart the delay timer. */
 	Trigger(...Arguments: Arguments): void;
 
@@ -139,6 +150,7 @@ const NormalizeDelay = (Milliseconds: number): number =>
 
 /** Create an isolated system clock with its own timer handle table. */
 export const CreateSystemClock = (): Clock => {
+
 	const Global = globalThis as any;
 
 	const HasTimeout = typeof Global.setTimeout === "function";
@@ -263,6 +275,7 @@ export const CreateManualClock = (
 
 	StartUptime = 0,
 ): ManualClock => {
+
 	let Wall = Number.isFinite(StartMillis) ? StartMillis : 0;
 
 	let Uptime = Number.isFinite(StartUptime) ? StartUptime : 0;
@@ -407,6 +420,7 @@ export const ScheduleTimeout = (
 
 	DelayMs: number,
 ): Timer => {
+
 	let Active = true;
 
 	let Fired = false;
@@ -450,6 +464,7 @@ export const ScheduleInterval = (
 
 	IntervalMs: number,
 ): Timer => {
+
 	let Active = true;
 
 	const Handle = Clock.SetInterval(() => {
@@ -487,6 +502,7 @@ export const Sleep = (
 
 	Signal?: AbortSignal,
 ): Promise<SleepOutcome> => {
+
 	if (Signal?.aborted) return Promise.resolve("Cancelled");
 
 	if (!Number.isFinite(DelayMs) || DelayMs <= 0) {
@@ -544,6 +560,7 @@ export const WithTimeout = <Value>(
 
 	Signal?: AbortSignal,
 ): Promise<TimeoutOutcome<Value>> => {
+
 	if (Signal?.aborted) return Promise.resolve({ Kind: "Cancelled" });
 
 	return new Promise<TimeoutOutcome<Value>>((Resolve, Reject) => {
@@ -620,8 +637,11 @@ export const Retry = async <Value>(
 
 	Options: RetryOptions,
 ): Promise<RetryOutcome<Value>> => {
+
 	const Attempts = Number.isFinite(Options.Attempts)
+
 		? Math.max(1, Math.floor(Options.Attempts))
+
 		: 1;
 
 	for (let Attempt = 1; Attempt <= Attempts; Attempt += 1) {
@@ -665,6 +685,7 @@ export const CreateDebounce = <Arguments extends unknown[] = []>(
 
 	DelayMs: number,
 ): Debounce<Arguments> => {
+
 	let Timer: Timer | undefined;
 
 	let PendingArguments: Arguments | undefined;
@@ -736,6 +757,7 @@ export const CreateDebounce = <Arguments extends unknown[] = []>(
 
 /** Render a fixed UTC offset as `+HH:MM` or `-HH:MM` (clamped to `-1439..=1439`). */
 export const FormatOffset = (OffsetMinutes: number): string => {
+
 	const Raw = Number.isFinite(OffsetMinutes) ? Math.trunc(OffsetMinutes) : 0;
 
 	const Offset = Math.max(-1439, Math.min(1439, Raw));
@@ -761,6 +783,7 @@ export const FormatLocalMillis = (
 
 	OffsetMinutes: number,
 ): string => {
+
 	const Raw = Number.isFinite(OffsetMinutes) ? Math.trunc(OffsetMinutes) : 0;
 
 	const Offset = Math.max(-1439, Math.min(1439, Raw));
@@ -774,6 +797,7 @@ export const FormatLocalMillis = (
 
 /** Host UTC offset in minutes at `Millis` (positive east of UTC). */
 export const LocalOffsetMinutes = (Millis: number = Date.now()): number => {
+
 	const Offset = -new Date(NormalizeMillis(Millis)).getTimezoneOffset();
 
 	return Offset === 0 ? 0 : Offset;

@@ -19,6 +19,7 @@ pub mod With;
 /// Returns an error when `Cargo.toml` or `README.md` is unreadable or a source
 /// file cannot be read or scanned.
 pub fn Fn(Root:&Path) -> Result<Summary::Struct, String> {
+
 	With::Fn(Root, true)
 }
 

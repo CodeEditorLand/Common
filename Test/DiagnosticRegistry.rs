@@ -17,6 +17,7 @@
 
 #[test]
 fn TypeScript_Registry_Matches_Hosted_Renderer() {
+
 	let Rendered =
 		Hosted::Diagnostic::CodeRegistry::Render_TypeScript().replace("\r\n", "\n");
 

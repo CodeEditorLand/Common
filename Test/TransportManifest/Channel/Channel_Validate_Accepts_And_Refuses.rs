@@ -3,6 +3,7 @@
 /// Valid call, event and duplex channels validate; malformed rows are refused.
 #[test]
 fn Fn() {
+
 	assert!(BaseChannel().Validate().is_ok());
 
 	let mut Row = BaseChannel();

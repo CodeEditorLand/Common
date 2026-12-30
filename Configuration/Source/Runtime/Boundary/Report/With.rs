@@ -8,6 +8,7 @@
 /// Returns an error when `Cargo.toml` or `README.md` is unreadable or a source
 /// file cannot be read or scanned.
 pub fn Fn(Root:&Path, Silent_Scan:bool) -> Result<Summary::Struct, String> {
+
 	let Configuration = Root.join("Configuration");
 
 	let mut Summary = Summary::Struct::default();
@@ -16,6 +17,7 @@ pub fn Fn(Root:&Path, Silent_Scan:bool) -> Result<Summary::Struct, String> {
 
 	super::super::Files::Rust_Files::Fn(
 		&Configuration.join("Source"),
+
 		&mut Files,
 	);
 
@@ -29,6 +31,7 @@ pub fn Fn(Root:&Path, Silent_Scan:bool) -> Result<Summary::Struct, String> {
 
 	let Own_Directories:Vec<PathBuf> = [
 		Configuration.join("Source").join("Boundary"),
+
 		Configuration.join("Source").join("Runtime").join("Boundary"),
 	]
 	.iter()
@@ -37,6 +40,7 @@ pub fn Fn(Root:&Path, Silent_Scan:bool) -> Result<Summary::Struct, String> {
 
 	let Own_Files:Vec<PathBuf> = [
 		Configuration.join("Source").join("Boundary.rs"),
+
 		Configuration.join("Source").join("Runtime").join("Boundary.rs"),
 	]
 	.iter()
@@ -46,6 +50,7 @@ pub fn Fn(Root:&Path, Silent_Scan:bool) -> Result<Summary::Struct, String> {
 	for Path in Files.iter() {
 		if std::fs::canonicalize(Path).ok().is_some_and(|Item| {
 			Own_Files.contains(&Item)
+
 				|| Own_Directories
 					.iter()
 					.any(|Directory| Item.starts_with(Directory))
@@ -78,6 +83,7 @@ pub fn Fn(Root:&Path, Silent_Scan:bool) -> Result<Summary::Struct, String> {
 			.ok()
 			.and_then(|Rest| Rest.to_str())
 			.is_some_and(|Rest| Rest.starts_with("Source"))
+
 		{
 			for (Line, Text) in super::super::Scan::Facades_Of::Fn(&Text) {
 				if let Some(Root) = super::super::Rule::FacadeRoot::Fn(&Text) {

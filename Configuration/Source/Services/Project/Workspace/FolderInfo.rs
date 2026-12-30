@@ -34,9 +34,13 @@ pub fn Fn(
 	URIToMatch:Url,
 ) -> Action::Struct<
 	Arc<dyn Provider::Trait>,
+
 	Common::Enum,
+
 	Option<(Url, String, usize)>,
+
 > {
+
 	Action::Struct::New(Arc::new(move |Capability:Arc<dyn Provider::Trait>| {
 		let URIClone = URIToMatch.clone();
 
@@ -51,4 +55,5 @@ use std::sync::Arc;
 use url::Url;
 
 use super::Provider;
+
 use crate::{Effect::Action, Error::Common};

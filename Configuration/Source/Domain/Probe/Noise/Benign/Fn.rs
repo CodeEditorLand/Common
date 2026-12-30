@@ -5,6 +5,7 @@
 /// Incoming paths are normalised to `/` separators first, so a Windows
 /// `\`-separated probe path matches the same slash-based `Table::Const` row.
 pub fn Fn(Path:&str) -> bool {
+
 	let Normalised = Hosted::Path::Slash::Fn(Path);
 
 	super::Table::Const.iter().any(|Needle| Normalised.contains(Needle))

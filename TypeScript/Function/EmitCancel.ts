@@ -64,6 +64,7 @@ export const EmitCancel = (
 
 	Clock: Clock = SystemClock,
 ): void => {
+
 	try {
 		void Invoke(CancelCommand, {
 			message: {

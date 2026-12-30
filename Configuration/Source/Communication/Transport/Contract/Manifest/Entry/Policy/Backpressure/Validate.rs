@@ -1,6 +1,7 @@
 //! # Transport::Manifest::Entry::Policy::Backpressure::Validate: validate the backpressure policy
 
 impl super::Struct {
+
 	/// Validate the backpressure policy: `None` has capacity zero; every
 	/// buffering mode has a non-zero capacity.
 	pub fn Validate(&self) -> Result<(), String> {
@@ -9,6 +10,7 @@ impl super::Struct {
 				if self.Capacity != 0 {
 					return Err(format!(
 						"backpressure mode None requires Capacity 0, got {}",
+
 						self.Capacity
 					));
 				}
@@ -18,6 +20,7 @@ impl super::Struct {
 				if self.Capacity == 0 {
 					return Err(format!(
 						"backpressure mode {:?} requires a non-zero Capacity",
+
 						self.Mode
 					));
 				}

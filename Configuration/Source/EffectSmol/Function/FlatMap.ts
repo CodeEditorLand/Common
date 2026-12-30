@@ -14,6 +14,7 @@ export default async <T, U, E extends string, F extends string>(
 
 	fn: (value: T) => Async<U, F>,
 ): Async<U, E | F> => {
+
 	const r = await a;
 
 	if (r.ok) return fn(r.value) as Async<U, E | F>;

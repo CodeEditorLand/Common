@@ -13,6 +13,7 @@
 /// `NotEvaluated`, never agreement.
 #[test]
 fn Fn() {
+
 	let Path = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR")).join(
 		"../Mountain/Configuration/Source/IPC/WindServiceHandlers/\
 		 DispatchMatch.rs",
@@ -57,10 +58,12 @@ fn Fn() {
 			.next()
 			.is_some_and(|First| First.is_ascii_lowercase())
 			&& Prefix.chars().all(|Each| Each.is_ascii_alphanumeric()))
+
 			|| !(!Method.is_empty()
 				&& Method
 					.chars()
 					.all(|Each| Each.is_ascii_alphanumeric() || Each == '_'))
+
 		{
 			continue;
 		}
@@ -76,7 +79,9 @@ fn Fn() {
 
 	assert!(
 		Missing.is_empty(),
+
 		"Mountain dispatches wires missing from Channel.rs: {:?}",
+
 		Missing
 	);
 }

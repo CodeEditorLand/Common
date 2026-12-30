@@ -31,6 +31,7 @@ pub mod DTO;
 /// The progress-reporting contract for an environment component.
 #[async_trait]
 pub trait Trait: Environment::Trait + Send + Sync {
+
 	/// Begins a progress operation and returns its handle.
 	async fn BeginProgress(
 		&self,
@@ -54,6 +55,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 }
 
 use async_trait::async_trait;
+
 use serde_json::Value;
 
 use crate::{Environment, Error::Common};

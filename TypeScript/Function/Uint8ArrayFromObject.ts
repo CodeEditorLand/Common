@@ -33,6 +33,7 @@ export default (async (...[_Object]) => {
 		const Index = Number(Key);
 
 		if (!Number.isInteger(Index) || Index < 0 || Index >= Length)
+
 			throw new RangeError(
 				`Uint8ArrayFromObject: key ${Key} is not a dense index in 0..${Length - 1}`,
 			);
@@ -41,6 +42,7 @@ export default (async (...[_Object]) => {
 		// Only the canonical spelling is accepted, so a duplicate alias cannot
 		// overwrite an earlier byte.
 		if (String(Index) !== Key)
+
 			throw new RangeError(
 				`Uint8ArrayFromObject: key ${Key} is not canonical (reads as ${Index})`,
 			);
@@ -51,6 +53,7 @@ export default (async (...[_Object]) => {
 			Value < 0 ||
 			Value > 255
 		)
+
 			throw new RangeError(
 				`Uint8ArrayFromObject: value at ${Key} is not a byte`,
 			);

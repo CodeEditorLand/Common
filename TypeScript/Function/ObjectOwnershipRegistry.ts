@@ -34,6 +34,7 @@ import { ErrorCode } from "./ErrorTaxonomy/Constants.js";
 
 /** One registered object. */
 export type ObjectOwnershipEntry<Value = unknown> = {
+
 	readonly Family: ObjectOwnershipFamily;
 
 	readonly ID: string;
@@ -51,6 +52,7 @@ export type ObjectOwnershipEntry<Value = unknown> = {
 
 /** Answer to a successful register or update. */
 export type ObjectOwnershipReceipt = {
+
 	readonly Key: string;
 
 	readonly Owner: string;
@@ -61,6 +63,7 @@ export type ObjectOwnershipReceipt = {
 /** Typed refusal of one ownership operation. */
 export type ObjectOwnershipRejection =
 	| {
+
 			readonly Code: typeof ErrorCode.ProviderRegistration;
 
 			readonly Kind: "Duplicate";
@@ -73,7 +76,9 @@ export type ObjectOwnershipRejection =
 
 			readonly AttemptingOwner: string;
 	  }
+
 	| {
+
 			readonly Code: typeof ErrorCode.ProviderRegistration;
 
 			readonly Kind: "NotOwner";
@@ -86,7 +91,9 @@ export type ObjectOwnershipRejection =
 
 			readonly AttemptingOwner: string;
 	  }
+
 	| {
+
 			readonly Code: typeof ErrorCode.ProviderRegistration;
 
 			readonly Kind: "Unknown";
@@ -95,7 +102,9 @@ export type ObjectOwnershipRejection =
 
 			readonly ID: string;
 	  }
+
 	| {
+
 			readonly Code: typeof ErrorCode.ProviderRegistration;
 
 			readonly Kind: "DomConflict";
@@ -106,7 +115,9 @@ export type ObjectOwnershipRejection =
 
 			readonly AttemptingKey: string;
 	  }
+
 	| {
+
 			readonly Code: typeof ErrorCode.InvalidArgument;
 
 			readonly Kind: "InvalidKey";
@@ -115,14 +126,18 @@ export type ObjectOwnershipRejection =
 
 			readonly ID: string;
 	  }
+
 	| {
+
 			readonly Code: typeof ErrorCode.InvalidArgument;
 
 			readonly Kind: "InvalidOwner";
 
 			readonly Owner: string;
 	  }
+
 	| {
+
 			readonly Code: typeof ErrorCode.InvalidArgument;
 
 			readonly Kind: "InvalidDom";
@@ -133,10 +148,12 @@ export type ObjectOwnershipRejection =
 /** Result of one ownership operation. */
 export type ObjectOwnershipOutcome<Value> =
 	| { readonly Ok: true; readonly Value: Value }
+
 	| { readonly Ok: false; readonly Rejection: ObjectOwnershipRejection };
 
 /** Lifetime counters of one registry. */
 export type ObjectOwnershipCounters = {
+
 	readonly Registrations: number;
 
 	readonly Updates: number;
@@ -150,6 +167,7 @@ export type ObjectOwnershipCounters = {
 
 /** Result of one DOM-handle audit. */
 export type ObjectOwnershipDomAudit = {
+
 	readonly Orphans: readonly string[];
 
 	readonly Missing: readonly string[];
@@ -159,6 +177,7 @@ export type ObjectOwnershipDomAudit = {
 
 /** One ordered ownership ledger. */
 export class ObjectOwnershipRegistry<Value = unknown> {
+
 	private readonly Items = new Map<string, ObjectOwnershipEntry<Value>>();
 
 	private readonly DomHandles = new Map<string, string>();
@@ -477,6 +496,7 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 		this.Items.delete(Key);
 
 		if (Existing.DomHandle !== undefined)
+
 			this.DomHandles.delete(Existing.DomHandle);
 
 		this.CountersState = {
@@ -498,6 +518,7 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 			this.Items.delete(Key);
 
 			if (Entry.DomHandle !== undefined)
+
 				this.DomHandles.delete(Entry.DomHandle);
 
 			Removed += 1;
@@ -747,6 +768,7 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 		const Seen = new Map<string, number>();
 
 		for (const Handle of Observed)
+
 			Seen.set(Handle, (Seen.get(Handle) ?? 0) + 1);
 
 		const Orphans = [...Seen.keys()]
@@ -775,6 +797,7 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 
 /** Whether owner text is non-empty and printable. */
 function OwnerIsValid(Owner: string): boolean {
+
 	return Owner.trim().length > 0 && !/[\u0000-\u001f\u007f]/.test(Owner);
 }
 

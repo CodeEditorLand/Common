@@ -1,6 +1,7 @@
 //! # Transport::Manifest::Entry::Vocabulary::Plane::AsStr: the plane's declared spelling
 
 impl super::Enum {
+
 	/// The plane's declared spelling, read from
 	/// `Store::Foundation::Vocabulary::Plane`.
 	pub fn AsStr(&self) -> &'static str {

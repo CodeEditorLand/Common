@@ -21,6 +21,7 @@
 /// One URI-scheme registry row.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Row {
+
 	/// Exact scheme, prefix pattern ending in `*`, or `*` for the fallback.
 	pub Scheme:&'static str,
 
@@ -62,6 +63,7 @@ pub struct Row {
 /// Scheme class.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Family {
+
 	/// Local disk file.
 	File,
 
@@ -93,6 +95,7 @@ pub enum Family {
 /// How a row's `Scheme` matches an input scheme.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Match {
+
 	/// Exact scheme.
 	Exact,
 
@@ -106,6 +109,7 @@ pub enum Match {
 /// Authority rule for a scheme.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Authority {
+
 	/// No authority allowed.
 	Forbidden,
 
@@ -119,6 +123,7 @@ pub enum Authority {
 /// Path rule for a scheme.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum PathRule {
+
 	/// Any path accepted.
 	Any,
 
@@ -132,6 +137,7 @@ pub enum PathRule {
 /// Webview navigation policy for a scheme.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Navigation {
+
 	/// Always allowed in a webview.
 	Allow,
 

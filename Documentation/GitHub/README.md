@@ -115,7 +115,7 @@ Refer to [Architecture.md](./Architecture.md) for the architecture overview and
 | `Configuration/Source/Ref.ts`                           | TypeScript state cell                                                                                                                             |
 | `Configuration/Source/Result.ts`                        | TypeScript `Ok`/`Err` narrowing helpers                                                                                                           |
 | `Configuration/Source/Errors.ts`                        | TypeScript tagged error factories                                                                                                                 |
-| `Configuration/Source/Template.rs`                      | [Common][Common] 🧑🏻‍🏭's `C!` lexeme                                                                                                                 |
+| `Configuration/Source/Template.rs`                      | [Common][Common] 🧑🏻‍🏭's `C!` lexeme                                                                                                               |
 | `Element/Maintain/Derive/Source/DTO/Manifest/Family.rs` | Typed DTO family inventory and generated outputs                                                                                                  |
 | `Configuration/Build.rs`                                | Build script: package version and build identity                                                                                                  |
 | `Source/prepublishOnly.sh`                              | Compiles `Configuration/Source` with [Rest][Rest] ⛱️'s `Compile` verb                                                                             |

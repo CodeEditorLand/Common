@@ -4,6 +4,7 @@
 /// configured ceiling.
 #[test]
 fn Fn() {
+
 	let Maximum = Duration::from_secs(10);
 
 	let Configuration = Struct::default()
@@ -17,12 +18,14 @@ fn Fn() {
 
 			assert!(
 				Delay <= Maximum,
+
 				"attempt {Attempt} produced {Delay:?} above the \
 				 {Maximum:?} cap"
 			);
 
 			assert!(
 				!Delay.is_zero(),
+
 				"attempt {Attempt} produced a zero delay"
 			);
 		}

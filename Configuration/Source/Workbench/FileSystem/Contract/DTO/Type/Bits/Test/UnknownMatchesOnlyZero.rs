@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	assert!(Struct::New(Unknown).Contains(Unknown));
 
 	assert!(!Struct::New(File).Contains(Unknown));

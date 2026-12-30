@@ -28,6 +28,7 @@ import {
 
 /** Minimal event target shared by the readiness gate and wait (`window`, `globalThis`, or a test fake). */
 export type ReadinessEventTarget = {
+
 	addEventListener: (
 		Type: string,
 
@@ -41,6 +42,7 @@ export type ReadinessEventTarget = {
 
 /** Event target whose handler receives the dispatched event (used by the sequencer). */
 export type SequencedEventTarget = {
+
 	addEventListener: (
 		Type: string,
 
@@ -60,6 +62,7 @@ export type ReadinessApply = () => boolean | void;
 
 /** Typed counter snapshot for one readiness gate (monotonic except `Pending`). */
 export interface ReadinessGateStats {
+
 	/** Calls currently waiting in the queue. */
 	readonly Pending: number;
 
@@ -93,6 +96,7 @@ export interface ReadinessGateStats {
 
 /** Options for `CreateReadinessGate`. */
 export interface ReadinessGateOptions<Context = unknown> {
+
 	/** Read the live context at readiness-check time. */
 	Read: () => Context | null | undefined;
 
@@ -123,6 +127,7 @@ export interface ReadinessGateOptions<Context = unknown> {
 
 /** Handle returned by `CreateReadinessGate`. */
 export interface ReadinessGate<Context = unknown> {
+
 	/** True when the gate's readiness predicate currently passes. */
 	IsReady(): boolean;
 
@@ -152,6 +157,7 @@ export interface ReadinessGate<Context = unknown> {
 export const ResolveReadinessTarget = (
 	Explicit?: ReadinessEventTarget | null,
 ): ReadinessEventTarget | undefined => {
+
 	if (Explicit) return Explicit;
 
 	try {
@@ -184,6 +190,7 @@ export const ResolveReadinessTarget = (
 export const CreateReadinessGate = <Context = unknown>(
 	Options: ReadinessGateOptions<Context>,
 ): ReadinessGate<Context> => {
+
 	const Events = Options.Events;
 
 	const Clock = Options.Clock ?? SystemClock;
@@ -527,6 +534,7 @@ export const CreateReadinessGate = <Context = unknown>(
 
 /** Options for `WaitForReadiness`. */
 export interface ReadinessWaitOptions<Context = unknown, Value = Context> {
+
 	/** Read the live context. */
 	Read: () => Context | null | undefined;
 
@@ -559,6 +567,7 @@ export interface ReadinessWaitOptions<Context = unknown, Value = Context> {
 export const WaitForReadiness = async <Context = unknown, Value = Context>(
 	Options: ReadinessWaitOptions<Context, Value>,
 ): Promise<Value | undefined> => {
+
 	/** Check readiness without throwing. */
 	const Check = (): Value | undefined => {
 		try {
@@ -668,6 +677,7 @@ export const WaitForReadiness = async <Context = unknown, Value = Context>(
 
 /** Typed counter snapshot for one event sequencer. */
 export interface EventSequencerStats {
+
 	/** Frames delivered in ascending sequence order. */
 	readonly Delivered: number;
 
@@ -689,6 +699,7 @@ export interface EventSequencerStats {
 
 /** Options for `CreateEventSequencer`. */
 export interface EventSequencerOptions<Frame = unknown> {
+
 	/** Events that carry frames; every event is read through `ReadSequence`. */
 	Events: readonly string[];
 
@@ -716,6 +727,7 @@ export interface EventSequencerOptions<Frame = unknown> {
 
 /** Handle returned by `CreateEventSequencer`. */
 export interface EventSequencer<Frame = unknown> {
+
 	/** Feed one frame directly (non-event transports and tests). */
 	Accept(Sequence: number, Frame: Frame): void;
 
@@ -742,6 +754,7 @@ export interface EventSequencer<Frame = unknown> {
 export const CreateEventSequencer = <Frame = unknown>(
 	Options: EventSequencerOptions<Frame>,
 ): EventSequencer<Frame> => {
+
 	const StartSequence = Options.StartSequence ?? 0;
 
 	const MaxBuffered = Options.MaxBuffered ?? 256;
@@ -887,6 +900,7 @@ export const CreateEventSequencer = <Frame = unknown>(
 		try {
 			Frame = Options.ReadFrame
 				? Options.ReadFrame(Event)
+
 				: (Event as Frame);
 		} catch {
 			return;

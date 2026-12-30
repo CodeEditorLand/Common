@@ -6,6 +6,7 @@
 
 /** Mutable state cell; `set`/`update` notify subscribers synchronously. */
 export default interface Interface<T> {
+
 	/** Returns the current value. */
 	get(): T;
 

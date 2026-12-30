@@ -7,7 +7,9 @@
 
 #[test]
 fn Fn() {
+
 	use Common::SourceControlManagement::DTO::GroupUpdate::Struct as GroupUpdate;
+
 	use TestSupport::{RoundTrip, Wire};
 
 	let Update = GroupUpdate {
@@ -34,6 +36,7 @@ fn Fn() {
 			"label": "Changes",
 			"providerHandle": 7
 		}),
+
 		&Update,
 	);
 
@@ -45,6 +48,7 @@ fn Fn() {
 
 			Label:"Staged".to_string(),
 		}),
+
 		"providerHandle",
 	);
 }

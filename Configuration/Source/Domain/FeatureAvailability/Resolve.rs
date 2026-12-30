@@ -31,6 +31,7 @@ use super::Availability::Availability;
 /// The runtime resolution of one feature row.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Resolution {
+
 	/// Runtime availability state.
 	pub State:Availability,
 
@@ -61,6 +62,7 @@ pub fn Fn(
 
 	Compiled:&dyn Fn(&str) -> bool,
 ) -> Resolution {
+
 	let ReactorCompiled =
 		!ReactorFeature.is_empty() && Compiled(ReactorFeature);
 

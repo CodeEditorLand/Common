@@ -4,6 +4,7 @@
 /// only eligible candidate is gRPC.
 #[test]
 fn Fn() {
+
 	let mut Requirement = Requirement::Struct::default();
 
 	Requirement.StreamingRequired = true;
@@ -12,9 +13,11 @@ fn Fn() {
 		Struct::New()
 			.SelectBest(&Native::Fn(Requirement))
 			.expect("a candidate should be eligible"),
+
 		"gRPC"
 	);
 }
 
 use super::{super::Struct, Support::Native};
+
 use crate::Transport::Environment::Requirement;

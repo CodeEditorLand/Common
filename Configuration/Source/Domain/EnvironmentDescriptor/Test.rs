@@ -11,8 +11,10 @@
 /// projection.
 #[test]
 fn RendersCheckedInTypeScriptProjection() {
+
 	assert_eq!(
 		super::Project::Fn(),
+
 		include_str!(
 			"../../../../TypeScript/Generated/EnvironmentDescriptor.ts"
 		)

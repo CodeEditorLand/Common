@@ -22,6 +22,7 @@
 /// Context information for transport selection.
 #[derive(Debug, Clone)]
 pub struct Struct {
+
 	/// The detected or supplied host environment.
 	EnvironmentInfo:Info::Struct,
 

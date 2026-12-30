@@ -1,6 +1,7 @@
 //! # Transport::Registry::Register: Struct method
 
 impl Struct {
+
 	/// Registers a new transport with the registry.
 	///
 	/// Registering the same instance under the same name again is idempotent: a

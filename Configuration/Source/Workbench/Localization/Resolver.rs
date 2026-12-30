@@ -59,6 +59,7 @@
 /// One extension's installed bundle read plan.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Extension_Bundle_Plan {
+
 	/// Whether the generated default rows apply to this built-in directory.
 	pub Use_Generated:bool,
 
@@ -72,6 +73,7 @@ pub struct Extension_Bundle_Plan {
 
 /// Whether the generated bundle table has default rows for `Directory`.
 pub fn Has_Generated_Bundle(Directory:&str) -> bool {
+
 	PackageBundles::ROWS
 		.iter()
 		.any(|Row| Row.Extension == Directory && Row.Locale == "default")
@@ -84,6 +86,7 @@ pub fn Generated_Default_Message(
 
 	Key:Message_Key,
 ) -> Option<&'static str> {
+
 	PackageBundles::Find_Default_Message(Directory, Key)
 }
 
@@ -95,6 +98,7 @@ pub fn Generated_Package_Message(
 
 	Key:Message_Key,
 ) -> Option<&'static str> {
+
 	PackageBundles::Find_Package_Message(Directory, Locale, Key)
 }
 
@@ -108,6 +112,7 @@ pub fn Plan_Extension_Bundles(
 
 	Locales:&[String],
 ) -> Extension_Bundle_Plan {
+
 	let Use_Generated = Builtin && Has_Generated_Bundle(Directory);
 
 	let Default_Path = match Use_Generated {
@@ -130,6 +135,7 @@ pub fn Plan_Extension_Bundles(
 /// Flatten one installed NLS bundle object into `key -> message`; a non-object
 /// is refused.
 pub fn Flatten_Bundle(Value:&Value) -> Option<Map<String, Value>> {
+
 	if !Value.is_object() {
 		return None;
 	}
@@ -150,6 +156,7 @@ pub fn Assemble_Extension_Messages(
 
 	Overlays:&[Map<String, Value>],
 ) -> Option<Map<String, Value>> {
+
 	let mut Resolved = Map::new();
 
 	let mut Loaded_Any = false;
@@ -158,9 +165,11 @@ pub fn Assemble_Extension_Messages(
 		for Row in PackageBundles::ROWS
 			.iter()
 			.filter(|Row| Row.Extension == Directory && Row.Locale == "default")
+
 		{
 			Resolved.insert(
 				Row.Key.to_string(),
+
 				Value::String(Row.Message.to_string()),
 			);
 
@@ -200,14 +209,18 @@ pub fn Resolve_Manifest(
 
 	Messages:&Map<String, Value>,
 ) -> (u32, u32) {
+
 	let mut Replaced = 0u32;
 
 	let mut Unresolved = 0u32;
 
 	Hosted::ExtensionManifest::ResolveCounted(
 		Value,
+
 		Messages,
+
 		&mut Replaced,
+
 		&mut Unresolved,
 	);
 
@@ -217,6 +230,7 @@ pub fn Resolve_Manifest(
 /// Normalize raw locale candidates into the preferred display locales, most
 /// specific first.
 pub fn Preferred_Locales(Candidates:&[String]) -> Vec<String> {
+
 	let mut Out:Vec<String> = Vec::new();
 
 	for Raw in Candidates {
@@ -230,10 +244,12 @@ pub fn Preferred_Locales(Candidates:&[String]) -> Vec<String> {
 		let Locale = Normalized.split('.').next().unwrap_or("").to_string();
 
 		if Locale.is_empty()
+
 			|| Locale == "c"
 			|| Locale == "posix"
 			|| Locale == "en"
 			|| Locale.starts_with("en-")
+
 		{
 			continue;
 		}
@@ -262,6 +278,7 @@ pub fn Preferred_Locales(Candidates:&[String]) -> Vec<String> {
 /// appended directly and never rescanned, so an argument containing `{1}` does
 /// not get expanded by a later argument.
 pub fn Substitute_Arguments(Template:&str, Args:&[String]) -> String {
+
 	let mut Result = String::with_capacity(Template.len());
 
 	let mut Index = 0;
@@ -278,7 +295,9 @@ pub fn Substitute_Arguments(Template:&str, Args:&[String]) -> String {
 				let Inner = &Rest[1..End];
 
 				if !Inner.is_empty()
+
 					&& Inner.bytes().all(|Byte| Byte.is_ascii_digit())
+
 				{
 					if let Ok(Position) = Inner.parse::<usize>() {
 						if let Some(Argument) = Args.get(Position) {
@@ -307,11 +326,13 @@ pub fn Localization_Localized_Bundle_Path(
 
 	Locale:&str,
 ) -> PathBuf {
+
 	Extension_Path.join("l10n").join(format!("bundle.l10n.{Locale}.json"))
 }
 
 /// The default extension `l10n` bundle path.
 pub fn Localization_Default_Bundle_Path(Extension_Path:&Path) -> PathBuf {
+
 	Extension_Path.join("l10n").join("bundle.l10n.json")
 }
 
@@ -322,8 +343,10 @@ pub fn Localization_Bundle_Paths(
 
 	Locale:&str,
 ) -> [PathBuf; 2] {
+
 	[
 		Localization_Localized_Bundle_Path(Extension_Path, Locale),
+
 		Localization_Default_Bundle_Path(Extension_Path),
 	]
 }
@@ -334,6 +357,7 @@ pub fn Localization_Bundle_Paths(
 /// from the upstream `build/lib/i18n.ts` registry and the authored
 /// `Common::Localization::LocaleLabels` rows.
 pub fn Locale_Label(ID:&str) -> String {
+
 	match crate::Generated::NLS::Locales::Find_Locale_Label(ID) {
 		Some(Label) => Label.to_string(),
 
@@ -364,8 +388,11 @@ mod Test {
 
 		let Plan = Plan_Extension_Bundles(
 			"bat",
+
 			Path::new("extensions/bat"),
+
 			true,
+
 			&["zh-cn".to_string(), "zh".to_string()],
 		);
 
@@ -375,8 +402,10 @@ mod Test {
 
 		assert_eq!(
 			Plan.Overlay_Paths,
+
 			vec![
 				PathBuf::from("extensions/bat/package.nls.zh.json"),
+
 				PathBuf::from("extensions/bat/package.nls.zh-cn.json"),
 			]
 		);
@@ -386,6 +415,7 @@ mod Test {
 
 		assert_eq!(
 			Assembled.get("displayName").and_then(Value::as_str),
+
 			Some("Windows Bat Language Basics")
 		);
 
@@ -407,19 +437,24 @@ mod Test {
 
 		assert_eq!(
 			Plan.Default_Path,
+
 			Some(PathBuf::from("user/bat/package.nls.json"))
 		);
 
 		assert_eq!(
 			Assemble_Extension_Messages(
 				"bat",
+
 				false,
+
 				Some(Messages(&[("displayName", "My Bat")])),
+
 				&[],
 			)
 			.expect("installed bundle")
 			.get("displayName")
 			.and_then(Value::as_str),
+
 			Some("My Bat")
 		);
 	}
@@ -428,8 +463,11 @@ mod Test {
 	fn Builtin_Without_Generated_Bundle_Keeps_Installed_Default() {
 		let Plan = Plan_Extension_Bundles(
 			"ms-vscode.js-debug",
+
 			Path::new("extensions/ms-vscode.js-debug"),
+
 			true,
+
 			&[],
 		);
 
@@ -437,6 +475,7 @@ mod Test {
 
 		assert_eq!(
 			Plan.Default_Path,
+
 			Some(PathBuf::from(
 				"extensions/ms-vscode.js-debug/package.nls.json"
 			))
@@ -445,13 +484,17 @@ mod Test {
 		assert_eq!(
 			Assemble_Extension_Messages(
 				"ms-vscode.js-debug",
+
 				true,
+
 				Some(Messages(&[("displayName", "JavaScript Debugger")])),
+
 				&[],
 			)
 			.expect("installed bundle")
 			.get("displayName")
 			.and_then(Value::as_str),
+
 			Some("JavaScript Debugger")
 		);
 	}
@@ -460,10 +503,14 @@ mod Test {
 	fn Generated_Default_Overlays_Localized_Bundles_Least_Specific_First() {
 		let Assembled = Assemble_Extension_Messages(
 			"bat",
+
 			true,
+
 			None,
+
 			&[
 				Messages(&[("displayName", "Fledermaus")]),
+
 				Messages(&[("displayName", "Fledermaus zh-cn")]),
 			],
 		)
@@ -471,6 +518,7 @@ mod Test {
 
 		assert_eq!(
 			Assembled.get("displayName").and_then(Value::as_str),
+
 			Some("Fledermaus zh-cn")
 		);
 
@@ -487,11 +535,13 @@ mod Test {
 	fn Missing_Bundles_Yield_None_So_Placeholders_Stay_Literal() {
 		assert_eq!(
 			Assemble_Extension_Messages("user-only", false, None, &[]),
+
 			None
 		);
 
 		assert_eq!(
 			Assemble_Extension_Messages("user-only", true, None, &[]),
+
 			None
 		);
 	}
@@ -510,6 +560,7 @@ mod Test {
 
 		assert_eq!(
 			Flat.get("commented").and_then(Value::as_str),
+
 			Some("Commented")
 		);
 
@@ -529,11 +580,13 @@ mod Test {
 
 		assert_eq!(
 			Generated_Default_Message("bat", DisplayName),
+
 			Some("Windows Bat Language Basics")
 		);
 
 		assert_eq!(
 			Generated_Package_Message("bat", "default", DisplayName),
+
 			Some("Windows Bat Language Basics")
 		);
 
@@ -559,26 +612,31 @@ mod Test {
 
 		assert_eq!(
 			Manifest.get("displayName").and_then(Value::as_str),
+
 			Some("Windows Bat")
 		);
 
 		assert_eq!(
 			Manifest.get("description").and_then(Value::as_str),
+
 			Some("prefix %displayName%")
 		);
 
 		assert_eq!(
 			Manifest.pointer("/nested/title").and_then(Value::as_str),
+
 			Some("%missing%")
 		);
 
 		assert_eq!(
 			Manifest.pointer("/array/0").and_then(Value::as_str),
+
 			Some("Windows Bat")
 		);
 
 		assert_eq!(
 			Manifest.pointer("/array/1").and_then(Value::as_i64),
+
 			Some(5)
 		);
 	}
@@ -587,13 +645,21 @@ mod Test {
 	fn Preferred_Locales_Normalizes_Filters_And_Adds_Language_Subtags() {
 		let Candidates:Vec<String> = [
 			"de_DE.UTF-8",
+
 			"zh_CN.UTF-8",
+
 			"en_US",
+
 			"C",
+
 			"pt_BR",
+
 			"de_DE.UTF-8",
+
 			"POSIX",
+
 			"",
+
 			"zh_Hant_TW.UTF-8",
 		]
 		.iter()
@@ -602,13 +668,20 @@ mod Test {
 
 		assert_eq!(
 			Preferred_Locales(&Candidates),
+
 			vec![
 				"de-de".to_string(),
+
 				"de".to_string(),
+
 				"zh-cn".to_string(),
+
 				"zh".to_string(),
+
 				"pt-br".to_string(),
+
 				"pt".to_string(),
+
 				"zh-hant-tw".to_string(),
 			]
 		);
@@ -620,6 +693,7 @@ mod Test {
 
 		assert_eq!(
 			Substitute_Arguments("Hello {0} and {1} {2} {x} {10}", &Args),
+
 			"Hello A and B {2} {x} {10}"
 		);
 
@@ -634,18 +708,22 @@ mod Test {
 
 		assert_eq!(
 			Localization_Localized_Bundle_Path(Extension, "de"),
+
 			PathBuf::from("extensions/demo/l10n/bundle.l10n.de.json")
 		);
 
 		assert_eq!(
 			Localization_Default_Bundle_Path(Extension),
+
 			PathBuf::from("extensions/demo/l10n/bundle.l10n.json")
 		);
 
 		assert_eq!(
 			Localization_Bundle_Paths(Extension, "de"),
+
 			[
 				PathBuf::from("extensions/demo/l10n/bundle.l10n.de.json"),
+
 				PathBuf::from("extensions/demo/l10n/bundle.l10n.json"),
 			]
 		);
@@ -670,5 +748,6 @@ use std::path::{Path, PathBuf};
 use serde_json::{Map, Value};
 
 use crate::Generated::NLS::PackageBundles;
+
 /// Re-export of the generated typed message key.
 pub use crate::Generated::NLS::PackageBundles::Message_Key;

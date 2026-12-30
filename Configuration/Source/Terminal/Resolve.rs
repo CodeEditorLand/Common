@@ -34,6 +34,7 @@
 
 /// Host access supplied to profile resolution.
 pub trait Probe {
+
 	/// Resolves `Name` as an existing path or an executable on `PATH`.
 	fn FindExecutable(&self, Name:&str) -> Option<String>;
 
@@ -50,6 +51,7 @@ pub trait Probe {
 /// A terminal profile resolved from configuration or platform defaults.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Resolved {
+
 	/// Human-readable profile name (for example `PowerShell` or `bash`).
 	pub Name:String,
 
@@ -62,12 +64,15 @@ pub struct Resolved {
 
 /// Returns the normalized shell binary name for `ShellPath`.
 pub fn ShellName(ShellPath:&str) -> String {
+
 	let Name =
 		Path::new(ShellPath).file_name().and_then(|N| N.to_str()).unwrap_or("");
 
 	let Stem = match Name.len().checked_sub(4) {
 		Some(Cut)
+
 			if Name.is_char_boundary(Cut)
+
 				&& Name[Cut..].eq_ignore_ascii_case(".exe") =>
 		{
 			&Name[..Cut]
@@ -81,6 +86,7 @@ pub fn ShellName(ShellPath:&str) -> String {
 
 /// Reads a JSON string array (for example a profile's `args`).
 pub fn StringArrayOf(Value:Option<&Value>) -> Vec<String> {
+
 	Value
 		.and_then(Value::as_array)
 		.map(|Items| {
@@ -97,6 +103,7 @@ pub fn ResolveNamedShell(
 
 	Name:&str,
 ) -> Option<String> {
+
 	if let Some(Row) = super::Table::ShellOfAlias(&Name.trim().to_lowercase()) {
 		if let Some(EnvKey) = Row.EnvironmentFirst {
 			if let Some(Value) = Probe.Environment(EnvKey) {
@@ -118,6 +125,7 @@ pub fn ResolveNamedShell(
 
 		let Candidates:&[&str] = if Platform == super::Platform::Enum::Windows
 			&& !Row.WindowsExecutables.is_empty()
+
 		{
 			Row.WindowsExecutables
 		} else {
@@ -138,6 +146,7 @@ pub fn ResolveNamedShell(
 
 /// Reads one named entry from `terminal.integrated.profiles.<platform>`.
 pub fn ProfileEntry(Profiles:Option<&Value>, Name:&str) -> Option<Resolved> {
+
 	let Entry = Profiles?.as_object()?.get(Name)?;
 
 	if Entry.is_null() {
@@ -177,6 +186,7 @@ pub fn PlatformDefaultProfile(
 
 	Platform:super::Platform::Enum,
 ) -> Option<Resolved> {
+
 	for Each in super::Table::DefaultStepsFor(Platform) {
 		match Each.Kind {
 			super::DefaultStep::Kind::Environment => {
@@ -255,6 +265,7 @@ pub fn ResolveDefaultProfile(
 
 	Profiles:Option<&Value>,
 ) -> Resolved {
+
 	if let Some(Path) = LegacyShell.filter(|Each| !Each.is_empty()) {
 		return Resolved {
 			Args:LegacyShellArgs.map(|Each| Each.to_vec()).unwrap_or_default(),
@@ -298,11 +309,13 @@ pub fn ResolveAutomationProfile(
 
 	Default:&Resolved,
 ) -> Resolved {
+
 	if let Some(Value::Object(Object)) = Automation {
 		if let Some(Path) = Object
 			.get("path")
 			.and_then(Value::as_str)
 			.filter(|Each| !Each.is_empty())
+
 		{
 			return Resolved {
 				Args:StringArrayOf(Object.get("args")),

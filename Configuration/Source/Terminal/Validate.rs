@@ -29,6 +29,7 @@
 
 /// Validates every terminal registry row group.
 pub fn Table() -> Result<(), Error> {
+
 	let mut ShellIDs:BTreeSet<&'static str> = BTreeSet::new();
 
 	let mut ShellSymbols:BTreeSet<&'static str> = BTreeSet::new();
@@ -44,8 +45,11 @@ pub fn Table() -> Result<(), Error> {
 
 		for (Field, Value) in [
 			("Shell.Symbol", Each.Symbol),
+
 			("Shell.UpstreamName", Each.UpstreamName),
+
 			("Shell.ProfileName", Each.ProfileName),
+
 			("Shell.Upstream", Each.Upstream),
 		] {
 			if Value.trim().is_empty() {
@@ -60,6 +64,7 @@ pub fn Table() -> Result<(), Error> {
 		if !ShellSymbols.insert(Each.Symbol) {
 			return Err(Error::Duplicate(
 				"Shell.Symbol",
+
 				Each.Symbol.to_string(),
 			));
 		}
@@ -68,6 +73,7 @@ pub fn Table() -> Result<(), Error> {
 			if !ShellAliases.insert(Alias) {
 				return Err(Error::Duplicate(
 					"Shell.Aliases",
+
 					(*Alias).to_string(),
 				));
 			}
@@ -77,6 +83,7 @@ pub fn Table() -> Result<(), Error> {
 			if !ShellKeys.insert(Key) {
 				return Err(Error::Duplicate(
 					"Shell.VanillaKeys",
+
 					(*Key).to_string(),
 				));
 			}
@@ -86,6 +93,7 @@ pub fn Table() -> Result<(), Error> {
 			if !(1..=14).contains(&Value) {
 				return Err(Error::Invalid(
 					"Shell.VanillaValue",
+
 					Each.ID.to_string(),
 				));
 			}
@@ -93,17 +101,22 @@ pub fn Table() -> Result<(), Error> {
 			if Each.VanillaKeys.is_empty() && Each.ID != "powershell" {
 				return Err(Error::Invalid(
 					"Shell.VanillaKeys",
+
 					Each.ID.to_string(),
 				));
 			}
 		}
 
 		if !Each.Aliases.is_empty()
+
 			&& Each.Executables.is_empty()
+
 			&& Each.WindowsExecutables.is_empty()
+
 		{
 			return Err(Error::Invalid(
 				"Shell.Executables",
+
 				Each.ID.to_string(),
 			));
 		}
@@ -112,6 +125,7 @@ pub fn Table() -> Result<(), Error> {
 			if Integration.Script.trim().is_empty() {
 				return Err(Error::Empty(
 					"Shell.Integration.Script",
+
 					Each.ID.to_string(),
 				));
 			}
@@ -130,6 +144,7 @@ pub fn Table() -> Result<(), Error> {
 		if !ProfileNames.insert(Each.Name) {
 			return Err(Error::Duplicate(
 				"Profile.Name",
+
 				Each.Name.to_string(),
 			));
 		}
@@ -137,6 +152,7 @@ pub fn Table() -> Result<(), Error> {
 		if !ProfileSymbols.insert(Each.Symbol) {
 			return Err(Error::Duplicate(
 				"Profile.Symbol",
+
 				Each.Symbol.to_string(),
 			));
 		}
@@ -144,6 +160,7 @@ pub fn Table() -> Result<(), Error> {
 		if super::Table::ShellOfID(Each.Shell).is_none() {
 			return Err(Error::Unknown(
 				"Profile.Shell",
+
 				Each.Shell.to_string(),
 			));
 		}
@@ -151,6 +168,7 @@ pub fn Table() -> Result<(), Error> {
 		if Each.Upstream.trim().is_empty() {
 			return Err(Error::Empty(
 				"Profile.Upstream",
+
 				Each.Name.to_string(),
 			));
 		}
@@ -166,6 +184,7 @@ pub fn Table() -> Result<(), Error> {
 		if !DefaultKeys.insert((Each.Platform, Each.Order)) {
 			return Err(Error::Duplicate(
 				"DefaultStep.Order",
+
 				format!("{:?}:{}", Each.Platform, Each.Order),
 			));
 		}
@@ -173,15 +192,19 @@ pub fn Table() -> Result<(), Error> {
 		if Each.Value.trim().is_empty() {
 			return Err(Error::Empty(
 				"DefaultStep.Value",
+
 				format!("{:?}:{}", Each.Platform, Each.Order),
 			));
 		}
 
 		if !Each.Profile.is_empty()
+
 			&& super::Table::ProfileOfName(Each.Profile).is_none()
+
 		{
 			return Err(Error::Unknown(
 				"DefaultStep.Profile",
+
 				Each.Profile.to_string(),
 			));
 		}
@@ -194,6 +217,7 @@ pub fn Table() -> Result<(), Error> {
 					{
 						return Err(Error::Invalid(
 							"DefaultStep.Environment",
+
 							Each.Value.to_string(),
 						));
 					}
@@ -204,9 +228,11 @@ pub fn Table() -> Result<(), Error> {
 
 			super::DefaultStep::Kind::Path => {
 				let Some(Profile) = super::Table::ProfileOfName(Each.Profile)
+
 				else {
 					return Err(Error::Unknown(
 						"DefaultStep.Path",
+
 						Each.Profile.to_string(),
 					));
 				};
@@ -214,6 +240,7 @@ pub fn Table() -> Result<(), Error> {
 				if !Profile.Executables.contains(&Each.Value) {
 					return Err(Error::Invalid(
 						"DefaultStep.Path",
+
 						Each.Value.to_string(),
 					));
 				}
@@ -223,6 +250,7 @@ pub fn Table() -> Result<(), Error> {
 				if !Each.Value.starts_with('/') {
 					return Err(Error::Invalid(
 						"DefaultStep.Absolute",
+
 						Each.Value.to_string(),
 					));
 				}
@@ -232,6 +260,7 @@ pub fn Table() -> Result<(), Error> {
 				if !Fallbacks.insert(Each.Platform) {
 					return Err(Error::Duplicate(
 						"DefaultStep.Fallback",
+
 						format!("{:?}", Each.Platform),
 					));
 				}
@@ -239,6 +268,7 @@ pub fn Table() -> Result<(), Error> {
 				if Each.Name.is_empty() {
 					return Err(Error::Empty(
 						"DefaultStep.Fallback.Name",
+
 						Each.Value.to_string(),
 					));
 				}
@@ -249,6 +279,7 @@ pub fn Table() -> Result<(), Error> {
 	if UnixShellSteps != 1 {
 		return Err(Error::Invalid(
 			"DefaultStep.SHELL",
+
 			UnixShellSteps.to_string(),
 		));
 	}
@@ -267,6 +298,7 @@ pub fn Table() -> Result<(), Error> {
 		if Each.Key.is_empty() {
 			return Err(Error::Empty(
 				"Environment.Key",
+
 				Each.Symbol.to_string(),
 			));
 		}
@@ -274,6 +306,7 @@ pub fn Table() -> Result<(), Error> {
 		if !EnvironmentSymbols.insert(Each.Symbol) {
 			return Err(Error::Duplicate(
 				"Environment.Symbol",
+
 				Each.Symbol.to_string(),
 			));
 		}
@@ -281,6 +314,7 @@ pub fn Table() -> Result<(), Error> {
 		if Each.Kind == super::Environment::Kind::Set && Each.Value.is_empty() {
 			return Err(Error::Empty(
 				"Environment.Value",
+
 				Each.Symbol.to_string(),
 			));
 		}
@@ -290,6 +324,7 @@ pub fn Table() -> Result<(), Error> {
 		{
 			return Err(Error::Invalid(
 				"Environment.Layer",
+
 				Each.Symbol.to_string(),
 			));
 		}
@@ -297,6 +332,7 @@ pub fn Table() -> Result<(), Error> {
 		if Each.Upstream.trim().is_empty() {
 			return Err(Error::Empty(
 				"Environment.Upstream",
+
 				Each.Symbol.to_string(),
 			));
 		}
@@ -310,6 +346,7 @@ pub fn Table() -> Result<(), Error> {
 		if !OSCSymbols.insert(Each.Symbol) {
 			return Err(Error::Duplicate(
 				"OSC.Symbol",
+
 				Each.Symbol.to_string(),
 			));
 		}
@@ -317,6 +354,7 @@ pub fn Table() -> Result<(), Error> {
 		if !OSCKeys.insert((Each.Ps, Each.Code)) {
 			return Err(Error::Duplicate(
 				"OSC.Key",
+
 				format!("{}:{}", Each.Ps, Each.Code),
 			));
 		}
@@ -337,6 +375,7 @@ pub fn Table() -> Result<(), Error> {
 		}
 
 		if Each.LandCode.is_empty()
+
 			&& Each.Protocol != super::OSC::Protocol::SetCWD
 		{
 			return Err(Error::Empty("OSC.LandCode", Each.Symbol.to_string()));
@@ -367,6 +406,7 @@ pub fn Table() -> Result<(), Error> {
 		if !PTYSymbols.insert(Each.Symbol) {
 			return Err(Error::Duplicate(
 				"PTY.Symbol",
+
 				Each.Symbol.to_string(),
 			));
 		}
@@ -386,6 +426,7 @@ pub fn Table() -> Result<(), Error> {
 		if Each.ID.is_empty() {
 			return Err(Error::Empty(
 				"Persistence.ID",
+
 				Each.Symbol.to_string(),
 			));
 		}
@@ -393,6 +434,7 @@ pub fn Table() -> Result<(), Error> {
 		if !PersistenceIDs.insert(Each.ID) {
 			return Err(Error::Duplicate(
 				"Persistence.ID",
+
 				Each.ID.to_string(),
 			));
 		}
@@ -400,6 +442,7 @@ pub fn Table() -> Result<(), Error> {
 		if !PersistenceSymbols.insert(Each.Symbol) {
 			return Err(Error::Duplicate(
 				"Persistence.Symbol",
+
 				Each.Symbol.to_string(),
 			));
 		}
@@ -412,6 +455,7 @@ pub fn Table() -> Result<(), Error> {
 			if !Each.Key.is_empty() {
 				return Err(Error::Invalid(
 					"Persistence.StorageKey",
+
 					Each.ID.to_string(),
 				));
 			}
@@ -422,6 +466,7 @@ pub fn Table() -> Result<(), Error> {
 		if !Each.Key.starts_with("terminal.integrated.") {
 			return Err(Error::Invalid(
 				"Persistence.Key",
+
 				Each.Key.to_string(),
 			));
 		}
@@ -430,9 +475,11 @@ pub fn Table() -> Result<(), Error> {
 			&& (Each.Key.ends_with(".windows")
 				|| Each.Key.ends_with(".osx")
 				|| Each.Key.ends_with(".linux"))
+
 		{
 			return Err(Error::Invalid(
 				"Persistence.PlatformSetting",
+
 				Each.Key.to_string(),
 			));
 		}
@@ -440,6 +487,7 @@ pub fn Table() -> Result<(), Error> {
 		if !PersistenceKeys.insert(Each.Key) {
 			return Err(Error::Duplicate(
 				"Persistence.Key",
+
 				Each.Key.to_string(),
 			));
 		}
@@ -451,6 +499,7 @@ pub fn Table() -> Result<(), Error> {
 /// A terminal registry validation failure.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Error {
+
 	/// A required field is empty.
 	Empty(&'static str, String),
 
@@ -468,6 +517,7 @@ pub enum Error {
 }
 
 impl std::fmt::Display for Error {
+
 	fn fmt(&self, Formatter:&mut std::fmt::Formatter<'_>) -> std::fmt::Result {
 		match self {
 			Error::Empty(Field, Value) => {

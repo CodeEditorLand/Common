@@ -38,6 +38,7 @@ pub mod Validate;
 
 /// One resolved converter row by family name.
 pub fn Row_Of(Family:&str) -> Option<&'static Row::Struct> {
+
 	Table::Rows.iter().find(|Each| Each.Family == Family)
 }
 
@@ -50,18 +51,28 @@ mod Test {
 	fn EveryRequiredFamilyIsPresent() {
 		for Name in [
 			"Position",
+
 			"Range",
+
 			"Selection",
+
 			"Location",
+
 			"TextEdit",
+
 			"Diagnostic",
+
 			"MarkdownString",
+
 			"NotebookRange",
+
 			"DebugThread",
+
 			"DebugStackFrame",
 		] {
 			assert!(
 				super::Row_Of(Name).is_some(),
+
 				"missing converter family {Name}"
 			);
 		}

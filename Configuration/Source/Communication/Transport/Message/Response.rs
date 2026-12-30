@@ -24,6 +24,7 @@
 /// A unified response message that can be received over any transport.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Struct {
+
 	/// Correlation ID matching the request.
 	#[serde(rename = "correlationID", alias = "CorrelationIdentifier")]
 	pub CorrelationID:Correlation::Type,

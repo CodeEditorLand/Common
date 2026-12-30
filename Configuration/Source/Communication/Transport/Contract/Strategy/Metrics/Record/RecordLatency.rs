@@ -1,6 +1,7 @@
 //! # Transport::Strategy::Metrics::RecordLatency: Struct method
 
 impl Struct {
+
 	/// Records a request latency sample.
 	pub fn RecordLatency(&mut self, LatencyMilliseconds:f64) {
 		let (Count, Sum, SumSquared) =
@@ -13,4 +14,5 @@ impl Struct {
 }
 
 use crate::Transport::Strategy::Breaker;
+
 use super::super::Struct;

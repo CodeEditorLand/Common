@@ -29,6 +29,7 @@ pub fn Try_Fn(
 
 	Properties:Option<Vec<(&str, &str)>>,
 ) -> Result<(), crate::Telemetry::Schema::Refusal> {
+
 	let Provided:Vec<(&str, &str)> = Properties.unwrap_or_default();
 
 	crate::Telemetry::Schema::Validate_Event(EventName, &Provided)?;
@@ -44,6 +45,7 @@ pub fn Typed(
 
 	Properties:Option<Vec<(&str, &str)>>,
 ) {
+
 	let Provided:Vec<(&str, &str)> = Properties.unwrap_or_default();
 
 	if Event.Validate_Properties(&Provided).is_err() {
@@ -60,10 +62,14 @@ pub fn Typed(
 }
 
 fn Emit(EventName:&str, Properties:&[(&str, &str)]) {
+
 	EmitOTLPSpan::Span::Fn(
 		EventName,
+
 		EmitOTLPSpan::Now::Fn(),
+
 		EmitOTLPSpan::Now::Fn(),
+
 		Properties,
 	);
 }

@@ -61,6 +61,7 @@ describe("EnvironmentRegistry", () => {
 			expect(ReadEnvironmentText("LAND_DRIVE_DELAY_MS")).toBe("250");
 		} finally {
 			if (Previous === undefined) delete process.env.LAND_DRIVE_DELAY_MS;
+
 			else process.env.LAND_DRIVE_DELAY_MS = Previous;
 		}
 	});
@@ -74,6 +75,7 @@ describe("EnvironmentRegistry", () => {
 			expect(ReadLandDriveDelayMilliseconds()).toBe(500);
 		} finally {
 			if (Previous === undefined) delete process.env.LAND_DRIVE_DELAY_MS;
+
 			else process.env.LAND_DRIVE_DELAY_MS = Previous;
 		}
 	});

@@ -1,6 +1,7 @@
 //! # Transport::Request::New: Struct method
 
 impl Struct {
+
 	/// Creates a new request with the given method.
 	pub fn New(Method:impl Into<String>) -> Self {
 		Self {
@@ -30,4 +31,5 @@ use crate::Transport::{
 	Timestamp::Generator::Trait as _,
 	Type,
 };
+
 use super::super::Struct;

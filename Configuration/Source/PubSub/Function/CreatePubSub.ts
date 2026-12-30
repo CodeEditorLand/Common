@@ -8,6 +8,7 @@ import type PubSub from "../Interface/PubSub.js";
 
 /** Creates a bus with no subscribers. */
 export default <T>(): PubSub<T> => {
+
 	const listeners = new Set<(value: T) => void>();
 
 	return {

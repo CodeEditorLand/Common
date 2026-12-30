@@ -2,6 +2,7 @@
 
 /// Resolves `Row`'s path, using each root's default fallback.
 pub fn Fn(Row:&super::super::WindowsShape::WindowsShell::Struct) -> String {
+
 	let Fallback = match Row.Root {
 		super::super::WindowsShape::WindowsRoot::Enum::SystemRoot => {
 			super::super::WindowsEnv::SystemRootFallback::Const

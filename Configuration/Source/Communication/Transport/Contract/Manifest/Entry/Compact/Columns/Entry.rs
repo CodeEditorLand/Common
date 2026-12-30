@@ -5,6 +5,7 @@
 /// declaration order.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Struct {
+
 	/// The shared string pool; index 0 is the empty string and marks an absent
 	/// optional reference.
 	pub Strings:&'static [&'static str],
@@ -77,6 +78,7 @@ pub struct Struct {
 }
 
 use crate::IPC::Channel::Priority;
+
 use super::super::super::Vocabulary::{
 	Direction,
 	Kind,

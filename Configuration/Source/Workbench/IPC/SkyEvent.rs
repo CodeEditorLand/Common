@@ -621,7 +621,9 @@ mod Test {
 			assert_eq!(
 				*Variant,
 				Enum::from_str(Wire).expect("round-trip"),
+
 				"{} failed round-trip",
+
 				Wire
 			);
 		}
@@ -633,7 +635,9 @@ mod Test {
 		for Variant in Enum::All() {
 			assert!(
 				Variant.AsStr().starts_with("sky://"),
+
 				"{} does not use the sky:// scheme",
+
 				Variant.AsStr()
 			);
 		}
@@ -669,7 +673,9 @@ mod Test {
 		match CompareAliased(
 			&PathBuf::from(env!("CARGO_MANIFEST_DIR"))
 				.join("../Wind/Source/IPC/SkyEvent.ts"),
+
 			&Declared(),
+
 			Aliases,
 		) {
 			Outcome::Agree => {},
@@ -698,8 +704,11 @@ mod Test {
 
 		assert_eq!(
 			Wires,
+
 			vec!["sky://live/event".to_string()],
+
 			"a comment contributed a phantom event: {:?}",
+
 			Wires
 		);
 
@@ -724,13 +733,17 @@ mod Test {
 
 		let Probes = concat!(
 			"\n	// GhostEvent: \"sky://ghost/line\",\n",
+
 			"\n	/* GhostEvent: \"sky://ghost/block\", */\n",
+
 			"\n	// Doc: `\"sky://ghost/doc\"` is quoted, not live.\n",
 		);
 
 		let Injected = Source.replacen(
 			"export default {",
+
 			&format!("export default {{{Probes}"),
+
 			1,
 		);
 
@@ -744,7 +757,9 @@ mod Test {
 
 		assert!(
 			Phantom.is_empty(),
+
 			"a commented URI in SkyEvent.ts became a phantom event: {:?}",
+
 			Phantom
 		);
 
@@ -761,7 +776,9 @@ mod Test {
 		for Variant in Enum::All() {
 			assert!(
 				Seen.insert(Variant.AsStr()),
+
 				"duplicate wire: {}",
+
 				Variant.AsStr()
 			);
 		}
@@ -774,8 +791,11 @@ mod Test {
 		for Variant in Enum::All() {
 			assert_eq!(
 				Variant.AsStr(),
+
 				Variant.Wire(),
+
 				"{} Wire constant drifted from AsStr",
+
 				Variant.Name()
 			);
 		}
@@ -830,6 +850,7 @@ mod Test {
 						.is_some_and(|Name| {
 							matches!(
 								Name,
+
 								"Generated"
 									| "Test"
 									| "Tests"
@@ -850,6 +871,7 @@ mod Test {
 
 				if !matches!(
 					Path.extension().and_then(|Each| Each.to_str()),
+
 					Some("ts") | Some("tsx")
 				) {
 					continue;
@@ -867,9 +889,13 @@ mod Test {
 
 				for Part in Text.split('"') {
 					if !Part.starts_with("sky://")
+
 						|| Part.contains('{')
+
 						|| Part.contains('$')
+
 						|| Part.contains('\\')
+
 					{
 						continue;
 					}
@@ -887,7 +913,9 @@ mod Test {
 
 		assert!(
 			Missing.is_empty(),
+
 			"Sky listener sky:// wires missing from SkyEvent.rs: {:?}",
+
 			Missing
 		);
 	}
@@ -904,6 +932,7 @@ mod Test {
 		let Roots = [
 			std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"))
 				.join("../Mountain/Configuration/Source"),
+
 			std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"))
 				.join("../Vine/Configuration/Source"),
 		];
@@ -936,7 +965,9 @@ mod Test {
 
 				if Path.is_dir() {
 					if Path.file_name().and_then(|Name| Name.to_str())
+
 						== Some("Generated")
+
 					{
 						continue;
 					}
@@ -958,6 +989,7 @@ mod Test {
 				}
 
 				if Path.extension().and_then(|Each| Each.to_str()) != Some("rs")
+
 				{
 					continue;
 				}
@@ -979,6 +1011,7 @@ mod Test {
 					.lines()
 					.take(32)
 					.any(|Each| Each.trim() == "//! ## Legacy")
+
 				{
 					continue;
 				}
@@ -1001,7 +1034,9 @@ mod Test {
 
 		assert!(
 			Missing.is_empty(),
+
 			"Mountain/Vine emit sky:// wires missing from SkyEvent.rs: {:?}",
+
 			Missing
 		);
 	}

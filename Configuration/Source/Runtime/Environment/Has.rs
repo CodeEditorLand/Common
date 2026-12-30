@@ -20,6 +20,7 @@
 /// provide access to the environment it manages so that actions can be
 /// executed with the correct context and capabilities.
 pub trait Trait {
+
 	/// The specific, concrete type of the environment this struct holds.
 	type EnvironmentType: EnvironmentTrait;
 

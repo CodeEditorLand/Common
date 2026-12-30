@@ -35,6 +35,7 @@
 
 /// Name-keyed transport registry with an active selection and a selector.
 pub struct Struct {
+
 	/// Registered transports (name -> Arc\<dyn StrategyTrait\>)
 	Transports:BBTreeMap<String, Arc<dyn StrategyTrait>>,
 
@@ -75,7 +76,9 @@ mod Test {
 		assert!(
 			Context::Struct::New(
 				Info::Struct::New(Platform::Enum::Linux, false, true, None),
+
 				Requirement::Struct::default(),
+
 				Constraints::Struct::default()
 			)
 			.TransportAvailable(Type::Enum::gRPC)
@@ -150,6 +153,7 @@ mod Test {
 
 		assert_eq!(
 			Registry.List(),
+
 			vec!["alpha".to_string(), "zeta".to_string()]
 		);
 
@@ -175,7 +179,9 @@ mod Test {
 	fn WithAvailableTransportsReplacesTheAvailableSet() {
 		let Context = Context::Struct::New(
 			Info::Struct::New(Platform::Enum::Linux, false, true, None),
+
 			Requirement::Struct::default(),
+
 			Constraints::Struct::default(),
 		)
 		.WithAvailableTransports(vec![Type::Enum::IPC]);
@@ -226,17 +232,23 @@ mod Test {
 					&Context::Struct::New(
 						Info::Struct::New(
 							Platform::Enum::Linux,
+
 							false,
+
 							true,
+
 							None
 						),
+
 						Requirement::Struct::default(),
+
 						Constraints::Struct::default(),
 					)
 					.WithAvailableTransports(vec![Type::Enum::IPC])
 				)
 				.await
 				.expect("auto select"),
+
 			"alpha"
 		);
 
@@ -255,11 +267,16 @@ mod Test {
 					&Context::Struct::New(
 						Info::Struct::New(
 							Platform::Enum::Linux,
+
 							false,
+
 							true,
+
 							None
 						),
+
 						Requirement::Struct::default(),
+
 						Constraints::Struct::default(),
 					)
 					.WithAvailableTransports(vec![Type::Enum::IPC])
@@ -290,6 +307,7 @@ mod Test {
 		) -> Result<Response::Struct, Error::Struct> {
 			Ok(Response::Struct::Success(
 				C!(Request.CorrelationID.clone() |> Default),
+
 				Vec::new(),
 			))
 		}
@@ -306,7 +324,9 @@ mod Test {
 			&self,
 		) -> std::result::Result<
 			futures::stream::BoxStream<'static, Response::Struct>,
+
 			Error::Struct,
+
 		> {
 			Err(Error::Struct::NotSupported("Streaming not supported"))
 		}
@@ -354,6 +374,7 @@ mod Test {
 		) -> Result<Response::Struct, Error::Struct> {
 			Ok(Response::Struct::Success(
 				C!(Request.CorrelationID.clone() |> Default),
+
 				Vec::new(),
 			))
 		}
@@ -370,7 +391,9 @@ mod Test {
 			&self,
 		) -> std::result::Result<
 			futures::stream::BoxStream<'static, Response::Struct>,
+
 			Error::Struct,
+
 		> {
 			Err(Error::Struct::NotSupported("Streaming not supported"))
 		}
@@ -406,6 +429,7 @@ mod Test {
 		Response,
 		Strategy::{Capabilities, Metrics},
 	};
+
 	use super::*;
 }
 

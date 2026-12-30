@@ -21,14 +21,17 @@
 
 /// A typed in-memory view: vocabulary -> exact identifier -> entry.
 pub struct View {
+
 	Entries:BTreeMap<Vocabulary, BTreeMap<String, Entry>>,
 }
 
 impl View {
+
 	/// Read the derived vocabulary rows from redb and build the view.
 	pub fn Fn(Store:&Path) -> Result<View, String> {
 		let Rows = Store::Derived::Read::Fn(
 			Store,
+
 			Store::Derived::Kind::Enum::IdentifierVocabulary,
 		)?;
 
@@ -132,6 +135,7 @@ mod Test {
 						Vocabulary_Name.to_string(),
 					),
 				},
+
 				Store::Derived::Column::Type {
 					Name:"Identifier".to_string(),
 
@@ -139,11 +143,13 @@ mod Test {
 						Identifier.to_string(),
 					),
 				},
+
 				Store::Derived::Column::Type {
 					Name:"Member".to_string(),
 
 					Value:Store::Derived::Value::Enum::Text(Member.to_string()),
 				},
+
 				Store::Derived::Column::Type {
 					Name:"Ordinal".to_string(),
 
@@ -163,16 +169,25 @@ mod Test {
 		let Rows = vec![
 			Row(
 				"CommandID/workbench.action.openSettings",
+
 				"CommandID",
+
 				"workbench.action.openSettings",
+
 				"WorkbenchActionOpenSettings",
+
 				1,
 			),
+
 			Row(
 				"CommandID/editor.action.format",
+
 				"CommandID",
+
 				"editor.action.format",
+
 				"EditorActionFormat",
+
 				0,
 			),
 		];
@@ -185,11 +200,13 @@ mod Test {
 
 		assert_eq!(
 			View.Identifiers(Vocabulary::CommandID),
+
 			vec!["editor.action.format", "workbench.action.openSettings"]
 		);
 
 		assert_eq!(
 			View.Member(Vocabulary::CommandID, "workbench.action.openSettings"),
+
 			Some("WorkbenchActionOpenSettings")
 		);
 
@@ -202,6 +219,7 @@ mod Test {
 	fn View_Refuses_Duplicates_Wrong_Kind_And_Unknown_Vocabulary() {
 		let Duplicate = vec![
 			Row("CommandID/a", "CommandID", "a", "A", 0),
+
 			Row("CommandID/a", "CommandID", "a", "A", 0),
 		];
 

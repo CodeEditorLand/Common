@@ -1,6 +1,7 @@
 //! # Transport::Environment::BrowserCapabilities::Default: Struct implementation
 
 impl Default for Struct {
+
 	fn default() -> Self {
 		Self {
 			SharedArrayBufferSupported:false,

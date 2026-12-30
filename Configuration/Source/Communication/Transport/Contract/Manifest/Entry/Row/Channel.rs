@@ -3,6 +3,7 @@
 /// One transport channel row.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Struct {
+
 	/// Stable channel id.
 	pub ID:ChannelID::Struct,
 

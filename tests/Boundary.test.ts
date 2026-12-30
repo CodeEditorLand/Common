@@ -43,6 +43,7 @@ import {
 } from "../TypeScript/Function/Boundary.js";
 
 const CaptureError = (Action: () => unknown): BoundaryError => {
+
 	try {
 		Action();
 	} catch (Error) {
@@ -55,6 +56,7 @@ const CaptureError = (Action: () => unknown): BoundaryError => {
 };
 
 const CreateRandom = (Seed: number): (() => number) => {
+
 	let State = Seed >>> 0;
 
 	return () => {
@@ -65,6 +67,7 @@ const CreateRandom = (Seed: number): (() => number) => {
 };
 
 const RandomJSON = (Next: () => number, Depth: number): JSONValue => {
+
 	const Pick = Math.floor(Next() * (Depth <= 0 ? 5 : 8));
 
 	if (Pick === 0) return null;
@@ -74,6 +77,7 @@ const RandomJSON = (Next: () => number, Depth: number): JSONValue => {
 	if (Pick === 2) return Math.floor((Next() - 0.5) * 1_000_000);
 
 	if (Pick === 3)
+
 		return ["", "a", "héllo", "😀", '"\\\n'][Math.floor(Next() * 5)]!;
 
 	if (Pick === 4) return Next() * 1000;

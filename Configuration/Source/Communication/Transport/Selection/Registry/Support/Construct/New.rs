@@ -1,6 +1,7 @@
 //! # Transport::Registry::New: Struct method
 
 impl Struct {
+
 	/// Creates a new, empty transport registry.
 	pub fn New() -> Self {
 		Self {

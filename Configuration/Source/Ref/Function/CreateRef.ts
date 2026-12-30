@@ -8,6 +8,7 @@ import type Ref from "../Interface/Ref.js";
 
 /** Creates a ref holding `initial` with no subscribers. */
 export default <T>(initial: T): Ref<T> => {
+
 	let current = initial;
 
 	const listeners = new Set<(value: T) => void>();

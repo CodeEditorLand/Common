@@ -6,6 +6,7 @@ pub(in crate::Runtime::Surface::Identity) fn Fn(
 
 	Rest:&str,
 ) -> Result<super::super::Kind::Enum, String> {
+
 	let Parts:Vec<&str> = Rest.split('/').collect();
 
 	if Parts.len() < 3 {
@@ -27,6 +28,7 @@ pub(in crate::Runtime::Surface::Identity) fn Fn(
 	if Parts[..Parts.len() - 2]
 		.iter()
 		.any(|Part| !super::Safe_Path_Segment::Fn(*Part))
+
 	{
 		return Err(format!(
 			"surface id `{Surface}` is not VSCode/<module-path>/<Symbol>/<member>"

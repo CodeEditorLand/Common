@@ -6,6 +6,7 @@ use super::Struct;
 /// both the canonical and legacy spellings deserialise.
 #[test]
 fn ModelVersionIDFieldUsesCamelCaseWireName() {
+
 	let Marker = Struct {
 		Severity:8,
 

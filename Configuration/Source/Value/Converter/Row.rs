@@ -17,6 +17,7 @@
 /// One value-type converter family.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Struct {
+
 	/// The family name and generated function prefix.
 	pub Family:&'static str,
 

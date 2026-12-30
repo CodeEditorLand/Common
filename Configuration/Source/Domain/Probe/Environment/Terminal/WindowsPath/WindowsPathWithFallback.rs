@@ -7,12 +7,15 @@ pub fn Fn(
 
 	Fallback:&str,
 ) -> String {
+
 	if Row.Root == super::super::WindowsShape::WindowsRoot::Enum::Absolute {
 		Row.Path.to_string()
 	} else {
 		format!(
 			"{}{}",
+
 			super::WindowsRootPath::Fn(Row.Root, Fallback),
+
 			Row.Path
 		)
 	}

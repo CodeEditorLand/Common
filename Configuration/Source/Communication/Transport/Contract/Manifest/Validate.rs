@@ -53,5 +53,7 @@ pub(in crate::Communication::Transport::Contract::Manifest) mod CheckIdentifier;
 pub(in crate::Communication::Transport::Contract::Manifest) mod CheckUnique;
 
 pub use Channels::Fn as Channels;
+
 pub use Entries::Fn as Entries;
+
 pub use Manifest::Fn as Manifest;

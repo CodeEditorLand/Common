@@ -15,6 +15,7 @@
 /// stays dependency-free on Echo.
 #[derive(Clone, Copy, Debug, Eq, Hash, PartialEq)]
 pub enum Enum {
+
 	/// Direct user action.
 	High,
 

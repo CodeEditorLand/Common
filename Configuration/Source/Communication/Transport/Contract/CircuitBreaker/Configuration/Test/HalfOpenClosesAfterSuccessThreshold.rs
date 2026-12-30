@@ -5,6 +5,7 @@
 /// successful probes; a failure in half-open reopens it.
 #[test]
 fn Fn() {
+
 	let Clock = Arc::new(Manual_Clock::New(0));
 
 	let mut Breaker = Breaker::With_Clock(
@@ -15,6 +16,7 @@ fn Fn() {
 
 			SuccessThreshold:2,
 		},
+
 		Clock.clone(),
 	);
 

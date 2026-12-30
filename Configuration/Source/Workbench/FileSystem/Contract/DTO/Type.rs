@@ -38,6 +38,7 @@ mod FromRaw;
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq)]
 #[repr(u8)]
 pub enum Enum {
+
 	/// The file type is unknown.
 	Unknown = 0,
 

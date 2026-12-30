@@ -1,6 +1,7 @@
 //! # Transport::Response::Failure: Struct method
 
 impl Struct {
+
 	/// Creates a new error response with the given correlation ID and error.
 	pub fn Failure(
 		CorrelationID:Correlation::Type,
@@ -35,4 +36,5 @@ use crate::Transport::{
 	Timestamp,
 	Timestamp::Generator::Trait as _,
 };
+
 use super::super::{Error, Struct};

@@ -22,6 +22,7 @@ pub const Known:&[&str] = &["extHost", "wind", "mountain", "test", "native"];
 
 /// Whether the ingress `Origin` may name `Scheme`.
 pub fn MayUse(Scheme:&str, Origin:&str) -> bool {
+
 	if !Validate::SchemeSyntax(Scheme) {
 		return false;
 	}
@@ -37,6 +38,7 @@ pub fn NavigationAllowed(
 
 	CustomProtocols:&[String],
 ) -> bool {
+
 	match Find::Fn(Scheme).Navigation {
 		Navigation::Allow => true,
 

@@ -21,23 +21,27 @@
 /// The one table validates cleanly.
 #[test]
 fn ValidateReturnsOk() {
+
 	super::Validate::Fn().expect("path layout validates");
 }
 
 /// The pre-existing storage and file constants keep their exact relative paths.
 #[test]
 fn StorageConstantsPreserveValues() {
+
 	assert_eq!(super::Storage::UserDir::Const, "User");
 
 	assert_eq!(super::Storage::GlobalStorageDir::Const, "User/globalStorage");
 
 	assert_eq!(
 		super::Storage::GlobalStorageFile::Const,
+
 		"User/globalStorage.json"
 	);
 
 	assert_eq!(
 		super::Storage::WorkspaceStorageDir::Const,
+
 		"User/workspaceStorage"
 	);
 
@@ -47,6 +51,7 @@ fn StorageConstantsPreserveValues() {
 
 	assert_eq!(
 		super::Storage::InstallMarkerFile::Const,
+
 		"User/globalStorage/storage.json"
 	);
 
@@ -56,6 +61,7 @@ fn StorageConstantsPreserveValues() {
 
 	assert_eq!(
 		super::File::GlobalStateFile::Const,
+
 		"User/globalStorage/global.json"
 	);
 
@@ -67,10 +73,13 @@ fn StorageConstantsPreserveValues() {
 /// Every named path constant equals its table row.
 #[test]
 fn BuildAndManifestConstantsDeriveFromRows() {
+
 	for Each in super::Entry::All {
 		assert!(
 			!super::Resolve::Relative(*Each).is_empty(),
+
 			"{} has a row",
+
 			Each.Key()
 		);
 	}
@@ -81,61 +90,73 @@ fn BuildAndManifestConstantsDeriveFromRows() {
 
 	assert_eq!(
 		super::Build::GeneratedDirectory::Const,
+
 		".config/land/generated"
 	);
 
 	assert_eq!(
 		super::Build::GeneratedProfilesDirectory::Const,
+
 		".config/land/generated/profiles"
 	);
 
 	assert_eq!(
 		super::Build::GeneratedProfileDescriptorsFile::Const,
+
 		".config/land/generated/Profile_Descriptors.rs"
 	);
 
 	assert_eq!(
 		super::Build::GeneratedPairingsFile::Const,
+
 		".config/land/generated/pairings.toml"
 	);
 
 	assert_eq!(
 		super::Build::GeneratedAliasesFile::Const,
+
 		".config/land/generated/aliases.toml"
 	);
 
 	assert_eq!(
 		super::Build::GeneratedKnowledgeDCEDirectory::Const,
+
 		".config/land/generated/knowledge-dce"
 	);
 
 	assert_eq!(
 		super::Build::GeneratedOwnershipFile::Const,
+
 		".config/land/generated/ownership/Ownership.toml"
 	);
 
 	assert_eq!(
 		super::Build::GeneratedContributionGraphCertificate::Const,
+
 		".config/land/generated/contribution-graph/Certificate.json"
 	);
 
 	assert_eq!(
 		super::Build::GeneratedPlatformFreezeCertificate::Const,
+
 		".config/land/generated/platform-freeze/Certificate.json"
 	);
 
 	assert_eq!(
 		super::Build::BuiltinExtensionCacheDirectory::Const,
+
 		"Target/Cache/BuiltinExtension"
 	);
 
 	assert_eq!(
 		super::Manifest::ProductManifest::Const,
+
 		"Element/Sky/Public/product.json"
 	);
 
 	assert_eq!(
 		super::Manifest::TauriConfiguration::Const,
+
 		"Element/Mountain/tauri.conf.json"
 	);
 
@@ -149,11 +170,13 @@ fn BuildAndManifestConstantsDeriveFromRows() {
 
 	assert_eq!(
 		super::TestOutput::TestBuildCertificateFile::Const,
+
 		"Target/land-test/TestBuildContract.certificate.json"
 	);
 
 	assert_eq!(
 		super::TestOutput::VerifyManifestFile::Const,
+
 		"Target/Verify/Manifest.json"
 	);
 }
@@ -162,13 +185,16 @@ fn BuildAndManifestConstantsDeriveFromRows() {
 /// folder name.
 #[test]
 fn HomeDataDirectoryUsesProductIdentity() {
+
 	assert_eq!(
 		super::Home::DataDirectory::Const,
+
 		crate::Generated::ProductIdentity::ProductDataFolderName
 	);
 
 	assert_eq!(
 		super::Resolve::BaseOf(super::Entry::HomeDataDirectory) as u8,
+
 		super::Base::Home as u8
 	);
 }
@@ -176,10 +202,12 @@ fn HomeDataDirectoryUsesProductIdentity() {
 /// The build-plan helper yields `Target/<profile>`.
 #[test]
 fn ProfileOutputDirectoryFormatsTargetProfile() {
+
 	assert_eq!(super::Build::ProfileOutputDirectory("debug"), "Target/debug");
 
 	assert_eq!(
 		super::Build::ProfileOutputDirectory("release"),
+
 		"Target/release"
 	);
 }
@@ -188,46 +216,73 @@ fn ProfileOutputDirectoryFormatsTargetProfile() {
 /// in order.
 #[test]
 fn TableProjectionsPreserveOrder() {
+
 	assert_eq!(
 		super::Table::Dirs::Const,
+
 		&[
 			"User",
+
 			"User/globalStorage",
+
 			"User/workspaceStorage",
+
 			"User/workspaceStorage/vscode-chat-images",
+
 			"User/extensions",
+
 			"User/profiles/__default__profile__",
+
 			"User/snippets",
+
 			"User/prompts",
+
 			"User/caches",
+
 			"CachedConfigurations/defaults/__default__profile__-configurationDefaultsOverrides",
 		]
 	);
 
 	assert_eq!(
 		super::Table::Files::Const,
+
 		&[
 			("User/settings.json", "{}"),
+
 			("User/keybindings.json", "[]"),
+
 			("User/tasks.json", "{}"),
+
 			("User/extensions.json", "[]"),
+
 			("User/mcp.json", "{}"),
 		]
 	);
 
 	assert_eq!(
 		super::Table::Resources::Const,
+
 		&[
 			("agentPluginsHome", "User/agent-plugins"),
+
 			("cacheHome", "User/profiles/.cache/__default__profile__"),
+
 			("extensionsResource", "User/extensions.json"),
+
 			("globalStorageHome", "User/globalStorage"),
+
 			("keybindingsResource", "User/keybindings.json"),
+
 			("languageModelsResource", "User/chatLanguageModels.json"),
+
 			("mcpResource", "User/mcp.json"),
+
 			("promptsHome", "User/prompts"),
+
 			("settingsResource", "User/settings.json"),
+
 			("snippetsHome", "User/snippets"),
+
 			("tasksResource", "User/tasks.json"),
 		]
 	);
@@ -237,8 +292,10 @@ fn TableProjectionsPreserveOrder() {
 /// projection.
 #[test]
 fn RenderedTypeScriptMatchesCheckedIn() {
+
 	assert_eq!(
 		super::Project::Fn(),
+
 		include_str!("../../../../../TypeScript/Generated/PathLayout.ts")
 	);
 }

@@ -4,6 +4,7 @@
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
+
 	/// The provider whose sessions changed.
 	#[serde(rename = "providerId", alias = "providerID")]
 	pub ProviderID:String,

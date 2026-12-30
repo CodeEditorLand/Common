@@ -3,11 +3,13 @@
 /// The manifest check resolves every entry `ChannelID` to a channel row.
 #[test]
 fn Fn() {
+
 	let ChannelRow = BaseChannel();
 
 	assert!(
 		Validate::Manifest(
 			&[BaseEntry(), ChannelEntry()],
+
 			&[ChannelRow.clone()]
 		)
 		.is_ok()

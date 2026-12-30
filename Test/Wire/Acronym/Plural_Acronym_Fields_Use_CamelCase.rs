@@ -7,7 +7,9 @@
 
 #[test]
 fn Fn() {
+
 	use Common::Diagnostic::DTO::DiagnosticChangeEvent::Struct as Event;
+
 	use TestSupport::{RoundTrip, Wire};
 
 	let Change = Event {
@@ -18,6 +20,7 @@ fn Fn() {
 
 	assert_eq!(
 		JSON,
+
 		serde_json::json!({ "uris": ["file:///a.ts", "file:///b.ts"] })
 	);
 
@@ -29,6 +32,7 @@ fn Fn() {
 		serde_json::json!({
 			"uRIs": ["file:///a.ts", "file:///b.ts"]
 		}),
+
 		&Change,
 	);
 }

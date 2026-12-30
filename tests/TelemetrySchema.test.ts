@@ -33,6 +33,7 @@ import {
 const LandRoot = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
 
 function Files(At: string, Suffix: string): string[] {
+
 	const Out: string[] = [];
 
 	for (const Entry of readdirSync(At)) {
@@ -43,6 +44,7 @@ function Files(At: string, Suffix: string): string[] {
 			Entry === "Documentation" ||
 			Entry === "Generated"
 		)
+
 			continue;
 
 		const Full = join(At, Entry);
@@ -247,7 +249,9 @@ describe("telemetry call-site drift", () => {
 
 				if (InString) {
 					if (Escaped) Escaped = false;
+
 					else if (Char === "\\") Escaped = true;
+
 					else if (Char === InString) InString = null;
 
 					continue;
@@ -260,6 +264,7 @@ describe("telemetry call-site drift", () => {
 				}
 
 				if (Char === "(") Depth++;
+
 				else if (Char === ")") {
 					Depth--;
 
@@ -289,6 +294,7 @@ describe("telemetry call-site drift", () => {
 				/otel_(?:span|event)!\s*\(\s*"([^"]+)"/g,
 			)) {
 				if (!ResolveTelemetryEvent(Match[1]))
+
 					Unknown.push(`${File}: ${Match[1]}`);
 			}
 		}
@@ -321,6 +327,7 @@ describe("telemetry call-site drift", () => {
 				const EventExpression = Invocation.split(",")[0]?.trim() ?? "";
 
 				if (EventExpression.startsWith('"'))
+
 					Offenders.push(
 						`${File}: literal event name ${EventExpression}`,
 					);
@@ -331,6 +338,7 @@ describe("telemetry call-site drift", () => {
 					) &&
 					!/^&?SpanName\b/.test(EventExpression)
 				)
+
 					Offenders.push(
 						`${File}: untyped event expression ${EventExpression}`,
 					);
@@ -340,6 +348,7 @@ describe("telemetry call-site drift", () => {
 						Invocation,
 					)
 				)
+
 					Offenders.push(
 						`${File}: hand attribute key in ${EventExpression}`,
 					);
@@ -476,7 +485,9 @@ describe("telemetry call-site drift", () => {
 				const First = Invocation.trim().split(",")[0]?.trim() ?? "";
 
 				if (First.startsWith('"') && First.endsWith('"'))
+
 					Literals.push(First.slice(1, -1));
+
 				else Dynamic.push(First);
 			}
 		}
@@ -508,6 +519,7 @@ describe("telemetry call-site drift", () => {
 				if (Name.endsWith(":") || Name.includes("${")) continue;
 
 				if (!ResolveTelemetryEvent(Name))
+
 					Unknown.push(`${File}: ${Name}`);
 			}
 		}
@@ -541,6 +553,7 @@ describe("telemetry call-site drift", () => {
 				const First = Invocation.trim().split(",")[0]?.trim() ?? "";
 
 				if (/^["'`]land:/.test(First) && !First.includes("${"))
+
 					Offenders.push(`${File}: literal mark name ${First}`);
 			}
 
@@ -568,6 +581,7 @@ describe("telemetry call-site drift", () => {
 				!Text.includes("Generated/TelemetrySchema.js") &&
 				!Text.includes("Generated/TelemetrySchema/Constants.js")
 			)
+
 				Offenders.push(
 					`${File}: mark site without the generated telemetry schema import`,
 				);

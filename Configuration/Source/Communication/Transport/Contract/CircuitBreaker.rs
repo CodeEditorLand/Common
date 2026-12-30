@@ -28,6 +28,7 @@
 /// A circuit breaker wrapping one transport.
 #[derive(Clone)]
 pub struct Struct {
+
 	/// Breaker thresholds.
 	Configuration:Configuration::Struct,
 
@@ -68,6 +69,7 @@ mod RecordFailure;
 use std::sync::Arc;
 
 impl std::fmt::Debug for Struct {
+
 	fn fmt(&self, Formatter:&mut std::fmt::Formatter<'_>) -> std::fmt::Result {
 		Formatter
 			.debug_struct("Struct")

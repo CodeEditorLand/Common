@@ -1,6 +1,7 @@
 //! # Transport::Registry::Default: Struct implementation
 
 impl Default for Struct {
+
 	fn default() -> Self { Self::New() }
 }
 

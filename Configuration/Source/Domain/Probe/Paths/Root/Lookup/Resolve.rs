@@ -3,6 +3,7 @@
 /// Resolve a `Root::Table::Const` row, honouring its environment override when
 /// set.
 pub fn Fn(Home:&Path, Suffix:&str) -> PathBuf {
+
 	let Variable = match Suffix {
 		super::super::Root::XdgConfig::Const => {
 			Some(super::XdgConfigVariable::Const)

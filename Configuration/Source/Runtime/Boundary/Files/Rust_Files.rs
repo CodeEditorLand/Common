@@ -2,6 +2,7 @@
 
 /// Collects every `*.rs` under `Directory`, sorted.
 pub fn Fn(Directory:&Path, Out:&mut Vec<PathBuf>) {
+
 	let Ok(Entries) = std::fs::read_dir(Directory) else {
 		return;
 	};
@@ -17,6 +18,7 @@ pub fn Fn(Directory:&Path, Out:&mut Vec<PathBuf>) {
 		if Path.is_dir() {
 			self::Fn(&Path, &mut Found);
 		} else if Path.extension().and_then(|Item| Item.to_str()) == Some("rs")
+
 		{
 			Found.push(Path);
 		}

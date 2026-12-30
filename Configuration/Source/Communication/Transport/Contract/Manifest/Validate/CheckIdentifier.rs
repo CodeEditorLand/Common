@@ -6,6 +6,7 @@ pub(in crate::Communication::Transport::Contract::Manifest) fn Fn(
 
 	Value:&str,
 ) -> Result<(), String> {
+
 	if Value.is_empty() {
 		return Err(format!("{Label} cannot be empty"));
 	}

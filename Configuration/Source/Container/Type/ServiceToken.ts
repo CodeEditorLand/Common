@@ -13,6 +13,7 @@
  * unchanged and existing `as unknown as ServiceToken<T>` casts still compile.
  */
 type Type<T> = symbol & {
+
 	readonly __kind: "token";
 
 	readonly __type?: T;

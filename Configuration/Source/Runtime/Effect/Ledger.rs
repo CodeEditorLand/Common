@@ -45,6 +45,7 @@ pub const TEXT_LIMIT:usize = 256;
 /// One user-visible effect kind.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum Kind {
+
 	/// One text edit applied to an open document.
 	EditApplied,
 
@@ -68,14 +69,21 @@ pub enum Kind {
 }
 
 impl Kind {
+
 	/// Every effect kind in catalog order.
 	pub const ALL:[Kind; 7] = [
 		Kind::EditApplied,
+
 		Kind::WorkspaceEdit,
+
 		Kind::Dialog,
+
 		Kind::Toast,
+
 		Kind::CommandExecuted,
+
 		Kind::FileStaged,
+
 		Kind::ProviderRegistered,
 	];
 
@@ -107,6 +115,7 @@ impl Kind {
 /// One retained effect entry.
 #[derive(Clone, Debug, PartialEq, Eq)]
 struct Entry {
+
 	/// Effect kind.
 	Kind:Kind,
 
@@ -122,6 +131,7 @@ struct Entry {
 
 /// Bounded process-wide ledger state.
 struct State {
+
 	/// Retained entries, oldest first.
 	Entries:VecDeque<Entry>,
 
@@ -134,6 +144,7 @@ static LEDGER:OnceLock<Mutex<State>> = OnceLock::new();
 
 /// Lock the ledger, initializing it once and recovering poisoning.
 fn Shared() -> MutexGuard<'static, State> {
+
 	LEDGER
 		.get_or_init(|| {
 			Mutex::new(State { Entries:VecDeque::new(), Evicted:0 })
@@ -147,6 +158,7 @@ fn Clip(Text:&str) -> String { Text.chars().take(TEXT_LIMIT).collect() }
 
 /// Normalize one correlation/target identifier, falling back to `Fallback`.
 fn Normalize(Text:&str, Fallback:&str) -> String {
+
 	let Clipped = Clip(Text.trim());
 
 	if Clipped.is_empty() { Clip(Fallback) } else { Clipped }
@@ -154,6 +166,7 @@ fn Normalize(Text:&str, Fallback:&str) -> String {
 
 /// Record one applied effect for `RequestID` on target `ID`.
 pub fn Record(Kind:Kind, RequestID:&str, ID:&str) {
+
 	let Request = Normalize(RequestID, "uncorrelated");
 
 	let Target = Normalize(ID, &Request);
@@ -187,6 +200,7 @@ pub fn Record(Kind:Kind, RequestID:&str, ID:&str) {
 
 /// Retained total of `Kind` effects recorded for `RequestID`.
 pub fn Count(Kind:Kind, RequestID:&str) -> u64 {
+
 	let Request = Clip(RequestID.trim());
 
 	Shared()
@@ -199,6 +213,7 @@ pub fn Count(Kind:Kind, RequestID:&str) -> u64 {
 
 /// Clear every retained effect entry and the eviction counter.
 pub fn Clear() {
+
 	let mut State = Shared();
 
 	State.Entries.clear();
@@ -208,6 +223,7 @@ pub fn Clear() {
 
 /// Snapshot of the ledger as external wire JSON.
 pub fn Snapshot() -> Value {
+
 	let State = Shared();
 
 	let Entries:Vec<Value> = State
@@ -280,6 +296,7 @@ pub fn Snapshot() -> Value {
 /// Every expected-once violation: counters whose total is not one and every
 /// duplicate target.
 pub fn Violations() -> Vec<Value> {
+
 	let Current = Snapshot();
 
 	let mut Violations:Vec<Value> = Vec::new();
@@ -302,6 +319,7 @@ pub fn Violations() -> Vec<Value> {
 
 	if let Some(Duplicates) =
 		Current.get("duplicates").and_then(Value::as_array)
+
 	{
 		for Duplicate in Duplicates {
 			Violations.push(json!({
@@ -371,6 +389,7 @@ mod Test {
 					Each["kind"] == "Dialog" && Each["requestId"] == "r2"
 				})
 				.expect("dialog counter")["count"],
+
 			2
 		);
 
@@ -390,7 +409,9 @@ mod Test {
 		for Index in 0..(CAPACITY + 5) {
 			Record(
 				Kind::CommandExecuted,
+
 				&format!("r-{Index}"),
+
 				&format!("c-{Index}"),
 			);
 		}

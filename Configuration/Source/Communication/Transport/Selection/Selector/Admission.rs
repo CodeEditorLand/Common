@@ -24,6 +24,7 @@
 /// The admission verdict for one candidate transport.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Enum {
+
 	/// The transport can carry this request.
 	Eligible,
 

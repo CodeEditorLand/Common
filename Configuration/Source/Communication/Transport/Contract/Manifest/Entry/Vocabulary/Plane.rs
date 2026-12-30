@@ -4,6 +4,7 @@
 /// `Store::Foundation::Vocabulary::Plane`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub enum Enum {
+
 	/// The renderer main process
 	/// (`Store::Foundation::Vocabulary::Plane::Renderer_Main`).
 	RendererMain,

@@ -15,6 +15,7 @@
 /// Platform enumeration.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum Enum {
+
 	/// Windows.
 	Windows,
 

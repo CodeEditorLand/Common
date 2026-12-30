@@ -24,6 +24,7 @@
 pub fn Fn(
 	ChannelIdentifier:String,
 ) -> Action::Struct<Arc<dyn Manager::Trait>, Common::Enum, ()> {
+
 	Action::Struct::New(Arc::new(move |Capability:Arc<dyn Manager::Trait>| {
 		let IdentifierClone = ChannelIdentifier.clone();
 
@@ -34,4 +35,5 @@ pub fn Fn(
 use std::sync::Arc;
 
 use super::Manager;
+
 use crate::{Effect::Action, Error::Common};

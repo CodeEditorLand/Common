@@ -30,6 +30,7 @@
 /// can request from the host to manage the UI state of the status bar.
 #[async_trait]
 pub trait Trait: Environment::Trait + Send + Sync {
+
 	/// Informs the host to create a new status bar entry or update an existing
 	/// one. The `EntryIdentifier` within the DTO identifies the entry.
 	///
@@ -40,6 +41,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	///
 	/// Returns `Err(Common::Enum)` when the host cannot apply the entry.
 	async fn SetStatusBarEntry(&self, Entry:Struct)
+
 	-> Result<(), Common::Enum>;
 
 	/// Informs the host to dispose of (remove) a status bar entry from the UI.
@@ -109,7 +111,9 @@ pub trait Trait: Environment::Trait + Send + Sync {
 }
 
 use async_trait::async_trait;
+
 use serde_json::Value;
 
 use super::DTO::Struct;
+
 use crate::{Environment, Error::Common};

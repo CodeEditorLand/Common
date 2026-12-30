@@ -24,6 +24,7 @@ import {
 } from "../TypeScript/Function/CoordinateReadiness.js";
 
 type FakeTarget = {
+
 	addEventListener: (
 		Type: string,
 
@@ -41,6 +42,7 @@ type FakeTarget = {
 
 /** Create one deterministic event target with observable listener counts. */
 const CreateFakeTarget = (): FakeTarget => {
+
 	const Listeners = new Map<string, Set<(Event?: any) => void>>();
 
 	return {

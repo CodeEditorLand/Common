@@ -3,13 +3,16 @@
 /// Cross-process requirement excludes in-realm WASM.
 #[test]
 fn Fn() {
+
 	let mut Requirement = Requirement::Struct::default();
 
 	Requirement.CrossProcess = true;
 
 	let Context = Context::Struct::New(
 		Info::Struct::New(Platform::Enum::Browser, true, false, None),
+
 		Requirement,
+
 		Constraints::Struct::default(),
 	)
 	.WithAvailableTransports(vec![Type::Enum::WASM, Type::Enum::gRPC]);
@@ -20,6 +23,7 @@ fn Fn() {
 }
 
 use super::super::{Decide::Fn as Decide, Enum};
+
 use crate::Transport::{
 	Context,
 	Environment::{Constraints, Info, Platform, Requirement},

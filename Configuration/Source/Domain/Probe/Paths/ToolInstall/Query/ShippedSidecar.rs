@@ -2,6 +2,7 @@
 
 /// Returns the sidecar filename for `ExecutableName`.
 pub fn Fn(ExecutableName:&str) -> Option<&'static str> {
+
 	super::Rows::Fn(super::super::Environment::Shipped::Const)
 		.find(|Row| {
 			Row.Kind == super::super::Shape::Kind::Enum::ExecutableRelative

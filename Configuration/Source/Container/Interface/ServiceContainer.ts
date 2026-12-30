@@ -10,6 +10,7 @@ import type ServiceToken from "../Type/ServiceToken.js";
 
 /** Synchronous service registry with memoised resolution and an optional freeze. */
 export default interface Interface {
+
 	/** Registers a factory; identical re-registration is idempotent, a different one throws. */
 	register<T>(
 		token: ServiceToken<T>,

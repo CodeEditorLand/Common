@@ -16,10 +16,12 @@
 #[derive(Serialize, Deserialize, Debug, Clone, Default)]
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
+
 	/// A list of text edits to apply, grouped by resource URI.
 	/// The structure is `[ [uri_dto, [text_edit_dto, ...]], ... ]`
 	pub Edits:Vec<(Value, Vec<Value>)>,
 }
 
 use serde::{Deserialize, Serialize};
+
 use serde_json::Value;
