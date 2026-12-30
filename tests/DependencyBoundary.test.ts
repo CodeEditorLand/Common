@@ -30,7 +30,7 @@
  * - Static text scan of imports and manifest declarations, not a resolver or compiler.
  * - Skips `Target`, `node_modules`, `Generated`, `Test`, `tests`, `Documentation`, `dist`.
  * - The baseline records existing debt with its reason; shrink it when an edge is fixed,
- *   never grow it. `LibraryMaintain::Boundary` remains the Rust build gate for
+ *   never grow it. `Boundary` remains the Rust build gate for
  *   Element plane/owner, forbidden files, forbidden Cargo/npm dependencies and facades.
  */
 

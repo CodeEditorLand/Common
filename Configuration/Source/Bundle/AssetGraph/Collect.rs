@@ -2,11 +2,13 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Root>, <Hash>) -> Result<Graph>`: walks `Root` in sorted order, adds
-//!   one node per regular file with its slash-normalised relative path, kind,
-//!   bare MIME type, embedded route and byte length, computes the SHA-256 only
-//!   when `Hash(relative)` is true, sorts by path and folds `Count`,
-//!   `TotalBytes` and the canonical metadata `Digest`.
+//! - `Fn(<Root>, <Hash>) -> Result<Graph>`: walks `Root` in sorted order through
+//!   the shared `Hosted::Scan::Files` walker (links not followed, walk errors
+//!   refused), adds one node per regular file with its slash-normalised relative
+//!   path, kind, bare MIME type, embedded route and byte length, computes the
+//!   SHA-256 only when `Hash(relative)` is true through the stamp-validated
+//!   `Hosted::Digest::File`/`Hosted::Scan::File::Digest` cache, sorts by path and
+//!   folds `Count`, `TotalBytes` and the canonical metadata `Digest`.
 //! - `From_Files(<Files>) -> Graph`: builds the graph from already-hashed
 //!   manifest rows (`Path`, `Kind`, `Bytes`, `SHA256`) without re-reading the
 //!   bytes; MIME and route are classified from the path.
@@ -15,8 +17,7 @@
 //!
 //! ## Limits
 //!
-//! - `Fn` follows `WalkDir` and includes only regular files (no symlinks,
-//!   directories or special files).
+//! - `Fn` skips symbolic links, directories and special files.
 //! - `From_Files` trusts the manifest rows' `Bytes`/`SHA256`; it does not
 //!   verify them against disk.
 
@@ -26,19 +27,25 @@ pub fn Fn(Root:&Path, Hash:fn(&str) -> bool) -> Result<Graph> {
 		bail!("asset graph root is not a directory: {}", Root.display());
 	}
 
+	let Options = Hosted::Scan::Options::Struct {
+		Extensions:&[],
+		Suffixes:&[],
+		Skip_Directories:&[],
+		Skip_Directory_Prefix:&[],
+		Skip_File:None,
+		Excluded:&[],
+		Root:None,
+		Max_Bytes:None,
+		Follow_Links:false,
+		Refuse_Errors:true,
+	};
+
+	let Files = Hosted::Scan::Files::Try(Root, &Options)
+		.map_err(|Cause| anyhow!("asset graph walk {}: {Cause}", Root.display()))?;
+
 	let mut Nodes:Vec<Node> = Vec::new();
 
-	for Each in walkdir::WalkDir::new(Root).sort_by_file_name() {
-		let Item = Each.map_err(|Cause| {
-			anyhow!("asset graph walk {}: {Cause}", Root.display())
-		})?;
-
-		if !Item.file_type().is_file() {
-			continue;
-		}
-
-		let Path = Item.path();
-
+	for Path in Files {
 		let Relative = Path.strip_prefix(Root).map_err(|Cause| {
 			anyhow!("asset graph relative {}: {Cause}", Path.display())
 		})?;
@@ -48,10 +55,9 @@ pub fn Fn(Root:&Path, Hash:fn(&str) -> bool) -> Result<Graph> {
 		let (Kind, MIME, Route) = super::Classify::Fn(&Relative);
 
 		let SHA256 = if Hash(&Relative) {
-			Some(
-				Hosted::Digest::File::Fn(Path)
-					.map_err(|Cause| anyhow!("asset graph digest {Cause}"))?,
-			)
+			Some(Hosted::Digest::File::Fn(&Path).map_err(|Cause| {
+				anyhow!("asset graph digest {Cause}")
+			})?)
 		} else {
 			None
 		};
@@ -65,8 +71,7 @@ pub fn Fn(Root:&Path, Hash:fn(&str) -> bool) -> Result<Graph> {
 
 			Route:Route.to_string(),
 
-			Bytes:Item
-				.metadata()
+			Bytes:std::fs::metadata(&Path)
 				.map_err(|Cause| {
 					anyhow!("asset graph metadata {}: {Cause}", Path.display())
 				})?
@@ -78,61 +83,3 @@ pub fn Fn(Root:&Path, Hash:fn(&str) -> bool) -> Result<Graph> {
 
 	Ok(Graph::Assemble(Nodes))
 }
-
-/// Build the graph from already-hashed manifest rows without re-reading bytes.
-pub fn From_Files(Files:&[File]) -> Graph {
-	Graph::Assemble(
-		Files
-			.iter()
-			.map(|Each| {
-				let (_, MIME, Route) = super::Classify::Fn(&Each.Path);
-
-				Node {
-					Path:Each.Path.clone(),
-
-					Kind:Each.Kind.clone(),
-
-					MIME:MIME.to_string(),
-
-					Route:Route.to_string(),
-
-					Bytes:Each.Bytes,
-
-					SHA256:Some(Each.SHA256.clone()),
-				}
-			})
-			.collect(),
-	)
-}
-
-impl Graph {
-	/// Fold sorted nodes into a graph with its count, byte total and digest.
-	fn Assemble(mut Nodes:Vec<Node>) -> Self {
-		Nodes.sort_by(|Left, Right| Left.Path.cmp(&Right.Path));
-
-		let Count = Nodes.len();
-
-		let TotalBytes = Nodes.iter().map(|Node| Node.Bytes).sum();
-
-		let Digest = super::Digest::Fn(&Nodes);
-
-		Self {
-			Schema:super::Model::SCHEMA.to_string(),
-
-			Digest,
-
-			Nodes,
-
-			Count,
-
-			TotalBytes,
-		}
-	}
-}
-
-use std::path::Path;
-
-use anyhow::{Result, anyhow, bail};
-
-use super::Model::{Graph, Node};
-use crate::Bundle::Manifest::Model::File::Struct as File;

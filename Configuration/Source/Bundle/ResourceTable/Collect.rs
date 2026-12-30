@@ -326,16 +326,17 @@ pub fn Frontend_Sources(Base:&Path) -> Vec<(PathBuf, String)> {
 
 	// `Static` is assembled from the Rest tree below; the Astro output's other
 	// entries are the page shell.
-	if let Ok(Entries) = std::fs::read_dir(&Sky) {
-		for Entry in Entries.flatten() {
-			let Name = Entry.file_name().to_string_lossy().into_owned();
+	for Entry in Hosted::Walk::Entries::Fn(&Sky) {
+		let Name = Entry
+			.file_name()
+			.map(|Each| Each.to_string_lossy().into_owned())
+			.unwrap_or_default();
 
-			if Name == "Static" {
-				continue;
-			}
-
-			Out.push((Entry.path(), Name));
+		if Name == "Static" {
+			continue;
 		}
+
+		Out.push((Entry, Name));
 	}
 
 	for Root in FRONTEND_ROOTS {
