@@ -13,7 +13,7 @@ pub(crate) fn Fn(
 
 	Aliases:&[(&str, &str)],
 ) -> Outcome {
-	match std::fs::read_to_string(Mirror) {
+	match Hosted::Scan::File::Text(Mirror) {
 		Ok(Source) => super::AliasedSource::Fn(&Source, Expected, Aliases),
 
 		Err(Error) => {
