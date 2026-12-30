@@ -51,3 +51,28 @@ pub const ProductExtensionsGalleryResourceURLTemplate:&str = "https://open-vsx.o
 
 /// ProductExtensionsGalleryTrustedSignerSHA256 projected from Element/Sky/Public/product.json.
 pub const ProductExtensionsGalleryTrustedSignerSHA256:&[&str] = &[];
+
+/// One product identity field: the product.json key, the `Product*`
+/// environment override key, and the generated identity value.
+pub struct IdentityField {
+	pub Key:&'static str,
+
+	pub Override:&'static str,
+
+	pub Value:Option<&'static str>,
+}
+
+/// Every product identity field projected from Element/Sky/Public/product.json.
+pub const Identity_Fields:&[IdentityField] = &[
+	IdentityField { Key:"applicationName", Override:"ProductApplicationName", Value:Some(ProductApplicationName) },
+	IdentityField { Key:"commit", Override:"ProductCommit", Value:Some(super::BuildInfo::Commit) },
+	IdentityField { Key:"dataFolderName", Override:"ProductDataFolderName", Value:Some(ProductDataFolderName) },
+	IdentityField { Key:"embedderIdentifier", Override:"ProductEmbedderIdentifier", Value:Some(ProductEmbedderIdentifier) },
+	IdentityField { Key:"nameLong", Override:"ProductNameLong", Value:Some(ProductNameLong) },
+	IdentityField { Key:"nameShort", Override:"ProductNameShort", Value:Some(super::BuildInfo::Product) },
+	IdentityField { Key:"quality", Override:"ProductQuality", Value:Some(super::BuildInfo::Channel) },
+	IdentityField { Key:"serverApplicationName", Override:"ProductServerApplicationName", Value:Some(ProductServerApplicationName) },
+	IdentityField { Key:"sharedDataFolderName", Override:"ProductDataFolderName", Value:Some(".fiddee") },
+	IdentityField { Key:"urlProtocol", Override:"ProductURLProtocol", Value:Some(ProductURLProtocol) },
+	IdentityField { Key:"version", Override:"ProductVersion", Value:Some(super::BuildInfo::Version) },
+];

@@ -1,4 +1,4 @@
-use super::{Conform, Describe, Operation, Plan, Project, Report};
+use super::{Conform, Describe, Graph, Operation, Plan, Project, Report};
 use super::super::{Pattern, Runtime, State, SurfaceDescriptor, SurfaceKind};
 
 fn Gap_Row(Kind: SurfaceKind, Shape: &str, Member: &str, Owner: &str) -> SurfaceDescriptor {
@@ -352,3 +352,156 @@ fn Project_Filters_By_Selector_And_Sorts_By_Address() {
 	assert_eq!(Full.len(), 3);
 }
 
+
+#[test]
+fn Graph_Builds_Gap_Nodes_And_Typed_Relation_Edges() {
+	let mut Closed = Gap_Row(SurfaceKind::MainThreadProtocol, "MainThreadThing", "doIt", "Mountain");
+
+	Closed.State = State::Lifecycle::Enum::Verified;
+
+	Closed.Implementation = State::Implementation::Enum::Native;
+
+	Closed.Verification = State::Verification::Enum::Static;
+
+	Closed.Tests = "Surface::Closure::Test".to_string();
+
+	Closed.Certificate = "Land.Certificate/1".to_string();
+
+	let mut Disabled = Gap_Row(SurfaceKind::Provider, "language-provider", "register", "Mountain");
+
+	Disabled.Implementation = State::Implementation::Enum::Disabled;
+
+	let Open = Gap_Row(SurfaceKind::Provider, "language-provider", "resolve", "Mountain");
+
+	let mut Rows = vec![Closed, Disabled, Open];
+
+	for Row in &mut Rows {
+		Row.Tier = "Mountain".to_string();
+
+		Row.Capability = "TierMainThread".to_string();
+	}
+
+	let Closure = Graph::Build(&Rows).expect("build closure graph");
+
+	assert_eq!(Closure.Surface.len(), 3);
+
+	assert_eq!(Closure.Gaps.len(), 1);
+
+	assert_eq!(Closure.Gaps[0].Row.Kind, Plan::GapKind::Unowned);
+
+	assert_eq!(Closure.Gaps[0].Row.Steps.len(), 5);
+
+	assert_eq!(Closure.Owns.len(), 3);
+
+	assert_eq!(Closure.Encodes.len(), 3);
+
+	assert_eq!(Closure.Routes.len(), 3);
+
+	assert_eq!(Closure.Guards.len(), 3);
+
+	assert_eq!(Closure.Verifies.len(), 6);
+
+	assert_eq!(Closure.Implements.len(), 3);
+
+	assert_eq!(Closure.Projects.len(), 3);
+
+	assert_eq!(Closure.Derives.len(), 3);
+
+	assert_eq!(Closure.Profiles.len(), 6);
+
+	assert_eq!(Closure.Versions.len(), 3);
+
+	assert_eq!(Closure.Measures.len(), 6);
+
+	assert!(Graph::Verify(&Closure).is_ok());
+
+	let Measured = Graph::Evaluate(&Closure).expect("evaluate closure graph");
+
+	assert_eq!(Measured.Nodes, 4);
+
+	assert_eq!(Measured.Edges, 43);
+
+	assert_eq!(Measured.By_Kind.get("SurfaceBoundary").copied(), Some(3));
+
+	assert_eq!(Measured.By_Kind.get("State").copied(), Some(1));
+
+	assert_eq!(Measured.By_Relation.get("Owns").copied(), Some(3));
+
+	assert_eq!(Measured.By_Relation.get("Implements").copied(), Some(4));
+
+	assert_eq!(Measured.By_Relation.get("Verifies").copied(), Some(6));
+
+	assert_eq!(Measured.By_Relation.get("Profiles").copied(), Some(6));
+
+	assert_eq!(Measured.By_Relation.get("Measures").copied(), Some(6));
+
+	assert!(Graph::Describe(&Closure).contains("gaps=1"));
+}
+
+#[test]
+fn Graph_Refuses_Hand_Defined_Source_And_Missing_Edge_Source() {
+	let mut Row = Gap_Row(SurfaceKind::MainThreadProtocol, "MainThreadThing", "doIt", "Mountain");
+
+	Row.Source = "Hand".to_string();
+
+	assert!(Graph::Build(&[Row]).is_err());
+
+	let Good = Gap_Row(SurfaceKind::MainThreadProtocol, "MainThreadThing", "doIt", "Mountain");
+
+	let mut Closure = Graph::Build(&[Good]).expect("build closure graph");
+
+	Closure.Owns[0].From = "Missing".to_string();
+
+	assert!(Graph::Validate(&Closure).is_err());
+
+	assert!(Graph::Evaluate(&Closure).is_err());
+
+	let Empty = Gap_Row(SurfaceKind::MainThreadProtocol, "MainThreadThing", "doIt", "Mountain");
+
+	let mut Without_Steps = Graph::Build(&[Empty]).expect("build closure graph");
+
+	Without_Steps.Gaps[0].Row.Steps.clear();
+
+	assert!(Graph::Validate(&Without_Steps).is_err());
+}
+
+#[test]
+fn Graph_Compose_Concatenates_Typed_Graphs() {
+	let Left = Graph::Build(&[Gap_Row(SurfaceKind::MainThreadProtocol, "MainThreadAlpha", "a", "Mountain")])
+		.expect("left graph");
+
+	let Right = Graph::Build(&[Gap_Row(SurfaceKind::MainThreadProtocol, "MainThreadZeta", "b", "Mountain")])
+		.expect("right graph");
+
+	let Joined = Graph::Compose(&Left, &Right);
+
+	assert_eq!(Joined.Surface.len(), 2);
+
+	assert_eq!(Joined.Gaps.len(), 2);
+
+	assert_eq!(Joined.Owns.len(), 2);
+
+	assert!(Graph::Verify(&Joined).is_ok());
+}
+
+#[test]
+fn Conform_Coverage_Requires_Exactly_One_Row_Per_Boundary_Member() {
+	let Row = Gap_Row(SurfaceKind::MainThreadProtocol, "MainThreadThing", "doIt", "Mountain");
+
+	let Required = [(SurfaceKind::MainThreadProtocol, "MainThreadThing", "doIt")];
+
+	assert!(Conform::Coverage(&[Row.clone()], &Required).is_ok());
+
+	// Unrepresented boundary member fails closed.
+	assert!(Conform::Coverage(&[], &Required).is_err());
+
+	// Duplicate representation fails closed.
+	let Duplicate = Gap_Row(SurfaceKind::MainThreadProtocol, "MainThreadThing", "doIt", "Mountain");
+
+	assert!(Conform::Coverage(&[Row.clone(), Duplicate], &Required).is_err());
+
+	// A different member does not satisfy the required boundary member.
+	let Other = Gap_Row(SurfaceKind::MainThreadProtocol, "MainThreadOther", "other", "Mountain");
+
+	assert!(Conform::Coverage(&[Other], &Required).is_err());
+}

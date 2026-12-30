@@ -149,7 +149,6 @@ pub use Runtime::{
 	Error,
 	Export,
 	Home,
-	Surface,
 	Utility,
 };
 pub use Domain::{

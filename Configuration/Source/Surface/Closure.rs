@@ -41,6 +41,8 @@ pub mod Conform;
 
 pub mod Describe;
 
+pub mod Graph;
+
 pub mod Operation;
 
 pub mod Plan;

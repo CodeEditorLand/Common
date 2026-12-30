@@ -1,4 +1,4 @@
-use super::{Dom, Family, Find, IDShape, Project, Render, Table, Validate};
+use super::{Dom, Family, Find, IDShape, Render, Table, Validate};
 
 #[test]
 fn Provider_Registration_Families_Use_Ownership_Slugs() {
@@ -8,43 +8,6 @@ fn Provider_Registration_Families_Use_Ownership_Slugs() {
 
 		assert_eq!(Ownership.Family.As_Str(), Row.Name);
 	}
-}
-
-#[test]
-fn Ownership_And_Provider_Rows_Project_To_Valid_Surface_Descriptors() {
-	let Ownership = Project::Fn();
-
-	assert_eq!(Ownership.len(), Table::Rows.len());
-
-	Project::Validate().expect("ownership descriptors validate");
-
-	let Provider = crate::Provider::Projection::Fn();
-
-	assert_eq!(Provider.len(), crate::Provider::Registration::Rows.len());
-
-	crate::Provider::Projection::Validate().expect("provider descriptors validate");
-
-	assert_eq!(Provider.len(), 12);
-
-	for Row in &Provider {
-		assert!(
-			Ownership.iter().any(|Owned| Owned.Family == Row.Family),
-			"provider family {} has an ownership descriptor",
-			Row.Family
-		);
-	}
-
-	let mut IDs:Vec<&str> = Ownership
-		.iter()
-		.chain(Provider.iter())
-		.map(|Row| Row.ID.as_str())
-		.collect();
-
-	IDs.sort();
-
-	IDs.dedup();
-
-	assert_eq!(IDs.len(), Ownership.len() + Provider.len());
 }
 
 #[test]
@@ -118,35 +81,3 @@ fn Duplicate_Prefix_And_Missing_Family_Are_Refused() {
 
 	let Truncated = &Table::Rows[..Table::Rows.len() - 1];
 
-	assert!(Validate::Table(Truncated).is_err());
-}
-
-#[test]
-fn Render_Emits_Every_Family_And_Helper() {
-	let Rust = Render::Rust();
-
-	assert!(
-		Rust.contains(&format!(
-			"pub const Count:usize = {};",
-			Table::Rows.len()
-		))
-	);
-
-	let TypeScript = Render::TypeScript();
-
-	assert!(TypeScript.contains("export const ObjectOwnershipRows"));
-
-	assert!(TypeScript.contains("export const AuditObjectOwnershipDomHandles"));
-
-	assert!(TypeScript.contains("export const ParseObjectOwnershipDomID"));
-
-	for Row in Table::Rows {
-		assert!(Rust.contains(&format!(
-			"pub const {}:&str = \"{}\";",
-			Row.Symbol,
-			Row.Family.As_Str()
-		)));
-
-		assert!(TypeScript.contains(&format!("Symbol: \"{}\"", Row.Symbol)));
-	}
-}

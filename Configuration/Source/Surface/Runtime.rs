@@ -338,3 +338,5 @@ impl<P:CommunicationPattern> Bridge<P> {
 	/// Closes the bridge scope.
 	pub fn Close(&self) { self.Inner.Close(); }
 }
+
+use super::Pattern::{CommunicationPattern, SurfacePattern};

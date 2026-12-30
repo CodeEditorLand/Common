@@ -29,22 +29,33 @@
 //! - Renderer-attached ownership: the stock workbench
 //!   `MainThreadAuthentication` and `IAuthenticationService` own provider
 //!   registration and session lifecycle; Mountain's `AuthenticationProvider`
-//!   is the fallback used when the renderer cannot reply, and the four legacy
-//!   `auth:*` provider-relay wires forward to Cocoon (which has no `auth:*`
-//!   route) until a follow-up task serves them natively or retires them.
+//!   is the fallback used when the renderer cannot reply. The four `auth:*`
+//!   provider-relay wires (`auth:getSessions`, `auth:createSession`,
+//!   `auth:removeSession`, `auth:validateToken`) are served natively by
+//!   Mountain through this trait (`Authentication::Wire`); no auth wire is
+//!   forwarded to Cocoon (Cocoon has no `auth:*` route).
 //! - Built-in providers: only the shipped built-ins register providers;
 //!   `github-authentication` ships (GitHub device-code/PAT flow for the
-//!   `fiddee` URI scheme), while `microsoft-authentication` is withheld by the
-//!   typed Rest `Exclude::BuiltIn` decision (blocked on its Azure MSAL closure)
-//!   and `copilot` is withheld (proprietary bundled build; no
-//!   `defaultChatAgent`), so Microsoft account sign-in is absent rather than
-//!   advertised.
+//!   `fiddee` URI scheme) and `microsoft-authentication` ships with its
+//!   pinned Azure MSAL closure (`@azure/ms-rest-azure-env@2.0.0`,
+//!   `@azure/msal-node@5.4.3`, `@azure/msal-node-extensions@5.3.2`,
+//!   `@azure/msal-node-runtime@0.20.1`, the upstream no-op keytar mock and the
+//!   installed `@vscode/extension-telemetry@0.9.9` /
+//!   `vscode-tas-client@0.3.3` closure) and registers the `microsoft` and
+//!   `microsoft-sovereign-cloud` authentication providers with the
+//!   `microsoft-authentication.implementation` setting (`msal` or
+//!   `msal-no-broker`). `copilot` stays withheld (proprietary bundled build;
+//!   no `defaultChatAgent`), so no Copilot chat extension is advertised.
 //! - Does not own the OAuth flow, token refresh or credential storage: the
 //!   extension host and the host's secret storage own them. The browser
-//!   workbench currently stores secrets (and therefore authentication
-//!   sessions) in `LocalStorageSecretStorageProvider` with `TransparentCrypto`
-//!   in the webview storage rather than Mountain's OS keyring; a follow-up
-//!   task owns a native keyring-backed secret storage provider.
+//!   workbench receives the native keyring-backed `ISecretStorageProvider`
+//!   through the workbench construction options (`secretStorageProvider`,
+//!   installed by `Sky::Bridge::Function::InstallSecretStorageProvider` and
+//!   rewritten by `Rest::Rewrite::Resource::SecretStorage`), so
+//!   `BrowserSecretStorageService` delegates get/set/delete/keys to Mountain's
+//!   `secrets:workbench` channel and `Common::Secret::Provider::Trait`
+//!   (workbench secret namespace); authentication sessions persist across
+//!   restart in the OS keyring and `onDidChangeSecret` fires on set/delete.
 //! - Does not deliver event payloads itself: `OnDidChangeSessions` records a
 //!   listener handle (Mountain records it in the reserved
 //!   `SubscriptionProvider` registry, which is bookkeeping only) and

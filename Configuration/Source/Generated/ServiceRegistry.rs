@@ -296,6 +296,8 @@ pub enum ServiceIdentifier {
 	UndoRedo,
 	/// `observableValue` from the services manifest.
 	ObservableValueAlias,
+	/// `WorkingCopy` from the services manifest.
+	WorkingCopy,
 }
 
 /// Every generated identifier in manifest order.
@@ -435,6 +437,7 @@ const IDENTIFIERS:&[ServiceIdentifier] = &[
 	ServiceIdentifier::Title,
 	ServiceIdentifier::UndoRedo,
 	ServiceIdentifier::ObservableValueAlias,
+	ServiceIdentifier::WorkingCopy,
 ];
 
 impl ServiceIdentifier {
@@ -836,6 +839,10 @@ const STRINGS:&[&'static str] = &[
 	"IUndoRedoService",
 	"vs/platform/undoRedo/common/undoRedo.ts",
 	"observableValue",
+	"WorkingCopy",
+	"workingCopyService",
+	"IWorkingCopyService",
+	"vs/workbench/services/workingCopy/common/workingCopyService.ts",
 ];
 
 /// Packed column KEY in row order.
@@ -848,7 +855,7 @@ const KEY:&[u16] = &[
 	210, 214, 215, 219, 220, 223, 224, 227, 230, 231, 234, 237, 240, 243, 247, 250,
 	254, 258, 262, 266, 270, 274, 278, 282, 283, 286, 287, 291, 295, 298, 301, 305,
 	309, 313, 314, 317, 318, 322, 326, 327, 331, 333, 334, 338, 339, 342, 343, 344,
-	345, 346, 347, 348, 349, 353, 357,
+	345, 346, 347, 348, 349, 353, 357, 358,
 ];
 
 /// Packed column SERVICE_ID in row order.
@@ -861,7 +868,7 @@ const SERVICE_ID:&[u16] = &[
 	211, 211, 216, 216, 221, 221, 225, 228, 228, 232, 235, 238, 241, 244, 248, 251,
 	255, 259, 263, 267, 271, 275, 279, 279, 284, 284, 288, 292, 296, 299, 302, 306,
 	310, 299, 315, 49, 319, 323, 323, 328, 332, 49, 335, 335, 340, 340, 49, 49,
-	49, 49, 49, 49, 350, 354, 49,
+	49, 49, 49, 49, 350, 354, 49, 359,
 ];
 
 /// Packed column SYMBOL in row order.
@@ -874,7 +881,7 @@ const SYMBOL:&[u16] = &[
 	212, 212, 217, 217, 221, 221, 49, 49, 49, 49, 235, 49, 49, 245, 49, 252,
 	256, 260, 264, 268, 272, 276, 280, 280, 285, 285, 289, 293, 49, 300, 303, 307,
 	311, 300, 315, 49, 320, 324, 324, 329, 49, 49, 336, 336, 341, 341, 49, 49,
-	49, 49, 49, 49, 351, 355, 49,
+	49, 49, 49, 49, 351, 355, 49, 360,
 ];
 
 /// Packed column MODULE in row order.
@@ -887,7 +894,7 @@ const MODULE:&[u16] = &[
 	213, 213, 218, 218, 222, 222, 226, 229, 229, 233, 236, 239, 242, 246, 249, 253,
 	257, 261, 265, 269, 273, 277, 281, 281, 281, 281, 290, 294, 297, 66, 304, 308,
 	312, 66, 316, 49, 321, 325, 325, 330, 330, 49, 337, 337, 325, 325, 49, 49,
-	49, 49, 49, 49, 352, 356, 49,
+	49, 49, 49, 49, 352, 356, 49, 361,
 ];
 
 /// Packed column ORDER in row order.
@@ -900,21 +907,21 @@ const ORDER:&[u16] = &[
 	54, 55, 56, 57, 20, 16, 98, 73, 72, 5, 8, 9, 6, 7, 12, 13,
 	10, 11, 130, 131, 62, 63, 64, 65, 60, 61, 67, 68, 93, 132, 88, 23,
 	14, 15, 50, 24, 90, 133, 91, 109, 113, 21, 22, 78, 76, 79, 77, 92,
-	94, 48, 95, 51, 134, 69, 52,
+	135, 94, 48, 95, 51, 134, 69, 52,
 ];
 
-const fn Build_Registry() -> [Entry; 135] {
-	let mut Rows:[Entry; 135] = [Entry {
+const fn Build_Registry() -> [Entry; 136] {
+	let mut Rows:[Entry; 136] = [Entry {
 		Key:"",
 		Identifier:ServiceIdentifier::Notification,
 		ServiceID:"",
 		Symbol:"",
 		Module:"",
-	}; 135];
+	}; 136];
 
 	let mut Index = 0usize;
 
-	while Index < 135 {
+	while Index < 136 {
 		Rows[Index] = Entry {
 			Key:Text(STRINGS, KEY, Index),
 			Identifier:IDENTIFIERS[Index],

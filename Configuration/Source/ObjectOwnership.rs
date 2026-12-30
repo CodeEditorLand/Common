@@ -53,9 +53,6 @@ pub mod IDShape;
 #[path = "ObjectOwnership/OwnerRole.rs"]
 pub mod OwnerRole;
 
-#[path = "ObjectOwnership/Project.rs"]
-pub mod Project;
-
 #[path = "ObjectOwnership/Registration.rs"]
 pub mod Registration;
 

@@ -444,6 +444,14 @@ DefineChannels! {
 
 	StorageLogStorage                             => "storage:logStorage",
 
+	// --- Secrets ---
+	// One workbench secret channel: `secrets:workbench` carries the
+	// get/set/delete/keys operations over the OS keyring owner
+	// (`Common::Secret::Provider::Trait`) scoped to the workbench secret
+	// namespace. The browser workbench `ISecretStorageProvider` and the
+	// route boot share this one wire.
+	SecretsWorkbench                              => "secrets:workbench",
+
 	// --- QuickInput (vscode.window.showQuickPick / showInputBox) ---
 	QuickInputShowInputBox                        => "quickInput:showInputBox",
 

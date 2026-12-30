@@ -102,6 +102,12 @@ export const ProductConfiguration = {
 			"workspaceEditUndoStops"
 		],
 		"vscode.mermaid-markdown-features": ["chatOutputRenderer", "chatParticipantPrivate"],
+		"vscode.microsoft-authentication": [
+			"authIssuers",
+			"authSessionExpiration",
+			"authenticationChallenges",
+			"nativeWindowHandle"
+		],
 		"ms-vscode.js-debug": [
 			"browser",
 			"portsAttributes",

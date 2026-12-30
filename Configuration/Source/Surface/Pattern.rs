@@ -141,6 +141,7 @@ pub trait CommunicationPattern:SurfacePattern {
 }
 
 /// Request/response pattern marker.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub struct RequestResponse;
 impl SurfacePattern for RequestResponse {
 	type Request = String;
@@ -157,6 +158,7 @@ impl SurfacePattern for RequestResponse {
 impl CommunicationPattern for RequestResponse { type Transport = String; }
 
 /// Notification pattern marker.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub struct Notification;
 impl SurfacePattern for Notification {
 	type Request = String;
@@ -173,6 +175,7 @@ impl SurfacePattern for Notification {
 impl CommunicationPattern for Notification { type Transport = String; }
 
 /// Event pattern marker.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub struct Event;
 impl SurfacePattern for Event {
 	type Request = ();
@@ -189,6 +192,7 @@ impl SurfacePattern for Event {
 impl CommunicationPattern for Event { type Transport = String; }
 
 /// Stream pattern marker.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub struct Stream;
 impl SurfacePattern for Stream {
 	type Request = String;
@@ -205,6 +209,7 @@ impl SurfacePattern for Stream {
 impl CommunicationPattern for Stream { type Transport = String; }
 
 /// Provider-registration pattern marker.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub struct ProviderRegistration;
 impl SurfacePattern for ProviderRegistration {
 	type Request = String;
@@ -221,6 +226,7 @@ impl SurfacePattern for ProviderRegistration {
 impl CommunicationPattern for ProviderRegistration { type Transport = String; }
 
 /// Object-handle pattern marker.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub struct ObjectHandle;
 impl SurfacePattern for ObjectHandle {
 	type Request = String;
@@ -237,6 +243,7 @@ impl SurfacePattern for ObjectHandle {
 impl CommunicationPattern for ObjectHandle { type Transport = String; }
 
 /// State-snapshot pattern marker.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub struct StateSnapshot;
 impl SurfacePattern for StateSnapshot {
 	type Request = String;
@@ -253,6 +260,7 @@ impl SurfacePattern for StateSnapshot {
 impl CommunicationPattern for StateSnapshot { type Transport = String; }
 
 /// Effect pattern marker.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub struct Effect;
 impl SurfacePattern for Effect {
 	type Request = String;
@@ -269,6 +277,7 @@ impl SurfacePattern for Effect {
 impl CommunicationPattern for Effect { type Transport = String; }
 
 /// Callback pattern marker.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub struct Callback;
 impl SurfacePattern for Callback {
 	type Request = String;
@@ -285,6 +294,7 @@ impl SurfacePattern for Callback {
 impl CommunicationPattern for Callback { type Transport = String; }
 
 /// Command pattern marker.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub struct Command;
 impl SurfacePattern for Command {
 	type Request = String;
@@ -301,6 +311,7 @@ impl SurfacePattern for Command {
 impl CommunicationPattern for Command { type Transport = String; }
 
 /// Webview-message pattern marker.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub struct WebviewMessage;
 impl SurfacePattern for WebviewMessage {
 	type Request = String;
@@ -317,6 +328,7 @@ impl SurfacePattern for WebviewMessage {
 impl CommunicationPattern for WebviewMessage { type Transport = String; }
 
 /// External-protocol pattern marker.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub struct ExternalProtocol;
 impl SurfacePattern for ExternalProtocol {
 	type Request = String;
@@ -333,6 +345,7 @@ impl SurfacePattern for ExternalProtocol {
 impl CommunicationPattern for ExternalProtocol { type Transport = String; }
 
 /// Compile-time derivation pattern marker.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub struct Derivation;
 impl SurfacePattern for Derivation {
 	type Request = String;
@@ -349,6 +362,7 @@ impl SurfacePattern for Derivation {
 impl CommunicationPattern for Derivation { type Transport = (); }
 
 /// Stock local-only pattern marker (no transport).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub struct LocalOnly;
 impl SurfacePattern for LocalOnly {
 	type Request = String;

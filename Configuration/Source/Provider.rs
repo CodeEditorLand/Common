@@ -16,6 +16,3 @@
 
 #[path = "Provider/Registration.rs"]
 pub mod Registration;
-
-#[path = "Provider/Projection.rs"]
-pub mod Projection;

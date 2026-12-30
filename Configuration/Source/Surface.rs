@@ -30,6 +30,12 @@
 //!   `Verify`/`Project`; `Bridge<P>` is its communication specialization.
 //! - `Validate` owns the row, uniqueness and coverage checks the validator
 //!   and gate call; no parallel descriptor table exists.
+//! - `Closure` owns the reusable gap-closure operations over the same row:
+//!   `Describe::Row::<P>`, `Plan::{Classify, Steps, Of, Collect}`, `Conform::{
+//!   Descriptor, Rows, Coverage}`, `Operation::{Describe, Validate, Route,
+//!   Execute, Verify, Project}`, `Report::Struct::Of`, `Project::{Selector,
+//!   Rows, Surface}` and `Graph::{Build, Validate, Verify, Measure, Evaluate,
+//!   Compose, Describe}` over the universal contract graph.
 //!
 //! ## Limits
 //!
@@ -41,7 +47,15 @@
 //!   emits the typed Rust/TS projections and `Store::Derived::SurfaceDescriptor`
 //!   rows.
 
+pub mod Closure;
+
 pub mod Descriptor;
+
+/// The universal typed contract/relation graph: Node<K: Kind>/Contract<K>,
+/// Edge<R: Relation>, closed NodeKind/RelationKind families, Graph<K, R> with
+/// Describe/Validate/Transform/Verify/Measure/Compose and Evaluate; Surface<P>,
+/// Bridge<P> and Descriptor::Struct are specializations of it.
+pub mod Graph;
 
 pub mod Kind;
 
@@ -67,4 +81,5 @@ pub use Measurement::Struct as SurfaceMeasurement;
 pub use Pattern::Enum as SurfacePatternKind;
 pub use Pattern::{CommunicationPattern, SurfacePattern};
 pub use Runtime::{Bridge, Surface, Surface as SurfaceContract};
+pub use crate::Runtime::Surface::{Identity, Path};
 pub use State::{Implementation, Lifecycle, Verification};

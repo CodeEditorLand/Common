@@ -2,9 +2,11 @@
 //!
 //! ## Contract
 //!
-//! - `Is_Derived_Source` accepts only an upstream fact table (`Target/Knowledge.redb#...`)
-//!   or a shared derivation owner id (`Store::Derived::`, `Upstream.`, `Derived.`,
-//!   `Maintain.`, `Rest.`); a hand-defined source is refused.
+//! - `Is_Derived_Source` accepts only a producer grammar: an upstream fact table
+//!   (`Target/Knowledge.redb#...`), a derived/upstream row table (`Store::...`,
+//!   `Upstream.`, `Derived.`), a shared owner producer id (`Maintain.`, `Rest.`,
+//!   `Common::...`) or a generated artifact path (`Element/...`); a hand-defined
+//!   label (`Hand`, `Manual`, `Authored`, `Test`, `None`, ...) is refused.
 //! - `Descriptor(Row)` runs the core `Surface::Validate::Descriptor`, then requires
 //!   an upstream-derived `Source`, concrete `Tests`/`Certificate` anchors (never
 //!   empty, `None` or `Pending` on a `Verified` row), explicit disable decisions
@@ -21,18 +23,12 @@
 //! - Policy and provenance grammar only; it does not read facts, files or the
 //!   store.
 
-/// Source prefixes that prove a descriptor row is upstream-derived or derived by
-/// a shared owner rather than hand-defined.
-pub const Derived_Source_Prefixes: &[&str] = &[
-	"Target/Knowledge.redb#",
-	"Store::Derived::",
-	"Upstream.",
-	"Derived.",
-	"Maintain.",
-	"Rest.",
-];
-
-/// Whether `Source` names an upstream fact table or a shared derivation producer.
+/// Whether `Source` names an upstream fact table, a derived/upstream row table or
+/// a shared owner producer rather than a hand-written label.
+///
+/// The check is structural: a bare hand label (`Hand`, `Manual`, `Authored`,
+/// `Test`, `None`, ...) has no producer path, owner namespace or derived table
+/// prefix, so it is refused without a maintained deny list.
 pub fn Is_Derived_Source(Source: &str) -> bool {
 	let Text = Source.trim();
 
@@ -40,9 +36,15 @@ pub fn Is_Derived_Source(Source: &str) -> bool {
 		return false;
 	}
 
-	Derived_Source_Prefixes
-		.iter()
-		.any(|Prefix| Text.starts_with(Prefix))
+	Text.starts_with("Target/Knowledge.redb#")
+		|| Text.starts_with("Store::")
+		|| Text.starts_with("Upstream.")
+		|| Text.starts_with("Derived.")
+		|| Text.starts_with("Maintain.")
+		|| Text.starts_with("Rest.")
+		|| Text.starts_with("Common::")
+		|| Text.starts_with("Element/")
+		|| Text.contains("::")
 }
 
 /// Conformance of one descriptor row: core validation, upstream-derived source,
@@ -59,7 +61,7 @@ pub fn Descriptor(Row: &SurfaceDescriptor) -> Result<(), String> {
 	}
 
 	for (Name, Value) in [("Tests", &Row.Tests), ("Certificate", &Row.Certificate)] {
-		if Value.trim().is_empty() || Value == "None" {
+		if Value.trim().is_empty() || Value.as_str() == "None" {
 			return Err(format!(
 				"surface-closure `{}`: {Name} must name a concrete anchor",
 				Row.ID

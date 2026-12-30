@@ -399,7 +399,7 @@ constructor.
 | Namespace   | Module                             | Contract traits                                                                                                       | Domain                             |
 | ----------- | ---------------------------------- | --------------------------------------------------------------------------------------------------------------------- | ---------------------------------- |
 | `Contract`  | `Authentication`                   | `Authentication::Trait`                                                                                               | Authentication providers/sessions  |
-| `Contract`  | `Chat`                             | `Chat::Trait`                                                                                                         | Chat participants and sessions     |
+| `Contract`  | `Chat`                             | DTO-only (SurfaceDescriptor: `VSCodeDTSSurface` + `MainThreadProtocol`)                                               | Chat wire DTOs (stock-owned; no model backend) |
 | `Contract`  | `Command`                          | `Command::Executor::Trait`                                                                                            | Command registration/execution     |
 | `Contract`  | `Comments`                         | `Comments::Trait`                                                                                                     | Comment controllers and threads    |
 | `Contract`  | `Configuration`                    | `Configuration::Provider::Trait`, `Configuration::Inspector::Trait`                                                   | Settings                           |
@@ -413,7 +413,7 @@ constructor.
 | `Workbench` | `IPC`                              | `IPC::Provider::Trait`                                                                                                | Sidecar communication              |
 | `Workbench` | `Keybinding`                       | `Keybinding::Trait`                                                                                                   | Keybinding resolution              |
 | `Workbench` | `LanguageFeature`                  | `LanguageFeature::Registry::Trait`                                                                                    | Language intelligence              |
-| `Workbench` | `LanguageModel`                    | `LanguageModel::Trait`                                                                                                | Language models, tools and MCP     |
+| `Workbench` | `LanguageModel`                    | DTO-only (SurfaceDescriptor: `VSCodeDTSSurface` + `MainThreadProtocol`)                                               | LM wire DTOs (stock-owned; no model backend) |
 | `Workbench` | `Localization`                     | `Localization::Trait`                                                                                                 | Localization bundles               |
 | `Workbench` | `Notebook`                         | `Notebook::Trait`                                                                                                     | Notebook documents                 |
 | `Workbench` | `Output`                           | `Output::Manager::Trait`                                                                                              | Output channels                    |
