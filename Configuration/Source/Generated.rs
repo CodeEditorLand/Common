@@ -32,7 +32,7 @@
 //!   the shared helper module under
 //!   `Element/Common/TypeScript/Generated/ValueConverters/`.
 //! - `IdentifierVocabulary`: the folded compile-time `LanguageID` enum, the
-//!   typed `Vocabulary` enum and the re-exported `Entry`/`View` BTreeMap read
+//!   typed `Vocabulary` enum and the re-exported `Entry`/`View` BBTreeMap read
 //!   model over the store-backed VS Code identifier rows in
 //!   `Target/Knowledge.redb`, projected by `Maintain Codegen Identity`.
 //! - `ContextKey`: the shared sorted catalog of the 1,281 context keys declared

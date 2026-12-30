@@ -4,7 +4,6 @@
 /// trip through the encoder, not break the body.
 #[test]
 fn Fn() {
-
 	let Span =
 		Row::Fn("name\"with\\quotes\nline", &[("key\"x", "value\nline")]);
 

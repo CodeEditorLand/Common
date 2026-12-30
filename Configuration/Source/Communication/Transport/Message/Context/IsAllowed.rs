@@ -1,7 +1,6 @@
 //! # Transport::Context::IsAllowed: Struct method
 
 impl Struct {
-
 	/// Checks if a transport type is allowed by constraints.
 	pub fn IsAllowed(&self, TransportKind:Type::Enum) -> bool {
 		if self.ConstraintsInfo.ForbiddenTransports.contains(&TransportKind) {
@@ -16,11 +15,8 @@ impl Struct {
 	}
 }
 
-use std::collections::HashSet;
-
 use crate::Transport::{
 	Environment::{Constraints, Info, Requirement},
 	Type,
 };
-
 use super::Struct;

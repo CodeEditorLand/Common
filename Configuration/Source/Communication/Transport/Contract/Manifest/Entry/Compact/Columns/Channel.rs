@@ -5,7 +5,6 @@
 /// declaration order.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Struct {
-
 	/// The shared string pool; index 0 is the empty string and marks an absent
 	/// optional reference or handler.
 	pub Strings:&'static [&'static str],

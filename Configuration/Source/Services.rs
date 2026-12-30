@@ -12,33 +12,19 @@ pub mod Quality;
 pub mod Project;
 
 pub use Project::{
-
 	SourceControlManagement,
-
 	Storage,
-
 	Synchronization,
-
 	Tasks,
-
 	Workspace,
 };
-
 pub use Quality::Testing;
-
 pub use Surface::{
-
 	StatusBar,
-
 	Terminal,
-
 	TreeView,
-
 	URIHandler,
-
 	UserInterface,
-
 	Webview,
-
 	Window,
 };

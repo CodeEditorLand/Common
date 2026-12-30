@@ -1,7 +1,6 @@
 //! # Transport::Config::Default: Struct implementation
 
 impl Default for Struct {
-
 	fn default() -> Self {
 		Self {
 			AllowedTransports:Vec::new(),
@@ -28,15 +27,15 @@ impl Default for Struct {
 
 			RetryMaximumDelay:Duration::from_secs(10),
 
-			TransportConfigurations:HashMap::new(),
+			TransportConfigurations:BBTreeMap::new(),
 		}
 	}
 }
 
-use std::{collections::HashMap, time::Duration};
+use std::time::Duration;
 
+use bbtree::unsync::BBTreeMap;
 use serde::{Deserialize, Serialize};
 
 use crate::Transport::Type;
-
 use super::super::Struct;

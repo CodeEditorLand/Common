@@ -26,7 +26,6 @@
 #[derive(Serialize, Deserialize, Debug, Clone, Default)]
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
-
 	/// The value from the default configuration.
 	pub DefaultValue:Option<Value>,
 
@@ -86,5 +85,4 @@ pub struct Struct {
 }
 
 use serde::{Deserialize, Serialize};
-
 use serde_json::Value;

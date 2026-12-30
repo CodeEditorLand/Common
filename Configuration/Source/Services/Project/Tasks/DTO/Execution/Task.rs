@@ -4,7 +4,6 @@
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
-
 	/// The task's definition, opaque because its shape depends on the task
 	/// type.
 	pub Definition:Value,
@@ -39,5 +38,4 @@ pub struct Struct {
 }
 
 use serde::{Deserialize, Serialize};
-
 use serde_json::Value;

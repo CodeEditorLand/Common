@@ -52,7 +52,6 @@ pub mod DTO;
 /// and session-provider registration.
 #[async_trait]
 pub trait Trait: Environment::Trait + Send + Sync {
-
 	/// Registers a chat participant.
 	async fn RegisterChatParticipant(
 		&self,
@@ -626,7 +625,6 @@ pub trait Trait: Environment::Trait + Send + Sync {
 }
 
 use async_trait::async_trait;
-
 use serde_json::Value;
 
 use crate::{Environment, Error::Common};

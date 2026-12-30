@@ -41,7 +41,6 @@ const NoEnumValues:&[&str] = &[];
 /// The 21 upstream shell families.
 pub const ShellRows:&[super::Shell::Row] = &[
 	super::Shell::Row {
-
 		ID:"sh",
 
 		Symbol:"Sh",
@@ -72,9 +71,7 @@ pub const ShellRows:&[super::Shell::Row] = &[
 
 		Upstream:"vs/platform/terminal/common/terminal.ts:144-152 (PosixShellType.Sh); vs/workbench/api/common/extHostTypes.ts:861-876 (TerminalShellType.Sh)",
 	},
-
 	super::Shell::Row {
-
 		ID:"bash",
 
 		Symbol:"Bash",
@@ -108,9 +105,7 @@ pub const ShellRows:&[super::Shell::Row] = &[
 
 		Upstream:"vs/platform/terminal/common/terminal.ts:144-152 (PosixShellType.Bash); vs/workbench/api/common/extHostTypes.ts:861-876; Land Terminal/Computation/Compute.rs",
 	},
-
 	super::Shell::Row {
-
 		ID:"fish",
 
 		Symbol:"Fish",
@@ -144,9 +139,7 @@ pub const ShellRows:&[super::Shell::Row] = &[
 
 		Upstream:"vs/platform/terminal/common/terminal.ts:144-152 (PosixShellType.Fish); vs/workbench/api/common/extHostTypes.ts:861-876; Land Terminal/Computation/Compute.rs",
 	},
-
 	super::Shell::Row {
-
 		ID:"csh",
 
 		Symbol:"Csh",
@@ -177,9 +170,7 @@ pub const ShellRows:&[super::Shell::Row] = &[
 
 		Upstream:"vs/platform/terminal/common/terminal.ts:144-152 (PosixShellType.Csh); vs/workbench/api/common/extHostTypes.ts:861-876",
 	},
-
 	super::Shell::Row {
-
 		ID:"ksh",
 
 		Symbol:"Ksh",
@@ -210,9 +201,7 @@ pub const ShellRows:&[super::Shell::Row] = &[
 
 		Upstream:"vs/platform/terminal/common/terminal.ts:144-152 (PosixShellType.Ksh); vs/workbench/api/common/extHostTypes.ts:861-876",
 	},
-
 	super::Shell::Row {
-
 		ID:"zsh",
 
 		Symbol:"Zsh",
@@ -246,9 +235,7 @@ pub const ShellRows:&[super::Shell::Row] = &[
 
 		Upstream:"vs/platform/terminal/common/terminal.ts:144-152 (PosixShellType.Zsh); vs/workbench/api/common/extHostTypes.ts:861-876; Land Terminal/Computation/Compute.rs",
 	},
-
 	super::Shell::Row {
-
 		ID:"cmd",
 
 		Symbol:"CommandPrompt",
@@ -279,9 +266,7 @@ pub const ShellRows:&[super::Shell::Row] = &[
 
 		Upstream:"vs/platform/terminal/common/terminal.ts:153-157 (WindowsShellType.CommandPrompt); vs/workbench/api/common/extHostTypes.ts:861-876; Land Terminal/Discovery/ResolveNamedShell.rs",
 	},
-
 	super::Shell::Row {
-
 		ID:"gitbash",
 
 		Symbol:"GitBash",
@@ -312,9 +297,7 @@ pub const ShellRows:&[super::Shell::Row] = &[
 
 		Upstream:"vs/platform/terminal/common/terminal.ts:153-157 (WindowsShellType.GitBash); vs/platform/terminal/node/terminalProfiles.ts:111-115,296-301; Land Terminal/Discovery/GitBashPath.rs",
 	},
-
 	super::Shell::Row {
-
 		ID:"wsl",
 
 		Symbol:"Wsl",
@@ -345,9 +328,7 @@ pub const ShellRows:&[super::Shell::Row] = &[
 
 		Upstream:"vs/platform/terminal/common/terminal.ts:153-157 (WindowsShellType.Wsl); vs/platform/terminal/node/terminalProfiles.ts:357-399",
 	},
-
 	super::Shell::Row {
-
 		ID:"pwsh",
 
 		Symbol:"PowerShell",
@@ -381,9 +362,7 @@ pub const ShellRows:&[super::Shell::Row] = &[
 
 		Upstream:"vs/platform/terminal/common/terminal.ts:159-171 (GeneralShellType.PowerShell); vs/workbench/api/common/extHostTypes.ts:861-876 (TerminalShellType.PowerShell); Land Terminal/Discovery/ResolveNamedShell.rs",
 	},
-
 	super::Shell::Row {
-
 		ID:"powershell",
 
 		Symbol:"WindowsPowerShell",
@@ -417,9 +396,7 @@ pub const ShellRows:&[super::Shell::Row] = &[
 
 		Upstream:"vs/platform/terminal/node/terminalProfiles.ts:106-110 (Windows PowerShell); vs/workbench/api/common/extHostTypes.ts:861-876; Land Terminal/Computation/Compute.rs",
 	},
-
 	super::Shell::Row {
-
 		ID:"python",
 
 		Symbol:"Python",
@@ -450,9 +427,7 @@ pub const ShellRows:&[super::Shell::Row] = &[
 
 		Upstream:"vs/platform/terminal/common/terminal.ts:159-171 (GeneralShellType.Python); vs/workbench/api/common/extHostTypes.ts:861-876",
 	},
-
 	super::Shell::Row {
-
 		ID:"julia",
 
 		Symbol:"Julia",
@@ -483,9 +458,7 @@ pub const ShellRows:&[super::Shell::Row] = &[
 
 		Upstream:"vs/platform/terminal/common/terminal.ts:159-171 (GeneralShellType.Julia); vs/workbench/api/common/extHostTypes.ts:861-876",
 	},
-
 	super::Shell::Row {
-
 		ID:"nu",
 
 		Symbol:"NuShell",
@@ -516,9 +489,7 @@ pub const ShellRows:&[super::Shell::Row] = &[
 
 		Upstream:"vs/platform/terminal/common/terminal.ts:159-171 (GeneralShellType.NuShell); vs/workbench/api/common/extHostTypes.ts:861-876 (TerminalShellType.NuShell)",
 	},
-
 	super::Shell::Row {
-
 		ID:"node",
 
 		Symbol:"Node",
@@ -549,9 +520,7 @@ pub const ShellRows:&[super::Shell::Row] = &[
 
 		Upstream:"vs/platform/terminal/common/terminal.ts:159-171 (GeneralShellType.Node); vs/workbench/api/common/extHostTypes.ts:861-876",
 	},
-
 	super::Shell::Row {
-
 		ID:"xonsh",
 
 		Symbol:"Xonsh",
@@ -582,9 +551,7 @@ pub const ShellRows:&[super::Shell::Row] = &[
 
 		Upstream:"vs/platform/terminal/common/terminal.ts:159-171 (GeneralShellType.Xonsh); vs/workbench/api/common/extHostTypes.ts:861-876",
 	},
-
 	super::Shell::Row {
-
 		ID:"claude",
 
 		Symbol:"Claude",
@@ -615,9 +582,7 @@ pub const ShellRows:&[super::Shell::Row] = &[
 
 		Upstream:"vs/platform/terminal/common/terminal.ts:159-171 (GeneralShellType.Claude)",
 	},
-
 	super::Shell::Row {
-
 		ID:"codex",
 
 		Symbol:"Codex",
@@ -648,9 +613,7 @@ pub const ShellRows:&[super::Shell::Row] = &[
 
 		Upstream:"vs/platform/terminal/common/terminal.ts:159-171 (GeneralShellType.Codex)",
 	},
-
 	super::Shell::Row {
-
 		ID:"commandcode",
 
 		Symbol:"CommandCode",
@@ -681,9 +644,7 @@ pub const ShellRows:&[super::Shell::Row] = &[
 
 		Upstream:"vs/platform/terminal/common/terminal.ts:159-171 (GeneralShellType.CommandCode)",
 	},
-
 	super::Shell::Row {
-
 		ID:"copilot",
 
 		Symbol:"Copilot",
@@ -714,9 +675,7 @@ pub const ShellRows:&[super::Shell::Row] = &[
 
 		Upstream:"vs/platform/terminal/common/terminal.ts:159-171 (GeneralShellType.Copilot)",
 	},
-
 	super::Shell::Row {
-
 		ID:"gemini",
 
 		Symbol:"Gemini",
@@ -752,7 +711,6 @@ pub const ShellRows:&[super::Shell::Row] = &[
 /// The 12 named profile presets.
 pub const ProfileRows:&[super::Profile::Row] = &[
 	super::Profile::Row {
-
 		Name:"PowerShell",
 
 		Symbol:"PowerShell",
@@ -773,9 +731,7 @@ pub const ProfileRows:&[super::Profile::Row] = &[
 
 		Upstream:"vs/platform/terminal/node/terminalProfiles.ts:101-105,302-306",
 	},
-
 	super::Profile::Row {
-
 		Name:"Windows PowerShell",
 
 		Symbol:"WindowsPowerShell",
@@ -796,9 +752,7 @@ pub const ProfileRows:&[super::Profile::Row] = &[
 
 		Upstream:"vs/platform/terminal/node/terminalProfiles.ts:106-110",
 	},
-
 	super::Profile::Row {
-
 		Name:"Command Prompt",
 
 		Symbol:"CommandPrompt",
@@ -819,9 +773,7 @@ pub const ProfileRows:&[super::Profile::Row] = &[
 
 		Upstream:"vs/platform/terminal/node/terminalProfiles.ts:116-120",
 	},
-
 	super::Profile::Row {
-
 		Name:"Git Bash",
 
 		Symbol:"GitBash",
@@ -842,9 +794,7 @@ pub const ProfileRows:&[super::Profile::Row] = &[
 
 		Upstream:"vs/platform/terminal/node/terminalProfiles.ts:111-115,296-301,309-346",
 	},
-
 	super::Profile::Row {
-
 		Name:"Cygwin",
 
 		Symbol:"Cygwin",
@@ -865,9 +815,7 @@ pub const ProfileRows:&[super::Profile::Row] = &[
 
 		Upstream:"vs/platform/terminal/node/terminalProfiles.ts:121-128",
 	},
-
 	super::Profile::Row {
-
 		Name:"bash (MSYS2)",
 
 		Symbol:"BashMSYS2",
@@ -888,9 +836,7 @@ pub const ProfileRows:&[super::Profile::Row] = &[
 
 		Upstream:"vs/platform/terminal/node/terminalProfiles.ts:129-138",
 	},
-
 	super::Profile::Row {
-
 		Name:"Cmder",
 
 		Symbol:"Cmder",
@@ -911,9 +857,7 @@ pub const ProfileRows:&[super::Profile::Row] = &[
 
 		Upstream:"vs/platform/terminal/node/terminalProfiles.ts:139-146",
 	},
-
 	super::Profile::Row {
-
 		Name:"WSL",
 
 		Symbol:"Wsl",
@@ -934,9 +878,7 @@ pub const ProfileRows:&[super::Profile::Row] = &[
 
 		Upstream:"vs/platform/terminal/node/terminalProfiles.ts:357-399",
 	},
-
 	super::Profile::Row {
-
 		Name:"bash",
 
 		Symbol:"Bash",
@@ -957,9 +899,7 @@ pub const ProfileRows:&[super::Profile::Row] = &[
 
 		Upstream:"vs/platform/terminal/node/terminalProfiles.ts:411-451 (/etc/shells detection)",
 	},
-
 	super::Profile::Row {
-
 		Name:"zsh",
 
 		Symbol:"Zsh",
@@ -980,9 +920,7 @@ pub const ProfileRows:&[super::Profile::Row] = &[
 
 		Upstream:"vs/platform/terminal/node/terminalProfiles.ts:411-451 (/etc/shells detection)",
 	},
-
 	super::Profile::Row {
-
 		Name:"fish",
 
 		Symbol:"Fish",
@@ -1003,9 +941,7 @@ pub const ProfileRows:&[super::Profile::Row] = &[
 
 		Upstream:"vs/platform/terminal/node/terminalProfiles.ts:411-451 (/etc/shells detection)",
 	},
-
 	super::Profile::Row {
-
 		Name:"sh",
 
 		Symbol:"Sh",
@@ -1031,7 +967,6 @@ pub const ProfileRows:&[super::Profile::Row] = &[
 /// The ordered platform-default resolution steps and their fallback rows.
 pub const DefaultStepRows:&[super::DefaultStep::Row] = &[
 	super::DefaultStep::Row {
-
 		Platform:super::Platform::Enum::Windows,
 
 		Order:0,
@@ -1046,9 +981,7 @@ pub const DefaultStepRows:&[super::DefaultStep::Row] = &[
 
 		Upstream:"vs/platform/terminal/node/terminalProfiles.ts:101-105; Land Terminal/Profiles/PlatformDefaultProfile.rs order",
 	},
-
 	super::DefaultStep::Row {
-
 		Platform:super::Platform::Enum::Windows,
 
 		Order:1,
@@ -1063,9 +996,7 @@ pub const DefaultStepRows:&[super::DefaultStep::Row] = &[
 
 		Upstream:"vs/platform/terminal/node/terminalProfiles.ts:106-110; Land Terminal/Profiles/PlatformDefaultProfile.rs order",
 	},
-
 	super::DefaultStep::Row {
-
 		Platform:super::Platform::Enum::Windows,
 
 		Order:2,
@@ -1080,9 +1011,7 @@ pub const DefaultStepRows:&[super::DefaultStep::Row] = &[
 
 		Upstream:"vs/platform/terminal/node/terminalProfiles.ts:116-120; Land Terminal/Profiles/PlatformDefaultProfile.rs order",
 	},
-
 	super::DefaultStep::Row {
-
 		Platform:super::Platform::Enum::Windows,
 
 		Order:3,
@@ -1097,9 +1026,7 @@ pub const DefaultStepRows:&[super::DefaultStep::Row] = &[
 
 		Upstream:"Land Terminal/Profiles/PlatformDefaultProfile.rs COMSPEC fallback",
 	},
-
 	super::DefaultStep::Row {
-
 		Platform:super::Platform::Enum::Windows,
 
 		Order:4,
@@ -1114,9 +1041,7 @@ pub const DefaultStepRows:&[super::DefaultStep::Row] = &[
 
 		Upstream:"Land Terminal/Profiles/PlatformDefaultProfile.rs cmd.exe fallback",
 	},
-
 	super::DefaultStep::Row {
-
 		Platform:super::Platform::Enum::Unix,
 
 		Order:0,
@@ -1131,9 +1056,7 @@ pub const DefaultStepRows:&[super::DefaultStep::Row] = &[
 
 		Upstream:"vs/platform/terminal/node/terminalProfiles.ts:457-465 (getLoginShells); Land Terminal/Profiles/PlatformDefaultProfile.rs SHELL",
 	},
-
 	super::DefaultStep::Row {
-
 		Platform:super::Platform::Enum::Unix,
 
 		Order:1,
@@ -1148,9 +1071,7 @@ pub const DefaultStepRows:&[super::DefaultStep::Row] = &[
 
 		Upstream:"Land Terminal/Profiles/PlatformDefaultProfile.rs PATH order",
 	},
-
 	super::DefaultStep::Row {
-
 		Platform:super::Platform::Enum::Unix,
 
 		Order:2,
@@ -1165,9 +1086,7 @@ pub const DefaultStepRows:&[super::DefaultStep::Row] = &[
 
 		Upstream:"Land Terminal/Profiles/PlatformDefaultProfile.rs PATH order",
 	},
-
 	super::DefaultStep::Row {
-
 		Platform:super::Platform::Enum::Unix,
 
 		Order:3,
@@ -1182,9 +1101,7 @@ pub const DefaultStepRows:&[super::DefaultStep::Row] = &[
 
 		Upstream:"Land Terminal/Profiles/PlatformDefaultProfile.rs PATH order",
 	},
-
 	super::DefaultStep::Row {
-
 		Platform:super::Platform::Enum::Unix,
 
 		Order:4,
@@ -1199,9 +1116,7 @@ pub const DefaultStepRows:&[super::DefaultStep::Row] = &[
 
 		Upstream:"Land Terminal/Profiles/PlatformDefaultProfile.rs PATH order",
 	},
-
 	super::DefaultStep::Row {
-
 		Platform:super::Platform::Enum::Unix,
 
 		Order:5,
@@ -1216,9 +1131,7 @@ pub const DefaultStepRows:&[super::DefaultStep::Row] = &[
 
 		Upstream:"Land Terminal/Profiles/PlatformDefaultProfile.rs absolute candidates",
 	},
-
 	super::DefaultStep::Row {
-
 		Platform:super::Platform::Enum::Unix,
 
 		Order:6,
@@ -1233,9 +1146,7 @@ pub const DefaultStepRows:&[super::DefaultStep::Row] = &[
 
 		Upstream:"Land Terminal/Profiles/PlatformDefaultProfile.rs absolute candidates",
 	},
-
 	super::DefaultStep::Row {
-
 		Platform:super::Platform::Enum::Unix,
 
 		Order:7,
@@ -1250,9 +1161,7 @@ pub const DefaultStepRows:&[super::DefaultStep::Row] = &[
 
 		Upstream:"Land Terminal/Profiles/PlatformDefaultProfile.rs absolute candidates",
 	},
-
 	super::DefaultStep::Row {
-
 		Platform:super::Platform::Enum::Unix,
 
 		Order:8,
@@ -1267,9 +1176,7 @@ pub const DefaultStepRows:&[super::DefaultStep::Row] = &[
 
 		Upstream:"Land Terminal/Profiles/PlatformDefaultProfile.rs absolute candidates",
 	},
-
 	super::DefaultStep::Row {
-
 		Platform:super::Platform::Enum::Unix,
 
 		Order:9,
@@ -1289,7 +1196,6 @@ pub const DefaultStepRows:&[super::DefaultStep::Row] = &[
 /// The terminal environment facts and merge layers.
 pub const EnvironmentRows:&[super::Environment::Row] = &[
 	super::Environment::Row {
-
 		Key:"VSCODE_",
 
 		Symbol:"VSCodePrefix",
@@ -1306,9 +1212,7 @@ pub const EnvironmentRows:&[super::Environment::Row] = &[
 
 		Upstream:"vs/base/common/processes.ts:123-136 (sanitizeProcessEnvironment); Land TerminalProvider/Contract/ImplTerminalProvider.rs strips VSCODE_*",
 	},
-
 	super::Environment::Row {
-
 		Key:"ELECTRON_",
 
 		Symbol:"ElectronPrefix",
@@ -1325,9 +1229,7 @@ pub const EnvironmentRows:&[super::Environment::Row] = &[
 
 		Upstream:"vs/base/common/processes.ts:123-136 (sanitizeProcessEnvironment); Land TerminalProvider/Contract/ImplTerminalProvider.rs strips ELECTRON_*",
 	},
-
 	super::Environment::Row {
-
 		Key:"TERM_PROGRAM",
 
 		Symbol:"TermProgram",
@@ -1344,9 +1246,7 @@ pub const EnvironmentRows:&[super::Environment::Row] = &[
 
 		Upstream:"vs/workbench/contrib/terminal/common/terminalEnvironment.ts:64-73 (addTerminalEnvironmentKeys)",
 	},
-
 	super::Environment::Row {
-
 		Key:"TERM_PROGRAM_VERSION",
 
 		Symbol:"TermProgramVersion",
@@ -1363,9 +1263,7 @@ pub const EnvironmentRows:&[super::Environment::Row] = &[
 
 		Upstream:"vs/workbench/contrib/terminal/common/terminalEnvironment.ts:64-73 (addTerminalEnvironmentKeys)",
 	},
-
 	super::Environment::Row {
-
 		Key:"COLORTERM",
 
 		Symbol:"Colorterm",
@@ -1382,9 +1280,7 @@ pub const EnvironmentRows:&[super::Environment::Row] = &[
 
 		Upstream:"vs/workbench/contrib/terminal/common/terminalEnvironment.ts:64-73 (addTerminalEnvironmentKeys)",
 	},
-
 	super::Environment::Row {
-
 		Key:"LANG",
 
 		Symbol:"Lang",
@@ -1401,9 +1297,7 @@ pub const EnvironmentRows:&[super::Environment::Row] = &[
 
 		Upstream:"vs/workbench/contrib/terminal/common/terminalEnvironment.ts:64-73 (addTerminalEnvironmentKeys)",
 	},
-
 	super::Environment::Row {
-
 		Key:"TERM",
 
 		Symbol:"Term",
@@ -1420,9 +1314,7 @@ pub const EnvironmentRows:&[super::Environment::Row] = &[
 
 		Upstream:"vs/platform/terminal/node/ptyService.ts (node-pty xterm-256color); Land TerminalProvider/Contract/ImplTerminalProvider.rs",
 	},
-
 	super::Environment::Row {
-
 		Key:"VSCODE_NONCE",
 
 		Symbol:"VSCodeNonce",
@@ -1439,9 +1331,7 @@ pub const EnvironmentRows:&[super::Environment::Row] = &[
 
 		Upstream:"vs/platform/terminal/node/terminalEnvironment.ts:91-93 (envMixin VSCODE_NONCE)",
 	},
-
 	super::Environment::Row {
-
 		Key:"VSCODE_INJECTION",
 
 		Symbol:"VSCodeInjection",
@@ -1458,9 +1348,7 @@ pub const EnvironmentRows:&[super::Environment::Row] = &[
 
 		Upstream:"vs/platform/terminal/node/terminalEnvironment.ts:87-89 (envMixin VSCODE_INJECTION)",
 	},
-
 	super::Environment::Row {
-
 		Key:"VSCODE_SHELL_ENV_REPORTING",
 
 		Symbol:"VSCodeShellEnvironmentReporting",
@@ -1477,9 +1365,7 @@ pub const EnvironmentRows:&[super::Environment::Row] = &[
 
 		Upstream:"vs/platform/terminal/node/terminalEnvironment.ts:94-105 (scopedDownShellEnvs)",
 	},
-
 	super::Environment::Row {
-
 		Key:"VSCODE_STABLE",
 
 		Symbol:"VSCodeStable",
@@ -1496,9 +1382,7 @@ pub const EnvironmentRows:&[super::Environment::Row] = &[
 
 		Upstream:"vs/platform/terminal/node/terminalEnvironment.ts:122,137,159,193",
 	},
-
 	super::Environment::Row {
-
 		Key:"VSCODE_SHELL_LOGIN",
 
 		Symbol:"VSCodeShellLogin",
@@ -1515,9 +1399,7 @@ pub const EnvironmentRows:&[super::Environment::Row] = &[
 
 		Upstream:"vs/platform/terminal/node/terminalEnvironment.ts:128,150,199",
 	},
-
 	super::Environment::Row {
-
 		Key:"VSCODE_A11Y_MODE",
 
 		Symbol:"VSCodeAccessibilityMode",
@@ -1534,9 +1416,7 @@ pub const EnvironmentRows:&[super::Environment::Row] = &[
 
 		Upstream:"vs/platform/terminal/node/terminalEnvironment.ts:110",
 	},
-
 	super::Environment::Row {
-
 		Key:"VSCODE_PATH_PREFIX",
 
 		Symbol:"VSCodePathPrefix",
@@ -1553,9 +1433,7 @@ pub const EnvironmentRows:&[super::Environment::Row] = &[
 
 		Upstream:"vs/platform/terminal/node/terminalEnvironment.ts:291-313 (addEnvMixinPathPrefix)",
 	},
-
 	super::Environment::Row {
-
 		Key:"ZDOTDIR",
 
 		Symbol:"ZdotDirectory",
@@ -1572,9 +1450,7 @@ pub const EnvironmentRows:&[super::Environment::Row] = &[
 
 		Upstream:"vs/platform/terminal/node/terminalEnvironment.ts:252; Land Terminal/Computation/Compute.rs zsh ZDOTDIR",
 	},
-
 	super::Environment::Row {
-
 		Key:"USER_ZDOTDIR",
 
 		Symbol:"UserZdotDirectory",
@@ -1591,9 +1467,7 @@ pub const EnvironmentRows:&[super::Environment::Row] = &[
 
 		Upstream:"vs/platform/terminal/node/terminalEnvironment.ts:253-254",
 	},
-
 	super::Environment::Row {
-
 		Key:"VSCODE_SHELL_INTEGRATION",
 
 		Symbol:"VSCodeShellIntegration",
@@ -1610,9 +1484,7 @@ pub const EnvironmentRows:&[super::Environment::Row] = &[
 
 		Upstream:"Land Mountain/scripts/shell-integration/*.sh|*.fish|*.ps1 read VSCODE_SHELL_INTEGRATION; Land Terminal/Computation/Compute.rs",
 	},
-
 	super::Environment::Row {
-
 		Key:"LAND_SHELL_INTEGRATION",
 
 		Symbol:"LandShellIntegrationGate",
@@ -1634,7 +1506,6 @@ pub const EnvironmentRows:&[super::Environment::Row] = &[
 /// The upstream OSC shell-integration sequences.
 pub const OSCRows:&[super::OSC::Row] = &[
 	super::OSC::Row {
-
 		Protocol:super::OSC::Protocol::FinalTerm,
 
 		Ps:133,
@@ -1657,9 +1528,7 @@ pub const OSCRows:&[super::OSC::Row] = &[
 
 		Upstream:"vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:60-66",
 	},
-
 	super::OSC::Row {
-
 		Protocol:super::OSC::Protocol::FinalTerm,
 
 		Ps:133,
@@ -1682,9 +1551,7 @@ pub const OSCRows:&[super::OSC::Row] = &[
 
 		Upstream:"vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:68-73",
 	},
-
 	super::OSC::Row {
-
 		Protocol:super::OSC::Protocol::FinalTerm,
 
 		Ps:133,
@@ -1707,9 +1574,7 @@ pub const OSCRows:&[super::OSC::Row] = &[
 
 		Upstream:"vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:75-80",
 	},
-
 	super::OSC::Row {
-
 		Protocol:super::OSC::Protocol::FinalTerm,
 
 		Ps:133,
@@ -1732,9 +1597,7 @@ pub const OSCRows:&[super::OSC::Row] = &[
 
 		Upstream:"vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:82-88",
 	},
-
 	super::OSC::Row {
-
 		Protocol:super::OSC::Protocol::VSCode,
 
 		Ps:633,
@@ -1757,9 +1620,7 @@ pub const OSCRows:&[super::OSC::Row] = &[
 
 		Upstream:"vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:103-111",
 	},
-
 	super::OSC::Row {
-
 		Protocol:super::OSC::Protocol::VSCode,
 
 		Ps:633,
@@ -1782,9 +1643,7 @@ pub const OSCRows:&[super::OSC::Row] = &[
 
 		Upstream:"vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:113-120",
 	},
-
 	super::OSC::Row {
-
 		Protocol:super::OSC::Protocol::VSCode,
 
 		Ps:633,
@@ -1807,9 +1666,7 @@ pub const OSCRows:&[super::OSC::Row] = &[
 
 		Upstream:"vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:122-129",
 	},
-
 	super::OSC::Row {
-
 		Protocol:super::OSC::Protocol::VSCode,
 
 		Ps:633,
@@ -1832,9 +1689,7 @@ pub const OSCRows:&[super::OSC::Row] = &[
 
 		Upstream:"vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:131-141",
 	},
-
 	super::OSC::Row {
-
 		Protocol:super::OSC::Protocol::VSCode,
 
 		Ps:633,
@@ -1857,9 +1712,7 @@ pub const OSCRows:&[super::OSC::Row] = &[
 
 		Upstream:"vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:143-169",
 	},
-
 	super::OSC::Row {
-
 		Protocol:super::OSC::Protocol::VSCode,
 
 		Ps:633,
@@ -1882,9 +1735,7 @@ pub const OSCRows:&[super::OSC::Row] = &[
 
 		Upstream:"vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:171-178",
 	},
-
 	super::OSC::Row {
-
 		Protocol:super::OSC::Protocol::VSCode,
 
 		Ps:633,
@@ -1907,9 +1758,7 @@ pub const OSCRows:&[super::OSC::Row] = &[
 
 		Upstream:"vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:180-187",
 	},
-
 	super::OSC::Row {
-
 		Protocol:super::OSC::Protocol::VSCode,
 
 		Ps:633,
@@ -1932,9 +1781,7 @@ pub const OSCRows:&[super::OSC::Row] = &[
 
 		Upstream:"vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:189-196",
 	},
-
 	super::OSC::Row {
-
 		Protocol:super::OSC::Protocol::VSCode,
 
 		Ps:633,
@@ -1957,9 +1804,7 @@ pub const OSCRows:&[super::OSC::Row] = &[
 
 		Upstream:"vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:198-205",
 	},
-
 	super::OSC::Row {
-
 		Protocol:super::OSC::Protocol::VSCode,
 
 		Ps:633,
@@ -1982,9 +1827,7 @@ pub const OSCRows:&[super::OSC::Row] = &[
 
 		Upstream:"vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:207-227",
 	},
-
 	super::OSC::Row {
-
 		Protocol:super::OSC::Protocol::VSCode,
 
 		Ps:633,
@@ -2007,9 +1850,7 @@ pub const OSCRows:&[super::OSC::Row] = &[
 
 		Upstream:"vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:229-239",
 	},
-
 	super::OSC::Row {
-
 		Protocol:super::OSC::Protocol::VSCode,
 
 		Ps:633,
@@ -2032,9 +1873,7 @@ pub const OSCRows:&[super::OSC::Row] = &[
 
 		Upstream:"vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:241-253; Land Sky InstallProgressTerminalWorkSpace.ts:2406-2408 (EnvJSON compatibility)",
 	},
-
 	super::OSC::Row {
-
 		Protocol:super::OSC::Protocol::VSCode,
 
 		Ps:633,
@@ -2057,9 +1896,7 @@ pub const OSCRows:&[super::OSC::Row] = &[
 
 		Upstream:"vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:255-265",
 	},
-
 	super::OSC::Row {
-
 		Protocol:super::OSC::Protocol::VSCode,
 
 		Ps:633,
@@ -2082,9 +1919,7 @@ pub const OSCRows:&[super::OSC::Row] = &[
 
 		Upstream:"vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:267-278",
 	},
-
 	super::OSC::Row {
-
 		Protocol:super::OSC::Protocol::VSCode,
 
 		Ps:633,
@@ -2107,9 +1942,7 @@ pub const OSCRows:&[super::OSC::Row] = &[
 
 		Upstream:"vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:280-290",
 	},
-
 	super::OSC::Row {
-
 		Protocol:super::OSC::Protocol::VSCode,
 
 		Ps:633,
@@ -2132,9 +1965,7 @@ pub const OSCRows:&[super::OSC::Row] = &[
 
 		Upstream:"vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:292-303",
 	},
-
 	super::OSC::Row {
-
 		Protocol:super::OSC::Protocol::ITerm,
 
 		Ps:1337,
@@ -2157,9 +1988,7 @@ pub const OSCRows:&[super::OSC::Row] = &[
 
 		Upstream:"vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:309-315",
 	},
-
 	super::OSC::Row {
-
 		Protocol:super::OSC::Protocol::ITerm,
 
 		Ps:1337,
@@ -2182,9 +2011,7 @@ pub const OSCRows:&[super::OSC::Row] = &[
 
 		Upstream:"vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:317-322",
 	},
-
 	super::OSC::Row {
-
 		Protocol:super::OSC::Protocol::SetCWD,
 
 		Ps:7,
@@ -2207,9 +2034,7 @@ pub const OSCRows:&[super::OSC::Row] = &[
 
 		Upstream:"vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:717-730",
 	},
-
 	super::OSC::Row {
-
 		Protocol:super::OSC::Protocol::SetWindowsFriendlyCWD,
 
 		Ps:9,
@@ -2237,7 +2062,6 @@ pub const OSCRows:&[super::OSC::Row] = &[
 /// The PTY backends.
 pub const PTYRows:&[super::PTY::Row] = &[
 	super::PTY::Row {
-
 		ID:"portable-pty",
 
 		Symbol:"PortablePTY",
@@ -2252,9 +2076,7 @@ pub const PTYRows:&[super::PTY::Row] = &[
 
 		Upstream:"Land TerminalProvider/Contract/ImplTerminalProvider.rs:272-289",
 	},
-
 	super::PTY::Row {
-
 		ID:"node-pty",
 
 		Symbol:"NodePTY",
@@ -2269,9 +2091,7 @@ pub const PTYRows:&[super::PTY::Row] = &[
 
 		Upstream:"vs/platform/terminal/node/terminalProcess.ts:23,322",
 	},
-
 	super::PTY::Row {
-
 		ID:"conpty",
 
 		Symbol:"ConPTY",
@@ -2286,9 +2106,7 @@ pub const PTYRows:&[super::PTY::Row] = &[
 
 		Upstream:"vs/platform/terminal/node/terminalProcess.ts:161-162",
 	},
-
 	super::PTY::Row {
-
 		ID:"winpty",
 
 		Symbol:"WinPTY",
@@ -2308,7 +2126,6 @@ pub const PTYRows:&[super::PTY::Row] = &[
 /// The terminal persistence and settings rows.
 pub const PersistenceRows:&[super::Persistence::Row] = &[
 	super::Persistence::Row {
-
 		ID:"EnablePersistentSessions",
 
 		Symbol:"EnablePersistentSessions",
@@ -2331,9 +2148,7 @@ pub const PersistenceRows:&[super::Persistence::Row] = &[
 
 		Upstream:"vs/workbench/contrib/terminal/common/terminalConfiguration.ts:567-571",
 	},
-
 	super::Persistence::Row {
-
 		ID:"PersistentSessionReviveProcess",
 
 		Symbol:"PersistentSessionReviveProcess",
@@ -2356,9 +2171,7 @@ pub const PersistenceRows:&[super::Persistence::Row] = &[
 
 		Upstream:"vs/workbench/contrib/terminal/common/terminalConfiguration.ts:572-582",
 	},
-
 	super::Persistence::Row {
-
 		ID:"PersistentSessionScrollback",
 
 		Symbol:"PersistentSessionScrollback",
@@ -2381,9 +2194,7 @@ pub const PersistenceRows:&[super::Persistence::Row] = &[
 
 		Upstream:"vs/platform/terminal/common/terminalPlatformConfiguration.ts:401-406",
 	},
-
 	super::Persistence::Row {
-
 		ID:"InheritEnv",
 
 		Symbol:"InheritEnvironment",
@@ -2406,9 +2217,7 @@ pub const PersistenceRows:&[super::Persistence::Row] = &[
 
 		Upstream:"vs/platform/terminal/common/terminalPlatformConfiguration.ts:395-400",
 	},
-
 	super::Persistence::Row {
-
 		ID:"EnvironmentChangesRelaunch",
 
 		Symbol:"EnvironmentChangesRelaunch",
@@ -2431,9 +2240,7 @@ pub const PersistenceRows:&[super::Persistence::Row] = &[
 
 		Upstream:"vs/workbench/contrib/terminal/common/terminalConfiguration.ts:487-491",
 	},
-
 	super::Persistence::Row {
-
 		ID:"UseWslProfiles",
 
 		Symbol:"UseWslProfiles",
@@ -2456,9 +2263,7 @@ pub const PersistenceRows:&[super::Persistence::Row] = &[
 
 		Upstream:"vs/platform/terminal/common/terminalPlatformConfiguration.ts:390-394",
 	},
-
 	super::Persistence::Row {
-
 		ID:"WindowsUseConptyDll",
 
 		Symbol:"WindowsUseConptyDll",
@@ -2481,9 +2286,7 @@ pub const PersistenceRows:&[super::Persistence::Row] = &[
 
 		Upstream:"vs/workbench/contrib/terminal/common/terminalConfiguration.ts:497-502",
 	},
-
 	super::Persistence::Row {
-
 		ID:"ShellIntegrationEnabled",
 
 		Symbol:"ShellIntegrationEnabled",
@@ -2506,9 +2309,7 @@ pub const PersistenceRows:&[super::Persistence::Row] = &[
 
 		Upstream:"vs/workbench/contrib/terminal/common/terminalConfiguration.ts:634-639",
 	},
-
 	super::Persistence::Row {
-
 		ID:"ShellIntegrationTimeout",
 
 		Symbol:"ShellIntegrationTimeout",
@@ -2531,9 +2332,7 @@ pub const PersistenceRows:&[super::Persistence::Row] = &[
 
 		Upstream:"vs/workbench/contrib/terminal/common/terminalConfiguration.ts:653-660",
 	},
-
 	super::Persistence::Row {
-
 		ID:"ShellIntegrationEnvironmentReporting",
 
 		Symbol:"ShellIntegrationEnvironmentReporting",
@@ -2556,9 +2355,7 @@ pub const PersistenceRows:&[super::Persistence::Row] = &[
 
 		Upstream:"vs/workbench/contrib/terminal/common/terminalConfiguration.ts:667-671",
 	},
-
 	super::Persistence::Row {
-
 		ID:"DefaultProfile",
 
 		Symbol:"DefaultProfile",
@@ -2581,9 +2378,7 @@ pub const PersistenceRows:&[super::Persistence::Row] = &[
 
 		Upstream:"vs/platform/terminal/common/terminalPlatformConfiguration.ts:454-477; vs/platform/terminal/common/terminal.ts:40-42",
 	},
-
 	super::Persistence::Row {
-
 		ID:"Profiles",
 
 		Symbol:"Profiles",
@@ -2606,9 +2401,7 @@ pub const PersistenceRows:&[super::Persistence::Row] = &[
 
 		Upstream:"vs/platform/terminal/common/terminalPlatformConfiguration.ts:228-249; vs/platform/terminal/common/terminal.ts:37-39",
 	},
-
 	super::Persistence::Row {
-
 		ID:"AutomationProfile",
 
 		Symbol:"AutomationProfile",
@@ -2631,9 +2424,7 @@ pub const PersistenceRows:&[super::Persistence::Row] = &[
 
 		Upstream:"vs/platform/terminal/common/terminalPlatformConfiguration.ts:135-170; vs/platform/terminal/common/terminal.ts:31-33",
 	},
-
 	super::Persistence::Row {
-
 		ID:"AgentHostProfile",
 
 		Symbol:"AgentHostProfile",
@@ -2656,9 +2447,7 @@ pub const PersistenceRows:&[super::Persistence::Row] = &[
 
 		Upstream:"vs/platform/terminal/common/terminalPlatformConfiguration.ts:171-227; vs/platform/terminal/common/terminal.ts:34-36",
 	},
-
 	super::Persistence::Row {
-
 		ID:"Env",
 
 		Symbol:"Environment",
@@ -2681,9 +2470,7 @@ pub const PersistenceRows:&[super::Persistence::Row] = &[
 
 		Upstream:"vs/workbench/contrib/terminal/common/terminalConfiguration.ts:470-486; vs/platform/terminal/common/terminal.ts:95-97",
 	},
-
 	super::Persistence::Row {
-
 		ID:"Shell",
 
 		Symbol:"Shell",
@@ -2706,9 +2493,7 @@ pub const PersistenceRows:&[super::Persistence::Row] = &[
 
 		Upstream:"Land legacy support in Terminal/Profiles/ResolveDefaultProfile.rs; upstream deprecates in favor of defaultProfile",
 	},
-
 	super::Persistence::Row {
-
 		ID:"ShellArgs",
 
 		Symbol:"ShellArguments",
@@ -2731,9 +2516,7 @@ pub const PersistenceRows:&[super::Persistence::Row] = &[
 
 		Upstream:"Land legacy support in Terminal/Profiles/ResolveDefaultProfile.rs; upstream deprecates in favor of defaultProfile",
 	},
-
 	super::Persistence::Row {
-
 		ID:"TerminalLayoutInfo",
 
 		Symbol:"TerminalLayoutInfo",
@@ -2760,19 +2543,16 @@ pub const PersistenceRows:&[super::Persistence::Row] = &[
 
 /// Looks up a shell row by canonical `ID`.
 pub fn ShellOfID(ID:&str) -> Option<&'static super::Shell::Row> {
-
 	ShellRows.iter().find(|Each| Each.ID == ID)
 }
 
 /// Looks up a shell row by a lowercase profile-name alias.
 pub fn ShellOfAlias(Alias:&str) -> Option<&'static super::Shell::Row> {
-
 	ShellRows.iter().find(|Each| Each.Aliases.contains(&Alias))
 }
 
 /// Looks up a profile row by name.
 pub fn ProfileOfName(Name:&str) -> Option<&'static super::Profile::Row> {
-
 	ProfileRows.iter().find(|Each| Each.Name == Name)
 }
 
@@ -2780,7 +2560,6 @@ pub fn ProfileOfName(Name:&str) -> Option<&'static super::Profile::Row> {
 pub fn DefaultStepsFor(
 	Platform:super::Platform::Enum,
 ) -> Vec<&'static super::DefaultStep::Row> {
-
 	let mut Rows:Vec<&'static super::DefaultStep::Row> = DefaultStepRows
 		.iter()
 		.filter(|Each| {
@@ -2798,7 +2577,6 @@ pub fn DefaultStepsFor(
 pub fn FallbackFor(
 	Platform:super::Platform::Enum,
 ) -> Option<&'static super::DefaultStep::Row> {
-
 	DefaultStepRows.iter().find(|Each| {
 		Each.Platform == Platform
 			&& Each.Kind == super::DefaultStep::Kind::Fallback
@@ -2809,13 +2587,11 @@ pub fn FallbackFor(
 pub fn EnvironmentOfSymbol(
 	Symbol:&str,
 ) -> Option<&'static super::Environment::Row> {
-
 	EnvironmentRows.iter().find(|Each| Each.Symbol == Symbol)
 }
 
 /// Looks up an OSC row by `Ps` and either upstream or Land code.
 pub fn OSCOf(Ps:u16, Code:&str) -> Option<&'static super::OSC::Row> {
-
 	OSCRows.iter().find(|Each| {
 		Each.Ps == Ps && (Each.Code == Code || Each.LandCode == Code)
 	})
@@ -2823,24 +2599,20 @@ pub fn OSCOf(Ps:u16, Code:&str) -> Option<&'static super::OSC::Row> {
 
 /// Looks up an OSC row by symbol.
 pub fn OSCOfSymbol(Symbol:&str) -> Option<&'static super::OSC::Row> {
-
 	OSCRows.iter().find(|Each| Each.Symbol == Symbol)
 }
 
 /// Looks up a PTY backend row by id.
 pub fn PTYOfID(ID:&str) -> Option<&'static super::PTY::Row> {
-
 	PTYRows.iter().find(|Each| Each.ID == ID)
 }
 
 /// Looks up a persistence row by stable id.
 pub fn PersistenceOfID(ID:&str) -> Option<&'static super::Persistence::Row> {
-
 	PersistenceRows.iter().find(|Each| Each.ID == ID)
 }
 
 /// Looks up a persistence row by setting key.
 pub fn PersistenceOfKey(Key:&str) -> Option<&'static super::Persistence::Row> {
-
 	PersistenceRows.iter().find(|Each| !Each.Key.is_empty() && Each.Key == Key)
 }

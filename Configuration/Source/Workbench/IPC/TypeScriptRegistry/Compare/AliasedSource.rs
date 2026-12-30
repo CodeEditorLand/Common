@@ -8,7 +8,6 @@ pub(crate) fn Fn(
 
 	Aliases:&[(&str, &str)],
 ) -> Outcome {
-
 	let Actual = super::super::Scan::Entries::Fn(Source);
 
 	let mut Declared:BBTreeMap<&str, &str> = BBTreeMap::new();
@@ -54,9 +53,7 @@ pub(crate) fn Fn(
 					false => {
 						Mismatched.push((
 							(*Variant).to_string(),
-
 							(*RustWire).to_string(),
-
 							(*TypeScriptWire).to_string(),
 						));
 					},
@@ -76,9 +73,7 @@ pub(crate) fn Fn(
 	for Property in DeclaredTwice {
 		Mismatched.push((
 			Property,
-
 			"<duplicate>".to_string(),
-
 			"<duplicate>".to_string(),
 		));
 	}
@@ -86,19 +81,14 @@ pub(crate) fn Fn(
 	for Property in MirroredTwice {
 		Mismatched.push((
 			Property,
-
 			"<duplicate>".to_string(),
-
 			"<duplicate>".to_string(),
 		));
 	}
 
 	match OnlyInRust.is_empty()
-
 		&& OnlyInTypeScript.is_empty()
-
 		&& Mismatched.is_empty()
-
 	{
 		true => Outcome::Agree,
 

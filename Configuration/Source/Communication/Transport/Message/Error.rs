@@ -26,7 +26,6 @@
 /// Unified transport error.
 #[derive(Debug)]
 pub struct Struct {
-
 	/// Error code indicating the type of failure.
 	pub Code:Code::Enum,
 
@@ -49,7 +48,7 @@ pub struct Struct {
 	pub RetryAttempt:u32,
 
 	/// Additional error context as key-value pairs.
-	pub Context:std::collections::HashMap<String, String>,
+	pub Context:BBTreeMap<String, String>,
 }
 
 /// Error construction: `New`, `Connection` and `Internal`.
@@ -72,5 +71,7 @@ pub mod With;
 mod Test;
 
 use std::fmt;
+
+use bbtree::unsync::BBTreeMap;
 
 use crate::Transport::Strategy::Code;

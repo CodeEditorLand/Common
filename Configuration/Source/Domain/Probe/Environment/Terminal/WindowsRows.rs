@@ -27,5 +27,4 @@ pub mod Rows;
 pub mod Table;
 
 pub use Rows::*;
-
 pub use Table::*;

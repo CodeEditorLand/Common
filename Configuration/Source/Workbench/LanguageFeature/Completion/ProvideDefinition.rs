@@ -20,13 +20,9 @@ pub fn Fn(
 	PositionDTO:Position::Struct,
 ) -> Action::Struct<
 	Arc<dyn Registry::Trait>,
-
 	Common::Enum,
-
 	Option<Vec<Location::Struct>>,
-
 > {
-
 	Action::Struct::New(Arc::new(move |Registry:Arc<dyn Registry::Trait>| {
 		let DocumentURIClone = DocumentURI.clone();
 

@@ -19,7 +19,6 @@
 
 /// Whether `Value` is a syntactically valid URI scheme name.
 pub fn SchemeSyntax(Value:&str) -> bool {
-
 	let mut Characters = Value.chars();
 
 	let Some(First) = Characters.next() else {
@@ -32,28 +31,23 @@ pub fn SchemeSyntax(Value:&str) -> bool {
 
 	Characters.all(|Character| {
 		Character.is_ascii_alphanumeric()
-
 			|| matches!(Character, '+' | '-' | '.')
 	})
 }
 
 /// Validates the URI-scheme table.
 pub fn Table(Rows:&[Row]) -> Result<(), Error> {
+	let mut Symbols:BBTreeSet<&str> = BBTreeSet::new();
 
-	let mut Symbols:BTreeSet<&str> = BTreeSet::new();
-
-	let mut Schemes:BTreeSet<&str> = BTreeSet::new();
+	let mut Schemes:BBTreeSet<&str> = BBTreeSet::new();
 
 	let mut Fallbacks:usize = 0;
 
 	for Each in Rows {
 		for (Name, Value) in [
 			("Scheme", Each.Scheme),
-
 			("Symbol", Each.Symbol),
-
 			("Owner", Each.Owner),
-
 			("Docs", Each.Docs),
 		] {
 			if Value.trim().is_empty() {
@@ -73,7 +67,6 @@ pub fn Table(Rows:&[Row]) -> Result<(), Error> {
 			if !Origin::Known.contains(OriginName) {
 				return Err(Error::UnknownOrigin(format!(
 					"{}:{}",
-
 					Each.Symbol, OriginName
 				)));
 			}
@@ -101,7 +94,6 @@ pub fn Table(Rows:&[Row]) -> Result<(), Error> {
 					Some(First) if First.is_ascii_alphabetic() => {
 						Characters.all(|Character| {
 							Character.is_ascii_alphanumeric()
-
 								|| matches!(Character, '+' | '-' | '.')
 						})
 					},
@@ -141,7 +133,7 @@ pub fn Table(Rows:&[Row]) -> Result<(), Error> {
 	Ok(())
 }
 
-use std::collections::BTreeSet;
+use bbtree::unsync::BBTreeSet;
 
 use super::{
 	Error::Enum as Error,
@@ -151,19 +143,16 @@ use super::{
 
 /// Whether `Path` is a Windows drive path such as `C:/a` or `C:\a`.
 fn IsDrivePath(Path:&str) -> bool {
-
 	let Bytes = Path.as_bytes();
 
 	Bytes.len() >= 3
 		&& Bytes[0].is_ascii_alphabetic()
-
 		&& Bytes[1] == b':'
 		&& matches!(Bytes[2], b'/' | b'\\')
 }
 
 /// Validates one authority and path against a row's rules.
 pub fn AuthorityPath(Row:&Row, Authority:&str, Path:&str) -> Result<(), Error> {
-
 	match Row.Authority {
 		Authority::Required if Authority.is_empty() => {
 			return Err(Error::AuthorityRequired(Row.Scheme.to_string()));

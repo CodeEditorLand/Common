@@ -3,7 +3,6 @@
 /// A reference to one handler row (`HandlerRegistry` key).
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Struct {
-
 	/// The wire name the handler is registered under.
 	pub Wire:String,
 

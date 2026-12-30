@@ -22,7 +22,6 @@
 /// Scan the audited DTO sources and return `(scanned acronym fields,
 /// violations)`.
 pub fn Fn() -> (usize, Vec<String>) {
-
 	let Root =
 		Path::new(env!("CARGO_MANIFEST_DIR")).join("Configuration/Source");
 
@@ -33,37 +32,21 @@ pub fn Fn() -> (usize, Vec<String>) {
 	for Relative in {
 		let Eliminated:[&str; 17] = [
 			"Contract/Chat/DTO/Resource/ChatResource.rs",
-
 			"Contract/Debug/DTO/Inspect/DebugThread.rs",
-
 			"Contract/Diagnostic/DTO/DiagnosticChangeEvent.rs",
-
 			"Services/Project/SourceControlManagement/DTO/Create.rs",
-
 			"Services/Project/SourceControlManagement/DTO/GroupUpdate.rs",
-
 			"Services/Project/SourceControlManagement/DTO/Provider.rs",
-
 			"Services/Project/SourceControlManagement/DTO/QuickDiff/QuickDiffState.rs",
-
 			"Services/Project/SourceControlManagement/DTO/Resource.rs",
-
 			"Services/Project/Workspace/DTO/FileEvent/FileRenamePair.rs",
-
 			"Services/Project/Workspace/DTO/Folder/WorkspaceFolder.rs",
-
 			"Services/Project/Workspace/DTO/Folder/WorkspaceFolderRef.rs",
-
 			"Services/Surface/UserInterface/DTO/Message.rs",
-
 			"Services/Surface/UserInterface/DTO/QuickPickItem.rs",
-
 			"Services/Surface/Window/DTO/Session/BrowserTab.rs",
-
 			"Services/Surface/Window/DTO/Session/InputBoxSession.rs",
-
 			"Services/Surface/Window/DTO/Session/QuickPickSession.rs",
-
 			"Workbench/LanguageFeature/Contract/DTO/Location.rs",
 		];
 
@@ -92,11 +75,8 @@ pub fn Fn() -> (usize, Vec<String>) {
 			}
 
 			if Trimmed.is_empty()
-
 				|| Trimmed.starts_with("//")
-
 				|| Trimmed.starts_with("#[")
-
 			{
 				continue;
 			}
@@ -112,7 +92,6 @@ pub fn Fn() -> (usize, Vec<String>) {
 
 						if !Pending
 							.contains(&format!("rename = \"{Expected}\""))
-
 							|| !Aliased
 						{
 							Violations.push(format!(
@@ -140,7 +119,6 @@ pub fn Fn() -> (usize, Vec<String>) {
 /// The expected camelCase wire spelling of an acronym field, or `None` when
 /// the field name does not end in an uppercase acronym.
 fn Camel(Name:&str) -> Option<String> {
-
 	for Token in ["URIs", "URLs", "IDs", "URI", "URL", "ID"] {
 		let Some(Prefix) = Name.strip_suffix(Token) else {
 			continue;
@@ -152,7 +130,6 @@ fn Camel(Name:&str) -> Option<String> {
 				.next()
 				.is_some_and(|First| First.is_ascii_uppercase())
 				&& Prefix.chars().all(|Each| Each.is_ascii_alphanumeric())))
-
 		{
 			return None;
 		}

@@ -8,9 +8,7 @@
 
 #[test]
 fn Fn() {
-
 	use Common::UserInterface::DTO::Message::Struct as Message;
-
 	use TestSupport::{RoundTrip, Wire};
 
 	let Options = Message {
@@ -35,13 +33,11 @@ fn Fn() {
 
 	assert_eq!(
 		Wire::Key::Fn(&JSON, "detail"),
-
 		serde_json::json!("Something happened")
 	);
 
 	assert_eq!(
 		Wire::Key::Fn(&JSON, "itemList"),
-
 		serde_json::json!(["Retry", "Dismiss"])
 	);
 
@@ -49,7 +45,6 @@ fn Fn() {
 
 	assert_eq!(
 		Wire::Key::Fn(&JSON, "notificationId"),
-
 		serde_json::json!("notif-42")
 	);
 

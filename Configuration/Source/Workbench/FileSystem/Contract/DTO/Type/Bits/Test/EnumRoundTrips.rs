@@ -3,7 +3,6 @@
 /// Every enum variant survives a round trip through `Bits::Struct`.
 #[test]
 fn Fn() {
-
 	for Value in
 		[Enum::Unknown, Enum::File, Enum::Directory, Enum::SymbolicLink]
 	{
@@ -16,5 +15,4 @@ fn Fn() {
 }
 
 use super::super::Struct;
-
 use crate::FileSystem::DTO::Type::Enum;

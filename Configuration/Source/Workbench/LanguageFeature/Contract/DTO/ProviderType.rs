@@ -20,7 +20,6 @@
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[repr(u8)]
 pub enum Enum {
-
 	/// Provider for completion items.
 	Completion = 0,
 
@@ -224,19 +223,16 @@ mod Test {
 	fn WireNamesPreserveTheTwoRenames() {
 		assert_eq!(
 			serde_json::to_string(&Enum::URIHandler).expect("serialise"),
-
 			"\"UriHandler\""
 		);
 
 		assert_eq!(
 			serde_json::to_string(&Enum::ExternalURIOpener).expect("serialise"),
-
 			"\"ExternalUriOpener\""
 		);
 
 		assert_eq!(
 			serde_json::to_string(&Enum::Hover).expect("serialise"),
-
 			"\"Hover\""
 		);
 	}

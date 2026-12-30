@@ -36,25 +36,20 @@ use super::{
 
 const StatusItem_Registries:&[Runtime_Registry] = &[
 	Runtime_Registry {
-
 		Path:"Element/Mountain/Configuration/Source/ApplicationState/State/FeatureState/Diagnostics/Markers.rs",
 
 		Symbol:"ActiveStatusBarItems",
 
 		Role:"authoritative status bar entry map declaration",
 	},
-
 	Runtime_Registry {
-
 		Path:"Element/Mountain/Configuration/Source/Environment/Interface/StatusBarProvider/EntryManagement/SetStatusBarEntryImpl.rs",
 
 		Symbol:"ActiveStatusBarItems",
 
 		Role:"status bar entry upsert path",
 	},
-
 	Runtime_Registry {
-
 		Path:"Element/Sky/Source/Function/Sky/Bridge/InstallStatusbar.ts",
 
 		Symbol:"MessageAccessors",
@@ -65,16 +60,13 @@ const StatusItem_Registries:&[Runtime_Registry] = &[
 
 const SCMProvider_Registries:&[Runtime_Registry] = &[
 	Runtime_Registry {
-
 		Path:"Element/Cocoon/Source/Protocol/Generated/MainThreadProtocol.ts",
 
 		Symbol:"MainThreadSCMShape",
 
 		Role:"stock renderer SCM ownership rows",
 	},
-
 	Runtime_Registry {
-
 		Path:"Element/Mountain/Test/App/FunctionalSmoke.mjs",
 
 		Symbol:"orphanDomSCMHandles",
@@ -85,34 +77,27 @@ const SCMProvider_Registries:&[Runtime_Registry] = &[
 
 const Command_Registries:&[Runtime_Registry] = &[
 	Runtime_Registry {
-
 		Path:"Element/Mountain/Configuration/Generated/Rest/Commands.rs",
 
 		Symbol:"pub const ALL",
 
 		Role:"generated full command catalogue",
 	},
-
 	Runtime_Registry {
-
 		Path:"Element/Mountain/Configuration/Generated/ContributionRegistry.rs",
 
 		Symbol:"CONTRIBUTION_COMMANDS",
 
 		Role:"generated runtime command gateway rows",
 	},
-
 	Runtime_Registry {
-
 		Path:"Element/Mountain/Configuration/Source/Command/Registry.rs",
 
 		Symbol:"Contribution_Command_Of",
 
 		Role:"runtime command gateway lookup",
 	},
-
 	Runtime_Registry {
-
 		Path:"Element/Mountain/Configuration/Source/Command/Bootstrap/Registration/RegisterNativeCommands.rs",
 
 		Symbol:"RouteHandlers",
@@ -123,16 +108,13 @@ const Command_Registries:&[Runtime_Registry] = &[
 
 const Webview_Registries:&[Runtime_Registry] = &[
 	Runtime_Registry {
-
 		Path:"Element/Mountain/Configuration/Source/ApplicationState/State/FeatureState/Surface/Webviews/WebviewState.rs",
 
 		Symbol:"ActiveWebviews",
 
 		Role:"webview state map keyed by webview handle",
 	},
-
 	Runtime_Registry {
-
 		Path:"Element/Mountain/Configuration/Source/Environment/Interface/WebviewProvider/Contract/ImplWebviewProvider.rs",
 
 		Symbol:"Webviews.Contains",
@@ -143,16 +125,13 @@ const Webview_Registries:&[Runtime_Registry] = &[
 
 const Terminal_Registries:&[Runtime_Registry] = &[
 	Runtime_Registry {
-
 		Path:"Element/Mountain/Configuration/Source/ApplicationState/State/FeatureState/Surface/Terminals.rs",
 
 		Symbol:"ActiveTerminals",
 
 		Role:"terminal state map keyed by terminal id",
 	},
-
 	Runtime_Registry {
-
 		Path:"Element/Mountain/Configuration/Source/Environment/Runtime/TerminalProvider/Contract/ImplTerminalProvider.rs",
 
 		Symbol:"TerminalState",
@@ -163,34 +142,27 @@ const Terminal_Registries:&[Runtime_Registry] = &[
 
 const Test_Registries:&[Runtime_Registry] = &[
 	Runtime_Registry {
-
 		Path:"Element/Mountain/Configuration/Source/Environment/Runtime/TestProvider/Contract/ImplTesting.rs",
 
 		Symbol:"TestFollowupProviders",
 
 		Role:"test followup provider handles",
 	},
-
 	Runtime_Registry {
-
 		Path:"Element/Mountain/Configuration/Source/Environment/Runtime/TestProvider.rs",
 
 		Symbol:"CreateTestRun",
 
 		Role:"test run handle minting",
 	},
-
 	Runtime_Registry {
-
 		Path:"Element/Mountain/Configuration/Source/ApplicationState/State/FeatureState/Runtime/MainThreadFeatures/Testing/TestingState.rs",
 
 		Symbol:"NextRunID",
 
 		Role:"test run id counter and run registry",
 	},
-
 	Runtime_Registry {
-
 		Path:"Element/Mountain/Configuration/Source/ApplicationState/State/FeatureState/Runtime/MainThreadFeatures/Features/ServiceState.rs",
 
 		Symbol:"TestFollowupProviders",
@@ -201,16 +173,13 @@ const Test_Registries:&[Runtime_Registry] = &[
 
 const Debug_Registries:&[Runtime_Registry] = &[
 	Runtime_Registry {
-
 		Path:"Element/Mountain/Configuration/Source/ApplicationState/State/FeatureState/Runtime/Debug/DebugState.rs",
 
 		Symbol:"DebugAdapterHandles",
 
 		Role:"debug session, adapter handle and breakpoint state maps",
 	},
-
 	Runtime_Registry {
-
 		Path:"Element/Mountain/Configuration/Source/ApplicationState/State/FeatureState/Runtime/Debug/DebugState/RegisterDebugConfigurationProvider.rs",
 
 		Symbol:"ProviderHandle",
@@ -221,25 +190,20 @@ const Debug_Registries:&[Runtime_Registry] = &[
 
 const LanguageProvider_Registries:&[Runtime_Registry] = &[
 	Runtime_Registry {
-
 		Path:"Element/Mountain/Configuration/Source/ApplicationState/State/ExtensionState/ProviderRegistration.rs",
 
 		Symbol:"LanguageProviders",
 
 		Role:"language provider state map keyed by u32 handle",
 	},
-
 	Runtime_Registry {
-
 		Path:"Element/Mountain/Configuration/Source/ApplicationState/State/ExtensionState/ProviderRegistration/RegisterProvider.rs",
 
 		Symbol:"RegisterProvider",
 
 		Role:"language provider registration path",
 	},
-
 	Runtime_Registry {
-
 		Path:"Element/Mountain/Configuration/Source/Environment/Language/LanguageFeatureProvider/Registration/RegisterProvider.rs",
 
 		Symbol:"RegisterProvider",
@@ -251,7 +215,6 @@ const LanguageProvider_Registries:&[Runtime_Registry] = &[
 /// The one authored per-object ownership family table.
 pub const Rows:&[Row] = &[
 	Row {
-
 		Family:Family::StatusItem,
 
 		Symbol:"StatusItem",
@@ -274,9 +237,7 @@ pub const Rows:&[Row] = &[
 
 		Docs:"Status bar entry id and transient status message id; extension entries upsert by id, transient messages are owned by Mountain/Vine.",
 	},
-
 	Row {
-
 		Family:Family::SCMProvider,
 
 		Symbol:"SCMProvider",
@@ -299,9 +260,7 @@ pub const Rows:&[Row] = &[
 
 		Docs:"SCM provider handle rendered as scm<handle>; stock MainThreadSCM owns providers, Mountain keeps only native git data side effects.",
 	},
-
 	Row {
-
 		Family:Family::Command,
 
 		Symbol:"Command",
@@ -324,9 +283,7 @@ pub const Rows:&[Row] = &[
 
 		Docs:"Command id from generated contribution rows plus native and extension registrations; duplicate ids are refused by the ledger and the command-id uniqueness gate.",
 	},
-
 	Row {
-
 		Family:Family::Webview,
 
 		Symbol:"Webview",
@@ -349,9 +306,7 @@ pub const Rows:&[Row] = &[
 
 		Docs:"Webview panel or view handle; one owner per handle, disposed with the panel.",
 	},
-
 	Row {
-
 		Family:Family::Terminal,
 
 		Symbol:"Terminal",
@@ -374,9 +329,7 @@ pub const Rows:&[Row] = &[
 
 		Docs:"Terminal instance id minted by TerminalState.GetNextTerminalIdentifier; one owner per instance, disposed on exit.",
 	},
-
 	Row {
-
 		Family:Family::Test,
 
 		Symbol:"Test",
@@ -399,9 +352,7 @@ pub const Rows:&[Row] = &[
 
 		Docs:"Test controller id, test-run-<N> run handle and followup provider handle; one owner per controller and run.",
 	},
-
 	Row {
-
 		Family:Family::Debug,
 
 		Symbol:"Debug",
@@ -424,9 +375,7 @@ pub const Rows:&[Row] = &[
 
 		Docs:"Debug session id, adapter handle, configuration provider handle and breakpoint id; one owner per session and provider handle.",
 	},
-
 	Row {
-
 		Family:Family::LanguageProvider,
 
 		Symbol:"LanguageProvider",

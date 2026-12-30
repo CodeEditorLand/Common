@@ -8,7 +8,6 @@ pub(in crate::Communication::Transport::Contract::Manifest) fn Fn(
 
 	Names:&[String],
 ) -> Result<(), String> {
-
 	let mut Seen:BBTreeSet<&str> = BBTreeSet::new();
 
 	for Name in Names {

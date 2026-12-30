@@ -19,7 +19,6 @@
 
 /** Closed set of request origins. */
 export const Origin = {
-
 	ExtHost: "extHost",
 
 	Mountain: "mountain",
@@ -39,7 +38,6 @@ export const OriginField = "Origin";
 
 /** Stamped round-trip request envelope (reuses Mountain's existing shape). */
 export interface OriginEnvelope<T = unknown> {
-
 	readonly Origin: Origin;
 
 	readonly RequestIdentifier: string;
@@ -52,7 +50,6 @@ export type OriginProvenance = "stamped" | "legacy";
 
 /** Resolved provenance of one incoming frame. */
 export interface ResolvedOrigin<T = unknown> {
-
 	readonly Origin: Origin;
 
 	readonly Provenance: OriginProvenance;
@@ -70,7 +67,6 @@ export const IsOrigin = (Value: unknown): Value is Origin =>
 
 /** Read a valid stamped origin, or `undefined` for an unstamped legacy frame. */
 export const ReadOrigin = (Raw: unknown): Origin | undefined => {
-
 	if (!Raw || typeof Raw !== "object" || Array.isArray(Raw)) return undefined;
 
 	const Stamped = (Raw as Record<string, unknown>)[OriginField];
@@ -80,7 +76,6 @@ export const ReadOrigin = (Raw: unknown): Origin | undefined => {
 
 /** Read a non-empty round-trip request identifier from a frame. */
 export const ReadRequestIdentifier = (Raw: unknown): string | undefined => {
-
 	if (!Raw || typeof Raw !== "object" || Array.isArray(Raw)) return undefined;
 
 	const Identifier = (Raw as Record<string, unknown>)["RequestIdentifier"];
@@ -104,7 +99,6 @@ export const StampOrigin = <T>(
 
 	Frame: T,
 ): T & { Origin: Origin } => {
-
 	if (Frame && typeof Frame === "object" && !Array.isArray(Frame)) {
 		return { ...(Frame as object), [OriginField]: OriginValue } as T & {
 			Origin: Origin;
@@ -137,7 +131,6 @@ export const LegacyOriginOf = (
 
 	Fallback: Origin = Origin.Wind,
 ): Origin => {
-
 	if (IsWrappedEnvelope(Raw)) return Origin.ExtHost;
 
 	if (
@@ -158,14 +151,11 @@ export const ResolveOrigin = <T = unknown>(
 
 	Fallback: Origin = Origin.Wind,
 ): ResolvedOrigin<T> => {
-
 	const Stamped = ReadOrigin(Raw);
 
 	const Record =
 		Raw && typeof Raw === "object" && !Array.isArray(Raw)
-
 			? (Raw as Record<string, unknown>)
-
 			: undefined;
 
 	const Payload = (

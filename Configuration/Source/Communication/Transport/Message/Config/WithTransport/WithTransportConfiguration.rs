@@ -1,7 +1,6 @@
 //! # Transport::Config::WithTransportConfiguration: Struct method
 
 impl Struct {
-
 	/// Adds a transport-specific configuration override.
 	pub fn WithTransportConfiguration(
 		mut self,
@@ -16,10 +15,9 @@ impl Struct {
 	}
 }
 
-use std::{collections::HashMap, time::Duration};
+use std::time::Duration;
 
 use serde::{Deserialize, Serialize};
 
 use crate::Transport::Type;
-
 use super::super::Struct;

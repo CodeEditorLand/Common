@@ -8,7 +8,6 @@
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
-
 	/// Whether the window currently has input focus.
 	#[serde(default = "super::DefaultFocused::Fn")]
 	pub IsFocused:bool,
@@ -30,9 +29,7 @@ pub struct Struct {
 pub mod ImplDefault;
 
 use serde::{Deserialize, Serialize};
-
 use serde_json::Value;
-
 use url::Url;
 
 use crate::Utility::URLSerializationHelper;

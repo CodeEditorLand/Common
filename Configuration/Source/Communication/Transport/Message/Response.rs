@@ -24,7 +24,6 @@
 /// A unified response message that can be received over any transport.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Struct {
-
 	/// Correlation ID matching the request.
 	#[serde(rename = "correlationID", alias = "CorrelationIdentifier")]
 	pub CorrelationID:Correlation::Type,
@@ -41,8 +40,8 @@ pub struct Struct {
 	pub Error:Option<Error::Struct>,
 
 	/// Additional response metadata.
-	#[serde(skip_serializing_if = "HashMap::is_empty")]
-	pub Metadata:HashMap<String, String>,
+	#[serde(skip_serializing_if = "BBTreeMap::is_empty")]
+	pub Metadata:BBTreeMap<String, String>,
 
 	/// Timestamp when the response was generated (microseconds since Unix
 	/// epoch).
@@ -68,8 +67,7 @@ pub mod Error;
 #[cfg(test)]
 pub mod Test;
 
-use std::collections::HashMap;
-
+use bbtree::unsync::BBTreeMap;
 use serde::{Deserialize, Serialize};
 
 use crate::Transport::{Correlation, Strategy, Timestamp};

@@ -5,12 +5,10 @@
 /// envelope, coalescing and limit constants match the carrier contracts.
 #[test]
 fn Fn() {
-
 	assert!(Common::Transport::Policy::Validate().is_ok());
 
 	assert_eq!(
 		Common::Generated::TransportPolicy::Schema,
-
 		"Land.TransportPolicy/1"
 	);
 
@@ -24,6 +22,7 @@ fn Fn() {
 		Cancellation,
 		Carrier,
 		Coalescing,
+		ENVELOPE_FIELDS,
 		Correlation,
 		ErrorShape,
 		FieldRole,
@@ -107,7 +106,6 @@ fn Fn() {
 
 	assert_eq!(
 		STDIO.Envelope,
-
 		Common::Generated::TransportPolicy::EnvelopeKind::OpaqueBytes
 	);
 
@@ -121,7 +119,6 @@ fn Fn() {
 		ResolveField(Carrier::gRPC, FieldRole::Request)
 			.expect("gRPC request field")
 			.Field,
-
 		"request"
 	);
 
@@ -135,7 +132,6 @@ fn Fn() {
 		ResolveField(Carrier::TauriIPC, FieldRole::Correlation)
 			.expect("Tauri correlation field")
 			.Field,
-
 		"correlationID"
 	);
 
@@ -143,7 +139,6 @@ fn Fn() {
 		ResolveField(Carrier::TauriIPC, FieldRole::CancelCorrelation)
 			.expect("Tauri cancel correlation field")
 			.Field,
-
 		"CorrelationID"
 	);
 
@@ -151,7 +146,6 @@ fn Fn() {
 		ResolveField(Carrier::WebSocket, FieldRole::Correlation)
 			.expect("WebSocket correlation field")
 			.Field,
-
 		"id"
 	);
 
@@ -159,29 +153,26 @@ fn Fn() {
 		ResolveField(Carrier::MessagePort, FieldRole::Correlation).is_none()
 	);
 
+	for Row in ENVELOPE_FIELDS {
+		let Found = ResolveField(Row.Carrier, Row.Role).expect("envelope field row");
+
+		assert_eq!(Found.Field, Row.Field);
+	}
+
 	assert!(ResolveField(Carrier::Stdio, FieldRole::Correlation).is_none());
 
 	assert_eq!(COALESCING_POLICIES.len(), 10);
 
 	for Channel in [
 		"sky://decorations/changed",
-
 		"sky://diagnostics/changed",
-
 		"sky://configuration/changed",
-
 		"sky://statusbar/create",
-
 		"sky://statusbar/set-entry",
-
 		"sky://statusbar/update",
-
 		"sky://statusbar/dispose",
-
 		"sky://statusbar/dispose-entry",
-
 		"sky://statusbar/set-message",
-
 		"sky://statusbar/dispose-message",
 	] {
 		let Row = ResolveCoalescing(Channel).expect("coalescing row");
@@ -231,7 +222,6 @@ fn Fn() {
 	assert!(
 		Common::Transport::Policy::Validate_Wires(&[
 			String::from("duplicate:wire"),
-
 			String::from("duplicate:wire"),
 		])
 		.is_err()

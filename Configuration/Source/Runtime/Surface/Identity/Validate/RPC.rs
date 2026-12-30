@@ -8,7 +8,6 @@ pub(in crate::Runtime::Surface::Identity) fn Fn(
 
 	Method:Option<&str>,
 ) -> String {
-
 	match Method {
 		Some(Method) => format!("{Family}/{Shape}/${Method}"),
 

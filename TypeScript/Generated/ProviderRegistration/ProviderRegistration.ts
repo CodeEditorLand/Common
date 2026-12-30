@@ -36,117 +36,101 @@ export interface ProviderRegistrationRow {
 	readonly Docs: string;
 }
 
-export const ProviderRegistrationRows: readonly ProviderRegistrationRow[] = [
-	{
-		Family: "languageFeatures",
-		KeyKind: "identifier",
-		Selector: true,
-		Owner: "Mountain/ExtensionState::ProviderRegistration",
-		Storage: "LanguageProviders",
-		Docs: "Language-feature providers keyed by scoped identifier (handle:<n> for Mountain provider handles, registry:<registryKey> for Sky registry entries); selector matching stays in ProviderRegistration::GetProvidersForDocument.",
-	},
-	{
-		Family: "diagnostics",
-		KeyKind: "identifier",
-		Selector: false,
-		Owner: "Mountain/FeatureState::Diagnostics",
-		Storage: "DiagnosticsMap",
-		Docs: "Diagnostic collections keyed by owner id; repeated sets by the same owner replace that owner's collection.",
-	},
-	{
-		Family: "decorations",
-		KeyKind: "identifier",
-		Selector: false,
-		Owner: "Mountain/FeatureState::Decorations",
-		Storage: "KnownTypeKeys",
-		Docs: "Decoration type keys lazily registered by the decorations state; the first registration wins and a duplicate is refused.",
-	},
-	{
-		Family: "sourceControlManagement",
-		KeyKind: "identifier",
-		Selector: false,
-		Owner: "Mountain/Sky SCM single owner",
-		Storage: "none (SCM registration closed)",
-		Docs: "SCM provider ids; the SCM single-owner closure removed Mountain SCM state, so the row keeps the typed id key for providers that register through the broker.",
-	},
-	{
-		Family: "quickDiff",
-		KeyKind: "identifier",
-		Selector: true,
-		Owner: "Mountain/MainThread.Services",
-		Storage: "QuickDiffProviders",
-		Docs: "Quick-diff providers keyed by provider id; the document selector is part of the stored registration.",
-	},
-	{
-		Family: "tests",
-		KeyKind: "identifier",
-		Selector: false,
-		Owner: "Mountain/TestProviderState + MainThread.Testing",
-		Storage: "Controllers",
-		Docs: "Test controllers keyed by controller identifier; the controller mirror is MainThread.Testing.Controllers.",
-	},
-	{
-		Family: "debug",
-		KeyKind: "identifier",
-		Selector: false,
-		Owner: "Mountain/FeatureState::Debug",
-		Storage: "DebugConfigurationProviders / DebugAdapterDescriptorFactories",
-		Docs: "Debug configuration providers and adapter descriptor factories keyed by scoped provider handle (configuration:<handle>, factory:<handle>); per-debug-type order stays in DebugConfigurationProviderLists.",
-	},
-	{
-		Family: "webviews",
-		KeyKind: "identifier",
-		Selector: false,
-		Owner: "Mountain/FeatureState::Webviews",
-		Storage: "ViewProviders / Serializers",
-		Docs: "Webview view providers and panel serializers keyed by view:<id> or serializer:<viewType>; the stored registration carries the sidecar and handle.",
-	},
-	{
-		Family: "terminals",
-		KeyKind: "identifier",
-		Selector: false,
-		Owner: "Mountain/MainThread.Services",
-		Storage: "TerminalQuickFixProviders / TerminalCompletionProviders",
-		Docs: "Terminal quick-fix and completion providers keyed by scoped provider handle; terminal profiles belong to the terminal-profile owner.",
-	},
-	{
-		Family: "tasks",
-		KeyKind: "handle",
-		Selector: false,
-		Owner: "Mountain/FeatureState::Tasks",
-		Storage: "TaskProviders",
-		Docs: "Ext-host task providers keyed by their numeric provider handle; the task type is the owner identity.",
-	},
-	{
-		Family: "comments",
-		KeyKind: "identifier",
-		Selector: false,
-		Owner: "Mountain/MainThread.Services",
-		Storage: "CommentControllers",
-		Docs: "Comment controllers keyed by their minted handle text; comment threads stay under CommentThreads.",
-	},
-	{
-		Family: "notebooks",
-		KeyKind: "identifier",
-		Selector: false,
-		Owner: "Mountain/FeatureState::MainThread.Notebooks",
-		Storage: "Serializers / Controllers / Renderers / CellStatusBarProviders / KernelSourceActionProviders",
-		Docs: "Notebook serializer, controller, renderer, status-bar and kernel source-action providers keyed by scoped handle or id.",
-	},
-	{
-		Family: "chat",
-		KeyKind: "identifier",
-		Selector: false,
-		Owner: "Mountain/FeatureState::MainThread.Chat + Services",
-		Storage: "Agents / AgentCompletionsProviders / ParticipantDetectionProviders / SessionCustomizationProviders / PromptFileProviders / SessionContentProviders / ContextProviders / DebugLogProviders / ChatCustomProvider registries",
-		Docs: "Chat agent, completion, participant, customization, prompt-file, session-content, context, debug-log and custom-agent providers keyed by scoped id or handle text.",
-	},
+const ProviderRegistrationStrings = [
+	"Mountain/ExtensionState::ProviderRegistration",
+	"LanguageProviders",
+	"Language-feature providers keyed by scoped identifier (handle:<n> for Mountain provider handles, registry:<registryKey> for Sky registry entries); selector matching stays in ProviderRegistration::GetProvidersForDocument.",
+	"Mountain/FeatureState::Diagnostics",
+	"DiagnosticsMap",
+	"Diagnostic collections keyed by owner id; repeated sets by the same owner replace that owner's collection.",
+	"Mountain/FeatureState::Decorations",
+	"KnownTypeKeys",
+	"Decoration type keys lazily registered by the decorations state; the first registration wins and a duplicate is refused.",
+	"Mountain/Sky SCM single owner",
+	"none (SCM registration closed)",
+	"SCM provider ids; the SCM single-owner closure removed Mountain SCM state, so the row keeps the typed id key for providers that register through the broker.",
+	"Mountain/MainThread.Services",
+	"QuickDiffProviders",
+	"Quick-diff providers keyed by provider id; the document selector is part of the stored registration.",
+	"Mountain/TestProviderState + MainThread.Testing",
+	"Controllers",
+	"Test controllers keyed by controller identifier; the controller mirror is MainThread.Testing.Controllers.",
+	"Mountain/FeatureState::Debug",
+	"DebugConfigurationProviders / DebugAdapterDescriptorFactories",
+	"Debug configuration providers and adapter descriptor factories keyed by scoped provider handle (configuration:<handle>, factory:<handle>); per-debug-type order stays in DebugConfigurationProviderLists.",
+	"Mountain/FeatureState::Webviews",
+	"ViewProviders / Serializers",
+	"Webview view providers and panel serializers keyed by view:<id> or serializer:<viewType>; the stored registration carries the sidecar and handle.",
+	"TerminalQuickFixProviders / TerminalCompletionProviders",
+	"Terminal quick-fix and completion providers keyed by scoped provider handle; terminal profiles belong to the terminal-profile owner.",
+	"Mountain/FeatureState::Tasks",
+	"TaskProviders",
+	"Ext-host task providers keyed by their numeric provider handle; the task type is the owner identity.",
+	"CommentControllers",
+	"Comment controllers keyed by their minted handle text; comment threads stay under CommentThreads.",
+	"Mountain/FeatureState::MainThread.Notebooks",
+	"Serializers / Controllers / Renderers / CellStatusBarProviders / KernelSourceActionProviders",
+	"Notebook serializer, controller, renderer, status-bar and kernel source-action providers keyed by scoped handle or id.",
+	"Mountain/FeatureState::MainThread.Chat + Services",
+	"Agents / AgentCompletionsProviders / ParticipantDetectionProviders / SessionCustomizationProviders / PromptFileProviders / SessionContentProviders / ContextProviders / DebugLogProviders / ChatCustomProvider registries",
+	"Chat agent, completion, participant, customization, prompt-file, session-content, context, debug-log and custom-agent providers keyed by scoped id or handle text.",
+] as const;
+
+const ProviderRegistrationColumns: readonly (readonly [ProviderRegistrationFamily, ProviderRegistrationKeyKind, number, number, number, number])[] = [
+	["languageFeatures", "identifier", 1, 0, 1, 2],
+	["diagnostics", "identifier", 0, 3, 4, 5],
+	["decorations", "identifier", 0, 6, 7, 8],
+	["sourceControlManagement", "identifier", 0, 9, 10, 11],
+	["quickDiff", "identifier", 1, 12, 13, 14],
+	["tests", "identifier", 0, 15, 16, 17],
+	["debug", "identifier", 0, 18, 19, 20],
+	["webviews", "identifier", 0, 21, 22, 23],
+	["terminals", "identifier", 0, 12, 24, 25],
+	["tasks", "handle", 0, 26, 27, 28],
+	["comments", "identifier", 0, 12, 29, 30],
+	["notebooks", "identifier", 0, 31, 32, 33],
+	["chat", "identifier", 0, 34, 35, 36],
+];
+
+export const ProviderRegistrationRows: readonly ProviderRegistrationRow[] = ProviderRegistrationColumns.map(([Family, KeyKind, Selector, Owner, Storage, Docs]) => ({
+	Family,
+	KeyKind,
+	Selector: Selector === 1,
+	Owner: ProviderRegistrationStrings[Owner]!,
+	Storage: ProviderRegistrationStrings[Storage]!,
+	Docs: ProviderRegistrationStrings[Docs]!,
+}));
+
+const ProviderRegistrationOrder: readonly number[] = [
+	12,
+	10,
+	6,
+	2,
+	1,
+	0,
+	11,
+	4,
+	3,
+	9,
+	8,
+	5,
+	7,
 ];
 
 export const ProviderRegistrationRowOf = (
 	Family: string,
-): ProviderRegistrationRow | undefined =>
-	ProviderRegistrationRows.find((Row) => Row.Family === Family);
+): ProviderRegistrationRow | undefined => {
+	let Low = 0;
+	let High = ProviderRegistrationOrder.length - 1;
+	while (Low <= High) {
+		const Middle = (Low + High) >>> 1;
+		const Row = ProviderRegistrationRows[ProviderRegistrationOrder[Middle]!]!;
+		if (Row.Family === Family) return Row;
+		if (Row.Family < Family) Low = Middle + 1;
+		else High = Middle - 1;
+	}
+	return undefined;
+};
 
 export type ProviderRegistrationRefusalCode =
 	| "provider.registration.duplicate"

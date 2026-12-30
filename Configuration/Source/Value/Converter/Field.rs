@@ -18,7 +18,6 @@
 /// One field conversion row.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Struct {
-
 	/// The upstream VS Code dotted path.
 	pub Upstream:&'static str,
 

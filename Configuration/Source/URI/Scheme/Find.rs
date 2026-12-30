@@ -14,7 +14,6 @@
 
 /// Exact row for `Scheme`, ignoring ASCII case.
 pub fn Exact(Scheme:&str) -> Option<&'static Row> {
-
 	let Lower = Scheme.to_ascii_lowercase();
 
 	Table::Rows.iter().find(|Each| {
@@ -24,7 +23,6 @@ pub fn Exact(Scheme:&str) -> Option<&'static Row> {
 
 /// Resolves the row for `Scheme`, ignoring ASCII case.
 pub fn Fn(Scheme:&str) -> &'static Row {
-
 	let Lower = Scheme.to_ascii_lowercase();
 
 	if let Some(Row) = Table::Rows.iter().find(|Each| {

@@ -3,7 +3,6 @@
 /// `Connection` sets `ConnectionFailed` and carries the message.
 #[test]
 fn Fn() {
-
 	let Error = Struct::Connection("Connection refused");
 
 	assert_eq!(Error.Code, Code::Enum::ConnectionFailed);
@@ -12,5 +11,4 @@ fn Fn() {
 }
 
 use super::super::Struct;
-
 use crate::Transport::Strategy::Code;

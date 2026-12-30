@@ -26,6 +26,8 @@ import { fileURLToPath } from "node:url";
 
 import { beforeEach, describe, expect, it } from "vitest";
 
+import { DiagnosticEventRegistry } from "../TypeScript/Function/DiagnosticRegistry.js";
+
 import RecordDiagnostic, {
 	DiagnosticEvent,
 	MaximumDiagnosticCode,
@@ -40,8 +42,6 @@ import RecordDiagnostic, {
 	SetDiagnosticSink,
 	WithDiagnosticCorrelation,
 } from "../TypeScript/Function/RecordDiagnostic.js";
-
-import { DiagnosticEventRegistry } from "../TypeScript/Function/DiagnosticRegistry.js";
 
 const LandRoot = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
 
@@ -327,7 +327,6 @@ describe("RecordDiagnostic", () => {
 			Object.keys(
 				JSON.parse(RenderDiagnosticJSON(Record)) as Record<
 					string,
-
 					unknown
 				>,
 			),

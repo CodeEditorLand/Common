@@ -9,11 +9,8 @@
 
 #[test]
 fn Fn() {
-
 	use Common::SourceControlManagement::DTO::Create::Struct as Create;
-
 	use TestSupport::{RoundTrip, Wire};
-
 	use url::Url;
 
 	let Icon = serde_json::json!({ "color": "themeColor", "id": "git" });
@@ -43,7 +40,6 @@ fn Fn() {
 
 	assert_eq!(
 		Wire::Key::Fn(&JSON, "rootUri"),
-
 		serde_json::json!("file:///workspace")
 	);
 
@@ -71,7 +67,6 @@ fn Fn() {
 			"parentHandle": 2,
 			"rootURI": "file:///workspace"
 		}),
-
 		&Made,
 	);
 

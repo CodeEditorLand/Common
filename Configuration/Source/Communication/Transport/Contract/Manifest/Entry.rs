@@ -68,49 +68,28 @@ pub mod Policy;
 pub mod Priority;
 
 pub use Policy::{
-
 	Backpressure::Struct as Backpressure,
-
 	Cancellation::Struct as Cancellation,
-
 	Reconnect::Struct as Reconnect,
 };
-
 pub use Priority::{
-
 	FromName::Fn as PriorityFromName,
-
 	Name::Fn as PriorityName,
 };
-
 pub use Reference::{
-
 	ChannelID::Struct as ChannelID,
-
 	EffectClaimRef::Struct as EffectClaimRef,
-
 	HandlerRef::Struct as HandlerRef,
-
 	ProxyRef::Struct as ProxyRef,
-
 	ShapeRef::Struct as ShapeRef,
 };
-
 pub use Row::{Channel::Struct as Channel, Entry::Struct as Entry};
-
 pub use Vocabulary::{
-
 	BackpressureMode::Enum as BackpressureMode,
-
 	ChannelKind::Enum as ChannelKind,
-
 	Direction::Enum as Direction,
-
 	Kind::Enum as Kind,
-
 	Plane::Enum as Plane,
-
 	ShapeSource::Enum as ShapeSource,
-
 	Wire::Enum as Wire,
 };

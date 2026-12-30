@@ -3,7 +3,6 @@
 /// An unknown or empty wire string is refused.
 #[test]
 fn Fn() {
-
 	assert!(Enum::from_str("nope:nope").is_err());
 
 	assert!(Enum::from_str("").is_err());

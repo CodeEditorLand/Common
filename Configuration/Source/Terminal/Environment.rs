@@ -35,7 +35,6 @@
 /// One terminal environment fact.
 #[derive(Clone, Copy, Debug)]
 pub struct Row {
-
 	/// Environment key or key prefix.
 	pub Key:&'static str,
 
@@ -65,7 +64,6 @@ pub struct Row {
 /// Environment row kind.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Kind {
-
 	/// Drop inherited keys with this prefix.
 	StripPrefix,
 
@@ -82,7 +80,6 @@ pub enum Kind {
 /// Merge layer.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Layer {
-
 	/// Inherited process environment.
 	Inherited,
 
@@ -111,9 +108,8 @@ pub enum Layer {
 /// The merged environment and the launch keys removed from the child command.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Merged {
-
 	/// Final merged environment map.
-	pub Environment:HashMap<String, String>,
+	pub Environment:BBTreeMap<String, String>,
 
 	/// Launch override keys whose value was `None`; the caller must call
 	/// `env_remove` for each.
@@ -132,12 +128,11 @@ pub fn Merge<Collection>(
 
 	Nonce:&str,
 
-	Overrides:Option<&HashMap<String, Option<String>>>,
+	Overrides:Option<&BBTreeMap<String, Option<String>>>,
 ) -> Merged
 where
-	Collection: FnOnce(&mut HashMap<String, String>), {
-
-	let mut Map:HashMap<String, String> = HashMap::new();
+	Collection: FnOnce(&mut BBTreeMap<String, String>), {
+	let mut Map:BBTreeMap<String, String> = BBTreeMap::new();
 
 	for (Key, Value) in Inherited {
 		if !IsInternalKey(&Key) {
@@ -149,16 +144,10 @@ where
 
 	ApplyCollection(&mut Map);
 
-	let mut Names:Vec<String> = Map.keys().cloned().collect();
+	let mut Folded:BBTreeMap<String, String> = BBTreeMap::new();
 
-	Names.sort();
-
-	let mut Folded:HashMap<String, String> = HashMap::new();
-
-	for Key in &Names {
-		if let Some(Value) = Map.get(Key) {
-			Set(Host, &mut Folded, Key, Value);
-		}
+	for (Key, Value) in &Map {
+		Set(Host, &mut Folded, Key, Value);
 	}
 
 	let mut Map = Folded;
@@ -176,13 +165,9 @@ where
 	let mut Removed:Vec<String> = Vec::new();
 
 	if let Some(Overrides) = Overrides {
-		let mut Keys:Vec<&String> = Overrides.keys().collect();
-
-		Keys.sort();
-
-		for Key in Keys {
-			match Overrides.get(Key) {
-				Some(Some(Value)) => {
+		for (Key, Value) in Overrides {
+			match Value {
+				Some(Value) => {
 					Set(Host, &mut Map, Key, Value);
 				},
 
@@ -202,16 +187,14 @@ where
 fn ApplyLayer(
 	Host:super::Platform::Enum,
 
-	Map:&mut HashMap<String, String>,
+	Map:&mut BBTreeMap<String, String>,
 
 	Layer:Layer,
 ) {
-
 	for Each in super::Table::EnvironmentRows {
 		if Each.Layer == Layer
 			&& Each.Kind == Kind::Set
 			&& super::Platform::MatchesFor(Host, Each.Platform)
-
 		{
 			Set(Host, Map, Each.Key, Each.Value);
 		}
@@ -222,13 +205,12 @@ fn ApplyLayer(
 pub fn Set(
 	Host:super::Platform::Enum,
 
-	Environment:&mut HashMap<String, String>,
+	Environment:&mut BBTreeMap<String, String>,
 
 	Key:&str,
 
 	Value:&str,
 ) {
-
 	Remove(Host, Environment, Key);
 
 	Environment.insert(Key.to_string(), Value.to_string());
@@ -238,11 +220,10 @@ pub fn Set(
 pub fn Remove(
 	Host:super::Platform::Enum,
 
-	Environment:&mut HashMap<String, String>,
+	Environment:&mut BBTreeMap<String, String>,
 
 	Key:&str,
 ) {
-
 	if Host == super::Platform::Enum::Windows {
 		Environment.retain(|Existing, _| !Existing.eq_ignore_ascii_case(Key));
 	} else {
@@ -252,10 +233,9 @@ pub fn Remove(
 
 /// Whether `Key` starts with a stripped internal prefix.
 pub fn IsInternalKey(Key:&str) -> bool {
-
 	super::Table::EnvironmentRows
 		.iter()
 		.any(|Each| Each.Kind == Kind::StripPrefix && Key.starts_with(Each.Key))
 }
 
-use std::collections::HashMap;
+use bbtree::unsync::BBTreeMap;

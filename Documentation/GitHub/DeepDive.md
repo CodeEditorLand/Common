@@ -65,7 +65,7 @@ implement the contracts.
 | **Universal Error Handling** | One `Error::Common::Enum` covers every service domain, with conversions from I/O, JSON, URL, UUID and Tauri errors.      | `Configuration/Source/Runtime/Error.rs`                                                                                      |
 | **Contract-First Design**    | DTOs, traits and error variants are defined before implementations.                                                      | `Configuration/Source/Runtime/DTO.rs`, Maintain's typed `Derive::DTO::Manifest` family table                                 |
 | **No Element Dependencies**  | The manifest depends on Substrate crates and external crates only; no Element crate is a dependency.                     | `Cargo.toml`                                                                                                                 |
-| **Single Define Table**      | Bundler defines live in one Rust table and are mirrored to [Wind][Wind] 🍃 so bundlers cannot drift.                      | `Configuration/Source/Runtime/Build/`                                                                                        |
+| **Single Define Table**      | Bundler defines live in one Rust table and are mirrored to [Wind][Wind] 🍃 so bundlers cannot drift.                     | `Configuration/Source/Runtime/Build/`                                                                                        |
 | **Purity**                   | No gRPC server, network transport implementation or Tauri application logic; `tauri` supplies only the error conversion. | `Cargo.toml`, `Configuration/Source/Runtime/Error.rs`                                                                        |
 | **Boundary Gate**            | The product-plane boundary gate refuses forbidden tokens, forbidden dependencies, local ledgers and facades.             | `Configuration/Source/Runtime/Boundary.rs`                                                                                   |
 
@@ -444,14 +444,14 @@ graph LR
 | `Telemetry::Capture::Session` | Emits `land:<tier>:session:start` with `pid`, `os` and `arch`; `Initialize` calls it once per process                                                                                                                                                                                                                        |
 | `Telemetry::EmitOTLPSpan`     | `Span::Fn` delegates to `Console::Telemetry::Emit::Traces::Span_Gated::Fn`; `Now::Fn` returns wall-clock Unix-epoch nanoseconds; the in-crate `Payload` builder uses `service.name` `land-editor-<Tier>`, `service.version` from `CARGO_PKG_VERSION` and `land.tier` (emission itself goes through Console's gated exporter) |
 | `Telemetry::Traceparent`      | Builds and parses W3C `traceparent`; rejects uppercase or all-zero identifiers                                                                                                                                                                                                                                               |
-| `Telemetry::Tier`             | [`Mountain`][Mountain] ⛰️, [`Air`][Air] 🪁, [`Echo`][Echo] 📣, [`Rest`][Rest] ⛱️, [`Grove`][Grove] 🌳, [`Mist`][Mist] 🌫️, [`SideCar`][SideCar] 🚃, [`Common`][Common] 🧑🏻‍🏭; `AsStr` returns the lowercase wire string                                                                                                            |
+| `Telemetry::Tier`             | [`Mountain`][Mountain] ⛰️, [`Air`][Air] 🪁, [`Echo`][Echo] 📣, [`Rest`][Rest] ⛱️, [`Grove`][Grove] 🌳, [`Mist`][Mist] 🌫️, [`SideCar`][SideCar] 🚃, [`Common`][Common] 🧑🏻‍🏭; `AsStr` returns the lowercase wire string                                                                                                          |
 | `Telemetry::Initialize`       | Stores the tier once and emits the session-start span; a second call warns and emits nothing                                                                                                                                                                                                                                 |
 
 | Variable  | `.env.Land.Telemetry`   | Read by [`Common`][Common] 🧑🏻‍🏭              | Effect                                              |
-| --------- | ----------------------- | -------------------------------------------- | --------------------------------------------------- |
-| `Pipe`    | `http://127.0.0.1:4318` | `Telemetry::Configuration::Load`             | OTLP collector endpoint                             |
-| `Emit`    | `false`                 | `Telemetry::Configuration::Load`             | OTLP exporter switch                                |
-| `Capture` | `false`                 | `Telemetry::Configuration::Load`             | Master capture switch                               |
+| --------- | ----------------------- | ------------------------------------------ | --------------------------------------------------- |
+| `Pipe`    | `http://127.0.0.1:4318` | `Telemetry::Configuration::Load`           | OTLP collector endpoint                             |
+| `Emit`    | `false`                 | `Telemetry::Configuration::Load`           | OTLP exporter switch                                |
+| `Capture` | `false`                 | `Telemetry::Configuration::Load`           | Master capture switch                               |
 | `Trace`   | empty                   | Not read by [`Common`][Common] 🧑🏻‍🏭's loader | Span and element filter for the wider stack         |
 | `Record`  | `0`                     | Not read by [`Common`][Common] 🧑🏻‍🏭's loader | Gates [`Mountain`][Mountain] ⛰️'s dev-log file sink |
 
@@ -468,20 +468,20 @@ microseconds. `Span::Fn` passes no error to the exporter, so the span status is
 assembly through `Compositional::Element_Assembly!`: twelve materials,
 `Requires: ["clock"]` and `Provides: ["contracts"]`.
 
-| Material              | Division               | Operation | Input → Output     |
-| --------------------- | ---------------------- | --------- | ------------------ |
-| `Document`            | Notation               | Encode    | document → text    |
-| `Workspace`           | Archive                | Index     | root → workspace   |
-| `FileSystem`          | Archive                | Store     | path → entry       |
+| Material              | Division                | Operation | Input → Output     |
+| --------------------- | ----------------------- | --------- | ------------------ |
+| `Document`            | Notation                | Encode    | document → text    |
+| `Workspace`           | Archive                 | Index     | root → workspace   |
+| `FileSystem`          | Archive                 | Store     | path → entry       |
 | `Command`             | [Exchange][Exchange] 🔁 | Deliver   | request → response |
-| `ExtensionManagement` | Formation              | Bind      | parts → extension  |
-| `Terminal`            | Motion                 | Invoke    | command → process  |
-| `Webview`             | Interaction            | Render    | view → frame       |
+| `ExtensionManagement` | Formation               | Bind      | parts → extension  |
+| `Terminal`            | Motion                  | Invoke    | command → process  |
+| `Webview`             | Interaction             | Render    | view → frame       |
 | `IPC`                 | [Exchange][Exchange] 🔁 | Route     | message → channel  |
-| `Diagnostic`          | Evidence               | Explain   | source → report    |
-| `Telemetry`           | Evidence               | Measure   | sample → series    |
-| `Keybinding`          | Formation              | Bind      | key → command      |
-| `Surface`             | Formation              | Bind      | identity → path    |
+| `Diagnostic`          | Evidence                | Explain   | source → report    |
+| `Telemetry`           | Evidence                | Measure   | sample → series    |
+| `Keybinding`          | Formation               | Bind      | key → command      |
+| `Surface`             | Formation               | Bind      | identity → path    |
 
 `Configuration/Source/Runtime/Export.rs` declares [Common][Common] 🧑🏻‍🏭's custom
 export dialect `common.contract@0.1|contract,dto` and the `contract` and `dto`
@@ -563,12 +563,12 @@ re-listing paths or names.
 | Module                | Owner                                                                                         | Consumer                                                                         |
 | --------------------- | --------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
 | `Agent::Directory`    | Agent and prompt directories VS Code probes; rows are switchable with an environment variable | [`Mountain`][Mountain] ⛰️ `AppLifecycle` and `IPC::DevLog::IsBenignEnoent`       |
-| `Probe::Noise`        | Benign probe substrings, default ignore patterns, OS info and scratch paths                   | [`Air`][Air] 🪁 watcher/scanner and [`Mountain`][Mountain] ⛰️ dev-log probes      |
+| `Probe::Noise`        | Benign probe substrings, default ignore patterns, OS info and scratch paths                   | [`Air`][Air] 🪁 watcher/scanner and [`Mountain`][Mountain] ⛰️ dev-log probes     |
 | `Probe::Paths`        | Home-relative roots, bundle segments, tool state and tool install roots                       | [`Mountain`][Mountain] ⛰️ `NodeResolver` and path security                       |
 | `Probe::Extensions`   | Extension scan policy, gallery and VSIX layout                                                | Extension scanner                                                                |
 | `Probe::Environment`  | Debug-server, diagnostics and terminal environment policy                                     | Terminal handlers and debug server                                               |
 | `Profile::Layout`     | User-data directories and default files under the app-data root                               | [`Mountain`][Mountain] ⛰️ `Binary::Main::AppLifecycle`                           |
-| `RouteShell::Row`     | [Sky][Sky] 🌌 shell variants mapped onto [Wind][Wind] 🍃's route catalog                        | [`Rest`][Rest] ⛱️ `Fact::RouteShell` and the generated route-shell table         |
+| `RouteShell::Row`     | [Sky][Sky] 🌌 shell variants mapped onto [Wind][Wind] 🍃's route catalog                      | [`Rest`][Rest] ⛱️ `Fact::RouteShell` and the generated route-shell table         |
 | `LifecyclePhase::Row` | VS Code lifecycle phases reflected as rows                                                    | [`Rest`][Rest] ⛱️ `Fact::LifecyclePhase` and the generated lifecycle-phase table |
 | `TauriConfig::Row`    | [Mountain][Mountain] ⛰️'s Tauri configuration entries reflected as key rows                   | [`Rest`][Rest] ⛱️ `Fact::TauriConfig` and the generated Tauri-config table       |
 

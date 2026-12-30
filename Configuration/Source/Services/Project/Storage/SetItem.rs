@@ -45,7 +45,6 @@ pub fn Fn(
 
 	ValueToSet:Value,
 ) -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, ()> {
-
 	Action::Struct::New(Arc::new(move |Capability:Arc<dyn Provider::Trait>| {
 		let TargetObjectClone = TargetObjectValue.clone();
 
@@ -96,5 +95,4 @@ use std::sync::Arc;
 use serde_json::Value;
 
 use super::Provider;
-
 use crate::{Effect::Action, Error::Common};

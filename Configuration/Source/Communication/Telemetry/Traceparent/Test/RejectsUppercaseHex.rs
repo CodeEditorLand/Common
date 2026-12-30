@@ -4,7 +4,6 @@
 /// not an equivalent spelling.
 #[test]
 fn Fn() {
-
 	assert!(
 		Parse::Fn(&format!("00-{}-{Span}-01", Trace.to_uppercase())).is_none()
 	);

@@ -4,7 +4,6 @@
 /// the closed enum cannot name.
 #[test]
 fn Fn() {
-
 	let LinkToFile = Struct::New(File | SymbolicLink);
 
 	assert!(LinkToFile.IsAdmissible());

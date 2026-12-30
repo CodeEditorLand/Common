@@ -44,6 +44,9 @@
 #[macro_use]
 pub mod Template;
 
+/// shared bundle resource table, asset graph and host entry owner
+pub mod Bundle;
+
 /// service contracts (alphabetical)
 pub mod Contract;
 

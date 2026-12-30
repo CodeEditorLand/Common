@@ -4,7 +4,6 @@
 #[derive(Serialize, Deserialize, Debug, Clone, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
-
 	/// The tab's display label.
 	pub Label:String,
 
@@ -31,9 +30,7 @@ pub struct Struct {
 }
 
 use serde::{Deserialize, Serialize};
-
 use serde_json::Value;
-
 use url::Url;
 
 use crate::Utility::URLSerializationHelper;

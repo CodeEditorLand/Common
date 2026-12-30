@@ -7,7 +7,7 @@
 //!
 //! - `Event` is the closed enum generated from `Telemetry::Schema::EVENTS` and `MARKS`.
 //! - `ID`, `OTelName`, `OneDSName`, `Severity`, `Privacy`, `Kind` and `Properties` project each authored row.
-//! - `From_Str` and `Resolve` map wire ids back to the closed enum; `Validate_Properties` rejects unknown properties, missing required properties and mistyped values.
+//! - `From_Str` and `Resolve` map wire ids back to the closed enum; `From_Str` binary-searches the sorted static-id index `EVENT_STATIC`, and `Validate_Properties` rejects unknown properties, missing required properties and mistyped values.
 //! - `Keys`, `OTelAttributes` and `OneDSKeys` are the generated constants consumers pass instead of hand strings.
 //!
 //! ## Limits
@@ -383,13 +383,20 @@ impl Event {
 
 	/// Resolve one exact static wire id; templated ids use `Resolve`.
 	pub fn From_Str(ID:&str) -> Option<Event> {
-		let mut Index = 0usize;
-		while Index < Self::ALL.len() {
+		let mut Low = 0usize;
+		let mut High = EVENT_STATIC.len();
+		while Low < High {
+			let Middle = (Low + High) / 2;
+			let Index = EVENT_STATIC[Middle] as usize;
 			let Wire = STRINGS[EVENT_ID[Index] as usize];
-			if !Wire.contains('{') && Wire == ID {
+			if Wire == ID {
 				return Some(Self::ALL[Index]);
 			}
-			Index += 1;
+			if Wire < ID {
+				Low = Middle + 1;
+			} else {
+				High = Middle;
+			}
 		}
 		None
 	}
@@ -672,6 +679,16 @@ const EVENT_ID:&[u16] = &[
 	169, 171, 173, 175, 177, 179, 181, 183, 185, 187, 189, 191, 193, 195, 197, 199,
 	201, 203, 205, 207, 209, 211, 213, 215, 217, 219, 221, 223, 225, 227, 229, 231,
 	233, 235, 237, 239, 241, 243,
+];
+
+const EVENT_STATIC:&[u16] = &[
+	31, 32, 33, 29, 30, 26, 27, 28, 42, 43, 44, 45, 46, 47, 48, 49,
+	50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65,
+	66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 3,
+	81, 82, 2, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95,
+	96, 97, 98, 99, 100, 101, 11, 12, 8, 9, 13, 7, 5, 6, 10, 22,
+	25, 23, 21, 24, 37, 14, 39, 38, 40, 41, 34, 35, 36, 17, 18, 20,
+	19, 15, 16,
 ];
 
 const EVENT_VARIANT:&[u16] = &[

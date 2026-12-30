@@ -13,7 +13,6 @@
  * - Emitted output carrying `sourceMappingURL=Put.d.ts.map`; regenerating from `Put.ts` overwrites this header.
  */
 export default interface Interface {
-
 	/**
 	 * The function converts a nested Map object into a nested plain JavaScript object.
 	 *

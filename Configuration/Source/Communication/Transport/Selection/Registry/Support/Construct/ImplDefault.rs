@@ -1,11 +1,10 @@
 //! # Transport::Registry::Default: Struct implementation
 
 impl Default for Struct {
-
 	fn default() -> Self { Self::New() }
 }
 
-use std::{collections::HashMap, sync::Arc, time::Duration};
+use std::{sync::Arc, time::Duration};
 
 use crate::Transport::{
 	Config,

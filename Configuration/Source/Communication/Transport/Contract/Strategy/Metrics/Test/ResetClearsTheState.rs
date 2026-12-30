@@ -4,7 +4,6 @@
 /// value.
 #[test]
 fn Fn() {
-
 	let mut Metrics = Struct::New();
 
 	Metrics.SetCircuitBreakerState(Breaker::Enum::Open);
@@ -15,5 +14,4 @@ fn Fn() {
 }
 
 use crate::Transport::Strategy::Breaker;
-
 use super::super::Struct;

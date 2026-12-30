@@ -31,7 +31,6 @@
 pub fn Fn(
 	ResourceURIFilterOption:Option<Value>,
 ) -> Action::Struct<Arc<dyn Manager::Trait>, Common::Enum, Value> {
-
 	Action::Struct::New(Arc::new(move |Capability:Arc<dyn Manager::Trait>| {
 		let FilterClone = ResourceURIFilterOption.clone();
 
@@ -44,5 +43,4 @@ use std::sync::Arc;
 use serde_json::Value;
 
 use super::Manager;
-
 use crate::{Effect::Action, Error::Common};

@@ -13,7 +13,7 @@
 //!
 //! ## Limits
 //!
-//! - Covers only `HashMap<String, String>` metadata and the `InvalidArgument`
+//! - Covers only `BBTreeMap<String, String>` metadata and the `InvalidArgument`
 //!   refusal; the shared `Factory::T!` lexicon owns the `serde_json::Value`
 //!   extraction shapes.
 //!

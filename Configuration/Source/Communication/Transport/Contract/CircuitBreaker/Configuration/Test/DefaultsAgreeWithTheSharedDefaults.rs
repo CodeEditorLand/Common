@@ -4,7 +4,6 @@
 /// reset timeout.
 #[test]
 fn Fn() {
-
 	let View = Struct::from(&Config::Struct::default());
 
 	let Fallback = Struct::default();
@@ -15,5 +14,4 @@ fn Fn() {
 }
 
 use super::super::Struct;
-
 use crate::Transport::Config;

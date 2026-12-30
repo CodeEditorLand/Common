@@ -491,6 +491,108 @@ const TelemetryEventColumns: readonly (readonly [number, number, number, number,
 	[243, 244, 2, 1, 0, 243, 243, 63],
 ];
 
+const TelemetryStaticOrder: readonly number[] = [
+	31,
+	32,
+	33,
+	29,
+	30,
+	26,
+	27,
+	28,
+	42,
+	43,
+	44,
+	45,
+	46,
+	47,
+	48,
+	49,
+	50,
+	51,
+	52,
+	53,
+	54,
+	55,
+	56,
+	57,
+	58,
+	59,
+	60,
+	61,
+	62,
+	63,
+	64,
+	65,
+	66,
+	67,
+	68,
+	69,
+	70,
+	71,
+	72,
+	73,
+	74,
+	75,
+	76,
+	77,
+	78,
+	79,
+	80,
+	3,
+	81,
+	82,
+	2,
+	83,
+	84,
+	85,
+	86,
+	87,
+	88,
+	89,
+	90,
+	91,
+	92,
+	93,
+	94,
+	95,
+	96,
+	97,
+	98,
+	99,
+	100,
+	101,
+	11,
+	12,
+	8,
+	9,
+	13,
+	7,
+	5,
+	6,
+	10,
+	22,
+	25,
+	23,
+	21,
+	24,
+	37,
+	14,
+	39,
+	38,
+	40,
+	41,
+	34,
+	35,
+	36,
+	17,
+	18,
+	20,
+	19,
+	15,
+	16,
+];
+
 export const TelemetryEventTable: readonly TelemetryEventDefinition[] = TelemetryEventColumns.map((Row, Index) => {
 	const End = Index + 1 < TelemetryEventColumns.length ? TelemetryEventColumns[Index + 1]![7] : TelemetryPropertyTable.length;
 
@@ -522,9 +624,15 @@ const Tiers = ["mountain", "air", "echo", "rest", "grove", "mist", "sidecar", "c
 const IsCommand = (Command: string): boolean => Command.length > 0 && /^[A-Za-z0-9_.:-]+$/.test(Command);
 
 export function ResolveTelemetryEvent(Name: string): TelemetryEventDefinition | undefined {
-	const Exact = TelemetryEventTable.find((Each) => !Each.ID.includes("{") && Each.ID === Name);
-
-	if (Exact) return Exact;
+	let Low = 0;
+	let High = TelemetryStaticOrder.length - 1;
+	while (Low <= High) {
+		const Middle = (Low + High) >>> 1;
+		const Row = TelemetryEventTable[TelemetryStaticOrder[Middle]!]!;
+		if (Row.ID === Name) return Row;
+		if (Row.ID < Name) Low = Middle + 1;
+		else High = Middle - 1;
+	}
 
 	if (Name.startsWith("land:mountain:ipc:")) {
 		const Tail = Name.slice("land:mountain:ipc:".length);

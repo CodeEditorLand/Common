@@ -19,7 +19,6 @@
 /// The id/handle shape of one family.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Enum {
-
 	/// Arbitrary stable identifier text.
 	StableIdentifier,
 
@@ -31,7 +30,6 @@ pub enum Enum {
 }
 
 impl Enum {
-
 	/// Reports whether `ID` matches this shape.
 	pub fn Allows(self, ID:&str) -> bool {
 		match self {

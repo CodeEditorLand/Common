@@ -9,16 +9,12 @@
 
 #[test]
 fn Fn() {
-
 	use Common::UserInterface::DTO::Message::Struct as Message;
-
 	use TestSupport::{RoundTrip, Wire};
 
 	assert_eq!(
 		RoundTrip::Text::Fn(&Message::default()),
-
 		"{}",
-
 		"every None option is omitted"
 	);
 
@@ -32,7 +28,6 @@ fn Fn() {
 
 	assert_eq!(
 		RoundTrip::JSON::Fn(&Historic),
-
 		serde_json::json!({ "title": "Title", "detail": "Detail" })
 	);
 
@@ -53,7 +48,6 @@ fn Fn() {
 
 	assert_eq!(
 		Wire::Key::Fn(&JSON, "notificationId"),
-
 		serde_json::json!("ext-7")
 	);
 
@@ -63,7 +57,6 @@ fn Fn() {
 			"notificationID": "ext-7",
 			"useCustom": false
 		}),
-
 		&Decoded,
 	);
 

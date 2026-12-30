@@ -2,7 +2,6 @@
 
 /// A valid call-kind channel row.
 pub(crate) fn Fn() -> Channel {
-
 	Channel {
 		ID:ChannelID::New("configuration"),
 
@@ -20,9 +19,7 @@ pub(crate) fn Fn() -> Channel {
 
 		Handler:Some(HandlerRef::New(
 			"configuration:get",
-
 			"Configuration::Get",
-
 			"Fn",
 		)),
 

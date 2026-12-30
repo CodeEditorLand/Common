@@ -21,7 +21,6 @@
 #[derive(Serialize, Deserialize, Debug, Clone, Default)]
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
-
 	/// An optional title for the quick pick window.
 	#[serde(skip_serializing_if = "Option::is_none")]
 	pub Title:Option<String>,
@@ -90,7 +89,6 @@ mod Test {
 	fn NoneOptionsAreOmitted() {
 		assert_eq!(
 			serde_json::to_string(&Struct::default()).expect("serialise"),
-
 			"{}"
 		);
 	}
@@ -123,7 +121,6 @@ mod Test {
 		{
 			assert!(
 				serde_json::from_str::<Struct>(Bad).is_err(),
-
 				"expected refusal for {Bad}"
 			);
 		}

@@ -2,7 +2,6 @@
 
 /// The declaration as `(Variant, Wire)` pairs, in source order.
 pub(crate) fn Fn() -> Vec<(String, String)> {
-
 	Enum::All()
 		.iter()
 		.map(|Variant| {

@@ -2,7 +2,6 @@
 
 /// Table id from a Rest-generated file path.
 pub fn Fn(File:&str) -> Option<&str> {
-
 	super::FromTree::Fn(super::super::Roots::RestGeneratedRoot::Const, File)
 }
 

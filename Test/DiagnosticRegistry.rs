@@ -17,9 +17,8 @@
 
 #[test]
 fn TypeScript_Registry_Matches_Hosted_Renderer() {
-
-	let Rendered =
-		Hosted::Diagnostic::CodeRegistry::Render_TypeScript().replace("\r\n", "\n");
+	let Rendered = Hosted::Diagnostic::CodeRegistry::Render_TypeScript()
+		.replace("\r\n", "\n");
 
 	let Checked_In =
 		include_str!("../TypeScript/Function/DiagnosticRegistry.ts")
@@ -31,10 +30,9 @@ fn TypeScript_Registry_Matches_Hosted_Renderer() {
 		Hosted::Diagnostic::CodeRegistry::Render_TypeScript_Constants()
 			.replace("\r\n", "\n");
 
-	let Checked_In_Constants = include_str!(
-		"../TypeScript/Function/DiagnosticRegistry/Constants.ts"
-	)
-	.replace("\r\n", "\n");
+	let Checked_In_Constants =
+		include_str!("../TypeScript/Function/DiagnosticRegistry/Constants.ts")
+			.replace("\r\n", "\n");
 
 	assert_eq!(Rendered_Constants, Checked_In_Constants);
 }

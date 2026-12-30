@@ -66,6 +66,12 @@ describe("ProviderRegistration", () => {
 		expect(ProviderRegistrationRowOf("webviews")?.KeyKind).toBe(
 			"identifier",
 		);
+
+		for (const Row of ProviderRegistrationRows) {
+			expect(ProviderRegistrationRowOf(Row.Family)).toEqual(Row);
+		}
+
+		expect(ProviderRegistrationRowOf("missing")).toBeUndefined();
 	});
 
 	it("refuses a duplicate registration with a typed diagnostic", () => {

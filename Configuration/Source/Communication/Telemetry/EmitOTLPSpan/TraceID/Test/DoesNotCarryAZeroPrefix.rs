@@ -4,6 +4,5 @@
 /// identifier, not a narrower one zero-padded to 32 digits.
 #[test]
 fn Fn() {
-
 	assert!(!super::super::Fn().starts_with("0000000000000000"));
 }

@@ -8,7 +8,6 @@
 /// literal search over the raw file would count those quotes as live entries,
 /// so the scraper below must never see a comment.
 pub(super) fn Fn(Source:&str) -> String {
-
 	#[derive(Clone, Copy, PartialEq)]
 	enum Mode {
 		Code,
@@ -87,11 +86,8 @@ pub(super) fn Fn(Source:&str) -> String {
 						None => {},
 					}
 				} else if (State == Mode::Double && Character == '"')
-
 					|| (State == Mode::Single && Character == '\'')
-
 					|| (State == Mode::Template && Character == '`')
-
 				{
 					State = Mode::Code;
 				}

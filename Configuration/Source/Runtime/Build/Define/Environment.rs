@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn() -> HashMap<String, String>`: the process environment reduced to the
-//!   keys `Table::Const` and the `Dev` / `Build` derivations read.
+//! - `Fn() -> BBTreeMap<String, String>`: the process environment reduced to
+//!   the keys `Table::Const` and the `Dev` / `Build` derivations read.
 //! - `MUST` derive the `Env` keys from `Table::Const`'s `Env` column, so a new
 //!   define row is picked up without editing this module.
 //!
@@ -19,9 +19,8 @@
 /// `Dev::Tracking::Track` and `Increment::Resolve` add the fixed keys below.
 /// Reading this derived key set instead of `std::env::vars().collect()` keeps
 /// the Rest build CLI from cloning the whole process environment.
-pub fn Fn() -> HashMap<String, String> {
-
-	let mut Env = HashMap::new();
+pub fn Fn() -> BBTreeMap<String, String> {
+	let mut Env = BBTreeMap::new();
 
 	for Key in Keys() {
 		Copy_Key(&mut Env, Key);
@@ -38,7 +37,6 @@ pub fn Fn() -> HashMap<String, String> {
 /// list from this function, so a new define row cannot leave a build cache
 /// stale.
 pub fn Keys() -> Vec<&'static str> {
-
 	let mut Keys:Vec<&'static str> = Vec::new();
 
 	for &(_, EnvName, ..) in super::Table::Const {
@@ -49,13 +47,9 @@ pub fn Keys() -> Vec<&'static str> {
 
 	for Key in [
 		"__DEV__",
-
 		"__TRACK_DISPOSABLES__",
-
 		"__INCREMENT__",
-
 		"Increment",
-
 		"TAURI_ENV_DEBUG",
 	] {
 		if !Keys.contains(&Key) {
@@ -66,11 +60,10 @@ pub fn Keys() -> Vec<&'static str> {
 	Keys
 }
 
-fn Copy_Key(Env:&mut HashMap<String, String>, Key:&str) {
-
+fn Copy_Key(Env:&mut BBTreeMap<String, String>, Key:&str) {
 	if let Some(Value) = Hosted::Environment::Read::String(Key) {
 		Env.insert(Key.to_string(), Value);
 	}
 }
 
-use std::collections::HashMap;
+use bbtree::unsync::BBTreeMap;

@@ -20,7 +20,6 @@ use std::fmt::{Display, Formatter, Result as Format_Result};
 /// One owned object family.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum Enum {
-
 	/// Status bar entry or transient message id.
 	StatusItem,
 
@@ -47,23 +46,15 @@ pub enum Enum {
 }
 
 impl Enum {
-
 	/// Every family in table order.
 	pub const ALL:&[Enum] = &[
 		Enum::StatusItem,
-
 		Enum::SCMProvider,
-
 		Enum::Command,
-
 		Enum::Webview,
-
 		Enum::Terminal,
-
 		Enum::Test,
-
 		Enum::Debug,
-
 		Enum::LanguageProvider,
 	];
 
@@ -95,7 +86,6 @@ impl Enum {
 }
 
 impl Display for Enum {
-
 	fn fmt(&self, Output:&mut Formatter<'_>) -> Format_Result {
 		Output.write_str(self.As_Str())
 	}

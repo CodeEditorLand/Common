@@ -29,7 +29,6 @@
 /// registration and provider resource operations.
 #[async_trait]
 pub trait Trait: Environment::Trait + Send + Sync {
-
 	/// Registers a file-system provider for `Scheme`.
 	async fn RegisterFileSystemProvider(
 		&self,
@@ -104,9 +103,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 }
 
 use async_trait::async_trait;
-
 use serde_json::Value;
-
 use url::Url;
 
 use crate::{Environment, Error::Common, FileSystem::DTO::Stat};

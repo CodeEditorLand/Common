@@ -3,7 +3,6 @@
 /// Product-plane boundary report.
 #[derive(Clone, Debug, Default)]
 pub struct Struct {
-
 	/// Product source files scanned.
 	pub Files_Scanned:usize,
 

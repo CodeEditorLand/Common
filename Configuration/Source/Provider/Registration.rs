@@ -37,7 +37,6 @@ pub const Owner:&str = "Common::Provider::Registration";
 /// One provider-registration family.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum Family {
-
 	LanguageFeatures,
 
 	Diagnostics,
@@ -66,33 +65,20 @@ pub enum Family {
 }
 
 impl Family {
-
 	/// Every family in table order.
 	pub const All:&'static [Family] = &[
 		Family::LanguageFeatures,
-
 		Family::Diagnostics,
-
 		Family::Decorations,
-
 		Family::SourceControlManagement,
-
 		Family::QuickDiff,
-
 		Family::Tests,
-
 		Family::Debug,
-
 		Family::Webviews,
-
 		Family::Terminals,
-
 		Family::Tasks,
-
 		Family::Comments,
-
 		Family::Notebooks,
-
 		Family::Chat,
 	];
 
@@ -139,7 +125,6 @@ impl Family {
 /// Registration key kind.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum Key_Kind {
-
 	Handle,
 
 	Identifier,
@@ -148,7 +133,6 @@ pub enum Key_Kind {
 }
 
 impl Key_Kind {
-
 	/// Canonical lowercase key-kind word.
 	pub const fn As_Str(self) -> &'static str {
 		match self {
@@ -163,7 +147,6 @@ impl Key_Kind {
 
 /// One authored provider-registration family row.
 pub struct Row {
-
 	/// Family this row declares.
 	pub Family:Family,
 
@@ -190,7 +173,6 @@ pub struct Row {
 /// The one authored provider-registration family table.
 pub const Rows:&[Row] = &[
 	Row {
-
 		Family:Family::LanguageFeatures,
 
 		Name:"languageFeatures",
@@ -205,9 +187,7 @@ pub const Rows:&[Row] = &[
 
 		Docs:"Language-feature providers keyed by scoped identifier (handle:<n> for Mountain provider handles, registry:<registryKey> for Sky registry entries); selector matching stays in ProviderRegistration::GetProvidersForDocument.",
 	},
-
 	Row {
-
 		Family:Family::Diagnostics,
 
 		Name:"diagnostics",
@@ -222,9 +202,7 @@ pub const Rows:&[Row] = &[
 
 		Docs:"Diagnostic collections keyed by owner id; repeated sets by the same owner replace that owner's collection.",
 	},
-
 	Row {
-
 		Family:Family::Decorations,
 
 		Name:"decorations",
@@ -239,9 +217,7 @@ pub const Rows:&[Row] = &[
 
 		Docs:"Decoration type keys lazily registered by the decorations state; the first registration wins and a duplicate is refused.",
 	},
-
 	Row {
-
 		Family:Family::SourceControlManagement,
 
 		Name:"sourceControlManagement",
@@ -256,9 +232,7 @@ pub const Rows:&[Row] = &[
 
 		Docs:"SCM provider ids; the SCM single-owner closure removed Mountain SCM state, so the row keeps the typed id key for providers that register through the broker.",
 	},
-
 	Row {
-
 		Family:Family::QuickDiff,
 
 		Name:"quickDiff",
@@ -273,9 +247,7 @@ pub const Rows:&[Row] = &[
 
 		Docs:"Quick-diff providers keyed by provider id; the document selector is part of the stored registration.",
 	},
-
 	Row {
-
 		Family:Family::Tests,
 
 		Name:"tests",
@@ -290,9 +262,7 @@ pub const Rows:&[Row] = &[
 
 		Docs:"Test controllers keyed by controller identifier; the controller mirror is MainThread.Testing.Controllers.",
 	},
-
 	Row {
-
 		Family:Family::Debug,
 
 		Name:"debug",
@@ -307,9 +277,7 @@ pub const Rows:&[Row] = &[
 
 		Docs:"Debug configuration providers and adapter descriptor factories keyed by scoped provider handle (configuration:<handle>, factory:<handle>); per-debug-type order stays in DebugConfigurationProviderLists.",
 	},
-
 	Row {
-
 		Family:Family::Webviews,
 
 		Name:"webviews",
@@ -324,9 +292,7 @@ pub const Rows:&[Row] = &[
 
 		Docs:"Webview view providers and panel serializers keyed by view:<id> or serializer:<viewType>; the stored registration carries the sidecar and handle.",
 	},
-
 	Row {
-
 		Family:Family::Terminals,
 
 		Name:"terminals",
@@ -341,9 +307,7 @@ pub const Rows:&[Row] = &[
 
 		Docs:"Terminal quick-fix and completion providers keyed by scoped provider handle; terminal profiles belong to the terminal-profile owner.",
 	},
-
 	Row {
-
 		Family:Family::Tasks,
 
 		Name:"tasks",
@@ -358,9 +322,7 @@ pub const Rows:&[Row] = &[
 
 		Docs:"Ext-host task providers keyed by their numeric provider handle; the task type is the owner identity.",
 	},
-
 	Row {
-
 		Family:Family::Comments,
 
 		Name:"comments",
@@ -375,9 +337,7 @@ pub const Rows:&[Row] = &[
 
 		Docs:"Comment controllers keyed by their minted handle text; comment threads stay under CommentThreads.",
 	},
-
 	Row {
-
 		Family:Family::Notebooks,
 
 		Name:"notebooks",
@@ -392,9 +352,7 @@ pub const Rows:&[Row] = &[
 
 		Docs:"Notebook serializer, controller, renderer, status-bar and kernel source-action providers keyed by scoped handle or id.",
 	},
-
 	Row {
-
 		Family:Family::Chat,
 
 		Name:"chat",
@@ -416,7 +374,6 @@ pub fn Row_Of(Family:Family) -> &'static Row { Family.Row() }
 
 /// Validates the authored family table.
 pub fn Validate() -> Result<(), String> {
-
 	let mut Names:Vec<&'static str> = Vec::new();
 
 	for Row in Rows {
@@ -427,11 +384,8 @@ pub fn Validate() -> Result<(), String> {
 		if Row.Name != Row.Family.As_Str() {
 			return Err(format!(
 				"{:?}: Name '{}' does not match As_Str '{}'",
-
 				Row.Family,
-
 				Row.Name,
-
 				Row.Family.As_Str()
 			));
 		}
@@ -457,7 +411,6 @@ pub fn Validate() -> Result<(), String> {
 		if Row.Key_Kind == Key_Kind::Selector && !Row.Selector {
 			return Err(format!(
 				"{}: a selector-keyed family must set Selector",
-
 				Row.Name
 			));
 		}
@@ -467,7 +420,6 @@ pub fn Validate() -> Result<(), String> {
 		if Rows.get(*Family as usize).map(|Row| Row.Family) != Some(*Family) {
 			return Err(format!(
 				"{:?}: row order does not match Family::All",
-
 				Family
 			));
 		}
@@ -476,9 +428,7 @@ pub fn Validate() -> Result<(), String> {
 	if Rows.len() != Family::All.len() {
 		return Err(format!(
 			"table has {} rows for {} families",
-
 			Rows.len(),
-
 			Family::All.len()
 		));
 	}
@@ -488,7 +438,6 @@ pub fn Validate() -> Result<(), String> {
 
 /// Symbol used in generated typed adapter method names.
 fn Symbol(Family:Family) -> &'static str {
-
 	match Family {
 		Family::LanguageFeatures => "LanguageFeature",
 
@@ -520,7 +469,6 @@ fn Symbol(Family:Family) -> &'static str {
 
 /// Renders the typed Rust adapter.
 pub fn Render_Rust() -> String {
-
 	let mut Out = String::from(
 		"//! # ProviderRegistration: generated typed provider-registration adapters\n\
 //!\n\
@@ -531,7 +479,6 @@ pub fn Render_Rust() -> String {
 
 	let _ = write!(
 		Out,
-
 		"/// Schema identifier stamped into the projections.\npub const Schema:&str = {:?};\n\n\
 /// Projection version.\npub const Version:&str = {:?};\n\n",
 		Schema, Version
@@ -547,7 +494,19 @@ pub enum Family {\n",
 		let _ = write!(Out, "\t{:?},\n\n", Family);
 	}
 
-	Out.push_str("}\n\nimpl Family {\n");
+	Out.push_str("}\n\n/// Family indices sorted by canonical family name for binary-search lookup.\nconst FAMILY_ORDER:&[u16] = &[\n");
+
+	let mut Family_Order:Vec<u16> = (0..Rows.len() as u16).collect();
+
+	Family_Order.sort_by(|Left, Right| {
+		Rows[*Left as usize].Name.cmp(&Rows[*Right as usize].Name)
+	});
+
+	for Index in &Family_Order {
+		let _ = writeln!(Out, "\t{Index},");
+	}
+
+	Out.push_str("];\n\nimpl Family {\n");
 
 	Out.push_str("\t/// Every family in table order.\n\tpub const All:&'static [Family] = &[\n");
 
@@ -560,14 +519,12 @@ pub enum Family {\n",
 	for Row in Rows {
 		let _ = write!(
 			Out,
-
 			"\t\t\tFamily::{:?} => {:?},\n\n",
-
 			Row.Family, Row.Name
 		);
 	}
 
-	Out.push_str("\t\t}\n\t}\n\n\t/// Parses the canonical family name.\n\tpub fn From_Str(Text:&str) -> Option<Self> {\n\t\tSelf::All.iter().copied().find(|Each| Each.As_Str() == Text)\n\t}\n\n");
+	Out.push_str("\t\t}\n\t}\n\n\t/// Parses the canonical family name.\n\tpub fn From_Str(Text:&str) -> Option<Self> {\n\t\tlet mut Low = 0usize;\n\t\tlet mut High = FAMILY_ORDER.len();\n\t\twhile Low < High {\n\t\t\tlet Middle = (Low + High) / 2;\n\t\t\tlet Index = FAMILY_ORDER[Middle] as usize;\n\t\t\tlet Current = Self::All[Index].As_Str();\n\t\t\tif Current == Text {\n\t\t\t\treturn Some(Self::All[Index]);\n\t\t\t}\n\t\t\tif Current < Text {\n\t\t\t\tLow = Middle + 1;\n\t\t\t} else {\n\t\t\t\tHigh = Middle;\n\t\t\t}\n\t\t}\n\t\tNone\n\t}\n\n");
 
 	Out.push_str("\t/// The family's authored row.\n\tpub fn Row(self) -> &'static Row { &Rows[self as usize] }\n}\n\n");
 
@@ -584,38 +541,76 @@ pub struct Row {\n\
 }\n\n",
 	);
 
-	Out.push_str("/// The one authored provider-registration family table.\npub const Rows:&[Row] = &[\n");
+	let mut Pool:Vec<&str> = Vec::new();
+
+	let mut Names:Vec<u16> = Vec::new();
+
+	let mut Owners:Vec<u16> = Vec::new();
+
+	let mut Storages:Vec<u16> = Vec::new();
+
+	let mut Docs:Vec<u16> = Vec::new();
+
+	let mut Selectors:Vec<u16> = Vec::new();
 
 	for Row in Rows {
-		let _ = write!(
-			Out,
+		Names.push(Intern(&mut Pool, Row.Name));
 
-			"\tRow {{\n\
-\t\tFamily:Family::{:?},\n\n\
-\t\tName:{:?},\n\n\
-\t\tKey_Kind:Key_Kind::{:?},\n\n\
-\t\tSelector:{},\n\n\
-\t\tOwner:{:?},\n\n\
-\t\tStorage:{:?},\n\n\
-\t\tDocs:{:?},\n\
-\t}},\n",
-			Row.Family,
+		Owners.push(Intern(&mut Pool, Row.Owner));
 
-			Row.Name,
+		Storages.push(Intern(&mut Pool, Row.Storage));
 
-			Row.Key_Kind,
+		Docs.push(Intern(&mut Pool, Row.Docs));
 
-			Row.Selector,
-
-			Row.Owner,
-
-			Row.Storage,
-
-			Row.Docs
-		);
+		Selectors.push(if Row.Selector { 1 } else { 0 });
 	}
 
-	Out.push_str("];\n\n/// Returns the row for `Family`.\npub fn Row_Of(Family:Family) -> &'static Row { Family.Row() }\n\n");
+	Out.push_str("/// Shared provider-registration string pool.\nconst STRINGS:&[&'static str] = &[\n");
+
+	for Value in &Pool {
+		let _ = write!(Out, "\t{:?},\n", Value);
+	}
+
+	Out.push_str("];\n\n");
+
+	for (Name, Values) in [
+		("NAME", &Names),
+		("OWNER", &Owners),
+		("STORAGE", &Storages),
+		("DOCS", &Docs),
+		("SELECTOR", &Selectors),
+	] {
+		let _ = write!(Out, "/// Packed column {Name} in row order.\nconst {Name}:&[u16] = &[\n");
+
+		for Chunk in Values.chunks(16) {
+			let Line:Vec<String> = Chunk.iter().map(|Each| Each.to_string()).collect();
+
+			let _ = write!(Out, "\t{},\n", Line.join(", "));
+		}
+
+		Out.push_str("];\n\n");
+	}
+
+	Out.push_str("/// Packed key kind in row order.\nconst KEY_KIND:&[Key_Kind] = &[\n");
+
+	for Row in Rows {
+		let _ = write!(Out, "\tKey_Kind::{:?},\n", Row.Key_Kind);
+	}
+
+	Out.push_str("];\n\n");
+
+	Out.push_str("const fn Text(Pool:&[&'static str], Column:&[u16], Index:usize) -> &'static str {\n\tPool[Column[Index] as usize]\n}\n\n");
+
+	let Count = Rows.len();
+
+	let First_Family = Rows.first().map(|Row| Row.Family).unwrap_or(Family::LanguageFeatures);
+
+	let _ = write!(
+		Out,
+		"const fn Build_Rows() -> [Row; {Count}] {{\n\tlet mut Rows:[Row; {Count}] = [Row {{\n\t\tFamily:Family::{First_Family:?},\n\t\tName:\"\",\n\t\tKey_Kind:Key_Kind::Handle,\n\t\tSelector:false,\n\t\tOwner:\"\",\n\t\tStorage:\"\",\n\t\tDocs:\"\",\n\t}}; {Count}];\n\n\tlet mut Index = 0usize;\n\n\twhile Index < {Count} {{\n\t\tRows[Index] = Row {{\n\t\t\tFamily:Family::All[Index],\n\t\t\tName:Text(STRINGS, NAME, Index),\n\t\t\tKey_Kind:KEY_KIND[Index],\n\t\t\tSelector:SELECTOR[Index] != 0,\n\t\t\tOwner:Text(STRINGS, OWNER, Index),\n\t\t\tStorage:Text(STRINGS, STORAGE, Index),\n\t\t\tDocs:Text(STRINGS, DOCS, Index),\n\t\t}};\n\n\t\tIndex += 1;\n\t}}\n\n\tRows\n}}\n\n/// The one authored provider-registration family table.\npub const Rows:&[Row] = &Build_Rows();\n\n"
+	);
+
+	Out.push_str("/// Returns the row for `Family`.\npub fn Row_Of(Family:Family) -> &'static Row { Family.Row() }\n\n");
 
 	Out.push_str(
 		"/// Typed provider-registration broker over the authored family table.\n\
@@ -704,7 +699,6 @@ impl Provider_Registration {\n\
 			Key_Kind::Selector => {
 				(
 					"Selector:&str",
-
 					"Key::Selector(Selector.to_string())".to_string(),
 				)
 			},
@@ -712,7 +706,6 @@ impl Provider_Registration {\n\
 
 		let _ = write!(
 			Out,
-
 			"\n\t/// Registers a `{}` key; a duplicate is refused.\n\
 \tpub fn Register_{Symbol}(&self, {Parameter}, Owner:&str) -> Result<Outcome, Refusal> {{\n\
 \t\tself.Register(Family::{:?}, {Value}, Owner)\n\
@@ -730,19 +723,12 @@ impl Provider_Registration {\n\
 \t\tself.Unregister(Family::{:?}, {Value}, Owner)\n\
 \t}}\n",
 			Row.Name,
-
 			Row.Family,
-
 			Row.Name,
-
 			Row.Family,
-
 			Row.Name,
-
 			Row.Family,
-
 			Row.Name,
-
 			Row.Family,
 		);
 	}
@@ -766,7 +752,6 @@ use Hosted::Registration::{\n\
 
 /// Renders the typed TypeScript adapter.
 pub fn Render_TypeScript() -> String {
-
 	let mut Out = String::from(
 		"/**\n\
  * # ProviderRegistration: generated typed provider-registration adapters\n\
@@ -778,7 +763,6 @@ pub fn Render_TypeScript() -> String {
 
 	let _ = write!(
 		Out,
-
 		"export const ProviderRegistrationSchema = {:?};\n\n\
 export const ProviderRegistrationVersion = {:?};\n\n",
 		Schema, Version
@@ -789,11 +773,8 @@ export const ProviderRegistrationVersion = {:?};\n\n",
 	for (Index, Row) in Rows.iter().enumerate() {
 		let _ = write!(
 			Out,
-
 			"\t| {:?}{}\n",
-
 			Row.Name,
-
 			if Index + 1 == Rows.len() { ";" } else { "" }
 		);
 	}
@@ -811,32 +792,55 @@ export const ProviderRegistrationVersion = {:?};\n\n",
 }\n\n",
 	);
 
-	Out.push_str("export const ProviderRegistrationRows: readonly ProviderRegistrationRow[] = [\n");
+	let mut Pool:Vec<&str> = Vec::new();
+
+	let mut Owners:Vec<u16> = Vec::new();
+
+	let mut Storages:Vec<u16> = Vec::new();
+
+	let mut Docs:Vec<u16> = Vec::new();
 
 	for Row in Rows {
+		Owners.push(Intern(&mut Pool, Row.Owner));
+
+		Storages.push(Intern(&mut Pool, Row.Storage));
+
+		Docs.push(Intern(&mut Pool, Row.Docs));
+	}
+
+	Out.push_str("const ProviderRegistrationStrings = [\n");
+
+	for Value in &Pool {
+		let _ = writeln!(Out, "\t{:?},", Value);
+	}
+
+	Out.push_str("] as const;\n\n");
+
+	Out.push_str("const ProviderRegistrationColumns: readonly (readonly [ProviderRegistrationFamily, ProviderRegistrationKeyKind, number, number, number, number])[] = [\n");
+
+	for (Index, Row) in Rows.iter().enumerate() {
 		let _ = write!(
 			Out,
-
-			"\t{{\n\
-\t\tFamily: {:?},\n\
-\t\tKeyKind: {:?},\n\
-\t\tSelector: {},\n\
-\t\tOwner: {:?},\n\
-\t\tStorage: {:?},\n\
-\t\tDocs: {:?},\n\
-\t}},\n",
+			"\t[{:?}, {:?}, {}, {}, {}, {}],\n",
 			Row.Name,
-
 			Row.Key_Kind.As_Str(),
-
-			Row.Selector,
-
-			Row.Owner,
-
-			Row.Storage,
-
-			Row.Docs
+			if Row.Selector { 1 } else { 0 },
+			Owners[Index],
+			Storages[Index],
+			Docs[Index]
 		);
+	}
+
+	Out.push_str("];\n\nexport const ProviderRegistrationRows: readonly ProviderRegistrationRow[] = ProviderRegistrationColumns.map(([Family, KeyKind, Selector, Owner, Storage, Docs]) => ({\n\tFamily,\n\tKeyKind,\n\tSelector: Selector === 1,\n\tOwner: ProviderRegistrationStrings[Owner]!,\n\tStorage: ProviderRegistrationStrings[Storage]!,\n\tDocs: ProviderRegistrationStrings[Docs]!,\n}));\n\n");
+
+	let mut Order:Vec<usize> = (0..Rows.len()).collect();
+
+	Order.sort_by(|Left, Right| Rows[*Left].Name.cmp(&Rows[*Right].Name));
+
+	Out.push_str("const ProviderRegistrationOrder: readonly number[] = [\n");
+
+	for Index in &Order {
+		let _ = writeln!(Out, "\t{Index},");
 	}
 
 	Out.push_str("];\n\n");
@@ -844,8 +848,18 @@ export const ProviderRegistrationVersion = {:?};\n\n",
 	Out.push_str(
 		"export const ProviderRegistrationRowOf = (\n\
 \tFamily: string,\n\
-): ProviderRegistrationRow | undefined =>\n\
-\tProviderRegistrationRows.find((Row) => Row.Family === Family);\n\n\
+): ProviderRegistrationRow | undefined => {\n\
+\tlet Low = 0;\n\
+\tlet High = ProviderRegistrationOrder.length - 1;\n\
+\twhile (Low <= High) {\n\
+\t\tconst Middle = (Low + High) >>> 1;\n\
+\t\tconst Row = ProviderRegistrationRows[ProviderRegistrationOrder[Middle]!]!;\n\
+\t\tif (Row.Family === Family) return Row;\n\
+\t\tif (Row.Family < Family) Low = Middle + 1;\n\
+\t\telse High = Middle - 1;\n\
+\t}\n\
+\treturn undefined;\n\
+};\n\n\
 export type ProviderRegistrationRefusalCode =\n\
 \t| \"provider.registration.duplicate\"\n\
 \t| \"provider.registration.not-owner\"\n\
@@ -1133,7 +1147,6 @@ export class ProviderRegistrationBroker {\n\
 			Key_Kind::Handle => {
 				(
 					"Handle: number",
-
 					format!("ProviderRegistrationKeyText(\"handle\", Handle)"),
 				)
 			},
@@ -1141,7 +1154,6 @@ export class ProviderRegistrationBroker {\n\
 			Key_Kind::Identifier => {
 				(
 					"ID: string",
-
 					"ProviderRegistrationKeyText(\"identifier\", ID)"
 						.to_string(),
 				)
@@ -1150,7 +1162,6 @@ export class ProviderRegistrationBroker {\n\
 			Key_Kind::Selector => {
 				(
 					"Selector: string",
-
 					"ProviderRegistrationKeyText(\"selector\", Selector)"
 						.to_string(),
 				)
@@ -1159,7 +1170,6 @@ export class ProviderRegistrationBroker {\n\
 
 		let _ = write!(
 			Out,
-
 			"\n\tRegister{Symbol}({Parameter}, Owner: string): ProviderRegistrationResult {{\n\
 \t\treturn this.Register({:?}, {Value}, Owner);\n\
 \t}}\n\n\
@@ -1236,20 +1246,30 @@ mod Test {
 
 	#[test]
 	fn CheckedInProjectionsMatchTheRenderers() {
+		let Banner = "// Generated by Common Build (v1); do not edit.\n";
+
 		assert_eq!(
 			include_str!("../Generated/ProviderRegistration.rs"),
-
-			Render_Rust()
+			format!("{Banner}{}", Render_Rust())
 		);
 
 		assert_eq!(
 			include_str!(
 				"../../../TypeScript/Generated/ProviderRegistration/ProviderRegistration.ts"
 			),
-
-			Render_TypeScript()
+			format!("{Banner}{}", Render_TypeScript())
 		);
 	}
 }
 
+/// Intern one string into the shared pool and return its `u16` index.
+fn Intern<'a>(Pool:&mut Vec<&'a str>, Value:&'a str) -> u16 {
+	if let Some(Index) = Pool.iter().position(|Each| *Each == Value) {
+		return Index as u16;
+	}
+
+	Pool.push(Value);
+
+	(Pool.len() - 1) as u16
+}
 use std::fmt::Write as _;

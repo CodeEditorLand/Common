@@ -37,7 +37,6 @@ pub fn Fn(
 
 	Content:Option<String>,
 ) -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, Url> {
-
 	Action::Struct::New(Arc::new(move |Capability:Arc<dyn Provider::Trait>| {
 		let URIDTOClone = URIComponentsDTO.clone();
 
@@ -49,9 +48,7 @@ pub fn Fn(
 			Capability
 				.OpenDocument(
 					URIDTOClone,
-
 					LanguageIdentifierClone,
-
 					ContentClone,
 				)
 				.await
@@ -62,9 +59,7 @@ pub fn Fn(
 use std::sync::Arc;
 
 use serde_json::Value;
-
 use url::Url;
 
 use super::Provider;
-
 use crate::{Effect::Action, Error::Common};

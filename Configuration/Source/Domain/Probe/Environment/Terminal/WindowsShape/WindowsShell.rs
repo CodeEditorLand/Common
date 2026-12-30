@@ -3,7 +3,6 @@
 /// One Windows terminal profile row.
 #[derive(Debug, Clone, Copy)]
 pub struct Struct {
-
 	/// Profile display name.
 	pub Name:&'static str,
 

@@ -32,7 +32,6 @@ pub mod Rank;
 
 /// Selection strategy for automatic transport selection.
 pub struct Struct {
-
 	/// Environment detector for auto-selection
 	EnvironmentDetector:Box<dyn Type::Detector::Trait + Send + Sync>,
 
@@ -44,7 +43,7 @@ pub struct Struct {
 #[cfg(test)]
 mod Test;
 
-use std::{collections::HashSet, sync::Arc, time::Duration};
+use std::{sync::Arc, time::Duration};
 
 use crate::Transport::{
 	Config,

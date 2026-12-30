@@ -3,57 +3,6 @@
 // `Common::Profile::Layout`; do not edit by hand.
 // Regenerate with the Common `Profile::Layout::Project::Fn` renderer.
 
-/** One path-layout row: entry name, category, base and relative path. */
-export const PathLayoutRows = [
-	{ entry: "UserDirectory", category: "Storage", base: "AppData", relative: "User" },
-	{ entry: "GlobalStorageDirectory", category: "Storage", base: "AppData", relative: "User/globalStorage" },
-	{ entry: "GlobalStorageFile", category: "Storage", base: "AppData", relative: "User/globalStorage.json" },
-	{ entry: "GlobalStateFile", category: "Storage", base: "AppData", relative: "User/globalStorage/global.json" },
-	{ entry: "InstallMarkerFile", category: "Storage", base: "AppData", relative: "User/globalStorage/storage.json" },
-	{ entry: "ProfilesDirectory", category: "Storage", base: "AppData", relative: "User/profiles" },
-	{ entry: "DefaultProfileDirectory", category: "Storage", base: "AppData", relative: "User/profiles/__default__profile__" },
-	{ entry: "DefaultProfileCacheDirectory", category: "Storage", base: "AppData", relative: "User/profiles/.cache/__default__profile__" },
-	{ entry: "WorkspaceStorageDirectory", category: "Storage", base: "AppData", relative: "User/workspaceStorage" },
-	{ entry: "WorkspaceStorageFile", category: "Storage", base: "WorkspaceStorage", relative: "storage.json" },
-	{ entry: "ChatImagesDirectory", category: "Storage", base: "AppData", relative: "User/workspaceStorage/vscode-chat-images" },
-	{ entry: "KeybindingsLeaf", category: "Storage", base: "User", relative: "keybindings.json" },
-	{ entry: "GlobalStorageLeaf", category: "Storage", base: "User", relative: "globalStorage" },
-	{ entry: "WorkspaceStorageLeaf", category: "Storage", base: "User", relative: "workspaceStorage" },
-	{ entry: "SettingsFile", category: "Storage", base: "AppData", relative: "User/settings.json" },
-	{ entry: "KeybindingsFile", category: "Storage", base: "AppData", relative: "User/keybindings.json" },
-	{ entry: "TasksFile", category: "Storage", base: "AppData", relative: "User/tasks.json" },
-	{ entry: "ExtensionsFile", category: "Storage", base: "AppData", relative: "User/extensions.json" },
-	{ entry: "MCPFile", category: "Storage", base: "AppData", relative: "User/mcp.json" },
-	{ entry: "LanguageModelsFile", category: "Storage", base: "AppData", relative: "User/chatLanguageModels.json" },
-	{ entry: "AgentPluginsDirectory", category: "Storage", base: "AppData", relative: "User/agent-plugins" },
-	{ entry: "ExtensionsDirectory", category: "Storage", base: "AppData", relative: "User/extensions" },
-	{ entry: "PromptsDirectory", category: "Storage", base: "AppData", relative: "User/prompts" },
-	{ entry: "SnippetsDirectory", category: "Storage", base: "AppData", relative: "User/snippets" },
-	{ entry: "CacheDirectory", category: "Storage", base: "AppData", relative: "User/caches" },
-	{ entry: "ConfigurationDefaultsOverridesDirectory", category: "Storage", base: "AppData", relative: "CachedConfigurations/defaults/__default__profile__-configurationDefaultsOverrides" },
-	{ entry: "LogsDirectory", category: "Runtime", base: "AppData", relative: "logs" },
-	{ entry: "HomeDataDirectory", category: "Storage", base: "Home", relative: ".fiddee" },
-	{ entry: "TargetDirectory", category: "Build", base: "Repository", relative: "Target" },
-	{ entry: "StoreFile", category: "Build", base: "Repository", relative: "Target/Knowledge.redb" },
-	{ entry: "GeneratedDirectory", category: "Build", base: "Repository", relative: ".config/land/generated" },
-	{ entry: "GeneratedProfilesDirectory", category: "Build", base: "Repository", relative: ".config/land/generated/profiles" },
-	{ entry: "GeneratedProfileDescriptorsFile", category: "Build", base: "Repository", relative: ".config/land/generated/Profile_Descriptors.rs" },
-	{ entry: "GeneratedPairingsFile", category: "Build", base: "Repository", relative: ".config/land/generated/pairings.toml" },
-	{ entry: "GeneratedAliasesFile", category: "Build", base: "Repository", relative: ".config/land/generated/aliases.toml" },
-	{ entry: "GeneratedKnowledgeDCEDirectory", category: "Build", base: "Repository", relative: ".config/land/generated/knowledge-dce" },
-	{ entry: "GeneratedOwnershipFile", category: "Build", base: "Repository", relative: ".config/land/generated/ownership/Ownership.toml" },
-	{ entry: "GeneratedContributionGraphCertificate", category: "Build", base: "Repository", relative: ".config/land/generated/contribution-graph/Certificate.json" },
-	{ entry: "GeneratedPlatformFreezeCertificate", category: "Build", base: "Repository", relative: ".config/land/generated/platform-freeze/Certificate.json" },
-	{ entry: "BuiltinExtensionCacheDirectory", category: "Build", base: "Repository", relative: "Target/Cache/BuiltinExtension" },
-	{ entry: "ProductManifest", category: "Manifest", base: "Repository", relative: "Element/Sky/Public/product.json" },
-	{ entry: "TauriConfiguration", category: "Manifest", base: "Repository", relative: "Element/Mountain/tauri.conf.json" },
-	{ entry: "CargoManifest", category: "Manifest", base: "Repository", relative: "Cargo.toml" },
-	{ entry: "PackageManifest", category: "Manifest", base: "Repository", relative: "package.json" },
-	{ entry: "TargetTempDirectory", category: "TestOutput", base: "Repository", relative: "Target/tmp" },
-	{ entry: "TestBuildCertificateFile", category: "TestOutput", base: "Repository", relative: "Target/land-test/TestBuildContract.certificate.json" },
-	{ entry: "VerifyManifestFile", category: "TestOutput", base: "Repository", relative: "Target/Verify/Manifest.json" },
-] as const;
-
 /** Path constants keyed by entry. */
 export const PathLayout = {
 	UserDirectory: "User",
@@ -104,9 +53,6 @@ export const PathLayout = {
 	TestBuildCertificateFile: "Target/land-test/TestBuildContract.certificate.json",
 	VerifyManifestFile: "Target/Verify/Manifest.json",
 } as const;
-
-/** Entry names of the path-layout table. */
-export type PathLayoutEntry = keyof typeof PathLayout;
 
 /** Base root of each path-layout entry. */
 export const PathLayoutBase = {
@@ -209,6 +155,60 @@ export const PathLayoutCategory = {
 	TestBuildCertificateFile: "TestOutput",
 	VerifyManifestFile: "TestOutput",
 } as const;
+
+/** One path-layout row: entry name, category, base and relative path. */
+export const PathLayoutRows = [
+	{ entry: "UserDirectory", category: PathLayoutCategory.UserDirectory, base: PathLayoutBase.UserDirectory, relative: PathLayout.UserDirectory },
+	{ entry: "GlobalStorageDirectory", category: PathLayoutCategory.GlobalStorageDirectory, base: PathLayoutBase.GlobalStorageDirectory, relative: PathLayout.GlobalStorageDirectory },
+	{ entry: "GlobalStorageFile", category: PathLayoutCategory.GlobalStorageFile, base: PathLayoutBase.GlobalStorageFile, relative: PathLayout.GlobalStorageFile },
+	{ entry: "GlobalStateFile", category: PathLayoutCategory.GlobalStateFile, base: PathLayoutBase.GlobalStateFile, relative: PathLayout.GlobalStateFile },
+	{ entry: "InstallMarkerFile", category: PathLayoutCategory.InstallMarkerFile, base: PathLayoutBase.InstallMarkerFile, relative: PathLayout.InstallMarkerFile },
+	{ entry: "ProfilesDirectory", category: PathLayoutCategory.ProfilesDirectory, base: PathLayoutBase.ProfilesDirectory, relative: PathLayout.ProfilesDirectory },
+	{ entry: "DefaultProfileDirectory", category: PathLayoutCategory.DefaultProfileDirectory, base: PathLayoutBase.DefaultProfileDirectory, relative: PathLayout.DefaultProfileDirectory },
+	{ entry: "DefaultProfileCacheDirectory", category: PathLayoutCategory.DefaultProfileCacheDirectory, base: PathLayoutBase.DefaultProfileCacheDirectory, relative: PathLayout.DefaultProfileCacheDirectory },
+	{ entry: "WorkspaceStorageDirectory", category: PathLayoutCategory.WorkspaceStorageDirectory, base: PathLayoutBase.WorkspaceStorageDirectory, relative: PathLayout.WorkspaceStorageDirectory },
+	{ entry: "WorkspaceStorageFile", category: PathLayoutCategory.WorkspaceStorageFile, base: PathLayoutBase.WorkspaceStorageFile, relative: PathLayout.WorkspaceStorageFile },
+	{ entry: "ChatImagesDirectory", category: PathLayoutCategory.ChatImagesDirectory, base: PathLayoutBase.ChatImagesDirectory, relative: PathLayout.ChatImagesDirectory },
+	{ entry: "KeybindingsLeaf", category: PathLayoutCategory.KeybindingsLeaf, base: PathLayoutBase.KeybindingsLeaf, relative: PathLayout.KeybindingsLeaf },
+	{ entry: "GlobalStorageLeaf", category: PathLayoutCategory.GlobalStorageLeaf, base: PathLayoutBase.GlobalStorageLeaf, relative: PathLayout.GlobalStorageLeaf },
+	{ entry: "WorkspaceStorageLeaf", category: PathLayoutCategory.WorkspaceStorageLeaf, base: PathLayoutBase.WorkspaceStorageLeaf, relative: PathLayout.WorkspaceStorageLeaf },
+	{ entry: "SettingsFile", category: PathLayoutCategory.SettingsFile, base: PathLayoutBase.SettingsFile, relative: PathLayout.SettingsFile },
+	{ entry: "KeybindingsFile", category: PathLayoutCategory.KeybindingsFile, base: PathLayoutBase.KeybindingsFile, relative: PathLayout.KeybindingsFile },
+	{ entry: "TasksFile", category: PathLayoutCategory.TasksFile, base: PathLayoutBase.TasksFile, relative: PathLayout.TasksFile },
+	{ entry: "ExtensionsFile", category: PathLayoutCategory.ExtensionsFile, base: PathLayoutBase.ExtensionsFile, relative: PathLayout.ExtensionsFile },
+	{ entry: "MCPFile", category: PathLayoutCategory.MCPFile, base: PathLayoutBase.MCPFile, relative: PathLayout.MCPFile },
+	{ entry: "LanguageModelsFile", category: PathLayoutCategory.LanguageModelsFile, base: PathLayoutBase.LanguageModelsFile, relative: PathLayout.LanguageModelsFile },
+	{ entry: "AgentPluginsDirectory", category: PathLayoutCategory.AgentPluginsDirectory, base: PathLayoutBase.AgentPluginsDirectory, relative: PathLayout.AgentPluginsDirectory },
+	{ entry: "ExtensionsDirectory", category: PathLayoutCategory.ExtensionsDirectory, base: PathLayoutBase.ExtensionsDirectory, relative: PathLayout.ExtensionsDirectory },
+	{ entry: "PromptsDirectory", category: PathLayoutCategory.PromptsDirectory, base: PathLayoutBase.PromptsDirectory, relative: PathLayout.PromptsDirectory },
+	{ entry: "SnippetsDirectory", category: PathLayoutCategory.SnippetsDirectory, base: PathLayoutBase.SnippetsDirectory, relative: PathLayout.SnippetsDirectory },
+	{ entry: "CacheDirectory", category: PathLayoutCategory.CacheDirectory, base: PathLayoutBase.CacheDirectory, relative: PathLayout.CacheDirectory },
+	{ entry: "ConfigurationDefaultsOverridesDirectory", category: PathLayoutCategory.ConfigurationDefaultsOverridesDirectory, base: PathLayoutBase.ConfigurationDefaultsOverridesDirectory, relative: PathLayout.ConfigurationDefaultsOverridesDirectory },
+	{ entry: "LogsDirectory", category: PathLayoutCategory.LogsDirectory, base: PathLayoutBase.LogsDirectory, relative: PathLayout.LogsDirectory },
+	{ entry: "HomeDataDirectory", category: PathLayoutCategory.HomeDataDirectory, base: PathLayoutBase.HomeDataDirectory, relative: PathLayout.HomeDataDirectory },
+	{ entry: "TargetDirectory", category: PathLayoutCategory.TargetDirectory, base: PathLayoutBase.TargetDirectory, relative: PathLayout.TargetDirectory },
+	{ entry: "StoreFile", category: PathLayoutCategory.StoreFile, base: PathLayoutBase.StoreFile, relative: PathLayout.StoreFile },
+	{ entry: "GeneratedDirectory", category: PathLayoutCategory.GeneratedDirectory, base: PathLayoutBase.GeneratedDirectory, relative: PathLayout.GeneratedDirectory },
+	{ entry: "GeneratedProfilesDirectory", category: PathLayoutCategory.GeneratedProfilesDirectory, base: PathLayoutBase.GeneratedProfilesDirectory, relative: PathLayout.GeneratedProfilesDirectory },
+	{ entry: "GeneratedProfileDescriptorsFile", category: PathLayoutCategory.GeneratedProfileDescriptorsFile, base: PathLayoutBase.GeneratedProfileDescriptorsFile, relative: PathLayout.GeneratedProfileDescriptorsFile },
+	{ entry: "GeneratedPairingsFile", category: PathLayoutCategory.GeneratedPairingsFile, base: PathLayoutBase.GeneratedPairingsFile, relative: PathLayout.GeneratedPairingsFile },
+	{ entry: "GeneratedAliasesFile", category: PathLayoutCategory.GeneratedAliasesFile, base: PathLayoutBase.GeneratedAliasesFile, relative: PathLayout.GeneratedAliasesFile },
+	{ entry: "GeneratedKnowledgeDCEDirectory", category: PathLayoutCategory.GeneratedKnowledgeDCEDirectory, base: PathLayoutBase.GeneratedKnowledgeDCEDirectory, relative: PathLayout.GeneratedKnowledgeDCEDirectory },
+	{ entry: "GeneratedOwnershipFile", category: PathLayoutCategory.GeneratedOwnershipFile, base: PathLayoutBase.GeneratedOwnershipFile, relative: PathLayout.GeneratedOwnershipFile },
+	{ entry: "GeneratedContributionGraphCertificate", category: PathLayoutCategory.GeneratedContributionGraphCertificate, base: PathLayoutBase.GeneratedContributionGraphCertificate, relative: PathLayout.GeneratedContributionGraphCertificate },
+	{ entry: "GeneratedPlatformFreezeCertificate", category: PathLayoutCategory.GeneratedPlatformFreezeCertificate, base: PathLayoutBase.GeneratedPlatformFreezeCertificate, relative: PathLayout.GeneratedPlatformFreezeCertificate },
+	{ entry: "BuiltinExtensionCacheDirectory", category: PathLayoutCategory.BuiltinExtensionCacheDirectory, base: PathLayoutBase.BuiltinExtensionCacheDirectory, relative: PathLayout.BuiltinExtensionCacheDirectory },
+	{ entry: "ProductManifest", category: PathLayoutCategory.ProductManifest, base: PathLayoutBase.ProductManifest, relative: PathLayout.ProductManifest },
+	{ entry: "TauriConfiguration", category: PathLayoutCategory.TauriConfiguration, base: PathLayoutBase.TauriConfiguration, relative: PathLayout.TauriConfiguration },
+	{ entry: "CargoManifest", category: PathLayoutCategory.CargoManifest, base: PathLayoutBase.CargoManifest, relative: PathLayout.CargoManifest },
+	{ entry: "PackageManifest", category: PathLayoutCategory.PackageManifest, base: PathLayoutBase.PackageManifest, relative: PathLayout.PackageManifest },
+	{ entry: "TargetTempDirectory", category: PathLayoutCategory.TargetTempDirectory, base: PathLayoutBase.TargetTempDirectory, relative: PathLayout.TargetTempDirectory },
+	{ entry: "TestBuildCertificateFile", category: PathLayoutCategory.TestBuildCertificateFile, base: PathLayoutBase.TestBuildCertificateFile, relative: PathLayout.TestBuildCertificateFile },
+	{ entry: "VerifyManifestFile", category: PathLayoutCategory.VerifyManifestFile, base: PathLayoutBase.VerifyManifestFile, relative: PathLayout.VerifyManifestFile },
+] as const;
+
+/** Entry names of the path-layout table. */
+export type PathLayoutEntry = keyof typeof PathLayout;
 
 /** Validates one path-layout row list; returns one message per problem. */
 export const ValidatePathLayoutRows = (Rows: ReadonlyArray<{ readonly entry: string; readonly relative: string }>): string[] => {

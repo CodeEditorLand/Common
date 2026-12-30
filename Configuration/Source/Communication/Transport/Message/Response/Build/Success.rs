@@ -1,7 +1,6 @@
 //! # Transport::Response::Success: Struct method
 
 impl Struct {
-
 	/// Creates a new successful response with the given correlation ID and
 	/// payload.
 	pub fn Success(CorrelationID:Correlation::Type, Payload:Vec<u8>) -> Self {
@@ -12,7 +11,7 @@ impl Struct {
 
 			GeneratedAt:Timestamp::System::Struct::Now(),
 
-			Metadata:HashMap::new(),
+			Metadata:BBTreeMap::new(),
 
 			Payload,
 
@@ -21,8 +20,7 @@ impl Struct {
 	}
 }
 
-use std::collections::HashMap;
-
+use bbtree::unsync::BBTreeMap;
 use serde::{Deserialize, Serialize};
 
 use crate::Transport::{
@@ -31,5 +29,4 @@ use crate::Transport::{
 	Timestamp,
 	Timestamp::Generator::Trait as _,
 };
-
 use super::super::{Error, Struct};

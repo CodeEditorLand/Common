@@ -38,9 +38,6 @@ pub mod Tier;
 pub mod Swallow;
 
 pub use Alias::Const as Alias;
-
 pub use Predicate::Const as Predicate;
-
 pub use Tier::Const as Tier;
-
 pub use Swallow::Const as Swallow;

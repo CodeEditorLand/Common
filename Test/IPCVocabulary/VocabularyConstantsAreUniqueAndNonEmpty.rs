@@ -3,19 +3,16 @@
 /// The vocabulary holds no empty or duplicate wire strings.
 #[test]
 fn Fn() {
-
-	let mut Seen:BTreeSet<&str> = BTreeSet::new();
+	let mut Seen:BBTreeSet<&str> = BBTreeSet::new();
 
 	for (Name, Value) in Constants {
 		assert!(
 			!Value.is_empty(),
-
 			"Store::Foundation::Vocabulary::IPC::{Name} is empty"
 		);
 
 		assert!(
 			Seen.insert(*Value),
-
 			"duplicate Store::Foundation::Vocabulary::IPC value {Value:?} at {Name}"
 		);
 	}
@@ -23,6 +20,6 @@ fn Fn() {
 	assert_eq!(Seen.len(), Constants.len());
 }
 
-use std::collections::BTreeSet;
+use bbtree::unsync::BBTreeSet;
 
 use super::Constants::Const as Constants;

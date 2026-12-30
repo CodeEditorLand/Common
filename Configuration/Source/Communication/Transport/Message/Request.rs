@@ -29,7 +29,6 @@
 /// A unified request message that can be sent over any transport.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Struct {
-
 	/// Unique correlation ID for request/response matching.
 	#[serde(
 		rename = "correlationID",
@@ -45,8 +44,8 @@ pub struct Struct {
 	pub Payload:Vec<u8>,
 
 	/// Optional metadata for the request.
-	#[serde(skip_serializing_if = "HashMap::is_empty")]
-	pub Metadata:HashMap<String, String>,
+	#[serde(skip_serializing_if = "BBTreeMap::is_empty")]
+	pub Metadata:BBTreeMap<String, String>,
 
 	/// The timestamp when the request was created (microseconds since Unix
 	/// epoch).
@@ -73,8 +72,7 @@ pub mod With;
 #[cfg(test)]
 pub mod Test;
 
-use std::collections::HashMap;
-
+use bbtree::unsync::BBTreeMap;
 use serde::{Deserialize, Serialize};
 
 use crate::Transport::{Correlation, Timestamp, Type};

@@ -29,7 +29,6 @@
 /// Host locale environment candidates read by the caller.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct Language_Environment {
-
 	/// Raw `VSCODE_NLS_CONFIG` JSON text, when the host provides it.
 	pub VSCODE_NLS_CONFIG:Option<String>,
 
@@ -48,13 +47,11 @@ pub struct Language_Environment {
 
 /// A non-blank candidate, preserving its original text.
 fn Non_Empty(Value:Option<&str>) -> Option<&str> {
-
 	Value.filter(|Candidate| !Candidate.trim().is_empty())
 }
 
 /// Normalizes one locale identifier to the VS Code language-pack spelling.
 pub fn NormalizeLanguage(Value:&str) -> String {
-
 	let Raw = Value.trim();
 
 	if Raw.is_empty() {
@@ -78,13 +75,9 @@ pub fn NormalizeLanguage(Value:&str) -> String {
 
 	if Normalized == "zh" || Normalized.starts_with("zh-") {
 		if Normalized.contains("hant")
-
 			|| Normalized.ends_with("-tw")
-
 			|| Normalized.ends_with("-hk")
-
 			|| Normalized.ends_with("-mo")
-
 		{
 			return "zh-tw".to_string();
 		}
@@ -113,7 +106,6 @@ pub fn ResolveLanguage(
 
 	Fallback:Option<&str>,
 ) -> String {
-
 	if let Some(Locale) = Non_Empty(Configured) {
 		return NormalizeLanguage(Locale);
 	}
@@ -123,7 +115,6 @@ pub fn ResolveLanguage(
 			for Key in ["resolvedLanguage", "userLocale", "locale"] {
 				if let Some(Locale) =
 					Parsed.get(Key).and_then(serde_json::Value::as_str)
-
 				{
 					if !Locale.trim().is_empty() {
 						return NormalizeLanguage(Locale);
@@ -135,11 +126,8 @@ pub fn ResolveLanguage(
 
 	for Value in [
 		Environment.VSLANG.as_deref(),
-
 		Environment.LC_ALL.as_deref(),
-
 		Environment.LC_MESSAGES.as_deref(),
-
 		Environment.LANG.as_deref(),
 	] {
 		if let Some(Locale) = Non_Empty(Value) {
@@ -198,7 +186,6 @@ mod Test {
 
 		assert_eq!(
 			ResolveLanguage(Some("de_DE.UTF-8"), &Mutually_Exclusive, None),
-
 			"de"
 		);
 
@@ -233,12 +220,9 @@ mod Test {
 		assert_eq!(
 			ResolveLanguage(
 				None,
-
 				&Language_Environment::default(),
-
 				Some("fr_CA")
 			),
-
 			"fr"
 		);
 
@@ -251,7 +235,6 @@ mod Test {
 
 		assert_eq!(
 			ResolveLanguage(None, &Language_Environment::default(), None),
-
 			"en"
 		);
 	}

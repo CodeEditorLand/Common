@@ -11,14 +11,13 @@
 //!
 //! ## Limits
 //!
-//! - `Details` serializes in `HashMap` iteration order.
+//! - `Details` serializes in `BBTreeMap` iteration order.
 //! - Nothing at this level: it is a plain data type; the transport owns
 //!   classifying failures into codes.
 
 /// Error information within a response.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Struct {
-
 	/// Error code indicating the failure type.
 	pub Code:Code::Enum,
 
@@ -26,8 +25,8 @@ pub struct Struct {
 	pub Message:String,
 
 	/// Optional additional details as key-value pairs.
-	#[serde(skip_serializing_if = "HashMap::is_empty")]
-	pub Details:HashMap<String, String>,
+	#[serde(skip_serializing_if = "BBTreeMap::is_empty")]
+	pub Details:BBTreeMap<String, String>,
 }
 
 mod ImplDisplay;
@@ -38,8 +37,7 @@ mod New;
 
 mod WithDetail;
 
-use std::collections::HashMap;
-
+use bbtree::unsync::BBTreeMap;
 use serde::{Deserialize, Serialize};
 
 use crate::Transport::Strategy::Code;

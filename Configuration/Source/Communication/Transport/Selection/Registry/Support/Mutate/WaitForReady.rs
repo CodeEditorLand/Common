@@ -1,7 +1,6 @@
 //! # Transport::Registry::WaitForReady: Struct method
 
 impl Struct {
-
 	/// Waits for a transport to be ready (connected) with timeout.
 	pub async fn WaitForReady(
 		&self,
@@ -34,7 +33,7 @@ impl Struct {
 	}
 }
 
-use std::{collections::HashMap, sync::Arc, time::Duration};
+use std::{sync::Arc, time::Duration};
 
 use crate::Transport::{
 	Config,

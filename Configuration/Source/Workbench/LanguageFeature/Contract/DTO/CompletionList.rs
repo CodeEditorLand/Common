@@ -18,7 +18,6 @@
 #[derive(Serialize, Deserialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
-
 	/// The completion items.
 	pub Suggestions:Vec<CompletionItem::Struct>,
 

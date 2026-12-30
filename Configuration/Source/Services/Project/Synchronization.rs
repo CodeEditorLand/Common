@@ -21,7 +21,6 @@
 /// synchronize user data with a remote storage backend.
 #[async_trait]
 pub trait Trait: Environment::Trait + Send + Sync {
-
 	/// Pushes the current local user data state to the remote sync service.
 	///
 	/// # Parameters
@@ -47,7 +46,6 @@ pub trait Trait: Environment::Trait + Send + Sync {
 }
 
 use async_trait::async_trait;
-
 use serde_json::Value;
 
 use crate::{Environment, Error::Common};

@@ -42,6 +42,23 @@ pub enum Family {
 
 }
 
+/// Family indices sorted by canonical family name for binary-search lookup.
+const FAMILY_ORDER:&[u16] = &[
+	12,
+	10,
+	6,
+	2,
+	1,
+	0,
+	11,
+	4,
+	3,
+	9,
+	8,
+	5,
+	7,
+];
+
 impl Family {
 	/// Every family in table order.
 	pub const All:&'static [Family] = &[
@@ -94,7 +111,22 @@ impl Family {
 
 	/// Parses the canonical family name.
 	pub fn From_Str(Text:&str) -> Option<Self> {
-		Self::All.iter().copied().find(|Each| Each.As_Str() == Text)
+		let mut Low = 0usize;
+		let mut High = FAMILY_ORDER.len();
+		while Low < High {
+			let Middle = (Low + High) / 2;
+			let Index = FAMILY_ORDER[Middle] as usize;
+			let Current = Self::All[Index].As_Str();
+			if Current == Text {
+				return Some(Self::All[Index]);
+			}
+			if Current < Text {
+				Low = Middle + 1;
+			} else {
+				High = Middle;
+			}
+		}
+		None
 	}
 
 	/// The family's authored row.
@@ -118,204 +150,138 @@ pub struct Row {
 	pub Docs:&'static str,
 }
 
-/// The one authored provider-registration family table.
-pub const Rows:&[Row] = &[
-	Row {
-		Family:Family::LanguageFeatures,
-
-		Name:"languageFeatures",
-
-		Key_Kind:Key_Kind::Identifier,
-
-		Selector:true,
-
-		Owner:"Mountain/ExtensionState::ProviderRegistration",
-
-		Storage:"LanguageProviders",
-
-		Docs:"Language-feature providers keyed by scoped identifier (handle:<n> for Mountain provider handles, registry:<registryKey> for Sky registry entries); selector matching stays in ProviderRegistration::GetProvidersForDocument.",
-	},
-	Row {
-		Family:Family::Diagnostics,
-
-		Name:"diagnostics",
-
-		Key_Kind:Key_Kind::Identifier,
-
-		Selector:false,
-
-		Owner:"Mountain/FeatureState::Diagnostics",
-
-		Storage:"DiagnosticsMap",
-
-		Docs:"Diagnostic collections keyed by owner id; repeated sets by the same owner replace that owner's collection.",
-	},
-	Row {
-		Family:Family::Decorations,
-
-		Name:"decorations",
-
-		Key_Kind:Key_Kind::Identifier,
-
-		Selector:false,
-
-		Owner:"Mountain/FeatureState::Decorations",
-
-		Storage:"KnownTypeKeys",
-
-		Docs:"Decoration type keys lazily registered by the decorations state; the first registration wins and a duplicate is refused.",
-	},
-	Row {
-		Family:Family::SourceControlManagement,
-
-		Name:"sourceControlManagement",
-
-		Key_Kind:Key_Kind::Identifier,
-
-		Selector:false,
-
-		Owner:"Mountain/Sky SCM single owner",
-
-		Storage:"none (SCM registration closed)",
-
-		Docs:"SCM provider ids; the SCM single-owner closure removed Mountain SCM state, so the row keeps the typed id key for providers that register through the broker.",
-	},
-	Row {
-		Family:Family::QuickDiff,
-
-		Name:"quickDiff",
-
-		Key_Kind:Key_Kind::Identifier,
-
-		Selector:true,
-
-		Owner:"Mountain/MainThread.Services",
-
-		Storage:"QuickDiffProviders",
-
-		Docs:"Quick-diff providers keyed by provider id; the document selector is part of the stored registration.",
-	},
-	Row {
-		Family:Family::Tests,
-
-		Name:"tests",
-
-		Key_Kind:Key_Kind::Identifier,
-
-		Selector:false,
-
-		Owner:"Mountain/TestProviderState + MainThread.Testing",
-
-		Storage:"Controllers",
-
-		Docs:"Test controllers keyed by controller identifier; the controller mirror is MainThread.Testing.Controllers.",
-	},
-	Row {
-		Family:Family::Debug,
-
-		Name:"debug",
-
-		Key_Kind:Key_Kind::Identifier,
-
-		Selector:false,
-
-		Owner:"Mountain/FeatureState::Debug",
-
-		Storage:"DebugConfigurationProviders / DebugAdapterDescriptorFactories",
-
-		Docs:"Debug configuration providers and adapter descriptor factories keyed by scoped provider handle (configuration:<handle>, factory:<handle>); per-debug-type order stays in DebugConfigurationProviderLists.",
-	},
-	Row {
-		Family:Family::Webviews,
-
-		Name:"webviews",
-
-		Key_Kind:Key_Kind::Identifier,
-
-		Selector:false,
-
-		Owner:"Mountain/FeatureState::Webviews",
-
-		Storage:"ViewProviders / Serializers",
-
-		Docs:"Webview view providers and panel serializers keyed by view:<id> or serializer:<viewType>; the stored registration carries the sidecar and handle.",
-	},
-	Row {
-		Family:Family::Terminals,
-
-		Name:"terminals",
-
-		Key_Kind:Key_Kind::Identifier,
-
-		Selector:false,
-
-		Owner:"Mountain/MainThread.Services",
-
-		Storage:"TerminalQuickFixProviders / TerminalCompletionProviders",
-
-		Docs:"Terminal quick-fix and completion providers keyed by scoped provider handle; terminal profiles belong to the terminal-profile owner.",
-	},
-	Row {
-		Family:Family::Tasks,
-
-		Name:"tasks",
-
-		Key_Kind:Key_Kind::Handle,
-
-		Selector:false,
-
-		Owner:"Mountain/FeatureState::Tasks",
-
-		Storage:"TaskProviders",
-
-		Docs:"Ext-host task providers keyed by their numeric provider handle; the task type is the owner identity.",
-	},
-	Row {
-		Family:Family::Comments,
-
-		Name:"comments",
-
-		Key_Kind:Key_Kind::Identifier,
-
-		Selector:false,
-
-		Owner:"Mountain/MainThread.Services",
-
-		Storage:"CommentControllers",
-
-		Docs:"Comment controllers keyed by their minted handle text; comment threads stay under CommentThreads.",
-	},
-	Row {
-		Family:Family::Notebooks,
-
-		Name:"notebooks",
-
-		Key_Kind:Key_Kind::Identifier,
-
-		Selector:false,
-
-		Owner:"Mountain/FeatureState::MainThread.Notebooks",
-
-		Storage:"Serializers / Controllers / Renderers / CellStatusBarProviders / KernelSourceActionProviders",
-
-		Docs:"Notebook serializer, controller, renderer, status-bar and kernel source-action providers keyed by scoped handle or id.",
-	},
-	Row {
-		Family:Family::Chat,
-
-		Name:"chat",
-
-		Key_Kind:Key_Kind::Identifier,
-
-		Selector:false,
-
-		Owner:"Mountain/FeatureState::MainThread.Chat + Services",
-
-		Storage:"Agents / AgentCompletionsProviders / ParticipantDetectionProviders / SessionCustomizationProviders / PromptFileProviders / SessionContentProviders / ContextProviders / DebugLogProviders / ChatCustomProvider registries",
-
-		Docs:"Chat agent, completion, participant, customization, prompt-file, session-content, context, debug-log and custom-agent providers keyed by scoped id or handle text.",
-	},
+/// Shared provider-registration string pool.
+const STRINGS:&[&'static str] = &[
+	"languageFeatures",
+	"Mountain/ExtensionState::ProviderRegistration",
+	"LanguageProviders",
+	"Language-feature providers keyed by scoped identifier (handle:<n> for Mountain provider handles, registry:<registryKey> for Sky registry entries); selector matching stays in ProviderRegistration::GetProvidersForDocument.",
+	"diagnostics",
+	"Mountain/FeatureState::Diagnostics",
+	"DiagnosticsMap",
+	"Diagnostic collections keyed by owner id; repeated sets by the same owner replace that owner's collection.",
+	"decorations",
+	"Mountain/FeatureState::Decorations",
+	"KnownTypeKeys",
+	"Decoration type keys lazily registered by the decorations state; the first registration wins and a duplicate is refused.",
+	"sourceControlManagement",
+	"Mountain/Sky SCM single owner",
+	"none (SCM registration closed)",
+	"SCM provider ids; the SCM single-owner closure removed Mountain SCM state, so the row keeps the typed id key for providers that register through the broker.",
+	"quickDiff",
+	"Mountain/MainThread.Services",
+	"QuickDiffProviders",
+	"Quick-diff providers keyed by provider id; the document selector is part of the stored registration.",
+	"tests",
+	"Mountain/TestProviderState + MainThread.Testing",
+	"Controllers",
+	"Test controllers keyed by controller identifier; the controller mirror is MainThread.Testing.Controllers.",
+	"debug",
+	"Mountain/FeatureState::Debug",
+	"DebugConfigurationProviders / DebugAdapterDescriptorFactories",
+	"Debug configuration providers and adapter descriptor factories keyed by scoped provider handle (configuration:<handle>, factory:<handle>); per-debug-type order stays in DebugConfigurationProviderLists.",
+	"webviews",
+	"Mountain/FeatureState::Webviews",
+	"ViewProviders / Serializers",
+	"Webview view providers and panel serializers keyed by view:<id> or serializer:<viewType>; the stored registration carries the sidecar and handle.",
+	"terminals",
+	"TerminalQuickFixProviders / TerminalCompletionProviders",
+	"Terminal quick-fix and completion providers keyed by scoped provider handle; terminal profiles belong to the terminal-profile owner.",
+	"tasks",
+	"Mountain/FeatureState::Tasks",
+	"TaskProviders",
+	"Ext-host task providers keyed by their numeric provider handle; the task type is the owner identity.",
+	"comments",
+	"CommentControllers",
+	"Comment controllers keyed by their minted handle text; comment threads stay under CommentThreads.",
+	"notebooks",
+	"Mountain/FeatureState::MainThread.Notebooks",
+	"Serializers / Controllers / Renderers / CellStatusBarProviders / KernelSourceActionProviders",
+	"Notebook serializer, controller, renderer, status-bar and kernel source-action providers keyed by scoped handle or id.",
+	"chat",
+	"Mountain/FeatureState::MainThread.Chat + Services",
+	"Agents / AgentCompletionsProviders / ParticipantDetectionProviders / SessionCustomizationProviders / PromptFileProviders / SessionContentProviders / ContextProviders / DebugLogProviders / ChatCustomProvider registries",
+	"Chat agent, completion, participant, customization, prompt-file, session-content, context, debug-log and custom-agent providers keyed by scoped id or handle text.",
 ];
+
+/// Packed column NAME in row order.
+const NAME:&[u16] = &[
+	0, 4, 8, 12, 16, 20, 24, 28, 32, 35, 39, 42, 46,
+];
+
+/// Packed column OWNER in row order.
+const OWNER:&[u16] = &[
+	1, 5, 9, 13, 17, 21, 25, 29, 17, 36, 17, 43, 47,
+];
+
+/// Packed column STORAGE in row order.
+const STORAGE:&[u16] = &[
+	2, 6, 10, 14, 18, 22, 26, 30, 33, 37, 40, 44, 48,
+];
+
+/// Packed column DOCS in row order.
+const DOCS:&[u16] = &[
+	3, 7, 11, 15, 19, 23, 27, 31, 34, 38, 41, 45, 49,
+];
+
+/// Packed column SELECTOR in row order.
+const SELECTOR:&[u16] = &[
+	1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0,
+];
+
+/// Packed key kind in row order.
+const KEY_KIND:&[Key_Kind] = &[
+	Key_Kind::Identifier,
+	Key_Kind::Identifier,
+	Key_Kind::Identifier,
+	Key_Kind::Identifier,
+	Key_Kind::Identifier,
+	Key_Kind::Identifier,
+	Key_Kind::Identifier,
+	Key_Kind::Identifier,
+	Key_Kind::Identifier,
+	Key_Kind::Handle,
+	Key_Kind::Identifier,
+	Key_Kind::Identifier,
+	Key_Kind::Identifier,
+];
+
+const fn Text(Pool:&[&'static str], Column:&[u16], Index:usize) -> &'static str {
+	Pool[Column[Index] as usize]
+}
+
+const fn Build_Rows() -> [Row; 13] {
+	let mut Rows:[Row; 13] = [Row {
+		Family:Family::LanguageFeatures,
+		Name:"",
+		Key_Kind:Key_Kind::Handle,
+		Selector:false,
+		Owner:"",
+		Storage:"",
+		Docs:"",
+	}; 13];
+
+	let mut Index = 0usize;
+
+	while Index < 13 {
+		Rows[Index] = Row {
+			Family:Family::All[Index],
+			Name:Text(STRINGS, NAME, Index),
+			Key_Kind:KEY_KIND[Index],
+			Selector:SELECTOR[Index] != 0,
+			Owner:Text(STRINGS, OWNER, Index),
+			Storage:Text(STRINGS, STORAGE, Index),
+			Docs:Text(STRINGS, DOCS, Index),
+		};
+
+		Index += 1;
+	}
+
+	Rows
+}
+
+/// The one authored provider-registration family table.
+pub const Rows:&[Row] = &Build_Rows();
 
 /// Returns the row for `Family`.
 pub fn Row_Of(Family:Family) -> &'static Row { Family.Row() }

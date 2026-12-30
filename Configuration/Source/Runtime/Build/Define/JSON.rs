@@ -1,8 +1,7 @@
 //! # Build::Define::JSON: Serialize `Resolve(Env)` as a JSON object for the TypeScript mirror
 
 /// Serialize `Resolve::Fn(Env)` as a JSON object for the TypeScript mirror.
-pub fn Fn(Env:&HashMap<String, String>) -> String {
-
+pub fn Fn(Env:&BBTreeMap<String, String>) -> String {
 	serde_json::Value::Object({
 		let Eliminated:serde_json::Map<String, serde_json::Value> =
 			super::Resolve::Fn(Env)
@@ -17,6 +16,6 @@ pub fn Fn(Env:&HashMap<String, String>) -> String {
 	.to_string()
 }
 
-use std::collections::HashMap;
+use bbtree::unsync::BBTreeMap;
 
 use crate::Build::{Dev, Increment};

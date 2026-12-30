@@ -3,7 +3,6 @@
 /// The four canonical spellings are returned by `AsString`.
 #[test]
 fn Fn() {
-
 	assert_eq!(Enum::gRPC.AsString(), "gRPC");
 
 	assert_eq!(Enum::IPC.AsString(), "IPC");

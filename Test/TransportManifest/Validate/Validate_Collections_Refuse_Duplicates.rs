@@ -4,7 +4,6 @@
 /// numeric channel ids; zero numeric ids may repeat.
 #[test]
 fn Fn() {
-
 	assert!(
 		Validate::Entries(&[BaseEntry(), EventEntry(), ChannelEntry()]).is_ok()
 	);

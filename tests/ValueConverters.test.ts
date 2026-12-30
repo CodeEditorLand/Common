@@ -23,11 +23,6 @@ import { describe, expect, it } from "vitest";
 import * as GeneratedValueConverters from "../TypeScript/Generated/ValueConverters.js";
 
 import {
-	SelectionFromUpstream as CompactSelectionFromUpstream,
-	SelectionToUpstream as CompactSelectionToUpstream,
-} from "../TypeScript/Generated/ValueConverters/Selection.js";
-
-import {
 	DebugStackFrameFromUpstream,
 	DebugStackFrameToUpstream,
 	DebugThreadFromUpstream,
@@ -49,6 +44,11 @@ import {
 	TextEditFromUpstream,
 	TextEditToUpstream,
 } from "../TypeScript/Generated/ValueConverters.js";
+
+import {
+	SelectionFromUpstream as CompactSelectionFromUpstream,
+	SelectionToUpstream as CompactSelectionToUpstream,
+} from "../TypeScript/Generated/ValueConverters/Selection.js";
 
 describe("ValueConverters", () => {
 	it("re-exports the per-family converter modules from the barrel", () => {

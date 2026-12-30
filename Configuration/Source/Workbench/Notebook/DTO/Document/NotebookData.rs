@@ -4,7 +4,6 @@
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
-
 	/// The notebook's cells.
 	pub Cells:Vec<super::super::Cell::NotebookCellData::Struct>,
 
@@ -13,5 +12,4 @@ pub struct Struct {
 }
 
 use serde::{Deserialize, Serialize};
-
 use serde_json::Value;

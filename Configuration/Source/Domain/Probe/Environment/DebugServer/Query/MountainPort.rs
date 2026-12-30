@@ -3,7 +3,6 @@
 /// The Mountain listener port: `DebugServerPortMountain`, then
 /// `DebugServerPort`, default `DefaultPortMountain`.
 pub fn Fn() -> u16 {
-
 	Hosted::Environment::Read::String(
 		super::super::Constants::PortMountainVariable::Const,
 	)

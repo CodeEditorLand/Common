@@ -4,7 +4,6 @@
 /// as `Some(false)`.
 #[test]
 fn Fn() {
-
 	for Value in ["false", "FALSE", "0", "off", "no", " false "] {
 		assert_eq!(ParseBool(Value), Some(false), "{Value:?} should be false");
 	}

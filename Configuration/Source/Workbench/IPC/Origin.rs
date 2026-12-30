@@ -30,7 +30,6 @@ pub const ORIGIN_FIELD:&str = "Origin";
 /// Closed set of request origins.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum Origin {
-
 	/// A request that originated in the extension host (Cocoon).
 	ExtHost,
 
@@ -48,7 +47,6 @@ pub enum Origin {
 }
 
 impl Origin {
-
 	/// The camelCase wire string for this origin.
 	pub const fn AsStr(self) -> &'static str {
 		match self {
@@ -84,7 +82,6 @@ impl Origin {
 
 /// Read a valid stamped origin; `None` means an unstamped legacy frame.
 pub fn ReadOrigin(Stamped:Option<&str>) -> Option<Origin> {
-
 	Stamped.and_then(Origin::FromStr)
 }
 
@@ -96,7 +93,6 @@ pub fn LegacyOriginOf(
 
 	Fallback:Origin,
 ) -> Origin {
-
 	if Wrapped || PreserveFocus { Origin::ExtHost } else { Fallback }
 }
 
@@ -111,7 +107,6 @@ pub fn ResolveOrigin(
 
 	Fallback:Origin,
 ) -> Origin {
-
 	ReadOrigin(Stamped)
 		.unwrap_or_else(|| LegacyOriginOf(Wrapped, PreserveFocus, Fallback))
 }
@@ -124,13 +119,9 @@ mod Test {
 	fn wire_strings_round_trip() {
 		for OriginValue in [
 			Origin::ExtHost,
-
 			Origin::Wind,
-
 			Origin::Mountain,
-
 			Origin::Test,
-
 			Origin::Native,
 		] {
 			assert_eq!(Origin::FromStr(OriginValue.AsStr()), Some(OriginValue));
@@ -148,14 +139,12 @@ mod Test {
 		// A Wind frame that happens to look wrapped is still Wind.
 		assert_eq!(
 			ResolveOrigin(Some("wind"), true, true, Origin::Mountain),
-
 			Origin::Wind
 		);
 
 		// An ext-host frame without any legacy shape hint is still ExtHost.
 		assert_eq!(
 			ResolveOrigin(Some("extHost"), false, false, Origin::Wind),
-
 			Origin::ExtHost
 		);
 	}
@@ -164,26 +153,22 @@ mod Test {
 	fn unstamped_frames_keep_legacy_shape_fallback() {
 		assert_eq!(
 			ResolveOrigin(None, true, false, Origin::Wind),
-
 			Origin::ExtHost
 		);
 
 		assert_eq!(
 			ResolveOrigin(None, false, true, Origin::Wind),
-
 			Origin::ExtHost
 		);
 
 		assert_eq!(
 			ResolveOrigin(None, false, false, Origin::Wind),
-
 			Origin::Wind
 		);
 
 		// An invalid stamp is treated as unstamped.
 		assert_eq!(
 			ResolveOrigin(Some("bogus"), false, false, Origin::Mountain),
-
 			Origin::Mountain
 		);
 	}

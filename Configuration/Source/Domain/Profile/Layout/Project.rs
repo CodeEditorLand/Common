@@ -34,55 +34,22 @@ pub fn Fn() -> String {
 		"// Regenerate with the Common `Profile::Layout::Project::Fn` renderer.\n\n",
 	);
 
-	Out.push_str(
-		"/** One path-layout row: entry name, category, base and relative path. */\n",
-	);
-
-	Out.push_str("export const PathLayoutRows = [\n");
-
-	for Row in Rows::All {
-		let _ = write!(
-			Out,
-			"\t{{ entry: \"{}\", category: \"{}\", base: \"{}\", relative: \"{}\" }},\n",
-			Row.Entry.Key(),
-			Row.Category.Key(),
-			Row.Base.Key(),
-			Row.Relative
-		);
-	}
-
-	Out.push_str("] as const;\n\n");
-
 	Out.push_str("/** Path constants keyed by entry. */\n");
 
 	Out.push_str("export const PathLayout = {\n");
 
 	for Row in Rows::All {
-		let _ = write!(
-			Out,
-			"\t{}: \"{}\",\n",
-			Row.Entry.Key(),
-			Row.Relative
-		);
+		let _ = write!(Out, "\t{}: \"{}\",\n", Row.Entry.Key(), Row.Relative);
 	}
 
 	Out.push_str("} as const;\n\n");
-
-	Out.push_str("/** Entry names of the path-layout table. */\n");
-
-	Out.push_str("export type PathLayoutEntry = keyof typeof PathLayout;\n\n");
 
 	Out.push_str("/** Base root of each path-layout entry. */\n");
 
 	Out.push_str("export const PathLayoutBase = {\n");
 
 	for Row in Rows::All {
-		let _ = write!(
-			Out,
-			"\t{}: \"{}\",\n",
-			Row.Entry.Key(),
-			Row.Base.Key()
-		);
+		let _ = write!(Out, "\t{}: \"{}\",\n", Row.Entry.Key(), Row.Base.Key());
 	}
 
 	Out.push_str("} as const;\n\n");
@@ -92,16 +59,31 @@ pub fn Fn() -> String {
 	Out.push_str("export const PathLayoutCategory = {\n");
 
 	for Row in Rows::All {
-		let _ = write!(
-			Out,
-			"\t{}: \"{}\",\n",
-			Row.Entry.Key(),
-			Row.Category.Key()
-		);
+		let _ = write!(Out, "\t{}: \"{}\",\n", Row.Entry.Key(), Row.Category.Key());
 	}
 
 	Out.push_str("} as const;\n\n");
 
+	Out.push_str("/** One path-layout row: entry name, category, base and relative path. */\n");
+
+	Out.push_str("export const PathLayoutRows = [\n");
+
+	for Row in Rows::All {
+		let _ = write!(
+			Out,
+			"\t{{ entry: \"{}\", category: PathLayoutCategory.{}, base: PathLayoutBase.{}, relative: PathLayout.{} }},\n",
+			Row.Entry.Key(),
+			Row.Entry.Key(),
+			Row.Entry.Key(),
+			Row.Entry.Key()
+		);
+	}
+
+	Out.push_str("] as const;\n\n");
+
+	Out.push_str("/** Entry names of the path-layout table. */\n");
+
+	Out.push_str("export type PathLayoutEntry = keyof typeof PathLayout;\n\n");
 	Out.push_str("/** Validates one path-layout row list; returns one message per problem. */\n");
 
 	Out.push_str(

@@ -1,10 +1,9 @@
 //! # Transport::Registry::GetHealthStatus: Struct method
 
 impl Struct {
-
 	/// Gets health status (connected/not connected) for all transports.
-	pub fn GetHealthStatus(&self) -> HashMap<String, bool> {
-		let mut Status = HashMap::new();
+	pub fn GetHealthStatus(&self) -> BBTreeMap<String, bool> {
+		let mut Status = BBTreeMap::new();
 
 		for (Name, Transport) in &self.Transports {
 			Status.insert(Name.clone(), Transport.IsConnected());
@@ -14,7 +13,9 @@ impl Struct {
 	}
 }
 
-use std::{collections::HashMap, sync::Arc, time::Duration};
+use std::{sync::Arc, time::Duration};
+
+use bbtree::unsync::BBTreeMap;
 
 use crate::Transport::{
 	Config,

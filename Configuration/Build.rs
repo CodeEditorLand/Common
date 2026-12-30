@@ -106,7 +106,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 }
 
 fn EmitErrorTaxonomy() -> Result<(), Box<dyn std::error::Error>> {
-	println!("cargo:rerun-if-changed={TaxonomySource}");
+	Watch_Existing(TaxonomySource);
 
 	EmitProjection(
 		{
@@ -137,6 +137,14 @@ fn EmitErrorTaxonomy() -> Result<(), Box<dyn std::error::Error>> {
 	Ok(())
 }
 
+/// Emit a `rerun-if-changed` directive only for an existing path: Cargo treats
+/// a watched missing path as stale on every build.
+fn Watch_Existing(At:&str) {
+	if std::path::Path::new(At).exists() {
+		println!("cargo:rerun-if-changed={At}");
+	}
+}
+
 fn EmitProjection(Path:&str, Content:&str) -> std::io::Result<()> {
 	let Banner = Hosted::Provenance::Line::Versioned::Fn("Common Build", "1");
 
@@ -152,7 +160,7 @@ fn EmitProjection(Path:&str, Content:&str) -> std::io::Result<()> {
 }
 
 fn EmitTelemetrySchema() -> Result<(), Box<dyn std::error::Error>> {
-	println!("cargo:rerun-if-changed={TelemetrySchemaSource}");
+	Watch_Existing(TelemetrySchemaSource);
 
 	TelemetrySchema::Validate().map_err(|Reason| {
 		std::io::Error::new(std::io::ErrorKind::InvalidData, Reason)
@@ -188,7 +196,7 @@ fn EmitTelemetrySchema() -> Result<(), Box<dyn std::error::Error>> {
 }
 
 fn EmitProviderRegistration() -> Result<(), Box<dyn std::error::Error>> {
-	println!("cargo:rerun-if-changed={ProviderRegistrationSource}");
+	Watch_Existing(ProviderRegistrationSource);
 
 	ProviderRegistration::Validate().map_err(|Reason| {
 		std::io::Error::new(std::io::ErrorKind::InvalidData, Reason)
@@ -215,9 +223,9 @@ fn EmitProviderRegistration() -> Result<(), Box<dyn std::error::Error>> {
 }
 
 fn EmitTransportPolicy() -> Result<(), Box<dyn std::error::Error>> {
-	println!("cargo:rerun-if-changed={TransportPolicySource}");
+	Watch_Existing(TransportPolicySource);
 
-	println!("cargo:rerun-if-changed={ChannelRegistrySource}");
+	Watch_Existing(ChannelRegistrySource);
 
 	TransportPolicy::Validate().map_err(|Reason| {
 		std::io::Error::new(std::io::ErrorKind::InvalidData, Reason)

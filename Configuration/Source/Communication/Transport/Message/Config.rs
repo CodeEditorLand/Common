@@ -25,7 +25,6 @@
 /// Global transport configuration.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Struct {
-
 	/// Default timeout for requests that don't specify one.
 	pub DefaultTimeout:Duration,
 
@@ -59,8 +58,8 @@ pub struct Struct {
 	pub MetricsEnabled:bool,
 
 	/// Transport-specific configuration overrides.
-	#[serde(skip_serializing_if = "HashMap::is_empty")]
-	pub TransportConfigurations:HashMap<Type::Enum, serde_json::Value>,
+	#[serde(skip_serializing_if = "BBTreeMap::is_empty")]
+	pub TransportConfigurations:BBTreeMap<Type::Enum, serde_json::Value>,
 
 	/// Allowed transport types for auto-selection.
 	#[serde(skip_serializing_if = "Vec::is_empty")]
@@ -90,8 +89,9 @@ pub mod WithTransport;
 #[cfg(test)]
 mod Test;
 
-use std::{collections::HashMap, time::Duration};
+use std::time::Duration;
 
+use bbtree::unsync::BBTreeMap;
 use serde::{Deserialize, Serialize};
 
 use crate::Transport::Type;

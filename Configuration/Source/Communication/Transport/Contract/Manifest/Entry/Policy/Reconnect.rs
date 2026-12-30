@@ -3,7 +3,6 @@
 /// A channel's reconnect policy.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Struct {
-
 	/// Whether the channel reconnects after a drop.
 	pub Enabled:bool,
 

@@ -31,7 +31,6 @@
 /// it needs to perform its operation. The `Capability` is typically a trait
 /// object, such as `dyn FileSystem::Reader::Trait`.
 pub trait Trait<Capability:?Sized>: EnvironmentTrait {
-
 	/// Returns the required capability from the environment, wrapped in an
 	/// `Arc` for safe, shared ownership.
 	fn Require(&self) -> Arc<Capability>;

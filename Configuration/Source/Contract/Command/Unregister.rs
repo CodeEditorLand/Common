@@ -25,7 +25,6 @@ pub fn Fn(
 
 	CommandIdentifier:String,
 ) -> Action::Struct<Arc<dyn Executor::Trait>, Common::Enum, ()> {
-
 	Action::Struct::New(Arc::new(move |Capability:Arc<dyn Executor::Trait>| {
 		let SideCarIdentifierClone = SideCarIdentifier.clone();
 
@@ -35,7 +34,6 @@ pub fn Fn(
 			Capability
 				.UnregisterCommand(
 					SideCarIdentifierClone,
-
 					CommandIdentifierClone,
 				)
 				.await
@@ -46,5 +44,4 @@ pub fn Fn(
 use std::sync::Arc;
 
 use super::Executor;
-
 use crate::{Effect::Action, Error::Common};

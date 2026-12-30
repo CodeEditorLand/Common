@@ -5,8 +5,7 @@
 /// Reads only the variables `Track` and its `Resolve` fallback inspect instead
 /// of snapshotting the entire process environment on every call.
 pub fn Fn() -> bool {
-
-	let mut Env = HashMap::with_capacity(4);
+	let mut Env = BBTreeMap::new();
 
 	for Key in
 		["__TRACK_DISPOSABLES__", "__DEV__", "NODE_ENV", "TAURI_ENV_DEBUG"]
@@ -19,4 +18,4 @@ pub fn Fn() -> bool {
 	super::Track::Fn(&Env)
 }
 
-use std::collections::HashMap;
+use bbtree::unsync::BBTreeMap;

@@ -10,13 +10,10 @@
 /// `NotEvaluated`, never agreement - the cross-language check did not run.
 #[test]
 fn Fn() {
-
 	match CompareAliased(
 		&PathBuf::from(env!("CARGO_MANIFEST_DIR"))
 			.join("../Wind/Source/IPC/Channel.Table.ts"),
-
 		&Declared::Fn(),
-
 		Aliases::Const,
 	) {
 		Outcome::Agree => {},
@@ -38,7 +35,6 @@ fn Fn() {
 use std::path::PathBuf;
 
 use super::super::Support::{Aliases, Declared};
-
 use crate::IPC::TypeScriptRegistry::Compare::{
 	Aliased::Fn as CompareAliased,
 	Outcome::Enum as Outcome,

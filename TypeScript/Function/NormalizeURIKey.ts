@@ -45,7 +45,6 @@
  */
 
 const DecodePercentText = (Text: string): string => {
-
 	try {
 		return decodeURIComponent(Text);
 	} catch {
@@ -55,7 +54,6 @@ const DecodePercentText = (Text: string): string => {
 
 /** Normalizes separators, drive-letter case and the leading slash of a drive path. */
 const NormalizePathText = (Path: string, Decode: boolean): string => {
-
 	let Normalized = Decode ? DecodePercentText(Path) : Path;
 
 	Normalized = Normalized.replace(/\\/g, "/");
@@ -80,7 +78,6 @@ const KeyOfComponents = (
 
 	Fragment: string,
 ): string => {
-
 	const LowerScheme = Scheme.toLowerCase();
 
 	let LowerAuthority = Authority.toLowerCase();
@@ -102,7 +99,6 @@ const KeyOfComponents = (
 
 /** Returns the canonical comparison key for a URI string or URI DTO shape. */
 const NormalizeURIKey = (Value: unknown): string | undefined => {
-
 	if (typeof Value === "string") {
 		// A Windows drive path (`D:\...`, `D:/...`) looks like a one-letter
 		// scheme; it is a native path, not a URI, and yields no key.
@@ -193,7 +189,6 @@ export const NormalizeURIComponents = (
 
 	StrictDecode = false,
 ): any => {
-
 	if (Value === null || Value === undefined) return Value;
 
 	if (

@@ -453,16 +453,21 @@ impl ServiceIdentifier {
 //
 	/// Resolve a `__CEL_SERVICES__` bag key to its typed identifier; `None` for an unknown key.
 	pub fn FromKey(Key:&str) -> Option<ServiceIdentifier> {
-		let mut Index = 0usize;
-
-		while Index < IDENTIFIERS.len() {
-			if Text(STRINGS, KEY, Index) == Key {
+		let mut Low = 0usize;
+		let mut High = ORDER.len();
+		while Low < High {
+			let Middle = (Low + High) / 2;
+			let Index = ORDER[Middle] as usize;
+			let Current = Text(STRINGS, KEY, Index);
+			if Current == Key {
 				return Some(IDENTIFIERS[Index]);
 			}
-
-			Index += 1;
+			if Current < Key {
+				Low = Middle + 1;
+			} else {
+				High = Middle;
+			}
 		}
-
 		None
 	}
 }
@@ -885,6 +890,19 @@ const MODULE:&[u16] = &[
 	49, 49, 49, 49, 352, 356, 49,
 ];
 
+/// Packed column ORDER in row order.
+const ORDER:&[u16] = &[
+	114, 110, 115, 44, 49, 84, 82, 83, 85, 112, 70, 71, 19, 18, 17, 80,
+	81, 66, 116, 111, 75, 117, 118, 74, 28, 29, 104, 105, 87, 30, 32, 119,
+	31, 86, 107, 101, 102, 103, 106, 121, 122, 123, 100, 47, 45, 97, 96, 124,
+	125, 126, 46, 53, 33, 34, 36, 39, 37, 42, 43, 38, 40, 41, 35, 0,
+	127, 25, 27, 26, 108, 128, 99, 3, 4, 58, 59, 1, 2, 129, 120, 89,
+	54, 55, 56, 57, 20, 16, 98, 73, 72, 5, 8, 9, 6, 7, 12, 13,
+	10, 11, 130, 131, 62, 63, 64, 65, 60, 61, 67, 68, 93, 132, 88, 23,
+	14, 15, 50, 24, 90, 133, 91, 109, 113, 21, 22, 78, 76, 79, 77, 92,
+	94, 48, 95, 51, 134, 69, 52,
+];
+
 const fn Build_Registry() -> [Entry; 135] {
 	let mut Rows:[Entry; 135] = [Entry {
 		Key:"",
@@ -916,5 +934,20 @@ pub const Registry:&[Entry] = &Build_Registry();
 //
 /// Look up one service row by its exact `__CEL_SERVICES__` bag key; `None` for an unknown key.
 pub fn Lookup(Key:&str) -> Option<&'static Entry> {
-	Registry.iter().find(|Each| Each.Key == Key)
+	let mut Low = 0usize;
+	let mut High = ORDER.len();
+	while Low < High {
+		let Middle = (Low + High) / 2;
+		let Index = ORDER[Middle] as usize;
+		let Current = Registry[Index].Key;
+		if Current == Key {
+			return Some(&Registry[Index]);
+		}
+		if Current < Key {
+			Low = Middle + 1;
+		} else {
+			High = Middle;
+		}
+	}
+	None
 }

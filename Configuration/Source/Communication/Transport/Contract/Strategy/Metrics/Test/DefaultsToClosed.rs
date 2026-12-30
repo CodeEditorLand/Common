@@ -4,10 +4,8 @@
 /// new transport is in is `Closed`.
 #[test]
 fn Fn() {
-
 	assert_eq!(Struct::New().CircuitBreaker(), Breaker::Enum::Closed);
 }
 
 use crate::Transport::Strategy::Breaker;
-
 use super::super::Struct;

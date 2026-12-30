@@ -4,7 +4,6 @@
 /// would run the request with no bound at all.
 #[test]
 fn Fn() {
-
 	assert!(
 		Struct::New("valid.method")
 			.WithMetadata("timeout_ms", "soon")

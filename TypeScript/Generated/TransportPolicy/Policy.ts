@@ -266,7 +266,54 @@ export const ENVELOPE_FIELDS: readonly EnvelopeField[] = [
 	{ Carrier: Carrier.IPC, Role: FieldRole.Metadata, Field: "metadata", Type: "object", Optional: true },
 ];
 
-export const ResolveField = (CarrierValue: Carrier, RoleValue: FieldRole): EnvelopeField | undefined => ENVELOPE_FIELDS.find((Row) => Row.Carrier === CarrierValue && Row.Role === RoleValue);
+const EnvelopeOrder: readonly number[] = [
+	29,
+	28,
+	32,
+	31,
+	30,
+	26,
+	23,
+	19,
+	24,
+	20,
+	22,
+	21,
+	27,
+	25,
+	14,
+	18,
+	15,
+	16,
+	17,
+	3,
+	4,
+	10,
+	12,
+	9,
+	11,
+	6,
+	2,
+	7,
+	0,
+	5,
+	13,
+	1,
+	8,
+];
+
+export const ResolveField = (CarrierValue: Carrier, RoleValue: FieldRole): EnvelopeField | undefined => {
+	let Low = 0;
+	let High = EnvelopeOrder.length - 1;
+	while (Low <= High) {
+		const Middle = (Low + High) >>> 1;
+		const Row = ENVELOPE_FIELDS[EnvelopeOrder[Middle]!]!;
+		if (Row.Carrier === CarrierValue && Row.Role === RoleValue) return Row;
+		if (Row.Carrier < CarrierValue || (Row.Carrier === CarrierValue && Row.Role < RoleValue)) Low = Middle + 1;
+		else High = Middle - 1;
+	}
+	return undefined;
+};
 
 export interface CoalescingPolicy {
 	readonly Channel: string;
@@ -295,5 +342,29 @@ export const COALESCING_POLICIES: readonly CoalescingPolicy[] = [
 	{ Channel: "sky://statusbar/dispose-message", Mode: Coalescing.MergeByKey, Capacity: 4096, WindowMilliseconds: 8, MaxItems: 4096, MaxBytes: 8388608 },
 ];
 
-export const ResolveCoalescing = (Channel: string): CoalescingPolicy | undefined => COALESCING_POLICIES.find((Row) => Row.Channel === Channel);
+const CoalescingOrder: readonly number[] = [
+	2,
+	0,
+	1,
+	3,
+	6,
+	7,
+	9,
+	4,
+	8,
+	5,
+];
+
+export const ResolveCoalescing = (Channel: string): CoalescingPolicy | undefined => {
+	let Low = 0;
+	let High = CoalescingOrder.length - 1;
+	while (Low <= High) {
+		const Middle = (Low + High) >>> 1;
+		const Row = COALESCING_POLICIES[CoalescingOrder[Middle]!]!;
+		if (Row.Channel === Channel) return Row;
+		if (Row.Channel < Channel) Low = Middle + 1;
+		else High = Middle - 1;
+	}
+	return undefined;
+};
 

@@ -1,7 +1,6 @@
 //! # Transport::Registry::AutoSelect: Struct method
 
 impl Struct {
-
 	/// Automatically selects the best transport based on the provided context.
 	///
 	/// The selector returns a transport *kind* (`"IPC"`, `"gRPC"`). A registry
@@ -29,7 +28,6 @@ impl Struct {
 					.ok_or_else(|| {
 						Error::Struct::NotFound(format!(
 							"No registered transport of kind '{}'",
-
 							SelectedKind
 						))
 					})?
@@ -42,7 +40,7 @@ impl Struct {
 	}
 }
 
-use std::{collections::HashMap, sync::Arc, time::Duration};
+use std::{sync::Arc, time::Duration};
 
 use crate::Transport::{
 	Config,

@@ -1,13 +1,12 @@
 //! # Transport::Error::New: Struct method
 
 impl Struct {
-
 	/// Creates a new transport error with the given code and message.
 	pub fn New(Code:Code::Enum, Message:impl Into<String>) -> Self {
 		Self {
 			Code,
 
-			Context:std::collections::HashMap::new(),
+			Context:BBTreeMap::new(),
 
 			CorrelationID:None,
 
@@ -26,6 +25,7 @@ impl Struct {
 
 use std::fmt;
 
-use crate::Transport::Strategy::Code;
+use bbtree::unsync::BBTreeMap;
 
+use crate::Transport::Strategy::Code;
 use super::super::Struct;

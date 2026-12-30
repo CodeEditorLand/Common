@@ -1,12 +1,10 @@
 //! # Transport::Registry::Select: Struct method
 
 impl Struct {
-
 	/// Selects a transport by name as the active transport.
 	pub async fn Select(&mut self, Name:&str) -> Result<(), Error::Struct> {
 		C!(Guard(
 			self.Transports.contains_key(Name),
-
 			Error::Struct::NotFound(format!("Transport '{}' not found", Name))
 		));
 
@@ -18,7 +16,7 @@ impl Struct {
 	}
 }
 
-use std::{collections::HashMap, sync::Arc, time::Duration};
+use std::{sync::Arc, time::Duration};
 
 use crate::Transport::{
 	Config,

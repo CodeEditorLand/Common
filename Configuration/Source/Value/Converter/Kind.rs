@@ -17,7 +17,6 @@
 /// The DTO value kind of one converted field.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Enum {
-
 	/// An unsigned integer (`u32`).
 	Number,
 
@@ -56,12 +55,10 @@ pub enum Enum {
 }
 
 impl Enum {
-
 	/// Whether the DTO field is an `Option`.
 	pub fn Is_Optional(&self) -> bool {
 		matches!(
 			self,
-
 			Enum::OptionalText
 				| Enum::OptionalBoolean
 				| Enum::OptionalNumber

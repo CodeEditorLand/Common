@@ -9,13 +9,11 @@ use super::{
 };
 
 fn CompiledFrom(Names:&'static [&'static str]) -> impl Fn(&str) -> bool {
-
 	move |Name| Names.iter().any(|Each| *Each == Name)
 }
 
 #[test]
 fn every_canonical_key_parses_back_to_its_state() {
-
 	assert_eq!(Availability::ALL.len(), 9);
 
 	for State in Availability::ALL {
@@ -32,7 +30,6 @@ fn every_canonical_key_parses_back_to_its_state() {
 
 	assert_eq!(
 		Availability::Parse("UpstreamShim"),
-
 		Some(Availability::UpstreamShim)
 	);
 
@@ -42,7 +39,6 @@ fn every_canonical_key_parses_back_to_its_state() {
 
 	assert_eq!(
 		Availability::Parse("Unavailable"),
-
 		Some(Availability::Unavailable)
 	);
 
@@ -55,11 +51,15 @@ fn every_canonical_key_parses_back_to_its_state() {
 
 #[test]
 fn a_compiled_reactor_gate_reports_reactor() {
-
 	let Compiled = CompiledFrom(&["ReactorTerminal"]);
 
-	let Result =
-		Resolve::Fn(Availability::Reactor, true, "ReactorTerminal", "", &Compiled);
+	let Result = Resolve::Fn(
+		Availability::Reactor,
+		true,
+		"ReactorTerminal",
+		"",
+		&Compiled,
+	);
 
 	assert_eq!(Result.State, Availability::Reactor);
 
@@ -74,11 +74,15 @@ fn a_compiled_reactor_gate_reports_reactor() {
 
 #[test]
 fn a_manual_reactor_gate_on_a_legacy_snapshot_still_reports_reactor() {
-
 	let Compiled = CompiledFrom(&["ReactorTerminal"]);
 
-	let Result =
-		Resolve::Fn(Availability::Legacy, true, "ReactorTerminal", "", &Compiled);
+	let Result = Resolve::Fn(
+		Availability::Legacy,
+		true,
+		"ReactorTerminal",
+		"",
+		&Compiled,
+	);
 
 	assert_eq!(Result.State, Availability::Reactor);
 
@@ -89,11 +93,15 @@ fn a_manual_reactor_gate_on_a_legacy_snapshot_still_reports_reactor() {
 
 #[test]
 fn a_missing_reactor_gate_with_a_present_non_reactor_path_reports_degraded() {
-
 	let Compiled = CompiledFrom(&[]);
 
-	let Result =
-		Resolve::Fn(Availability::Reactor, true, "ReactorTerminal", "", &Compiled);
+	let Result = Resolve::Fn(
+		Availability::Reactor,
+		true,
+		"ReactorTerminal",
+		"",
+		&Compiled,
+	);
 
 	assert_eq!(Result.State, Availability::Degraded);
 
@@ -106,20 +114,14 @@ fn a_missing_reactor_gate_with_a_present_non_reactor_path_reports_degraded() {
 
 #[test]
 fn a_missing_reactor_gate_with_a_missing_non_reactor_gate_reports_unavailable()
-
 {
-
 	let Compiled = CompiledFrom(&[]);
 
 	let Result = Resolve::Fn(
 		Availability::Reactor,
-
 		true,
-
 		"ReactorTerminal",
-
 		"RouteIPC",
-
 		&Compiled,
 	);
 
@@ -130,20 +132,21 @@ fn a_missing_reactor_gate_with_a_missing_non_reactor_gate_reports_unavailable()
 
 #[test]
 fn a_non_reactor_build_keeps_its_declared_state() {
-
 	let Compiled = CompiledFrom(&["RouteIPC"]);
 
 	for Declared in [
 		Availability::Native,
-
 		Availability::Legacy,
-
 		Availability::Echo,
-
 		Availability::UpstreamShim,
 	] {
-		let Result =
-			Resolve::Fn(Declared, true, "ReactorTerminal", "RouteIPC", &Compiled);
+		let Result = Resolve::Fn(
+			Declared,
+			true,
+			"ReactorTerminal",
+			"RouteIPC",
+			&Compiled,
+		);
 
 		assert_eq!(Result.State, Declared);
 
@@ -157,18 +160,13 @@ fn a_non_reactor_build_keeps_its_declared_state() {
 
 #[test]
 fn an_enabled_feature_whose_gate_is_not_compiled_reports_unavailable() {
-
 	let Compiled = CompiledFrom(&[]);
 
 	let Result = Resolve::Fn(
 		Availability::UpstreamShim,
-
 		true,
-
 		"",
-
 		"RouteIPC",
-
 		&Compiled,
 	);
 
@@ -179,11 +177,15 @@ fn an_enabled_feature_whose_gate_is_not_compiled_reports_unavailable() {
 
 #[test]
 fn a_disabled_feature_reports_unavailable() {
-
 	let Compiled = CompiledFrom(&["ReactorTerminal"]);
 
-	let Result =
-		Resolve::Fn(Availability::Reactor, false, "ReactorTerminal", "", &Compiled);
+	let Result = Resolve::Fn(
+		Availability::Reactor,
+		false,
+		"ReactorTerminal",
+		"",
+		&Compiled,
+	);
 
 	assert_eq!(Result.State, Availability::Unavailable);
 
@@ -192,30 +194,23 @@ fn a_disabled_feature_reports_unavailable() {
 
 #[test]
 fn a_declared_unavailable_feature_stays_unavailable() {
-
 	let Compiled = CompiledFrom(&[]);
 
 	assert_eq!(
 		Resolve::Fn(
 			Availability::Unavailable,
-
 			true,
-
 			"ReactorTerminal",
-
 			"",
-
 			&Compiled,
 		)
 		.State,
-
 		Availability::Unavailable
 	);
 }
 
 #[test]
 fn select_profile_prefers_the_largest_fully_compiled_candidate() {
-
 	let Candidates = [
 		Candidate {
 			Name:"debug",
@@ -224,7 +219,6 @@ fn select_profile_prefers_the_largest_fully_compiled_candidate() {
 
 			CargoFeatures:&["RouteWindow", "DevLog"],
 		},
-
 		Candidate {
 			Name:"debug-reactor",
 
@@ -232,7 +226,6 @@ fn select_profile_prefers_the_largest_fully_compiled_candidate() {
 
 			CargoFeatures:&["RouteWindow", "DevLog", "ReactorTerminal"],
 		},
-
 		Candidate {
 			Name:"release",
 
@@ -256,7 +249,6 @@ fn select_profile_prefers_the_largest_fully_compiled_candidate() {
 
 #[test]
 fn select_profile_prefers_a_matching_flavor_hint() {
-
 	let Candidates = [
 		Candidate {
 			Name:"debug",
@@ -265,7 +257,6 @@ fn select_profile_prefers_a_matching_flavor_hint() {
 
 			CargoFeatures:&["RouteWindow"],
 		},
-
 		Candidate {
 			Name:"release",
 
@@ -287,7 +278,6 @@ fn select_profile_prefers_a_matching_flavor_hint() {
 
 #[test]
 fn select_profile_reports_ambiguous_ties() {
-
 	let Candidates = [
 		Candidate {
 			Name:"debug",
@@ -296,7 +286,6 @@ fn select_profile_reports_ambiguous_ties() {
 
 			CargoFeatures:&["RouteWindow"],
 		},
-
 		Candidate {
 			Name:"debug-bundled",
 
@@ -320,7 +309,6 @@ fn select_profile_reports_ambiguous_ties() {
 
 #[test]
 fn select_profile_falls_back_to_the_largest_compiled_intersection() {
-
 	let Candidates = [
 		Candidate {
 			Name:"minimal",
@@ -329,7 +317,6 @@ fn select_profile_falls_back_to_the_largest_compiled_intersection() {
 
 			CargoFeatures:&["RouteWindow", "RouteCocoon"],
 		},
-
 		Candidate {
 			Name:"full",
 
@@ -353,6 +340,5 @@ fn select_profile_falls_back_to_the_largest_compiled_intersection() {
 
 #[test]
 fn select_profile_returns_none_for_an_empty_candidate_list() {
-
 	assert_eq!(SelectProfile::Fn(&[], &CompiledFrom(&[]), None), None);
 }

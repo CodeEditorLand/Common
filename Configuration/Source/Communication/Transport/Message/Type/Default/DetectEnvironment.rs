@@ -2,7 +2,6 @@
 
 /// Detects the host environment for `Type::Default::Struct`.
 impl Struct {
-
 	/// Detects the current environment information.
 	pub fn DetectEnvironment() -> Info::Struct {
 		let CurrentPlatform = Platform::Enum::Current();
@@ -40,5 +39,4 @@ use crate::Transport::{
 	Environment::{BrowserCapabilities, Info, Platform},
 	Type::{Detector, Detector::Trait as _, Enum},
 };
-
 use super::Struct;

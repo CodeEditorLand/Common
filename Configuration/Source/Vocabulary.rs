@@ -7,7 +7,7 @@
 //!   `Store::Derived::Kind::Enum::IdentifierVocabulary` row.
 //! - `View::View::Fn(<Store>) -> Result<View, String>`: read the derived
 //!   vocabulary rows from `Target/Knowledge.redb` and build the typed
-//!   `BTreeMap` view.
+//!   `BBTreeMap` view.
 //! - `View::View::From_Rows(<Rows>) -> Result<View, String>`: build the same
 //!   view from typed rows without touching redb.
 //! - `Rows` / `Identifiers` return sorted views; `Lookup` / `Member` resolve an

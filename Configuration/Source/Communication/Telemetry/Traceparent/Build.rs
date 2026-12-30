@@ -26,16 +26,11 @@ mod FreshSpanID;
 /// Same trace ID across the whole process; fresh span ID per call.
 /// Example: `00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01`
 pub fn Fn() -> String {
-
 	format!(
 		"{}-{}-{}-{}",
-
 		Version::Const,
-
 		TraceID::Fn(),
-
 		FreshSpanID::Fn(),
-
 		Sampled::Const
 	)
 }
@@ -45,5 +40,4 @@ pub fn Fn() -> String {
 mod Test;
 
 use crate::Telemetry::EmitOTLPSpan;
-
 use super::{Sampled, TraceID, Version};

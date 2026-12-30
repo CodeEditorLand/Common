@@ -12,7 +12,6 @@
 
 #[test]
 fn Authored_Table_Is_Valid_And_Resolves_Exact_Prefix_And_Fallback_Rows() {
-
 	assert_eq!(Validate::Table(Table::Rows), Ok(()));
 
 	assert_eq!(Table::Rows.len(), 42);
@@ -27,43 +26,27 @@ fn Authored_Table_Is_Valid_And_Resolves_Exact_Prefix_And_Fallback_Rows() {
 
 	assert_eq!(
 		Find::Fn("untitled").Authority,
-
 		Common::URI::Scheme::Row::Authority::Forbidden
 	);
 }
 
 #[test]
 fn External_Open_Schemes_Match_The_Former_Local_List() {
-
 	for Scheme in [
 		"http",
-
 		"https",
-
 		"mailto",
-
 		"ftp",
-
 		"ftps",
-
 		"tel",
-
 		"callto",
-
 		"sms",
-
 		"ssh",
-
 		"slack",
-
 		"teams",
-
 		"zoommtg",
-
 		"x-github-client",
-
 		"github-windows",
-
 		"vsls",
 	] {
 		assert!(Capability::ExternalOpen(Scheme), "{Scheme}");
@@ -71,17 +54,11 @@ fn External_Open_Schemes_Match_The_Former_Local_List() {
 
 	for Scheme in [
 		"file",
-
 		"untitled",
-
 		"vscode",
-
 		"vscode-userdata",
-
 		"sky",
-
 		"cocoon",
-
 		"my-extension",
 	] {
 		assert!(!Capability::ExternalOpen(Scheme), "{Scheme}");
@@ -90,7 +67,6 @@ fn External_Open_Schemes_Match_The_Former_Local_List() {
 
 #[test]
 fn Authority_And_Path_Rules_Are_Enforced() {
-
 	let File = Find::Fn("file");
 
 	assert_eq!(Validate::AuthorityPath(File, "server", "/share/x"), Ok(()));
@@ -99,7 +75,6 @@ fn Authority_And_Path_Rules_Are_Enforced() {
 
 	assert_eq!(
 		Validate::AuthorityPath(File, "", "relative/a.ts"),
-
 		Err(Error::PathNotAllowed("file".to_string()))
 	);
 
@@ -109,13 +84,11 @@ fn Authority_And_Path_Rules_Are_Enforced() {
 
 	assert_eq!(
 		Validate::AuthorityPath(Untitled, "", "/absolute"),
-
 		Err(Error::PathNotAllowed("untitled".to_string()))
 	);
 
 	assert_eq!(
 		Validate::AuthorityPath(Untitled, "host", "Untitled-1"),
-
 		Err(Error::AuthorityNotAllowed("untitled".to_string()))
 	);
 
@@ -123,13 +96,11 @@ fn Authority_And_Path_Rules_Are_Enforced() {
 
 	assert_eq!(
 		Validate::AuthorityPath(Remote, "", "/a"),
-
 		Err(Error::AuthorityRequired("vscode-remote".to_string()))
 	);
 
 	assert_eq!(
 		Validate::AuthorityPath(Remote, "ssh-remote+host", "/a"),
-
 		Ok(())
 	);
 
@@ -137,20 +108,17 @@ fn Authority_And_Path_Rules_Are_Enforced() {
 
 	assert_eq!(
 		Validate::AuthorityPath(Webview, "", "/index.html"),
-
 		Err(Error::AuthorityRequired("vscode-webview".to_string()))
 	);
 
 	assert_eq!(
 		Validate::AuthorityPath(Webview, "webview-id", "/index.html"),
-
 		Ok(())
 	);
 }
 
 #[test]
 fn Webview_Navigation_And_Custom_Protocol_Policy_Derive_From_Rows() {
-
 	assert!(Webview::IsValidCustomProtocol("fcd"));
 
 	assert!(!Webview::IsValidCustomProtocol("http"));
@@ -186,7 +154,6 @@ fn Webview_Navigation_And_Custom_Protocol_Policy_Derive_From_Rows() {
 
 #[test]
 fn Resolve_Reports_Origin_And_Refuses_Invalid_URIs() {
-
 	let File = Resolve::Fn("file:///D:/a.ts", "wind").expect("file");
 
 	assert_eq!(File.Scheme, "file");
@@ -219,13 +186,11 @@ fn Resolve_Reports_Origin_And_Refuses_Invalid_URIs() {
 
 	assert_eq!(
 		Resolve::Fn("vscode-remote:/a", "wind"),
-
 		Err(Error::AuthorityRequired("vscode-remote".to_string()))
 	);
 
 	assert_eq!(
 		Resolve::Fn("D:\\Developer\\a.ts", "wind"),
-
 		Err(Error::InvalidURI("D:\\Developer\\a.ts".to_string()))
 	);
 

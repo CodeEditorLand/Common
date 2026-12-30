@@ -1,7 +1,6 @@
 //! # Transport::Request::New: Struct method
 
 impl Struct {
-
 	/// Creates a new request with the given method.
 	pub fn New(Method:impl Into<String>) -> Self {
 		Self {
@@ -9,7 +8,7 @@ impl Struct {
 
 			CreatedAt:Timestamp::System::Struct::Now(),
 
-			Metadata:HashMap::new(),
+			Metadata:BBTreeMap::new(),
 
 			Method:Method.into(),
 
@@ -20,8 +19,7 @@ impl Struct {
 	}
 }
 
-use std::collections::HashMap;
-
+use bbtree::unsync::BBTreeMap;
 use serde::{Deserialize, Serialize};
 
 use crate::Transport::{
@@ -31,5 +29,4 @@ use crate::Transport::{
 	Timestamp::Generator::Trait as _,
 	Type,
 };
-
 use super::super::Struct;

@@ -16,7 +16,6 @@
 
 /** Base64-encodes bytes (`Buffer` when available, else `btoa`). */
 export default (Bytes: Uint8Array): string => {
-
 	const NodeBuffer = (globalThis as any).Buffer;
 
 	if (typeof NodeBuffer?.from === "function") {

@@ -4,7 +4,6 @@
 /// different number.
 #[test]
 fn Fn() {
-
 	let Shared = Config::Struct::default()
 		.WithMaximumRetries(7)
 		.WithRetryBaseDelay(Duration::from_millis(250))
@@ -25,5 +24,4 @@ fn Fn() {
 use std::time::Duration;
 
 use super::super::Struct;
-
 use crate::Transport::Config;

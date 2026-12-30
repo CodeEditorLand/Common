@@ -3,7 +3,6 @@
 /// Parsing is case-insensitive and an invalid spelling is refused.
 #[test]
 fn Fn() {
-
 	assert_eq!("gRPC".parse::<Enum>().unwrap(), Enum::gRPC);
 
 	assert_eq!("grpc".parse::<Enum>().unwrap(), Enum::gRPC);

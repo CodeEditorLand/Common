@@ -2,24 +2,13 @@
 
 #[test]
 fn Fn() {
-
-	let Root = std::env::temp_dir().join(format!(
-		"Common-Boundary-Research-{}-{}",
-
-		std::process::id(),
-
-		u128::from(std::time::UNIX_EPOCH.elapsed().unwrap().as_nanos())
-	));
+	let Root = Scratch::Dir::Fn("Common-Boundary-Research", "tree");
 
 	for Relative in [
 		"Configuration/Source/Module/Keys.rs",
-
 		"Configuration/Source/Module/Keys.json",
-
 		"Configuration/Generated/Fact/Keys.rs",
-
 		"Configuration/Keys.rs",
-
 		"Source/Keys.rs",
 	] {
 		let Path = Root.join(Relative);
@@ -48,15 +37,14 @@ fn Fn() {
 
 	assert_eq!(
 		Relative,
-
 		vec![
 			"Configuration/Keys.rs".to_string(),
-
 			"Configuration/Source/Module/Keys.json".to_string(),
-
 			"Source/Keys.rs".to_string(),
 		]
 	);
 
-	std::fs::remove_dir_all(&Root).expect("remove temporary tree");
+	Scratch::Clean::Fn(&Root);
 }
+
+use TestSupport::Scratch;

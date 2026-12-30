@@ -1,7 +1,6 @@
 //! # Transport::Response::Failure: Struct method
 
 impl Struct {
-
 	/// Creates a new error response with the given correlation ID and error.
 	pub fn Failure(
 		CorrelationID:Correlation::Type,
@@ -17,7 +16,7 @@ impl Struct {
 
 			GeneratedAt:Timestamp::System::Struct::Now(),
 
-			Metadata:HashMap::new(),
+			Metadata:BBTreeMap::new(),
 
 			Payload:C!(Payload |> Default),
 
@@ -26,8 +25,7 @@ impl Struct {
 	}
 }
 
-use std::collections::HashMap;
-
+use bbtree::unsync::BBTreeMap;
 use serde::{Deserialize, Serialize};
 
 use crate::Transport::{
@@ -36,5 +34,4 @@ use crate::Transport::{
 	Timestamp,
 	Timestamp::Generator::Trait as _,
 };
-
 use super::super::{Error, Struct};

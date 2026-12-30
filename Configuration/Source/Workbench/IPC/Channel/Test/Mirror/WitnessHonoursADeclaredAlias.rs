@@ -4,18 +4,15 @@
 /// declared, and is drift when it is not.
 #[test]
 fn Fn() {
-
 	let Fixture = include_str!("../Aliased.ts");
 
 	let Expected = vec![(
 		"LanguagesGetEncodedLanguageID".to_string(),
-
 		"languages:getEncodedLanguageId".to_string(),
 	)];
 
 	assert_eq!(
 		CompareAliasedSource(Fixture, &Expected, Aliases::Const),
-
 		Outcome::Agree
 	);
 
@@ -25,7 +22,6 @@ fn Fn() {
 
 			assert_eq!(
 				Drift.OnlyInTypeScript,
-
 				vec!["LanguagesGetEncodedLanguageId"]
 			);
 		},
@@ -35,7 +31,6 @@ fn Fn() {
 }
 
 use super::super::Support::Aliases;
-
 use crate::IPC::TypeScriptRegistry::Compare::{
 	AliasedSource::Fn as CompareAliasedSource,
 	Outcome::Enum as Outcome,

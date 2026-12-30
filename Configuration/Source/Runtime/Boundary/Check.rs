@@ -9,7 +9,6 @@ pub mod Named;
 ///
 /// Returns the `Report` error or the refusal detail with every count.
 pub fn Fn(Root:&Path) -> Result<String, String> {
-
 	Named::Fn(Root, "common", true)
 }
 

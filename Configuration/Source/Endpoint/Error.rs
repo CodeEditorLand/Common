@@ -13,7 +13,6 @@
 /// Why an endpoint table or override was refused.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Enum {
-
 	/// A required text field was empty.
 	Empty_Field(String),
 

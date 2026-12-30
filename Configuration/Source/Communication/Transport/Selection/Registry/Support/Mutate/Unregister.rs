@@ -1,7 +1,6 @@
 //! # Transport::Registry::Unregister: Struct method
 
 impl Struct {
-
 	/// Unregisters a transport from the registry.
 	///
 	/// Removing the active transport clears the active name: a removed instance
@@ -26,7 +25,6 @@ impl Struct {
 			None => {
 				Err(Error::Struct::NotFound(format!(
 					"Transport '{}' not found",
-
 					Name
 				)))
 			},
@@ -34,7 +32,7 @@ impl Struct {
 	}
 }
 
-use std::{collections::HashMap, sync::Arc, time::Duration};
+use std::{sync::Arc, time::Duration};
 
 use crate::Transport::{
 	Config,

@@ -4,7 +4,6 @@
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
-
 	/// Whether the provider supports multiple accounts.
 	pub SupportsMultipleAccounts:bool,
 }

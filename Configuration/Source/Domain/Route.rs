@@ -24,6 +24,12 @@
 //! Because: route profiles, presets and overlays were mirrored by hand in
 //! Mountain and Vine; one Common owner removes the drift surface.
 
+/// The one route feature-gate and preset feature policy.
+pub mod Gate;
+
+/// The one host-adapter resolution policy.
+pub mod Host;
+
 /// `.env.Land.*` overlay names and their implied route preset.
 pub mod Overlays;
 

@@ -3,7 +3,6 @@
 /// Empty, non-numeric, short and version-`01` headers are rejected.
 #[test]
 fn Fn() {
-
 	assert!(Parse::Fn("").is_none());
 
 	assert!(Parse::Fn("not-a-valid-header").is_none());

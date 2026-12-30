@@ -15,12 +15,10 @@ use super::{Family::Enum as Family, Row::Row, Table::Rows};
 
 /// Returns the authored row for `Family`.
 pub fn Fn(Family:Family) -> Option<&'static Row> {
-
 	Rows.iter().find(|Row| Row.Family == Family)
 }
 
 /// Returns the authored row for a stable family slug.
 pub fn By_Slug(Slug:&str) -> Option<&'static Row> {
-
 	Family::From_Str(Slug).and_then(Fn)
 }

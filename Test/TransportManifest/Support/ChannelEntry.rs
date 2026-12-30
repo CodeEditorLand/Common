@@ -2,7 +2,6 @@
 
 /// A valid channel-call row bound to the `configuration` channel.
 pub(crate) fn Fn() -> Entry {
-
 	let mut Row = BaseEntry();
 
 	Row.ID = "channel:configuration:get".to_string();

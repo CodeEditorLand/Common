@@ -27,7 +27,6 @@ export type StorageValue =
 
 /** Decodes raw storage state text (or an already-decoded value) into a typed result. */
 export default (Raw: unknown): StorageValue => {
-
 	if (typeof Raw !== "string") return { Kind: "JSON", Value: Raw };
 
 	try {

@@ -9,9 +9,7 @@
 
 #[test]
 fn Fn() {
-
 	use Common::SourceControlManagement::DTO::Provider::Struct as Provider;
-
 	use TestSupport::{RoundTrip, Wire};
 
 	let Root = serde_json::json!({ "path": "/workspace", "scheme": "file" });
@@ -82,7 +80,6 @@ fn Fn() {
 			"parentHandle": 3,
 			"rootURI": Root
 		}),
-
 		&Full,
 	);
 

@@ -31,7 +31,6 @@ export default <T>(
 
 	container: ServiceContainer,
 ): T => {
-
 	if (cache.has(token)) return cache.get(token) as T;
 
 	const entry = lookup(token as ServiceToken<unknown>);
@@ -39,14 +38,12 @@ export default <T>(
 	if (!entry) throw new Error(`Service not registered: ${String(token)}`);
 
 	if (resolving.has(token as ServiceToken<unknown>))
-
 		throw new Error(
 			`Service resolution cycle at ${String(token)}: a factory depends on the service it provides`,
 		);
 
 	for (const dep of entry.deps) {
 		if (!has(dep))
-
 			throw new Error(
 				`Service ${String(token)} declares an unregistered dependency: ${String(dep)}`,
 			);
@@ -63,7 +60,6 @@ export default <T>(
 	}
 
 	if (IsThenable(value))
-
 		throw new Error(
 			`Service factory for ${String(token)} returned a thenable; the container resolves synchronously, so provide an explicit initialisation step instead`,
 		);

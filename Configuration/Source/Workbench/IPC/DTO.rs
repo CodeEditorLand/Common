@@ -185,14 +185,12 @@ pub mod Target {
 		/// targets to one handler set.
 		#[test]
 		fn WirePrefixesAreUnique() {
-			let mut Seen = std::collections::HashSet::new();
+			let mut Seen = BBTreeSet::new();
 
 			for Target in Enum::All() {
 				assert!(
 					Seen.insert(Target.AsStr()),
-
 					"duplicate target prefix: {}",
-
 					Target.AsStr()
 				);
 			}
@@ -213,7 +211,6 @@ pub mod Target {
 		fn GetTargetPrefixUsesTheTable() {
 			assert_eq!(
 				Enum::MainThreadCommands.GetTargetPrefix(),
-
 				"MainThreadCommands"
 			);
 
@@ -221,7 +218,6 @@ pub mod Target {
 
 			assert_eq!(
 				Enum::MainThreadAuthentication.GetTargetPrefix(),
-
 				"MainThreadAuthentication"
 			);
 
@@ -229,7 +225,6 @@ pub mod Target {
 
 			assert_eq!(
 				Enum::MainThreadTask.GetTargetPrefix(),
-
 				"MainThreadTask"
 			);
 		}
@@ -239,7 +234,6 @@ pub mod Target {
 		fn DisplayUsesTheTable() {
 			assert_eq!(
 				format!("{}", Enum::MainThreadFileSystem),
-
 				"MainThreadFileSystem"
 			);
 		}
@@ -250,6 +244,8 @@ pub mod Target {
 			// 26 MainThread targets and 29 ExtHost targets.
 			assert_eq!(Enum::All().len(), 55);
 		}
+
+		use bbtree::unsync::BBTreeSet;
 
 		use super::Enum;
 	}

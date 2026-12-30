@@ -1,7 +1,6 @@
 //! # Transport::Context::New: Struct method
 
 impl Struct {
-
 	/// Creates a new transport selection context.
 	pub fn New(
 		EnvironmentInfo:Info::Struct,
@@ -24,11 +23,8 @@ impl Struct {
 	}
 }
 
-use std::collections::HashSet;
-
 use crate::Transport::{
 	Environment::{Constraints, Info, Requirement},
 	Type,
 };
-
 use super::Struct;

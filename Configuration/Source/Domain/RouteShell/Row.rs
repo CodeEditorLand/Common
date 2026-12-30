@@ -23,7 +23,6 @@
 /// One shell variant row reflected from Sky's `ShellTable`.
 #[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct Row {
-
 	/// The shell variant name (e.g. `Browser`, `Mountain`, `Bundled/Browser`).
 	pub Variant:String,
 

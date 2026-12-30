@@ -3,7 +3,6 @@
 /// Whether a row can be cancelled, and the method that cancels it.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Struct {
-
 	/// Whether cancellation is supported.
 	pub Supported:bool,
 

@@ -17,7 +17,6 @@
 /// How a family accepts a registration.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Enum {
-
 	/// A second registration for an owned id is refused.
 	Exclusive,
 
@@ -26,7 +25,6 @@ pub enum Enum {
 }
 
 impl Enum {
-
 	/// Stable name used by generated projections and diagnostics.
 	pub const fn As_Str(self) -> &'static str {
 		match self {

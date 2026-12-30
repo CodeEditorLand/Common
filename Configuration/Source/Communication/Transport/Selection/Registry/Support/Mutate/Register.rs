@@ -1,7 +1,6 @@
 //! # Transport::Registry::Register: Struct method
 
 impl Struct {
-
 	/// Registers a new transport with the registry.
 	///
 	/// Registering the same instance under the same name again is idempotent: a
@@ -45,7 +44,7 @@ impl Struct {
 	}
 }
 
-use std::{collections::HashMap, sync::Arc, time::Duration};
+use std::{sync::Arc, time::Duration};
 
 use crate::Transport::{
 	Config,

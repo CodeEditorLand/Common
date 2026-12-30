@@ -1,10 +1,9 @@
 //! # Transport::Registry::GetAllMetrics: Struct method
 
 impl Struct {
-
 	/// Gets metrics for all registered transports.
-	pub fn GetAllMetrics(&self) -> HashMap<String, Metrics::Struct> {
-		let mut Metrics = HashMap::new();
+	pub fn GetAllMetrics(&self) -> BBTreeMap<String, Metrics::Struct> {
+		let mut Metrics = BBTreeMap::new();
 
 		for (Name, Transport) in &self.Transports {
 			Metrics.insert(Name.clone(), Transport.Metrics());
@@ -14,7 +13,9 @@ impl Struct {
 	}
 }
 
-use std::{collections::HashMap, sync::Arc, time::Duration};
+use std::{sync::Arc, time::Duration};
+
+use bbtree::unsync::BBTreeMap;
 
 use crate::Transport::{
 	Config,

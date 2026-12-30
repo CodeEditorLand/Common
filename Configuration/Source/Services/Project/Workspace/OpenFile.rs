@@ -26,7 +26,6 @@
 pub fn Fn(
 	Path:PathBuf,
 ) -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, ()> {
-
 	Action::Struct::New(Arc::new(move |Capability:Arc<dyn Provider::Trait>| {
 		let PathClone = Path.clone();
 
@@ -37,5 +36,4 @@ pub fn Fn(
 use std::{path::PathBuf, sync::Arc};
 
 use super::Provider;
-
 use crate::{Effect::Action, Error::Common};

@@ -22,7 +22,6 @@
 /// One ordered platform-default resolution step.
 #[derive(Clone, Copy, Debug)]
 pub struct Row {
-
 	/// Platform the step applies to (`Windows` or `Unix`).
 	pub Platform:super::Platform::Enum,
 
@@ -48,7 +47,6 @@ pub struct Row {
 /// Kind of a platform-default resolution step.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Kind {
-
 	/// Consult an environment variable (`COMSPEC` or `SHELL`).
 	Environment,
 

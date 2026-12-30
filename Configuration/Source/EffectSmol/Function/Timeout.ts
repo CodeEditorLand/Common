@@ -36,7 +36,6 @@ export default async <T, E extends string>(
 
 	Clock: Clock = SystemClock,
 ): Async<T, E | "Timeout"> => {
-
 	let timer: Timer | undefined;
 
 	let Settled = false;

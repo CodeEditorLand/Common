@@ -10,7 +10,6 @@ import type ServiceToken from "./ServiceToken.js";
 
 /** One registered service. */
 type Type = {
-
 	readonly factory: ServiceFactory<unknown>;
 
 	readonly deps: readonly ServiceToken<unknown>[];

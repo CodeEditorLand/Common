@@ -3,12 +3,10 @@
 /// A swapped mapping keeps set equality and must still fail.
 #[test]
 fn Fn() {
-
 	let Fixture = include_str!("../Swapped.ts");
 
 	let Expected = vec![
 		("A".to_string(), "wire:a".to_string()),
-
 		("B".to_string(), "wire:b".to_string()),
 	];
 

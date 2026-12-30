@@ -455,6 +455,7 @@ impl Code {
 
 #[cfg(test)]
 mod Message_Catalog_Test {
+
 	use super::*;
 
 	#[test]

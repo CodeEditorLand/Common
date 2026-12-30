@@ -15,7 +15,6 @@
 
 #[test]
 fn Table_Is_Valid_And_Pinned() {
-
 	super::Validate::Table().unwrap();
 
 	assert_eq!(super::Table::ShellRows.len(), 21);
@@ -35,8 +34,7 @@ fn Table_Is_Valid_And_Pinned() {
 
 #[test]
 fn ShellType_Values_Match_ExtHostTypes() {
-
-	let mut Values:BTreeMap<&str, u8> = BTreeMap::new();
+	let mut Values:BBTreeMap<&str, u8> = BBTreeMap::new();
 
 	for Each in super::Table::ShellRows {
 		if let Some(Value) = Each.VanillaValue {
@@ -81,14 +79,12 @@ fn ShellType_Values_Match_ExtHostTypes() {
 
 #[test]
 fn ShellName_Strips_Exe_And_Lowercases() {
-
 	assert_eq!(super::Resolve::ShellName("C:\\Git\\bin\\BASH.EXE"), "bash");
 
 	assert_eq!(
 		super::Resolve::ShellName(
 			"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\PowerShell.exe"
 		),
-
 		"powershell"
 	);
 
@@ -99,7 +95,6 @@ fn ShellName_Strips_Exe_And_Lowercases() {
 
 #[test]
 fn ResolveNamedShell_Resolves_Table_Aliases() {
-
 	let Windows = FakeProbe::New()
 		.WithExecutable("pwsh", "C:/pwsh.exe")
 		.WithExecutable("powershell", "C:/powershell.exe")
@@ -111,72 +106,54 @@ fn ResolveNamedShell_Resolves_Table_Aliases() {
 	assert_eq!(
 		super::Resolve::ResolveNamedShell(
 			&Windows,
-
 			super::Platform::Enum::Windows,
-
 			"PowerShell"
 		),
-
 		Some("C:/pwsh.exe".to_string())
 	);
 
 	assert_eq!(
 		super::Resolve::ResolveNamedShell(
 			&Windows,
-
 			super::Platform::Enum::Windows,
-
 			"Windows PowerShell"
 		),
-
 		Some("C:/powershell.exe".to_string())
 	);
 
 	assert_eq!(
 		super::Resolve::ResolveNamedShell(
 			&Windows,
-
 			super::Platform::Enum::Windows,
-
 			"Git Bash"
 		),
-
 		Some("C:/Git/bin/bash.exe".to_string())
 	);
 
 	assert_eq!(
 		super::Resolve::ResolveNamedShell(
 			&Windows,
-
 			super::Platform::Enum::Windows,
-
 			"Command Prompt"
 		),
-
 		Some("C:/cmd.exe".to_string())
 	);
 
 	assert_eq!(
 		super::Resolve::ResolveNamedShell(
 			&Windows,
-
 			super::Platform::Enum::Windows,
-
 			"my-shell"
 		),
-
 		Some("C:/my-shell.exe".to_string())
 	);
 
 	assert_eq!(
 		super::Resolve::ResolveNamedShell(
 			&Windows,
-
 			super::Platform::Enum::Windows,
-
 			"missing-shell"
 		),
-
 		None
 	);
 
@@ -187,46 +164,34 @@ fn ResolveNamedShell_Resolves_Table_Aliases() {
 	assert_eq!(
 		super::Resolve::ResolveNamedShell(
 			&Unix,
-
 			super::Platform::Enum::Unix,
-
 			"PowerShell"
 		),
-
 		Some("/usr/bin/pwsh".to_string())
 	);
 
 	assert_eq!(
 		super::Resolve::ResolveNamedShell(
 			&Unix,
-
 			super::Platform::Enum::Unix,
-
 			"Git Bash"
 		),
-
 		Some("/usr/bin/bash".to_string())
 	);
 }
 
 #[test]
 fn ResolveDefaultProfile_Preserves_Precedence() {
-
 	let Probe = FakeProbe::New()
 		.WithExecutable("bash", "/usr/bin/bash")
 		.WithExecutable("zsh", "/usr/bin/zsh");
 
 	let Legacy = super::Resolve::ResolveDefaultProfile(
 		&Probe,
-
 		super::Platform::Enum::Unix,
-
 		Some("/custom/bash"),
-
 		Some(&["-x".to_string()]),
-
 		Some("zsh"),
-
 		None,
 	);
 
@@ -240,15 +205,10 @@ fn ResolveDefaultProfile_Preserves_Precedence() {
 
 	let Configured = super::Resolve::ResolveDefaultProfile(
 		&Probe,
-
 		super::Platform::Enum::Unix,
-
 		None,
-
 		None,
-
 		Some("Mine"),
-
 		Some(&Profiles),
 	);
 
@@ -260,15 +220,10 @@ fn ResolveDefaultProfile_Preserves_Precedence() {
 
 	let Named = super::Resolve::ResolveDefaultProfile(
 		&Probe,
-
 		super::Platform::Enum::Unix,
-
 		None,
-
 		None,
-
 		Some("bash"),
-
 		None,
 	);
 
@@ -281,14 +236,12 @@ fn ResolveDefaultProfile_Preserves_Precedence() {
 
 #[test]
 fn Platform_Default_Order_Is_Table_Driven() {
-
 	let Pwsh = FakeProbe::New()
 		.WithExecutable("pwsh", "C:/pwsh.exe")
 		.WithExecutable("powershell", "C:/powershell.exe");
 
 	let Default = super::Resolve::PlatformDefaultProfile(
 		&Pwsh,
-
 		super::Platform::Enum::Windows,
 	)
 	.unwrap();
@@ -302,7 +255,6 @@ fn Platform_Default_Order_Is_Table_Driven() {
 
 	let Default = super::Resolve::PlatformDefaultProfile(
 		&Powershell,
-
 		super::Platform::Enum::Windows,
 	)
 	.unwrap();
@@ -316,7 +268,6 @@ fn Platform_Default_Order_Is_Table_Driven() {
 
 	let Default = super::Resolve::PlatformDefaultProfile(
 		&Comspec,
-
 		super::Platform::Enum::Windows,
 	)
 	.unwrap();
@@ -329,7 +280,6 @@ fn Platform_Default_Order_Is_Table_Driven() {
 
 	let Default = super::Resolve::PlatformDefaultProfile(
 		&Empty,
-
 		super::Platform::Enum::Windows,
 	)
 	.unwrap();
@@ -342,7 +292,6 @@ fn Platform_Default_Order_Is_Table_Driven() {
 
 	let Default = super::Resolve::PlatformDefaultProfile(
 		&ShellEnv,
-
 		super::Platform::Enum::Unix,
 	)
 	.unwrap();
@@ -355,7 +304,6 @@ fn Platform_Default_Order_Is_Table_Driven() {
 
 	let Default = super::Resolve::PlatformDefaultProfile(
 		&Absolute,
-
 		super::Platform::Enum::Unix,
 	)
 	.unwrap();
@@ -367,24 +315,17 @@ fn Platform_Default_Order_Is_Table_Driven() {
 	assert_eq!(
 		super::Resolve::PlatformDefaultProfile(
 			&Empty,
-
 			super::Platform::Enum::Unix
 		),
-
 		None
 	);
 
 	let Fallback = super::Resolve::ResolveDefaultProfile(
 		&Empty,
-
 		super::Platform::Enum::Unix,
-
 		None,
-
 		None,
-
 		None,
-
 		None,
 	);
 
@@ -395,7 +336,6 @@ fn Platform_Default_Order_Is_Table_Driven() {
 
 #[test]
 fn ResolveAutomationProfile_Prefers_Configured_Path() {
-
 	let Default = super::Resolve::Resolved {
 		Name:"bash".to_string(),
 
@@ -418,27 +358,22 @@ fn ResolveAutomationProfile_Prefers_Configured_Path() {
 
 	assert_eq!(
 		super::Resolve::ResolveAutomationProfile(None, &Default),
-
 		Default
 	);
 }
 
 #[test]
 fn Environment_Merge_Orders_Layers_On_Windows() {
-
 	let Inherited = vec![
 		("VSCODE_PID".to_string(), "1".to_string()),
-
 		("ELECTRON_RUN_AS_NODE".to_string(), "1".to_string()),
-
 		("Path".to_string(), "C:/bin".to_string()),
-
 		("KEEP".to_string(), "1".to_string()),
 	];
 
 	let Integration = vec![("ZDOTDIR".to_string(), "C:/tmp/z".to_string())];
 
-	let mut Overrides:HashMap<String, Option<String>> = HashMap::new();
+	let mut Overrides:BBTreeMap<String, Option<String>> = BBTreeMap::new();
 
 	Overrides.insert("KEEP".to_string(), Some("2".to_string()));
 
@@ -446,19 +381,14 @@ fn Environment_Merge_Orders_Layers_On_Windows() {
 
 	let Merged = super::Environment::Merge(
 		super::Platform::Enum::Windows,
-
 		Inherited,
-
 		|Map| {
 			Map.insert("PATH".to_string(), "C:/ext;C:/bin".to_string());
 
 			Map.insert("EXTENSION_ONLY".to_string(), "yes".to_string());
 		},
-
 		&Integration,
-
 		"abc",
-
 		Some(&Overrides),
 	);
 
@@ -468,13 +398,11 @@ fn Environment_Merge_Orders_Layers_On_Windows() {
 
 	assert_eq!(
 		Merged.Environment.get("TERM_PROGRAM").map(String::as_str),
-
 		Some("vscode")
 	);
 
 	assert_eq!(
 		Merged.Environment.get("COLORTERM").map(String::as_str),
-
 		Some("truecolor")
 	);
 
@@ -482,7 +410,6 @@ fn Environment_Merge_Orders_Layers_On_Windows() {
 
 	assert_eq!(
 		Merged.Environment.get("Path").map(String::as_str),
-
 		Some("C:/bin")
 	);
 
@@ -490,19 +417,16 @@ fn Environment_Merge_Orders_Layers_On_Windows() {
 
 	assert_eq!(
 		Merged.Environment.get("EXTENSION_ONLY").map(String::as_str),
-
 		Some("yes")
 	);
 
 	assert_eq!(
 		Merged.Environment.get("ZDOTDIR").map(String::as_str),
-
 		Some("C:/tmp/z")
 	);
 
 	assert_eq!(
 		Merged.Environment.get("VSCODE_NONCE").map(String::as_str),
-
 		Some("abc")
 	);
 
@@ -515,24 +439,16 @@ fn Environment_Merge_Orders_Layers_On_Windows() {
 
 #[test]
 fn Environment_Merge_Keeps_Case_Variants_On_Unix() {
-
 	let Merged = super::Environment::Merge(
 		super::Platform::Enum::Unix,
-
 		vec![
 			("VSCODE_PID".to_string(), "1".to_string()),
-
 			("Path".to_string(), "/bin".to_string()),
-
 			("PATH".to_string(), "/usr/bin".to_string()),
 		],
-
 		|_| {},
-
 		&[],
-
 		"nonce",
-
 		None,
 	);
 
@@ -540,25 +456,21 @@ fn Environment_Merge_Keeps_Case_Variants_On_Unix() {
 
 	assert_eq!(
 		Merged.Environment.get("Path").map(String::as_str),
-
 		Some("/bin")
 	);
 
 	assert_eq!(
 		Merged.Environment.get("PATH").map(String::as_str),
-
 		Some("/usr/bin")
 	);
 
 	assert_eq!(
 		Merged.Environment.get("TERM").map(String::as_str),
-
 		Some("xterm-256color")
 	);
 
 	assert_eq!(
 		Merged.Environment.get("VSCODE_NONCE").map(String::as_str),
-
 		Some("nonce")
 	);
 
@@ -567,26 +479,19 @@ fn Environment_Merge_Keeps_Case_Variants_On_Unix() {
 
 #[test]
 fn Environment_Set_And_Remove_Fold_Case_On_Windows() {
-
-	let mut Environment:HashMap<String, String> = HashMap::new();
+	let mut Environment:BBTreeMap<String, String> = BBTreeMap::new();
 
 	super::Environment::Set(
 		super::Platform::Enum::Windows,
-
 		&mut Environment,
-
 		"Path",
-
 		"full",
 	);
 
 	super::Environment::Set(
 		super::Platform::Enum::Windows,
-
 		&mut Environment,
-
 		"PATH",
-
 		"reduced",
 	);
 
@@ -596,33 +501,25 @@ fn Environment_Set_And_Remove_Fold_Case_On_Windows() {
 
 	super::Environment::Remove(
 		super::Platform::Enum::Windows,
-
 		&mut Environment,
-
 		"path",
 	);
 
 	assert!(Environment.is_empty());
 
-	let mut Unix:HashMap<String, String> = HashMap::new();
+	let mut Unix:BBTreeMap<String, String> = BBTreeMap::new();
 
 	super::Environment::Set(
 		super::Platform::Enum::Unix,
-
 		&mut Unix,
-
 		"Path",
-
 		"full",
 	);
 
 	super::Environment::Set(
 		super::Platform::Enum::Unix,
-
 		&mut Unix,
-
 		"PATH",
-
 		"reduced",
 	);
 
@@ -631,7 +528,6 @@ fn Environment_Set_And_Remove_Fold_Case_On_Windows() {
 
 #[test]
 fn OSC_Rows_Keep_Upstream_EnvironmentJSON_Compatibility() {
-
 	let Upstream = super::Table::OSCOf(633, "EnvJson").unwrap();
 
 	let Land = super::Table::OSCOf(633, "EnvJSON").unwrap();
@@ -657,10 +553,8 @@ fn OSC_Rows_Keep_Upstream_EnvironmentJSON_Compatibility() {
 
 #[test]
 fn Persistence_Rows_Own_Keys_And_Delegate_Storage_Key() {
-
 	assert_eq!(
 		super::Table::PersistenceOfID("DefaultProfile").unwrap().Key,
-
 		"terminal.integrated.defaultProfile"
 	);
 
@@ -668,7 +562,6 @@ fn Persistence_Rows_Own_Keys_And_Delegate_Storage_Key() {
 		super::Table::PersistenceOfKey("terminal.integrated.profiles")
 			.unwrap()
 			.ID,
-
 		"Profiles"
 	);
 
@@ -680,25 +573,23 @@ fn Persistence_Rows_Own_Keys_And_Delegate_Storage_Key() {
 }
 
 struct FakeProbe {
+	Executables:BBTreeMap<String, String>,
 
-	Executables:BTreeMap<String, String>,
+	Environment:BBTreeMap<String, String>,
 
-	Environment:BTreeMap<String, String>,
-
-	Files:BTreeSet<String>,
+	Files:BBTreeSet<String>,
 
 	GitBash:Option<String>,
 }
 
 impl FakeProbe {
-
 	fn New() -> Self {
 		Self {
-			Executables:BTreeMap::new(),
+			Executables:BBTreeMap::new(),
 
-			Environment:BTreeMap::new(),
+			Environment:BBTreeMap::new(),
 
-			Files:BTreeSet::new(),
+			Files:BBTreeSet::new(),
 
 			GitBash:None,
 		}
@@ -730,7 +621,6 @@ impl FakeProbe {
 }
 
 impl super::Resolve::Probe for FakeProbe {
-
 	fn FindExecutable(&self, Name:&str) -> Option<String> {
 		self.Executables.get(Name).cloned()
 	}
@@ -744,6 +634,5 @@ impl super::Resolve::Probe for FakeProbe {
 	fn IsFile(&self, Path:&str) -> bool { self.Files.contains(Path) }
 }
 
-use std::collections::{BTreeMap, BTreeSet, HashMap};
-
+use bbtree::unsync::{BBTreeMap, BBTreeSet};
 use serde_json::json;

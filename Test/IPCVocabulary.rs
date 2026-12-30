@@ -13,7 +13,7 @@
 //!   mirrors them for Mountain and Rest dispatch (mechanism: the `Shared` count
 //!   and equality against `Matched`).
 //! - `MUST` keep `Store::Foundation::Vocabulary::IPC` values unique and
-//!   non-empty (mechanism: `BTreeSet` over `Constants::Const`).
+//!   non-empty (mechanism: `BBTreeSet` over `Constants::Const`).
 //!
 //! ## Limits
 //!

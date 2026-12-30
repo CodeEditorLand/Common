@@ -11,29 +11,24 @@
 //!
 //! - O(rows²); the table is a handful of rows.
 
-use std::collections::BTreeSet;
+use bbtree::unsync::BBTreeSet;
 
 use super::{Error::Enum as Error, Row::Row};
 
 /// Validates the endpoint table.
 pub fn Fn(Rows:&[Row]) -> Result<(), Error> {
+	let mut Services:BBTreeSet<&str> = BBTreeSet::new();
 
-	let mut Services:BTreeSet<&str> = BTreeSet::new();
+	let mut Ports:BBTreeSet<u16> = BBTreeSet::new();
 
-	let mut Ports:BTreeSet<u16> = BTreeSet::new();
-
-	let mut Environments:BTreeSet<&str> = BTreeSet::new();
+	let mut Environments:BBTreeSet<&str> = BBTreeSet::new();
 
 	for Each in Rows {
 		for (Name, Value) in [
 			("Service", Each.Service),
-
 			("Host", Each.Host),
-
 			("EnvironmentOverride", Each.EnvironmentOverride),
-
 			("Protocol", Each.Protocol),
-
 			("Owner", Each.Owner),
 		] {
 			if Value.trim().is_empty() {
@@ -55,12 +50,10 @@ pub fn Fn(Rows:&[Row]) -> Result<(), Error> {
 
 		for Name in std::iter::once(Each.EnvironmentOverride)
 			.chain(Each.Aliases.iter().copied())
-
 		{
 			if Name.trim().is_empty() {
 				return Err(Error::Empty_Field(format!(
 					"EnvironmentOverride:{}",
-
 					Each.Service
 				)));
 			}

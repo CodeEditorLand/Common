@@ -22,7 +22,6 @@
 
 /// A one-shot asynchronous operation.
 pub struct Struct<TCapability, TError, TOutput> {
-
 	/// The wrapped function; owning it directly makes "already taken"
 	/// unrepresentable, so `Execute` needs no runtime presence check.
 	Function: Box<
@@ -30,9 +29,7 @@ pub struct Struct<TCapability, TError, TOutput> {
 				TCapability,
 			) -> Pin<
 				Box<dyn Future<Output = Result<TOutput, TError>> + Send>,
-
 			> + Send,
-
 	>,
 }
 

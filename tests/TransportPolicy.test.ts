@@ -32,34 +32,17 @@
 import { describe, expect, it } from "vitest";
 
 import {
-	Backpressure,
-	Cancellation,
-	Carrier,
-	CARRIER_POLICIES,
-	Coalescing,
-	COALESCING_POLICIES,
-	Correlation,
-	ENVELOPE_FIELDS,
-	ErrorShape,
-	FieldRole,
-	Framing,
-	ResolveCarrier,
-	ResolveCoalescing,
-	ResolveField,
-} from "../TypeScript/Generated/TransportPolicy/Policy.js";
-
-import {
-	Backpressure as PolicyBackpressure,
-	CARRIER_POLICIES as PolicyCarrierPolicies,
-	Carrier as PolicyCarrier,
 	CHANNEL_POLICIES,
+	Backpressure as PolicyBackpressure,
+	Carrier as PolicyCarrier,
+	CARRIER_POLICIES as PolicyCarrierPolicies,
 	COALESCING_POLICIES as PolicyCoalescingPolicies,
 	ENVELOPE_FIELDS as PolicyEnvelopeFields,
 	LENGTH_PREFIX_HEADER_BYTES as PolicyLengthPrefixHeaderBytes,
 	ResolveCarrier as PolicyResolveCarrier,
-	ResolveChannel,
 	ResolveCoalescing as PolicyResolveCoalescing,
 	ResolveField as PolicyResolveField,
+	ResolveChannel,
 } from "../TypeScript/Generated/TransportPolicy.js";
 
 import {
@@ -79,6 +62,23 @@ import {
 	TAURI_COALESCE_WINDOW_MILLISECONDS,
 	TAURI_OUTBOUND_QUEUE_CAPACITY,
 } from "../TypeScript/Generated/TransportPolicy/Constants.js";
+
+import {
+	Backpressure,
+	Cancellation,
+	Carrier,
+	CARRIER_POLICIES,
+	Coalescing,
+	COALESCING_POLICIES,
+	Correlation,
+	ENVELOPE_FIELDS,
+	ErrorShape,
+	FieldRole,
+	Framing,
+	ResolveCarrier,
+	ResolveCoalescing,
+	ResolveField,
+} from "../TypeScript/Generated/TransportPolicy/Policy.js";
 
 describe("TransportPolicy", () => {
 	it("carries one policy row per carrier", () => {

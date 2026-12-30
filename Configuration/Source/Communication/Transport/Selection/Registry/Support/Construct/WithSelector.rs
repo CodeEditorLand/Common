@@ -1,7 +1,6 @@
 //! # Transport::Registry::WithSelector: Struct method
 
 impl Struct {
-
 	/// Creates a new registry with a custom selector.
 	pub fn WithSelector(Selector:Selector::Struct) -> Self {
 		Self { Active:None, Selector, Transports:BBTreeMap::new() }
