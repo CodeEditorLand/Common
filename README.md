@@ -130,7 +130,7 @@ It defines several things that the rest of the system depends on:
   `Environment::Values` is the `env` namespace contract.
 - **Data Transfer Objects (DTOs)** - Serde-compatible `Struct` and `Enum` rows
   per service domain plus the top-level `DTO` module, serialized in `camelCase`.
-  Maintain's typed `Derive::DTO::Manifest` family table
+  Maintain's typed `DeriveDTO::DTO::Manifest` family table
   (`Element/Maintain/DeriveDTO/Source/DTO/Manifest/Family.rs`) names each family's
   source and its generated [`Sky`][Sky] 🌌 and [`Mountain`][Mountain] ⛰️
   outputs.
@@ -279,7 +279,7 @@ It defines several things that the rest of the system depends on:
 | **Abstraction**             | Define every application capability as an abstract `async trait`. No concrete backend lives in the Rust contracts.                    | `Configuration/Source/Contract/`, `Configuration/Source/Workbench/`, `Configuration/Source/Services/`                                 |
 | **Declarativism**           | Represent every operation as an `Effect::Action::Struct` value. The crate provides one constructor per operation.                     | `Configuration/Source/Runtime/Effect/`                                                                                                |
 | **Composability**           | The action system and trait-based DI compose complex workflows from simple, reusable pieces.                                          | `Configuration/Source/Runtime/Environment/`, `Configuration/Source/Runtime/Effect/`                                                   |
-| **Contract-First**          | Define all data structures and error types first. These form the stable contract for all other components.                            | `Configuration/Source/Runtime/Error.rs`, `Configuration/Source/Runtime/DTO.rs`, Maintain's typed `Derive::DTO::Manifest` family table |
+| **Contract-First**          | Define all data structures and error types first. These form the stable contract for all other components.                            | `Configuration/Source/Runtime/Error.rs`, `Configuration/Source/Runtime/DTO.rs`, Maintain's typed `DeriveDTO::DTO::Manifest` family table |
 | **Single Define Table**     | Keep the bundler define vocabulary in one Rust table and mirror it to [`Wind`][Wind] 🍃 so bundlers cannot drift.                     | `Configuration/Source/Runtime/Build/Define.rs`                                                                                        |
 | **No Element Dependencies** | The manifest depends on Substrate crates and the external crates in `Cargo.toml`; no Element crate is a dependency.                   | `Cargo.toml`                                                                                                                          |
 | **Purity**                  | No `gRPC` server, network transport implementation or Tauri application logic; `tauri` supplies only `From<tauri::Error>`.            | `Cargo.toml`, `Configuration/Source/Runtime/Error.rs`                                                                                 |
