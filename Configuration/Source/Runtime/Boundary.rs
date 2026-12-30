@@ -7,17 +7,17 @@
 //!   `Policy.json`, `Schema.json`, `Dictionary.json`, `Protocol.json`,
 //!   `Shortcuts.json`).
 //! - `Rule::TokenExceptions::Const` / `Rule::TokenAllowed::Fn(File, Token)`:
-//!   product-owned sites that legitimately name one forbidden artifact:
-//!   Rest's `Configuration/Source/Schema/Operation/Fn_With_Model.rs` writes
+//!   product-owned sites that legitimately name one forbidden artifact: Rest's
+//!   `Configuration/Source/Schema/Operation/Fn_With_Model.rs` writes
 //!   `Schema.json`, and Mountain's `Configuration/Source/Library.rs` includes
 //!   the Maintain FactKeys generated `Configuration/Generated/Fact/Keys.rs`
 //!   table. Only those pairs are allowed; every other reference stays
 //!   forbidden.
 //! - `Rule::FacadeRoots::Const` / `Rule::FacadeExceptions::Const` /
 //!   `Rule::FacadeRoot::Fn(Line)` / `Rule::FacadeAllowed::Fn(File, Root)`:
-//!   cross-plane `pub use` facades (leading `::` or an external crate root)
-//!   are refused unless their `(file, root)` pair is explicitly allowlisted;
-//!   local one-item-per-file barrel re-exports are allowed.
+//!   cross-plane `pub use` facades (leading `::` or an external crate root) are
+//!   refused unless their `(file, root)` pair is explicitly allowlisted; local
+//!   one-item-per-file barrel re-exports are allowed.
 //! - `Rule::ForbiddenDeps::Const`: research/driver crates a product Element
 //!   must never depend on (`Water`, `Schema`, `Policy`, `Extension`, `Harness`,
 //!   `Oracle`, `Shock`, `Coverage`, `Parity`, `Reverse`, `Flow`, `Addon`,
@@ -32,9 +32,9 @@
 //!   declared under `[dependencies]`, `[build-dependencies]` or
 //!   `[dev-dependencies]`, including target-specific tables, subtables and
 //!   dotted keys.
-//! - `Scan::Facades_Of::Fn(Text) -> Vec<(usize, String)>`: cross-plane
-//!   `pub use` facade lines found in product source (leading `::` or an
-//!   external crate root); local barrel re-exports are allowed.
+//! - `Scan::Facades_Of::Fn(Text) -> Vec<(usize, String)>`: cross-plane `pub
+//!   use` facade lines found in product source (leading `::` or an external
+//!   crate root); local barrel re-exports are allowed.
 //! - `Report::Fn(Root) -> Result<Summary::Struct, String>`: scans
 //!   `Configuration/Source` and `Configuration/Build.rs` for forbidden
 //!   references, `Keys`/`Research` files, forbidden dependencies, local

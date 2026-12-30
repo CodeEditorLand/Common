@@ -9,12 +9,8 @@ pub fn Fn(Columns:&super::super::Columns::Channel::Struct) -> Vec<Channel> {
 
 	(0..Count)
 		.map(|Index| {
-			let Methods = Names(
-				Strings,
-				Columns.Methods,
-				Columns.MethodStart,
-				Index,
-			);
+			let Methods =
+				Names(Strings, Columns.Methods, Columns.MethodStart, Index);
 
 			let Events =
 				Names(Strings, Columns.Events, Columns.EventStart, Index);
@@ -27,9 +23,7 @@ pub fn Fn(Columns:&super::super::Columns::Channel::Struct) -> Vec<Channel> {
 				Optional(Strings, Columns.HandlerWire, Index).map(|Wire| {
 					HandlerRef::New(
 						Wire,
-
 						Text(Strings, Columns.HandlerModule, Index),
-
 						Text(Strings, Columns.HandlerFunction, Index),
 					)
 				});
@@ -43,13 +37,13 @@ pub fn Fn(Columns:&super::super::Columns::Channel::Struct) -> Vec<Channel> {
 
 				Kind:Columns.Kind[Index],
 
-				Methods:Methods,
+				Methods,
 
-				Events:Events,
+				Events,
 
-				Proxy:Proxy,
+				Proxy,
 
-				Handler:Handler,
+				Handler,
 
 				Cancellation:Cancellation::None(),
 
@@ -70,7 +64,9 @@ fn Text(Strings:&[&'static str], Column:&[u16], Index:usize) -> &'static str {
 /// value 0.
 fn Optional(
 	Strings:&[&'static str],
+
 	Column:&[u16],
+
 	Index:usize,
 ) -> Option<&'static str> {
 	match Text(Strings, Column, Index) {
@@ -84,8 +80,11 @@ fn Optional(
 /// `Values[Start[Index]..Start[Index + 1]]`.
 fn Names(
 	Strings:&[&'static str],
+
 	Values:&[u16],
+
 	Start:&[u16],
+
 	Index:usize,
 ) -> Vec<String> {
 	let From = Start[Index] as usize;

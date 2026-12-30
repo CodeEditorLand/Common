@@ -36,7 +36,9 @@ describe("FeatureCore capability module", () => {
 
 		expect(Capability.CapabilityValuesOf("WebSocket")).toEqual([
 			"Disabled",
+
 			"Mountain",
+
 			"Mist",
 		]);
 
@@ -48,9 +50,9 @@ describe("FeatureCore capability module", () => {
 
 		expect(Capability.CapabilityAccepts("WebSocket", "Bogus")).toBe(false);
 
-		expect(
-			Capability.CapabilityAccepts("MissingCapability", "Mist"),
-		).toBe(false);
+		expect(Capability.CapabilityAccepts("MissingCapability", "Mist")).toBe(
+			false,
+		);
 	});
 
 	it("resolves profile capability values through the compact vocabulary", () => {

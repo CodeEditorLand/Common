@@ -26,6 +26,7 @@ import {
 	SelectionFromUpstream as CompactSelectionFromUpstream,
 	SelectionToUpstream as CompactSelectionToUpstream,
 } from "../TypeScript/Generated/ValueConverters/Selection.js";
+
 import {
 	DebugStackFrameFromUpstream,
 	DebugStackFrameToUpstream,
@@ -61,9 +62,10 @@ describe("ValueConverters", () => {
 
 		expect(GeneratedValueConverters.PositionFromUpstream).toBeDefined();
 
-		expect(GeneratedValueConverters.DebugStackFrameToUpstream).toBeDefined();
+		expect(
+			GeneratedValueConverters.DebugStackFrameToUpstream,
+		).toBeDefined();
 	});
-
 
 	it("round-trips Position over a coordinate grid", () => {
 		for (let Line = 0; Line < 8; Line++) {

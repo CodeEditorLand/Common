@@ -6,9 +6,8 @@
 //!   forbidden token in code lines; `//` comments are not facts, except inside
 //!   string and char literals where `//` is ordinary code.
 //! - A token matches only as a whole file-name token: the characters adjacent
-//!   to the match are not identifier characters (`A-Z`, `a-z`, `0-9`, `_`),
-//!   so `StorageKeys.rs` and `DebugOnceKeys.rs` are not references to
-//!   `Keys.rs`.
+//!   to the match are not identifier characters (`A-Z`, `a-z`, `0-9`, `_`), so
+//!   `StorageKeys.rs` and `DebugOnceKeys.rs` are not references to `Keys.rs`.
 //!
 //! ## Limits
 //!

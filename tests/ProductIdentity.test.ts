@@ -45,8 +45,8 @@ describe("ProductIdentity", () => {
 			ProductURLProtocol,
 		);
 
-		expect(GeneratedProductIdentity.ProductConfiguration.applicationName).toBe(
-			ProductApplicationName,
-		);
+		expect(
+			GeneratedProductIdentity.ProductConfiguration.applicationName,
+		).toBe(ProductApplicationName);
 	});
 });

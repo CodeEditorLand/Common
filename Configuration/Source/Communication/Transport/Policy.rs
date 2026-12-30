@@ -1889,7 +1889,14 @@ pub fn Render_Rust(Wires:&[String]) -> String {
 
 	Out.push_str("];\n\n");
 
-	let _ = write!(Out, "const fn Build_Channels() -> [ChannelPolicy; {}] {{\n\tlet mut Rows:[ChannelPolicy; {}] = [ChannelPolicy {{\n\t\tWire:\"\",\n\t\tCarrier:Carrier::TauriIPC,\n\t\tBackpressure:Backpressure::DropOldest,\n\t\tCapacity:1024,\n\t\tCoalescing:Coalescing::None,\n\t}}; {}];\n\n\tlet mut Index = 0usize;\n\n\twhile Index < {} {{\n\t\tRows[Index] = ChannelPolicy {{\n\t\t\tWire:CHANNEL_WIRES[Index],\n\t\t\tCarrier:Carrier::TauriIPC,\n\t\t\tBackpressure:Backpressure::DropOldest,\n\t\t\tCapacity:1024,\n\t\t\tCoalescing:Coalescing::None,\n\t\t}};\n\n\t\tIndex += 1;\n\t}}\n\n\tRows\n}}\n\n", Wires.len(), Wires.len(), Wires.len(), Wires.len());
+	let _ = write!(
+		Out,
+		"const fn Build_Channels() -> [ChannelPolicy; {}] {{\n\tlet mut Rows:[ChannelPolicy; {}] = [ChannelPolicy {{\n\t\tWire:\"\",\n\t\tCarrier:Carrier::TauriIPC,\n\t\tBackpressure:Backpressure::DropOldest,\n\t\tCapacity:1024,\n\t\tCoalescing:Coalescing::None,\n\t}}; {}];\n\n\tlet mut Index = 0usize;\n\n\twhile Index < {} {{\n\t\tRows[Index] = ChannelPolicy {{\n\t\t\tWire:CHANNEL_WIRES[Index],\n\t\t\tCarrier:Carrier::TauriIPC,\n\t\t\tBackpressure:Backpressure::DropOldest,\n\t\t\tCapacity:1024,\n\t\t\tCoalescing:Coalescing::None,\n\t\t}};\n\n\t\tIndex += 1;\n\t}}\n\n\tRows\n}}\n\n",
+		Wires.len(),
+		Wires.len(),
+		Wires.len(),
+		Wires.len()
+	);
 
 	Out.push_str("/// Every Common IPC channel's policy row in registry order.\npub const CHANNEL_POLICIES:&[ChannelPolicy] = &Build_Channels();\n\n/// Resolve one channel policy row by its wire string.\npub fn ResolveChannel(Wire:&str) -> Option<&'static ChannelPolicy> {\n\tCHANNEL_POLICIES.iter().find(|Each| Each.Wire == Wire)\n}\n\n");
 
@@ -2254,8 +2261,8 @@ pub fn Render_TypeScript_Policy() -> String {
 /// Render the generated TypeScript transport-policy projection.
 ///
 /// The carrier, envelope-field and coalescing policy rows live in the compact
-/// `TransportPolicy/Policy.ts` module re-exported here; this projection owns the
-/// channel policy rows projected from the Common IPC channel registry and
+/// `TransportPolicy/Policy.ts` module re-exported here; this projection owns
+/// the channel policy rows projected from the Common IPC channel registry and
 /// re-exports the scalar constants module for existing consumers.
 pub fn Render_TypeScript(Wires:&[String]) -> String {
 	let mut Out = String::new();
@@ -2297,7 +2304,8 @@ pub fn Render_TypeScript_Constants() -> String {
 
 	Out.push_str("/**\n * # TransportPolicy/Constants: generated transport framing, queue, budget, timeout and field constants.\n *\n * Projected from `Common::Transport::Policy` by Common's build script; consume\n * through `@codeeditorland/common/Generated/TransportPolicy/Constants.js`.\n * Do not edit by hand. The main `TransportPolicy.ts` projection re-exports this\n * module so existing consumers keep one import path.\n */\n\n");
 
-	Out.push_str(r#"export const gRPC_FRAME_HEADER_BYTES = 5;
+	Out.push_str(
+		r#"export const gRPC_FRAME_HEADER_BYTES = 5;
 
 export const gRPC_FRAME_LENGTH_OFFSET = 1;
 
@@ -2381,7 +2389,8 @@ export const WEB_SOCKET_PARAMETERS_FIELD = "params";
 
 export const WEB_SOCKET_RESULT_FIELD = "result";
 
-export const WEB_SOCKET_ERROR_FIELD = "error";"#);
+export const WEB_SOCKET_ERROR_FIELD = "error";"#,
+	);
 
 	Out
 }

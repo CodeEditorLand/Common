@@ -131,9 +131,9 @@ It defines several things that the rest of the system depends on:
 - **Data Transfer Objects (DTOs)** - Serde-compatible `Struct` and `Enum` rows
   per service domain plus the top-level `DTO` module, serialized in `camelCase`.
   Maintain's typed `Derive::DTO::Manifest` family table
-  (`Element/Maintain/Derive/Source/DTO/Manifest/Family.rs`) names
-  each family's source and its generated [`Sky`][Sky] 🌌 and
-  [`Mountain`][Mountain] ⛰️ outputs.
+  (`Element/Maintain/Derive/Source/DTO/Manifest/Family.rs`) names each family's
+  source and its generated [`Sky`][Sky] 🌌 and [`Mountain`][Mountain] ⛰️
+  outputs.
 - **Unified error handling** - `Error::Common::Enum` covers filesystem,
   configuration, command, language-provider, test, TreeView/Webview, secret,
   serialization and general failures, with conversions from `std::io::Error`
@@ -152,10 +152,9 @@ It defines several things that the rest of the system depends on:
   `Capture` and `Emit`. [`Common`][Common] 🧑🏻‍🏭's loader reads `Capture`, `Emit`
   and `Pipe` and falls back to `false`, `false` and `http://127.0.0.1:4318`; the
   `.env.Land.Telemetry` overlay ships `Emit=false`, `Capture=false`, `Trace=`
-  empty and `Record=0`.
-  The authored schema in
-  `Configuration/Source/Communication/Telemetry/Schema.rs` owns the closed
-  event table; wire event ids, OTel names and 1DS names are frozen external
+  empty and `Record=0`. The authored schema in
+  `Configuration/Source/Communication/Telemetry/Schema.rs` owns the closed event
+  table; wire event ids, OTel names and 1DS names are frozen external
   identifiers preserved verbatim (`lifecycle:config:initialize`,
   `mountain:exthost:request`), while generated Rust/TS variant names use
   canonical full words (`LifecycleConfigurationInitialize`,
@@ -533,20 +532,20 @@ mirrors the define table into `Element/Wind/Source/Configuration/Defines.ts`.
 
 ### Integration 🔗
 
-| Consumer                                                          | How [Common][Common] 🧑🏻‍🏭 is Used                                                                                                                                                                  |
-| ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| [**Mountain**][Mountain] ⛰️                                       | Primary consumer - implements the traits with concrete providers, runs `Effect::Action` values through its Echo-backed `ApplicationRunTime`, and consumes the DTO, transport and IPC vocabulary. |
-| [**Grove**][Grove] 🌳                                             | Owns the concrete gRPC, IPC and WASM transport strategies; uses the shared error, trait and boundary vocabulary.                                                                                 |
+| Consumer                                                          | How [Common][Common] 🧑🏻‍🏭 is Used                                                                                                                                                                                                                                                                                                                          |
+| ----------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [**Mountain**][Mountain] ⛰️                                       | Primary consumer - implements the traits with concrete providers, runs `Effect::Action` values through its Echo-backed `ApplicationRunTime`, and consumes the DTO, transport and IPC vocabulary.                                                                                                                                                         |
+| [**Grove**][Grove] 🌳                                             | Owns the concrete gRPC, IPC and WASM transport strategies; uses the shared error, trait and boundary vocabulary.                                                                                                                                                                                                                                         |
 | [**Maintain**][Maintain] 💪🏻                                       | Derives transport manifest rows from [Rest][Rest] ⛱️ facts, [Common][Common] 🧑🏻‍🏭 IPC/SkyEvent registries and Domain Route tables, the derived protocol rows in `Target/Knowledge.redb`, and Maintain's ReverseRoutes/HandlerRegistry/EffectClaims/ChannelServer tables; reads the policy tables and build defines; owns the build, update and format CLI. |
-| [**Rest**][Rest] ⛱️                                               | Reads the policy tables (`Agent`, `RouteShell`, `LifecyclePhase`, `TauriConfig`), the `IPC` vocabulary and the telemetry surface.                                                                |
-| [**Air**][Air] 🪁                                                 | Reads the `Probe` policy tables, initializes the shared telemetry surface and runs the product-plane boundary gate.                                                                              |
-| [**Echo**][Echo] 📣                                               | Uses the telemetry capture surface and runs the product-plane boundary gate.                                                                                                                     |
-| [**Mist**][Mist] 🌫️                                               | Uses the telemetry capture surface and runs the product-plane boundary gate.                                                                                                                     |
-| [**SideCar**][SideCar] 🚃                                         | Initializes the shared telemetry surface and runs the product-plane boundary gate.                                                                                                               |
-| [**Cache**][Cache] 📦                                             | Runs the product-plane boundary gate.                                                                                                                                                            |
-| [**Vine**][Vine] 🌿                                               | Uses the `IPC` vocabulary and runs the product-plane boundary gate.                                                                                                                              |
-| [**Wind**][Wind] 🍃 / [**Sky**][Sky] 🌌 / [**Cocoon**][Cocoon] 🦋 | Substitute `Build::Define::Table`; [`Wind`][Wind] mirrors the table into `Element/Wind/Source/Configuration/Defines.ts` with `ResolveDefines`.                                                   |
-| **Tests**                                                         | Mock trait providers and the `tests/` runtime contracts enable isolated unit testing.                                                                                                            |
+| [**Rest**][Rest] ⛱️                                               | Reads the policy tables (`Agent`, `RouteShell`, `LifecyclePhase`, `TauriConfig`), the `IPC` vocabulary and the telemetry surface.                                                                                                                                                                                                                        |
+| [**Air**][Air] 🪁                                                 | Reads the `Probe` policy tables, initializes the shared telemetry surface and runs the product-plane boundary gate.                                                                                                                                                                                                                                      |
+| [**Echo**][Echo] 📣                                               | Uses the telemetry capture surface and runs the product-plane boundary gate.                                                                                                                                                                                                                                                                             |
+| [**Mist**][Mist] 🌫️                                               | Uses the telemetry capture surface and runs the product-plane boundary gate.                                                                                                                                                                                                                                                                             |
+| [**SideCar**][SideCar] 🚃                                         | Initializes the shared telemetry surface and runs the product-plane boundary gate.                                                                                                                                                                                                                                                                       |
+| [**Cache**][Cache] 📦                                             | Runs the product-plane boundary gate.                                                                                                                                                                                                                                                                                                                    |
+| [**Vine**][Vine] 🌿                                               | Uses the `IPC` vocabulary and runs the product-plane boundary gate.                                                                                                                                                                                                                                                                                      |
+| [**Wind**][Wind] 🍃 / [**Sky**][Sky] 🌌 / [**Cocoon**][Cocoon] 🦋 | Substitute `Build::Define::Table`; [`Wind`][Wind] mirrors the table into `Element/Wind/Source/Configuration/Defines.ts` with `ResolveDefines`.                                                                                                                                                                                                           |
+| **Tests**                                                         | Mock trait providers and the `tests/` runtime contracts enable isolated unit testing.                                                                                                                                                                                                                                                                    |
 
 ---
 

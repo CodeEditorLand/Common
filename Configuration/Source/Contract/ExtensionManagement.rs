@@ -2,10 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Trait: Environment::Trait + Send + Sync` declares
-//!   `GetExtensions(&self) -> Result<Vec<Value>, Common::Enum>` and
-//!   `GetExtension(&self, ExtensionID: String) -> Result<Option<Value>,
-//!   Common::Enum>`.
+//! - `Trait: Environment::Trait + Send + Sync` declares `GetExtensions(&self)
+//!   -> Result<Vec<Value>, Common::Enum>` and `GetExtension(&self, ExtensionID:
+//!   String) -> Result<Option<Value>, Common::Enum>`.
 //! - `MUST` identify an extension by the shipped `ExtensionID` string
 //!   (mechanism: `GetExtension` takes `ExtensionID: String`).
 //! - `MUST NOT` expose a concrete store: the contract returns parsed JSON

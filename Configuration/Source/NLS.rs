@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `PackageBundles`: typed extension manifest NLS message rows and the
-//!   sorted distinct typed message keys (`Message_Key`, `MESSAGE_KEYS`,
+//! - `PackageBundles`: typed extension manifest NLS message rows and the sorted
+//!   distinct typed message keys (`Message_Key`, `MESSAGE_KEYS`,
 //!   `Find_Message_Key`) projected from the pinned upstream
 //!   `extensions/*/package.nls*.json` bundles by the `tools.nls` derivation
 //!   domain (`Maintain Tools NLS`).

@@ -74,6 +74,7 @@ describe("generated telemetry schema", () => {
 		expect(
 			ValidateTelemetryEvent(
 				"lifecycle:config:remerge-after-extension-scan",
+
 				{},
 			),
 		).toEqual({ Ok: false, Refusal: "unknown-event" });

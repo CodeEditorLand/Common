@@ -11,13 +11,13 @@ pub fn Fn(Columns:&super::super::Columns::Entry::Struct) -> Vec<Entry> {
 			let Shape = match Columns.ShapeSource[Index] {
 				ShapeSource::None => ShapeRef::None(),
 
-				Source => ShapeRef::New(
-					Text(Strings, Columns.ShapeName, Index),
-
-					Text(Strings, Columns.ShapeSchemaID, Index),
-
-					Source,
-				),
+				Source => {
+					ShapeRef::New(
+						Text(Strings, Columns.ShapeName, Index),
+						Text(Strings, Columns.ShapeSchemaID, Index),
+						Source,
+					)
+				},
 			};
 
 			let Proxy = Optional(Strings, Columns.ProxyID, Index).map(|ID| {
@@ -25,12 +25,14 @@ pub fn Fn(Columns:&super::super::Columns::Entry::Struct) -> Vec<Entry> {
 			});
 
 			let EffectClaim =
-				Optional(Strings, Columns.EffectClaimDomain, Index).map(|Domain| {
-					EffectClaimRef::New(
-						Domain,
-						Text(Strings, Columns.EffectClaimMethod, Index),
-					)
-				});
+				Optional(Strings, Columns.EffectClaimDomain, Index).map(
+					|Domain| {
+						EffectClaimRef::New(
+							Domain,
+							Text(Strings, Columns.EffectClaimMethod, Index),
+						)
+					},
+				);
 
 			let RowChannelID = Optional(Strings, Columns.ChannelID, Index)
 				.map(|ID| ChannelID::New(ID));
@@ -48,19 +50,17 @@ pub fn Fn(Columns:&super::super::Columns::Entry::Struct) -> Vec<Entry> {
 
 				Wire:Columns.Wire[Index],
 
-				Shape:Shape,
+				Shape,
 
-				Proxy:Proxy,
+				Proxy,
 
 				Handler:HandlerRef::New(
 					Text(Strings, Columns.HandlerWire, Index),
-
 					Text(Strings, Columns.HandlerModule, Index),
-
 					Text(Strings, Columns.HandlerFunction, Index),
 				),
 
-				EffectClaim:EffectClaim,
+				EffectClaim,
 
 				ChannelID:RowChannelID,
 
@@ -85,7 +85,9 @@ fn Text(Strings:&[&'static str], Column:&[u16], Index:usize) -> &'static str {
 /// value 0.
 fn Optional(
 	Strings:&[&'static str],
+
 	Column:&[u16],
+
 	Index:usize,
 ) -> Option<&'static str> {
 	match Text(Strings, Column, Index) {

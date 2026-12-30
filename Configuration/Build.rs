@@ -11,8 +11,8 @@
 //!   Generated/ErrorTaxonomy.rs`, `TypeScript/Function/ErrorTaxonomy.ts` and
 //!   the compact `TypeScript/Function/ErrorTaxonomy/Constants.ts` re-exported
 //!   by the main projection) from the one authored table in
-//!   `Substrate/Hosted/Source/ErrorTaxonomy.rs` with `rerun-if-changed` on
-//!   that source, write-if-changed so unchanged inputs stay cached.
+//!   `Substrate/Hosted/Source/ErrorTaxonomy.rs` with `rerun-if-changed` on that
+//!   source, write-if-changed so unchanged inputs stay cached.
 //! - Validates the one authored telemetry schema in
 //!   `Configuration/Source/Communication/Telemetry/Schema.rs`, then emits the
 //!   generated typed Rust and TypeScript projections
@@ -39,8 +39,8 @@
 //!   `TypeScript/Generated/TransportPolicy/Policy.ts`, the main
 //!   `TypeScript/Generated/TransportPolicy.ts` channel projection that
 //!   re-exports it, and the compact scalar-constant module
-//!   `TypeScript/Generated/TransportPolicy/Constants.ts` re-exported by the main
-//!   TypeScript projection) with `rerun-if-changed` on both sources and
+//!   `TypeScript/Generated/TransportPolicy/Constants.ts` re-exported by the
+//!   main TypeScript projection) with `rerun-if-changed` on both sources and
 //!   write-if-changed so unchanged inputs stay cached.
 //! - Refuses an unreadable manifest or an identity capture failure (mechanism:
 //!   `Result` propagated with `?`).
@@ -143,9 +143,7 @@ fn EmitProjection(Path:&str, Content:&str) -> std::io::Result<()> {
 
 	Hosted::File::WriteChanged::Fn(std::path::Path::new(Path), &Content)
 		.map(|_| ())
-		.map_err(|Cause| {
-			std::io::Error::new(std::io::ErrorKind::Other, Cause)
-		})
+		.map_err(|Cause| std::io::Error::new(std::io::ErrorKind::Other, Cause))
 }
 
 fn EmitTelemetrySchema() -> Result<(), Box<dyn std::error::Error>> {

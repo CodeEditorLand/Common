@@ -36,11 +36,13 @@ describe("Endpoint", () => {
 	});
 
 	it("resolves default ports and environment overrides from the table", () => {
-		expect(GeneratedEndpoint.EndpointDefaultPort("MountaingRPC")).toBe(50051);
-
-		expect(GeneratedEndpoint.EndpointEnvironmentOverride("CocoongRPC")).toBe(
-			"COCOON_GRPC_PORT",
+		expect(GeneratedEndpoint.EndpointDefaultPort("MountaingRPC")).toBe(
+			50051,
 		);
+
+		expect(
+			GeneratedEndpoint.EndpointEnvironmentOverride("CocoongRPC"),
+		).toBe("COCOON_GRPC_PORT");
 
 		expect(GeneratedEndpoint.EndpointDefaultPort("WebView2CDP")).toBe(9222);
 

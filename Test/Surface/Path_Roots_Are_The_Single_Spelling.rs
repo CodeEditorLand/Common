@@ -13,7 +13,10 @@ fn Fn() {
 		"Configuration/Generated/Surface"
 	);
 
-	assert_eq!(Roots::SurfaceOverrideRoot::Const, "Configuration/Override/Surface");
+	assert_eq!(
+		Roots::SurfaceOverrideRoot::Const,
+		"Configuration/Override/Surface"
+	);
 
 	assert_eq!(Roots::RestGeneratedRoot::Const, "Configuration/Generated/Rest");
 }

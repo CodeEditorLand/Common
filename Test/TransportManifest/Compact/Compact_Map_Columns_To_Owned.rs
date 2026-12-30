@@ -119,7 +119,10 @@ fn Fn() {
 
 	assert_eq!(Empty.ChannelID, None);
 
-	assert_eq!(Empty.Handler, HandlerRef::New("example", "Example::Module", "Fn"));
+	assert_eq!(
+		Empty.Handler,
+		HandlerRef::New("example", "Example::Module", "Fn")
+	);
 
 	assert_eq!(Empty.Priority, Priority::Normal);
 

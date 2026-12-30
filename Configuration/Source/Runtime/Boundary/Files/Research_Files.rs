@@ -28,10 +28,8 @@ pub fn Fn(Root:&Path, Out:&mut Vec<String>) {
 			&Path.strip_prefix(Root).unwrap_or(&Path).to_string_lossy(),
 		);
 
-		let Name = Path
-			.file_name()
-			.and_then(|Name| Name.to_str())
-			.unwrap_or("");
+		let Name =
+			Path.file_name().and_then(|Name| Name.to_str()).unwrap_or("");
 
 		let Product_Source =
 			Name == "Keys.rs" && Relative.starts_with("Configuration/Source/");

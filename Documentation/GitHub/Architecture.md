@@ -301,9 +301,9 @@ DTOs are per-service `DTO` modules made of `Struct` and `Enum` rows serialized
 with `serde` in `camelCase`. The top-level workspace-edit DTO is
 `Configuration/Source/Runtime/DTO.rs`; the family inventory is Maintain's typed
 `Derive::DTO::Manifest` family table
-(`Element/Maintain/Derive/Source/DTO/Manifest/Family.rs`), which
-names each family's source and its generated [Sky][Sky] 🌌 and
-[Mountain][Mountain] ⛰️ outputs.
+(`Element/Maintain/Derive/Source/DTO/Manifest/Family.rs`), which names each
+family's source and its generated [Sky][Sky] 🌌 and [Mountain][Mountain] ⛰️
+outputs.
 
 | DTO                                                        | Module                                                                                     | Shape                                                                                                 | Used by                  |
 | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------- | ------------------------ |
@@ -415,14 +415,14 @@ pub trait Trait: Send + Sync {
 }
 ```
 
-| Module                                | Role                                                                                                                                                                                                                 |
-| ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Transport::Message`                  | `Request`, `Response`, `Error`, `Config`, `Context` and `Type` values                                                                                                                                                |
-| `Transport::Contract::Retry`          | `Decision::Decide` decides whether a failure may be replayed from the effect kind (`ReadOnly`, `Mutating`, `Unknown`) and commit state (`NotStarted`, `Committed`, `Unknown`); an uncertain mutation is `Unresolved` |
-| `Transport::Contract::CircuitBreaker` | Circuit-breaker state and configuration                                                                                                                                                                              |
+| Module                                | Role                                                                                                                                                                                                                                                                                                                                                           |
+| ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Transport::Message`                  | `Request`, `Response`, `Error`, `Config`, `Context` and `Type` values                                                                                                                                                                                                                                                                                          |
+| `Transport::Contract::Retry`          | `Decision::Decide` decides whether a failure may be replayed from the effect kind (`ReadOnly`, `Mutating`, `Unknown`) and commit state (`NotStarted`, `Committed`, `Unknown`); an uncertain mutation is `Unresolved`                                                                                                                                           |
+| `Transport::Contract::CircuitBreaker` | Circuit-breaker state and configuration                                                                                                                                                                                                                                                                                                                        |
 | `Transport::Contract::Manifest`       | Typed manifest rows (`Entry`, `Channel`, `Wire`), validation and lookup; [`Maintain`][Maintain] 💪🏻 derives manifest rows from [Rest][Rest] ⛱️ facts, [Common][Common] 🧑🏻‍🏭 IPC/SkyEvent registries and Domain Route tables, the derived protocol rows in `Target/Knowledge.redb`, and Maintain's ReverseRoutes/HandlerRegistry/EffectClaims/ChannelServer tables |
-| `Transport::Selection`                | `Selector`, `Environment` and `Registry`; selection admits candidates before ranking, with a default priority order of `WASM`, then `gRPC` on `wasm32` or `IPC`, then `gRPC` elsewhere                               |
-| `Transport::Time`                     | `Correlation` (UUID correlation ids) and `Timestamp` (`u64` microseconds since the Unix epoch)                                                                                                                       |
+| `Transport::Selection`                | `Selector`, `Environment` and `Registry`; selection admits candidates before ranking, with a default priority order of `WASM`, then `gRPC` on `wasm32` or `IPC`, then `gRPC` elsewhere                                                                                                                                                                         |
+| `Transport::Time`                     | `Correlation` (UUID correlation ids) and `Timestamp` (`u64` microseconds since the Unix epoch)                                                                                                                                                                                                                                                                 |
 
 `Transport::Manifest` owns the schema and its static checks only; it does not
 dispatch, emit, encode or select a transport at run time. The `Wire` vocabulary

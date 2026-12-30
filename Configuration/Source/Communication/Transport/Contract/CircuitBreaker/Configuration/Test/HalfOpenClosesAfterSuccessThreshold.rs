@@ -43,10 +43,7 @@ fn Fn() {
 	assert_eq!(Breaker.FailureCount, 0, "closed after two probes");
 }
 
-use std::{
-	sync::Arc,
-	time::Duration,
-};
+use std::{sync::Arc, time::Duration};
 
 use Hosted::Time::Manual_Clock;
 

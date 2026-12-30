@@ -27,7 +27,9 @@ import {
 
 describe("EnvironmentRegistry", () => {
 	it("re-exports the compact reader/writer and owner modules from the main projection", () => {
-		expect(GeneratedEnvironmentRegistry.ReadEnvironment).toBe(ReadEnvironment);
+		expect(GeneratedEnvironmentRegistry.ReadEnvironment).toBe(
+			ReadEnvironment,
+		);
 
 		expect(GeneratedEnvironmentRegistry.ReadEnvironmentText).toBe(
 			ReadEnvironmentText,
@@ -41,9 +43,9 @@ describe("EnvironmentRegistry", () => {
 			ReplaceEnvironment,
 		);
 
-		expect(GeneratedEnvironmentRegistry.ReadLandDriveDelayMilliseconds).toBe(
-			ReadLandDriveDelayMilliseconds,
-		);
+		expect(
+			GeneratedEnvironmentRegistry.ReadLandDriveDelayMilliseconds,
+		).toBe(ReadLandDriveDelayMilliseconds);
 
 		expect(ReadEnvironment()).toBe(process.env);
 	});

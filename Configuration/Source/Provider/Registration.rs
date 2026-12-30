@@ -481,9 +481,7 @@ pub fn Render_Rust() -> String {
 		Out,
 		"/// Schema identifier stamped into the projections.\npub const Schema:&str = {:?};\n\n\
 /// Projection version.\npub const Version:&str = {:?};\n\n",
-		Schema,
-
-		Version
+		Schema, Version
 	);
 
 	Out.push_str(
@@ -668,19 +666,12 @@ impl Provider_Registration {\n\
 \t\tself.Unregister(Family::{:?}, {Value}, Owner)\n\
 \t}}\n",
 			Row.Name,
-
 			Row.Family,
-
 			Row.Name,
-
 			Row.Family,
-
 			Row.Name,
-
 			Row.Family,
-
 			Row.Name,
-
 			Row.Family,
 		);
 	}
@@ -1095,13 +1086,7 @@ export class ProviderRegistrationBroker {\n\
 \tUnregister{Symbol}({Parameter}, Owner: string): ProviderRegistrationResult {{\n\
 \t\treturn this.Unregister({:?}, {Value}, Owner);\n\
 \t}}\n",
-			Row.Name,
-
-			Row.Name,
-
-			Row.Name,
-
-			Row.Name,
+			Row.Name, Row.Name, Row.Name, Row.Name,
 		);
 	}
 

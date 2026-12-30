@@ -16,8 +16,8 @@
 //!   `IPC::Channel::Priority::Enum`, not a second lane enum.
 //! - `Entry::Compact` is the packed static row representation used by the
 //!   generated tables (parallel columns over one `Strings` pool, `u16` string
-//!   indices, Copy enums and flat index lists); its `Build` maps one packed
-//!   row at a time into the owned rows.
+//!   indices, Copy enums and flat index lists); its `Build` maps one packed row
+//!   at a time into the owned rows.
 //! - `MUST` validate every row before lookup: `Lookup::Catalog::New` calls
 //!   `Validate::Manifest` and refuses duplicate ids, unresolved channel ids and
 //!   malformed rows (mechanism: `Result`).

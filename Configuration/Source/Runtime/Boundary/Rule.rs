@@ -19,10 +19,10 @@
 //!   research archive excluded from the root Cargo workspace and stays in the
 //!   forbidden list.
 //! - `FacadeRoots::Const` / `FacadeExceptions::Const` / `FacadeRoot::Fn(Line)`
-//!   / `FacadeAllowed::Fn(File, Root)`: a cross-plane `pub use` facade
-//!   (leading `::` or an external crate root) is refused unless its
-//!   `(file, root)` pair is explicitly allowlisted; local one-item-per-file
-//!   barrel re-exports are allowed.
+//!   / `FacadeAllowed::Fn(File, Root)`: a cross-plane `pub use` facade (leading
+//!   `::` or an external crate root) is refused unless its `(file, root)` pair
+//!   is explicitly allowlisted; local one-item-per-file barrel re-exports are
+//!   allowed.
 //! - `MUST NOT` read a source key to decide.
 
 /// Research/driver artifacts the product plane must never reference.

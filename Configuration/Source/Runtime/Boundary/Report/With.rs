@@ -46,7 +46,9 @@ pub fn Fn(Root:&Path, Silent_Scan:bool) -> Result<Summary::Struct, String> {
 	for Path in Files.iter() {
 		if std::fs::canonicalize(Path).ok().is_some_and(|Item| {
 			Own_Files.contains(&Item)
-				|| Own_Directories.iter().any(|Directory| Item.starts_with(Directory))
+				|| Own_Directories
+					.iter()
+					.any(|Directory| Item.starts_with(Directory))
 		}) {
 			continue;
 		}

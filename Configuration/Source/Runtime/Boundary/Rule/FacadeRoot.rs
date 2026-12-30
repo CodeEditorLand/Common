@@ -19,14 +19,10 @@ pub fn Fn(Line:&str) -> Option<String> {
 
 	let Root = Rest.split("::").next().unwrap_or("").trim();
 
-	super::FacadeRoots::Const
-		.contains(&Root)
-		.then(|| Root.to_string())
+	super::FacadeRoots::Const.contains(&Root).then(|| Root.to_string())
 }
 
 fn Is_Root(Root:&str) -> bool {
 	!Root.is_empty()
-		&& Root
-			.chars()
-			.all(|Each| Each.is_ascii_alphanumeric() || Each == '_')
+		&& Root.chars().all(|Each| Each.is_ascii_alphanumeric() || Each == '_')
 }

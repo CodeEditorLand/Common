@@ -134,9 +134,9 @@ describe("CrossLanguage Output family module", () => {
 
 		expect(() =>
 			Output.OutputCreateDTOCodec.decode({
+				extra: true,
 				id: "git",
 				name: "Git",
-				extra: true,
 			}),
 		).toThrow("OutputCreateDTO.extra: unknown field");
 
@@ -163,13 +163,9 @@ describe("CrossLanguage Output family module", () => {
 
 describe("CrossLanguage compatibility barrel", () => {
 	it("re-exports the same codec bindings as the split modules", () => {
-		expect(Barrel.OutputCreateDTOCodec).toBe(
-			Output.OutputCreateDTOCodec,
-		);
+		expect(Barrel.OutputCreateDTOCodec).toBe(Output.OutputCreateDTOCodec);
 
-		expect(Barrel.OutputAppendDTOCodec).toBe(
-			Output.OutputAppendDTOCodec,
-		);
+		expect(Barrel.OutputAppendDTOCodec).toBe(Output.OutputAppendDTOCodec);
 
 		expect(Barrel.StatusBarEntryPayloadCodec).toBe(
 			StatusBarEntryPayloadCodec,
@@ -273,15 +269,15 @@ describe("CrossLanguage shared DTO types", () => {
 		).toEqual({ label: "Toggle", role: "checkbox" });
 
 		const State = ITreeItemCheckboxStateCodec.decode({
+			accessibilityInformation: { label: "Include" },
 			isChecked: true,
 			tooltip: "Include",
-			accessibilityInformation: { label: "Include" },
 		});
 
 		expect(State).toEqual({
+			accessibilityInformation: { label: "Include" },
 			isChecked: true,
 			tooltip: "Include",
-			accessibilityInformation: { label: "Include" },
 		});
 	});
 
@@ -299,11 +295,11 @@ describe("CrossLanguage shared DTO types", () => {
 		);
 
 		const Entry = {
-			entryId: "entry-1",
+			accessibilityInformation: { label: "Ready" },
 			alignLeft: true,
+			entryId: "entry-1",
 			name: "Ready",
 			text: "$(check) Ready",
-			accessibilityInformation: { label: "Ready" },
 		};
 
 		expect(StatusBarItemDTOCodec.decode(Entry)).toEqual(Entry);

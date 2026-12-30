@@ -7,15 +7,9 @@ fn Fn() {
 		Some("Module")
 	);
 
-	assert_eq!(
-		Extract::FromSource::Fn("Configuration/Source/.rs"),
-		None
-	);
+	assert_eq!(Extract::FromSource::Fn("Configuration/Source/.rs"), None);
 
-	assert_eq!(
-		Extract::FromSource::Fn("Configuration/Source/Foo.txt"),
-		None
-	);
+	assert_eq!(Extract::FromSource::Fn("Configuration/Source/Foo.txt"), None);
 
 	assert_eq!(Extract::FromSource::Fn("Other/Foo.rs"), None);
 
@@ -24,10 +18,7 @@ fn Fn() {
 		None
 	);
 
-	assert_eq!(
-		Extract::FromRest::Fn("Configuration/Generated/Rest/.rs"),
-		None
-	);
+	assert_eq!(Extract::FromRest::Fn("Configuration/Generated/Rest/.rs"), None);
 
 	assert_eq!(Extract::FromRest::Fn("Other/Foo.rs"), None);
 

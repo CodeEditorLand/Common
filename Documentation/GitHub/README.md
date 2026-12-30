@@ -44,8 +44,8 @@ Refer to [Architecture.md](./Architecture.md) for the architecture overview and
 - **DTOs and error model.** Each service owns a `DTO` module of `Struct` and
   `Enum` rows serialized in `camelCase`. Maintain's typed
   `Derive::DTO::Manifest` family table
-  (`Element/Maintain/Derive/Source/DTO/Manifest/Family.rs`) is the
-  family inventory and names each family's generated [Sky][Sky] 🌌 and
+  (`Element/Maintain/Derive/Source/DTO/Manifest/Family.rs`) is the family
+  inventory and names each family's generated [Sky][Sky] 🌌 and
   [Mountain][Mountain] ⛰️ outputs. `Error::Common::Enum` is the single error
   type for every contract.
 - **Transport contracts.** `Configuration/Source/Communication/Transport/`
@@ -86,43 +86,43 @@ Refer to [Architecture.md](./Architecture.md) for the architecture overview and
 
 ## Source map 🗺️
 
-| Path                                                 | Role                                                                                                                                              |
-| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Configuration/Source/Library.rs`                    | Crate root: module declarations and re-exports                                                                                                    |
-| `Configuration/Source/Contract.rs`                   | `Contract` namespace router (`Service` and `Editor` categories)                                                                                   |
-| `Configuration/Source/Workbench.rs`                  | `Workbench` namespace router                                                                                                                      |
-| `Configuration/Source/Services.rs`                   | `Services` namespace router (`Project`, `Quality`, `Surface`)                                                                                     |
-| `Configuration/Source/Contract/`                     | Service contracts, DTOs and effect constructors for the editor domains                                                                            |
-| `Configuration/Source/Workbench/`                    | Workspace-facing contracts: FileSystem, IPC, Keybinding, LanguageFeature, LanguageModel, Localization, Notebook, Output, Progress, Search, Secret |
-| `Configuration/Source/Services/`                     | Project, Quality and Surface service contracts                                                                                                    |
-| `Configuration/Source/Runtime/Effect/`               | `Action`, `Action::Once`, `RunTime` and `Execute`                                                                                                 |
-| `Configuration/Source/Runtime/Environment/`          | `Trait`, `Has`, `Requires`, `Keys` and `Values`                                                                                                   |
-| `Configuration/Source/Runtime/Error.rs`              | `Error::Common::Enum` and its conversions                                                                                                         |
-| `Configuration/Source/Runtime/DTO.rs`                | Workspace-edit DTO                                                                                                                                |
-| `Configuration/Source/Runtime/Assembly.rs`           | Assembly declaration (twelve materials)                                                                                                           |
-| `Configuration/Source/Runtime/Export.rs`             | Export dialect and payload contracts                                                                                                              |
-| `Configuration/Source/Runtime/Boundary.rs`           | Product-plane boundary gate                                                                                                                       |
-| `Configuration/Source/Runtime/Build.rs`              | Bundler define vocabulary                                                                                                                         |
-| `Configuration/Source/Runtime/Surface.rs`            | Surface identity grammar and path roots                                                                                                           |
-| `Configuration/Source/Runtime/Utility.rs`            | `URLSerializationHelper` for DTO URL fields                                                                                                       |
-| `Configuration/Source/Runtime/Home.rs`               | Compile-time `Root` and `Source` paths                                                                                                            |
-| `Configuration/Source/Communication/Transport/`      | Transport contracts and message values                                                                                                            |
-| `Configuration/Source/Communication/Telemetry/`      | OTLP telemetry surface and gates                                                                                                                  |
-| `Configuration/Source/Domain/`                       | Agent, probe, profile, route-shell, lifecycle and Tauri-config policy tables                                                                      |
-| `Configuration/Source/EffectSmol.ts`                 | TypeScript `Async` result primitives                                                                                                              |
-| `Configuration/Source/Container.ts`                  | TypeScript service-token container                                                                                                                |
-| `Configuration/Source/PubSub.ts`                     | TypeScript event bus                                                                                                                              |
-| `Configuration/Source/Ref.ts`                        | TypeScript state cell                                                                                                                             |
-| `Configuration/Source/Result.ts`                     | TypeScript `Ok`/`Err` narrowing helpers                                                                                                           |
-| `Configuration/Source/Errors.ts`                     | TypeScript tagged error factories                                                                                                                 |
-| `Configuration/Source/Template.rs`                   | [Common][Common] 🧑🏻‍🏭's `C!` lexeme                                                                                                                 |
-| `Element/Maintain/Derive/Source/DTO/Manifest/Family.rs` | Typed DTO family inventory and generated outputs                                                                                               |
-| `Configuration/Build.rs`                             | Build script: package version and build identity                                                                                                  |
-| `Source/prepublishOnly.sh`                           | Compiles `Configuration/Source` with [Rest][Rest] ⛱️'s `Compile` verb                                                                             |
-| `Source/RestBinary.sh`                               | Resolves the [Rest][Rest] ⛱️ executable for the Element scripts                                                                                   |
-| `TypeScript/`                                        | Workers crypto and access helpers                                                                                                                 |
-| `Test/`                                              | Rust test targets: Assembly, Boundary, IPCVocabulary, Surface, TransportManifest                                                                  |
-| `tests/`                                             | Vitest tests: AsyncAbort, Container, EffectSmol, Uint8ArrayFromObject                                                                             |
+| Path                                                    | Role                                                                                                                                              |
+| ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Configuration/Source/Library.rs`                       | Crate root: module declarations and re-exports                                                                                                    |
+| `Configuration/Source/Contract.rs`                      | `Contract` namespace router (`Service` and `Editor` categories)                                                                                   |
+| `Configuration/Source/Workbench.rs`                     | `Workbench` namespace router                                                                                                                      |
+| `Configuration/Source/Services.rs`                      | `Services` namespace router (`Project`, `Quality`, `Surface`)                                                                                     |
+| `Configuration/Source/Contract/`                        | Service contracts, DTOs and effect constructors for the editor domains                                                                            |
+| `Configuration/Source/Workbench/`                       | Workspace-facing contracts: FileSystem, IPC, Keybinding, LanguageFeature, LanguageModel, Localization, Notebook, Output, Progress, Search, Secret |
+| `Configuration/Source/Services/`                        | Project, Quality and Surface service contracts                                                                                                    |
+| `Configuration/Source/Runtime/Effect/`                  | `Action`, `Action::Once`, `RunTime` and `Execute`                                                                                                 |
+| `Configuration/Source/Runtime/Environment/`             | `Trait`, `Has`, `Requires`, `Keys` and `Values`                                                                                                   |
+| `Configuration/Source/Runtime/Error.rs`                 | `Error::Common::Enum` and its conversions                                                                                                         |
+| `Configuration/Source/Runtime/DTO.rs`                   | Workspace-edit DTO                                                                                                                                |
+| `Configuration/Source/Runtime/Assembly.rs`              | Assembly declaration (twelve materials)                                                                                                           |
+| `Configuration/Source/Runtime/Export.rs`                | Export dialect and payload contracts                                                                                                              |
+| `Configuration/Source/Runtime/Boundary.rs`              | Product-plane boundary gate                                                                                                                       |
+| `Configuration/Source/Runtime/Build.rs`                 | Bundler define vocabulary                                                                                                                         |
+| `Configuration/Source/Runtime/Surface.rs`               | Surface identity grammar and path roots                                                                                                           |
+| `Configuration/Source/Runtime/Utility.rs`               | `URLSerializationHelper` for DTO URL fields                                                                                                       |
+| `Configuration/Source/Runtime/Home.rs`                  | Compile-time `Root` and `Source` paths                                                                                                            |
+| `Configuration/Source/Communication/Transport/`         | Transport contracts and message values                                                                                                            |
+| `Configuration/Source/Communication/Telemetry/`         | OTLP telemetry surface and gates                                                                                                                  |
+| `Configuration/Source/Domain/`                          | Agent, probe, profile, route-shell, lifecycle and Tauri-config policy tables                                                                      |
+| `Configuration/Source/EffectSmol.ts`                    | TypeScript `Async` result primitives                                                                                                              |
+| `Configuration/Source/Container.ts`                     | TypeScript service-token container                                                                                                                |
+| `Configuration/Source/PubSub.ts`                        | TypeScript event bus                                                                                                                              |
+| `Configuration/Source/Ref.ts`                           | TypeScript state cell                                                                                                                             |
+| `Configuration/Source/Result.ts`                        | TypeScript `Ok`/`Err` narrowing helpers                                                                                                           |
+| `Configuration/Source/Errors.ts`                        | TypeScript tagged error factories                                                                                                                 |
+| `Configuration/Source/Template.rs`                      | [Common][Common] 🧑🏻‍🏭's `C!` lexeme                                                                                                                 |
+| `Element/Maintain/Derive/Source/DTO/Manifest/Family.rs` | Typed DTO family inventory and generated outputs                                                                                                  |
+| `Configuration/Build.rs`                                | Build script: package version and build identity                                                                                                  |
+| `Source/prepublishOnly.sh`                              | Compiles `Configuration/Source` with [Rest][Rest] ⛱️'s `Compile` verb                                                                             |
+| `Source/RestBinary.sh`                                  | Resolves the [Rest][Rest] ⛱️ executable for the Element scripts                                                                                   |
+| `TypeScript/`                                           | Workers crypto and access helpers                                                                                                                 |
+| `Test/`                                                 | Rust test targets: Assembly, Boundary, IPCVocabulary, Surface, TransportManifest                                                                  |
+| `tests/`                                                | Vitest tests: AsyncAbort, Container, EffectSmol, Uint8ArrayFromObject                                                                             |
 
 ---
 

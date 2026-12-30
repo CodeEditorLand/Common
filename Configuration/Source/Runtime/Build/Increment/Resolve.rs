@@ -25,9 +25,7 @@ pub fn Fn(Env:&HashMap<String, String>) -> String {
 			match Production {
 				true => String::from("Unversioned"),
 
-				false => {
-					Hosted::Time::Now_Millis::Fn().to_string()
-				},
+				false => Hosted::Time::Now_Millis::Fn().to_string(),
 			}
 		},
 	};

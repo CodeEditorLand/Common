@@ -21,8 +21,8 @@
 //!   of `Store::Foundation::Vocabulary::Plane`; `Plane::AsStr` and `FromStr`
 //!   read the Store vocabulary constants so the spellings cannot drift.
 //! - `Vocabulary::ShapeSource::Enum` names where a shape is owned: `Rest`,
-//!   `Protocol`, `Common`, `Proto` or `None`; `ShapeRef::None()` builds the empty
-//!   shape.
+//!   `Protocol`, `Common`, `Proto` or `None`; `ShapeRef::None()` builds the
+//!   empty shape.
 //! - `MUST` round-trip every row through serde with the declared spellings
 //!   (mechanism: derives plus `Priority::Serde`).
 //! - The flat `Entry::*` names (`Entry`, `Channel`, `Kind`, `Direction`,

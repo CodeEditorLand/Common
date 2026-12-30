@@ -51,7 +51,9 @@ describe("diagnostic registry compact constants split", () => {
 
 		expect("DiagnosticEventRegistry" in RecordDiagnosticModule).toBe(false);
 
-		expect("DiagnosticMessageCatalog" in RecordDiagnosticModule).toBe(false);
+		expect("DiagnosticMessageCatalog" in RecordDiagnosticModule).toBe(
+			false,
+		);
 
 		expect("MessageCatalog" in RecordDiagnosticModule).toBe(false);
 	});
@@ -78,7 +80,8 @@ describe("diagnostic registry compact constants split", () => {
 		);
 
 		for (const Code of Codes) {
-			const Key = Code as keyof typeof DiagnosticConstants.DiagnosticEventSeverity;
+			const Key =
+				Code as keyof typeof DiagnosticConstants.DiagnosticEventSeverity;
 
 			const Entry = Registry[Code as keyof typeof Registry];
 

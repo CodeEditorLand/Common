@@ -244,9 +244,7 @@ describe("TransportPolicy", () => {
 	});
 
 	it("re-exports the compact scalar constants module from the policy projection", () => {
-		expect(PolicyLengthPrefixHeaderBytes).toBe(
-			LENGTH_PREFIX_HEADER_BYTES,
-		);
+		expect(PolicyLengthPrefixHeaderBytes).toBe(LENGTH_PREFIX_HEADER_BYTES);
 	});
 
 	it("re-exports the compact carrier policy module from the policy projection", () => {

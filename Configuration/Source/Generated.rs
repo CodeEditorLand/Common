@@ -4,8 +4,8 @@
 //!
 //! - `ProductIdentity`: product identity constants projected from
 //!   `Element/Sky/Public/product.json` by `Maintain Codegen Identity`; the
-//!   compact `ProductIdentity/Constants.ts` scalar module is re-exported by
-//!   the main TypeScript projection.
+//!   compact `ProductIdentity/Constants.ts` scalar module is re-exported by the
+//!   main TypeScript projection.
 //! - `Endpoint`: fixed-endpoint constants projected from
 //!   `Common::Endpoint::Table` by `Maintain Codegen Endpoint`; the compact
 //!   `Endpoint/Constants.ts` scalar module is re-exported by the main

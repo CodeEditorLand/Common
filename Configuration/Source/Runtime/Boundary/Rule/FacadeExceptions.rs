@@ -11,17 +11,8 @@ pub const Const:[(&str, &str); 10] = [
 	("Configuration/Source/Format/Rule/Blank.rs", "Style"),
 	("Configuration/Source/Format/Rule/Keys.rs", "Style"),
 	("Configuration/Source/Knowledge.rs", "Store"),
-	(
-		"Configuration/Source/RunTime/Execute/ReactorLanes/Capacity.rs",
-		"Hosted",
-	),
-	(
-		"Configuration/Source/RunTime/Execute/ReactorLanes/Handle.rs",
-		"Hosted",
-	),
-	(
-		"Configuration/Source/Validate/Check/Acronym_Naming.rs",
-		"Store",
-	),
+	("Configuration/Source/RunTime/Execute/ReactorLanes/Capacity.rs", "Hosted"),
+	("Configuration/Source/RunTime/Execute/ReactorLanes/Handle.rs", "Hosted"),
+	("Configuration/Source/Validate/Check/Acronym_Naming.rs", "Store"),
 	("FeatureCore/Source/Model.rs", "Common"),
 ];

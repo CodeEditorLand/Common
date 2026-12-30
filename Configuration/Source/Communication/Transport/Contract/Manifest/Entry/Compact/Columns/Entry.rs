@@ -77,4 +77,10 @@ pub struct Struct {
 }
 
 use crate::IPC::Channel::Priority;
-use super::super::super::Vocabulary::{Direction, Kind, Plane, ShapeSource, Wire};
+use super::super::super::Vocabulary::{
+	Direction,
+	Kind,
+	Plane,
+	ShapeSource,
+	Wire,
+};

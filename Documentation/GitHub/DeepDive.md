@@ -316,9 +316,9 @@ pub struct Struct {
 | `Terminal::ShellIntegration::DTO::TerminalShellType::Enum` | `Unknown`, `Bash`, `Fish`, `PowerShell`, `Zsh`                                                        | `#[repr(u8)]`                                                                                                                                                   |
 
 Maintain's typed `Derive::DTO::Manifest` family table
-(`Element/Maintain/Derive/Source/DTO/Manifest/Family.rs`) is the
-DTO family inventory. Each family names its source module and its generated
-outputs for [Sky][Sky] 🌌 and [Mountain][Mountain] ⛰️.
+(`Element/Maintain/Derive/Source/DTO/Manifest/Family.rs`) is the DTO family
+inventory. Each family names its source module and its generated outputs for
+[Sky][Sky] 🌌 and [Mountain][Mountain] ⛰️.
 
 ```mermaid
 graph LR
@@ -391,11 +391,11 @@ fabricated empty result.
 | `Transport::Time::Correlation` | UUID correlation ids                                                                                                                                                                                                                                   |
 
 [`Maintain`][Maintain] 💪🏻 derives manifest rows from [Rest][Rest] ⛱️ facts,
-[Common][Common] 🧑🏻‍🏭 IPC/SkyEvent registries and Domain Route tables, the
-derived protocol rows in `Target/Knowledge.redb`, and Maintain's ReverseRoutes,
-HandlerRegistry, EffectClaims and ChannelServer tables, and emits the tables; the
-manifest module owns the schema and static checks only. Concrete gRPC, IPC and
-WASM strategies live in [`Grove`][Grove] 🌳; the gRPC wire is the
+[Common][Common] 🧑🏻‍🏭 IPC/SkyEvent registries and Domain Route tables, the derived
+protocol rows in `Target/Knowledge.redb`, and Maintain's ReverseRoutes,
+HandlerRegistry, EffectClaims and ChannelServer tables, and emits the tables;
+the manifest module owns the schema and static checks only. Concrete gRPC, IPC
+and WASM strategies live in [`Grove`][Grove] 🌳; the gRPC wire is the
 [`Vine`][Vine] 🌿 protocol (loopback with a per-session token and optional TLS).
 
 ```mermaid
@@ -417,11 +417,11 @@ Telemetry is OTLP-only and development opt-in. `Allowed::OTLP::Fn()` returns
 `true` only when `cfg!(debug_assertions)` is true and both `Capture` and `Emit`
 are true; release builds emit nothing.
 
-The authored schema in `Communication/Telemetry/Schema.rs` owns the closed
-event table. Wire event ids, OTel names and 1DS names are frozen external
-identifiers preserved verbatim (`lifecycle:config:initialize`,
-`mountain:exthost:request`); generated Rust/TS variant names use canonical full
-words (`LifecycleConfigurationInitialize`, `MountainExtensionHostRequest`).
+The authored schema in `Communication/Telemetry/Schema.rs` owns the closed event
+table. Wire event ids, OTel names and 1DS names are frozen external identifiers
+preserved verbatim (`lifecycle:config:initialize`, `mountain:exthost:request`);
+generated Rust/TS variant names use canonical full words
+(`LifecycleConfigurationInitialize`, `MountainExtensionHostRequest`).
 
 ```mermaid
 graph LR
