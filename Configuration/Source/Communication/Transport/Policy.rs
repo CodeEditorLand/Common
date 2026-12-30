@@ -30,12 +30,20 @@
 //!   The Rust projection packs `CHANNEL_POLICIES` through a shared channel-wire
 //!   array, one const `Build_Channels` builder and a sorted `u16` index for
 //!   `ResolveChannel`; the TypeScript projection emits the same wire array and
-//!   sorted index and maps the policy rows from it.
+//!   sorted index and maps the policy rows from it. The Rust carrier,
+//!   envelope-field and coalescing tables use packed `u16`/`u32` columns, one
+//!   shared `STRINGS` pool over the envelope field/type and coalescing channel
+//!   names, `Text` and const `Build_Carriers` / `Build_Envelope_Fields` /
+//!   `Build_Coalescing` builders; the TypeScript
+//!   carrier, envelope-field and coalescing tables emit positional column
+//!   tuples and map them to the exported row arrays; `ResolveField` and
+//!   `ResolveCoalescing` binary-search their sorted index arrays.
 //!
 //! ## Limits
 //!
-//! - Pure `std` only: no I/O, no clock, no serialization crate; the build
-//!   script owns reading the channel registry and writing the projections.
+//! - Pure rendering only: no I/O, no clock, no serialization crate; string
+//!   literals escape through `Hosted::Escape::Rust::Fn`, and the build script
+//!   owns reading the channel registry and writing the projections.
 //! - A policy row declares the contract; carrier adapters still own the I/O
 //!   loop, and `MessagePort`/`Stdio` framing remains upstream VS Code's opaque
 //!   byte protocol.
@@ -1528,9 +1536,45 @@ fn Sorted_Wire_Order(Wires:&[String]) -> Vec<usize> {
 	Order
 }
 
-/// Escape one static string for a Rust or TypeScript string literal.
-fn Escape(Text:&str) -> String {
-	Text.replace('\\', "\\\\").replace('"', "\\\"")
+/// Intern one authored static string into the shared Rust projection pool.
+fn Pool_Index(Pool:&mut Vec<&'static str>, Value:&'static str) -> u16 {
+	if let Some(Index) = Pool.iter().position(|Each| *Each == Value) {
+		return Index as u16;
+	}
+
+	Pool.push(Value);
+
+	(Pool.len() - 1) as u16
+}
+
+/// Append one packed Rust numeric column, sixteen values per line.
+fn Push_Rust_Column<T: std::fmt::Display>(
+	Out:&mut String,
+	Name:&str,
+	Type:&str,
+	Values:&[T],
+) {
+	Out.push_str("const ");
+	Out.push_str(Name);
+	Out.push_str(":&[");
+	Out.push_str(Type);
+	Out.push_str("] = &[\n");
+
+	for Chunk in Values.chunks(16) {
+		Out.push('\t');
+
+		for (Position, Value) in Chunk.iter().enumerate() {
+			if Position > 0 {
+				Out.push_str(", ");
+			}
+
+			let _ = write!(Out, "{Value}");
+		}
+
+		Out.push_str(",\n");
+	}
+
+	Out.push_str("];\n\n");
 }
 
 /// Append one generated Rust enum with `All` and `As_Str`.
@@ -1590,7 +1634,7 @@ fn Push_Rust_Enum(Out:&mut String, Name:&str, Variants:&[(&str, &str)]) {
 
 		Out.push_str(" => \"");
 
-		Out.push_str(&Escape(Text));
+		Out.push_str(&Hosted::Escape::Rust::Fn(Text));
 
 		Out.push_str("\",\n\n");
 	}
@@ -1613,7 +1657,7 @@ fn Push_TypeScript_Enum(Out:&mut String, Name:&str, Variants:&[(&str, &str)]) {
 
 		Out.push_str(": \"");
 
-		Out.push_str(&Escape(Text));
+		Out.push_str(&Hosted::Escape::Rust::Fn(Text));
 
 		Out.push_str("\",\n\n");
 	}
@@ -1778,77 +1822,135 @@ pub fn Render_Rust(Wires:&[String]) -> String {
 
 	Out.push_str("/// One carrier's policy row.\n#[derive(Clone, Copy, Debug, PartialEq, Eq)]\npub struct CarrierPolicy {\n\t/// The carrier.\n\tpub Carrier:Carrier,\n\n\t/// How the carrier frames messages.\n\tpub Framing:Framing,\n\n\t/// Which envelope schema the carrier carries.\n\tpub Envelope:EnvelopeKind,\n\n\t/// How responses are correlated.\n\tpub Correlation:Correlation,\n\n\t/// How in-flight work is cancelled.\n\tpub Cancellation:Cancellation,\n\n\t/// What error payload the carrier returns.\n\tpub ErrorShape:ErrorShape,\n\n\t/// What a slow consumer sees.\n\tpub Backpressure:Backpressure,\n\n\t/// Backpressure capacity; zero only for `None`.\n\tpub Capacity:u32,\n\n\t/// How repeated notifications may be folded.\n\tpub Coalescing:Coalescing,\n}\n\n");
 
-	Out.push_str("/// Every carrier policy row in `Carrier::All` order.\npub const CARRIER_POLICIES:&[CarrierPolicy] = &[\n");
+	let mut Carrier_Carrier:Vec<u16> = Vec::with_capacity(CARRIER_POLICIES.len());
+	let mut Carrier_Framing:Vec<u16> = Vec::with_capacity(CARRIER_POLICIES.len());
+	let mut Carrier_Envelope:Vec<u16> = Vec::with_capacity(CARRIER_POLICIES.len());
+	let mut Carrier_Correlation:Vec<u16> = Vec::with_capacity(CARRIER_POLICIES.len());
+	let mut Carrier_Cancellation:Vec<u16> = Vec::with_capacity(CARRIER_POLICIES.len());
+	let mut Carrier_Error_Shape:Vec<u16> = Vec::with_capacity(CARRIER_POLICIES.len());
+	let mut Carrier_Backpressure:Vec<u16> = Vec::with_capacity(CARRIER_POLICIES.len());
+	let mut Carrier_Capacity:Vec<u32> = Vec::with_capacity(CARRIER_POLICIES.len());
+	let mut Carrier_Coalescing:Vec<u16> = Vec::with_capacity(CARRIER_POLICIES.len());
 
 	for Row in CARRIER_POLICIES {
-		Out.push_str("\tCarrierPolicy {\n\t\tCarrier:Carrier::");
+		Carrier_Carrier.push(Row.Carrier as u16);
 
-		Out.push_str(&Carrier_Identifier(Row.Carrier));
+		Carrier_Framing.push(Row.Framing as u16);
 
-		Out.push_str(",\n\n\t\tFraming:Framing::");
+		Carrier_Envelope.push(Row.Envelope as u16);
 
-		Out.push_str(&Framing_Identifier(Row.Framing));
+		Carrier_Correlation.push(Row.Correlation as u16);
 
-		Out.push_str(",\n\n\t\tEnvelope:EnvelopeKind::");
+		Carrier_Cancellation.push(Row.Cancellation as u16);
 
-		Out.push_str(&Envelope_Identifier(Row.Envelope));
+		Carrier_Error_Shape.push(Row.ErrorShape as u16);
 
-		Out.push_str(",\n\n\t\tCorrelation:Correlation::");
+		Carrier_Backpressure.push(Row.Backpressure as u16);
 
-		Out.push_str(&Correlation_Identifier(Row.Correlation));
+		Carrier_Capacity.push(Row.Capacity);
 
-		Out.push_str(",\n\n\t\tCancellation:Cancellation::");
-
-		Out.push_str(&Cancellation_Identifier(Row.Cancellation));
-
-		Out.push_str(",\n\n\t\tErrorShape:ErrorShape::");
-
-		Out.push_str(&ErrorShape_Identifier(Row.ErrorShape));
-
-		Out.push_str(",\n\n\t\tBackpressure:Backpressure::");
-
-		Out.push_str(&Backpressure_Identifier(Row.Backpressure));
-
-		Out.push_str(",\n\n\t\tCapacity:");
-
-		Out.push_str(&Row.Capacity.to_string());
-
-		Out.push_str(",\n\n\t\tCoalescing:Coalescing::");
-
-		Out.push_str(&Coalescing_Identifier(Row.Coalescing));
-
-		Out.push_str(",\n\t},\n\n");
+		Carrier_Coalescing.push(Row.Coalescing as u16);
 	}
 
-	Out.push_str("];\n\n/// Resolve one carrier's policy row.\npub fn ResolveCarrier(Value:Carrier) -> &'static CarrierPolicy {\n\t&CARRIER_POLICIES[Value as usize]\n}\n\n");
+	Push_Rust_Column(&mut Out, "CARRIER_CARRIER", "u16", &Carrier_Carrier);
+
+	Push_Rust_Column(&mut Out, "CARRIER_FRAMING", "u16", &Carrier_Framing);
+
+	Push_Rust_Column(&mut Out, "CARRIER_ENVELOPE", "u16", &Carrier_Envelope);
+
+	Push_Rust_Column(&mut Out, "CARRIER_CORRELATION", "u16", &Carrier_Correlation);
+
+	Push_Rust_Column(&mut Out, "CARRIER_CANCELLATION", "u16", &Carrier_Cancellation);
+
+	Push_Rust_Column(&mut Out, "CARRIER_ERROR_SHAPE", "u16", &Carrier_Error_Shape);
+
+	Push_Rust_Column(&mut Out, "CARRIER_BACKPRESSURE", "u16", &Carrier_Backpressure);
+
+	Push_Rust_Column(&mut Out, "CARRIER_CAPACITY", "u32", &Carrier_Capacity);
+
+	Push_Rust_Column(&mut Out, "CARRIER_COALESCING", "u16", &Carrier_Coalescing);
+
+	Out.push_str(
+		&"const fn Build_Carriers() -> [CarrierPolicy; COUNT] {\n\tlet mut Rows:[CarrierPolicy; COUNT] = [CarrierPolicy {\n\t\tCarrier:Carrier::gRPC,\n\t\tFraming:Framing::gRPCLengthPrefixed,\n\t\tEnvelope:EnvelopeKind::Vine,\n\t\tCorrelation:Correlation::RequestIdentifier,\n\t\tCancellation:Cancellation::gRPCCancel,\n\t\tErrorShape:ErrorShape::RPCError,\n\t\tBackpressure:Backpressure::Bounded,\n\t\tCapacity:0,\n\t\tCoalescing:Coalescing::None,\n\t}; COUNT];\n\n\tlet mut Index = 0usize;\n\n\twhile Index < COUNT {\n\t\tRows[Index] = CarrierPolicy {\n\t\t\tCarrier:Carrier::All[CARRIER_CARRIER[Index] as usize],\n\t\t\tFraming:Framing::All[CARRIER_FRAMING[Index] as usize],\n\t\t\tEnvelope:EnvelopeKind::All[CARRIER_ENVELOPE[Index] as usize],\n\t\t\tCorrelation:Correlation::All[CARRIER_CORRELATION[Index] as usize],\n\t\t\tCancellation:Cancellation::All[CARRIER_CANCELLATION[Index] as usize],\n\t\t\tErrorShape:ErrorShape::All[CARRIER_ERROR_SHAPE[Index] as usize],\n\t\t\tBackpressure:Backpressure::All[CARRIER_BACKPRESSURE[Index] as usize],\n\t\t\tCapacity:CARRIER_CAPACITY[Index],\n\t\t\tCoalescing:Coalescing::All[CARRIER_COALESCING[Index] as usize],\n\t\t};\n\n\t\tIndex += 1;\n\t}\n\n\tRows\n}\n\n"
+			.replace("COUNT", &CARRIER_POLICIES.len().to_string()),
+	);
+
+	Out.push_str("/// Every carrier policy row in `Carrier::All` order.\npub const CARRIER_POLICIES:&[CarrierPolicy] = &Build_Carriers();\n\n/// Resolve one carrier's policy row.\npub fn ResolveCarrier(Value:Carrier) -> &'static CarrierPolicy {\n\t&CARRIER_POLICIES[Value as usize]\n}\n\n");
 
 	Out.push_str("/// One envelope field row.\n#[derive(Clone, Copy, Debug, PartialEq, Eq)]\npub struct EnvelopeField {\n\t/// The carrier whose envelope declares the field.\n\tpub Carrier:Carrier,\n\n\t/// The semantic role of the field.\n\tpub Role:FieldRole,\n\n\t/// The wire field name.\n\tpub Field:&'static str,\n\n\t/// The wire value type.\n\tpub Type:&'static str,\n\n\t/// Whether the field may be absent.\n\tpub Optional:bool,\n}\n\n");
 
-	Out.push_str("/// Every envelope field row in carrier then role order.\npub const ENVELOPE_FIELDS:&[EnvelopeField] = &[\n");
+	let mut Pool:Vec<&'static str> = Vec::new();
+	let mut Envelope_Carrier:Vec<u16> = Vec::with_capacity(ENVELOPE_FIELDS.len());
+	let mut Envelope_Role:Vec<u16> = Vec::with_capacity(ENVELOPE_FIELDS.len());
+	let mut Envelope_Field:Vec<u16> = Vec::with_capacity(ENVELOPE_FIELDS.len());
+	let mut Envelope_Type:Vec<u16> = Vec::with_capacity(ENVELOPE_FIELDS.len());
+	let mut Envelope_Optional:Vec<u16> = Vec::with_capacity(ENVELOPE_FIELDS.len());
 
 	for Row in ENVELOPE_FIELDS {
-		Out.push_str("\tEnvelopeField {\n\t\tCarrier:Carrier::");
+		Envelope_Carrier.push(Row.Carrier as u16);
 
-		Out.push_str(&Carrier_Identifier(Row.Carrier));
+		Envelope_Role.push(Row.Role as u16);
 
-		Out.push_str(",\n\n\t\tRole:FieldRole::");
-
-		Out.push_str(&FieldRole_Identifier(Row.Role));
-
-		Out.push_str(",\n\n\t\tField:\"");
-
-		Out.push_str(&Escape(Row.Field));
-
-		Out.push_str("\",\n\n\t\tType:\"");
-
-		Out.push_str(&Escape(Row.Type));
-
-		Out.push_str("\",\n\n\t\tOptional:");
-
-		Out.push_str(if Row.Optional { "true" } else { "false" });
-
-		Out.push_str(",\n\t},\n\n");
+		Envelope_Optional.push(if Row.Optional { 1 } else { 0 });
 	}
+
+	for Row in ENVELOPE_FIELDS {
+		Envelope_Field.push(Pool_Index(&mut Pool, Row.Field));
+	}
+
+	for Row in ENVELOPE_FIELDS {
+		Envelope_Type.push(Pool_Index(&mut Pool, Row.Type));
+	}
+
+	let mut Coalescing_Channel:Vec<u16> = Vec::with_capacity(COALESCING_POLICIES.len());
+	let mut Coalescing_Mode:Vec<u16> = Vec::with_capacity(COALESCING_POLICIES.len());
+	let mut Coalescing_Capacity:Vec<u32> = Vec::with_capacity(COALESCING_POLICIES.len());
+	let mut Coalescing_Window:Vec<u32> = Vec::with_capacity(COALESCING_POLICIES.len());
+	let mut Coalescing_Max_Items:Vec<u32> = Vec::with_capacity(COALESCING_POLICIES.len());
+	let mut Coalescing_Max_Bytes:Vec<u32> = Vec::with_capacity(COALESCING_POLICIES.len());
+
+	for Row in COALESCING_POLICIES {
+		Coalescing_Channel.push(Pool_Index(&mut Pool, Row.Channel));
+
+		Coalescing_Mode.push(Row.Mode as u16);
+
+		Coalescing_Capacity.push(Row.Capacity);
+
+		Coalescing_Window.push(Row.WindowMilliseconds);
+
+		Coalescing_Max_Items.push(Row.MaxItems);
+
+		Coalescing_Max_Bytes.push(Row.MaxBytes);
+	}
+
+	Out.push_str("/// Shared transport-policy string pool for envelope field/type and coalescing channel names.\nconst STRINGS:&[&'static str] = &[\n");
+
+	for Value in &Pool {
+		Out.push_str("\t\"");
+
+		Out.push_str(&Hosted::Escape::Rust::Fn(Value));
+
+		Out.push_str("\",\n");
+	}
+
+	Out.push_str("];\n\nconst fn Text(Pool:&[&'static str], Column:&[u16], Index:usize) -> &'static str {\n\tPool[Column[Index] as usize]\n}\n\n");
+
+	Push_Rust_Column(&mut Out, "ENVELOPE_CARRIER", "u16", &Envelope_Carrier);
+
+	Push_Rust_Column(&mut Out, "ENVELOPE_ROLE", "u16", &Envelope_Role);
+
+	Push_Rust_Column(&mut Out, "ENVELOPE_FIELD", "u16", &Envelope_Field);
+
+	Push_Rust_Column(&mut Out, "ENVELOPE_TYPE", "u16", &Envelope_Type);
+
+	Push_Rust_Column(&mut Out, "ENVELOPE_OPTIONAL", "u16", &Envelope_Optional);
+
+	Out.push_str(
+		&"const fn Build_Envelope_Fields() -> [EnvelopeField; COUNT] {\n\tlet mut Rows:[EnvelopeField; COUNT] = [EnvelopeField {\n\t\tCarrier:Carrier::gRPC,\n\t\tRole:FieldRole::Correlation,\n\t\tField:\"\",\n\t\tType:\"\",\n\t\tOptional:false,\n\t}; COUNT];\n\n\tlet mut Index = 0usize;\n\n\twhile Index < COUNT {\n\t\tRows[Index] = EnvelopeField {\n\t\t\tCarrier:Carrier::All[ENVELOPE_CARRIER[Index] as usize],\n\t\t\tRole:FieldRole::All[ENVELOPE_ROLE[Index] as usize],\n\t\t\tField:Text(STRINGS, ENVELOPE_FIELD, Index),\n\t\t\tType:Text(STRINGS, ENVELOPE_TYPE, Index),\n\t\t\tOptional:ENVELOPE_OPTIONAL[Index] != 0,\n\t\t};\n\n\t\tIndex += 1;\n\t}\n\n\tRows\n}\n\n"
+			.replace("COUNT", &ENVELOPE_FIELDS.len().to_string()),
+	);
+
+	Out.push_str("/// Every envelope field row in carrier then role order.\npub const ENVELOPE_FIELDS:&[EnvelopeField] = &Build_Envelope_Fields();\n\n");
 
 	let mut Envelope_Order:Vec<u16> = (0..ENVELOPE_FIELDS.len() as u16).collect();
 
@@ -1859,7 +1961,7 @@ pub fn Render_Rust(Wires:&[String]) -> String {
 		)
 	});
 
-	Out.push_str("];\n\n/// Envelope field indices sorted by carrier then role for binary-search lookup.\nconst ENVELOPE_ORDER:&[u16] = &[\n");
+	Out.push_str("/// Envelope field indices sorted by carrier then role for binary-search lookup.\nconst ENVELOPE_ORDER:&[u16] = &[\n");
 
 	for Index in &Envelope_Order {
 		let _ = writeln!(Out, "\t{Index},");
@@ -1869,35 +1971,24 @@ pub fn Render_Rust(Wires:&[String]) -> String {
 
 	Out.push_str("/// One coalescable channel policy row.\n#[derive(Clone, Copy, Debug, PartialEq, Eq)]\npub struct CoalescingPolicy {\n\t/// The renderer event channel.\n\tpub Channel:&'static str,\n\n\t/// The merge mode.\n\tpub Mode:Coalescing,\n\n\t/// Maximum pending envelopes before the caller emits inline.\n\tpub Capacity:u32,\n\n\t/// Maximum delay from the first buffered event to its flush.\n\tpub WindowMilliseconds:u32,\n\n\t/// Maximum envelopes folded into one flush pass.\n\tpub MaxItems:u32,\n\n\t/// Maximum estimated payload bytes folded into one flush pass.\n\tpub MaxBytes:u32,\n}\n\n");
 
-	Out.push_str("/// Every coalescable renderer channel row.\npub const COALESCING_POLICIES:&[CoalescingPolicy] = &[\n");
+	Push_Rust_Column(&mut Out, "COALESCING_CHANNEL", "u16", &Coalescing_Channel);
 
-	for Row in COALESCING_POLICIES {
-		Out.push_str("\tCoalescingPolicy {\n\t\tChannel:\"");
+	Push_Rust_Column(&mut Out, "COALESCING_MODE", "u16", &Coalescing_Mode);
 
-		Out.push_str(&Escape(Row.Channel));
+	Push_Rust_Column(&mut Out, "COALESCING_CAPACITY", "u32", &Coalescing_Capacity);
 
-		Out.push_str("\",\n\n\t\tMode:Coalescing::");
+	Push_Rust_Column(&mut Out, "COALESCING_WINDOW_MILLISECONDS", "u32", &Coalescing_Window);
 
-		Out.push_str(&Coalescing_Identifier(Row.Mode));
+	Push_Rust_Column(&mut Out, "COALESCING_MAX_ITEMS", "u32", &Coalescing_Max_Items);
 
-		Out.push_str(",\n\n\t\tCapacity:");
+	Push_Rust_Column(&mut Out, "COALESCING_MAX_BYTES", "u32", &Coalescing_Max_Bytes);
 
-		Out.push_str(&Row.Capacity.to_string());
+	Out.push_str(
+		&"const fn Build_Coalescing() -> [CoalescingPolicy; COUNT] {\n\tlet mut Rows:[CoalescingPolicy; COUNT] = [CoalescingPolicy {\n\t\tChannel:\"\",\n\t\tMode:Coalescing::MergeByKey,\n\t\tCapacity:0,\n\t\tWindowMilliseconds:0,\n\t\tMaxItems:0,\n\t\tMaxBytes:0,\n\t}; COUNT];\n\n\tlet mut Index = 0usize;\n\n\twhile Index < COUNT {\n\t\tRows[Index] = CoalescingPolicy {\n\t\t\tChannel:Text(STRINGS, COALESCING_CHANNEL, Index),\n\t\t\tMode:Coalescing::All[COALESCING_MODE[Index] as usize],\n\t\t\tCapacity:COALESCING_CAPACITY[Index],\n\t\t\tWindowMilliseconds:COALESCING_WINDOW_MILLISECONDS[Index],\n\t\t\tMaxItems:COALESCING_MAX_ITEMS[Index],\n\t\t\tMaxBytes:COALESCING_MAX_BYTES[Index],\n\t\t};\n\n\t\tIndex += 1;\n\t}\n\n\tRows\n}\n\n"
+			.replace("COUNT", &COALESCING_POLICIES.len().to_string()),
+	);
 
-		Out.push_str(",\n\n\t\tWindowMilliseconds:");
-
-		Out.push_str(&Row.WindowMilliseconds.to_string());
-
-		Out.push_str(",\n\n\t\tMaxItems:");
-
-		Out.push_str(&Row.MaxItems.to_string());
-
-		Out.push_str(",\n\n\t\tMaxBytes:");
-
-		Out.push_str(&Row.MaxBytes.to_string());
-
-		Out.push_str(",\n\t},\n\n");
-	}
+	Out.push_str("/// Every coalescable renderer channel row.\npub const COALESCING_POLICIES:&[CoalescingPolicy] = &Build_Coalescing();\n\n");
 
 	let mut Coalescing_Order:Vec<u16> = (0..COALESCING_POLICIES.len() as u16).collect();
 
@@ -1907,7 +1998,7 @@ pub fn Render_Rust(Wires:&[String]) -> String {
 			.cmp(COALESCING_POLICIES[*Right as usize].Channel)
 	});
 
-	Out.push_str("];\n\n/// Coalescing policy indices sorted by channel for binary-search lookup.\nconst COALESCING_ORDER:&[u16] = &[\n");
+	Out.push_str("/// Coalescing policy indices sorted by channel for binary-search lookup.\nconst COALESCING_ORDER:&[u16] = &[\n");
 
 	for Index in &Coalescing_Order {
 		let _ = writeln!(Out, "\t{Index},");
@@ -1922,7 +2013,7 @@ pub fn Render_Rust(Wires:&[String]) -> String {
 	for Wire in Wires {
 		Out.push_str("\t\"");
 
-		Out.push_str(&Escape(Wire));
+		Out.push_str(&Hosted::Escape::Rust::Fn(Wire));
 
 		Out.push_str("\",\n");
 	}
@@ -2045,7 +2136,8 @@ pub fn Render_Rust(Wires:&[String]) -> String {
 /// policy module.
 ///
 /// This compact module carries the enums, the `CARRIER_POLICIES`,
-/// `ENVELOPE_FIELDS` and `COALESCING_POLICIES` rows and their resolvers; the
+/// `ENVELOPE_FIELDS` and `COALESCING_POLICIES` rows as positional column
+/// tuples decoded into the exported row arrays, and their resolvers; the
 /// main `TransportPolicy.ts` projection re-exports it, while
 /// `CHANNEL_POLICIES` stays in the main projection because it is projected
 /// from the Common IPC channel registry.
@@ -2191,81 +2283,45 @@ pub fn Render_TypeScript_Policy() -> String {
 
 	Out.push_str("export interface CarrierPolicy {\n\treadonly Carrier: Carrier;\n\n\treadonly Framing: Framing;\n\n\treadonly Envelope: EnvelopeKind;\n\n\treadonly Correlation: Correlation;\n\n\treadonly Cancellation: Cancellation;\n\n\treadonly ErrorShape: ErrorShape;\n\n\treadonly Backpressure: Backpressure;\n\n\treadonly Capacity: number;\n\n\treadonly Coalescing: Coalescing;\n}\n\n");
 
-	Out.push_str(
-		"export const CARRIER_POLICIES: readonly CarrierPolicy[] = [\n",
-	);
+	Out.push_str("const CarrierPolicyColumns: readonly (readonly [Carrier, Framing, EnvelopeKind, Correlation, Cancellation, ErrorShape, Backpressure, number, Coalescing])[] = [\n");
 
 	for Row in CARRIER_POLICIES {
-		Out.push_str("\t{ Carrier: Carrier.");
-
-		Out.push_str(&Carrier_Identifier(Row.Carrier));
-
-		Out.push_str(", Framing: Framing.");
-
-		Out.push_str(&Framing_Identifier(Row.Framing));
-
-		Out.push_str(", Envelope: EnvelopeKind.");
-
-		Out.push_str(&Envelope_Identifier(Row.Envelope));
-
-		Out.push_str(", Correlation: Correlation.");
-
-		Out.push_str(&Correlation_Identifier(Row.Correlation));
-
-		Out.push_str(", Cancellation: Cancellation.");
-
-		Out.push_str(&Cancellation_Identifier(Row.Cancellation));
-
-		Out.push_str(", ErrorShape: ErrorShape.");
-
-		Out.push_str(&ErrorShape_Identifier(Row.ErrorShape));
-
-		Out.push_str(", Backpressure: Backpressure.");
-
-		Out.push_str(&Backpressure_Identifier(Row.Backpressure));
-
-		Out.push_str(", Capacity: ");
-
-		Out.push_str(&Row.Capacity.to_string());
-
-		Out.push_str(", Coalescing: Coalescing.");
-
-		Out.push_str(&Coalescing_Identifier(Row.Coalescing));
-
-		Out.push_str(" },\n");
+		let _ = write!(
+			Out,
+			"\t[\"{}\", \"{}\", \"{}\", \"{}\", \"{}\", \"{}\", \"{}\", {}, \"{}\"],\n",
+			Hosted::Escape::Rust::Fn(Row.Carrier.As_Str()),
+			Hosted::Escape::Rust::Fn(Row.Framing.As_Str()),
+			Hosted::Escape::Rust::Fn(Row.Envelope.As_Str()),
+			Hosted::Escape::Rust::Fn(Row.Correlation.As_Str()),
+			Hosted::Escape::Rust::Fn(Row.Cancellation.As_Str()),
+			Hosted::Escape::Rust::Fn(Row.ErrorShape.As_Str()),
+			Hosted::Escape::Rust::Fn(Row.Backpressure.As_Str()),
+			Row.Capacity,
+			Hosted::Escape::Rust::Fn(Row.Coalescing.As_Str()),
+		);
 	}
 
-	Out.push_str("];\n\nexport const ResolveCarrier = (Value: Carrier): CarrierPolicy => CARRIER_POLICIES.find((Row) => Row.Carrier === Value) ?? CARRIER_POLICIES[0]!;\n\n");
+	Out.push_str("];\n\nexport const CARRIER_POLICIES: readonly CarrierPolicy[] = CarrierPolicyColumns.map(([CarrierValue, FramingValue, EnvelopeValue, CorrelationValue, CancellationValue, ErrorShapeValue, BackpressureValue, Capacity, CoalescingValue]) => ({ Carrier: CarrierValue, Framing: FramingValue, Envelope: EnvelopeValue, Correlation: CorrelationValue, Cancellation: CancellationValue, ErrorShape: ErrorShapeValue, Backpressure: BackpressureValue, Capacity, Coalescing: CoalescingValue }));\n\n");
+
+	Out.push_str("export const ResolveCarrier = (Value: Carrier): CarrierPolicy => CARRIER_POLICIES.find((Row) => Row.Carrier === Value) ?? CARRIER_POLICIES[0]!;\n\n");
 
 	Out.push_str("export interface EnvelopeField {\n\treadonly Carrier: Carrier;\n\n\treadonly Role: FieldRole;\n\n\treadonly Field: string;\n\n\treadonly Type: string;\n\n\treadonly Optional: boolean;\n}\n\n");
 
-	Out.push_str(
-		"export const ENVELOPE_FIELDS: readonly EnvelopeField[] = [\n",
-	);
+	Out.push_str("const EnvelopeFieldColumns: readonly (readonly [Carrier, FieldRole, string, string, number])[] = [\n");
 
 	for Row in ENVELOPE_FIELDS {
-		Out.push_str("\t{ Carrier: Carrier.");
-
-		Out.push_str(&Carrier_Identifier(Row.Carrier));
-
-		Out.push_str(", Role: FieldRole.");
-
-		Out.push_str(&FieldRole_Identifier(Row.Role));
-
-		Out.push_str(", Field: \"");
-
-		Out.push_str(&Escape(Row.Field));
-
-		Out.push_str("\", Type: \"");
-
-		Out.push_str(&Escape(Row.Type));
-
-		Out.push_str("\", Optional: ");
-
-		Out.push_str(if Row.Optional { "true" } else { "false" });
-
-		Out.push_str(" },\n");
+		let _ = write!(
+			Out,
+			"\t[\"{}\", \"{}\", \"{}\", \"{}\", {}],\n",
+			Hosted::Escape::Rust::Fn(Row.Carrier.As_Str()),
+			Hosted::Escape::Rust::Fn(Row.Role.As_Str()),
+			Hosted::Escape::Rust::Fn(Row.Field),
+			Hosted::Escape::Rust::Fn(Row.Type),
+			if Row.Optional { 1 } else { 0 },
+		);
 	}
+
+	Out.push_str("];\n\nexport const ENVELOPE_FIELDS: readonly EnvelopeField[] = EnvelopeFieldColumns.map(([CarrierValue, RoleValue, FieldValue, TypeValue, OptionalValue]) => ({ Carrier: CarrierValue, Role: RoleValue, Field: FieldValue, Type: TypeValue, Optional: OptionalValue === 1 }));\n\n");
 
 	let mut Envelope_Order:Vec<usize> = (0..ENVELOPE_FIELDS.len()).collect();
 
@@ -2280,47 +2336,36 @@ pub fn Render_TypeScript_Policy() -> String {
 			))
 	});
 
-	Out.push_str("];\n\nconst EnvelopeOrder: readonly number[] = [\n");
+	Out.push_str("const EnvelopeOrder: readonly number[] = [");
 
-	for Index in &Envelope_Order {
-		let _ = writeln!(Out, "\t{Index},");
+	for (Position, Index) in Envelope_Order.iter().enumerate() {
+		if Position > 0 {
+			Out.push_str(", ");
+		}
+
+		let _ = write!(Out, "{Index}");
 	}
 
 	Out.push_str("];\n\nexport const ResolveField = (CarrierValue: Carrier, RoleValue: FieldRole): EnvelopeField | undefined => {\n\tlet Low = 0;\n\tlet High = EnvelopeOrder.length - 1;\n\twhile (Low <= High) {\n\t\tconst Middle = (Low + High) >>> 1;\n\t\tconst Row = ENVELOPE_FIELDS[EnvelopeOrder[Middle]!]!;\n\t\tif (Row.Carrier === CarrierValue && Row.Role === RoleValue) return Row;\n\t\tif (Row.Carrier < CarrierValue || (Row.Carrier === CarrierValue && Row.Role < RoleValue)) Low = Middle + 1;\n\t\telse High = Middle - 1;\n\t}\n\treturn undefined;\n};\n\n");
 
 	Out.push_str("export interface CoalescingPolicy {\n\treadonly Channel: string;\n\n\treadonly Mode: Coalescing;\n\n\treadonly Capacity: number;\n\n\treadonly WindowMilliseconds: number;\n\n\treadonly MaxItems: number;\n\n\treadonly MaxBytes: number;\n}\n\n");
 
-	Out.push_str(
-		"export const COALESCING_POLICIES: readonly CoalescingPolicy[] = [\n",
-	);
+	Out.push_str("const CoalescingPolicyColumns: readonly (readonly [string, Coalescing, number, number, number, number])[] = [\n");
 
 	for Row in COALESCING_POLICIES {
-		Out.push_str("\t{ Channel: \"");
-
-		Out.push_str(&Escape(Row.Channel));
-
-		Out.push_str("\", Mode: Coalescing.");
-
-		Out.push_str(&Coalescing_Identifier(Row.Mode));
-
-		Out.push_str(", Capacity: ");
-
-		Out.push_str(&Row.Capacity.to_string());
-
-		Out.push_str(", WindowMilliseconds: ");
-
-		Out.push_str(&Row.WindowMilliseconds.to_string());
-
-		Out.push_str(", MaxItems: ");
-
-		Out.push_str(&Row.MaxItems.to_string());
-
-		Out.push_str(", MaxBytes: ");
-
-		Out.push_str(&Row.MaxBytes.to_string());
-
-		Out.push_str(" },\n");
+		let _ = write!(
+			Out,
+			"\t[\"{}\", \"{}\", {}, {}, {}, {}],\n",
+			Hosted::Escape::Rust::Fn(Row.Channel),
+			Hosted::Escape::Rust::Fn(Row.Mode.As_Str()),
+			Row.Capacity,
+			Row.WindowMilliseconds,
+			Row.MaxItems,
+			Row.MaxBytes,
+		);
 	}
+
+	Out.push_str("];\n\nexport const COALESCING_POLICIES: readonly CoalescingPolicy[] = CoalescingPolicyColumns.map(([Channel, ModeValue, Capacity, WindowMilliseconds, MaxItems, MaxBytes]) => ({ Channel, Mode: ModeValue, Capacity, WindowMilliseconds, MaxItems, MaxBytes }));\n\n");
 
 	let mut Coalescing_Order:Vec<usize> = (0..COALESCING_POLICIES.len()).collect();
 
@@ -2330,10 +2375,14 @@ pub fn Render_TypeScript_Policy() -> String {
 			.cmp(COALESCING_POLICIES[*Right].Channel)
 	});
 
-	Out.push_str("];\n\nconst CoalescingOrder: readonly number[] = [\n");
+	Out.push_str("const CoalescingOrder: readonly number[] = [");
 
-	for Index in &Coalescing_Order {
-		let _ = writeln!(Out, "\t{Index},");
+	for (Position, Index) in Coalescing_Order.iter().enumerate() {
+		if Position > 0 {
+			Out.push_str(", ");
+		}
+
+		let _ = write!(Out, "{Index}");
 	}
 
 	Out.push_str("];\n\nexport const ResolveCoalescing = (Channel: string): CoalescingPolicy | undefined => {\n\tlet Low = 0;\n\tlet High = CoalescingOrder.length - 1;\n\twhile (Low <= High) {\n\t\tconst Middle = (Low + High) >>> 1;\n\t\tconst Row = COALESCING_POLICIES[CoalescingOrder[Middle]!]!;\n\t\tif (Row.Channel === Channel) return Row;\n\t\tif (Row.Channel < Channel) Low = Middle + 1;\n\t\telse High = Middle - 1;\n\t}\n\treturn undefined;\n};\n\n");
@@ -2361,7 +2410,7 @@ pub fn Render_TypeScript(Wires:&[String]) -> String {
 	for Wire in Wires {
 		Out.push_str("\t\"");
 
-		Out.push_str(&Escape(Wire));
+		Out.push_str(&Hosted::Escape::Rust::Fn(Wire));
 
 		Out.push_str("\",\n");
 	}

@@ -46,11 +46,13 @@ pub fn Fn(Root:&Path, Hash:fn(&str) -> bool) -> Result<Graph> {
 	let mut Nodes:Vec<Node> = Vec::new();
 
 	for Path in Files {
-		let Relative = Path.strip_prefix(Root).map_err(|Cause| {
-			anyhow!("asset graph relative {}: {Cause}", Path.display())
-		})?;
-
-		let Relative = Hosted::Path::Slash::Fn(&Relative.to_string_lossy());
+		let Some(Relative) = Hosted::Path::Relative::Fn(Root, &Path) else {
+			return Err(anyhow!(
+				"asset graph relative {}: path is outside root {}",
+				Path.display(),
+				Root.display()
+			));
+		};
 
 		let (Kind, MIME, Route) = super::Classify::Fn(&Relative);
 

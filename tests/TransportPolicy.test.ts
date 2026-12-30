@@ -17,9 +17,10 @@
  *   resolves the Tauri IPC policy.
  * - The limit constants keep the authored framing, queue and coalescing
  *   values.
- * - The carrier policy enums, rows and resolvers live in the compact generated
- *   `TransportPolicy/Policy.ts` module; the main `TransportPolicy.ts`
- *   projection re-exports the same bindings and keeps `CHANNEL_POLICIES`.
+ * - The carrier policy enums, compact positional-column rows and resolvers
+ *   live in the generated `TransportPolicy/Policy.ts` module; the main
+ *   `TransportPolicy.ts` projection re-exports the same bindings and keeps
+ *   `CHANNEL_POLICIES`.
  * - The scalar constants live in the compact generated
  *   `TransportPolicy/Constants.ts` module; the policy projection re-exports
  *   the same bindings for existing consumers.
@@ -147,6 +148,55 @@ describe("TransportPolicy", () => {
 		expect(
 			ResolveField(Carrier.Stdio, FieldRole.Correlation),
 		).toBeUndefined();
+
+		expect(ResolveField(Carrier.gRPC, FieldRole.Correlation)).toBeUndefined();
+
+		expect(ResolveField(Carrier.TauriIPC, FieldRole.Data)).toBeUndefined();
+	});
+
+	it("decodes the positional columns into the exported row shapes", () => {
+		expect(Object.keys(CARRIER_POLICIES[0]!)).toEqual([
+			"Carrier",
+			"Framing",
+			"Envelope",
+			"Correlation",
+			"Cancellation",
+			"ErrorShape",
+			"Backpressure",
+			"Capacity",
+			"Coalescing",
+		]);
+
+		expect(Object.keys(ENVELOPE_FIELDS[0]!)).toEqual([
+			"Carrier",
+			"Role",
+			"Field",
+			"Type",
+			"Optional",
+		]);
+
+		expect(Object.keys(COALESCING_POLICIES[0]!)).toEqual([
+			"Channel",
+			"Mode",
+			"Capacity",
+			"WindowMilliseconds",
+			"MaxItems",
+			"MaxBytes",
+		]);
+
+		expect(ENVELOPE_FIELDS[0]!.Optional).toBe(true);
+
+		expect(
+			ENVELOPE_FIELDS.find(
+				(Row) =>
+					Row.Carrier === Carrier.gRPC &&
+					Row.Role === FieldRole.Method,
+			)?.Optional,
+		).toBe(false);
+
+		expect(COALESCING_POLICIES[0]!.Channel).toBe(
+			"sky://decorations/changed",
+		);
 	});
 
 	it("carries the coalescable renderer channels", () => {

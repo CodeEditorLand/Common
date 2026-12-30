@@ -52,7 +52,7 @@ fn Fn() {
 
 		ChannelID:&[11, 0],
 
-		Priority:&[Priority::High, Priority::Normal],
+		Priority:&[Priority::Enum::High, Priority::Enum::Normal],
 
 		Owner:&[Plane::Tauri, Plane::Tauri],
 
@@ -99,7 +99,7 @@ fn Fn() {
 
 	assert_eq!(Owned.Cancellation, Cancellation::None());
 
-	assert_eq!(Owned.Priority, Priority::High);
+	assert_eq!(Owned.Priority, Priority::Enum::High);
 
 	assert_eq!(Owned.Owner, Plane::Tauri);
 
@@ -124,7 +124,7 @@ fn Fn() {
 		HandlerRef::New("example", "Example::Module", "Fn")
 	);
 
-	assert_eq!(Empty.Priority, Priority::Normal);
+	assert_eq!(Empty.Priority, Priority::Enum::Normal);
 
 	assert_eq!(Empty.Transports, vec![Wire::TauriIPC]);
 

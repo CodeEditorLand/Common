@@ -20,5 +20,3 @@ pub mod Named_Files;
 /// Collects research-named files under the product trees.
 pub mod Research_Files;
 
-/// Normalises path separators to `/` so report rows are identical on every OS.
-pub mod Slash;

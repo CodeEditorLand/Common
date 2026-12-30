@@ -12,8 +12,9 @@
 //!   `Name(<Host>, <Destination>)`.
 //! - `Name(<Host>, <Destination>) -> String`: a deterministic identifier for
 //!   any destination, used by the generated Rust table and include constants.
-//! - `Quote(<Value>) -> String`: a Rust double-quoted string literal with
-//!   backslash, quote, newline, carriage-return and tab escapes.
+//! - `Quote(<Value>) -> String`: a Rust double-quoted string literal through
+//!   the shared `Hosted::Escape::Rust` body escaper (backslash, quote,
+//!   newline, carriage-return, tab and control characters below `0x20`).
 //!
 //! ## Limits
 //!
@@ -214,27 +215,8 @@ fn Token(Segment:&str) -> String {
 	}
 }
 
-/// A Rust double-quoted string literal for `Value`.
+/// A Rust double-quoted string literal for `Value` through the shared
+/// `Hosted::Escape::Rust` string-literal body escaper.
 pub fn Quote(Value:&str) -> String {
-	let mut Out = String::from("\"");
-
-	for Character in Value.chars() {
-		match Character {
-			'\\' => Out.push_str("\\\\"),
-
-			'"' => Out.push_str("\\\""),
-
-			'\n' => Out.push_str("\\n"),
-
-			'\r' => Out.push_str("\\r"),
-
-			'\t' => Out.push_str("\\t"),
-
-			Other => Out.push(Other),
-		}
-	}
-
-	Out.push('"');
-
-	Out
+	format!("\"{}\"", Hosted::Escape::Rust::Fn(Value))
 }

@@ -146,6 +146,7 @@ impl Key_Kind {
 }
 
 /// One authored provider-registration family row.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub struct Row {
 	/// Family this row declares.
 	pub Family:Family,
@@ -530,6 +531,7 @@ pub enum Family {\n",
 
 	Out.push_str(
 		"/// One authored provider-registration family row.\n\
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]\n\
 pub struct Row {\n\
 \tpub Family:Family,\n\n\
 \tpub Name:&'static str,\n\n\

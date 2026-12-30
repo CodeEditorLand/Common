@@ -16,11 +16,11 @@
 //! - Nothing is compiled by Common itself: this file sits outside the crate
 //!   root (`Configuration/Source/Library.rs`) and is parsed by Maintain's
 //!   `Grammar::Template!` into `Template::Registry`, where
-//!   `crate::Template::Model::Struct` resolves to Maintain's model.
+//!   `::TemplateCore::Model::Struct` resolves to TemplateCore's model.
 //! - Does not validate `Model.Name` or `Model.URL`: both are passed to
 //!   Topcoat's `view!` as the model supplies them.
-//! - Does not lay out the index: `Template::Index` and `Template::Run` in
-//!   Maintain arrange the cards and write `Element/README.md`.
+//! - Does not lay out the index: `TemplateCore::Index` and `Template::Run` in
+//!   Maintain/TemplateCore arrange the cards and write `Element/README.md`.
 //!
 //! External contract: `Grammar::Template!` reads `Emoji` and `Template` by
 //! name from this file.
@@ -46,4 +46,4 @@ use topcoat::{
 	view::{View, view},
 };
 
-use crate::Template::Model::Struct as Model;
+use ::TemplateCore::Model::Struct as Model;

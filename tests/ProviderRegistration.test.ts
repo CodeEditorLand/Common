@@ -60,7 +60,7 @@ describe("ProviderRegistration", () => {
 		expect(Names).toContain("chat");
 
 		expect(ProviderRegistrationRowOf("languageFeatures")?.KeyKind).toBe(
-			"handle",
+			"identifier",
 		);
 
 		expect(ProviderRegistrationRowOf("webviews")?.KeyKind).toBe(

@@ -19,16 +19,19 @@
 //! - `Compact`: the packed static columns map one row at a time into the owned
 //!   entries and channels with the same values, the absent-value index 0 and
 //!   the existing `None()` policy defaults.
-//! - `Policy`: the generated transport policy agrees with the authored table
-//!   and carries one row per channel wire in registry order.
+//! - `Policy`: the generated transport policy agrees with the authored table,
+//!   carries one row per channel wire in registry order, and its checked-in
+//!   Rust projection equals `Common::Transport::Policy::Render_Rust` output with
+//!   the compact shared string pool, numeric columns and const builders.
 //! - `MUST` fail when a row is accepted despite violating the contract or when
 //!   a lookup returns a wrong or default row (mechanism:
 //!   `assert!`/`assert_eq!`).
 //!
 //! ## Limits
 //!
-//! - Pure in-memory tests: no filesystem, no generated table, no transport
-//!   dispatch and no process.
+//! - Pure in-memory tests: no filesystem I/O, no transport dispatch and no
+//!   process; the generated policy parity check embeds the checked-in projection
+//!   with `include_str!`.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(

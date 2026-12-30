@@ -50,7 +50,7 @@
 //!   re-exported by the main TypeScript projection, which keeps the event
 //!   table, mappings and validators.
 //! - `ServiceRegistry`: typed service identifiers and lookup table projected
-//!   from the typed `Maintain::Codegen::Generator::Services::Record::Manifest`
+//!   from the typed `CodegenServices::Services::Record::Manifest`
 //!   table by `Maintain Codegen Services`.
 //! - `Contract`: the generated cross-language contract DTOs/codecs projected
 //!   from the one authored `Maintain::Contract` schema by

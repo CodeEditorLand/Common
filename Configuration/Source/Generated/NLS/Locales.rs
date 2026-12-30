@@ -25,23 +25,6 @@ pub struct Upstream_Locale {
 	pub Default:bool,
 }
 
-/// Upstream build locale rows in source order.
-pub const UPSTREAM_LOCALES:&[Upstream_Locale] = &[
-	Upstream_Locale { ID:"zh-tw", Folder:"cht", Translation:"zh-hant", Default:true },
-	Upstream_Locale { ID:"zh-cn", Folder:"chs", Translation:"zh-hans", Default:true },
-	Upstream_Locale { ID:"ja", Folder:"jpn", Translation:"ja", Default:true },
-	Upstream_Locale { ID:"ko", Folder:"kor", Translation:"ko", Default:true },
-	Upstream_Locale { ID:"de", Folder:"deu", Translation:"de", Default:true },
-	Upstream_Locale { ID:"fr", Folder:"fra", Translation:"fr", Default:true },
-	Upstream_Locale { ID:"es", Folder:"esn", Translation:"es", Default:true },
-	Upstream_Locale { ID:"ru", Folder:"rus", Translation:"ru", Default:true },
-	Upstream_Locale { ID:"it", Folder:"ita", Translation:"it", Default:true },
-	Upstream_Locale { ID:"pt-br", Folder:"ptb", Translation:"pt-BR", Default:false },
-	Upstream_Locale { ID:"tr", Folder:"trk", Translation:"tr", Default:false },
-	Upstream_Locale { ID:"cs", Folder:"cs", Translation:"cs", Default:false },
-	Upstream_Locale { ID:"pl", Folder:"pl", Translation:"pl", Default:false },
-];
-
 /// One authored locale display-label alias.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Locale_Label {
@@ -49,70 +32,215 @@ pub struct Locale_Label {
 	pub Label:&'static str,
 }
 
-/// Authored locale display-label rows, sorted by alias.
-pub const LOCALE_LABELS:&[Locale_Label] = &[
-	Locale_Label { Alias:"ar", Label:"العربية" },
-	Locale_Label { Alias:"bg", Label:"Български" },
-	Locale_Label { Alias:"bn", Label:"ব\u{9be}ংল\u{9be}" },
-	Locale_Label { Alias:"ca", Label:"Català" },
-	Locale_Label { Alias:"cs", Label:"Čeština" },
-	Locale_Label { Alias:"cs-cz", Label:"Čeština" },
-	Locale_Label { Alias:"da", Label:"Dansk" },
-	Locale_Label { Alias:"de", Label:"Deutsch" },
-	Locale_Label { Alias:"de-de", Label:"Deutsch" },
-	Locale_Label { Alias:"el", Label:"Ελληνικά" },
-	Locale_Label { Alias:"en", Label:"English (US)" },
-	Locale_Label { Alias:"en-gb", Label:"English (UK)" },
-	Locale_Label { Alias:"en-us", Label:"English (US)" },
-	Locale_Label { Alias:"es", Label:"Español" },
-	Locale_Label { Alias:"es-es", Label:"Español" },
-	Locale_Label { Alias:"et", Label:"Eesti" },
-	Locale_Label { Alias:"fa", Label:"فارسی" },
-	Locale_Label { Alias:"fi", Label:"Suomi" },
-	Locale_Label { Alias:"fr", Label:"Français" },
-	Locale_Label { Alias:"fr-fr", Label:"Français" },
-	Locale_Label { Alias:"he", Label:"עברית" },
-	Locale_Label { Alias:"hi", Label:"हिन\u{94d}दी" },
-	Locale_Label { Alias:"hr", Label:"Hrvatski" },
-	Locale_Label { Alias:"hu", Label:"Magyar" },
-	Locale_Label { Alias:"id", Label:"Bahasa Indonesia" },
-	Locale_Label { Alias:"it", Label:"Italiano" },
-	Locale_Label { Alias:"it-it", Label:"Italiano" },
-	Locale_Label { Alias:"ja", Label:"日本語" },
-	Locale_Label { Alias:"ja-jp", Label:"日本語" },
-	Locale_Label { Alias:"ko", Label:"한국어" },
-	Locale_Label { Alias:"ko-kr", Label:"한국어" },
-	Locale_Label { Alias:"lt", Label:"Lietuvių" },
-	Locale_Label { Alias:"lv", Label:"Latviešu" },
-	Locale_Label { Alias:"nb", Label:"Norsk bokmål" },
-	Locale_Label { Alias:"nl", Label:"Nederlands" },
-	Locale_Label { Alias:"nl-nl", Label:"Nederlands" },
-	Locale_Label { Alias:"no", Label:"Norsk bokmål" },
-	Locale_Label { Alias:"pl", Label:"Polski" },
-	Locale_Label { Alias:"pl-pl", Label:"Polski" },
-	Locale_Label { Alias:"pt", Label:"Português (Portugal)" },
-	Locale_Label { Alias:"pt-br", Label:"Português (Brasil)" },
-	Locale_Label { Alias:"pt-pt", Label:"Português (Portugal)" },
-	Locale_Label { Alias:"ro", Label:"Română" },
-	Locale_Label { Alias:"ru", Label:"Русский" },
-	Locale_Label { Alias:"ru-ru", Label:"Русский" },
-	Locale_Label { Alias:"sk", Label:"Slovenčina" },
-	Locale_Label { Alias:"sl", Label:"Slovenščina" },
-	Locale_Label { Alias:"sr", Label:"Српски" },
-	Locale_Label { Alias:"sv", Label:"Svenska" },
-	Locale_Label { Alias:"sv-se", Label:"Svenska" },
-	Locale_Label { Alias:"ta", Label:"தமிழ\u{bcd}" },
-	Locale_Label { Alias:"th", Label:"ไทย" },
-	Locale_Label { Alias:"tr", Label:"Türkçe" },
-	Locale_Label { Alias:"tr-tr", Label:"Türkçe" },
-	Locale_Label { Alias:"uk", Label:"Українська" },
-	Locale_Label { Alias:"uk-ua", Label:"Українська" },
-	Locale_Label { Alias:"vi", Label:"Tiếng Việt" },
-	Locale_Label { Alias:"zh-cn", Label:"中文(简体)" },
-	Locale_Label { Alias:"zh-hans", Label:"中文(简体)" },
-	Locale_Label { Alias:"zh-hant", Label:"中文(繁體)" },
-	Locale_Label { Alias:"zh-tw", Label:"中文(繁體)" },
+/// Shared locale string pool.
+const STRINGS:&[&str] = &[
+	"zh-tw",
+	"cht",
+	"zh-hant",
+	"zh-cn",
+	"chs",
+	"zh-hans",
+	"ja",
+	"jpn",
+	"ko",
+	"kor",
+	"de",
+	"deu",
+	"fr",
+	"fra",
+	"es",
+	"esn",
+	"ru",
+	"rus",
+	"it",
+	"ita",
+	"pt-br",
+	"ptb",
+	"pt-BR",
+	"tr",
+	"trk",
+	"cs",
+	"pl",
+	"ar",
+	"العربية",
+	"bg",
+	"Български",
+	"bn",
+	"ব\u{9be}ংল\u{9be}",
+	"ca",
+	"Català",
+	"Čeština",
+	"cs-cz",
+	"da",
+	"Dansk",
+	"Deutsch",
+	"de-de",
+	"el",
+	"Ελληνικά",
+	"en",
+	"English (US)",
+	"en-gb",
+	"English (UK)",
+	"en-us",
+	"Español",
+	"es-es",
+	"et",
+	"Eesti",
+	"fa",
+	"فارسی",
+	"fi",
+	"Suomi",
+	"Français",
+	"fr-fr",
+	"he",
+	"עברית",
+	"hi",
+	"हिन\u{94d}दी",
+	"hr",
+	"Hrvatski",
+	"hu",
+	"Magyar",
+	"id",
+	"Bahasa Indonesia",
+	"Italiano",
+	"it-it",
+	"日本語",
+	"ja-jp",
+	"한국어",
+	"ko-kr",
+	"lt",
+	"Lietuvių",
+	"lv",
+	"Latviešu",
+	"nb",
+	"Norsk bokmål",
+	"nl",
+	"Nederlands",
+	"nl-nl",
+	"no",
+	"Polski",
+	"pl-pl",
+	"pt",
+	"Português (Portugal)",
+	"Português (Brasil)",
+	"pt-pt",
+	"ro",
+	"Română",
+	"Русский",
+	"ru-ru",
+	"sk",
+	"Slovenčina",
+	"sl",
+	"Slovenščina",
+	"sr",
+	"Српски",
+	"sv",
+	"Svenska",
+	"sv-se",
+	"ta",
+	"தமிழ\u{bcd}",
+	"th",
+	"ไทย",
+	"Türkçe",
+	"tr-tr",
+	"uk",
+	"Українська",
+	"uk-ua",
+	"vi",
+	"Tiếng Việt",
+	"中文(简体)",
+	"中文(繁體)",
 ];
+
+/// Packed column LOCALE_ID in row order.
+const LOCALE_ID:&[u16] = &[
+	0, 3, 6, 8, 10, 12, 14, 16, 18, 20, 23, 25, 26,
+];
+
+/// Packed column LOCALE_FOLDER in row order.
+const LOCALE_FOLDER:&[u16] = &[
+	1, 4, 7, 9, 11, 13, 15, 17, 19, 21, 24, 25, 26,
+];
+
+/// Packed column LOCALE_TRANSLATION in row order.
+const LOCALE_TRANSLATION:&[u16] = &[
+	2, 5, 6, 8, 10, 12, 14, 16, 18, 22, 23, 25, 26,
+];
+
+/// Packed column LOCALE_DEFAULT in row order.
+const LOCALE_DEFAULT:&[u8] = &[
+	1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0,
+];
+
+/// Packed column LABEL_ALIAS in row order.
+const LABEL_ALIAS:&[u16] = &[
+	27, 29, 31, 33, 25, 36, 37, 10, 40, 41, 43, 45, 47, 14, 49, 50,
+	52, 54, 12, 57, 58, 60, 62, 64, 66, 18, 69, 6, 71, 8, 73, 74,
+	76, 78, 80, 82, 83, 26, 85, 86, 20, 89, 90, 16, 93, 94, 96, 98,
+	100, 102, 103, 105, 23, 108, 109, 111, 112, 3, 5, 2, 0,
+];
+
+/// Packed column LABEL_LABEL in row order.
+const LABEL_LABEL:&[u16] = &[
+	28, 30, 32, 34, 35, 35, 38, 39, 39, 42, 44, 46, 44, 48, 48, 51,
+	53, 55, 56, 56, 59, 61, 63, 65, 67, 68, 68, 70, 70, 72, 72, 75,
+	77, 79, 81, 81, 79, 84, 84, 87, 88, 87, 91, 92, 92, 95, 97, 99,
+	101, 101, 104, 106, 107, 107, 110, 110, 113, 114, 114, 115, 115,
+];
+
+const fn Text(Pool:&[&'static str], Column:&[u16], Index:usize) -> &'static str {
+	Pool[Column[Index] as usize]
+}
+
+const fn Build_Upstream_Locales() -> [Upstream_Locale; 13] {
+	let mut Rows:[Upstream_Locale; 13] = [Upstream_Locale {
+		ID:"",
+		Folder:"",
+		Translation:"",
+		Default:false,
+	}; 13];
+
+	let mut Index = 0usize;
+
+	while Index < 13 {
+		Rows[Index] = Upstream_Locale {
+			ID:Text(STRINGS, LOCALE_ID, Index),
+			Folder:Text(STRINGS, LOCALE_FOLDER, Index),
+			Translation:Text(STRINGS, LOCALE_TRANSLATION, Index),
+			Default:LOCALE_DEFAULT[Index] != 0,
+		};
+
+		Index += 1;
+	}
+
+	Rows
+}
+
+/// Upstream build locale rows in source order.
+pub const UPSTREAM_LOCALES:&[Upstream_Locale] = &Build_Upstream_Locales();
+
+const fn Build_Locale_Labels() -> [Locale_Label; 61] {
+	let mut Rows:[Locale_Label; 61] = [Locale_Label {
+		Alias:"",
+		Label:"",
+	}; 61];
+
+	let mut Index = 0usize;
+
+	while Index < 61 {
+		Rows[Index] = Locale_Label {
+			Alias:Text(STRINGS, LABEL_ALIAS, Index),
+			Label:Text(STRINGS, LABEL_LABEL, Index),
+		};
+
+		Index += 1;
+	}
+
+	Rows
+}
+
+/// Authored locale display-label rows, sorted by alias.
+pub const LOCALE_LABELS:&[Locale_Label] = &Build_Locale_Labels();
 
 /// The upstream build locale row for one id, case-insensitive.
 pub fn Find_Upstream_Locale(ID:&str) -> Option<&'static Upstream_Locale> {

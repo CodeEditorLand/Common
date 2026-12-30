@@ -3,7 +3,7 @@
 //! ## Contract
 //!
 //! - `Caller::Const:&[&str]`: the caller variables the shell re-applies after
-//!   every `.env.Land*` file, in `Codegen::Product::Environment` order.
+//!   every `.env.Land*` file, in `CodegenProduct::Product::Environment` order.
 //! - `Shell::Const:&[&str]`: the shell variables the build system owns and
 //!   merges into the run environment, in `Run::Environment::Resolve` order.
 //! - `Build::Const:&[&str]`: the variables that belong to the build system, in

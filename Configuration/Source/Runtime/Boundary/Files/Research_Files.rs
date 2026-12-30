@@ -24,9 +24,7 @@ pub fn Fn(Root:&Path, Out:&mut Vec<String>) {
 	for Item in Found {
 		let Path = PathBuf::from(&Item);
 
-		let Relative = super::Slash::Fn(
-			&Path.strip_prefix(Root).unwrap_or(&Path).to_string_lossy(),
-		);
+		let Relative = Hosted::Path::Relative_Or::Fn(Root, &Path);
 
 		let Name =
 			Path.file_name().and_then(|Name| Name.to_str()).unwrap_or("");

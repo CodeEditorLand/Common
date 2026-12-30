@@ -113,9 +113,7 @@ pub fn ResolveLanguage(
 	if let Some(Config) = Non_Empty(Environment.VSCODE_NLS_CONFIG.as_deref()) {
 		if let Ok(Parsed) = serde_json::from_str::<serde_json::Value>(Config) {
 			for Key in ["resolvedLanguage", "userLocale", "locale"] {
-				if let Some(Locale) =
-					Parsed.get(Key).and_then(serde_json::Value::as_str)
-				{
+				if let Some(Locale) = Hosted::JSON::Field::Str::Fn(&Parsed, Key) {
 					if !Locale.trim().is_empty() {
 						return NormalizeLanguage(Locale);
 					}

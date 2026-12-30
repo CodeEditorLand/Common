@@ -1414,14 +1414,6 @@ fn Feed(Hash:&mut u64, Text:&str) {
 	*Hash = Hash.wrapping_mul(0x100000001B3);
 }
 
-fn EscapeRust(Text:&str) -> String {
-	Text.replace('\\', "\\\\").replace('"', "\\\"")
-}
-
-fn EscapeTypeScript(Text:&str) -> String {
-	Text.replace('\\', "\\\\").replace('"', "\\\"").replace('\n', "\\n")
-}
-
 fn MarkRow(ID:&'static str) -> Event {
 	Event {
 		ID,
@@ -1640,7 +1632,7 @@ fn Push_Pool(Out:&mut String, Name:&str, Values:&[String]) {
 	let _ = write!(Out, "const {}:&[&'static str] = &[\n", Name);
 
 	for Value in Values {
-		let _ = write!(Out, "\t\"{}\",\n", EscapeRust(Value));
+		let _ = write!(Out, "\t\"{}\",\n", Hosted::Escape::Rust::Fn(Value));
 	}
 
 	Out.push_str("];\n\n");
@@ -1672,7 +1664,7 @@ fn Push_TypeScript_Pool(Out:&mut String, Name:&str, Values:&[String]) {
 	let _ = write!(Out, "const {} = [\n", Name);
 
 	for Value in Values {
-		let _ = write!(Out, "\t\"{}\",\n", EscapeTypeScript(Value));
+		let _ = write!(Out, "\t\"{}\",\n", Hosted::Escape::Rust::Fn(Value));
 	}
 
 	Out.push_str("] as const;\n\n");
@@ -1864,7 +1856,7 @@ pub fn Render_Rust() -> String {
 			Out,
 			"\tpub const {}:&str = \"{}\";\n",
 			Const,
-			EscapeRust(Key)
+			Hosted::Escape::Rust::Fn(Key)
 		);
 	}
 
@@ -1906,7 +1898,7 @@ pub fn Render_Rust() -> String {
 			Out,
 			"\tpub const {}:&str = \"{}\";\n",
 			Const,
-			EscapeRust(Attr)
+			Hosted::Escape::Rust::Fn(Attr)
 		);
 	}
 
@@ -1946,7 +1938,7 @@ pub fn Render_Rust() -> String {
 			Out,
 			"\tpub const {}:&str = \"{}\";\n",
 			Const,
-			EscapeRust(Key)
+			Hosted::Escape::Rust::Fn(Key)
 		);
 	}
 
@@ -2015,7 +2007,7 @@ pub fn Render_TypeScript_Constants() -> String {
 			Out,
 			"\t{}: \"{}\",\n",
 			Each.Variant,
-			EscapeTypeScript(Each.ID)
+			Hosted::Escape::Rust::Fn(Each.ID)
 		);
 	}
 
@@ -2024,7 +2016,7 @@ pub fn Render_TypeScript_Constants() -> String {
 			Out,
 			"\t{}: \"{}\",\n",
 			MarkVariant(ID),
-			EscapeTypeScript(ID)
+			Hosted::Escape::Rust::Fn(ID)
 		);
 	}
 
@@ -2062,7 +2054,7 @@ pub fn Render_TypeScript_Constants() -> String {
 	Out.push_str("export const TelemetryAttributes = {\n");
 
 	for (Const, Key) in &KeyConsts {
-		let _ = write!(Out, "\t{}: \"{}\",\n", Const, EscapeTypeScript(Key));
+		let _ = write!(Out, "\t{}: \"{}\",\n", Const, Hosted::Escape::Rust::Fn(Key));
 	}
 
 	Out.push_str("} as const;\n\n");
@@ -2096,7 +2088,7 @@ pub fn Render_TypeScript_Constants() -> String {
 	Out.push_str("export const TelemetryOneDSKeys = {\n");
 
 	for (Const, Key) in &OneDSConsts {
-		let _ = write!(Out, "\t{}: \"{}\",\n", Const, EscapeTypeScript(Key));
+		let _ = write!(Out, "\t{}: \"{}\",\n", Const, Hosted::Escape::Rust::Fn(Key));
 	}
 
 	Out.push_str("} as const;\n\n");

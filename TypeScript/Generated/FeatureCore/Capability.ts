@@ -49,153 +49,28 @@ export const CapabilityName = {
 
 export type CapabilityName = (typeof CapabilityName)[keyof typeof CapabilityName];
 
-export const CapabilityNames: readonly CapabilityName[] = [
-	"RemoteProcedureCall",
-	"HTTPProxy",
-	"Logger",
-	"FileSystem",
-	"FindFiles",
-	"Glob",
-	"FileWatcher",
-	"SchemeAssets",
-	"Configuration",
-	"Diagnostics",
-	"Clipboard",
-	"OpenExternal",
-	"DocumentMirror",
-	"ExtensionActivation",
-	"ExtensionScan",
-	"ModuleCache",
-	"Telemetry",
-	"IPC",
-	"Terminal",
-	"SCM",
-	"Debug",
-	"LanguageFeatures",
-	"Search",
-	"OutputChannel",
-	"NativeHost",
-	"TreeView",
-	"Storage",
-	"Model",
-	"Tasks",
-	"Auth",
-	"Encryption",
-	"ExtensionHost",
-	"WebSocket"
-];
+export const CapabilityNames: readonly CapabilityName[] = Object.values(CapabilityName);
 
 /** Capability domain, default and allowed values (registry order). */
-export const CapabilityDomain: Readonly<Record<CapabilityName, string>> = {
-	RemoteProcedureCall: "Transport",
-	HTTPProxy: "Transport",
-	Logger: "Diagnostics",
-	FileSystem: "Host",
-	FindFiles: "Workbench",
-	Glob: "Workbench",
-	FileWatcher: "Host",
-	SchemeAssets: "Host",
-	Configuration: "Workbench",
-	Diagnostics: "Workbench",
-	Clipboard: "Host",
-	OpenExternal: "Host",
-	DocumentMirror: "Workbench",
-	ExtensionActivation: "ExtensionHost",
-	ExtensionScan: "ExtensionHost",
-	ModuleCache: "ExtensionHost",
-	Telemetry: "Diagnostics",
-	IPC: "Transport",
-	Terminal: "Host",
-	SCM: "Host",
-	Debug: "Host",
-	LanguageFeatures: "Workbench",
-	Search: "Workbench",
-	OutputChannel: "Workbench",
-	NativeHost: "Host",
-	TreeView: "Workbench",
-	Storage: "Host",
-	Model: "Workbench",
-	Tasks: "Host",
-	Auth: "Host",
-	Encryption: "Host",
-	ExtensionHost: "ExtensionHost",
-	WebSocket: "Transport"
-};
+const CapabilityDomainNames: readonly string[] = ["Transport", "Diagnostics", "Host", "Workbench", "ExtensionHost"];
 
-export const CapabilityDefault: Readonly<Record<CapabilityName, string>> = {
-	RemoteProcedureCall: "gRPC",
-	HTTPProxy: "HandRolled",
-	Logger: "Standard",
-	FileSystem: "Layer2",
-	FindFiles: "Layer3",
-	Glob: "JavaScript",
-	FileWatcher: "Layer4",
-	SchemeAssets: "Embedded",
-	Configuration: "Cache",
-	Diagnostics: "Full",
-	Clipboard: "Layer3",
-	OpenExternal: "Layer3",
-	DocumentMirror: "Full",
-	ExtensionActivation: "Parallel8",
-	ExtensionScan: "Sequential",
-	ModuleCache: "Simple",
-	Telemetry: "Synchronous",
-	IPC: "Mountain",
-	Terminal: "Mountain",
-	SCM: "Mountain",
-	Debug: "Mountain",
-	LanguageFeatures: "Mountain",
-	Search: "Mountain",
-	OutputChannel: "Mountain",
-	NativeHost: "Mountain",
-	TreeView: "Mountain",
-	Storage: "Mountain",
-	Model: "Mountain",
-	Tasks: "Node",
-	Auth: "Node",
-	Encryption: "Mountain",
-	ExtensionHost: "Process",
-	WebSocket: "Disabled"
-};
+const CapabilityDomainIndices: readonly number[] = [0, 0, 1, 2, 3, 3, 2, 2, 3, 3, 2, 2, 3, 4, 4, 4, 1, 0, 2, 2, 2, 3, 3, 3, 2, 3, 2, 3, 2, 2, 2, 4, 0];
 
-export const CapabilityValues: Readonly<Record<CapabilityName, readonly string[]>> = {
-	RemoteProcedureCall: ["gRPC", "SharedMemory"],
-	HTTPProxy: ["HandRolled", "Hyper"],
-	Logger: ["Standard", "Ring"],
-	FileSystem: ["Layer2", "Layer3", "Layer4"],
-	FindFiles: ["Layer3", "Layer4"],
-	Glob: ["JavaScript", "Native"],
-	FileWatcher: ["Stub", "Layer4"],
-	SchemeAssets: ["Embedded", "FileSystem", "Hybrid"],
-	Configuration: ["Cache", "Eager"],
-	Diagnostics: ["Full", "Delta"],
-	Clipboard: ["Layer3", "Layer4", "Layer5"],
-	OpenExternal: ["Layer3", "Layer4"],
-	DocumentMirror: ["Full", "Lazy"],
-	ExtensionActivation: ["Sequential", "Parallel4", "Parallel8", "Parallel16"],
-	ExtensionScan: ["Sequential", "Parallel"],
-	ModuleCache: ["Off", "Simple", "Shared"],
-	Telemetry: ["Synchronous", "Batched", "Off"],
-	IPC: ["Mountain", "NodeDeferred", "Node"],
-	Terminal: ["Mountain", "Node"],
-	SCM: ["Mountain", "Node"],
-	Debug: ["Mountain", "Node"],
-	LanguageFeatures: ["Mountain", "Node"],
-	Search: ["Mountain", "Node"],
-	OutputChannel: ["Mountain", "Node"],
-	NativeHost: ["Mountain", "Node"],
-	TreeView: ["Mountain", "Node"],
-	Storage: ["Mountain", "Node"],
-	Model: ["Mountain", "Node"],
-	Tasks: ["Mountain", "Node", "WebSocket"],
-	Auth: ["Mountain", "Node", "WebSocket"],
-	Encryption: ["Mountain", "Node"],
-	ExtensionHost: ["Process", "Disabled"],
-	WebSocket: ["Disabled", "Mountain", "Mist"]
-};
+const CapabilityDefaultIndices: readonly number[] = [0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 2, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0];
+
+const CapabilityValueRows: readonly (readonly string[])[] = [["gRPC", "SharedMemory"], ["HandRolled", "Hyper"], ["Standard", "Ring"], ["Layer2", "Layer3", "Layer4"], ["Layer3", "Layer4"], ["JavaScript", "Native"], ["Stub", "Layer4"], ["Embedded", "FileSystem", "Hybrid"], ["Cache", "Eager"], ["Full", "Delta"], ["Layer3", "Layer4", "Layer5"], ["Layer3", "Layer4"], ["Full", "Lazy"], ["Sequential", "Parallel4", "Parallel8", "Parallel16"], ["Sequential", "Parallel"], ["Off", "Simple", "Shared"], ["Synchronous", "Batched", "Off"], ["Mountain", "NodeDeferred", "Node"], ["Mountain", "Node"], ["Mountain", "Node"], ["Mountain", "Node"], ["Mountain", "Node"], ["Mountain", "Node"], ["Mountain", "Node"], ["Mountain", "Node"], ["Mountain", "Node"], ["Mountain", "Node"], ["Mountain", "Node"], ["Mountain", "Node", "WebSocket"], ["Mountain", "Node", "WebSocket"], ["Mountain", "Node"], ["Process", "Disabled"], ["Disabled", "Mountain", "Mist"]];
+
+const BuildCapabilityRecord = <Value>(Values: readonly Value[]): Readonly<Record<CapabilityName, Value>> =>
+	Object.fromEntries(CapabilityNames.map((Name, Index): [CapabilityName, Value] => [Name, Values[Index]!])) as Readonly<Record<CapabilityName, Value>>;
+
+export const CapabilityDomain: Readonly<Record<CapabilityName, string>> = BuildCapabilityRecord(CapabilityDomainIndices.map((Index): string => CapabilityDomainNames[Index]!));
+
+export const CapabilityDefault: Readonly<Record<CapabilityName, string>> = BuildCapabilityRecord(CapabilityValueRows.map((Values, Index): string => Values[CapabilityDefaultIndices[Index]!]!));
+
+export const CapabilityValues: Readonly<Record<CapabilityName, readonly string[]>> = BuildCapabilityRecord(CapabilityValueRows);
 
 export function IsCapabilityName(Value: string): Value is CapabilityName {
-	return (CapabilityNames as readonly string[]).includes(Value);
+	return Object.hasOwn(CapabilityName, Value);
 }
 
 /** Default value of one declared capability; unknown capability names return `undefined`. */

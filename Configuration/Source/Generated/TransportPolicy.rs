@@ -551,129 +551,78 @@ pub struct CarrierPolicy {
 	pub Coalescing:Coalescing,
 }
 
-/// Every carrier policy row in `Carrier::All` order.
-pub const CARRIER_POLICIES:&[CarrierPolicy] = &[
-	CarrierPolicy {
-		Carrier:Carrier::gRPC,
-
-		Framing:Framing::gRPCLengthPrefixed,
-
-		Envelope:EnvelopeKind::Vine,
-
-		Correlation:Correlation::RequestIdentifier,
-
-		Cancellation:Cancellation::gRPCCancel,
-
-		ErrorShape:ErrorShape::RPCError,
-
-		Backpressure:Backpressure::Bounded,
-
-		Capacity:1024,
-
-		Coalescing:Coalescing::Bounded,
-	},
-
-	CarrierPolicy {
-		Carrier:Carrier::WebSocket,
-
-		Framing:Framing::StructuredMessage,
-
-		Envelope:EnvelopeKind::JSONRPC,
-
-		Correlation:Correlation::NumericID,
-
-		Cancellation:Cancellation::None,
-
-		ErrorShape:ErrorShape::JSONError,
-
-		Backpressure:Backpressure::Bounded,
-
-		Capacity:4096,
-
-		Coalescing:Coalescing::None,
-	},
-
-	CarrierPolicy {
-		Carrier:Carrier::MessagePort,
-
-		Framing:Framing::StructuredMessage,
-
-		Envelope:EnvelopeKind::OpaqueBytes,
-
-		Correlation:Correlation::None,
-
-		Cancellation:Cancellation::None,
-
-		ErrorShape:ErrorShape::OpaqueBytes,
-
-		Backpressure:Backpressure::None,
-
-		Capacity:0,
-
-		Coalescing:Coalescing::None,
-	},
-
-	CarrierPolicy {
-		Carrier:Carrier::TauriIPC,
-
-		Framing:Framing::StructuredMessage,
-
-		Envelope:EnvelopeKind::Tauri,
-
-		Correlation:Correlation::CorrelationID,
-
-		Cancellation:Cancellation::TauriCancelEnvelope,
-
-		ErrorShape:ErrorShape::StructuredError,
-
-		Backpressure:Backpressure::DropOldest,
-
-		Capacity:1024,
-
-		Coalescing:Coalescing::None,
-	},
-
-	CarrierPolicy {
-		Carrier:Carrier::Stdio,
-
-		Framing:Framing::LengthPrefixed,
-
-		Envelope:EnvelopeKind::OpaqueBytes,
-
-		Correlation:Correlation::None,
-
-		Cancellation:Cancellation::None,
-
-		ErrorShape:ErrorShape::OpaqueBytes,
-
-		Backpressure:Backpressure::None,
-
-		Capacity:0,
-
-		Coalescing:Coalescing::None,
-	},
-
-	CarrierPolicy {
-		Carrier:Carrier::IPC,
-
-		Framing:Framing::LengthPrefixed,
-
-		Envelope:EnvelopeKind::JSONMessage,
-
-		Correlation:Correlation::MessageID,
-
-		Cancellation:Cancellation::None,
-
-		ErrorShape:ErrorShape::StructuredError,
-
-		Backpressure:Backpressure::None,
-
-		Capacity:0,
-
-		Coalescing:Coalescing::None,
-	},
-
+const CARRIER_CARRIER:&[u16] = &[
+	0, 1, 2, 3, 4, 5,
 ];
+
+const CARRIER_FRAMING:&[u16] = &[
+	0, 2, 2, 2, 1, 1,
+];
+
+const CARRIER_ENVELOPE:&[u16] = &[
+	0, 1, 4, 2, 4, 3,
+];
+
+const CARRIER_CORRELATION:&[u16] = &[
+	0, 2, 4, 1, 4, 3,
+];
+
+const CARRIER_CANCELLATION:&[u16] = &[
+	0, 2, 2, 1, 2, 2,
+];
+
+const CARRIER_ERROR_SHAPE:&[u16] = &[
+	0, 1, 3, 2, 3, 2,
+];
+
+const CARRIER_BACKPRESSURE:&[u16] = &[
+	0, 0, 2, 1, 2, 2,
+];
+
+const CARRIER_CAPACITY:&[u32] = &[
+	1024, 4096, 0, 1024, 0, 0,
+];
+
+const CARRIER_COALESCING:&[u16] = &[
+	1, 2, 2, 2, 2, 2,
+];
+
+const fn Build_Carriers() -> [CarrierPolicy; 6] {
+	let mut Rows:[CarrierPolicy; 6] = [CarrierPolicy {
+		Carrier:Carrier::gRPC,
+		Framing:Framing::gRPCLengthPrefixed,
+		Envelope:EnvelopeKind::Vine,
+		Correlation:Correlation::RequestIdentifier,
+		Cancellation:Cancellation::gRPCCancel,
+		ErrorShape:ErrorShape::RPCError,
+		Backpressure:Backpressure::Bounded,
+		Capacity:0,
+		Coalescing:Coalescing::None,
+	}; 6];
+
+	let mut Index = 0usize;
+
+	while Index < 6 {
+		Rows[Index] = CarrierPolicy {
+			Carrier:Carrier::All[CARRIER_CARRIER[Index] as usize],
+			Framing:Framing::All[CARRIER_FRAMING[Index] as usize],
+			Envelope:EnvelopeKind::All[CARRIER_ENVELOPE[Index] as usize],
+			Correlation:Correlation::All[CARRIER_CORRELATION[Index] as usize],
+			Cancellation:Cancellation::All[CARRIER_CANCELLATION[Index] as usize],
+			ErrorShape:ErrorShape::All[CARRIER_ERROR_SHAPE[Index] as usize],
+			Backpressure:Backpressure::All[CARRIER_BACKPRESSURE[Index] as usize],
+			Capacity:CARRIER_CAPACITY[Index],
+			Coalescing:Coalescing::All[CARRIER_COALESCING[Index] as usize],
+		};
+
+		Index += 1;
+	}
+
+	Rows
+}
+
+/// Every carrier policy row in `Carrier::All` order.
+pub const CARRIER_POLICIES:&[CarrierPolicy] = &Build_Carriers();
 
 /// Resolve one carrier's policy row.
 pub fn ResolveCarrier(Value:Carrier) -> &'static CarrierPolicy {
@@ -699,405 +648,116 @@ pub struct EnvelopeField {
 	pub Optional:bool,
 }
 
-/// Every envelope field row in carrier then role order.
-pub const ENVELOPE_FIELDS:&[EnvelopeField] = &[
-	EnvelopeField {
-		Carrier:Carrier::gRPC,
-
-		Role:FieldRole::Request,
-
-		Field:"request",
-
-		Type:"bytes",
-
-		Optional:true,
-	},
-
-	EnvelopeField {
-		Carrier:Carrier::gRPC,
-
-		Role:FieldRole::Response,
-
-		Field:"response",
-
-		Type:"bytes",
-
-		Optional:true,
-	},
-
-	EnvelopeField {
-		Carrier:Carrier::gRPC,
-
-		Role:FieldRole::Notification,
-
-		Field:"notification",
-
-		Type:"bytes",
-
-		Optional:true,
-	},
-
-	EnvelopeField {
-		Carrier:Carrier::gRPC,
-
-		Role:FieldRole::Cancel,
-
-		Field:"cancel",
-
-		Type:"bytes",
-
-		Optional:true,
-	},
-
-	EnvelopeField {
-		Carrier:Carrier::gRPC,
-
-		Role:FieldRole::ChannelID,
-
-		Field:"channel_id",
-
-		Type:"number",
-
-		Optional:true,
-	},
-
-	EnvelopeField {
-		Carrier:Carrier::gRPC,
-
-		Role:FieldRole::RequestIdentifier,
-
-		Field:"request_identifier",
-
-		Type:"number",
-
-		Optional:false,
-	},
-
-	EnvelopeField {
-		Carrier:Carrier::gRPC,
-
-		Role:FieldRole::Method,
-
-		Field:"method",
-
-		Type:"string",
-
-		Optional:false,
-	},
-
-	EnvelopeField {
-		Carrier:Carrier::gRPC,
-
-		Role:FieldRole::Parameter,
-
-		Field:"parameter",
-
-		Type:"bytes",
-
-		Optional:false,
-	},
-
-	EnvelopeField {
-		Carrier:Carrier::gRPC,
-
-		Role:FieldRole::Result,
-
-		Field:"result",
-
-		Type:"bytes",
-
-		Optional:false,
-	},
-
-	EnvelopeField {
-		Carrier:Carrier::gRPC,
-
-		Role:FieldRole::Error,
-
-		Field:"error",
-
-		Type:"message",
-
-		Optional:true,
-	},
-
-	EnvelopeField {
-		Carrier:Carrier::gRPC,
-
-		Role:FieldRole::Code,
-
-		Field:"code",
-
-		Type:"number",
-
-		Optional:false,
-	},
-
-	EnvelopeField {
-		Carrier:Carrier::gRPC,
-
-		Role:FieldRole::Message,
-
-		Field:"message",
-
-		Type:"string",
-
-		Optional:false,
-	},
-
-	EnvelopeField {
-		Carrier:Carrier::gRPC,
-
-		Role:FieldRole::Data,
-
-		Field:"data",
-
-		Type:"bytes",
-
-		Optional:false,
-	},
-
-	EnvelopeField {
-		Carrier:Carrier::gRPC,
-
-		Role:FieldRole::RequestIdentifierToCancel,
-
-		Field:"request_identifier_to_cancel",
-
-		Type:"number",
-
-		Optional:false,
-	},
-
-	EnvelopeField {
-		Carrier:Carrier::WebSocket,
-
-		Role:FieldRole::Correlation,
-
-		Field:"id",
-
-		Type:"number",
-
-		Optional:false,
-	},
-
-	EnvelopeField {
-		Carrier:Carrier::WebSocket,
-
-		Role:FieldRole::Method,
-
-		Field:"method",
-
-		Type:"string",
-
-		Optional:false,
-	},
-
-	EnvelopeField {
-		Carrier:Carrier::WebSocket,
-
-		Role:FieldRole::Parameters,
-
-		Field:"params",
-
-		Type:"array",
-
-		Optional:false,
-	},
-
-	EnvelopeField {
-		Carrier:Carrier::WebSocket,
-
-		Role:FieldRole::Result,
-
-		Field:"result",
-
-		Type:"any",
-
-		Optional:true,
-	},
-
-	EnvelopeField {
-		Carrier:Carrier::WebSocket,
-
-		Role:FieldRole::Error,
-
-		Field:"error",
-
-		Type:"string",
-
-		Optional:true,
-	},
-
-	EnvelopeField {
-		Carrier:Carrier::TauriIPC,
-
-		Role:FieldRole::Correlation,
-
-		Field:"correlationID",
-
-		Type:"string",
-
-		Optional:false,
-	},
-
-	EnvelopeField {
-		Carrier:Carrier::TauriIPC,
-
-		Role:FieldRole::Method,
-
-		Field:"method",
-
-		Type:"string",
-
-		Optional:false,
-	},
-
-	EnvelopeField {
-		Carrier:Carrier::TauriIPC,
-
-		Role:FieldRole::Parameters,
-
-		Field:"params",
-
-		Type:"array",
-
-		Optional:false,
-	},
-
-	EnvelopeField {
-		Carrier:Carrier::TauriIPC,
-
-		Role:FieldRole::Origin,
-
-		Field:"Origin",
-
-		Type:"string",
-
-		Optional:true,
-	},
-
-	EnvelopeField {
-		Carrier:Carrier::TauriIPC,
-
-		Role:FieldRole::Channel,
-
-		Field:"channel",
-
-		Type:"string",
-
-		Optional:false,
-	},
-
-	EnvelopeField {
-		Carrier:Carrier::TauriIPC,
-
-		Role:FieldRole::Kind,
-
-		Field:"Kind",
-
-		Type:"string",
-
-		Optional:false,
-	},
-
-	EnvelopeField {
-		Carrier:Carrier::TauriIPC,
-
-		Role:FieldRole::Type,
-
-		Field:"Type",
-
-		Type:"string",
-
-		Optional:false,
-	},
-
-	EnvelopeField {
-		Carrier:Carrier::TauriIPC,
-
-		Role:FieldRole::CancelCorrelation,
-
-		Field:"CorrelationID",
-
-		Type:"string",
-
-		Optional:false,
-	},
-
-	EnvelopeField {
-		Carrier:Carrier::TauriIPC,
-
-		Role:FieldRole::Reason,
-
-		Field:"Reason",
-
-		Type:"string",
-
-		Optional:false,
-	},
-
-	EnvelopeField {
-		Carrier:Carrier::IPC,
-
-		Role:FieldRole::MessageType,
-
-		Field:"message_type",
-
-		Type:"string",
-
-		Optional:false,
-	},
-
-	EnvelopeField {
-		Carrier:Carrier::IPC,
-
-		Role:FieldRole::MessageID,
-
-		Field:"message_id",
-
-		Type:"string",
-
-		Optional:false,
-	},
-
-	EnvelopeField {
-		Carrier:Carrier::IPC,
-
-		Role:FieldRole::Timestamp,
-
-		Field:"timestamp",
-
-		Type:"number",
-
-		Optional:false,
-	},
-
-	EnvelopeField {
-		Carrier:Carrier::IPC,
-
-		Role:FieldRole::Payload,
-
-		Field:"payload",
-
-		Type:"bytes",
-
-		Optional:false,
-	},
-
-	EnvelopeField {
-		Carrier:Carrier::IPC,
-
-		Role:FieldRole::Metadata,
-
-		Field:"metadata",
-
-		Type:"object",
-
-		Optional:true,
-	},
-
+/// Shared transport-policy string pool for envelope field/type and coalescing channel names.
+const STRINGS:&[&'static str] = &[
+	"request",
+	"response",
+	"notification",
+	"cancel",
+	"channel_id",
+	"request_identifier",
+	"method",
+	"parameter",
+	"result",
+	"error",
+	"code",
+	"message",
+	"data",
+	"request_identifier_to_cancel",
+	"id",
+	"params",
+	"correlationID",
+	"Origin",
+	"channel",
+	"Kind",
+	"Type",
+	"CorrelationID",
+	"Reason",
+	"message_type",
+	"message_id",
+	"timestamp",
+	"payload",
+	"metadata",
+	"bytes",
+	"number",
+	"string",
+	"array",
+	"any",
+	"object",
+	"sky://decorations/changed",
+	"sky://diagnostics/changed",
+	"sky://configuration/changed",
+	"sky://statusbar/create",
+	"sky://statusbar/set-entry",
+	"sky://statusbar/update",
+	"sky://statusbar/dispose",
+	"sky://statusbar/dispose-entry",
+	"sky://statusbar/set-message",
+	"sky://statusbar/dispose-message",
 ];
+
+const fn Text(Pool:&[&'static str], Column:&[u16], Index:usize) -> &'static str {
+	Pool[Column[Index] as usize]
+}
+
+const ENVELOPE_CARRIER:&[u16] = &[
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1,
+	1, 1, 1, 3, 3, 3, 3, 3, 3, 3, 3, 3, 5, 5, 5, 5,
+	5,
+];
+
+const ENVELOPE_ROLE:&[u16] = &[
+	18, 19, 20, 21, 17, 16, 2, 25, 4, 5, 22, 23, 24, 26, 0, 2,
+	3, 4, 5, 0, 2, 3, 6, 10, 7, 8, 1, 9, 11, 12, 13, 14,
+	15,
+];
+
+const ENVELOPE_FIELD:&[u16] = &[
+	0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 6,
+	15, 8, 9, 16, 6, 15, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26,
+	27,
+];
+
+const ENVELOPE_TYPE:&[u16] = &[
+	28, 28, 28, 28, 29, 29, 30, 28, 28, 11, 29, 30, 28, 29, 29, 30,
+	31, 32, 30, 30, 30, 31, 30, 30, 30, 30, 30, 30, 30, 30, 29, 28,
+	33,
+];
+
+const ENVELOPE_OPTIONAL:&[u16] = &[
+	1, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0,
+	0, 1, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	1,
+];
+
+const fn Build_Envelope_Fields() -> [EnvelopeField; 33] {
+	let mut Rows:[EnvelopeField; 33] = [EnvelopeField {
+		Carrier:Carrier::gRPC,
+		Role:FieldRole::Correlation,
+		Field:"",
+		Type:"",
+		Optional:false,
+	}; 33];
+
+	let mut Index = 0usize;
+
+	while Index < 33 {
+		Rows[Index] = EnvelopeField {
+			Carrier:Carrier::All[ENVELOPE_CARRIER[Index] as usize],
+			Role:FieldRole::All[ENVELOPE_ROLE[Index] as usize],
+			Field:Text(STRINGS, ENVELOPE_FIELD, Index),
+			Type:Text(STRINGS, ENVELOPE_TYPE, Index),
+			Optional:ENVELOPE_OPTIONAL[Index] != 0,
+		};
+
+		Index += 1;
+	}
+
+	Rows
+}
+
+/// Every envelope field row in carrier then role order.
+pub const ENVELOPE_FIELDS:&[EnvelopeField] = &Build_Envelope_Fields();
 
 /// Envelope field indices sorted by carrier then role for binary-search lookup.
 const ENVELOPE_ORDER:&[u16] = &[
@@ -1180,149 +840,60 @@ pub struct CoalescingPolicy {
 	pub MaxBytes:u32,
 }
 
-/// Every coalescable renderer channel row.
-pub const COALESCING_POLICIES:&[CoalescingPolicy] = &[
-	CoalescingPolicy {
-		Channel:"sky://decorations/changed",
-
-		Mode:Coalescing::MergeByKey,
-
-		Capacity:4096,
-
-		WindowMilliseconds:8,
-
-		MaxItems:4096,
-
-		MaxBytes:8388608,
-	},
-
-	CoalescingPolicy {
-		Channel:"sky://diagnostics/changed",
-
-		Mode:Coalescing::MergeByKey,
-
-		Capacity:4096,
-
-		WindowMilliseconds:8,
-
-		MaxItems:4096,
-
-		MaxBytes:8388608,
-	},
-
-	CoalescingPolicy {
-		Channel:"sky://configuration/changed",
-
-		Mode:Coalescing::MergeByKey,
-
-		Capacity:4096,
-
-		WindowMilliseconds:8,
-
-		MaxItems:4096,
-
-		MaxBytes:8388608,
-	},
-
-	CoalescingPolicy {
-		Channel:"sky://statusbar/create",
-
-		Mode:Coalescing::MergeByKey,
-
-		Capacity:4096,
-
-		WindowMilliseconds:8,
-
-		MaxItems:4096,
-
-		MaxBytes:8388608,
-	},
-
-	CoalescingPolicy {
-		Channel:"sky://statusbar/set-entry",
-
-		Mode:Coalescing::MergeByKey,
-
-		Capacity:4096,
-
-		WindowMilliseconds:8,
-
-		MaxItems:4096,
-
-		MaxBytes:8388608,
-	},
-
-	CoalescingPolicy {
-		Channel:"sky://statusbar/update",
-
-		Mode:Coalescing::MergeByKey,
-
-		Capacity:4096,
-
-		WindowMilliseconds:8,
-
-		MaxItems:4096,
-
-		MaxBytes:8388608,
-	},
-
-	CoalescingPolicy {
-		Channel:"sky://statusbar/dispose",
-
-		Mode:Coalescing::MergeByKey,
-
-		Capacity:4096,
-
-		WindowMilliseconds:8,
-
-		MaxItems:4096,
-
-		MaxBytes:8388608,
-	},
-
-	CoalescingPolicy {
-		Channel:"sky://statusbar/dispose-entry",
-
-		Mode:Coalescing::MergeByKey,
-
-		Capacity:4096,
-
-		WindowMilliseconds:8,
-
-		MaxItems:4096,
-
-		MaxBytes:8388608,
-	},
-
-	CoalescingPolicy {
-		Channel:"sky://statusbar/set-message",
-
-		Mode:Coalescing::MergeByKey,
-
-		Capacity:4096,
-
-		WindowMilliseconds:8,
-
-		MaxItems:4096,
-
-		MaxBytes:8388608,
-	},
-
-	CoalescingPolicy {
-		Channel:"sky://statusbar/dispose-message",
-
-		Mode:Coalescing::MergeByKey,
-
-		Capacity:4096,
-
-		WindowMilliseconds:8,
-
-		MaxItems:4096,
-
-		MaxBytes:8388608,
-	},
-
+const COALESCING_CHANNEL:&[u16] = &[
+	34, 35, 36, 37, 38, 39, 40, 41, 42, 43,
 ];
+
+const COALESCING_MODE:&[u16] = &[
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+];
+
+const COALESCING_CAPACITY:&[u32] = &[
+	4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096,
+];
+
+const COALESCING_WINDOW_MILLISECONDS:&[u32] = &[
+	8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
+];
+
+const COALESCING_MAX_ITEMS:&[u32] = &[
+	4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096,
+];
+
+const COALESCING_MAX_BYTES:&[u32] = &[
+	8388608, 8388608, 8388608, 8388608, 8388608, 8388608, 8388608, 8388608, 8388608, 8388608,
+];
+
+const fn Build_Coalescing() -> [CoalescingPolicy; 10] {
+	let mut Rows:[CoalescingPolicy; 10] = [CoalescingPolicy {
+		Channel:"",
+		Mode:Coalescing::MergeByKey,
+		Capacity:0,
+		WindowMilliseconds:0,
+		MaxItems:0,
+		MaxBytes:0,
+	}; 10];
+
+	let mut Index = 0usize;
+
+	while Index < 10 {
+		Rows[Index] = CoalescingPolicy {
+			Channel:Text(STRINGS, COALESCING_CHANNEL, Index),
+			Mode:Coalescing::All[COALESCING_MODE[Index] as usize],
+			Capacity:COALESCING_CAPACITY[Index],
+			WindowMilliseconds:COALESCING_WINDOW_MILLISECONDS[Index],
+			MaxItems:COALESCING_MAX_ITEMS[Index],
+			MaxBytes:COALESCING_MAX_BYTES[Index],
+		};
+
+		Index += 1;
+	}
+
+	Rows
+}
+
+/// Every coalescable renderer channel row.
+pub const COALESCING_POLICIES:&[CoalescingPolicy] = &Build_Coalescing();
 
 /// Coalescing policy indices sorted by channel for binary-search lookup.
 const COALESCING_ORDER:&[u16] = &[

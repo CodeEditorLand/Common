@@ -207,14 +207,16 @@ export interface CarrierPolicy {
 	readonly Coalescing: Coalescing;
 }
 
-export const CARRIER_POLICIES: readonly CarrierPolicy[] = [
-	{ Carrier: Carrier.gRPC, Framing: Framing.gRPCLengthPrefixed, Envelope: EnvelopeKind.Vine, Correlation: Correlation.RequestIdentifier, Cancellation: Cancellation.gRPCCancel, ErrorShape: ErrorShape.RPCError, Backpressure: Backpressure.Bounded, Capacity: 1024, Coalescing: Coalescing.Bounded },
-	{ Carrier: Carrier.WebSocket, Framing: Framing.StructuredMessage, Envelope: EnvelopeKind.JSONRPC, Correlation: Correlation.NumericID, Cancellation: Cancellation.None, ErrorShape: ErrorShape.JSONError, Backpressure: Backpressure.Bounded, Capacity: 4096, Coalescing: Coalescing.None },
-	{ Carrier: Carrier.MessagePort, Framing: Framing.StructuredMessage, Envelope: EnvelopeKind.OpaqueBytes, Correlation: Correlation.None, Cancellation: Cancellation.None, ErrorShape: ErrorShape.OpaqueBytes, Backpressure: Backpressure.None, Capacity: 0, Coalescing: Coalescing.None },
-	{ Carrier: Carrier.TauriIPC, Framing: Framing.StructuredMessage, Envelope: EnvelopeKind.Tauri, Correlation: Correlation.CorrelationID, Cancellation: Cancellation.TauriCancelEnvelope, ErrorShape: ErrorShape.StructuredError, Backpressure: Backpressure.DropOldest, Capacity: 1024, Coalescing: Coalescing.None },
-	{ Carrier: Carrier.Stdio, Framing: Framing.LengthPrefixed, Envelope: EnvelopeKind.OpaqueBytes, Correlation: Correlation.None, Cancellation: Cancellation.None, ErrorShape: ErrorShape.OpaqueBytes, Backpressure: Backpressure.None, Capacity: 0, Coalescing: Coalescing.None },
-	{ Carrier: Carrier.IPC, Framing: Framing.LengthPrefixed, Envelope: EnvelopeKind.JSONMessage, Correlation: Correlation.MessageID, Cancellation: Cancellation.None, ErrorShape: ErrorShape.StructuredError, Backpressure: Backpressure.None, Capacity: 0, Coalescing: Coalescing.None },
+const CarrierPolicyColumns: readonly (readonly [Carrier, Framing, EnvelopeKind, Correlation, Cancellation, ErrorShape, Backpressure, number, Coalescing])[] = [
+	["gRPC", "gRPCLengthPrefixed", "vine", "requestIdentifier", "gRPCCancel", "rpcError", "bounded", 1024, "bounded"],
+	["WebSocket", "structuredMessage", "JSONRPC", "numericID", "none", "JSONError", "bounded", 4096, "none"],
+	["MessagePort", "structuredMessage", "opaqueBytes", "none", "none", "opaqueBytes", "none", 0, "none"],
+	["TauriIPC", "structuredMessage", "tauri", "correlationID", "tauriCancelEnvelope", "structuredError", "dropOldest", 1024, "none"],
+	["stdio", "lengthPrefixed", "opaqueBytes", "none", "none", "opaqueBytes", "none", 0, "none"],
+	["IPC", "lengthPrefixed", "JSONMessage", "messageID", "none", "structuredError", "none", 0, "none"],
 ];
+
+export const CARRIER_POLICIES: readonly CarrierPolicy[] = CarrierPolicyColumns.map(([CarrierValue, FramingValue, EnvelopeValue, CorrelationValue, CancellationValue, ErrorShapeValue, BackpressureValue, Capacity, CoalescingValue]) => ({ Carrier: CarrierValue, Framing: FramingValue, Envelope: EnvelopeValue, Correlation: CorrelationValue, Cancellation: CancellationValue, ErrorShape: ErrorShapeValue, Backpressure: BackpressureValue, Capacity, Coalescing: CoalescingValue }));
 
 export const ResolveCarrier = (Value: Carrier): CarrierPolicy => CARRIER_POLICIES.find((Row) => Row.Carrier === Value) ?? CARRIER_POLICIES[0]!;
 
@@ -230,77 +232,45 @@ export interface EnvelopeField {
 	readonly Optional: boolean;
 }
 
-export const ENVELOPE_FIELDS: readonly EnvelopeField[] = [
-	{ Carrier: Carrier.gRPC, Role: FieldRole.Request, Field: "request", Type: "bytes", Optional: true },
-	{ Carrier: Carrier.gRPC, Role: FieldRole.Response, Field: "response", Type: "bytes", Optional: true },
-	{ Carrier: Carrier.gRPC, Role: FieldRole.Notification, Field: "notification", Type: "bytes", Optional: true },
-	{ Carrier: Carrier.gRPC, Role: FieldRole.Cancel, Field: "cancel", Type: "bytes", Optional: true },
-	{ Carrier: Carrier.gRPC, Role: FieldRole.ChannelID, Field: "channel_id", Type: "number", Optional: true },
-	{ Carrier: Carrier.gRPC, Role: FieldRole.RequestIdentifier, Field: "request_identifier", Type: "number", Optional: false },
-	{ Carrier: Carrier.gRPC, Role: FieldRole.Method, Field: "method", Type: "string", Optional: false },
-	{ Carrier: Carrier.gRPC, Role: FieldRole.Parameter, Field: "parameter", Type: "bytes", Optional: false },
-	{ Carrier: Carrier.gRPC, Role: FieldRole.Result, Field: "result", Type: "bytes", Optional: false },
-	{ Carrier: Carrier.gRPC, Role: FieldRole.Error, Field: "error", Type: "message", Optional: true },
-	{ Carrier: Carrier.gRPC, Role: FieldRole.Code, Field: "code", Type: "number", Optional: false },
-	{ Carrier: Carrier.gRPC, Role: FieldRole.Message, Field: "message", Type: "string", Optional: false },
-	{ Carrier: Carrier.gRPC, Role: FieldRole.Data, Field: "data", Type: "bytes", Optional: false },
-	{ Carrier: Carrier.gRPC, Role: FieldRole.RequestIdentifierToCancel, Field: "request_identifier_to_cancel", Type: "number", Optional: false },
-	{ Carrier: Carrier.WebSocket, Role: FieldRole.Correlation, Field: "id", Type: "number", Optional: false },
-	{ Carrier: Carrier.WebSocket, Role: FieldRole.Method, Field: "method", Type: "string", Optional: false },
-	{ Carrier: Carrier.WebSocket, Role: FieldRole.Parameters, Field: "params", Type: "array", Optional: false },
-	{ Carrier: Carrier.WebSocket, Role: FieldRole.Result, Field: "result", Type: "any", Optional: true },
-	{ Carrier: Carrier.WebSocket, Role: FieldRole.Error, Field: "error", Type: "string", Optional: true },
-	{ Carrier: Carrier.TauriIPC, Role: FieldRole.Correlation, Field: "correlationID", Type: "string", Optional: false },
-	{ Carrier: Carrier.TauriIPC, Role: FieldRole.Method, Field: "method", Type: "string", Optional: false },
-	{ Carrier: Carrier.TauriIPC, Role: FieldRole.Parameters, Field: "params", Type: "array", Optional: false },
-	{ Carrier: Carrier.TauriIPC, Role: FieldRole.Origin, Field: "Origin", Type: "string", Optional: true },
-	{ Carrier: Carrier.TauriIPC, Role: FieldRole.Channel, Field: "channel", Type: "string", Optional: false },
-	{ Carrier: Carrier.TauriIPC, Role: FieldRole.Kind, Field: "Kind", Type: "string", Optional: false },
-	{ Carrier: Carrier.TauriIPC, Role: FieldRole.Type, Field: "Type", Type: "string", Optional: false },
-	{ Carrier: Carrier.TauriIPC, Role: FieldRole.CancelCorrelation, Field: "CorrelationID", Type: "string", Optional: false },
-	{ Carrier: Carrier.TauriIPC, Role: FieldRole.Reason, Field: "Reason", Type: "string", Optional: false },
-	{ Carrier: Carrier.IPC, Role: FieldRole.MessageType, Field: "message_type", Type: "string", Optional: false },
-	{ Carrier: Carrier.IPC, Role: FieldRole.MessageID, Field: "message_id", Type: "string", Optional: false },
-	{ Carrier: Carrier.IPC, Role: FieldRole.Timestamp, Field: "timestamp", Type: "number", Optional: false },
-	{ Carrier: Carrier.IPC, Role: FieldRole.Payload, Field: "payload", Type: "bytes", Optional: false },
-	{ Carrier: Carrier.IPC, Role: FieldRole.Metadata, Field: "metadata", Type: "object", Optional: true },
+const EnvelopeFieldColumns: readonly (readonly [Carrier, FieldRole, string, string, number])[] = [
+	["gRPC", "request", "request", "bytes", 1],
+	["gRPC", "response", "response", "bytes", 1],
+	["gRPC", "notification", "notification", "bytes", 1],
+	["gRPC", "cancel", "cancel", "bytes", 1],
+	["gRPC", "channelID", "channel_id", "number", 1],
+	["gRPC", "requestIdentifier", "request_identifier", "number", 0],
+	["gRPC", "method", "method", "string", 0],
+	["gRPC", "parameter", "parameter", "bytes", 0],
+	["gRPC", "result", "result", "bytes", 0],
+	["gRPC", "error", "error", "message", 1],
+	["gRPC", "code", "code", "number", 0],
+	["gRPC", "message", "message", "string", 0],
+	["gRPC", "data", "data", "bytes", 0],
+	["gRPC", "requestIdentifierToCancel", "request_identifier_to_cancel", "number", 0],
+	["WebSocket", "correlation", "id", "number", 0],
+	["WebSocket", "method", "method", "string", 0],
+	["WebSocket", "parameters", "params", "array", 0],
+	["WebSocket", "result", "result", "any", 1],
+	["WebSocket", "error", "error", "string", 1],
+	["TauriIPC", "correlation", "correlationID", "string", 0],
+	["TauriIPC", "method", "method", "string", 0],
+	["TauriIPC", "parameters", "params", "array", 0],
+	["TauriIPC", "origin", "Origin", "string", 1],
+	["TauriIPC", "channel", "channel", "string", 0],
+	["TauriIPC", "kind", "Kind", "string", 0],
+	["TauriIPC", "type", "Type", "string", 0],
+	["TauriIPC", "cancelCorrelation", "CorrelationID", "string", 0],
+	["TauriIPC", "reason", "Reason", "string", 0],
+	["IPC", "messageType", "message_type", "string", 0],
+	["IPC", "messageID", "message_id", "string", 0],
+	["IPC", "timestamp", "timestamp", "number", 0],
+	["IPC", "payload", "payload", "bytes", 0],
+	["IPC", "metadata", "metadata", "object", 1],
 ];
 
-const EnvelopeOrder: readonly number[] = [
-	29,
-	28,
-	32,
-	31,
-	30,
-	26,
-	23,
-	19,
-	24,
-	20,
-	22,
-	21,
-	27,
-	25,
-	14,
-	18,
-	15,
-	16,
-	17,
-	3,
-	4,
-	10,
-	12,
-	9,
-	11,
-	6,
-	2,
-	7,
-	0,
-	5,
-	13,
-	1,
-	8,
-];
+export const ENVELOPE_FIELDS: readonly EnvelopeField[] = EnvelopeFieldColumns.map(([CarrierValue, RoleValue, FieldValue, TypeValue, OptionalValue]) => ({ Carrier: CarrierValue, Role: RoleValue, Field: FieldValue, Type: TypeValue, Optional: OptionalValue === 1 }));
+
+const EnvelopeOrder: readonly number[] = [29, 28, 32, 31, 30, 26, 23, 19, 24, 20, 22, 21, 27, 25, 14, 18, 15, 16, 17, 3, 4, 10, 12, 9, 11, 6, 2, 7, 0, 5, 13, 1, 8];
 
 export const ResolveField = (CarrierValue: Carrier, RoleValue: FieldRole): EnvelopeField | undefined => {
 	let Low = 0;
@@ -329,31 +299,22 @@ export interface CoalescingPolicy {
 	readonly MaxBytes: number;
 }
 
-export const COALESCING_POLICIES: readonly CoalescingPolicy[] = [
-	{ Channel: "sky://decorations/changed", Mode: Coalescing.MergeByKey, Capacity: 4096, WindowMilliseconds: 8, MaxItems: 4096, MaxBytes: 8388608 },
-	{ Channel: "sky://diagnostics/changed", Mode: Coalescing.MergeByKey, Capacity: 4096, WindowMilliseconds: 8, MaxItems: 4096, MaxBytes: 8388608 },
-	{ Channel: "sky://configuration/changed", Mode: Coalescing.MergeByKey, Capacity: 4096, WindowMilliseconds: 8, MaxItems: 4096, MaxBytes: 8388608 },
-	{ Channel: "sky://statusbar/create", Mode: Coalescing.MergeByKey, Capacity: 4096, WindowMilliseconds: 8, MaxItems: 4096, MaxBytes: 8388608 },
-	{ Channel: "sky://statusbar/set-entry", Mode: Coalescing.MergeByKey, Capacity: 4096, WindowMilliseconds: 8, MaxItems: 4096, MaxBytes: 8388608 },
-	{ Channel: "sky://statusbar/update", Mode: Coalescing.MergeByKey, Capacity: 4096, WindowMilliseconds: 8, MaxItems: 4096, MaxBytes: 8388608 },
-	{ Channel: "sky://statusbar/dispose", Mode: Coalescing.MergeByKey, Capacity: 4096, WindowMilliseconds: 8, MaxItems: 4096, MaxBytes: 8388608 },
-	{ Channel: "sky://statusbar/dispose-entry", Mode: Coalescing.MergeByKey, Capacity: 4096, WindowMilliseconds: 8, MaxItems: 4096, MaxBytes: 8388608 },
-	{ Channel: "sky://statusbar/set-message", Mode: Coalescing.MergeByKey, Capacity: 4096, WindowMilliseconds: 8, MaxItems: 4096, MaxBytes: 8388608 },
-	{ Channel: "sky://statusbar/dispose-message", Mode: Coalescing.MergeByKey, Capacity: 4096, WindowMilliseconds: 8, MaxItems: 4096, MaxBytes: 8388608 },
+const CoalescingPolicyColumns: readonly (readonly [string, Coalescing, number, number, number, number])[] = [
+	["sky://decorations/changed", "mergeByKey", 4096, 8, 4096, 8388608],
+	["sky://diagnostics/changed", "mergeByKey", 4096, 8, 4096, 8388608],
+	["sky://configuration/changed", "mergeByKey", 4096, 8, 4096, 8388608],
+	["sky://statusbar/create", "mergeByKey", 4096, 8, 4096, 8388608],
+	["sky://statusbar/set-entry", "mergeByKey", 4096, 8, 4096, 8388608],
+	["sky://statusbar/update", "mergeByKey", 4096, 8, 4096, 8388608],
+	["sky://statusbar/dispose", "mergeByKey", 4096, 8, 4096, 8388608],
+	["sky://statusbar/dispose-entry", "mergeByKey", 4096, 8, 4096, 8388608],
+	["sky://statusbar/set-message", "mergeByKey", 4096, 8, 4096, 8388608],
+	["sky://statusbar/dispose-message", "mergeByKey", 4096, 8, 4096, 8388608],
 ];
 
-const CoalescingOrder: readonly number[] = [
-	2,
-	0,
-	1,
-	3,
-	6,
-	7,
-	9,
-	4,
-	8,
-	5,
-];
+export const COALESCING_POLICIES: readonly CoalescingPolicy[] = CoalescingPolicyColumns.map(([Channel, ModeValue, Capacity, WindowMilliseconds, MaxItems, MaxBytes]) => ({ Channel, Mode: ModeValue, Capacity, WindowMilliseconds, MaxItems, MaxBytes }));
+
+const CoalescingOrder: readonly number[] = [2, 0, 1, 3, 6, 7, 9, 4, 8, 5];
 
 export const ResolveCoalescing = (Channel: string): CoalescingPolicy | undefined => {
 	let Low = 0;

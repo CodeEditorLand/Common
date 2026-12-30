@@ -59,9 +59,7 @@ pub fn Fn(Root:&Path, Silent_Scan:bool) -> Result<Summary::Struct, String> {
 
 		Summary.Files_Scanned += 1;
 
-		let Relative = super::super::Files::Slash::Fn(
-			&Path.strip_prefix(Root).unwrap_or(Path).to_string_lossy(),
-		);
+		let Relative = Hosted::Path::Relative_Or::Fn(Root, Path);
 
 		for (Line, Token) in super::super::Scan::Scan_Text::Fn(&Text) {
 			if super::super::Rule::TokenAllowed::Fn(&Relative, Token) {

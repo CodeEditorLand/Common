@@ -369,6 +369,11 @@ fn materializer_writes_skips_and_renders_constants() {
 
 	assert_eq!(Constant::Quote("a\"b\\c\n"), "\"a\\\"b\\\\c\\n\"");
 
+	assert_eq!(
+		Constant::Quote("a\u{1}b"),
+		"\"a\\u0001b\""
+	);
+
 	let _ = std::fs::remove_dir_all(&Root);
 }
 

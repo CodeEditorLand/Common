@@ -134,6 +134,7 @@ impl Family {
 }
 
 /// One authored provider-registration family row.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub struct Row {
 	pub Family:Family,
 
