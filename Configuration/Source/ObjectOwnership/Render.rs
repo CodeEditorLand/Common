@@ -72,16 +72,40 @@ fn Escape_TypeScript(Text:&str) -> String {
 	Output
 }
 
-/// Intern one string into the shared pool and return its `u16` index.
-fn Intern(Pool:&mut Vec<String>, Value:&str) -> u16 {
-	if let Some(Index) = Pool.iter().position(|Each| Each == Value) {
-		return Index as u16;
+/// One rendered TypeScript row literal.
+fn TypeScript_Row(Row:&Row) -> String {
+	let mut Registries = String::new();
+
+	for (Index, Registry) in Row.Runtime_Registries.iter().enumerate() {
+		if Index > 0 {
+			let _ = write!(Registries, ", ");
+		}
+
+		let _ = write!(
+			Registries,
+			"{{ Path: \"{}\", Symbol: \"{}\", Role: \"{}\" }}",
+			Escape_TypeScript(Registry.Path),
+			Escape_TypeScript(Registry.Symbol),
+			Escape_TypeScript(Registry.Role)
+		);
 	}
 
-	Pool.push(Value.to_string());
-
-	(Pool.len() - 1) as u16
+	format!(
+		"\t{{ Family: \"{}\", Symbol: \"{}\", IDShape: \"{}\", Registration: \"{}\", Disposal: \"{}\", OwnerRole: \"{}\", Authority: \"{}\", RuntimeRegistries: [{}], DomPrefix: \"{}\", DomAttribute: \"{}\", Docs: \"{}\" }},",
+		Row.Family.As_Str(),
+		Escape_TypeScript(Row.Symbol),
+		Row.ID_Shape.As_Str(),
+		Row.Registration.As_Str(),
+		Row.Disposal.As_Str(),
+		Row.Owner_Role.As_Str(),
+		Escape_TypeScript(Row.Authority),
+		Registries,
+		Escape_TypeScript(Row.Dom_Prefix),
+		Escape_TypeScript(Row.Dom_Attribute),
+		Escape_TypeScript(Row.Docs)
+	)
 }
+
 /// Renders the generated TypeScript projection.
 pub fn TypeScript() -> String {
 	let mut Output = String::from({
@@ -160,131 +184,24 @@ export const ObjectOwnershipRows: readonly ObjectOwnershipRow[] = [
 		Eliminated
 	});
 
-	let mut Pool:Vec<String> = Vec::new();
-
-	let mut Family_Index:Vec<u16> = Vec::new();
-
-	let mut Symbol_Index:Vec<u16> = Vec::new();
-
-	let mut ID_Shape_Index:Vec<u16> = Vec::new();
-
-	let mut Registration_Index:Vec<u16> = Vec::new();
-
-	let mut Disposal_Index:Vec<u16> = Vec::new();
-
-	let mut Owner_Role_Index:Vec<u16> = Vec::new();
-
-	let mut Authority_Index:Vec<u16> = Vec::new();
-
-	let mut Runtime_Registries_Index:Vec<Vec<u16>> = Vec::new();
-
-	let mut Dom_Prefix_Index:Vec<u16> = Vec::new();
-
-	let mut Dom_Attribute_Index:Vec<u16> = Vec::new();
-
-	let mut Docs_Index:Vec<u16> = Vec::new();
-
 	for Row in Rows {
-		Family_Index.push(Intern(&mut Pool, Row.Family.As_Str()));
+		Output.push_str(&TypeScript_Row(Row));
 
-		Symbol_Index.push(Intern(&mut Pool, Row.Symbol));
-
-		ID_Shape_Index.push(Intern(&mut Pool, Row.ID_Shape.As_Str()));
-
-		Registration_Index.push(Intern(&mut Pool, Row.Registration.As_Str()));
-
-		Disposal_Index.push(Intern(&mut Pool, Row.Disposal.As_Str()));
-
-		Owner_Role_Index.push(Intern(&mut Pool, Row.Owner_Role.As_Str()));
-
-		Authority_Index.push(Intern(&mut Pool, Row.Authority));
-
-		let mut Registry_Row:Vec<u16> = Vec::new();
-
-		for Registry in Row.Runtime_Registries {
-			Registry_Row.push(Intern(&mut Pool, Registry.Path));
-
-			Registry_Row.push(Intern(&mut Pool, Registry.Symbol));
-
-			Registry_Row.push(Intern(&mut Pool, Registry.Role));
-		}
-
-		Runtime_Registries_Index.push(Registry_Row);
-
-		Dom_Prefix_Index.push(Intern(&mut Pool, Row.Dom_Prefix));
-
-		Dom_Attribute_Index.push(Intern(&mut Pool, Row.Dom_Attribute));
-
-		Docs_Index.push(Intern(&mut Pool, Row.Docs));
+		Output.push('\n');
 	}
 
-	Output.push_str("const ObjectOwnershipStrings = [\n");
-
-	for Value in &Pool {
-		let _ = writeln!(Output, "\t\"{}\",", Escape_TypeScript(Value));
-	}
-
-	Output.push_str("] as const;\n\n");
-
-	Output.push_str("const ObjectOwnershipRowsValues: readonly (readonly [number, number, number, number, number, number, number, readonly number[], number, number, number])[] = [\n");
-
-	for (Index, Row) in Rows.iter().enumerate() {
-		let Registries:Vec<String> = Runtime_Registries_Index[Index]
-			.iter()
-			.map(|One| One.to_string())
-			.collect();
-
-		let _ = writeln!(
-			Output,
-			"\t[{}, {}, {}, {}, {}, {}, {}, [{}], {}, {}, {}],",
-			Family_Index[Index],
-			Symbol_Index[Index],
-			ID_Shape_Index[Index],
-			Registration_Index[Index],
-			Disposal_Index[Index],
-			Owner_Role_Index[Index],
-			Authority_Index[Index],
-			Registries.join(", "),
-			Dom_Prefix_Index[Index],
-			Dom_Attribute_Index[Index],
-			Docs_Index[Index]
-		);
-	}
-
-	Output.push_str("];\n\n");
-
-	Output.push_str("const DecodeObjectOwnershipRow = (Values: readonly [number, number, number, number, number, number, number, readonly number[], number, number, number]): ObjectOwnershipRow => {\n\tconst [Family, Symbol, IDShape, Registration, Disposal, OwnerRole, Authority, RuntimeRegistries, DomPrefix, DomAttribute, Docs] = Values;\n\tconst Registries: ObjectOwnershipRuntimeRegistry[] = [];\n\tfor (let Index = 0; Index < RuntimeRegistries.length; Index += 3) {\n\t\tRegistries.push({\n\t\t\tPath: ObjectOwnershipStrings[RuntimeRegistries[Index]!]!,\n\t\t\tSymbol: ObjectOwnershipStrings[RuntimeRegistries[Index + 1]!]!,\n\t\t\tRole: ObjectOwnershipStrings[RuntimeRegistries[Index + 2]!]!,\n\t\t});\n\t}\n\treturn {\n\t\tFamily: ObjectOwnershipStrings[Family]! as ObjectOwnershipFamily,\n\t\tSymbol: ObjectOwnershipStrings[Symbol]!,\n\t\tIDShape: ObjectOwnershipStrings[IDShape]! as ObjectOwnershipIDShape,\n\t\tRegistration: ObjectOwnershipStrings[Registration]! as ObjectOwnershipRegistration,\n\t\tDisposal: ObjectOwnershipStrings[Disposal]! as ObjectOwnershipDisposal,\n\t\tOwnerRole: ObjectOwnershipStrings[OwnerRole]! as ObjectOwnershipOwnerRole,\n\t\tAuthority: ObjectOwnershipStrings[Authority]!,\n\t\tRuntimeRegistries: Registries,\n\t\tDomPrefix: ObjectOwnershipStrings[DomPrefix]!,\n\t\tDomAttribute: ObjectOwnershipStrings[DomAttribute]!,\n\t\tDocs: ObjectOwnershipStrings[Docs]!,\n\t};\n};\n\nexport const ObjectOwnershipRows: readonly ObjectOwnershipRow[] = ObjectOwnershipRowsValues.map(DecodeObjectOwnershipRow);\n\n");
-
-	let mut Order:Vec<usize> = (0..Rows.len()).collect();
-
-	Order.sort_by(|Left, Right| {
-		Rows[*Left].Family.As_Str().cmp(Rows[*Right].Family.As_Str())
+	Output.push_str({
+		let Eliminated:&str = r#"];
+"#;
+		Eliminated
 	});
-
-	Output.push_str("const ObjectOwnershipOrder: readonly number[] = [\n");
-
-	for Index in &Order {
-		let _ = writeln!(Output, "\t{Index},");
-	}
-
-	Output.push_str("];\n\n");
 
 	Output.push_str({
 		let Eliminated:&str = r#"
 export const ObjectOwnershipRowOf = (
 	Family: ObjectOwnershipFamily,
-): ObjectOwnershipRow | undefined => {
-	let Low = 0;
-	let High = ObjectOwnershipOrder.length - 1;
-	while (Low <= High) {
-		const Middle = (Low + High) >>> 1;
-		const Row = ObjectOwnershipRows[ObjectOwnershipOrder[Middle]!]!;
-		if (Row.Family === Family) return Row;
-		if (Row.Family < Family) Low = Middle + 1;
-		else High = Middle - 1;
-	}
-	return undefined;
-};
+): ObjectOwnershipRow | undefined =>
+	ObjectOwnershipRows.find((Each) => Each.Family === Family);
 
 export const ObjectOwnershipKey = (
 	Family: ObjectOwnershipFamily,

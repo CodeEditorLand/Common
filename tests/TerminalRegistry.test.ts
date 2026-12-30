@@ -33,10 +33,37 @@ import {
 	ResolveTerminalPlatform,
 	TerminalDefaultStepsFor,
 	TerminalFallbackFor,
+	TerminalEnvironmentRows,
+	TerminalPersistenceRows,
 	TerminalPlatformMatches,
+	TerminalProfiles,
+	TerminalPTYBackends,
+	TerminalShells,
 } from "../TypeScript/Generated/TerminalRegistry.js";
 
 describe("generated terminal registry", () => {
+	it("binary-search lookup helpers resolve every generated row", () => {
+		for (const Row of TerminalShells) {
+			expect(FindTerminalShellByID(Row.ID)).toEqual(Row);
+		}
+
+		for (const Row of TerminalProfiles) {
+			expect(FindTerminalProfile(Row.Name)).toEqual(Row);
+		}
+
+		for (const Row of TerminalEnvironmentRows) {
+			expect(FindTerminalEnvironmentRow(Row.Symbol)).toEqual(Row);
+		}
+
+		for (const Row of TerminalPTYBackends) {
+			expect(FindTerminalPTYBackend(Row.ID)).toEqual(Row);
+		}
+
+		for (const Row of TerminalPersistenceRows) {
+			expect(FindTerminalPersistenceRow(Row.ID)).toEqual(Row);
+		}
+	});
+
 	it("resolves shell ids and aliases", () => {
 		expect(FindTerminalShell("PowerShell")?.ID).toBe("pwsh");
 

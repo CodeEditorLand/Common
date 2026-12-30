@@ -950,6 +950,21 @@ const DecodeTerminalPersistenceRow = (Values: readonly [number, number, number, 
 
 export const TerminalPersistenceRows: readonly TerminalPersistenceRow[] = TerminalPersistenceRowsValues.map(DecodeTerminalPersistenceRow);
 
+const TerminalShellOrder: readonly number[] = [1, 16, 6, 17, 18, 19, 3, 2, 20, 7, 12, 4, 14, 13, 10, 9, 11, 0, 8, 15, 5];
+
+
+const TerminalProfileOrder: readonly number[] = [6, 2, 4, 3, 0, 7, 1, 8, 5, 10, 11, 9];
+
+
+const TerminalEnvironmentOrder: readonly number[] = [4, 1, 17, 5, 6, 2, 3, 15, 12, 8, 7, 13, 0, 9, 16, 11, 10, 14];
+
+
+const TerminalPTYOrder: readonly number[] = [2, 1, 0, 3];
+
+
+const TerminalPersistenceOrder: readonly number[] = [13, 12, 10, 0, 14, 4, 3, 1, 2, 11, 15, 16, 7, 9, 8, 17, 5, 6];
+
+
 export type TerminalOperatingPlatform = "Windows" | "Unix";
 
 export const ResolveTerminalPlatform = (
@@ -970,10 +985,23 @@ export const TerminalPlatformMatches = (
 ): boolean =>
 	Required === "Any" || Required === ResolveTerminalPlatform(Platform);
 
+const FindTerminalRow = <Row,>(Rows: readonly Row[], Order: readonly number[], Key: string, Read: (Row: Row) => string): Row | undefined => {
+	let Low = 0;
+	let High = Order.length - 1;
+	while (Low <= High) {
+		const Middle = (Low + High) >>> 1;
+		const Row = Rows[Order[Middle]!]!;
+		const Current = Read(Row);
+		if (Current === Key) return Row;
+		if (Current < Key) Low = Middle + 1;
+		else High = Middle - 1;
+	}
+	return undefined;
+};
+
 export const FindTerminalShellByID = (
 	ID: string,
-): TerminalShellRow | undefined =>
-	TerminalShells.find((Each) => Each.ID === ID);
+): TerminalShellRow | undefined => FindTerminalRow(TerminalShells, TerminalShellOrder, ID, (Each) => Each.ID);
 
 export const FindTerminalShell = (
 	Name: string,
@@ -988,8 +1016,7 @@ export const FindTerminalShell = (
 
 export const FindTerminalProfile = (
 	Name: string,
-): TerminalProfileRow | undefined =>
-	TerminalProfiles.find((Each) => Each.Name === Name);
+): TerminalProfileRow | undefined => FindTerminalRow(TerminalProfiles, TerminalProfileOrder, Name, (Each) => Each.Name);
 
 export const TerminalDefaultStepsFor = (
 	Platform: TerminalOperatingPlatform,
@@ -1009,8 +1036,7 @@ export const TerminalFallbackFor = (
 
 export const FindTerminalEnvironmentRow = (
 	Symbol: string,
-): TerminalEnvironmentRow | undefined =>
-	TerminalEnvironmentRows.find((Each) => Each.Symbol === Symbol);
+): TerminalEnvironmentRow | undefined => FindTerminalRow(TerminalEnvironmentRows, TerminalEnvironmentOrder, Symbol, (Each) => Each.Symbol);
 
 export const FindTerminalOSCRow = (
 	Ps: number,
@@ -1023,12 +1049,10 @@ export const FindTerminalOSCRow = (
 
 export const FindTerminalPTYBackend = (
 	ID: string,
-): TerminalPTYBackendRow | undefined =>
-	TerminalPTYBackends.find((Each) => Each.ID === ID);
+): TerminalPTYBackendRow | undefined => FindTerminalRow(TerminalPTYBackends, TerminalPTYOrder, ID, (Each) => Each.ID);
 
 export const FindTerminalPersistenceRow = (
 	ID: string,
-): TerminalPersistenceRow | undefined =>
-	TerminalPersistenceRows.find((Each) => Each.ID === ID);
+): TerminalPersistenceRow | undefined => FindTerminalRow(TerminalPersistenceRows, TerminalPersistenceOrder, ID, (Each) => Each.ID);
 
 export * from "./TerminalRegistry/Constants.js";

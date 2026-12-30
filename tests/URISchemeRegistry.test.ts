@@ -36,6 +36,7 @@ import {
 	URISchemeNavigationAllows,
 	URISchemeOriginAllows,
 	ValidateURISchemeAuthorityPath,
+	URISchemes,
 } from "../TypeScript/Generated/URISchemeRegistry.js";
 
 const ExternalOpenSchemes = [
@@ -71,6 +72,20 @@ const ExternalOpenSchemes = [
 ];
 
 describe("generated URI-scheme registry", () => {
+	it("resolves every generated exact, prefix and fallback row", () => {
+		for (const Row of URISchemes) {
+			if (Row.Match === "Exact") {
+				expect(FindURISchemeRow(Row.Scheme.toUpperCase())).toEqual(Row);
+			} else if (Row.Match === "Prefix") {
+				expect(
+					FindURISchemeRow(Row.Scheme.replace("*", "probe")),
+				).toEqual(Row);
+			} else {
+				expect(FindURISchemeRow("unregistered-scheme")).toEqual(Row);
+			}
+		}
+	});
+
 	it("resolves exact, prefix and fallback rows ignoring case", () => {
 		expect(FindURISchemeRow("FILE").Symbol).toBe("File");
 
