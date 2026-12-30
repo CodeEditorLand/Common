@@ -32,7 +32,7 @@ export const ReplaceEnvironment = (
 	Source: Record<string, string | undefined>,
 ): void => {
 	for (const Key of Object.keys(Environment)) {
-		delete Environment[Key];
+		Reflect.deleteProperty(Environment, Key);
 	}
 
 	Object.assign(Environment, Source);
