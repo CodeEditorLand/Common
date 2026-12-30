@@ -21,6 +21,15 @@
 //!   constants and is re-exported by the main TypeScript projection.
 //! - `Digest()` is the FNV-1a 64-bit provenance stamp carried in both generated
 //!   projections.
+//! - Wire identifiers are a frozen external contract: `ID`, `OTelName` and
+//!   `OneDSName` are emitted verbatim over OTLP/1DS and matched by name in the
+//!   Maintain performance catalog and external dashboards, so historical
+//!   lowercase slugs such as `lifecycle:config:initialize` and
+//!   `mountain:exthost:request` are preserved verbatim. The generated Rust/TS
+//!   `Variant` names and property constants follow `work-naming`
+//!   (`LifecycleConfigurationInitialize`, `MountainExtensionHostRequest`,
+//!   `ExtHostMethod`); renaming a wire identifier requires an explicit
+//!   compatibility/migration decision, not a naming pass.
 //!
 //! ## Limits
 //!
@@ -466,6 +475,8 @@ pub const EVENTS:&[Event] = &[
 			Text("validation", true, Privacy::Operational, "validation"),
 		],
 	),
+	// Wire id is frozen (`config` slug); the generated variant carries the
+	// canonical full-word name.
 	Span(
 		"lifecycle:config:initialize",
 		"LifecycleConfigurationInitialize",
@@ -790,6 +801,8 @@ pub const EVENTS:&[Event] = &[
 		&[Text("update.stage", true, Privacy::Operational, "update.stage")],
 	),
 	// Extension host, tile, RPC and effect spans.
+	// Wire id and attribute keys are frozen (`exthost` slug); the generated
+	// variant and property constants carry the canonical full-word names.
 	Span(
 		"mountain:exthost:request",
 		"MountainExtensionHostRequest",

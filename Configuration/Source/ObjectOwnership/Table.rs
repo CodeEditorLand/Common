@@ -69,7 +69,7 @@ const SCMProvider_Registries:&[Runtime_Registry] = &[
 	Runtime_Registry {
 		Path:"Element/Mountain/Test/App/FunctionalSmoke.mjs",
 
-		Symbol:"orphanDomScmHandles",
+		Symbol:"orphanDomSCMHandles",
 
 		Role:"SCM DOM handle orphan audit probe",
 	},

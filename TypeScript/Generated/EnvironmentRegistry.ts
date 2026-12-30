@@ -5,7 +5,7 @@
  *
  * Projected from `Substrate/Hosted/Source/Environment/Registry.rs` by `Maintain Codegen EnvironmentRegistry`.
  * Do not edit by hand. The generic `ReadEnvironmentText`/`ReadEnvironment`
- * accessors and the raw-read helper live in `EnvironmentRegistry/Reader.ts`;
+ * accessors and the raw read/write helpers live in `EnvironmentRegistry/Reader.ts`;
  * each owner's typed accessors live in `EnvironmentRegistry/<Owner>.ts`.
  * Both are re-exported here for existing consumers.
  */
@@ -13,6 +13,8 @@
 export {
 	ReadEnvironment,
 	ReadEnvironmentText,
+	ReplaceEnvironment,
+	WriteEnvironmentText,
 } from "./EnvironmentRegistry/Reader.js";
 
 export * from "./EnvironmentRegistry/Hosted.js";

@@ -153,6 +153,13 @@ It defines several things that the rest of the system depends on:
   and `Pipe` and falls back to `false`, `false` and `http://127.0.0.1:4318`; the
   `.env.Land.Telemetry` overlay ships `Emit=false`, `Capture=false`, `Trace=`
   empty and `Record=0`.
+  The authored schema in
+  `Configuration/Source/Communication/Telemetry/Schema.rs` owns the closed
+  event table; wire event ids, OTel names and 1DS names are frozen external
+  identifiers preserved verbatim (`lifecycle:config:initialize`,
+  `mountain:exthost:request`), while generated Rust/TS variant names use
+  canonical full words (`LifecycleConfigurationInitialize`,
+  `MountainExtensionHostRequest`).
 - **Build defines** - `Build::Define::Table` is the shared JavaScript bundler
   define vocabulary; [`Wind`][Wind] 🍃, [`Sky`][Sky] 🌌 and
   [`Cocoon`][Cocoon] 🦋 substitute it, and [`Wind`][Wind] 🍃 mirrors it into

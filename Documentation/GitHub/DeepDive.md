@@ -417,6 +417,12 @@ Telemetry is OTLP-only and development opt-in. `Allowed::OTLP::Fn()` returns
 `true` only when `cfg!(debug_assertions)` is true and both `Capture` and `Emit`
 are true; release builds emit nothing.
 
+The authored schema in `Communication/Telemetry/Schema.rs` owns the closed
+event table. Wire event ids, OTel names and 1DS names are frozen external
+identifiers preserved verbatim (`lifecycle:config:initialize`,
+`mountain:exthost:request`); generated Rust/TS variant names use canonical full
+words (`LifecycleConfigurationInitialize`, `MountainExtensionHostRequest`).
+
 ```mermaid
 graph LR
     ENV["Capture / Emit / Pipe"] --> CFG["Telemetry::Configuration"]
