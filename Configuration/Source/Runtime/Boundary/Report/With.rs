@@ -113,7 +113,7 @@ pub fn Fn(Root:&Path, Silent_Scan:bool) -> Result<Summary::Struct, String> {
 	Summary.Research_Files = Research;
 
 	Summary.Research_Deps = super::super::Scan::Deps_Of::Fn(
-		&C!((Hosted::Scan::File::Text(Root.join("Cargo.toml"))) |> Context("boundary: Cargo.toml"))?,
+		&C!((Hosted::Scan::File::Text(&Root.join("Cargo.toml"))) |> Context("boundary: Cargo.toml"))?,
 	);
 
 	for Name in ["Classification.json", "RouteState.json"] {
@@ -122,7 +122,7 @@ pub fn Fn(Root:&Path, Silent_Scan:bool) -> Result<Summary::Struct, String> {
 		}
 	}
 
-	Summary.Plane_Declared = C!((Hosted::Scan::File::Text(Root.join("README.md"))) |> Context("boundary: README.md"))?
+	Summary.Plane_Declared = C!((Hosted::Scan::File::Text(&Root.join("README.md"))) |> Context("boundary: README.md"))?
 		.contains("Product plane");
 
 	Ok(Summary)
