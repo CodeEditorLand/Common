@@ -34,7 +34,7 @@
 /// Closed declaration kind of one framework type shape.
 pub mod TypeKind {
 	/// One declaration kind.
-	#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
+	#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, serde::Serialize, serde::Deserialize)]
 	pub enum Enum {
 		Struct,
 		Enum,

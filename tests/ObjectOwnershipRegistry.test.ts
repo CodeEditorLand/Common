@@ -14,6 +14,14 @@
  *   `AuditDom` reports orphans, missing handles and duplicate observed
  *   handles; the generated `AuditObjectOwnershipDomHandles` scopes the same
  *   audit to one family prefix.
+ * - Receipts carry `Created` (true on first registration, false on same-owner
+ *   update/upsert) and a monotonic `Sequence`; `Release` removes an object
+ *   without an owner check (state teardown) and clears its DOM association.
+ * - The ledger key mirrors `Hosted::Object::Key::Is_Valid`: a lowercase kebab
+ *   family slug plus a non-empty printable opaque id (no whitespace, control
+ *   characters or path separators), so a hex-encoded provider key is a valid
+ *   object id for a `NumericHandle` family while the generated
+ *   `ObjectOwnershipIDValid` keeps enforcing per-family id shapes for DOM ids.
  *
  * ## Limits
  *
@@ -28,6 +36,7 @@ import { ObjectOwnershipRegistry } from "../TypeScript/Function/ObjectOwnershipR
 import {
 	AuditObjectOwnershipDomHandles,
 	ObjectOwnershipDomID,
+	ObjectOwnershipIDValid,
 	ObjectOwnershipKey,
 	ParseObjectOwnershipDomID,
 	ValidateObjectOwnershipDomID,
@@ -297,5 +306,118 @@ describe("ObjectOwnershipRegistry", () => {
 		expect(Next.Ok).toBe(true);
 
 		if (Next.Ok) expect(Next.Value.Sequence).toBe(3);
+	});
+
+	it("reports Created and a monotonic Sequence on receipts", () => {
+		const Ledger = new ObjectOwnershipRegistry<string>();
+
+		const First = Ledger.Register("command", "save", "extension:one", "v1");
+
+		expect(First.Ok).toBe(true);
+
+		if (First.Ok) {
+			expect(First.Value.Created).toBe(true);
+
+			expect(First.Value.Sequence).toBe(1);
+		}
+
+		const Upserted = Ledger.Upsert("command", "save", "extension:one", "v2");
+
+		expect(Upserted.Ok).toBe(true);
+
+		if (Upserted.Ok) {
+			expect(Upserted.Value.Created).toBe(false);
+
+			expect(Upserted.Value.Sequence).toBe(1);
+		}
+
+		const Updated = Ledger.Update("command", "save", "extension:one", "v3");
+
+		expect(Updated.Ok).toBe(true);
+
+		if (Updated.Ok) {
+			expect(Updated.Value.Created).toBe(false);
+
+			expect(Updated.Value.Sequence).toBe(1);
+		}
+
+		const Second = Ledger.Upsert("command", "open", "extension:one", "v1");
+
+		expect(Second.Ok).toBe(true);
+
+		if (Second.Ok) {
+			expect(Second.Value.Created).toBe(true);
+
+			expect(Second.Value.Sequence).toBe(2);
+		}
+
+		expect(Ledger.Sequence()).toBe(2);
+
+		expect(Ledger.Counters().Registrations).toBe(2);
+
+		expect(Ledger.Counters().Updates).toBe(2);
+	});
+
+	it("releases an object without an owner check and clears its DOM handle", () => {
+		const Ledger = new ObjectOwnershipRegistry();
+
+		Ledger.Register("scm-provider", "0", "stock:renderer", undefined);
+
+		Ledger.AttachDom("scm-provider", "0", "stock:renderer", "scm0");
+
+		expect(Ledger.Release("scm-provider", "0")?.Owner).toBe("stock:renderer");
+
+		expect(Ledger.IsEmpty()).toBe(true);
+
+		expect(Ledger.DomHandleOf("scm-provider", "0")).toBeUndefined();
+
+		expect(Ledger.Counters().Disposals).toBe(1);
+
+		expect(Ledger.Release("scm-provider", "0")).toBeUndefined();
+
+		const Audit = Ledger.AuditDom(["scm0"]);
+
+		expect(Audit.Orphans).toEqual(["scm0"]);
+	});
+
+	it("validates the ledger key like Hosted::Object::Key and keeps the generated id shape separate", () => {
+		const Ledger = new ObjectOwnershipRegistry<number>();
+
+		// Hex-encoded provider keys are opaque ids: valid for NumericHandle
+		// families in the ledger even though the DOM contract id shape is numeric.
+		expect(
+			Ledger.Register(
+				"language-provider",
+				"6964656e7469666965723a68616e646c653a37",
+				"Sky/Bridge",
+				1,
+			).Ok,
+		).toBe(true);
+
+		expect(ObjectOwnershipIDValid("language-provider", "abc")).toBe(false);
+
+		const BadId = Ledger.Register("command", "has space", "owner", 1);
+
+		expect(BadId.Ok).toBe(false);
+
+		if (!BadId.Ok) {
+			expect(BadId.Rejection.Kind).toBe("InvalidKey");
+
+			expect(BadId.Rejection.Code).toBe("common.argument.invalid");
+		}
+
+		for (const Bad of ["with/slash", "with\\slash", "", "line\nbreak"]) {
+			expect(Ledger.Register("command", Bad, "owner", 1).Ok).toBe(false);
+		}
+
+		expect(Ledger.Register("Bad Family", "id", "owner", 1).Ok).toBe(false);
+
+		expect(Ledger.Register("-leading", "id", "owner", 1).Ok).toBe(false);
+
+		const BadOwner = Ledger.Register("command", "id", "   ", 1);
+
+		expect(BadOwner.Ok).toBe(false);
+
+		if (!BadOwner.Ok) expect(BadOwner.Rejection.Kind).toBe("InvalidOwner");
 	});
 });

@@ -86,5 +86,5 @@ pub use Pattern::Enum as SurfacePatternKind;
 pub use Pattern::{CommunicationPattern, SurfacePattern};
 pub use Runtime::{Bridge, Surface, Surface as SurfaceContract};
 pub use crate::Runtime::Surface::{Identity, Path};
-pub use Schema::{Contract as SurfaceContractTrait, Schema as SurfaceSchemaTrait};
+pub use Schema::{Catalog, Contract as SurfaceContractTrait, Fact, Instance, Knowledge, Role as SurfaceRoleTrait, Schema as SurfaceSchemaTrait, Specialization};
 pub use State::{Implementation, Lifecycle, Verification};

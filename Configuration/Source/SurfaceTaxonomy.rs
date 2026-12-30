@@ -1,5 +1,14 @@
 //! # Common::SurfaceTaxonomy: the complete Surface-adjacent type taxonomy and shape graph
 //!
+//! ## Naming stack (user decision)
+//!
+//! Kind (meta) -> Schema (knowable category; the core Surface::Schema trait,
+//! with Role as its compatibility alias) -> Instance<S: Schema> (the single
+//! generic primitive / known typed hole carrying S::Row, S::Policy and
+//! S::Provenance; Specialization<S> is its compatibility alias) -> Fact/Row
+//! (typed data) -> Catalog/Knowledge (all known facts: ShapeCatalog) -> Graph
+//! (instances + Relation edges: core Graph<K, R> and TypedGraph).
+//!
 //! ## Decision (type graph)
 //!
 //! The universal typed contract/relation graph primitive is
@@ -100,11 +109,14 @@ pub use Graph::{
 	Gate,
 	GateRow,
 	Graph as TypedGraphAlias,
+	Instance,
 	GraphEvaluation,
 	MeasurementRow,
 	PolicyRow,
 	ProvenanceRow,
+	Role,
 	Schema,
+	Specialization,
 	TaxonomyGate,
 	TypedEdge,
 	TypedGraph,

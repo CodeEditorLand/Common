@@ -6,8 +6,9 @@
 //!   `Surface::Graph`: `Node<K: Kind>`/`Contract<K>` and `Edge<R: Relation>`/
 //!   `ContractEdge<R>`; there is no second graph or gap table.
 //! - A surface descriptor row is a `Node<SurfaceNode>` (`SurfaceBoundary`); an
-//!   open capability gap is a `Node<GapNode>` (`State` kind, row = `Plan::Gap`)
-//!   linked to its surface by an `Implements` edge (`gap -> Surface/<ID>`).
+//!   open capability gap is a `Node<Schema::GapSchema>` (`State` kind, row =
+//!   `Plan::Gap`, alias `Schema::GapSchema`) linked to its surface by an
+//!   `Implements` edge (`gap -> Surface/<ID>`).
 //! - Every descriptor field that names another contract member becomes a typed
 //!   relation edge from the surface node: `Owns` (owner), `Encodes` (codec),
 //!   `Routes` (kind/shape route), `Guards` (guard), `Verifies` (test anchor and
@@ -61,15 +62,6 @@ impl CoreGraph::Relation for Measures {
 	const Relation: CoreGraph::RelationKind::Enum = CoreGraph::RelationKind::Enum::Measures;
 }
 
-/// The canonical gap node kind: one open capability gap is a typed `State` node.
-#[derive(Debug, Clone, Copy, Default)]
-pub struct GapNode;
-
-impl CoreGraph::Kind for GapNode {
-	type Row = super::Plan::Gap;
-
-	const Kind: CoreGraph::NodeKind::Enum = CoreGraph::NodeKind::Enum::State;
-}
 
 /// One typed closure graph: surface nodes, gap nodes and typed relation edges.
 ///
@@ -82,7 +74,7 @@ pub struct Struct {
 	pub Surface: Vec<CoreGraph::Node<CoreGraph::SurfaceNode>>,
 
 	/// Open gap nodes (`State` kind, row = `Plan::Gap`).
-	pub Gaps: Vec<CoreGraph::Node<GapNode>>,
+	pub Gaps: Vec<CoreGraph::Node<GapSchema>>,
 
 	/// Gap -> surface `Implements` edges (a gap is closed by implementing its surface).
 	pub Gap_Edges: Vec<CoreGraph::Edge<CoreGraph::Implements>>,
@@ -132,7 +124,7 @@ pub fn Build(Rows: &[SurfaceDescriptor]) -> Result<Struct, String> {
 
 	let Surface = CoreGraph::Surface_Nodes(Rows);
 
-	let mut Gaps: Vec<CoreGraph::Node<GapNode>> = Vec::new();
+	let mut Gaps: Vec<CoreGraph::Node<GapSchema>> = Vec::new();
 
 	let mut Gap_Edges: Vec<CoreGraph::Edge<CoreGraph::Implements>> = Vec::new();
 
@@ -250,7 +242,7 @@ pub fn Build(Rows: &[SurfaceDescriptor]) -> Result<Struct, String> {
 		));
 
 		if let Some(Gap) = super::Plan::Of(Row) {
-			Gaps.push(CoreGraph::Node::<GapNode>::New(Gap.ID.clone(), Gap));
+			Gaps.push(CoreGraph::Node::<GapSchema>::New(Gap.ID.clone(), Gap));
 
 			Gap_Edges.push(CoreGraph::Edge::<CoreGraph::Implements>::New(
 				Row.ID.clone(),
@@ -287,7 +279,7 @@ pub fn Validate(Closure: &Struct) -> Result<(), String> {
 
 	Surface_Graph.Validate()?;
 
-	let Gap_Graph = CoreGraph::Graph::<GapNode, CoreGraph::Implements> {
+	let Gap_Graph = CoreGraph::Graph::<GapSchema, CoreGraph::Implements> {
 		Nodes: Closure.Gaps.clone(),
 		Edges: Vec::new(),
 	};
@@ -463,7 +455,7 @@ pub fn Measure(Closure: &Struct) -> CoreGraph::Evaluation {
 
 	Merge(
 		&mut Out,
-		CoreGraph::Graph::<GapNode, CoreGraph::Implements> {
+		CoreGraph::Graph::<GapSchema, CoreGraph::Implements> {
 			Nodes: Closure.Gaps.clone(),
 			Edges: Closure.Gap_Edges.clone(),
 		}
@@ -572,5 +564,6 @@ fn Merge(Target: &mut CoreGraph::Evaluation, Source: CoreGraph::Evaluation) {
 use std::collections::BTreeSet;
 
 use super::super::Graph as CoreGraph;
+use super::super::Schema::GapSchema;
 use super::super::SurfaceDescriptor;
 

@@ -12,6 +12,13 @@
  * - `Unregister` is owner-checked; `Release` is the state-teardown removal.
  * - Key kind and unknown-family mistakes return typed `key-kind`/`invalid`
  *   diagnostics.
+ * - The broker delegates every write to the one `ObjectOwnershipRegistry`
+ *   ledger (hex-encoded provider key as the opaque object ID, write generation
+ *   as the payload), mirroring Rust `Hosted::Registration::Broker`: an injected
+ *   ledger sees every registration, update and release with no second map,
+ *   `Replace` reports `Created`, `Unregister` maps unknown/not-owner refusals,
+ *   and `identifier:` keys register for `NumericHandle` families (the ledger ID
+ *   is opaque hex).
  *
  * ## Limits
  *
@@ -26,6 +33,8 @@ import {
 	ProviderRegistrationRowOf,
 	ProviderRegistrationRows,
 } from "../TypeScript/Generated/ProviderRegistration/ProviderRegistration.js";
+
+import { ObjectOwnershipRegistry } from "../TypeScript/Function/ObjectOwnershipRegistry.js";
 
 describe("ProviderRegistration", () => {
 	it("carries every provider family once", () => {
@@ -196,5 +205,181 @@ describe("ProviderRegistration", () => {
 		).toBe(true);
 
 		expect(GlobalProviderRegistrationBroker.Clear()).toBe(1);
+	});
+
+	it("writes through one injected ObjectOwnershipRegistry ledger with no second map", () => {
+		const Ledger = new ObjectOwnershipRegistry<number>();
+
+		const Broker = new ProviderRegistrationBroker(Ledger);
+
+		expect(Broker.RegisterWebview("view:tree", "Sky/Bridge").Ok).toBe(true);
+
+		expect(Ledger.Len()).toBe(1);
+
+		const Stored = Ledger.Entries()[0];
+
+		expect(Stored?.Family).toBe("webview");
+
+		expect(Stored?.Owner).toBe("Sky/Bridge");
+
+		expect(Stored?.Value).toBe(1);
+
+		expect(Stored?.ID).toMatch(/^[0-9a-f]+$/);
+
+		const Updated = Broker.ReplaceWebview("view:tree", "Sky/Bridge");
+
+		expect(Updated.Ok).toBe(true);
+
+		if (Updated.Ok) expect(Updated.Outcome.Created).toBe(false);
+
+		expect(Ledger.Counters().Registrations).toBe(1);
+
+		expect(Ledger.Counters().Updates).toBe(1);
+
+		expect(Broker.ReleaseWebview("view:tree")?.Owner).toBe("Sky/Bridge");
+
+		expect(Ledger.Counters().Disposals).toBe(1);
+
+		expect(Ledger.IsEmpty()).toBe(true);
+
+		expect(Broker.Clear()).toBe(0);
+	});
+
+	it("registers identifier keys for NumericHandle families through the opaque hex ledger id", () => {
+		const Ledger = new ObjectOwnershipRegistry<number>();
+
+		const Broker = new ProviderRegistrationBroker(Ledger);
+
+		expect(
+			Broker.RegisterLanguageFeature("registry:completionProvider", "Sky/Bridge")
+				.Ok,
+		).toBe(true);
+
+		expect(Broker.Owner("language-provider", "identifier:registry:completionProvider")).toBe(
+			"Sky/Bridge",
+		);
+
+		expect(
+			Broker.EntriesOf("language-provider").map((Entry) => Entry.Key),
+		).toEqual(["identifier:registry:completionProvider"]);
+
+		// The raw generated ObjectOwnership id shape still rejects a non-numeric
+		// language-provider DOM id; the ledger id is opaque hex.
+		expect(Ledger.Get("language-provider", "registry:completionProvider")).toBeUndefined();
+
+		expect(
+			Broker.RegisterTask(7, "cocoon-main").Ok,
+		).toBe(true);
+
+		expect(Broker.Owner("task", "handle:7")).toBe("cocoon-main");
+	});
+
+	it("maps ledger refusals and preserves generation across refused writes", () => {
+		const Broker = new ProviderRegistrationBroker();
+
+		expect(Broker.CurrentGeneration()).toBe(0);
+
+		expect(Broker.RegisterDiagnostic("owner:1", "cocoon-main").Ok).toBe(true);
+
+		expect(Broker.CurrentGeneration()).toBe(1);
+
+		const Duplicate = Broker.RegisterDiagnostic("owner:1", "cocoon-main");
+
+		expect(Duplicate.Ok).toBe(false);
+
+		if (!Duplicate.Ok) {
+			expect(Duplicate.Refusal.Kind).toBe("duplicate");
+
+			expect(Duplicate.Refusal.ExistingOwner).toBe("cocoon-main");
+
+			expect(Duplicate.Refusal.AttemptedOwner).toBe("cocoon-main");
+
+			expect(Duplicate.Refusal.Message).toContain("is already owned by 'cocoon-main'");
+		}
+
+		const Replaced = Broker.ReplaceDiagnostic("owner:1", "cocoon-main");
+
+		expect(Replaced.Ok).toBe(true);
+
+		if (Replaced.Ok) expect(Replaced.Outcome.Created).toBe(false);
+
+		expect(Broker.CurrentGeneration()).toBe(2);
+
+		const Unknown = Broker.UnregisterDiagnostic("owner:2", "cocoon-main");
+
+		expect(Unknown.Ok).toBe(false);
+
+		if (!Unknown.Ok) {
+			expect(Unknown.Refusal.Kind).toBe("unknown");
+
+			expect(Unknown.Refusal.Code).toBe("provider.registration.unknown");
+		}
+
+		const NotOwner = Broker.UnregisterDiagnostic("owner:1", "cocoon-other");
+
+		expect(NotOwner.Ok).toBe(false);
+
+		if (!NotOwner.Ok) {
+			expect(NotOwner.Refusal.Kind).toBe("not-owner");
+
+			expect(NotOwner.Refusal.Code).toBe("provider.registration.not-owner");
+
+			expect(NotOwner.Refusal.ExistingOwner).toBe("cocoon-main");
+
+			expect(NotOwner.Refusal.AttemptedOwner).toBe("cocoon-other");
+		}
+
+		// Refused writes do not advance the broker generation.
+		expect(Broker.CurrentGeneration()).toBe(2);
+
+		expect(Broker.UnregisterDiagnostic("owner:1", "cocoon-main").Ok).toBe(true);
+
+		expect(Broker.CurrentGeneration()).toBe(3);
+
+		expect(Broker.ReleaseFamily("diagnostic")).toEqual([]);
+
+		const EmptyOwner = Broker.RegisterDebug("configuration:1", "   ");
+
+		expect(EmptyOwner.Ok).toBe(false);
+
+		if (!EmptyOwner.Ok) {
+			expect(EmptyOwner.Refusal.Kind).toBe("invalid");
+
+			expect(EmptyOwner.Refusal.Message).toContain("owner must not be empty");
+		}
+
+		const EmptyKey = Broker.RegisterDebug("configuration:   ", "cocoon-main");
+
+		expect(EmptyKey.Ok).toBe(false);
+
+		if (!EmptyKey.Ok) expect(EmptyKey.Refusal.Kind).toBe("invalid");
+	});
+
+	it("orders family entries by provider key and releases a family", () => {
+		const Broker = new ProviderRegistrationBroker();
+
+		Broker.ReplaceWebview("view:b", "Sky/Bridge");
+
+		Broker.ReplaceWebview("serializer:a", "Sky/Bridge");
+
+		Broker.ReplaceWebview("view:a", "Sky/Bridge");
+
+		expect(
+			Broker.EntriesOf("webview").map((Entry) => Entry.Key),
+		).toEqual([
+			"identifier:serializer:a",
+
+			"identifier:view:a",
+
+			"identifier:view:b",
+		]);
+
+		const Released = Broker.ReleaseFamily("webview");
+
+		expect(Released.length).toBe(3);
+
+		expect(Broker.IsEmpty()).toBe(true);
+
+		expect(Broker.EntriesOf("webview")).toEqual([]);
 	});
 });

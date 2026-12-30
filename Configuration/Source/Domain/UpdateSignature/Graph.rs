@@ -1,12 +1,19 @@
-//! # UpdateSignature::Graph: the Ed25519 update-signature policy as a universal graph node
+//! # UpdateSignature::Graph: the Ed25519 update-signature policy role and its specializations
 //!
 //! ## Contract
 //!
-//! - `Row`: typed row of the Ed25519 signature policy node: algorithm, key
+//! - `Row`: typed row of the Ed25519 signature policy role: algorithm, key
 //!   source environment key, encoding and fail-closed rule.
-//! - `Policy`: marker implementing `Common::Surface::Graph::Kind` with
-//!   `NodeKind::Enum::Policy` and `Row` as its typed row.
-//! - `Node() -> Node<Policy>`: the one canonical `Policy/UpdateSignature` node.
+//! - `UpdateSignatureRole`: the role marker implementing
+//!   `Common::Surface::Graph::Kind` (`NodeKind::Enum::Policy`) and
+//!   `Common::Surface::Schema::Role` (typed policy/provenance rows, name
+//!   `UpdateSignature`, declared columns); `Policy` is the compatibility alias
+//!   of the role marker.
+//! - `UpdateSignature` = `Specialization<UpdateSignatureRole>` (the single
+//!   generic primitive carrying `Row`, `Policy` and `Provenance`);
+//!   `UpdateSignatureNode` is a compatibility alias of the same specialization.
+//! - `Node() -> UpdateSignature`: the one canonical `Policy/UpdateSignature`
+//!   specialization.
 //! - `Verify_Edges(Row_IDs: &[String]) -> Vec<Edge<Verifies>>`: one `Verifies`
 //!   edge from each given descriptor row identity (taken from the generated
 //!   `SurfaceDescriptor` projection, never a hand table) to
@@ -16,11 +23,11 @@
 //!
 //! ## Limits
 //!
-//! - In-memory typed graph projection only; verification behavior stays in
-//!   `UpdateSignature::Verify::Fn`.
+//! - In-memory typed role/specialization projection only; verification
+//!   behavior stays in `UpdateSignature::Verify::Fn`.
 
-/// Typed row of the Ed25519 update-signature policy node.
-#[derive(Debug, Clone, PartialEq, Eq)]
+/// Typed row of the Ed25519 update-signature policy role.
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct Row {
 	/// Signature algorithm.
 	pub Algorithm:String,
@@ -35,19 +42,40 @@ pub struct Row {
 	pub Fail_Closed:bool,
 }
 
-/// Universal graph node marker for the Ed25519 update-signature policy.
+/// Role marker for the Ed25519 update-signature policy (`NodeKind::Policy`).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
-pub struct Policy;
+pub struct UpdateSignatureRole;
 
-impl SurfaceGraph::Kind for Policy {
+/// Compatibility alias: `Policy` is the update-signature role marker.
+pub type Policy = UpdateSignatureRole;
+
+impl SurfaceGraph::Kind for UpdateSignatureRole {
 	type Row = Row;
 
 	const Kind:SurfaceGraph::NodeKind::Enum = SurfaceGraph::NodeKind::Enum::Policy;
 }
 
-/// The one canonical `Policy/UpdateSignature` node.
-pub fn Node() -> SurfaceGraph::Node<Policy> {
-	SurfaceGraph::Node::New(
+impl SurfaceSchema::Role for UpdateSignatureRole {
+	type Policy = SurfaceSchema::Policy::Struct;
+
+	type Provenance = SurfaceSchema::Provenance::Struct;
+
+	const Name:&'static str = "UpdateSignature";
+
+	fn Columns() -> &'static [&'static str] {
+		&["ID", "Algorithm", "Key_Source", "Encoding", "Fail_Closed"]
+	}
+}
+
+/// The single generic specialization of the update-signature policy role.
+pub type UpdateSignature = SurfaceSchema::Specialization<UpdateSignatureRole>;
+
+/// Compatibility alias: `UpdateSignatureNode` is the same specialization.
+pub type UpdateSignatureNode = UpdateSignature;
+
+/// The one canonical `Policy/UpdateSignature` specialization.
+pub fn Node() -> UpdateSignature {
+	SurfaceSchema::Specialization::New(
 		"Policy/UpdateSignature".to_string(),
 		Row {
 			Algorithm:String::from("Ed25519"),
@@ -58,7 +86,7 @@ pub fn Node() -> SurfaceGraph::Node<Policy> {
 	)
 }
 
-/// One `Verifies` edge from each descriptor row identity to the policy node.
+/// One `Verifies` edge from each descriptor row identity to the policy specialization.
 pub fn Verify_Edges(Row_IDs:&[String]) -> Vec<SurfaceGraph::Edge<SurfaceGraph::Verifies>> {
 	Row_IDs
 		.iter()
@@ -72,7 +100,7 @@ pub fn Verify_Edges(Row_IDs:&[String]) -> Vec<SurfaceGraph::Edge<SurfaceGraph::V
 		.collect()
 }
 
-/// One `Verifies` edge from each selected descriptor row to the policy node.
+/// One `Verifies` edge from each selected descriptor row to the policy specialization.
 pub fn Row_Edges(
 	Rows:&[crate::Surface::Descriptor::Struct],
 ) -> Vec<SurfaceGraph::Edge<SurfaceGraph::Verifies>> {
@@ -85,3 +113,5 @@ pub fn Row_Edges(
 }
 
 use crate::Surface::Graph as SurfaceGraph;
+
+use crate::Surface::Schema as SurfaceSchema;

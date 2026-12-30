@@ -113,20 +113,25 @@ pub struct ProvenanceRow {
 	pub Certificate:String,
 }
 
-/// The generated-family schema extension over the core Kind trait.
-pub trait Schema:super::super::Surface::Graph::Kind {
-	/// Closed node kinds this schema covers (single element for concrete schemas).
-	const Kinds:&'static [super::super::Surface::Graph::NodeKind::Enum] = &[<Self as super::super::Surface::Graph::Kind>::Kind];
+/// Re-export of the core schema-parameterized primitive: Role is the core
+/// Schema trait (the naming decision names the Kind/schema Role) and Cell,
+/// Contract, Hole and Node are aliases of the one core Node<S> wrapper.
+pub use super::super::Surface::Schema::{
+	Cell, Contract, Hole, Node, Schema,
+};
 
-	/// Number of kinds this schema covers.
-	const Count:usize = 1;
-}
+/// Role alias for the core Schema trait (naming decision: Role is the Kind/schema).
+pub use super::super::Surface::Schema::Schema as Role;
 
-/// Canonical alias: one typed contract cell/node of schema S.
-pub type Cell<S> = super::super::Surface::Graph::Node<S>;
+/// Instance<S> alias: the single generic primitive (known typed hole) carrying
+/// S::Row, S::Policy and S::Provenance (the core Node<S> wrapper). Naming stack:
+/// Kind (meta) -> Schema (knowable category) -> Instance<S> (known typed hole)
+/// -> Fact/Row (data) -> Catalog/Knowledge (all known) -> Graph (instances +
+/// relations).
+pub type Instance<S> = super::super::Surface::Schema::Node<S>;
 
-/// Canonical alias: one typed contract node of schema S.
-pub type Contract<S> = super::super::Surface::Graph::Node<S>;
+/// Specialization<R> compatibility alias of Instance<R>.
+pub type Specialization<R> = Instance<R>;
 
 /// Canonical alias: one typed relation edge of schema R.
 pub type ContractEdge<R> = super::super::Surface::Graph::Edge<R>;
@@ -141,7 +146,15 @@ impl super::super::Surface::Graph::Kind for TypeNode {
 	type Row = super::TypeShape::TypeShape;
 	const Kind:super::super::Surface::Graph::NodeKind::Enum = super::super::Surface::Graph::NodeKind::Enum::Type;
 }
-impl Schema for TypeNode {}
+impl super::super::Surface::Schema::Schema for TypeNode {
+	type Policy = super::super::Surface::Schema::Policy::Struct;
+
+	type Provenance = super::super::Surface::Schema::Provenance::Struct;
+
+	const Name:&'static str = "Type";
+
+	fn Columns() -> &'static [&'static str] { &["ID", "Kind", "Name", "Module"] }
+}
 
 /// Typed Kind specialization for NodeKind::Value (Row = typed TypeRef).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
@@ -150,7 +163,15 @@ impl super::super::Surface::Graph::Kind for ValueNode {
 	type Row = super::TypeShape::TypeRef;
 	const Kind:super::super::Surface::Graph::NodeKind::Enum = super::super::Surface::Graph::NodeKind::Enum::Value;
 }
-impl Schema for ValueNode {}
+impl super::super::Surface::Schema::Schema for ValueNode {
+	type Policy = super::super::Surface::Schema::Policy::Struct;
+
+	type Provenance = super::super::Surface::Schema::Provenance::Struct;
+
+	const Name:&'static str = "Value";
+
+	fn Columns() -> &'static [&'static str] { &["ID", "Kind", "Name"] }
+}
 
 /// Typed Kind specialization for NodeKind::Operation (Row = closed ShapeFact).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
@@ -159,7 +180,15 @@ impl super::super::Surface::Graph::Kind for OperationNode {
 	type Row = super::Fact::ShapeFact;
 	const Kind:super::super::Surface::Graph::NodeKind::Enum = super::super::Surface::Graph::NodeKind::Enum::Operation;
 }
-impl Schema for OperationNode {}
+impl super::super::Surface::Schema::Schema for OperationNode {
+	type Policy = super::super::Surface::Schema::Policy::Struct;
+
+	type Provenance = super::super::Surface::Schema::Provenance::Struct;
+
+	const Name:&'static str = "Operation";
+
+	fn Columns() -> &'static [&'static str] { &["ID", "Category", "Name", "Signature"] }
+}
 
 /// Typed Kind specialization for NodeKind::State (Row = closed ShapeFact).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
@@ -168,7 +197,15 @@ impl super::super::Surface::Graph::Kind for StateNode {
 	type Row = super::Fact::ShapeFact;
 	const Kind:super::super::Surface::Graph::NodeKind::Enum = super::super::Surface::Graph::NodeKind::Enum::State;
 }
-impl Schema for StateNode {}
+impl super::super::Surface::Schema::Schema for StateNode {
+	type Policy = super::super::Surface::Schema::Policy::Struct;
+
+	type Provenance = super::super::Surface::Schema::Provenance::Struct;
+
+	const Name:&'static str = "State";
+
+	fn Columns() -> &'static [&'static str] { &["ID", "Category", "Name", "Signature"] }
+}
 
 /// Typed Kind specialization for NodeKind::Effect (Row = closed ShapeFact).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
@@ -177,7 +214,15 @@ impl super::super::Surface::Graph::Kind for EffectNode {
 	type Row = super::Fact::ShapeFact;
 	const Kind:super::super::Surface::Graph::NodeKind::Enum = super::super::Surface::Graph::NodeKind::Enum::Effect;
 }
-impl Schema for EffectNode {}
+impl super::super::Surface::Schema::Schema for EffectNode {
+	type Policy = super::super::Surface::Schema::Policy::Struct;
+
+	type Provenance = super::super::Surface::Schema::Provenance::Struct;
+
+	const Name:&'static str = "Effect";
+
+	fn Columns() -> &'static [&'static str] { &["ID", "Category", "Name", "Signature"] }
+}
 
 /// Typed Kind specialization for NodeKind::Policy (Row = PolicyRow).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
@@ -186,7 +231,15 @@ impl super::super::Surface::Graph::Kind for PolicyNode {
 	type Row = PolicyRow;
 	const Kind:super::super::Surface::Graph::NodeKind::Enum = super::super::Surface::Graph::NodeKind::Enum::Policy;
 }
-impl Schema for PolicyNode {}
+impl super::super::Surface::Schema::Schema for PolicyNode {
+	type Policy = super::super::Surface::Schema::Policy::Struct;
+
+	type Provenance = super::super::Surface::Schema::Provenance::Struct;
+
+	const Name:&'static str = "Policy";
+
+	fn Columns() -> &'static [&'static str] { &["ID", "Policy", "Guard"] }
+}
 
 /// Typed Kind specialization for NodeKind::Derivation (Row = DerivationFact).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
@@ -195,7 +248,15 @@ impl super::super::Surface::Graph::Kind for DerivationNode {
 	type Row = super::Fact::DerivationFact;
 	const Kind:super::super::Surface::Graph::NodeKind::Enum = super::super::Surface::Graph::NodeKind::Enum::Derivation;
 }
-impl Schema for DerivationNode {}
+impl super::super::Surface::Schema::Schema for DerivationNode {
+	type Policy = super::super::Surface::Schema::Policy::Struct;
+
+	type Provenance = super::super::Surface::Schema::Provenance::Struct;
+
+	const Name:&'static str = "Derivation";
+
+	fn Columns() -> &'static [&'static str] { &["ID", "Name", "Generator"] }
+}
 
 /// Typed Kind specialization for NodeKind::Gate (Row = GateRow).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
@@ -204,7 +265,15 @@ impl super::super::Surface::Graph::Kind for GateNode {
 	type Row = GateRow;
 	const Kind:super::super::Surface::Graph::NodeKind::Enum = super::super::Surface::Graph::NodeKind::Enum::Gate;
 }
-impl Schema for GateNode {}
+impl super::super::Surface::Schema::Schema for GateNode {
+	type Policy = super::super::Surface::Schema::Policy::Struct;
+
+	type Provenance = super::super::Surface::Schema::Provenance::Struct;
+
+	const Name:&'static str = "Gate";
+
+	fn Columns() -> &'static [&'static str] { &["ID", "Guard", "Verification"] }
+}
 
 /// Typed Kind specialization for NodeKind::Measurement (Row = MeasurementRow).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
@@ -213,7 +282,15 @@ impl super::super::Surface::Graph::Kind for MeasurementNode {
 	type Row = MeasurementRow;
 	const Kind:super::super::Surface::Graph::NodeKind::Enum = super::super::Surface::Graph::NodeKind::Enum::Measurement;
 }
-impl Schema for MeasurementNode {}
+impl super::super::Surface::Schema::Schema for MeasurementNode {
+	type Policy = super::super::Surface::Schema::Policy::Struct;
+
+	type Provenance = super::super::Surface::Schema::Provenance::Struct;
+
+	const Name:&'static str = "Measurement";
+
+	fn Columns() -> &'static [&'static str] { &["ID", "Total", "Weight", "Support_Basis"] }
+}
 
 /// Typed Kind specialization for NodeKind::Provenance (Row = ProvenanceRow).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
@@ -222,7 +299,15 @@ impl super::super::Surface::Graph::Kind for ProvenanceNode {
 	type Row = ProvenanceRow;
 	const Kind:super::super::Surface::Graph::NodeKind::Enum = super::super::Surface::Graph::NodeKind::Enum::Provenance;
 }
-impl Schema for ProvenanceNode {}
+impl super::super::Surface::Schema::Schema for ProvenanceNode {
+	type Policy = super::super::Surface::Schema::Policy::Struct;
+
+	type Provenance = super::super::Surface::Schema::Provenance::Struct;
+
+	const Name:&'static str = "Provenance";
+
+	fn Columns() -> &'static [&'static str] { &["ID", "Source", "Provenance", "Certificate"] }
+}
 
 /// Typed Kind specialization for NodeKind::Version (Row = VersionShapeFact).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
@@ -231,7 +316,15 @@ impl super::super::Surface::Graph::Kind for VersionNode {
 	type Row = super::Fact::VersionShapeFact;
 	const Kind:super::super::Surface::Graph::NodeKind::Enum = super::super::Surface::Graph::NodeKind::Enum::Version;
 }
-impl Schema for VersionNode {}
+impl super::super::Surface::Schema::Schema for VersionNode {
+	type Policy = super::super::Surface::Schema::Policy::Struct;
+
+	type Provenance = super::super::Surface::Schema::Provenance::Struct;
+
+	const Name:&'static str = "Version";
+
+	fn Columns() -> &'static [&'static str] { &["ID", "Version", "Digest"] }
+}
 
 /// Typed Kind specialization for NodeKind::Profile (Row = BuildProfileShapeFact).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
@@ -240,11 +333,16 @@ impl super::super::Surface::Graph::Kind for ProfileNode {
 	type Row = super::Fact::BuildProfileShapeFact;
 	const Kind:super::super::Surface::Graph::NodeKind::Enum = super::super::Surface::Graph::NodeKind::Enum::Profile;
 }
-impl Schema for ProfileNode {}
+impl super::super::Surface::Schema::Schema for ProfileNode {
+	type Policy = super::super::Surface::Schema::Policy::Struct;
 
-/// Schema alias for the core SurfaceNode (NodeKind::SurfaceBoundary).
-pub struct SurfaceSchema;
-impl Schema for super::super::Surface::Graph::SurfaceNode {}
+	type Provenance = super::super::Surface::Schema::Provenance::Struct;
+
+	const Name:&'static str = "Profile";
+
+	fn Columns() -> &'static [&'static str] { &["ID", "Profile", "Tier", "Capability"] }
+}
+
 
 /// One typed node of any closed node kind (closed dispatch over core Node<K>).
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -261,7 +359,7 @@ pub enum TypedNode {
 	Provenance(Cell<ProvenanceNode>),
 	Version(Cell<VersionNode>),
 	Profile(Cell<ProfileNode>),
-	Surface(Cell<super::super::Surface::Graph::SurfaceNode>),
+	Surface(Cell<super::super::Surface::Schema::SurfaceSchema>),
 }
 
 impl TypedNode {

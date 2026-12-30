@@ -32,7 +32,7 @@ pub fn Node_Schema_Kinds() -> Vec<super::super::Surface::Graph::NodeKind::Enum> 
 	};
 	use super::super::Surface::Graph::Kind as CoreKind;
 	use super::super::Surface::Graph::NodeKind::Enum as NodeKind;
-	use super::super::Surface::Graph::SurfaceNode;
+	use super::super::Surface::Schema::SurfaceSchema;
 
 	vec![
 		<TypeNode as CoreKind>::Kind,
@@ -47,7 +47,7 @@ pub fn Node_Schema_Kinds() -> Vec<super::super::Surface::Graph::NodeKind::Enum> 
 		<ProvenanceNode as CoreKind>::Kind,
 		<VersionNode as CoreKind>::Kind,
 		<ProfileNode as CoreKind>::Kind,
-		<SurfaceNode as CoreKind>::Kind,
+		<SurfaceSchema as CoreKind>::Kind,
 	]
 }
 
@@ -407,7 +407,7 @@ pub fn Version_Overlay(
 	Ok(())
 }
 
-fn unique_count(Labels:Vec<&str>) -> usize {
+fn unique_count(Labels:Vec<&'static str>) -> usize {
 	let mut Seen:Vec<&str> = Vec::new();
 
 	for Label in Labels {

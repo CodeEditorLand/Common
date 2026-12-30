@@ -96,6 +96,11 @@ pub mod Vocabulary;
 /// SurfaceDescriptor/Verified Contract Unit, Surface<P>/Bridge<P> and Measurement
 pub mod Surface;
 
+/// the Surface-adjacent type taxonomy: normalized TypeShape/TypeRef model, closed
+/// label families, per-pattern specialization map, typed shape facts/catalog,
+/// Role/Specialization graph specializations, exhaustiveness validator and tests
+pub mod SurfaceTaxonomy;
+
 /// transport layer and telemetry
 pub mod Communication;
 
