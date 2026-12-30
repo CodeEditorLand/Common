@@ -19,6 +19,7 @@ pub const Const:&[(&str, &str)] = &[
 	("nativeHost", "NativeHost"),
 	("output", "OutputChannel"),
 	("search", "Search"),
+	("secrets", "Storage"),
 	("storage", "Storage"),
 	("tasks", "Tasks"),
 	("terminal", "Terminal"),

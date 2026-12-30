@@ -1,7 +1,7 @@
 //! # Surface::Kind: the closed taxonomy of typed VS Code surfaces
 
 /// The closed taxonomy of typed VS Code surfaces.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, serde::Serialize, serde::Deserialize)]
 pub enum Enum {
 	/// Public `vscode.d.ts` / `extHost.api.impl` extension API surface.
 	ExtensionAPI,

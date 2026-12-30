@@ -5,12 +5,26 @@
  *
  * - One ordered ownership ledger keyed by the generated `<Family>:<ID>` key:
  *   one owner per object, exclusive `Register`, same-owner `Upsert`/`Update`,
- *   owner-only `Dispose`, owner-scope `DisposeOwner`, unique DOM handle
- *   association through `AttachDom`/`DetachDom`, and `AuditDom` reporting
- *   observed DOM handles with no registered owner (orphans), registered
- *   handles not observed and duplicate observed handles.
+ *   owner-only `Dispose`, ownerless `Release`, owner-scope `DisposeOwner`,
+ *   unique DOM handle association through `AttachDom`/`DetachDom`, and
+ *   `AuditDom` reporting observed DOM handles with no registered owner
+ *   (orphans), registered handles not observed and duplicate observed
+ *   handles.
+ * - This is the single TypeScript runtime ownership ledger. The generated
+ *   `ProviderRegistrationBroker` (`Element/Common/TypeScript/Generated/
+ *   ProviderRegistration/ProviderRegistration.ts`) is the typed provider-key
+ *   adapter over it: the provider key is hex-encoded as the opaque object ID
+ *   and the broker write generation is the payload, mirroring Rust
+ *   `Hosted::Registration::Broker` over `Hosted::Object::Registry<u64>`.
  * - Family slugs, id shapes and DOM handles come from the generated
  *   `ObjectOwnership` contract; this module never keeps a local family list.
+ *   Ledger key validation mirrors `Hosted::Object::Key::Is_Valid` (a
+ *   lowercase kebab family slug plus a non-empty printable id without
+ *   whitespace, control characters or path separators); the generated
+ *   `ObjectOwnershipIDValid`/`ObjectOwnershipDomID` own per-family id-shape
+ *   and DOM handle rules for callers that mint DOM handles.
+ * - Receipts carry `Created` (`false` on same-owner updates, `true` on the
+ *   first registration) and the monotonic registration `Sequence`.
  * - Rejections are values (`{ Ok: false, Rejection }`), never thrown; `Code`
  *   maps to the existing `common.provider.registration` /
  *   `common.argument.invalid` codes.
@@ -24,7 +38,6 @@
  */
 
 import {
-	ObjectOwnershipIDValid,
 	ObjectOwnershipKey,
 	ObjectOwnershipRowOf,
 	type ObjectOwnershipFamily,
@@ -56,6 +69,8 @@ export type ObjectOwnershipReceipt = {
 	readonly Owner: string;
 
 	readonly Sequence: number;
+
+	readonly Created: boolean;
 };
 
 /** Typed refusal of one ownership operation. */
@@ -163,7 +178,7 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 
 	private readonly DomHandles = new Map<string, string>();
 
-	private Sequence = 0;
+	private SequenceState = 0;
 
 	private CountersState = {
 		Disposals: 0,
@@ -189,7 +204,7 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 	): ObjectOwnershipOutcome<ObjectOwnershipReceipt> {
 		const Key = ObjectOwnershipKey(Family, ID);
 
-		if (!ObjectOwnershipIDValid(Family, ID)) {
+		if (!OwnershipKeyValid(Family, ID)) {
 			return {
 				Ok: false,
 
@@ -247,7 +262,7 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 			};
 		}
 
-		this.Sequence += 1;
+		this.SequenceState += 1;
 
 		const Entry: ObjectOwnershipEntry<Value> = {
 			DomHandle: undefined,
@@ -260,7 +275,7 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 
 			Owner,
 
-			Sequence: this.Sequence,
+			Sequence: this.SequenceState,
 
 			Value,
 		};
@@ -273,7 +288,10 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 			Registrations: this.CountersState.Registrations + 1,
 		};
 
-		return { Ok: true, Value: { Key, Owner, Sequence: Entry.Sequence } };
+		return {
+			Ok: true,
+			Value: { Created: true, Key, Owner, Sequence: Entry.Sequence },
+		};
 	}
 
 	/** Registers the object or replaces the value of the same owner. */
@@ -288,7 +306,7 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 	): ObjectOwnershipOutcome<ObjectOwnershipReceipt> {
 		const Key = ObjectOwnershipKey(Family, ID);
 
-		if (!ObjectOwnershipIDValid(Family, ID)) {
+		if (!OwnershipKeyValid(Family, ID)) {
 			return {
 				Ok: false,
 
@@ -358,7 +376,12 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 			return {
 				Ok: true,
 
-				Value: { Key, Owner, Sequence: Existing.Sequence },
+				Value: {
+					Created: false,
+					Key,
+					Owner,
+					Sequence: Existing.Sequence,
+				},
 			};
 		}
 
@@ -423,7 +446,15 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 			Updates: this.CountersState.Updates + 1,
 		};
 
-		return { Ok: true, Value: { Key, Owner, Sequence: Existing.Sequence } };
+		return {
+			Ok: true,
+			Value: {
+				Created: false,
+				Key,
+				Owner,
+				Sequence: Existing.Sequence,
+			},
+		};
 	}
 
 	/** Removes an object when `Owner` is its owner. */
@@ -507,6 +538,33 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 			...this.CountersState,
 
 			Disposals: this.CountersState.Disposals + Removed,
+		};
+
+		return Removed;
+	}
+
+	/** Removes an object without an owner check; used by an owning state on
+	 * teardown. Returns the removed entry, if any. */
+	Release(
+		Family: ObjectOwnershipFamily,
+
+		ID: string,
+	): ObjectOwnershipEntry<Value> | undefined {
+		const Key = ObjectOwnershipKey(Family, ID);
+
+		const Removed = this.Items.get(Key);
+
+		if (Removed === undefined) return undefined;
+
+		this.Items.delete(Key);
+
+		if (Removed.DomHandle !== undefined)
+			this.DomHandles.delete(Removed.DomHandle);
+
+		this.CountersState = {
+			...this.CountersState,
+
+			Disposals: this.CountersState.Disposals + 1,
 		};
 
 		return Removed;
@@ -735,6 +793,11 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 		).length;
 	}
 
+	/** Returns the last issued registration instance sequence. */
+	Sequence(): number {
+		return this.SequenceState;
+	}
+
 	/** Returns a copy of the lifetime counters. */
 	Counters(): ObjectOwnershipCounters {
 		return { ...this.CountersState };
@@ -776,6 +839,26 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 /** Whether owner text is non-empty and printable. */
 function OwnerIsValid(Owner: string): boolean {
 	return Owner.trim().length > 0 && !/[\u0000-\u001f\u007f]/.test(Owner);
+}
+
+/** Whether `Family` is a lowercase kebab family slug (`Hosted::Object::Key::Family_Is_Valid`). */
+function OwnershipFamilyValid(Family: string): boolean {
+	return (
+		Family.length > 0 &&
+		!Family.startsWith("-") &&
+		!Family.endsWith("-") &&
+		/^[a-z0-9-]+$/.test(Family)
+	);
+}
+
+/** Whether `ID` is non-empty printable text without whitespace or path separators (`Hosted::Object::Key::ID_Is_Valid`). */
+function OwnershipIDValid(ID: string): boolean {
+	return ID.length > 0 && !/[\s/\\\u0000-\u001f\u007f-\u009f]/.test(ID);
+}
+
+/** Whether a ledger key mirrors `Hosted::Object::Key::Is_Valid`. */
+function OwnershipKeyValid(Family: string, ID: string): boolean {
+	return OwnershipFamilyValid(Family) && OwnershipIDValid(ID);
 }
 
 /** Whether the family contract row exists (re-exported for callers). */

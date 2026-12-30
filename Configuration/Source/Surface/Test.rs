@@ -109,3 +109,29 @@ fn Bridge_Is_The_Communication_Specialization_Of_Surface() {
 
 	Bridge.Close();
 }
+#[test]
+fn Schema_Node_Contract_Validates_Describes_Projects_And_Rejects_Empty_Id() {
+	use super::Schema::{Contract, Node, SurfaceSchema};
+
+	let Row = Sample(Kind::Enum::MainThreadProtocol, Pattern::Enum::RequestResponse, "MainThreadThing", "doIt");
+
+	let Node = Node::<SurfaceSchema>::New(Row.ID.clone(), Row.clone());
+
+	assert_eq!(Node.Kind, super::Graph::NodeKind::Enum::SurfaceBoundary);
+
+	assert!(Contract::Validate(&Node).is_ok());
+
+	assert!(Contract::Describe(&Node).contains("SurfaceDescriptor:"));
+
+	assert!(Contract::Transform(&Node).is_ok());
+
+	assert!(Contract::Verify(&Node).is_ok());
+
+	assert_eq!(Contract::Measure(&Node).Nodes, 1);
+
+	assert_eq!(Contract::Project(&Node).ID, Row.ID);
+
+	let Empty = Node::<SurfaceSchema>::New(String::new(), Row);
+
+	assert!(Contract::Validate(&Empty).is_err());
+}

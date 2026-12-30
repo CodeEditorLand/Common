@@ -150,13 +150,13 @@ pub fn Build(Rows: &[SurfaceDescriptor]) -> Result<Struct, String> {
 
 	let mut Projects: Vec<CoreGraph::Edge<CoreGraph::Projects>> = Vec::new();
 
-	let mut Derives: Vec<CoreGraph::Edge<Derives>> = Vec::new();
+	let mut Derive_Edges: Vec<CoreGraph::Edge<Derives>> = Vec::new();
 
-	let mut Profiles: Vec<CoreGraph::Edge<Profiles>> = Vec::new();
+	let mut Profile_Edges: Vec<CoreGraph::Edge<Profiles>> = Vec::new();
 
-	let mut Versions: Vec<CoreGraph::Edge<Versions>> = Vec::new();
+	let mut Version_Edges: Vec<CoreGraph::Edge<Versions>> = Vec::new();
 
-	let mut Measures: Vec<CoreGraph::Edge<Measures>> = Vec::new();
+	let mut Measure_Edges: Vec<CoreGraph::Edge<Measures>> = Vec::new();
 
 	for Row in Rows {
 		let From = Row.ID.clone();
@@ -209,14 +209,14 @@ pub fn Build(Rows: &[SurfaceDescriptor]) -> Result<Struct, String> {
 			Row.Family.clone(),
 		));
 
-		Derives.push(CoreGraph::Edge::New(
+		Derive_Edges.push(CoreGraph::Edge::New(
 			From.clone(),
 			format!("Source/{}", Row.Source),
 			Row.Source.clone(),
 		));
 
 		if !Row.Tier.trim().is_empty() {
-			Profiles.push(CoreGraph::Edge::New(
+			Profile_Edges.push(CoreGraph::Edge::New(
 				From.clone(),
 				format!("Tier/{}", Row.Tier),
 				Row.Tier.clone(),
@@ -224,26 +224,26 @@ pub fn Build(Rows: &[SurfaceDescriptor]) -> Result<Struct, String> {
 		}
 
 		if !Row.Capability.trim().is_empty() {
-			Profiles.push(CoreGraph::Edge::New(
+			Profile_Edges.push(CoreGraph::Edge::New(
 				From.clone(),
 				format!("Capability/{}", Row.Capability),
 				Row.Capability.clone(),
 			));
 		}
 
-		Versions.push(CoreGraph::Edge::New(
+		Version_Edges.push(CoreGraph::Edge::New(
 			From.clone(),
 			format!("Version/{}", Row.Provenance),
 			Row.Provenance.clone(),
 		));
 
-		Measures.push(CoreGraph::Edge::New(
+		Measure_Edges.push(CoreGraph::Edge::New(
 			From.clone(),
 			format!("Family/{}", Row.Family),
 			Row.Family.clone(),
 		));
 
-		Measures.push(CoreGraph::Edge::New(
+		Measure_Edges.push(CoreGraph::Edge::New(
 			From.clone(),
 			format!("Weight/{}", Row.Weight),
 			Row.Weight.to_string(),
@@ -271,10 +271,10 @@ pub fn Build(Rows: &[SurfaceDescriptor]) -> Result<Struct, String> {
 		Verifies,
 		Implements,
 		Projects,
-		Derives,
-		Profiles,
-		Versions,
-		Measures,
+		Derives:Derive_Edges,
+		Profiles:Profile_Edges,
+		Versions:Version_Edges,
+		Measures:Measure_Edges,
 	})
 }
 

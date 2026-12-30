@@ -4,7 +4,7 @@
 pub mod Lifecycle {
 	/// Contract lifecycle state, ordered Declared -> Described -> Owned ->
 	/// Implemented -> Reachable -> Verified.
-	#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
+	#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, serde::Serialize, serde::Deserialize)]
 	pub enum Enum {
 		/// The member exists in the upstream VS Code fact set.
 		Declared,
@@ -70,7 +70,7 @@ pub mod Lifecycle {
 /// How a typed surface member is implemented.
 pub mod Implementation {
 	/// Implementation kind; `Disabled` is reported separately from `Missing`/`Stub`.
-	#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
+	#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, serde::Serialize, serde::Deserialize)]
 	pub enum Enum {
 		/// Implemented natively in Rust at the owning Element.
 		Native,
@@ -148,7 +148,7 @@ pub mod Implementation {
 /// How far a typed surface member has been verified.
 pub mod Verification {
 	/// Verification level; `None` means no verification evidence yet.
-	#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
+	#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, serde::Serialize, serde::Deserialize)]
 	pub enum Enum {
 		/// No verification evidence.
 		None,

@@ -105,3 +105,5 @@ pub mod NLS;
 pub mod Contract;
 
 pub mod TransportPolicy;
+
+pub mod TypeShapeCatalog;

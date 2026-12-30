@@ -4,11 +4,26 @@
 *
 * Projected from `Common::Provider::Registration` by Common's build script.
 * Do not edit by hand.
+*
+* The broker is a thin typed adapter over the one TypeScript ownership ledger
+* (`Element/Common/TypeScript/Function/ObjectOwnershipRegistry.ts`), mirroring
+* Rust `Hosted::Registration::Broker` over `Hosted::Object::Registry<u64>`:
+* the provider key is hex-encoded as the opaque object ID and the write
+* generation is the payload. The family rows keep key-kind, selector, storage
+* and docs helpers only.
 */
 
 export const ProviderRegistrationSchema = "Land.ProviderRegistration/1";
 
 export const ProviderRegistrationVersion = "1.0.0";
+
+import {
+	ObjectOwnershipRegistry,
+	type ObjectOwnershipEntry,
+	type ObjectOwnershipRejection,
+} from "../../Function/ObjectOwnershipRegistry.js";
+
+import type { ObjectOwnershipFamily } from "../ObjectOwnership.js";
 
 export type ProviderRegistrationFamily =
 	| "language-provider"
@@ -173,13 +188,44 @@ const ProviderRegistrationKeyText = (
 	Value: number | string,
 ): string => `${Kind}:${String(Value)}`;
 
+const ProviderRegistrationTextEncoder = new TextEncoder();
+
+const ProviderRegistrationTextDecoder = new TextDecoder();
+
+const ProviderRegistrationEncodeKey = (Key: string): string => {
+	let Encoded = "";
+	for (const Byte of ProviderRegistrationTextEncoder.encode(Key)) {
+		Encoded += Byte.toString(16).padStart(2, "0");
+	}
+	return Encoded;
+};
+
+const ProviderRegistrationDecodeKey = (ID: string): string | undefined => {
+	if (ID.length % 2 !== 0 || !/^[0-9a-fA-F]*$/.test(ID)) return undefined;
+	const Bytes = new Uint8Array(ID.length / 2);
+	for (let Index = 0; Index < ID.length; Index += 2) {
+		Bytes[Index / 2] = Number.parseInt(ID.slice(Index, Index + 2), 16);
+	}
+	try {
+		return ProviderRegistrationTextDecoder.decode(Bytes);
+	} catch {
+		return undefined;
+	}
+};
+
 export class ProviderRegistrationBroker {
-	private readonly Entries = new Map<string, ProviderRegistrationEntry>();
+	private readonly Ledger: ObjectOwnershipRegistry<number>;
 
 	private Generation = 0;
 
-	private readonly KeyOf = (Family: string, Key: string): string =>
-		`${Family}\u0000${Key}`;
+	constructor(
+		Ledger: ObjectOwnershipRegistry<number> = new ObjectOwnershipRegistry<number>(),
+	) {
+		this.Ledger = Ledger;
+	}
+
+	private readonly KeyOf = (Key: string): string =>
+		ProviderRegistrationEncodeKey(Key);
 
 	private readonly Validate = (
 		Family: string,
@@ -238,39 +284,99 @@ export class ProviderRegistrationBroker {
 		return undefined;
 	};
 
+	private readonly RefusalOf = (
+		Family: string,
+		Key: string,
+		Owner: string,
+		Rejection: ObjectOwnershipRejection,
+	): ProviderRegistrationRefusal => {
+		if (Rejection.Kind === "Duplicate") {
+			return {
+				Kind: "duplicate",
+				Code: "provider.registration.duplicate",
+				Family,
+				Key,
+				ExistingOwner: Rejection.ExistingOwner,
+				AttemptedOwner: Rejection.AttemptingOwner,
+				Message: `provider registration '${Key}' for family '${Family}' is already owned by '${Rejection.ExistingOwner}'; '${Rejection.AttemptingOwner}' was refused`,
+			};
+		}
+		if (Rejection.Kind === "NotOwner") {
+			return {
+				Kind: "not-owner",
+				Code: "provider.registration.not-owner",
+				Family,
+				Key,
+				ExistingOwner: Rejection.ExistingOwner,
+				AttemptedOwner: Rejection.AttemptingOwner,
+				Message: `provider registration '${Key}' for family '${Family}' is owned by '${Rejection.ExistingOwner}', not '${Rejection.AttemptingOwner}'`,
+			};
+		}
+		if (Rejection.Kind === "Unknown") {
+			return {
+				Kind: "unknown",
+				Code: "provider.registration.unknown",
+				Family,
+				Key,
+				Message: `provider registration '${Key}' for family '${Family}' is not registered`,
+			};
+		}
+		if (Rejection.Kind === "InvalidOwner") {
+			return {
+				Kind: "invalid",
+				Code: "provider.registration.invalid",
+				Family,
+				Key,
+				AttemptedOwner: Owner,
+				Message: `provider registration for family '${Family}' is invalid: owner must not be empty`,
+			};
+		}
+		return {
+			Kind: "invalid",
+			Code: "provider.registration.invalid",
+			Family,
+			Key,
+			Message: `provider registration for family '${Family}' is invalid: invalid key`,
+		};
+	};
+
+	private readonly EntryOf = (
+		Family: string,
+		Key: string,
+		Entry: ObjectOwnershipEntry<number>,
+	): ProviderRegistrationEntry => ({
+		Family,
+		Key,
+		Owner: Entry.Owner,
+		Generation: Entry.Value,
+	});
+
 	Register(Family: string, Key: string, Owner: string): ProviderRegistrationResult {
 		const Refused = this.Validate(Family, Key, Owner);
 
 		if (Refused) return ProviderRegistrationRefused(Refused);
 
-		const Slot = this.KeyOf(Family, Key);
+		const Generation = this.Generation + 1;
 
-		const Existing = this.Entries.get(Slot);
+		const Registered = this.Ledger.Register(
+			Family as ObjectOwnershipFamily,
+			this.KeyOf(Key),
+			Owner,
+			Generation,
+		);
 
-		if (Existing) {
-			return ProviderRegistrationRefused({
-				Kind: "duplicate",
-				Code: "provider.registration.duplicate",
-				Family,
-				Key,
-				ExistingOwner: Existing.Owner,
-				AttemptedOwner: Owner,
-				Message: `provider registration '${Key}' for family '${Family}' is already owned by '${Existing.Owner}'; '${Owner}' was refused`,
-			});
+		if (!Registered.Ok) {
+			return ProviderRegistrationRefused(
+				this.RefusalOf(Family, Key, Owner, Registered.Rejection),
+			);
 		}
 
-		this.Generation += 1;
+		this.Generation = Generation;
 
-		const Entry: ProviderRegistrationEntry = {
-			Family,
-			Key,
-			Owner,
-			Generation: this.Generation,
-		};
-
-		this.Entries.set(Slot, Entry);
-
-		return ProviderRegistrationAccepted({ Entry, Created: true });
+		return ProviderRegistrationAccepted({
+			Entry: { Family, Key, Owner, Generation },
+			Created: true,
+		});
 	}
 
 	Replace(Family: string, Key: string, Owner: string): ProviderRegistrationResult {
@@ -278,51 +384,40 @@ export class ProviderRegistrationBroker {
 
 		if (Refused) return ProviderRegistrationRefused(Refused);
 
-		const Slot = this.KeyOf(Family, Key);
+		const Generation = this.Generation + 1;
 
-		const Existing = this.Entries.get(Slot);
+		const Updated = this.Ledger.Upsert(
+			Family as ObjectOwnershipFamily,
+			this.KeyOf(Key),
+			Owner,
+			Generation,
+		);
 
-		if (Existing && Existing.Owner !== Owner) {
-			return ProviderRegistrationRefused({
-				Kind: "duplicate",
-				Code: "provider.registration.duplicate",
-				Family,
-				Key,
-				ExistingOwner: Existing.Owner,
-				AttemptedOwner: Owner,
-				Message: `provider registration '${Key}' for family '${Family}' is already owned by '${Existing.Owner}'; '${Owner}' was refused`,
-			});
+		if (!Updated.Ok) {
+			return ProviderRegistrationRefused(
+				this.RefusalOf(Family, Key, Owner, Updated.Rejection),
+			);
 		}
 
-		this.Generation += 1;
-
-		const Entry: ProviderRegistrationEntry = {
-			Family,
-			Key,
-			Owner,
-			Generation: this.Generation,
-		};
-
-		this.Entries.set(Slot, Entry);
+		this.Generation = Generation;
 
 		return ProviderRegistrationAccepted({
-			Entry,
-			Created: Existing === undefined,
+			Entry: { Family, Key, Owner, Generation },
+			Created: Updated.Value.Created,
 		});
 	}
 
 	Release(Family: string, Key: string): ProviderRegistrationEntry | undefined {
-		const Slot = this.KeyOf(Family, Key);
+		const Removed = this.Ledger.Release(
+			Family as ObjectOwnershipFamily,
+			this.KeyOf(Key),
+		);
 
-		const Removed = this.Entries.get(Slot);
+		if (Removed === undefined) return undefined;
 
-		if (Removed) {
-			this.Entries.delete(Slot);
+		this.Generation += 1;
 
-			this.Generation += 1;
-		}
-
-		return Removed;
+		return this.EntryOf(Family, Key, Removed);
 	}
 
 	Unregister(
@@ -330,11 +425,14 @@ export class ProviderRegistrationBroker {
 		Key: string,
 		Owner: string,
 	): ProviderRegistrationResult {
-		const Slot = this.KeyOf(Family, Key);
+		const ID = this.KeyOf(Key);
 
-		const Existing = this.Entries.get(Slot);
+		const Existing = this.Ledger.OwnerOf(
+			Family as ObjectOwnershipFamily,
+			ID,
+		);
 
-		if (!Existing) {
+		if (Existing === undefined) {
 			return ProviderRegistrationRefused({
 				Kind: "unknown",
 				Code: "provider.registration.unknown",
@@ -344,44 +442,77 @@ export class ProviderRegistrationBroker {
 			});
 		}
 
-		if (Existing.Owner !== Owner) {
+		if (Existing !== Owner) {
 			return ProviderRegistrationRefused({
 				Kind: "not-owner",
 				Code: "provider.registration.not-owner",
 				Family,
 				Key,
-				ExistingOwner: Existing.Owner,
+				ExistingOwner: Existing,
 				AttemptedOwner: Owner,
-				Message: `provider registration '${Key}' for family '${Family}' is owned by '${Existing.Owner}', not '${Owner}'`,
+				Message: `provider registration '${Key}' for family '${Family}' is owned by '${Existing}', not '${Owner}'`,
 			});
 		}
 
-		this.Entries.delete(Slot);
+		const Removed = this.Ledger.Dispose(
+			Family as ObjectOwnershipFamily,
+			ID,
+			Owner,
+		);
+
+		if (!Removed.Ok) {
+			return ProviderRegistrationRefused(
+				this.RefusalOf(Family, Key, Owner, Removed.Rejection),
+			);
+		}
 
 		this.Generation += 1;
 
 		return ProviderRegistrationAccepted({
-			Entry: Existing,
+			Entry: this.EntryOf(Family, Key, Removed.Value),
 			Created: false,
 		});
 	}
 
 	Get(Family: string, Key: string): ProviderRegistrationEntry | undefined {
-		return this.Entries.get(this.KeyOf(Family, Key));
+		const Entry = this.Ledger.Get(
+			Family as ObjectOwnershipFamily,
+			this.KeyOf(Key),
+		);
+
+		return Entry === undefined ? undefined : this.EntryOf(Family, Key, Entry);
 	}
 
 	Owner(Family: string, Key: string): string | undefined {
-		return this.Entries.get(this.KeyOf(Family, Key))?.Owner;
+		return this.Ledger.OwnerOf(
+			Family as ObjectOwnershipFamily,
+			this.KeyOf(Key),
+		);
 	}
 
 	Contains(Family: string, Key: string): boolean {
-		return this.Entries.has(this.KeyOf(Family, Key));
+		return this.Ledger.Contains(
+			Family as ObjectOwnershipFamily,
+			this.KeyOf(Key),
+		);
 	}
 
 	EntriesOf(Family: string): readonly ProviderRegistrationEntry[] {
-		return [...this.Entries.values()]
+		return this.Ledger.Entries()
 			.filter((Entry) => Entry.Family === Family)
-			.sort((Left, Right) => (Left.Key < Right.Key ? -1 : Left.Key > Right.Key ? 1 : 0));
+			.map((Entry) => {
+				const Key = ProviderRegistrationDecodeKey(Entry.ID);
+
+				return Key === undefined
+					? undefined
+					: this.EntryOf(Family, Key, Entry);
+			})
+			.filter(
+				(Entry): Entry is ProviderRegistrationEntry => Entry !== undefined,
+			)
+			.sort((Left, Right) =>
+				Left.Key < Right.Key ? -1 : Left.Key > Right.Key ? 1 : 0,
+			);
 	}
 
 	ReleaseFamily(Family: string): readonly ProviderRegistrationEntry[] {
@@ -393,9 +524,7 @@ export class ProviderRegistrationBroker {
 	}
 
 	Clear(): number {
-		const Count = this.Entries.size;
-
-		this.Entries.clear();
+		const Count = this.Ledger.Clear();
 
 		this.Generation += 1;
 
@@ -403,11 +532,11 @@ export class ProviderRegistrationBroker {
 	}
 
 	Len(): number {
-		return this.Entries.size;
+		return this.Ledger.Len();
 	}
 
 	IsEmpty(): boolean {
-		return this.Entries.size === 0;
+		return this.Ledger.IsEmpty();
 	}
 
 	CurrentGeneration(): number {

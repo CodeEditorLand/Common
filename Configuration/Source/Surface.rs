@@ -65,7 +65,11 @@ pub mod Pattern;
 
 pub mod Runtime;
 
+pub mod Schema;
+
 pub mod State;
+
+pub mod TypeShape;
 
 pub mod Validate;
 
@@ -82,4 +86,5 @@ pub use Pattern::Enum as SurfacePatternKind;
 pub use Pattern::{CommunicationPattern, SurfacePattern};
 pub use Runtime::{Bridge, Surface, Surface as SurfaceContract};
 pub use crate::Runtime::Surface::{Identity, Path};
+pub use Schema::{Contract as SurfaceContractTrait, Schema as SurfaceSchemaTrait};
 pub use State::{Implementation, Lifecycle, Verification};

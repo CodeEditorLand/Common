@@ -157,7 +157,7 @@ pub mod RelationKind {
 /// A typed node kind carrying its typed row.
 pub trait Kind:'static {
 	/// The typed row of this node kind.
-	type Row;
+	type Row:std::fmt::Debug + Clone + PartialEq + Eq;
 
 	/// The closed node kind.
 	const Kind:NodeKind::Enum;

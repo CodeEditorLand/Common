@@ -11,6 +11,8 @@
 //!   edge from each given descriptor row identity (taken from the generated
 //!   `SurfaceDescriptor` projection, never a hand table) to
 //!   `Policy/UpdateSignature`.
+//! - `Row_Edges(Rows: &[Descriptor::Struct]) -> Vec<Edge<Verifies>>`: the same
+//!   edges from already-selected generated descriptor rows.
 //!
 //! ## Limits
 //!
@@ -68,6 +70,18 @@ pub fn Verify_Edges(Row_IDs:&[String]) -> Vec<SurfaceGraph::Edge<SurfaceGraph::V
 			)
 		})
 		.collect()
+}
+
+/// One `Verifies` edge from each selected descriptor row to the policy node.
+pub fn Row_Edges(
+	Rows:&[crate::Surface::Descriptor::Struct],
+) -> Vec<SurfaceGraph::Edge<SurfaceGraph::Verifies>> {
+	Verify_Edges(
+		&Rows
+			.iter()
+			.map(|Row| Row.ID.clone())
+			.collect::<Vec<String>>(),
+	)
 }
 
 use crate::Surface::Graph as SurfaceGraph;

@@ -1,7 +1,7 @@
 //! # Surface::Pattern: the closed pattern set and the generic typed contract
 
 /// The closed pattern set shared by every typed surface.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, serde::Serialize, serde::Deserialize)]
 pub enum Enum {
 	/// One request with one correlated response.
 	RequestResponse,
