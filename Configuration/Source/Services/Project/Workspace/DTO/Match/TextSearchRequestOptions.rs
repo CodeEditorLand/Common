@@ -68,8 +68,8 @@ pub struct Struct {
 	/// Land-internal correlation id echoed on progress events.
 	#[serde(
 		default,
-		rename = "clientId",
-		alias = "clientID",
+		rename = "clientID",
+		alias = "clientId",
 		skip_serializing_if = "Option::is_none"
 	)]
 	pub ClientID:Option<String>,

@@ -13,7 +13,7 @@ companions sit beside it at `Configuration/Source/EffectSmol.ts`,
 `Configuration/Source/Result.ts`. The manifest is `Cargo.toml`; the build script
 is `Configuration/Build.rs`. [`Maintain`][Maintain] 💪🏻 owns the build, update
 and format CLI; [`Common`][Common] 🧑🏻‍🏭 keeps its helper scripts at
-`Source/prepublishOnly.sh` and `Source/RestBinary.sh`.
+`Source/prepublishOnly.sh` and `Source/RestBinary.source`.
 
 ---
 
@@ -82,7 +82,7 @@ ecosystem:
 | External dependencies  | `anyhow`, `async-trait`, `futures`, `log`, `rand`, `serde`, `serde_json`, `tauri`, `thiserror`, `tokio`, `url`, `uuid`                                                                                               |
 | Consumers              | [`Air`][Air] 🪁, [`Cache`][Cache] 📦, [`Echo`][Echo] 📣, [`Grove`][Grove] 🌳, [`Maintain`][Maintain] 💪🏻, [`Mist`][Mist] 🌫️, [`Mountain`][Mountain] ⛰️, [`Rest`][Rest] ⛱️, [`SideCar`][SideCar] 🚃, [`Vine`][Vine] 🌿 |
 | Build                  | `Maintain Build --Variant <name>` or `Maintain Build --Profile <name>`; [`Maintain`][Maintain] 💪🏻 owns the build, update and format CLI                                                                              |
-| Helper scripts         | `Source/prepublishOnly.sh` (compiles `Configuration/Source` with [Rest][Rest] ⛱️), `Source/RestBinary.sh` (resolves the [Rest][Rest] binary)                                                                         |
+| Helper scripts         | `Source/prepublishOnly.sh` (compiles `Configuration/Source` with [Rest][Rest] ⛱️), `Source/RestBinary.source` (resolves the [Rest][Rest] binary)                                                                     |
 
 ---
 

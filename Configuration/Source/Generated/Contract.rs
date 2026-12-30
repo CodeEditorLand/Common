@@ -3,7 +3,7 @@
 //! ## Contract
 //!
 //! - `CrossLanguage`: serde DTO structs generated from the one authored
-//!   `Element/Maintain/Configuration/Source/Contract/{Facts,Families}` schema
+//!   `Element/Maintain/Codegen/Source/Contract/{Facts,Families}` schema
 //!   by `Maintain.Codegen.DTO` (`dto/7`). Rust producers construct these
 //!   structs instead of hand `json!` payloads; camelCase wire names (including
 //!   acronym suffixes such as `parentSessionID`) are generated, not maintained

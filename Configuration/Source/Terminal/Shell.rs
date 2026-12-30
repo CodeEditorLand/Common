@@ -11,7 +11,7 @@
 //!   integration injection recipe and the upstream citation.
 //! - `Family`: `Posix`, `Windows` or `General`.
 //! - `LandType`: `Unknown`, `Bash`, `Fish`, `PowerShell` or `Zsh` — the values
-//!   of `Common::Terminal::ShellIntegration::DTO::TerminalShellType::Enum`.
+//!   of `Common::Services::Surface::Terminal::ShellIntegration::DTO::TerminalShellType::Enum`.
 //! - `InjectionKind`: `ArgumentsAfter` (bash `--init-file`), `InitCommand`
 //!   (fish `--init-command source`), `ZdotDirectory` (zsh temporary `ZDOTDIR`)
 //!   or `PowerShell` (`-NoExit -Command . <script>`).

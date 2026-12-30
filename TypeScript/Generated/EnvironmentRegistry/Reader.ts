@@ -10,6 +10,8 @@
  * import this compact module directly.
  */
 
+declare const process: { readonly env: Record<string, string | undefined> };
+
 export const ReadRaw = (Name: string): string | undefined => process.env[Name];
 
 export const ReadEnvironmentText = (Name: string): string | undefined => ReadRaw(Name);

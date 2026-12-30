@@ -1,8 +1,8 @@
-# RestBinary.sh: resolve the Rest executable for the Element build scripts.
+# RestBinary.source: resolve the Rest executable for the Element build scripts.
 #
 # Source it from a script and pass that script's absolute directory:
 #   ScriptDir="$(CDPATH= cd -- "$(dirname "$0")" && pwd)"
-#   . "$ScriptDir/../../Common/Source/RestBinary.sh"
+#   . "$ScriptDir/../../Common/Source/RestBinary.source"
 #   RestBinary="$(Resolve_Rest "$ScriptDir")"
 #
 # `RestBinary` from the environment wins, then `Rest` on PATH, then the

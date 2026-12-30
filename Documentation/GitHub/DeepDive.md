@@ -10,7 +10,7 @@ The Rust crate root is `Configuration/Source/Library.rs`; the manifest is
 `Cargo.toml`; the build script is `Configuration/Build.rs`.
 [`Maintain`][Maintain] 💪🏻 owns the build, update and format CLI;
 [`Common`][Common] 🧑🏻‍🏭 keeps `Source/prepublishOnly.sh` and
-`Source/RestBinary.sh` as its helper scripts.
+`Source/RestBinary.source` as its helper scripts.
 
 ---
 
@@ -538,7 +538,7 @@ metadata maps and the `InvalidArgument` refusal.
 - `Configuration/Build.rs` calls `Identity::Emit::Standard::Fn()` to emit the
   package version and build identity directives.
 - `Source/prepublishOnly.sh` resolves the [Rest][Rest] ⛱️ binary through
-  `Source/RestBinary.sh` and runs [Rest][Rest] ⛱️'s `Compile` verb over
+  `Source/RestBinary.source` and runs [Rest][Rest] ⛱️'s `Compile` verb over
   `Configuration/Source` into `Target`.
 - [`Maintain`][Maintain] 💪🏻 owns the build, update and format CLI. Builds are
   single-Variant through `Maintain Build --Variant <name>` or

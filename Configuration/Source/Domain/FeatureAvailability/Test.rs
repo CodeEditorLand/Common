@@ -51,10 +51,10 @@ fn every_canonical_key_parses_back_to_its_state() {
 
 #[test]
 fn a_compiled_reactor_gate_reports_reactor() {
-	let Compiled = CompiledFrom(&["ReactorIPC"]);
+	let Compiled = CompiledFrom(&["ReactorTerminal"]);
 
 	let Result =
-		Resolve::Fn(Availability::Reactor, true, "ReactorIPC", "", &Compiled);
+		Resolve::Fn(Availability::Reactor, true, "ReactorTerminal", "", &Compiled);
 
 	assert_eq!(Result.State, Availability::Reactor);
 
@@ -69,10 +69,10 @@ fn a_compiled_reactor_gate_reports_reactor() {
 
 #[test]
 fn a_manual_reactor_gate_on_a_legacy_snapshot_still_reports_reactor() {
-	let Compiled = CompiledFrom(&["ReactorIPC"]);
+	let Compiled = CompiledFrom(&["ReactorTerminal"]);
 
 	let Result =
-		Resolve::Fn(Availability::Legacy, true, "ReactorIPC", "", &Compiled);
+		Resolve::Fn(Availability::Legacy, true, "ReactorTerminal", "", &Compiled);
 
 	assert_eq!(Result.State, Availability::Reactor);
 
@@ -86,7 +86,7 @@ fn a_missing_reactor_gate_with_a_present_non_reactor_path_reports_degraded() {
 	let Compiled = CompiledFrom(&[]);
 
 	let Result =
-		Resolve::Fn(Availability::Reactor, true, "ReactorIPC", "", &Compiled);
+		Resolve::Fn(Availability::Reactor, true, "ReactorTerminal", "", &Compiled);
 
 	assert_eq!(Result.State, Availability::Degraded);
 
@@ -105,7 +105,7 @@ fn a_missing_reactor_gate_with_a_missing_non_reactor_gate_reports_unavailable()
 	let Result = Resolve::Fn(
 		Availability::Reactor,
 		true,
-		"ReactorIPC",
+		"ReactorTerminal",
 		"RouteIPC",
 		&Compiled,
 	);
@@ -126,7 +126,7 @@ fn a_non_reactor_build_keeps_its_declared_state() {
 		Availability::UpstreamShim,
 	] {
 		let Result =
-			Resolve::Fn(Declared, true, "ReactorIPC", "RouteIPC", &Compiled);
+			Resolve::Fn(Declared, true, "ReactorTerminal", "RouteIPC", &Compiled);
 
 		assert_eq!(Result.State, Declared);
 
@@ -157,10 +157,10 @@ fn an_enabled_feature_whose_gate_is_not_compiled_reports_unavailable() {
 
 #[test]
 fn a_disabled_feature_reports_unavailable() {
-	let Compiled = CompiledFrom(&["ReactorIPC"]);
+	let Compiled = CompiledFrom(&["ReactorTerminal"]);
 
 	let Result =
-		Resolve::Fn(Availability::Reactor, false, "ReactorIPC", "", &Compiled);
+		Resolve::Fn(Availability::Reactor, false, "ReactorTerminal", "", &Compiled);
 
 	assert_eq!(Result.State, Availability::Unavailable);
 
@@ -175,7 +175,7 @@ fn a_declared_unavailable_feature_stays_unavailable() {
 		Resolve::Fn(
 			Availability::Unavailable,
 			true,
-			"ReactorIPC",
+			"ReactorTerminal",
 			"",
 			&Compiled,
 		)
@@ -199,18 +199,18 @@ fn select_profile_prefers_the_largest_fully_compiled_candidate() {
 
 			Flavor:"Debug",
 
-			CargoFeatures:&["RouteWindow", "DevLog", "ReactorIPC"],
+			CargoFeatures:&["RouteWindow", "DevLog", "ReactorTerminal"],
 		},
 		Candidate {
 			Name:"release",
 
 			Flavor:"Release",
 
-			CargoFeatures:&["RouteWindow", "ReactorIPC", "ReactorTerminal"],
+			CargoFeatures:&["RouteWindow", "ReactorTerminal", "ReactorDebug"],
 		},
 	];
 
-	let Compiled = CompiledFrom(&["RouteWindow", "DevLog", "ReactorIPC"]);
+	let Compiled = CompiledFrom(&["RouteWindow", "DevLog", "ReactorTerminal"]);
 
 	let Selection =
 		SelectProfile::Fn(&Candidates, &Compiled, None).expect("a match");

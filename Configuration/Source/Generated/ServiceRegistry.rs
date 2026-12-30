@@ -54,6 +54,10 @@ pub enum ServiceIdentifier {
 	TerminalProfile,
 	/// `TerminalProfileService` from the services manifest.
 	TerminalProfileService,
+	/// `Tunnel` from the services manifest.
+	Tunnel,
+	/// `TunnelService` from the services manifest.
+	TunnelService,
 	/// `Statusbar` from the services manifest.
 	Statusbar,
 	/// `Commands` from the services manifest.
@@ -186,6 +190,14 @@ pub enum ServiceIdentifier {
 	Comment,
 	/// `CommentService` from the services manifest.
 	CommentService,
+	/// `ChatAgent` from the services manifest.
+	ChatAgent,
+	/// `ChatAgentService` from the services manifest.
+	ChatAgentService,
+	/// `Chat` from the services manifest.
+	Chat,
+	/// `ChatService` from the services manifest.
+	ChatService,
 	/// `Emitter` from the services manifest.
 	Emitter,
 	/// `Disposable` from the services manifest.
@@ -194,8 +206,8 @@ pub enum ServiceIdentifier {
 	ToDisposable,
 	/// `ResourceTree` from the services manifest.
 	ResourceTree,
-	/// `UriIdentity` from the services manifest.
-	UriIdentity,
+	/// `URIIdentity` from the services manifest.
+	URIIdentity,
 	/// `VSBuffer` from the services manifest.
 	VSBuffer,
 	/// `WorkbenchTheme` from the services manifest.
@@ -204,6 +216,8 @@ pub enum ServiceIdentifier {
 	Theme,
 	/// `Workspace` from the services manifest.
 	Workspace,
+	/// `WorkspaceTrust` from the services manifest.
+	WorkspaceTrust,
 	/// `Lifecycle` from the services manifest.
 	Lifecycle,
 	/// `Layout` from the services manifest.
@@ -252,6 +266,8 @@ pub enum ServiceIdentifier {
 	DataChannelService,
 	/// `EditorResolver` from the services manifest.
 	EditorResolver,
+	/// `RegisteredEditorPriority` from the services manifest.
+	RegisteredEditorPriority,
 	/// `IFileCoverage` from the services manifest.
 	IFileCoverage,
 	/// `InlineCompletionsUnification` from the services manifest.
@@ -298,6 +314,8 @@ const IDENTIFIERS:&[ServiceIdentifier] = &[
 	ServiceIdentifier::TerminalQuickFixService,
 	ServiceIdentifier::TerminalProfile,
 	ServiceIdentifier::TerminalProfileService,
+	ServiceIdentifier::Tunnel,
+	ServiceIdentifier::TunnelService,
 	ServiceIdentifier::Statusbar,
 	ServiceIdentifier::Commands,
 	ServiceIdentifier::CommandService,
@@ -364,15 +382,20 @@ const IDENTIFIERS:&[ServiceIdentifier] = &[
 	ServiceIdentifier::WebviewService,
 	ServiceIdentifier::Comment,
 	ServiceIdentifier::CommentService,
+	ServiceIdentifier::ChatAgent,
+	ServiceIdentifier::ChatAgentService,
+	ServiceIdentifier::Chat,
+	ServiceIdentifier::ChatService,
 	ServiceIdentifier::Emitter,
 	ServiceIdentifier::Disposable,
 	ServiceIdentifier::ToDisposable,
 	ServiceIdentifier::ResourceTree,
-	ServiceIdentifier::UriIdentity,
+	ServiceIdentifier::URIIdentity,
 	ServiceIdentifier::VSBuffer,
 	ServiceIdentifier::WorkbenchTheme,
 	ServiceIdentifier::Theme,
 	ServiceIdentifier::Workspace,
+	ServiceIdentifier::WorkspaceTrust,
 	ServiceIdentifier::Lifecycle,
 	ServiceIdentifier::Layout,
 	ServiceIdentifier::Storage,
@@ -397,6 +420,7 @@ const IDENTIFIERS:&[ServiceIdentifier] = &[
 	ServiceIdentifier::DataChannel,
 	ServiceIdentifier::DataChannelService,
 	ServiceIdentifier::EditorResolver,
+	ServiceIdentifier::RegisteredEditorPriority,
 	ServiceIdentifier::IFileCoverage,
 	ServiceIdentifier::InlineCompletionsUnification,
 	ServiceIdentifier::InlineCompletionsUnificationService,
@@ -487,6 +511,11 @@ const STRINGS:&[&'static str] = &[
 	"ITerminalProfileService",
 	"vs/workbench/contrib/terminal/common/terminal.ts",
 	"TerminalProfileService",
+	"Tunnel",
+	"tunnelService",
+	"ITunnelService",
+	"vs/platform/tunnel/common/tunnel.ts",
+	"TunnelService",
 	"Statusbar",
 	"statusbarService",
 	"IStatusbarService",
@@ -659,6 +688,15 @@ const STRINGS:&[&'static str] = &[
 	"ICommentService",
 	"vs/workbench/contrib/comments/browser/commentService.ts",
 	"CommentService",
+	"ChatAgent",
+	"chatAgentService",
+	"IChatAgentService",
+	"vs/workbench/contrib/chat/common/participants/chatAgents.ts",
+	"ChatAgentService",
+	"Chat",
+	"IChatService",
+	"vs/workbench/contrib/chat/common/chatService/chatService.ts",
+	"ChatService",
 	"Emitter",
 	"vs/base/common/event.ts#Emitter",
 	"vs/base/common/event.ts",
@@ -669,7 +707,7 @@ const STRINGS:&[&'static str] = &[
 	"ResourceTree",
 	"vs/base/common/resourceTree.ts#ResourceTree",
 	"vs/base/common/resourceTree.ts",
-	"UriIdentity",
+	"URIIdentity",
 	"IUriIdentityService",
 	"vs/platform/uriIdentity/common/uriIdentity.ts",
 	"VSBuffer",
@@ -685,6 +723,10 @@ const STRINGS:&[&'static str] = &[
 	"Workspace",
 	"vs/platform/workspace/common/workspace.ts#Workspace",
 	"vs/platform/workspace/common/workspace.ts",
+	"WorkspaceTrust",
+	"workspaceTrustManagementService",
+	"IWorkspaceTrustManagementService",
+	"vs/platform/workspace/common/workspaceTrust.ts",
 	"Lifecycle",
 	"lifecycleService",
 	"ILifecycleService",
@@ -762,6 +804,8 @@ const STRINGS:&[&'static str] = &[
 	"editorResolverService",
 	"IEditorResolverService",
 	"vs/workbench/services/editor/common/editorResolverService.ts",
+	"RegisteredEditorPriority",
+	"vs/workbench/services/editor/common/editorResolverService.ts#RegisteredEditorPriority",
 	"IFileCoverage",
 	"InlineCompletionsUnification",
 	"inlineCompletionsUnificationService",
@@ -792,63 +836,67 @@ const STRINGS:&[&'static str] = &[
 /// Packed column KEY in row order.
 const KEY:&[u16] = &[
 	0, 4, 8, 9, 13, 14, 18, 22, 23, 27, 28, 32, 33, 37, 38, 42,
-	46, 49, 50, 54, 58, 59, 62, 65, 69, 70, 72, 76, 77, 81, 82, 86,
-	90, 94, 95, 99, 100, 104, 105, 108, 109, 112, 113, 117, 121, 122, 125, 128,
-	129, 130, 131, 132, 136, 140, 141, 144, 145, 149, 150, 154, 155, 159, 160, 164,
-	165, 169, 173, 170, 174, 178, 179, 183, 184, 188, 192, 196, 200, 204, 205, 209,
-	210, 213, 216, 217, 220, 223, 226, 229, 233, 236, 240, 244, 248, 252, 256, 260,
-	264, 265, 268, 269, 273, 277, 280, 283, 287, 291, 295, 296, 299, 300, 304, 308,
-	309, 313, 314, 318, 319, 322, 323, 324, 325, 326, 327, 328, 329, 333, 337,
+	43, 47, 51, 54, 55, 59, 63, 64, 67, 70, 74, 75, 77, 81, 82, 86,
+	87, 91, 95, 99, 100, 104, 105, 109, 110, 113, 114, 117, 118, 122, 126, 127,
+	130, 133, 134, 135, 136, 137, 141, 145, 146, 149, 150, 154, 155, 159, 160, 164,
+	165, 169, 170, 174, 178, 175, 179, 183, 184, 188, 189, 193, 197, 201, 205, 209,
+	210, 214, 215, 219, 220, 223, 224, 227, 230, 231, 234, 237, 240, 243, 247, 250,
+	254, 258, 262, 266, 270, 274, 278, 282, 283, 286, 287, 291, 295, 298, 301, 305,
+	309, 313, 314, 317, 318, 322, 326, 327, 331, 333, 334, 338, 339, 342, 343, 344,
+	345, 346, 347, 348, 349, 353, 357,
 ];
 
 /// Packed column SERVICE_ID in row order.
 const SERVICE_ID:&[u16] = &[
-	1, 5, 5, 10, 10, 15, 19, 19, 24, 24, 29, 29, 34, 34, 39, 43,
-	47, 43, 51, 55, 55, 60, 63, 66, 66, 71, 73, 73, 78, 78, 83, 87,
-	91, 91, 96, 96, 101, 101, 106, 106, 110, 110, 114, 118, 44, 123, 126, 126,
-	126, 126, 126, 133, 137, 137, 142, 142, 146, 146, 151, 151, 156, 156, 161, 161,
-	166, 170, 170, 170, 175, 175, 180, 180, 185, 189, 193, 197, 201, 201, 206, 206,
-	211, 214, 214, 218, 221, 224, 227, 230, 234, 237, 241, 245, 249, 253, 257, 261,
-	261, 266, 266, 270, 274, 278, 281, 284, 288, 292, 281, 297, 44, 301, 305, 305,
-	310, 44, 315, 315, 320, 320, 44, 44, 44, 44, 44, 44, 330, 334, 44,
+	1, 5, 5, 10, 10, 15, 19, 19, 24, 24, 29, 29, 34, 34, 39, 39,
+	44, 48, 52, 48, 56, 60, 60, 65, 68, 71, 71, 76, 78, 78, 83, 83,
+	88, 92, 96, 96, 101, 101, 106, 106, 111, 111, 115, 115, 119, 123, 49, 128,
+	131, 131, 131, 131, 131, 138, 142, 142, 147, 147, 151, 151, 156, 156, 161, 161,
+	166, 166, 171, 175, 175, 175, 180, 180, 185, 185, 190, 194, 198, 202, 206, 206,
+	211, 211, 216, 216, 221, 221, 225, 228, 228, 232, 235, 238, 241, 244, 248, 251,
+	255, 259, 263, 267, 271, 275, 279, 279, 284, 284, 288, 292, 296, 299, 302, 306,
+	310, 299, 315, 49, 319, 323, 323, 328, 332, 49, 335, 335, 340, 340, 49, 49,
+	49, 49, 49, 49, 350, 354, 49,
 ];
 
 /// Packed column SYMBOL in row order.
 const SYMBOL:&[u16] = &[
-	2, 6, 6, 11, 11, 16, 20, 20, 25, 25, 30, 30, 35, 35, 40, 44,
-	48, 44, 52, 56, 56, 44, 44, 67, 67, 44, 74, 74, 79, 79, 84, 88,
-	92, 92, 97, 97, 102, 102, 106, 106, 110, 110, 115, 119, 44, 123, 44, 44,
-	44, 44, 44, 134, 138, 138, 143, 143, 147, 147, 152, 152, 157, 157, 162, 162,
-	167, 171, 171, 171, 176, 176, 181, 181, 186, 190, 194, 198, 202, 202, 207, 207,
-	44, 44, 44, 44, 221, 44, 44, 231, 44, 238, 242, 246, 250, 254, 258, 262,
-	262, 267, 267, 271, 275, 44, 282, 285, 289, 293, 282, 297, 44, 302, 306, 306,
-	311, 44, 316, 316, 321, 321, 44, 44, 44, 44, 44, 44, 331, 335, 44,
+	2, 6, 6, 11, 11, 16, 20, 20, 25, 25, 30, 30, 35, 35, 40, 40,
+	45, 49, 53, 49, 57, 61, 61, 49, 49, 72, 72, 49, 79, 79, 84, 84,
+	89, 93, 97, 97, 102, 102, 107, 107, 111, 111, 115, 115, 120, 124, 49, 128,
+	49, 49, 49, 49, 49, 139, 143, 143, 148, 148, 152, 152, 157, 157, 162, 162,
+	167, 167, 172, 176, 176, 176, 181, 181, 186, 186, 191, 195, 199, 203, 207, 207,
+	212, 212, 217, 217, 221, 221, 49, 49, 49, 49, 235, 49, 49, 245, 49, 252,
+	256, 260, 264, 268, 272, 276, 280, 280, 285, 285, 289, 293, 49, 300, 303, 307,
+	311, 300, 315, 49, 320, 324, 324, 329, 49, 49, 336, 336, 341, 341, 49, 49,
+	49, 49, 49, 49, 351, 355, 49,
 ];
 
 /// Packed column MODULE in row order.
 const MODULE:&[u16] = &[
-	3, 7, 7, 12, 12, 17, 21, 21, 26, 26, 31, 31, 36, 36, 41, 45,
-	45, 45, 53, 57, 57, 61, 64, 68, 68, 68, 75, 75, 80, 80, 85, 89,
-	93, 93, 98, 98, 103, 103, 107, 107, 111, 111, 116, 120, 44, 124, 127, 127,
-	127, 127, 127, 135, 139, 139, 139, 139, 148, 148, 153, 153, 158, 158, 163, 163,
-	168, 172, 172, 172, 177, 177, 182, 182, 187, 191, 195, 199, 203, 203, 208, 208,
-	212, 215, 215, 219, 222, 225, 228, 232, 235, 239, 243, 247, 251, 255, 259, 263,
-	263, 263, 263, 272, 276, 279, 61, 286, 290, 294, 61, 298, 44, 303, 307, 307,
-	312, 44, 317, 317, 307, 307, 44, 44, 44, 44, 44, 44, 332, 336, 44,
+	3, 7, 7, 12, 12, 17, 21, 21, 26, 26, 31, 31, 36, 36, 41, 41,
+	46, 50, 50, 50, 58, 62, 62, 66, 69, 73, 73, 73, 80, 80, 85, 85,
+	90, 94, 98, 98, 103, 103, 108, 108, 112, 112, 116, 116, 121, 125, 49, 129,
+	132, 132, 132, 132, 132, 140, 144, 144, 144, 144, 153, 153, 158, 158, 163, 163,
+	168, 168, 173, 177, 177, 177, 182, 182, 187, 187, 192, 196, 200, 204, 208, 208,
+	213, 213, 218, 218, 222, 222, 226, 229, 229, 233, 236, 239, 242, 246, 249, 253,
+	257, 261, 265, 269, 273, 277, 281, 281, 281, 281, 290, 294, 297, 66, 304, 308,
+	312, 66, 316, 49, 321, 325, 325, 330, 330, 49, 337, 337, 325, 325, 49, 49,
+	49, 49, 49, 49, 352, 356, 49,
 ];
 
-const fn Build_Registry() -> [Entry; 127] {
-	let mut Rows:[Entry; 127] = [Entry {
+const fn Build_Registry() -> [Entry; 135] {
+	let mut Rows:[Entry; 135] = [Entry {
 		Key:"",
 		Identifier:ServiceIdentifier::Notification,
 		ServiceID:"",
 		Symbol:"",
 		Module:"",
-	}; 127];
+	}; 135];
 
 	let mut Index = 0usize;
 
-	while Index < 127 {
+	while Index < 135 {
 		Rows[Index] = Entry {
 			Key:Text(STRINGS, KEY, Index),
 			Identifier:IDENTIFIERS[Index],

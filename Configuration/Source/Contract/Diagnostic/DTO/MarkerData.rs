@@ -212,6 +212,7 @@ impl Struct {
 }
 
 #[cfg(test)]
+#[path = "MarkerData/Test.rs"]
 mod Test;
 
 use serde::{Deserialize, Serialize};

@@ -112,3 +112,7 @@ path = "Test/Endpoint.rs"
 [[test]]
 name = "URIScheme"
 path = "Test/URIScheme.rs"
+
+[[test]]
+name = "DiagnosticRegistry"
+path = "Test/DiagnosticRegistry.rs"

@@ -76,7 +76,7 @@ Refer to [Architecture.md](./Architecture.md) for the architecture overview and
   Builds are single-Variant through `Maintain Build --Variant <name>` or
   `Maintain Build --Profile <name>`. [`Common`][Common] 🧑🏻‍🏭 keeps its helper
   scripts at `Source/prepublishOnly.sh` (compiles `Configuration/Source` with
-  [Rest][Rest] ⛱️) and `Source/RestBinary.sh` (resolves the [Rest][Rest] ⛱️
+  [Rest][Rest] ⛱️) and `Source/RestBinary.source` (resolves the [Rest][Rest] ⛱️
   binary); `Configuration/Build.rs` emits the package version and build
   identity.
 - **Tests.** Rust targets live under `Test/` and are declared in `Cargo.toml`;
@@ -119,7 +119,7 @@ Refer to [Architecture.md](./Architecture.md) for the architecture overview and
 | `Element/Maintain/Derive/Source/DTO/Manifest/Family.rs` | Typed DTO family inventory and generated outputs                                                                                                  |
 | `Configuration/Build.rs`                                | Build script: package version and build identity                                                                                                  |
 | `Source/prepublishOnly.sh`                              | Compiles `Configuration/Source` with [Rest][Rest] ⛱️'s `Compile` verb                                                                             |
-| `Source/RestBinary.sh`                                  | Resolves the [Rest][Rest] ⛱️ executable for the Element scripts                                                                                   |
+| `Source/RestBinary.source`                              | Resolves the [Rest][Rest] ⛱️ executable for the Element scripts                                                                                   |
 | `TypeScript/`                                           | Workers crypto and access helpers                                                                                                                 |
 | `Test/`                                                 | Rust test targets: Assembly, Boundary, IPCVocabulary, Surface, TransportManifest                                                                  |
 | `tests/`                                                | Vitest tests: AsyncAbort, Container, EffectSmol, Uint8ArrayFromObject                                                                             |
@@ -157,7 +157,7 @@ Refer to [Architecture.md](./Architecture.md) for the architecture overview and
   [`Mountain`][Mountain] ⛰️'s dev-log file sink, not an OTLP payload mirror.
 - **Builds are single-Variant through [`Maintain`][Maintain] 💪🏻.**
   [`Common`][Common] 🧑🏻‍🏭 keeps its own helper scripts
-  (`Source/prepublishOnly.sh`, `Source/RestBinary.sh`); it does not own the
+  (`Source/prepublishOnly.sh`, `Source/RestBinary.source`); it does not own the
   build, update or format CLI.
 - **Boundary gate.** The product-plane gate refuses forbidden tokens, forbidden
   dependencies, local classification ledgers and facades; `README.md` must

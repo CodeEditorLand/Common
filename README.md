@@ -384,7 +384,7 @@ graph LR
 | TypeScript Runtime | `Configuration/Source/Container.ts`, `Configuration/Source/EffectSmol.ts`, `Configuration/Source/Errors.ts`, `Configuration/Source/PubSub.ts`, `Configuration/Source/Ref.ts`, `Configuration/Source/Result.ts` | Dependency-free runtime companions for the TypeScript side.                                                                                                         |
 | Workers Crypto API | `TypeScript/Function/`, `TypeScript/Interface/`                                                                                                                                                                | `Access`, `Decrypt`, `Encrypt`, `Get`, `Put`, `Redirect`, `Response`, `Uint8ArrayFromObject`.                                                                       |
 | Element Card       | `Source/Template.rs`                                                                                                                                                                                           | Index-card renderer for the Element (`🧑🏻‍🏭`).                                                                                                                         |
-| Scripts            | `Source/prepublishOnly.sh`, `Source/RestBinary.sh`                                                                                                                                                             | Compiles `Configuration/Source` with [Rest][Rest] ⛱️; resolves the [Rest][Rest] executable.                                                                         |
+| Scripts            | `Source/prepublishOnly.sh`, `Source/RestBinary.source`                                                                                                                                                         | Compiles `Configuration/Source` with [Rest][Rest] ⛱️; resolves the [Rest][Rest] executable.                                                                         |
 | Tests              | `Test/`, `tests/`                                                                                                                                                                                              | Rust targets `Assembly`, `Boundary`, `IPCVocabulary`, `Surface`, `TransportManifest`; Vitest tests `AsyncAbort`, `Container`, `EffectSmol`, `Uint8ArrayFromObject`. |
 
 ### Service Domains 📋
@@ -485,7 +485,7 @@ Element/Common/
 │       └── Result.ts + Result/       # TypeScript Ok/Err narrowing helpers
 ├── Source/
 │   ├── prepublishOnly.sh             # Compiles Configuration/Source with Rest
-│   ├── RestBinary.sh                 # Resolves the Rest executable
+│   ├── RestBinary.source             # Resolves the Rest executable
 │   └── Template.rs                   # Element index card
 ├── TypeScript/
 │   ├── Function/                     # Access, Decrypt, Encrypt, Get, Put, Redirect, Response, Uint8ArrayFromObject
@@ -562,7 +562,7 @@ mirrors the define table into `Element/Wind/Source/Configuration/Defines.ts`.
   product-plane gate; `Test/Boundary.rs` runs `Common::Boundary_Tests!(Common)`.
   [`Common`][Common] 🧑🏻‍🏭 has no Element dependencies.
 - **Scripts:** `Source/prepublishOnly.sh` compiles `Configuration/Source` with
-  [Rest][Rest] ⛱️'s `Compile` verb; `Source/RestBinary.sh` resolves the
+  [Rest][Rest] ⛱️'s `Compile` verb; `Source/RestBinary.source` resolves the
   [Rest][Rest] ⛱️ executable. [`Maintain`][Maintain] 💪🏻 owns the build, update
   and format CLI.
 
@@ -598,7 +598,7 @@ pnpm run type-check
 [`Maintain`][Maintain] 💪🏻 owns the full build, update and format CLI; builds are
 single-Variant through `Maintain Build --Variant <name>` or
 `Maintain Build --Profile <name>`. [`Common`][Common] 🧑🏻‍🏭 keeps
-`Source/prepublishOnly.sh` and `Source/RestBinary.sh` for the [Rest][Rest] ⛱️
+`Source/prepublishOnly.sh` and `Source/RestBinary.source` for the [Rest][Rest] ⛱️
 compile step.
 
 ### Test 🧪

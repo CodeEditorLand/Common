@@ -29,10 +29,10 @@
 //!   writes the bytes verbatim and the drift test compares the checked-in
 //!   projection.
 
-/// the typed host environment descriptor schema and field table
+/// The typed host environment descriptor schema and field table.
 pub mod Schema;
 
-/// render the generated TypeScript projection
+/// Render the generated TypeScript projection.
 pub mod Project;
 
 #[cfg(test)]

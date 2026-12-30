@@ -46,7 +46,7 @@ pub fn Fn() -> String {
 		super::Schema::Const
 	);
 
-	Out.push_str("/** Typed host environment descriptor owned by Mountain (`GetEnvironmentPaths`). */\n");
+	Out.push_str("/** Typed host environment descriptor produced by Mountain (`GetEnvironmentPaths`). */\n");
 
 	Out.push_str("export interface LandEnvironmentDescriptor {\n");
 

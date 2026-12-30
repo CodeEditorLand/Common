@@ -4,7 +4,7 @@ set -e
 # Common is compiled by Rest: the OXC compiler.
 ScriptDir="$(CDPATH= cd -- "$(dirname "$0")" && pwd)"
 
-. "$ScriptDir/RestBinary.sh"
+. "$ScriptDir/RestBinary.source"
 
 RestBinary="$(Resolve_Rest "$ScriptDir")"
 
