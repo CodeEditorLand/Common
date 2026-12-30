@@ -31,39 +31,17 @@
 //! - No runtime transport, dispatch or persistence here; the owning Elements and
 //!   the core Surface::Runtime primitives keep those responsibilities.
 
-/// Relation markers proposed for the core Surface::Graph fold.
+/// Compatibility re-exports of the canonical core Surface::Graph relation
+/// markers (task-117 fold): no local duplicate relation marker struct exists.
 pub mod Relation {
-	use super::super::super::Surface::Graph::{Relation as CoreRelation, RelationKind};
-
-	/// Derivation relation (a source derives a target shape).
-	#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
-	pub struct Derives;
-	impl CoreRelation for Derives { const Relation:RelationKind::Enum = RelationKind::Enum::Derives; }
-
-	/// Containment relation (a shape or namespace contains a member).
-	#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
-	pub struct Contains;
-	impl CoreRelation for Contains { const Relation:RelationKind::Enum = RelationKind::Enum::Contains; }
-
-	/// Migration relation (an older shape migrates to a newer shape).
-	#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
-	pub struct Migrates;
-	impl CoreRelation for Migrates { const Relation:RelationKind::Enum = RelationKind::Enum::Migrates; }
-
-	/// Profile relation (a build profile profiles a shape).
-	#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
-	pub struct Profiles;
-	impl CoreRelation for Profiles { const Relation:RelationKind::Enum = RelationKind::Enum::Profiles; }
-
-	/// Version relation (a VS Code version versions a shape).
-	#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
-	pub struct Versions;
-	impl CoreRelation for Versions { const Relation:RelationKind::Enum = RelationKind::Enum::Versions; }
-
-	/// Measurement relation (a measurement measures a shape).
-	#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
-	pub struct Measures;
-	impl CoreRelation for Measures { const Relation:RelationKind::Enum = RelationKind::Enum::Measures; }
+	pub use super::super::super::Surface::Graph::{
+		Contains,
+		Derives,
+		Measures,
+		Migrates,
+		Profiles,
+		Versions,
+	};
 }
 
 /// One typed policy row for NodeKind::Policy nodes.

@@ -474,6 +474,10 @@ DefineSkyEvents! {
 
 	TaskCompleted                                 => "sky://task/completed",
 
+	TestEmitFailureDiagnostics                    => "sky://test/emit-failure-diagnostics",
+
+	TestEmitSuccessDiagnostics                    => "sky://test/emit-success-diagnostics",
+
 	TestPayload                                   => "sky://test/payload",
 
 	TestsControllerCreated                        => "sky://tests/controller-created",

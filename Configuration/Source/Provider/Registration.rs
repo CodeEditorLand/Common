@@ -44,8 +44,6 @@ pub const Version:&str = "1.0.0";
 /// Authored owner of the family table.
 pub const Owner:&str = "Common::Provider::Registration";
 
-/// One provider-registration family.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
 /// Registration key kind.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum Key_Kind {
