@@ -273,6 +273,10 @@ pub fn Row<P: SurfacePattern>(
 		Implementation: Implementation::Enum::Missing,
 		Verification: Verification::Enum::None,
 		Weight: Seed.Weight,
+		Tile: String::new(),
+		Match: String::new(),
+		Provider: "DefaultProvider".to_string(),
+		RowState: "Descriptor".to_string(),
 	};
 
 	Validate::Descriptor(&Row)?;

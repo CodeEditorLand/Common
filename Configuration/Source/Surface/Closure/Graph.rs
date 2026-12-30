@@ -3,11 +3,12 @@
 //! ## Contract
 //!
 //! - Gap closure is expressed with the one universal primitive from
-//!   `Surface::Graph`: `Node<K: Kind>`/`Contract<K>` and `Edge<R: Relation>`/
-//!   `ContractEdge<R>`; there is no second graph or gap table.
-//! - A surface descriptor row is a `Node<SurfaceNode>` (`SurfaceBoundary`); an
-//!   open capability gap is a `Node<Schema::GapSchema>` (`State` kind, row =
-//!   `Plan::Gap`, alias `Schema::GapSchema`) linked to its surface by an
+//!   `Surface::Graph`: `Edge<R: Relation>` and the `Schema::Instance<S>` /
+//!   `Schema::Node<S>` typed hole; there is no second graph or gap table.
+//! - A surface descriptor row is a `Schema::Instance<Schema::SurfaceSchema>`
+//!   (graph node `SurfaceNode`, `SurfaceBoundary`); an open capability gap is a
+//!   `Schema::Instance<Schema::GapSchema>` (`State` kind, row = `Plan::Gap`,
+//!   compatibility alias `Schema::GapNode`) linked to its surface by an
 //!   `Implements` edge (`gap -> Surface/<ID>`).
 //! - Every descriptor field that names another contract member becomes a typed
 //!   relation edge from the surface node: `Owns` (owner), `Encodes` (codec),
@@ -23,45 +24,13 @@
 //!   generic `Graph::Measure`; `Compose` concatenates two typed graphs;
 //!   `Describe` returns the generic graph summary with gap and edge counts.
 //! - `MUST` reuse `Surface::Graph::{Node, Edge, Graph, Kind, Relation,
-//!   SurfaceNode, Evaluation}`; no untyped property bag exists.
+//!   SurfaceNode, Evaluation}` and the core relation markers
+//!   `Derives`/`Profiles`/`Versions`/`Measures`; no untyped property bag exists.
 //!
 //! ## Limits
 //!
 //! - In-memory typed graph only; redb rows and generated projections remain with
 //!   `Store::Derived` and the Maintain Codegen owners.
-
-/// Derivation relation marker (`Derives`).
-#[derive(Debug, Clone, Copy, Default)]
-pub struct Derives;
-
-impl CoreGraph::Relation for Derives {
-	const Relation: CoreGraph::RelationKind::Enum = CoreGraph::RelationKind::Enum::Derives;
-}
-
-/// Profile relation marker (`Profiles`).
-#[derive(Debug, Clone, Copy, Default)]
-pub struct Profiles;
-
-impl CoreGraph::Relation for Profiles {
-	const Relation: CoreGraph::RelationKind::Enum = CoreGraph::RelationKind::Enum::Profiles;
-}
-
-/// Version relation marker (`Versions`).
-#[derive(Debug, Clone, Copy, Default)]
-pub struct Versions;
-
-impl CoreGraph::Relation for Versions {
-	const Relation: CoreGraph::RelationKind::Enum = CoreGraph::RelationKind::Enum::Versions;
-}
-
-/// Measurement relation marker (`Measures`).
-#[derive(Debug, Clone, Copy, Default)]
-pub struct Measures;
-
-impl CoreGraph::Relation for Measures {
-	const Relation: CoreGraph::RelationKind::Enum = CoreGraph::RelationKind::Enum::Measures;
-}
-
 
 /// One typed closure graph: surface nodes, gap nodes and typed relation edges.
 ///
@@ -566,4 +535,5 @@ use std::collections::BTreeSet;
 use super::super::Graph as CoreGraph;
 use super::super::Schema::GapSchema;
 use super::super::SurfaceDescriptor;
+pub use super::super::Graph::{Derives, Measures, Profiles, Versions};
 

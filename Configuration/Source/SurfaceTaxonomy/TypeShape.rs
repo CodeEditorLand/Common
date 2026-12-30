@@ -163,7 +163,7 @@ pub mod TypeKind {
 	}
 
 	impl Default for Enum {
-		fn Default() -> Self { Enum::Unknown }
+		fn default() -> Self { Enum::Unknown }
 	}
 }
 
@@ -286,7 +286,7 @@ pub mod MemberKind {
 	}
 
 	impl Default for Enum {
-		fn Default() -> Self { Enum::Property }
+		fn default() -> Self { Enum::Property }
 	}
 }
 
@@ -335,7 +335,7 @@ pub mod Optionality {
 	}
 
 	impl Default for Enum {
-		fn Default() -> Self { Enum::Required }
+		fn default() -> Self { Enum::Required }
 	}
 }
 

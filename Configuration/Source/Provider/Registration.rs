@@ -46,87 +46,6 @@ pub const Owner:&str = "Common::Provider::Registration";
 
 /// One provider-registration family.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
-pub enum Family {
-	LanguageFeatures,
-
-	Diagnostics,
-
-	Decorations,
-
-	SourceControlManagement,
-
-	Tests,
-
-	Debug,
-
-	Webviews,
-
-	Terminals,
-
-	Tasks,
-
-	Comments,
-
-	Notebooks,
-
-	Chat,
-}
-
-impl Family {
-	/// Every family in table order.
-	pub const All:&'static [Family] = &[
-		Family::LanguageFeatures,
-		Family::Diagnostics,
-		Family::Decorations,
-		Family::SourceControlManagement,
-		Family::Tests,
-		Family::Debug,
-		Family::Webviews,
-		Family::Terminals,
-		Family::Tasks,
-		Family::Comments,
-		Family::Notebooks,
-		Family::Chat,
-	];
-
-	/// Canonical lowercase family name.
-	pub const fn As_Str(self) -> &'static str {
-		match self {
-			Family::LanguageFeatures => "language-provider",
-
-			Family::Diagnostics => "diagnostic",
-
-			Family::Decorations => "decoration",
-
-			Family::SourceControlManagement => "scm-provider",
-
-			Family::Tests => "test",
-
-			Family::Debug => "debug",
-
-			Family::Webviews => "webview",
-
-			Family::Terminals => "terminal",
-
-			Family::Tasks => "task",
-
-			Family::Comments => "comment",
-
-			Family::Notebooks => "notebook",
-
-			Family::Chat => "chat",
-		}
-	}
-
-	/// Parses the canonical family name.
-	pub fn From_Str(Text:&str) -> Option<Self> {
-		Self::All.iter().copied().find(|Each| Each.As_Str() == Text)
-	}
-
-	/// The family's authored row.
-	pub fn Row(self) -> &'static Row { &Rows[self as usize] }
-}
-
 /// Registration key kind.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum Key_Kind {
@@ -176,189 +95,7 @@ pub struct Row {
 	pub Docs:&'static str,
 }
 
-/// The one authored provider-registration family table.
-pub const Rows:&[Row] = &[
-	Row {
-		Family:Family::LanguageFeatures,
-
-		Name:"language-provider",
-
-		Key_Kind:Key_Kind::Identifier,
-
-		Selector:true,
-
-		Owner:"Mountain/ExtensionState::ProviderRegistration",
-
-		Storage:"LanguageProviders",
-
-		Docs:"Language-feature providers keyed by scoped identifier (handle:<n> for Mountain provider handles, registry:<registryKey> for Sky registry entries); selector matching stays in ProviderRegistration::GetProvidersForDocument.",
-	},
-	Row {
-		Family:Family::Diagnostics,
-
-		Name:"diagnostic",
-
-		Key_Kind:Key_Kind::Identifier,
-
-		Selector:false,
-
-		Owner:"Mountain/FeatureState::Diagnostics",
-
-		Storage:"DiagnosticsMap",
-
-		Docs:"Diagnostic collections keyed by owner id; repeated sets by the same owner replace that owner's collection.",
-	},
-	Row {
-		Family:Family::Decorations,
-
-		Name:"decoration",
-
-		Key_Kind:Key_Kind::Identifier,
-
-		Selector:false,
-
-		Owner:"Mountain/FeatureState::Decorations",
-
-		Storage:"KnownTypeKeys",
-
-		Docs:"Decoration type keys lazily registered by the decorations state; the first registration wins and a duplicate is refused.",
-	},
-	Row {
-		Family:Family::SourceControlManagement,
-
-		Name:"scm-provider",
-
-		Key_Kind:Key_Kind::Identifier,
-
-		Selector:false,
-
-		Owner:"Mountain/Sky SCM single owner",
-
-		Storage:"none (SCM registration closed)",
-
-		Docs:"SCM provider ids; the SCM single-owner closure removed Mountain SCM state, so the row keeps the typed id key for providers that register through the broker.",
-	},
-	Row {
-		Family:Family::Tests,
-
-		Name:"test",
-
-		Key_Kind:Key_Kind::Identifier,
-
-		Selector:false,
-
-		Owner:"Mountain/TestProviderState + MainThread.Testing",
-
-		Storage:"Controllers",
-
-		Docs:"Test controllers keyed by controller identifier; the controller mirror is MainThread.Testing.Controllers.",
-	},
-	Row {
-		Family:Family::Debug,
-
-		Name:"debug",
-
-		Key_Kind:Key_Kind::Identifier,
-
-		Selector:false,
-
-		Owner:"Mountain/FeatureState::Debug",
-
-		Storage:"DebugConfigurationProviders / DebugAdapterDescriptorFactories",
-
-		Docs:"Debug configuration providers and adapter descriptor factories keyed by scoped provider handle (configuration:<handle>, factory:<handle>); per-debug-type order stays in DebugConfigurationProviderLists.",
-	},
-	Row {
-		Family:Family::Webviews,
-
-		Name:"webview",
-
-		Key_Kind:Key_Kind::Identifier,
-
-		Selector:false,
-
-		Owner:"Mountain/FeatureState::Webviews",
-
-		Storage:"ViewProviders / Serializers",
-
-		Docs:"Webview view providers and panel serializers keyed by view:<id> or serializer:<viewType>; the stored registration carries the sidecar and handle.",
-	},
-	Row {
-		Family:Family::Terminals,
-
-		Name:"terminal",
-
-		Key_Kind:Key_Kind::Identifier,
-
-		Selector:false,
-
-		Owner:"Mountain/MainThread.Services",
-
-		Storage:"TerminalQuickFixProviders / TerminalCompletionProviders",
-
-		Docs:"Terminal quick-fix and completion providers keyed by scoped provider handle; terminal profiles belong to the terminal-profile owner.",
-	},
-	Row {
-		Family:Family::Tasks,
-
-		Name:"task",
-
-		Key_Kind:Key_Kind::Handle,
-
-		Selector:false,
-
-		Owner:"Mountain/FeatureState::Tasks",
-
-		Storage:"TaskProviders",
-
-		Docs:"Ext-host task providers keyed by their numeric provider handle; the task type is the owner identity.",
-	},
-	Row {
-		Family:Family::Comments,
-
-		Name:"comment",
-
-		Key_Kind:Key_Kind::Identifier,
-
-		Selector:false,
-
-		Owner:"Mountain/MainThread.Services",
-
-		Storage:"CommentControllers",
-
-		Docs:"Comment controllers keyed by their minted handle text; comment threads stay under CommentThreads.",
-	},
-	Row {
-		Family:Family::Notebooks,
-
-		Name:"notebook",
-
-		Key_Kind:Key_Kind::Identifier,
-
-		Selector:false,
-
-		Owner:"Mountain/FeatureState::MainThread.Notebooks",
-
-		Storage:"Serializers / Controllers / Renderers / CellStatusBarProviders / KernelSourceActionProviders",
-
-		Docs:"Notebook serializer, controller, renderer, status-bar and kernel source-action providers keyed by scoped handle or id.",
-	},
-	Row {
-		Family:Family::Chat,
-
-		Name:"chat",
-
-		Key_Kind:Key_Kind::Identifier,
-
-		Selector:false,
-
-		Owner:"Mountain/FeatureState::MainThread.Chat + Services",
-
-		Storage:"Agents / AgentCompletionsProviders / ParticipantDetectionProviders / SessionCustomizationProviders / PromptFileProviders / SessionContentProviders / ContextProviders / DebugLogProviders / ChatCustomProvider registries",
-
-		Docs:"Chat agent, completion, participant, customization, prompt-file, session-content, context, debug-log and custom-agent providers keyed by scoped id or handle text.",
-	},
-];
+include!("../Generated/ProviderRegistrationTable.rs");
 
 /// Returns the row for `Family`.
 pub fn Row_Of(Family:Family) -> &'static Row { Family.Row() }
@@ -742,14 +479,21 @@ use Hosted::Registration::{\n\
 
 /// Renders the typed TypeScript adapter.
 pub fn Render_TypeScript() -> String {
-	let mut Out = String::from(
-		"/**\n\
- * # ProviderRegistration: generated typed provider-registration adapters\n\
- *\n\
- * Projected from `Common::Provider::Registration` by Common's build script.\n\
- * Do not edit by hand.\n\
- */\n\n",
-	);
+	let mut Out = String::from(r##"/**
+* # ProviderRegistration: generated typed provider-registration adapters
+*
+* Projected from `Common::Provider::Registration` by Common's build script.
+* Do not edit by hand.
+*
+* The broker is a thin typed adapter over the one TypeScript ownership ledger
+* (`Element/Common/TypeScript/Function/ObjectOwnershipRegistry.ts`), mirroring
+* Rust `Hosted::Registration::Broker` over `Hosted::Object::Registry<u64>`:
+* the provider key is hex-encoded as the opaque object ID and the write
+* generation is the payload. The family rows keep key-kind, selector, storage
+* and docs helpers only.
+*/
+
+"##);
 
 	let _ = write!(
 		Out,
@@ -757,6 +501,16 @@ pub fn Render_TypeScript() -> String {
 export const ProviderRegistrationVersion = {:?};\n\n",
 		Schema, Version
 	);
+
+	Out.push_str(r##"import {
+	ObjectOwnershipRegistry,
+	type ObjectOwnershipEntry,
+	type ObjectOwnershipRejection,
+} from "../../Function/ObjectOwnershipRegistry.js";
+
+import type { ObjectOwnershipFamily } from "../ObjectOwnership.js";
+
+"##);
 
 	Out.push_str("export type ProviderRegistrationFamily =\n");
 

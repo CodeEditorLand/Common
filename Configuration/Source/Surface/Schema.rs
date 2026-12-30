@@ -419,7 +419,6 @@ impl<S:Schema> Catalog<S> {
 
 /// Concrete specialization aliases for every typed surface pattern.
 pub type SurfaceDescriptor = Instance<SurfaceSchema>;
-pub type TypeShape = Instance<TypeShapeSchema>;
 pub type Gap = Instance<GapSchema>;
 pub type Handler = Instance<HandlerSchema>;
 pub type Effect<Action, Result> = Instance<EffectSchema<Action, Result>>;
@@ -576,3 +575,406 @@ macro_rules! Schema_Node { ($($Token:tt)*) => { $crate::Schema_Instance!($($Toke
 /// Compatibility alias macro: `Schema_Node_Generated!` is `Schema_Instance_Generated!`.
 #[macro_export]
 macro_rules! Schema_Node_Generated { ($($Token:tt)*) => { $crate::Schema_Instance_Generated!($($Token)*) }; }
+/// The typed Process row (process-support graph).
+pub mod ProcessRow {
+	/// One typed process descriptor row: a VS Code or Land process and the schemas it supports.
+	#[derive(Debug, Clone, PartialEq, Eq, Default, serde::Serialize, serde::Deserialize)]
+	pub struct Struct {
+		/// Stable process identity.
+		pub ID:String,
+		/// Process name.
+		pub Name:String,
+		/// Process kind (`Main`, `Renderer`, `ExtensionHost`, `Shared`, `Utility`, `Webview`, `External`, `Daemon`).
+		pub Kind:String,
+		/// Platform/flavor label.
+		pub Platform:String,
+		/// Build profile label.
+		pub Profile:String,
+		/// Owning plane (`Rust`, `StockTS`, `Node`, `External`).
+		pub Owner:String,
+		/// Lifecycle label.
+		pub Lifecycle:String,
+		/// Schema names this process supports.
+		pub Supported_Schemas:Vec<String>,
+		/// Instance identities hosted by this process.
+		pub Instances:Vec<String>,
+		/// Capability labels owned by this process.
+		pub Capabilities:Vec<String>,
+		/// Coverage label (`Supported`, `Partial`, `Disabled`, `Unsupported`).
+		pub Coverage:String,
+		/// Support score (0..=100).
+		pub Support_Score:u32,
+		/// Status label.
+		pub Status:String,
+		/// Verification label.
+		pub Verification:String,
+		/// Provenance label (upstream process model version/digest).
+		pub Provenance:String,
+		/// Portable weight.
+		pub Weight:u32,
+	}
+}
+
+/// The canonical Process schema.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub struct ProcessSchema;
+
+impl super::Graph::Kind for ProcessSchema {
+	type Row = ProcessRow::Struct;
+	const Kind:super::Graph::NodeKind::Enum = super::Graph::NodeKind::Enum::Process;
+}
+
+impl Schema for ProcessSchema {
+	type Policy = Policy::Struct;
+	type Provenance = Provenance::Struct;
+	const Name:&'static str = "Process";
+	fn Columns() -> &'static [&'static str] { &["ID", "Name", "Kind", "Platform", "Profile", "Owner", "Lifecycle", "Supported_Schemas", "Instances", "Capabilities", "Coverage", "Support_Score", "Status", "Verification", "Provenance", "Weight"] }
+	fn Validate(Row:&Self::Row) -> Result<(), String> {
+		if Row.ID.trim().is_empty() || Row.Name.trim().is_empty() || Row.Kind.trim().is_empty() || Row.Owner.trim().is_empty() { return Err(format!("process `{}`: id, name, kind and owner must be non-empty", Row.ID)); }
+		if Row.Weight == 0 { return Err(format!("process `{}`: weight must be positive", Row.ID)); }
+		Ok(())
+	}
+}
+
+/// Concrete process aliases: ProcessDescriptor / ProcessInstance / Process are Instance<ProcessSchema>.
+pub type ProcessInstance = Instance<ProcessSchema>;
+pub type ProcessDescriptor = Instance<ProcessSchema>;
+pub type Process = Instance<ProcessSchema>;
+
+/// Process-support graph queries over Process rows.
+pub mod Process {
+	use std::collections::BTreeMap;
+
+	/// Aggregated per-process support coverage.
+	#[derive(Debug, Clone, PartialEq, Default)]
+	pub struct Coverage {
+		/// Total process rows.
+		pub Total:usize,
+		/// Supported processes.
+		pub Supported:usize,
+		/// Unsupported processes.
+		pub Unsupported:usize,
+		/// Explicitly disabled processes.
+		pub Disabled:usize,
+		/// Counts by process name.
+		pub By_Process:BTreeMap<String, usize>,
+		/// Counts by owner label.
+		pub By_Owner:BTreeMap<String, usize>,
+		/// Counts by process kind.
+		pub By_Kind:BTreeMap<String, usize>,
+		/// Schema name -> process names supporting it.
+		pub Schemas_By_Process:BTreeMap<String, Vec<String>>,
+		/// Weighted support score (0..=100).
+		pub Weighted_Support:f64,
+	}
+
+	/// Computes per-process support coverage and schema-to-process index.
+	pub fn Coverage_Of(Rows:&[super::ProcessRow::Struct]) -> Coverage {
+		let mut Out = Coverage::default();
+		let mut Weight_Sum:u128 = 0;
+		let mut Score_Sum:u128 = 0;
+		for Row in Rows {
+			Out.Total += 1;
+			*Out.By_Process.entry(Row.Name.clone()).or_insert(0) += 1;
+			*Out.By_Owner.entry(Row.Owner.clone()).or_insert(0) += 1;
+			*Out.By_Kind.entry(Row.Kind.clone()).or_insert(0) += 1;
+			let Disabled = Row.Coverage == "Disabled" || Row.Status == "Disabled";
+			if Disabled { Out.Disabled += 1; } else if Row.Coverage == "Supported" || Row.Support_Score > 0 { Out.Supported += 1; } else { Out.Unsupported += 1; }
+			if !Disabled { Weight_Sum += u128::from(Row.Weight); Score_Sum += u128::from(Row.Weight) * u128::from(Row.Support_Score); }
+			for Schema in &Row.Supported_Schemas {
+				let Entry = Out.Schemas_By_Process.entry(Schema.clone()).or_default();
+				if !Entry.contains(&Row.Name) { Entry.push(Row.Name.clone()); }
+			}
+		}
+		for Names in Out.Schemas_By_Process.values_mut() { Names.sort(); }
+		if Weight_Sum > 0 { Out.Weighted_Support = (Score_Sum as f64) / (Weight_Sum as f64); }
+		Out
+	}
+
+	/// Process names that support the named schema.
+	pub fn Processes_For_Schema(Rows:&[super::ProcessRow::Struct], Schema_Name:&str) -> Vec<String> {
+		let Coverage = Coverage_Of(Rows);
+		Coverage.Schemas_By_Process.get(Schema_Name).cloned().unwrap_or_default()
+	}
+
+	/// The schemas a process supports.
+	pub fn Supported_Schemas(Row:&super::ProcessRow::Struct) -> &[String] { Row.Supported_Schemas.as_slice() }
+
+	/// Converts one Hosted process specification into a typed Process row.
+	pub fn From_Specification(ID:&str, Name:&str, Specification:&Hosted::Process::Specification, Owner:&str) -> super::ProcessRow::Struct {
+		super::ProcessRow::Struct {
+			ID:ID.to_string(),
+			Name:Name.to_string(),
+			Kind:String::from("External"),
+			Platform:String::new(),
+			Profile:String::new(),
+			Owner:Owner.to_string(),
+			Lifecycle:String::from("Declared"),
+			Supported_Schemas:Vec::new(),
+			Instances:vec![Specification.Program.display().to_string()],
+			Capabilities:Vec::new(),
+			Coverage:String::from("Supported"),
+			Support_Score:100,
+			Status:String::from("Declared"),
+			Verification:String::from("Static"),
+			Provenance:String::from("Hosted::Process::Specification"),
+			Weight:1,
+		}
+	}
+}
+/// A typed in-memory buffer of instances for one schema, parameterized by backing/layout/policy/codec/provenance/measurement/capability/cursor.
+pub struct Buffer<S:Schema, Backing = VecBacking, Layout = RowLayout, Policy = OwnedPolicy, Codec = IdentityCodec, Provenance = UpstreamVersionProvenance, Measurement = CountMeasurement, Capability = NoCapability, Cursor = ReadCursor> {
+	/// Buffered typed instances.
+	pub Instances:Vec<Instance<S>>,
+	Marker:std::marker::PhantomData<fn() -> (Backing, Layout, Policy, Codec, Provenance, Measurement, Capability, Cursor)>,
+}
+
+impl<S:Schema, Backing, Layout, Policy, Codec, Provenance, Measurement, Capability, Cursor> Default for Buffer<S, Backing, Layout, Policy, Codec, Provenance, Measurement, Capability, Cursor> {
+	fn default() -> Self { Self { Instances:Vec::new(), Marker:std::marker::PhantomData } }
+}
+
+impl<S:Schema, Backing, Layout, Policy, Codec, Provenance, Measurement, Capability, Cursor> Buffer<S, Backing, Layout, Policy, Codec, Provenance, Measurement, Capability, Cursor> {
+	/// Creates an empty buffer.
+	pub fn New() -> Self { Self { Instances:Vec::new(), Marker:std::marker::PhantomData } }
+	/// Creates a buffer from typed instances.
+	pub fn From(Instances:Vec<Instance<S>>) -> Self { Self { Instances, Marker:std::marker::PhantomData } }
+	/// Number of buffered instances.
+	pub fn Len(&self) -> usize { self.Instances.len() }
+	/// Whether the buffer is empty.
+	pub fn Is_Empty(&self) -> bool { self.Instances.is_empty() }
+	/// Appends one instance.
+	pub fn Append(&mut self, Instance:Instance<S>) { self.Instances.push(Instance); }
+	/// Extends the buffer with another buffer's instances.
+	pub fn Extend(&mut self, Other:Buffer<S>) { self.Instances.extend(Other.Instances); }
+	/// Merges another buffer, skipping duplicate instance ids.
+	pub fn Merge(&mut self, Other:Buffer<S>) {
+		let Existing:std::collections::BTreeSet<String> = self.Instances.iter().map(|Each| Each.ID.clone()).collect();
+		for Each in Other.Instances { if !Existing.contains(&Each.ID) { self.Instances.push(Each); } }
+	}
+	/// Drains every buffered instance.
+	pub fn Drain(&mut self) -> Vec<Instance<S>> { std::mem::take(&mut self.Instances) }
+	/// Clones a range of buffered instances.
+	pub fn Slice(&self, Range:std::ops::Range<usize>) -> Vec<Instance<S>>
+	where
+		S::Row:Clone,
+		S::Policy:Clone,
+		S::Provenance:Clone,
+	{
+		self.Instances.iter().filter(|_| true).skip(Range.start).take(Range.end.saturating_sub(Range.start)).map(|Each| Instance::With_Policy(Each.ID.clone(), Each.Row.clone(), Each.Policy.clone(), Each.Provenance.clone())).collect()
+	}
+	/// Filters buffered instances by predicate.
+	pub fn Filter<F:Fn(&Instance<S>) -> bool>(&self, Predicate:F) -> Vec<&Instance<S>> {
+		self.Instances.iter().filter(|Each| Predicate(Each)).collect()
+	}
+	/// Folds buffered instances into one value.
+	pub fn Fold<T, F:Fn(T, &Instance<S>) -> T>(&self, Init:T, Step:F) -> T {
+		self.Instances.iter().fold(Init, |State, Each| Step(State, Each))
+	}
+	/// Validates unique ids and every instance through `Contract::Validate`.
+	pub fn Validate(&self) -> Result<(), String>
+	where
+		S::Row:Clone,
+	{
+		let mut Seen:std::collections::BTreeSet<&str> = std::collections::BTreeSet::new();
+		for Each in &self.Instances {
+			if !Seen.insert(Each.ID.as_str()) { return Err(format!("buffer `{}`: duplicate instance `{}`", S::Name, Each.ID)); }
+			Contract::Validate(Each)?;
+		}
+		Ok(())
+	}
+	/// Measures the buffer as one graph evaluation by node kind.
+	pub fn Measure(&self) -> super::Graph::Evaluation {
+		let mut By_Kind = std::collections::BTreeMap::new();
+		for Each in &self.Instances { *By_Kind.entry(Each.Kind.As_Str().to_string()).or_insert(0) += 1; }
+		super::Graph::Evaluation { Nodes:self.Instances.len(), Edges:0, By_Kind, By_Relation:std::collections::BTreeMap::new() }
+	}
+	/// Projects every buffered typed row.
+	pub fn Project(&self) -> Vec<S::Row> where S::Row:Clone { self.Instances.iter().map(|Each| Each.Row.clone()).collect() }
+	/// Encodes the typed rows through the shared `Hosted::Boundary` JSON codec at a wire boundary.
+	pub fn Encode(&self) -> Result<String, String>
+	where
+		S::Row:Clone + serde::Serialize,
+	{
+		let Value = serde_json::to_value(self.Project()).map_err(|Why| Why.to_string())?;
+		Hosted::Boundary::Encode::Fn(&Value, &Hosted::Boundary::Limit::Default()).map_err(|Why| Why.to_string())
+	}
+	/// Decodes typed rows through the shared `Hosted::Boundary` JSON codec at a wire boundary.
+	pub fn Decode(Text:&str) -> Result<Vec<S::Row>, String>
+	where
+		S::Row:serde::de::DeserializeOwned,
+	{
+		let Value = Hosted::Boundary::Decode::Fn(Text, &Hosted::Boundary::Limit::Default()).map_err(|Why| Why.to_string())?;
+		serde_json::from_value(Value).map_err(|Why| Why.to_string())
+	}
+}
+
+/// Typed buffer aliases for Catalog/Knowledge collections.
+pub type KnowledgeBuffer<S> = Buffer<S>;
+pub type CatalogBuffer<S> = Buffer<S>;
+
+/// Buffer property marker trait.
+pub trait BufferProperty { fn Name() -> &'static str; }
+
+/// Backing markers: Vec, Ring, Bytes, Columnar, Redb, Mmap, Stream, Shard.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)] pub struct VecBacking;
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)] pub struct RingBacking;
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)] pub struct BytesBacking;
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)] pub struct ColumnarBacking;
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)] pub struct RedbBacking;
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)] pub struct MmapBacking;
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)] pub struct StreamBacking;
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)] pub struct ShardBacking;
+/// Layout markers: Row, Columnar, Packed, Sparse.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)] pub struct RowLayout;
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)] pub struct ColumnarLayout;
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)] pub struct PackedLayout;
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)] pub struct SparseLayout;
+/// Policy markers: Owned, Borrowed, Bounded, AppendOnly, Versioned.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)] pub struct OwnedPolicy;
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)] pub struct BorrowedPolicy;
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)] pub struct BoundedPolicy;
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)] pub struct AppendOnlyPolicy;
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)] pub struct VersionedPolicy;
+/// Codec markers: Identity, HostedBoundary, CrossLanguage.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)] pub struct IdentityCodec;
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)] pub struct HostedBoundaryCodec;
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)] pub struct CrossLanguageCodec;
+/// Provenance markers: UpstreamVersion, Profile.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)] pub struct UpstreamVersionProvenance;
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)] pub struct ProfileProvenance;
+/// Measurement markers: Count, Weight, SupportScore, Coverage.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)] pub struct CountMeasurement;
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)] pub struct WeightMeasurement;
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)] pub struct SupportScoreMeasurement;
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)] pub struct CoverageMeasurement;
+/// Capability markers: none or a capability label.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)] pub struct NoCapability;
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)] pub struct CapabilityLabel;
+/// Cursor markers: Read, Write, Seek, Stream, Fold, Index.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)] pub struct ReadCursor;
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)] pub struct WriteCursor;
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)] pub struct SeekCursor;
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)] pub struct StreamCursor;
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)] pub struct FoldCursor;
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)] pub struct IndexCursor;
+
+/// Typed wire-boundary buffer alias: raw bytes only at codec boundaries, never internals.
+pub type WireBuffer<S> = Buffer<S, BytesBacking, PackedLayout, OwnedPolicy, HostedBoundaryCodec>;
+/// Relation buffer alias: edges are typed relation instances.
+pub type EdgeBuffer<R> = Vec<super::Graph::Edge<R>>;
+/// Heterogeneous schema selector for mixed-schema buffers/catalogs.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
+pub enum AnySchema { Surface, TypeShape, Gap, Process, Relation, Handler, Effect, Provider, State, ObjectHandle, Command, WebviewMessage, ExternalProtocol, Derivation, Local }
+impl AnySchema {
+	/// Canonical schema name.
+	pub const fn As_Str(self) -> &'static str { match self { AnySchema::Surface => "SurfaceDescriptor", AnySchema::TypeShape => "TypeShape", AnySchema::Gap => "Gap", AnySchema::Process => "Process", AnySchema::Relation => "Relation", AnySchema::Handler => "Handler", AnySchema::Effect => "Effect", AnySchema::Provider => "Provider", AnySchema::State => "State", AnySchema::ObjectHandle => "ObjectHandle", AnySchema::Command => "Command", AnySchema::WebviewMessage => "WebviewMessage", AnySchema::ExternalProtocol => "ExternalProtocol", AnySchema::Derivation => "Derivation", AnySchema::Local => "Local" } }
+}
+/// Heterogeneous schema list (tuple/HList) naming every schema in a mixed buffer.
+pub trait SchemaList { fn Names() -> Vec<&'static str>; }
+impl SchemaList for () { fn Names() -> Vec<&'static str> { Vec::new() } }
+impl<S:Schema> SchemaList for (S,) { fn Names() -> Vec<&'static str> { vec![S::Name] } }
+impl<A:Schema, B:Schema> SchemaList for (A, B) { fn Names() -> Vec<&'static str> { vec![A::Name, B::Name] } }
+impl<A:Schema, B:Schema, C:Schema> SchemaList for (A, B, C) { fn Names() -> Vec<&'static str> { vec![A::Name, B::Name, C::Name] } }
+impl<A:Schema, B:Schema, C:Schema, D:Schema> SchemaList for (A, B, C, D) { fn Names() -> Vec<&'static str> { vec![A::Name, B::Name, C::Name, D::Name] } }
+
+/// Process graph edges and coverage gate over Process rows.
+pub mod ProcessGraph {
+	/// Typed process relation edges.
+	#[derive(Debug, Clone, PartialEq, Eq, Default)]
+	pub struct Edges {
+		/// Process hosts schema edges.
+		pub Hosts:Vec<super::super::Graph::Edge<super::super::Graph::Hosts>>,
+		/// Process runs instance edges.
+		pub Runs:Vec<super::super::Graph::Edge<super::super::Graph::Runs>>,
+		/// Process supports schema edges.
+		pub Supports:Vec<super::super::Graph::Edge<super::super::Graph::Supports>>,
+		/// Process owns capability edges.
+		pub Owns:Vec<super::super::Graph::Edge<super::super::Graph::Owns>>,
+	}
+	/// Builds typed Hosts/Runs/Supports/Owns edges from Process rows.
+	pub fn Edges_Of(Rows:&[super::ProcessRow::Struct]) -> Edges {
+		let mut Out = Edges::default();
+		for Row in Rows {
+			let Process = format!("Process/{}", Row.Name);
+			for Schema in &Row.Supported_Schemas {
+				Out.Hosts.push(super::super::Graph::Edge::New(Process.clone(), format!("Schema/{Schema}"), Schema.clone()));
+				Out.Supports.push(super::super::Graph::Edge::New(Process.clone(), format!("Schema/{Schema}"), Schema.clone()));
+			}
+			for Instance in &Row.Instances { Out.Runs.push(super::super::Graph::Edge::New(Process.clone(), format!("Instance/{Instance}"), Instance.clone())); }
+			for Capability in &Row.Capabilities { Out.Owns.push(super::super::Graph::Edge::New(Process.clone(), format!("Capability/{Capability}"), Capability.clone())); }
+		}
+		Out
+	}
+	/// Converts one Hosted supervisor ChildSpecification into a typed Process row.
+	pub fn From_Child_Specification(ID:&str, Specification:&Hosted::Platform::Process::Supervisor::ChildSpecification, Owner:&str) -> super::ProcessRow::Struct {
+		super::ProcessRow::Struct {
+			ID:ID.to_string(), Name:Specification.Name.clone(), Kind:String::from("External"), Platform:String::new(), Profile:String::new(), Owner:Owner.to_string(), Lifecycle:String::from("Declared"),
+			Supported_Schemas:Vec::new(), Instances:vec![Specification.Command.Program.display().to_string()], Capabilities:Vec::new(), Coverage:String::from("Supported"), Support_Score:100, Status:String::from("Declared"), Verification:String::from("Static"), Provenance:String::from("Hosted::Platform::Process::Supervisor::ChildSpecification"), Weight:1,
+		}
+	}
+	/// Maps one Hosted::ProcessKind classification into a typed Process row (derived from the existing classifier, no hand process table).
+	pub fn From_Process_Kind(Process_Kind:&str, Name:&str, Owner:&str) -> super::ProcessRow::Struct {
+		let Kind = match Process_Kind { "RPC" => "ExtensionHost", "Child" => "External", "Worker" => "Utility", "MessagePort" => "Shared", "CDP" | "Renderer" => "Renderer", _ => "Main" };
+		super::ProcessRow::Struct {
+			ID:format!("process/{}", Name.to_lowercase()), Name:Name.to_string(), Kind:Kind.to_string(), Platform:String::new(), Profile:String::new(), Owner:Owner.to_string(), Lifecycle:String::from("Declared"),
+			Supported_Schemas:Vec::new(), Instances:Vec::new(), Capabilities:Vec::new(), Coverage:String::from("Supported"), Support_Score:100, Status:String::from("Declared"), Verification:String::from("Static"), Provenance:String::from("Hosted::ProcessKind"), Weight:1,
+		}
+	}
+	/// Coverage gate: validates rows, unique ids, coverage vocabulary and score bounds.
+	pub fn Coverage_Gate(Rows:&[super::ProcessRow::Struct], Known_Schemas:&[&str]) -> Result<(), String> {
+		let mut Seen:std::collections::BTreeSet<&str> = std::collections::BTreeSet::new();
+		for Row in Rows {
+			super::ProcessSchema::Validate(Row)?;
+			if !Seen.insert(Row.ID.as_str()) { return Err(format!("process-coverage: duplicate process `{}`", Row.ID)); }
+			if !matches!(Row.Coverage.as_str(), "Supported" | "Partial" | "Disabled" | "Unsupported") { return Err(format!("process-coverage `{}`: unknown coverage `{}`", Row.ID, Row.Coverage)); }
+			if Row.Support_Score > 100 { return Err(format!("process-coverage `{}`: support score {} exceeds 100", Row.ID, Row.Support_Score)); }
+			if Row.Coverage == "Supported" && Row.Support_Score == 0 { return Err(format!("process-coverage `{}`: Supported needs positive score", Row.ID)); }
+			if Row.Coverage == "Disabled" && Row.Status != "Disabled" { return Err(format!("process-coverage `{}`: Disabled coverage needs Disabled status", Row.ID)); }
+			for Schema in &Row.Supported_Schemas { if Schema.trim().is_empty() { return Err(format!("process-coverage `{}`: empty supported schema", Row.ID)); } if !Known_Schemas.is_empty() && !Known_Schemas.contains(&Schema.as_str()) { return Err(format!("process-coverage `{}`: unknown supported schema `{Schema}`", Row.ID)); } }
+		}
+		Ok(())
+	}
+	/// Aggregates row counts by capability label.
+	pub fn Aggregate_By_Capability(Rows:&[super::ProcessRow::Struct]) -> std::collections::BTreeMap<String, usize> {
+		let mut Out = std::collections::BTreeMap::new();
+		for Row in Rows { for Capability in &Row.Capabilities { *Out.entry(Capability.clone()).or_insert(0) += 1; } }
+		Out
+	}
+}
+/// Process pipeline schema referencing typed input/output Buffers and supported schemas.
+pub mod ProcessPipeline {
+	/// One pipeline stage: a process with typed input and output buffer names.
+	#[derive(Debug, Clone, PartialEq, Eq, Default, serde::Serialize, serde::Deserialize)]
+	pub struct Stage {
+		/// Process name that executes the stage.
+		pub Process:String,
+		/// Input buffer/schema name.
+		pub Input_Buffer:String,
+		/// Output buffer/schema name.
+		pub Output_Buffer:String,
+	}
+	/// One typed process pipeline.
+	#[derive(Debug, Clone, PartialEq, Eq, Default, serde::Serialize, serde::Deserialize)]
+	pub struct Pipeline {
+		/// Stable pipeline identity.
+		pub ID:String,
+		/// Ordered stages.
+		pub Stages:Vec<Stage>,
+		/// Input schema name.
+		pub Input_Schema:String,
+		/// Output schema name.
+		pub Output_Schema:String,
+	}
+	/// Validates stage chaining (stage N output buffer equals stage N+1 input buffer).
+	pub fn Validate(Pipeline:&Pipeline) -> Result<(), String> {
+		if Pipeline.ID.trim().is_empty() { return Err(String::from("process pipeline: id must not be empty")); }
+		if Pipeline.Stages.is_empty() { return Err(format!("process pipeline `{}`: needs at least one stage", Pipeline.ID)); }
+		for (Position, Stage) in Pipeline.Stages.iter().enumerate() {
+			if Stage.Process.trim().is_empty() || Stage.Input_Buffer.trim().is_empty() || Stage.Output_Buffer.trim().is_empty() { return Err(format!("process pipeline `{}`: stage {Position} needs process and input/output buffers", Pipeline.ID)); }
+			if let Some(Next) = Pipeline.Stages.get(Position + 1) { if Next.Input_Buffer != Stage.Output_Buffer { return Err(format!("process pipeline `{}`: stage {Position} output `{}` does not feed next input `{}"", Pipeline.ID, Stage.Output_Buffer, Next.Input_Buffer)); } }
+		}
+		if Pipeline.Stages[0].Input_Buffer != Pipeline.Input_Schema { return Err(format!("process pipeline `{}`: first stage input does not match input schema", Pipeline.ID)); }
+		if Pipeline.Stages[Pipeline.Stages.len() - 1].Output_Buffer != Pipeline.Output_Schema { return Err(format!("process pipeline `{}`: last stage output does not match output schema", Pipeline.ID)); }
+		Ok(())
+	}
+}

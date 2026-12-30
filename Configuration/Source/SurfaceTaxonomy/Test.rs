@@ -58,6 +58,10 @@ fn Sample_Row() -> super::super::Surface::Descriptor::Struct {
 		Implementation:super::super::Surface::State::Implementation::Enum::Stock,
 		Verification:super::super::Surface::State::Verification::Enum::Static,
 		Weight:2,
+		Tile:String::new(),
+		Match:String::from("Exact"),
+		Provider:String::from("DefaultProvider"),
+		RowState:String::from("Descriptor"),
 	}
 }
 

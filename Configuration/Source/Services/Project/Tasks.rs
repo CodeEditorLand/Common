@@ -18,10 +18,10 @@
 //!
 //! ## Limits
 //!
-//! - Mountain's `Environment::TasksProvider` overrides the `GetTaskExecution`
-//!   and `OnDid*` defaults (and implements the provider/execution surface) over
-//!   the task execution and provider registries; the defaults above remain the
-//!   contract for an environment without that provider.
+//! - The Tasks capability is owned by the stock VS Code TypeScript/Node task
+//!   service through the Cocoon extension host (`TierGate::External`); Mountain
+//!   keeps no native `TasksProvider` implementation. The defaults above remain
+//!   the contract for an environment without a task service.
 //! - Does not resolve `package.json` task definitions or run problem matchers:
 //!   the host owns task discovery and execution.
 //! - Does not deliver event payloads itself: the `OnDid*` subscriptions record

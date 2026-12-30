@@ -17,8 +17,9 @@
 //!   extension host's chat flows are owned by the stock renderer's
 //!   `MainThreadChatAgents2`/`MainThreadChatSessions` customers (Cocoon
 //!   raw-relays to the stock workbench), and the explicit disable/hide decision
-//!   is the upstream `chat.disableAIFeatures` setting seeded by Mountain's
-//!   settings-policy owner plus Wind's product-owned `defaultChatAgent`
+//!   is the upstream setting derived from `ChatAIDisabledSettingId` in the
+//!   generated ConfigurationModel and seeded by Mountain's settings-policy
+//!   owner plus Wind's product-owned `defaultChatAgent`
 //!   pass-through/structural placeholder. No environment provider implements a
 //!   chat contract in Land.
 //! - Does not run language models, own chat history or stream tokens: the host

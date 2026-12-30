@@ -364,10 +364,34 @@ impl ShapeCatalog {
 				Implementation:super::State::Implementation::Enum::Native,
 				Verification:super::State::Verification::Enum::Static,
 				Weight:1,
+				Tile:String::new(),
+				Match:"Exact".to_string(),
+				Provider:"Native".to_string(),
+				RowState:"ProductTile".to_string(),
 			});
 		}
 
 		Out
+	}
+
+	/// Projects every rich TypeShape row to the canonical `Schema::Instance<TypeShapeSchema>`.
+	pub fn To_Schema_Instances(&self) -> Vec<super::Schema::Instance<super::Schema::TypeShapeSchema>> {
+		self.Rows
+			.iter()
+			.map(|Shape| {
+				super::Schema::Instance::New(
+					Shape.ID.clone(),
+					super::Schema::TypeShapeRow::Struct {
+						ID:Shape.ID.clone(),
+						Kind:Shape.Kind.As_Str().to_string(),
+						TypeSignature:Shape.TypeSignature(),
+						Owner:"Common".to_string(),
+						Provenance:Shape.Provenance.clone(),
+						Weight:1,
+					},
+				)
+			})
+			.collect()
 	}
 
 	/// Weighted measurement over the described rows.
@@ -473,6 +497,12 @@ mod Test {
 		assert!(Catalog.Render_Rust().contains("pub const COUNT:usize"));
 
 		assert!(Catalog.Render_Ts().contains("export const TYPE_SHAPE_COUNT"));
+
+		let Instances = Catalog.To_Schema_Instances();
+
+		assert_eq!(Instances.len(), Catalog.Count());
+
+		assert!(super::super::Schema::Contract::Validate(&Instances[0]).is_ok());
 	}
 
 	#[test]

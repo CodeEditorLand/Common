@@ -38,6 +38,10 @@ fn Sample(Kind:Kind::Enum, Pattern:Pattern::Enum, Shape:&str, Member:&str) -> De
 		Implementation:State::Implementation::Enum::Stock,
 		Verification:State::Verification::Enum::Static,
 		Weight:1,
+		Tile:String::new(),
+		Match:String::new(),
+		Provider:"DefaultProvider".to_string(),
+		RowState:"Descriptor".to_string(),
 	}
 }
 
@@ -134,4 +138,99 @@ fn Schema_Node_Contract_Validates_Describes_Projects_And_Rejects_Empty_Id() {
 	let Empty = Node::<SurfaceSchema>::New(String::new(), Row);
 
 	assert!(Contract::Validate(&Empty).is_err());
+}
+#[test]
+fn Process_Schema_Buffer_And_Pipeline_Validate_And_Measure() {
+	use super::Schema::{Buffer, Contract, Process, ProcessPipeline, ProcessRow, ProcessSchema};
+
+	let Row = ProcessRow::Struct {
+		ID:"process/main".to_string(),
+		Name:"Main".to_string(),
+		Kind:"Main".to_string(),
+		Owner:"Rust".to_string(),
+		Supported_Schemas:vec!["SurfaceDescriptor".to_string()],
+		Coverage:"Supported".to_string(),
+		Support_Score:100,
+		Weight:1,
+		..Default::default()
+	};
+
+	let Instance = Process::New(Row.ID.clone(), Row.clone());
+
+	assert!(Contract::Validate(&Instance).is_ok());
+
+	let mut Buffer = Buffer::<ProcessSchema>::New();
+
+	Buffer.Append(Instance);
+
+	assert_eq!(Buffer.Len(), 1);
+
+	assert!(Buffer.Validate().is_ok());
+
+	assert_eq!(Buffer.Measure().Nodes, 1);
+
+	assert_eq!(Buffer.Project()[0].ID, "process/main");
+
+	let Coverage = super::Schema::Process::Coverage_Of(&Buffer.Project());
+
+	assert_eq!(Coverage.Total, 1);
+
+	assert_eq!(Coverage.Supported, 1);
+
+	assert_eq!(super::Schema::Process::Processes_For_Schema(&Buffer.Project(), "SurfaceDescriptor"), vec!["Main".to_string()]);
+
+	let Pipeline = ProcessPipeline::Pipeline {
+		ID:"pipeline/main".to_string(),
+		Stages:vec![ProcessPipeline::Stage { Process:"Main".to_string(), Input_Buffer:"SurfaceDescriptor".to_string(), Output_Buffer:"SurfaceDescriptor".to_string() }],
+		Input_Schema:"SurfaceDescriptor".to_string(),
+		Output_Schema:"SurfaceDescriptor".to_string(),
+	};
+
+	assert!(ProcessPipeline::Validate(&Pipeline).is_ok());
+
+	let mut Bad = Pipeline.clone();
+
+	Bad.Output_Schema = "Other".to_string();
+
+	assert!(ProcessPipeline::Validate(&Bad).is_err());
+}
+#[test]
+fn Process_Graph_Edges_And_Coverage_Gate_Validate() {
+	use super::Schema::{ProcessGraph, ProcessRow};
+
+	let Row = ProcessRow::Struct {
+		ID:"process/main".to_string(),
+		Name:"Main".to_string(),
+		Kind:"Main".to_string(),
+		Owner:"Rust".to_string(),
+		Supported_Schemas:vec!["SurfaceDescriptor".to_string()],
+		Instances:vec!["instance/one".to_string()],
+		Capabilities:vec!["IPC".to_string()],
+		Coverage:"Supported".to_string(),
+		Support_Score:100,
+		Weight:1,
+		..Default::default()
+	};
+
+	let Edges = ProcessGraph::Edges_Of(&[Row.clone()]);
+
+	assert_eq!(Edges.Hosts.len(), 1);
+
+	assert_eq!(Edges.Supports.len(), 1);
+
+	assert_eq!(Edges.Runs.len(), 1);
+
+	assert_eq!(Edges.Owns.len(), 1);
+
+	assert!(ProcessGraph::Coverage_Gate(&[Row.clone()], &["SurfaceDescriptor"]).is_ok());
+
+	let mut Bad = Row.clone();
+
+	Bad.Coverage = "Disabled".to_string();
+
+	assert!(ProcessGraph::Coverage_Gate(&[Bad], &["SurfaceDescriptor"]).is_err());
+
+	let Mapped = ProcessGraph::From_Process_Kind("RPC", "ExtensionHost", "Node");
+
+	assert_eq!(Mapped.Kind, "ExtensionHost");
 }

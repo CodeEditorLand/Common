@@ -62,6 +62,7 @@ pub mod NodeKind {
 			Enum::Version,
 			Enum::Profile,
 			Enum::SurfaceBoundary,
+			Enum::Process,
 		];
 
 		/// Canonical node-kind label.
@@ -80,6 +81,7 @@ pub mod NodeKind {
 				Enum::Version => "Version",
 				Enum::Profile => "Profile",
 				Enum::SurfaceBoundary => "SurfaceBoundary",
+				Enum::Process => "Process",
 			}
 		}
 
@@ -126,6 +128,9 @@ pub mod RelationKind {
 			Enum::Profiles,
 			Enum::Versions,
 			Enum::Measures,
+			Enum::Hosts,
+			Enum::Runs,
+			Enum::Supports,
 		];
 
 		/// Canonical relation label.
@@ -144,6 +149,9 @@ pub mod RelationKind {
 				Enum::Profiles => "Profiles",
 				Enum::Versions => "Versions",
 				Enum::Measures => "Measures",
+				Enum::Hosts => "Hosts",
+				Enum::Runs => "Runs",
+				Enum::Supports => "Supports",
 			}
 		}
 
@@ -475,3 +483,17 @@ impl Relation for Versions { const Relation:RelationKind::Enum = RelationKind::E
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub struct Measures;
 impl Relation for Measures { const Relation:RelationKind::Enum = RelationKind::Enum::Measures; }
+/// The canonical process hosting relation marker.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub struct Hosts;
+impl Relation for Hosts { const Relation:RelationKind::Enum = RelationKind::Enum::Hosts; }
+
+/// The canonical process run relation marker.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub struct Runs;
+impl Relation for Runs { const Relation:RelationKind::Enum = RelationKind::Enum::Runs; }
+
+/// The canonical process support relation marker.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub struct Supports;
+impl Relation for Supports { const Relation:RelationKind::Enum = RelationKind::Enum::Supports; }

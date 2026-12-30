@@ -4,11 +4,26 @@
 *
 * Projected from `Common::Provider::Registration` by Common's build script.
 * Do not edit by hand.
+*
+* The broker is a thin typed adapter over the one TypeScript ownership ledger
+* (`Element/Common/TypeScript/Function/ObjectOwnershipRegistry.ts`), mirroring
+* Rust `Hosted::Registration::Broker` over `Hosted::Object::Registry<u64>`:
+* the provider key is hex-encoded as the opaque object ID and the write
+* generation is the payload. The family rows keep key-kind, selector, storage
+* and docs helpers only.
 */
 
 export const ProviderRegistrationSchema = "Land.ProviderRegistration/1";
 
 export const ProviderRegistrationVersion = "1.0.0";
+
+import {
+	ObjectOwnershipRegistry,
+	type ObjectOwnershipEntry,
+	type ObjectOwnershipRejection,
+} from "../../Function/ObjectOwnershipRegistry.js";
+
+import type { ObjectOwnershipFamily } from "../ObjectOwnership.js";
 
 export type ProviderRegistrationFamily =
 	| "language-provider"

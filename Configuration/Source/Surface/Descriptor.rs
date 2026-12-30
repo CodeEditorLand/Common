@@ -93,6 +93,18 @@ pub struct Struct {
 
 	/// Portable weight (complexity x usage x risk from upstream facts/FeatureCore).
 	pub Weight:u32,
+
+	/// Dispatch tile id (surface tile policy).
+	pub Tile:String,
+
+	/// Dispatch match kind (surface match policy).
+	pub Match:String,
+
+	/// Dispatch provider (`Native`, `Passthrough`, `Relay`, `Discard`, `DefaultProvider`).
+	pub Provider:String,
+
+	/// Surface row state (`ProductTile`, `Override`, `Native`, `Descriptor`).
+	pub RowState:String,
 }
 
 impl Struct {

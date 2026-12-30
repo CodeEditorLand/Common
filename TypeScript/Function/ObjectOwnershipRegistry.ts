@@ -853,7 +853,7 @@ function OwnershipFamilyValid(Family: string): boolean {
 
 /** Whether `ID` is non-empty printable text without whitespace or path separators (`Hosted::Object::Key::ID_Is_Valid`). */
 function OwnershipIDValid(ID: string): boolean {
-	return ID.length > 0 && !/[\s/\\\u0000-\u001f\u007f-\u009f]/.test(ID);
+	return ID.length > 0 && !/[\s\/\\\u0000-\u001f\u007f-\u009f]/.test(ID);
 }
 
 /** Whether a ledger key mirrors `Hosted::Object::Key::Is_Valid`. */

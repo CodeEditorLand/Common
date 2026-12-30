@@ -1,19 +1,20 @@
-//! # UpdateSignature::Graph: the Ed25519 update-signature policy role and its specializations
+//! # UpdateSignature::Graph: the Ed25519 update-signature policy schema and its instances
 //!
 //! ## Contract
 //!
-//! - `Row`: typed row of the Ed25519 signature policy role: algorithm, key
+//! - `Row`: typed row of the Ed25519 signature policy schema: algorithm, key
 //!   source environment key, encoding and fail-closed rule.
-//! - `UpdateSignatureRole`: the role marker implementing
+//! - `UpdateSignatureSchema`: the schema marker implementing
 //!   `Common::Surface::Graph::Kind` (`NodeKind::Enum::Policy`) and
-//!   `Common::Surface::Schema::Role` (typed policy/provenance rows, name
-//!   `UpdateSignature`, declared columns); `Policy` is the compatibility alias
-//!   of the role marker.
-//! - `UpdateSignature` = `Specialization<UpdateSignatureRole>` (the single
-//!   generic primitive carrying `Row`, `Policy` and `Provenance`);
-//!   `UpdateSignatureNode` is a compatibility alias of the same specialization.
+//!   `Common::Surface::Schema::Schema` (typed policy/provenance rows, name
+//!   `UpdateSignature`, declared columns); `UpdateSignatureRole` and `Policy`
+//!   are compatibility aliases of the schema marker.
+//! - `UpdateSignature` = `Instance<UpdateSignatureSchema>` (the single generic
+//!   primitive carrying `Row`, `Policy` and `Provenance`);
+//!   `UpdateSignatureNode` and `UpdateSignatureSpecialization` are
+//!   compatibility aliases of the same instance.
 //! - `Node() -> UpdateSignature`: the one canonical `Policy/UpdateSignature`
-//!   specialization.
+//!   instance.
 //! - `Verify_Edges(Row_IDs: &[String]) -> Vec<Edge<Verifies>>`: one `Verifies`
 //!   edge from each given descriptor row identity (taken from the generated
 //!   `SurfaceDescriptor` projection, never a hand table) to
@@ -23,10 +24,10 @@
 //!
 //! ## Limits
 //!
-//! - In-memory typed role/specialization projection only; verification
-//!   behavior stays in `UpdateSignature::Verify::Fn`.
+//! - In-memory typed schema/instance projection only; verification behavior
+//!   stays in `UpdateSignature::Verify::Fn`.
 
-/// Typed row of the Ed25519 update-signature policy role.
+/// Typed row of the Ed25519 update-signature policy schema.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct Row {
 	/// Signature algorithm.
@@ -42,20 +43,23 @@ pub struct Row {
 	pub Fail_Closed:bool,
 }
 
-/// Role marker for the Ed25519 update-signature policy (`NodeKind::Policy`).
+/// Schema marker for the Ed25519 update-signature policy (`NodeKind::Policy`).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
-pub struct UpdateSignatureRole;
+pub struct UpdateSignatureSchema;
 
-/// Compatibility alias: `Policy` is the update-signature role marker.
-pub type Policy = UpdateSignatureRole;
+/// Compatibility alias: `UpdateSignatureRole` is the schema marker.
+pub type UpdateSignatureRole = UpdateSignatureSchema;
 
-impl SurfaceGraph::Kind for UpdateSignatureRole {
+/// Compatibility alias: `Policy` is the schema marker.
+pub type Policy = UpdateSignatureSchema;
+
+impl SurfaceGraph::Kind for UpdateSignatureSchema {
 	type Row = Row;
 
 	const Kind:SurfaceGraph::NodeKind::Enum = SurfaceGraph::NodeKind::Enum::Policy;
 }
 
-impl SurfaceSchema::Role for UpdateSignatureRole {
+impl SurfaceSchema::Schema for UpdateSignatureSchema {
 	type Policy = SurfaceSchema::Policy::Struct;
 
 	type Provenance = SurfaceSchema::Provenance::Struct;
@@ -67,15 +71,18 @@ impl SurfaceSchema::Role for UpdateSignatureRole {
 	}
 }
 
-/// The single generic specialization of the update-signature policy role.
-pub type UpdateSignature = SurfaceSchema::Specialization<UpdateSignatureRole>;
+/// The single generic instance of the update-signature policy schema.
+pub type UpdateSignature = SurfaceSchema::Instance<UpdateSignatureSchema>;
 
-/// Compatibility alias: `UpdateSignatureNode` is the same specialization.
+/// Compatibility alias: `UpdateSignatureNode` is the same instance.
 pub type UpdateSignatureNode = UpdateSignature;
 
-/// The one canonical `Policy/UpdateSignature` specialization.
+/// Compatibility alias: `UpdateSignatureSpecialization` is the same instance.
+pub type UpdateSignatureSpecialization = UpdateSignature;
+
+/// The one canonical `Policy/UpdateSignature` instance.
 pub fn Node() -> UpdateSignature {
-	SurfaceSchema::Specialization::New(
+	SurfaceSchema::Instance::New(
 		"Policy/UpdateSignature".to_string(),
 		Row {
 			Algorithm:String::from("Ed25519"),
@@ -86,7 +93,7 @@ pub fn Node() -> UpdateSignature {
 	)
 }
 
-/// One `Verifies` edge from each descriptor row identity to the policy specialization.
+/// One `Verifies` edge from each descriptor row identity to the policy instance.
 pub fn Verify_Edges(Row_IDs:&[String]) -> Vec<SurfaceGraph::Edge<SurfaceGraph::Verifies>> {
 	Row_IDs
 		.iter()
@@ -100,7 +107,7 @@ pub fn Verify_Edges(Row_IDs:&[String]) -> Vec<SurfaceGraph::Edge<SurfaceGraph::V
 		.collect()
 }
 
-/// One `Verifies` edge from each selected descriptor row to the policy specialization.
+/// One `Verifies` edge from each selected descriptor row to the policy instance.
 pub fn Row_Edges(
 	Rows:&[crate::Surface::Descriptor::Struct],
 ) -> Vec<SurfaceGraph::Edge<SurfaceGraph::Verifies>> {
