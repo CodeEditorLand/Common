@@ -83,3 +83,35 @@ pub fn Fn(Root:&Path, Hash:fn(&str) -> bool) -> Result<Graph> {
 
 	Ok(Graph::Assemble(Nodes))
 }
+
+/// Build the graph from already-hashed manifest rows.
+pub fn From_Files(Files:&[crate::Bundle::Manifest::Model::File::Struct]) -> Graph {
+	let Nodes:Vec<Node> = Files
+		.iter()
+		.map(|Each| {
+			let (Kind, MIME, Route) = super::Classify::Fn(&Each.Path);
+
+			Node {
+				Path:Each.Path.clone(),
+
+				Kind:Kind.to_string(),
+
+				MIME:MIME.to_string(),
+
+				Route:Route.to_string(),
+
+				Bytes:Each.Bytes,
+
+				SHA256:Some(Each.SHA256.clone()),
+			}
+		})
+		.collect();
+
+	Graph::Assemble(Nodes)
+}
+
+use std::path::Path;
+
+use anyhow::{Result, anyhow, bail};
+
+use super::Model::{Graph, Node};
