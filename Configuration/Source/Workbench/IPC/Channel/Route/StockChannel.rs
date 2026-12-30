@@ -1,0 +1,93 @@
+//! # IPC::Channel::Route::StockChannel: typed disable rows for stock main-process channels
+
+/// `(Channel, Reason)` rows for stock VS Code main-process `registerChannel`
+/// names that have no Land wire owner. Every row is an explicit owned
+/// decision: the channel is not silently dropped and the wire-ownership gate
+/// refuses any upstream channel absent from the Land wire domains, the alias
+/// table and this table. `Reason` is one of `AgentHostAbsent`,
+/// `ElectronMainOnly`, `GitHubServiceAbsent`, `NoLandBackend`,
+/// `PtyHostServerOnly`, `RemoteServerOnly`, `RemoteTunnelDisabled`,
+/// `SecondInstanceNodeIPC`, `SharedProcessOnly` or `TestFixture`.
+pub const Const:&[(&str, &str)] = &[
+	("agentHost", "AgentHostAbsent"),
+
+	("agentHostClientByokLm", "AgentHostAbsent"),
+
+	("agentHostClientCommands", "AgentHostAbsent"),
+
+	("agentHostClientForwarding", "AgentHostAbsent"),
+
+	("agentHostClientProxy", "AgentHostAbsent"),
+
+	("agentHostConnectionTracker", "AgentHostAbsent"),
+
+	("agentHostLogger", "AgentHostAbsent"),
+
+	("agentHostManagement", "AgentHostAbsent"),
+
+	("agentHostMcpOAuthMetadata", "AgentHostAbsent"),
+
+	("agentHostProtocol", "AgentHostAbsent"),
+
+	("agentHostProxy", "AgentHostAbsent"),
+
+	("appleContainerInstaller", "AgentHostAbsent"),
+
+	("cloudSandboxPortRelay", "AgentHostAbsent"),
+
+	("devContainerAgentHost", "AgentHostAbsent"),
+
+	("sshRemoteAgentHost", "AgentHostAbsent"),
+
+	("tunnelAgentHost", "AgentHostAbsent"),
+
+	("wslRemoteAgentHost", "AgentHostAbsent"),
+
+	("sandboxHelper", "ElectronMainOnly"),
+
+	("unattendedRestart", "ElectronMainOnly"),
+
+	("github", "GitHubServiceAbsent"),
+
+	("githubCredentials", "GitHubServiceAbsent"),
+
+	("localTranscription", "NoLandBackend"),
+
+	("onboardingTryout", "NoLandBackend"),
+
+	("heartbeat", "PtyHostServerOnly"),
+
+	("ptyHost", "PtyHostServerOnly"),
+
+	("ptyHostWindow", "PtyHostServerOnly"),
+
+	("remoteExtensionsScanner", "RemoteServerOnly"),
+
+	("remoteFilesystem", "RemoteServerOnly"),
+
+	("remoteResourceHandler", "RemoteServerOnly"),
+
+	("remoteextensionsenvironment", "RemoteServerOnly"),
+
+	("remoteterminal", "RemoteServerOnly"),
+
+	("request", "RemoteServerOnly"),
+
+	("sharedProcessTunnel", "RemoteServerOnly"),
+
+	("telemetry", "RemoteServerOnly"),
+
+	("remoteTunnel", "RemoteTunnelDisabled"),
+
+	("launch", "SecondInstanceNodeIPC"),
+
+	("extensionRecommendationNotification", "SharedProcessOnly"),
+
+	("channel", "TestFixture"),
+
+	("client1", "TestFixture"),
+
+	("client2", "TestFixture"),
+
+	("subscriptions", "TestFixture"),
+];

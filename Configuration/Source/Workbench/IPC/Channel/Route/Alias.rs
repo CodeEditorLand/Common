@@ -9,4 +9,5 @@ pub const Const:&[(&str, &str)] = &[
 	("extensionGallery", "extensions"),
 	("browserViewGroup", "browserView"),
 	("watcher", "file"),
+	("webContentExtractor", "sharedWebContentExtractor"),
 ];
