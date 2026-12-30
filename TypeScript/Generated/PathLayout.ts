@@ -157,55 +157,17 @@ export const PathLayoutCategory = {
 } as const;
 
 /** One path-layout row: entry name, category, base and relative path. */
-export const PathLayoutRows = [
-	{ entry: "UserDirectory", category: PathLayoutCategory.UserDirectory, base: PathLayoutBase.UserDirectory, relative: PathLayout.UserDirectory },
-	{ entry: "GlobalStorageDirectory", category: PathLayoutCategory.GlobalStorageDirectory, base: PathLayoutBase.GlobalStorageDirectory, relative: PathLayout.GlobalStorageDirectory },
-	{ entry: "GlobalStorageFile", category: PathLayoutCategory.GlobalStorageFile, base: PathLayoutBase.GlobalStorageFile, relative: PathLayout.GlobalStorageFile },
-	{ entry: "GlobalStateFile", category: PathLayoutCategory.GlobalStateFile, base: PathLayoutBase.GlobalStateFile, relative: PathLayout.GlobalStateFile },
-	{ entry: "InstallMarkerFile", category: PathLayoutCategory.InstallMarkerFile, base: PathLayoutBase.InstallMarkerFile, relative: PathLayout.InstallMarkerFile },
-	{ entry: "ProfilesDirectory", category: PathLayoutCategory.ProfilesDirectory, base: PathLayoutBase.ProfilesDirectory, relative: PathLayout.ProfilesDirectory },
-	{ entry: "DefaultProfileDirectory", category: PathLayoutCategory.DefaultProfileDirectory, base: PathLayoutBase.DefaultProfileDirectory, relative: PathLayout.DefaultProfileDirectory },
-	{ entry: "DefaultProfileCacheDirectory", category: PathLayoutCategory.DefaultProfileCacheDirectory, base: PathLayoutBase.DefaultProfileCacheDirectory, relative: PathLayout.DefaultProfileCacheDirectory },
-	{ entry: "WorkspaceStorageDirectory", category: PathLayoutCategory.WorkspaceStorageDirectory, base: PathLayoutBase.WorkspaceStorageDirectory, relative: PathLayout.WorkspaceStorageDirectory },
-	{ entry: "WorkspaceStorageFile", category: PathLayoutCategory.WorkspaceStorageFile, base: PathLayoutBase.WorkspaceStorageFile, relative: PathLayout.WorkspaceStorageFile },
-	{ entry: "ChatImagesDirectory", category: PathLayoutCategory.ChatImagesDirectory, base: PathLayoutBase.ChatImagesDirectory, relative: PathLayout.ChatImagesDirectory },
-	{ entry: "KeybindingsLeaf", category: PathLayoutCategory.KeybindingsLeaf, base: PathLayoutBase.KeybindingsLeaf, relative: PathLayout.KeybindingsLeaf },
-	{ entry: "GlobalStorageLeaf", category: PathLayoutCategory.GlobalStorageLeaf, base: PathLayoutBase.GlobalStorageLeaf, relative: PathLayout.GlobalStorageLeaf },
-	{ entry: "WorkspaceStorageLeaf", category: PathLayoutCategory.WorkspaceStorageLeaf, base: PathLayoutBase.WorkspaceStorageLeaf, relative: PathLayout.WorkspaceStorageLeaf },
-	{ entry: "SettingsFile", category: PathLayoutCategory.SettingsFile, base: PathLayoutBase.SettingsFile, relative: PathLayout.SettingsFile },
-	{ entry: "KeybindingsFile", category: PathLayoutCategory.KeybindingsFile, base: PathLayoutBase.KeybindingsFile, relative: PathLayout.KeybindingsFile },
-	{ entry: "TasksFile", category: PathLayoutCategory.TasksFile, base: PathLayoutBase.TasksFile, relative: PathLayout.TasksFile },
-	{ entry: "ExtensionsFile", category: PathLayoutCategory.ExtensionsFile, base: PathLayoutBase.ExtensionsFile, relative: PathLayout.ExtensionsFile },
-	{ entry: "MCPFile", category: PathLayoutCategory.MCPFile, base: PathLayoutBase.MCPFile, relative: PathLayout.MCPFile },
-	{ entry: "LanguageModelsFile", category: PathLayoutCategory.LanguageModelsFile, base: PathLayoutBase.LanguageModelsFile, relative: PathLayout.LanguageModelsFile },
-	{ entry: "AgentPluginsDirectory", category: PathLayoutCategory.AgentPluginsDirectory, base: PathLayoutBase.AgentPluginsDirectory, relative: PathLayout.AgentPluginsDirectory },
-	{ entry: "ExtensionsDirectory", category: PathLayoutCategory.ExtensionsDirectory, base: PathLayoutBase.ExtensionsDirectory, relative: PathLayout.ExtensionsDirectory },
-	{ entry: "PromptsDirectory", category: PathLayoutCategory.PromptsDirectory, base: PathLayoutBase.PromptsDirectory, relative: PathLayout.PromptsDirectory },
-	{ entry: "SnippetsDirectory", category: PathLayoutCategory.SnippetsDirectory, base: PathLayoutBase.SnippetsDirectory, relative: PathLayout.SnippetsDirectory },
-	{ entry: "CacheDirectory", category: PathLayoutCategory.CacheDirectory, base: PathLayoutBase.CacheDirectory, relative: PathLayout.CacheDirectory },
-	{ entry: "ConfigurationDefaultsOverridesDirectory", category: PathLayoutCategory.ConfigurationDefaultsOverridesDirectory, base: PathLayoutBase.ConfigurationDefaultsOverridesDirectory, relative: PathLayout.ConfigurationDefaultsOverridesDirectory },
-	{ entry: "LogsDirectory", category: PathLayoutCategory.LogsDirectory, base: PathLayoutBase.LogsDirectory, relative: PathLayout.LogsDirectory },
-	{ entry: "HomeDataDirectory", category: PathLayoutCategory.HomeDataDirectory, base: PathLayoutBase.HomeDataDirectory, relative: PathLayout.HomeDataDirectory },
-	{ entry: "TargetDirectory", category: PathLayoutCategory.TargetDirectory, base: PathLayoutBase.TargetDirectory, relative: PathLayout.TargetDirectory },
-	{ entry: "StoreFile", category: PathLayoutCategory.StoreFile, base: PathLayoutBase.StoreFile, relative: PathLayout.StoreFile },
-	{ entry: "GeneratedDirectory", category: PathLayoutCategory.GeneratedDirectory, base: PathLayoutBase.GeneratedDirectory, relative: PathLayout.GeneratedDirectory },
-	{ entry: "GeneratedProfilesDirectory", category: PathLayoutCategory.GeneratedProfilesDirectory, base: PathLayoutBase.GeneratedProfilesDirectory, relative: PathLayout.GeneratedProfilesDirectory },
-	{ entry: "GeneratedProfileDescriptorsFile", category: PathLayoutCategory.GeneratedProfileDescriptorsFile, base: PathLayoutBase.GeneratedProfileDescriptorsFile, relative: PathLayout.GeneratedProfileDescriptorsFile },
-	{ entry: "GeneratedPairingsFile", category: PathLayoutCategory.GeneratedPairingsFile, base: PathLayoutBase.GeneratedPairingsFile, relative: PathLayout.GeneratedPairingsFile },
-	{ entry: "GeneratedAliasesFile", category: PathLayoutCategory.GeneratedAliasesFile, base: PathLayoutBase.GeneratedAliasesFile, relative: PathLayout.GeneratedAliasesFile },
-	{ entry: "GeneratedKnowledgeDCEDirectory", category: PathLayoutCategory.GeneratedKnowledgeDCEDirectory, base: PathLayoutBase.GeneratedKnowledgeDCEDirectory, relative: PathLayout.GeneratedKnowledgeDCEDirectory },
-	{ entry: "GeneratedOwnershipFile", category: PathLayoutCategory.GeneratedOwnershipFile, base: PathLayoutBase.GeneratedOwnershipFile, relative: PathLayout.GeneratedOwnershipFile },
-	{ entry: "GeneratedContributionGraphCertificate", category: PathLayoutCategory.GeneratedContributionGraphCertificate, base: PathLayoutBase.GeneratedContributionGraphCertificate, relative: PathLayout.GeneratedContributionGraphCertificate },
-	{ entry: "GeneratedPlatformFreezeCertificate", category: PathLayoutCategory.GeneratedPlatformFreezeCertificate, base: PathLayoutBase.GeneratedPlatformFreezeCertificate, relative: PathLayout.GeneratedPlatformFreezeCertificate },
-	{ entry: "BuiltinExtensionCacheDirectory", category: PathLayoutCategory.BuiltinExtensionCacheDirectory, base: PathLayoutBase.BuiltinExtensionCacheDirectory, relative: PathLayout.BuiltinExtensionCacheDirectory },
-	{ entry: "ProductManifest", category: PathLayoutCategory.ProductManifest, base: PathLayoutBase.ProductManifest, relative: PathLayout.ProductManifest },
-	{ entry: "TauriConfiguration", category: PathLayoutCategory.TauriConfiguration, base: PathLayoutBase.TauriConfiguration, relative: PathLayout.TauriConfiguration },
-	{ entry: "CargoManifest", category: PathLayoutCategory.CargoManifest, base: PathLayoutBase.CargoManifest, relative: PathLayout.CargoManifest },
-	{ entry: "PackageManifest", category: PathLayoutCategory.PackageManifest, base: PathLayoutBase.PackageManifest, relative: PathLayout.PackageManifest },
-	{ entry: "TargetTempDirectory", category: PathLayoutCategory.TargetTempDirectory, base: PathLayoutBase.TargetTempDirectory, relative: PathLayout.TargetTempDirectory },
-	{ entry: "TestBuildCertificateFile", category: PathLayoutCategory.TestBuildCertificateFile, base: PathLayoutBase.TestBuildCertificateFile, relative: PathLayout.TestBuildCertificateFile },
-	{ entry: "VerifyManifestFile", category: PathLayoutCategory.VerifyManifestFile, base: PathLayoutBase.VerifyManifestFile, relative: PathLayout.VerifyManifestFile },
-] as const;
+export const PathLayoutRows: readonly {
+	readonly entry: keyof typeof PathLayout;
+	readonly category: (typeof PathLayoutCategory)[keyof typeof PathLayout];
+	readonly base: (typeof PathLayoutBase)[keyof typeof PathLayout];
+	readonly relative: (typeof PathLayout)[keyof typeof PathLayout];
+}[] = (Object.keys(PathLayout) as (keyof typeof PathLayout)[]).map((Entry) => ({
+	entry: Entry,
+	category: PathLayoutCategory[Entry],
+	base: PathLayoutBase[Entry],
+	relative: PathLayout[Entry],
+}));
 
 /** Entry names of the path-layout table. */
 export type PathLayoutEntry = keyof typeof PathLayout;

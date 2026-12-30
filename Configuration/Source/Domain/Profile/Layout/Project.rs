@@ -4,9 +4,9 @@
 //!
 //! - `Fn() -> String`: renders the one generated TypeScript projection
 //!   `Element/Common/TypeScript/Generated/PathLayout.ts` from
-//!   `Table::Rows::All`: the typed rows, the `PathLayout` constants, the
-//!   `PathLayoutBase` and `PathLayoutCategory` maps and the
-//!   `ValidatePathLayout` validator.
+//!   `Table::Rows::All`: the `PathLayout` constants, the
+//!   `PathLayoutBase` and `PathLayoutCategory` maps, rows derived from those
+//!   maps, and the `ValidatePathLayout` validator.
 //! - `MUST` derive every emitted entry, category, base and relative path from
 //!   the Rust owner, never from a second hand table.
 //! - `MUST` emit deterministic bytes so the checked-in projection is
@@ -66,20 +66,7 @@ pub fn Fn() -> String {
 
 	Out.push_str("/** One path-layout row: entry name, category, base and relative path. */\n");
 
-	Out.push_str("export const PathLayoutRows = [\n");
-
-	for Row in Rows::All {
-		let _ = write!(
-			Out,
-			"\t{{ entry: \"{}\", category: PathLayoutCategory.{}, base: PathLayoutBase.{}, relative: PathLayout.{} }},\n",
-			Row.Entry.Key(),
-			Row.Entry.Key(),
-			Row.Entry.Key(),
-			Row.Entry.Key()
-		);
-	}
-
-	Out.push_str("] as const;\n\n");
+	Out.push_str("export const PathLayoutRows: readonly {\n\treadonly entry: keyof typeof PathLayout;\n\treadonly category: (typeof PathLayoutCategory)[keyof typeof PathLayout];\n\treadonly base: (typeof PathLayoutBase)[keyof typeof PathLayout];\n\treadonly relative: (typeof PathLayout)[keyof typeof PathLayout];\n}[] = (Object.keys(PathLayout) as (keyof typeof PathLayout)[]).map((Entry) => ({\n\tentry: Entry,\n\tcategory: PathLayoutCategory[Entry],\n\tbase: PathLayoutBase[Entry],\n\trelative: PathLayout[Entry],\n}));\n\n");
 
 	Out.push_str("/** Entry names of the path-layout table. */\n");
 
