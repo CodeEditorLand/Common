@@ -7,5 +7,5 @@
 pub fn Fn(Path:&str) -> bool {
 	let Normalised = Hosted::Path::Slash::Fn(Path);
 
-	super::Table::Const.iter().any(|Needle| Normalised.contains(Needle))
+	super::Table::Const.iter().any(|Needle| Normalised.contains(*Needle))
 }
