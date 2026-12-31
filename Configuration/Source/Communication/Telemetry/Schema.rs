@@ -474,6 +474,13 @@ pub const EVENTS:&[Event] = &[
 		&[],
 	),
 	Span(
+		"lifecycle:grove:start",
+		"LifecycleGroveStart",
+		Severity::Info,
+		Privacy::Operational,
+		&[],
+	),
+	Span(
 		"lifecycle:postsetup:complete",
 		"LifecyclePostSetupComplete",
 		Severity::Info,

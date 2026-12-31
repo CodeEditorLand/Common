@@ -394,7 +394,7 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 					ID,
 
 					Kind: "InvalidKey",
-				})),
+				})
 			};
 		}
 

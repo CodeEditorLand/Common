@@ -115,7 +115,6 @@ import type {
 	SystemDescriptorRow,
 	SystemKind,
 	SystemRow,
-	TypeRegistry,
 	VerifyFixedPoint,
 	VerifyFixedPointKind,
 	VerifyFixedPointRow,
