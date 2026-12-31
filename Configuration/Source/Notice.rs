@@ -12,7 +12,7 @@
 //!   `Entity`/`Atom`/`Universe`/`Nest`/`ContainerKind`/`ContainerRef`/`ContainerGraph`/`Members`/
 //!   `Children`, and the Container measurement algebra (`ContainerUnit`/`ContainerCount`/
 //!   `ContainerWeight`/`ContainerRatio`/`ContainerDimension`/`ContainerMeasure`/`ContainerRange`/
-//!   `ContainerDelta`/...). This module re-exports all of it (`pub use Carrier::*;`
+//!   `ContainerDelta`/...). This module re-exports all of it (`pub use ::Carrier::*;`
 //!   plus the explicit closed-family macro re-exports below) and adds the
 //!   domain subjects and aliases.
 //! - Domain subjects (one per distinct body schema; no duplicate Surface-shaped subjects):
@@ -35,10 +35,10 @@
 //!
 //! - Domain subjects and aliases only; the generic core is owned by `Substrate/Carrier`.
 
-pub use Carrier::*;
+pub use ::Carrier::*;
 
 /// Canonical closed-family macros re-exported for every Common/Element closed family.
-pub use Carrier::{Define_Closed_Enum, Define_Closed_Module, Define_Closed_Verb_Table};
+pub use ::Carrier::{Define_Closed_Enum, Define_Closed_Module, Define_Closed_Verb_Table};
 
 /// Builds one domain Kind subject with the canonical slots, optional Columns and optional body validation hook.
 ///
@@ -83,6 +83,7 @@ Define_Notice_Kind!(GapKind, "Gap", crate::Surface::Gap::Row);
 Define_Notice_Kind!(ProcessKind, "Process", crate::Surface::Process::Row);
 Define_Notice_Kind!(CompositionKind, "Composition", crate::Surface::Knowledge::Row);
 Define_Notice_Kind!(KnowledgeKind, "Knowledge", crate::Surface::Knowledge::Row);
+Define_Notice_Kind!(StateKind, "State", crate::Surface::Descriptor::Struct);
 
 /// Effect kind parameterized by action and result types.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -102,6 +103,7 @@ pub type Effect<Action, Result> = Notice<EffectKind<Action, Result>>;
 pub type Process = Notice<ProcessKind>;
 pub type Composition = Notice<CompositionKind>;
 pub type Knowledge = Notice<KnowledgeKind>;
+pub type State = Notice<StateKind>;
 
 #[cfg(test)]
 mod Test {

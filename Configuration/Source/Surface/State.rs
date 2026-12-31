@@ -18,21 +18,21 @@ Carrier::Define_Closed_Module!(Implementation, Native, Bridge, Stock, FallbackOn
 
 impl Implementation::Enum {
 	/// Whether the implementation is explicitly disabled.
-			pub const fn Is_Disabled(self) -> bool { matches!(self, Enum::Disabled) }
+			pub const fn Is_Disabled(self) -> bool { matches!(self, Self::Disabled) }
 
 			/// Whether the implementation is a stub or missing.
 			pub const fn Is_Missing_Or_Stub(self) -> bool {
-				matches!(self, Enum::Stub | Enum::Missing)
+				matches!(self, Self::Stub | Self::Missing)
 			}
 
 			/// Portable implementation score (0..=100); Disabled scores 0 and is reported separately.
 			pub const fn Score(self) -> u8 {
 				match self {
-					Enum::Native | Enum::Bridge | Enum::Stock => 100,
-					Enum::FallbackOnly => 60,
-					Enum::Disabled => 0,
-					Enum::Stub => 25,
-					Enum::Missing => 0,
+					Self::Native | Self::Bridge | Self::Stock => 100,
+					Self::FallbackOnly => 60,
+					Self::Disabled => 0,
+					Self::Stub => 25,
+					Self::Missing => 0,
 				}
 			}
 }
@@ -45,12 +45,12 @@ impl Verification::Enum {
 	/// Portable verification score (0..=100).
 			pub const fn Score(self) -> u8 {
 				match self {
-					Enum::None => 0,
-					Enum::Static => 20,
-					Enum::Conformance => 40,
-					Enum::Packaged => 60,
-					Enum::Runtime => 80,
-					Enum::RealExtension => 100,
+					Self::None => 0,
+					Self::Static => 20,
+					Self::Conformance => 40,
+					Self::Packaged => 60,
+					Self::Runtime => 80,
+					Self::RealExtension => 100,
 				}
 			}
 }

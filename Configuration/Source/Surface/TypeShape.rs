@@ -42,14 +42,14 @@ impl TypeKind::Enum {
 			pub const fn Is_Declaration(self) -> bool {
 				matches!(
 					self,
-					Enum::Interface
-						| Enum::Class
-						| Enum::Enum
-						| Enum::Const
-						| Enum::Function
-						| Enum::Alias
-						| Enum::Namespace
-						| Enum::Event
+					Self::Interface
+						| Self::Class
+						| Self::Enum
+						| Self::Const
+						| Self::Function
+						| Self::Alias
+						| Self::Namespace
+						| Self::Event
 				)
 			}
 
@@ -57,14 +57,14 @@ impl TypeKind::Enum {
 			pub const fn Is_Structural(self) -> bool {
 				matches!(
 					self,
-					Enum::Generic
-						| Enum::Union
-						| Enum::Intersection
-						| Enum::Optional
-						| Enum::Thenable
-						| Enum::Array
-						| Enum::Tuple
-						| Enum::Record
+					Self::Generic
+						| Self::Union
+						| Self::Intersection
+						| Self::Optional
+						| Self::Thenable
+						| Self::Array
+						| Self::Tuple
+						| Self::Record
 				)
 			}
 }
@@ -75,17 +75,17 @@ Carrier::Define_Closed_Module!(DeclarationKind, Default = Interface, Interface, 
 
 impl DeclarationKind::Enum {
 	/// The normalized type kind of this declaration.
-			pub const fn Type_Kind(self) -> super::TypeKind::Enum {
+			pub const fn Type_Kind(self) -> TypeKind::Enum {
 				match self {
-					Enum::Interface => super::TypeKind::Enum::Interface,
-					Enum::Class => super::TypeKind::Enum::Class,
-					Enum::Enum => super::TypeKind::Enum::Enum,
-					Enum::Const => super::TypeKind::Enum::Const,
-					Enum::Function => super::TypeKind::Enum::Function,
-					Enum::Alias => super::TypeKind::Enum::Alias,
-					Enum::Namespace => super::TypeKind::Enum::Namespace,
-					Enum::Event => super::TypeKind::Enum::Event,
-					Enum::Variable => super::TypeKind::Enum::Const,
+					Self::Interface => TypeKind::Enum::Interface,
+					Self::Class => TypeKind::Enum::Class,
+					Self::Enum => TypeKind::Enum::Enum,
+					Self::Const => TypeKind::Enum::Const,
+					Self::Function => TypeKind::Enum::Function,
+					Self::Alias => TypeKind::Enum::Alias,
+					Self::Namespace => TypeKind::Enum::Namespace,
+					Self::Event => TypeKind::Enum::Event,
+					Self::Variable => TypeKind::Enum::Const,
 				}
 			}
 }
@@ -101,7 +101,7 @@ Carrier::Define_Closed_Module!(Optionality, Default = Required, Required, Option
 impl Optionality::Enum {
 	/// Whether the member can be omitted.
 			pub const fn Is_Optional(self) -> bool {
-				matches!(self, Enum::Optional | Enum::ReadonlyOptional | Enum::Rest)
+				matches!(self, Self::Optional | Self::ReadonlyOptional | Self::Rest)
 			}
 }
 

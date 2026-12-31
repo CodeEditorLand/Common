@@ -34,20 +34,20 @@ impl ShapeCategory::Enum {
 				use crate::Surface::Kind::Enum as Kind;
 
 				match self {
-					Enum::Declaration => Kind::BuildDerivation,
-					Enum::Protocol => Kind::MainThreadProtocol,
-					Enum::Command => Kind::Contribution,
-					Enum::ContextKey => Kind::Contribution,
-					Enum::Provider => Kind::Provider,
-					Enum::Object => Kind::ObjectHandle,
-					Enum::Contribution => Kind::Contribution,
-					Enum::Wire => Kind::HostBoundaryIPC,
-					Enum::Event => Kind::MainThreadProtocol,
-					Enum::State => Kind::State,
-					Enum::Effect => Kind::Effect,
-					Enum::Handle => Kind::ObjectHandle,
-					Enum::Derivation => Kind::BuildDerivation,
-					Enum::BuildProfile => Kind::BuildDerivation,
+					Self::Declaration => Kind::BuildDerivation,
+					Self::Protocol => Kind::MainThreadProtocol,
+					Self::Command => Kind::Contribution,
+					Self::ContextKey => Kind::Contribution,
+					Self::Provider => Kind::Provider,
+					Self::Object => Kind::ObjectHandle,
+					Self::Contribution => Kind::Contribution,
+					Self::Wire => Kind::HostBoundaryIPC,
+					Self::Event => Kind::MainThreadProtocol,
+					Self::State => Kind::State,
+					Self::Effect => Kind::Effect,
+					Self::Handle => Kind::ObjectHandle,
+					Self::Derivation => Kind::BuildDerivation,
+					Self::BuildProfile => Kind::BuildDerivation,
 					Enum::Version => Kind::BuildDerivation,
 					Enum::SurfaceBoundary => Kind::WorkbenchService,
 				}
@@ -106,29 +106,29 @@ impl ShapeCategory::Enum {
 				use crate::Notice::RelationKind::Enum as Relation;
 
 				match self {
-					Enum::Declaration => Relation::Contains,
-					Enum::Protocol => Relation::Routes,
-					Enum::Command => Relation::Routes,
-					Enum::ContextKey => Relation::Contains,
-					Enum::Provider => Relation::Implements,
-					Enum::Object => Relation::Owns,
-					Enum::Contribution => Relation::Routes,
-					Enum::Wire => Relation::Encodes,
-					Enum::Event => Relation::Routes,
-					Enum::State => Relation::Profiles,
-					Enum::Effect => Relation::Measures,
-					Enum::Handle => Relation::Owns,
-					Enum::Derivation => Relation::Derives,
-					Enum::BuildProfile => Relation::Profiles,
-					Enum::Version => Relation::Versions,
-					Enum::SurfaceBoundary => Relation::Owns,
+					Self::Declaration => Relation::Contains,
+					Self::Protocol => Relation::Routes,
+					Self::Command => Relation::Routes,
+					Self::ContextKey => Relation::Contains,
+					Self::Provider => Relation::Implements,
+					Self::Object => Relation::Owns,
+					Self::Contribution => Relation::Routes,
+					Self::Wire => Relation::Encodes,
+					Self::Event => Relation::Routes,
+					Self::State => Relation::Profiles,
+					Self::Effect => Relation::Measures,
+					Self::Handle => Relation::Owns,
+					Self::Derivation => Relation::Derives,
+					Self::BuildProfile => Relation::Profiles,
+					Self::Version => Relation::Versions,
+					Self::SurfaceBoundary => Relation::Owns,
 				}
 			}
 
 			/// Whether the category belongs to the upstream VS Code declaration and
 			/// contribution fact families.
 			pub const fn Is_Upstream_Shape(self) -> bool {
-				!matches!(self, Enum::SurfaceBoundary)
+				!matches!(self, Self::SurfaceBoundary)
 			}
 }
 

@@ -40,6 +40,8 @@
 //! - Dynamic rows carry `{tier}` or `{command}`; `Resolve` matches them against
 //!   the closed `TIERS` list or a non-empty wire command.
 
+use std::fmt::Write;
+
 /// Schema version stamped into generated projections.
 pub const VERSION:&str = "1.0.0";
 
@@ -1936,6 +1938,11 @@ pub fn Render_Rust() -> String {
 	Out
 }
 
+/// Render the TypeScript telemetry schema projection.
+pub fn Render_TypeScript() -> String {
+	Render_TypeScript_Constants()
+}
+
 /// Render the compact TypeScript event and property constants projection.
 pub fn Render_TypeScript_Constants() -> String {
 	let mut Out = String::new();
@@ -1957,3 +1964,6 @@ pub fn Render_TypeScript_Constants() -> String {
 		"export const TelemetrySchemaDigest = \"{}\" as const;\n\n",
 		Digest()
 	);
+
+	Out
+}

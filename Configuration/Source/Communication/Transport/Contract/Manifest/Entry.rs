@@ -157,7 +157,7 @@ pub fn Entry_Channel_For(ID:&str, Body:&EntryBody) -> crate::Notice::Channel {
 			Kind::Notification => crate::Notice::ChannelKind::Enum::Notification,
 			Kind::Event | Kind::ChannelEvent => crate::Notice::ChannelKind::Enum::Event,
 		},
-		ChannelID:Body.ChannelID.as_ref().map(|ChannelID| ChannelID.AsStr().to_string()).unwrap_or_else(|| ID.to_string()),
+		ChannelID:Body.ChannelID.as_ref().map(|Channel_ID| Channel_ID.AsStr().to_string()).unwrap_or_else(|| ID.to_string()),
 		Route:Body.Wire.AsStr().to_string(),
 		Table:String::from("TransportManifest"),
 		Dispatch:String::from("TransportManifest"),

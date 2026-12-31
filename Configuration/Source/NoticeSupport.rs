@@ -33,27 +33,27 @@
 //! - Type declarations and aliases only; generation stays with Maintain Derive/Codegen.
 
 /// Closed authority family for Notice rows.
-Carrier::Define_Closed_Module!(NoticeAuthorityKind, StockRenderer, Mountain, Node, External, Maintain, Rest);
+::Carrier::Define_Closed_Module!(NoticeAuthorityKind, StockRenderer, Mountain, Node, External, Maintain, Rest);
 
 
 /// Closed ability family.
-Carrier::Define_Closed_Module!(NoticeAbilityKind, Read, Write, Seek, Stream, Fold, Index, Validate, Project);
+::Carrier::Define_Closed_Module!(NoticeAbilityKind, Read, Write, Seek, Stream, Fold, Index, Validate, Project);
 
 
 /// Closed view family.
-Carrier::Define_Closed_Module!(NoticeViewKind, Read, Seek, Stream, Window, Ring, Slice);
+::Carrier::Define_Closed_Module!(NoticeViewKind, Read, Seek, Stream, Window, Ring, Slice);
 
 
 /// Closed store family.
-Carrier::Define_Closed_Module!(NoticeStoreKind, Vec, Ring, Bytes, Columnar, Redb, Mmap, Stream, Shard);
+::Carrier::Define_Closed_Module!(NoticeStoreKind, Vec, Ring, Bytes, Columnar, Redb, Mmap, Stream, Shard);
 
 
 /// Closed layout family.
-Carrier::Define_Closed_Module!(NoticeLayoutKind, Row, Columnar, Packed, Sparse, Tiled, Tree, Graph, Index);
+::Carrier::Define_Closed_Module!(NoticeLayoutKind, Row, Columnar, Packed, Sparse, Tiled, Tree, Graph, Index);
 
 
 /// Closed wire family.
-Carrier::Define_Closed_Module!(NoticeWireKind, Identity, HostedBoundary, CrossLanguage, Compressed, Wire, Disk);
+::Carrier::Define_Closed_Module!(NoticeWireKind, Identity, HostedBoundary, CrossLanguage, Compressed, Wire, Disk);
 
 
 /// Compatibility alias: the one closed pattern enum is `Surface::Pattern::Enum`.
@@ -435,4 +435,4 @@ mod Test {
 	}
 }
 
-use crate::Notice::{ContainerCount, ContainerMeasure, ContainerRatio, ContainerRow, ContainerScore, ContainerUnit, ContainerWeight, ContextFields, Kind, NoticeStatus, OriginFields, RuleFields};
+use crate::Notice::{ContainerRow, ContextFields, Kind, NoticeStatus, OriginFields, RuleFields};

@@ -103,7 +103,6 @@ pub mod TelemetrySchema;
 pub mod ServiceRegistry;
 
 /// Typed NLS projections owned by Maintain Tools NLS.
-#[path = "NLS.rs"]
 pub mod NLS;
 
 pub mod Contract;
@@ -111,4 +110,4 @@ pub mod Contract;
 pub mod TransportPolicy;
 
 /// Canonical TypeDescriptor/TypeRegistry projection owned by Maintain Codegen (Carrier::Ontology rows).
-pub mod TypeDescriptorCatalog;
+// pub mod TypeDescriptorCatalog;

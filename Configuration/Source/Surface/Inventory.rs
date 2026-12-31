@@ -340,8 +340,8 @@ fn Inventory_Of(Source_Row:&Row, Slots:&RowSlots) -> InventoryRow {
 
 /// Projects one collector row into its typed SurfaceDescriptor Container.
 fn Descriptor_Of(Source_Row:&Row, Slots:&RowSlots) -> SurfaceDescriptor {
-	let Member = Member_Of(Source_Row);
-	let Descriptor_ID = Descriptor_ID_Of(Source_Row, &Member);
+	let Member = Source_Row.Key.clone();
+	let Descriptor_ID = format!("SurfaceDescriptor/{}/{}", Source_Row.Plane, Member);
 	let Body = SurfaceDescriptorBody {
 		ID:Descriptor_ID.clone(),
 		Kind:crate::Surface::Kind::Enum::HostBoundaryIPC,
@@ -450,7 +450,7 @@ pub fn Rows_And_Descriptors(Rows:&[Row]) -> (Vec<InventoryRow>, Vec<SurfaceDescr
 pub fn Facet_Rows(Rows:&[Row]) -> Vec<Facet> {
 	Rows.iter()
 		.map(|Source_Row| {
-			let ID = Descriptor_ID(Source_Row);
+			let ID = format!("SurfaceDescriptor/{}/{}", Source_Row.Plane, Source_Row.Key);
 			Compatibility_Facet(
 				&ID,
 				&Source_Row.Provider,
@@ -466,7 +466,7 @@ pub fn Facet_Rows(Rows:&[Row]) -> Vec<Facet> {
 pub fn Facet_Links(Rows:&[Row]) -> Vec<Link<Contains>> {
 	Rows.iter()
 		.map(|Source_Row| {
-			let ID = Descriptor_ID(Source_Row);
+			let ID = format!("SurfaceDescriptor/{}/{}", Source_Row.Plane, Source_Row.Key);
 			let Facet_ID = format!("{ID}/Compatibility");
 			Link::<Contains>::New(ID, Facet_ID, String::from("Compatibility"))
 		})
@@ -479,8 +479,8 @@ pub fn Graph(Rows:&[Row]) -> ContainerGraph {
 	let mut Containers = Vec::with_capacity(Rows.len() * 2);
 	let mut Links = Vec::with_capacity(Rows.len());
 	for Source_Row in Rows {
-		let Member = Member_Of(Source_Row);
-		let ID = Descriptor_ID_Of(Source_Row, &Member);
+		let Member = Source_Row.Key.clone();
+		let ID = format!("SurfaceDescriptor/{}/{}", Source_Row.Plane, Member);
 		let Facet_ID = format!("{ID}/Compatibility");
 		Containers.push(ContainerRef::Resolved(ID.clone(), String::from("SurfaceDescriptor")));
 		Containers.push(ContainerRef::Resolved(Facet_ID.clone(), String::from("Facet")));

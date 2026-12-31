@@ -85,7 +85,7 @@ pub fn Build(Rows:&[super::super::SurfaceDescriptorRow]) -> Result<GapGraphRow, 
 	super::super::Validate::Conform::Rows(Rows)?;
 
 	let Surface:Vec<crate::Notice::SurfaceDescriptor> = Rows.iter().map(|Row| crate::Notice::SurfaceDescriptor::From_Body(Row.ID.clone(), Row.clone())).collect();
-	let mut Out = GapGraphRow { Surface, ..Struct::default() };
+	let mut Out = GapGraphRow { Surface, ..GapGraphRow::default() };
 
 	for Row in Rows {
 		let From = Row.ID.clone();
