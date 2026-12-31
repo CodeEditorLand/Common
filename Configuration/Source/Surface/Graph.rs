@@ -44,6 +44,7 @@ pub mod NodeKind {
 		Version,
 		Profile,
 		SurfaceBoundary,
+		Process,
 	}
 
 	impl Enum {
@@ -90,6 +91,10 @@ pub mod NodeKind {
 			Self::ALL.iter().copied().find(|Each| Each.As_Str() == Text)
 		}
 	}
+
+	impl Default for Enum {
+		fn default() -> Self { Self::Type }
+	}
 }
 
 /// Closed relation family.
@@ -110,6 +115,9 @@ pub mod RelationKind {
 		Profiles,
 		Versions,
 		Measures,
+		Hosts,
+		Runs,
+		Supports,
 	}
 
 	impl Enum {
@@ -159,6 +167,10 @@ pub mod RelationKind {
 		pub fn From_Str(Text:&str) -> Option<Self> {
 			Self::ALL.iter().copied().find(|Each| Each.As_Str() == Text)
 		}
+	}
+
+	impl Default for Enum {
+		fn default() -> Self { Self::Owns }
 	}
 }
 

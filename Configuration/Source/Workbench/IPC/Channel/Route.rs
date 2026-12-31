@@ -15,6 +15,9 @@
 //!   names that have no Land wire owner, with their typed disable reason; the
 //!   wire-ownership gate refuses any upstream channel that is neither a wire
 //!   domain, an `Alias` key nor a row here.
+//! - `Pinned::Const` lists the prefixes pinned to Mountain regardless of the
+//!   configured capability tier; Wind's generated `ChannelRouteMountainOwned`
+//!   mirror and Maintain's KnowledgeDCE `RouteDispatch` read this owner.
 //! - `MUST` keep all four tables mirrored in
 //!   `Element/Wind/Source/IPC/ChannelRouteMap.ts` (mechanism:
 //!   `RouteMirrorAgrees` test).
@@ -45,8 +48,13 @@ pub mod Swallow;
 #[path = "Route/StockChannel.rs"]
 pub mod StockChannel;
 
+/// Channel prefixes pinned to Mountain regardless of the configured capability tier.
+#[path = "Route/Pinned.rs"]
+pub mod Pinned;
+
 pub use Alias::Const as Alias;
 pub use Predicate::Const as Predicate;
 pub use Tier::Const as Tier;
 pub use Swallow::Const as Swallow;
 pub use StockChannel::Const as StockChannel;
+pub use Pinned::Const as Pinned;

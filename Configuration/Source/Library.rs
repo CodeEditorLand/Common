@@ -92,6 +92,9 @@ pub mod Generated;
 /// typed read model over the derived identifier vocabulary rows
 pub mod Vocabulary;
 
+/// the SINGLE singular generic struct Notice primitive (all types are Notice aliases)
+pub mod Notice;
+
 /// the canonical Surface/Bridge framework core: SurfaceKind, Pattern,
 /// SurfaceDescriptor/Verified Contract Unit, Surface<P>/Bridge<P> and Measurement
 pub mod Surface;

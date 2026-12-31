@@ -193,6 +193,9 @@ impl Schema for SurfaceSchema {
 	fn Validate(Row:&Self::Row) -> Result<(), String> { super::Validate::Descriptor(Row) }
 }
 
+/// Canonical alias for the core TypeShape row struct (resolves the SurfaceTaxonomy duplicate name).
+pub type TypeShapeStruct = TypeShape::Struct;
+
 /// The TypeShape schema.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub struct TypeShapeSchema;
@@ -375,46 +378,37 @@ pub type Fact<S> = <S as super::Graph::Kind>::Row;
 /// Typed row alias: `Row<S>` is `S::Row`.
 pub type Row<S> = <S as super::Graph::Kind>::Row;
 
-/// All known instances of one schema (the Knowledge collection).
-pub struct Catalog<S:Schema> {
-	/// Every known typed instance.
-	pub Instances:Vec<Instance<S>>,
+/// Catalog: union of Knowledge shards for one schema (all known instances).
+pub struct Catalog<S:Schema, B:BufferBacking<S> = VecBacking> {
+	/// Knowledge shards.
+	pub Shards:Vec<Knowledge<S, B>>,
 }
-
-
-impl<S:Schema> Catalog<S> {
-	/// Builds a catalog from typed instances.
-	pub fn New(Instances:Vec<Instance<S>>) -> Self { Self { Instances } }
-	/// Number of known instances.
-	pub fn Len(&self) -> usize { self.Instances.len() }
-	/// Whether the catalog is empty.
-	pub fn Is_Empty(&self) -> bool { self.Instances.is_empty() }
-	/// Adds one instance.
-	pub fn Push(&mut self, Instance:Instance<S>) { self.Instances.push(Instance); }
-	/// Projects every known row.
-	pub fn Rows(&self) -> Vec<S::Row> where S::Row:Clone { self.Instances.iter().map(|Each| Each.Row.clone()).collect() }
-	/// Validates unique ids and every instance through `Contract::Validate`.
-	pub fn Validate(&self) -> Result<(), String>
-	where
-		S::Row:Clone,
-	{
-		let mut Seen:std::collections::BTreeSet<&str> = std::collections::BTreeSet::new();
-		for Each in &self.Instances {
-			if !Seen.insert(Each.ID.as_str()) { return Err(format!("catalog `{}`: duplicate instance `{}`", S::Name, Each.ID)); }
-			Contract::Validate(Each)?;
-		}
-		Ok(())
-	}
+impl<S:Schema, B:BufferBacking<S>> Default for Catalog<S, B> { fn default() -> Self { Self { Shards:Vec::new() } } }
+impl<S:Schema, B:BufferBacking<S>> Catalog<S, B> {
+	/// Creates an empty catalog.
+	pub fn New() -> Self { Self::default() }
+	/// Builds a catalog from Knowledge shards.
+	pub fn From_Shards(Shards:Vec<Knowledge<S, B>>) -> Self { Self { Shards } }
+	/// Adds one Knowledge shard.
+	pub fn Push_Shard(&mut self, Shard:Knowledge<S, B>) { self.Shards.push(Shard); }
+	/// Unions another catalog's shards into this catalog.
+	pub fn Union(&mut self, Other:Catalog<S, B>) { self.Shards.extend(Other.Shards); }
+	/// Number of known instances across every shard.
+	pub fn Len(&self) -> usize { self.Shards.iter().map(|Each| Each.Len()).sum() }
+	/// Whether every shard is empty.
+	pub fn Is_Empty(&self) -> bool { self.Len() == 0 }
+	/// Validates every shard.
+	pub fn Validate(&self) -> Result<(), String> where S::Row:Clone { for Each in &self.Shards { Each.Validate()?; } Ok(()) }
 	/// Measures the catalog as one graph evaluation by node kind.
 	pub fn Measure(&self) -> super::Graph::Evaluation {
 		let mut By_Kind = std::collections::BTreeMap::new();
-		for Each in &self.Instances { *By_Kind.entry(Each.Kind.As_Str().to_string()).or_insert(0) += 1; }
-		super::Graph::Evaluation { Nodes:self.Instances.len(), Edges:0, By_Kind, By_Relation:std::collections::BTreeMap::new() }
+		let mut Nodes = 0usize;
+		for Shard in &self.Shards { for Each in &Shard.Instances { Nodes += 1; *By_Kind.entry(Each.Kind.As_Str().to_string()).or_insert(0) += 1; } }
+		super::Graph::Evaluation { Nodes, Edges:0, By_Kind, By_Relation:std::collections::BTreeMap::new() }
 	}
-	/// Describes the catalog counts.
-	pub fn Describe(&self) -> String { format!("catalog {}: {}", S::Name, self.Instances.len()) }
+	/// Describes the catalog shards and instances.
+	pub fn Describe(&self) -> String { format!("catalog {}: shards={} instances={}", S::Name, self.Shards.len(), self.Len()) }
 }
-
 /// Concrete specialization aliases for every typed surface pattern.
 pub type SurfaceDescriptor = Instance<SurfaceSchema>;
 pub type Gap = Instance<GapSchema>;
@@ -503,7 +497,7 @@ impl<P:super::Pattern::SurfacePattern> Contract for super::Runtime::Surface<P> {
 	type Row = super::Descriptor::Struct;
 	fn Describe(&self) -> String { format!("SurfaceDescriptor:{}", self.Descriptor.ID) }
 	fn Validate(&self) -> Result<(), String> { super::Validate::Descriptor(&self.Descriptor) }
-	fn Transform(&self) -> Result<String, String> { self.Validate()?; Ok(self.Describe()) }
+	fn Transform(&self) -> Result<String, String> { self.Validate()?; Ok(format!("SurfaceDescriptor:{}", self.Descriptor.ID)) }
 	fn Verify(&self) -> Result<(), String> { super::Runtime::Surface::<P>::Verify(self) }
 	fn Measure(&self) -> super::Graph::Evaluation {
 		let mut By_Kind = std::collections::BTreeMap::new();
@@ -637,7 +631,6 @@ impl Schema for ProcessSchema {
 /// Concrete process aliases: ProcessDescriptor / ProcessInstance / Process are Instance<ProcessSchema>.
 pub type ProcessInstance = Instance<ProcessSchema>;
 pub type ProcessDescriptor = Instance<ProcessSchema>;
-pub type Process = Instance<ProcessSchema>;
 
 /// Process-support graph queries over Process rows.
 pub mod Process {
@@ -869,27 +862,38 @@ impl<S:Schema, B:BufferBacking<S>> FoldBuffer<S> for Buffer<S, B> { fn Fold_Coun
 pub trait IndexBuffer<S:Schema> { fn Index_Of(&self, ID:&str) -> Option<usize>; }
 impl<S:Schema, B:BufferBacking<S>> IndexBuffer<S> for Buffer<S, B> { fn Index_Of(&self, ID:&str) -> Option<usize> { self.Instances.iter().position(|Each| Each.ID == ID) } }
 
-/// Knowledge/Catalog owns storage/sharding/version/provenance/measurement; Buffer is its typed view.
-pub struct Knowledge<S:Schema> {
-	/// Known typed instances.
+/// Knowledge: the single encompassing owner (storage/backing/sharding/version/profile/provenance/measurement/validation/index); Buffer is its typed view/cursor/window.
+pub struct Knowledge<S:Schema, B:BufferBacking<S> = VecBacking> {
+	/// Known typed instances (storage).
 	pub Instances:Vec<Instance<S>>,
 	/// Schema/version label.
 	pub Version:String,
+	/// Build profile label.
+	pub Profile:String,
 	/// Provenance label.
 	pub Provenance:String,
 	/// Sharding label.
 	pub Shard:String,
+	Marker:std::marker::PhantomData<fn() -> B>,
 }
-impl<S:Schema> Default for Knowledge<S> { fn default() -> Self { Self { Instances:Vec::new(), Version:String::from("1"), Provenance:String::new(), Shard:String::from("Default") } } }
-impl<S:Schema> Knowledge<S> {
+impl<S:Schema, B:BufferBacking<S>> Default for Knowledge<S, B> { fn default() -> Self { Self { Instances:Vec::new(), Version:String::from("1"), Profile:String::from("All"), Provenance:String::new(), Shard:String::from("Default"), Marker:std::marker::PhantomData } } }
+impl<S:Schema, B:BufferBacking<S>> Knowledge<S, B> {
 	/// Creates an empty knowledge collection with default metadata.
 	pub fn New() -> Self { Self::default() }
+	/// Creates a knowledge collection from instances and metadata.
+	pub fn From(Instances:Vec<Instance<S>>, Version:&str, Profile:&str, Provenance:&str, Shard:&str) -> Self { Self { Instances, Version:Version.to_string(), Profile:Profile.to_string(), Provenance:Provenance.to_string(), Shard:Shard.to_string(), Marker:std::marker::PhantomData } }
 	/// Number of known instances.
 	pub fn Len(&self) -> usize { self.Instances.len() }
+	/// Whether the collection is empty.
+	pub fn Is_Empty(&self) -> bool { self.Instances.is_empty() }
 	/// Adds one instance.
 	pub fn Push(&mut self, Instance:Instance<S>) { self.Instances.push(Instance); }
-	/// Typed buffer view over the knowledge instances.
-	pub fn View(&self) -> Buffer<S, VecBacking>
+	/// Extends with another Knowledge collection's instances.
+	pub fn Extend(&mut self, Other:Knowledge<S, B>) { self.Instances.extend(Other.Instances); }
+	/// Merges another Knowledge collection, skipping duplicate ids.
+	pub fn Merge(&mut self, Other:Knowledge<S, B>) { let Seen:std::collections::BTreeSet<String> = self.Instances.iter().map(|Each| Each.ID.clone()).collect(); for Each in Other.Instances { if !Seen.contains(&Each.ID) { self.Instances.push(Each); } } }
+	/// Typed buffer view/cursor/window over the knowledge instances.
+	pub fn View(&self) -> Buffer<S, B>
 	where
 		S::Row:Clone,
 		S::Policy:Clone,
@@ -897,14 +901,25 @@ impl<S:Schema> Knowledge<S> {
 	{
 		Buffer::From(self.Instances.iter().map(|Each| Instance::With_Policy(Each.ID.clone(), Each.Row.clone(), Each.Policy.clone(), Each.Provenance.clone())).collect())
 	}
+	/// Validates unique ids and every instance through `Contract::Validate`.
+	pub fn Validate(&self) -> Result<(), String> where S::Row:Clone {
+		let mut Seen:std::collections::BTreeSet<&str> = std::collections::BTreeSet::new();
+		for Each in &self.Instances { if !Seen.insert(Each.ID.as_str()) { return Err(format!("knowledge `{}`: duplicate instance `{}`", S::Name, Each.ID)); } Contract::Validate(Each)?; }
+		Ok(())
+	}
+	/// Index of one instance id.
+	pub fn Index_Of(&self, ID:&str) -> Option<usize> { self.Instances.iter().position(|Each| Each.ID == ID) }
+	/// Projects every known row.
+	pub fn Project(&self) -> Vec<S::Row> where S::Row:Clone { self.Instances.iter().map(|Each| Each.Row.clone()).collect() }
 	/// Catalog measurement by node kind.
 	pub fn Measure(&self) -> super::Graph::Evaluation {
 		let mut By_Kind = std::collections::BTreeMap::new();
 		for Each in &self.Instances { *By_Kind.entry(Each.Kind.As_Str().to_string()).or_insert(0) += 1; }
 		super::Graph::Evaluation { Nodes:self.Instances.len(), Edges:0, By_Kind, By_Relation:std::collections::BTreeMap::new() }
 	}
+	/// Describes the knowledge collection.
+	pub fn Describe(&self) -> String { format!("knowledge {}: {} instances shard={} version={} profile={}", S::Name, self.Instances.len(), self.Shard, self.Version, self.Profile) }
 }
-
 /// Typed buffer aliases.
 pub type CatalogBuffer<S> = Buffer<S, VecBacking>;
 pub type WireBuffer<S> = Buffer<S, BytesBacking>;
@@ -915,15 +930,6 @@ pub type EdgeBuffer<R> = Vec<super::Graph::Edge<R>>;
 /// Buffer property marker trait.
 pub trait BufferProperty { fn Name() -> &'static str; }
 
-/// Backing markers: Vec, Ring, Bytes, Columnar, Redb, Mmap, Stream, Shard.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)] pub struct VecBacking;
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)] pub struct RingBacking;
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)] pub struct BytesBacking;
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)] pub struct ColumnarBacking;
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)] pub struct RedbBacking;
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)] pub struct MmapBacking;
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)] pub struct StreamBacking;
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)] pub struct ShardBacking;
 /// Layout markers: Row, Columnar, Packed, Sparse.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)] pub struct RowLayout;
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)] pub struct ColumnarLayout;
@@ -958,10 +964,6 @@ pub trait BufferProperty { fn Name() -> &'static str; }
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)] pub struct FoldCursor;
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)] pub struct IndexCursor;
 
-/// Typed wire-boundary buffer alias: raw bytes only at codec boundaries, never internals.
-pub type WireBuffer<S> = Buffer<S, BytesBacking, PackedLayout, OwnedPolicy, HostedBoundaryCodec>;
-/// Relation buffer alias: edges are typed relation instances.
-pub type EdgeBuffer<R> = Vec<super::Graph::Edge<R>>;
 /// Heterogeneous schema selector for mixed-schema buffers/catalogs.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum AnySchema { Surface, TypeShape, Gap, Process, Relation, Handler, Effect, Provider, State, ObjectHandle, Command, WebviewMessage, ExternalProtocol, Derivation, Local }
@@ -974,107 +976,86 @@ pub trait SchemaList { fn Names() -> Vec<&'static str>; }
 impl SchemaList for () { fn Names() -> Vec<&'static str> { Vec::new() } }
 impl<S:Schema> SchemaList for (S,) { fn Names() -> Vec<&'static str> { vec![S::Name] } }
 impl<A:Schema, B:Schema> SchemaList for (A, B) { fn Names() -> Vec<&'static str> { vec![A::Name, B::Name] } }
-impl<A:Schema, B:Schema, C:Schema> SchemaList for (A, B, C) { fn Names() -> Vec<&'static str> { vec![A::Name, B::Name, C::Name] } }
-impl<A:Schema, B:Schema, C:Schema, D:Schema> SchemaList for (A, B, C, D) { fn Names() -> Vec<&'static str> { vec![A::Name, B::Name, C::Name, D::Name] } }
-
-/// Process graph edges and coverage gate over Process rows.
-pub mod ProcessGraph {
-	/// Typed process relation edges.
-	#[derive(Debug, Clone, PartialEq, Eq, Default)]
-	pub struct Edges {
-		/// Process hosts schema edges.
-		pub Hosts:Vec<super::super::Graph::Edge<super::super::Graph::Hosts>>,
-		/// Process runs instance edges.
-		pub Runs:Vec<super::super::Graph::Edge<super::super::Graph::Runs>>,
-		/// Process supports schema edges.
-		pub Supports:Vec<super::super::Graph::Edge<super::super::Graph::Supports>>,
-		/// Process owns capability edges.
-		pub Owns:Vec<super::super::Graph::Edge<super::super::Graph::Owns>>,
-	}
-	/// Builds typed Hosts/Runs/Supports/Owns edges from Process rows.
-	pub fn Edges_Of(Rows:&[super::ProcessRow::Struct]) -> Edges {
-		let mut Out = Edges::default();
-		for Row in Rows {
-			let Process = format!("Process/{}", Row.Name);
-			for Schema in &Row.Supported_Schemas {
-				Out.Hosts.push(super::super::Graph::Edge::New(Process.clone(), format!("Schema/{Schema}"), Schema.clone()));
-				Out.Supports.push(super::super::Graph::Edge::New(Process.clone(), format!("Schema/{Schema}"), Schema.clone()));
-			}
-			for Instance in &Row.Instances { Out.Runs.push(super::super::Graph::Edge::New(Process.clone(), format!("Instance/{Instance}"), Instance.clone())); }
-			for Capability in &Row.Capabilities { Out.Owns.push(super::super::Graph::Edge::New(Process.clone(), format!("Capability/{Capability}"), Capability.clone())); }
-		}
-		Out
-	}
-	/// Converts one Hosted supervisor ChildSpecification into a typed Process row.
-	pub fn From_Child_Specification(ID:&str, Specification:&Hosted::Platform::Process::Supervisor::ChildSpecification, Owner:&str) -> super::ProcessRow::Struct {
-		super::ProcessRow::Struct {
-			ID:ID.to_string(), Name:Specification.Name.clone(), Kind:String::from("External"), Platform:String::new(), Profile:String::new(), Owner:Owner.to_string(), Lifecycle:String::from("Declared"),
-			Supported_Schemas:Vec::new(), Instances:vec![Specification.Command.Program.display().to_string()], Capabilities:Vec::new(), Coverage:String::from("Supported"), Support_Score:100, Status:String::from("Declared"), Verification:String::from("Static"), Provenance:String::from("Hosted::Platform::Process::Supervisor::ChildSpecification"), Weight:1,
-		}
-	}
-	/// Maps one Hosted::ProcessKind classification into a typed Process row (derived from the existing classifier, no hand process table).
-	pub fn From_Process_Kind(Process_Kind:&str, Name:&str, Owner:&str) -> super::ProcessRow::Struct {
-		let Kind = match Process_Kind { "RPC" => "ExtensionHost", "Child" => "External", "Worker" => "Utility", "MessagePort" => "Shared", "CDP" | "Renderer" => "Renderer", _ => "Main" };
-		super::ProcessRow::Struct {
-			ID:format!("process/{}", Name.to_lowercase()), Name:Name.to_string(), Kind:Kind.to_string(), Platform:String::new(), Profile:String::new(), Owner:Owner.to_string(), Lifecycle:String::from("Declared"),
-			Supported_Schemas:Vec::new(), Instances:Vec::new(), Capabilities:Vec::new(), Coverage:String::from("Supported"), Support_Score:100, Status:String::from("Declared"), Verification:String::from("Static"), Provenance:String::from("Hosted::ProcessKind"), Weight:1,
-		}
-	}
-	/// Coverage gate: validates rows, unique ids, coverage vocabulary and score bounds.
-	pub fn Coverage_Gate(Rows:&[super::ProcessRow::Struct], Known_Schemas:&[&str]) -> Result<(), String> {
-		let mut Seen:std::collections::BTreeSet<&str> = std::collections::BTreeSet::new();
-		for Row in Rows {
-			super::ProcessSchema::Validate(Row)?;
-			if !Seen.insert(Row.ID.as_str()) { return Err(format!("process-coverage: duplicate process `{}`", Row.ID)); }
-			if !matches!(Row.Coverage.as_str(), "Supported" | "Partial" | "Disabled" | "Unsupported") { return Err(format!("process-coverage `{}`: unknown coverage `{}`", Row.ID, Row.Coverage)); }
-			if Row.Support_Score > 100 { return Err(format!("process-coverage `{}`: support score {} exceeds 100", Row.ID, Row.Support_Score)); }
-			if Row.Coverage == "Supported" && Row.Support_Score == 0 { return Err(format!("process-coverage `{}`: Supported needs positive score", Row.ID)); }
-			if Row.Coverage == "Disabled" && Row.Status != "Disabled" { return Err(format!("process-coverage `{}`: Disabled coverage needs Disabled status", Row.ID)); }
-			for Schema in &Row.Supported_Schemas { if Schema.trim().is_empty() { return Err(format!("process-coverage `{}`: empty supported schema", Row.ID)); } if !Known_Schemas.is_empty() && !Known_Schemas.contains(&Schema.as_str()) { return Err(format!("process-coverage `{}`: unknown supported schema `{Schema}`", Row.ID)); } }
-		}
-		Ok(())
-	}
-	/// Aggregates row counts by capability label.
-	pub fn Aggregate_By_Capability(Rows:&[super::ProcessRow::Struct]) -> std::collections::BTreeMap<String, usize> {
-		let mut Out = std::collections::BTreeMap::new();
-		for Row in Rows { for Capability in &Row.Capabilities { *Out.entry(Capability.clone()).or_insert(0) += 1; } }
-		Out
+/// The typed Knowledge row: Knowledge is itself a Schema (rows are Instance<KnowledgeSchema>).
+pub mod KnowledgeRow {
+	/// One typed knowledge-catalog row: metadata/measurement of one Knowledge shard; storage stays with Store::Derived/redb/Hosted owners.
+	#[derive(Debug, Clone, PartialEq, Eq, Default, serde::Serialize, serde::Deserialize)]
+	pub struct Struct {
+		/// Stable knowledge identity.
+		pub ID:String,
+		/// Schema name the shard holds.
+		pub Schema_Name:String,
+		/// Schema/version label.
+		pub Version:String,
+		/// Build profile label.
+		pub Profile:String,
+		/// Shard label.
+		pub Shard:String,
+		/// Provenance label.
+		pub Provenance:String,
+		/// Measurement label/summary.
+		pub Measurement:String,
+		/// Number of known instances in the shard.
+		pub Instances_Count:u32,
+		/// Coverage label.
+		pub Coverage:String,
+		/// Portable weight.
+		pub Weight:u32,
 	}
 }
-/// Process pipeline schema referencing typed input/output Buffers and supported schemas.
-pub mod ProcessPipeline {
-	/// One pipeline stage: a process with typed input and output buffer names.
+/// The Knowledge schema: Knowledge collections are rows/views over the single Schema + Instance<S> primitive.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub struct KnowledgeSchema;
+impl super::Graph::Kind for KnowledgeSchema { type Row = KnowledgeRow::Struct; const Kind:super::Graph::NodeKind::Enum = super::Graph::NodeKind::Enum::Measurement; }
+impl Schema for KnowledgeSchema { type Policy = Policy::Struct; type Provenance = Provenance::Struct; const Name:&'static str = "Knowledge"; fn Columns() -> &'static [&'static str] { &["ID", "Schema_Name", "Version", "Profile", "Shard", "Provenance", "Measurement", "Instances_Count", "Coverage", "Weight"] } fn Validate(Row:&Self::Row) -> Result<(), String> { if Row.ID.trim().is_empty() || Row.Schema_Name.trim().is_empty() { return Err(format!("knowledge `{}`: id and schema name must be non-empty", Row.ID)); } if Row.Weight == 0 { return Err(format!("knowledge `{}`: weight must be positive", Row.ID)); } Ok(()) } }
+/// Knowledge instance aliases: KnowledgeInstance / KnowledgeDescriptor = Instance<KnowledgeSchema>.
+pub type KnowledgeInstance = Instance<KnowledgeSchema>;
+pub type KnowledgeDescriptor = Instance<KnowledgeSchema>;
+
+/// The typed Composition row: a compound/view over Schema + Instance<S> is itself a Schema row.
+pub mod CompositionRow {
+	/// One typed composition row.
 	#[derive(Debug, Clone, PartialEq, Eq, Default, serde::Serialize, serde::Deserialize)]
-	pub struct Stage {
-		/// Process name that executes the stage.
-		pub Process:String,
-		/// Input buffer/schema name.
-		pub Input_Buffer:String,
-		/// Output buffer/schema name.
-		pub Output_Buffer:String,
-	}
-	/// One typed process pipeline.
-	#[derive(Debug, Clone, PartialEq, Eq, Default, serde::Serialize, serde::Deserialize)]
-	pub struct Pipeline {
-		/// Stable pipeline identity.
-		pub ID:String,
-		/// Ordered stages.
-		pub Stages:Vec<Stage>,
-		/// Input schema name.
-		pub Input_Schema:String,
-		/// Output schema name.
-		pub Output_Schema:String,
-	}
-	/// Validates stage chaining (stage N output buffer equals stage N+1 input buffer).
-	pub fn Validate(Pipeline:&Pipeline) -> Result<(), String> {
-		if Pipeline.ID.trim().is_empty() { return Err(String::from("process pipeline: id must not be empty")); }
-		if Pipeline.Stages.is_empty() { return Err(format!("process pipeline `{}`: needs at least one stage", Pipeline.ID)); }
-		for (Position, Stage) in Pipeline.Stages.iter().enumerate() {
-			if Stage.Process.trim().is_empty() || Stage.Input_Buffer.trim().is_empty() || Stage.Output_Buffer.trim().is_empty() { return Err(format!("process pipeline `{}`: stage {Position} needs process and input/output buffers", Pipeline.ID)); }
-			if let Some(Next) = Pipeline.Stages.get(Position + 1) { if Next.Input_Buffer != Stage.Output_Buffer { return Err(format!("process pipeline `{}`: stage {Position} output `{}` does not feed next input `{}`", Pipeline.ID, Stage.Output_Buffer, Next.Input_Buffer)); } }
-		}
-		if Pipeline.Stages[0].Input_Buffer != Pipeline.Input_Schema { return Err(format!("process pipeline `{}`: first stage input does not match input schema", Pipeline.ID)); }
-		if Pipeline.Stages[Pipeline.Stages.len() - 1].Output_Buffer != Pipeline.Output_Schema { return Err(format!("process pipeline `{}`: last stage output does not match output schema", Pipeline.ID)); }
-		Ok(())
-	}
+	pub struct Struct { pub ID:String, pub Name:String, pub Members:Vec<String>, pub Schemas:Vec<String>, pub Shard:String, pub Version:String, pub Profile:String, pub Provenance:String, pub Measurement:String, pub Coverage:String, pub Weight:u32 }
+}
+/// The Composition schema (distinct from build-time Substrate::Compositional; no second primitive/store/registry).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub struct CompositionSchema;
+impl super::Graph::Kind for CompositionSchema { type Row = CompositionRow::Struct; const Kind:super::Graph::NodeKind::Enum = super::Graph::NodeKind::Enum::Measurement; }
+impl Schema for CompositionSchema { type Policy = Policy::Struct; type Provenance = Provenance::Struct; const Name:&'static str = "Composition"; fn Columns() -> &'static [&'static str] { &["ID", "Name", "Members", "Schemas", "Shard", "Version", "Profile", "Provenance", "Measurement", "Coverage", "Weight"] } fn Validate(Row:&Self::Row) -> Result<(), String> { if Row.ID.trim().is_empty() || Row.Name.trim().is_empty() { return Err(format!("composition `{}`: id and name must be non-empty", Row.ID)); } if Row.Weight == 0 { return Err(format!("composition `{}`: weight must be positive", Row.ID)); } Ok(()) } }
+/// Composition instance aliases: CompositionInstance / CompositionDescriptor / CompositeInstance = Instance<CompositionSchema>.
+pub type CompositionInstance = Instance<CompositionSchema>;
+pub type CompositionDescriptor = Instance<CompositionSchema>;
+pub type CompositeInstance = Instance<CompositionSchema>;
+/// Compound view aliases: Composition<S, B> = Composite<S, B> = Catalog<S, B> (union of Knowledge shards).
+pub type Composition<S:Schema, B:BufferBacking<S> = VecBacking> = Catalog<S, B>;
+pub type Composite<S:Schema, B:BufferBacking<S> = VecBacking> = Catalog<S, B>;
+
+/// Composition operations over SchemaList/AnySchema (Compose/Join/Union/Merge/Shard/View/Project/Validate/Measure); views over Schema + Instance<S>.
+pub mod CompositionView {
+	/// One typed composition view.
+	#[derive(Debug, Clone, PartialEq, Eq, Default)]
+	pub struct Struct { pub ID:String, pub Name:String, pub Schemas:Vec<super::AnySchema>, pub Members:Vec<String>, pub Shard:String, pub Version:String, pub Profile:String, pub Provenance:String }
+	/// Creates an empty composition view.
+	pub fn New(ID:&str, Name:&str) -> Struct { Struct { ID:ID.to_string(), Name:Name.to_string(), Schemas:Vec::new(), Members:Vec::new(), Shard:String::from("Default"), Version:String::from("1"), Profile:String::from("All"), Provenance:String::new() } }
+	/// Creates a composition from a typed schema list.
+	pub fn From_Schema_List<L:super::SchemaList>(ID:&str, Name:&str) -> Struct { let mut Out = New(ID, Name); Out.Schemas = L::Names().into_iter().map(|Name| match Name { "SurfaceDescriptor" => super::AnySchema::Surface, "TypeShape" => super::AnySchema::TypeShape, "Gap" => super::AnySchema::Gap, "Process" => super::AnySchema::Process, "Relation" => super::AnySchema::Relation, "Handler" => super::AnySchema::Handler, "Effect" => super::AnySchema::Effect, "Provider" => super::AnySchema::Provider, "State" => super::AnySchema::State, "ObjectHandle" => super::AnySchema::ObjectHandle, "Command" => super::AnySchema::Command, "WebviewMessage" => super::AnySchema::WebviewMessage, "ExternalProtocol" => super::AnySchema::ExternalProtocol, "Derivation" => super::AnySchema::Derivation, _ => super::AnySchema::Local }).collect(); Out }
+	/// Composes two views into one.
+	pub fn Compose(Left:&Struct, Right:&Struct) -> Struct { let mut Out = Left.clone(); Out.Name = format!("{}+{}", Left.Name, Right.Name); Join(&mut Out, Right); Out }
+	/// Joins another view into this one (members/schemas deduplicated).
+	pub fn Join(Target:&mut Struct, Other:&Struct) { for Schema in &Other.Schemas { if !Target.Schemas.contains(Schema) { Target.Schemas.push(*Schema); } } for Member in &Other.Members { if !Target.Members.contains(Member) { Target.Members.push(Member.clone()); } } }
+	/// Unions two views into a new view.
+	pub fn Union(Left:&Struct, Right:&Struct) -> Struct { let mut Out = Left.clone(); Out.Name = format!("union({},{})", Left.Name, Right.Name); Join(&mut Out, Right); Out }
+	/// Merges another view into this one.
+	pub fn Merge(Target:&mut Struct, Other:&Struct) { Join(Target, Other); }
+	/// Labels the view as one shard.
+	pub fn Shard(Target:&mut Struct, Shard:&str) { Target.Shard = Shard.to_string(); }
+	/// Views the composition as a CompositionRow::Struct.
+	pub fn View(Target:&Struct) -> super::CompositionRow::Struct { super::CompositionRow::Struct { ID:Target.ID.clone(), Name:Target.Name.clone(), Members:Target.Members.clone(), Schemas:Target.Schemas.iter().map(|Each| Each.As_Str().to_string()).collect(), Shard:Target.Shard.clone(), Version:Target.Version.clone(), Profile:Target.Profile.clone(), Provenance:Target.Provenance.clone(), Measurement:format!("members={} schemas={}", Target.Members.len(), Target.Schemas.len()), Coverage:String::from("Supported"), Weight:1 } }
+	/// Projects the member ids.
+	pub fn Project(Target:&Struct) -> Vec<String> { Target.Members.clone() }
+	/// Validates the composition identity and non-empty members.
+	pub fn Validate(Target:&Struct) -> Result<(), String> { if Target.ID.trim().is_empty() || Target.Name.trim().is_empty() { return Err(String::from("composition: id and name must be non-empty")); } if Target.Members.is_empty() && Target.Schemas.is_empty() { return Err(format!("composition `{}`: needs at least one member or schema", Target.ID)); } Ok(()) }
+	/// Measures the composition.
+	pub fn Measure(Target:&Struct) -> String { format!("composition {} members={} schemas={} shard={} version={} profile={}", Target.ID, Target.Members.len(), Target.Schemas.len(), Target.Shard, Target.Version, Target.Profile) }
 }

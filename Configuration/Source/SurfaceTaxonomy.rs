@@ -13,6 +13,20 @@
 //! Verify/Measure/Project), one gate; schemas/rows/ALL/COUNT/visitors are
 //! generated from VS Code facts.
 //!
+//! ## Composition naming (user decision, reconciled to core)
+//!
+//! The compound/view layer over Schema/Instance<S> is named Composition (or
+//! Composite) and is now core-owned: CompositionSchema/CompositionRow/
+//! CompositionInstance/CompositionDescriptor/CompositeInstance = Instance<
+//! CompositionSchema>; Composition<S, B = VecBacking> = Composite<S, B> =
+//! Catalog<S, B> (union of Knowledge shards); CompositionView exposes New/
+//! From_Schema_List/Compose/Join/Union/Merge/Shard/View/Project/Validate/
+//! Measure over SchemaList/AnySchema; KnowledgeSchema/KnowledgeInstance/
+//! KnowledgeDescriptor model the encompassing Knowledge owner. All are views/
+//! compositions over the single Schema + Instance<S> primitive, not a second
+//! primitive, and distinct from the build-time Compositional owner
+//! (Substrate/Compositional).
+//!
 //! ## Decision (type graph)
 //!
 //! The universal typed contract/relation graph primitive is
@@ -111,9 +125,26 @@ pub use Graph::{
 	ContractEdge,
 	DescriptorTransform,
 	Gate,
+	AnySchema,
+	Buffer,
+	BufferBacking,
+	Catalog,
+	Composite,
+	CompositeInstance,
+	Composition,
+	CompositionDescriptor,
+	CompositionInstance,
+	CompositionRow,
+	CompositionSchema,
+	CompositionView,
 	GateRow,
+	Knowledge,
+	KnowledgeDescriptor,
+	KnowledgeInstance,
+	KnowledgeSchema,
 	Graph as TypedGraphAlias,
 	Instance,
+	SchemaList,
 	GraphEvaluation,
 	MeasurementRow,
 	PolicyRow,
@@ -159,3 +190,56 @@ pub use TypeShape::{
 	URIType,
 	BytesType,
 };
+
+/// Compatibility re-exports and Notice aliases of the single core Notice
+/// primitive: Notice<Subject: Kind, Body, Authority, Rule, Origin, Measure,
+/// Context, Link, Ability, View, Store, Layout, Wire, Shape> is the one generic
+/// struct; every concrete taxonomy type is a Notice alias or a typed supporting
+/// view over it (no parallel primitive).
+pub use crate::Notice::{
+	Kind as NoticeKindTrait,
+	Notice,
+	NoticeAuthority,
+	NoticeBody,
+	NoticeId,
+	NoticeKey,
+	NoticeKind,
+	NoticeLink,
+	NoticeMeasure,
+	NoticeOrigin,
+	NoticePattern,
+	NoticePolicy,
+	NoticeRow,
+	NoticeShape,
+	NoticeState,
+	NoticeSubject,
+	SurfaceDescriptor as NoticeSurfaceDescriptor,
+	TypeShape as NoticeTypeShape,
+};
+
+/// Notice alias: the typed shape catalog (all known TypeShape/shape facts).
+pub type NoticeCatalog = Fact::ShapeCatalog;
+
+/// Compatibility alias: TypeShapeCatalog is the Notice catalog of shape facts.
+pub type TypeShapeCatalog = Fact::ShapeCatalog;
+
+/// Notice alias: one typed shape fact row.
+pub type NoticeFact = Fact::ShapeFact;
+
+/// Notice alias: one shape-to-Notice mapping row.
+pub type NoticeMapping = Fact::ShapeMapping;
+
+/// Notice alias: the closed heterogeneous typed graph container.
+pub type NoticeTypedGraph = Graph::TypedGraph;
+
+/// Notice alias: the generic taxonomy gate over typed graph nodes.
+pub type NoticeGate = Graph::TaxonomyGate;
+
+/// Notice alias: one normalized TypeScript type reference.
+pub type NoticeTypeRef = TypeShape::TypeRef;
+
+/// Notice alias: one normalized TypeScript declaration shape.
+pub type NoticeTypeShapeRow = TypeShape::TypeShape;
+
+/// Notice alias: one normalized callable signature.
+pub type NoticeTypeSignature = TypeShape::TypeSignature;

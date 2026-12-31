@@ -560,6 +560,9 @@ pub struct TypeSignature {
 	pub Text:String,
 }
 
+/// Canonical core row alias for the taxonomy TypeShape row name.
+pub type TypeShapeStruct = super::super::Surface::Schema::TypeShapeStruct;
+
 /// One normalized declared shape.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct TypeShape {
@@ -898,425 +901,260 @@ pub mod Parse {
 	pub fn Declaration(Name:&str, Declaration:super::DeclarationKind::Enum, Text:&str) -> super::TypeShape {
 		let Trimmed = Text.trim();
 
-		let Signature = Signature(Trimmed);
-
-		let Overloads = Parse_Overloads(Trimmed);
-
-		let Event = Trimmed.contains("Event<") || Declaration == super::DeclarationKind::Enum::Event;
-
-		let Generic = Trimmed.contains('<');
-
 		let mut Out = super::TypeShape {
-			Name:Name.to_string(),
+			Name: Name.to_string(),
 			Declaration,
-			Signature,
-			Overloads:Overloads.clone(),
-			Event,
-			Generic,
+			Signature: super::TypeSignature { Text: Trimmed.to_string(), ..super::TypeSignature::default() },
 			..super::TypeShape::default()
 		};
 
-		Out.Signature.Overloads = Overloads;
+		let Lines:Vec<&str> = Trimmed.lines().map(|Each| Each.trim()).filter(|Each| !Each.is_empty()).collect();
 
-		Out
-	}
-
-	fn Parse_Overloads(Text:&str) -> Vec<super::Overload> {
-		let mut Out:Vec<super::Overload> = Vec::new();
-
-		for Line in Text.lines() {
-			let Line = Line.trim();
-
-			if !Line.contains('(') || Line.starts_with("//") {
-				continue;
-			}
-
-			let Parsed = Signature(Line);
-
-			if Parsed.Parameters.is_empty() && Parsed.Return.Kind == super::TypeKind::Enum::Primitive && Parsed.Return.Name == "void" && !Line.contains(':') {
-				continue;
-			}
-
-			Out.push(super::Overload {
-				TypeParameters:Parsed.TypeParameters,
-				Parameters:Parsed.Parameters,
-				Return:Parsed.Return,
-			});
-		}
-
-		Out
-	}
-
-	fn Parse_Params(Text:&str) -> Vec<super::TypeParameter> {
-		let mut Out:Vec<super::TypeParameter> = Vec::new();
-
-		for Part in Split_Top(Text, ',') {
-			let Part = Part.trim();
-
-			if Part.is_empty() {
-				continue;
-			}
-
-			let (Left, Type_Text) = match Find_Top_Char(Part, ':') {
-				Some(Index) => (Part[..Index].trim().to_string(), Part[Index + 1..].trim().to_string()),
-
-				None => (Part.to_string(), String::new()),
-			};
-
-			let Rest = Left.starts_with("...") || Part.starts_with("...");
-
-			let Optional = Left.ends_with('?') || Type_Text.ends_with('?');
-
-			let Name = Left
-				.trim_start_matches("...")
-				.trim_start_matches("readonly ")
-				.trim_end_matches('?')
-				.trim()
-				.to_string();
-
-			let Type = match Type_Text.is_empty() {
-				true => super::TypeRef::default(),
-
-				false => Type_Ref(&Type_Text),
-			};
-
-			Out.push(super::TypeParameter { Name, Type, Optional, Rest, ..super::TypeParameter::default() });
-		}
-
-		Out
-	}
-
-	fn Parse_Type_Parameter(Text:&str) -> super::TypeParameter {
-		let Part = Text.trim();
-
-		let (Head, Default) = match Part.find('=') {
-			Some(Index) => (Part[..Index].trim(), Part[Index + 1..].trim().to_string()),
-
-			None => (Part, String::new()),
-		};
-
-		let (Name, Constraint) = match Head.find("extends") {
-			Some(Index) => (Head[..Index].trim().to_string(), Head[Index + 7..].trim().to_string()),
-
-			None => (Head.to_string(), String::new()),
-		};
-
-		let Type = match Constraint.is_empty() {
-			true => super::TypeRef::default(),
-
-			false => Type_Ref(&Constraint),
-		};
-
-		super::TypeParameter { Name, Type, Optional:false, Rest:false, Default, Constraint }
-	}
-
-	fn Parse_Members(Text:&str) -> Vec<super::TypeMember> {
-		let mut Out:Vec<super::TypeMember> = Vec::new();
-
-		for Part in Split_Members(Text) {
-			let Part = Part.trim();
-
-			if Part.is_empty() {
-				continue;
-			}
-
-			let (Left, Type_Text) = match Find_Top_Char(Part, ':') {
-				Some(Index) => (Part[..Index].trim().to_string(), Part[Index + 1..].trim().to_string()),
-
-				None => (Part.to_string(), String::new()),
-			};
-
-			let Readonly = Left.starts_with("readonly ");
-
-			let Optional = Left.ends_with('?');
-
-			let Name = Left
-				.trim_start_matches("readonly ")
-				.trim_end_matches('?')
-				.trim()
-				.to_string();
-
-			let Type = match Type_Text.is_empty() {
-				true => super::TypeRef::default(),
-
-				false => Type_Ref(&Type_Text),
-			};
-
-			Out.push(super::TypeMember {
-				Name,
-				Kind:match Part.contains('(') {
-					true => super::MemberKind::Enum::Method,
-
-					false => super::MemberKind::Enum::Property,
-				},
-				Type,
-				Optionality:match (Readonly, Optional) {
-					(true, true) => super::Optionality::Enum::ReadonlyOptional,
-
-					(true, false) => super::Optionality::Enum::Readonly,
-
-					(false, true) => super::Optionality::Enum::Optional,
-
-					(false, false) => super::Optionality::Enum::Required,
-				},
-			});
-		}
-
-		Out
-	}
-
-	fn Split_Members(Text:&str) -> Vec<String> {
-		let mut Out:Vec<String> = Vec::new();
-
-		let mut Current = String::new();
-
-		let mut Depth = 0i32;
-
-		for Character in Text.chars() {
-			match Character {
-				'<' | '(' | '[' | '{' => {
-					Depth += 1;
-
-					Current.push(Character);
-				},
-
-				'>' | ')' | ']' | '}' => {
-					Depth -= 1;
-
-					Current.push(Character);
-				},
-
-				';' | ',' | '\n' if Depth == 0 => {
-					Out.push(Current.clone());
-
-					Current.clear();
-				},
-
-				_ => Current.push(Character),
-			}
-		}
-
-		if !Current.trim().is_empty() {
-			Out.push(Current);
-		}
-
-		Out
-	}
-
-	fn Split_Top(Text:&str, Separator:char) -> Vec<String> {
-		let mut Out:Vec<String> = Vec::new();
-
-		let mut Current = String::new();
-
-		let mut Depth = 0i32;
-
-		let mut Quote = '\0';
-
-		for Character in Text.chars() {
-			if Quote != '\0' {
-				Current.push(Character);
-
-				if Character == Quote {
-					Quote = '\0';
+		if Lines.len() > 1 {
+			Out.Overloads = Lines.iter().map(|Each| {
+				let Sig = Signature(Each);
+				super::Overload {
+					TypeParameters: Sig.TypeParameters,
+					Parameters: Sig.Parameters,
+					Return: Sig.Return,
 				}
-
-				continue;
-			}
-
-			if Character == '\'' || Character == '"' {
-				Quote = Character;
-
-				Current.push(Character);
-
-				continue;
-			}
-
-			match Character {
-				'<' | '(' | '[' | '{' => {
-					Depth += 1;
-
-					Current.push(Character);
-				},
-
-				'>' | ')' | ']' | '}' => {
-					Depth -= 1;
-
-					Current.push(Character);
-				},
-
-				_ if Character == Separator && Depth == 0 => {
-					Out.push(Current.trim().to_string());
-
-					Current.clear();
-				},
-
-				_ => Current.push(Character),
-			}
+			}).collect();
+			return Out;
 		}
 
-		Out.push(Current.trim().to_string());
+		if Declaration == super::DeclarationKind::Enum::Function {
+			Out.Signature = Signature(Trimmed);
+			return Out;
+		}
+
+		if let Some(Open) = Find_Top(Trimmed, '{') {
+			if let Some(Close) = Matching(Trimmed, Open, '{', '}') {
+				let Inside = &Trimmed[Open + 1..Close];
+				Out.Members = Parse_Members(Inside);
+			}
+		}
 
 		Out
 	}
 
-	fn Split_Arrow(Text:&str) -> Option<(String, String)> {
-		let Index = Find_Top_Text(Text, "=>")?;
-
-		Some((Text[..Index].trim().to_string(), Text[Index + 2..].trim().to_string()))
+	fn Is_Literal(Text:&str) -> bool {
+		if Text.len() >= 2 && ((Text.starts_with('"') && Text.ends_with('"')) || (Text.starts_with('\'') && Text.ends_with('\'')) || (Text.starts_with('`') && Text.ends_with('`'))) {
+			return true;
+		}
+		!Text.is_empty() && (Text.parse::<f64>().is_ok() || Text.starts_with('-') && Text[1..].parse::<f64>().is_ok())
 	}
 
-	fn Split_Generic(Text:&str) -> Option<(String, Vec<String>)> {
-		let Start = Find_Top(Text, '<')?;
-
-		if !Text.ends_with('>') {
-			return None;
-		}
-
-		let Name = Text[..Start].trim().to_string();
-
-		if Name.is_empty() {
-			return None;
-		}
-
-		let Inside = &Text[Start + 1..Text.len() - 1];
-
-		let Arguments = Split_Top(Inside, ',').into_iter().filter(|Each| !Each.is_empty()).collect();
-
-		Some((Name, Arguments))
+	fn Is_Type_Parameter(Text:&str) -> bool {
+		Text.len() <= 2 && Text.chars().next().map(|Each| Each.is_ascii_uppercase()).unwrap_or(false) && Text.chars().all(|Each| Each.is_ascii_alphanumeric())
 	}
 
 	fn Find_Top(Text:&str, Target:char) -> Option<usize> {
 		let mut Depth = 0i32;
-
-		let mut Quote = '\0';
-
-		for (Index, Character) in Text.char_indices() {
-			if Quote != '\0' {
-				if Character == Quote {
-					Quote = '\0';
-				}
-
+		let mut Quote:Option<char> = None;
+		let mut Escaped = false;
+		for (Index, Each) in Text.char_indices() {
+			if let Some(Q) = Quote {
+				if Escaped { Escaped = false; continue; }
+				if Each == '\\' { Escaped = true; continue; }
+				if Each == Q { Quote = None; }
 				continue;
 			}
-
-			if Character == '\'' || Character == '"' {
-				Quote = Character;
-
-				continue;
-			}
-
-			if Character == Target && Depth == 0 {
-				return Some(Index);
-			}
-
-			match Character {
-				'<' | '(' | '[' | '{' => Depth += 1,
-
-				'>' | ')' | ']' | '}' => Depth -= 1,
-
+			if Each == '"' || Each == '\'' || Each == '`' { Quote = Some(Each); continue; }
+			if Each == Target && Depth == 0 { return Some(Index); }
+			match Each {
+				'(' | '[' | '{' | '<' => Depth += 1,
+				')' | ']' | '}' | '>' => Depth -= 1,
 				_ => {},
 			}
 		}
-
-		None
-	}
-
-	fn Find_Top_Char(Text:&str, Target:char) -> Option<usize> {
-		let mut Depth = 0i32;
-
-		let mut Quote = '\0';
-
-		for (Index, Character) in Text.char_indices() {
-			if Quote != '\0' {
-				if Character == Quote {
-					Quote = '\0';
-				}
-
-				continue;
-			}
-
-			if Character == '\'' || Character == '"' {
-				Quote = Character;
-
-				continue;
-			}
-
-			if Character == Target && Depth == 0 {
-				return Some(Index);
-			}
-
-			match Character {
-				'<' | '(' | '[' | '{' => Depth += 1,
-
-				'>' | ')' | ']' | '}' => Depth -= 1,
-
-				_ => {},
-			}
-		}
-
-		None
-	}
-
-	fn Find_Top_Text(Text:&str, Target:&str) -> Option<usize> {
-		let Bytes = Text.as_bytes();
-
-		let Target_Bytes = Target.as_bytes();
-
-		let mut Depth = 0i32;
-
-		let mut Index = 0usize;
-
-		while Index + Target_Bytes.len() <= Bytes.len() {
-			let Character = Bytes[Index] as char;
-
-			match Character {
-				'<' | '(' | '[' | '{' => Depth += 1,
-
-				'>' | ')' | ']' | '}' => Depth -= 1,
-
-				_ => {},
-			}
-
-			if Depth == 0 && &Bytes[Index..Index + Target_Bytes.len()] == Target_Bytes {
-				return Some(Index);
-			}
-
-			Index += 1;
-		}
-
 		None
 	}
 
 	fn Matching(Text:&str, Open:usize, Open_Char:char, Close_Char:char) -> Option<usize> {
 		let mut Depth = 0i32;
-
-		for (Index, Character) in Text.char_indices().skip_while(|(Index, _)| *Index < Open) {
-			if Character == Open_Char {
-				Depth += 1;
-			} else if Character == Close_Char {
-				Depth -= 1;
-
-				if Depth == 0 {
-					return Some(Index);
-				}
+		let mut Quote:Option<char> = None;
+		let mut Escaped = false;
+		for (Index, Each) in Text.char_indices() {
+			if Index < Open { continue; }
+			if let Some(Q) = Quote {
+				if Escaped { Escaped = false; continue; }
+				if Each == '\\' { Escaped = true; continue; }
+				if Each == Q { Quote = None; }
+				continue;
 			}
+			if Each == '"' || Each == '\'' || Each == '`' { Quote = Some(Each); continue; }
+			if Each == Open_Char { Depth += 1; }
+			if Each == Close_Char { Depth -= 1; if Depth == 0 { return Some(Index); } }
 		}
-
 		None
 	}
 
-	fn Is_Literal(Text:&str) -> bool {
-		if Text.len() >= 2
-			&& ((Text.starts_with('"') && Text.ends_with('"'))
-				|| (Text.starts_with('\'') && Text.ends_with('\'')))
-		{
-			return true;
+	fn Split_Arrow(Text:&str) -> Option<(String, String)> {
+		let Bytes = Text.as_bytes();
+		let mut Depth = 0i32;
+		let mut Quote:Option<u8> = None;
+		let mut Escaped = false;
+		let mut Index = 0usize;
+		while Index + 1 < Bytes.len() {
+			let Byte = Bytes[Index];
+			if let Some(Q) = Quote {
+				if Escaped { Escaped = false; Index += 1; continue; }
+				if Byte == b'\\' { Escaped = true; Index += 1; continue; }
+				if Byte == Q { Quote = None; }
+				Index += 1; continue;
+			}
+			if Byte == b'"' || Byte == b'\'' || Byte == b'`' { Quote = Some(Byte); Index += 1; continue; }
+			match Byte {
+				b'(' | b'[' | b'{' | b'<' => Depth += 1,
+				b')' | b']' | b'}' | b'>' => Depth -= 1,
+				_ => {},
+			}
+			if Depth == 0 && Byte == b'=' && Bytes[Index + 1] == b'>' {
+				return Some((Text[..Index].trim().to_string(), Text[Index + 2..].trim().to_string()));
+			}
+			Index += 1;
 		}
-
-		Text.parse::<f64>().is_ok()
+		None
 	}
 
-	fn Is_Type_Parameter(Text:&str) -> bool {
-		Text.len() == 1 && Text.chars().next().map(|Each| Each.is_ascii_uppercase()).unwrap_or(false)
+	fn Split_Top(Text:&str, Separator:char) -> Vec<String> {
+		let mut Out:Vec<String> = Vec::new();
+		let mut Start = 0usize;
+		let mut Depth = 0i32;
+		let mut Quote:Option<char> = None;
+		let mut Escaped = false;
+		for (Index, Each) in Text.char_indices() {
+			if let Some(Q) = Quote {
+				if Escaped { Escaped = false; continue; }
+				if Each == '\\' { Escaped = true; continue; }
+				if Each == Q { Quote = None; }
+				continue;
+			}
+			if Each == '"' || Each == '\'' || Each == '`' { Quote = Some(Each); continue; }
+			match Each {
+				'(' | '[' | '{' | '<' => Depth += 1,
+				')' | ']' | '}' | '>' => Depth -= 1,
+				_ => {},
+			}
+			if Depth == 0 && Each == Separator {
+				Out.push(Text[Start..Index].trim().to_string());
+				Start = Index + Each.len_utf8();
+			}
+		}
+		Out.push(Text[Start..].trim().to_string());
+		Out
 	}
+
+	fn Split_Generic(Text:&str) -> Option<(String, Vec<String>)> {
+		if !Text.ends_with('>') { return None; }
+		let mut Depth = 0i32;
+		let mut Open:Option<usize> = None;
+		let mut Quote:Option<char> = None;
+		let mut Escaped = false;
+		for (Index, Each) in Text.char_indices() {
+			if let Some(Q) = Quote {
+				if Escaped { Escaped = false; continue; }
+				if Each == '\\' { Escaped = true; continue; }
+				if Each == Q { Quote = None; }
+				continue;
+			}
+			if Each == '"' || Each == '\'' || Each == '`' { Quote = Some(Each); continue; }
+			if Each == '<' { if Depth == 0 { Open = Some(Index); } Depth += 1; }
+			if Each == '>' { Depth -= 1; }
+		}
+		let Start = Open?;
+		if Depth != 0 { return None; }
+		let Name = Text[..Start].trim().to_string();
+		let Inside = &Text[Start + 1..Text.len() - 1];
+		Some((Name, Split_Top(Inside, ',')))
+	}
+
+	fn Parse_Params(Text:&str) -> Vec<super::TypeParameter> {
+		let mut Out = Vec::new();
+		for Raw in Split_Top(Text, ',') {
+			let Trimmed = Raw.trim();
+			if Trimmed.is_empty() { continue; }
+			let mut Rest = false;
+			let mut Work = Trimmed;
+			if let Some(Inner) = Work.strip_prefix("...") { Rest = true; Work = Inner.trim(); }
+			let (Left, Type_Text, Default) = match Find_Top(Work, ':') {
+				Some(Index) => {
+					let Left = Work[..Index].trim();
+					let Right = Work[Index + 1..].trim();
+					let (Type_Text, Default) = match Find_Top(Right, '=') {
+						Some(Eq) => (Right[..Eq].trim().to_string(), Right[Eq + 1..].trim().to_string()),
+						None => (Right.to_string(), String::new()),
+					};
+					(Left.to_string(), Type_Text, Default)
+				},
+				None => (Work.to_string(), String::new(), String::new()),
+			};
+			let Optional = Left.ends_with('?');
+			let Name = Left.trim_end_matches('?').trim().to_string();
+			Out.push(super::TypeParameter {
+				Name,
+				Type: Type_Ref(&Type_Text),
+				Optional,
+				Rest,
+				Default,
+				Constraint: String::new(),
+			});
+		}
+		Out
+	}
+
+	fn Parse_Type_Parameter(Text:&str) -> super::TypeParameter {
+		let Trimmed = Text.trim();
+		let (Name, Default) = match Find_Top(Trimmed, '=') {
+			Some(Eq) => (Trimmed[..Eq].trim().to_string(), Trimmed[Eq + 1..].trim().to_string()),
+			None => (Trimmed.to_string(), String::new()),
+		};
+		let (Name, Constraint) = match Name.find(" extends ") {
+			Some(Index) => (Name[..Index].trim().to_string(), Name[Index + 9..].trim().to_string()),
+			None => (Name, String::new()),
+		};
+		super::TypeParameter {
+			Name,
+			Type: Type_Ref(&Constraint),
+			Optional: false,
+			Rest: false,
+			Default,
+			Constraint,
+		}
+	}
+
+	fn Parse_Members(Text:&str) -> Vec<super::TypeMember> {
+		let mut Out = Vec::new();
+		let Normalized = Text.replace('\n', ";");
+		for Raw in Split_Top(&Normalized, ';') {
+			let Trimmed = Raw.trim();
+			if Trimmed.is_empty() { continue; }
+			let (Work, Readonly) = match Trimmed.strip_prefix("readonly ") {
+				Some(Rest) => (Rest.trim(), true),
+				None => (Trimmed, false),
+			};
+			let (Left, Type_Text) = match Find_Top(Work, ':') {
+				Some(Index) => (Work[..Index].trim(), Work[Index + 1..].trim()),
+				None => (Work, ""),
+			};
+			let Optional = Left.ends_with('?');
+			let Name = Left.trim_end_matches('?').trim().to_string();
+			let Kind = match Left.contains('(') {
+				true => super::MemberKind::Enum::Method,
+				false => super::MemberKind::Enum::Property,
+			};
+			let Optionality = match (Readonly, Optional) {
+				(true, true) => super::Optionality::Enum::ReadonlyOptional,
+				(true, false) => super::Optionality::Enum::Readonly,
+				(false, true) => super::Optionality::Enum::Optional,
+				(false, false) => super::Optionality::Enum::Required,
+			};
+			Out.push(super::TypeMember { Name, Kind, Type: Type_Ref(Type_Text), Optionality });
+		}
+		Out
+	}
+}
+
+impl Default for DeclarationKind::Enum {
+	fn default() -> Self { DeclarationKind::Enum::Interface }
 }

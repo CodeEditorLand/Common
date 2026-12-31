@@ -326,12 +326,12 @@ fn Negative_Controls_Fail_Missing_Duplicates_And_Dangling() {
 
 	let mut Duplicate_Nodes = Graph::TypedGraph::New();
 
-	Duplicate_Nodes.Push_Node(Graph::TypedNode::Type(Graph::Cell::New(
+	Duplicate_Nodes.Push_Node(Graph::TypedNode::Type(Graph::GraphNode::New(
 		String::from("Type:Shape"),
 		TypeShape::TypeShape::default(),
 	)));
 
-	Duplicate_Nodes.Push_Node(Graph::TypedNode::Type(Graph::Cell::New(
+	Duplicate_Nodes.Push_Node(Graph::TypedNode::Type(Graph::GraphNode::New(
 		String::from("Type:Shape"),
 		TypeShape::TypeShape::default(),
 	)));
@@ -340,7 +340,7 @@ fn Negative_Controls_Fail_Missing_Duplicates_And_Dangling() {
 
 	let mut Dangling = Graph::TypedGraph::New();
 
-	Dangling.Push_Node(Graph::TypedNode::Type(Graph::Cell::New(
+	Dangling.Push_Node(Graph::TypedNode::Type(Graph::GraphNode::New(
 		String::from("Type:Shape"),
 		TypeShape::TypeShape::default(),
 	)));
@@ -361,7 +361,7 @@ fn Negative_Controls_Fail_Missing_Duplicates_And_Dangling() {
 
 #[test]
 fn Schema_Instance_And_Operation_Delegate_To_Core_Node() {
-	let Node = Graph::Cell::<Graph::TypeNode>::New(
+	let Node = Graph::GraphNode::<Graph::TypeNode>::New(
 		String::from("Type:Shape"),
 		TypeShape::TypeShape::default(),
 	);
@@ -374,7 +374,7 @@ fn Schema_Instance_And_Operation_Delegate_To_Core_Node() {
 
 	Graph::Operation::Validate::<Graph::TypeNode>(&Node).expect("node validates");
 
-	let mut Wrong = Graph::Cell::<Graph::TypeNode>::New(
+	let mut Wrong = Graph::GraphNode::<Graph::TypeNode>::New(
 		String::from("Type:Shape"),
 		TypeShape::TypeShape::default(),
 	);
@@ -404,9 +404,43 @@ fn Schema_Instance_And_Operation_Delegate_To_Core_Node() {
 
 	assert_eq!(Measured.Nodes, 1);
 
-	let _Instance:Graph::Instance<Graph::TypeNode> = Node.clone();
+	let _Instance:Graph::Instance<Graph::TypeNode> = Graph::Instance::<Graph::TypeNode>::With_Policy(
+		String::from("Type:Shape"),
+		TypeShape::TypeShape::default(),
+		super::super::Surface::Schema::Policy::Struct {
+			Reply:String::new(),
+			Effect:String::new(),
+			Guard:String::new(),
+			Scope:String::new(),
+			Capability:String::new(),
+			Tier:String::new(),
+		},
+		super::super::Surface::Schema::Provenance::Struct {
+			Generator:String::new(),
+			Upstream_Version:String::new(),
+			Upstream_Digest:String::new(),
+			Certificate:String::new(),
+		},
+	);
 
-	let _Specialization:Graph::Specialization<Graph::TypeNode> = Node.clone();
+	let _Specialization:Graph::Specialization<Graph::TypeNode> = Graph::Instance::<Graph::TypeNode>::With_Policy(
+		String::from("Type:Shape"),
+		TypeShape::TypeShape::default(),
+		super::super::Surface::Schema::Policy::Struct {
+			Reply:String::new(),
+			Effect:String::new(),
+			Guard:String::new(),
+			Scope:String::new(),
+			Capability:String::new(),
+			Tier:String::new(),
+		},
+		super::super::Surface::Schema::Provenance::Struct {
+			Generator:String::new(),
+			Upstream_Version:String::new(),
+			Upstream_Digest:String::new(),
+			Certificate:String::new(),
+		},
+	);
 }
 
 #[test]
@@ -480,4 +514,32 @@ fn Version_Overlay_Detects_Added_Removed_And_Changed() {
 		Validate::Version_Overlay(&Old, &New, &Tampered).is_err(),
 		"tampered overlay must fail"
 	);
+}
+
+#[test]
+fn Notice_Aliases_Cover_Taxonomy_Rows() {
+	let Row = Sample_Row();
+
+	let Surface = super::super::Notice::SurfaceDescriptor::From_Body(Row.ID.clone(), Row.clone());
+
+	assert!(Surface.Validate().is_ok());
+
+	assert_eq!(Surface.Project().ID, Row.ID);
+
+	assert!(Surface.Describe().contains("SurfaceDescriptor:"));
+
+	let Shape = super::super::Notice::TypeShape::From_Body(
+		String::from("TypeShape:Shape"),
+		super::super::Surface::Schema::TypeShape::Struct::default(),
+	);
+
+	assert!(Shape.Validate().is_ok());
+
+	let Catalog = super::NoticeCatalog::New();
+
+	assert!(Catalog.Is_Empty());
+
+	let _Gate:super::NoticeGate = Graph::TaxonomyGate;
+
+	let _Shape:super::NoticeTypeShapeRow = TypeShape::TypeShape::default();
 }

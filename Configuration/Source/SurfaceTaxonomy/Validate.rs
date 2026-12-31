@@ -343,7 +343,7 @@ pub fn Catalog(
 			));
 		}
 
-		if super::Mapping::Direction::From_Str(&Mapping.Direction).is_none() {
+		if super::Mapping::Direction::Enum::From_Str(&Mapping.Direction).is_none() {
 			return Err(format!(
 				"surface-taxonomy catalog: fact {} maps to direction {} outside the closed family",
 				Fact.ID(),
@@ -351,7 +351,7 @@ pub fn Catalog(
 			));
 		}
 
-		if super::Mapping::SessionScope::From_Str(&Mapping.SessionScope).is_none() {
+		if super::Mapping::SessionScope::Enum::From_Str(&Mapping.SessionScope).is_none() {
 			return Err(format!(
 				"surface-taxonomy catalog: fact {} maps to scope {} outside the closed family",
 				Fact.ID(),

@@ -639,49 +639,49 @@ pub fn Validate_Descriptor_Labels(Row:&super::super::Surface::Descriptor::Struct
 		return Err(format!("surface-taxonomy {}: pattern label is not closed", Row.ID));
 	}
 
-	if Direction::From_Str(&Row.Direction).is_none() {
+	if Direction::Enum::From_Str(&Row.Direction).is_none() {
 		return Err(format!(
 			"surface-taxonomy {}: direction {} is not in the closed Direction family",
 			Row.ID, Row.Direction
 		));
 	}
 
-	if SessionScope::From_Str(&Row.SessionScope).is_none() {
+	if SessionScope::Enum::From_Str(&Row.SessionScope).is_none() {
 		return Err(format!(
 			"surface-taxonomy {}: session scope {} is not in the closed SessionScope family",
 			Row.ID, Row.SessionScope
 		));
 	}
 
-	if ReplyPolicy::From_Str(&Row.ReplyPolicy).is_none() {
+	if ReplyPolicy::Enum::From_Str(&Row.ReplyPolicy).is_none() {
 		return Err(format!(
 			"surface-taxonomy {}: reply policy {} is not in the closed ReplyPolicy family",
 			Row.ID, Row.ReplyPolicy
 		));
 	}
 
-	if !EffectPolicy::Is_Known(&Row.EffectPolicy) {
+	if !EffectPolicy::Enum::Is_Known(&Row.EffectPolicy) {
 		return Err(format!(
 			"surface-taxonomy {}: effect policy {} is not in the closed EffectPolicy family",
 			Row.ID, Row.EffectPolicy
 		));
 	}
 
-	if !Guard::Is_Known(&Row.Guard) {
+	if !Guard::Enum::Is_Known(&Row.Guard) {
 		return Err(format!(
 			"surface-taxonomy {}: guard {} is not in the closed Guard family",
 			Row.ID, Row.Guard
 		));
 	}
 
-	if !Owner::Is_Known(&Row.Owner) {
+	if !Owner::Enum::Is_Known(&Row.Owner) {
 		return Err(format!(
 			"surface-taxonomy {}: owner {} is not a known owning plane",
 			Row.ID, Row.Owner
 		));
 	}
 
-	if !Tier::Is_Known(&Row.Tier) {
+	if !Tier::Enum::Is_Known(&Row.Tier) {
 		return Err(format!(
 			"surface-taxonomy {}: tier {} is not in the closed Tier family",
 			Row.ID, Row.Tier

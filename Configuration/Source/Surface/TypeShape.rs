@@ -381,7 +381,7 @@ impl ShapeCatalog {
 			.map(|Shape| {
 				super::Schema::Instance::New(
 					Shape.ID.clone(),
-					super::Schema::TypeShapeRow::Struct {
+					super::Schema::TypeShape::Struct {
 						ID:Shape.ID.clone(),
 						Kind:Shape.Kind.As_Str().to_string(),
 						TypeSignature:Shape.TypeSignature(),

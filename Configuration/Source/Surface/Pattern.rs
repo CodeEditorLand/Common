@@ -46,6 +46,10 @@ pub enum Enum {
 	LocalOnly,
 }
 
+impl Default for Enum {
+	fn default() -> Self { Self::RequestResponse }
+}
+
 impl Enum {
 	/// Every pattern in stable order.
 	pub const ALL:&[Enum] = &[

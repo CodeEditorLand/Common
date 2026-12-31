@@ -8,8 +8,8 @@
  * - `Origin` is the closed set of ingress origins: `extHost`, `wind`, `mountain`, `test`, `native`.
  * - `StampOrigin(Origin, Frame)` adds the reserved `Origin` sibling to a plain-object frame (wrapped request envelopes keep their `{ RequestIdentifier, Payload }` shape); non-object frames are wrapped as `{ Origin, Payload }`.
  * - `ReadOrigin(Raw)` reads only a valid stamped origin; `undefined` means an unstamped legacy frame.
- * - `ResolveOrigin(Raw, Fallback)` returns `{ Origin, Provenance, Payload, RequestIdentifier }`: a stamped origin always wins; only an unstamped frame falls back to `LegacyOriginOf`, which preserves the historical shape guesses (wrapped `RequestIdentifier`/`Payload` or bare `preserveFocus` = ext-host, otherwise `Fallback`).
- * - `MUST` keep the legacy shape guess in this one module so Sky guards branch on `Origin` and never re-implement shape sniffing.
+ * - `ResolveOrigin(Raw, Compatibility)` returns `{ Origin, Provenance, Payload, RequestIdentifier }`: a valid stamp always wins; an unstamped legacy frame takes the caller's explicit descriptor-derived compatibility origin (`Compatibility`, default `Origin.Mountain` for pre-stamp Mountain-origin relays) and never infers an origin from frame shape.
+ * - `MUST` keep origin resolution stamp-first in this one module; there is no wrapped-request or `preserveFocus` shape guess.
  *
  * ## Limits
  *
@@ -85,14 +85,6 @@ export const ReadRequestIdentifier = (Raw: unknown): string | undefined => {
 		: undefined;
 };
 
-/** Whether `Raw` is a wrapped `{ RequestIdentifier, Payload }` request envelope. */
-export const IsWrappedEnvelope = (Raw: unknown): boolean =>
-	!!Raw &&
-	typeof Raw === "object" &&
-	!Array.isArray(Raw) &&
-	ReadRequestIdentifier(Raw) !== undefined &&
-	Object.prototype.hasOwnProperty.call(Raw, "Payload");
-
 /** Stamp a frame with its origin, reusing its existing envelope shape. */
 export const StampOrigin = <T>(
 	OriginValue: Origin,
@@ -125,31 +117,11 @@ export const CreateOriginEnvelope = <T>(
 	RequestIdentifier,
 });
 
-/** Shape-only fallback for unstamped legacy frames. */
-export const LegacyOriginOf = (
-	Raw: unknown,
-
-	Fallback: Origin = Origin.Wind,
-): Origin => {
-	if (IsWrappedEnvelope(Raw)) return Origin.ExtHost;
-
-	if (
-		Raw &&
-		typeof Raw === "object" &&
-		!Array.isArray(Raw) &&
-		Object.prototype.hasOwnProperty.call(Raw, "preserveFocus")
-	) {
-		return Origin.ExtHost;
-	}
-
-	return Fallback;
-};
-
-/** Resolve typed provenance; a stamped origin wins, unstamped frames use the legacy shape fallback. */
+/** Resolve typed provenance; a valid stamp wins, unstamped frames take the explicit descriptor compatibility origin. */
 export const ResolveOrigin = <T = unknown>(
 	Raw: unknown,
 
-	Fallback: Origin = Origin.Wind,
+	Compatibility: Origin = Origin.Mountain,
 ): ResolvedOrigin<T> => {
 	const Stamped = ReadOrigin(Raw);
 
@@ -158,12 +130,15 @@ export const ResolveOrigin = <T = unknown>(
 			? (Raw as Record<string, unknown>)
 			: undefined;
 
-	const Payload = (
-		IsWrappedEnvelope(Raw) && Record ? Record["Payload"] : Raw
-	) as T;
+	const Envelope =
+		Record !== undefined &&
+		ReadRequestIdentifier(Raw) !== undefined &&
+		Object.prototype.hasOwnProperty.call(Record, "Payload");
+
+	const Payload = (Envelope && Record ? Record["Payload"] : Raw) as T;
 
 	return {
-		Origin: Stamped ?? LegacyOriginOf(Raw, Fallback),
+		Origin: Stamped ?? Compatibility,
 
 		Payload,
 

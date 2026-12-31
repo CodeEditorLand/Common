@@ -102,15 +102,31 @@ pub use super::super::Surface::Schema::{
 /// Role alias for the core Schema trait (naming decision: Role is the Kind/schema).
 pub use super::super::Surface::Schema::Schema as Role;
 
-/// Instance<S> alias: the single generic primitive (known typed hole) carrying
-/// S::Row, S::Policy and S::Provenance (the core Node<S> wrapper). Naming stack:
-/// Kind (meta) -> Schema (knowable category) -> Instance<S> (known typed hole)
-/// -> Fact/Row (data) -> Catalog/Knowledge (all known) -> Graph (instances +
-/// relations).
-pub type Instance<S:super::super::Surface::Schema::Schema> = super::super::Surface::Schema::Node<S>;
+/// Re-export of the canonical core Schema/Instance primitive: Instance<S> is
+/// the single generic typed hole carrying S::Row, S::Policy and S::Provenance;
+/// Specialization<S> is its compatibility alias. Naming stack: Kind (meta) ->
+/// Schema (knowable category) -> Instance<S> (known typed hole) -> Fact/Row
+/// (data) -> Catalog/Knowledge (all known) -> Graph (instances + relations).
+pub use super::super::Surface::Schema::{Instance, Specialization};
 
-/// Specialization<R> compatibility alias of Instance<R>.
-pub type Specialization<R:super::super::Surface::Schema::Schema> = Instance<R>;
+/// Re-export of the core graph node (Node<K: Kind>) used by TypedNode and the
+/// homogeneous Graph<S, R> operations.
+pub use super::super::Surface::Graph::Node as GraphNode;
+
+/// Re-export of the core heterogeneous selector/list, Knowledge owner and
+/// compound view layer over Schema/Instance<S>: AnySchema, SchemaList,
+/// BufferBacking, Knowledge/KnowledgeSchema/KnowledgeInstance/
+/// KnowledgeDescriptor, Buffer, Catalog, VecBacking, Composition/Composite,
+/// CompositionSchema/CompositionRow/CompositionInstance/CompositionDescriptor/
+/// CompositeInstance and the CompositionView operations module. No second
+/// primitive or store exists; distinct from the build-time Compositional owner
+/// (Substrate/Compositional).
+pub use super::super::Surface::Schema::{
+	AnySchema, Buffer, BufferBacking, Catalog, Composite, CompositeInstance, Composition,
+	CompositionDescriptor, CompositionInstance, CompositionRow, CompositionSchema,
+	CompositionView, Knowledge, KnowledgeDescriptor, KnowledgeInstance, KnowledgeSchema,
+	SchemaList, VecBacking,
+};
 
 /// Canonical alias: one typed relation edge of schema R.
 pub type ContractEdge<R:super::super::Surface::Graph::Relation> = super::super::Surface::Graph::Edge<R>;
@@ -327,19 +343,19 @@ impl super::super::Surface::Schema::Schema for ProfileNode {
 /// One typed node of any closed node kind (closed dispatch over core Node<K>).
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum TypedNode {
-	Type(Cell<TypeNode>),
-	Value(Cell<ValueNode>),
-	Operation(Cell<OperationNode>),
-	State(Cell<StateNode>),
-	Effect(Cell<EffectNode>),
-	Policy(Cell<PolicyNode>),
-	Derivation(Cell<DerivationNode>),
-	Gate(Cell<GateNode>),
-	Measurement(Cell<MeasurementNode>),
-	Provenance(Cell<ProvenanceNode>),
-	Version(Cell<VersionNode>),
-	Profile(Cell<ProfileNode>),
-	Surface(Cell<super::super::Surface::Schema::SurfaceSchema>),
+	Type(super::super::Surface::Graph::Node<TypeNode>),
+	Value(super::super::Surface::Graph::Node<ValueNode>),
+	Operation(super::super::Surface::Graph::Node<OperationNode>),
+	State(super::super::Surface::Graph::Node<StateNode>),
+	Effect(super::super::Surface::Graph::Node<EffectNode>),
+	Policy(super::super::Surface::Graph::Node<PolicyNode>),
+	Derivation(super::super::Surface::Graph::Node<DerivationNode>),
+	Gate(super::super::Surface::Graph::Node<GateNode>),
+	Measurement(super::super::Surface::Graph::Node<MeasurementNode>),
+	Provenance(super::super::Surface::Graph::Node<ProvenanceNode>),
+	Version(super::super::Surface::Graph::Node<VersionNode>),
+	Profile(super::super::Surface::Graph::Node<ProfileNode>),
+	Surface(super::super::Surface::Graph::Node<super::super::Surface::Schema::SurfaceSchema>),
 }
 
 impl TypedNode {
@@ -616,7 +632,7 @@ impl TypedGraph {
 		for Fact in &Catalog.Facts {
 			match Fact {
 				super::Fact::ShapeFact::Declaration(Each) => {
-					Out.Push_Node(TypedNode::Type(Cell::New(Each.ID.clone(), Each.Type.clone())));
+					Out.Push_Node(TypedNode::Type(super::super::Surface::Graph::Node::New(Each.ID.clone(), Each.Type.clone())));
 				},
 
 				super::Fact::ShapeFact::Protocol(_)
@@ -625,34 +641,34 @@ impl TypedGraph {
 				| super::Fact::ShapeFact::Wire(_)
 				| super::Fact::ShapeFact::Event(_)
 				| super::Fact::ShapeFact::Provider(_) => {
-					Out.Push_Node(TypedNode::Operation(Cell::New(Fact.ID(), Fact.clone())));
+					Out.Push_Node(TypedNode::Operation(super::super::Surface::Graph::Node::New(Fact.ID(), Fact.clone())));
 				},
 
 				super::Fact::ShapeFact::ContextKey(_)
 				| super::Fact::ShapeFact::Object(_)
 				| super::Fact::ShapeFact::Handle(_)
 				| super::Fact::ShapeFact::State(_) => {
-					Out.Push_Node(TypedNode::State(Cell::New(Fact.ID(), Fact.clone())));
+					Out.Push_Node(TypedNode::State(super::super::Surface::Graph::Node::New(Fact.ID(), Fact.clone())));
 				},
 
 				super::Fact::ShapeFact::Effect(_) => {
-					Out.Push_Node(TypedNode::Effect(Cell::New(Fact.ID(), Fact.clone())));
+					Out.Push_Node(TypedNode::Effect(super::super::Surface::Graph::Node::New(Fact.ID(), Fact.clone())));
 				},
 
 				super::Fact::ShapeFact::Derivation(Each) => {
-					Out.Push_Node(TypedNode::Derivation(Cell::New(Each.ID.clone(), Each.clone())));
+					Out.Push_Node(TypedNode::Derivation(super::super::Surface::Graph::Node::New(Each.ID.clone(), Each.clone())));
 				},
 
 				super::Fact::ShapeFact::BuildProfile(Each) => {
-					Out.Push_Node(TypedNode::Profile(Cell::New(Each.ID.clone(), Each.clone())));
+					Out.Push_Node(TypedNode::Profile(super::super::Surface::Graph::Node::New(Each.ID.clone(), Each.clone())));
 				},
 
 				super::Fact::ShapeFact::Version(Each) => {
-					Out.Push_Node(TypedNode::Version(Cell::New(Each.ID.clone(), Each.clone())));
+					Out.Push_Node(TypedNode::Version(super::super::Surface::Graph::Node::New(Each.ID.clone(), Each.clone())));
 				},
 
 				super::Fact::ShapeFact::Surface(Row) => {
-					Out.Push_Node(TypedNode::Surface(Cell::New(Row.ID.clone(), Row.clone())));
+					Out.Push_Node(TypedNode::Surface(super::super::Surface::Graph::Node::New(Row.ID.clone(), Row.clone())));
 
 					Out.Push_Descriptor_Edges(Row);
 				},
@@ -664,9 +680,9 @@ impl TypedGraph {
 
 	/// Adds the typed reference nodes and edges of one SurfaceDescriptor row.
 	pub fn Push_Descriptor_Edges(&mut self, Row:&super::super::Surface::Descriptor::Struct) {
-		self.Ensure_Reference_Node(format!("Owner/{}", Row.Owner), Row.Owner.clone(), "OwnerGate");
+		self.Ensure_Reference_Node(format!("Owner/{}", Row.Owner), Row.Owner.clone(), String::from("OwnerGate"));
 
-		self.Ensure_Reference_Node(format!("Codec/{}", Row.Codec), Row.Codec.clone(), "OwnerGate");
+		self.Ensure_Reference_Node(format!("Codec/{}", Row.Codec), Row.Codec.clone(), String::from("OwnerGate"));
 
 		self.Ensure_Reference_Node(format!("Guard/{}", Row.Guard), Row.Guard.clone(), Row.Guard.clone());
 
@@ -762,7 +778,7 @@ impl TypedGraph {
 			return;
 		}
 
-		self.Push_Node(TypedNode::Policy(Cell::New(ID.clone(), PolicyRow { ID, Policy, Guard })));
+		self.Push_Node(TypedNode::Policy(super::super::Surface::Graph::Node::New(ID.clone(), PolicyRow { ID, Policy, Guard })));
 	}
 }
 
@@ -803,12 +819,12 @@ impl Gate for TaxonomyGate {
 /// Generic schema operations over one core Node<S>.
 pub mod Operation {
 	/// Describe one typed node of schema S.
-	pub fn Describe<S:super::Schema>(Node:&super::Cell<S>) -> String {
+	pub fn Describe<S:super::Schema>(Node:&super::super::super::Surface::Graph::Node<S>) -> String {
 		format!("{}:{}", Node.Kind.As_Str(), Node.ID)
 	}
 
 	/// Validate one typed node of schema S (identity and closed kind).
-	pub fn Validate<S:super::Schema>(Node:&super::Cell<S>) -> Result<(), String> {
+	pub fn Validate<S:super::Schema>(Node:&super::super::super::Surface::Graph::Node<S>) -> Result<(), String> {
 		if Node.ID.trim().is_empty() {
 			return Err(String::from("surface-taxonomy: node id must not be empty"));
 		}
@@ -826,9 +842,9 @@ pub mod Operation {
 	}
 
 	/// Verify one typed node of schema S through a typed check.
-	pub fn Verify<S:super::Schema, F>(Node:&super::Cell<S>, Check:F) -> Result<(), String>
+	pub fn Verify<S:super::Schema, F>(Node:&super::super::super::Surface::Graph::Node<S>, Check:F) -> Result<(), String>
 	where
-		F:Fn(&super::Cell<S>) -> Result<(), String>,
+		F:Fn(&super::super::super::Surface::Graph::Node<S>) -> Result<(), String>,
 	{
 		Validate::<S>(Node)?;
 
@@ -836,7 +852,7 @@ pub mod Operation {
 	}
 
 	/// Project one typed node of schema S to its canonical typed text.
-	pub fn Project<S:super::Schema>(Node:&super::Cell<S>) -> String {
+	pub fn Project<S:super::Schema>(Node:&super::super::super::Surface::Graph::Node<S>) -> String {
 		format!("{}.{}", Node.Kind.As_Str(), Node.ID)
 	}
 

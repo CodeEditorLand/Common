@@ -564,6 +564,35 @@ DefineSkyEvents! {
 	DecorationDisposeTextEditorDecorationType     => "sky://decoration/disposeTextEditorDecorationType",
 }
 
+/// The generated DOM mirror event name for each Sky wire that fans out to a
+/// `cel:*` CustomEvent; every other wire has no DOM mirror. This is the one
+/// authored source consumed by `DeriveSkyChannel::SkyChannel::Rows` and emitted
+/// as the generated `SkyChannels` `DomMirror` column.
+pub const DomMirrors:&[(&str, &str)] = &[
+	("sky://commands/executed", "cel:commands:executed"),
+	("sky://debug/breakpointsChanged", "cel:debug:breakpoints-changed"),
+	("sky://debug/stopped", "cel:debug:stopped"),
+	("sky://editor/active-changed", "cel:editor:active-changed"),
+	("sky://language/server-status", "cel:language:server-status"),
+	("sky://storage/changed", "cel:storage:changed"),
+	("sky://task/completed", "cel:task:completed"),
+	("sky://test/payload", "cel:test:payload"),
+	("sky://webview/configuration-update", "cel:webview:configuration-update"),
+	("sky://webview/keybindings-update", "cel:webview:keybindings-update"),
+	("sky://webview/ready", "cel:webview:ready"),
+	("sky://webview/theme-update", "cel:webview:theme-update"),
+	("sky://workspace/enter", "cel:workspace:enter"),
+	("sky://debug/stop", "cel:debug:stop"),
+	("sky://documents/renamed", "cel:documents:renamed"),
+	("sky://vfs/fileChange", "cel:vfs:fileChange"),
+	("sky://webview/created", "cel:webview:created"),
+	("sky://webview/disposed", "cel:webview:disposed"),
+	("sky://webview/findInFrame", "cel:webview:findInFrame"),
+	("sky://webview/options-changed", "cel:webview:options-changed"),
+	("sky://webview/revealed", "cel:webview:revealed"),
+	("sky://webview/stopFindInFrame", "cel:webview:stopFindInFrame"),
+];
+
 /// Proves the Sky event table round-trips, uses the `sky://` scheme, keeps
 /// wires unique and agrees with the TypeScript mirror.
 #[cfg(test)]

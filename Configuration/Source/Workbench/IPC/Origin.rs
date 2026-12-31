@@ -11,18 +11,18 @@
 //!   existing envelope and is never an element of the positional `params`
 //!   array.
 //! - `ReadOrigin` returns `None` for a missing or unknown stamp (an unstamped
-//!   legacy frame); `LegacyOriginOf` is the single shape fallback (wrapped
-//!   request or bare `preserveFocus` = `ExtHost`, otherwise the caller's
-//!   fallback); `ResolveOrigin` prefers a valid stamp and only falls back for
-//!   unstamped frames.
-//! - `MUST` keep the legacy shape fallback in this one module so Rust emitters
-//!   and the TypeScript Sky guards agree on provenance.
+//!   legacy frame). `ResolveOrigin(Stamped, Compatibility)` prefers a valid
+//!   stamp and otherwise uses the caller's descriptor-derived compatibility
+//!   origin; there is no shape guess.
+//! - `MUST` keep origin resolution in this one module so Rust emitters and the
+//!   TypeScript Sky guards agree on provenance.
 //!
 //! ## Limits
 //!
 //! - Provenance is a cooperative stamp, not a security boundary.
-//! - The stamp is advisory for older peers: an unstamped frame resolves through
-//!   the legacy shape fallback.
+//! - Unstamped frames from older peers resolve to the explicit compatibility
+//!   origin supplied by the caller (Mountain-origin relay compatibility), never
+//!   to an inferred shape.
 
 /// Reserved sibling field carrying the origin stamp on wire frames.
 pub const ORIGIN_FIELD:&str = "Origin";
@@ -85,30 +85,10 @@ pub fn ReadOrigin(Stamped:Option<&str>) -> Option<Origin> {
 	Stamped.and_then(Origin::FromStr)
 }
 
-/// Shape-only fallback for unstamped legacy frames.
-pub fn LegacyOriginOf(
-	Wrapped:bool,
-
-	PreserveFocus:bool,
-
-	Fallback:Origin,
-) -> Origin {
-	if Wrapped || PreserveFocus { Origin::ExtHost } else { Fallback }
-}
-
-/// Resolve provenance: a valid stamp always wins, unstamped frames fall back to
-/// the historical shape guess.
-pub fn ResolveOrigin(
-	Stamped:Option<&str>,
-
-	Wrapped:bool,
-
-	PreserveFocus:bool,
-
-	Fallback:Origin,
-) -> Origin {
-	ReadOrigin(Stamped)
-		.unwrap_or_else(|| LegacyOriginOf(Wrapped, PreserveFocus, Fallback))
+/// Resolve provenance: a valid stamp always wins; unstamped frames take the
+/// caller's descriptor-derived compatibility origin (no shape guess).
+pub fn ResolveOrigin(Stamped:Option<&str>, Compatibility:Origin) -> Origin {
+	ReadOrigin(Stamped).unwrap_or(Compatibility)
 }
 
 #[cfg(test)]
@@ -135,40 +115,31 @@ mod Test {
 	}
 
 	#[test]
-	fn stamped_origin_wins_over_shape() {
-		// A Wind frame that happens to look wrapped is still Wind.
+	fn stamped_origin_wins_over_compatibility() {
 		assert_eq!(
-			ResolveOrigin(Some("wind"), true, true, Origin::Mountain),
+			ResolveOrigin(Some("wind"), Origin::Mountain),
 			Origin::Wind
 		);
 
-		// An ext-host frame without any legacy shape hint is still ExtHost.
 		assert_eq!(
-			ResolveOrigin(Some("extHost"), false, false, Origin::Wind),
+			ResolveOrigin(Some("extHost"), Origin::Wind),
 			Origin::ExtHost
 		);
 	}
 
 	#[test]
-	fn unstamped_frames_keep_legacy_shape_fallback() {
+	fn unstamped_frames_take_compatibility_origin_without_shape_guess() {
+		// Legacy relay frames are Mountain-compatible; no wrapped/preserveFocus shape inference exists.
 		assert_eq!(
-			ResolveOrigin(None, true, false, Origin::Wind),
-			Origin::ExtHost
+			ResolveOrigin(None, Origin::Mountain),
+			Origin::Mountain
 		);
 
-		assert_eq!(
-			ResolveOrigin(None, false, true, Origin::Wind),
-			Origin::ExtHost
-		);
-
-		assert_eq!(
-			ResolveOrigin(None, false, false, Origin::Wind),
-			Origin::Wind
-		);
+		assert_eq!(ResolveOrigin(None, Origin::Wind), Origin::Wind);
 
 		// An invalid stamp is treated as unstamped.
 		assert_eq!(
-			ResolveOrigin(Some("bogus"), false, false, Origin::Mountain),
+			ResolveOrigin(Some("bogus"), Origin::Mountain),
 			Origin::Mountain
 		);
 	}

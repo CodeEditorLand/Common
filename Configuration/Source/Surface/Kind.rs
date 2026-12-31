@@ -47,6 +47,10 @@ pub enum Enum {
 	ExternalProtocol,
 }
 
+impl Default for Enum {
+	fn default() -> Self { Self::ExtensionAPI }
+}
+
 impl Enum {
 	/// Every surface kind in stable taxonomy order.
 	pub const ALL:&[Enum] = &[
