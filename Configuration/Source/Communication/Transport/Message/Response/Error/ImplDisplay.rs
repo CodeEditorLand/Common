@@ -1,6 +1,6 @@
 //! # Transport::Response::Error::Display: Struct implementation
 
-impl std::fmt::Display for Struct {
+impl std::fmt::Display for ResponseErrorRow {
 	fn fmt(&self, Formatter:&mut std::fmt::Formatter<'_>) -> std::fmt::Result {
 		write!(Formatter, "{} (code: {:?})", self.Message, self.Code)?;
 
@@ -23,4 +23,4 @@ impl std::fmt::Display for Struct {
 use serde::{Deserialize, Serialize};
 
 use crate::Transport::Strategy::Code;
-use super::Struct;
+use super::ResponseErrorRow;

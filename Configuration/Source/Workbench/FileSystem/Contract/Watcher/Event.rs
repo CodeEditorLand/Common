@@ -12,12 +12,12 @@
 
 /// A single watch event emitted from the underlying notifier.
 #[derive(Debug, Clone)]
-pub struct Struct {
+pub struct WatcherEventRow {
 	/// The caller-supplied watcher identifier this event belongs to.
 	pub Handle:String,
 
 	/// The kind of change observed.
-	pub Kind:EventKind::Enum,
+	pub Kind:EventKind::WatcherEventKindEnum,
 
 	/// The path of the changed entry.
 	pub Path:PathBuf,

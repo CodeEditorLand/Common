@@ -3,7 +3,7 @@
 /// One debug variable.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct InspectDebugVariable {
 	/// The variable's display name.
 	pub Name:String,
 

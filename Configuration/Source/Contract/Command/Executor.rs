@@ -23,7 +23,7 @@
 /// Implemented by `MountainEnvironment`, which owns the registry that serves
 /// the command palette and programmatic execution.
 #[async_trait]
-pub trait Trait: Environment::Trait + Send + Sync {
+pub trait CommandExecutor: Environment::RuntimeEnvironment + Send + Sync {
 	/// Executes a command with the given identifier and arguments.
 	///
 	/// `Argument` is a `serde_json::Value` holding the command's arguments.
@@ -38,7 +38,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		CommandIdentifier:String,
 
 		Argument:Value,
-	) -> Result<Value, Common::Enum>;
+	) -> Result<Value, Common::ErrorCommon>;
 
 	/// Registers a command that is implemented in an external sidecar process.
 	///
@@ -54,7 +54,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		SideCarIdentifier:String,
 
 		CommandIdentifier:String,
-	) -> Result<(), Common::Enum>;
+	) -> Result<(), Common::ErrorCommon>;
 
 	/// Unregisters a command previously registered by a sidecar.
 	///
@@ -70,7 +70,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		SideCarIdentifier:String,
 
 		CommandIdentifier:String,
-	) -> Result<(), Common::Enum>;
+	) -> Result<(), Common::ErrorCommon>;
 
 	/// Retrieves the identifiers of all currently registered commands, native
 	/// and sidecar-proxied alike.
@@ -78,7 +78,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	/// # Errors
 	///
 	/// Returns `Common::Enum` when the host cannot produce the list.
-	async fn GetAllCommands(&self) -> Result<Vec<String>, Common::Enum>;
+	async fn GetAllCommands(&self) -> Result<Vec<String>, Common::ErrorCommon>;
 }
 
 use async_trait::async_trait;

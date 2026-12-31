@@ -3,7 +3,7 @@
 /// One test item in the test tree.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct ItemTestItem {
 	/// The item's identifier.
 	#[serde(rename = "id", alias = "iD")]
 	pub ID:String,
@@ -16,7 +16,7 @@ pub struct Struct {
 	pub URI:Option<String>,
 
 	/// The item's children.
-	pub Children:Vec<super::TestItem::Struct>,
+	pub Children:Vec<super::TestItem::ItemTestItem>,
 
 	/// The item's optional description.
 	pub Description:Option<String>,

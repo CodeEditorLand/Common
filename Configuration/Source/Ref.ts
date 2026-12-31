@@ -16,6 +16,11 @@
  * - Does not batch, deduplicate, or compare values: `set(x)` notifies even when `x` equals the stored value.
  * - Does not resolve a pending `next()` promise when the iterator's `return()` is called, and a throwing listener interrupts remaining notifications.
  * - `createSubscriptionRef` adds no behavior of its own.
+ *
+ * ## Classification (Container/Carrier/Ontology)
+ *
+ * - Mechanism: synchronous mutable state cell with change notifications (operational primitive around Containers); the stored value and listener set are closure-owned runtime state, so it allocates no Container row.
+ * - `createRef` in `Ref/Function/CreateRef.ts` is the one owner; `createSubscriptionRef` is a direct alias of the same function.
  */
 
 export type { default as Ref } from "./Ref/Interface/Ref.js";

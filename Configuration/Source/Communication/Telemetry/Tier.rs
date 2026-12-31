@@ -21,7 +21,7 @@
 /// ecosystem. Used to tag every telemetry event so dashboards can filter
 /// by source tier.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum Enum {
+pub enum TelemetryTier {
 	/// The main native backend process (Tauri application).
 	Mountain,
 
@@ -48,7 +48,7 @@ pub enum Enum {
 }
 
 Compositional::Names! {
-	Enum: Enum,
+	Enum: TelemetryTier,
 
 	Get: AsStr,
 

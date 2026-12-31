@@ -18,10 +18,10 @@
 /// save-button label.
 #[derive(Serialize, Deserialize, Debug, Clone, Default)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct DTOSaveDialog {
 	/// The base options common to all file dialogs.
 	#[serde(flatten)]
-	pub Base:Dialog::Struct,
+	pub Base:Dialog::DTODialog,
 
 	/// The label of the dialog's save/confirm button (ext-host `saveLabel`).
 	#[serde(skip_serializing_if = "Option::is_none")]

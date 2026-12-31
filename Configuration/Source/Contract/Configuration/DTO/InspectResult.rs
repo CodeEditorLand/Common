@@ -25,7 +25,7 @@
 /// is, and what the final effective value is.
 #[derive(Serialize, Deserialize, Debug, Clone, Default)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct DTOInspectResult {
 	/// The value from the default configuration.
 	pub DefaultValue:Option<Value>,
 

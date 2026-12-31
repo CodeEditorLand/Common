@@ -5,35 +5,35 @@
 fn Fn() {
 	let mut Row = BaseEntry();
 
-	Row.Transports = Vec::new();
+	Row.Body.Transports = Vec::new();
 
 	assert!(Row.Validate().is_err());
 
 	let mut Row = BaseEntry();
 
-	Row.Transports = vec![Wire::TauriIPC, Wire::gRPCNative];
+	Row.Body.Transports = vec![Wire::TauriIPC, Wire::gRPCNative];
 
 	assert!(Row.Validate().is_err());
 
 	let mut Row = BaseEntry();
 
-	Row.Transports = vec![Wire::TauriChannel, Wire::TauriChannel];
+	Row.Body.Transports = vec![Wire::TauriChannel, Wire::TauriChannel];
 
 	assert!(Row.Validate().is_err());
 
 	let mut Row = BaseEntry();
 
-	Row.Transports = vec![Wire::TauriChannel, Wire::None];
+	Row.Body.Transports = vec![Wire::TauriChannel, Wire::None];
 
 	assert!(Row.Validate().is_err());
 
 	let mut Row = BaseEntry();
 
-	Row.Wire = Wire::None;
+	Row.Body.Wire = Wire::None;
 
 	assert!(Row.Validate().is_err());
 
-	Row.Transports = Vec::new();
+	Row.Body.Transports = Vec::new();
 
 	assert!(Row.Validate().is_ok());
 }

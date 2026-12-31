@@ -7,10 +7,10 @@
 ///
 /// Returns an error when `Cargo.toml` or `README.md` is unreadable or a source
 /// file cannot be read or scanned.
-pub fn Fn(Root:&Path, Silent_Scan:bool) -> Result<Summary::Struct, String> {
+pub fn Fn(Root:&Path, Silent_Scan:bool) -> Result<Summary::ReportSummaryRow, String> {
 	let Configuration = Root.join("Configuration");
 
-	let mut Summary = Summary::Struct::default();
+	let mut Summary = Summary::ReportSummaryRow::default();
 
 	let mut Files:Vec<PathBuf> = Vec::new();
 

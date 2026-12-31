@@ -7,6 +7,6 @@
 import type Tagged from "./Tagged.js";
 
 /** Tagged error carrying the missing identifier, when known. */
-type Type = Tagged<"NotFound", { id?: string }>;
+type TypeNotFoundError = Tagged<"NotFound", { id?: string }>;
 
-export type { Type as default };
+export type { TypeNotFoundError as default };

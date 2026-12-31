@@ -19,9 +19,17 @@
  *   (`Reject` default, `Strip`, `Keep`). `ExpectArray`, `ExpectString`,
  *   `ExpectNumber`, `ExpectBoolean` and `FailBoundary` are the primitive
  *   checks generated DTO codecs call instead of inlining their own helpers.
- * - `BoundaryError` carries a stable `Code`, the `Path` of the failing value
- *   and a human message; `toDiagnostic()` yields the transport shape
- *   `{ Code, Path, Message }`.
+ * - `BoundaryLimit` is the canonical `Container<BoundaryLimitKind>` row
+ *   (`Body` carries `MaxBytes`/`MaxDepth`/`MaxNodes`/`MaxStringLength`/
+ *   `MaxArrayLength`/`MaxObjectKeys`/`ForbiddenKeys`/`UnknownFields`);
+ *   `DefaultBoundaryLimit` is the default row and `ResolveBoundaryLimit` returns
+ *   the normalized row.
+ * - `BoundaryDiagnostic` is the canonical `Container<BoundaryDiagnosticKind>`
+ *   row (`Body` = `{ Code, Path, Message }`) returned by `DecodeBoundaryJSON`
+ *   and `BoundaryError.toDiagnostic()`.
+ * - `BoundaryError` carries a stable `Code`, the `Path` of the failing value,
+ *   a human message and its canonical `Row: Container<BoundaryErrorKind>`; it
+ *   stays the thrown `Error` mechanism so `instanceof`/`toThrow` keep working.
  *
  * ## Limits
  *
@@ -38,6 +46,10 @@
 
 import { ErrorCode } from "./ErrorTaxonomy/Constants.js";
 
+import { CreateContainer } from "./Container.js";
+
+import type { Container, Kind, NoFacets } from "../Interface/Container.js";
+
 export type JSONValue =
 	| null
 	| boolean
@@ -48,7 +60,8 @@ export type JSONValue =
 
 export type BoundaryUnknownFieldPolicy = "Reject" | "Strip" | "Keep";
 
-export interface BoundaryLimit {
+/** Typed body of one strict JSON boundary limit Container row. */
+export interface BoundaryLimitBody {
 	readonly MaxBytes: number;
 
 	readonly MaxDepth: number;
@@ -66,23 +79,35 @@ export interface BoundaryLimit {
 	readonly UnknownFields: BoundaryUnknownFieldPolicy;
 }
 
-export const DefaultBoundaryLimit: BoundaryLimit = {
-	ForbiddenKeys: ["__proto__", "constructor", "prototype"],
+/** Kind schema of one strict JSON boundary limit Container row. */
+export interface BoundaryLimitKind extends Kind {
+	readonly Body: BoundaryLimitBody;
+	readonly Name: "BoundaryLimit";
+	readonly Facets: NoFacets;
+}
 
-	MaxArrayLength: 65_536,
+/** One strict JSON boundary limit Container row. */
+export type BoundaryLimit = Container<BoundaryLimitKind>;
 
-	MaxBytes: 8 * 1024 * 1024,
+/** Default boundary limits as the canonical Container row. */
+export const DefaultBoundaryLimit: BoundaryLimit =
+	CreateContainer<BoundaryLimitKind>("BoundaryLimit:Default", {
+		ForbiddenKeys: ["__proto__", "constructor", "prototype"],
 
-	MaxDepth: 64,
+		MaxArrayLength: 65_536,
 
-	MaxNodes: 100_000,
+		MaxBytes: 8 * 1024 * 1024,
 
-	MaxObjectKeys: 4096,
+		MaxDepth: 64,
 
-	MaxStringLength: 1024 * 1024,
+		MaxNodes: 100_000,
 
-	UnknownFields: "Reject",
-};
+		MaxObjectKeys: 4096,
+
+		MaxStringLength: 1024 * 1024,
+
+		UnknownFields: "Reject",
+	});
 
 const NormalizeCount = (
 	Value: number | undefined,
@@ -100,42 +125,45 @@ const NormalizePolicy = (
 ): BoundaryUnknownFieldPolicy =>
 	Value === "Strip" || Value === "Keep" || Value === "Reject"
 		? Value
-		: DefaultBoundaryLimit.UnknownFields;
+		: DefaultBoundaryLimit.Body.UnknownFields;
 
-/** Overlays caller limits onto `DefaultBoundaryLimit`. */
+/** Overlays caller limits onto `DefaultBoundaryLimit` as one canonical Container row. */
 export const ResolveBoundaryLimit = (
-	Limit?: Partial<BoundaryLimit>,
-): BoundaryLimit => ({
-	ForbiddenKeys:
-		Limit?.ForbiddenKeys === undefined
-			? DefaultBoundaryLimit.ForbiddenKeys
-			: Limit.ForbiddenKeys,
-	MaxArrayLength: NormalizeCount(
-		Limit?.MaxArrayLength,
+	Limit?: Partial<BoundaryLimitBody>,
+): BoundaryLimit => {
+	const Defaults = DefaultBoundaryLimit.Body;
 
-		DefaultBoundaryLimit.MaxArrayLength,
-	),
-	MaxBytes: NormalizeCount(Limit?.MaxBytes, DefaultBoundaryLimit.MaxBytes),
-	MaxDepth: NormalizeCount(
-		Limit?.MaxDepth,
+	const Body: BoundaryLimitBody = {
+		ForbiddenKeys:
+			Limit?.ForbiddenKeys === undefined
+				? Defaults.ForbiddenKeys
+				: Limit.ForbiddenKeys,
+		MaxArrayLength: NormalizeCount(
+			Limit?.MaxArrayLength,
 
-		DefaultBoundaryLimit.MaxDepth,
+			Defaults.MaxArrayLength,
+		),
+		MaxBytes: NormalizeCount(Limit?.MaxBytes, Defaults.MaxBytes),
+		MaxDepth: NormalizeCount(Limit?.MaxDepth, Defaults.MaxDepth, 1024),
+		MaxNodes: NormalizeCount(Limit?.MaxNodes, Defaults.MaxNodes),
+		MaxObjectKeys: NormalizeCount(
+			Limit?.MaxObjectKeys,
 
-		1024,
-	),
-	MaxNodes: NormalizeCount(Limit?.MaxNodes, DefaultBoundaryLimit.MaxNodes),
-	MaxObjectKeys: NormalizeCount(
-		Limit?.MaxObjectKeys,
+			Defaults.MaxObjectKeys,
+		),
+		MaxStringLength: NormalizeCount(
+			Limit?.MaxStringLength,
 
-		DefaultBoundaryLimit.MaxObjectKeys,
-	),
-	MaxStringLength: NormalizeCount(
-		Limit?.MaxStringLength,
+			Defaults.MaxStringLength,
+		),
+		UnknownFields: NormalizePolicy(Limit?.UnknownFields),
+	};
 
-		DefaultBoundaryLimit.MaxStringLength,
-	),
-	UnknownFields: NormalizePolicy(Limit?.UnknownFields),
-});
+	return CreateContainer<BoundaryLimitKind>(
+		`BoundaryLimit:${Body.MaxBytes}:${Body.MaxDepth}:${Body.MaxNodes}`,
+		Body,
+	);
+};
 
 export type BoundaryErrorCode =
 	| "InvalidType"
@@ -152,13 +180,56 @@ export type BoundaryErrorCode =
 	| "Cycle"
 	| "InvalidLimit";
 
-export interface BoundaryDiagnostic {
+/** Typed body of one boundary diagnostic Container row. */
+export interface BoundaryDiagnosticBody {
 	readonly Code: BoundaryErrorCode;
 
 	readonly Path: string;
 
 	readonly Message: string;
 }
+
+/** Kind schema of one boundary diagnostic Container row. */
+export interface BoundaryDiagnosticKind extends Kind {
+	readonly Body: BoundaryDiagnosticBody;
+	readonly Name: "BoundaryDiagnostic";
+	readonly Facets: NoFacets;
+}
+
+/** One boundary diagnostic Container row. */
+export type BoundaryDiagnostic = Container<BoundaryDiagnosticKind>;
+
+/** Builds one boundary diagnostic Container row with its canonical identity. */
+const CreateBoundaryDiagnostic = (
+	Code: BoundaryErrorCode,
+
+	Path: string,
+
+	Message: string,
+): BoundaryDiagnostic =>
+	CreateContainer<BoundaryDiagnosticKind>(
+		`BoundaryDiagnostic:${Code}:${Path}`,
+		{ Code, Message, Path },
+	);
+
+/** Typed body of one boundary error Container row. */
+export interface BoundaryErrorBody {
+	readonly Code: BoundaryErrorCode;
+
+	readonly Path: string;
+
+	readonly Message: string;
+}
+
+/** Kind schema of one boundary error Container row. */
+export interface BoundaryErrorKind extends Kind {
+	readonly Body: BoundaryErrorBody;
+	readonly Name: "BoundaryError";
+	readonly Facets: NoFacets;
+}
+
+/** Canonical boundary error Container row carried by the thrown BoundaryError. */
+export type BoundaryErrorRow = Container<BoundaryErrorKind>;
 
 /** Typed boundary failure with a stable code and value path. */
 export class BoundaryError extends Error {
@@ -167,6 +238,9 @@ export class BoundaryError extends Error {
 	readonly Path: string;
 
 	readonly Message: string;
+
+	/** Canonical Container row of this failure. */
+	readonly Row: BoundaryErrorRow;
 
 	constructor(Code: BoundaryErrorCode, Path: string, Message: string) {
 		super(`${Path}: ${Message}`);
@@ -178,10 +252,15 @@ export class BoundaryError extends Error {
 		this.Path = Path;
 
 		this.Message = `${Path}: ${Message}`;
+
+		this.Row = CreateContainer<BoundaryErrorKind>(
+			`BoundaryError:${Code}:${Path}`,
+			{ Code, Message: this.Message, Path },
+		);
 	}
 
 	toDiagnostic(): BoundaryDiagnostic {
-		return { Code: this.Code, Message: this.Message, Path: this.Path };
+		return CreateBoundaryDiagnostic(this.Code, this.Path, this.Message);
 	}
 
 	/** Maps this failure onto the shared error taxonomy serialization code. */
@@ -226,7 +305,7 @@ const VisitJSON = (
 
 	Depth: number,
 
-	Limit: BoundaryLimit,
+	Limit: BoundaryLimitBody,
 
 	Forbidden: ReadonlySet<string>,
 
@@ -471,7 +550,7 @@ export const ExpectJSON = (
 
 	Path = "$",
 
-	PartialLimit?: Partial<BoundaryLimit>,
+	PartialLimit?: Partial<BoundaryLimitBody>,
 ): JSONValue => {
 	const Limit = ResolveBoundaryLimit(PartialLimit);
 
@@ -482,9 +561,9 @@ export const ExpectJSON = (
 
 		0,
 
-		Limit,
+		Limit.Body,
 
-		new Set(Limit.ForbiddenKeys),
+		new Set(Limit.Body.ForbiddenKeys),
 
 		new Set<object>(),
 
@@ -498,7 +577,7 @@ export const CheckBoundaryJSON = (
 
 	Path = "$",
 
-	PartialLimit?: Partial<BoundaryLimit>,
+	PartialLimit?: Partial<BoundaryLimitBody>,
 ): void => {
 	ExpectJSON(Value, Path, PartialLimit);
 };
@@ -511,7 +590,7 @@ export type BoundaryDecodeResult =
 export const DecodeBoundaryJSON = (
 	Text: unknown,
 
-	PartialLimit?: Partial<BoundaryLimit>,
+	PartialLimit?: Partial<BoundaryLimitBody>,
 ): BoundaryDecodeResult => {
 	const Limit = ResolveBoundaryLimit(PartialLimit);
 
@@ -519,29 +598,25 @@ export const DecodeBoundaryJSON = (
 		return {
 			Accept: false,
 
-			Diagnostic: {
-				Code: "InvalidType",
-
-				Message: "expected JSON text as a string",
-
-				Path: "$",
-			},
+			Diagnostic: CreateBoundaryDiagnostic(
+				"InvalidType",
+				"$",
+				"expected JSON text as a string",
+			),
 		};
 	}
 
 	const Bytes = UTF8ByteLength(Text);
 
-	if (Bytes > Limit.MaxBytes) {
+	if (Bytes > Limit.Body.MaxBytes) {
 		return {
 			Accept: false,
 
-			Diagnostic: {
-				Code: "SizeExceeded",
-
-				Message: `JSON text is ${Bytes} bytes, exceeds limit ${Limit.MaxBytes}`,
-
-				Path: "$",
-			},
+			Diagnostic: CreateBoundaryDiagnostic(
+				"SizeExceeded",
+				"$",
+				`JSON text is ${Bytes} bytes, exceeds limit ${Limit.Body.MaxBytes}`,
+			),
 		};
 	}
 
@@ -553,13 +628,11 @@ export const DecodeBoundaryJSON = (
 		return {
 			Accept: false,
 
-			Diagnostic: {
-				Code: "MalformedJSON",
-
-				Message: "payload is not valid JSON",
-
-				Path: "$",
-			},
+			Diagnostic: CreateBoundaryDiagnostic(
+				"MalformedJSON",
+				"$",
+				"payload is not valid JSON",
+			),
 		};
 	}
 
@@ -571,9 +644,9 @@ export const DecodeBoundaryJSON = (
 
 			0,
 
-			Limit,
+			Limit.Body,
 
-			new Set(Limit.ForbiddenKeys),
+			new Set(Limit.Body.ForbiddenKeys),
 
 			new Set<object>(),
 
@@ -589,13 +662,11 @@ export const DecodeBoundaryJSON = (
 		return {
 			Accept: false,
 
-			Diagnostic: {
-				Code: "InvalidType",
-
-				Message: "unexpected JSON inspection failure",
-
-				Path: "$",
-			},
+			Diagnostic: CreateBoundaryDiagnostic(
+				"InvalidType",
+				"$",
+				"unexpected JSON inspection failure",
+			),
 		};
 	}
 };
@@ -604,11 +675,11 @@ export const DecodeBoundaryJSON = (
 export const EncodeBoundaryJSON = (
 	Value: unknown,
 
-	PartialLimit?: Partial<BoundaryLimit>,
+	PartialLimit?: Partial<BoundaryLimitBody>,
 ): string => {
 	const Limit = ResolveBoundaryLimit(PartialLimit);
 
-	const Text = JSON.stringify(ExpectJSON(Value, "$", Limit));
+	const Text = JSON.stringify(ExpectJSON(Value, "$", Limit.Body));
 
 	if (typeof Text !== "string") {
 		return FailBoundary(
@@ -622,11 +693,11 @@ export const EncodeBoundaryJSON = (
 
 	const Bytes = UTF8ByteLength(Text);
 
-	if (Bytes > Limit.MaxBytes) {
+	if (Bytes > Limit.Body.MaxBytes) {
 		return FailBoundary(
 			"$",
 
-			`encoded JSON is ${Bytes} bytes, exceeds limit ${Limit.MaxBytes}`,
+			`encoded JSON is ${Bytes} bytes, exceeds limit ${Limit.Body.MaxBytes}`,
 
 			"SizeExceeded",
 		);
@@ -643,7 +714,7 @@ export const ExpectRecord = (
 
 	AllowedFields?: readonly string[],
 
-	PartialLimit?: Partial<BoundaryLimit>,
+	PartialLimit?: Partial<BoundaryLimitBody>,
 ): Record<string, unknown> => {
 	if (typeof Value !== "object" || Value === null || Array.isArray(Value)) {
 		return FailBoundary(Path, "expected an object");
@@ -661,17 +732,17 @@ export const ExpectRecord = (
 
 	const Keys = Object.keys(Source);
 
-	if (Keys.length > Limit.MaxObjectKeys) {
+	if (Keys.length > Limit.Body.MaxObjectKeys) {
 		return FailBoundary(
 			Path,
 
-			`object key count exceeds limit ${Limit.MaxObjectKeys}`,
+			`object key count exceeds limit ${Limit.Body.MaxObjectKeys}`,
 
 			"SizeExceeded",
 		);
 	}
 
-	const Forbidden = new Set(Limit.ForbiddenKeys);
+	const Forbidden = new Set(Limit.Body.ForbiddenKeys);
 
 	const Allowed =
 		AllowedFields === undefined ? undefined : new Set(AllowedFields);
@@ -690,11 +761,11 @@ export const ExpectRecord = (
 		}
 
 		if (Allowed !== undefined && !Allowed.has(Key)) {
-			if (Limit.UnknownFields === "Reject") {
+			if (Limit.Body.UnknownFields === "Reject") {
 				FailBoundary(`${Path}.${Key}`, "unknown field", "UnknownField");
 			}
 
-			if (Limit.UnknownFields === "Strip") Strip = true;
+			if (Limit.Body.UnknownFields === "Strip") Strip = true;
 		}
 	}
 

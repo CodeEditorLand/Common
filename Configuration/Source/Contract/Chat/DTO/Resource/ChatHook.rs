@@ -3,7 +3,7 @@
 /// A hook configuration resource.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct ResourceChatHook {
 	/// The URI of the hook configuration file.
 	#[serde(rename = "uri", alias = "uRI")]
 	pub URI:String,

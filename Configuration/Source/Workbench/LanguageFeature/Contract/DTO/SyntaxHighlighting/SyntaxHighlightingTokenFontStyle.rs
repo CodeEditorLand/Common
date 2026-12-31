@@ -11,7 +11,7 @@
 /// The font style bits of one syntax-highlighting token.
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[repr(u8)]
-pub enum Enum {
+pub enum SyntaxHighlightingSyntaxHighlightingTokenFontStyle {
 	/// No font style.
 	None = 0,
 

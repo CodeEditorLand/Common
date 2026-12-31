@@ -25,9 +25,9 @@
 
 /// Unified transport error.
 #[derive(Debug)]
-pub struct Struct {
+pub struct MessageErrorRow {
 	/// Error code indicating the type of failure.
-	pub Code:Code::Enum,
+	pub Code:Code::StrategyCodeEnum,
 
 	/// Human-readable error message.
 	pub Message:String,

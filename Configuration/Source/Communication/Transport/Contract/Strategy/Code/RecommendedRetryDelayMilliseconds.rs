@@ -1,16 +1,16 @@
 //! # Transport::Strategy::Code::RecommendedRetryDelayMilliseconds: Enum method
 
-impl Enum {
+impl StrategyCodeEnum {
 	/// Returns the recommended retry delay in milliseconds for this error.
 	pub fn RecommendedRetryDelayMilliseconds(&self) -> u64 {
 		match self {
-			Enum::ConnectionFailed => 1000,
+			StrategyCodeEnum::ConnectionFailed => 1000,
 
-			Enum::Timeout => 500,
+			StrategyCodeEnum::Timeout => 500,
 
-			Enum::RateLimited => 2000,
+			StrategyCodeEnum::RateLimited => 2000,
 
-			Enum::RemoteError => 300,
+			StrategyCodeEnum::RemoteError => 300,
 
 			_ => 0,
 		}
@@ -19,4 +19,4 @@ impl Enum {
 
 use serde::{Deserialize, Serialize};
 
-use super::Enum;
+use super::StrategyCodeEnum;

@@ -26,8 +26,8 @@ pub fn Fn(
 	Method:String,
 
 	Parameters:Value,
-) -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, ()> {
-	Action::Struct::New(Arc::new(move |Capability:Arc<dyn Provider::Trait>| {
+) -> Action::EffectActionRow<Arc<dyn Provider::IPCProviderTrait>, Common::ErrorCommon, ()> {
+	Action::EffectActionRow::New(Arc::new(move |Capability:Arc<dyn Provider::IPCProviderTrait>| {
 		let SideCarIdentifierClone = SideCarIdentifier.clone();
 
 		let MethodClone = Method.clone();

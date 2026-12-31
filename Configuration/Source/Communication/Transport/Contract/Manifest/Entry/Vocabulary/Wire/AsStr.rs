@@ -1,6 +1,6 @@
 //! # Transport::Manifest::Entry::Vocabulary::Wire::AsStr: the wire's declared spelling
 
-impl super::Enum {
+impl super::VocabularyWire {
 	/// The wire's declared spelling.
 	pub fn AsStr(&self) -> &'static str {
 		match self {

@@ -38,7 +38,7 @@
 /// manager. Secrets are namespaced by an `ExtensionIdentifier` to ensure that
 /// one extension cannot access the secrets of another.
 #[async_trait]
-pub trait Trait: Environment::Trait + Send + Sync {
+pub trait SecretProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
 	/// Retrieves a secret for a given extension and key.
 	///
 	/// # Parameters
@@ -55,7 +55,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		ExtensionIdentifier:String,
 
 		Key:String,
-	) -> Result<Option<String>, Common::Enum>;
+	) -> Result<Option<String>, Common::ErrorCommon>;
 
 	/// Stores a secret for a given extension and key.
 	///
@@ -71,7 +71,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		Key:String,
 
 		Value:String,
-	) -> Result<(), Common::Enum>;
+	) -> Result<(), Common::ErrorCommon>;
 
 	/// Deletes a secret for a given extension and key.
 	///
@@ -84,14 +84,14 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		ExtensionIdentifier:String,
 
 		Key:String,
-	) -> Result<(), Common::Enum>;
+	) -> Result<(), Common::ErrorCommon>;
 
 	/// Returns the keys stored for `ExtensionIdentifier`.
 	async fn GetSecretKeys(
 		&self,
 
 		ExtensionIdentifier:String,
-	) -> Result<Vec<String>, Common::Enum> {
+	) -> Result<Vec<String>, Common::ErrorCommon> {
 		let _ = ExtensionIdentifier;
 
 		Ok(Vec::new())
@@ -102,10 +102,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		ListenerHandle:u32,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Secret::OnDidChangeSecret".to_string(),
 		})
 	}

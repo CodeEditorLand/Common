@@ -21,12 +21,12 @@
 /// An `Action::Struct` that resolves with a `Vec` of tuples, where each tuple
 /// contains the folder's `URL`, its name as a `String`, and its zero-based
 /// index.
-pub fn Fn() -> Action::Struct<
-	Arc<dyn Provider::Trait>,
-	Common::Enum,
+pub fn Fn() -> Action::EffectActionRow<
+	Arc<dyn Provider::WorkspaceProviderTrait>,
+	Common::ErrorCommon,
 	Vec<(Url, String, usize)>,
 > {
-	Action::Struct::New(Arc::new(move |Capability:Arc<dyn Provider::Trait>| {
+	Action::EffectActionRow::New(Arc::new(move |Capability:Arc<dyn Provider::WorkspaceProviderTrait>| {
 		Box::pin(async move { Capability.GetWorkSpaceFoldersInfo().await })
 	}))
 }

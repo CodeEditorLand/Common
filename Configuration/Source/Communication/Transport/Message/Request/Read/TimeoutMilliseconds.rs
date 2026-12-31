@@ -1,6 +1,6 @@
 //! # Transport::Request::TimeoutMilliseconds: Struct method
 
-impl Struct {
+impl MessageRequestRow {
 	/// Gets the timeout from metadata, if present.
 	pub fn TimeoutMilliseconds(&self) -> Option<u64> {
 		C!(Meta_Option(self.Metadata, "timeout_ms"))
@@ -10,4 +10,4 @@ impl Struct {
 use serde::{Deserialize, Serialize};
 
 use crate::Transport::{Correlation, Timestamp, Type};
-use super::super::Struct;
+use super::super::MessageRequestRow;

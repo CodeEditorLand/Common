@@ -3,7 +3,7 @@
 /// `Success` sets the success flag, correlation id and payload.
 #[test]
 fn Fn() {
-	let Response = Struct::Success("req-123".to_string(), b"result".to_vec());
+	let Response = MessageResponseRow::Success("req-123".to_string(), b"result".to_vec());
 
 	assert!(Response.Success);
 
@@ -14,4 +14,4 @@ fn Fn() {
 	assert!(Response.Error.is_none());
 }
 
-use super::super::Struct;
+use super::super::MessageResponseRow;

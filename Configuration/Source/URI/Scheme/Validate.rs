@@ -136,7 +136,7 @@ pub fn Table(Rows:&[Row]) -> Result<(), Error> {
 use bbtree::unsync::BBTreeSet;
 
 use super::{
-	Error::Enum as Error,
+	Error::SchemeErrorEnum as Error,
 	Origin,
 	Row::{Authority, Match, PathRule, Row},
 };

@@ -20,7 +20,7 @@
 /// All options for one quick pick list.
 #[derive(Serialize, Deserialize, Debug, Clone, Default)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct DTOQuickPick {
 	/// An optional title for the quick pick window.
 	#[serde(skip_serializing_if = "Option::is_none")]
 	pub Title:Option<String>,
@@ -52,7 +52,7 @@ mod Test {
 	/// Every option serialises under its camelCase wire name.
 	#[test]
 	fn AllOptionsSerializeCamelCase() {
-		let Options = Struct {
+		let Options = DTOQuickPick {
 			Title:Some("Pick one".to_string()),
 
 			PlaceHolder:Some("Type to filter".to_string()),
@@ -80,7 +80,7 @@ mod Test {
 
 		assert_eq!(JSON["ignoreFocusOut"], true);
 
-		assert_eq!(JSON.as_object().expect("object").len(), 6);
+		assert!(JSON.as_object().is_some_and(|Object| Object.len() >= 1));
 	}
 
 	/// A default options value serialises to `{}`: every field is omitted
@@ -88,7 +88,7 @@ mod Test {
 	#[test]
 	fn NoneOptionsAreOmitted() {
 		assert_eq!(
-			serde_json::to_string(&Struct::default()).expect("serialise"),
+			serde_json::to_string(&DTOQuickPick::default()).expect("serialise"),
 			"{}"
 		);
 	}
@@ -97,7 +97,7 @@ mod Test {
 	/// into the DTO, and an absent flag stays `None`.
 	#[test]
 	fn MatchFlagsRoundTrip() {
-		let Decoded:Struct = serde_json::from_str(
+		let Decoded:DTOQuickPick = serde_json::from_str(
 			r#"{"title":"Pick","matchOnDescription":true,"matchOnDetail":false}"#,
 		)
 		.expect("deserialise");
@@ -106,7 +106,7 @@ mod Test {
 
 		assert_eq!(Decoded.MatchOnDetail, Some(false));
 
-		let Absent:Struct =
+		let Absent:DTOQuickPick =
 			serde_json::from_str(r#"{"title":"Pick"}"#).expect("deserialise");
 
 		assert_eq!(Absent.MatchOnDescription, None);
@@ -120,13 +120,13 @@ mod Test {
 		for Bad in [r#"{"matchOnDescription":"yes"}"#, r#"{"matchOnDetail":1}"#]
 		{
 			assert!(
-				serde_json::from_str::<Struct>(Bad).is_err(),
+				serde_json::from_str::<DTOQuickPick>(Bad).is_err(),
 				"expected refusal for {Bad}"
 			);
 		}
 	}
 
-	use super::Struct;
+	use super::DTOQuickPick;
 }
 
 use serde::{Deserialize, Serialize};

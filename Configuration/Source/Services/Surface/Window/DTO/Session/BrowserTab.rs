@@ -4,7 +4,7 @@
 /// surface).
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct SessionBrowserTab {
 	/// The browser tab's identifier.
 	#[serde(rename = "id", alias = "iD")]
 	pub ID:String,

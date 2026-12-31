@@ -32,7 +32,7 @@
 /// An `Action::Struct` that resolves with a unique `u32` handle for the
 /// registration.
 pub fn Fn(
-	ProviderTypeValue:ProviderType::Enum,
+	ProviderTypeValue:ProviderType::DTOProviderType,
 
 	SelectorDTO:Value,
 
@@ -41,8 +41,8 @@ pub fn Fn(
 	ExtensionIdentifierDTO:Value,
 
 	OptionsDTO:Option<Value /* ProviderOptionsDTO */>,
-) -> Action::Struct<Arc<dyn Registry::Trait>, Common::Enum, u32> {
-	Action::Struct::New(Arc::new(move |Registry:Arc<dyn Registry::Trait>| {
+) -> Action::EffectActionRow<Arc<dyn Registry::ContractRegistryTrait>, Common::ErrorCommon, u32> {
+	Action::EffectActionRow::New(Arc::new(move |Registry:Arc<dyn Registry::ContractRegistryTrait>| {
 		let SelectorClone = SelectorDTO.clone();
 
 		let SideCarIdentifierClone = SideCarIdentifier.clone();

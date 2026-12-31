@@ -32,45 +32,45 @@ pub mod DTO;
 
 /// The `env` namespace contract for an environment component.
 #[async_trait]
-pub trait Trait: Environment::Trait + Send + Sync {
+pub trait EnvironmentValues: Environment::RuntimeEnvironment + Send + Sync {
 	/// Returns the host's stable machine identifier.
-	async fn GetMachineID(&self) -> Result<String, Common::Enum>;
+	async fn GetMachineID(&self) -> Result<String, Common::ErrorCommon>;
 
 	/// Returns the current session identifier.
-	async fn GetSessionID(&self) -> Result<String, Common::Enum>;
+	async fn GetSessionID(&self) -> Result<String, Common::ErrorCommon>;
 
 	/// Returns the UI language identifier.
-	async fn GetLanguage(&self) -> Result<String, Common::Enum>;
+	async fn GetLanguage(&self) -> Result<String, Common::ErrorCommon>;
 
 	/// Returns the application name.
-	async fn GetAppName(&self) -> Result<String, Common::Enum>;
+	async fn GetAppName(&self) -> Result<String, Common::ErrorCommon>;
 
 	/// Returns the application root path.
-	async fn GetAppRoot(&self) -> Result<String, Common::Enum>;
+	async fn GetAppRoot(&self) -> Result<String, Common::ErrorCommon>;
 
 	/// Returns the application host identifier.
-	async fn GetAppHost(&self) -> Result<String, Common::Enum>;
+	async fn GetAppHost(&self) -> Result<String, Common::ErrorCommon>;
 
 	/// Returns the application URI scheme.
-	async fn GetURIScheme(&self) -> Result<String, Common::Enum>;
+	async fn GetURIScheme(&self) -> Result<String, Common::ErrorCommon>;
 
 	/// Returns the clipboard's current text.
-	async fn GetClipboard(&self) -> Result<String, Common::Enum>;
+	async fn GetClipboard(&self) -> Result<String, Common::ErrorCommon>;
 
 	/// Returns the default shell path, or `None` when unknown.
-	async fn GetShell(&self) -> Result<Option<String>, Common::Enum>;
+	async fn GetShell(&self) -> Result<Option<String>, Common::ErrorCommon>;
 
 	/// Reports whether telemetry is enabled.
-	async fn IsTelemetryEnabled(&self) -> Result<bool, Common::Enum>;
+	async fn IsTelemetryEnabled(&self) -> Result<bool, Common::ErrorCommon>;
 
 	/// Returns the remote name, or `None` when not remote.
-	async fn GetRemoteName(&self) -> Result<Option<String>, Common::Enum>;
+	async fn GetRemoteName(&self) -> Result<Option<String>, Common::ErrorCommon>;
 
 	/// Returns the UI kind.
-	async fn GetUIKind(&self) -> Result<DTO::UIKind::Enum, Common::Enum>;
+	async fn GetUIKind(&self) -> Result<DTO::UIKind::DTOUIKind, Common::ErrorCommon>;
 
 	/// Returns the current log level.
-	async fn GetLogLevel(&self) -> Result<DTO::LogLevel::Enum, Common::Enum>;
+	async fn GetLogLevel(&self) -> Result<DTO::LogLevel::DTOLogLevel, Common::ErrorCommon>;
 
 	/// Opens `URI` externally, optionally with `Options`.
 	async fn OpenExternal(
@@ -79,20 +79,20 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		URI:Url,
 
 		Options:Option<Value>,
-	) -> Result<bool, Common::Enum>;
+	) -> Result<bool, Common::ErrorCommon>;
 
 	/// Resolves `URI` to an externally reachable URI.
-	async fn AsExternalURI(&self, URI:Url) -> Result<Url, Common::Enum>;
+	async fn AsExternalURI(&self, URI:Url) -> Result<Url, Common::ErrorCommon>;
 
 	/// Subscribes to `env.onDidChangeShell` for `ListenerHandle`.
 	async fn OnDidChangeShell(
 		&self,
 
 		ListenerHandle:u32,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Environment::OnDidChangeShell".to_string(),
 		})
 	}
@@ -102,10 +102,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		ListenerHandle:u32,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Environment::OnDidChangeTelemetryEnabled".to_string(),
 		})
 	}
@@ -115,10 +115,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		ListenerHandle:u32,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Environment::OnDidChangeLogLevel".to_string(),
 		})
 	}
@@ -128,10 +128,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		ListenerHandle:u32,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Environment::OnDidChangeRemoteName".to_string(),
 		})
 	}

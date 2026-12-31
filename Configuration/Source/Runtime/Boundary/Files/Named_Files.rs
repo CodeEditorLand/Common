@@ -4,7 +4,7 @@
 pub fn Fn(Directory:&Path, Names:&[&str], Out:&mut Vec<String>) {
 	let Skip_File = |Name:&str| !Names.contains(&Name);
 
-	let Options = Hosted::Scan::Options::Struct {
+	let Options = Hosted::Scan::Options::ScanOptionsRow {
 		Extensions:&[],
 		Suffixes:&[],
 		Skip_Directories:&[],

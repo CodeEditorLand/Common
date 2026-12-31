@@ -3,7 +3,7 @@
 /// One text editor's observable state.
 #[derive(Serialize, Deserialize, Debug, Clone, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct EditorTextEditor {
 	/// The URI of the edited document.
 	#[serde(
 		rename = "documentUri",

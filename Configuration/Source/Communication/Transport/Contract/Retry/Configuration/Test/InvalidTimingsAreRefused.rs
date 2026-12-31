@@ -4,26 +4,26 @@
 /// and a maximum delay below the base delay.
 #[test]
 fn Fn() {
-	assert!(Struct::default().Validate().is_ok());
+	assert!(RetryConfigurationRow::default().Validate().is_ok());
 
 	assert!(
-		Struct { MaximumAttempts:0, ..Struct::default() }.Validate().is_err()
+		RetryConfigurationRow { MaximumAttempts:0, ..Struct::default() }.Validate().is_err()
 	);
 
 	assert!(
-		Struct { BaseDelay:Duration::ZERO, ..Struct::default() }
+		RetryConfigurationRow { BaseDelay:Duration::ZERO, ..Struct::default() }
 			.Validate()
 			.is_err()
 	);
 
 	assert!(
-		Struct { MaximumDelay:Duration::ZERO, ..Struct::default() }
+		RetryConfigurationRow { MaximumDelay:Duration::ZERO, ..Struct::default() }
 			.Validate()
 			.is_err()
 	);
 
 	assert!(
-		Struct {
+		RetryConfigurationRow {
 			BaseDelay:Duration::from_secs(5),
 
 			MaximumDelay:Duration::from_secs(1),
@@ -36,4 +36,4 @@ fn Fn() {
 
 use std::time::Duration;
 
-use super::super::Struct;
+use super::super::RetryConfigurationRow;

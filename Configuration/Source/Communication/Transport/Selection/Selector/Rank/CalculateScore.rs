@@ -1,13 +1,13 @@
 //! # Transport::Selector::Rank::CalculateScore: calculates a suitability score for a transport given the context
 
-impl super::super::Struct {
+impl super::super::SelectionSelectorRow {
 	/// Calculates a suitability score for a transport given the context.
 	pub(super) fn CalculateScore(
 		&self,
 
-		TransportKind:Type::Enum,
+		TransportKind:Type::TransportMessageEnum,
 
-		Context:&Context::Struct,
+		Context:&Context::MessageContextRow,
 	) -> f64 {
 		let mut Score = 0.0;
 
@@ -23,9 +23,9 @@ impl super::super::Struct {
 		let Environment = Context.Environment();
 
 		match (Environment.IsWeb, TransportKind) {
-			(true, Type::Enum::WASM) => Score += 50.0,
+			(true, Type::TransportMessageEnum::WASM) => Score += 50.0,
 
-			(false, Type::Enum::IPC) => Score += 40.0,
+			(false, Type::TransportMessageEnum::IPC) => Score += 40.0,
 
 			_ => {},
 		}
@@ -37,33 +37,33 @@ impl super::super::Struct {
 		// function. Only preferences are ranked here.
 
 		Score += match Requirement.Performance {
-			PerformanceLevel::Enum::Critical => {
+			PerformanceLevel::EnvironmentPerformanceLevel::Critical => {
 				match TransportKind {
-					Type::Enum::IPC => 40.0,
+					Type::TransportMessageEnum::IPC => 40.0,
 
-					Type::Enum::gRPC => 20.0,
+					Type::TransportMessageEnum::gRPC => 20.0,
 
-					Type::Enum::WASM => 0.0,
+					Type::TransportMessageEnum::WASM => 0.0,
 
-					Type::Enum::Unknown => 0.0,
+					Type::TransportMessageEnum::Unknown => 0.0,
 				}
 			},
 
-			PerformanceLevel::Enum::High => {
+			PerformanceLevel::EnvironmentPerformanceLevel::High => {
 				match TransportKind {
-					Type::Enum::IPC => 30.0,
+					Type::TransportMessageEnum::IPC => 30.0,
 
-					Type::Enum::gRPC => 20.0,
+					Type::TransportMessageEnum::gRPC => 20.0,
 
-					Type::Enum::WASM => 10.0,
+					Type::TransportMessageEnum::WASM => 10.0,
 
-					Type::Enum::Unknown => 0.0,
+					Type::TransportMessageEnum::Unknown => 0.0,
 				}
 			},
 
-			PerformanceLevel::Enum::Medium => 10.0,
+			PerformanceLevel::EnvironmentPerformanceLevel::Medium => 10.0,
 
-			PerformanceLevel::Enum::Low => 0.0,
+			PerformanceLevel::EnvironmentPerformanceLevel::Low => 0.0,
 		};
 
 		match Requirement.MaximumLatencyMilliseconds {

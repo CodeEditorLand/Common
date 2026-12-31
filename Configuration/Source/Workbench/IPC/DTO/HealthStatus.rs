@@ -38,7 +38,7 @@ pub mod SeverityLevel {
 		Serialize,
 		Deserialize,
 	)]
-	pub enum Enum {
+	pub enum HealthStatusSeverityLevel {
 		/// Lowest severity.
 		Low,
 

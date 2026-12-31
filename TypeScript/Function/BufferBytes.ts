@@ -13,6 +13,8 @@
  *
  * - Views are returned as a `Uint8Array` over the same memory (not copied).
  * - A plain object with only numeric string keys (`{"0": 1}`) is not treated as a byte map here.
+ * - Atom classification: bytes are a slot payload atom (`Uint8Array`); this
+ *   boundary returns no Container row.
  */
 
 import DecodeBase64 from "./DecodeBase64.js";

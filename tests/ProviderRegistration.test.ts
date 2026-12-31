@@ -218,13 +218,13 @@ describe("ProviderRegistration", () => {
 
 		const Stored = Ledger.Entries()[0];
 
-		expect(Stored?.Family).toBe("webview");
+		expect(Stored?.Body.Family).toBe("webview");
 
-		expect(Stored?.Owner).toBe("Sky/Bridge");
+		expect(Stored?.Body.Owner).toBe("Sky/Bridge");
 
-		expect(Stored?.Value).toBe(1);
+		expect(Stored?.Body.Value).toBe(1);
 
-		expect(Stored?.ID).toMatch(/^[0-9a-f]+$/);
+		expect(Stored?.Body.ID).toMatch(/^[0-9a-f]+$/);
 
 		const Updated = Broker.ReplaceWebview("view:tree", "Sky/Bridge");
 

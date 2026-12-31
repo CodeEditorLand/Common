@@ -16,7 +16,7 @@
 /// The severity of a message shown to the user; controls the notification's
 /// visual style (e.g., icon, color).
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, Hash)]
-pub enum Enum {
+pub enum DTOSeverityEnum {
 	/// An informational message.
 	Info,
 

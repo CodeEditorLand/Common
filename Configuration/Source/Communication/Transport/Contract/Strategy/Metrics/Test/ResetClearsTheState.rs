@@ -4,14 +4,14 @@
 /// value.
 #[test]
 fn Fn() {
-	let mut Metrics = Struct::New();
+	let mut Metrics = StrategyMetricsRow::New();
 
-	Metrics.SetCircuitBreakerState(Breaker::Enum::Open);
+	Metrics.SetCircuitBreakerState(Breaker::StrategyBreaker::Open);
 
 	Metrics.Reset();
 
-	assert_eq!(Metrics.CircuitBreaker(), Breaker::Enum::Closed);
+	assert_eq!(Metrics.CircuitBreaker(), Breaker::StrategyBreaker::Closed);
 }
 
 use crate::Transport::Strategy::Breaker;
-use super::super::Struct;
+use super::super::StrategyMetricsRow;

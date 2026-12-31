@@ -3,12 +3,12 @@
 /// The folders added and removed by one workspace-folder change.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct FolderWorkspaceFoldersChangeEvent {
 	/// The folders added to the workspace.
-	pub Added:Vec<super::WorkspaceFolder::Struct>,
+	pub Added:Vec<super::WorkspaceFolder::FolderWorkspaceFolder>,
 
 	/// The folders removed from the workspace.
-	pub Removed:Vec<super::WorkspaceFolder::Struct>,
+	pub Removed:Vec<super::WorkspaceFolder::FolderWorkspaceFolder>,
 }
 
 use serde::{Deserialize, Serialize};

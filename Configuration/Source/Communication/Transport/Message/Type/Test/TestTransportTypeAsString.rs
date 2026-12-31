@@ -3,13 +3,13 @@
 /// The four canonical spellings are returned by `AsString`.
 #[test]
 fn Fn() {
-	assert_eq!(Enum::gRPC.AsString(), "gRPC");
+	assert_eq!(TransportMessageEnum::gRPC.AsString(), "gRPC");
 
-	assert_eq!(Enum::IPC.AsString(), "IPC");
+	assert_eq!(TransportMessageEnum::IPC.AsString(), "IPC");
 
-	assert_eq!(Enum::WASM.AsString(), "WASM");
+	assert_eq!(TransportMessageEnum::WASM.AsString(), "WASM");
 
-	assert_eq!(Enum::Unknown.AsString(), "unknown");
+	assert_eq!(TransportMessageEnum::Unknown.AsString(), "unknown");
 }
 
-use super::super::Enum;
+use super::super::TransportMessageEnum;

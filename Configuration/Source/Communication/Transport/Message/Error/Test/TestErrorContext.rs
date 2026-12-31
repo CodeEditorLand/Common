@@ -3,7 +3,7 @@
 /// Builder setters record method, correlation id and context.
 #[test]
 fn Fn() {
-	let Error = Struct::New(Code::Enum::Timeout, "Request timed out")
+	let Error = MessageErrorRow::New(Code::StrategyCodeEnum::Timeout, "Request timed out")
 		.WithMethod("ping")
 		.WithCorrelationID("12345")
 		.WithContext("endpoint", "localhost:50051");
@@ -18,5 +18,5 @@ fn Fn() {
 	);
 }
 
-use super::super::Struct;
+use super::super::MessageErrorRow;
 use crate::Transport::Strategy::Code;

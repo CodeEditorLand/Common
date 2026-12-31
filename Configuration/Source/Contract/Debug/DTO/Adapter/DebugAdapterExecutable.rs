@@ -3,7 +3,7 @@
 /// An executable debug adapter descriptor.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct AdapterDebugAdapterExecutable {
 	/// The executable's command.
 	pub Command:String,
 

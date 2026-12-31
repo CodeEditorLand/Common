@@ -101,4 +101,4 @@ impl Enum {
 	}
 }
 
-use super::{super::Enum, Enum as Lane};
+use super::{super::Enum, ChannelPriorityEnum as Lane};

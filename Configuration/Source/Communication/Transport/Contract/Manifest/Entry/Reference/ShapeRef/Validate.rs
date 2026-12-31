@@ -1,6 +1,6 @@
 //! # Transport::Manifest::Entry::Reference::ShapeRef::Validate: validate the shape reference
 
-impl super::Struct {
+impl super::ReferenceShapeRef {
 	/// Validate the shape reference: `Source = None` carries no name or schema
 	/// id; any other source names the shape and, when present, its schema id.
 	pub fn Validate(&self) -> Result<(), String> {
@@ -26,4 +26,4 @@ impl super::Struct {
 }
 
 use crate::Transport::Manifest::Validate::CheckIdentifier;
-use super::super::super::Vocabulary::ShapeSource::Enum as ShapeSource;
+use super::super::super::Vocabulary::ShapeSource::VocabularyShapeSource as ShapeSource;

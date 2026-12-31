@@ -20,16 +20,17 @@ and format CLI; [`Common`][Common] 🧑🏻‍🏭 keeps its helper scripts at
 ## Table of Contents 📑
 
 1. [Overview](#overview)
-2. [Architecture Principles](#architecture-principles)
-3. [Trait Architecture](#trait-architecture)
-4. [Effect System](#effect-system)
-5. [Environment and Dependency Injection](#environment-and-dependency-injection)
-6. [Data Transfer Objects](#data-transfer-objects)
-7. [Error Model](#error-model)
-8. [Transport Layer](#transport-layer)
-9. [Telemetry](#telemetry)
-10. [Service Domain Map](#service-domain-map)
-11. [Related Documentation](#related-documentation)
+2. [Canonical Type System](#canonical-type-system)
+3. [Architecture Principles](#architecture-principles)
+4. [Trait Architecture](#trait-architecture)
+5. [Effect System](#effect-system)
+6. [Environment and Dependency Injection](#environment-and-dependency-injection)
+7. [Data Transfer Objects](#data-transfer-objects)
+8. [Error Model](#error-model)
+9. [Transport Layer](#transport-layer)
+10. [Telemetry](#telemetry)
+11. [Service Domain Map](#service-domain-map)
+12. [Related Documentation](#related-documentation)
 
 ---
 
@@ -78,11 +79,45 @@ ecosystem:
 | Language               | `Rust` (edition 2024) with `TypeScript` companions                                                                                                                                                                   |
 | Crate type             | Library (`rlib`); no binary                                                                                                                                                                                          |
 | Crate root             | `Configuration/Source/Library.rs`                                                                                                                                                                                    |
-| Workspace dependencies | Substrate crates `Composite`, `Compositional`, `Connective`, `Console`, `Hosted`, `Lexeme`, `Store`                                                                                                                  |
+| Workspace dependencies | Substrate crates `Carrier`, `Composite`, `Compositional`, `Connective`, `Console`, `Hosted`, `Lexeme`, `Store`                                                                                                       |
 | External dependencies  | `anyhow`, `async-trait`, `futures`, `log`, `rand`, `serde`, `serde_json`, `tauri`, `thiserror`, `tokio`, `url`, `uuid`                                                                                               |
 | Consumers              | [`Air`][Air] 🪁, [`Cache`][Cache] 📦, [`Echo`][Echo] 📣, [`Grove`][Grove] 🌳, [`Maintain`][Maintain] 💪🏻, [`Mist`][Mist] 🌫️, [`Mountain`][Mountain] ⛰️, [`Rest`][Rest] ⛱️, [`SideCar`][SideCar] 🚃, [`Vine`][Vine] 🌿 |
 | Build                  | `Maintain Build --Variant <name>` or `Maintain Build --Profile <name>`; [`Maintain`][Maintain] 💪🏻 owns the build, update and format CLI                                                                              |
 | Helper scripts         | `Source/prepublishOnly.sh` (compiles `Configuration/Source` with [Rest][Rest] ⛱️), `Source/RestBinary.source` (resolves the [Rest][Rest] binary)                                                                     |
+
+---
+
+## Canonical Type System 📐
+
+`Common::Notice` is the Common owner of the canonical Container / Carrier
+Algebra. It does `pub use Carrier::*;` from the domain-neutral
+`Substrate/Carrier` crate and adds Common domain subjects and aliases:
+`Container<Subject: Kind>` = `Notice<Subject: Kind>`, `Row`/`Item`,
+`Link<R>`/`Edge<R>` with closed `RelationKind::Enum`/`Relation` markers,
+`Facet`/`Facets`, `Channel`/`NoticeChannelRoute`/`NoticeChannelDelivery`,
+`Placeholder<Container = ContainerRef, Notice = EntityID>`, Container
+measurement types and `Define_Notice_Kind!`.
+
+`Surface` is a thin domain namespace over `Notice<SurfaceKind>`
+(`Container<SurfaceKind>`): `Kind`, `Pattern`, `State`, `Validate` (with
+`Conform`), `Measurement`, `Descriptor`, `TypeShape` (`DescriptionCatalog`,
+`ShapeFactCatalog`), `Gap` (with `Graph`), `Report`, `Project`, `Operation`,
+`Process`, `Knowledge`, `Effect`, `Facet`, `Channel` and `Mapping`. The old
+`Surface::Graph`/`Schema`/`Closure` and `SurfaceTaxonomy` copies are deleted and
+folded into the one schema; `Common::Services::Surface` is the interface-facing
+service-contract module, not the framework.
+
+The Canonical Type Ontology metadata layer (`TypeDescriptor` = Container row
+with `TypeID = NoticeID`/`EntityID`, `TypeRegistry`, `TypeGraph`, `TypeSchema`,
+`TypeInstance`, `TypeRelation`, `TypeFamily`, `TypeCategory`, `MetaType`,
+`TypeRole`, `Capability`, `UniversalType`) lives at
+`Substrate/Carrier/Source/Ontology.rs` + `Source/Ontology/**`, re-exported at the
+`Carrier` root and through `Common::Notice`; its typed migration manifest lives
+at `Substrate/Carrier/Source/Ontology/Migration.rs` + `Migration/**`. Behavior
+contracts for the row/alias/link/facet/channel/measurement model live in
+`Element/Common/Test/TypeSystem.rs` + `Test/TypeSystem/**`; Surface behavior
+contracts live in `Configuration/Source/Surface/Test.rs`. See
+[Container / Carrier Algebra](../../../../Documentation/GitHub/ContainerCarrierAlgebra.md).
 
 ---
 
@@ -98,6 +133,7 @@ ecosystem:
 | **No Element Dependencies**  | The crate depends on Substrate crates and the external crates in `Cargo.toml`; no Element crate is a dependency.                      | `Cargo.toml`                                                                                                                                 |
 | **Shared Policy Tables**     | Probe, profile, agent, route-shell, lifecycle and Tauri-config policy live in one owner.                                              | `Configuration/Source/Domain/`                                                                                                               |
 | **Bundler Parity**           | One define table is mirrored to [Wind][Wind] 🍃 so bundlers cannot drift.                                                             | `Configuration/Source/Runtime/Build/`                                                                                                        |
+| **Canonical Row Algebra**    | Every concept is a typed Container/Notice row over the shared Carrier core; aliases and projections derive from the one schema.       | `Configuration/Source/Notice.rs`, `Configuration/Source/NoticeSupport.rs`, `Substrate/Carrier/Source/Ontology.rs`                             |
 
 ---
 
@@ -420,7 +456,7 @@ pub trait Trait: Send + Sync {
 | `Transport::Message`                  | `Request`, `Response`, `Error`, `Config`, `Context` and `Type` values                                                                                                                                                                                                                                                                                          |
 | `Transport::Contract::Retry`          | `Decision::Decide` decides whether a failure may be replayed from the effect kind (`ReadOnly`, `Mutating`, `Unknown`) and commit state (`NotStarted`, `Committed`, `Unknown`); an uncertain mutation is `Unresolved`                                                                                                                                           |
 | `Transport::Contract::CircuitBreaker` | Circuit-breaker state and configuration                                                                                                                                                                                                                                                                                                                        |
-| `Transport::Contract::Manifest`       | Typed manifest rows (`Entry`, `Channel`, `Wire`), validation and lookup; [`Maintain`][Maintain] 💪🏻 derives manifest rows from [Rest][Rest] ⛱️ facts, [Common][Common] 🧑🏻‍🏭 IPC/SkyEvent registries and Domain Route tables, the derived protocol rows in `Target/Knowledge.redb`, and Maintain's ReverseRoutes/HandlerRegistry/EffectClaims/ChannelServer tables |
+| `Transport::Contract::Manifest`       | Typed manifest Container rows (`EntryRow = Container<EntryKind>`, `ChannelRow = Container<ChannelRowKind>`, `Wire`; `Entry`/`Channel` remain row aliases), validation and lookup; [`Maintain`][Maintain] 💪🏻 derives manifest rows from [Rest][Rest] ⛱️ facts, [Common][Common] 🧑🏻‍🏭 IPC/SkyEvent registries and Domain Route tables, the derived protocol rows in `Target/Knowledge.redb`, and Maintain's ReverseRoutes/HandlerRegistry/EffectClaims/ChannelServer tables |
 | `Transport::Selection`                | `Selector`, `Environment` and `Registry`; selection admits candidates before ranking, with a default priority order of `WASM`, then `gRPC` on `wasm32` or `IPC`, then `gRPC` elsewhere                                                                                                                                                                         |
 | `Transport::Time`                     | `Correlation` (UUID correlation ids) and `Timestamp` (`u64` microseconds since the Unix epoch)                                                                                                                                                                                                                                                                 |
 
@@ -487,6 +523,9 @@ Configuration/Source/
 |                       Progress, Search, Secret
 +-- Communication.rs    namespace router
 +-- Container.ts        TypeScript entry
++-- Notice.rs           Container/Notice row aliases over Substrate/Carrier
++-- NoticeSupport.rs    Supporting views, traits, channel route/delivery
++-- Surface.rs + Surface/  Thin Notice<SurfaceKind> domain namespace
 +-- Contract.rs         namespace router
 +-- Domain.rs           namespace router
 +-- EffectSmol.ts       TypeScript entry

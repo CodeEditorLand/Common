@@ -31,8 +31,8 @@ pub fn Fn(
 	Owner:String,
 
 	EntriesDTOValue:Value,
-) -> Action::Struct<Arc<dyn Manager::Trait>, Common::Enum, ()> {
-	Action::Struct::New(Arc::new(move |Capability:Arc<dyn Manager::Trait>| {
+) -> Action::EffectActionRow<Arc<dyn Manager::DiagnosticManager>, Common::ErrorCommon, ()> {
+	Action::EffectActionRow::New(Arc::new(move |Capability:Arc<dyn Manager::DiagnosticManager>| {
 		let OwnerClone = Owner.clone();
 
 		let EntriesClone = EntriesDTOValue.clone();

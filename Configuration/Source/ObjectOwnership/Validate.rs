@@ -20,12 +20,12 @@
 use bbtree::unsync::BBTreeSet;
 
 use super::{
-	Disposal::Enum as Disposal,
+	Disposal::ObjectOwnershipDisposalEnum as Disposal,
 	Dom,
-	Family::Enum as Family,
-	IDShape::Enum as IDShape,
-	OwnerRole::Enum as OwnerRole,
-	Registration::Enum as Registration,
+	Family::ObjectOwnershipFamilyEnumType as Family,
+	IDShape::ObjectOwnershipIDShapeEnum as IDShape,
+	OwnerRole::ObjectOwnershipOwnerRoleEnum as OwnerRole,
+	Registration::ObjectOwnershipRegistrationEnum as Registration,
 	Row::Row,
 };
 

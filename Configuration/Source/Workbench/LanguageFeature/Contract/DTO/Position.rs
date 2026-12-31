@@ -192,7 +192,7 @@ pub mod Coordinate {
 /// building block for many other DTOs.
 #[derive(Serialize, Deserialize, Debug, Clone, Copy)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct DTOPosition {
 	/// The zero-based line number.
 	pub LineNumber:u32,
 

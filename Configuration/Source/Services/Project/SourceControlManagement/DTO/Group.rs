@@ -16,7 +16,7 @@
 /// A named group of resources under one provider.
 #[derive(Serialize, Deserialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct DTOGroup {
 	/// The handle of the provider that owns this group.
 	pub ProviderHandle:u32,
 

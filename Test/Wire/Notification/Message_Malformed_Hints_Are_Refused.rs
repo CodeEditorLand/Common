@@ -7,7 +7,7 @@
 
 #[test]
 fn Fn() {
-	use Common::UserInterface::DTO::Message::Struct as Message;
+	use Common::UserInterface::DTO::Message::DTOMessageRow as Message;
 
 	for Bad in [
 		r#"{"useCustom":"yes"}"#,

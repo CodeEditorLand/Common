@@ -16,7 +16,7 @@
 /// Configuration update: a key, a value, and the scope the change applies to.
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct DTOUpdateRow {
 	/// Configuration setting key.
 	pub Key:String,
 
@@ -24,7 +24,7 @@ pub struct Struct {
 	pub Value:Value,
 
 	/// Scope the change applies to.
-	pub Scope:ProviderScope::Enum,
+	pub Scope:ProviderScope::DTOProviderScope,
 }
 
 use serde::{Deserialize, Serialize};

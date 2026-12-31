@@ -3,7 +3,7 @@
 /// One category's quota snapshot.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct QuotaChatQuotaSnapshot {
 	/// The percentage of quota remaining.
 	pub PercentRemaining:f64,
 

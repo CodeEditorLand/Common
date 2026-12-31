@@ -4,7 +4,7 @@
 /// kind.
 #[test]
 fn Fn() {
-	let Error = Struct::Timeout("Operation timed out")
+	let Error = MessageErrorRow::Timeout("Operation timed out")
 		.WithMethod("get_file")
 		.WithCorrelationID("abc-123")
 		.WithTransportKind("grpc");
@@ -20,4 +20,4 @@ fn Fn() {
 	assert!(FullMessage.contains("transport: grpc"));
 }
 
-use super::super::Struct;
+use super::super::MessageErrorRow;

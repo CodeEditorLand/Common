@@ -3,9 +3,9 @@
 /// Retryability delegates to the error code.
 #[test]
 fn Fn() {
-	assert!(Struct::Connection("Connection failed").IsRetryable());
+	assert!(MessageErrorRow::Connection("Connection failed").IsRetryable());
 
-	assert!(!Struct::InvalidRequest("Bad params").IsRetryable());
+	assert!(!MessageErrorRow::InvalidRequest("Bad params").IsRetryable());
 }
 
-use super::super::Struct;
+use super::super::MessageErrorRow;

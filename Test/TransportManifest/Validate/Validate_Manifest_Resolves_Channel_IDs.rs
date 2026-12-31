@@ -17,7 +17,7 @@ fn Fn() {
 
 	let mut Unknown = ChannelEntry();
 
-	Unknown.ChannelID = Some(ChannelID::New("missing"));
+	Unknown.Body.ChannelID = Some(ChannelID::New("missing"));
 
 	assert!(Validate::Manifest(&[Unknown], &[ChannelRow]).is_err());
 

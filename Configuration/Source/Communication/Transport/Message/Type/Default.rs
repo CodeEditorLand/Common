@@ -18,7 +18,7 @@
 //! - `DetectEnvironment` never inspects the actual host beyond `cfg`.
 
 /// Default transport detector using environment detection.
-pub struct Struct;
+pub struct TypeDefault;
 
 mod DetectEnvironment;
 
@@ -26,4 +26,4 @@ mod ImplTrait;
 
 mod ListAvailable;
 
-use crate::Transport::Type::{Detector, Detector::Trait as _, Enum};
+use crate::Transport::Type::{Detector, Detector::TypeDetector as _, TransportMessageEnum};

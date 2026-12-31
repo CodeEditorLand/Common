@@ -1,6 +1,6 @@
 //! # Transport::Manifest::Entry::Row::Entry::ValidateTransports: the primary Wire and the Transports list must agree
 
-impl super::Struct {
+impl super::RowEntryRow {
 	/// The primary `Wire` and the `Transports` list must agree.
 	pub(super) fn ValidateTransports(&self) -> Result<(), String> {
 		if self.Wire == Wire::None {
@@ -52,4 +52,4 @@ impl super::Struct {
 
 use bbtree::unsync::BBTreeSet;
 
-use super::super::super::Vocabulary::Wire::Enum as Wire;
+use super::super::super::Vocabulary::Wire::VocabularyWire as Wire;

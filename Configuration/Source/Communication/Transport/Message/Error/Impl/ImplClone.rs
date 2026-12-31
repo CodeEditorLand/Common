@@ -1,6 +1,6 @@
 //! # Transport::Error::Clone: Struct implementation
 
-impl Clone for Struct {
+impl Clone for MessageErrorRow {
 	fn clone(&self) -> Self {
 		Self {
 			Code:self.Code,
@@ -25,4 +25,4 @@ impl Clone for Struct {
 use std::fmt;
 
 use crate::Transport::Strategy::Code;
-use super::super::Struct;
+use super::super::MessageErrorRow;

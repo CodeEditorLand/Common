@@ -3,7 +3,7 @@
 /// The keys changed in one storage scope.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct DTOStorageChangeEvent {
 	/// Whether the change applies to global storage.
 	pub IsGlobalScope:bool,
 

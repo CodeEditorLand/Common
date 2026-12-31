@@ -1,6 +1,6 @@
 //! # Transport::Response::Validate: Struct method
 
-impl Struct {
+impl MessageResponseRow {
 	/// Validates the response's correlation id and success/error agreement.
 	///
 	/// # Errors
@@ -29,4 +29,4 @@ impl Struct {
 use serde::{Deserialize, Serialize};
 
 use crate::Transport::{Correlation, Strategy, Timestamp};
-use super::super::{Error, Struct};
+use super::super::{Error, MessageResponseRow};

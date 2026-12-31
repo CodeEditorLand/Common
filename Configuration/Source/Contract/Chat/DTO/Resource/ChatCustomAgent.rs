@@ -3,7 +3,7 @@
 /// A custom chat agent resource.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct ResourceChatCustomAgent {
 	/// The URI of the agent file.
 	#[serde(rename = "uri", alias = "uRI")]
 	pub URI:String,

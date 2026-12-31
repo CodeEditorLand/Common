@@ -20,6 +20,11 @@
  * - Does not validate `extra` at runtime; the cast in `makeError` trusts `R`.
  * - Does not capture stacks, subclass `Error`, or pass `instanceof Error`.
  * - `Tagged` is structural: any object with the matching `type` literal is assignable.
+ *
+ * ## Classification (Container/Carrier/Ontology)
+ *
+ * - Atom payloads: `Tagged<E, R>`, `NotFoundError`, `TimeoutError`, `StateLockPoisoned` and `UnhandledError` are discriminated error atoms (`type` literal + payload); `makeError` and `Errors` are atom constructors.
+ * - The canonical first-party error rows are `ErrorDescriptor`/`ErrorWire` (Container rows) in `TypeScript/Function/ErrorTaxonomy.ts`; `SerializeError` maps these error atoms (and thrown strings/Error instances/wire payloads) onto one `ErrorWire` row. No parallel Container row family is defined here.
  */
 
 export type { default as Tagged } from "./Errors/Type/Tagged.js";

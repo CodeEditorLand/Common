@@ -2,8 +2,12 @@
 
 /// A valid request row used as the mutation base.
 pub(crate) fn Fn() -> Entry {
-	Entry {
-		ID:"ipc:configuration:get".to_string(),
+	let ID = "ipc:configuration:get".to_string();
+
+	Common::Transport::Manifest::Entry::Build_Entry_Row(
+		ID.clone(),
+		EntryBody {
+		ID,
 
 		Kind:Kind::Request,
 
@@ -34,12 +38,13 @@ pub(crate) fn Fn() -> Entry {
 
 		Cancellation:Cancellation::Operation("$cancel"),
 
-		Priority:Priority::Enum::High,
+		Priority:Priority::ChannelPriorityEnum::High,
 
 		Owner:Plane::Tauri,
 
 		Transports:vec![Wire::TauriChannel, Wire::gRPCNative],
-	}
+		},
+	)
 }
 
 use Common::{
@@ -56,6 +61,7 @@ use Common::{
 				Direction,
 				EffectClaimRef,
 				Entry,
+				EntryBody,
 				HandlerRef,
 				Kind,
 				Plane,

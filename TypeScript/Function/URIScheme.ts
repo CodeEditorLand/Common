@@ -9,7 +9,9 @@
  *   normalizes `Value` through `NormalizeURIKey`, converts it through
  *   `NormalizeURIComponents`, lowercases the scheme, resolves the generated
  *   registry row, validates the row's authority/path rule and reports whether
- *   the requested ingress `Origin` may use the scheme.
+ *   the requested ingress `Origin` may use the scheme. The result is the
+ *   canonical `Container<ResolvedURISchemeKind>` row; its typed fields live in
+ *   `Body` and its identity is `NoticeID`.
  * - `OriginMayUseURIScheme(Value, RequestOrigin) -> boolean`: whether a valid
  *   URI's scheme row allows the ingress origin.
  * - `IsURISchemeSyntax(Scheme) -> boolean`: re-export of the generated RFC
@@ -35,12 +37,16 @@ import {
 	type URISchemeRow,
 } from "../Generated/URISchemeRegistry.js";
 
+import type { Container, Kind, NoFacets } from "../Interface/Container.js";
+
+import { CreateContainer } from "./Container.js";
+
 import NormalizeURIKey, { NormalizeURIComponents } from "./NormalizeURIKey.js";
 
 import { Origin } from "./Origin.js";
 
-/** One URI resolved against the generated scheme registry. */
-export interface ResolvedURIScheme {
+/** Typed body of one URI resolved against the generated scheme registry Container row. */
+export interface ResolvedURISchemeBody {
 	readonly Row: URISchemeRow;
 
 	readonly Key: string;
@@ -57,6 +63,16 @@ export interface ResolvedURIScheme {
 
 	readonly Valid: boolean;
 }
+
+/** Kind schema of one resolved URI scheme Container row. */
+export interface ResolvedURISchemeKind extends Kind {
+	readonly Body: ResolvedURISchemeBody;
+	readonly Name: "ResolvedURIScheme";
+	readonly Facets: NoFacets;
+}
+
+/** One URI resolved against the generated scheme registry as a Container row. */
+export type ResolvedURIScheme = Container<ResolvedURISchemeKind>;
 
 /** Resolves a URI-shaped value against the generated scheme registry. */
 export const ResolveURIScheme = (
@@ -86,23 +102,26 @@ export const ResolveURIScheme = (
 
 	const Row = FindURISchemeRow(Scheme);
 
-	return {
-		Authority,
+	return CreateContainer<ResolvedURISchemeKind>(
+		`ResolvedURIScheme:${Scheme}:${Key}`,
+		{
+			Authority,
 
-		Key,
+			Key,
 
-		Origin: RequestOrigin,
+			Origin: RequestOrigin,
 
-		OriginAllowed: URISchemeOriginAllows(Scheme, RequestOrigin),
+			OriginAllowed: URISchemeOriginAllows(Scheme, RequestOrigin),
 
-		Path,
+			Path,
 
-		Row,
+			Row,
 
-		Scheme,
+			Scheme,
 
-		Valid: ValidateURISchemeAuthorityPath(Scheme, Authority, Path),
-	};
+			Valid: ValidateURISchemeAuthorityPath(Scheme, Authority, Path),
+		},
+	);
 };
 
 /** Whether the ingress origin may name the URI's scheme. */
@@ -113,7 +132,7 @@ export const OriginMayUseURIScheme = (
 ): boolean => {
 	const Resolved = ResolveURIScheme(Value, RequestOrigin);
 
-	return Resolved !== undefined && Resolved.OriginAllowed;
+	return Resolved !== undefined && Resolved.Body.OriginAllowed;
 };
 
 export { IsURISchemeSyntax };

@@ -25,7 +25,7 @@
 /// (`window.createInputBox`).
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct SessionInputBoxSession {
 	/// The host-assigned session identifier.
 	#[serde(rename = "id", alias = "iD")]
 	pub ID:u32,

@@ -5,34 +5,34 @@
 /// `Retryable` is the transport-level classification (see
 /// `Strategy::Code::IsRetryable`). It is necessary but not sufficient.
 pub fn Fn(
-	Effect:super::Effect::Enum,
+	Effect:super::Effect::DecisionEffectEnum,
 
-	Commit:super::Commit::Enum,
+	Commit:super::Commit::DecisionCommit,
 
 	Retryable:bool,
-) -> super::Enum {
+) -> super::RetryDecisionEnum {
 	if !Retryable {
-		return super::Enum::DoNotRetry;
+		return super::RetryDecisionEnum::DoNotRetry;
 	}
 
 	match Effect {
 		// A read has no commit to duplicate.
-		super::Effect::Enum::ReadOnly => super::Enum::Retry,
+		super::Effect::DecisionEffectEnum::ReadOnly => super::RetryDecisionEnum::Retry,
 
-		super::Effect::Enum::Mutating => {
+		super::Effect::DecisionEffectEnum::Mutating => {
 			match Commit {
 				// The request never landed, so replaying cannot duplicate it.
-				super::Commit::Enum::NotStarted => super::Enum::Retry,
+				super::Commit::DecisionCommit::NotStarted => super::RetryDecisionEnum::Retry,
 
 				// The change already happened; a replay would apply it twice.
-				super::Commit::Enum::Committed => super::Enum::DoNotRetry,
+				super::Commit::DecisionCommit::Committed => super::RetryDecisionEnum::DoNotRetry,
 
 				// A timeout is not proof that the change did not happen.
-				super::Commit::Enum::Unknown => super::Enum::Unresolved,
+				super::Commit::DecisionCommit::Unknown => super::RetryDecisionEnum::Unresolved,
 			}
 		},
 
 		// An undeclared effect is not a licence to replay.
-		super::Effect::Enum::Unknown => super::Enum::Unresolved,
+		super::Effect::DecisionEffectEnum::Unknown => super::RetryDecisionEnum::Unresolved,
 	}
 }

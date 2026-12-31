@@ -24,7 +24,7 @@
 /// The complete state of a single status bar item.
 #[derive(Serialize, Deserialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct StatusBarDTORow {
 	/// An internal, host-generated unique ID for this entry instance.
 	pub EntryIdentifier:String,
 

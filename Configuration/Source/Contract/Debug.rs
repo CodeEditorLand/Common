@@ -45,7 +45,7 @@ pub mod DTO;
 /// the entire debug lifecycle, from configuration resolution to session
 /// control.
 #[async_trait]
-pub trait Trait: Environment::Trait + Send + Sync {
+pub trait ContractDebug: Environment::RuntimeEnvironment + Send + Sync {
 	/// Registers a provider for resolving debug configurations from an
 	/// extension.
 	///
@@ -67,7 +67,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		ProviderHandle:u32,
 
 		SideCarIdentifier:String,
-	) -> Result<(), Common::Enum>;
+	) -> Result<(), Common::ErrorCommon>;
 
 	/// Registers a factory for creating debug adapter descriptors from an
 	/// extension.
@@ -90,7 +90,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		FactoryHandle:u32,
 
 		SideCarIdentifier:String,
-	) -> Result<(), Common::Enum>;
+	) -> Result<(), Common::ErrorCommon>;
 
 	/// Starts a new debugging session based on a launch configuration.
 	///
@@ -111,7 +111,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		FolderURI:Option<Url>,
 
 		Configuration:Value,
-	) -> Result<String, Common::Enum>;
+	) -> Result<String, Common::ErrorCommon>;
 
 	/// Sends a command to a running debug session. This corresponds to the
 	/// Debug Adapter Protocol (DAP).
@@ -135,7 +135,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		Command:String,
 
 		Arguments:Value,
-	) -> Result<Value, Common::Enum>;
+	) -> Result<Value, Common::ErrorCommon>;
 
 	/// Terminates an active debugging session.
 	///
@@ -146,13 +146,13 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	///
 	/// Returns `Common::Enum` when the session cannot be stopped.
 	async fn StopDebugging(&self, SessionID:String)
-	-> Result<(), Common::Enum>;
+	-> Result<(), Common::ErrorCommon>;
 
 	/// Returns every debug session.
 	///
 	/// Defaults to an empty list when the implementation does not track
 	/// sessions.
-	async fn GetDebugSessions(&self) -> Result<Vec<Value>, Common::Enum> {
+	async fn GetDebugSessions(&self) -> Result<Vec<Value>, Common::ErrorCommon> {
 		Ok(Vec::new())
 	}
 
@@ -160,7 +160,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	///
 	/// Defaults to an empty list when the implementation does not track
 	/// breakpoints.
-	async fn GetBreakpoints(&self) -> Result<Vec<Value>, Common::Enum> {
+	async fn GetBreakpoints(&self) -> Result<Vec<Value>, Common::ErrorCommon> {
 		Ok(Vec::new())
 	}
 
@@ -172,10 +172,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		Breakpoints:Vec<Value>,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = Breakpoints;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Debug::AddBreakpoints".to_string(),
 		})
 	}
@@ -188,10 +188,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		Breakpoints:Vec<Value>,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = Breakpoints;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Debug::RemoveBreakpoints".to_string(),
 		})
 	}
@@ -208,10 +208,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		FactoryHandle:u32,
 
 		SideCarIdentifier:String,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = (DebugType, FactoryHandle, SideCarIdentifier);
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Debug::RegisterDebugAdapterTrackerFactory".to_string(),
 		})
 	}
@@ -228,10 +228,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		ProviderHandle:u32,
 
 		SideCarIdentifier:String,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = (DebugType, ProviderHandle, SideCarIdentifier);
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Debug::RegisterDebugVisualizationProvider".to_string(),
 		})
 	}
@@ -248,10 +248,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		ProviderHandle:u32,
 
 		SideCarIdentifier:String,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = (DebugType, ProviderHandle, SideCarIdentifier);
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Debug::RegisterDebugVisualizationTreeProvider"
 				.to_string(),
 		})
@@ -271,10 +271,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		Expression:String,
 
 		Context:Option<String>,
-	) -> Result<Value, Common::Enum> {
+	) -> Result<Value, Common::ErrorCommon> {
 		let _ = (SessionID, FrameID, Expression, Context);
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Debug::Evaluate".to_string(),
 		})
 	}
@@ -283,26 +283,26 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	///
 	/// Defaults to an empty list when the implementation does not expose
 	/// debug tasks.
-	async fn FetchDebugTasks(&self) -> Result<Vec<Value>, Common::Enum> {
+	async fn FetchDebugTasks(&self) -> Result<Vec<Value>, Common::ErrorCommon> {
 		Ok(Vec::new())
 	}
 
 	/// Returns the active debug session, or `None`.
 	async fn GetActiveDebugSession(
 		&self,
-	) -> Result<Option<Value>, Common::Enum> {
+	) -> Result<Option<Value>, Common::ErrorCommon> {
 		Ok(None)
 	}
 
 	/// Returns the active stack item, or `None`.
-	async fn GetActiveStackItem(&self) -> Result<Option<Value>, Common::Enum> {
+	async fn GetActiveStackItem(&self) -> Result<Option<Value>, Common::ErrorCommon> {
 		Ok(None)
 	}
 
 	/// Returns the active debug console state, or `None`.
 	async fn GetActiveDebugConsole(
 		&self,
-	) -> Result<Option<Value>, Common::Enum> {
+	) -> Result<Option<Value>, Common::ErrorCommon> {
 		Ok(None)
 	}
 
@@ -316,7 +316,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		FolderURI:Option<Url>,
 
 		Configuration:Value,
-	) -> Result<Option<Value>, Common::Enum> {
+	) -> Result<Option<Value>, Common::ErrorCommon> {
 		let _ = (FolderURI, Configuration);
 
 		Ok(None)
@@ -332,7 +332,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		DebugType:String,
 
 		FolderURI:Option<Url>,
-	) -> Result<Vec<Value>, Common::Enum> {
+	) -> Result<Vec<Value>, Common::ErrorCommon> {
 		let _ = (DebugType, FolderURI);
 
 		Ok(Vec::new())
@@ -343,10 +343,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		ListenerHandle:u32,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Debug::OnDidChangeBreakpoints".to_string(),
 		})
 	}
@@ -356,10 +356,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		ListenerHandle:u32,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Debug::OnDidStartDebugSession".to_string(),
 		})
 	}
@@ -369,10 +369,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		ListenerHandle:u32,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Debug::OnDidTerminateDebugSession".to_string(),
 		})
 	}
@@ -383,10 +383,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		ListenerHandle:u32,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Debug::OnDidChangeActiveDebugSession".to_string(),
 		})
 	}
@@ -397,10 +397,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		ListenerHandle:u32,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Debug::OnDidReceiveDebugSessionCustomEvent"
 				.to_string(),
 		})

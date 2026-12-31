@@ -1,5 +1,12 @@
-//! # Common::NoticeSupport: supporting types, channel model, views and aliases over the one `Notice<K: Kind>` struct
+//! # Common::NoticeSupport: supporting closed enums, views, traits and aliases over the one `Container<Subject: Kind>` row
 //!
+//! ## Container/Carrier algebra
+//!
+//! - The canonical core (`Container`/`Notice`/`Row`/`Item`/`Kind`/`Link`/`Edge`/`Relation`/`Facet`/
+//!   `Facets`/`Channel`/`Placeholder`/`Carrier`/`Sort`/`Entity`/`Atom`/`Universe`/`Nest`/measurement)
+//!   lives in the domain-neutral `Carrier` crate (`Substrate/Carrier`) and is re-exported by
+//!   `Common::Notice`; this module re-exports those names and keeps only domain supporting enums,
+//!   views and traits.
 //! ## Contract
 //!
 //! - One struct only: every collection/view/alias below reuses `crate::Notice::Notice<K>`
@@ -8,14 +15,13 @@
 //!   Wire, Shape/Pattern, ChannelKind) with `ALL`/`As_Str`/`From_Str`; they carry no
 //!   VS Code fact table (rows are derived from upstream facts through Rest -> Store -> Maintain).
 //! - `ChannelSubject`/`Channel`/`ChannelRow` add the channel model carried by Notice
-//!   (ChannelId/Key/Kind/Route/Table/Dispatch/Policy/Filter/Subscriber/Direction/Scope/
+//!   (ChannelID/Key/Kind/Route/Table/Dispatch/Policy/Filter/Subscriber/Direction/Scope/
 //!   Correlation/Sequence/Retention/Backpressure/Ack/Reply/Wire/Codec/Event/Message).
 //! - Views (`NoticeSet`, `NoticeList`, `NoticePipeline`, `NoticeCompositionView`, `NoticeGate`,
 //!   `NoticeValidator`, `NoticeProjection`, `NoticeVisitor`) are typed views over
-//!   `Row<Subject>` (default `Row<SurfaceKind>`); `NoticeRow`/`NoticeBody` stay
-//!   descriptor-row compatibility aliases only.
+//!   `Row<Subject>` (default `Row<SurfaceKind>`); `NoticeRow`/`NoticeBody` aliases are deleted.
 //! - Canonical primitives live in `crate::Notice`: `Notice<Subject: Kind>` row,
-//!   `Link<R>`/`Edge<R>` = `Notice<RelationKind<R>>` join, `Facet`/`Facets`/`FacetsFacet`,
+//!   `Link<R>`/`Edge<R>` = `Container<RelationSubject<R>>` join, `Facet`/`Facets`/`FacetsFacet`,
 //!   `Channel`/`ChannelSubject`; this module re-exports them (`Link`, `Edge`,
 //!   `Channel`, facet aliases, `FacetRow`, `Facets`, `Contains`/`PartOf`) and keeps
 //!   only supporting closed enums, views (`NoticeSet`/`NoticeList`/`NoticePipeline`),
@@ -27,173 +33,28 @@
 //! - Type declarations and aliases only; generation stays with Maintain Derive/Codegen.
 
 /// Closed authority family for Notice rows.
-pub mod NoticeAuthorityKind {
-	/// Owning plane of one Notice row.
-	#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
-	pub enum Enum {
-		StockRenderer,
-		Mountain,
-		Node,
-		External,
-		Maintain,
-		Rest,
-	}
+Carrier::Define_Closed_Module!(NoticeAuthorityKind, StockRenderer, Mountain, Node, External, Maintain, Rest);
 
-	impl Enum {
-		/// Every authority in stable order.
-		pub const ALL: &[Enum] = &[
-			Enum::StockRenderer,
-			Enum::Mountain,
-			Enum::Node,
-			Enum::External,
-			Enum::Maintain,
-			Enum::Rest,
-		];
-
-		/// Canonical authority label.
-		pub const fn As_Str(self) -> &'static str {
-			match self {
-				Enum::StockRenderer => "StockRenderer",
-				Enum::Mountain => "Mountain",
-				Enum::Node => "Node",
-				Enum::External => "External",
-				Enum::Maintain => "Maintain",
-				Enum::Rest => "Rest",
-			}
-		}
-
-		/// Parse a canonical authority label.
-		pub fn From_Str(Text: &str) -> Option<Self> {
-			Self::ALL.iter().copied().find(|Each| Each.As_Str() == Text)
-		}
-	}
-}
 
 /// Closed ability family.
-pub mod NoticeAbilityKind {
-	/// Operation ability of one Notice view.
-	#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
-	pub enum Enum { Read, Write, Seek, Stream, Fold, Index, Validate, Project }
+Carrier::Define_Closed_Module!(NoticeAbilityKind, Read, Write, Seek, Stream, Fold, Index, Validate, Project);
 
-	impl Enum {
-		/// Every ability in stable order.
-		pub const ALL: &[Enum] = &[Enum::Read, Enum::Write, Enum::Seek, Enum::Stream, Enum::Fold, Enum::Index, Enum::Validate, Enum::Project];
-
-		/// Canonical ability label.
-		pub const fn As_Str(self) -> &'static str {
-			match self {
-				Enum::Read => "Read",
-				Enum::Write => "Write",
-				Enum::Seek => "Seek",
-				Enum::Stream => "Stream",
-				Enum::Fold => "Fold",
-				Enum::Index => "Index",
-				Enum::Validate => "Validate",
-				Enum::Project => "Project",
-			}
-		}
-	}
-}
 
 /// Closed view family.
-pub mod NoticeViewKind {
-	/// Read view over a Notice buffer/catalog.
-	#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
-	pub enum Enum { Read, Seek, Stream, Window, Ring, Slice }
+Carrier::Define_Closed_Module!(NoticeViewKind, Read, Seek, Stream, Window, Ring, Slice);
 
-	impl Enum {
-		/// Every view in stable order.
-		pub const ALL: &[Enum] = &[Enum::Read, Enum::Seek, Enum::Stream, Enum::Window, Enum::Ring, Enum::Slice];
-
-		/// Canonical view label.
-		pub const fn As_Str(self) -> &'static str {
-			match self {
-				Enum::Read => "Read",
-				Enum::Seek => "Seek",
-				Enum::Stream => "Stream",
-				Enum::Window => "Window",
-				Enum::Ring => "Ring",
-				Enum::Slice => "Slice",
-			}
-		}
-	}
-}
 
 /// Closed store family.
-pub mod NoticeStoreKind {
-	/// Backing store of a Notice collection.
-	#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
-	pub enum Enum { Vec, Ring, Bytes, Columnar, Redb, Mmap, Stream, Shard }
+Carrier::Define_Closed_Module!(NoticeStoreKind, Vec, Ring, Bytes, Columnar, Redb, Mmap, Stream, Shard);
 
-	impl Enum {
-		/// Every store in stable order.
-		pub const ALL: &[Enum] = &[Enum::Vec, Enum::Ring, Enum::Bytes, Enum::Columnar, Enum::Redb, Enum::Mmap, Enum::Stream, Enum::Shard];
-
-		/// Canonical store label.
-		pub const fn As_Str(self) -> &'static str {
-			match self {
-				Enum::Vec => "Vec",
-				Enum::Ring => "Ring",
-				Enum::Bytes => "Bytes",
-				Enum::Columnar => "Columnar",
-				Enum::Redb => "Redb",
-				Enum::Mmap => "Mmap",
-				Enum::Stream => "Stream",
-				Enum::Shard => "Shard",
-			}
-		}
-	}
-}
 
 /// Closed layout family.
-pub mod NoticeLayoutKind {
-	/// Memory layout of a Notice collection.
-	#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
-	pub enum Enum { Row, Columnar, Packed, Sparse, Tiled, Tree, Graph, Index }
+Carrier::Define_Closed_Module!(NoticeLayoutKind, Row, Columnar, Packed, Sparse, Tiled, Tree, Graph, Index);
 
-	impl Enum {
-		/// Every layout in stable order.
-		pub const ALL: &[Enum] = &[Enum::Row, Enum::Columnar, Enum::Packed, Enum::Sparse, Enum::Tiled, Enum::Tree, Enum::Graph, Enum::Index];
-
-		/// Canonical layout label.
-		pub const fn As_Str(self) -> &'static str {
-			match self {
-				Enum::Row => "Row",
-				Enum::Columnar => "Columnar",
-				Enum::Packed => "Packed",
-				Enum::Sparse => "Sparse",
-				Enum::Tiled => "Tiled",
-				Enum::Tree => "Tree",
-				Enum::Graph => "Graph",
-				Enum::Index => "Index",
-			}
-		}
-	}
-}
 
 /// Closed wire family.
-pub mod NoticeWireKind {
-	/// Wire carrier of one Notice row.
-	#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
-	pub enum Enum { Identity, HostedBoundary, CrossLanguage, Compressed, Wire, Disk }
+Carrier::Define_Closed_Module!(NoticeWireKind, Identity, HostedBoundary, CrossLanguage, Compressed, Wire, Disk);
 
-	impl Enum {
-		/// Every wire in stable order.
-		pub const ALL: &[Enum] = &[Enum::Identity, Enum::HostedBoundary, Enum::CrossLanguage, Enum::Compressed, Enum::Wire, Enum::Disk];
-
-		/// Canonical wire label.
-		pub const fn As_Str(self) -> &'static str {
-			match self {
-				Enum::Identity => "Identity",
-				Enum::HostedBoundary => "HostedBoundary",
-				Enum::CrossLanguage => "CrossLanguage",
-				Enum::Compressed => "Compressed",
-				Enum::Wire => "Wire",
-				Enum::Disk => "Disk",
-			}
-		}
-	}
-}
 
 /// Compatibility alias: the one closed pattern enum is `Surface::Pattern::Enum`.
 ///
@@ -204,82 +65,18 @@ pub mod NoticePatternKind {
 	pub use crate::Surface::Pattern::Enum;
 }
 
-/// Marker subject for one upstream fact row Notice.
-#[derive(Debug, Clone, Copy, Default)]
-pub struct FactSubject;
-impl crate::Notice::Kind for FactSubject {
-	type Body = crate::Notice::NoticeRow;
-	type Status = crate::Notice::NoticeStatus::Enum;
-	type Authority = String;
-	type Rule = crate::Notice::RuleFields;
-	type Origin = crate::Notice::OriginFields;
-	type Measure = crate::Notice::MeasureFields;
-	type Context = crate::Notice::ContextFields;
-	type Link = crate::Notice::LinkFields;
-	type Ability = crate::Notice::AbilityFields;
-	type View = crate::Notice::ViewFields;
-	type Store = crate::Notice::StoreFields;
-	type Layout = crate::Notice::LayoutFields;
-	type Wire = crate::Notice::WireFields;
-	type Shape = crate::Notice::ShapeFields;
-	type Channel = crate::Notice::Channel;
-	type Facets = crate::Notice::NoFacets;
-	const Name: &'static str = "Fact";
-}
+/// Marker subject for one upstream fact row Container.
+crate::Define_Notice_Kind!(FactSubject, "Fact", crate::Surface::Descriptor::Struct);
 /// Typed fact row alias.
-pub type Fact = crate::Notice::NoticeRow;
+pub type Fact = crate::Surface::Descriptor::Struct;
 /// Typed upstream fact alias.
-pub type Upstream = crate::Notice::NoticeRow;
+pub type Upstream = crate::Surface::Descriptor::Struct;
 
-/// Marker subject for one platform signature Notice.
-#[derive(Debug, Clone, Copy, Default)]
-pub struct PlatformSignatureSubject;
-impl crate::Notice::Kind for PlatformSignatureSubject {
-	type Body = String;
-	type Status = crate::Notice::NoticeStatus::Enum;
-	type Authority = String;
-	type Rule = crate::Notice::RuleFields;
-	type Origin = crate::Notice::OriginFields;
-	type Measure = crate::Notice::MeasureFields;
-	type Context = crate::Notice::ContextFields;
-	type Link = crate::Notice::LinkFields;
-	type Ability = crate::Notice::AbilityFields;
-	type View = crate::Notice::ViewFields;
-	type Store = crate::Notice::StoreFields;
-	type Layout = crate::Notice::LayoutFields;
-	type Wire = crate::Notice::WireFields;
-	type Shape = crate::Notice::ShapeFields;
-	type Channel = crate::Notice::Channel;
-	type Facets = crate::Notice::NoFacets;
-	const Name: &'static str = "PlatformSignature";
-}
-/// One platform signature as the single generic Notice struct.
-pub type PlatformSignature = crate::Notice::Notice<PlatformSignatureSubject>;
+/// One platform signature gate row: re-export of the canonical Domain graph row (one owner per concept).
+pub use crate::Domain::PlatformSignature::Graph::{PlatformSignature, PlatformSignatureSchema};
 
-/// Marker subject for one update signature Notice.
-#[derive(Debug, Clone, Copy, Default)]
-pub struct UpdateSignatureSubject;
-impl crate::Notice::Kind for UpdateSignatureSubject {
-	type Body = String;
-	type Status = crate::Notice::NoticeStatus::Enum;
-	type Authority = String;
-	type Rule = crate::Notice::RuleFields;
-	type Origin = crate::Notice::OriginFields;
-	type Measure = crate::Notice::MeasureFields;
-	type Context = crate::Notice::ContextFields;
-	type Link = crate::Notice::LinkFields;
-	type Ability = crate::Notice::AbilityFields;
-	type View = crate::Notice::ViewFields;
-	type Store = crate::Notice::StoreFields;
-	type Layout = crate::Notice::LayoutFields;
-	type Wire = crate::Notice::WireFields;
-	type Shape = crate::Notice::ShapeFields;
-	type Channel = crate::Notice::Channel;
-	type Facets = crate::Notice::NoFacets;
-	const Name: &'static str = "UpdateSignature";
-}
-/// One update signature as the single generic Notice struct.
-pub type UpdateSignature = crate::Notice::Notice<UpdateSignatureSubject>;
+/// One update signature policy row: re-export of the canonical Domain graph row (one owner per concept).
+pub use crate::Domain::UpdateSignature::Graph::{UpdateSignature, UpdateSignatureSchema};
 
 /// Typed set of Notice rows.
 pub type NoticeSet<Subject: crate::Notice::Kind = crate::Notice::SurfaceKind> = Vec<crate::Notice::Row<Subject>>;
@@ -329,8 +126,12 @@ pub struct NoticeCompositionView {
 pub use crate::Notice::{Channel, ChannelNotice, ChannelKindValue, ChannelSubject, NoticeChannel};
 pub use crate::Notice::{FacetRow, Facets, IdentityFacet, FacetsFacet, MetadataFacet, LifecycleFacet, ObservationFacet, SecurityFacet, VersionFacet, PresentationFacet, TestEvidenceFacet, DeliveryFacet, ProcessFacet, NoFacets};
 pub use crate::Notice::{CompositionFacet, KnowledgeFacet, BufferFacet, CompatibilityFacet, PerformanceFacet, LocalizationFacet, EnvironmentFacet, SessionFacet, AuditFacet, FeatureFacet, ConflictFacet, DiagnosticsFacet, ExtensionFacet, IdentityAccessFacet, ContainsLink, PartOfLink};
-pub use crate::Surface::Graph::{Contains, PartOf};
+pub use crate::Notice::{Contains, PartOf};
 pub use crate::Notice::{Edge, Link};
+pub use crate::Notice::{Container, ContainerKind, ContainerRef, ContainerGraph, ContainerBody, ContainerFields, Item, Row, Relation, RelationKind, RelationSubject, RelationRow, LinkRow};
+pub use crate::Notice::{Carrier, Sort, SortKind, Entity, EntityKind, EntitySort, EntityCarrier, Atom, Universe, UniverseSubject, UniverseFields, Nest, Members, Children};
+pub use crate::Notice::{Placeholder, PlaceholderKind, PlaceholderState, PlaceholderFields};
+pub use crate::Notice::{ContainerUnit, ContainerCount, ContainerWeight, ContainerRatio, ContainerDimension, ContainerMeasure, ContainerRange, ContainerSpan, ContainerWindow, ContainerDelta, ContainerDiff, ContainerChangeSet, ContainerRate, ContainerScore, ContainerQuantity, ContainerSample, ContainerSeries, ContainerHistogram, ContainerDistribution};
 
 
 // Canonical channel route/delivery rows are owned by crate::Notice (task-206); re-exported, no local copy.
@@ -353,5 +154,285 @@ pub trait NoticeChannelValidator {
 // Facet links over the core Notice facets (task-181/194 addendum)
 // ============================================================================
 
-// Facet relation markers and links are the core `crate::Surface::Graph::{Contains, PartOf}`
+// Facet relation markers and links are the core `crate::Notice::{Contains, PartOf}`
 // relation markers and `crate::Notice::{Link, ContainsLink, PartOfLink}` aliases (ContainsLink = Link<Contains>, PartOfLink = Link<PartOf>); no local copy.
+
+
+/// Builds the default Rule slot row (`Policy` guard, `Global` scope) for a Container row.
+#[inline]
+#[must_use]
+pub fn Rule_Of(Capability: &str, Tier: &str) -> RuleFields {
+	RuleFields {
+		Policy: String::from("Policy"),
+		Guard: String::from("Policy"),
+		Effect: String::new(),
+		Reply: String::new(),
+		Tier: Tier.to_string(),
+		Capability: Capability.to_string(),
+	}
+}
+
+/// Builds a guarded Rule slot row for a Container row.
+#[inline]
+#[must_use]
+pub fn Guard_Rule_Of(Guard: &str, Capability: &str, Tier: &str) -> RuleFields {
+	RuleFields {
+		Policy: Guard.to_string(),
+		Guard: Guard.to_string(),
+		Effect: String::new(),
+		Reply: String::new(),
+		Tier: Tier.to_string(),
+		Capability: Capability.to_string(),
+	}
+}
+
+/// Builds the default Origin slot row for a producer.
+#[inline]
+#[must_use]
+pub fn Origin_Of(Generator: &str) -> OriginFields {
+	OriginFields {
+		Generator: Generator.to_string(),
+		Upstream_Version: String::new(),
+		Upstream_Digest: String::new(),
+		Certificate: String::new(),
+		Source: String::new(),
+	}
+}
+
+/// Builds an Origin slot row carrying upstream version and digest.
+#[inline]
+#[must_use]
+pub fn Origin_Of_Upstream(Generator: &str, Version: &str, Digest: &str) -> OriginFields {
+	OriginFields {
+		Generator: Generator.to_string(),
+		Upstream_Version: Version.to_string(),
+		Upstream_Digest: Digest.to_string(),
+		Certificate: String::new(),
+		Source: String::new(),
+	}
+}
+
+/// Wraps one body row as a typed Container row with standard Status/Authority/Rule/Origin/Measure/Context slots.
+#[inline]
+#[must_use]
+pub fn Wrap<Subject>(
+	ID: String,
+	Body: Subject::Body,
+	Rule: RuleFields,
+	Origin: OriginFields,
+) -> Container<Subject>
+where
+	Subject: ContainerRow<
+		Status = NoticeStatus::Enum,
+		Authority = String,
+		Rule = RuleFields,
+		Origin = OriginFields,
+		Measure = ContainerMeasure,
+		Context = ContextFields,
+	>,
+	Subject::Body: Clone,
+	Subject::Link: Default,
+	Subject::Ability: Default,
+	Subject::View: Default,
+	Subject::Store: Default,
+	Subject::Layout: Default,
+	Subject::Wire: Default,
+	Subject::Shape: Default,
+	Subject::Channel: Default,
+	Subject::Facets: Default,
+{
+	let mut Row = Subject::Row_Of(ID, Body);
+	Row.Status = NoticeStatus::Enum::Described;
+	Row.Authority = String::from("Rest");
+	Row.Rule = Rule;
+	Row.Origin = Origin;
+	Row.Measure = ContainerMeasure {
+		Unit: ContainerUnit::One(),
+		Count: ContainerCount::New(1),
+		Weight: ContainerWeight::New(1),
+		Coverage: ContainerRatio::Coverage(ContainerCount::New(1), ContainerCount::New(1)),
+		Fulfillment: ContainerRatio::default(),
+		Support_Score: ContainerScore::New(0.0, ContainerWeight::New(1)),
+		Disabled: ContainerCount::Zero(),
+	};
+	Row.Context = ContextFields {
+		Session: String::new(),
+		Window: String::new(),
+		Profile: String::new(),
+		Variant: String::new(),
+		Scope: String::from("Global"),
+	};
+	Row
+}
+
+/// Wraps one body row with default Rule and Origin slots.
+#[inline]
+#[must_use]
+pub fn Wrap_Default<Subject>(ID: String, Body: Subject::Body) -> Container<Subject>
+where
+	Subject: ContainerRow<
+		Status = NoticeStatus::Enum,
+		Authority = String,
+		Rule = RuleFields,
+		Origin = OriginFields,
+		Measure = ContainerMeasure,
+		Context = ContextFields,
+	>,
+	Subject::Body: Clone,
+	Subject::Link: Default,
+	Subject::Ability: Default,
+	Subject::View: Default,
+	Subject::Store: Default,
+	Subject::Layout: Default,
+	Subject::Wire: Default,
+	Subject::Shape: Default,
+	Subject::Channel: Default,
+	Subject::Facets: Default,
+{
+	Wrap(ID, Body, RuleFields::default(), OriginFields::default())
+}
+
+/// Compile-time slot preset: zero-sized type carrying static Rule/Origin labels.
+pub trait SlotPreset {
+	/// Capability label of the preset.
+	const CAPABILITY: &'static str;
+	/// Build tier label of the preset.
+	const TIER: &'static str;
+	/// Origin generator label of the preset.
+	const GENERATOR: &'static str;
+	/// Rule guard label; defaults to the policy guard.
+	const GUARD: &'static str = "Policy";
+	/// Builds the preset Rule slot row.
+	#[inline]
+	fn Rule() -> RuleFields { Guard_Rule_Of(Self::GUARD, Self::CAPABILITY, Self::TIER) }
+	/// Builds the preset Origin slot row.
+	#[inline]
+	fn Origin() -> OriginFields { Origin_Of(Self::GENERATOR) }
+}
+
+/// Wraps one body row as a typed Container row using a compile-time slot preset.
+#[inline]
+#[must_use]
+pub fn Wrap_Preset<Subject, Preset: SlotPreset>(ID: String, Body: Subject::Body) -> Container<Subject>
+where
+	Subject: ContainerRow<
+		Status = NoticeStatus::Enum,
+		Authority = String,
+		Rule = RuleFields,
+		Origin = OriginFields,
+		Measure = ContainerMeasure,
+		Context = ContextFields,
+	>,
+	Subject::Body: Clone,
+	Subject::Link: Default,
+	Subject::Ability: Default,
+	Subject::View: Default,
+	Subject::Store: Default,
+	Subject::Layout: Default,
+	Subject::Wire: Default,
+	Subject::Shape: Default,
+	Subject::Channel: Default,
+	Subject::Facets: Default,
+{
+	Wrap(ID, Body, Preset::Rule(), Preset::Origin())
+}
+
+#[cfg(test)]
+mod Test {
+	use super::{Guard_Rule_Of, Origin_Of, Origin_Of_Upstream, Rule_Of, SlotPreset, Wrap, Wrap_Default, Wrap_Preset};
+	use crate::Notice::{Container, Kind, NoticeStatus, RuleFields};
+
+	#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+	struct SampleKind;
+
+	impl Kind for SampleKind {
+		type Body = String;
+		type Status = NoticeStatus::Enum;
+		type Authority = String;
+		type Rule = RuleFields;
+		type Origin = crate::Notice::OriginFields;
+		type Measure = crate::Notice::ContainerMeasure;
+		type Context = crate::Notice::ContextFields;
+		type Link = crate::Notice::LinkFields;
+		type Ability = crate::Notice::AbilityFields;
+		type View = crate::Notice::ViewFields;
+		type Store = crate::Notice::StoreFields;
+		type Layout = crate::Notice::LayoutFields;
+		type Wire = crate::Notice::WireFields;
+		type Shape = crate::Notice::ShapeFields;
+		type Channel = crate::Notice::Channel;
+		type Facets = crate::Notice::NoFacets;
+		const Name: &'static str = "Sample";
+		fn Validate(Body: &Self::Body) -> Result<(), String> {
+			if Body.trim().is_empty() {
+				Err(String::from("sample body must not be empty"))
+			} else {
+				Ok(())
+			}
+		}
+	}
+
+	#[test]
+	fn Wrap_Projects_Typed_Slots_And_Validates() {
+		let Wrapped = Wrap::<SampleKind>(
+			String::from("Sample/one"),
+			String::from("body"),
+			Rule_Of("Sample", "All"),
+			Origin_Of("Rest.Test"),
+		);
+		assert_eq!(Wrapped.NoticeID, "Sample/one");
+		assert_eq!(Wrapped.Status, NoticeStatus::Enum::Described);
+		assert_eq!(Wrapped.Authority, "Rest");
+		assert_eq!(Wrapped.Rule.Capability, "Sample");
+		assert_eq!(Wrapped.Origin.Generator, "Rest.Test");
+		assert_eq!(Wrapped.Measure.Count.Value(), 1);
+		assert_eq!(Wrapped.Context.Scope, "Global");
+		assert!(Wrapped.Validate().is_ok());
+
+		let Default_Wrapped = Wrap_Default::<SampleKind>(String::from("Sample/two"), String::from("body"));
+		assert!(Default_Wrapped.Validate().is_ok());
+		assert_eq!(Default_Wrapped.Rule, RuleFields::default());
+	}
+
+	#[test]
+	fn Guarded_Rule_And_Upstream_Origin_Carry_Typed_Fields() {
+		let Rule = Guard_Rule_Of("Declared", "Substitute.Contract", "All");
+		assert_eq!(Rule.Guard, "Declared");
+		assert_eq!(Rule.Policy, "Declared");
+		let Origin = Origin_Of_Upstream("Rest.Test", "1.0.0", "digest");
+		assert_eq!(Origin.Upstream_Version, "1.0.0");
+		assert_eq!(Origin.Upstream_Digest, "digest");
+		assert_eq!(Origin_Of("Rest.Test").Generator, "Rest.Test");
+	}
+
+	struct SamplePreset;
+
+	impl SlotPreset for SamplePreset {
+		const CAPABILITY: &'static str = "Sample";
+		const TIER: &'static str = "All";
+		const GENERATOR: &'static str = "Rest.Test";
+	}
+
+	#[test]
+	fn Wrap_Preset_Projects_Static_Slot_Labels() {
+		let Wrapped = Wrap_Preset::<SampleKind, SamplePreset>(String::from("Sample/preset"), String::from("body"));
+		assert_eq!(Wrapped.Rule.Capability, "Sample");
+		assert_eq!(Wrapped.Rule.Tier, "All");
+		assert_eq!(Wrapped.Origin.Generator, "Rest.Test");
+		assert_eq!(SamplePreset::Rule().Guard, "Policy");
+		assert!(Wrapped.Validate().is_ok());
+	}
+
+	#[test]
+	fn NegativeControl_Invalid_Body_Is_Refused() {
+		let Wrapped = Wrap::<SampleKind>(
+			String::from("Sample/bad"),
+			String::new(),
+			Rule_Of("Sample", "All"),
+			Origin_Of("Rest.Test"),
+		);
+		assert!(Wrapped.Validate().is_err());
+	}
+}
+
+use crate::Notice::{ContainerCount, ContainerMeasure, ContainerRatio, ContainerRow, ContainerScore, ContainerUnit, ContainerWeight, ContextFields, Kind, NoticeStatus, OriginFields, RuleFields};

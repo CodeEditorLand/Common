@@ -30,8 +30,8 @@
 /// `Common::Enum` from `GetAllDiagnostics`.
 pub fn Fn(
 	ResourceURIFilterOption:Option<Value>,
-) -> Action::Struct<Arc<dyn Manager::Trait>, Common::Enum, Value> {
-	Action::Struct::New(Arc::new(move |Capability:Arc<dyn Manager::Trait>| {
+) -> Action::EffectActionRow<Arc<dyn Manager::DiagnosticManager>, Common::ErrorCommon, Value> {
+	Action::EffectActionRow::New(Arc::new(move |Capability:Arc<dyn Manager::DiagnosticManager>| {
 		let FilterClone = ResourceURIFilterOption.clone();
 
 		Box::pin(async move { Capability.GetAllDiagnostics(FilterClone).await })

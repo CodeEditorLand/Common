@@ -32,6 +32,8 @@
  * - Mirrors Mountain's `EnvironmentProvider::{NormalizeLanguage,ResolveLanguage}`
  *   behavior; the Rust and TypeScript owners are kept behaviorally aligned by
  *   their tests rather than shared code.
+ * - Atom classification: `LanguageEnvironment` is a host-supplied candidate
+ *   atom record and `ResolveLanguage` returns a language-tag string atom.
  */
 
 /** Host locale environment candidates read by the caller. */

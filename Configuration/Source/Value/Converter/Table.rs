@@ -14,8 +14,8 @@
 //!   therefore have no row here; see the task report for the follow-up.
 
 /// Every authored value-type converter family, in family order.
-pub const Rows:&[Row::Struct] = &[
-	Row::Struct {
+pub const Rows:&[Row::ConverterRowRow] = &[
+	Row::ConverterRowRow {
 		Family:"Position",
 
 		Upstream:"Position",
@@ -61,7 +61,7 @@ pub const Rows:&[Row::Struct] = &[
 
 		Defaults:&[],
 	},
-	Row::Struct {
+	Row::ConverterRowRow {
 		Family:"Range",
 
 		Upstream:"Range",
@@ -133,7 +133,7 @@ pub const Rows:&[Row::Struct] = &[
 
 		Defaults:&[],
 	},
-	Row::Struct {
+	Row::ConverterRowRow {
 		Family:"Selection",
 
 		Upstream:"Selection",
@@ -205,7 +205,7 @@ pub const Rows:&[Row::Struct] = &[
 
 		Defaults:&[],
 	},
-	Row::Struct {
+	Row::ConverterRowRow {
 		Family:"Location",
 
 		Upstream:"Location",
@@ -251,7 +251,7 @@ pub const Rows:&[Row::Struct] = &[
 
 		Defaults:&[],
 	},
-	Row::Struct {
+	Row::ConverterRowRow {
 		Family:"TextEdit",
 
 		Upstream:"TextEdit",
@@ -297,7 +297,7 @@ pub const Rows:&[Row::Struct] = &[
 
 		Defaults:&[],
 	},
-	Row::Struct {
+	Row::ConverterRowRow {
 		Family:"Diagnostic",
 
 		Upstream:"Diagnostic",
@@ -450,7 +450,7 @@ pub const Rows:&[Row::Struct] = &[
 			("Origin", "origin", "None"),
 		],
 	},
-	Row::Struct {
+	Row::ConverterRowRow {
 		Family:"MarkdownString",
 
 		Upstream:"MarkdownString",
@@ -535,7 +535,7 @@ pub const Rows:&[Row::Struct] = &[
 
 		Defaults:&[("URIs", "uris", "None")],
 	},
-	Row::Struct {
+	Row::ConverterRowRow {
 		Family:"NotebookRange",
 
 		Upstream:"NotebookRange",
@@ -581,7 +581,7 @@ pub const Rows:&[Row::Struct] = &[
 
 		Defaults:&[],
 	},
-	Row::Struct {
+	Row::ConverterRowRow {
 		Family:"DebugThread",
 
 		Upstream:"Thread",
@@ -627,7 +627,7 @@ pub const Rows:&[Row::Struct] = &[
 
 		Defaults:&[],
 	},
-	Row::Struct {
+	Row::ConverterRowRow {
 		Family:"DebugStackFrame",
 
 		Upstream:"StackFrame",
@@ -715,8 +715,8 @@ pub const Rows:&[Row::Struct] = &[
 ];
 
 use super::{
-	Field::Struct as Field,
-	Kind::Enum as Kind,
+	Field::ConverterFieldRow as Field,
+	Kind::ConverterKindEnum as Kind,
 	Row,
-	Transform::Enum as Transform,
+	Transform::ConverterTransform as Transform,
 };

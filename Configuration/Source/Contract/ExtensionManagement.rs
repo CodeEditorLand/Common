@@ -24,7 +24,7 @@
 /// An abstract service contract for an environment component that can discover,
 /// parse, and provide information about installed extensions.
 #[async_trait]
-pub trait Trait: Environment::Trait + Send + Sync {
+pub trait ContractExtensionManagement: Environment::RuntimeEnvironment + Send + Sync {
 	/// Retrieves the metadata for all successfully scanned extensions.
 	///
 	/// # Returns
@@ -35,7 +35,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	/// # Errors
 	///
 	/// Returns `Common::Enum` when the scanned metadata cannot be read.
-	async fn GetExtensions(&self) -> Result<Vec<Value>, Common::Enum>;
+	async fn GetExtensions(&self) -> Result<Vec<Value>, Common::ErrorCommon>;
 
 	/// Retrieves the metadata for a single extension, identified by its ID
 	/// (e.g., "vscode.typescript-language-features").
@@ -55,7 +55,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		ExtensionID:String,
-	) -> Result<Option<Value>, Common::Enum>;
+	) -> Result<Option<Value>, Common::ErrorCommon>;
 
 	/// Returns every extension, optionally including disabled ones.
 	///
@@ -65,7 +65,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		IncludeDisabled:bool,
-	) -> Result<Vec<Value>, Common::Enum> {
+	) -> Result<Vec<Value>, Common::ErrorCommon> {
 		let _ = IncludeDisabled;
 
 		Ok(Vec::new())
@@ -77,7 +77,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		ExtensionID:String,
-	) -> Result<Option<Value>, Common::Enum> {
+	) -> Result<Option<Value>, Common::ErrorCommon> {
 		let _ = ExtensionID;
 
 		Ok(None)
@@ -91,10 +91,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		ExtensionID:String,
-	) -> Result<Value, Common::Enum> {
+	) -> Result<Value, Common::ErrorCommon> {
 		let _ = ExtensionID;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"ExtensionManagement::ActivateExtension".to_string(),
 		})
 	}
@@ -107,10 +107,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		ExtensionID:String,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = ExtensionID;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"ExtensionManagement::DeactivateExtension".to_string(),
 		})
 	}
@@ -125,10 +125,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		ExtensionID:String,
 
 		Version:Option<String>,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = (ExtensionID, Version);
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"ExtensionManagement::InstallExtension".to_string(),
 		})
 	}
@@ -141,10 +141,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		ExtensionID:String,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = ExtensionID;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"ExtensionManagement::UninstallExtension".to_string(),
 		})
 	}
@@ -159,10 +159,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		ExtensionID:String,
 
 		Enabled:bool,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = (ExtensionID, Enabled);
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"ExtensionManagement::SetExtensionEnabled".to_string(),
 		})
 	}

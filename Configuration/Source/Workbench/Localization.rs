@@ -50,7 +50,7 @@ pub use Language::{Language_Environment, NormalizeLanguage, ResolveLanguage};
 /// The `l10n` namespace contract for an environment component: bundle
 /// lookup, translation and bundle URI resolution.
 #[async_trait]
-pub trait Trait: Environment::Trait + Send + Sync {
+pub trait WorkbenchLocalization: Environment::RuntimeEnvironment + Send + Sync {
 	/// Returns the bundle for `BundleID`, optionally for `Locale`.
 	async fn GetBundle(
 		&self,
@@ -58,7 +58,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		BundleID:String,
 
 		Locale:Option<String>,
-	) -> Result<Value, Common::Enum>;
+	) -> Result<Value, Common::ErrorCommon>;
 
 	/// Translates `Key` in `BundleID`, substituting `Args`.
 	async fn Translate(
@@ -69,24 +69,24 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		Key:String,
 
 		Args:Vec<String>,
-	) -> Result<String, Common::Enum>;
+	) -> Result<String, Common::ErrorCommon>;
 
 	/// Returns the URI of the bundle file for `BundleID`, or `None`.
 	async fn GetURI(
 		&self,
 
 		BundleID:String,
-	) -> Result<Option<Url>, Common::Enum>;
+	) -> Result<Option<Url>, Common::ErrorCommon>;
 
 	/// Returns the active locale identifier.
-	async fn GetLocale(&self) -> Result<String, Common::Enum> {
+	async fn GetLocale(&self) -> Result<String, Common::ErrorCommon> {
 		Ok("en".to_string())
 	}
 
 	/// Returns every selectable locale.
 	async fn GetLocales(
 		&self,
-	) -> Result<Vec<DTO::Locale::Struct>, Common::Enum> {
+	) -> Result<Vec<DTO::Locale::DTOLocale>, Common::ErrorCommon> {
 		Ok(Vec::new())
 	}
 
@@ -97,11 +97,11 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	async fn RegisterLocalizationBundle(
 		&self,
 
-		Bundle:DTO::Bundle::Struct,
-	) -> Result<(), Common::Enum> {
+		Bundle:DTO::Bundle::DTOBundle,
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = Bundle;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Localization::RegisterLocalizationBundle".to_string(),
 		})
 	}
@@ -111,10 +111,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		ListenerHandle:u32,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Localization::OnDidChangeLocale".to_string(),
 		})
 	}

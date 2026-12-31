@@ -16,6 +16,11 @@
  * - Does not preserve a narrow error type in `unwrap` (`AsyncErr<string>` only); `isOk` widens `E` to `string`.
  * - Does not wrap the thrown `unwrap`/`unwrapErr` errors as `AsyncErr`.
  * - Delegates the shapes to `Async.succeed`/`Async.fail`; it adds only guards and throws.
+ *
+ * ## Classification (Container/Carrier/Ontology)
+ *
+ * - `Ok<T>`/`Err<E>` construct the Result atom payloads `AsyncOk<T>`/`AsyncErr<E>`; `isOk`/`isErr`/`unwrap`/`unwrapErr` are pure narrowing/mechanism functions.
+ * - No Container row is defined here: Result/Either are atom payload types per the Carrier theory; error rows live in `ErrorTaxonomy` (`ErrorDescriptor`/`ErrorWire`).
  */
 
 export { default as Ok } from "./Result/Function/Ok.js";

@@ -3,7 +3,7 @@
 /// One quick-diff result.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct QuickDiffQuickDiffState {
 	/// The URI of the modified resource.
 	#[serde(rename = "modifiedUri", alias = "modifiedURI")]
 	pub ModifiedURI:String,

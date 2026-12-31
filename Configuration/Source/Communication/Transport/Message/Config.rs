@@ -24,7 +24,7 @@
 
 /// Global transport configuration.
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Struct {
+pub struct MessageConfiguration {
 	/// Default timeout for requests that don't specify one.
 	pub DefaultTimeout:Duration,
 
@@ -59,15 +59,15 @@ pub struct Struct {
 
 	/// Transport-specific configuration overrides.
 	#[serde(skip_serializing_if = "BBTreeMap::is_empty")]
-	pub TransportConfigurations:BBTreeMap<Type::Enum, serde_json::Value>,
+	pub TransportConfigurations:BBTreeMap<Type::TransportMessageEnum, serde_json::Value>,
 
 	/// Allowed transport types for auto-selection.
 	#[serde(skip_serializing_if = "Vec::is_empty")]
-	pub AllowedTransports:Vec<Type::Enum>,
+	pub AllowedTransports:Vec<Type::TransportMessageEnum>,
 
 	/// Forbidden transport types (never used even if available).
 	#[serde(skip_serializing_if = "Vec::is_empty")]
-	pub ForbiddenTransports:Vec<Type::Enum>,
+	pub ForbiddenTransports:Vec<Type::TransportMessageEnum>,
 }
 
 /// Construction and defaults.

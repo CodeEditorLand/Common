@@ -6,8 +6,8 @@ pub(in crate::Runtime::Surface::Identity) fn Fn(
 
 	Rest:&str,
 
-	Family:super::super::Kind::Enum,
-) -> Result<super::super::Kind::Enum, String> {
+	Family:super::super::Kind::IdentityKindEnum,
+) -> Result<super::super::Kind::IdentityKindEnum, String> {
 	let Parts:Vec<&str> = Rest.split('/').collect();
 
 	match Parts.as_slice() {

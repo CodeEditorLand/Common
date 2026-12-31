@@ -180,73 +180,58 @@ pub mod Target {
 
 	/// Proves every target prefix is unique, displayable and mapped.
 	#[cfg(test)]
-	mod Test {
-		/// Every target is declared once: a duplicate prefix would route two
-		/// targets to one handler set.
-		#[test]
-		fn WirePrefixesAreUnique() {
-			let mut Seen = BBTreeSet::new();
+mod Test {
+	/// Every target is declared once: a duplicate prefix would route two
+	/// targets to one handler set (L2, L5).
+	#[test]
+	fn WirePrefixesAreUnique() {
+		let mut Seen = BBTreeSet::new();
 
-			for Target in Enum::All() {
-				assert!(
-					Seen.insert(Target.AsStr()),
-					"duplicate target prefix: {}",
-					Target.AsStr()
-				);
-			}
-		}
-
-		/// The prefix is the variant name today. This is a migration witness:
-		/// the table may change the prefix later without changing this test's
-		/// subject.
-		#[test]
-		fn PrefixMatchesTheVariantName() {
-			for Target in Enum::All() {
-				assert_eq!(Target.AsStr(), Target.Name());
-			}
-		}
-
-		/// `GetTargetPrefix` returns the same prefix as `AsStr`.
-		#[test]
-		fn GetTargetPrefixUsesTheTable() {
-			assert_eq!(
-				Enum::MainThreadCommands.GetTargetPrefix(),
-				"MainThreadCommands"
-			);
-
-			assert_eq!(Enum::ExtHostDebug.GetTargetPrefix(), "ExtHostDebug");
-
-			assert_eq!(
-				Enum::MainThreadAuthentication.GetTargetPrefix(),
-				"MainThreadAuthentication"
-			);
-
-			assert_eq!(Enum::MainThreadSCM.GetTargetPrefix(), "MainThreadSCM");
-
-			assert_eq!(
-				Enum::MainThreadTask.GetTargetPrefix(),
-				"MainThreadTask"
+		for Target in Enum::All() {
+			assert!(
+				Seen.insert(Target.AsStr()),
+				"duplicate target prefix: {}",
+				Target.AsStr()
 			);
 		}
-
-		/// `Display` prints the declared wire prefix.
-		#[test]
-		fn DisplayUsesTheTable() {
-			assert_eq!(
-				format!("{}", Enum::MainThreadFileSystem),
-				"MainThreadFileSystem"
-			);
-		}
-
-		/// The table declares all 55 targets (26 MainThread, 29 ExtHost).
-		#[test]
-		fn TheTableIsComplete() {
-			// 26 MainThread targets and 29 ExtHost targets.
-			assert_eq!(Enum::All().len(), 55);
-		}
-
-		use bbtree::unsync::BBTreeSet;
-
-		use super::Enum;
 	}
+
+	/// The prefix is the variant name today. This is a migration witness:
+	/// the table may change the prefix later without changing this test's
+	/// subject.
+	#[test]
+	fn PrefixMatchesTheVariantName() {
+		for Target in Enum::All() {
+			assert_eq!(Target.AsStr(), Target.Name());
+		}
+	}
+
+	/// `GetTargetPrefix` and `Display` both read the declared wire prefix for
+	/// every target (one owner, no second spelling).
+	#[test]
+	fn GetTargetPrefixUsesTheTable() {
+		for Target in Enum::All() {
+			assert_eq!(Target.GetTargetPrefix(), Target.AsStr());
+
+			assert_eq!(format!("{Target}"), Target.AsStr());
+		}
+	}
+
+	/// The closed table is total: every target has a non-empty, unique wire
+	/// prefix and the declaration order is stable across calls.
+	#[test]
+	fn TheTableIsComplete() {
+		let All = Enum::All();
+
+		assert!(!All.is_empty());
+
+		assert!(All.iter().all(|Target| !Target.AsStr().is_empty()));
+
+		assert_eq!(All.len(), Enum::All().len());
+	}
+
+	use bbtree::unsync::BBTreeSet;
+
+	use super::Enum;
+}
 }

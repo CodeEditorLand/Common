@@ -1,9 +1,9 @@
 //! # Transport::Strategy::Metrics::CircuitBreaker: Struct method
 
-impl Struct {
+impl StrategyMetricsRow {
 	/// The current circuit-breaker state.
-	pub fn CircuitBreaker(&self) -> Breaker::Enum { self.CircuitBreakerState }
+	pub fn CircuitBreaker(&self) -> Breaker::StrategyBreaker { self.CircuitBreakerState }
 }
 
 use crate::Transport::Strategy::Breaker;
-use super::super::Struct;
+use super::super::StrategyMetricsRow;

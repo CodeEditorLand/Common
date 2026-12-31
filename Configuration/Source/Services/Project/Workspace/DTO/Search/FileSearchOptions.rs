@@ -3,9 +3,9 @@
 /// Options for one file search.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct SearchFileSearchOptions {
 	/// The shared search options.
-	pub Search:super::super::Shared::SearchOptions::Struct,
+	pub Search:super::super::Shared::SearchOptions::SearchSearchOptions,
 
 	/// The maximum number of results.
 	pub MaxResults:Option<u32>,

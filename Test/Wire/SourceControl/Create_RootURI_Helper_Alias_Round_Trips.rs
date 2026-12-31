@@ -9,7 +9,7 @@
 
 #[test]
 fn Fn() {
-	use Common::SourceControlManagement::DTO::Create::Struct as Create;
+	use Common::SourceControlManagement::DTO::Create::DTOCreate as Create;
 	use TestSupport::{RoundTrip, Wire};
 	use url::Url;
 

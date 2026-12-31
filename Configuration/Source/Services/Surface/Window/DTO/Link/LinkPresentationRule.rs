@@ -3,7 +3,7 @@
 /// One link-presentation rule.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct LinkLinkPresentationRule {
 	/// The identifier of the provider selected by this rule.
 	#[serde(rename = "id", alias = "iD")]
 	pub ID:String,

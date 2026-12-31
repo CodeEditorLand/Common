@@ -3,7 +3,7 @@
 /// One registered quick-diff provider.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct QuickDiffQuickDiffProvider {
 	/// The host-assigned provider handle.
 	pub Handle:u32,
 

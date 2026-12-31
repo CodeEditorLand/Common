@@ -4,9 +4,9 @@
 #[test]
 fn Fn() {
 	for Value in
-		[Enum::Unknown, Enum::File, Enum::Directory, Enum::SymbolicLink]
+		[ContractDTOEnum::Unknown, ContractDTOEnum::File, ContractDTOEnum::Directory, ContractDTOEnum::SymbolicLink]
 	{
-		let Bits = Struct::from(Value);
+		let Bits = BitsRecordRow::from(Value);
 
 		assert_eq!(Bits.ToEnum(), Some(Value));
 
@@ -14,5 +14,5 @@ fn Fn() {
 	}
 }
 
-use super::super::Struct;
-use crate::FileSystem::DTO::Type::Enum;
+use super::super::BitsRecordRow;
+use crate::FileSystem::DTO::Type::ContractDTOEnum;

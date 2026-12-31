@@ -22,7 +22,7 @@
 /// (like a file URI) or a language (like settings inside a `[rust]` block).
 #[derive(Serialize, Deserialize, Debug, Clone, Default)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct DTOOverrides {
 	/// The resource URI to which the configuration should be scoped.
 	/// This is used to resolve resource-specific and folder-specific settings.
 	/// The value is a serialized `URIComponents` DTO.

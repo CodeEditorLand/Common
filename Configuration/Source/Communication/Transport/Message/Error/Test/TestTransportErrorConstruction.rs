@@ -3,12 +3,12 @@
 /// `Connection` sets `ConnectionFailed` and carries the message.
 #[test]
 fn Fn() {
-	let Error = Struct::Connection("Connection refused");
+	let Error = MessageErrorRow::Connection("Connection refused");
 
-	assert_eq!(Error.Code, Code::Enum::ConnectionFailed);
+	assert_eq!(Error.Code, Code::StrategyCodeEnum::ConnectionFailed);
 
 	assert!(Error.Message.contains("Connection refused"));
 }
 
-use super::super::Struct;
+use super::super::MessageErrorRow;
 use crate::Transport::Strategy::Code;

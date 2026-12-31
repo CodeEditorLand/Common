@@ -2,7 +2,7 @@
 
 /// The validated, owned manifest catalog.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Struct {
+pub struct LookupRecordRow {
 	/// The manifest entries, in declaration order.
 	pub Entries:Vec<Entry>,
 

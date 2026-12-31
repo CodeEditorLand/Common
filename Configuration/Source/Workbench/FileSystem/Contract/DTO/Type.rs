@@ -37,7 +37,7 @@ mod FromRaw;
 /// elementary values.
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq)]
 #[repr(u8)]
-pub enum Enum {
+pub enum ContractDTOEnum {
 	/// The file type is unknown.
 	Unknown = 0,
 

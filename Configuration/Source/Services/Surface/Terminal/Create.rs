@@ -36,8 +36,8 @@
 /// the newly created terminal, such as its ID and process ID (PID).
 pub fn Fn(
 	OptionsValue:Value,
-) -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, Value> {
-	Action::Struct::New(Arc::new(move |Capability:Arc<dyn Provider::Trait>| {
+) -> Action::EffectActionRow<Arc<dyn Provider::TerminalProviderTrait>, Common::ErrorCommon, Value> {
+	Action::EffectActionRow::New(Arc::new(move |Capability:Arc<dyn Provider::TerminalProviderTrait>| {
 		let OptionsClone = OptionsValue.clone();
 
 		Box::pin(async move { Capability.CreateTerminal(OptionsClone).await })

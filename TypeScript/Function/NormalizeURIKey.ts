@@ -42,7 +42,69 @@
  *   the original scheme/authority case and the raw component path. With
  *   `StrictDecode` it throws on an unparseable URL or malformed path escape so
  *   strict callers can reject the input.
+ * - The five-field component record is the external wire DTO boundary (ext
+ *   host, workbench and renderer consume flat component records verbatim); the
+ *   canonical in-process representation is `Container<URIComponentsKind>` with
+ *   the `ToURIComponentsRow`/`FromURIComponentsRow` wire codec pair.
+ * - `NormalizeURIKey` returns a plain string atom comparison key; it is not a
+ *   Container row.
  */
+
+import { CreateContainer } from "./Container.js";
+
+import type { Container, Kind, NoFacets } from "../Interface/Container.js";
+
+/** Flat five-field URI component wire DTO consumed by the ext host and workbench. */
+export interface URIComponents {
+	readonly scheme: string;
+	readonly authority: string;
+	readonly path: string;
+	readonly query: string;
+	readonly fragment: string;
+}
+
+/** Typed body of one URI components Container row. */
+export interface URIComponentsBody {
+	readonly scheme: string;
+	readonly authority: string;
+	readonly path: string;
+	readonly query: string;
+	readonly fragment: string;
+}
+
+/** Kind schema of one URI components Container row. */
+export interface URIComponentsKind extends Kind {
+	readonly Body: URIComponentsBody;
+	readonly Name: "URIComponents";
+	readonly Facets: NoFacets;
+}
+
+/** Canonical URI components Container row. */
+export type URIComponentsRow = Container<URIComponentsKind>;
+
+/** Maps the flat wire DTO onto the canonical URI components Container row. */
+export const ToURIComponentsRow = (
+	Components: URIComponents,
+): URIComponentsRow =>
+	CreateContainer<URIComponentsKind>(
+		`URIComponents:${Components.scheme}:${Components.path}`,
+		{
+			authority: Components.authority,
+			fragment: Components.fragment,
+			path: Components.path,
+			query: Components.query,
+			scheme: Components.scheme,
+		},
+	);
+
+/** Projects the canonical URI components Container row back onto the flat wire DTO. */
+export const FromURIComponentsRow = (Row: URIComponentsRow): URIComponents => ({
+	authority: Row.Body.authority,
+	fragment: Row.Body.fragment,
+	path: Row.Body.path,
+	query: Row.Body.query,
+	scheme: Row.Body.scheme,
+});
 
 const DecodePercentText = (Text: string): string => {
 	try {

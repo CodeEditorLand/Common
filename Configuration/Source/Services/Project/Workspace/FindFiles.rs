@@ -43,8 +43,8 @@ pub fn Fn(
 	UseIgnoreFiles:bool,
 
 	FollowSymlinks:bool,
-) -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, Vec<Url>> {
-	Action::Struct::New(Arc::new(move |Capability:Arc<dyn Provider::Trait>| {
+) -> Action::EffectActionRow<Arc<dyn Provider::WorkspaceProviderTrait>, Common::ErrorCommon, Vec<Url>> {
+	Action::EffectActionRow::New(Arc::new(move |Capability:Arc<dyn Provider::WorkspaceProviderTrait>| {
 		let IncludeClone = IncludePatternDTO.clone();
 
 		let ExcludeClone = ExcludePatternDTO.clone();

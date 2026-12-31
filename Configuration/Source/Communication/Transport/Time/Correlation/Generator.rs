@@ -10,7 +10,7 @@
 //!   implementation that cannot mint an ID cannot satisfy the trait.
 
 /// Generator trait for correlation IDs.
-pub trait Trait {
+pub trait CorrelationGenerator {
 	/// Generates a new unique correlation ID.
-	fn Generate() -> super::Type;
+	fn Generate() -> super::TimeCorrelationType;
 }

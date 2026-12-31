@@ -6,7 +6,7 @@
 /// insertion.
 #[derive(Serialize, Deserialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct DTOModelContentChange {
 	/// The range of text to replace.
 	pub Range:RangeDTO,
 
@@ -16,4 +16,4 @@ pub struct Struct {
 
 use serde::{Deserialize, Serialize};
 
-use crate::LanguageFeature::DTO::Range::Struct as RangeDTO;
+use crate::LanguageFeature::DTO::Range::DTORange as RangeDTO;

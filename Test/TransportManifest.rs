@@ -5,10 +5,10 @@
 //! - `Wire_*`: every `Wire` maps onto the existing `Transport::Type::Enum`
 //!   family, round-trips through `AsStr`/`FromStr`, and refuses an unknown or
 //!   empty spelling.
-//! - `Entry_*`: a valid entry, event and channel-call row validate; serde
-//!   round-trips the full row with the `Priority` lane name; empty/whitespace
-//!   ids, inconsistent transports, kind/direction mismatches and malformed refs
-//!   are refused.
+//! - `Entry_*`: a valid entry, event and channel-call Container row validates;
+//!   serde round-trips the row Body with the `Priority` lane name and identity
+//!   equality (`NoticeID` == `Body.ID`) holds; empty/whitespace ids, inconsistent
+//!   transports, kind/direction mismatches and malformed refs are refused.
 //! - `Channel_*`: valid call/event/duplex rows validate; empty ids,
 //!   `Wire::None`, kind/list mismatches, duplicate methods, malformed
 //!   backpressure and reconnect policies are refused.
@@ -19,10 +19,10 @@
 //! - `Compact`: the packed static columns map one row at a time into the owned
 //!   entries and channels with the same values, the absent-value index 0 and
 //!   the existing `None()` policy defaults.
-//! - `Policy`: the generated transport policy agrees with the authored table,
-//!   carries one row per channel wire in registry order, and its checked-in
-//!   Rust projection equals `Common::Transport::Policy::Render_Rust` output with
-//!   the compact shared string pool, numeric columns and const builders.
+//! - `Policy`: the authored transport policy validates, carriers/channels/fields
+//!   resolve self-consistently, coalescing rows resolve to themselves, missing or
+//!   duplicate wires refuse, and frame/capacity constants satisfy structural
+//!   invariants; generated-projection freshness is owned by the generator gate.
 //! - `MUST` fail when a row is accepted despite violating the contract or when
 //!   a lookup returns a wrong or default row (mechanism:
 //!   `assert!`/`assert_eq!`).
@@ -30,8 +30,7 @@
 //! ## Limits
 //!
 //! - Pure in-memory tests: no filesystem I/O, no transport dispatch and no
-//!   process; the generated policy parity check embeds the checked-in projection
-//!   with `include_str!`.
+//!   process; no checked-in generated artifact is embedded.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(

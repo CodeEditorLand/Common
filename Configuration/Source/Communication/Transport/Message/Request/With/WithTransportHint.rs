@@ -1,8 +1,8 @@
 //! # Transport::Request::WithTransportHint: Struct method
 
-impl Struct {
+impl MessageRequestRow {
 	/// Sets the preferred transport type.
-	pub fn WithTransportHint(mut self, TransportKind:Type::Enum) -> Self {
+	pub fn WithTransportHint(mut self, TransportKind:Type::TransportMessageEnum) -> Self {
 		self.TransportHint = Some(TransportKind);
 
 		self
@@ -12,4 +12,4 @@ impl Struct {
 use serde::{Deserialize, Serialize};
 
 use crate::Transport::{Correlation, Timestamp, Type};
-use super::super::Struct;
+use super::super::MessageRequestRow;

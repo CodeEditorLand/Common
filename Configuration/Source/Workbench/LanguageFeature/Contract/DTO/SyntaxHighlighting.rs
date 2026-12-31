@@ -30,9 +30,9 @@ pub mod Token;
 /// The result of `languages.computeFullSyntaxHighlighting`.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct DTOSyntaxHighlighting {
 	/// The tokens covering the input exactly and back to back.
-	pub Tokens:Vec<Token::Struct>,
+	pub Tokens:Vec<Token::SyntaxHighlightingToken>,
 
 	/// Maps a token foreground index to a CSS colour string.
 	pub ColorMap:Vec<String>,

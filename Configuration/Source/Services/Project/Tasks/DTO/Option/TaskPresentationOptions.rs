@@ -3,15 +3,15 @@
 /// Execution::Task::Struct terminal presentation options.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct OptionTaskPresentationOptions {
 	/// Whether the terminal is revealed.
-	pub Reveal:Option<super::TaskRevealKind::Enum>,
+	pub Reveal:Option<super::TaskRevealKind::OptionTaskRevealKind>,
 
 	/// Whether the terminal panel is focused.
 	pub Focus:Option<bool>,
 
 	/// Whether the task runs in a shared panel.
-	pub Panel:Option<super::TaskPanelKind::Enum>,
+	pub Panel:Option<super::TaskPanelKind::OptionTaskPanelKind>,
 
 	/// Whether the terminal is cleared before running.
 	pub Clear:Option<bool>,

@@ -1,73 +1,73 @@
-//! # Common::Surface: the canonical Surface/Bridge framework core
+//! # Common::Surface: thin domain namespace for `Notice<SurfaceKind>`
 //!
 //! ## Contract
 //!
-//! - `Kind::Enum` (`SurfaceKind`) is the closed taxonomy of typed VS Code
-//!   surfaces: `ExtensionAPI`, `MainThreadProtocol`, `HostBoundaryIPC`,
-//!   `WorkbenchService`, `Contribution`, `Provider`, `ObjectHandle`, `State`,
-//!   `Effect`, `UserInterfaceLocalOnly`, `BuildDerivation`, `ExternalProtocol`.
-//! - `Pattern::Enum` is the closed pattern set (`RequestResponse`,
-//!   `Notification`, `Event`, `Stream`, `ProviderRegistration`, `ObjectHandle`,
-//!   `StateSnapshot`, `Effect`, `Callback`, `Command`, `WebviewMessage`,
-//!   `ExternalProtocol`, `Derivation`, `LocalOnly`).
-//! - `Pattern::SurfacePattern` is the one generic contract trait with
-//!   associated `Request`, `Response`, `Event`, `StreamItem`, `Handle`, `Key`,
-//!   `Value`, `Arguments` and `Result` types; `Pattern::CommunicationPattern`
-//!   is its communication specialization and every pattern marker implements
-//!   the same primitive.
-//! - `SurfaceDescriptor` is the canonical `Notice<SurfaceKind>` wrapper from
-//!   `Common::Notice`; `Descriptor::Struct` (`SurfaceDescriptorRow` /
-//!   `SurfaceUnit` / `FunctionalityUnit`) is the data row: typed address, type
-//!   signature, owner, policy, provenance, measurement and verified-contract
-//!   state. `TypeShapeRow` and `GapRow` name the canonical row bodies.
-//! - `State::{Lifecycle, Implementation, Verification}` carry the
-//!   Verified Contract Unit state, implementation kind and verification level
-//!   with portable scores.
-//! - `Measurement::Struct` counts rows by kind/pattern/family/owner/state and
-//!   computes the weighted support score; `Disabled` is reported separately
-//!   from `Missing`/`Stub`.
-//! - `Runtime::{Surface, Bridge, Codec, OwnerGate, Router, EffectLedger, Gate,
-//!   JsonCodec}` is the one generic factory and its primitives: `Surface<P>`
-//!   is the single primitive with `Describe`/`Validate`/`Route`/`Execute`/
-//!   `Verify`/`Project`; `Bridge<P>` is its communication specialization.
-//! - `Validate` owns the row, uniqueness and coverage checks the validator
-//!   and gate call; no parallel descriptor table exists.
-//! - `Closure` owns the reusable gap-closure operations over the same row:
-//!   `Describe::Row::<P>`, `Plan::{Classify, Steps, Of, Collect}`, `Conform::{
-//!   Descriptor, Rows, Coverage}`, `Operation::{Describe, Validate, Route,
-//!   Execute, Verify, Project}`, `Report::Struct::Of`, `Project::{Selector,
-//!   Rows, Surface}` and `Graph::{Build, Validate, Verify, Measure, Evaluate,
-//!   Compose, Describe}` over the universal contract graph.
+//! - Surface is not a parallel root: the canonical row is
+//!   `SurfaceDescriptor = Notice<SurfaceKind>` (`crate::Notice`), and `Surface`
+//!   owns only the SurfaceKind domain: closed `Kind::Enum` (12 surface kinds),
+//!   `Descriptor::Struct` body row (typed address, signature, owner, policy,
+//!   provenance, measurement and Verified Contract Unit state), `Pattern::Enum`
+//!   with `SurfacePattern`/`CommunicationPattern`, `State::{Lifecycle =
+//!   NoticeStatus::Enum, Implementation, Verification}`, `Validate` (row,
+//!   uniqueness, coverage and `Conform`), `Measurement` (aggregate over the
+//!   canonical `Notice::ContainerMeasure`), `Runtime::{Surface<P>, Bridge<P>, ...}`
+//!   and the folded domain modules below.
+//! - Folded domain modules (one owner each, all over `Notice<SurfaceKind>` rows):
+//!   `Descriptor` (body row + gap `Seed`/`Row<P>`), `Gap` (gap classification,
+//!   closure steps and `Gap::Graph` over core `Notice::Link<R>`), `TypeShape`
+//!   (single TypeShape owner: rich row model + `Description` self-description +
+//!   `Fact` shape facts), `Facet` (core Notice facet projection), `Channel`
+//!   (core Notice channel label families + projection), `Mapping` (pattern
+//!   specialization rows), `Project`, `Operation`, `Report`, `Process`,
+//!   `Knowledge`, `Effect`.
+//! - Core primitives are re-exported from `crate::Notice`: `Notice<Subject:
+//!   Kind>`/`Container<Subject: Kind>`, `Row<Subject>`, `Link<R>`/`Edge<R>`,
+//!   `RelationKind` + markers, `NodeKind`, `Facet`/`Facets`, `Channel`,
+//!   `Placeholder`, `ContainerCount`/`ContainerWeight`/`ContainerMeasure` and
+//!   `SurfaceDescriptor`. `Surface::Graph`, `Surface::Schema`, `Surface::Closure`
+//!   and `Common::SurfaceTaxonomy` are deleted (no parallel owner or shim).
+//! - `Closure` operations are folded: conformance -> `Validate::Conform`; gap
+//!   plan -> `Gap`; descriptor seed -> `Descriptor`; projection -> `Project`;
+//!   operations -> `Operation`; report -> `Report`; graph -> `Gap::Graph`.
 //!
 //! ## Limits
 //!
-//! - Declaration, derivation and static validation only; runtime transport
-//!   and dispatch remain with the owning Elements and Hosted primitives.
-//! - No generator lives here: `DeriveTransport::Transport::Project::SurfaceDescriptor`
-//!   derives the rows from the existing transport model, Store::Upstream
-//!   facts and Store::Derived rows, and `CodegenTransport::Output::Transport::Fn`
-//!   emits the typed Rust/TS projections and `Store::Derived::SurfaceDescriptor`
-//!   rows.
+//! - Declaration, derivation and static validation only; runtime transport and
+//!   dispatch remain with the owning Elements and Hosted primitives.
 
-pub mod Closure;
+pub mod Channel;
 
 pub mod Descriptor;
 
-/// The universal typed contract/relation graph: Node<K: Kind>/Contract<K>,
-/// Edge<R: Relation>, closed NodeKind/RelationKind families, Graph<K, R> with
-/// Describe/Validate/Transform/Verify/Measure/Compose and Evaluate; Surface<P>,
-/// Bridge<P> and Descriptor::Struct are specializations of it.
-pub mod Graph;
+pub mod Effect;
+
+pub mod Facet;
+
+pub mod Functionality;
+
+pub mod Gap;
+
+pub mod Inventory;
 
 pub mod Kind;
 
+pub mod Knowledge;
+
+pub mod Mapping;
+
 pub mod Measurement;
+
+pub mod Operation;
 
 pub mod Pattern;
 
-pub mod Runtime;
+pub mod Process;
 
-pub mod Schema;
+pub mod Project;
+
+pub mod Report;
+
+pub mod Runtime;
 
 pub mod State;
 
@@ -83,12 +83,10 @@ pub use crate::Notice::SurfaceDescriptor;
 pub use Descriptor::Struct as SurfaceDescriptorRow;
 pub use Descriptor::Struct as SurfaceUnit;
 pub use Descriptor::Struct as FunctionalityUnit;
-pub use Schema::{GapRow, TypeShapeRow};
 pub use Kind::Enum as SurfaceKind;
 pub use Measurement::Struct as SurfaceMeasurement;
 pub use Pattern::Enum as SurfacePatternKind;
 pub use Pattern::{CommunicationPattern, SurfacePattern};
 pub use Runtime::{Bridge, Surface, Surface as SurfaceContract};
 pub use crate::Runtime::Surface::{Identity, Path};
-pub use Schema::{Catalog, Contract as SurfaceContractTrait, Fact, Instance, Knowledge, Role as SurfaceRoleTrait, Schema as SurfaceSchemaTrait, Specialization};
 pub use State::{Implementation, Lifecycle, Verification};

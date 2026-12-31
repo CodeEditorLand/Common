@@ -13,7 +13,7 @@
 	Serialize,
 	Deserialize,
 )]
-pub enum Enum {
+pub enum VocabularyWire {
 	/// Native gRPC over HTTP/2 (Node, Server, Cocoon, Worker).
 	#[serde(rename = "gRPCNative")]
 	gRPCNative,

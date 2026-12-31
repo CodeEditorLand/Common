@@ -3,4 +3,4 @@
 /// Whether the mode includes the Mountain layer.
 pub fn Fn(Value:Mode) -> bool { matches!(Value, Mode::Mountain | Mode::Both) }
 
-use super::super::Mode::Enum as Mode;
+use super::super::Mode::DebugServerModeEnum as Mode;

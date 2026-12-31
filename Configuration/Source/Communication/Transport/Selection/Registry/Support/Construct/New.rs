@@ -1,12 +1,12 @@
 //! # Transport::Registry::New: Struct method
 
-impl Struct {
+impl SelectionRegistry {
 	/// Creates a new, empty transport registry.
 	pub fn New() -> Self {
 		Self {
 			Active:None,
 
-			Selector:Selector::Struct::New(),
+			Selector:Selector::SelectionSelectorRow::New(),
 
 			Transports:BBTreeMap::new(),
 		}
@@ -22,10 +22,10 @@ use crate::Transport::{
 	Context,
 	Environment::{Constraints, Info, Platform, Requirement},
 	Error,
-	Registry::Struct,
+	Registry::SelectionRegistry,
 	Request,
 	Response,
 	Selector,
-	Strategy::{Capabilities, Metrics, Trait as StrategyTrait},
+	Strategy::{Capabilities, Metrics, ContractStrategy as StrategyTrait},
 	Type,
 };

@@ -13,7 +13,7 @@
 //! - No monotonicity or epoch-overflow guarantee is attached to `Type`.
 
 /// A timestamp in microseconds since the Unix epoch.
-pub type Type = u64;
+pub type TimeTimestamp = u64;
 
 /// The generator contract.
 pub mod Generator;

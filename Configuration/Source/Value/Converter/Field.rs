@@ -17,7 +17,7 @@
 
 /// One field conversion row.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub struct Struct {
+pub struct ConverterFieldRow {
 	/// The upstream VS Code dotted path.
 	pub Upstream:&'static str,
 
@@ -28,13 +28,13 @@ pub struct Struct {
 	pub DTO:&'static str,
 
 	/// The DTO value kind.
-	pub Kind:Kind::Enum,
+	pub Kind:Kind::ConverterKindEnum,
 
 	/// The transform from the upstream value to the DTO.
-	pub Transform:Transform::Enum,
+	pub Transform:Transform::ConverterTransform,
 
 	/// The transform from the extHost wire value to the DTO.
-	pub Wire_Transform:Transform::Enum,
+	pub Wire_Transform:Transform::ConverterTransform,
 }
 
 use super::{Kind, Transform};

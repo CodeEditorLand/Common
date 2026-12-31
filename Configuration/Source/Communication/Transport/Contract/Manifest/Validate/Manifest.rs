@@ -8,14 +8,14 @@ pub fn Fn(Entries:&[Entry], Channels:&[Channel]) -> Result<(), String> {
 	super::Channels::Fn(Channels)?;
 
 	let Known:BBTreeSet<&str> =
-		Channels.iter().map(|Each| Each.ID.AsStr()).collect();
+		Channels.iter().map(|Each| Each.NoticeID.as_str()).collect();
 
 	for Entry in Entries {
-		if let Some(ChannelID) = &Entry.ChannelID {
+		if let Some(ChannelID) = &Entry.Body.ChannelID {
 			if !Known.contains(ChannelID.AsStr()) {
 				return Err(format!(
 					"entry {}: ChannelID {} does not resolve to a Channel",
-					Entry.ID, ChannelID
+					Entry.NoticeID, ChannelID
 				));
 			}
 		}

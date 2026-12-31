@@ -18,8 +18,9 @@
 //!
 //! ## Limits
 //!
-//! - Does not write the files; the build-graph generator or the drift test
-//!   compares the returned text with the checked-in projection.
+//! - Does not write the files; Maintain Codegen EnvironmentDescriptor writes
+//!   the returned text and the generated-output freshness gate enforces the
+//!   checked-in projection.
 //! - Does not type-check the TypeScript; Common's `tsc` does.
 
 /// Renders the typed TypeScript environment descriptor projection.

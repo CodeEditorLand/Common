@@ -3,7 +3,7 @@
 /// One diagnostic collection.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct DTODiagnosticCollection {
 	/// The host-assigned collection handle.
 	pub Handle:u32,
 

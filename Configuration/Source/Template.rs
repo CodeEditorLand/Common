@@ -34,7 +34,7 @@ L! {
 	};
 
 	shape Require_Argument(Value, Name, Reason) = quote {
-		(#Value).ok_or_else(|| crate::Error::Common::Enum::InvalidArgument {
+		(#Value).ok_or_else(|| crate::Error::Common::ErrorCommon::InvalidArgument {
 			ArgumentName:(#Name).to_string(),
 			Reason:(#Reason).to_string(),
 		})

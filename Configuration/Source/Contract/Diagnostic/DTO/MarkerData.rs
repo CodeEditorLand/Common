@@ -7,7 +7,7 @@
 /// tags and reporting origin. Consumers import this owner directly.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct DTOMarkerData {
 	/// Severity level of the marker.
 	pub Severity:u32,
 
@@ -62,7 +62,7 @@ const MaxMarkerMessageLength:usize = 10_000;
 /// Maximum marker source length in bytes.
 const MaxSourceLength:usize = 256;
 
-impl Struct {
+impl DTOMarkerData {
 	/// Creates a marker with validated severity, message length and positions.
 	///
 	/// # Errors
@@ -218,4 +218,4 @@ mod Test;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
-use crate::Contract::Diagnostic::DTO::MarkerSeverity::Enum as MarkerSeverity;
+use crate::Contract::Diagnostic::DTO::MarkerSeverity::DTOMarkerSeverity as MarkerSeverity;

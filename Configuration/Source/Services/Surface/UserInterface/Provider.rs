@@ -33,7 +33,7 @@
 /// Implemented by `MountainEnvironment`; the methods are typically handled by
 /// sending events to the `Sky` frontend and awaiting a response.
 #[async_trait]
-pub trait Trait: Environment::Trait + Send + Sync {
+pub trait UserInterfaceProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
 	/// Shows a message to the user with a given severity and optional action
 	/// buttons.
 	///
@@ -47,12 +47,12 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	async fn ShowMessage(
 		&self,
 
-		Severity:Severity::Enum,
+		Severity:Severity::DTOSeverityEnum,
 
 		Message:String,
 
 		Options:Option<Value>,
-	) -> Result<Option<String>, Common::Enum>;
+	) -> Result<Option<String>, Common::ErrorCommon>;
 
 	/// Shows a dialog for opening files or folders.
 	///
@@ -66,8 +66,8 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	async fn ShowOpenDialog(
 		&self,
 
-		Options:Option<OpenDialog::Struct>,
-	) -> Result<Option<Vec<PathBuf>>, Common::Enum>;
+		Options:Option<OpenDialog::DTOOpenDialog>,
+	) -> Result<Option<Vec<PathBuf>>, Common::ErrorCommon>;
 
 	/// Shows a dialog for saving a file.
 	///
@@ -81,8 +81,8 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	async fn ShowSaveDialog(
 		&self,
 
-		Options:Option<SaveDialog::Struct>,
-	) -> Result<Option<PathBuf>, Common::Enum>;
+		Options:Option<SaveDialog::DTOSaveDialog>,
+	) -> Result<Option<PathBuf>, Common::ErrorCommon>;
 
 	/// Shows a quick pick list to the user.
 	///
@@ -96,10 +96,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	async fn ShowQuickPick(
 		&self,
 
-		Item:Vec<QuickPickItem::Struct>,
+		Item:Vec<QuickPickItem::DTOQuickPickItem>,
 
-		Options:Option<QuickPick::Struct>,
-	) -> Result<Option<Vec<String>>, Common::Enum>;
+		Options:Option<QuickPick::DTOQuickPick>,
+	) -> Result<Option<Vec<String>>, Common::ErrorCommon>;
 
 	/// Shows an input box to solicit a string input from the user.
 	///
@@ -113,8 +113,8 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	async fn ShowInputBox(
 		&self,
 
-		Options:Option<InputBox::Struct>,
-	) -> Result<Option<String>, Common::Enum>;
+		Options:Option<InputBox::DTOInputBoxRowType>,
+	) -> Result<Option<String>, Common::ErrorCommon>;
 }
 
 use std::path::PathBuf;

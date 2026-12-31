@@ -3,7 +3,7 @@
 /// One localization bundle.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct DTOBundle {
 	/// The bundle's message map, keyed by message key.
 	pub Contents:Value,
 

@@ -1,13 +1,13 @@
 //! # Route::Profiles: build profiles mapped onto presets
 
-/// Every existing build profile mapped onto a preset (never discarded).
+/// Every build profile mapped onto a preset (48 rows; never discarded).
 ///
-/// The one authored table: Mountain's route lookups import it directly, Vine's
+/// The one authored table (48 rows): Mountain's route lookups import it directly, Vine's
 /// `Route::Table::Profiles` re-exports it; Maintain's
 /// `Build::Resolution::Route::Parse`,
 /// `Derive::Transport::Extract::Entry::CommonRoute` and
 /// `Implementation::Derive::Fn` read it directly.
-pub const Const:[(&str, &str); 39] = [
+pub const Const:[(&str, &str); 48] = [
 	// Existing profiles.
 	("bundler-preparation", "Bundled"),
 	("debug", "Sidecar"),
@@ -51,4 +51,15 @@ pub const Const:[(&str, &str); 39] = [
 	("production-worker", "Worker"),
 	("release-embedded", "Embedded"),
 	("release-ipc", "IPC"),
+	// Configured Wind profiles not named above (folded from Maintain's retired
+	// `Parse::EXTRA_PROFILES` mirror so no profile is discarded).
+	("debug-grove", "Grove"),
+	("debug-grove-web", "GroveWeb"),
+	("debug-server-node", "ServerNode"),
+	("production-grove", "Grove"),
+	("production-grove-web", "GroveWeb"),
+	("production-server-node", "ServerNode"),
+	("release-minimal", "Minimal"),
+	("release-server", "Server"),
+	("release-sidecar", "Sidecar"),
 ];

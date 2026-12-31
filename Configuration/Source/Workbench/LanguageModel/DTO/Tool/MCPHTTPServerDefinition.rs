@@ -3,7 +3,7 @@
 /// An HTTP MCP server definition.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct ToolMCPHTTPServerDefinition {
 	/// The server's display label.
 	pub Label:String,
 

@@ -21,8 +21,8 @@
 /// `Writer::Trait::CreateFile` fails, including when the file already exists.
 pub fn Fn(
 	Path:PathBuf,
-) -> Action::Struct<Arc<dyn Writer::Trait>, Common::Enum, ()> {
-	Action::Struct::New(Arc::new(move |Writer:Arc<dyn Writer::Trait>| {
+) -> Action::EffectActionRow<Arc<dyn Writer::ContractWriter>, Common::ErrorCommon, ()> {
+	Action::EffectActionRow::New(Arc::new(move |Writer:Arc<dyn Writer::ContractWriter>| {
 		let PathClone = Path.clone();
 
 		Box::pin(async move { Writer.CreateFile(&PathClone).await })

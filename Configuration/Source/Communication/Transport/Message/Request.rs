@@ -28,14 +28,14 @@
 
 /// A unified request message that can be sent over any transport.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct Struct {
+pub struct MessageRequestRow {
 	/// Unique correlation ID for request/response matching.
 	#[serde(
 		rename = "correlationID",
 		alias = "CorrelationIdentifier",
 		skip_serializing_if = "Option::is_none"
 	)]
-	pub CorrelationID:Option<Correlation::Type>,
+	pub CorrelationID:Option<Correlation::TimeCorrelationType>,
 
 	/// The method to invoke, using dot notation (e.g., "fileSystem.readFile").
 	pub Method:String,
@@ -49,11 +49,11 @@ pub struct Struct {
 
 	/// The timestamp when the request was created (microseconds since Unix
 	/// epoch).
-	pub CreatedAt:Timestamp::Type,
+	pub CreatedAt:Timestamp::TimeTimestamp,
 
 	/// Optional hint for preferred transport type.
 	#[serde(skip_serializing_if = "Option::is_none")]
-	pub TransportHint:Option<Type::Enum>,
+	pub TransportHint:Option<Type::TransportMessageEnum>,
 }
 
 /// Request construction.

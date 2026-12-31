@@ -12,7 +12,7 @@
 
 /// Why an endpoint table or override was refused.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub enum Enum {
+pub enum EndpointErrorEnum {
 	/// A required text field was empty.
 	Empty_Field(String),
 
@@ -36,4 +36,4 @@ pub enum Enum {
 }
 
 /// The endpoint error type.
-pub type Error = Enum;
+pub type Error = EndpointErrorEnum;

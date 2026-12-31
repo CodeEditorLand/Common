@@ -8,7 +8,7 @@
  * - `CreateSessionScope<Key, Value>()` returns one `SessionScope<Key, Value>`: a typed map, or a set when `Value` is the default `true`, carrying one monotonically increasing generation. It mirrors `Hosted::SessionScope<Key, Value>` in Rust so bridge, relay and renderer owners share one session-fencing primitive.
  * - `Insert(Key, Value) -> Value | undefined` replaces the entry and returns the previous value; `Add(Key) -> boolean` is the set form and reports whether the key was newly inserted. `Get(Key)`, `Contains(Key)`, `Remove(Key)`, `Size()`, `IsEmpty()` and `Entries()` read or mutate the current generation; `Entries()` returns `[Key, Value]` pairs in insertion order.
  * - `Clear() -> number` removes every entry and advances the generation, returning how many entries were removed; a clear on an empty scope still advances the generation so stale fences stay stale.
- * - `Generation() -> number` returns the current fence. Every operation also has a generation-fenced form (`InsertAtGeneration`, `AddAtGeneration`, `GetAtGeneration`, `ContainsAtGeneration`, `RemoveAtGeneration`, `ClearAtGeneration`) that returns `{ Kind: "Stale", Supplied, Current }` when the supplied generation is not current and never mutates on a mismatch; a current fence returns `{ Kind: "Applied", Value }`.
+ * - `Generation() -> number` returns the current fence. Every operation also has a generation-fenced form (`InsertAtGeneration`, `AddAtGeneration`, `GetAtGeneration`, `ContainsAtGeneration`, `RemoveAtGeneration`, `ClearAtGeneration`) that returns the canonical `Container<FencedOutcomeKind<Value>>` row: `Body.Kind === "Stale"` with `Body.Supplied`/`Body.Current` when the supplied generation is not current and never mutates on a mismatch; a current fence returns `Body.Kind === "Applied"` with `Body.Value`.
  * - A scope is a plain in-memory `Map`; `Clear` is the only reset and no clock, timer or persistence is involved.
  *
  * ## Limits
@@ -19,10 +19,38 @@
  * - Fencing rejects a stale generation supplied by the caller; it cannot stop a caller that never passes its generation from inserting into the current session. Owners capture `Generation()` at session start and pass it to the `*AtGeneration` forms for every session-scoped write.
  */
 
-/** Result of an operation whose generation no longer matches the scope. */
-export type FencedOutcome<Value> =
-	| { Kind: "Applied"; Value: Value }
-	| { Kind: "Stale"; Supplied: number; Current: number };
+import { CreateContainer } from "./Container.js";
+
+import type { Container, Kind, NoFacets } from "../Interface/Container.js";
+
+/** Typed body of one generation-fenced operation outcome Container row. */
+export type FencedOutcomeBody<Value> =
+	| { readonly Kind: "Applied"; readonly Value: Value }
+	| { readonly Kind: "Stale"; readonly Supplied: number; readonly Current: number };
+
+/** Kind schema of one generation-fenced operation outcome Container row. */
+export interface FencedOutcomeKind<Value> extends Kind {
+	readonly Body: FencedOutcomeBody<Value>;
+	readonly Name: "FencedOutcome";
+	readonly Facets: NoFacets;
+}
+
+/** Result of an operation whose generation no longer matches the scope, as a Container row. */
+export type FencedOutcome<Value> = Container<FencedOutcomeKind<Value>>;
+
+/** Builds one applied outcome row. */
+const Applied = <Value>(Value: Value): FencedOutcome<Value> =>
+	CreateContainer<FencedOutcomeKind<Value>>("FencedOutcome:Applied", {
+		Kind: "Applied",
+		Value,
+	});
+
+/** Builds one stale outcome row for a mismatched generation fence. */
+const Stale = <Value>(Supplied: number, Current: number): FencedOutcome<Value> =>
+	CreateContainer<FencedOutcomeKind<Value>>(
+		`FencedOutcome:Stale:${Supplied}:${Current}`,
+		{ Current, Kind: "Stale", Supplied },
+	);
 
 /** Generation-fenced typed map, or set when `Value` is the default `true`. */
 export interface SessionScope<Key, Value = true> {
@@ -103,13 +131,7 @@ export function CreateSessionScope<Key, Value = true>(): SessionScope<
 	): FencedOutcome<Result> | undefined =>
 		Generation === CurrentGeneration
 			? undefined
-			: {
-					Current: CurrentGeneration,
-
-					Kind: "Stale",
-
-					Supplied: Generation,
-				};
+			: Stale<Result>(Generation, CurrentGeneration);
 
 	return {
 		Generation: () => CurrentGeneration,
@@ -129,15 +151,15 @@ export function CreateSessionScope<Key, Value = true>(): SessionScope<
 
 			Value: Value,
 		): FencedOutcome<Value | undefined> {
-			const Stale = Check<Value | undefined>(Generation);
+			const StaleOutcome = Check<Value | undefined>(Generation);
 
-			if (Stale) return Stale;
+			if (StaleOutcome) return StaleOutcome;
 
 			const Previous = Entries.get(Key);
 
 			Entries.set(Key, Value);
 
-			return { Kind: "Applied", Value: Previous };
+			return Applied<Value | undefined>(Previous);
 		},
 
 		Add(Key: Key): boolean {
@@ -149,15 +171,15 @@ export function CreateSessionScope<Key, Value = true>(): SessionScope<
 		},
 
 		AddAtGeneration(Generation: number, Key: Key): FencedOutcome<boolean> {
-			const Stale = Check<boolean>(Generation);
+			const StaleOutcome = Check<boolean>(Generation);
 
-			if (Stale) return Stale;
+			if (StaleOutcome) return StaleOutcome;
 
 			const New = !Entries.has(Key);
 
 			Entries.set(Key, true as Value);
 
-			return { Kind: "Applied", Value: New };
+			return Applied<boolean>(New);
 		},
 
 		Get: (Key: Key): Value | undefined => Entries.get(Key),
@@ -167,11 +189,11 @@ export function CreateSessionScope<Key, Value = true>(): SessionScope<
 
 			Key: Key,
 		): FencedOutcome<Value | undefined> {
-			const Stale = Check<Value | undefined>(Generation);
+			const StaleOutcome = Check<Value | undefined>(Generation);
 
-			if (Stale) return Stale;
+			if (StaleOutcome) return StaleOutcome;
 
-			return { Kind: "Applied", Value: Entries.get(Key) };
+			return Applied<Value | undefined>(Entries.get(Key));
 		},
 
 		Contains: (Key: Key): boolean => Entries.has(Key),
@@ -181,11 +203,11 @@ export function CreateSessionScope<Key, Value = true>(): SessionScope<
 
 			Key: Key,
 		): FencedOutcome<boolean> {
-			const Stale = Check<boolean>(Generation);
+			const StaleOutcome = Check<boolean>(Generation);
 
-			if (Stale) return Stale;
+			if (StaleOutcome) return StaleOutcome;
 
-			return { Kind: "Applied", Value: Entries.has(Key) };
+			return Applied<boolean>(Entries.has(Key));
 		},
 
 		Remove(Key: Key): Value | undefined {
@@ -201,15 +223,15 @@ export function CreateSessionScope<Key, Value = true>(): SessionScope<
 
 			Key: Key,
 		): FencedOutcome<Value | undefined> {
-			const Stale = Check<Value | undefined>(Generation);
+			const StaleOutcome = Check<Value | undefined>(Generation);
 
-			if (Stale) return Stale;
+			if (StaleOutcome) return StaleOutcome;
 
 			const Previous = Entries.get(Key);
 
 			Entries.delete(Key);
 
-			return { Kind: "Applied", Value: Previous };
+			return Applied<Value | undefined>(Previous);
 		},
 
 		Clear(): number {
@@ -223,9 +245,9 @@ export function CreateSessionScope<Key, Value = true>(): SessionScope<
 		},
 
 		ClearAtGeneration(Generation: number): FencedOutcome<number> {
-			const Stale = Check<number>(Generation);
+			const StaleOutcome = Check<number>(Generation);
 
-			if (Stale) return Stale;
+			if (StaleOutcome) return StaleOutcome;
 
 			const Removed = Entries.size;
 
@@ -233,7 +255,7 @@ export function CreateSessionScope<Key, Value = true>(): SessionScope<
 
 			CurrentGeneration += 1;
 
-			return { Kind: "Applied", Value: Removed };
+			return Applied<number>(Removed);
 		},
 
 		Size: (): number => Entries.size,

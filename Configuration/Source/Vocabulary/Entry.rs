@@ -37,8 +37,8 @@ impl Entry {
 	}
 
 	/// Project one typed derived row into an identifier entry.
-	pub fn From_Row(Row:&Store::Derived::Row::Type) -> Result<Entry, String> {
-		if Row.Kind != Store::Derived::Kind::Enum::IdentifierVocabulary {
+	pub fn From_Row(Row:&Store::Derived::Row::DerivedRowType) -> Result<Entry, String> {
+		if Row.Kind != Store::Derived::Kind::DerivedKindEnum::IdentifierVocabulary {
 			return Err(format!(
 				"identifier vocabulary row `{}` has kind `{}`, not `IdentifierVocabulary`",
 				Row.Key,
@@ -85,7 +85,7 @@ impl Entry {
 
 	/// Project every typed derived row into an identifier entry.
 	pub fn From_Rows(
-		Rows:&[Store::Derived::Row::Type],
+		Rows:&[Store::Derived::Row::DerivedRowType],
 	) -> Result<Vec<Entry>, String> {
 		let mut Out:Vec<Entry> = Vec::with_capacity(Rows.len());
 
@@ -108,11 +108,11 @@ impl Entry {
 	}
 }
 
-fn Text(Row:&Store::Derived::Row::Type, Name:&str) -> Result<String, String> {
+fn Text(Row:&Store::Derived::Row::DerivedRowType, Name:&str) -> Result<String, String> {
 	for Column in &Row.Values {
 		if Column.Name == Name {
 			return match &Column.Value {
-				Store::Derived::Value::Enum::Text(Value) => Ok(Value.clone()),
+				Store::Derived::Value::DerivedValueEnum::Text(Value) => Ok(Value.clone()),
 
 				_ => {
 					return Err(format!(
@@ -131,14 +131,14 @@ fn Text(Row:&Store::Derived::Row::Type, Name:&str) -> Result<String, String> {
 }
 
 fn Unsigned(
-	Row:&Store::Derived::Row::Type,
+	Row:&Store::Derived::Row::DerivedRowType,
 
 	Name:&str,
 ) -> Result<usize, String> {
 	for Column in &Row.Values {
 		if Column.Name == Name {
 			return match &Column.Value {
-				Store::Derived::Value::Enum::Unsigned(Value) => {
+				Store::Derived::Value::DerivedValueEnum::Unsigned(Value) => {
 					usize::try_from(*Value).map_err(|_| {
 						format!(
 							"identifier vocabulary row `{}` column `{Name}` exceeds usize",

@@ -28,8 +28,8 @@ pub fn Fn(
 	Name:String,
 
 	LanguageIdentifier:Option<String>,
-) -> Action::Struct<Arc<dyn Manager::Trait>, Common::Enum, String> {
-	Action::Struct::New(Arc::new(move |Capability:Arc<dyn Manager::Trait>| {
+) -> Action::EffectActionRow<Arc<dyn Manager::OutputManagerTrait>, Common::ErrorCommon, String> {
+	Action::EffectActionRow::New(Arc::new(move |Capability:Arc<dyn Manager::OutputManagerTrait>| {
 		let NameClone = Name.clone();
 
 		let LanguageIdentifierClone = LanguageIdentifier.clone();

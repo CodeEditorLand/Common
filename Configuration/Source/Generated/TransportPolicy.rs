@@ -6,7 +6,7 @@
 //!
 //! ## Contract
 //!
-//! - `CARRIER_POLICIES` holds one row per carrier; `ResolveCarrier` returns its row.
+//! - `TRANSPORT_CARRIER_POLICIES` holds one row per carrier; `ResolveTransportCarrier` returns its row.
 //! - `ENVELOPE_FIELDS` holds one row per carrier field role; `ResolveField` returns it.
 //! - `COALESCING_POLICIES` holds the coalescable renderer channels; `ResolveCoalescing` returns a row.
 //! - `CHANNEL_POLICIES` holds one row per Common IPC channel wire; `ResolveChannel` returns it.
@@ -23,7 +23,7 @@ pub const Schema:&str = "Land.TransportPolicy/1";
 pub const Version:&str = "1.0.0";
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
-pub enum Carrier {
+pub enum TransportCarrier {
 	gRPC,
 
 	WebSocket,
@@ -38,37 +38,37 @@ pub enum Carrier {
 
 }
 
-impl Carrier {
+impl TransportCarrier {
 	/// Every value in table order.
-	pub const All:&'static [Carrier] = &[
-		Carrier::gRPC,
+	pub const All:&'static [TransportCarrier] = &[
+		TransportCarrier::gRPC,
 
-		Carrier::WebSocket,
+		TransportCarrier::WebSocket,
 
-		Carrier::MessagePort,
+		TransportCarrier::MessagePort,
 
-		Carrier::TauriIPC,
+		TransportCarrier::TauriIPC,
 
-		Carrier::Stdio,
+		TransportCarrier::Stdio,
 
-		Carrier::IPC,
+		TransportCarrier::IPC,
 
 	];
 
 	/// Canonical spelling.
 	pub const fn As_Str(self) -> &'static str {
 		match self {
-			Carrier::gRPC => "gRPC",
+			TransportCarrier::gRPC => "gRPC",
 
-			Carrier::WebSocket => "WebSocket",
+			TransportCarrier::WebSocket => "WebSocket",
 
-			Carrier::MessagePort => "MessagePort",
+			TransportCarrier::MessagePort => "MessagePort",
 
-			Carrier::TauriIPC => "TauriIPC",
+			TransportCarrier::TauriIPC => "TauriIPC",
 
-			Carrier::Stdio => "stdio",
+			TransportCarrier::Stdio => "stdio",
 
-			Carrier::IPC => "IPC",
+			TransportCarrier::IPC => "IPC",
 
 		}
 	}
@@ -522,9 +522,9 @@ impl FieldRole {
 
 /// One carrier's policy row.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub struct CarrierPolicy {
+pub struct TransportCarrierPolicy {
 	/// The carrier.
-	pub Carrier:Carrier,
+	pub TransportCarrier:TransportCarrier,
 
 	/// How the carrier frames messages.
 	pub Framing:Framing,
@@ -587,9 +587,9 @@ const CARRIER_COALESCING:&[u16] = &[
 	1, 2, 2, 2, 2, 2,
 ];
 
-const fn Build_Carriers() -> [CarrierPolicy; 6] {
-	let mut Rows:[CarrierPolicy; 6] = [CarrierPolicy {
-		Carrier:Carrier::gRPC,
+const fn Build_TransportCarriers() -> [TransportCarrierPolicy; 6] {
+	let mut Rows:[TransportCarrierPolicy; 6] = [TransportCarrierPolicy {
+		TransportCarrier:TransportCarrier::gRPC,
 		Framing:Framing::gRPCLengthPrefixed,
 		Envelope:EnvelopeKind::Vine,
 		Correlation:Correlation::RequestIdentifier,
@@ -603,8 +603,8 @@ const fn Build_Carriers() -> [CarrierPolicy; 6] {
 	let mut Index = 0usize;
 
 	while Index < 6 {
-		Rows[Index] = CarrierPolicy {
-			Carrier:Carrier::All[CARRIER_CARRIER[Index] as usize],
+		Rows[Index] = TransportCarrierPolicy {
+			TransportCarrier:TransportCarrier::All[CARRIER_CARRIER[Index] as usize],
 			Framing:Framing::All[CARRIER_FRAMING[Index] as usize],
 			Envelope:EnvelopeKind::All[CARRIER_ENVELOPE[Index] as usize],
 			Correlation:Correlation::All[CARRIER_CORRELATION[Index] as usize],
@@ -621,19 +621,19 @@ const fn Build_Carriers() -> [CarrierPolicy; 6] {
 	Rows
 }
 
-/// Every carrier policy row in `Carrier::All` order.
-pub const CARRIER_POLICIES:&[CarrierPolicy] = &Build_Carriers();
+/// Every carrier policy row in `TransportCarrier::All` order.
+pub const TRANSPORT_CARRIER_POLICIES:&[TransportCarrierPolicy] = &Build_TransportCarriers();
 
 /// Resolve one carrier's policy row.
-pub fn ResolveCarrier(Value:Carrier) -> &'static CarrierPolicy {
-	&CARRIER_POLICIES[Value as usize]
+pub fn ResolveTransportCarrier(Value:TransportCarrier) -> &'static TransportCarrierPolicy {
+	&TRANSPORT_CARRIER_POLICIES[Value as usize]
 }
 
 /// One envelope field row.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct EnvelopeField {
 	/// The carrier whose envelope declares the field.
-	pub Carrier:Carrier,
+	pub TransportCarrier:TransportCarrier,
 
 	/// The semantic role of the field.
 	pub Role:FieldRole,
@@ -732,7 +732,7 @@ const ENVELOPE_OPTIONAL:&[u16] = &[
 
 const fn Build_Envelope_Fields() -> [EnvelopeField; 33] {
 	let mut Rows:[EnvelopeField; 33] = [EnvelopeField {
-		Carrier:Carrier::gRPC,
+		TransportCarrier:TransportCarrier::gRPC,
 		Role:FieldRole::Correlation,
 		Field:"",
 		Type:"",
@@ -743,7 +743,7 @@ const fn Build_Envelope_Fields() -> [EnvelopeField; 33] {
 
 	while Index < 33 {
 		Rows[Index] = EnvelopeField {
-			Carrier:Carrier::All[ENVELOPE_CARRIER[Index] as usize],
+			TransportCarrier:TransportCarrier::All[ENVELOPE_CARRIER[Index] as usize],
 			Role:FieldRole::All[ENVELOPE_ROLE[Index] as usize],
 			Field:Text(STRINGS, ENVELOPE_FIELD, Index),
 			Type:Text(STRINGS, ENVELOPE_TYPE, Index),
@@ -797,15 +797,15 @@ const ENVELOPE_ORDER:&[u16] = &[
 ];
 
 /// Resolve one envelope field row.
-pub fn ResolveField(Carrier:Carrier, Role:FieldRole) -> Option<&'static EnvelopeField> {
-	let Key = (Carrier as usize, Role as usize);
+pub fn ResolveField(TransportCarrier:TransportCarrier, Role:FieldRole) -> Option<&'static EnvelopeField> {
+	let Key = (TransportCarrier as usize, Role as usize);
 	let mut Low = 0usize;
 	let mut High = ENVELOPE_ORDER.len();
 	while Low < High {
 		let Middle = (Low + High) / 2;
 		let Index = ENVELOPE_ORDER[Middle] as usize;
 		let Row = &ENVELOPE_FIELDS[Index];
-		let Current = (Row.Carrier as usize, Row.Role as usize);
+		let Current = (Row.TransportCarrier as usize, Row.Role as usize);
 		if Current == Key {
 			return Some(Row);
 		}
@@ -937,7 +937,7 @@ pub struct ChannelPolicy {
 	pub Wire:&'static str,
 
 	/// The carrier.
-	pub Carrier:Carrier,
+	pub TransportCarrier:TransportCarrier,
 
 	/// What a slow consumer sees.
 	pub Backpressure:Backpressure,
@@ -2124,7 +2124,7 @@ const CHANNEL_ORDER:&[u16] = &[
 const fn Build_Channels() -> [ChannelPolicy; 582] {
 	let mut Rows:[ChannelPolicy; 582] = [ChannelPolicy {
 		Wire:"",
-		Carrier:Carrier::TauriIPC,
+		TransportCarrier:TransportCarrier::TauriIPC,
 		Backpressure:Backpressure::DropOldest,
 		Capacity:1024,
 		Coalescing:Coalescing::None,
@@ -2135,7 +2135,7 @@ const fn Build_Channels() -> [ChannelPolicy; 582] {
 	while Index < 582 {
 		Rows[Index] = ChannelPolicy {
 			Wire:CHANNEL_WIRES[Index],
-			Carrier:Carrier::TauriIPC,
+			TransportCarrier:TransportCarrier::TauriIPC,
 			Backpressure:Backpressure::DropOldest,
 			Capacity:1024,
 			Coalescing:Coalescing::None,

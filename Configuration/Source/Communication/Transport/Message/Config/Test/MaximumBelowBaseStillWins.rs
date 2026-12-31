@@ -5,7 +5,7 @@
 #[test]
 fn Fn() {
 	assert_eq!(
-		Struct::default()
+		MessageConfiguration::default()
 			.WithRetryBaseDelay(Duration::from_secs(30))
 			.WithRetryMaximumDelay(Duration::from_secs(2))
 			.WithRetryJitter(false)
@@ -16,4 +16,4 @@ fn Fn() {
 
 use std::time::Duration;
 
-use super::super::Struct;
+use super::super::MessageConfiguration;

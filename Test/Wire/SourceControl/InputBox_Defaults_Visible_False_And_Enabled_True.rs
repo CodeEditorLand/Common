@@ -8,7 +8,7 @@
 
 #[test]
 fn Fn() {
-	use Common::SourceControlManagement::DTO::InputBox::Struct as InputBox;
+	use Common::SourceControlManagement::DTO::InputBox::DTOInputBoxRow as InputBox;
 	use TestSupport::{RoundTrip, Wire};
 
 	let Defaulted:InputBox = serde_json::from_value(serde_json::json!({

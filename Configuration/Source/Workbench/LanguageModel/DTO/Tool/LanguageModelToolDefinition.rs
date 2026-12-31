@@ -3,7 +3,7 @@
 /// A tool registered with its definition (`lm.registerToolDefinition`).
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct ToolLanguageModelToolDefinition {
 	/// The tool's unique name.
 	pub Name:String,
 

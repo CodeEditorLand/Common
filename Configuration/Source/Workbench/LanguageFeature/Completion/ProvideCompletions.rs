@@ -19,17 +19,17 @@
 pub fn Fn(
 	DocumentURI:Url,
 
-	PositionDTO:Position::Struct,
+	PositionDTO:Position::DTOPosition,
 
-	ContextDTO:CompletionContext::Struct,
+	ContextDTO:CompletionContext::DTOCompletionContext,
 
 	CancellationTokenValue:Option<Value>,
-) -> Action::Struct<
-	Arc<dyn Registry::Trait>,
-	Common::Enum,
-	Option<CompletionList::Struct>,
+) -> Action::EffectActionRow<
+	Arc<dyn Registry::ContractRegistryTrait>,
+	Common::ErrorCommon,
+	Option<CompletionList::DTOCompletionList>,
 > {
-	Action::Struct::New(Arc::new(move |Registry:Arc<dyn Registry::Trait>| {
+	Action::EffectActionRow::New(Arc::new(move |Registry:Arc<dyn Registry::ContractRegistryTrait>| {
 		let URIClone = DocumentURI.clone();
 
 		// PositionDTO is Copy

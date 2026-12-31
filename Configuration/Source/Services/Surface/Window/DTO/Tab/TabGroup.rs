@@ -3,7 +3,7 @@
 /// One tab group.
 #[derive(Serialize, Deserialize, Debug, Clone, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct TabTabGroup {
 	/// Whether this group is the active group.
 	pub IsActive:bool,
 
@@ -11,7 +11,7 @@ pub struct Struct {
 	pub ViewColumn:u32,
 
 	/// The tabs in this group, in display order.
-	pub Tabs:Vec<super::Tab::Struct>,
+	pub Tabs:Vec<super::Tab::TabTab>,
 }
 
 use serde::{Deserialize, Serialize};

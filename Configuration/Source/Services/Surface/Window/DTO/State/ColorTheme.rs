@@ -3,9 +3,9 @@
 /// The active colour theme.
 #[derive(Serialize, Deserialize, Debug, Clone, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct StateColorTheme {
 	/// The theme kind.
-	pub Kind:super::ColorThemeKind::Enum,
+	pub Kind:super::ColorThemeKind::StateColorThemeKind,
 
 	/// The theme's display label.
 	pub Label:String,

@@ -4,9 +4,9 @@
 #[test]
 fn Fn() {
 	assert_eq!(
-		Decide(Effect::Enum::Mutating, Commit::Enum::Unknown, true),
-		Enum::Unresolved
+		Decide(Effect::DecisionEffectEnum::Mutating, Commit::DecisionCommit::Unknown, true),
+		RetryDecisionEnum::Unresolved
 	);
 }
 
-use super::super::{Commit, Decide::Fn as Decide, Effect, Enum};
+use super::super::{Commit, Decide::Fn as Decide, Effect, RetryDecisionEnum};

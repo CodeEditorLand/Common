@@ -24,7 +24,7 @@
 /// Options shared by the native open and save file dialogs.
 #[derive(Serialize, Deserialize, Debug, Clone, Default)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct DTODialog {
 	/// The title of the dialog window.
 	#[serde(skip_serializing_if = "Option::is_none")]
 	pub Title:Option<String>,
@@ -36,7 +36,7 @@ pub struct Struct {
 	/// A list of file filters that the user can select from.
 	#[serde(skip_serializing_if = "Option::is_none")]
 	#[serde(alias = "filters")]
-	pub FilterList:Option<Vec<FileFilter::Struct>>,
+	pub FilterList:Option<Vec<FileFilter::DTOFileFilter>>,
 }
 
 use serde::{Deserialize, Serialize};

@@ -240,42 +240,42 @@ impl Code {
 	}
 
 	/// Convert to the legacy `Error_Common::Enum`; boundary-only codes degrade to `IPCError` or `SerializationError` carrying this code.
-	pub fn To_Error(self) -> Enum {
+	pub fn To_Error(self) -> ErrorCommon {
 		match self {
-			Code::FileSystemIO => Enum::FileSystemIO { Path: Default::default(), Description: Default::default() },
-			Code::FileSystemNotFound => Enum::FileSystemNotFound(Default::default()),
-			Code::FileSystemPermissionDenied => Enum::FileSystemPermissionDenied { Path: Default::default(), Reason: Default::default() },
-			Code::FileSystemFileExists => Enum::FileSystemFileExists(Default::default()),
-			Code::FileSystemNotADirectory => Enum::FileSystemNotADirectory(Default::default()),
-			Code::FileSystemIsADirectory => Enum::FileSystemIsADirectory(Default::default()),
-			Code::ConfigurationUpdate => Enum::ConfigurationUpdate { Key: Default::default(), Description: Default::default() },
-			Code::ConfigurationLoad => Enum::ConfigurationLoad { Description: Default::default() },
-			Code::InvalidArgument => Enum::InvalidArgument { ArgumentName: Default::default(), Reason: Default::default() },
-			Code::NotImplemented => Enum::NotImplemented { FeatureName: Default::default() },
-			Code::StateLockPoisoned => Enum::StateLockPoisoned { Context: Default::default() },
-			Code::IPCError => Enum::IPCError { Description: Default::default() },
-			Code::AccessDenied => Enum::AccessDenied { Reason: Default::default() },
-			Code::CommandExecution => Enum::CommandExecution { CommandIdentifier: Default::default(), Reason: Default::default() },
-			Code::CommandNotFound => Enum::CommandNotFound { Identifier: Default::default() },
-			Code::FeatureNotAvailable => Enum::FeatureNotAvailable { FeatureName: Default::default() },
-			Code::ProviderRegistration => Enum::ProviderRegistration { ProviderType: Default::default(), Reason: Default::default() },
-			Code::ProviderInvocation => Enum::ProviderInvocation { ProviderIdentifier: Default::default(), Reason: Default::default() },
-			Code::TestRunNotFound => Enum::TestRunNotFound { RunIdentifier: Default::default() },
-			Code::TestControllerNotFound => Enum::TestControllerNotFound { ControllerIdentifier: Default::default() },
-			Code::TreeViewProviderNotFound => Enum::TreeViewProviderNotFound { ViewIdentifier: Default::default() },
-			Code::WebviewNotFound => Enum::WebviewNotFound { Handle: Default::default() },
-			Code::ExternalServiceError => Enum::ExternalServiceError { ServiceName: Default::default(), Description: Default::default() },
-			Code::SecretsAccess => Enum::SecretsAccess { Key: Default::default(), Reason: Default::default() },
-			Code::UserInterfaceInteraction => Enum::UserInterfaceInteraction { Reason: Default::default() },
-			Code::SerializationError => Enum::SerializationError { Description: Default::default() },
-			Code::Unknown => Enum::Unknown { Description: Default::default() },
-			Code::Timeout => Enum::IPCError { Description: self.As_Str().to_string() },
-			Code::Cancelled => Enum::IPCError { Description: self.As_Str().to_string() },
-			Code::Unavailable => Enum::IPCError { Description: self.As_Str().to_string() },
-			Code::InvalidFrame => Enum::SerializationError { Description: self.As_Str().to_string() },
-			Code::MethodNotFound => Enum::IPCError { Description: self.As_Str().to_string() },
-			Code::HandlerFailed => Enum::IPCError { Description: self.As_Str().to_string() },
-			Code::InvokeFailed => Enum::IPCError { Description: self.As_Str().to_string() },
+			Code::FileSystemIO => ErrorCommon::FileSystemIO { Path: Default::default(), Description: Default::default() },
+			Code::FileSystemNotFound => ErrorCommon::FileSystemNotFound(Default::default()),
+			Code::FileSystemPermissionDenied => ErrorCommon::FileSystemPermissionDenied { Path: Default::default(), Reason: Default::default() },
+			Code::FileSystemFileExists => ErrorCommon::FileSystemFileExists(Default::default()),
+			Code::FileSystemNotADirectory => ErrorCommon::FileSystemNotADirectory(Default::default()),
+			Code::FileSystemIsADirectory => ErrorCommon::FileSystemIsADirectory(Default::default()),
+			Code::ConfigurationUpdate => ErrorCommon::ConfigurationUpdate { Key: Default::default(), Description: Default::default() },
+			Code::ConfigurationLoad => ErrorCommon::ConfigurationLoad { Description: Default::default() },
+			Code::InvalidArgument => ErrorCommon::InvalidArgument { ArgumentName: Default::default(), Reason: Default::default() },
+			Code::NotImplemented => ErrorCommon::NotImplemented { FeatureName: Default::default() },
+			Code::StateLockPoisoned => ErrorCommon::StateLockPoisoned { Context: Default::default() },
+			Code::IPCError => ErrorCommon::IPCError { Description: Default::default() },
+			Code::AccessDenied => ErrorCommon::AccessDenied { Reason: Default::default() },
+			Code::CommandExecution => ErrorCommon::CommandExecution { CommandIdentifier: Default::default(), Reason: Default::default() },
+			Code::CommandNotFound => ErrorCommon::CommandNotFound { Identifier: Default::default() },
+			Code::FeatureNotAvailable => ErrorCommon::FeatureNotAvailable { FeatureName: Default::default() },
+			Code::ProviderRegistration => ErrorCommon::ProviderRegistration { ProviderType: Default::default(), Reason: Default::default() },
+			Code::ProviderInvocation => ErrorCommon::ProviderInvocation { ProviderIdentifier: Default::default(), Reason: Default::default() },
+			Code::TestRunNotFound => ErrorCommon::TestRunNotFound { RunIdentifier: Default::default() },
+			Code::TestControllerNotFound => ErrorCommon::TestControllerNotFound { ControllerIdentifier: Default::default() },
+			Code::TreeViewProviderNotFound => ErrorCommon::TreeViewProviderNotFound { ViewIdentifier: Default::default() },
+			Code::WebviewNotFound => ErrorCommon::WebviewNotFound { Handle: Default::default() },
+			Code::ExternalServiceError => ErrorCommon::ExternalServiceError { ServiceName: Default::default(), Description: Default::default() },
+			Code::SecretsAccess => ErrorCommon::SecretsAccess { Key: Default::default(), Reason: Default::default() },
+			Code::UserInterfaceInteraction => ErrorCommon::UserInterfaceInteraction { Reason: Default::default() },
+			Code::SerializationError => ErrorCommon::SerializationError { Description: Default::default() },
+			Code::Unknown => ErrorCommon::Unknown { Description: Default::default() },
+			Code::Timeout => ErrorCommon::IPCError { Description: self.As_Str().to_string() },
+			Code::Cancelled => ErrorCommon::IPCError { Description: self.As_Str().to_string() },
+			Code::Unavailable => ErrorCommon::IPCError { Description: self.As_Str().to_string() },
+			Code::InvalidFrame => ErrorCommon::SerializationError { Description: self.As_Str().to_string() },
+			Code::MethodNotFound => ErrorCommon::IPCError { Description: self.As_Str().to_string() },
+			Code::HandlerFailed => ErrorCommon::IPCError { Description: self.As_Str().to_string() },
+			Code::InvokeFailed => ErrorCommon::IPCError { Description: self.As_Str().to_string() },
 		}
 	}
 }
@@ -294,41 +294,41 @@ impl std::str::FromStr for Code {
 	}
 }
 
-impl From<Enum> for Code {
-	fn from(Error: Enum) -> Self {
+impl From<ErrorCommon> for Code {
+	fn from(Error: ErrorCommon) -> Self {
 		match Error {
-			Enum::FileSystemIO { .. } => Code::FileSystemIO,
-			Enum::FileSystemNotFound(..) => Code::FileSystemNotFound,
-			Enum::FileSystemPermissionDenied { .. } => Code::FileSystemPermissionDenied,
-			Enum::FileSystemFileExists(..) => Code::FileSystemFileExists,
-			Enum::FileSystemNotADirectory(..) => Code::FileSystemNotADirectory,
-			Enum::FileSystemIsADirectory(..) => Code::FileSystemIsADirectory,
-			Enum::ConfigurationUpdate { .. } => Code::ConfigurationUpdate,
-			Enum::ConfigurationLoad { .. } => Code::ConfigurationLoad,
-			Enum::InvalidArgument { .. } => Code::InvalidArgument,
-			Enum::NotImplemented { .. } => Code::NotImplemented,
-			Enum::StateLockPoisoned { .. } => Code::StateLockPoisoned,
-			Enum::IPCError { .. } => Code::IPCError,
-			Enum::AccessDenied { .. } => Code::AccessDenied,
-			Enum::CommandExecution { .. } => Code::CommandExecution,
-			Enum::CommandNotFound { .. } => Code::CommandNotFound,
-			Enum::FeatureNotAvailable { .. } => Code::FeatureNotAvailable,
-			Enum::ProviderRegistration { .. } => Code::ProviderRegistration,
-			Enum::ProviderInvocation { .. } => Code::ProviderInvocation,
-			Enum::TestRunNotFound { .. } => Code::TestRunNotFound,
-			Enum::TestControllerNotFound { .. } => Code::TestControllerNotFound,
-			Enum::TreeViewProviderNotFound { .. } => Code::TreeViewProviderNotFound,
-			Enum::WebviewNotFound { .. } => Code::WebviewNotFound,
-			Enum::ExternalServiceError { .. } => Code::ExternalServiceError,
-			Enum::SecretsAccess { .. } => Code::SecretsAccess,
-			Enum::UserInterfaceInteraction { .. } => Code::UserInterfaceInteraction,
-			Enum::SerializationError { .. } => Code::SerializationError,
-			Enum::Unknown { .. } => Code::Unknown,
+			ErrorCommon::FileSystemIO { .. } => Code::FileSystemIO,
+			ErrorCommon::FileSystemNotFound(..) => Code::FileSystemNotFound,
+			ErrorCommon::FileSystemPermissionDenied { .. } => Code::FileSystemPermissionDenied,
+			ErrorCommon::FileSystemFileExists(..) => Code::FileSystemFileExists,
+			ErrorCommon::FileSystemNotADirectory(..) => Code::FileSystemNotADirectory,
+			ErrorCommon::FileSystemIsADirectory(..) => Code::FileSystemIsADirectory,
+			ErrorCommon::ConfigurationUpdate { .. } => Code::ConfigurationUpdate,
+			ErrorCommon::ConfigurationLoad { .. } => Code::ConfigurationLoad,
+			ErrorCommon::InvalidArgument { .. } => Code::InvalidArgument,
+			ErrorCommon::NotImplemented { .. } => Code::NotImplemented,
+			ErrorCommon::StateLockPoisoned { .. } => Code::StateLockPoisoned,
+			ErrorCommon::IPCError { .. } => Code::IPCError,
+			ErrorCommon::AccessDenied { .. } => Code::AccessDenied,
+			ErrorCommon::CommandExecution { .. } => Code::CommandExecution,
+			ErrorCommon::CommandNotFound { .. } => Code::CommandNotFound,
+			ErrorCommon::FeatureNotAvailable { .. } => Code::FeatureNotAvailable,
+			ErrorCommon::ProviderRegistration { .. } => Code::ProviderRegistration,
+			ErrorCommon::ProviderInvocation { .. } => Code::ProviderInvocation,
+			ErrorCommon::TestRunNotFound { .. } => Code::TestRunNotFound,
+			ErrorCommon::TestControllerNotFound { .. } => Code::TestControllerNotFound,
+			ErrorCommon::TreeViewProviderNotFound { .. } => Code::TreeViewProviderNotFound,
+			ErrorCommon::WebviewNotFound { .. } => Code::WebviewNotFound,
+			ErrorCommon::ExternalServiceError { .. } => Code::ExternalServiceError,
+			ErrorCommon::SecretsAccess { .. } => Code::SecretsAccess,
+			ErrorCommon::UserInterfaceInteraction { .. } => Code::UserInterfaceInteraction,
+			ErrorCommon::SerializationError { .. } => Code::SerializationError,
+			ErrorCommon::Unknown { .. } => Code::Unknown,
 		}
 	}
 }
 
-impl From<Code> for Enum {
+impl From<Code> for ErrorCommon {
 	fn from(Code: Code) -> Self {
 		Code.To_Error()
 	}
@@ -362,7 +362,7 @@ mod Test {
 	#[test]
 	fn Maps_Every_Legacy_Variant_And_Round_Trips_Primary_Codes() {
 		for Each in Code::All {
-			let Legacy: Enum = Each.To_Error();
+			let Legacy: ErrorCommon = Each.To_Error();
 			let Back = Code::from(Legacy);
 			if Each.Entry().From_Enum.is_empty() {
 				assert_ne!(Back, Each, "boundary code {} degrades through the legacy enum", Each.As_Str());
@@ -375,33 +375,33 @@ mod Test {
 	#[test]
 	fn Wraps_Every_Error_Common_Variant() {
 		let Every = [
-			Enum::FileSystemIO { Path: Default::default(), Description: Default::default() },
-			Enum::FileSystemNotFound(Default::default()),
-			Enum::FileSystemPermissionDenied { Path: Default::default(), Reason: Default::default() },
-			Enum::FileSystemFileExists(Default::default()),
-			Enum::FileSystemNotADirectory(Default::default()),
-			Enum::FileSystemIsADirectory(Default::default()),
-			Enum::ConfigurationUpdate { Key: Default::default(), Description: Default::default() },
-			Enum::ConfigurationLoad { Description: Default::default() },
-			Enum::InvalidArgument { ArgumentName: Default::default(), Reason: Default::default() },
-			Enum::NotImplemented { FeatureName: Default::default() },
-			Enum::StateLockPoisoned { Context: Default::default() },
-			Enum::IPCError { Description: Default::default() },
-			Enum::AccessDenied { Reason: Default::default() },
-			Enum::CommandExecution { CommandIdentifier: Default::default(), Reason: Default::default() },
-			Enum::CommandNotFound { Identifier: Default::default() },
-			Enum::FeatureNotAvailable { FeatureName: Default::default() },
-			Enum::ProviderRegistration { ProviderType: Default::default(), Reason: Default::default() },
-			Enum::ProviderInvocation { ProviderIdentifier: Default::default(), Reason: Default::default() },
-			Enum::TestRunNotFound { RunIdentifier: Default::default() },
-			Enum::TestControllerNotFound { ControllerIdentifier: Default::default() },
-			Enum::TreeViewProviderNotFound { ViewIdentifier: Default::default() },
-			Enum::WebviewNotFound { Handle: Default::default() },
-			Enum::ExternalServiceError { ServiceName: Default::default(), Description: Default::default() },
-			Enum::SecretsAccess { Key: Default::default(), Reason: Default::default() },
-			Enum::UserInterfaceInteraction { Reason: Default::default() },
-			Enum::SerializationError { Description: Default::default() },
-			Enum::Unknown { Description: Default::default() },
+			ErrorCommon::FileSystemIO { Path: Default::default(), Description: Default::default() },
+			ErrorCommon::FileSystemNotFound(Default::default()),
+			ErrorCommon::FileSystemPermissionDenied { Path: Default::default(), Reason: Default::default() },
+			ErrorCommon::FileSystemFileExists(Default::default()),
+			ErrorCommon::FileSystemNotADirectory(Default::default()),
+			ErrorCommon::FileSystemIsADirectory(Default::default()),
+			ErrorCommon::ConfigurationUpdate { Key: Default::default(), Description: Default::default() },
+			ErrorCommon::ConfigurationLoad { Description: Default::default() },
+			ErrorCommon::InvalidArgument { ArgumentName: Default::default(), Reason: Default::default() },
+			ErrorCommon::NotImplemented { FeatureName: Default::default() },
+			ErrorCommon::StateLockPoisoned { Context: Default::default() },
+			ErrorCommon::IPCError { Description: Default::default() },
+			ErrorCommon::AccessDenied { Reason: Default::default() },
+			ErrorCommon::CommandExecution { CommandIdentifier: Default::default(), Reason: Default::default() },
+			ErrorCommon::CommandNotFound { Identifier: Default::default() },
+			ErrorCommon::FeatureNotAvailable { FeatureName: Default::default() },
+			ErrorCommon::ProviderRegistration { ProviderType: Default::default(), Reason: Default::default() },
+			ErrorCommon::ProviderInvocation { ProviderIdentifier: Default::default(), Reason: Default::default() },
+			ErrorCommon::TestRunNotFound { RunIdentifier: Default::default() },
+			ErrorCommon::TestControllerNotFound { ControllerIdentifier: Default::default() },
+			ErrorCommon::TreeViewProviderNotFound { ViewIdentifier: Default::default() },
+			ErrorCommon::WebviewNotFound { Handle: Default::default() },
+			ErrorCommon::ExternalServiceError { ServiceName: Default::default(), Description: Default::default() },
+			ErrorCommon::SecretsAccess { Key: Default::default(), Reason: Default::default() },
+			ErrorCommon::UserInterfaceInteraction { Reason: Default::default() },
+			ErrorCommon::SerializationError { Description: Default::default() },
+			ErrorCommon::Unknown { Description: Default::default() },
 		];
 		let mut Catch_All = 0;
 		for Each in Every {
@@ -419,7 +419,7 @@ use std::path::PathBuf;
 
 use Hosted::ErrorTaxonomy::{Category, Entry, Severity};
 
-use crate::Error::Common::Enum;
+use crate::Error::Common::ErrorCommon;
 
 impl Code {
 	/// Stable NLS key for the default message template.
@@ -455,33 +455,54 @@ impl Code {
 
 #[cfg(test)]
 mod Message_Catalog_Test {
-
 	use super::*;
 
+	/// Every formatter accessor reads the one taxonomy owner rather than a
+	/// second literal: NLS key, default template, field names, telemetry event
+	/// and log tag all agree with `Hosted::ErrorTaxonomy` for every code.
 	#[test]
 	fn Formatter_Accessors_Read_The_One_Taxonomy() {
-		assert_eq!(
-			Code::FileSystemNotFound.NLS_Key(),
-			"error.common.filesystem.not-found"
-		);
+		for Each in Code::All {
+			let Entry = Each.Entry();
 
-		assert_eq!(
-			Code::FileSystemNotFound.Default_Template(),
-			"Resource not found: {Path}"
-		);
+			assert_eq!(Each.NLS_Key(), Hosted::ErrorTaxonomy::NLS_Key(Each.As_Str()));
 
-		assert_eq!(
-			Code::FileSystemNotFound.Render_Default(&[("Path", "/tmp/a")]),
-			"Resource not found: /tmp/a"
-		);
+			assert_eq!(Each.Default_Template(), Entry.Message);
 
-		assert_eq!(
-			Code::FileSystemNotFound.Telemetry_Event(),
-			"land:{tier}:error"
-		);
+			assert!(!Each.Default_Template().is_empty(), "{}", Each.As_Str());
 
-		assert_eq!(Code::FileSystemNotFound.Log_Tag(), "common");
+			assert_eq!(Each.Fields(), Hosted::ErrorTaxonomy::Field_Names(Entry));
 
-		assert_eq!(Code::FileSystemIO.Fields(), vec!["Path", "Description"]);
+			assert_eq!(
+				Each.Telemetry_Event(),
+				Hosted::ErrorTaxonomy::Telemetry_Event(Each.Severity())
+			);
+
+			assert_eq!(
+				Each.Log_Tag(),
+				Hosted::ErrorTaxonomy::Log_Tag(Each.As_Str())
+			);
+		}
+	}
+
+	/// Rendering replaces known placeholders with the supplied values and keeps
+	/// unknown placeholders verbatim (absence/fallback behavior).
+	#[test]
+	fn Render_Default_Substitutes_And_Preserves_Unknown_Placeholders() {
+		let Fields = Code::FileSystemNotFound.Fields();
+
+		assert!(!Fields.is_empty());
+
+		let First = Fields[0];
+
+		let Rendered = Code::FileSystemNotFound.Render_Default(&[(First, "value-1")]);
+
+		assert!(!Rendered.contains(&format!("{{{First}}}")), "{Rendered}");
+
+		assert!(Rendered.contains("value-1"), "{Rendered}");
+
+		let Unknown = Code::FileSystemNotFound.Render_Default(&[("NoSuchField", "x")]);
+
+		assert_eq!(Unknown, Code::FileSystemNotFound.Default_Template());
 	}
 }

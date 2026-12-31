@@ -55,8 +55,8 @@ pub fn Fn(
 	OverridesValue:Value,
 
 	ScopeToLanguage:Option<bool>,
-) -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, ()> {
-	Action::Struct::New(Arc::new(move |Capability:Arc<dyn Provider::Trait>| {
+) -> Action::EffectActionRow<Arc<dyn Provider::ConfigurationProvider>, Common::ErrorCommon, ()> {
+	Action::EffectActionRow::New(Arc::new(move |Capability:Arc<dyn Provider::ConfigurationProvider>| {
 		let KeyClone = Key.clone();
 
 		let ValueToSetClone = ValueToSet.clone();
@@ -87,7 +87,7 @@ pub fn Fn(
 							7 => Target::Enum::Policy,
 
 							Unknown => {
-								return Err(Common::Enum::InvalidArgument {
+								return Err(Common::ErrorCommon::InvalidArgument {
 									ArgumentName:"Target".to_string(),
 
 									Reason:format!(
@@ -103,10 +103,10 @@ pub fn Fn(
 					},
 
 					{
-						let Eliminated:Overrides::Struct =
+						let Eliminated:Overrides::DTOOverrides =
 							serde_json::from_value(OverridesValueClone)
 								.map_err(|Error| {
-									Common::Enum::InvalidArgument {
+									Common::ErrorCommon::InvalidArgument {
 										ArgumentName:"OverridesValue"
 											.to_string(),
 

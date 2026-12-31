@@ -34,7 +34,7 @@
 //!   order is ascending by key.
 
 /// Name-keyed transport registry with an active selection and a selector.
-pub struct Struct {
+pub struct SelectionRegistry {
 	/// Registered transports (name -> Arc\<dyn StrategyTrait\>)
 	Transports:BBTreeMap<String, Arc<dyn StrategyTrait>>,
 
@@ -42,7 +42,7 @@ pub struct Struct {
 	Active:Option<String>,
 
 	/// Transport selector for auto-selection
-	Selector:Selector::Struct,
+	Selector:Selector::SelectionSelectorRow,
 }
 
 mod Support;
@@ -64,7 +64,7 @@ mod Test {
 	/// A new selector has a non-empty priority order.
 	#[test]
 	fn TestTransportSelectorCreation() {
-		assert!(!Selector::Struct::New().PriorityOrder.is_empty());
+		assert!(!Selector::SelectionSelectorRow::New().PriorityOrder.is_empty());
 	}
 
 	/// The default detector marks gRPC available in a context.
@@ -73,19 +73,19 @@ mod Test {
 		// Without real detector injection, available transports come from
 		// Type::Default::Struct
 		assert!(
-			Context::Struct::New(
-				Info::Struct::New(Platform::Enum::Linux, false, true, None),
-				Requirement::Struct::default(),
-				Constraints::Struct::default()
+			Context::MessageContextRow::New(
+				Info::EnvironmentInfo::New(Platform::EnvironmentPlatformEnum::Linux, false, true, None),
+				Requirement::EnvironmentRequirement::default(),
+				Constraints::EnvironmentConstraints::default()
 			)
-			.TransportAvailable(Type::Enum::gRPC)
+			.TransportAvailable(Type::TransportMessageEnum::gRPC)
 		);
 	}
 
 	/// A new registry is empty and has no active transport.
 	#[test]
 	fn TestTransportRegistryCreation() {
-		let Registry = Struct::New();
+		let Registry = SelectionRegistry::New();
 
 		assert!(Registry.List().is_empty());
 
@@ -95,7 +95,7 @@ mod Test {
 	/// `Register` adds a transport and `Unregister` removes it.
 	#[tokio::test]
 	async fn TestRegistryRegisterUnregister() {
-		let mut Registry = Struct::New();
+		let mut Registry = SelectionRegistry::New();
 
 		Registry
 			.Register("mock".to_string(), Arc::new(MockTransport::New()))
@@ -115,7 +115,7 @@ mod Test {
 	/// transport that may still own a connection.
 	#[tokio::test]
 	async fn DuplicateRegistrationIsRefused() {
-		let mut Registry = Struct::New();
+		let mut Registry = SelectionRegistry::New();
 
 		let Instance = Arc::new(MockTransport::New());
 
@@ -138,7 +138,7 @@ mod Test {
 	/// for every registered transport.
 	#[tokio::test]
 	async fn ListAndMetricsCoverEveryRegisteredTransport() {
-		let mut Registry = Struct::New();
+		let mut Registry = SelectionRegistry::New();
 
 		Registry
 			.Register("zeta".to_string(), Arc::new(MockTransport::New()))
@@ -173,23 +173,23 @@ mod Test {
 	/// `WithAvailableTransports` replaces the detected available set.
 	#[test]
 	fn WithAvailableTransportsReplacesTheAvailableSet() {
-		let Context = Context::Struct::New(
-			Info::Struct::New(Platform::Enum::Linux, false, true, None),
-			Requirement::Struct::default(),
-			Constraints::Struct::default(),
+		let Context = Context::MessageContextRow::New(
+			Info::EnvironmentInfo::New(Platform::EnvironmentPlatformEnum::Linux, false, true, None),
+			Requirement::EnvironmentRequirement::default(),
+			Constraints::EnvironmentConstraints::default(),
 		)
-		.WithAvailableTransports(vec![Type::Enum::IPC]);
+		.WithAvailableTransports(vec![Type::TransportMessageEnum::IPC]);
 
-		assert!(Context.TransportAvailable(Type::Enum::IPC));
+		assert!(Context.TransportAvailable(Type::TransportMessageEnum::IPC));
 
-		assert!(!Context.TransportAvailable(Type::Enum::gRPC));
+		assert!(!Context.TransportAvailable(Type::TransportMessageEnum::gRPC));
 	}
 
 	/// Removing the active transport must clear the active name: a removed
 	/// instance cannot stay selected.
 	#[tokio::test]
 	async fn UnregisteringTheActiveTransportClearsIt() {
-		let mut Registry = Struct::New();
+		let mut Registry = SelectionRegistry::New();
 
 		Registry
 			.Register("mock".to_string(), Arc::new(MockTransport::New()))
@@ -210,7 +210,7 @@ mod Test {
 	/// names. The kind resolves to a real instance, deterministically.
 	#[tokio::test]
 	async fn AutoSelectResolvesAKindToAnInstanceName() {
-		let mut Registry = Struct::New();
+		let mut Registry = SelectionRegistry::New();
 
 		Registry
 			.Register("zeta".to_string(), Arc::new(MockIPC::New()))
@@ -223,17 +223,17 @@ mod Test {
 		assert_eq!(
 			Registry
 				.AutoSelect(
-					&Context::Struct::New(
-						Info::Struct::New(
-							Platform::Enum::Linux,
+					&Context::MessageContextRow::New(
+						Info::EnvironmentInfo::New(
+							Platform::EnvironmentPlatformEnum::Linux,
 							false,
 							true,
 							None
 						),
-						Requirement::Struct::default(),
-						Constraints::Struct::default(),
+						Requirement::EnvironmentRequirement::default(),
+						Constraints::EnvironmentConstraints::default(),
 					)
-					.WithAvailableTransports(vec![Type::Enum::IPC])
+					.WithAvailableTransports(vec![Type::TransportMessageEnum::IPC])
 				)
 				.await
 				.expect("auto select"),
@@ -247,22 +247,22 @@ mod Test {
 	/// fallback to an unrelated transport.
 	#[tokio::test]
 	async fn AutoSelectWithoutAnInstanceIsAnError() {
-		let mut Registry = Struct::New();
+		let mut Registry = SelectionRegistry::New();
 
 		assert!(
 			Registry
 				.AutoSelect(
-					&Context::Struct::New(
-						Info::Struct::New(
-							Platform::Enum::Linux,
+					&Context::MessageContextRow::New(
+						Info::EnvironmentInfo::New(
+							Platform::EnvironmentPlatformEnum::Linux,
 							false,
 							true,
 							None
 						),
-						Requirement::Struct::default(),
-						Constraints::Struct::default(),
+						Requirement::EnvironmentRequirement::default(),
+						Constraints::EnvironmentConstraints::default(),
 					)
-					.WithAvailableTransports(vec![Type::Enum::IPC])
+					.WithAvailableTransports(vec![Type::TransportMessageEnum::IPC])
 				)
 				.await
 				.is_err()
@@ -279,16 +279,16 @@ mod Test {
 
 	#[async_trait]
 	impl StrategyTrait for MockIPC {
-		async fn Connect(&mut self) -> Result<(), Error::Struct> { Ok(()) }
+		async fn Connect(&mut self) -> Result<(), Error::MessageErrorRow> { Ok(()) }
 
-		async fn Disconnect(&mut self) -> Result<(), Error::Struct> { Ok(()) }
+		async fn Disconnect(&mut self) -> Result<(), Error::MessageErrorRow> { Ok(()) }
 
 		async fn SendRequest(
 			&mut self,
 
-			Request:Request::Struct,
-		) -> Result<Response::Struct, Error::Struct> {
-			Ok(Response::Struct::Success(
+			Request:Request::MessageRequestRow,
+		) -> Result<Response::MessageResponseRow, Error::MessageErrorRow> {
+			Ok(Response::MessageResponseRow::Success(
 				C!(Request.CorrelationID.clone() |> Default),
 				Vec::new(),
 			))
@@ -297,38 +297,38 @@ mod Test {
 		async fn SendNotification(
 			&mut self,
 
-			_Notification:Request::Struct,
-		) -> Result<(), Error::Struct> {
+			_Notification:Request::MessageRequestRow,
+		) -> Result<(), Error::MessageErrorRow> {
 			Ok(())
 		}
 
 		fn StreamEvents(
 			&self,
 		) -> std::result::Result<
-			futures::stream::BoxStream<'static, Response::Struct>,
-			Error::Struct,
+			futures::stream::BoxStream<'static, Response::MessageResponseRow>,
+			Error::MessageErrorRow,
 		> {
-			Err(Error::Struct::NotSupported("Streaming not supported"))
+			Err(Error::MessageErrorRow::NotSupported("Streaming not supported"))
 		}
 
 		fn IsConnected(&self) -> bool { true }
 
 		fn LatencyMilliseconds(&self) -> u64 { 1 }
 
-		fn TransportKind(&self) -> Type::Enum { Type::Enum::IPC }
+		fn TransportKind(&self) -> Type::TransportMessageEnum { Type::TransportMessageEnum::IPC }
 
-		fn Configuration(&self) -> &Config::Struct {
-			static Cached:std::sync::OnceLock<Config::Struct> =
+		fn Configuration(&self) -> &Config::MessageConfiguration {
+			static Cached:std::sync::OnceLock<Config::MessageConfiguration> =
 				std::sync::OnceLock::new();
 
-			Cached.get_or_init(Config::Struct::default)
+			Cached.get_or_init(Config::MessageConfiguration::default)
 		}
 
-		fn Capabilities(&self) -> Capabilities::Struct {
-			Capabilities::Struct::default()
+		fn Capabilities(&self) -> Capabilities::StrategyCapabilities {
+			Capabilities::StrategyCapabilities::default()
 		}
 
-		fn Metrics(&self) -> Metrics::Struct { Metrics::Struct::New() }
+		fn Metrics(&self) -> Metrics::StrategyMetricsRow { Metrics::StrategyMetricsRow::New() }
 
 		fn SupportsStreaming(&self) -> bool { false }
 	}
@@ -343,16 +343,16 @@ mod Test {
 
 	#[async_trait]
 	impl StrategyTrait for MockTransport {
-		async fn Connect(&mut self) -> Result<(), Error::Struct> { Ok(()) }
+		async fn Connect(&mut self) -> Result<(), Error::MessageErrorRow> { Ok(()) }
 
-		async fn Disconnect(&mut self) -> Result<(), Error::Struct> { Ok(()) }
+		async fn Disconnect(&mut self) -> Result<(), Error::MessageErrorRow> { Ok(()) }
 
 		async fn SendRequest(
 			&mut self,
 
-			Request:Request::Struct,
-		) -> Result<Response::Struct, Error::Struct> {
-			Ok(Response::Struct::Success(
+			Request:Request::MessageRequestRow,
+		) -> Result<Response::MessageResponseRow, Error::MessageErrorRow> {
+			Ok(Response::MessageResponseRow::Success(
 				C!(Request.CorrelationID.clone() |> Default),
 				Vec::new(),
 			))
@@ -361,38 +361,38 @@ mod Test {
 		async fn SendNotification(
 			&mut self,
 
-			_Notification:Request::Struct,
-		) -> Result<(), Error::Struct> {
+			_Notification:Request::MessageRequestRow,
+		) -> Result<(), Error::MessageErrorRow> {
 			Ok(())
 		}
 
 		fn StreamEvents(
 			&self,
 		) -> std::result::Result<
-			futures::stream::BoxStream<'static, Response::Struct>,
-			Error::Struct,
+			futures::stream::BoxStream<'static, Response::MessageResponseRow>,
+			Error::MessageErrorRow,
 		> {
-			Err(Error::Struct::NotSupported("Streaming not supported"))
+			Err(Error::MessageErrorRow::NotSupported("Streaming not supported"))
 		}
 
 		fn IsConnected(&self) -> bool { true }
 
 		fn LatencyMilliseconds(&self) -> u64 { 0 }
 
-		fn TransportKind(&self) -> Type::Enum { Type::Enum::gRPC }
+		fn TransportKind(&self) -> Type::TransportMessageEnum { Type::TransportMessageEnum::gRPC }
 
-		fn Configuration(&self) -> &Config::Struct {
-			static Cached:std::sync::OnceLock<Config::Struct> =
+		fn Configuration(&self) -> &Config::MessageConfiguration {
+			static Cached:std::sync::OnceLock<Config::MessageConfiguration> =
 				std::sync::OnceLock::new();
 
-			Cached.get_or_init(Config::Struct::default)
+			Cached.get_or_init(Config::MessageConfiguration::default)
 		}
 
-		fn Capabilities(&self) -> Capabilities::Struct {
-			Capabilities::Struct::default()
+		fn Capabilities(&self) -> Capabilities::StrategyCapabilities {
+			Capabilities::StrategyCapabilities::default()
 		}
 
-		fn Metrics(&self) -> Metrics::Struct { Metrics::Struct::New() }
+		fn Metrics(&self) -> Metrics::StrategyMetricsRow { Metrics::StrategyMetricsRow::New() }
 
 		fn SupportsStreaming(&self) -> bool { false }
 	}
@@ -421,6 +421,6 @@ use crate::Transport::{
 	Request,
 	Response,
 	Selector,
-	Strategy::{Capabilities, Metrics, Trait as StrategyTrait},
+	Strategy::{Capabilities, Metrics, ContractStrategy as StrategyTrait},
 	Type,
 };

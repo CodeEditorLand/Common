@@ -23,8 +23,8 @@
 /// An `Action::Struct` that resolves to `()` on success.
 pub fn Fn(
 	ChannelIdentifier:String,
-) -> Action::Struct<Arc<dyn Manager::Trait>, Common::Enum, ()> {
-	Action::Struct::New(Arc::new(move |Capability:Arc<dyn Manager::Trait>| {
+) -> Action::EffectActionRow<Arc<dyn Manager::OutputManagerTrait>, Common::ErrorCommon, ()> {
+	Action::EffectActionRow::New(Arc::new(move |Capability:Arc<dyn Manager::OutputManagerTrait>| {
 		let IdentifierClone = ChannelIdentifier.clone();
 
 		Box::pin(async move { Capability.Dispose(IdentifierClone).await })

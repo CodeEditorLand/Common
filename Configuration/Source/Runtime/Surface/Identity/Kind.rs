@@ -2,7 +2,7 @@
 
 /// The surface id family selected by the id's prefix.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
-pub enum Enum {
+pub enum IdentityKindEnum {
 	/// A `VSCodeAPI/<namespace>/<member>` surface.
 	VSCodeAPI,
 

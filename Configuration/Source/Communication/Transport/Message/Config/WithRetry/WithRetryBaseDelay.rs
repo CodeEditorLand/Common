@@ -1,6 +1,6 @@
 //! # Transport::Config::WithRetryBaseDelay: Struct method
 
-impl Struct {
+impl MessageConfiguration {
 	/// Sets the base retry delay for exponential backoff.
 	pub fn WithRetryBaseDelay(mut self, Delay:Duration) -> Self {
 		self.RetryBaseDelay = Delay;
@@ -14,4 +14,4 @@ use std::time::Duration;
 use serde::{Deserialize, Serialize};
 
 use crate::Transport::Type;
-use super::super::Struct;
+use super::super::MessageConfiguration;

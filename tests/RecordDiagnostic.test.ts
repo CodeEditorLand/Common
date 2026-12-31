@@ -62,19 +62,19 @@ describe("RecordDiagnostic", () => {
 		expect(
 			DiagnosticEventRegistry[
 				DiagnosticEvent.BridgeDiagnosticDeliveryFailed
-			],
+			].Body,
 		).toMatchObject({
 			Severity: "warn",
 		});
 
 		expect(
-			DiagnosticEventRegistry[DiagnosticEvent.BridgeHandlerFailed],
+			DiagnosticEventRegistry[DiagnosticEvent.BridgeHandlerFailed].Body,
 		).toMatchObject({
 			Severity: "error",
 		});
 
 		expect(
-			DiagnosticEventRegistry[DiagnosticEvent.MistMalformedReply],
+			DiagnosticEventRegistry[DiagnosticEvent.MistMalformedReply].Body,
 		).toMatchObject({
 			Severity: "warn",
 		});
@@ -82,7 +82,7 @@ describe("RecordDiagnostic", () => {
 		expect(
 			DiagnosticEventRegistry[
 				DiagnosticEvent.MistMalformedReplySuppressed
-			],
+			].Body,
 		).toMatchObject({
 			Severity: "info",
 		});
@@ -90,7 +90,7 @@ describe("RecordDiagnostic", () => {
 		expect(
 			DiagnosticEventRegistry[
 				DiagnosticEvent.ProgressResolveServiceFailed
-			],
+			].Body,
 		).toEqual({
 			Severity: "warn",
 			Summary:
@@ -98,7 +98,7 @@ describe("RecordDiagnostic", () => {
 		});
 
 		expect(
-			DiagnosticEventRegistry[DiagnosticEvent.ProgressWithProgressFailed],
+			DiagnosticEventRegistry[DiagnosticEvent.ProgressWithProgressFailed].Body,
 		).toEqual({
 			Severity: "error",
 			Summary: "Sky progress withProgress threw or rejected",
@@ -107,21 +107,21 @@ describe("RecordDiagnostic", () => {
 		expect(
 			DiagnosticEventRegistry[
 				DiagnosticEvent.ProgressReportPendingFailed
-			],
+			].Body,
 		).toEqual({
 			Severity: "warn",
 			Summary: "Sky progress could not replay a pending progress update",
 		});
 
 		expect(
-			DiagnosticEventRegistry[DiagnosticEvent.ProgressReportUpdateFailed],
+			DiagnosticEventRegistry[DiagnosticEvent.ProgressReportUpdateFailed].Body,
 		).toEqual({
 			Severity: "warn",
 			Summary: "Sky progress could not report a progress update",
 		});
 
 		expect(
-			DiagnosticEventRegistry[DiagnosticEvent.ProgressNotifyCancelFailed],
+			DiagnosticEventRegistry[DiagnosticEvent.ProgressNotifyCancelFailed].Body,
 		).toEqual({
 			Severity: "warn",
 			Summary:
@@ -129,7 +129,7 @@ describe("RecordDiagnostic", () => {
 		});
 
 		expect(
-			DiagnosticEventRegistry[DiagnosticEvent.BridgeServiceCallFailed],
+			DiagnosticEventRegistry[DiagnosticEvent.BridgeServiceCallFailed].Body,
 		).toEqual({
 			Severity: "warn",
 			Summary:
@@ -137,7 +137,7 @@ describe("RecordDiagnostic", () => {
 		});
 
 		expect(
-			DiagnosticEventRegistry[DiagnosticEvent.WindCancelFailed],
+			DiagnosticEventRegistry[DiagnosticEvent.WindCancelFailed].Body,
 		).toEqual({
 			Severity: "warn",
 			Summary:
@@ -145,7 +145,7 @@ describe("RecordDiagnostic", () => {
 		});
 
 		expect(
-			DiagnosticEventRegistry[DiagnosticEvent.MountainSkyEmitDelivered],
+			DiagnosticEventRegistry[DiagnosticEvent.MountainSkyEmitDelivered].Body,
 		).toEqual({
 			Severity: "debug",
 			Summary: "Mountain delivered a renderer event on a sky:// channel",
@@ -154,7 +154,7 @@ describe("RecordDiagnostic", () => {
 		expect(
 			DiagnosticEventRegistry[
 				DiagnosticEvent.MountainCommandTreeViewRevealFailed
-			],
+			].Body,
 		).toEqual({
 			Severity: "error",
 			Summary: "The native RevealTreeViewItem command failed",
@@ -194,7 +194,7 @@ describe("RecordDiagnostic", () => {
 			expect(
 				DiagnosticEventRegistry[
 					Row.Code as keyof typeof DiagnosticEventRegistry
-				],
+				].Body,
 			).toEqual({
 				Severity: Row.Severity,
 				Summary: Row.Summary,

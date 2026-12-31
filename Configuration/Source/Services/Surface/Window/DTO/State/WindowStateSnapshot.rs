@@ -7,7 +7,7 @@
 /// active; `IsFullScreen` defaults to `false` and `ZoomLevel` to `0.0`.
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct StateWindowStateSnapshot {
 	/// Whether the window currently has input focus.
 	#[serde(default = "super::DefaultFocused::Fn")]
 	pub IsFocused:bool,

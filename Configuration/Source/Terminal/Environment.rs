@@ -52,7 +52,7 @@ pub struct Row {
 	pub Layer:Layer,
 
 	/// Platform the row applies to.
-	pub Platform:super::Platform::Enum,
+	pub Platform:super::Platform::TerminalPlatformEnumType,
 
 	/// Whether Land's merge applies the row.
 	pub Implemented:bool,
@@ -118,7 +118,7 @@ pub struct Merged {
 
 /// Merges every terminal environment layer in order.
 pub fn Merge<Collection>(
-	Host:super::Platform::Enum,
+	Host:super::Platform::TerminalPlatformEnumType,
 
 	Inherited:impl IntoIterator<Item = (String, String)>,
 
@@ -185,7 +185,7 @@ where
 
 /// Applies the `Set` rows of `Layer` that match `Host`.
 fn ApplyLayer(
-	Host:super::Platform::Enum,
+	Host:super::Platform::TerminalPlatformEnumType,
 
 	Map:&mut BBTreeMap<String, String>,
 
@@ -203,7 +203,7 @@ fn ApplyLayer(
 
 /// Inserts `Key`=`Value`, replacing a case-variant on Windows.
 pub fn Set(
-	Host:super::Platform::Enum,
+	Host:super::Platform::TerminalPlatformEnumType,
 
 	Environment:&mut BBTreeMap<String, String>,
 
@@ -218,13 +218,13 @@ pub fn Set(
 
 /// Removes `Key`, matching names ASCII-case-insensitively on Windows.
 pub fn Remove(
-	Host:super::Platform::Enum,
+	Host:super::Platform::TerminalPlatformEnumType,
 
 	Environment:&mut BBTreeMap<String, String>,
 
 	Key:&str,
 ) {
-	if Host == super::Platform::Enum::Windows {
+	if Host == super::Platform::TerminalPlatformEnumType::Windows {
 		Environment.retain(|Existing, _| !Existing.eq_ignore_ascii_case(Key));
 	} else {
 		Environment.remove(Key);

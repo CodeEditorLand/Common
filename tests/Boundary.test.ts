@@ -153,14 +153,17 @@ describe("Boundary encode/decode", () => {
 	});
 
 	it("enforces byte, depth, node and string limits with typed diagnostics", () => {
-		expect(DecodeBoundaryJSON("1234567890", { MaxBytes: 4 })).toEqual({
-			Accept: false,
-			Diagnostic: {
+		const SizeLimited = DecodeBoundaryJSON("1234567890", { MaxBytes: 4 });
+
+		expect(SizeLimited.Accept).toBe(false);
+
+		if (!SizeLimited.Accept) {
+			expect(SizeLimited.Diagnostic.Body).toEqual({
 				Code: "SizeExceeded",
 				Message: "JSON text is 10 bytes, exceeds limit 4",
 				Path: "$",
-			},
-		});
+			});
+		}
 
 		expect(DecodeBoundaryJSON('"😀"', { MaxBytes: 5 }).Accept).toBe(false);
 
@@ -170,7 +173,7 @@ describe("Boundary encode/decode", () => {
 
 		expect(DecodeBoundaryJSON("[[[]]]", { MaxDepth: 1 })).toMatchObject({
 			Accept: false,
-			Diagnostic: { Code: "DepthExceeded", Path: "$[0][0]" },
+			Diagnostic: { Body: { Code: "DepthExceeded", Path: "$[0][0]" } },
 		});
 
 		expect(DecodeBoundaryJSON("[1]", { MaxDepth: 1 }).Accept).toBe(true);
@@ -179,7 +182,7 @@ describe("Boundary encode/decode", () => {
 			DecodeBoundaryJSON('{"a":{"b":1}}', { MaxNodes: 2 }),
 		).toMatchObject({
 			Accept: false,
-			Diagnostic: { Code: "NodeCountExceeded" },
+			Diagnostic: { Body: { Code: "NodeCountExceeded" } },
 		});
 
 		expect(
@@ -206,38 +209,38 @@ describe("Boundary encode/decode", () => {
 	});
 
 	it("normalizes limits and never throws from the decoder on malformed or hostile input", () => {
-		expect(ResolveBoundaryLimit({ MaxDepth: 99999 }).MaxDepth).toBe(1024);
+		expect(ResolveBoundaryLimit({ MaxDepth: 99999 }).Body.MaxDepth).toBe(1024);
 
-		expect(ResolveBoundaryLimit({ MaxBytes: -1 }).MaxBytes).toBe(0);
+		expect(ResolveBoundaryLimit({ MaxBytes: -1 }).Body.MaxBytes).toBe(0);
 
 		expect(
-			ResolveBoundaryLimit({ UnknownFields: "Bogus" as never })
+			ResolveBoundaryLimit({ UnknownFields: "Bogus" as never }).Body
 				.UnknownFields,
 		).toBe("Reject");
 
 		expect(DecodeBoundaryJSON(undefined)).toMatchObject({
 			Accept: false,
-			Diagnostic: { Code: "InvalidType" },
+			Diagnostic: { Body: { Code: "InvalidType" } },
 		});
 
 		expect(DecodeBoundaryJSON(42)).toMatchObject({
 			Accept: false,
-			Diagnostic: { Code: "InvalidType" },
+			Diagnostic: { Body: { Code: "InvalidType" } },
 		});
 
 		expect(DecodeBoundaryJSON("{")).toMatchObject({
 			Accept: false,
-			Diagnostic: { Code: "MalformedJSON" },
+			Diagnostic: { Body: { Code: "MalformedJSON" } },
 		});
 
 		expect(DecodeBoundaryJSON("")).toMatchObject({
 			Accept: false,
-			Diagnostic: { Code: "MalformedJSON" },
+			Diagnostic: { Body: { Code: "MalformedJSON" } },
 		});
 
 		expect(DecodeBoundaryJSON('{"a":1} trailing')).toMatchObject({
 			Accept: false,
-			Diagnostic: { Code: "MalformedJSON" },
+			Diagnostic: { Body: { Code: "MalformedJSON" } },
 		});
 	});
 
@@ -248,24 +251,24 @@ describe("Boundary encode/decode", () => {
 			),
 		).toMatchObject({
 			Accept: false,
-			Diagnostic: { Code: "ForbiddenKey" },
+			Diagnostic: { Body: { Code: "ForbiddenKey" } },
 		});
 
 		expect(({} as Record<string, unknown>)["polluted"]).toBeUndefined();
 
 		expect(DecodeBoundaryJSON('{"__proto__":1}')).toMatchObject({
 			Accept: false,
-			Diagnostic: { Code: "ForbiddenKey", Path: "$.__proto__" },
+			Diagnostic: { Body: { Code: "ForbiddenKey", Path: "$.__proto__" } },
 		});
 
 		expect(DecodeBoundaryJSON('{"constructor":1}')).toMatchObject({
 			Accept: false,
-			Diagnostic: { Code: "ForbiddenKey" },
+			Diagnostic: { Body: { Code: "ForbiddenKey" } },
 		});
 
 		expect(DecodeBoundaryJSON('{"prototype":1}')).toMatchObject({
 			Accept: false,
-			Diagnostic: { Code: "ForbiddenKey" },
+			Diagnostic: { Body: { Code: "ForbiddenKey" } },
 		});
 
 		expect(
@@ -312,11 +315,13 @@ describe("Boundary encode/decode", () => {
 
 		expect(Error.Path).toBe("Root.a");
 
-		expect(Error.toDiagnostic()).toEqual({
+		expect(Error.toDiagnostic().Body).toEqual({
 			Code: "NonFiniteNumber",
 			Message: Error.message,
 			Path: "Root.a",
 		});
+
+		expect(Error.Row.Body.Code).toBe("NonFiniteNumber");
 
 		expect(Error.message.startsWith("Root.a: ")).toBe(true);
 
@@ -405,13 +410,15 @@ describe("Boundary record and primitive checks", () => {
 			CaptureError(() =>
 				FailBoundary("P", "bad", "MissingField"),
 			).toDiagnostic(),
-		).toEqual({
-			Code: "MissingField",
-			Message: "P: bad",
-			Path: "P",
+		).toMatchObject({
+			Body: {
+				Code: "MissingField",
+				Message: "P: bad",
+				Path: "P",
+			},
 		});
 
-		expect(DefaultBoundaryLimit.ForbiddenKeys).toContain("__proto__");
+		expect(DefaultBoundaryLimit.Body.ForbiddenKeys).toContain("__proto__");
 	});
 });
 
@@ -448,9 +455,9 @@ describe("Boundary property and fuzz", () => {
 			expect(typeof Result.Accept).toBe("boolean");
 
 			if (!Result.Accept) {
-				expect(typeof Result.Diagnostic.Code).toBe("string");
+				expect(typeof Result.Diagnostic.Body.Code).toBe("string");
 
-				expect(typeof Result.Diagnostic.Path).toBe("string");
+				expect(typeof Result.Diagnostic.Body.Path).toBe("string");
 			}
 		}
 

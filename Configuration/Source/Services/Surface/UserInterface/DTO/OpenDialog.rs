@@ -22,10 +22,10 @@
 /// open-button label.
 #[derive(Serialize, Deserialize, Debug, Clone, Default)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct DTOOpenDialog {
 	/// The base options common to all file dialogs.
 	#[serde(flatten)]
-	pub Base:Dialog::Struct,
+	pub Base:Dialog::DTODialog,
 
 	/// If `true`, the user can select multiple files or folders.
 	#[serde(skip_serializing_if = "Option::is_none")]

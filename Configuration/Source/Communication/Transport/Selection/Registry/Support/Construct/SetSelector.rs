@@ -1,8 +1,8 @@
 //! # Transport::Registry::SetSelector: Struct method
 
-impl Struct {
+impl SelectionRegistry {
 	/// Sets the selector to use for auto-selection.
-	pub fn SetSelector(&mut self, Selector:Selector::Struct) {
+	pub fn SetSelector(&mut self, Selector:Selector::SelectionSelectorRow) {
 		self.Selector = Selector;
 	}
 }
@@ -14,10 +14,10 @@ use crate::Transport::{
 	Context,
 	Environment::{Constraints, Info, Platform, Requirement},
 	Error,
-	Registry::Struct,
+	Registry::SelectionRegistry,
 	Request,
 	Response,
 	Selector,
-	Strategy::{Capabilities, Metrics, Trait as StrategyTrait},
+	Strategy::{Capabilities, Metrics, ContractStrategy as StrategyTrait},
 	Type,
 };

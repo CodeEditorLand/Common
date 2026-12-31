@@ -109,15 +109,15 @@ fn URL_FromWire(Value:&Value) -> Option<Url> {
 }
 
 /// Convert one extHost `Position` wire value into `crate::LanguageFeature::DTO::Position::Struct`.
-pub fn Position_FromWire(Value:&Value) -> Option<crate::LanguageFeature::DTO::Position::Struct> {
-	Some(crate::LanguageFeature::DTO::Position::Struct {
+pub fn Position_FromWire(Value:&Value) -> Option<crate::LanguageFeature::DTO::Position::DTOPosition> {
+	Some(crate::LanguageFeature::DTO::Position::DTOPosition {
 		LineNumber:u32::try_from(Read_Number(Value, "lineNumber")?.saturating_add_signed(-1i64)).ok()?,
 		Column:u32::try_from(Read_Number(Value, "column")?.saturating_add_signed(-1i64)).ok()?,
 	})
 }
 
 /// Convert one `crate::LanguageFeature::DTO::Position::Struct` DTO into the extHost `Position` wire value.
-pub fn Position_ToWire(From:&crate::LanguageFeature::DTO::Position::Struct) -> Value {
+pub fn Position_ToWire(From:&crate::LanguageFeature::DTO::Position::DTOPosition) -> Value {
 	let mut Out = Map::new();
 
 	Out.insert("lineNumber".to_string(), Value::from(From.LineNumber.saturating_add_signed(1i32)));
@@ -128,8 +128,8 @@ pub fn Position_ToWire(From:&crate::LanguageFeature::DTO::Position::Struct) -> V
 }
 
 /// Convert one extHost `Range` wire value into `crate::LanguageFeature::DTO::Range::Struct`.
-pub fn Range_FromWire(Value:&Value) -> Option<crate::LanguageFeature::DTO::Range::Struct> {
-	Some(crate::LanguageFeature::DTO::Range::Struct {
+pub fn Range_FromWire(Value:&Value) -> Option<crate::LanguageFeature::DTO::Range::DTORange> {
+	Some(crate::LanguageFeature::DTO::Range::DTORange {
 		StartLineNumber:u32::try_from(Read_Number(Value, "startLineNumber")?.saturating_add_signed(-1i64)).ok()?,
 		StartColumn:u32::try_from(Read_Number(Value, "startColumn")?.saturating_add_signed(-1i64)).ok()?,
 		EndLineNumber:u32::try_from(Read_Number(Value, "endLineNumber")?.saturating_add_signed(-1i64)).ok()?,
@@ -138,7 +138,7 @@ pub fn Range_FromWire(Value:&Value) -> Option<crate::LanguageFeature::DTO::Range
 }
 
 /// Convert one `crate::LanguageFeature::DTO::Range::Struct` DTO into the extHost `Range` wire value.
-pub fn Range_ToWire(From:&crate::LanguageFeature::DTO::Range::Struct) -> Value {
+pub fn Range_ToWire(From:&crate::LanguageFeature::DTO::Range::DTORange) -> Value {
 	let mut Out = Map::new();
 
 	Out.insert("startLineNumber".to_string(), Value::from(From.StartLineNumber.saturating_add_signed(1i32)));
@@ -153,15 +153,15 @@ pub fn Range_ToWire(From:&crate::LanguageFeature::DTO::Range::Struct) -> Value {
 }
 
 /// Convert one extHost `Location` wire value into `crate::LanguageFeature::DTO::Location::Struct`.
-pub fn Location_FromWire(Value:&Value) -> Option<crate::LanguageFeature::DTO::Location::Struct> {
-	Some(crate::LanguageFeature::DTO::Location::Struct {
+pub fn Location_FromWire(Value:&Value) -> Option<crate::LanguageFeature::DTO::Location::DTOLocation> {
+	Some(crate::LanguageFeature::DTO::Location::DTOLocation {
 		URI:URL_FromWire(Read_Value(Value, "uri")?)?,
 		Range:Range_FromWire(Read_Value(Value, "range")?)?,
 	})
 }
 
 /// Convert one `crate::LanguageFeature::DTO::Location::Struct` DTO into the extHost `Location` wire value.
-pub fn Location_ToWire(From:&crate::LanguageFeature::DTO::Location::Struct) -> Value {
+pub fn Location_ToWire(From:&crate::LanguageFeature::DTO::Location::DTOLocation) -> Value {
 	let mut Out = Map::new();
 
 	Out.insert("uri".to_string(), Value::String(From.URI.to_string()));
@@ -172,15 +172,15 @@ pub fn Location_ToWire(From:&crate::LanguageFeature::DTO::Location::Struct) -> V
 }
 
 /// Convert one extHost `TextEdit` wire value into `crate::LanguageFeature::DTO::TextEdit::Struct`.
-pub fn TextEdit_FromWire(Value:&Value) -> Option<crate::LanguageFeature::DTO::TextEdit::Struct> {
-	Some(crate::LanguageFeature::DTO::TextEdit::Struct {
+pub fn TextEdit_FromWire(Value:&Value) -> Option<crate::LanguageFeature::DTO::TextEdit::DTOTextEdit> {
+	Some(crate::LanguageFeature::DTO::TextEdit::DTOTextEdit {
 		Range:Range_FromWire(Read_Value(Value, "range")?)?,
 		NewText:Read_Text(Value, "newText")?.to_string(),
 	})
 }
 
 /// Convert one `crate::LanguageFeature::DTO::TextEdit::Struct` DTO into the extHost `TextEdit` wire value.
-pub fn TextEdit_ToWire(From:&crate::LanguageFeature::DTO::TextEdit::Struct) -> Value {
+pub fn TextEdit_ToWire(From:&crate::LanguageFeature::DTO::TextEdit::DTOTextEdit) -> Value {
 	let mut Out = Map::new();
 
 	Out.insert("range".to_string(), Range_ToWire(&From.Range));
@@ -191,8 +191,8 @@ pub fn TextEdit_ToWire(From:&crate::LanguageFeature::DTO::TextEdit::Struct) -> V
 }
 
 /// Convert one extHost `Diagnostic` wire value into `crate::Diagnostic::DTO::MarkerData::Struct`.
-pub fn Diagnostic_FromWire(Value:&Value) -> Option<crate::Diagnostic::DTO::MarkerData::Struct> {
-	Some(crate::Diagnostic::DTO::MarkerData::Struct {
+pub fn Diagnostic_FromWire(Value:&Value) -> Option<crate::Diagnostic::DTO::MarkerData::DTOMarkerData> {
+	Some(crate::Diagnostic::DTO::MarkerData::DTOMarkerData {
 		StartLineNumber:u32::try_from(Read_Number(Value, "startLineNumber")?.saturating_add_signed(0i64)).ok()?,
 		StartColumn:u32::try_from(Read_Number(Value, "startColumn")?.saturating_add_signed(0i64)).ok()?,
 		EndLineNumber:u32::try_from(Read_Number(Value, "endLineNumber")?.saturating_add_signed(0i64)).ok()?,
@@ -209,7 +209,7 @@ pub fn Diagnostic_FromWire(Value:&Value) -> Option<crate::Diagnostic::DTO::Marke
 }
 
 /// Convert one `crate::Diagnostic::DTO::MarkerData::Struct` DTO into the extHost `Diagnostic` wire value.
-pub fn Diagnostic_ToWire(From:&crate::Diagnostic::DTO::MarkerData::Struct) -> Value {
+pub fn Diagnostic_ToWire(From:&crate::Diagnostic::DTO::MarkerData::DTOMarkerData) -> Value {
 	let mut Out = Map::new();
 
 	Out.insert("startLineNumber".to_string(), Value::from(From.StartLineNumber.saturating_add_signed(0i32)));
@@ -236,8 +236,8 @@ pub fn Diagnostic_ToWire(From:&crate::Diagnostic::DTO::MarkerData::Struct) -> Va
 }
 
 /// Convert one extHost `MarkdownString` wire value into `crate::LanguageFeature::DTO::MarkdownString::Struct`.
-pub fn MarkdownString_FromWire(Value:&Value) -> Option<crate::LanguageFeature::DTO::MarkdownString::Struct> {
-	Some(crate::LanguageFeature::DTO::MarkdownString::Struct {
+pub fn MarkdownString_FromWire(Value:&Value) -> Option<crate::LanguageFeature::DTO::MarkdownString::DTOMarkdownString> {
+	Some(crate::LanguageFeature::DTO::MarkdownString::DTOMarkdownString {
 		Value:Read_Text(Value, "value")?.to_string(),
 		IsTrusted:Read_Optional_Boolean(Value, "isTrusted"),
 		SupportThemeIcons:Read_Optional_Boolean(Value, "supportThemeIcons"),
@@ -248,7 +248,7 @@ pub fn MarkdownString_FromWire(Value:&Value) -> Option<crate::LanguageFeature::D
 }
 
 /// Convert one `crate::LanguageFeature::DTO::MarkdownString::Struct` DTO into the extHost `MarkdownString` wire value.
-pub fn MarkdownString_ToWire(From:&crate::LanguageFeature::DTO::MarkdownString::Struct) -> Value {
+pub fn MarkdownString_ToWire(From:&crate::LanguageFeature::DTO::MarkdownString::DTOMarkdownString) -> Value {
 	let mut Out = Map::new();
 
 	Out.insert("value".to_string(), Value::String(From.Value.clone()));
@@ -265,15 +265,15 @@ pub fn MarkdownString_ToWire(From:&crate::LanguageFeature::DTO::MarkdownString::
 }
 
 /// Convert one extHost `NotebookRange` wire value into `crate::Notebook::DTO::Document::NotebookRange::Struct`.
-pub fn NotebookRange_FromWire(Value:&Value) -> Option<crate::Notebook::DTO::Document::NotebookRange::Struct> {
-	Some(crate::Notebook::DTO::Document::NotebookRange::Struct {
+pub fn NotebookRange_FromWire(Value:&Value) -> Option<crate::Notebook::DTO::Document::NotebookRange::DocumentNotebookRange> {
+	Some(crate::Notebook::DTO::Document::NotebookRange::DocumentNotebookRange {
 		Start:u32::try_from(Read_Number(Value, "start")?.saturating_add_signed(0i64)).ok()?,
 		End:u32::try_from(Read_Number(Value, "end")?.saturating_add_signed(0i64)).ok()?,
 	})
 }
 
 /// Convert one `crate::Notebook::DTO::Document::NotebookRange::Struct` DTO into the extHost `NotebookRange` wire value.
-pub fn NotebookRange_ToWire(From:&crate::Notebook::DTO::Document::NotebookRange::Struct) -> Value {
+pub fn NotebookRange_ToWire(From:&crate::Notebook::DTO::Document::NotebookRange::DocumentNotebookRange) -> Value {
 	let mut Out = Map::new();
 
 	Out.insert("start".to_string(), Value::from(From.Start.saturating_add_signed(0i32)));
@@ -284,15 +284,15 @@ pub fn NotebookRange_ToWire(From:&crate::Notebook::DTO::Document::NotebookRange:
 }
 
 /// Convert one extHost `DebugThread` wire value into `crate::Debug::DTO::Inspect::DebugThread::Struct`.
-pub fn DebugThread_FromWire(Value:&Value) -> Option<crate::Debug::DTO::Inspect::DebugThread::Struct> {
-	Some(crate::Debug::DTO::Inspect::DebugThread::Struct {
+pub fn DebugThread_FromWire(Value:&Value) -> Option<crate::Debug::DTO::Inspect::DebugThread::InspectDebugThread> {
+	Some(crate::Debug::DTO::Inspect::DebugThread::InspectDebugThread {
 		ID:u32::try_from(Read_Number(Value, "id")?.saturating_add_signed(0i64)).ok()?,
 		Name:Read_Text(Value, "name")?.to_string(),
 	})
 }
 
 /// Convert one `crate::Debug::DTO::Inspect::DebugThread::Struct` DTO into the extHost `DebugThread` wire value.
-pub fn DebugThread_ToWire(From:&crate::Debug::DTO::Inspect::DebugThread::Struct) -> Value {
+pub fn DebugThread_ToWire(From:&crate::Debug::DTO::Inspect::DebugThread::InspectDebugThread) -> Value {
 	let mut Out = Map::new();
 
 	Out.insert("id".to_string(), Value::from(From.ID.saturating_add_signed(0i32)));
@@ -303,8 +303,8 @@ pub fn DebugThread_ToWire(From:&crate::Debug::DTO::Inspect::DebugThread::Struct)
 }
 
 /// Convert one extHost `DebugStackFrame` wire value into `crate::Debug::DTO::Inspect::DebugStackFrame::Struct`.
-pub fn DebugStackFrame_FromWire(Value:&Value) -> Option<crate::Debug::DTO::Inspect::DebugStackFrame::Struct> {
-	Some(crate::Debug::DTO::Inspect::DebugStackFrame::Struct {
+pub fn DebugStackFrame_FromWire(Value:&Value) -> Option<crate::Debug::DTO::Inspect::DebugStackFrame::InspectDebugStackFrame> {
+	Some(crate::Debug::DTO::Inspect::DebugStackFrame::InspectDebugStackFrame {
 		ID:u32::try_from(Read_Number(Value, "id")?.saturating_add_signed(0i64)).ok()?,
 		Name:Read_Text(Value, "name")?.to_string(),
 		SourceURI:Read_Optional_Text(Value, "sourceUri"),
@@ -315,7 +315,7 @@ pub fn DebugStackFrame_FromWire(Value:&Value) -> Option<crate::Debug::DTO::Inspe
 }
 
 /// Convert one `crate::Debug::DTO::Inspect::DebugStackFrame::Struct` DTO into the extHost `DebugStackFrame` wire value.
-pub fn DebugStackFrame_ToWire(From:&crate::Debug::DTO::Inspect::DebugStackFrame::Struct) -> Value {
+pub fn DebugStackFrame_ToWire(From:&crate::Debug::DTO::Inspect::DebugStackFrame::InspectDebugStackFrame) -> Value {
 	let mut Out = Map::new();
 
 	Out.insert("id".to_string(), Value::from(From.ID.saturating_add_signed(0i32)));

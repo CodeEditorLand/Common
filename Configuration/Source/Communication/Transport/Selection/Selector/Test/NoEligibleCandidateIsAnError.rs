@@ -3,28 +3,28 @@
 /// Every candidate refused is an error, not a silent default.
 #[test]
 fn Fn() {
-	let mut Constraints = Constraints::Struct::default();
+	let mut Constraints = Constraints::EnvironmentConstraints::default();
 
-	Constraints.ForbiddenTransports.extend([Type::Enum::IPC, Type::Enum::gRPC]);
+	Constraints.ForbiddenTransports.extend([Type::TransportMessageEnum::IPC, Type::TransportMessageEnum::gRPC]);
 
 	assert!(
-		Struct::New()
+		SelectionSelectorRow::New()
 			.SelectBest(
-				&Context::Struct::New(
-					Info::Struct::New(Platform::Enum::MacOS, false, true, None),
-					Requirement::Struct::default(),
+				&Context::MessageContextRow::New(
+					Info::EnvironmentInfo::New(Platform::EnvironmentPlatformEnum::MacOS, false, true, None),
+					Requirement::EnvironmentRequirement::default(),
 					Constraints,
 				)
 				.WithAvailableTransports(vec![
-					Type::Enum::IPC,
-					Type::Enum::gRPC
+					Type::TransportMessageEnum::IPC,
+					Type::TransportMessageEnum::gRPC
 				])
 			)
 			.is_err()
 	);
 }
 
-use super::super::Struct;
+use super::super::SelectionSelectorRow;
 use crate::Transport::{
 	Context,
 	Environment::{Constraints, Info, Platform, Requirement},

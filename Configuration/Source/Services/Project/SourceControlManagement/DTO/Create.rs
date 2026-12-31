@@ -24,7 +24,7 @@
 /// The metadata of a provider being created.
 #[derive(Serialize, Deserialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct DTOCreate {
 	/// The unique identifier for this source control provider.
 	#[serde(rename = "id", alias = "iD")]
 	pub ID:String,

@@ -17,9 +17,9 @@
 pub fn Fn(
 	DocumentURI:Url,
 
-	Positions:Vec<Position::Struct>,
-) -> Action::Struct<Arc<dyn Registry::Trait>, Common::Enum, Option<Value>> {
-	Action::Struct::New(Arc::new(move |Registry:Arc<dyn Registry::Trait>| {
+	Positions:Vec<Position::DTOPosition>,
+) -> Action::EffectActionRow<Arc<dyn Registry::ContractRegistryTrait>, Common::ErrorCommon, Option<Value>> {
+	Action::EffectActionRow::New(Arc::new(move |Registry:Arc<dyn Registry::ContractRegistryTrait>| {
 		let DocumentURIClone = DocumentURI.clone();
 
 		let PositionsClone = Positions.clone();

@@ -37,7 +37,7 @@ pub mod Transform;
 pub mod Validate;
 
 /// One resolved converter row by family name.
-pub fn Row_Of(Family:&str) -> Option<&'static Row::Struct> {
+pub fn Row_Of(Family:&str) -> Option<&'static Row::ConverterRowRow> {
 	Table::Rows.iter().find(|Each| Each.Family == Family)
 }
 
@@ -77,9 +77,9 @@ mod Test {
 			.find(|Each| Each.DTO == "LineNumber")
 			.expect("LineNumber field");
 
-		assert_eq!(Line.Transform, super::Transform::Enum::Identity);
+		assert_eq!(Line.Transform, super::Transform::ConverterTransform::Identity);
 
-		assert_eq!(Line.Wire_Transform, super::Transform::Enum::SubtractOne);
+		assert_eq!(Line.Wire_Transform, super::Transform::ConverterTransform::SubtractOne);
 	}
 
 	use super::Table;

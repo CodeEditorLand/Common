@@ -84,4 +84,4 @@ fn Split(Text:&str) -> (String, String) {
 	}
 }
 
-use super::{Error::Enum as Error, Extract, Find, Row::Row, Validate};
+use super::{Error::SchemeErrorEnum as Error, Extract, Find, Row::Row, Validate};

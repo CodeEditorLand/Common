@@ -28,7 +28,7 @@ pub mod LanguageStatusSeverity;
 /// One language status item.
 #[derive(Serialize, Deserialize, Debug, Clone, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct DTOLanguageStatusItem {
 	/// The item's identifier.
 	#[serde(rename = "id", alias = "iD")]
 	pub ID:String,
@@ -40,7 +40,7 @@ pub struct Struct {
 	pub Selector:Value,
 
 	/// The item's severity.
-	pub Severity:LanguageStatusSeverity::Enum,
+	pub Severity:LanguageStatusSeverity::LanguageStatusItemLanguageStatusSeverity,
 
 	/// The text shown for the item.
 	pub Text:String,

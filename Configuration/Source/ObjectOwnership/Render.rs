@@ -91,7 +91,8 @@ fn TypeScript_Row(Row:&Row) -> String {
 	}
 
 	format!(
-		"\t{{ Family: \"{}\", Symbol: \"{}\", IDShape: \"{}\", Registration: \"{}\", Disposal: \"{}\", OwnerRole: \"{}\", Authority: \"{}\", RuntimeRegistries: [{}], DomPrefix: \"{}\", DomAttribute: \"{}\", Docs: \"{}\" }},",
+		"\tCreateObjectOwnership(\"ObjectOwnership:{}\", {{ Family: \"{}\", Symbol: \"{}\", IDShape: \"{}\", Registration: \"{}\", Disposal: \"{}\", OwnerRole: \"{}\", Authority: \"{}\", RuntimeRegistries: [{}], DomPrefix: \"{}\", DomAttribute: \"{}\", Docs: \"{}\" }}),",
+		Row.Family.As_Str(),
 		Row.Family.As_Str(),
 		Escape_TypeScript(Row.Symbol),
 		Row.ID_Shape.As_Str(),
@@ -115,10 +116,18 @@ pub fn TypeScript() -> String {
  * # ObjectOwnership: generated per-object ownership family contract
  *
  * Projected from `Common::ObjectOwnership::Table` by `Maintain Codegen ObjectOwnership`.
- * Do not edit by hand.
+ * Do not edit by hand. Canonical `Container<ObjectOwnershipKind>` rows:
+ * NoticeID + Body.
  */
 
-export type ObjectOwnershipFamily =
+"#;
+		Eliminated
+	});
+
+	Output.push_str(crate::Generated::TS_Container_Import);
+
+	Output.push_str({
+		let Eliminated:&str = r#"export type ObjectOwnershipFamily =
 	| "status-item"
 	| "scm-provider"
 	| "command"
@@ -161,7 +170,7 @@ export interface ObjectOwnershipRuntimeRegistry {
 	readonly Role: string;
 }
 
-export interface ObjectOwnershipRow {
+export interface ObjectOwnershipBody {
 	readonly Family: ObjectOwnershipFamily;
 
 	readonly Symbol: string;
@@ -185,6 +194,17 @@ export interface ObjectOwnershipRow {
 	readonly Docs: string;
 }
 
+export interface ObjectOwnershipKind extends Kind {
+	readonly Body: ObjectOwnershipBody;
+	readonly Name: "ObjectOwnership";
+	readonly Facets: NoFacets;
+}
+
+export type ObjectOwnership = Container<ObjectOwnershipKind>;
+export type ObjectOwnershipRow = ObjectOwnership;
+
+export const CreateObjectOwnership = (NoticeID: NoticeID, Body: ObjectOwnershipBody, Slots: ContainerSlots<ObjectOwnershipKind> = {}): ObjectOwnership => CreateContainer<ObjectOwnershipKind>(NoticeID, Body, Slots);
+
 export const ObjectOwnershipRows: readonly ObjectOwnershipRow[] = [
 "#;
 		Eliminated
@@ -207,7 +227,7 @@ export const ObjectOwnershipRows: readonly ObjectOwnershipRow[] = [
 export const ObjectOwnershipRowOf = (
 	Family: ObjectOwnershipFamily,
 ): ObjectOwnershipRow | undefined =>
-	ObjectOwnershipRows.find((Each) => Each.Family === Family);
+	ObjectOwnershipRows.find((Each) => Each.Body.Family === Family);
 
 export const ObjectOwnershipKey = (
 	Family: ObjectOwnershipFamily,
@@ -224,7 +244,7 @@ export const ObjectOwnershipIDValid = (
 
 	if (/[\s\/\\]/.test(ID) || /[\u0000-\u001f\u007f]/.test(ID)) return false;
 
-	if (Row.IDShape === "NumericHandle") return /^[0-9]+$/.test(ID);
+	if (Row.Body.IDShape === "NumericHandle") return /^[0-9]+$/.test(ID);
 
 	return true;
 };
@@ -237,7 +257,7 @@ export const ObjectOwnershipDomID = (
 
 	if (!Row || !ObjectOwnershipIDValid(Family, ID)) return undefined;
 
-	return `${Row.DomPrefix}${ID}`;
+	return `${Row.Body.DomPrefix}${ID}`;
 };
 
 export const ParseObjectOwnershipDomID = (
@@ -246,9 +266,9 @@ export const ParseObjectOwnershipDomID = (
 ): string | undefined => {
 	const Row = ObjectOwnershipRowOf(Family);
 
-	if (!Row || !DomID.startsWith(Row.DomPrefix)) return undefined;
+	if (!Row || !DomID.startsWith(Row.Body.DomPrefix)) return undefined;
 
-	const ID = DomID.slice(Row.DomPrefix.length);
+	const ID = DomID.slice(Row.Body.DomPrefix.length);
 
 	return ObjectOwnershipIDValid(Family, ID) ? ID : undefined;
 };
@@ -277,7 +297,7 @@ export const AuditObjectOwnershipDomHandles = (
 	if (!Row) return { Orphans: [], Missing: [], Duplicates: [] };
 
 	const Scoped = Observed.filter((Handle) =>
-		Handle.startsWith(Row.DomPrefix),
+		Handle.startsWith(Row.Body.DomPrefix),
 	);
 
 	const RegisteredSet = new Set(Registered);

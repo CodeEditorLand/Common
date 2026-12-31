@@ -5,23 +5,23 @@
 //! - `As_Str(self) -> &'static str`: returns the stable lowercase label for
 //!   each surface family.
 
-impl Enum {
+impl IdentityKindEnum {
 	/// Stable lowercase label for reports.
 	pub fn As_Str(self) -> &'static str {
 		match self {
-			Enum::VSCodeAPI => "vscode-api",
+			IdentityKindEnum::VSCodeAPI => "vscode-api",
 
-			Enum::ExtHostRPC => "ext-host-rpc",
+			IdentityKindEnum::ExtHostRPC => "ext-host-rpc",
 
-			Enum::MainThreadRPC => "main-thread-rpc",
+			IdentityKindEnum::MainThreadRPC => "main-thread-rpc",
 
-			Enum::Node => "node",
+			IdentityKindEnum::Node => "node",
 
-			Enum::VSCode => "vscode",
+			IdentityKindEnum::VSCode => "vscode",
 
-			Enum::Other => "other",
+			IdentityKindEnum::Other => "other",
 		}
 	}
 }
 
-use super::Enum;
+use super::IdentityKindEnum;

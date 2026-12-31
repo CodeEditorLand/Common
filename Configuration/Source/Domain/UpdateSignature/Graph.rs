@@ -4,27 +4,26 @@
 //!
 //! - `Row`: typed row of the Ed25519 signature policy schema: algorithm, key
 //!   source environment key, encoding and fail-closed rule.
-//! - `UpdateSignatureSchema`: the schema marker implementing
-//!   `Common::Surface::Graph::Kind` (`NodeKind::Enum::Policy`) and
-//!   `Common::Surface::Schema::Schema` (typed policy/provenance rows, name
-//!   `UpdateSignature`, declared columns); `UpdateSignatureRole` and `Policy`
-//!   are compatibility aliases of the schema marker.
-//! - `UpdateSignature` = `Instance<UpdateSignatureSchema>` (the single generic
-//!   primitive carrying `Row`, `Policy` and `Provenance`);
-//!   `UpdateSignatureNode` and `UpdateSignatureSpecialization` are
-//!   compatibility aliases of the same instance.
+//! - `UpdateSignatureSchema`: the canonical `Common::Notice::Kind` subject
+//!   carrying the typed policy row (`Body = Row`), name `UpdateSignature` and
+//!   declared columns; the old `Role`/`Policy` marker aliases are deleted.
+//! - `UpdateSignature` = `Common::Notice::Row<UpdateSignatureSchema>` (the one
+//!   canonical Container/Notice row carrying `Body`, `Status`, `Authority`,
+//!   `Rule`, `Origin`, `Measure`, `Context`, `Link`, `Ability`, `View`, `Store`,
+//!   `Layout`, `Wire`, `Shape`, `Channel` and `Facets`); the old `Node` and
+//!   `Specialization` compatibility aliases are deleted.
 //! - `Node() -> UpdateSignature`: the one canonical `Policy/UpdateSignature`
-//!   instance.
-//! - `Verify_Edges(Row_IDs: &[String]) -> Vec<Edge<Verifies>>`: one `Verifies`
-//!   edge from each given descriptor row identity (taken from the generated
-//!   `SurfaceDescriptor` projection, never a hand table) to
+//!   row.
+//! - `Verify_Edges(Row_IDs: &[String]) -> Vec<Link<Verifies>>`: one canonical
+//!   `Verifies` link from each given descriptor row identity (taken from the
+//!   generated `SurfaceDescriptor` projection, never a hand table) to
 //!   `Policy/UpdateSignature`.
-//! - `Row_Edges(Rows: &[Descriptor::Struct]) -> Vec<Edge<Verifies>>`: the same
-//!   edges from already-selected generated descriptor rows.
+//! - `Row_Edges(Rows: &[Notice::SurfaceDescriptor]) -> Vec<Link<Verifies>>`: the
+//!   same links from already-selected generated Container rows.
 //!
 //! ## Limits
 //!
-//! - In-memory typed schema/instance projection only; verification behavior
+//! - In-memory typed Container/Notice row projection only; verification behavior
 //!   stays in `UpdateSignature::Verify::Fn`.
 
 /// Typed row of the Ed25519 update-signature policy schema.
@@ -43,46 +42,19 @@ pub struct Row {
 	pub Fail_Closed:bool,
 }
 
-/// Schema marker for the Ed25519 update-signature policy (`NodeKind::Policy`).
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
-pub struct UpdateSignatureSchema;
+crate::Define_Notice_Kind!(
+	UpdateSignatureSchema,
+	"UpdateSignature",
+	Row,
+	Columns = ["ID", "Algorithm", "Key_Source", "Encoding", "Fail_Closed"]
+);
 
-/// Compatibility alias: `UpdateSignatureRole` is the schema marker.
-pub type UpdateSignatureRole = UpdateSignatureSchema;
+/// The single canonical Container/Notice row of the update-signature policy schema.
+pub type UpdateSignature = Notice::Row<UpdateSignatureSchema>;
 
-/// Compatibility alias: `Policy` is the schema marker.
-pub type Policy = UpdateSignatureSchema;
-
-impl SurfaceGraph::Kind for UpdateSignatureSchema {
-	type Row = Row;
-
-	const Kind:SurfaceGraph::NodeKind::Enum = SurfaceGraph::NodeKind::Enum::Policy;
-}
-
-impl SurfaceSchema::Schema for UpdateSignatureSchema {
-	type Policy = SurfaceSchema::Policy::Struct;
-
-	type Provenance = SurfaceSchema::Provenance::Struct;
-
-	const Name:&'static str = "UpdateSignature";
-
-	fn Columns() -> &'static [&'static str] {
-		&["ID", "Algorithm", "Key_Source", "Encoding", "Fail_Closed"]
-	}
-}
-
-/// The single generic instance of the update-signature policy schema.
-pub type UpdateSignature = SurfaceSchema::Instance<UpdateSignatureSchema>;
-
-/// Compatibility alias: `UpdateSignatureNode` is the same instance.
-pub type UpdateSignatureNode = UpdateSignature;
-
-/// Compatibility alias: `UpdateSignatureSpecialization` is the same instance.
-pub type UpdateSignatureSpecialization = UpdateSignature;
-
-/// The one canonical `Policy/UpdateSignature` instance.
+/// The one canonical `Policy/UpdateSignature` row.
 pub fn Node() -> UpdateSignature {
-	SurfaceSchema::Instance::New(
+	UpdateSignature::From_Body(
 		"Policy/UpdateSignature".to_string(),
 		Row {
 			Algorithm:String::from("Ed25519"),
@@ -93,32 +65,26 @@ pub fn Node() -> UpdateSignature {
 	)
 }
 
-/// One `Verifies` edge from each descriptor row identity to the policy instance.
-pub fn Verify_Edges(Row_IDs:&[String]) -> Vec<SurfaceGraph::Edge<SurfaceGraph::Verifies>> {
-	Row_IDs
-		.iter()
-		.map(|ID| {
-			SurfaceGraph::Edge::New(
-				ID.clone(),
-				"Policy/UpdateSignature".to_string(),
-				"UpdateSignature".to_string(),
-			)
-		})
-		.collect()
+/// One canonical `Verifies` link from each descriptor row identity to the policy row.
+pub fn Verify_Edges(Row_IDs:&[String]) -> Vec<Notice::Link<Notice::Verifies>> {
+	Notice::Link::<Notice::Verifies>::Many(Row_IDs, POLICY_ID, LABEL)
 }
 
-/// One `Verifies` edge from each selected descriptor row to the policy instance.
+/// One canonical `Verifies` link from each selected descriptor row to the policy row.
 pub fn Row_Edges(
-	Rows:&[crate::Surface::Descriptor::Struct],
-) -> Vec<SurfaceGraph::Edge<SurfaceGraph::Verifies>> {
-	Verify_Edges(
-		&Rows
-			.iter()
-			.map(|Row| Row.ID.clone())
-			.collect::<Vec<String>>(),
-	)
+	Rows:&[Notice::SurfaceDescriptor],
+) -> Vec<Notice::Link<Notice::Verifies>> {
+	let mut Out:Vec<Notice::Link<Notice::Verifies>> = Vec::with_capacity(Rows.len());
+
+	for Row in Rows {
+		Out.push(Notice::Link::<Notice::Verifies>::New(Row.NoticeID.clone(), POLICY_ID.to_string(), LABEL.to_string()));
+	}
+
+	Out
 }
 
-use crate::Surface::Graph as SurfaceGraph;
+const POLICY_ID:&str = "Policy/UpdateSignature";
 
-use crate::Surface::Schema as SurfaceSchema;
+const LABEL:&str = "UpdateSignature";
+
+use crate::Notice;

@@ -1,645 +1,959 @@
-//! # Surface::TypeShape: self-description of the framework's own types as TypeShape/SurfaceDescriptor rows
+//! # Surface::TypeShape: the single TypeShape owner (normalized TypeScript shape model + canonical row)
 //!
 //! ## Contract
 //!
-//! - `TypeKind::Enum` is the closed declaration kind (`Struct`, `Enum`, `Trait`,
-//!   `Function`, `Module`, `Alias`, `Constant`, `Field`, `Variant`).
-//! - The canonical typed row is `crate::Notice::TypeShape`
-//!   (`Notice<TypeShapeKind>`) whose body is `Surface::Schema::TypeShape::Struct`.
-//!   Rich `TypeRef`/`TypeMember` are owned once by `SurfaceTaxonomy::TypeShape`
-//!   and re-exported here. The local `TypeShape`/`TypeMember` structs and
-//!   `ShapeCatalog` remain compatibility projections for the Maintain
-//!   self-description scanner and generated `TypeShapeCatalog` consumers; each
-//!   projects to the canonical row through `To_Notice`/`To_Notices`.
-//! - `CoreType::Enum` is the closed set of core framework types the catalog must
-//!   describe (`SurfaceDescriptor`, `Surface`, `Bridge`, `Node`, `Edge`, `Graph`,
-//!   `Kind`, `Relation`, `TypeShape`, `TypeRef`, `OwnerGate`, `Codec`, `Router`,
-//!   `Scope`, `EffectLedger`, `Provenance`, `Gate`, `Measurement`,
-//!   `VerifiedContractUnit`); `Symbols()` lists the accepted source symbols
-//!   (aliases such as `SurfaceUnit`/`FunctionalityUnit` satisfy
-//!   `VerifiedContractUnit`).
-//! - `ShapeCatalog` owns the derived rows, `Count`, `Visit` (visitor),
-//!   `Validate`, `Coverage`, `Describe` (to `SurfaceDescriptor` rows),
-//!   `Measure` (weighted `Measurement`), `Gaps` (via `Closure::Plan`) and
-//!   `Render_Rust`/`Render_Ts` (ALL/COUNT/visitor projections).
-//! - `Describe` rows are `BuildDerivation`/`Derivation` rows with derived source
-//!   (`Element/...`), concrete tests/certificate anchors, `Verified` state and
-//!   `Native`/`Static` implementation/verification, so they validate through
-//!   `Validate::Rows`, conform through `Closure::Conform::Rows` and close with
-//!   zero `Closure::Plan` gaps.
+//! - `TypeKind::Enum` is the closed family of normalized TypeScript shapes
+//!   (`Primitive`, `Interface`, `Class`, `Enum`, `Const`, `Function`, `Alias`,
+//!   `Namespace`, `Event`, `Overload`, `Generic`, `Union`, `Intersection`,
+//!   `Optional`, `Thenable`, `URI`, `Bytes`, `Disposable`, `CancellationToken`,
+//!   `Array`, `Tuple`, `Record`, `Literal`, `Reference`, `TypeParameter`,
+//!   `Unknown`).
+//! - `Struct` is the canonical `TypeShapeKind` body row (`Notice<TypeShapeKind>`
+//!   body): ID, Kind, TypeSignature, Owner, Provenance, Weight, Name,
+//!   Declaration, Signature, Members, TypeParameters, Namespace, Generic, Event,
+//!   Overloads and Source. `Row = Struct`; `TypeShape = crate::Notice::TypeShape`
+//!   is the canonical Notice row alias.
+//! - `TypeRef` is the recursive typed type reference; `TypeSignature` is one
+//!   callable signature; `TypeMember`, `TypeParameter`, `TypeArgument`,
+//!   `UnionCase`, `Overload`, `EventType`, `ThenableType`, `URIType`, `BytesType`,
+//!   `DisposableType`, `CancellationTokenType`, `Namespace` and `GenericBinding`
+//!   are the typed structural rows.
+//! - `DeclarationKind`, `MemberKind` and `Optionality` classify declarations and
+//!   members; `Parse::{Type_Ref, Signature, Declaration}` normalize upstream
+//!   TypeScript text (already extracted by Rest facts) into the typed model.
+//! - `Samples` carries one representative input per `TypeKind` so the
+//!   exhaustiveness validator can prove every closed kind is reachable.
+//! - Submodules: `Description` owns the framework self-description rows and
+//!   catalog (`ShapeDescription`, `DescriptionCatalog`, `CoreType`); `Fact` owns
+//!   typed shape facts, mappings, the fact catalog and version overlays
+//!   (`ShapeCategory`, `ShapeFact`, `ShapeMapping`, `ShapeFactCatalog`,
+//!   `Extract`, `ShapeDiff`, `CompatibilityOverlay`). All are re-exported here.
 //!
 //! ## Limits
 //!
-//! - Declaration model only; the catalog rows are derived from the framework's
-//!   own source by `DeriveTransport::Transport::Project::TypeShape` (Maintain)
-//!   and emitted into the generated catalog projection. The type names describe
-//!   the framework; runtime transport/dispatch stay with the owning Elements.
+//! - Text normalization only: resolving a named `Reference` to its declaration
+//!   kind is the declaration catalog's join (`Fact::DeclarationFact`).
 
-/// Closed declaration kind of one framework type shape.
-pub mod TypeKind {
-	/// One declaration kind.
-	#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, serde::Serialize, serde::Deserialize)]
-	pub enum Enum {
-		Struct,
-		Enum,
-		Trait,
-		Function,
-		Module,
-		Alias,
-		Constant,
-		Field,
-		Variant,
-	}
+/// The closed family of normalized TypeScript type and declaration shapes.
+Carrier::Define_Closed_Module!(TypeKind, Default = Unknown, Primitive, Interface, Class, Enum, Const, Function, Alias, Namespace, Event, Overload, Generic, Union, Intersection, Optional, Thenable, URI, Bytes, Disposable, CancellationToken, Array, Tuple, Record, Literal, Reference, TypeParameter, Unknown);
 
-	impl Enum {
-		/// Every declaration kind in stable order.
-		pub const ALL:&[Enum] = &[
-			Enum::Struct,
-			Enum::Enum,
-			Enum::Trait,
-			Enum::Function,
-			Enum::Module,
-			Enum::Alias,
-			Enum::Constant,
-			Enum::Field,
-			Enum::Variant,
-		];
-
-		/// Canonical label.
-		pub const fn As_Str(self) -> &'static str {
-			match self {
-				Enum::Struct => "Struct",
-				Enum::Enum => "Enum",
-				Enum::Trait => "Trait",
-				Enum::Function => "Function",
-				Enum::Module => "Module",
-				Enum::Alias => "Alias",
-				Enum::Constant => "Constant",
-				Enum::Field => "Field",
-				Enum::Variant => "Variant",
+impl TypeKind::Enum {
+	/// Whether the kind is a named declaration shape.
+			pub const fn Is_Declaration(self) -> bool {
+				matches!(
+					self,
+					Enum::Interface
+						| Enum::Class
+						| Enum::Enum
+						| Enum::Const
+						| Enum::Function
+						| Enum::Alias
+						| Enum::Namespace
+						| Enum::Event
+				)
 			}
-		}
 
-		/// Parses the canonical label.
-		pub fn From_Str(Text:&str) -> Option<Self> {
-			Self::ALL.iter().copied().find(|Each| Each.As_Str() == Text)
-		}
-	}
+			/// Whether the kind is a structural type combinator.
+			pub const fn Is_Structural(self) -> bool {
+				matches!(
+					self,
+					Enum::Generic
+						| Enum::Union
+						| Enum::Intersection
+						| Enum::Optional
+						| Enum::Thenable
+						| Enum::Array
+						| Enum::Tuple
+						| Enum::Record
+				)
+			}
 }
 
-/// Compatibility alias: the one rich `TypeRef` model is owned by
-/// `SurfaceTaxonomy::TypeShape`.
-pub type TypeRef = crate::SurfaceTaxonomy::TypeShape::TypeRef;
 
-/// One typed member (field, variant, associated item) of a `TypeShape`.
-#[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
-pub struct TypeMember {
-	pub Name:String,
+/// Closed declaration kinds of upstream TypeScript sources.
+Carrier::Define_Closed_Module!(DeclarationKind, Default = Interface, Interface, Class, Enum, Const, Function, Alias, Namespace, Event, Variable);
 
+impl DeclarationKind::Enum {
+	/// The normalized type kind of this declaration.
+			pub const fn Type_Kind(self) -> super::TypeKind::Enum {
+				match self {
+					Enum::Interface => super::TypeKind::Enum::Interface,
+					Enum::Class => super::TypeKind::Enum::Class,
+					Enum::Enum => super::TypeKind::Enum::Enum,
+					Enum::Const => super::TypeKind::Enum::Const,
+					Enum::Function => super::TypeKind::Enum::Function,
+					Enum::Alias => super::TypeKind::Enum::Alias,
+					Enum::Namespace => super::TypeKind::Enum::Namespace,
+					Enum::Event => super::TypeKind::Enum::Event,
+					Enum::Variable => super::TypeKind::Enum::Const,
+				}
+			}
+}
+
+
+/// Closed member kinds of a declared shape.
+Carrier::Define_Closed_Module!(MemberKind, Default = Property, Method, Property, Event, Constructor, CallSignature, IndexSignature, Getter, Setter, EnumMember);
+
+
+/// Closed optionality/readonly modifiers of a member or parameter.
+Carrier::Define_Closed_Module!(Optionality, Default = Required, Required, Optional, Rest, Readonly, ReadonlyOptional);
+
+impl Optionality::Enum {
+	/// Whether the member can be omitted.
+			pub const fn Is_Optional(self) -> bool {
+				matches!(self, Enum::Optional | Enum::ReadonlyOptional | Enum::Rest)
+			}
+}
+
+
+/// A recursive typed type reference.
+#[derive(Debug, Clone, PartialEq, Eq, Default, serde::Serialize, serde::Deserialize)]
+pub struct TypeRef {
+	/// Normalized type kind.
 	pub Kind:TypeKind::Enum,
 
-	pub Type:String,
+	/// Named type or literal text.
+	pub Name:String,
 
+	/// Generic type arguments.
+	pub Arguments:Vec<TypeRef>,
+
+	/// Optional modifier (`?`).
 	pub Optional:bool,
-}
 
-/// One framework declaration shape (a TypeShape row).
-#[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
-pub struct TypeShape {
-	pub ID:String,
+	/// Readonly modifier (`readonly`).
+	pub Readonly:bool,
 
-	pub Name:String,
+	/// Rest modifier (`...`).
+	pub Rest:bool,
 
-	pub Module:String,
+	/// Union cases or intersection members.
+	pub Cases:Vec<TypeRef>,
 
-	pub Kind:TypeKind::Enum,
-
+	/// Object-literal members.
 	pub Members:Vec<TypeMember>,
 
-	pub Source:String,
+	/// Callable parameters (function types).
+	pub Parameters:Vec<TypeParameter>,
 
-	pub Provenance:String,
+	/// Callable return types (0 or 1 entry).
+	pub Return:Vec<TypeRef>,
+
+	/// Callable overloads.
+	pub Overloads:Vec<Overload>,
 }
 
-impl TypeShape {
-	/// Canonical address `TypeShape:<Module>.<Name>`.
-	pub fn Key(&self) -> String {
-		format!("TypeShape:{}.{}", self.Module, self.Name)
+impl TypeRef {
+	/// Whether this reference is a normalized shape of the given kind.
+	pub fn Is_Kind(&self, Kind:TypeKind::Enum) -> bool { self.Kind == Kind }
+
+	/// Whether any nested reference (arguments, cases, members, parameters,
+	/// return or overloads) has the given kind.
+	pub fn Contains(&self, Kind:TypeKind::Enum) -> bool {
+		if self.Kind == Kind {
+			return true;
+		}
+
+		if self.Arguments.iter().any(|Each| Each.Contains(Kind)) {
+			return true;
+		}
+
+		if self.Cases.iter().any(|Each| Each.Contains(Kind)) {
+			return true;
+		}
+
+		if self.Members.iter().any(|Each| Each.Type.Contains(Kind)) {
+			return true;
+		}
+
+		if self.Parameters.iter().any(|Each| Each.Type.Contains(Kind)) {
+			return true;
+		}
+
+		if self.Return.iter().any(|Each| Each.Contains(Kind)) {
+			return true;
+		}
+
+		self.Overloads.iter().any(|Each| Each.Return.Contains(Kind))
 	}
+}
 
-	/// Canonical typed signature (`Kind<Member:Type,...>`).
-	pub fn TypeSignature(&self) -> String {
-		let Members:Vec<String> = self
-			.Members
-			.iter()
-			.map(|Each| format!("{}:{}", Each.Name, Each.Type))
-			.collect();
+/// One member of a declared or literal object shape.
+#[derive(Debug, Clone, PartialEq, Eq, Default, serde::Serialize, serde::Deserialize)]
+pub struct TypeMember {
+	/// Member name.
+	pub Name:String,
 
-		format!("{}<{}>", self.Kind.As_Str(), Members.join(","))
-	}
+	/// Member kind.
+	pub Kind:MemberKind::Enum,
 
-	/// Projects this compatibility row onto the canonical `Notice<TypeShapeKind>` row.
-	pub fn To_Notice(&self) -> crate::Notice::TypeShape {
-		let ID = self.ID.clone();
+	/// Member type reference.
+	pub Type:TypeRef,
 
-		let Body = crate::Surface::Schema::TypeShape::Struct {
-			ID:ID.clone(),
-			Kind:self.Kind.As_Str().to_string(),
-			TypeSignature:self.TypeSignature(),
-			Owner:String::from("Common"),
-			Provenance:self.Provenance.clone(),
-			Weight:1,
-			Name:self.Name.clone(),
-			Declaration:Self::Declaration_Of(self.Kind),
-			Signature:crate::SurfaceTaxonomy::TypeShape::TypeSignature {
-				Text:self.TypeSignature(),
-				..crate::SurfaceTaxonomy::TypeShape::TypeSignature::default()
+	/// Optionality/readonly modifier.
+	pub Optionality:Optionality::Enum,
+}
+
+/// One type parameter or callable parameter.
+#[derive(Debug, Clone, PartialEq, Eq, Default, serde::Serialize, serde::Deserialize)]
+pub struct TypeParameter {
+	/// Parameter name.
+	pub Name:String,
+
+	/// Parameter type reference.
+	pub Type:TypeRef,
+
+	/// Optional modifier (`?`).
+	pub Optional:bool,
+
+	/// Rest modifier (`...`).
+	pub Rest:bool,
+
+	/// Default type text (empty when absent).
+	pub Default:String,
+
+	/// Constraint text (empty when absent).
+	pub Constraint:String,
+}
+
+/// One generic type argument.
+#[derive(Debug, Clone, PartialEq, Eq, Default, serde::Serialize, serde::Deserialize)]
+pub struct TypeArgument {
+	/// Argument type reference.
+	pub Type:TypeRef,
+}
+
+/// One union case.
+#[derive(Debug, Clone, PartialEq, Eq, Default, serde::Serialize, serde::Deserialize)]
+pub struct UnionCase {
+	/// Case type reference.
+	pub Type:TypeRef,
+}
+
+/// One callable overload.
+#[derive(Debug, Clone, PartialEq, Eq, Default, serde::Serialize, serde::Deserialize)]
+pub struct Overload {
+	/// Overload type parameters.
+	pub TypeParameters:Vec<TypeParameter>,
+
+	/// Overload parameters.
+	pub Parameters:Vec<TypeParameter>,
+
+	/// Overload return type.
+	pub Return:TypeRef,
+}
+
+/// One typed event shape.
+#[derive(Debug, Clone, PartialEq, Eq, Default, serde::Serialize, serde::Deserialize)]
+pub struct EventType {
+	/// Event name.
+	pub Name:String,
+
+	/// Event payload reference.
+	pub Payload:TypeRef,
+}
+
+/// One typed Thenable/Promise shape.
+#[derive(Debug, Clone, PartialEq, Eq, Default, serde::Serialize, serde::Deserialize)]
+pub struct ThenableType {
+	/// Awaited inner type.
+	pub Inner:TypeRef,
+}
+
+/// One typed URI shape.
+#[derive(Debug, Clone, PartialEq, Eq, Default, serde::Serialize, serde::Deserialize)]
+pub struct URIType {
+	/// Original type text.
+	pub Text:String,
+}
+
+/// One typed byte-buffer shape.
+#[derive(Debug, Clone, PartialEq, Eq, Default, serde::Serialize, serde::Deserialize)]
+pub struct BytesType {
+	/// Original type text.
+	pub Text:String,
+}
+
+/// One typed Disposable shape.
+#[derive(Debug, Clone, PartialEq, Eq, Default, serde::Serialize, serde::Deserialize)]
+pub struct DisposableType {
+	/// Original type text.
+	pub Text:String,
+}
+
+/// One typed CancellationToken shape.
+#[derive(Debug, Clone, PartialEq, Eq, Default, serde::Serialize, serde::Deserialize)]
+pub struct CancellationTokenType {
+	/// Original type text.
+	pub Text:String,
+}
+
+/// One typed namespace shape.
+#[derive(Debug, Clone, PartialEq, Eq, Default, serde::Serialize, serde::Deserialize)]
+pub struct Namespace {
+	/// Namespace name.
+	pub Name:String,
+
+	/// Namespace members.
+	pub Members:Vec<TypeMember>,
+}
+
+/// One generic parameter-to-argument binding.
+#[derive(Debug, Clone, PartialEq, Eq, Default, serde::Serialize, serde::Deserialize)]
+pub struct GenericBinding {
+	/// Generic parameter name.
+	pub Parameter:String,
+
+	/// Bound argument reference.
+	pub Argument:TypeRef,
+}
+
+/// One normalized callable signature.
+#[derive(Debug, Clone, PartialEq, Eq, Default, serde::Serialize, serde::Deserialize)]
+pub struct TypeSignature {
+	/// Signature type parameters.
+	pub TypeParameters:Vec<TypeParameter>,
+
+	/// Signature parameters.
+	pub Parameters:Vec<TypeParameter>,
+
+	/// Return type.
+	pub Return:TypeRef,
+
+	/// Overloads when the declaration has multiple signatures.
+	pub Overloads:Vec<Overload>,
+
+	/// Original signature text.
+	pub Text:String,
+}
+
+/// One representative input proving a closed `TypeKind` is reachable.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Sample {
+	/// Expected normalized kind.
+	pub Kind:TypeKind::Enum,
+
+	/// Representative type text or declaration text.
+	pub Text:&'static str,
+
+	/// Declaration kind when the sample is a declaration; `None` for type text.
+	pub Declaration:Option<DeclarationKind::Enum>,
+}
+
+/// One representative input per `TypeKind`.
+pub fn Samples() -> Vec<Sample> {
+	vec![
+		Sample { Kind:TypeKind::Enum::Primitive, Text:"string", Declaration:None },
+		Sample { Kind:TypeKind::Enum::Interface, Text:"export interface Shape { value: string }", Declaration:Some(DeclarationKind::Enum::Interface) },
+		Sample { Kind:TypeKind::Enum::Class, Text:"export class Shape { }", Declaration:Some(DeclarationKind::Enum::Class) },
+		Sample { Kind:TypeKind::Enum::Enum, Text:"export enum Shape { A, B }", Declaration:Some(DeclarationKind::Enum::Enum) },
+		Sample { Kind:TypeKind::Enum::Const, Text:"export const shape: string", Declaration:Some(DeclarationKind::Enum::Const) },
+		Sample { Kind:TypeKind::Enum::Function, Text:"export function shape(value: string): void", Declaration:Some(DeclarationKind::Enum::Function) },
+		Sample { Kind:TypeKind::Enum::Alias, Text:"export type Shape = string", Declaration:Some(DeclarationKind::Enum::Alias) },
+		Sample { Kind:TypeKind::Enum::Namespace, Text:"export namespace shape { }", Declaration:Some(DeclarationKind::Enum::Namespace) },
+		Sample { Kind:TypeKind::Enum::Event, Text:"export const onDidChange: Event<string>", Declaration:Some(DeclarationKind::Enum::Event) },
+		Sample { Kind:TypeKind::Enum::Overload, Text:"export function shape(value: string): void\nexport function shape(value: number): void", Declaration:Some(DeclarationKind::Enum::Function) },
+		Sample { Kind:TypeKind::Enum::Generic, Text:"Map<string, number>", Declaration:None },
+		Sample { Kind:TypeKind::Enum::Union, Text:"string | number", Declaration:None },
+		Sample { Kind:TypeKind::Enum::Intersection, Text:"A & B", Declaration:None },
+		Sample { Kind:TypeKind::Enum::Optional, Text:"string?", Declaration:None },
+		Sample { Kind:TypeKind::Enum::Thenable, Text:"Thenable<string>", Declaration:None },
+		Sample { Kind:TypeKind::Enum::URI, Text:"Uri", Declaration:None },
+		Sample { Kind:TypeKind::Enum::Bytes, Text:"Uint8Array", Declaration:None },
+		Sample { Kind:TypeKind::Enum::Disposable, Text:"Disposable", Declaration:None },
+		Sample { Kind:TypeKind::Enum::CancellationToken, Text:"CancellationToken", Declaration:None },
+		Sample { Kind:TypeKind::Enum::Array, Text:"string[]", Declaration:None },
+		Sample { Kind:TypeKind::Enum::Tuple, Text:"[string, number]", Declaration:None },
+		Sample { Kind:TypeKind::Enum::Record, Text:"{ value: string }", Declaration:None },
+		Sample { Kind:TypeKind::Enum::Literal, Text:"\"literal\"", Declaration:None },
+		Sample { Kind:TypeKind::Enum::Reference, Text:"SomeNamedType", Declaration:None },
+		Sample { Kind:TypeKind::Enum::TypeParameter, Text:"T", Declaration:None },
+		Sample { Kind:TypeKind::Enum::Unknown, Text:"", Declaration:None },
+	]
+}
+
+/// Normalizes upstream TypeScript type text and declaration text.
+pub mod Parse {
+	/// Parses one type expression into a typed `TypeRef`.
+	pub fn Type_Ref(Text:&str) -> super::TypeRef {
+		let Trimmed = Text.trim();
+
+		if Trimmed.is_empty() {
+			return super::TypeRef::default();
+		}
+
+		if let Some(Inner) = Trimmed.strip_suffix('?') {
+			let Parsed = Type_Ref(Inner);
+
+			return super::TypeRef {
+				Kind:super::TypeKind::Enum::Optional,
+				Name:String::from("Optional"),
+				Arguments:vec![Parsed],
+				Optional:true,
+				..super::TypeRef::default()
+			};
+		}
+
+		if let Some(Inner) = Trimmed.strip_prefix("readonly ") {
+			let mut Parsed = Type_Ref(Inner);
+
+			Parsed.Readonly = true;
+
+			return Parsed;
+		}
+
+		if let Some(Inner) = Trimmed.strip_prefix("...") {
+			let mut Parsed = Type_Ref(Inner);
+
+			Parsed.Rest = true;
+
+			return Parsed;
+		}
+
+		if let Some((Left, Right)) = Split_Arrow(Trimmed) {
+			let Parameters = Parse_Params(&Left);
+
+			let Return = Type_Ref(&Right);
+
+			return super::TypeRef {
+				Kind:super::TypeKind::Enum::Function,
+				Name:String::from("Function"),
+				Parameters,
+				Return:vec![Return],
+				..super::TypeRef::default()
+			};
+		}
+
+		let Union = Split_Top(Trimmed, '|');
+
+		if Union.len() > 1 {
+			let Cases:Vec<super::TypeRef> = Union.iter().map(|Each| Type_Ref(Each)).collect();
+
+			return super::TypeRef {
+				Kind:super::TypeKind::Enum::Union,
+				Name:String::from("Union"),
+				Cases,
+				..super::TypeRef::default()
+			};
+		}
+
+		let Intersection = Split_Top(Trimmed, '&');
+
+		if Intersection.len() > 1 {
+			let Cases:Vec<super::TypeRef> = Intersection.iter().map(|Each| Type_Ref(Each)).collect();
+
+			return super::TypeRef {
+				Kind:super::TypeKind::Enum::Intersection,
+				Name:String::from("Intersection"),
+				Cases,
+				..super::TypeRef::default()
+			};
+		}
+
+		if Trimmed.starts_with('[') && Trimmed.ends_with(']') {
+			let Inside = &Trimmed[1..Trimmed.len() - 1];
+
+			let Cases:Vec<super::TypeRef> = Split_Top(Inside, ',').iter().map(|Each| Type_Ref(Each)).collect();
+
+			return super::TypeRef {
+				Kind:super::TypeKind::Enum::Tuple,
+				Name:String::from("Tuple"),
+				Cases,
+				..super::TypeRef::default()
+			};
+		}
+
+		if Trimmed.starts_with('{') && Trimmed.ends_with('}') {
+			let Inside = &Trimmed[1..Trimmed.len() - 1];
+
+			return super::TypeRef {
+				Kind:super::TypeKind::Enum::Record,
+				Name:String::from("Record"),
+				Members:Parse_Members(Inside),
+				..super::TypeRef::default()
+			};
+		}
+
+		if let Some(Inner) = Trimmed.strip_suffix("[]") {
+			return super::TypeRef {
+				Kind:super::TypeKind::Enum::Array,
+				Name:String::from("Array"),
+				Arguments:vec![Type_Ref(Inner)],
+				..super::TypeRef::default()
+			};
+		}
+
+		if let Some((Name, Arguments)) = Split_Generic(Trimmed) {
+			let Args:Vec<super::TypeRef> = Arguments.iter().map(|Each| Type_Ref(Each)).collect();
+
+			let Kind = match Name.as_str() {
+				"Thenable" | "Promise" => super::TypeKind::Enum::Thenable,
+
+				"Array" | "ReadonlyArray" => super::TypeKind::Enum::Array,
+
+				"Record" | "Readonly" | "Partial" | "Required" | "Pick" | "Omit" => super::TypeKind::Enum::Record,
+
+				"Event" => super::TypeKind::Enum::Event,
+
+				"Set" | "Map" | "WeakMap" | "WeakSet" => super::TypeKind::Enum::Generic,
+
+				_ => super::TypeKind::Enum::Generic,
+			};
+
+			return super::TypeRef {
+				Kind,
+				Name,
+				Arguments:Args,
+				..super::TypeRef::default()
+			};
+		}
+
+		if Is_Literal(Trimmed) {
+			return super::TypeRef {
+				Kind:super::TypeKind::Enum::Literal,
+				Name:Trimmed.to_string(),
+				..super::TypeRef::default()
+			};
+		}
+
+		match Trimmed {
+			"string" | "number" | "boolean" | "void" | "undefined" | "null" | "any"
+			| "unknown" | "never" | "bigint" | "symbol" | "object" | "this" | "true"
+			| "false" => super::TypeRef {
+				Kind:super::TypeKind::Enum::Primitive,
+				Name:Trimmed.to_string(),
+				..super::TypeRef::default()
 			},
-			Members:self.Members.iter().map(|Each| Each.To_Rich()).collect(),
-			Namespace:self.Module.clone(),
-			Source:self.Source.clone(),
-			..crate::Surface::Schema::TypeShape::Struct::default()
+
+			"Uri" | "URI" => super::TypeRef {
+				Kind:super::TypeKind::Enum::URI,
+				Name:Trimmed.to_string(),
+				..super::TypeRef::default()
+			},
+
+			"Uint8Array" | "ArrayBuffer" | "Buffer" | "Bytes" => super::TypeRef {
+				Kind:super::TypeKind::Enum::Bytes,
+				Name:Trimmed.to_string(),
+				..super::TypeRef::default()
+			},
+
+			"Disposable" => super::TypeRef {
+				Kind:super::TypeKind::Enum::Disposable,
+				Name:Trimmed.to_string(),
+				..super::TypeRef::default()
+			},
+
+			"CancellationToken" => super::TypeRef {
+				Kind:super::TypeKind::Enum::CancellationToken,
+				Name:Trimmed.to_string(),
+				..super::TypeRef::default()
+			},
+
+			"Event" => super::TypeRef {
+				Kind:super::TypeKind::Enum::Event,
+				Name:Trimmed.to_string(),
+				..super::TypeRef::default()
+			},
+
+			_ => match Is_Type_Parameter(Trimmed) {
+				true => super::TypeRef {
+					Kind:super::TypeKind::Enum::TypeParameter,
+					Name:Trimmed.to_string(),
+					..super::TypeRef::default()
+				},
+
+				false => super::TypeRef {
+					Kind:super::TypeKind::Enum::Reference,
+					Name:Trimmed.to_string(),
+					..super::TypeRef::default()
+				},
+			},
+		}
+	}
+
+	/// Parses one callable signature text into a typed `TypeSignature`.
+	pub fn Signature(Text:&str) -> super::TypeSignature {
+		let Trimmed = Text.trim();
+
+		let mut Out = super::TypeSignature {
+			Text:Trimmed.to_string(),
+			Return:super::TypeRef {
+				Kind:super::TypeKind::Enum::Primitive,
+				Name:String::from("void"),
+				..super::TypeRef::default()
+			},
+			..super::TypeSignature::default()
 		};
 
-		crate::Notice::TypeShape::From_Body(ID, Body)
-	}
+		let Open = match Find_Top(Trimmed, '(') {
+			Some(Index) => Index,
 
-	fn Declaration_Of(Kind:TypeKind::Enum) -> crate::SurfaceTaxonomy::TypeShape::DeclarationKind::Enum {
-		use crate::SurfaceTaxonomy::TypeShape::DeclarationKind::Enum as Rich;
-
-		match Kind {
-			TypeKind::Enum::Struct => Rich::Class,
-			TypeKind::Enum::Enum => Rich::Enum,
-			TypeKind::Enum::Trait => Rich::Interface,
-			TypeKind::Enum::Function => Rich::Function,
-			TypeKind::Enum::Module => Rich::Namespace,
-			TypeKind::Enum::Alias => Rich::Alias,
-			TypeKind::Enum::Constant => Rich::Const,
-			TypeKind::Enum::Field => Rich::Variable,
-			TypeKind::Enum::Variant => Rich::Enum,
-		}
-	}
-}
-
-impl TypeMember {
-	/// Projects this compatibility member onto the rich `TypeMember` owner.
-	pub fn To_Rich(&self) -> crate::SurfaceTaxonomy::TypeShape::TypeMember {
-		use crate::SurfaceTaxonomy::TypeShape::{MemberKind, Optionality};
-
-		let Kind = match self.Kind {
-			TypeKind::Enum::Function => MemberKind::Enum::Method,
-			TypeKind::Enum::Variant => MemberKind::Enum::EnumMember,
-			_ => MemberKind::Enum::Property,
+			None => return Out,
 		};
 
-		let Modifier = match self.Optional {
-			true => Optionality::Enum::Optional,
-			false => Optionality::Enum::Required,
+		let Close = match Matching(Trimmed, Open, '(', ')') {
+			Some(Index) => Index,
+
+			None => return Out,
 		};
 
-		crate::SurfaceTaxonomy::TypeShape::TypeMember {
-			Name:self.Name.clone(),
-			Kind,
-			Type:crate::SurfaceTaxonomy::TypeShape::Parse::Type_Ref(&self.Type),
-			Optionality:Modifier,
-		}
-	}
-}
+		let Prefix = Trimmed[..Open].trim();
 
-impl From<&TypeShape> for crate::Notice::TypeShape {
-	fn from(Value:&TypeShape) -> Self { Value.To_Notice() }
-}
+		if Prefix.ends_with('>') {
+			if let Some(Start) = Prefix.find('<') {
+				let Names = &Prefix[Start + 1..Prefix.len() - 1];
 
-impl From<TypeShape> for crate::Notice::TypeShape {
-	fn from(Value:TypeShape) -> Self { Value.To_Notice() }
-}
-
-/// Closed set of core framework types the self-description catalog must cover.
-pub mod CoreType {
-	/// One core framework type.
-	#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
-	pub enum Enum {
-		SurfaceDescriptor,
-		Surface,
-		Bridge,
-		Node,
-		Edge,
-		Graph,
-		Kind,
-		Relation,
-		TypeShape,
-		TypeRef,
-		OwnerGate,
-		Codec,
-		Router,
-		Scope,
-		EffectLedger,
-		Provenance,
-		Gate,
-		Measurement,
-		VerifiedContractUnit,
-	}
-
-	impl Enum {
-		/// Every core framework type in stable order.
-		pub const ALL:&[Enum] = &[
-			Enum::SurfaceDescriptor,
-			Enum::Surface,
-			Enum::Bridge,
-			Enum::Node,
-			Enum::Edge,
-			Enum::Graph,
-			Enum::Kind,
-			Enum::Relation,
-			Enum::TypeShape,
-			Enum::TypeRef,
-			Enum::OwnerGate,
-			Enum::Codec,
-			Enum::Router,
-			Enum::Scope,
-			Enum::EffectLedger,
-			Enum::Provenance,
-			Enum::Gate,
-			Enum::Measurement,
-			Enum::VerifiedContractUnit,
-		];
-
-		/// Canonical label.
-		pub const fn As_Str(self) -> &'static str {
-			match self {
-				Enum::SurfaceDescriptor => "SurfaceDescriptor",
-				Enum::Surface => "Surface",
-				Enum::Bridge => "Bridge",
-				Enum::Node => "Node",
-				Enum::Edge => "Edge",
-				Enum::Graph => "Graph",
-				Enum::Kind => "Kind",
-				Enum::Relation => "Relation",
-				Enum::TypeShape => "TypeShape",
-				Enum::TypeRef => "TypeRef",
-				Enum::OwnerGate => "OwnerGate",
-				Enum::Codec => "Codec",
-				Enum::Router => "Router",
-				Enum::Scope => "Scope",
-				Enum::EffectLedger => "EffectLedger",
-				Enum::Provenance => "Provenance",
-				Enum::Gate => "Gate",
-				Enum::Measurement => "Measurement",
-				Enum::VerifiedContractUnit => "VerifiedContractUnit",
+				Out.TypeParameters = Split_Top(Names, ',').iter().map(|Each| Parse_Type_Parameter(Each)).collect();
 			}
 		}
 
-		/// Source symbols that satisfy this core type (aliases included).
-		pub const fn Symbols(self) -> &'static [&'static str] {
-			match self {
-				Enum::SurfaceDescriptor => &["SurfaceDescriptor", "SurfaceUnit", "FunctionalityUnit"],
-				Enum::Surface => &["Surface"],
-				Enum::Bridge => &["Bridge"],
-				Enum::Node => &["Node"],
-				Enum::Edge => &["Edge"],
-				Enum::Graph => &["Graph"],
-				Enum::Kind => &["Kind"],
-				Enum::Relation => &["Relation"],
-				Enum::TypeShape => &["TypeShape"],
-				Enum::TypeRef => &["TypeRef"],
-				Enum::OwnerGate => &["OwnerGate"],
-				Enum::Codec => &["Codec"],
-				Enum::Router => &["Router"],
-				Enum::Scope => &["Scope"],
-				Enum::EffectLedger => &["EffectLedger"],
-				Enum::Provenance => &["Provenance"],
-				Enum::Gate => &["Gate"],
-				Enum::Measurement => &["Measurement", "SurfaceMeasurement"],
-				Enum::VerifiedContractUnit => &["VerifiedContractUnit", "SurfaceUnit", "FunctionalityUnit"],
-			}
+		Out.Parameters = Parse_Params(&Trimmed[Open + 1..Close]);
+
+		let Tail = Trimmed[Close + 1..].trim();
+
+		if let Some(Rest) = Tail.strip_prefix(':') {
+			Out.Return = Type_Ref(Rest);
 		}
-	}
-}
 
-/// Visitor over derived `TypeShape` rows.
-pub trait Visitor {
-	fn Visit(&self, Shape:&TypeShape);
-}
-
-/// Compatibility catalog of framework type-shape projections (ALL/COUNT/visitor
-/// source); `To_Notices` projects every row to the canonical `Notice<TypeShapeKind>`.
-#[derive(Debug, Clone, PartialEq, Eq, Default)]
-pub struct ShapeCatalog {
-	pub Rows:Vec<TypeShape>,
-}
-
-impl ShapeCatalog {
-	/// Builds a catalog from derived rows.
-	pub fn New(Rows:Vec<TypeShape>) -> Self { Self { Rows } }
-
-	/// Number of shapes in the catalog.
-	pub fn Count(&self) -> usize { self.Rows.len() }
-
-	/// Visits every shape in catalog order.
-	pub fn Visit<V:Visitor>(&self, Visitor:&V) {
-		for Shape in &self.Rows { Visitor.Visit(Shape); }
+		Out
 	}
 
-	/// Finds the first shape carrying `Symbol` as its name.
-	pub fn Find(&self, Symbol:&str) -> Option<&TypeShape> {
-		self.Rows.iter().find(|Each| Each.Name == Symbol)
-	}
+	/// Normalizes one declaration text into a typed `TypeShape`.
+	pub fn Declaration(Name:&str, Declaration:super::DeclarationKind::Enum, Text:&str) -> super::TypeShape {
+		let Trimmed = Text.trim();
 
-	/// Validates canonical ids, kinds, member kinds and uniqueness.
-	pub fn Validate(&self) -> Result<(), String> {
-		let mut Seen = std::collections::BTreeSet::new();
+		let ID = format!("TypeShape:{Name}");
 
-		for Shape in &self.Rows {
-			for (Name, Value) in [("Name", &Shape.Name), ("Module", &Shape.Module), ("Source", &Shape.Source), ("Provenance", &Shape.Provenance)] {
-				if Value.trim().is_empty() {
-					return Err(format!("type-shape `{}`: {Name} must not be empty", Shape.ID));
+		let Body = super::Struct {
+			ID:ID.clone(),
+			Kind:Declaration.Type_Kind().As_Str().to_string(),
+			TypeSignature:Trimmed.to_string(),
+			Owner:String::from("Common"),
+			Provenance:String::new(),
+			Weight:1,
+			Name:Name.to_string(),
+			Declaration,
+			Signature:super::TypeSignature { Text:Trimmed.to_string(), ..super::TypeSignature::default() },
+			..super::Struct::default()
+		};
+
+		let mut Out = super::TypeShape::From_Body(ID, Body);
+
+		let Lines:Vec<&str> = Trimmed.lines().map(|Each| Each.trim()).filter(|Each| !Each.is_empty()).collect();
+
+		if Lines.len() > 1 {
+			Out.Body.Overloads = Lines.iter().map(|Each| {
+				let Sig = Signature(Each);
+				super::Overload {
+					TypeParameters: Sig.TypeParameters,
+					Parameters: Sig.Parameters,
+					Return: Sig.Return,
 				}
-			}
+			}).collect();
+			return Out;
+		}
 
-			let Expected = Shape.Key();
+		if Declaration == super::DeclarationKind::Enum::Function {
+			Out.Body.Signature = Signature(Trimmed);
+			return Out;
+		}
 
-			if Shape.ID != Expected {
-				return Err(format!("type-shape `{}`: id must be the canonical address `{Expected}`", Shape.ID));
-			}
-
-			if !Seen.insert(Shape.ID.clone()) {
-				return Err(format!("type-shape `{}` is duplicated", Shape.ID));
-			}
-
-			for Member in &Shape.Members {
-				if Member.Name.trim().is_empty() {
-					return Err(format!("type-shape `{}`: member name must not be empty", Shape.ID));
-				}
-
-				let Valid = match Shape.Kind {
-					TypeKind::Enum::Struct => Member.Kind == TypeKind::Enum::Field,
-					TypeKind::Enum::Enum => Member.Kind == TypeKind::Enum::Variant,
-					TypeKind::Enum::Trait => matches!(Member.Kind, TypeKind::Enum::Function | TypeKind::Enum::Alias | TypeKind::Enum::Constant),
-					_ => false,
-				};
-
-				if !Valid {
-					return Err(format!("type-shape `{}`: member `{}` kind `{}` is invalid for shape kind `{}`", Shape.ID, Member.Name, Member.Kind.As_Str(), Shape.Kind.As_Str()));
-				}
+		if let Some(Open) = Find_Top(Trimmed, '{') {
+			if let Some(Close) = Matching(Trimmed, Open, '{', '}') {
+				let Inside = &Trimmed[Open + 1..Close];
+				Out.Body.Members = Parse_Members(Inside);
 			}
 		}
 
-		Ok(())
+		Out
 	}
 
-	/// Requires every `CoreType` to be described by at least one shape symbol.
-	pub fn Coverage(&self) -> Result<(), String> {
-		for Core in CoreType::Enum::ALL {
-			let Present = Core.Symbols().iter().any(|Symbol| self.Find(Symbol).is_some());
+	fn Is_Literal(Text:&str) -> bool {
+		if Text.len() >= 2 && ((Text.starts_with('"') && Text.ends_with('"')) || (Text.starts_with('\'') && Text.ends_with('\'')) || (Text.starts_with('`') && Text.ends_with('`'))) {
+			return true;
+		}
+		!Text.is_empty() && (Text.parse::<f64>().is_ok() || Text.starts_with('-') && Text[1..].parse::<f64>().is_ok())
+	}
 
-			if !Present {
-				return Err(format!("type-shape coverage: missing core framework type `{}` (expected one of {:?})", Core.As_Str(), Core.Symbols()));
+	fn Is_Type_Parameter(Text:&str) -> bool {
+		Text.len() <= 2 && Text.chars().next().map(|Each| Each.is_ascii_uppercase()).unwrap_or(false) && Text.chars().all(|Each| Each.is_ascii_alphanumeric())
+	}
+
+	fn Find_Top(Text:&str, Target:char) -> Option<usize> {
+		let mut Depth = 0i32;
+		let mut Quote:Option<char> = None;
+		let mut Escaped = false;
+		for (Index, Each) in Text.char_indices() {
+			if let Some(Q) = Quote {
+				if Escaped { Escaped = false; continue; }
+				if Each == '\\' { Escaped = true; continue; }
+				if Each == Q { Quote = None; }
+				continue;
+			}
+			if Each == '"' || Each == '\'' || Each == '`' { Quote = Some(Each); continue; }
+			if Each == Target && Depth == 0 { return Some(Index); }
+			match Each {
+				'(' | '[' | '{' | '<' => Depth += 1,
+				')' | ']' | '}' | '>' => Depth -= 1,
+				_ => {},
 			}
 		}
-
-		Ok(())
+		None
 	}
 
-	/// Projects one `SurfaceDescriptor` row per shape (BuildDerivation/Derivation).
-	pub fn Describe(&self) -> Vec<super::Descriptor::Struct> {
+	fn Matching(Text:&str, Open:usize, Open_Char:char, Close_Char:char) -> Option<usize> {
+		let mut Depth = 0i32;
+		let mut Quote:Option<char> = None;
+		let mut Escaped = false;
+		for (Index, Each) in Text.char_indices() {
+			if Index < Open { continue; }
+			if let Some(Q) = Quote {
+				if Escaped { Escaped = false; continue; }
+				if Each == '\\' { Escaped = true; continue; }
+				if Each == Q { Quote = None; }
+				continue;
+			}
+			if Each == '"' || Each == '\'' || Each == '`' { Quote = Some(Each); continue; }
+			if Each == Open_Char { Depth += 1; }
+			if Each == Close_Char { Depth -= 1; if Depth == 0 { return Some(Index); } }
+		}
+		None
+	}
+
+	fn Split_Arrow(Text:&str) -> Option<(String, String)> {
+		let Bytes = Text.as_bytes();
+		let mut Depth = 0i32;
+		let mut Quote:Option<u8> = None;
+		let mut Escaped = false;
+		let mut Index = 0usize;
+		while Index + 1 < Bytes.len() {
+			let Byte = Bytes[Index];
+			if let Some(Q) = Quote {
+				if Escaped { Escaped = false; Index += 1; continue; }
+				if Byte == b'\\' { Escaped = true; Index += 1; continue; }
+				if Byte == Q { Quote = None; }
+				Index += 1; continue;
+			}
+			if Byte == b'"' || Byte == b'\'' || Byte == b'`' { Quote = Some(Byte); Index += 1; continue; }
+			match Byte {
+				b'(' | b'[' | b'{' | b'<' => Depth += 1,
+				b')' | b']' | b'}' | b'>' => Depth -= 1,
+				_ => {},
+			}
+			if Depth == 0 && Byte == b'=' && Bytes[Index + 1] == b'>' {
+				return Some((Text[..Index].trim().to_string(), Text[Index + 2..].trim().to_string()));
+			}
+			Index += 1;
+		}
+		None
+	}
+
+	fn Split_Top(Text:&str, Separator:char) -> Vec<String> {
+		let mut Out:Vec<String> = Vec::new();
+		let mut Start = 0usize;
+		let mut Depth = 0i32;
+		let mut Quote:Option<char> = None;
+		let mut Escaped = false;
+		for (Index, Each) in Text.char_indices() {
+			if let Some(Q) = Quote {
+				if Escaped { Escaped = false; continue; }
+				if Each == '\\' { Escaped = true; continue; }
+				if Each == Q { Quote = None; }
+				continue;
+			}
+			if Each == '"' || Each == '\'' || Each == '`' { Quote = Some(Each); continue; }
+			match Each {
+				'(' | '[' | '{' | '<' => Depth += 1,
+				')' | ']' | '}' | '>' => Depth -= 1,
+				_ => {},
+			}
+			if Depth == 0 && Each == Separator {
+				Out.push(Text[Start..Index].trim().to_string());
+				Start = Index + Each.len_utf8();
+			}
+		}
+		Out.push(Text[Start..].trim().to_string());
+		Out
+	}
+
+	fn Split_Generic(Text:&str) -> Option<(String, Vec<String>)> {
+		if !Text.ends_with('>') { return None; }
+		let mut Depth = 0i32;
+		let mut Open:Option<usize> = None;
+		let mut Quote:Option<char> = None;
+		let mut Escaped = false;
+		for (Index, Each) in Text.char_indices() {
+			if let Some(Q) = Quote {
+				if Escaped { Escaped = false; continue; }
+				if Each == '\\' { Escaped = true; continue; }
+				if Each == Q { Quote = None; }
+				continue;
+			}
+			if Each == '"' || Each == '\'' || Each == '`' { Quote = Some(Each); continue; }
+			if Each == '<' { if Depth == 0 { Open = Some(Index); } Depth += 1; }
+			if Each == '>' { Depth -= 1; }
+		}
+		let Start = Open?;
+		if Depth != 0 { return None; }
+		let Name = Text[..Start].trim().to_string();
+		let Inside = &Text[Start + 1..Text.len() - 1];
+		Some((Name, Split_Top(Inside, ',')))
+	}
+
+	fn Parse_Params(Text:&str) -> Vec<super::TypeParameter> {
 		let mut Out = Vec::new();
-
-		for Shape in &self.Rows {
-			let Member = format!("{}.{}", Shape.Module, Shape.Name);
-
-			let ID = super::Validate::Key(super::Kind::Enum::BuildDerivation, "TypeShape", &Member);
-
-			Out.push(super::Descriptor::Struct {
-				ID,
-				Kind:super::Kind::Enum::BuildDerivation,
-				Pattern:super::Pattern::Enum::Derivation,
-				Shape:"TypeShape".to_string(),
-				Member,
-				TypeSignature:Shape.TypeSignature(),
-				Direction:"Local".to_string(),
-				Request:String::new(),
-				Response:String::new(),
-				Event:String::new(),
-				Stream:String::new(),
-				Handle:String::new(),
-				Key:Shape.Key(),
-				Codec:"None".to_string(),
-				Owner:"Common".to_string(),
-				ReplyPolicy:"None".to_string(),
-				EffectPolicy:"None".to_string(),
-				Guard:"None".to_string(),
-				SessionScope:"Stateless".to_string(),
-				Capability:"Surface".to_string(),
-				Tier:"Common".to_string(),
-				Provenance:Shape.Provenance.clone(),
-				Certificate:"Maintain.Validate.SurfaceSelfDescribe".to_string(),
-				Tests:"Element/Common/Configuration/Source/Surface/Test.rs".to_string(),
-				Family:"SurfaceSelf".to_string(),
-				Source:Shape.Source.clone(),
-				State:super::State::Lifecycle::Enum::Verified,
-				Implementation:super::State::Implementation::Enum::Native,
-				Verification:super::State::Verification::Enum::Static,
-				Weight:1,
-				Tile:String::new(),
-				Match:"Exact".to_string(),
-				Provider:"Native".to_string(),
-				RowState:"ProductTile".to_string(),
+		for Raw in Split_Top(Text, ',') {
+			let Trimmed = Raw.trim();
+			if Trimmed.is_empty() { continue; }
+			let mut Rest = false;
+			let mut Work = Trimmed;
+			if let Some(Inner) = Work.strip_prefix("...") { Rest = true; Work = Inner.trim(); }
+			let (Left, Type_Text, Default) = match Find_Top(Work, ':') {
+				Some(Index) => {
+					let Left = Work[..Index].trim();
+					let Right = Work[Index + 1..].trim();
+					let (Type_Text, Default) = match Find_Top(Right, '=') {
+						Some(Eq) => (Right[..Eq].trim().to_string(), Right[Eq + 1..].trim().to_string()),
+						None => (Right.to_string(), String::new()),
+					};
+					(Left.to_string(), Type_Text, Default)
+				},
+				None => (Work.to_string(), String::new(), String::new()),
+			};
+			let Optional = Left.ends_with('?');
+			let Name = Left.trim_end_matches('?').trim().to_string();
+			Out.push(super::TypeParameter {
+				Name,
+				Type: Type_Ref(&Type_Text),
+				Optional,
+				Rest,
+				Default,
+				Constraint: String::new(),
 			});
 		}
-
 		Out
 	}
 
-	/// Projects every rich TypeShape row to the canonical `Schema::Instance<TypeShapeSchema>`.
-	pub fn To_Schema_Instances(&self) -> Vec<super::Schema::Instance<super::Schema::TypeShapeSchema>> {
-		self.Rows
-			.iter()
-			.map(|Shape| {
-				super::Schema::Instance::New(
-					Shape.ID.clone(),
-					super::Schema::TypeShape::Struct {
-						ID:Shape.ID.clone(),
-						Kind:Shape.Kind.As_Str().to_string(),
-						TypeSignature:Shape.TypeSignature(),
-						Owner:"Common".to_string(),
-						Provenance:Shape.Provenance.clone(),
-						Weight:1,
-						Name:Shape.Name.clone(),
-						Declaration:TypeShape::Declaration_Of(Shape.Kind),
-						Namespace:Shape.Module.clone(),
-						Source:Shape.Source.clone(),
-						..super::Schema::TypeShape::Struct::default()
-					},
-				)
-			})
-			.collect()
-	}
-
-	/// Weighted measurement over the described rows.
-	pub fn Measure(&self) -> super::Measurement::Struct {
-		super::Measurement::Struct::Count(&self.Describe())
-	}
-
-	/// Open closure gaps over the described rows (expected empty for a closed catalog).
-	pub fn Gaps(&self) -> Vec<super::Closure::Plan::Gap> {
-		super::Closure::Plan::Collect(&self.Describe())
-	}
-
-	/// Emits the typed Rust catalog projection (`ALL`/`COUNT`/`Rows`/`Visit`).
-	pub fn Render_Rust(&self) -> String {
-		let mut Out = String::from("// Generated by Maintain DeriveTransport::Transport::Project::TypeShape; do not edit.\n// Source: Element/Common/Configuration/Source/Surface/**/*.rs\n// Schema: land.type-shape-catalog/1\n\n");
-		let _ = writeln!(Out, "pub const SCHEMA:&str = \"land.type-shape-catalog/1\";\n");
-		let _ = writeln!(Out, "pub const COUNT:usize = {};\n", self.Count());
-		Out.push_str("pub fn Rows() -> Vec<crate::Surface::TypeShape::TypeShape> {\n\tvec![\n");
-		for Shape in &self.Rows {
-			Out.push_str("\t\tcrate::Surface::TypeShape::TypeShape {\n");
-			let _ = writeln!(Out, "\t\t\tID: \"{}\".to_string(),", Escape(&Shape.ID));
-			let _ = writeln!(Out, "\t\t\tName: \"{}\".to_string(),", Escape(&Shape.Name));
-			let _ = writeln!(Out, "\t\t\tModule: \"{}\".to_string(),", Escape(&Shape.Module));
-			let _ = writeln!(Out, "\t\t\tKind: crate::Surface::TypeShape::TypeKind::Enum::{},", Shape.Kind.As_Str());
-			Out.push_str("\t\t\tMembers: vec![\n");
-			for Member in &Shape.Members {
-				let _ = writeln!(Out, "\t\t\t\tcrate::Surface::TypeShape::TypeMember {{ Name: \"{}\".to_string(), Kind: crate::Surface::TypeShape::TypeKind::Enum::{}, Type: \"{}\".to_string(), Optional: {} }},", Escape(&Member.Name), Member.Kind.As_Str(), Escape(&Member.Type), Member.Optional);
-			}
-			Out.push_str("\t\t\t],\n");
-			let _ = writeln!(Out, "\t\t\tSource: \"{}\".to_string(),", Escape(&Shape.Source));
-			let _ = writeln!(Out, "\t\t\tProvenance: \"{}\".to_string(),", Escape(&Shape.Provenance));
-			Out.push_str("\t\t},\n");
+	fn Parse_Type_Parameter(Text:&str) -> super::TypeParameter {
+		let Trimmed = Text.trim();
+		let (Name, Default) = match Find_Top(Trimmed, '=') {
+			Some(Eq) => (Trimmed[..Eq].trim().to_string(), Trimmed[Eq + 1..].trim().to_string()),
+			None => (Trimmed.to_string(), String::new()),
+		};
+		let (Name, Constraint) = match Name.find(" extends ") {
+			Some(Index) => (Name[..Index].trim().to_string(), Name[Index + 9..].trim().to_string()),
+			None => (Name, String::new()),
+		};
+		super::TypeParameter {
+			Name,
+			Type: Type_Ref(&Constraint),
+			Optional: false,
+			Rest: false,
+			Default,
+			Constraint,
 		}
-		Out.push_str("\t]\n}\n\npub fn Visit<V: FnMut(&crate::Surface::TypeShape::TypeShape)>(Visitor: &mut V) {\n\tfor Shape in Rows() { Visitor(&Shape); }\n}\n");
-		Out
 	}
 
-	/// Emits the TypeScript catalog projection (`TYPE_SHAPE_COUNT`/rows).
-	pub fn Render_Ts(&self) -> String {
-		let mut Out = String::from("// Generated by Maintain DeriveTransport::Transport::Project::TypeShape; do not edit.\n// Schema: land.type-shape-catalog/1\n\n");
-		let _ = writeln!(Out, "export const TYPE_SHAPE_COUNT = {};\n", self.Count());
-		Out.push_str("export const TYPE_SHAPE_ROWS = [\n");
-		for Shape in &self.Rows {
-			let _ = writeln!(Out, "\t{{ id: \"{}\", name: \"{}\", module: \"{}\", kind: \"{}\", members: {} }},", Escape(&Shape.ID), Escape(&Shape.Name), Escape(&Shape.Module), Shape.Kind.As_Str(), Shape.Members.len());
+	fn Parse_Members(Text:&str) -> Vec<super::TypeMember> {
+		let mut Out = Vec::new();
+		let Normalized = Text.replace('\n', ";");
+		for Raw in Split_Top(&Normalized, ';') {
+			let Trimmed = Raw.trim();
+			if Trimmed.is_empty() { continue; }
+			let (Work, Readonly) = match Trimmed.strip_prefix("readonly ") {
+				Some(Rest) => (Rest.trim(), true),
+				None => (Trimmed, false),
+			};
+			let (Left, Type_Text) = match Find_Top(Work, ':') {
+				Some(Index) => (Work[..Index].trim(), Work[Index + 1..].trim()),
+				None => (Work, ""),
+			};
+			let Optional = Left.ends_with('?');
+			let Name = Left.trim_end_matches('?').trim().to_string();
+			let Kind = match Left.contains('(') {
+				true => super::MemberKind::Enum::Method,
+				false => super::MemberKind::Enum::Property,
+			};
+			let Optionality = match (Readonly, Optional) {
+				(true, true) => super::Optionality::Enum::ReadonlyOptional,
+				(true, false) => super::Optionality::Enum::Readonly,
+				(false, true) => super::Optionality::Enum::Optional,
+				(false, false) => super::Optionality::Enum::Required,
+			};
+			Out.push(super::TypeMember { Name, Kind, Type: Type_Ref(Type_Text), Optionality });
 		}
-		Out.push_str("] as const;\n");
 		Out
 	}
 }
 
-impl ShapeCatalog {
-	/// Projects every compatibility row onto the canonical `Notice<TypeShapeKind>` row.
-	pub fn To_Notices(&self) -> Vec<crate::Notice::TypeShape> {
-		self.Rows.iter().map(|Each| Each.To_Notice()).collect()
-	}
+
+/// Canonical `TypeShapeKind` body row: normalized declaration shape plus typed
+/// metadata, owner, provenance and weight.
+#[derive(Debug, Clone, PartialEq, Eq, Default, serde::Serialize, serde::Deserialize)]
+pub struct Struct {
+	/// Stable type-shape address.
+	pub ID:String,
+	/// Type kind label.
+	pub Kind:String,
+	/// TypeScript/contract type signature.
+	pub TypeSignature:String,
+	/// Owning plane/owner.
+	pub Owner:String,
+	/// Provenance label.
+	pub Provenance:String,
+	/// Portable weight.
+	pub Weight:u32,
+	/// Normalized declaration name.
+	pub Name:String,
+	/// Normalized declaration kind.
+	pub Declaration:DeclarationKind::Enum,
+	/// Normalized callable signature.
+	pub Signature:TypeSignature,
+	/// Normalized declared members.
+	pub Members:Vec<TypeMember>,
+	/// Normalized declared type parameters.
+	pub TypeParameters:Vec<TypeParameter>,
+	/// Owning namespace (empty for top-level declarations).
+	pub Namespace:String,
+	/// Whether the declaration is generic.
+	pub Generic:bool,
+	/// Whether the declaration is an event (`Event<T>`).
+	pub Event:bool,
+	/// Overloads when the declaration has multiple signatures.
+	pub Overloads:Vec<Overload>,
+	/// Upstream/self-description source path.
+	pub Source:String,
 }
 
-fn Escape(Text:&str) -> String {
-	Text.replace('\\', "\\\\").replace('"', "\\\"").replace('\n', "\\n")
+/// Canonical TypeShape body row alias.
+pub type Row = Struct;
+
+/// Canonical Notice row alias: `TypeShape = Notice<TypeShapeKind>`.
+pub type TypeShape = crate::Notice::TypeShape;
+
+
+/// Extension trait resolving the normalized type kind of one TypeShape row.
+pub trait TypeShapeKindOf {
+	/// The normalized type kind of this declaration; multiple overloads normalize to `Overload`.
+	fn Kind(&self) -> TypeKind::Enum;
 }
 
-#[cfg(test)]
-mod Test {
-	use super::{CoreType, ShapeCatalog, TypeKind, TypeMember, TypeShape};
-
-	fn Shape(Module:&str, Name:&str, Kind:TypeKind::Enum, Members:Vec<TypeMember>) -> TypeShape {
-		TypeShape {
-			ID:format!("TypeShape:{Module}.{Name}"),
-			Name:Name.to_string(),
-			Module:Module.to_string(),
-			Kind,
-			Members,
-			Source:format!("Element/Common/Configuration/Source/Surface/{Module}.rs"),
-			Provenance:"Maintain.DeriveTransport.Project.TypeShape@1".to_string(),
+impl TypeShapeKindOf for crate::Notice::TypeShape {
+	fn Kind(&self) -> TypeKind::Enum {
+		match self.Body.Overloads.len() > 1 || self.Body.Signature.Overloads.len() > 1 {
+			true => TypeKind::Enum::Overload,
+			false => self.Body.Declaration.Type_Kind(),
 		}
 	}
-
-	fn Full() -> ShapeCatalog {
-		let mut Rows:Vec<TypeShape> = Vec::new();
-
-		for Core in CoreType::Enum::ALL {
-			Rows.push(Shape("Surface::Self", Core.Symbols()[0], TypeKind::Enum::Struct, vec![TypeMember { Name:"Field".to_string(), Kind:TypeKind::Enum::Field, Type:"String".to_string(), Optional:false }]));
-		}
-
-		ShapeCatalog::New(Rows)
-	}
-
-	#[test]
-	fn CatalogValidatesDescribesMeasuresAndCloses() {
-		let Catalog = Full();
-
-		assert_eq!(Catalog.Count(), CoreType::Enum::ALL.len());
-
-		assert!(Catalog.Validate().is_ok());
-
-		assert!(Catalog.Coverage().is_ok());
-
-		let Rows = Catalog.Describe();
-
-		assert_eq!(Rows.len(), Catalog.Count());
-
-		assert!(super::super::Validate::Rows(&Rows).is_ok());
-
-		assert!(super::super::Closure::Conform::Rows(&Rows).is_ok());
-
-		assert!(Catalog.Gaps().is_empty());
-
-		assert_eq!(Catalog.Measure().Support_Score, 100.0);
-
-		assert!(Catalog.Render_Rust().contains("pub const COUNT:usize"));
-
-		assert!(Catalog.Render_Ts().contains("export const TYPE_SHAPE_COUNT"));
-
-		let Instances = Catalog.To_Schema_Instances();
-
-		assert_eq!(Instances.len(), Catalog.Count());
-
-		assert!(super::super::Schema::Contract::Validate(&Instances[0]).is_ok());
-	}
-
-	#[test]
-	fn NegativeControlMissingCoreShapeFailsCoverage() {
-		let mut Catalog = Full();
-
-		Catalog.Rows.retain(|Each| Each.Name != "Surface");
-
-		assert!(Catalog.Coverage().is_err());
-	}
-
-	#[test]
-	fn NegativeControlDuplicateShapeIdFailsValidation() {
-		let mut Catalog = Full();
-
-		let Duplicate = Catalog.Rows[0].clone();
-
-		Catalog.Rows.push(Duplicate);
-
-		assert!(Catalog.Validate().is_err());
-	}
-
-	#[test]
-	fn NegativeControlMisTypedMemberFailsValidation() {
-		let mut Catalog = Full();
-
-		Catalog.Rows[0].Kind = TypeKind::Enum::Enum;
-
-		Catalog.Rows[0].Members[0].Kind = TypeKind::Enum::Field;
-
-		assert!(Catalog.Validate().is_err());
-	}
-
-	#[test]
-	fn NegativeControlOpenGapGetsClosurePlan() {
-		let Catalog = ShapeCatalog::New(vec![Shape("Surface::Self", "Surface", TypeKind::Enum::Struct, vec![TypeMember { Name:"Field".to_string(), Kind:TypeKind::Enum::Field, Type:"String".to_string(), Optional:false }])]);
-
-		let mut Rows = Catalog.Describe();
-
-		Rows[0].Implementation = super::super::State::Implementation::Enum::Missing;
-
-		Rows[0].State = super::super::State::Lifecycle::Enum::Described;
-
-		let Gaps = super::super::Closure::Plan::Collect(&Rows);
-
-		assert_eq!(Gaps.len(), 1);
-
-		assert!(!Gaps[0].Steps.is_empty());
-	}
 }
 
-use std::fmt::Write;
+pub mod Description;
+pub mod Fact;
+
+pub use Description::{CoreType, DescriptionCatalog, ShapeDescription, ShapeDescriptionKind, ShapeDescriptionMember};
+pub use Fact::{
+	BuildProfileShapeFact, CommandFact, CompatibilityOverlay, ContextKeyFact, ContributionFact,
+	DeclarationFact, DerivationFact, Diff, EffectFact, EventFact, Extract, HandleFact, Map,
+	ObjectFact, Overlay, ProtocolMethodFact, ProtocolShapeFact, ProviderFact, ShapeCategory,
+	ShapeDiff, ShapeFact, ShapeFactCatalog, ShapeMapping, StateFact, VersionShapeFact, WireFact,
+};

@@ -5,7 +5,7 @@
  */
 
 /** Result shape discriminated by `type`; callers narrow on `error.type`. */
-type Type<
+type TypeTagged<
 	E extends string,
 	R extends Record<string, unknown> = Record<string, unknown>,
 > = {
@@ -14,4 +14,4 @@ type Type<
 	readonly cause?: unknown;
 } & R;
 
-export type { Type as default };
+export type { TypeTagged as default };

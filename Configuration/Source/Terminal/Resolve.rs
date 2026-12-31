@@ -93,7 +93,7 @@ pub fn StringArrayOf(Value:Option<&Value>) -> Vec<String> {
 pub fn ResolveNamedShell(
 	Probe:&dyn Probe,
 
-	Platform:super::Platform::Enum,
+	Platform:super::Platform::TerminalPlatformEnumType,
 
 	Name:&str,
 ) -> Option<String> {
@@ -110,13 +110,13 @@ pub fn ResolveNamedShell(
 			}
 		}
 
-		if Row.GitBashProbe && Platform == super::Platform::Enum::Windows {
+		if Row.GitBashProbe && Platform == super::Platform::TerminalPlatformEnumType::Windows {
 			if let Some(Found) = Probe.GitBashPath() {
 				return Some(Found);
 			}
 		}
 
-		let Candidates:&[&str] = if Platform == super::Platform::Enum::Windows
+		let Candidates:&[&str] = if Platform == super::Platform::TerminalPlatformEnumType::Windows
 			&& !Row.WindowsExecutables.is_empty()
 		{
 			Row.WindowsExecutables
@@ -175,7 +175,7 @@ pub fn ProfileEntry(Profiles:Option<&Value>, Name:&str) -> Option<Resolved> {
 pub fn PlatformDefaultProfile(
 	Probe:&dyn Probe,
 
-	Platform:super::Platform::Enum,
+	Platform:super::Platform::TerminalPlatformEnumType,
 ) -> Option<Resolved> {
 	for Each in super::Table::DefaultStepsFor(Platform) {
 		match Each.Kind {
@@ -225,7 +225,7 @@ pub fn PlatformDefaultProfile(
 		}
 	}
 
-	if Platform == super::Platform::Enum::Windows {
+	if Platform == super::Platform::TerminalPlatformEnumType::Windows {
 		if let Some(Fallback) = super::Table::FallbackFor(Platform) {
 			return Some(Resolved {
 				Args:Vec::new(),
@@ -245,7 +245,7 @@ pub fn PlatformDefaultProfile(
 pub fn ResolveDefaultProfile(
 	Probe:&dyn Probe,
 
-	Platform:super::Platform::Enum,
+	Platform:super::Platform::TerminalPlatformEnumType,
 
 	LegacyShell:Option<&str>,
 

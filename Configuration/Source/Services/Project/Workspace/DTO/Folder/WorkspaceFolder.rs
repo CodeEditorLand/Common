@@ -3,7 +3,7 @@
 /// One workspace folder in typed form.
 #[derive(Serialize, Deserialize, Debug, Clone, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct FolderWorkspaceFolder {
 	/// The folder's URI.
 	#[serde(rename = "uri", alias = "uRI", with = "URLSerializationHelper")]
 	pub URI:Url,

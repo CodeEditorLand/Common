@@ -19,7 +19,7 @@
 /// One selectable filter in a file dialog's "files of type" dropdown.
 #[derive(Serialize, Deserialize, Debug, Clone, Default)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct DTOFileFilter {
 	/// The human-readable name of the filter (e.g., "Image Files").
 	pub Name:String,
 

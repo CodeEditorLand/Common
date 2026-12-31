@@ -4,7 +4,7 @@
 /// the closed enum cannot name.
 #[test]
 fn Fn() {
-	let LinkToFile = Struct::New(File | SymbolicLink);
+	let LinkToFile = BitsRecordRow::New(File | SymbolicLink);
 
 	assert!(LinkToFile.IsAdmissible());
 
@@ -14,7 +14,7 @@ fn Fn() {
 
 	assert_eq!(LinkToFile.ToEnum(), None);
 
-	let LinkToDirectory = Struct::New(Directory | SymbolicLink);
+	let LinkToDirectory = BitsRecordRow::New(Directory | SymbolicLink);
 
 	assert!(LinkToDirectory.IsAdmissible());
 
@@ -28,6 +28,6 @@ fn Fn() {
 use super::super::{
 	Directory::Const as Directory,
 	File::Const as File,
-	Struct,
+	BitsRecordRow,
 	SymbolicLink::Const as SymbolicLink,
 };

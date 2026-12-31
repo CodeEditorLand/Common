@@ -13,7 +13,7 @@
 /// Marker severity levels aligned with VS Code.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 #[repr(u32)]
-pub enum Enum {
+pub enum DTOMarkerSeverity {
 	/// Something not allowed by the rules of a language
 	Error = 8,
 

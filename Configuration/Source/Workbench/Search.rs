@@ -25,7 +25,7 @@
 /// An abstract service contract for an environment component that can perform
 /// text searches across the workspace.
 #[async_trait]
-pub trait Trait: Environment::Trait + Send + Sync {
+pub trait WorkbenchSearch: Environment::RuntimeEnvironment + Send + Sync {
 	/// Performs a text search across all workspace folders.
 	///
 	/// # Parameters
@@ -42,7 +42,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		QueryValue:Value,
 
 		OptionsValue:Value,
-	) -> Result<Value, Common::Enum>;
+	) -> Result<Value, Common::ErrorCommon>;
 }
 
 use async_trait::async_trait;

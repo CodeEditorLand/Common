@@ -5,8 +5,8 @@
 /// `Transport::Config` is the one place the numbers are declared; this type is
 /// the retry strategy's view of them. The defaults above remain the standalone
 /// fallback, so a caller that has no `Config` still gets a usable policy.
-impl From<&crate::Transport::Config::Struct> for Struct {
-	fn from(Config:&crate::Transport::Config::Struct) -> Self {
+impl From<&crate::Transport::Config::MessageConfiguration> for RetryConfigurationRow {
+	fn from(Config:&crate::Transport::Config::MessageConfiguration) -> Self {
 		Self {
 			BaseDelay:Config.RetryBaseDelay,
 
@@ -21,4 +21,4 @@ impl From<&crate::Transport::Config::Struct> for Struct {
 
 use std::time::Duration;
 
-use super::Struct;
+use super::RetryConfigurationRow;

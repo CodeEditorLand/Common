@@ -3,7 +3,7 @@
 /// The base shape of a breakpoint.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct BreakpointBreakpoint {
 	/// The breakpoint's identifier.
 	#[serde(rename = "id", alias = "iD")]
 	pub ID:String,

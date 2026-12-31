@@ -14,33 +14,42 @@ fn Fn() {
 
 	let mut Second = BaseChannel();
 
-	Second.ID = ChannelID::New("configurationTwo");
+	Second.Body.ID = ChannelID::New("configurationTwo");
 
-	Second.NumericID = 1002;
+
+	Second.NoticeID = Second.Body.ID.AsStr().to_string();
+
+	Second.Body.NumericID = 1002;
 
 	assert!(Validate::Channels(&[First.clone(), Second.clone()]).is_ok());
 
 	let mut DuplicateID = First.clone();
 
-	DuplicateID.NumericID = 2002;
+	DuplicateID.Body.NumericID = 2002;
 
 	assert!(Validate::Channels(&[First.clone(), DuplicateID]).is_err());
 
 	let mut DuplicateNumeric = First.clone();
 
-	DuplicateNumeric.ID = ChannelID::New("configurationTwo");
+	DuplicateNumeric.Body.ID = ChannelID::New("configurationTwo");
+
+
+	DuplicateNumeric.NoticeID = DuplicateNumeric.Body.ID.AsStr().to_string();
 
 	assert!(Validate::Channels(&[First.clone(), DuplicateNumeric]).is_err());
 
 	let mut ZeroOne = First.clone();
 
-	ZeroOne.NumericID = 0;
+	ZeroOne.Body.NumericID = 0;
 
 	let mut ZeroTwo = First.clone();
 
-	ZeroTwo.ID = ChannelID::New("configurationTwo");
+	ZeroTwo.Body.ID = ChannelID::New("configurationTwo");
 
-	ZeroTwo.NumericID = 0;
+
+	ZeroTwo.NoticeID = ZeroTwo.Body.ID.AsStr().to_string();
+
+	ZeroTwo.Body.NumericID = 0;
 
 	assert!(Validate::Channels(&[ZeroOne, ZeroTwo]).is_ok());
 }

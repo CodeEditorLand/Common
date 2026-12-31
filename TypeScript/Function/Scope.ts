@@ -10,7 +10,7 @@
  * - `SetDeadline(AfterMs)` sets a monotonic deadline measured on the injected `Clock.Uptime()` (wall-clock jumps never move it) and schedules one timer through `ScheduleTimeout` on that clock. Children inherit the tightest deadline of their ancestors; `Remaining()` reports the time left and `Check()`/`IsCancelled()`/`Reason()` expire an elapsed deadline by cancelling the owning node with `"Deadline"` and propagating to its subtree.
  * - `Defer(Cleanup)` registers a cleanup and returns a `CleanupGuard`: the cleanup runs once, in LIFO order, when the scope is cancelled or disposed; `CleanupGuard.Run()` runs it now; `Disarm()` drops it without running; a guard registered on an already-cancelled scope runs immediately. A guard dropped by garbage collection does not run (JavaScript has no deterministic drop); call `Run`, `Disarm`, `Cancel` or `Dispose`.
  * - `Wait()` resolves with the typed reason; `Cancelled()` resolves when cancelled; `Signal` is an `AbortSignal` aborted with the same reason for existing `AbortSignal` consumers.
- * - `Snapshot()` reports `Cancelled`, `Reason`, `Remaining`, `Children`, `Cleanups` and `Depth`.
+ * - `Snapshot()` returns `Container<CancellationSnapshotKind>` whose `Body` reports `Cancelled`, `Reason`, `Remaining`, `Children`, `Cleanups` and `Depth`.
  *
  * ## Limits
  *
@@ -26,6 +26,10 @@ import {
 	type Clock,
 	type Timer,
 } from "./Clock.js";
+
+import { CreateContainer } from "./Container.js";
+
+import type { Container, Kind, NoFacets } from "../Interface/Container.js";
 
 /** Why a scope was cancelled; mirrors Rust `Hosted::Time::Cancel_Reason`. */
 export type CancellationReason =
@@ -49,8 +53,8 @@ export interface CleanupGuard {
 	IsArmed(): boolean;
 }
 
-/** Immutable observation snapshot of one scope node. */
-export interface CancellationSnapshot {
+/** Typed body of one immutable scope observation snapshot Container row. */
+export interface CancellationSnapshotBody {
 	/** Whether the node is cancelled (including deadline expiry). */
 	readonly Cancelled: boolean;
 
@@ -69,6 +73,16 @@ export interface CancellationSnapshot {
 	/** Depth in the tree (root is zero). */
 	readonly Depth: number;
 }
+
+/** Kind schema of one scope observation snapshot Container row. */
+export interface CancellationSnapshotKind extends Kind {
+	readonly Body: CancellationSnapshotBody;
+	readonly Name: "CancellationSnapshot";
+	readonly Facets: NoFacets;
+}
+
+/** Immutable observation snapshot of one scope node as a Container row. */
+export type CancellationSnapshot = Container<CancellationSnapshotKind>;
 
 /** One node of the typed cancellation/disposal tree. */
 export interface CancellationScope {
@@ -491,19 +505,24 @@ const BuildHandle = (Node: Node): CancellationScope => {
 		Snapshot(): CancellationSnapshot {
 			const Reason = Check(Node);
 
-			return {
-				Cancelled: Reason !== undefined,
+			const DepthValue = Depth(Node);
 
-				Children: Node.Children.size,
+			return CreateContainer<CancellationSnapshotKind>(
+				`CancellationSnapshot:${DepthValue}`,
+				{
+					Cancelled: Reason !== undefined,
 
-				Cleanups: Node.State.Cleanups.length,
+					Children: Node.Children.size,
 
-				Depth: Depth(Node),
+					Cleanups: Node.State.Cleanups.length,
 
-				Reason,
+					Depth: DepthValue,
 
-				Remaining: Remaining(Node),
-			};
+					Reason,
+
+					Remaining: Remaining(Node),
+				},
+			);
 		},
 	};
 

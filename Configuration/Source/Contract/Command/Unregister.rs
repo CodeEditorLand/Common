@@ -24,8 +24,8 @@ pub fn Fn(
 	SideCarIdentifier:String,
 
 	CommandIdentifier:String,
-) -> Action::Struct<Arc<dyn Executor::Trait>, Common::Enum, ()> {
-	Action::Struct::New(Arc::new(move |Capability:Arc<dyn Executor::Trait>| {
+) -> Action::EffectActionRow<Arc<dyn Executor::CommandExecutor>, Common::ErrorCommon, ()> {
+	Action::EffectActionRow::New(Arc::new(move |Capability:Arc<dyn Executor::CommandExecutor>| {
 		let SideCarIdentifierClone = SideCarIdentifier.clone();
 
 		let CommandIdentifierClone = CommandIdentifier.clone();

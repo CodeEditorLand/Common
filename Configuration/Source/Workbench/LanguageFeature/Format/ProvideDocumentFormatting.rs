@@ -19,12 +19,12 @@ pub fn Fn(
 	DocumentURI:Url,
 
 	OptionsDTO:Value,
-) -> Action::Struct<
-	Arc<dyn Registry::Trait>,
-	Common::Enum,
-	Option<Vec<TextEdit::Struct>>,
+) -> Action::EffectActionRow<
+	Arc<dyn Registry::ContractRegistryTrait>,
+	Common::ErrorCommon,
+	Option<Vec<TextEdit::DTOTextEdit>>,
 > {
-	Action::Struct::New(Arc::new(move |Registry:Arc<dyn Registry::Trait>| {
+	Action::EffectActionRow::New(Arc::new(move |Registry:Arc<dyn Registry::ContractRegistryTrait>| {
 		let DocumentURIClone = DocumentURI.clone();
 
 		let OptionsDTOClone = OptionsDTO.clone();

@@ -1,6 +1,6 @@
 //! # Transport::Strategy::Metrics::SuccessRate: Struct method
 
-impl Struct {
+impl StrategyMetricsRow {
 	/// Computes the success rate as a percentage (0-100).
 	pub fn SuccessRate(&self) -> Option<f64> {
 		let Total = self.RequestsTotal;
@@ -14,4 +14,4 @@ impl Struct {
 }
 
 use crate::Transport::Strategy::Breaker;
-use super::super::Struct;
+use super::super::StrategyMetricsRow;

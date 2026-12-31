@@ -1,7 +1,7 @@
 //! # Surface::Identity::Classify::Check: validate a surface id and return its family
 
 /// Validates `Surface` against the grammar and returns its family.
-pub fn Fn(Surface:&str) -> Result<super::super::Kind::Enum, String> {
+pub fn Fn(Surface:&str) -> Result<super::super::Kind::IdentityKindEnum, String> {
 	if Surface.is_empty() {
 		return Err("surface id is empty".to_string());
 	}
@@ -18,14 +18,14 @@ pub fn Fn(Surface:&str) -> Result<super::super::Kind::Enum, String> {
 			));
 		}
 
-		return Ok(super::super::Kind::Enum::VSCodeAPI);
+		return Ok(super::super::Kind::IdentityKindEnum::VSCodeAPI);
 	}
 
 	if let Some(Rest) = Surface.strip_prefix("ExtHostRPC/") {
 		return super::super::Validate::Check_RPC::Fn(
 			Surface,
 			Rest,
-			super::super::Kind::Enum::ExtHostRPC,
+			super::super::Kind::IdentityKindEnum::ExtHostRPC,
 		);
 	}
 
@@ -33,7 +33,7 @@ pub fn Fn(Surface:&str) -> Result<super::super::Kind::Enum, String> {
 		return super::super::Validate::Check_RPC::Fn(
 			Surface,
 			Rest,
-			super::super::Kind::Enum::MainThreadRPC,
+			super::super::Kind::IdentityKindEnum::MainThreadRPC,
 		);
 	}
 
@@ -44,7 +44,7 @@ pub fn Fn(Surface:&str) -> Result<super::super::Kind::Enum, String> {
 			));
 		}
 
-		return Ok(super::super::Kind::Enum::Node);
+		return Ok(super::super::Kind::IdentityKindEnum::Node);
 	}
 
 	if let Some(Rest) = Surface.strip_prefix("VSCode/") {
@@ -57,5 +57,5 @@ pub fn Fn(Surface:&str) -> Result<super::super::Kind::Enum, String> {
 		));
 	}
 
-	Ok(super::super::Kind::Enum::Other)
+	Ok(super::super::Kind::IdentityKindEnum::Other)
 }

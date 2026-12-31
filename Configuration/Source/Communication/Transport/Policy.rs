@@ -2,12 +2,12 @@
 //!
 //! ## Contract
 //!
-//! - `Carrier`: the closed transport set `gRPC`, `WebSocket`, `MessagePort`,
+//! - `TransportCarrier`: the closed transport set `gRPC`, `WebSocket`, `MessagePort`,
 //!   `TauriIPC`, `Stdio` and `IPC`.
-//! - `CarrierPolicy`: one row per carrier naming its framing, envelope kind,
+//! - `TransportCarrierPolicy`: one row per carrier naming its framing, envelope kind,
 //!   correlation strategy, cancellation strategy, error shape, backpressure
 //!   mode and capacity, and coalescing mode.
-//! - `EnvelopeField`: one row per `(Carrier, FieldRole)` naming the wire field
+//! - `EnvelopeField`: one row per `(TransportCarrier, FieldRole)` naming the wire field
 //!   and its type; `MessagePort` and `Stdio` carry upstream opaque bytes and
 //!   declare no Land envelope fields.
 //! - `CoalescingPolicy`: one row per coalescable renderer channel naming the
@@ -33,7 +33,7 @@
 //!   sorted index and maps the policy rows from it. The Rust carrier,
 //!   envelope-field and coalescing tables use packed `u16`/`u32` columns, one
 //!   shared `STRINGS` pool over the envelope field/type and coalescing channel
-//!   names, `Text` and const `Build_Carriers` / `Build_Envelope_Fields` /
+//!   names, `Text` and const `Build_TransportCarriers` / `Build_Envelope_Fields` /
 //!   `Build_Coalescing` builders; the TypeScript
 //!   carrier, envelope-field and coalescing tables emit positional column
 //!   tuples and map them to the exported row arrays; `ResolveField` and
@@ -64,7 +64,7 @@ pub const Owner:&str = "Common::Transport::Policy";
 
 /// One transport carrier.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
-pub enum Carrier {
+pub enum TransportCarrier {
 	/// Native or web gRPC through the Vine envelope protocol.
 	gRPC,
 
@@ -84,31 +84,31 @@ pub enum Carrier {
 	IPC,
 }
 
-impl Carrier {
+impl TransportCarrier {
 	/// Every carrier in table order.
-	pub const All:&'static [Carrier] = &[
-		Carrier::gRPC,
-		Carrier::WebSocket,
-		Carrier::MessagePort,
-		Carrier::TauriIPC,
-		Carrier::Stdio,
-		Carrier::IPC,
+	pub const All:&'static [TransportCarrier] = &[
+		TransportCarrier::gRPC,
+		TransportCarrier::WebSocket,
+		TransportCarrier::MessagePort,
+		TransportCarrier::TauriIPC,
+		TransportCarrier::Stdio,
+		TransportCarrier::IPC,
 	];
 
 	/// Canonical carrier spelling.
 	pub const fn As_Str(self) -> &'static str {
 		match self {
-			Carrier::gRPC => "gRPC",
+			TransportCarrier::gRPC => "gRPC",
 
-			Carrier::WebSocket => "WebSocket",
+			TransportCarrier::WebSocket => "WebSocket",
 
-			Carrier::MessagePort => "MessagePort",
+			TransportCarrier::MessagePort => "MessagePort",
 
-			Carrier::TauriIPC => "TauriIPC",
+			TransportCarrier::TauriIPC => "TauriIPC",
 
-			Carrier::Stdio => "stdio",
+			TransportCarrier::Stdio => "stdio",
 
-			Carrier::IPC => "IPC",
+			TransportCarrier::IPC => "IPC",
 		}
 	}
 }
@@ -550,9 +550,9 @@ impl FieldRole {
 
 /// One carrier's policy row.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub struct CarrierPolicy {
+pub struct TransportCarrierPolicy {
 	/// The carrier.
-	pub Carrier:Carrier,
+	pub TransportCarrier:TransportCarrier,
 
 	/// How the carrier frames messages.
 	pub Framing:Framing,
@@ -579,10 +579,10 @@ pub struct CarrierPolicy {
 	pub Coalescing:Coalescing,
 }
 
-/// Every carrier policy row in `Carrier::All` order.
-pub const CARRIER_POLICIES:&[CarrierPolicy] = &[
-	CarrierPolicy {
-		Carrier:Carrier::gRPC,
+/// Every carrier policy row in `TransportCarrier::All` order.
+pub const TRANSPORT_CARRIER_POLICIES:&[TransportCarrierPolicy] = &[
+	TransportCarrierPolicy {
+		TransportCarrier:TransportCarrier::gRPC,
 
 		Framing:Framing::gRPCLengthPrefixed,
 
@@ -600,8 +600,8 @@ pub const CARRIER_POLICIES:&[CarrierPolicy] = &[
 
 		Coalescing:Coalescing::Bounded,
 	},
-	CarrierPolicy {
-		Carrier:Carrier::WebSocket,
+	TransportCarrierPolicy {
+		TransportCarrier:TransportCarrier::WebSocket,
 
 		Framing:Framing::StructuredMessage,
 
@@ -619,8 +619,8 @@ pub const CARRIER_POLICIES:&[CarrierPolicy] = &[
 
 		Coalescing:Coalescing::None,
 	},
-	CarrierPolicy {
-		Carrier:Carrier::MessagePort,
+	TransportCarrierPolicy {
+		TransportCarrier:TransportCarrier::MessagePort,
 
 		Framing:Framing::StructuredMessage,
 
@@ -638,8 +638,8 @@ pub const CARRIER_POLICIES:&[CarrierPolicy] = &[
 
 		Coalescing:Coalescing::None,
 	},
-	CarrierPolicy {
-		Carrier:Carrier::TauriIPC,
+	TransportCarrierPolicy {
+		TransportCarrier:TransportCarrier::TauriIPC,
 
 		Framing:Framing::StructuredMessage,
 
@@ -657,8 +657,8 @@ pub const CARRIER_POLICIES:&[CarrierPolicy] = &[
 
 		Coalescing:Coalescing::None,
 	},
-	CarrierPolicy {
-		Carrier:Carrier::Stdio,
+	TransportCarrierPolicy {
+		TransportCarrier:TransportCarrier::Stdio,
 
 		Framing:Framing::LengthPrefixed,
 
@@ -676,8 +676,8 @@ pub const CARRIER_POLICIES:&[CarrierPolicy] = &[
 
 		Coalescing:Coalescing::None,
 	},
-	CarrierPolicy {
-		Carrier:Carrier::IPC,
+	TransportCarrierPolicy {
+		TransportCarrier:TransportCarrier::IPC,
 
 		Framing:Framing::LengthPrefixed,
 
@@ -701,7 +701,7 @@ pub const CARRIER_POLICIES:&[CarrierPolicy] = &[
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct EnvelopeField {
 	/// The carrier whose envelope declares the field.
-	pub Carrier:Carrier,
+	pub TransportCarrier:TransportCarrier,
 
 	/// The semantic role of the field.
 	pub Role:FieldRole,
@@ -719,7 +719,7 @@ pub struct EnvelopeField {
 /// Every envelope field row in carrier then role order.
 pub const ENVELOPE_FIELDS:&[EnvelopeField] = &[
 	EnvelopeField {
-		Carrier:Carrier::gRPC,
+		TransportCarrier:TransportCarrier::gRPC,
 
 		Role:FieldRole::Request,
 
@@ -730,7 +730,7 @@ pub const ENVELOPE_FIELDS:&[EnvelopeField] = &[
 		Optional:true,
 	},
 	EnvelopeField {
-		Carrier:Carrier::gRPC,
+		TransportCarrier:TransportCarrier::gRPC,
 
 		Role:FieldRole::Response,
 
@@ -741,7 +741,7 @@ pub const ENVELOPE_FIELDS:&[EnvelopeField] = &[
 		Optional:true,
 	},
 	EnvelopeField {
-		Carrier:Carrier::gRPC,
+		TransportCarrier:TransportCarrier::gRPC,
 
 		Role:FieldRole::Notification,
 
@@ -752,7 +752,7 @@ pub const ENVELOPE_FIELDS:&[EnvelopeField] = &[
 		Optional:true,
 	},
 	EnvelopeField {
-		Carrier:Carrier::gRPC,
+		TransportCarrier:TransportCarrier::gRPC,
 
 		Role:FieldRole::Cancel,
 
@@ -763,7 +763,7 @@ pub const ENVELOPE_FIELDS:&[EnvelopeField] = &[
 		Optional:true,
 	},
 	EnvelopeField {
-		Carrier:Carrier::gRPC,
+		TransportCarrier:TransportCarrier::gRPC,
 
 		Role:FieldRole::ChannelID,
 
@@ -774,7 +774,7 @@ pub const ENVELOPE_FIELDS:&[EnvelopeField] = &[
 		Optional:true,
 	},
 	EnvelopeField {
-		Carrier:Carrier::gRPC,
+		TransportCarrier:TransportCarrier::gRPC,
 
 		Role:FieldRole::RequestIdentifier,
 
@@ -785,7 +785,7 @@ pub const ENVELOPE_FIELDS:&[EnvelopeField] = &[
 		Optional:false,
 	},
 	EnvelopeField {
-		Carrier:Carrier::gRPC,
+		TransportCarrier:TransportCarrier::gRPC,
 
 		Role:FieldRole::Method,
 
@@ -796,7 +796,7 @@ pub const ENVELOPE_FIELDS:&[EnvelopeField] = &[
 		Optional:false,
 	},
 	EnvelopeField {
-		Carrier:Carrier::gRPC,
+		TransportCarrier:TransportCarrier::gRPC,
 
 		Role:FieldRole::Parameter,
 
@@ -807,7 +807,7 @@ pub const ENVELOPE_FIELDS:&[EnvelopeField] = &[
 		Optional:false,
 	},
 	EnvelopeField {
-		Carrier:Carrier::gRPC,
+		TransportCarrier:TransportCarrier::gRPC,
 
 		Role:FieldRole::Result,
 
@@ -818,7 +818,7 @@ pub const ENVELOPE_FIELDS:&[EnvelopeField] = &[
 		Optional:false,
 	},
 	EnvelopeField {
-		Carrier:Carrier::gRPC,
+		TransportCarrier:TransportCarrier::gRPC,
 
 		Role:FieldRole::Error,
 
@@ -829,7 +829,7 @@ pub const ENVELOPE_FIELDS:&[EnvelopeField] = &[
 		Optional:true,
 	},
 	EnvelopeField {
-		Carrier:Carrier::gRPC,
+		TransportCarrier:TransportCarrier::gRPC,
 
 		Role:FieldRole::Code,
 
@@ -840,7 +840,7 @@ pub const ENVELOPE_FIELDS:&[EnvelopeField] = &[
 		Optional:false,
 	},
 	EnvelopeField {
-		Carrier:Carrier::gRPC,
+		TransportCarrier:TransportCarrier::gRPC,
 
 		Role:FieldRole::Message,
 
@@ -851,7 +851,7 @@ pub const ENVELOPE_FIELDS:&[EnvelopeField] = &[
 		Optional:false,
 	},
 	EnvelopeField {
-		Carrier:Carrier::gRPC,
+		TransportCarrier:TransportCarrier::gRPC,
 
 		Role:FieldRole::Data,
 
@@ -862,7 +862,7 @@ pub const ENVELOPE_FIELDS:&[EnvelopeField] = &[
 		Optional:false,
 	},
 	EnvelopeField {
-		Carrier:Carrier::gRPC,
+		TransportCarrier:TransportCarrier::gRPC,
 
 		Role:FieldRole::RequestIdentifierToCancel,
 
@@ -873,7 +873,7 @@ pub const ENVELOPE_FIELDS:&[EnvelopeField] = &[
 		Optional:false,
 	},
 	EnvelopeField {
-		Carrier:Carrier::WebSocket,
+		TransportCarrier:TransportCarrier::WebSocket,
 
 		Role:FieldRole::Correlation,
 
@@ -884,7 +884,7 @@ pub const ENVELOPE_FIELDS:&[EnvelopeField] = &[
 		Optional:false,
 	},
 	EnvelopeField {
-		Carrier:Carrier::WebSocket,
+		TransportCarrier:TransportCarrier::WebSocket,
 
 		Role:FieldRole::Method,
 
@@ -895,7 +895,7 @@ pub const ENVELOPE_FIELDS:&[EnvelopeField] = &[
 		Optional:false,
 	},
 	EnvelopeField {
-		Carrier:Carrier::WebSocket,
+		TransportCarrier:TransportCarrier::WebSocket,
 
 		Role:FieldRole::Parameters,
 
@@ -906,7 +906,7 @@ pub const ENVELOPE_FIELDS:&[EnvelopeField] = &[
 		Optional:false,
 	},
 	EnvelopeField {
-		Carrier:Carrier::WebSocket,
+		TransportCarrier:TransportCarrier::WebSocket,
 
 		Role:FieldRole::Result,
 
@@ -917,7 +917,7 @@ pub const ENVELOPE_FIELDS:&[EnvelopeField] = &[
 		Optional:true,
 	},
 	EnvelopeField {
-		Carrier:Carrier::WebSocket,
+		TransportCarrier:TransportCarrier::WebSocket,
 
 		Role:FieldRole::Error,
 
@@ -928,7 +928,7 @@ pub const ENVELOPE_FIELDS:&[EnvelopeField] = &[
 		Optional:true,
 	},
 	EnvelopeField {
-		Carrier:Carrier::TauriIPC,
+		TransportCarrier:TransportCarrier::TauriIPC,
 
 		Role:FieldRole::Correlation,
 
@@ -939,7 +939,7 @@ pub const ENVELOPE_FIELDS:&[EnvelopeField] = &[
 		Optional:false,
 	},
 	EnvelopeField {
-		Carrier:Carrier::TauriIPC,
+		TransportCarrier:TransportCarrier::TauriIPC,
 
 		Role:FieldRole::Method,
 
@@ -950,7 +950,7 @@ pub const ENVELOPE_FIELDS:&[EnvelopeField] = &[
 		Optional:false,
 	},
 	EnvelopeField {
-		Carrier:Carrier::TauriIPC,
+		TransportCarrier:TransportCarrier::TauriIPC,
 
 		Role:FieldRole::Parameters,
 
@@ -961,7 +961,7 @@ pub const ENVELOPE_FIELDS:&[EnvelopeField] = &[
 		Optional:false,
 	},
 	EnvelopeField {
-		Carrier:Carrier::TauriIPC,
+		TransportCarrier:TransportCarrier::TauriIPC,
 
 		Role:FieldRole::Origin,
 
@@ -972,7 +972,7 @@ pub const ENVELOPE_FIELDS:&[EnvelopeField] = &[
 		Optional:true,
 	},
 	EnvelopeField {
-		Carrier:Carrier::TauriIPC,
+		TransportCarrier:TransportCarrier::TauriIPC,
 
 		Role:FieldRole::Channel,
 
@@ -983,7 +983,7 @@ pub const ENVELOPE_FIELDS:&[EnvelopeField] = &[
 		Optional:false,
 	},
 	EnvelopeField {
-		Carrier:Carrier::TauriIPC,
+		TransportCarrier:TransportCarrier::TauriIPC,
 
 		Role:FieldRole::Kind,
 
@@ -994,7 +994,7 @@ pub const ENVELOPE_FIELDS:&[EnvelopeField] = &[
 		Optional:false,
 	},
 	EnvelopeField {
-		Carrier:Carrier::TauriIPC,
+		TransportCarrier:TransportCarrier::TauriIPC,
 
 		Role:FieldRole::Type,
 
@@ -1005,7 +1005,7 @@ pub const ENVELOPE_FIELDS:&[EnvelopeField] = &[
 		Optional:false,
 	},
 	EnvelopeField {
-		Carrier:Carrier::TauriIPC,
+		TransportCarrier:TransportCarrier::TauriIPC,
 
 		Role:FieldRole::CancelCorrelation,
 
@@ -1016,7 +1016,7 @@ pub const ENVELOPE_FIELDS:&[EnvelopeField] = &[
 		Optional:false,
 	},
 	EnvelopeField {
-		Carrier:Carrier::TauriIPC,
+		TransportCarrier:TransportCarrier::TauriIPC,
 
 		Role:FieldRole::Reason,
 
@@ -1027,7 +1027,7 @@ pub const ENVELOPE_FIELDS:&[EnvelopeField] = &[
 		Optional:false,
 	},
 	EnvelopeField {
-		Carrier:Carrier::IPC,
+		TransportCarrier:TransportCarrier::IPC,
 
 		Role:FieldRole::MessageType,
 
@@ -1038,7 +1038,7 @@ pub const ENVELOPE_FIELDS:&[EnvelopeField] = &[
 		Optional:false,
 	},
 	EnvelopeField {
-		Carrier:Carrier::IPC,
+		TransportCarrier:TransportCarrier::IPC,
 
 		Role:FieldRole::MessageID,
 
@@ -1049,7 +1049,7 @@ pub const ENVELOPE_FIELDS:&[EnvelopeField] = &[
 		Optional:false,
 	},
 	EnvelopeField {
-		Carrier:Carrier::IPC,
+		TransportCarrier:TransportCarrier::IPC,
 
 		Role:FieldRole::Timestamp,
 
@@ -1060,7 +1060,7 @@ pub const ENVELOPE_FIELDS:&[EnvelopeField] = &[
 		Optional:false,
 	},
 	EnvelopeField {
-		Carrier:Carrier::IPC,
+		TransportCarrier:TransportCarrier::IPC,
 
 		Role:FieldRole::Payload,
 
@@ -1071,7 +1071,7 @@ pub const ENVELOPE_FIELDS:&[EnvelopeField] = &[
 		Optional:false,
 	},
 	EnvelopeField {
-		Carrier:Carrier::IPC,
+		TransportCarrier:TransportCarrier::IPC,
 
 		Role:FieldRole::Metadata,
 
@@ -1380,54 +1380,54 @@ pub fn Validate() -> Result<(), String> {
 		));
 	}
 
-	if CARRIER_POLICIES.len() != Carrier::All.len() {
+	if TRANSPORT_CARRIER_POLICIES.len() != TransportCarrier::All.len() {
 		return Err(String::from(
 			"transport policy: one carrier policy row is required per carrier",
 		));
 	}
 
-	for (Index, Row) in CARRIER_POLICIES.iter().enumerate() {
-		if Row.Carrier != Carrier::All[Index] {
+	for (Index, Row) in TRANSPORT_CARRIER_POLICIES.iter().enumerate() {
+		if Row.TransportCarrier != TransportCarrier::All[Index] {
 			return Err(format!(
 				"transport policy: carrier row {} is out of order",
-				Row.Carrier.As_Str()
+				Row.TransportCarrier.As_Str()
 			));
 		}
 
 		if Row.Backpressure == Backpressure::None && Row.Capacity != 0 {
 			return Err(format!(
 				"transport policy: carrier {} has capacity without backpressure",
-				Row.Carrier.As_Str()
+				Row.TransportCarrier.As_Str()
 			));
 		}
 
 		if Row.Backpressure != Backpressure::None && Row.Capacity == 0 {
 			return Err(format!(
 				"transport policy: carrier {} has backpressure without capacity",
-				Row.Carrier.As_Str()
+				Row.TransportCarrier.As_Str()
 			));
 		}
 	}
 
-	let mut SeenFields:Vec<(Carrier, FieldRole)> = Vec::new();
+	let mut SeenFields:Vec<(TransportCarrier, FieldRole)> = Vec::new();
 
 	for Row in ENVELOPE_FIELDS {
 		if Row.Field.is_empty() || Row.Type.is_empty() {
 			return Err(format!(
 				"transport policy: carrier {} has an empty envelope field",
-				Row.Carrier.As_Str()
+				Row.TransportCarrier.As_Str()
 			));
 		}
 
-		if SeenFields.contains(&(Row.Carrier, Row.Role)) {
+		if SeenFields.contains(&(Row.TransportCarrier, Row.Role)) {
 			return Err(format!(
 				"transport policy: carrier {} repeats field role {}",
-				Row.Carrier.As_Str(),
+				Row.TransportCarrier.As_Str(),
 				Row.Role.As_Str()
 			));
 		}
 
-		SeenFields.push((Row.Carrier, Row.Role));
+		SeenFields.push((Row.TransportCarrier, Row.Role));
 	}
 
 	if COALESCING_POLICIES.is_empty() {
@@ -1683,7 +1683,7 @@ fn Push_TypeScript_Enum(Out:&mut String, Name:&str, Variants:&[(&str, &str)]) {
 pub fn Render_Rust(Wires:&[String]) -> String {
 	let mut Out = String::new();
 
-	Out.push_str("//! # TransportPolicy: generated transport envelope, framing, correlation, cancellation, error, backpressure and coalescing policy\n//!\n//! Projected from `Common::Transport::Policy` and `Common::IPC::Channel` by Common's build script;\n//! consume through `Common::Generated::TransportPolicy`. Do not edit by hand.\n//!\n//! ## Contract\n//!\n//! - `CARRIER_POLICIES` holds one row per carrier; `ResolveCarrier` returns its row.\n//! - `ENVELOPE_FIELDS` holds one row per carrier field role; `ResolveField` returns it.\n//! - `COALESCING_POLICIES` holds the coalescable renderer channels; `ResolveCoalescing` returns a row.\n//! - `CHANNEL_POLICIES` holds one row per Common IPC channel wire; `ResolveChannel` returns it.\n//! - The limit constants are the single authored frame, queue, budget and timeout numbers.\n//!\n//! ## Limits\n//!\n//! - Declares policy only; carrier adapters own their I/O loops.\n\n");
+	Out.push_str("//! # TransportPolicy: generated transport envelope, framing, correlation, cancellation, error, backpressure and coalescing policy\n//!\n//! Projected from `Common::Transport::Policy` and `Common::IPC::Channel` by Common's build script;\n//! consume through `Common::Generated::TransportPolicy`. Do not edit by hand.\n//!\n//! ## Contract\n//!\n//! - `TRANSPORT_CARRIER_POLICIES` holds one row per carrier; `ResolveTransportCarrier` returns its row.\n//! - `ENVELOPE_FIELDS` holds one row per carrier field role; `ResolveField` returns it.\n//! - `COALESCING_POLICIES` holds the coalescable renderer channels; `ResolveCoalescing` returns a row.\n//! - `CHANNEL_POLICIES` holds one row per Common IPC channel wire; `ResolveChannel` returns it.\n//! - The limit constants are the single authored frame, queue, budget and timeout numbers.\n//!\n//! ## Limits\n//!\n//! - Declares policy only; carrier adapters own their I/O loops.\n\n");
 
 	Out.push_str("/// Schema identifier stamped into the projection.\npub const Schema:&str = \"");
 
@@ -1697,14 +1697,14 @@ pub fn Render_Rust(Wires:&[String]) -> String {
 
 	Push_Rust_Enum(
 		&mut Out,
-		"Carrier",
+		"TransportCarrier",
 		&[
-			("gRPC", Carrier::gRPC.As_Str()),
-			("WebSocket", Carrier::WebSocket.As_Str()),
-			("MessagePort", Carrier::MessagePort.As_Str()),
-			("TauriIPC", Carrier::TauriIPC.As_Str()),
-			("Stdio", Carrier::Stdio.As_Str()),
-			("IPC", Carrier::IPC.As_Str()),
+			("gRPC", TransportCarrier::gRPC.As_Str()),
+			("WebSocket", TransportCarrier::WebSocket.As_Str()),
+			("MessagePort", TransportCarrier::MessagePort.As_Str()),
+			("TauriIPC", TransportCarrier::TauriIPC.As_Str()),
+			("Stdio", TransportCarrier::Stdio.As_Str()),
+			("IPC", TransportCarrier::IPC.As_Str()),
 		],
 	);
 
@@ -1820,74 +1820,74 @@ pub fn Render_Rust(Wires:&[String]) -> String {
 		],
 	);
 
-	Out.push_str("/// One carrier's policy row.\n#[derive(Clone, Copy, Debug, PartialEq, Eq)]\npub struct CarrierPolicy {\n\t/// The carrier.\n\tpub Carrier:Carrier,\n\n\t/// How the carrier frames messages.\n\tpub Framing:Framing,\n\n\t/// Which envelope schema the carrier carries.\n\tpub Envelope:EnvelopeKind,\n\n\t/// How responses are correlated.\n\tpub Correlation:Correlation,\n\n\t/// How in-flight work is cancelled.\n\tpub Cancellation:Cancellation,\n\n\t/// What error payload the carrier returns.\n\tpub ErrorShape:ErrorShape,\n\n\t/// What a slow consumer sees.\n\tpub Backpressure:Backpressure,\n\n\t/// Backpressure capacity; zero only for `None`.\n\tpub Capacity:u32,\n\n\t/// How repeated notifications may be folded.\n\tpub Coalescing:Coalescing,\n}\n\n");
+	Out.push_str("/// One carrier's policy row.\n#[derive(Clone, Copy, Debug, PartialEq, Eq)]\npub struct TransportCarrierPolicy {\n\t/// The carrier.\n\tpub TransportCarrier:TransportCarrier,\n\n\t/// How the carrier frames messages.\n\tpub Framing:Framing,\n\n\t/// Which envelope schema the carrier carries.\n\tpub Envelope:EnvelopeKind,\n\n\t/// How responses are correlated.\n\tpub Correlation:Correlation,\n\n\t/// How in-flight work is cancelled.\n\tpub Cancellation:Cancellation,\n\n\t/// What error payload the carrier returns.\n\tpub ErrorShape:ErrorShape,\n\n\t/// What a slow consumer sees.\n\tpub Backpressure:Backpressure,\n\n\t/// Backpressure capacity; zero only for `None`.\n\tpub Capacity:u32,\n\n\t/// How repeated notifications may be folded.\n\tpub Coalescing:Coalescing,\n}\n\n");
 
-	let mut Carrier_Carrier:Vec<u16> = Vec::with_capacity(CARRIER_POLICIES.len());
-	let mut Carrier_Framing:Vec<u16> = Vec::with_capacity(CARRIER_POLICIES.len());
-	let mut Carrier_Envelope:Vec<u16> = Vec::with_capacity(CARRIER_POLICIES.len());
-	let mut Carrier_Correlation:Vec<u16> = Vec::with_capacity(CARRIER_POLICIES.len());
-	let mut Carrier_Cancellation:Vec<u16> = Vec::with_capacity(CARRIER_POLICIES.len());
-	let mut Carrier_Error_Shape:Vec<u16> = Vec::with_capacity(CARRIER_POLICIES.len());
-	let mut Carrier_Backpressure:Vec<u16> = Vec::with_capacity(CARRIER_POLICIES.len());
-	let mut Carrier_Capacity:Vec<u32> = Vec::with_capacity(CARRIER_POLICIES.len());
-	let mut Carrier_Coalescing:Vec<u16> = Vec::with_capacity(CARRIER_POLICIES.len());
+	let mut TransportCarrier_TransportCarrier:Vec<u16> = Vec::with_capacity(TRANSPORT_CARRIER_POLICIES.len());
+	let mut TransportCarrier_Framing:Vec<u16> = Vec::with_capacity(TRANSPORT_CARRIER_POLICIES.len());
+	let mut TransportCarrier_Envelope:Vec<u16> = Vec::with_capacity(TRANSPORT_CARRIER_POLICIES.len());
+	let mut TransportCarrier_Correlation:Vec<u16> = Vec::with_capacity(TRANSPORT_CARRIER_POLICIES.len());
+	let mut TransportCarrier_Cancellation:Vec<u16> = Vec::with_capacity(TRANSPORT_CARRIER_POLICIES.len());
+	let mut TransportCarrier_Error_Shape:Vec<u16> = Vec::with_capacity(TRANSPORT_CARRIER_POLICIES.len());
+	let mut TransportCarrier_Backpressure:Vec<u16> = Vec::with_capacity(TRANSPORT_CARRIER_POLICIES.len());
+	let mut TransportCarrier_Capacity:Vec<u32> = Vec::with_capacity(TRANSPORT_CARRIER_POLICIES.len());
+	let mut TransportCarrier_Coalescing:Vec<u16> = Vec::with_capacity(TRANSPORT_CARRIER_POLICIES.len());
 
-	for Row in CARRIER_POLICIES {
-		Carrier_Carrier.push(Row.Carrier as u16);
+	for Row in TRANSPORT_CARRIER_POLICIES {
+		TransportCarrier_TransportCarrier.push(Row.TransportCarrier as u16);
 
-		Carrier_Framing.push(Row.Framing as u16);
+		TransportCarrier_Framing.push(Row.Framing as u16);
 
-		Carrier_Envelope.push(Row.Envelope as u16);
+		TransportCarrier_Envelope.push(Row.Envelope as u16);
 
-		Carrier_Correlation.push(Row.Correlation as u16);
+		TransportCarrier_Correlation.push(Row.Correlation as u16);
 
-		Carrier_Cancellation.push(Row.Cancellation as u16);
+		TransportCarrier_Cancellation.push(Row.Cancellation as u16);
 
-		Carrier_Error_Shape.push(Row.ErrorShape as u16);
+		TransportCarrier_Error_Shape.push(Row.ErrorShape as u16);
 
-		Carrier_Backpressure.push(Row.Backpressure as u16);
+		TransportCarrier_Backpressure.push(Row.Backpressure as u16);
 
-		Carrier_Capacity.push(Row.Capacity);
+		TransportCarrier_Capacity.push(Row.Capacity);
 
-		Carrier_Coalescing.push(Row.Coalescing as u16);
+		TransportCarrier_Coalescing.push(Row.Coalescing as u16);
 	}
 
-	Push_Rust_Column(&mut Out, "CARRIER_CARRIER", "u16", &Carrier_Carrier);
+	Push_Rust_Column(&mut Out, "CARRIER_CARRIER", "u16", &TransportCarrier_TransportCarrier);
 
-	Push_Rust_Column(&mut Out, "CARRIER_FRAMING", "u16", &Carrier_Framing);
+	Push_Rust_Column(&mut Out, "CARRIER_FRAMING", "u16", &TransportCarrier_Framing);
 
-	Push_Rust_Column(&mut Out, "CARRIER_ENVELOPE", "u16", &Carrier_Envelope);
+	Push_Rust_Column(&mut Out, "CARRIER_ENVELOPE", "u16", &TransportCarrier_Envelope);
 
-	Push_Rust_Column(&mut Out, "CARRIER_CORRELATION", "u16", &Carrier_Correlation);
+	Push_Rust_Column(&mut Out, "CARRIER_CORRELATION", "u16", &TransportCarrier_Correlation);
 
-	Push_Rust_Column(&mut Out, "CARRIER_CANCELLATION", "u16", &Carrier_Cancellation);
+	Push_Rust_Column(&mut Out, "CARRIER_CANCELLATION", "u16", &TransportCarrier_Cancellation);
 
-	Push_Rust_Column(&mut Out, "CARRIER_ERROR_SHAPE", "u16", &Carrier_Error_Shape);
+	Push_Rust_Column(&mut Out, "CARRIER_ERROR_SHAPE", "u16", &TransportCarrier_Error_Shape);
 
-	Push_Rust_Column(&mut Out, "CARRIER_BACKPRESSURE", "u16", &Carrier_Backpressure);
+	Push_Rust_Column(&mut Out, "CARRIER_BACKPRESSURE", "u16", &TransportCarrier_Backpressure);
 
-	Push_Rust_Column(&mut Out, "CARRIER_CAPACITY", "u32", &Carrier_Capacity);
+	Push_Rust_Column(&mut Out, "CARRIER_CAPACITY", "u32", &TransportCarrier_Capacity);
 
-	Push_Rust_Column(&mut Out, "CARRIER_COALESCING", "u16", &Carrier_Coalescing);
+	Push_Rust_Column(&mut Out, "CARRIER_COALESCING", "u16", &TransportCarrier_Coalescing);
 
 	Out.push_str(
-		&"const fn Build_Carriers() -> [CarrierPolicy; COUNT] {\n\tlet mut Rows:[CarrierPolicy; COUNT] = [CarrierPolicy {\n\t\tCarrier:Carrier::gRPC,\n\t\tFraming:Framing::gRPCLengthPrefixed,\n\t\tEnvelope:EnvelopeKind::Vine,\n\t\tCorrelation:Correlation::RequestIdentifier,\n\t\tCancellation:Cancellation::gRPCCancel,\n\t\tErrorShape:ErrorShape::RPCError,\n\t\tBackpressure:Backpressure::Bounded,\n\t\tCapacity:0,\n\t\tCoalescing:Coalescing::None,\n\t}; COUNT];\n\n\tlet mut Index = 0usize;\n\n\twhile Index < COUNT {\n\t\tRows[Index] = CarrierPolicy {\n\t\t\tCarrier:Carrier::All[CARRIER_CARRIER[Index] as usize],\n\t\t\tFraming:Framing::All[CARRIER_FRAMING[Index] as usize],\n\t\t\tEnvelope:EnvelopeKind::All[CARRIER_ENVELOPE[Index] as usize],\n\t\t\tCorrelation:Correlation::All[CARRIER_CORRELATION[Index] as usize],\n\t\t\tCancellation:Cancellation::All[CARRIER_CANCELLATION[Index] as usize],\n\t\t\tErrorShape:ErrorShape::All[CARRIER_ERROR_SHAPE[Index] as usize],\n\t\t\tBackpressure:Backpressure::All[CARRIER_BACKPRESSURE[Index] as usize],\n\t\t\tCapacity:CARRIER_CAPACITY[Index],\n\t\t\tCoalescing:Coalescing::All[CARRIER_COALESCING[Index] as usize],\n\t\t};\n\n\t\tIndex += 1;\n\t}\n\n\tRows\n}\n\n"
-			.replace("COUNT", &CARRIER_POLICIES.len().to_string()),
+		&"const fn Build_TransportCarriers() -> [TransportCarrierPolicy; COUNT] {\n\tlet mut Rows:[TransportCarrierPolicy; COUNT] = [TransportCarrierPolicy {\n\t\tTransportCarrier:TransportCarrier::gRPC,\n\t\tFraming:Framing::gRPCLengthPrefixed,\n\t\tEnvelope:EnvelopeKind::Vine,\n\t\tCorrelation:Correlation::RequestIdentifier,\n\t\tCancellation:Cancellation::gRPCCancel,\n\t\tErrorShape:ErrorShape::RPCError,\n\t\tBackpressure:Backpressure::Bounded,\n\t\tCapacity:0,\n\t\tCoalescing:Coalescing::None,\n\t}; COUNT];\n\n\tlet mut Index = 0usize;\n\n\twhile Index < COUNT {\n\t\tRows[Index] = TransportCarrierPolicy {\n\t\t\tTransportCarrier:TransportCarrier::All[CARRIER_CARRIER[Index] as usize],\n\t\t\tFraming:Framing::All[CARRIER_FRAMING[Index] as usize],\n\t\t\tEnvelope:EnvelopeKind::All[CARRIER_ENVELOPE[Index] as usize],\n\t\t\tCorrelation:Correlation::All[CARRIER_CORRELATION[Index] as usize],\n\t\t\tCancellation:Cancellation::All[CARRIER_CANCELLATION[Index] as usize],\n\t\t\tErrorShape:ErrorShape::All[CARRIER_ERROR_SHAPE[Index] as usize],\n\t\t\tBackpressure:Backpressure::All[CARRIER_BACKPRESSURE[Index] as usize],\n\t\t\tCapacity:CARRIER_CAPACITY[Index],\n\t\t\tCoalescing:Coalescing::All[CARRIER_COALESCING[Index] as usize],\n\t\t};\n\n\t\tIndex += 1;\n\t}\n\n\tRows\n}\n\n"
+			.replace("COUNT", &TRANSPORT_CARRIER_POLICIES.len().to_string()),
 	);
 
-	Out.push_str("/// Every carrier policy row in `Carrier::All` order.\npub const CARRIER_POLICIES:&[CarrierPolicy] = &Build_Carriers();\n\n/// Resolve one carrier's policy row.\npub fn ResolveCarrier(Value:Carrier) -> &'static CarrierPolicy {\n\t&CARRIER_POLICIES[Value as usize]\n}\n\n");
+	Out.push_str("/// Every carrier policy row in `TransportCarrier::All` order.\npub const TRANSPORT_CARRIER_POLICIES:&[TransportCarrierPolicy] = &Build_TransportCarriers();\n\n/// Resolve one carrier's policy row.\npub fn ResolveTransportCarrier(Value:TransportCarrier) -> &'static TransportCarrierPolicy {\n\t&TRANSPORT_CARRIER_POLICIES[Value as usize]\n}\n\n");
 
-	Out.push_str("/// One envelope field row.\n#[derive(Clone, Copy, Debug, PartialEq, Eq)]\npub struct EnvelopeField {\n\t/// The carrier whose envelope declares the field.\n\tpub Carrier:Carrier,\n\n\t/// The semantic role of the field.\n\tpub Role:FieldRole,\n\n\t/// The wire field name.\n\tpub Field:&'static str,\n\n\t/// The wire value type.\n\tpub Type:&'static str,\n\n\t/// Whether the field may be absent.\n\tpub Optional:bool,\n}\n\n");
+	Out.push_str("/// One envelope field row.\n#[derive(Clone, Copy, Debug, PartialEq, Eq)]\npub struct EnvelopeField {\n\t/// The carrier whose envelope declares the field.\n\tpub TransportCarrier:TransportCarrier,\n\n\t/// The semantic role of the field.\n\tpub Role:FieldRole,\n\n\t/// The wire field name.\n\tpub Field:&'static str,\n\n\t/// The wire value type.\n\tpub Type:&'static str,\n\n\t/// Whether the field may be absent.\n\tpub Optional:bool,\n}\n\n");
 
 	let mut Pool:Vec<&'static str> = Vec::new();
-	let mut Envelope_Carrier:Vec<u16> = Vec::with_capacity(ENVELOPE_FIELDS.len());
+	let mut Envelope_TransportCarrier:Vec<u16> = Vec::with_capacity(ENVELOPE_FIELDS.len());
 	let mut Envelope_Role:Vec<u16> = Vec::with_capacity(ENVELOPE_FIELDS.len());
 	let mut Envelope_Field:Vec<u16> = Vec::with_capacity(ENVELOPE_FIELDS.len());
 	let mut Envelope_Type:Vec<u16> = Vec::with_capacity(ENVELOPE_FIELDS.len());
 	let mut Envelope_Optional:Vec<u16> = Vec::with_capacity(ENVELOPE_FIELDS.len());
 
 	for Row in ENVELOPE_FIELDS {
-		Envelope_Carrier.push(Row.Carrier as u16);
+		Envelope_TransportCarrier.push(Row.TransportCarrier as u16);
 
 		Envelope_Role.push(Row.Role as u16);
 
@@ -1935,7 +1935,7 @@ pub fn Render_Rust(Wires:&[String]) -> String {
 
 	Out.push_str("];\n\nconst fn Text(Pool:&[&'static str], Column:&[u16], Index:usize) -> &'static str {\n\tPool[Column[Index] as usize]\n}\n\n");
 
-	Push_Rust_Column(&mut Out, "ENVELOPE_CARRIER", "u16", &Envelope_Carrier);
+	Push_Rust_Column(&mut Out, "ENVELOPE_CARRIER", "u16", &Envelope_TransportCarrier);
 
 	Push_Rust_Column(&mut Out, "ENVELOPE_ROLE", "u16", &Envelope_Role);
 
@@ -1946,7 +1946,7 @@ pub fn Render_Rust(Wires:&[String]) -> String {
 	Push_Rust_Column(&mut Out, "ENVELOPE_OPTIONAL", "u16", &Envelope_Optional);
 
 	Out.push_str(
-		&"const fn Build_Envelope_Fields() -> [EnvelopeField; COUNT] {\n\tlet mut Rows:[EnvelopeField; COUNT] = [EnvelopeField {\n\t\tCarrier:Carrier::gRPC,\n\t\tRole:FieldRole::Correlation,\n\t\tField:\"\",\n\t\tType:\"\",\n\t\tOptional:false,\n\t}; COUNT];\n\n\tlet mut Index = 0usize;\n\n\twhile Index < COUNT {\n\t\tRows[Index] = EnvelopeField {\n\t\t\tCarrier:Carrier::All[ENVELOPE_CARRIER[Index] as usize],\n\t\t\tRole:FieldRole::All[ENVELOPE_ROLE[Index] as usize],\n\t\t\tField:Text(STRINGS, ENVELOPE_FIELD, Index),\n\t\t\tType:Text(STRINGS, ENVELOPE_TYPE, Index),\n\t\t\tOptional:ENVELOPE_OPTIONAL[Index] != 0,\n\t\t};\n\n\t\tIndex += 1;\n\t}\n\n\tRows\n}\n\n"
+		&"const fn Build_Envelope_Fields() -> [EnvelopeField; COUNT] {\n\tlet mut Rows:[EnvelopeField; COUNT] = [EnvelopeField {\n\t\tTransportCarrier:TransportCarrier::gRPC,\n\t\tRole:FieldRole::Correlation,\n\t\tField:\"\",\n\t\tType:\"\",\n\t\tOptional:false,\n\t}; COUNT];\n\n\tlet mut Index = 0usize;\n\n\twhile Index < COUNT {\n\t\tRows[Index] = EnvelopeField {\n\t\t\tTransportCarrier:TransportCarrier::All[ENVELOPE_CARRIER[Index] as usize],\n\t\t\tRole:FieldRole::All[ENVELOPE_ROLE[Index] as usize],\n\t\t\tField:Text(STRINGS, ENVELOPE_FIELD, Index),\n\t\t\tType:Text(STRINGS, ENVELOPE_TYPE, Index),\n\t\t\tOptional:ENVELOPE_OPTIONAL[Index] != 0,\n\t\t};\n\n\t\tIndex += 1;\n\t}\n\n\tRows\n}\n\n"
 			.replace("COUNT", &ENVELOPE_FIELDS.len().to_string()),
 	);
 
@@ -1956,7 +1956,7 @@ pub fn Render_Rust(Wires:&[String]) -> String {
 
 	Envelope_Order.sort_by_key(|Index| {
 		(
-			ENVELOPE_FIELDS[*Index as usize].Carrier as usize,
+			ENVELOPE_FIELDS[*Index as usize].TransportCarrier as usize,
 			ENVELOPE_FIELDS[*Index as usize].Role as usize,
 		)
 	});
@@ -1967,7 +1967,7 @@ pub fn Render_Rust(Wires:&[String]) -> String {
 		let _ = writeln!(Out, "\t{Index},");
 	}
 
-	Out.push_str("];\n\n/// Resolve one envelope field row.\npub fn ResolveField(Carrier:Carrier, Role:FieldRole) -> Option<&'static EnvelopeField> {\n\tlet Key = (Carrier as usize, Role as usize);\n\tlet mut Low = 0usize;\n\tlet mut High = ENVELOPE_ORDER.len();\n\twhile Low < High {\n\t\tlet Middle = (Low + High) / 2;\n\t\tlet Index = ENVELOPE_ORDER[Middle] as usize;\n\t\tlet Row = &ENVELOPE_FIELDS[Index];\n\t\tlet Current = (Row.Carrier as usize, Row.Role as usize);\n\t\tif Current == Key {\n\t\t\treturn Some(Row);\n\t\t}\n\t\tif Current < Key {\n\t\t\tLow = Middle + 1;\n\t\t} else {\n\t\t\tHigh = Middle;\n\t\t}\n\t}\n\tNone\n}\n\n");
+	Out.push_str("];\n\n/// Resolve one envelope field row.\npub fn ResolveField(TransportCarrier:TransportCarrier, Role:FieldRole) -> Option<&'static EnvelopeField> {\n\tlet Key = (TransportCarrier as usize, Role as usize);\n\tlet mut Low = 0usize;\n\tlet mut High = ENVELOPE_ORDER.len();\n\twhile Low < High {\n\t\tlet Middle = (Low + High) / 2;\n\t\tlet Index = ENVELOPE_ORDER[Middle] as usize;\n\t\tlet Row = &ENVELOPE_FIELDS[Index];\n\t\tlet Current = (Row.TransportCarrier as usize, Row.Role as usize);\n\t\tif Current == Key {\n\t\t\treturn Some(Row);\n\t\t}\n\t\tif Current < Key {\n\t\t\tLow = Middle + 1;\n\t\t} else {\n\t\t\tHigh = Middle;\n\t\t}\n\t}\n\tNone\n}\n\n");
 
 	Out.push_str("/// One coalescable channel policy row.\n#[derive(Clone, Copy, Debug, PartialEq, Eq)]\npub struct CoalescingPolicy {\n\t/// The renderer event channel.\n\tpub Channel:&'static str,\n\n\t/// The merge mode.\n\tpub Mode:Coalescing,\n\n\t/// Maximum pending envelopes before the caller emits inline.\n\tpub Capacity:u32,\n\n\t/// Maximum delay from the first buffered event to its flush.\n\tpub WindowMilliseconds:u32,\n\n\t/// Maximum envelopes folded into one flush pass.\n\tpub MaxItems:u32,\n\n\t/// Maximum estimated payload bytes folded into one flush pass.\n\tpub MaxBytes:u32,\n}\n\n");
 
@@ -2006,7 +2006,7 @@ pub fn Render_Rust(Wires:&[String]) -> String {
 
 	Out.push_str("];\n\n/// Resolve one coalescable channel policy row.\npub fn ResolveCoalescing(Channel:&str) -> Option<&'static CoalescingPolicy> {\n\tlet mut Low = 0usize;\n\tlet mut High = COALESCING_ORDER.len();\n\twhile Low < High {\n\t\tlet Middle = (Low + High) / 2;\n\t\tlet Index = COALESCING_ORDER[Middle] as usize;\n\t\tlet Row = &COALESCING_POLICIES[Index];\n\t\tlet Current = Row.Channel;\n\t\tif Current == Channel {\n\t\t\treturn Some(Row);\n\t\t}\n\t\tif Current < Channel {\n\t\t\tLow = Middle + 1;\n\t\t} else {\n\t\t\tHigh = Middle;\n\t\t}\n\t}\n\tNone\n}\n\n");
 
-	Out.push_str("/// One Common IPC channel's policy row.\n#[derive(Clone, Copy, Debug, PartialEq, Eq)]\npub struct ChannelPolicy {\n\t/// The channel wire string.\n\tpub Wire:&'static str,\n\n\t/// The carrier.\n\tpub Carrier:Carrier,\n\n\t/// What a slow consumer sees.\n\tpub Backpressure:Backpressure,\n\n\t/// Backpressure capacity in frames or messages.\n\tpub Capacity:u32,\n\n\t/// How repeated notifications may be folded.\n\tpub Coalescing:Coalescing,\n}\n\n");
+	Out.push_str("/// One Common IPC channel's policy row.\n#[derive(Clone, Copy, Debug, PartialEq, Eq)]\npub struct ChannelPolicy {\n\t/// The channel wire string.\n\tpub Wire:&'static str,\n\n\t/// The carrier.\n\tpub TransportCarrier:TransportCarrier,\n\n\t/// What a slow consumer sees.\n\tpub Backpressure:Backpressure,\n\n\t/// Backpressure capacity in frames or messages.\n\tpub Capacity:u32,\n\n\t/// How repeated notifications may be folded.\n\tpub Coalescing:Coalescing,\n}\n\n");
 
 	Out.push_str("/// Every Common IPC channel wire in registry order.\nconst CHANNEL_WIRES:&[&str] = &[\n");
 
@@ -2032,7 +2032,7 @@ pub fn Render_Rust(Wires:&[String]) -> String {
 
 	let _ = write!(
 		Out,
-		"const fn Build_Channels() -> [ChannelPolicy; {}] {{\n\tlet mut Rows:[ChannelPolicy; {}] = [ChannelPolicy {{\n\t\tWire:\"\",\n\t\tCarrier:Carrier::TauriIPC,\n\t\tBackpressure:Backpressure::DropOldest,\n\t\tCapacity:1024,\n\t\tCoalescing:Coalescing::None,\n\t}}; {}];\n\n\tlet mut Index = 0usize;\n\n\twhile Index < {} {{\n\t\tRows[Index] = ChannelPolicy {{\n\t\t\tWire:CHANNEL_WIRES[Index],\n\t\t\tCarrier:Carrier::TauriIPC,\n\t\t\tBackpressure:Backpressure::DropOldest,\n\t\t\tCapacity:1024,\n\t\t\tCoalescing:Coalescing::None,\n\t\t}};\n\n\t\tIndex += 1;\n\t}}\n\n\tRows\n}}\n\n",
+		"const fn Build_Channels() -> [ChannelPolicy; {}] {{\n\tlet mut Rows:[ChannelPolicy; {}] = [ChannelPolicy {{\n\t\tWire:\"\",\n\t\tTransportCarrier:TransportCarrier::TauriIPC,\n\t\tBackpressure:Backpressure::DropOldest,\n\t\tCapacity:1024,\n\t\tCoalescing:Coalescing::None,\n\t}}; {}];\n\n\tlet mut Index = 0usize;\n\n\twhile Index < {} {{\n\t\tRows[Index] = ChannelPolicy {{\n\t\t\tWire:CHANNEL_WIRES[Index],\n\t\t\tTransportCarrier:TransportCarrier::TauriIPC,\n\t\t\tBackpressure:Backpressure::DropOldest,\n\t\t\tCapacity:1024,\n\t\t\tCoalescing:Coalescing::None,\n\t\t}};\n\n\t\tIndex += 1;\n\t}}\n\n\tRows\n}}\n\n",
 		Wires.len(),
 		Wires.len(),
 		Wires.len(),
@@ -2135,7 +2135,7 @@ pub fn Render_Rust(Wires:&[String]) -> String {
 /// Render the generated TypeScript carrier, envelope-field and coalescing
 /// policy module.
 ///
-/// This compact module carries the enums, the `CARRIER_POLICIES`,
+/// This compact module carries the enums, the `TRANSPORT_CARRIER_POLICIES`,
 /// `ENVELOPE_FIELDS` and `COALESCING_POLICIES` rows as positional column
 /// tuples decoded into the exported row arrays, and their resolvers; the
 /// main `TransportPolicy.ts` projection re-exports it, while
@@ -2144,7 +2144,7 @@ pub fn Render_Rust(Wires:&[String]) -> String {
 pub fn Render_TypeScript_Policy() -> String {
 	let mut Out = String::new();
 
-	Out.push_str("/**\n * # TransportPolicy/Policy: generated carrier, envelope-field and coalescing policy.\n *\n * Projected from `Common::Transport::Policy` by Common's build script; consume\n * through `@codeeditorland/common/Generated/TransportPolicy/Policy.js`.\n * Do not edit by hand. The main `TransportPolicy.ts` projection re-exports this\n * module so existing consumers keep one import path; `CHANNEL_POLICIES` and\n * `ResolveChannel` stay in the main projection because they are projected from\n * the Common IPC channel registry.\n *\n * ## Contract\n *\n * - `CARRIER_POLICIES` holds one row per carrier; `ResolveCarrier` returns its row.\n * - `ENVELOPE_FIELDS` holds one row per carrier field role; `ResolveField` returns it.\n * - `COALESCING_POLICIES` holds the coalescable renderer channels; `ResolveCoalescing` returns a row.\n *\n * ## Limits\n *\n * - Declares policy only; carrier adapters own their I/O loops.\n */\n\n");
+	Out.push_str("/**\n * # TransportPolicy/Policy: generated carrier, envelope-field and coalescing policy.\n *\n * Projected from `Common::Transport::Policy` by Common's build script; consume\n * through `@codeeditorland/common/Generated/TransportPolicy/Policy.js`.\n * Do not edit by hand. The main `TransportPolicy.ts` projection re-exports this\n * module so existing consumers keep one import path; `CHANNEL_POLICIES` and\n * `ResolveChannel` stay in the main projection because they are projected from\n * the Common IPC channel registry.\n *\n * ## Contract\n *\n * - `TRANSPORT_CARRIER_POLICIES` holds one row per carrier; `ResolveTransportCarrier` returns its row.\n * - `ENVELOPE_FIELDS` holds one row per carrier field role; `ResolveField` returns it.\n * - `COALESCING_POLICIES` holds the coalescable renderer channels; `ResolveCoalescing` returns a row.\n *\n * ## Limits\n *\n * - Declares policy only; carrier adapters own their I/O loops.\n */\n\n");
 
 	Out.push_str("export const Schema = \"");
 
@@ -2158,14 +2158,14 @@ pub fn Render_TypeScript_Policy() -> String {
 
 	Push_TypeScript_Enum(
 		&mut Out,
-		"Carrier",
+		"TransportCarrier",
 		&[
-			("gRPC", Carrier::gRPC.As_Str()),
-			("WebSocket", Carrier::WebSocket.As_Str()),
-			("MessagePort", Carrier::MessagePort.As_Str()),
-			("TauriIPC", Carrier::TauriIPC.As_Str()),
-			("Stdio", Carrier::Stdio.As_Str()),
-			("IPC", Carrier::IPC.As_Str()),
+			("gRPC", TransportCarrier::gRPC.As_Str()),
+			("WebSocket", TransportCarrier::WebSocket.As_Str()),
+			("MessagePort", TransportCarrier::MessagePort.As_Str()),
+			("TauriIPC", TransportCarrier::TauriIPC.As_Str()),
+			("Stdio", TransportCarrier::Stdio.As_Str()),
+			("IPC", TransportCarrier::IPC.As_Str()),
 		],
 	);
 
@@ -2281,15 +2281,15 @@ pub fn Render_TypeScript_Policy() -> String {
 		],
 	);
 
-	Out.push_str("export interface CarrierPolicy {\n\treadonly Carrier: Carrier;\n\n\treadonly Framing: Framing;\n\n\treadonly Envelope: EnvelopeKind;\n\n\treadonly Correlation: Correlation;\n\n\treadonly Cancellation: Cancellation;\n\n\treadonly ErrorShape: ErrorShape;\n\n\treadonly Backpressure: Backpressure;\n\n\treadonly Capacity: number;\n\n\treadonly Coalescing: Coalescing;\n}\n\n");
+	Out.push_str("export interface TransportCarrierPolicy {\n\treadonly TransportCarrier: TransportCarrier;\n\n\treadonly Framing: Framing;\n\n\treadonly Envelope: EnvelopeKind;\n\n\treadonly Correlation: Correlation;\n\n\treadonly Cancellation: Cancellation;\n\n\treadonly ErrorShape: ErrorShape;\n\n\treadonly Backpressure: Backpressure;\n\n\treadonly Capacity: number;\n\n\treadonly Coalescing: Coalescing;\n}\n\n");
 
-	Out.push_str("const CarrierPolicyColumns: readonly (readonly [Carrier, Framing, EnvelopeKind, Correlation, Cancellation, ErrorShape, Backpressure, number, Coalescing])[] = [\n");
+	Out.push_str("const TransportCarrierPolicyColumns: readonly (readonly [TransportCarrier, Framing, EnvelopeKind, Correlation, Cancellation, ErrorShape, Backpressure, number, Coalescing])[] = [\n");
 
-	for Row in CARRIER_POLICIES {
+	for Row in TRANSPORT_CARRIER_POLICIES {
 		let _ = write!(
 			Out,
 			"\t[\"{}\", \"{}\", \"{}\", \"{}\", \"{}\", \"{}\", \"{}\", {}, \"{}\"],\n",
-			Hosted::Escape::Rust::Fn(Row.Carrier.As_Str()),
+			Hosted::Escape::Rust::Fn(Row.TransportCarrier.As_Str()),
 			Hosted::Escape::Rust::Fn(Row.Framing.As_Str()),
 			Hosted::Escape::Rust::Fn(Row.Envelope.As_Str()),
 			Hosted::Escape::Rust::Fn(Row.Correlation.As_Str()),
@@ -2301,19 +2301,19 @@ pub fn Render_TypeScript_Policy() -> String {
 		);
 	}
 
-	Out.push_str("];\n\nexport const CARRIER_POLICIES: readonly CarrierPolicy[] = CarrierPolicyColumns.map(([CarrierValue, FramingValue, EnvelopeValue, CorrelationValue, CancellationValue, ErrorShapeValue, BackpressureValue, Capacity, CoalescingValue]) => ({ Carrier: CarrierValue, Framing: FramingValue, Envelope: EnvelopeValue, Correlation: CorrelationValue, Cancellation: CancellationValue, ErrorShape: ErrorShapeValue, Backpressure: BackpressureValue, Capacity, Coalescing: CoalescingValue }));\n\n");
+	Out.push_str("];\n\nexport const TRANSPORT_CARRIER_POLICIES: readonly TransportCarrierPolicy[] = TransportCarrierPolicyColumns.map(([TransportCarrierValue, FramingValue, EnvelopeValue, CorrelationValue, CancellationValue, ErrorShapeValue, BackpressureValue, Capacity, CoalescingValue]) => ({ TransportCarrier: TransportCarrierValue, Framing: FramingValue, Envelope: EnvelopeValue, Correlation: CorrelationValue, Cancellation: CancellationValue, ErrorShape: ErrorShapeValue, Backpressure: BackpressureValue, Capacity, Coalescing: CoalescingValue }));\n\n");
 
-	Out.push_str("export const ResolveCarrier = (Value: Carrier): CarrierPolicy => CARRIER_POLICIES.find((Row) => Row.Carrier === Value) ?? CARRIER_POLICIES[0]!;\n\n");
+	Out.push_str("export const ResolveTransportCarrier = (Value: TransportCarrier): TransportCarrierPolicy => TRANSPORT_CARRIER_POLICIES.find((Row) => Row.TransportCarrier === Value) ?? TRANSPORT_CARRIER_POLICIES[0]!;\n\n");
 
-	Out.push_str("export interface EnvelopeField {\n\treadonly Carrier: Carrier;\n\n\treadonly Role: FieldRole;\n\n\treadonly Field: string;\n\n\treadonly Type: string;\n\n\treadonly Optional: boolean;\n}\n\n");
+	Out.push_str("export interface EnvelopeField {\n\treadonly TransportCarrier: TransportCarrier;\n\n\treadonly Role: FieldRole;\n\n\treadonly Field: string;\n\n\treadonly Type: string;\n\n\treadonly Optional: boolean;\n}\n\n");
 
-	Out.push_str("const EnvelopeFieldColumns: readonly (readonly [Carrier, FieldRole, string, string, number])[] = [\n");
+	Out.push_str("const EnvelopeFieldColumns: readonly (readonly [TransportCarrier, FieldRole, string, string, number])[] = [\n");
 
 	for Row in ENVELOPE_FIELDS {
 		let _ = write!(
 			Out,
 			"\t[\"{}\", \"{}\", \"{}\", \"{}\", {}],\n",
-			Hosted::Escape::Rust::Fn(Row.Carrier.As_Str()),
+			Hosted::Escape::Rust::Fn(Row.TransportCarrier.As_Str()),
 			Hosted::Escape::Rust::Fn(Row.Role.As_Str()),
 			Hosted::Escape::Rust::Fn(Row.Field),
 			Hosted::Escape::Rust::Fn(Row.Type),
@@ -2321,17 +2321,17 @@ pub fn Render_TypeScript_Policy() -> String {
 		);
 	}
 
-	Out.push_str("];\n\nexport const ENVELOPE_FIELDS: readonly EnvelopeField[] = EnvelopeFieldColumns.map(([CarrierValue, RoleValue, FieldValue, TypeValue, OptionalValue]) => ({ Carrier: CarrierValue, Role: RoleValue, Field: FieldValue, Type: TypeValue, Optional: OptionalValue === 1 }));\n\n");
+	Out.push_str("];\n\nexport const ENVELOPE_FIELDS: readonly EnvelopeField[] = EnvelopeFieldColumns.map(([TransportCarrierValue, RoleValue, FieldValue, TypeValue, OptionalValue]) => ({ TransportCarrier: TransportCarrierValue, Role: RoleValue, Field: FieldValue, Type: TypeValue, Optional: OptionalValue === 1 }));\n\n");
 
 	let mut Envelope_Order:Vec<usize> = (0..ENVELOPE_FIELDS.len()).collect();
 
 	Envelope_Order.sort_by(|Left, Right| {
 		(
-			ENVELOPE_FIELDS[*Left].Carrier.As_Str(),
+			ENVELOPE_FIELDS[*Left].TransportCarrier.As_Str(),
 			ENVELOPE_FIELDS[*Left].Role.As_Str(),
 		)
 			.cmp(&(
-				ENVELOPE_FIELDS[*Right].Carrier.As_Str(),
+				ENVELOPE_FIELDS[*Right].TransportCarrier.As_Str(),
 				ENVELOPE_FIELDS[*Right].Role.As_Str(),
 			))
 	});
@@ -2346,7 +2346,7 @@ pub fn Render_TypeScript_Policy() -> String {
 		let _ = write!(Out, "{Index}");
 	}
 
-	Out.push_str("];\n\nexport const ResolveField = (CarrierValue: Carrier, RoleValue: FieldRole): EnvelopeField | undefined => {\n\tlet Low = 0;\n\tlet High = EnvelopeOrder.length - 1;\n\twhile (Low <= High) {\n\t\tconst Middle = (Low + High) >>> 1;\n\t\tconst Row = ENVELOPE_FIELDS[EnvelopeOrder[Middle]!]!;\n\t\tif (Row.Carrier === CarrierValue && Row.Role === RoleValue) return Row;\n\t\tif (Row.Carrier < CarrierValue || (Row.Carrier === CarrierValue && Row.Role < RoleValue)) Low = Middle + 1;\n\t\telse High = Middle - 1;\n\t}\n\treturn undefined;\n};\n\n");
+	Out.push_str("];\n\nexport const ResolveField = (TransportCarrierValue: TransportCarrier, RoleValue: FieldRole): EnvelopeField | undefined => {\n\tlet Low = 0;\n\tlet High = EnvelopeOrder.length - 1;\n\twhile (Low <= High) {\n\t\tconst Middle = (Low + High) >>> 1;\n\t\tconst Row = ENVELOPE_FIELDS[EnvelopeOrder[Middle]!]!;\n\t\tif (Row.TransportCarrier === TransportCarrierValue && Row.Role === RoleValue) return Row;\n\t\tif (Row.TransportCarrier < TransportCarrierValue || (Row.TransportCarrier === TransportCarrierValue && Row.Role < RoleValue)) Low = Middle + 1;\n\t\telse High = Middle - 1;\n\t}\n\treturn undefined;\n};\n\n");
 
 	Out.push_str("export interface CoalescingPolicy {\n\treadonly Channel: string;\n\n\treadonly Mode: Coalescing;\n\n\treadonly Capacity: number;\n\n\treadonly WindowMilliseconds: number;\n\n\treadonly MaxItems: number;\n\n\treadonly MaxBytes: number;\n}\n\n");
 
@@ -2401,9 +2401,9 @@ pub fn Render_TypeScript(Wires:&[String]) -> String {
 
 	Out.push_str("/**\n * # TransportPolicy: generated transport envelope, framing, correlation, cancellation, error, backpressure and coalescing policy\n *\n * Projected from `Common::Transport::Policy` and `Common::IPC::Channel` by Common's build script.\n * Consume through `@codeeditorland/common/Generated/TransportPolicy.js`. Do not edit by hand.\n *\n * ## Contract\n *\n * - The carrier, envelope-field and coalescing policy rows and resolvers live in `TransportPolicy/Policy.ts` and are re-exported here for existing consumers.\n * - `CHANNEL_POLICIES` holds one row per Common IPC channel wire; `ResolveChannel` returns it.\n * - The limit constants are the single authored frame, queue, budget and timeout numbers; they live in `TransportPolicy/Constants.ts` and are re-exported here for constant-only consumers.\n *\n * ## Limits\n *\n * - Declares policy only; carrier adapters own their I/O loops.\n */\n\n");
 
-	Out.push_str("import {\n\tBackpressure,\n\tCarrier,\n\tCoalescing,\n} from \"./TransportPolicy/Policy.js\";\n\nexport * from \"./TransportPolicy/Policy.js\";\n\n");
+	Out.push_str("import {\n\tBackpressure,\n\tTransportCarrier,\n\tCoalescing,\n} from \"./TransportPolicy/Policy.js\";\n\nexport * from \"./TransportPolicy/Policy.js\";\n\n");
 
-	Out.push_str("export interface ChannelPolicy {\n\treadonly Wire: string;\n\n\treadonly Carrier: Carrier;\n\n\treadonly Backpressure: Backpressure;\n\n\treadonly Capacity: number;\n\n\treadonly Coalescing: Coalescing;\n}\n\n");
+	Out.push_str("export interface ChannelPolicy {\n\treadonly Wire: string;\n\n\treadonly TransportCarrier: TransportCarrier;\n\n\treadonly Backpressure: Backpressure;\n\n\treadonly Capacity: number;\n\n\treadonly Coalescing: Coalescing;\n}\n\n");
 
 	Out.push_str("const CHANNEL_WIRES: readonly string[] = [\n");
 
@@ -2423,7 +2423,7 @@ pub fn Render_TypeScript(Wires:&[String]) -> String {
 		let _ = writeln!(Out, "\t{Index},");
 	}
 
-	Out.push_str("];\n\nexport const CHANNEL_POLICIES: readonly ChannelPolicy[] = CHANNEL_WIRES.map((Wire) => ({ Wire, Carrier: Carrier.TauriIPC, Backpressure: Backpressure.DropOldest, Capacity: 1024, Coalescing: Coalescing.None }));\n\n");
+	Out.push_str("];\n\nexport const CHANNEL_POLICIES: readonly ChannelPolicy[] = CHANNEL_WIRES.map((Wire) => ({ Wire, TransportCarrier: TransportCarrier.TauriIPC, Backpressure: Backpressure.DropOldest, Capacity: 1024, Coalescing: Coalescing.None }));\n\n");
 
 	Out.push_str("export const ResolveChannel = (Wire: string): ChannelPolicy | undefined => {\n\tlet Low = 0;\n\tlet High = CHANNEL_ORDER.length - 1;\n\twhile (Low <= High) {\n\t\tconst Middle = (Low + High) >>> 1;\n\t\tconst Index = CHANNEL_ORDER[Middle]!;\n\t\tconst Current = CHANNEL_WIRES[Index]!;\n\t\tif (Current === Wire) return CHANNEL_POLICIES[Index];\n\t\tif (Current < Wire) Low = Middle + 1;\n\t\telse High = Middle - 1;\n\t}\n\treturn undefined;\n};\n\n");
 
@@ -2535,19 +2535,19 @@ export const WEB_SOCKET_ERROR_FIELD = "error";"#,
 	Out
 }
 
-fn Carrier_Identifier(Carrier:Carrier) -> &'static str {
-	match Carrier {
-		Carrier::gRPC => "gRPC",
+fn TransportCarrier_Identifier(TransportCarrier:TransportCarrier) -> &'static str {
+	match TransportCarrier {
+		TransportCarrier::gRPC => "gRPC",
 
-		Carrier::WebSocket => "WebSocket",
+		TransportCarrier::WebSocket => "WebSocket",
 
-		Carrier::MessagePort => "MessagePort",
+		TransportCarrier::MessagePort => "MessagePort",
 
-		Carrier::TauriIPC => "TauriIPC",
+		TransportCarrier::TauriIPC => "TauriIPC",
 
-		Carrier::Stdio => "Stdio",
+		TransportCarrier::Stdio => "Stdio",
 
-		Carrier::IPC => "IPC",
+		TransportCarrier::IPC => "IPC",
 	}
 }
 

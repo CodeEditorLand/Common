@@ -3,15 +3,15 @@
 /// One comment in a thread.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct ContentComment {
 	/// The comment's body, as markdown or plain text.
 	pub Body:String,
 
 	/// The comment's author.
-	pub Author:super::CommentAuthorInformation::Struct,
+	pub Author:super::CommentAuthorInformation::ContentCommentAuthorInformation,
 
 	/// The comment's mode.
-	pub Mode:Option<super::super::Thread::CommentMode::Enum>,
+	pub Mode:Option<super::super::Thread::CommentMode::ThreadCommentMode>,
 
 	/// The comment's context value.
 	pub ContextValue:Option<String>,

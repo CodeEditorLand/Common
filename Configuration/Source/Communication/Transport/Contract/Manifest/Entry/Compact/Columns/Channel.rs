@@ -4,7 +4,7 @@
 /// `Row::Channel::Struct` held as parallel columns over `Strings`, in
 /// declaration order.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub struct Struct {
+pub struct ColumnsChannelRow {
 	/// The shared string pool; index 0 is the empty string and marks an absent
 	/// optional reference or handler.
 	pub Strings:&'static [&'static str],
@@ -13,14 +13,14 @@ pub struct Struct {
 	pub ID:&'static [u16],
 
 	/// The primary carrier.
-	pub Wire:&'static [Wire::Enum],
+	pub Wire:&'static [Wire::VocabularyWire],
 
 	/// The numeric channel id used on the wire; zero when the carrier has no
 	/// numeric id.
 	pub NumericID:&'static [u32],
 
 	/// What kind of channel this is.
-	pub Kind:&'static [ChannelKind::Enum],
+	pub Kind:&'static [ChannelKind::VocabularyChannelKindEnum],
 
 	/// Prefix sums into `Methods`: row `Index` owns
 	/// `Methods[MethodStart[Index]..MethodStart[Index + 1]]`.

@@ -1,13 +1,13 @@
 //! # Transport::Selector::Test::Support::Native: a native context with IPC and gRPC available
 
 /// A native context with IPC and gRPC available.
-pub(crate) fn Fn(Requirement:Requirement::Struct) -> Context::Struct {
-	Context::Struct::New(
-		Info::Struct::New(Platform::Enum::MacOS, false, true, None),
+pub(crate) fn Fn(Requirement:Requirement::EnvironmentRequirement) -> Context::MessageContextRow {
+	Context::MessageContextRow::New(
+		Info::EnvironmentInfo::New(Platform::EnvironmentPlatformEnum::MacOS, false, true, None),
 		Requirement,
-		Constraints::Struct::default(),
+		Constraints::EnvironmentConstraints::default(),
 	)
-	.WithAvailableTransports(vec![Type::Enum::IPC, Type::Enum::gRPC])
+	.WithAvailableTransports(vec![Type::TransportMessageEnum::IPC, Type::TransportMessageEnum::gRPC])
 }
 
 use crate::Transport::{

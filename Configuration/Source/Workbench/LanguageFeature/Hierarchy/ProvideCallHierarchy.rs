@@ -17,8 +17,8 @@
 /// calls.
 pub fn Fn(
 	ItemDTO:Value,
-) -> Action::Struct<Arc<dyn Registry::Trait>, Common::Enum, Option<Value>> {
-	Action::Struct::New(Arc::new(move |Registry:Arc<dyn Registry::Trait>| {
+) -> Action::EffectActionRow<Arc<dyn Registry::ContractRegistryTrait>, Common::ErrorCommon, Option<Value>> {
+	Action::EffectActionRow::New(Arc::new(move |Registry:Arc<dyn Registry::ContractRegistryTrait>| {
 		let ItemDTOClone = ItemDTO.clone();
 
 		Box::pin(async move {

@@ -58,7 +58,7 @@ pub mod Common {
 	/// categories of failures that can occur during the execution of effects or
 	/// other operations.
 	#[derive(Error, Debug, Clone, Serialize, Deserialize)]
-	pub enum Enum {
+	pub enum ErrorCommon {
 		// --- FileSystem Errors ---
 		/// A filesystem I/O error for a path with a description.
 		#[error("FileSystem I/O error for '{Path}': {Description}")]
@@ -284,7 +284,7 @@ pub mod Common {
 		},
 	}
 
-	impl Enum {
+	impl ErrorCommon {
 		/// Creates an `Enum` from a standard `std::io::Error`, mapping common
 		/// I/O error kinds to the specific filesystem variants.
 		///
@@ -301,21 +301,21 @@ pub mod Common {
 			let Description = IOError.to_string();
 
 			match IOError.kind() {
-				std::io::ErrorKind::NotFound => Enum::FileSystemNotFound(Path),
+				std::io::ErrorKind::NotFound => ErrorCommon::FileSystemNotFound(Path),
 
 				std::io::ErrorKind::PermissionDenied => {
-					Enum::FileSystemPermissionDenied {
+					ErrorCommon::FileSystemPermissionDenied {
 						Path,
 						Reason:Description,
 					}
 				},
 
 				std::io::ErrorKind::AlreadyExists => {
-					Enum::FileSystemFileExists(Path)
+					ErrorCommon::FileSystemFileExists(Path)
 				},
 
 				_ => {
-					Enum::FileSystemIO {
+					ErrorCommon::FileSystemIO {
 						Description:format!(
 							"Operation '{}' failed: {}",
 							OperationContext, Description
@@ -329,41 +329,41 @@ pub mod Common {
 
 		/// Reports whether this error is the honest `NotImplemented` refusal.
 		pub fn IsNotImplemented(&self) -> bool {
-			matches!(self, Enum::NotImplemented { .. })
+			matches!(self, ErrorCommon::NotImplemented { .. })
 		}
 	}
 
 	/// Converts one typed file-operation error from `Hosted::File::Port` into
 	/// the application error enum while preserving the stable taxonomy code.
-	impl From<Hosted::File::Port::Error::Enum> for Enum {
-		fn from(Error:Hosted::File::Port::Error::Enum) -> Self {
-			use Hosted::File::Port::Error::Enum as Port_Error;
+	impl From<Hosted::File::Port::Error::PortErrorEnum> for ErrorCommon {
+		fn from(Error:Hosted::File::Port::Error::PortErrorEnum) -> Self {
+			use Hosted::File::Port::Error::PortErrorEnum as Port_Error;
 
 			match Error {
-				Port_Error::Not_Found(Path) => Enum::FileSystemNotFound(Path),
+				Port_Error::Not_Found(Path) => ErrorCommon::FileSystemNotFound(Path),
 
 				Port_Error::Permission_Denied { Path, Reason } => {
-					Enum::FileSystemPermissionDenied { Path, Reason }
+					ErrorCommon::FileSystemPermissionDenied { Path, Reason }
 				},
 
 				Port_Error::Already_Exists(Path) => {
-					Enum::FileSystemFileExists(Path)
+					ErrorCommon::FileSystemFileExists(Path)
 				},
 
 				Port_Error::Not_A_Directory(Path) => {
-					Enum::FileSystemNotADirectory(Path)
+					ErrorCommon::FileSystemNotADirectory(Path)
 				},
 
 				Port_Error::Is_A_Directory(Path) => {
-					Enum::FileSystemIsADirectory(Path)
+					ErrorCommon::FileSystemIsADirectory(Path)
 				},
 
 				Port_Error::IO { Path, Description } => {
-					Enum::FileSystemIO { Path, Description }
+					ErrorCommon::FileSystemIO { Path, Description }
 				},
 
 				Port_Error::Invalid_Path { Path, Reason } => {
-					Enum::InvalidArgument {
+					ErrorCommon::InvalidArgument {
 						ArgumentName:"Path".to_string(),
 
 						Reason:format!(
@@ -375,7 +375,7 @@ pub mod Common {
 				},
 
 				Port_Error::Not_Supported { Operation, Reason } => {
-					Enum::FeatureNotAvailable {
+					ErrorCommon::FeatureNotAvailable {
 						FeatureName:format!(
 							"{}: {}",
 							Operation.As_Str(),
@@ -385,7 +385,7 @@ pub mod Common {
 				},
 
 				Port_Error::Remote { Operation, Description } => {
-					Enum::IPCError {
+					ErrorCommon::IPCError {
 						Description:format!(
 							"Remote operation '{}' failed: {}",
 							Operation.As_Str(),
@@ -395,7 +395,7 @@ pub mod Common {
 				},
 
 				Port_Error::Unexpected_Response { Operation, Expected } => {
-					Enum::Unknown {
+					ErrorCommon::Unknown {
 						Description:format!(
 							"Operation '{}' returned an unexpected response; \
 						 expected {}",
@@ -409,23 +409,23 @@ pub mod Common {
 	}
 
 	/// Converts a `serde_json::Error` into an `Enum::SerializationError`.
-	impl From<serde_json::Error> for Enum {
+	impl From<serde_json::Error> for ErrorCommon {
 		fn from(SerdeError:serde_json::Error) -> Self {
-			Enum::SerializationError { Description:SerdeError.to_string() }
+			ErrorCommon::SerializationError { Description:SerdeError.to_string() }
 		}
 	}
 
 	/// Converts a `tauri::Error` into `Enum::UserInterfaceInteraction`.
-	impl From<tauri::Error> for Enum {
+	impl From<tauri::Error> for ErrorCommon {
 		fn from(TauriError:tauri::Error) -> Self {
-			Enum::UserInterfaceInteraction { Reason:TauriError.to_string() }
+			ErrorCommon::UserInterfaceInteraction { Reason:TauriError.to_string() }
 		}
 	}
 
 	/// Converts a URL parse failure into `Enum::InvalidArgument`.
-	impl From<url::ParseError> for Enum {
+	impl From<url::ParseError> for ErrorCommon {
 		fn from(ParseError:url::ParseError) -> Self {
-			Enum::InvalidArgument {
+			ErrorCommon::InvalidArgument {
 				ArgumentName:"URI".to_string(),
 
 				Reason:ParseError.to_string(),
@@ -434,9 +434,9 @@ pub mod Common {
 	}
 
 	/// Converts a UUID parse failure into `Enum::InvalidArgument`.
-	impl From<uuid::Error> for Enum {
+	impl From<uuid::Error> for ErrorCommon {
 		fn from(ParseError:uuid::Error) -> Self {
-			Enum::InvalidArgument {
+			ErrorCommon::InvalidArgument {
 				ArgumentName:"UUID".to_string(),
 
 				Reason:ParseError.to_string(),
@@ -445,9 +445,9 @@ pub mod Common {
 	}
 
 	/// Converts invalid UTF-8 text into `Enum::SerializationError`.
-	impl From<std::string::FromUtf8Error> for Enum {
+	impl From<std::string::FromUtf8Error> for ErrorCommon {
 		fn from(UTF8Error:std::string::FromUtf8Error) -> Self {
-			Enum::SerializationError { Description:UTF8Error.to_string() }
+			ErrorCommon::SerializationError { Description:UTF8Error.to_string() }
 		}
 	}
 
@@ -457,7 +457,7 @@ pub mod Common {
 	mod Test {
 		#[test]
 		fn NotImplementedDisplayNamesFeature() {
-			let Message = Enum::NotImplemented {
+			let Message = ErrorCommon::NotImplemented {
 				FeatureName:"Example::Feature".to_string(),
 			}
 			.to_string();
@@ -467,7 +467,7 @@ pub mod Common {
 			assert!(Message.contains("Common only reports"), "{Message}");
 		}
 
-		use super::Enum;
+		use super::ErrorCommon;
 	}
 
 	use std::path::PathBuf;

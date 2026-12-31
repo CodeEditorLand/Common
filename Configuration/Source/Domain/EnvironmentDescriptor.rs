@@ -26,14 +26,11 @@
 //! - Does not resolve runtime paths or create directories; Mountain's
 //!   `EnvironmentDescriptor::Resolve` owns resolution.
 //! - Does not write the projection; Maintain Codegen EnvironmentDescriptor
-//!   writes the bytes verbatim and the drift test compares the checked-in
-//!   projection.
+//!   writes the bytes verbatim and the generated-output freshness gate
+//!   enforces the checked-in projection (no source-text drift test).
 
 /// The typed host environment descriptor schema and field table.
 pub mod Schema;
 
 /// Render the generated TypeScript projection.
 pub mod Project;
-
-#[cfg(test)]
-mod Test;

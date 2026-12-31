@@ -23,5 +23,5 @@
 /// Verify a detached Ed25519 signature over an update package file.
 pub mod Verify;
 
-/// Project the policy as a typed node of the universal contract graph.
+/// Project the policy as a canonical Container/Notice row and its `Verifies` links.
 pub mod Graph;

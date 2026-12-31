@@ -3,7 +3,7 @@
 /// An instruction file resource.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct ResourceChatInstruction {
 	/// The URI of the instruction file.
 	#[serde(rename = "uri", alias = "uRI")]
 	pub URI:String,

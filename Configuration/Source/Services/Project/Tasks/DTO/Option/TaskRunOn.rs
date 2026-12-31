@@ -3,7 +3,7 @@
 /// Where a task runs.
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[repr(u8)]
-pub enum Enum {
+pub enum OptionTaskRunOn {
 	/// Use the default run location.
 	Default = 0,
 

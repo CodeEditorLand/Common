@@ -14,7 +14,7 @@
 /// The scheduling lanes, isolated from `Echo::Task::Priority` so Common
 /// stays dependency-free on Echo.
 #[derive(Clone, Copy, Debug, Eq, Hash, PartialEq)]
-pub enum Enum {
+pub enum ChannelPriorityEnum {
 	/// Direct user action.
 	High,
 

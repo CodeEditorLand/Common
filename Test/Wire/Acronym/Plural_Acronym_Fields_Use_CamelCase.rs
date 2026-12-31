@@ -7,7 +7,7 @@
 
 #[test]
 fn Fn() {
-	use Common::Diagnostic::DTO::DiagnosticChangeEvent::Struct as Event;
+	use Common::Diagnostic::DTO::DiagnosticChangeEvent::DTODiagnosticChangeEvent as Event;
 	use TestSupport::{RoundTrip, Wire};
 
 	let Change = Event {

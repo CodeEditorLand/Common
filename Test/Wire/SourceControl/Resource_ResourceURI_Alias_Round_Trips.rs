@@ -7,7 +7,7 @@
 
 #[test]
 fn Fn() {
-	use Common::SourceControlManagement::DTO::Resource::Struct as Resource;
+	use Common::SourceControlManagement::DTO::Resource::DTOResource as Resource;
 	use TestSupport::{RoundTrip, Wire};
 
 	let URI = serde_json::json!({ "path": "/w/a.rs", "scheme": "file" });

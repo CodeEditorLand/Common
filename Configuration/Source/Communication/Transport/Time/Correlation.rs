@@ -12,7 +12,7 @@
 //!   `Generator::Trait` implementations own minting.
 
 /// A correlation ID.
-pub type Type = String;
+pub type TimeCorrelationType = String;
 
 /// The generator contract.
 pub mod Generator;

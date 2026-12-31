@@ -3,21 +3,21 @@
 /// A transport forbidden by policy is refused.
 #[test]
 fn Fn() {
-	let mut Constraints = Constraints::Struct::default();
+	let mut Constraints = Constraints::EnvironmentConstraints::default();
 
-	Constraints.ForbiddenTransports.push(Type::Enum::IPC);
+	Constraints.ForbiddenTransports.push(Type::TransportMessageEnum::IPC);
 
 	let Context = Native::Fn(
-		Requirement::Struct::default(),
+		Requirement::EnvironmentRequirement::default(),
 		Constraints,
-		vec![Type::Enum::IPC, Type::Enum::gRPC],
+		vec![Type::TransportMessageEnum::IPC, Type::TransportMessageEnum::gRPC],
 	);
 
-	assert!(matches!(Decide(Type::Enum::IPC, &Context), Enum::Refused(_)));
+	assert!(matches!(Decide(Type::TransportMessageEnum::IPC, &Context), SelectorAdmission::Refused(_)));
 }
 
 use super::{
-	super::{Decide::Fn as Decide, Enum},
+	super::{Decide::Fn as Decide, SelectorAdmission},
 	Support::Native,
 };
 use crate::Transport::{

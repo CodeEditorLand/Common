@@ -4,7 +4,7 @@
 /// value.
 #[test]
 fn Fn() {
-	let Configuration = Struct::default()
+	let Configuration = MessageConfiguration::default()
 		.WithDefaultTimeout(Duration::from_secs(60))
 		.WithMaximumRetries(5)
 		.WithRetryJitter(false);
@@ -18,4 +18,4 @@ fn Fn() {
 
 use std::time::Duration;
 
-use super::super::Struct;
+use super::super::MessageConfiguration;

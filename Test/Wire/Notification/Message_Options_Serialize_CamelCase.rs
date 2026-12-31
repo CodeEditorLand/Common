@@ -8,7 +8,7 @@
 
 #[test]
 fn Fn() {
-	use Common::UserInterface::DTO::Message::Struct as Message;
+	use Common::UserInterface::DTO::Message::DTOMessageRow as Message;
 	use TestSupport::{RoundTrip, Wire};
 
 	let Options = Message {

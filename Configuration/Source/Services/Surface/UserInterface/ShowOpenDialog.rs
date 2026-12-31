@@ -30,10 +30,10 @@
 /// the list of paths selected by the user, or `None` if the dialog was
 /// cancelled.
 pub fn Fn(
-	Options:Option<OpenDialog::Struct>,
-) -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, Option<Vec<PathBuf>>>
+	Options:Option<OpenDialog::DTOOpenDialog>,
+) -> Action::EffectActionRow<Arc<dyn Provider::UserInterfaceProviderTrait>, Common::ErrorCommon, Option<Vec<PathBuf>>>
 {
-	Action::Struct::New(Arc::new(move |Provider:Arc<dyn Provider::Trait>| {
+	Action::EffectActionRow::New(Arc::new(move |Provider:Arc<dyn Provider::UserInterfaceProviderTrait>| {
 		let OptionsClone = Options.clone();
 
 		Box::pin(async move { Provider.ShowOpenDialog(OptionsClone).await })

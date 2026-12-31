@@ -7,7 +7,7 @@
 /// `RPC::Workspace::WorkspaceFolder::Struct::Struct`.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct FolderWorkspaceFolderRef {
 	/// Folder URI string.
 	#[serde(rename = "uri", alias = "uRI")]
 	pub URI:String,

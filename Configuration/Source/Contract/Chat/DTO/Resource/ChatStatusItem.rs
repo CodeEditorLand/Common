@@ -3,7 +3,7 @@
 /// One chat status item.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct ResourceChatStatusItem {
 	/// The item's identifier.
 	#[serde(rename = "id", alias = "iD")]
 	pub ID:String,

@@ -3,9 +3,9 @@
 /// One notebook cell output.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct CellNotebookCellOutput {
 	/// The output's items.
-	pub Items:Vec<super::NotebookCellOutputItem::Struct>,
+	pub Items:Vec<super::NotebookCellOutputItem::CellNotebookCellOutputItem>,
 
 	/// The output's metadata.
 	pub Metadata:Option<Value>,

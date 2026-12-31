@@ -1,8 +1,8 @@
 //! # Transport::Registry::GetAllMetrics: Struct method
 
-impl Struct {
+impl SelectionRegistry {
 	/// Gets metrics for all registered transports.
-	pub fn GetAllMetrics(&self) -> BBTreeMap<String, Metrics::Struct> {
+	pub fn GetAllMetrics(&self) -> BBTreeMap<String, Metrics::StrategyMetricsRow> {
 		let mut Metrics = BBTreeMap::new();
 
 		for (Name, Transport) in &self.Transports {
@@ -22,10 +22,10 @@ use crate::Transport::{
 	Context,
 	Environment::{Constraints, Info, Platform, Requirement},
 	Error,
-	Registry::Struct,
+	Registry::SelectionRegistry,
 	Request,
 	Response,
 	Selector,
-	Strategy::{Capabilities, Metrics, Trait as StrategyTrait},
+	Strategy::{Capabilities, Metrics, ContractStrategy as StrategyTrait},
 	Type,
 };

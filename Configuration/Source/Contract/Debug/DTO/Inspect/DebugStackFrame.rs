@@ -3,7 +3,7 @@
 /// One debug stack frame.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct InspectDebugStackFrame {
 	/// The frame's identifier.
 	#[serde(rename = "id", alias = "iD")]
 	pub ID:u32,

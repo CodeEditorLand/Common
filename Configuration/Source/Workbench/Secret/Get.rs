@@ -31,8 +31,8 @@ pub fn Fn(
 	ExtensionIdentifier:String,
 
 	Key:String,
-) -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, Option<String>> {
-	Action::Struct::New(Arc::new(move |Capability:Arc<dyn Provider::Trait>| {
+) -> Action::EffectActionRow<Arc<dyn Provider::SecretProviderTrait>, Common::ErrorCommon, Option<String>> {
+	Action::EffectActionRow::New(Arc::new(move |Capability:Arc<dyn Provider::SecretProviderTrait>| {
 		let ExtensionIdentifierClone = ExtensionIdentifier.clone();
 
 		let KeyClone = Key.clone();

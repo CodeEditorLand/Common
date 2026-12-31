@@ -1,10 +1,10 @@
 //! # Transport::Error::Connection: Struct method
 
 /// Convenience constructors for common transport errors.
-impl Struct {
+impl MessageErrorRow {
 	/// Connection error: failed to connect or lost connection.
 	pub fn Connection(Message:impl Into<String>) -> Self {
-		Self::New(Code::Enum::ConnectionFailed, Message)
+		Self::New(Code::StrategyCodeEnum::ConnectionFailed, Message)
 			.WithTransportKind("unknown")
 	}
 }
@@ -12,4 +12,4 @@ impl Struct {
 use std::fmt;
 
 use crate::Transport::Strategy::Code;
-use super::super::Struct;
+use super::super::MessageErrorRow;

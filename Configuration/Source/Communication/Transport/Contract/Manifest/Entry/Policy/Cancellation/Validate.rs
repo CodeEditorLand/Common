@@ -1,6 +1,6 @@
 //! # Transport::Manifest::Entry::Policy::Cancellation::Validate: validate the cancellation policy
 
-impl super::Struct {
+impl super::PolicyCancellationRow {
 	/// Validate the cancellation policy: a supported row names its cancel
 	/// method; an unsupported row carries no method.
 	pub fn Validate(&self) -> Result<(), String> {

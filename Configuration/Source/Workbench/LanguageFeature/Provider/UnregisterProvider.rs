@@ -24,8 +24,8 @@
 /// An `Action::Struct` that resolves to `()` on success.
 pub fn Fn(
 	Handle:u32,
-) -> Action::Struct<Arc<dyn Registry::Trait>, Common::Enum, ()> {
-	Action::Struct::New(Arc::new(move |Registry:Arc<dyn Registry::Trait>| {
+) -> Action::EffectActionRow<Arc<dyn Registry::ContractRegistryTrait>, Common::ErrorCommon, ()> {
+	Action::EffectActionRow::New(Arc::new(move |Registry:Arc<dyn Registry::ContractRegistryTrait>| {
 		Box::pin(async move { Registry.UnregisterProvider(Handle).await })
 	}))
 }

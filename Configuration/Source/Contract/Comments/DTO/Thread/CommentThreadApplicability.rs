@@ -4,7 +4,7 @@
 /// state.
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[repr(u8)]
-pub enum Enum {
+pub enum ThreadCommentThreadApplicability {
 	/// Applies to the current state.
 	Current = 0,
 

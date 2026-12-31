@@ -4,29 +4,29 @@
 pub(crate) fn Fn() -> Entry {
 	let mut Row = BaseEntry();
 
-	Row.ID = "sky://configuration/changed".to_string();
+	Row.Body.ID = "sky://configuration/changed".to_string();
 
-	Row.Kind = Kind::Event;
+	Row.Body.Kind = Kind::Event;
 
-	Row.Direction = Direction::HostToClient;
+	Row.Body.Direction = Direction::HostToClient;
 
-	Row.Wire = Wire::TauriEvents;
+	Row.Body.Wire = Wire::TauriEvents;
 
-	Row.Shape = ShapeRef::New(
+	Row.Body.Shape = ShapeRef::New(
 		"ConfigurationChanged",
 		"sky://configuration/changed",
 		ShapeSource::Common,
 	);
 
-	Row.EffectClaim = None;
+	Row.Body.EffectClaim = None;
 
-	Row.Transports = vec![Wire::TauriEvents, Wire::gRPCNative];
+	Row.Body.Transports = vec![Wire::TauriEvents, Wire::gRPCNative];
 
-	Row.Priority = Priority::Enum::Low;
+	Row.Body.Priority = Priority::ChannelPriorityEnum::Low;
 
-	Row.Owner = Plane::RendererMain;
+	Row.Body.Owner = Plane::RendererMain;
 
-	Row
+	Common::Transport::Manifest::Entry::Build_Entry_Row(Row.Body.ID.clone(), Row.Body)
 }
 
 use Common::{

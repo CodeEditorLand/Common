@@ -4,23 +4,23 @@
 /// allowed list restricts selection to its members.
 #[test]
 fn Fn() {
-	let Configuration = Struct::default();
+	let Configuration = MessageConfiguration::default();
 
-	assert!(Configuration.IsAllowed(Type::Enum::gRPC));
+	assert!(Configuration.IsAllowed(Type::TransportMessageEnum::gRPC));
 
-	let Configuration = Configuration.WithForbiddenTransport(Type::Enum::gRPC);
+	let Configuration = Configuration.WithForbiddenTransport(Type::TransportMessageEnum::gRPC);
 
-	assert!(!Configuration.IsAllowed(Type::Enum::gRPC));
+	assert!(!Configuration.IsAllowed(Type::TransportMessageEnum::gRPC));
 
-	assert!(Configuration.IsAllowed(Type::Enum::IPC));
+	assert!(Configuration.IsAllowed(Type::TransportMessageEnum::IPC));
 
 	let Configuration =
-		Configuration.WithAllowedTransports(vec![Type::Enum::IPC]);
+		Configuration.WithAllowedTransports(vec![Type::TransportMessageEnum::IPC]);
 
-	assert!(!Configuration.IsAllowed(Type::Enum::gRPC));
+	assert!(!Configuration.IsAllowed(Type::TransportMessageEnum::gRPC));
 
-	assert!(Configuration.IsAllowed(Type::Enum::IPC));
+	assert!(Configuration.IsAllowed(Type::TransportMessageEnum::IPC));
 }
 
-use super::super::Struct;
+use super::super::MessageConfiguration;
 use crate::Transport::Type;

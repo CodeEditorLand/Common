@@ -2,11 +2,11 @@
 
 #[test]
 fn Fn() {
-	assert!(!Struct::New(128).IsAdmissible());
+	assert!(!BitsRecordRow::New(128).IsAdmissible());
 
-	assert!(!Struct::New(File | 128).IsAdmissible());
+	assert!(!BitsRecordRow::New(File | 128).IsAdmissible());
 
-	assert!(!Struct::New(4).IsAdmissible());
+	assert!(!BitsRecordRow::New(4).IsAdmissible());
 }
 
-use super::super::{File::Const as File, Struct};
+use super::super::{File::Const as File, BitsRecordRow};

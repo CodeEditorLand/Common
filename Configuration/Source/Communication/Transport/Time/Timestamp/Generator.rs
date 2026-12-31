@@ -11,7 +11,7 @@
 //!   return a value (for example `0`) rather than report an error.
 
 /// Generator trait for timestamps.
-pub trait Trait {
+pub trait TimestampGeneratorTrait {
 	/// Returns the current timestamp in microseconds since the Unix epoch.
-	fn Now() -> super::Type;
+	fn Now() -> super::TimeTimestamp;
 }

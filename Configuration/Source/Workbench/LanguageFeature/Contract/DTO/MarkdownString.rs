@@ -18,7 +18,7 @@
 /// active content. This is analogous to `vscode.MarkdownString`.
 #[derive(Serialize, Deserialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct DTOMarkdownString {
 	/// The markdown string content.
 	pub Value:String,
 

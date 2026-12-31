@@ -27,9 +27,9 @@
 /// An `Action::Struct` that resolves with an `Option<String>`, containing the
 /// text entered by the user, or `None` if the input box was cancelled.
 pub fn Fn(
-	Options:Option<InputBox::Struct>,
-) -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, Option<String>> {
-	Action::Struct::New(Arc::new(move |Provider:Arc<dyn Provider::Trait>| {
+	Options:Option<InputBox::DTOInputBoxRowType>,
+) -> Action::EffectActionRow<Arc<dyn Provider::UserInterfaceProviderTrait>, Common::ErrorCommon, Option<String>> {
+	Action::EffectActionRow::New(Arc::new(move |Provider:Arc<dyn Provider::UserInterfaceProviderTrait>| {
 		let OptionsClone = Options.clone();
 
 		Box::pin(async move { Provider.ShowInputBox(OptionsClone).await })

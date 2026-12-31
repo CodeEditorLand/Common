@@ -28,8 +28,8 @@
 /// propagates `Common::Enum` from `SaveAllDocuments`.
 pub fn Fn(
 	IncludeUntitled:bool,
-) -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, Vec<bool>> {
-	Action::Struct::New(Arc::new(move |Capability:Arc<dyn Provider::Trait>| {
+) -> Action::EffectActionRow<Arc<dyn Provider::DocumentProviderTrait>, Common::ErrorCommon, Vec<bool>> {
+	Action::EffectActionRow::New(Arc::new(move |Capability:Arc<dyn Provider::DocumentProviderTrait>| {
 		Box::pin(
 			async move { Capability.SaveAllDocuments(IncludeUntitled).await },
 		)

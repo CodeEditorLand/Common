@@ -4,15 +4,15 @@
 #[test]
 fn Fn() {
 	for Commit in [
-		Commit::Enum::NotStarted,
-		Commit::Enum::Committed,
-		Commit::Enum::Unknown,
+		Commit::DecisionCommit::NotStarted,
+		Commit::DecisionCommit::Committed,
+		Commit::DecisionCommit::Unknown,
 	] {
 		assert_eq!(
-			Decide(Effect::Enum::Unknown, Commit, true),
-			Enum::Unresolved
+			Decide(Effect::DecisionEffectEnum::Unknown, Commit, true),
+			RetryDecisionEnum::Unresolved
 		);
 	}
 }
 
-use super::super::{Commit, Decide::Fn as Decide, Effect, Enum};
+use super::super::{Commit, Decide::Fn as Decide, Effect, RetryDecisionEnum};

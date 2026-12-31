@@ -2,7 +2,7 @@
 
 /// Whether a row can be cancelled, and the method that cancels it.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct Struct {
+pub struct PolicyCancellationRow {
 	/// Whether cancellation is supported.
 	pub Supported:bool,
 

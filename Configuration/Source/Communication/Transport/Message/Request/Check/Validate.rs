@@ -1,6 +1,6 @@
 //! # Transport::Request::Validate: Struct method
 
-impl Struct {
+impl MessageRequestRow {
 	/// Validates the request's method, correlation id and numeric metadata.
 	///
 	/// # Errors
@@ -84,4 +84,4 @@ impl Struct {
 use serde::{Deserialize, Serialize};
 
 use crate::Transport::{Correlation, Timestamp, Type};
-use super::super::Struct;
+use super::super::MessageRequestRow;

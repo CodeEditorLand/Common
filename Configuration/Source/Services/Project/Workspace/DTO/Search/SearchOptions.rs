@@ -3,7 +3,7 @@
 /// Options common to file and text search.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct SearchSearchOptions {
 	/// The root folder to search within.
 	pub Folder:String,
 

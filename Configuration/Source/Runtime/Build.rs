@@ -5,8 +5,9 @@
 //! - Declares `Define`, the table of build-time defines that Wind, Sky and
 //!   Cocoon all substitute.
 //! - `MUST` keep `Define::Table` and
-//!   `Element/Wind/Source/Configuration/Defines.ts` in step:
-//!   `Define::tests::DefineMirrorAgrees` asserts every row and the row count.
+//!   `Element/Wind/Source/Configuration/Defines.ts` in step; the mirror is
+//!   generated from `Define::Table` by Maintain Codegen Sync and
+//!   freshness-checked by the build (no source-text drift test).
 //!
 //! ## Limits
 //!

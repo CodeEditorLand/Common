@@ -27,7 +27,7 @@ pub fn Fn(Root:&Path, Hash:fn(&str) -> bool) -> Result<Graph> {
 		bail!("asset graph root is not a directory: {}", Root.display());
 	}
 
-	let Options = Hosted::Scan::Options::Struct {
+	let Options = Hosted::Scan::Options::ScanOptionsRow {
 		Extensions:&[],
 		Suffixes:&[],
 		Skip_Directories:&[],
@@ -87,7 +87,7 @@ pub fn Fn(Root:&Path, Hash:fn(&str) -> bool) -> Result<Graph> {
 }
 
 /// Build the graph from already-hashed manifest rows.
-pub fn From_Files(Files:&[crate::Bundle::Manifest::Model::File::Struct]) -> Graph {
+pub fn From_Files(Files:&[crate::Bundle::Manifest::Model::File::ModelFile]) -> Graph {
 	let Nodes:Vec<Node> = Files
 		.iter()
 		.map(|Each| {

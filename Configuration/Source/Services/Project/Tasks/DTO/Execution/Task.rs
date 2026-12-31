@@ -3,13 +3,13 @@
 /// One task contributed by a provider.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct ExecutionTaskRow {
 	/// The task's definition, opaque because its shape depends on the task
 	/// type.
 	pub Definition:Value,
 
 	/// The task's scope.
-	pub Scope:Option<super::super::Option::TaskScope::Enum>,
+	pub Scope:Option<super::super::Option::TaskScope::OptionTaskScope>,
 
 	/// The task's display name.
 	pub Name:String,
@@ -25,7 +25,7 @@ pub struct Struct {
 
 	/// The task's presentation options.
 	pub Presentation:
-		Option<super::super::Option::TaskPresentationOptions::Struct>,
+		Option<super::super::Option::TaskPresentationOptions::OptionTaskPresentationOptions>,
 
 	/// The task's problem matchers.
 	pub ProblemMatchers:Vec<String>,

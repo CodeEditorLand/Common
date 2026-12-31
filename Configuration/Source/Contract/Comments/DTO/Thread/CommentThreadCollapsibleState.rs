@@ -3,7 +3,7 @@
 /// Whether a comment thread is collapsed.
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[repr(u8)]
-pub enum Enum {
+pub enum ThreadCommentThreadCollapsibleState {
 	/// Collapsed.
 	Collapsed = 0,
 

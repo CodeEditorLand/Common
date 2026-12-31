@@ -3,7 +3,7 @@
 /// Which exclude settings `findFiles2` follows.
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[repr(u8)]
-pub enum Enum {
+pub enum SearchExcludeSettingOptions {
 	/// Do not use any exclude settings.
 	None = 1,
 

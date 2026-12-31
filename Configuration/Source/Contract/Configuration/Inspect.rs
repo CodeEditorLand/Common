@@ -42,13 +42,13 @@ pub fn Fn(
 	Key:String,
 
 	OverridesValue:Value,
-) -> Action::Struct<
-	Arc<dyn Inspector::Trait>,
-	Common::Enum,
-	Option<InspectResult::Struct>,
+) -> Action::EffectActionRow<
+	Arc<dyn Inspector::ConfigurationInspector>,
+	Common::ErrorCommon,
+	Option<InspectResult::DTOInspectResult>,
 > {
-	Action::Struct::New(Arc::new(
-		move |Capability:Arc<dyn Inspector::Trait>| {
+	Action::EffectActionRow::New(Arc::new(
+		move |Capability:Arc<dyn Inspector::ConfigurationInspector>| {
 			let KeyClone = Key.clone();
 
 			let OverridesValueClone = OverridesValue.clone();
@@ -56,10 +56,10 @@ pub fn Fn(
 			Box::pin(async move {
 				Capability
 					.InspectConfigurationValue(KeyClone, {
-						let Eliminated:Overrides::Struct =
+						let Eliminated:Overrides::DTOOverrides =
 							serde_json::from_value(OverridesValueClone)
 								.map_err(|Error| {
-									Common::Enum::InvalidArgument {
+									Common::ErrorCommon::InvalidArgument {
 										ArgumentName:"OverridesValue"
 											.to_string(),
 

@@ -20,7 +20,7 @@
 /// An abstract service contract for an environment component that can
 /// synchronize user data with a remote storage backend.
 #[async_trait]
-pub trait Trait: Environment::Trait + Send + Sync {
+pub trait ProjectSynchronization: Environment::RuntimeEnvironment + Send + Sync {
 	/// Pushes the current local user data state to the remote sync service.
 	///
 	/// # Parameters
@@ -30,7 +30,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	/// # Errors
 	///
 	/// Returns `Err(Common::Enum)` when the push fails.
-	async fn PushUserData(&self, UserData:Value) -> Result<(), Common::Enum>;
+	async fn PushUserData(&self, UserData:Value) -> Result<(), Common::ErrorCommon>;
 
 	/// Pulls the latest user data state from the remote sync service.
 	///
@@ -42,7 +42,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	/// # Errors
 	///
 	/// Returns `Err(Common::Enum)` when the pull fails.
-	async fn PullUserData(&self) -> Result<Value, Common::Enum>;
+	async fn PullUserData(&self) -> Result<Value, Common::ErrorCommon>;
 }
 
 use async_trait::async_trait;

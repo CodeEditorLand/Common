@@ -5,28 +5,28 @@
 #[test]
 fn Fn() {
 	assert!(
-		Struct::New("valid.method")
+		MessageRequestRow::New("valid.method")
 			.WithMetadata("", "value")
 			.Validate()
 			.is_err()
 	);
 
 	assert!(
-		Struct::New("valid.method")
+		MessageRequestRow::New("valid.method")
 			.WithMetadata("bad key", "value")
 			.Validate()
 			.is_err()
 	);
 
 	assert!(
-		Struct::New("valid.method")
+		MessageRequestRow::New("valid.method")
 			.WithMetadata("key", "line\nbreak")
 			.Validate()
 			.is_err()
 	);
 
 	assert!(
-		Struct::New("valid.method")
+		MessageRequestRow::New("valid.method")
 			.WithMetadata(
 				"traceparent",
 				"00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-01",
@@ -36,4 +36,4 @@ fn Fn() {
 	);
 }
 
-use super::super::Struct;
+use super::super::MessageRequestRow;

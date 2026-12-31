@@ -23,7 +23,7 @@
 #[derive(Clone, Copy, Debug)]
 pub struct Row {
 	/// Platform the step applies to (`Windows` or `Unix`).
-	pub Platform:super::Platform::Enum,
+	pub Platform:super::Platform::TerminalPlatformEnumType,
 
 	/// Zero-based step order within the platform.
 	pub Order:u8,

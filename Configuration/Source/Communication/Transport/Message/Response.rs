@@ -23,10 +23,10 @@
 
 /// A unified response message that can be received over any transport.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct Struct {
+pub struct MessageResponseRow {
 	/// Correlation ID matching the request.
 	#[serde(rename = "correlationID", alias = "CorrelationIdentifier")]
-	pub CorrelationID:Correlation::Type,
+	pub CorrelationID:Correlation::TimeCorrelationType,
 
 	/// Success flag indicating whether the operation completed successfully.
 	pub Success:bool,
@@ -37,7 +37,7 @@ pub struct Struct {
 
 	/// Error information when `Success = false`.
 	#[serde(skip_serializing_if = "Option::is_none")]
-	pub Error:Option<Error::Struct>,
+	pub Error:Option<Error::ResponseErrorRow>,
 
 	/// Additional response metadata.
 	#[serde(skip_serializing_if = "BBTreeMap::is_empty")]
@@ -45,7 +45,7 @@ pub struct Struct {
 
 	/// Timestamp when the response was generated (microseconds since Unix
 	/// epoch).
-	pub GeneratedAt:Timestamp::Type,
+	pub GeneratedAt:Timestamp::TimeTimestamp,
 }
 
 /// Response construction.

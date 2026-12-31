@@ -2,7 +2,7 @@
 
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct MatchColumnRange {
 	/// Zero-based UTF-8 character offset where the match starts.
 	pub Start:u64,
 

@@ -69,7 +69,7 @@ pub fn Bytes(Row:&Row, Source_Root:&Path) -> Result<Vec<u8>> {
 		Source_Root.join(&Row.Source)
 	};
 
-	Local::Struct::New().Read(&Source).map_err(|Each| {
+	Local::PortLocal::New().Read(&Source).map_err(|Each| {
 		anyhow!(
 			"resource materialize read {} ({}): {Each}",
 			Row.Destination,
@@ -90,7 +90,7 @@ pub fn Fn(
 
 	let mut Outcomes:Vec<Outcome> = Vec::with_capacity(Table.Rows.len());
 
-	let Port = Local::Struct::New();
+	let Port = Local::PortLocal::New();
 
 	for Row in &Table.Rows {
 		match Row.Mode {
@@ -156,6 +156,6 @@ fn Write_If_Changed(At:&Path, Text:&str) -> Result<()> {
 use std::path::{Path, PathBuf};
 
 use anyhow::{Result, anyhow};
-use Hosted::File::Port::{Local, Provider, Provider::Trait as _};
+use Hosted::File::Port::{Local, Provider, Provider::PortProvider as _};
 
 use super::Model::{Mode, Row, Table};

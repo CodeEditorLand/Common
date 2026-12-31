@@ -3,7 +3,7 @@
 /// One old/new URI pair of a rename event.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct FileEventFileRenamePair {
 	/// The URI before the rename.
 	#[serde(rename = "oldUri", alias = "oldURI")]
 	pub OldURI:String,

@@ -1,6 +1,6 @@
 //! # Transport::Environment::BrowserCapabilities::Default: Struct implementation
 
-impl Default for Struct {
+impl Default for EnvironmentBrowserCapabilities {
 	fn default() -> Self {
 		Self {
 			SharedArrayBufferSupported:false,
@@ -14,4 +14,4 @@ impl Default for Struct {
 	}
 }
 
-use super::Struct;
+use super::EnvironmentBrowserCapabilities;

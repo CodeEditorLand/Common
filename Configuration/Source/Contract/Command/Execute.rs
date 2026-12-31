@@ -27,8 +27,8 @@ pub fn Fn(
 	CommandIdentifier:String,
 
 	Argument:Value,
-) -> Action::Struct<Arc<dyn Executor::Trait>, Common::Enum, Value> {
-	Action::Struct::New(Arc::new(move |Capability:Arc<dyn Executor::Trait>| {
+) -> Action::EffectActionRow<Arc<dyn Executor::CommandExecutor>, Common::ErrorCommon, Value> {
+	Action::EffectActionRow::New(Arc::new(move |Capability:Arc<dyn Executor::CommandExecutor>| {
 		let CommandIdentifierClone = CommandIdentifier.clone();
 
 		let ArgumentClone = Argument.clone();

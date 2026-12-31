@@ -46,6 +46,6 @@ mod Test;
 pub use Directory::Const as Directory;
 pub use File::Const as File;
 pub use Known::Const as Known;
-pub use Record::Struct;
+pub use Record::BitsRecordRow;
 pub use SymbolicLink::Const as SymbolicLink;
 pub use Unknown::Const as Unknown;

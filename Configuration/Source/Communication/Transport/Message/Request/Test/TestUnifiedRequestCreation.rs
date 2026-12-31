@@ -4,7 +4,7 @@
 /// empty.
 #[test]
 fn Fn() {
-	let Request = Struct::New("test.method");
+	let Request = MessageRequestRow::New("test.method");
 
 	assert!(!Request.Method.is_empty());
 
@@ -17,4 +17,4 @@ fn Fn() {
 	assert!(Request.TransportHint.is_none());
 }
 
-use super::super::Struct;
+use super::super::MessageRequestRow;

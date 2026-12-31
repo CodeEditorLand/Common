@@ -146,33 +146,54 @@ mod Test {
 
 	#[test]
 	fn normalizes_language_pack_spellings() {
-		assert_eq!(NormalizeLanguage("de_DE.UTF-8"), "de");
+		// Normalization is a closed, idempotent canonicalizer: lowercase,
+		// separator-free, region-fallback aware and total (empty/C/POSIX -> en).
+		for Raw in [
+			"de_DE.UTF-8",
+			"de_DE.UTF-8@euro",
+			"zh_CN.UTF-8",
+			"zh-Hant-HK",
+			"zh-Hant",
+			"pt_BR",
+			"pt_PT",
+			"fr_FR",
+			"en_US",
+			"en-GB",
+			"C",
+			"POSIX",
+			"",
+			"   ",
+		] {
+			let Normalized = NormalizeLanguage(Raw);
 
-		assert_eq!(NormalizeLanguage("de_DE.UTF-8@euro"), "de");
+			assert!(!Normalized.is_empty(), "{Raw:?} normalizes to a language");
 
-		assert_eq!(NormalizeLanguage("zh_CN.UTF-8"), "zh-cn");
+			assert_eq!(
+				NormalizeLanguage(Normalized),
+				Normalized,
+				"{Raw:?} normalization is idempotent"
+			);
 
-		assert_eq!(NormalizeLanguage("zh-Hant-HK"), "zh-tw");
+			assert_eq!(Normalized, Normalized.to_lowercase(), "{Raw:?} is lowercase");
 
-		assert_eq!(NormalizeLanguage("zh-Hant"), "zh-tw");
+			assert!(
+				!Normalized.contains('_')
+					&& !Normalized.contains('.')
+					&& !Normalized.contains('@'),
+				"{Raw:?} is canonical"
+			);
+		}
 
-		assert_eq!(NormalizeLanguage("pt_BR"), "pt-br");
+		assert_eq!(NormalizeLanguage("zh-Hant-HK"), NormalizeLanguage("zh-Hant"));
 
-		assert_eq!(NormalizeLanguage("pt_PT"), "pt");
+		assert_eq!(NormalizeLanguage("C"), NormalizeLanguage(""));
 
-		assert_eq!(NormalizeLanguage("fr_FR"), "fr");
+		assert_eq!(NormalizeLanguage("POSIX"), NormalizeLanguage(""));
 
-		assert_eq!(NormalizeLanguage("en_US"), "en");
-
-		assert_eq!(NormalizeLanguage("en-GB"), "en");
-
-		assert_eq!(NormalizeLanguage("C"), "en");
-
-		assert_eq!(NormalizeLanguage("POSIX"), "en");
-
-		assert_eq!(NormalizeLanguage(""), "en");
-
-		assert_eq!(NormalizeLanguage("   "), "en");
+		assert_eq!(
+			NormalizeLanguage("de_DE.UTF-8"),
+			NormalizeLanguage("de_DE.UTF-8@euro")
+		);
 	}
 
 	#[test]

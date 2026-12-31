@@ -22,7 +22,7 @@
 /// fulfill the contract. Separating write operations from read operations
 /// allows capabilities to be granted on a need-to-know basis.
 #[async_trait]
-pub trait Trait: Environment::Trait + Send + Sync {
+pub trait ContractWriter: Environment::RuntimeEnvironment + Send + Sync {
 	/// Writes byte content to a file.
 	///
 	/// # Errors
@@ -38,7 +38,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		Create:bool,
 
 		Overwrite:bool,
-	) -> Result<(), Common::Enum>;
+	) -> Result<(), Common::ErrorCommon>;
 
 	/// Creates a directory at the specified path.
 	///
@@ -51,7 +51,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		Path:&PathBuf,
 
 		Recursive:bool,
-	) -> Result<(), Common::Enum>;
+	) -> Result<(), Common::ErrorCommon>;
 
 	/// Deletes a file or directory.
 	///
@@ -66,7 +66,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		Recursive:bool,
 
 		UseTrash:bool,
-	) -> Result<(), Common::Enum>;
+	) -> Result<(), Common::ErrorCommon>;
 
 	/// Renames (moves) a file or directory.
 	///
@@ -81,7 +81,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		Target:&PathBuf,
 
 		Overwrite:bool,
-	) -> Result<(), Common::Enum>;
+	) -> Result<(), Common::ErrorCommon>;
 
 	/// Copies a file or directory.
 	///
@@ -96,7 +96,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		Target:&PathBuf,
 
 		Overwrite:bool,
-	) -> Result<(), Common::Enum>;
+	) -> Result<(), Common::ErrorCommon>;
 
 	/// Creates a new, empty file at the specified path. This is a convenience
 	/// method that will fail if the file already exists.
@@ -105,7 +105,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	///
 	/// Returns `Common::Enum` when the host refuses the creation or the file
 	/// already exists.
-	async fn CreateFile(&self, Path:&PathBuf) -> Result<(), Common::Enum>;
+	async fn CreateFile(&self, Path:&PathBuf) -> Result<(), Common::ErrorCommon>;
 }
 
 use std::path::PathBuf;

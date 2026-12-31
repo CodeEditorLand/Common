@@ -3,7 +3,7 @@
 /// One authentication session.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct SessionAuthenticationSession {
 	/// The session's identifier.
 	#[serde(rename = "id", alias = "iD")]
 	pub ID:String,
@@ -12,7 +12,7 @@ pub struct Struct {
 	pub AccessToken:String,
 
 	/// The account the session belongs to.
-	pub Account:super::super::Account::AuthenticationAccount::Struct,
+	pub Account:super::super::Account::AuthenticationAccount::AccountAuthenticationAccount,
 
 	/// The scopes the session granted.
 	pub Scopes:Vec<String>,

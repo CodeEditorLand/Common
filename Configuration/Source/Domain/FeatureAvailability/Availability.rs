@@ -17,50 +17,9 @@
 //!   generated Rust string tables.
 
 /// Runtime availability state for one feature or capability.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
-pub enum Availability {
-	/// Rust-native implementation active.
-	Native,
-
-	/// A reactor slice is active.
-	Reactor,
-
-	/// The non-reactor legacy path is active.
-	Legacy,
-
-	/// The echo/transport sidecar path is active.
-	Echo,
-
-	/// The default: upstream VS Code TypeScript shim.
-	UpstreamShim,
-
-	/// Extension-contributed implementation active.
-	Extension,
-
-	/// Cocoon extension-host implementation active.
-	Cocoon,
-
-	/// Not compiled or not available for this profile/flavor.
-	Unavailable,
-
-	/// Available with a documented fallback/degradation.
-	Degraded,
-}
+Carrier::Define_Closed_Enum!(Availability, Native, Reactor, Legacy, Echo, UpstreamShim, Extension, Cocoon, Unavailable, Degraded);
 
 impl Availability {
-	/// Every state in canonical declaration order.
-	pub const ALL:&'static [Availability] = &[
-		Availability::Native,
-		Availability::Reactor,
-		Availability::Legacy,
-		Availability::Echo,
-		Availability::UpstreamShim,
-		Availability::Extension,
-		Availability::Cocoon,
-		Availability::Unavailable,
-		Availability::Degraded,
-	];
-
 	/// Stable key used in generated tables, JSON artifacts and diagnostics.
 	pub fn Key(&self) -> &'static str {
 		match self {

@@ -15,7 +15,7 @@
 
 /// Why a URI-scheme table or resolution was refused.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub enum Enum {
+pub enum SchemeErrorEnum {
 	/// A required text field was empty.
 	EmptyField(String),
 
@@ -60,4 +60,4 @@ pub enum Enum {
 }
 
 /// The URI-scheme registry error type.
-pub type Error = Enum;
+pub type Error = SchemeErrorEnum;

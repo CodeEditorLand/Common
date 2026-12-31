@@ -3,7 +3,7 @@
 /// One profile-content handler's metadata.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct ShareProfileContentHandler {
 	/// The handler's identifier.
 	#[serde(rename = "id", alias = "iD")]
 	pub ID:String,

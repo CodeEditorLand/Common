@@ -4,7 +4,7 @@
 /// correlation id.
 #[test]
 fn Fn() {
-	let mut Request = Struct::New("valid.method");
+	let mut Request = MessageRequestRow::New("valid.method");
 
 	assert!(Request.Validate().is_ok());
 
@@ -19,4 +19,4 @@ fn Fn() {
 	assert!(Request.Validate().is_err());
 }
 
-use super::super::Struct;
+use super::super::MessageRequestRow;

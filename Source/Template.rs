@@ -46,4 +46,4 @@ use topcoat::{
 	view::{View, view},
 };
 
-use ::TemplateCore::Model::Struct as Model;
+use ::TemplateCore::Model::TemplateCoreModelRow as Model;

@@ -3,15 +3,15 @@
 /// Options for one text search.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct SearchTextSearchOptions {
 	/// The shared search options.
-	pub Search:super::super::Shared::SearchOptions::Struct,
+	pub Search:super::super::Shared::SearchOptions::SearchSearchOptions,
 
 	/// The maximum number of results.
 	pub MaxResults:u32,
 
 	/// The preview-size options.
-	pub PreviewOptions:Option<super::TextSearchPreviewOptions::Struct>,
+	pub PreviewOptions:Option<super::TextSearchPreviewOptions::SearchTextSearchPreviewOptions>,
 
 	/// The maximum file size in bytes.
 	pub MaxFileSize:Option<u64>,

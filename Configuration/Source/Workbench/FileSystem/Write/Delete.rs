@@ -26,8 +26,8 @@ pub fn Fn(
 	Recursive:bool,
 
 	UseTrash:bool,
-) -> Action::Struct<Arc<dyn Writer::Trait>, Common::Enum, ()> {
-	Action::Struct::New(Arc::new(move |Writer:Arc<dyn Writer::Trait>| {
+) -> Action::EffectActionRow<Arc<dyn Writer::ContractWriter>, Common::ErrorCommon, ()> {
+	Action::EffectActionRow::New(Arc::new(move |Writer:Arc<dyn Writer::ContractWriter>| {
 		let PathClone = Path.clone();
 
 		Box::pin(

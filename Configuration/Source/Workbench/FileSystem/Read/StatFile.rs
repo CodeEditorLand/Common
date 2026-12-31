@@ -21,8 +21,8 @@
 /// `Reader::Trait::StatFile` fails.
 pub fn Fn(
 	Path:PathBuf,
-) -> Action::Struct<Arc<dyn Reader::Trait>, Common::Enum, Stat::Struct> {
-	Action::Struct::New(Arc::new(move |Reader:Arc<dyn Reader::Trait>| {
+) -> Action::EffectActionRow<Arc<dyn Reader::ContractReader>, Common::ErrorCommon, Stat::DTOStat> {
+	Action::EffectActionRow::New(Arc::new(move |Reader:Arc<dyn Reader::ContractReader>| {
 		let PathClone = Path.clone();
 
 		Box::pin(async move { Reader.StatFile(&PathClone).await })

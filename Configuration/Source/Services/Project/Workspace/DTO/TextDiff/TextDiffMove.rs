@@ -3,7 +3,7 @@
 /// One detected text move between two documents.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct TextDiffTextDiffMove {
 	/// The line range in the original document that was moved.
 	pub OriginalRange:Value,
 
@@ -11,7 +11,7 @@ pub struct Struct {
 	pub ModifiedRange:Value,
 
 	/// The changes within the moved text.
-	pub Changes:Vec<super::TextDiffChange::Struct>,
+	pub Changes:Vec<super::TextDiffChange::TextDiffTextDiffChange>,
 }
 
 use serde::{Deserialize, Serialize};

@@ -3,7 +3,7 @@
 /// One remote agent host.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct QuotaRemoteAgentHost {
 	/// The host's display name.
 	pub Name:String,
 

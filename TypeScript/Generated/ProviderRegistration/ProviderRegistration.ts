@@ -10,7 +10,8 @@
 * Rust `Hosted::Registration::Broker` over `Hosted::Object::Registry<u64>`:
 * the provider key is hex-encoded as the opaque object ID and the write
 * generation is the payload. The family rows keep key-kind, selector, storage
-* and docs helpers only.
+* and docs helpers only. Ledger entries, receipts and rejections are canonical
+* Container rows (`Body` access).
 */
 
 export const ProviderRegistrationSchema = "Land.ProviderRegistration/1";
@@ -290,29 +291,29 @@ export class ProviderRegistrationBroker {
 		Owner: string,
 		Rejection: ObjectOwnershipRejection,
 	): ProviderRegistrationRefusal => {
-		if (Rejection.Kind === "Duplicate") {
+		if (Rejection.Body.Kind === "Duplicate") {
 			return {
 				Kind: "duplicate",
 				Code: "provider.registration.duplicate",
 				Family,
 				Key,
-				ExistingOwner: Rejection.ExistingOwner,
-				AttemptedOwner: Rejection.AttemptingOwner,
-				Message: `provider registration '${Key}' for family '${Family}' is already owned by '${Rejection.ExistingOwner}'; '${Rejection.AttemptingOwner}' was refused`,
+				ExistingOwner: Rejection.Body.ExistingOwner,
+				AttemptedOwner: Rejection.Body.AttemptingOwner,
+				Message: `provider registration '${Key}' for family '${Family}' is already owned by '${Rejection.Body.ExistingOwner}'; '${Rejection.Body.AttemptingOwner}' was refused`,
 			};
 		}
-		if (Rejection.Kind === "NotOwner") {
+		if (Rejection.Body.Kind === "NotOwner") {
 			return {
 				Kind: "not-owner",
 				Code: "provider.registration.not-owner",
 				Family,
 				Key,
-				ExistingOwner: Rejection.ExistingOwner,
-				AttemptedOwner: Rejection.AttemptingOwner,
-				Message: `provider registration '${Key}' for family '${Family}' is owned by '${Rejection.ExistingOwner}', not '${Rejection.AttemptingOwner}'`,
+				ExistingOwner: Rejection.Body.ExistingOwner,
+				AttemptedOwner: Rejection.Body.AttemptingOwner,
+				Message: `provider registration '${Key}' for family '${Family}' is owned by '${Rejection.Body.ExistingOwner}', not '${Rejection.Body.AttemptingOwner}'`,
 			};
 		}
-		if (Rejection.Kind === "Unknown") {
+		if (Rejection.Body.Kind === "Unknown") {
 			return {
 				Kind: "unknown",
 				Code: "provider.registration.unknown",
@@ -321,7 +322,7 @@ export class ProviderRegistrationBroker {
 				Message: `provider registration '${Key}' for family '${Family}' is not registered`,
 			};
 		}
-		if (Rejection.Kind === "InvalidOwner") {
+		if (Rejection.Body.Kind === "InvalidOwner") {
 			return {
 				Kind: "invalid",
 				Code: "provider.registration.invalid",
@@ -347,8 +348,8 @@ export class ProviderRegistrationBroker {
 	): ProviderRegistrationEntry => ({
 		Family,
 		Key,
-		Owner: Entry.Owner,
-		Generation: Entry.Value,
+		Owner: Entry.Body.Owner,
+		Generation: Entry.Body.Value,
 	});
 
 	Register(Family: string, Key: string, Owner: string): ProviderRegistrationResult {
@@ -403,7 +404,7 @@ export class ProviderRegistrationBroker {
 
 		return ProviderRegistrationAccepted({
 			Entry: { Family, Key, Owner, Generation },
-			Created: Updated.Value.Created,
+			Created: Updated.Value.Body.Created,
 		});
 	}
 

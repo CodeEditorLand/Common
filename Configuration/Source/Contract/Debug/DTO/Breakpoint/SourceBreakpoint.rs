@@ -3,9 +3,9 @@
 /// A breakpoint in a source file.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct BreakpointSourceBreakpoint {
 	/// The breakpoint's base fields.
-	pub Breakpoint:super::Breakpoint::Struct,
+	pub Breakpoint:super::Breakpoint::BreakpointBreakpoint,
 
 	/// The source URI.
 	#[serde(rename = "uri", alias = "uRI")]

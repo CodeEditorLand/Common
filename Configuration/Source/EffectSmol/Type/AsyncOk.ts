@@ -5,6 +5,6 @@
  */
 
 /** Successful `Async` value carrying `ok: true` and `value`. */
-type Type<T> = { readonly ok: true; readonly value: T };
+type TypeAsyncOk<T> = { readonly ok: true; readonly value: T };
 
-export type { Type as default };
+export type { TypeAsyncOk as default };

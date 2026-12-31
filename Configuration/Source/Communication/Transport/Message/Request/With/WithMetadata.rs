@@ -1,6 +1,6 @@
 //! # Transport::Request::WithMetadata: Struct method
 
-impl Struct {
+impl MessageRequestRow {
 	/// Adds a metadata key-value pair.
 	pub fn WithMetadata(
 		mut self,
@@ -18,4 +18,4 @@ impl Struct {
 use serde::{Deserialize, Serialize};
 
 use crate::Transport::{Correlation, Timestamp, Type};
-use super::super::Struct;
+use super::super::MessageRequestRow;

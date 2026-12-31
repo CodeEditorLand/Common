@@ -1,20 +1,20 @@
 //! # Transport::Selector::Rank::EstimateLatencyMilliseconds: estimates typical latency for a transport type in milliseconds
 
-impl super::super::Struct {
+impl super::super::SelectionSelectorRow {
 	/// Estimates typical latency for a transport type in milliseconds.
 	pub(super) fn EstimateLatencyMilliseconds(
 		&self,
 
-		TransportKind:Type::Enum,
+		TransportKind:Type::TransportMessageEnum,
 	) -> u64 {
 		match TransportKind {
-			Type::Enum::IPC => 1,
+			Type::TransportMessageEnum::IPC => 1,
 
-			Type::Enum::gRPC => 5,
+			Type::TransportMessageEnum::gRPC => 5,
 
-			Type::Enum::WASM => 20,
+			Type::TransportMessageEnum::WASM => 20,
 
-			Type::Enum::Unknown => u64::MAX,
+			Type::TransportMessageEnum::Unknown => u64::MAX,
 		}
 	}
 }

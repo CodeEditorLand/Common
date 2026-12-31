@@ -3,20 +3,20 @@
 /// Each elementary value maps to its named variant.
 #[test]
 fn Fn() {
-	assert_eq!(Struct::New(Unknown).ToEnum(), Some(Enum::Unknown));
+	assert_eq!(BitsRecordRow::New(Unknown).ToEnum(), Some(ContractDTOEnum::Unknown));
 
-	assert_eq!(Struct::New(File).ToEnum(), Some(Enum::File));
+	assert_eq!(BitsRecordRow::New(File).ToEnum(), Some(ContractDTOEnum::File));
 
-	assert_eq!(Struct::New(Directory).ToEnum(), Some(Enum::Directory));
+	assert_eq!(BitsRecordRow::New(Directory).ToEnum(), Some(ContractDTOEnum::Directory));
 
-	assert_eq!(Struct::New(SymbolicLink).ToEnum(), Some(Enum::SymbolicLink));
+	assert_eq!(BitsRecordRow::New(SymbolicLink).ToEnum(), Some(ContractDTOEnum::SymbolicLink));
 }
 
 use super::super::{
 	Directory::Const as Directory,
 	File::Const as File,
-	Struct,
+	BitsRecordRow,
 	SymbolicLink::Const as SymbolicLink,
 	Unknown::Const as Unknown,
 };
-use crate::FileSystem::DTO::Type::Enum;
+use crate::FileSystem::DTO::Type::ContractDTOEnum;

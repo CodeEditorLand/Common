@@ -33,7 +33,7 @@
 /// the final, merged configuration values and handle requests to update those
 /// values in their persistent storage (e.g., `settings.json` files).
 #[async_trait]
-pub trait Trait: Environment::Trait + Send + Sync {
+pub trait ConfigurationProvider: Environment::RuntimeEnvironment + Send + Sync {
 	/// Retrieves a configuration value for a given section or key, applying
 	/// specified overrides.
 	///
@@ -63,8 +63,8 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		Section:Option<String>,
 
-		Overrides:Overrides::Struct,
-	) -> Result<Value, Common::Enum>;
+		Overrides:Overrides::DTOOverrides,
+	) -> Result<Value, Common::ErrorCommon>;
 
 	/// Updates a configuration value at a specific key and target scope.
 	///
@@ -91,10 +91,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		Target:Target::Enum,
 
-		Overrides:Overrides::Struct,
+		Overrides:Overrides::DTOOverrides,
 
 		ScopeToLanguage:Option<bool>,
-	) -> Result<(), Common::Enum>;
+	) -> Result<(), Common::ErrorCommon>;
 
 	/// Subscribes to `workspace.onDidChangeConfiguration` for
 	/// `ListenerHandle`.
@@ -105,10 +105,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		ListenerHandle:u32,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Configuration::OnDidChangeConfiguration".to_string(),
 		})
 	}

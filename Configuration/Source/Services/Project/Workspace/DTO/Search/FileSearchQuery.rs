@@ -3,7 +3,7 @@
 /// The parameters of one file-search query.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct SearchFileSearchQuery {
 	/// The search pattern matched against file paths.
 	pub Pattern:String,
 }

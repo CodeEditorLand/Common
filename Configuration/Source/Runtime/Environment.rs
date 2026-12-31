@@ -30,7 +30,7 @@
 /// The `Send + Sync + 'static` bounds are critical, ensuring that the
 /// environment can be safely shared across asynchronous tasks and threads,
 /// which is essential for a concurrent application.
-pub trait Trait: Send + Sync + 'static {}
+pub trait RuntimeEnvironment: Send + Sync + 'static {}
 
 /// A blanket implementation that allows a shared, reference-counted pointer to
 /// an environment (`Arc<TEnvironment>`) to also be treated as one.

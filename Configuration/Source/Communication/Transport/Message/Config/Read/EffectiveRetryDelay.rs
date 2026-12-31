@@ -1,6 +1,6 @@
 //! # Transport::Config::EffectiveRetryDelay: Struct method
 
-impl Struct {
+impl MessageConfiguration {
 	/// Gets the effective retry delay for a given attempt number, considering
 	/// jitter.
 	///
@@ -42,4 +42,4 @@ use std::time::Duration;
 use serde::{Deserialize, Serialize};
 
 use crate::Transport::Type;
-use super::super::Struct;
+use super::super::MessageConfiguration;

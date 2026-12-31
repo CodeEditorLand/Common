@@ -6,7 +6,7 @@
  * ## Contract
  *
  * - `Async` MUST round-trip `succeed`/`fail`, convert a thrown error from `from` to `UnhandledError`, and reject a thrown error from `try` as `ok: false`; `map` transforms ok values while passing errors through.
- * - `createToken` MUST return the same symbol for the same name and distinct symbols for different names; `get` MUST memoise and throw on unknown tokens; `freeze` MUST prevent registration; `registerAll` MUST wire multiple tokens; `createMockLayer` MUST register a mock factory.
+ * - `CreateServiceToken` MUST return the same symbol for the same name and distinct symbols for different names; `get` MUST memoise and throw on unknown tokens; `freeze` MUST prevent registration; `registerAll` MUST wire multiple tokens; `CreateMockServiceLayer` MUST register a mock factory.
  * - `createRef` MUST return the initial value, apply `set`/`update`, and notify subscribers on `set` until unsubscribed.
  * - `createPubSub` MUST fan out to all subscribers, stop after unsubscribe, and track `subscriberCount`.
  * - `Ok`/`Err` MUST produce `AsyncOk`/`AsyncErr` shapes that `isOk`/`isErr` narrow.
@@ -21,13 +21,13 @@
 
 import { describe, expect, it } from "vitest";
 
-import createContainer from "../Configuration/Source/Container/Function/CreateContainer.js";
+import CreateServiceContainer from "../Configuration/Source/ServiceContainer/Function/CreateContainer.js";
 
-import createLayer from "../Configuration/Source/Container/Function/CreateLayer.js";
+import CreateServiceLayer from "../Configuration/Source/ServiceContainer/Function/CreateLayer.js";
 
-import createMockLayer from "../Configuration/Source/Container/Function/CreateMockLayer.js";
+import CreateMockServiceLayer from "../Configuration/Source/ServiceContainer/Function/CreateMockLayer.js";
 
-import createToken from "../Configuration/Source/Container/Function/CreateToken.js";
+import CreateServiceToken from "../Configuration/Source/ServiceContainer/Function/CreateToken.js";
 
 import Async from "../Configuration/Source/EffectSmol/Value/Async.js";
 
@@ -111,25 +111,25 @@ describe("Async", () => {
 
 describe("Container", () => {
 	it("token identity - same name produces same symbol", () => {
-		const A = createToken<number>("SameService");
+		const A = CreateServiceToken<number>("SameService");
 
-		const B = createToken<number>("SameService");
+		const B = CreateServiceToken<number>("SameService");
 
 		expect(A).toBe(B);
 	});
 
 	it("token uniqueness - different names are distinct", () => {
-		const A = createToken<number>("ServiceA");
+		const A = CreateServiceToken<number>("ServiceA");
 
-		const B = createToken<number>("ServiceB");
+		const B = CreateServiceToken<number>("ServiceB");
 
 		expect(A).not.toBe(B);
 	});
 
 	it("register + get synchronous service", () => {
-		const Token = createToken<{ value: number }>("SyncSvc");
+		const Token = CreateServiceToken<{ value: number }>("SyncSvc");
 
-		const container = createContainer();
+		const container = CreateServiceContainer();
 
 		container.register(Token, () => ({ value: 42 }));
 
@@ -137,9 +137,9 @@ describe("Container", () => {
 	});
 
 	it("get is memoised (same instance)", () => {
-		const Token = createToken<object>("MemoSvc");
+		const Token = CreateServiceToken<object>("MemoSvc");
 
-		const container = createContainer();
+		const container = CreateServiceContainer();
 
 		container.register(Token, () => ({}));
 
@@ -147,19 +147,19 @@ describe("Container", () => {
 	});
 
 	it("get throws on unknown token", () => {
-		const Token = createToken<unknown>("UnknownSvc");
+		const Token = CreateServiceToken<unknown>("UnknownSvc");
 
-		const container = createContainer();
+		const container = CreateServiceContainer();
 
 		expect(() => container.get(Token)).toThrow();
 	});
 
 	it("registerAll wires multiple tokens", () => {
-		const NumToken = createToken<number>("Num");
+		const NumToken = CreateServiceToken<number>("Num");
 
-		const StrToken = createToken<string>("Str");
+		const StrToken = CreateServiceToken<string>("Str");
 
-		const container = createContainer();
+		const container = CreateServiceContainer();
 
 		container.registerAll([
 			[NumToken, () => 1],
@@ -173,22 +173,22 @@ describe("Container", () => {
 	});
 
 	it("freeze prevents further registration", () => {
-		const Token = createToken<number>("FrozenSvc");
+		const Token = CreateServiceToken<number>("FrozenSvc");
 
-		const container = createContainer().freeze();
+		const container = CreateServiceContainer().freeze();
 
 		expect(() => container.register(Token, () => 1)).toThrow();
 	});
 
-	it("createMockLayer overrides via container", () => {
-		const Token = createToken<number>("MockSvc");
+	it("CreateMockServiceLayer overrides via container", () => {
+		const Token = CreateServiceToken<number>("MockSvc");
 
-		const mock = createMockLayer(Token, 99);
+		const mock = CreateMockServiceLayer(Token, 99);
 
-		const container = createContainer();
+		const container = CreateServiceContainer();
 
-		container.register(mock.token, mock.factory, {
-			deps: mock.deps as ServiceToken<unknown>[],
+		container.register(mock.Body.token, mock.Body.factory, {
+			deps: mock.Body.deps as ServiceToken<unknown>[],
 		});
 
 		expect(container.get(Token)).toBe(99);
@@ -320,4 +320,4 @@ describe("Result", () => {
 });
 
 // TypeScript import only - keep type reference alive
-type ServiceToken<T> = ReturnType<typeof createToken<T>>;
+type ServiceToken<T> = ReturnType<typeof CreateServiceToken<T>>;

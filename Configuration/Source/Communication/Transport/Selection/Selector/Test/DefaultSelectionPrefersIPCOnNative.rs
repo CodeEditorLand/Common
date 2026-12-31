@@ -4,12 +4,12 @@
 #[test]
 fn Fn() {
 	assert_eq!(
-		Struct::New()
-			.SelectBest(&Native::Fn(Requirement::Struct::default()))
+		SelectionSelectorRow::New()
+			.SelectBest(&Native::Fn(Requirement::EnvironmentRequirement::default()))
 			.expect("a candidate should be eligible"),
 		"IPC"
 	);
 }
 
-use super::{super::Struct, Support::Native};
+use super::{super::SelectionSelectorRow, Support::Native};
 use crate::Transport::Environment::Requirement;

@@ -3,7 +3,7 @@
 /// What caused a text-editor selection change.
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[repr(u8)]
-pub enum Enum {
+pub enum EditorTextEditorSelectionChangeKind {
 	/// A keyboard action.
 	Keyboard = 1,
 

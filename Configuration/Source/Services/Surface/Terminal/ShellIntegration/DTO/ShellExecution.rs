@@ -3,7 +3,7 @@
 /// One shell execution command line.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct DTOShellExecution {
 	/// The full command line.
 	pub CommandLine:String,
 

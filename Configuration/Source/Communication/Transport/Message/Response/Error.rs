@@ -17,9 +17,9 @@
 
 /// Error information within a response.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct Struct {
+pub struct ResponseErrorRow {
 	/// Error code indicating the failure type.
-	pub Code:Code::Enum,
+	pub Code:Code::StrategyCodeEnum,
 
 	/// Human-readable error message.
 	pub Message:String,

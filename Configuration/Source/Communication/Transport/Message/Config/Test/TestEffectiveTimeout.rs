@@ -5,7 +5,7 @@
 #[test]
 fn Fn() {
 	let Configuration =
-		Struct::default().WithDefaultTimeout(Duration::from_secs(30));
+		MessageConfiguration::default().WithDefaultTimeout(Duration::from_secs(30));
 
 	assert_eq!(Configuration.EffectiveTimeout(None), Duration::from_secs(30));
 
@@ -17,4 +17,4 @@ fn Fn() {
 
 use std::time::Duration;
 
-use super::super::Struct;
+use super::super::MessageConfiguration;

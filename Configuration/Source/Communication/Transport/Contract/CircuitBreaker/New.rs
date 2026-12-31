@@ -1,8 +1,8 @@
 //! # Transport::CircuitBreaker::New: creates a new circuit breaker with the given configuration
 
-impl super::Struct {
+impl super::ContractCircuitBreaker {
 	/// Creates a new circuit breaker with the given configuration.
-	pub fn New(Configuration:super::Configuration::Struct) -> Self {
+	pub fn New(Configuration:super::Configuration::CircuitBreakerConfigurationRow) -> Self {
 		Self::With_Clock(
 			Configuration,
 			Arc::new(Hosted::Time::System_Clock::New()),
@@ -11,7 +11,7 @@ impl super::Struct {
 
 	/// Creates a new circuit breaker over an injected clock.
 	pub fn With_Clock(
-		Configuration:super::Configuration::Struct,
+		Configuration:super::Configuration::CircuitBreakerConfigurationRow,
 
 		Clock:Arc<dyn Hosted::Time::Clock>,
 	) -> Self {

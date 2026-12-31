@@ -3,7 +3,7 @@
 /// One line-level change between two documents.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct TextDiffTextDiffChange {
 	/// The line range in the original document.
 	pub OriginalRange:Value,
 
@@ -11,7 +11,7 @@ pub struct Struct {
 	pub ModifiedRange:Value,
 
 	/// The character-level changes within this line range change.
-	pub InnerChanges:Option<Vec<super::TextDiffInnerChange::Struct>>,
+	pub InnerChanges:Option<Vec<super::TextDiffInnerChange::TextDiffTextDiffInnerChange>>,
 }
 
 use serde::{Deserialize, Serialize};

@@ -3,7 +3,7 @@
 /// The descriptor returned by `workspace.getRemoteExecServer`.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct FolderRemoteExecServer {
 	/// The remote authority the server belongs to.
 	pub Authority:String,
 

@@ -20,7 +20,7 @@
 /// The content and security options of a Webview.
 #[derive(Serialize, Deserialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct WebviewDTORow {
 	/// Enables the use of `vscode:command:` URIs within the Webview.
 	#[serde(rename = "enableCommandUris", alias = "enableCommandURIs")]
 	pub EnableCommandURIs:Option<bool>,

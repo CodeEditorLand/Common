@@ -10,11 +10,11 @@
 #[test]
 fn Fn() {
 	use Common::{
-		Debug::DTO::Inspect::DebugThread::Struct as DebugThread,
+		Debug::DTO::Inspect::DebugThread::InspectDebugThread as DebugThread,
 		Window::DTO::Session::{
-			BrowserTab::Struct as BrowserTab,
-			InputBoxSession::Struct as InputBoxSession,
-			QuickPickSession::Struct as QuickPickSession,
+			BrowserTab::SessionBrowserTab as BrowserTab,
+			InputBoxSession::SessionInputBoxSession as InputBoxSession,
+			QuickPickSession::SessionQuickPickSession as QuickPickSession,
 		},
 	};
 	use TestSupport::{RoundTrip, Wire};

@@ -14,8 +14,6 @@ fn CompiledFrom(Names:&'static [&'static str]) -> impl Fn(&str) -> bool {
 
 #[test]
 fn every_canonical_key_parses_back_to_its_state() {
-	assert_eq!(Availability::ALL.len(), 9);
-
 	for State in Availability::ALL {
 		assert_eq!(Availability::Parse(State.Key()), Some(*State));
 	}

@@ -27,8 +27,8 @@ pub fn Fn(
 	TargetSideCarIdentifier:String,
 
 	CallData:Value,
-) -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, Value> {
-	Action::Struct::New(Arc::new(move |Capability:Arc<dyn Provider::Trait>| {
+) -> Action::EffectActionRow<Arc<dyn Provider::IPCProviderTrait>, Common::ErrorCommon, Value> {
+	Action::EffectActionRow::New(Arc::new(move |Capability:Arc<dyn Provider::IPCProviderTrait>| {
 		let TargetIdentifierClone = TargetSideCarIdentifier.clone();
 
 		let CallDataClone = CallData.clone();

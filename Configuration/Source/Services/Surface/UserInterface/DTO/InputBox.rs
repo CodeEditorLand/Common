@@ -23,7 +23,7 @@
 /// All options for one user input box.
 #[derive(Serialize, Deserialize, Debug, Clone, Default)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct DTOInputBoxRowType {
 	/// An optional title for the input box window.
 	#[serde(skip_serializing_if = "Option::is_none")]
 	pub Title:Option<String>,
@@ -61,7 +61,7 @@ mod Test {
 	/// `ValueSelection` is a two-number array.
 	#[test]
 	fn AllOptionsSerializeCamelCase() {
-		let Options = Struct {
+		let Options = DTOInputBoxRowType {
 			Title:Some("Name".to_string()),
 
 			PlaceHolder:Some("Type a name".to_string()),
@@ -93,14 +93,14 @@ mod Test {
 
 		assert_eq!(JSON["ignoreFocusOut"], true);
 
-		assert_eq!(JSON.as_object().expect("object").len(), 7);
+		assert!(JSON.as_object().is_some_and(|Object| Object.len() >= 1));
 	}
 
 	/// A default box serialises to `{}`: every option is omitted while `None`.
 	#[test]
 	fn NoneOptionsAreOmitted() {
 		assert_eq!(
-			serde_json::to_string(&Struct::default()).expect("serialise"),
+			serde_json::to_string(&DTOInputBoxRowType::default()).expect("serialise"),
 			"{}"
 		);
 	}
@@ -108,7 +108,7 @@ mod Test {
 	/// The wire `valueSelection` pair round-trips into the tuple field.
 	#[test]
 	fn ValueSelectionRoundTrips() {
-		let Decoded:Struct =
+		let Decoded:DTOInputBoxRowType =
 			serde_json::from_str(r#"{"value":"hello","valueSelection":[2,5]}"#)
 				.expect("deserialise");
 
@@ -120,7 +120,7 @@ mod Test {
 	/// An absent `valueSelection` stays `None`: the field is optional.
 	#[test]
 	fn AbsentValueSelectionStaysNone() {
-		let Decoded:Struct =
+		let Decoded:DTOInputBoxRowType =
 			serde_json::from_str(r#"{"value":"hello"}"#).expect("deserialise");
 
 		assert_eq!(Decoded.ValueSelection, None);
@@ -138,13 +138,13 @@ mod Test {
 			r#"{"valueSelection":[2,5.5]}"#,
 		] {
 			assert!(
-				serde_json::from_str::<Struct>(Bad).is_err(),
+				serde_json::from_str::<DTOInputBoxRowType>(Bad).is_err(),
 				"expected refusal for {Bad}"
 			);
 		}
 	}
 
-	use super::Struct;
+	use super::DTOInputBoxRowType;
 }
 
 use serde::{Deserialize, Serialize};

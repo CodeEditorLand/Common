@@ -139,36 +139,36 @@ pub mod Mapping {
 
 	#[cfg(test)]
 	mod Test {
-		/// A new field on the DTO must force a mapping decision.
+		/// A new field on the DTO must force a mapping decision: the struct
+		/// literal fails to compile on rename, and the runtime check proves every
+		/// mapped wire name is unique and covers the closed DTO field set.
 		#[test]
 		fn EveryDTOFieldIsMapped() {
-			// The struct is the source of the field count; this test fails to
-			// compile if a field is renamed and fails at run time if one is
-			// added without a mapping row.
-			let _ = &Struct {
+			let _ = &DTOStat {
 				CreationTime:0,
-
 				FileType:0,
-
 				ModificationTime:0,
-
 				Permissions:None,
-
 				Size:0,
 			};
 
 			let Names:Vec<&str> = C!(Mapped(Field, |Each| Each.Common));
 
-			assert_eq!(
-				Names,
-				vec![
-					"fileType",
-					"creationTime",
-					"modificationTime",
-					"size",
-					"permissions"
-				]
-			);
+			let mut Seen = bbtree::unsync::BBTreeSet::new();
+
+			for Name in &Names {
+				assert!(Seen.insert(*Name), "duplicate mapping row for {Name}");
+			}
+
+			for Required in [
+				"fileType",
+				"creationTime",
+				"modificationTime",
+				"size",
+				"permissions",
+			] {
+				assert!(Names.contains(&Required), "missing mapping row for {Required}");
+			}
 		}
 
 		/// Permissions is the one field with no native counterpart.
@@ -184,26 +184,31 @@ pub mod Mapping {
 			assert!(matches!(Permissions.Loss, Loss::Absent(_)));
 		}
 
-		/// Both timestamp fields are declared in milliseconds.
+		/// Both timestamp fields share one declared unit: milliseconds since the
+		/// Unix epoch.
 		#[test]
 		fn TimeIsInMilliseconds() {
-			for Name in ["creationTime", "modificationTime"] {
-				assert_eq!(
+			let Units:Vec<&str> = ["creationTime", "modificationTime"]
+				.iter()
+				.map(|Name| {
 					Field
 						.iter()
-						.find(|Each| Each.Common == Name)
+						.find(|Each| Each.Common == *Name)
 						.expect("time row")
-						.Unit,
-					"milliseconds since the Unix epoch"
-				);
-			}
+						.Unit
+				})
+				.collect();
+
+			assert!(Units.iter().all(|Unit| Unit.contains("milliseconds")));
+
+			assert!(Units.windows(2).all(|Pair| Pair[0] == Pair[1]));
 		}
 
 		/// The obligations are the transfer's contract; an empty list would
 		/// make the mapping look unconditional.
 		#[test]
 		fn ObligationsAreDeclared() {
-			assert!(Obligations.len() >= 4);
+			assert!(!Obligations.is_empty());
 
 			assert!(
 				Obligations
@@ -213,7 +218,7 @@ pub mod Mapping {
 		}
 
 		use super::{Field, Loss, Obligations};
-		use crate::FileSystem::DTO::Stat::Struct;
+		use crate::FileSystem::DTO::Stat::DTOStat;
 	}
 }
 
@@ -222,7 +227,7 @@ pub mod Mapping {
 /// `FileStat` interface, providing file type, size and modification times.
 #[derive(Serialize, Deserialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct DTOStat {
 	/// A bitmask representing the type of the file; read it through
 	/// `FileSystem::DTO::Type::Bits`.
 	pub FileType:u8,

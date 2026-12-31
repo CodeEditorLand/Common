@@ -3,7 +3,7 @@
 /// The product plane that owns a manifest row: a typed view of
 /// `Store::Foundation::Vocabulary::Plane`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
-pub enum Enum {
+pub enum VocabularyPlane {
 	/// The renderer main process
 	/// (`Store::Foundation::Vocabulary::Plane::Renderer_Main`).
 	RendererMain,

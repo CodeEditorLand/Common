@@ -1,11 +1,11 @@
 //! # Transport::Error::MessageTooLarge: Struct method
 
 /// Convenience constructors for common transport errors.
-impl Struct {
+impl MessageErrorRow {
 	/// Message too large error.
 	pub fn MessageTooLarge(Size:usize, MaximumSize:usize) -> Self {
 		Self::New(
-			Code::Enum::MessageTooLarge,
+			Code::StrategyCodeEnum::MessageTooLarge,
 			format!("Message size {} exceeds maximum {}", Size, MaximumSize),
 		)
 		.WithContext("size", &Size.to_string())
@@ -16,4 +16,4 @@ impl Struct {
 use std::fmt;
 
 use crate::Transport::Strategy::Code;
-use super::super::super::Struct;
+use super::super::super::MessageErrorRow;

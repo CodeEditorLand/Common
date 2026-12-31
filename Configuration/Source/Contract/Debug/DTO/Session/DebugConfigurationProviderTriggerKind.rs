@@ -3,7 +3,7 @@
 /// When a debug configuration provider is invoked.
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[repr(u8)]
-pub enum Enum {
+pub enum SessionDebugConfigurationProviderTriggerKind {
 	/// The provider is asked for initial configurations.
 	Initial = 1,
 

@@ -9,7 +9,7 @@
 
 #[test]
 fn Fn() {
-	use Common::Window::DTO::Session::InputBoxSession::Struct as Session;
+	use Common::Window::DTO::Session::InputBoxSession::SessionInputBoxSession as Session;
 	use TestSupport::{RoundTrip, Wire};
 
 	let Full = Session {

@@ -30,15 +30,15 @@ pub mod DTO;
 
 /// The progress-reporting contract for an environment component.
 #[async_trait]
-pub trait Trait: Environment::Trait + Send + Sync {
+pub trait WorkbenchProgress: Environment::RuntimeEnvironment + Send + Sync {
 	/// Begins a progress operation and returns its handle.
 	async fn BeginProgress(
 		&self,
 
-		Location:DTO::ProgressLocation::Enum,
+		Location:DTO::ProgressLocation::DTOProgressLocation,
 
 		Options:Value,
-	) -> Result<u32, Common::Enum>;
+	) -> Result<u32, Common::ErrorCommon>;
 
 	/// Reports progress for the operation identified by `Handle`.
 	async fn ReportProgress(
@@ -47,10 +47,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		Handle:u32,
 
 		Value:Value,
-	) -> Result<(), Common::Enum>;
+	) -> Result<(), Common::ErrorCommon>;
 
 	/// Ends the progress operation identified by `Handle`.
-	async fn EndProgress(&self, Handle:u32) -> Result<(), Common::Enum>;
+	async fn EndProgress(&self, Handle:u32) -> Result<(), Common::ErrorCommon>;
 }
 
 use async_trait::async_trait;

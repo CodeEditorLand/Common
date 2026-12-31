@@ -43,7 +43,7 @@ pub struct Row {
 	pub Owner:&'static str,
 
 	/// Capabilities this scheme exposes.
-	pub Capabilities:&'static [super::Capability::Enum],
+	pub Capabilities:&'static [super::Capability::SchemeCapabilityEnum],
 
 	/// Ingress `Origin` values allowed to name the scheme.
 	pub Origins:&'static [&'static str],

@@ -51,7 +51,7 @@
 /// Abstracts away the specific UI framework (e.g., Tauri, Electron) used by
 /// the host.
 #[async_trait]
-pub trait Trait: Environment::Trait + Send + Sync {
+pub trait WebviewProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
 	/// Creates a new Webview panel.
 	///
 	/// # Parameters
@@ -90,7 +90,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		// DTO: Webview::DTO
 		ContentOptionsValue:Value,
-	) -> Result<String, Common::Enum>;
+	) -> Result<String, Common::ErrorCommon>;
 
 	/// Disposes of a Webview panel, removing it from the UI.
 	///
@@ -104,7 +104,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		Handle:String,
-	) -> Result<(), Common::Enum>;
+	) -> Result<(), Common::ErrorCommon>;
 
 	/// Reveals an existing Webview panel, bringing it to the front.
 	///
@@ -123,7 +123,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		// DTO: WebviewShowOptionsDTO
 		ShowOptionsValue:Value,
-	) -> Result<(), Common::Enum>;
+	) -> Result<(), Common::ErrorCommon>;
 
 	/// Sets various options for a Webview panel, such as its title and icon
 	/// path.
@@ -143,7 +143,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		Handle:String,
 
 		OptionsValue:Value,
-	) -> Result<(), Common::Enum>;
+	) -> Result<(), Common::ErrorCommon>;
 
 	/// Sets the HTML content of a Webview panel.
 	///
@@ -161,7 +161,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		Handle:String,
 
 		HTML:String,
-	) -> Result<(), Common::Enum>;
+	) -> Result<(), Common::ErrorCommon>;
 
 	/// Posts a message from the extension host to the Webview content script.
 	///
@@ -181,7 +181,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		Handle:String,
 
 		Message:Value,
-	) -> Result<bool, Common::Enum>;
+	) -> Result<bool, Common::ErrorCommon>;
 
 	/// Registers a webview panel serializer for `ViewType`.
 	async fn RegisterWebviewPanelSerializer(
@@ -194,10 +194,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		SideCarIdentifier:String,
 
 		Options:Option<Value>,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = (ViewType, ProviderHandle, SideCarIdentifier, Options);
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Webview::RegisterWebviewPanelSerializer".to_string(),
 		})
 	}
@@ -213,10 +213,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		SideCarIdentifier:String,
 
 		Options:Option<Value>,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = (ViewID, ProviderHandle, SideCarIdentifier, Options);
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Webview::RegisterWebviewViewProvider".to_string(),
 		})
 	}
@@ -226,10 +226,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		ViewID:String,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = ViewID;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Webview::UnregisterWebviewViewProvider".to_string(),
 		})
 	}
@@ -239,10 +239,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		ViewType:String,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = ViewType;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Webview::UnregisterWebviewPanelSerializer".to_string(),
 		})
 	}
@@ -254,10 +254,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		Handle:String,
 
 		Paused:bool,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = (Handle, Paused);
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Webview::SetWebviewPaused".to_string(),
 		})
 	}
@@ -269,10 +269,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		Handle:String,
 
 		Offline:bool,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = (Handle, Offline);
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Webview::SetWebviewOffline".to_string(),
 		})
 	}
@@ -285,10 +285,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		Handle:String,
 
 		Cluster:Option<String>,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = (Handle, Cluster);
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Webview::SetWebviewCluster".to_string(),
 		})
 	}
@@ -302,10 +302,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		Scheme:String,
 
 		Options:Value,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = (Handle, Scheme, Options);
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Webview::RegisterWebviewCustomProtocol".to_string(),
 		})
 	}
@@ -317,10 +317,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		Handle:String,
 
 		Scheme:String,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = (Handle, Scheme);
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Webview::UnregisterWebviewCustomProtocol".to_string(),
 		})
 	}
@@ -331,18 +331,18 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		Handle:String,
-	) -> Result<Value, Common::Enum> {
+	) -> Result<Value, Common::ErrorCommon> {
 		let _ = Handle;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Webview::GetWebviewRuntime".to_string(),
 		})
 	}
 
 	/// Returns panels grouped by cluster (or by extension/view type when no
 	/// explicit cluster is assigned).
-	async fn GetWebviewClusters(&self) -> Result<Value, Common::Enum> {
-		Err(Common::Enum::NotImplemented {
+	async fn GetWebviewClusters(&self) -> Result<Value, Common::ErrorCommon> {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Webview::GetWebviewClusters".to_string(),
 		})
 	}
@@ -354,10 +354,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		FromHandle:String,
 
 		ToHandle:String,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = (FromHandle, ToHandle);
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Webview::MigrateWebviewSession".to_string(),
 		})
 	}

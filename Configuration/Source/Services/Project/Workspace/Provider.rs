@@ -67,7 +67,7 @@
 /// paths, trust settings, and for performing workspace-wide operations like
 /// finding files.
 #[async_trait]
-pub trait Trait: Environment::Trait + Send + Sync {
+pub trait WorkspaceProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
 	/// Retrieves information about all currently open workspace folders.
 	///
 	/// # Returns
@@ -79,7 +79,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	/// Returns `Err(Common::Enum)` when the host cannot read the folder list.
 	async fn GetWorkSpaceFoldersInfo(
 		&self,
-	) -> Result<Vec<(Url, String, usize)>, Common::Enum>;
+	) -> Result<Vec<(Url, String, usize)>, Common::ErrorCommon>;
 
 	/// Retrieves information for the specific workspace folder that contains
 	/// the given URI.
@@ -94,14 +94,14 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		URIToMatch:Url,
-	) -> Result<Option<(Url, String, usize)>, Common::Enum>;
+	) -> Result<Option<(Url, String, usize)>, Common::ErrorCommon>;
 
 	/// Gets the name of the current workspace.
 	///
 	/// # Errors
 	///
 	/// Returns `Err(Common::Enum)` when the host cannot read the name.
-	async fn GetWorkSpaceName(&self) -> Result<Option<String>, Common::Enum>;
+	async fn GetWorkSpaceName(&self) -> Result<Option<String>, Common::ErrorCommon>;
 
 	/// Gets the path to the workspace configuration file (e.g., a
 	/// `.code-workspace` file), if one exists.
@@ -111,14 +111,14 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	/// Returns `Err(Common::Enum)` when the host cannot read the path.
 	async fn GetWorkSpaceConfigurationPath(
 		&self,
-	) -> Result<Option<PathBuf>, Common::Enum>;
+	) -> Result<Option<PathBuf>, Common::ErrorCommon>;
 
 	/// Checks if the current workspace is trusted by the user.
 	///
 	/// # Errors
 	///
 	/// Returns `Err(Common::Enum)` when the host cannot read the trust state.
-	async fn IsWorkSpaceTrusted(&self) -> Result<bool, Common::Enum>;
+	async fn IsWorkSpaceTrusted(&self) -> Result<bool, Common::ErrorCommon>;
 
 	/// Prompts the user to grant or deny trust to the current workspace.
 	///
@@ -132,7 +132,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		Options:Option<Value>,
-	) -> Result<bool, Common::Enum>;
+	) -> Result<bool, Common::ErrorCommon>;
 
 	/// Finds files within the workspace matching the given criteria.
 	///
@@ -158,7 +158,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		UseIgnoreFiles:bool,
 
 		FollowSymlinks:bool,
-	) -> Result<Vec<Url>, Common::Enum>;
+	) -> Result<Vec<Url>, Common::ErrorCommon>;
 
 	/// Requests that the host application open the specified file path in an
 	/// editor.
@@ -166,22 +166,22 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	/// # Errors
 	///
 	/// Returns `Err(Common::Enum)` when the host cannot open the file.
-	async fn OpenFile(&self, Path:PathBuf) -> Result<(), Common::Enum>;
+	async fn OpenFile(&self, Path:PathBuf) -> Result<(), Common::ErrorCommon>;
 
 	/// Returns the workspace file (for example a `.code-workspace` file), or
 	/// `None` for a folder workspace.
-	async fn GetWorkSpaceFile(&self) -> Result<Option<Url>, Common::Enum> {
+	async fn GetWorkSpaceFile(&self) -> Result<Option<Url>, Common::ErrorCommon> {
 		Ok(None)
 	}
 
 	/// Returns the workspace root path, or `None` when there is no single
 	/// root.
-	async fn GetRootPath(&self) -> Result<Option<String>, Common::Enum> {
+	async fn GetRootPath(&self) -> Result<Option<String>, Common::ErrorCommon> {
 		Ok(None)
 	}
 
 	/// Returns the open text documents as opaque DTO values.
-	async fn GetTextDocuments(&self) -> Result<Vec<Value>, Common::Enum> {
+	async fn GetTextDocuments(&self) -> Result<Vec<Value>, Common::ErrorCommon> {
 		Ok(Vec::new())
 	}
 
@@ -190,7 +190,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		URI:Url,
-	) -> Result<Option<Value>, Common::Enum> {
+	) -> Result<Option<Value>, Common::ErrorCommon> {
 		let _ = URI;
 
 		Ok(None)
@@ -206,10 +206,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		URI:Url,
 
 		IncludeWorkspaceFolder:bool,
-	) -> Result<String, Common::Enum> {
+	) -> Result<String, Common::ErrorCommon> {
 		let _ = (URI, IncludeWorkspaceFolder);
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Workspace::AsRelativePath".to_string(),
 		})
 	}
@@ -218,10 +218,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	///
 	/// Defaults to an honest `NotImplemented` refusal when the implementation
 	/// does not wire per-resource trust.
-	async fn IsResourceTrusted(&self, URI:Url) -> Result<bool, Common::Enum> {
+	async fn IsResourceTrusted(&self, URI:Url) -> Result<bool, Common::ErrorCommon> {
 		let _ = URI;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Workspace::IsResourceTrusted".to_string(),
 		})
 	}
@@ -236,10 +236,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		Query:Value,
 
 		Options:Value,
-	) -> Result<Value, Common::Enum> {
+	) -> Result<Value, Common::ErrorCommon> {
 		let _ = (Query, Options);
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Workspace::FindTextInFiles".to_string(),
 		})
 	}
@@ -258,10 +258,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		IgnoreChange:bool,
 
 		IgnoreDelete:bool,
-	) -> Result<u32, Common::Enum> {
+	) -> Result<u32, Common::ErrorCommon> {
 		let _ = (GlobPattern, IgnoreCreate, IgnoreChange, IgnoreDelete);
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Workspace::CreateFileSystemWatcher".to_string(),
 		})
 	}
@@ -270,16 +270,16 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	///
 	/// Defaults to an honest `NotImplemented` refusal when the implementation
 	/// does not wire tunnels.
-	async fn OpenTunnel(&self, Options:Value) -> Result<Value, Common::Enum> {
+	async fn OpenTunnel(&self, Options:Value) -> Result<Value, Common::ErrorCommon> {
 		let _ = Options;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Workspace::OpenTunnel".to_string(),
 		})
 	}
 
 	/// Returns every open tunnel.
-	async fn GetTunnels(&self) -> Result<Vec<Value>, Common::Enum> {
+	async fn GetTunnels(&self) -> Result<Vec<Value>, Common::ErrorCommon> {
 		Ok(Vec::new())
 	}
 
@@ -295,10 +295,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		DeleteCount:u32,
 
 		Added:Vec<Value>,
-	) -> Result<bool, Common::Enum> {
+	) -> Result<bool, Common::ErrorCommon> {
 		let _ = (Start, DeleteCount, Added);
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Workspace::UpdateWorkspaceFolders".to_string(),
 		})
 	}
@@ -314,10 +314,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		SideCarIdentifier:String,
 
 		Options:Option<Value>,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = (Scheme, ProviderHandle, SideCarIdentifier, Options);
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Workspace::RegisterFileSystemProvider".to_string(),
 		})
 	}
@@ -331,10 +331,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		ProviderHandle:u32,
 
 		SideCarIdentifier:String,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = (Scheme, ProviderHandle, SideCarIdentifier);
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Workspace::RegisterTextDocumentContentProvider"
 				.to_string(),
 		})
@@ -349,10 +349,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		ProviderHandle:u32,
 
 		SideCarIdentifier:String,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = (TaskType, ProviderHandle, SideCarIdentifier);
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Workspace::RegisterTaskProvider".to_string(),
 		})
 	}
@@ -368,10 +368,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		SideCarIdentifier:String,
 
 		Options:Option<Value>,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = (NotebookType, ProviderHandle, SideCarIdentifier, Options);
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Workspace::RegisterNotebookSerializer".to_string(),
 		})
 	}
@@ -385,10 +385,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		ProviderHandle:u32,
 
 		SideCarIdentifier:String,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = (AuthorityPrefix, ProviderHandle, SideCarIdentifier);
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Workspace::RegisterRemoteAuthorityResolver"
 				.to_string(),
 		})
@@ -401,10 +401,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		FormatterID:String,
 
 		Options:Value,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = (FormatterID, Options);
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Workspace::RegisterResourceLabelFormatter".to_string(),
 		})
 	}
@@ -418,10 +418,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		ProviderHandle:u32,
 
 		SideCarIdentifier:String,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = (Scheme, ProviderHandle, SideCarIdentifier);
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Workspace::RegisterFileSearchProvider".to_string(),
 		})
 	}
@@ -435,10 +435,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		ProviderHandle:u32,
 
 		SideCarIdentifier:String,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = (Scheme, ProviderHandle, SideCarIdentifier);
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Workspace::RegisterTextSearchProvider".to_string(),
 		})
 	}
@@ -450,10 +450,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		ProviderHandle:u32,
 
 		SideCarIdentifier:String,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = (ProviderHandle, SideCarIdentifier);
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Workspace::RegisterTunnelProvider".to_string(),
 		})
 	}
@@ -467,10 +467,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		ProviderHandle:u32,
 
 		SideCarIdentifier:String,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = (Scheme, ProviderHandle, SideCarIdentifier);
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Workspace::RegisterCanonicalURIProvider".to_string(),
 		})
 	}
@@ -484,10 +484,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		ProviderHandle:u32,
 
 		SideCarIdentifier:String,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = (Scheme, ProviderHandle, SideCarIdentifier);
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Workspace::RegisterEditSessionIdentityProvider"
 				.to_string(),
 		})
@@ -502,10 +502,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		ProviderHandle:u32,
 
 		SideCarIdentifier:String,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = (PortSelector, ProviderHandle, SideCarIdentifier);
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Workspace::RegisterPortAttributesProvider".to_string(),
 		})
 	}
@@ -519,10 +519,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		ProviderHandle:u32,
 
 		SideCarIdentifier:String,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = (Scheme, ProviderHandle, SideCarIdentifier);
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Workspace::RegisterTimelineProvider".to_string(),
 		})
 	}
@@ -534,10 +534,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		ProviderHandle:u32,
 
 		SideCarIdentifier:String,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = (ProviderHandle, SideCarIdentifier);
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Workspace::RegisterWorkspaceTimelineProvider"
 				.to_string(),
 		})
@@ -550,10 +550,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		ProviderHandle:u32,
 
 		SideCarIdentifier:String,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = (ProviderHandle, SideCarIdentifier);
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Workspace::RegisterAITextSearchProvider".to_string(),
 		})
 	}
@@ -565,13 +565,13 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	/// that only wires the tuple method still answers the typed surface.
 	async fn GetWorkSpaceFolders(
 		&self,
-	) -> Result<Vec<DTO::Folder::WorkspaceFolder::Struct>, Common::Enum> {
+	) -> Result<Vec<DTO::Folder::WorkspaceFolder::FolderWorkspaceFolder>, Common::ErrorCommon> {
 		Ok(self
 			.GetWorkSpaceFoldersInfo()
 			.await?
 			.into_iter()
 			.map(|(URI, Name, Index)| {
-				DTO::Folder::WorkspaceFolder::Struct { URI, Name, Index }
+				DTO::Folder::WorkspaceFolder::FolderWorkspaceFolder { URI, Name, Index }
 			})
 			.collect())
 	}
@@ -583,10 +583,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		URI:Url,
-	) -> Result<Option<DTO::Folder::WorkspaceFolder::Struct>, Common::Enum>
+	) -> Result<Option<DTO::Folder::WorkspaceFolder::FolderWorkspaceFolder>, Common::ErrorCommon>
 	{
 		Ok(self.GetWorkSpaceFolderInfo(URI).await?.map(|(URI, Name, Index)| {
-			DTO::Folder::WorkspaceFolder::Struct { URI, Name, Index }
+			DTO::Folder::WorkspaceFolder::FolderWorkspaceFolder { URI, Name, Index }
 		}))
 	}
 
@@ -601,11 +601,11 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		ModifiedURI:Url,
 
-		Options:Option<DTO::TextDiff::TextDiffOptions::Struct>,
-	) -> Result<DTO::TextDiff::TextDiffResponse::Struct, Common::Enum> {
+		Options:Option<DTO::TextDiff::TextDiffOptions::TextDiffTextDiffOptions>,
+	) -> Result<DTO::TextDiff::TextDiffResponse::TextDiffTextDiffResponse, Common::ErrorCommon> {
 		let _ = (OriginalURI, ModifiedURI, Options);
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Workspace::GetTextDiff".to_string(),
 		})
 	}
@@ -615,7 +615,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		Authority:String,
-	) -> Result<Option<DTO::Folder::RemoteExecServer::Struct>, Common::Enum>
+	) -> Result<Option<DTO::Folder::RemoteExecServer::FolderRemoteExecServer>, Common::ErrorCommon>
 	{
 		let _ = Authority;
 
@@ -632,10 +632,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		Content:Value,
 
 		Options:Option<Value>,
-	) -> Result<String, Common::Enum> {
+	) -> Result<String, Common::ErrorCommon> {
 		let _ = (Content, Options);
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Workspace::Decode".to_string(),
 		})
 	}
@@ -650,10 +650,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		Content:String,
 
 		Options:Option<Value>,
-	) -> Result<Value, Common::Enum> {
+	) -> Result<Value, Common::ErrorCommon> {
 		let _ = (Content, Options);
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Workspace::Encode".to_string(),
 		})
 	}
@@ -667,11 +667,11 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		Patterns:Vec<Value>,
 
-		Options:Option<DTO::Search::FindFiles2Options::Struct>,
-	) -> Result<Vec<Url>, Common::Enum> {
+		Options:Option<DTO::Search::FindFiles2Options::SearchFindFiles2Options>,
+	) -> Result<Vec<Url>, Common::ErrorCommon> {
 		let _ = (Patterns, Options);
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Workspace::FindFiles2".to_string(),
 		})
 	}
@@ -683,11 +683,11 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	async fn ApplyEditSequence(
 		&self,
 
-		Steps:Vec<DTO::Folder::WorkspaceEditUndoStep::Struct>,
-	) -> Result<bool, Common::Enum> {
+		Steps:Vec<DTO::Folder::WorkspaceEditUndoStep::FolderWorkspaceEditUndoStep>,
+	) -> Result<bool, Common::ErrorCommon> {
 		let _ = Steps;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Workspace::ApplyEditSequence".to_string(),
 		})
 	}
@@ -700,10 +700,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		ListenerHandle:u32,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Workspace::OnWillSaveTextDocument".to_string(),
 		})
 	}
@@ -713,10 +713,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		ListenerHandle:u32,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Workspace::OnWillCreateFiles".to_string(),
 		})
 	}
@@ -726,10 +726,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		ListenerHandle:u32,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Workspace::OnDidCreateFiles".to_string(),
 		})
 	}
@@ -739,10 +739,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		ListenerHandle:u32,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Workspace::OnWillDeleteFiles".to_string(),
 		})
 	}
@@ -752,10 +752,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		ListenerHandle:u32,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Workspace::OnDidDeleteFiles".to_string(),
 		})
 	}
@@ -765,10 +765,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		ListenerHandle:u32,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Workspace::OnWillRenameFiles".to_string(),
 		})
 	}
@@ -778,10 +778,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		ListenerHandle:u32,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Workspace::OnDidRenameFiles".to_string(),
 		})
 	}
@@ -792,10 +792,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		ListenerHandle:u32,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Workspace::OnDidChangeWorkspaceFolders".to_string(),
 		})
 	}
@@ -806,10 +806,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		ListenerHandle:u32,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Workspace::OnDidGrantWorkspaceTrust".to_string(),
 		})
 	}
@@ -823,13 +823,13 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		Scheme:String,
 
-		Query:DTO::Search::FileSearchQuery::Struct,
+		Query:DTO::Search::FileSearchQuery::SearchFileSearchQuery,
 
-		Options:DTO::Search::FileSearchOptions::Struct,
-	) -> Result<Vec<Url>, Common::Enum> {
+		Options:DTO::Search::FileSearchOptions::SearchFileSearchOptions,
+	) -> Result<Vec<Url>, Common::ErrorCommon> {
 		let _ = (Scheme, Query, Options);
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Workspace::InvokeFileSearchProvider".to_string(),
 		})
 	}
@@ -843,13 +843,13 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		Scheme:String,
 
-		Query:DTO::Search::TextSearchQuery::Struct,
+		Query:DTO::Search::TextSearchQuery::SearchTextSearchQuery,
 
-		Options:DTO::Search::TextSearchOptions::Struct,
-	) -> Result<Value, Common::Enum> {
+		Options:DTO::Search::TextSearchOptions::SearchTextSearchOptions,
+	) -> Result<Value, Common::ErrorCommon> {
 		let _ = (Scheme, Query, Options);
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Workspace::InvokeTextSearchProvider".to_string(),
 		})
 	}
@@ -859,10 +859,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		ListenerHandle:u32,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Workspace::OnDidChangeTunnels".to_string(),
 		})
 	}

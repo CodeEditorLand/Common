@@ -18,7 +18,11 @@
  *   from the registry), merges the ambient correlation with the explicit one,
  *   stamps `TimestampMillis` from the configured `Clock` (wall-clock epoch
  *   milliseconds), updates bounded process-local counters and recent events,
- *   and forwards the record to the configured sink. It MUST NOT throw.
+ *   and forwards the Container row to the configured sink. It MUST NOT throw.
+ *   The row is `Container<DiagnosticRecordKind>`; its typed fields live in
+ *   `Record.Body` and the row identity is `NoticeID = Diagnostic:<Code>:<Sequence>`.
+ *   `ReadDiagnostic` returns `Container<DiagnosticSnapshotKind>` with its typed
+ *   fields in `Snapshot.Body`.
  * - `SetDiagnosticClock(<Clock> | undefined)`: injects the clock used for
  *   `TimestampMillis`; `undefined` restores the process `SystemClock`.
  * - `WithDiagnosticCorrelation(<Correlation>, <Action>)`: runs `Action` with the
@@ -56,6 +60,10 @@
 
 import { SystemClock, type Clock } from "./Clock.js";
 
+import { CreateContainer } from "./Container.js";
+
+import type { Container, Kind, NoFacets } from "../Interface/Container.js";
+
 import {
 	DiagnosticEventSeverity,
 	RenderDiagnosticMessage,
@@ -82,8 +90,8 @@ export interface DiagnosticCorrelation {
 	readonly RequestID?: string;
 }
 
-/** One normalized diagnostic event. */
-export interface DiagnosticRecord {
+/** Typed body of one normalized diagnostic event Container row. */
+export interface DiagnosticRecordBody {
 	readonly TimestampMillis: number;
 
 	readonly Severity: DiagnosticSeverity;
@@ -101,11 +109,21 @@ export interface DiagnosticRecord {
 	readonly RequestID?: string;
 }
 
+/** Kind schema of one diagnostic event Container row. */
+export interface DiagnosticRecordKind extends Kind {
+	readonly Body: DiagnosticRecordBody;
+	readonly Name: "DiagnosticRecord";
+	readonly Facets: NoFacets;
+}
+
+/** One normalized diagnostic event Container row. */
+export type DiagnosticRecord = Container<DiagnosticRecordKind>;
+
 /** Output sink receiving every normalized diagnostic record. */
 export type DiagnosticSink = (Record: DiagnosticRecord) => void;
 
-/** Defensive snapshot returned by `ReadDiagnostic`. */
-export interface DiagnosticSnapshot {
+/** Typed body of the defensive diagnostic snapshot Container row. */
+export interface DiagnosticSnapshotBody {
 	readonly Total: number;
 
 	readonly Dropped: number;
@@ -116,6 +134,16 @@ export interface DiagnosticSnapshot {
 
 	readonly Recent: readonly DiagnosticRecord[];
 }
+
+/** Kind schema of the diagnostic snapshot Container row. */
+export interface DiagnosticSnapshotKind extends Kind {
+	readonly Body: DiagnosticSnapshotBody;
+	readonly Name: "DiagnosticSnapshot";
+	readonly Facets: NoFacets;
+}
+
+/** Defensive snapshot returned by `ReadDiagnostic` as a Container row. */
+export type DiagnosticSnapshot = Container<DiagnosticSnapshotKind>;
 
 /** Maximum distinct event codes tracked in `Counters`. */
 export const MaximumDiagnosticCode = 64;
@@ -240,27 +268,29 @@ interface DiagnosticJSONPayload {
 
 /** Render one record as a single-line canonical JSON object. */
 export const RenderDiagnosticJSON = (Record: DiagnosticRecord): string => {
+	const Body = Record.Body;
+
 	const Fields: Record<string, DiagnosticFieldValue> = {};
 
-	for (const Key of Object.keys(Record.Fields).sort()) {
-		Fields[Key] = Record.Fields[Key] as DiagnosticFieldValue;
+	for (const Key of Object.keys(Body.Fields).sort()) {
+		Fields[Key] = Body.Fields[Key] as DiagnosticFieldValue;
 	}
 
 	return JSON.stringify({
-		timestampMillis: Record.TimestampMillis,
+		timestampMillis: Body.TimestampMillis,
 
-		severity: Record.Severity,
+		severity: Body.Severity,
 
-		code: Record.Code,
+		code: Body.Code,
 
-		message: Record.Message,
-		...(Record.SessionID === undefined
+		message: Body.Message,
+		...(Body.SessionID === undefined
 			? {}
-			: { sessionID: Record.SessionID }),
-		...(Record.RunID === undefined ? {} : { runID: Record.RunID }),
-		...(Record.RequestID === undefined
+			: { sessionID: Body.SessionID }),
+		...(Body.RunID === undefined ? {} : { runID: Body.RunID }),
+		...(Body.RequestID === undefined
 			? {}
-			: { requestID: Record.RequestID }),
+			: { requestID: Body.RequestID }),
 
 		fields: Fields,
 	} satisfies DiagnosticJSONPayload);
@@ -268,28 +298,30 @@ export const RenderDiagnosticJSON = (Record: DiagnosticRecord): string => {
 
 /** Render one record as a human-readable `[SEVERITY] code "message" ...` line. */
 export const RenderDiagnosticText = (Record: DiagnosticRecord): string => {
+	const Body = Record.Body;
+
 	const Parts: string[] = [
-		`[${Record.Severity.toUpperCase()}]`,
+		`[${Body.Severity.toUpperCase()}]`,
 
-		Record.Code,
+		Body.Code,
 
-		JSON.stringify(Record.Message),
+		JSON.stringify(Body.Message),
 	];
 
-	if (Record.SessionID !== undefined) {
-		Parts.push(`sessionID=${JSON.stringify(Record.SessionID)}`);
+	if (Body.SessionID !== undefined) {
+		Parts.push(`sessionID=${JSON.stringify(Body.SessionID)}`);
 	}
 
-	if (Record.RunID !== undefined) {
-		Parts.push(`runID=${JSON.stringify(Record.RunID)}`);
+	if (Body.RunID !== undefined) {
+		Parts.push(`runID=${JSON.stringify(Body.RunID)}`);
 	}
 
-	if (Record.RequestID !== undefined) {
-		Parts.push(`requestID=${JSON.stringify(Record.RequestID)}`);
+	if (Body.RequestID !== undefined) {
+		Parts.push(`requestID=${JSON.stringify(Body.RequestID)}`);
 	}
 
-	for (const Key of Object.keys(Record.Fields).sort()) {
-		Parts.push(`${Key}=${JSON.stringify(Record.Fields[Key])}`);
+	for (const Key of Object.keys(Body.Fields).sort()) {
+		Parts.push(`${Key}=${JSON.stringify(Body.Fields[Key])}`);
 	}
 
 	return Parts.join(" ");
@@ -299,9 +331,9 @@ const DefaultSink: DiagnosticSink = (Record) => {
 	try {
 		const Line = RenderDiagnosticText(Record);
 
-		if (Record.Severity === "error" || Record.Severity === "warn") {
+		if (Record.Body.Severity === "error" || Record.Body.Severity === "warn") {
 			console.warn(Line);
-		} else if (Record.Severity === "info") {
+		} else if (Record.Body.Severity === "info") {
 			console.info(Line);
 		} else {
 			console.debug(Line);
@@ -360,24 +392,27 @@ const RecordDiagnostic = (
 
 	const Merged = NormalizeCorrelation(Store.Correlation, Correlation);
 
-	const Record: DiagnosticRecord = {
-		TimestampMillis: Store.Clock.WallMillis(),
+	const Record: DiagnosticRecord = CreateContainer<DiagnosticRecordKind>(
+		`Diagnostic:${Code}:${Store.Total + 1}`,
+		{
+			TimestampMillis: Store.Clock.WallMillis(),
 
-		Severity,
+			Severity,
 
-		Code,
+			Code,
 
-		Message: BoundText(Message, MaximumDiagnosticMessage),
+			Message: BoundText(Message, MaximumDiagnosticMessage),
 
-		Fields: NormalizeFields(Fields),
-		...(Merged.SessionID === undefined
-			? {}
-			: { SessionID: Merged.SessionID }),
-		...(Merged.RunID === undefined ? {} : { RunID: Merged.RunID }),
-		...(Merged.RequestID === undefined
-			? {}
-			: { RequestID: Merged.RequestID }),
-	};
+			Fields: NormalizeFields(Fields),
+			...(Merged.SessionID === undefined
+				? {}
+				: { SessionID: Merged.SessionID }),
+			...(Merged.RunID === undefined ? {} : { RunID: Merged.RunID }),
+			...(Merged.RequestID === undefined
+				? {}
+				: { RequestID: Merged.RequestID }),
+		},
+	);
 
 	Store.Total += 1;
 
@@ -474,11 +509,11 @@ export const ReadDiagnostic = (
 	const Recent =
 		Code === undefined
 			? Store.Recent.map((Record) => ({ ...Record }))
-			: Store.Recent.filter((Record) => Record.Code === Code).map(
+			: Store.Recent.filter((Record) => Record.Body.Code === Code).map(
 					(Record) => ({ ...Record }),
 				);
 
-	return {
+	return CreateContainer<DiagnosticSnapshotKind>("DiagnosticSnapshot", {
 		Counters,
 
 		Distinct: Store.Counters.size,
@@ -488,7 +523,7 @@ export const ReadDiagnostic = (
 		Recent,
 
 		Total: Store.Total,
-	};
+	});
 };
 
 /** Clear every counter, recent event and the ambient correlation; the sink and clock stay configured. */

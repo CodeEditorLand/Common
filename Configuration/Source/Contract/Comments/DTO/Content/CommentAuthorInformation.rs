@@ -3,7 +3,7 @@
 /// The author of a comment.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct ContentCommentAuthorInformation {
 	/// The author's display name.
 	pub Name:String,
 

@@ -3,7 +3,7 @@
 /// One chat response.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct SessionChatResponse {
 	/// The response's parts, opaque because each part kind has its own shape.
 	pub Parts:Vec<Value>,
 

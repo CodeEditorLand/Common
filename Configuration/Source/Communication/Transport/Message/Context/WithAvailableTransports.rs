@@ -1,11 +1,11 @@
 //! # Transport::Context::WithAvailableTransports: Struct method
 
-impl Struct {
+impl MessageContextRow {
 	/// Sets custom available transports (for testing or override).
 	pub fn WithAvailableTransports(
 		mut self,
 
-		Transports:Vec<Type::Enum>,
+		Transports:Vec<Type::TransportMessageEnum>,
 	) -> Self {
 		self.AvailableTransports = Transports.into_iter().collect();
 
@@ -17,4 +17,4 @@ use crate::Transport::{
 	Environment::{Constraints, Info, Requirement},
 	Type,
 };
-use super::Struct;
+use super::MessageContextRow;

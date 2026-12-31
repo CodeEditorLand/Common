@@ -38,8 +38,8 @@
 /// `TargetObjectValue` has no string `Key` field.
 pub fn Fn(
 	TargetObjectValue:Value,
-) -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, Option<Value>> {
-	Action::Struct::New(Arc::new(move |Capability:Arc<dyn Provider::Trait>| {
+) -> Action::EffectActionRow<Arc<dyn Provider::StorageProviderTrait>, Common::ErrorCommon, Option<Value>> {
+	Action::EffectActionRow::New(Arc::new(move |Capability:Arc<dyn Provider::StorageProviderTrait>| {
 		let TargetObjectClone = TargetObjectValue.clone();
 
 		Box::pin(async move {
@@ -49,7 +49,7 @@ pub fn Fn(
 				Some(Value::Bool(Flag)) => *Flag,
 
 				Some(_) => {
-					return Err(Common::Enum::InvalidArgument {
+					return Err(Common::ErrorCommon::InvalidArgument {
 						ArgumentName:"TargetObject.Scope".to_string(),
 
 						Reason:"Expected a boolean 'Scope' field in \
@@ -61,7 +61,7 @@ pub fn Fn(
 
 			let KeyString = C!(TargetObjectClone |> Key("Key") |> Texted)
 				.ok_or_else(|| {
-					Common::Enum::InvalidArgument {
+					Common::ErrorCommon::InvalidArgument {
 						ArgumentName:"TargetObject.Key".to_string(),
 
 						Reason:"Expected a 'Key' string field in TargetObject."

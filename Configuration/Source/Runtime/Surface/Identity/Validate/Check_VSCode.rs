@@ -5,7 +5,7 @@ pub(in crate::Runtime::Surface::Identity) fn Fn(
 	Surface:&str,
 
 	Rest:&str,
-) -> Result<super::super::Kind::Enum, String> {
+) -> Result<super::super::Kind::IdentityKindEnum, String> {
 	let Parts:Vec<&str> = Rest.split('/').collect();
 
 	if Parts.len() < 3 {
@@ -33,5 +33,5 @@ pub(in crate::Runtime::Surface::Identity) fn Fn(
 		));
 	}
 
-	Ok(super::super::Kind::Enum::VSCode)
+	Ok(super::super::Kind::IdentityKindEnum::VSCode)
 }

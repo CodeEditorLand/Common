@@ -39,7 +39,7 @@
 /// An abstract service contract for an environment component that can manage
 /// Source Control Management providers contributed by extensions.
 #[async_trait]
-pub trait Trait: Environment::Trait + Send + Sync {
+pub trait SourceControlManagementProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
 	/// Creates a new Source Control provider in the host.
 	///
 	/// # Parameters
@@ -57,7 +57,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		// DTO: SourceControlManagement::DTO::Create
 		ProviderData:Value,
-	) -> Result<u32, Common::Enum>;
+	) -> Result<u32, Common::ErrorCommon>;
 
 	/// Disposes of a Source Control provider, removing it and its groups from
 	/// the UI.
@@ -72,7 +72,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		ProviderHandle:u32,
-	) -> Result<(), Common::Enum>;
+	) -> Result<(), Common::ErrorCommon>;
 
 	/// Updates the core properties of a Source Control provider.
 	///
@@ -93,7 +93,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		// DTO: SourceControlManagement::DTO::Update
 		UpdateData:Value,
-	) -> Result<(), Common::Enum>;
+	) -> Result<(), Common::ErrorCommon>;
 
 	/// Updates the properties of a Source Control resource group
 	/// (e.g., "Changes").
@@ -116,7 +116,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		// DTO: SourceControlManagement::DTO::GroupUpdate
 		GroupData:Value,
-	) -> Result<(), Common::Enum>;
+	) -> Result<(), Common::ErrorCommon>;
 
 	/// Registers or updates the Source Control input box for a provider.
 	///
@@ -136,10 +136,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		// DTO: SourceControlManagement::DTO::InputBox
 		InputBoxData:Value,
-	) -> Result<(), Common::Enum>;
+	) -> Result<(), Common::ErrorCommon>;
 
 	/// Returns every registered source control provider.
-	async fn GetSourceControls(&self) -> Result<Vec<Value>, Common::Enum> {
+	async fn GetSourceControls(&self) -> Result<Vec<Value>, Common::ErrorCommon> {
 		Ok(Vec::new())
 	}
 
@@ -151,10 +151,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		ProviderHandle:u32,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = ProviderHandle;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"SourceControlManagement::SetActiveProvider"
 				.to_string(),
 		})
@@ -170,10 +170,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		ProviderHandle:u32,
 
 		SideCarIdentifier:String,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = (ProviderHandle, SideCarIdentifier);
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"SourceControlManagement::RegisterQuickDiffProvider"
 				.to_string(),
 		})
@@ -184,7 +184,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		ProviderHandle:u32,
-	) -> Result<Vec<DTO::Group::Struct>, Common::Enum> {
+	) -> Result<Vec<DTO::Group::DTOGroup>, Common::ErrorCommon> {
 		let _ = ProviderHandle;
 
 		Ok(Vec::new())
@@ -198,7 +198,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		ProviderHandle:u32,
 
 		GroupIdentifier:String,
-	) -> Result<Vec<DTO::Resource::Struct>, Common::Enum> {
+	) -> Result<Vec<DTO::Resource::DTOResource>, Common::ErrorCommon> {
 		let _ = (ProviderHandle, GroupIdentifier);
 
 		Ok(Vec::new())
@@ -207,7 +207,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	/// Returns every registered quick-diff provider.
 	async fn GetQuickDiffProviders(
 		&self,
-	) -> Result<Vec<DTO::QuickDiff::QuickDiffProvider::Struct>, Common::Enum>
+	) -> Result<Vec<DTO::QuickDiff::QuickDiffProvider::QuickDiffQuickDiffProvider>, Common::ErrorCommon>
 	{
 		Ok(Vec::new())
 	}
@@ -220,10 +220,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		ProviderHandle:u32,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = ProviderHandle;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"SourceControlManagement::UnregisterQuickDiffProvider"
 				.to_string(),
 		})
@@ -234,10 +234,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		ListenerHandle:u32,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:
 				"SourceControlManagement::OnDidChangeSourceControlInputBox"
 					.to_string(),
@@ -250,10 +250,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		ListenerHandle:u32,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:
 				"SourceControlManagement::OnDidChangeSourceControlResourceGroup"
 					.to_string(),

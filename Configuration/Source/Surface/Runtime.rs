@@ -8,7 +8,7 @@
 //!   `Describe`, `Validate`, `Route`, `Execute`, `Verify` and `Project`.
 //! - `Bridge<P: CommunicationPattern>` is the communication specialization
 //!   carrying `P::Transport` and delegating to the same `Surface<P>`.
-//! - `Codec` is implemented by `JsonCodec` over `Hosted::Boundary`;
+//! - `Codec` is implemented by `JSONCodec` over `Hosted::Boundary`;
 //!   `OwnerGate`, `Router`, `EffectLedger` and `Gate` are the shared generic
 //!   traits every surface uses instead of per-pattern structs.
 //! - No per-pattern bridge struct exists: a new pattern is a new marker
@@ -40,9 +40,9 @@ pub trait Codec {
 
 /// JSON boundary codec over the shared `Hosted::Boundary` runtime.
 #[derive(Debug, Clone, Copy, Default)]
-pub struct JsonCodec;
+pub struct JSONCodec;
 
-impl Codec for JsonCodec {
+impl Codec for JSONCodec {
 	type Input = serde_json::Value;
 
 	type Output = serde_json::Value;

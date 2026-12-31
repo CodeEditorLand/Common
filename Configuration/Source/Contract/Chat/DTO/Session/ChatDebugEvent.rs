@@ -3,7 +3,7 @@
 /// One chat debug event.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct SessionChatDebugEvent {
 	/// The event's identifier.
 	#[serde(rename = "id", alias = "iD")]
 	pub ID:String,

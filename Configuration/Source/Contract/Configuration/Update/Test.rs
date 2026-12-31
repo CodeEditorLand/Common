@@ -19,23 +19,23 @@ use super::Fn as Update;
 #[derive(Default)]
 struct RecordingProvider {
 	Last: Mutex<
-		Option<(String, Value, Target::Enum, Overrides::Struct, Option<bool>)>,
+		Option<(String, Value, Target::Enum, Overrides::DTOOverrides, Option<bool>)>,
 	>,
 }
 
-impl Environment::Trait for RecordingProvider {}
+impl Environment::RuntimeEnvironment for RecordingProvider {}
 
 #[async_trait]
-impl Provider::Trait for RecordingProvider {
+impl Provider::ConfigurationProvider for RecordingProvider {
 	async fn GetConfigurationValue(
 		&self,
 
 		_Section:Option<String>,
 
-		_Overrides:Overrides::Struct,
-	) -> Result<Value, Common::Enum> {
-		Store::Foundation::Discard::Ack_With::Fn::<Common::Enum>(
-			Store::Foundation::Discard::Reason::Struct::New(
+		_Overrides:Overrides::DTOOverrides,
+	) -> Result<Value, Common::ErrorCommon> {
+		Store::Foundation::Discard::Ack_With::Fn::<Common::ErrorCommon>(
+			Store::Foundation::Discard::Reason::DiscardReasonRow::New(
 				"Test:RecordingProvider:GetConfigurationValue",
 			),
 		)
@@ -50,10 +50,10 @@ impl Provider::Trait for RecordingProvider {
 
 		Target:Target::Enum,
 
-		Overrides:Overrides::Struct,
+		Overrides:Overrides::DTOOverrides,
 
 		ScopeToLanguage:Option<bool>,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		*self.Last.lock().expect("lock") =
 			Some((Key, ValueToSet, Target, Overrides, ScopeToLanguage));
 
@@ -76,7 +76,7 @@ async fn NumericTargetsDecodeToTheirDeclaredVariants() {
 	] {
 		let Provider = Arc::new(RecordingProvider::default());
 
-		let Capability:Arc<dyn Provider::Trait> = Provider.clone();
+		let Capability:Arc<dyn Provider::ConfigurationProvider> = Provider.clone();
 
 		Update(
 			"editor.tabSize".to_string(),
@@ -111,7 +111,7 @@ async fn UnknownNumericTargetIsRefusedBeforeTheProviderRuns() {
 	for Wire in [0u32, 8, u32::MAX] {
 		let Provider = Arc::new(RecordingProvider::default());
 
-		let Capability:Arc<dyn Provider::Trait> = Provider.clone();
+		let Capability:Arc<dyn Provider::ConfigurationProvider> = Provider.clone();
 
 		match Update(
 			"editor.tabSize".to_string(),
@@ -124,7 +124,7 @@ async fn UnknownNumericTargetIsRefusedBeforeTheProviderRuns() {
 		.await
 		.expect_err("unknown target must be refused")
 		{
-			Common::Enum::InvalidArgument { ArgumentName, Reason } => {
+			Common::ErrorCommon::InvalidArgument { ArgumentName, Reason } => {
 				assert_eq!(ArgumentName, "Target");
 
 				assert!(Reason.contains(&Wire.to_string()), "{Reason}");

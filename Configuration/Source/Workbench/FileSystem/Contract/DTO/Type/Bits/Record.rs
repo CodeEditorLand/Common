@@ -5,7 +5,7 @@
 	Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, Hash, Default,
 )]
 #[serde(transparent)]
-pub struct Struct {
+pub struct BitsRecordRow {
 	/// The raw bitmask, exactly as it crosses the wire.
 	pub Value:u8,
 }

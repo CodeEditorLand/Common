@@ -5,7 +5,7 @@
  *
  * ## Contract
  *
- * - `CARRIER_POLICIES` carries one row per carrier and `ResolveCarrier`
+ * - `TRANSPORT_CARRIER_POLICIES` carries one row per carrier and `ResolveTransportCarrier`
  *   returns the matching framing, correlation, cancellation, error,
  *   backpressure and coalescing policy.
  * - `ENVELOPE_FIELDS` carries the Tauri, WebSocket, gRPC and IPC wire field
@@ -35,12 +35,12 @@ import { describe, expect, it } from "vitest";
 import {
 	CHANNEL_POLICIES,
 	Backpressure as PolicyBackpressure,
-	Carrier as PolicyCarrier,
-	CARRIER_POLICIES as PolicyCarrierPolicies,
+	TransportCarrier as PolicyTransportCarrier,
+	TRANSPORT_CARRIER_POLICIES as PolicyTransportCarrierPolicies,
 	COALESCING_POLICIES as PolicyCoalescingPolicies,
 	ENVELOPE_FIELDS as PolicyEnvelopeFields,
 	LENGTH_PREFIX_HEADER_BYTES as PolicyLengthPrefixHeaderBytes,
-	ResolveCarrier as PolicyResolveCarrier,
+	ResolveTransportCarrier as PolicyResolveTransportCarrier,
 	ResolveCoalescing as PolicyResolveCoalescing,
 	ResolveField as PolicyResolveField,
 	ResolveChannel,
@@ -67,8 +67,8 @@ import {
 import {
 	Backpressure,
 	Cancellation,
-	Carrier,
-	CARRIER_POLICIES,
+	TransportCarrier,
+	TRANSPORT_CARRIER_POLICIES,
 	Coalescing,
 	COALESCING_POLICIES,
 	Correlation,
@@ -76,20 +76,20 @@ import {
 	ErrorShape,
 	FieldRole,
 	Framing,
-	ResolveCarrier,
+	ResolveTransportCarrier,
 	ResolveCoalescing,
 	ResolveField,
 } from "../TypeScript/Generated/TransportPolicy/Policy.js";
 
 describe("TransportPolicy", () => {
 	it("carries one policy row per carrier", () => {
-		expect(CARRIER_POLICIES).toHaveLength(6);
+		expect(TRANSPORT_CARRIER_POLICIES).toHaveLength(6);
 
-		expect(new Set(CARRIER_POLICIES.map((Row) => Row.Carrier)).size).toBe(
-			CARRIER_POLICIES.length,
+		expect(new Set(TRANSPORT_CARRIER_POLICIES.map((Row) => Row.TransportCarrier)).size).toBe(
+			TRANSPORT_CARRIER_POLICIES.length,
 		);
 
-		const gRPC = ResolveCarrier(Carrier.gRPC);
+		const gRPC = ResolveTransportCarrier(TransportCarrier.gRPC);
 
 		expect(gRPC.Framing).toBe(Framing.gRPCLengthPrefixed);
 
@@ -105,7 +105,7 @@ describe("TransportPolicy", () => {
 
 		expect(gRPC.Coalescing).toBe(Coalescing.Bounded);
 
-		const TAURI = ResolveCarrier(Carrier.TauriIPC);
+		const TAURI = ResolveTransportCarrier(TransportCarrier.TauriIPC);
 
 		expect(TAURI.Correlation).toBe(Correlation.CorrelationID);
 
@@ -115,7 +115,7 @@ describe("TransportPolicy", () => {
 
 		expect(TAURI.Capacity).toBe(1024);
 
-		const SOCKET = ResolveCarrier(Carrier.WebSocket);
+		const SOCKET = ResolveTransportCarrier(TransportCarrier.WebSocket);
 
 		expect(SOCKET.Backpressure).toBe(Backpressure.Bounded);
 
@@ -125,38 +125,38 @@ describe("TransportPolicy", () => {
 	it("declares the envelope fields and opaque carriers", () => {
 		expect(ENVELOPE_FIELDS.length).toBeGreaterThan(0);
 
-		expect(ResolveField(Carrier.gRPC, FieldRole.Request)?.Field).toBe(
+		expect(ResolveField(TransportCarrier.gRPC, FieldRole.Request)?.Field).toBe(
 			"request",
 		);
 
 		expect(
-			ResolveField(Carrier.TauriIPC, FieldRole.Correlation)?.Field,
+			ResolveField(TransportCarrier.TauriIPC, FieldRole.Correlation)?.Field,
 		).toBe("correlationID");
 
 		expect(
-			ResolveField(Carrier.TauriIPC, FieldRole.CancelCorrelation)?.Field,
+			ResolveField(TransportCarrier.TauriIPC, FieldRole.CancelCorrelation)?.Field,
 		).toBe("CorrelationID");
 
 		expect(
-			ResolveField(Carrier.WebSocket, FieldRole.Correlation)?.Field,
+			ResolveField(TransportCarrier.WebSocket, FieldRole.Correlation)?.Field,
 		).toBe("id");
 
 		expect(
-			ResolveField(Carrier.MessagePort, FieldRole.Correlation),
+			ResolveField(TransportCarrier.MessagePort, FieldRole.Correlation),
 		).toBeUndefined();
 
 		expect(
-			ResolveField(Carrier.Stdio, FieldRole.Correlation),
+			ResolveField(TransportCarrier.Stdio, FieldRole.Correlation),
 		).toBeUndefined();
 
-		expect(ResolveField(Carrier.gRPC, FieldRole.Correlation)).toBeUndefined();
+		expect(ResolveField(TransportCarrier.gRPC, FieldRole.Correlation)).toBeUndefined();
 
-		expect(ResolveField(Carrier.TauriIPC, FieldRole.Data)).toBeUndefined();
+		expect(ResolveField(TransportCarrier.TauriIPC, FieldRole.Data)).toBeUndefined();
 	});
 
 	it("decodes the positional columns into the exported row shapes", () => {
-		expect(Object.keys(CARRIER_POLICIES[0]!)).toEqual([
-			"Carrier",
+		expect(Object.keys(TRANSPORT_CARRIER_POLICIES[0]!)).toEqual([
+			"TransportCarrier",
 			"Framing",
 			"Envelope",
 			"Correlation",
@@ -168,7 +168,7 @@ describe("TransportPolicy", () => {
 		]);
 
 		expect(Object.keys(ENVELOPE_FIELDS[0]!)).toEqual([
-			"Carrier",
+			"TransportCarrier",
 			"Role",
 			"Field",
 			"Type",
@@ -189,7 +189,7 @@ describe("TransportPolicy", () => {
 		expect(
 			ENVELOPE_FIELDS.find(
 				(Row) =>
-					Row.Carrier === Carrier.gRPC &&
+					Row.TransportCarrier === TransportCarrier.gRPC &&
 					Row.Role === FieldRole.Method,
 			)?.Optional,
 		).toBe(false);
@@ -250,7 +250,7 @@ describe("TransportPolicy", () => {
 
 		const Row = ResolveChannel("file:readFile");
 
-		expect(Row?.Carrier).toBe(Carrier.TauriIPC);
+		expect(Row?.TransportCarrier).toBe(TransportCarrier.TauriIPC);
 
 		expect(Row?.Backpressure).toBe(Backpressure.DropOldest);
 
@@ -300,15 +300,15 @@ describe("TransportPolicy", () => {
 	it("re-exports the compact carrier policy module from the policy projection", () => {
 		expect(PolicyBackpressure).toBe(Backpressure);
 
-		expect(PolicyCarrier).toBe(Carrier);
+		expect(PolicyTransportCarrier).toBe(TransportCarrier);
 
-		expect(PolicyCarrierPolicies).toBe(CARRIER_POLICIES);
+		expect(PolicyTransportCarrierPolicies).toBe(TRANSPORT_CARRIER_POLICIES);
 
 		expect(PolicyCoalescingPolicies).toBe(COALESCING_POLICIES);
 
 		expect(PolicyEnvelopeFields).toBe(ENVELOPE_FIELDS);
 
-		expect(PolicyResolveCarrier).toBe(ResolveCarrier);
+		expect(PolicyResolveTransportCarrier).toBe(ResolveTransportCarrier);
 
 		expect(PolicyResolveCoalescing).toBe(ResolveCoalescing);
 

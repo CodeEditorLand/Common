@@ -33,7 +33,7 @@ pub mod DTO;
 
 /// The file-decoration-provider contract for an environment component.
 #[async_trait]
-pub trait Trait: Environment::Trait + Send + Sync {
+pub trait ContractDecoration: Environment::RuntimeEnvironment + Send + Sync {
 	/// Registers a file-decoration provider.
 	async fn RegisterFileDecorationProvider(
 		&self,
@@ -41,21 +41,21 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		ProviderHandle:u32,
 
 		SideCarIdentifier:String,
-	) -> Result<(), Common::Enum>;
+	) -> Result<(), Common::ErrorCommon>;
 
 	/// Removes the file-decoration provider identified by `ProviderHandle`.
 	async fn UnregisterFileDecorationProvider(
 		&self,
 
 		ProviderHandle:u32,
-	) -> Result<(), Common::Enum>;
+	) -> Result<(), Common::ErrorCommon>;
 
 	/// Returns the decoration for `ResourceURI`, or `None`.
 	async fn ProvideFileDecoration(
 		&self,
 
 		ResourceURI:Url,
-	) -> Result<Option<Value>, Common::Enum>;
+	) -> Result<Option<Value>, Common::ErrorCommon>;
 }
 
 use async_trait::async_trait;

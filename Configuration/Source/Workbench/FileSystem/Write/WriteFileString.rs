@@ -28,7 +28,7 @@ pub fn Fn(
 	Create:bool,
 
 	Overwrite:bool,
-) -> Action::Struct<Arc<dyn Writer::Trait>, Common::Enum, ()> {
+) -> Action::EffectActionRow<Arc<dyn Writer::ContractWriter>, Common::ErrorCommon, ()> {
 	WriteFileBytes::Fn(Path, Content.into_bytes(), Create, Overwrite)
 }
 

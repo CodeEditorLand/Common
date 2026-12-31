@@ -40,7 +40,7 @@ pub mod Once;
 ///   FileSystem::Reader::Trait>`) that the effect's closure requires to run.
 /// * `TError`: The error type that the effect's operation can return.
 /// * `TOutput`: The success output type of the effect's operation.
-pub struct Struct<TCapability, TError, TOutput> {
+pub struct EffectActionRow<TCapability, TError, TOutput> {
 	/// The wrapped asynchronous function. It is stored in an `Arc` to make the
 	/// struct itself cheap to clone.
 	pub Function: Arc<

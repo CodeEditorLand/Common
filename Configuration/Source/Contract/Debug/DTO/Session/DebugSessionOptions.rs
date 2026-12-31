@@ -3,7 +3,7 @@
 /// Options for starting one debug session.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct SessionDebugSessionOptions {
 	/// The session that owns this session, when it is a child.
 	#[serde(rename = "parentSessionId", alias = "parentSessionID")]
 	pub ParentSessionID:Option<String>,

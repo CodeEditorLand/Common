@@ -22,7 +22,7 @@
 /// `Provider::Trait::SendNotificationToSideCar` fails.
 pub fn Fn(
 	SideCarIdentifier:String,
-) -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, ()> {
+) -> Action::EffectActionRow<Arc<dyn Provider::IPCProviderTrait>, Common::ErrorCommon, ()> {
 	Notify::Fn(SideCarIdentifier, "$InitialHandshake".to_string(), Value::Null)
 }
 

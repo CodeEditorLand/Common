@@ -19,7 +19,7 @@
 /// This is used to register and query for specific provider implementations.
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[repr(u8)]
-pub enum Enum {
+pub enum DTOProviderType {
 	/// Provider for completion items.
 	Completion = 0,
 
@@ -200,21 +200,21 @@ mod Test {
 	/// provider kind.
 	#[test]
 	fn DiscriminantsAreTheDeclaredNumbers() {
-		assert_eq!(Enum::Completion as u8, 0);
+		assert_eq!(DTOProviderType::Completion as u8, 0);
 
-		assert_eq!(Enum::Hover as u8, 1);
+		assert_eq!(DTOProviderType::Hover as u8, 1);
 
-		assert_eq!(Enum::URIHandler as u8, 36);
+		assert_eq!(DTOProviderType::URIHandler as u8, 36);
 
-		assert_eq!(Enum::ExternalURIOpener as u8, 44);
+		assert_eq!(DTOProviderType::ExternalURIOpener as u8, 44);
 
-		assert_eq!(Enum::SCMResourceGroup as u8, 51);
+		assert_eq!(DTOProviderType::SCMResourceGroup as u8, 51);
 
-		assert_eq!(Enum::DocumentRangeSemanticTokens as u8, 52);
+		assert_eq!(DTOProviderType::DocumentRangeSemanticTokens as u8, 52);
 
-		assert_eq!(Enum::NewSymbolNames as u8, 53);
+		assert_eq!(DTOProviderType::NewSymbolNames as u8, 53);
 
-		assert_eq!(Enum::StructuralDiff as u8, 54);
+		assert_eq!(DTOProviderType::StructuralDiff as u8, 54);
 	}
 
 	/// Two variants rename on the wire because the upstream spelling differs
@@ -222,17 +222,17 @@ mod Test {
 	#[test]
 	fn WireNamesPreserveTheTwoRenames() {
 		assert_eq!(
-			serde_json::to_string(&Enum::URIHandler).expect("serialise"),
+			serde_json::to_string(&DTOProviderType::URIHandler).expect("serialise"),
 			"\"UriHandler\""
 		);
 
 		assert_eq!(
-			serde_json::to_string(&Enum::ExternalURIOpener).expect("serialise"),
+			serde_json::to_string(&DTOProviderType::ExternalURIOpener).expect("serialise"),
 			"\"ExternalUriOpener\""
 		);
 
 		assert_eq!(
-			serde_json::to_string(&Enum::Hover).expect("serialise"),
+			serde_json::to_string(&DTOProviderType::Hover).expect("serialise"),
 			"\"Hover\""
 		);
 	}
@@ -241,12 +241,12 @@ mod Test {
 	/// the wire name serialises; a caller that needs a diagnostic prints.
 	#[test]
 	fn DisplayIsNotTheWireName() {
-		assert_eq!(format!("{}", Enum::URIHandler), "URIHandler");
+		assert_eq!(format!("{}", DTOProviderType::URIHandler), "URIHandler");
 
-		assert_eq!(format!("{}", Enum::ExternalURIOpener), "ExternalURIOpener");
+		assert_eq!(format!("{}", DTOProviderType::ExternalURIOpener), "ExternalURIOpener");
 	}
 
-	use super::Enum;
+	use super::DTOProviderType;
 }
 
 use std::fmt;

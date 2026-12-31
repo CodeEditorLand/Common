@@ -2,7 +2,7 @@
 
 /// How far the operation got before the failure.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum Enum {
+pub enum DecisionCommit {
 	/// The request never reached the resource.
 	NotStarted,
 

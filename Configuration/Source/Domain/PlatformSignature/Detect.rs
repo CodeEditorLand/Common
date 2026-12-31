@@ -88,4 +88,4 @@ mod Test {
 
 use std::path::Path;
 
-use super::Kind::Enum as Kind;
+use super::Kind::PlatformSignatureKindEnum as Kind;

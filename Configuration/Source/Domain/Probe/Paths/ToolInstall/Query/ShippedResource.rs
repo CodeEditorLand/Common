@@ -4,7 +4,7 @@
 pub fn Fn(ExecutableName:&str) -> Option<&'static str> {
 	super::Rows::Fn(super::super::Environment::Shipped::Const)
 		.find(|Row| {
-			Row.Kind == super::super::Shape::Kind::Enum::ResourceRelative
+			Row.Kind == super::super::Shape::Kind::ShapeKindEnum::ResourceRelative
 				&& Row.Path.ends_with(ExecutableName)
 		})
 		.map(|Row| Row.Path)

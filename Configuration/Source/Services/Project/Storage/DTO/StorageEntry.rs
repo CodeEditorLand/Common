@@ -3,7 +3,7 @@
 /// One stored key/value pair.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct DTOStorageEntry {
 	/// The entry's key.
 	pub Key:String,
 

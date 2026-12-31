@@ -11,7 +11,7 @@
  *
  * ## Contract
  *
- * - `CARRIER_POLICIES` holds one row per carrier; `ResolveCarrier` returns its row.
+ * - `TRANSPORT_CARRIER_POLICIES` holds one row per carrier; `ResolveTransportCarrier` returns its row.
  * - `ENVELOPE_FIELDS` holds one row per carrier field role; `ResolveField` returns it.
  * - `COALESCING_POLICIES` holds the coalescable renderer channels; `ResolveCoalescing` returns a row.
  *
@@ -24,7 +24,7 @@ export const Schema = "Land.TransportPolicy/1";
 
 export const Version = "1.0.0";
 
-export const Carrier = {
+export const TransportCarrier = {
 	gRPC: "gRPC",
 
 	WebSocket: "WebSocket",
@@ -39,7 +39,7 @@ export const Carrier = {
 
 } as const;
 
-export type Carrier = (typeof Carrier)[keyof typeof Carrier];
+export type TransportCarrier = (typeof TransportCarrier)[keyof typeof TransportCarrier];
 
 export const Framing = {
 	gRPCLengthPrefixed: "gRPCLengthPrefixed",
@@ -187,8 +187,8 @@ export const FieldRole = {
 
 export type FieldRole = (typeof FieldRole)[keyof typeof FieldRole];
 
-export interface CarrierPolicy {
-	readonly Carrier: Carrier;
+export interface TransportCarrierPolicy {
+	readonly TransportCarrier: TransportCarrier;
 
 	readonly Framing: Framing;
 
@@ -207,7 +207,7 @@ export interface CarrierPolicy {
 	readonly Coalescing: Coalescing;
 }
 
-const CarrierPolicyColumns: readonly (readonly [Carrier, Framing, EnvelopeKind, Correlation, Cancellation, ErrorShape, Backpressure, number, Coalescing])[] = [
+const TransportCarrierPolicyColumns: readonly (readonly [TransportCarrier, Framing, EnvelopeKind, Correlation, Cancellation, ErrorShape, Backpressure, number, Coalescing])[] = [
 	["gRPC", "gRPCLengthPrefixed", "vine", "requestIdentifier", "gRPCCancel", "rpcError", "bounded", 1024, "bounded"],
 	["WebSocket", "structuredMessage", "JSONRPC", "numericID", "none", "JSONError", "bounded", 4096, "none"],
 	["MessagePort", "structuredMessage", "opaqueBytes", "none", "none", "opaqueBytes", "none", 0, "none"],
@@ -216,12 +216,12 @@ const CarrierPolicyColumns: readonly (readonly [Carrier, Framing, EnvelopeKind, 
 	["IPC", "lengthPrefixed", "JSONMessage", "messageID", "none", "structuredError", "none", 0, "none"],
 ];
 
-export const CARRIER_POLICIES: readonly CarrierPolicy[] = CarrierPolicyColumns.map(([CarrierValue, FramingValue, EnvelopeValue, CorrelationValue, CancellationValue, ErrorShapeValue, BackpressureValue, Capacity, CoalescingValue]) => ({ Carrier: CarrierValue, Framing: FramingValue, Envelope: EnvelopeValue, Correlation: CorrelationValue, Cancellation: CancellationValue, ErrorShape: ErrorShapeValue, Backpressure: BackpressureValue, Capacity, Coalescing: CoalescingValue }));
+export const TRANSPORT_CARRIER_POLICIES: readonly TransportCarrierPolicy[] = TransportCarrierPolicyColumns.map(([TransportCarrierValue, FramingValue, EnvelopeValue, CorrelationValue, CancellationValue, ErrorShapeValue, BackpressureValue, Capacity, CoalescingValue]) => ({ TransportCarrier: TransportCarrierValue, Framing: FramingValue, Envelope: EnvelopeValue, Correlation: CorrelationValue, Cancellation: CancellationValue, ErrorShape: ErrorShapeValue, Backpressure: BackpressureValue, Capacity, Coalescing: CoalescingValue }));
 
-export const ResolveCarrier = (Value: Carrier): CarrierPolicy => CARRIER_POLICIES.find((Row) => Row.Carrier === Value) ?? CARRIER_POLICIES[0]!;
+export const ResolveTransportCarrier = (Value: TransportCarrier): TransportCarrierPolicy => TRANSPORT_CARRIER_POLICIES.find((Row) => Row.TransportCarrier === Value) ?? TRANSPORT_CARRIER_POLICIES[0]!;
 
 export interface EnvelopeField {
-	readonly Carrier: Carrier;
+	readonly TransportCarrier: TransportCarrier;
 
 	readonly Role: FieldRole;
 
@@ -232,7 +232,7 @@ export interface EnvelopeField {
 	readonly Optional: boolean;
 }
 
-const EnvelopeFieldColumns: readonly (readonly [Carrier, FieldRole, string, string, number])[] = [
+const EnvelopeFieldColumns: readonly (readonly [TransportCarrier, FieldRole, string, string, number])[] = [
 	["gRPC", "request", "request", "bytes", 1],
 	["gRPC", "response", "response", "bytes", 1],
 	["gRPC", "notification", "notification", "bytes", 1],
@@ -268,18 +268,18 @@ const EnvelopeFieldColumns: readonly (readonly [Carrier, FieldRole, string, stri
 	["IPC", "metadata", "metadata", "object", 1],
 ];
 
-export const ENVELOPE_FIELDS: readonly EnvelopeField[] = EnvelopeFieldColumns.map(([CarrierValue, RoleValue, FieldValue, TypeValue, OptionalValue]) => ({ Carrier: CarrierValue, Role: RoleValue, Field: FieldValue, Type: TypeValue, Optional: OptionalValue === 1 }));
+export const ENVELOPE_FIELDS: readonly EnvelopeField[] = EnvelopeFieldColumns.map(([TransportCarrierValue, RoleValue, FieldValue, TypeValue, OptionalValue]) => ({ TransportCarrier: TransportCarrierValue, Role: RoleValue, Field: FieldValue, Type: TypeValue, Optional: OptionalValue === 1 }));
 
 const EnvelopeOrder: readonly number[] = [29, 28, 32, 31, 30, 26, 23, 19, 24, 20, 22, 21, 27, 25, 14, 18, 15, 16, 17, 3, 4, 10, 12, 9, 11, 6, 2, 7, 0, 5, 13, 1, 8];
 
-export const ResolveField = (CarrierValue: Carrier, RoleValue: FieldRole): EnvelopeField | undefined => {
+export const ResolveField = (TransportCarrierValue: TransportCarrier, RoleValue: FieldRole): EnvelopeField | undefined => {
 	let Low = 0;
 	let High = EnvelopeOrder.length - 1;
 	while (Low <= High) {
 		const Middle = (Low + High) >>> 1;
 		const Row = ENVELOPE_FIELDS[EnvelopeOrder[Middle]!]!;
-		if (Row.Carrier === CarrierValue && Row.Role === RoleValue) return Row;
-		if (Row.Carrier < CarrierValue || (Row.Carrier === CarrierValue && Row.Role < RoleValue)) Low = Middle + 1;
+		if (Row.TransportCarrier === TransportCarrierValue && Row.Role === RoleValue) return Row;
+		if (Row.TransportCarrier < TransportCarrierValue || (Row.TransportCarrier === TransportCarrierValue && Row.Role < RoleValue)) Low = Middle + 1;
 		else High = Middle - 1;
 	}
 	return undefined;

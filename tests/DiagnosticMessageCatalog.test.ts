@@ -53,14 +53,14 @@ describe("generated diagnostic message catalog", () => {
 
 			expect(Row).toBeDefined();
 
-			expect(Row?.DefaultTemplate.length).toBeGreaterThan(0);
+			expect(Row?.Body.DefaultTemplate.length).toBeGreaterThan(0);
 
-			expect(Keys.has(Row?.NLSKey ?? "")).toBe(false);
+			expect(Keys.has(Row?.Body.NLSKey ?? "")).toBe(false);
 
-			Keys.add(Row?.NLSKey ?? "");
+			Keys.add(Row?.Body.NLSKey ?? "");
 
-			expect(Row?.NLSKey).toBe(
-				Row?.Family === "diagnostic"
+			expect(Row?.Body.NLSKey).toBe(
+				Row?.Body.Family === "diagnostic"
 					? `diagnostic.${Code}`
 					: `error.${Code}`,
 			);
@@ -135,7 +135,7 @@ describe("generated diagnostic message catalog", () => {
 		).toBeUndefined();
 
 		expect(
-			ProjectDiagnosticLog(DiagnosticEvent.MountainSkyEmitDeliveryFailed),
+			ProjectDiagnosticLog(DiagnosticEvent.MountainSkyEmitDeliveryFailed)?.Body,
 		).toEqual({
 			Event: "mountain.sky-emit.delivery-failed",
 			Level: "warn",
@@ -158,7 +158,7 @@ describe("generated diagnostic message catalog", () => {
 			event: "land:{tier}:error",
 		});
 
-		expect(ProjectErrorLog("common.filesystem.not-found")).toEqual({
+		expect(ProjectErrorLog("common.filesystem.not-found").Body).toEqual({
 			Event: "common.filesystem.not-found",
 			Level: "error",
 			Tag: "common",
@@ -171,18 +171,18 @@ describe("generated diagnostic message catalog", () => {
 
 	it("derives error field schema from template placeholders", () => {
 		const Row = BuildErrorMessageCatalog().find(
-			(Entry) => Entry.Code === "common.filesystem.io",
+			(Entry) => Entry.Body.Code === "common.filesystem.io",
 		);
 
-		expect(Row?.Fields.map((Field) => Field.Name)).toEqual([
+		expect(Row?.Body.Fields.map((Field) => Field.Body.Name)).toEqual([
 			"Path",
 
 			"Description",
 		]);
 
 		expect(
-			Row?.Fields.every(
-				(Field) => Field.Kind === "string" && Field.Required,
+			Row?.Body.Fields.every(
+				(Field) => Field.Body.Kind === "string" && Field.Body.Required,
 			),
 		).toBe(true);
 

@@ -1,11 +1,11 @@
 //! # Transport::Registry::Select: Struct method
 
-impl Struct {
+impl SelectionRegistry {
 	/// Selects a transport by name as the active transport.
-	pub async fn Select(&mut self, Name:&str) -> Result<(), Error::Struct> {
+	pub async fn Select(&mut self, Name:&str) -> Result<(), Error::MessageErrorRow> {
 		C!(Guard(
 			self.Transports.contains_key(Name),
-			Error::Struct::NotFound(format!("Transport '{}' not found", Name))
+			Error::MessageErrorRow::NotFound(format!("Transport '{}' not found", Name))
 		));
 
 		log::info!("Selecting transport: {}", Name);
@@ -23,10 +23,10 @@ use crate::Transport::{
 	Context,
 	Environment::{Constraints, Info, Platform, Requirement},
 	Error,
-	Registry::Struct,
+	Registry::SelectionRegistry,
 	Request,
 	Response,
 	Selector,
-	Strategy::{Capabilities, Metrics, Trait as StrategyTrait},
+	Strategy::{Capabilities, Metrics, ContractStrategy as StrategyTrait},
 	Type,
 };

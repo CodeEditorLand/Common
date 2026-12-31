@@ -1,6 +1,6 @@
 //! # Common::Boundary::Report::Summary::Passed: whether every product-plane boundary condition holds
 
-impl super::Struct {
+impl super::ReportSummaryRow {
 	/// Whether every product-plane boundary condition holds.
 	pub fn Passed(&self) -> bool {
 		super::super::Passed_Base::Fn(

@@ -3,7 +3,7 @@
 /// One live notebook document.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct DocumentNotebookDocument {
 	/// The notebook's URI.
 	#[serde(rename = "uri", alias = "uRI")]
 	pub URI:String,
@@ -15,7 +15,7 @@ pub struct Struct {
 	pub Version:i32,
 
 	/// The notebook's cells.
-	pub Cells:Vec<super::super::Cell::NotebookCell::Struct>,
+	pub Cells:Vec<super::super::Cell::NotebookCell::CellNotebookCell>,
 
 	/// The notebook's metadata.
 	pub Metadata:Option<Value>,

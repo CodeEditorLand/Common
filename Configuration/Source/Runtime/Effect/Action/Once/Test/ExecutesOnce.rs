@@ -5,7 +5,7 @@
 fn Fn() {
 	assert_eq!(
 		tokio::runtime::Runtime::new().expect("runtime").block_on(
-			Struct::<u32, String, u32>::New(Box::new(|Value| {
+			ActionOnce::<u32, String, u32>::New(Box::new(|Value| {
 				Box::pin(async move { Ok(Value + 1) })
 			}))
 			.Execute(41)
@@ -14,4 +14,4 @@ fn Fn() {
 	);
 }
 
-use super::super::Struct;
+use super::super::ActionOnce;

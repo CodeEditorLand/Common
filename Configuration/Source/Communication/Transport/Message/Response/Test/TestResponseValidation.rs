@@ -3,7 +3,7 @@
 /// `Validate` refuses an empty correlation id and a failure with no error.
 #[test]
 fn Fn() {
-	let Response = Struct::Success("abc".to_string(), Vec::new());
+	let Response = MessageResponseRow::Success("abc".to_string(), Vec::new());
 
 	assert!(Response.Validate().is_ok());
 
@@ -22,4 +22,4 @@ fn Fn() {
 	assert!(Invalid2.Validate().is_err());
 }
 
-use super::super::Struct;
+use super::super::MessageResponseRow;

@@ -3,7 +3,7 @@
 /// One tool the model may call.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct ChatLanguageModelChatTool {
 	/// The tool's name.
 	pub Name:String,
 

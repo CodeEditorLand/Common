@@ -29,7 +29,7 @@ impl View {
 	pub fn Fn(Store:&Path) -> Result<View, String> {
 		let Rows = Store::Derived::Read::Fn(
 			Store,
-			Store::Derived::Kind::Enum::IdentifierVocabulary,
+			Store::Derived::Kind::DerivedKindEnum::IdentifierVocabulary,
 		)?;
 
 		Self::From_Rows(&Rows)
@@ -37,7 +37,7 @@ impl View {
 
 	/// Build the view from typed rows without touching redb.
 	pub fn From_Rows(
-		Rows:&[Store::Derived::Row::Type],
+		Rows:&[Store::Derived::Row::DerivedRowType],
 	) -> Result<View, String> {
 		let mut Entries:BBTreeMap<Vocabulary, BBTreeMap<String, Entry>> =
 			BBTreeMap::new();
@@ -118,36 +118,36 @@ mod Test {
 		Member:&str,
 
 		Ordinal:usize,
-	) -> Store::Derived::Row::Type {
-		Store::Derived::Row::Type {
-			Kind:Store::Derived::Kind::Enum::IdentifierVocabulary,
+	) -> Store::Derived::Row::DerivedRowType {
+		Store::Derived::Row::DerivedRowType {
+			Kind:Store::Derived::Kind::DerivedKindEnum::IdentifierVocabulary,
 
 			Key:Key.to_string(),
 
 			Values:vec![
-				Store::Derived::Column::Type {
+				Store::Derived::Column::DerivedColumn {
 					Name:"Vocabulary".to_string(),
 
-					Value:Store::Derived::Value::Enum::Text(
+					Value:Store::Derived::Value::DerivedValueEnum::Text(
 						Vocabulary_Name.to_string(),
 					),
 				},
-				Store::Derived::Column::Type {
+				Store::Derived::Column::DerivedColumn {
 					Name:"Identifier".to_string(),
 
-					Value:Store::Derived::Value::Enum::Text(
+					Value:Store::Derived::Value::DerivedValueEnum::Text(
 						Identifier.to_string(),
 					),
 				},
-				Store::Derived::Column::Type {
+				Store::Derived::Column::DerivedColumn {
 					Name:"Member".to_string(),
 
-					Value:Store::Derived::Value::Enum::Text(Member.to_string()),
+					Value:Store::Derived::Value::DerivedValueEnum::Text(Member.to_string()),
 				},
-				Store::Derived::Column::Type {
+				Store::Derived::Column::DerivedColumn {
 					Name:"Ordinal".to_string(),
 
-					Value:Store::Derived::Value::Enum::Unsigned(Ordinal as u64),
+					Value:Store::Derived::Value::DerivedValueEnum::Unsigned(Ordinal as u64),
 				},
 			],
 
@@ -209,7 +209,7 @@ mod Test {
 
 		let mut Wrong = Row("CommandID/a", "CommandID", "a", "A", 0);
 
-		Wrong.Kind = Store::Derived::Kind::Enum::DecisionPolicy;
+		Wrong.Kind = Store::Derived::Kind::DerivedKindEnum::DecisionPolicy;
 
 		assert!(View::From_Rows(&[Wrong]).is_err());
 

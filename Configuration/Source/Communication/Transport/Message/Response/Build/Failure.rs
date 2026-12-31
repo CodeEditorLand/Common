@@ -1,11 +1,11 @@
 //! # Transport::Response::Failure: Struct method
 
-impl Struct {
+impl MessageResponseRow {
 	/// Creates a new error response with the given correlation ID and error.
 	pub fn Failure(
-		CorrelationID:Correlation::Type,
+		CorrelationID:Correlation::TimeCorrelationType,
 
-		Error:Error::Struct,
+		Error:Error::ResponseErrorRow,
 
 		Payload:Option<Vec<u8>>,
 	) -> Self {
@@ -14,7 +14,7 @@ impl Struct {
 
 			Error:Some(Error),
 
-			GeneratedAt:Timestamp::System::Struct::Now(),
+			GeneratedAt:Timestamp::System::TimestampSystem::Now(),
 
 			Metadata:BBTreeMap::new(),
 
@@ -32,6 +32,6 @@ use crate::Transport::{
 	Correlation,
 	Strategy,
 	Timestamp,
-	Timestamp::Generator::Trait as _,
+	Timestamp::Generator::TimestampGeneratorTrait as _,
 };
-use super::super::{Error, Struct};
+use super::super::{Error, MessageResponseRow};

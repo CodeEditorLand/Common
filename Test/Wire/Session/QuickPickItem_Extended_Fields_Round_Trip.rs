@@ -9,7 +9,7 @@
 
 #[test]
 fn Fn() {
-	use Common::UserInterface::DTO::QuickPickItem::Struct as QuickPickItem;
+	use Common::UserInterface::DTO::QuickPickItem::DTOQuickPickItem as QuickPickItem;
 	use TestSupport::{RoundTrip, Wire};
 
 	let Item = QuickPickItem {

@@ -1,6 +1,6 @@
 //! # Transport::Registry::Register: Struct method
 
-impl Struct {
+impl SelectionRegistry {
 	/// Registers a new transport with the registry.
 	///
 	/// Registering the same instance under the same name again is idempotent: a
@@ -13,9 +13,9 @@ impl Struct {
 		Name:String,
 
 		Transport:Arc<dyn StrategyTrait>,
-	) -> Result<(), Error::Struct> {
+	) -> Result<(), Error::MessageErrorRow> {
 		if Name.trim().is_empty() {
-			return Err(Error::Struct::InvalidRequest(
+			return Err(Error::MessageErrorRow::InvalidRequest(
 				"Transport name must not be empty".to_string(),
 			));
 		}
@@ -26,7 +26,7 @@ impl Struct {
 					return Ok(());
 				}
 
-				return Err(Error::Struct::InvalidRequest(format!(
+				return Err(Error::MessageErrorRow::InvalidRequest(format!(
 					"Transport '{}' is already registered with a different \
 				 instance",
 					Name
@@ -51,10 +51,10 @@ use crate::Transport::{
 	Context,
 	Environment::{Constraints, Info, Platform, Requirement},
 	Error,
-	Registry::Struct,
+	Registry::SelectionRegistry,
 	Request,
 	Response,
 	Selector,
-	Strategy::{Capabilities, Metrics, Trait as StrategyTrait},
+	Strategy::{Capabilities, Metrics, ContractStrategy as StrategyTrait},
 	Type,
 };

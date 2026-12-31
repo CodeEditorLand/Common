@@ -13,12 +13,12 @@
 
 /// Constraints a transport selection must respect.
 #[derive(Debug, Clone)]
-pub struct Struct {
+pub struct EnvironmentConstraints {
 	/// Allowed transport types (empty means all allowed)
-	pub AllowedTransports:Vec<Type::Enum>,
+	pub AllowedTransports:Vec<Type::TransportMessageEnum>,
 
 	/// Forbidden transport types
-	pub ForbiddenTransports:Vec<Type::Enum>,
+	pub ForbiddenTransports:Vec<Type::TransportMessageEnum>,
 
 	/// Maximum allowed latency in milliseconds
 	pub MaximumLatencyMilliseconds:Option<u64>,

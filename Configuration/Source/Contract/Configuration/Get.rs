@@ -39,8 +39,8 @@ pub fn Fn(
 	Section:Option<String>,
 
 	OverridesValue:Value,
-) -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, Value> {
-	Action::Struct::New(Arc::new(move |Capability:Arc<dyn Provider::Trait>| {
+) -> Action::EffectActionRow<Arc<dyn Provider::ConfigurationProvider>, Common::ErrorCommon, Value> {
+	Action::EffectActionRow::New(Arc::new(move |Capability:Arc<dyn Provider::ConfigurationProvider>| {
 		let SectionClone = Section.clone();
 
 		let OverridesValueClone = OverridesValue.clone();
@@ -48,11 +48,11 @@ pub fn Fn(
 		Box::pin(async move {
 			Capability
 				.GetConfigurationValue(SectionClone, {
-					let Eliminated:Overrides::Struct = serde_json::from_value(
+					let Eliminated:Overrides::DTOOverrides = serde_json::from_value(
 						OverridesValueClone,
 					)
 					.map_err(|Error| {
-						Common::Enum::InvalidArgument {
+						Common::ErrorCommon::InvalidArgument {
 							ArgumentName:"OverridesValue".to_string(),
 
 							Reason:format!(

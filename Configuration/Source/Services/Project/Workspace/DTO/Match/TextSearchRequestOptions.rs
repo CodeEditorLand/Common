@@ -7,7 +7,7 @@
 /// lines and the Land-internal correlation fields.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct MatchTextSearchRequestOptions {
 	/// Glob patterns to include; one string or an array of strings.
 	#[serde(
 		default,

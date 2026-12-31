@@ -354,6 +354,6 @@ use windows_sys::Win32::Security::WinTrust::{
 	WinVerifyTrust,
 };
 
-use super::Kind::Enum as Kind;
+use super::Kind::PlatformSignatureKindEnum as Kind;
 
 use crate::Domain::UpdateSignature::Verify::Fn as Verify_Detached_Signature;

@@ -92,20 +92,20 @@ pub mod Generated;
 /// typed read model over the derived identifier vocabulary rows
 pub mod Vocabulary;
 
-/// the SINGLE singular generic struct Notice primitive (all types are Notice aliases)
+/// canonical Container/Notice domain subjects and aliases over the Carrier core
+/// (`Notice<Subject> = Container<Subject>`, `Row`/`Link`/`Facet`/`Channel`/`Placeholder`)
 pub mod Notice;
 
-/// Notice supporting type system: authority/ability/view/store/layout/wire/pattern kinds, NoticeSet/List/Pipeline/Any/Either/Tuple, Visitor/Gate/Validator/Projection traits, Fact/Upstream/PlatformSignature/UpdateSignature aliases and Channel route/delivery supporting types.
+/// Notice supporting closed enums, views and re-exports over the canonical Container/Notice rows
 pub mod NoticeSupport;
 
-/// the canonical Surface/Bridge framework core: SurfaceKind, Pattern,
-/// SurfaceDescriptor/Verified Contract Unit, Surface<P>/Bridge<P> and Measurement
-pub mod Surface;
+/// typed reader/projection surface over persisted Container/Carrier knowledge rows
+pub mod Knowledge;
 
-/// the Surface-adjacent type taxonomy: normalized TypeShape/TypeRef model, closed
-/// label families, per-pattern specialization map, typed shape facts/catalog,
-/// Role/Specialization graph specializations, exhaustiveness validator and tests
-pub mod SurfaceTaxonomy;
+/// thin domain namespace for `Notice<SurfaceKind>`: Kind/Pattern/State, Descriptor,
+/// Validate, Measurement, Runtime, and folded TypeShape/Facet/Channel/Mapping/Gap/
+/// Project/Operation/Report/Process/Knowledge/Effect modules
+pub mod Surface;
 
 /// transport layer and telemetry
 pub mod Communication;
@@ -175,4 +175,6 @@ pub use Domain::{
 	RouteShell,
 	TauriConfig,
 };
+/// Canonical Type Ontology layer (Carrier::Ontology): metadata/classification inside the Container/Carrier algebra, re-exported at the Common crate root.
+pub use Carrier::Ontology;
 pub use Communication::{Telemetry, Transport};

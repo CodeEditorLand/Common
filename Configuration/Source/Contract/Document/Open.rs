@@ -36,8 +36,8 @@ pub fn Fn(
 	LanguageIdentifier:Option<String>,
 
 	Content:Option<String>,
-) -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, Url> {
-	Action::Struct::New(Arc::new(move |Capability:Arc<dyn Provider::Trait>| {
+) -> Action::EffectActionRow<Arc<dyn Provider::DocumentProviderTrait>, Common::ErrorCommon, Url> {
+	Action::EffectActionRow::New(Arc::new(move |Capability:Arc<dyn Provider::DocumentProviderTrait>| {
 		let URIDTOClone = URIComponentsDTO.clone();
 
 		let LanguageIdentifierClone = LanguageIdentifier.clone();

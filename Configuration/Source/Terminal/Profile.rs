@@ -26,7 +26,7 @@ pub struct Row {
 	pub Symbol:&'static str,
 
 	/// Platform the profile is detected on.
-	pub Platform:super::Platform::Enum,
+	pub Platform:super::Platform::TerminalPlatformEnumType,
 
 	/// How upstream derives the executable paths.
 	pub Source:Source,

@@ -1,18 +1,18 @@
 //! # Transport::Strategy::Code::IsRetryable: Enum method
 
-impl Enum {
+impl StrategyCodeEnum {
 	/// Returns `true` if this error code is retryable.
 	pub fn IsRetryable(&self) -> bool {
 		matches!(
 			self,
-			Enum::ConnectionFailed
-				| Enum::Timeout
-				| Enum::RateLimited
-				| Enum::RemoteError
+			StrategyCodeEnum::ConnectionFailed
+				| StrategyCodeEnum::Timeout
+				| StrategyCodeEnum::RateLimited
+				| StrategyCodeEnum::RemoteError
 		)
 	}
 }
 
 use serde::{Deserialize, Serialize};
 
-use super::Enum;
+use super::StrategyCodeEnum;

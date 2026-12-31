@@ -95,8 +95,8 @@ pub fn Fn() -> Result<(), String> {
 			Mapped.push(Field.DTO);
 
 			if !Field.Kind.Is_Numeric()
-				&& (Field.Transform != Transform::Enum::Identity
-					|| Field.Wire_Transform != Transform::Enum::Identity)
+				&& (Field.Transform != Transform::ConverterTransform::Identity
+					|| Field.Wire_Transform != Transform::ConverterTransform::Identity)
 			{
 				return Err(format!(
 					"value converter family `{}` field `{}` has a transform on a non-numeric kind",
@@ -104,8 +104,8 @@ pub fn Fn() -> Result<(), String> {
 				));
 			}
 
-			if Field.Transform == Transform::Enum::Severity
-				|| Field.Wire_Transform == Transform::Enum::Severity
+			if Field.Transform == Transform::ConverterTransform::Severity
+				|| Field.Wire_Transform == Transform::ConverterTransform::Severity
 			{
 				if !Field.Kind.Is_Numeric() {
 					return Err(format!(

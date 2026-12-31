@@ -3,7 +3,7 @@
 /// One mapped-edits request.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct QuotaChatMappedEditsRequest {
 	/// The code blocks to map, each `{ code, resource, markdownBeforeBlock?
 	/// }`.
 	pub CodeBlocks:Vec<Value>,

@@ -1,23 +1,23 @@
 //! # Transport::Type::Default::DetectorTrait: Struct implementation
 
-impl Detector::Trait for Struct {
-	fn DetectBestTransport(&self) -> Enum {
+impl Detector::TypeDetector for TypeDefault {
+	fn DetectBestTransport(&self) -> TransportMessageEnum {
 		#[cfg(target_arch = "wasm32")]
 		{
-			Enum::WASM
+			TransportMessageEnum::WASM
 		}
 
 		#[cfg(not(target_arch = "wasm32"))]
 		{
-			Enum::gRPC
+			TransportMessageEnum::gRPC
 		}
 	}
 
-	fn IsTransportAvailable(&self, TransportKind:Enum) -> bool {
+	fn IsTransportAvailable(&self, TransportKind:TransportMessageEnum) -> bool {
 		match TransportKind {
-			Enum::gRPC => true,
+			TransportMessageEnum::gRPC => true,
 
-			Enum::IPC => {
+			TransportMessageEnum::IPC => {
 				#[cfg(any(unix, windows))]
 				{
 					true
@@ -29,7 +29,7 @@ impl Detector::Trait for Struct {
 				}
 			},
 
-			Enum::WASM => {
+			TransportMessageEnum::WASM => {
 				#[cfg(target_arch = "wasm32")]
 				{
 					true
@@ -41,28 +41,28 @@ impl Detector::Trait for Struct {
 				}
 			},
 
-			Enum::Unknown => false,
+			TransportMessageEnum::Unknown => false,
 		}
 	}
 
-	fn ListAvailableTransports(&self) -> Vec<Enum> {
+	fn ListAvailableTransports(&self) -> Vec<TransportMessageEnum> {
 		let mut Available = Vec::new();
 
-		if self.IsTransportAvailable(Enum::gRPC) {
-			Available.push(Enum::gRPC);
+		if self.IsTransportAvailable(TransportMessageEnum::gRPC) {
+			Available.push(TransportMessageEnum::gRPC);
 		}
 
-		if self.IsTransportAvailable(Enum::IPC) {
-			Available.push(Enum::IPC);
+		if self.IsTransportAvailable(TransportMessageEnum::IPC) {
+			Available.push(TransportMessageEnum::IPC);
 		}
 
-		if self.IsTransportAvailable(Enum::WASM) {
-			Available.push(Enum::WASM);
+		if self.IsTransportAvailable(TransportMessageEnum::WASM) {
+			Available.push(TransportMessageEnum::WASM);
 		}
 
 		Available
 	}
 }
 
-use crate::Transport::Type::{Detector, Detector::Trait as _, Enum};
-use super::Struct;
+use crate::Transport::Type::{Detector, Detector::TypeDetector as _, TransportMessageEnum};
+use super::TypeDefault;

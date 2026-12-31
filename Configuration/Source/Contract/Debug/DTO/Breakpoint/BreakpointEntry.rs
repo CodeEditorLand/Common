@@ -5,7 +5,7 @@
 /// Mirrors the flat `debug:addBreakpoints` IPC argument shape.
 #[derive(Serialize, Deserialize, Debug, Clone, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct BreakpointBreakpointEntry {
 	/// Opaque identifier assigned by VS Code (a UUID string).
 	#[serde(rename = "id", alias = "iD")]
 	pub ID:String,

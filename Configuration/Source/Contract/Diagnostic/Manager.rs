@@ -57,7 +57,7 @@
 /// or linter warnings. They are typically owned by a source (e.g., a
 /// "typescript-linter") and associated with specific resource URIs.
 #[async_trait]
-pub trait Trait: Environment::Trait + Send + Sync {
+pub trait DiagnosticManager: Environment::RuntimeEnvironment + Send + Sync {
 	/// Sets or updates diagnostics for multiple resources from a specific
 	/// owner.
 	///
@@ -78,7 +78,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		Owner:String,
 
 		EntriesDTOValue:Value,
-	) -> Result<(), Common::Enum>;
+	) -> Result<(), Common::ErrorCommon>;
 
 	/// Clears all diagnostics that were previously reported by a specific
 	/// owner.
@@ -89,7 +89,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	/// # Errors
 	///
 	/// Returns `Common::Enum` when the owner's diagnostics cannot be cleared.
-	async fn ClearDiagnostics(&self, Owner:String) -> Result<(), Common::Enum>;
+	async fn ClearDiagnostics(&self, Owner:String) -> Result<(), Common::ErrorCommon>;
 
 	/// Retrieves all diagnostics currently in the system, with an option to
 	/// filter by a specific resource URI.
@@ -111,7 +111,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		ResourceURIFilterOption:Option<Value>,
-	) -> Result<Value, Common::Enum>;
+	) -> Result<Value, Common::ErrorCommon>;
 
 	/// Runs a structured diagnostic query.
 	///
@@ -135,7 +135,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		Query:Value,
-	) -> Result<Value, Common::Enum> {
+	) -> Result<Value, Common::ErrorCommon> {
 		self.GetAllDiagnostics(Some(Query)).await
 	}
 
@@ -157,7 +157,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		OptionsOption:Option<Value>,
-	) -> Result<Value, Common::Enum> {
+	) -> Result<Value, Common::ErrorCommon> {
 		let History = match OptionsOption {
 			None | Some(Value::Null) => Value::Bool(true),
 
@@ -189,7 +189,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		FormatOption:Option<Value>,
-	) -> Result<Value, Common::Enum> {
+	) -> Result<Value, Common::ErrorCommon> {
 		let Format = match FormatOption {
 			None | Some(Value::Null) => Value::String("json".to_string()),
 
@@ -224,7 +224,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		FilterOption:Option<Value>,
 
 		SuppressValue:Value,
-	) -> Result<Value, Common::Enum> {
+	) -> Result<Value, Common::ErrorCommon> {
 		let mut Query = match FilterOption {
 			None | Some(Value::Null) => serde_json::Map::new(),
 
@@ -252,10 +252,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		Name:String,
-	) -> Result<u32, Common::Enum> {
+	) -> Result<u32, Common::ErrorCommon> {
 		let _ = Name;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Diagnostic::CreateDiagnosticCollection".to_string(),
 		})
 	}
@@ -268,10 +268,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		Handle:u32,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = Handle;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Diagnostic::DisposeDiagnosticCollection".to_string(),
 		})
 	}
@@ -281,7 +281,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		Handle:u32,
-	) -> Result<Option<DTO::DiagnosticCollection::Struct>, Common::Enum> {
+	) -> Result<Option<DTO::DiagnosticCollection::DTODiagnosticCollection>, Common::ErrorCommon> {
 		let _ = Handle;
 
 		Ok(None)
@@ -290,7 +290,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	/// Returns every diagnostic collection.
 	async fn GetDiagnosticCollections(
 		&self,
-	) -> Result<Vec<DTO::DiagnosticCollection::Struct>, Common::Enum> {
+	) -> Result<Vec<DTO::DiagnosticCollection::DTODiagnosticCollection>, Common::ErrorCommon> {
 		Ok(Vec::new())
 	}
 
@@ -302,10 +302,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		ListenerHandle:u32,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Diagnostic::OnDidChangeDiagnostics".to_string(),
 		})
 	}
@@ -328,17 +328,17 @@ mod Test {
 		}
 	}
 
-	impl Environment::Trait for RecordingProvider {}
+	impl Environment::RuntimeEnvironment for RecordingProvider {}
 
 	#[async_trait]
-	impl Trait for RecordingProvider {
+	impl DiagnosticManager for RecordingProvider {
 		async fn SetDiagnostics(
 			&self,
 
 			_Owner:String,
 
 			_EntriesDTOValue:Value,
-		) -> Result<(), Common::Enum> {
+		) -> Result<(), Common::ErrorCommon> {
 			Ok(())
 		}
 
@@ -346,7 +346,7 @@ mod Test {
 			&self,
 
 			_Owner:String,
-		) -> Result<(), Common::Enum> {
+		) -> Result<(), Common::ErrorCommon> {
 			Ok(())
 		}
 
@@ -354,7 +354,7 @@ mod Test {
 			&self,
 
 			ResourceURIFilterOption:Option<Value>,
-		) -> Result<Value, Common::Enum> {
+		) -> Result<Value, Common::ErrorCommon> {
 			*self.LastFilter.lock().expect("lock") =
 				ResourceURIFilterOption.clone();
 
@@ -507,7 +507,7 @@ mod Test {
 	use async_trait::async_trait;
 	use serde_json::Value;
 
-	use super::Trait;
+	use super::DiagnosticManager;
 	use crate::{Environment, Error::Common};
 }
 

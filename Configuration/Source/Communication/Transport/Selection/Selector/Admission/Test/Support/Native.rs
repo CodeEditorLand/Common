@@ -2,14 +2,14 @@
 
 /// One native context with the given requirements and available kinds.
 pub(crate) fn Fn(
-	Requirement:Requirement::Struct,
+	Requirement:Requirement::EnvironmentRequirement,
 
-	Constraints:Constraints::Struct,
+	Constraints:Constraints::EnvironmentConstraints,
 
-	Available:Vec<Type::Enum>,
-) -> Context::Struct {
-	Context::Struct::New(
-		Info::Struct::New(Platform::Enum::MacOS, false, true, None),
+	Available:Vec<Type::TransportMessageEnum>,
+) -> Context::MessageContextRow {
+	Context::MessageContextRow::New(
+		Info::EnvironmentInfo::New(Platform::EnvironmentPlatformEnum::MacOS, false, true, None),
 		Requirement,
 		Constraints,
 	)

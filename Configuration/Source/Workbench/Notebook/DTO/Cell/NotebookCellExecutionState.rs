@@ -3,7 +3,7 @@
 /// The execution state of a notebook cell.
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[repr(u8)]
-pub enum Enum {
+pub enum CellNotebookCellExecutionState {
 	/// The cell is idle.
 	Idle = 1,
 

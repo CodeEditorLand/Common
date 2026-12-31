@@ -4,15 +4,15 @@
 pub(crate) fn Fn() -> Entry {
 	let mut Row = BaseEntry();
 
-	Row.ID = "channel:configuration:get".to_string();
+	Row.Body.ID = "channel:configuration:get".to_string();
 
-	Row.Kind = Kind::ChannelCall;
+	Row.Body.Kind = Kind::ChannelCall;
 
-	Row.ChannelID = Some(ChannelID::New("configuration"));
+	Row.Body.ChannelID = Some(ChannelID::New("configuration"));
 
-	Row.Transports = vec![Wire::TauriChannel];
+	Row.Body.Transports = vec![Wire::TauriChannel];
 
-	Row
+	Common::Transport::Manifest::Entry::Build_Entry_Row(Row.Body.ID.clone(), Row.Body)
 }
 
 use Common::{

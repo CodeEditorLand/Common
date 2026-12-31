@@ -3,7 +3,7 @@
 /// One share provider's metadata.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct ShareShareProvider {
 	/// The provider's unique identifier.
 	#[serde(rename = "id", alias = "iD")]
 	pub ID:String,

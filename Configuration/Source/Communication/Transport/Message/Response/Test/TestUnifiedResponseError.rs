@@ -3,9 +3,9 @@
 /// `Failure` sets the error and clears the success flag.
 #[test]
 fn Fn() {
-	let Response = Struct::Failure(
+	let Response = MessageResponseRow::Failure(
 		"req-456".to_string(),
-		Error::Struct::New(ConnectionFailed, "Connection timeout"),
+		Error::ResponseErrorRow::New(ConnectionFailed, "Connection timeout"),
 		None,
 	);
 
@@ -18,5 +18,5 @@ fn Fn() {
 	assert_eq!(Response.Error.as_ref().unwrap().Code, ConnectionFailed);
 }
 
-use super::super::{Error, Struct};
-use crate::Transport::Strategy::Code::Enum::ConnectionFailed;
+use super::super::{Error, MessageResponseRow};
+use crate::Transport::Strategy::Code::StrategyCodeEnum::ConnectionFailed;

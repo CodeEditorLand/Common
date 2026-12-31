@@ -3,7 +3,7 @@
 /// Whether a notebook cell is markup or code.
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[repr(u8)]
-pub enum Enum {
+pub enum CellNotebookCellKind {
 	/// A markup cell.
 	Markup = 1,
 

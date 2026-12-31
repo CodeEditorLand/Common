@@ -49,8 +49,8 @@ pub fn Fn(
 	IsUndoing:bool,
 
 	IsRedoing:bool,
-) -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, ()> {
-	Action::Struct::New(Arc::new(move |Capability:Arc<dyn Provider::Trait>| {
+) -> Action::EffectActionRow<Arc<dyn Provider::DocumentProviderTrait>, Common::ErrorCommon, ()> {
+	Action::EffectActionRow::New(Arc::new(move |Capability:Arc<dyn Provider::DocumentProviderTrait>| {
 		let URIClone = URI.clone();
 
 		let ChangesClone = ChangesDTOCollection.clone();

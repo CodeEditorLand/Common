@@ -2,12 +2,12 @@
 
 /// One Windows terminal profile row.
 #[derive(Debug, Clone, Copy)]
-pub struct Struct {
+pub struct WindowsShapeWindowsShell {
 	/// Profile display name.
 	pub Name:&'static str,
 
 	/// Environment root the path is joined to, or `Absolute`.
-	pub Root:super::WindowsRoot::Enum,
+	pub Root:super::WindowsRoot::WindowsShapeWindowsRoot,
 
 	/// Path suffix joined to the root, or the absolute path.
 	pub Path:&'static str,

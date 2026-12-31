@@ -16,6 +16,7 @@
  * - `DigestSHA256Text(Text) -> Promise<string>`: SHA-256 of the UTF-8 encoding
  *   of `Text`.
  * - `MUST` produce the same text for the same input on every call.
+ * - Atom classification: every digest function returns a lowercase hexadecimal string atom; provenance rows carry it in the canonical `Origin` slot (`Upstream_Digest`/`Certificate`) rather than a parallel row.
  *
  * ## Limits
  *

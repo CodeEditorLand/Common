@@ -1,13 +1,13 @@
 //! # Transport::Manifest::Entry::Priority::Name: the scheduling lane name of a Priority value
 
 /// The scheduling lane name of a `Priority::Enum` value.
-pub fn Fn(Priority:&Priority::Enum) -> &'static str {
+pub fn Fn(Priority:&Priority::ChannelPriorityEnum) -> &'static str {
 	match Priority {
-		Priority::Enum::High => "High",
+		Priority::ChannelPriorityEnum::High => "High",
 
-		Priority::Enum::Normal => "Normal",
+		Priority::ChannelPriorityEnum::Normal => "Normal",
 
-		Priority::Enum::Low => "Low",
+		Priority::ChannelPriorityEnum::Low => "Low",
 	}
 }
 

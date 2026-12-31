@@ -3,7 +3,7 @@
 /// The shell type a terminal runs.
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[repr(u8)]
-pub enum Enum {
+pub enum DTOTerminalShellType {
 	/// Unknown shell.
 	Unknown = 0,
 

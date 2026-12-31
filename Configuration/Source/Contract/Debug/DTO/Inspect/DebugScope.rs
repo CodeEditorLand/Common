@@ -3,7 +3,7 @@
 /// One debug scope.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct InspectDebugScope {
 	/// The scope's display name.
 	pub Name:String,
 

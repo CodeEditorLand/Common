@@ -29,7 +29,7 @@
 /// Implemented by `MountainEnvironment` to define the operations that `Cocoon`
 /// can request from the host to manage the UI state of the status bar.
 #[async_trait]
-pub trait Trait: Environment::Trait + Send + Sync {
+pub trait StatusBarProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
 	/// Informs the host to create a new status bar entry or update an existing
 	/// one. The `EntryIdentifier` within the DTO identifies the entry.
 	///
@@ -39,8 +39,8 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	/// # Errors
 	///
 	/// Returns `Err(Common::Enum)` when the host cannot apply the entry.
-	async fn SetStatusBarEntry(&self, Entry:Struct)
-	-> Result<(), Common::Enum>;
+	async fn SetStatusBarEntry(&self, Entry:StatusBarDTORow)
+	-> Result<(), Common::ErrorCommon>;
 
 	/// Informs the host to dispose of (remove) a status bar entry from the UI.
 	///
@@ -54,7 +54,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		EntryIdentifier:String,
-	) -> Result<(), Common::Enum>;
+	) -> Result<(), Common::ErrorCommon>;
 
 	/// Shows a temporary message in the status bar.
 	///
@@ -71,7 +71,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		MessageIdentifier:String,
 
 		Text:String,
-	) -> Result<(), Common::Enum>;
+	) -> Result<(), Common::ErrorCommon>;
 
 	/// Disposes of a temporary status bar message.
 	///
@@ -85,7 +85,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		MessageIdentifier:String,
-	) -> Result<(), Common::Enum>;
+	) -> Result<(), Common::ErrorCommon>;
 
 	/// Called *by* the host *to* the extension host (`Cocoon`) when a dynamic
 	/// tooltip needs to be resolved for a status bar item.
@@ -105,11 +105,11 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		EntryIdentifier:String,
-	) -> Result<Option<Value>, Common::Enum>;
+	) -> Result<Option<Value>, Common::ErrorCommon>;
 }
 
 use async_trait::async_trait;
 use serde_json::Value;
 
-use super::DTO::Struct;
+use super::DTO::StatusBarDTORow;
 use crate::{Environment, Error::Common};

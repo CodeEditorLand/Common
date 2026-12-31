@@ -21,7 +21,7 @@
 /// An abstract service contract for registering and cancelling recursive
 /// filesystem watchers.
 #[async_trait]
-pub trait Trait: Environment::Trait + Send + Sync {
+pub trait ContractWatcher: Environment::RuntimeEnvironment + Send + Sync {
 	/// Registers a new watcher.
 	///
 	/// `Handle` is a caller-supplied identifier (e.g. `"watcher:7"`) that must
@@ -42,7 +42,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		IsRecursive:bool,
 
 		Pattern:Option<String>,
-	) -> Result<(), Common::Enum>;
+	) -> Result<(), Common::ErrorCommon>;
 
 	/// Cancels a watcher registered with `RegisterWatcher`.
 	///
@@ -56,7 +56,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		Handle:String,
-	) -> Result<(), Common::Enum>;
+	) -> Result<(), Common::ErrorCommon>;
 }
 
 /// A single watch event emitted from the underlying notifier.

@@ -40,7 +40,7 @@ pub mod DTO;
 /// The `notebooks` namespace contract for an environment component: notebook
 /// document lifecycle and notebook provider registration.
 #[async_trait]
-pub trait Trait: Environment::Trait + Send + Sync {
+pub trait WorkbenchNotebook: Environment::RuntimeEnvironment + Send + Sync {
 	/// Opens a notebook document and returns its canonical `URL`.
 	async fn OpenNotebookDocument(
 		&self,
@@ -48,11 +48,11 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		URI:Url,
 
 		Options:Option<Value>,
-	) -> Result<Url, Common::Enum>;
+	) -> Result<Url, Common::ErrorCommon>;
 
 	/// Saves the notebook at `URI` and reports whether the save completed.
 	async fn SaveNotebookDocument(&self, URI:Url)
-	-> Result<bool, Common::Enum>;
+	-> Result<bool, Common::ErrorCommon>;
 
 	/// Applies a batch of notebook document changes.
 	async fn ApplyNotebookDocumentChanges(
@@ -63,7 +63,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		Version:i64,
 
 		Changes:Value,
-	) -> Result<(), Common::Enum>;
+	) -> Result<(), Common::ErrorCommon>;
 
 	/// Registers a notebook serializer for `NotebookType`.
 	async fn RegisterNotebookSerializer(
@@ -76,7 +76,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		SideCarIdentifier:String,
 
 		Options:Option<Value>,
-	) -> Result<(), Common::Enum>;
+	) -> Result<(), Common::ErrorCommon>;
 
 	/// Registers a notebook controller for `NotebookType`.
 	async fn RegisterNotebookController(
@@ -87,7 +87,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		ControllerID:String,
 
 		Label:String,
-	) -> Result<(), Common::Enum>;
+	) -> Result<(), Common::ErrorCommon>;
 
 	/// Registers a notebook output renderer.
 	async fn RegisterNotebookRenderer(
@@ -96,7 +96,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		RendererID:String,
 
 		Options:Value,
-	) -> Result<(), Common::Enum>;
+	) -> Result<(), Common::ErrorCommon>;
 
 	/// Registers a notebook cell status-bar item provider.
 	async fn RegisterNotebookCellStatusBarItemProvider(
@@ -105,7 +105,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		NotebookType:String,
 
 		ProviderHandle:u32,
-	) -> Result<(), Common::Enum>;
+	) -> Result<(), Common::ErrorCommon>;
 
 	/// Registers a notebook kernel source-action provider.
 	async fn RegisterNotebookKernelSourceActionProvider(
@@ -114,19 +114,19 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		NotebookType:String,
 
 		ProviderHandle:u32,
-	) -> Result<(), Common::Enum>;
+	) -> Result<(), Common::ErrorCommon>;
 
 	/// Creates renderer messaging for `RendererID` and returns its handle.
 	async fn CreateRendererMessaging(
 		&self,
 
 		RendererID:String,
-	) -> Result<u32, Common::Enum>;
+	) -> Result<u32, Common::ErrorCommon>;
 
 	/// Returns every open notebook document.
 	async fn GetNotebookDocuments(
 		&self,
-	) -> Result<Vec<DTO::Document::NotebookDocument::Struct>, Common::Enum>
+	) -> Result<Vec<DTO::Document::NotebookDocument::DocumentNotebookDocument>, Common::ErrorCommon>
 	{
 		Ok(Vec::new())
 	}
@@ -136,7 +136,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		URI:Url,
-	) -> Result<Option<DTO::Document::NotebookDocument::Struct>, Common::Enum>
+	) -> Result<Option<DTO::Document::NotebookDocument::DocumentNotebookDocument>, Common::ErrorCommon>
 	{
 		let _ = URI;
 
@@ -149,10 +149,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		ListenerHandle:u32,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Notebook::OnDidOpenNotebookDocument".to_string(),
 		})
 	}
@@ -163,10 +163,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		ListenerHandle:u32,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Notebook::OnDidChangeNotebookDocument".to_string(),
 		})
 	}
@@ -177,10 +177,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		ListenerHandle:u32,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Notebook::OnWillSaveNotebookDocument".to_string(),
 		})
 	}
@@ -191,10 +191,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		ListenerHandle:u32,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Notebook::OnDidSaveNotebookDocument".to_string(),
 		})
 	}
@@ -205,10 +205,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		ListenerHandle:u32,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Notebook::OnDidCloseNotebookDocument".to_string(),
 		})
 	}
@@ -219,10 +219,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		ListenerHandle:u32,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Notebook::OnDidChangeNotebookCellExecutionState"
 				.to_string(),
 		})
@@ -240,11 +240,11 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		ViewTypeFileTargets:Value,
 
 		OtherViewTypeFileTargets:Value,
-	) -> Result<Value, Common::Enum> {
+	) -> Result<Value, Common::ErrorCommon> {
 		let _ =
 			(Handle, TextQuery, ViewTypeFileTargets, OtherViewTypeFileTargets);
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Notebook::SearchInNotebooks".to_string(),
 		})
 	}
@@ -258,10 +258,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		NotebookURI:String,
 
 		CellHandles:Vec<Value>,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = (KernelHandle, NotebookURI, CellHandles);
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Notebook::ExecuteCells".to_string(),
 		})
 	}
@@ -275,10 +275,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		NotebookURI:String,
 
 		CellHandles:Vec<Value>,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = (KernelHandle, NotebookURI, CellHandles);
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Notebook::CancelCells".to_string(),
 		})
 	}

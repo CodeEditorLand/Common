@@ -36,7 +36,7 @@
 /// Implemented by `MountainEnvironment` and typically uses gRPC as the
 /// underlying transport mechanism to send and receive messages.
 #[async_trait]
-pub trait Trait: Environment::Trait + Send + Sync {
+pub trait IPCProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
 	/// Sends a notification (a fire-and-forget message) to a specified
 	/// sidecar. Does not wait for a response.
 	///
@@ -51,7 +51,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		Method:String,
 
 		Parameters:Value,
-	) -> Result<(), Common::Enum>;
+	) -> Result<(), Common::ErrorCommon>;
 
 	/// Sends a request to a specified sidecar and awaits a response.
 	///
@@ -69,7 +69,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		Parameters:Value,
 
 		TimeoutMilliseconds:u64,
-	) -> Result<Value, Common::Enum>;
+	) -> Result<Value, Common::ErrorCommon>;
 
 	/// Sends a request that can be cancelled through `CancelSignal`.
 	///
@@ -87,7 +87,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		TimeoutMilliseconds:u64,
 
 		CancelSignal:watch::Receiver<bool>,
-	) -> Result<Value, Common::Enum> {
+	) -> Result<Value, Common::ErrorCommon> {
 		let _ = CancelSignal;
 
 		self.SendRequestToSideCar(
@@ -109,7 +109,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		SideCarIdentifier:String,
 
 		Notifications:Vec<(String, Value)>,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		for (Method, Parameters) in Notifications {
 			self.SendNotificationToSideCar(
 				SideCarIdentifier.clone(),
@@ -138,7 +138,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		TimeoutMilliseconds:u64,
 
 		Priority:u8,
-	) -> Result<Value, Common::Enum> {
+	) -> Result<Value, Common::ErrorCommon> {
 		let _ = Priority;
 
 		self.SendRequestToSideCar(
@@ -167,7 +167,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		TimeoutMilliseconds:u64,
 
 		DeduplicationKey:String,
-	) -> Result<Value, Common::Enum> {
+	) -> Result<Value, Common::ErrorCommon> {
 		let _ = DeduplicationKey;
 
 		self.SendRequestToSideCar(

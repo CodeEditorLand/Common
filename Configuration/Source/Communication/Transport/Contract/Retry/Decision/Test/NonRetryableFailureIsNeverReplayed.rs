@@ -3,12 +3,12 @@
 /// A non-retryable failure class is refused before effect is considered.
 #[test]
 fn Fn() {
-	for Effect in [Effect::Enum::ReadOnly, Effect::Enum::Mutating] {
+	for Effect in [Effect::DecisionEffectEnum::ReadOnly, Effect::DecisionEffectEnum::Mutating] {
 		assert_eq!(
-			Decide(Effect, Commit::Enum::NotStarted, false),
-			Enum::DoNotRetry
+			Decide(Effect, Commit::DecisionCommit::NotStarted, false),
+			RetryDecisionEnum::DoNotRetry
 		);
 	}
 }
 
-use super::super::{Commit, Decide::Fn as Decide, Effect, Enum};
+use super::super::{Commit, Decide::Fn as Decide, Effect, RetryDecisionEnum};

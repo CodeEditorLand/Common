@@ -18,7 +18,7 @@
 
 import {
 	Backpressure,
-	Carrier,
+	TransportCarrier,
 	Coalescing,
 } from "./TransportPolicy/Policy.js";
 
@@ -27,7 +27,7 @@ export * from "./TransportPolicy/Policy.js";
 export interface ChannelPolicy {
 	readonly Wire: string;
 
-	readonly Carrier: Carrier;
+	readonly TransportCarrier: TransportCarrier;
 
 	readonly Backpressure: Backpressure;
 
@@ -1206,7 +1206,7 @@ const CHANNEL_ORDER: readonly number[] = [
 	217,
 ];
 
-export const CHANNEL_POLICIES: readonly ChannelPolicy[] = CHANNEL_WIRES.map((Wire) => ({ Wire, Carrier: Carrier.TauriIPC, Backpressure: Backpressure.DropOldest, Capacity: 1024, Coalescing: Coalescing.None }));
+export const CHANNEL_POLICIES: readonly ChannelPolicy[] = CHANNEL_WIRES.map((Wire) => ({ Wire, TransportCarrier: TransportCarrier.TauriIPC, Backpressure: Backpressure.DropOldest, Capacity: 1024, Coalescing: Coalescing.None }));
 
 export const ResolveChannel = (Wire: string): ChannelPolicy | undefined => {
 	let Low = 0;

@@ -1,6 +1,6 @@
 //! # Transport::Type::stdstrFromStr: Enum implementation
 
-impl std::str::FromStr for Enum {
+impl std::str::FromStr for TransportMessageEnum {
 	type Err = anyhow::Error;
 
 	fn from_str(Input:&str) -> Result<Self, Self::Err> {
@@ -22,4 +22,4 @@ use std::fmt;
 
 use serde::{Deserialize, Serialize};
 
-use super::Enum;
+use super::TransportMessageEnum;

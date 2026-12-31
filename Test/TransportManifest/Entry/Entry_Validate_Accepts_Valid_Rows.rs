@@ -11,18 +11,18 @@ fn Fn() {
 
 	let mut Row = BaseEntry();
 
-	Row.Proxy = Some(ProxyRef::New(
+	Row.Body.Proxy = Some(ProxyRef::New(
 		"MainThreadConfiguration",
 		"MainThreadConfigurationShape",
 	));
 
-	Row.ChannelID = None;
+	Row.Body.ChannelID = None;
 
-	Row.Shape = ShapeRef::None();
+	Row.Body.Shape = ShapeRef::None();
 
-	Row.EffectClaim = None;
+	Row.Body.EffectClaim = None;
 
-	Row.Transports = vec![Wire::TauriChannel];
+	Row.Body.Transports = vec![Wire::TauriChannel];
 
 	assert!(Row.Validate().is_ok());
 }

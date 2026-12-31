@@ -3,21 +3,21 @@
 /// Every wire maps to the existing transport family and round-trips by name.
 #[test]
 fn Fn() {
-	assert_eq!(Wire::gRPCNative.Type(), Type::Enum::gRPC);
+	assert_eq!(Wire::gRPCNative.Type(), Type::TransportMessageEnum::gRPC);
 
-	assert_eq!(Wire::gRPCWeb.Type(), Type::Enum::gRPC);
+	assert_eq!(Wire::gRPCWeb.Type(), Type::TransportMessageEnum::gRPC);
 
-	assert_eq!(Wire::TauriIPC.Type(), Type::Enum::IPC);
+	assert_eq!(Wire::TauriIPC.Type(), Type::TransportMessageEnum::IPC);
 
-	assert_eq!(Wire::TauriChannel.Type(), Type::Enum::IPC);
+	assert_eq!(Wire::TauriChannel.Type(), Type::TransportMessageEnum::IPC);
 
-	assert_eq!(Wire::TauriEvents.Type(), Type::Enum::IPC);
+	assert_eq!(Wire::TauriEvents.Type(), Type::TransportMessageEnum::IPC);
 
-	assert_eq!(Wire::ElectronIPC.Type(), Type::Enum::IPC);
+	assert_eq!(Wire::ElectronIPC.Type(), Type::TransportMessageEnum::IPC);
 
-	assert_eq!(Wire::WebSocket.Type(), Type::Enum::Unknown);
+	assert_eq!(Wire::WebSocket.Type(), Type::TransportMessageEnum::Unknown);
 
-	assert_eq!(Wire::None.Type(), Type::Enum::Unknown);
+	assert_eq!(Wire::None.Type(), Type::TransportMessageEnum::Unknown);
 
 	assert!(Wire::gRPCNative.IsgRPC());
 

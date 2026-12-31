@@ -2,12 +2,12 @@
 
 /// One transport channel row.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct Struct {
+pub struct RowChannelRow {
 	/// Stable channel id.
-	pub ID:ChannelID::Struct,
+	pub ID:ChannelID::ReferenceChannelID,
 
 	/// The primary carrier.
-	pub Wire:Wire::Enum,
+	pub Wire:Wire::VocabularyWire,
 
 	/// The numeric channel id used on the wire; zero when the carrier has no
 	/// numeric id.
@@ -15,7 +15,7 @@ pub struct Struct {
 	pub NumericID:u32,
 
 	/// What kind of channel this is.
-	pub Kind:ChannelKind::Enum,
+	pub Kind:ChannelKind::VocabularyChannelKindEnum,
 
 	/// Method names the channel exposes.
 	#[serde(skip_serializing_if = "Vec::is_empty")]
@@ -27,20 +27,20 @@ pub struct Struct {
 
 	/// The proxy this channel goes through, when any.
 	#[serde(skip_serializing_if = "Option::is_none")]
-	pub Proxy:Option<ProxyRef::Struct>,
+	pub Proxy:Option<ProxyRef::ReferenceProxyRef>,
 
 	/// The handler that serves the channel, when any.
 	#[serde(skip_serializing_if = "Option::is_none")]
-	pub Handler:Option<HandlerRef::Struct>,
+	pub Handler:Option<HandlerRef::ReferenceHandlerRef>,
 
 	/// Cancellation policy.
-	pub Cancellation:Cancellation::Struct,
+	pub Cancellation:Cancellation::PolicyCancellationRow,
 
 	/// Backpressure policy.
-	pub Backpressure:Backpressure::Struct,
+	pub Backpressure:Backpressure::PolicyBackpressureRow,
 
 	/// Reconnect policy.
-	pub Reconnect:Reconnect::Struct,
+	pub Reconnect:Reconnect::PolicyReconnect,
 }
 
 /// Validate this channel row's own fields.

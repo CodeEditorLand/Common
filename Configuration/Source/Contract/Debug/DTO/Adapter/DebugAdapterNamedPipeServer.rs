@@ -3,7 +3,7 @@
 /// A named-pipe debug adapter descriptor.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct AdapterDebugAdapterNamedPipeServer {
 	/// The named pipe's path.
 	pub Path:String,
 }

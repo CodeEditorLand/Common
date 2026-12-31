@@ -15,9 +15,9 @@
 /// and workspace edits.
 #[derive(Serialize, Deserialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct DTOTextEdit {
 	/// The range of text to be replaced.
-	pub Range:Range::Struct,
+	pub Range:Range::DTORange,
 
 	/// The new text to be inserted.
 	pub NewText:String,

@@ -15,13 +15,13 @@
 /// Definition" and "Find All References".
 #[derive(Serialize, Deserialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct DTOLocation {
 	/// The URI of the resource.
 	#[serde(rename = "uri", alias = "uRI", with = "URLSerializationHelper")]
 	pub URI:Url,
 
 	/// The range within the resource.
-	pub Range:Range::Struct,
+	pub Range:Range::DTORange,
 }
 
 use serde::{Deserialize, Serialize};

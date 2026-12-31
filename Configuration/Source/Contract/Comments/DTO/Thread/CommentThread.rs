@@ -3,7 +3,7 @@
 /// One comment thread.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct ThreadCommentThread {
 	/// The thread's URI.
 	#[serde(rename = "uri", alias = "uRI")]
 	pub URI:String,
@@ -12,16 +12,16 @@ pub struct Struct {
 	pub Range:Value,
 
 	/// The thread's comments.
-	pub Comments:Vec<super::super::Content::Comment::Struct>,
+	pub Comments:Vec<super::super::Content::Comment::ContentComment>,
 
 	/// Whether the thread is collapsible.
-	pub CollapsibleState:Option<super::CommentThreadCollapsibleState::Enum>,
+	pub CollapsibleState:Option<super::CommentThreadCollapsibleState::ThreadCommentThreadCollapsibleState>,
 
 	/// Whether the thread is resolved.
-	pub State:Option<super::CommentThreadState::Enum>,
+	pub State:Option<super::CommentThreadState::ThreadCommentThreadState>,
 
 	/// The thread's applicability.
-	pub Applicability:Option<super::CommentThreadApplicability::Enum>,
+	pub Applicability:Option<super::CommentThreadApplicability::ThreadCommentThreadApplicability>,
 
 	/// The thread's context value.
 	pub ContextValue:Option<String>,

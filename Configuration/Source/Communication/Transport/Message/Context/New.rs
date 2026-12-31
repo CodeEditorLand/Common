@@ -1,16 +1,16 @@
 //! # Transport::Context::New: Struct method
 
-impl Struct {
+impl MessageContextRow {
 	/// Creates a new transport selection context.
 	pub fn New(
-		EnvironmentInfo:Info::Struct,
+		EnvironmentInfo:Info::EnvironmentInfo,
 
-		RequirementInfo:Requirement::Struct,
+		RequirementInfo:Requirement::EnvironmentRequirement,
 
-		ConstraintsInfo:Constraints::Struct,
+		ConstraintsInfo:Constraints::EnvironmentConstraints,
 	) -> Self {
 		Self {
-			AvailableTransports:Type::Default::Struct::ListAvailable()
+			AvailableTransports:Type::Default::TypeDefault::ListAvailable()
 				.into_iter()
 				.collect(),
 
@@ -27,4 +27,4 @@ use crate::Transport::{
 	Environment::{Constraints, Info, Requirement},
 	Type,
 };
-use super::Struct;
+use super::MessageContextRow;

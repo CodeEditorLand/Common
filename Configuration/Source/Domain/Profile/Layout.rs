@@ -16,7 +16,7 @@
 //! - `Project::Fn() -> String`: renders the one generated TypeScript projection
 //!   `Element/Common/TypeScript/Generated/PathLayout.ts` (rows, constants,
 //!   bases, categories and `ValidatePathLayout`) from the same table; the
-//!   checked-in projection is byte-identical (drift test).
+//!   generated-output freshness gate enforces the checked-in projection.
 //! - `Table::Dirs::Const`, `Table::Files::Const` and `Table::Resources::Const`:
 //!   the startup directory, seed-file and default-profile resource tables, each
 //!   row derived from `Table::Rows::All`.

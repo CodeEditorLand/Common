@@ -31,7 +31,7 @@ pub mod DTO;
 
 /// The terminal shell-integration contract for an environment component.
 #[async_trait]
-pub trait Trait: Environment::Trait + Send + Sync {
+pub trait TerminalShellIntegrationTrait: Environment::RuntimeEnvironment + Send + Sync {
 	/// Registers a shell-integration provider for `TerminalID`.
 	async fn RegisterShellIntegration(
 		&self,
@@ -41,14 +41,14 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		ProviderHandle:u32,
 
 		SideCarIdentifier:String,
-	) -> Result<(), Common::Enum>;
+	) -> Result<(), Common::ErrorCommon>;
 
 	/// Returns the shell-integration state for `TerminalID`, or `None`.
 	async fn GetShellIntegration(
 		&self,
 
 		TerminalID:u64,
-	) -> Result<Option<Value>, Common::Enum>;
+	) -> Result<Option<Value>, Common::ErrorCommon>;
 
 	/// Executes `CommandLine` in `TerminalID` through its shell integration.
 	async fn ExecuteCommand(
@@ -57,14 +57,14 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		TerminalID:u64,
 
 		CommandLine:String,
-	) -> Result<(), Common::Enum>;
+	) -> Result<(), Common::ErrorCommon>;
 
 	/// Returns the shell type for `TerminalID`, or `None` when unknown.
 	async fn GetShellType(
 		&self,
 
 		TerminalID:u64,
-	) -> Result<Option<DTO::TerminalShellType::Enum>, Common::Enum>;
+	) -> Result<Option<DTO::TerminalShellType::DTOTerminalShellType>, Common::ErrorCommon>;
 }
 
 use async_trait::async_trait;

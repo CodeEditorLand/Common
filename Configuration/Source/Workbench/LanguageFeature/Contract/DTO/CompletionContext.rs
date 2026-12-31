@@ -20,9 +20,9 @@
 /// `vscode.CompletionContext`.
 #[derive(Serialize, Deserialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct DTOCompletionContext {
 	/// The kind of trigger that initiated the completion request.
-	pub TriggerKind:TriggerKind::Enum,
+	pub TriggerKind:TriggerKind::CompletionContextTriggerKind,
 
 	/// The character that triggered the completion request, if any.
 	#[serde(skip_serializing_if = "Option::is_none")]
@@ -46,7 +46,7 @@ pub mod TriggerKind {
 
 	/// The reason why code completion was triggered.
 	#[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq)]
-	pub enum Enum {
+	pub enum CompletionContextTriggerKind {
 		/// Completion was triggered by typing a trigger character.
 		TriggerCharacter = 1,
 

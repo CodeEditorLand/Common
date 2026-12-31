@@ -35,7 +35,7 @@
 /// The host owns the single source of truth for open documents and synchronizes
 /// their state with the extension host.
 #[async_trait]
-pub trait Trait: Environment::Trait + Send + Sync {
+pub trait DocumentProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
 	/// Opens an existing document from a URI or creates a new untitled document
 	/// with initial content.
 	///
@@ -60,14 +60,14 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		LanguageIdentifier:Option<String>,
 
 		Content:Option<String>,
-	) -> Result<Url, Common::Enum>;
+	) -> Result<Url, Common::ErrorCommon>;
 
 	/// Saves the document at the given URI to disk.
 	///
 	/// # Errors
 	///
 	/// Returns `Common::Enum` when the document cannot be saved.
-	async fn SaveDocument(&self, URI:Url) -> Result<bool, Common::Enum>;
+	async fn SaveDocument(&self, URI:Url) -> Result<bool, Common::ErrorCommon>;
 
 	/// Saves the document currently identified by `OriginalURI` to a new
 	/// location. If `NewTargetURI` is `None`, the user should be prompted to
@@ -83,7 +83,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		OriginalURI:Url,
 
 		NewTargetURI:Option<Url>,
-	) -> Result<Option<Url>, Common::Enum>;
+	) -> Result<Option<Url>, Common::ErrorCommon>;
 
 	/// Saves all currently "dirty" (modified) documents.
 	///
@@ -98,7 +98,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		IncludeUntitled:bool,
-	) -> Result<Vec<bool>, Common::Enum>;
+	) -> Result<Vec<bool>, Common::ErrorCommon>;
 
 	/// Applies a collection of content changes to the document at the given
 	/// URI. This is the primary method for handling edits from the extension
@@ -134,17 +134,17 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		IsUndoing:bool,
 
 		IsRedoing:bool,
-	) -> Result<(), Common::Enum>;
+	) -> Result<(), Common::ErrorCommon>;
 
 	/// Subscribes to `workspace.onDidOpenTextDocument` for `ListenerHandle`.
 	async fn OnDidOpenDocument(
 		&self,
 
 		ListenerHandle:u32,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Document::OnDidOpenDocument".to_string(),
 		})
 	}
@@ -154,10 +154,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		ListenerHandle:u32,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Document::OnDidCloseDocument".to_string(),
 		})
 	}
@@ -168,10 +168,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		ListenerHandle:u32,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Document::OnDidChangeDocument".to_string(),
 		})
 	}
@@ -181,10 +181,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		ListenerHandle:u32,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Document::OnWillSaveDocument".to_string(),
 		})
 	}
@@ -194,10 +194,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		ListenerHandle:u32,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Document::OnDidSaveDocument".to_string(),
 		})
 	}

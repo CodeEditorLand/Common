@@ -3,7 +3,7 @@
 /// A slash-command resource.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct ResourceChatSlashCommand {
 	/// The URI of the resource file.
 	#[serde(rename = "uri", alias = "uRI")]
 	pub URI:String,

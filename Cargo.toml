@@ -46,6 +46,7 @@ default = []
 
 [dependencies]
 # --- Workspace crates ---
+Carrier = { workspace = true }
 Composite = { workspace = true }
 Compositional = { workspace = true }
 Console = { workspace = true }
@@ -75,6 +76,7 @@ url = { workspace = true }
 uuid = { workspace = true }
 
 [build-dependencies]
+Carrier = { workspace = true }
 Hosted = { workspace = true }
 Identity = { workspace = true }
 
@@ -109,6 +111,10 @@ name = "Surface"
 path = "Test/Surface.rs"
 
 [[test]]
+name = "TypeSystem"
+path = "Test/TypeSystem.rs"
+
+[[test]]
 name = "TransportManifest"
 path = "Test/TransportManifest.rs"
 
@@ -123,7 +129,3 @@ path = "Test/Endpoint.rs"
 [[test]]
 name = "URIScheme"
 path = "Test/URIScheme.rs"
-
-[[test]]
-name = "DiagnosticRegistry"
-path = "Test/DiagnosticRegistry.rs"

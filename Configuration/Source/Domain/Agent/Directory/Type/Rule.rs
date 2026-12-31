@@ -2,7 +2,7 @@
 
 /// One safeguard rule for a family and source pair.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub struct Struct {
+pub struct TypeRuleRow {
 	/// The upstream declaring array name.
 	pub Family:&'static str,
 

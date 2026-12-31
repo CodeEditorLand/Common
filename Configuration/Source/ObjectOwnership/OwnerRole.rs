@@ -17,7 +17,7 @@
 
 /// The owner class of one family.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum Enum {
+pub enum ObjectOwnershipOwnerRoleEnum {
 	/// An extension owns the object.
 	Extension,
 
@@ -34,7 +34,7 @@ pub enum Enum {
 	Test,
 }
 
-impl Enum {
+impl ObjectOwnershipOwnerRoleEnum {
 	/// Stable name used by generated projections and diagnostics.
 	pub const fn As_Str(self) -> &'static str {
 		match self {

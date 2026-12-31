@@ -7,155 +7,161 @@ fn Fn() {
 
 	let mut Row = BaseChannel();
 
-	Row.ID = ChannelID::New(String::new());
+	Row.Body.ID = ChannelID::New(String::new());
+
+
+	Row.NoticeID = Row.Body.ID.AsStr().to_string();
 
 	assert!(Row.Validate().is_err());
 
 	let mut Row = BaseChannel();
 
-	Row.ID = ChannelID::New("configuration channel");
+	Row.Body.ID = ChannelID::New("configuration channel");
+
+
+	Row.NoticeID = Row.Body.ID.AsStr().to_string();
 
 	assert!(Row.Validate().is_err());
 
 	let mut Row = BaseChannel();
 
-	Row.Wire = Wire::None;
+	Row.Body.Wire = Wire::None;
 
 	assert!(Row.Validate().is_err());
 
 	let mut Row = BaseChannel();
 
-	Row.Methods = Vec::new();
+	Row.Body.Methods = Vec::new();
 
 	assert!(Row.Validate().is_err());
 
 	let mut Row = BaseChannel();
 
-	Row.Events = vec!["changed".to_string()];
+	Row.Body.Events = vec!["changed".to_string()];
 
 	assert!(Row.Validate().is_err());
 
 	let mut Row = BaseChannel();
 
-	Row.Kind = ChannelKind::Event;
+	Row.Body.Kind = ChannelKind::Event;
 
-	Row.Methods = Vec::new();
+	Row.Body.Methods = Vec::new();
 
-	Row.Events = vec!["changed".to_string()];
+	Row.Body.Events = vec!["changed".to_string()];
 
 	assert!(Row.Validate().is_ok());
 
 	let mut Row = BaseChannel();
 
-	Row.Kind = ChannelKind::Event;
+	Row.Body.Kind = ChannelKind::Event;
 
-	Row.Methods = Vec::new();
-
-	assert!(Row.Validate().is_err());
-
-	let mut Row = BaseChannel();
-
-	Row.Kind = ChannelKind::Duplex;
+	Row.Body.Methods = Vec::new();
 
 	assert!(Row.Validate().is_err());
 
 	let mut Row = BaseChannel();
 
-	Row.Kind = ChannelKind::Duplex;
+	Row.Body.Kind = ChannelKind::Duplex;
 
-	Row.Events = vec!["changed".to_string()];
+	assert!(Row.Validate().is_err());
+
+	let mut Row = BaseChannel();
+
+	Row.Body.Kind = ChannelKind::Duplex;
+
+	Row.Body.Events = vec!["changed".to_string()];
 
 	assert!(Row.Validate().is_ok());
 
 	let mut Row = BaseChannel();
 
-	Row.Methods = vec!["get".to_string(), "get".to_string()];
+	Row.Body.Methods = vec!["get".to_string(), "get".to_string()];
 
 	assert!(Row.Validate().is_err());
 
 	let mut Row = BaseChannel();
 
-	Row.Methods = vec![String::new()];
+	Row.Body.Methods = vec![String::new()];
 
 	assert!(Row.Validate().is_err());
 
 	let mut Row = BaseChannel();
 
-	Row.Kind = ChannelKind::Duplex;
+	Row.Body.Kind = ChannelKind::Duplex;
 
-	Row.Events = vec!["changed".to_string(), "changed".to_string()];
-
-	assert!(Row.Validate().is_err());
-
-	let mut Row = BaseChannel();
-
-	Row.Proxy = Some(ProxyRef::New("", "MainThreadConfigurationShape"));
+	Row.Body.Events = vec!["changed".to_string(), "changed".to_string()];
 
 	assert!(Row.Validate().is_err());
 
 	let mut Row = BaseChannel();
 
-	Row.Handler = Some(HandlerRef::New("", "Configuration::Get", "Fn"));
+	Row.Body.Proxy = Some(ProxyRef::New("", "MainThreadConfigurationShape"));
 
 	assert!(Row.Validate().is_err());
 
 	let mut Row = BaseChannel();
 
-	Row.Cancellation = Cancellation { Supported:true, Method:String::new() };
+	Row.Body.Handler = Some(HandlerRef::New("", "Configuration::Get", "Fn"));
 
 	assert!(Row.Validate().is_err());
 
 	let mut Row = BaseChannel();
 
-	Row.Backpressure = Backpressure { Mode:BackpressureMode::None, Capacity:8 };
+	Row.Body.Cancellation = Cancellation { Supported:true, Method:String::new() };
 
 	assert!(Row.Validate().is_err());
 
 	let mut Row = BaseChannel();
 
-	Row.Backpressure =
+	Row.Body.Backpressure = Backpressure { Mode:BackpressureMode::None, Capacity:8 };
+
+	assert!(Row.Validate().is_err());
+
+	let mut Row = BaseChannel();
+
+	Row.Body.Backpressure =
 		Backpressure { Mode:BackpressureMode::Bounded, Capacity:0 };
 
 	assert!(Row.Validate().is_err());
 
 	let mut Row = BaseChannel();
 
-	Row.Backpressure =
+	Row.Body.Backpressure =
 		Backpressure { Mode:BackpressureMode::Bounded, Capacity:64 };
 
 	assert!(Row.Validate().is_ok());
 
 	let mut Row = BaseChannel();
 
-	Row.Backpressure =
+	Row.Body.Backpressure =
 		Backpressure { Mode:BackpressureMode::DropOldest, Capacity:1 };
 
 	assert!(Row.Validate().is_ok());
 
 	let mut Row = BaseChannel();
 
-	Row.Reconnect =
+	Row.Body.Reconnect =
 		Reconnect { Enabled:true, MaxAttempts:0, DelayMilliseconds:100 };
 
 	assert!(Row.Validate().is_err());
 
 	let mut Row = BaseChannel();
 
-	Row.Reconnect =
+	Row.Body.Reconnect =
 		Reconnect { Enabled:true, MaxAttempts:3, DelayMilliseconds:0 };
 
 	assert!(Row.Validate().is_err());
 
 	let mut Row = BaseChannel();
 
-	Row.Reconnect =
+	Row.Body.Reconnect =
 		Reconnect { Enabled:false, MaxAttempts:3, DelayMilliseconds:0 };
 
 	assert!(Row.Validate().is_err());
 
 	let mut Row = BaseChannel();
 
-	Row.Reconnect =
+	Row.Body.Reconnect =
 		Reconnect { Enabled:true, MaxAttempts:3, DelayMilliseconds:100 };
 
 	assert!(Row.Validate().is_ok());

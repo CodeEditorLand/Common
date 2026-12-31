@@ -3,7 +3,7 @@
 /// A custom debug session event.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct SessionDebugSessionCustomEvent {
 	/// The session that emitted the event.
 	#[serde(rename = "sessionId", alias = "sessionID")]
 	pub SessionID:String,

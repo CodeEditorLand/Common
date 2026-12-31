@@ -2,8 +2,12 @@
 
 /// A valid call-kind channel row.
 pub(crate) fn Fn() -> Channel {
-	Channel {
-		ID:ChannelID::New("configuration"),
+	let ID = ChannelID::New("configuration");
+
+	Channel::From_Body(
+		ID.AsStr().to_string(),
+		ChannelBody {
+		ID,
 
 		Wire:Wire::TauriChannel,
 
@@ -28,7 +32,8 @@ pub(crate) fn Fn() -> Channel {
 		Backpressure:Backpressure::None(),
 
 		Reconnect:Reconnect::None(),
-	}
+		},
+	)
 }
 
 use Common::{
@@ -40,6 +45,7 @@ use Common::{
 				BackpressureMode,
 				Cancellation,
 				Channel,
+				ChannelBody,
 				ChannelID,
 				ChannelKind,
 				Direction,

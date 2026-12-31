@@ -28,9 +28,10 @@
 //!
 //! ## Limits
 //!
-//! - Does not validate the TypeScript mirror at run time; the
-//!   `Channel::Test::RustAndTypeScriptTablesAgree::Fn` test reports
-//!   `NotEvaluated` when the Wind sibling is absent.
+//! - Does not validate the TypeScript mirror at run time: `Channel.ts`,
+//!   `Channel.Constants.ts` and `Channel.Table.ts` are generated from this
+//!   table by Maintain Codegen Sync and freshness-checked by the build; there
+//!   is no hand-maintained mirror or source-text parity test.
 //! - Cannot reference `Store::Foundation::Vocabulary::IPC` from the
 //!   `DefineChannels!` table: `Store` sits below `Common`, and
 //!   `Derive::Channel::Extract` and
@@ -70,7 +71,106 @@ macro_rules! DefineChannels {
 				}
 			}
 		}
+
+		/// One canonical `Notice<ChannelSubject>` Container row per authored IPC channel wire.
+		pub fn Rows() -> Vec<crate::Notice::ChannelNotice> {
+			Enum::All()
+				.iter()
+				.map(|Variant| {
+					let Wire = Variant.Wire();
+					let Channel = crate::Notice::Channel {
+						ChannelKind:crate::Notice::ChannelKind::Enum::WindIpc,
+						ChannelID:Wire.to_string(),
+						Route:Wire.to_string(),
+						Table:String::from("IPC"),
+						Dispatch:String::from("IPC"),
+						Policy:String::from("Wind"),
+						Filter:String::new(),
+						Subscriber:String::new(),
+						Direction:String::from("Bidirectional"),
+						Scope:String::from("IPC"),
+						Correlation:String::new(),
+						Sequence:0,
+						Retention:String::new(),
+						Backpressure:String::from("Bounded"),
+						Ack:String::from("Reply"),
+						Reply:String::from("Reply"),
+						Wire:Wire.to_string(),
+						Codec:String::from("JSON"),
+						Event:String::new(),
+						Message:Wire.to_string(),
+						Priority:format!("{:?}", Variant.Priority()),
+						Ordering:String::new(),
+						Compression:String::new(),
+						Transport_Hint:String::from("TauriIPC"),
+					};
+					Row(Wire.to_string(), Channel)
+				})
+				.collect()
+		}
 	};
+}
+
+/// Builds one canonical channel notice row with its Channel slot populated.
+pub(crate) fn Row(ID:String, Channel:crate::Notice::Channel) -> crate::Notice::ChannelNotice {
+	crate::Notice::ChannelNotice::From_Parts(
+		ID,
+		Channel.clone(),
+		Default::default(),
+		String::new(),
+		Default::default(),
+		Default::default(),
+		Default::default(),
+		Default::default(),
+		Default::default(),
+		Default::default(),
+		Default::default(),
+		Default::default(),
+		Default::default(),
+		Default::default(),
+		Default::default(),
+		Channel,
+		Default::default(),
+	)
+}
+
+/// One ContainerGraph view over the authored IPC channel rows, Sky event rows, route links and route facets.
+pub fn Graph() -> crate::Notice::ContainerGraph {
+	let mut Graph = crate::Notice::ContainerGraph::New();
+	for Row in Rows() {
+		Graph.Containers.push(crate::Notice::ContainerRef::Resolved(Row.NoticeID.clone(), String::from("Channel")));
+	}
+	for Row in super::SkyEvent::Rows() {
+		Graph.Containers.push(crate::Notice::ContainerRef::Resolved(Row.NoticeID.clone(), String::from("SkyEvent")));
+	}
+	for Link in Route::Links() {
+		for Endpoint in [&Link.From, &Link.To] {
+			if !Graph.Containers.iter().any(|Each| Each.EntityID() == Some(Endpoint.as_str())) {
+				Graph.Containers.push(crate::Notice::ContainerRef::Resolved(Endpoint.clone(), String::from("Route")));
+			}
+		}
+		Graph.Links.push(Link);
+	}
+	for Facet in Route::Facets() {
+		Graph.Containers.push(crate::Notice::ContainerRef::Resolved(Facet.NoticeID.clone(), String::from("Facet")));
+		if !Graph.Containers.iter().any(|Each| Each.EntityID() == Some(Facet.Body.Subject.as_str())) {
+			Graph.Containers.push(crate::Notice::ContainerRef::Resolved(Facet.Body.Subject.clone(), String::from("Route")));
+		}
+	}
+	for Link in Route::Facet_Links() {
+		Graph.Links.push(Link.Body);
+	}
+	Graph
+}
+
+/// One canonical Ontology `TypeRegistry` view over the authored IPC channel and Sky event rows.
+pub fn Type_Registry() -> crate::Notice::TypeRegistry {
+	let Descriptors:Vec<crate::Notice::TypeDescriptor> = Rows()
+		.into_iter()
+		.chain(super::SkyEvent::Rows())
+		.map(|Row| crate::Notice::TypeDescriptor::New(Row.NoticeID.clone(), Row.Body.ChannelID.clone(), crate::Notice::TypeFamily::Enum::Process, crate::Notice::TypeCategory::Enum::Channel, crate::Notice::MetaType::Enum::Process))
+		.collect();
+	crate::Notice::TypeRegistry::From_Descriptors(Descriptors)
 }
 
 DefineChannels! {
@@ -1220,6 +1320,7 @@ DefineChannels! {
 	NativeHostMoveWindowTabToNewWindow            => "nativeHost:moveWindowTabToNewWindow",
 
 	NativeHostMoveWindowTop                       => "nativeHost:moveWindowTop",
+
 
 	NativeHostNewWindowTab                        => "nativeHost:newWindowTab",
 

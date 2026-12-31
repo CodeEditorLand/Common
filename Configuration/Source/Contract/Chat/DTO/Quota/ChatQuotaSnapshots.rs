@@ -3,7 +3,7 @@
 /// The quota snapshot data covering all categories.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct QuotaChatQuotaSnapshots {
 	/// The reset date, when one is known.
 	pub ResetDate:Option<String>,
 
@@ -17,13 +17,13 @@ pub struct Struct {
 	pub CanUpgradePlan:Option<bool>,
 
 	/// The chat quota snapshot.
-	pub Chat:Option<super::ChatQuotaSnapshot::Struct>,
+	pub Chat:Option<super::ChatQuotaSnapshot::QuotaChatQuotaSnapshot>,
 
 	/// The completions quota snapshot.
-	pub Completions:Option<super::ChatQuotaSnapshot::Struct>,
+	pub Completions:Option<super::ChatQuotaSnapshot::QuotaChatQuotaSnapshot>,
 
 	/// The premium-chat quota snapshot.
-	pub PremiumChat:Option<super::ChatQuotaSnapshot::Struct>,
+	pub PremiumChat:Option<super::ChatQuotaSnapshot::QuotaChatQuotaSnapshot>,
 
 	/// Whether additional usage is enabled.
 	pub AdditionalUsageEnabled:Option<bool>,
@@ -32,10 +32,10 @@ pub struct Struct {
 	pub AdditionalUsageCount:Option<u32>,
 
 	/// The session rate-limit snapshot.
-	pub SessionRateLimit:Option<super::ChatRateLimitSnapshot::Struct>,
+	pub SessionRateLimit:Option<super::ChatRateLimitSnapshot::QuotaChatRateLimitSnapshot>,
 
 	/// The weekly rate-limit snapshot.
-	pub WeeklyRateLimit:Option<super::ChatRateLimitSnapshot::Struct>,
+	pub WeeklyRateLimit:Option<super::ChatRateLimitSnapshot::QuotaChatRateLimitSnapshot>,
 }
 
 use serde::{Deserialize, Serialize};

@@ -37,7 +37,7 @@ pub mod DTO;
 /// The `tasks` namespace contract for an environment component: task-provider
 /// registration, task discovery and task execution.
 #[async_trait]
-pub trait Trait: Environment::Trait + Send + Sync {
+pub trait ProjectTasks: Environment::RuntimeEnvironment + Send + Sync {
 	/// Registers a task provider for `TaskType`.
 	async fn RegisterTaskProvider(
 		&self,
@@ -47,14 +47,14 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		ProviderHandle:u32,
 
 		SideCarIdentifier:String,
-	) -> Result<(), Common::Enum>;
+	) -> Result<(), Common::ErrorCommon>;
 
 	/// Removes the task provider registered for `TaskType`.
 	async fn UnregisterTaskProvider(
 		&self,
 
 		TaskType:String,
-	) -> Result<(), Common::Enum>;
+	) -> Result<(), Common::ErrorCommon>;
 
 	/// Fetches tasks from the registered providers, optionally filtered by
 	/// task type.
@@ -62,28 +62,28 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		TaskType:Option<String>,
-	) -> Result<Vec<Value>, Common::Enum>;
+	) -> Result<Vec<Value>, Common::ErrorCommon>;
 
 	/// Executes a task and returns a `DTO::Execution::TaskExecution::Struct`
 	/// value.
-	async fn ExecuteTask(&self, Task:Value) -> Result<Value, Common::Enum>;
+	async fn ExecuteTask(&self, Task:Value) -> Result<Value, Common::ErrorCommon>;
 
 	/// Terminates the running task identified by `TaskExecutionID`.
 	async fn TerminateTask(
 		&self,
 
 		TaskExecutionID:String,
-	) -> Result<(), Common::Enum>;
+	) -> Result<(), Common::ErrorCommon>;
 
 	/// Returns every currently running task execution.
-	async fn GetTaskExecutions(&self) -> Result<Vec<Value>, Common::Enum>;
+	async fn GetTaskExecutions(&self) -> Result<Vec<Value>, Common::ErrorCommon>;
 
 	/// Returns the task execution identified by `TaskExecutionID`, or `None`.
 	async fn GetTaskExecution(
 		&self,
 
 		TaskExecutionID:String,
-	) -> Result<Option<DTO::Execution::TaskExecution::Struct>, Common::Enum>
+	) -> Result<Option<DTO::Execution::TaskExecution::ExecutionTaskExecution>, Common::ErrorCommon>
 	{
 		let _ = TaskExecutionID;
 
@@ -95,10 +95,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		ListenerHandle:u32,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Tasks::OnDidStartTask".to_string(),
 		})
 	}
@@ -108,10 +108,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		ListenerHandle:u32,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Tasks::OnDidEndTask".to_string(),
 		})
 	}
@@ -121,10 +121,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		ListenerHandle:u32,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Tasks::OnDidStartTaskProcess".to_string(),
 		})
 	}
@@ -134,10 +134,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		ListenerHandle:u32,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Tasks::OnDidEndTaskProcess".to_string(),
 		})
 	}

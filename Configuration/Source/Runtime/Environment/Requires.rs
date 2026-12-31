@@ -30,7 +30,7 @@
 /// `Require()` on the environment to receive a shared instance of the service
 /// it needs to perform its operation. The `Capability` is typically a trait
 /// object, such as `dyn FileSystem::Reader::Trait`.
-pub trait Trait<Capability:?Sized>: EnvironmentTrait {
+pub trait EnvironmentRequires<Capability:?Sized>: EnvironmentTrait {
 	/// Returns the required capability from the environment, wrapped in an
 	/// `Arc` for safe, shared ownership.
 	fn Require(&self) -> Arc<Capability>;
@@ -51,4 +51,4 @@ mod ImplTrait;
 
 use std::sync::Arc;
 
-use crate::Environment::Trait as EnvironmentTrait;
+use crate::Environment::RuntimeEnvironment as EnvironmentTrait;

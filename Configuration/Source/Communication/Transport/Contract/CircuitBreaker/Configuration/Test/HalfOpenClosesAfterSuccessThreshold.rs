@@ -8,7 +8,7 @@ fn Fn() {
 	let Clock = Arc::new(Manual_Clock::New(0));
 
 	let mut Breaker = Breaker::With_Clock(
-		Struct {
+		CircuitBreakerConfigurationRow {
 			FailureThreshold:2,
 
 			ResetTimeout:Duration::from_millis(10),
@@ -47,4 +47,4 @@ use std::{sync::Arc, time::Duration};
 
 use Hosted::Time::Manual_Clock;
 
-use super::super::{super::Struct as Breaker, Struct};
+use super::super::{super::ContractCircuitBreaker as Breaker, CircuitBreakerConfigurationRow};

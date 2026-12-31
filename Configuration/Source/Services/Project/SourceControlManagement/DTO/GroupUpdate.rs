@@ -17,7 +17,7 @@
 /// The new properties of one group.
 #[derive(Serialize, Deserialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct DTOGroupUpdate {
 	/// The handle of the provider that owns the group. Optional: callers that
 	/// pass the handle as a positional argument may omit this field.
 	#[serde(skip_serializing_if = "Option::is_none")]

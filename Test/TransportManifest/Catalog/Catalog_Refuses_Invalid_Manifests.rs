@@ -12,7 +12,7 @@ fn Fn() {
 
 	let mut Bad = BaseEntry();
 
-	Bad.Wire = Wire::None;
+	Bad.Body.Wire = Wire::None;
 
 	assert!(Catalog::New(vec![Bad], vec![BaseChannel()]).is_err());
 

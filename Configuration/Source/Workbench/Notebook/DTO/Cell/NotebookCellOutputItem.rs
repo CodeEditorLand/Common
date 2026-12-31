@@ -3,7 +3,7 @@
 /// One item of notebook cell output.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct CellNotebookCellOutputItem {
 	/// The output item's MIME type.
 	#[serde(rename = "mime", alias = "mIME")]
 	pub MIME:String,

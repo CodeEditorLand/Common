@@ -1,9 +1,9 @@
 //! # Transport::Type::Default::ListAvailable: Struct method
 
-impl Struct {
+impl TypeDefault {
 	/// Lists all available transports (static convenience method).
-	pub fn ListAvailable() -> Vec<Enum> { Struct.ListAvailableTransports() }
+	pub fn ListAvailable() -> Vec<TransportMessageEnum> { TypeDefault.ListAvailableTransports() }
 }
 
-use crate::Transport::Type::{Detector, Detector::Trait as _, Enum};
-use super::Struct;
+use crate::Transport::Type::{Detector, Detector::TypeDetector as _, TransportMessageEnum};
+use super::TypeDefault;

@@ -173,6 +173,27 @@ It defines several things that the rest of the system depends on:
   failures are values, not exceptions. `TypeScript/Function/` and
   `TypeScript/Interface/` hold the Workers crypto/access helpers with a `vitest`
   suite.
+- **Canonical type system** - `Configuration/Source/Notice.rs` and
+  `Configuration/Source/NoticeSupport.rs` re-export the domain-neutral
+  `Substrate/Carrier` crate (`pub use Carrier::*;`) and add Common domain
+  subjects and aliases: `Container<Subject: Kind>` = `Notice<Subject: Kind>`,
+  `Row`/`Item`, `Link<R>`/`Edge<R>` with closed `RelationKind::Enum` markers,
+  `Facet`/`Facets`, `Channel`/`NoticeChannelRoute`/`NoticeChannelDelivery`,
+  `Placeholder<Container = ContainerRef, Notice = EntityID>`, Container
+  measurement types (`ContainerCount`/`ContainerWeight`/`ContainerRatio`/
+  `ContainerMeasure`/`ContainerDimension::Enum`) and `Define_Notice_Kind!`.
+  `Surface` is a thin domain namespace over `Notice<SurfaceKind>`
+  (`Container<SurfaceKind>`) with `TypeShape`, `Gap`, `Report`, `Project`,
+  `Operation`, `Process`, `Knowledge`, `Effect`, `Facet`, `Channel`, `Mapping`,
+  `Validate`, `Measurement`, `Descriptor`, `Kind`, `Pattern` and `State` views;
+  the deleted `Surface::Graph`/`Schema`/`Closure` and `SurfaceTaxonomy` copies
+  are folded into the one schema. The Canonical Type Ontology layer
+  (`TypeDescriptor`, `TypeRegistry`, `TypeGraph`, `TypeSchema`, `TypeInstance`,
+  `TypeRelation`, `TypeFamily`, `TypeCategory`, `MetaType`, `TypeRole`,
+  `Capability`, `UniversalType`) lives at
+  `Substrate/Carrier/Source/Ontology.rs` + `Source/Ontology/**` and is
+  re-exported through `Common::Notice`. See
+  [Container / Carrier Algebra](../../Documentation/GitHub/ContainerCarrierAlgebra.md).
 
 **[Common][Common] 🧑🏻‍🏭 is engineered to:**
 
@@ -360,6 +381,9 @@ graph LR
 | Component          | Path                                                                                                                                                                                                           | Description                                                                                                                                                         |
 | ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Library Root       | `Configuration/Source/Library.rs`                                                                                                                                                                              | Crate root, module declarations and re-exports.                                                                                                                     |
+| Notice / Container | `Configuration/Source/Notice.rs` + `Configuration/Source/NoticeSupport.rs`                                                                                                                                     | Canonical row aliases over `Substrate/Carrier`: `Container<Subject: Kind>` = `Notice`, `Row`/`Item`, `Link<R>`/`Edge<R>`, `Facet`/`Facets`, `Channel`, `Placeholder`, measurement types, `Define_Notice_Kind!` and Common domain subjects. |
+| Surface Framework  | `Configuration/Source/Surface.rs` + `Configuration/Source/Surface/`                                                                                                                                            | Thin domain namespace over `Notice<SurfaceKind>`: `Kind`, `Pattern`, `State`, `Validate` (with `Conform`), `Measurement`, `Descriptor`, `TypeShape` (`DescriptionCatalog`, `ShapeFactCatalog`), `Gap` (with `Graph`), `Report`, `Project`, `Operation`, `Process`, `Knowledge`, `Effect`, `Facet`, `Channel`, `Mapping`. |
+| Ontology           | `Substrate/Carrier/Source/Ontology.rs` + `Substrate/Carrier/Source/Ontology/` (re-exported through `Common::Notice`)                                                                                           | Canonical Type Ontology metadata layer: `TypeDescriptor`, `TypeRegistry`, `TypeGraph`, `TypeSchema`, `TypeInstance`, `TypeRelation`, `TypeFamily`, `TypeCategory`, `MetaType`, `TypeRole`, `Capability`, `UniversalType` and the typed migration manifest. |
 | Home               | `Configuration/Source/Runtime/Home.rs`                                                                                                                                                                         | Compile-time `Root` and `Source` paths.                                                                                                                             |
 | Assembly           | `Configuration/Source/Runtime/Assembly.rs`                                                                                                                                                                     | `Compositional::Element_Assembly!` declaration: twelve materials, `Requires: ["clock"]` and `Provides: ["contracts"]`.                                              |
 | Export             | `Configuration/Source/Runtime/Export.rs`                                                                                                                                                                       | `common.contract@0.1\|contract,dto` dialect and the `contract` and `dto` payload contracts.                                                                         |
@@ -385,7 +409,7 @@ graph LR
 | Workers Crypto API | `TypeScript/Function/`, `TypeScript/Interface/`                                                                                                                                                                | `Access`, `Decrypt`, `Encrypt`, `Get`, `Put`, `Redirect`, `Response`, `Uint8ArrayFromObject`.                                                                       |
 | Element Card       | `Source/Template.rs`                                                                                                                                                                                           | Index-card renderer for the Element (`🧑🏻‍🏭`).                                                                                                                         |
 | Scripts            | `Source/prepublishOnly.sh`, `Source/RestBinary.source`                                                                                                                                                         | Compiles `Configuration/Source` with [Rest][Rest] ⛱️; resolves the [Rest][Rest] executable.                                                                         |
-| Tests              | `Test/`, `tests/`                                                                                                                                                                                              | Rust targets `Assembly`, `Boundary`, `IPCVocabulary`, `Surface`, `TransportManifest`; Vitest tests `AsyncAbort`, `Container`, `EffectSmol`, `Uint8ArrayFromObject`. |
+| Tests              | `Test/`, `tests/`                                                                                                                                                                                              | Rust targets `Assembly`, `Boundary`, `IPCVocabulary`, `Surface`, `TransportManifest`, `TypeSystem`; Vitest tests `AsyncAbort`, `Container`, `EffectSmol`, `Uint8ArrayFromObject`. |
 
 ### Service Domains 📋
 
@@ -444,6 +468,9 @@ Element/Common/
 │   ├── Build.rs                      # Build script: package version and build identity
 │   └── Source/
 │       ├── Library.rs                # Crate root and module index
+│       ├── Notice.rs                 # Canonical Container/Notice row aliases over Substrate/Carrier
+│       ├── NoticeSupport.rs          # Supporting views, traits, channel route/delivery rows
+│       ├── Surface.rs + Surface/     # Thin Notice<SurfaceKind> domain namespace (TypeShape, Gap, Report, ...)
 │       ├── Template.rs               # Common's C! lexeme
 │       ├── Contract.rs               # Contract namespace router (Service / Editor)
 │       ├── Contract/                 # Authentication, Chat, Command, Comments, Configuration,
@@ -495,6 +522,7 @@ Element/Common/
 │   ├── Boundary.rs                   # Product-plane boundary gate tests
 │   ├── IPCVocabulary.rs              # Dispatch vocabulary vs the channel registry
 │   ├── Surface.rs                    # Surface id and path round-trip tests
+│   ├── TypeSystem.rs + TypeSystem/   # Container/Carrier/Notice type-system behavior contracts
 │   └── TransportManifest.rs          # Transport manifest contract tests
 ├── tests/
 │   ├── AsyncAbort.test.ts

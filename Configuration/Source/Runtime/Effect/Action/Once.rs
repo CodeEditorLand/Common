@@ -21,7 +21,7 @@
 //! every `Apply`; a request executed once can move them instead.
 
 /// A one-shot asynchronous operation.
-pub struct Struct<TCapability, TError, TOutput> {
+pub struct ActionOnce<TCapability, TError, TOutput> {
 	/// The wrapped function; owning it directly makes "already taken"
 	/// unrepresentable, so `Execute` needs no runtime presence check.
 	Function: Box<

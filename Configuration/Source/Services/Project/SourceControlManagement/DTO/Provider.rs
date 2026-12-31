@@ -22,7 +22,7 @@
 /// The metadata of one registered provider.
 #[derive(Serialize, Deserialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct DTOProviderRow {
 	/// The host-assigned handle that identifies this provider.
 	pub Handle:u32,
 
@@ -77,7 +77,7 @@ pub struct Struct {
 
 	/// The state of the source control input box (commit message area).
 	#[serde(skip_serializing_if = "Option::is_none")]
-	pub InputBox:Option<InputBox::Struct>,
+	pub InputBox:Option<InputBox::DTOInputBoxRow>,
 }
 
 use serde::{Deserialize, Serialize};

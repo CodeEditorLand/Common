@@ -3,7 +3,7 @@
 /// One editor tab.
 #[derive(Serialize, Deserialize, Debug, Clone, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct TabTab {
 	/// The tab's display label.
 	pub Label:String,
 
@@ -23,7 +23,7 @@ pub struct Struct {
 	pub IsGroupActive:bool,
 
 	/// The tab-input discriminant.
-	pub InputKind:super::TabInputKind::Enum,
+	pub InputKind:super::TabInputKind::TabTabInputKind,
 
 	/// The opaque input payload for `InputKind`.
 	pub Input:Value,

@@ -22,7 +22,7 @@
 
 /// The core trait for any runtime capable of executing actions.
 #[async_trait]
-pub trait Trait: Has::Trait + Send + Sync + 'static {
+pub trait EffectRunTime: Has::EnvironmentHas + Send + Sync + 'static {
 	/// Executes an effect using the environment provided by the runtime.
 	///
 	/// The runtime is responsible for acquiring the necessary capability from
@@ -34,12 +34,12 @@ pub trait Trait: Has::Trait + Send + Sync + 'static {
 	async fn Run<TCapabilityProvider, TError, TOutput>(
 		&self,
 
-		Effect:Action::Struct<Arc<TCapabilityProvider>, TError, TOutput>,
+		Effect:Action::EffectActionRow<Arc<TCapabilityProvider>, TError, TOutput>,
 	) -> Result<TOutput, TError>
 	where
 		TCapabilityProvider: ?Sized + Send + Sync + 'static,
-		Self::EnvironmentType: Requires::Trait<TCapabilityProvider>,
-		TError: From<Common::Enum> + Send + Sync + 'static,
+		Self::EnvironmentType: Requires::EnvironmentRequires<TCapabilityProvider>,
+		TError: From<Common::ErrorCommon> + Send + Sync + 'static,
 		TOutput: Send + Sync + 'static;
 }
 

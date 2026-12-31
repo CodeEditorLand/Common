@@ -14,7 +14,7 @@
 //!   truncate in the cast.
 
 /// Default timestamp generator using the system clock.
-pub struct Struct;
+pub struct TimestampSystem;
 
 mod ImplTrait;
 

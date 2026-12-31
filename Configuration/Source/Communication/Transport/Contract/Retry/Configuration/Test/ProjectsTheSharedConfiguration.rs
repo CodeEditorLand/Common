@@ -4,13 +4,13 @@
 /// different number.
 #[test]
 fn Fn() {
-	let Shared = Config::Struct::default()
+	let Shared = Config::MessageConfiguration::default()
 		.WithMaximumRetries(7)
 		.WithRetryBaseDelay(Duration::from_millis(250))
 		.WithRetryMaximumDelay(Duration::from_secs(4))
 		.WithRetryJitter(false);
 
-	let View = Struct::from(&Shared);
+	let View = RetryConfigurationRow::from(&Shared);
 
 	assert_eq!(View.MaximumAttempts, 7);
 
@@ -23,5 +23,5 @@ fn Fn() {
 
 use std::time::Duration;
 
-use super::super::Struct;
+use super::super::RetryConfigurationRow;
 use crate::Transport::Config;

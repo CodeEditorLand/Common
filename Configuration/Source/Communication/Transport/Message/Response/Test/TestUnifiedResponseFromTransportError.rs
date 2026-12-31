@@ -4,11 +4,11 @@
 #[test]
 fn Fn() {
 	let TransportErrorValue =
-		TransportError::Struct::New(ConnectionFailed, "Conn failed")
+		TransportError::MessageErrorRow::New(ConnectionFailed, "Conn failed")
 			.WithMethod("test.method");
 
 	let Response =
-		Struct::FromTransportError("req-789".to_string(), &TransportErrorValue);
+		MessageResponseRow::FromTransportError("req-789".to_string(), &TransportErrorValue);
 
 	assert!(!Response.Success);
 
@@ -17,8 +17,8 @@ fn Fn() {
 	assert!(Response.Error.as_ref().unwrap().Message.contains("Conn failed"));
 }
 
-use super::super::Struct;
+use super::super::MessageResponseRow;
 use crate::Transport::{
 	Error as TransportError,
-	Strategy::Code::Enum::ConnectionFailed,
+	Strategy::Code::StrategyCodeEnum::ConnectionFailed,
 };

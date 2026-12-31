@@ -10,17 +10,24 @@ pub fn Fn(Channels:&[Channel]) -> Result<(), String> {
 	for Channel in Channels {
 		Channel.Validate()?;
 
-		if !Seen.insert(Channel.ID.AsStr()) {
-			return Err(format!("duplicate channel id: {}", Channel.ID));
+		if Channel.NoticeID.as_str() != Channel.Body.ID.AsStr() {
+			return Err(format!(
+				"channel {}: NoticeID differs from Body.ID {}",
+				Channel.NoticeID, Channel.Body.ID
+			));
 		}
 
-		if Channel.NumericID != 0 {
+		if !Seen.insert(Channel.NoticeID.as_str()) {
+			return Err(format!("duplicate channel id: {}", Channel.NoticeID));
+		}
+
+		if Channel.Body.NumericID != 0 {
 			if let Some(Other) =
-				Numeric.insert(Channel.NumericID, Channel.ID.AsStr())
+				Numeric.insert(Channel.Body.NumericID, Channel.NoticeID.as_str())
 			{
 				return Err(format!(
 					"duplicate numeric channel id {}: {} and {}",
-					Channel.NumericID, Other, Channel.ID
+					Channel.Body.NumericID, Other, Channel.NoticeID
 				));
 			}
 		}

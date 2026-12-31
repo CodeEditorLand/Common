@@ -4,29 +4,29 @@
 fn Fn() {
 	assert_eq!(
 		Classify::Classify::Fn("VSCodeAPI/workspace/openTextDocument"),
-		Kind::Enum::VSCodeAPI
+		Kind::IdentityKindEnum::VSCodeAPI
 	);
 
 	assert_eq!(
 		Classify::Classify::Fn("ExtHostRPC/MainThreadCommandsShape"),
-		Kind::Enum::ExtHostRPC
+		Kind::IdentityKindEnum::ExtHostRPC
 	);
 
 	assert_eq!(
 		Classify::Classify::Fn(
 			"MainThreadRPC/MainThreadCommandsShape/$executeCommand"
 		),
-		Kind::Enum::MainThreadRPC
+		Kind::IdentityKindEnum::MainThreadRPC
 	);
 
-	assert_eq!(Classify::Classify::Fn("Node/fs"), Kind::Enum::Node);
+	assert_eq!(Classify::Classify::Fn("Node/fs"), Kind::IdentityKindEnum::Node);
 
 	assert_eq!(
 		Classify::Classify::Fn("VSCode/vs/workbench/Foo/bar"),
-		Kind::Enum::VSCode
+		Kind::IdentityKindEnum::VSCode
 	);
 
-	assert_eq!(Classify::Classify::Fn("Other/fetchTasks"), Kind::Enum::Other);
+	assert_eq!(Classify::Classify::Fn("Other/fetchTasks"), Kind::IdentityKindEnum::Other);
 }
 
 use Common::Surface::{

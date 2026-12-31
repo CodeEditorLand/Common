@@ -3,7 +3,7 @@
 /// Completion information for one text search.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct SearchTextSearchComplete {
 	/// Whether the result limit was reached.
 	pub LimitHit:bool,
 

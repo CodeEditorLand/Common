@@ -28,7 +28,7 @@ mod IsNonZeroHex;
 
 /// Parse a `traceparent` header value. Returns `None` if the input does not
 /// match the W3C version-00 layout.
-pub fn Fn(Header:&str) -> Option<Decoded::Struct> {
+pub fn Fn(Header:&str) -> Option<Decoded::TraceparentDecoded> {
 	let Parts:Vec<&str> = Header.split('-').collect();
 
 	if Parts.len() != 4 {
@@ -53,7 +53,7 @@ pub fn Fn(Header:&str) -> Option<Decoded::Struct> {
 
 	let Flags = u8::from_str_radix(Parts[3], 16).ok()?;
 
-	Some(Decoded::Struct {
+	Some(Decoded::TraceparentDecoded {
 		ParentSpanID:Parts[2].to_string(),
 
 		Sampled:Flags & 0x01 != 0,

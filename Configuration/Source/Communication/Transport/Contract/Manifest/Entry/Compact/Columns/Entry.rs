@@ -4,7 +4,7 @@
 /// `Row::Entry::Struct` held as parallel columns over `Strings`, in
 /// declaration order.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub struct Struct {
+pub struct ColumnsEntryRow {
 	/// The shared string pool; index 0 is the empty string and marks an absent
 	/// optional reference.
 	pub Strings:&'static [&'static str],
@@ -13,17 +13,17 @@ pub struct Struct {
 	pub ID:&'static [u16],
 
 	/// What the row describes.
-	pub Kind:&'static [Kind::Enum],
+	pub Kind:&'static [Kind::VocabularyKindEnum],
 
 	/// Which way the row flows.
-	pub Direction:&'static [Direction::Enum],
+	pub Direction:&'static [Direction::VocabularyDirectionEnum],
 
 	/// The primary carrier.
-	pub Wire:&'static [Wire::Enum],
+	pub Wire:&'static [Wire::VocabularyWire],
 
 	/// Which owner the payload shape comes from; `ShapeSource::None` marks the
 	/// empty shape.
-	pub ShapeSource:&'static [ShapeSource::Enum],
+	pub ShapeSource:&'static [ShapeSource::VocabularyShapeSource],
 
 	/// The payload shape name, as a `Strings` index; 0 when `ShapeSource` is
 	/// `None`.
@@ -62,10 +62,10 @@ pub struct Struct {
 	pub ChannelID:&'static [u16],
 
 	/// Echo scheduler lane; the existing `IPC::Channel::Priority::Enum`.
-	pub Priority:&'static [Priority::Enum],
+	pub Priority:&'static [Priority::ChannelPriorityEnum],
 
 	/// The owning product plane.
-	pub Owner:&'static [Plane::Enum],
+	pub Owner:&'static [Plane::VocabularyPlane],
 
 	/// Prefix sums into `Transports`: row `Index` owns
 	/// `Transports[TransportStart[Index]..TransportStart[Index + 1]]`.
@@ -73,7 +73,7 @@ pub struct Struct {
 
 	/// Every carrier of every row, flattened in row order; the primary `Wire`
 	/// is included for each row.
-	pub Transports:&'static [Wire::Enum],
+	pub Transports:&'static [Wire::VocabularyWire],
 }
 
 use crate::IPC::Channel::Priority;

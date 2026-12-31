@@ -23,8 +23,8 @@
 /// operation was successful, or `Common::Enum` from `SaveDocument` on failure.
 pub fn Fn(
 	URI:Url,
-) -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, bool> {
-	Action::Struct::New(Arc::new(move |Capability:Arc<dyn Provider::Trait>| {
+) -> Action::EffectActionRow<Arc<dyn Provider::DocumentProviderTrait>, Common::ErrorCommon, bool> {
+	Action::EffectActionRow::New(Arc::new(move |Capability:Arc<dyn Provider::DocumentProviderTrait>| {
 		let URIClone = URI.clone();
 
 		Box::pin(async move { Capability.SaveDocument(URIClone).await })

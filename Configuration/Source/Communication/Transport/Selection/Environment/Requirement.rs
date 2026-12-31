@@ -14,7 +14,7 @@
 
 /// Requirements a transport selection must satisfy.
 #[derive(Debug, Clone)]
-pub struct Struct {
+pub struct EnvironmentRequirement {
 	/// Whether bidirectional streaming is required
 	pub StreamingRequired:bool,
 
@@ -25,10 +25,10 @@ pub struct Struct {
 	pub CrossNetwork:bool,
 
 	/// Performance requirement level
-	pub Performance:PerformanceLevel::Enum,
+	pub Performance:PerformanceLevel::EnvironmentPerformanceLevel,
 
 	/// Reliability requirement level
-	pub Reliability:ReliabilityLevel::Enum,
+	pub Reliability:ReliabilityLevel::EnvironmentReliabilityLevel,
 
 	/// Maximum acceptable latency in milliseconds (optional)
 	pub MaximumLatencyMilliseconds:Option<u64>,

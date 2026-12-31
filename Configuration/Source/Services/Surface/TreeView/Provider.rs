@@ -28,7 +28,7 @@
 /// An abstract service contract for an environment component that can manage
 /// the lifecycle and data flow for custom tree views.
 #[async_trait]
-pub trait Trait: Environment::Trait + Send + Sync {
+pub trait TreeViewProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
 	// --- Methods called BY the extension host (PUSH) ---
 
 	/// Informs the host that a new tree data provider has been registered by
@@ -44,7 +44,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		// DTO: TreeView::DTO::Options
 		OptionsValue:Value,
-	) -> Result<(), Common::Enum>;
+	) -> Result<(), Common::ErrorCommon>;
 
 	/// Informs the host that a tree data provider has been disposed of.
 	/// # Parameters
@@ -53,7 +53,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		ViewIdentifier:String,
-	) -> Result<(), Common::Enum>;
+	) -> Result<(), Common::ErrorCommon>;
 
 	/// Asks the host UI to reveal and/or expand a specific item in a tree view.
 	/// # Parameters
@@ -70,7 +70,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		// DTO: RevealOptionsDTO
 		OptionsValue:Value,
-	) -> Result<(), Common::Enum>;
+	) -> Result<(), Common::ErrorCommon>;
 
 	/// Notifies the host that some or all of the data in a tree view has
 	/// changed and needs to be re-fetched and re-rendered.
@@ -86,7 +86,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		// DTO: Option<TreeView::DTO::Item> or Vec<TreeView::DTO::Item>
 		ItemsToRefreshValue:Option<Value>,
-	) -> Result<(), Common::Enum>;
+	) -> Result<(), Common::ErrorCommon>;
 
 	/// Sets a message to be displayed in the tree view's empty state.
 	/// # Parameters
@@ -98,7 +98,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		ViewIdentifier:String,
 
 		Message:Option<String>,
-	) -> Result<(), Common::Enum>;
+	) -> Result<(), Common::ErrorCommon>;
 
 	/// Sets the title and description of the tree view container.
 	/// # Parameters
@@ -114,7 +114,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		Title:Option<String>,
 
 		Description:Option<String>,
-	) -> Result<(), Common::Enum>;
+	) -> Result<(), Common::ErrorCommon>;
 
 	/// Sets a badge (e.g., a number) on the tree view's container icon.
 	/// # Parameters
@@ -127,7 +127,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		// DTO: TreeViewBadgeDTO
 		BadgeValue:Option<Value>,
-	) -> Result<(), Common::Enum>;
+	) -> Result<(), Common::ErrorCommon>;
 
 	// --- Methods called BY the host (PULL) ---
 
@@ -144,7 +144,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		ViewIdentifier:String,
 
 		ElementHandle:Option<String>,
-	) -> Result<Vec<Value>, Common::Enum>;
+	) -> Result<Vec<Value>, Common::ErrorCommon>;
 
 	/// Retrieves the full tree item DTO for a given element handle.
 	/// This is used by the host to get the display properties of an item.
@@ -159,7 +159,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		ViewIdentifier:String,
 
 		ElementHandle:String,
-	) -> Result<Value, Common::Enum>;
+	) -> Result<Value, Common::ErrorCommon>;
 
 	// --- State Management Methods ---
 
@@ -178,7 +178,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		ElementHandle:String,
 
 		IsExpanded:bool,
-	) -> Result<(), Common::Enum>;
+	) -> Result<(), Common::ErrorCommon>;
 
 	/// Handles tree selection changes.
 	/// Called when the user selects or deselects items in the tree view.
@@ -191,7 +191,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		ViewIdentifier:String,
 
 		SelectedHandles:Vec<String>,
-	) -> Result<(), Common::Enum>;
+	) -> Result<(), Common::ErrorCommon>;
 
 	/// Persists the current state of a tree view.
 	/// Saves the expansion and selection state for later restoration.
@@ -203,7 +203,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		ViewIdentifier:String,
-	) -> Result<Value, Common::Enum>;
+	) -> Result<Value, Common::ErrorCommon>;
 
 	/// Restores a previously persisted tree view state.
 	/// # Parameters
@@ -215,7 +215,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		ViewIdentifier:String,
 
 		StateValue:Value,
-	) -> Result<(), Common::Enum>;
+	) -> Result<(), Common::ErrorCommon>;
 }
 
 use async_trait::async_trait;

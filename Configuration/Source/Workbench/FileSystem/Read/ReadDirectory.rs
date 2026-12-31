@@ -23,12 +23,12 @@
 /// `Reader::Trait::ReadDirectory` fails.
 pub fn Fn(
 	Path:PathBuf,
-) -> Action::Struct<
-	Arc<dyn Reader::Trait>,
-	Common::Enum,
-	Vec<(String, Type::Enum)>,
+) -> Action::EffectActionRow<
+	Arc<dyn Reader::ContractReader>,
+	Common::ErrorCommon,
+	Vec<(String, Type::ContractDTOEnum)>,
 > {
-	Action::Struct::New(Arc::new(move |Reader:Arc<dyn Reader::Trait>| {
+	Action::EffectActionRow::New(Arc::new(move |Reader:Arc<dyn Reader::ContractReader>| {
 		let PathClone = Path.clone();
 
 		Box::pin(async move { Reader.ReadDirectory(&PathClone).await })

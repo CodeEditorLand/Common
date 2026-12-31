@@ -2,30 +2,26 @@
 //!
 //! ## Contract
 //!
-//! - The one typed measure row is the canonical `Notice::MeasureFields` row
-//!   (`Notice<Subject>.Measure` slot): `Count`, `Weight`, `Support_Score`,
-//!   `Coverage`, `Disabled`.
-//! - `Struct` is the compatibility aggregate view over descriptor rows: it
-//!   carries the canonical `MeasureFields` row in `Measure` and adds the
-//!   per-dimension breakdown maps, `Total`, `Missing_Or_Stub` and the
-//!   enabled/disabled weights. Scalar measure fields (`Count`, `Weight`,
-//!   `Support_Score`, `Disabled`, `Coverage`) resolve through `Deref` to
-//!   `Measure`.
-//! - `Count(Rows)` counts every descriptor row by dimension and computes the
-//!   weighted support score; `Disabled` weight is excluded and reported
-//!   separately from `Missing`/`Stub`.
+//! - The one typed measure slot payload is the canonical `Notice::ContainerMeasure` value
+//!   (`Container<Subject>.Measure` slot): `Unit`, `Count: ContainerCount`, `Weight: ContainerWeight`,
+//!   `Coverage: ContainerRatio`, `Fulfillment: ContainerRatio`, `Support_Score: ContainerScore`,
+//!   `Disabled: ContainerCount`.
+//! - `Struct` is the compatibility aggregate view over descriptor rows: it carries the canonical
+//!   `ContainerMeasure` value in `Measure` and adds the per-dimension breakdown maps, `Total`,
+//!   `Missing_Or_Stub` and the enabled/disabled weights. Scalar measure fields resolve through
+//!   `Deref` to `Measure`.
+//! - `Count(Rows)` counts every descriptor row by dimension and computes the weighted support
+//!   score; `Disabled` weight is excluded and reported separately from `Missing`/`Stub`.
 
-use std::collections::BTreeMap;
-
-pub use crate::Notice::MeasureFields;
+pub use crate::Notice::ContainerMeasure;
 
 /// Aggregated counts and weighted support score over descriptor rows.
 ///
-/// Compatibility view over the canonical `Notice::MeasureFields` measure row.
+/// Compatibility view over the canonical `Notice::ContainerMeasure` measure value.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Struct {
-	/// Canonical typed measure row (`Count` mirrors `Total`).
-	pub Measure:MeasureFields,
+	/// Canonical typed measure value (`Count` mirrors `Total`).
+	pub Measure:ContainerMeasure,
 
 	/// Total typed member rows (mirrors `Measure.Count`).
 	pub Total:usize,
@@ -68,16 +64,30 @@ pub struct Struct {
 }
 
 impl std::ops::Deref for Struct {
-	type Target = MeasureFields;
+	type Target = ContainerMeasure;
 
-	fn deref(&self) -> &MeasureFields { &self.Measure }
+	fn deref(&self) -> &ContainerMeasure { &self.Measure }
 }
 
 impl Struct {
+	/// Projects the aggregate onto the canonical Container measurement algebra.
+	pub fn As_Container(&self) -> ContainerMeasure { self.Measure.clone() }
+
+	/// Coverage ratio as the canonical Container ratio (enabled weight over total weight).
+	pub fn Weight_Coverage(&self) -> crate::Notice::ContainerRatio {
+		crate::Notice::ContainerRatio::Coverage(ContainerCount::New(self.Enabled_Weight), ContainerCount::New(self.Measure.Weight.Value()))
+	}
+
 	/// Counts every descriptor row by dimension and computes the weighted support score.
-	pub fn Count(Rows:&[super::Descriptor::Struct]) -> Self {
+	pub fn Count(Rows:&[super::Descriptor::Struct]) -> Self { Self::Count_Bodies(Rows.iter()) }
+
+	/// Counts every canonical `Notice<SurfaceKind>` row body without cloning.
+	pub fn Count_Notices(Rows:&[crate::Notice::SurfaceDescriptor]) -> Self { Self::Count_Bodies(Rows.iter().map(|Each| &Each.Body)) }
+
+	/// Single-pass counter over borrowed descriptor bodies.
+	pub fn Count_Bodies<'a, I:IntoIterator<Item=&'a super::Descriptor::Struct>>(Rows:I) -> Self {
 		let mut Out = Self {
-			Measure:MeasureFields::default(),
+			Measure:ContainerMeasure::default(),
 			Total:0,
 			ByKind:BTreeMap::new(),
 			ByPattern:BTreeMap::new(),
@@ -98,9 +108,9 @@ impl Struct {
 		for Row in Rows {
 			Out.Total += 1;
 
-			Out.Measure.Count += 1;
+			Out.Measure.Count += ContainerCount::New(1);
 
-			Out.Measure.Weight += u64::from(Row.Weight);
+			Out.Measure.Weight += ContainerWeight::New(u64::from(Row.Weight));
 
 			*Out.ByKind.entry(Row.Kind.As_Str().to_string()).or_insert(0) += 1;
 
@@ -129,7 +139,7 @@ impl Struct {
 			}
 
 			if Row.Implementation.Is_Disabled() {
-				Out.Measure.Disabled += 1;
+				Out.Measure.Disabled += ContainerCount::New(1);
 
 				Out.Disabled_Weight += u64::from(Row.Weight);
 
@@ -153,14 +163,11 @@ impl Struct {
 		}
 
 		if Out.Enabled_Weight > 0 {
-			Out.Measure.Support_Score =
-				(Score_Sum as f64) / (Out.Enabled_Weight as f64);
+			let Score = (Score_Sum as f64) / (Out.Enabled_Weight as f64);
+			Out.Measure.Support_Score = ContainerScore::New(Score, ContainerWeight::New(Out.Enabled_Weight));
 		}
 
-		Out.Measure.Coverage = format!(
-			"rows={} enabled_weight={} disabled_weight={} missing_or_stub={}",
-			Out.Total, Out.Enabled_Weight, Out.Disabled_Weight, Out.Missing_Or_Stub
-		);
+		Out.Measure.Coverage = ContainerRatio::Coverage(ContainerCount::New(Out.Enabled_Weight), ContainerCount::New(Out.Measure.Weight.Value()));
 
 		Out
 	}
@@ -170,10 +177,13 @@ impl Struct {
 		format!(
 			"surface-descriptor rows={} weight={} support={:.2} disabled={} missing_or_stub={}",
 			self.Total,
-			self.Measure.Weight,
-			self.Measure.Support_Score,
-			self.Measure.Disabled,
+			self.Measure.Weight.Value(),
+			self.Measure.Support_Score.Value(),
+			self.Measure.Disabled.Value(),
 			self.Missing_Or_Stub
 		)
 	}
 }
+
+use std::collections::BTreeMap;
+use crate::Notice::{ContainerCount, ContainerRatio, ContainerScore, ContainerWeight};

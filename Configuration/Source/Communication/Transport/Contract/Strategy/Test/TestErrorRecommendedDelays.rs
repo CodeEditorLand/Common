@@ -4,19 +4,19 @@
 #[test]
 fn Fn() {
 	assert_eq!(
-		Code::Enum::ConnectionFailed.RecommendedRetryDelayMilliseconds(),
+		Code::StrategyCodeEnum::ConnectionFailed.RecommendedRetryDelayMilliseconds(),
 		1000
 	);
 
-	assert_eq!(Code::Enum::Timeout.RecommendedRetryDelayMilliseconds(), 500);
+	assert_eq!(Code::StrategyCodeEnum::Timeout.RecommendedRetryDelayMilliseconds(), 500);
 
 	assert_eq!(
-		Code::Enum::RateLimited.RecommendedRetryDelayMilliseconds(),
+		Code::StrategyCodeEnum::RateLimited.RecommendedRetryDelayMilliseconds(),
 		2000
 	);
 
 	assert_eq!(
-		Code::Enum::InvalidRequest.RecommendedRetryDelayMilliseconds(),
+		Code::StrategyCodeEnum::InvalidRequest.RecommendedRetryDelayMilliseconds(),
 		0
 	);
 }

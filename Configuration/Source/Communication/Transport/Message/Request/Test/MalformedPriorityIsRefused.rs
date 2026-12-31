@@ -4,13 +4,13 @@
 #[test]
 fn Fn() {
 	assert!(
-		Struct::New("valid.method")
+		MessageRequestRow::New("valid.method")
 			.WithMetadata("priority", "high")
 			.Validate()
 			.is_err()
 	);
 
-	assert!(Struct::New("valid.method").WithPriority(5).Validate().is_ok());
+	assert!(MessageRequestRow::New("valid.method").WithPriority(5).Validate().is_ok());
 }
 
-use super::super::Struct;
+use super::super::MessageRequestRow;

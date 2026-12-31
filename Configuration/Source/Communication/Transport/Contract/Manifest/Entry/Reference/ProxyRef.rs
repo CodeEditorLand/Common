@@ -3,7 +3,7 @@
 /// A reference to one extension-host RPC proxy (`Store::Contract::Proxy::Type`
 /// key).
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct Struct {
+pub struct ReferenceProxyRef {
 	/// The proxy name (`createProxyIdentifier('MainThreadX')`).
 	pub ID:String,
 

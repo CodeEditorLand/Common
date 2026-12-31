@@ -3,9 +3,9 @@
 /// One notebook cell's data.
 #[derive(Serialize, Deserialize, Debug, Clone, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct CellNotebookCellData {
 	/// The cell's kind.
-	pub Kind:super::NotebookCellKind::Enum,
+	pub Kind:super::NotebookCellKind::CellNotebookCellKind,
 
 	/// The cell's source text.
 	pub Value:String,
@@ -18,7 +18,7 @@ pub struct Struct {
 	pub Metadata:Option<Value>,
 
 	/// The cell's optional outputs.
-	pub Outputs:Option<Vec<super::NotebookCellOutput::Struct>>,
+	pub Outputs:Option<Vec<super::NotebookCellOutput::CellNotebookCellOutput>>,
 
 	/// The cell's optional execution summary.
 	pub ExecutionSummary:Option<Value>,

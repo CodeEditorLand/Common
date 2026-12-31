@@ -3,7 +3,7 @@
 /// The kind of UI the extension host runs in.
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[repr(u8)]
-pub enum Enum {
+pub enum DTOUIKind {
 	/// A desktop window.
 	Desktop = 1,
 

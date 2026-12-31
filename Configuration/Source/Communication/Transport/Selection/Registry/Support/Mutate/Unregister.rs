@@ -1,11 +1,11 @@
 //! # Transport::Registry::Unregister: Struct method
 
-impl Struct {
+impl SelectionRegistry {
 	/// Unregisters a transport from the registry.
 	///
 	/// Removing the active transport clears the active name: a removed instance
 	/// must not stay selected by name.
-	pub async fn Unregister(&mut self, Name:&str) -> Result<(), Error::Struct> {
+	pub async fn Unregister(&mut self, Name:&str) -> Result<(), Error::MessageErrorRow> {
 		let TransportOption = self.Transports.remove(Name);
 
 		match TransportOption {
@@ -23,7 +23,7 @@ impl Struct {
 			},
 
 			None => {
-				Err(Error::Struct::NotFound(format!(
+				Err(Error::MessageErrorRow::NotFound(format!(
 					"Transport '{}' not found",
 					Name
 				)))
@@ -39,10 +39,10 @@ use crate::Transport::{
 	Context,
 	Environment::{Constraints, Info, Platform, Requirement},
 	Error,
-	Registry::Struct,
+	Registry::SelectionRegistry,
 	Request,
 	Response,
 	Selector,
-	Strategy::{Capabilities, Metrics, Trait as StrategyTrait},
+	Strategy::{Capabilities, Metrics, ContractStrategy as StrategyTrait},
 	Type,
 };

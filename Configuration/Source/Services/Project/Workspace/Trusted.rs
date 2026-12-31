@@ -27,8 +27,8 @@
 /// The returned `Action::Struct` resolves to the provider's `bool` answer
 /// when applied with a `Workspace::Provider::Trait` capability; a provider
 /// failure is returned as `Common::Enum`.
-pub fn Fn() -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, bool> {
-	Action::Struct::New(Arc::new(move |Capability:Arc<dyn Provider::Trait>| {
+pub fn Fn() -> Action::EffectActionRow<Arc<dyn Provider::WorkspaceProviderTrait>, Common::ErrorCommon, bool> {
+	Action::EffectActionRow::New(Arc::new(move |Capability:Arc<dyn Provider::WorkspaceProviderTrait>| {
 		Box::pin(async move { Capability.IsWorkSpaceTrusted().await })
 	}))
 }

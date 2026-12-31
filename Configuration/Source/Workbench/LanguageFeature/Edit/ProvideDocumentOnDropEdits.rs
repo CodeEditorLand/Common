@@ -17,11 +17,11 @@
 pub fn Fn(
 	DocumentURI:Url,
 
-	PositionDTO:Position::Struct,
+	PositionDTO:Position::DTOPosition,
 
 	DataTransferDTO:Value,
-) -> Action::Struct<Arc<dyn Registry::Trait>, Common::Enum, Option<Value>> {
-	Action::Struct::New(Arc::new(move |Registry:Arc<dyn Registry::Trait>| {
+) -> Action::EffectActionRow<Arc<dyn Registry::ContractRegistryTrait>, Common::ErrorCommon, Option<Value>> {
+	Action::EffectActionRow::New(Arc::new(move |Registry:Arc<dyn Registry::ContractRegistryTrait>| {
 		let DocumentURIClone = DocumentURI.clone();
 
 		let DataTransferDTOClone = DataTransferDTO.clone();

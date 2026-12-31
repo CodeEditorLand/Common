@@ -30,7 +30,7 @@
 /// build outputs, or other textual information from extensions or system
 /// processes.
 #[async_trait]
-pub trait Trait: Environment::Trait + Send + Sync {
+pub trait OutputManagerTrait: Environment::RuntimeEnvironment + Send + Sync {
 	/// Registers a new output channel with the host.
 	///
 	/// # Parameters
@@ -47,7 +47,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		Name:String,
 
 		LanguageIdentifier:Option<String>,
-	) -> Result<String, Common::Enum>;
+	) -> Result<String, Common::ErrorCommon>;
 
 	/// Appends a string value to the specified output channel.
 	///
@@ -60,7 +60,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		ChannelIdentifier:String,
 
 		Value:String,
-	) -> Result<(), Common::Enum>;
+	) -> Result<(), Common::ErrorCommon>;
 
 	/// Replaces the entire content of the specified output channel with a new
 	/// value.
@@ -74,11 +74,11 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		ChannelIdentifier:String,
 
 		Value:String,
-	) -> Result<(), Common::Enum>;
+	) -> Result<(), Common::ErrorCommon>;
 
 	/// Clears all content from the specified output channel.
 	async fn Clear(&self, ChannelIdentifier:String)
-	-> Result<(), Common::Enum>;
+	-> Result<(), Common::ErrorCommon>;
 
 	/// Reveals (opens and focuses) the specified output channel in the UI.
 	///
@@ -92,12 +92,12 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		ChannelIdentifier:String,
 
 		PreserveFocus:bool,
-	) -> Result<(), Common::Enum>;
+	) -> Result<(), Common::ErrorCommon>;
 
 	/// Closes the view of the specified output channel in the UI, but does not
 	/// dispose of it. The channel can be revealed again later.
 	async fn Close(&self, ChannelIdentifier:String)
-	-> Result<(), Common::Enum>;
+	-> Result<(), Common::ErrorCommon>;
 
 	/// Disposes of the specified output channel, removing it and its content
 	/// permanently.
@@ -105,7 +105,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		ChannelIdentifier:String,
-	) -> Result<(), Common::Enum>;
+	) -> Result<(), Common::ErrorCommon>;
 }
 
 use async_trait::async_trait;

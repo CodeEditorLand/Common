@@ -3,7 +3,7 @@
 /// Who authored a language-model chat message.
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[repr(u8)]
-pub enum Enum {
+pub enum ChatLanguageModelChatMessageRole {
 	/// The user.
 	User = 1,
 

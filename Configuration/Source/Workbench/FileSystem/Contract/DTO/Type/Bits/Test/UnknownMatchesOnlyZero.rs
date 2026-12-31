@@ -2,16 +2,16 @@
 
 #[test]
 fn Fn() {
-	assert!(Struct::New(Unknown).Contains(Unknown));
+	assert!(BitsRecordRow::New(Unknown).Contains(Unknown));
 
-	assert!(!Struct::New(File).Contains(Unknown));
+	assert!(!BitsRecordRow::New(File).Contains(Unknown));
 
-	assert!(!Struct::New(SymbolicLink).Contains(Unknown));
+	assert!(!BitsRecordRow::New(SymbolicLink).Contains(Unknown));
 }
 
 use super::super::{
 	File::Const as File,
-	Struct,
+	BitsRecordRow,
 	SymbolicLink::Const as SymbolicLink,
 	Unknown::Const as Unknown,
 };

@@ -1,7 +1,7 @@
 //! # Transport::Manifest::Entry::Compact::Build::Entries: build the owned manifest entries from the packed entry columns
 
 /// Build one owned manifest entry per packed column row, in declaration order.
-pub fn Fn(Columns:&super::super::Columns::Entry::Struct) -> Vec<Entry> {
+pub fn Fn(Columns:&super::super::Columns::Entry::ColumnsEntryRow) -> Vec<EntryRow> {
 	let Strings = Columns.Strings;
 
 	let Count = Columns.ID.len();
@@ -41,8 +41,10 @@ pub fn Fn(Columns:&super::super::Columns::Entry::Struct) -> Vec<Entry> {
 
 			let End = Columns.TransportStart[Index + 1] as usize;
 
-			Entry {
-				ID:String::from(Text(Strings, Columns.ID, Index)),
+			let ID = String::from(Text(Strings, Columns.ID, Index));
+
+			Build_Entry_Row(ID.clone(), EntryBody {
+				ID,
 
 				Kind:Columns.Kind[Index],
 
@@ -71,7 +73,7 @@ pub fn Fn(Columns:&super::super::Columns::Entry::Struct) -> Vec<Entry> {
 				Owner:Columns.Owner[Index],
 
 				Transports:Columns.Transports[Start..End].to_vec(),
-			}
+			})
 		})
 		.collect()
 }
@@ -98,10 +100,12 @@ fn Optional(
 }
 
 use crate::Transport::Manifest::Entry::{
+	Build_Entry_Row,
 	Cancellation,
 	ChannelID,
 	EffectClaimRef,
-	Entry,
+	EntryBody,
+	EntryRow,
 	HandlerRef,
 	ProxyRef,
 	ShapeRef,

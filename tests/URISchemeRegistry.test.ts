@@ -255,20 +255,20 @@ describe("ResolveURIScheme adapter", () => {
 			Origin.Wind,
 		);
 
-		expect(ResolvedFile?.Key).toBe(
+		expect(ResolvedFile?.Body.Key).toBe(
 			NormalizeURIKey({
 				path: "/D:/Developer/work/a.ts",
 				scheme: "file",
 			}),
 		);
 
-		expect(ResolvedFile?.Scheme).toBe("file");
+		expect(ResolvedFile?.Body.Scheme).toBe("file");
 
-		expect(ResolvedFile?.Row.Symbol).toBe("File");
+		expect(ResolvedFile?.Body.Row.Symbol).toBe("File");
 
-		expect(ResolvedFile?.Valid).toBe(true);
+		expect(ResolvedFile?.Body.Valid).toBe(true);
 
-		expect(ResolvedFile?.OriginAllowed).toBe(true);
+		expect(ResolvedFile?.Body.OriginAllowed).toBe(true);
 
 		const ResolvedUntitled = ResolveURIScheme(
 			"untitled:Untitled-1",
@@ -276,13 +276,13 @@ describe("ResolveURIScheme adapter", () => {
 			Origin.ExtHost,
 		);
 
-		expect(ResolvedUntitled?.Scheme).toBe("untitled");
+		expect(ResolvedUntitled?.Body.Scheme).toBe("untitled");
 
-		expect(ResolvedUntitled?.Authority).toBe("");
+		expect(ResolvedUntitled?.Body.Authority).toBe("");
 
-		expect(ResolvedUntitled?.Path).toBe("Untitled-1");
+		expect(ResolvedUntitled?.Body.Path).toBe("Untitled-1");
 
-		expect(ResolvedUntitled?.Valid).toBe(true);
+		expect(ResolvedUntitled?.Body.Valid).toBe(true);
 
 		const ResolvedSky = ResolveURIScheme(
 			"sky://decorations/changed",
@@ -290,16 +290,16 @@ describe("ResolveURIScheme adapter", () => {
 			Origin.Wind,
 		);
 
-		expect(ResolvedSky?.Row.Symbol).toBe("Sky");
+		expect(ResolvedSky?.Body.Row.Symbol).toBe("Sky");
 
-		expect(ResolvedSky?.Valid).toBe(true);
+		expect(ResolvedSky?.Body.Valid).toBe(true);
 
 		expect(
 			ResolveURIScheme(
 				"vscode-remote://ssh-remote+host/a",
 
 				Origin.Wind,
-			)?.Valid,
+			)?.Body.Valid,
 		).toBe(true);
 
 		const ResolvedCustom = ResolveURIScheme(
@@ -308,9 +308,9 @@ describe("ResolveURIScheme adapter", () => {
 			Origin.ExtHost,
 		);
 
-		expect(ResolvedCustom?.Row.Symbol).toBe("Custom");
+		expect(ResolvedCustom?.Body.Row.Symbol).toBe("Custom");
 
-		expect(ResolvedCustom?.OriginAllowed).toBe(true);
+		expect(ResolvedCustom?.Body.OriginAllowed).toBe(true);
 	});
 
 	it("returns undefined for non-URI input and denies disallowed origins", () => {

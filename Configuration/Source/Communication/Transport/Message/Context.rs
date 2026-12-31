@@ -21,18 +21,18 @@
 
 /// Context information for transport selection.
 #[derive(Debug, Clone)]
-pub struct Struct {
+pub struct MessageContextRow {
 	/// The detected or supplied host environment.
-	EnvironmentInfo:Info::Struct,
+	EnvironmentInfo:Info::EnvironmentInfo,
 
 	/// What the selection requires.
-	RequirementInfo:EnvironmentRequirement::Struct,
+	RequirementInfo:EnvironmentRequirement::EnvironmentRequirement,
 
 	/// What the selection is constrained by.
-	ConstraintsInfo:EnvironmentConstraints::Struct,
+	ConstraintsInfo:EnvironmentConstraints::EnvironmentConstraints,
 
 	/// Transport kinds available in this environment.
-	AvailableTransports:BBTreeSet<Type::Enum>,
+	AvailableTransports:BBTreeSet<Type::TransportMessageEnum>,
 }
 
 mod Constraints;

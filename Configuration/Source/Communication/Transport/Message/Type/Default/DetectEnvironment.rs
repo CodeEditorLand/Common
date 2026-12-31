@@ -1,12 +1,12 @@
 //! # Transport::Type::Default::DetectEnvironment: Struct method
 
 /// Detects the host environment for `Type::Default::Struct`.
-impl Struct {
+impl TypeDefault {
 	/// Detects the current environment information.
-	pub fn DetectEnvironment() -> Info::Struct {
-		let CurrentPlatform = Platform::Enum::Current();
+	pub fn DetectEnvironment() -> Info::EnvironmentInfo {
+		let CurrentPlatform = Platform::EnvironmentPlatformEnum::Current();
 
-		let Environment = Info::Struct {
+		let Environment = Info::EnvironmentInfo {
 			BrowserCapabilities:None,
 
 			IsDesktop:!cfg!(target_arch = "wasm32"),
@@ -18,8 +18,8 @@ impl Struct {
 
 		#[cfg(target_arch = "wasm32")]
 		{
-			Info::Struct {
-				BrowserCapabilities:Some(BrowserCapabilities::Struct::default()),
+			Info::EnvironmentInfo {
+				BrowserCapabilities:Some(BrowserCapabilities::EnvironmentBrowserCapabilities::default()),
 
 				IsDesktop:false,
 
@@ -37,6 +37,6 @@ impl Struct {
 
 use crate::Transport::{
 	Environment::{BrowserCapabilities, Info, Platform},
-	Type::{Detector, Detector::Trait as _, Enum},
+	Type::{Detector, Detector::TypeDetector as _, TransportMessageEnum},
 };
-use super::Struct;
+use super::TypeDefault;

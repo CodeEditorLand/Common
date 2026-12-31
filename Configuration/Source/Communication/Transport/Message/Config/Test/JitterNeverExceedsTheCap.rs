@@ -6,7 +6,7 @@
 fn Fn() {
 	let Maximum = Duration::from_secs(10);
 
-	let Configuration = Struct::default()
+	let Configuration = MessageConfiguration::default()
 		.WithRetryBaseDelay(Maximum)
 		.WithRetryMaximumDelay(Maximum)
 		.WithRetryJitter(true);
@@ -31,4 +31,4 @@ fn Fn() {
 
 use std::time::Duration;
 
-use super::super::Struct;
+use super::super::MessageConfiguration;

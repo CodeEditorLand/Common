@@ -37,5 +37,8 @@ pub mod Resolve;
 /// Pure selection of the generated profile snapshot matching a compiled build.
 pub mod SelectProfile;
 
+/// Container/Carrier projection of the availability vocabulary.
+pub mod Projection;
+
 #[cfg(test)]
 mod Test;

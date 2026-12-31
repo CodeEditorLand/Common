@@ -20,7 +20,7 @@ mod Static;
 
 /// Returns the cached telemetry configuration, initializing it on first call
 /// via `Configuration::Fn()`.
-pub fn Fn() -> &'static Configuration::Struct {
+pub fn Fn() -> &'static Configuration::TelemetryConfigurationRow {
 	Static::Static.get_or_init(Configuration::Fn)
 }
 

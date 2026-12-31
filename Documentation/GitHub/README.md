@@ -88,7 +88,10 @@ Refer to [Architecture.md](./Architecture.md) for the architecture overview and
 
 | Path                                                    | Role                                                                                                                                              |
 | ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Configuration/Source/Library.rs`                       | Crate root: module declarations and re-exports                                                                                                    |
+| `Configuration/Source/Library.rs`                       | Crate root: module declarations and re-exports (`Common::Ontology` re-export)                                                                     |
+| `Configuration/Source/Notice.rs` + `NoticeSupport.rs`   | Canonical Container/Notice row aliases over `Substrate/Carrier`: `Container<Subject: Kind>` = `Notice`, `Row`/`Item`, `Link<R>`/`Edge<R>`, `Facet`/`Facets`, `Channel`/`NoticeChannelRoute`/`NoticeChannelDelivery`, `Placeholder`, measurement types, `Define_Notice_Kind!` and Common domain subjects |
+| `Configuration/Source/Surface.rs` + `Surface/`          | Thin domain namespace over `Notice<SurfaceKind>`: `Kind`, `Pattern`, `State`, `Validate` (with `Conform`), `Measurement`, `Descriptor`, `TypeShape` (`DescriptionCatalog`, `ShapeFactCatalog`), `Gap` (with `Graph`), `Report`, `Project`, `Operation`, `Process`, `Knowledge`, `Effect`, `Facet`, `Channel`, `Mapping` |
+| `Substrate/Carrier/Source/Ontology.rs` + `Ontology/`    | Canonical Type Ontology layer (re-exported through `Carrier` and `Common::Notice`): `TypeDescriptor`, `TypeRegistry`, `TypeGraph`, `TypeSchema`, `TypeInstance`, `TypeRelation`, `TypeFamily`, `TypeCategory`, `MetaType`, `TypeRole`, `Capability`, `UniversalType` and the typed migration manifest |
 | `Configuration/Source/Contract.rs`                      | `Contract` namespace router (`Service` and `Editor` categories)                                                                                   |
 | `Configuration/Source/Workbench.rs`                     | `Workbench` namespace router                                                                                                                      |
 | `Configuration/Source/Services.rs`                      | `Services` namespace router (`Project`, `Quality`, `Surface`)                                                                                     |
@@ -110,7 +113,7 @@ Refer to [Architecture.md](./Architecture.md) for the architecture overview and
 | `Configuration/Source/Communication/Telemetry/`         | OTLP telemetry surface and gates                                                                                                                  |
 | `Configuration/Source/Domain/`                          | Agent, probe, profile, route-shell, lifecycle and Tauri-config policy tables                                                                      |
 | `Configuration/Source/EffectSmol.ts`                    | TypeScript `Async` result primitives                                                                                                              |
-| `Configuration/Source/Container.ts`                     | TypeScript service-token container                                                                                                                |
+| `Configuration/Source/Container.ts`                     | TypeScript service-token container (distinct from the canonical `Container<Subject: Kind>` row; converted with first-party TypeScript)            |
 | `Configuration/Source/PubSub.ts`                        | TypeScript event bus                                                                                                                              |
 | `Configuration/Source/Ref.ts`                           | TypeScript state cell                                                                                                                             |
 | `Configuration/Source/Result.ts`                        | TypeScript `Ok`/`Err` narrowing helpers                                                                                                           |
@@ -121,7 +124,7 @@ Refer to [Architecture.md](./Architecture.md) for the architecture overview and
 | `Source/prepublishOnly.sh`                              | Compiles `Configuration/Source` with [Rest][Rest] ⛱️'s `Compile` verb                                                                             |
 | `Source/RestBinary.source`                              | Resolves the [Rest][Rest] ⛱️ executable for the Element scripts                                                                                   |
 | `TypeScript/`                                           | Workers crypto and access helpers                                                                                                                 |
-| `Test/`                                                 | Rust test targets: Assembly, Boundary, IPCVocabulary, Surface, TransportManifest                                                                  |
+| `Test/`                                                 | Rust test targets: Assembly, Boundary, IPCVocabulary, Surface, TransportManifest, TypeSystem (`Test/TypeSystem/**` Container/Carrier behavior contracts) |
 | `tests/`                                                | Vitest tests: AsyncAbort, Container, EffectSmol, Uint8ArrayFromObject                                                                             |
 
 ---

@@ -12,7 +12,7 @@
 //!   probabilistic.
 
 /// Default correlation ID generator using UUID v4.
-pub struct Struct;
+pub struct CorrelationUUIDRow;
 
 mod ImplTrait;
 

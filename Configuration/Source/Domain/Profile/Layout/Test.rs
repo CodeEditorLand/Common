@@ -1,161 +1,113 @@
-//! # Common::Profile::Layout::Test: typed path-layout table, constants and projection
-//!
-//! ## Contract
-//!
-//! - `ValidateReturnsOk`: the one table has exactly one clean row per entry and
-//!   every row's base matches its category.
-//! - `StorageConstantsPreserveValues`: the pre-existing storage and file
-//!   constants keep their exact relative paths.
-//! - `BuildAndManifestConstantsDeriveFromRows`: every build, manifest, runtime
-//!   and test-output constant equals its table row.
-//! - `HomeDataDirectoryUsesProductIdentity`: the home data directory leaf is
-//!   the generated product identity's data folder name.
-//! - `ProfileOutputDirectoryFormatsTargetProfile`: the build-plan helper yields
-//!   `Target/<profile>`.
-//! - `TableProjectionsPreserveOrder`: the startup directory, seed-file and
-//!   resource tables keep their exact rows in order.
-//! - `RenderedTypeScriptMatchesCheckedIn`: `Project::Fn()` is byte-identical to
-//!   the checked-in Common projection.
-//! - `MUST` fail on any drift; no silent skip.
+//! Behavior tests for the path-layout table: row integrity, derived constants
+//! and identity projection. No literal table snapshots or generated-artifact
+//! drift tests: Maintain Codegen renders `PathLayout.ts` from this owner and
+//! the generated-output freshness gate enforces it.
 
-/// The one table validates cleanly.
+/// The one table validates cleanly: one clean row per entry and matching bases.
 #[test]
 fn ValidateReturnsOk() {
 	super::Validate::Fn().expect("path layout validates");
 }
 
-/// The pre-existing storage and file constants keep their exact relative paths.
+/// Every entry has exactly one row with a clean relative fragment and a base
+/// consistent with its category (L1, L5, L7).
 #[test]
-fn StorageConstantsPreserveValues() {
-	assert_eq!(super::Storage::UserDir::Const, "User");
-
-	assert_eq!(super::Storage::GlobalStorageDir::Const, "User/globalStorage");
-
-	assert_eq!(
-		super::Storage::GlobalStorageFile::Const,
-		"User/globalStorage.json"
-	);
-
-	assert_eq!(
-		super::Storage::WorkspaceStorageDir::Const,
-		"User/workspaceStorage"
-	);
-
-	assert_eq!(super::Storage::WorkspaceStorageFile::Const, "storage.json");
-
-	assert_eq!(super::Storage::ProfilesDir::Const, "User/profiles");
-
-	assert_eq!(
-		super::Storage::InstallMarkerFile::Const,
-		"User/globalStorage/storage.json"
-	);
-
-	assert_eq!(super::Storage::GlobalStorageLeaf::Const, "globalStorage");
-
-	assert_eq!(super::Storage::WorkspaceStorageLeaf::Const, "workspaceStorage");
-
-	assert_eq!(
-		super::File::GlobalStateFile::Const,
-		"User/globalStorage/global.json"
-	);
-
-	assert_eq!(super::File::SettingsFile::Const, "User/settings.json");
-
-	assert_eq!(super::File::KeybindingsFile::Const, "keybindings.json");
-}
-
-/// Every named path constant equals its table row.
-#[test]
-fn BuildAndManifestConstantsDeriveFromRows() {
+fn EveryEntryHasOneCleanRow() {
 	for Each in super::Entry::All {
+		let Relative = super::Resolve::Relative(*Each);
+
+		assert!(!Relative.is_empty(), "{} has a row", Each.Key());
+
+		assert!(!Relative.starts_with('/'), "{} is relative", Each.Key());
+
+		assert!(!Relative.ends_with('/'), "{} has no trailing slash", Each.Key());
+
+		assert!(!Relative.contains('\\'), "{} uses forward slashes", Each.Key());
+
 		assert!(
-			!super::Resolve::Relative(*Each).is_empty(),
-			"{} has a row",
+			Relative.split('/').all(|Segment| !Segment.is_empty() && Segment != "." && Segment != ".."),
+			"{} has clean segments",
 			Each.Key()
 		);
 	}
 
-	assert_eq!(super::Build::TargetDirectory::Const, "Target");
+	let mut Seen = bbtree::unsync::BBTreeSet::new();
 
-	assert_eq!(super::Build::StoreFile::Const, "Target/Knowledge.redb");
+	for Each in super::Entry::All {
+		assert!(Seen.insert(*Each as u8), "duplicate entry row");
+	}
 
-	assert_eq!(
-		super::Build::GeneratedDirectory::Const,
-		".config/land/generated"
-	);
+	for Row in super::Table::Rows::All {
+		match Row.Category {
+			super::Row::Category::Build
+			| super::Row::Category::Manifest
+			| super::Row::Category::TestOutput => {
+				assert_eq!(Row.Base as u8, super::Row::Base::Repository as u8);
+			},
 
-	assert_eq!(
-		super::Build::GeneratedProfilesDirectory::Const,
-		".config/land/generated/profiles"
-	);
+			super::Row::Category::Runtime => {
+				assert_eq!(Row.Base as u8, super::Row::Base::AppData as u8);
+			},
 
-	assert_eq!(
-		super::Build::GeneratedProfileDescriptorsFile::Const,
-		".config/land/generated/Profile_Descriptors.rs"
-	);
+			super::Row::Category::Storage => {
+				assert!(
+					matches!(
+						Row.Base,
+						super::Row::Base::AppData
+							| super::Row::Base::User
+							| super::Row::Base::WorkspaceStorage
+							| super::Row::Base::Home
+					),
+					"{} storage base",
+					Row.Entry.Key()
+				);
+			},
+		}
+	}
+}
 
-	assert_eq!(
-		super::Build::GeneratedPairingsFile::Const,
-		".config/land/generated/pairings.toml"
-	);
+/// Every named constant is derived from its row through `Resolve::Relative`,
+/// never from a second literal.
+#[test]
+fn NamedConstantsDeriveFromRows() {
+	let Cases = [
+		(super::Storage::UserDir::Const, super::Entry::UserDirectory),
+		(super::Storage::GlobalStorageDir::Const, super::Entry::GlobalStorageDirectory),
+		(super::Storage::GlobalStorageFile::Const, super::Entry::GlobalStorageFile),
+		(super::Storage::WorkspaceStorageDir::Const, super::Entry::WorkspaceStorageDirectory),
+		(super::Storage::WorkspaceStorageFile::Const, super::Entry::WorkspaceStorageFile),
+		(super::Storage::ProfilesDir::Const, super::Entry::ProfilesDirectory),
+		(super::Storage::InstallMarkerFile::Const, super::Entry::InstallMarkerFile),
+		(super::Storage::GlobalStorageLeaf::Const, super::Entry::GlobalStorageLeaf),
+		(super::Storage::WorkspaceStorageLeaf::Const, super::Entry::WorkspaceStorageLeaf),
+		(super::File::GlobalStateFile::Const, super::Entry::GlobalStateFile),
+		(super::File::SettingsFile::Const, super::Entry::SettingsFile),
+		(super::File::KeybindingsFile::Const, super::Entry::KeybindingsFile),
+		(super::Build::TargetDirectory::Const, super::Entry::TargetDirectory),
+		(super::Build::StoreFile::Const, super::Entry::StoreFile),
+		(super::Build::GeneratedDirectory::Const, super::Entry::GeneratedDirectory),
+		(super::Build::GeneratedProfilesDirectory::Const, super::Entry::GeneratedProfilesDirectory),
+		(super::Build::GeneratedProfileDescriptorsFile::Const, super::Entry::GeneratedProfileDescriptorsFile),
+		(super::Build::GeneratedPairingsFile::Const, super::Entry::GeneratedPairingsFile),
+		(super::Build::GeneratedAliasesFile::Const, super::Entry::GeneratedAliasesFile),
+		(super::Build::GeneratedKnowledgeDCEDirectory::Const, super::Entry::GeneratedKnowledgeDCEDirectory),
+		(super::Build::GeneratedOwnershipFile::Const, super::Entry::GeneratedOwnershipFile),
+		(super::Build::GeneratedContributionGraphCertificate::Const, super::Entry::GeneratedContributionGraphCertificate),
+		(super::Build::GeneratedPlatformFreezeCertificate::Const, super::Entry::GeneratedPlatformFreezeCertificate),
+		(super::Build::BuiltinExtensionCacheDirectory::Const, super::Entry::BuiltinExtensionCacheDirectory),
+		(super::Manifest::ProductManifest::Const, super::Entry::ProductManifest),
+		(super::Manifest::TauriConfiguration::Const, super::Entry::TauriConfiguration),
+		(super::Manifest::CargoManifest::Const, super::Entry::CargoManifest),
+		(super::Manifest::PackageManifest::Const, super::Entry::PackageManifest),
+		(super::Runtime::LogsDirectory::Const, super::Entry::LogsDirectory),
+		(super::TestOutput::TargetTempDirectory::Const, super::Entry::TargetTempDirectory),
+		(super::TestOutput::TestBuildCertificateFile::Const, super::Entry::TestBuildCertificateFile),
+		(super::TestOutput::VerifyManifestFile::Const, super::Entry::VerifyManifestFile),
+	];
 
-	assert_eq!(
-		super::Build::GeneratedAliasesFile::Const,
-		".config/land/generated/aliases.toml"
-	);
-
-	assert_eq!(
-		super::Build::GeneratedKnowledgeDCEDirectory::Const,
-		".config/land/generated/knowledge-dce"
-	);
-
-	assert_eq!(
-		super::Build::GeneratedOwnershipFile::Const,
-		".config/land/generated/ownership/Ownership.toml"
-	);
-
-	assert_eq!(
-		super::Build::GeneratedContributionGraphCertificate::Const,
-		".config/land/generated/contribution-graph/Certificate.json"
-	);
-
-	assert_eq!(
-		super::Build::GeneratedPlatformFreezeCertificate::Const,
-		".config/land/generated/platform-freeze/Certificate.json"
-	);
-
-	assert_eq!(
-		super::Build::BuiltinExtensionCacheDirectory::Const,
-		"Target/Cache/BuiltinExtension"
-	);
-
-	assert_eq!(
-		super::Manifest::ProductManifest::Const,
-		"Element/Sky/Public/product.json"
-	);
-
-	assert_eq!(
-		super::Manifest::TauriConfiguration::Const,
-		"Element/Mountain/tauri.conf.json"
-	);
-
-	assert_eq!(super::Manifest::CargoManifest::Const, "Cargo.toml");
-
-	assert_eq!(super::Manifest::PackageManifest::Const, "package.json");
-
-	assert_eq!(super::Runtime::LogsDirectory::Const, "logs");
-
-	assert_eq!(super::TestOutput::TargetTempDirectory::Const, "Target/tmp");
-
-	assert_eq!(
-		super::TestOutput::TestBuildCertificateFile::Const,
-		"Target/land-test/TestBuildContract.certificate.json"
-	);
-
-	assert_eq!(
-		super::TestOutput::VerifyManifestFile::Const,
-		"Target/Verify/Manifest.json"
-	);
+	for (Constant, Entry) in Cases {
+		assert_eq!(Constant, super::Resolve::Relative(Entry), "{}", Entry.Key());
+	}
 }
 
 /// The home data directory leaf is the generated product identity's data
@@ -163,82 +115,84 @@ fn BuildAndManifestConstantsDeriveFromRows() {
 #[test]
 fn HomeDataDirectoryUsesProductIdentity() {
 	assert_eq!(
-		super::Home::DataDirectory::Const,
+		super::Product::DataFolderName::Const,
 		crate::Generated::ProductIdentity::ProductDataFolderName
 	);
 
+	assert_eq!(super::Home::DataDirectory::Const, super::Product::DataFolderName::Const);
+
 	assert_eq!(
 		super::Resolve::BaseOf(super::Entry::HomeDataDirectory) as u8,
-		super::Base::Home as u8
+		super::Row::Base::Home as u8
 	);
 }
 
-/// The build-plan helper yields `Target/<profile>`.
+/// The build-plan helper yields `<target>/<profile>` from the table row.
 #[test]
 fn ProfileOutputDirectoryFormatsTargetProfile() {
-	assert_eq!(super::Build::ProfileOutputDirectory("debug"), "Target/debug");
+	let Target = super::Build::TargetDirectory::Const;
 
-	assert_eq!(
-		super::Build::ProfileOutputDirectory("release"),
-		"Target/release"
-	);
+	for Profile in ["debug", "release"] {
+		let Out = super::Build::ProfileOutputDirectory(Profile);
+
+		assert!(Out.starts_with(Target), "{Out}");
+
+		assert!(Out.ends_with(&format!("/{Profile}")), "{Out}");
+	}
 }
 
-/// The startup directory, seed-file and resource tables keep their exact rows
-/// in order.
+/// Startup directory, seed-file and resource projections are derived from the
+/// one table: unique, resolvable and seeded with valid JSON containers.
 #[test]
-fn TableProjectionsPreserveOrder() {
-	assert_eq!(
-		super::Table::Dirs::Const,
-		&[
-			"User",
-			"User/globalStorage",
-			"User/workspaceStorage",
-			"User/workspaceStorage/vscode-chat-images",
-			"User/extensions",
-			"User/profiles/__default__profile__",
-			"User/snippets",
-			"User/prompts",
-			"User/caches",
-			"CachedConfigurations/defaults/__default__profile__-configurationDefaultsOverrides",
-		]
-	);
+fn TableProjectionsCoverRowsWithoutDuplicates() {
+	let mut Dirs = bbtree::unsync::BBTreeSet::new();
 
-	assert_eq!(
-		super::Table::Files::Const,
-		&[
-			("User/settings.json", "{}"),
-			("User/keybindings.json", "[]"),
-			("User/tasks.json", "{}"),
-			("User/extensions.json", "[]"),
-			("User/mcp.json", "{}"),
-		]
-	);
+	for Dir in super::Table::Dirs::Const {
+		assert!(Dirs.insert(*Dir), "duplicate startup directory {Dir}");
 
-	assert_eq!(
-		super::Table::Resources::Const,
-		&[
-			("agentPluginsHome", "User/agent-plugins"),
-			("cacheHome", "User/profiles/.cache/__default__profile__"),
-			("extensionsResource", "User/extensions.json"),
-			("globalStorageHome", "User/globalStorage"),
-			("keybindingsResource", "User/keybindings.json"),
-			("languageModelsResource", "User/chatLanguageModels.json"),
-			("mcpResource", "User/mcp.json"),
-			("promptsHome", "User/prompts"),
-			("settingsResource", "User/settings.json"),
-			("snippetsHome", "User/snippets"),
-			("tasksResource", "User/tasks.json"),
-		]
-	);
-}
+		assert!(
+			super::Entry::All
+				.iter()
+				.any(|Entry| super::Resolve::Relative(*Entry) == *Dir),
+			"{Dir} is not a table row"
+		);
+	}
 
-/// The rendered TypeScript projection matches the one checked-in Common
-/// projection.
-#[test]
-fn RenderedTypeScriptMatchesCheckedIn() {
-	assert_eq!(
-		super::Project::Fn(),
-		include_str!("../../../../../TypeScript/Generated/PathLayout.ts")
-	);
+	let mut Files = bbtree::unsync::BBTreeSet::new();
+
+	for (Path, Seed) in super::Table::Files::Const {
+		assert!(Files.insert(*Path), "duplicate seed file {Path}");
+
+		assert!(
+			serde_json::from_str::<serde_json::Value>(Seed).is_ok(),
+			"{Path} seed is valid JSON"
+		);
+
+		assert!(
+			super::Entry::All
+				.iter()
+				.any(|Entry| super::Resolve::Relative(*Entry) == *Path),
+			"{Path} is not a table row"
+		);
+	}
+
+	let mut Keys = bbtree::unsync::BBTreeSet::new();
+
+	let mut Resource_Paths = bbtree::unsync::BBTreeSet::new();
+
+	for (Key, Path) in super::Table::Resources::Const {
+		assert!(Keys.insert(*Key), "duplicate resource key {Key}");
+
+		assert!(
+			Resource_Paths.insert(*Path),
+			"duplicate resource path {Path}"
+		);
+
+		assert!(
+			super::Entry::All
+				.iter()
+				.any(|Entry| super::Resolve::Relative(*Entry) == *Path),
+			"{Path} is not a table row"
+		);
+	}
 }

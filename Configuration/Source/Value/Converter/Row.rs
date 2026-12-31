@@ -16,7 +16,7 @@
 
 /// One value-type converter family.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub struct Struct {
+pub struct ConverterRowRow {
 	/// The family name and generated function prefix.
 	pub Family:&'static str,
 
@@ -39,7 +39,7 @@ pub struct Struct {
 	pub Rust:bool,
 
 	/// The converted fields.
-	pub Fields:&'static [Field::Struct],
+	pub Fields:&'static [Field::ConverterFieldRow],
 
 	/// DTO fields the upstream value does not carry: the DTO field name, its
 	/// wire key and the Rust default expression.

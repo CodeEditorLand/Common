@@ -3,7 +3,7 @@
 /// One item that can be shared.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct ShareShareableItem {
 	/// The URI of the resource to share.
 	#[serde(rename = "resourceUri", alias = "resourceURI")]
 	pub ResourceURI:String,

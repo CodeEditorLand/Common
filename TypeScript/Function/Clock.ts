@@ -13,6 +13,7 @@
  * - `Retry(Clock, Operation, Options)` runs up to `Attempts` calls, waits `DelayMs` between failures through `Sleep(Clock, ...)` and resolves `{ Kind: "Completed", Value, Attempts }`, `{ Kind: "Failed", Error, Attempts }` or `{ Kind: "Cancelled", Attempts }`.
  * - `CreateDebounce(Clock, Callback, DelayMs)` returns a trailing-edge debounce: every `Trigger(...Arguments)` replaces the pending arguments and restarts the single timer; `Flush()` invokes the callback immediately with the latest arguments if pending; `Cancel()` drops pending work without invoking; `Dispose()` cancels and refuses later triggers.
  * - `FormatUTCMillis`, `FormatLocalMillis(Millis, OffsetMinutes)`, `FormatOffset`, `LocalOffsetMinutes` and `FormatSystemLocalMillis` render canonical RFC 3339 timestamps for UTC, an explicit fixed UTC offset or the host's current offset.
+ * - Mechanism classification: `Clock`, `ManualClock`, `Timer`, `SleepOutcome`, `TimeoutOutcome`, `RetryOptions`, `RetryOutcome` and `Debounce` are shared operational mechanisms around Containers (Hosted-owned runtime state); outcomes are tagged value atoms, not Entity rows.
  *
  * ## Limits
  *

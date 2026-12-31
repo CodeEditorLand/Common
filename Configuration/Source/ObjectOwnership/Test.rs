@@ -1,4 +1,4 @@
-use super::{Dom, Family, Find, IDShape, Render, Table, Validate};
+use super::{Dom, Family, Find, IDShape, Table, Validate};
 
 #[test]
 fn Provider_Registration_Families_Use_Ownership_Slugs() {
@@ -14,13 +14,13 @@ fn Provider_Registration_Families_Use_Ownership_Slugs() {
 fn Authored_Table_Validates_And_Covers_Every_Family() {
 	Validate::Table(Table::Rows).expect("authored table validates");
 
-	for Family in Family::Enum::ALL {
+	for Family in Family::ObjectOwnershipFamilyEnumType::ALL {
 		assert!(Find::Fn(*Family).is_some(), "missing row for {Family}");
 	}
 
 	assert_eq!(
 		Find::By_Slug("scm-provider").map(|Row| Row.Family),
-		Some(Family::Enum::SCMProvider)
+		Some(Family::ObjectOwnershipFamilyEnumType::SCMProvider)
 	);
 
 	assert!(Find::By_Slug("no-such-family").is_none());
@@ -30,11 +30,9 @@ fn Authored_Table_Validates_And_Covers_Every_Family() {
 fn Dom_Handles_Round_Trip_For_Every_Row() {
 	for Row in Table::Rows {
 		let ID = match Row.ID_Shape {
-			IDShape::Enum::NumericHandle => "42",
+			IDShape::ObjectOwnershipIDShapeEnum::NumericHandle => "42",
 
-			IDShape::Enum::StableIdentifier | IDShape::Enum::Mixed => {
-				"object-42"
-			},
+			IDShape::ObjectOwnershipIDShapeEnum::StableIdentifier | IDShape::ObjectOwnershipIDShapeEnum::Mixed => "object-42",
 		};
 
 		assert!(
@@ -71,6 +69,8 @@ fn Dom_Handles_Round_Trip_For_Every_Row() {
 	assert_eq!(Dom::Parse_Dom_ID(Numeric, "status.foo"), None);
 }
 
+/// Duplicate prefixes and a missing family row are refused by the validator
+/// (L2, L5, L7).
 #[test]
 fn Duplicate_Prefix_And_Missing_Family_Are_Refused() {
 	let mut Duplicated = Table::Rows.to_vec();
@@ -81,3 +81,17 @@ fn Duplicate_Prefix_And_Missing_Family_Are_Refused() {
 
 	let Truncated = &Table::Rows[..Table::Rows.len() - 1];
 
+	assert!(
+		Validate::Table(Truncated).is_err(),
+		"a missing family row must be refused"
+	);
+
+	let mut Duplicated_Family = Table::Rows.to_vec();
+
+	Duplicated_Family[1].Family = Duplicated_Family[0].Family;
+
+	assert!(
+		Validate::Table(&Duplicated_Family).is_err(),
+		"a duplicate family row must be refused"
+	);
+}

@@ -1,15 +1,15 @@
 //! # Transport::Response::Success: Struct method
 
-impl Struct {
+impl MessageResponseRow {
 	/// Creates a new successful response with the given correlation ID and
 	/// payload.
-	pub fn Success(CorrelationID:Correlation::Type, Payload:Vec<u8>) -> Self {
+	pub fn Success(CorrelationID:Correlation::TimeCorrelationType, Payload:Vec<u8>) -> Self {
 		Self {
 			CorrelationID,
 
 			Error:None,
 
-			GeneratedAt:Timestamp::System::Struct::Now(),
+			GeneratedAt:Timestamp::System::TimestampSystem::Now(),
 
 			Metadata:BBTreeMap::new(),
 
@@ -27,6 +27,6 @@ use crate::Transport::{
 	Correlation,
 	Strategy,
 	Timestamp,
-	Timestamp::Generator::Trait as _,
+	Timestamp::Generator::TimestampGeneratorTrait as _,
 };
-use super::super::{Error, Struct};
+use super::super::{Error, MessageResponseRow};

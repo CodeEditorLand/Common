@@ -3,7 +3,7 @@
 /// One step of `workspace.applyEditSequence`.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct FolderWorkspaceEditUndoStep {
 	/// The edit applied by this step.
 	pub Edit:Value,
 

@@ -3,7 +3,7 @@
 /// One chat session.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct SessionChatSession {
 	/// The session's identifier.
 	#[serde(rename = "id", alias = "iD")]
 	pub ID:String,
@@ -12,7 +12,7 @@ pub struct Struct {
 	pub Title:String,
 
 	/// The session's status.
-	pub Status:Option<super::ChatSessionStatus::Enum>,
+	pub Status:Option<super::ChatSessionStatus::SessionChatSessionStatus>,
 }
 
 use serde::{Deserialize, Serialize};

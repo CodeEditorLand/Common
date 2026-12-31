@@ -5,11 +5,13 @@
 fn Fn() {
 	let Original = BaseEntry();
 
-	let Text = serde_json::to_string(&Original).expect("serialize");
+	assert_eq!(Original.NoticeID, Original.Body.ID);
 
-	let Parsed:Entry = serde_json::from_str(&Text).expect("deserialize");
+	let Text = serde_json::to_string(&Original.Body).expect("serialize");
 
-	assert_eq!(Original, Parsed);
+	let Parsed:EntryBody = serde_json::from_str(&Text).expect("deserialize");
+
+	assert_eq!(Original.Body, Parsed);
 
 	let Value:serde_json::Value =
 		serde_json::from_str(&Text).expect("json value");
@@ -45,6 +47,7 @@ use Common::{
 				Direction,
 				EffectClaimRef,
 				Entry,
+				EntryBody,
 				HandlerRef,
 				Kind,
 				Plane,

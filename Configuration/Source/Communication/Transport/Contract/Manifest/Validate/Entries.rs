@@ -7,8 +7,15 @@ pub fn Fn(Entries:&[Entry]) -> Result<(), String> {
 	for Entry in Entries {
 		Entry.Validate()?;
 
-		if !Seen.insert(Entry.ID.as_str()) {
-			return Err(format!("duplicate entry id: {}", Entry.ID));
+		if Entry.NoticeID != Entry.Body.ID {
+			return Err(format!(
+				"entry {}: NoticeID differs from Body.ID {}",
+				Entry.NoticeID, Entry.Body.ID
+			));
+		}
+
+		if !Seen.insert(Entry.NoticeID.as_str()) {
+			return Err(format!("duplicate entry id: {}", Entry.NoticeID));
 		}
 	}
 

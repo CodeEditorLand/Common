@@ -19,7 +19,7 @@ pub const Const:&str = "Land.EnvironmentDescriptor/1";
 /// One typed host environment descriptor.
 #[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct EnvironmentDescriptorSchema {
 	/// Schema identifier (`Const`).
 	pub schema:String,
 

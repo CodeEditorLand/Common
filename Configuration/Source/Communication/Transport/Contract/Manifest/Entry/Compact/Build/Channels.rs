@@ -2,7 +2,7 @@
 
 /// Build one owned manifest channel per packed column row, in declaration
 /// order.
-pub fn Fn(Columns:&super::super::Columns::Channel::Struct) -> Vec<Channel> {
+pub fn Fn(Columns:&super::super::Columns::Channel::ColumnsChannelRow) -> Vec<ChannelRow> {
 	let Strings = Columns.Strings;
 
 	let Count = Columns.ID.len();
@@ -28,8 +28,10 @@ pub fn Fn(Columns:&super::super::Columns::Channel::Struct) -> Vec<Channel> {
 					)
 				});
 
-			Channel {
-				ID:ChannelID::New(Text(Strings, Columns.ID, Index)),
+			let ID = ChannelID::New(Text(Strings, Columns.ID, Index));
+
+			Build_Channel_Row(ID.AsStr().to_string(), ChannelBody {
+				ID,
 
 				Wire:Columns.Wire[Index],
 
@@ -50,7 +52,7 @@ pub fn Fn(Columns:&super::super::Columns::Channel::Struct) -> Vec<Channel> {
 				Backpressure:Backpressure::None(),
 
 				Reconnect:Reconnect::None(),
-			}
+			})
 		})
 		.collect()
 }
@@ -99,9 +101,11 @@ fn Names(
 
 use crate::Transport::Manifest::Entry::{
 	Backpressure,
+	Build_Channel_Row,
 	Cancellation,
-	Channel,
+	ChannelBody,
 	ChannelID,
+	ChannelRow,
 	HandlerRef,
 	ProxyRef,
 	Reconnect,

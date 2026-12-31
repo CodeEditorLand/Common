@@ -31,7 +31,7 @@ mod Parse;
 
 /// A parsed collector endpoint.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Struct {
+pub struct EmitOTLPSpanEndpoint {
 	/// `host:port`.
 	pub HostPort:String,
 
@@ -39,7 +39,7 @@ pub struct Struct {
 	pub Path:String,
 
 	/// The scheme the endpoint may speak.
-	pub Scheme:Scheme::Enum,
+	pub Scheme:Scheme::EndpointSchemeEnum,
 }
 
 /// Proves the splitter keeps the host and path, defaults the path to

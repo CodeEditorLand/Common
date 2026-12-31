@@ -19,6 +19,8 @@
  * - Does not normalize `Date`/`Map`/`Set`; JSON semantics apply.
  * - This is the canonical encoder; Cocoon's `ExtHostCallbackAcceptValueRoute`
  *   consumes it for `ExtHostStorage.$acceptValue` state text.
+ * - Atom classification: the encoded state text is a wire atom (string or
+ *   `undefined`); no Container row is allocated at this boundary.
  */
 
 /** Encodes one storage value as JSON state text (`undefined` when not storable). */

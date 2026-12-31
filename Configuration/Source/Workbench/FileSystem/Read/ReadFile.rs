@@ -21,8 +21,8 @@
 /// `Reader::Trait::ReadFile` fails.
 pub fn Fn(
 	Path:PathBuf,
-) -> Action::Struct<Arc<dyn Reader::Trait>, Common::Enum, Vec<u8>> {
-	Action::Struct::New(Arc::new(move |Reader:Arc<dyn Reader::Trait>| {
+) -> Action::EffectActionRow<Arc<dyn Reader::ContractReader>, Common::ErrorCommon, Vec<u8>> {
+	Action::EffectActionRow::New(Arc::new(move |Reader:Arc<dyn Reader::ContractReader>| {
 		let PathClone = Path.clone();
 
 		Box::pin(async move { Reader.ReadFile(&PathClone).await })

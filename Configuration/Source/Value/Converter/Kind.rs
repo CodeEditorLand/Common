@@ -16,7 +16,7 @@
 
 /// The DTO value kind of one converted field.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum Enum {
+pub enum ConverterKindEnum {
 	/// An unsigned integer (`u32`).
 	Number,
 
@@ -54,22 +54,22 @@ pub enum Enum {
 	Url,
 }
 
-impl Enum {
+impl ConverterKindEnum {
 	/// Whether the DTO field is an `Option`.
 	pub fn Is_Optional(&self) -> bool {
 		matches!(
 			self,
-			Enum::OptionalText
-				| Enum::OptionalBoolean
-				| Enum::OptionalNumber
-				| Enum::OptionalOpaque
-				| Enum::OptionalRecord
-				| Enum::OptionalNumberList
+			ConverterKindEnum::OptionalText
+				| ConverterKindEnum::OptionalBoolean
+				| ConverterKindEnum::OptionalNumber
+				| ConverterKindEnum::OptionalOpaque
+				| ConverterKindEnum::OptionalRecord
+				| ConverterKindEnum::OptionalNumberList
 		)
 	}
 
 	/// Whether a coordinate or severity transform is allowed on this kind.
 	pub fn Is_Numeric(&self) -> bool {
-		matches!(self, Enum::Number | Enum::OptionalNumber)
+		matches!(self, ConverterKindEnum::Number | ConverterKindEnum::OptionalNumber)
 	}
 }

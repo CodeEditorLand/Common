@@ -21,8 +21,8 @@
 /// An `Action::Struct` that resolves with an `Option<String>` containing the
 /// workspace name.
 pub fn Fn()
--> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, Option<String>> {
-	Action::Struct::New(Arc::new(move |Capability:Arc<dyn Provider::Trait>| {
+-> Action::EffectActionRow<Arc<dyn Provider::WorkspaceProviderTrait>, Common::ErrorCommon, Option<String>> {
+	Action::EffectActionRow::New(Arc::new(move |Capability:Arc<dyn Provider::WorkspaceProviderTrait>| {
 		Box::pin(async move { Capability.GetWorkSpaceName().await })
 	}))
 }

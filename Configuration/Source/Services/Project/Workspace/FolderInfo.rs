@@ -32,12 +32,12 @@
 /// open workspace folder.
 pub fn Fn(
 	URIToMatch:Url,
-) -> Action::Struct<
-	Arc<dyn Provider::Trait>,
-	Common::Enum,
+) -> Action::EffectActionRow<
+	Arc<dyn Provider::WorkspaceProviderTrait>,
+	Common::ErrorCommon,
 	Option<(Url, String, usize)>,
 > {
-	Action::Struct::New(Arc::new(move |Capability:Arc<dyn Provider::Trait>| {
+	Action::EffectActionRow::New(Arc::new(move |Capability:Arc<dyn Provider::WorkspaceProviderTrait>| {
 		let URIClone = URIToMatch.clone();
 
 		Box::pin(

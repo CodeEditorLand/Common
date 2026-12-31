@@ -1,11 +1,11 @@
 //! # Transport::Strategy::Metrics::SetCircuitBreakerState: Struct method
 
-impl Struct {
+impl StrategyMetricsRow {
 	/// Updates the circuit breaker state.
-	pub fn SetCircuitBreakerState(&mut self, State:Breaker::Enum) {
+	pub fn SetCircuitBreakerState(&mut self, State:Breaker::StrategyBreaker) {
 		self.CircuitBreakerState = State;
 	}
 }
 
 use crate::Transport::Strategy::Breaker;
-use super::super::Struct;
+use super::super::StrategyMetricsRow;

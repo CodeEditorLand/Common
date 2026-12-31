@@ -1,12 +1,12 @@
 //! # Transport::Request::New: Struct method
 
-impl Struct {
+impl MessageRequestRow {
 	/// Creates a new request with the given method.
 	pub fn New(Method:impl Into<String>) -> Self {
 		Self {
-			CorrelationID:Some(Correlation::UUID::Struct::Generate()),
+			CorrelationID:Some(Correlation::UUID::CorrelationUUIDRow::Generate()),
 
-			CreatedAt:Timestamp::System::Struct::Now(),
+			CreatedAt:Timestamp::System::TimestampSystem::Now(),
 
 			Metadata:BBTreeMap::new(),
 
@@ -24,9 +24,9 @@ use serde::{Deserialize, Serialize};
 
 use crate::Transport::{
 	Correlation,
-	Correlation::Generator::Trait as _,
+	Correlation::Generator::CorrelationGenerator as _,
 	Timestamp,
-	Timestamp::Generator::Trait as _,
+	Timestamp::Generator::TimestampGeneratorTrait as _,
 	Type,
 };
-use super::super::Struct;
+use super::super::MessageRequestRow;

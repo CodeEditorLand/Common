@@ -3,9 +3,9 @@
 /// The files a rename event applies to.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct FileEventFileRenameEvent {
 	/// The old/new URI pairs that are being or were renamed.
-	pub Files:Vec<super::FileRenamePair::Struct>,
+	pub Files:Vec<super::FileRenamePair::FileEventFileRenamePair>,
 }
 
 use serde::{Deserialize, Serialize};

@@ -3,7 +3,7 @@
 /// The workbench window state.
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct StateWindowState {
 	/// Whether the window is focused.
 	pub Focused:bool,
 

@@ -2,7 +2,7 @@
 
 /// A channel identifier: the channel name a `Channel` row is keyed by.
 #[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
-pub struct Struct(pub String);
+pub struct ReferenceChannelID(pub String);
 
 /// A channel id with the given name.
 mod New;

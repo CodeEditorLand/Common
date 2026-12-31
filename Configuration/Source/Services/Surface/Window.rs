@@ -62,16 +62,16 @@ pub mod DTO;
 /// visible editors, tabs and tab groups, window state, colour theme and
 /// terminals.
 #[async_trait]
-pub trait Trait: Environment::Trait + Send + Sync {
+pub trait SurfaceWindow: Environment::RuntimeEnvironment + Send + Sync {
 	/// Returns the active text editor, or `None` when no editor is active.
 	async fn GetActiveTextEditor(
 		&self,
-	) -> Result<Option<DTO::Editor::TextEditor::Struct>, Common::Enum>;
+	) -> Result<Option<DTO::Editor::TextEditor::EditorTextEditor>, Common::ErrorCommon>;
 
 	/// Returns every visible text editor.
 	async fn GetVisibleTextEditors(
 		&self,
-	) -> Result<Vec<DTO::Editor::TextEditor::Struct>, Common::Enum>;
+	) -> Result<Vec<DTO::Editor::TextEditor::EditorTextEditor>, Common::ErrorCommon>;
 
 	/// Shows the text document at `DocumentURI` and returns the resulting
 	/// editor description.
@@ -81,41 +81,41 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		DocumentURI:Url,
 
 		Options:Value,
-	) -> Result<DTO::Editor::TextEditor::Struct, Common::Enum>;
+	) -> Result<DTO::Editor::TextEditor::EditorTextEditor, Common::ErrorCommon>;
 
 	/// Returns the active tab, or `None` when no tab is active.
 	async fn GetActiveTab(
 		&self,
-	) -> Result<Option<DTO::Tab::Tab::Struct>, Common::Enum>;
+	) -> Result<Option<DTO::Tab::Tab::TabTab>, Common::ErrorCommon>;
 
 	/// Returns every tab and tab group as a `DTO::Tab::TabGroups::Struct`
 	/// value.
 	async fn GetTabs(
 		&self,
-	) -> Result<DTO::Tab::TabGroups::Struct, Common::Enum>;
+	) -> Result<DTO::Tab::TabGroups::TabTabGroups, Common::ErrorCommon>;
 
 	/// Returns every tab group as a `DTO::Tab::TabGroups::Struct` value.
 	async fn GetTabGroups(
 		&self,
-	) -> Result<DTO::Tab::TabGroups::Struct, Common::Enum>;
+	) -> Result<DTO::Tab::TabGroups::TabTabGroups, Common::ErrorCommon>;
 
 	/// Returns the current window state as a `DTO::State::WindowState::Struct`
 	/// value.
 	async fn GetWindowState(
 		&self,
-	) -> Result<DTO::State::WindowState::Struct, Common::Enum>;
+	) -> Result<DTO::State::WindowState::StateWindowState, Common::ErrorCommon>;
 
 	/// Returns the active colour theme as a `DTO::State::ColorTheme::Struct`
 	/// value.
 	async fn GetActiveColorTheme(
 		&self,
-	) -> Result<DTO::State::ColorTheme::Struct, Common::Enum>;
+	) -> Result<DTO::State::ColorTheme::StateColorTheme, Common::ErrorCommon>;
 
 	/// Returns the active terminal, or `None` when no terminal is active.
-	async fn GetActiveTerminal(&self) -> Result<Option<Value>, Common::Enum>;
+	async fn GetActiveTerminal(&self) -> Result<Option<Value>, Common::ErrorCommon>;
 
 	/// Returns every open terminal.
-	async fn GetTerminals(&self) -> Result<Vec<Value>, Common::Enum>;
+	async fn GetTerminals(&self) -> Result<Vec<Value>, Common::ErrorCommon>;
 
 	/// Creates a live quick-pick controller session and returns its handle.
 	///
@@ -125,10 +125,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		Options:Option<Value>,
-	) -> Result<u32, Common::Enum> {
+	) -> Result<u32, Common::ErrorCommon> {
 		let _ = Options;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Window::CreateQuickPick".to_string(),
 		})
 	}
@@ -141,10 +141,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		Options:Option<Value>,
-	) -> Result<u32, Common::Enum> {
+	) -> Result<u32, Common::ErrorCommon> {
 		let _ = Options;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Window::CreateInputBox".to_string(),
 		})
 	}
@@ -159,10 +159,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		SessionID:u32,
 
 		Options:Value,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = (SessionID, Options);
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Window::UpdateQuickPick".to_string(),
 		})
 	}
@@ -177,10 +177,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		SessionID:u32,
 
 		Options:Value,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = (SessionID, Options);
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Window::UpdateInputBox".to_string(),
 		})
 	}
@@ -195,10 +195,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		SessionID:u32,
 
 		Items:Vec<Value>,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = (SessionID, Items);
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Window::SetQuickPickItems".to_string(),
 		})
 	}
@@ -213,10 +213,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		SessionID:u32,
 
 		ActiveItems:Vec<Value>,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = (SessionID, ActiveItems);
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Window::SetQuickPickActiveItems".to_string(),
 		})
 	}
@@ -234,10 +234,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		Message:Option<String>,
 
 		Severity:Option<u8>,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = (SessionID, Message, Severity);
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Window::SetQuickPickValidationMessage".to_string(),
 		})
 	}
@@ -255,10 +255,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		SessionID:u32,
 
 		Value:String,
-	) -> Result<Option<Value>, Common::Enum> {
+	) -> Result<Option<Value>, Common::ErrorCommon> {
 		let _ = (SessionID, Value);
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Window::ValidateInputBox".to_string(),
 		})
 	}
@@ -267,10 +267,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	///
 	/// Defaults to an honest `NotImplemented` refusal when the implementation
 	/// does not wire quick-input sessions.
-	async fn ShowQuickInput(&self, SessionID:u32) -> Result<(), Common::Enum> {
+	async fn ShowQuickInput(&self, SessionID:u32) -> Result<(), Common::ErrorCommon> {
 		let _ = SessionID;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Window::ShowQuickInput".to_string(),
 		})
 	}
@@ -279,10 +279,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	///
 	/// Defaults to an honest `NotImplemented` refusal when the implementation
 	/// does not wire quick-input sessions.
-	async fn HideQuickInput(&self, SessionID:u32) -> Result<(), Common::Enum> {
+	async fn HideQuickInput(&self, SessionID:u32) -> Result<(), Common::ErrorCommon> {
 		let _ = SessionID;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Window::HideQuickInput".to_string(),
 		})
 	}
@@ -295,10 +295,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		SessionID:u32,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = SessionID;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Window::DisposeQuickInput".to_string(),
 		})
 	}
@@ -309,7 +309,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		SessionID:u32,
-	) -> Result<Option<DTO::Session::QuickPickSession::Struct>, Common::Enum>
+	) -> Result<Option<DTO::Session::QuickPickSession::SessionQuickPickSession>, Common::ErrorCommon>
 	{
 		let _ = SessionID;
 
@@ -322,7 +322,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		SessionID:u32,
-	) -> Result<Option<DTO::Session::InputBoxSession::Struct>, Common::Enum>
+	) -> Result<Option<DTO::Session::InputBoxSession::SessionInputBoxSession>, Common::ErrorCommon>
 	{
 		let _ = SessionID;
 
@@ -332,14 +332,14 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	/// Returns the active browser tab, or `None` when none is active.
 	async fn GetActiveBrowserTab(
 		&self,
-	) -> Result<Option<DTO::Session::BrowserTab::Struct>, Common::Enum> {
+	) -> Result<Option<DTO::Session::BrowserTab::SessionBrowserTab>, Common::ErrorCommon> {
 		Ok(None)
 	}
 
 	/// Returns every open browser tab.
 	async fn GetBrowserTabs(
 		&self,
-	) -> Result<Vec<DTO::Session::BrowserTab::Struct>, Common::Enum> {
+	) -> Result<Vec<DTO::Session::BrowserTab::SessionBrowserTab>, Common::ErrorCommon> {
 		Ok(Vec::new())
 	}
 
@@ -355,10 +355,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		ViewColumn:Option<u32>,
 
 		Options:Option<Value>,
-	) -> Result<DTO::Session::BrowserTab::Struct, Common::Enum> {
+	) -> Result<DTO::Session::BrowserTab::SessionBrowserTab, Common::ErrorCommon> {
 		let _ = (URL, ViewColumn, Options);
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Window::OpenBrowserTab".to_string(),
 		})
 	}
@@ -371,10 +371,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		BrowserID:String,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = BrowserID;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Window::CloseBrowserTab".to_string(),
 		})
 	}
@@ -385,10 +385,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		ListenerHandle:u32,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Window::OnDidChangeActiveTextEditor".to_string(),
 		})
 	}
@@ -399,10 +399,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		ListenerHandle:u32,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Window::OnDidChangeVisibleTextEditors".to_string(),
 		})
 	}
@@ -413,10 +413,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		ListenerHandle:u32,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Window::OnDidChangeTextEditorSelection".to_string(),
 		})
 	}
@@ -427,10 +427,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		ListenerHandle:u32,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Window::OnDidChangeTextEditorVisibleRanges"
 				.to_string(),
 		})
@@ -442,10 +442,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		ListenerHandle:u32,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Window::OnDidChangeTextEditorOptions".to_string(),
 		})
 	}
@@ -456,10 +456,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		ListenerHandle:u32,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Window::OnDidChangeTextEditorViewColumn".to_string(),
 		})
 	}
@@ -469,10 +469,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		ListenerHandle:u32,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Window::OnDidChangeWindowState".to_string(),
 		})
 	}
@@ -483,10 +483,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		ListenerHandle:u32,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Window::OnDidChangeActiveColorTheme".to_string(),
 		})
 	}
@@ -496,10 +496,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		ListenerHandle:u32,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Window::OnDidChangeTabs".to_string(),
 		})
 	}
@@ -510,10 +510,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		ListenerHandle:u32,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Window::OnDidChangeTabGroups".to_string(),
 		})
 	}
@@ -523,10 +523,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		ListenerHandle:u32,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Window::OnDidChangeActiveTerminal".to_string(),
 		})
 	}
@@ -536,10 +536,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		ListenerHandle:u32,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Window::OnDidOpenTerminal".to_string(),
 		})
 	}
@@ -549,10 +549,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		ListenerHandle:u32,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Window::OnDidCloseTerminal".to_string(),
 		})
 	}
@@ -562,10 +562,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		ListenerHandle:u32,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Window::OnDidChangeTerminalState".to_string(),
 		})
 	}
@@ -573,7 +573,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	/// Returns the resource URI of the active chat panel session, or `None`.
 	async fn GetActiveChatPanelSessionResource(
 		&self,
-	) -> Result<Option<Url>, Common::Enum> {
+	) -> Result<Option<Url>, Common::ErrorCommon> {
 		Ok(None)
 	}
 
@@ -582,10 +582,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		ListenerHandle:u32,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Window::OnDidChangeActiveChatPanelSessionResource"
 				.to_string(),
 		})
@@ -595,7 +595,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	/// providers.
 	async fn GetLinkPresentationRules(
 		&self,
-	) -> Result<Vec<DTO::Link::LinkPresentationRule::Struct>, Common::Enum>
+	) -> Result<Vec<DTO::Link::LinkPresentationRule::LinkLinkPresentationRule>, Common::ErrorCommon>
 	{
 		Ok(Vec::new())
 	}
@@ -605,10 +605,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		ListenerHandle:u32,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Window::OnDidChangeLinkPresentationRules".to_string(),
 		})
 	}
@@ -624,10 +624,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		ProviderID:String,
 
 		Resource:Url,
-	) -> Result<u32, Common::Enum> {
+	) -> Result<u32, Common::ErrorCommon> {
 		let _ = (ProviderID, Resource);
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Window::CreateLinkPresentationWatcher".to_string(),
 		})
 	}
@@ -641,16 +641,16 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		ProviderHandle:u32,
 
 		SideCarIdentifier:String,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = (ProviderID, ProviderHandle, SideCarIdentifier);
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Window::RegisterLinkPresentationProvider".to_string(),
 		})
 	}
 
 	/// Returns the native window handle of the active window, or `None`.
-	async fn GetNativeHandle(&self) -> Result<Option<Vec<u8>>, Common::Enum> {
+	async fn GetNativeHandle(&self) -> Result<Option<Vec<u8>>, Common::ErrorCommon> {
 		Ok(None)
 	}
 
@@ -663,10 +663,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		ProviderHandle:u32,
 
 		SideCarIdentifier:String,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = (HandlerID, ProviderHandle, SideCarIdentifier);
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Window::RegisterProfileContentHandler".to_string(),
 		})
 	}
@@ -680,10 +680,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		ProviderHandle:u32,
 
 		SideCarIdentifier:String,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = (SelectorDTO, ProviderHandle, SideCarIdentifier);
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Window::RegisterShareProvider".to_string(),
 		})
 	}
@@ -691,7 +691,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	/// Returns every registered share provider.
 	async fn GetShareProviders(
 		&self,
-	) -> Result<Vec<DTO::Share::ShareProvider::Struct>, Common::Enum> {
+	) -> Result<Vec<DTO::Share::ShareProvider::ShareShareProvider>, Common::ErrorCommon> {
 		Ok(Vec::new())
 	}
 }

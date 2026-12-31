@@ -5,20 +5,20 @@
 #[test]
 fn Fn() {
 	assert!(
-		Struct::New("valid.method")
+		MessageRequestRow::New("valid.method")
 			.WithMetadata("timeout_ms", "soon")
 			.Validate()
 			.is_err()
 	);
 
 	assert!(
-		Struct::New("valid.method")
+		MessageRequestRow::New("valid.method")
 			.WithMetadata("timeout_ms", "0")
 			.Validate()
 			.is_err()
 	);
 
-	assert!(Struct::New("valid.method").WithTimeout(5000).Validate().is_ok());
+	assert!(MessageRequestRow::New("valid.method").WithTimeout(5000).Validate().is_ok());
 }
 
-use super::super::Struct;
+use super::super::MessageRequestRow;

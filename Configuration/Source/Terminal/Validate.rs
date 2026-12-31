@@ -156,10 +156,10 @@ pub fn Table() -> Result<(), Error> {
 		}
 	}
 
-	let mut DefaultKeys:BBTreeSet<(super::Platform::Enum, u8)> =
+	let mut DefaultKeys:BBTreeSet<(super::Platform::TerminalPlatformEnumType, u8)> =
 		BBTreeSet::new();
 
-	let mut Fallbacks:BBTreeSet<super::Platform::Enum> = BBTreeSet::new();
+	let mut Fallbacks:BBTreeSet<super::Platform::TerminalPlatformEnumType> = BBTreeSet::new();
 
 	let mut UnixShellSteps:usize = 0;
 
@@ -190,7 +190,7 @@ pub fn Table() -> Result<(), Error> {
 		match Each.Kind {
 			super::DefaultStep::Kind::Environment => {
 				if Each.Profile.is_empty() {
-					if Each.Platform != super::Platform::Enum::Unix
+					if Each.Platform != super::Platform::TerminalPlatformEnumType::Unix
 						|| Each.Value != "SHELL"
 					{
 						return Err(Error::Invalid(
@@ -255,7 +255,7 @@ pub fn Table() -> Result<(), Error> {
 	}
 
 	for Platform in
-		[super::Platform::Enum::Windows, super::Platform::Enum::Unix]
+		[super::Platform::TerminalPlatformEnumType::Windows, super::Platform::TerminalPlatformEnumType::Unix]
 	{
 		if !Fallbacks.contains(&Platform) {
 			return Err(Error::Missing(format!("{Platform:?} fallback")));

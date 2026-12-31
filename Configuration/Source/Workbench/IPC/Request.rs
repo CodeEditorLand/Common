@@ -32,8 +32,8 @@ pub fn Fn(
 	Parameters:Value,
 
 	TimeoutMilliseconds:u64,
-) -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, Value> {
-	Action::Struct::New(Arc::new(move |Capability:Arc<dyn Provider::Trait>| {
+) -> Action::EffectActionRow<Arc<dyn Provider::IPCProviderTrait>, Common::ErrorCommon, Value> {
+	Action::EffectActionRow::New(Arc::new(move |Capability:Arc<dyn Provider::IPCProviderTrait>| {
 		let SideCarIdentifierClone = SideCarIdentifier.clone();
 
 		let MethodClone = Method.clone();
@@ -63,7 +63,7 @@ pub fn Fn(
 				Ok(Outcome) => Outcome,
 
 				Err(_) => {
-					Err(Common::Enum::IPCError {
+					Err(Common::ErrorCommon::IPCError {
 						Description:format!(
 							"request to {} timed out after {} ms",
 							SideCarLabel, TimeoutMilliseconds

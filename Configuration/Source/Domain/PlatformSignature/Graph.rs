@@ -5,28 +5,25 @@
 //! - `Row`: typed row of the platform-signature gate schema: the package kinds
 //!   the gate verifies, the verifier owner identity, the fail-closed rule and
 //!   the detached sidecar suffixes.
-//! - `PlatformSignatureSchema`: the schema marker implementing
-//!   `Common::Surface::Graph::Kind` (`NodeKind::Enum::Gate`) and
-//!   `Common::Surface::Schema::Schema` (typed policy/provenance rows, name
-//!   `PlatformSignature`, declared columns); `PlatformSignatureRole` and `Gate`
-//!   are compatibility aliases of the schema marker.
-//! - `PlatformSignature` = `Instance<PlatformSignatureSchema>` (the single
-//!   generic primitive carrying `Row`, `Policy` and `Provenance`);
-//!   `PlatformSignatureNode` and `PlatformSignatureSpecialization` are
-//!   compatibility aliases of the same instance.
-//! - `Node() -> PlatformSignature`: the one canonical
-//!   `Gate/PlatformSignature` instance.
-//! - `Verify_Edges(Row_IDs: &[String]) -> Vec<Edge<Verifies>>`: one `Verifies`
-//!   edge from each given descriptor row identity (taken from the generated
-//!   `SurfaceDescriptor` projection, never a hand table) to
+//! - `PlatformSignatureSchema`: the canonical `Common::Notice::Kind` subject
+//!   carrying the typed gate row (`Body = Row`), name `PlatformSignature` and
+//!   declared columns; the old `Role`/`Gate` marker aliases are deleted.
+//! - `PlatformSignature` = `Common::Notice::Row<PlatformSignatureSchema>` (the
+//!   one canonical Container/Notice row); the old `Node` and `Specialization`
+//!   compatibility aliases are deleted.
+//! - `Node() -> PlatformSignature`: the one canonical `Gate/PlatformSignature`
+//!   row.
+//! - `Verify_Edges(Row_IDs: &[String]) -> Vec<Link<Verifies>>`: one canonical
+//!   `Verifies` link from each given descriptor row identity (taken from the
+//!   generated `SurfaceDescriptor` projection, never a hand table) to
 //!   `Gate/PlatformSignature`.
-//! - `Row_Edges(Rows: &[Descriptor::Struct]) -> Vec<Edge<Verifies>>`: the same
-//!   edges from already-selected generated descriptor rows (for example
+//! - `Row_Edges(Rows: &[Notice::SurfaceDescriptor]) -> Vec<Link<Verifies>>`: the
+//!   same links from already-selected generated Container rows (for example
 //!   `By_Family("AirService")` or the update IPC rows).
 //!
 //! ## Limits
 //!
-//! - In-memory typed schema/instance projection only; verification behavior
+//! - In-memory typed Container/Notice row projection only; verification behavior
 //!   stays in `PlatformSignature::Verify::Fn` and descriptor derivation stays
 //!   with `DeriveTransport`.
 
@@ -34,7 +31,7 @@
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct Row {
 	/// Package kinds the gate verifies.
-	pub Kinds:Vec<super::Kind::Enum>,
+	pub Kinds:Vec<super::Kind::PlatformSignatureKindEnum>,
 
 	/// Verifier owner identity.
 	pub Verifier:String,
@@ -46,55 +43,28 @@ pub struct Row {
 	pub Sidecars:Vec<String>,
 }
 
-/// Schema marker for the platform-signature gate (`NodeKind::Gate`).
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
-pub struct PlatformSignatureSchema;
+crate::Define_Notice_Kind!(
+	PlatformSignatureSchema,
+	"PlatformSignature",
+	Row,
+	Columns = ["ID", "Kinds", "Verifier", "Fail_Closed", "Sidecars"]
+);
 
-/// Compatibility alias: `PlatformSignatureRole` is the schema marker.
-pub type PlatformSignatureRole = PlatformSignatureSchema;
+/// The single canonical Container/Notice row of the platform-signature gate schema.
+pub type PlatformSignature = Notice::Row<PlatformSignatureSchema>;
 
-/// Compatibility alias: `Gate` is the schema marker.
-pub type Gate = PlatformSignatureSchema;
-
-impl SurfaceGraph::Kind for PlatformSignatureSchema {
-	type Row = Row;
-
-	const Kind:SurfaceGraph::NodeKind::Enum = SurfaceGraph::NodeKind::Enum::Gate;
-}
-
-impl SurfaceSchema::Schema for PlatformSignatureSchema {
-	type Policy = SurfaceSchema::Policy::Struct;
-
-	type Provenance = SurfaceSchema::Provenance::Struct;
-
-	const Name:&'static str = "PlatformSignature";
-
-	fn Columns() -> &'static [&'static str] {
-		&["ID", "Kinds", "Verifier", "Fail_Closed", "Sidecars"]
-	}
-}
-
-/// The single generic instance of the platform-signature gate schema.
-pub type PlatformSignature = SurfaceSchema::Instance<PlatformSignatureSchema>;
-
-/// Compatibility alias: `PlatformSignatureNode` is the same instance.
-pub type PlatformSignatureNode = PlatformSignature;
-
-/// Compatibility alias: `PlatformSignatureSpecialization` is the same instance.
-pub type PlatformSignatureSpecialization = PlatformSignature;
-
-/// The one canonical `Gate/PlatformSignature` instance.
+/// The one canonical `Gate/PlatformSignature` row.
 pub fn Node() -> PlatformSignature {
-	SurfaceSchema::Instance::New(
+	PlatformSignature::From_Body(
 		"Gate/PlatformSignature".to_string(),
 		Row {
 			Kinds:vec![
-				super::Kind::Enum::WindowsInstaller,
-				super::Kind::Enum::MacOSDiskImage,
-				super::Kind::Enum::MacOSPackage,
-				super::Kind::Enum::LinuxDeb,
-				super::Kind::Enum::LinuxRpm,
-				super::Kind::Enum::LinuxAppImage,
+				super::Kind::PlatformSignatureKindEnum::WindowsInstaller,
+				super::Kind::PlatformSignatureKindEnum::MacOSDiskImage,
+				super::Kind::PlatformSignatureKindEnum::MacOSPackage,
+				super::Kind::PlatformSignatureKindEnum::LinuxDeb,
+				super::Kind::PlatformSignatureKindEnum::LinuxRpm,
+				super::Kind::PlatformSignatureKindEnum::LinuxAppImage,
 			],
 			Verifier:"Common::Domain::PlatformSignature::Verify::Fn".to_string(),
 			Fail_Closed:true,
@@ -103,32 +73,26 @@ pub fn Node() -> PlatformSignature {
 	)
 }
 
-/// One `Verifies` edge from each descriptor row identity to the gate instance.
-pub fn Verify_Edges(Row_IDs:&[String]) -> Vec<SurfaceGraph::Edge<SurfaceGraph::Verifies>> {
-	Row_IDs
-		.iter()
-		.map(|ID| {
-			SurfaceGraph::Edge::New(
-				ID.clone(),
-				"Gate/PlatformSignature".to_string(),
-				"PlatformSignature".to_string(),
-			)
-		})
-		.collect()
+/// One canonical `Verifies` link from each descriptor row identity to the gate row.
+pub fn Verify_Edges(Row_IDs:&[String]) -> Vec<Notice::Link<Notice::Verifies>> {
+	Notice::Link::<Notice::Verifies>::Many(Row_IDs, GATE_ID, LABEL)
 }
 
-/// One `Verifies` edge from each selected descriptor row to the gate instance.
+/// One canonical `Verifies` link from each selected descriptor row to the gate row.
 pub fn Row_Edges(
-	Rows:&[crate::Surface::Descriptor::Struct],
-) -> Vec<SurfaceGraph::Edge<SurfaceGraph::Verifies>> {
-	Verify_Edges(
-		&Rows
-			.iter()
-			.map(|Row| Row.ID.clone())
-			.collect::<Vec<String>>(),
-	)
+	Rows:&[Notice::SurfaceDescriptor],
+) -> Vec<Notice::Link<Notice::Verifies>> {
+	let mut Out:Vec<Notice::Link<Notice::Verifies>> = Vec::with_capacity(Rows.len());
+
+	for Row in Rows {
+		Out.push(Notice::Link::<Notice::Verifies>::New(Row.NoticeID.clone(), GATE_ID.to_string(), LABEL.to_string()));
+	}
+
+	Out
 }
 
-use crate::Surface::Graph as SurfaceGraph;
+const GATE_ID:&str = "Gate/PlatformSignature";
 
-use crate::Surface::Schema as SurfaceSchema;
+const LABEL:&str = "PlatformSignature";
+
+use crate::Notice;

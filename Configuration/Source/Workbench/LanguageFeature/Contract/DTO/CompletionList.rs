@@ -17,9 +17,9 @@
 /// `vscode.CompletionList`.
 #[derive(Serialize, Deserialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct DTOCompletionList {
 	/// The completion items.
-	pub Suggestions:Vec<CompletionItem::Struct>,
+	pub Suggestions:Vec<CompletionItem::DTOCompletionItem>,
 
 	/// A flag indicating if this completion list is incomplete.
 	#[serde(default, skip_serializing_if = "std::ops::Not::not")]

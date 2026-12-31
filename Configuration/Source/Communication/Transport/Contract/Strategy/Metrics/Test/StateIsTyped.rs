@@ -3,20 +3,20 @@
 /// Setting a breaker state is reflected by `CircuitBreaker`.
 #[test]
 fn Fn() {
-	let mut Metrics = Struct::New();
+	let mut Metrics = StrategyMetricsRow::New();
 
-	Metrics.SetCircuitBreakerState(Breaker::Enum::Open);
+	Metrics.SetCircuitBreakerState(Breaker::StrategyBreaker::Open);
 
-	assert_eq!(Metrics.CircuitBreaker(), Breaker::Enum::Open);
+	assert_eq!(Metrics.CircuitBreaker(), Breaker::StrategyBreaker::Open);
 
-	Metrics.SetCircuitBreakerState(Breaker::Enum::HalfOpen);
+	Metrics.SetCircuitBreakerState(Breaker::StrategyBreaker::HalfOpen);
 
-	assert_eq!(Metrics.CircuitBreaker(), Breaker::Enum::HalfOpen);
+	assert_eq!(Metrics.CircuitBreaker(), Breaker::StrategyBreaker::HalfOpen);
 
-	Metrics.SetCircuitBreakerState(Breaker::Enum::Closed);
+	Metrics.SetCircuitBreakerState(Breaker::StrategyBreaker::Closed);
 
-	assert_eq!(Metrics.CircuitBreaker(), Breaker::Enum::Closed);
+	assert_eq!(Metrics.CircuitBreaker(), Breaker::StrategyBreaker::Closed);
 }
 
 use crate::Transport::Strategy::Breaker;
-use super::super::Struct;
+use super::super::StrategyMetricsRow;

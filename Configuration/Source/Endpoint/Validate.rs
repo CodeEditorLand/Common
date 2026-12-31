@@ -13,7 +13,7 @@
 
 use bbtree::unsync::BBTreeSet;
 
-use super::{Error::Enum as Error, Row::Row};
+use super::{Error::EndpointErrorEnum as Error, Row::Row};
 
 /// Validates the endpoint table.
 pub fn Fn(Rows:&[Row]) -> Result<(), Error> {

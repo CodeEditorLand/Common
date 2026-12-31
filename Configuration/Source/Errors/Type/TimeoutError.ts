@@ -7,6 +7,6 @@
 import type Tagged from "./Tagged.js";
 
 /** Tagged error carrying the timeout duration in milliseconds. */
-type Type = Tagged<"Timeout", { ms: number }>;
+type TypeTimeoutError = Tagged<"Timeout", { ms: number }>;
 
-export type { Type as default };
+export type { TypeTimeoutError as default };

@@ -19,9 +19,9 @@
 //!
 //! ## Limits
 //!
-//! - Does not validate the TypeScript mirror at run time; the
-//!   `RustAndTypeScriptTablesAgree` test reports `NotEvaluated` when the Wind
-//!   sibling is absent.
+//! - Does not validate the TypeScript mirror at run time: `SkyEvent.ts` is
+//!   generated from this table by Maintain Codegen Sync and freshness-checked
+//!   by the build; there is no hand-maintained mirror or source-text test.
 //!
 //! Because: the generator is shared in `IPC::Wire`; the local macro keeps the
 //! table under the name the source extractors read.
@@ -65,6 +65,43 @@ macro_rules! DefineSkyEvents {
 			{
 				Sink(self.Wire(), Payload);
 			}
+		}
+
+		/// One canonical `Notice<ChannelSubject>` Container row per authored Sky event wire.
+		pub fn Rows() -> Vec<crate::Notice::ChannelNotice> {
+			Enum::All()
+				.iter()
+				.map(|Variant| {
+					let Wire = Variant.Wire();
+					let Channel = crate::Notice::Channel {
+						ChannelKind:crate::Notice::ChannelKind::Enum::SkyEvent,
+						ChannelID:Wire.to_string(),
+						Route:Wire.to_string(),
+						Table:String::from("SkyEvent"),
+						Dispatch:String::from("SkyEvent"),
+						Policy:String::from("Wind"),
+						Filter:String::new(),
+						Subscriber:String::new(),
+						Direction:String::from("HostToClient"),
+						Scope:String::from("Sky"),
+						Correlation:String::new(),
+						Sequence:0,
+						Retention:String::new(),
+						Backpressure:String::from("Bounded"),
+						Ack:String::from("None"),
+						Reply:String::from("None"),
+						Wire:Wire.to_string(),
+						Codec:String::from("JSON"),
+						Event:Wire.to_string(),
+						Message:Wire.to_string(),
+						Priority:String::from("Normal"),
+						Ordering:String::new(),
+						Compression:String::new(),
+						Transport_Hint:String::from("TauriEvents"),
+					};
+					super::Channel::Row(Wire.to_string(), Channel)
+				})
+				.collect()
 		}
 	};
 }
@@ -594,19 +631,9 @@ pub const DomMirrors:&[(&str, &str)] = &[
 ];
 
 /// Proves the Sky event table round-trips, uses the `sky://` scheme, keeps
-/// wires unique and agrees with the TypeScript mirror.
+/// wires unique and emits its generated wire constant.
 #[cfg(test)]
 mod Test {
-	/// The declaration as `(Variant, Wire)` pairs, in source order.
-	fn Declared() -> Vec<(String, String)> {
-		Enum::All()
-			.iter()
-			.map(|Variant| {
-				(Variant.Name().to_string(), Variant.AsStr().to_string())
-			})
-			.collect()
-	}
-
 	/// Every wire string parses back to its own event.
 	#[test]
 	fn RoundTrip() {
@@ -640,112 +667,6 @@ mod Test {
 		assert!(Enum::from_str("mountain://nope").is_err());
 
 		assert!(Enum::from_str("").is_err());
-	}
-
-	/// Guards against drift between this Rust enum and its TS mirror at
-	/// `Element/Wind/Source/IPC/SkyEvent.ts`. Both files are hand-edited, so
-	/// the test reads the TS registry object and asserts the complete
-	/// variant-to-wire pairing, not merely that the two wire sets have the
-	/// same members: a swapped mapping has identical membership.
-	///
-	/// A standalone Common checkout has no Wind sibling. That is
-	/// `NotEvaluated`, never agreement - the cross-language check did not run.
-	#[test]
-	fn RustAndTypeScriptTablesAgree() {
-		/// The Sky event spelling-alias ledger: the TypeScript mirror uses the
-		/// same canonical variant names as the Rust enum, so no property
-		/// differs today. Declared, never inferred.
-		const Aliases:&[(&str, &str)] = &[];
-
-		use std::path::PathBuf;
-
-		use crate::IPC::TypeScriptRegistry::{CompareAliased, Outcome};
-
-		match CompareAliased(
-			&PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-				.join("../Wind/Source/IPC/SkyEvent.ts"),
-			&Declared(),
-			Aliases,
-		) {
-			Outcome::Agree => {},
-
-			Outcome::NotEvaluated { Reason } => {
-				println!("NotEvaluated: {Reason}");
-			},
-
-			Outcome::Drift(Drift) => {
-				panic!(
-					"SkyEvent drift between Rust and TS:\n  only in Rust: \
-					 {:?}\n  only in TS:   {:?}\n  mismatched:   {:?}",
-					Drift.OnlyInRust, Drift.OnlyInTypeScript, Drift.Mismatched
-				);
-			},
-		}
-	}
-
-	/// The scraper must not turn a comment into an event. Covers `//` line
-	/// comments, `/* ... */` block comments, and a doc comment that quotes a
-	/// URI in backticks; only the live entry may survive.
-	#[test]
-	fn ScraperIgnoresCommentedOutEvents() {
-		let Wires =
-			ScrapeTypeScriptWires(include_str!("SkyEvent/Test/Commented.ts"));
-
-		assert_eq!(
-			Wires,
-			vec!["sky://live/event".to_string()],
-			"a comment contributed a phantom event: {:?}",
-			Wires
-		);
-
-		use crate::IPC::TypeScriptRegistry::ScrapeTypeScriptWires;
-	}
-
-	/// The same probe against the real registry: splice all three comment
-	/// forms into `SkyEvent.ts` itself and require the scraped set to still
-	/// equal the Rust table in both directions. A commented URI that leaked
-	/// through would land here as phantom drift instead of silently
-	/// shifting the TS set.
-	#[test]
-	fn CommentedURIsInTheRealRegistryStayOut() {
-		let TSPath = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-			.join("../Wind/Source/IPC/SkyEvent.ts");
-
-		let Source = Compositional::Recover! {
-			Result: std::fs::read_to_string(&TSPath),
-
-			Miss: return,
-		};
-
-		let Probes = concat!(
-			"\n	// GhostEvent: \"sky://ghost/line\",\n",
-			"\n	/* GhostEvent: \"sky://ghost/block\", */\n",
-			"\n	// Doc: `\"sky://ghost/doc\"` is quoted, not live.\n",
-		);
-
-		let Injected = Source.replacen(
-			"export default {",
-			&format!("export default {{{Probes}"),
-			1,
-		);
-
-		let TSWires:BBTreeSet<String> =
-			ScrapeTypeScriptWires(&Injected).into_iter().collect();
-
-		let RsWires:BBTreeSet<String> =
-			Enum::All().iter().map(|V| V.AsStr().to_string()).collect();
-
-		let Phantom:Vec<_> = TSWires.difference(&RsWires).collect();
-
-		assert!(
-			Phantom.is_empty(),
-			"a commented URI in SkyEvent.ts became a phantom event: {:?}",
-			Phantom
-		);
-
-		use std::path::PathBuf;
-
-		use crate::IPC::TypeScriptRegistry::ScrapeTypeScriptWires;
 	}
 
 	/// No two events share a wire string.
@@ -782,223 +703,6 @@ mod Test {
 		});
 
 		assert_eq!(Seen, Some((Enum::ThemeChange.AsStr(), 7)));
-	}
-
-	/// Every concrete `sky://` wire a first-party Sky listener registers must
-	/// be in the registry. Dynamic templates, generated files and test
-	/// fixtures are skipped.
-	///
-	/// A standalone Common checkout has no Sky sibling: `NotEvaluated`, never
-	/// agreement.
-	#[test]
-	fn EverySkyListenerWireIsInTheRegistry() {
-		let Root = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-			.join("../Sky/Source");
-
-		if !Root.is_dir() {
-			println!("NotEvaluated: the Sky source tree is absent");
-
-			return;
-		}
-
-		let Known:BBTreeSet<String> = Enum::All()
-			.iter()
-			.map(|Variant| Variant.AsStr().to_string())
-			.collect();
-
-		let mut Stack:Vec<std::path::PathBuf> = vec![Root];
-
-		let mut Missing:Vec<String> = Vec::new();
-
-		C!(While_Some(Stack.pop(), Dir, {
-			let Ok(Entries) = std::fs::read_dir(&Dir) else {
-				continue;
-			};
-
-			for Entry in Entries.flatten() {
-				let Path = Entry.path();
-
-				if Path.is_dir() {
-					if Path
-						.file_name()
-						.and_then(|Name| Name.to_str())
-						.is_some_and(|Name| {
-							matches!(
-								Name,
-								"Generated"
-									| "Test"
-									| "Tests"
-									| "tests"
-									| "node_modules"
-									| "Target"
-									| "target"
-									| "dist"
-							)
-						}) {
-						continue;
-					}
-
-					Stack.push(Path);
-
-					continue;
-				}
-
-				if !matches!(
-					Path.extension().and_then(|Each| Each.to_str()),
-					Some("ts") | Some("tsx")
-				) {
-					continue;
-				}
-
-				if Path.file_stem().and_then(|Name| Name.to_str()).is_some_and(
-					|Name| matches!(Name, "Test" | "Tests" | "tests"),
-				) {
-					continue;
-				}
-
-				let Ok(Text) = std::fs::read_to_string(&Path) else {
-					continue;
-				};
-
-				for Part in Text.split('"') {
-					if !Part.starts_with("sky://")
-						|| Part.contains('{')
-						|| Part.contains('$')
-						|| Part.contains('\\')
-					{
-						continue;
-					}
-
-					if !Known.contains(Part) {
-						Missing.push(Part.to_string());
-					}
-				}
-			}
-		}));
-
-		Missing.sort();
-
-		Missing.dedup();
-
-		assert!(
-			Missing.is_empty(),
-			"Sky listener sky:// wires missing from SkyEvent.rs: {:?}",
-			Missing
-		);
-	}
-
-	/// Every concrete `sky://` wire Mountain or Vine emits must be in the
-	/// registry; dynamic templates containing `{}` are skipped. A standalone
-	/// Common checkout has no siblings: `NotEvaluated`, never agreement.
-	///
-	/// Test-only files and directories (`Test`, `Tests`, `tests`) are skipped:
-	/// their fixture wires (`sky://test/...`, wildcard filters) are never
-	/// emitted by a production bridge.
-	#[test]
-	fn EveryMountainEmitWireIsInTheRegistry() {
-		let Roots = [
-			std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-				.join("../Mountain/Configuration/Source"),
-			std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-				.join("../Vine/Configuration/Source"),
-		];
-
-		let mut Stack:Vec<std::path::PathBuf> =
-			Roots.iter().filter(|Root| Root.is_dir()).cloned().collect();
-
-		if Stack.is_empty() {
-			println!(
-				"NotEvaluated: neither Mountain nor Vine source is present"
-			);
-
-			return;
-		}
-
-		let Known:BBTreeSet<String> = Enum::All()
-			.iter()
-			.map(|Variant| Variant.AsStr().to_string())
-			.collect();
-
-		let mut Missing:Vec<String> = Vec::new();
-
-		C!(While_Some(Stack.pop(), Dir, {
-			let Ok(Entries) = std::fs::read_dir(&Dir) else {
-				continue;
-			};
-
-			for Entry in Entries.flatten() {
-				let Path = Entry.path();
-
-				if Path.is_dir() {
-					if Path.file_name().and_then(|Name| Name.to_str())
-						== Some("Generated")
-					{
-						continue;
-					}
-
-					// Test fixtures name synthetic wires (`sky://test/...`,
-					// wildcard patterns) that no emitter ever sends.
-					if Path
-						.file_name()
-						.and_then(|Name| Name.to_str())
-						.is_some_and(|Name| {
-							matches!(Name, "Test" | "Tests" | "tests")
-						}) {
-						continue;
-					}
-
-					Stack.push(Path);
-
-					continue;
-				}
-
-				if Path.extension().and_then(|Each| Each.to_str()) != Some("rs")
-				{
-					continue;
-				}
-
-				// Test-only files carry fixture wires, not emitted wires.
-				if Path.file_stem().and_then(|Name| Name.to_str()).is_some_and(
-					|Name| matches!(Name, "Test" | "Tests" | "tests"),
-				) {
-					continue;
-				}
-
-				let Ok(Text) = std::fs::read_to_string(&Path) else {
-					continue;
-				};
-
-				// Legacy unreachable handlers keep reference wire strings that
-				// were removed from the live table; they are not emitters.
-				if Text
-					.lines()
-					.take(32)
-					.any(|Each| Each.trim() == "//! ## Legacy")
-				{
-					continue;
-				}
-
-				for Part in Text.split('"') {
-					if !Part.starts_with("sky://") || Part.contains('{') {
-						continue;
-					}
-
-					if !Known.contains(Part) {
-						Missing.push(Part.to_string());
-					}
-				}
-			}
-		}));
-
-		Missing.sort();
-
-		Missing.dedup();
-
-		assert!(
-			Missing.is_empty(),
-			"Mountain/Vine emit sky:// wires missing from SkyEvent.rs: {:?}",
-			Missing
-		);
 	}
 
 	use std::str::FromStr;

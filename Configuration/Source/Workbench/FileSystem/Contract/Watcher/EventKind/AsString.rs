@@ -1,16 +1,16 @@
 //! # FileSystem::Watcher::EventKind::AsString: Enum method
 
-impl Enum {
+impl WatcherEventKindEnum {
 	/// The lowercase wire spelling of the kind.
 	pub fn AsString(&self) -> &'static str {
 		match self {
-			Enum::Create => "create",
+			WatcherEventKindEnum::Create => "create",
 
-			Enum::Change => "change",
+			WatcherEventKindEnum::Change => "change",
 
-			Enum::Delete => "delete",
+			WatcherEventKindEnum::Delete => "delete",
 		}
 	}
 }
 
-use super::Enum;
+use super::WatcherEventKindEnum;

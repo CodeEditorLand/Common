@@ -86,12 +86,12 @@ describe("diagnostic registry compact constants split", () => {
 			const Entry = Registry[Code as keyof typeof Registry];
 
 			expect(DiagnosticConstants.DiagnosticEventSeverity[Key]).toBe(
-				Entry.Severity,
+				Entry.Body.Severity,
 			);
 
 			expect(
-				DiagnosticRegistry.DiagnosticMessageDefinitions[Code]
-					?.DefaultTemplate,
+				DiagnosticRegistry.DiagnosticMessageDefinitions[Code]?.Body
+					.DefaultTemplate,
 			).toBe(DiagnosticConstants.DiagnosticDefaultTemplate[Key]);
 		}
 	});

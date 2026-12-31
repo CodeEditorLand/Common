@@ -52,7 +52,7 @@ fn Fn() {
 
 		ChannelID:&[11, 0],
 
-		Priority:&[Priority::Enum::High, Priority::Enum::Normal],
+		Priority:&[Priority::ChannelPriorityEnum::High, Priority::ChannelPriorityEnum::Normal],
 
 		Owner:&[Plane::Tauri, Plane::Tauri],
 
@@ -67,66 +67,66 @@ fn Fn() {
 
 	let Owned = &Entries[0];
 
-	assert_eq!(Owned.ID.as_str(), "IPC/example:request");
+	assert_eq!(Owned.NoticeID.as_str(), "IPC/example:request");
 
-	assert_eq!(Owned.Kind, Kind::ChannelCall);
+	assert_eq!(Owned.Body.Kind, Kind::ChannelCall);
 
-	assert_eq!(Owned.Direction, Direction::ClientToHost);
+	assert_eq!(Owned.Body.Direction, Direction::ClientToHost);
 
-	assert_eq!(Owned.Wire, Wire::TauriIPC);
+	assert_eq!(Owned.Body.Wire, Wire::TauriIPC);
 
 	assert_eq!(
-		Owned.Shape,
+		Owned.Body.Shape,
 		ShapeRef::New("ExampleShape", "ExampleSchema", ShapeSource::Protocol)
 	);
 
 	assert_eq!(
-		Owned.Proxy,
+		Owned.Body.Proxy,
 		Some(ProxyRef::New("MainThreadExample", "MainThreadExampleShape"))
 	);
 
 	assert_eq!(
-		Owned.Handler,
+		Owned.Body.Handler,
 		HandlerRef::New("example:request", "Example::Module", "Fn")
 	);
 
 	assert_eq!(
-		Owned.EffectClaim,
+		Owned.Body.EffectClaim,
 		Some(EffectClaimRef::New("Example", "request"))
 	);
 
-	assert_eq!(Owned.ChannelID, Some(ChannelID::New("IPC/example")));
+	assert_eq!(Owned.Body.ChannelID, Some(ChannelID::New("IPC/example")));
 
-	assert_eq!(Owned.Cancellation, Cancellation::None());
+	assert_eq!(Owned.Body.Cancellation, Cancellation::None());
 
-	assert_eq!(Owned.Priority, Priority::Enum::High);
+	assert_eq!(Owned.Body.Priority, Priority::ChannelPriorityEnum::High);
 
-	assert_eq!(Owned.Owner, Plane::Tauri);
+	assert_eq!(Owned.Body.Owner, Plane::Tauri);
 
-	assert_eq!(Owned.Transports, vec![Wire::TauriIPC, Wire::gRPCWeb]);
+	assert_eq!(Owned.Body.Transports, vec![Wire::TauriIPC, Wire::gRPCWeb]);
 
 	let Empty = &Entries[1];
 
-	assert_eq!(Empty.ID.as_str(), "Handler/example");
+	assert_eq!(Empty.NoticeID.as_str(), "Handler/example");
 
-	assert_eq!(Empty.Kind, Kind::Request);
+	assert_eq!(Empty.Body.Kind, Kind::Request);
 
-	assert_eq!(Empty.Shape, ShapeRef::None());
+	assert_eq!(Empty.Body.Shape, ShapeRef::None());
 
-	assert_eq!(Empty.Proxy, None);
+	assert_eq!(Empty.Body.Proxy, None);
 
-	assert_eq!(Empty.EffectClaim, None);
+	assert_eq!(Empty.Body.EffectClaim, None);
 
-	assert_eq!(Empty.ChannelID, None);
+	assert_eq!(Empty.Body.ChannelID, None);
 
 	assert_eq!(
-		Empty.Handler,
+		Empty.Body.Handler,
 		HandlerRef::New("example", "Example::Module", "Fn")
 	);
 
-	assert_eq!(Empty.Priority, Priority::Enum::Normal);
+	assert_eq!(Empty.Body.Priority, Priority::ChannelPriorityEnum::Normal);
 
-	assert_eq!(Empty.Transports, vec![Wire::TauriIPC]);
+	assert_eq!(Empty.Body.Transports, vec![Wire::TauriIPC]);
 
 	let ChannelColumns = CompactChannelColumns {
 		Strings:&[
@@ -174,45 +174,45 @@ fn Fn() {
 
 	let OwnedChannel = &Channels[0];
 
-	assert_eq!(OwnedChannel.ID, ChannelID::New("IPC/example"));
+	assert_eq!(OwnedChannel.Body.ID, ChannelID::New("IPC/example"));
 
-	assert_eq!(OwnedChannel.Wire, Wire::TauriIPC);
+	assert_eq!(OwnedChannel.Body.Wire, Wire::TauriIPC);
 
-	assert_eq!(OwnedChannel.NumericID, 0);
+	assert_eq!(OwnedChannel.Body.NumericID, 0);
 
-	assert_eq!(OwnedChannel.Kind, ChannelKind::Call);
+	assert_eq!(OwnedChannel.Body.Kind, ChannelKind::Call);
 
-	assert_eq!(OwnedChannel.Methods, vec![String::from("example:request")]);
+	assert_eq!(OwnedChannel.Body.Methods, vec![String::from("example:request")]);
 
-	assert_eq!(OwnedChannel.Events, Vec::<String>::new());
+	assert_eq!(OwnedChannel.Body.Events, Vec::<String>::new());
 
-	assert_eq!(OwnedChannel.Proxy, None);
+	assert_eq!(OwnedChannel.Body.Proxy, None);
 
-	assert_eq!(OwnedChannel.Handler, None);
+	assert_eq!(OwnedChannel.Body.Handler, None);
 
-	assert_eq!(OwnedChannel.Cancellation, Cancellation::None());
+	assert_eq!(OwnedChannel.Body.Cancellation, Cancellation::None());
 
-	assert_eq!(OwnedChannel.Backpressure, Backpressure::None());
+	assert_eq!(OwnedChannel.Body.Backpressure, Backpressure::None());
 
-	assert_eq!(OwnedChannel.Reconnect, Reconnect::None());
+	assert_eq!(OwnedChannel.Body.Reconnect, Reconnect::None());
 
 	let FullChannel = &Channels[1];
 
-	assert_eq!(FullChannel.ID, ChannelID::New("MainThreadExample"));
+	assert_eq!(FullChannel.Body.ID, ChannelID::New("MainThreadExample"));
 
-	assert_eq!(FullChannel.NumericID, 7);
+	assert_eq!(FullChannel.Body.NumericID, 7);
 
-	assert_eq!(FullChannel.Methods, vec![String::from("$sample")]);
+	assert_eq!(FullChannel.Body.Methods, vec![String::from("$sample")]);
 
-	assert_eq!(FullChannel.Events, vec![String::from("$onSample")]);
+	assert_eq!(FullChannel.Body.Events, vec![String::from("$onSample")]);
 
 	assert_eq!(
-		FullChannel.Proxy,
+		FullChannel.Body.Proxy,
 		Some(ProxyRef::New("MainThreadExample", "MainThreadExampleShape"))
 	);
 
 	assert_eq!(
-		FullChannel.Handler,
+		FullChannel.Body.Handler,
 		Some(HandlerRef::New("example:request", "Example::Module", "Fn"))
 	);
 }
@@ -227,8 +227,8 @@ use Common::{
 		Compact::{
 			Build,
 			Columns::{
-				Channel::Struct as CompactChannelColumns,
-				Entry::Struct as CompactEntryColumns,
+				Channel::ColumnsChannelRow as CompactChannelColumns,
+				Entry::ColumnsEntryRow as CompactEntryColumns,
 			},
 		},
 		Direction,

@@ -3,7 +3,7 @@
 /// One text-search result.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct SearchTextSearchResult {
 	/// The URI of the matching file.
 	#[serde(rename = "uri", alias = "uRI")]
 	pub URI:String,

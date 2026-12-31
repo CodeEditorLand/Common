@@ -1,34 +1,4 @@
-//! # Build::Define::tests: tests
-
-/// Guards against drift between `Table` and its TS mirror at
-/// `Element/Wind/Source/Configuration/Defines.ts`. A standalone Common
-/// checkout has no Wind sibling: that is `NotEvaluated`, never agreement.
-#[test]
-fn DefineMirrorAgrees() {
-	let At = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-		.join("../Wind/Source/Configuration/Defines.ts");
-
-	let Text = C!(Take_Ok(std::fs::read_to_string(&At), Each, _, {
-		println!("NotEvaluated: {} missing", At.display());
-
-		return;
-	}));
-
-	for (Define, Env, Default, Kind) in Table {
-		assert!(
-				Text.contains(&format!(
-					"\t{{\n\t\tDefine: \"{Define}\",\n\t\tEnv: \"{Env}\",\n\t\tDefault: \"{Default}\",\n\t\tKind: \"{Kind}\"\n\t}}"
-				)),
-
-				"define {Define} ({Kind}) missing from Defines.ts"
-			);
-	}
-
-	assert_eq!(
-		Text.lines().filter(|Line| Line.starts_with("\t\tDefine: ")).count(),
-		Table.len()
-	);
-}
+//! # Build::Define::tests: define resolution behavior tests
 
 #[test]
 fn resolve_returns_every_provider_owned_literal() {
@@ -68,8 +38,6 @@ fn json_contains_the_resolved_map() {
 
 	assert_eq!(Parsed["import.meta.env.Render"], "\"true\"");
 }
-
-use std::path::PathBuf;
 
 use bbtree::unsync::BBTreeMap;
 

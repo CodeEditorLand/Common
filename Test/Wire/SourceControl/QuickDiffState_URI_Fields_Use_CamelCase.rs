@@ -8,7 +8,7 @@
 
 #[test]
 fn Fn() {
-	use Common::SourceControlManagement::DTO::QuickDiff::QuickDiffState::Struct as QuickDiffState;
+	use Common::SourceControlManagement::DTO::QuickDiff::QuickDiffState::QuickDiffQuickDiffState as QuickDiffState;
 	use TestSupport::{RoundTrip, Wire};
 
 	let State = QuickDiffState {

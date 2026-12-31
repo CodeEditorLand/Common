@@ -3,7 +3,7 @@
 /// What a chat copy action copies.
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[repr(u8)]
-pub enum Enum {
+pub enum SessionChatCopyKind {
 	/// Copy the whole response.
 	Action = 1,
 

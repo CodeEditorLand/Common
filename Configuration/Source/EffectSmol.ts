@@ -14,6 +14,12 @@
  * - `Async.sleep(ms) -> Promise<void>`.
  * - `MUST NOT` depend on any package; failures are values, not exceptions.
  *
+ * ## Classification (Container/Carrier/Ontology)
+ *
+ * - `AsyncOk<T>` and `AsyncErr<E>` are Result atom payload shapes (`{ ok: true, value }` / `{ ok: false, error: { type, cause? } }`); `Async<T, E>` is `Promise` of that atom union.
+ * - The `Async` namespace (`succeed`, `fail`, `from`, `try`, `map`, `flatMap`, `catch`, `timeout`, `abortable`, `sleep`) is a pure operational mechanism over those atom payloads; it owns no state and allocates no Container row.
+ * - The canonical first-party error rows are `ErrorDescriptor`/`ErrorWire` in `TypeScript/Function/ErrorTaxonomy.ts`; error atoms flow into `ErrorWire` rows through `SerializeError`.
+ *
  * ## Limits
  *
  * - `timeout` and `abortable` settle only the returned value; they do not cancel work in flight or pass the signal into the operation.

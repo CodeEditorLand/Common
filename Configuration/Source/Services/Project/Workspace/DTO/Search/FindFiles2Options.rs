@@ -3,12 +3,12 @@
 /// Options for `workspace.findFiles2`.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct SearchFindFiles2Options {
 	/// The exclude glob patterns.
 	pub Exclude:Option<Vec<Value>>,
 
 	/// Which exclude settings to follow.
-	pub UseExcludeSettings:Option<super::ExcludeSettingOptions::Enum>,
+	pub UseExcludeSettings:Option<super::ExcludeSettingOptions::SearchExcludeSettingOptions>,
 
 	/// The maximum number of results.
 	pub MaxResults:Option<usize>,

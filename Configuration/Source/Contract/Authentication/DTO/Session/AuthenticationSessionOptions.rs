@@ -3,7 +3,7 @@
 /// Options for requesting a session.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct SessionAuthenticationSessionOptions {
 	/// Whether to create a session when none exists.
 	pub CreateIfNone:Option<bool>,
 

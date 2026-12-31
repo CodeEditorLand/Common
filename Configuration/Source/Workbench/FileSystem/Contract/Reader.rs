@@ -22,13 +22,13 @@
 /// fulfill the contract. Separating read operations from write operations
 /// allows read-only consumers to depend on read capability alone.
 #[async_trait]
-pub trait Trait: Environment::Trait + Send + Sync {
+pub trait ContractReader: Environment::RuntimeEnvironment + Send + Sync {
 	/// Reads the entire content of a file into a byte vector.
 	///
 	/// # Errors
 	///
 	/// Returns `Common::Enum` when the host refuses the read.
-	async fn ReadFile(&self, Path:&PathBuf) -> Result<Vec<u8>, Common::Enum>;
+	async fn ReadFile(&self, Path:&PathBuf) -> Result<Vec<u8>, Common::ErrorCommon>;
 
 	/// Reads metadata for a file or directory.
 	///
@@ -39,7 +39,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		Path:&PathBuf,
-	) -> Result<Stat::Struct, Common::Enum>;
+	) -> Result<Stat::DTOStat, Common::ErrorCommon>;
 
 	/// Reads the entries of a directory.
 	///
@@ -50,7 +50,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		Path:&PathBuf,
-	) -> Result<Vec<(String, Type::Enum)>, Common::Enum>;
+	) -> Result<Vec<(String, Type::ContractDTOEnum)>, Common::ErrorCommon>;
 }
 
 use std::path::PathBuf;

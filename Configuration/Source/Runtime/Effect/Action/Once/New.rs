@@ -1,6 +1,6 @@
 //! # Effect::Action::Once::New: creates a one-shot action from a function that consumes its arguments
 
-impl<TCapability, TError, TOutput> super::Struct<TCapability, TError, TOutput> {
+impl<TCapability, TError, TOutput> super::ActionOnce<TCapability, TError, TOutput> {
 	/// Creates a one-shot action from a function that consumes its
 	/// arguments.
 	pub fn New(

@@ -29,11 +29,11 @@
 //!   native git data side effects remain.
 
 use super::{
-	Disposal::Enum as Disposal,
-	Family::Enum as Family,
-	IDShape::Enum as IDShape,
-	OwnerRole::Enum as OwnerRole,
-	Registration::Enum as Registration,
+	Disposal::ObjectOwnershipDisposalEnum as Disposal,
+	Family::ObjectOwnershipFamilyEnumType as Family,
+	IDShape::ObjectOwnershipIDShapeEnum as IDShape,
+	OwnerRole::ObjectOwnershipOwnerRoleEnum as OwnerRole,
+	Registration::ObjectOwnershipRegistrationEnum as Registration,
 	Row::{Row, Runtime_Registry},
 };
 

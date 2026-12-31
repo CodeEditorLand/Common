@@ -12,7 +12,7 @@
 /// One file declared by the manifest.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct ModelFile {
 	/// The bundle-relative path, with `/` separators.
 	pub Path:String,
 

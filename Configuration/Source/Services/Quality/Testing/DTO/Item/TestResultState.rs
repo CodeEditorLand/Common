@@ -3,7 +3,7 @@
 /// The state of one test result.
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[repr(u8)]
-pub enum Enum {
+pub enum ItemTestResultState {
 	/// The test is queued.
 	Queued = 0,
 

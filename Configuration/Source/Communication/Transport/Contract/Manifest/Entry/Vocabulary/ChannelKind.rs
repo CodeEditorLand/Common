@@ -2,7 +2,7 @@
 
 /// What kind of channel a `Channel` row describes.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
-pub enum Enum {
+pub enum VocabularyChannelKindEnum {
 	/// Methods only (`Methods` non-empty, `Events` empty).
 	Call,
 

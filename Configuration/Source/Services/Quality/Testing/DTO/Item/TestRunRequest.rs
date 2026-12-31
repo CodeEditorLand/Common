@@ -3,7 +3,7 @@
 /// One test-run request.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct ItemTestRunRequest {
 	/// The specific items to run, or `None` for all items.
 	pub Include:Option<Vec<String>>,
 

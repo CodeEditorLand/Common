@@ -20,6 +20,8 @@
  * - Legacy raw text that happens to be valid JSON (`"123"`, `"true"`) decodes
  *   as JSON, not text; that ambiguity is inherent to the raw state format.
  * - Invalid JSON text is returned as `RawText` rather than throwing.
+ * - Atom classification: `StorageValue` is the decoded tagged value atom union
+ *   (`Kind: "JSON" | "RawText"`); it is a slot payload, not a Container row.
  */
 
 export type StorageValue =

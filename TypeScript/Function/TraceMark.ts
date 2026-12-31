@@ -8,6 +8,7 @@
  * - `Mark(Tag, Message)`: records `performance.mark("land:<Tag>:<Message>")`, ignoring hosts without `performance` and swallowing mark failures.
  * - Default export `TraceMark(Tag, Message)`: the debug-only variant; production bundles fold `__DEV__` to false and drop the mark, then delegate to `Mark`.
  * - `MUST` be the one owner imported by every Element (`@codeeditorland/common/Target/Function/TraceMark.js`); Element-local `performance.mark` copies for `land:*` tags are compatibility re-exports only (structured-options marks stay with their owner).
+ * - Atom classification: `Mark` and `TraceMark` are side-effect atoms (performance marks); they return no Container row and own no state.
  *
  * ## Limits
  *

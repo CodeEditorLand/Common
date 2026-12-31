@@ -3,7 +3,7 @@
 /// A skill resource.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct ResourceChatSkill {
 	/// The URI of the skill file.
 	#[serde(rename = "uri", alias = "uRI")]
 	pub URI:String,

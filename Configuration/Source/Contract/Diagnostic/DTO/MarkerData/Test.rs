@@ -1,12 +1,12 @@
 //! Wire-shape tests for `MarkerData`.
 
-use super::Struct;
+use super::DTOMarkerData;
 
 /// `ModelVersionID` serialises as `modelVersionId` (VS Code `IMarkerData`) and
 /// both the canonical and legacy spellings deserialise.
 #[test]
 fn ModelVersionIDFieldUsesCamelCaseWireName() {
-	let Marker = Struct {
+	let Marker = DTOMarkerData {
 		Severity:8,
 
 		Message:"message".to_string(),
@@ -29,7 +29,7 @@ fn ModelVersionIDFieldUsesCamelCaseWireName() {
 
 	assert!(JSON.get("modelVersionID").is_none());
 
-	let Legacy:Struct = serde_json::from_value(serde_json::json!({
+	let Legacy:DTOMarkerData = serde_json::from_value(serde_json::json!({
 		"endColumn": 2,
 		"endLineNumber": 1,
 		"message": "message",

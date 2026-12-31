@@ -54,7 +54,7 @@
 //!   table by `Maintain Codegen Services`.
 //! - `Contract`: the generated cross-language contract DTOs/codecs projected
 //!   from the one authored `Maintain::Contract` schema by
-//!   `Maintain.Codegen.DTO` (`dto/7`). Mountain/Vine producers construct these
+//!   `Maintain.Codegen.DTO` (`dto/8`). Mountain/Vine producers construct these
 //!   Rust structs directly; Sky consumers decode the matching TypeScript
 //!   codecs.
 //! - `TransportPolicy`: the carrier, envelope-field, coalescing, channel and
@@ -71,6 +71,10 @@
 //! ## Limits
 //!
 //! - Nothing at this level: declaration file; each child owns its own contract.
+
+/// Canonical TypeScript Container-owner import header for generated projections,
+/// owned once by Common so Maintain and Common renderers emit identical bytes.
+pub const TS_Container_Import:&str = "import { CreateContainer, type Container, type ContainerSlots, type Kind, type NoFacets, type NoticeID } from '@codeeditorland/common/Target/Function/Container.js';\n\n";
 
 pub mod ProductIdentity;
 
@@ -106,4 +110,5 @@ pub mod Contract;
 
 pub mod TransportPolicy;
 
-pub mod TypeShapeCatalog;
+/// Canonical TypeDescriptor/TypeRegistry projection owned by Maintain Codegen (Carrier::Ontology rows).
+pub mod TypeDescriptorCatalog;

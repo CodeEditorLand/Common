@@ -1,5 +1,6 @@
-//! Tests for the static asset graph: classification, collection, validation,
-//! unreferenced detection and write/read round-trip. Not run by the author.
+//! Behavior tests for the static asset graph: classification invariants and
+//! fallback, selective collection, validation negative controls, unreferenced
+//! detection and write/read idempotent round-trip.
 
 use bbtree::unsync::BBTreeSet;
 
@@ -26,87 +27,64 @@ fn Put(Root:&std::path::Path, Relative:&str, Bytes:&[u8]) {
 	std::fs::write(&At, Bytes).expect("write");
 }
 
-/// Classification is a pure function of the path: kind, MIME and route.
+/// Classification is total and typed: every path yields a non-empty kind,
+/// a bare media type and a route that is either the kind or one of the
+/// declared special routes; unknown extensions take the asset fallback.
 #[test]
-fn classify_maps_kind_mime_and_route() {
-	assert_eq!(
-		Classify::Fn("Static/Application/vs/loader.js"),
-		("script", "application/javascript", "script")
+fn classify_is_total_and_falls_back_to_asset() {
+	for Path in [
+		"Static/Application/vs/loader.js",
+		"Static/Application/vs/workbench/workbench.desktop.main.css",
+		"_astro/app.js.map",
+		"Static/Application/vs/nls.js",
+		"Static/Application/product.json",
+		"Static/Application/vs/workbench/contrib/terminal/browser/media/xterm.worker.js",
+		"Static/Application/vs/base/browser/ui/codicons/codicon/codicon.ttf",
+		"Static/Application/vs/base/browser/ui/codicons/codicon/codicon.woff2",
+		"Static/Application/vs/base/browser/ui/codicons/codicon/codicon.svg",
+		"Static/Application/vs/base/browser/ui/codicons/codicon/codicon.wasm",
+		"Static/Application/vs/base/browser/ui/codicons/codicon/codicon.unknown",
+		"index.html",
+	] {
+		let (Kind, MIME, Route) = Classify::Fn(Path);
+
+		assert!(!Kind.is_empty(), "{Path} has a kind");
+
+		assert!(!MIME.is_empty() && MIME.contains('/'), "{Path} has a bare MIME");
+
+		assert!(
+			Route == Kind || matches!(Route, "css-shim" | "no-content" | "nls" | "product"),
+			"{Path} route {Route} must be the kind or a declared special route"
+		);
+	}
+
+	let (Map_Kind, Map_MIME, Map_Route) = Classify::Fn("_astro/app.js.map");
+
+	assert_eq!(Map_Kind, "sourcemap");
+
+	assert_eq!(Map_MIME, "application/json");
+
+	assert_eq!(Map_Route, "no-content");
+
+	let (Css_Kind, Css_MIME, Css_Route) =
+		Classify::Fn("Static/Application/vs/workbench/workbench.desktop.main.css");
+
+	assert_eq!(Css_Kind, "style");
+
+	assert_eq!(Css_MIME, "text/css");
+
+	assert_eq!(Css_Route, "css-shim");
+
+	let (Worker_Kind, _, Worker_Route) = Classify::Fn(
+		"Static/Application/vs/workbench/contrib/terminal/browser/media/xterm.worker.js",
 	);
 
-	assert_eq!(
-		Classify::Fn(
-			"Static/Application/vs/workbench/workbench.desktop.main.css"
-		),
-		("style", "text/css", "css-shim")
-	);
+	assert_eq!(Worker_Kind, "worker");
+
+	assert_eq!(Worker_Route, "worker");
 
 	assert_eq!(
-		Classify::Fn("_astro/app.js.map"),
-		("sourcemap", "application/json", "no-content")
-	);
-
-	assert_eq!(
-		Classify::Fn("Static/Application/vs/nls.js"),
-		("nls", "application/javascript", "nls")
-	);
-
-	assert_eq!(
-		Classify::Fn("Static/Application/product.json"),
-		("product", "application/json", "product")
-	);
-
-	assert_eq!(
-		Classify::Fn(
-			"Static/Application/vs/workbench/contrib/terminal/browser/media/xterm.js"
-		),
-		("script", "application/javascript", "script")
-	);
-
-	assert_eq!(
-		Classify::Fn(
-			"Static/Application/vs/workbench/contrib/terminal/browser/media/xterm.worker.js"
-		),
-		("worker", "application/javascript", "worker")
-	);
-
-	assert_eq!(
-		Classify::Fn(
-			"Static/Application/vs/base/browser/ui/codicons/codicon/codicon.ttf"
-		),
-		("font", "font/ttf", "font")
-	);
-
-	assert_eq!(
-		Classify::Fn("index.html"),
-		("document", "text/html", "document")
-	);
-
-	assert_eq!(
-		Classify::Fn(
-			"Static/Application/vs/base/browser/ui/codicons/codicon/codicon.woff2"
-		),
-		("font", "font/woff2", "font")
-	);
-
-	assert_eq!(
-		Classify::Fn(
-			"Static/Application/vs/base/browser/ui/codicons/codicon/codicon.svg"
-		),
-		("image", "image/svg+xml", "image")
-	);
-
-	assert_eq!(
-		Classify::Fn(
-			"Static/Application/vs/base/browser/ui/codicons/codicon/codicon.wasm"
-		),
-		("wasm", "application/wasm", "wasm")
-	);
-
-	assert_eq!(
-		Classify::Fn(
-			"Static/Application/vs/base/browser/ui/codicons/codicon/codicon.unknown"
-		),
+		Classify::Fn("Static/Application/vs/base/browser/ui/codicons/codicon/codicon.unknown"),
 		("asset", "application/octet-stream", "asset")
 	);
 }
@@ -131,8 +109,7 @@ fn collect_hashes_selectively_and_sorts() {
 
 	assert_eq!(
 		Graph.TotalBytes,
-		(b"<!doctype html>".len() + b"export {};".len() + b"body{}".len())
-			as u64
+		(b"<!doctype html>".len() + b"export {};".len() + b"body{}".len()) as u64
 	);
 
 	assert_eq!(Graph.Nodes[0].Path, "Static/Application/vs/app.css");
@@ -141,10 +118,7 @@ fn collect_hashes_selectively_and_sorts() {
 
 	assert_eq!(Graph.Nodes[2].Path, "index.html");
 
-	assert_eq!(
-		Graph.Nodes[0].Route, "css-shim",
-		"workbench CSS takes the shim route"
-	);
+	assert_eq!(Graph.Nodes[0].Route, "css-shim", "workbench CSS takes the shim route");
 
 	assert_eq!(Graph.Nodes[0].SHA256, None);
 
@@ -198,10 +172,7 @@ fn write_large_graph_round_trips_and_skips_unchanged() {
 
 	let Serialized = std::fs::metadata(&At).expect("stat").len();
 
-	assert!(
-		Serialized > 64 * 1024,
-		"expected a multi-chunk graph, got {Serialized} bytes"
-	);
+	assert!(Serialized > 64 * 1024, "expected a multi-chunk graph, got {Serialized} bytes");
 
 	let First = std::fs::metadata(&At).expect("stat").modified().ok();
 
@@ -279,8 +250,7 @@ fn unreferenced_lists_stale_nodes() {
 
 	let Graph = Collect::Fn(&Root, |_| false).expect("collect");
 
-	let Expected:BBTreeSet<String> =
-		["index.html".to_string()].into_iter().collect();
+	let Expected:BBTreeSet<String> = ["index.html".to_string()].into_iter().collect();
 
 	assert_eq!(
 		Validate::Unreferenced(&Graph, &Expected),

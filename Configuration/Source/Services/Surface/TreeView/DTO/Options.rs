@@ -17,7 +17,7 @@
 /// The configuration options of a registered tree view.
 #[derive(Serialize, Deserialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct DTOOptionsRow {
 	/// Whether multiple items may be selected at once.
 	#[serde(default)]
 	pub CanSelectMany:bool,

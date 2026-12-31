@@ -4,22 +4,22 @@
 #[test]
 fn Fn() {
 	for (Name, Lane) in [
-		("High", Priority::Enum::High),
-		("Normal", Priority::Enum::Normal),
-		("Low", Priority::Enum::Low),
+		("High", Priority::ChannelPriorityEnum::High),
+		("Normal", Priority::ChannelPriorityEnum::Normal),
+		("Low", Priority::ChannelPriorityEnum::Low),
 	] {
 		let mut Row = BaseEntry();
 
-		Row.Priority = Lane;
+		Row.Body.Priority = Lane;
 
-		let Text = serde_json::to_string(&Row).expect("serialize");
+		let Text = serde_json::to_string(&Row.Body).expect("serialize");
 
-		let Parsed:Entry = serde_json::from_str(&Text).expect("deserialize");
+		let Parsed:EntryBody = serde_json::from_str(&Text).expect("deserialize");
 
 		assert_eq!(Parsed.Priority, Lane);
 
 		assert_eq!(
-			serde_json::to_value(&Row).expect("value")["Priority"],
+			serde_json::to_value(&Row.Body).expect("value")["Priority"],
 			Name
 		);
 
@@ -28,11 +28,11 @@ fn Fn() {
 		assert_eq!(PriorityFromName(Name), Some(Lane));
 	}
 
-	let mut Value = serde_json::to_value(BaseEntry()).expect("value");
+	let mut Value = serde_json::to_value(&BaseEntry().Body).expect("value");
 
 	Value["Priority"] = serde_json::Value::String("Urgent".to_string());
 
-	assert!(serde_json::from_value::<Entry>(Value).is_err());
+	assert!(serde_json::from_value::<EntryBody>(Value).is_err());
 }
 
 use Common::{
@@ -49,6 +49,7 @@ use Common::{
 				Direction,
 				EffectClaimRef,
 				Entry,
+				EntryBody,
 				HandlerRef,
 				Kind,
 				Plane,

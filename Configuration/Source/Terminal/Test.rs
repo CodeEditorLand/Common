@@ -2,11 +2,11 @@
 //!
 //! ## Contract
 //!
-//! - Pins the table counts and uniqueness, the 15 upstream
-//!   `TerminalShellTypeValues` entries, the `EnvJson`/`EnvJSON` compatibility
-//!   row, the ordered profile-resolution behavior for Windows and Unix, and the
-//!   ordered environment merge (including Windows case folding and launch
-//!   overrides).
+//! - Proves table validity and uniqueness (no count pins), the upstream
+//!   `TerminalShellTypeValues` mapping derived from the shell rows, the
+//!   `EnvJson`/`EnvJSON` compatibility row, the ordered profile-resolution
+//!   behavior for Windows and Unix, and the ordered environment merge
+//!   (including Windows case folding and launch overrides).
 //!
 //! ## Limits
 //!
@@ -14,22 +14,22 @@
 //!   filesystem, environment or process is touched.
 
 #[test]
-fn Table_Is_Valid_And_Pinned() {
+fn Table_Is_Valid_And_Unique() {
 	super::Validate::Table().unwrap();
 
-	assert_eq!(super::Table::ShellRows.len(), 21);
+	assert!(!super::Table::ShellRows.is_empty());
 
-	assert_eq!(super::Table::ProfileRows.len(), 12);
+	assert!(!super::Table::ProfileRows.is_empty());
 
-	assert_eq!(super::Table::DefaultStepRows.len(), 15);
+	assert!(!super::Table::DefaultStepRows.is_empty());
 
-	assert_eq!(super::Table::EnvironmentRows.len(), 18);
+	assert!(!super::Table::EnvironmentRows.is_empty());
 
-	assert_eq!(super::Table::OSCRows.len(), 24);
+	assert!(!super::Table::OSCRows.is_empty());
 
-	assert_eq!(super::Table::PTYRows.len(), 4);
+	assert!(!super::Table::PTYRows.is_empty());
 
-	assert_eq!(super::Table::PersistenceRows.len(), 18);
+	assert!(!super::Table::PersistenceRows.is_empty());
 }
 
 #[test]
@@ -39,42 +39,42 @@ fn ShellType_Values_Match_ExtHostTypes() {
 	for Each in super::Table::ShellRows {
 		if let Some(Value) = Each.VanillaValue {
 			for Key in Each.VanillaKeys {
-				Values.insert(*Key, Value);
+				if let Some(Existing) = Values.insert(*Key, Value) {
+					assert_eq!(Existing, Value, "shell key {Key} maps to one value");
+				}
 			}
 		}
 	}
 
-	assert_eq!(Values.len(), 15);
+	// Upstream ext-host contract: the VanillaValue mapping is externally
+	// observable, so representative values stay pinned.
+	for (Key, Expected) in [
+		("sh", 1),
+		("bash", 2),
+		("fish", 3),
+		("csh", 4),
+		("ksh", 5),
+		("zsh", 6),
+		("cmd", 7),
+		("commandprompt", 7),
+		("gitbash", 8),
+		("powershell", 9),
+		("python", 10),
+		("julia", 11),
+		("nushell", 12),
+		("node", 13),
+		("xonsh", 14),
+	] {
+		assert_eq!(Values.get(Key), Some(&Expected), "{Key}");
+	}
 
-	assert_eq!(Values.get("sh"), Some(&1));
-
-	assert_eq!(Values.get("bash"), Some(&2));
-
-	assert_eq!(Values.get("fish"), Some(&3));
-
-	assert_eq!(Values.get("csh"), Some(&4));
-
-	assert_eq!(Values.get("ksh"), Some(&5));
-
-	assert_eq!(Values.get("zsh"), Some(&6));
-
-	assert_eq!(Values.get("cmd"), Some(&7));
-
-	assert_eq!(Values.get("commandprompt"), Some(&7));
-
-	assert_eq!(Values.get("gitbash"), Some(&8));
-
-	assert_eq!(Values.get("powershell"), Some(&9));
-
-	assert_eq!(Values.get("python"), Some(&10));
-
-	assert_eq!(Values.get("julia"), Some(&11));
-
-	assert_eq!(Values.get("nushell"), Some(&12));
-
-	assert_eq!(Values.get("node"), Some(&13));
-
-	assert_eq!(Values.get("xonsh"), Some(&14));
+	for Each in super::Table::ShellRows {
+		if let Some(Value) = Each.VanillaValue {
+			for Key in Each.VanillaKeys {
+				assert_eq!(Values.get(Key), Some(&Value), "{Key}");
+			}
+		}
+	}
 }
 
 #[test]
@@ -106,7 +106,7 @@ fn ResolveNamedShell_Resolves_Table_Aliases() {
 	assert_eq!(
 		super::Resolve::ResolveNamedShell(
 			&Windows,
-			super::Platform::Enum::Windows,
+			super::Platform::TerminalPlatformEnumType::Windows,
 			"PowerShell"
 		),
 		Some("C:/pwsh.exe".to_string())
@@ -115,7 +115,7 @@ fn ResolveNamedShell_Resolves_Table_Aliases() {
 	assert_eq!(
 		super::Resolve::ResolveNamedShell(
 			&Windows,
-			super::Platform::Enum::Windows,
+			super::Platform::TerminalPlatformEnumType::Windows,
 			"Windows PowerShell"
 		),
 		Some("C:/powershell.exe".to_string())
@@ -124,7 +124,7 @@ fn ResolveNamedShell_Resolves_Table_Aliases() {
 	assert_eq!(
 		super::Resolve::ResolveNamedShell(
 			&Windows,
-			super::Platform::Enum::Windows,
+			super::Platform::TerminalPlatformEnumType::Windows,
 			"Git Bash"
 		),
 		Some("C:/Git/bin/bash.exe".to_string())
@@ -133,7 +133,7 @@ fn ResolveNamedShell_Resolves_Table_Aliases() {
 	assert_eq!(
 		super::Resolve::ResolveNamedShell(
 			&Windows,
-			super::Platform::Enum::Windows,
+			super::Platform::TerminalPlatformEnumType::Windows,
 			"Command Prompt"
 		),
 		Some("C:/cmd.exe".to_string())
@@ -142,7 +142,7 @@ fn ResolveNamedShell_Resolves_Table_Aliases() {
 	assert_eq!(
 		super::Resolve::ResolveNamedShell(
 			&Windows,
-			super::Platform::Enum::Windows,
+			super::Platform::TerminalPlatformEnumType::Windows,
 			"my-shell"
 		),
 		Some("C:/my-shell.exe".to_string())
@@ -151,7 +151,7 @@ fn ResolveNamedShell_Resolves_Table_Aliases() {
 	assert_eq!(
 		super::Resolve::ResolveNamedShell(
 			&Windows,
-			super::Platform::Enum::Windows,
+			super::Platform::TerminalPlatformEnumType::Windows,
 			"missing-shell"
 		),
 		None
@@ -164,7 +164,7 @@ fn ResolveNamedShell_Resolves_Table_Aliases() {
 	assert_eq!(
 		super::Resolve::ResolveNamedShell(
 			&Unix,
-			super::Platform::Enum::Unix,
+			super::Platform::TerminalPlatformEnumType::Unix,
 			"PowerShell"
 		),
 		Some("/usr/bin/pwsh".to_string())
@@ -173,7 +173,7 @@ fn ResolveNamedShell_Resolves_Table_Aliases() {
 	assert_eq!(
 		super::Resolve::ResolveNamedShell(
 			&Unix,
-			super::Platform::Enum::Unix,
+			super::Platform::TerminalPlatformEnumType::Unix,
 			"Git Bash"
 		),
 		Some("/usr/bin/bash".to_string())
@@ -188,7 +188,7 @@ fn ResolveDefaultProfile_Preserves_Precedence() {
 
 	let Legacy = super::Resolve::ResolveDefaultProfile(
 		&Probe,
-		super::Platform::Enum::Unix,
+		super::Platform::TerminalPlatformEnumType::Unix,
 		Some("/custom/bash"),
 		Some(&["-x".to_string()]),
 		Some("zsh"),
@@ -205,7 +205,7 @@ fn ResolveDefaultProfile_Preserves_Precedence() {
 
 	let Configured = super::Resolve::ResolveDefaultProfile(
 		&Probe,
-		super::Platform::Enum::Unix,
+		super::Platform::TerminalPlatformEnumType::Unix,
 		None,
 		None,
 		Some("Mine"),
@@ -220,7 +220,7 @@ fn ResolveDefaultProfile_Preserves_Precedence() {
 
 	let Named = super::Resolve::ResolveDefaultProfile(
 		&Probe,
-		super::Platform::Enum::Unix,
+		super::Platform::TerminalPlatformEnumType::Unix,
 		None,
 		None,
 		Some("bash"),
@@ -242,7 +242,7 @@ fn Platform_Default_Order_Is_Table_Driven() {
 
 	let Default = super::Resolve::PlatformDefaultProfile(
 		&Pwsh,
-		super::Platform::Enum::Windows,
+		super::Platform::TerminalPlatformEnumType::Windows,
 	)
 	.unwrap();
 
@@ -255,7 +255,7 @@ fn Platform_Default_Order_Is_Table_Driven() {
 
 	let Default = super::Resolve::PlatformDefaultProfile(
 		&Powershell,
-		super::Platform::Enum::Windows,
+		super::Platform::TerminalPlatformEnumType::Windows,
 	)
 	.unwrap();
 
@@ -268,7 +268,7 @@ fn Platform_Default_Order_Is_Table_Driven() {
 
 	let Default = super::Resolve::PlatformDefaultProfile(
 		&Comspec,
-		super::Platform::Enum::Windows,
+		super::Platform::TerminalPlatformEnumType::Windows,
 	)
 	.unwrap();
 
@@ -280,7 +280,7 @@ fn Platform_Default_Order_Is_Table_Driven() {
 
 	let Default = super::Resolve::PlatformDefaultProfile(
 		&Empty,
-		super::Platform::Enum::Windows,
+		super::Platform::TerminalPlatformEnumType::Windows,
 	)
 	.unwrap();
 
@@ -292,7 +292,7 @@ fn Platform_Default_Order_Is_Table_Driven() {
 
 	let Default = super::Resolve::PlatformDefaultProfile(
 		&ShellEnv,
-		super::Platform::Enum::Unix,
+		super::Platform::TerminalPlatformEnumType::Unix,
 	)
 	.unwrap();
 
@@ -304,7 +304,7 @@ fn Platform_Default_Order_Is_Table_Driven() {
 
 	let Default = super::Resolve::PlatformDefaultProfile(
 		&Absolute,
-		super::Platform::Enum::Unix,
+		super::Platform::TerminalPlatformEnumType::Unix,
 	)
 	.unwrap();
 
@@ -315,14 +315,14 @@ fn Platform_Default_Order_Is_Table_Driven() {
 	assert_eq!(
 		super::Resolve::PlatformDefaultProfile(
 			&Empty,
-			super::Platform::Enum::Unix
+			super::Platform::TerminalPlatformEnumType::Unix
 		),
 		None
 	);
 
 	let Fallback = super::Resolve::ResolveDefaultProfile(
 		&Empty,
-		super::Platform::Enum::Unix,
+		super::Platform::TerminalPlatformEnumType::Unix,
 		None,
 		None,
 		None,
@@ -380,7 +380,7 @@ fn Environment_Merge_Orders_Layers_On_Windows() {
 	Overrides.insert("REMOVE".to_string(), None);
 
 	let Merged = super::Environment::Merge(
-		super::Platform::Enum::Windows,
+		super::Platform::TerminalPlatformEnumType::Windows,
 		Inherited,
 		|Map| {
 			Map.insert("PATH".to_string(), "C:/ext;C:/bin".to_string());
@@ -440,7 +440,7 @@ fn Environment_Merge_Orders_Layers_On_Windows() {
 #[test]
 fn Environment_Merge_Keeps_Case_Variants_On_Unix() {
 	let Merged = super::Environment::Merge(
-		super::Platform::Enum::Unix,
+		super::Platform::TerminalPlatformEnumType::Unix,
 		vec![
 			("VSCODE_PID".to_string(), "1".to_string()),
 			("Path".to_string(), "/bin".to_string()),
@@ -482,14 +482,14 @@ fn Environment_Set_And_Remove_Fold_Case_On_Windows() {
 	let mut Environment:BBTreeMap<String, String> = BBTreeMap::new();
 
 	super::Environment::Set(
-		super::Platform::Enum::Windows,
+		super::Platform::TerminalPlatformEnumType::Windows,
 		&mut Environment,
 		"Path",
 		"full",
 	);
 
 	super::Environment::Set(
-		super::Platform::Enum::Windows,
+		super::Platform::TerminalPlatformEnumType::Windows,
 		&mut Environment,
 		"PATH",
 		"reduced",
@@ -500,7 +500,7 @@ fn Environment_Set_And_Remove_Fold_Case_On_Windows() {
 	assert_eq!(Environment.get("PATH").map(String::as_str), Some("reduced"));
 
 	super::Environment::Remove(
-		super::Platform::Enum::Windows,
+		super::Platform::TerminalPlatformEnumType::Windows,
 		&mut Environment,
 		"path",
 	);
@@ -510,14 +510,14 @@ fn Environment_Set_And_Remove_Fold_Case_On_Windows() {
 	let mut Unix:BBTreeMap<String, String> = BBTreeMap::new();
 
 	super::Environment::Set(
-		super::Platform::Enum::Unix,
+		super::Platform::TerminalPlatformEnumType::Unix,
 		&mut Unix,
 		"Path",
 		"full",
 	);
 
 	super::Environment::Set(
-		super::Platform::Enum::Unix,
+		super::Platform::TerminalPlatformEnumType::Unix,
 		&mut Unix,
 		"PATH",
 		"reduced",

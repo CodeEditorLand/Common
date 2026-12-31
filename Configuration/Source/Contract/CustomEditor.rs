@@ -24,7 +24,7 @@
 /// An abstract service contract for an environment component that can manage
 /// the registration and resolution of custom, Webview-based editors.
 #[async_trait]
-pub trait Trait: Environment::Trait + Send + Sync {
+pub trait ContractCustomEditor: Environment::RuntimeEnvironment + Send + Sync {
 	/// Registers a new custom editor provider from an extension.
 	///
 	/// # Parameters
@@ -41,7 +41,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		ViewType:String,
 
 		OptionsValue:Value,
-	) -> Result<(), Common::Enum>;
+	) -> Result<(), Common::ErrorCommon>;
 
 	/// Unregisters a previously registered custom editor provider.
 	///
@@ -55,7 +55,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		ViewType:String,
-	) -> Result<(), Common::Enum>;
+	) -> Result<(), Common::ErrorCommon>;
 
 	/// A notification sent from the extension host (`Cocoon`) to the main host
 	/// (`Mountain`) when a custom document is saved by the user in the UI.
@@ -73,7 +73,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		ViewType:String,
 
 		ResourceURI:Url,
-	) -> Result<(), Common::Enum>;
+	) -> Result<(), Common::ErrorCommon>;
 
 	/// A request sent from the main host (`Mountain`) to the extension host
 	/// (`Cocoon`) to resolve the content for a custom editor.
@@ -95,7 +95,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		ResourceURI:Url,
 
 		WebviewPanelHandle:String,
-	) -> Result<(), Common::Enum>;
+	) -> Result<(), Common::ErrorCommon>;
 }
 
 use async_trait::async_trait;

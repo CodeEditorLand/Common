@@ -1,10 +1,10 @@
 //! # Transport::Error::CircuitBreakerOpen: Struct method
 
 /// Convenience constructors for common transport errors.
-impl Struct {
+impl MessageErrorRow {
 	/// Circuit breaker open error: request rejected due to circuit breaker.
 	pub fn CircuitBreakerOpen() -> Self {
-		Self::New(Code::Enum::CircuitBreakerOpen, "Circuit breaker is open")
+		Self::New(Code::StrategyCodeEnum::CircuitBreakerOpen, "Circuit breaker is open")
 			.WithTransportKind("unknown")
 	}
 }
@@ -12,4 +12,4 @@ impl Struct {
 use std::fmt;
 
 use crate::Transport::Strategy::Code;
-use super::super::super::Struct;
+use super::super::super::MessageErrorRow;

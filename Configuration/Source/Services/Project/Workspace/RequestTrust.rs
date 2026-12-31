@@ -29,8 +29,8 @@
 /// granted.
 pub fn Fn(
 	Options:Option<Value>,
-) -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, bool> {
-	Action::Struct::New(Arc::new(move |Capability:Arc<dyn Provider::Trait>| {
+) -> Action::EffectActionRow<Arc<dyn Provider::WorkspaceProviderTrait>, Common::ErrorCommon, bool> {
+	Action::EffectActionRow::New(Arc::new(move |Capability:Arc<dyn Provider::WorkspaceProviderTrait>| {
 		let OptionsClone = Options.clone();
 
 		Box::pin(

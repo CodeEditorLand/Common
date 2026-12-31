@@ -3,9 +3,9 @@
 /// One language-model chat message.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct ChatLanguageModelChatMessage {
 	/// The message's author.
-	pub Role:Option<super::LanguageModelChatMessageRole::Enum>,
+	pub Role:Option<super::LanguageModelChatMessageRole::ChatLanguageModelChatMessageRole>,
 
 	/// The message's content, opaque because each part kind has its own
 	/// shape.

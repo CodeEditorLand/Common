@@ -19,7 +19,7 @@
 /// This is primarily implemented by the application runtime, which needs to
 /// provide access to the environment it manages so that actions can be
 /// executed with the correct context and capabilities.
-pub trait Trait {
+pub trait EnvironmentHas {
 	/// The specific, concrete type of the environment this struct holds.
 	type EnvironmentType: EnvironmentTrait;
 
@@ -31,4 +31,4 @@ mod ImplTrait;
 
 use std::sync::Arc;
 
-use crate::Environment::Trait as EnvironmentTrait;
+use crate::Environment::RuntimeEnvironment as EnvironmentTrait;

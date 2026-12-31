@@ -2,7 +2,7 @@
 
 /// A reference to the payload shape of a manifest row.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct Struct {
+pub struct ReferenceShapeRef {
 	/// The shape name (e.g. a method or message name).
 	pub Name:String,
 
@@ -11,7 +11,7 @@ pub struct Struct {
 	pub SchemaID:String,
 
 	/// Which owner the shape comes from.
-	pub Source:ShapeSource::Enum,
+	pub Source:ShapeSource::VocabularyShapeSource,
 }
 
 /// The empty shape: `Source = None`, empty name and schema id.

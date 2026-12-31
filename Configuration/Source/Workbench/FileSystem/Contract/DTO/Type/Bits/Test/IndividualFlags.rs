@@ -3,7 +3,7 @@
 /// `Contains` tests every bit for a normal flag.
 #[test]
 fn Fn() {
-	let FileEntry = Struct::New(File);
+	let FileEntry = BitsRecordRow::New(File);
 
 	assert!(FileEntry.IsFile());
 
@@ -11,7 +11,7 @@ fn Fn() {
 
 	assert!(!FileEntry.IsSymbolicLink());
 
-	let DirectoryEntry = Struct::New(Directory);
+	let DirectoryEntry = BitsRecordRow::New(Directory);
 
 	assert!(DirectoryEntry.IsDirectory());
 
@@ -21,5 +21,5 @@ fn Fn() {
 use super::super::{
 	Directory::Const as Directory,
 	File::Const as File,
-	Struct,
+	BitsRecordRow,
 };

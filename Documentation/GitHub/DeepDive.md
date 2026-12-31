@@ -17,21 +17,22 @@ The Rust crate root is `Configuration/Source/Library.rs`; the manifest is
 ## Table of Contents 📑
 
 1. [Overview](#overview)
-2. [Design Principles](#design-principles)
-3. [Effect System](#effect-system)
-4. [Environment and Capability Resolution](#environment-and-capability-resolution)
-5. [Error Model](#error-model)
-6. [Data Transfer Objects](#data-transfer-objects)
-7. [Service Contracts](#service-contracts)
-8. [Transport Layer](#transport-layer)
-9. [Telemetry](#telemetry)
-10. [Assembly, Export and Boundary](#assembly-export-and-boundary)
-11. [Build and Bundler Defines](#build-and-bundler-defines)
-12. [Domain Policy Tables](#domain-policy-tables)
-13. [TypeScript Companions](#typescript-companions)
-14. [Tests](#tests)
-15. [Development Guidelines](#development-guidelines)
-16. [Related Documentation](#related-documentation)
+2. [Canonical Type System](#canonical-type-system)
+3. [Design Principles](#design-principles)
+4. [Effect System](#effect-system)
+5. [Environment and Capability Resolution](#environment-and-capability-resolution)
+6. [Error Model](#error-model)
+7. [Data Transfer Objects](#data-transfer-objects)
+8. [Service Contracts](#service-contracts)
+9. [Transport Layer](#transport-layer)
+10. [Telemetry](#telemetry)
+11. [Assembly, Export and Boundary](#assembly-export-and-boundary)
+12. [Build and Bundler Defines](#build-and-bundler-defines)
+13. [Domain Policy Tables](#domain-policy-tables)
+14. [TypeScript Companions](#typescript-companions)
+15. [Tests](#tests)
+16. [Development Guidelines](#development-guidelines)
+17. [Related Documentation](#related-documentation)
 
 ---
 
@@ -52,6 +53,74 @@ implement the contracts.
 | Shared policy tables   | `Configuration/Source/Domain/`                                                                                                                                                                                                                 | Agent, probe, profile, route-shell, lifecycle and Tauri-config policy                                                        |
 | Build, assembly, gates | `Configuration/Source/Runtime/`                                                                                                                                                                                                                | Assembly, Export, Boundary, Build, Surface, Home, Utility and the top-level DTO                                              |
 | TypeScript companions  | `Configuration/Source/*.ts`, `Configuration/Source/Container/`, `Configuration/Source/EffectSmol/`, `Configuration/Source/Errors/`, `Configuration/Source/PubSub/`, `Configuration/Source/Ref/`, `Configuration/Source/Result/`, `TypeScript/` | Dependency-free runtime helpers and Workers crypto/access helpers                                                            |
+| Canonical type system  | `Configuration/Source/Notice.rs`, `Configuration/Source/NoticeSupport.rs`, `Configuration/Source/Surface.rs` + `Surface/`, `Substrate/Carrier/Source/Ontology.rs` + `Ontology/` | `Container<Subject: Kind>` = `Notice<Subject: Kind>` over `Substrate/Carrier`; `Row`/`Item`, `Link<R>`/`Edge<R>`, `Facet`/`Facets`, `Channel`, `Placeholder`, Container measurement types, `Define_Notice_Kind!`, Surface domain views and the Canonical Type Ontology layer (`TypeDescriptor`/`TypeRegistry`/`TypeGraph`/`TypeRelation`/`TypeFamily`/`TypeRole`/`Capability`/`UniversalType`) |
+
+---
+
+## Canonical Type System 📐
+
+`Configuration/Source/Notice.rs` and `Configuration/Source/NoticeSupport.rs`
+re-export the domain-neutral `Substrate/Carrier` crate (`pub use Carrier::*;`)
+and add Common domain subjects and aliases. `Container<Subject: Kind>` is the
+universal row with 18 typed slot generics (`NoticeID`, `Body`, `Status`,
+`Authority`, `Rule`, `Origin`, `Measure`, `Context`, `Link`, `Ability`, `View`,
+`Store`, `Layout`, `Wire`, `Shape`, `Channel`, `Facets`); `Notice<Subject: Kind>`
+is its alias/Item role; `Row<Subject> = Item<Subject> = Container<Subject>`;
+`Kind` binds the typed slots and body validator. `Link<R>` =
+`Container<RelationSubject<R>>` with `Edge<R> = Link<R>`, closed
+`RelationKind::Enum`/`Relation` markers and `RelationRow::Struct`; `Facet` =
+`Container<FacetKind>` with typed `Facets`; `Channel`/
+`NoticeChannelRoute`/`NoticeChannelDelivery`; `Placeholder<Container =
+ContainerRef, Notice = EntityID>` typed holes; Container measurement types
+(`ContainerUnit`/`C`, `ContainerCount`, `ContainerWeight`, `ContainerRatio`,
+`ContainerDimension::Enum`, `ContainerQuantity<Dimension>`, `ContainerRange`,
+`ContainerDelta`, `ContainerRate`, `ContainerScore`, `ContainerMeasure`,
+`ContainerSample`/`Series`/`Histogram`/`Distribution`); and
+`Define_Notice_Kind!` for Common domain subjects (`SurfaceKind`, `TypeShapeKind`,
+`GapKind`, `ProcessKind`, `KnowledgeKind`, `EffectKind`, and the other subjects).
+
+`Surface` is a thin domain namespace over `Notice<SurfaceKind>`
+(`Container<SurfaceKind>`), not a parallel root. Its domain views are `Kind`,
+`Pattern`, `State`, `Validate` (with `Conform`), `Measurement`, `Descriptor`,
+`TypeShape` (`TypeShape.rs` + `TypeShape/Description.rs` + `TypeShape/Fact.rs`,
+`DescriptionCatalog`, `ShapeFactCatalog`, `TypeShape` alias =
+`Common::Notice::TypeShape`), `Gap` (with `Gap/Graph.rs`), `Report`, `Project`,
+`Operation`, `Process`, `Knowledge`, `Effect`, `Facet`, `Channel` and `Mapping`;
+`Surface::Path`/`Identity` stay as the runtime surface identity grammar. The old
+`Surface::Graph`/`Schema`/`Closure` and `SurfaceTaxonomy` copies,
+`FacetDescriptor`, `NoticeCompat`/`NoticeEdge`/`NoticeNode`/`NoticeGap`, the
+`Schema` trait/`Instance`/`Catalog`/`Knowledge`/`Buffer` duplicates and the
+`Schema_Instance*`/`Role_Specialization*`/`Schema_Node*` macros are deleted.
+`Common::Services::Surface` is the interface-facing service-contract module, not
+the framework; the transport policy enum
+`Common::Communication::Transport::Policy::Carrier` is renamed
+`TransportCarrier`.
+
+The Canonical Type Ontology metadata layer lives at
+`Substrate/Carrier/Source/Ontology.rs` + `Source/Ontology/{Identity,
+Classification,Capabilities,Descriptor,Relations,Instances,Registry,
+UniversalType,Validation}.rs`, exposed as `Carrier::Ontology`, `Carrier::*` and
+`Common::Ontology`/`Common::Notice::*`. Public names: `TypeID` (alias
+`NoticeID`), `FamilyID`, `TypeName`, `TypeFamily::Enum`, `TypeCategory::Enum`,
+`MetaType::Enum`, `TypeRole::Enum`, `Capability::Enum` (closed with
+`ALL`/`As_Str`/`From_Str`), `TypeDescriptor` =
+`Container<TypeDescriptorKind>`, `TypeDescriptorKind`,
+`TypeDescriptorRow::Struct`, `TypeField`/`SlotDescriptor`/`Slot::Enum`,
+`TypeRelation` markers re-exported with `TypeRelation::Enum` =
+`RelationKind::Enum`, `TypeLink<R>` = `Link<R>`, `RelationRow`,
+`TypeRegistry`/`TypeRegistryKind`/`TypeRegistryRow`,
+`TypeGraph`/`TypeGraphKind`/`TypeGraphRow`, `TypeSchema` = `Kind`,
+`SchemaFields`, `TypeInstance`/`TypeID`,
+`UniversalType`/`UniversalTypeKind`/`UniversalTypeRow`, `CapabilityProfile::Struct`,
+and validation functions `Validate_Descriptor_Body`, `Validate_Descriptor`,
+`Validate_Registry_Body`, `Validate_Graph_Body`, `Validate_UniversalType_Body`,
+`Validate_Relation_Row`, `Validate_Field`, `Validate_Slot`,
+`Validate_Classification`, `Is_Acyclic`, plus `Container_Profile`/
+`Notice_Profile`/`Container_Roles`/`Notice_Roles`/`Container_Capabilities`/
+`Notice_Capabilities`. The typed migration manifest lives at
+`Substrate/Carrier/Source/Ontology/Migration.rs` + `Migration/**`
+(`MigrationStatus::Enum`, `CompatibilityRequirement::Enum`). See
+[Container / Carrier Algebra](../../../../Documentation/GitHub/ContainerCarrierAlgebra.md).
 
 ---
 
@@ -68,6 +137,7 @@ implement the contracts.
 | **Single Define Table**      | Bundler defines live in one Rust table and are mirrored to [Wind][Wind] 🍃 so bundlers cannot drift.                     | `Configuration/Source/Runtime/Build/`                                                                                        |
 | **Purity**                   | No gRPC server, network transport implementation or Tauri application logic; `tauri` supplies only the error conversion. | `Cargo.toml`, `Configuration/Source/Runtime/Error.rs`                                                                        |
 | **Boundary Gate**            | The product-plane boundary gate refuses forbidden tokens, forbidden dependencies, local ledgers and facades.             | `Configuration/Source/Runtime/Boundary.rs`                                                                                   |
+| **Canonical Row Algebra**    | Every concept is a typed Container/Notice row over the shared Carrier core; aliases and projections derive from one schema. | `Configuration/Source/Notice.rs`, `Configuration/Source/NoticeSupport.rs`, `Substrate/Carrier/Source/Ontology.rs`           |
 
 ---
 
@@ -385,7 +455,7 @@ fabricated empty result.
 | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `Transport::Retry::Decision`   | `DoNotRetry` when the failure is not retryable; otherwise `ReadOnly` retries, `Mutating` retries only when `Commit` is `NotStarted`, `Committed` returns `DoNotRetry`, `Unknown` returns `Unresolved`, and an unknown effect is `Unresolved`           |
 | `Transport::CircuitBreaker`    | Circuit-breaker state and configuration                                                                                                                                                                                                                |
-| `Transport::Manifest`          | Typed rows for entries and channels; `Wire` names `gRPCNative`, `gRPCWeb`, `TauriIPC`, `TauriChannel`, `TauriEvents`, `WebSocket`, `ElectronIPC` and `None`; `Lookup::Catalog::New` validates rows and refuses duplicate ids or unresolved channel ids |
+| `Transport::Manifest`          | Typed Container rows `EntryRow`/`ChannelRow` (Body `EntryBody`/`ChannelBody`, `NoticeID` + `Body.*`; `Entry`/`Channel` remain row aliases) for entries and channels; `Wire` names `gRPCNative`, `gRPCWeb`, `TauriIPC`, `TauriChannel`, `TauriEvents`, `WebSocket`, `ElectronIPC` and `None`; `Lookup::Catalog::New` validates rows and refuses duplicate ids or unresolved channel ids |
 | `Transport::Selector`          | Admits each candidate through `Admission::Decide` before scoring; default priority order is `WASM`, then `gRPC` on `wasm32` or `IPC`, then `gRPC` elsewhere; refuses with `NotFound` when no candidate is eligible                                     |
 | `Transport::Time::Timestamp`   | `Type = u64`, microseconds since the Unix epoch; `System::Struct::Now` returns `0` on a pre-epoch clock error                                                                                                                                          |
 | `Transport::Time::Correlation` | UUID correlation ids                                                                                                                                                                                                                                   |
@@ -549,8 +619,9 @@ metadata maps and the `InvalidArgument` refusal.
   the TypeScript mirror and its `ResolveDefines` function.
 - `Build::Dev` is the Rust provider for the dev-only defines (`__DEV__`,
   `__TRACK_DISPOSABLES__`); `Build::Increment` provides `__INCREMENT__`.
-- `Build::Define::tests::DefineMirrorAgrees` asserts that every row and the row
-  count of the table match the [Wind][Wind] 🍃 mirror.
+- The shared define-table behavior tests assert the Rust table and the
+  [Wind][Wind] 🍃 TypeScript mirror agree bidirectionally without pinning a row
+  count.
 
 ---
 
@@ -579,7 +650,10 @@ re-listing paths or names.
 The TypeScript entries beside the Rust source are dependency-free runtime
 helpers. They are TypeScript modules, not Rust types, and `EffectSmol` is not
 the Effect-TS library; neither [`Wind`][Wind] 🍃 nor [`Cocoon`][Cocoon] 🦋
-depends on Effect-TS.
+depends on Effect-TS. `Configuration/Source/Container.ts` is the service-token
+container helper (a distinct, service-locator concern); it is not the canonical
+`Container<Subject: Kind>` row and follows the Container/Carrier conversion for
+first-party TypeScript code.
 
 | Entry                                | Contract                                                                                                                                                                                                                            | Limits                                                                                                                                                                              |
 | ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -609,6 +683,7 @@ Rust integration targets are declared in `Cargo.toml` and live under `Test/`:
 | `Test/Boundary.rs`          | `Common::Boundary_Tests!(Common)` and the token exception for the product-owned writer                    |
 | `Test/IPCVocabulary.rs`     | IPC channel vocabulary constants, aliases, normalisation and uniqueness                                   |
 | `Test/Surface.rs`           | Surface identity classification/validation and path builder/extractor round trips                         |
+| `Test/TypeSystem.rs`        | Container/Notice row aliases, Kind slot validation, NoticeStatus lifecycle, Facets, Channel and typed slot contracts (`Test/TypeSystem/**`) |
 | `Test/TransportManifest.rs` | Transport manifest entry, channel, wire, validation and catalog lookups                                   |
 
 TypeScript tests live under `tests/` and are discovered by `vitest.config.ts`

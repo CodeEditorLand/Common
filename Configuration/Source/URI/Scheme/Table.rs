@@ -1137,6 +1137,6 @@ pub const Rows:&[Row] = &[
 ];
 
 use super::{
-	Capability::Enum as Capability,
+	Capability::SchemeCapabilityEnum as Capability,
 	Row::{Authority, Family, Match, Navigation, PathRule, Row},
 };

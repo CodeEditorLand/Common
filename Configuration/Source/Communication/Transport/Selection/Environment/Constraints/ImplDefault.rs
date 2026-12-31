@@ -1,6 +1,6 @@
 //! # Transport::Environment::Constraints::Default: Struct implementation
 
-impl Default for Struct {
+impl Default for EnvironmentConstraints {
 	fn default() -> Self {
 		Self {
 			AllowedTransports:Vec::new(),
@@ -18,4 +18,4 @@ use crate::Transport::{
 	Environment::{PerformanceLevel, ReliabilityLevel},
 	Type,
 };
-use super::Struct;
+use super::EnvironmentConstraints;

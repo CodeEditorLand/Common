@@ -25,7 +25,7 @@
 //! module.
 
 /// Runtime telemetry configuration loaded from environment variables.
-pub struct Struct {
+pub struct TelemetryConfigurationRow {
 	/// Master telemetry capture toggle, read from `Capture`; default `false`.
 	pub Capture:bool,
 

@@ -15,7 +15,7 @@
 /// A batch of changes applied across multiple files in the workspace.
 #[derive(Serialize, Deserialize, Debug, Clone, Default)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct RuntimeDTO {
 	/// A list of text edits to apply, grouped by resource URI.
 	/// The structure is `[ [uri_dto, [text_edit_dto, ...]], ... ]`
 	pub Edits:Vec<(Value, Vec<Value>)>,

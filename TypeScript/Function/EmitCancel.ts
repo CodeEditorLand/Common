@@ -26,6 +26,8 @@
  *   locally.
  * - The timestamp is read from the clock at envelope construction; tests
  *   inject `CreateManualClock` for deterministic timestamps.
+ * - Atom classification: `CancelInvoke` is a callback signature atom; the
+ *   fire-and-forget envelope is a wire DTO, not a Container row.
  */
 
 import {

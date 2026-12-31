@@ -3,7 +3,7 @@
 /// The parameters of one text-search query.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct SearchTextSearchQuery {
 	/// The text pattern to search for.
 	pub Pattern:String,
 

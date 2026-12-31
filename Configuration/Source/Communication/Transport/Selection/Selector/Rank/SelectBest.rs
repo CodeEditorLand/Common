@@ -1,6 +1,6 @@
 //! # Transport::Selector::Rank::SelectBest: selects the best transport based on context and capabilities
 
-impl super::super::Struct {
+impl super::super::SelectionSelectorRow {
 	/// Selects the best transport based on context and capabilities.
 	///
 	/// Admission runs first: a transport that cannot meet a required feature is
@@ -13,15 +13,15 @@ impl super::super::Struct {
 	pub fn SelectBest(
 		&self,
 
-		Context:&Context::Struct,
-	) -> Result<String, Error::Struct> {
+		Context:&Context::MessageContextRow,
+	) -> Result<String, Error::MessageErrorRow> {
 		let mut Candidates = Vec::new();
 
 		for TransportKind in self.PriorityOrder.iter() {
 			match super::super::Admission::Fn(*TransportKind, Context) {
-				super::super::Admission::Enum::Refused(_) => continue,
+				super::super::Admission::SelectorAdmission::Refused(_) => continue,
 
-				super::super::Admission::Enum::Eligible => {},
+				super::super::Admission::SelectorAdmission::Eligible => {},
 			}
 
 			Candidates.push((
@@ -36,7 +36,7 @@ impl super::super::Struct {
 			.first()
 			.map(|(TransportKind, _)| TransportKind.AsString().to_string())
 			.ok_or_else(|| {
-				Error::Struct::NotFound(
+				Error::MessageErrorRow::NotFound(
 					"No suitable transport available for current context",
 				)
 			})

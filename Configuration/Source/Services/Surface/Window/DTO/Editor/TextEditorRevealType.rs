@@ -3,7 +3,7 @@
 /// How a range is revealed in a text editor.
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[repr(u8)]
-pub enum Enum {
+pub enum EditorTextEditorRevealType {
 	/// The default reveal behaviour.
 	Default = 0,
 

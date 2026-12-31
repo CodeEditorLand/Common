@@ -23,7 +23,7 @@
 /// system operations like creating, deleting, or renaming files. This trait
 /// isolates the logic of applying such edits.
 #[async_trait]
-pub trait Trait: Environment::Trait + Send + Sync {
+pub trait WorkspaceEditApplier: Environment::RuntimeEnvironment + Send + Sync {
 	/// Applies the given workspace edit to the workspace.
 	///
 	/// # Parameters
@@ -40,8 +40,8 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	async fn ApplyWorkSpaceEdit(
 		&self,
 
-		EditDTO:DTO::Struct,
-	) -> Result<bool, Common::Enum>;
+		EditDTO:DTO::RuntimeDTO,
+	) -> Result<bool, Common::ErrorCommon>;
 }
 
 use async_trait::async_trait;

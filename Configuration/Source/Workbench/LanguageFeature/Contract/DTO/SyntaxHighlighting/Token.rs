@@ -11,7 +11,7 @@
 	Serialize, Deserialize, Debug, Clone, Copy, Default, PartialEq, Eq,
 )]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct SyntaxHighlightingToken {
 	/// The number of characters the token spans.
 	pub Length:u32,
 

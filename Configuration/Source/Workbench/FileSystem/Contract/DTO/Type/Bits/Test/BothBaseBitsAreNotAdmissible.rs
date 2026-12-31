@@ -4,11 +4,11 @@
 /// make an impossible value representable.
 #[test]
 fn Fn() {
-	assert!(!Struct::New(File | Directory).IsAdmissible());
+	assert!(!BitsRecordRow::New(File | Directory).IsAdmissible());
 }
 
 use super::super::{
 	Directory::Const as Directory,
 	File::Const as File,
-	Struct,
+	BitsRecordRow,
 };

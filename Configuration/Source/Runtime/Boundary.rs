@@ -115,7 +115,7 @@ pub use Report::{
 	Detail_Prefix::Fn as Detail_Prefix,
 	Fn as Report,
 	Passed_Base::Fn as Passed_Base,
-	Summary::Struct as Summary,
+	Summary::ReportSummaryRow as Summary,
 	With::Fn as Report_With,
 };
 pub use Rule::{

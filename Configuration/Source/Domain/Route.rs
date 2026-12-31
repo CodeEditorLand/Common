@@ -2,9 +2,22 @@
 //!
 //! ## Contract
 //!
+//! - `Routes::Const`: the 45 numbered route rows (`R1`-`R43` plus the two
+//!   `R24` variants) with dimensions, typed `Axes`, closed policy, status, title
+//!   and notes; `Routes::Named_Rows`: the 35 named route rows (23 presets + 12
+//!   aliases) with closed policies; `Routes::Extra_Presets`: `Legacy` and
+//!   `Offline` (the two Wind presets `Presets::Const` omits). `Routes::Rows()`
+//!   returns all 80 `(Name, Policy)` rows in canonical order; `Routes::Find`,
+//!   `Find_Named`, `Find_Extra_Preset`, `Policy_Of`, `Shape_Of`, `Preset_Shape`,
+//!   `All_Presets` (25 presets) and `Validate` are the one accessor surface.
+//! - `Routes::Representative`: the representative Wind route id for each of the
+//!   23 route presets; `Representative_Of` resolves one (unknown names fall back
+//!   to `R3`).
 //! - `Presets::Const`: the 23 named route presets (`Name`, `Shell`,
 //!   `Workbench`, `ExtensionHost`, `Transport`, `Compile`).
-//! - `Profiles::Const`: the 39 build profile -> route preset rows.
+//! - `Profiles::Const`: the 48 build profile -> route preset rows (39 original
+//!   plus the 9 configured Wind profiles folded from Maintain's retired
+//!   `EXTRA_PROFILES` mirror).
 //! - `Overlays::Const`: the 13 `.env.Land.*` overlay -> implied route rows
 //!   (`None` for tier-only overlays that leave the route unchanged).
 //! - `MUST` keep these literal tuple tables as the single authored source:
@@ -38,3 +51,18 @@ pub mod Presets;
 
 /// Build profile -> route preset rows.
 pub mod Profiles;
+
+/// The one authored numbered-route, variant and named-route table.
+pub mod Routes;
+
+/// The closed route dimension enum families and their validator.
+pub mod Dimension;
+
+/// The canonical ordered route dimension lists and their validator.
+pub mod Dimensions;
+
+/// The canonical route environment key constants and default route.
+pub mod Environment;
+
+/// TypeScript route projections rendered from the canonical route table.
+pub mod Project;

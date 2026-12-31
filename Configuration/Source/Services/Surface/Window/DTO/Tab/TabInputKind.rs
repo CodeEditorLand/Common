@@ -3,7 +3,7 @@
 /// The kind of a tab's input, matching VS Code's `TabInputKind`.
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[repr(u8)]
-pub enum Enum {
+pub enum TabTabInputKind {
 	/// No recognised input.
 	UnknownInput = 0,
 

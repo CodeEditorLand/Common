@@ -25,8 +25,8 @@
 /// An `Action::Struct` that resolves to `()` on success.
 pub fn Fn(
 	Path:PathBuf,
-) -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, ()> {
-	Action::Struct::New(Arc::new(move |Capability:Arc<dyn Provider::Trait>| {
+) -> Action::EffectActionRow<Arc<dyn Provider::WorkspaceProviderTrait>, Common::ErrorCommon, ()> {
+	Action::EffectActionRow::New(Arc::new(move |Capability:Arc<dyn Provider::WorkspaceProviderTrait>| {
 		let PathClone = Path.clone();
 
 		Box::pin(async move { Capability.OpenFile(PathClone).await })

@@ -42,5 +42,5 @@ pub mod Detect;
 /// Verify a package's platform code signature on this host.
 pub mod Verify;
 
-/// Project the gate as a typed node of the universal contract graph.
+/// Project the gate as a canonical Container/Notice row and its `Verifies` links.
 pub mod Graph;

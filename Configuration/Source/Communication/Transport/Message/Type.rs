@@ -28,7 +28,7 @@
 	Serialize,
 	Deserialize,
 )]
-pub enum Enum {
+pub enum TransportMessageEnum {
 	/// gRPC over HTTP/2
 	gRPC,
 

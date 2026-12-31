@@ -3,7 +3,7 @@
 /// One matching line with its preview, column ranges and context lines.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct MatchTextMatch {
 	/// Matching line text, trimmed of its newline and capped at 512 bytes.
 	pub Preview:String,
 
@@ -11,11 +11,11 @@ pub struct Struct {
 	pub LineNumber:u64,
 
 	/// Per-line ranges where the matcher actually matched.
-	pub Columns:Vec<super::ColumnRange::Struct>,
+	pub Columns:Vec<super::ColumnRange::MatchColumnRange>,
 
 	/// Capture groups of the regex matches on this line.
 	#[serde(default, skip_serializing_if = "Vec::is_empty")]
-	pub Captures:Vec<super::CaptureGroup::Struct>,
+	pub Captures:Vec<super::CaptureGroup::MatchCaptureGroup>,
 
 	/// Context lines before the match.
 	#[serde(default, skip_serializing_if = "Vec::is_empty")]

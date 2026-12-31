@@ -1,11 +1,11 @@
 //! # Transport::Config::WithTransportConfiguration: Struct method
 
-impl Struct {
+impl MessageConfiguration {
 	/// Adds a transport-specific configuration override.
 	pub fn WithTransportConfiguration(
 		mut self,
 
-		TransportKind:Type::Enum,
+		TransportKind:Type::TransportMessageEnum,
 
 		Configuration:serde_json::Value,
 	) -> Self {
@@ -20,4 +20,4 @@ use std::time::Duration;
 use serde::{Deserialize, Serialize};
 
 use crate::Transport::Type;
-use super::super::Struct;
+use super::super::MessageConfiguration;

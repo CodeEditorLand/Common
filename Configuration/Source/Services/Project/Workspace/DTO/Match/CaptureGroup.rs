@@ -2,7 +2,7 @@
 
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct MatchCaptureGroup {
 	/// One-based capture group index (group 0 is the whole match).
 	pub Index:usize,
 

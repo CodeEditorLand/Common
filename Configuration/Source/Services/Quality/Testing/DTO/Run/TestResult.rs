@@ -6,7 +6,7 @@
 /// payload; the wire keys stay PascalCase, so this struct deliberately omits
 /// `rename_all = "camelCase"`.
 #[derive(Serialize, Deserialize, Debug, Clone, PartialEq, Eq)]
-pub struct Struct {
+pub struct RunTestResult {
 	/// Unique identifier for this test within its controller.
 	pub TestIdentifier:String,
 
@@ -14,7 +14,7 @@ pub struct Struct {
 	pub FullName:String,
 
 	/// Execution status.
-	pub Status:super::super::Item::TestResultState::Enum,
+	pub Status:super::super::Item::TestResultState::ItemTestResultState,
 
 	/// Execution duration in milliseconds, if measured.
 	pub DurationMs:Option<u64>,

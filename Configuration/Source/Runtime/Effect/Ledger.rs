@@ -43,42 +43,9 @@ pub const CAPACITY:usize = 1024;
 pub const TEXT_LIMIT:usize = 256;
 
 /// One user-visible effect kind.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
-pub enum Kind {
-	/// One text edit applied to an open document.
-	EditApplied,
-
-	/// One workspace edit (bulk text/file edit) applied.
-	WorkspaceEdit,
-
-	/// One modal dialog shown.
-	Dialog,
-
-	/// One notification/toast shown.
-	Toast,
-
-	/// One command executed.
-	CommandExecuted,
-
-	/// One file staged in the source-control index.
-	FileStaged,
-
-	/// One provider registered.
-	ProviderRegistered,
-}
+Carrier::Define_Closed_Enum!(Kind, EditApplied, WorkspaceEdit, Dialog, Toast, CommandExecuted, FileStaged, ProviderRegistered);
 
 impl Kind {
-	/// Every effect kind in catalog order.
-	pub const ALL:[Kind; 7] = [
-		Kind::EditApplied,
-		Kind::WorkspaceEdit,
-		Kind::Dialog,
-		Kind::Toast,
-		Kind::CommandExecuted,
-		Kind::FileStaged,
-		Kind::ProviderRegistered,
-	];
-
 	/// The wire spelling of this kind.
 	pub fn Text(self) -> &'static str {
 		match self {
@@ -100,7 +67,7 @@ impl Kind {
 
 	/// Parse one wire spelling.
 	pub fn Parse(Text:&str) -> Option<Kind> {
-		Kind::ALL.into_iter().find(|Each| Each.Text() == Text)
+		Kind::ALL.iter().copied().find(|Each| Each.Text() == Text)
 	}
 }
 

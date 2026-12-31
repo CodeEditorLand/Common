@@ -32,13 +32,13 @@
 /// string title of the action button the user clicked, or `None` if the
 /// message was dismissed without an action.
 pub fn Fn(
-	Severity:Severity::Enum,
+	Severity:Severity::DTOSeverityEnum,
 
 	Message:String,
 
 	OptionsValue:Value,
-) -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, Option<String>> {
-	Action::Struct::New(Arc::new(move |Provider:Arc<dyn Provider::Trait>| {
+) -> Action::EffectActionRow<Arc<dyn Provider::UserInterfaceProviderTrait>, Common::ErrorCommon, Option<String>> {
+	Action::EffectActionRow::New(Arc::new(move |Provider:Arc<dyn Provider::UserInterfaceProviderTrait>| {
 		let MessageClone = Message.clone();
 
 		let OptionsClone = OptionsValue.clone();

@@ -30,10 +30,10 @@
 /// An `Action::Struct` that resolves with a `bool` indicating whether the
 /// entire edit was applied successfully.
 pub fn Fn(
-	EditDTO:DTO::Struct,
-) -> Action::Struct<Arc<dyn EditApplier::Trait>, Common::Enum, bool> {
-	Action::Struct::New(Arc::new(
-		move |Capability:Arc<dyn EditApplier::Trait>| {
+	EditDTO:DTO::RuntimeDTO,
+) -> Action::EffectActionRow<Arc<dyn EditApplier::WorkspaceEditApplier>, Common::ErrorCommon, bool> {
+	Action::EffectActionRow::New(Arc::new(
+		move |Capability:Arc<dyn EditApplier::WorkspaceEditApplier>| {
 			let EditDTOClone = EditDTO.clone();
 
 			Box::pin(async move {

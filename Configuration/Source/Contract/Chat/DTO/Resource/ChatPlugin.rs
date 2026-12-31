@@ -3,7 +3,7 @@
 /// An agent plugin resource.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct ResourceChatPlugin {
 	/// The plugin's URI.
 	#[serde(rename = "uri", alias = "uRI")]
 	pub URI:String,

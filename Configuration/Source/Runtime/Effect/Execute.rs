@@ -32,13 +32,13 @@
 pub async fn Fn<TRunTime, TCapabilityProvider, TError, TOutput>(
 	RunTime:Arc<TRunTime>,
 
-	Effect:Action::Struct<Arc<TCapabilityProvider>, TError, TOutput>,
+	Effect:Action::EffectActionRow<Arc<TCapabilityProvider>, TError, TOutput>,
 ) -> Result<TOutput, TError>
 where
-	TRunTime: RunTime::Trait,
+	TRunTime: RunTime::EffectRunTime,
 	TCapabilityProvider: ?Sized + Send + Sync + 'static,
-	TRunTime::EnvironmentType: Requires::Trait<TCapabilityProvider>,
-	TError: From<Common::Enum> + Send + Sync + 'static,
+	TRunTime::EnvironmentType: Requires::EnvironmentRequires<TCapabilityProvider>,
+	TError: From<Common::ErrorCommon> + Send + Sync + 'static,
 	TOutput: Send + Sync + 'static, {
 	RunTime.Run(Effect).await
 }

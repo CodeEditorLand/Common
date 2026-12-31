@@ -3,7 +3,7 @@
 /// The kind of a test-run profile.
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[repr(u8)]
-pub enum Enum {
+pub enum ItemTestRunProfileKind {
 	/// A run profile.
 	Run = 1,
 

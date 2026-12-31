@@ -11,6 +11,9 @@
  * - Re-exports the compact `ErrorCode`/`UnknownErrorCode`/`RenderMessageTemplate` constants from `ErrorTaxonomy/Constants.ts`; `ErrorTaxonomy` maps each to category, severity, message template and gRPC/HTTP/Tauri/RPC codes.
  * - `SerializeError` turns thrown strings, `Error` instances, legacy tagged errors and wire payloads into one `ErrorWire` with a known code; unknown codes resolve to `common.internal.unknown` with `rawCode` preserved.
  * - `ParseWireError` is the inverse and is idempotent for every `ErrorWire`.
+ * - `ErrorDescriptor` is `Container<ErrorDescriptorKind>` (`Body` carries the descriptor fields with their wire keys verbatim); `ErrorTaxonomy` maps each `ErrorCode` to its descriptor row.
+ * - `ErrorWire` is `Container<ErrorWireKind>` (`Body` = `{ code, category, severity, message, details?, rawCode? }`); `ToErrorWireJSON`/`FromErrorWireJSON` map the flat external wire JSON <-> the canonical row.
+ * - `MessageFieldKind`/`MessageFieldDescriptor`/`MessageTelemetryProjection`/`MessageLogProjection`/`MessageCatalogRow` are the one canonical message-catalog row family shared with `DiagnosticRegistry`; `ErrorCatalogRow` is an alias of `MessageCatalogRow`.
  *
  * ## Limits
  *
@@ -19,6 +22,10 @@
  */
 
 import { RenderMessageTemplate, UnknownErrorCode, type ErrorCode } from "./ErrorTaxonomy/Constants.js";
+
+import { CreateContainer } from "./Container.js";
+
+import type { Container, Kind, NoFacets } from "../Interface/Container.js";
 
 export * from "./ErrorTaxonomy/Constants.js";
 
@@ -51,7 +58,8 @@ export type ErrorSeverity =
 	| "error"
 ;
 
-export interface ErrorDescriptor {
+/** Typed body of one error descriptor Container row (wire keys verbatim). */
+export interface ErrorDescriptorBody {
 	readonly code: ErrorCode;
 	readonly variant: string;
 	readonly category: ErrorCategory;
@@ -65,7 +73,18 @@ export interface ErrorDescriptor {
 	readonly legacyType: string | null;
 }
 
-export interface ErrorWire {
+/** Kind schema of one error descriptor Container row. */
+export interface ErrorDescriptorKind extends Kind {
+	readonly Body: ErrorDescriptorBody;
+	readonly Name: "ErrorDescriptor";
+	readonly Facets: NoFacets;
+}
+
+/** One error descriptor as a canonical Container row. */
+export type ErrorDescriptor = Container<ErrorDescriptorKind>;
+
+/** Typed body of one error wire Container row (flat external wire keys verbatim). */
+export interface ErrorWireBody {
 	readonly code: ErrorCode;
 	readonly category: ErrorCategory;
 	readonly severity: ErrorSeverity;
@@ -73,6 +92,22 @@ export interface ErrorWire {
 	readonly details?: Readonly<Record<string, string>>;
 	readonly rawCode?: string;
 }
+
+/** Kind schema of one error wire Container row. */
+export interface ErrorWireKind extends Kind {
+	readonly Body: ErrorWireBody;
+	readonly Name: "ErrorWire";
+	readonly Facets: NoFacets;
+}
+
+/** One error wire as a canonical Container row. */
+export type ErrorWire = Container<ErrorWireKind>;
+
+/** Maps the canonical ErrorWire row onto the flat external wire JSON body. */
+export const ToErrorWireJSON = (Wire: ErrorWire): ErrorWireBody => ({ ...Wire.Body });
+
+/** Maps flat external wire JSON (object or thrown text) onto the canonical ErrorWire row. */
+export const FromErrorWireJSON = (Value: unknown): ErrorWire => SerializeError(Value, UnknownErrorCode);
 
 const ErrorTaxonomyStrings = [
 	"common.filesystem.io",
@@ -296,7 +331,7 @@ export const ErrorTaxonomy: Readonly<Record<ErrorCode, ErrorDescriptor>> = Objec
 		const Code = ErrorTaxonomyStrings[Row[0]!]! as ErrorCode;
 		return [
 			Code,
-			{
+			CreateContainer<ErrorDescriptorKind>(`ErrorDescriptor:${Code}`, {
 				code: Code,
 				variant: ErrorTaxonomyStrings[Row[1]!]!,
 				category: ErrorTaxonomyStrings[Row[2]!]! as ErrorCategory,
@@ -308,7 +343,7 @@ export const ErrorTaxonomy: Readonly<Record<ErrorCode, ErrorDescriptor>> = Objec
 				tauriCode: ErrorTaxonomyStrings[Row[8]!]!,
 				rpcCode: ErrorTaxonomyStrings[Row[9]!]!,
 				legacyType: ErrorTaxonomyStrings[Row[10]!]! || null,
-			},
+			}),
 		];
 	}),
 ) as Readonly<Record<ErrorCode, ErrorDescriptor>>;
@@ -326,7 +361,7 @@ export function ResolveErrorCode(Code: string): ErrorDescriptor {
 }
 
 export function RenderErrorMessage(CodeOrDescriptor: ErrorCode | ErrorDescriptor, Values: Readonly<Record<string, string | number | boolean>> = {}): string {
-	const Template = typeof CodeOrDescriptor === "string" ? ResolveErrorCode(CodeOrDescriptor).messageTemplate : CodeOrDescriptor.messageTemplate;
+	const Template = typeof CodeOrDescriptor === "string" ? ResolveErrorCode(CodeOrDescriptor).Body.messageTemplate : CodeOrDescriptor.Body.messageTemplate;
 	return RenderMessageTemplate(Template, Values);
 }
 
@@ -378,17 +413,17 @@ export function FromHTTPStatus(Status: number): ErrorDescriptor {
 }
 
 export function FromTauriCode(Code: string): ErrorDescriptor {
-	const Match = ErrorCodes.find((Each: ErrorCode): boolean => ErrorTaxonomy[Each].tauriCode === Code);
+	const Match = ErrorCodes.find((Each: ErrorCode): boolean => ErrorTaxonomy[Each].Body.tauriCode === Code);
 	return Match === undefined ? UnknownDescriptor : ErrorTaxonomy[Match];
 }
 
 export function FromRPCCode(Code: string): ErrorDescriptor {
-	const Match = ErrorCodes.find((Each: ErrorCode): boolean => ErrorTaxonomy[Each].rpcCode === Code);
+	const Match = ErrorCodes.find((Each: ErrorCode): boolean => ErrorTaxonomy[Each].Body.rpcCode === Code);
 	return Match === undefined ? UnknownDescriptor : ErrorTaxonomy[Match];
 }
 
 export function FromLegacyErrorType(Type: string): ErrorDescriptor {
-	const Match = ErrorCodes.find((Each: ErrorCode): boolean => ErrorTaxonomy[Each].legacyType === Type);
+	const Match = ErrorCodes.find((Each: ErrorCode): boolean => ErrorTaxonomy[Each].Body.legacyType === Type);
 	return Match === undefined ? UnknownDescriptor : ErrorTaxonomy[Match];
 }
 
@@ -488,19 +523,15 @@ function ClassifyMessage(Message: string, Fallback: ErrorCode): ErrorDescriptor 
 }
 
 function BuildWire(Descriptor: ErrorDescriptor, Message: string, Details: Record<string, string> | undefined, RawCode: string | undefined): ErrorWire {
-	const Wire: { code: ErrorCode; category: ErrorCategory; severity: ErrorSeverity; message: string; details?: Readonly<Record<string, string>>; rawCode?: string } = {
-		code: Descriptor.code,
-		category: Descriptor.category,
-		severity: Descriptor.severity,
+	const Body: ErrorWireBody = {
+		code: Descriptor.Body.code,
+		category: Descriptor.Body.category,
+		severity: Descriptor.Body.severity,
 		message: Message.length > 0 ? Message : RenderErrorMessage(Descriptor),
+		...(Details !== undefined && Object.keys(Details).length > 0 ? { details: Details } : {}),
+		...(RawCode !== undefined && RawCode.length > 0 ? { rawCode: RawCode } : {}),
 	};
-	if (Details !== undefined && Object.keys(Details).length > 0) {
-		Wire.details = Details;
-	}
-	if (RawCode !== undefined && RawCode.length > 0) {
-		Wire.rawCode = RawCode;
-	}
-	return Wire;
+	return CreateContainer<ErrorWireKind>(`ErrorWire:${Body.code}`, Body);
 }
 
 export function SerializeError(Value: unknown, FallbackCode: ErrorCode = UnknownErrorCode): ErrorWire {
@@ -513,7 +544,7 @@ export function SerializeError(Value: unknown, FallbackCode: ErrorCode = Unknown
 		if (Raw !== undefined) {
 			const Descriptor = FindError(Raw);
 			if (Descriptor !== undefined) {
-				const RawCode = Descriptor.code === UnknownErrorCode ? StringField(Record, "rawCode") : undefined;
+				const RawCode = Descriptor.Body.code === UnknownErrorCode ? StringField(Record, "rawCode") : undefined;
 				return BuildWire(Descriptor, Message ?? RenderErrorMessage(Descriptor, TemplateValues(Record)), Details, RawCode);
 			}
 			return BuildWire(UnknownDescriptor, Message ?? Raw, Details, Raw);
@@ -574,34 +605,108 @@ export function ParseWireError(Value: unknown): ErrorWire {
 	return SerializeError(Value, UnknownErrorCode);
 }
 
-export type ErrorFieldKind = "string" | "integer" | "boolean";
+/** Closed field-value kind of one message template placeholder. */
+export type MessageFieldKind = "string" | "integer" | "boolean";
 
-export interface ErrorCatalogFieldDescriptor {
+/** Compatibility alias: error field kinds are the one canonical MessageFieldKind union. */
+export type ErrorFieldKind = MessageFieldKind;
+
+/** Typed body of one message field descriptor Container row. */
+export interface MessageFieldDescriptorBody {
 	readonly Name: string;
-	readonly Kind: ErrorFieldKind;
+	readonly Kind: MessageFieldKind;
 	readonly Required: boolean;
 }
 
-export interface ErrorCatalogRow {
+/** Kind schema of one message field descriptor Container row. */
+export interface MessageFieldDescriptorKind extends Kind {
+	readonly Body: MessageFieldDescriptorBody;
+	readonly Name: "MessageFieldDescriptor";
+	readonly Facets: NoFacets;
+}
+
+/** One declared message template field as a canonical Container row. */
+export type MessageFieldDescriptor = Container<MessageFieldDescriptorKind>;
+
+/** Compatibility alias: error field descriptors are the one canonical MessageFieldDescriptor row. */
+export type ErrorCatalogFieldDescriptor = MessageFieldDescriptor;
+
+/** Typed body of one message telemetry projection Container row. */
+export interface MessageTelemetryProjectionBody {
+	readonly Event: string;
+	readonly Tag: string;
+	readonly TagProperty: "error_tag";
+	readonly MessageProperty: "error_message";
+}
+
+/** Kind schema of one message telemetry projection Container row. */
+export interface MessageTelemetryProjectionKind extends Kind {
+	readonly Body: MessageTelemetryProjectionBody;
+	readonly Name: "MessageTelemetryProjection";
+	readonly Facets: NoFacets;
+}
+
+/** One message telemetry projection as a canonical Container row. */
+export type MessageTelemetryProjection = Container<MessageTelemetryProjectionKind>;
+
+/** Typed body of one message log projection Container row. */
+export interface MessageLogProjectionBody {
+	readonly Event: string;
+	readonly Level: ErrorSeverity;
+	readonly Tag: string;
+}
+
+/** Kind schema of one message log projection Container row. */
+export interface MessageLogProjectionKind extends Kind {
+	readonly Body: MessageLogProjectionBody;
+	readonly Name: "MessageLogProjection";
+	readonly Facets: NoFacets;
+}
+
+/** One message log projection as a canonical Container row. */
+export type MessageLogProjection = Container<MessageLogProjectionKind>;
+
+/** Typed body of one message catalog row Container row. */
+export interface MessageCatalogRowBody {
 	readonly Code: string;
 	readonly Variant: string;
-	readonly Family: "error";
+	readonly Family: "diagnostic" | "error";
 	readonly Severity: ErrorSeverity;
 	readonly DefaultTemplate: string;
-	readonly Fields: readonly ErrorCatalogFieldDescriptor[];
+	readonly Fields: readonly MessageFieldDescriptor[];
 	readonly NLSKey: string;
-	readonly Telemetry: {
-		readonly Event: string;
-		readonly Tag: string;
-		readonly TagProperty: "error_tag";
-		readonly MessageProperty: "error_message";
-	};
-	readonly Log: {
-		readonly Event: string;
-		readonly Level: ErrorSeverity;
-		readonly Tag: string;
-	};
+	readonly Telemetry: MessageTelemetryProjection;
+	readonly Log: MessageLogProjection;
 }
+
+/** Kind schema of one message catalog row Container row. */
+export interface MessageCatalogRowKind extends Kind {
+	readonly Body: MessageCatalogRowBody;
+	readonly Name: "MessageCatalogRow";
+	readonly Facets: NoFacets;
+}
+
+/** One generated message catalog row as a canonical Container row. */
+export type MessageCatalogRow = Container<MessageCatalogRowKind>;
+
+/** Compatibility alias: an error catalog row is the same canonical MessageCatalogRow with Family "error". */
+export type ErrorCatalogRow = MessageCatalogRow;
+
+/** Builds one canonical message field descriptor row. */
+export const CreateMessageFieldDescriptor = (Body: MessageFieldDescriptorBody): MessageFieldDescriptor =>
+	CreateContainer<MessageFieldDescriptorKind>(`MessageFieldDescriptor:${Body.Name}`, Body);
+
+/** Builds one canonical message telemetry projection row. */
+export const CreateMessageTelemetryProjection = (Body: MessageTelemetryProjectionBody): MessageTelemetryProjection =>
+	CreateContainer<MessageTelemetryProjectionKind>(`MessageTelemetryProjection:${Body.Tag}:${Body.Event}`, Body);
+
+/** Builds one canonical message log projection row. */
+export const CreateMessageLogProjection = (Body: MessageLogProjectionBody): MessageLogProjection =>
+	CreateContainer<MessageLogProjectionKind>(`MessageLogProjection:${Body.Event}`, Body);
+
+/** Builds one canonical message catalog row. */
+export const CreateMessageCatalogRow = (Body: MessageCatalogRowBody): MessageCatalogRow =>
+	CreateContainer<MessageCatalogRowKind>(`MessageCatalogRow:${Body.Family}:${Body.Code}`, Body);
 
 export function MessageLogTag(Code: string): string {
 	const Parts = Code.split(".");
@@ -615,14 +720,14 @@ export function TemplateFieldDescriptors(Template: string): readonly ErrorCatalo
 		const Name = Match[1];
 		if (Name !== undefined && !Names.includes(Name)) Names.push(Name);
 	}
-	return Names.map((Name): ErrorCatalogFieldDescriptor => ({ Name, Kind: "string", Required: true }));
+	return Names.map((Name): ErrorCatalogFieldDescriptor => CreateMessageFieldDescriptor({ Name, Kind: "string", Required: true }));
 }
 
 export function BuildErrorMessageCatalog(): readonly ErrorCatalogRow[] {
 	return ErrorCodes.map((Code: ErrorCode): ErrorCatalogRow => {
-		const Descriptor = ErrorTaxonomy[Code];
+		const Descriptor = ErrorTaxonomy[Code].Body;
 		const Event = Descriptor.severity === "warn" || Descriptor.severity === "error" ? "land:{tier}:error" : "";
-		return {
+		return CreateMessageCatalogRow({
 			Code: Descriptor.code,
 			Variant: Descriptor.variant,
 			Family: "error",
@@ -630,9 +735,9 @@ export function BuildErrorMessageCatalog(): readonly ErrorCatalogRow[] {
 			DefaultTemplate: Descriptor.messageTemplate,
 			Fields: TemplateFieldDescriptors(Descriptor.messageTemplate),
 			NLSKey: `error.${Descriptor.code}`,
-			Telemetry: { Event, Tag: Descriptor.code, TagProperty: "error_tag", MessageProperty: "error_message" },
-			Log: { Event: Descriptor.code, Level: Descriptor.severity, Tag: MessageLogTag(Descriptor.code) },
-		};
+			Telemetry: CreateMessageTelemetryProjection({ Event, Tag: Descriptor.code, TagProperty: "error_tag", MessageProperty: "error_message" }),
+			Log: CreateMessageLogProjection({ Event: Descriptor.code, Level: Descriptor.severity, Tag: MessageLogTag(Descriptor.code) }),
+		});
 	});
 }
 
@@ -645,12 +750,12 @@ export function ErrorNLSKey(Code: ErrorCode): string {
 }
 
 export function ProjectErrorTelemetry(Code: ErrorCode, Message: string): { readonly event: string; readonly error_tag: string; readonly error_message: string } | undefined {
-	const Descriptor = ErrorTaxonomy[Code];
+	const Descriptor = ErrorTaxonomy[Code].Body;
 	if (Descriptor.severity !== "warn" && Descriptor.severity !== "error") return undefined;
 	return { event: "land:{tier}:error", error_tag: Descriptor.code, error_message: Message };
 }
 
-export function ProjectErrorLog(Code: ErrorCode): { readonly Event: string; readonly Level: ErrorSeverity; readonly Tag: string } {
-	const Descriptor = ErrorTaxonomy[Code];
-	return { Event: Descriptor.code, Level: Descriptor.severity, Tag: MessageLogTag(Descriptor.code) };
+export function ProjectErrorLog(Code: ErrorCode): MessageLogProjection {
+	const Descriptor = ErrorTaxonomy[Code].Body;
+	return CreateMessageLogProjection({ Event: Descriptor.code, Level: Descriptor.severity, Tag: MessageLogTag(Descriptor.code) });
 }

@@ -3,7 +3,7 @@
 /// One test message.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct ItemTestMessage {
 	/// The message text.
 	pub Message:String,
 
@@ -11,7 +11,7 @@ pub struct Struct {
 	pub Severity:Option<u8>,
 
 	/// The stack frames associated with the message.
-	pub StackTrace:Vec<super::TestMessageStackFrame::Struct>,
+	pub StackTrace:Vec<super::TestMessageStackFrame::ItemTestMessageStackFrame>,
 }
 
 use serde::{Deserialize, Serialize};

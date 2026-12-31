@@ -50,7 +50,7 @@
 /// writing to the appropriate JSON storage files on disk, separating global
 /// state from workspace-specific state.
 #[async_trait]
-pub trait Trait: Environment::Trait + Send + Sync {
+pub trait StorageProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
 	/// Retrieves a value from storage for a given key and scope.
 	///
 	/// # Parameters
@@ -72,7 +72,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		IsGlobalScope:bool,
 
 		Key:&str,
-	) -> Result<Option<Value>, Common::Enum>;
+	) -> Result<Option<Value>, Common::ErrorCommon>;
 
 	/// Updates or stores a value in storage for a given key and scope.
 	///
@@ -94,7 +94,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		Key:String,
 
 		ValueToSet:Option<Value>,
-	) -> Result<(), Common::Enum>;
+	) -> Result<(), Common::ErrorCommon>;
 
 	/// Retrieves the entire storage state for a given scope.
 	///
@@ -105,7 +105,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		IsGlobalScope:bool,
-	) -> Result<Value, Common::Enum>;
+	) -> Result<Value, Common::ErrorCommon>;
 
 	/// Overwrites the entire storage state for a given scope with a new state.
 	///
@@ -118,14 +118,14 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		IsGlobalScope:bool,
 
 		FullState:Value,
-	) -> Result<(), Common::Enum>;
+	) -> Result<(), Common::ErrorCommon>;
 
 	/// Returns every key stored in one scope.
 	async fn GetStorageKeys(
 		&self,
 
 		IsGlobalScope:bool,
-	) -> Result<Vec<String>, Common::Enum> {
+	) -> Result<Vec<String>, Common::ErrorCommon> {
 		let _ = IsGlobalScope;
 
 		Ok(Vec::new())
@@ -136,7 +136,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		IsGlobalScope:bool,
-	) -> Result<Vec<DTO::StorageEntry::Struct>, Common::Enum> {
+	) -> Result<Vec<DTO::StorageEntry::DTOStorageEntry>, Common::ErrorCommon> {
 		let _ = IsGlobalScope;
 
 		Ok(Vec::new())
@@ -147,10 +147,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		ListenerHandle:u32,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Storage::OnDidChangeStorage".to_string(),
 		})
 	}
@@ -168,7 +168,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		ValueToSet:Option<Value>,
 
 		ExpiresAtUnixMilliseconds:Option<u64>,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = ExpiresAtUnixMilliseconds;
 
 		self.UpdateStorageValue(IsGlobalScope, Key, ValueToSet).await
@@ -184,10 +184,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		Key:String,
 
 		ExpiresAtUnixMilliseconds:Option<u64>,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = (IsGlobalScope, Key, ExpiresAtUnixMilliseconds);
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Storage::SetStorageExpiry".to_string(),
 		})
 	}
@@ -200,7 +200,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		IsGlobalScope:bool,
 
 		Key:&str,
-	) -> Result<Option<u64>, Common::Enum> {
+	) -> Result<Option<u64>, Common::ErrorCommon> {
 		let _ = (IsGlobalScope, Key);
 
 		Ok(None)
@@ -215,10 +215,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		Key:String,
 
 		Bytes:Vec<u8>,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = (IsGlobalScope, Key, Bytes);
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Storage::SetStorageBinary".to_string(),
 		})
 	}
@@ -230,10 +230,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		IsGlobalScope:bool,
 
 		Key:&str,
-	) -> Result<Option<Vec<u8>>, Common::Enum> {
+	) -> Result<Option<Vec<u8>>, Common::ErrorCommon> {
 		let _ = (IsGlobalScope, Key);
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Storage::GetStorageBinary".to_string(),
 		})
 	}
@@ -247,10 +247,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		IsGlobalScope:bool,
 
 		Operations:Vec<(String, Option<Value>)>,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = (IsGlobalScope, Operations);
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Storage::ApplyStorageTransaction".to_string(),
 		})
 	}
@@ -264,10 +264,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		ExtensionID:String,
 
 		Keys:Vec<String>,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = (IsGlobalScope, ExtensionID, Keys);
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Storage::RegisterStorageKeysToSync".to_string(),
 		})
 	}
@@ -278,10 +278,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		IsGlobalScope:bool,
-	) -> Result<Value, Common::Enum> {
+	) -> Result<Value, Common::ErrorCommon> {
 		let _ = IsGlobalScope;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Storage::GetStorageSyncPayload".to_string(),
 		})
 	}
@@ -294,10 +294,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		IsGlobalScope:bool,
 
 		Payload:Value,
-	) -> Result<usize, Common::Enum> {
+	) -> Result<usize, Common::ErrorCommon> {
 		let _ = (IsGlobalScope, Payload);
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Storage::ApplyStorageSyncPayload".to_string(),
 		})
 	}

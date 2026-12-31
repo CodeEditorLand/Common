@@ -4,46 +4,46 @@
 fn Fn() {
 	assert_eq!(
 		Classify::Check::Fn("VSCodeAPI/workspace/openTextDocument"),
-		Ok(Kind::Enum::VSCodeAPI)
+		Ok(Kind::IdentityKindEnum::VSCodeAPI)
 	);
 
 	assert_eq!(
 		Classify::Check::Fn("ExtHostRPC/MainThreadCommandsShape"),
-		Ok(Kind::Enum::ExtHostRPC)
+		Ok(Kind::IdentityKindEnum::ExtHostRPC)
 	);
 
 	assert_eq!(
 		Classify::Check::Fn(
 			"ExtHostRPC/MainThreadCommandsShape/$executeCommand"
 		),
-		Ok(Kind::Enum::ExtHostRPC)
+		Ok(Kind::IdentityKindEnum::ExtHostRPC)
 	);
 
 	assert_eq!(
 		Classify::Check::Fn("MainThreadRPC/MainThreadCommandsShape"),
-		Ok(Kind::Enum::MainThreadRPC)
+		Ok(Kind::IdentityKindEnum::MainThreadRPC)
 	);
 
 	assert_eq!(
 		Classify::Check::Fn(
 			"MainThreadRPC/MainThreadCommandsShape/$executeCommand"
 		),
-		Ok(Kind::Enum::MainThreadRPC)
+		Ok(Kind::IdentityKindEnum::MainThreadRPC)
 	);
 
 	assert_eq!(
 		Classify::Check::Fn("Node/worker_threads"),
-		Ok(Kind::Enum::Node)
+		Ok(Kind::IdentityKindEnum::Node)
 	);
 
 	assert_eq!(
 		Classify::Check::Fn(
 			"VSCode/vs/workbench/services/extHost/ExtHost/activate"
 		),
-		Ok(Kind::Enum::VSCode)
+		Ok(Kind::IdentityKindEnum::VSCode)
 	);
 
-	assert_eq!(Classify::Check::Fn("Other/fetchTasks"), Ok(Kind::Enum::Other));
+	assert_eq!(Classify::Check::Fn("Other/fetchTasks"), Ok(Kind::IdentityKindEnum::Other));
 
 	assert!(Classify::Check::Fn("").is_err());
 

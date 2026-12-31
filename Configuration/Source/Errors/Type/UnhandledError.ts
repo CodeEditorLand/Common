@@ -7,6 +7,6 @@
 import type Tagged from "./Tagged.js";
 
 /** Tagged error carrying a message and optional cause. */
-type Type = Tagged<"UnhandledError", { message: string }>;
+type TypeUnhandledError = Tagged<"UnhandledError", { message: string }>;
 
-export type { Type as default };
+export type { TypeUnhandledError as default };

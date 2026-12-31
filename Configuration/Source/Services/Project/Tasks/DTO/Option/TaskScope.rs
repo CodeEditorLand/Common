@@ -3,7 +3,7 @@
 /// The scope a task applies to.
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[repr(u8)]
-pub enum Enum {
+pub enum OptionTaskScope {
 	/// The task is available globally.
 	Global = 1,
 

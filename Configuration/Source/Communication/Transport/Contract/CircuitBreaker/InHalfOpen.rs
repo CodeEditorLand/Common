@@ -1,6 +1,6 @@
 //! # Transport::CircuitBreaker::InHalfOpen: whether the circuit is open and ResetTimeout has elapsed
 
-impl super::Struct {
+impl super::ContractCircuitBreaker {
 	/// Whether the circuit is open and `ResetTimeout` has elapsed (half-open:
 	/// probes are allowed).
 	pub(super) fn InHalfOpen(&self) -> bool {

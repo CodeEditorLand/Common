@@ -3,7 +3,7 @@
 /// One test run.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct RunTestRun {
 	/// The run's host-assigned identifier.
 	#[serde(rename = "id", alias = "iD")]
 	pub ID:u32,

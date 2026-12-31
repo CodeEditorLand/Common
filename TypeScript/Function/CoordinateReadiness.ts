@@ -26,6 +26,10 @@ import {
 	type Clock,
 } from "./Clock.js";
 
+import { CreateContainer, ToContainerCount } from "./Container.js";
+
+import type { Container, ContainerCount, Kind, NoFacets } from "../Interface/Container.js";
+
 /** Minimal event target shared by the readiness gate and wait (`window`, `globalThis`, or a test fake). */
 export type ReadinessEventTarget = {
 	addEventListener: (
@@ -58,38 +62,48 @@ export type ReadinessOverflow = "DropOldest" | "DropNewest";
 /** Result of one readiness apply: `false` keeps the call queued for the next event. */
 export type ReadinessApply = () => boolean | void;
 
-/** Typed counter snapshot for one readiness gate (monotonic except `Pending`). */
-export interface ReadinessGateStats {
+/** Typed body of the counter snapshot for one readiness gate (monotonic except `Pending`). */
+export interface ReadinessGateStatsBody {
 	/** Calls currently waiting in the queue. */
-	readonly Pending: number;
+	readonly Pending: ContainerCount;
 
 	/** Calls admitted to the pending queue. */
-	readonly Enqueued: number;
+	readonly Enqueued: ContainerCount;
 
 	/** Keyed calls that replaced a queued/older call for the same key. */
-	readonly Coalesced: number;
+	readonly Coalesced: ContainerCount;
 
 	/** Apply runs that returned `void`/`true`. */
-	readonly Applied: number;
+	readonly Applied: ContainerCount;
 
 	/** Apply runs that returned `false` and were retained for the next event. */
-	readonly Retained: number;
+	readonly Retained: ContainerCount;
 
 	/** Apply runs that threw (dropped after the failure is isolated). */
-	readonly Failed: number;
+	readonly Failed: ContainerCount;
 
 	/** Pending calls dropped through `Cancel`, a keyed supersede or `Dispose`. */
-	readonly Cancelled: number;
+	readonly Cancelled: ContainerCount;
 
 	/** Pending calls evicted/refused by the bounded queue. */
-	readonly Dropped: number;
+	readonly Dropped: ContainerCount;
 
 	/** Configured events observed while the gate had pending work. */
-	readonly Events: number;
+	readonly Events: ContainerCount;
 
 	/** Optional legacy fallback timer ticks run by this gate. */
-	readonly PollAttempts: number;
+	readonly PollAttempts: ContainerCount;
 }
+
+/** Kind schema of one readiness gate counter snapshot Container row. */
+export interface ReadinessGateStatsKind extends Kind {
+	readonly Body: ReadinessGateStatsBody;
+	readonly Name: "ReadinessGateStats";
+	readonly Facets: NoFacets;
+}
+
+/** Typed counter snapshot for one readiness gate as a Container row. */
+export type ReadinessGateStats = Container<ReadinessGateStatsKind>;
 
 /** Options for `CreateReadinessGate`. */
 export interface ReadinessGateOptions<Context = unknown> {
@@ -515,11 +529,28 @@ export const CreateReadinessGate = <Context = unknown>(
 
 		Read,
 
-		Stats: () => ({
-			...Counters,
+		Stats: () =>
+			CreateContainer<ReadinessGateStatsKind>("ReadinessGateStats", {
+				Applied: ToContainerCount(Counters.Applied),
 
-			Pending: Pending.length,
-		}),
+				Cancelled: ToContainerCount(Counters.Cancelled),
+
+				Coalesced: ToContainerCount(Counters.Coalesced),
+
+				Dropped: ToContainerCount(Counters.Dropped),
+
+				Enqueued: ToContainerCount(Counters.Enqueued),
+
+				Events: ToContainerCount(Counters.Events),
+
+				Failed: ToContainerCount(Counters.Failed),
+
+				Pending: ToContainerCount(Pending.length),
+
+				PollAttempts: ToContainerCount(Counters.PollAttempts),
+
+				Retained: ToContainerCount(Counters.Retained),
+			}),
 
 		WhenReady,
 	};
@@ -666,26 +697,36 @@ export const WaitForReadiness = async <Context = unknown, Value = Context>(
 	});
 };
 
-/** Typed counter snapshot for one event sequencer. */
-export interface EventSequencerStats {
+/** Typed body of the counter snapshot for one event sequencer. */
+export interface EventSequencerStatsBody {
 	/** Frames delivered in ascending sequence order. */
-	readonly Delivered: number;
+	readonly Delivered: ContainerCount;
 
 	/** Late or already-buffered frames ignored as duplicates. */
-	readonly Duplicate: number;
+	readonly Duplicate: ContainerCount;
 
 	/** Out-of-order frames currently held for a missing predecessor. */
-	readonly Buffered: number;
+	readonly Buffered: ContainerCount;
 
 	/** Buffered frames evicted or refused by the bound. */
-	readonly Dropped: number;
+	readonly Dropped: ContainerCount;
 
 	/** Deliveries that threw (the sequence still advances so later frames are not stalled). */
-	readonly Failed: number;
+	readonly Failed: ContainerCount;
 
 	/** Buffered frames discarded by `Cancel`/`Dispose`. */
-	readonly Cancelled: number;
+	readonly Cancelled: ContainerCount;
 }
+
+/** Kind schema of one event sequencer counter snapshot Container row. */
+export interface EventSequencerStatsKind extends Kind {
+	readonly Body: EventSequencerStatsBody;
+	readonly Name: "EventSequencerStats";
+	readonly Facets: NoFacets;
+}
+
+/** Typed counter snapshot for one event sequencer as a Container row. */
+export type EventSequencerStats = Container<EventSequencerStatsKind>;
 
 /** Options for `CreateEventSequencer`. */
 export interface EventSequencerOptions<Frame = unknown> {
@@ -959,10 +1000,19 @@ export const CreateEventSequencer = <Frame = unknown>(
 
 		ExpectedSequence: () => NextSequence,
 
-		Stats: () => ({
-			...Counters,
+		Stats: () =>
+			CreateContainer<EventSequencerStatsKind>("EventSequencerStats", {
+				Buffered: ToContainerCount(Buffered.size),
 
-			Buffered: Buffered.size,
-		}),
+				Cancelled: ToContainerCount(Counters.Cancelled),
+
+				Delivered: ToContainerCount(Counters.Delivered),
+
+				Dropped: ToContainerCount(Counters.Dropped),
+
+				Duplicate: ToContainerCount(Counters.Duplicate),
+
+				Failed: ToContainerCount(Counters.Failed),
+			}),
 	};
 };

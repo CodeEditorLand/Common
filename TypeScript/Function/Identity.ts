@@ -29,34 +29,44 @@
  *
  * - Branded types are a compile-time guard only; runtime consumers receive
  *   plain strings over IPC.
+ * - Atom classification: `RequestID`/`SessionID`/`RunID`/`CorrelationID`/`UUID`
+ *   are branded `EntityID` string atoms; `Counter` is a monotonic mechanism.
  * - Random minting is not cryptographically suitable for secrets; use Web
  *   Crypto directly for keys and tokens.
  */
 
+import type { EntityID, NoticeID } from "../Interface/Container.js";
+
 declare const IdentityBrand: unique symbol;
 
-/** Typed request identifier. */
-export type RequestID = string & {
+/** Canonical Container identity alias re-export. */
+export type EntityIdentifier = EntityID;
+
+/** Canonical Container notice identity alias re-export. */
+export type NoticeIdentifier = NoticeID;
+
+/** Typed request identifier; derives from the canonical EntityID carrier. */
+export type RequestID = EntityID & {
 	readonly [IdentityBrand]: "RequestID";
 };
 
-/** Typed session identifier. */
-export type SessionID = string & {
+/** Typed session identifier; derives from the canonical EntityID carrier. */
+export type SessionID = EntityID & {
 	readonly [IdentityBrand]: "SessionID";
 };
 
-/** Typed run identifier. */
-export type RunID = string & {
+/** Typed run identifier; derives from the canonical EntityID carrier. */
+export type RunID = EntityID & {
 	readonly [IdentityBrand]: "RunID";
 };
 
-/** Typed correlation identifier. */
-export type CorrelationID = string & {
+/** Typed correlation identifier; derives from the canonical EntityID carrier. */
+export type CorrelationID = EntityID & {
 	readonly [IdentityBrand]: "CorrelationID";
 };
 
-/** Typed UUID text. */
-export type UUID = string & {
+/** Typed UUID text; derives from the canonical EntityID carrier. */
+export type UUID = EntityID & {
 	readonly [IdentityBrand]: "UUID";
 };
 

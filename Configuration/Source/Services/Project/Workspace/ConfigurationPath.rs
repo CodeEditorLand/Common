@@ -21,8 +21,8 @@
 /// An `Action::Struct` that resolves with an `Option<PathBuf>`, containing the
 /// path if a workspace configuration file is open, or `None` otherwise.
 pub fn Fn()
--> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, Option<PathBuf>> {
-	Action::Struct::New(Arc::new(move |Capability:Arc<dyn Provider::Trait>| {
+-> Action::EffectActionRow<Arc<dyn Provider::WorkspaceProviderTrait>, Common::ErrorCommon, Option<PathBuf>> {
+	Action::EffectActionRow::New(Arc::new(move |Capability:Arc<dyn Provider::WorkspaceProviderTrait>| {
 		Box::pin(
 			async move { Capability.GetWorkSpaceConfigurationPath().await },
 		)

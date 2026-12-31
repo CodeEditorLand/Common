@@ -213,7 +213,7 @@ fn Resolve_Reports_Origin_And_Refuses_Invalid_URIs() {
 
 use Common::URI::Scheme::{
 	Capability,
-	Error::Enum as Error,
+	Error::SchemeErrorEnum as Error,
 	Find,
 	Origin,
 	Resolve,

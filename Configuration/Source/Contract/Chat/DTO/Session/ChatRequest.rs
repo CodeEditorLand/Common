@@ -3,7 +3,7 @@
 /// One chat request.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct SessionChatRequest {
 	/// The request's prompt text.
 	pub Prompt:String,
 

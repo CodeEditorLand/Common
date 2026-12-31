@@ -5,8 +5,8 @@
 /// `Transport::Config` owns the failure threshold and reset timeout; this
 /// type is the breaker's view of them. `SuccessThreshold` has no shared
 /// field, so it keeps its own default.
-impl From<&crate::Transport::Config::Struct> for super::Struct {
-	fn from(Config:&crate::Transport::Config::Struct) -> Self {
+impl From<&crate::Transport::Config::MessageConfiguration> for super::CircuitBreakerConfigurationRow {
+	fn from(Config:&crate::Transport::Config::MessageConfiguration) -> Self {
 		Self {
 			FailureThreshold:Config.CircuitBreakerFailureThreshold,
 

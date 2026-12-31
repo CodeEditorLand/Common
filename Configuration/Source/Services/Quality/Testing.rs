@@ -42,7 +42,7 @@ pub mod DTO;
 /// An abstract service contract for an environment component that can manage
 /// test providers and test runs contributed by extensions.
 #[async_trait]
-pub trait Trait: Environment::Trait + Send + Sync {
+pub trait QualityTesting: Environment::RuntimeEnvironment + Send + Sync {
 	/// Registers a new test controller from a sidecar (extension host).
 	///
 	/// # Parameters
@@ -54,7 +54,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		ControllerID:String,
 
 		Label:String,
-	) -> Result<(), Common::Enum>;
+	) -> Result<(), Common::ErrorCommon>;
 
 	/// Runs a set of tests.
 	///
@@ -70,7 +70,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		ControllerID:String,
 
 		TestRunRequest:Value,
-	) -> Result<(), Common::Enum>;
+	) -> Result<(), Common::ErrorCommon>;
 
 	/// Registers a test follow-up provider.
 	///
@@ -82,10 +82,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		ProviderHandle:u32,
 
 		SideCarIdentifier:String,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = (ProviderHandle, SideCarIdentifier);
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Testing::RegisterTestFollowupProvider".to_string(),
 		})
 	}
@@ -100,10 +100,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		ControllerID:String,
 
 		Request:Value,
-	) -> Result<u32, Common::Enum> {
+	) -> Result<u32, Common::ErrorCommon> {
 		let _ = (ControllerID, Request);
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Testing::CreateTestRun".to_string(),
 		})
 	}
@@ -112,10 +112,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	///
 	/// Defaults to an honest `NotImplemented` refusal when the implementation
 	/// does not wire test runs.
-	async fn EndTestRun(&self, RunID:u32) -> Result<(), Common::Enum> {
+	async fn EndTestRun(&self, RunID:u32) -> Result<(), Common::ErrorCommon> {
 		let _ = RunID;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Testing::EndTestRun".to_string(),
 		})
 	}
@@ -130,10 +130,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		RunID:u32,
 
 		Results:Vec<Value>,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = (RunID, Results);
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Testing::PublishTestResults".to_string(),
 		})
 	}
@@ -148,10 +148,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		ControllerID:String,
 
 		Items:Vec<Value>,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = (ControllerID, Items);
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Testing::UpdateTestItems".to_string(),
 		})
 	}
@@ -160,8 +160,8 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	///
 	/// Defaults to an honest `NotImplemented` refusal when the implementation
 	/// does not expose test results.
-	async fn GetTestResults(&self) -> Result<Value, Common::Enum> {
-		Err(Common::Enum::NotImplemented {
+	async fn GetTestResults(&self) -> Result<Value, Common::ErrorCommon> {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Testing::GetTestResults".to_string(),
 		})
 	}
@@ -171,7 +171,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		ControllerID:String,
-	) -> Result<Vec<DTO::Item::TestItem::Struct>, Common::Enum> {
+	) -> Result<Vec<DTO::Item::TestItem::ItemTestItem>, Common::ErrorCommon> {
 		let _ = ControllerID;
 
 		Ok(Vec::new())
@@ -185,10 +185,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		ControllerID:String,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = ControllerID;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Testing::RefreshTestController".to_string(),
 		})
 	}
@@ -196,7 +196,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	/// Returns every known test run.
 	async fn GetTestRuns(
 		&self,
-	) -> Result<Vec<DTO::Run::TestRun::Struct>, Common::Enum> {
+	) -> Result<Vec<DTO::Run::TestRun::RunTestRun>, Common::ErrorCommon> {
 		Ok(Vec::new())
 	}
 
@@ -205,10 +205,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		ListenerHandle:u32,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Testing::OnDidChangeTestItems".to_string(),
 		})
 	}
@@ -218,10 +218,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		ListenerHandle:u32,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Testing::OnDidCreateTestRun".to_string(),
 		})
 	}
@@ -231,10 +231,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		ListenerHandle:u32,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Testing::OnDidEndTestRun".to_string(),
 		})
 	}
@@ -244,10 +244,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		ListenerHandle:u32,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Testing::OnDidChangeTestResults".to_string(),
 		})
 	}

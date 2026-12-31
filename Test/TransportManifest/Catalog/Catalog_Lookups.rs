@@ -6,17 +6,19 @@
 fn Fn() {
 	let mut Filesystem = BaseChannel();
 
-	Filesystem.ID = ChannelID::New("localFilesystem");
+	Filesystem.Body.ID = ChannelID::New("localFilesystem");
 
-	Filesystem.Wire = Wire::TauriIPC;
+	Filesystem.NoticeID = Filesystem.Body.ID.AsStr().to_string();
 
-	Filesystem.NumericID = 1002;
+	Filesystem.Body.Wire = Wire::TauriIPC;
 
-	Filesystem.Kind = ChannelKind::Duplex;
+	Filesystem.Body.NumericID = 1002;
 
-	Filesystem.Methods = vec!["readFile".to_string()];
+	Filesystem.Body.Kind = ChannelKind::Duplex;
 
-	Filesystem.Events = vec!["fileChange".to_string()];
+	Filesystem.Body.Methods = vec!["readFile".to_string()];
+
+	Filesystem.Body.Events = vec!["fileChange".to_string()];
 
 	let Catalog = Catalog::New(
 		vec![BaseEntry(), EventEntry(), ChannelEntry()],
@@ -25,21 +27,21 @@ fn Fn() {
 	.expect("valid catalog");
 
 	assert_eq!(
-		Catalog.Entry("ipc:configuration:get").map(|Each| Each.ID.as_str()),
+		Catalog.Entry("ipc:configuration:get").map(|Each| Each.NoticeID.as_str()),
 		Some("ipc:configuration:get")
 	);
 
 	assert!(Catalog.Entry("missing").is_none());
 
 	assert_eq!(
-		Catalog.Channel("configuration").map(|Each| Each.NumericID),
+		Catalog.Channel("configuration").map(|Each| Each.Body.NumericID),
 		Some(1001)
 	);
 
 	assert!(Catalog.Channel("missing").is_none());
 
 	assert_eq!(
-		Catalog.ChannelByNumericID(1002).map(|Each| Each.ID.AsStr()),
+		Catalog.ChannelByNumericID(1002).map(|Each| Each.NoticeID.as_str()),
 		Some("localFilesystem")
 	);
 
@@ -61,11 +63,11 @@ fn Fn() {
 
 	assert_eq!(Catalog.EntriesByOwner(Plane::Contribution).len(), 0);
 
-	assert_eq!(Catalog.EntriesByPriority(Priority::Enum::High).len(), 2);
+	assert_eq!(Catalog.EntriesByPriority(Priority::ChannelPriorityEnum::High).len(), 2);
 
-	assert_eq!(Catalog.EntriesByPriority(Priority::Enum::Low).len(), 1);
+	assert_eq!(Catalog.EntriesByPriority(Priority::ChannelPriorityEnum::Low).len(), 1);
 
-	assert_eq!(Catalog.EntriesByPriority(Priority::Enum::Normal).len(), 0);
+	assert_eq!(Catalog.EntriesByPriority(Priority::ChannelPriorityEnum::Normal).len(), 0);
 
 	assert_eq!(Catalog.EntriesByWire(Wire::TauriChannel).len(), 2);
 
@@ -82,7 +84,7 @@ fn Fn() {
 	assert_eq!(Catalog.ChannelsByWire(Wire::TauriIPC).len(), 1);
 
 	assert_eq!(
-		Catalog.ChannelForMethod("readFile").map(|Each| Each.ID.AsStr()),
+		Catalog.ChannelForMethod("readFile").map(|Each| Each.NoticeID.as_str()),
 		Some("localFilesystem")
 	);
 

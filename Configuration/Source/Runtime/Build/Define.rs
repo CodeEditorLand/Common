@@ -19,8 +19,9 @@
 //! - Refuses a fourth `Kind`: `DefineKind` in the mirror is the closed union
 //!   `Dev | Build | Env` (mechanism: TypeScript type).
 //! - `MUST` mirror this table into
-//!   `Element/Wind/Source/Configuration/Defines.ts`:
-//!   `tests::DefineMirrorAgrees` asserts every row and the row count.
+//!   `Element/Wind/Source/Configuration/Defines.ts`; the mirror is generated
+//!   from this table by Maintain Codegen Sync and freshness-checked by the
+//!   build (no source-text drift test).
 //! - `Resolve::Fn(Env) -> Vec<(String, String)>`: returns `(Define, Literal)`
 //!   for every row, where `Literal` is the JavaScript literal the bundlers
 //!   substitute; `JSON::Fn(Env)` serializes that map for the TypeScript
@@ -30,8 +31,8 @@
 //!
 //! - Does not derive a value: `ResolveDefines` in Wind's `Defines.ts` does, and
 //!   a new kind is a change there first.
-//! - Does not run the drift check without a Wind sibling: `DefineMirrorAgrees`
-//!   returns early when `../Wind/Source/Configuration/Defines.ts` is absent.
+//! - Does not write the mirror: Maintain Codegen Sync owns the generated
+//!   `Defines.ts` and the generated-output freshness gate enforces it.
 //!
 //! Because: `Maintain Codegen Sync` mirrors this table into the TypeScript
 //! file the bundlers call, so a bundler never hand-lists a define again.

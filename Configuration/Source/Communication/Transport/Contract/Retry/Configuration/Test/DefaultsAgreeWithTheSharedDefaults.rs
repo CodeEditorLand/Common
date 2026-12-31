@@ -3,11 +3,11 @@
 /// The projected defaults equal `Struct::default` for every field.
 #[test]
 fn Fn() {
-	let Shared = Config::Struct::default();
+	let Shared = Config::MessageConfiguration::default();
 
-	let View = Struct::from(&Shared);
+	let View = RetryConfigurationRow::from(&Shared);
 
-	let Fallback = Struct::default();
+	let Fallback = RetryConfigurationRow::default();
 
 	assert_eq!(View.MaximumAttempts, Fallback.MaximumAttempts);
 
@@ -18,5 +18,5 @@ fn Fn() {
 	assert_eq!(View.JitterEnabled, Fallback.JitterEnabled);
 }
 
-use super::super::Struct;
+use super::super::RetryConfigurationRow;
 use crate::Transport::Config;

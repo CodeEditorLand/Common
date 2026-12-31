@@ -3,23 +3,23 @@
 /// Cross-process requirement excludes in-realm WASM.
 #[test]
 fn Fn() {
-	let mut Requirement = Requirement::Struct::default();
+	let mut Requirement = Requirement::EnvironmentRequirement::default();
 
 	Requirement.CrossProcess = true;
 
-	let Context = Context::Struct::New(
-		Info::Struct::New(Platform::Enum::Browser, true, false, None),
+	let Context = Context::MessageContextRow::New(
+		Info::EnvironmentInfo::New(Platform::EnvironmentPlatformEnum::Browser, true, false, None),
 		Requirement,
-		Constraints::Struct::default(),
+		Constraints::EnvironmentConstraints::default(),
 	)
-	.WithAvailableTransports(vec![Type::Enum::WASM, Type::Enum::gRPC]);
+	.WithAvailableTransports(vec![Type::TransportMessageEnum::WASM, Type::TransportMessageEnum::gRPC]);
 
-	assert!(matches!(Decide(Type::Enum::WASM, &Context), Enum::Refused(_)));
+	assert!(matches!(Decide(Type::TransportMessageEnum::WASM, &Context), SelectorAdmission::Refused(_)));
 
-	assert_eq!(Decide(Type::Enum::gRPC, &Context), Enum::Eligible);
+	assert_eq!(Decide(Type::TransportMessageEnum::gRPC, &Context), SelectorAdmission::Eligible);
 }
 
-use super::super::{Decide::Fn as Decide, Enum};
+use super::super::{Decide::Fn as Decide, SelectorAdmission};
 use crate::Transport::{
 	Context,
 	Environment::{Constraints, Info, Platform, Requirement},

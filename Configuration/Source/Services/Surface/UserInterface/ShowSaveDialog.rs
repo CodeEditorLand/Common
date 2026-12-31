@@ -28,9 +28,9 @@
 /// path selected by the user for saving, or `None` if the dialog was
 /// cancelled.
 pub fn Fn(
-	Options:Option<SaveDialog::Struct>,
-) -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, Option<PathBuf>> {
-	Action::Struct::New(Arc::new(move |Provider:Arc<dyn Provider::Trait>| {
+	Options:Option<SaveDialog::DTOSaveDialog>,
+) -> Action::EffectActionRow<Arc<dyn Provider::UserInterfaceProviderTrait>, Common::ErrorCommon, Option<PathBuf>> {
+	Action::EffectActionRow::New(Arc::new(move |Provider:Arc<dyn Provider::UserInterfaceProviderTrait>| {
 		let OptionsClone = Options.clone();
 
 		Box::pin(async move { Provider.ShowSaveDialog(OptionsClone).await })

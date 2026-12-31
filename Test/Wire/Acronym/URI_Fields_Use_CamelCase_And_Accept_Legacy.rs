@@ -10,16 +10,16 @@
 #[test]
 fn Fn() {
 	use Common::{
-		Chat::DTO::Resource::ChatResource::Struct as ChatResource,
+		Chat::DTO::Resource::ChatResource::ResourceChatResource as ChatResource,
 		LanguageFeature::DTO::{
-			Location::Struct as Location,
-			Range::Struct as Range,
+			Location::DTOLocation as Location,
+			Range::DTORange as Range,
 		},
 		Workspace::DTO::{
-			FileEvent::FileRenamePair::Struct as FileRenamePair,
+			FileEvent::FileRenamePair::FileEventFileRenamePair as FileRenamePair,
 			Folder::{
-				WorkspaceFolder::Struct as WorkspaceFolder,
-				WorkspaceFolderRef::Struct as WorkspaceFolderRef,
+				WorkspaceFolder::FolderWorkspaceFolder as WorkspaceFolder,
+				WorkspaceFolderRef::FolderWorkspaceFolderRef as WorkspaceFolderRef,
 			},
 		},
 	};

@@ -27,7 +27,7 @@ pub struct Row {
 	pub Status:Status,
 
 	/// Platform the backend applies to.
-	pub Platforms:super::Platform::Enum,
+	pub Platforms:super::Platform::TerminalPlatformEnumType,
 
 	/// Owning component.
 	pub Owner:&'static str,

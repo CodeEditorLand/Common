@@ -22,6 +22,10 @@
  * - The conformance mirror only sees records made in this JS realm; the run-scoped fixture must create `__LAND_CONFORMANCE__` (or set `__LAND_CONFORMANCE_ENABLED__`) before assertions run.
  */
 
+import { CreateContainer, DefaultContainerMeasure, ToContainerCount } from "./Container.js";
+
+import type { Container, ContainerCount, Kind, NoFacets } from "../Interface/Container.js";
+
 /** Closed set of user-visible effect kinds in catalog order. */
 export const EffectKinds = [
 	"EditApplied",
@@ -75,8 +79,33 @@ export interface EffectDetail {
 	readonly title?: string;
 }
 
-/** One retained effect entry. */
-export interface EffectEntry {
+/** Typed body of one retained effect entry Container row. */
+export interface EffectEntryBody {
+	/** Effect kind. */
+	readonly kind: EffectKind;
+
+	/** Correlation/request identifier. */
+	readonly requestId: string;
+
+	/** Alias of the correlation identifier when supplied. */
+	readonly correlationId?: string;
+
+	/** Effect target. */
+	readonly id: string;
+}
+
+/** Kind schema of one retained effect entry Container row. */
+export interface EffectEntryKind extends Kind {
+	readonly Body: EffectEntryBody;
+	readonly Name: "EffectEntry";
+	readonly Facets: NoFacets;
+}
+
+/** One retained effect entry Container row; multiplicity is Measure.Count (ContainerCount). */
+export type EffectEntry = Container<EffectEntryKind>;
+
+/** External wire projection of one retained effect entry (lowercase wire keys). */
+export interface EffectEntryWire {
 	/** Effect kind. */
 	readonly kind: EffectKind;
 
@@ -92,6 +121,21 @@ export interface EffectEntry {
 	/** Multiplicity of identical records. */
 	readonly count: number;
 }
+
+/** Count of one effect entry row (Measure.Count). */
+const EffectEntryCount = (Entry: EffectEntry): number =>
+	Number((Entry.Measure as { readonly Count?: number }).Count ?? 0);
+
+/** Project one effect entry row to its external wire shape. */
+const EffectEntryWireOf = (Entry: EffectEntry): EffectEntryWire => ({
+	kind: Entry.Body.kind,
+	requestId: Entry.Body.requestId,
+	...(Entry.Body.correlationId === undefined
+		? {}
+		: { correlationId: Entry.Body.correlationId }),
+	id: Entry.Body.id,
+	count: EffectEntryCount(Entry),
+});
 
 /** One aggregated counter row. */
 export interface EffectCounter {
@@ -146,8 +190,8 @@ export interface EffectLedgerSnapshot {
 	/** Entry capacity. */
 	readonly capacity: number;
 
-	/** Retained entries. */
-	readonly entries: readonly EffectEntry[];
+	/** Retained entries (external wire projection). */
+	readonly entries: readonly EffectEntryWire[];
 
 	/** Aggregated counters. */
 	readonly counters: readonly EffectCounter[];
@@ -233,10 +277,12 @@ const Mirror = (
 
 	const State = LedgerState();
 
+	const WireEntries = State.entries.map(EffectEntryWireOf);
+
 	if (!Target.effects || typeof Target.effects !== "object") {
-		Target.effects = { entries: State.entries };
+		Target.effects = { entries: WireEntries };
 	} else {
-		Target.effects.entries = State.entries;
+		Target.effects.entries = WireEntries;
 	}
 
 	const Push = (Key: string, Record: Record<string, unknown>): void => {
@@ -327,15 +373,25 @@ export const RecordEffect = (
 
 	const State = LedgerState();
 
-	const Existing = State.entries.find(
+	const ExistingIndex = State.entries.findIndex(
 		(Entry) =>
-			Entry.kind === Kind &&
-			Entry.requestId === RequestID &&
-			Entry.id === Target,
+			Entry.Body.kind === Kind &&
+			Entry.Body.requestId === RequestID &&
+			Entry.Body.id === Target,
 	);
 
-	if (Existing) {
-		(Existing as { count: number }).count += Increment;
+	if (ExistingIndex >= 0) {
+		const Existing = State.entries[ExistingIndex] as EffectEntry;
+		State.entries[ExistingIndex] = CreateContainer<EffectEntryKind>(
+			Existing.NoticeID,
+			Existing.Body,
+			{
+				Measure: {
+					...DefaultContainerMeasure(),
+					Count: ToContainerCount(EffectEntryCount(Existing) + Increment),
+				},
+			},
+		);
 	} else {
 		if (State.entries.length >= EffectLedgerCapacity) {
 			State.entries.shift();
@@ -343,17 +399,26 @@ export const RecordEffect = (
 			State.evicted += 1;
 		}
 
-		State.entries.push({
-			kind: Kind,
+		State.entries.push(
+			CreateContainer<EffectEntryKind>(
+				`Effect:${Kind}:${RequestID}:${Target}`,
+				{
+					kind: Kind,
 
-			requestId: RequestID,
+					requestId: RequestID,
 
-			...(CorrelationID ? { correlationId: CorrelationID } : {}),
+					...(CorrelationID ? { correlationId: CorrelationID } : {}),
 
-			id: Target,
-
-			count: Increment,
-		} satisfies EffectEntry);
+					id: Target,
+				},
+				{
+					Measure: {
+						...DefaultContainerMeasure(),
+						Count: ToContainerCount(Increment),
+					},
+				},
+			),
+		);
 	}
 
 	Mirror(
@@ -379,9 +444,10 @@ export const CountEffect = (Kind: EffectKind, RequestID: string): number => {
 
 	return LedgerState()
 		.entries.filter(
-			(Entry) => Entry.kind === Kind && Entry.requestId === Request,
+			(Entry) =>
+				Entry.Body.kind === Kind && Entry.Body.requestId === Request,
 		)
-		.reduce((Total, Entry) => Total + Entry.count, 0);
+		.reduce((Total, Entry) => Total + EffectEntryCount(Entry), 0);
 };
 
 /** Snapshot of the ledger as external wire JSON. */
@@ -394,8 +460,8 @@ export const SnapshotEffectLedger = (): EffectLedgerSnapshot => {
 		const Requests = Array.from(
 			new Set(
 				State.entries
-					.filter((Entry) => Entry.kind === Kind)
-					.map((Entry) => Entry.requestId),
+					.filter((Entry) => Entry.Body.kind === Kind)
+					.map((Entry) => Entry.Body.requestId),
 			),
 		).sort();
 
@@ -404,10 +470,10 @@ export const SnapshotEffectLedger = (): EffectLedgerSnapshot => {
 				count: State.entries
 					.filter(
 						(Entry) =>
-							Entry.kind === Kind &&
-							Entry.requestId === RequestID,
+							Entry.Body.kind === Kind &&
+							Entry.Body.requestId === RequestID,
 					)
-					.reduce((Total, Entry) => Total + Entry.count, 0),
+					.reduce((Total, Entry) => Total + EffectEntryCount(Entry), 0),
 				kind: Kind,
 				requestId: RequestID,
 			});
@@ -420,18 +486,18 @@ export const SnapshotEffectLedger = (): EffectLedgerSnapshot => {
 		counters: Counters,
 
 		duplicates: State.entries
-			.filter((Entry) => Entry.count > 1)
+			.filter((Entry) => EffectEntryCount(Entry) > 1)
 			.map((Entry) => ({
-				count: Entry.count,
+				count: EffectEntryCount(Entry),
 
-				id: Entry.id,
+				id: Entry.Body.id,
 
-				kind: Entry.kind,
+				kind: Entry.Body.kind,
 
-				requestId: Entry.requestId,
+				requestId: Entry.Body.requestId,
 			})) satisfies EffectDuplicate[],
 
-		entries: State.entries.map((Entry) => ({ ...Entry })),
+		entries: State.entries.map(EffectEntryWireOf),
 
 		evicted: State.evicted,
 
@@ -482,7 +548,7 @@ export const InstallEffectLedger = (): void => {
 
 	if (!Target) return;
 
-	Target.effects = { entries: LedgerState().entries };
+	Target.effects = { entries: LedgerState().entries.map(EffectEntryWireOf) };
 };
 
 /** Clear every retained entry, the eviction counter and the mirrored arrays. */
@@ -497,7 +563,7 @@ export const ClearEffectLedger = (): void => {
 
 	if (!Target) return;
 
-	Target.effects = { entries: State.entries };
+	Target.effects = { entries: State.entries.map(EffectEntryWireOf) };
 
 	Target.notifications = [];
 

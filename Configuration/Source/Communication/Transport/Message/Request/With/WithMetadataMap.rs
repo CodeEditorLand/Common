@@ -1,6 +1,6 @@
 //! # Transport::Request::WithMetadataMap: Struct method
 
-impl Struct {
+impl MessageRequestRow {
 	/// Sets the entire metadata map.
 	pub fn WithMetadataMap(
 		mut self,
@@ -16,4 +16,4 @@ use bbtree::unsync::BBTreeMap;
 use serde::{Deserialize, Serialize};
 
 use crate::Transport::{Correlation, Timestamp, Type};
-use super::super::Struct;
+use super::super::MessageRequestRow;

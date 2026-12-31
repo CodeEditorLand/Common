@@ -3,7 +3,7 @@
 /// One running debug session.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct SessionDebugSession {
 	/// The session's identifier.
 	#[serde(rename = "id", alias = "iD")]
 	pub ID:String,

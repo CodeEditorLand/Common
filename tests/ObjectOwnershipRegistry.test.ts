@@ -31,6 +31,8 @@
 
 import { describe, expect, it } from "vitest";
 
+import { ValidateContainer } from "../TypeScript/Function/Container.js";
+
 import { ObjectOwnershipRegistry } from "../TypeScript/Function/ObjectOwnershipRegistry.js";
 
 import {
@@ -113,9 +115,9 @@ describe("ObjectOwnershipRegistry", () => {
 		expect(Second.Ok).toBe(false);
 
 		if (!Second.Ok) {
-			expect(Second.Rejection.Kind).toBe("Duplicate");
+			expect(Second.Rejection.Body.Kind).toBe("Duplicate");
 
-			expect(Second.Rejection.Code).toBe("common.provider.registration");
+			expect(Second.Rejection.Body.Code).toBe("common.provider.registration");
 		}
 
 		expect(Ledger.Len()).toBe(1);
@@ -152,7 +154,7 @@ describe("ObjectOwnershipRegistry", () => {
 			).Ok,
 		).toBe(true);
 
-		expect(Ledger.Get("command", "workbench.action.save")?.Value).toBe(
+		expect(Ledger.Get("command", "workbench.action.save")?.Body.Value).toBe(
 			"second",
 		);
 
@@ -253,7 +255,7 @@ describe("ObjectOwnershipRegistry", () => {
 
 		expect(Conflict.Ok).toBe(false);
 
-		if (!Conflict.Ok) expect(Conflict.Rejection.Kind).toBe("DomConflict");
+		if (!Conflict.Ok) expect(Conflict.Rejection.Body.Kind).toBe("DomConflict");
 
 		expect(
 			Ledger.AttachDom("scm-provider", "1", "stock:renderer", "scm1").Ok,
@@ -283,7 +285,7 @@ describe("ObjectOwnershipRegistry", () => {
 
 		Ledger.Register("command", "a", "extension:two", undefined);
 
-		expect(Ledger.Entries().map((Entry) => Entry.Key)).toEqual([
+		expect(Ledger.Entries().map((Entry) => Entry.Body.Key)).toEqual([
 			"command:a",
 
 			"webview:b",
@@ -305,7 +307,7 @@ describe("ObjectOwnershipRegistry", () => {
 
 		expect(Next.Ok).toBe(true);
 
-		if (Next.Ok) expect(Next.Value.Sequence).toBe(3);
+		if (Next.Ok) expect(Next.Value.Body.Sequence).toBe(3);
 	});
 
 	it("reports Created and a monotonic Sequence on receipts", () => {
@@ -316,9 +318,15 @@ describe("ObjectOwnershipRegistry", () => {
 		expect(First.Ok).toBe(true);
 
 		if (First.Ok) {
-			expect(First.Value.Created).toBe(true);
+			expect(First.Value.Body.Created).toBe(true);
 
-			expect(First.Value.Sequence).toBe(1);
+			expect(First.Value.Body.Sequence).toBe(1);
+
+			expect(ValidateContainer(First.Value).Valid).toBe(true);
+
+			expect(ValidateContainer(Ledger.Get("command", "save")!).Valid).toBe(
+				true,
+			);
 		}
 
 		const Upserted = Ledger.Upsert("command", "save", "extension:one", "v2");
@@ -326,9 +334,9 @@ describe("ObjectOwnershipRegistry", () => {
 		expect(Upserted.Ok).toBe(true);
 
 		if (Upserted.Ok) {
-			expect(Upserted.Value.Created).toBe(false);
+			expect(Upserted.Value.Body.Created).toBe(false);
 
-			expect(Upserted.Value.Sequence).toBe(1);
+			expect(Upserted.Value.Body.Sequence).toBe(1);
 		}
 
 		const Updated = Ledger.Update("command", "save", "extension:one", "v3");
@@ -336,9 +344,9 @@ describe("ObjectOwnershipRegistry", () => {
 		expect(Updated.Ok).toBe(true);
 
 		if (Updated.Ok) {
-			expect(Updated.Value.Created).toBe(false);
+			expect(Updated.Value.Body.Created).toBe(false);
 
-			expect(Updated.Value.Sequence).toBe(1);
+			expect(Updated.Value.Body.Sequence).toBe(1);
 		}
 
 		const Second = Ledger.Upsert("command", "open", "extension:one", "v1");
@@ -346,9 +354,9 @@ describe("ObjectOwnershipRegistry", () => {
 		expect(Second.Ok).toBe(true);
 
 		if (Second.Ok) {
-			expect(Second.Value.Created).toBe(true);
+			expect(Second.Value.Body.Created).toBe(true);
 
-			expect(Second.Value.Sequence).toBe(2);
+			expect(Second.Value.Body.Sequence).toBe(2);
 		}
 
 		expect(Ledger.Sequence()).toBe(2);
@@ -365,7 +373,7 @@ describe("ObjectOwnershipRegistry", () => {
 
 		Ledger.AttachDom("scm-provider", "0", "stock:renderer", "scm0");
 
-		expect(Ledger.Release("scm-provider", "0")?.Owner).toBe("stock:renderer");
+		expect(Ledger.Release("scm-provider", "0")?.Body.Owner).toBe("stock:renderer");
 
 		expect(Ledger.IsEmpty()).toBe(true);
 
@@ -401,9 +409,9 @@ describe("ObjectOwnershipRegistry", () => {
 		expect(BadId.Ok).toBe(false);
 
 		if (!BadId.Ok) {
-			expect(BadId.Rejection.Kind).toBe("InvalidKey");
+			expect(BadId.Rejection.Body.Kind).toBe("InvalidKey");
 
-			expect(BadId.Rejection.Code).toBe("common.argument.invalid");
+			expect(BadId.Rejection.Body.Code).toBe("common.argument.invalid");
 		}
 
 		for (const Bad of ["with/slash", "with\\slash", "", "line\nbreak"]) {
@@ -418,6 +426,6 @@ describe("ObjectOwnershipRegistry", () => {
 
 		expect(BadOwner.Ok).toBe(false);
 
-		if (!BadOwner.Ok) expect(BadOwner.Rejection.Kind).toBe("InvalidOwner");
+		if (!BadOwner.Ok) expect(BadOwner.Rejection.Body.Kind).toBe("InvalidOwner");
 	});
 });

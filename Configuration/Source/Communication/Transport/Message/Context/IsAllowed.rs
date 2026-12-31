@@ -1,8 +1,8 @@
 //! # Transport::Context::IsAllowed: Struct method
 
-impl Struct {
+impl MessageContextRow {
 	/// Checks if a transport type is allowed by constraints.
-	pub fn IsAllowed(&self, TransportKind:Type::Enum) -> bool {
+	pub fn IsAllowed(&self, TransportKind:Type::TransportMessageEnum) -> bool {
 		if self.ConstraintsInfo.ForbiddenTransports.contains(&TransportKind) {
 			return false;
 		}
@@ -19,4 +19,4 @@ use crate::Transport::{
 	Environment::{Constraints, Info, Requirement},
 	Type,
 };
-use super::Struct;
+use super::MessageContextRow;

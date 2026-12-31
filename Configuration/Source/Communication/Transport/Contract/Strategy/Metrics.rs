@@ -26,7 +26,7 @@
 
 /// Transport performance metrics.
 #[derive(Debug, Clone, Default)]
-pub struct Struct {
+pub struct StrategyMetricsRow {
 	/// Total number of requests sent (including retries).
 	pub RequestsTotal:u64,
 
@@ -56,7 +56,7 @@ pub struct Struct {
 	/// Typed, not a packed integer: a fresh metrics container reports `Closed`
 	/// (the state a new transport is in), and the field cannot carry an
 	/// undocumented high half.
-	pub CircuitBreakerState:Breaker::Enum,
+	pub CircuitBreakerState:Breaker::StrategyBreaker,
 
 	/// Histogram of request latencies in milliseconds (p50, p95, p99).
 	/// Stored as (count, sum, sum of squares) for online variance calculation.

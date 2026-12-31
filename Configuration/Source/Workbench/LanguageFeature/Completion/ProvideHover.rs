@@ -21,13 +21,13 @@
 pub fn Fn(
 	DocumentURI:Url,
 
-	PositionDTO:Position::Struct,
-) -> Action::Struct<
-	Arc<dyn Registry::Trait>,
-	Common::Enum,
-	Option<HoverResult::Struct>,
+	PositionDTO:Position::DTOPosition,
+) -> Action::EffectActionRow<
+	Arc<dyn Registry::ContractRegistryTrait>,
+	Common::ErrorCommon,
+	Option<HoverResult::DTOHoverResult>,
 > {
-	Action::Struct::New(Arc::new(move |Registry:Arc<dyn Registry::Trait>| {
+	Action::EffectActionRow::New(Arc::new(move |Registry:Arc<dyn Registry::ContractRegistryTrait>| {
 		let URIClone = DocumentURI.clone();
 
 		Box::pin(

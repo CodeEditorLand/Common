@@ -30,8 +30,8 @@ pub fn Fn(
 	OriginalURI:Url,
 
 	NewTargetURI:Option<Url>,
-) -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, Option<Url>> {
-	Action::Struct::New(Arc::new(move |Capability:Arc<dyn Provider::Trait>| {
+) -> Action::EffectActionRow<Arc<dyn Provider::DocumentProviderTrait>, Common::ErrorCommon, Option<Url>> {
+	Action::EffectActionRow::New(Arc::new(move |Capability:Arc<dyn Provider::DocumentProviderTrait>| {
 		let OriginalURIClone = OriginalURI.clone();
 
 		let NewTargetURIClone = NewTargetURI.clone();

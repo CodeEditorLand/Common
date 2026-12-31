@@ -50,7 +50,7 @@
 /// By consolidating all features into a single registry, we avoid the need for
 /// dozens of separate provider traits, simplifying the overall architecture.
 #[async_trait]
-pub trait Trait: Environment::Trait + Send + Sync {
+pub trait ContractRegistryTrait: Environment::RuntimeEnvironment + Send + Sync {
 	// --- Provider Management ---
 
 	/// Registers a new language feature provider.
@@ -71,20 +71,20 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		SideCarIdentifier:String,
 
-		ProviderTypeValue:ProviderType::Enum,
+		ProviderTypeValue:ProviderType::DTOProviderType,
 
 		SelectorDTO:Value,
 
 		ExtensionIdentifierDTO:Value,
 
 		OptionsDTO:Option<Value /* ProviderOptionsDTO */>,
-	) -> Result<u32, Common::Enum>;
+	) -> Result<u32, Common::ErrorCommon>;
 
 	/// Unregisters a previously registered provider.
 	///
 	/// # Parameters
 	/// * `Handle`: The unique handle of the provider registration to remove.
-	async fn UnregisterProvider(&self, Handle:u32) -> Result<(), Common::Enum>;
+	async fn UnregisterProvider(&self, Handle:u32) -> Result<(), Common::ErrorCommon>;
 
 	// --- Language registry ---
 
@@ -92,7 +92,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	///
 	/// Defaults to an empty list when the implementation does not expose a
 	/// language registry.
-	async fn GetLanguages(&self) -> Result<Vec<Value>, Common::Enum> {
+	async fn GetLanguages(&self) -> Result<Vec<Value>, Common::ErrorCommon> {
 		Ok(Vec::new())
 	}
 
@@ -104,10 +104,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		LanguageID:String,
-	) -> Result<u32, Common::Enum> {
+	) -> Result<u32, Common::ErrorCommon> {
 		let _ = LanguageID;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"LanguageFeature::GetEncodedLanguageID".to_string(),
 		})
 	}
@@ -122,10 +122,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		DocumentURI:Url,
 
 		LanguageID:String,
-	) -> Result<Value, Common::Enum> {
+	) -> Result<Value, Common::ErrorCommon> {
 		let _ = (DocumentURI, LanguageID);
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"LanguageFeature::SetTextDocumentLanguage".to_string(),
 		})
 	}
@@ -140,10 +140,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		LanguageID:String,
 
 		Configuration:Value,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = (LanguageID, Configuration);
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"LanguageFeature::SetLanguageConfiguration".to_string(),
 		})
 	}
@@ -161,14 +161,14 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		// CodeActionContextDTO
 		ContextDTO:Value,
-	) -> Result<Option<Value /* CodeActionListDTO */>, Common::Enum>;
+	) -> Result<Option<Value /* CodeActionListDTO */>, Common::ErrorCommon>;
 
 	/// Provides code lenses for the given document.
 	async fn ProvideCodeLenses(
 		&self,
 
 		DocumentURI:Url,
-	) -> Result<Option<Value /* CodeLensListDTO */>, Common::Enum>;
+	) -> Result<Option<Value /* CodeLensListDTO */>, Common::ErrorCommon>;
 
 	/// Provides completion items at the given position.
 	async fn ProvideCompletions(
@@ -176,12 +176,12 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		DocumentURI:Url,
 
-		PositionDTO:Position::Struct,
+		PositionDTO:Position::DTOPosition,
 
-		ContextDTO:CompletionContext::Struct,
+		ContextDTO:CompletionContext::DTOCompletionContext,
 
 		CancellationTokenValue:Option<Value>,
-	) -> Result<Option<CompletionList::Struct>, Common::Enum>;
+	) -> Result<Option<CompletionList::DTOCompletionList>, Common::ErrorCommon>;
 
 	/// Provides go-to-definition locations at the given position.
 	async fn ProvideDefinition(
@@ -189,8 +189,8 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		DocumentURI:Url,
 
-		PositionDTO:Position::Struct,
-	) -> Result<Option<Vec<Location::Struct>>, Common::Enum>;
+		PositionDTO:Position::DTOPosition,
+	) -> Result<Option<Vec<Location::DTOLocation>>, Common::ErrorCommon>;
 
 	/// Provides type-definition locations at the given position.
 	///
@@ -201,8 +201,8 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		DocumentURI:Url,
 
-		PositionDTO:Position::Struct,
-	) -> Result<Option<Vec<Location::Struct>>, Common::Enum> {
+		PositionDTO:Position::DTOPosition,
+	) -> Result<Option<Vec<Location::DTOLocation>>, Common::ErrorCommon> {
 		let _ = (DocumentURI, PositionDTO);
 
 		Ok(None)
@@ -217,8 +217,8 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		DocumentURI:Url,
 
-		PositionDTO:Position::Struct,
-	) -> Result<Option<Vec<Location::Struct>>, Common::Enum> {
+		PositionDTO:Position::DTOPosition,
+	) -> Result<Option<Vec<Location::DTOLocation>>, Common::ErrorCommon> {
 		let _ = (DocumentURI, PositionDTO);
 
 		Ok(None)
@@ -233,8 +233,8 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		DocumentURI:Url,
 
-		PositionDTO:Position::Struct,
-	) -> Result<Option<Vec<Location::Struct>>, Common::Enum> {
+		PositionDTO:Position::DTOPosition,
+	) -> Result<Option<Vec<Location::DTOLocation>>, Common::ErrorCommon> {
 		let _ = (DocumentURI, PositionDTO);
 
 		Ok(None)
@@ -248,7 +248,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		// FormattingOptions DTO
 		OptionsDTO:Value,
-	) -> Result<Option<Vec<TextEdit::Struct>>, Common::Enum>;
+	) -> Result<Option<Vec<TextEdit::DTOTextEdit>>, Common::ErrorCommon>;
 
 	/// Provides document highlights for the symbol at the given position.
 	async fn ProvideDocumentHighlights(
@@ -256,15 +256,15 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		DocumentURI:Url,
 
-		PositionDTO:Position::Struct,
-	) -> Result<Option<Value /* Vec<DocumentHighlightDTO> */>, Common::Enum>;
+		PositionDTO:Position::DTOPosition,
+	) -> Result<Option<Value /* Vec<DocumentHighlightDTO> */>, Common::ErrorCommon>;
 
 	/// Provides document links for the given document.
 	async fn ProvideDocumentLinks(
 		&self,
 
 		DocumentURI:Url,
-	) -> Result<Option<Value /* LinksListDTO */>, Common::Enum>;
+	) -> Result<Option<Value /* LinksListDTO */>, Common::ErrorCommon>;
 
 	/// Provides color information for the given document.
 	///
@@ -274,7 +274,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		DocumentURI:Url,
-	) -> Result<Option<Value /* Vec<ColorInformationDTO> */>, Common::Enum>
+	) -> Result<Option<Value /* Vec<ColorInformationDTO> */>, Common::ErrorCommon>
 	{
 		let _ = DocumentURI;
 
@@ -292,7 +292,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		// FormattingOptions DTO
 		OptionsDTO:Value,
-	) -> Result<Option<Vec<TextEdit::Struct>>, Common::Enum>;
+	) -> Result<Option<Vec<TextEdit::DTOTextEdit>>, Common::ErrorCommon>;
 
 	/// Provides formatting edits for several ranges of a document in one
 	/// call.
@@ -309,7 +309,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		// FormattingOptions DTO
 		OptionsDTO:Value,
-	) -> Result<Option<Vec<TextEdit::Struct>>, Common::Enum> {
+	) -> Result<Option<Vec<TextEdit::DTOTextEdit>>, Common::ErrorCommon> {
 		let _ = (DocumentURI, RangesDTO, OptionsDTO);
 
 		Ok(None)
@@ -321,8 +321,8 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		DocumentURI:Url,
 
-		PositionDTO:Position::Struct,
-	) -> Result<Option<HoverResult::Struct>, Common::Enum>;
+		PositionDTO:Position::DTOPosition,
+	) -> Result<Option<HoverResult::DTOHoverResult>, Common::ErrorCommon>;
 
 	/// Provides reference locations for the symbol at the given position.
 	async fn ProvideReferences(
@@ -330,11 +330,11 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		DocumentURI:Url,
 
-		PositionDTO:Position::Struct,
+		PositionDTO:Position::DTOPosition,
 
 		// ReferenceContext DTO
 		ContextDTO:Value,
-	) -> Result<Option<Vec<Location::Struct>>, Common::Enum>;
+	) -> Result<Option<Vec<Location::DTOLocation>>, Common::ErrorCommon>;
 
 	/// Prepares a rename at the given position.
 	async fn PrepareRename(
@@ -342,8 +342,8 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		DocumentURI:Url,
 
-		PositionDTO:Position::Struct,
-	) -> Result<Option<Value>, Common::Enum>;
+		PositionDTO:Position::DTOPosition,
+	) -> Result<Option<Value>, Common::ErrorCommon>;
 
 	/// Provides rename edits for a symbol at the given position.
 	async fn ProvideRenameEdits(
@@ -351,24 +351,24 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		DocumentURI:Url,
 
-		PositionDTO:Position::Struct,
+		PositionDTO:Position::DTOPosition,
 
 		NewName:String,
-	) -> Result<Option<Value /* WorkSpaceEditDTO */>, Common::Enum>;
+	) -> Result<Option<Value /* WorkSpaceEditDTO */>, Common::ErrorCommon>;
 
 	/// Provides document symbols (outline) for the given document.
 	async fn ProvideDocumentSymbols(
 		&self,
 
 		DocumentURI:Url,
-	) -> Result<Option<Value /* Vec<DocumentSymbolDTO> */>, Common::Enum>;
+	) -> Result<Option<Value /* Vec<DocumentSymbolDTO> */>, Common::ErrorCommon>;
 
 	/// Provides workspace symbols matching the given query.
 	async fn ProvideWorkSpaceSymbols(
 		&self,
 
 		Query:String,
-	) -> Result<Option<Value /* Vec<WorkSpaceSymbolDTO> */>, Common::Enum>;
+	) -> Result<Option<Value /* Vec<WorkSpaceSymbolDTO> */>, Common::ErrorCommon>;
 
 	/// Provides signature help at the given position.
 	async fn ProvideSignatureHelp(
@@ -376,17 +376,17 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		DocumentURI:Url,
 
-		PositionDTO:Position::Struct,
+		PositionDTO:Position::DTOPosition,
 
 		ContextDTO:Value,
-	) -> Result<Option<Value /* SignatureHelpDTO */>, Common::Enum>;
+	) -> Result<Option<Value /* SignatureHelpDTO */>, Common::ErrorCommon>;
 
 	/// Provides folding ranges for the given document.
 	async fn ProvideFoldingRanges(
 		&self,
 
 		DocumentURI:Url,
-	) -> Result<Option<Value /* Vec<FoldingRangeDTO> */>, Common::Enum>;
+	) -> Result<Option<Value /* Vec<FoldingRangeDTO> */>, Common::ErrorCommon>;
 
 	/// Provides selection ranges at the given positions.
 	async fn ProvideSelectionRanges(
@@ -394,15 +394,15 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		DocumentURI:Url,
 
-		Positions:Vec<Position::Struct>,
-	) -> Result<Option<Value /* Vec<SelectionRangeDTO> */>, Common::Enum>;
+		Positions:Vec<Position::DTOPosition>,
+	) -> Result<Option<Value /* Vec<SelectionRangeDTO> */>, Common::ErrorCommon>;
 
 	/// Provides semantic tokens for the full document.
 	async fn ProvideSemanticTokensFull(
 		&self,
 
 		DocumentURI:Url,
-	) -> Result<Option<Value /* SemanticTokensDTO */>, Common::Enum>;
+	) -> Result<Option<Value /* SemanticTokensDTO */>, Common::ErrorCommon>;
 
 	/// Provides semantic tokens for a document range.
 	///
@@ -414,7 +414,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		DocumentURI:Url,
 
 		RangeDTO:Value,
-	) -> Result<Option<Value /* SemanticTokensDTO */>, Common::Enum> {
+	) -> Result<Option<Value /* SemanticTokensDTO */>, Common::ErrorCommon> {
 		let _ = (DocumentURI, RangeDTO);
 
 		Ok(None)
@@ -429,8 +429,8 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		DocumentURI:Url,
 
-		PositionDTO:Position::Struct,
-	) -> Result<Option<Value /* EvaluatableExpressionDTO */>, Common::Enum>
+		PositionDTO:Position::DTOPosition,
+	) -> Result<Option<Value /* EvaluatableExpressionDTO */>, Common::ErrorCommon>
 	{
 		let _ = (DocumentURI, PositionDTO);
 
@@ -449,7 +449,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		RangeDTO:Value,
 
 		ContextDTO:Value,
-	) -> Result<Option<Value /* Vec<InlineValueDTO> */>, Common::Enum> {
+	) -> Result<Option<Value /* Vec<InlineValueDTO> */>, Common::ErrorCommon> {
 		let _ = (DocumentURI, RangeDTO, ContextDTO);
 
 		Ok(None)
@@ -462,7 +462,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		DocumentURI:Url,
 
 		RangeDTO:Value,
-	) -> Result<Option<Value /* Vec<InlayHintDTO> */>, Common::Enum>;
+	) -> Result<Option<Value /* Vec<InlayHintDTO> */>, Common::ErrorCommon>;
 
 	/// Provides the color presentations for a color in a document.
 	///
@@ -475,7 +475,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		// ColorInformation DTO
 		ColorInfoDTO:Value,
-	) -> Result<Option<Value /* Vec<ColorPresentationDTO> */>, Common::Enum>
+	) -> Result<Option<Value /* Vec<ColorPresentationDTO> */>, Common::ErrorCommon>
 	{
 		let _ = (DocumentURI, ColorInfoDTO);
 
@@ -492,11 +492,11 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		DocumentURI:Url,
 
-		PositionDTO:Position::Struct,
+		PositionDTO:Position::DTOPosition,
 
 		// Other document URIs DTO
 		OtherDocumentsDTO:Value,
-	) -> Result<Option<Value /* Vec<MultiDocumentHighlightDTO> */>, Common::Enum>
+	) -> Result<Option<Value /* Vec<MultiDocumentHighlightDTO> */>, Common::ErrorCommon>
 	{
 		let _ = (DocumentURI, PositionDTO, OtherDocumentsDTO);
 
@@ -517,7 +517,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		// NewSymbolNameTriggerKind DTO
 		TriggerKindDTO:Value,
-	) -> Result<Option<Value /* Vec<NewSymbolNameDTO> */>, Common::Enum> {
+	) -> Result<Option<Value /* Vec<NewSymbolNameDTO> */>, Common::ErrorCommon> {
 		let _ = (DocumentURI, RangeDTO, TriggerKindDTO);
 
 		Ok(None)
@@ -543,7 +543,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		// StructuralDiffContext DTO
 		ContextDTO:Value,
-	) -> Result<Option<Value /* StructuralDiffDTO */>, Common::Enum> {
+	) -> Result<Option<Value /* StructuralDiffDTO */>, Common::ErrorCommon> {
 		let _ = (
 			OriginalURI,
 			OriginalVersionDTO,
@@ -564,11 +564,11 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		DocumentURI:Url,
 
-		PositionDTO:Position::Struct,
+		PositionDTO:Position::DTOPosition,
 
 		// DataTransfer DTO
 		DataTransferDTO:Value,
-	) -> Result<Option<Value /* DocumentDropEditDTO */>, Common::Enum> {
+	) -> Result<Option<Value /* DocumentDropEditDTO */>, Common::ErrorCommon> {
 		let _ = (DocumentURI, PositionDTO, DataTransferDTO);
 
 		Ok(None)
@@ -588,7 +588,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		// DataTransfer DTO
 		DataTransferDTO:Value,
-	) -> Result<Option<Value /* DocumentPasteEditDTO */>, Common::Enum> {
+	) -> Result<Option<Value /* DocumentPasteEditDTO */>, Common::ErrorCommon> {
 		let _ = (DocumentURI, RangesDTO, DataTransferDTO);
 
 		Ok(None)
@@ -611,7 +611,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		// DocumentPasteContext DTO
 		ContextDTO:Value,
-	) -> Result<Option<Value /* DocumentPasteEditDTO */>, Common::Enum> {
+	) -> Result<Option<Value /* DocumentPasteEditDTO */>, Common::ErrorCommon> {
 		let _ = (DocumentURI, RangesDTO, DataTransferDTO, ContextDTO);
 
 		Ok(None)
@@ -622,7 +622,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		ItemDTO:Value,
-	) -> Result<Option<Value /* Vec<TypeHierarchyItemDTO> */>, Common::Enum>;
+	) -> Result<Option<Value /* Vec<TypeHierarchyItemDTO> */>, Common::ErrorCommon>;
 
 	/// Prepares a call hierarchy session at the given position.
 	/// Returns the root items as `Vec<CallHierarchyItemDTO>` (inside a
@@ -634,8 +634,8 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		DocumentURI:Url,
 
-		PositionDTO:Position::Struct,
-	) -> Result<Option<Value /* Vec<CallHierarchyItemDTO> */>, Common::Enum>;
+		PositionDTO:Position::DTOPosition,
+	) -> Result<Option<Value /* Vec<CallHierarchyItemDTO> */>, Common::ErrorCommon>;
 
 	/// Prepares a type hierarchy session at the given position.
 	/// Returns the root items as `Vec<TypeHierarchyItemDTO>` (inside a
@@ -645,29 +645,29 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		DocumentURI:Url,
 
-		PositionDTO:Position::Struct,
-	) -> Result<Option<Value /* Vec<TypeHierarchyItemDTO> */>, Common::Enum>;
+		PositionDTO:Position::DTOPosition,
+	) -> Result<Option<Value /* Vec<TypeHierarchyItemDTO> */>, Common::ErrorCommon>;
 
 	/// Provides type hierarchy subtypes for the given item.
 	async fn ProvideTypeHierarchySubtypes(
 		&self,
 
 		ItemDTO:Value,
-	) -> Result<Option<Value /* Vec<TypeHierarchyItemDTO> */>, Common::Enum>;
+	) -> Result<Option<Value /* Vec<TypeHierarchyItemDTO> */>, Common::ErrorCommon>;
 
 	/// Provides call hierarchy incoming calls for the given item.
 	async fn ProvideCallHierarchyIncomingCalls(
 		&self,
 
 		ItemDTO:Value,
-	) -> Result<Option<Value /* Vec<CallHierarchyCallDTO> */>, Common::Enum>;
+	) -> Result<Option<Value /* Vec<CallHierarchyCallDTO> */>, Common::ErrorCommon>;
 
 	/// Provides call hierarchy outgoing calls for the given item.
 	async fn ProvideCallHierarchyOutgoingCalls(
 		&self,
 
 		ItemDTO:Value,
-	) -> Result<Option<Value /* Vec<CallHierarchyCallDTO> */>, Common::Enum>;
+	) -> Result<Option<Value /* Vec<CallHierarchyCallDTO> */>, Common::ErrorCommon>;
 
 	/// Provides linked editing ranges at the given position.
 	async fn ProvideLinkedEditingRanges(
@@ -675,8 +675,8 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		DocumentURI:Url,
 
-		PositionDTO:Position::Struct,
-	) -> Result<Option<Value /* LinkedEditingRangesDTO */>, Common::Enum>;
+		PositionDTO:Position::DTOPosition,
+	) -> Result<Option<Value /* LinkedEditingRangesDTO */>, Common::ErrorCommon>;
 
 	/// Provides file decoration (badge, tooltip, colour) for a resource URI.
 	/// Called by the file explorer / SCM tree when rendering resource state.
@@ -684,7 +684,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		ResourceURI:Url,
-	) -> Result<Option<Value>, Common::Enum>;
+	) -> Result<Option<Value>, Common::ErrorCommon>;
 
 	/// Provides inline completion items (ghost text) consumed by extensions
 	/// such as GitHub Copilot, Roo Code, and Continue.
@@ -693,10 +693,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		DocumentURI:Url,
 
-		PositionDTO_:Position::Struct,
+		PositionDTO_:Position::DTOPosition,
 
 		ContextDTO:Value,
-	) -> Result<Option<Value>, Common::Enum>;
+	) -> Result<Option<Value>, Common::ErrorCommon>;
 
 	/// Provides on-type formatting edits.
 	async fn ProvideOnTypeFormattingEdits(
@@ -704,12 +704,12 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		DocumentURI:Url,
 
-		PositionDTO:Position::Struct,
+		PositionDTO:Position::DTOPosition,
 
 		Character:String,
 
 		OptionsDTO:Value,
-	) -> Result<Option<Vec<TextEdit::Struct>>, Common::Enum>;
+	) -> Result<Option<Vec<TextEdit::DTOTextEdit>>, Common::ErrorCommon>;
 
 	/// Provides inline edits for the range at `DocumentURI`.
 	///
@@ -725,7 +725,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		// InlineEditContext DTO
 		ContextDTO:Value,
-	) -> Result<Option<Value /* InlineEditDTO */>, Common::Enum> {
+	) -> Result<Option<Value /* InlineEditDTO */>, Common::ErrorCommon> {
 		let _ = (DocumentURI, RangeDTO, ContextDTO);
 
 		Ok(None)
@@ -745,7 +745,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		// MappedEditsContext DTO
 		ContextDTO:Value,
-	) -> Result<Option<Value /* WorkSpaceEditDTO */>, Common::Enum> {
+	) -> Result<Option<Value /* WorkSpaceEditDTO */>, Common::ErrorCommon> {
 		let _ = (DocumentURI, CodeBlocks, ContextDTO);
 
 		Ok(None)
@@ -764,7 +764,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		URI:Url,
 
 		LanguageID:String,
-	) -> Result<u32, Common::Enum> {
+	) -> Result<u32, Common::ErrorCommon> {
 		let _ = (SelectorDTO, URI, LanguageID);
 
 		Ok(0)
@@ -781,10 +781,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		Source:String,
 
 		LanguageID:String,
-	) -> Result<SyntaxHighlighting::Struct, Common::Enum> {
+	) -> Result<SyntaxHighlighting::DTOSyntaxHighlighting, Common::ErrorCommon> {
 		let _ = (Source, LanguageID);
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"LanguageFeature::ComputeFullSyntaxHighlighting"
 				.to_string(),
 		})
@@ -800,10 +800,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		ID:String,
 
 		SelectorDTO:Value,
-	) -> Result<u32, Common::Enum> {
+	) -> Result<u32, Common::ErrorCommon> {
 		let _ = (ID, SelectorDTO);
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"LanguageFeature::CreateLanguageStatusItem".to_string(),
 		})
 	}
@@ -817,11 +817,11 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		Handle:u32,
 
-		Item:LanguageStatusItem::Struct,
-	) -> Result<(), Common::Enum> {
+		Item:LanguageStatusItem::DTOLanguageStatusItem,
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = (Handle, Item);
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"LanguageFeature::UpdateLanguageStatusItem".to_string(),
 		})
 	}
@@ -834,10 +834,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		Handle:u32,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = Handle;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"LanguageFeature::DisposeLanguageStatusItem"
 				.to_string(),
 		})
@@ -846,7 +846,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 	/// Returns every language status item.
 	async fn GetLanguageStatusItems(
 		&self,
-	) -> Result<Vec<LanguageStatusItem::Struct>, Common::Enum> {
+	) -> Result<Vec<LanguageStatusItem::DTOLanguageStatusItem>, Common::ErrorCommon> {
 		Ok(Vec::new())
 	}
 
@@ -855,10 +855,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		ListenerHandle:u32,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"LanguageFeature::OnDidChangeLanguageStatus"
 				.to_string(),
 		})
@@ -870,10 +870,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		ListenerHandle:u32,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"LanguageFeature::OnDidChangeSyntaxHighlighting"
 				.to_string(),
 		})
@@ -884,10 +884,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		ListenerHandle:u32,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"LanguageFeature::OnDidChangeLanguages".to_string(),
 		})
 	}

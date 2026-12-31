@@ -3,7 +3,7 @@
 /// How a task's terminal is revealed.
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[repr(u8)]
-pub enum Enum {
+pub enum OptionTaskRevealKind {
 	/// Always reveal the terminal.
 	Always = 1,
 

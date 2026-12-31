@@ -3,7 +3,7 @@
 /// Where progress is shown.
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[repr(u8)]
-pub enum Enum {
+pub enum DTOProgressLocation {
 	/// The source control view.
 	SourceControl = 1,
 

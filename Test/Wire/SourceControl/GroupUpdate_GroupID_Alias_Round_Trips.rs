@@ -7,7 +7,7 @@
 
 #[test]
 fn Fn() {
-	use Common::SourceControlManagement::DTO::GroupUpdate::Struct as GroupUpdate;
+	use Common::SourceControlManagement::DTO::GroupUpdate::DTOGroupUpdate as GroupUpdate;
 	use TestSupport::{RoundTrip, Wire};
 
 	let Update = GroupUpdate {

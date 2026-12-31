@@ -3,7 +3,7 @@
 /// The process backing one task execution.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct ExecutionTaskProcess {
 	/// The process's display name.
 	pub Name:String,
 

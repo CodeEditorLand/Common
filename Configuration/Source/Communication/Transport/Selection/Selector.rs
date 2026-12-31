@@ -31,12 +31,12 @@ pub mod Build;
 pub mod Rank;
 
 /// Selection strategy for automatic transport selection.
-pub struct Struct {
+pub struct SelectionSelectorRow {
 	/// Environment detector for auto-selection
-	EnvironmentDetector:Box<dyn Type::Detector::Trait + Send + Sync>,
+	EnvironmentDetector:Box<dyn Type::Detector::TypeDetector + Send + Sync>,
 
 	/// Priority order for fallback chain
-	pub PriorityOrder:Vec<Type::Enum>,
+	pub PriorityOrder:Vec<Type::TransportMessageEnum>,
 }
 
 /// Ranking and admission order tests.
@@ -58,6 +58,6 @@ use crate::Transport::{
 		Requirement,
 	},
 	Error,
-	Strategy::{Metrics, Trait as StrategyTrait},
+	Strategy::{Metrics, ContractStrategy as StrategyTrait},
 	Type,
 };

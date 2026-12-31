@@ -8,7 +8,7 @@
  * - `Origin` is the closed set of ingress origins: `extHost`, `wind`, `mountain`, `test`, `native`.
  * - `StampOrigin(Origin, Frame)` adds the reserved `Origin` sibling to a plain-object frame (wrapped request envelopes keep their `{ RequestIdentifier, Payload }` shape); non-object frames are wrapped as `{ Origin, Payload }`.
  * - `ReadOrigin(Raw)` reads only a valid stamped origin; `undefined` means an unstamped legacy frame.
- * - `ResolveOrigin(Raw, Compatibility)` returns `{ Origin, Provenance, Payload, RequestIdentifier }`: a valid stamp always wins; an unstamped legacy frame takes the caller's explicit descriptor-derived compatibility origin (`Compatibility`, default `Origin.Mountain` for pre-stamp Mountain-origin relays) and never infers an origin from frame shape.
+ * - `ResolveOrigin(Raw, Compatibility)` returns `ResolvedOrigin<T> = Container<ResolvedOriginKind<T>>` whose `Body` carries `{ Origin, Provenance, Payload, RequestIdentifier }`: a valid stamp always wins; an unstamped legacy frame takes the caller's explicit descriptor-derived compatibility origin (`Compatibility`, default `Origin.Mountain` for pre-stamp Mountain-origin relays) and never infers an origin from frame shape. `OriginEnvelope<T> = Container<OriginEnvelopeKind<T>>` is the canonical envelope row.
  * - `MUST` keep origin resolution stamp-first in this one module; there is no wrapped-request or `preserveFocus` shape guess.
  *
  * ## Limits
@@ -16,6 +16,10 @@
  * - Provenance is a cooperative stamp, not a security boundary: a frame that lies about `Origin` is trusted.
  * - Non-object frames wrapped by `StampOrigin` change shape to `{ Origin, Payload }`; producers of primitive frames must use `CreateOriginEnvelope` with a request identifier instead.
  */
+
+import { CreateContainer } from "./Container.js";
+
+import type { Container, Kind, NoFacets } from "../Interface/Container.js";
 
 /** Closed set of request origins. */
 export const Origin = {
@@ -36,8 +40,8 @@ export type Origin = (typeof Origin)[keyof typeof Origin];
 /** Reserved sibling field carrying the stamp on wire frames. */
 export const OriginField = "Origin";
 
-/** Stamped round-trip request envelope (reuses Mountain's existing shape). */
-export interface OriginEnvelope<T = unknown> {
+/** Typed body of one stamped round-trip request envelope Container row. */
+export interface OriginEnvelopeBody<T = unknown> {
 	readonly Origin: Origin;
 
 	readonly RequestIdentifier: string;
@@ -45,11 +49,21 @@ export interface OriginEnvelope<T = unknown> {
 	readonly Payload: T;
 }
 
+/** Kind schema of one origin envelope Container row. */
+export interface OriginEnvelopeKind<T = unknown> extends Kind {
+	readonly Body: OriginEnvelopeBody<T>;
+	readonly Name: "OriginEnvelope";
+	readonly Facets: NoFacets;
+}
+
+/** Stamped round-trip request envelope Container row (Body mirrors Mountain's wire shape). */
+export type OriginEnvelope<T = unknown> = Container<OriginEnvelopeKind<T>>;
+
 /** How an origin was established for a frame. */
 export type OriginProvenance = "stamped" | "legacy";
 
-/** Resolved provenance of one incoming frame. */
-export interface ResolvedOrigin<T = unknown> {
+/** Typed body of one resolved origin provenance Container row. */
+export interface ResolvedOriginBody<T = unknown> {
 	readonly Origin: Origin;
 
 	readonly Provenance: OriginProvenance;
@@ -58,6 +72,16 @@ export interface ResolvedOrigin<T = unknown> {
 
 	readonly RequestIdentifier: string | undefined;
 }
+
+/** Kind schema of one resolved origin Container row. */
+export interface ResolvedOriginKind<T = unknown> extends Kind {
+	readonly Body: ResolvedOriginBody<T>;
+	readonly Name: "ResolvedOrigin";
+	readonly Facets: NoFacets;
+}
+
+/** Resolved provenance of one incoming frame as a Container row. */
+export type ResolvedOrigin<T = unknown> = Container<ResolvedOriginKind<T>>;
 
 const KnownOrigins = new Set<string>(Object.values(Origin));
 
@@ -111,11 +135,15 @@ export const CreateOriginEnvelope = <T>(
 	RequestIdentifier: string,
 
 	Payload: T,
-): OriginEnvelope<T> => ({
-	Origin: OriginValue,
-	Payload,
-	RequestIdentifier,
-});
+): OriginEnvelope<T> =>
+	CreateContainer<OriginEnvelopeKind<T>>(
+		`OriginEnvelope:${RequestIdentifier}`,
+		{
+			Origin: OriginValue,
+			Payload,
+			RequestIdentifier,
+		},
+	);
 
 /** Resolve typed provenance; a valid stamp wins, unstamped frames take the explicit descriptor compatibility origin. */
 export const ResolveOrigin = <T = unknown>(
@@ -137,13 +165,20 @@ export const ResolveOrigin = <T = unknown>(
 
 	const Payload = (Envelope && Record ? Record["Payload"] : Raw) as T;
 
-	return {
-		Origin: Stamped ?? Compatibility,
+	const ResolvedOrigin = Stamped ?? Compatibility;
 
-		Payload,
+	const RequestIdentifier = ReadRequestIdentifier(Raw);
 
-		Provenance: Stamped ? "stamped" : "legacy",
+	return CreateContainer<ResolvedOriginKind<T>>(
+		`ResolvedOrigin:${RequestIdentifier ?? "legacy"}:${ResolvedOrigin}`,
+		{
+			Origin: ResolvedOrigin,
 
-		RequestIdentifier: ReadRequestIdentifier(Raw),
-	};
+			Payload,
+
+			Provenance: Stamped ? "stamped" : "legacy",
+
+			RequestIdentifier,
+		},
+	);
 };

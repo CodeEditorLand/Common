@@ -1,8 +1,8 @@
 //! # Transport::Error::Eq: Struct implementation
 
-impl Eq for Struct {}
+impl Eq for MessageErrorRow {}
 
 use std::fmt;
 
 use crate::Transport::Strategy::Code;
-use super::super::Struct;
+use super::super::MessageErrorRow;

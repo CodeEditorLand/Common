@@ -4,18 +4,18 @@
 #[test]
 fn Fn() {
 	let Context = Native::Fn(
-		Requirement::Struct::default(),
-		Constraints::Struct::default(),
-		vec![Type::Enum::gRPC],
+		Requirement::EnvironmentRequirement::default(),
+		Constraints::EnvironmentConstraints::default(),
+		vec![Type::TransportMessageEnum::gRPC],
 	);
 
-	assert!(matches!(Decide(Type::Enum::IPC, &Context), Enum::Refused(_)));
+	assert!(matches!(Decide(Type::TransportMessageEnum::IPC, &Context), SelectorAdmission::Refused(_)));
 
-	assert_eq!(Decide(Type::Enum::gRPC, &Context), Enum::Eligible);
+	assert_eq!(Decide(Type::TransportMessageEnum::gRPC, &Context), SelectorAdmission::Eligible);
 }
 
 use super::{
-	super::{Decide::Fn as Decide, Enum},
+	super::{Decide::Fn as Decide, SelectorAdmission},
 	Support::Native,
 };
 use crate::Transport::{

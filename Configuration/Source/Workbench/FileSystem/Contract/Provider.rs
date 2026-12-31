@@ -28,7 +28,7 @@
 /// The file-system-provider contract for an environment component: scheme
 /// registration and provider resource operations.
 #[async_trait]
-pub trait Trait: Environment::Trait + Send + Sync {
+pub trait ContractProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
 	/// Registers a file-system provider for `Scheme`.
 	async fn RegisterFileSystemProvider(
 		&self,
@@ -40,17 +40,17 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		SideCarIdentifier:String,
 
 		Options:Option<Value>,
-	) -> Result<(), Common::Enum>;
+	) -> Result<(), Common::ErrorCommon>;
 
 	/// Removes the file-system provider registered for `Scheme`.
 	async fn UnregisterFileSystemProvider(
 		&self,
 
 		Scheme:String,
-	) -> Result<(), Common::Enum>;
+	) -> Result<(), Common::ErrorCommon>;
 
 	/// Reads the resource at `URI` and returns its raw bytes.
-	async fn ReadFile(&self, URI:Url) -> Result<Vec<u8>, Common::Enum>;
+	async fn ReadFile(&self, URI:Url) -> Result<Vec<u8>, Common::ErrorCommon>;
 
 	/// Writes `Content` to the resource at `URI`.
 	async fn WriteFile(
@@ -61,23 +61,23 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		Content:Vec<u8>,
 
 		Options:Value,
-	) -> Result<(), Common::Enum>;
+	) -> Result<(), Common::ErrorCommon>;
 
 	/// Returns metadata for the resource at `URI`.
-	async fn Stat(&self, URI:Url) -> Result<Stat::Struct, Common::Enum>;
+	async fn Stat(&self, URI:Url) -> Result<Stat::DTOStat, Common::ErrorCommon>;
 
 	/// Lists the entries of the directory at `URI` as `(Name, FileTypeBits)`.
 	async fn ReadDirectory(
 		&self,
 
 		URI:Url,
-	) -> Result<Vec<(String, u8)>, Common::Enum>;
+	) -> Result<Vec<(String, u8)>, Common::ErrorCommon>;
 
 	/// Creates the directory at `URI`.
-	async fn CreateDirectory(&self, URI:Url) -> Result<(), Common::Enum>;
+	async fn CreateDirectory(&self, URI:Url) -> Result<(), Common::ErrorCommon>;
 
 	/// Deletes the resource at `URI`.
-	async fn Delete(&self, URI:Url, Options:Value) -> Result<(), Common::Enum>;
+	async fn Delete(&self, URI:Url, Options:Value) -> Result<(), Common::ErrorCommon>;
 
 	/// Renames `Source` to `Target`.
 	async fn Rename(
@@ -88,7 +88,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		Target:Url,
 
 		Options:Value,
-	) -> Result<(), Common::Enum>;
+	) -> Result<(), Common::ErrorCommon>;
 
 	/// Copies `Source` to `Target`.
 	async fn Copy(
@@ -99,7 +99,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		Target:Url,
 
 		Options:Value,
-	) -> Result<(), Common::Enum>;
+	) -> Result<(), Common::ErrorCommon>;
 }
 
 use async_trait::async_trait;

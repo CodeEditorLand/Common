@@ -1,6 +1,6 @@
 //! # Transport::Retry::Configuration::Default: Struct implementation
 
-impl Default for Struct {
+impl Default for RetryConfigurationRow {
 	fn default() -> Self {
 		Self {
 			BaseDelay:Duration::from_millis(100),
@@ -16,4 +16,4 @@ impl Default for Struct {
 
 use std::time::Duration;
 
-use super::Struct;
+use super::RetryConfigurationRow;

@@ -18,15 +18,15 @@
 pub fn Fn(
 	DocumentURI:Url,
 
-	PositionDTO:Position::Struct,
+	PositionDTO:Position::DTOPosition,
 
 	ContextDTO:Value,
-) -> Action::Struct<
-	Arc<dyn Registry::Trait>,
-	Common::Enum,
-	Option<Vec<Location::Struct>>,
+) -> Action::EffectActionRow<
+	Arc<dyn Registry::ContractRegistryTrait>,
+	Common::ErrorCommon,
+	Option<Vec<Location::DTOLocation>>,
 > {
-	Action::Struct::New(Arc::new(move |Registry:Arc<dyn Registry::Trait>| {
+	Action::EffectActionRow::New(Arc::new(move |Registry:Arc<dyn Registry::ContractRegistryTrait>| {
 		let DocumentURIClone = DocumentURI.clone();
 
 		let ContextDTOClone = ContextDTO.clone();

@@ -1,6 +1,6 @@
 //! # Common::Boundary::Report::Summary::Detail: deterministic one-line detail with every count
 
-impl super::Struct {
+impl super::ReportSummaryRow {
 	/// Deterministic one-line detail with every count.
 	pub fn Detail(&self) -> String {
 		format!(

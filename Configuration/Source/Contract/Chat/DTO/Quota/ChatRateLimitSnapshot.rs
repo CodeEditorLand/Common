@@ -3,7 +3,7 @@
 /// One category's rate-limit snapshot.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct QuotaChatRateLimitSnapshot {
 	/// The percentage remaining.
 	pub PercentRemaining:f64,
 

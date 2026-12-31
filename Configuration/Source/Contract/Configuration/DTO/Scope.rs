@@ -65,36 +65,36 @@ pub mod Mapping {
 	}
 
 	/// The internal scope for a Common scope.
-	pub fn ToInternal(Value:Enum) -> u8 {
+	pub fn ToInternal(Value:DTOScopeEnum) -> u8 {
 		match Value {
-			Enum::Application => Internal::Application,
+			DTOScopeEnum::Application => Internal::Application,
 
-			Enum::Machine => Internal::Machine,
+			DTOScopeEnum::Machine => Internal::Machine,
 
-			Enum::Window => Internal::Window,
+			DTOScopeEnum::Window => Internal::Window,
 
-			Enum::Resource => Internal::Resource,
+			DTOScopeEnum::Resource => Internal::Resource,
 
-			Enum::LanguageDefined => Internal::LanguageOverridable,
+			DTOScopeEnum::LanguageDefined => Internal::LanguageOverridable,
 
-			Enum::MachineOverridable => Internal::MachineOverridable,
+			DTOScopeEnum::MachineOverridable => Internal::MachineOverridable,
 		}
 	}
 
 	/// The Common scope for an internal value, when one exists.
-	pub fn FromInternal(Value:u8) -> Option<Enum> {
+	pub fn FromInternal(Value:u8) -> Option<DTOScopeEnum> {
 		match Value {
-			Internal::Application => Some(Enum::Application),
+			Internal::Application => Some(DTOScopeEnum::Application),
 
-			Internal::Machine => Some(Enum::Machine),
+			Internal::Machine => Some(DTOScopeEnum::Machine),
 
-			Internal::Window => Some(Enum::Window),
+			Internal::Window => Some(DTOScopeEnum::Window),
 
-			Internal::Resource => Some(Enum::Resource),
+			Internal::Resource => Some(DTOScopeEnum::Resource),
 
-			Internal::LanguageOverridable => Some(Enum::LanguageDefined),
+			Internal::LanguageOverridable => Some(DTOScopeEnum::LanguageDefined),
 
-			Internal::MachineOverridable => Some(Enum::MachineOverridable),
+			Internal::MachineOverridable => Some(DTOScopeEnum::MachineOverridable),
 
 			// `ApplicationMachine` is an internal-only member.
 			_ => None,
@@ -109,17 +109,17 @@ pub mod Mapping {
 		/// internal enum inserts `ApplicationMachine` at `3`.
 		#[test]
 		fn EveryScopeAfterMachineShifts() {
-			assert_eq!(ToInternal(Enum::Application), 1);
+			assert_eq!(ToInternal(DTOScopeEnum::Application), 1);
 
-			assert_eq!(ToInternal(Enum::Machine), 2);
+			assert_eq!(ToInternal(DTOScopeEnum::Machine), 2);
 
-			assert_eq!(ToInternal(Enum::Window), 4);
+			assert_eq!(ToInternal(DTOScopeEnum::Window), 4);
 
-			assert_eq!(ToInternal(Enum::Resource), 5);
+			assert_eq!(ToInternal(DTOScopeEnum::Resource), 5);
 
-			assert_eq!(ToInternal(Enum::LanguageDefined), 6);
+			assert_eq!(ToInternal(DTOScopeEnum::LanguageDefined), 6);
 
-			assert_eq!(ToInternal(Enum::MachineOverridable), 7);
+			assert_eq!(ToInternal(DTOScopeEnum::MachineOverridable), 7);
 		}
 
 		/// A raw `3` is `ApplicationMachine` internally and has no Common
@@ -131,29 +131,29 @@ pub mod Mapping {
 
 			assert_eq!(FromInternal(3), None);
 
-			assert_ne!(FromInternal(3), Some(Enum::Window));
+			assert_ne!(FromInternal(3), Some(DTOScopeEnum::Window));
 		}
 
 		/// Every shared member survives `ToInternal` then `FromInternal`.
 		#[test]
 		fn RoundTripForSharedMembers() {
 			for Value in [
-				Enum::Application,
-				Enum::Machine,
-				Enum::Window,
-				Enum::Resource,
-				Enum::LanguageDefined,
-				Enum::MachineOverridable,
+				DTOScopeEnum::Application,
+				DTOScopeEnum::Machine,
+				DTOScopeEnum::Window,
+				DTOScopeEnum::Resource,
+				DTOScopeEnum::LanguageDefined,
+				DTOScopeEnum::MachineOverridable,
 			] {
 				assert_eq!(FromInternal(ToInternal(Value)), Some(Value));
 			}
 		}
 
 		use super::{FromInternal, Internal, ToInternal};
-		use crate::Configuration::DTO::Scope::Enum;
+		use crate::Configuration::DTO::Scope::DTOScopeEnum;
 	}
 
-	use super::Enum;
+	use super::DTOScopeEnum;
 }
 
 /// An enum that describes the scope of a configuration value, as typically
@@ -164,7 +164,7 @@ pub mod Mapping {
 /// VS Code's internal `ConfigurationScope` from `Window` on, because Common
 /// does not declare `APPLICATION_MACHINE`; `Mapping` owns the translation.
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, Hash)]
-pub enum Enum {
+pub enum DTOScopeEnum {
 	/// Application-specific configuration, which can only be configured in user
 	/// settings.
 	Application = 1,

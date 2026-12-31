@@ -28,7 +28,7 @@
 /// The URI handler and external-URI-opener contract for an environment
 /// component.
 #[async_trait]
-pub trait Trait: Environment::Trait + Send + Sync {
+pub trait SurfaceURIHandler: Environment::RuntimeEnvironment + Send + Sync {
 	/// Registers a URI handler for `Scheme`.
 	async fn RegisterURIHandler(
 		&self,
@@ -38,14 +38,14 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		ProviderHandle:u32,
 
 		SideCarIdentifier:String,
-	) -> Result<u32, Common::Enum>;
+	) -> Result<u32, Common::ErrorCommon>;
 
 	/// Removes the URI handler identified by `Handle`.
 	async fn UnregisterURIHandler(
 		&self,
 
 		Handle:u32,
-	) -> Result<(), Common::Enum>;
+	) -> Result<(), Common::ErrorCommon>;
 
 	/// Registers an external URI opener for the given schemes.
 	async fn RegisterExternalURIOpener(
@@ -60,14 +60,14 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		SideCarIdentifier:String,
 
 		Options:Option<Value>,
-	) -> Result<(), Common::Enum>;
+	) -> Result<(), Common::ErrorCommon>;
 
 	/// Removes the external URI opener identified by `OpenerID`.
 	async fn UnregisterExternalURIOpener(
 		&self,
 
 		OpenerID:String,
-	) -> Result<(), Common::Enum>;
+	) -> Result<(), Common::ErrorCommon>;
 
 	/// Opens `URI` externally and reports whether the host opened it.
 	async fn OpenExternal(
@@ -76,10 +76,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		URI:Url,
 
 		Options:Option<Value>,
-	) -> Result<bool, Common::Enum>;
+	) -> Result<bool, Common::ErrorCommon>;
 
 	/// Resolves `URI` to an externally reachable URI.
-	async fn AsExternalURI(&self, URI:Url) -> Result<Url, Common::Enum>;
+	async fn AsExternalURI(&self, URI:Url) -> Result<Url, Common::ErrorCommon>;
 }
 
 use async_trait::async_trait;

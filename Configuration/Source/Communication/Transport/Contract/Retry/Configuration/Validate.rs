@@ -1,6 +1,6 @@
 //! # Transport::Retry::Configuration::Validate: Struct method
 
-impl Struct {
+impl RetryConfigurationRow {
 	/// Validates the retry timings.
 	///
 	/// # Errors
@@ -35,4 +35,4 @@ impl Struct {
 
 use std::time::Duration;
 
-use super::Struct;
+use super::RetryConfigurationRow;

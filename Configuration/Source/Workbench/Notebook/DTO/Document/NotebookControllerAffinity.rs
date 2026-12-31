@@ -3,7 +3,7 @@
 /// The affinity a notebook controller has for a notebook.
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[repr(u8)]
-pub enum Enum {
+pub enum DocumentNotebookControllerAffinity {
 	/// The default affinity.
 	Default = 1,
 

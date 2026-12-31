@@ -2,7 +2,7 @@
 
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct LinkLinkPresentationChanges {
 	/// The insertion count.
 	pub Insertions:u32,
 

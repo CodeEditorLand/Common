@@ -38,7 +38,7 @@ pub mod DTO;
 /// The `comments` namespace contract for an environment component:
 /// comment-controller lifecycle and comment-thread management.
 #[async_trait]
-pub trait Trait: Environment::Trait + Send + Sync {
+pub trait ContractComments: Environment::RuntimeEnvironment + Send + Sync {
 	/// Creates a comment controller and returns its handle.
 	async fn CreateCommentController(
 		&self,
@@ -46,14 +46,14 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		ID:String,
 
 		Label:String,
-	) -> Result<u32, Common::Enum>;
+	) -> Result<u32, Common::ErrorCommon>;
 
 	/// Disposes the comment controller identified by `Handle`.
 	async fn DisposeCommentController(
 		&self,
 
 		Handle:u32,
-	) -> Result<(), Common::Enum>;
+	) -> Result<(), Common::ErrorCommon>;
 
 	/// Creates a comment thread on `URI` and returns its handle.
 	async fn CreateCommentThread(
@@ -66,7 +66,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		Range:Value,
 
 		Comments:Vec<Value>,
-	) -> Result<u32, Common::Enum>;
+	) -> Result<u32, Common::ErrorCommon>;
 
 	/// Applies a `DTO::Thread::CommentThreadUpdate::Struct` value to a comment
 	/// thread.
@@ -76,14 +76,14 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		ThreadHandle:u32,
 
 		Update:Value,
-	) -> Result<(), Common::Enum>;
+	) -> Result<(), Common::ErrorCommon>;
 
 	/// Disposes the comment thread identified by `ThreadHandle`.
 	async fn DisposeCommentThread(
 		&self,
 
 		ThreadHandle:u32,
-	) -> Result<(), Common::Enum>;
+	) -> Result<(), Common::ErrorCommon>;
 
 	/// Registers a comment-thread view for a controller.
 	async fn RegisterCommentThreadView(
@@ -92,14 +92,14 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		ViewID:String,
 
 		ControllerHandle:u32,
-	) -> Result<(), Common::Enum>;
+	) -> Result<(), Common::ErrorCommon>;
 
 	/// Returns every comment thread owned by `ControllerHandle`.
 	async fn GetCommentThreads(
 		&self,
 
 		ControllerHandle:u32,
-	) -> Result<Vec<DTO::Thread::CommentThread::Struct>, Common::Enum> {
+	) -> Result<Vec<DTO::Thread::CommentThread::ThreadCommentThread>, Common::ErrorCommon> {
 		let _ = ControllerHandle;
 
 		Ok(Vec::new())
@@ -114,11 +114,11 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		ThreadHandle:u32,
 
-		State:DTO::Thread::CommentThreadCollapsibleState::Enum,
-	) -> Result<(), Common::Enum> {
+		State:DTO::Thread::CommentThreadCollapsibleState::ThreadCommentThreadCollapsibleState,
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = (ThreadHandle, State);
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Comments::SetCommentThreadCollapsibleState"
 				.to_string(),
 		})
@@ -130,10 +130,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		ListenerHandle:u32,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Comments::OnDidChangeCommentThreads".to_string(),
 		})
 	}
@@ -144,10 +144,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		ListenerHandle:u32,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Comments::OnDidChangeActiveCommentThread".to_string(),
 		})
 	}

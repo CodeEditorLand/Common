@@ -1,6 +1,6 @@
 //! # Transport::Config::Default: Struct implementation
 
-impl Default for Struct {
+impl Default for MessageConfiguration {
 	fn default() -> Self {
 		Self {
 			AllowedTransports:Vec::new(),
@@ -38,4 +38,4 @@ use bbtree::unsync::BBTreeMap;
 use serde::{Deserialize, Serialize};
 
 use crate::Transport::Type;
-use super::super::Struct;
+use super::super::MessageConfiguration;

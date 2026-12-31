@@ -14,7 +14,7 @@ fn Fn() {
 
 	let Owned = Payload(Arc::clone(&Drops));
 
-	let Action = Struct::<(), String, usize>::New(Box::new(move |_| {
+	let Action = ActionOnce::<(), String, usize>::New(Box::new(move |_| {
 		let Owned = Owned;
 
 		Box::pin(async move {
@@ -39,4 +39,4 @@ use std::sync::{
 	atomic::{AtomicUsize, Ordering},
 };
 
-use super::super::Struct;
+use super::super::ActionOnce;

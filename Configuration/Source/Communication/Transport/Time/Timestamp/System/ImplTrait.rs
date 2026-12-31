@@ -1,10 +1,10 @@
 //! # Transport::Timestamp::System::GeneratorTrait: Struct implementation
 
-impl Generator::Trait for Struct {
-	fn Now() -> super::super::Type {
-		Hosted::Time::Now_Micros::Fn() as super::super::Type
+impl Generator::TimestampGeneratorTrait for TimestampSystem {
+	fn Now() -> super::super::TimeTimestamp {
+		Hosted::Time::Now_Micros::Fn() as super::super::TimeTimestamp
 	}
 }
 
 use crate::Transport::Timestamp::Generator;
-use super::Struct;
+use super::TimestampSystem;

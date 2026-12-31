@@ -18,7 +18,7 @@
 
 /// When a family's objects are disposed.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum Enum {
+pub enum ObjectOwnershipDisposalEnum {
 	/// The owner disposes each object by id.
 	Explicit,
 
@@ -29,7 +29,7 @@ pub enum Enum {
 	SessionScope,
 }
 
-impl Enum {
+impl ObjectOwnershipDisposalEnum {
 	/// Stable name used by generated projections and diagnostics.
 	pub const fn As_Str(self) -> &'static str {
 		match self {

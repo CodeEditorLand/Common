@@ -9,7 +9,7 @@
 
 #[test]
 fn Fn() {
-	use Common::Window::DTO::Session::QuickPickSession::Struct as Session;
+	use Common::Window::DTO::Session::QuickPickSession::SessionQuickPickSession as Session;
 	use TestSupport::{RoundTrip, Wire};
 
 	let Full = Session {

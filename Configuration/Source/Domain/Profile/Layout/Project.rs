@@ -14,8 +14,9 @@
 //!
 //! ## Limits
 //!
-//! - Does not write the file; the drift test compares the returned text with
-//!   the checked-in projection.
+//! - Does not write the file; Maintain Codegen PathLayout writes the returned
+//!   text and the generated-output freshness gate enforces the checked-in
+//!   projection.
 //! - Does not type-check the TypeScript; Common's `tsc` does.
 
 use super::Table::Rows;
@@ -33,6 +34,8 @@ pub fn Fn() -> String {
 	Out.push_str(
 		"// Regenerate with the Common `Profile::Layout::Project::Fn` renderer.\n\n",
 	);
+
+	Out.push_str(crate::Generated::TS_Container_Import);
 
 	Out.push_str("/** Path constants keyed by entry. */\n");
 
@@ -66,15 +69,37 @@ pub fn Fn() -> String {
 
 	Out.push_str("/** One path-layout row: entry name, category, base and relative path. */\n");
 
-	Out.push_str("export const PathLayoutRows: readonly {\n\treadonly entry: keyof typeof PathLayout;\n\treadonly category: (typeof PathLayoutCategory)[keyof typeof PathLayout];\n\treadonly base: (typeof PathLayoutBase)[keyof typeof PathLayout];\n\treadonly relative: (typeof PathLayout)[keyof typeof PathLayout];\n}[] = (Object.keys(PathLayout) as (keyof typeof PathLayout)[]).map((Entry) => ({\n\tentry: Entry,\n\tcategory: PathLayoutCategory[Entry],\n\tbase: PathLayoutBase[Entry],\n\trelative: PathLayout[Entry],\n}));\n\n");
+	Out.push_str("export interface PathLayoutRowBody {\n\treadonly entry: keyof typeof PathLayout;\n\treadonly category: (typeof PathLayoutCategory)[keyof typeof PathLayout];\n\treadonly base: (typeof PathLayoutBase)[keyof typeof PathLayout];\n\treadonly relative: (typeof PathLayout)[keyof typeof PathLayout];\n}\n\n");
+
+	Out.push_str("export interface PathLayoutRowKind extends Kind {\n\treadonly Body: PathLayoutRowBody;\n\treadonly Name: \"PathLayoutRow\";\n\treadonly Facets: NoFacets;\n}\n\n");
+
+	Out.push_str("export type PathLayoutRow = Container<PathLayoutRowKind>;\n\n");
+
+	Out.push_str("export const CreatePathLayoutRow = (NoticeID: NoticeID, Body: PathLayoutRowBody, Slots: ContainerSlots<PathLayoutRowKind> = {}): PathLayoutRow => CreateContainer<PathLayoutRowKind>(NoticeID, Body, Slots);\n\n");
+
+	Out.push_str("export const PathLayoutRows: readonly PathLayoutRow[] = [\n");
+
+	for Row in Rows::All {
+		let _ = write!(
+			Out,
+			"\tCreatePathLayoutRow(\"PathLayout:{}\", {{ entry: \"{}\", category: \"{}\", base: \"{}\", relative: \"{}\" }}),\n",
+			Row.Entry.Key(),
+			Row.Entry.Key(),
+			Row.Category.Key(),
+			Row.Base.Key(),
+			Row.Relative
+		);
+	}
+
+	Out.push_str("];\n\n");
 
 	Out.push_str("/** Entry names of the path-layout table. */\n");
 
 	Out.push_str("export type PathLayoutEntry = keyof typeof PathLayout;\n\n");
-	Out.push_str("/** Validates one path-layout row list; returns one message per problem. */\n");
+	Out.push_str("/** Validates one path-layout Container row list; returns one message per problem. */\n");
 
 	Out.push_str(
-		"export const ValidatePathLayoutRows = (Rows: ReadonlyArray<{ readonly entry: string; readonly relative: string }>): string[] => {\n",
+		"export const ValidatePathLayoutRows = (Rows: ReadonlyArray<PathLayoutRow>): string[] => {\n",
 	);
 
 	Out.push_str("\tconst Problems: string[] = [];\n");
@@ -84,29 +109,29 @@ pub fn Fn() -> String {
 	Out.push_str("\tfor (const Row of Rows) {\n");
 
 	Out.push_str(
-		"\t\tif (Seen.has(Row.entry)) Problems.push(`duplicate entry ${Row.entry}`);\n",
+		"\t\tconst Entry = Row.Body.entry;\n\n\t\tconst Relative = Row.Body.relative;\n\n\t\tif (Seen.has(Entry)) Problems.push(`duplicate entry ${Entry}`);\n",
 	);
 
-	Out.push_str("\t\tSeen.add(Row.entry);\n");
+	Out.push_str("\t\tSeen.add(Entry);\n");
 
 	Out.push_str(
-		"\t\tif (Row.relative.length === 0) Problems.push(`empty path ${Row.entry}`);\n",
-	);
-
-	Out.push_str(
-		"\t\tif (Row.relative.startsWith(\"/\") || Row.relative.startsWith(\"\\\\\")) Problems.push(`absolute path ${Row.entry}`);\n",
+		"\t\tif (Relative.length === 0) Problems.push(`empty path ${Entry}`);\n",
 	);
 
 	Out.push_str(
-		"\t\tif (Row.relative.includes(\"\\\\\")) Problems.push(`backslash path ${Row.entry}`);\n",
+		"\t\tif (Relative.startsWith(\"/\") || Relative.startsWith(\"\\\\\")) Problems.push(`absolute path ${Entry}`);\n",
 	);
 
 	Out.push_str(
-		"\t\tif (Row.relative.endsWith(\"/\")) Problems.push(`trailing slash ${Row.entry}`);\n",
+		"\t\tif (Relative.includes(\"\\\\\")) Problems.push(`backslash path ${Entry}`);\n",
 	);
 
 	Out.push_str(
-		"\t\tif (Row.relative.split(\"/\").some((Segment) => Segment.length === 0 || Segment === \".\" || Segment === \"..\")) Problems.push(`unclean segment ${Row.entry}`);\n",
+		"\t\tif (Relative.endsWith(\"/\")) Problems.push(`trailing slash ${Entry}`);\n",
+	);
+
+	Out.push_str(
+		"\t\tif (Relative.split(\"/\").some((Segment) => Segment.length === 0 || Segment === \".\" || Segment === \"..\")) Problems.push(`unclean segment ${Entry}`);\n",
 	);
 
 	Out.push_str("\t}\n");
@@ -118,6 +143,7 @@ pub fn Fn() -> String {
 	Out.push_str("\n/** Validates the generated path-layout table; returns one message per problem. */\n");
 
 	Out.push_str("export const ValidatePathLayout = (): string[] => ValidatePathLayoutRows(PathLayoutRows);\n");
+
 
 	Out
 }

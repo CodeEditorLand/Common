@@ -715,7 +715,7 @@ pub const ProfileRows:&[super::Profile::Row] = &[
 
 		Symbol:"PowerShell",
 
-		Platform:super::Platform::Enum::Windows,
+		Platform:super::Platform::TerminalPlatformEnumType::Windows,
 
 		Source:super::Profile::Source::PowerShell,
 
@@ -736,7 +736,7 @@ pub const ProfileRows:&[super::Profile::Row] = &[
 
 		Symbol:"WindowsPowerShell",
 
-		Platform:super::Platform::Enum::Windows,
+		Platform:super::Platform::TerminalPlatformEnumType::Windows,
 
 		Source:super::Profile::Source::Path,
 
@@ -757,7 +757,7 @@ pub const ProfileRows:&[super::Profile::Row] = &[
 
 		Symbol:"CommandPrompt",
 
-		Platform:super::Platform::Enum::Windows,
+		Platform:super::Platform::TerminalPlatformEnumType::Windows,
 
 		Source:super::Profile::Source::Path,
 
@@ -778,7 +778,7 @@ pub const ProfileRows:&[super::Profile::Row] = &[
 
 		Symbol:"GitBash",
 
-		Platform:super::Platform::Enum::Windows,
+		Platform:super::Platform::TerminalPlatformEnumType::Windows,
 
 		Source:super::Profile::Source::GitBash,
 
@@ -799,7 +799,7 @@ pub const ProfileRows:&[super::Profile::Row] = &[
 
 		Symbol:"Cygwin",
 
-		Platform:super::Platform::Enum::Windows,
+		Platform:super::Platform::TerminalPlatformEnumType::Windows,
 
 		Source:super::Profile::Source::Path,
 
@@ -820,7 +820,7 @@ pub const ProfileRows:&[super::Profile::Row] = &[
 
 		Symbol:"BashMSYS2",
 
-		Platform:super::Platform::Enum::Windows,
+		Platform:super::Platform::TerminalPlatformEnumType::Windows,
 
 		Source:super::Profile::Source::Path,
 
@@ -841,7 +841,7 @@ pub const ProfileRows:&[super::Profile::Row] = &[
 
 		Symbol:"Cmder",
 
-		Platform:super::Platform::Enum::Windows,
+		Platform:super::Platform::TerminalPlatformEnumType::Windows,
 
 		Source:super::Profile::Source::Path,
 
@@ -862,7 +862,7 @@ pub const ProfileRows:&[super::Profile::Row] = &[
 
 		Symbol:"Wsl",
 
-		Platform:super::Platform::Enum::Windows,
+		Platform:super::Platform::TerminalPlatformEnumType::Windows,
 
 		Source:super::Profile::Source::Wsl,
 
@@ -883,7 +883,7 @@ pub const ProfileRows:&[super::Profile::Row] = &[
 
 		Symbol:"Bash",
 
-		Platform:super::Platform::Enum::Unix,
+		Platform:super::Platform::TerminalPlatformEnumType::Unix,
 
 		Source:super::Profile::Source::UnixShells,
 
@@ -904,7 +904,7 @@ pub const ProfileRows:&[super::Profile::Row] = &[
 
 		Symbol:"Zsh",
 
-		Platform:super::Platform::Enum::Unix,
+		Platform:super::Platform::TerminalPlatformEnumType::Unix,
 
 		Source:super::Profile::Source::UnixShells,
 
@@ -925,7 +925,7 @@ pub const ProfileRows:&[super::Profile::Row] = &[
 
 		Symbol:"Fish",
 
-		Platform:super::Platform::Enum::Unix,
+		Platform:super::Platform::TerminalPlatformEnumType::Unix,
 
 		Source:super::Profile::Source::UnixShells,
 
@@ -946,7 +946,7 @@ pub const ProfileRows:&[super::Profile::Row] = &[
 
 		Symbol:"Sh",
 
-		Platform:super::Platform::Enum::Unix,
+		Platform:super::Platform::TerminalPlatformEnumType::Unix,
 
 		Source:super::Profile::Source::UnixShells,
 
@@ -967,7 +967,7 @@ pub const ProfileRows:&[super::Profile::Row] = &[
 /// The ordered platform-default resolution steps and their fallback rows.
 pub const DefaultStepRows:&[super::DefaultStep::Row] = &[
 	super::DefaultStep::Row {
-		Platform:super::Platform::Enum::Windows,
+		Platform:super::Platform::TerminalPlatformEnumType::Windows,
 
 		Order:0,
 
@@ -982,7 +982,7 @@ pub const DefaultStepRows:&[super::DefaultStep::Row] = &[
 		Upstream:"vs/platform/terminal/node/terminalProfiles.ts:101-105; Land Terminal/Profiles/PlatformDefaultProfile.rs order",
 	},
 	super::DefaultStep::Row {
-		Platform:super::Platform::Enum::Windows,
+		Platform:super::Platform::TerminalPlatformEnumType::Windows,
 
 		Order:1,
 
@@ -997,7 +997,7 @@ pub const DefaultStepRows:&[super::DefaultStep::Row] = &[
 		Upstream:"vs/platform/terminal/node/terminalProfiles.ts:106-110; Land Terminal/Profiles/PlatformDefaultProfile.rs order",
 	},
 	super::DefaultStep::Row {
-		Platform:super::Platform::Enum::Windows,
+		Platform:super::Platform::TerminalPlatformEnumType::Windows,
 
 		Order:2,
 
@@ -1012,7 +1012,7 @@ pub const DefaultStepRows:&[super::DefaultStep::Row] = &[
 		Upstream:"vs/platform/terminal/node/terminalProfiles.ts:116-120; Land Terminal/Profiles/PlatformDefaultProfile.rs order",
 	},
 	super::DefaultStep::Row {
-		Platform:super::Platform::Enum::Windows,
+		Platform:super::Platform::TerminalPlatformEnumType::Windows,
 
 		Order:3,
 
@@ -1027,7 +1027,7 @@ pub const DefaultStepRows:&[super::DefaultStep::Row] = &[
 		Upstream:"Land Terminal/Profiles/PlatformDefaultProfile.rs COMSPEC fallback",
 	},
 	super::DefaultStep::Row {
-		Platform:super::Platform::Enum::Windows,
+		Platform:super::Platform::TerminalPlatformEnumType::Windows,
 
 		Order:4,
 
@@ -1042,7 +1042,7 @@ pub const DefaultStepRows:&[super::DefaultStep::Row] = &[
 		Upstream:"Land Terminal/Profiles/PlatformDefaultProfile.rs cmd.exe fallback",
 	},
 	super::DefaultStep::Row {
-		Platform:super::Platform::Enum::Unix,
+		Platform:super::Platform::TerminalPlatformEnumType::Unix,
 
 		Order:0,
 
@@ -1057,7 +1057,7 @@ pub const DefaultStepRows:&[super::DefaultStep::Row] = &[
 		Upstream:"vs/platform/terminal/node/terminalProfiles.ts:457-465 (getLoginShells); Land Terminal/Profiles/PlatformDefaultProfile.rs SHELL",
 	},
 	super::DefaultStep::Row {
-		Platform:super::Platform::Enum::Unix,
+		Platform:super::Platform::TerminalPlatformEnumType::Unix,
 
 		Order:1,
 
@@ -1072,7 +1072,7 @@ pub const DefaultStepRows:&[super::DefaultStep::Row] = &[
 		Upstream:"Land Terminal/Profiles/PlatformDefaultProfile.rs PATH order",
 	},
 	super::DefaultStep::Row {
-		Platform:super::Platform::Enum::Unix,
+		Platform:super::Platform::TerminalPlatformEnumType::Unix,
 
 		Order:2,
 
@@ -1087,7 +1087,7 @@ pub const DefaultStepRows:&[super::DefaultStep::Row] = &[
 		Upstream:"Land Terminal/Profiles/PlatformDefaultProfile.rs PATH order",
 	},
 	super::DefaultStep::Row {
-		Platform:super::Platform::Enum::Unix,
+		Platform:super::Platform::TerminalPlatformEnumType::Unix,
 
 		Order:3,
 
@@ -1102,7 +1102,7 @@ pub const DefaultStepRows:&[super::DefaultStep::Row] = &[
 		Upstream:"Land Terminal/Profiles/PlatformDefaultProfile.rs PATH order",
 	},
 	super::DefaultStep::Row {
-		Platform:super::Platform::Enum::Unix,
+		Platform:super::Platform::TerminalPlatformEnumType::Unix,
 
 		Order:4,
 
@@ -1117,7 +1117,7 @@ pub const DefaultStepRows:&[super::DefaultStep::Row] = &[
 		Upstream:"Land Terminal/Profiles/PlatformDefaultProfile.rs PATH order",
 	},
 	super::DefaultStep::Row {
-		Platform:super::Platform::Enum::Unix,
+		Platform:super::Platform::TerminalPlatformEnumType::Unix,
 
 		Order:5,
 
@@ -1132,7 +1132,7 @@ pub const DefaultStepRows:&[super::DefaultStep::Row] = &[
 		Upstream:"Land Terminal/Profiles/PlatformDefaultProfile.rs absolute candidates",
 	},
 	super::DefaultStep::Row {
-		Platform:super::Platform::Enum::Unix,
+		Platform:super::Platform::TerminalPlatformEnumType::Unix,
 
 		Order:6,
 
@@ -1147,7 +1147,7 @@ pub const DefaultStepRows:&[super::DefaultStep::Row] = &[
 		Upstream:"Land Terminal/Profiles/PlatformDefaultProfile.rs absolute candidates",
 	},
 	super::DefaultStep::Row {
-		Platform:super::Platform::Enum::Unix,
+		Platform:super::Platform::TerminalPlatformEnumType::Unix,
 
 		Order:7,
 
@@ -1162,7 +1162,7 @@ pub const DefaultStepRows:&[super::DefaultStep::Row] = &[
 		Upstream:"Land Terminal/Profiles/PlatformDefaultProfile.rs absolute candidates",
 	},
 	super::DefaultStep::Row {
-		Platform:super::Platform::Enum::Unix,
+		Platform:super::Platform::TerminalPlatformEnumType::Unix,
 
 		Order:8,
 
@@ -1177,7 +1177,7 @@ pub const DefaultStepRows:&[super::DefaultStep::Row] = &[
 		Upstream:"Land Terminal/Profiles/PlatformDefaultProfile.rs absolute candidates",
 	},
 	super::DefaultStep::Row {
-		Platform:super::Platform::Enum::Unix,
+		Platform:super::Platform::TerminalPlatformEnumType::Unix,
 
 		Order:9,
 
@@ -1206,7 +1206,7 @@ pub const EnvironmentRows:&[super::Environment::Row] = &[
 
 		Layer:super::Environment::Layer::Inherited,
 
-		Platform:super::Platform::Enum::Any,
+		Platform:super::Platform::TerminalPlatformEnumType::Any,
 
 		Implemented:true,
 
@@ -1223,7 +1223,7 @@ pub const EnvironmentRows:&[super::Environment::Row] = &[
 
 		Layer:super::Environment::Layer::Inherited,
 
-		Platform:super::Platform::Enum::Any,
+		Platform:super::Platform::TerminalPlatformEnumType::Any,
 
 		Implemented:true,
 
@@ -1240,7 +1240,7 @@ pub const EnvironmentRows:&[super::Environment::Row] = &[
 
 		Layer:super::Environment::Layer::Identity,
 
-		Platform:super::Platform::Enum::Any,
+		Platform:super::Platform::TerminalPlatformEnumType::Any,
 
 		Implemented:true,
 
@@ -1257,7 +1257,7 @@ pub const EnvironmentRows:&[super::Environment::Row] = &[
 
 		Layer:super::Environment::Layer::Identity,
 
-		Platform:super::Platform::Enum::Any,
+		Platform:super::Platform::TerminalPlatformEnumType::Any,
 
 		Implemented:false,
 
@@ -1274,7 +1274,7 @@ pub const EnvironmentRows:&[super::Environment::Row] = &[
 
 		Layer:super::Environment::Layer::Identity,
 
-		Platform:super::Platform::Enum::Any,
+		Platform:super::Platform::TerminalPlatformEnumType::Any,
 
 		Implemented:true,
 
@@ -1291,7 +1291,7 @@ pub const EnvironmentRows:&[super::Environment::Row] = &[
 
 		Layer:super::Environment::Layer::Identity,
 
-		Platform:super::Platform::Enum::Any,
+		Platform:super::Platform::TerminalPlatformEnumType::Any,
 
 		Implemented:false,
 
@@ -1308,7 +1308,7 @@ pub const EnvironmentRows:&[super::Environment::Row] = &[
 
 		Layer:super::Environment::Layer::TerminalType,
 
-		Platform:super::Platform::Enum::Unix,
+		Platform:super::Platform::TerminalPlatformEnumType::Unix,
 
 		Implemented:true,
 
@@ -1325,7 +1325,7 @@ pub const EnvironmentRows:&[super::Environment::Row] = &[
 
 		Layer:super::Environment::Layer::Nonce,
 
-		Platform:super::Platform::Enum::Any,
+		Platform:super::Platform::TerminalPlatformEnumType::Any,
 
 		Implemented:true,
 
@@ -1342,7 +1342,7 @@ pub const EnvironmentRows:&[super::Environment::Row] = &[
 
 		Layer:super::Environment::Layer::ShellIntegration,
 
-		Platform:super::Platform::Enum::Any,
+		Platform:super::Platform::TerminalPlatformEnumType::Any,
 
 		Implemented:false,
 
@@ -1359,7 +1359,7 @@ pub const EnvironmentRows:&[super::Environment::Row] = &[
 
 		Layer:super::Environment::Layer::ShellIntegration,
 
-		Platform:super::Platform::Enum::Any,
+		Platform:super::Platform::TerminalPlatformEnumType::Any,
 
 		Implemented:false,
 
@@ -1376,7 +1376,7 @@ pub const EnvironmentRows:&[super::Environment::Row] = &[
 
 		Layer:super::Environment::Layer::ShellIntegration,
 
-		Platform:super::Platform::Enum::Any,
+		Platform:super::Platform::TerminalPlatformEnumType::Any,
 
 		Implemented:false,
 
@@ -1393,7 +1393,7 @@ pub const EnvironmentRows:&[super::Environment::Row] = &[
 
 		Layer:super::Environment::Layer::ShellIntegration,
 
-		Platform:super::Platform::Enum::Any,
+		Platform:super::Platform::TerminalPlatformEnumType::Any,
 
 		Implemented:false,
 
@@ -1410,7 +1410,7 @@ pub const EnvironmentRows:&[super::Environment::Row] = &[
 
 		Layer:super::Environment::Layer::ShellIntegration,
 
-		Platform:super::Platform::Enum::Windows,
+		Platform:super::Platform::TerminalPlatformEnumType::Windows,
 
 		Implemented:false,
 
@@ -1427,7 +1427,7 @@ pub const EnvironmentRows:&[super::Environment::Row] = &[
 
 		Layer:super::Environment::Layer::ShellIntegration,
 
-		Platform:super::Platform::Enum::Any,
+		Platform:super::Platform::TerminalPlatformEnumType::Any,
 
 		Implemented:false,
 
@@ -1444,7 +1444,7 @@ pub const EnvironmentRows:&[super::Environment::Row] = &[
 
 		Layer:super::Environment::Layer::ShellIntegration,
 
-		Platform:super::Platform::Enum::Unix,
+		Platform:super::Platform::TerminalPlatformEnumType::Unix,
 
 		Implemented:true,
 
@@ -1461,7 +1461,7 @@ pub const EnvironmentRows:&[super::Environment::Row] = &[
 
 		Layer:super::Environment::Layer::ShellIntegration,
 
-		Platform:super::Platform::Enum::Unix,
+		Platform:super::Platform::TerminalPlatformEnumType::Unix,
 
 		Implemented:false,
 
@@ -1478,7 +1478,7 @@ pub const EnvironmentRows:&[super::Environment::Row] = &[
 
 		Layer:super::Environment::Layer::ShellIntegration,
 
-		Platform:super::Platform::Enum::Any,
+		Platform:super::Platform::TerminalPlatformEnumType::Any,
 
 		Implemented:true,
 
@@ -1495,7 +1495,7 @@ pub const EnvironmentRows:&[super::Environment::Row] = &[
 
 		Layer:super::Environment::Layer::ShellIntegration,
 
-		Platform:super::Platform::Enum::Any,
+		Platform:super::Platform::TerminalPlatformEnumType::Any,
 
 		Implemented:true,
 
@@ -2068,7 +2068,7 @@ pub const PTYRows:&[super::PTY::Row] = &[
 
 		Status:super::PTY::Status::Implemented,
 
-		Platforms:super::Platform::Enum::Any,
+		Platforms:super::Platform::TerminalPlatformEnumType::Any,
 
 		Owner:"Mountain/TerminalProvider::CreateTerminal",
 
@@ -2083,7 +2083,7 @@ pub const PTYRows:&[super::PTY::Row] = &[
 
 		Status:super::PTY::Status::UpstreamOnly,
 
-		Platforms:super::Platform::Enum::Any,
+		Platforms:super::Platform::TerminalPlatformEnumType::Any,
 
 		Owner:"VS Code ptyHost (vs/platform/terminal/node/terminalProcess.ts)",
 
@@ -2098,7 +2098,7 @@ pub const PTYRows:&[super::PTY::Row] = &[
 
 		Status:super::PTY::Status::UpstreamOnly,
 
-		Platforms:super::Platform::Enum::Windows,
+		Platforms:super::Platform::TerminalPlatformEnumType::Windows,
 
 		Owner:"node-pty Windows backend",
 
@@ -2113,7 +2113,7 @@ pub const PTYRows:&[super::PTY::Row] = &[
 
 		Status:super::PTY::Status::Removed,
 
-		Platforms:super::Platform::Enum::Windows,
+		Platforms:super::Platform::TerminalPlatformEnumType::Windows,
 
 		Owner:"removed upstream",
 
@@ -2537,7 +2537,7 @@ pub const PersistenceRows:&[super::Persistence::Row] = &[
 
 		Owner:"Common::IPC::Channel::Wire::Terminal_Layout_Info",
 
-		Upstream:"Land IPC/ReactorDomainCommands/Runtime/Execute.rs:788-817,962-983; Common Workbench/IPC/Channel.rs:1329",
+		Upstream:"Land IPC/CommandRuntime/Runtime/Execute.rs:788-817,962-983; Common Workbench/IPC/Channel.rs:1329",
 	},
 ];
 
@@ -2558,7 +2558,7 @@ pub fn ProfileOfName(Name:&str) -> Option<&'static super::Profile::Row> {
 
 /// Returns the ordered non-fallback default steps for `Platform`.
 pub fn DefaultStepsFor(
-	Platform:super::Platform::Enum,
+	Platform:super::Platform::TerminalPlatformEnumType,
 ) -> Vec<&'static super::DefaultStep::Row> {
 	let mut Rows:Vec<&'static super::DefaultStep::Row> = DefaultStepRows
 		.iter()
@@ -2575,7 +2575,7 @@ pub fn DefaultStepsFor(
 
 /// Returns the fallback default step for `Platform`.
 pub fn FallbackFor(
-	Platform:super::Platform::Enum,
+	Platform:super::Platform::TerminalPlatformEnumType,
 ) -> Option<&'static super::DefaultStep::Row> {
 	DefaultStepRows.iter().find(|Each| {
 		Each.Platform == Platform

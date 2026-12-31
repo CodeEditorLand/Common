@@ -5,57 +5,57 @@
 fn Fn() {
 	let mut Row = BaseEntry();
 
-	Row.Direction = Direction::HostToClient;
+	Row.Body.Direction = Direction::HostToClient;
 
 	assert!(Row.Validate().is_err());
 
 	let mut Row = BaseEntry();
 
-	Row.Kind = Kind::Notification;
+	Row.Body.Kind = Kind::Notification;
 
-	Row.Direction = Direction::Bidirectional;
+	Row.Body.Direction = Direction::Bidirectional;
 
 	assert!(Row.Validate().is_err());
 
 	let mut Row = EventEntry();
 
-	Row.Direction = Direction::ClientToHost;
+	Row.Body.Direction = Direction::ClientToHost;
 
 	assert!(Row.Validate().is_err());
 
 	let mut Row = ChannelEntry();
 
-	Row.ChannelID = None;
+	Row.Body.ChannelID = None;
 
 	assert!(Row.Validate().is_err());
 
 	let mut Row = ChannelEntry();
 
-	Row.Direction = Direction::HostToClient;
+	Row.Body.Direction = Direction::HostToClient;
 
 	assert!(Row.Validate().is_err());
 
 	let mut Row = ChannelEntry();
 
-	Row.Direction = Direction::Bidirectional;
+	Row.Body.Direction = Direction::Bidirectional;
 
 	assert!(Row.Validate().is_ok());
 
 	let mut Row = EventEntry();
 
-	Row.Kind = Kind::ChannelEvent;
+	Row.Body.Kind = Kind::ChannelEvent;
 
 	assert!(Row.Validate().is_err());
 
-	Row.ChannelID = Some(ChannelID::New("configuration"));
+	Row.Body.ChannelID = Some(ChannelID::New("configuration"));
 
 	assert!(Row.Validate().is_ok());
 
-	Row.Direction = Direction::Bidirectional;
+	Row.Body.Direction = Direction::Bidirectional;
 
 	assert!(Row.Validate().is_ok());
 
-	Row.Direction = Direction::ClientToHost;
+	Row.Body.Direction = Direction::ClientToHost;
 
 	assert!(Row.Validate().is_err());
 }

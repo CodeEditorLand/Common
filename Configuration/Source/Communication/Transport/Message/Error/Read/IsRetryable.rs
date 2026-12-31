@@ -1,6 +1,6 @@
 //! # Transport::Error::IsRetryable: Struct method
 
-impl Struct {
+impl MessageErrorRow {
 	/// Returns `true` if this error is retryable.
 	pub fn IsRetryable(&self) -> bool { self.Code.IsRetryable() }
 }
@@ -8,4 +8,4 @@ impl Struct {
 use std::fmt;
 
 use crate::Transport::Strategy::Code;
-use super::super::Struct;
+use super::super::MessageErrorRow;

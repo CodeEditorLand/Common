@@ -3,7 +3,7 @@
 /// The files a delete event applies to.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct FileEventFileDeleteEvent {
 	/// The URIs of the files that are being or were deleted.
 	pub Files:Vec<String>,
 }

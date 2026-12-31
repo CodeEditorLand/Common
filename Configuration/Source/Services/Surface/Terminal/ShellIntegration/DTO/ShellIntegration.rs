@@ -3,7 +3,7 @@
 /// One terminal's shell-integration state.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct DTOShellIntegration {
 	/// The shell's current working directory.
 	#[serde(rename = "cwd")]
 	pub CWD:Option<String>,
@@ -15,7 +15,7 @@ pub struct Struct {
 	pub HasRichCommandDetection:bool,
 
 	/// The shell type.
-	pub ShellType:Option<super::TerminalShellType::Enum>,
+	pub ShellType:Option<super::TerminalShellType::DTOTerminalShellType>,
 }
 
 use serde::{Deserialize, Serialize};

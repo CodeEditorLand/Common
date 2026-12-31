@@ -16,7 +16,7 @@
 
 /// Configuration for the circuit breaker.
 #[derive(Debug, Clone)]
-pub struct Struct {
+pub struct CircuitBreakerConfigurationRow {
 	/// Number of consecutive failures before the circuit opens.
 	pub FailureThreshold:u32,
 

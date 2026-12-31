@@ -70,7 +70,7 @@ pub mod DTO;
 /// The `authentication` namespace contract for an environment component:
 /// provider registration, session lookup and session lifecycle.
 #[async_trait]
-pub trait Trait: Environment::Trait + Send + Sync {
+pub trait ContractAuthentication: Environment::RuntimeEnvironment + Send + Sync {
 	/// Returns the session for `ProviderID`, or `None` when none exists.
 	async fn GetSession(
 		&self,
@@ -80,14 +80,14 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		Scopes:Vec<String>,
 
 		Options:Option<Value>,
-	) -> Result<Option<Value>, Common::Enum>;
+	) -> Result<Option<Value>, Common::ErrorCommon>;
 
 	/// Returns every account for `ProviderID`.
 	async fn GetAccounts(
 		&self,
 
 		ProviderID:String,
-	) -> Result<Vec<Value>, Common::Enum>;
+	) -> Result<Vec<Value>, Common::ErrorCommon>;
 
 	/// Registers an authentication provider for `ProviderID`.
 	async fn RegisterAuthenticationProvider(
@@ -102,14 +102,14 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		SideCarIdentifier:String,
 
 		Options:Option<Value>,
-	) -> Result<(), Common::Enum>;
+	) -> Result<(), Common::ErrorCommon>;
 
 	/// Removes the authentication provider registered for `ProviderID`.
 	async fn UnregisterAuthenticationProvider(
 		&self,
 
 		ProviderID:String,
-	) -> Result<(), Common::Enum>;
+	) -> Result<(), Common::ErrorCommon>;
 
 	/// Creates a new session for `ProviderID` and returns a
 	/// `DTO::Session::AuthenticationSession::Struct` value. `Options` is
@@ -122,7 +122,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		Scopes:Vec<String>,
 
 		Options:Option<Value>,
-	) -> Result<Value, Common::Enum>;
+	) -> Result<Value, Common::ErrorCommon>;
 
 	/// Removes the session identified by `SessionID` from `ProviderID`.
 	async fn RemoveSession(
@@ -131,7 +131,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		ProviderID:String,
 
 		SessionID:String,
-	) -> Result<(), Common::Enum>;
+	) -> Result<(), Common::ErrorCommon>;
 
 	/// Validates `Token` for `ProviderID` and returns the host's verdict as
 	/// an opaque value.
@@ -141,7 +141,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		ProviderID:String,
 
 		Token:String,
-	) -> Result<Value, Common::Enum>;
+	) -> Result<Value, Common::ErrorCommon>;
 
 	/// Returns every session for `ProviderID` matching `Scopes`.
 	async fn GetSessions(
@@ -152,7 +152,7 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		Scopes:Vec<String>,
 
 		Options:Option<Value>,
-	) -> Result<Vec<DTO::Session::AuthenticationSession::Struct>, Common::Enum>
+	) -> Result<Vec<DTO::Session::AuthenticationSession::SessionAuthenticationSession>, Common::ErrorCommon>
 	{
 		let _ = (ProviderID, Scopes, Options);
 
@@ -165,10 +165,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		ListenerHandle:u32,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Authentication::OnDidChangeSessions".to_string(),
 		})
 	}
@@ -183,10 +183,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		Constraint:Value,
 
 		Options:Option<Value>,
-	) -> Result<Vec<Value>, Common::Enum> {
+	) -> Result<Vec<Value>, Common::ErrorCommon> {
 		let _ = (ProviderID, Constraint, Options);
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Authentication::GetSessionsFromChallenges".to_string(),
 		})
 	}
@@ -200,10 +200,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		Constraint:Value,
 
 		Options:Option<Value>,
-	) -> Result<Value, Common::Enum> {
+	) -> Result<Value, Common::ErrorCommon> {
 		let _ = (ProviderID, Constraint, Options);
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Authentication::CreateSessionFromChallenges"
 				.to_string(),
 		})
@@ -216,10 +216,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		ProviderID:String,
 
 		Details:Value,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = (ProviderID, Details);
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Authentication::RegisterDynamicAuthProvider"
 				.to_string(),
 		})
@@ -230,10 +230,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		&self,
 
 		Details:Value,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = Details;
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Authentication::RegisterXaaAuthProvider".to_string(),
 		})
 	}
@@ -247,10 +247,10 @@ pub trait Trait: Environment::Trait + Send + Sync {
 		ClientID:Option<String>,
 
 		Tokens:Value,
-	) -> Result<(), Common::Enum> {
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = (ProviderID, ClientID, Tokens);
 
-		Err(Common::Enum::NotImplemented {
+		Err(Common::ErrorCommon::NotImplemented {
 			FeatureName:"Authentication::OnDidChangeDynamicAuthProviderTokens"
 				.to_string(),
 		})

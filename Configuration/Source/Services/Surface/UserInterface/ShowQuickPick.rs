@@ -30,12 +30,12 @@
 /// the labels of the items selected by the user, or `None` if the quick pick
 /// was cancelled.
 pub fn Fn(
-	Item:Vec<QuickPickItem::Struct>,
+	Item:Vec<QuickPickItem::DTOQuickPickItem>,
 
-	Options:Option<QuickPick::Struct>,
-) -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, Option<Vec<String>>>
+	Options:Option<QuickPick::DTOQuickPick>,
+) -> Action::EffectActionRow<Arc<dyn Provider::UserInterfaceProviderTrait>, Common::ErrorCommon, Option<Vec<String>>>
 {
-	Action::Struct::New(Arc::new(move |Provider:Arc<dyn Provider::Trait>| {
+	Action::EffectActionRow::New(Arc::new(move |Provider:Arc<dyn Provider::UserInterfaceProviderTrait>| {
 		let ItemClone = Item.clone();
 
 		let OptionsClone = Options.clone();

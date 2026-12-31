@@ -3,7 +3,7 @@
 /// The result of one mapped-edits request.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct QuotaChatMappedEditsResult {
 	/// An error message when the mapping failed.
 	pub ErrorMessage:Option<String>,
 }

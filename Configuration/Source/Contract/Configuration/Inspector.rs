@@ -25,7 +25,7 @@
 /// often shows where a particular setting is defined and allows the user to
 /// see inherited values.
 #[async_trait]
-pub trait Trait: Environment::Trait + Send + Sync {
+pub trait ConfigurationInspector: Environment::RuntimeEnvironment + Send + Sync {
 	/// Inspects a configuration key to get its value from all relevant scopes.
 	///
 	/// # Parameters
@@ -48,8 +48,8 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 		Key:String,
 
-		Overrides:Overrides::Struct,
-	) -> Result<Option<InspectResult::Struct>, Common::Enum>;
+		Overrides:Overrides::DTOOverrides,
+	) -> Result<Option<InspectResult::DTOInspectResult>, Common::ErrorCommon>;
 }
 
 use async_trait::async_trait;

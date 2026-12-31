@@ -1,6 +1,6 @@
 //! # Transport::Registry::Has: Struct method
 
-impl Struct {
+impl SelectionRegistry {
 	/// Checks if a transport with the given name is registered.
 	pub fn Has(&self, Name:&str) -> bool { self.Transports.contains_key(Name) }
 }
@@ -12,10 +12,10 @@ use crate::Transport::{
 	Context,
 	Environment::{Constraints, Info, Platform, Requirement},
 	Error,
-	Registry::Struct,
+	Registry::SelectionRegistry,
 	Request,
 	Response,
 	Selector,
-	Strategy::{Capabilities, Metrics, Trait as StrategyTrait},
+	Strategy::{Capabilities, Metrics, ContractStrategy as StrategyTrait},
 	Type,
 };

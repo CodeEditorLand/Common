@@ -24,7 +24,7 @@
 /// application's settings state without needing to read files itself.
 #[derive(Serialize, Deserialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
-pub struct Struct {
+pub struct DTOInitialization {
 	/// The final, merged configuration values after applying all scopes in the
 	/// correct order of precedence. This is the "effective" configuration.
 	pub Effective:Value,
