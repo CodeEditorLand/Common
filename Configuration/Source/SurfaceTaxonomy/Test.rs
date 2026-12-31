@@ -543,3 +543,71 @@ fn Notice_Aliases_Cover_Taxonomy_Rows() {
 
 	let _Shape:super::NoticeTypeShapeRow = TypeShape::TypeShape::default();
 }
+
+#[test]
+fn Channel_Taxonomy_Families_And_Descriptor_Projection() {
+	super::Channel::Families().expect("channel families must be exhaustive");
+
+	let Row = Sample_Row();
+
+	let Channel = super::Channel::From_Descriptor_Row(&Row);
+
+	super::Channel::Validate(&Channel).expect("derived channel validates");
+
+	assert_eq!(Channel.ChannelId, Row.ID);
+
+	assert_eq!(Channel.ChannelKind, super::Channel::Classify(&Row));
+
+	let mut Bad = Channel.clone();
+
+	Bad.Direction = String::from("Sideways");
+
+	assert!(super::Channel::Validate(&Bad).is_err(), "non-closed channel direction must fail");
+
+	let mut Bad_Scope = Channel.clone();
+
+	Bad_Scope.Scope = String::from("Forever");
+
+	assert!(super::Channel::Validate(&Bad_Scope).is_err(), "non-closed channel scope must fail");
+
+	let Rows = super::Channel::Rows_From_Descriptors(&[Row]);
+
+	assert_eq!(Rows.len(), 1);
+}
+
+#[test]
+fn Notice_Facets_Families_And_Descriptor_Projection() {
+	super::Facets::Families().expect("notice facet family must be exhaustive");
+
+	let Row = Sample_Row();
+
+	let Facets = super::Facets::From_Descriptor_Row(&Row);
+
+	assert_eq!(Facets.len(), 25);
+
+	super::Facets::Rows(&Facets).expect("facet rows validate");
+
+	let Links = super::Facets::Links(&Facets);
+
+	assert_eq!(Links.len(), 25);
+
+	let PartOf = super::Facets::PartOf_Links(&Facets);
+
+	assert_eq!(PartOf.len(), 25);
+
+	assert_eq!(PartOf[0].2, super::super::Surface::Graph::RelationKind::Enum::PartOf);
+
+	assert_eq!(Links[0].0, Row.ID);
+
+	let mut Bad = Facets[0].clone();
+
+	Bad.Value = String::new();
+
+	assert!(super::Facets::Validate(&Bad).is_err(), "empty facet value must fail");
+
+	let mut Duplicate = Facets.clone();
+
+	Duplicate.push(Facets[0].clone());
+
+	assert!(super::Facets::Rows(&Duplicate).is_err(), "duplicate facet id must fail");
+}

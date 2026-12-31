@@ -139,6 +139,7 @@ pub mod RelationKind {
 			Enum::Hosts,
 			Enum::Runs,
 			Enum::Supports,
+			Enum::PartOf,
 		];
 
 		/// Canonical relation label.
@@ -160,6 +161,7 @@ pub mod RelationKind {
 				Enum::Hosts => "Hosts",
 				Enum::Runs => "Runs",
 				Enum::Supports => "Supports",
+				Enum::PartOf => "PartOf",
 			}
 		}
 
@@ -509,3 +511,11 @@ impl Relation for Runs { const Relation:RelationKind::Enum = RelationKind::Enum:
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub struct Supports;
 impl Relation for Supports { const Relation:RelationKind::Enum = RelationKind::Enum::Supports; }
+/// Notice compatibility alias: NoticeEdge<R> is the Notice Edge alias (task-198).
+pub type NoticeEdge<R> = crate::Notice::Edge<R>;
+/// Notice compatibility alias: NoticeNode is the Notice surface descriptor alias.
+pub type NoticeNode = crate::Notice::SurfaceDescriptor;
+/// The canonical part-of relation marker (facets linked to their Notice by PartOf/Contains).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub struct PartOf;
+impl Relation for PartOf { const Relation:RelationKind::Enum = RelationKind::Enum::PartOf; }

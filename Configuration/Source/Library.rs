@@ -95,6 +95,9 @@ pub mod Vocabulary;
 /// the SINGLE singular generic struct Notice primitive (all types are Notice aliases)
 pub mod Notice;
 
+/// Notice supporting type system: authority/ability/view/store/layout/wire/pattern kinds, NoticeSet/List/Pipeline/Any/Either/Tuple, Visitor/Gate/Validator/Projection traits, Fact/Upstream/PlatformSignature/UpdateSignature aliases and Channel route/delivery supporting types.
+pub mod NoticeSupport;
+
 /// the canonical Surface/Bridge framework core: SurfaceKind, Pattern,
 /// SurfaceDescriptor/Verified Contract Unit, Surface<P>/Bridge<P> and Measurement
 pub mod Surface;
@@ -118,58 +121,3 @@ pub use Contract::{
 	Comments,
 	Configuration,
 	CustomEditor,
-	Debug,
-	Decoration,
-	Diagnostic,
-	Document,
-	ExtensionManagement,
-};
-pub use Workbench::{
-	FileSystem,
-	IPC,
-	Keybinding,
-	LanguageFeature,
-	LanguageModel,
-	Localization,
-	Notebook,
-	Output,
-	Progress,
-	Search,
-	Secret,
-};
-pub use Services::{
-	SourceControlManagement,
-	StatusBar,
-	Storage,
-	Synchronization,
-	Tasks,
-	Testing,
-	TreeView,
-	URIHandler,
-	UserInterface,
-	Webview,
-	Window,
-	Workspace,
-};
-pub use Runtime::{
-	Assembly,
-	Boundary,
-	Build,
-	DTO,
-	Effect,
-	Environment,
-	Error,
-	Export,
-	Home,
-	Utility,
-};
-pub use Domain::{
-	Agent,
-	EnvironmentDescriptor,
-	LifecyclePhase,
-	Probe,
-	Profile,
-	RouteShell,
-	TauriConfig,
-};
-pub use Communication::{Telemetry, Transport};

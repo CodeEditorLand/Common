@@ -81,7 +81,11 @@
 //! - In-memory typed rows and pure checks; row derivation stays in Rest/
 //!   DeriveTransport and redb publishing stays in Store::Derived/CodegenTransport.
 
+pub mod Channel;
+
 pub mod Fact;
+
+pub mod Facets;
 
 pub mod Graph;
 
@@ -243,3 +247,34 @@ pub type NoticeTypeShapeRow = TypeShape::TypeShape;
 
 /// Notice alias: one normalized callable signature.
 pub type NoticeTypeSignature = TypeShape::TypeSignature;
+
+/// Compatibility re-exports of the Notice Channel supporting taxonomy over the
+/// single core Notice Channel model (no second Channel struct or ChannelKind).
+pub use Channel::{
+	ChannelAck,
+	ChannelCodec,
+	ChannelDirection,
+	ChannelDispatch,
+	ChannelFilter,
+	ChannelId,
+	ChannelKey,
+	ChannelKindEnum as NoticeChannelKind,
+	ChannelNotice,
+	ChannelPolicy,
+	ChannelRetention,
+	ChannelScope,
+	ChannelSubject,
+	ChannelSubscriber,
+	ChannelTable,
+	NoticeChannel,
+};
+
+/// Notice alias: one typed channel row (core Notice Channel).
+pub type ChannelDescriptor = Channel::Channel;
+
+/// Notice alias: one typed channel row.
+pub type NoticeChannelRow = Channel::Channel;
+
+/// Notice facet taxonomy re-exports: facets are Notice aliases linked by
+/// Contains (PartOf inverse) over the single Schema/Instance/Notice primitive.
+pub use Facets::{Facet, FacetDescriptor, FacetKind, FacetRow, NoticeFacet};

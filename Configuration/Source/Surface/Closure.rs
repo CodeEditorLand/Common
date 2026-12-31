@@ -55,3 +55,5 @@ pub mod Report;
 #[path = "Closure/Test.rs"]
 mod Test;
 
+/// Notice compatibility alias: closure Gap is Notice<GapKind> (task-198).
+pub type NoticeGap = crate::Notice::Gap;

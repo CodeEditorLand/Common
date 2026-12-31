@@ -1003,59 +1003,13 @@ pub mod KnowledgeRow {
 		pub Weight:u32,
 	}
 }
-/// The Knowledge schema: Knowledge collections are rows/views over the single Schema + Instance<S> primitive.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
-pub struct KnowledgeSchema;
-impl super::Graph::Kind for KnowledgeSchema { type Row = KnowledgeRow::Struct; const Kind:super::Graph::NodeKind::Enum = super::Graph::NodeKind::Enum::Measurement; }
-impl Schema for KnowledgeSchema { type Policy = Policy::Struct; type Provenance = Provenance::Struct; const Name:&'static str = "Knowledge"; fn Columns() -> &'static [&'static str] { &["ID", "Schema_Name", "Version", "Profile", "Shard", "Provenance", "Measurement", "Instances_Count", "Coverage", "Weight"] } fn Validate(Row:&Self::Row) -> Result<(), String> { if Row.ID.trim().is_empty() || Row.Schema_Name.trim().is_empty() { return Err(format!("knowledge `{}`: id and schema name must be non-empty", Row.ID)); } if Row.Weight == 0 { return Err(format!("knowledge `{}`: weight must be positive", Row.ID)); } Ok(()) } }
-/// Knowledge instance aliases: KnowledgeInstance / KnowledgeDescriptor = Instance<KnowledgeSchema>.
-pub type KnowledgeInstance = Instance<KnowledgeSchema>;
-pub type KnowledgeDescriptor = Instance<KnowledgeSchema>;
-
-/// The typed Composition row: a compound/view over Schema + Instance<S> is itself a Schema row.
-pub mod CompositionRow {
-	/// One typed composition row.
-	#[derive(Debug, Clone, PartialEq, Eq, Default, serde::Serialize, serde::Deserialize)]
-	pub struct Struct { pub ID:String, pub Name:String, pub Members:Vec<String>, pub Schemas:Vec<String>, pub Shard:String, pub Version:String, pub Profile:String, pub Provenance:String, pub Measurement:String, pub Coverage:String, pub Weight:u32 }
-}
-/// The Composition schema (distinct from build-time Substrate::Compositional; no second primitive/store/registry).
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
-pub struct CompositionSchema;
-impl super::Graph::Kind for CompositionSchema { type Row = CompositionRow::Struct; const Kind:super::Graph::NodeKind::Enum = super::Graph::NodeKind::Enum::Measurement; }
-impl Schema for CompositionSchema { type Policy = Policy::Struct; type Provenance = Provenance::Struct; const Name:&'static str = "Composition"; fn Columns() -> &'static [&'static str] { &["ID", "Name", "Members", "Schemas", "Shard", "Version", "Profile", "Provenance", "Measurement", "Coverage", "Weight"] } fn Validate(Row:&Self::Row) -> Result<(), String> { if Row.ID.trim().is_empty() || Row.Name.trim().is_empty() { return Err(format!("composition `{}`: id and name must be non-empty", Row.ID)); } if Row.Weight == 0 { return Err(format!("composition `{}`: weight must be positive", Row.ID)); } Ok(()) } }
-/// Composition instance aliases: CompositionInstance / CompositionDescriptor / CompositeInstance = Instance<CompositionSchema>.
-pub type CompositionInstance = Instance<CompositionSchema>;
-pub type CompositionDescriptor = Instance<CompositionSchema>;
-pub type CompositeInstance = Instance<CompositionSchema>;
-/// Compound view aliases: Composition<S, B> = Composite<S, B> = Catalog<S, B> (union of Knowledge shards).
-pub type Composition<S:Schema, B:BufferBacking<S> = VecBacking> = Catalog<S, B>;
-pub type Composite<S:Schema, B:BufferBacking<S> = VecBacking> = Catalog<S, B>;
-
-/// Composition operations over SchemaList/AnySchema (Compose/Join/Union/Merge/Shard/View/Project/Validate/Measure); views over Schema + Instance<S>.
-pub mod CompositionView {
-	/// One typed composition view.
-	#[derive(Debug, Clone, PartialEq, Eq, Default)]
-	pub struct Struct { pub ID:String, pub Name:String, pub Schemas:Vec<super::AnySchema>, pub Members:Vec<String>, pub Shard:String, pub Version:String, pub Profile:String, pub Provenance:String }
-	/// Creates an empty composition view.
-	pub fn New(ID:&str, Name:&str) -> Struct { Struct { ID:ID.to_string(), Name:Name.to_string(), Schemas:Vec::new(), Members:Vec::new(), Shard:String::from("Default"), Version:String::from("1"), Profile:String::from("All"), Provenance:String::new() } }
-	/// Creates a composition from a typed schema list.
-	pub fn From_Schema_List<L:super::SchemaList>(ID:&str, Name:&str) -> Struct { let mut Out = New(ID, Name); Out.Schemas = L::Names().into_iter().map(|Name| match Name { "SurfaceDescriptor" => super::AnySchema::Surface, "TypeShape" => super::AnySchema::TypeShape, "Gap" => super::AnySchema::Gap, "Process" => super::AnySchema::Process, "Relation" => super::AnySchema::Relation, "Handler" => super::AnySchema::Handler, "Effect" => super::AnySchema::Effect, "Provider" => super::AnySchema::Provider, "State" => super::AnySchema::State, "ObjectHandle" => super::AnySchema::ObjectHandle, "Command" => super::AnySchema::Command, "WebviewMessage" => super::AnySchema::WebviewMessage, "ExternalProtocol" => super::AnySchema::ExternalProtocol, "Derivation" => super::AnySchema::Derivation, _ => super::AnySchema::Local }).collect(); Out }
-	/// Composes two views into one.
-	pub fn Compose(Left:&Struct, Right:&Struct) -> Struct { let mut Out = Left.clone(); Out.Name = format!("{}+{}", Left.Name, Right.Name); Join(&mut Out, Right); Out }
-	/// Joins another view into this one (members/schemas deduplicated).
-	pub fn Join(Target:&mut Struct, Other:&Struct) { for Schema in &Other.Schemas { if !Target.Schemas.contains(Schema) { Target.Schemas.push(*Schema); } } for Member in &Other.Members { if !Target.Members.contains(Member) { Target.Members.push(Member.clone()); } } }
-	/// Unions two views into a new view.
-	pub fn Union(Left:&Struct, Right:&Struct) -> Struct { let mut Out = Left.clone(); Out.Name = format!("union({},{})", Left.Name, Right.Name); Join(&mut Out, Right); Out }
-	/// Merges another view into this one.
-	pub fn Merge(Target:&mut Struct, Other:&Struct) { Join(Target, Other); }
-	/// Labels the view as one shard.
-	pub fn Shard(Target:&mut Struct, Shard:&str) { Target.Shard = Shard.to_string(); }
-	/// Views the composition as a CompositionRow::Struct.
-	pub fn View(Target:&Struct) -> super::CompositionRow::Struct { super::CompositionRow::Struct { ID:Target.ID.clone(), Name:Target.Name.clone(), Members:Target.Members.clone(), Schemas:Target.Schemas.iter().map(|Each| Each.As_Str().to_string()).collect(), Shard:Target.Shard.clone(), Version:Target.Version.clone(), Profile:Target.Profile.clone(), Provenance:Target.Provenance.clone(), Measurement:format!("members={} schemas={}", Target.Members.len(), Target.Schemas.len()), Coverage:String::from("Supported"), Weight:1 } }
-	/// Projects the member ids.
-	pub fn Project(Target:&Struct) -> Vec<String> { Target.Members.clone() }
-	/// Validates the composition identity and non-empty members.
-	pub fn Validate(Target:&Struct) -> Result<(), String> { if Target.ID.trim().is_empty() || Target.Name.trim().is_empty() { return Err(String::from("composition: id and name must be non-empty")); } if Target.Members.is_empty() && Target.Schemas.is_empty() { return Err(format!("composition `{}`: needs at least one member or schema", Target.ID)); } Ok(()) }
-	/// Measures the composition.
-	pub fn Measure(Target:&Struct) -> String { format!("composition {} members={} schemas={} shard={} version={} profile={}", Target.ID, Target.Members.len(), Target.Schemas.len(), Target.Shard, Target.Version, Target.Profile) }
+/// Notice compatibility aliases (task-198): core Surface::Schema types re-export the Notice aliases.
+pub mod NoticeCompat {
+	pub use crate::Notice::{
+		Buffer, Catalog, Channel, ChannelId, ChannelKey, ChannelKind, ChannelNotice, ChannelSubject, Command, Composition, Derivation, Edge, Effect, EffectKind, ExternalProtocol, Gap, Graph, Handler, Knowledge, Local, Notice, NoticeChannel, NoticeStatus, ObjectHandle, Process, Provider, RelationKind, State, SurfaceDescriptor, TypeShape, WebviewMessage,
+	};
+	/// Notice-gap compatibility alias.
+	pub type NoticeGap = crate::Notice::Gap;
+	/// Notice-surface compatibility alias.
+	pub type NoticeSurface = crate::Notice::SurfaceDescriptor;
 }

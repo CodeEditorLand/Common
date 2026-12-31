@@ -39,6 +39,7 @@ pub mod Relation {
 		Derives,
 		Measures,
 		Migrates,
+		PartOf,
 		Profiles,
 		Versions,
 	};
