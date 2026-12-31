@@ -121,3 +121,58 @@ pub use Contract::{
 	Comments,
 	Configuration,
 	CustomEditor,
+	Debug,
+	Decoration,
+	Diagnostic,
+	Document,
+	ExtensionManagement,
+};
+pub use Workbench::{
+	FileSystem,
+	IPC,
+	Keybinding,
+	LanguageFeature,
+	LanguageModel,
+	Localization,
+	Notebook,
+	Output,
+	Progress,
+	Search,
+	Secret,
+};
+pub use Services::{
+	SourceControlManagement,
+	StatusBar,
+	Storage,
+	Synchronization,
+	Tasks,
+	Testing,
+	TreeView,
+	URIHandler,
+	UserInterface,
+	Webview,
+	Window,
+	Workspace,
+};
+pub use Runtime::{
+	Assembly,
+	Boundary,
+	Build,
+	DTO,
+	Effect,
+	Environment,
+	Error,
+	Export,
+	Home,
+	Utility,
+};
+pub use Domain::{
+	Agent,
+	EnvironmentDescriptor,
+	LifecyclePhase,
+	Probe,
+	Profile,
+	RouteShell,
+	TauriConfig,
+};
+pub use Communication::{Telemetry, Transport};

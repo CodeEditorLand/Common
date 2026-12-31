@@ -118,6 +118,7 @@ pub mod RelationKind {
 		Hosts,
 		Runs,
 		Supports,
+		PartOf,
 	}
 
 	impl Enum {

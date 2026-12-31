@@ -11,7 +11,7 @@
 //!   canonical field list, and FacetRow::Struct = FacetDescriptor (typed ID,
 //!   Facet, Subject, Value, Source, Provenance, Weight). Facets are Notice
 //!   aliases linked to their subject by RelationKind::Contains; PartOf is the
-//!   inverse view (no separate core relation marker exists yet).
+//!   inverse view and both relation markers are core-owned in Surface::Graph.
 //! - From_Descriptor_Row derives all 25 facets from one canonical
 //!   Common::Surface::Descriptor::Struct (no hand-maintained facet table);
 //!   empty descriptor fields fall back to "None" so every facet value is typed
@@ -123,12 +123,12 @@ pub mod NoticeFacet {
 			Self::ALL.iter().copied().find(|Each| Each.As_Str() == Text)
 		}
 		/// The universal relation linking a subject Notice to this facet.
-		pub const fn Relation(self) -> super::super::super::Surface::Graph::RelationKind::Enum {
-			super::super::super::Surface::Graph::RelationKind::Enum::Contains
+		pub const fn Relation(self) -> super::super::Surface::Graph::RelationKind::Enum {
+			super::super::Surface::Graph::RelationKind::Enum::Contains
 		}
 		/// The inverse PartOf relation linking this facet to its subject Notice.
-		pub const fn Inverse_Relation(self) -> super::super::super::Surface::Graph::RelationKind::Enum {
-			super::super::super::Surface::Graph::RelationKind::Enum::PartOf
+		pub const fn Inverse_Relation(self) -> super::super::Surface::Graph::RelationKind::Enum {
+			super::super::Surface::Graph::RelationKind::Enum::PartOf
 		}
 		/// The canonical field names of this facet.
 		pub const fn Fields(self) -> &'static [&'static str] {
@@ -197,6 +197,8 @@ pub use crate::Notice::{
 	EnvironmentFacetKind,
 	ExtensionFacet,
 	ExtensionFacetKind,
+	FacetsFacet,
+	FacetsFacetKind,
 	FeatureFacet,
 	FeatureFacetKind,
 	IdentityAccessFacet,
@@ -334,7 +336,7 @@ fn Value_Of(Value:&str, Fallback:&str) -> String {
 }
 
 /// Derives every closed facet row from one canonical SurfaceDescriptor row.
-pub fn From_Descriptor_Row(Row:&super::super::super::Surface::Descriptor::Struct) -> Vec<FacetDescriptor> {
+pub fn From_Descriptor_Row(Row:&super::super::Surface::Descriptor::Struct) -> Vec<FacetDescriptor> {
 	let Values:[(NoticeFacet::Enum, String); 25] = [
 		(NoticeFacet::Enum::Identity, Value_Of(&Row.ID, "None")),
 		(NoticeFacet::Enum::Facets, Value_Of(&Row.Family, "None")),
@@ -378,7 +380,7 @@ pub fn From_Descriptor_Row(Row:&super::super::super::Surface::Descriptor::Struct
 }
 
 /// Projects a canonical descriptor row set into typed facet rows.
-pub fn Rows_From_Descriptors(Rows:&[super::super::super::Surface::Descriptor::Struct]) -> Vec<FacetDescriptor> {
+pub fn Rows_From_Descriptors(Rows:&[super::super::Surface::Descriptor::Struct]) -> Vec<FacetDescriptor> {
 	let mut Out:Vec<FacetDescriptor> = Vec::new();
 
 	for Row in Rows {
@@ -389,12 +391,12 @@ pub fn Rows_From_Descriptors(Rows:&[super::super::super::Surface::Descriptor::St
 }
 
 /// Returns (Subject, FacetID, RelationKind) Contains links for graph projection.
-pub fn Links(Rows:&[FacetDescriptor]) -> Vec<(String, String, super::super::super::Surface::Graph::RelationKind::Enum)> {
+pub fn Links(Rows:&[FacetDescriptor]) -> Vec<(String, String, super::super::Surface::Graph::RelationKind::Enum)> {
 	Rows.iter().map(|Each| (Each.Subject.clone(), Each.ID.clone(), Each.Facet.Relation())).collect()
 }
 
 /// Returns the inverse PartOf view: (FacetID, Subject, RelationKind::Contains).
-pub fn PartOf_Links(Rows:&[FacetDescriptor]) -> Vec<(String, String, super::super::super::Surface::Graph::RelationKind::Enum)> {
+pub fn PartOf_Links(Rows:&[FacetDescriptor]) -> Vec<(String, String, super::super::Surface::Graph::RelationKind::Enum)> {
 	Rows.iter().map(|Each| (Each.ID.clone(), Each.Subject.clone(), Each.Facet.Inverse_Relation())).collect()
 }
 
@@ -459,7 +461,7 @@ pub fn Families() -> Result<(), String> {
 			return Err(format!("notice facet {} declares no fields", Facet.As_Str()));
 		}
 
-		if !super::super::super::Surface::Graph::RelationKind::Enum::ALL.contains(&Facet.Relation()) {
+		if !super::super::Surface::Graph::RelationKind::Enum::ALL.contains(&Facet.Relation()) {
 			return Err(format!("notice facet {} maps outside RelationKind", Facet.As_Str()));
 		}
 	}

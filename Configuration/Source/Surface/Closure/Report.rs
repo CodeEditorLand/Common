@@ -49,7 +49,7 @@ pub struct Struct {
 
 impl Struct {
 	/// Aggregates closure progress over the descriptor rows.
-	pub fn Of(Rows: &[SurfaceDescriptor]) -> Self {
+	pub fn Of(Rows: &[SurfaceDescriptorRow]) -> Self {
 		let Measured = Measurement::Struct::Count(Rows);
 
 		let mut Out = Self {
@@ -118,6 +118,6 @@ impl Struct {
 
 use std::collections::BTreeMap;
 
-use super::super::{Measurement, SurfaceDescriptor};
+use super::super::{Measurement, SurfaceDescriptorRow};
 use super::Plan;
 

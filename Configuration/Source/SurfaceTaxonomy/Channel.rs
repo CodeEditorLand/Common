@@ -44,6 +44,7 @@ pub use crate::Notice::{
 pub use crate::Notice::ChannelKind::Enum as ChannelKindEnum;
 
 /// Closed channel direction family (core Notice Channel.Direction label).
+
 pub mod ChannelDirection {
 	/// One direction.
 	#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
@@ -59,9 +60,12 @@ pub mod ChannelDirection {
 		pub fn From_Str(Text:&str) -> Option<Self> { Self::ALL.iter().copied().find(|Each| Each.As_Str() == Text) }
 	}
 	impl Default for Enum { fn default() -> Self { Enum::ClientToHost } }
+	/// Parses the canonical label at the module level.
+	pub fn From_Str(Text:&str) -> Option<Enum> { Enum::From_Str(Text) }
 }
 
 /// Closed channel scope family (core Notice Channel.Scope label).
+
 pub mod ChannelScope {
 	/// One scope.
 	#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
@@ -77,9 +81,12 @@ pub mod ChannelScope {
 		pub fn From_Str(Text:&str) -> Option<Self> { Self::ALL.iter().copied().find(|Each| Each.As_Str() == Text) }
 	}
 	impl Default for Enum { fn default() -> Self { Enum::Session } }
+	/// Parses the canonical label at the module level.
+	pub fn From_Str(Text:&str) -> Option<Enum> { Enum::From_Str(Text) }
 }
 
 /// Closed channel retention family.
+
 pub mod ChannelRetention {
 	/// One retention policy.
 	#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
@@ -95,9 +102,12 @@ pub mod ChannelRetention {
 		pub fn From_Str(Text:&str) -> Option<Self> { Self::ALL.iter().copied().find(|Each| Each.As_Str() == Text) }
 	}
 	impl Default for Enum { fn default() -> Self { Enum::Session } }
+	/// Parses the canonical label at the module level.
+	pub fn From_Str(Text:&str) -> Option<Enum> { Enum::From_Str(Text) }
 }
 
 /// Closed channel backpressure family.
+
 pub mod ChannelBackpressure {
 	/// One backpressure policy.
 	#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
@@ -113,9 +123,12 @@ pub mod ChannelBackpressure {
 		pub fn From_Str(Text:&str) -> Option<Self> { Self::ALL.iter().copied().find(|Each| Each.As_Str() == Text) }
 	}
 	impl Default for Enum { fn default() -> Self { Enum::Buffer } }
+	/// Parses the canonical label at the module level.
+	pub fn From_Str(Text:&str) -> Option<Enum> { Enum::From_Str(Text) }
 }
 
 /// Closed channel acknowledgement family.
+
 pub mod ChannelAck {
 	/// One acknowledgement policy.
 	#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
@@ -131,9 +144,12 @@ pub mod ChannelAck {
 		pub fn From_Str(Text:&str) -> Option<Self> { Self::ALL.iter().copied().find(|Each| Each.As_Str() == Text) }
 	}
 	impl Default for Enum { fn default() -> Self { Enum::None } }
+	/// Parses the canonical label at the module level.
+	pub fn From_Str(Text:&str) -> Option<Enum> { Enum::From_Str(Text) }
 }
 
 /// Closed channel dispatch family.
+
 pub mod ChannelDispatch {
 	/// One dispatch mode.
 	#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
@@ -149,9 +165,12 @@ pub mod ChannelDispatch {
 		pub fn From_Str(Text:&str) -> Option<Self> { Self::ALL.iter().copied().find(|Each| Each.As_Str() == Text) }
 	}
 	impl Default for Enum { fn default() -> Self { Enum::Router } }
+	/// Parses the canonical label at the module level.
+	pub fn From_Str(Text:&str) -> Option<Enum> { Enum::From_Str(Text) }
 }
 
 /// Closed channel policy family.
+
 pub mod ChannelPolicy {
 	/// One channel policy.
 	#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
@@ -167,9 +186,12 @@ pub mod ChannelPolicy {
 		pub fn From_Str(Text:&str) -> Option<Self> { Self::ALL.iter().copied().find(|Each| Each.As_Str() == Text) }
 	}
 	impl Default for Enum { fn default() -> Self { Enum::Owned } }
+	/// Parses the canonical label at the module level.
+	pub fn From_Str(Text:&str) -> Option<Enum> { Enum::From_Str(Text) }
 }
 
 /// Closed channel filter family.
+
 pub mod ChannelFilter {
 	/// One channel filter.
 	#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
@@ -185,9 +207,12 @@ pub mod ChannelFilter {
 		pub fn From_Str(Text:&str) -> Option<Self> { Self::ALL.iter().copied().find(|Each| Each.As_Str() == Text) }
 	}
 	impl Default for Enum { fn default() -> Self { Enum::None } }
+	/// Parses the canonical label at the module level.
+	pub fn From_Str(Text:&str) -> Option<Enum> { Enum::From_Str(Text) }
 }
 
 /// Closed channel subscriber family.
+
 pub mod ChannelSubscriber {
 	/// One subscriber plane.
 	#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
@@ -203,9 +228,12 @@ pub mod ChannelSubscriber {
 		pub fn From_Str(Text:&str) -> Option<Self> { Self::ALL.iter().copied().find(|Each| Each.As_Str() == Text) }
 	}
 	impl Default for Enum { fn default() -> Self { Enum::Renderer } }
+	/// Parses the canonical label at the module level.
+	pub fn From_Str(Text:&str) -> Option<Enum> { Enum::From_Str(Text) }
 }
 
 /// Closed channel codec family.
+
 pub mod ChannelCodec {
 	/// One channel codec.
 	#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
@@ -221,9 +249,12 @@ pub mod ChannelCodec {
 		pub fn From_Str(Text:&str) -> Option<Self> { Self::ALL.iter().copied().find(|Each| Each.As_Str() == Text) }
 	}
 	impl Default for Enum { fn default() -> Self { Enum::HostedBoundary } }
+	/// Parses the canonical label at the module level.
+	pub fn From_Str(Text:&str) -> Option<Enum> { Enum::From_Str(Text) }
 }
 
 /// Closed channel table family.
+
 pub mod ChannelTable {
 	/// One channel table.
 	#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
@@ -239,11 +270,13 @@ pub mod ChannelTable {
 		pub fn From_Str(Text:&str) -> Option<Self> { Self::ALL.iter().copied().find(|Each| Each.As_Str() == Text) }
 	}
 	impl Default for Enum { fn default() -> Self { Enum::Descriptor } }
+	/// Parses the canonical label at the module level.
+	pub fn From_Str(Text:&str) -> Option<Enum> { Enum::From_Str(Text) }
 }
 
 /// Default surface kind for one core Notice channel kind.
-pub fn Surface_Kind(Kind:ChannelKindEnum) -> super::super::super::Surface::Kind::Enum {
-	use super::super::super::Surface::Kind::Enum as KindEnum;
+pub fn Surface_Kind(Kind:ChannelKindEnum) -> super::super::Surface::Kind::Enum {
+	use super::super::Surface::Kind::Enum as KindEnum;
 
 	match Kind {
 		ChannelKindEnum::WindIpc | ChannelKindEnum::SkyEvent | ChannelKindEnum::Route | ChannelKindEnum::Endpoint | ChannelKindEnum::Topic | ChannelKindEnum::Channel => KindEnum::HostBoundaryIPC,
@@ -256,8 +289,8 @@ pub fn Surface_Kind(Kind:ChannelKindEnum) -> super::super::super::Surface::Kind:
 }
 
 /// Default surface pattern for one core Notice channel kind.
-pub fn Pattern(Kind:ChannelKindEnum) -> super::super::super::Surface::Pattern::Enum {
-	use super::super::super::Surface::Pattern::Enum as PatternEnum;
+pub fn Pattern(Kind:ChannelKindEnum) -> super::super::Surface::Pattern::Enum {
+	use super::super::Surface::Pattern::Enum as PatternEnum;
 
 	match Kind {
 		ChannelKindEnum::WindIpc | ChannelKindEnum::ExtHostRpc | ChannelKindEnum::MainThreadProtocol | ChannelKindEnum::Endpoint | ChannelKindEnum::RequestResponse | ChannelKindEnum::Channel => PatternEnum::RequestResponse,
@@ -359,9 +392,9 @@ pub fn Dispatch(Kind:ChannelKindEnum) -> ChannelDispatch::Enum {
 }
 
 /// Classifies a canonical descriptor row into a core Notice channel kind.
-pub fn Classify(Row:&super::super::super::Surface::Descriptor::Struct) -> ChannelKindEnum {
-	use super::super::super::Surface::Kind::Enum as Kind;
-	use super::super::super::Surface::Pattern::Enum as PatternEnum;
+pub fn Classify(Row:&super::super::Surface::Descriptor::Struct) -> ChannelKindEnum {
+	use super::super::Surface::Kind::Enum as Kind;
+	use super::super::Surface::Pattern::Enum as PatternEnum;
 
 	if Row.Family == "SkyEvent" || Row.Shape == "SkyEvent" {
 		return ChannelKindEnum::SkyEvent;
@@ -417,7 +450,7 @@ pub fn Classify(Row:&super::super::super::Surface::Descriptor::Struct) -> Channe
 }
 
 /// Derives one core Notice Channel from a canonical SurfaceDescriptor row.
-pub fn From_Descriptor_Row(Row:&super::super::super::Surface::Descriptor::Struct) -> Channel {
+pub fn From_Descriptor_Row(Row:&super::super::Surface::Descriptor::Struct) -> Channel {
 	let Kind = Classify(Row);
 
 	let Owner = match Row.Owner.trim().is_empty() {
@@ -461,11 +494,15 @@ pub fn From_Descriptor_Row(Row:&super::super::super::Surface::Descriptor::Struct
 		Codec:Codec_Label.As_Str().to_string(),
 		Event:Row.Event.clone(),
 		Message:Row.TypeSignature.clone(),
+		Priority:String::new(),
+		Ordering:String::new(),
+		Compression:String::new(),
+		Transport_Hint:String::new(),
 	}
 }
 
 /// Projects a canonical descriptor row set into core Notice Channel rows.
-pub fn Rows_From_Descriptors(Rows:&[super::super::super::Surface::Descriptor::Struct]) -> Vec<Channel> {
+pub fn Rows_From_Descriptors(Rows:&[super::super::Surface::Descriptor::Struct]) -> Vec<Channel> {
 	Rows.iter().map(From_Descriptor_Row).collect()
 }
 
@@ -556,11 +593,11 @@ pub fn Families() -> Result<(), String> {
 			return Err(format!("channel kind {} does not round-trip", Kind.As_Str()));
 		}
 
-		if !super::super::super::Surface::Kind::Enum::ALL.contains(&Surface_Kind(*Kind)) {
+		if !super::super::Surface::Kind::Enum::ALL.contains(&Surface_Kind(*Kind)) {
 			return Err(format!("channel kind {} maps outside SurfaceKind", Kind.As_Str()));
 		}
 
-		if !super::super::super::Surface::Pattern::Enum::ALL.contains(&Pattern(*Kind)) {
+		if !super::super::Surface::Pattern::Enum::ALL.contains(&Pattern(*Kind)) {
 			return Err(format!("channel kind {} maps outside Pattern", Kind.As_Str()));
 		}
 	}

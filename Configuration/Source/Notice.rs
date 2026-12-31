@@ -68,6 +68,7 @@ pub type NoticeRow = crate::Surface::Descriptor::Struct;
 pub struct ChannelSubject;
 impl Kind for ChannelSubject {
 	type Body = Channel; type Status = NoticeStatus::Enum; type Authority = String; type Rule = NoticePolicy; type Origin = NoticeOrigin; type Measure = u32; type Context = String; type Link = String; type Ability = String; type View = String; type Store = String; type Layout = String; type Wire = String; type Shape = String; type Channel = Channel;
+	type Facets = NoFacets;
 	const Name:&'static str = "Channel";
 }
 /// Channel notice alias: Notice<ChannelSubject>.
@@ -75,7 +76,7 @@ pub type ChannelNotice = Notice<ChannelSubject>;
 /// Channel kind taxonomy.
 pub mod ChannelKind {
 	/// Kind of a notice channel.
-	#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
+	#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Default, serde::Serialize, serde::Deserialize)]
 	pub enum Enum { #[default] Channel, RequestResponse, Notification, Event, Stream, Command, WebviewMessage, ExternalProtocol, Local, WindIpc, MainThreadProtocol, ExtHostRpc, SkyEvent, Topic, Endpoint, Route, InProcess, Callback, Signal }
 	impl Enum {
 		/// Every channel kind.
@@ -178,6 +179,8 @@ pub struct NoFacets;
 pub struct Facets {
 	/// Identity facet.
 	pub Identity:String,
+	/// Facets facet.
+	pub Facets:String,
 	/// Metadata facet.
 	pub Metadata:String,
 	/// Lifecycle facet.
@@ -228,7 +231,7 @@ pub struct Facets {
 /// Richer typed field rows for Rule/Origin/Measure/Context/Link/Ability/View/Store/Layout/Wire/Shape.
 #[derive(Debug, Clone, PartialEq, Eq, Default, serde::Serialize, serde::Deserialize)] pub struct RuleFields { pub Policy:String, pub Guard:String, pub Effect:String, pub Reply:String, pub Tier:String, pub Capability:String }
 #[derive(Debug, Clone, PartialEq, Eq, Default, serde::Serialize, serde::Deserialize)] pub struct OriginFields { pub Generator:String, pub Upstream_Version:String, pub Upstream_Digest:String, pub Certificate:String, pub Source:String }
-#[derive(Debug, Clone, PartialEq, Eq, Default, serde::Serialize, serde::Deserialize)] pub struct MeasureFields { pub Count:u64, pub Weight:u64, pub Support_Score:f64, pub Coverage:String, pub Disabled:u64 }
+#[derive(Debug, Clone, PartialEq, Default, serde::Serialize, serde::Deserialize)] pub struct MeasureFields { pub Count:u64, pub Weight:u64, pub Support_Score:f64, pub Coverage:String, pub Disabled:u64 }
 #[derive(Debug, Clone, PartialEq, Eq, Default, serde::Serialize, serde::Deserialize)] pub struct ContextFields { pub Session:String, pub Window:String, pub Profile:String, pub Variant:String, pub Scope:String }
 #[derive(Debug, Clone, PartialEq, Eq, Default, serde::Serialize, serde::Deserialize)] pub struct LinkFields { pub Relation:String, pub Target:String, pub Label:String, pub Part_Of:String, pub Contains:String }
 #[derive(Debug, Clone, PartialEq, Eq, Default, serde::Serialize, serde::Deserialize)] pub struct AbilityFields { pub Capability:String, pub Tier:String, pub Gate:String, pub Authority:String }
@@ -238,7 +241,34 @@ pub struct Facets {
 #[derive(Debug, Clone, PartialEq, Eq, Default, serde::Serialize, serde::Deserialize)] pub struct WireFields { pub Codec:String, pub Transport:String, pub Direction:String, pub Framing:String }
 #[derive(Debug, Clone, PartialEq, Eq, Default, serde::Serialize, serde::Deserialize)] pub struct ShapeFields { pub Name:String, pub Kind:String, pub Signature:String, pub Pattern:String }
 /// Facet Notice aliases (Identity/Metadata/Lifecycle/Observation/Security/Version/Presentation/TestEvidence/Delivery/Process).
+macro_rules! Notice_Kind {
+	($Name:ident, $Label:expr, $Body:ty) => {
+		/// Notice kind marker.
+		#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+		pub struct $Name;
+		impl Kind for $Name {
+			type Body = $Body;
+			type Status = NoticeStatus::Enum;
+			type Authority = String;
+			type Rule = RuleFields;
+			type Origin = OriginFields;
+			type Measure = MeasureFields;
+			type Context = ContextFields;
+			type Link = LinkFields;
+			type Ability = AbilityFields;
+			type View = ViewFields;
+			type Store = StoreFields;
+			type Layout = LayoutFields;
+			type Wire = WireFields;
+			type Shape = ShapeFields;
+			type Channel = Channel;
+			type Facets = NoFacets;
+			const Name:&'static str = $Label;
+		}
+	};
+}
 Notice_Kind!(IdentityFacetKind, "IdentityFacet", FacetRow::Struct);
+Notice_Kind!(FacetsFacetKind, "FacetsFacet", FacetRow::Struct);
 Notice_Kind!(MetadataFacetKind, "MetadataFacet", FacetRow::Struct);
 Notice_Kind!(LifecycleFacetKind, "LifecycleFacet", FacetRow::Struct);
 Notice_Kind!(ObservationFacetKind, "ObservationFacet", FacetRow::Struct);
@@ -249,6 +279,7 @@ Notice_Kind!(TestEvidenceFacetKind, "TestEvidenceFacet", FacetRow::Struct);
 Notice_Kind!(DeliveryFacetKind, "DeliveryFacet", FacetRow::Struct);
 Notice_Kind!(ProcessFacetKind, "ProcessFacet", FacetRow::Struct);
 pub type IdentityFacet = Notice<IdentityFacetKind>;
+pub type FacetsFacet = Notice<FacetsFacetKind>;
 pub type MetadataFacet = Notice<MetadataFacetKind>;
 pub type LifecycleFacet = Notice<LifecycleFacetKind>;
 pub type ObservationFacet = Notice<ObservationFacetKind>;
@@ -397,33 +428,6 @@ where
 	pub fn Measure_Text(&self) -> String { format!("notice {}:{}", Subject::Name, self.NoticeId) }
 }
 
-macro_rules! Notice_Kind {
-	($Name:ident, $Label:expr, $Body:ty) => {
-		/// Notice kind marker.
-		#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
-		pub struct $Name;
-		impl Kind for $Name {
-			type Body = $Body;
-			type Status = NoticeStatus::Enum;
-			type Authority = String;
-			type Rule = RuleFields;
-			type Origin = OriginFields;
-			type Measure = MeasureFields;
-			type Context = ContextFields;
-			type Link = LinkFields;
-			type Ability = AbilityFields;
-			type View = ViewFields;
-			type Store = StoreFields;
-			type Layout = LayoutFields;
-			type Wire = WireFields;
-			type Shape = ShapeFields;
-			type Channel = Channel;
-			type Facets = NoFacets;
-			const Name:&'static str = $Label;
-		}
-	};
-}
-
 Notice_Kind!(SurfaceKind, "SurfaceDescriptor", crate::Surface::Descriptor::Struct);
 Notice_Kind!(TypeShapeKind, "TypeShape", crate::Surface::Schema::TypeShape::Struct);
 Notice_Kind!(GapKind, "Gap", crate::Surface::Closure::Plan::Gap);
@@ -437,7 +441,7 @@ Notice_Kind!(ExternalKind, "ExternalProtocol", crate::Surface::Descriptor::Struc
 Notice_Kind!(DerivationKind, "Derivation", crate::Surface::Descriptor::Struct);
 Notice_Kind!(LocalKind, "Local", crate::Surface::Descriptor::Struct);
 Notice_Kind!(ProcessKind, "Process", crate::Surface::Schema::ProcessRow::Struct);
-Notice_Kind!(CompositionKind, "Composition", crate::Surface::Schema::CompositionRow::Struct);
+Notice_Kind!(CompositionKind, "Composition", crate::Surface::Schema::KnowledgeRow::Struct);
 Notice_Kind!(KnowledgeKind, "Knowledge", crate::Surface::Schema::KnowledgeRow::Struct);
 Notice_Kind!(BufferKind, "Buffer", crate::Surface::Descriptor::Struct);
 Notice_Kind!(CatalogKind, "Catalog", crate::Surface::Descriptor::Struct);
@@ -449,6 +453,7 @@ pub struct EffectKind<Action, Result> { Marker:std::marker::PhantomData<fn() -> 
 impl<Action, Result> Default for EffectKind<Action, Result> { fn default() -> Self { Self { Marker:std::marker::PhantomData } } }
 impl<Action:'static, Result:'static> Kind for EffectKind<Action, Result> {
 	type Body = crate::Surface::Schema::EffectRow::Struct; type Status = NoticeStatus::Enum; type Authority = String; type Rule = NoticePolicy; type Origin = NoticeOrigin; type Measure = u32; type Context = String; type Link = String; type Ability = String; type View = String; type Store = String; type Layout = String; type Wire = String; type Shape = String; type Channel = Channel;
+	type Facets = NoFacets;
 	const Name:&'static str = "Effect";
 }
 /// Relation kind parameterized by relation marker R.
@@ -457,6 +462,7 @@ pub struct RelationKind<R> { Marker:std::marker::PhantomData<fn() -> R> }
 impl<R> Default for RelationKind<R> { fn default() -> Self { Self { Marker:std::marker::PhantomData } } }
 impl<R:'static> Kind for RelationKind<R> {
 	type Body = crate::Surface::Schema::RelationRow::Struct; type Status = NoticeStatus::Enum; type Authority = String; type Rule = NoticePolicy; type Origin = NoticeOrigin; type Measure = u32; type Context = String; type Link = String; type Ability = String; type View = String; type Store = String; type Layout = String; type Wire = String; type Shape = String; type Channel = Channel;
+	type Facets = NoFacets;
 	const Name:&'static str = "Relation";
 }
 

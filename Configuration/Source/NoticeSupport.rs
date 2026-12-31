@@ -385,7 +385,7 @@ pub struct NoticeCompositionView {
 	pub Members: Vec<crate::Notice::NoticeRow>,
 }
 pub use crate::Notice::{Channel, ChannelNotice, ChannelKindValue, ChannelSubject, NoticeChannel};
-pub use crate::Notice::{FacetRow, Facets, IdentityFacet, MetadataFacet, LifecycleFacet, ObservationFacet, SecurityFacet, VersionFacet, PresentationFacet, TestEvidenceFacet, DeliveryFacet, ProcessFacet, NoFacets};
+pub use crate::Notice::{FacetRow, Facets, IdentityFacet, FacetsFacet, MetadataFacet, LifecycleFacet, ObservationFacet, SecurityFacet, VersionFacet, PresentationFacet, TestEvidenceFacet, DeliveryFacet, ProcessFacet, NoFacets};
 pub use crate::Notice::{CompositionFacet, KnowledgeFacet, BufferFacet, CompatibilityFacet, PerformanceFacet, LocalizationFacet, EnvironmentFacet, SessionFacet, AuditFacet, FeatureFacet, ConflictFacet, DiagnosticsFacet, ExtensionFacet, IdentityAccessFacet, ContainsLink, PartOfLink};
 pub use crate::Surface::Graph::{Contains, PartOf};
 
@@ -446,4 +446,3 @@ pub type NoticeFacets = Vec<crate::Notice::NoticeId>;
 
 // Facet relation markers and links are the core `crate::Surface::Graph::{Contains, PartOf}`
 // relation markers and `crate::Notice::{ContainsLink, PartOfLink}` aliases; no local copy.
-

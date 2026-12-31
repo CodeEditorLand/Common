@@ -15,9 +15,11 @@
 //!   `Value`, `Arguments` and `Result` types; `Pattern::CommunicationPattern`
 //!   is its communication specialization and every pattern marker implements
 //!   the same primitive.
-//! - `Descriptor::Struct` (`SurfaceDescriptor` / `SurfaceUnit` /
-//!   `FunctionalityUnit`) is the data row: typed address, type signature,
-//!   owner, policy, provenance, measurement and verified-contract state.
+//! - `SurfaceDescriptor` is the canonical `Notice<SurfaceKind>` wrapper from
+//!   `Common::Notice`; `Descriptor::Struct` (`SurfaceDescriptorRow` /
+//!   `SurfaceUnit` / `FunctionalityUnit`) is the data row: typed address, type
+//!   signature, owner, policy, provenance, measurement and verified-contract
+//!   state. `TypeShapeRow` and `GapRow` name the canonical row bodies.
 //! - `State::{Lifecycle, Implementation, Verification}` carry the
 //!   Verified Contract Unit state, implementation kind and verification level
 //!   with portable scores.
@@ -77,9 +79,11 @@ pub mod Validate;
 #[path = "Surface/Test.rs"]
 mod Test;
 
-pub use Descriptor::Struct as SurfaceDescriptor;
+pub use crate::Notice::SurfaceDescriptor;
+pub use Descriptor::Struct as SurfaceDescriptorRow;
 pub use Descriptor::Struct as SurfaceUnit;
 pub use Descriptor::Struct as FunctionalityUnit;
+pub use Schema::{GapRow, TypeShapeRow};
 pub use Kind::Enum as SurfaceKind;
 pub use Measurement::Struct as SurfaceMeasurement;
 pub use Pattern::Enum as SurfacePatternKind;

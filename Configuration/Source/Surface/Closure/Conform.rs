@@ -50,7 +50,7 @@ pub fn Is_Derived_Source(Source: &str) -> bool {
 /// Conformance of one descriptor row: core validation, upstream-derived source,
 /// concrete test/certificate anchors, explicit disable decisions and a non-empty
 /// closure plan for every open gap.
-pub fn Descriptor(Row: &SurfaceDescriptor) -> Result<(), String> {
+pub fn Descriptor(Row: &SurfaceDescriptorRow) -> Result<(), String> {
 	CoreValidate::Descriptor(Row)?;
 
 	if !Is_Derived_Source(&Row.Source) {
@@ -109,7 +109,7 @@ pub fn Descriptor(Row: &SurfaceDescriptor) -> Result<(), String> {
 }
 
 /// Conformance of every row plus uniqueness.
-pub fn Rows(Rows: &[SurfaceDescriptor]) -> Result<(), String> {
+pub fn Rows(Rows: &[SurfaceDescriptorRow]) -> Result<(), String> {
 	CoreValidate::Rows(Rows)?;
 
 	for Row in Rows {
@@ -121,7 +121,7 @@ pub fn Rows(Rows: &[SurfaceDescriptor]) -> Result<(), String> {
 
 /// Conformance plus exactly-one-row coverage of every required boundary member.
 pub fn Coverage(
-	Rows: &[SurfaceDescriptor],
+	Rows: &[SurfaceDescriptorRow],
 	Required: &[(SurfaceKind, &str, &str)],
 ) -> Result<(), String> {
 	CoreValidate::Rows(Rows)?;
@@ -134,6 +134,6 @@ pub fn Coverage(
 }
 
 use super::super::Validate as CoreValidate;
-use super::super::{Implementation, Lifecycle, SurfaceDescriptor, SurfaceKind, Verification};
+use super::super::{Implementation, Lifecycle, SurfaceDescriptorRow, SurfaceKind, Verification};
 use super::Plan;
 

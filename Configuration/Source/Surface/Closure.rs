@@ -4,8 +4,9 @@
 //!
 //! - One primitive: `Surface<P: SurfacePattern>` (with `Bridge<P: CommunicationPattern>`
 //!   as its communication specialization) in `Surface::Runtime`.
-//! - One data row: `Surface::Descriptor::Struct` (a.k.a. `SurfaceDescriptor` /
-//!   `SurfaceUnit`). A capability gap is not a second table: it is one descriptor
+//! - One data row: `Surface::Descriptor::Struct` (`SurfaceDescriptorRow` /
+//!   `SurfaceUnit`; the canonical `SurfaceDescriptor` is its Notice wrapper). A
+//!   capability gap is not a second table: it is one descriptor
 //!   row whose Verified Contract Unit state is not yet `Verified`, or whose
 //!   implementation is `Missing`, `Stub` or `FallbackOnly`. Explicitly disabled
 //!   rows (`Implementation::Disabled`) are owned decisions reported separately.

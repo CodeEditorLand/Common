@@ -19,7 +19,7 @@
 //!   owning Elements.
 
 /// Describe: the descriptor row of one surface.
-pub fn Describe<P: SurfacePattern>(Surface: &Runtime::Surface<P>) -> &SurfaceDescriptor {
+pub fn Describe<P: SurfacePattern>(Surface: &Runtime::Surface<P>) -> &SurfaceDescriptorRow {
 	Surface.Describe()
 }
 
@@ -101,11 +101,11 @@ pub fn Verify<P: SurfacePattern>(Surface: &Runtime::Surface<P>) -> Result<(), St
 }
 
 /// Project: the descriptor row of one surface as typed projection data.
-pub fn Project<P: SurfacePattern>(Surface: &Runtime::Surface<P>) -> SurfaceDescriptor {
+pub fn Project<P: SurfacePattern>(Surface: &Runtime::Surface<P>) -> SurfaceDescriptorRow {
 	Surface.Project()
 }
 
 use super::super::Pattern::SurfacePattern;
-use super::super::{Implementation, Lifecycle, Runtime, SurfaceDescriptor};
+use super::super::{Implementation, Lifecycle, Runtime, SurfaceDescriptorRow};
 use super::{Conform, Plan};
 

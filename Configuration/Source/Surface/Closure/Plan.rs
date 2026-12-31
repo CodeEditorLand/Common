@@ -131,18 +131,18 @@ pub struct Gap {
 }
 
 /// Whether a row is an explicit owned disable decision, never a gap.
-pub fn Is_Disabled(Row: &SurfaceDescriptor) -> bool {
+pub fn Is_Disabled(Row: &SurfaceDescriptorRow) -> bool {
 	Row.Implementation == Implementation::Enum::Disabled
 }
 
 /// Whether a row is an open capability gap (closed rows and explicit disables are not gaps).
-pub fn Is_Gap(Row: &SurfaceDescriptor) -> bool {
+pub fn Is_Gap(Row: &SurfaceDescriptorRow) -> bool {
 	Classify(Row).is_some()
 }
 
 /// Derives the gap kind from the row's verified-contract state; `None` when the
 /// row is closed (`Verified`) or explicitly disabled.
-pub fn Classify(Row: &SurfaceDescriptor) -> Option<GapKind> {
+pub fn Classify(Row: &SurfaceDescriptorRow) -> Option<GapKind> {
 	if Is_Disabled(Row) {
 		return None;
 	}
@@ -175,7 +175,7 @@ pub fn Classify(Row: &SurfaceDescriptor) -> Option<GapKind> {
 }
 
 /// Derives the ordered closure steps for one row from its state fields.
-pub fn Steps(Row: &SurfaceDescriptor) -> Vec<Step> {
+pub fn Steps(Row: &SurfaceDescriptorRow) -> Vec<Step> {
 	let mut Out: Vec<Step> = Vec::new();
 
 	if Row.State < Lifecycle::Enum::Described {
@@ -205,7 +205,7 @@ pub fn Steps(Row: &SurfaceDescriptor) -> Vec<Step> {
 }
 
 /// The open gap of one row, or `None` when the row is closed or explicitly disabled.
-pub fn Of(Row: &SurfaceDescriptor) -> Option<Gap> {
+pub fn Of(Row: &SurfaceDescriptorRow) -> Option<Gap> {
 	let Kind = Classify(Row)?;
 
 	let Plan = Steps(Row);
@@ -214,9 +214,9 @@ pub fn Of(Row: &SurfaceDescriptor) -> Option<Gap> {
 }
 
 /// Every open gap in row order.
-pub fn Collect(Rows: &[SurfaceDescriptor]) -> Vec<Gap> {
+pub fn Collect(Rows: &[SurfaceDescriptorRow]) -> Vec<Gap> {
 	Rows.iter().filter_map(Of).collect()
 }
 
-use super::super::{Implementation, Lifecycle, SurfaceDescriptor, Verification};
+use super::super::{Implementation, Lifecycle, SurfaceDescriptorRow, Verification};
 

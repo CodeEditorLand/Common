@@ -14,13 +14,16 @@
 //!   `Specialization<S>`, `Node<S>`, `Cell<S>`, `Hole<S>` are compatibility
 //!   aliases only. `Fact<S>`/`Row<S>` alias `S::Row`; `Catalog<S>`/`Knowledge<S>`
 //!   collect all known instances of one schema.
-//! - Every concrete type is an alias/instance: `SurfaceDescriptor =
-//!   Instance<SurfaceSchema>` (module alias; root `Common::Surface::SurfaceDescriptor`
-//!   stays the `Descriptor::Struct` row), `TypeShape = Instance<TypeShapeSchema>`,
-//!   `Gap = Instance<GapSchema>`, `Handler = Instance<HandlerSchema>`, `Effect =
-//!   Instance<EffectSchema<Action, Result>>`, `Provider`, `State`,
-//!   `ObjectHandle`, `Command`, `WebviewMessage`, `ExternalProtocol`,
-//!   `Derivation`, `Local`; `Edge<R: RelationRole>` = `Graph::Edge<R>`.
+//! - Every concrete pattern type is the canonical Notice alias from
+//!   `crate::Notice`: `SurfaceDescriptor = Notice<SurfaceKind>`, `Gap`,
+//!   `Handler`, `Effect`, `Provider`, `State`, `ObjectHandle`, `Command`,
+//!   `WebviewMessage`, `ExternalProtocol`, `Derivation`, `Local`. Root
+//!   `Common::Surface::SurfaceDescriptor` is the same Notice alias while
+//!   `Descriptor::Struct` / `SurfaceDescriptorRow` remains the row body;
+//!   `TypeShapeRow` = `Schema::TypeShape::Struct` and `GapRow` =
+//!   `Closure::Plan::Gap`. The schema markers (`SurfaceSchema`, `GapSchema`, ...)
+//!   and `Instance<S>` remain for schema-level instances (`TypeShapeNode`,
+//!   `GapInstance`, ...); `Edge<R: RelationRole>` = `Graph::Edge<R>`.
 //! - `Contract` is the one generic operation trait: `Describe`, `Validate`,
 //!   `Transform`, `Verify`, `Measure`, `Project`; implemented for every
 //!   `Instance<S: Schema>`, `Graph::Node<S: Schema>` (compat), `Runtime::Surface<P>`
@@ -409,19 +412,19 @@ impl<S:Schema, B:BufferBacking<S>> Catalog<S, B> {
 	/// Describes the catalog shards and instances.
 	pub fn Describe(&self) -> String { format!("catalog {}: shards={} instances={}", S::Name, self.Shards.len(), self.Len()) }
 }
-/// Concrete specialization aliases for every typed surface pattern.
-pub type SurfaceDescriptor = Instance<SurfaceSchema>;
-pub type Gap = Instance<GapSchema>;
-pub type Handler = Instance<HandlerSchema>;
-pub type Effect<Action, Result> = Instance<EffectSchema<Action, Result>>;
-pub type Provider = Instance<ProviderSchema>;
-pub type State = Instance<StateSchema>;
-pub type ObjectHandle = Instance<HandleSchema>;
-pub type Command = Instance<CommandSchema>;
-pub type WebviewMessage = Instance<WebviewSchema>;
-pub type ExternalProtocol = Instance<ExternalSchema>;
-pub type Derivation = Instance<DerivationSchema>;
-pub type Local = Instance<LocalSchema>;
+/// Concrete pattern types: canonical Notice aliases from `Common::Notice`
+/// (`SurfaceDescriptor = Notice<SurfaceKind>`, etc.), not parallel
+/// `Instance<S>` aliases.
+pub use crate::Notice::{
+	Command, Derivation, Effect, ExternalProtocol, Gap, Handler, Local,
+	ObjectHandle, Provider, State, SurfaceDescriptor, WebviewMessage,
+};
+
+/// Canonical row aliases for the Notice bodies and schema instances.
+pub type SurfaceDescriptorRow = super::Descriptor::Struct;
+pub type TypeShapeRow = TypeShape::Struct;
+pub type GapRow = super::Closure::Plan::Gap;
+
 pub type SurfaceDescriptorNode = Instance<SurfaceSchema>;
 pub type SurfaceInstance = Instance<SurfaceSchema>;
 pub type GapInstance = Instance<GapSchema>;
@@ -495,21 +498,21 @@ where
 
 impl<P:super::Pattern::SurfacePattern> Contract for super::Runtime::Surface<P> {
 	type Row = super::Descriptor::Struct;
-	fn Describe(&self) -> String { format!("SurfaceDescriptor:{}", self.Descriptor.ID) }
-	fn Validate(&self) -> Result<(), String> { super::Validate::Descriptor(&self.Descriptor) }
-	fn Transform(&self) -> Result<String, String> { self.Validate()?; Ok(format!("SurfaceDescriptor:{}", self.Descriptor.ID)) }
+	fn Describe(&self) -> String { format!("SurfaceDescriptor:{}", self.Notice.Body.ID) }
+	fn Validate(&self) -> Result<(), String> { super::Validate::Descriptor(&self.Notice.Body) }
+	fn Transform(&self) -> Result<String, String> { self.Validate()?; Ok(format!("SurfaceDescriptor:{}", self.Notice.Body.ID)) }
 	fn Verify(&self) -> Result<(), String> { super::Runtime::Surface::<P>::Verify(self) }
 	fn Measure(&self) -> super::Graph::Evaluation {
 		let mut By_Kind = std::collections::BTreeMap::new();
-		By_Kind.insert(self.Descriptor.Kind.As_Str().to_string(), 1);
+		By_Kind.insert(self.Notice.Body.Kind.As_Str().to_string(), 1);
 		super::Graph::Evaluation { Nodes:1, Edges:0, By_Kind, By_Relation:std::collections::BTreeMap::new() }
 	}
-	fn Project(&self) -> Self::Row { self.Descriptor.clone() }
+	fn Project(&self) -> Self::Row { self.Notice.Project() }
 }
 
 impl<P:super::Pattern::CommunicationPattern> Contract for super::Runtime::Bridge<P> {
 	type Row = super::Descriptor::Struct;
-	fn Describe(&self) -> String { format!("SurfaceDescriptor:{}", self.Inner.Descriptor.ID) }
+	fn Describe(&self) -> String { format!("SurfaceDescriptor:{}", self.Inner.Notice.Body.ID) }
 	fn Validate(&self) -> Result<(), String> { self.Inner.Validate() }
 	fn Transform(&self) -> Result<String, String> { self.Inner.Transform() }
 	fn Verify(&self) -> Result<(), String> { self.Inner.Verify() }

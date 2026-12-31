@@ -201,8 +201,12 @@ impl Diagnostics {
 
 /// The one generic surface primitive for every pattern `P`.
 pub struct Surface<P:SurfacePattern> {
-	/// The descriptor row that names and classifies this surface.
+	/// Compatibility mirror of the descriptor row; operations read the canonical
+	/// `Notice<SurfaceKind>` body.
 	pub Descriptor:super::Descriptor::Struct,
+
+	/// Canonical `Notice<SurfaceKind>` wrapper carrying the descriptor body.
+	pub Notice:crate::Notice::SurfaceDescriptor,
 
 	/// Cancellation/disposal scope owned by this surface.
 	pub Scope:Hosted::Time::Scope,
@@ -228,39 +232,48 @@ pub struct Surface<P:SurfacePattern> {
 impl<P:SurfacePattern> Surface<P> {
 	/// Builds a surface over one validated descriptor row.
 	pub fn New(Descriptor:super::Descriptor::Struct) -> Self {
+		let Notice =
+			crate::Notice::SurfaceDescriptor::From_Body(
+				Descriptor.ID.clone(),
+				Descriptor.clone(),
+			);
+
 		Self {
-			Codec:Descriptor.Codec.clone(),
-			Router:format!("{}/{}", Descriptor.Kind.As_Str(), Descriptor.Shape),
-			OwnerGate:Descriptor.Owner.clone(),
-			EffectLedger:Descriptor.EffectPolicy.clone(),
-			Descriptor,
+			Codec:Notice.Body.Codec.clone(),
+			Router:format!("{}/{}", Notice.Body.Kind.As_Str(), Notice.Body.Shape),
+			OwnerGate:Notice.Body.Owner.clone(),
+			EffectLedger:Notice.Body.EffectPolicy.clone(),
+			Descriptor:Notice.Body.clone(),
+			Notice,
 			Scope:Hosted::Time::Scope::New(),
 			Diagnostics:Diagnostics::default(),
 			Marker:PhantomData,
 		}
 	}
 
-	/// Describe: the descriptor row of this surface.
-	pub fn Describe(&self) -> &super::Descriptor::Struct { &self.Descriptor }
+	/// Describe: the descriptor row of this surface through its Notice body.
+	pub fn Describe(&self) -> &super::Descriptor::Struct { &self.Notice.Body }
 
-	/// Validate: the descriptor row through the shared validator.
+	/// Validate: the descriptor row through the shared validator and Notice hook.
 	pub fn Validate(&self) -> Result<(), String> {
-		super::Validate::Descriptor(&self.Descriptor)
+		super::Validate::Descriptor(&self.Notice.Body)?;
+
+		self.Notice.Validate()
 	}
 
 	/// Route: the route identity of this surface.
 	pub fn Route(&self) -> Option<String> {
-		DescriptorRouter.Route(&self.Descriptor)
+		DescriptorRouter.Route(&self.Notice.Body)
 	}
 
 	/// Verify: the verified-contract consistency of this surface.
 	pub fn Verify(&self) -> Result<(), String> {
 		self.Validate()?;
 
-		if self.Descriptor.Verification == super::State::Verification::Enum::None {
+		if self.Notice.Body.Verification == super::State::Verification::Enum::None {
 			return Err(format!(
 				"surface `{}`: no verification evidence",
-				self.Descriptor.ID
+				self.Notice.Body.ID
 			));
 		}
 
@@ -268,7 +281,7 @@ impl<P:SurfacePattern> Surface<P> {
 	}
 
 	/// Project: the descriptor row as data for the typed projection.
-	pub fn Project(&self) -> super::Descriptor::Struct { self.Descriptor.clone() }
+	pub fn Project(&self) -> super::Descriptor::Struct { self.Notice.Project() }
 
 	/// Execute: admit the owner, record the effect and diagnostics, run the
 	/// handler under this surface's scope.
@@ -282,21 +295,21 @@ impl<P:SurfacePattern> Surface<P> {
 	{
 		self.Validate()?;
 
-		let Gate = FixedOwnerGate { Owner:self.Descriptor.Owner.clone() };
+		let Gate = FixedOwnerGate { Owner:self.Notice.Body.Owner.clone() };
 
-		Gate.Admit(&self.Descriptor.Owner)?;
+		Gate.Admit(&self.Notice.Body.Owner)?;
 
 		if self.Scope.Is_Cancelled() {
-			return Err(format!("surface `{}`: scope is cancelled", self.Descriptor.ID));
+			return Err(format!("surface `{}`: scope is cancelled", self.Notice.Body.ID));
 		}
 
 		let Ledger = MemoryEffectLedger::New(1024);
 
-		if self.Descriptor.EffectPolicy != "None" {
-			Ledger.Record(&self.Descriptor.ID)?;
+		if self.Notice.Body.EffectPolicy != "None" {
+			Ledger.Record(&self.Notice.Body.ID)?;
 		}
 
-		self.Diagnostics.Record(&format!("execute {}", self.Descriptor.ID));
+		self.Diagnostics.Record(&format!("execute {}", self.Notice.Body.ID));
 
 		Handler(self, Request)
 	}
@@ -322,6 +335,21 @@ impl<P:CommunicationPattern> Bridge<P> {
 
 	/// The shared surface primitive.
 	pub fn Surface(&self) -> &Surface<P> { &self.Inner }
+
+	/// The canonical Notice body carried by the shared surface primitive.
+	pub fn Notice(&self) -> &crate::Notice::SurfaceDescriptor { &self.Inner.Notice }
+
+	/// Describe through the shared surface primitive's Notice body.
+	pub fn Describe(&self) -> &super::Descriptor::Struct { self.Inner.Describe() }
+
+	/// Validate through the shared surface primitive.
+	pub fn Validate(&self) -> Result<(), String> { self.Inner.Validate() }
+
+	/// Verify through the shared surface primitive.
+	pub fn Verify(&self) -> Result<(), String> { self.Inner.Verify() }
+
+	/// Project through the shared surface primitive's Notice body.
+	pub fn Project(&self) -> super::Descriptor::Struct { self.Inner.Project() }
 
 	/// One request through the surface primitive.
 	pub fn Request<F>(

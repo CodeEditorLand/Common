@@ -1,7 +1,7 @@
 use super::{Conform, Describe, Graph, Operation, Plan, Project, Report};
-use super::super::{Pattern, Runtime, State, SurfaceDescriptor, SurfaceKind};
+use super::super::{Pattern, Runtime, State, SurfaceDescriptorRow, SurfaceKind};
 
-fn Gap_Row(Kind: SurfaceKind, Shape: &str, Member: &str, Owner: &str) -> SurfaceDescriptor {
+fn Gap_Row(Kind: SurfaceKind, Shape: &str, Member: &str, Owner: &str) -> SurfaceDescriptorRow {
 	Describe::Row::<Pattern::RequestResponse>(Describe::Seed::New(
 		Kind,
 		Shape,

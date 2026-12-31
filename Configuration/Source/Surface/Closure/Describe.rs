@@ -155,7 +155,7 @@ impl Seed {
 /// Returns the shared descriptor validation refusal when the row is invalid.
 pub fn Row<P: SurfacePattern>(
 	Seed: Seed,
-) -> Result<SurfaceDescriptor, String> {
+) -> Result<SurfaceDescriptorRow, String> {
 	let Pattern = P::Pattern;
 
 	let Local = Pattern == PatternEnum::LocalOnly || Pattern == PatternEnum::Derivation;
@@ -242,7 +242,7 @@ pub fn Row<P: SurfacePattern>(
 
 	let Key = Default_Type(&Seed.Key);
 
-	let Row = SurfaceDescriptor {
+	let Row = SurfaceDescriptorRow {
 		ID: Validate::Key(Seed.Kind, &Seed.Shape, &Seed.Member),
 		Kind: Seed.Kind,
 		Pattern,
@@ -295,5 +295,5 @@ fn Default_Type(Value: &str) -> String {
 
 use super::super::Pattern::Enum as PatternEnum;
 use super::super::Pattern::SurfacePattern;
-use super::super::{Implementation, Lifecycle, SurfaceDescriptor, Validate, Verification};
+use super::super::{Implementation, Lifecycle, SurfaceDescriptorRow, Validate, Verification};
 

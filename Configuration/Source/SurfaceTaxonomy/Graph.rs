@@ -123,11 +123,43 @@ pub use super::super::Surface::Graph::Node as GraphNode;
 /// primitive or store exists; distinct from the build-time Compositional owner
 /// (Substrate/Compositional).
 pub use super::super::Surface::Schema::{
-	AnySchema, Buffer, BufferBacking, Catalog, Composite, CompositeInstance, Composition,
-	CompositionDescriptor, CompositionInstance, CompositionRow, CompositionSchema,
-	CompositionView, Knowledge, KnowledgeDescriptor, KnowledgeInstance, KnowledgeSchema,
-	SchemaList, VecBacking,
+	AnySchema, Buffer, BufferBacking, Catalog, Knowledge, SchemaList, VecBacking,
 };
+
+/// Compatibility aliases over the current core Schema owners: Composition and
+/// Composite are the union Catalog view, and the instance/descriptor names are
+/// the one core Instance<S> primitive. No second primitive or store exists.
+pub type Composite<S:Schema, B:BufferBacking<S> = VecBacking> = Catalog<S, B>;
+
+/// Compatibility alias for the union Catalog view.
+pub type Composition<S:Schema, B:BufferBacking<S> = VecBacking> = Catalog<S, B>;
+
+/// Compatibility alias for one typed schema instance.
+pub type CompositeInstance<S:Schema> = Instance<S>;
+
+/// Compatibility alias for one typed schema instance.
+pub type CompositionInstance<S:Schema> = Instance<S>;
+
+/// Compatibility alias for one typed schema descriptor instance.
+pub type CompositionDescriptor<S:Schema> = Instance<S>;
+
+/// Compatibility alias for one typed schema instance.
+pub type KnowledgeInstance<S:Schema> = Instance<S>;
+
+/// Compatibility alias for one typed schema descriptor instance.
+pub type KnowledgeDescriptor<S:Schema> = Instance<S>;
+
+/// Compatibility module alias for the core knowledge row shape.
+pub use crate::Surface::Schema::KnowledgeRow as CompositionRow;
+
+/// Compatibility marker for the core knowledge/composition row schema.
+pub type CompositionSchema = crate::Notice::CompositionKind;
+
+/// Compatibility marker for the core knowledge/composition row schema.
+pub type KnowledgeSchema = crate::Notice::KnowledgeKind;
+
+/// Compatibility alias for the shared typed composition view.
+pub type CompositionView = crate::NoticeSupport::NoticeCompositionView;
 
 /// Canonical alias: one typed relation edge of schema R.
 pub type ContractEdge<R:super::super::Surface::Graph::Relation> = super::super::Surface::Graph::Edge<R>;

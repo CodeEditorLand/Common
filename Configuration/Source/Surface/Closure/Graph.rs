@@ -88,7 +88,7 @@ pub struct Struct {
 ///
 /// Returns the conformance refusal when any row is invalid, hand-defined,
 /// duplicated or lacks concrete anchors.
-pub fn Build(Rows: &[SurfaceDescriptor]) -> Result<Struct, String> {
+pub fn Build(Rows: &[SurfaceDescriptorRow]) -> Result<Struct, String> {
 	super::Conform::Rows(Rows)?;
 
 	let Surface = CoreGraph::Surface_Nodes(Rows);
@@ -534,6 +534,6 @@ use std::collections::BTreeSet;
 
 use super::super::Graph as CoreGraph;
 use super::super::Schema::GapSchema;
-use super::super::SurfaceDescriptor;
+use super::super::SurfaceDescriptorRow;
 pub use super::super::Graph::{Derives, Measures, Profiles, Versions};
 
