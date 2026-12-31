@@ -209,7 +209,6 @@ pub use crate::Notice::{
 	NoticeId,
 	NoticeKey,
 	NoticeKind,
-	NoticeLink,
 	NoticeMeasure,
 	NoticeOrigin,
 	NoticePattern,
@@ -285,4 +284,4 @@ pub use Facets::{Facet, FacetDescriptor, FacetKind, FacetRow, FacetsCollection, 
 /// Channel/NoticeChannelRoute/NoticeChannelDelivery service transport; closed
 /// domain enums and typed slots. Before adding a type ask slot/row/relation.
 pub use crate::Notice::{Edge as NoticeEdge, Link as NoticeLink};
-pub use crate::NoticeSupport::{NoticeChannelDelivery, NoticeChannelRoute};
+pub use crate::Notice::{NoticeChannelDelivery, NoticeChannelRoute};

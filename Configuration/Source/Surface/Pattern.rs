@@ -1,4 +1,7 @@
 //! # Surface::Pattern: the closed pattern set and the generic typed contract
+//!
+//! `Enum` is the one closed pattern enum. `NoticeSupport::NoticePatternKind`
+//! is a compatibility re-export of this enum (no second pattern taxonomy).
 
 /// The closed pattern set shared by every typed surface.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, serde::Serialize, serde::Deserialize)]

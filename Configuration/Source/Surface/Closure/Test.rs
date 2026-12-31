@@ -387,9 +387,9 @@ fn Graph_Builds_Gap_Nodes_And_Typed_Relation_Edges() {
 
 	assert_eq!(Closure.Gaps.len(), 1);
 
-	assert_eq!(Closure.Gaps[0].Row.Kind, Plan::GapKind::Unowned);
+	assert_eq!(Closure.Gaps[0].Body.Kind, Plan::GapKind::Unowned);
 
-	assert_eq!(Closure.Gaps[0].Row.Steps.len(), 5);
+	assert_eq!(Closure.Gaps[0].Body.Steps.len(), 5);
 
 	assert_eq!(Closure.Owns.len(), 3);
 
@@ -460,7 +460,7 @@ fn Graph_Refuses_Hand_Defined_Source_And_Missing_Edge_Source() {
 
 	let mut Without_Steps = Graph::Build(&[Empty]).expect("build closure graph");
 
-	Without_Steps.Gaps[0].Row.Steps.clear();
+	Without_Steps.Gaps[0].Body.Steps.clear();
 
 	assert!(Graph::Validate(&Without_Steps).is_err());
 }

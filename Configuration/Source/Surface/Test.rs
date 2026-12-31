@@ -121,7 +121,7 @@ fn Schema_Node_Contract_Validates_Describes_Projects_And_Rejects_Empty_Id() {
 
 	let Node = Node::<SurfaceSchema>::New(Row.ID.clone(), Row.clone());
 
-	assert_eq!(Node.Kind, super::Graph::NodeKind::Enum::SurfaceBoundary);
+	assert_eq!(Node.Kind_Of(), super::Graph::NodeKind::Enum::SurfaceBoundary);
 
 	assert!(Contract::Validate(&Node).is_ok());
 

@@ -100,7 +100,7 @@ pub mod NodeKind {
 /// Closed relation family.
 pub mod RelationKind {
 	/// One typed edge relation of the universal contract graph.
-	#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
+	#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, serde::Serialize, serde::Deserialize)]
 	pub enum Enum {
 		Owns,
 		Derives,
@@ -192,53 +192,89 @@ pub trait Relation:'static {
 	const Relation:RelationKind::Enum;
 }
 
-/// One typed node of the universal contract graph.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Node<K:Kind> {
-	/// Stable node identity.
-	pub ID:String,
-
-	/// The typed row of this node kind.
-	pub Row:K::Row,
-
-	/// The closed node kind.
-	pub Kind:NodeKind::Enum,
-
-	/// Marker for the typed kind parameter.
-	pub Marker:std::marker::PhantomData<fn() -> K>,
+/// Marker subject binding one graph node kind to its canonical Notice row.
+pub struct NodeKindSubject<K:Kind> {
+	Marker:std::marker::PhantomData<fn() -> K>,
 }
 
-impl<K:Kind> Node<K> {
-	/// Builds one typed node with its kind fixed by `K`.
-	pub fn New(ID:String, Row:K::Row) -> Self {
-		Self { ID, Row, Kind:K::Kind, Marker:std::marker::PhantomData }
+impl<K> Clone for NodeKindSubject<K> {
+	fn clone(&self) -> Self { Self { Marker:std::marker::PhantomData } }
+}
+
+impl<K> Copy for NodeKindSubject<K> {}
+
+impl<K> std::fmt::Debug for NodeKindSubject<K> {
+	fn fmt(&self, Formatter:&mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+		Formatter.write_str("NodeKindSubject")
 	}
 }
 
-/// One typed edge of the universal contract graph.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Edge<R:Relation> {
-	/// Source node identity.
-	pub From:String,
-
-	/// Destination node identity.
-	pub To:String,
-
-	/// The closed relation.
-	pub Relation:RelationKind::Enum,
-
-	/// Optional typed relation label (for example the codec, router or gate name).
-	pub Label:String,
-
-	/// Marker for the typed relation parameter.
-	pub Marker:std::marker::PhantomData<fn() -> R>,
+impl<K> PartialEq for NodeKindSubject<K> {
+	fn eq(&self, _Other:&Self) -> bool { true }
 }
 
-impl<R:Relation> Edge<R> {
+impl<K> Eq for NodeKindSubject<K> {}
+
+impl<K> Default for NodeKindSubject<K> {
+	fn default() -> Self { Self { Marker:std::marker::PhantomData } }
+}
+
+impl<K:Kind> crate::Notice::Kind for NodeKindSubject<K> {
+	type Body = K::Row;
+	type Status = crate::Notice::NoticeStatus::Enum;
+	type Authority = String;
+	type Rule = String;
+	type Origin = String;
+	type Measure = u32;
+	type Context = String;
+	type Link = String;
+	type Ability = String;
+	type View = String;
+	type Store = String;
+	type Layout = String;
+	type Wire = String;
+	type Shape = String;
+	type Channel = crate::Notice::Channel;
+	type Facets = crate::Notice::NoFacets;
+	const Name:&'static str = "GraphNode";
+}
+
+/// One typed node of the universal contract graph: a canonical Notice row.
+pub type Node<K:Kind> = crate::Notice::Notice<NodeKindSubject<K>>;
+
+impl<K:Kind> crate::Notice::Notice<NodeKindSubject<K>> {
+	/// Builds one typed node with its kind fixed by `K`.
+	pub fn New(ID:String, Row:K::Row) -> Self { Self::From_Body(ID, Row) }
+
+	/// The closed node kind of this node type.
+	pub fn Kind_Of(&self) -> NodeKind::Enum { K::Kind }
+}
+
+/// One typed edge of the universal contract graph: the canonical Notice Link row.
+pub type Edge<R:Relation> = crate::Notice::Link<R>;
+
+impl<R:Relation> crate::Notice::Notice<crate::Notice::RelationKind<R>> {
 	/// Builds one typed edge with its relation fixed by `R`.
 	pub fn New(From:String, To:String, Label:String) -> Self {
-		Self { From, To, Relation:R::Relation, Label, Marker:std::marker::PhantomData }
+		Self::From_Body(
+			format!("{From}->{To}"),
+			crate::Surface::Schema::RelationRow::Struct {
+				From,
+				To,
+				Relation:R::Relation,
+				Label,
+			},
+		)
 	}
+}
+
+impl<R:'static> std::ops::Deref for crate::Notice::Notice<crate::Notice::RelationKind<R>> {
+	type Target = crate::Surface::Schema::RelationRow::Struct;
+	fn deref(&self) -> &Self::Target { &self.Body }
+}
+
+impl<R:'static> std::ops::DerefMut for crate::Notice::Notice<crate::Notice::RelationKind<R>> {
+	fn deref_mut(&mut self) -> &mut Self::Target { &mut self.Body }
 }
 
 /// One typed contract/relation graph.
@@ -305,20 +341,20 @@ impl<K:Kind, R:Relation> Graph<K, R> {
 		let mut Seen:std::collections::BTreeSet<&str> = std::collections::BTreeSet::new();
 
 		for Node in &self.Nodes {
-			if Node.ID.trim().is_empty() {
+			if Node.NoticeId.trim().is_empty() {
 				return Err(String::from("contract-graph: node id must not be empty"));
 			}
 
-			if !Seen.insert(Node.ID.as_str()) {
-				return Err(format!("contract-graph: duplicate node `{}`", Node.ID));
+			if !Seen.insert(Node.NoticeId.as_str()) {
+				return Err(format!("contract-graph: duplicate node `{}`", Node.NoticeId));
 			}
 		}
 
 		for Edge in &self.Edges {
-			if !Seen.contains(Edge.From.as_str()) || !Seen.contains(Edge.To.as_str()) {
+			if !Seen.contains(Edge.Body.From.as_str()) || !Seen.contains(Edge.Body.To.as_str()) {
 				return Err(format!(
 					"contract-graph: edge `{}` -> `{}` has a missing endpoint",
-					Edge.From, Edge.To
+					Edge.Body.From, Edge.Body.To
 				));
 			}
 		}
@@ -347,11 +383,13 @@ impl<K:Kind, R:Relation> Graph<K, R> {
 		let mut By_Relation = std::collections::BTreeMap::new();
 
 		for Node in &self.Nodes {
-			*By_Kind.entry(Node.Kind.As_Str().to_string()).or_insert(0) += 1;
+			let _ = Node;
+			*By_Kind.entry(K::Kind.As_Str().to_string()).or_insert(0) += 1;
 		}
 
 		for Edge in &self.Edges {
-			*By_Relation.entry(Edge.Relation.As_Str().to_string()).or_insert(0) += 1;
+			let _ = Edge;
+			*By_Relation.entry(R::Relation.As_Str().to_string()).or_insert(0) += 1;
 		}
 
 		Evaluation { Nodes:self.Nodes.len(), Edges:self.Edges.len(), By_Kind, By_Relation }
@@ -512,10 +550,6 @@ impl Relation for Runs { const Relation:RelationKind::Enum = RelationKind::Enum:
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub struct Supports;
 impl Relation for Supports { const Relation:RelationKind::Enum = RelationKind::Enum::Supports; }
-/// Notice compatibility alias: NoticeEdge<R> is the Notice Edge alias (task-198).
-pub type NoticeEdge<R> = crate::Notice::Edge<R>;
-/// Notice compatibility alias: NoticeNode is the Notice surface descriptor alias.
-pub type NoticeNode = crate::Notice::SurfaceDescriptor;
 /// The canonical part-of relation marker (facets linked to their Notice by PartOf/Contains).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub struct PartOf;

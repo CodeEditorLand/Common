@@ -2,16 +2,17 @@
 //!
 //! ## Contract
 //! - `Notice<Subject: Kind, Body, Authority, Rule, Origin, Measure, Context, Link, Ability, View, Store, Layout, Wire, Shape>` is the one generic struct; `Kind` carries the associated Body/Authority/Rule/Origin/Measure/Context/Link/Ability/View/Store/Layout/Wire/Shape types and `Name`.
-//! - Every concrete type is an alias: SurfaceDescriptor = Notice<SurfaceKind>, TypeShape = Notice<TypeShapeKind>, Gap = Notice<GapKind>, Handler = Notice<HandlerKind>, Effect<Action,Result> = Notice<EffectKind<Action,Result>>, Provider, State, ObjectHandle, Command, WebviewMessage, ExternalProtocol, Derivation, Local, Process, Composition, Knowledge, Buffer, Catalog, Graph, Link<R> = Notice<RelationKind<R>>, Edge<R> = Link<R>.
+//! - Every concrete type is an alias: `Row<Subject: Kind> = Notice<Subject>` is the canonical generic row, SurfaceDescriptor = Notice<SurfaceKind>, TypeShape = Notice<TypeShapeKind>, Gap = Notice<GapKind>, Handler = Notice<HandlerKind>, Effect<Action,Result> = Notice<EffectKind<Action,Result>>, Provider, State, ObjectHandle, Command, WebviewMessage, ExternalProtocol, Derivation, Local, Process, Composition, Knowledge, Buffer, Catalog, Graph, Link<R> = Notice<RelationKind<R>>, Edge<R> = Link<R>, Facet = Notice<FacetKind>.
 //! - `Describe`, `Validate`, `Transform`, `Verify`, `Measure`, `Project` are the generic operations; no parallel primitive exists.
-//! - Supporting marker types: NoticeId, NoticeKey, NoticeKind, NoticePattern, NoticeState, NoticePolicy, NoticeAuthority, NoticeOrigin, NoticeMeasure, NoticeContext, NoticeLink, NoticeAbility, NoticeView, NoticeStore, NoticeLayout, NoticeWire, NoticeShape, NoticeSubject, NoticeBody, NoticeRow.
+//! - Supporting marker types: NoticeId, NoticeKey, NoticeKind, NoticePattern, NoticeState, NoticePolicy (compatibility alias for the Rule slot), NoticeAuthority, NoticeOrigin, NoticeMeasure, NoticeContext, NoticeLink, NoticeAbility, NoticeView, NoticeStore, NoticeLayout, NoticeWire, NoticeShape, NoticeSubject, NoticeBody, NoticeRow.
+//! - Canonical typed slot row aliases: Rule=RuleFields, Origin=OriginFields, Measure=MeasureFields, Context=ContextFields, Ability=AbilityFields, View=ViewFields, Store=StoreFields, Layout=LayoutFields, Shape=ShapeFields; the Wire slot row is WireFields (the `Wire = String` channel wire label remains a compatibility alias); NoticeOrigin/NoticeMeasure/NoticeContext/NoticeLink/NoticeAbility/NoticeView/NoticeStore/NoticeLayout/NoticeWire/NoticeShape are aliases of those typed rows; Link<R> stays the generic relation join and Facets stays the typed facet collection.
 //! ## Limits
 //! - Core primitive only; consumer/projection/validator migration is task-182; old Common::Surface names remain compatibility aliases until migrated.
 
 /// Notice status taxonomy.
 pub mod NoticeStatus {
 	/// Status of one notice.
-	#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
+	#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, serde::Serialize, serde::Deserialize)]
 	pub enum Enum { Declared, Described, Owned, Implemented, Reachable, Verified, Disabled, Missing, Stub, FallbackOnly }
 	impl Default for Enum { fn default() -> Self { Enum::Declared } }
 	impl Enum {
@@ -21,6 +22,8 @@ pub mod NoticeStatus {
 		pub const fn As_Str(self) -> &'static str { match self { Enum::Declared => "Declared", Enum::Described => "Described", Enum::Owned => "Owned", Enum::Implemented => "Implemented", Enum::Reachable => "Reachable", Enum::Verified => "Verified", Enum::Disabled => "Disabled", Enum::Missing => "Missing", Enum::Stub => "Stub", Enum::FallbackOnly => "FallbackOnly" } }
 		/// Parses the canonical status label.
 		pub fn From_Str(Text:&str) -> Option<Self> { Self::ALL.iter().copied().find(|Each| Each.As_Str() == Text) }
+		/// Portable lifecycle status score (0..=100); Disabled/Missing score 0, Stub 25, FallbackOnly 60.
+		pub const fn Score(self) -> u8 { match self { Enum::Declared => 10, Enum::Described => 20, Enum::Owned => 35, Enum::Implemented => 55, Enum::Reachable => 75, Enum::Verified => 100, Enum::Disabled => 0, Enum::Missing => 0, Enum::Stub => 25, Enum::FallbackOnly => 60 } }
 	}
 }
 /// Stable notice identity.
@@ -33,41 +36,59 @@ pub type NoticeKind = String;
 pub type NoticePattern = String;
 /// Notice state label.
 pub type NoticeState = String;
-/// Notice policy label/row.
+/// Notice policy row (compatibility alias; the canonical Rule slot row is `RuleFields`).
 pub type NoticePolicy = crate::Surface::Schema::Policy::Struct;
 /// Notice authority label.
 pub type NoticeAuthority = String;
-/// Notice origin/provenance label/row.
-pub type NoticeOrigin = crate::Surface::Schema::Provenance::Struct;
-/// Notice measure label.
-pub type NoticeMeasure = String;
-/// Notice context label.
-pub type NoticeContext = String;
-/// Notice link/relation label.
-pub type NoticeLink = String;
-/// Notice ability/capability label.
-pub type NoticeAbility = String;
-/// Notice view label.
-pub type NoticeView = String;
-/// Notice store label.
-pub type NoticeStore = String;
-/// Notice layout label.
-pub type NoticeLayout = String;
-/// Notice wire/codec label.
-pub type NoticeWire = String;
-/// Notice shape label.
-pub type NoticeShape = String;
+/// Canonical typed Rule slot row.
+pub type Rule = RuleFields;
+/// Canonical typed Origin slot row.
+pub type Origin = OriginFields;
+/// Canonical typed Measure slot row.
+pub type Measure = MeasureFields;
+/// Canonical typed Context slot row.
+pub type Context = ContextFields;
+/// Canonical typed Ability slot row.
+pub type Ability = AbilityFields;
+/// Canonical typed View slot row.
+pub type View = ViewFields;
+/// Canonical typed Store slot row.
+pub type Store = StoreFields;
+/// Canonical typed Layout slot row.
+pub type Layout = LayoutFields;
+/// Canonical typed Shape slot row.
+pub type Shape = ShapeFields;
+/// Notice origin/provenance row (canonical `OriginFields`).
+pub type NoticeOrigin = OriginFields;
+/// Notice measure row (canonical `MeasureFields`).
+pub type NoticeMeasure = MeasureFields;
+/// Notice context row (canonical `ContextFields`).
+pub type NoticeContext = ContextFields;
+/// Notice link/relation row (canonical `LinkFields`).
+pub type NoticeLink = LinkFields;
+/// Notice ability/capability row (canonical `AbilityFields`).
+pub type NoticeAbility = AbilityFields;
+/// Notice view row (canonical `ViewFields`).
+pub type NoticeView = ViewFields;
+/// Notice store row (canonical `StoreFields`).
+pub type NoticeStore = StoreFields;
+/// Notice layout row (canonical `LayoutFields`).
+pub type NoticeLayout = LayoutFields;
+/// Notice wire/codec row (canonical `WireFields`; `Wire = String` stays the channel wire label compatibility alias).
+pub type NoticeWire = WireFields;
+/// Notice shape row (canonical `ShapeFields`).
+pub type NoticeShape = ShapeFields;
 /// Notice subject kind parameter.
 pub trait NoticeSubject {}
-/// Notice body row alias.
+/// Compatibility alias: descriptor-shaped Notice body row (`Surface::Descriptor::Struct`); use `Row<Subject>` for a typed Notice row.
 pub type NoticeBody = crate::Surface::Descriptor::Struct;
-/// Notice row alias (same as NoticeBody).
+/// Compatibility alias: descriptor-shaped Notice row (same as NoticeBody); use `Row<Subject>` for a typed Notice row.
 pub type NoticeRow = crate::Surface::Descriptor::Struct;
 /// Notice channel subject kind: `Notice<ChannelSubject>` is one typed channel notice.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub struct ChannelSubject;
 impl Kind for ChannelSubject {
-	type Body = Channel; type Status = NoticeStatus::Enum; type Authority = String; type Rule = NoticePolicy; type Origin = NoticeOrigin; type Measure = u32; type Context = String; type Link = String; type Ability = String; type View = String; type Store = String; type Layout = String; type Wire = String; type Shape = String; type Channel = Channel;
+	type Body = Channel; type Status = NoticeStatus::Enum; type Authority = String; type Rule = RuleFields; type Origin = OriginFields; type Measure = MeasureFields; type Context = ContextFields; type Link = LinkFields; type Ability = AbilityFields; type View = ViewFields; type Store = StoreFields; type Layout = LayoutFields; type Wire = WireFields; type Shape = ShapeFields; type Channel = Channel;
 	type Facets = NoFacets;
 	const Name:&'static str = "Channel";
 }
@@ -165,68 +186,192 @@ pub struct Channel {
 /// Notice channel type alias (the Channel generic/field type).
 pub type NoticeChannel = Channel;
 
-/// Facet row type for Identity/Metadata/Lifecycle/Observation/Security/Version/Presentation/TestEvidence/Delivery/Process facets.
-pub mod FacetRow {
-	/// One typed facet row.
-	#[derive(Debug, Clone, PartialEq, Eq, Default, serde::Serialize, serde::Deserialize)]
-	pub struct Struct { pub ID:String, pub Name:String, pub Value:String, pub Provenance:String }
+/// Closed Notice facet catalog.
+pub mod NoticeFacet {
+	/// One Notice facet.
+	#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, serde::Serialize, serde::Deserialize)]
+	pub enum Enum {
+		Identity,
+		Facets,
+		Metadata,
+		Lifecycle,
+		Observation,
+		Security,
+		Version,
+		Presentation,
+		TestEvidence,
+		Delivery,
+		Process,
+		Composition,
+		Knowledge,
+		Buffer,
+		Compatibility,
+		Performance,
+		Localization,
+		Environment,
+		Session,
+		Audit,
+		Feature,
+		Conflict,
+		Diagnostics,
+		Extension,
+		IdentityAccess,
+	}
+	impl Enum {
+		/// Every facet in stable order.
+		pub const ALL:&[Enum] = &[
+			Enum::Identity,
+			Enum::Facets,
+			Enum::Metadata,
+			Enum::Lifecycle,
+			Enum::Observation,
+			Enum::Security,
+			Enum::Version,
+			Enum::Presentation,
+			Enum::TestEvidence,
+			Enum::Delivery,
+			Enum::Process,
+			Enum::Composition,
+			Enum::Knowledge,
+			Enum::Buffer,
+			Enum::Compatibility,
+			Enum::Performance,
+			Enum::Localization,
+			Enum::Environment,
+			Enum::Session,
+			Enum::Audit,
+			Enum::Feature,
+			Enum::Conflict,
+			Enum::Diagnostics,
+			Enum::Extension,
+			Enum::IdentityAccess,
+		];
+		/// Canonical facet label.
+		pub const fn As_Str(self) -> &'static str {
+			match self {
+				Enum::Identity => "Identity",
+				Enum::Facets => "Facets",
+				Enum::Metadata => "Metadata",
+				Enum::Lifecycle => "Lifecycle",
+				Enum::Observation => "Observation",
+				Enum::Security => "Security",
+				Enum::Version => "Version",
+				Enum::Presentation => "Presentation",
+				Enum::TestEvidence => "TestEvidence",
+				Enum::Delivery => "Delivery",
+				Enum::Process => "Process",
+				Enum::Composition => "Composition",
+				Enum::Knowledge => "Knowledge",
+				Enum::Buffer => "Buffer",
+				Enum::Compatibility => "Compatibility",
+				Enum::Performance => "Performance",
+				Enum::Localization => "Localization",
+				Enum::Environment => "Environment",
+				Enum::Session => "Session",
+				Enum::Audit => "Audit",
+				Enum::Feature => "Feature",
+				Enum::Conflict => "Conflict",
+				Enum::Diagnostics => "Diagnostics",
+				Enum::Extension => "Extension",
+				Enum::IdentityAccess => "IdentityAccess",
+			}
+		}
+		/// Parses the canonical facet label.
+		pub fn From_Str(Text:&str) -> Option<Self> {
+			Self::ALL.iter().copied().find(|Each| Each.As_Str() == Text)
+		}
+		/// The universal relation linking a subject Notice to this facet.
+		pub const fn Relation(self) -> crate::Surface::Graph::RelationKind::Enum {
+			crate::Surface::Graph::RelationKind::Enum::Contains
+		}
+		/// The inverse PartOf relation linking this facet to its subject Notice.
+		pub const fn Inverse_Relation(self) -> crate::Surface::Graph::RelationKind::Enum {
+			crate::Surface::Graph::RelationKind::Enum::PartOf
+		}
+		/// The canonical field names of this facet.
+		pub const fn Fields(self) -> &'static [&'static str] {
+			match self {
+				Enum::Identity => &["Identity", "Id", "Key", "Ref", "Alias", "Hash", "Version", "Tags"],
+				Enum::Facets => &["Facets", "Facet", "Kind", "Subject", "Value"],
+				Enum::Metadata => &["Metadata", "TypeSignature", "Shape", "Member", "Family"],
+				Enum::Lifecycle => &["Lifecycle", "State", "Implementation", "Verification"],
+				Enum::Observation => &["Observation", "Tests", "Probe", "Measurement"],
+				Enum::Security => &["Security", "Guard", "OwnerGate", "Authority"],
+				Enum::Version => &["Version", "Provenance", "Upstream", "Digest", "Certificate"],
+				Enum::Presentation => &["Presentation", "Capability", "Tier", "Label", "Display"],
+				Enum::TestEvidence => &["TestEvidence", "Tests", "Certificate", "Verification"],
+				Enum::Delivery => &["Delivery", "SessionScope", "Direction", "ReplyPolicy", "Wire"],
+				Enum::Process => &["Process", "Owner", "Host", "Platform", "Profile"],
+				Enum::Composition => &["Composition", "Members", "Schemas", "Shard", "Union", "Join", "Merge", "Product", "Sum", "Tuple", "Record", "HList", "Contains", "PartOf", "Graph"],
+				Enum::Knowledge => &["Knowledge", "Schema", "Version", "Profile", "Shard", "Provenance", "Measurement", "Instances", "Coverage", "Index", "Catalog", "Buffer", "Graph"],
+				Enum::Buffer => &["Buffer", "Backing", "Layout", "Policy", "Codec", "Version", "Measurement", "Cursor", "Capability", "Capacity", "Window", "Ring", "Slice", "Stream", "Shard"],
+				Enum::Compatibility => &["Compatibility", "VersionRange", "Overlay", "Diff", "Migration", "Deprecation", "Rename", "Alias", "Fallback", "Decision"],
+				Enum::Performance => &["Performance", "Latency", "Throughput", "Cost", "Budget", "Size", "Complexity", "Weight", "Risk", "SupportScore", "Coverage", "Capacity", "Memory", "CPU", "Concurrency"],
+				Enum::Localization => &["Localization", "Locale", "Language", "Timezone", "NLS", "MessageCatalog", "Translations", "Direction"],
+				Enum::Environment => &["Environment", "Platform", "Architecture", "Target", "Variant", "Profile", "Flavor", "Host", "OS", "Toolchain", "Configuration", "Secrets"],
+				Enum::Session => &["Session", "Scope", "Correlation", "Trace", "Causation", "Sequence", "Lease", "Generation", "Fence", "Cancellation", "Deadline"],
+				Enum::Audit => &["Audit", "History", "Lineage", "Parent", "DerivedFrom", "Commit", "Timestamp", "Actor", "Action", "Result", "Evidence", "Signature"],
+				Enum::Feature => &["Feature", "Capability", "Flag", "Tier", "Profile", "Variant", "Strategy", "Implementation", "Availability", "Gate"],
+				Enum::Conflict => &["Conflict", "Resolution", "Collision", "Override", "Merge", "Precedence", "Winner", "Loser", "Refusal", "Fallback"],
+				Enum::Diagnostics => &["Diagnostics", "ErrorTaxonomy", "DiagnosticCode", "MessageCatalog", "Refusal", "BoundaryError", "Limit", "Violation", "Warning", "Error", "Recovery"],
+				Enum::Extension => &["Extension", "ExtensionManifest", "ExtensionCompatibility", "Proposal", "Grant", "Trust", "Signature", "VSIX", "Engine", "Dependency"],
+				Enum::IdentityAccess => &["IdentityAccess", "Identity", "Id", "Key", "Ref", "Alias", "Hash", "Version", "Tags", "Principal", "Tenant", "Workspace", "Session"],
+			}
+		}
+	}
+	impl Default for Enum {
+		fn default() -> Self { Enum::Identity }
+	}
 }
+/// Facet row type for the closed Notice facet families (Identity/Metadata/Lifecycle/Observation/Security/Version/Presentation/TestEvidence/Delivery/Process/...).
+pub mod FacetRow {
+	/// One typed facet row carried by the canonical `Facet = Notice<FacetKind>`.
+	#[derive(Debug, Clone, PartialEq, Eq, Default, serde::Serialize, serde::Deserialize)]
+	pub struct Struct {
+		/// Stable facet identity (Subject/Facet).
+		pub ID:String,
+		/// Closed facet family.
+		pub Facet:NoticeFacet::Enum,
+		/// Subject Notice identity.
+		pub Subject:String,
+		/// Canonical facet name label.
+		pub Name:String,
+		/// Facet value (typed text from the canonical row).
+		pub Value:String,
+		/// Upstream/derived source.
+		pub Source:String,
+		/// Provenance label.
+		pub Provenance:String,
+		/// Portable weight.
+		pub Weight:u32,
+	}
+}
+
 /// No facets default (fields can be added through Facets without exploding Notice generics).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default, serde::Serialize, serde::Deserialize)]
 pub struct NoFacets;
-/// Facet collection carried by Notice: Identity/Metadata/Lifecycle/Observation/Security/Version/Presentation/TestEvidence/Delivery/Process facets (linked by Contains/PartOf).
+/// Typed facet collection carried by Notice: closed facet family -> canonical `Facet` row (linked by Contains/PartOf).
 #[derive(Debug, Clone, PartialEq, Eq, Default, serde::Serialize, serde::Deserialize)]
 pub struct Facets {
-	/// Identity facet.
-	pub Identity:String,
-	/// Facets facet.
-	pub Facets:String,
-	/// Metadata facet.
-	pub Metadata:String,
-	/// Lifecycle facet.
-	pub Lifecycle:String,
-	/// Observation facet.
-	pub Observation:String,
-	/// Security facet.
-	pub Security:String,
-	/// Version facet.
-	pub Version:String,
-	/// Presentation facet.
-	pub Presentation:String,
-	/// Test-evidence facet.
-	pub Test_Evidence:String,
-	/// Delivery facet.
-	pub Delivery:String,
-	/// Process facet.
-	pub Process:String,
-	/// Composition facet.
-	pub Composition:String,
-	/// Knowledge facet.
-	pub Knowledge:String,
-	/// Buffer facet.
-	pub Buffer:String,
-	/// Compatibility facet.
-	pub Compatibility:String,
-	/// Performance facet.
-	pub Performance:String,
-	/// Localization facet.
-	pub Localization:String,
-	/// Environment facet.
-	pub Environment:String,
-	/// Session facet.
-	pub Session:String,
-	/// Audit facet.
-	pub Audit:String,
-	/// Feature facet.
-	pub Feature:String,
-	/// Conflict facet.
-	pub Conflict:String,
-	/// Diagnostics facet.
-	pub Diagnostics:String,
-	/// Extension facet.
-	pub Extension:String,
-	/// Identity-access facet.
-	pub Identity_Access:String,
+	/// Facet rows keyed by the closed facet family.
+	pub Rows:BBTreeMap<NoticeFacet::Enum, Facet>,
+}
+impl Facets {
+	/// Builds an empty typed facet collection.
+	pub fn New() -> Self { Self::default() }
+	/// Inserts or replaces one canonical facet row keyed by its closed facet family.
+	pub fn Insert(&mut self, Row:Facet) { let _ = self.Rows.insert(Row.Body.Facet, Row); }
+	/// Returns the facet row for one closed facet family.
+	pub fn Get(&self, Kind:NoticeFacet::Enum) -> Option<&Facet> { self.Rows.get(&Kind) }
+	/// Number of facet rows.
+	pub fn Len(&self) -> usize { self.Rows.len() }
+	/// Whether the collection carries no facet rows.
+	pub fn Is_Empty(&self) -> bool { self.Rows.is_empty() }
+	/// Validates every canonical facet row through the Notice validation hook.
+	pub fn Validate(&self) -> Result<(), String> {
+		for Row in self.Rows.values() { Row.Validate()?; }
+		Ok(())
+	}
 }
 /// Richer typed field rows for Rule/Origin/Measure/Context/Link/Ability/View/Store/Layout/Wire/Shape.
 #[derive(Debug, Clone, PartialEq, Eq, Default, serde::Serialize, serde::Deserialize)] pub struct RuleFields { pub Policy:String, pub Guard:String, pub Effect:String, pub Reply:String, pub Tier:String, pub Capability:String }
@@ -243,7 +388,7 @@ impl Eq for MeasureFields {}
 #[derive(Debug, Clone, PartialEq, Eq, Default, serde::Serialize, serde::Deserialize)] pub struct ShapeFields { pub Name:String, pub Kind:String, pub Signature:String, pub Pattern:String }
 /// Facet Notice aliases (Identity/Metadata/Lifecycle/Observation/Security/Version/Presentation/TestEvidence/Delivery/Process).
 macro_rules! Notice_Kind {
-	($Name:ident, $Label:expr, $Body:ty) => {
+	($Name:ident, $Label:expr, $Body:ty $(, $Validate:path)?) => {
 		/// Notice kind marker.
 		#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 		pub struct $Name;
@@ -265,60 +410,39 @@ macro_rules! Notice_Kind {
 			type Channel = Channel;
 			type Facets = NoFacets;
 			const Name:&'static str = $Label;
+			$(fn Validate(Body:&Self::Body) -> Result<(), String> { $Validate(Body) })?
 		}
 	};
 }
-Notice_Kind!(IdentityFacetKind, "IdentityFacet", FacetRow::Struct);
-Notice_Kind!(FacetsFacetKind, "FacetsFacet", FacetRow::Struct);
-Notice_Kind!(MetadataFacetKind, "MetadataFacet", FacetRow::Struct);
-Notice_Kind!(LifecycleFacetKind, "LifecycleFacet", FacetRow::Struct);
-Notice_Kind!(ObservationFacetKind, "ObservationFacet", FacetRow::Struct);
-Notice_Kind!(SecurityFacetKind, "SecurityFacet", FacetRow::Struct);
-Notice_Kind!(VersionFacetKind, "VersionFacet", FacetRow::Struct);
-Notice_Kind!(PresentationFacetKind, "PresentationFacet", FacetRow::Struct);
-Notice_Kind!(TestEvidenceFacetKind, "TestEvidenceFacet", FacetRow::Struct);
-Notice_Kind!(DeliveryFacetKind, "DeliveryFacet", FacetRow::Struct);
-Notice_Kind!(ProcessFacetKind, "ProcessFacet", FacetRow::Struct);
-pub type IdentityFacet = Notice<IdentityFacetKind>;
-pub type FacetsFacet = Notice<FacetsFacetKind>;
-pub type MetadataFacet = Notice<MetadataFacetKind>;
-pub type LifecycleFacet = Notice<LifecycleFacetKind>;
-pub type ObservationFacet = Notice<ObservationFacetKind>;
-pub type SecurityFacet = Notice<SecurityFacetKind>;
-pub type VersionFacet = Notice<VersionFacetKind>;
-pub type PresentationFacet = Notice<PresentationFacetKind>;
-pub type TestEvidenceFacet = Notice<TestEvidenceFacetKind>;
-pub type DeliveryFacet = Notice<DeliveryFacetKind>;
-pub type ProcessFacet = Notice<ProcessFacetKind>;
+/// Compatibility aliases: every facet alias is the single canonical `Facet = Notice<FacetKind>` row;
+/// the closed facet family lives in `Body.Facet: NoticeFacet::Enum`.
+pub type IdentityFacet = Facet;
+pub type FacetsFacet = Facet;
+pub type MetadataFacet = Facet;
+pub type LifecycleFacet = Facet;
+pub type ObservationFacet = Facet;
+pub type SecurityFacet = Facet;
+pub type VersionFacet = Facet;
+pub type PresentationFacet = Facet;
+pub type TestEvidenceFacet = Facet;
+pub type DeliveryFacet = Facet;
+pub type ProcessFacet = Facet;
+pub type CompositionFacet = Facet;
+pub type KnowledgeFacet = Facet;
+pub type BufferFacet = Facet;
+pub type CompatibilityFacet = Facet;
+pub type PerformanceFacet = Facet;
+pub type LocalizationFacet = Facet;
+pub type EnvironmentFacet = Facet;
+pub type SessionFacet = Facet;
+pub type AuditFacet = Facet;
+pub type FeatureFacet = Facet;
+pub type ConflictFacet = Facet;
+pub type DiagnosticsFacet = Facet;
+pub type ExtensionFacet = Facet;
+pub type IdentityAccessFacet = Facet;
+/// Canonical typed facet collection carried by Notice (same as `FacetCollection`).
 pub type NoticeFacets = Facets;
-Notice_Kind!(CompositionFacetKind, "CompositionFacet", FacetRow::Struct);
-Notice_Kind!(KnowledgeFacetKind, "KnowledgeFacet", FacetRow::Struct);
-Notice_Kind!(BufferFacetKind, "BufferFacet", FacetRow::Struct);
-Notice_Kind!(CompatibilityFacetKind, "CompatibilityFacet", FacetRow::Struct);
-Notice_Kind!(PerformanceFacetKind, "PerformanceFacet", FacetRow::Struct);
-Notice_Kind!(LocalizationFacetKind, "LocalizationFacet", FacetRow::Struct);
-Notice_Kind!(EnvironmentFacetKind, "EnvironmentFacet", FacetRow::Struct);
-Notice_Kind!(SessionFacetKind, "SessionFacet", FacetRow::Struct);
-Notice_Kind!(AuditFacetKind, "AuditFacet", FacetRow::Struct);
-Notice_Kind!(FeatureFacetKind, "FeatureFacet", FacetRow::Struct);
-Notice_Kind!(ConflictFacetKind, "ConflictFacet", FacetRow::Struct);
-Notice_Kind!(DiagnosticsFacetKind, "DiagnosticsFacet", FacetRow::Struct);
-Notice_Kind!(ExtensionFacetKind, "ExtensionFacet", FacetRow::Struct);
-Notice_Kind!(IdentityAccessFacetKind, "IdentityAccessFacet", FacetRow::Struct);
-pub type CompositionFacet = Notice<CompositionFacetKind>;
-pub type KnowledgeFacet = Notice<KnowledgeFacetKind>;
-pub type BufferFacet = Notice<BufferFacetKind>;
-pub type CompatibilityFacet = Notice<CompatibilityFacetKind>;
-pub type PerformanceFacet = Notice<PerformanceFacetKind>;
-pub type LocalizationFacet = Notice<LocalizationFacetKind>;
-pub type EnvironmentFacet = Notice<EnvironmentFacetKind>;
-pub type SessionFacet = Notice<SessionFacetKind>;
-pub type AuditFacet = Notice<AuditFacetKind>;
-pub type FeatureFacet = Notice<FeatureFacetKind>;
-pub type ConflictFacet = Notice<ConflictFacetKind>;
-pub type DiagnosticsFacet = Notice<DiagnosticsFacetKind>;
-pub type ExtensionFacet = Notice<ExtensionFacetKind>;
-pub type IdentityAccessFacet = Notice<IdentityAccessFacetKind>;
 /// Core PartOf relation re-export and facet link aliases (facets linked by Contains/PartOf).
 pub use crate::Surface::Graph::{Contains, PartOf};
 pub type ContainsLink = Link<Contains>;
@@ -390,7 +514,7 @@ pub struct Notice<Subject:Kind, Body = <Subject as Kind>::Body, Status = <Subjec
 impl<Subject:Kind, Body, Status, Authority, Rule, Origin, Measure, Context, Channel, Link, Ability, View, Store, Layout, Wire, Shape, Facets> Notice<Subject, Body, Status, Authority, Rule, Origin, Measure, Context, Channel, Link, Ability, View, Store, Layout, Wire, Shape, Facets> {
 	/// Builds one notice with explicit fields.
 	#[allow(clippy::too_many_arguments)]
-	pub fn New(NoticeId:String, Body:Body, Status:Status, Authority:Authority, Rule:Rule, Origin:Origin, Measure:Measure, Context:Context, Link:Link, Ability:Ability, View:View, Store:Store, Layout:Layout, Wire:Wire, Shape:Shape, Channel:Channel, Facets:Facets) -> Self {
+	pub fn From_Parts(NoticeId:String, Body:Body, Status:Status, Authority:Authority, Rule:Rule, Origin:Origin, Measure:Measure, Context:Context, Link:Link, Ability:Ability, View:View, Store:Store, Layout:Layout, Wire:Wire, Shape:Shape, Channel:Channel, Facets:Facets) -> Self {
 		Self { NoticeId, Body, Status, Authority, Rule, Origin, Measure, Context, Link, Ability, View, Store, Layout, Wire, Shape, Channel, Facets, Marker:std::marker::PhantomData }
 	}
 	/// Describe the notice.
@@ -430,7 +554,7 @@ where
 	pub fn Measure_Text(&self) -> String { format!("notice {}:{}", Subject::Name, self.NoticeId) }
 }
 
-Notice_Kind!(SurfaceKind, "SurfaceDescriptor", crate::Surface::Descriptor::Struct);
+Notice_Kind!(SurfaceKind, "SurfaceDescriptor", crate::Surface::Descriptor::Struct, crate::Surface::Validate::Descriptor);
 Notice_Kind!(TypeShapeKind, "TypeShape", crate::Surface::Schema::TypeShape::Struct);
 Notice_Kind!(GapKind, "Gap", crate::Surface::Closure::Plan::Gap);
 Notice_Kind!(HandlerKind, "Handler", crate::Surface::Descriptor::Struct);
@@ -454,7 +578,7 @@ Notice_Kind!(GraphKind, "Graph", crate::Surface::Descriptor::Struct);
 pub struct EffectKind<Action, Result> { Marker:std::marker::PhantomData<fn() -> (Action, Result)> }
 impl<Action, Result> Default for EffectKind<Action, Result> { fn default() -> Self { Self { Marker:std::marker::PhantomData } } }
 impl<Action:'static, Result:'static> Kind for EffectKind<Action, Result> {
-	type Body = crate::Surface::Schema::EffectRow::Struct; type Status = NoticeStatus::Enum; type Authority = String; type Rule = NoticePolicy; type Origin = NoticeOrigin; type Measure = u32; type Context = String; type Link = String; type Ability = String; type View = String; type Store = String; type Layout = String; type Wire = String; type Shape = String; type Channel = Channel;
+	type Body = crate::Surface::Schema::EffectRow::Struct; type Status = NoticeStatus::Enum; type Authority = String; type Rule = RuleFields; type Origin = OriginFields; type Measure = MeasureFields; type Context = ContextFields; type Link = LinkFields; type Ability = AbilityFields; type View = ViewFields; type Store = StoreFields; type Layout = LayoutFields; type Wire = WireFields; type Shape = ShapeFields; type Channel = Channel;
 	type Facets = NoFacets;
 	const Name:&'static str = "Effect";
 }
@@ -463,10 +587,13 @@ impl<Action:'static, Result:'static> Kind for EffectKind<Action, Result> {
 pub struct RelationKind<R> { Marker:std::marker::PhantomData<fn() -> R> }
 impl<R> Default for RelationKind<R> { fn default() -> Self { Self { Marker:std::marker::PhantomData } } }
 impl<R:'static> Kind for RelationKind<R> {
-	type Body = crate::Surface::Schema::RelationRow::Struct; type Status = NoticeStatus::Enum; type Authority = String; type Rule = NoticePolicy; type Origin = NoticeOrigin; type Measure = u32; type Context = String; type Link = String; type Ability = String; type View = String; type Store = String; type Layout = String; type Wire = String; type Shape = String; type Channel = Channel;
+	type Body = crate::Surface::Schema::RelationRow::Struct; type Status = NoticeStatus::Enum; type Authority = String; type Rule = RuleFields; type Origin = OriginFields; type Measure = MeasureFields; type Context = ContextFields; type Link = LinkFields; type Ability = AbilityFields; type View = ViewFields; type Store = StoreFields; type Layout = LayoutFields; type Wire = WireFields; type Shape = ShapeFields; type Channel = Channel;
 	type Facets = NoFacets;
 	const Name:&'static str = "Relation";
 }
+
+/// Canonical generic typed Notice row: `Row<Subject>` is the `Notice<Subject>` instance.
+pub type Row<Subject: Kind> = Notice<Subject>;
 
 /// Every concrete type is a Notice alias.
 pub type SurfaceDescriptor = Notice<SurfaceKind>;
@@ -506,3 +633,61 @@ mod Test {
 		assert!(Notice.Measure_Text().contains("notice SurfaceDescriptor:"));
 	}
 }
+/// Channel route service-transport struct (typed slots, not stringly bag).
+#[derive(Debug, Clone, PartialEq, Eq, Default, serde::Serialize, serde::Deserialize)]
+pub struct NoticeChannelRoute {
+	/// Route identity.
+	pub Route:Route,
+	/// Owning table.
+	pub Table:Table,
+	/// Dispatch identity.
+	pub Dispatch:Dispatch,
+	/// Direction label.
+	pub Direction:Direction,
+	/// Scope label.
+	pub Scope:Scope,
+	/// Subscriber filter.
+	pub Filter:Filter,
+	/// Subscriber identity.
+	pub Subscriber:Subscriber,
+}
+/// Channel delivery service-transport struct (typed slots, not stringly bag).
+#[derive(Debug, Clone, PartialEq, Eq, Default, serde::Serialize, serde::Deserialize)]
+pub struct NoticeChannelDelivery {
+	/// Delivery policy.
+	pub Policy:Policy,
+	/// Retention policy.
+	pub Retention:Retention,
+	/// Backpressure policy.
+	pub Backpressure:Backpressure,
+	/// Ack policy.
+	pub Ack:Ack,
+	/// Reply policy.
+	pub Reply:Reply,
+	/// Correlation identity.
+	pub Correlation:Correlation,
+	/// Sequence number.
+	pub Sequence:Sequence,
+	/// Wire/carrier label.
+	pub Wire:Wire,
+	/// Codec identity.
+	pub Codec:Codec,
+	/// Event label.
+	pub Event:Event,
+	/// Message label.
+	pub Message:Message,
+}
+impl Channel {
+	/// Projects the route service-transport part of this channel.
+	pub fn Route_Of(&self) -> NoticeChannelRoute { NoticeChannelRoute { Route:self.Route.clone(), Table:self.Table.clone(), Dispatch:self.Dispatch.clone(), Direction:self.Direction.clone(), Scope:self.Scope.clone(), Filter:self.Filter.clone(), Subscriber:self.Subscriber.clone() } }
+	/// Projects the delivery service-transport part of this channel.
+	pub fn Delivery_Of(&self) -> NoticeChannelDelivery { NoticeChannelDelivery { Policy:self.Policy.clone(), Retention:self.Retention.clone(), Backpressure:self.Backpressure.clone(), Ack:self.Ack.clone(), Reply:self.Reply.clone(), Correlation:self.Correlation.clone(), Sequence:self.Sequence, Wire:self.Wire.clone(), Codec:self.Codec.clone(), Event:self.Event.clone(), Message:self.Message.clone() } }
+}
+/// Typed Facet Notice row kind (one generic facet row).
+Notice_Kind!(FacetKind, "Facet", FacetRow::Struct);
+/// Typed Facet row alias: Facet = Notice<FacetKind>.
+pub type Facet = Notice<FacetKind>;
+/// Typed Facets collection alias.
+pub type FacetCollection = Facets;
+
+use bbtree::unsync::BBTreeMap;

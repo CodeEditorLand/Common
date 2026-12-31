@@ -1,15 +1,34 @@
 //! # Surface::Measurement: counts and weighted support score over SurfaceDescriptor rows
+//!
+//! ## Contract
+//!
+//! - The one typed measure row is the canonical `Notice::MeasureFields` row
+//!   (`Notice<Subject>.Measure` slot): `Count`, `Weight`, `Support_Score`,
+//!   `Coverage`, `Disabled`.
+//! - `Struct` is the compatibility aggregate view over descriptor rows: it
+//!   carries the canonical `MeasureFields` row in `Measure` and adds the
+//!   per-dimension breakdown maps, `Total`, `Missing_Or_Stub` and the
+//!   enabled/disabled weights. Scalar measure fields (`Count`, `Weight`,
+//!   `Support_Score`, `Disabled`, `Coverage`) resolve through `Deref` to
+//!   `Measure`.
+//! - `Count(Rows)` counts every descriptor row by dimension and computes the
+//!   weighted support score; `Disabled` weight is excluded and reported
+//!   separately from `Missing`/`Stub`.
 
 use std::collections::BTreeMap;
 
+pub use crate::Notice::MeasureFields;
+
 /// Aggregated counts and weighted support score over descriptor rows.
+///
+/// Compatibility view over the canonical `Notice::MeasureFields` measure row.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Struct {
-	/// Total typed member rows.
-	pub Total:usize,
+	/// Canonical typed measure row (`Count` mirrors `Total`).
+	pub Measure:MeasureFields,
 
-	/// Total weight.
-	pub Weight:u64,
+	/// Total typed member rows (mirrors `Measure.Count`).
+	pub Total:usize,
 
 	/// Counts by `SurfaceKind` label.
 	pub ByKind:BTreeMap<String, usize>,
@@ -38,14 +57,8 @@ pub struct Struct {
 	/// Counts by feature/area aggregate label.
 	pub ByFeature:BTreeMap<String, usize>,
 
-	/// Rows explicitly disabled by policy (reported separately from Missing/Stub).
-	pub Disabled:usize,
-
 	/// Rows whose implementation is Stub or Missing.
 	pub Missing_Or_Stub:usize,
-
-	/// Weighted support score (0..=100) over enabled rows; Disabled weight excluded.
-	pub Support_Score:f64,
 
 	/// Weight of enabled rows.
 	pub Enabled_Weight:u64,
@@ -54,12 +67,18 @@ pub struct Struct {
 	pub Disabled_Weight:u64,
 }
 
+impl std::ops::Deref for Struct {
+	type Target = MeasureFields;
+
+	fn deref(&self) -> &MeasureFields { &self.Measure }
+}
+
 impl Struct {
 	/// Counts every descriptor row by dimension and computes the weighted support score.
 	pub fn Count(Rows:&[super::Descriptor::Struct]) -> Self {
 		let mut Out = Self {
+			Measure:MeasureFields::default(),
 			Total:0,
-			Weight:0,
 			ByKind:BTreeMap::new(),
 			ByPattern:BTreeMap::new(),
 			ByFamily:BTreeMap::new(),
@@ -69,9 +88,7 @@ impl Struct {
 			ByVerification:BTreeMap::new(),
 			ByCapability:BTreeMap::new(),
 			ByFeature:BTreeMap::new(),
-			Disabled:0,
 			Missing_Or_Stub:0,
-			Support_Score:0.0,
 			Enabled_Weight:0,
 			Disabled_Weight:0,
 		};
@@ -81,7 +98,9 @@ impl Struct {
 		for Row in Rows {
 			Out.Total += 1;
 
-			Out.Weight += u64::from(Row.Weight);
+			Out.Measure.Count += 1;
+
+			Out.Measure.Weight += u64::from(Row.Weight);
 
 			*Out.ByKind.entry(Row.Kind.As_Str().to_string()).or_insert(0) += 1;
 
@@ -110,7 +129,7 @@ impl Struct {
 			}
 
 			if Row.Implementation.Is_Disabled() {
-				Out.Disabled += 1;
+				Out.Measure.Disabled += 1;
 
 				Out.Disabled_Weight += u64::from(Row.Weight);
 
@@ -134,9 +153,14 @@ impl Struct {
 		}
 
 		if Out.Enabled_Weight > 0 {
-			Out.Support_Score =
+			Out.Measure.Support_Score =
 				(Score_Sum as f64) / (Out.Enabled_Weight as f64);
 		}
+
+		Out.Measure.Coverage = format!(
+			"rows={} enabled_weight={} disabled_weight={} missing_or_stub={}",
+			Out.Total, Out.Enabled_Weight, Out.Disabled_Weight, Out.Missing_Or_Stub
+		);
 
 		Out
 	}
@@ -145,7 +169,11 @@ impl Struct {
 	pub fn Summary(&self) -> String {
 		format!(
 			"surface-descriptor rows={} weight={} support={:.2} disabled={} missing_or_stub={}",
-			self.Total, self.Weight, self.Support_Score, self.Disabled, self.Missing_Or_Stub
+			self.Total,
+			self.Measure.Weight,
+			self.Measure.Support_Score,
+			self.Measure.Disabled,
+			self.Missing_Or_Stub
 		)
 	}
 }

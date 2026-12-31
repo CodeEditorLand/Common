@@ -23,6 +23,11 @@
 //!   read files and never produce an untyped property bag.
 //! - `Samples` carries one representative input per `TypeKind` so the
 //!   exhaustiveness validator can prove every closed kind is reachable.
+//! - The canonical row is `crate::Notice::TypeShape` (`Notice<TypeShapeKind>`)
+//!   with `Surface::Schema::TypeShape::Struct` as its body; the rich normalized
+//!   fields and the single `TypeRef`/`TypeMember` definitions below are owned
+//!   here. `TypeShape` is an alias of the canonical Notice row, not a second
+//!   parallel struct; `Surface::TypeShape` keeps compatibility projections.
 //!
 //! ## Limits
 //!
@@ -33,7 +38,7 @@
 /// The closed family of normalized TypeScript type and declaration shapes.
 pub mod TypeKind {
 	/// One normalized shape kind.
-	#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
+	#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, serde::Serialize, serde::Deserialize)]
 	pub enum Enum {
 		Primitive,
 		Interface,
@@ -170,7 +175,7 @@ pub mod TypeKind {
 /// Closed declaration kinds of upstream TypeScript sources.
 pub mod DeclarationKind {
 	/// One declaration kind in `vscode.d.ts` / `extHost*.ts`.
-	#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
+	#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, serde::Serialize, serde::Deserialize)]
 	pub enum Enum {
 		Interface,
 		Class,
@@ -237,7 +242,7 @@ pub mod DeclarationKind {
 /// Closed member kinds of a declared shape.
 pub mod MemberKind {
 	/// One member kind.
-	#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
+	#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, serde::Serialize, serde::Deserialize)]
 	pub enum Enum {
 		Method,
 		Property,
@@ -293,7 +298,7 @@ pub mod MemberKind {
 /// Closed optionality/readonly modifiers of a member or parameter.
 pub mod Optionality {
 	/// One optionality modifier.
-	#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
+	#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, serde::Serialize, serde::Deserialize)]
 	pub enum Enum {
 		Required,
 		Optional,
@@ -340,7 +345,7 @@ pub mod Optionality {
 }
 
 /// A recursive typed type reference.
-#[derive(Debug, Clone, PartialEq, Eq, Default)]
+#[derive(Debug, Clone, PartialEq, Eq, Default, serde::Serialize, serde::Deserialize)]
 pub struct TypeRef {
 	/// Normalized type kind.
 	pub Kind:TypeKind::Enum,
@@ -412,7 +417,7 @@ impl TypeRef {
 }
 
 /// One member of a declared or literal object shape.
-#[derive(Debug, Clone, PartialEq, Eq, Default)]
+#[derive(Debug, Clone, PartialEq, Eq, Default, serde::Serialize, serde::Deserialize)]
 pub struct TypeMember {
 	/// Member name.
 	pub Name:String,
@@ -428,7 +433,7 @@ pub struct TypeMember {
 }
 
 /// One type parameter or callable parameter.
-#[derive(Debug, Clone, PartialEq, Eq, Default)]
+#[derive(Debug, Clone, PartialEq, Eq, Default, serde::Serialize, serde::Deserialize)]
 pub struct TypeParameter {
 	/// Parameter name.
 	pub Name:String,
@@ -450,21 +455,21 @@ pub struct TypeParameter {
 }
 
 /// One generic type argument.
-#[derive(Debug, Clone, PartialEq, Eq, Default)]
+#[derive(Debug, Clone, PartialEq, Eq, Default, serde::Serialize, serde::Deserialize)]
 pub struct TypeArgument {
 	/// Argument type reference.
 	pub Type:TypeRef,
 }
 
 /// One union case.
-#[derive(Debug, Clone, PartialEq, Eq, Default)]
+#[derive(Debug, Clone, PartialEq, Eq, Default, serde::Serialize, serde::Deserialize)]
 pub struct UnionCase {
 	/// Case type reference.
 	pub Type:TypeRef,
 }
 
 /// One callable overload.
-#[derive(Debug, Clone, PartialEq, Eq, Default)]
+#[derive(Debug, Clone, PartialEq, Eq, Default, serde::Serialize, serde::Deserialize)]
 pub struct Overload {
 	/// Overload type parameters.
 	pub TypeParameters:Vec<TypeParameter>,
@@ -477,7 +482,7 @@ pub struct Overload {
 }
 
 /// One typed event shape.
-#[derive(Debug, Clone, PartialEq, Eq, Default)]
+#[derive(Debug, Clone, PartialEq, Eq, Default, serde::Serialize, serde::Deserialize)]
 pub struct EventType {
 	/// Event name.
 	pub Name:String,
@@ -487,42 +492,42 @@ pub struct EventType {
 }
 
 /// One typed Thenable/Promise shape.
-#[derive(Debug, Clone, PartialEq, Eq, Default)]
+#[derive(Debug, Clone, PartialEq, Eq, Default, serde::Serialize, serde::Deserialize)]
 pub struct ThenableType {
 	/// Awaited inner type.
 	pub Inner:TypeRef,
 }
 
 /// One typed URI shape.
-#[derive(Debug, Clone, PartialEq, Eq, Default)]
+#[derive(Debug, Clone, PartialEq, Eq, Default, serde::Serialize, serde::Deserialize)]
 pub struct URIType {
 	/// Original type text.
 	pub Text:String,
 }
 
 /// One typed byte-buffer shape.
-#[derive(Debug, Clone, PartialEq, Eq, Default)]
+#[derive(Debug, Clone, PartialEq, Eq, Default, serde::Serialize, serde::Deserialize)]
 pub struct BytesType {
 	/// Original type text.
 	pub Text:String,
 }
 
 /// One typed Disposable shape.
-#[derive(Debug, Clone, PartialEq, Eq, Default)]
+#[derive(Debug, Clone, PartialEq, Eq, Default, serde::Serialize, serde::Deserialize)]
 pub struct DisposableType {
 	/// Original type text.
 	pub Text:String,
 }
 
 /// One typed CancellationToken shape.
-#[derive(Debug, Clone, PartialEq, Eq, Default)]
+#[derive(Debug, Clone, PartialEq, Eq, Default, serde::Serialize, serde::Deserialize)]
 pub struct CancellationTokenType {
 	/// Original type text.
 	pub Text:String,
 }
 
 /// One typed namespace shape.
-#[derive(Debug, Clone, PartialEq, Eq, Default)]
+#[derive(Debug, Clone, PartialEq, Eq, Default, serde::Serialize, serde::Deserialize)]
 pub struct Namespace {
 	/// Namespace name.
 	pub Name:String,
@@ -532,7 +537,7 @@ pub struct Namespace {
 }
 
 /// One generic parameter-to-argument binding.
-#[derive(Debug, Clone, PartialEq, Eq, Default)]
+#[derive(Debug, Clone, PartialEq, Eq, Default, serde::Serialize, serde::Deserialize)]
 pub struct GenericBinding {
 	/// Generic parameter name.
 	pub Parameter:String,
@@ -542,7 +547,7 @@ pub struct GenericBinding {
 }
 
 /// One normalized callable signature.
-#[derive(Debug, Clone, PartialEq, Eq, Default)]
+#[derive(Debug, Clone, PartialEq, Eq, Default, serde::Serialize, serde::Deserialize)]
 pub struct TypeSignature {
 	/// Signature type parameters.
 	pub TypeParameters:Vec<TypeParameter>,
@@ -560,48 +565,44 @@ pub struct TypeSignature {
 	pub Text:String,
 }
 
-/// Canonical core row alias for the taxonomy TypeShape row name.
-pub type TypeShapeStruct = super::super::Surface::Schema::TypeShapeStruct;
+/// Canonical Notice row for normalized TypeShape taxonomy facts.
+pub type TypeShape = crate::Notice::TypeShape;
 
-/// One normalized declared shape.
-#[derive(Debug, Clone, PartialEq, Eq, Default)]
-pub struct TypeShape {
-	/// Declared name.
-	pub Name:String,
+/// Compatibility alias for the canonical `Notice<TypeShapeKind>` row.
+pub type TypeShapeStruct = crate::Notice::TypeShape;
 
-	/// Declaration kind.
-	pub Declaration:DeclarationKind::Enum,
+/// Compatibility alias for the canonical schema TypeShape body.
+pub type TypeShapeRow = super::super::Surface::Schema::TypeShape::Struct;
 
-	/// Normalized signature.
-	pub Signature:TypeSignature,
-
-	/// Declared members.
-	pub Members:Vec<TypeMember>,
-
-	/// Declared type parameters.
-	pub TypeParameters:Vec<TypeParameter>,
-
-	/// Owning namespace (empty for top-level declarations).
-	pub Namespace:String,
-
-	/// Whether the declaration is generic.
-	pub Generic:bool,
-
-	/// Whether the declaration is an event (`Event<T>`).
-	pub Event:bool,
-
-	/// Overloads when the declaration has multiple signatures.
-	pub Overloads:Vec<Overload>,
+impl Default for crate::Notice::TypeShape {
+	fn default() -> Self {
+		Self::From_Body(
+			String::new(),
+			super::super::Surface::Schema::TypeShape::Struct::default(),
+		)
+	}
 }
 
-impl TypeShape {
+impl std::ops::Deref for crate::Notice::TypeShape {
+	type Target = super::super::Surface::Schema::TypeShape::Struct;
+
+	fn deref(&self) -> &Self::Target { &self.Body }
+}
+
+impl std::ops::DerefMut for crate::Notice::TypeShape {
+	fn deref_mut(&mut self) -> &mut Self::Target { &mut self.Body }
+}
+
+impl crate::Notice::Notice<crate::Notice::TypeShapeKind> {
 	/// The normalized type kind of this declaration; multiple overloads
 	/// normalize to `Overload`.
 	pub fn Kind(&self) -> TypeKind::Enum {
-		match self.Overloads.len() > 1 || self.Signature.Overloads.len() > 1 {
+		match self.Body.Overloads.len() > 1
+			|| self.Body.Signature.Overloads.len() > 1
+		{
 			true => TypeKind::Enum::Overload,
 
-			false => self.Declaration.Type_Kind(),
+			false => self.Body.Declaration.Type_Kind(),
 		}
 	}
 }
@@ -901,12 +902,22 @@ pub mod Parse {
 	pub fn Declaration(Name:&str, Declaration:super::DeclarationKind::Enum, Text:&str) -> super::TypeShape {
 		let Trimmed = Text.trim();
 
-		let mut Out = super::TypeShape {
-			Name: Name.to_string(),
+		let ID = format!("TypeShape:{Name}");
+
+		let Body = crate::Surface::Schema::TypeShape::Struct {
+			ID:ID.clone(),
+			Kind:Declaration.Type_Kind().As_Str().to_string(),
+			TypeSignature:Trimmed.to_string(),
+			Owner:String::from("Common"),
+			Provenance:String::new(),
+			Weight:1,
+			Name:Name.to_string(),
 			Declaration,
-			Signature: super::TypeSignature { Text: Trimmed.to_string(), ..super::TypeSignature::default() },
-			..super::TypeShape::default()
+			Signature:super::TypeSignature { Text:Trimmed.to_string(), ..super::TypeSignature::default() },
+			..crate::Surface::Schema::TypeShape::Struct::default()
 		};
+
+		let mut Out = super::TypeShape::From_Body(ID, Body);
 
 		let Lines:Vec<&str> = Trimmed.lines().map(|Each| Each.trim()).filter(|Each| !Each.is_empty()).collect();
 

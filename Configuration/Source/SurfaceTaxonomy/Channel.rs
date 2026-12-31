@@ -646,5 +646,6 @@ fn Subscriber_Of(Owner:&str) -> ChannelSubscriber::Enum {
 /// Canonical Notice generic join aliases: Link<R>/Edge<R> = Notice<RelationKind<R>>.
 pub use crate::Notice::{Edge as NoticeEdge, Link as NoticeLink};
 
-/// Canonical service transport supporting rows (core NoticeSupport owner).
-pub use crate::NoticeSupport::{NoticeChannelDelivery, NoticeChannelRoute};
+/// Canonical service transport supporting rows (core Notice owner):
+/// NoticeChannelRoute/NoticeChannelDelivery + Channel::Route_Of/Delivery_Of.
+pub use crate::Notice::{NoticeChannelDelivery, NoticeChannelRoute};

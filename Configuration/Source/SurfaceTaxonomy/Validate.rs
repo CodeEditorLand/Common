@@ -11,7 +11,8 @@
 //!   Direction, Tier) round-trips, and every ShapeCategory maps to closed
 //!   NodeKind/RelationKind/Pattern/SurfaceKind values.
 //! - Descriptor(Row) runs the core Surface::Validate::Descriptor plus the closed
-//!   label checks in Mapping::Validate_Descriptor_Labels.
+//!   label checks in Mapping::Validate_Descriptor_Labels; Surface::Validate is
+//!   the one row/descriptor validator owner over canonical Notice rows.
 //! - Catalog(Catalog, Required) proves unique identities, upstream-derived
 //!   Source/Provenance, closed mapping dimensions and presence of every
 //!   required ShapeCategory; an unrepresented, extra or missing shape fails.
@@ -257,11 +258,14 @@ pub fn Descriptor(Row:&super::super::Surface::Descriptor::Struct) -> Result<(), 
 }
 
 /// Validates every descriptor row, uniqueness and the closed label families.
+///
+/// Row/descriptor checks and uniqueness are owned by
+/// `Surface::Validate::Rows`; this wrapper adds only the taxonomy label checks.
 pub fn Descriptor_Rows(Rows:&[super::super::Surface::Descriptor::Struct]) -> Result<(), String> {
 	super::super::Surface::Validate::Rows(Rows)?;
 
 	for Row in Rows {
-		Descriptor(Row)?;
+		super::Mapping::Validate_Descriptor_Labels(Row)?;
 	}
 
 	Ok(())

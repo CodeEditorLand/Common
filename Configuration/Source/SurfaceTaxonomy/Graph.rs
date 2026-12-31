@@ -395,38 +395,38 @@ impl TypedNode {
 	/// Stable node identity.
 	pub fn ID(&self) -> String {
 		match self {
-			TypedNode::Type(Node) => Node.ID.clone(),
-			TypedNode::Value(Node) => Node.ID.clone(),
-			TypedNode::Operation(Node) => Node.ID.clone(),
-			TypedNode::State(Node) => Node.ID.clone(),
-			TypedNode::Effect(Node) => Node.ID.clone(),
-			TypedNode::Policy(Node) => Node.ID.clone(),
-			TypedNode::Derivation(Node) => Node.ID.clone(),
-			TypedNode::Gate(Node) => Node.ID.clone(),
-			TypedNode::Measurement(Node) => Node.ID.clone(),
-			TypedNode::Provenance(Node) => Node.ID.clone(),
-			TypedNode::Version(Node) => Node.ID.clone(),
-			TypedNode::Profile(Node) => Node.ID.clone(),
-			TypedNode::Surface(Node) => Node.ID.clone(),
+			TypedNode::Type(Node) => Node.NoticeId.clone(),
+			TypedNode::Value(Node) => Node.NoticeId.clone(),
+			TypedNode::Operation(Node) => Node.NoticeId.clone(),
+			TypedNode::State(Node) => Node.NoticeId.clone(),
+			TypedNode::Effect(Node) => Node.NoticeId.clone(),
+			TypedNode::Policy(Node) => Node.NoticeId.clone(),
+			TypedNode::Derivation(Node) => Node.NoticeId.clone(),
+			TypedNode::Gate(Node) => Node.NoticeId.clone(),
+			TypedNode::Measurement(Node) => Node.NoticeId.clone(),
+			TypedNode::Provenance(Node) => Node.NoticeId.clone(),
+			TypedNode::Version(Node) => Node.NoticeId.clone(),
+			TypedNode::Profile(Node) => Node.NoticeId.clone(),
+			TypedNode::Surface(Node) => Node.NoticeId.clone(),
 		}
 	}
 
 	/// Closed node kind of this node.
 	pub fn Kind(&self) -> super::super::Surface::Graph::NodeKind::Enum {
 		match self {
-			TypedNode::Type(Node) => Node.Kind,
-			TypedNode::Value(Node) => Node.Kind,
-			TypedNode::Operation(Node) => Node.Kind,
-			TypedNode::State(Node) => Node.Kind,
-			TypedNode::Effect(Node) => Node.Kind,
-			TypedNode::Policy(Node) => Node.Kind,
-			TypedNode::Derivation(Node) => Node.Kind,
-			TypedNode::Gate(Node) => Node.Kind,
-			TypedNode::Measurement(Node) => Node.Kind,
-			TypedNode::Provenance(Node) => Node.Kind,
-			TypedNode::Version(Node) => Node.Kind,
-			TypedNode::Profile(Node) => Node.Kind,
-			TypedNode::Surface(Node) => Node.Kind,
+			TypedNode::Type(Node) => Node.Kind_Of(),
+			TypedNode::Value(Node) => Node.Kind_Of(),
+			TypedNode::Operation(Node) => Node.Kind_Of(),
+			TypedNode::State(Node) => Node.Kind_Of(),
+			TypedNode::Effect(Node) => Node.Kind_Of(),
+			TypedNode::Policy(Node) => Node.Kind_Of(),
+			TypedNode::Derivation(Node) => Node.Kind_Of(),
+			TypedNode::Gate(Node) => Node.Kind_Of(),
+			TypedNode::Measurement(Node) => Node.Kind_Of(),
+			TypedNode::Provenance(Node) => Node.Kind_Of(),
+			TypedNode::Version(Node) => Node.Kind_Of(),
+			TypedNode::Profile(Node) => Node.Kind_Of(),
+			TypedNode::Surface(Node) => Node.Kind_Of(),
 		}
 	}
 
@@ -853,22 +853,13 @@ impl Gate for TaxonomyGate {
 pub mod Operation {
 	/// Describe one typed node of schema S.
 	pub fn Describe<S:super::Schema>(Node:&super::super::super::Surface::Graph::Node<S>) -> String {
-		format!("{}:{}", Node.Kind.As_Str(), Node.ID)
+		format!("{}:{}", Node.Kind_Of().As_Str(), Node.NoticeId)
 	}
 
 	/// Validate one typed node of schema S (identity and closed kind).
 	pub fn Validate<S:super::Schema>(Node:&super::super::super::Surface::Graph::Node<S>) -> Result<(), String> {
-		if Node.ID.trim().is_empty() {
+		if Node.NoticeId.trim().is_empty() {
 			return Err(String::from("surface-taxonomy: node id must not be empty"));
-		}
-
-		if Node.Kind != <S as super::super::super::Surface::Graph::Kind>::Kind {
-			return Err(format!(
-				"surface-taxonomy: node {} carries kind {} but schema expects {}",
-				Node.ID,
-				Node.Kind.As_Str(),
-				<S as super::super::super::Surface::Graph::Kind>::Kind.As_Str()
-			));
 		}
 
 		Ok(())
@@ -886,7 +877,7 @@ pub mod Operation {
 
 	/// Project one typed node of schema S to its canonical typed text.
 	pub fn Project<S:super::Schema>(Node:&super::super::super::Surface::Graph::Node<S>) -> String {
-		format!("{}.{}", Node.Kind.As_Str(), Node.ID)
+		format!("{}.{}", Node.Kind_Of().As_Str(), Node.NoticeId)
 	}
 
 	/// Measure one homogeneous graph of schema S and relation R through the

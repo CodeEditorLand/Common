@@ -1,70 +1,16 @@
 //! # Surface::State: Verified Contract Unit lifecycle, implementation and verification state
 
 /// Where a typed surface member is in the contract lifecycle.
+///
+/// Compatibility path: the one canonical lifecycle/status owner is
+/// `crate::Notice::NoticeStatus::Enum` (Declared -> Described -> Owned ->
+/// Implemented -> Reachable -> Verified, plus the terminal implementation
+/// statuses Disabled/Missing/Stub/FallbackOnly). `Lifecycle::Enum` re-exports
+/// that canonical enum; `Score()` and the serde derives live on it in
+/// `Common::Notice`.
 pub mod Lifecycle {
-	/// Contract lifecycle state, ordered Declared -> Described -> Owned ->
-	/// Implemented -> Reachable -> Verified.
-	#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, serde::Serialize, serde::Deserialize)]
-	pub enum Enum {
-		/// The member exists in the upstream VS Code fact set.
-		Declared,
-
-		/// A descriptor row describes the member (type signature, pattern, owner).
-		Described,
-
-		/// An owner is assigned (StockRenderer, Mountain, Node, External, Maintain, Rest).
-		Owned,
-
-		/// An implementation exists (native, bridge, stock, fallback, stub or disabled).
-		Implemented,
-
-		/// The implementation is reachable from the runtime path (no dead-end/fallback-only).
-		Reachable,
-
-		/// Verification (static, conformance, packaged, runtime or real extension) passed.
-		Verified,
-	}
-
-	impl Enum {
-		/// Every state in lifecycle order.
-		pub const ALL:&[Enum] = &[
-			Enum::Declared,
-			Enum::Described,
-			Enum::Owned,
-			Enum::Implemented,
-			Enum::Reachable,
-			Enum::Verified,
-		];
-
-		/// Canonical state label.
-		pub const fn As_Str(self) -> &'static str {
-			match self {
-				Enum::Declared => "Declared",
-				Enum::Described => "Described",
-				Enum::Owned => "Owned",
-				Enum::Implemented => "Implemented",
-				Enum::Reachable => "Reachable",
-				Enum::Verified => "Verified",
-			}
-		}
-
-		/// Parses the canonical state label.
-		pub fn From_Str(Text:&str) -> Option<Self> {
-			Self::ALL.iter().copied().find(|Each| Each.As_Str() == Text)
-		}
-
-		/// Portable lifecycle score (0..=100).
-		pub const fn Score(self) -> u8 {
-			match self {
-				Enum::Declared => 10,
-				Enum::Described => 20,
-				Enum::Owned => 35,
-				Enum::Implemented => 55,
-				Enum::Reachable => 75,
-				Enum::Verified => 100,
-			}
-		}
-	}
+	/// Canonical notice status enum (`crate::Notice::NoticeStatus::Enum`).
+	pub use crate::Notice::NoticeStatus::Enum;
 }
 
 /// How a typed surface member is implemented.

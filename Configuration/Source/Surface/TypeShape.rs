@@ -4,9 +4,13 @@
 //!
 //! - `TypeKind::Enum` is the closed declaration kind (`Struct`, `Enum`, `Trait`,
 //!   `Function`, `Module`, `Alias`, `Constant`, `Field`, `Variant`).
-//! - `TypeShape` describes one declaration of the Surface framework itself
-//!   (`ID`, `Name`, `Module`, `Kind`, typed `Members`, `Source`, `Provenance`);
-//!   `TypeRef` and `TypeMember` are its typed references/members.
+//! - The canonical typed row is `crate::Notice::TypeShape`
+//!   (`Notice<TypeShapeKind>`) whose body is `Surface::Schema::TypeShape::Struct`.
+//!   Rich `TypeRef`/`TypeMember` are owned once by `SurfaceTaxonomy::TypeShape`
+//!   and re-exported here. The local `TypeShape`/`TypeMember` structs and
+//!   `ShapeCatalog` remain compatibility projections for the Maintain
+//!   self-description scanner and generated `TypeShapeCatalog` consumers; each
+//!   projects to the canonical row through `To_Notice`/`To_Notices`.
 //! - `CoreType::Enum` is the closed set of core framework types the catalog must
 //!   describe (`SurfaceDescriptor`, `Surface`, `Bridge`, `Node`, `Edge`, `Graph`,
 //!   `Kind`, `Relation`, `TypeShape`, `TypeRef`, `OwnerGate`, `Codec`, `Router`,
@@ -83,13 +87,9 @@ pub mod TypeKind {
 	}
 }
 
-/// A typed reference to another type (`Name` plus type arguments).
-#[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
-pub struct TypeRef {
-	pub Name:String,
-
-	pub Arguments:Vec<String>,
-}
+/// Compatibility alias: the one rich `TypeRef` model is owned by
+/// `SurfaceTaxonomy::TypeShape`.
+pub type TypeRef = crate::SurfaceTaxonomy::TypeShape::TypeRef;
 
 /// One typed member (field, variant, associated item) of a `TypeShape`.
 #[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
@@ -137,6 +137,81 @@ impl TypeShape {
 
 		format!("{}<{}>", self.Kind.As_Str(), Members.join(","))
 	}
+
+	/// Projects this compatibility row onto the canonical `Notice<TypeShapeKind>` row.
+	pub fn To_Notice(&self) -> crate::Notice::TypeShape {
+		let ID = self.ID.clone();
+
+		let Body = crate::Surface::Schema::TypeShape::Struct {
+			ID:ID.clone(),
+			Kind:self.Kind.As_Str().to_string(),
+			TypeSignature:self.TypeSignature(),
+			Owner:String::from("Common"),
+			Provenance:self.Provenance.clone(),
+			Weight:1,
+			Name:self.Name.clone(),
+			Declaration:Self::Declaration_Of(self.Kind),
+			Signature:crate::SurfaceTaxonomy::TypeShape::TypeSignature {
+				Text:self.TypeSignature(),
+				..crate::SurfaceTaxonomy::TypeShape::TypeSignature::default()
+			},
+			Members:self.Members.iter().map(|Each| Each.To_Rich()).collect(),
+			Namespace:self.Module.clone(),
+			Source:self.Source.clone(),
+			..crate::Surface::Schema::TypeShape::Struct::default()
+		};
+
+		crate::Notice::TypeShape::From_Body(ID, Body)
+	}
+
+	fn Declaration_Of(Kind:TypeKind::Enum) -> crate::SurfaceTaxonomy::TypeShape::DeclarationKind::Enum {
+		use crate::SurfaceTaxonomy::TypeShape::DeclarationKind::Enum as Rich;
+
+		match Kind {
+			TypeKind::Enum::Struct => Rich::Class,
+			TypeKind::Enum::Enum => Rich::Enum,
+			TypeKind::Enum::Trait => Rich::Interface,
+			TypeKind::Enum::Function => Rich::Function,
+			TypeKind::Enum::Module => Rich::Namespace,
+			TypeKind::Enum::Alias => Rich::Alias,
+			TypeKind::Enum::Constant => Rich::Const,
+			TypeKind::Enum::Field => Rich::Variable,
+			TypeKind::Enum::Variant => Rich::Enum,
+		}
+	}
+}
+
+impl TypeMember {
+	/// Projects this compatibility member onto the rich `TypeMember` owner.
+	pub fn To_Rich(&self) -> crate::SurfaceTaxonomy::TypeShape::TypeMember {
+		use crate::SurfaceTaxonomy::TypeShape::{MemberKind, Optionality};
+
+		let Kind = match self.Kind {
+			TypeKind::Enum::Function => MemberKind::Enum::Method,
+			TypeKind::Enum::Variant => MemberKind::Enum::EnumMember,
+			_ => MemberKind::Enum::Property,
+		};
+
+		let Modifier = match self.Optional {
+			true => Optionality::Enum::Optional,
+			false => Optionality::Enum::Required,
+		};
+
+		crate::SurfaceTaxonomy::TypeShape::TypeMember {
+			Name:self.Name.clone(),
+			Kind,
+			Type:crate::SurfaceTaxonomy::TypeShape::Parse::Type_Ref(&self.Type),
+			Optionality:Modifier,
+		}
+	}
+}
+
+impl From<&TypeShape> for crate::Notice::TypeShape {
+	fn from(Value:&TypeShape) -> Self { Value.To_Notice() }
+}
+
+impl From<TypeShape> for crate::Notice::TypeShape {
+	fn from(Value:TypeShape) -> Self { Value.To_Notice() }
 }
 
 /// Closed set of core framework types the self-description catalog must cover.
@@ -246,7 +321,8 @@ pub trait Visitor {
 	fn Visit(&self, Shape:&TypeShape);
 }
 
-/// Derived catalog of framework type shapes (ALL/COUNT/visitor source).
+/// Compatibility catalog of framework type-shape projections (ALL/COUNT/visitor
+/// source); `To_Notices` projects every row to the canonical `Notice<TypeShapeKind>`.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct ShapeCatalog {
 	pub Rows:Vec<TypeShape>,
@@ -388,6 +464,11 @@ impl ShapeCatalog {
 						Owner:"Common".to_string(),
 						Provenance:Shape.Provenance.clone(),
 						Weight:1,
+						Name:Shape.Name.clone(),
+						Declaration:TypeShape::Declaration_Of(Shape.Kind),
+						Namespace:Shape.Module.clone(),
+						Source:Shape.Source.clone(),
+						..super::Schema::TypeShape::Struct::default()
 					},
 				)
 			})
@@ -439,6 +520,13 @@ impl ShapeCatalog {
 		}
 		Out.push_str("] as const;\n");
 		Out
+	}
+}
+
+impl ShapeCatalog {
+	/// Projects every compatibility row onto the canonical `Notice<TypeShapeKind>` row.
+	pub fn To_Notices(&self) -> Vec<crate::Notice::TypeShape> {
+		self.Rows.iter().map(|Each| Each.To_Notice()).collect()
 	}
 }
 

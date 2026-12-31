@@ -74,7 +74,9 @@ pub mod Provenance {
 	}
 }
 
-/// The typed TypeShape row.
+/// The typed TypeShape row: canonical Notice<TypeShapeKind> body carrying
+/// metadata plus the rich normalized TypeScript shape model owned by
+/// `SurfaceTaxonomy::TypeShape`.
 pub mod TypeShape {
 	/// One typed TS/contract type shape row.
 	#[derive(Debug, Clone, PartialEq, Eq, Default, serde::Serialize, serde::Deserialize)]
@@ -91,6 +93,26 @@ pub mod TypeShape {
 		pub Provenance:String,
 		/// Portable weight.
 		pub Weight:u32,
+		/// Normalized declaration name.
+		pub Name:String,
+		/// Normalized declaration kind.
+		pub Declaration:crate::SurfaceTaxonomy::TypeShape::DeclarationKind::Enum,
+		/// Normalized callable signature.
+		pub Signature:crate::SurfaceTaxonomy::TypeShape::TypeSignature,
+		/// Normalized declared members.
+		pub Members:Vec<crate::SurfaceTaxonomy::TypeShape::TypeMember>,
+		/// Normalized declared type parameters.
+		pub TypeParameters:Vec<crate::SurfaceTaxonomy::TypeShape::TypeParameter>,
+		/// Owning namespace (empty for top-level declarations).
+		pub Namespace:String,
+		/// Whether the declaration is generic.
+		pub Generic:bool,
+		/// Whether the declaration is an event (`Event<T>`).
+		pub Event:bool,
+		/// Overloads when the declaration has multiple signatures.
+		pub Overloads:Vec<crate::SurfaceTaxonomy::TypeShape::Overload>,
+		/// Upstream/self-description source path.
+		pub Source:String,
 	}
 }
 
@@ -104,7 +126,7 @@ pub mod RelationRow {
 		/// Destination node identity.
 		pub To:String,
 		/// Relation label.
-		pub Relation:String,
+		pub Relation:super::Graph::RelationKind::Enum,
 		/// Optional typed relation label.
 		pub Label:String,
 	}
@@ -480,11 +502,10 @@ where
 	S::Row:Clone,
 {
 	type Row = S::Row;
-	fn Describe(&self) -> String { format!("{}:{}", S::Name, self.ID) }
+	fn Describe(&self) -> String { format!("{}:{}", S::Name, self.NoticeId) }
 	fn Validate(&self) -> Result<(), String> {
-		if self.ID.trim().is_empty() { return Err(format!("schema `{}`: node id must not be empty", S::Name)); }
-		if self.Kind != S::Kind { return Err(format!("schema `{}`: node kind `{}` disagrees with schema kind `{}`", S::Name, self.Kind.As_Str(), S::Kind.As_Str())); }
-		S::Validate(&self.Row)
+		if self.NoticeId.trim().is_empty() { return Err(format!("schema `{}`: node id must not be empty", S::Name)); }
+		S::Validate(&self.Body)
 	}
 	fn Transform(&self) -> Result<String, String> { self.Validate()?; Ok(self.Describe()) }
 	fn Verify(&self) -> Result<(), String> { self.Validate() }
@@ -493,7 +514,7 @@ where
 		By_Kind.insert(S::Kind.As_Str().to_string(), 1);
 		super::Graph::Evaluation { Nodes:1, Edges:0, By_Kind, By_Relation:std::collections::BTreeMap::new() }
 	}
-	fn Project(&self) -> Self::Row { self.Row.clone() }
+	fn Project(&self) -> Self::Row { self.Body.clone() }
 }
 
 impl<P:super::Pattern::SurfacePattern> Contract for super::Runtime::Surface<P> {
@@ -1005,14 +1026,4 @@ pub mod KnowledgeRow {
 		/// Portable weight.
 		pub Weight:u32,
 	}
-}
-/// Notice compatibility aliases (task-198): core Surface::Schema types re-export the Notice aliases.
-pub mod NoticeCompat {
-	pub use crate::Notice::{
-		Buffer, Catalog, Channel, ChannelId, ChannelKey, ChannelKind, ChannelNotice, ChannelSubject, Command, Composition, Derivation, Edge, Effect, EffectKind, ExternalProtocol, Gap, Graph, Handler, Knowledge, Local, Notice, NoticeChannel, NoticeStatus, ObjectHandle, Process, Provider, RelationKind, State, SurfaceDescriptor, TypeShape, WebviewMessage,
-	};
-	/// Notice-gap compatibility alias.
-	pub type NoticeGap = crate::Notice::Gap;
-	/// Notice-surface compatibility alias.
-	pub type NoticeSurface = crate::Notice::SurfaceDescriptor;
 }

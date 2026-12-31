@@ -11,8 +11,9 @@
 //!   (ChannelId/Key/Kind/Route/Table/Dispatch/Policy/Filter/Subscriber/Direction/Scope/
 //!   Correlation/Sequence/Retention/Backpressure/Ack/Reply/Wire/Codec/Event/Message).
 //! - Views (`NoticeSet`, `NoticeList`, `NoticePipeline`, `NoticeCompositionView`, `NoticeGate`,
-//!   `NoticeValidator`, `NoticeProjection`, `NoticeVisitor`) are typed views over `NoticeRow`
-//!   or `Notice<...>` instances.
+//!   `NoticeValidator`, `NoticeProjection`, `NoticeVisitor`) are typed views over
+//!   `Row<Subject>` (default `Row<SurfaceKind>`); `NoticeRow`/`NoticeBody` stay
+//!   descriptor-row compatibility aliases only.
 //! - Canonical primitives live in `crate::Notice`: `Notice<Subject: Kind>` row,
 //!   `Link<R>`/`Edge<R>` = `Notice<RelationKind<R>>` join, `Facet`/`Facets`/`FacetsFacet`,
 //!   `Channel`/`ChannelSubject`; this module re-exports them (`Link`, `Edge`,
@@ -194,66 +195,13 @@ pub mod NoticeWireKind {
 	}
 }
 
-/// Closed pattern family shared by Notice rows and channels.
+/// Compatibility alias: the one closed pattern enum is `Surface::Pattern::Enum`.
+///
+/// The former `NoticePatternKind::Enum` duplicated the Surface pattern set; it
+/// now re-exports the canonical closed enum (no second pattern taxonomy).
 pub mod NoticePatternKind {
-	/// Pattern of one typed surface/channel member.
-	#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
-	pub enum Enum {
-		RequestResponse,
-		Notification,
-		Stream,
-		ProviderRegistration,
-		ObjectHandle,
-		StateSnapshot,
-		Effect,
-		Callback,
-		Command,
-		WebviewMessage,
-		ExternalProtocol,
-		Derivation,
-		Local,
-		Composition,
-	}
-
-	impl Enum {
-		/// Every pattern in stable order.
-		pub const ALL: &[Enum] = &[
-			Enum::RequestResponse,
-			Enum::Notification,
-			Enum::Stream,
-			Enum::ProviderRegistration,
-			Enum::ObjectHandle,
-			Enum::StateSnapshot,
-			Enum::Effect,
-			Enum::Callback,
-			Enum::Command,
-			Enum::WebviewMessage,
-			Enum::ExternalProtocol,
-			Enum::Derivation,
-			Enum::Local,
-			Enum::Composition,
-		];
-
-		/// Canonical pattern label.
-		pub const fn As_Str(self) -> &'static str {
-			match self {
-				Enum::RequestResponse => "RequestResponse",
-				Enum::Notification => "Notification",
-				Enum::Stream => "Stream",
-				Enum::ProviderRegistration => "ProviderRegistration",
-				Enum::ObjectHandle => "ObjectHandle",
-				Enum::StateSnapshot => "StateSnapshot",
-				Enum::Effect => "Effect",
-				Enum::Callback => "Callback",
-				Enum::Command => "Command",
-				Enum::WebviewMessage => "WebviewMessage",
-				Enum::ExternalProtocol => "ExternalProtocol",
-				Enum::Derivation => "Derivation",
-				Enum::Local => "Local",
-				Enum::Composition => "Composition",
-			}
-		}
-	}
+	/// Canonical closed pattern enum (`crate::Surface::Pattern::Enum`).
+	pub use crate::Surface::Pattern::Enum;
 }
 
 /// Marker subject for one upstream fact row Notice.
@@ -263,17 +211,17 @@ impl crate::Notice::Kind for FactSubject {
 	type Body = crate::Notice::NoticeRow;
 	type Status = crate::Notice::NoticeStatus::Enum;
 	type Authority = String;
-	type Rule = String;
-	type Origin = String;
-	type Measure = String;
-	type Context = String;
-	type Link = String;
-	type Ability = String;
-	type View = String;
-	type Store = String;
-	type Layout = String;
-	type Wire = String;
-	type Shape = String;
+	type Rule = crate::Notice::RuleFields;
+	type Origin = crate::Notice::OriginFields;
+	type Measure = crate::Notice::MeasureFields;
+	type Context = crate::Notice::ContextFields;
+	type Link = crate::Notice::LinkFields;
+	type Ability = crate::Notice::AbilityFields;
+	type View = crate::Notice::ViewFields;
+	type Store = crate::Notice::StoreFields;
+	type Layout = crate::Notice::LayoutFields;
+	type Wire = crate::Notice::WireFields;
+	type Shape = crate::Notice::ShapeFields;
 	type Channel = crate::Notice::Channel;
 	type Facets = crate::Notice::NoFacets;
 	const Name: &'static str = "Fact";
@@ -290,17 +238,17 @@ impl crate::Notice::Kind for PlatformSignatureSubject {
 	type Body = String;
 	type Status = crate::Notice::NoticeStatus::Enum;
 	type Authority = String;
-	type Rule = String;
-	type Origin = String;
-	type Measure = String;
-	type Context = String;
-	type Link = String;
-	type Ability = String;
-	type View = String;
-	type Store = String;
-	type Layout = String;
-	type Wire = String;
-	type Shape = String;
+	type Rule = crate::Notice::RuleFields;
+	type Origin = crate::Notice::OriginFields;
+	type Measure = crate::Notice::MeasureFields;
+	type Context = crate::Notice::ContextFields;
+	type Link = crate::Notice::LinkFields;
+	type Ability = crate::Notice::AbilityFields;
+	type View = crate::Notice::ViewFields;
+	type Store = crate::Notice::StoreFields;
+	type Layout = crate::Notice::LayoutFields;
+	type Wire = crate::Notice::WireFields;
+	type Shape = crate::Notice::ShapeFields;
 	type Channel = crate::Notice::Channel;
 	type Facets = crate::Notice::NoFacets;
 	const Name: &'static str = "PlatformSignature";
@@ -315,17 +263,17 @@ impl crate::Notice::Kind for UpdateSignatureSubject {
 	type Body = String;
 	type Status = crate::Notice::NoticeStatus::Enum;
 	type Authority = String;
-	type Rule = String;
-	type Origin = String;
-	type Measure = String;
-	type Context = String;
-	type Link = String;
-	type Ability = String;
-	type View = String;
-	type Store = String;
-	type Layout = String;
-	type Wire = String;
-	type Shape = String;
+	type Rule = crate::Notice::RuleFields;
+	type Origin = crate::Notice::OriginFields;
+	type Measure = crate::Notice::MeasureFields;
+	type Context = crate::Notice::ContextFields;
+	type Link = crate::Notice::LinkFields;
+	type Ability = crate::Notice::AbilityFields;
+	type View = crate::Notice::ViewFields;
+	type Store = crate::Notice::StoreFields;
+	type Layout = crate::Notice::LayoutFields;
+	type Wire = crate::Notice::WireFields;
+	type Shape = crate::Notice::ShapeFields;
 	type Channel = crate::Notice::Channel;
 	type Facets = crate::Notice::NoFacets;
 	const Name: &'static str = "UpdateSignature";
@@ -334,40 +282,40 @@ impl crate::Notice::Kind for UpdateSignatureSubject {
 pub type UpdateSignature = crate::Notice::Notice<UpdateSignatureSubject>;
 
 /// Typed set of Notice rows.
-pub type NoticeSet = Vec<crate::Notice::NoticeRow>;
+pub type NoticeSet<Subject: crate::Notice::Kind = crate::Notice::SurfaceKind> = Vec<crate::Notice::Row<Subject>>;
 /// Typed list of Notice rows.
-pub type NoticeList = Vec<crate::Notice::NoticeRow>;
+pub type NoticeList<Subject: crate::Notice::Kind = crate::Notice::SurfaceKind> = Vec<crate::Notice::Row<Subject>>;
 /// Typed pipeline of Notice rows.
-pub type NoticePipeline = Vec<crate::Notice::NoticeRow>;
+pub type NoticePipeline<Subject: crate::Notice::Kind = crate::Notice::SurfaceKind> = Vec<crate::Notice::Row<Subject>>;
 /// Typed single Notice row.
-pub type NoticeAny = crate::Notice::NoticeRow;
+pub type NoticeAny<Subject: crate::Notice::Kind = crate::Notice::SurfaceKind> = crate::Notice::Row<Subject>;
 /// Typed either view over two Notice row types.
 pub type NoticeEither<A, B> = Result<A, B>;
 /// Typed tuple of two Notice row types.
 pub type NoticeTuple<A, B> = (A, B);
 
 /// Visitor over Notice rows.
-pub trait NoticeVisitor {
+pub trait NoticeVisitor<Subject: crate::Notice::Kind = crate::Notice::SurfaceKind> {
 	/// Visit one Notice row.
-	fn Visit(&mut self, Row: &crate::Notice::NoticeRow);
+	fn Visit(&mut self, Row: &crate::Notice::Row<Subject>);
 }
 
 /// Gate over Notice rows.
-pub trait NoticeGate {
+pub trait NoticeGate<Subject: crate::Notice::Kind = crate::Notice::SurfaceKind> {
 	/// Check one Notice row.
-	fn Check(&self, Row: &crate::Notice::NoticeRow) -> Result<(), String>;
+	fn Check(&self, Row: &crate::Notice::Row<Subject>) -> Result<(), String>;
 }
 
 /// Validator over a Notice row set.
-pub trait NoticeValidator {
+pub trait NoticeValidator<Subject: crate::Notice::Kind = crate::Notice::SurfaceKind> {
 	/// Validate every Notice row.
-	fn Validate(&self, Rows: &[crate::Notice::NoticeRow]) -> Result<(), String>;
+	fn Validate(&self, Rows: &[crate::Notice::Row<Subject>]) -> Result<(), String>;
 }
 
 /// Projection over Notice rows.
-pub trait NoticeProjection {
+pub trait NoticeProjection<Subject: crate::Notice::Kind = crate::Notice::SurfaceKind> {
 	/// Project every Notice row to typed text.
-	fn Project(&self, Rows: &[crate::Notice::NoticeRow]) -> String;
+	fn Project(&self, Rows: &[crate::Notice::Row<Subject>]) -> String;
 }
 
 /// Typed view of one Composition Notice with its member rows.
@@ -376,7 +324,7 @@ pub struct NoticeCompositionView {
 	/// Composition Notice.
 	pub Composition: crate::Notice::Composition,
 	/// Member Notice rows.
-	pub Members: Vec<crate::Notice::NoticeRow>,
+	pub Members: Vec<crate::Notice::Row<crate::Notice::SurfaceKind>>,
 }
 pub use crate::Notice::{Channel, ChannelNotice, ChannelKindValue, ChannelSubject, NoticeChannel};
 pub use crate::Notice::{FacetRow, Facets, IdentityFacet, FacetsFacet, MetadataFacet, LifecycleFacet, ObservationFacet, SecurityFacet, VersionFacet, PresentationFacet, TestEvidenceFacet, DeliveryFacet, ProcessFacet, NoFacets};
@@ -385,39 +333,8 @@ pub use crate::Surface::Graph::{Contains, PartOf};
 pub use crate::Notice::{Edge, Link};
 
 
-/// Typed route/transport row of one channel Notice.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct NoticeChannelRoute {
-	/// Channel identity.
-	pub ChannelId: crate::Notice::ChannelId,
-	/// Route identity.
-	pub Route: crate::Notice::Route,
-	/// Carrier kind.
-	pub ChannelKind: crate::Notice::ChannelKind::Enum,
-	/// Wire label.
-	pub Wire: crate::Notice::Wire,
-	/// Codec label.
-	pub Codec: String,
-}
-
-/// Typed delivery row of one channel Notice (sequencing, retention, backpressure, ack/reply).
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct NoticeChannelDelivery {
-	/// Channel identity.
-	pub ChannelId: crate::Notice::ChannelId,
-	/// Sequence number.
-	pub Sequence: crate::Notice::Sequence,
-	/// Retention policy.
-	pub Retention: crate::Notice::Retention,
-	/// Backpressure policy.
-	pub Backpressure: crate::Notice::Backpressure,
-	/// Ack policy.
-	pub Ack: crate::Notice::Ack,
-	/// Reply policy.
-	pub Reply: crate::Notice::Reply,
-	/// Subscriber label.
-	pub Subscriber: crate::Notice::Subscriber,
-}
+// Canonical channel route/delivery rows are owned by crate::Notice (task-206); re-exported, no local copy.
+pub use crate::Notice::{NoticeChannelRoute, NoticeChannelDelivery};
 
 /// Gate over channel route rows.
 pub trait NoticeChannelGate {

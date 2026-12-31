@@ -1,10 +1,20 @@
 //! # Surface::Validate: descriptor, uniqueness and coverage checks for the Surface framework
+//!
+//! The one row/descriptor validator owner over canonical `Notice<SurfaceKind>`
+//! rows (`Body = Descriptor::Struct`): `Schema::Validate`, `Runtime::Surface`
+//! and `SurfaceTaxonomy::Validate` all delegate their row checks here.
 
 use std::collections::BTreeSet;
 
 /// The canonical typed address `<SurfaceKind>:<Shape>.<Member>`.
 pub fn Key(Kind:super::Kind::Enum, Shape:&str, Member:&str) -> String {
 	format!("{}:{}.{}", Kind.As_Str(), Shape, Member)
+}
+
+/// Validates one canonical `Notice<SurfaceKind>` row (the typed
+/// `SurfaceDescriptor`) through its descriptor body.
+pub fn Notice_Row(Row:&crate::Notice::SurfaceDescriptor) -> Result<(), String> {
+	Descriptor(&Row.Body)
 }
 
 /// Validates one descriptor row.

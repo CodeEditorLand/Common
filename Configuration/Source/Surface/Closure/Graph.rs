@@ -256,19 +256,19 @@ pub fn Validate(Closure: &Struct) -> Result<(), String> {
 	Gap_Graph.Validate()?;
 
 	for Node in &Closure.Gaps {
-		if Node.Row.Steps.is_empty() {
+		if Node.Body.Steps.is_empty() {
 			return Err(format!(
 				"surface-closure graph: gap `{}` has no closure steps",
-				Node.ID
+				Node.NoticeId
 			));
 		}
 	}
 
 	let Surface_IDs: BTreeSet<String> =
-		Closure.Surface.iter().map(|Node| Node.ID.clone()).collect();
+		Closure.Surface.iter().map(|Node| Node.NoticeId.clone()).collect();
 
 	let Gap_IDs: BTreeSet<String> =
-		Closure.Gaps.iter().map(|Node| Node.ID.clone()).collect();
+		Closure.Gaps.iter().map(|Node| Node.NoticeId.clone()).collect();
 
 	let mut All: Vec<(&str, &str, &str)> = Vec::new();
 
@@ -318,7 +318,7 @@ pub fn Verify(Closure: &Struct) -> Result<(), String> {
 	Validate(Closure)?;
 
 	for Node in &Closure.Surface {
-		super::Conform::Descriptor(&Node.Row)?;
+		super::Conform::Descriptor(&Node.Body)?;
 	}
 
 	Ok(())
@@ -536,4 +536,3 @@ use super::super::Graph as CoreGraph;
 use super::super::Schema::GapSchema;
 use super::super::SurfaceDescriptorRow;
 pub use super::super::Graph::{Derives, Measures, Profiles, Versions};
-
