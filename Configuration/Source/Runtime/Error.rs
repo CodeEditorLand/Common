@@ -284,6 +284,8 @@ pub mod Common {
 		},
 	}
 
+	pub use ErrorCommon as Enum;
+
 	impl ErrorCommon {
 		/// Creates an `Enum` from a standard `std::io::Error`, mapping common
 		/// I/O error kinds to the specific filesystem variants.

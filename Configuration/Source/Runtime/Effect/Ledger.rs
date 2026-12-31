@@ -208,7 +208,7 @@ pub fn Snapshot() -> Value {
 			let Count:u64 = State
 				.Entries
 				.iter()
-				.filter(|Each| Each.Kind == Kind && Each.RequestID == RequestID)
+				.filter(|Each| Each.Kind == *Kind && Each.RequestID == RequestID)
 				.map(|Each| Each.Count)
 				.sum();
 

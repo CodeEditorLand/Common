@@ -79,13 +79,13 @@ pub use crate::Domain::PlatformSignature::Graph::{PlatformSignature, PlatformSig
 pub use crate::Domain::UpdateSignature::Graph::{UpdateSignature, UpdateSignatureSchema};
 
 /// Typed set of Notice rows.
-pub type NoticeSet<Subject: crate::Notice::Kind = crate::Notice::SurfaceKind> = Vec<crate::Notice::Row<Subject>>;
+pub type NoticeSet<Subject = crate::Notice::SurfaceKind> = Vec<crate::Notice::Row<Subject>>;
 /// Typed list of Notice rows.
-pub type NoticeList<Subject: crate::Notice::Kind = crate::Notice::SurfaceKind> = Vec<crate::Notice::Row<Subject>>;
+pub type NoticeList<Subject = crate::Notice::SurfaceKind> = Vec<crate::Notice::Row<Subject>>;
 /// Typed pipeline of Notice rows.
-pub type NoticePipeline<Subject: crate::Notice::Kind = crate::Notice::SurfaceKind> = Vec<crate::Notice::Row<Subject>>;
+pub type NoticePipeline<Subject = crate::Notice::SurfaceKind> = Vec<crate::Notice::Row<Subject>>;
 /// Typed single Notice row.
-pub type NoticeAny<Subject: crate::Notice::Kind = crate::Notice::SurfaceKind> = crate::Notice::Row<Subject>;
+pub type NoticeAny<Subject = crate::Notice::SurfaceKind> = crate::Notice::Row<Subject>;
 /// Typed either view over two Notice row types.
 pub type NoticeEither<A, B> = Result<A, B>;
 /// Typed tuple of two Notice row types.

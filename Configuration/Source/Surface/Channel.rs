@@ -43,57 +43,57 @@ pub use crate::Notice::{
 /// core ChannelKind alias name).
 pub use crate::Notice::ChannelKind::Enum as ChannelKindEnum;
 
-/// Closed channel direction family (core Notice Channel.Direction label).
+// Closed channel direction family (core Notice Channel.Direction label).
 
 Carrier::Define_Closed_Module!(ChannelDirection, Default = ClientToHost, ClientToHost, HostToClient, Bidirectional, Local);
 
 
-/// Closed channel scope family (core Notice Channel.Scope label).
+// Closed channel scope family (core Notice Channel.Scope label).
 
 Carrier::Define_Closed_Module!(ChannelScope, Default = Session, Session, Window, Global, Stateless, Process, Profile);
 
 
-/// Closed channel retention family.
+// Closed channel retention family.
 
 Carrier::Define_Closed_Module!(ChannelRetention, Default = Session, Ephemeral, Session, Durable, Persistent);
 
 
-/// Closed channel backpressure family.
+// Closed channel backpressure family.
 
 Carrier::Define_Closed_Module!(ChannelBackpressure, Default = Buffer, Block, Drop, Buffer, Latest, Reject);
 
 
-/// Closed channel acknowledgement family.
+// Closed channel acknowledgement family.
 
 Carrier::Define_Closed_Module!(ChannelAck, Default = None, None, Reply, Ack, Receipt, Idempotent);
 
 
-/// Closed channel dispatch family.
+// Closed channel dispatch family.
 
 Carrier::Define_Closed_Module!(ChannelDispatch, Default = Router, Direct, Router, Broadcast, PubSub, Queue, Fanout);
 
 
-/// Closed channel policy family.
+// Closed channel policy family.
 
 Carrier::Define_Closed_Module!(ChannelPolicy, Default = Owned, Owned, Borrowed, Bounded, AppendOnly, Versioned, Disabled);
 
 
-/// Closed channel filter family.
+// Closed channel filter family.
 
 Carrier::Define_Closed_Module!(ChannelFilter, Default = None, None, Origin, Capability, Owner, Pattern, Route);
 
 
-/// Closed channel subscriber family.
+// Closed channel subscriber family.
 
 Carrier::Define_Closed_Module!(ChannelSubscriber, Default = Renderer, Renderer, Mountain, Node, External, Maintain, Rest, ExtensionHost, Webview);
 
 
-/// Closed channel codec family.
+// Closed channel codec family.
 
 Carrier::Define_Closed_Module!(ChannelCodec, Default = HostedBoundary, Identity, HostedBoundary, CrossLanguage, Compressed, Wire, Disk);
 
 
-/// Closed channel table family.
+// Closed channel table family.
 
 Carrier::Define_Closed_Module!(ChannelTable, Default = Descriptor, Descriptor, Derived, Upstream, InMemory);
 

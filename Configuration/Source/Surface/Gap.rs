@@ -20,7 +20,7 @@
 Carrier::Define_Closed_Enum!(GapKind, Unowned, Unimplemented, Stub, FallbackOnly, Unreachable, Unverified);
 
 
-/// One ordered closure step; a new capability gap is closed by the same steps
+// One ordered closure step; a new capability gap is closed by the same steps
 // for every kind and pattern.
 Carrier::Define_Closed_Enum!(Step, Describe, Own, Implement, Reach, Verify);
 
