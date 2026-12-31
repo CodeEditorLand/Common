@@ -53,18 +53,18 @@ pub struct Row {
 }
 
 /// Whether a row is an explicit owned disable decision, never a gap.
-pub fn Is_Disabled(Row: &SurfaceDescriptorRow) -> bool {
+pub fn Is_Disabled(Row: &Descriptor::Struct) -> bool {
 	Row.Implementation == Implementation::Enum::Disabled
 }
 
 /// Whether a row is an open capability gap (closed rows and explicit disables are not gaps).
-pub fn Is_Gap(Row: &SurfaceDescriptorRow) -> bool {
+pub fn Is_Gap(Row: &Descriptor::Struct) -> bool {
 	Classify(Row).is_some()
 }
 
 /// Derives the gap kind from the row's verified-contract state; `None` when the
 /// row is closed (`Verified`) or explicitly disabled.
-pub fn Classify(Row: &SurfaceDescriptorRow) -> Option<GapKind> {
+pub fn Classify(Row: &Descriptor::Struct) -> Option<GapKind> {
 	if Is_Disabled(Row) {
 		return None;
 	}
@@ -97,7 +97,7 @@ pub fn Classify(Row: &SurfaceDescriptorRow) -> Option<GapKind> {
 }
 
 /// Derives the ordered closure steps for one row from its state fields.
-pub fn Steps(Row: &SurfaceDescriptorRow) -> Vec<Step> {
+pub fn Steps(Row: &Descriptor::Struct) -> Vec<Step> {
 	let mut Out: Vec<Step> = Vec::new();
 
 	if Row.State < Lifecycle::Enum::Described {
@@ -127,7 +127,7 @@ pub fn Steps(Row: &SurfaceDescriptorRow) -> Vec<Step> {
 }
 
 /// The open gap of one row, or `None` when the row is closed or explicitly disabled.
-pub fn Of(Row: &SurfaceDescriptorRow) -> Option<Row> {
+pub fn Of(Row: &Descriptor::Struct) -> Option<Row> {
 	let Kind = Classify(Row)?;
 
 	let Plan = Steps(Row);
@@ -138,11 +138,11 @@ pub fn Of(Row: &SurfaceDescriptorRow) -> Option<Row> {
 /// Canonical gap body row for `GapKind` (the full Notice row is `crate::Notice::Gap = Notice<GapKind>`).
 
 /// Every open gap in row order.
-pub fn Collect(Rows: &[SurfaceDescriptorRow]) -> Vec<Row> {
+pub fn Collect(Rows: &[Descriptor::Struct]) -> Vec<Row> {
 	Rows.iter().filter_map(Of).collect()
 }
 
-use crate::Surface::{Implementation, Lifecycle, SurfaceDescriptorRow, Verification};
+use crate::Surface::{Descriptor, Implementation, Lifecycle, Verification};
 
 
 /// Gap graph over canonical Notice rows and Link relations.

@@ -80,11 +80,6 @@ pub mod Validate;
 #[path = "Surface/Test.rs"]
 mod Test;
 
-pub use Descriptor::{
-	Struct as SurfaceDescriptorRow,
-	Struct as SurfaceUnit,
-	Struct as FunctionalityUnit,
-};
 pub use Kind::Enum as SurfaceKind;
 pub use Measurement::Struct as SurfaceMeasurement;
 pub use Pattern::{

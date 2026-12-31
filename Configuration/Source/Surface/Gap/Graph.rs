@@ -81,7 +81,7 @@ fn Link_Of<R:crate::Notice::Relation>(From:&str, To:&str, Label:&str) -> crate::
 ///
 /// Returns the conformance refusal when any row is invalid, hand-defined,
 /// duplicated or lacks concrete anchors.
-pub fn Build(Rows:&[super::super::SurfaceDescriptorRow]) -> Result<GapGraphRow, String> {
+pub fn Build(Rows:&[super::super::Descriptor::Struct]) -> Result<GapGraphRow, String> {
 	super::super::Validate::Conform::Rows(Rows)?;
 
 	let Surface:Vec<crate::Notice::SurfaceDescriptor> = Rows.iter().map(|Row| crate::Notice::SurfaceDescriptor::From_Body(Row.ID.clone(), Row.clone())).collect();

@@ -155,7 +155,7 @@ impl CoreType::Enum {
 	/// Source symbols that satisfy this core type (aliases included).
 			pub const fn Symbols(self) -> &'static [&'static str] {
 				match self {
-					Self::SurfaceDescriptor => &["SurfaceDescriptor", "SurfaceUnit", "FunctionalityUnit"],
+					Self::SurfaceDescriptor => &["SurfaceDescriptor"],
 					Self::Surface => &["Surface"],
 					Self::Bridge => &["Bridge"],
 					Self::Node => &["Node"],
@@ -173,7 +173,7 @@ impl CoreType::Enum {
 					Self::Provenance => &["Provenance"],
 					Self::Gate => &["Gate"],
 					Self::Measurement => &["Measurement", "SurfaceMeasurement"],
-					Self::VerifiedContractUnit => &["VerifiedContractUnit", "SurfaceUnit", "FunctionalityUnit"],
+					Self::VerifiedContractUnit => &["VerifiedContractUnit"],
 				}
 			}
 }

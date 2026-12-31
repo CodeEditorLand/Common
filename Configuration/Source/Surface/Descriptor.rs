@@ -1,11 +1,10 @@
-//! # Surface::Descriptor: the SurfaceDescriptorRow / SurfaceUnit / FunctionalityUnit data row and gap seed
+//! # Surface::Descriptor: the body row (Struct) and gap seed
 //!
 //! ## Contract
 //!
 //! - `Struct` is the canonical `SurfaceKind` body row (`Notice<SurfaceKind>` body);
 //!   `SurfaceDescriptor = Notice<SurfaceKind>` lives in `crate::Notice` and is
-//!   re-exported at the `Surface` root. `SurfaceDescriptorRow`/`SurfaceUnit`/
-//!   `FunctionalityUnit` alias the body row.
+//!   re-exported at the `Surface` root.
 //! - `Seed` carries the identity, owner, provenance, source, weight and optional
 //!   type/policy overrides of one typed surface member; `Row::<P>(Seed)` derives
 //!   one validated descriptor row for pattern `P` in the gap state
@@ -138,7 +137,7 @@ impl Struct {
 //
 // - `Seed` carries the identity, owner, provenance, source, weight and optional
 //   type/policy overrides of one typed surface member.
-// - `Row::<P: SurfacePattern>(Seed)` returns one `SurfaceDescriptorRow` row for
+// - `Row::<P: SurfacePattern>(Seed)` returns one `Struct` row for
 //   pattern `P` in the gap state `Declared` / `Missing` / `None`; empty policy,
 //   direction, scope and type fields are derived from the pattern, never from a
 //   hand-maintained table.
@@ -289,7 +288,7 @@ impl Seed {
 /// Returns the shared descriptor validation refusal when the row is invalid.
 pub fn Row<P: SurfacePattern>(
 	Seed: Seed,
-) -> Result<SurfaceDescriptorRow, String> {
+) -> Result<Struct, String> {
 	let Pattern = P::Pattern;
 
 	let Local = Pattern == PatternEnum::LocalOnly || Pattern == PatternEnum::Derivation;
@@ -376,7 +375,7 @@ pub fn Row<P: SurfacePattern>(
 
 	let Key = Default_Type(&Seed.Key);
 
-	let Row = SurfaceDescriptorRow {
+	let Row = Struct {
 		ID: Validate::Key(Seed.Kind, &Seed.Shape, &Seed.Member),
 		Kind: Seed.Kind,
 		Pattern,
@@ -429,5 +428,5 @@ fn Default_Type(Value: &str) -> String {
 
 use crate::Surface::Pattern::Enum as PatternEnum;
 use crate::Surface::Pattern::SurfacePattern;
-use crate::Surface::{Implementation, Lifecycle, SurfaceDescriptorRow, Validate, Verification};
+use crate::Surface::{Implementation, Lifecycle, Validate, Verification};
 

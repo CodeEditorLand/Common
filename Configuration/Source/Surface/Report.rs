@@ -49,7 +49,7 @@ pub struct SurfaceReportRow {
 
 impl SurfaceReportRow {
 	/// Aggregates closure progress over the descriptor rows.
-	pub fn Of(Rows: &[SurfaceDescriptorRow]) -> Self {
+	pub fn Of(Rows: &[Descriptor::Struct]) -> Self {
 		let Measured = Measurement::Struct::Count(Rows);
 		Self::Of_Bodies(Rows.len(), Measured.Support_Score.Value(), Measured.Missing_Or_Stub, Rows.iter())
 	}
@@ -60,7 +60,7 @@ impl SurfaceReportRow {
 		Self::Of_Bodies(Rows.len(), Measured.Support_Score.Value(), Measured.Missing_Or_Stub, Rows.iter().map(|Each| &Each.Body))
 	}
 
-	fn Of_Bodies<'a, I: IntoIterator<Item = &'a SurfaceDescriptorRow>>(Total: usize, Support_Score: f64, Missing_Or_Stub: usize, Rows: I) -> Self {
+	fn Of_Bodies<'a, I: IntoIterator<Item = &'a Descriptor::Struct>>(Total: usize, Support_Score: f64, Missing_Or_Stub: usize, Rows: I) -> Self {
 		let mut Out = Self {
 			Total,
 			Closed: 0,
@@ -123,5 +123,5 @@ impl SurfaceReportRow {
 
 use std::collections::BTreeMap;
 
-use crate::Surface::{Measurement, SurfaceDescriptorRow};
+use crate::Surface::{Descriptor, Measurement};
 use crate::Surface::Gap as Plan;

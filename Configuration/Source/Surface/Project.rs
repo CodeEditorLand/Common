@@ -44,7 +44,7 @@ pub struct Selector {
 
 impl Selector {
 	/// Whether one row matches this selector.
-	pub fn Matches(&self, Row: &SurfaceDescriptorRow) -> bool {
+	pub fn Matches(&self, Row: &Descriptor::Struct) -> bool {
 		if !self.Include_Disabled && Row.Implementation.Is_Disabled() {
 			return false;
 		}
@@ -96,12 +96,12 @@ impl Selector {
 /// Returns the shared row validation refusal when the input rows are invalid or
 /// duplicated.
 pub fn Rows(
-	Rows: &[SurfaceDescriptorRow],
+	Rows: &[Descriptor::Struct],
 	Selector: &Selector,
-) -> Result<Vec<SurfaceDescriptorRow>, String> {
+) -> Result<Vec<Descriptor::Struct>, String> {
 	CoreValidate::Rows(Rows)?;
 
-	let mut Out: Vec<SurfaceDescriptorRow> = Rows
+	let mut Out: Vec<Descriptor::Struct> = Rows
 		.iter()
 		.filter(|Row| Selector.Matches(Row))
 		.cloned()
@@ -137,9 +137,9 @@ pub fn Notice_Rows(
 /// Projects one surface's descriptor row as projection data.
 pub fn Surface<P: crate::Surface::Pattern::SurfacePattern>(
 	Surface: &crate::Surface::Runtime::Surface<P>,
-) -> SurfaceDescriptorRow {
+) -> Descriptor::Struct {
 	Surface.Project()
 }
 
 use crate::Surface::Validate as CoreValidate;
-use crate::Surface::SurfaceDescriptorRow;
+use crate::Surface::Descriptor;

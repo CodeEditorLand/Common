@@ -198,7 +198,7 @@ pub mod Conform {
 	/// Conformance of one descriptor row: core validation, upstream-derived source,
 	/// concrete test/certificate anchors, explicit disable decisions and a non-empty
 	/// closure plan for every open gap.
-	pub fn Descriptor(Row:&super::super::SurfaceDescriptorRow) -> Result<(), String> {
+	pub fn Descriptor(Row:&super::super::Descriptor::Struct) -> Result<(), String> {
 		super::Descriptor(Row)?;
 		if !Is_Derived_Source(&Row.Source) {
 			return Err(format!("notice-conform `{}`: source `{}` is hand-defined; expected an upstream fact table (`Target/Knowledge.redb#...`) or a shared derivation owner id", Row.ID, Row.Source));
@@ -228,7 +228,7 @@ pub mod Conform {
 	}
 
 	/// Conformance of every row plus uniqueness.
-	pub fn Rows(Rows:&[super::super::SurfaceDescriptorRow]) -> Result<(), String> {
+	pub fn Rows(Rows:&[super::super::Descriptor::Struct]) -> Result<(), String> {
 		super::Rows(Rows)?;
 		for Row in Rows { Descriptor(Row)?; }
 		Ok(())
@@ -242,7 +242,7 @@ pub mod Conform {
 	}
 
 	/// Conformance plus exactly-one-row coverage of every required boundary member.
-	pub fn Coverage(Rows:&[super::super::SurfaceDescriptorRow], Required:&[(super::super::SurfaceKind, &str, &str)]) -> Result<(), String> {
+	pub fn Coverage(Rows:&[super::super::Descriptor::Struct], Required:&[(super::super::SurfaceKind, &str, &str)]) -> Result<(), String> {
 		super::Rows(Rows)?;
 		for Row in Rows { Descriptor(Row)?; }
 		super::Coverage(Rows, Required)
