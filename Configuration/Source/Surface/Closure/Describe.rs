@@ -4,7 +4,7 @@
 //!
 //! - `Seed` carries the identity, owner, provenance, source, weight and optional
 //!   type/policy overrides of one typed surface member.
-//! - `Row::<P: SurfacePattern>(Seed)` returns one `SurfaceDescriptor` row for
+//! - `Row::<P: SurfacePattern>(Seed)` returns one `SurfaceDescriptorRow` row for
 //!   pattern `P` in the gap state `Declared` / `Missing` / `None`; empty policy,
 //!   direction, scope and type fields are derived from the pattern, never from a
 //!   hand-maintained table.

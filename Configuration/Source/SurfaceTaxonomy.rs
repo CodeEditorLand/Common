@@ -36,7 +36,8 @@
 //! Profile, SurfaceBoundary) and RelationKind (Owns, Derives, Encodes, Routes,
 //! Guards, Verifies, Projects, Implements, Contains, Migrates, Profiles,
 //! Versions, Measures). Surface<P: SurfacePattern> / Bridge<P: CommunicationPattern>
-//! / Descriptor::Struct (SurfaceDescriptor = SurfaceUnit = FunctionalityUnit)
+//! / Descriptor::Struct (SurfaceDescriptorRow = SurfaceUnit = FunctionalityUnit;
+//! the canonical `SurfaceDescriptor` is its `Notice<SurfaceKind>` wrapper)
 //! are specializations of the same primitive: SurfaceNode implements Kind with
 //! Row = Descriptor::Struct, and Surface<P>/Bridge<P>::Contract() return the
 //! typed node.
@@ -277,4 +278,11 @@ pub type NoticeChannelRow = Channel::Channel;
 
 /// Notice facet taxonomy re-exports: facets are Notice aliases linked by
 /// Contains (PartOf inverse) over the single Schema/Instance/Notice primitive.
-pub use Facets::{Facet, FacetDescriptor, FacetKind, FacetRow, NoticeFacet};
+pub use Facets::{Facet, FacetDescriptor, FacetKind, FacetRow, FacetsCollection, NoticeFacet};
+
+/// Canonical generic primitives: Notice<Subject: Kind> generic row, Link<R>/
+/// Edge<R> generic join, Facet typed Notice row, Facets typed collection,
+/// Channel/NoticeChannelRoute/NoticeChannelDelivery service transport; closed
+/// domain enums and typed slots. Before adding a type ask slot/row/relation.
+pub use crate::Notice::{Edge as NoticeEdge, Link as NoticeLink};
+pub use crate::NoticeSupport::{NoticeChannelDelivery, NoticeChannelRoute};

@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //! - `Notice<Subject: Kind, Body, Authority, Rule, Origin, Measure, Context, Link, Ability, View, Store, Layout, Wire, Shape>` is the one generic struct; `Kind` carries the associated Body/Authority/Rule/Origin/Measure/Context/Link/Ability/View/Store/Layout/Wire/Shape types and `Name`.
-//! - Every concrete type is an alias: SurfaceDescriptor = Notice<SurfaceKind>, TypeShape = Notice<TypeShapeKind>, Gap = Notice<GapKind>, Handler = Notice<HandlerKind>, Effect<Action,Result> = Notice<EffectKind<Action,Result>>, Provider, State, ObjectHandle, Command, WebviewMessage, ExternalProtocol, Derivation, Local, Process, Composition, Knowledge, Buffer, Catalog, Graph, Edge<R> = Notice<RelationKind<R>>.
+//! - Every concrete type is an alias: SurfaceDescriptor = Notice<SurfaceKind>, TypeShape = Notice<TypeShapeKind>, Gap = Notice<GapKind>, Handler = Notice<HandlerKind>, Effect<Action,Result> = Notice<EffectKind<Action,Result>>, Provider, State, ObjectHandle, Command, WebviewMessage, ExternalProtocol, Derivation, Local, Process, Composition, Knowledge, Buffer, Catalog, Graph, Link<R> = Notice<RelationKind<R>>, Edge<R> = Link<R>.
 //! - `Describe`, `Validate`, `Transform`, `Verify`, `Measure`, `Project` are the generic operations; no parallel primitive exists.
 //! - Supporting marker types: NoticeId, NoticeKey, NoticeKind, NoticePattern, NoticeState, NoticePolicy, NoticeAuthority, NoticeOrigin, NoticeMeasure, NoticeContext, NoticeLink, NoticeAbility, NoticeView, NoticeStore, NoticeLayout, NoticeWire, NoticeShape, NoticeSubject, NoticeBody, NoticeRow.
 //! ## Limits
@@ -232,6 +232,7 @@ pub struct Facets {
 #[derive(Debug, Clone, PartialEq, Eq, Default, serde::Serialize, serde::Deserialize)] pub struct RuleFields { pub Policy:String, pub Guard:String, pub Effect:String, pub Reply:String, pub Tier:String, pub Capability:String }
 #[derive(Debug, Clone, PartialEq, Eq, Default, serde::Serialize, serde::Deserialize)] pub struct OriginFields { pub Generator:String, pub Upstream_Version:String, pub Upstream_Digest:String, pub Certificate:String, pub Source:String }
 #[derive(Debug, Clone, PartialEq, Default, serde::Serialize, serde::Deserialize)] pub struct MeasureFields { pub Count:u64, pub Weight:u64, pub Support_Score:f64, pub Coverage:String, pub Disabled:u64 }
+impl Eq for MeasureFields {}
 #[derive(Debug, Clone, PartialEq, Eq, Default, serde::Serialize, serde::Deserialize)] pub struct ContextFields { pub Session:String, pub Window:String, pub Profile:String, pub Variant:String, pub Scope:String }
 #[derive(Debug, Clone, PartialEq, Eq, Default, serde::Serialize, serde::Deserialize)] pub struct LinkFields { pub Relation:String, pub Target:String, pub Label:String, pub Part_Of:String, pub Contains:String }
 #[derive(Debug, Clone, PartialEq, Eq, Default, serde::Serialize, serde::Deserialize)] pub struct AbilityFields { pub Capability:String, pub Tier:String, pub Gate:String, pub Authority:String }
@@ -320,8 +321,8 @@ pub type ExtensionFacet = Notice<ExtensionFacetKind>;
 pub type IdentityAccessFacet = Notice<IdentityAccessFacetKind>;
 /// Core PartOf relation re-export and facet link aliases (facets linked by Contains/PartOf).
 pub use crate::Surface::Graph::{Contains, PartOf};
-pub type ContainsLink = Notice<RelationKind<Contains>>;
-pub type PartOfLink = Notice<RelationKind<PartOf>>;
+pub type ContainsLink = Link<Contains>;
+pub type PartOfLink = Link<PartOf>;
 
 /// The one Kind trait carrying every associated generic of Notice.
 pub trait Kind:'static {
@@ -347,6 +348,7 @@ pub trait Kind:'static {
 }
 
 /// The SINGLE singular generic struct Notice.
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Notice<Subject:Kind, Body = <Subject as Kind>::Body, Status = <Subject as Kind>::Status, Authority = <Subject as Kind>::Authority, Rule = <Subject as Kind>::Rule, Origin = <Subject as Kind>::Origin, Measure = <Subject as Kind>::Measure, Context = <Subject as Kind>::Context, Channel = <Subject as Kind>::Channel, Link = <Subject as Kind>::Link, Ability = <Subject as Kind>::Ability, View = <Subject as Kind>::View, Store = <Subject as Kind>::Store, Layout = <Subject as Kind>::Layout, Wire = <Subject as Kind>::Wire, Shape = <Subject as Kind>::Shape, Facets = <Subject as Kind>::Facets> {
 	/// Stable notice identity.
 	pub NoticeId:String,
@@ -486,7 +488,10 @@ pub type Knowledge = Notice<KnowledgeKind>;
 pub type Buffer = Notice<BufferKind>;
 pub type Catalog = Notice<CatalogKind>;
 pub type Graph = Notice<GraphKind>;
-pub type Edge<R> = Notice<RelationKind<R>>;
+/// Canonical typed relation join: `Link<R>` is the Notice row for relation marker `R`.
+pub type Link<R> = Notice<RelationKind<R>>;
+/// Compatibility alias: `Edge<R>` is `Link<R>` (the Notice relation row; `Surface::Graph::Edge<R>` stays the graph-level join).
+pub type Edge<R> = Link<R>;
 
 #[cfg(test)]
 mod Test {

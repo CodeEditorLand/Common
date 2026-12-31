@@ -13,10 +13,13 @@
 //! - Views (`NoticeSet`, `NoticeList`, `NoticePipeline`, `NoticeCompositionView`, `NoticeGate`,
 //!   `NoticeValidator`, `NoticeProjection`, `NoticeVisitor`) are typed views over `NoticeRow`
 //!   or `Notice<...>` instances.
-//! - Compatibility aliases: `NoticeCatalog/Buffer/Knowledge/Graph/Composition/Process` are
-//!   `crate::Notice::{Catalog,Buffer,Knowledge,Graph,Composition,Process}`; old
-//!   Schema/Instance/Node/Edge/Graph/Role/Specialization names remain aliases in
-//!   `Common::Surface` until task-182/190 finish migrating consumers.
+//! - Canonical primitives live in `crate::Notice`: `Notice<Subject: Kind>` row,
+//!   `Link<R>`/`Edge<R>` = `Notice<RelationKind<R>>` join, `Facet`/`Facets`/`FacetsFacet`,
+//!   `Channel`/`ChannelSubject`; this module re-exports them (`Link`, `Edge`,
+//!   `Channel`, facet aliases, `FacetRow`, `Facets`, `Contains`/`PartOf`) and keeps
+//!   only supporting closed enums, views (`NoticeSet`/`NoticeList`/`NoticePipeline`),
+//!   visitor/gate/validator/projection traits, and channel route/delivery rows +
+//!   `NoticeChannelGate`/`NoticeChannelValidator`.
 //!
 //! ## Limits
 //!
@@ -272,6 +275,7 @@ impl crate::Notice::Kind for FactSubject {
 	type Wire = String;
 	type Shape = String;
 	type Channel = crate::Notice::Channel;
+	type Facets = crate::Notice::NoFacets;
 	const Name: &'static str = "Fact";
 }
 /// Typed fact row alias.
@@ -298,6 +302,7 @@ impl crate::Notice::Kind for PlatformSignatureSubject {
 	type Wire = String;
 	type Shape = String;
 	type Channel = crate::Notice::Channel;
+	type Facets = crate::Notice::NoFacets;
 	const Name: &'static str = "PlatformSignature";
 }
 /// One platform signature as the single generic Notice struct.
@@ -322,23 +327,12 @@ impl crate::Notice::Kind for UpdateSignatureSubject {
 	type Wire = String;
 	type Shape = String;
 	type Channel = crate::Notice::Channel;
+	type Facets = crate::Notice::NoFacets;
 	const Name: &'static str = "UpdateSignature";
 }
 /// One update signature as the single generic Notice struct.
 pub type UpdateSignature = crate::Notice::Notice<UpdateSignatureSubject>;
 
-/// Compatibility alias: `NoticeCatalog` is `Notice<CatalogKind>`.
-pub type NoticeCatalog = crate::Notice::Catalog;
-/// Compatibility alias: `NoticeBuffer` is `Notice<BufferKind>`.
-pub type NoticeBuffer = crate::Notice::Buffer;
-/// Compatibility alias: `NoticeKnowledge` is `Notice<KnowledgeKind>`.
-pub type NoticeKnowledge = crate::Notice::Knowledge;
-/// Compatibility alias: `NoticeGraph` is `Notice<GraphKind>`.
-pub type NoticeGraph = crate::Notice::Graph;
-/// Compatibility alias: `NoticeComposition` is `Notice<CompositionKind>`.
-pub type NoticeComposition = crate::Notice::Composition;
-/// Compatibility alias: `NoticeProcess` is `Notice<ProcessKind>`.
-pub type NoticeProcess = crate::Notice::Process;
 /// Typed set of Notice rows.
 pub type NoticeSet = Vec<crate::Notice::NoticeRow>;
 /// Typed list of Notice rows.
@@ -388,6 +382,7 @@ pub use crate::Notice::{Channel, ChannelNotice, ChannelKindValue, ChannelSubject
 pub use crate::Notice::{FacetRow, Facets, IdentityFacet, FacetsFacet, MetadataFacet, LifecycleFacet, ObservationFacet, SecurityFacet, VersionFacet, PresentationFacet, TestEvidenceFacet, DeliveryFacet, ProcessFacet, NoFacets};
 pub use crate::Notice::{CompositionFacet, KnowledgeFacet, BufferFacet, CompatibilityFacet, PerformanceFacet, LocalizationFacet, EnvironmentFacet, SessionFacet, AuditFacet, FeatureFacet, ConflictFacet, DiagnosticsFacet, ExtensionFacet, IdentityAccessFacet, ContainsLink, PartOfLink};
 pub use crate::Surface::Graph::{Contains, PartOf};
+pub use crate::Notice::{Edge, Link};
 
 
 /// Typed route/transport row of one channel Notice.
@@ -441,8 +436,5 @@ pub trait NoticeChannelValidator {
 // Facet links over the core Notice facets (task-181/194 addendum)
 // ============================================================================
 
-/// Facet identity list carried by one Notice.
-pub type NoticeFacets = Vec<crate::Notice::NoticeId>;
-
 // Facet relation markers and links are the core `crate::Surface::Graph::{Contains, PartOf}`
-// relation markers and `crate::Notice::{ContainsLink, PartOfLink}` aliases; no local copy.
+// relation markers and `crate::Notice::{Link, ContainsLink, PartOfLink}` aliases (ContainsLink = Link<Contains>, PartOfLink = Link<PartOf>); no local copy.

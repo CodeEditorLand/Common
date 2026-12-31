@@ -123,12 +123,12 @@ pub mod NoticeFacet {
 			Self::ALL.iter().copied().find(|Each| Each.As_Str() == Text)
 		}
 		/// The universal relation linking a subject Notice to this facet.
-		pub const fn Relation(self) -> super::super::Surface::Graph::RelationKind::Enum {
-			super::super::Surface::Graph::RelationKind::Enum::Contains
+		pub const fn Relation(self) -> super::super::super::Surface::Graph::RelationKind::Enum {
+			super::super::super::Surface::Graph::RelationKind::Enum::Contains
 		}
 		/// The inverse PartOf relation linking this facet to its subject Notice.
-		pub const fn Inverse_Relation(self) -> super::super::Surface::Graph::RelationKind::Enum {
-			super::super::Surface::Graph::RelationKind::Enum::PartOf
+		pub const fn Inverse_Relation(self) -> super::super::super::Surface::Graph::RelationKind::Enum {
+			super::super::super::Surface::Graph::RelationKind::Enum::PartOf
 		}
 		/// The canonical field names of this facet.
 		pub const fn Fields(self) -> &'static [&'static str] {
@@ -324,8 +324,12 @@ pub mod FacetRow {
 	pub type Struct = super::FacetDescriptor;
 }
 
-/// Notice facet row alias.
-pub type Facet = FacetDescriptor;
+/// Canonical Facet: a typed Notice row (core Notice::FacetsFacet), not a
+/// parallel facet type.
+pub use crate::Notice::FacetsFacet as Facet;
+
+/// Canonical Facets: the typed collection carried by Notice.
+pub type FacetsCollection = crate::Notice::Facets;
 
 fn Value_Of(Value:&str, Fallback:&str) -> String {
 	match Value.trim().is_empty() {
@@ -483,4 +487,38 @@ pub fn Families() -> Result<(), String> {
 	}
 
 	Ok(())
+}
+
+/// Builds the canonical core Notice Facets collection from one canonical
+/// SurfaceDescriptor row (all 25 typed facet slots populated, None fallback).
+pub fn Collection_From_Descriptor_Row(Row:&super::super::super::Surface::Descriptor::Struct) -> crate::Notice::Facets {
+	let V = |Value:&str, Fallback:&str| -> String { Value_Of(Value, Fallback) };
+
+	crate::Notice::Facets {
+		Identity:V(&Row.ID, "None"),
+		Facets:V(&Row.Family, "None"),
+		Metadata:V(&Row.TypeSignature, "None"),
+		Lifecycle:Row.State.As_Str().to_string(),
+		Observation:V(&Row.Tests, "None"),
+		Security:V(&Row.Guard, "None"),
+		Version:V(&Row.Provenance, "None"),
+		Presentation:V(&Row.Capability, "None"),
+		Test_Evidence:V(&Row.Certificate, "None"),
+		Delivery:V(&Row.SessionScope, "None"),
+		Process:V(&Row.Owner, "None"),
+		Composition:format!("{}:{}", Row.Kind.As_Str(), Row.Pattern.As_Str()),
+		Knowledge:format!("{}/{}", V(&Row.Family, "None"), V(&Row.Shape, "None")),
+		Buffer:format!("{}:{}", V(&Row.SessionScope, "None"), Row.Weight),
+		Compatibility:format!("{}:{}", V(&Row.Tier, "None"), V(&Row.Capability, "None")),
+		Performance:Row.Weight.to_string(),
+		Localization:V(&Row.Key, "None"),
+		Environment:V(&Row.Tier, "None"),
+		Session:V(&Row.SessionScope, "None"),
+		Audit:V(&Row.Certificate, "None"),
+		Feature:V(&Row.Capability, "None"),
+		Conflict:format!("{}:{}", V(&Row.EffectPolicy, "None"), Row.Implementation.As_Str()),
+		Diagnostics:format!("{}:{}", Row.State.As_Str(), Row.Verification.As_Str()),
+		Extension:format!("{}:{}", V(&Row.Shape, "None"), V(&Row.Capability, "None")),
+		Identity_Access:format!("{}:{}", V(&Row.Owner, "None"), V(&Row.Guard, "None")),
+	}
 }

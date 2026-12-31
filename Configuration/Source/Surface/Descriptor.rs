@@ -1,4 +1,4 @@
-//! # Surface::Descriptor: the SurfaceDescriptor / SurfaceUnit / FunctionalityUnit data row
+//! # Surface::Descriptor: the SurfaceDescriptorRow / SurfaceUnit / FunctionalityUnit data row
 
 /// One typed surface member row: the identity/completeness denominator and the
 /// Verified Contract Unit state.
@@ -106,6 +106,9 @@ pub struct Struct {
 	/// Surface row state (`ProductTile`, `Override`, `Native`, `Descriptor`).
 	pub RowState:String,
 }
+
+/// Compatibility row alias: `SurfaceDescriptor` inside the Descriptor module.
+pub type SurfaceDescriptor = Struct;
 
 impl Struct {
 	/// The canonical typed address `<SurfaceKind>:<Shape>.<Member>`.
