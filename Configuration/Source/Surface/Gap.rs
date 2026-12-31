@@ -135,8 +135,7 @@ pub fn Of(Row: &SurfaceDescriptorRow) -> Option<Row> {
 	Some(Row { ID: Row.ID.clone(), Kind, Steps: Plan })
 }
 
-/// Canonical gap row alias (`crate::Notice::Gap` body).
-pub type Gap = Row;
+/// Canonical gap body row for `GapKind` (the full Notice row is `crate::Notice::Gap = Notice<GapKind>`).
 
 /// Every open gap in row order.
 pub fn Collect(Rows: &[SurfaceDescriptorRow]) -> Vec<Row> {

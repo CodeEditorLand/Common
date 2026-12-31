@@ -39,7 +39,7 @@ pub fn Notice_Rows(Rows:&[crate::Notice::SurfaceDescriptor]) -> Result<(), Strin
 	for Row in Rows {
 		Notice_Row(Row)?;
 		if !Seen.insert(Row.NoticeID.clone()) {
-			return Err(format!("surface-descriptor `{}` is duplicated", Row.NoticeID));
+			return Err(format!("notice-surface `{}` is duplicated", Row.NoticeID));
 		}
 	}
 	Ok(())
@@ -57,7 +57,7 @@ pub fn Descriptor(Row:&super::Descriptor::Struct) -> Result<(), String> {
 		("Source", &Row.Source),
 	] {
 		if Value.trim().is_empty() {
-			return Err(format!("surface-descriptor `{}`: {Name} must not be empty", Row.ID));
+			return Err(format!("notice-surface `{}`: {Name} must not be empty", Row.ID));
 		}
 	}
 
@@ -65,32 +65,32 @@ pub fn Descriptor(Row:&super::Descriptor::Struct) -> Result<(), String> {
 
 	if Row.ID != Expected {
 		return Err(format!(
-			"surface-descriptor `{}`: id must be the canonical address `{Expected}`",
+			"notice-surface `{}`: id must be the canonical address `{Expected}`",
 			Row.ID
 		));
 	}
 
 	if Row.Weight == 0 {
-		return Err(format!("surface-descriptor `{}`: weight must be positive", Row.ID));
+		return Err(format!("notice-surface `{}`: weight must be positive", Row.ID));
 	}
 
 	if Row.Kind.Is_Local_Only() || Row.Pattern == super::Pattern::Enum::LocalOnly {
 		if Row.Codec != "None" {
 			return Err(format!(
-				"surface-descriptor `{}`: local-only surface must declare codec `None`",
+				"notice-surface `{}`: local-only surface must declare codec `None`",
 				Row.ID
 			));
 		}
 
 		if Row.ReplyPolicy != "None" {
 			return Err(format!(
-				"surface-descriptor `{}`: local-only surface must declare reply policy `None`",
+				"notice-surface `{}`: local-only surface must declare reply policy `None`",
 				Row.ID
 			));
 		}
 	} else if Row.Pattern.Has_Transport() && Row.Codec.trim().is_empty() {
 		return Err(format!(
-			"surface-descriptor `{}`: communication surface must declare a codec",
+			"notice-surface `{}`: communication surface must declare a codec",
 			Row.ID
 		));
 	}
@@ -99,7 +99,7 @@ pub fn Descriptor(Row:&super::Descriptor::Struct) -> Result<(), String> {
 		&& Row.Verification == super::State::Verification::Enum::None
 	{
 		return Err(format!(
-			"surface-descriptor `{}`: Verified state requires non-None verification",
+			"notice-surface `{}`: Verified state requires non-None verification",
 			Row.ID
 		));
 	}
@@ -108,7 +108,7 @@ pub fn Descriptor(Row:&super::Descriptor::Struct) -> Result<(), String> {
 		&& Row.Implementation.Is_Missing_Or_Stub()
 	{
 		return Err(format!(
-			"surface-descriptor `{}`: state `{}` is impossible with implementation `{}`",
+			"notice-surface `{}`: state `{}` is impossible with implementation `{}`",
 			Row.ID,
 			Row.State.As_Str(),
 			Row.Implementation.As_Str()
@@ -119,7 +119,7 @@ pub fn Descriptor(Row:&super::Descriptor::Struct) -> Result<(), String> {
 		&& Row.State >= super::State::Lifecycle::Enum::Reachable
 	{
 		return Err(format!(
-			"surface-descriptor `{}`: disabled implementation cannot be `{}`",
+			"notice-surface `{}`: disabled implementation cannot be `{}`",
 			Row.ID,
 			Row.State.As_Str()
 		));
@@ -136,7 +136,7 @@ pub fn Rows(Rows:&[super::Descriptor::Struct]) -> Result<(), String> {
 		Descriptor(Row)?;
 
 		if !Seen.insert(Row.ID.clone()) {
-			return Err(format!("surface-descriptor `{}` is duplicated", Row.ID));
+			return Err(format!("notice-surface `{}` is duplicated", Row.ID));
 		}
 	}
 
@@ -162,13 +162,13 @@ pub fn Coverage(
 
 			0 => {
 				return Err(format!(
-					"surface-descriptor coverage: missing row `{Address}`"
+					"notice-surface coverage: missing row `{Address}`"
 				));
 			}
 
 			Other => {
 				return Err(format!(
-					"surface-descriptor coverage: `{Address}` has {Other} rows, expected exactly 1"
+					"notice-surface coverage: `{Address}` has {Other} rows, expected exactly 1"
 				));
 			}
 		}
@@ -201,27 +201,27 @@ pub mod Conform {
 	pub fn Descriptor(Row:&super::super::SurfaceDescriptorRow) -> Result<(), String> {
 		super::Descriptor(Row)?;
 		if !Is_Derived_Source(&Row.Source) {
-			return Err(format!("surface-closure `{}`: source `{}` is hand-defined; expected an upstream fact table (`Target/Knowledge.redb#...`) or a shared derivation owner id", Row.ID, Row.Source));
+			return Err(format!("notice-conform `{}`: source `{}` is hand-defined; expected an upstream fact table (`Target/Knowledge.redb#...`) or a shared derivation owner id", Row.ID, Row.Source));
 		}
 		for (Name, Value) in [("Tests", &Row.Tests), ("Certificate", &Row.Certificate)] {
 			if Value.trim().is_empty() || Value.as_str() == "None" {
-				return Err(format!("surface-closure `{}`: {Name} must name a concrete anchor", Row.ID));
+				return Err(format!("notice-conform `{}`: {Name} must name a concrete anchor", Row.ID));
 			}
 		}
 		if Row.State == super::super::Lifecycle::Enum::Verified {
 			if Row.Verification == super::super::Verification::Enum::None {
-				return Err(format!("surface-closure `{}`: verified row has no verification evidence", Row.ID));
+				return Err(format!("notice-conform `{}`: verified row has no verification evidence", Row.ID));
 			}
 			if Row.Tests == "Pending" || Row.Certificate == "Pending" {
-				return Err(format!("surface-closure `{}`: verified row still has pending tests or certificate", Row.ID));
+				return Err(format!("notice-conform `{}`: verified row still has pending tests or certificate", Row.ID));
 			}
 		}
 		if Row.Implementation.Is_Disabled() && (Row.State >= super::super::Lifecycle::Enum::Reachable || Row.Verification != super::super::Verification::Enum::None) {
-			return Err(format!("surface-closure `{}`: disabled row must stay below Reachable with verification None", Row.ID));
+			return Err(format!("notice-conform `{}`: disabled row must stay below Reachable with verification None", Row.ID));
 		}
 		if let Some(Gap) = super::super::Gap::Of(Row) {
 			if Gap.Steps.is_empty() {
-				return Err(format!("surface-closure `{}`: open gap `{}` has no closure steps", Row.ID, Gap.Kind.As_Str()));
+				return Err(format!("notice-conform `{}`: open gap `{}` has no closure steps", Row.ID, Gap.Kind.As_Str()));
 			}
 		}
 		Ok(())

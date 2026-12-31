@@ -110,7 +110,7 @@ impl SurfaceReportRow {
 	/// One-line human summary of the closure progress.
 	pub fn Summary(&self) -> String {
 		format!(
-			"surface-closure rows={} closed={} disabled={} gaps={} closure={:.2}% support={:.2}",
+			"notice-report rows={} closed={} disabled={} gaps={} closure={:.2}% support={:.2}",
 			self.Total,
 			self.Closed,
 			self.Disabled,

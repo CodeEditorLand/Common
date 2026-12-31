@@ -120,14 +120,14 @@ pub fn Build(Rows:&[super::super::SurfaceDescriptorRow]) -> Result<GapGraphRow, 
 pub fn Validate(Closure:&GapGraphRow) -> Result<(), String> {
 	let mut Surface_IDs:std::collections::BTreeSet<String> = std::collections::BTreeSet::new();
 	for Node in &Closure.Surface {
-		if Node.NoticeID.trim().is_empty() { return Err(String::from("surface-closure graph: surface node id must not be empty")); }
-		if !Surface_IDs.insert(Node.NoticeID.clone()) { return Err(format!("surface-closure graph: duplicate surface node `{}`", Node.NoticeID)); }
+		if Node.NoticeID.trim().is_empty() { return Err(String::from("notice-gap-graph: surface node id must not be empty")); }
+		if !Surface_IDs.insert(Node.NoticeID.clone()) { return Err(format!("notice-gap-graph: duplicate surface node `{}`", Node.NoticeID)); }
 	}
 	let mut Gap_IDs:std::collections::BTreeSet<String> = std::collections::BTreeSet::new();
 	for Node in &Closure.Gaps {
-		if Node.NoticeID.trim().is_empty() { return Err(String::from("surface-closure graph: gap node id must not be empty")); }
-		if !Gap_IDs.insert(Node.NoticeID.clone()) { return Err(format!("surface-closure graph: duplicate gap node `{}`", Node.NoticeID)); }
-		if Node.Body.Steps.is_empty() { return Err(format!("surface-closure graph: gap `{}` has no closure steps", Node.NoticeID)); }
+		if Node.NoticeID.trim().is_empty() { return Err(String::from("notice-gap-graph: gap node id must not be empty")); }
+		if !Gap_IDs.insert(Node.NoticeID.clone()) { return Err(format!("notice-gap-graph: duplicate gap node `{}`", Node.NoticeID)); }
+		if Node.Body.Steps.is_empty() { return Err(format!("notice-gap-graph: gap `{}` has no closure steps", Node.NoticeID)); }
 	}
 	let mut Edges:Vec<(&str, &str, &str)> = Vec::new();
 	for (From, To, Label) in Collect(&Closure.Owns) { Edges.push((From, To, Label)); }
@@ -143,8 +143,8 @@ pub fn Validate(Closure:&GapGraphRow) -> Result<(), String> {
 	for (From, To, Label) in Collect(&Closure.Measures) { Edges.push((From, To, Label)); }
 	Check_Edges(&Edges, &Surface_IDs)?;
 	for &(Source, Target, Label) in &Collect(&Closure.Gap_Edges) {
-		if !Gap_IDs.contains(Source) { return Err(format!("surface-closure graph: gap edge `{Source}` -> `{Target}` has no gap node")); }
-		if Target != format!("Surface/{Source}").as_str() || Label.trim().is_empty() { return Err(format!("surface-closure graph: gap edge `{Source}` -> `{Target}` must target its surface")); }
+		if !Gap_IDs.contains(Source) { return Err(format!("notice-gap-graph: gap edge `{Source}` -> `{Target}` has no gap node")); }
+		if Target != format!("Surface/{Source}").as_str() || Label.trim().is_empty() { return Err(format!("notice-gap-graph: gap edge `{Source}` -> `{Target}` must target its surface")); }
 	}
 	Ok(())
 }
@@ -218,8 +218,8 @@ fn Collect<R:crate::Notice::Relation>(Edges:&[crate::Notice::Link<R>]) -> Vec<(&
 
 fn Check_Edges(Edges:&[(&str, &str, &str)], Sources:&std::collections::BTreeSet<String>) -> Result<(), String> {
 	for &(Source, Target, Label) in Edges {
-		if !Sources.contains(Source) { return Err(format!("surface-closure graph: edge `{Source}` -> `{Target}` has no source node")); }
-		if Target.trim().is_empty() || Label.trim().is_empty() { return Err(format!("surface-closure graph: edge `{Source}` -> `{Target}` has an empty target or label")); }
+		if !Sources.contains(Source) { return Err(format!("notice-gap-graph: edge `{Source}` -> `{Target}` has no source node")); }
+		if Target.trim().is_empty() || Label.trim().is_empty() { return Err(format!("notice-gap-graph: edge `{Source}` -> `{Target}` has an empty target or label")); }
 	}
 	Ok(())
 }

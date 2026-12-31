@@ -175,7 +175,7 @@ impl Struct {
 	/// One-line human summary of the measurement.
 	pub fn Summary(&self) -> String {
 		format!(
-			"surface-descriptor rows={} weight={} support={:.2} disabled={} missing_or_stub={}",
+			"notice-surface rows={} weight={} support={:.2} disabled={} missing_or_stub={}",
 			self.Total,
 			self.Measure.Weight.Value(),
 			self.Measure.Support_Score.Value(),

@@ -198,7 +198,7 @@ fn Report_Separates_Closed_Disabled_And_Open_Gaps() {
 	assert_eq!(Report.Disabled, 1);
 	assert_eq!(Report.Gaps, 1);
 	assert!(Report.Support_Score <= 100.0);
-	assert!(Report.Summary().contains("surface-closure"));
+	assert!(Report.Summary().contains("notice-report"));
 }
 
 #[test]
