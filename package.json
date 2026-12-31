@@ -30,7 +30,7 @@
 		"./*": "./*"
 	},
 	"scripts": {
-		"prepublishOnly": "sh Source/prepublishOnly.sh",
+		"prepublishOnly": "bash Source/prepublishOnly.sh",
 		"test": "vitest --run",
 		"type-check": "tsc --noEmit -p tsconfig.check.json",
 		"type-check:watch": "tsc --noEmit --watch --preserveWatchOutput -p tsconfig.check.json"
