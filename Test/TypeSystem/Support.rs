@@ -10,12 +10,12 @@
 use Common::Notice::{
 	AbilityFields,
 	Channel,
+	ContainerMeasure,
 	ContextFields,
 	Facets,
 	Kind,
 	LayoutFields,
 	LinkFields,
-	ContainerMeasure,
 	NoticeStatus,
 	OriginFields,
 	RuleFields,

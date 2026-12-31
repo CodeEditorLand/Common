@@ -43,7 +43,10 @@ fn Fn() {
 		Ok(Kind::IdentityKindEnum::VSCode)
 	);
 
-	assert_eq!(Classify::Check::Fn("Other/fetchTasks"), Ok(Kind::IdentityKindEnum::Other));
+	assert_eq!(
+		Classify::Check::Fn("Other/fetchTasks"),
+		Ok(Kind::IdentityKindEnum::Other)
+	);
 
 	assert!(Classify::Check::Fn("").is_err());
 

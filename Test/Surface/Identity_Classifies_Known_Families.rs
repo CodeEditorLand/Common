@@ -26,7 +26,10 @@ fn Fn() {
 		Kind::IdentityKindEnum::VSCode
 	);
 
-	assert_eq!(Classify::Classify::Fn("Other/fetchTasks"), Kind::IdentityKindEnum::Other);
+	assert_eq!(
+		Classify::Classify::Fn("Other/fetchTasks"),
+		Kind::IdentityKindEnum::Other
+	);
 }
 
 use Common::Surface::{

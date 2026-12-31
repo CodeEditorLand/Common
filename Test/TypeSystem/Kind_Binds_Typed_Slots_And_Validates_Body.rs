@@ -3,12 +3,20 @@
 //! ## Contract
 //!
 //! - `Kind::Validate` owns the body contract: a valid body accepts through
-//!   `Validate` and `Verify`, an invalid body refuses both with the Kind's error
-//!   (L1, L7: explicit error, no silent fallback).
+//!   `Validate` and `Verify`, an invalid body refuses both with the Kind's
+//!   error (L1, L7: explicit error, no silent fallback).
 //! - The same Kind's slots stay typed through `From_Body`: setting `Measure`,
 //!   `Rule`, `Origin` and `Facets` preserves exact typed values (L5, L12).
 
-use Common::Notice::{ContainerCount, ContainerMeasure, ContainerRatio, ContainerScore, ContainerUnit, ContainerWeight, NoticeStatus};
+use Common::Notice::{
+	ContainerCount,
+	ContainerMeasure,
+	ContainerRatio,
+	ContainerScore,
+	ContainerUnit,
+	ContainerWeight,
+	NoticeStatus,
+};
 
 use crate::Support::{Probe, ProbeBody, ProbeKind};
 
@@ -40,7 +48,10 @@ fn Fn() {
 		Unit: ContainerUnit::One(),
 		Count: ContainerCount::New(3),
 		Weight: ContainerWeight::New(9),
-		Coverage: ContainerRatio::Coverage(ContainerCount::New(3), ContainerCount::New(3)),
+		Coverage: ContainerRatio::Coverage(
+			ContainerCount::New(3),
+			ContainerCount::New(3),
+		),
 		Fulfillment: ContainerRatio::default(),
 		Support_Score: ContainerScore::New(0.75, ContainerWeight::New(9)),
 		Disabled: ContainerCount::New(1),

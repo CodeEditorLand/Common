@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `AssetGraph`: one typed node per materialized file with path, kind,
-//!   MIME, route, bytes and optional SHA-256, its canonical digest and its
+//! - `AssetGraph`: one typed node per materialized file with path, kind, MIME,
+//!   route, bytes and optional SHA-256, its canonical digest and its
 //!   reader/writer/validator.
 //! - `ResourceTable`: the typed `land.rest.resource-table.v1` document, its
 //!   classifier, collector, digest, reader, writer, validator, materializer and

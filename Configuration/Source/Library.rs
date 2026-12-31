@@ -93,18 +93,22 @@ pub mod Generated;
 pub mod Vocabulary;
 
 /// canonical Container/Notice domain subjects and aliases over the Carrier core
-/// (`Notice<Subject> = Container<Subject>`, `Row`/`Link`/`Facet`/`Channel`/`Placeholder`)
+/// (`Notice<Subject> = Container<Subject>`,
+/// `Row`/`Link`/`Facet`/`Channel`/`Placeholder`)
 pub mod Notice;
 
-/// Notice supporting closed enums, views and re-exports over the canonical Container/Notice rows
+/// Notice supporting closed enums, views and re-exports over the canonical
+/// Container/Notice rows
 pub mod NoticeSupport;
 
-/// typed reader/projection surface over persisted Container/Carrier knowledge rows
+/// typed reader/projection surface over persisted Container/Carrier knowledge
+/// rows
 pub mod Knowledge;
 
-/// thin domain namespace for `Notice<SurfaceKind>`: Kind/Pattern/State, Descriptor,
-/// Validate, Measurement, Runtime, and folded TypeShape/Facet/Channel/Mapping/Gap/
-/// Project/Operation/Report/Process/Knowledge/Effect modules
+/// thin domain namespace for `Notice<SurfaceKind>`: Kind/Pattern/State,
+/// Descriptor, Validate, Measurement, Runtime, and folded
+/// TypeShape/Facet/Channel/Mapping/Gap/ Project/Operation/Report/Process/
+/// Knowledge/Effect modules
 pub mod Surface;
 
 /// transport layer and telemetry
@@ -175,6 +179,8 @@ pub use Domain::{
 	RouteShell,
 	TauriConfig,
 };
-/// Canonical Type Ontology layer (Carrier::Ontology): metadata/classification inside the Container/Carrier algebra, re-exported at the Common crate root.
+/// Canonical Type Ontology layer (Carrier::Ontology):
+/// metadata/classification inside the Container/Carrier algebra,
+/// re-exported at the Common crate root.
 pub use Carrier::Ontology;
 pub use Communication::{Telemetry, Transport};

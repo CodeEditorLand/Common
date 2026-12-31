@@ -37,7 +37,8 @@ fn Root(Members: Vec<ContainerRef>, Sorts: Vec<SortKind::Enum>) -> Universe {
 
 #[test]
 fn Fn() {
-	let Universe = Root(vec![Resolved("Entity:a")], SortKind::Enum::ALL.to_vec());
+	let Universe =
+		Root(vec![Resolved("Entity:a")], SortKind::Enum::ALL.to_vec());
 
 	assert_eq!(Universe.NoticeID, "Universe:root");
 
@@ -62,7 +63,8 @@ fn Fn() {
 
 	assert!(!Self_Member.Excludes_Self());
 
-	let Duplicate_Sort = Root(vec![], vec![SortKind::Enum::Entity, SortKind::Enum::Entity]);
+	let Duplicate_Sort =
+		Root(vec![], vec![SortKind::Enum::Entity, SortKind::Enum::Entity]);
 
 	assert!(Duplicate_Sort.Validate().is_err());
 
@@ -77,7 +79,8 @@ fn Fn() {
 
 	assert!(Duplicate_Member.Validate().is_err());
 
-	let Invalid_Member = Root(vec![ContainerRef::Pending(String::new())], vec![]);
+	let Invalid_Member =
+		Root(vec![ContainerRef::Pending(String::new())], vec![]);
 
 	assert!(Invalid_Member.Validate().is_err());
 

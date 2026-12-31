@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - Members/Children derive only from Contains (From == Parent) and PartOf
-//!   (To == Parent) links; non-containment links never add members and repeated
+//! - Members/Children derive only from Contains (From == Parent) and PartOf (To
+//!   == Parent) links; non-containment links never add members and repeated
 //!   containment links deduplicate (L9 single graph source).
 //! - `Is_Acyclic` rejects any Contains/PartOf cycle but allows cycles through
 //!   non-containment relations (L4).
@@ -82,9 +82,11 @@ fn Fn() {
 
 	let mut Cyclic = Graph.clone();
 
-	Cyclic
-		.Links
-		.push(Link("Container:B", "Container:A", RelationKind::Enum::Contains));
+	Cyclic.Links.push(Link(
+		"Container:B",
+		"Container:A",
+		RelationKind::Enum::Contains,
+	));
 
 	assert!(!Cyclic.Is_Acyclic());
 
@@ -92,17 +94,21 @@ fn Fn() {
 
 	let mut Self_Cycle = Graph.clone();
 
-	Self_Cycle
-		.Links
-		.push(Link("Container:A", "Container:A", RelationKind::Enum::Contains));
+	Self_Cycle.Links.push(Link(
+		"Container:A",
+		"Container:A",
+		RelationKind::Enum::Contains,
+	));
 
 	assert!(!Self_Cycle.Is_Acyclic());
 
 	let mut Non_Containment_Cycle = Graph.clone();
 
-	Non_Containment_Cycle
-		.Links
-		.push(Link("Container:A", "Container:B", RelationKind::Enum::RefersTo));
+	Non_Containment_Cycle.Links.push(Link(
+		"Container:A",
+		"Container:B",
+		RelationKind::Enum::RefersTo,
+	));
 
 	assert!(Non_Containment_Cycle.Is_Acyclic());
 
@@ -116,21 +122,29 @@ fn Fn() {
 
 	let mut Missing_Endpoint = Graph.clone();
 
-	Missing_Endpoint
-		.Links
-		.push(Link("Container:A", "Container:Missing", RelationKind::Enum::Contains));
+	Missing_Endpoint.Links.push(Link(
+		"Container:A",
+		"Container:Missing",
+		RelationKind::Enum::Contains,
+	));
 
 	assert!(Missing_Endpoint.Validate().is_err());
 
 	let mut Empty_Endpoint = Graph.clone();
 
-	Empty_Endpoint
-		.Links
-		.push(Link("Container:A", "", RelationKind::Enum::Contains));
+	Empty_Endpoint.Links.push(Link(
+		"Container:A",
+		"",
+		RelationKind::Enum::Contains,
+	));
 
 	assert!(Empty_Endpoint.Validate().is_err());
 
-	Graph.Links.push(Link("Container:B", "Container:C", RelationKind::Enum::Contains));
+	Graph.Links.push(Link(
+		"Container:B",
+		"Container:C",
+		RelationKind::Enum::Contains,
+	));
 
 	assert!(Graph.Validate().is_ok());
 

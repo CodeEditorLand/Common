@@ -3,7 +3,7 @@
 /// Every vocabulary constant that names a channel holds that channel's wire.
 #[test]
 fn Fn() {
-	let Channels:Vec<(&str, &str, String)> = Enum::All()
+	let Channels: Vec<(&str, &str, String)> = Enum::All()
 		.iter()
 		.map(|Variant| {
 			(Variant.Name(), Variant.AsStr(), Normalize(Variant.Name()))

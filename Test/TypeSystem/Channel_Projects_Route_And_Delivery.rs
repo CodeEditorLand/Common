@@ -12,7 +12,12 @@
 
 use std::collections::BTreeSet;
 
-use Common::Notice::{Channel, ChannelKind, NoticeChannelDelivery, NoticeChannelRoute};
+use Common::Notice::{
+	Channel,
+	ChannelKind,
+	NoticeChannelDelivery,
+	NoticeChannelRoute,
+};
 
 #[test]
 fn Fn() {

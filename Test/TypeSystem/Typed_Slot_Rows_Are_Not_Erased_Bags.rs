@@ -3,12 +3,14 @@
 //! ## Contract
 //!
 //! - Rule/Origin/Measure/Context/Link/Ability/View/Store/Layout/Wire/Shape slot
-//!   rows are structured typed rows with named fields, not erased key/value bags
-//!   (L1, L12).
-//! - `ContainerMeasure` carries typed Count/Weight/Support_Score/Coverage/Disabled
-//!   measurement fields (L8); equal values compare equal despite the score
-//!   float, and distinct typed values remain distinct.
-//! - Default slot rows are empty, so `From_Body` starts from a valid zero state.
+//!   rows are structured typed rows with named fields, not erased key/value
+//!   bags (L1, L12).
+//! - `ContainerMeasure` carries typed
+//!   Count/Weight/Support_Score/Coverage/Disabled measurement fields (L8);
+//!   equal values compare equal despite the score float, and distinct typed
+//!   values remain distinct.
+//! - Default slot rows are empty, so `From_Body` starts from a valid zero
+//!   state.
 
 use Common::Notice::{
 	AbilityFields,
@@ -180,7 +182,10 @@ fn Fn() {
 		Unit: ContainerUnit::One(),
 		Count: ContainerCount::New(3),
 		Weight: ContainerWeight::New(9),
-		Coverage: ContainerRatio::Coverage(ContainerCount::New(3), ContainerCount::New(3)),
+		Coverage: ContainerRatio::Coverage(
+			ContainerCount::New(3),
+			ContainerCount::New(3),
+		),
 		Fulfillment: ContainerRatio::default(),
 		Support_Score: ContainerScore::New(0.75, ContainerWeight::New(9)),
 		Disabled: ContainerCount::New(1),
@@ -190,10 +195,7 @@ fn Fn() {
 
 	assert_ne!(
 		Measure,
-		ContainerMeasure {
-			Count: ContainerCount::New(4),
-			..Measure.clone()
-		}
+		ContainerMeasure { Count: ContainerCount::New(4), ..Measure.clone() }
 	);
 
 	assert_ne!(

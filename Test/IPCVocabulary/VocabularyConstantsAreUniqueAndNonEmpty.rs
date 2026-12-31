@@ -3,7 +3,7 @@
 /// The vocabulary holds no empty or duplicate wire strings.
 #[test]
 fn Fn() {
-	let mut Seen:BBTreeSet<&str> = BBTreeSet::new();
+	let mut Seen: BBTreeSet<&str> = BBTreeSet::new();
 
 	for (Name, Value) in Constants {
 		assert!(

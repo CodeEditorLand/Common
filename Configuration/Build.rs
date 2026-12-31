@@ -79,18 +79,19 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-const TaxonomySource:&str = "../../../Substrate/Hosted/Source/ErrorTaxonomy.rs";
+const TaxonomySource: &str =
+	"../../../Substrate/Hosted/Source/ErrorTaxonomy.rs";
 
-const TelemetrySchemaSource:&str =
+const TelemetrySchemaSource: &str =
 	"Configuration/Source/Communication/Telemetry/Schema.rs";
 
-const ProviderRegistrationSource:&str =
+const ProviderRegistrationSource: &str =
 	"Configuration/Source/Provider/Registration.rs";
 
-const TransportPolicySource:&str =
+const TransportPolicySource: &str =
 	"Configuration/Source/Communication/Transport/Policy.rs";
 
-const ChannelRegistrySource:&str =
+const ChannelRegistrySource: &str =
 	"Configuration/Source/Workbench/IPC/Channel.rs";
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
@@ -110,7 +111,7 @@ fn EmitErrorTaxonomy() -> Result<(), Box<dyn std::error::Error>> {
 
 	EmitProjection(
 		{
-			let Eliminated:&str =
+			let Eliminated: &str =
 				"Configuration/Source/Generated/ErrorTaxonomy.rs";
 			Eliminated
 		},
@@ -119,7 +120,7 @@ fn EmitErrorTaxonomy() -> Result<(), Box<dyn std::error::Error>> {
 
 	EmitProjection(
 		{
-			let Eliminated:&str = "TypeScript/Function/ErrorTaxonomy.ts";
+			let Eliminated: &str = "TypeScript/Function/ErrorTaxonomy.ts";
 			Eliminated
 		},
 		&Hosted::ErrorTaxonomy::Render_TypeScript(),
@@ -127,7 +128,7 @@ fn EmitErrorTaxonomy() -> Result<(), Box<dyn std::error::Error>> {
 
 	EmitProjection(
 		{
-			let Eliminated:&str =
+			let Eliminated: &str =
 				"TypeScript/Function/ErrorTaxonomy/Constants.ts";
 			Eliminated
 		},
@@ -139,13 +140,13 @@ fn EmitErrorTaxonomy() -> Result<(), Box<dyn std::error::Error>> {
 
 /// Emit a `rerun-if-changed` directive only for an existing path: Cargo treats
 /// a watched missing path as stale on every build.
-fn Watch_Existing(At:&str) {
+fn Watch_Existing(At: &str) {
 	if std::path::Path::new(At).exists() {
 		println!("cargo:rerun-if-changed={At}");
 	}
 }
 
-fn EmitProjection(Path:&str, Content:&str) -> std::io::Result<()> {
+fn EmitProjection(Path: &str, Content: &str) -> std::io::Result<()> {
 	let Banner = Hosted::Provenance::Line::Versioned::Fn("Common Build", "1");
 
 	let Content = match Content.starts_with(&Banner) {
@@ -168,7 +169,7 @@ fn EmitTelemetrySchema() -> Result<(), Box<dyn std::error::Error>> {
 
 	EmitProjection(
 		{
-			let Eliminated:&str =
+			let Eliminated: &str =
 				"Configuration/Source/Generated/TelemetrySchema.rs";
 			Eliminated
 		},
@@ -177,7 +178,7 @@ fn EmitTelemetrySchema() -> Result<(), Box<dyn std::error::Error>> {
 
 	EmitProjection(
 		{
-			let Eliminated:&str = "TypeScript/Generated/TelemetrySchema.ts";
+			let Eliminated: &str = "TypeScript/Generated/TelemetrySchema.ts";
 			Eliminated
 		},
 		&TelemetrySchema::Render_TypeScript(),
@@ -185,7 +186,7 @@ fn EmitTelemetrySchema() -> Result<(), Box<dyn std::error::Error>> {
 
 	EmitProjection(
 		{
-			let Eliminated:&str =
+			let Eliminated: &str =
 				"TypeScript/Generated/TelemetrySchema/Constants.ts";
 			Eliminated
 		},
@@ -204,7 +205,7 @@ fn EmitProviderRegistration() -> Result<(), Box<dyn std::error::Error>> {
 
 	EmitProjection(
 		{
-			let Eliminated:&str =
+			let Eliminated: &str =
 				"Configuration/Source/Generated/ProviderRegistration.rs";
 			Eliminated
 		},
@@ -213,7 +214,7 @@ fn EmitProviderRegistration() -> Result<(), Box<dyn std::error::Error>> {
 
 	EmitProjection(
 		{
-			let Eliminated:&str = "TypeScript/Generated/ProviderRegistration/ProviderRegistration.ts";
+			let Eliminated: &str = "TypeScript/Generated/ProviderRegistration/ProviderRegistration.ts";
 			Eliminated
 		},
 		&ProviderRegistration::Render_TypeScript(),
@@ -239,7 +240,7 @@ fn EmitTransportPolicy() -> Result<(), Box<dyn std::error::Error>> {
 
 	EmitProjection(
 		{
-			let Eliminated:&str =
+			let Eliminated: &str =
 				"Configuration/Source/Generated/TransportPolicy.rs";
 			Eliminated
 		},
@@ -248,7 +249,7 @@ fn EmitTransportPolicy() -> Result<(), Box<dyn std::error::Error>> {
 
 	EmitProjection(
 		{
-			let Eliminated:&str = "TypeScript/Generated/TransportPolicy.ts";
+			let Eliminated: &str = "TypeScript/Generated/TransportPolicy.ts";
 			Eliminated
 		},
 		&TransportPolicy::Render_TypeScript(&Wires),
@@ -256,7 +257,7 @@ fn EmitTransportPolicy() -> Result<(), Box<dyn std::error::Error>> {
 
 	EmitProjection(
 		{
-			let Eliminated:&str =
+			let Eliminated: &str =
 				"TypeScript/Generated/TransportPolicy/Policy.ts";
 			Eliminated
 		},
@@ -265,7 +266,7 @@ fn EmitTransportPolicy() -> Result<(), Box<dyn std::error::Error>> {
 
 	EmitProjection(
 		{
-			let Eliminated:&str =
+			let Eliminated: &str =
 				"TypeScript/Generated/TransportPolicy/Constants.ts";
 			Eliminated
 		},

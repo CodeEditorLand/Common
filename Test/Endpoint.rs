@@ -19,28 +19,28 @@ use Common::Endpoint::{
 };
 
 fn Row_Of(
-	Service:&str,
+	Service: &str,
 
-	Port:u16,
+	Port: u16,
 
-	Override:&str,
+	Override: &str,
 
-	Aliases:&'static [&'static str],
+	Aliases: &'static [&'static str],
 ) -> Row {
 	Row {
-		Service:Box::leak(Service.to_string().into_boxed_str()),
+		Service: Box::leak(Service.to_string().into_boxed_str()),
 
-		DefaultPort:Port,
+		DefaultPort: Port,
 
-		Host:"127.0.0.1",
+		Host: "127.0.0.1",
 
-		EnvironmentOverride:Box::leak(Override.to_string().into_boxed_str()),
+		EnvironmentOverride: Box::leak(Override.to_string().into_boxed_str()),
 
 		Aliases,
 
-		Protocol:"gRPC",
+		Protocol: "gRPC",
 
-		Owner:"Test",
+		Owner: "Test",
 	}
 }
 
@@ -48,7 +48,7 @@ fn Row_Of(
 fn Authored_Table_Is_Valid_And_Carries_The_Fixed_Defaults() {
 	assert_eq!(Validate::Fn(Table::Rows), Ok(()));
 
-	let Ports:Vec<u16> =
+	let Ports: Vec<u16> =
 		Table::Rows.iter().map(|Each| Each.DefaultPort).collect();
 
 	assert_eq!(Ports, vec![50051, 50052, 50053, 50050, 5051, 5052, 9222]);
@@ -92,7 +92,7 @@ fn Duplicate_Binding_And_Override_Are_Refused() {
 
 #[test]
 fn Resolve_Prefers_Primary_Then_Alias_Then_Default() {
-	let Unset = |_:&str| None;
+	let Unset = |_: &str| None;
 
 	assert_eq!(Resolve::Fn(Table::Rows, "MountaingRPC", Unset), Ok(50051));
 
@@ -105,31 +105,31 @@ fn Resolve_Prefers_Primary_Then_Alias_Then_Default() {
 
 	assert_eq!(Resolve::Fn(Table::Rows, "WebView2CDP", Unset), Ok(9222));
 
-	let CDP = |Name:&str| (Name == "CdpPort").then(|| "9333".to_string());
+	let CDP = |Name: &str| (Name == "CdpPort").then(|| "9333".to_string());
 
 	assert_eq!(Resolve::Fn(Table::Rows, "WebView2CDP", CDP), Ok(9333));
 
-	let Primary = |Name:&str| {
+	let Primary = |Name: &str| {
 		(Name == "NetworkMountainPort").then(|| "51051".to_string())
 	};
 
 	assert_eq!(Resolve::Fn(Table::Rows, "MountaingRPC", Primary), Ok(51051));
 
-	let Alias = |Name:&str| {
+	let Alias = |Name: &str| {
 		(Name == "MOUNTAIN_GRPC_PORT").then(|| " 51052 ".to_string())
 	};
 
 	assert_eq!(Resolve::Fn(Table::Rows, "MountaingRPC", Alias), Ok(51052));
 
 	let Runtime =
-		|Name:&str| (Name == "COCOON_GRPC_PORT").then(|| "51053".to_string());
+		|Name: &str| (Name == "COCOON_GRPC_PORT").then(|| "51053".to_string());
 
 	assert_eq!(Resolve::Fn(Table::Rows, "CocoongRPC", Runtime), Ok(51053));
 }
 
 #[test]
 fn Resolve_Refuses_Invalid_Overrides_And_Unknown_Services() {
-	let Invalid = |_:&str| Some("not-a-port".to_string());
+	let Invalid = |_: &str| Some("not-a-port".to_string());
 
 	assert_eq!(
 		Resolve::Fn(Table::Rows, "MountaingRPC", Invalid),
@@ -138,14 +138,14 @@ fn Resolve_Refuses_Invalid_Overrides_And_Unknown_Services() {
 		))
 	);
 
-	let Zero = |_:&str| Some("0".to_string());
+	let Zero = |_: &str| Some("0".to_string());
 
 	assert!(matches!(
 		Resolve::Fn(Table::Rows, "CocoongRPC", Zero),
 		Err(Error::Invalid_Override(_))
 	));
 
-	let Unset = |_:&str| None;
+	let Unset = |_: &str| None;
 
 	assert_eq!(
 		Resolve::Fn(Table::Rows, "Missing", Unset),

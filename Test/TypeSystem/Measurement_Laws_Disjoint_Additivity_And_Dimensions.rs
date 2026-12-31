@@ -7,7 +7,8 @@
 //!   typed quantities (L8).
 //! - `ContainerCount`/`ContainerWeight` add with overflow-safe checked and
 //!   saturating forms; ratios refuse a positive numerator over a zero
-//!   denominator; Coverage/Fulfillment/Progress are numerator/denominator ratios.
+//!   denominator; Coverage/Fulfillment/Progress are numerator/denominator
+//!   ratios.
 //! - `ContainerDimension` is closed: labels round-trip, unknown labels refuse,
 //!   and every dimension's unit is the one Container unit.
 //! - Range/Delta/Rate/Score validate their invariants (start <= end, positive
@@ -18,6 +19,7 @@
 use std::collections::BTreeSet;
 
 use Common::Notice::{
+	C,
 	ContainerCount,
 	ContainerDelta,
 	ContainerDiff,
@@ -35,7 +37,6 @@ use Common::Notice::{
 	ContainerWeight,
 	CoverageDimension,
 	WeightDimension,
-	C,
 };
 
 #[test]
@@ -54,22 +55,33 @@ fn Fn() {
 
 	assert_eq!(ContainerCount::Zero().Value(), 0);
 
-	assert_eq!(ContainerCount::New(u64::MAX).Checked_Add(ContainerCount::New(1)), None);
+	assert_eq!(
+		ContainerCount::New(u64::MAX).Checked_Add(ContainerCount::New(1)),
+		None
+	);
 
 	assert_eq!(
 		ContainerCount::New(u64::MAX).Saturating_Add(ContainerCount::New(1)),
 		ContainerCount::New(u64::MAX)
 	);
 
-	assert_eq!(ContainerCount::New(5).Saturating_Sub(ContainerCount::New(2)), ContainerCount::New(3));
+	assert_eq!(
+		ContainerCount::New(5).Saturating_Sub(ContainerCount::New(2)),
+		ContainerCount::New(3)
+	);
 
-	assert_eq!(ContainerCount::New(5).Saturating_Sub(ContainerCount::New(9)), ContainerCount::New(0));
+	assert_eq!(
+		ContainerCount::New(5).Saturating_Sub(ContainerCount::New(9)),
+		ContainerCount::New(0)
+	);
 
-	assert_eq!(ContainerCount::New(2) + ContainerCount::New(3), ContainerCount::New(5));
+	assert_eq!(
+		ContainerCount::New(2) + ContainerCount::New(3),
+		ContainerCount::New(5)
+	);
 
-	let Summed: ContainerCount = [ContainerCount::New(1), ContainerCount::New(2)]
-		.into_iter()
-		.sum();
+	let Summed: ContainerCount =
+		[ContainerCount::New(1), ContainerCount::New(2)].into_iter().sum();
 
 	assert_eq!(Summed, ContainerCount::New(3));
 
@@ -77,11 +89,17 @@ fn Fn() {
 
 	assert_eq!(ContainerWeight::New(4).Value(), 4);
 
-	assert_eq!(ContainerWeight::New(2) + ContainerWeight::New(3), ContainerWeight::New(5));
+	assert_eq!(
+		ContainerWeight::New(2) + ContainerWeight::New(3),
+		ContainerWeight::New(5)
+	);
 
 	assert_eq!(format!("{}", ContainerWeight::New(4)), "4w");
 
-	let Ratio = ContainerRatio::Coverage(ContainerCount::New(3), ContainerCount::New(4));
+	let Ratio = ContainerRatio::Coverage(
+		ContainerCount::New(3),
+		ContainerCount::New(4),
+	);
 
 	assert_eq!(Ratio.Value(), Some(0.75));
 
@@ -103,26 +121,38 @@ fn Fn() {
 
 	assert!(Empty.Validate().is_ok());
 
-	let Invalid = ContainerRatio::New(ContainerCount::New(1), ContainerCount::Zero());
+	let Invalid =
+		ContainerRatio::New(ContainerCount::New(1), ContainerCount::Zero());
 
 	assert_eq!(Invalid.Value(), None);
 
 	assert!(Invalid.Validate().is_err());
 
 	assert_eq!(
-		ContainerRatio::Fulfillment(ContainerCount::New(1), ContainerCount::New(2)).Value(),
+		ContainerRatio::Fulfillment(
+			ContainerCount::New(1),
+			ContainerCount::New(2)
+		)
+		.Value(),
 		Some(0.5)
 	);
 
 	assert_eq!(
-		ContainerRatio::Progress(ContainerCount::New(2), ContainerCount::New(5)).Value(),
+		ContainerRatio::Progress(
+			ContainerCount::New(2),
+			ContainerCount::New(5)
+		)
+		.Value(),
 		Some(0.4)
 	);
 
 	let mut Dimensions = BTreeSet::new();
 
 	for Dimension in ContainerDimension::Enum::ALL {
-		assert_eq!(ContainerDimension::Enum::From_Str(Dimension.As_Str()), Some(*Dimension));
+		assert_eq!(
+			ContainerDimension::Enum::From_Str(Dimension.As_Str()),
+			Some(*Dimension)
+		);
 
 		assert!(Dimensions.insert(Dimension.As_Str()));
 
@@ -133,7 +163,10 @@ fn Fn() {
 
 	assert_eq!(ContainerDimension::Enum::From_Str("Unknown"), None);
 
-	assert_eq!(ContainerDimension::Enum::default(), ContainerDimension::Enum::Count);
+	assert_eq!(
+		ContainerDimension::Enum::default(),
+		ContainerDimension::Enum::Count
+	);
 
 	let Coverage = ContainerQuantity::<CoverageDimension>::New(
 		ContainerCount::New(2),
@@ -147,11 +180,16 @@ fn Fn() {
 	assert_eq!(Coverage.Weight, ContainerWeight::New(5));
 
 	assert_eq!(
-		ContainerQuantity::<WeightDimension>::New(ContainerCount::Zero(), ContainerWeight::New(1)).Dimension(),
+		ContainerQuantity::<WeightDimension>::New(
+			ContainerCount::Zero(),
+			ContainerWeight::New(1)
+		)
+		.Dimension(),
 		ContainerDimension::Enum::Weight
 	);
 
-	let Range = ContainerRange::New(ContainerCount::New(1), ContainerCount::New(3));
+	let Range =
+		ContainerRange::New(ContainerCount::New(1), ContainerCount::New(3));
 
 	assert_eq!(Range.Len(), ContainerCount::New(2));
 
@@ -167,7 +205,8 @@ fn Fn() {
 
 	assert!(Range.Validate().is_ok());
 
-	let Reversed = ContainerRange::New(ContainerCount::New(3), ContainerCount::New(1));
+	let Reversed =
+		ContainerRange::New(ContainerCount::New(3), ContainerCount::New(1));
 
 	assert!(Reversed.Is_Empty());
 
@@ -175,9 +214,16 @@ fn Fn() {
 
 	assert!(Reversed.Validate().is_err());
 
-	assert!(ContainerRange::New(ContainerCount::New(2), ContainerCount::New(2)).Is_Empty());
+	assert!(
+		ContainerRange::New(ContainerCount::New(2), ContainerCount::New(2))
+			.Is_Empty()
+	);
 
-	assert!(ContainerRange::New(ContainerCount::New(2), ContainerCount::New(2)).Validate().is_ok());
+	assert!(
+		ContainerRange::New(ContainerCount::New(2), ContainerCount::New(2))
+			.Validate()
+			.is_ok()
+	);
 
 	let Delta = ContainerDelta::New(
 		ContainerCount::New(2),
@@ -195,7 +241,10 @@ fn Fn() {
 
 	let _: ContainerDiff = Delta;
 
-	let Rate = ContainerRate::New(ContainerCount::New(4), ContainerRange::New(ContainerCount::Zero(), ContainerCount::New(2)));
+	let Rate = ContainerRate::New(
+		ContainerCount::New(4),
+		ContainerRange::New(ContainerCount::Zero(), ContainerCount::New(2)),
+	);
 
 	assert_eq!(Rate.Value(), Some(2.0));
 
@@ -210,12 +259,14 @@ fn Fn() {
 
 	assert!(Empty_Span.Validate().is_err());
 
-	assert!(ContainerRate::New(
-		ContainerCount::Zero(),
-		ContainerRange::New(ContainerCount::New(1), ContainerCount::New(1)),
-	)
-	.Validate()
-	.is_ok());
+	assert!(
+		ContainerRate::New(
+			ContainerCount::Zero(),
+			ContainerRange::New(ContainerCount::New(1), ContainerCount::New(1)),
+		)
+		.Validate()
+		.is_ok()
+	);
 
 	let Score = ContainerScore::New(80.0, ContainerWeight::New(2));
 
@@ -223,17 +274,28 @@ fn Fn() {
 
 	assert!(Score.Validate().is_ok());
 
-	assert!(ContainerScore::New(101.0, ContainerWeight::New(1)).Validate().is_err());
+	assert!(
+		ContainerScore::New(101.0, ContainerWeight::New(1)).Validate().is_err()
+	);
 
-	assert!(ContainerScore::New(-1.0, ContainerWeight::New(1)).Validate().is_err());
+	assert!(
+		ContainerScore::New(-1.0, ContainerWeight::New(1)).Validate().is_err()
+	);
 
-	assert!(ContainerScore::New(f64::NAN, ContainerWeight::New(1)).Validate().is_err());
+	assert!(
+		ContainerScore::New(f64::NAN, ContainerWeight::New(1))
+			.Validate()
+			.is_err()
+	);
 
 	let Measure = ContainerMeasure {
 		Unit: ContainerUnit::One(),
 		Count: ContainerCount::New(4),
 		Weight: ContainerWeight::New(10),
-		Coverage: ContainerRatio::Coverage(ContainerCount::New(3), ContainerCount::New(4)),
+		Coverage: ContainerRatio::Coverage(
+			ContainerCount::New(3),
+			ContainerCount::New(4),
+		),
 		Fulfillment: ContainerRatio::default(),
 		Support_Score: ContainerScore::New(80.0, ContainerWeight::New(10)),
 		Disabled: ContainerCount::New(1),
@@ -247,17 +309,29 @@ fn Fn() {
 
 	assert_eq!(Measure.Disabled, ContainerCount::New(1));
 
-	assert_eq!(Measure.Coverage, ContainerRatio::Coverage(ContainerCount::New(3), ContainerCount::New(4)));
+	assert_eq!(
+		Measure.Coverage,
+		ContainerRatio::Coverage(
+			ContainerCount::New(3),
+			ContainerCount::New(4)
+		)
+	);
 
 	assert_eq!(Measure.Fulfillment, ContainerRatio::default());
 
-	assert_eq!(Measure.Support_Score, ContainerScore::New(80.0, ContainerWeight::New(10)));
+	assert_eq!(
+		Measure.Support_Score,
+		ContainerScore::New(80.0, ContainerWeight::New(10))
+	);
 
 	assert!(Measure.Validate().is_ok());
 
 	let Zero = ContainerMeasure::default();
 
-	assert_eq!(Zero.Coverage, ContainerRatio::New(ContainerCount::Zero(), ContainerCount::Zero()));
+	assert_eq!(
+		Zero.Coverage,
+		ContainerRatio::New(ContainerCount::Zero(), ContainerCount::Zero())
+	);
 
 	assert!(Zero.Validate().is_ok());
 
@@ -272,18 +346,36 @@ fn Fn() {
 	assert_eq!(Total.Disabled, ContainerCount::New(2));
 
 	assert_eq!(
-		ContainerMeasure::Coverage_Of(ContainerCount::New(1), ContainerCount::New(2)),
-		ContainerRatio::Coverage(ContainerCount::New(1), ContainerCount::New(2))
+		ContainerMeasure::Coverage_Of(
+			ContainerCount::New(1),
+			ContainerCount::New(2)
+		),
+		ContainerRatio::Coverage(
+			ContainerCount::New(1),
+			ContainerCount::New(2)
+		)
 	);
 
 	assert_eq!(
-		ContainerMeasure::Fulfillment_Of(ContainerCount::New(1), ContainerCount::New(2)),
-		ContainerRatio::Fulfillment(ContainerCount::New(1), ContainerCount::New(2))
+		ContainerMeasure::Fulfillment_Of(
+			ContainerCount::New(1),
+			ContainerCount::New(2)
+		),
+		ContainerRatio::Fulfillment(
+			ContainerCount::New(1),
+			ContainerCount::New(2)
+		)
 	);
 
 	assert_eq!(
-		ContainerMeasure::Progress_Of(ContainerCount::New(1), ContainerCount::New(2)),
-		ContainerRatio::Progress(ContainerCount::New(1), ContainerCount::New(2))
+		ContainerMeasure::Progress_Of(
+			ContainerCount::New(1),
+			ContainerCount::New(2)
+		),
+		ContainerRatio::Progress(
+			ContainerCount::New(1),
+			ContainerCount::New(2)
+		)
 	);
 
 	let Sample = ContainerSample {

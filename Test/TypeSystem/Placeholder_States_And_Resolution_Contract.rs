@@ -8,13 +8,18 @@
 //! - Score orders Resolved highest, Missing/Unresolved zero, Stub below
 //!   FallbackOnly.
 //! - A Placeholder is countable as exactly 1 C and is not a Link.
-//! - `Validate` refuses an empty Slot and a Resolved state without a
-//!   resolution identity; `Resolve` sets Resolved plus identity; `Mark_Missing`
-//!   sets Missing.
+//! - `Validate` refuses an empty Slot and a Resolved state without a resolution
+//!   identity; `Resolve` sets Resolved plus identity; `Mark_Missing` sets
+//!   Missing.
 
 use std::collections::BTreeSet;
 
-use Common::Notice::{ContainerCount, Placeholder, PlaceholderFields, PlaceholderState};
+use Common::Notice::{
+	ContainerCount,
+	Placeholder,
+	PlaceholderFields,
+	PlaceholderState,
+};
 
 fn Hole(State: PlaceholderState::Enum, Resolution: &str) -> Placeholder {
 	Placeholder::From_Body(
@@ -40,11 +45,17 @@ fn Fn() {
 	let mut Labels = BTreeSet::new();
 
 	for State in PlaceholderState::Enum::ALL {
-		assert_eq!(PlaceholderState::Enum::From_Str(State.As_Str()), Some(*State));
+		assert_eq!(
+			PlaceholderState::Enum::From_Str(State.As_Str()),
+			Some(*State)
+		);
 
 		assert!(Labels.insert(State.As_Str()));
 
-		assert_eq!(State.Is_Resolved(), matches!(State, PlaceholderState::Enum::Resolved));
+		assert_eq!(
+			State.Is_Resolved(),
+			matches!(State, PlaceholderState::Enum::Resolved)
+		);
 
 		assert_eq!(
 			State.Is_Unresolved(),
@@ -60,7 +71,10 @@ fn Fn() {
 
 		assert_eq!(
 			State.Is_Missing_Or_Stub(),
-			matches!(State, PlaceholderState::Enum::Missing | PlaceholderState::Enum::Stub)
+			matches!(
+				State,
+				PlaceholderState::Enum::Missing | PlaceholderState::Enum::Stub
+			)
 		);
 	}
 
@@ -68,7 +82,10 @@ fn Fn() {
 
 	assert_eq!(PlaceholderState::Enum::From_Str("Unknown"), None);
 
-	assert_eq!(PlaceholderState::Enum::default(), PlaceholderState::Enum::Reserved);
+	assert_eq!(
+		PlaceholderState::Enum::default(),
+		PlaceholderState::Enum::Reserved
+	);
 
 	assert_eq!(PlaceholderState::Enum::Missing.Score(), 0);
 
@@ -80,7 +97,10 @@ fn Fn() {
 
 	assert_eq!(PlaceholderState::Enum::Resolved.Score(), 100);
 
-	assert!(PlaceholderState::Enum::Stub.Score() < PlaceholderState::Enum::FallbackOnly.Score());
+	assert!(
+		PlaceholderState::Enum::Stub.Score()
+			< PlaceholderState::Enum::FallbackOnly.Score()
+	);
 
 	let Missing = Hole(PlaceholderState::Enum::Missing, "");
 
@@ -102,7 +122,11 @@ fn Fn() {
 
 	assert!(Hole(PlaceholderState::Enum::Resolved, "").Validate().is_err());
 
-	assert!(Hole(PlaceholderState::Enum::Resolved, "Entity:resolved").Validate().is_ok());
+	assert!(
+		Hole(PlaceholderState::Enum::Resolved, "Entity:resolved")
+			.Validate()
+			.is_ok()
+	);
 
 	let mut Hole_Row = Hole(PlaceholderState::Enum::Missing, "");
 

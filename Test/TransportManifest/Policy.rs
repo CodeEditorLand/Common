@@ -16,27 +16,27 @@ fn Fn() {
 
 	use Common::Generated::TransportPolicy::{
 		Backpressure,
-		TRANSPORT_CARRIER_POLICIES,
 		CHANNEL_POLICIES,
 		COALESCING_POLICIES,
 		Cancellation,
-		TransportCarrier,
 		Coalescing,
-		ENVELOPE_FIELDS,
 		Correlation,
+		ENVELOPE_FIELDS,
 		ErrorShape,
 		FieldRole,
 		Framing,
 		LENGTH_PREFIX_HEADER_BYTES,
-		ResolveTransportCarrier,
 		ResolveChannel,
 		ResolveCoalescing,
 		ResolveField,
+		ResolveTransportCarrier,
 		TAURI_COALESCE_CAPACITY,
 		TAURI_COALESCE_MAX_BYTES,
 		TAURI_COALESCE_MAX_ITEMS,
 		TAURI_COALESCE_WINDOW_MILLISECONDS,
 		TAURI_OUTBOUND_QUEUE_CAPACITY,
+		TRANSPORT_CARRIER_POLICIES,
+		TransportCarrier,
 		gRPC_FRAME_FLAG_END_STREAM,
 		gRPC_FRAME_FLAG_MESSAGE,
 		gRPC_FRAME_FLAG_TRAILERS,
@@ -150,21 +150,26 @@ fn Fn() {
 	);
 
 	assert!(
-		ResolveField(TransportCarrier::MessagePort, FieldRole::Correlation).is_none()
+		ResolveField(TransportCarrier::MessagePort, FieldRole::Correlation)
+			.is_none()
 	);
 
 	for Row in ENVELOPE_FIELDS {
-		let Found = ResolveField(Row.TransportCarrier, Row.Role).expect("envelope field row");
+		let Found = ResolveField(Row.TransportCarrier, Row.Role)
+			.expect("envelope field row");
 
 		assert_eq!(Found.Field, Row.Field);
 	}
 
-	assert!(ResolveField(TransportCarrier::Stdio, FieldRole::Correlation).is_none());
+	assert!(
+		ResolveField(TransportCarrier::Stdio, FieldRole::Correlation).is_none()
+	);
 
 	assert!(!COALESCING_POLICIES.is_empty());
 
 	for Row in COALESCING_POLICIES {
-		let Resolved = ResolveCoalescing(Row.Channel).expect("coalescing row resolves");
+		let Resolved =
+			ResolveCoalescing(Row.Channel).expect("coalescing row resolves");
 
 		assert_eq!(Resolved.Channel, Row.Channel);
 
@@ -185,7 +190,7 @@ fn Fn() {
 
 	assert!(ResolveCoalescing("sky://not-coalescable").is_none());
 
-	let Wires:Vec<String> = Common::IPC::Channel::Enum::All()
+	let Wires: Vec<String> = Common::IPC::Channel::Enum::All()
 		.iter()
 		.map(|Each| Each.AsStr().to_string())
 		.collect();
@@ -231,10 +236,7 @@ fn Fn() {
 
 	assert_ne!(gRPC_FRAME_FLAG_END_STREAM, gRPC_FRAME_FLAG_MESSAGE);
 
-	assert_eq!(
-		gRPC_FRAME_FLAG_TRAILERS & gRPC_FRAME_FLAG_END_STREAM,
-		0
-	);
+	assert_eq!(gRPC_FRAME_FLAG_TRAILERS & gRPC_FRAME_FLAG_END_STREAM, 0);
 
 	assert!(LENGTH_PREFIX_HEADER_BYTES > 0);
 

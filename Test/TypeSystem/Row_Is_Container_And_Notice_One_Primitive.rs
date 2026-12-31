@@ -3,22 +3,15 @@
 //! ## Contract
 //!
 //! - `Row<Subject>` and `Notice<Subject>` are the same type; one value is both
-//!   the Item view (`NoticeID`, `Body`, `Status`) and the Container view (slots,
-//!   facets, channel).
+//!   the Item view (`NoticeID`, `Body`, `Status`) and the Container view
+//!   (slots, facets, channel).
 //! - `From_Body` fills identity/body and defaults Status to Declared and every
 //!   other typed slot; `Project` returns the typed body unchanged (L10).
-//! - `Describe` and `Measure_Text` carry Kind::Name and NoticeID; `Validate` and
-//!   `Verify` agree for the core row (L1, L12).
+//! - `Describe` and `Measure_Text` carry Kind::Name and NoticeID; `Validate`
+//!   and `Verify` agree for the core row (L1, L12).
 //! - `Link<R>` and `Edge<R>` are one relation-row alias.
 
-use Common::Notice::{
-	Contains,
-	Edge,
-	Link,
-	Notice,
-	NoticeStatus,
-	Row,
-};
+use Common::Notice::{Contains, Edge, Link, Notice, NoticeStatus, Row};
 
 use crate::Support::{Probe, ProbeBody, ProbeKind};
 

@@ -18,7 +18,7 @@ fn Fn() {
 		std::fs::write(&Path, "pub const K:&str = \"\";\n").expect("write");
 	}
 
-	let mut Out:Vec<String> = Vec::new();
+	let mut Out: Vec<String> = Vec::new();
 
 	Common::Boundary::Files::Research_Files::Fn(&Root, &mut Out);
 
@@ -26,7 +26,7 @@ fn Fn() {
 
 	let Root_Slash = Root.to_string_lossy().replace('\\', "/");
 
-	let Relative:Vec<String> = Out
+	let Relative: Vec<String> = Out
 		.iter()
 		.map(|Item| {
 			Item.strip_prefix(Root_Slash.as_str())

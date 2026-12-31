@@ -45,11 +45,13 @@ fn Fn() {
 	assert!(NoticeStatus::Enum::Stub.Score() > 0);
 
 	assert!(
-		NoticeStatus::Enum::Stub.Score() < NoticeStatus::Enum::FallbackOnly.Score()
+		NoticeStatus::Enum::Stub.Score()
+			< NoticeStatus::Enum::FallbackOnly.Score()
 	);
 
 	assert!(
-		NoticeStatus::Enum::FallbackOnly.Score() < NoticeStatus::Enum::Verified.Score()
+		NoticeStatus::Enum::FallbackOnly.Score()
+			< NoticeStatus::Enum::Verified.Score()
 	);
 
 	let Highest = NoticeStatus::Enum::ALL

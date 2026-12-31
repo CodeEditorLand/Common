@@ -50,8 +50,8 @@
 //!   re-exported by the main TypeScript projection, which keeps the event
 //!   table, mappings and validators.
 //! - `ServiceRegistry`: typed service identifiers and lookup table projected
-//!   from the typed `CodegenServices::Services::Record::Manifest`
-//!   table by `Maintain Codegen Services`.
+//!   from the typed `CodegenServices::Services::Record::Manifest` table by
+//!   `Maintain Codegen Services`.
 //! - `Contract`: the generated cross-language contract DTOs/codecs projected
 //!   from the one authored `Maintain::Contract` schema by
 //!   `Maintain.Codegen.DTO` (`dto/8`). Mountain/Vine producers construct these
@@ -72,9 +72,10 @@
 //!
 //! - Nothing at this level: declaration file; each child owns its own contract.
 
-/// Canonical TypeScript Container-owner import header for generated projections,
-/// owned once by Common so Maintain and Common renderers emit identical bytes.
-pub const TS_Container_Import:&str = "import { CreateContainer, type Container, type ContainerSlots, type Kind, type NoFacets, type NoticeID } from '@codeeditorland/common/Target/Function/Container.js';\n\n";
+/// Canonical TypeScript Container-owner import header for generated
+/// projections, owned once by Common so Maintain and Common renderers emit
+/// identical bytes.
+pub const TS_Container_Import: &str = "import { CreateContainer, type Container, type ContainerSlots, type Kind, type NoFacets, type NoticeID } from '@codeeditorland/common/Target/Function/Container.js';\n\n";
 
 pub mod ProductIdentity;
 
@@ -110,5 +111,5 @@ pub mod Contract;
 
 pub mod TransportPolicy;
 
-// Canonical TypeDescriptor/TypeRegistry projection owned by Maintain Codegen (Carrier::Ontology rows).
-// pub mod TypeDescriptorCatalog;
+// Canonical TypeDescriptor/TypeRegistry projection owned by Maintain Codegen
+// (Carrier::Ontology rows). pub mod TypeDescriptorCatalog;

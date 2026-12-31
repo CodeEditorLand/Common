@@ -129,7 +129,7 @@ fn Webview_Navigation_And_Custom_Protocol_Policy_Derive_From_Rows() {
 
 	assert!(!Webview::IsValidCustomProtocol(&"a".repeat(33)));
 
-	let Empty:Vec<String> = Vec::new();
+	let Empty: Vec<String> = Vec::new();
 
 	let WebviewCustom = vec!["vscode-webview".to_string()];
 

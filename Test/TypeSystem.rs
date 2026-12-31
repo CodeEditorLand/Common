@@ -3,21 +3,21 @@
 //! ## Contract
 //!
 //! - `Row<Subject>` and `Notice<Subject>` are one row primitive (alias
-//!   equality); `Kind` binds the typed slots; `From_Body` fills identity and body
-//!   and defaults every other slot; `Project` returns the typed body;
+//!   equality); `Kind` binds the typed slots; `From_Body` fills identity and
+//!   body and defaults every other slot; `Project` returns the typed body;
 //!   `Describe`/`Measure_Text` name Kind and NoticeID; `Validate`/`Verify`
 //!   delegate to the Kind hook and refuse invalid bodies (L1, L7, L12).
 //! - `NoticeStatus` is a closed lifecycle whose labels round-trip through
 //!   `From_Str`; unknown labels refuse; Missing/Disabled score zero, Stub and
 //!   FallbackOnly are explicit non-verified states, Verified scores highest.
-//! - `Facets` is keyed by the closed `NoticeFacet` enum: inserting a facet family
-//!   replaces that family (one owner per facet, L5), keeps other families, and
-//!   validates every row; facet labels/fields round-trip.
+//! - `Facets` is keyed by the closed `NoticeFacet` enum: inserting a facet
+//!   family replaces that family (one owner per facet, L5), keeps other
+//!   families, and validates every row; facet labels/fields round-trip.
 //! - `Channel` is one typed route/delivery model; `Route_Of` and `Delivery_Of`
 //!   project the matching fields without mutating the channel (L10);
 //!   `ChannelKind` is closed, round-trips labels and defaults to Channel.
-//! - Typed slot rows (`RuleFields`, `OriginFields`, `ContainerMeasure`, ...) are
-//!   structured fields, not erased bags; `ContainerMeasure` carries typed
+//! - Typed slot rows (`RuleFields`, `OriginFields`, `ContainerMeasure`, ...)
+//!   are structured fields, not erased bags; `ContainerMeasure` carries typed
 //!   Count/Weight/Support_Score/Coverage/Disabled (L8, L12).
 //!
 //! ## Limits

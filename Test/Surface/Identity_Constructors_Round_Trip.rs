@@ -6,13 +6,19 @@ fn Fn() {
 
 	assert_eq!(API, "VSCodeAPI/workspace/openTextDocument");
 
-	assert_eq!(Classify::Check::Fn(&API), Ok(Kind::IdentityKindEnum::VSCodeAPI));
+	assert_eq!(
+		Classify::Check::Fn(&API),
+		Ok(Kind::IdentityKindEnum::VSCodeAPI)
+	);
 
 	let Shape = Build::ExtHostRPC::Fn("MainThreadCommandsShape", None);
 
 	assert_eq!(Shape, "ExtHostRPC/MainThreadCommandsShape");
 
-	assert_eq!(Classify::Check::Fn(&Shape), Ok(Kind::IdentityKindEnum::ExtHostRPC));
+	assert_eq!(
+		Classify::Check::Fn(&Shape),
+		Ok(Kind::IdentityKindEnum::ExtHostRPC)
+	);
 
 	let Method = Build::ExtHostRPC::Fn(
 		"MainThreadCommandsShape",
@@ -21,13 +27,19 @@ fn Fn() {
 
 	assert_eq!(Method, "ExtHostRPC/MainThreadCommandsShape/$executeCommand");
 
-	assert_eq!(Classify::Check::Fn(&Method), Ok(Kind::IdentityKindEnum::ExtHostRPC));
+	assert_eq!(
+		Classify::Check::Fn(&Method),
+		Ok(Kind::IdentityKindEnum::ExtHostRPC)
+	);
 
 	let Main = Build::MainThreadRPC::Fn("MainThreadCommandsShape", None);
 
 	assert_eq!(Main, "MainThreadRPC/MainThreadCommandsShape");
 
-	assert_eq!(Classify::Check::Fn(&Main), Ok(Kind::IdentityKindEnum::MainThreadRPC));
+	assert_eq!(
+		Classify::Check::Fn(&Main),
+		Ok(Kind::IdentityKindEnum::MainThreadRPC)
+	);
 
 	let Main_Method = Build::MainThreadRPC::Fn(
 		"MainThreadCommandsShape",
@@ -61,7 +73,10 @@ fn Fn() {
 		"VSCode/vs/workbench/services/extHostExtensionService/ExtHostExtensionService/activate"
 	);
 
-	assert_eq!(Classify::Check::Fn(&Module), Ok(Kind::IdentityKindEnum::VSCode));
+	assert_eq!(
+		Classify::Check::Fn(&Module),
+		Ok(Kind::IdentityKindEnum::VSCode)
+	);
 }
 
 use Common::Surface::{

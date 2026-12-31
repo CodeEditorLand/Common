@@ -5,8 +5,8 @@
 //! - `RelationKind` is closed: labels round-trip, unknown labels refuse, the
 //!   default is Owns, and only Contains/PartOf are containment relations (L4).
 //! - Each relation marker reports its closed relation value.
-//! - `Link<R>::New(From, To, Label)` builds one typed link row whose identity is
-//!   `From->To`, whose Source/Target/Relation_Of mirror the body, and whose
+//! - `Link<R>::New(From, To, Label)` builds one typed link row whose identity
+//!   is `From->To`, whose Source/Target/Relation_Of mirror the body, and whose
 //!   relation is fixed by the marker R (L1, L2).
 //! - `Edge<R>` is the same link row alias; `Validate` accepts the row.
 
@@ -20,10 +20,10 @@ use Common::Notice::{
 	Link,
 	Notifies,
 	PartOf,
+	RefersTo,
 	Relation,
 	RelationKind,
 	RelationRow,
-	RefersTo,
 	StoredIn,
 };
 
@@ -32,13 +32,19 @@ fn Fn() {
 	let mut Labels = BTreeSet::new();
 
 	for Relation in RelationKind::Enum::ALL {
-		assert_eq!(RelationKind::Enum::From_Str(Relation.As_Str()), Some(*Relation));
+		assert_eq!(
+			RelationKind::Enum::From_Str(Relation.As_Str()),
+			Some(*Relation)
+		);
 
 		assert!(Labels.insert(Relation.As_Str()));
 
 		assert_eq!(
 			Relation.Is_Containment(),
-			matches!(Relation, RelationKind::Enum::Contains | RelationKind::Enum::PartOf)
+			matches!(
+				Relation,
+				RelationKind::Enum::Contains | RelationKind::Enum::PartOf
+			)
 		);
 	}
 
@@ -60,7 +66,10 @@ fn Fn() {
 
 	assert_eq!(<Issues as Relation>::Relation, RelationKind::Enum::Issues);
 
-	assert_eq!(<Describes as Relation>::Relation, RelationKind::Enum::Describes);
+	assert_eq!(
+		<Describes as Relation>::Relation,
+		RelationKind::Enum::Describes
+	);
 
 	let Link_Row = Link::<Contains>::New(
 		String::from("Container:root"),

@@ -5,10 +5,10 @@
 //! - `Facets` is a typed collection keyed by the closed `NoticeFacet` family:
 //!   inserting a second row for the same family replaces it (one owner per
 //!   facet, L5) while other families stay intact.
-//! - `Get` returns `None` for an absent family (L7); `Len`/`Is_Empty` reflect the
-//!   keyed set; `Validate` accepts valid facet rows.
-//! - Every `NoticeFacet` label round-trips through `From_Str`, labels are unique,
-//!   and every facet declares canonical fields.
+//! - `Get` returns `None` for an absent family (L7); `Len`/`Is_Empty` reflect
+//!   the keyed set; `Validate` accepts valid facet rows.
+//! - Every `NoticeFacet` label round-trips through `From_Str`, labels are
+//!   unique, and every facet declares canonical fields.
 //! - A facet row attached to a Notice row is the same typed collection in the
 //!   row's `Facets` slot.
 

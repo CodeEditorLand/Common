@@ -4,10 +4,11 @@
 //!
 //! - `SortKind` is closed: labels round-trip, unknown labels refuse, and levels
 //!   stratify Schema/Value below Entity below Graph/Process below Universe.
-//! - `Carrier<S>` wraps the sort payload: `New`/`Value_Of`/`Into_Value` preserve
-//!   the value and `Sort_Name`/`Sort_Level` report the sort marker (L1, L11).
-//! - `Entity` is the closed sum Container | Link | Facet | Channel | Placeholder |
-//!   Atom; `Kind_Of` reports each variant's `EntityKind` (L12).
+//! - `Carrier<S>` wraps the sort payload: `New`/`Value_Of`/`Into_Value`
+//!   preserve the value and `Sort_Name`/`Sort_Level` report the sort marker
+//!   (L1, L11).
+//! - `Entity` is the closed sum Container | Link | Facet | Channel |
+//!   Placeholder | Atom; `Kind_Of` reports each variant's `EntityKind` (L12).
 //! - `Atom` variants are distinct primitive payloads: equal payloads compare
 //!   equal, different variants never alias, and `Option(None)` is not `Null`.
 //! - `ContainerRef` validates resolved/pending identities and exposes absence
@@ -22,6 +23,7 @@ use Common::Notice::{
 	ChannelNotice,
 	ContainerFields,
 	ContainerRef,
+	Contains,
 	Entity,
 	EntityKind,
 	EntitySort,
@@ -39,7 +41,6 @@ use Common::Notice::{
 	SchemaSort,
 	SortKind,
 	ValueSort,
-	Contains,
 };
 
 #[test]
@@ -89,7 +90,8 @@ fn Fn() {
 
 	assert_eq!(Value.Into_Value(), Atom::Text(String::from("text")));
 
-	let Entity = Carrier::<EntitySort>::New(Entity::Atom(Atom::Text(String::from("x"))));
+	let Entity =
+		Carrier::<EntitySort>::New(Entity::Atom(Atom::Text(String::from("x"))));
 
 	assert_eq!(Entity.Sort_Name(), "Entity");
 
@@ -137,7 +139,10 @@ fn Fn() {
 		},
 	);
 
-	let Channel_Row = ChannelNotice::From_Body(String::from("Channel:probe"), Channel::default());
+	let Channel_Row = ChannelNotice::From_Body(
+		String::from("Channel:probe"),
+		Channel::default(),
+	);
 
 	let Placeholder_Row = Placeholder::From_Body(
 		String::from("Placeholder:Member"),
@@ -148,17 +153,35 @@ fn Fn() {
 		},
 	);
 
-	assert_eq!(Entity::<Nest>::Container(Nest_Row).Kind_Of(), EntityKind::Enum::Container);
+	assert_eq!(
+		Entity::<Nest>::Container(Nest_Row).Kind_Of(),
+		EntityKind::Enum::Container
+	);
 
-	assert_eq!(Entity::<Nest>::Link(Link_Row.Body.clone()).Kind_Of(), EntityKind::Enum::Link);
+	assert_eq!(
+		Entity::<Nest>::Link(Link_Row.Body.clone()).Kind_Of(),
+		EntityKind::Enum::Link
+	);
 
-	assert_eq!(Entity::<Nest>::Facet(Facet_Row).Kind_Of(), EntityKind::Enum::Facet);
+	assert_eq!(
+		Entity::<Nest>::Facet(Facet_Row).Kind_Of(),
+		EntityKind::Enum::Facet
+	);
 
-	assert_eq!(Entity::<Nest>::Channel(Channel_Row).Kind_Of(), EntityKind::Enum::Channel);
+	assert_eq!(
+		Entity::<Nest>::Channel(Channel_Row).Kind_Of(),
+		EntityKind::Enum::Channel
+	);
 
-	assert_eq!(Entity::<Nest>::Placeholder(Placeholder_Row).Kind_Of(), EntityKind::Enum::Placeholder);
+	assert_eq!(
+		Entity::<Nest>::Placeholder(Placeholder_Row).Kind_Of(),
+		EntityKind::Enum::Placeholder
+	);
 
-	assert_eq!(Entity::<Nest>::Atom(Atom::Null).Kind_Of(), EntityKind::Enum::Atom);
+	assert_eq!(
+		Entity::<Nest>::Atom(Atom::Null).Kind_Of(),
+		EntityKind::Enum::Atom
+	);
 
 	assert_eq!(Atom::Number(1.0), Atom::Number(1.0));
 
@@ -178,7 +201,8 @@ fn Fn() {
 		Atom::Result(Ok(Box::new(Atom::Text(String::from("ok")))))
 	);
 
-	let Resolved = ContainerRef::Resolved(String::from("Entity:a"), String::from("Kind"));
+	let Resolved =
+		ContainerRef::Resolved(String::from("Entity:a"), String::from("Kind"));
 
 	assert_eq!(Resolved.EntityID(), Some("Entity:a"));
 
@@ -188,13 +212,20 @@ fn Fn() {
 
 	assert!(Resolved.Validate().is_ok());
 
-	assert!(ContainerRef::Resolved(String::new(), String::from("Kind")).Validate().is_err());
+	assert!(
+		ContainerRef::Resolved(String::new(), String::from("Kind"))
+			.Validate()
+			.is_err()
+	);
 
 	assert!(ContainerRef::Pending(String::new()).Validate().is_err());
 
 	assert!(ContainerRef::Pending(String::from("Placeholder:p")).Is_Pending());
 
-	assert_eq!(ContainerRef::Pending(String::from("Placeholder:p")).EntityID(), None);
+	assert_eq!(
+		ContainerRef::Pending(String::from("Placeholder:p")).EntityID(),
+		None
+	);
 
 	assert_eq!(ContainerRef::Inline(Atom::Null).EntityID(), None);
 

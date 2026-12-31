@@ -2,14 +2,13 @@
 //!
 //! ## Contract
 //!
-//! - `Table::Rows`: the one authored family table for every owned object family:
-//!   status item ids, SCM provider ids/handles, command ids,
+//! - `Table::Rows`: the one authored family table for every owned object
+//!   family: status item ids, SCM provider ids/handles, command ids,
 //!   webview/terminal/test/debug handles, language provider handles, diagnostic
 //!   collections, decoration type keys, task provider handles, comment
 //!   controllers, notebook providers and chat providers. Each row names the
-//!   family's id shape, registration
-//!   policy, disposal policy, owner class, authority, runtime registries, DOM
-//!   prefix and DOM attribute.
+//!   family's id shape, registration policy, disposal policy, owner class,
+//!   authority, runtime registries, DOM prefix and DOM attribute.
 //! - `Validate::Table`: uniqueness and completeness gate (unique families,
 //!   symbols and DOM prefixes, unambiguous prefixes, every family present,
 //!   runtime registry rows complete, sample DOM handle round-trips).
