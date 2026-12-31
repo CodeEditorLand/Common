@@ -13,7 +13,7 @@ pub mod Lifecycle {
 	pub use crate::Notice::NoticeStatus::Enum;
 }
 
-/// How a typed surface member is implemented.
+// How a typed surface member is implemented.
 Carrier::Define_Closed_Module!(Implementation, Native, Bridge, Stock, FallbackOnly, Disabled, Stub, Missing);
 
 impl Implementation::Enum {
@@ -38,7 +38,7 @@ impl Implementation::Enum {
 }
 
 
-/// How far a typed surface member has been verified.
+// How far a typed surface member has been verified.
 Carrier::Define_Closed_Module!(Verification, None, Static, Conformance, Packaged, Runtime, RealExtension);
 
 impl Verification::Enum {

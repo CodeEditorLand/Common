@@ -42,7 +42,7 @@ pub const CAPACITY:usize = 1024;
 /// Maximum characters retained for one correlation or target identifier.
 pub const TEXT_LIMIT:usize = 256;
 
-/// One user-visible effect kind.
+// One user-visible effect kind.
 Carrier::Define_Closed_Enum!(Kind, EditApplied, WorkspaceEdit, Dialog, Toast, CommandExecuted, FileStaged, ProviderRegistered);
 
 impl Kind {
@@ -196,7 +196,7 @@ pub fn Snapshot() -> Value {
 		let mut Requests:Vec<&str> = State
 			.Entries
 			.iter()
-			.filter(|Each| Each.Kind == Kind)
+			.filter(|Each| Each.Kind == *Kind)
 			.map(|Each| Each.RequestID.as_str())
 			.collect();
 

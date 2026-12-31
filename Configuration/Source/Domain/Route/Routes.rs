@@ -12,7 +12,7 @@
 //!
 //! - Data and pure accessors only: route resolution, validation and security enforcement stay in Mountain, Vine, Cocoon and Wind.
 
-/// Closed route policy label family.
+// Closed route policy label family.
 Carrier::Define_Closed_Module!(PolicyKind, Default = Disabled, Disabled, Loopback, Bridge, Remote);
 
 /// Typed route axes beyond the five dimensions (multi-host/window/workspace and offline).

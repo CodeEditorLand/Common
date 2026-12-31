@@ -48,7 +48,7 @@ pub const VERSION:&str = "1.0.0";
 /// Owner that holds the authored rows.
 pub const OWNER:&str = "Common::Telemetry::Schema";
 
-/// Privacy class of an event or property.
+// Privacy class of an event or property.
 Carrier::Define_Closed_Enum!(Privacy, Labels = ["public", "operational", "identifier", "sensitive"], Public, Operational, Identifier, Sensitive);
 
 impl Privacy {
@@ -66,7 +66,7 @@ impl Privacy {
 	}
 }
 
-/// Severity class of an event.
+// Severity class of an event.
 Carrier::Define_Closed_Enum!(Severity, Labels = ["debug", "info", "warn", "error"], Debug, Info, Warn, Error);
 
 impl Severity {
@@ -84,7 +84,7 @@ impl Severity {
 	}
 }
 
-/// Declared value type of a property.
+// Declared value type of a property.
 Carrier::Define_Closed_Enum!(PropertyType, Labels = ["string", "integer", "boolean"], String, Integer, Boolean);
 
 impl PropertyType {
@@ -100,7 +100,7 @@ impl PropertyType {
 	}
 }
 
-/// Kind of emitted telemetry record.
+// Kind of emitted telemetry record.
 Carrier::Define_Closed_Enum!(EventKind, Labels = ["span", "event", "mark"], Span, Event, Mark);
 
 impl EventKind {
@@ -116,7 +116,7 @@ impl EventKind {
 	}
 }
 
-/// Why an event or property set was refused.
+// Why an event or property set was refused.
 Carrier::Define_Closed_Enum!(Refusal, Labels = ["unknown-event", "unknown-property", "missing-property", "invalid-property-value"], UnknownEvent, UnknownProperty, MissingProperty, InvalidPropertyValue);
 
 impl Refusal {

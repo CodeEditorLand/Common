@@ -25,7 +25,7 @@
 //!
 //! - In-memory catalog only; it does not read files or the store.
 
-/// Closed family of shape sources.
+// Closed family of shape sources.
 Carrier::Define_Closed_Module!(ShapeCategory, Declaration, Protocol, Command, ContextKey, Provider, Object, Contribution, Wire, Event, State, Effect, Handle, Derivation, BuildProfile, Version, SurfaceBoundary);
 
 impl ShapeCategory::Enum {
@@ -48,8 +48,8 @@ impl ShapeCategory::Enum {
 					Self::Handle => Kind::ObjectHandle,
 					Self::Derivation => Kind::BuildDerivation,
 					Self::BuildProfile => Kind::BuildDerivation,
-					Enum::Version => Kind::BuildDerivation,
-					Enum::SurfaceBoundary => Kind::WorkbenchService,
+					Self::Version => Kind::BuildDerivation,
+					Self::SurfaceBoundary => Kind::WorkbenchService,
 				}
 			}
 
@@ -58,22 +58,22 @@ impl ShapeCategory::Enum {
 				use crate::Surface::Pattern::Enum as Pattern;
 
 				match self {
-					Enum::Declaration => Pattern::LocalOnly,
-					Enum::Protocol => Pattern::RequestResponse,
-					Enum::Command => Pattern::Command,
-					Enum::ContextKey => Pattern::LocalOnly,
-					Enum::Provider => Pattern::ProviderRegistration,
-					Enum::Object => Pattern::ObjectHandle,
-					Enum::Contribution => Pattern::Command,
-					Enum::Wire => Pattern::RequestResponse,
-					Enum::Event => Pattern::Event,
-					Enum::State => Pattern::StateSnapshot,
-					Enum::Effect => Pattern::Effect,
-					Enum::Handle => Pattern::ObjectHandle,
-					Enum::Derivation => Pattern::Derivation,
-					Enum::BuildProfile => Pattern::LocalOnly,
-					Enum::Version => Pattern::LocalOnly,
-					Enum::SurfaceBoundary => Pattern::LocalOnly,
+					Self::Declaration => Pattern::LocalOnly,
+					Self::Protocol => Pattern::RequestResponse,
+					Self::Command => Pattern::Command,
+					Self::ContextKey => Pattern::LocalOnly,
+					Self::Provider => Pattern::ProviderRegistration,
+					Self::Object => Pattern::ObjectHandle,
+					Self::Contribution => Pattern::Command,
+					Self::Wire => Pattern::RequestResponse,
+					Self::Event => Pattern::Event,
+					Self::State => Pattern::StateSnapshot,
+					Self::Effect => Pattern::Effect,
+					Self::Handle => Pattern::ObjectHandle,
+					Self::Derivation => Pattern::Derivation,
+					Self::BuildProfile => Pattern::LocalOnly,
+					Self::Version => Pattern::LocalOnly,
+					Self::SurfaceBoundary => Pattern::LocalOnly,
 				}
 			}
 
@@ -82,22 +82,22 @@ impl ShapeCategory::Enum {
 				use crate::Notice::NodeKind::Enum as Node;
 
 				match self {
-					Enum::Declaration => Node::Type,
-					Enum::Protocol => Node::Operation,
-					Enum::Command => Node::Operation,
-					Enum::ContextKey => Node::State,
-					Enum::Provider => Node::Operation,
-					Enum::Object => Node::State,
-					Enum::Contribution => Node::Operation,
-					Enum::Wire => Node::Operation,
-					Enum::Event => Node::Operation,
-					Enum::State => Node::State,
-					Enum::Effect => Node::Effect,
-					Enum::Handle => Node::State,
-					Enum::Derivation => Node::Derivation,
-					Enum::BuildProfile => Node::Profile,
-					Enum::Version => Node::Version,
-					Enum::SurfaceBoundary => Node::SurfaceBoundary,
+					Self::Declaration => Node::Type,
+					Self::Protocol => Node::Operation,
+					Self::Command => Node::Operation,
+					Self::ContextKey => Node::State,
+					Self::Provider => Node::Operation,
+					Self::Object => Node::State,
+					Self::Contribution => Node::Operation,
+					Self::Wire => Node::Operation,
+					Self::Event => Node::Operation,
+					Self::State => Node::State,
+					Self::Effect => Node::Effect,
+					Self::Handle => Node::State,
+					Self::Derivation => Node::Derivation,
+					Self::BuildProfile => Node::Profile,
+					Self::Version => Node::Version,
+					Self::SurfaceBoundary => Node::SurfaceBoundary,
 				}
 			}
 
@@ -134,7 +134,7 @@ impl ShapeCategory::Enum {
 
 
 /// One declared TypeScript shape fact.
-#[derive(Debug, Clone, PartialEq, Eq, Default)]
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub struct DeclarationFact {
 	/// Stable identity (namespace + name).
 	pub ID:String,
@@ -498,7 +498,7 @@ impl ShapeFact {
 	/// Normalized type signature text of this fact.
 	pub fn Signature(&self) -> String {
 		match self {
-			ShapeFact::Declaration(Each) => Each.Type.Signature.Text.clone(),
+			ShapeFact::Declaration(Each) => Each.Type.Body.Signature.Text.clone(),
 			ShapeFact::Protocol(Each) => Each
 				.Methods
 				.first()

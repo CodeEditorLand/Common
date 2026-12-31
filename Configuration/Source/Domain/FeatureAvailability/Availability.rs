@@ -16,7 +16,7 @@
 //! - No serialization framework dependency: callers render `Key()` into JSON or
 //!   generated Rust string tables.
 
-/// Runtime availability state for one feature or capability.
+// Runtime availability state for one feature or capability.
 Carrier::Define_Closed_Enum!(Availability, Native, Reactor, Legacy, Echo, UpstreamShim, Extension, Cocoon, Unavailable, Degraded);
 
 impl Availability {

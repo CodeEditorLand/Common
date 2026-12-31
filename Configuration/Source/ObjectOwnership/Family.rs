@@ -19,7 +19,7 @@
 
 use std::fmt::{Display, Formatter, Result as Format_Result};
 
-/// One owned object family.
+// One owned object family.
 Carrier::Define_Closed_Enum!(ObjectOwnershipFamilyEnumType, Labels = ["status-item", "scm-provider", "command", "webview", "terminal", "test", "debug", "language-provider", "diagnostic", "decoration", "task", "comment", "notebook", "chat"], StatusItem, SCMProvider, Command, Webview, Terminal, Test, Debug, LanguageProvider, Diagnostic, Decoration, Task, Comment, Notebook, Chat);
 
 

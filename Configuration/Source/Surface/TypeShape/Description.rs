@@ -18,7 +18,7 @@
 //! - Declaration model only; the catalog rows are derived from the framework's own
 //!   source by `DeriveTransport::Transport::Project::TypeShape` (Maintain).
 
-/// Closed declaration kind of one framework type shape.
+// Closed declaration kind of one framework type shape.
 Carrier::Define_Closed_Module!(ShapeDescriptionKind, Struct, Enum, Trait, Function, Module, Alias, Constant, Field, Variant);
 
 
@@ -148,7 +148,7 @@ impl From<ShapeDescription> for crate::Notice::TypeShape {
 	fn from(Value:ShapeDescription) -> Self { Value.To_Notice() }
 }
 
-/// Closed set of core framework types the self-description catalog must cover.
+// Closed set of core framework types the self-description catalog must cover.
 Carrier::Define_Closed_Module!(CoreType, SurfaceDescriptor, Surface, Bridge, Node, Edge, Graph, Kind, Relation, TypeShape, TypeRef, OwnerGate, Codec, Router, Scope, EffectLedger, Provenance, Gate, Measurement, VerifiedContractUnit);
 
 impl CoreType::Enum {

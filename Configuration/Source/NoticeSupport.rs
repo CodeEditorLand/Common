@@ -32,27 +32,27 @@
 //!
 //! - Type declarations and aliases only; generation stays with Maintain Derive/Codegen.
 
-/// Closed authority family for Notice rows.
+// Closed authority family for Notice rows.
 ::Carrier::Define_Closed_Module!(NoticeAuthorityKind, StockRenderer, Mountain, Node, External, Maintain, Rest);
 
 
-/// Closed ability family.
+// Closed ability family.
 ::Carrier::Define_Closed_Module!(NoticeAbilityKind, Read, Write, Seek, Stream, Fold, Index, Validate, Project);
 
 
-/// Closed view family.
+// Closed view family.
 ::Carrier::Define_Closed_Module!(NoticeViewKind, Read, Seek, Stream, Window, Ring, Slice);
 
 
-/// Closed store family.
+// Closed store family.
 ::Carrier::Define_Closed_Module!(NoticeStoreKind, Vec, Ring, Bytes, Columnar, Redb, Mmap, Stream, Shard);
 
 
-/// Closed layout family.
+// Closed layout family.
 ::Carrier::Define_Closed_Module!(NoticeLayoutKind, Row, Columnar, Packed, Sparse, Tiled, Tree, Graph, Index);
 
 
-/// Closed wire family.
+// Closed wire family.
 ::Carrier::Define_Closed_Module!(NoticeWireKind, Identity, HostedBoundary, CrossLanguage, Compressed, Wire, Disk);
 
 
@@ -65,7 +65,7 @@ pub mod NoticePatternKind {
 	pub use crate::Surface::Pattern::Enum;
 }
 
-/// Marker subject for one upstream fact row Container.
+// Marker subject for one upstream fact row Container.
 crate::Define_Notice_Kind!(FactSubject, "Fact", crate::Surface::Descriptor::Struct);
 /// Typed fact row alias.
 pub type Fact = crate::Surface::Descriptor::Struct;

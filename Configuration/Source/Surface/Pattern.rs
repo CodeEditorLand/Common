@@ -3,7 +3,7 @@
 //! `Enum` is the one closed pattern enum. `NoticeSupport::NoticePatternKind`
 //! is a compatibility re-export of this enum (no second pattern taxonomy).
 
-/// The closed pattern set shared by every typed surface.
+// The closed pattern set shared by every typed surface.
 Carrier::Define_Closed_Enum!(Enum, Default = RequestResponse, RequestResponse, Notification, Event, Stream, ProviderRegistration, ObjectHandle, StateSnapshot, Effect, Callback, Command, WebviewMessage, ExternalProtocol, Derivation, LocalOnly);
 impl Enum {
 	/// Whether the pattern crosses a communication boundary.

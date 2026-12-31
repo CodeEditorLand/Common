@@ -34,7 +34,7 @@
 //! - Text normalization only: resolving a named `Reference` to its declaration
 //!   kind is the declaration catalog's join (`Fact::DeclarationFact`).
 
-/// The closed family of normalized TypeScript type and declaration shapes.
+// The closed family of normalized TypeScript type and declaration shapes.
 Carrier::Define_Closed_Module!(TypeKind, Default = Unknown, Primitive, Interface, Class, Enum, Const, Function, Alias, Namespace, Event, Overload, Generic, Union, Intersection, Optional, Thenable, URI, Bytes, Disposable, CancellationToken, Array, Tuple, Record, Literal, Reference, TypeParameter, Unknown);
 
 impl TypeKind::Enum {
@@ -70,7 +70,7 @@ impl TypeKind::Enum {
 }
 
 
-/// Closed declaration kinds of upstream TypeScript sources.
+// Closed declaration kinds of upstream TypeScript sources.
 Carrier::Define_Closed_Module!(DeclarationKind, Default = Interface, Interface, Class, Enum, Const, Function, Alias, Namespace, Event, Variable);
 
 impl DeclarationKind::Enum {
@@ -91,11 +91,11 @@ impl DeclarationKind::Enum {
 }
 
 
-/// Closed member kinds of a declared shape.
+// Closed member kinds of a declared shape.
 Carrier::Define_Closed_Module!(MemberKind, Default = Property, Method, Property, Event, Constructor, CallSignature, IndexSignature, Getter, Setter, EnumMember);
 
 
-/// Closed optionality/readonly modifiers of a member or parameter.
+// Closed optionality/readonly modifiers of a member or parameter.
 Carrier::Define_Closed_Module!(Optionality, Default = Required, Required, Optional, Rest, Readonly, ReadonlyOptional);
 
 impl Optionality::Enum {

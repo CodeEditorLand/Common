@@ -22,7 +22,7 @@
 //! - Label normalization only; runtime policy enforcement stays with the owning
 //!   Elements and the core Surface::Runtime gate.
 
-/// Closed owning-plane family (Descriptor::Owner).
+// Closed owning-plane family (Descriptor::Owner).
 Carrier::Define_Closed_Module!(Owner, StockRenderer, Mountain, Node, Sky, Wind, Cocoon, External, Maintain, Rest, Hosted, None);
 
 impl Owner::Enum {
@@ -46,11 +46,11 @@ impl Owner::Enum {
 }
 
 
-/// Closed reply-policy family (Descriptor::ReplyPolicy).
+// Closed reply-policy family (Descriptor::ReplyPolicy).
 Carrier::Define_Closed_Module!(ReplyPolicy, AwaitRenderer, Reply, NoReply, RefuseNoRenderer, None);
 
 
-/// Closed effect-policy family (Descriptor::EffectPolicy).
+// Closed effect-policy family (Descriptor::EffectPolicy).
 Carrier::Define_Closed_Module!(EffectPolicy, None, EffectClaims, EffectLedger);
 
 impl EffectPolicy::Enum {
@@ -66,7 +66,7 @@ impl EffectPolicy::Enum {
 }
 
 
-/// Closed guard family (Descriptor::Guard).
+// Closed guard family (Descriptor::Guard).
 Carrier::Define_Closed_Module!(Guard, Labels = ["OwnerGate", "RendererCanReply", "Tier", "SwallowPolicy", "Hosted::Registration::Broker", "Hosted::Object::Registry", "None"], OwnerGate, RendererCanReply, Tier, SwallowPolicy, RegistrationBroker, ObjectRegistry, None);
 
 impl Guard::Enum {
@@ -82,15 +82,15 @@ impl Guard::Enum {
 }
 
 
-/// Closed session-scope family (Descriptor::SessionScope).
+// Closed session-scope family (Descriptor::SessionScope).
 Carrier::Define_Closed_Module!(SessionScope, Session, Window, Global, Stateless);
 
 
-/// Closed direction family (Descriptor::Direction).
+// Closed direction family (Descriptor::Direction).
 Carrier::Define_Closed_Module!(Direction, ClientToHost, HostToClient, Bidirectional, Local);
 
 
-/// Closed build-tier family (Descriptor::Tier).
+// Closed build-tier family (Descriptor::Tier).
 Carrier::Define_Closed_Module!(Tier, Mountain, Node, Stock, All);
 
 impl Tier::Enum {

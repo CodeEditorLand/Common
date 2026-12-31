@@ -16,12 +16,12 @@
 //!
 //! - Pure classification and planning; it does not mutate rows or run steps.
 
-/// Why a descriptor row is still a capability gap.
+// Why a descriptor row is still a capability gap.
 Carrier::Define_Closed_Enum!(GapKind, Unowned, Unimplemented, Stub, FallbackOnly, Unreachable, Unverified);
 
 
 /// One ordered closure step; a new capability gap is closed by the same steps
-/// for every kind and pattern.
+// for every kind and pattern.
 Carrier::Define_Closed_Enum!(Step, Describe, Own, Implement, Reach, Verify);
 
 impl Step {

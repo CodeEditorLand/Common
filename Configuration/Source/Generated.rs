@@ -109,5 +109,5 @@ pub mod Contract;
 
 pub mod TransportPolicy;
 
-/// Canonical TypeDescriptor/TypeRegistry projection owned by Maintain Codegen (Carrier::Ontology rows).
+// Canonical TypeDescriptor/TypeRegistry projection owned by Maintain Codegen (Carrier::Ontology rows).
 // pub mod TypeDescriptorCatalog;

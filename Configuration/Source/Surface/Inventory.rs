@@ -406,7 +406,7 @@ fn Descriptor_Of(Source_Row:&Row, Slots:&RowSlots) -> SurfaceDescriptor {
 /// Wraps Rest Surface collector rows as typed `Container<InventoryKind>` rows.
 #[must_use]
 pub fn Rows(Rows:&[Row]) -> Vec<InventoryRow> {
-	if InventoryKind::Row_Is_Empty(Rows) {
+	if Rows.is_empty() {
 		return Vec::new();
 	}
 	Rows.iter()
@@ -422,7 +422,7 @@ pub fn Rows(Rows:&[Row]) -> Vec<InventoryRow> {
 pub fn Descriptors(
 	Rows:&[Row],
 ) -> Vec<SurfaceDescriptor> {
-	if InventoryKind::Row_Is_Empty(Rows) {
+	if Rows.is_empty() {
 		return Vec::new();
 	}
 	Rows.iter()

@@ -250,9 +250,9 @@ pub mod Conform {
 }
 
 /// Validates every descriptor row, uniqueness and the closed label families.
-pub fn Descriptor_Rows(Rows:&[super::Descriptor::Struct]) -> Result<(), String> {
-	Rows(Rows)?;
-	for Row in Rows {
+pub fn Descriptor_Rows(Rows_To_Validate:&[super::Descriptor::Struct]) -> Result<(), String> {
+	Rows(Rows_To_Validate)?;
+	for Row in Rows_To_Validate {
 		super::Mapping::Validate_Descriptor_Labels(Row)?;
 	}
 	Ok(())
