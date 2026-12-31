@@ -20,3 +20,182 @@ export const TelemetrySchemaVersion = "1.0.0" as const;
 
 export const TelemetrySchemaDigest = "7b91b21e90f87c94" as const;
 
+
+/** Resolve one wire event id to a schema row; returns true if the id is a known first-party event. */
+export function ResolveTelemetryEvent(ID: string): boolean {
+	// Exact static matches
+	if (KNOWN_EVENTS.has(ID)) return true;
+
+	// Template matches
+	if (ID.startsWith("land:")) {
+		// land:{tier}:session:start
+		if (/^land:[a-z]+:session:start$/.test(ID)) return true;
+		// land:{tier}:error
+		if (/^land:[a-z]+:error$/.test(ID)) return true;
+		// land:mountain:ipc:{command}
+		if (/^land:mountain:ipc:[a-z0-9_:.-]+$/.test(ID)) return true;
+		// land:mist:server:start, land:echo:scheduler:start
+		if (ID === "land:mist:server:start" || ID === "land:echo:scheduler:start") return true;
+	}
+
+	if (ID.startsWith("lifecycle:")) {
+		if (ID === "lifecycle:state:build:error" ||
+			ID === "lifecycle:state:initialized" ||
+			ID === "lifecycle:state:build" ||
+			ID === "lifecycle:config:initialize" ||
+			ID === "lifecycle:extensions:scan" ||
+			ID === "lifecycle:vine:start" ||
+			ID === "lifecycle:air:start" ||
+			ID === "lifecycle:cocoon:start" ||
+			ID === "lifecycle:grove:start" ||
+			ID === "lifecycle:postsetup:complete") {
+			return true;
+		}
+	}
+
+	if (ID.startsWith("mountain:")) {
+		if (ID === "mountain:lifecycle:phase") return true;
+	}
+
+	if (ID.startsWith("webview.")) {
+		if (ID === "webview.setHtml" ||
+			ID === "webview.setOptions" ||
+			ID === "webview.create" ||
+			ID === "webview.dispose" ||
+			ID === "webview.reveal" ||
+			ID === "webview.postMessage") {
+			return true;
+		}
+	}
+
+	if (ID.startsWith("ipc.")) {
+		if (ID === "ipc.sidecar.notify" ||
+			ID === "ipc.sidecar.notify.batch" ||
+			ID === "ipc.sidecar.request") {
+			return true;
+		}
+	}
+
+	if (ID.startsWith("extensions:")) {
+		if (ID === "extensions:uninstall:noop-missing-id" ||
+			ID === "extensions:uninstall:ok" ||
+			ID === "extensions:install:noop-missing-arg" ||
+			ID === "extensions:install:noop-not-vsix" ||
+			ID === "extensions:install:ok") {
+			return true;
+		}
+	}
+
+	if (ID.startsWith("update:")) {
+		if (ID === "update:apply" || ID === "update:check" || ID === "update:download") return true;
+	}
+
+	if (ID === "telemetry:publicLog") return true;
+
+	// Browser marks
+	if (KNOWN_MARKS.has(ID)) return true;
+
+	return false;
+}
+
+const KNOWN_EVENTS = new Set<string>([
+	"land:{tier}:session:start",
+	"land:{tier}:error",
+	"land:mist:server:start",
+	"land:echo:scheduler:start",
+	"land:mountain:ipc:{command}",
+	"lifecycle:state:build:error",
+	"lifecycle:state:initialized",
+	"lifecycle:state:build",
+	"lifecycle:config:initialize",
+	"lifecycle:extensions:scan",
+	"lifecycle:vine:start",
+	"lifecycle:air:start",
+	"lifecycle:cocoon:start",
+	"lifecycle:grove:start",
+	"lifecycle:postsetup:complete",
+	"mountain:lifecycle:phase",
+	"webview.setHtml",
+	"webview.setOptions",
+	"webview.create",
+	"webview.dispose",
+	"webview.reveal",
+	"webview.postMessage",
+	"ipc.sidecar.notify",
+	"ipc.sidecar.notify.batch",
+	"ipc.sidecar.request",
+	"extensions:uninstall:noop-missing-id",
+	"extensions:uninstall:ok",
+	"extensions:install:noop-missing-arg",
+	"extensions:install:noop-not-vsix",
+	"extensions:install:ok",
+	"update:apply",
+	"update:check",
+	"update:download",
+	"telemetry:publicLog",
+]);
+
+const KNOWN_MARKS = new Set<string>([
+	"land:bootstrap",
+	"land:bootstrap:done",
+	"land:bootstrap:error",
+	"land:bootstrap:skipped-wind-disabled",
+	"land:bootstrap:start",
+	"land:browser:workbench:error",
+	"land:browser:workbench:loaded",
+	"land:browser:workbench:start",
+	"land:browserproxy:preload:done",
+	"land:browserproxy:preload:error",
+	"land:browserproxy:preload:start",
+	"land:browserproxy:proxy:installed",
+	"land:browserproxy:proxy:probe",
+	"land:browserproxy:workbench:error",
+	"land:browserproxy:workbench:loaded",
+	"land:browserproxy:workbench:start",
+	"land:browsertest:preload:done",
+	"land:browsertest:preload:error",
+	"land:browsertest:preload:start",
+	"land:browsertest:workbench:error",
+	"land:browsertest:workbench:loaded",
+	"land:browsertest:workbench:start",
+	"land:bundled:browser:import",
+	"land:bundled:browser:imported",
+	"land:bundled:browser:start",
+	"land:bundled:electron:disabled-mode-loaded",
+	"land:bundled:electron:import",
+	"land:bundled:electron:imported",
+	"land:bundled:electron:skybridge:error",
+	"land:bundled:electron:skybridge:installed",
+	"land:bundled:electron:start",
+	"land:bundled:electron:tauri-missing",
+	"land:bundled:electron:tauri-resolved",
+	"land:bundled:sessions:import",
+	"land:bundled:sessions:imported",
+	"land:bundled:sessions:start",
+	"land:bundled:workbench:import",
+	"land:bundled:workbench:imported",
+	"land:bundled:workbench:start",
+	"land:electron:skybridge:error",
+	"land:electron:skybridge:installed",
+	"land:mountain:phase:eventually",
+	"land:mountain:phase:invoke-unavailable",
+	"land:mountain:phase:restored",
+	"land:mountain:phase:script:start",
+	"land:mountain:preload",
+	"land:mountain:preload:done",
+	"land:mountain:preload:error",
+	"land:mountain:preload:start",
+	"land:mountain:workbench:error",
+	"land:mountain:workbench:loaded",
+	"land:mountain:workbench:start",
+	"land:preload",
+	"land:preload:done",
+	"land:preload:error",
+	"land:preload:start",
+	"land:workbench:error",
+	"land:workbench:import",
+	"land:workbench:imported",
+	"land:workbench:start",
+]);
+
+
