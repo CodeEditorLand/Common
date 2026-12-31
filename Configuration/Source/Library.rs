@@ -183,4 +183,6 @@ pub use Domain::{
 /// metadata/classification inside the Container/Carrier algebra,
 /// re-exported at the Common crate root.
 pub use Carrier::Ontology;
+/// Container/Notice kind definition macros from Carrier.
+pub use Carrier::Define_Container_Kind;
 pub use Communication::{Telemetry, Transport};

@@ -53,6 +53,7 @@ pub use ::Carrier::{
 	Define_Closed_Enum,
 	Define_Closed_Module,
 	Define_Closed_Verb_Table,
+	Define_Container_Kind,
 };
 
 /// Builds one domain Kind subject with the canonical slots, optional Columns
