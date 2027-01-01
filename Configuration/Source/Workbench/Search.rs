@@ -5,7 +5,9 @@
 //! - `Trait: Environment::Trait + Send + Sync`: the abstract service contract
 //!   for performing text searches across the workspace.
 //! - `TextSearch(QueryValue, OptionsValue) -> Result<Value, Common::Enum>`:
-//!   returns a JSON array of `FileMatchDTO`s.
+//!   returns the engine-emitted page `{ files, limitHit, messages }` (`files`
+//!   is the `FileMatchDTO` page; `limitHit` and `messages` are the engine's own
+//!   limit state so the boundary only marshals them).
 //! - `MUST NOT` name a concrete walker, index or remote service: the contract
 //!   carries the query and options only (mechanism: the method takes opaque
 //!   `Value`s).
@@ -35,7 +37,7 @@ pub trait WorkbenchSearch: Environment::RuntimeEnvironment + Send + Sync {
 	///   include or exclude.
 	///
 	/// # Returns
-	/// A `Result` containing a `Value` that is a JSON array of `FileMatchDTO`s.
+	/// A `Result` containing a `Value` shaped `{ files, limitHit, messages }`.
 	async fn TextSearch(
 		&self,
 

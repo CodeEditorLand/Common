@@ -14,6 +14,20 @@
 //! - `MUST NOT` deliver when `Consent::Allows(Kind)` is `false` or
 //!   `Allowed::Delivery::Fn()` is `false` (mechanism: early `false`).
 //! - `MUST NOT` deliver an empty event name (mechanism: early `false`).
+//! - `Enqueue(Kind, Name, Properties, Consent) -> bool`: buffers one
+//!   consent-gated event into the bounded batch queue instead of exporting it
+//!   immediately; returns whether the event was accepted into the queue.
+//! - `Flush(Consent) -> usize`: exports every queued event as one batched
+//!   OTLP request through `EmitOTLPSpan::Send::Batch` and returns the number
+//!   of exported events; flush on an empty queue sends nothing.
+//! - `QueueDepth() -> usize`: the number of events currently queued.
+//! - `MUST` bound the batch queue: at most `QUEUE_LIMIT` events are admitted;
+//!   an event that would exceed the bound is refused (`false`) rather than
+//!   dropped silently, and the caller flushes first (mechanism: `QUEUE_LIMIT`
+//!   check in `Enqueue`).
+//! - `MUST` apply the consent decision to every queued event at enqueue time
+//!   and again at flush time: a queued event the current consent refuses is
+//!   discarded without export (mechanism: `Flush` re-checks `Consent::Allows`).
 //! - Returns whether the delivery was attempted; the transport is
 //!   fire-and-forget and reports no delivery result.
 //!
@@ -22,6 +36,8 @@
 //! - Span attributes are string-valued only; callers stringify typed values.
 //! - Metrics do not consult the `EmitOTLPSpan::Available` circuit breaker; the
 //!   Console pipe owns the raw POST outcomes.
+//! - The batch queue is process-wide and bounded; flush is caller-driven (the
+//!   `telemetryAppender:flush` channel and the shutdown path call `Flush`).
 //! - Named events from stock VS Code are not validated against the closed
 //!   first-party `Telemetry::Schema`; that schema owns Land's own telemetry
 //!   rows only.
@@ -119,6 +135,129 @@ pub fn Metric(
 	true
 }
 
+
+/// Maximum number of events the batch queue admits before a flush is required.
+pub const QUEUE_LIMIT:usize = 256;
+
+/// One buffered telemetry event waiting for the next batch flush.
+#[derive(Clone)]
+struct QueuedEvent {
+	Kind:super::Consent::TelemetryKindEnum,
+
+	Name:String,
+
+	Properties:Vec<(String, String)>,
+}
+
+/// The process-wide bounded batch queue.
+fn Queue() -> &'static std::sync::Mutex<Vec<QueuedEvent>> {
+	static Shared:std::sync::OnceLock<std::sync::Mutex<Vec<QueuedEvent>>> = std::sync::OnceLock::new();
+
+	Shared.get_or_init(|| std::sync::Mutex::new(Vec::new()))
+}
+
+/// Locks the batch queue, recovering a poisoned guard.
+fn QueueLocked() -> std::sync::MutexGuard<'static, Vec<QueuedEvent>> {
+	match Queue().lock() {
+		Ok(Guard) => Guard,
+
+		Err(Poisoned) => Poisoned.into_inner(),
+	}
+}
+
+/// Buffers one consent-gated event into the bounded batch queue; returns
+/// whether the event was accepted (a refused consent, empty name or a full
+/// queue answers `false`).
+pub fn Enqueue(
+	Kind:super::Consent::TelemetryKindEnum,
+
+	Name:&str,
+
+	Properties:&[(&str, &str)],
+
+	Consent:&super::Consent::TelemetryConsentRow,
+) -> bool {
+	if Name.is_empty() || !super::Allowed::Delivery::Fn() || !Consent.Allows(Kind) {
+		return false;
+	}
+
+	let mut Guard = QueueLocked();
+
+	if Guard.len() >= QUEUE_LIMIT {
+		return false;
+	}
+
+	Guard.push(QueuedEvent {
+		Kind,
+
+		Name:Name.to_string(),
+
+		Properties:Properties
+			.iter()
+			.map(|(Key, Value)| ((*Key).to_string(), (*Value).to_string()))
+			.collect(),
+	});
+
+	true
+}
+
+/// The number of events currently queued for the next batch flush.
+pub fn QueueDepth() -> usize {
+	QueueLocked().len()
+}
+
+/// Exports every queued event as one batched OTLP request and returns how
+/// many events were exported; a refused consent discards queued events
+/// without export and an empty queue sends nothing.
+pub fn Flush(Consent:&super::Consent::TelemetryConsentRow) -> usize {
+	let Pending:Vec<QueuedEvent> = {
+		let mut Guard = QueueLocked();
+
+		std::mem::take(&mut *Guard)
+	};
+
+	if Pending.is_empty() || !super::Allowed::Delivery::Fn() {
+		return 0;
+	}
+
+	let Kept:Vec<QueuedEvent> = Pending
+		.into_iter()
+		.filter(|Each| Consent.Allows(Each.Kind))
+		.collect();
+
+	if Kept.is_empty() {
+		return 0;
+	}
+
+	let Count = Kept.len();
+
+	let Start = super::EmitOTLPSpan::Now::Fn();
+
+	let End = super::EmitOTLPSpan::Now::Fn();
+
+	let Owned:Vec<Vec<(String, String)>> = Kept
+		.iter()
+		.map(|Each| Each.Properties.clone())
+		.collect();
+
+	let Batch:Vec<(&str, &[(String, String)], Option<&str>)> = Kept
+		.iter()
+		.zip(Owned.iter())
+		.map(|(Each, Properties)| {
+			let Error = match Each.Kind {
+				super::Consent::TelemetryKindEnum::Error => Some("telemetry-error"),
+
+				_ => None,
+			};
+
+			(Each.Name.as_str(), Properties.as_slice(), Error)
+		})
+		.collect();
+
+	super::EmitOTLPSpan::Send::Batch(&Batch, Start, End);
+
+	Count
+}
 #[cfg(test)]
 mod Test {
 	use super::{Event, Metric, Properties};

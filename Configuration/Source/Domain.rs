@@ -1,4 +1,4 @@
-//! # Library::Domain: domain policy owners: agent, probe, profile, environment descriptor, route shell, lifecycle and Tauri config
+//! # Library::Domain: domain policy owners: agent, probe, profile, environment descriptor, route, route shell, wind bridge schema, lifecycle and Tauri config
 
 /// The agent and prompt paths VS Code probes (one table, switchable rows).
 pub mod Agent;

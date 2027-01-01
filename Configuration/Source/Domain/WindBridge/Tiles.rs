@@ -21,7 +21,7 @@
 //! - In-memory typed Container/Notice rows only; Maintain Codegen WindBridge owns
 //!   the TypeScript rendering and Wind's registry API owns the runtime lookups.
 
-/// Product-intent classification of one Wind bridge tile.
+// Product-intent classification of one Wind bridge tile.
 Carrier::Define_Closed_Module!(TileKind, Default = Native, Native, Relay, Discard, Upstream);
 
 /// Typed row of the Wind bridge tile schema.

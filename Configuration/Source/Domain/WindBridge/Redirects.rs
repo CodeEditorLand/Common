@@ -32,13 +32,13 @@
 //!   the TypeScript rendering, Wind's `ServiceRedirects` owns the invocation
 //!   mechanics and Mountain owns the target handlers.
 
-/// Whether a redirect pattern is an exact method or a prefix.
+// Whether a redirect pattern is an exact method or a prefix.
 Carrier::Define_Closed_Module!(RedirectKind, Exact, Prefix);
 
-/// The transport that answers one redirect row.
+// The transport that answers one redirect row.
 Carrier::Define_Closed_Module!(RedirectTransport, MountainIPCInvoke, DispatchFrontendCommand);
 
-/// How one redirect row passes its parameter array.
+// How one redirect row passes its parameter array.
 Carrier::Define_Closed_Module!(RedirectArgument, Array, UnwrapSingleObject);
 
 /// Typed row of the Wind swallowed-method redirect schema.

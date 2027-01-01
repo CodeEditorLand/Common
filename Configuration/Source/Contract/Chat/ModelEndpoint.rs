@@ -28,7 +28,12 @@
 //! ## Limits
 //!
 //! - One-shot text completions only: no streaming, tool calls, image input
-//!   or embeddings.
+//!   or embeddings; the endpoint's typed capabilities row reports
+//!   `imageInput: false` and `toolCalling: false`.
+//! - No pricing or `configurationSchema` row and no model-list refresh event
+//!   on the host side: the Cocoon provider contract exposes
+//!   `onDidChangeLanguageModelChatInformation` locally, and the host
+//!   `languageModelEndpoint` channel is polled by `describe`.
 //! - Does not perform any HTTP call: the Mountain `LanguageModelEndpoint`
 //!   host owner owns the transport over the shared outbound client.
 //! - An unconfigured endpoint leaves the stock workbench's honest

@@ -17,7 +17,11 @@
 //! - `Information(&self) -> Value`: the model picker row the stock workbench
 //!   `LanguageModelChatProvider.provideLanguageModelChatInformation` callback
 //!   returns (`id`, `name`, `family`, `version`, `tooltip`, `maxInputTokens`,
-//!   `maxOutputTokens`).
+//!   `maxOutputTokens`, and the typed `capabilities` row
+//!   `LanguageModelChatCapabilities`: `imageInput` false, `toolCalling` false
+//!   - the shipped contract is text-only one-shot completion).
+//! - `Capabilities(&self) -> Value`: the typed stock capabilities row; edits
+//!   to it reflect the endpoint's actual contract, never an optimistic claim.
 //!
 //! ## Limits
 //!
@@ -27,6 +31,9 @@
 //!   OpenAI-compatible body and the Mountain `Complete` handler owns the
 //!   transport.
 //! - `APIKey` is never serialized, logged or echoed back.
+//! - No pricing or `configurationSchema` row: the shared outbound endpoint
+//!   contract has no billing metadata and no per-provider configuration
+//!   schema; the provider contract leaves the optional fields absent.
 //!
 //! Because: one typed endpoint shape is shared by the Mountain host handler
 //! and the TS provider contract; nothing can address an endpoint without a
@@ -147,6 +154,15 @@ impl ModelEndpoint {
 		format!("{}/chat/completions", self.BaseURL)
 	}
 
+	/// The typed stock `LanguageModelChatCapabilities` row for this endpoint:
+	/// text-only one-shot completion, so no image input and no tool calling.
+	pub fn Capabilities(&self) -> Value {
+		json!({
+			"imageInput": false,
+			"toolCalling": false,
+		})
+	}
+
 	/// The model picker row the provider's `provideLanguageModelChatInformation`
 	/// callback returns.
 	pub fn Information(&self) -> Value {
@@ -158,6 +174,7 @@ impl ModelEndpoint {
 			"tooltip": format!("{}", self.BaseURL),
 			"maxInputTokens": self.MaxInputTokens,
 			"maxOutputTokens": self.MaxOutputTokens,
+			"capabilities": self.Capabilities(),
 		})
 	}
 }
