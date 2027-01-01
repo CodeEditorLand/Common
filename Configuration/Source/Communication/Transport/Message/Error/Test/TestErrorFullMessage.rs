@@ -4,6 +4,7 @@
 /// kind.
 #[test]
 fn Fn() {
+
 	let Error = MessageErrorRow::Timeout("Operation timed out")
 		.WithMethod("get_file")
 		.WithCorrelationID("abc-123")

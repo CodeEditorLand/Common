@@ -4,6 +4,7 @@
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
 pub struct SearchTextSearchQuery {
+
 	/// The text pattern to search for.
 	pub Pattern:String,
 
@@ -21,7 +22,9 @@ pub struct SearchTextSearchQuery {
 }
 
 use serde::{Deserialize, Serialize};
+
 use serde_json::Value;
+
 use url::Url;
 
 use crate::Utility::URLSerializationHelper;

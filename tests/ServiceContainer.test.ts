@@ -20,9 +20,7 @@
 import { describe, expect, it } from "vitest";
 
 import CreateServiceContainer from "../Configuration/Source/ServiceContainer/Function/CreateContainer.js";
-
 import CreateMutableServiceContainer from "../Configuration/Source/ServiceContainer/Function/CreateMutableContainer.js";
-
 import CreateServiceToken from "../Configuration/Source/ServiceContainer/Function/CreateToken.js";
 
 describe("Container", () => {

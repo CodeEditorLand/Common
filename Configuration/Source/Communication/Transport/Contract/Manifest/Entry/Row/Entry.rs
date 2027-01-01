@@ -3,6 +3,7 @@
 /// One transport manifest row.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct RowEntryRow {
+
 	/// Stable row id.
 	pub ID:String,
 
@@ -60,6 +61,7 @@ mod ValidateDirection;
 use serde::{Deserialize, Serialize};
 
 use crate::IPC::Channel::Priority;
+
 use super::super::{
 	Policy::{Backpressure, Cancellation, Reconnect},
 	Priority::Serde as PrioritySerde,

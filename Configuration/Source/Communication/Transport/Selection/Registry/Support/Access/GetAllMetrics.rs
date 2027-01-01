@@ -1,6 +1,7 @@
 //! # Transport::Registry::GetAllMetrics: Struct method
 
 impl SelectionRegistry {
+
 	/// Gets metrics for all registered transports.
 	pub fn GetAllMetrics(&self) -> BBTreeMap<String, Metrics::StrategyMetricsRow> {
 		let mut Metrics = BBTreeMap::new();

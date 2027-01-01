@@ -35,6 +35,7 @@ pub fn Fn(
 	Options:Option<QuickPick::DTOQuickPick>,
 ) -> Action::EffectActionRow<Arc<dyn Provider::UserInterfaceProviderTrait>, Common::ErrorCommon, Option<Vec<String>>>
 {
+
 	Action::EffectActionRow::New(Arc::new(move |Provider:Arc<dyn Provider::UserInterfaceProviderTrait>| {
 		let ItemClone = Item.clone();
 
@@ -52,4 +53,5 @@ use super::{
 	DTO::{QuickPick, QuickPickItem},
 	Provider,
 };
+
 use crate::{Effect::Action, Error::Common};

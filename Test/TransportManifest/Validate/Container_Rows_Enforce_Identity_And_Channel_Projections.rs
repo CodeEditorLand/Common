@@ -14,6 +14,7 @@
 
 #[test]
 fn Fn() {
+
 	let Entry = crate::Support::BaseEntry::Fn();
 
 	assert_eq!(Entry.NoticeID, Entry.Body.ID);
@@ -22,6 +23,7 @@ fn Fn() {
 
 	assert_eq!(
 		Entry.Channel.ChannelKind,
+
 		Common::Notice::ChannelKind::Enum::RequestResponse
 	);
 
@@ -57,6 +59,7 @@ fn Fn() {
 
 	assert_eq!(
 		Channel_Entry.Channel.ChannelKind,
+
 		Common::Notice::ChannelKind::Enum::RequestResponse
 	);
 
@@ -68,6 +71,7 @@ fn Fn() {
 
 	assert_eq!(
 		Event.Channel.ChannelKind,
+
 		Common::Notice::ChannelKind::Enum::Event
 	);
 
@@ -83,6 +87,7 @@ fn Fn() {
 
 	assert!(
 		Common::Transport::Manifest::Validate::Entries(&[Mismatched_Entry]).is_err(),
+
 		"entry NoticeID must equal Body.ID"
 	);
 
@@ -92,6 +97,7 @@ fn Fn() {
 
 	assert!(
 		Common::Transport::Manifest::Validate::Channels(&[Mismatched_Channel]).is_err(),
+
 		"channel NoticeID must equal Body.ID"
 	);
 
@@ -193,11 +199,13 @@ fn Fn() {
 
 	let Built = Common::Transport::Manifest::Entry::Build_Channel_Row(
 		Channel.NoticeID.clone(),
+
 		Channel.Body.clone(),
 	);
 
 	assert_eq!(
 		Built.Channel.ChannelKind,
+
 		Common::Notice::ChannelKind::Enum::RequestResponse
 	);
 

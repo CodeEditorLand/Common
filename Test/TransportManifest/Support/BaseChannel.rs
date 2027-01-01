@@ -2,10 +2,12 @@
 
 /// A valid call-kind channel row.
 pub(crate) fn Fn() -> Channel {
+
 	let ID = ChannelID::New("configuration");
 
 	Channel::From_Body(
 		ID.AsStr().to_string(),
+
 		ChannelBody {
 		ID,
 
@@ -23,7 +25,9 @@ pub(crate) fn Fn() -> Channel {
 
 		Handler:Some(HandlerRef::New(
 			"configuration:get",
+
 			"Configuration::Get",
+
 			"Fn",
 		)),
 

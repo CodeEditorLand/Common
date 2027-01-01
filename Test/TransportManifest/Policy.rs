@@ -5,10 +5,12 @@
 /// envelope, coalescing and limit constants match the carrier contracts.
 #[test]
 fn Fn() {
+
 	assert!(Common::Transport::Policy::Validate().is_ok());
 
 	assert_eq!(
 		Common::Generated::TransportPolicy::Schema,
+
 		"Land.TransportPolicy/1"
 	);
 
@@ -106,6 +108,7 @@ fn Fn() {
 
 	assert_eq!(
 		STDIO.Envelope,
+
 		Common::Generated::TransportPolicy::EnvelopeKind::OpaqueBytes
 	);
 
@@ -119,6 +122,7 @@ fn Fn() {
 		ResolveField(TransportCarrier::gRPC, FieldRole::Request)
 			.expect("gRPC request field")
 			.Field,
+
 		"request"
 	);
 
@@ -132,6 +136,7 @@ fn Fn() {
 		ResolveField(TransportCarrier::TauriIPC, FieldRole::Correlation)
 			.expect("Tauri correlation field")
 			.Field,
+
 		"correlationID"
 	);
 
@@ -139,6 +144,7 @@ fn Fn() {
 		ResolveField(TransportCarrier::TauriIPC, FieldRole::CancelCorrelation)
 			.expect("Tauri cancel correlation field")
 			.Field,
+
 		"CorrelationID"
 	);
 
@@ -146,6 +152,7 @@ fn Fn() {
 		ResolveField(TransportCarrier::WebSocket, FieldRole::Correlation)
 			.expect("WebSocket correlation field")
 			.Field,
+
 		"id"
 	);
 
@@ -222,6 +229,7 @@ fn Fn() {
 	assert!(
 		Common::Transport::Policy::Validate_Wires(&[
 			String::from("duplicate:wire"),
+
 			String::from("duplicate:wire"),
 		])
 		.is_err()
@@ -229,6 +237,7 @@ fn Fn() {
 
 	assert_eq!(
 		gRPC_FRAME_HEADER_BYTES,
+
 		gRPC_FRAME_LENGTH_OFFSET + gRPC_FRAME_LENGTH_BYTES
 	);
 

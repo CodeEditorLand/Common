@@ -21,10 +21,12 @@
 //!   in-memory gate/ledger defaults.
 
 use std::marker::PhantomData;
+
 use std::sync::Mutex;
 
 /// A typed boundary codec.
 pub trait Codec {
+
 	/// Input value type.
 	type Input;
 
@@ -43,6 +45,7 @@ pub trait Codec {
 pub struct JSONCodec;
 
 impl Codec for JSONCodec {
+
 	type Input = serde_json::Value;
 
 	type Output = serde_json::Value;
@@ -60,6 +63,7 @@ impl Codec for JSONCodec {
 
 /// Admits only operations whose descriptor owner matches the gate owner.
 pub trait OwnerGate {
+
 	/// Whether `Owner` may act through this surface.
 	fn Admit(&self, Owner:&str) -> Result<(), String>;
 }
@@ -67,11 +71,13 @@ pub trait OwnerGate {
 /// A fixed single-owner gate built from a descriptor row's owner.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct FixedOwnerGate {
+
 	/// The one admitted owner.
 	pub Owner:String,
 }
 
 impl OwnerGate for FixedOwnerGate {
+
 	fn Admit(&self, Owner:&str) -> Result<(), String> {
 		if Owner == self.Owner {
 			Ok(())
@@ -83,6 +89,7 @@ impl OwnerGate for FixedOwnerGate {
 
 /// Routes a descriptor row to its owning handler/route identity.
 pub trait Router {
+
 	/// The route identity for one descriptor row, or `None` when unrouted.
 	fn Route(&self, Descriptor:&super::Descriptor::Struct) -> Option<String>;
 }
@@ -92,6 +99,7 @@ pub trait Router {
 pub struct DescriptorRouter;
 
 impl Router for DescriptorRouter {
+
 	fn Route(&self, Descriptor:&super::Descriptor::Struct) -> Option<String> {
 		if Descriptor.Shape.is_empty() {
 			None
@@ -103,6 +111,7 @@ impl Router for DescriptorRouter {
 
 /// Records user-visible effects once and enforces the bounded ledger.
 pub trait EffectLedger {
+
 	/// Records one effect; refuses overflow past the bounded capacity.
 	fn Record(&self, Effect:&str) -> Result<(), String>;
 
@@ -113,12 +122,14 @@ pub trait EffectLedger {
 /// Bounded in-memory effect ledger default; production Elements install
 /// the generated TypeScript `EffectLedger` / `EffectClaims` owner.
 pub struct MemoryEffectLedger {
+
 	Entries:Mutex<Vec<String>>,
 
 	Limit:usize,
 }
 
 impl MemoryEffectLedger {
+
 	/// Creates a bounded ledger with the given capacity.
 	pub fn New(Limit:usize) -> Self {
 		Self { Entries:Mutex::new(Vec::new()), Limit }
@@ -126,6 +137,7 @@ impl MemoryEffectLedger {
 }
 
 impl EffectLedger for MemoryEffectLedger {
+
 	fn Record(&self, Effect:&str) -> Result<(), String> {
 		let mut Guard = match self.Entries.lock() {
 			Ok(Guard) => Guard,
@@ -153,6 +165,7 @@ impl EffectLedger for MemoryEffectLedger {
 
 /// Checks one descriptor row before execution.
 pub trait Gate {
+
 	/// Refuses an invalid descriptor row.
 	fn Check(&self, Descriptor:&super::Descriptor::Struct) -> Result<(), String>;
 }
@@ -162,6 +175,7 @@ pub trait Gate {
 pub struct DescriptorGate;
 
 impl Gate for DescriptorGate {
+
 	fn Check(&self, Descriptor:&super::Descriptor::Struct) -> Result<(), String> {
 		super::Validate::Descriptor(Descriptor)
 	}
@@ -170,10 +184,12 @@ impl Gate for DescriptorGate {
 /// Bounded diagnostics owned by one surface.
 #[derive(Debug, Default)]
 pub struct Diagnostics {
+
 	Records:Mutex<Vec<String>>,
 }
 
 impl Diagnostics {
+
 	/// Records one bounded diagnostic line.
 	pub fn Record(&self, Text:&str) {
 		let mut Guard = match self.Records.lock() {
@@ -201,6 +217,7 @@ impl Diagnostics {
 
 /// The one generic surface primitive for every pattern `P`.
 pub struct Surface<P:SurfacePattern> {
+
 	/// Compatibility mirror of the descriptor row; operations read the canonical
 	/// `Notice<SurfaceKind>` body.
 	pub Descriptor:super::Descriptor::Struct,
@@ -230,23 +247,33 @@ pub struct Surface<P:SurfacePattern> {
 }
 
 impl<P:SurfacePattern> Surface<P> {
+
 	/// Builds a surface over one validated descriptor row.
 	pub fn New(Descriptor:super::Descriptor::Struct) -> Self {
 		let Notice =
 			crate::Notice::SurfaceDescriptor::From_Body(
 				Descriptor.ID.clone(),
+
 				Descriptor.clone(),
 			);
 
 		Self {
 			Codec:Notice.Body.Codec.clone(),
+
 			Router:format!("{}/{}", Notice.Body.Kind.As_Str(), Notice.Body.Shape),
+
 			OwnerGate:Notice.Body.Owner.clone(),
+
 			EffectLedger:Notice.Body.EffectPolicy.clone(),
+
 			Descriptor:Notice.Body.clone(),
+
 			Notice,
+
 			Scope:Hosted::Time::Scope::New(),
+
 			Diagnostics:Diagnostics::default(),
+
 			Marker:PhantomData,
 		}
 	}
@@ -273,6 +300,7 @@ impl<P:SurfacePattern> Surface<P> {
 		if self.Notice.Body.Verification == super::State::Verification::Enum::None {
 			return Err(format!(
 				"surface `{}`: no verification evidence",
+
 				self.Notice.Body.ID
 			));
 		}
@@ -287,11 +315,14 @@ impl<P:SurfacePattern> Surface<P> {
 	/// handler under this surface's scope.
 	pub fn Execute<F>(
 		&self,
+
 		Request:P::Request,
+
 		Handler:F,
 	) -> Result<P::Response, String>
 	where
 		F:FnOnce(&Self, P::Request) -> Result<P::Response, String>,
+
 	{
 		self.Validate()?;
 
@@ -320,6 +351,7 @@ impl<P:SurfacePattern> Surface<P> {
 
 /// The communication specialization of `Surface<P>` carrying its transport.
 pub struct Bridge<P:CommunicationPattern> {
+
 	/// The shared generic surface primitive.
 	pub Inner:Surface<P>,
 
@@ -328,6 +360,7 @@ pub struct Bridge<P:CommunicationPattern> {
 }
 
 impl<P:CommunicationPattern> Bridge<P> {
+
 	/// Builds one bridge through the generic factory; there is no per-pattern struct.
 	pub fn New(Descriptor:super::Descriptor::Struct, Transport:P::Transport) -> Self {
 		Self { Inner:Surface::New(Descriptor), Transport }
@@ -354,11 +387,14 @@ impl<P:CommunicationPattern> Bridge<P> {
 	/// One request through the surface primitive.
 	pub fn Request<F>(
 		&self,
+
 		Request:P::Request,
+
 		Handler:F,
 	) -> Result<P::Response, String>
 	where
 		F:FnOnce(&Surface<P>, P::Request) -> Result<P::Response, String>,
+
 	{
 		self.Inner.Execute(Request, Handler)
 	}

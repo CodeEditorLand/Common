@@ -28,6 +28,7 @@ pub type TypeRef = super::TypeRef;
 /// One typed member (field, variant, associated item) of a `ShapeDescription`.
 #[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct ShapeDescriptionMember {
+
 	pub Name:String,
 
 	pub Kind:ShapeDescriptionKind::Enum,
@@ -40,6 +41,7 @@ pub struct ShapeDescriptionMember {
 /// One framework declaration shape (a self-description row).
 #[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct ShapeDescription {
+
 	pub ID:String,
 
 	pub Name:String,
@@ -56,6 +58,7 @@ pub struct ShapeDescription {
 }
 
 impl ShapeDescription {
+
 	/// Canonical address `TypeShape:<Module>.<Name>`.
 	pub fn Key(&self) -> String {
 		format!("TypeShape:{}.{}", self.Module, self.Name)
@@ -78,19 +81,30 @@ impl ShapeDescription {
 
 		let Body = super::Struct {
 			ID:ID.clone(),
+
 			Kind:self.Kind.As_Str().to_string(),
+
 			TypeSignature:self.TypeSignature(),
+
 			Owner:String::from("Common"),
+
 			Provenance:self.Provenance.clone(),
+
 			Weight:1,
+
 			Name:self.Name.clone(),
+
 			Declaration:Self::Declaration_Of(self.Kind),
+
 			Signature:super::TypeSignature {
 				Text:self.TypeSignature(),
 				..super::TypeSignature::default()
 			},
+
 			Members:self.Members.iter().map(|Each| Each.To_Rich()).collect(),
+
 			Namespace:self.Module.clone(),
+
 			Source:self.Source.clone(),
 			..super::Struct::default()
 		};
@@ -103,48 +117,65 @@ impl ShapeDescription {
 
 		match Kind {
 			ShapeDescriptionKind::Enum::Struct => Rich::Class,
+
 			ShapeDescriptionKind::Enum::Enum => Rich::Enum,
+
 			ShapeDescriptionKind::Enum::Trait => Rich::Interface,
+
 			ShapeDescriptionKind::Enum::Function => Rich::Function,
+
 			ShapeDescriptionKind::Enum::Module => Rich::Namespace,
+
 			ShapeDescriptionKind::Enum::Alias => Rich::Alias,
+
 			ShapeDescriptionKind::Enum::Constant => Rich::Const,
+
 			ShapeDescriptionKind::Enum::Field => Rich::Variable,
+
 			ShapeDescriptionKind::Enum::Variant => Rich::Enum,
 		}
 	}
 }
 
 impl ShapeDescriptionMember {
+
 	/// Projects this self-description member onto the rich `TypeMember` owner.
 	pub fn To_Rich(&self) -> super::TypeMember {
 		use super::{MemberKind, Optionality};
 
 		let Kind = match self.Kind {
 			ShapeDescriptionKind::Enum::Function => MemberKind::Enum::Method,
+
 			ShapeDescriptionKind::Enum::Variant => MemberKind::Enum::EnumMember,
+
 			_ => MemberKind::Enum::Property,
 		};
 
 		let Modifier = match self.Optional {
 			true => Optionality::Enum::Optional,
+
 			false => Optionality::Enum::Required,
 		};
 
 		super::TypeMember {
 			Name:self.Name.clone(),
+
 			Kind,
+
 			Type:super::Parse::Type_Ref(&self.Type),
+
 			Optionality:Modifier,
 		}
 	}
 }
 
 impl From<&ShapeDescription> for crate::Notice::TypeShape {
+
 	fn from(Value:&ShapeDescription) -> Self { Value.To_Notice() }
 }
 
 impl From<ShapeDescription> for crate::Notice::TypeShape {
+
 	fn from(Value:ShapeDescription) -> Self { Value.To_Notice() }
 }
 
@@ -152,27 +183,46 @@ impl From<ShapeDescription> for crate::Notice::TypeShape {
 Carrier::Define_Closed_Module!(CoreType, SurfaceDescriptor, Surface, Bridge, Node, Edge, Graph, Kind, Relation, TypeShape, TypeRef, OwnerGate, Codec, Router, Scope, EffectLedger, Provenance, Gate, Measurement, VerifiedContractUnit);
 
 impl CoreType::Enum {
+
 	/// Source symbols that satisfy this core type (aliases included).
 			pub const fn Symbols(self) -> &'static [&'static str] {
 				match self {
 					Self::SurfaceDescriptor => &["SurfaceDescriptor"],
+
 					Self::Surface => &["Surface"],
+
 					Self::Bridge => &["Bridge"],
+
 					Self::Node => &["Node"],
+
 					Self::Edge => &["Edge"],
+
 					Self::Graph => &["Graph"],
+
 					Self::Kind => &["Kind"],
+
 					Self::Relation => &["Relation"],
+
 					Self::TypeShape => &["TypeShape"],
+
 					Self::TypeRef => &["TypeRef"],
+
 					Self::OwnerGate => &["OwnerGate"],
+
 					Self::Codec => &["Codec"],
+
 					Self::Router => &["Router"],
+
 					Self::Scope => &["Scope"],
+
 					Self::EffectLedger => &["EffectLedger"],
+
 					Self::Provenance => &["Provenance"],
+
 					Self::Gate => &["Gate"],
+
 					Self::Measurement => &["Measurement", "SurfaceMeasurement"],
+
 					Self::VerifiedContractUnit => &["VerifiedContractUnit"],
 				}
 			}
@@ -181,6 +231,7 @@ impl CoreType::Enum {
 
 /// Visitor over derived self-description rows.
 pub trait Visitor {
+
 	fn Visit(&self, Shape:&ShapeDescription);
 }
 
@@ -188,10 +239,12 @@ pub trait Visitor {
 /// `To_Notices` projects every row to the canonical `Notice<TypeShapeKind>`.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct DescriptionCatalog {
+
 	pub Rows:Vec<ShapeDescription>,
 }
 
 impl DescriptionCatalog {
+
 	/// Builds a catalog from derived rows.
 	pub fn New(Rows:Vec<ShapeDescription>) -> Self { Self { Rows } }
 
@@ -236,8 +289,11 @@ impl DescriptionCatalog {
 
 				let Valid = match Shape.Kind {
 					ShapeDescriptionKind::Enum::Struct => Member.Kind == ShapeDescriptionKind::Enum::Field,
+
 					ShapeDescriptionKind::Enum::Enum => Member.Kind == ShapeDescriptionKind::Enum::Variant,
+
 					ShapeDescriptionKind::Enum::Trait => matches!(Member.Kind, ShapeDescriptionKind::Enum::Function | ShapeDescriptionKind::Enum::Alias | ShapeDescriptionKind::Enum::Constant),
+
 					_ => false,
 				};
 
@@ -326,37 +382,58 @@ impl DescriptionCatalog {
 	/// Emits the typed Rust catalog projection (`ALL`/`COUNT`/`Rows`/`Visit`).
 	pub fn Render_Rust(&self) -> String {
 		let mut Out = String::from("// Generated by Maintain DeriveTransport::Transport::Project::TypeShape; do not edit.\n// Source: Element/Common/Configuration/Source/Surface/**/*.rs\n// Schema: land.type-shape-catalog/1\n\n");
+
 		let _ = writeln!(Out, "pub const SCHEMA:&str = \"land.type-shape-catalog/1\";\n");
+
 		let _ = writeln!(Out, "pub const COUNT:usize = {};\n", self.Count());
+
 		Out.push_str("pub fn Rows() -> Vec<crate::Surface::TypeShape::ShapeDescription> {\n\tvec![\n");
+
 		for Shape in &self.Rows {
 			Out.push_str("\t\tcrate::Surface::TypeShape::ShapeDescription {\n");
+
 			let _ = writeln!(Out, "\t\t\tID: \"{}\".to_string(),", Escape(&Shape.ID));
+
 			let _ = writeln!(Out, "\t\t\tName: \"{}\".to_string(),", Escape(&Shape.Name));
+
 			let _ = writeln!(Out, "\t\t\tModule: \"{}\".to_string(),", Escape(&Shape.Module));
+
 			let _ = writeln!(Out, "\t\t\tKind: crate::Surface::TypeShape::ShapeDescriptionKind::Enum::{},", Shape.Kind.As_Str());
+
 			Out.push_str("\t\t\tMembers: vec![\n");
+
 			for Member in &Shape.Members {
 				let _ = writeln!(Out, "\t\t\t\tcrate::Surface::TypeShape::ShapeDescriptionMember {{ Name: \"{}\".to_string(), Kind: crate::Surface::TypeShape::ShapeDescriptionKind::Enum::{}, Type: \"{}\".to_string(), Optional: {} }},", Escape(&Member.Name), Member.Kind.As_Str(), Escape(&Member.Type), Member.Optional);
 			}
+
 			Out.push_str("\t\t\t],\n");
+
 			let _ = writeln!(Out, "\t\t\tSource: \"{}\".to_string(),", Escape(&Shape.Source));
+
 			let _ = writeln!(Out, "\t\t\tProvenance: \"{}\".to_string(),", Escape(&Shape.Provenance));
+
 			Out.push_str("\t\t},\n");
 		}
+
 		Out.push_str("\t]\n}\n\npub fn Visit<V: FnMut(&crate::Surface::TypeShape::ShapeDescription)>(Visitor: &mut V) {\n\tfor Shape in Rows() { Visitor(&Shape); }\n}\n");
+
 		Out
 	}
 
 	/// Emits the TypeScript catalog projection (`TYPE_SHAPE_COUNT`/rows).
 	pub fn Render_Ts(&self) -> String {
 		let mut Out = String::from("// Generated by Maintain DeriveTransport::Transport::Project::TypeShape; do not edit.\n// Schema: land.type-shape-catalog/1\n\n");
+
 		let _ = writeln!(Out, "export const TYPE_SHAPE_COUNT = {};\n", self.Count());
+
 		Out.push_str("export const TYPE_SHAPE_ROWS = [\n");
+
 		for Shape in &self.Rows {
 			let _ = writeln!(Out, "\t{{ id: \"{}\", name: \"{}\", module: \"{}\", kind: \"{}\", members: {} }},", Escape(&Shape.ID), Escape(&Shape.Name), Escape(&Shape.Module), Shape.Kind.As_Str(), Shape.Members.len());
 		}
+
 		Out.push_str("] as const;\n");
+
 		Out
 	}
 
@@ -367,6 +444,7 @@ impl DescriptionCatalog {
 }
 
 fn Escape(Text:&str) -> String {
+
 	Text.replace('\\', "\\\\").replace('"', "\\\"").replace('\n', "\\n")
 }
 

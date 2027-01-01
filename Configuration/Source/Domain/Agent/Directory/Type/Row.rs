@@ -5,6 +5,7 @@
 /// The single record type shared by Rest's collector and Maintain's build.
 #[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct TypeRowRow {
+
 	/// The declaring family: the array name, or `Folder` for a constant.
 	pub Family:String,
 

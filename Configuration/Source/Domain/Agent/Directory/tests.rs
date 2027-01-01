@@ -3,24 +3,29 @@
 /// A row with no toggle is always enabled.
 #[test]
 fn EmptyToggleIsEnabled() {
+
 	assert!(Enabled(""));
 }
 
 /// The two personal agent sources are created; a workspace source is not.
 #[test]
 fn PersonalAgentsAreCreated() {
+
 	assert_eq!(
 		Create("DEFAULT_AGENT_SOURCE_FOLDERS", "ClaudePersonal"),
+
 		(true, "AgentClaude")
 	);
 
 	assert_eq!(
 		Create("DEFAULT_AGENT_SOURCE_FOLDERS", "CopilotPersonal"),
+
 		(true, "AgentCopilot")
 	);
 
 	assert_eq!(
 		Create("DEFAULT_AGENT_SOURCE_FOLDERS", "GitHubWorkspace"),
+
 		(false, "")
 	);
 }
@@ -29,6 +34,7 @@ fn PersonalAgentsAreCreated() {
 /// policy row; unknown pairs are refused by the fallback (L2, L5, L7).
 #[test]
 fn RulesAreCompleteAndLookupIsTotal() {
+
 	let mut Seen = bbtree::unsync::BBTreeSet::new();
 
 	for Rule in Rules {
@@ -38,7 +44,9 @@ fn RulesAreCompleteAndLookupIsTotal() {
 
 		assert_eq!(
 			Create(Rule.Family, Rule.Source),
+
 			(Rule.Create, Rule.Toggle),
+
 			"lookup must return the rule's own policy"
 		);
 	}

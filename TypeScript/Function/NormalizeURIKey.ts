@@ -50,32 +50,41 @@
  *   Container row.
  */
 
-import { CreateContainer } from "./Container.js";
-
 import type { Container, Kind, NoFacets } from "../Interface/Container.js";
+import { CreateContainer } from "./Container.js";
 
 /** Flat five-field URI component wire DTO consumed by the ext host and workbench. */
 export interface URIComponents {
 	readonly scheme: string;
+
 	readonly authority: string;
+
 	readonly path: string;
+
 	readonly query: string;
+
 	readonly fragment: string;
 }
 
 /** Typed body of one URI components Container row. */
 export interface URIComponentsBody {
 	readonly scheme: string;
+
 	readonly authority: string;
+
 	readonly path: string;
+
 	readonly query: string;
+
 	readonly fragment: string;
 }
 
 /** Kind schema of one URI components Container row. */
 export interface URIComponentsKind extends Kind {
 	readonly Body: URIComponentsBody;
+
 	readonly Name: "URIComponents";
+
 	readonly Facets: NoFacets;
 }
 
@@ -88,6 +97,7 @@ export const ToURIComponentsRow = (
 ): URIComponentsRow =>
 	CreateContainer<URIComponentsKind>(
 		`URIComponents:${Components.scheme}:${Components.path}`,
+
 		{
 			authority: Components.authority,
 			fragment: Components.fragment,

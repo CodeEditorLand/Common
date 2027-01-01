@@ -29,6 +29,7 @@
 pub fn Fn(
 	Options:Option<InputBox::DTOInputBoxRowType>,
 ) -> Action::EffectActionRow<Arc<dyn Provider::UserInterfaceProviderTrait>, Common::ErrorCommon, Option<String>> {
+
 	Action::EffectActionRow::New(Arc::new(move |Provider:Arc<dyn Provider::UserInterfaceProviderTrait>| {
 		let OptionsClone = Options.clone();
 
@@ -39,4 +40,5 @@ pub fn Fn(
 use std::sync::Arc;
 
 use super::{DTO::InputBox, Provider};
+
 use crate::{Effect::Action, Error::Common};

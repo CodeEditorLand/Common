@@ -17,6 +17,7 @@
 /// How a family accepts a registration.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ObjectOwnershipRegistrationEnum {
+
 	/// A second registration for an owned id is refused.
 	Exclusive,
 
@@ -25,6 +26,7 @@ pub enum ObjectOwnershipRegistrationEnum {
 }
 
 impl ObjectOwnershipRegistrationEnum {
+
 	/// Stable name used by generated projections and diagnostics.
 	pub const fn As_Str(self) -> &'static str {
 		match self {

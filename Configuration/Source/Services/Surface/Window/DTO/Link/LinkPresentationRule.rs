@@ -4,6 +4,7 @@
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
 pub struct LinkLinkPresentationRule {
+
 	/// The identifier of the provider selected by this rule.
 	#[serde(rename = "id", alias = "iD")]
 	pub ID:String,
@@ -17,7 +18,9 @@ pub struct LinkLinkPresentationRule {
 }
 
 use serde::{Deserialize, Serialize};
+
 use serde_json::Value;
+
 use url::Url;
 
 use crate::Utility::URLSerializationHelper;

@@ -31,6 +31,7 @@
 pub fn Fn(
 	ResourceURIFilterOption:Option<Value>,
 ) -> Action::EffectActionRow<Arc<dyn Manager::DiagnosticManager>, Common::ErrorCommon, Value> {
+
 	Action::EffectActionRow::New(Arc::new(move |Capability:Arc<dyn Manager::DiagnosticManager>| {
 		let FilterClone = ResourceURIFilterOption.clone();
 
@@ -43,4 +44,5 @@ use std::sync::Arc;
 use serde_json::Value;
 
 use super::Manager;
+
 use crate::{Effect::Action, Error::Common};

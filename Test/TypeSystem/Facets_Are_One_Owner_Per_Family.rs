@@ -19,8 +19,10 @@ use Common::Notice::{Facet, FacetRow, Facets, NoticeFacet};
 use crate::Support::Probe;
 
 fn Facet_Row(Family: NoticeFacet::Enum, Value: &str) -> Facet {
+
 	Facet::From_Body(
 		format!("Facet:{}", Family.As_Str()),
+
 		FacetRow::Struct {
 			ID: format!("Facet:{}", Family.As_Str()),
 			Facet: Family,
@@ -36,6 +38,7 @@ fn Facet_Row(Family: NoticeFacet::Enum, Value: &str) -> Facet {
 
 #[test]
 fn Fn() {
+
 	let mut Collection = Facets::New();
 
 	assert!(Collection.Is_Empty());
@@ -54,6 +57,7 @@ fn Fn() {
 		Collection
 			.Get(NoticeFacet::Enum::Security)
 			.map(|Row| Row.Body.Value.as_str()),
+
 		Some("second")
 	);
 
@@ -75,6 +79,7 @@ fn Fn() {
 		Row.Facets
 			.Get(NoticeFacet::Enum::Diagnostics)
 			.map(|Facet| Facet.Body.Value.as_str()),
+
 		Some("diag")
 	);
 
@@ -85,7 +90,9 @@ fn Fn() {
 
 		assert!(
 			Labels.insert(Family.As_Str()),
+
 			"facet label {} must be unique",
+
 			Family.As_Str()
 		);
 

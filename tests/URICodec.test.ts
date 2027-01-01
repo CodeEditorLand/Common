@@ -29,9 +29,7 @@
 import { describe, expect, it } from "vitest";
 
 import DecodeStorageValue from "../TypeScript/Function/DecodeStorageValue.js";
-
 import EncodeStorageValue from "../TypeScript/Function/EncodeStorageValue.js";
-
 import NormalizeURIKey, {
 	NormalizeURIComponents,
 } from "../TypeScript/Function/NormalizeURIKey.js";

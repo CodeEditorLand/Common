@@ -18,7 +18,9 @@
 ///
 /// Propagates the host's `Common::Enum` when `GetAllCommands` fails.
 pub fn Fn()
+
 -> Action::EffectActionRow<Arc<dyn Executor::CommandExecutor>, Common::ErrorCommon, Vec<String>> {
+
 	Action::EffectActionRow::New(Arc::new(move |Capability:Arc<dyn Executor::CommandExecutor>| {
 		Box::pin(async move { Capability.GetAllCommands().await })
 	}))
@@ -27,4 +29,5 @@ pub fn Fn()
 use std::sync::Arc;
 
 use super::Executor;
+
 use crate::{Effect::Action, Error::Common};

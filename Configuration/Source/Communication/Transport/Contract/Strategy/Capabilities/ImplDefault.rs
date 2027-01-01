@@ -1,6 +1,7 @@
 //! # Transport::Strategy::Capabilities::Default: Struct implementation
 
 impl Default for StrategyCapabilities {
+
 	fn default() -> Self {
 		Self {
 			MaximumConcurrent:100,

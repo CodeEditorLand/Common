@@ -16,6 +16,7 @@
 /// Why a URI-scheme table or resolution was refused.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum SchemeErrorEnum {
+
 	/// A required text field was empty.
 	EmptyField(String),
 

@@ -38,6 +38,7 @@ pub fn Fn(
 
 	OptionsValue:Value,
 ) -> Action::EffectActionRow<Arc<dyn Provider::UserInterfaceProviderTrait>, Common::ErrorCommon, Option<String>> {
+
 	Action::EffectActionRow::New(Arc::new(move |Provider:Arc<dyn Provider::UserInterfaceProviderTrait>| {
 		let MessageClone = Message.clone();
 
@@ -56,4 +57,5 @@ use std::sync::Arc;
 use serde_json::Value;
 
 use super::{DTO::Severity, Provider};
+
 use crate::{Effect::Action, Error::Common};

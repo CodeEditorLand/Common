@@ -50,6 +50,7 @@ pub fn Fn(
 
 	IsRedoing:bool,
 ) -> Action::EffectActionRow<Arc<dyn Provider::DocumentProviderTrait>, Common::ErrorCommon, ()> {
+
 	Action::EffectActionRow::New(Arc::new(move |Capability:Arc<dyn Provider::DocumentProviderTrait>| {
 		let URIClone = URI.clone();
 
@@ -59,10 +60,15 @@ pub fn Fn(
 			Capability
 				.ApplyDocumentChanges(
 					URIClone,
+
 					NewVersionIdentifier,
+
 					ChangesClone,
+
 					IsDirtyAfterChange,
+
 					IsUndoing,
+
 					IsRedoing,
 				)
 				.await
@@ -73,7 +79,9 @@ pub fn Fn(
 use std::sync::Arc;
 
 use serde_json::Value;
+
 use url::Url;
 
 use super::Provider;
+
 use crate::{Effect::Action, Error::Common};

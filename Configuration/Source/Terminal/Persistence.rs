@@ -22,6 +22,7 @@
 /// One terminal persistence/setting row.
 #[derive(Clone, Copy, Debug)]
 pub struct Row {
+
 	/// Stable row id.
 	pub ID:&'static str,
 
@@ -59,6 +60,7 @@ pub struct Row {
 /// Setting category.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Kind {
+
 	/// Platform-independent setting key.
 	Setting,
 
@@ -75,6 +77,7 @@ pub enum Kind {
 /// Setting value type.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum ValueType {
+
 	/// Boolean.
 	Boolean,
 

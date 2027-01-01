@@ -23,6 +23,7 @@
 /// allows read-only consumers to depend on read capability alone.
 #[async_trait]
 pub trait ContractReader: Environment::RuntimeEnvironment + Send + Sync {
+
 	/// Reads the entire content of a file into a byte vector.
 	///
 	/// # Errors

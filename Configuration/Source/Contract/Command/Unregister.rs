@@ -25,6 +25,7 @@ pub fn Fn(
 
 	CommandIdentifier:String,
 ) -> Action::EffectActionRow<Arc<dyn Executor::CommandExecutor>, Common::ErrorCommon, ()> {
+
 	Action::EffectActionRow::New(Arc::new(move |Capability:Arc<dyn Executor::CommandExecutor>| {
 		let SideCarIdentifierClone = SideCarIdentifier.clone();
 
@@ -34,6 +35,7 @@ pub fn Fn(
 			Capability
 				.UnregisterCommand(
 					SideCarIdentifierClone,
+
 					CommandIdentifierClone,
 				)
 				.await
@@ -44,4 +46,5 @@ pub fn Fn(
 use std::sync::Arc;
 
 use super::Executor;
+
 use crate::{Effect::Action, Error::Common};

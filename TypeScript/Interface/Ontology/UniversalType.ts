@@ -13,23 +13,26 @@
  *   validation refuses a view without a descriptor, roles or capabilities.
  */
 
+import type { Container, Facets, Kind } from "../Container.js";
 import type { Capability } from "./Capabilities.js";
 import type { TypeRole } from "./Classification.js";
 import type { TypeDescriptor } from "./Descriptor.js";
 
-import type { Container, Facets, Kind } from "../Container.js";
-
 /** Typed body row of one UniversalType Container. */
 export interface UniversalTypeRow {
 	readonly Descriptor: TypeDescriptor | undefined;
+
 	readonly Roles: readonly TypeRole[];
+
 	readonly Capabilities: readonly Capability[];
 }
 
 /** Kind of the canonical UniversalType metadata view. */
 export interface UniversalTypeKind extends Kind {
 	readonly Body: UniversalTypeRow;
+
 	readonly Name: "UniversalType";
+
 	readonly Facets: Facets;
 }
 

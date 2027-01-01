@@ -22,6 +22,7 @@
 pub fn Fn(
 	Path:PathBuf,
 ) -> Action::EffectActionRow<Arc<dyn Reader::ContractReader>, Common::ErrorCommon, Vec<u8>> {
+
 	Action::EffectActionRow::New(Arc::new(move |Reader:Arc<dyn Reader::ContractReader>| {
 		let PathClone = Path.clone();
 

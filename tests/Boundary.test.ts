@@ -209,7 +209,9 @@ describe("Boundary encode/decode", () => {
 	});
 
 	it("normalizes limits and never throws from the decoder on malformed or hostile input", () => {
-		expect(ResolveBoundaryLimit({ MaxDepth: 99999 }).Body.MaxDepth).toBe(1024);
+		expect(ResolveBoundaryLimit({ MaxDepth: 99999 }).Body.MaxDepth).toBe(
+			1024,
+		);
 
 		expect(ResolveBoundaryLimit({ MaxBytes: -1 }).Body.MaxBytes).toBe(0);
 

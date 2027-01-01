@@ -4,6 +4,7 @@
 /// make an impossible value representable.
 #[test]
 fn Fn() {
+
 	assert!(!BitsRecordRow::New(File | Directory).IsAdmissible());
 }
 

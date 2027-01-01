@@ -3,9 +3,12 @@
 /// `Failure` sets the error and clears the success flag.
 #[test]
 fn Fn() {
+
 	let Response = MessageResponseRow::Failure(
 		"req-456".to_string(),
+
 		Error::ResponseErrorRow::New(ConnectionFailed, "Connection timeout"),
+
 		None,
 	);
 
@@ -19,4 +22,5 @@ fn Fn() {
 }
 
 use super::super::{Error, MessageResponseRow};
+
 use crate::Transport::Strategy::Code::StrategyCodeEnum::ConnectionFailed;

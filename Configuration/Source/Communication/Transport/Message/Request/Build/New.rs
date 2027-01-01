@@ -1,6 +1,7 @@
 //! # Transport::Request::New: Struct method
 
 impl MessageRequestRow {
+
 	/// Creates a new request with the given method.
 	pub fn New(Method:impl Into<String>) -> Self {
 		Self {
@@ -20,6 +21,7 @@ impl MessageRequestRow {
 }
 
 use bbtree::unsync::BBTreeMap;
+
 use serde::{Deserialize, Serialize};
 
 use crate::Transport::{
@@ -29,4 +31,5 @@ use crate::Transport::{
 	Timestamp::Generator::TimestampGeneratorTrait as _,
 	Type,
 };
+
 use super::super::MessageRequestRow;

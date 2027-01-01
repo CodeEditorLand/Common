@@ -15,6 +15,7 @@
 
 /// Resolve the host adapter and embedded-asset flag for one profile environment.
 pub fn Resolve(Product:&str, Preset:&str, Scheme_Assets:&str) -> (String, bool) {
+
 	let Host = if Product == "Server" || Preset == "Remote" {
 		String::from("Tauri-Server")
 	} else if Scheme_Assets == "FileSystem" && !(Preset == "Embedded" || Preset == "Minimal") {
@@ -22,15 +23,21 @@ pub fn Resolve(Product:&str, Preset:&str, Scheme_Assets:&str) -> (String, bool) 
 	} else {
 		String::from("Tauri-Embed")
 	};
+
 	let Embedded = Host != "Tauri-Server";
+
 	(Host, Embedded)
 }
 
 /// Resolve the host adapter and embedded-asset flag from the process environment.
 pub fn Resolve_Of_Process() -> (String, bool) {
+
 	let Product = Hosted::Environment::Read::String("Product").unwrap_or_default();
+
 	let Preset = Hosted::Environment::Read::String("LandPreset").unwrap_or_default();
+
 	let Scheme = Hosted::Environment::Read::String("TierSchemeAssets")
 		.unwrap_or_else(|| String::from("Embedded"));
+
 	Resolve(&Product, &Preset, &Scheme)
 }

@@ -4,21 +4,35 @@
 /// constructors, with index 0 carrying the absent optional value.
 #[test]
 fn Fn() {
+
 	let EntryColumns = CompactEntryColumns {
 		Strings:&[
 			"",
+
 			"IPC/example:request",
+
 			"ExampleShape",
+
 			"ExampleSchema",
+
 			"MainThreadExample",
+
 			"MainThreadExampleShape",
+
 			"example:request",
+
 			"Example::Module",
+
 			"Fn",
+
 			"Example",
+
 			"request",
+
 			"IPC/example",
+
 			"Handler/example",
+
 			"example",
 		],
 
@@ -77,21 +91,25 @@ fn Fn() {
 
 	assert_eq!(
 		Owned.Body.Shape,
+
 		ShapeRef::New("ExampleShape", "ExampleSchema", ShapeSource::Protocol)
 	);
 
 	assert_eq!(
 		Owned.Body.Proxy,
+
 		Some(ProxyRef::New("MainThreadExample", "MainThreadExampleShape"))
 	);
 
 	assert_eq!(
 		Owned.Body.Handler,
+
 		HandlerRef::New("example:request", "Example::Module", "Fn")
 	);
 
 	assert_eq!(
 		Owned.Body.EffectClaim,
+
 		Some(EffectClaimRef::New("Example", "request"))
 	);
 
@@ -121,6 +139,7 @@ fn Fn() {
 
 	assert_eq!(
 		Empty.Body.Handler,
+
 		HandlerRef::New("example", "Example::Module", "Fn")
 	);
 
@@ -131,13 +150,21 @@ fn Fn() {
 	let ChannelColumns = CompactChannelColumns {
 		Strings:&[
 			"",
+
 			"IPC/example",
+
 			"example:request",
+
 			"MainThreadExample",
+
 			"MainThreadExampleShape",
+
 			"$sample",
+
 			"$onSample",
+
 			"Example::Module",
+
 			"Fn",
 		],
 
@@ -208,11 +235,13 @@ fn Fn() {
 
 	assert_eq!(
 		FullChannel.Body.Proxy,
+
 		Some(ProxyRef::New("MainThreadExample", "MainThreadExampleShape"))
 	);
 
 	assert_eq!(
 		FullChannel.Body.Handler,
+
 		Some(HandlerRef::New("example:request", "Example::Module", "Fn"))
 	);
 }

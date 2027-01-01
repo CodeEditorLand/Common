@@ -36,6 +36,7 @@
 /// their state with the extension host.
 #[async_trait]
 pub trait DocumentProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
+
 	/// Opens an existing document from a URI or creates a new untitled document
 	/// with initial content.
 	///
@@ -204,7 +205,9 @@ pub trait DocumentProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
 }
 
 use async_trait::async_trait;
+
 use serde_json::Value;
+
 use url::Url;
 
 use crate::{Environment, Error::Common};

@@ -25,13 +25,18 @@ Carrier::Define_Closed_Enum!(GapKind, Unowned, Unimplemented, Stub, FallbackOnly
 Carrier::Define_Closed_Enum!(Step, Describe, Own, Implement, Reach, Verify);
 
 impl Step {
+
 	/// The lifecycle state a row reaches when this step is complete.
 	pub const fn Reaches(self) -> Lifecycle::Enum {
 		match self {
 			Step::Describe => Lifecycle::Enum::Described,
+
 			Step::Own => Lifecycle::Enum::Owned,
+
 			Step::Implement => Lifecycle::Enum::Implemented,
+
 			Step::Reach => Lifecycle::Enum::Reachable,
+
 			Step::Verify => Lifecycle::Enum::Verified,
 		}
 	}
@@ -42,6 +47,7 @@ impl Step {
 /// (`crate::Notice::Gap` = `Notice<GapKind>`).
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Row {
+
 	/// Descriptor row address (`<Kind>:<Shape>.<Member>`).
 	pub ID: String,
 
@@ -54,17 +60,20 @@ pub struct Row {
 
 /// Whether a row is an explicit owned disable decision, never a gap.
 pub fn Is_Disabled(Row: &Descriptor::Struct) -> bool {
+
 	Row.Implementation == Implementation::Enum::Disabled
 }
 
 /// Whether a row is an open capability gap (closed rows and explicit disables are not gaps).
 pub fn Is_Gap(Row: &Descriptor::Struct) -> bool {
+
 	Classify(Row).is_some()
 }
 
 /// Derives the gap kind from the row's verified-contract state; `None` when the
 /// row is closed (`Verified`) or explicitly disabled.
 pub fn Classify(Row: &Descriptor::Struct) -> Option<GapKind> {
+
 	if Is_Disabled(Row) {
 		return None;
 	}
@@ -98,6 +107,7 @@ pub fn Classify(Row: &Descriptor::Struct) -> Option<GapKind> {
 
 /// Derives the ordered closure steps for one row from its state fields.
 pub fn Steps(Row: &Descriptor::Struct) -> Vec<Step> {
+
 	let mut Out: Vec<Step> = Vec::new();
 
 	if Row.State < Lifecycle::Enum::Described {
@@ -110,6 +120,7 @@ pub fn Steps(Row: &Descriptor::Struct) -> Vec<Step> {
 
 	if Row.State < Lifecycle::Enum::Implemented
 		|| Row.Implementation.Is_Missing_Or_Stub()
+
 		|| Row.Implementation == Implementation::Enum::FallbackOnly
 	{
 		Out.push(Step::Implement);
@@ -128,6 +139,7 @@ pub fn Steps(Row: &Descriptor::Struct) -> Vec<Step> {
 
 /// The open gap of one row, or `None` when the row is closed or explicitly disabled.
 pub fn Of(Row: &Descriptor::Struct) -> Option<Row> {
+
 	let Kind = Classify(Row)?;
 
 	let Plan = Steps(Row);
@@ -139,6 +151,7 @@ pub fn Of(Row: &Descriptor::Struct) -> Option<Row> {
 
 /// Every open gap in row order.
 pub fn Collect(Rows: &[Descriptor::Struct]) -> Vec<Row> {
+
 	Rows.iter().filter_map(Of).collect()
 }
 

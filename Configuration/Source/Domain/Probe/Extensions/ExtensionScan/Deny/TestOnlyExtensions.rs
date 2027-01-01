@@ -13,7 +13,10 @@
 /// this policy.
 pub const Const:&[&str] = &[
 	"vscode-api-tests",
+
 	"vscode-test-resolver",
+
 	"vscode-colorize-tests",
+
 	"vscode-colorize-perf-tests",
 ];

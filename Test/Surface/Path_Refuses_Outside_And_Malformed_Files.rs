@@ -2,8 +2,10 @@
 
 #[test]
 fn Fn() {
+
 	assert_eq!(
 		Extract::FromSource::Fn("Configuration/Source/Module.rs"),
+
 		Some("Module")
 	);
 
@@ -15,6 +17,7 @@ fn Fn() {
 
 	assert_eq!(
 		Extract::FromRest::Fn("Configuration/Generated/Rest/Foo.txt"),
+
 		None
 	);
 

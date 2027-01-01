@@ -3,6 +3,7 @@
 /// The full entry row round-trips through serde with the declared spellings.
 #[test]
 fn Fn() {
+
 	let Original = BaseEntry();
 
 	assert_eq!(Original.NoticeID, Original.Body.ID);

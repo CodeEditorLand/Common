@@ -17,6 +17,7 @@
 #[derive(Serialize, Deserialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
 pub struct DTOCompletionItem {
+
 	/// The label of this completion item.
 	// Can be string or a CompletionItemLabel object
 	pub Label: Value,
@@ -66,4 +67,5 @@ pub struct DTOCompletionItem {
 }
 
 use serde::{Deserialize, Serialize};
+
 use serde_json::Value;

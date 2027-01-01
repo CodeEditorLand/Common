@@ -4,6 +4,7 @@
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct ThreadCommentThreadChangeEvent {
+
 	/// The threads added.
 	pub Added:Vec<super::CommentThread::ThreadCommentThread>,
 
@@ -15,4 +16,5 @@ pub struct ThreadCommentThreadChangeEvent {
 }
 
 use serde::{Deserialize, Serialize};
+
 use serde_json::Value;

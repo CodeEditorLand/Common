@@ -17,9 +17,8 @@
  * - Non-object frames wrapped by `StampOrigin` change shape to `{ Origin, Payload }`; producers of primitive frames must use `CreateOriginEnvelope` with a request identifier instead.
  */
 
-import { CreateContainer } from "./Container.js";
-
 import type { Container, Kind, NoFacets } from "../Interface/Container.js";
+import { CreateContainer } from "./Container.js";
 
 /** Closed set of request origins. */
 export const Origin = {
@@ -52,7 +51,9 @@ export interface OriginEnvelopeBody<T = unknown> {
 /** Kind schema of one origin envelope Container row. */
 export interface OriginEnvelopeKind<T = unknown> extends Kind {
 	readonly Body: OriginEnvelopeBody<T>;
+
 	readonly Name: "OriginEnvelope";
+
 	readonly Facets: NoFacets;
 }
 
@@ -76,7 +77,9 @@ export interface ResolvedOriginBody<T = unknown> {
 /** Kind schema of one resolved origin Container row. */
 export interface ResolvedOriginKind<T = unknown> extends Kind {
 	readonly Body: ResolvedOriginBody<T>;
+
 	readonly Name: "ResolvedOrigin";
+
 	readonly Facets: NoFacets;
 }
 
@@ -138,6 +141,7 @@ export const CreateOriginEnvelope = <T>(
 ): OriginEnvelope<T> =>
 	CreateContainer<OriginEnvelopeKind<T>>(
 		`OriginEnvelope:${RequestIdentifier}`,
+
 		{
 			Origin: OriginValue,
 			Payload,
@@ -171,6 +175,7 @@ export const ResolveOrigin = <T = unknown>(
 
 	return CreateContainer<ResolvedOriginKind<T>>(
 		`ResolvedOrigin:${RequestIdentifier ?? "legacy"}:${ResolvedOrigin}`,
+
 		{
 			Origin: ResolvedOrigin,
 

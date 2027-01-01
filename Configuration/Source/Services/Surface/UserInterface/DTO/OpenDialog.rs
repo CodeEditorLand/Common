@@ -23,6 +23,7 @@
 #[derive(Serialize, Deserialize, Debug, Clone, Default)]
 #[serde(rename_all = "camelCase")]
 pub struct DTOOpenDialog {
+
 	/// The base options common to all file dialogs.
 	#[serde(flatten)]
 	pub Base:Dialog::DTODialog,

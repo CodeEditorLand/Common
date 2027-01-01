@@ -21,6 +21,7 @@
 #[derive(Serialize, Deserialize, Debug, Clone, Default)]
 #[serde(rename_all = "camelCase")]
 pub struct DTOQuickPick {
+
 	/// An optional title for the quick pick window.
 	#[serde(skip_serializing_if = "Option::is_none")]
 	pub Title:Option<String>,
@@ -89,6 +90,7 @@ mod Test {
 	fn NoneOptionsAreOmitted() {
 		assert_eq!(
 			serde_json::to_string(&DTOQuickPick::default()).expect("serialise"),
+
 			"{}"
 		);
 	}
@@ -121,6 +123,7 @@ mod Test {
 		{
 			assert!(
 				serde_json::from_str::<DTOQuickPick>(Bad).is_err(),
+
 				"expected refusal for {Bad}"
 			);
 		}

@@ -14,6 +14,7 @@
 /// Constraints a transport selection must respect.
 #[derive(Debug, Clone)]
 pub struct EnvironmentConstraints {
+
 	/// Allowed transport types (empty means all allowed)
 	pub AllowedTransports:Vec<Type::TransportMessageEnum>,
 

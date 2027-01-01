@@ -56,6 +56,7 @@ pub fn Event(
 
 	Consent:&super::Consent::TelemetryConsentRow,
 ) -> bool {
+
 	if Name.is_empty() || !super::Allowed::Delivery::Fn() || !Consent.Allows(Kind) {
 		return false;
 	}
@@ -80,6 +81,7 @@ pub fn Event(
 /// A string value stays verbatim; any other value is serialised as JSON text.
 /// A non-object yields no attributes.
 pub fn Properties(Data:&serde_json::Value) -> Vec<(String, String)> {
+
 	let mut Owned:Vec<(String, String)> = Vec::new();
 
 	if let serde_json::Value::Object(Map) = Data {
@@ -111,6 +113,7 @@ pub fn Metric(
 
 	Consent:&super::Consent::TelemetryConsentRow,
 ) -> bool {
+
 	if Name.is_empty() || !super::Allowed::Delivery::Fn() || !Consent.Allows(Kind) {
 		return false;
 	}
@@ -142,6 +145,7 @@ pub const QUEUE_LIMIT:usize = 256;
 /// One buffered telemetry event waiting for the next batch flush.
 #[derive(Clone)]
 struct QueuedEvent {
+
 	Kind:super::Consent::TelemetryKindEnum,
 
 	Name:String,
@@ -151,6 +155,7 @@ struct QueuedEvent {
 
 /// The process-wide bounded batch queue.
 fn Queue() -> &'static std::sync::Mutex<Vec<QueuedEvent>> {
+
 	static Shared:std::sync::OnceLock<std::sync::Mutex<Vec<QueuedEvent>>> = std::sync::OnceLock::new();
 
 	Shared.get_or_init(|| std::sync::Mutex::new(Vec::new()))
@@ -158,6 +163,7 @@ fn Queue() -> &'static std::sync::Mutex<Vec<QueuedEvent>> {
 
 /// Locks the batch queue, recovering a poisoned guard.
 fn QueueLocked() -> std::sync::MutexGuard<'static, Vec<QueuedEvent>> {
+
 	match Queue().lock() {
 		Ok(Guard) => Guard,
 
@@ -177,6 +183,7 @@ pub fn Enqueue(
 
 	Consent:&super::Consent::TelemetryConsentRow,
 ) -> bool {
+
 	if Name.is_empty() || !super::Allowed::Delivery::Fn() || !Consent.Allows(Kind) {
 		return false;
 	}
@@ -203,6 +210,7 @@ pub fn Enqueue(
 
 /// The number of events currently queued for the next batch flush.
 pub fn QueueDepth() -> usize {
+
 	QueueLocked().len()
 }
 
@@ -210,6 +218,7 @@ pub fn QueueDepth() -> usize {
 /// many events were exported; a refused consent discards queued events
 /// without export and an empty queue sends nothing.
 pub fn Flush(Consent:&super::Consent::TelemetryConsentRow) -> usize {
+
 	let Pending:Vec<QueuedEvent> = {
 		let mut Guard = QueueLocked();
 
@@ -258,6 +267,7 @@ pub fn Flush(Consent:&super::Consent::TelemetryConsentRow) -> usize {
 
 	Count
 }
+
 #[cfg(test)]
 mod Test {
 	use super::{Event, Metric, Properties};
@@ -268,17 +278,25 @@ mod Test {
 	fn Refuses_Without_Consent() {
 		assert!(!Event(
 			TelemetryKindEnum::Usage,
+
 			"usage-event",
+
 			&[],
+
 			&TelemetryConsentRow::Off()
 		));
 
 		assert!(!Metric(
 			TelemetryKindEnum::Usage,
+
 			"usage-metric",
+
 			1,
+
 			1.0,
+
 			&[],
+
 			&TelemetryConsentRow::Off()
 		));
 	}
@@ -295,9 +313,9 @@ mod Test {
 	#[test]
 	fn Properties_Flattens_Object_Values() {
 		let Owned = Properties(&serde_json::json!({
-			"text": "a",
 			"count": 2,
 			"flag": true,
+			"text": "a",
 		}));
 
 		assert!(Owned.contains(&("text".to_string(), "a".to_string())));

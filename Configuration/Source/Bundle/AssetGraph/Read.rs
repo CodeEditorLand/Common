@@ -15,11 +15,14 @@
 
 /// Read and validate one asset graph document.
 pub fn Fn(At:&Path) -> Result<Graph> {
+
 	Hosted::Scan::Cache::Ensure_Bound(At);
 
 	let Scanned = Hosted::Scan::File::Parsed::<Result<Graph, String>>(
 		"common-asset-graph",
+
 		At,
+
 		|Text| {
 			let Parsed:Graph = serde_json::from_str(Text).map_err(|Each| {
 				anyhow!("asset graph parse {}: {Each}", At.display()).to_string()

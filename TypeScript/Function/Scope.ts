@@ -20,16 +20,14 @@
  * - In-memory only; deadlines use the injected clock's monotonic `Uptime()`, not wall time.
  */
 
+import type { Container, Kind, NoFacets } from "../Interface/Container.js";
 import {
 	ScheduleTimeout,
 	SystemClock,
 	type Clock,
 	type Timer,
 } from "./Clock.js";
-
 import { CreateContainer } from "./Container.js";
-
-import type { Container, Kind, NoFacets } from "../Interface/Container.js";
 
 /** Why a scope was cancelled; mirrors Rust `Hosted::Time::Cancel_Reason`. */
 export type CancellationReason =
@@ -77,7 +75,9 @@ export interface CancellationSnapshotBody {
 /** Kind schema of one scope observation snapshot Container row. */
 export interface CancellationSnapshotKind extends Kind {
 	readonly Body: CancellationSnapshotBody;
+
 	readonly Name: "CancellationSnapshot";
+
 	readonly Facets: NoFacets;
 }
 
@@ -509,6 +509,7 @@ const BuildHandle = (Node: Node): CancellationScope => {
 
 			return CreateContainer<CancellationSnapshotKind>(
 				`CancellationSnapshot:${DepthValue}`,
+
 				{
 					Cancelled: Reason !== undefined,
 

@@ -32,6 +32,7 @@
 pub fn Fn(
 	EditDTO:DTO::RuntimeDTO,
 ) -> Action::EffectActionRow<Arc<dyn EditApplier::WorkspaceEditApplier>, Common::ErrorCommon, bool> {
+
 	Action::EffectActionRow::New(Arc::new(
 		move |Capability:Arc<dyn EditApplier::WorkspaceEditApplier>| {
 			let EditDTOClone = EditDTO.clone();
@@ -46,4 +47,5 @@ pub fn Fn(
 use std::sync::Arc;
 
 use super::EditApplier;
+
 use crate::{DTO, Effect::Action, Error::Common};

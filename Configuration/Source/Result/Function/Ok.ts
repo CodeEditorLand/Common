@@ -5,7 +5,6 @@
  */
 
 import Succeed from "../../EffectSmol/Function/Succeed.js";
-
 import type AsyncOk from "../../EffectSmol/Type/AsyncOk.js";
 
 /** Returns an `AsyncOk<T>` with `ok: true`. */

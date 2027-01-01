@@ -3,6 +3,7 @@
 /// User Git Bash profile row.
 pub const Const:super::super::super::WindowsShape::WindowsShell::WindowsShapeWindowsShell =
 	super::super::super::WindowsShape::WindowsShell::WindowsShapeWindowsShell {
+
 		Name:super::super::super::WindowsNames::GitBashUser::Const,
 
 		Root:super::super::super::WindowsShape::WindowsRoot::WindowsShapeWindowsRoot::LocalAppData,

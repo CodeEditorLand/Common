@@ -5,9 +5,7 @@
  */
 
 import type Async from "../Type/Async.js";
-
 import type AsyncErr from "../Type/AsyncErr.js";
-
 import Fail from "./Fail.js";
 
 /**

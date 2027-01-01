@@ -35,6 +35,7 @@ use crate::Support::Probe;
 
 #[test]
 fn Fn() {
+
 	assert_eq!(RuleFields::default(), RuleFields::default());
 
 	assert_eq!(OriginFields::default(), OriginFields::default());
@@ -57,82 +58,123 @@ fn Fn() {
 
 	let Rule = RuleFields {
 		Policy: String::from("Reply"),
+
 		Guard: String::from("OwnerGate"),
+
 		Effect: String::from("None"),
+
 		Reply: String::from("Reply"),
+
 		Tier: String::from("Stock"),
+
 		Capability: String::from("Contain"),
 	};
 
 	let Origin = OriginFields {
 		Generator: String::from("Authored"),
+
 		Upstream_Version: String::from("1"),
+
 		Upstream_Digest: String::from("none"),
+
 		Certificate: String::from("none"),
+
 		Source: String::from("Authored"),
 	};
 
 	let Context = ContextFields {
 		Session: String::from("session"),
+
 		Window: String::from("window"),
+
 		Profile: String::from("profile"),
+
 		Variant: String::from("variant"),
+
 		Scope: String::from("scope"),
 	};
 
 	let Link = LinkFields {
 		Source: String::from("Probe:alpha"),
+
 		Target: String::from("Probe:beta"),
+
 		Relation: String::from("Contains"),
+
 		Label: String::from("member"),
+
 		Part_Of: String::from("Probe:alpha"),
+
 		Contains: String::from("Probe:beta"),
+
 		Role: String::from("Member"),
+
 		Cardinality: String::from("1"),
+
 		Order: 1,
+
 		Weight: 1,
 	};
 
 	let Ability = AbilityFields {
 		Capability: String::from("Contain"),
+
 		Tier: String::from("Stock"),
+
 		Gate: String::from("OwnerGate"),
+
 		Authority: String::from("Common"),
 	};
 
 	let View = ViewFields {
 		Kind: String::from("Index"),
+
 		Selector: String::from("members"),
+
 		Projection: String::from("rows"),
+
 		Owner: String::from("Common"),
 	};
 
 	let Store = StoreFields {
 		Owner: String::from("Common"),
+
 		Kind: String::from("Derived"),
+
 		Key: String::from("probe"),
+
 		Shard: String::from("0"),
+
 		Version: String::from("1"),
 	};
 
 	let Layout = LayoutFields {
 		Kind: String::from("Row"),
+
 		Backing: String::from("Memory"),
+
 		Cursor: String::from("none"),
+
 		Shard: String::from("0"),
 	};
 
 	let Wire = WireFields {
 		Codec: String::from("JSON"),
+
 		Transport: String::from("TauriIPC"),
+
 		Direction: String::from("ClientToHost"),
+
 		Framing: String::from("StructuredMessage"),
 	};
 
 	let Shape = ShapeFields {
 		Name: String::from("Probe"),
+
 		Kind: String::from("Row"),
+
 		Signature: String::from("Probe(): void"),
+
 		Pattern: String::from("RequestResponse"),
 	};
 
@@ -180,14 +222,21 @@ fn Fn() {
 
 	let Measure = ContainerMeasure {
 		Unit: ContainerUnit::One(),
+
 		Count: ContainerCount::New(3),
+
 		Weight: ContainerWeight::New(9),
+
 		Coverage: ContainerRatio::Coverage(
 			ContainerCount::New(3),
+
 			ContainerCount::New(3),
 		),
+
 		Fulfillment: ContainerRatio::default(),
+
 		Support_Score: ContainerScore::New(0.75, ContainerWeight::New(9)),
+
 		Disabled: ContainerCount::New(1),
 	};
 
@@ -195,11 +244,13 @@ fn Fn() {
 
 	assert_ne!(
 		Measure,
+
 		ContainerMeasure { Count: ContainerCount::New(4), ..Measure.clone() }
 	);
 
 	assert_ne!(
 		Measure,
+
 		ContainerMeasure {
 			Disabled: ContainerCount::New(2),
 			..Measure.clone()

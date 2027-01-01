@@ -1,6 +1,7 @@
 //! # Transport::Error::New: Struct method
 
 impl MessageErrorRow {
+
 	/// Creates a new transport error with the given code and message.
 	pub fn New(Code:Code::StrategyCodeEnum, Message:impl Into<String>) -> Self {
 		Self {
@@ -28,4 +29,5 @@ use std::fmt;
 use bbtree::unsync::BBTreeMap;
 
 use crate::Transport::Strategy::Code;
+
 use super::super::MessageErrorRow;

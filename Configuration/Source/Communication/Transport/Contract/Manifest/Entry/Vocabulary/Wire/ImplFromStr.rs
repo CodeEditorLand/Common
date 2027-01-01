@@ -1,6 +1,7 @@
 //! # Transport::Manifest::Entry::Vocabulary::Wire::ImplFromStr: FromStr parses the wire's declared spelling
 
 impl FromStr for super::VocabularyWire {
+
 	type Err = anyhow::Error;
 
 	fn from_str(Input:&str) -> Result<Self, Self::Err> {

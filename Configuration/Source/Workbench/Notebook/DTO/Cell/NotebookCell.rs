@@ -4,6 +4,7 @@
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct CellNotebookCell {
+
 	/// The cell's zero-based index.
 	pub Index:u32,
 
@@ -22,4 +23,5 @@ pub struct CellNotebookCell {
 }
 
 use serde::{Deserialize, Serialize};
+
 use serde_json::Value;

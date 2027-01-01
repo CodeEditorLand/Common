@@ -4,8 +4,10 @@
 /// not be applied again.
 #[test]
 fn Fn() {
+
 	assert_eq!(
 		Decide(Effect::DecisionEffectEnum::Mutating, Commit::DecisionCommit::Committed, true),
+
 		RetryDecisionEnum::DoNotRetry
 	);
 }

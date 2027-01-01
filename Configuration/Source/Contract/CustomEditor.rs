@@ -25,6 +25,7 @@
 /// the registration and resolution of custom, Webview-based editors.
 #[async_trait]
 pub trait ContractCustomEditor: Environment::RuntimeEnvironment + Send + Sync {
+
 	/// Registers a new custom editor provider from an extension.
 	///
 	/// # Parameters
@@ -99,7 +100,9 @@ pub trait ContractCustomEditor: Environment::RuntimeEnvironment + Send + Sync {
 }
 
 use async_trait::async_trait;
+
 use serde_json::Value;
+
 use url::Url;
 
 use crate::{Environment, Error::Common};

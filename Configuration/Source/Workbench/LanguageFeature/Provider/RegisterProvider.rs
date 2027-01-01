@@ -42,6 +42,7 @@ pub fn Fn(
 
 	OptionsDTO:Option<Value /* ProviderOptionsDTO */>,
 ) -> Action::EffectActionRow<Arc<dyn Registry::ContractRegistryTrait>, Common::ErrorCommon, u32> {
+
 	Action::EffectActionRow::New(Arc::new(move |Registry:Arc<dyn Registry::ContractRegistryTrait>| {
 		let SelectorClone = SelectorDTO.clone();
 
@@ -55,9 +56,13 @@ pub fn Fn(
 			Registry
 				.RegisterProvider(
 					SideCarIdentifierClone,
+
 					ProviderTypeValue,
+
 					SelectorClone,
+
 					ExtensionIdentifierClone,
+
 					OptionsClone,
 				)
 				.await

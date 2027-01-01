@@ -14,6 +14,7 @@
 /// Browser capabilities detection.
 #[derive(Debug, Clone)]
 pub struct EnvironmentBrowserCapabilities {
+
 	/// Whether WASM is supported.
 	pub WASMSupported:bool,
 

@@ -4,6 +4,7 @@
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct SessionDebugSessionOptions {
+
 	/// The session that owns this session, when it is a child.
 	#[serde(rename = "parentSessionId", alias = "parentSessionID")]
 	pub ParentSessionID:Option<String>,
@@ -28,4 +29,5 @@ pub struct SessionDebugSessionOptions {
 }
 
 use serde::{Deserialize, Serialize};
+
 use serde_json::Value;

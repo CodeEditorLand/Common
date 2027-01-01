@@ -20,20 +20,26 @@ use Common::Notice::{
 };
 
 fn Resolved(ID: &str) -> ContainerRef {
+
 	ContainerRef::Resolved(ID.to_string(), String::from("Kind"))
 }
 
 fn Link(From: &str, To: &str, Relation: RelationKind::Enum) -> LinkRow {
+
 	LinkRow {
 		From: From.to_string(),
+
 		To: To.to_string(),
+
 		Relation,
+
 		Label: String::new(),
 	}
 }
 
 #[test]
 fn Fn() {
+
 	let Empty = ContainerGraph::New();
 
 	assert!(Empty.Is_Empty());
@@ -47,13 +53,19 @@ fn Fn() {
 	let mut Graph = ContainerGraph {
 		Containers: vec![
 			Resolved("Container:A"),
+
 			Resolved("Container:B"),
+
 			Resolved("Container:C"),
 		],
+
 		Links: vec![
 			Link("Container:A", "Container:B", RelationKind::Enum::Contains),
+
 			Link("Container:C", "Container:A", RelationKind::Enum::PartOf),
+
 			Link("Container:B", "Container:A", RelationKind::Enum::RefersTo),
+
 			Link("Container:A", "Container:B", RelationKind::Enum::Contains),
 		],
 	};
@@ -84,7 +96,9 @@ fn Fn() {
 
 	Cyclic.Links.push(Link(
 		"Container:B",
+
 		"Container:A",
+
 		RelationKind::Enum::Contains,
 	));
 
@@ -96,7 +110,9 @@ fn Fn() {
 
 	Self_Cycle.Links.push(Link(
 		"Container:A",
+
 		"Container:A",
+
 		RelationKind::Enum::Contains,
 	));
 
@@ -106,7 +122,9 @@ fn Fn() {
 
 	Non_Containment_Cycle.Links.push(Link(
 		"Container:A",
+
 		"Container:B",
+
 		RelationKind::Enum::RefersTo,
 	));
 
@@ -124,7 +142,9 @@ fn Fn() {
 
 	Missing_Endpoint.Links.push(Link(
 		"Container:A",
+
 		"Container:Missing",
+
 		RelationKind::Enum::Contains,
 	));
 
@@ -134,7 +154,9 @@ fn Fn() {
 
 	Empty_Endpoint.Links.push(Link(
 		"Container:A",
+
 		"",
+
 		RelationKind::Enum::Contains,
 	));
 
@@ -142,7 +164,9 @@ fn Fn() {
 
 	Graph.Links.push(Link(
 		"Container:B",
+
 		"Container:C",
+
 		RelationKind::Enum::Contains,
 	));
 

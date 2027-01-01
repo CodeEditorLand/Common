@@ -1,6 +1,7 @@
 //! # Transport::Context::New: Struct method
 
 impl MessageContextRow {
+
 	/// Creates a new transport selection context.
 	pub fn New(
 		EnvironmentInfo:Info::EnvironmentInfo,
@@ -27,4 +28,5 @@ use crate::Transport::{
 	Environment::{Constraints, Info, Requirement},
 	Type,
 };
+
 use super::MessageContextRow;

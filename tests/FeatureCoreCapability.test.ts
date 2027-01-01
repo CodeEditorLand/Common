@@ -24,7 +24,6 @@
 import { describe, expect, it } from "vitest";
 
 import * as Capability from "../TypeScript/Generated/FeatureCore/Capability.js";
-
 import * as Runtime from "../TypeScript/Generated/FeatureCore/Runtime.js";
 
 describe("FeatureCore capability module", () => {
@@ -107,9 +106,13 @@ describe("FeatureCore capability module", () => {
 	});
 
 	it("derives profile maps from compact rows with stable order and fresh values", () => {
-		expect(Runtime.ProfileNames).toEqual(Object.keys(Runtime.ProfileFlavor));
+		expect(Runtime.ProfileNames).toEqual(
+			Object.keys(Runtime.ProfileFlavor),
+		);
 
-		expect(Runtime.ProfileNames).toEqual(Object.keys(Runtime.ProfileReactor));
+		expect(Runtime.ProfileNames).toEqual(
+			Object.keys(Runtime.ProfileReactor),
+		);
 
 		expect(Runtime.ProfileNames).toEqual(Object.keys(Runtime.ProfileBase));
 
@@ -121,9 +124,13 @@ describe("FeatureCore capability module", () => {
 			Object.keys(Runtime.ProfileCapabilities),
 		);
 
-		expect(Runtime.ProfileNames).toEqual(Object.keys(Runtime.ProfileFeatures));
+		expect(Runtime.ProfileNames).toEqual(
+			Object.keys(Runtime.ProfileFeatures),
+		);
 
-		expect(Runtime.ProfileNames).toEqual(Object.keys(Runtime.ProfileDefines));
+		expect(Runtime.ProfileNames).toEqual(
+			Object.keys(Runtime.ProfileDefines),
+		);
 
 		const First = Runtime.ProfileNames[0]!;
 
@@ -133,9 +140,13 @@ describe("FeatureCore capability module", () => {
 
 		expect(Second).toBeDefined();
 
-		expect(Runtime.ProfileKind[First]).not.toBe(Runtime.ProfileKind[Second]);
+		expect(Runtime.ProfileKind[First]).not.toBe(
+			Runtime.ProfileKind[Second],
+		);
 
-		expect(Runtime.ProfileBuild[First]).not.toBe(Runtime.ProfileBuild[Second]);
+		expect(Runtime.ProfileBuild[First]).not.toBe(
+			Runtime.ProfileBuild[Second],
+		);
 
 		expect(Runtime.ProfileBuild[First]!.CargoFeatures).not.toBe(
 			Runtime.ProfileBuild[Second]!.CargoFeatures,
@@ -170,13 +181,13 @@ describe("FeatureCore capability module", () => {
 		expect(Runtime.ProfileReactor["debug-reactor"]).toBe(true);
 
 		expect(Runtime.ProfileKind["debug"]).toEqual({
-			Shell: "Tauri",
-
-			Workbench: "Static",
-
 			ExtensionHost: "CocoonNode",
 
+			Shell: "Tauri",
+
 			Transport: "TauriIPC",
+
+			Workbench: "Static",
 		});
 
 		expect(Runtime.ProfileKind["debug-reactor"]).not.toBe(
@@ -197,9 +208,9 @@ describe("FeatureCore capability module", () => {
 
 		expect(Runtime.ProfileCapabilities["debug"]!.IPC).toBe("Mountain");
 
-		expect(Object.keys(Runtime.ProfileCapabilities["debug"]!)).toEqual([
-			...Object.keys(Runtime.ProfileCapabilities["debug"]!),
-		].sort());
+		expect(Object.keys(Runtime.ProfileCapabilities["debug"]!)).toEqual(
+			[...Object.keys(Runtime.ProfileCapabilities["debug"]!)].sort(),
+		);
 
 		expect(Runtime.ProfileFeatures["debug"]).toContain("FeatureCore");
 
@@ -217,11 +228,13 @@ describe("FeatureCore capability module", () => {
 			"false",
 		);
 
-		expect(Runtime.ProfileDefines["debug-reactor"]!.__LandReactorBackend__).toBe(
-			"true",
-		);
+		expect(
+			Runtime.ProfileDefines["debug-reactor"]!.__LandReactorBackend__,
+		).toBe("true");
 
-		expect(Runtime.ProfileDefines["debug"]!.__LandTier_IPC__).toBe("Mountain");
+		expect(Runtime.ProfileDefines["debug"]!.__LandTier_IPC__).toBe(
+			"Mountain",
+		);
 
 		expect(Object.keys(Runtime.ProfileDefines["debug"]!)[0]).toBe(
 			"__LandReactorBackend__",
@@ -229,7 +242,9 @@ describe("FeatureCore capability module", () => {
 	});
 
 	it("derives feature names from one compact row array", () => {
-		expect(Runtime.FeatureNames).toEqual(Object.values(Runtime.FeatureName));
+		expect(Runtime.FeatureNames).toEqual(
+			Object.values(Runtime.FeatureName),
+		);
 
 		expect(Runtime.FeatureName.FeatureCore).toBe("FeatureCore");
 
@@ -271,7 +286,9 @@ describe("FeatureCore capability module", () => {
 			expect(Object.keys(Defines)).toEqual([
 				"__LandReactorBackend__",
 
-				...Object.keys(Capabilities).map((Name) => `__LandTier_${Name}__`),
+				...Object.keys(Capabilities).map(
+					(Name) => `__LandTier_${Name}__`,
+				),
 			]);
 
 			expect(Defines.__LandReactorBackend__).toBe(
@@ -279,7 +296,9 @@ describe("FeatureCore capability module", () => {
 			);
 
 			for (const Name of Object.keys(Capabilities)) {
-				expect(Defines[`__LandTier_${Name}__`]).toBe(Capabilities[Name]);
+				expect(Defines[`__LandTier_${Name}__`]).toBe(
+					Capabilities[Name],
+				);
 			}
 
 			const Kind = Runtime.ProfileKind[Profile]!;
@@ -330,7 +349,9 @@ describe("FeatureCore capability module", () => {
 				Capability.CapabilityValues[Name],
 			);
 
-			expect(Capability.CapabilityDomain[Name]!.length).toBeGreaterThan(0);
+			expect(Capability.CapabilityDomain[Name]!.length).toBeGreaterThan(
+				0,
+			);
 
 			const Allowed = Capability.CapabilityValues[Name]!;
 
@@ -339,7 +360,9 @@ describe("FeatureCore capability module", () => {
 			for (const Value of Allowed) {
 				expect(Capability.CapabilityAccepts(Name, Value)).toBe(true);
 
-				expect(Capability.CapabilityAccepts(Name, `${Value}!`)).toBe(false);
+				expect(Capability.CapabilityAccepts(Name, `${Value}!`)).toBe(
+					false,
+				);
 			}
 		}
 	});
@@ -350,11 +373,15 @@ describe("FeatureCore capability module", () => {
 		}
 
 		for (const Profile of Runtime.ProfileNames) {
-			expect(Runtime.FlavorOf(Profile)).toBe(Runtime.ProfileFlavor[Profile]);
+			expect(Runtime.FlavorOf(Profile)).toBe(
+				Runtime.ProfileFlavor[Profile],
+			);
 
 			expect(Runtime.KindOf(Profile)).toBe(Runtime.ProfileKind[Profile]);
 
-			expect(Runtime.BuildOf(Profile)).toBe(Runtime.ProfileBuild[Profile]);
+			expect(Runtime.BuildOf(Profile)).toBe(
+				Runtime.ProfileBuild[Profile],
+			);
 
 			expect(Runtime.ProfileBase[Profile]!.length).toBeGreaterThan(0);
 

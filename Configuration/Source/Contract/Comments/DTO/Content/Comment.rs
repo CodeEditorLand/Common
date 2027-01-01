@@ -4,6 +4,7 @@
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct ContentComment {
+
 	/// The comment's body, as markdown or plain text.
 	pub Body:String,
 
@@ -24,4 +25,5 @@ pub struct ContentComment {
 }
 
 use serde::{Deserialize, Serialize};
+
 use serde_json::Value;

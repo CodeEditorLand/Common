@@ -15,17 +15,21 @@ use Common::Notice::NoticeStatus;
 
 #[test]
 fn Fn() {
+
 	let mut Labels = BTreeSet::new();
 
 	for Status in NoticeStatus::Enum::ALL {
 		assert_eq!(
 			NoticeStatus::Enum::From_Str(Status.As_Str()),
+
 			Some(*Status)
 		);
 
 		assert!(
 			Labels.insert(Status.As_Str()),
+
 			"status label {} must be unique",
+
 			Status.As_Str()
 		);
 	}

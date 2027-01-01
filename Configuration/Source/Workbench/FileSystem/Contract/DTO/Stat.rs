@@ -80,6 +80,7 @@ pub mod Mapping {
 
 			Unit:"bitmask",
 		},
+
 		Field {
 			Common:"creationTime",
 
@@ -92,6 +93,7 @@ pub mod Mapping {
 
 			Unit:"milliseconds since the Unix epoch",
 		},
+
 		Field {
 			Common:"modificationTime",
 
@@ -103,6 +105,7 @@ pub mod Mapping {
 
 			Unit:"milliseconds since the Unix epoch",
 		},
+
 		Field {
 			Common:"size",
 
@@ -112,6 +115,7 @@ pub mod Mapping {
 
 			Unit:"bytes",
 		},
+
 		Field {
 			Common:"permissions",
 
@@ -132,7 +136,9 @@ pub mod Mapping {
 		"a combined file type (65, 66) must be read through Bits, not through \
 		 the closed enum",
 		"an absent permission must stay absent, not become zero",
+
 		"a zero timestamp is a fallback and must not be read as the epoch",
+
 		"pre-epoch and unknown values must be preserved or refused according \
 		 to the selected policy",
 	];
@@ -146,9 +152,13 @@ pub mod Mapping {
 		fn EveryDTOFieldIsMapped() {
 			let _ = &DTOStat {
 				CreationTime:0,
+
 				FileType:0,
+
 				ModificationTime:0,
+
 				Permissions:None,
+
 				Size:0,
 			};
 
@@ -162,9 +172,13 @@ pub mod Mapping {
 
 			for Required in [
 				"fileType",
+
 				"creationTime",
+
 				"modificationTime",
+
 				"size",
+
 				"permissions",
 			] {
 				assert!(Names.contains(&Required), "missing mapping row for {Required}");
@@ -218,6 +232,7 @@ pub mod Mapping {
 		}
 
 		use super::{Field, Loss, Obligations};
+
 		use crate::FileSystem::DTO::Stat::DTOStat;
 	}
 }
@@ -228,6 +243,7 @@ pub mod Mapping {
 #[derive(Serialize, Deserialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
 pub struct DTOStat {
+
 	/// A bitmask representing the type of the file; read it through
 	/// `FileSystem::DTO::Type::Bits`.
 	pub FileType:u8,

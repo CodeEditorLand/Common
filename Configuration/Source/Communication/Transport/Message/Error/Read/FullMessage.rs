@@ -1,6 +1,7 @@
 //! # Transport::Error::FullMessage: Struct method
 
 impl MessageErrorRow {
+
 	/// Returns the full error message with all context included.
 	pub fn FullMessage(&self) -> String {
 		let mut MessageText = Hosted::Text::Builder::TextBuilderRow::New();
@@ -40,6 +41,7 @@ impl MessageErrorRow {
 
 			MessageText.Text(&format!(
 				" (context: {{{}}})",
+
 				Entries
 					.iter()
 					.map(|(Key, Value)| format!("{}={}", Key, Value))
@@ -63,4 +65,5 @@ impl MessageErrorRow {
 use std::fmt;
 
 use crate::Transport::Strategy::Code;
+
 use super::super::MessageErrorRow;

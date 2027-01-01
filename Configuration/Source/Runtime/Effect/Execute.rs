@@ -36,14 +36,20 @@ pub async fn Fn<TRunTime, TCapabilityProvider, TError, TOutput>(
 ) -> Result<TOutput, TError>
 where
 	TRunTime: RunTime::EffectRunTime,
+
 	TCapabilityProvider: ?Sized + Send + Sync + 'static,
+
 	TRunTime::EnvironmentType: Requires::EnvironmentRequires<TCapabilityProvider>,
+
 	TError: From<Common::ErrorCommon> + Send + Sync + 'static,
+
 	TOutput: Send + Sync + 'static, {
+
 	RunTime.Run(Effect).await
 }
 
 use std::sync::Arc;
 
 use super::{Action, RunTime};
+
 use crate::{Environment::Requires, Error::Common};

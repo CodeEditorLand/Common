@@ -3,6 +3,7 @@
 /// WindowsNames::MSYS2::Const profile row.
 pub const Const:super::super::super::WindowsShape::WindowsShell::WindowsShapeWindowsShell =
 	super::super::super::WindowsShape::WindowsShell::WindowsShapeWindowsShell {
+
 		Name:super::super::super::WindowsNames::MSYS2::Const,
 
 		Root:super::super::super::WindowsShape::WindowsRoot::WindowsShapeWindowsRoot::Absolute,

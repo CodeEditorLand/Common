@@ -13,7 +13,6 @@
 import { describe, expect, it } from "vitest";
 
 import * as GeneratedProductIdentity from "../TypeScript/Generated/ProductIdentity.js";
-
 import {
 	ProductApplicationName,
 	ProductDataFolderName,

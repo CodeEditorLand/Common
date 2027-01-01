@@ -1,6 +1,7 @@
 //! # Transport::Manifest::Entry::Row::Channel::ValidateMethodsAndEvents: Kind and the method/event lists must agree
 
 impl super::RowChannelRow {
+
 	/// `Kind` and the method/event lists must agree.
 	pub(super) fn ValidateMethodsAndEvents(&self) -> Result<(), String> {
 		match self.Kind {
@@ -8,6 +9,7 @@ impl super::RowChannelRow {
 				if self.Methods.is_empty() {
 					return Err(format!(
 						"channel {}: Call requires at least one Method",
+
 						self.ID
 					));
 				}
@@ -15,6 +17,7 @@ impl super::RowChannelRow {
 				if !self.Events.is_empty() {
 					return Err(format!(
 						"channel {}: Call cannot declare Events",
+
 						self.ID
 					));
 				}
@@ -24,6 +27,7 @@ impl super::RowChannelRow {
 				if self.Events.is_empty() {
 					return Err(format!(
 						"channel {}: Event requires at least one Event",
+
 						self.ID
 					));
 				}
@@ -31,6 +35,7 @@ impl super::RowChannelRow {
 				if !self.Methods.is_empty() {
 					return Err(format!(
 						"channel {}: Event cannot declare Methods",
+
 						self.ID
 					));
 				}
@@ -40,6 +45,7 @@ impl super::RowChannelRow {
 				if self.Methods.is_empty() {
 					return Err(format!(
 						"channel {}: Duplex requires at least one Method",
+
 						self.ID
 					));
 				}
@@ -47,6 +53,7 @@ impl super::RowChannelRow {
 				if self.Events.is_empty() {
 					return Err(format!(
 						"channel {}: Duplex requires at least one Event",
+
 						self.ID
 					));
 				}
@@ -64,4 +71,5 @@ impl super::RowChannelRow {
 }
 
 use crate::Transport::Manifest::Validate::CheckUnique;
+
 use super::super::super::Vocabulary::ChannelKind::VocabularyChannelKindEnum as ChannelKind;

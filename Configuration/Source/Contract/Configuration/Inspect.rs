@@ -44,9 +44,13 @@ pub fn Fn(
 	OverridesValue:Value,
 ) -> Action::EffectActionRow<
 	Arc<dyn Inspector::ConfigurationInspector>,
+
 	Common::ErrorCommon,
+
 	Option<InspectResult::DTOInspectResult>,
+
 > {
+
 	Action::EffectActionRow::New(Arc::new(
 		move |Capability:Arc<dyn Inspector::ConfigurationInspector>| {
 			let KeyClone = Key.clone();
@@ -65,6 +69,7 @@ pub fn Fn(
 
 										Reason:format!(
 											"Failed to parse Overrides::DTOOverrides: {}",
+
 											Error
 										),
 									}
@@ -86,4 +91,5 @@ use super::{
 	DTO::{InspectResult, Overrides},
 	Inspector,
 };
+
 use crate::{Effect::Action, Error::Common};

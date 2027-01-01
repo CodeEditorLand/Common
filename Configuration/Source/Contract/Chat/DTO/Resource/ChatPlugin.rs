@@ -4,6 +4,7 @@
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct ResourceChatPlugin {
+
 	/// The plugin's URI.
 	#[serde(rename = "uri", alias = "uRI")]
 	pub URI:String,
@@ -13,4 +14,5 @@ pub struct ResourceChatPlugin {
 }
 
 use serde::{Deserialize, Serialize};
+
 use serde_json::Value;

@@ -32,6 +32,7 @@ pub fn Fn(
 
 	EntriesDTOValue:Value,
 ) -> Action::EffectActionRow<Arc<dyn Manager::DiagnosticManager>, Common::ErrorCommon, ()> {
+
 	Action::EffectActionRow::New(Arc::new(move |Capability:Arc<dyn Manager::DiagnosticManager>| {
 		let OwnerClone = Owner.clone();
 
@@ -48,4 +49,5 @@ use std::sync::Arc;
 use serde_json::Value;
 
 use super::Manager;
+
 use crate::{Effect::Action, Error::Common};

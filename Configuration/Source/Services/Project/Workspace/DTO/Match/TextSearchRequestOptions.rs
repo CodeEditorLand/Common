@@ -8,6 +8,7 @@
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
 pub struct MatchTextSearchRequestOptions {
+
 	/// Glob patterns to include; one string or an array of strings.
 	#[serde(
 		default,

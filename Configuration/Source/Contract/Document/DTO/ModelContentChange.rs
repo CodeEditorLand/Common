@@ -7,6 +7,7 @@
 #[derive(Serialize, Deserialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
 pub struct DTOModelContentChange {
+
 	/// The range of text to replace.
 	pub Range:RangeDTO,
 

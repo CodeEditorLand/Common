@@ -1,6 +1,7 @@
 //! # Transport::Error::WithSource: Struct method
 
 impl MessageErrorRow {
+
 	/// Sets the underlying source error.
 	pub fn WithSource(
 		mut self,
@@ -16,4 +17,5 @@ impl MessageErrorRow {
 use std::fmt;
 
 use crate::Transport::Strategy::Code;
+
 use super::super::MessageErrorRow;

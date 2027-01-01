@@ -4,6 +4,7 @@
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct DTOProgressOptions {
+
 	/// The progress location.
 	pub Location:Option<super::ProgressLocation::DTOProgressLocation>,
 
@@ -18,4 +19,5 @@ pub struct DTOProgressOptions {
 }
 
 use serde::{Deserialize, Serialize};
+
 use serde_json::Value;

@@ -4,6 +4,7 @@
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[repr(u8)]
 pub enum TabTabInputKind {
+
 	/// No recognised input.
 	UnknownInput = 0,
 
@@ -42,7 +43,9 @@ pub enum TabTabInputKind {
 }
 
 use serde::{Deserialize, Serialize};
+
 use serde_json::Value;
+
 use url::Url;
 
 use crate::Utility::URLSerializationHelper;

@@ -58,12 +58,9 @@
  *   dropped. Keys are sorted in both renderers for deterministic output.
  */
 
-import { SystemClock, type Clock } from "./Clock.js";
-
-import { CreateContainer } from "./Container.js";
-
 import type { Container, Kind, NoFacets } from "../Interface/Container.js";
-
+import { SystemClock, type Clock } from "./Clock.js";
+import { CreateContainer } from "./Container.js";
 import {
 	DiagnosticEventSeverity,
 	RenderDiagnosticMessage,
@@ -112,7 +109,9 @@ export interface DiagnosticRecordBody {
 /** Kind schema of one diagnostic event Container row. */
 export interface DiagnosticRecordKind extends Kind {
 	readonly Body: DiagnosticRecordBody;
+
 	readonly Name: "DiagnosticRecord";
+
 	readonly Facets: NoFacets;
 }
 
@@ -138,7 +137,9 @@ export interface DiagnosticSnapshotBody {
 /** Kind schema of the diagnostic snapshot Container row. */
 export interface DiagnosticSnapshotKind extends Kind {
 	readonly Body: DiagnosticSnapshotBody;
+
 	readonly Name: "DiagnosticSnapshot";
+
 	readonly Facets: NoFacets;
 }
 
@@ -284,13 +285,9 @@ export const RenderDiagnosticJSON = (Record: DiagnosticRecord): string => {
 		code: Body.Code,
 
 		message: Body.Message,
-		...(Body.SessionID === undefined
-			? {}
-			: { sessionID: Body.SessionID }),
+		...(Body.SessionID === undefined ? {} : { sessionID: Body.SessionID }),
 		...(Body.RunID === undefined ? {} : { runID: Body.RunID }),
-		...(Body.RequestID === undefined
-			? {}
-			: { requestID: Body.RequestID }),
+		...(Body.RequestID === undefined ? {} : { requestID: Body.RequestID }),
 
 		fields: Fields,
 	} satisfies DiagnosticJSONPayload);
@@ -331,7 +328,10 @@ const DefaultSink: DiagnosticSink = (Record) => {
 	try {
 		const Line = RenderDiagnosticText(Record);
 
-		if (Record.Body.Severity === "error" || Record.Body.Severity === "warn") {
+		if (
+			Record.Body.Severity === "error" ||
+			Record.Body.Severity === "warn"
+		) {
 			console.warn(Line);
 		} else if (Record.Body.Severity === "info") {
 			console.info(Line);
@@ -394,6 +394,7 @@ const RecordDiagnostic = (
 
 	const Record: DiagnosticRecord = CreateContainer<DiagnosticRecordKind>(
 		`Diagnostic:${Code}:${Store.Total + 1}`,
+
 		{
 			TimestampMillis: Store.Clock.WallMillis(),
 
@@ -548,4 +549,3 @@ export const SetDiagnosticSink = (Sink?: DiagnosticSink): void => {
 export const SetDiagnosticClock = (Clock?: Clock): void => {
 	Store.Clock = Clock ?? SystemClock;
 };
-

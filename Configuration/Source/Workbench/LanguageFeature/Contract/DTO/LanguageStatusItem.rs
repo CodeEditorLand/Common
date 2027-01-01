@@ -29,6 +29,7 @@ pub mod LanguageStatusSeverity;
 #[derive(Serialize, Deserialize, Debug, Clone, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct DTOLanguageStatusItem {
+
 	/// The item's identifier.
 	#[serde(rename = "id", alias = "iD")]
 	pub ID:String,
@@ -59,4 +60,5 @@ pub struct DTOLanguageStatusItem {
 }
 
 use serde::{Deserialize, Serialize};
+
 use serde_json::Value;

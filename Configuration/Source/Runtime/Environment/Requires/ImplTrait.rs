@@ -9,6 +9,7 @@
 impl<TEnvironment:EnvironmentRequires<Capability> + ?Sized, Capability:?Sized>
 	EnvironmentRequires<Capability> for Arc<TEnvironment>
 {
+
 	/// Fulfills the requirement through the environment's
 	/// `Require_FromArc` hook, which lets an `Arc`-backed environment reuse
 	/// this same handle instead of allocating a fresh `Arc`.
@@ -18,4 +19,5 @@ impl<TEnvironment:EnvironmentRequires<Capability> + ?Sized, Capability:?Sized>
 use std::sync::Arc;
 
 use crate::Environment::RuntimeEnvironment as EnvironmentTrait;
+
 use super::EnvironmentRequires;

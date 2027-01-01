@@ -32,6 +32,7 @@ mod Parse;
 /// A parsed collector endpoint.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct EmitOTLPSpanEndpoint {
+
 	/// `host:port`.
 	pub HostPort:String,
 

@@ -3,6 +3,7 @@
 /// Each elementary value maps to its named variant.
 #[test]
 fn Fn() {
+
 	assert_eq!(BitsRecordRow::New(Unknown).ToEnum(), Some(ContractDTOEnum::Unknown));
 
 	assert_eq!(BitsRecordRow::New(File).ToEnum(), Some(ContractDTOEnum::File));
@@ -19,4 +20,5 @@ use super::super::{
 	SymbolicLink::Const as SymbolicLink,
 	Unknown::Const as Unknown,
 };
+
 use crate::FileSystem::DTO::Type::ContractDTOEnum;

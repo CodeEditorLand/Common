@@ -38,6 +38,7 @@
 /// How one materialized row settled.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Outcome {
+
 	/// The destination was written from the row's bytes.
 	Written {
 		/// Destination relative to the materialization root.
@@ -59,6 +60,7 @@ pub enum Outcome {
 
 /// Produce the bytes one resource row materializes.
 pub fn Bytes(Row:&Row, Source_Root:&Path) -> Result<Vec<u8>> {
+
 	if Row.Mode == Mode::Constant {
 		return Ok(Row.Destination.as_bytes().to_vec());
 	}
@@ -72,7 +74,9 @@ pub fn Bytes(Row:&Row, Source_Root:&Path) -> Result<Vec<u8>> {
 	Local::PortLocal::New().Read(&Source).map_err(|Each| {
 		anyhow!(
 			"resource materialize read {} ({}): {Each}",
+
 			Row.Destination,
+
 			Source.display()
 		)
 	})
@@ -86,6 +90,7 @@ pub fn Fn(
 
 	Destination_Root:&Path,
 ) -> Result<Vec<Outcome>> {
+
 	super::Validate::Fn(Table)?;
 
 	let mut Outcomes:Vec<Outcome> = Vec::with_capacity(Table.Rows.len());
@@ -115,6 +120,7 @@ pub fn Fn(
 					|Each| {
 						anyhow!(
 							"resource materialize write {}: {Each}",
+
 							At.display()
 						)
 					},
@@ -136,16 +142,19 @@ pub fn Fn(
 
 /// Write the generated Rust table and include constants for `Table`.
 pub fn Rust(Table:&Table, At:&Path) -> Result<()> {
+
 	Write_If_Changed(At, &super::Render::Rust(Table))
 }
 
 /// Write the generated per-host runtime path constants.
 pub fn Runtime(At:&Path) -> Result<()> {
+
 	Write_If_Changed(At, &super::Render::Runtime::Fn())
 }
 
 /// Write `Text` atomically only when the file's bytes differ.
 fn Write_If_Changed(At:&Path, Text:&str) -> Result<()> {
+
 	Hosted::File::WriteChanged::Fn(At, Text)
 		.map(|_| ())
 		.map_err(|Each| {
@@ -156,6 +165,7 @@ fn Write_If_Changed(At:&Path, Text:&str) -> Result<()> {
 use std::path::{Path, PathBuf};
 
 use anyhow::{Result, anyhow};
+
 use Hosted::File::Port::{Local, Provider, Provider::PortProvider as _};
 
 use super::Model::{Mode, Row, Table};

@@ -35,41 +35,72 @@ pub use crate::Notice::FacetKind;
 /// Re-export of the canonical facet aliases (all = `Facet = Notice<FacetKind>`)
 /// and Contains/PartOf link aliases; closed facet family is `Body.Facet: NoticeFacet::Enum`.
 pub use crate::Notice::{
+
 	AuditFacet,
+
 	BufferFacet,
+
 	CompatibilityFacet,
+
 	CompositionFacet,
+
 	ConflictFacet,
+
 	Contains,
+
 	ContainsLink,
+
 	DeliveryFacet,
+
 	DiagnosticsFacet,
+
 	EnvironmentFacet,
+
 	ExtensionFacet,
+
 	FacetsFacet,
+
 	FeatureFacet,
+
 	IdentityAccessFacet,
+
 	IdentityFacet,
+
 	KnowledgeFacet,
+
 	LifecycleFacet,
+
 	LocalizationFacet,
+
 	MetadataFacet,
+
 	ObservationFacet,
+
 	PartOf,
+
 	PartOfLink,
+
 	PerformanceFacet,
+
 	PresentationFacet,
+
 	ProcessFacet,
+
 	SecurityFacet,
+
 	SessionFacet,
+
 	TestEvidenceFacet,
+
 	VersionFacet,
 };
 
 /// Every facet marker (Facet, Name) pair for exhaustiveness checks (derived from the closed enum).
 pub fn Markers() -> Vec<(NoticeFacet::Enum, &'static str)> {
+
 	NoticeFacet::Enum::ALL.iter().map(|Facet| (*Facet, Facet.As_Str())).collect()
 }
+
 /// Canonical FacetRow: re-export of the core Notice::FacetRow typed row (no parallel facet row).
 pub use crate::Notice::FacetRow;
 
@@ -83,6 +114,7 @@ pub use crate::Notice::Facets;
 pub type FacetsCollection = crate::Notice::FacetCollection;
 
 fn Value_Of(Value:&str, Fallback:&str) -> String {
+
 	match Value.trim().is_empty() {
 		true => Fallback.to_string(),
 
@@ -92,31 +124,56 @@ fn Value_Of(Value:&str, Fallback:&str) -> String {
 
 /// Derives every closed facet row from one canonical SurfaceDescriptor row.
 pub fn From_Descriptor_Row(Row:&crate::Surface::Descriptor::Struct) -> Vec<Facet> {
+
 	let Values:[(NoticeFacet::Enum, String); 25] = [
 		(NoticeFacet::Enum::Identity, Value_Of(&Row.ID, "None")),
+
 		(NoticeFacet::Enum::Facets, Value_Of(&Row.Family, "None")),
+
 		(NoticeFacet::Enum::Metadata, Value_Of(&Row.TypeSignature, "None")),
+
 		(NoticeFacet::Enum::Lifecycle, Row.State.As_Str().to_string()),
+
 		(NoticeFacet::Enum::Observation, Value_Of(&Row.Tests, "None")),
+
 		(NoticeFacet::Enum::Security, Value_Of(&Row.Guard, "None")),
+
 		(NoticeFacet::Enum::Version, Value_Of(&Row.Provenance, "None")),
+
 		(NoticeFacet::Enum::Presentation, Value_Of(&Row.Capability, "None")),
+
 		(NoticeFacet::Enum::TestEvidence, Value_Of(&Row.Certificate, "None")),
+
 		(NoticeFacet::Enum::Delivery, Value_Of(&Row.SessionScope, "None")),
+
 		(NoticeFacet::Enum::Process, Value_Of(&Row.Owner, "None")),
+
 		(NoticeFacet::Enum::Composition, format!("{}:{}", Row.Kind.As_Str(), Row.Pattern.As_Str())),
+
 		(NoticeFacet::Enum::Knowledge, format!("{}/{}", Value_Of(&Row.Family, "None"), Value_Of(&Row.Shape, "None"))),
+
 		(NoticeFacet::Enum::Buffer, format!("{}:{}", Value_Of(&Row.SessionScope, "None"), Row.Weight)),
+
 		(NoticeFacet::Enum::Compatibility, format!("{}:{}", Value_Of(&Row.Tier, "None"), Value_Of(&Row.Capability, "None"))),
+
 		(NoticeFacet::Enum::Performance, Row.Weight.to_string()),
+
 		(NoticeFacet::Enum::Localization, Value_Of(&Row.Key, "None")),
+
 		(NoticeFacet::Enum::Environment, Value_Of(&Row.Tier, "None")),
+
 		(NoticeFacet::Enum::Session, Value_Of(&Row.SessionScope, "None")),
+
 		(NoticeFacet::Enum::Audit, Value_Of(&Row.Certificate, "None")),
+
 		(NoticeFacet::Enum::Feature, Value_Of(&Row.Capability, "None")),
+
 		(NoticeFacet::Enum::Conflict, format!("{}:{}", Value_Of(&Row.EffectPolicy, "None"), Row.Implementation.As_Str())),
+
 		(NoticeFacet::Enum::Diagnostics, format!("{}:{}", Row.State.As_Str(), Row.Verification.As_Str())),
+
 		(NoticeFacet::Enum::Extension, format!("{}:{}", Value_Of(&Row.Shape, "None"), Value_Of(&Row.Capability, "None"))),
+
 		(NoticeFacet::Enum::IdentityAccess, format!("{}:{}", Value_Of(&Row.Owner, "None"), Value_Of(&Row.Guard, "None"))),
 	];
 
@@ -124,6 +181,7 @@ pub fn From_Descriptor_Row(Row:&crate::Surface::Descriptor::Struct) -> Vec<Facet
 		.into_iter()
 		.map(|(Kind, Value)| {
 			let ID = format!("{}/{}", Row.ID, Kind.As_Str());
+
 			let Body = crate::Notice::FacetRow::Struct {
 				ID:ID.clone(),
 				Facet:Kind,
@@ -134,6 +192,7 @@ pub fn From_Descriptor_Row(Row:&crate::Surface::Descriptor::Struct) -> Vec<Facet
 				Provenance:Value_Of(&Row.Provenance, "None"),
 				Weight:Row.Weight,
 			};
+
 			crate::Notice::Facet::From_Body(ID, Body)
 		})
 		.collect()
@@ -141,6 +200,7 @@ pub fn From_Descriptor_Row(Row:&crate::Surface::Descriptor::Struct) -> Vec<Facet
 
 /// Projects a canonical descriptor row set into typed facet rows.
 pub fn Rows_From_Descriptors(Rows:&[crate::Surface::Descriptor::Struct]) -> Vec<Facet> {
+
 	let mut Out:Vec<Facet> = Vec::new();
 
 	for Row in Rows {
@@ -152,36 +212,47 @@ pub fn Rows_From_Descriptors(Rows:&[crate::Surface::Descriptor::Struct]) -> Vec<
 
 /// Returns (Subject, FacetID, RelationKind) Contains links for graph projection.
 pub fn Links(Rows:&[Facet]) -> Vec<(String, String, crate::Notice::RelationKind::Enum)> {
+
 	Rows.iter().map(|Each| (Each.Body.Subject.clone(), Each.Body.ID.clone(), Each.Body.Facet.Relation())).collect()
 }
 
 /// Returns the inverse PartOf view: (FacetID, Subject, RelationKind::PartOf).
 pub fn PartOf_Links(Rows:&[Facet]) -> Vec<(String, String, crate::Notice::RelationKind::Enum)> {
+
 	Rows.iter().map(|Each| (Each.Body.ID.clone(), Each.Body.Subject.clone(), Each.Body.Facet.Inverse_Relation())).collect()
 }
 
 /// Validates one canonical facet row against the closed family.
 pub fn Validate(Row:&Facet) -> Result<(), String> {
+
 	let Body = &Row.Body;
+
 	if Body.ID.trim().is_empty() || Body.Subject.trim().is_empty() {
 		return Err(String::from("facet: id and subject must not be empty"));
 	}
+
 	if Body.Facet.As_Str().is_empty() || NoticeFacet::Enum::From_Str(Body.Facet.As_Str()) != Some(Body.Facet) {
 		return Err(format!("facet {}: facet label is not closed", Body.ID));
 	}
+
 	if Body.Value.trim().is_empty() {
 		return Err(format!("facet {}: value must not be empty", Body.ID));
 	}
+
 	if Body.Source.trim().is_empty() || Body.Provenance.trim().is_empty() {
 		return Err(format!("facet {}: source and provenance must not be empty", Body.ID));
 	}
+
 	if Body.Weight == 0 {
 		return Err(format!("facet {}: weight must be positive", Body.ID));
 	}
+
 	Row.Validate()
 }
+
 /// Validates every facet row and refuses duplicate ids.
 pub fn Rows(Rows:&[Facet]) -> Result<(), String> {
+
 	let mut Seen:Vec<String> = Vec::new();
 
 	for Row in Rows {
@@ -199,6 +270,7 @@ pub fn Rows(Rows:&[Facet]) -> Result<(), String> {
 
 /// Proves the closed facet catalog is exhaustive and round-trips.
 pub fn Families() -> Result<(), String> {
+
 	let mut Seen:Vec<&'static str> = Vec::new();
 
 	for Facet in NoticeFacet::Enum::ALL {
@@ -226,7 +298,9 @@ pub fn Families() -> Result<(), String> {
 	if Markers.len() != NoticeFacet::Enum::ALL.len() {
 		return Err(format!(
 			"notice facet markers {} != closed facets {}",
+
 			Markers.len(),
+
 			NoticeFacet::Enum::ALL.len()
 		));
 	}
@@ -243,9 +317,12 @@ pub fn Families() -> Result<(), String> {
 /// Builds the canonical core Notice typed Facets collection from one canonical
 /// SurfaceDescriptor row (all 25 canonical facet rows populated, None fallback).
 pub fn Collection_From_Descriptor_Row(Row:&crate::Surface::Descriptor::Struct) -> crate::Notice::Facets {
+
 	let mut Collection = crate::Notice::Facets::default();
+
 	for Facet in From_Descriptor_Row(Row) {
 		Collection.Insert(Facet);
 	}
+
 	Collection
 }

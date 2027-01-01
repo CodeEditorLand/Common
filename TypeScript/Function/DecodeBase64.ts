@@ -51,7 +51,8 @@ function DecodeWithAlphabet(Padded: string, BodyLength: number): Uint8Array {
 
 		const Triple = (First << 18) | (Second << 12) | (Third << 6) | Fourth;
 
-		if (Written < Decoded.length) Decoded[Written++] = (Triple >> 16) & 0xff;
+		if (Written < Decoded.length)
+			Decoded[Written++] = (Triple >> 16) & 0xff;
 
 		if (Written < Decoded.length) Decoded[Written++] = (Triple >> 8) & 0xff;
 

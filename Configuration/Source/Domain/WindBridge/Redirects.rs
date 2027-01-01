@@ -44,6 +44,7 @@ Carrier::Define_Closed_Module!(RedirectArgument, Array, UnwrapSingleObject);
 /// Typed row of the Wind swallowed-method redirect schema.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Row {
+
 	/// Swallowed method or method prefix.
 	pub Pattern:&'static str,
 
@@ -62,8 +63,11 @@ pub struct Row {
 
 crate::Define_Notice_Kind!(
 	WindBridgeRedirectSchema,
+
 	"WindBridgeRedirect",
+
 	Row,
+
 	Columns = ["ID", "Pattern", "Target", "Kind", "Transport", "Argument"]
 );
 
@@ -72,40 +76,65 @@ pub type WindBridgeRedirect = Notice::Row<WindBridgeRedirectSchema>;
 
 /// Builds one redirect instance with its canonical `WindBridge/Redirect/<Pattern>` identity.
 fn Build_Redirect(Pattern:&'static str, Target:&'static str, Kind:RedirectKind::Enum, Transport:RedirectTransport::Enum, Argument:RedirectArgument::Enum) -> WindBridgeRedirect {
+
 	WindBridgeRedirect::From_Body(format!("WindBridge/Redirect/{Pattern}"), Row { Pattern, Target, Kind, Transport, Argument })
 }
 
 /// The 23 canonical Wind redirect instances in registration order.
 pub fn Rows() -> Vec<WindBridgeRedirect> {
+
 	vec![
 		Build_Redirect("configuration:", "configuration:", RedirectKind::Enum::Prefix, RedirectTransport::Enum::MountainIPCInvoke, RedirectArgument::Enum::Array),
+
 		Build_Redirect("keybinding:", "keybinding:", RedirectKind::Enum::Prefix, RedirectTransport::Enum::MountainIPCInvoke, RedirectArgument::Enum::Array),
+
 		Build_Redirect("notification:", "notification:", RedirectKind::Enum::Prefix, RedirectTransport::Enum::MountainIPCInvoke, RedirectArgument::Enum::Array),
+
 		Build_Redirect("product:", "product:", RedirectKind::Enum::Prefix, RedirectTransport::Enum::MountainIPCInvoke, RedirectArgument::Enum::Array),
+
 		Build_Redirect("extensionGallery:", "extensionGallery:", RedirectKind::Enum::Prefix, RedirectTransport::Enum::MountainIPCInvoke, RedirectArgument::Enum::Array),
+
 		Build_Redirect("extensionsGallery:", "extensionsGallery:", RedirectKind::Enum::Prefix, RedirectTransport::Enum::MountainIPCInvoke, RedirectArgument::Enum::Array),
+
 		Build_Redirect(Channel::Wire::DialogShowOpenDialog, Channel::Wire::UserInterfaceShowOpenDialog, RedirectKind::Enum::Exact, RedirectTransport::Enum::MountainIPCInvoke, RedirectArgument::Enum::Array),
+
 		Build_Redirect(Channel::Wire::DialogShowSaveDialog, Channel::Wire::UserInterfaceShowSaveDialog, RedirectKind::Enum::Exact, RedirectTransport::Enum::MountainIPCInvoke, RedirectArgument::Enum::Array),
+
 		Build_Redirect("showOpenDialog", Channel::Wire::UserInterfaceShowOpenDialog, RedirectKind::Enum::Exact, RedirectTransport::Enum::MountainIPCInvoke, RedirectArgument::Enum::Array),
+
 		Build_Redirect("showSaveDialog", Channel::Wire::UserInterfaceShowSaveDialog, RedirectKind::Enum::Exact, RedirectTransport::Enum::MountainIPCInvoke, RedirectArgument::Enum::Array),
+
 		Build_Redirect("$setStatusBarMessage", "$setStatusBarMessage", RedirectKind::Enum::Exact, RedirectTransport::Enum::DispatchFrontendCommand, RedirectArgument::Enum::Array),
+
 		Build_Redirect("$disposeStatusBarMessage", "$disposeStatusBarMessage", RedirectKind::Enum::Exact, RedirectTransport::Enum::DispatchFrontendCommand, RedirectArgument::Enum::Array),
+
 		Build_Redirect("statusbar:create", "$statusBar:set-entry", RedirectKind::Enum::Exact, RedirectTransport::Enum::DispatchFrontendCommand, RedirectArgument::Enum::UnwrapSingleObject),
+
 		Build_Redirect("statusbar:dispose", "$statusBar:dispose-entry", RedirectKind::Enum::Exact, RedirectTransport::Enum::DispatchFrontendCommand, RedirectArgument::Enum::UnwrapSingleObject),
+
 		Build_Redirect("statusbar:dispose-entry", "$statusBar:dispose-entry", RedirectKind::Enum::Exact, RedirectTransport::Enum::DispatchFrontendCommand, RedirectArgument::Enum::UnwrapSingleObject),
+
 		Build_Redirect("statusbar:dispose-message", "$statusBar:dispose-message", RedirectKind::Enum::Exact, RedirectTransport::Enum::DispatchFrontendCommand, RedirectArgument::Enum::UnwrapSingleObject),
+
 		Build_Redirect("statusbar:set", "$statusBar:set-entry", RedirectKind::Enum::Exact, RedirectTransport::Enum::DispatchFrontendCommand, RedirectArgument::Enum::UnwrapSingleObject),
+
 		Build_Redirect("statusbar:set-entry", "$statusBar:set-entry", RedirectKind::Enum::Exact, RedirectTransport::Enum::DispatchFrontendCommand, RedirectArgument::Enum::UnwrapSingleObject),
+
 		Build_Redirect("statusbar:set-message", "$statusBar:set-message", RedirectKind::Enum::Exact, RedirectTransport::Enum::DispatchFrontendCommand, RedirectArgument::Enum::UnwrapSingleObject),
+
 		Build_Redirect("statusbar:update", "$statusBar:update", RedirectKind::Enum::Exact, RedirectTransport::Enum::DispatchFrontendCommand, RedirectArgument::Enum::UnwrapSingleObject),
+
 		Build_Redirect("statusbar:", "$statusBar:", RedirectKind::Enum::Prefix, RedirectTransport::Enum::DispatchFrontendCommand, RedirectArgument::Enum::UnwrapSingleObject),
+
 		Build_Redirect("theme:", "themes:", RedirectKind::Enum::Prefix, RedirectTransport::Enum::MountainIPCInvoke, RedirectArgument::Enum::Array),
+
 		Build_Redirect("workbenchTheme:", "themes:", RedirectKind::Enum::Prefix, RedirectTransport::Enum::MountainIPCInvoke, RedirectArgument::Enum::Array),
 	]
 }
 
 /// Validates every Wind redirect instance.
 pub fn Validate() -> Result<(), String> {
+
 	let mut Seen:Vec<&'static str> = Vec::new();
 
 	for Redirect in Rows() {

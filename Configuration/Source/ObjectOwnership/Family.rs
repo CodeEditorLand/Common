@@ -24,6 +24,7 @@ Carrier::Define_Closed_Enum!(ObjectOwnershipFamilyEnumType, Labels = ["status-it
 
 
 impl Display for ObjectOwnershipFamilyEnumType {
+
 	fn fmt(&self, Output:&mut Formatter<'_>) -> Format_Result {
 		Output.write_str(self.As_Str())
 	}

@@ -31,6 +31,7 @@ pub fn Fn(
 
 	NewTargetURI:Option<Url>,
 ) -> Action::EffectActionRow<Arc<dyn Provider::DocumentProviderTrait>, Common::ErrorCommon, Option<Url>> {
+
 	Action::EffectActionRow::New(Arc::new(move |Capability:Arc<dyn Provider::DocumentProviderTrait>| {
 		let OriginalURIClone = OriginalURI.clone();
 
@@ -47,4 +48,5 @@ use std::sync::Arc;
 use url::Url;
 
 use super::Provider;
+
 use crate::{Effect::Action, Error::Common};

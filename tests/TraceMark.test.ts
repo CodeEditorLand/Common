@@ -21,7 +21,7 @@ describe("TraceMark", () => {
 		Mark(Tag, "always");
 
 		expect(
-			performance.getEntriesByName(`land:${Tag}:always`).length
+			performance.getEntriesByName(`land:${Tag}:always`).length,
 		).toBeGreaterThan(0);
 	});
 
@@ -30,8 +30,8 @@ describe("TraceMark", () => {
 
 		TraceMark(Tag, "guarded");
 
-		expect(
-			performance.getEntriesByName(`land:${Tag}:guarded`).length
-		).toBe(0);
+		expect(performance.getEntriesByName(`land:${Tag}:guarded`).length).toBe(
+			0,
+		);
 	});
 });

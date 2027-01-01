@@ -19,16 +19,19 @@
  * - The sequencer orders only frames that carry an explicit numeric sequence; transports without sequence numbers keep their arrival order.
  */
 
+import type {
+	Container,
+	ContainerCount,
+	Kind,
+	NoFacets,
+} from "../Interface/Container.js";
 import {
 	ScheduleInterval,
 	ScheduleTimeout,
 	SystemClock,
 	type Clock,
 } from "./Clock.js";
-
 import { CreateContainer, ToContainerCount } from "./Container.js";
-
-import type { Container, ContainerCount, Kind, NoFacets } from "../Interface/Container.js";
 
 /** Minimal event target shared by the readiness gate and wait (`window`, `globalThis`, or a test fake). */
 export type ReadinessEventTarget = {
@@ -98,7 +101,9 @@ export interface ReadinessGateStatsBody {
 /** Kind schema of one readiness gate counter snapshot Container row. */
 export interface ReadinessGateStatsKind extends Kind {
 	readonly Body: ReadinessGateStatsBody;
+
 	readonly Name: "ReadinessGateStats";
+
 	readonly Facets: NoFacets;
 }
 
@@ -721,7 +726,9 @@ export interface EventSequencerStatsBody {
 /** Kind schema of one event sequencer counter snapshot Container row. */
 export interface EventSequencerStatsKind extends Kind {
 	readonly Body: EventSequencerStatsBody;
+
 	readonly Name: "EventSequencerStats";
+
 	readonly Facets: NoFacets;
 }
 

@@ -5,7 +5,6 @@
  */
 
 import type StateLockPoisoned from "../Type/StateLockPoisoned.js";
-
 import MakeError from "./MakeError.js";
 
 /** Returns a `StateLockPoisoned` tagged error carrying the lock context. */

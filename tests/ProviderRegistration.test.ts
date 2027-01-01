@@ -27,14 +27,13 @@
 
 import { describe, expect, it } from "vitest";
 
+import { ObjectOwnershipRegistry } from "../TypeScript/Function/ObjectOwnershipRegistry.js";
 import {
 	GlobalProviderRegistrationBroker,
 	ProviderRegistrationBroker,
 	ProviderRegistrationRowOf,
 	ProviderRegistrationRows,
 } from "../TypeScript/Generated/ProviderRegistration/ProviderRegistration.js";
-
-import { ObjectOwnershipRegistry } from "../TypeScript/Function/ObjectOwnershipRegistry.js";
 
 describe("ProviderRegistration", () => {
 	it("carries every provider family once", () => {
@@ -251,13 +250,18 @@ describe("ProviderRegistration", () => {
 		const Broker = new ProviderRegistrationBroker(Ledger);
 
 		expect(
-			Broker.RegisterLanguageFeature("registry:completionProvider", "Sky/Bridge")
-				.Ok,
+			Broker.RegisterLanguageFeature(
+				"registry:completionProvider",
+				"Sky/Bridge",
+			).Ok,
 		).toBe(true);
 
-		expect(Broker.Owner("language-provider", "identifier:registry:completionProvider")).toBe(
-			"Sky/Bridge",
-		);
+		expect(
+			Broker.Owner(
+				"language-provider",
+				"identifier:registry:completionProvider",
+			),
+		).toBe("Sky/Bridge");
 
 		expect(
 			Broker.EntriesOf("language-provider").map((Entry) => Entry.Key),
@@ -265,11 +269,11 @@ describe("ProviderRegistration", () => {
 
 		// The raw generated ObjectOwnership id shape still rejects a non-numeric
 		// language-provider DOM id; the ledger id is opaque hex.
-		expect(Ledger.Get("language-provider", "registry:completionProvider")).toBeUndefined();
-
 		expect(
-			Broker.RegisterTask(7, "cocoon-main").Ok,
-		).toBe(true);
+			Ledger.Get("language-provider", "registry:completionProvider"),
+		).toBeUndefined();
+
+		expect(Broker.RegisterTask(7, "cocoon-main").Ok).toBe(true);
 
 		expect(Broker.Owner("task", "handle:7")).toBe("cocoon-main");
 	});
@@ -279,7 +283,9 @@ describe("ProviderRegistration", () => {
 
 		expect(Broker.CurrentGeneration()).toBe(0);
 
-		expect(Broker.RegisterDiagnostic("owner:1", "cocoon-main").Ok).toBe(true);
+		expect(Broker.RegisterDiagnostic("owner:1", "cocoon-main").Ok).toBe(
+			true,
+		);
 
 		expect(Broker.CurrentGeneration()).toBe(1);
 
@@ -294,7 +300,9 @@ describe("ProviderRegistration", () => {
 
 			expect(Duplicate.Refusal.AttemptedOwner).toBe("cocoon-main");
 
-			expect(Duplicate.Refusal.Message).toContain("is already owned by 'cocoon-main'");
+			expect(Duplicate.Refusal.Message).toContain(
+				"is already owned by 'cocoon-main'",
+			);
 		}
 
 		const Replaced = Broker.ReplaceDiagnostic("owner:1", "cocoon-main");
@@ -322,7 +330,9 @@ describe("ProviderRegistration", () => {
 		if (!NotOwner.Ok) {
 			expect(NotOwner.Refusal.Kind).toBe("not-owner");
 
-			expect(NotOwner.Refusal.Code).toBe("provider.registration.not-owner");
+			expect(NotOwner.Refusal.Code).toBe(
+				"provider.registration.not-owner",
+			);
 
 			expect(NotOwner.Refusal.ExistingOwner).toBe("cocoon-main");
 
@@ -332,7 +342,9 @@ describe("ProviderRegistration", () => {
 		// Refused writes do not advance the broker generation.
 		expect(Broker.CurrentGeneration()).toBe(2);
 
-		expect(Broker.UnregisterDiagnostic("owner:1", "cocoon-main").Ok).toBe(true);
+		expect(Broker.UnregisterDiagnostic("owner:1", "cocoon-main").Ok).toBe(
+			true,
+		);
 
 		expect(Broker.CurrentGeneration()).toBe(3);
 
@@ -345,10 +357,15 @@ describe("ProviderRegistration", () => {
 		if (!EmptyOwner.Ok) {
 			expect(EmptyOwner.Refusal.Kind).toBe("invalid");
 
-			expect(EmptyOwner.Refusal.Message).toContain("owner must not be empty");
+			expect(EmptyOwner.Refusal.Message).toContain(
+				"owner must not be empty",
+			);
 		}
 
-		const EmptyKey = Broker.RegisterDebug("configuration:   ", "cocoon-main");
+		const EmptyKey = Broker.RegisterDebug(
+			"configuration:   ",
+			"cocoon-main",
+		);
 
 		expect(EmptyKey.Ok).toBe(false);
 
@@ -364,9 +381,7 @@ describe("ProviderRegistration", () => {
 
 		Broker.ReplaceWebview("view:a", "Sky/Bridge");
 
-		expect(
-			Broker.EntriesOf("webview").map((Entry) => Entry.Key),
-		).toEqual([
+		expect(Broker.EntriesOf("webview").map((Entry) => Entry.Key)).toEqual([
 			"identifier:serializer:a",
 
 			"identifier:view:a",

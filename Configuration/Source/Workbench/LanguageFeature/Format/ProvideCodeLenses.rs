@@ -17,6 +17,7 @@
 pub fn Fn(
 	DocumentURI:Url,
 ) -> Action::EffectActionRow<Arc<dyn Registry::ContractRegistryTrait>, Common::ErrorCommon, Option<Value>> {
+
 	Action::EffectActionRow::New(Arc::new(move |Registry:Arc<dyn Registry::ContractRegistryTrait>| {
 		let DocumentURIClone = DocumentURI.clone();
 
@@ -29,6 +30,7 @@ pub fn Fn(
 use std::sync::Arc;
 
 use serde_json::Value;
+
 use url::Url;
 
 use crate::{Effect::Action, Error::Common, LanguageFeature::Registry};

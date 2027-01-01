@@ -4,6 +4,7 @@
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[repr(u8)]
 pub enum SessionDebugConfigurationProviderTriggerKind {
+
 	/// The provider is asked for initial configurations.
 	Initial = 1,
 
@@ -12,4 +13,5 @@ pub enum SessionDebugConfigurationProviderTriggerKind {
 }
 
 use serde::{Deserialize, Serialize};
+
 use serde_json::Value;

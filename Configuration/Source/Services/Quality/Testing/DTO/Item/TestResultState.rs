@@ -4,6 +4,7 @@
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[repr(u8)]
 pub enum ItemTestResultState {
+
 	/// The test is queued.
 	Queued = 0,
 
@@ -24,4 +25,5 @@ pub enum ItemTestResultState {
 }
 
 use serde::{Deserialize, Serialize};
+
 use serde_json::Value;

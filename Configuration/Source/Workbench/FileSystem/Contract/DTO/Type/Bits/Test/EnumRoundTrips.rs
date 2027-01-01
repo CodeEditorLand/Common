@@ -3,6 +3,7 @@
 /// Every enum variant survives a round trip through `Bits::Struct`.
 #[test]
 fn Fn() {
+
 	for Value in
 		[ContractDTOEnum::Unknown, ContractDTOEnum::File, ContractDTOEnum::Directory, ContractDTOEnum::SymbolicLink]
 	{
@@ -15,4 +16,5 @@ fn Fn() {
 }
 
 use super::super::BitsRecordRow;
+
 use crate::FileSystem::DTO::Type::ContractDTOEnum;

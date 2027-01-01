@@ -1,10 +1,12 @@
 //! # Transport::Registry::Select: Struct method
 
 impl SelectionRegistry {
+
 	/// Selects a transport by name as the active transport.
 	pub async fn Select(&mut self, Name:&str) -> Result<(), Error::MessageErrorRow> {
 		C!(Guard(
 			self.Transports.contains_key(Name),
+
 			Error::MessageErrorRow::NotFound(format!("Transport '{}' not found", Name))
 		));
 

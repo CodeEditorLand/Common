@@ -35,17 +35,16 @@ import { describe, expect, it } from "vitest";
 import {
 	CHANNEL_POLICIES,
 	Backpressure as PolicyBackpressure,
-	TransportCarrier as PolicyTransportCarrier,
-	TRANSPORT_CARRIER_POLICIES as PolicyTransportCarrierPolicies,
 	COALESCING_POLICIES as PolicyCoalescingPolicies,
 	ENVELOPE_FIELDS as PolicyEnvelopeFields,
 	LENGTH_PREFIX_HEADER_BYTES as PolicyLengthPrefixHeaderBytes,
-	ResolveTransportCarrier as PolicyResolveTransportCarrier,
 	ResolveCoalescing as PolicyResolveCoalescing,
 	ResolveField as PolicyResolveField,
+	ResolveTransportCarrier as PolicyResolveTransportCarrier,
+	TransportCarrier as PolicyTransportCarrier,
+	TRANSPORT_CARRIER_POLICIES as PolicyTransportCarrierPolicies,
 	ResolveChannel,
 } from "../TypeScript/Generated/TransportPolicy.js";
-
 import {
 	gRPC_FRAME_FLAG_END_STREAM,
 	gRPC_FRAME_FLAG_MESSAGE,
@@ -63,12 +62,9 @@ import {
 	TAURI_COALESCE_WINDOW_MILLISECONDS,
 	TAURI_OUTBOUND_QUEUE_CAPACITY,
 } from "../TypeScript/Generated/TransportPolicy/Constants.js";
-
 import {
 	Backpressure,
 	Cancellation,
-	TransportCarrier,
-	TRANSPORT_CARRIER_POLICIES,
 	Coalescing,
 	COALESCING_POLICIES,
 	Correlation,
@@ -76,18 +72,22 @@ import {
 	ErrorShape,
 	FieldRole,
 	Framing,
-	ResolveTransportCarrier,
 	ResolveCoalescing,
 	ResolveField,
+	ResolveTransportCarrier,
+	TRANSPORT_CARRIER_POLICIES,
+	TransportCarrier,
 } from "../TypeScript/Generated/TransportPolicy/Policy.js";
 
 describe("TransportPolicy", () => {
 	it("carries one policy row per carrier", () => {
 		expect(TRANSPORT_CARRIER_POLICIES).toHaveLength(6);
 
-		expect(new Set(TRANSPORT_CARRIER_POLICIES.map((Row) => Row.TransportCarrier)).size).toBe(
-			TRANSPORT_CARRIER_POLICIES.length,
-		);
+		expect(
+			new Set(
+				TRANSPORT_CARRIER_POLICIES.map((Row) => Row.TransportCarrier),
+			).size,
+		).toBe(TRANSPORT_CARRIER_POLICIES.length);
 
 		const gRPC = ResolveTransportCarrier(TransportCarrier.gRPC);
 
@@ -125,20 +125,23 @@ describe("TransportPolicy", () => {
 	it("declares the envelope fields and opaque carriers", () => {
 		expect(ENVELOPE_FIELDS.length).toBeGreaterThan(0);
 
-		expect(ResolveField(TransportCarrier.gRPC, FieldRole.Request)?.Field).toBe(
-			"request",
-		);
+		expect(
+			ResolveField(TransportCarrier.gRPC, FieldRole.Request)?.Field,
+		).toBe("request");
 
 		expect(
-			ResolveField(TransportCarrier.TauriIPC, FieldRole.Correlation)?.Field,
+			ResolveField(TransportCarrier.TauriIPC, FieldRole.Correlation)
+				?.Field,
 		).toBe("correlationID");
 
 		expect(
-			ResolveField(TransportCarrier.TauriIPC, FieldRole.CancelCorrelation)?.Field,
+			ResolveField(TransportCarrier.TauriIPC, FieldRole.CancelCorrelation)
+				?.Field,
 		).toBe("CorrelationID");
 
 		expect(
-			ResolveField(TransportCarrier.WebSocket, FieldRole.Correlation)?.Field,
+			ResolveField(TransportCarrier.WebSocket, FieldRole.Correlation)
+				?.Field,
 		).toBe("id");
 
 		expect(
@@ -149,38 +152,59 @@ describe("TransportPolicy", () => {
 			ResolveField(TransportCarrier.Stdio, FieldRole.Correlation),
 		).toBeUndefined();
 
-		expect(ResolveField(TransportCarrier.gRPC, FieldRole.Correlation)).toBeUndefined();
+		expect(
+			ResolveField(TransportCarrier.gRPC, FieldRole.Correlation),
+		).toBeUndefined();
 
-		expect(ResolveField(TransportCarrier.TauriIPC, FieldRole.Data)).toBeUndefined();
+		expect(
+			ResolveField(TransportCarrier.TauriIPC, FieldRole.Data),
+		).toBeUndefined();
 	});
 
 	it("decodes the positional columns into the exported row shapes", () => {
 		expect(Object.keys(TRANSPORT_CARRIER_POLICIES[0]!)).toEqual([
 			"TransportCarrier",
+
 			"Framing",
+
 			"Envelope",
+
 			"Correlation",
+
 			"Cancellation",
+
 			"ErrorShape",
+
 			"Backpressure",
+
 			"Capacity",
+
 			"Coalescing",
 		]);
 
 		expect(Object.keys(ENVELOPE_FIELDS[0]!)).toEqual([
 			"TransportCarrier",
+
 			"Role",
+
 			"Field",
+
 			"Type",
+
 			"Optional",
 		]);
 
 		expect(Object.keys(COALESCING_POLICIES[0]!)).toEqual([
 			"Channel",
+
 			"Mode",
+
 			"Capacity",
+
 			"WindowMilliseconds",
+
 			"MaxItems",
+
 			"MaxBytes",
 		]);
 

@@ -5,7 +5,6 @@
  */
 
 import type UnhandledError from "../Type/UnhandledError.js";
-
 import MakeError from "./MakeError.js";
 
 /** Returns an `UnhandledError` tagged error carrying `message` and an optional `cause`. */

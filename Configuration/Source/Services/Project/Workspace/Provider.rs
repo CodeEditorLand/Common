@@ -68,6 +68,7 @@
 /// finding files.
 #[async_trait]
 pub trait WorkspaceProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
+
 	/// Retrieves information about all currently open workspace folders.
 	///
 	/// # Returns
@@ -871,8 +872,11 @@ pub trait WorkspaceProviderTrait: Environment::RuntimeEnvironment + Send + Sync 
 use std::path::PathBuf;
 
 use async_trait::async_trait;
+
 use serde_json::Value;
+
 use url::Url;
 
 use super::DTO;
+
 use crate::{Environment, Error::Common};

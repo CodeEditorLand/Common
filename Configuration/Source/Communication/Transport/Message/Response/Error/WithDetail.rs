@@ -1,6 +1,7 @@
 //! # Transport::Response::Error::WithDetail: Struct method
 
 impl ResponseErrorRow {
+
 	/// Adds a detail key-value pair to the error.
 	pub fn WithDetail(
 		mut self,
@@ -18,4 +19,5 @@ impl ResponseErrorRow {
 use serde::{Deserialize, Serialize};
 
 use crate::Transport::Strategy::Code;
+
 use super::ResponseErrorRow;

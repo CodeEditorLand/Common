@@ -7,7 +7,9 @@
 
 #[test]
 fn Fn() {
+
 	use Common::SourceControlManagement::DTO::Resource::DTOResource as Resource;
+
 	use TestSupport::{RoundTrip, Wire};
 
 	let URI = serde_json::json!({ "path": "/w/a.rs", "scheme": "file" });
@@ -30,11 +32,13 @@ fn Fn() {
 
 	assert_eq!(
 		Wire::Key::Fn(&JSON, "groupIdentifier"),
+
 		serde_json::json!("changes")
 	);
 
 	assert_eq!(
 		Wire::Key::Fn(&JSON, "decorations"),
+
 		serde_json::json!({ "strikeThrough": true })
 	);
 
@@ -45,6 +49,7 @@ fn Fn() {
 			"providerHandle": 7,
 			"resourceURI": URI
 		}),
+
 		&Changed,
 	);
 }

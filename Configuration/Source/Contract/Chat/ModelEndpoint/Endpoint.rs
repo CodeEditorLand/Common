@@ -57,6 +57,7 @@ pub const DefaultMaxOutputTokens:u32 = 8_192;
 /// A resolved OpenAI-compatible model endpoint.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct ModelEndpoint {
+
 	/// Normalized base URL without a trailing slash (for example `https://host/v1`).
 	pub BaseURL:String,
 
@@ -80,16 +81,23 @@ pub struct ModelEndpoint {
 }
 
 impl ModelEndpoint {
+
 	/// Normalizes and validates the endpoint values; refuses an empty or
 	/// non-HTTP(S) base URL, an empty model identifier, an empty API key and a
 	/// zero token bound.
 	pub fn Resolve(
 		BaseURL:&str,
+
 		Model:&str,
+
 		APIKey:Option<&str>,
+
 		Family:Option<&str>,
+
 		Version:Option<&str>,
+
 		MaxInputTokens:u32,
+
 		MaxOutputTokens:u32,
 	) -> Result<ModelEndpoint, String> {
 		let BaseURL = BaseURL.trim().trim_end_matches('/').to_string();
@@ -167,14 +175,14 @@ impl ModelEndpoint {
 	/// callback returns.
 	pub fn Information(&self) -> Value {
 		json!({
-			"id": self.Model,
-			"name": self.Model,
+			"capabilities": self.Capabilities(),
 			"family": self.Family,
-			"version": self.Version,
-			"tooltip": format!("{}", self.BaseURL),
+			"id": self.Model,
 			"maxInputTokens": self.MaxInputTokens,
 			"maxOutputTokens": self.MaxOutputTokens,
-			"capabilities": self.Capabilities(),
+			"name": self.Model,
+			"tooltip": format!("{}", self.BaseURL),
+			"version": self.Version,
 		})
 	}
 }

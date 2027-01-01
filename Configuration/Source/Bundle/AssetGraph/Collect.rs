@@ -23,20 +23,30 @@
 
 /// Walk `Root` and build the static asset graph.
 pub fn Fn(Root:&Path, Hash:fn(&str) -> bool) -> Result<Graph> {
+
 	if !Root.is_dir() {
 		bail!("asset graph root is not a directory: {}", Root.display());
 	}
 
 	let Options = Hosted::Scan::Options::ScanOptionsRow {
 		Extensions:&[],
+
 		Suffixes:&[],
+
 		Skip_Directories:&[],
+
 		Skip_Directory_Prefix:&[],
+
 		Skip_File:None,
+
 		Excluded:&[],
+
 		Root:None,
+
 		Max_Bytes:None,
+
 		Follow_Links:false,
+
 		Refuse_Errors:true,
 	};
 
@@ -49,7 +59,9 @@ pub fn Fn(Root:&Path, Hash:fn(&str) -> bool) -> Result<Graph> {
 		let Some(Relative) = Hosted::Path::Relative::Fn(Root, &Path) else {
 			return Err(anyhow!(
 				"asset graph relative {}: path is outside root {}",
+
 				Path.display(),
+
 				Root.display()
 			));
 		};
@@ -88,6 +100,7 @@ pub fn Fn(Root:&Path, Hash:fn(&str) -> bool) -> Result<Graph> {
 
 /// Build the graph from already-hashed manifest rows.
 pub fn From_Files(Files:&[crate::Bundle::Manifest::Model::File::ModelFile]) -> Graph {
+
 	let Nodes:Vec<Node> = Files
 		.iter()
 		.map(|Each| {

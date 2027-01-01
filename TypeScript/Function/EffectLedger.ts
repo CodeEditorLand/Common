@@ -22,9 +22,17 @@
  * - The conformance mirror only sees records made in this JS realm; the run-scoped fixture must create `__LAND_CONFORMANCE__` (or set `__LAND_CONFORMANCE_ENABLED__`) before assertions run.
  */
 
-import { CreateContainer, DefaultContainerMeasure, ToContainerCount } from "./Container.js";
-
-import type { Container, ContainerCount, Kind, NoFacets } from "../Interface/Container.js";
+import type {
+	Container,
+	ContainerCount,
+	Kind,
+	NoFacets,
+} from "../Interface/Container.js";
+import {
+	CreateContainer,
+	DefaultContainerMeasure,
+	ToContainerCount,
+} from "./Container.js";
 
 /** Closed set of user-visible effect kinds in catalog order. */
 export const EffectKinds = [
@@ -97,7 +105,9 @@ export interface EffectEntryBody {
 /** Kind schema of one retained effect entry Container row. */
 export interface EffectEntryKind extends Kind {
 	readonly Body: EffectEntryBody;
+
 	readonly Name: "EffectEntry";
+
 	readonly Facets: NoFacets;
 }
 
@@ -382,13 +392,18 @@ export const RecordEffect = (
 
 	if (ExistingIndex >= 0) {
 		const Existing = State.entries[ExistingIndex] as EffectEntry;
+
 		State.entries[ExistingIndex] = CreateContainer<EffectEntryKind>(
 			Existing.NoticeID,
+
 			Existing.Body,
+
 			{
 				Measure: {
 					...DefaultContainerMeasure(),
-					Count: ToContainerCount(EffectEntryCount(Existing) + Increment),
+					Count: ToContainerCount(
+						EffectEntryCount(Existing) + Increment,
+					),
 				},
 			},
 		);
@@ -402,6 +417,7 @@ export const RecordEffect = (
 		State.entries.push(
 			CreateContainer<EffectEntryKind>(
 				`Effect:${Kind}:${RequestID}:${Target}`,
+
 				{
 					kind: Kind,
 
@@ -411,6 +427,7 @@ export const RecordEffect = (
 
 					id: Target,
 				},
+
 				{
 					Measure: {
 						...DefaultContainerMeasure(),
@@ -473,7 +490,10 @@ export const SnapshotEffectLedger = (): EffectLedgerSnapshot => {
 							Entry.Body.kind === Kind &&
 							Entry.Body.requestId === RequestID,
 					)
-					.reduce((Total, Entry) => Total + EffectEntryCount(Entry), 0),
+					.reduce(
+						(Total, Entry) => Total + EffectEntryCount(Entry),
+						0,
+					),
 				kind: Kind,
 				requestId: RequestID,
 			});

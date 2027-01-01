@@ -21,6 +21,7 @@
 /// One chat-completions request.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct ModelEndpointRequest {
+
 	/// The model identifier the endpoint serves.
 	pub Model:String,
 
@@ -32,6 +33,7 @@ pub struct ModelEndpointRequest {
 }
 
 impl ModelEndpointRequest {
+
 	/// Parses one request from the `languageModelEndpoint:complete` wire payload.
 	pub fn Parse(Payload:&Value) -> Result<ModelEndpointRequest, String> {
 		let Model = Payload
@@ -85,8 +87,8 @@ impl ModelEndpointRequest {
 		let Messages:Vec<Value> = self.Messages.iter().map(|Each| Each.JSON()).collect();
 
 		let mut Body = json!({
-			"model": self.Model,
 			"messages": Messages,
+			"model": self.Model,
 		});
 
 		if let Some(MaxTokens) = self.MaxTokens {

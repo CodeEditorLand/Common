@@ -4,6 +4,7 @@
 /// allowed list restricts selection to its members.
 #[test]
 fn Fn() {
+
 	let Configuration = MessageConfiguration::default();
 
 	assert!(Configuration.IsAllowed(Type::TransportMessageEnum::gRPC));
@@ -23,4 +24,5 @@ fn Fn() {
 }
 
 use super::super::MessageConfiguration;
+
 use crate::Transport::Type;

@@ -40,6 +40,7 @@ pub fn Fn(
 
 	Error:Option<&str>,
 ) {
+
 	if !super::Available::Static.load(std::sync::atomic::Ordering::Relaxed) {
 		return;
 	}
@@ -75,6 +76,7 @@ pub fn Batch(
 
 	EndNano:u64,
 ) {
+
 	if !super::Available::Static.load(std::sync::atomic::Ordering::Relaxed) {
 		return;
 	}

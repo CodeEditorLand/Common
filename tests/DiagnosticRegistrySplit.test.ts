@@ -26,13 +26,9 @@
 import { describe, expect, it } from "vitest";
 
 import * as DiagnosticRegistry from "../TypeScript/Function/DiagnosticRegistry.js";
-
 import * as DiagnosticConstants from "../TypeScript/Function/DiagnosticRegistry/Constants.js";
-
 import * as ErrorTaxonomy from "../TypeScript/Function/ErrorTaxonomy.js";
-
 import * as ErrorTaxonomyConstants from "../TypeScript/Function/ErrorTaxonomy/Constants.js";
-
 import * as RecordDiagnosticModule from "../TypeScript/Function/RecordDiagnostic.js";
 
 describe("diagnostic registry compact constants split", () => {

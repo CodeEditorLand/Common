@@ -19,15 +19,12 @@
  */
 
 import { readFileSync } from "node:fs";
-
 import { dirname, resolve } from "node:path";
-
 import { fileURLToPath } from "node:url";
 
 import { beforeEach, describe, expect, it } from "vitest";
 
 import { DiagnosticEventRegistry } from "../TypeScript/Function/DiagnosticRegistry.js";
-
 import RecordDiagnostic, {
 	DiagnosticEvent,
 	MaximumDiagnosticCode,
@@ -98,30 +95,32 @@ describe("RecordDiagnostic", () => {
 		});
 
 		expect(
-			DiagnosticEventRegistry[DiagnosticEvent.ProgressWithProgressFailed].Body,
+			DiagnosticEventRegistry[DiagnosticEvent.ProgressWithProgressFailed]
+				.Body,
 		).toEqual({
 			Severity: "error",
 			Summary: "Sky progress withProgress threw or rejected",
 		});
 
 		expect(
-			DiagnosticEventRegistry[
-				DiagnosticEvent.ProgressReportPendingFailed
-			].Body,
+			DiagnosticEventRegistry[DiagnosticEvent.ProgressReportPendingFailed]
+				.Body,
 		).toEqual({
 			Severity: "warn",
 			Summary: "Sky progress could not replay a pending progress update",
 		});
 
 		expect(
-			DiagnosticEventRegistry[DiagnosticEvent.ProgressReportUpdateFailed].Body,
+			DiagnosticEventRegistry[DiagnosticEvent.ProgressReportUpdateFailed]
+				.Body,
 		).toEqual({
 			Severity: "warn",
 			Summary: "Sky progress could not report a progress update",
 		});
 
 		expect(
-			DiagnosticEventRegistry[DiagnosticEvent.ProgressNotifyCancelFailed].Body,
+			DiagnosticEventRegistry[DiagnosticEvent.ProgressNotifyCancelFailed]
+				.Body,
 		).toEqual({
 			Severity: "warn",
 			Summary:
@@ -129,7 +128,8 @@ describe("RecordDiagnostic", () => {
 		});
 
 		expect(
-			DiagnosticEventRegistry[DiagnosticEvent.BridgeServiceCallFailed].Body,
+			DiagnosticEventRegistry[DiagnosticEvent.BridgeServiceCallFailed]
+				.Body,
 		).toEqual({
 			Severity: "warn",
 			Summary:
@@ -145,7 +145,8 @@ describe("RecordDiagnostic", () => {
 		});
 
 		expect(
-			DiagnosticEventRegistry[DiagnosticEvent.MountainSkyEmitDelivered].Body,
+			DiagnosticEventRegistry[DiagnosticEvent.MountainSkyEmitDelivered]
+				.Body,
 		).toEqual({
 			Severity: "debug",
 			Summary: "Mountain delivered a renderer event on a sky:// channel",

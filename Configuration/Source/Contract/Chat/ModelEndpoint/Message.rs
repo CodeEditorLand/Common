@@ -19,6 +19,7 @@
 /// One chat-completion role.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum ModelEndpointRole {
+
 	System,
 
 	User,
@@ -29,6 +30,7 @@ pub enum ModelEndpointRole {
 }
 
 impl ModelEndpointRole {
+
 	/// The OpenAI-compatible role word.
 	pub const fn As_Str(self) -> &'static str {
 		match self {
@@ -61,6 +63,7 @@ impl ModelEndpointRole {
 /// One chat-completion message.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct ModelEndpointMessage {
+
 	/// The message role.
 	pub Role:ModelEndpointRole,
 
@@ -69,11 +72,12 @@ pub struct ModelEndpointMessage {
 }
 
 impl ModelEndpointMessage {
+
 	/// The OpenAI-compatible `{ role, content }` message object.
 	pub fn JSON(&self) -> Value {
 		json!({
-			"role": self.Role.As_Str(),
 			"content": self.Content,
+			"role": self.Role.As_Str(),
 		})
 	}
 

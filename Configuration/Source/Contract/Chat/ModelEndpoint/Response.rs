@@ -22,6 +22,7 @@
 /// One parsed chat-completions response.
 #[derive(Clone, Debug, PartialEq, Eq, Default)]
 pub struct ModelEndpointResponse {
+
 	/// The assistant text content of the first choice.
 	pub Content:String,
 
@@ -39,6 +40,7 @@ pub struct ModelEndpointResponse {
 }
 
 impl ModelEndpointResponse {
+
 	/// Parses one OpenAI-compatible chat-completions response body.
 	pub fn Parse(Body:&Value) -> Result<ModelEndpointResponse, String> {
 		if let Some(Error) = Body.get("error") {
@@ -62,6 +64,7 @@ impl ModelEndpointResponse {
 		let Content = match First
 			.get("message")
 			.and_then(|Each| Each.get("content"))
+
 		{
 			None | Some(Value::Null) => String::new(),
 

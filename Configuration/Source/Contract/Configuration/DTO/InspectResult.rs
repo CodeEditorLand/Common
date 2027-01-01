@@ -26,6 +26,7 @@
 #[derive(Serialize, Deserialize, Debug, Clone, Default)]
 #[serde(rename_all = "camelCase")]
 pub struct DTOInspectResult {
+
 	/// The value from the default configuration.
 	pub DefaultValue:Option<Value>,
 
@@ -85,4 +86,5 @@ pub struct DTOInspectResult {
 }
 
 use serde::{Deserialize, Serialize};
+
 use serde_json::Value;

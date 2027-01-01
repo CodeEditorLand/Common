@@ -41,12 +41,9 @@ import {
 	ObjectOwnershipRowOf,
 	type ObjectOwnershipFamily,
 } from "../Generated/ObjectOwnership.js";
-
-import { CreateContainer } from "./Container.js";
-
-import { ErrorCode } from "./ErrorTaxonomy/Constants.js";
-
 import type { Container, Kind, NoFacets } from "../Interface/Container.js";
+import { CreateContainer } from "./Container.js";
+import { ErrorCode } from "./ErrorTaxonomy/Constants.js";
 
 /** Typed body of one registered object Container row. */
 export interface ObjectOwnershipEntryBody<Value = unknown> {
@@ -68,7 +65,9 @@ export interface ObjectOwnershipEntryBody<Value = unknown> {
 /** Kind schema of one registered object Container row. */
 export interface ObjectOwnershipEntryKind<Value = unknown> extends Kind {
 	readonly Body: ObjectOwnershipEntryBody<Value>;
+
 	readonly Name: "ObjectOwnershipEntry";
+
 	readonly Facets: NoFacets;
 }
 
@@ -91,7 +90,9 @@ export interface ObjectOwnershipReceiptBody {
 /** Kind schema of one ownership receipt Container row. */
 export interface ObjectOwnershipReceiptKind extends Kind {
 	readonly Body: ObjectOwnershipReceiptBody;
+
 	readonly Name: "ObjectOwnershipReceipt";
+
 	readonly Facets: NoFacets;
 }
 
@@ -173,7 +174,9 @@ export type ObjectOwnershipRejectionBody =
 /** Kind schema of one ownership refusal Container row. */
 export interface ObjectOwnershipRejectionKind extends Kind {
 	readonly Body: ObjectOwnershipRejectionBody;
+
 	readonly Name: "ObjectOwnershipRejection";
+
 	readonly Facets: NoFacets;
 }
 
@@ -185,12 +188,15 @@ const RejectionIdentity = (Body: ObjectOwnershipRejectionBody): string => {
 	if (Body.Kind === "InvalidOwner") {
 		return `ObjectOwnershipRejection:InvalidOwner:${Body.Owner}`;
 	}
+
 	if (Body.Kind === "DomConflict") {
 		return `ObjectOwnershipRejection:DomConflict:${Body.Handle}:${Body.AttemptingKey}`;
 	}
+
 	if (Body.Kind === "InvalidDom") {
 		return `ObjectOwnershipRejection:InvalidDom:${Body.Handle}`;
 	}
+
 	return `ObjectOwnershipRejection:${Body.Kind}:${Body.Family}:${Body.ID}`;
 };
 
@@ -200,6 +206,7 @@ const CreateOwnershipRejection = (
 ): ObjectOwnershipRejection =>
 	CreateContainer<ObjectOwnershipRejectionKind>(
 		RejectionIdentity(Body),
+
 		Body,
 	);
 
@@ -209,6 +216,7 @@ const CreateOwnershipReceipt = (
 ): ObjectOwnershipReceipt =>
 	CreateContainer<ObjectOwnershipReceiptKind>(
 		`ObjectOwnershipReceipt:${Body.Key}:${Body.Sequence}:${Body.Created}`,
+
 		Body,
 	);
 
@@ -218,6 +226,7 @@ const CreateOwnershipEntry = <Value>(
 ): ObjectOwnershipEntry<Value> =>
 	CreateContainer<ObjectOwnershipEntryKind<Value>>(
 		`ObjectOwnershipEntry:${Body.Key}`,
+
 		Body,
 	);
 
@@ -366,7 +375,13 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 
 		return {
 			Ok: true,
-			Value: CreateOwnershipReceipt({ Created: true, Key, Owner, Sequence: Entry.Body.Sequence }),
+
+			Value: CreateOwnershipReceipt({
+				Created: true,
+				Key,
+				Owner,
+				Sequence: Entry.Body.Sequence,
+			}),
 		};
 	}
 
@@ -394,7 +409,7 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 					ID,
 
 					Kind: "InvalidKey",
-				})
+				}),
 			};
 		}
 
@@ -441,7 +456,10 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 				};
 			}
 
-			this.Items.set(Key, CreateOwnershipEntry<Value>({ ...Existing.Body, Value }));
+			this.Items.set(
+				Key,
+				CreateOwnershipEntry<Value>({ ...Existing.Body, Value }),
+			);
 
 			this.CountersState = {
 				...this.CountersState,
@@ -514,7 +532,10 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 			};
 		}
 
-		this.Items.set(Key, CreateOwnershipEntry<Value>({ ...Existing.Body, Value }));
+		this.Items.set(
+			Key,
+			CreateOwnershipEntry<Value>({ ...Existing.Body, Value }),
+		);
 
 		this.CountersState = {
 			...this.CountersState,
@@ -524,10 +545,14 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 
 		return {
 			Ok: true,
+
 			Value: {
 				Created: false,
+
 				Key,
+
 				Owner,
+
 				Sequence: Existing.Body.Sequence,
 			},
 		};
@@ -747,13 +772,22 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 			};
 		}
 
-		if (Existing.Body.DomHandle !== undefined && Existing.Body.DomHandle !== Handle) {
+		if (
+			Existing.Body.DomHandle !== undefined &&
+			Existing.Body.DomHandle !== Handle
+		) {
 			this.DomHandles.delete(Existing.Body.DomHandle);
 		}
 
 		this.DomHandles.set(Handle, Key);
 
-		this.Items.set(Key, CreateOwnershipEntry<Value>({ ...Existing.Body, DomHandle: Handle }));
+		this.Items.set(
+			Key,
+			CreateOwnershipEntry<Value>({
+				...Existing.Body,
+				DomHandle: Handle,
+			}),
+		);
 
 		return { Ok: true, Value: true };
 	}
@@ -810,7 +844,13 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 
 		if (Removed !== undefined) this.DomHandles.delete(Removed);
 
-		this.Items.set(Key, CreateOwnershipEntry<Value>({ ...Existing.Body, DomHandle: undefined }));
+		this.Items.set(
+			Key,
+			CreateOwnershipEntry<Value>({
+				...Existing.Body,
+				DomHandle: undefined,
+			}),
+		);
 
 		return { Ok: true, Value: Removed };
 	}
@@ -842,7 +882,11 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 	/** Returns every registered object in ascending key order. */
 	Entries(): readonly ObjectOwnershipEntry<Value>[] {
 		return [...this.Items.values()].sort((Left, Right) =>
-			Left.Body.Key < Right.Body.Key ? -1 : Left.Body.Key > Right.Body.Key ? 1 : 0,
+			Left.Body.Key < Right.Body.Key
+				? -1
+				: Left.Body.Key > Right.Body.Key
+					? 1
+					: 0,
 		);
 	}
 
@@ -858,8 +902,9 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 
 	/** Returns how many objects `Owner` currently owns. */
 	CountForOwner(Owner: string): number {
-		return [...this.Items.values()].filter((Entry) => Entry.Body.Owner === Owner)
-			.length;
+		return [...this.Items.values()].filter(
+			(Entry) => Entry.Body.Owner === Owner,
+		).length;
 	}
 
 	/** Returns how many objects the family currently owns. */

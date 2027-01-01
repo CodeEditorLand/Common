@@ -15,6 +15,7 @@
 /// Retry strategy selector.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ContractRetry {
+
 	/// No retries.
 	None,
 

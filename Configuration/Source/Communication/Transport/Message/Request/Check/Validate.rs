@@ -1,6 +1,7 @@
 //! # Transport::Request::Validate: Struct method
 
 impl MessageRequestRow {
+
 	/// Validates the request's method, correlation id and numeric metadata.
 	///
 	/// # Errors
@@ -65,6 +66,7 @@ impl MessageRequestRow {
 
 			if !Key.bytes().all(|Byte| {
 				Byte.is_ascii_alphanumeric()
+
 					|| matches!(Byte, b'_' | b'-' | b'.')
 			}) {
 				return Err(format!("metadata key is not a token: {Key}"));
@@ -84,4 +86,5 @@ impl MessageRequestRow {
 use serde::{Deserialize, Serialize};
 
 use crate::Transport::{Correlation, Timestamp, Type};
+
 use super::super::MessageRequestRow;

@@ -3,6 +3,7 @@
 /// A valid request, channel-call and event row all validate.
 #[test]
 fn Fn() {
+
 	assert!(BaseEntry().Validate().is_ok());
 
 	assert!(ChannelEntry().Validate().is_ok());
@@ -13,6 +14,7 @@ fn Fn() {
 
 	Row.Body.Proxy = Some(ProxyRef::New(
 		"MainThreadConfiguration",
+
 		"MainThreadConfigurationShape",
 	));
 

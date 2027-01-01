@@ -17,6 +17,7 @@
 pub fn Fn(
 	Query:String,
 ) -> Action::EffectActionRow<Arc<dyn Registry::ContractRegistryTrait>, Common::ErrorCommon, Option<Value>> {
+
 	Action::EffectActionRow::New(Arc::new(move |Registry:Arc<dyn Registry::ContractRegistryTrait>| {
 		let QueryClone = Query.clone();
 

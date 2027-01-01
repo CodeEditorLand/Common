@@ -8,9 +8,12 @@ pub(crate) fn Fn(
 
 	Available:Vec<Type::TransportMessageEnum>,
 ) -> Context::MessageContextRow {
+
 	Context::MessageContextRow::New(
 		Info::EnvironmentInfo::New(Platform::EnvironmentPlatformEnum::MacOS, false, true, None),
+
 		Requirement,
+
 		Constraints,
 	)
 	.WithAvailableTransports(Available)

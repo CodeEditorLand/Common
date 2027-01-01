@@ -20,6 +20,7 @@ pub use crate::Notice::ContainerMeasure;
 /// Compatibility view over the canonical `Notice::ContainerMeasure` measure value.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Struct {
+
 	/// Canonical typed measure value (`Count` mirrors `Total`).
 	pub Measure:ContainerMeasure,
 
@@ -64,12 +65,14 @@ pub struct Struct {
 }
 
 impl std::ops::Deref for Struct {
+
 	type Target = ContainerMeasure;
 
 	fn deref(&self) -> &ContainerMeasure { &self.Measure }
 }
 
 impl Struct {
+
 	/// Projects the aggregate onto the canonical Container measurement algebra.
 	pub fn As_Container(&self) -> ContainerMeasure { self.Measure.clone() }
 
@@ -88,18 +91,31 @@ impl Struct {
 	pub fn Count_Bodies<'a, I:IntoIterator<Item=&'a super::Descriptor::Struct>>(Rows:I) -> Self {
 		let mut Out = Self {
 			Measure:ContainerMeasure::default(),
+
 			Total:0,
+
 			ByKind:BTreeMap::new(),
+
 			ByPattern:BTreeMap::new(),
+
 			ByFamily:BTreeMap::new(),
+
 			ByOwner:BTreeMap::new(),
+
 			ByState:BTreeMap::new(),
+
 			ByImplementation:BTreeMap::new(),
+
 			ByVerification:BTreeMap::new(),
+
 			ByCapability:BTreeMap::new(),
+
 			ByFeature:BTreeMap::new(),
+
 			Missing_Or_Stub:0,
+
 			Enabled_Weight:0,
+
 			Disabled_Weight:0,
 		};
 
@@ -155,6 +171,7 @@ impl Struct {
 			Out.Enabled_Weight += Weight;
 
 			let Unit_Score = u64::from(Row.State.Score())
+
 				* u64::from(Row.Implementation.Score())
 				* u64::from(Row.Verification.Score())
 				/ 10_000;
@@ -164,6 +181,7 @@ impl Struct {
 
 		if Out.Enabled_Weight > 0 {
 			let Score = (Score_Sum as f64) / (Out.Enabled_Weight as f64);
+
 			Out.Measure.Support_Score = ContainerScore::New(Score, ContainerWeight::New(Out.Enabled_Weight));
 		}
 
@@ -176,14 +194,20 @@ impl Struct {
 	pub fn Summary(&self) -> String {
 		format!(
 			"notice-surface rows={} weight={} support={:.2} disabled={} missing_or_stub={}",
+
 			self.Total,
+
 			self.Measure.Weight.Value(),
+
 			self.Measure.Support_Score.Value(),
+
 			self.Measure.Disabled.Value(),
+
 			self.Missing_Or_Stub
 		)
 	}
 }
 
 use std::collections::BTreeMap;
+
 use crate::Notice::{ContainerCount, ContainerRatio, ContainerScore, ContainerWeight};

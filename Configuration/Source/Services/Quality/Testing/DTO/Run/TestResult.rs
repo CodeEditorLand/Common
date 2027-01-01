@@ -7,6 +7,7 @@
 /// `rename_all = "camelCase"`.
 #[derive(Serialize, Deserialize, Debug, Clone, PartialEq, Eq)]
 pub struct RunTestResult {
+
 	/// Unique identifier for this test within its controller.
 	pub TestIdentifier:String,
 
@@ -27,4 +28,5 @@ pub struct RunTestResult {
 }
 
 use serde::{Deserialize, Serialize};
+
 use serde_json::Value;

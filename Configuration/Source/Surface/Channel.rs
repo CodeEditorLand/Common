@@ -31,11 +31,17 @@
 //!   task-180/task-194 core owner.
 
 pub use crate::Notice::{
+
 	Channel,
+
 	ChannelID,
+
 	ChannelKey,
+
 	ChannelNotice,
+
 	ChannelSubject,
+
 	NoticeChannel,
 };
 
@@ -100,124 +106,173 @@ Carrier::Define_Closed_Module!(ChannelTable, Default = Descriptor, Descriptor, D
 
 /// Default surface kind for one core Notice channel kind.
 pub fn Surface_Kind(Kind:ChannelKindEnum) -> crate::Surface::Kind::Enum {
+
 	use crate::Surface::Kind::Enum as KindEnum;
 
 	match Kind {
 		ChannelKindEnum::WindIpc | ChannelKindEnum::SkyEvent | ChannelKindEnum::Route | ChannelKindEnum::Endpoint | ChannelKindEnum::Topic | ChannelKindEnum::Channel => KindEnum::HostBoundaryIPC,
+
 		ChannelKindEnum::MainThreadProtocol | ChannelKindEnum::ExtHostRpc | ChannelKindEnum::Event | ChannelKindEnum::Signal | ChannelKindEnum::Notification | ChannelKindEnum::RequestResponse => KindEnum::MainThreadProtocol,
+
 		ChannelKindEnum::WebviewMessage | ChannelKindEnum::Stream => KindEnum::WorkbenchService,
+
 		ChannelKindEnum::ExternalProtocol => KindEnum::ExternalProtocol,
+
 		ChannelKindEnum::Command => KindEnum::Contribution,
+
 		ChannelKindEnum::Local | ChannelKindEnum::InProcess | ChannelKindEnum::Callback => KindEnum::UserInterfaceLocalOnly,
 	}
 }
 
 /// Default surface pattern for one core Notice channel kind.
 pub fn Pattern(Kind:ChannelKindEnum) -> crate::Surface::Pattern::Enum {
+
 	use crate::Surface::Pattern::Enum as PatternEnum;
 
 	match Kind {
 		ChannelKindEnum::WindIpc | ChannelKindEnum::ExtHostRpc | ChannelKindEnum::MainThreadProtocol | ChannelKindEnum::Endpoint | ChannelKindEnum::RequestResponse | ChannelKindEnum::Channel => PatternEnum::RequestResponse,
+
 		ChannelKindEnum::SkyEvent | ChannelKindEnum::Event | ChannelKindEnum::Signal | ChannelKindEnum::Topic => PatternEnum::Event,
+
 		ChannelKindEnum::WebviewMessage => PatternEnum::WebviewMessage,
+
 		ChannelKindEnum::ExternalProtocol => PatternEnum::ExternalProtocol,
+
 		ChannelKindEnum::Command | ChannelKindEnum::Route => PatternEnum::Command,
+
 		ChannelKindEnum::Stream => PatternEnum::Stream,
+
 		ChannelKindEnum::Local | ChannelKindEnum::InProcess => PatternEnum::LocalOnly,
+
 		ChannelKindEnum::Callback => PatternEnum::Callback,
+
 		ChannelKindEnum::Notification => PatternEnum::Notification,
 	}
 }
 
 /// Default owning plane label for one core Notice channel kind.
 pub fn Authority(Kind:ChannelKindEnum) -> &'static str {
+
 	match Kind {
 		ChannelKindEnum::WindIpc | ChannelKindEnum::SkyEvent | ChannelKindEnum::WebviewMessage | ChannelKindEnum::Route | ChannelKindEnum::Endpoint | ChannelKindEnum::Topic | ChannelKindEnum::Channel => "Mountain",
+
 		ChannelKindEnum::MainThreadProtocol | ChannelKindEnum::ExtHostRpc | ChannelKindEnum::Event | ChannelKindEnum::Command | ChannelKindEnum::Signal | ChannelKindEnum::Notification | ChannelKindEnum::InProcess | ChannelKindEnum::Callback | ChannelKindEnum::RequestResponse => "StockRenderer",
+
 		ChannelKindEnum::ExternalProtocol => "External",
+
 		ChannelKindEnum::Stream => "Node",
+
 		ChannelKindEnum::Local => "StockRenderer",
 	}
 }
 
 /// Default direction for one core Notice channel kind.
 pub fn Direction(Kind:ChannelKindEnum) -> ChannelDirection::Enum {
+
 	use ChannelDirection::Enum as DirectionEnum;
 
 	match Kind {
 		ChannelKindEnum::Event | ChannelKindEnum::SkyEvent | ChannelKindEnum::Signal | ChannelKindEnum::Notification => DirectionEnum::HostToClient,
+
 		ChannelKindEnum::InProcess | ChannelKindEnum::Callback | ChannelKindEnum::Local => DirectionEnum::Local,
+
 		ChannelKindEnum::Stream | ChannelKindEnum::WebviewMessage | ChannelKindEnum::ExternalProtocol | ChannelKindEnum::Topic => DirectionEnum::Bidirectional,
+
 		_ => DirectionEnum::ClientToHost,
 	}
 }
 
 /// Default scope for one core Notice channel kind.
 pub fn Scope(Kind:ChannelKindEnum) -> ChannelScope::Enum {
+
 	use ChannelScope::Enum as ScopeEnum;
 
 	match Kind {
 		ChannelKindEnum::WindIpc | ChannelKindEnum::SkyEvent | ChannelKindEnum::Route | ChannelKindEnum::Endpoint | ChannelKindEnum::Topic | ChannelKindEnum::Command | ChannelKindEnum::Channel => ScopeEnum::Window,
+
 		ChannelKindEnum::InProcess | ChannelKindEnum::Signal | ChannelKindEnum::Local => ScopeEnum::Stateless,
+
 		ChannelKindEnum::ExternalProtocol => ScopeEnum::Process,
+
 		_ => ScopeEnum::Session,
 	}
 }
 
 /// Default retention for one core Notice channel kind.
 pub fn Retention(Kind:ChannelKindEnum) -> ChannelRetention::Enum {
+
 	use ChannelRetention::Enum as RetentionEnum;
 
 	match Kind {
 		ChannelKindEnum::Stream | ChannelKindEnum::Topic => RetentionEnum::Session,
+
 		ChannelKindEnum::Command | ChannelKindEnum::Event => RetentionEnum::Durable,
+
 		ChannelKindEnum::InProcess | ChannelKindEnum::Signal | ChannelKindEnum::Callback | ChannelKindEnum::Local => RetentionEnum::Ephemeral,
+
 		_ => RetentionEnum::Session,
 	}
 }
 
 /// Default backpressure policy for one core Notice channel kind.
 pub fn Backpressure(Kind:ChannelKindEnum) -> ChannelBackpressure::Enum {
+
 	use ChannelBackpressure::Enum as BackpressureEnum;
 
 	match Kind {
 		ChannelKindEnum::Stream | ChannelKindEnum::Topic => BackpressureEnum::Latest,
+
 		ChannelKindEnum::Event | ChannelKindEnum::SkyEvent | ChannelKindEnum::Signal => BackpressureEnum::Drop,
+
 		ChannelKindEnum::Command | ChannelKindEnum::WindIpc | ChannelKindEnum::ExternalProtocol => BackpressureEnum::Reject,
+
 		_ => BackpressureEnum::Buffer,
 	}
 }
 
 /// Default acknowledgement policy for one core Notice channel kind.
 pub fn Ack(Kind:ChannelKindEnum) -> ChannelAck::Enum {
+
 	use ChannelAck::Enum as AckEnum;
 
 	match Kind {
 		ChannelKindEnum::WindIpc | ChannelKindEnum::ExternalProtocol | ChannelKindEnum::MainThreadProtocol | ChannelKindEnum::ExtHostRpc | ChannelKindEnum::Endpoint | ChannelKindEnum::RequestResponse => AckEnum::Reply,
+
 		ChannelKindEnum::Command => AckEnum::Receipt,
+
 		ChannelKindEnum::Stream | ChannelKindEnum::Topic => AckEnum::Idempotent,
+
 		ChannelKindEnum::Event | ChannelKindEnum::SkyEvent | ChannelKindEnum::Signal | ChannelKindEnum::Notification | ChannelKindEnum::InProcess | ChannelKindEnum::Callback | ChannelKindEnum::Local => AckEnum::None,
+
 		ChannelKindEnum::WebviewMessage | ChannelKindEnum::Route | ChannelKindEnum::Channel => AckEnum::Ack,
 	}
 }
 
 /// Default dispatch mode for one core Notice channel kind.
 pub fn Dispatch(Kind:ChannelKindEnum) -> ChannelDispatch::Enum {
+
 	use ChannelDispatch::Enum as DispatchEnum;
 
 	match Kind {
 		ChannelKindEnum::SkyEvent | ChannelKindEnum::Event | ChannelKindEnum::Signal | ChannelKindEnum::Topic => DispatchEnum::PubSub,
+
 		ChannelKindEnum::Notification => DispatchEnum::Broadcast,
+
 		ChannelKindEnum::Stream => DispatchEnum::Queue,
+
 		ChannelKindEnum::Command | ChannelKindEnum::Route | ChannelKindEnum::Endpoint | ChannelKindEnum::Channel => DispatchEnum::Router,
+
 		ChannelKindEnum::InProcess | ChannelKindEnum::Callback | ChannelKindEnum::Local => DispatchEnum::Direct,
+
 		_ => DispatchEnum::Router,
 	}
 }
 
 /// Classifies a canonical descriptor row into a core Notice channel kind.
 pub fn Classify(Row:&crate::Surface::Descriptor::Struct) -> ChannelKindEnum {
+
 	use crate::Surface::Kind::Enum as Kind;
+
 	use crate::Surface::Pattern::Enum as PatternEnum;
 
 	if Row.Family == "SkyEvent" || Row.Shape == "SkyEvent" {
@@ -227,7 +282,9 @@ pub fn Classify(Row:&crate::Surface::Descriptor::Struct) -> ChannelKindEnum {
 	if Row.Family == "Channel" || Row.Shape == "Channel" {
 		return match Row.Kind {
 			Kind::MainThreadProtocol => ChannelKindEnum::MainThreadProtocol,
+
 			Kind::ExternalProtocol => ChannelKindEnum::ExternalProtocol,
+
 			_ => ChannelKindEnum::WindIpc,
 		};
 	}
@@ -235,7 +292,9 @@ pub fn Classify(Row:&crate::Surface::Descriptor::Struct) -> ChannelKindEnum {
 	if Row.Family == "MainThreadProtocol" || Row.Kind == Kind::MainThreadProtocol {
 		return match Row.Pattern {
 			PatternEnum::Event => ChannelKindEnum::Event,
+
 			PatternEnum::Stream => ChannelKindEnum::Stream,
+
 			_ => ChannelKindEnum::MainThreadProtocol,
 		};
 	}
@@ -258,23 +317,34 @@ pub fn Classify(Row:&crate::Surface::Descriptor::Struct) -> ChannelKindEnum {
 
 	match Row.Pattern {
 		PatternEnum::WebviewMessage => ChannelKindEnum::WebviewMessage,
+
 		PatternEnum::Stream => ChannelKindEnum::Stream,
+
 		PatternEnum::Event => ChannelKindEnum::Event,
+
 		PatternEnum::Command => ChannelKindEnum::Command,
+
 		PatternEnum::Notification => ChannelKindEnum::Notification,
+
 		PatternEnum::Callback => ChannelKindEnum::Callback,
+
 		PatternEnum::ExternalProtocol => ChannelKindEnum::ExternalProtocol,
+
 		PatternEnum::LocalOnly | PatternEnum::Derivation => ChannelKindEnum::InProcess,
+
 		PatternEnum::RequestResponse => match Row.Kind {
 			Kind::ExtensionAPI => ChannelKindEnum::ExtHostRpc,
+
 			_ => ChannelKindEnum::Endpoint,
 		},
+
 		PatternEnum::ProviderRegistration | PatternEnum::ObjectHandle | PatternEnum::StateSnapshot | PatternEnum::Effect => ChannelKindEnum::Route,
 	}
 }
 
 /// Derives one core Notice Channel from a canonical SurfaceDescriptor row.
 pub fn From_Descriptor_Row(Row:&crate::Surface::Descriptor::Struct) -> Channel {
+
 	let Kind = Classify(Row);
 
 	let Owner = match Row.Owner.trim().is_empty() {
@@ -299,39 +369,64 @@ pub fn From_Descriptor_Row(Row:&crate::Surface::Descriptor::Struct) -> Channel {
 
 	Channel {
 		ChannelKind:Kind,
+
 		ChannelID:Row.ID.clone(),
+
 		Route:format!("{}/{}", Row.Shape, Row.Member),
+
 		Table:ChannelTable::Enum::Descriptor.As_Str().to_string(),
+
 		Dispatch:Dispatch(Kind).As_Str().to_string(),
+
 		Policy:ChannelPolicy::Enum::Owned.As_Str().to_string(),
+
 		Filter:ChannelFilter::Enum::None.As_Str().to_string(),
+
 		Subscriber:Subscriber_Of(&Owner).As_Str().to_string(),
+
 		Direction:Direction_Label.As_Str().to_string(),
+
 		Scope:Scope_Label.As_Str().to_string(),
+
 		Correlation:Row.Provenance.clone(),
+
 		Sequence:0,
+
 		Retention:Retention(Kind).As_Str().to_string(),
+
 		Backpressure:Backpressure(Kind).As_Str().to_string(),
+
 		Ack:Ack(Kind).As_Str().to_string(),
+
 		Reply:Row.ReplyPolicy.clone(),
+
 		Wire:Row.Codec.clone(),
+
 		Codec:Codec_Label.As_Str().to_string(),
+
 		Event:Row.Event.clone(),
+
 		Message:Row.TypeSignature.clone(),
+
 		Priority:String::new(),
+
 		Ordering:String::new(),
+
 		Compression:String::new(),
+
 		Transport_Hint:String::new(),
 	}
 }
 
 /// Projects a canonical descriptor row set into core Notice Channel rows.
 pub fn Rows_From_Descriptors(Rows:&[crate::Surface::Descriptor::Struct]) -> Vec<Channel> {
+
 	Rows.iter().map(From_Descriptor_Row).collect()
 }
 
 /// Validates one Notice Channel row against the closed families.
 pub fn Validate(Channel:&Channel) -> Result<(), String> {
+
 	if Channel.ChannelID.trim().is_empty() {
 		return Err(String::from("channel: ChannelID must not be empty"));
 	}
@@ -393,18 +488,30 @@ pub fn Validate(Channel:&Channel) -> Result<(), String> {
 
 /// Proves every closed Channel family and core ChannelKind round-trips.
 pub fn Families() -> Result<(), String> {
+
 	for (Name, Count, Unique) in [
 		("ChannelKind", ChannelKindEnum::ALL.len(), Unique_Count(ChannelKindEnum::ALL.iter().map(|Each| Each.As_Str()).collect())),
+
 		("ChannelDirection", ChannelDirection::Enum::ALL.len(), Unique_Count(ChannelDirection::Enum::ALL.iter().map(|Each| Each.As_Str()).collect())),
+
 		("ChannelScope", ChannelScope::Enum::ALL.len(), Unique_Count(ChannelScope::Enum::ALL.iter().map(|Each| Each.As_Str()).collect())),
+
 		("ChannelRetention", ChannelRetention::Enum::ALL.len(), Unique_Count(ChannelRetention::Enum::ALL.iter().map(|Each| Each.As_Str()).collect())),
+
 		("ChannelBackpressure", ChannelBackpressure::Enum::ALL.len(), Unique_Count(ChannelBackpressure::Enum::ALL.iter().map(|Each| Each.As_Str()).collect())),
+
 		("ChannelAck", ChannelAck::Enum::ALL.len(), Unique_Count(ChannelAck::Enum::ALL.iter().map(|Each| Each.As_Str()).collect())),
+
 		("ChannelDispatch", ChannelDispatch::Enum::ALL.len(), Unique_Count(ChannelDispatch::Enum::ALL.iter().map(|Each| Each.As_Str()).collect())),
+
 		("ChannelPolicy", ChannelPolicy::Enum::ALL.len(), Unique_Count(ChannelPolicy::Enum::ALL.iter().map(|Each| Each.As_Str()).collect())),
+
 		("ChannelFilter", ChannelFilter::Enum::ALL.len(), Unique_Count(ChannelFilter::Enum::ALL.iter().map(|Each| Each.As_Str()).collect())),
+
 		("ChannelSubscriber", ChannelSubscriber::Enum::ALL.len(), Unique_Count(ChannelSubscriber::Enum::ALL.iter().map(|Each| Each.As_Str()).collect())),
+
 		("ChannelCodec", ChannelCodec::Enum::ALL.len(), Unique_Count(ChannelCodec::Enum::ALL.iter().map(|Each| Each.As_Str()).collect())),
+
 		("ChannelTable", ChannelTable::Enum::ALL.len(), Unique_Count(ChannelTable::Enum::ALL.iter().map(|Each| Each.As_Str()).collect())),
 	] {
 		if Count != Unique {
@@ -430,6 +537,7 @@ pub fn Families() -> Result<(), String> {
 }
 
 fn Unique_Count(Labels:Vec<&'static str>) -> usize {
+
 	let mut Seen:Vec<&'static str> = Vec::new();
 
 	for Label in Labels {
@@ -442,6 +550,7 @@ fn Unique_Count(Labels:Vec<&'static str>) -> usize {
 }
 
 fn Codec_Of(Codec:&str) -> ChannelCodec::Enum {
+
 	if Codec.contains("CrossLanguage") {
 		ChannelCodec::Enum::CrossLanguage
 	} else if Codec.contains("Boundary") {
@@ -456,13 +565,20 @@ fn Codec_Of(Codec:&str) -> ChannelCodec::Enum {
 }
 
 fn Subscriber_Of(Owner:&str) -> ChannelSubscriber::Enum {
+
 	match Owner {
 		"StockRenderer" => ChannelSubscriber::Enum::Renderer,
+
 		"Mountain" => ChannelSubscriber::Enum::Mountain,
+
 		"Node" => ChannelSubscriber::Enum::Node,
+
 		"External" => ChannelSubscriber::Enum::External,
+
 		"Maintain" => ChannelSubscriber::Enum::Maintain,
+
 		"Rest" => ChannelSubscriber::Enum::Rest,
+
 		_ => ChannelSubscriber::Enum::Renderer,
 	}
 }

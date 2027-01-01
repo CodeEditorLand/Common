@@ -4,6 +4,7 @@
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct ToolMCPHTTPServerDefinition {
+
 	/// The server's display label.
 	pub Label:String,
 
@@ -19,4 +20,5 @@ pub struct ToolMCPHTTPServerDefinition {
 }
 
 use serde::{Deserialize, Serialize};
+
 use serde_json::Value;

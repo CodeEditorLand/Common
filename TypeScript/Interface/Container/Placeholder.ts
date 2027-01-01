@@ -37,54 +37,89 @@ export type PlaceholderState =
 /** Closed PlaceholderState labels in stable order. */
 export const PlaceholderState: {
 	readonly Reserved: "Reserved";
+
 	readonly Planned: "Planned";
+
 	readonly Missing: "Missing";
+
 	readonly Stub: "Stub";
+
 	readonly Unresolved: "Unresolved";
+
 	readonly Deferred: "Deferred";
+
 	readonly FallbackOnly: "FallbackOnly";
+
 	readonly Resolved: "Resolved";
+
 	readonly All: readonly PlaceholderState[];
 } = {
-	Reserved: "Reserved",
-	Planned: "Planned",
-	Missing: "Missing",
-	Stub: "Stub",
-	Unresolved: "Unresolved",
-	Deferred: "Deferred",
-	FallbackOnly: "FallbackOnly",
-	Resolved: "Resolved",
 	All: [
 		"Reserved",
+
 		"Planned",
+
 		"Missing",
+
 		"Stub",
+
 		"Unresolved",
+
 		"Deferred",
+
 		"FallbackOnly",
+
 		"Resolved",
 	],
+
+	Deferred: "Deferred",
+
+	FallbackOnly: "FallbackOnly",
+
+	Missing: "Missing",
+
+	Planned: "Planned",
+
+	Reserved: "Reserved",
+
+	Resolved: "Resolved",
+
+	Stub: "Stub",
+
+	Unresolved: "Unresolved",
 };
 
 /** Typed Placeholder row fields. */
 export interface PlaceholderFields {
 	readonly Slot: string;
+
 	readonly Expected: string;
+
 	readonly ExpectedContainer: string;
+
 	readonly State: PlaceholderState;
+
 	readonly Resolution: string;
+
 	readonly Fallback: string;
+
 	readonly Required: boolean;
+
 	readonly Cardinality: string;
+
 	readonly Constraints: readonly string[];
+
 	readonly Origin: string;
+
 	readonly Provenance: string;
 }
 
 /** Kind of one Placeholder row. */
 export interface PlaceholderKind extends Kind {
 	readonly Body: PlaceholderFields;
+
 	readonly Name: "Placeholder";
+
 	readonly Facets: NoFacets;
 }
 
@@ -94,12 +129,15 @@ export type Placeholder<
 	ExpectedNotice extends Kind = Kind,
 > = Container<PlaceholderKind> & {
 	readonly ExpectedContainerKind?: ExpectedContainer;
+
 	readonly ExpectedNoticeKind?: ExpectedNotice;
 };
 
 /** Unresolved placeholder states counted as Missing/Stub by gates. */
 export const UnresolvedPlaceholderStates: readonly PlaceholderState[] = [
 	"Missing",
+
 	"Stub",
+
 	"Unresolved",
 ];

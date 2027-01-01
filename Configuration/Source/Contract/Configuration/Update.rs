@@ -56,6 +56,7 @@ pub fn Fn(
 
 	ScopeToLanguage:Option<bool>,
 ) -> Action::EffectActionRow<Arc<dyn Provider::ConfigurationProvider>, Common::ErrorCommon, ()> {
+
 	Action::EffectActionRow::New(Arc::new(move |Capability:Arc<dyn Provider::ConfigurationProvider>| {
 		let KeyClone = Key.clone();
 
@@ -140,4 +141,5 @@ use super::{
 	DTO::{Overrides, Target},
 	Provider,
 };
+
 use crate::{Effect::Action, Error::Common};

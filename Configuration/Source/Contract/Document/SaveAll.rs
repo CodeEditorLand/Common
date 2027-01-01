@@ -29,6 +29,7 @@
 pub fn Fn(
 	IncludeUntitled:bool,
 ) -> Action::EffectActionRow<Arc<dyn Provider::DocumentProviderTrait>, Common::ErrorCommon, Vec<bool>> {
+
 	Action::EffectActionRow::New(Arc::new(move |Capability:Arc<dyn Provider::DocumentProviderTrait>| {
 		Box::pin(
 			async move { Capability.SaveAllDocuments(IncludeUntitled).await },
@@ -39,4 +40,5 @@ pub fn Fn(
 use std::sync::Arc;
 
 use super::Provider;
+
 use crate::{Effect::Action, Error::Common};

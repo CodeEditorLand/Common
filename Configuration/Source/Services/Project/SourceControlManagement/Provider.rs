@@ -40,6 +40,7 @@
 /// Source Control Management providers contributed by extensions.
 #[async_trait]
 pub trait SourceControlManagementProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
+
 	/// Creates a new Source Control provider in the host.
 	///
 	/// # Parameters
@@ -262,7 +263,9 @@ pub trait SourceControlManagementProviderTrait: Environment::RuntimeEnvironment 
 }
 
 use async_trait::async_trait;
+
 use serde_json::Value;
 
 use super::DTO;
+
 use crate::{Environment, Error::Common};

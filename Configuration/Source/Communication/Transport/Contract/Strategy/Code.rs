@@ -22,6 +22,7 @@
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[repr(u16)]
 pub enum StrategyCodeEnum {
+
 	/// Connection to endpoint failed or was lost.
 	ConnectionFailed = 100,
 

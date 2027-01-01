@@ -2,6 +2,7 @@
 
 /// Detects the host environment for `Type::Default::TypeDefault`.
 impl TypeDefault {
+
 	/// Detects the current environment information.
 	pub fn DetectEnvironment() -> Info::EnvironmentInfo {
 		let CurrentPlatform = Platform::EnvironmentPlatformEnum::Current();
@@ -39,4 +40,5 @@ use crate::Transport::{
 	Environment::{BrowserCapabilities, Info, Platform},
 	Type::{Detector, Detector::TypeDetector as _, TransportMessageEnum},
 };
+
 use super::TypeDefault;

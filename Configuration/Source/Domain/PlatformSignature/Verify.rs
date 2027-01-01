@@ -37,6 +37,7 @@
 /// not verify, or a detached `.sig` beside the package fails Ed25519
 /// verification.
 pub fn Fn(Path:&Path, Kind:Kind) -> Result<(), String> {
+
 	let Detached = Detached_Path(Path);
 
 	#[cfg(target_os = "windows")]
@@ -208,7 +209,9 @@ fn Verify_MacOS(Path:&Path, Kind:Kind) -> Result<(), String> {
 					"--verbose=2",
 					Path_Text.as_str(),
 				],
+
 				Path,
+
 				"macOS Gatekeeper assessment",
 			)?;
 		},
@@ -216,21 +219,31 @@ fn Verify_MacOS(Path:&Path, Kind:Kind) -> Result<(), String> {
 		Kind::MacOSPackage => {
 			Run_Tool(
 				"pkgutil",
+
 				&["--check-signature", Path_Text.as_str()],
+
 				Path,
+
 				"macOS installer package signature",
 			)?;
 
 			Run_Tool(
 				"spctl",
+
 				&[
 					"--assess",
+
 					"--type",
+
 					"install",
+
 					"--verbose=2",
+
 					Path_Text.as_str(),
 				],
+
 				Path,
+
 				"macOS Gatekeeper assessment",
 			)?;
 		},
@@ -238,6 +251,7 @@ fn Verify_MacOS(Path:&Path, Kind:Kind) -> Result<(), String> {
 		_ => {
 			return Err(format!(
 				"update: {} is not a macOS package",
+
 				Path.display()
 			));
 		},
@@ -254,12 +268,15 @@ fn Verify_Linux(
 
 	Detached:&Path,
 ) -> Result<(), String> {
+
 	if !matches!(
 		Kind,
+
 		Kind::LinuxDeb | Kind::LinuxRpm | Kind::LinuxAppImage
 	) {
 		return Err(format!(
 			"update: {} is not a Linux package",
+
 			Path.display()
 		));
 	}
@@ -271,8 +288,11 @@ fn Verify_Linux(
 	if PathBuf::from(&Asc).is_file() {
 		Run_Tool(
 			"gpg",
+
 			&["--batch", "--verify", Asc.as_str(), Path_Text.as_str()],
+
 			Path,
+
 			"Linux GPG signature",
 		)?;
 
@@ -283,8 +303,11 @@ fn Verify_Linux(
 	} else {
 		Err(format!(
 			"update: {} has no platform signature: expected {} or {}",
+
 			Path.display(),
+
 			Asc,
+
 			Detached.display()
 		))
 	}
@@ -315,6 +338,7 @@ mod Test {
 	fn missing_linux_signature_sidecar_is_refused() {
 		let Directory = std::env::temp_dir().join(format!(
 			"land-platform-signature-{}",
+
 			std::process::id()
 		));
 
@@ -325,6 +349,7 @@ mod Test {
 		if std::fs::write(&Package, b"package").is_ok() {
 			assert!(
 				super::Fn(&Package, super::Kind::LinuxDeb).is_err(),
+
 				"a Linux package without .asc or .sig must be refused"
 			);
 		}

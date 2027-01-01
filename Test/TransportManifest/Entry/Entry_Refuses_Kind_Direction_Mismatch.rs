@@ -3,6 +3,7 @@
 /// Kind, direction and channel binding must agree.
 #[test]
 fn Fn() {
+
 	let mut Row = BaseEntry();
 
 	Row.Body.Direction = Direction::HostToClient;

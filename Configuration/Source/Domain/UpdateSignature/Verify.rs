@@ -25,10 +25,12 @@
 /// signature is not valid base64, the file is unreadable, or the signature
 /// does not verify.
 pub fn Fn(Path:&Path, Signature:&str) -> Result<(), String> {
+
 	// The Ed25519 public key is deployment configuration, not source: a
 	// signed package with no configured key must fail closed instead of
 	// being accepted unverified.
 	let EncodedKey = match Hosted::Environment::Typed::ReadLandUpdatePublicKey()
+
 	{
 		Some(Key) if !Key.trim().is_empty() => Key,
 

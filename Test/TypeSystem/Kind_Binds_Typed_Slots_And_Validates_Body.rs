@@ -22,6 +22,7 @@ use crate::Support::{Probe, ProbeBody, ProbeKind};
 
 #[test]
 fn Fn() {
+
 	let Valid = Probe("alpha");
 
 	assert!(Valid.Validate().is_ok());
@@ -30,11 +31,13 @@ fn Fn() {
 
 	let Invalid = Common::Notice::Row::<ProbeKind>::From_Body(
 		String::from("Probe:empty"),
+
 		ProbeBody::default(),
 	);
 
 	assert_eq!(
 		Invalid.Validate(),
+
 		Err(String::from("Probe body requires Name"))
 	);
 
@@ -46,14 +49,21 @@ fn Fn() {
 
 	Row.Measure = ContainerMeasure {
 		Unit: ContainerUnit::One(),
+
 		Count: ContainerCount::New(3),
+
 		Weight: ContainerWeight::New(9),
+
 		Coverage: ContainerRatio::Coverage(
 			ContainerCount::New(3),
+
 			ContainerCount::New(3),
 		),
+
 		Fulfillment: ContainerRatio::default(),
+
 		Support_Score: ContainerScore::New(0.75, ContainerWeight::New(9)),
+
 		Disabled: ContainerCount::New(1),
 	};
 

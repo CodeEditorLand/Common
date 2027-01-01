@@ -30,8 +30,11 @@ export interface RelationSubject<
 	R extends RelationMarker = RelationMarker,
 > extends Kind {
 	readonly Body: LinkFields;
+
 	readonly Name: "Relation";
+
 	readonly Facets: NoFacets;
+
 	readonly Relation: R;
 }
 

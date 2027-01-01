@@ -5,7 +5,6 @@
  */
 
 import type NotFoundError from "../Type/NotFoundError.js";
-
 import MakeError from "./MakeError.js";
 
 /** Returns a `NotFound` tagged error carrying `id` when known. */

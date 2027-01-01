@@ -17,6 +17,7 @@
 #[derive(Serialize, Deserialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
 pub struct DTOHoverResult {
+
 	/// The contents of the hover, which can be one or more markdown strings.
 	pub Contents:Vec<MarkdownString::DTOMarkdownString>,
 

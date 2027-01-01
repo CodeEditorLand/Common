@@ -4,6 +4,7 @@
 /// value.
 #[test]
 fn Fn() {
+
 	let mut Metrics = StrategyMetricsRow::New();
 
 	Metrics.SetCircuitBreakerState(Breaker::StrategyBreaker::Open);
@@ -14,4 +15,5 @@ fn Fn() {
 }
 
 use crate::Transport::Strategy::Breaker;
+
 use super::super::StrategyMetricsRow;

@@ -44,11 +44,9 @@
  *   array holes, non-finite numbers and cycles are rejected, not coerced.
  */
 
-import { ErrorCode } from "./ErrorTaxonomy/Constants.js";
-
-import { CreateContainer } from "./Container.js";
-
 import type { Container, Kind, NoFacets } from "../Interface/Container.js";
+import { CreateContainer } from "./Container.js";
+import { ErrorCode } from "./ErrorTaxonomy/Constants.js";
 
 export type JSONValue =
 	| null
@@ -82,7 +80,9 @@ export interface BoundaryLimitBody {
 /** Kind schema of one strict JSON boundary limit Container row. */
 export interface BoundaryLimitKind extends Kind {
 	readonly Body: BoundaryLimitBody;
+
 	readonly Name: "BoundaryLimit";
+
 	readonly Facets: NoFacets;
 }
 
@@ -138,29 +138,37 @@ export const ResolveBoundaryLimit = (
 			Limit?.ForbiddenKeys === undefined
 				? Defaults.ForbiddenKeys
 				: Limit.ForbiddenKeys,
+
 		MaxArrayLength: NormalizeCount(
 			Limit?.MaxArrayLength,
 
 			Defaults.MaxArrayLength,
 		),
+
 		MaxBytes: NormalizeCount(Limit?.MaxBytes, Defaults.MaxBytes),
+
 		MaxDepth: NormalizeCount(Limit?.MaxDepth, Defaults.MaxDepth, 1024),
+
 		MaxNodes: NormalizeCount(Limit?.MaxNodes, Defaults.MaxNodes),
+
 		MaxObjectKeys: NormalizeCount(
 			Limit?.MaxObjectKeys,
 
 			Defaults.MaxObjectKeys,
 		),
+
 		MaxStringLength: NormalizeCount(
 			Limit?.MaxStringLength,
 
 			Defaults.MaxStringLength,
 		),
+
 		UnknownFields: NormalizePolicy(Limit?.UnknownFields),
 	};
 
 	return CreateContainer<BoundaryLimitKind>(
 		`BoundaryLimit:${Body.MaxBytes}:${Body.MaxDepth}:${Body.MaxNodes}`,
+
 		Body,
 	);
 };
@@ -192,7 +200,9 @@ export interface BoundaryDiagnosticBody {
 /** Kind schema of one boundary diagnostic Container row. */
 export interface BoundaryDiagnosticKind extends Kind {
 	readonly Body: BoundaryDiagnosticBody;
+
 	readonly Name: "BoundaryDiagnostic";
+
 	readonly Facets: NoFacets;
 }
 
@@ -209,6 +219,7 @@ const CreateBoundaryDiagnostic = (
 ): BoundaryDiagnostic =>
 	CreateContainer<BoundaryDiagnosticKind>(
 		`BoundaryDiagnostic:${Code}:${Path}`,
+
 		{ Code, Message, Path },
 	);
 
@@ -224,7 +235,9 @@ export interface BoundaryErrorBody {
 /** Kind schema of one boundary error Container row. */
 export interface BoundaryErrorKind extends Kind {
 	readonly Body: BoundaryErrorBody;
+
 	readonly Name: "BoundaryError";
+
 	readonly Facets: NoFacets;
 }
 
@@ -255,6 +268,7 @@ export class BoundaryError extends Error {
 
 		this.Row = CreateContainer<BoundaryErrorKind>(
 			`BoundaryError:${Code}:${Path}`,
+
 			{ Code, Message: this.Message, Path },
 		);
 	}
@@ -600,7 +614,9 @@ export const DecodeBoundaryJSON = (
 
 			Diagnostic: CreateBoundaryDiagnostic(
 				"InvalidType",
+
 				"$",
+
 				"expected JSON text as a string",
 			),
 		};
@@ -614,7 +630,9 @@ export const DecodeBoundaryJSON = (
 
 			Diagnostic: CreateBoundaryDiagnostic(
 				"SizeExceeded",
+
 				"$",
+
 				`JSON text is ${Bytes} bytes, exceeds limit ${Limit.Body.MaxBytes}`,
 			),
 		};
@@ -630,7 +648,9 @@ export const DecodeBoundaryJSON = (
 
 			Diagnostic: CreateBoundaryDiagnostic(
 				"MalformedJSON",
+
 				"$",
+
 				"payload is not valid JSON",
 			),
 		};
@@ -664,7 +684,9 @@ export const DecodeBoundaryJSON = (
 
 			Diagnostic: CreateBoundaryDiagnostic(
 				"InvalidType",
+
 				"$",
+
 				"unexpected JSON inspection failure",
 			),
 		};

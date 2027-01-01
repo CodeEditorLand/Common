@@ -19,6 +19,7 @@
 #[derive(Serialize, Deserialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
 pub struct DTOMarkdownString {
+
 	/// The markdown string content.
 	pub Value:String,
 

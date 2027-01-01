@@ -11,6 +11,7 @@
 
 /// Generator trait for correlation IDs.
 pub trait CorrelationGenerator {
+
 	/// Generates a new unique correlation ID.
 	fn Generate() -> super::TimeCorrelationType;
 }

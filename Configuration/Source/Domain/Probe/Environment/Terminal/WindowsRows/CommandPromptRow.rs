@@ -3,6 +3,7 @@
 /// Command Prompt profile row.
 pub const Const:super::super::super::WindowsShape::WindowsShell::WindowsShapeWindowsShell =
 	super::super::super::WindowsShape::WindowsShell::WindowsShapeWindowsShell {
+
 		Name:super::super::super::WindowsNames::CommandPrompt::Const,
 
 		Root:super::super::super::WindowsShape::WindowsRoot::WindowsShapeWindowsRoot::SystemRoot,

@@ -6,6 +6,7 @@ use super::DTOMarkerData;
 /// both the canonical and legacy spellings deserialise.
 #[test]
 fn ModelVersionIDFieldUsesCamelCaseWireName() {
+
 	let Marker = DTOMarkerData {
 		Severity:8,
 

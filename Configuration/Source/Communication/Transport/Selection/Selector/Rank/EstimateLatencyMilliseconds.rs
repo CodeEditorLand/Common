@@ -1,6 +1,7 @@
 //! # Transport::Selector::Rank::EstimateLatencyMilliseconds: estimates typical latency for a transport type in milliseconds
 
 impl super::super::SelectionSelectorRow {
+
 	/// Estimates typical latency for a transport type in milliseconds.
 	pub(super) fn EstimateLatencyMilliseconds(
 		&self,

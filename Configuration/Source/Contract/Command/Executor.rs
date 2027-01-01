@@ -24,6 +24,7 @@
 /// the command palette and programmatic execution.
 #[async_trait]
 pub trait CommandExecutor: Environment::RuntimeEnvironment + Send + Sync {
+
 	/// Executes a command with the given identifier and arguments.
 	///
 	/// `Argument` is a `serde_json::Value` holding the command's arguments.
@@ -82,6 +83,7 @@ pub trait CommandExecutor: Environment::RuntimeEnvironment + Send + Sync {
 }
 
 use async_trait::async_trait;
+
 use serde_json::Value;
 
 use crate::{Environment, Error::Common};

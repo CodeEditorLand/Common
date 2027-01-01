@@ -17,6 +17,7 @@
 /// visual style (e.g., icon, color).
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum DTOSeverityEnum {
+
 	/// An informational message.
 	Info,
 

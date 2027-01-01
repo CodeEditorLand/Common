@@ -4,6 +4,7 @@
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct SessionDebugSessionCustomEvent {
+
 	/// The session that emitted the event.
 	#[serde(rename = "sessionId", alias = "sessionID")]
 	pub SessionID:String,
@@ -16,4 +17,5 @@ pub struct SessionDebugSessionCustomEvent {
 }
 
 use serde::{Deserialize, Serialize};
+
 use serde_json::Value;

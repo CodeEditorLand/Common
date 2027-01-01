@@ -24,6 +24,7 @@
 /// isolates the logic of applying such edits.
 #[async_trait]
 pub trait WorkspaceEditApplier: Environment::RuntimeEnvironment + Send + Sync {
+
 	/// Applies the given workspace edit to the workspace.
 	///
 	/// # Parameters

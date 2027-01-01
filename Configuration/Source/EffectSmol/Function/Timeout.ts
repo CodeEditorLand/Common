@@ -10,11 +10,8 @@ import {
 	type Clock,
 	type Timer,
 } from "../../../../TypeScript/Function/Clock.js";
-
 import type Async from "../Type/Async.js";
-
 import type AsyncErr from "../Type/AsyncErr.js";
-
 import Fail from "./Fail.js";
 
 /**

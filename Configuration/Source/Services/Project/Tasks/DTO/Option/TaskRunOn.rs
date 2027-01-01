@@ -4,6 +4,7 @@
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[repr(u8)]
 pub enum OptionTaskRunOn {
+
 	/// Use the default run location.
 	Default = 0,
 
@@ -12,4 +13,5 @@ pub enum OptionTaskRunOn {
 }
 
 use serde::{Deserialize, Serialize};
+
 use serde_json::Value;

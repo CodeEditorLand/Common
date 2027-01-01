@@ -26,9 +26,13 @@ pub fn Fn(
 	OptionsDTO:Value,
 ) -> Action::EffectActionRow<
 	Arc<dyn Registry::ContractRegistryTrait>,
+
 	Common::ErrorCommon,
+
 	Option<Vec<TextEdit::DTOTextEdit>>,
+
 > {
+
 	Action::EffectActionRow::New(Arc::new(move |Registry:Arc<dyn Registry::ContractRegistryTrait>| {
 		let DocumentURIClone = DocumentURI.clone();
 
@@ -40,8 +44,11 @@ pub fn Fn(
 			Registry
 				.ProvideOnTypeFormattingEdits(
 					DocumentURIClone,
+
 					PositionDTO,
+
 					CharacterClone,
+
 					OptionsDTOClone,
 				)
 				.await
@@ -52,6 +59,7 @@ pub fn Fn(
 use std::sync::Arc;
 
 use serde_json::Value;
+
 use url::Url;
 
 use crate::{

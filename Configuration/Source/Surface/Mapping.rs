@@ -26,6 +26,7 @@
 Carrier::Define_Closed_Module!(Owner, StockRenderer, Mountain, Node, Sky, Wind, Cocoon, External, Maintain, Rest, Hosted, None);
 
 impl Owner::Enum {
+
 	/// Whether a descriptor owner label names this closed family or a shared
 			/// owner identity (for example Hosted::Registration::Broker).
 			pub fn Is_Known(Text:&str) -> bool {
@@ -54,13 +55,16 @@ Carrier::Define_Closed_Module!(ReplyPolicy, AwaitRenderer, Reply, NoReply, Refus
 Carrier::Define_Closed_Module!(EffectPolicy, None, EffectClaims, EffectLedger, Disabled);
 
 impl EffectPolicy::Enum {
+
 	/// Whether a descriptor effect-policy label names this family or an
 			/// upstream side-effect label from Store::Derived::MainThreadProtocol.
 			pub fn Is_Known(Text:&str) -> bool {
 				let Trimmed = Text.trim();
 
 				Trimmed.is_empty()
+
 					|| Self::From_Str(Trimmed).is_some()
+
 					|| matches!(Trimmed, "StockOnly" | "MountainOnly" | "NonOverlapping")
 			}
 }
@@ -70,13 +74,16 @@ impl EffectPolicy::Enum {
 Carrier::Define_Closed_Module!(Guard, Labels = ["OwnerGate", "RendererCanReply", "Tier", "SwallowPolicy", "Hosted::Registration::Broker", "Hosted::Object::Registry", "None"], OwnerGate, RendererCanReply, Tier, SwallowPolicy, RegistrationBroker, ObjectRegistry, None);
 
 impl Guard::Enum {
+
 	/// Whether a descriptor guard label names this family (including
 			/// OwnerGate:<Host> parameterized owner gates).
 			pub fn Is_Known(Text:&str) -> bool {
 				let Trimmed = Text.trim();
 
 				Trimmed.is_empty()
+
 					|| Self::From_Str(Trimmed).is_some()
+
 					|| Trimmed.starts_with("OwnerGate:")
 			}
 }
@@ -94,13 +101,16 @@ Carrier::Define_Closed_Module!(Direction, ClientToHost, HostToClient, Bidirectio
 Carrier::Define_Closed_Module!(Tier, Mountain, Node, Stock, All);
 
 impl Tier::Enum {
+
 	/// Whether a descriptor tier label names this family (including a
 			/// resolved default tier label).
 			pub fn Is_Known(Text:&str) -> bool {
 				let Trimmed = Text.trim();
 
 				Trimmed.is_empty()
+
 					|| Self::From_Str(Trimmed).is_some()
+
 					|| Trimmed.starts_with("Tier")
 			}
 }
@@ -109,6 +119,7 @@ impl Tier::Enum {
 /// One pattern specialization row of Surface<P> / Bridge<P>.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct SurfaceRow {
+
 	/// Pattern this row specializes.
 	pub Pattern:crate::Surface::Pattern::Enum,
 
@@ -151,205 +162,375 @@ pub mod Surface {
 	/// Every pattern specialization row in stable pattern order.
 	pub fn Rows() -> Vec<super::SurfaceRow> {
 		use crate::Notice::NodeKind::Enum as Node;
+
 		use crate::Notice::RelationKind::Enum as Relation;
+
 		use crate::Surface::Kind::Enum as Kind;
+
 		use crate::Surface::Pattern::Enum as Pattern;
 
 		vec![
 			super::SurfaceRow {
 				Pattern:Pattern::RequestResponse,
+
 				SurfaceKind:Kind::MainThreadProtocol,
+
 				NodeKind:Node::Operation,
+
 				RelationKind:Relation::Routes,
+
 				Has_Transport:true,
+
 				Codec:"Hosted::Boundary",
+
 				ReplyPolicy:"AwaitRenderer",
+
 				SessionScope:"Session",
+
 				Direction:"ClientToHost",
+
 				Guard:"OwnerGate",
+
 				Alias:"RpcSurface",
+
 				Associated:&["Request", "Response", "Arguments", "Result"],
 			},
+
 			super::SurfaceRow {
 				Pattern:Pattern::Notification,
+
 				SurfaceKind:Kind::MainThreadProtocol,
+
 				NodeKind:Node::Operation,
+
 				RelationKind:Relation::Routes,
+
 				Has_Transport:true,
+
 				Codec:"Hosted::Boundary",
+
 				ReplyPolicy:"NoReply",
+
 				SessionScope:"Session",
+
 				Direction:"ClientToHost",
+
 				Guard:"OwnerGate",
+
 				Alias:"NotificationSurface",
+
 				Associated:&["Request", "Arguments"],
 			},
+
 			super::SurfaceRow {
 				Pattern:Pattern::Event,
+
 				SurfaceKind:Kind::MainThreadProtocol,
+
 				NodeKind:Node::Operation,
+
 				RelationKind:Relation::Routes,
+
 				Has_Transport:true,
+
 				Codec:"Hosted::Boundary",
+
 				ReplyPolicy:"NoReply",
+
 				SessionScope:"Session",
+
 				Direction:"HostToClient",
+
 				Guard:"OwnerGate",
+
 				Alias:"EventSurface",
+
 				Associated:&["Event"],
 			},
+
 			super::SurfaceRow {
 				Pattern:Pattern::Stream,
+
 				SurfaceKind:Kind::HostBoundaryIPC,
+
 				NodeKind:Node::Operation,
+
 				RelationKind:Relation::Encodes,
+
 				Has_Transport:true,
+
 				Codec:"Hosted::Boundary",
+
 				ReplyPolicy:"Reply",
+
 				SessionScope:"Session",
+
 				Direction:"Bidirectional",
+
 				Guard:"OwnerGate",
+
 				Alias:"StreamSurface",
+
 				Associated:&["StreamItem", "Handle"],
 			},
+
 			super::SurfaceRow {
 				Pattern:Pattern::ProviderRegistration,
+
 				SurfaceKind:Kind::Provider,
+
 				NodeKind:Node::Operation,
+
 				RelationKind:Relation::Implements,
+
 				Has_Transport:true,
+
 				Codec:"Hosted::Boundary",
+
 				ReplyPolicy:"NoReply",
+
 				SessionScope:"Session",
+
 				Direction:"ClientToHost",
+
 				Guard:"Hosted::Registration::Broker",
+
 				Alias:"ProviderSurface",
+
 				Associated:&["Request", "Response", "Handle"],
 			},
+
 			super::SurfaceRow {
 				Pattern:Pattern::ObjectHandle,
+
 				SurfaceKind:Kind::ObjectHandle,
+
 				NodeKind:Node::State,
+
 				RelationKind:Relation::Owns,
+
 				Has_Transport:true,
+
 				Codec:"Hosted::Boundary",
+
 				ReplyPolicy:"NoReply",
+
 				SessionScope:"Session",
+
 				Direction:"ClientToHost",
+
 				Guard:"Hosted::Object::Registry",
+
 				Alias:"HandleSurface",
+
 				Associated:&["Handle", "Key"],
 			},
+
 			super::SurfaceRow {
 				Pattern:Pattern::StateSnapshot,
+
 				SurfaceKind:Kind::State,
+
 				NodeKind:Node::State,
+
 				RelationKind:Relation::Profiles,
+
 				Has_Transport:true,
+
 				Codec:"Hosted::Boundary",
+
 				ReplyPolicy:"Reply",
+
 				SessionScope:"Window",
+
 				Direction:"Bidirectional",
+
 				Guard:"OwnerGate",
+
 				Alias:"StateSurface",
+
 				Associated:&["Key", "Value"],
 			},
+
 			super::SurfaceRow {
 				Pattern:Pattern::Effect,
+
 				SurfaceKind:Kind::Effect,
+
 				NodeKind:Node::Effect,
+
 				RelationKind:Relation::Measures,
+
 				Has_Transport:true,
+
 				Codec:"Hosted::Boundary",
+
 				ReplyPolicy:"NoReply",
+
 				SessionScope:"Session",
+
 				Direction:"ClientToHost",
+
 				Guard:"OwnerGate",
+
 				Alias:"EffectSurface",
+
 				Associated:&["Request", "Result"],
 			},
+
 			super::SurfaceRow {
 				Pattern:Pattern::Callback,
+
 				SurfaceKind:Kind::Provider,
+
 				NodeKind:Node::Operation,
+
 				RelationKind:Relation::Implements,
+
 				Has_Transport:true,
+
 				Codec:"Hosted::Boundary",
+
 				ReplyPolicy:"NoReply",
+
 				SessionScope:"Session",
+
 				Direction:"Bidirectional",
+
 				Guard:"OwnerGate",
+
 				Alias:"CallbackSurface",
+
 				Associated:&["Event", "Handle"],
 			},
+
 			super::SurfaceRow {
 				Pattern:Pattern::Command,
+
 				SurfaceKind:Kind::Contribution,
+
 				NodeKind:Node::Operation,
+
 				RelationKind:Relation::Routes,
+
 				Has_Transport:true,
+
 				Codec:"Hosted::Boundary",
+
 				ReplyPolicy:"Reply",
+
 				SessionScope:"Window",
+
 				Direction:"ClientToHost",
+
 				Guard:"OwnerGate",
+
 				Alias:"CommandSurface",
+
 				Associated:&["Request", "Response", "Arguments"],
 			},
+
 			super::SurfaceRow {
 				Pattern:Pattern::WebviewMessage,
+
 				SurfaceKind:Kind::WorkbenchService,
+
 				NodeKind:Node::Operation,
+
 				RelationKind:Relation::Encodes,
+
 				Has_Transport:true,
+
 				Codec:"Hosted::Boundary",
+
 				ReplyPolicy:"NoReply",
+
 				SessionScope:"Window",
+
 				Direction:"Bidirectional",
+
 				Guard:"OwnerGate",
+
 				Alias:"WebviewSurface",
+
 				Associated:&["Request", "Event", "Handle"],
 			},
+
 			super::SurfaceRow {
 				Pattern:Pattern::ExternalProtocol,
+
 				SurfaceKind:Kind::ExternalProtocol,
+
 				NodeKind:Node::Operation,
+
 				RelationKind:Relation::Encodes,
+
 				Has_Transport:true,
+
 				Codec:"Contract::CrossLanguage",
+
 				ReplyPolicy:"Reply",
+
 				SessionScope:"Session",
+
 				Direction:"Bidirectional",
+
 				Guard:"OwnerGate",
+
 				Alias:"ExternalProtocolSurface",
+
 				Associated:&["Request", "Response", "Event", "StreamItem"],
 			},
+
 			super::SurfaceRow {
 				Pattern:Pattern::Derivation,
+
 				SurfaceKind:Kind::BuildDerivation,
+
 				NodeKind:Node::Derivation,
+
 				RelationKind:Relation::Derives,
+
 				Has_Transport:false,
+
 				Codec:"None",
+
 				ReplyPolicy:"None",
+
 				SessionScope:"Stateless",
+
 				Direction:"Local",
+
 				Guard:"OwnerGate",
+
 				Alias:"DerivationSurface",
+
 				Associated:&["Key", "Value"],
 			},
+
 			super::SurfaceRow {
 				Pattern:Pattern::LocalOnly,
+
 				SurfaceKind:Kind::UserInterfaceLocalOnly,
+
 				NodeKind:Node::Operation,
+
 				RelationKind:Relation::Contains,
+
 				Has_Transport:false,
+
 				Codec:"None",
+
 				ReplyPolicy:"None",
+
 				SessionScope:"Stateless",
+
 				Direction:"Local",
+
 				Guard:"None",
+
 				Alias:"LocalSurface",
+
 				Associated:&["Request", "Response", "Event"],
 			},
 		]
@@ -391,6 +572,7 @@ pub mod Surface {
 
 /// Validates the closed descriptor labels of one row.
 pub fn Validate_Descriptor_Labels(Row:&crate::Surface::Descriptor::Struct) -> Result<(), String> {
+
 	if crate::Surface::Pattern::Enum::From_Str(Row.Pattern.As_Str()) != Some(Row.Pattern) {
 		return Err(format!("surface-descriptor {}: pattern label is not closed", Row.ID));
 	}
@@ -398,6 +580,7 @@ pub fn Validate_Descriptor_Labels(Row:&crate::Surface::Descriptor::Struct) -> Re
 	if Direction::Enum::From_Str(&Row.Direction).is_none() {
 		return Err(format!(
 			"surface-descriptor {}: direction {} is not in the closed Direction family",
+
 			Row.ID, Row.Direction
 		));
 	}
@@ -405,6 +588,7 @@ pub fn Validate_Descriptor_Labels(Row:&crate::Surface::Descriptor::Struct) -> Re
 	if SessionScope::Enum::From_Str(&Row.SessionScope).is_none() {
 		return Err(format!(
 			"surface-descriptor {}: session scope {} is not in the closed SessionScope family",
+
 			Row.ID, Row.SessionScope
 		));
 	}
@@ -412,6 +596,7 @@ pub fn Validate_Descriptor_Labels(Row:&crate::Surface::Descriptor::Struct) -> Re
 	if ReplyPolicy::Enum::From_Str(&Row.ReplyPolicy).is_none() {
 		return Err(format!(
 			"surface-descriptor {}: reply policy {} is not in the closed ReplyPolicy family",
+
 			Row.ID, Row.ReplyPolicy
 		));
 	}
@@ -419,6 +604,7 @@ pub fn Validate_Descriptor_Labels(Row:&crate::Surface::Descriptor::Struct) -> Re
 	if !EffectPolicy::Enum::Is_Known(&Row.EffectPolicy) {
 		return Err(format!(
 			"surface-descriptor {}: effect policy {} is not in the closed EffectPolicy family",
+
 			Row.ID, Row.EffectPolicy
 		));
 	}
@@ -426,6 +612,7 @@ pub fn Validate_Descriptor_Labels(Row:&crate::Surface::Descriptor::Struct) -> Re
 	if !Guard::Enum::Is_Known(&Row.Guard) {
 		return Err(format!(
 			"surface-descriptor {}: guard {} is not in the closed Guard family",
+
 			Row.ID, Row.Guard
 		));
 	}
@@ -433,6 +620,7 @@ pub fn Validate_Descriptor_Labels(Row:&crate::Surface::Descriptor::Struct) -> Re
 	if !Owner::Enum::Is_Known(&Row.Owner) {
 		return Err(format!(
 			"surface-descriptor {}: owner {} is not a known owning plane",
+
 			Row.ID, Row.Owner
 		));
 	}
@@ -440,6 +628,7 @@ pub fn Validate_Descriptor_Labels(Row:&crate::Surface::Descriptor::Struct) -> Re
 	if !Tier::Enum::Is_Known(&Row.Tier) {
 		return Err(format!(
 			"surface-descriptor {}: tier {} is not in the closed Tier family",
+
 			Row.ID, Row.Tier
 		));
 	}

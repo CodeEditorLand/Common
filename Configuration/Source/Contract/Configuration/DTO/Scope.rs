@@ -139,10 +139,15 @@ pub mod Mapping {
 		fn RoundTripForSharedMembers() {
 			for Value in [
 				DTOScopeEnum::Application,
+
 				DTOScopeEnum::Machine,
+
 				DTOScopeEnum::Window,
+
 				DTOScopeEnum::Resource,
+
 				DTOScopeEnum::LanguageDefined,
+
 				DTOScopeEnum::MachineOverridable,
 			] {
 				assert_eq!(FromInternal(ToInternal(Value)), Some(Value));
@@ -150,6 +155,7 @@ pub mod Mapping {
 		}
 
 		use super::{FromInternal, Internal, ToInternal};
+
 		use crate::Configuration::DTO::Scope::DTOScopeEnum;
 	}
 
@@ -165,6 +171,7 @@ pub mod Mapping {
 /// does not declare `APPLICATION_MACHINE`; `Mapping` owns the translation.
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum DTOScopeEnum {
+
 	/// Application-specific configuration, which can only be configured in user
 	/// settings.
 	Application = 1,

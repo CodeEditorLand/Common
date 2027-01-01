@@ -17,11 +17,13 @@
 
 /// One canonical `Notice<StateKind>` Container row per availability state.
 pub fn Rows() -> Vec<crate::Notice::State> {
+
 	super::Availability::Availability::ALL.iter().map(|Each| Row(*Each)).collect()
 }
 
 /// Builds the canonical `Notice<StateKind>` row for one availability state.
 pub fn Row(Value:super::Availability::Availability) -> crate::Notice::State {
+
 	let ID = format!("FeatureAvailability:{}", Value.Key());
 
 	let Body = crate::Surface::Descriptor::Struct {
@@ -99,11 +101,13 @@ pub fn Row(Value:super::Availability::Availability) -> crate::Notice::State {
 
 /// One ContainerGraph over the availability rows and their fallback relations.
 pub fn Graph() -> crate::Notice::ContainerGraph {
+
 	let mut Graph = crate::Notice::ContainerGraph::New();
 
 	for Each in Rows() {
 		Graph.Containers.push(crate::Notice::ContainerRef::Resolved(
 			Each.NoticeID.clone(),
+
 			String::from("State"),
 		));
 	}
@@ -113,7 +117,9 @@ pub fn Graph() -> crate::Notice::ContainerGraph {
 			Graph.Links.push(
 				crate::Notice::Link::<crate::Notice::MapsTo>::New(
 					format!("FeatureAvailability:{}", Each.Key()),
+
 					String::from("FeatureAvailability:Degraded"),
+
 					String::from("Fallback"),
 				)
 				.Body,

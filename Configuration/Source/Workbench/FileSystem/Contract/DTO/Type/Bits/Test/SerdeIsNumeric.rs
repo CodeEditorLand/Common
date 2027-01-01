@@ -4,6 +4,7 @@
 /// mirrors is `Stat::DTOStat::FileType`, a raw `u8`.
 #[test]
 fn Fn() {
+
 	let Value = BitsRecordRow::New(Directory | SymbolicLink);
 
 	assert_eq!(serde_json::to_string(&Value).expect("serialise"), "66");

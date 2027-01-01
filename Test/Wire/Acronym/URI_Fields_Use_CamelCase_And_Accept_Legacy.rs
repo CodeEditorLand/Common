@@ -9,6 +9,7 @@
 
 #[test]
 fn Fn() {
+
 	use Common::{
 		Chat::DTO::Resource::ChatResource::ResourceChatResource as ChatResource,
 		LanguageFeature::DTO::{
@@ -23,7 +24,9 @@ fn Fn() {
 			},
 		},
 	};
+
 	use TestSupport::{RoundTrip, Wire};
+
 	use url::Url;
 
 	let Resource = ChatResource {
@@ -38,6 +41,7 @@ fn Fn() {
 
 	assert_eq!(
 		Wire::Key::Fn(&JSON, "uri"),
+
 		serde_json::json!("file:///resource.md")
 	);
 
@@ -49,6 +53,7 @@ fn Fn() {
 			"uRI": "file:///resource.md",
 			"when": "chat"
 		}),
+
 		&Resource,
 	);
 
@@ -62,11 +67,13 @@ fn Fn() {
 
 	assert_eq!(
 		Wire::Key::Fn(&JSON, "oldUri"),
+
 		serde_json::json!("file:///a.ts")
 	);
 
 	assert_eq!(
 		Wire::Key::Fn(&JSON, "newUri"),
+
 		serde_json::json!("file:///b.ts")
 	);
 
@@ -79,6 +86,7 @@ fn Fn() {
 			"newURI": "file:///b.ts",
 			"oldURI": "file:///a.ts"
 		}),
+
 		&Pair,
 	);
 
@@ -94,6 +102,7 @@ fn Fn() {
 
 	assert_eq!(
 		Wire::Key::Fn(&JSON, "uri"),
+
 		serde_json::json!("file:///workspace")
 	);
 
@@ -105,6 +114,7 @@ fn Fn() {
 			"name": "workspace",
 			"uRI": "file:///workspace"
 		}),
+
 		&Folder,
 	);
 
@@ -118,6 +128,7 @@ fn Fn() {
 
 	assert_eq!(
 		Wire::Key::Fn(&JSON, "uri"),
+
 		serde_json::json!("file:///workspace")
 	);
 
@@ -128,6 +139,7 @@ fn Fn() {
 			"name": "workspace",
 			"uRI": "file:///workspace"
 		}),
+
 		&FolderRef,
 	);
 
@@ -149,6 +161,7 @@ fn Fn() {
 
 	assert_eq!(
 		Wire::Key::Fn(&JSON, "uri"),
+
 		serde_json::json!("file:///doc.ts")
 	);
 
@@ -164,6 +177,7 @@ fn Fn() {
 			},
 			"uRI": "file:///doc.ts"
 		}),
+
 		&Place,
 	);
 }

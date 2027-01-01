@@ -1,6 +1,7 @@
 //! # Transport::CircuitBreaker::Configuration::ImplDefault: default thresholds
 
 impl Default for super::CircuitBreakerConfigurationRow {
+
 	fn default() -> Self {
 		Self {
 			FailureThreshold:5,

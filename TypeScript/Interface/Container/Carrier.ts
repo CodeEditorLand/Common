@@ -50,20 +50,30 @@ export type UniverseSort = "Universe";
 /** Typed body of the Universe root algebra. */
 export interface UniverseFields {
 	readonly CarrierFamily: readonly Sort[];
+
 	readonly Graph: ContainerGraph;
+
 	readonly Schema: Container<Kind>;
+
 	readonly Mechanisms: readonly Entity[];
+
 	readonly Connectors: readonly Entity[];
+
 	readonly Projections: readonly Entity[];
+
 	readonly Boundaries: readonly Entity[];
+
 	readonly Store: Container<Kind>;
+
 	readonly Members: readonly Entity[];
 }
 
 /** Kind of the Universe root algebra. */
 export interface UniverseKind extends Kind {
 	readonly Body: UniverseFields;
+
 	readonly Name: "Universe";
+
 	readonly Facets: NoFacets;
 }
 
@@ -73,14 +83,23 @@ export type Universe = Container<UniverseKind>;
 /** Carrier family indexed by Sort. */
 export interface CarrierMap {
 	readonly Schema: Container<Kind>;
+
 	readonly Value: Atom;
+
 	readonly Entity: Entity;
+
 	readonly Ref: ContainerRef;
+
 	readonly Graph: ContainerGraph;
+
 	readonly Quantity: ContainerQuantity;
+
 	readonly Operation: unknown;
+
 	readonly Effect: unknown;
+
 	readonly Process: unknown;
+
 	readonly Universe: Universe;
 }
 

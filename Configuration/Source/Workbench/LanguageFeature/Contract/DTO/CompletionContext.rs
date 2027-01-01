@@ -21,6 +21,7 @@
 #[derive(Serialize, Deserialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
 pub struct DTOCompletionContext {
+
 	/// The kind of trigger that initiated the completion request.
 	pub TriggerKind:TriggerKind::CompletionContextTriggerKind,
 

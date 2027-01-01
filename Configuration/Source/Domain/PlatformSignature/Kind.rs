@@ -12,6 +12,7 @@
 /// The package kind whose platform signature is verified.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum PlatformSignatureKindEnum {
+
 	/// A Windows `.exe` or `.msi` installer with an Authenticode signature.
 	WindowsInstaller,
 

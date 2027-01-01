@@ -3,6 +3,7 @@
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
 pub struct LinkLinkPresentationChanges {
+
 	/// The insertion count.
 	pub Insertions:u32,
 
@@ -11,7 +12,9 @@ pub struct LinkLinkPresentationChanges {
 }
 
 use serde::{Deserialize, Serialize};
+
 use serde_json::Value;
+
 use url::Url;
 
 use crate::Utility::URLSerializationHelper;

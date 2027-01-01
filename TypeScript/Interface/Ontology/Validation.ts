@@ -19,5 +19,6 @@
 /** Typed validation outcome for ontology rows. */
 export interface OntologyValidation {
 	readonly Valid: boolean;
+
 	readonly Errors: readonly string[];
 }

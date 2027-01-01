@@ -33,6 +33,7 @@ pub fn Fn(
 	Options:Option<OpenDialog::DTOOpenDialog>,
 ) -> Action::EffectActionRow<Arc<dyn Provider::UserInterfaceProviderTrait>, Common::ErrorCommon, Option<Vec<PathBuf>>>
 {
+
 	Action::EffectActionRow::New(Arc::new(move |Provider:Arc<dyn Provider::UserInterfaceProviderTrait>| {
 		let OptionsClone = Options.clone();
 
@@ -43,4 +44,5 @@ pub fn Fn(
 use std::{path::PathBuf, sync::Arc};
 
 use super::{DTO::OpenDialog, Provider};
+
 use crate::{Effect::Action, Error::Common};

@@ -78,6 +78,7 @@ macro_rules! DefineChannels {
 				.iter()
 				.map(|Variant| {
 					let Wire = Variant.Wire();
+
 					let Channel = crate::Notice::Channel {
 						ChannelKind:crate::Notice::ChannelKind::Enum::WindIpc,
 						ChannelID:Wire.to_string(),
@@ -104,6 +105,7 @@ macro_rules! DefineChannels {
 						Compression:String::new(),
 						Transport_Hint:String::from("TauriIPC"),
 					};
+
 					Row(Wire.to_string(), Channel)
 				})
 				.collect()
@@ -113,63 +115,91 @@ macro_rules! DefineChannels {
 
 /// Builds one canonical channel notice row with its Channel slot populated.
 pub(crate) fn Row(ID:String, Channel:crate::Notice::Channel) -> crate::Notice::ChannelNotice {
+
 	crate::Notice::ChannelNotice::From_Parts(
 		ID,
+
 		Channel.clone(),
+
 		Default::default(),
+
 		String::new(),
+
 		Default::default(),
+
 		Default::default(),
+
 		Default::default(),
+
 		Default::default(),
+
 		Default::default(),
+
 		Default::default(),
+
 		Default::default(),
+
 		Default::default(),
+
 		Default::default(),
+
 		Default::default(),
+
 		Default::default(),
+
 		Channel,
+
 		Default::default(),
 	)
 }
 
 /// One ContainerGraph view over the authored IPC channel rows, Sky event rows, route links and route facets.
 pub fn Graph() -> crate::Notice::ContainerGraph {
+
 	let mut Graph = crate::Notice::ContainerGraph::New();
+
 	for Row in Rows() {
 		Graph.Containers.push(crate::Notice::ContainerRef::Resolved(Row.NoticeID.clone(), String::from("Channel")));
 	}
+
 	for Row in super::SkyEvent::Rows() {
 		Graph.Containers.push(crate::Notice::ContainerRef::Resolved(Row.NoticeID.clone(), String::from("SkyEvent")));
 	}
+
 	for Link in Route::Links() {
 		for Endpoint in [&Link.From, &Link.To] {
 			if !Graph.Containers.iter().any(|Each| Each.EntityID() == Some(Endpoint.as_str())) {
 				Graph.Containers.push(crate::Notice::ContainerRef::Resolved(Endpoint.clone(), String::from("Route")));
 			}
 		}
+
 		Graph.Links.push(Link);
 	}
+
 	for Facet in Route::Facets() {
 		Graph.Containers.push(crate::Notice::ContainerRef::Resolved(Facet.NoticeID.clone(), String::from("Facet")));
+
 		if !Graph.Containers.iter().any(|Each| Each.EntityID() == Some(Facet.Body.Subject.as_str())) {
 			Graph.Containers.push(crate::Notice::ContainerRef::Resolved(Facet.Body.Subject.clone(), String::from("Route")));
 		}
 	}
+
 	for Link in Route::Facet_Links() {
 		Graph.Links.push(Link.Body);
 	}
+
 	Graph
 }
 
 /// One canonical Ontology `TypeRegistry` view over the authored IPC channel and Sky event rows.
 pub fn Type_Registry() -> crate::Notice::TypeRegistry {
+
 	let Descriptors:Vec<crate::Notice::TypeDescriptor> = Rows()
 		.into_iter()
 		.chain(super::SkyEvent::Rows())
 		.map(|Row| crate::Notice::TypeDescriptor::New(Row.NoticeID.clone(), Row.Body.ChannelID.clone(), crate::Notice::TypeFamily::Enum::Process, crate::Notice::TypeCategory::Enum::Channel, crate::Notice::MetaType::Enum::Process))
 		.collect();
+
 	crate::Notice::TypeRegistry::From_Descriptors(Descriptors)
 }
 

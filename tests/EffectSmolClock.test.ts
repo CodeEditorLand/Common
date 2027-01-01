@@ -18,9 +18,7 @@
 import { describe, expect, it } from "vitest";
 
 import Sleep from "../Configuration/Source/EffectSmol/Function/Sleep.js";
-
 import Timeout from "../Configuration/Source/EffectSmol/Function/Timeout.js";
-
 import { CreateManualClock } from "../TypeScript/Function/Clock.js";
 
 describe("EffectSmol timers on the injected clock", () => {

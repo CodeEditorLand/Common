@@ -20,6 +20,7 @@
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[repr(u8)]
 pub enum DTOProviderType {
+
 	/// Provider for completion items.
 	Completion = 0,
 
@@ -223,16 +224,19 @@ mod Test {
 	fn WireNamesPreserveTheTwoRenames() {
 		assert_eq!(
 			serde_json::to_string(&DTOProviderType::URIHandler).expect("serialise"),
+
 			"\"UriHandler\""
 		);
 
 		assert_eq!(
 			serde_json::to_string(&DTOProviderType::ExternalURIOpener).expect("serialise"),
+
 			"\"ExternalUriOpener\""
 		);
 
 		assert_eq!(
 			serde_json::to_string(&DTOProviderType::Hover).expect("serialise"),
+
 			"\"Hover\""
 		);
 	}

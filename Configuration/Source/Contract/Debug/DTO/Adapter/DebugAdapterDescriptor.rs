@@ -4,6 +4,7 @@
 #[derive(Serialize, Deserialize, Debug, Clone, PartialEq)]
 #[serde(tag = "kind", rename_all = "camelCase")]
 pub enum AdapterDebugAdapterDescriptor {
+
 	/// An executable adapter.
 	Executable(super::DebugAdapterExecutable::AdapterDebugAdapterExecutable),
 
@@ -15,4 +16,5 @@ pub enum AdapterDebugAdapterDescriptor {
 }
 
 use serde::{Deserialize, Serialize};
+
 use serde_json::Value;

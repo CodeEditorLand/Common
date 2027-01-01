@@ -4,6 +4,7 @@
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct ExecutionTaskExecution {
+
 	/// The execution identifier the host assigned.
 	#[serde(rename = "id", alias = "iD")]
 	pub ID:String,
@@ -23,4 +24,5 @@ pub struct ExecutionTaskExecution {
 }
 
 use serde::{Deserialize, Serialize};
+
 use serde_json::Value;

@@ -25,6 +25,7 @@
 #[derive(Serialize, Deserialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
 pub struct DTOInitialization {
+
 	/// The final, merged configuration values after applying all scopes in the
 	/// correct order of precedence. This is the "effective" configuration.
 	pub Effective:Value,
@@ -56,4 +57,5 @@ pub struct DTOInitialization {
 }
 
 use serde::{Deserialize, Serialize};
+
 use serde_json::Value;

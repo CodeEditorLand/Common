@@ -16,6 +16,7 @@
 #[derive(Serialize, Deserialize, Debug, Clone, Copy)]
 #[serde(rename_all = "camelCase")]
 pub struct DTORange {
+
 	/// The starting line number of the range (zero-based).
 	pub StartLineNumber:u32,
 

@@ -1,6 +1,7 @@
 //! # Transport::Manifest::Entry::Row::Entry::ValidateDirection: Kind and Direction must agree
 
 impl super::RowEntryRow {
+
 	/// `Kind` and `Direction` (and `ChannelID` for channel rows) must agree.
 	pub(super) fn ValidateDirection(&self) -> Result<(), String> {
 		match self.Kind {
@@ -8,6 +9,7 @@ impl super::RowEntryRow {
 				if self.Direction != Direction::ClientToHost {
 					return Err(format!(
 						"entry {}: {:?} must flow ClientToHost, got {:?}",
+
 						self.ID, self.Kind, self.Direction
 					));
 				}
@@ -17,6 +19,7 @@ impl super::RowEntryRow {
 				if self.Direction != Direction::HostToClient {
 					return Err(format!(
 						"entry {}: Event must flow HostToClient, got {:?}",
+
 						self.ID, self.Direction
 					));
 				}
@@ -25,6 +28,7 @@ impl super::RowEntryRow {
 			Kind::ChannelCall => {
 				if !matches!(
 					self.Direction,
+
 					Direction::ClientToHost | Direction::Bidirectional
 				) {
 					return Err(format!(
@@ -37,6 +41,7 @@ impl super::RowEntryRow {
 				if self.ChannelID.is_none() {
 					return Err(format!(
 						"entry {}: ChannelCall requires a ChannelID",
+
 						self.ID
 					));
 				}
@@ -45,6 +50,7 @@ impl super::RowEntryRow {
 			Kind::ChannelEvent => {
 				if !matches!(
 					self.Direction,
+
 					Direction::HostToClient | Direction::Bidirectional
 				) {
 					return Err(format!(
@@ -57,6 +63,7 @@ impl super::RowEntryRow {
 				if self.ChannelID.is_none() {
 					return Err(format!(
 						"entry {}: ChannelEvent requires a ChannelID",
+
 						self.ID
 					));
 				}

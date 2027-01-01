@@ -6,6 +6,7 @@
 /// declarations (`[dependencies.Water]`) and dotted keys
 /// (`Water.workspace = true`).
 pub fn Fn(Manifest:&str) -> Vec<String> {
+
 	let mut Out:Vec<String> = Vec::new();
 
 	let mut Section = String::new();
@@ -17,10 +18,13 @@ pub fn Fn(Manifest:&str) -> Vec<String> {
 			if let Some(Header) = Trimmed
 				.strip_prefix('[')
 				.and_then(|Item| Item.strip_suffix(']'))
+
 			{
 				if let Some((Parent, Name)) = Header.rsplit_once('.') {
 					if super::super::Rule::ForbiddenDeps::Const.contains(&Name)
+
 						&& super::Dependency_Parent::Fn(Parent)
+
 					{
 						Out.push(format!("{}:{}", Trimmed, Name));
 					}

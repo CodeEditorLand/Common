@@ -34,6 +34,7 @@ pub mod DTO;
 /// The file-decoration-provider contract for an environment component.
 #[async_trait]
 pub trait ContractDecoration: Environment::RuntimeEnvironment + Send + Sync {
+
 	/// Registers a file-decoration provider.
 	async fn RegisterFileDecorationProvider(
 		&self,
@@ -59,7 +60,9 @@ pub trait ContractDecoration: Environment::RuntimeEnvironment + Send + Sync {
 }
 
 use async_trait::async_trait;
+
 use serde_json::Value;
+
 use url::Url;
 
 use crate::{Environment, Error::Common};

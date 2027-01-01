@@ -21,6 +21,7 @@
 /// synchronize user data with a remote storage backend.
 #[async_trait]
 pub trait ProjectSynchronization: Environment::RuntimeEnvironment + Send + Sync {
+
 	/// Pushes the current local user data state to the remote sync service.
 	///
 	/// # Parameters
@@ -46,6 +47,7 @@ pub trait ProjectSynchronization: Environment::RuntimeEnvironment + Send + Sync 
 }
 
 use async_trait::async_trait;
+
 use serde_json::Value;
 
 use crate::{Environment, Error::Common};

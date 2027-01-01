@@ -3,6 +3,7 @@
 /// Validate the complete manifest: every entry and channel row, unique ids,
 /// and every entry `ChannelID` resolving to a channel row.
 pub fn Fn(Entries:&[Entry], Channels:&[Channel]) -> Result<(), String> {
+
 	super::Entries::Fn(Entries)?;
 
 	super::Channels::Fn(Channels)?;
@@ -15,6 +16,7 @@ pub fn Fn(Entries:&[Entry], Channels:&[Channel]) -> Result<(), String> {
 			if !Known.contains(ChannelID.AsStr()) {
 				return Err(format!(
 					"entry {}: ChannelID {} does not resolve to a Channel",
+
 					Entry.NoticeID, ChannelID
 				));
 			}

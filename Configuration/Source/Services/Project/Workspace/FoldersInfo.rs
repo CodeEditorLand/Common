@@ -23,9 +23,13 @@
 /// index.
 pub fn Fn() -> Action::EffectActionRow<
 	Arc<dyn Provider::WorkspaceProviderTrait>,
+
 	Common::ErrorCommon,
+
 	Vec<(Url, String, usize)>,
+
 > {
+
 	Action::EffectActionRow::New(Arc::new(move |Capability:Arc<dyn Provider::WorkspaceProviderTrait>| {
 		Box::pin(async move { Capability.GetWorkSpaceFoldersInfo().await })
 	}))
@@ -36,4 +40,5 @@ use std::sync::Arc;
 use url::Url;
 
 use super::Provider;
+
 use crate::{Effect::Action, Error::Common};

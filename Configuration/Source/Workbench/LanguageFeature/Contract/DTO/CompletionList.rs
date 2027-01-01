@@ -18,6 +18,7 @@
 #[derive(Serialize, Deserialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
 pub struct DTOCompletionList {
+
 	/// The completion items.
 	pub Suggestions:Vec<CompletionItem::DTOCompletionItem>,
 

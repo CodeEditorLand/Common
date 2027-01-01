@@ -36,13 +36,9 @@ import {
 	ValidateURISchemeAuthorityPath,
 	type URISchemeRow,
 } from "../Generated/URISchemeRegistry.js";
-
 import type { Container, Kind, NoFacets } from "../Interface/Container.js";
-
 import { CreateContainer } from "./Container.js";
-
 import NormalizeURIKey, { NormalizeURIComponents } from "./NormalizeURIKey.js";
-
 import { Origin } from "./Origin.js";
 
 /** Typed body of one URI resolved against the generated scheme registry Container row. */
@@ -67,7 +63,9 @@ export interface ResolvedURISchemeBody {
 /** Kind schema of one resolved URI scheme Container row. */
 export interface ResolvedURISchemeKind extends Kind {
 	readonly Body: ResolvedURISchemeBody;
+
 	readonly Name: "ResolvedURIScheme";
+
 	readonly Facets: NoFacets;
 }
 
@@ -104,6 +102,7 @@ export const ResolveURIScheme = (
 
 	return CreateContainer<ResolvedURISchemeKind>(
 		`ResolvedURIScheme:${Scheme}:${Key}`,
+
 		{
 			Authority,
 

@@ -1,6 +1,7 @@
 //! # Transport::Config::EffectiveRetryDelay: Struct method
 
 impl MessageConfiguration {
+
 	/// Gets the effective retry delay for a given attempt number, considering
 	/// jitter.
 	///
@@ -11,7 +12,9 @@ impl MessageConfiguration {
 	pub fn EffectiveRetryDelay(&self, Attempt:u32) -> Duration {
 		let mut Delay = Hosted::Backoff::Exponential::Fn(
 			Attempt,
+
 			self.RetryBaseDelay,
+
 			self.RetryMaximumDelay,
 		);
 
@@ -42,4 +45,5 @@ use std::time::Duration;
 use serde::{Deserialize, Serialize};
 
 use crate::Transport::Type;
+
 use super::super::MessageConfiguration;

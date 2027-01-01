@@ -73,6 +73,7 @@ pub const Reason_No_Renderer_Sink:&str = "NoRendererRelaySink";
 /// One typed route/preset reply policy row for a route with no renderer sink.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct NoSinkRow {
+
 	/// Route, `R24` variant, preset or alias name from `Common::Domain::Route`.
 	pub Route:&'static str,
 
@@ -105,16 +106,21 @@ pub fn Has_Renderer_Sink(
 
 	Transport:&str,
 ) -> bool {
+
 	Renderer_Shells.iter().any(|Each| *Each == Shell)
+
 		&& Renderer_Workbenches.iter().any(|Each| *Each == Workbench)
+
 		&& Renderer_Extension_Hosts
 			.iter()
 			.any(|Each| *Each == ExtensionHost)
+
 		&& Renderer_Transports.iter().any(|Each| *Each == Transport)
 }
 
 /// Every route/preset row with no renderer relay sink, in canonical order.
 pub fn NoSink_Routes() -> Vec<NoSinkRow> {
+
 	let mut Names:Vec<&'static str> = crate::Domain::Route::Routes::Rows()
 		.into_iter()
 		.map(|(Name, _)| Name)
@@ -135,8 +141,11 @@ pub fn NoSink_Routes() -> Vec<NoSinkRow> {
 
 		if Has_Renderer_Sink(
 			&Shape.Shell,
+
 			&Shape.Workbench,
+
 			&Shape.ExtensionHost,
+
 			&Shape.Transport,
 		) {
 			continue;
@@ -162,6 +171,7 @@ pub const Reason_Node_Builtin:&str = "NodeBuiltinModule";
 /// One typed Node runtime builtin module surface row.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct NodeBuiltinRow {
+
 	/// Node builtin module name (`Node/<Module>`).
 	pub Module:&'static str,
 
@@ -222,6 +232,7 @@ mod Test {
 
 			assert_eq!(
 				Row.ReplyPolicy,
+
 				super::super::Mapping::ReplyPolicy::Enum::RefuseNoRenderer
 			);
 
@@ -229,8 +240,11 @@ mod Test {
 
 			assert!(!super::Has_Renderer_Sink(
 				Row.Shell,
+
 				Row.Workbench,
+
 				Row.ExtensionHost,
+
 				Row.Transport
 			));
 		}

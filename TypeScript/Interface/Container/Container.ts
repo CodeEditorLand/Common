@@ -22,7 +22,13 @@
  */
 
 import type { Atom } from "./Atom.js";
-import type { EntityID, Kind, NoticeID, NoFacets, NoticeStatus } from "./Kind.js";
+import type {
+	EntityID,
+	Kind,
+	NoFacets,
+	NoticeID,
+	NoticeStatus,
+} from "./Kind.js";
 
 /** The one universal record/container row; all concrete rows are aliases of this. */
 export interface Container<
@@ -46,36 +52,52 @@ export interface Container<
 > {
 	/** Stable Container/Notice identity. */
 	readonly NoticeID: NoticeID;
+
 	/** Typed body row. */
 	readonly Body: Body;
+
 	/** Typed lifecycle status. */
 	readonly Status: Status;
+
 	/** Typed authority. */
 	readonly Authority: Authority;
+
 	/** Typed rule/policy slot. */
 	readonly Rule: Rule;
+
 	/** Typed origin/provenance slot. */
 	readonly Origin: Origin;
+
 	/** Typed measurement slot (Container is the unit of measurement). */
 	readonly Measure: Measure;
+
 	/** Typed context slot. */
 	readonly Context: Context;
+
 	/** Typed channel route/transport/delivery slot. */
 	readonly Channel: Channel;
+
 	/** Typed relation slot. */
 	readonly Link: Link;
+
 	/** Typed ability/capability slot. */
 	readonly Ability: Ability;
+
 	/** Typed view slot. */
 	readonly View: View;
+
 	/** Typed store slot. */
 	readonly Store: Store;
+
 	/** Typed layout slot. */
 	readonly Layout: Layout;
+
 	/** Typed wire/codec slot. */
 	readonly Wire: Wire;
+
 	/** Typed shape slot. */
 	readonly Shape: Shape;
+
 	/** Typed facet collection. */
 	readonly Facets: Facets;
 }
@@ -90,7 +112,9 @@ export type Row<Subject extends Kind = Kind> = Container<Subject>;
 export type ContainerRef =
 	| {
 			readonly Kind: "Resolved";
+
 			readonly EntityID: EntityID;
+
 			readonly TypeTag: string;
 	  }
 	| { readonly Kind: "Inline"; readonly Atom: Atom }
@@ -105,7 +129,9 @@ export interface ContainerFields {
 /** Kind of a nested Container row (Nest = Container<ContainerKind>). */
 export interface ContainerKind extends Kind {
 	readonly Body: ContainerFields;
+
 	readonly Name: "Container";
+
 	readonly Facets: NoFacets;
 }
 

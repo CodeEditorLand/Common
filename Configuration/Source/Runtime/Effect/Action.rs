@@ -41,15 +41,18 @@ pub mod Once;
 /// * `TError`: The error type that the effect's operation can return.
 /// * `TOutput`: The success output type of the effect's operation.
 pub struct EffectActionRow<TCapability, TError, TOutput> {
+
 	/// The wrapped asynchronous function. It is stored in an `Arc` to make the
 	/// struct itself cheap to clone.
 	pub Function: Arc<
 		dyn Fn(
 				TCapability,
 			)
+
 				-> Pin<Box<dyn Future<Output = Result<TOutput, TError>> + Send>>
 			+ Send
 			+ Sync,
+
 	>,
 }
 

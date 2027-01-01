@@ -4,6 +4,7 @@
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct SessionChatParticipant {
+
 	/// The participant's identifier.
 	#[serde(rename = "id", alias = "iD")]
 	pub ID:String,
@@ -19,4 +20,5 @@ pub struct SessionChatParticipant {
 }
 
 use serde::{Deserialize, Serialize};
+
 use serde_json::Value;

@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	assert!(!BitsRecordRow::New(128).IsAdmissible());
 
 	assert!(!BitsRecordRow::New(File | 128).IsAdmissible());

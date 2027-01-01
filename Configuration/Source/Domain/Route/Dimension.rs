@@ -35,6 +35,7 @@ Carrier::Define_Closed_Module!(Transport, ServerWS, TauriIPC, TauriChannel, Taur
 /// Validates that every authored route, preset and extra preset dimension is a
 /// member of the closed enum families.
 pub fn Validate() -> Result<(), String> {
+
 	let Check = |Label:&str, Value:&str, Known:bool| -> Result<(), String> {
 		match Known {
 			true => Ok(()),
@@ -47,22 +48,31 @@ pub fn Validate() -> Result<(), String> {
 
 	for Row in super::Routes::Const.iter() {
 		Check("Shell", Row.Shell, Shell::Enum::From_Str(Row.Shell).is_some())?;
+
 		Check("Workbench", Row.Workbench, Workbench::Enum::From_Str(Row.Workbench).is_some())?;
+
 		Check("ExtensionHost", Row.ExtensionHost, ExtensionHost::Enum::From_Str(Row.ExtensionHost).is_some())?;
+
 		Check("Transport", Row.Transport, Transport::Enum::From_Str(Row.Transport).is_some())?;
 	}
 
 	for Row in super::Routes::Extra_Presets.iter() {
 		Check("Shell", Row.Shell, Shell::Enum::From_Str(Row.Shell).is_some())?;
+
 		Check("Workbench", Row.Workbench, Workbench::Enum::From_Str(Row.Workbench).is_some())?;
+
 		Check("ExtensionHost", Row.ExtensionHost, ExtensionHost::Enum::From_Str(Row.ExtensionHost).is_some())?;
+
 		Check("Transport", Row.Transport, Transport::Enum::From_Str(Row.Transport).is_some())?;
 	}
 
 	for Preset in super::Presets::Const.iter() {
 		Check("Shell", Preset.1, Shell::Enum::From_Str(Preset.1).is_some())?;
+
 		Check("Workbench", Preset.2, Workbench::Enum::From_Str(Preset.2).is_some())?;
+
 		Check("ExtensionHost", Preset.3, ExtensionHost::Enum::From_Str(Preset.3).is_some())?;
+
 		Check("Transport", Preset.4, Transport::Enum::From_Str(Preset.4).is_some())?;
 	}
 

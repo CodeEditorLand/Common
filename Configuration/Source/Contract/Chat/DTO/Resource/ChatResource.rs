@@ -4,6 +4,7 @@
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct ResourceChatResource {
+
 	/// The URI of the resource file.
 	#[serde(rename = "uri", alias = "uRI")]
 	pub URI:String,
@@ -16,4 +17,5 @@ pub struct ResourceChatResource {
 }
 
 use serde::{Deserialize, Serialize};
+
 use serde_json::Value;

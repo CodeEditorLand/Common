@@ -51,6 +51,7 @@ pub use Language::{Language_Environment, NormalizeLanguage, ResolveLanguage};
 /// lookup, translation and bundle URI resolution.
 #[async_trait]
 pub trait WorkbenchLocalization: Environment::RuntimeEnvironment + Send + Sync {
+
 	/// Returns the bundle for `BundleID`, optionally for `Locale`.
 	async fn GetBundle(
 		&self,
@@ -121,7 +122,9 @@ pub trait WorkbenchLocalization: Environment::RuntimeEnvironment + Send + Sync {
 }
 
 use async_trait::async_trait;
+
 use serde_json::Value;
+
 use url::Url;
 
 use crate::{Environment, Error::Common};

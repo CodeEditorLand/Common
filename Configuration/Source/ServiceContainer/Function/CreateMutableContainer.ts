@@ -5,15 +5,10 @@
  */
 
 import type ServiceContainer from "../Interface/ServiceContainer.js";
-
 import { CreateServiceEntry } from "../Type/Entry.js";
-
 import type Entry from "../Type/Entry.js";
-
 import type ServiceFactory from "../Type/ServiceFactory.js";
-
 import type ServiceToken from "../Type/ServiceToken.js";
-
 import Resolve from "./Resolve.js";
 
 /**
@@ -41,6 +36,7 @@ export default (base: ServiceContainer): ServiceContainer => {
 
 			overrides.set(
 				token as ServiceToken<unknown>,
+
 				CreateServiceEntry({
 					deps: opts.deps ?? [],
 					factory: factory as ServiceFactory<unknown>,

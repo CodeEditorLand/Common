@@ -1,6 +1,7 @@
 //! # Transport::Request::WithTimeout: Struct method
 
 impl MessageRequestRow {
+
 	/// Sets the request timeout in milliseconds.
 	pub fn WithTimeout(mut self, TimeoutMilliseconds:u64) -> Self {
 		self.Metadata
@@ -13,4 +14,5 @@ impl MessageRequestRow {
 use serde::{Deserialize, Serialize};
 
 use crate::Transport::{Correlation, Timestamp, Type};
+
 use super::super::MessageRequestRow;

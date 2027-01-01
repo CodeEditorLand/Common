@@ -1,10 +1,12 @@
 //! # Transport::CircuitBreaker::New: creates a new circuit breaker with the given configuration
 
 impl super::ContractCircuitBreaker {
+
 	/// Creates a new circuit breaker with the given configuration.
 	pub fn New(Configuration:super::Configuration::CircuitBreakerConfigurationRow) -> Self {
 		Self::With_Clock(
 			Configuration,
+
 			Arc::new(Hosted::Time::System_Clock::New()),
 		)
 	}

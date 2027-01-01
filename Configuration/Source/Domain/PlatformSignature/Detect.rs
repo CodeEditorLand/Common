@@ -13,6 +13,7 @@
 
 /// Classifies `Path` by its file extension.
 pub fn Fn(Path:&Path) -> Kind {
+
 	let Extension = Path
 		.extension()
 		.and_then(|Each| Each.to_str())
@@ -41,46 +42,55 @@ mod Test {
 	fn extension_maps_to_package_kind() {
 		assert_eq!(
 			super::Fn(std::path::Path::new("Land_1.2.3_x64-setup.exe")),
+
 			super::Kind::WindowsInstaller
 		);
 
 		assert_eq!(
 			super::Fn(std::path::Path::new("Land_1.2.3_x64_en-US.msi")),
+
 			super::Kind::WindowsInstaller
 		);
 
 		assert_eq!(
 			super::Fn(std::path::Path::new("Land_1.2.3_x64.dmg")),
+
 			super::Kind::MacOSDiskImage
 		);
 
 		assert_eq!(
 			super::Fn(std::path::Path::new("Land_1.2.3_x64.pkg")),
+
 			super::Kind::MacOSPackage
 		);
 
 		assert_eq!(
 			super::Fn(std::path::Path::new("land_1.2.3_amd64.deb")),
+
 			super::Kind::LinuxDeb
 		);
 
 		assert_eq!(
 			super::Fn(std::path::Path::new("land-1.2.3-1.x86_64.rpm")),
+
 			super::Kind::LinuxRpm
 		);
 
 		assert_eq!(
 			super::Fn(std::path::Path::new("Land-1.2.3-x86_64.AppImage")),
+
 			super::Kind::LinuxAppImage
 		);
 
 		assert_eq!(
 			super::Fn(std::path::Path::new("update-1.2.3.bin")),
+
 			super::Kind::Unknown
 		);
 
 		assert_eq!(
 			super::Fn(std::path::Path::new("land_1.2.3_amd64.deb.sha256")),
+
 			super::Kind::Unknown
 		);
 	}

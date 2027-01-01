@@ -2,6 +2,7 @@
 
 /// Convenience constructors for common transport errors.
 impl MessageErrorRow {
+
 	/// Internal error: something went wrong inside the transport.
 	pub fn Internal(Message:impl Into<String>) -> Self {
 		Self::New(Code::StrategyCodeEnum::InternalError, Message)
@@ -11,4 +12,5 @@ impl MessageErrorRow {
 use std::fmt;
 
 use crate::Transport::Strategy::Code;
+
 use super::super::MessageErrorRow;

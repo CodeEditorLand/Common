@@ -2,6 +2,7 @@
 
 #[test]
 fn resolve_returns_every_provider_owned_literal() {
+
 	let Env:BBTreeMap<String, String> =
 		[("NODE_ENV", "development"), ("Render", "false")]
 			.into_iter()
@@ -16,6 +17,7 @@ fn resolve_returns_every_provider_owned_literal() {
 
 	assert!(Rows.contains(&(
 		"import.meta.env.Render".to_string(),
+
 		"\"false\"".to_string()
 	)));
 
@@ -26,6 +28,7 @@ fn resolve_returns_every_provider_owned_literal() {
 
 #[test]
 fn json_contains_the_resolved_map() {
+
 	let Env:BBTreeMap<String, String> = [("NODE_ENV", "production")]
 		.into_iter()
 		.map(|(Key, Value)| (Key.to_string(), Value.to_string()))

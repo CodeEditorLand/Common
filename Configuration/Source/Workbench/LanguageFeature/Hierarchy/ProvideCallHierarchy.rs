@@ -18,6 +18,7 @@
 pub fn Fn(
 	ItemDTO:Value,
 ) -> Action::EffectActionRow<Arc<dyn Registry::ContractRegistryTrait>, Common::ErrorCommon, Option<Value>> {
+
 	Action::EffectActionRow::New(Arc::new(move |Registry:Arc<dyn Registry::ContractRegistryTrait>| {
 		let ItemDTOClone = ItemDTO.clone();
 

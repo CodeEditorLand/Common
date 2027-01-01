@@ -71,6 +71,7 @@ pub mod DTO;
 /// provider registration, session lookup and session lifecycle.
 #[async_trait]
 pub trait ContractAuthentication: Environment::RuntimeEnvironment + Send + Sync {
+
 	/// Returns the session for `ProviderID`, or `None` when none exists.
 	async fn GetSession(
 		&self,
@@ -258,6 +259,7 @@ pub trait ContractAuthentication: Environment::RuntimeEnvironment + Send + Sync 
 }
 
 use async_trait::async_trait;
+
 use serde_json::Value;
 
 use crate::{Environment, Error::Common};

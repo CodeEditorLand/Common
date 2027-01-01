@@ -9,7 +9,9 @@
 
 #[test]
 fn Fn() {
+
 	use Common::Window::DTO::Session::QuickPickSession::SessionQuickPickSession as Session;
+
 	use TestSupport::{RoundTrip, Wire};
 
 	let Full = Session {
@@ -46,6 +48,7 @@ fn Fn() {
 
 	assert_eq!(
 		Wire::Key::Fn(&JSON, "selectedItems"),
+
 		serde_json::json!(["two"])
 	);
 
@@ -53,16 +56,19 @@ fn Fn() {
 
 	assert_eq!(
 		Wire::Key::Fn(&JSON, "placeHolder"),
+
 		serde_json::json!("Pick an item")
 	);
 
 	assert_eq!(
 		Wire::Key::Fn(&JSON, "validationMessage"),
+
 		serde_json::json!("Required")
 	);
 
 	assert_eq!(
 		Wire::Key::Fn(&JSON, "valueSelection"),
+
 		serde_json::json!([1, 3])
 	);
 
@@ -96,6 +102,7 @@ fn Fn() {
 
 	assert_eq!(
 		Wire::Key::Fn(&JSON, "valueSelection"),
+
 		serde_json::json!([1, 1])
 	);
 
@@ -105,11 +112,17 @@ fn Fn() {
 
 	for (Key, Bad) in [
 		("valueSelection", serde_json::json!("2,5")),
+
 		("valueSelection", serde_json::json!([2])),
+
 		("valueSelection", serde_json::json!([2, 5, 7])),
+
 		("valueSelection", serde_json::json!([-1, 5])),
+
 		("valueSelection", serde_json::json!([2, 5.5])),
+
 		("busy", serde_json::json!("yes")),
+
 		("busy", serde_json::json!(1)),
 	] {
 		let mut JSON = Base.clone();
@@ -118,6 +131,7 @@ fn Fn() {
 
 		assert!(
 			serde_json::from_value::<Session>(JSON).is_err(),
+
 			"expected refusal for {Key}"
 		);
 	}

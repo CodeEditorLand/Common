@@ -3,6 +3,7 @@
 /// The debug-server layers selected by `DebugServer`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum DebugServerModeEnum {
+
 	/// No layer.
 	Off,
 

@@ -20,6 +20,7 @@
 /// Profile/variant selector over descriptor rows; every field is optional.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct Selector {
+
 	/// Keep only rows of this surface kind.
 	pub Kind: Option<crate::Surface::Kind::Enum>,
 
@@ -43,6 +44,7 @@ pub struct Selector {
 }
 
 impl Selector {
+
 	/// Whether one row matches this selector.
 	pub fn Matches(&self, Row: &Descriptor::Struct) -> bool {
 		if !self.Include_Disabled && Row.Implementation.Is_Disabled() {
@@ -97,8 +99,10 @@ impl Selector {
 /// duplicated.
 pub fn Rows(
 	Rows: &[Descriptor::Struct],
+
 	Selector: &Selector,
 ) -> Result<Vec<Descriptor::Struct>, String> {
+
 	CoreValidate::Rows(Rows)?;
 
 	let mut Out: Vec<Descriptor::Struct> = Rows
@@ -119,8 +123,10 @@ pub fn Rows(
 /// Returns the shared row validation refusal when the input rows are invalid or duplicated.
 pub fn Notice_Rows(
 	Rows: &[crate::Notice::SurfaceDescriptor],
+
 	Selector: &Selector,
 ) -> Result<Vec<crate::Notice::SurfaceDescriptor>, String> {
+
 	CoreValidate::Notice_Rows(Rows)?;
 
 	let mut Out: Vec<crate::Notice::SurfaceDescriptor> = Rows
@@ -138,8 +144,10 @@ pub fn Notice_Rows(
 pub fn Surface<P: crate::Surface::Pattern::SurfacePattern>(
 	Surface: &crate::Surface::Runtime::Surface<P>,
 ) -> Descriptor::Struct {
+
 	Surface.Project()
 }
 
 use crate::Surface::Validate as CoreValidate;
+
 use crate::Surface::Descriptor;

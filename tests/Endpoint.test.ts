@@ -14,7 +14,6 @@
 import { describe, expect, it } from "vitest";
 
 import * as GeneratedEndpoint from "../TypeScript/Generated/Endpoint.js";
-
 import {
 	CocoongRPC_DefaultPort,
 	MountaingRPC_DefaultPort,

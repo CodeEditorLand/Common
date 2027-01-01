@@ -26,6 +26,7 @@
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct SessionQuickPickSession {
+
 	/// The host-assigned session identifier.
 	#[serde(rename = "id", alias = "iD")]
 	pub ID:u32,
@@ -69,7 +70,9 @@ pub struct SessionQuickPickSession {
 }
 
 use serde::{Deserialize, Serialize};
+
 use serde_json::Value;
+
 use url::Url;
 
 use crate::Utility::URLSerializationHelper;

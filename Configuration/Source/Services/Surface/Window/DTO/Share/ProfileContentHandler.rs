@@ -4,6 +4,7 @@
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
 pub struct ShareProfileContentHandler {
+
 	/// The handler's identifier.
 	#[serde(rename = "id", alias = "iD")]
 	pub ID:String,
@@ -16,7 +17,9 @@ pub struct ShareProfileContentHandler {
 }
 
 use serde::{Deserialize, Serialize};
+
 use serde_json::Value;
+
 use url::Url;
 
 use crate::Utility::URLSerializationHelper;

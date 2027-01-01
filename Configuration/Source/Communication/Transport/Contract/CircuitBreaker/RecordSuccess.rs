@@ -1,6 +1,7 @@
 //! # Transport::CircuitBreaker::RecordSuccess: records a successful request
 
 impl super::ContractCircuitBreaker {
+
 	/// Records a successful request. In half-open, probes count toward
 	/// `SuccessThreshold` and the circuit closes when it is reached; in closed
 	/// state the failure counter resets.

@@ -27,6 +27,7 @@
 /// One capability a URI scheme exposes.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum SchemeCapabilityEnum {
+
 	/// Readable resource.
 	Read,
 
@@ -66,11 +67,13 @@ pub enum SchemeCapabilityEnum {
 
 /// Whether `Row` declares `Capability`.
 pub fn Has(Row:&super::Row::Row, Capability:SchemeCapabilityEnum) -> bool {
+
 	Row.Capabilities.iter().any(|Each| *Each == Capability)
 }
 
 /// Whether `Scheme` is an external-open scheme.
 pub fn ExternalOpen(Scheme:&str) -> bool {
+
 	super::Table::Rows.iter().any(|Each| {
 		Each.Match == super::Row::Match::Exact
 			&& Each.Scheme == Scheme
@@ -83,12 +86,14 @@ pub fn ExternalOpen(Scheme:&str) -> bool {
 /// custom extension/fallback schemes; internal file, channel and webview
 /// schemes are refused).
 pub fn OpenExternal(Scheme:&str) -> bool {
+
 	if !super::Validate::SchemeSyntax(Scheme) {
 		return false;
 	}
 
 	matches!(
 		super::Find::Fn(Scheme).Family,
+
 		super::Row::Family::External
 			| super::Row::Family::Product
 			| super::Row::Family::Custom

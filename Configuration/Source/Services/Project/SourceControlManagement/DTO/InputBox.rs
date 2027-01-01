@@ -25,6 +25,7 @@ mod DefaultEnabled;
 #[derive(Serialize, Deserialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
 pub struct DTOInputBoxRow {
+
 	/// The current text content of the input box.
 	pub Value:String,
 

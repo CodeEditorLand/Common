@@ -12,6 +12,7 @@
 
 /// Generator trait for timestamps.
 pub trait TimestampGeneratorTrait {
+
 	/// Returns the current timestamp in microseconds since the Unix epoch.
 	fn Now() -> super::TimeTimestamp;
 }

@@ -4,6 +4,7 @@
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[repr(u8)]
 pub enum EditorTextEditorRevealType {
+
 	/// The default reveal behaviour.
 	Default = 0,
 
@@ -18,7 +19,9 @@ pub enum EditorTextEditorRevealType {
 }
 
 use serde::{Deserialize, Serialize};
+
 use serde_json::Value;
+
 use url::Url;
 
 use crate::Utility::URLSerializationHelper;

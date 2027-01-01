@@ -19,11 +19,8 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import BufferBytes from "../TypeScript/Function/BufferBytes.js";
-
 import DecodeBase64 from "../TypeScript/Function/DecodeBase64.js";
-
 import EncodeBytesBase64 from "../TypeScript/Function/EncodeBytesBase64.js";
-
 import LooksBase64 from "../TypeScript/Function/LooksBase64.js";
 
 const HelloBytes = [104, 101, 108, 108, 111];
@@ -104,7 +101,14 @@ describe("DecodeBase64", () => {
 
 		expect(Array.from(DecodeBase64("")!)).toEqual([]);
 
-		for (const Text of ["not base64!", "A", "AA=", "AA===", "aGVsbG8==", "_-4="]) {
+		for (const Text of [
+			"not base64!",
+			"A",
+			"AA=",
+			"AA===",
+			"aGVsbG8==",
+			"_-4=",
+		]) {
 			expect(DecodeBase64(Text), `pure-JS path: ${Text}`).toBeUndefined();
 		}
 	});
@@ -168,7 +172,10 @@ describe("EncodeBytesBase64", () => {
 
 		const ExpectedView = Buffer.from(All.slice(10, 20)).toString("base64");
 
-		const Large = Uint8Array.from({ length: 20000 }, (_, Index) => Index & 0xff);
+		const Large = Uint8Array.from(
+			{ length: 20000 },
+			(_, Index) => Index & 0xff,
+		);
 
 		const ExpectedLarge = Buffer.from(Large).toString("base64");
 

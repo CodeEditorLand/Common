@@ -51,6 +51,7 @@
 /// dozens of separate provider traits, simplifying the overall architecture.
 #[async_trait]
 pub trait ContractRegistryTrait: Environment::RuntimeEnvironment + Send + Sync {
+
 	// --- Provider Management ---
 
 	/// Registers a new language feature provider.
@@ -546,9 +547,13 @@ pub trait ContractRegistryTrait: Environment::RuntimeEnvironment + Send + Sync {
 	) -> Result<Option<Value /* StructuralDiffDTO */>, Common::ErrorCommon> {
 		let _ = (
 			OriginalURI,
+
 			OriginalVersionDTO,
+
 			ModifiedURI,
+
 			ModifiedVersionDTO,
+
 			ContextDTO,
 		);
 
@@ -894,7 +899,9 @@ pub trait ContractRegistryTrait: Environment::RuntimeEnvironment + Send + Sync {
 }
 
 use async_trait::async_trait;
+
 use serde_json::Value;
+
 use url::Url;
 
 use crate::{

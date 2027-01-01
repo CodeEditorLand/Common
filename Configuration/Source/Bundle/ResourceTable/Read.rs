@@ -16,11 +16,14 @@
 
 /// Read and validate one resource table document.
 pub fn Fn(At:&Path) -> Result<Table> {
+
 	Hosted::Scan::Cache::Ensure_Bound(At);
 
 	let Scanned = Hosted::Scan::File::Parsed::<Result<Table, String>>(
 		"common-resource-table",
+
 		At,
+
 		|Text| {
 			let Table:Table = serde_json::from_str(Text).map_err(|Each| {
 				anyhow!("resource table parse {}: {Each}", At.display())

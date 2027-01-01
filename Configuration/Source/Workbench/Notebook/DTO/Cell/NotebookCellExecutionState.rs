@@ -4,6 +4,7 @@
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[repr(u8)]
 pub enum CellNotebookCellExecutionState {
+
 	/// The cell is idle.
 	Idle = 1,
 
@@ -15,4 +16,5 @@ pub enum CellNotebookCellExecutionState {
 }
 
 use serde::{Deserialize, Serialize};
+
 use serde_json::Value;

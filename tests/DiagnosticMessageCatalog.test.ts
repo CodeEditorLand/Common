@@ -27,7 +27,6 @@ import {
 	RenderDiagnosticMessage,
 	RenderMessageCatalog,
 } from "../TypeScript/Function/DiagnosticRegistry.js";
-
 import {
 	BuildErrorMessageCatalog,
 	ErrorNLSKey,
@@ -135,7 +134,8 @@ describe("generated diagnostic message catalog", () => {
 		).toBeUndefined();
 
 		expect(
-			ProjectDiagnosticLog(DiagnosticEvent.MountainSkyEmitDeliveryFailed)?.Body,
+			ProjectDiagnosticLog(DiagnosticEvent.MountainSkyEmitDeliveryFailed)
+				?.Body,
 		).toEqual({
 			Event: "mountain.sky-emit.delivery-failed",
 			Level: "warn",

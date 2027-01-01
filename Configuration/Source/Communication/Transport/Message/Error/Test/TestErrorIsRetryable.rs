@@ -3,6 +3,7 @@
 /// Retryability delegates to the error code.
 #[test]
 fn Fn() {
+
 	assert!(MessageErrorRow::Connection("Connection failed").IsRetryable());
 
 	assert!(!MessageErrorRow::InvalidRequest("Bad params").IsRetryable());

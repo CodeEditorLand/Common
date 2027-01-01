@@ -18,6 +18,7 @@
 /// Configuration scope: Global, Workspace, or Folder.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub enum DTOProviderScope {
+
 	/// Global configuration scope.
 	Global,
 

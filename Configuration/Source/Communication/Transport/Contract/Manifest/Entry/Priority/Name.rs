@@ -2,6 +2,7 @@
 
 /// The scheduling lane name of a `Priority::ChannelPriorityEnum` value.
 pub fn Fn(Priority:&Priority::ChannelPriorityEnum) -> &'static str {
+
 	match Priority {
 		Priority::ChannelPriorityEnum::High => "High",
 

@@ -16,6 +16,7 @@
 /// Returns `true` if the OTLP pipe is enabled (debug build + `Capture` +
 /// `Emit`).
 pub fn Fn() -> bool {
+
 	if !cfg!(debug_assertions) {
 		return false;
 	}

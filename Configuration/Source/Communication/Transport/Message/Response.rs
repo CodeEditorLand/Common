@@ -24,6 +24,7 @@
 /// A unified response message that can be received over any transport.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct MessageResponseRow {
+
 	/// Correlation ID matching the request.
 	#[serde(rename = "correlationID", alias = "CorrelationIdentifier")]
 	pub CorrelationID:Correlation::TimeCorrelationType,
@@ -68,6 +69,7 @@ pub mod Error;
 pub mod Test;
 
 use bbtree::unsync::BBTreeMap;
+
 use serde::{Deserialize, Serialize};
 
 use crate::Transport::{Correlation, Strategy, Timestamp};

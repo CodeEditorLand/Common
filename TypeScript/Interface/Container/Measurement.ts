@@ -61,56 +61,98 @@ export type ContainerDimension =
 /** Closed ContainerDimension labels in stable order. */
 export const ContainerDimension: {
 	readonly Count: "Count";
+
 	readonly Weight: "Weight";
+
 	readonly Coverage: "Coverage";
+
 	readonly Fulfillment: "Fulfillment";
+
 	readonly Impact: "Impact";
+
 	readonly Progress: "Progress";
+
 	readonly Capacity: "Capacity";
+
 	readonly Budget: "Budget";
+
 	readonly Quota: "Quota";
+
 	readonly Cost: "Cost";
+
 	readonly Score: "Score";
+
 	readonly Rate: "Rate";
+
 	readonly Span: "Span";
+
 	readonly Delta: "Delta";
+
 	readonly All: readonly ContainerDimension[];
 } = {
-	Count: "Count",
-	Weight: "Weight",
-	Coverage: "Coverage",
-	Fulfillment: "Fulfillment",
-	Impact: "Impact",
-	Progress: "Progress",
-	Capacity: "Capacity",
-	Budget: "Budget",
-	Quota: "Quota",
-	Cost: "Cost",
-	Score: "Score",
-	Rate: "Rate",
-	Span: "Span",
-	Delta: "Delta",
 	All: [
 		"Count",
+
 		"Weight",
+
 		"Coverage",
+
 		"Fulfillment",
+
 		"Impact",
+
 		"Progress",
+
 		"Capacity",
+
 		"Budget",
+
 		"Quota",
+
 		"Cost",
+
 		"Score",
+
 		"Rate",
+
 		"Span",
+
 		"Delta",
 	],
+
+	Budget: "Budget",
+
+	Capacity: "Capacity",
+
+	Cost: "Cost",
+
+	Count: "Count",
+
+	Coverage: "Coverage",
+
+	Delta: "Delta",
+
+	Fulfillment: "Fulfillment",
+
+	Impact: "Impact",
+
+	Progress: "Progress",
+
+	Quota: "Quota",
+
+	Rate: "Rate",
+
+	Score: "Score",
+
+	Span: "Span",
+
+	Weight: "Weight",
 };
 
 /** Typed ratio of two Container counts. */
 export interface ContainerRatio {
 	readonly Numerator: ContainerCount;
+
 	readonly Denominator: ContainerCount;
 }
 
@@ -119,68 +161,87 @@ export interface ContainerQuantity<
 	Dimension extends ContainerDimension = "Count",
 > {
 	readonly Dimension: Dimension;
+
 	readonly Count: ContainerCount;
+
 	readonly Weight: ContainerWeight;
 }
 
 /** Inclusive-start, exclusive-end Container range/span/window. */
 export interface ContainerRange {
 	readonly Start: ContainerCount;
+
 	readonly End: ContainerCount;
 }
 
 /** Typed delta over Containers. */
 export interface ContainerDelta {
 	readonly Added: ContainerCount;
+
 	readonly Removed: ContainerCount;
+
 	readonly Changed: ContainerCount;
 }
 
 /** Typed rate: count over a Container span. */
 export interface ContainerRate {
 	readonly Count: ContainerCount;
+
 	readonly Span: ContainerRange;
 }
 
 /** Typed weighted Container score (0..=100). */
 export interface ContainerScore {
 	readonly Score: number;
+
 	readonly Weight: ContainerWeight;
 }
 
 /** Canonical typed Measure slot payload: unit, count, weight, coverage, fulfillment, support score, disabled. */
 export interface ContainerMeasure {
 	readonly Unit: ContainerUnit;
+
 	readonly Count: ContainerCount;
+
 	readonly Weight: ContainerWeight;
+
 	readonly Coverage: ContainerRatio;
+
 	readonly Fulfillment: ContainerRatio;
+
 	readonly SupportScore: ContainerScore;
+
 	readonly Disabled: ContainerCount;
 }
 
 /** Typed measurement sample for one dimension. */
 export interface ContainerSample {
 	readonly Dimension: ContainerDimension;
+
 	readonly Value: ContainerCount;
+
 	readonly Weight: ContainerWeight;
 }
 
 /** Typed series of samples for one dimension. */
 export interface ContainerSeries {
 	readonly Dimension: ContainerDimension;
+
 	readonly Samples: readonly ContainerSample[];
 }
 
 /** Typed histogram over Container ranges. */
 export interface ContainerHistogram {
 	readonly Dimension: ContainerDimension;
+
 	readonly Buckets: readonly ContainerRange[];
+
 	readonly Counts: readonly ContainerCount[];
 }
 
 /** Typed distribution over Container dimensions. */
 export interface ContainerDistribution {
 	readonly Dimension: ContainerDimension;
+
 	readonly Histogram: ContainerHistogram;
 }

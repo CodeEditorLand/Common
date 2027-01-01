@@ -4,6 +4,7 @@
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct QuotaChatRateLimitSnapshot {
+
 	/// The percentage remaining.
 	pub PercentRemaining:f64,
 
@@ -15,4 +16,5 @@ pub struct QuotaChatRateLimitSnapshot {
 }
 
 use serde::{Deserialize, Serialize};
+
 use serde_json::Value;

@@ -3,9 +3,12 @@
 /// The priority lane serializes by name and an unknown lane name is refused.
 #[test]
 fn Fn() {
+
 	for (Name, Lane) in [
 		("High", Priority::ChannelPriorityEnum::High),
+
 		("Normal", Priority::ChannelPriorityEnum::Normal),
+
 		("Low", Priority::ChannelPriorityEnum::Low),
 	] {
 		let mut Row = BaseEntry();
@@ -20,6 +23,7 @@ fn Fn() {
 
 		assert_eq!(
 			serde_json::to_value(&Row.Body).expect("value")["Priority"],
+
 			Name
 		);
 

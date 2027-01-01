@@ -4,6 +4,7 @@
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct CellNotebookCellOutput {
+
 	/// The output's items.
 	pub Items:Vec<super::NotebookCellOutputItem::CellNotebookCellOutputItem>,
 
@@ -12,4 +13,5 @@ pub struct CellNotebookCellOutput {
 }
 
 use serde::{Deserialize, Serialize};
+
 use serde_json::Value;

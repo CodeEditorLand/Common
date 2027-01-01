@@ -2,10 +2,12 @@
 
 /// A valid request row used as the mutation base.
 pub(crate) fn Fn() -> Entry {
+
 	let ID = "ipc:configuration:get".to_string();
 
 	Common::Transport::Manifest::Entry::Build_Entry_Row(
 		ID.clone(),
+
 		EntryBody {
 		ID,
 
@@ -17,7 +19,9 @@ pub(crate) fn Fn() -> Entry {
 
 		Shape:ShapeRef::New(
 			"ConfigurationGet",
+
 			"rest:configuration:get",
+
 			ShapeSource::Rest,
 		),
 
@@ -25,12 +29,15 @@ pub(crate) fn Fn() -> Entry {
 
 		Handler:HandlerRef::New(
 			"configuration:get",
+
 			"Configuration::Get",
+
 			"Fn",
 		),
 
 		EffectClaim:Some(EffectClaimRef::New(
 			"Configuration",
+
 			"configuration:get",
 		)),
 

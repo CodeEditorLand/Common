@@ -4,16 +4,14 @@
  * @module Common/Configuration/ServiceContainer/Interface/Layer
  */
 
-import { CreateContainer } from "@codeeditorland/common/Target/Function/Container.js";
-
-import type {
-	Container,
-	Kind,
-	NoFacets,
+import {
+	CreateContainer,
+	type Container,
+	type Kind,
+	type NoFacets,
 } from "@codeeditorland/common/Target/Function/Container.js";
 
 import type ServiceFactory from "../Type/ServiceFactory.js";
-
 import type ServiceToken from "../Type/ServiceToken.js";
 
 /** Typed body of one token/factory/dependency layer Container row. */
@@ -38,6 +36,9 @@ type Type<T> = Container<ServiceLayerKind<T>>;
 
 /** Build one token/factory/dependency layer Container row. */
 export const CreateServiceLayerRow = <T>(Body: ServiceLayerBody<T>): Type<T> =>
-	CreateContainer<ServiceLayerKind<T>>(`ServiceLayer:${String(Body.token)}`, Body);
+	CreateContainer<ServiceLayerKind<T>>(
+		`ServiceLayer:${String(Body.token)}`,
+		Body,
+	);
 
 export type { Type as default };

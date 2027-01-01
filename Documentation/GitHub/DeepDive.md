@@ -1,10 +1,10 @@
 # [Common][Common] 🧑🏻‍🏭 Deep Dive
 
 [`Common`][Common] 🧑🏻‍🏭 is the shared contract and primitive Element for
-[`Land`][Land] 🏞️. This document goes beyond
-[Architecture.md](./Architecture.md) into the effect pipeline, capability
-resolution, DTO and error contracts, transport and telemetry gates, assembly and
-boundary checks, build defines, policy tables and the TypeScript companions.
+[`Land`][Land] 🏞️. This document goes beyond [Architecture.md][CommonArch] into
+the effect pipeline, capability resolution, DTO and error contracts, transport
+and telemetry gates, assembly and boundary checks, build defines, policy tables
+and the TypeScript companions.
 
 The Rust crate root is `Configuration/Source/Library.rs`; the manifest is
 `Cargo.toml`; the build script is `Configuration/Build.rs`.
@@ -43,17 +43,17 @@ errors, communication and telemetry. The crate is a library of contracts and
 supporting primitives; concrete hosts such as [`Mountain`][Mountain] ⛰️
 implement the contracts.
 
-| Area                   | Owner                                                                                                                                                                                                                                          | What it provides                                                                                                             |
-| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| Service contracts      | `Configuration/Source/Contract/`, `Configuration/Source/Workbench/`, `Configuration/Source/Services/`                                                                                                                                          | Async trait contracts, DTO modules and one effect constructor per operation                                                  |
-| Effect and DI          | `Configuration/Source/Runtime/Effect/`, `Configuration/Source/Runtime/Environment/`                                                                                                                                                            | `Effect::Action`, `Effect::RunTime`, `Environment::Requires`, `Environment::Has`, `Environment::Keys`, `Environment::Values` |
-| Error model            | `Configuration/Source/Runtime/Error.rs`                                                                                                                                                                                                        | `Error::Common::Enum` and its conversions                                                                                    |
-| Transport contracts    | `Configuration/Source/Communication/Transport/`                                                                                                                                                                                                | Strategy, retry, circuit breaker, manifest, selector, correlation and timestamps                                             |
-| Telemetry              | `Configuration/Source/Communication/Telemetry/`                                                                                                                                                                                                | OTLP emit surface and gates                                                                                                  |
-| Shared policy tables   | `Configuration/Source/Domain/`                                                                                                                                                                                                                 | Agent, probe, profile, route-shell, lifecycle and Tauri-config policy                                                        |
-| Build, assembly, gates | `Configuration/Source/Runtime/`                                                                                                                                                                                                                | Assembly, Export, Boundary, Build, Surface, Home, Utility and the top-level DTO                                              |
-| TypeScript companions  | `Configuration/Source/*.ts`, `Configuration/Source/Container/`, `Configuration/Source/EffectSmol/`, `Configuration/Source/Errors/`, `Configuration/Source/PubSub/`, `Configuration/Source/Ref/`, `Configuration/Source/Result/`, `TypeScript/` | Dependency-free runtime helpers and Workers crypto/access helpers                                                            |
-| Canonical type system  | `Configuration/Source/Notice.rs`, `Configuration/Source/NoticeSupport.rs`, `Configuration/Source/Surface.rs` + `Surface/`, `Substrate/Carrier/Source/Ontology.rs` + `Ontology/` | `Container<Subject: Kind>` = `Notice<Subject: Kind>` over `Substrate/Carrier`; `Row`/`Item`, `Link<R>`/`Edge<R>`, `Facet`/`Facets`, `Channel`, `Placeholder`, Container measurement types, `Define_Notice_Kind!`, Surface domain views and the Canonical Type Ontology layer (`TypeDescriptor`/`TypeRegistry`/`TypeGraph`/`TypeRelation`/`TypeFamily`/`TypeRole`/`Capability`/`UniversalType`) |
+| Area                   | Owner                                                                                                                                                                                                                                          | What it provides                                                                                                                                                                                                                                                                                                                                                                               |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Service contracts      | `Configuration/Source/Contract/`, `Configuration/Source/Workbench/`, `Configuration/Source/Services/`                                                                                                                                          | Async trait contracts, DTO modules and one effect constructor per operation                                                                                                                                                                                                                                                                                                                    |
+| Effect and DI          | `Configuration/Source/Runtime/Effect/`, `Configuration/Source/Runtime/Environment/`                                                                                                                                                            | `Effect::Action`, `Effect::RunTime`, `Environment::Requires`, `Environment::Has`, `Environment::Keys`, `Environment::Values`                                                                                                                                                                                                                                                                   |
+| Error model            | `Configuration/Source/Runtime/Error.rs`                                                                                                                                                                                                        | `Error::Common::Enum` and its conversions                                                                                                                                                                                                                                                                                                                                                      |
+| Transport contracts    | `Configuration/Source/Communication/Transport/`                                                                                                                                                                                                | Strategy, retry, circuit breaker, manifest, selector, correlation and timestamps                                                                                                                                                                                                                                                                                                               |
+| Telemetry              | `Configuration/Source/Communication/Telemetry/`                                                                                                                                                                                                | OTLP emit surface and gates                                                                                                                                                                                                                                                                                                                                                                    |
+| Shared policy tables   | `Configuration/Source/Domain/`                                                                                                                                                                                                                 | Agent, probe, profile, route-shell, lifecycle and Tauri-config policy                                                                                                                                                                                                                                                                                                                          |
+| Build, assembly, gates | `Configuration/Source/Runtime/`                                                                                                                                                                                                                | Assembly, Export, Boundary, Build, Surface, Home, Utility and the top-level DTO                                                                                                                                                                                                                                                                                                                |
+| TypeScript companions  | `Configuration/Source/*.ts`, `Configuration/Source/Container/`, `Configuration/Source/EffectSmol/`, `Configuration/Source/Errors/`, `Configuration/Source/PubSub/`, `Configuration/Source/Ref/`, `Configuration/Source/Result/`, `TypeScript/` | Dependency-free runtime helpers and Workers crypto/access helpers                                                                                                                                                                                                                                                                                                                              |
+| Canonical type system  | `Configuration/Source/Notice.rs`, `Configuration/Source/NoticeSupport.rs`, `Configuration/Source/Surface.rs` + `Surface/`, `Substrate/Carrier/Source/Ontology.rs` + `Ontology/`                                                                | `Container<Subject: Kind>` = `Notice<Subject: Kind>` over `Substrate/Carrier`; `Row`/`Item`, `Link<R>`/`Edge<R>`, `Facet`/`Facets`, `Channel`, `Placeholder`, Container measurement types, `Define_Notice_Kind!`, Surface domain views and the Canonical Type Ontology layer (`TypeDescriptor`/`TypeRegistry`/`TypeGraph`/`TypeRelation`/`TypeFamily`/`TypeRole`/`Capability`/`UniversalType`) |
 
 ---
 
@@ -64,20 +64,22 @@ re-export the domain-neutral `Substrate/Carrier` crate (`pub use Carrier::*;`)
 and add Common domain subjects and aliases. `Container<Subject: Kind>` is the
 universal row with 18 typed slot generics (`NoticeID`, `Body`, `Status`,
 `Authority`, `Rule`, `Origin`, `Measure`, `Context`, `Link`, `Ability`, `View`,
-`Store`, `Layout`, `Wire`, `Shape`, `Channel`, `Facets`); `Notice<Subject: Kind>`
-is its alias/Item role; `Row<Subject> = Item<Subject> = Container<Subject>`;
-`Kind` binds the typed slots and body validator. `Link<R>` =
-`Container<RelationSubject<R>>` with `Edge<R> = Link<R>`, closed
-`RelationKind::Enum`/`Relation` markers and `RelationRow::Struct`; `Facet` =
-`Container<FacetKind>` with typed `Facets`; `Channel`/
-`NoticeChannelRoute`/`NoticeChannelDelivery`; `Placeholder<Container =
-ContainerRef, Notice = EntityID>` typed holes; Container measurement types
-(`ContainerUnit`/`C`, `ContainerCount`, `ContainerWeight`, `ContainerRatio`,
-`ContainerDimension::Enum`, `ContainerQuantity<Dimension>`, `ContainerRange`,
-`ContainerDelta`, `ContainerRate`, `ContainerScore`, `ContainerMeasure`,
+`Store`, `Layout`, `Wire`, `Shape`, `Channel`, `Facets`);
+`Notice<Subject: Kind>` is its alias/Item role;
+`Row<Subject> = Item<Subject> = Container<Subject>`; `Kind` binds the typed
+slots and body validator. `Link<R>` = `Container<RelationSubject<R>>` with
+`Edge<R> = Link<R>`, closed `RelationKind::Enum`/`Relation` markers and
+`RelationRow::Struct`; `Facet` = `Container<FacetKind>` with typed `Facets`;
+`Channel`/ `NoticeChannelRoute`/`NoticeChannelDelivery`;
+`Placeholder<Container = ContainerRef, Notice = EntityID>` typed holes;
+Container measurement types (`ContainerUnit`/`C`, `ContainerCount`,
+`ContainerWeight`, `ContainerRatio`, `ContainerDimension::Enum`,
+`ContainerQuantity<Dimension>`, `ContainerRange`, `ContainerDelta`,
+`ContainerRate`, `ContainerScore`, `ContainerMeasure`,
 `ContainerSample`/`Series`/`Histogram`/`Distribution`); and
-`Define_Notice_Kind!` for Common domain subjects (`SurfaceKind`, `TypeShapeKind`,
-`GapKind`, `ProcessKind`, `KnowledgeKind`, `EffectKind`, and the other subjects).
+`Define_Notice_Kind!` for Common domain subjects (`SurfaceKind`,
+`TypeShapeKind`, `GapKind`, `ProcessKind`, `KnowledgeKind`, `EffectKind`, and
+the other subjects).
 
 `Surface` is a thin domain namespace over `Notice<SurfaceKind>`
 (`Container<SurfaceKind>`), not a parallel root. Its domain views are `Kind`,
@@ -97,13 +99,13 @@ the framework; the transport policy enum
 `TransportCarrier`.
 
 The Canonical Type Ontology metadata layer lives at
-`Substrate/Carrier/Source/Ontology.rs` + `Source/Ontology/{Identity,
-Classification,Capabilities,Descriptor,Relations,Instances,Registry,
-UniversalType,Validation}.rs`, exposed as `Carrier::Ontology`, `Carrier::*` and
+`Substrate/Carrier/Source/Ontology.rs` +
+`Source/Ontology/{Identity, Classification,Capabilities,Descriptor,Relations,Instances,Registry, UniversalType,Validation}.rs`,
+exposed as `Carrier::Ontology`, `Carrier::*` and
 `Common::Ontology`/`Common::Notice::*`. Public names: `TypeID` (alias
 `NoticeID`), `FamilyID`, `TypeName`, `TypeFamily::Enum`, `TypeCategory::Enum`,
-`MetaType::Enum`, `TypeRole::Enum`, `Capability::SchemeCapabilityEnum` (closed with
-`ALL`/`As_Str`/`From_Str`), `TypeDescriptor` =
+`MetaType::Enum`, `TypeRole::Enum`, `Capability::SchemeCapabilityEnum` (closed
+with `ALL`/`As_Str`/`From_Str`), `TypeDescriptor` =
 `Container<TypeDescriptorKind>`, `TypeDescriptorKind`,
 `TypeDescriptorRow::Struct`, `TypeField`/`SlotDescriptor`/`Slot::Enum`,
 `TypeRelation` markers re-exported with `TypeRelation::Enum` =
@@ -111,33 +113,34 @@ UniversalType,Validation}.rs`, exposed as `Carrier::Ontology`, `Carrier::*` and
 `TypeRegistry`/`TypeRegistryKind`/`TypeRegistryRow`,
 `TypeGraph`/`TypeGraphKind`/`TypeGraphRow`, `TypeSchema` = `Kind`,
 `SchemaFields`, `TypeInstance`/`TypeID`,
-`UniversalType`/`UniversalTypeKind`/`UniversalTypeRow`, `CapabilityProfile::Struct`,
-and validation functions `Validate_Descriptor_Body`, `Validate_Descriptor`,
-`Validate_Registry_Body`, `Validate_Graph_Body`, `Validate_UniversalType_Body`,
-`Validate_Relation_Row`, `Validate_Field`, `Validate_Slot`,
-`Validate_Classification`, `Is_Acyclic`, plus `Container_Profile`/
+`UniversalType`/`UniversalTypeKind`/`UniversalTypeRow`,
+`CapabilityProfile::Struct`, and validation functions
+`Validate_Descriptor_Body`, `Validate_Descriptor`, `Validate_Registry_Body`,
+`Validate_Graph_Body`, `Validate_UniversalType_Body`, `Validate_Relation_Row`,
+`Validate_Field`, `Validate_Slot`, `Validate_Classification`, `Is_Acyclic`, plus
+`Container_Profile`/
 `Notice_Profile`/`Container_Roles`/`Notice_Roles`/`Container_Capabilities`/
 `Notice_Capabilities`. The typed migration manifest lives at
 `Substrate/Carrier/Source/Ontology/Migration.rs` + `Migration/**`
-(`MigrationStatus::Enum`, `CompatibilityRequirement::Enum`). See
-[Container / Carrier Algebra](../../../../Documentation/GitHub/ContainerCarrierAlgebra.md).
+(`MigrationStatus::Enum`, `CompatibilityRequirement::Enum`). See [Container /
+Carrier Algebra][LandAlgebra].
 
 ---
 
 ## Design Principles 🏛️
 
-| Principle                    | Description                                                                                                              | Key Components                                                                                                               |
-| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
-| **Pure Abstraction**         | Every capability is an abstract `async trait`; no concrete host implementation lives in the crate.                       | `Configuration/Source/Workbench/FileSystem/Contract/Reader.rs`, `Configuration/Source/Services/Surface/Terminal/Provider.rs` |
-| **Declarative Effects**      | An operation is an `Effect::Action::EffectActionRow` value; description and execution are separate.                               | `Configuration/Source/Runtime/Effect/`                                                                                       |
-| **Trait-Based DI**           | Capabilities are injected through `Environment::Requires::EnvironmentRequires`; a missing capability is a compile-time error.          | `Configuration/Source/Runtime/Environment/`                                                                                  |
-| **Universal Error Handling** | One `Error::Common::Enum` covers every service domain, with conversions from I/O, JSON, URL, UUID and Tauri errors.      | `Configuration/Source/Runtime/Error.rs`                                                                                      |
-| **Contract-First Design**    | DTOs, traits and error variants are defined before implementations.                                                      | `Configuration/Source/Runtime/DTO.rs`, Maintain's typed `DeriveDTO::DTO::Manifest` family table                                 |
-| **No Element Dependencies**  | The manifest depends on Substrate crates and external crates only; no Element crate is a dependency.                     | `Cargo.toml`                                                                                                                 |
-| **Single Define Table**      | Bundler defines live in one Rust table and are mirrored to [Wind][Wind] 🍃 so bundlers cannot drift.                     | `Configuration/Source/Runtime/Build/`                                                                                        |
-| **Purity**                   | No gRPC server, network transport implementation or Tauri application logic; `tauri` supplies only the error conversion. | `Cargo.toml`, `Configuration/Source/Runtime/Error.rs`                                                                        |
-| **Boundary Gate**            | The product-plane boundary gate refuses forbidden tokens, forbidden dependencies, local ledgers and facades.             | `Configuration/Source/Runtime/Boundary.rs`                                                                                   |
-| **Canonical Row Algebra**    | Every concept is a typed Container/Notice row over the shared Carrier core; aliases and projections derive from one schema. | `Configuration/Source/Notice.rs`, `Configuration/Source/NoticeSupport.rs`, `Substrate/Carrier/Source/Ontology.rs`           |
+| Principle                    | Description                                                                                                                   | Key Components                                                                                                               |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| **Pure Abstraction**         | Every capability is an abstract `async trait`; no concrete host implementation lives in the crate.                            | `Configuration/Source/Workbench/FileSystem/Contract/Reader.rs`, `Configuration/Source/Services/Surface/Terminal/Provider.rs` |
+| **Declarative Effects**      | An operation is an `Effect::Action::EffectActionRow` value; description and execution are separate.                           | `Configuration/Source/Runtime/Effect/`                                                                                       |
+| **Trait-Based DI**           | Capabilities are injected through `Environment::Requires::EnvironmentRequires`; a missing capability is a compile-time error. | `Configuration/Source/Runtime/Environment/`                                                                                  |
+| **Universal Error Handling** | One `Error::Common::Enum` covers every service domain, with conversions from I/O, JSON, URL, UUID and Tauri errors.           | `Configuration/Source/Runtime/Error.rs`                                                                                      |
+| **Contract-First Design**    | DTOs, traits and error variants are defined before implementations.                                                           | `Configuration/Source/Runtime/DTO.rs`, Maintain's typed `DeriveDTO::DTO::Manifest` family table                              |
+| **No Element Dependencies**  | The manifest depends on Substrate crates and external crates only; no Element crate is a dependency.                          | `Cargo.toml`                                                                                                                 |
+| **Single Define Table**      | Bundler defines live in one Rust table and are mirrored to [`Wind`][Wind] 🍃 so bundlers cannot drift.                        | `Configuration/Source/Runtime/Build/`                                                                                        |
+| **Purity**                   | No gRPC server, network transport implementation or Tauri application logic; `tauri` supplies only the error conversion.      | `Cargo.toml`, `Configuration/Source/Runtime/Error.rs`                                                                        |
+| **Boundary Gate**            | The product-plane boundary gate refuses forbidden tokens, forbidden dependencies, local ledgers and facades.                  | `Configuration/Source/Runtime/Boundary.rs`                                                                                   |
+| **Canonical Row Algebra**    | Every concept is a typed Container/Notice row over the shared Carrier core; aliases and projections derive from one schema.   | `Configuration/Source/Notice.rs`, `Configuration/Source/NoticeSupport.rs`, `Substrate/Carrier/Source/Ontology.rs`            |
 
 ---
 
@@ -145,9 +148,9 @@ and validation functions `Validate_Descriptor_Body`, `Validate_Descriptor`,
 
 ### The `Action::EffectActionRow` Value 🧱
 
-`Effect::Action::EffectActionRow<TCapability, TError, TOutput>` holds an `Arc`-shared
-closure. The closure receives the capability and returns a pinned, send-safe
-future:
+`Effect::Action::EffectActionRow<TCapability, TError, TOutput>` holds an
+`Arc`-shared closure. The closure receives the capability and returns a pinned,
+send-safe future:
 
 ```rust
 pub struct Struct<TCapability, TError, TOutput> {
@@ -238,10 +241,10 @@ sequenceDiagram
 ```
 
 `Effect::Execute::Fn` delegates to `RunTime::EffectRunTime::Run` and requires
-`TRunTime::EnvironmentType: Requires::EnvironmentRequires<TCapabilityProvider>` and
-`TError: From<Common::Enum>`. [`Mountain`][Mountain] ⛰️'s `ApplicationRunTime`
-implements the trait: off an [Echo][Echo] 📣 worker it submits the effect at
-`Priority::Normal` and awaits a oneshot reply; when
+`TRunTime::EnvironmentType: Requires::EnvironmentRequires<TCapabilityProvider>`
+and `TError: From<Common::Enum>`. [`Mountain`][Mountain] ⛰️'s
+`ApplicationRunTime` implements the trait: off an [Echo][Echo] 📣 worker it
+submits the effect at `Priority::Normal` and awaits a oneshot reply; when
 `Echo::Scheduler::InWorker::Fn()` is true it applies the effect inline to avoid
 stalling a bounded pool.
 
@@ -281,13 +284,14 @@ pub trait Trait<Capability: ?Sized>: Environment::RuntimeEnvironment {
 }
 ```
 
-- `Environment::RuntimeEnvironment` is an empty marker with a blanket implementation for
-  `Arc<TEnvironment>`.
-- `Environment::Has::EnvironmentHas` exposes the environment a runtime holds; a blanket
-  implementation delegates for `Arc<T>`.
-- `Environment::Requires::EnvironmentRequires<Capability>` returns `Arc<Capability>` and is
-  infallible. `Require_FromArc` defaults to `Require` on the inner value; an
-  environment always held as `Arc<Self>` overrides it to clone the handle.
+- `Environment::RuntimeEnvironment` is an empty marker with a blanket
+  implementation for `Arc<TEnvironment>`.
+- `Environment::Has::EnvironmentHas` exposes the environment a runtime holds; a
+  blanket implementation delegates for `Arc<T>`.
+- `Environment::Requires::EnvironmentRequires<Capability>` returns
+  `Arc<Capability>` and is infallible. `Require_FromArc` defaults to `Require`
+  on the inner value; an environment always held as `Arc<Self>` overrides it to
+  clone the handle.
 - `Environment::Keys` owns the environment-key vocabulary: `Caller`, `Shell`,
   `Build` and `PlistSkip`, each a `&[&str]` const slice.
 - `Environment::Values` is the `env` namespace contract: machine and session
@@ -313,9 +317,9 @@ graph TB
 ```
 
 [`Mountain`][Mountain] ⛰️ implements the contracts with concrete providers (for
-example a `tokio`-backed `FileSystem::Reader::ContractReader`). [`Common`][Common] 🧑🏻‍🏭
-declares the contracts and the bounds; it does not resolve a capability at run
-time.
+example a `tokio`-backed `FileSystem::Reader::ContractReader`).
+[`Common`][Common] 🧑🏻‍🏭 declares the contracts and the bounds; it does not resolve
+a capability at run time.
 
 ---
 
@@ -378,11 +382,11 @@ pub struct Struct {
 }
 ```
 
-| DTO                                                        | Shape                                                                                                 | Notes                                                                                                                                                           |
-| ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `FileSystem::DTO::Stat::DTOStat`                            | `FileType: u8`, `CreationTime: u64`, `ModificationTime: u64`, `Size: u64`, `Permissions: Option<u32>` | `Stat::Mapping::Field` records each field's native counterpart, unit and `Loss`; `Mapping::Obligations` states consumer obligations as data, not runtime checks |
-| `Workspace::DTO::Folder::WorkspaceFolder::FolderWorkspaceFolder`          | `URI: Url`, `Name: String`, `Index: usize`                                                            | `URI` uses `URLSerializationHelper`                                                                                                                             |
-| `Configuration::DTO`                                       | `Initialization`, `InspectResult`, `Overrides`, `ProviderScope`, `Scope`, `Target`, `Update`          | Configuration operations                                                                                                                                        |
+| DTO                                                                        | Shape                                                                                                 | Notes                                                                                                                                                           |
+| -------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `FileSystem::DTO::Stat::DTOStat`                                           | `FileType: u8`, `CreationTime: u64`, `ModificationTime: u64`, `Size: u64`, `Permissions: Option<u32>` | `Stat::Mapping::Field` records each field's native counterpart, unit and `Loss`; `Mapping::Obligations` states consumer obligations as data, not runtime checks |
+| `Workspace::DTO::Folder::WorkspaceFolder::FolderWorkspaceFolder`           | `URI: Url`, `Name: String`, `Index: usize`                                                            | `URI` uses `URLSerializationHelper`                                                                                                                             |
+| `Configuration::DTO`                                                       | `Initialization`, `InspectResult`, `Overrides`, `ProviderScope`, `Scope`, `Target`, `Update`          | Configuration operations                                                                                                                                        |
 | `Terminal::ShellIntegration::DTO::TerminalShellType::DTOTerminalShellType` | `Unknown`, `Bash`, `Fish`, `PowerShell`, `Zsh`                                                        | `#[repr(u8)]`                                                                                                                                                   |
 
 Maintain's typed `DeriveDTO::DTO::Manifest` family table
@@ -445,22 +449,22 @@ into `Project`, `Quality` and `Surface`. Both keep the original
 ## Transport Layer 🔗
 
 `Configuration/Source/Communication/Transport` is contract-only.
-`Transport::Strategy::ContractStrategy` requires `Connect`, `Disconnect`, `SendRequest`,
-`SendNotification`, `StreamEvents`, `IsConnected`, `LatencyMilliseconds`,
-`TransportKind`, `Configuration`, `SupportsStreaming`, `Capabilities` and
-`Metrics`. Every fallible operation returns `Error::MessageErrorRow` rather than a
-fabricated empty result.
+`Transport::Strategy::ContractStrategy` requires `Connect`, `Disconnect`,
+`SendRequest`, `SendNotification`, `StreamEvents`, `IsConnected`,
+`LatencyMilliseconds`, `TransportKind`, `Configuration`, `SupportsStreaming`,
+`Capabilities` and `Metrics`. Every fallible operation returns
+`Error::MessageErrorRow` rather than a fabricated empty result.
 
-| Contract                       | Behaviour                                                                                                                                                                                                                                              |
-| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `Transport::Retry::Decision`   | `DoNotRetry` when the failure is not retryable; otherwise `ReadOnly` retries, `Mutating` retries only when `Commit` is `NotStarted`, `Committed` returns `DoNotRetry`, `Unknown` returns `Unresolved`, and an unknown effect is `Unresolved`           |
-| `Transport::CircuitBreaker`    | Circuit-breaker state and configuration                                                                                                                                                                                                                |
+| Contract                       | Behaviour                                                                                                                                                                                                                                                                                                                                                                              |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Transport::Retry::Decision`   | `DoNotRetry` when the failure is not retryable; otherwise `ReadOnly` retries, `Mutating` retries only when `Commit` is `NotStarted`, `Committed` returns `DoNotRetry`, `Unknown` returns `Unresolved`, and an unknown effect is `Unresolved`                                                                                                                                           |
+| `Transport::CircuitBreaker`    | Circuit-breaker state and configuration                                                                                                                                                                                                                                                                                                                                                |
 | `Transport::Manifest`          | Typed Container rows `EntryRow`/`ChannelRow` (Body `EntryBody`/`ChannelBody`, `NoticeID` + `Body.*`; `Entry`/`Channel` remain row aliases) for entries and channels; `Wire` names `gRPCNative`, `gRPCWeb`, `TauriIPC`, `TauriChannel`, `TauriEvents`, `WebSocket`, `ElectronIPC` and `None`; `Lookup::Catalog::New` validates rows and refuses duplicate ids or unresolved channel ids |
-| `Transport::Selector`          | Admits each candidate through `Admission::Decide` before scoring; default priority order is `WASM`, then `gRPC` on `wasm32` or `IPC`, then `gRPC` elsewhere; refuses with `NotFound` when no candidate is eligible                                     |
-| `Transport::Time::Timestamp`   | `Type = u64`, microseconds since the Unix epoch; `System::TimestampSystem::Now` returns `0` on a pre-epoch clock error                                                                                                                                          |
-| `Transport::Time::Correlation` | UUID correlation ids                                                                                                                                                                                                                                   |
+| `Transport::Selector`          | Admits each candidate through `Admission::Decide` before scoring; default priority order is `WASM`, then `gRPC` on `wasm32` or `IPC`, then `gRPC` elsewhere; refuses with `NotFound` when no candidate is eligible                                                                                                                                                                     |
+| `Transport::Time::Timestamp`   | `Type = u64`, microseconds since the Unix epoch; `System::TimestampSystem::Now` returns `0` on a pre-epoch clock error                                                                                                                                                                                                                                                                 |
+| `Transport::Time::Correlation` | UUID correlation ids                                                                                                                                                                                                                                                                                                                                                                   |
 
-[`Maintain`][Maintain] 💪🏻 derives manifest rows from [Rest][Rest] ⛱️ facts,
+[`Maintain`][Maintain] 💪🏻 derives manifest rows from [`Rest`][Rest] ⛱️ facts,
 [Common][Common] 🧑🏻‍🏭 IPC/SkyEvent registries and Domain Route tables, the derived
 protocol rows in `Target/Knowledge.redb`, and Maintain's ReverseRoutes,
 HandlerRegistry, EffectClaims and ChannelServer tables, and emits the tables;
@@ -589,7 +593,7 @@ shared by every product Element:
   `<Name>_boundary refused: <detail>`.
 - `Scan::Scan_Text::Fn` strips line comments outside string and char literals;
   the gate scans text, not a Rust AST.
-- The token exception allows [Rest][Rest] ⛱️'s schema writer to write the schema
+- The token exception allows [`Rest`][Rest] ⛱️'s schema writer to write the schema
   artifact; every other forbidden-token reference stays forbidden, and product
   gates read the [`Maintain`][Maintain] 💪🏻-owned generated tables.
 
@@ -607,21 +611,21 @@ metadata maps and the `InvalidArgument` refusal.
 
 - `Configuration/Build.rs` calls `Identity::Emit::Standard::Fn()` to emit the
   package version and build identity directives.
-- `Source/prepublishOnly.sh` resolves the [Rest][Rest] ⛱️ binary through
-  `Source/RestBinary.source` and runs [Rest][Rest] ⛱️'s `Compile` verb over
+- `Source/prepublishOnly.sh` resolves the [`Rest`][Rest] ⛱️ binary through
+  `Source/RestBinary.source` and runs [`Rest`][Rest] ⛱️'s `Compile` verb over
   `Configuration/Source` into `Target`.
 - [`Maintain`][Maintain] 💪🏻 owns the build, update and format CLI. Builds are
   single-Variant through `Maintain Build --Variant <name>` or
   `Maintain Build --Profile <name>`.
 - `Configuration/Source/Runtime/Build/` owns the bundler define vocabulary:
   `Build::Define::Table` is the shared define table mirrored to
-  [Wind][Wind] 🍃's configuration defines file; `Maintain Codegen Sync` writes
+  [`Wind`][Wind] 🍃's configuration defines file; `Maintain Codegen Sync` writes
   the TypeScript mirror and its `ResolveDefines` function.
 - `Build::Dev` is the Rust provider for the dev-only defines (`__DEV__`,
   `__TRACK_DISPOSABLES__`); `Build::Increment` provides `__INCREMENT__`.
 - The shared define-table behavior tests assert the Rust table and the
-  [Wind][Wind] 🍃 TypeScript mirror agree bidirectionally without pinning a row
-  count.
+  [`Wind`][Wind] 🍃 TypeScript mirror agree bidirectionally without pinning a
+  row count.
 
 ---
 
@@ -639,7 +643,7 @@ re-listing paths or names.
 | `Probe::Extensions`   | Extension scan policy, gallery and VSIX layout                                                | Extension scanner                                                                |
 | `Probe::Environment`  | Debug-server, diagnostics and terminal environment policy                                     | Terminal handlers and debug server                                               |
 | `Profile::Layout`     | User-data directories and default files under the app-data root                               | [`Mountain`][Mountain] ⛰️ `Binary::Main::AppLifecycle`                           |
-| `RouteShell::Row`     | [Sky][Sky] 🌌 shell variants mapped onto [Wind][Wind] 🍃's route catalog                      | [`Rest`][Rest] ⛱️ `Fact::RouteShell` and the generated route-shell table         |
+| `RouteShell::Row`     | [Sky][Sky] 🌌 shell variants mapped onto [`Wind`][Wind] 🍃's route catalog                    | [`Rest`][Rest] ⛱️ `Fact::RouteShell` and the generated route-shell table         |
 | `LifecyclePhase::Row` | VS Code lifecycle phases reflected as rows                                                    | [`Rest`][Rest] ⛱️ `Fact::LifecyclePhase` and the generated lifecycle-phase table |
 | `TauriConfig::Row`    | [Mountain][Mountain] ⛰️'s Tauri configuration entries reflected as key rows                   | [`Rest`][Rest] ⛱️ `Fact::TauriConfig` and the generated Tauri-config table       |
 
@@ -677,14 +681,14 @@ failure), `Get` and `Put` (object ↔ `Map` conversion), `Redirect`, `Response`
 
 Rust integration targets are declared in `Cargo.toml` and live under `Test/`:
 
-| Test                        | Covers                                                                                                    |
-| --------------------------- | --------------------------------------------------------------------------------------------------------- |
-| `Test/Assembly.rs`          | `Compositional::Element_Assembly_Test!(Common, "Common")`: the assembly graph folds, validates and closes |
-| `Test/Boundary.rs`          | `Common::Boundary_Tests!(Common)` and the token exception for the product-owned writer                    |
-| `Test/IPCVocabulary.rs`     | IPC channel vocabulary constants, aliases, normalisation and uniqueness                                   |
-| `Test/Surface.rs`           | Surface identity classification/validation and path builder/extractor round trips                         |
+| Test                        | Covers                                                                                                                                      |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Test/Assembly.rs`          | `Compositional::Element_Assembly_Test!(Common, "Common")`: the assembly graph folds, validates and closes                                   |
+| `Test/Boundary.rs`          | `Common::Boundary_Tests!(Common)` and the token exception for the product-owned writer                                                      |
+| `Test/IPCVocabulary.rs`     | IPC channel vocabulary constants, aliases, normalisation and uniqueness                                                                     |
+| `Test/Surface.rs`           | Surface identity classification/validation and path builder/extractor round trips                                                           |
 | `Test/TypeSystem.rs`        | Container/Notice row aliases, Kind slot validation, NoticeStatus lifecycle, Facets, Channel and typed slot contracts (`Test/TypeSystem/**`) |
-| `Test/TransportManifest.rs` | Transport manifest entry, channel, wire, validation and catalog lookups                                   |
+| `Test/TransportManifest.rs` | Transport manifest entry, channel, wire, validation and catalog lookups                                                                     |
 
 TypeScript tests live under `tests/` and are discovered by `vitest.config.ts`
 (`tests/**/*.test.ts`): `tests/AsyncAbort.test.ts`, `tests/Container.test.ts`,
@@ -712,11 +716,13 @@ pnpm run type-check
 1. Add the contract module under the right namespace and export it through the
    module router (`Configuration/Source/Contract.rs`,
    `Configuration/Source/Workbench.rs` or `Configuration/Source/Services.rs`).
-2. Declare the `async trait` bounded by `Environment::RuntimeEnvironment + Send + Sync`;
-   return `Common::Enum` for failures.
+2. Declare the `async trait` bounded by
+   `Environment::RuntimeEnvironment + Send + Sync`; return `Common::Enum` for
+   failures.
 3. Add the `DTO` module and keep its fields `camelCase` on the wire.
 4. Add one effect constructor per operation that returns an
-   `Effect::Action::EffectActionRow` and clones captured arguments on each `Apply`.
+   `Effect::Action::EffectActionRow` and clones captured arguments on each
+   `Apply`.
 5. Update the matching test target and the DTO inventory when a family changes.
 
 ### Adding an Effect ⚡
@@ -749,16 +755,14 @@ pnpm run type-check
 
 ## Related Documentation 📚
 
-- [Architecture.md](./Architecture.md) - the architecture overview
-- [README.md](./README.md) - Element index, current shape and source map
-- [Mountain](https://github.com/CodeEditorLand/Mountain/tree/Current/Documentation/GitHub/Architecture.md) ⛰️ -
-  concrete contract implementations and the Echo-backed `ApplicationRunTime`
-- [Echo](https://github.com/CodeEditorLand/Echo/tree/Current/Documentation/GitHub/Architecture.md) 📣 -
-  work-stealing scheduler behind [`Mountain`][Mountain] ⛰️'s runtime
-- [RustInfrastructure](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/RustInfrastructure.md) -
-  Rust backend components
-- [Building](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/Building.md) -
-  build flow and [`Maintain`][Maintain] 💪🏻 commands
+- [Architecture.md][CommonArch] - the architecture overview
+- [README.md][CommonReadme] - Element index, current shape and source map
+- [Mountain][MountainArch] ⛰️ - concrete contract implementations and the
+  Echo-backed `ApplicationRunTime`
+- [Echo][EchoArch] 📣 - work-stealing scheduler behind
+  [`Mountain`][Mountain] ⛰️'s runtime
+- [RustInfrastructure][LandRustInfrastructure] - Rust backend components
+- [Building][LandBuilding] - build flow and [`Maintain`][Maintain] 💪🏻 commands
 
 ---
 
@@ -771,22 +775,52 @@ pnpm run type-check
 
 ## Reference Links 🔗
 
-[Air]: https://github.com/CodeEditorLand/Air
-[Cache]: https://github.com/CodeEditorLand/Cache
-[Cocoon]: https://github.com/CodeEditorLand/Cocoon
-[Common]: https://github.com/CodeEditorLand/Common
-[Echo]: https://github.com/CodeEditorLand/Echo
+[Air]:
+	https://github.com/CodeEditorLand/Air/blob/Current/Documentation/GitHub/README.md
+[Cache]:
+	https://github.com/CodeEditorLand/Cache/blob/Current/Documentation/GitHub/README.md
+[Cocoon]:
+	https://github.com/CodeEditorLand/Cocoon/blob/Current/Documentation/GitHub/README.md
+[Common]:
+	https://github.com/CodeEditorLand/Common/blob/Current/Documentation/GitHub/README.md
+[Echo]:
+	https://github.com/CodeEditorLand/Echo/blob/Current/Documentation/GitHub/README.md
 [Editor]: https://github.com/DependencyCodeEditorLand/Editor
-[Exchange]: https://github.com/CodeEditorLand/Exchange
-[Grove]: https://github.com/CodeEditorLand/Grove
+[Exchange]:
+	https://github.com/CodeEditorLand/Exchange/blob/Current/Documentation/GitHub/README.md
+[Grove]:
+	https://github.com/CodeEditorLand/Grove/blob/Current/Documentation/GitHub/README.md
 [Land]: https://github.com/CodeEditorLand/Land
-[Maintain]: https://github.com/CodeEditorLand/Maintain
-[Mist]: https://github.com/CodeEditorLand/Mist
-[Mountain]: https://github.com/CodeEditorLand/Mountain
-[Rest]: https://github.com/CodeEditorLand/Rest
-[SideCar]: https://github.com/CodeEditorLand/SideCar
-[Sky]: https://github.com/CodeEditorLand/Sky
-[Vine]: https://github.com/CodeEditorLand/Vine
+[Maintain]:
+	https://github.com/CodeEditorLand/Maintain/blob/Current/Documentation/GitHub/README.md
+[Mist]:
+	https://github.com/CodeEditorLand/Mist/blob/Current/Documentation/GitHub/README.md
+[Mountain]:
+	https://github.com/CodeEditorLand/Mountain/blob/Current/Documentation/GitHub/README.md
+[Rest]:
+	https://github.com/CodeEditorLand/Rest/blob/Current/Documentation/GitHub/README.md
+[SideCar]:
+	https://github.com/CodeEditorLand/SideCar/blob/Current/Documentation/GitHub/README.md
+[Sky]:
+	https://github.com/CodeEditorLand/Sky/blob/Current/Documentation/GitHub/README.md
+[Vine]:
+	https://github.com/CodeEditorLand/Vine/blob/Current/Documentation/GitHub/README.md
 [Water]: https://github.com/CodeEditorLand/Water
-[Wind]: https://github.com/CodeEditorLand/Wind
-[Worker]: https://github.com/CodeEditorLand/Worker
+[Wind]:
+	https://github.com/CodeEditorLand/Wind/blob/Current/Documentation/GitHub/README.md
+[Worker]:
+	https://github.com/CodeEditorLand/Worker/blob/Current/Documentation/GitHub/README.md
+[CommonArch]:
+	https://github.com/CodeEditorLand/Common/blob/Current/Documentation/GitHub/Architecture.md
+[LandAlgebra]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/ContainerCarrierAlgebra.md
+[CommonReadme]:
+	https://github.com/CodeEditorLand/Common/blob/Current/Documentation/GitHub/README.md
+[MountainArch]:
+	https://github.com/CodeEditorLand/Mountain/blob/Current/Documentation/GitHub/Architecture.md
+[EchoArch]:
+	https://github.com/CodeEditorLand/Echo/blob/Current/Documentation/GitHub/Architecture.md
+[LandRustInfrastructure]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/RustInfrastructure.md
+[LandBuilding]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Building.md

@@ -27,6 +27,7 @@
 pub fn Fn(
 	ChannelIdentifier:String,
 ) -> Action::EffectActionRow<Arc<dyn Manager::OutputManagerTrait>, Common::ErrorCommon, ()> {
+
 	Action::EffectActionRow::New(Arc::new(move |Capability:Arc<dyn Manager::OutputManagerTrait>| {
 		let IdentifierClone = ChannelIdentifier.clone();
 
@@ -37,4 +38,5 @@ pub fn Fn(
 use std::sync::Arc;
 
 use super::Manager;
+
 use crate::{Effect::Action, Error::Common};

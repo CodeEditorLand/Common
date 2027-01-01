@@ -21,27 +21,17 @@
 
 import { describe, expect, it } from "vitest";
 
-import CreateServiceContainer from "../Configuration/Source/ServiceContainer/Function/CreateContainer.js";
-
-import CreateServiceLayer from "../Configuration/Source/ServiceContainer/Function/CreateLayer.js";
-
-import CreateMockServiceLayer from "../Configuration/Source/ServiceContainer/Function/CreateMockLayer.js";
-
-import CreateServiceToken from "../Configuration/Source/ServiceContainer/Function/CreateToken.js";
-
 import Async from "../Configuration/Source/EffectSmol/Value/Async.js";
-
 import createPubSub from "../Configuration/Source/PubSub/Function/CreatePubSub.js";
-
 import createRef from "../Configuration/Source/Ref/Function/CreateRef.js";
-
 import Err from "../Configuration/Source/Result/Function/Err.js";
-
 import isErr from "../Configuration/Source/Result/Function/IsErr.js";
-
 import isOk from "../Configuration/Source/Result/Function/IsOk.js";
-
 import Ok from "../Configuration/Source/Result/Function/Ok.js";
+import CreateServiceContainer from "../Configuration/Source/ServiceContainer/Function/CreateContainer.js";
+import CreateServiceLayer from "../Configuration/Source/ServiceContainer/Function/CreateLayer.js";
+import CreateMockServiceLayer from "../Configuration/Source/ServiceContainer/Function/CreateMockLayer.js";
+import CreateServiceToken from "../Configuration/Source/ServiceContainer/Function/CreateToken.js";
 
 // ──────────────────────────────────────────────
 // Async (replaces Effect<T, E>)

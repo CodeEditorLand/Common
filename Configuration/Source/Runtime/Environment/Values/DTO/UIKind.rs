@@ -4,6 +4,7 @@
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[repr(u8)]
 pub enum DTOUIKind {
+
 	/// A desktop window.
 	Desktop = 1,
 

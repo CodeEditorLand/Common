@@ -4,6 +4,7 @@
 /// `/v1/traces` and `Plaintext`.
 #[test]
 fn Fn() {
+
 	let Parsed = Parse("http://127.0.0.1:4318").expect("plaintext endpoint");
 
 	assert_eq!(Parsed.HostPort, "127.0.0.1:4318");

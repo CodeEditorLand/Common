@@ -20,9 +20,13 @@ pub fn Fn(
 	PositionDTO:Position::DTOPosition,
 ) -> Action::EffectActionRow<
 	Arc<dyn Registry::ContractRegistryTrait>,
+
 	Common::ErrorCommon,
+
 	Option<Vec<Location::DTOLocation>>,
+
 > {
+
 	Action::EffectActionRow::New(Arc::new(move |Registry:Arc<dyn Registry::ContractRegistryTrait>| {
 		let DocumentURIClone = DocumentURI.clone();
 

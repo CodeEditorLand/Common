@@ -3,6 +3,7 @@
 /// The projected defaults equal `Struct::default` for every field.
 #[test]
 fn Fn() {
+
 	let Shared = Config::MessageConfiguration::default();
 
 	let View = RetryConfigurationRow::from(&Shared);
@@ -19,4 +20,5 @@ fn Fn() {
 }
 
 use super::super::RetryConfigurationRow;
+
 use crate::Transport::Config;

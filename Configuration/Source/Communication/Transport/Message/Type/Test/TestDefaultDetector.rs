@@ -3,6 +3,7 @@
 /// The default detector reports gRPC as available.
 #[test]
 fn Fn() {
+
 	assert!(Default::TypeDefault::ListAvailable().contains(&TransportMessageEnum::gRPC));
 }
 

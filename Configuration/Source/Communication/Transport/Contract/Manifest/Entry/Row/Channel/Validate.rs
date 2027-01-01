@@ -1,6 +1,7 @@
 //! # Transport::Manifest::Entry::Row::Channel::Validate: validate this channel row's own fields
 
 impl super::RowChannelRow {
+
 	/// Validate this channel row's own fields.
 	///
 	/// # Errors
@@ -36,4 +37,5 @@ impl super::RowChannelRow {
 }
 
 use crate::Transport::Manifest::Validate::CheckIdentifier;
+
 use super::super::super::Vocabulary::Wire::VocabularyWire as Wire;

@@ -46,6 +46,7 @@ pub mod DTO;
 /// control.
 #[async_trait]
 pub trait ContractDebug: Environment::RuntimeEnvironment + Send + Sync {
+
 	/// Registers a provider for resolving debug configurations from an
 	/// extension.
 	///
@@ -146,6 +147,7 @@ pub trait ContractDebug: Environment::RuntimeEnvironment + Send + Sync {
 	///
 	/// Returns `Common::Enum` when the session cannot be stopped.
 	async fn StopDebugging(&self, SessionID:String)
+
 	-> Result<(), Common::ErrorCommon>;
 
 	/// Returns every debug session.
@@ -408,7 +410,9 @@ pub trait ContractDebug: Environment::RuntimeEnvironment + Send + Sync {
 }
 
 use async_trait::async_trait;
+
 use serde_json::Value;
+
 use url::Url;
 
 use crate::{Environment, Error::Common};

@@ -8,6 +8,7 @@
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
 pub struct FolderWorkspaceFolderRef {
+
 	/// Folder URI string.
 	#[serde(rename = "uri", alias = "uRI")]
 	pub URI:String,
@@ -17,7 +18,9 @@ pub struct FolderWorkspaceFolderRef {
 }
 
 use serde::{Deserialize, Serialize};
+
 use serde_json::Value;
+
 use url::Url;
 
 use crate::Utility::URLSerializationHelper;

@@ -17,6 +17,7 @@
 #[derive(Serialize, Deserialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
 pub struct DTOGroup {
+
 	/// The handle of the provider that owns this group.
 	pub ProviderHandle:u32,
 
@@ -25,6 +26,7 @@ pub struct DTOGroup {
 
 	/// The human-readable label shown in the SCM view.
 	pub Label:String,
+
 	// Add other properties like `HideWhenEmpty`, etc.
 }
 

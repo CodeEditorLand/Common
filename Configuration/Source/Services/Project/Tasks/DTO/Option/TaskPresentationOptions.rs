@@ -4,6 +4,7 @@
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct OptionTaskPresentationOptions {
+
 	/// Whether the terminal is revealed.
 	pub Reveal:Option<super::TaskRevealKind::OptionTaskRevealKind>,
 
@@ -27,4 +28,5 @@ pub struct OptionTaskPresentationOptions {
 }
 
 use serde::{Deserialize, Serialize};
+
 use serde_json::Value;

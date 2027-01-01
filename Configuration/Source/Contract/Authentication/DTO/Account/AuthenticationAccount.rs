@@ -4,6 +4,7 @@
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
 pub struct AccountAuthenticationAccount {
+
 	/// The account's stable identifier.
 	#[serde(rename = "id", alias = "iD")]
 	pub ID:String,

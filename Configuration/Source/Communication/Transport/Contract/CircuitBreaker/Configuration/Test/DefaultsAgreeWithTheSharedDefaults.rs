@@ -4,6 +4,7 @@
 /// reset timeout.
 #[test]
 fn Fn() {
+
 	let View = CircuitBreakerConfigurationRow::from(&Config::MessageConfiguration::default());
 
 	let Fallback = CircuitBreakerConfigurationRow::default();
@@ -14,4 +15,5 @@ fn Fn() {
 }
 
 use super::super::CircuitBreakerConfigurationRow;
+
 use crate::Transport::Config;

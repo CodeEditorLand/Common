@@ -11,12 +11,18 @@
 
 #[test]
 fn Fn() {
+
 	for Root in [
 		Roots::Root::Const,
+
 		Roots::SourceRoot::Const,
+
 		Roots::GeneratedRoot::Const,
+
 		Roots::SurfaceGeneratedRoot::Const,
+
 		Roots::SurfaceOverrideRoot::Const,
+
 		Roots::RestGeneratedRoot::Const,
 	] {
 		assert!(!Root.is_empty(), "path root must be non-empty");

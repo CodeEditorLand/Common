@@ -21,7 +21,6 @@
 import { describe, expect, it } from "vitest";
 
 import * as GeneratedValueConverters from "../TypeScript/Generated/ValueConverters.js";
-
 import {
 	DebugStackFrameFromUpstream,
 	DebugStackFrameToUpstream,
@@ -44,7 +43,6 @@ import {
 	TextEditFromUpstream,
 	TextEditToUpstream,
 } from "../TypeScript/Generated/ValueConverters.js";
-
 import {
 	SelectionFromUpstream as CompactSelectionFromUpstream,
 	SelectionToUpstream as CompactSelectionToUpstream,

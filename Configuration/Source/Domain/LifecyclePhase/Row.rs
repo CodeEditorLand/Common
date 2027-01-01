@@ -19,6 +19,7 @@
 /// One lifecycle phase row reflected from VS Code's `LifecyclePhase` enum.
 #[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct Row {
+
 	/// The enum member name (e.g. `Starting`, `Ready`, `Restored`,
 	/// `Eventually`).
 	pub Name:String,

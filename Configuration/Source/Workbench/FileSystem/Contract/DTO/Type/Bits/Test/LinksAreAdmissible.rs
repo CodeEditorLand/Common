@@ -4,6 +4,7 @@
 /// the closed enum cannot name.
 #[test]
 fn Fn() {
+
 	let LinkToFile = BitsRecordRow::New(File | SymbolicLink);
 
 	assert!(LinkToFile.IsAdmissible());

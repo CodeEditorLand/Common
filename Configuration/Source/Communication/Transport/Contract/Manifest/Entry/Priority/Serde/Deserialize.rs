@@ -4,6 +4,7 @@
 pub fn Fn<'de, D>(State:D) -> Result<Priority::ChannelPriorityEnum, D::Error>
 where
 	D: Deserializer<'de>, {
+
 	let Raw = String::deserialize(State)?;
 
 	super::super::FromName::Fn(&Raw).ok_or_else(|| {

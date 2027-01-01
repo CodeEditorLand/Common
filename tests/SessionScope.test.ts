@@ -19,7 +19,6 @@
 import { describe, expect, it } from "vitest";
 
 import { ValidateContainer } from "../TypeScript/Function/Container.js";
-
 import {
 	CreateSessionScope,
 	type FencedOutcome,
@@ -130,13 +129,19 @@ describe("SessionScope", () => {
 
 		const Stale = { Current: Second, Kind: "Stale", Supplied: First };
 
-		expect(Outcome(Scope.InsertAtGeneration(First, "stale", 2))).toEqual(Stale);
+		expect(Outcome(Scope.InsertAtGeneration(First, "stale", 2))).toEqual(
+			Stale,
+		);
 
 		expect(Outcome(Scope.GetAtGeneration(First, "old"))).toEqual(Stale);
 
-		expect(Outcome(Scope.ContainsAtGeneration(First, "stale"))).toEqual(Stale);
+		expect(Outcome(Scope.ContainsAtGeneration(First, "stale"))).toEqual(
+			Stale,
+		);
 
-		expect(Outcome(Scope.RemoveAtGeneration(First, "stale"))).toEqual(Stale);
+		expect(Outcome(Scope.RemoveAtGeneration(First, "stale"))).toEqual(
+			Stale,
+		);
 
 		expect(Outcome(Scope.ClearAtGeneration(First))).toEqual(Stale);
 
@@ -192,7 +197,9 @@ describe("SessionScope", () => {
 			Value: true,
 		});
 
-		expect(Outcome(Watched.AddAtGeneration(First, "publisher.one"))).toEqual({
+		expect(
+			Outcome(Watched.AddAtGeneration(First, "publisher.one")),
+		).toEqual({
 			Kind: "Applied",
 			Value: true,
 		});
@@ -220,7 +227,9 @@ describe("SessionScope", () => {
 			Value: true,
 		});
 
-		expect(Outcome(Watched.AddAtGeneration(Second, "publisher.two"))).toEqual({
+		expect(
+			Outcome(Watched.AddAtGeneration(Second, "publisher.two")),
+		).toEqual({
 			Kind: "Applied",
 			Value: true,
 		});
@@ -234,24 +243,28 @@ describe("SessionScope", () => {
 		const Third = Terminals.Generation();
 
 		expect(
-			Outcome(Terminals.InsertAtGeneration(First, "ext-terminal-1", 10)).Kind,
+			Outcome(Terminals.InsertAtGeneration(First, "ext-terminal-1", 10))
+				.Kind,
 		).toBe("Stale");
 
 		expect(
-			Outcome(Terminals.InsertAtGeneration(Second, "ext-terminal-2", 20)).Kind,
+			Outcome(Terminals.InsertAtGeneration(Second, "ext-terminal-2", 20))
+				.Kind,
 		).toBe("Stale");
 
 		expect(Outcome(Providers.AddAtGeneration(First, 1)).Kind).toBe("Stale");
 
-		expect(Outcome(Providers.AddAtGeneration(Second, 2)).Kind).toBe("Stale");
-
-		expect(Outcome(Watched.AddAtGeneration(First, "publisher.one")).Kind).toBe(
+		expect(Outcome(Providers.AddAtGeneration(Second, 2)).Kind).toBe(
 			"Stale",
 		);
 
-		expect(Outcome(Watched.AddAtGeneration(Second, "publisher.two")).Kind).toBe(
-			"Stale",
-		);
+		expect(
+			Outcome(Watched.AddAtGeneration(First, "publisher.one")).Kind,
+		).toBe("Stale");
+
+		expect(
+			Outcome(Watched.AddAtGeneration(Second, "publisher.two")).Kind,
+		).toBe("Stale");
 
 		expect(Terminals.IsEmpty()).toBe(true);
 
@@ -268,7 +281,9 @@ describe("SessionScope", () => {
 			Value: true,
 		});
 
-		expect(Outcome(Watched.AddAtGeneration(Third, "publisher.three"))).toEqual({
+		expect(
+			Outcome(Watched.AddAtGeneration(Third, "publisher.three")),
+		).toEqual({
 			Kind: "Applied",
 			Value: true,
 		});

@@ -17,6 +17,7 @@
 /// The DTO value kind of one converted field.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ConverterKindEnum {
+
 	/// An unsigned integer (`u32`).
 	Number,
 
@@ -55,10 +56,12 @@ pub enum ConverterKindEnum {
 }
 
 impl ConverterKindEnum {
+
 	/// Whether the DTO field is an `Option`.
 	pub fn Is_Optional(&self) -> bool {
 		matches!(
 			self,
+
 			ConverterKindEnum::OptionalText
 				| ConverterKindEnum::OptionalBoolean
 				| ConverterKindEnum::OptionalNumber

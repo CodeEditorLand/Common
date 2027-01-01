@@ -25,6 +25,7 @@
 /// parse, and provide information about installed extensions.
 #[async_trait]
 pub trait ContractExtensionManagement: Environment::RuntimeEnvironment + Send + Sync {
+
 	/// Retrieves the metadata for all successfully scanned extensions.
 	///
 	/// # Returns
@@ -169,6 +170,7 @@ pub trait ContractExtensionManagement: Environment::RuntimeEnvironment + Send + 
 }
 
 use async_trait::async_trait;
+
 use serde_json::Value;
 
 use crate::{Environment, Error::Common};

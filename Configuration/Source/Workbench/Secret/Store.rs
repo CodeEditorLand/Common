@@ -33,6 +33,7 @@ pub fn Fn(
 
 	Value:String,
 ) -> Action::EffectActionRow<Arc<dyn Provider::SecretProviderTrait>, Common::ErrorCommon, ()> {
+
 	Action::EffectActionRow::New(Arc::new(move |Capability:Arc<dyn Provider::SecretProviderTrait>| {
 		let ExtensionIdentifierClone = ExtensionIdentifier.clone();
 
@@ -51,4 +52,5 @@ pub fn Fn(
 use std::sync::Arc;
 
 use super::Provider;
+
 use crate::{Effect::Action, Error::Common};

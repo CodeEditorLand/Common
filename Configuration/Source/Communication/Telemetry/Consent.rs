@@ -40,6 +40,7 @@
 /// Closed runtime telemetry level, matching the ext-host telemetry projection.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum TelemetryLevelEnum {
+
 	/// Telemetry is switched off; nothing may leave the device.
 	Off,
 
@@ -56,6 +57,7 @@ pub enum TelemetryLevelEnum {
 /// Closed event severity class used for consent decisions.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum TelemetryKindEnum {
+
 	/// A crash report.
 	Crash,
 
@@ -69,6 +71,7 @@ pub enum TelemetryKindEnum {
 /// The closed OS, enterprise or managed-settings telemetry policy answer.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum TelemetryPolicyEnum {
+
 	/// No policy value restricts telemetry.
 	Unset,
 
@@ -80,6 +83,7 @@ pub enum TelemetryPolicyEnum {
 }
 
 impl TelemetryPolicyEnum {
+
 	/// Projects one policy text for `telemetry.telemetryLevel`: `off`/`none`/`0`
 	/// is `Disabled`, `crash`/`error`/`all`/`usage` is `Level`, any other
 	/// value is `Unset`.
@@ -113,6 +117,7 @@ impl TelemetryPolicyEnum {
 /// OS/enterprise policy answer.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct TelemetryConsentRow {
+
 	/// The configured telemetry level.
 	pub Level:TelemetryLevelEnum,
 
@@ -125,6 +130,7 @@ pub struct TelemetryConsentRow {
 }
 
 impl TelemetryLevelEnum {
+
 	/// Projects the ext-host telemetry level number (0 none, 1 crash, 2 error,
 	/// 3 usage/all); any other number is `Off`.
 	pub fn From_Number(Value:u64) -> Self {
@@ -164,6 +170,7 @@ impl TelemetryLevelEnum {
 
 			TelemetryLevelEnum::Error => matches!(
 				Kind,
+
 				TelemetryKindEnum::Crash | TelemetryKindEnum::Error
 			),
 
@@ -173,6 +180,7 @@ impl TelemetryLevelEnum {
 }
 
 impl TelemetryConsentRow {
+
 	/// Builds one consent decision from a level and the product switch; no
 	/// policy value restricts it.
 	pub fn New(Level:TelemetryLevelEnum, Product_Enabled:bool) -> Self {
@@ -262,16 +270,19 @@ mod Test {
 	fn Unknown_Values_Read_Off() {
 		assert_eq!(
 			TelemetryLevelEnum::From_Number(9),
+
 			TelemetryLevelEnum::Off
 		);
 
 		assert_eq!(
 			TelemetryLevelEnum::From_Text("verbose"),
+
 			TelemetryLevelEnum::Off
 		);
 
 		assert_eq!(
 			TelemetryLevelEnum::From_Text("ALL"),
+
 			TelemetryLevelEnum::All
 		);
 	}
@@ -303,26 +314,31 @@ mod Test {
 	fn Policy_Text_Projects_Disabled_Cap_Or_Unset() {
 		assert_eq!(
 			TelemetryPolicyEnum::From_Text("off"),
+
 			TelemetryPolicyEnum::Disabled
 		);
 
 		assert_eq!(
 			TelemetryPolicyEnum::From_Text("0"),
+
 			TelemetryPolicyEnum::Disabled
 		);
 
 		assert_eq!(
 			TelemetryPolicyEnum::From_Text("ERROR"),
+
 			TelemetryPolicyEnum::Level(TelemetryLevelEnum::Error)
 		);
 
 		assert_eq!(
 			TelemetryPolicyEnum::From_Text("all"),
+
 			TelemetryPolicyEnum::Level(TelemetryLevelEnum::All)
 		);
 
 		assert_eq!(
 			TelemetryPolicyEnum::From_Text("verbose"),
+
 			TelemetryPolicyEnum::Unset
 		);
 

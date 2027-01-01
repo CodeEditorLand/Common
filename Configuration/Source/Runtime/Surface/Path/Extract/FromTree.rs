@@ -3,6 +3,7 @@
 /// Extracts the surface id under `Prefix`, requiring a `/` separator and `.rs`
 /// suffix.
 pub(super) fn Fn<'a>(Prefix:&str, File:&'a str) -> Option<&'a str> {
+
 	let Relative = File.strip_prefix(Prefix)?.strip_prefix('/')?;
 
 	let Surface = Relative.strip_suffix(".rs")?;

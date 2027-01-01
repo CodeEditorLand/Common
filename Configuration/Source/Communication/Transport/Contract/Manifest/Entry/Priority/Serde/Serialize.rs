@@ -4,6 +4,7 @@
 pub fn Fn<S>(Value:&Priority::ChannelPriorityEnum, State:S) -> Result<S::Ok, S::Error>
 where
 	S: Serializer, {
+
 	State.serialize_str(super::super::Name::Fn(Value))
 }
 

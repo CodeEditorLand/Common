@@ -73,6 +73,7 @@ macro_rules! DefineSkyEvents {
 				.iter()
 				.map(|Variant| {
 					let Wire = Variant.Wire();
+
 					let Channel = crate::Notice::Channel {
 						ChannelKind:crate::Notice::ChannelKind::Enum::SkyEvent,
 						ChannelID:Wire.to_string(),
@@ -99,6 +100,7 @@ macro_rules! DefineSkyEvents {
 						Compression:String::new(),
 						Transport_Hint:String::from("TauriEvents"),
 					};
+
 					super::Channel::Row(Wire.to_string(), Channel)
 				})
 				.collect()
@@ -607,26 +609,47 @@ DefineSkyEvents! {
 /// as the generated `SkyChannels` `DomMirror` column.
 pub const DomMirrors:&[(&str, &str)] = &[
 	("sky://commands/executed", "cel:commands:executed"),
+
 	("sky://debug/breakpointsChanged", "cel:debug:breakpoints-changed"),
+
 	("sky://debug/stopped", "cel:debug:stopped"),
+
 	("sky://editor/active-changed", "cel:editor:active-changed"),
+
 	("sky://language/server-status", "cel:language:server-status"),
+
 	("sky://storage/changed", "cel:storage:changed"),
+
 	("sky://task/completed", "cel:task:completed"),
+
 	("sky://test/payload", "cel:test:payload"),
+
 	("sky://webview/configuration-update", "cel:webview:configuration-update"),
+
 	("sky://webview/keybindings-update", "cel:webview:keybindings-update"),
+
 	("sky://webview/ready", "cel:webview:ready"),
+
 	("sky://webview/theme-update", "cel:webview:theme-update"),
+
 	("sky://workspace/enter", "cel:workspace:enter"),
+
 	("sky://debug/stop", "cel:debug:stop"),
+
 	("sky://documents/renamed", "cel:documents:renamed"),
+
 	("sky://vfs/fileChange", "cel:vfs:fileChange"),
+
 	("sky://webview/created", "cel:webview:created"),
+
 	("sky://webview/disposed", "cel:webview:disposed"),
+
 	("sky://webview/findInFrame", "cel:webview:findInFrame"),
+
 	("sky://webview/options-changed", "cel:webview:options-changed"),
+
 	("sky://webview/revealed", "cel:webview:revealed"),
+
 	("sky://webview/stopFindInFrame", "cel:webview:stopFindInFrame"),
 ];
 
@@ -643,7 +666,9 @@ mod Test {
 			assert_eq!(
 				*Variant,
 				Enum::from_str(Wire).expect("round-trip"),
+
 				"{} failed round-trip",
+
 				Wire
 			);
 		}
@@ -655,7 +680,9 @@ mod Test {
 		for Variant in Enum::All() {
 			assert!(
 				Variant.AsStr().starts_with("sky://"),
+
 				"{} does not use the sky:// scheme",
+
 				Variant.AsStr()
 			);
 		}
@@ -677,7 +704,9 @@ mod Test {
 		for Variant in Enum::All() {
 			assert!(
 				Seen.insert(Variant.AsStr()),
+
 				"duplicate wire: {}",
+
 				Variant.AsStr()
 			);
 		}
@@ -690,8 +719,11 @@ mod Test {
 		for Variant in Enum::All() {
 			assert_eq!(
 				Variant.AsStr(),
+
 				Variant.Wire(),
+
 				"{} Wire constant drifted from AsStr",
+
 				Variant.Name()
 			);
 		}

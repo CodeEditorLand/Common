@@ -4,6 +4,7 @@
 /// and a maximum delay below the base delay.
 #[test]
 fn Fn() {
+
 	assert!(RetryConfigurationRow::default().Validate().is_ok());
 
 	assert!(

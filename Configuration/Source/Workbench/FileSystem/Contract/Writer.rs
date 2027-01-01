@@ -23,6 +23,7 @@
 /// allows capabilities to be granted on a need-to-know basis.
 #[async_trait]
 pub trait ContractWriter: Environment::RuntimeEnvironment + Send + Sync {
+
 	/// Writes byte content to a file.
 	///
 	/// # Errors

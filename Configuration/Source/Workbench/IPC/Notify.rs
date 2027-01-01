@@ -27,6 +27,7 @@ pub fn Fn(
 
 	Parameters:Value,
 ) -> Action::EffectActionRow<Arc<dyn Provider::IPCProviderTrait>, Common::ErrorCommon, ()> {
+
 	Action::EffectActionRow::New(Arc::new(move |Capability:Arc<dyn Provider::IPCProviderTrait>| {
 		let SideCarIdentifierClone = SideCarIdentifier.clone();
 
@@ -38,7 +39,9 @@ pub fn Fn(
 			Capability
 				.SendNotificationToSideCar(
 					SideCarIdentifierClone,
+
 					MethodClone,
+
 					ParametersClone,
 				)
 				.await
@@ -51,4 +54,5 @@ use std::sync::Arc;
 use serde_json::Value;
 
 use super::Provider;
+
 use crate::{Effect::Action, Error::Common};

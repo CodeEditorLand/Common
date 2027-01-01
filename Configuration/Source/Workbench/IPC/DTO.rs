@@ -190,7 +190,9 @@ mod Test {
 		for Target in Enum::All() {
 			assert!(
 				Seen.insert(Target.AsStr()),
+
 				"duplicate target prefix: {}",
+
 				Target.AsStr()
 			);
 		}

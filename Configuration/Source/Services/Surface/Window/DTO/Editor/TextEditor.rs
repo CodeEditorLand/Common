@@ -4,6 +4,7 @@
 #[derive(Serialize, Deserialize, Debug, Clone, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct EditorTextEditor {
+
 	/// The URI of the edited document.
 	#[serde(
 		rename = "documentUri",

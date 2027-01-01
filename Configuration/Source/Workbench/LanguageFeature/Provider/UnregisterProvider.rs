@@ -25,6 +25,7 @@
 pub fn Fn(
 	Handle:u32,
 ) -> Action::EffectActionRow<Arc<dyn Registry::ContractRegistryTrait>, Common::ErrorCommon, ()> {
+
 	Action::EffectActionRow::New(Arc::new(move |Registry:Arc<dyn Registry::ContractRegistryTrait>| {
 		Box::pin(async move { Registry.UnregisterProvider(Handle).await })
 	}))

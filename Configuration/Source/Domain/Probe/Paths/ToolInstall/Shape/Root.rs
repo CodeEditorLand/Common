@@ -3,6 +3,7 @@
 #[derive(Debug)]
 /// One tool install root row.
 pub struct ShapeRootRow {
+
 	/// Tool key the row belongs to.
 	pub Tool:&'static str,
 

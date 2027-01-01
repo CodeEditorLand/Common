@@ -4,6 +4,7 @@
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct QuickDiffQuickDiffState {
+
 	/// The URI of the modified resource.
 	#[serde(rename = "modifiedUri", alias = "modifiedURI")]
 	pub ModifiedURI:String,
@@ -17,4 +18,5 @@ pub struct QuickDiffQuickDiffState {
 }
 
 use serde::{Deserialize, Serialize};
+
 use serde_json::Value;

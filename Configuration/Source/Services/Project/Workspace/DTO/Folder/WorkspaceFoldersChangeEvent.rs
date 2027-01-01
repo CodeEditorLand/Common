@@ -4,6 +4,7 @@
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct FolderWorkspaceFoldersChangeEvent {
+
 	/// The folders added to the workspace.
 	pub Added:Vec<super::WorkspaceFolder::FolderWorkspaceFolder>,
 
@@ -12,7 +13,9 @@ pub struct FolderWorkspaceFoldersChangeEvent {
 }
 
 use serde::{Deserialize, Serialize};
+
 use serde_json::Value;
+
 use url::Url;
 
 use crate::Utility::URLSerializationHelper;

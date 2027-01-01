@@ -3,8 +3,10 @@
 /// The recommended delay for each retryable code and zero otherwise.
 #[test]
 fn Fn() {
+
 	assert_eq!(
 		Code::StrategyCodeEnum::ConnectionFailed.RecommendedRetryDelayMilliseconds(),
+
 		1000
 	);
 
@@ -12,11 +14,13 @@ fn Fn() {
 
 	assert_eq!(
 		Code::StrategyCodeEnum::RateLimited.RecommendedRetryDelayMilliseconds(),
+
 		2000
 	);
 
 	assert_eq!(
 		Code::StrategyCodeEnum::InvalidRequest.RecommendedRetryDelayMilliseconds(),
+
 		0
 	);
 }

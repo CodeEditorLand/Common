@@ -84,16 +84,25 @@ pub mod Validate;
 mod Test;
 
 pub use Kind::Enum as SurfaceKind;
+
 pub use Measurement::Struct as SurfaceMeasurement;
+
 pub use Pattern::{
+
 	CommunicationPattern,
+
 	Enum as SurfacePatternKind,
+
 	SurfacePattern,
 };
+
 pub use Runtime::{Bridge, Surface, Surface as SurfaceContract};
+
 pub use State::{Implementation, Lifecycle, Verification};
 
 pub use crate::{
+
 	Notice::SurfaceDescriptor,
+
 	Runtime::Surface::{Identity, Path},
 };

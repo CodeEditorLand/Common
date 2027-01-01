@@ -39,9 +39,7 @@ import {
 	TAURI_CANCEL_TYPE_FIELD,
 	TAURI_RECEIVE_COMMAND,
 } from "../Generated/TransportPolicy/Constants.js";
-
 import { SystemClock, type Clock } from "./Clock.js";
-
 import RecordDiagnostic, { DiagnosticEvent } from "./RecordDiagnostic.js";
 
 /** Tauri invoke signature the envelope needs. */

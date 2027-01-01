@@ -2,6 +2,7 @@
 
 /// Build one owned manifest entry per packed column row, in declaration order.
 pub fn Fn(Columns:&super::super::Columns::Entry::ColumnsEntryRow) -> Vec<EntryRow> {
+
 	let Strings = Columns.Strings;
 
 	let Count = Columns.ID.len();
@@ -14,7 +15,9 @@ pub fn Fn(Columns:&super::super::Columns::Entry::ColumnsEntryRow) -> Vec<EntryRo
 				Source => {
 					ShapeRef::New(
 						Text(Strings, Columns.ShapeName, Index),
+
 						Text(Strings, Columns.ShapeSchemaID, Index),
+
 						Source,
 					)
 				},
@@ -29,6 +32,7 @@ pub fn Fn(Columns:&super::super::Columns::Entry::ColumnsEntryRow) -> Vec<EntryRo
 					|Domain| {
 						EffectClaimRef::New(
 							Domain,
+
 							Text(Strings, Columns.EffectClaimMethod, Index),
 						)
 					},
@@ -58,7 +62,9 @@ pub fn Fn(Columns:&super::super::Columns::Entry::ColumnsEntryRow) -> Vec<EntryRo
 
 				Handler:HandlerRef::New(
 					Text(Strings, Columns.HandlerWire, Index),
+
 					Text(Strings, Columns.HandlerModule, Index),
+
 					Text(Strings, Columns.HandlerFunction, Index),
 				),
 
@@ -80,6 +86,7 @@ pub fn Fn(Columns:&super::super::Columns::Entry::ColumnsEntryRow) -> Vec<EntryRo
 
 /// The string at `Column[Index]` in the shared pool.
 fn Text(Strings:&[&'static str], Column:&[u16], Index:usize) -> &'static str {
+
 	Strings[Column[Index] as usize]
 }
 
@@ -92,6 +99,7 @@ fn Optional(
 
 	Index:usize,
 ) -> Option<&'static str> {
+
 	match Text(Strings, Column, Index) {
 		"" => None,
 

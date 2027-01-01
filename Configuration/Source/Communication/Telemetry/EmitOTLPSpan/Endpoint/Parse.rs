@@ -10,6 +10,7 @@
 /// Returns `Err` with a static message when `Endpoint` starts with
 /// `https://`, because the raw exporter has no TLS.
 pub(crate) fn Fn(Endpoint:&str) -> Result<super::EmitOTLPSpanEndpoint, &'static str> {
+
 	let WithoutScheme = match Endpoint.strip_prefix("https://") {
 		Some(_) => {
 			return Err("an https collector endpoint needs TLS, which the \

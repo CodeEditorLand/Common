@@ -32,22 +32,17 @@
 import { describe, expect, it } from "vitest";
 
 import * as Barrel from "../TypeScript/Generated/Contract/CrossLanguage.js";
-
 import * as Output from "../TypeScript/Generated/Contract/CrossLanguage/Output.js";
-
 import {
 	SCMRawResourceCodec,
 	SCMRawResourceSpliceCodec,
 } from "../TypeScript/Generated/Contract/CrossLanguage/SourceControl.js";
-
 import {
 	AccessibilityInformationCodec,
 	StatusBarEntryPayloadCodec,
 	StatusBarItemDTOCodec,
 } from "../TypeScript/Generated/Contract/CrossLanguage/StatusBar.js";
-
 import { StorageChangeEventDTOCodec } from "../TypeScript/Generated/Contract/CrossLanguage/Storage.js";
-
 import {
 	ITreeItemCheckboxStateCodec,
 	ITreeItemLabelCodec,

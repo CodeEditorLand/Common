@@ -29,11 +29,13 @@ use Common::Notice::{
 
 #[test]
 fn Fn() {
+
 	let mut Labels = BTreeSet::new();
 
 	for Relation in RelationKind::Enum::ALL {
 		assert_eq!(
 			RelationKind::Enum::From_Str(Relation.As_Str()),
+
 			Some(*Relation)
 		);
 
@@ -41,8 +43,10 @@ fn Fn() {
 
 		assert_eq!(
 			Relation.Is_Containment(),
+
 			matches!(
 				Relation,
+
 				RelationKind::Enum::Contains | RelationKind::Enum::PartOf
 			)
 		);
@@ -68,12 +72,15 @@ fn Fn() {
 
 	assert_eq!(
 		<Describes as Relation>::Relation,
+
 		RelationKind::Enum::Describes
 	);
 
 	let Link_Row = Link::<Contains>::New(
 		String::from("Container:root"),
+
 		String::from("Entity:child"),
+
 		String::from("member"),
 	);
 
@@ -105,7 +112,9 @@ fn Fn() {
 
 	let Issued = Link::<Issues>::New(
 		String::from("Container:root"),
+
 		String::from("Entity:notice"),
+
 		String::from("issues"),
 	);
 
@@ -113,7 +122,9 @@ fn Fn() {
 
 	let Described = Link::<Describes>::New(
 		String::from("Entity:notice"),
+
 		String::from("Container:root"),
+
 		String::from("describes"),
 	);
 

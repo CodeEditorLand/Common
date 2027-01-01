@@ -21,7 +21,9 @@
 /// An `Action::EffectActionRow` that resolves with an `Option<PathBuf>`, containing the
 /// path if a workspace configuration file is open, or `None` otherwise.
 pub fn Fn()
+
 -> Action::EffectActionRow<Arc<dyn Provider::WorkspaceProviderTrait>, Common::ErrorCommon, Option<PathBuf>> {
+
 	Action::EffectActionRow::New(Arc::new(move |Capability:Arc<dyn Provider::WorkspaceProviderTrait>| {
 		Box::pin(
 			async move { Capability.GetWorkSpaceConfigurationPath().await },
@@ -32,4 +34,5 @@ pub fn Fn()
 use std::{path::PathBuf, sync::Arc};
 
 use super::Provider;
+
 use crate::{Effect::Action, Error::Common};

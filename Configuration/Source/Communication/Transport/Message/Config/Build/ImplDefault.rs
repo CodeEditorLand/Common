@@ -1,6 +1,7 @@
 //! # Transport::Config::Default: Struct implementation
 
 impl Default for MessageConfiguration {
+
 	fn default() -> Self {
 		Self {
 			AllowedTransports:Vec::new(),
@@ -35,7 +36,9 @@ impl Default for MessageConfiguration {
 use std::time::Duration;
 
 use bbtree::unsync::BBTreeMap;
+
 use serde::{Deserialize, Serialize};
 
 use crate::Transport::Type;
+
 use super::super::MessageConfiguration;

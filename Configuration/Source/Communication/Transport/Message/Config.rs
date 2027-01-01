@@ -25,6 +25,7 @@
 /// Global transport configuration.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct MessageConfiguration {
+
 	/// Default timeout for requests that don't specify one.
 	pub DefaultTimeout:Duration,
 
@@ -92,6 +93,7 @@ mod Test;
 use std::time::Duration;
 
 use bbtree::unsync::BBTreeMap;
+
 use serde::{Deserialize, Serialize};
 
 use crate::Transport::Type;

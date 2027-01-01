@@ -21,7 +21,9 @@
 /// An `Action::EffectActionRow` that resolves with an `Option<String>` containing the
 /// workspace name.
 pub fn Fn()
+
 -> Action::EffectActionRow<Arc<dyn Provider::WorkspaceProviderTrait>, Common::ErrorCommon, Option<String>> {
+
 	Action::EffectActionRow::New(Arc::new(move |Capability:Arc<dyn Provider::WorkspaceProviderTrait>| {
 		Box::pin(async move { Capability.GetWorkSpaceName().await })
 	}))
@@ -30,4 +32,5 @@ pub fn Fn()
 use std::sync::Arc;
 
 use super::Provider;
+
 use crate::{Effect::Action, Error::Common};

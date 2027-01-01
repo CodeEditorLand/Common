@@ -1,6 +1,7 @@
 //! # Transport::Request::WithCorrelationID: Struct method
 
 impl MessageRequestRow {
+
 	/// Sets the correlation ID explicitly.
 	pub fn WithCorrelationID(
 		mut self,
@@ -16,4 +17,5 @@ impl MessageRequestRow {
 use serde::{Deserialize, Serialize};
 
 use crate::Transport::{Correlation, Timestamp, Type};
+
 use super::super::MessageRequestRow;

@@ -1,6 +1,7 @@
 //! # Transport::Environment::Info::New: Struct method
 
 impl EnvironmentInfo {
+
 	/// Creates a new environment info.
 	pub fn New(
 		Platform:Platform::EnvironmentPlatformEnum,
@@ -16,4 +17,5 @@ impl EnvironmentInfo {
 }
 
 use crate::Transport::Environment::{BrowserCapabilities, Platform};
+
 use super::EnvironmentInfo;

@@ -35,6 +35,7 @@
 
 /// Name-keyed transport registry with an active selection and a selector.
 pub struct SelectionRegistry {
+
 	/// Registered transports (name -> Arc\<dyn StrategyTrait\>)
 	Transports:BBTreeMap<String, Arc<dyn StrategyTrait>>,
 
@@ -75,7 +76,9 @@ mod Test {
 		assert!(
 			Context::MessageContextRow::New(
 				Info::EnvironmentInfo::New(Platform::EnvironmentPlatformEnum::Linux, false, true, None),
+
 				Requirement::EnvironmentRequirement::default(),
+
 				Constraints::EnvironmentConstraints::default()
 			)
 			.TransportAvailable(Type::TransportMessageEnum::gRPC)
@@ -150,6 +153,7 @@ mod Test {
 
 		assert_eq!(
 			Registry.List(),
+
 			vec!["alpha".to_string(), "zeta".to_string()]
 		);
 
@@ -175,7 +179,9 @@ mod Test {
 	fn WithAvailableTransportsReplacesTheAvailableSet() {
 		let Context = Context::MessageContextRow::New(
 			Info::EnvironmentInfo::New(Platform::EnvironmentPlatformEnum::Linux, false, true, None),
+
 			Requirement::EnvironmentRequirement::default(),
+
 			Constraints::EnvironmentConstraints::default(),
 		)
 		.WithAvailableTransports(vec![Type::TransportMessageEnum::IPC]);
@@ -226,17 +232,23 @@ mod Test {
 					&Context::MessageContextRow::New(
 						Info::EnvironmentInfo::New(
 							Platform::EnvironmentPlatformEnum::Linux,
+
 							false,
+
 							true,
+
 							None
 						),
+
 						Requirement::EnvironmentRequirement::default(),
+
 						Constraints::EnvironmentConstraints::default(),
 					)
 					.WithAvailableTransports(vec![Type::TransportMessageEnum::IPC])
 				)
 				.await
 				.expect("auto select"),
+
 			"alpha"
 		);
 
@@ -255,11 +267,16 @@ mod Test {
 					&Context::MessageContextRow::New(
 						Info::EnvironmentInfo::New(
 							Platform::EnvironmentPlatformEnum::Linux,
+
 							false,
+
 							true,
+
 							None
 						),
+
 						Requirement::EnvironmentRequirement::default(),
+
 						Constraints::EnvironmentConstraints::default(),
 					)
 					.WithAvailableTransports(vec![Type::TransportMessageEnum::IPC])
@@ -290,6 +307,7 @@ mod Test {
 		) -> Result<Response::MessageResponseRow, Error::MessageErrorRow> {
 			Ok(Response::MessageResponseRow::Success(
 				C!(Request.CorrelationID.clone() |> Default),
+
 				Vec::new(),
 			))
 		}
@@ -306,7 +324,9 @@ mod Test {
 			&self,
 		) -> std::result::Result<
 			futures::stream::BoxStream<'static, Response::MessageResponseRow>,
+
 			Error::MessageErrorRow,
+
 		> {
 			Err(Error::MessageErrorRow::NotSupported("Streaming not supported"))
 		}
@@ -354,6 +374,7 @@ mod Test {
 		) -> Result<Response::MessageResponseRow, Error::MessageErrorRow> {
 			Ok(Response::MessageResponseRow::Success(
 				C!(Request.CorrelationID.clone() |> Default),
+
 				Vec::new(),
 			))
 		}
@@ -370,7 +391,9 @@ mod Test {
 			&self,
 		) -> std::result::Result<
 			futures::stream::BoxStream<'static, Response::MessageResponseRow>,
+
 			Error::MessageErrorRow,
+
 		> {
 			Err(Error::MessageErrorRow::NotSupported("Streaming not supported"))
 		}
@@ -406,6 +429,7 @@ mod Test {
 		Response,
 		Strategy::{Capabilities, Metrics},
 	};
+
 	use super::*;
 }
 

@@ -24,6 +24,7 @@
 #[derive(Serialize, Deserialize, Debug, Clone, Default)]
 #[serde(rename_all = "camelCase")]
 pub struct DTOInputBoxRowType {
+
 	/// An optional title for the input box window.
 	#[serde(skip_serializing_if = "Option::is_none")]
 	pub Title:Option<String>,
@@ -101,6 +102,7 @@ mod Test {
 	fn NoneOptionsAreOmitted() {
 		assert_eq!(
 			serde_json::to_string(&DTOInputBoxRowType::default()).expect("serialise"),
+
 			"{}"
 		);
 	}
@@ -132,13 +134,18 @@ mod Test {
 	fn MalformedValueSelectionIsRefused() {
 		for Bad in [
 			r#"{"valueSelection":"2,5"}"#,
+
 			r#"{"valueSelection":[2]}"#,
+
 			r#"{"valueSelection":[2,5,7]}"#,
+
 			r#"{"valueSelection":[-1,5]}"#,
+
 			r#"{"valueSelection":[2,5.5]}"#,
 		] {
 			assert!(
 				serde_json::from_str::<DTOInputBoxRowType>(Bad).is_err(),
+
 				"expected refusal for {Bad}"
 			);
 		}

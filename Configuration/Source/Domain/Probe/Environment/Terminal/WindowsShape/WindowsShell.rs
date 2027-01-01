@@ -3,6 +3,7 @@
 /// One Windows terminal profile row.
 #[derive(Debug, Clone, Copy)]
 pub struct WindowsShapeWindowsShell {
+
 	/// Profile display name.
 	pub Name:&'static str,
 

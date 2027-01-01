@@ -45,16 +45,27 @@ export type AtomKind =
 
 /** Closed AtomKind labels. */
 export const AtomKind = {
-	Null: "Null",
 	Bool: "Bool",
-	Number: "Number",
-	Text: "Text",
+
 	Bytes: "Bytes",
-	List: "List",
-	Map: "Map",
-	Tuple: "Tuple",
-	Set: "Set",
-	Option: "Option",
-	Result: "Result",
+
 	Either: "Either",
+
+	List: "List",
+
+	Map: "Map",
+
+	Null: "Null",
+
+	Number: "Number",
+
+	Option: "Option",
+
+	Result: "Result",
+
+	Set: "Set",
+
+	Text: "Text",
+
+	Tuple: "Tuple",
 } as const;

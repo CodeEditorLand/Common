@@ -29,6 +29,7 @@ pub fn Fn(
 
 	LanguageIdentifier:Option<String>,
 ) -> Action::EffectActionRow<Arc<dyn Manager::OutputManagerTrait>, Common::ErrorCommon, String> {
+
 	Action::EffectActionRow::New(Arc::new(move |Capability:Arc<dyn Manager::OutputManagerTrait>| {
 		let NameClone = Name.clone();
 
@@ -43,4 +44,5 @@ pub fn Fn(
 use std::sync::Arc;
 
 use super::Manager;
+
 use crate::{Effect::Action, Error::Common};

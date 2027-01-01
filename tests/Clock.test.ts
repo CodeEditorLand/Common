@@ -35,17 +35,14 @@ import {
 	Sleep,
 	WithTimeout,
 } from "../TypeScript/Function/Clock.js";
-
 import {
 	CreateReadinessGate,
 	WaitForReadiness,
 } from "../TypeScript/Function/CoordinateReadiness.js";
-
 import {
 	CancelCommand,
 	EmitCancel,
 } from "../TypeScript/Function/EmitCancel.js";
-
 import RecordDiagnostic, {
 	DiagnosticEvent,
 	ReadDiagnostic,

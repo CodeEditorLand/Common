@@ -1,6 +1,7 @@
 //! # Transport::Request::WithPayload: Struct method
 
 impl MessageRequestRow {
+
 	/// Sets the binary payload.
 	pub fn WithPayload(mut self, Payload:Vec<u8>) -> Self {
 		self.Payload = Payload;
@@ -12,4 +13,5 @@ impl MessageRequestRow {
 use serde::{Deserialize, Serialize};
 
 use crate::Transport::{Correlation, Timestamp, Type};
+
 use super::super::MessageRequestRow;

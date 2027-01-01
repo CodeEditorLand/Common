@@ -26,6 +26,7 @@
 /// Unified transport error.
 #[derive(Debug)]
 pub struct MessageErrorRow {
+
 	/// Error code indicating the type of failure.
 	pub Code:Code::StrategyCodeEnum,
 

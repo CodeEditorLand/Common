@@ -2,6 +2,7 @@ use super::{Dom, Family, Find, IDShape, Table, Validate};
 
 #[test]
 fn Provider_Registration_Families_Use_Ownership_Slugs() {
+
 	for Row in crate::Provider::Registration::Rows {
 		let Ownership = Find::By_Slug(Row.Name)
 			.unwrap_or_else(|| panic!("provider family {} has no ownership row", Row.Name));
@@ -12,6 +13,7 @@ fn Provider_Registration_Families_Use_Ownership_Slugs() {
 
 #[test]
 fn Authored_Table_Validates_And_Covers_Every_Family() {
+
 	Validate::Table(Table::Rows).expect("authored table validates");
 
 	for Family in Family::ObjectOwnershipFamilyEnumType::ALL {
@@ -20,6 +22,7 @@ fn Authored_Table_Validates_And_Covers_Every_Family() {
 
 	assert_eq!(
 		Find::By_Slug("scm-provider").map(|Row| Row.Family),
+
 		Some(Family::ObjectOwnershipFamilyEnumType::SCMProvider)
 	);
 
@@ -28,6 +31,7 @@ fn Authored_Table_Validates_And_Covers_Every_Family() {
 
 #[test]
 fn Dom_Handles_Round_Trip_For_Every_Row() {
+
 	for Row in Table::Rows {
 		let ID = match Row.ID_Shape {
 			IDShape::ObjectOwnershipIDShapeEnum::NumericHandle => "42",
@@ -37,7 +41,9 @@ fn Dom_Handles_Round_Trip_For_Every_Row() {
 
 		assert!(
 			Dom::Validate_ID(Row, ID),
+
 			"{} refuses {ID}",
+
 			Row.Family.As_Str()
 		);
 
@@ -73,6 +79,7 @@ fn Dom_Handles_Round_Trip_For_Every_Row() {
 /// (L2, L5, L7).
 #[test]
 fn Duplicate_Prefix_And_Missing_Family_Are_Refused() {
+
 	let mut Duplicated = Table::Rows.to_vec();
 
 	Duplicated[1].Dom_Prefix = Duplicated[0].Dom_Prefix;
@@ -83,6 +90,7 @@ fn Duplicate_Prefix_And_Missing_Family_Are_Refused() {
 
 	assert!(
 		Validate::Table(Truncated).is_err(),
+
 		"a missing family row must be refused"
 	);
 
@@ -92,6 +100,7 @@ fn Duplicate_Prefix_And_Missing_Family_Are_Refused() {
 
 	assert!(
 		Validate::Table(&Duplicated_Family).is_err(),
+
 		"a duplicate family row must be refused"
 	);
 }

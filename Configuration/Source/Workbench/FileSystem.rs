@@ -25,13 +25,22 @@ pub mod Read;
 pub mod Write;
 
 pub use Contract::{DTO, Provider, Reader, Watcher, Writer};
+
 pub use Read::{ReadDirectory, ReadFile, StatFile};
+
 pub use Write::{
+
 	Copy,
+
 	CreateDirectory,
+
 	CreateFile,
+
 	Delete,
+
 	Rename,
+
 	WriteFileBytes,
+
 	WriteFileString,
 };

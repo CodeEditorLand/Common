@@ -32,9 +32,7 @@
 import { describe, expect, it } from "vitest";
 
 import { ValidateContainer } from "../TypeScript/Function/Container.js";
-
 import { ObjectOwnershipRegistry } from "../TypeScript/Function/ObjectOwnershipRegistry.js";
-
 import {
 	AuditObjectOwnershipDomHandles,
 	ObjectOwnershipDomID,
@@ -117,7 +115,9 @@ describe("ObjectOwnershipRegistry", () => {
 		if (!Second.Ok) {
 			expect(Second.Rejection.Body.Kind).toBe("Duplicate");
 
-			expect(Second.Rejection.Body.Code).toBe("common.provider.registration");
+			expect(Second.Rejection.Body.Code).toBe(
+				"common.provider.registration",
+			);
 		}
 
 		expect(Ledger.Len()).toBe(1);
@@ -255,7 +255,8 @@ describe("ObjectOwnershipRegistry", () => {
 
 		expect(Conflict.Ok).toBe(false);
 
-		if (!Conflict.Ok) expect(Conflict.Rejection.Body.Kind).toBe("DomConflict");
+		if (!Conflict.Ok)
+			expect(Conflict.Rejection.Body.Kind).toBe("DomConflict");
 
 		expect(
 			Ledger.AttachDom("scm-provider", "1", "stock:renderer", "scm1").Ok,
@@ -324,12 +325,17 @@ describe("ObjectOwnershipRegistry", () => {
 
 			expect(ValidateContainer(First.Value).Valid).toBe(true);
 
-			expect(ValidateContainer(Ledger.Get("command", "save")!).Valid).toBe(
-				true,
-			);
+			expect(
+				ValidateContainer(Ledger.Get("command", "save")!).Valid,
+			).toBe(true);
 		}
 
-		const Upserted = Ledger.Upsert("command", "save", "extension:one", "v2");
+		const Upserted = Ledger.Upsert(
+			"command",
+			"save",
+			"extension:one",
+			"v2",
+		);
 
 		expect(Upserted.Ok).toBe(true);
 
@@ -373,7 +379,9 @@ describe("ObjectOwnershipRegistry", () => {
 
 		Ledger.AttachDom("scm-provider", "0", "stock:renderer", "scm0");
 
-		expect(Ledger.Release("scm-provider", "0")?.Body.Owner).toBe("stock:renderer");
+		expect(Ledger.Release("scm-provider", "0")?.Body.Owner).toBe(
+			"stock:renderer",
+		);
 
 		expect(Ledger.IsEmpty()).toBe(true);
 
@@ -396,8 +404,11 @@ describe("ObjectOwnershipRegistry", () => {
 		expect(
 			Ledger.Register(
 				"language-provider",
+
 				"6964656e7469666965723a68616e646c653a37",
+
 				"Sky/Bridge",
+
 				1,
 			).Ok,
 		).toBe(true);
@@ -426,6 +437,7 @@ describe("ObjectOwnershipRegistry", () => {
 
 		expect(BadOwner.Ok).toBe(false);
 
-		if (!BadOwner.Ok) expect(BadOwner.Rejection.Body.Kind).toBe("InvalidOwner");
+		if (!BadOwner.Ok)
+			expect(BadOwner.Rejection.Body.Kind).toBe("InvalidOwner");
 	});
 });

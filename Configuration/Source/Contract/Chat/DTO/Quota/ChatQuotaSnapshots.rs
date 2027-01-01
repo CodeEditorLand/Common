@@ -4,6 +4,7 @@
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct QuotaChatQuotaSnapshots {
+
 	/// The reset date, when one is known.
 	pub ResetDate:Option<String>,
 
@@ -39,4 +40,5 @@ pub struct QuotaChatQuotaSnapshots {
 }
 
 use serde::{Deserialize, Serialize};
+
 use serde_json::Value;

@@ -1,6 +1,7 @@
 //! # Transport::Response::Failure: Struct method
 
 impl MessageResponseRow {
+
 	/// Creates a new error response with the given correlation ID and error.
 	pub fn Failure(
 		CorrelationID:Correlation::TimeCorrelationType,
@@ -26,6 +27,7 @@ impl MessageResponseRow {
 }
 
 use bbtree::unsync::BBTreeMap;
+
 use serde::{Deserialize, Serialize};
 
 use crate::Transport::{
@@ -34,4 +36,5 @@ use crate::Transport::{
 	Timestamp,
 	Timestamp::Generator::TimestampGeneratorTrait as _,
 };
+
 use super::super::{Error, MessageResponseRow};

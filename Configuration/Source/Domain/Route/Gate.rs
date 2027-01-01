@@ -20,32 +20,48 @@
 /// The five route gates in canonical order.
 pub const Route_Gates:[&str; 5] = [
 	"RouteServer",
+
 	"RouteWindow",
+
 	"RouteEmbedded",
+
 	"RouteIPC",
+
 	"RouteCocoon",
 ];
 
 const fn Text_Equal(Left:&str, Right:&str) -> bool {
+
 	let A = Left.as_bytes();
+
 	let B = Right.as_bytes();
+
 	if A.len() != B.len() { return false; }
+
 	let mut Index = 0usize;
+
 	while Index < A.len() {
 		if A[Index] != B[Index] { return false; }
+
 		Index += 1;
 	}
+
 	true
 }
 
 /// Whether one route gate is selected for the given preset dimensions.
 pub const fn Selected(
 	Shell:&str,
+
 	Workbench:&str,
+
 	Extension_Host:&str,
+
 	Transport:&str,
+
 	Gate:&str,
 ) -> bool {
+
 	if Text_Equal(Gate, "RouteServer") {
 		Text_Equal(Workbench, "Server")
 	} else if Text_Equal(Gate, "RouteWindow") {
@@ -54,11 +70,15 @@ pub const fn Selected(
 		Text_Equal(Workbench, "Embedded")
 	} else if Text_Equal(Gate, "RouteIPC") {
 		(Text_Equal(Transport, "TauriChannel") || Text_Equal(Transport, "TauriIPC"))
+
 			&& !Text_Equal(Workbench, "Sky")
 	} else if Text_Equal(Gate, "RouteCocoon") {
 		Text_Equal(Extension_Host, "CocoonNode")
+
 			|| Text_Equal(Extension_Host, "CocoonInProcess")
+
 			|| Text_Equal(Transport, "VinegRPC")
+
 			|| Text_Equal(Transport, "VinegRPCWeb")
 	} else {
 		false
@@ -67,11 +87,15 @@ pub const fn Selected(
 
 /// The route gates one preset activates; `None` when the preset name is unknown.
 pub fn Features_Of_Preset(Name:Option<&str>) -> Option<Vec<&'static str>> {
+
 	let Some(Name) = Name.filter(|Each| !Each.trim().is_empty()) else {
 		return Some(Route_Gates.to_vec());
 	};
+
 	let Row = super::Presets::Const.iter().find(|Each| Each.0 == Name)?;
+
 	let (_, Shell, Workbench, Extension_Host, Transport, _) = *Row;
+
 	Some(
 		Route_Gates
 			.iter()
@@ -83,9 +107,11 @@ pub fn Features_Of_Preset(Name:Option<&str>) -> Option<Vec<&'static str>> {
 
 /// Whether a real route Cargo feature is active for the running build script.
 pub fn Feature_Active() -> bool {
+
 	if Hosted::Environment::Read::String("CARGO_FEATURE_FEATURECORE").is_some() {
 		return true;
 	}
+
 	Route_Gates.iter().any(|Feature| {
 		Hosted::Environment::Read::String(&format!("CARGO_FEATURE_{}", Feature.to_uppercase()))
 			.is_some()
@@ -94,5 +120,6 @@ pub fn Feature_Active() -> bool {
 
 /// Whether the real `DevLog` Cargo feature is active for the running build script.
 pub fn DevLog_Active() -> bool {
+
 	Hosted::Environment::Read::String("CARGO_FEATURE_DEVLOG").is_some()
 }

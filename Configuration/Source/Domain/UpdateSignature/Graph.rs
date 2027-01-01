@@ -29,6 +29,7 @@
 /// Typed row of the Ed25519 update-signature policy schema.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct Row {
+
 	/// Signature algorithm.
 	pub Algorithm:String,
 
@@ -44,8 +45,11 @@ pub struct Row {
 
 crate::Define_Notice_Kind!(
 	UpdateSignatureSchema,
+
 	"UpdateSignature",
+
 	Row,
+
 	Columns = ["ID", "Algorithm", "Key_Source", "Encoding", "Fail_Closed"]
 );
 
@@ -54,8 +58,10 @@ pub type UpdateSignature = Notice::Row<UpdateSignatureSchema>;
 
 /// The one canonical `Policy/UpdateSignature` row.
 pub fn Node() -> UpdateSignature {
+
 	UpdateSignature::From_Body(
 		"Policy/UpdateSignature".to_string(),
+
 		Row {
 			Algorithm:String::from("Ed25519"),
 			Key_Source:String::from("LAND_UPDATE_PUBLIC_KEY"),
@@ -67,6 +73,7 @@ pub fn Node() -> UpdateSignature {
 
 /// One canonical `Verifies` link from each descriptor row identity to the policy row.
 pub fn Verify_Edges(Row_IDs:&[String]) -> Vec<Notice::Link<Notice::Verifies>> {
+
 	Notice::Link::<Notice::Verifies>::Many(Row_IDs, POLICY_ID, LABEL)
 }
 
@@ -74,6 +81,7 @@ pub fn Verify_Edges(Row_IDs:&[String]) -> Vec<Notice::Link<Notice::Verifies>> {
 pub fn Row_Edges(
 	Rows:&[Notice::SurfaceDescriptor],
 ) -> Vec<Notice::Link<Notice::Verifies>> {
+
 	let mut Out:Vec<Notice::Link<Notice::Verifies>> = Vec::with_capacity(Rows.len());
 
 	for Row in Rows {

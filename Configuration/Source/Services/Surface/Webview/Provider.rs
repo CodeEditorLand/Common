@@ -52,6 +52,7 @@
 /// the host.
 #[async_trait]
 pub trait WebviewProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
+
 	/// Creates a new Webview panel.
 	///
 	/// # Parameters
@@ -364,6 +365,7 @@ pub trait WebviewProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
 }
 
 use async_trait::async_trait;
+
 use serde_json::Value;
 
 use crate::{Environment, Error::Common};

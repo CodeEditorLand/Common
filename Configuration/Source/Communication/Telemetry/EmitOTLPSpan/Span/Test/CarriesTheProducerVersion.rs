@@ -3,13 +3,20 @@
 /// The version in the payload is the producer's own, not a literal.
 #[test]
 fn Fn() {
+
 	let Body = super::super::Payload::Fn(
 		"ipc:request",
+
 		"trace",
+
 		"span",
+
 		1,
+
 		2,
+
 		&[],
+
 		"common",
 	);
 
@@ -22,6 +29,7 @@ fn Fn() {
 			.iter()
 			.find(|Entry| Entry["key"] == "service.version")
 			.expect("service.version")["value"]["stringValue"],
+
 		crate::Generated::BuildInfo::Version
 	);
 }

@@ -19,19 +19,24 @@
  * - Fencing rejects a stale generation supplied by the caller; it cannot stop a caller that never passes its generation from inserting into the current session. Owners capture `Generation()` at session start and pass it to the `*AtGeneration` forms for every session-scoped write.
  */
 
-import { CreateContainer } from "./Container.js";
-
 import type { Container, Kind, NoFacets } from "../Interface/Container.js";
+import { CreateContainer } from "./Container.js";
 
 /** Typed body of one generation-fenced operation outcome Container row. */
 export type FencedOutcomeBody<Value> =
 	| { readonly Kind: "Applied"; readonly Value: Value }
-	| { readonly Kind: "Stale"; readonly Supplied: number; readonly Current: number };
+	| {
+			readonly Kind: "Stale";
+			readonly Supplied: number;
+			readonly Current: number;
+	  };
 
 /** Kind schema of one generation-fenced operation outcome Container row. */
 export interface FencedOutcomeKind<Value> extends Kind {
 	readonly Body: FencedOutcomeBody<Value>;
+
 	readonly Name: "FencedOutcome";
+
 	readonly Facets: NoFacets;
 }
 
@@ -46,9 +51,13 @@ const Applied = <Value>(Value: Value): FencedOutcome<Value> =>
 	});
 
 /** Builds one stale outcome row for a mismatched generation fence. */
-const Stale = <Value>(Supplied: number, Current: number): FencedOutcome<Value> =>
+const Stale = <Value>(
+	Supplied: number,
+	Current: number,
+): FencedOutcome<Value> =>
 	CreateContainer<FencedOutcomeKind<Value>>(
 		`FencedOutcome:Stale:${Supplied}:${Current}`,
+
 		{ Current, Kind: "Stale", Supplied },
 	);
 

@@ -16,13 +16,12 @@
  */
 
 import { readFileSync } from "node:fs";
-
 import { dirname, resolve } from "node:path";
-
 import { fileURLToPath } from "node:url";
 
 import { describe, expect, it } from "vitest";
 
+import { ValidateContainer } from "../TypeScript/Function/Container.js";
 import {
 	ErrorCode,
 	ErrorCodes,
@@ -40,8 +39,6 @@ import {
 	ToErrorWireJSON,
 	UnknownErrorCode,
 } from "../TypeScript/Function/ErrorTaxonomy.js";
-
-import { ValidateContainer } from "../TypeScript/Function/Container.js";
 
 const LandRoot = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
 
@@ -135,7 +132,9 @@ describe("generated error taxonomy", () => {
 
 		expect(FromgRPCStatus(99).Body.code).toBe(UnknownErrorCode);
 
-		expect(FromHTTPStatus(404).Body.code).toBe("common.filesystem.not-found");
+		expect(FromHTTPStatus(404).Body.code).toBe(
+			"common.filesystem.not-found",
+		);
 
 		expect(FromHTTPStatus(504).Body.code).toBe("common.transport.timeout");
 
@@ -145,11 +144,17 @@ describe("generated error taxonomy", () => {
 			"common.filesystem.not-found",
 		);
 
-		expect(FromTauriCode("NO_SUCH_TAURI_CODE").Body.code).toBe(UnknownErrorCode);
+		expect(FromTauriCode("NO_SUCH_TAURI_CODE").Body.code).toBe(
+			UnknownErrorCode,
+		);
 
-		expect(FromRPCCode("TIMEOUT").Body.code).toBe("common.transport.timeout");
+		expect(FromRPCCode("TIMEOUT").Body.code).toBe(
+			"common.transport.timeout",
+		);
 
-		expect(FromRPCCode("NO_SUCH_RPC_CODE").Body.code).toBe(UnknownErrorCode);
+		expect(FromRPCCode("NO_SUCH_RPC_CODE").Body.code).toBe(
+			UnknownErrorCode,
+		);
 
 		expect(FromLegacyErrorType("NotFound").Body.code).toBe(
 			"common.filesystem.not-found",
@@ -196,7 +201,9 @@ describe("generated error taxonomy", () => {
 			message: "deadline reached",
 		});
 
-		expect(SerializeError("something entirely unexpected").Body).toMatchObject({
+		expect(
+			SerializeError("something entirely unexpected").Body,
+		).toMatchObject({
 			code: UnknownErrorCode,
 			message: "something entirely unexpected",
 		});
@@ -208,7 +215,9 @@ describe("generated error taxonomy", () => {
 			message: "Permission denied for /x",
 		});
 
-		expect(SerializeError({ id: "abc", type: "NotFound" }).Body).toMatchObject({
+		expect(
+			SerializeError({ id: "abc", type: "NotFound" }).Body,
+		).toMatchObject({
 			code: "common.filesystem.not-found",
 			message: "Resource not found: abc",
 		});
@@ -265,7 +274,9 @@ describe("generated error taxonomy", () => {
 			severity: "error",
 		});
 
-		expect(ParseWireError(ToErrorWireJSON(UnknownWire))).toEqual(UnknownWire);
+		expect(ParseWireError(ToErrorWireJSON(UnknownWire))).toEqual(
+			UnknownWire,
+		);
 
 		expect(
 			SerializeError(ParseWireError(ToErrorWireJSON(UnknownWire))).Body,
@@ -294,11 +305,13 @@ describe("generated error taxonomy", () => {
 
 			expect(ParseWireError(ToErrorWireJSON(Wire))).toEqual(Wire);
 
-			expect(ParseWireError(JSON.stringify(ToErrorWireJSON(Wire)))).toEqual(Wire);
+			expect(
+				ParseWireError(JSON.stringify(ToErrorWireJSON(Wire))),
+			).toEqual(Wire);
 
-			expect(SerializeError(ParseWireError(ToErrorWireJSON(Wire))).Body).toEqual(
-				Wire.Body,
-			);
+			expect(
+				SerializeError(ParseWireError(ToErrorWireJSON(Wire))).Body,
+			).toEqual(Wire.Body);
 
 			expect(ErrorTaxonomy[Wire.Body.code]).toBeDefined();
 

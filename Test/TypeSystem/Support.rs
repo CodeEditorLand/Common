@@ -30,26 +30,44 @@ pub struct ProbeKind;
 
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct ProbeBody {
+
 	pub Name: String,
 }
 
 impl Kind for ProbeKind {
+
 	type Body = ProbeBody;
+
 	type Status = NoticeStatus::Enum;
+
 	type Authority = String;
+
 	type Rule = RuleFields;
+
 	type Origin = OriginFields;
+
 	type Measure = ContainerMeasure;
+
 	type Context = ContextFields;
+
 	type Link = LinkFields;
+
 	type Ability = AbilityFields;
+
 	type View = ViewFields;
+
 	type Store = StoreFields;
+
 	type Layout = LayoutFields;
+
 	type Wire = WireFields;
+
 	type Shape = ShapeFields;
+
 	type Channel = Channel;
+
 	type Facets = Facets;
+
 	const Name: &'static str = "Probe";
 
 	fn Validate(Body: &Self::Body) -> Result<(), String> {
@@ -62,8 +80,10 @@ impl Kind for ProbeKind {
 }
 
 pub fn Probe(Name: &str) -> Common::Notice::Row<ProbeKind> {
+
 	Common::Notice::Row::<ProbeKind>::From_Body(
 		format!("Probe:{Name}"),
+
 		ProbeBody { Name: Name.to_string() },
 	)
 }

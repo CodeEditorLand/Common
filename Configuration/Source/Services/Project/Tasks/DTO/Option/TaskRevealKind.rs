@@ -4,6 +4,7 @@
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[repr(u8)]
 pub enum OptionTaskRevealKind {
+
 	/// Always reveal the terminal.
 	Always = 1,
 
@@ -15,4 +16,5 @@ pub enum OptionTaskRevealKind {
 }
 
 use serde::{Deserialize, Serialize};
+
 use serde_json::Value;

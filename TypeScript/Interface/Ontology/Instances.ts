@@ -13,10 +13,9 @@
  * - No parallel instance type exists: every instance is a Container<Subject> row.
  */
 
+import type { Container, Kind } from "../Container.js";
 import type { TypeDescriptorKind } from "./Descriptor.js";
 import type { TypeID } from "./Identity.js";
-
-import type { Container, Kind } from "../Container.js";
 
 /** Canonical type schema: the Kind interface (typed slots + Name + Validate hook). */
 export type TypeSchema = Kind;
@@ -24,15 +23,17 @@ export type TypeSchema = Kind;
 /** Canonical schema carrier payload row. */
 export interface TypeSchemaRow {
 	readonly Name: string;
+
 	readonly Columns: readonly string[];
+
 	readonly Shape: string;
+
 	readonly Version: string;
 }
 
 /** Canonical typed instance of one schema: a Container<Subject> row. */
-export type TypeInstance<
-	Subject extends TypeSchema = TypeDescriptorKind,
-> = Container<Subject>;
+export type TypeInstance<Subject extends TypeSchema = TypeDescriptorKind> =
+	Container<Subject>;
 
 /** Canonical instance identity: the TypeID identity space. */
 export type TypeInstanceID = TypeID;

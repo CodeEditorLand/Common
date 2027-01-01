@@ -17,6 +17,7 @@
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
 pub struct FileDecoration {
+
 	/// A short badge string (typically one or two characters).
 	pub Badge:Option<String>,
 

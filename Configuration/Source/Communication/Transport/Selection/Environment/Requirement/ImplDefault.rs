@@ -1,6 +1,7 @@
 //! # Transport::Environment::Requirement::Default: Struct implementation
 
 impl Default for EnvironmentRequirement {
+
 	fn default() -> Self {
 		Self {
 			CrossNetwork:false,
@@ -19,4 +20,5 @@ impl Default for EnvironmentRequirement {
 }
 
 use crate::Transport::Environment::{PerformanceLevel, ReliabilityLevel};
+
 use super::EnvironmentRequirement;

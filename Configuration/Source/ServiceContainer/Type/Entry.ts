@@ -4,16 +4,14 @@
  * @module Common/Configuration/ServiceContainer/Type/Entry
  */
 
-import { CreateContainer } from "@codeeditorland/common/Target/Function/Container.js";
-
-import type {
-	Container,
-	Kind,
-	NoFacets,
+import {
+	CreateContainer,
+	type Container,
+	type Kind,
+	type NoFacets,
 } from "@codeeditorland/common/Target/Function/Container.js";
 
 import type ServiceFactory from "./ServiceFactory.js";
-
 import type ServiceToken from "./ServiceToken.js";
 
 /** Typed body of one registered service entry Container row. */

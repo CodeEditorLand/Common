@@ -17,6 +17,7 @@ pub mod Lifecycle {
 Carrier::Define_Closed_Module!(Implementation, Native, Bridge, Stock, FallbackOnly, Disabled, Stub, Missing);
 
 impl Implementation::Enum {
+
 	/// Whether the implementation is explicitly disabled.
 			pub const fn Is_Disabled(self) -> bool { matches!(self, Self::Disabled) }
 
@@ -29,9 +30,13 @@ impl Implementation::Enum {
 			pub const fn Score(self) -> u8 {
 				match self {
 					Self::Native | Self::Bridge | Self::Stock => 100,
+
 					Self::FallbackOnly => 60,
+
 					Self::Disabled => 0,
+
 					Self::Stub => 25,
+
 					Self::Missing => 0,
 				}
 			}
@@ -42,14 +47,20 @@ impl Implementation::Enum {
 Carrier::Define_Closed_Module!(Verification, None, Static, Conformance, Packaged, Runtime, RealExtension);
 
 impl Verification::Enum {
+
 	/// Portable verification score (0..=100).
 			pub const fn Score(self) -> u8 {
 				match self {
 					Self::None => 0,
+
 					Self::Static => 20,
+
 					Self::Conformance => 40,
+
 					Self::Packaged => 60,
+
 					Self::Runtime => 80,
+
 					Self::RealExtension => 100,
 				}
 			}

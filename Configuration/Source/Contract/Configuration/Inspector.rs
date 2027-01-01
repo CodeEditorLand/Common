@@ -26,6 +26,7 @@
 /// see inherited values.
 #[async_trait]
 pub trait ConfigurationInspector: Environment::RuntimeEnvironment + Send + Sync {
+
 	/// Inspects a configuration key to get its value from all relevant scopes.
 	///
 	/// # Parameters
@@ -55,4 +56,5 @@ pub trait ConfigurationInspector: Environment::RuntimeEnvironment + Send + Sync 
 use async_trait::async_trait;
 
 use super::DTO::{InspectResult, Overrides};
+
 use crate::{Environment, Error::Common};

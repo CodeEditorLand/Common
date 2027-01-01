@@ -28,6 +28,7 @@
 pub fn Fn(
 	Owner:String,
 ) -> Action::EffectActionRow<Arc<dyn Manager::DiagnosticManager>, Common::ErrorCommon, ()> {
+
 	Action::EffectActionRow::New(Arc::new(move |Capability:Arc<dyn Manager::DiagnosticManager>| {
 		let OwnerClone = Owner.clone();
 
@@ -38,4 +39,5 @@ pub fn Fn(
 use std::sync::Arc;
 
 use super::Manager;
+
 use crate::{Effect::Action, Error::Common};

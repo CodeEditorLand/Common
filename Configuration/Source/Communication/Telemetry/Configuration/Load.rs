@@ -2,6 +2,7 @@
 
 /// Reads telemetry configuration from environment variables at runtime.
 pub fn Fn() -> super::TelemetryConfigurationRow {
+
 	super::TelemetryConfigurationRow {
 		Capture:super::ReadBool::Fn("Capture", false),
 

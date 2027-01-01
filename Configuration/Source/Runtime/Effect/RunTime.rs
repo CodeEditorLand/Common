@@ -23,6 +23,7 @@
 /// The core trait for any runtime capable of executing actions.
 #[async_trait]
 pub trait EffectRunTime: Has::EnvironmentHas + Send + Sync + 'static {
+
 	/// Executes an effect using the environment provided by the runtime.
 	///
 	/// The runtime is responsible for acquiring the necessary capability from
@@ -38,8 +39,11 @@ pub trait EffectRunTime: Has::EnvironmentHas + Send + Sync + 'static {
 	) -> Result<TOutput, TError>
 	where
 		TCapabilityProvider: ?Sized + Send + Sync + 'static,
+
 		Self::EnvironmentType: Requires::EnvironmentRequires<TCapabilityProvider>,
+
 		TError: From<Common::ErrorCommon> + Send + Sync + 'static,
+
 		TOutput: Send + Sync + 'static;
 }
 

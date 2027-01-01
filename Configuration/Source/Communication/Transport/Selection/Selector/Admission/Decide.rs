@@ -3,6 +3,7 @@
 /// Decide whether one transport may carry the request described by
 /// `Context`.
 pub fn Fn(TransportKind:Type::TransportMessageEnum, Context:&Context::MessageContextRow) -> super::SelectorAdmission {
+
 	if TransportKind == Type::TransportMessageEnum::Unknown {
 		return super::SelectorAdmission::Refused("unknown transport kind");
 	}

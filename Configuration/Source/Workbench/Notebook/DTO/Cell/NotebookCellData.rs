@@ -4,6 +4,7 @@
 #[derive(Serialize, Deserialize, Debug, Clone, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct CellNotebookCellData {
+
 	/// The cell's kind.
 	pub Kind:super::NotebookCellKind::CellNotebookCellKind,
 
@@ -25,4 +26,5 @@ pub struct CellNotebookCellData {
 }
 
 use serde::{Deserialize, Serialize};
+
 use serde_json::Value;

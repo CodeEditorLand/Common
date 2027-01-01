@@ -45,6 +45,7 @@ use Common::Notice::{
 
 #[test]
 fn Fn() {
+
 	let mut Labels = BTreeSet::new();
 
 	for Sort in SortKind::Enum::ALL {
@@ -111,6 +112,7 @@ fn Fn() {
 
 	let Nest_Row = Nest::From_Body(
 		String::from("Container:root"),
+
 		ContainerFields::Struct {
 			Kind: String::from("Container"),
 			Label: String::from("root"),
@@ -121,12 +123,15 @@ fn Fn() {
 
 	let Link_Row = Link::<Contains>::New(
 		String::from("Container:root"),
+
 		String::from("Entity:child"),
+
 		String::from("member"),
 	);
 
 	let Facet_Row = Facet::From_Body(
 		String::from("Facet:Security"),
+
 		FacetRow::Struct {
 			ID: String::from("Facet:Security"),
 			Facet: NoticeFacet::Enum::Security,
@@ -141,11 +146,13 @@ fn Fn() {
 
 	let Channel_Row = ChannelNotice::From_Body(
 		String::from("Channel:probe"),
+
 		Channel::default(),
 	);
 
 	let Placeholder_Row = Placeholder::From_Body(
 		String::from("Placeholder:Member"),
+
 		PlaceholderFields::Struct {
 			Slot: String::from("Member"),
 			State: PlaceholderState::Enum::Missing,
@@ -155,31 +162,37 @@ fn Fn() {
 
 	assert_eq!(
 		Entity::<Nest>::Container(Nest_Row).Kind_Of(),
+
 		EntityKind::Enum::Container
 	);
 
 	assert_eq!(
 		Entity::<Nest>::Link(Link_Row.Body.clone()).Kind_Of(),
+
 		EntityKind::Enum::Link
 	);
 
 	assert_eq!(
 		Entity::<Nest>::Facet(Facet_Row).Kind_Of(),
+
 		EntityKind::Enum::Facet
 	);
 
 	assert_eq!(
 		Entity::<Nest>::Channel(Channel_Row).Kind_Of(),
+
 		EntityKind::Enum::Channel
 	);
 
 	assert_eq!(
 		Entity::<Nest>::Placeholder(Placeholder_Row).Kind_Of(),
+
 		EntityKind::Enum::Placeholder
 	);
 
 	assert_eq!(
 		Entity::<Nest>::Atom(Atom::Null).Kind_Of(),
+
 		EntityKind::Enum::Atom
 	);
 
@@ -193,11 +206,13 @@ fn Fn() {
 
 	assert_eq!(
 		Atom::List(vec![Atom::Text(String::from("a"))]),
+
 		Atom::List(vec![Atom::Text(String::from("a"))])
 	);
 
 	assert_eq!(
 		Atom::Result(Ok(Box::new(Atom::Text(String::from("ok"))))),
+
 		Atom::Result(Ok(Box::new(Atom::Text(String::from("ok")))))
 	);
 
@@ -224,6 +239,7 @@ fn Fn() {
 
 	assert_eq!(
 		ContainerRef::Pending(String::from("Placeholder:p")).EntityID(),
+
 		None
 	);
 
@@ -233,8 +249,11 @@ fn Fn() {
 
 	let _Relation = RelationRow::Struct {
 		From: String::from("Entity:a"),
+
 		To: String::from("Entity:b"),
+
 		Relation: RelationKind::Enum::Contains,
+
 		Label: String::new(),
 	};
 }

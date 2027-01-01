@@ -22,6 +22,7 @@
 /// The platform a terminal registry row applies to.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum TerminalPlatformEnumType {
+
 	/// Applies on every platform.
 	Any,
 
@@ -40,11 +41,13 @@ pub fn IsMacOS() -> bool { Hosted::Platform::Is_MacOS::Const }
 
 /// The compile-time host platform.
 pub fn Current() -> TerminalPlatformEnumType {
+
 	if IsWindows() { TerminalPlatformEnumType::Windows } else { TerminalPlatformEnumType::Unix }
 }
 
 /// Whether the compile-time host satisfies `Required`.
 pub fn Matches(Required:TerminalPlatformEnumType) -> bool {
+
 	match Required {
 		TerminalPlatformEnumType::Any => true,
 
@@ -56,6 +59,7 @@ pub fn Matches(Required:TerminalPlatformEnumType) -> bool {
 
 /// Whether `Host` satisfies `Required`.
 pub fn MatchesFor(Host:TerminalPlatformEnumType, Required:TerminalPlatformEnumType) -> bool {
+
 	match Required {
 		TerminalPlatformEnumType::Any => true,
 
@@ -67,6 +71,7 @@ pub fn MatchesFor(Host:TerminalPlatformEnumType, Required:TerminalPlatformEnumTy
 
 /// The `terminal.integrated.*` platform key for `Platform`.
 pub fn Key(Platform:TerminalPlatformEnumType) -> &'static str {
+
 	match Platform {
 		TerminalPlatformEnumType::Windows => "windows",
 
@@ -80,6 +85,7 @@ pub fn Key(Platform:TerminalPlatformEnumType) -> &'static str {
 
 /// Parses a platform key or Node platform name into `TerminalPlatformEnumType`.
 pub fn Parse(Platform:&str) -> TerminalPlatformEnumType {
+
 	match Platform.trim().to_ascii_lowercase().as_str() {
 		"windows" | "win32" | "win" => TerminalPlatformEnumType::Windows,
 

@@ -15,9 +15,7 @@
 import { describe, expect, it } from "vitest";
 
 import * as GeneratedEnvironmentRegistry from "../TypeScript/Generated/EnvironmentRegistry.js";
-
 import { ReadLandDriveDelayMilliseconds } from "../TypeScript/Generated/EnvironmentRegistry/Cocoon.js";
-
 import {
 	ReadEnvironment,
 	ReadEnvironmentText,

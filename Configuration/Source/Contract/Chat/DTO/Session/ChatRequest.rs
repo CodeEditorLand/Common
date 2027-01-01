@@ -4,6 +4,7 @@
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct SessionChatRequest {
+
 	/// The request's prompt text.
 	pub Prompt:String,
 
@@ -18,4 +19,5 @@ pub struct SessionChatRequest {
 }
 
 use serde::{Deserialize, Serialize};
+
 use serde_json::Value;

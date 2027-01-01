@@ -30,6 +30,7 @@
 /// Typed row of the platform-signature gate schema.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct Row {
+
 	/// Package kinds the gate verifies.
 	pub Kinds:Vec<super::Kind::PlatformSignatureKindEnum>,
 
@@ -45,8 +46,11 @@ pub struct Row {
 
 crate::Define_Notice_Kind!(
 	PlatformSignatureSchema,
+
 	"PlatformSignature",
+
 	Row,
+
 	Columns = ["ID", "Kinds", "Verifier", "Fail_Closed", "Sidecars"]
 );
 
@@ -55,8 +59,10 @@ pub type PlatformSignature = Notice::Row<PlatformSignatureSchema>;
 
 /// The one canonical `Gate/PlatformSignature` row.
 pub fn Node() -> PlatformSignature {
+
 	PlatformSignature::From_Body(
 		"Gate/PlatformSignature".to_string(),
+
 		Row {
 			Kinds:vec![
 				super::Kind::PlatformSignatureKindEnum::WindowsInstaller,
@@ -75,6 +81,7 @@ pub fn Node() -> PlatformSignature {
 
 /// One canonical `Verifies` link from each descriptor row identity to the gate row.
 pub fn Verify_Edges(Row_IDs:&[String]) -> Vec<Notice::Link<Notice::Verifies>> {
+
 	Notice::Link::<Notice::Verifies>::Many(Row_IDs, GATE_ID, LABEL)
 }
 
@@ -82,6 +89,7 @@ pub fn Verify_Edges(Row_IDs:&[String]) -> Vec<Notice::Link<Notice::Verifies>> {
 pub fn Row_Edges(
 	Rows:&[Notice::SurfaceDescriptor],
 ) -> Vec<Notice::Link<Notice::Verifies>> {
+
 	let mut Out:Vec<Notice::Link<Notice::Verifies>> = Vec::with_capacity(Rows.len());
 
 	for Row in Rows {

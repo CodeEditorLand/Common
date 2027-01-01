@@ -18,6 +18,7 @@
 /// The transform applied to one converted field.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ConverterTransform {
+
 	/// Copy the value unchanged.
 	Identity,
 
@@ -32,6 +33,7 @@ pub enum ConverterTransform {
 }
 
 impl ConverterTransform {
+
 	/// The DTO-minus-source offset for a coordinate transform.
 	pub fn Delta(&self) -> i8 {
 		match self {
@@ -47,6 +49,7 @@ impl ConverterTransform {
 	pub fn Is_Numeric(&self) -> bool {
 		matches!(
 			self,
+
 			ConverterTransform::Identity | ConverterTransform::AddOne | ConverterTransform::SubtractOne | ConverterTransform::Severity
 		)
 	}

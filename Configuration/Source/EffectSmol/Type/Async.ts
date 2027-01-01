@@ -5,10 +5,11 @@
  */
 
 import type AsyncErr from "./AsyncErr.js";
-
 import type AsyncOk from "./AsyncOk.js";
 
 /** Promise of an `AsyncOk<T>` or `AsyncErr<E>`; failures are values. */
-type TypeAsyncType<T, E extends string = string> = Promise<AsyncOk<T> | AsyncErr<E>>;
+type TypeAsyncType<T, E extends string = string> = Promise<
+	AsyncOk<T> | AsyncErr<E>
+>;
 
 export type { TypeAsyncType as default };

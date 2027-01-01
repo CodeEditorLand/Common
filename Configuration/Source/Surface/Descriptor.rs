@@ -16,6 +16,7 @@
 /// Verified Contract Unit state.
 #[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct Struct {
+
 	/// Typed address `<SurfaceKind>:<Shape>.<Member>`.
 	pub ID:String,
 
@@ -120,6 +121,7 @@ pub struct Struct {
 }
 
 impl Struct {
+
 	/// The canonical typed address `<SurfaceKind>:<Shape>.<Member>`.
 	pub fn Key(&self) -> String {
 		format!("{}:{}.{}", self.Kind.As_Str(), self.Shape, self.Member)
@@ -153,6 +155,7 @@ impl Struct {
 /// Minimal input to express one typed surface member as a gap descriptor row.
 #[derive(Debug, Clone)]
 pub struct Seed {
+
 	/// Surface kind taxonomy value.
 	pub Kind: crate::Surface::Kind::Enum,
 
@@ -230,46 +233,79 @@ pub struct Seed {
 }
 
 impl Seed {
+
 	/// Builds a seed with the required identity, owner, provenance, source and
 	/// weight; every policy/type field starts empty and is derived from the
 	/// pattern by `Row`.
 	#[allow(clippy::too_many_arguments)]
 	pub fn New(
 		Kind: crate::Surface::Kind::Enum,
+
 		Shape: &str,
+
 		Member: &str,
+
 		TypeSignature: &str,
+
 		Owner: &str,
+
 		Family: &str,
+
 		Source: &str,
+
 		Provenance: &str,
+
 		Weight: u32,
 	) -> Self {
 		Self {
 			Kind,
+
 			Shape: Shape.to_string(),
+
 			Member: Member.to_string(),
+
 			TypeSignature: TypeSignature.to_string(),
+
 			Owner: Owner.to_string(),
+
 			Family: Family.to_string(),
+
 			Source: Source.to_string(),
+
 			Provenance: Provenance.to_string(),
+
 			Weight,
+
 			Capability: String::new(),
+
 			Tier: String::new(),
+
 			Codec: String::new(),
+
 			ReplyPolicy: String::new(),
+
 			EffectPolicy: String::new(),
+
 			Guard: String::new(),
+
 			SessionScope: String::new(),
+
 			Direction: String::new(),
+
 			Request: String::new(),
+
 			Response: String::new(),
+
 			Event: String::new(),
+
 			Stream: String::new(),
+
 			Handle: String::new(),
+
 			Key: String::new(),
+
 			Certificate: String::new(),
+
 			Tests: String::new(),
 		}
 	}
@@ -289,6 +325,7 @@ impl Seed {
 pub fn Row<P: SurfacePattern>(
 	Seed: Seed,
 ) -> Result<Struct, String> {
+
 	let Pattern = P::Pattern;
 
 	let Local = Pattern == PatternEnum::LocalOnly || Pattern == PatternEnum::Derivation;
@@ -377,38 +414,71 @@ pub fn Row<P: SurfacePattern>(
 
 	let Row = Struct {
 		ID: Validate::Key(Seed.Kind, &Seed.Shape, &Seed.Member),
+
 		Kind: Seed.Kind,
+
 		Pattern,
+
 		Shape: Seed.Shape,
+
 		Member: Seed.Member,
+
 		TypeSignature: Seed.TypeSignature,
+
 		Direction,
+
 		Request,
+
 		Response,
+
 		Event,
+
 		Stream,
+
 		Handle,
+
 		Key,
+
 		Codec,
+
 		Owner: Seed.Owner,
+
 		ReplyPolicy,
+
 		EffectPolicy,
+
 		Guard,
+
 		SessionScope,
+
 		Capability: Seed.Capability,
+
 		Tier: Seed.Tier,
+
 		Provenance: Seed.Provenance,
+
 		Certificate,
+
 		Tests,
+
 		Family: Seed.Family,
+
 		Source: Seed.Source,
+
 		State: Lifecycle::Enum::Declared,
+
 		Implementation: Implementation::Enum::Missing,
+
 		Verification: Verification::Enum::None,
+
 		Weight: Seed.Weight,
+
 		Tile: String::new(),
+
 		Match: String::new(),
+
 		Provider: "DefaultProvider".to_string(),
+
 		RowState: "Descriptor".to_string(),
 	};
 
@@ -419,6 +489,7 @@ pub fn Row<P: SurfacePattern>(
 
 /// Empty type text defaults to `None`.
 fn Default_Type(Value: &str) -> String {
+
 	match Value.trim().is_empty() {
 		true => String::from("None"),
 
@@ -427,6 +498,8 @@ fn Default_Type(Value: &str) -> String {
 }
 
 use crate::Surface::Pattern::Enum as PatternEnum;
+
 use crate::Surface::Pattern::SurfacePattern;
+
 use crate::Surface::{Implementation, Lifecycle, Validate, Verification};
 

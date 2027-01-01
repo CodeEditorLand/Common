@@ -4,6 +4,7 @@
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct ItemTestMessageStackFrame {
+
 	/// The frame's label.
 	pub Label:String,
 
@@ -16,4 +17,5 @@ pub struct ItemTestMessageStackFrame {
 }
 
 use serde::{Deserialize, Serialize};
+
 use serde_json::Value;

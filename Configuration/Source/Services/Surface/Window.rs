@@ -63,6 +63,7 @@ pub mod DTO;
 /// terminals.
 #[async_trait]
 pub trait SurfaceWindow: Environment::RuntimeEnvironment + Send + Sync {
+
 	/// Returns the active text editor, or `None` when no editor is active.
 	async fn GetActiveTextEditor(
 		&self,
@@ -697,7 +698,9 @@ pub trait SurfaceWindow: Environment::RuntimeEnvironment + Send + Sync {
 }
 
 use async_trait::async_trait;
+
 use serde_json::Value;
+
 use url::Url;
 
 use crate::{Environment, Error::Common};

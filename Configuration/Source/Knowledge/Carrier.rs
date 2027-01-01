@@ -15,13 +15,22 @@
 //! - Re-export only; behavior, validation and persistence remain in Store.
 
 pub use Store::Knowledge::Carrier::{
+
 	Audit,
+
 	Container,
+
 	ContainerChannel,
+
 	ContainerDelivery,
+
 	ContainerFacet,
+
 	ContainerMeasurement,
+
 	ContainerPlaceholder,
+
 	ContainerRoute,
+
 	Project,
 };

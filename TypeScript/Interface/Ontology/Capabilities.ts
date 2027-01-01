@@ -35,53 +35,102 @@ export type Capability =
 /** Closed Capability labels in stable order. */
 export const Capability: {
 	readonly Contain: "Contain";
+
 	readonly Store: "Store";
+
 	readonly Organize: "Organize";
+
 	readonly Notify: "Notify";
+
 	readonly Announce: "Announce";
+
 	readonly Transform: "Transform";
+
 	readonly Separate: "Separate";
+
 	readonly Generate: "Generate";
+
 	readonly Observe: "Observe";
+
 	readonly Reference: "Reference";
+
 	readonly All: readonly Capability[];
 } = {
-	Contain: "Contain",
-	Store: "Store",
-	Organize: "Organize",
-	Notify: "Notify",
+	All: [
+		"Contain",
+		"Store",
+		"Organize",
+		"Notify",
+		"Announce",
+		"Transform",
+		"Separate",
+		"Generate",
+		"Observe",
+		"Reference",
+	],
+
 	Announce: "Announce",
-	Transform: "Transform",
-	Separate: "Separate",
+
+	Contain: "Contain",
+
 	Generate: "Generate",
+
+	Notify: "Notify",
+
 	Observe: "Observe",
+
+	Organize: "Organize",
+
 	Reference: "Reference",
-	All: ["Contain", "Store", "Organize", "Notify", "Announce", "Transform", "Separate", "Generate", "Observe", "Reference"],
+
+	Separate: "Separate",
+
+	Store: "Store",
+
+	Transform: "Transform",
 };
 
 /** Canonical role of one capability. */
 export const CapabilityRole: Readonly<Record<Capability, TypeRole>> = {
-	Contain: "Container",
-	Store: "Container",
-	Organize: "Container",
-	Notify: "Communicator",
 	Announce: "Communicator",
-	Transform: "Origin",
-	Separate: "Origin",
+
+	Contain: "Container",
+
 	Generate: "Origin",
+
+	Notify: "Communicator",
+
 	Observe: "Observer",
+
+	Organize: "Container",
+
 	Reference: "Subject",
+
+	Separate: "Origin",
+
+	Store: "Container",
+
+	Transform: "Origin",
 };
 
 /** Whether one capability is a communication capability (Notify/Announce). */
-export const CommunicationCapabilities: readonly Capability[] = ["Notify", "Announce"];
+export const CommunicationCapabilities: readonly Capability[] = [
+	"Notify",
+	"Announce",
+];
 
 /** Whether one capability is a structure capability (Contain/Store/Organize/Separate). */
-export const StructureCapabilities: readonly Capability[] = ["Contain", "Store", "Organize", "Separate"];
+export const StructureCapabilities: readonly Capability[] = [
+	"Contain",
+	"Store",
+	"Organize",
+	"Separate",
+];
 
 /** Typed role/capability profile carried by descriptors and UniversalType. */
 export interface CapabilityProfile {
 	readonly Roles: readonly TypeRole[];
+
 	readonly Capabilities: readonly Capability[];
 }
 
@@ -89,22 +138,36 @@ export interface CapabilityProfile {
 export const ContainerRoles: readonly TypeRole[] = ["Container"];
 
 /** Container = Structure-family capabilities. */
-export const ContainerCapabilities: readonly Capability[] = ["Contain", "Store", "Organize", "Separate"];
+export const ContainerCapabilities: readonly Capability[] = [
+	"Contain",
+	"Store",
+	"Organize",
+	"Separate",
+];
 
 /** Notice = Information-family role: Subject/Communicator/Contained roles. */
-export const NoticeRoles: readonly TypeRole[] = ["Subject", "Communicator", "Contained"];
+export const NoticeRoles: readonly TypeRole[] = [
+	"Subject",
+	"Communicator",
+	"Contained",
+];
 
 /** Notice = Information-family capabilities. */
-export const NoticeCapabilities: readonly Capability[] = ["Notify", "Announce", "Reference", "Observe"];
+export const NoticeCapabilities: readonly Capability[] = [
+	"Notify",
+	"Announce",
+	"Reference",
+	"Observe",
+];
 
 /** Builds the canonical Container profile (Structure family role). */
 export const ContainerProfile = (): CapabilityProfile => ({
-	Roles: ContainerRoles,
 	Capabilities: ContainerCapabilities,
+	Roles: ContainerRoles,
 });
 
 /** Builds the canonical Notice profile (Information family role). */
 export const NoticeProfile = (): CapabilityProfile => ({
-	Roles: NoticeRoles,
 	Capabilities: NoticeCapabilities,
+	Roles: NoticeRoles,
 });

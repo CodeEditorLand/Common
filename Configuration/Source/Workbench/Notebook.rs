@@ -41,6 +41,7 @@ pub mod DTO;
 /// document lifecycle and notebook provider registration.
 #[async_trait]
 pub trait WorkbenchNotebook: Environment::RuntimeEnvironment + Send + Sync {
+
 	/// Opens a notebook document and returns its canonical `URL`.
 	async fn OpenNotebookDocument(
 		&self,
@@ -52,6 +53,7 @@ pub trait WorkbenchNotebook: Environment::RuntimeEnvironment + Send + Sync {
 
 	/// Saves the notebook at `URI` and reports whether the save completed.
 	async fn SaveNotebookDocument(&self, URI:Url)
+
 	-> Result<bool, Common::ErrorCommon>;
 
 	/// Applies a batch of notebook document changes.
@@ -285,7 +287,9 @@ pub trait WorkbenchNotebook: Environment::RuntimeEnvironment + Send + Sync {
 }
 
 use async_trait::async_trait;
+
 use serde_json::Value;
+
 use url::Url;
 
 use crate::{Environment, Error::Common};

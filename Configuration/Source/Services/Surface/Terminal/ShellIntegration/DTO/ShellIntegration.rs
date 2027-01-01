@@ -4,6 +4,7 @@
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
 pub struct DTOShellIntegration {
+
 	/// The shell's current working directory.
 	#[serde(rename = "cwd")]
 	pub CWD:Option<String>,

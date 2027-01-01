@@ -31,6 +31,7 @@ pub mod Token;
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
 pub struct DTOSyntaxHighlighting {
+
 	/// The tokens covering the input exactly and back to back.
 	pub Tokens:Vec<Token::SyntaxHighlightingToken>,
 

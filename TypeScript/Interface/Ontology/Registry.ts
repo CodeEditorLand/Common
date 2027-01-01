@@ -13,23 +13,26 @@
  * - Outgoing/Incoming are derived indexes over Relations (no stored adjacency copy).
  */
 
+import type { Container, Kind, NoFacets } from "../Container.js";
 import type { TypeDescriptor } from "./Descriptor.js";
 import type { TypeID } from "./Identity.js";
 import type { TypeRelationRow } from "./Relations.js";
 
-import type { Container, Kind, NoFacets } from "../Container.js";
-
 /** Typed body row of one TypeRegistry Container: descriptors keyed by TypeID. */
 export interface TypeRegistryBody {
 	readonly RegistryID: string;
+
 	readonly Name: string;
+
 	readonly Descriptors: ReadonlyMap<TypeID, TypeDescriptor>;
 }
 
 /** Kind of the canonical TypeRegistry view. */
 export interface TypeRegistryKind extends Kind {
 	readonly Body: TypeRegistryBody;
+
 	readonly Name: "TypeRegistry";
+
 	readonly Facets: NoFacets;
 }
 
@@ -39,13 +42,16 @@ export type TypeRegistry = Container<TypeRegistryKind>;
 /** Typed body row of one TypeGraph Container: descriptor nodes and relation edges. */
 export interface TypeGraphBody {
 	readonly Descriptors: readonly TypeDescriptor[];
+
 	readonly Relations: readonly TypeRelationRow[];
 }
 
 /** Kind of the canonical TypeGraph Notice/Link graph. */
 export interface TypeGraphKind extends Kind {
 	readonly Body: TypeGraphBody;
+
 	readonly Name: "TypeGraph";
+
 	readonly Facets: NoFacets;
 }
 

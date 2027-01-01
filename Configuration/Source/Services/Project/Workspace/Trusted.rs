@@ -28,6 +28,7 @@
 /// when applied with a `Workspace::Provider::WorkspaceProviderTrait` capability; a provider
 /// failure is returned as `Common::Enum`.
 pub fn Fn() -> Action::EffectActionRow<Arc<dyn Provider::WorkspaceProviderTrait>, Common::ErrorCommon, bool> {
+
 	Action::EffectActionRow::New(Arc::new(move |Capability:Arc<dyn Provider::WorkspaceProviderTrait>| {
 		Box::pin(async move { Capability.IsWorkSpaceTrusted().await })
 	}))
@@ -36,4 +37,5 @@ pub fn Fn() -> Action::EffectActionRow<Arc<dyn Provider::WorkspaceProviderTrait>
 use std::sync::Arc;
 
 use super::super::Queries::Provider;
+
 use crate::{Effect::Action, Error::Common};

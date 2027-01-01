@@ -22,6 +22,7 @@
 /// by source tier.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum TelemetryTier {
+
 	/// The main native backend process (Tauri application).
 	Mountain,
 

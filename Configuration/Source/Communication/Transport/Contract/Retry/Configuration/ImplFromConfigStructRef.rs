@@ -6,6 +6,7 @@
 /// the retry strategy's view of them. The defaults above remain the standalone
 /// fallback, so a caller that has no `Config` still gets a usable policy.
 impl From<&crate::Transport::Config::MessageConfiguration> for RetryConfigurationRow {
+
 	fn from(Config:&crate::Transport::Config::MessageConfiguration) -> Self {
 		Self {
 			BaseDelay:Config.RetryBaseDelay,

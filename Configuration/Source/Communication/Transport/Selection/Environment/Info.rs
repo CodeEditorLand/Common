@@ -13,6 +13,7 @@
 /// Environment information for transport selection.
 #[derive(Debug, Clone)]
 pub struct EnvironmentInfo {
+
 	/// Operating system platform
 	pub Platform:Platform::EnvironmentPlatformEnum,
 

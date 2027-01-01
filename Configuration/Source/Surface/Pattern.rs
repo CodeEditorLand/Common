@@ -5,7 +5,9 @@
 
 // The closed pattern set shared by every typed surface.
 Carrier::Define_Closed_Enum!(Enum, Default = RequestResponse, RequestResponse, Notification, Event, Stream, ProviderRegistration, ObjectHandle, StateSnapshot, Effect, Callback, Command, WebviewMessage, ExternalProtocol, Derivation, LocalOnly);
+
 impl Enum {
+
 	/// Whether the pattern crosses a communication boundary.
 	pub const fn Is_Communication(self) -> bool {
 		!matches!(self, Enum::Derivation | Enum::LocalOnly)
@@ -19,6 +21,7 @@ impl Enum {
 
 /// The one generic typed surface contract: every pattern specializes this trait.
 pub trait SurfacePattern {
+
 	/// Request or argument payload type.
 	type Request;
 
@@ -52,6 +55,7 @@ pub trait SurfacePattern {
 
 /// The communication specialization of `SurfacePattern`.
 pub trait CommunicationPattern:SurfacePattern {
+
 	/// Transport carrier type used by `Bridge<P>`.
 	type Transport;
 }
@@ -59,236 +63,403 @@ pub trait CommunicationPattern:SurfacePattern {
 /// Request/response pattern marker.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub struct RequestResponse;
+
 impl SurfacePattern for RequestResponse {
+
 	type Request = String;
+
 	type Response = String;
+
 	type Event = ();
+
 	type StreamItem = ();
+
 	type Handle = String;
+
 	type Key = String;
+
 	type Value = String;
+
 	type Arguments = String;
+
 	type Result = String;
+
 	const Pattern:Enum = Enum::RequestResponse;
 }
+
 impl CommunicationPattern for RequestResponse { type Transport = String; }
 
 /// Notification pattern marker.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub struct Notification;
+
 impl SurfacePattern for Notification {
+
 	type Request = String;
+
 	type Response = ();
+
 	type Event = ();
+
 	type StreamItem = ();
+
 	type Handle = ();
+
 	type Key = String;
+
 	type Value = String;
+
 	type Arguments = String;
+
 	type Result = ();
+
 	const Pattern:Enum = Enum::Notification;
 }
+
 impl CommunicationPattern for Notification { type Transport = String; }
 
 /// Event pattern marker.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub struct Event;
+
 impl SurfacePattern for Event {
+
 	type Request = ();
+
 	type Response = ();
+
 	type Event = String;
+
 	type StreamItem = ();
+
 	type Handle = ();
+
 	type Key = String;
+
 	type Value = String;
+
 	type Arguments = ();
+
 	type Result = ();
+
 	const Pattern:Enum = Enum::Event;
 }
+
 impl CommunicationPattern for Event { type Transport = String; }
 
 /// Stream pattern marker.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub struct Stream;
+
 impl SurfacePattern for Stream {
+
 	type Request = String;
+
 	type Response = ();
+
 	type Event = ();
+
 	type StreamItem = String;
+
 	type Handle = String;
+
 	type Key = String;
+
 	type Value = String;
+
 	type Arguments = String;
+
 	type Result = ();
+
 	const Pattern:Enum = Enum::Stream;
 }
+
 impl CommunicationPattern for Stream { type Transport = String; }
 
 /// Provider-registration pattern marker.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub struct ProviderRegistration;
+
 impl SurfacePattern for ProviderRegistration {
+
 	type Request = String;
+
 	type Response = String;
+
 	type Event = ();
+
 	type StreamItem = ();
+
 	type Handle = String;
+
 	type Key = String;
+
 	type Value = String;
+
 	type Arguments = String;
+
 	type Result = String;
+
 	const Pattern:Enum = Enum::ProviderRegistration;
 }
+
 impl CommunicationPattern for ProviderRegistration { type Transport = String; }
 
 /// Object-handle pattern marker.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub struct ObjectHandle;
+
 impl SurfacePattern for ObjectHandle {
+
 	type Request = String;
+
 	type Response = String;
+
 	type Event = ();
+
 	type StreamItem = ();
+
 	type Handle = String;
+
 	type Key = String;
+
 	type Value = String;
+
 	type Arguments = String;
+
 	type Result = String;
+
 	const Pattern:Enum = Enum::ObjectHandle;
 }
+
 impl CommunicationPattern for ObjectHandle { type Transport = String; }
 
 /// State-snapshot pattern marker.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub struct StateSnapshot;
+
 impl SurfacePattern for StateSnapshot {
+
 	type Request = String;
+
 	type Response = String;
+
 	type Event = ();
+
 	type StreamItem = ();
+
 	type Handle = ();
+
 	type Key = String;
+
 	type Value = String;
+
 	type Arguments = String;
+
 	type Result = String;
+
 	const Pattern:Enum = Enum::StateSnapshot;
 }
+
 impl CommunicationPattern for StateSnapshot { type Transport = String; }
 
 /// Effect pattern marker.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub struct Effect;
+
 impl SurfacePattern for Effect {
+
 	type Request = String;
+
 	type Response = String;
+
 	type Event = ();
+
 	type StreamItem = ();
+
 	type Handle = ();
+
 	type Key = String;
+
 	type Value = String;
+
 	type Arguments = String;
+
 	type Result = String;
+
 	const Pattern:Enum = Enum::Effect;
 }
+
 impl CommunicationPattern for Effect { type Transport = String; }
 
 /// Callback pattern marker.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub struct Callback;
+
 impl SurfacePattern for Callback {
+
 	type Request = String;
+
 	type Response = ();
+
 	type Event = String;
+
 	type StreamItem = ();
+
 	type Handle = String;
+
 	type Key = String;
+
 	type Value = String;
+
 	type Arguments = String;
+
 	type Result = ();
+
 	const Pattern:Enum = Enum::Callback;
 }
+
 impl CommunicationPattern for Callback { type Transport = String; }
 
 /// Command pattern marker.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub struct Command;
+
 impl SurfacePattern for Command {
+
 	type Request = String;
+
 	type Response = String;
+
 	type Event = ();
+
 	type StreamItem = ();
+
 	type Handle = ();
+
 	type Key = String;
+
 	type Value = String;
+
 	type Arguments = String;
+
 	type Result = String;
+
 	const Pattern:Enum = Enum::Command;
 }
+
 impl CommunicationPattern for Command { type Transport = String; }
 
 /// Webview-message pattern marker.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub struct WebviewMessage;
+
 impl SurfacePattern for WebviewMessage {
+
 	type Request = String;
+
 	type Response = ();
+
 	type Event = String;
+
 	type StreamItem = ();
+
 	type Handle = String;
+
 	type Key = String;
+
 	type Value = String;
+
 	type Arguments = String;
+
 	type Result = ();
+
 	const Pattern:Enum = Enum::WebviewMessage;
 }
+
 impl CommunicationPattern for WebviewMessage { type Transport = String; }
 
 /// External-protocol pattern marker.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub struct ExternalProtocol;
+
 impl SurfacePattern for ExternalProtocol {
+
 	type Request = String;
+
 	type Response = String;
+
 	type Event = String;
+
 	type StreamItem = String;
+
 	type Handle = String;
+
 	type Key = String;
+
 	type Value = String;
+
 	type Arguments = String;
+
 	type Result = String;
+
 	const Pattern:Enum = Enum::ExternalProtocol;
 }
+
 impl CommunicationPattern for ExternalProtocol { type Transport = String; }
 
 /// Compile-time derivation pattern marker.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub struct Derivation;
+
 impl SurfacePattern for Derivation {
+
 	type Request = String;
+
 	type Response = String;
+
 	type Event = ();
+
 	type StreamItem = ();
+
 	type Handle = ();
+
 	type Key = String;
+
 	type Value = String;
+
 	type Arguments = String;
+
 	type Result = String;
+
 	const Pattern:Enum = Enum::Derivation;
 }
+
 impl CommunicationPattern for Derivation { type Transport = (); }
 
 /// Stock local-only pattern marker (no transport).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub struct LocalOnly;
+
 impl SurfacePattern for LocalOnly {
+
 	type Request = String;
+
 	type Response = String;
+
 	type Event = String;
+
 	type StreamItem = String;
+
 	type Handle = String;
+
 	type Key = String;
+
 	type Value = String;
+
 	type Arguments = String;
+
 	type Result = String;
+
 	const Pattern:Enum = Enum::LocalOnly;
 }

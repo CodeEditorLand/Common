@@ -26,6 +26,7 @@
 pub fn Fn(
 	Path:PathBuf,
 ) -> Action::EffectActionRow<Arc<dyn Provider::WorkspaceProviderTrait>, Common::ErrorCommon, ()> {
+
 	Action::EffectActionRow::New(Arc::new(move |Capability:Arc<dyn Provider::WorkspaceProviderTrait>| {
 		let PathClone = Path.clone();
 
@@ -36,4 +37,5 @@ pub fn Fn(
 use std::{path::PathBuf, sync::Arc};
 
 use super::Provider;
+
 use crate::{Effect::Action, Error::Common};

@@ -1,6 +1,7 @@
 //! # Transport::Error::fmtDisplay: Struct implementation
 
 impl fmt::Display for MessageErrorRow {
+
 	fn fmt(&self, Formatter:&mut fmt::Formatter<'_>) -> fmt::Result {
 		write!(Formatter, "{}", self.FullMessage())
 	}
@@ -9,4 +10,5 @@ impl fmt::Display for MessageErrorRow {
 use std::fmt;
 
 use crate::Transport::Strategy::Code;
+
 use super::super::MessageErrorRow;

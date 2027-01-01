@@ -4,8 +4,10 @@
 /// state.
 #[test]
 fn Fn() {
+
 	assert_eq!(
 		Decide(Effect::DecisionEffectEnum::ReadOnly, Commit::DecisionCommit::Unknown, true),
+
 		RetryDecisionEnum::Retry
 	);
 }

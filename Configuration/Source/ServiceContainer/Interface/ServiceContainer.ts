@@ -5,7 +5,6 @@
  */
 
 import type ServiceFactory from "../Type/ServiceFactory.js";
-
 import type ServiceToken from "../Type/ServiceToken.js";
 
 /** Synchronous service registry with memoised resolution and an optional freeze. */

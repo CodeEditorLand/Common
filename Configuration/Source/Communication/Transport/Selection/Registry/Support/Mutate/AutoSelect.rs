@@ -1,6 +1,7 @@
 //! # Transport::Registry::AutoSelect: Struct method
 
 impl SelectionRegistry {
+
 	/// Automatically selects the best transport based on the provided context.
 	///
 	/// The selector returns a transport *kind* (`"IPC"`, `"gRPC"`). A registry
@@ -28,6 +29,7 @@ impl SelectionRegistry {
 					.ok_or_else(|| {
 						Error::MessageErrorRow::NotFound(format!(
 							"No registered transport of kind '{}'",
+
 							SelectedKind
 						))
 					})?

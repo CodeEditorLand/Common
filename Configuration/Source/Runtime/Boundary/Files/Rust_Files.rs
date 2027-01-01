@@ -2,16 +2,26 @@
 
 /// Collects every `*.rs` under `Directory`, sorted.
 pub fn Fn(Directory:&Path, Out:&mut Vec<PathBuf>) {
+
 	let Options = Hosted::Scan::Options::ScanOptionsRow {
 		Extensions:&["rs"],
+
 		Suffixes:&[],
+
 		Skip_Directories:&[],
+
 		Skip_Directory_Prefix:&[],
+
 		Skip_File:None,
+
 		Excluded:&[],
+
 		Root:None,
+
 		Max_Bytes:None,
+
 		Follow_Links:true,
+
 		Refuse_Errors:false,
 	};
 

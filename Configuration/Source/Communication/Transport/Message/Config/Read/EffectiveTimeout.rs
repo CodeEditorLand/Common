@@ -1,6 +1,7 @@
 //! # Transport::Config::EffectiveTimeout: Struct method
 
 impl MessageConfiguration {
+
 	/// Gets the effective timeout for a request, considering request-specific
 	/// overrides.
 	pub fn EffectiveTimeout(
@@ -19,4 +20,5 @@ use std::time::Duration;
 use serde::{Deserialize, Serialize};
 
 use crate::Transport::Type;
+
 use super::super::MessageConfiguration;
