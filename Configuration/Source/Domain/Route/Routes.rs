@@ -2,10 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - `Const: [Descriptor; 45]`: the 43 numbered routes `R1`-`R43` plus the two `R24` variants (`R24-NodeBridge`, `R24-RustParent`), each with its five dimensions (`Shell`, `Workbench`, `ExtensionHost`, `Transport`, `Compile`), typed `Axes`, closed `Policy`, lifecycle `Status`, `Title` and `Notes`.
+//! - `Const: [Descriptor; 52]`: the 50 numbered routes `R1`-`R50` plus the two `R24` variants (`R24-NodeBridge`, `R24-RustParent`), each with its five dimensions (`Shell`, `Workbench`, `ExtensionHost`, `Transport`, `Compile`), typed `Axes`, closed `Policy`, lifecycle `Status`, `Title` and `Notes`; `R44`-`R50` are the exact-dimension routes for the `IPC`, `Sky`, `SkyVinegRPCWeb`, `VinegRPC`, `VinegRPCWeb`, `BundledVinegRPCWeb` and `WorkerVinegRPCWeb` presets.
 //! - `Named_Rows: [Named; 35]`: the 23 route presets (dimensions in `Presets::Const`) and 12 route aliases (`Base` names the canonical numbered route), each with its closed `Policy`.
 //! - `Extra_Presets: [ExtraPreset; 2]`: the two Wind presets `Legacy` and `Offline` (with `Offline.Axes.Offline = true`) that `Presets::Const` omits; `All_Presets()` returns the 25 presets in name order and `Preset_Shape` resolves one.
-//! - `Find`, `Find_Named`, `Policy_Of`, `Shape_Of`, `Rows`, `All_Presets` and `Validate` are the one accessor surface; `Rows()` returns the 80 `(Name, Policy)` rows in canonical order.
+//! - `Find`, `Find_Named`, `Policy_Of`, `Shape_Of`, `Rows`, `All_Presets` and `Validate` are the one accessor surface; `Rows()` returns the 87 `(Name, Policy)` rows in canonical order.
 //! - `MUST` keep this file the single authored owner of the numbered-route shapes/policies/axes, named-route policies and extra presets: Vine `Route::Table::Routes`, Cocoon `RoutePolicies`, Wind `RouteCatalog`/`RoutePresets`, Water `RouteRecord::Named_Rows` and Maintain's route fallbacks derive from or re-export it instead of maintaining parallel literals.
 //!
 //! ## Limits
@@ -91,8 +91,8 @@ pub struct ExtraPreset {
 	pub Axes:Axes,
 }
 
-/// The 45 numbered route rows: `R1`-`R43` plus the two `R24` variants.
-pub const Const:[Descriptor; 45] = [
+/// The 52 numbered route rows: `R1`-`R50` plus the two `R24` variants.
+pub const Const:[Descriptor; 52] = [
 	Descriptor {
 		ID: "R1",
 		Shell: "Browser",
@@ -678,6 +678,97 @@ pub const Const:[Descriptor; 45] = [
 		Title: "Minimal shell",
 		Notes: "Minimal shell: bundled workbench with no extension host; Wind renderer `TauriChannelClient`.",
 	},
+	Descriptor {
+		ID: "R44",
+		Shell: "Tauri",
+		Workbench: "Bundled",
+		ExtensionHost: "CocoonNode",
+		Transport: "TauriChannel",
+		Compile: &["IPC"],
+		Axes: Axes::None,
+		Policy: PolicyKind::Enum::Loopback,
+		Status: "renderer",
+		Title: "Tauri bundled workbench + Cocoon child + TauriChannel (IPC preset)",
+		Notes: "Exact-dimension route for the IPC preset (Tauri/Bundled/CocoonNode/TauriChannel/Compile IPC); Wind renderer `TauriChannelClient` over the `MountainChannelFrame` IPC framing.",
+	},
+	Descriptor {
+		ID: "R45",
+		Shell: "Tauri",
+		Workbench: "Sky",
+		ExtensionHost: "CocoonNode",
+		Transport: "TauriIPC",
+		Compile: &["Static", "ExtensionHost"],
+		Axes: Axes::None,
+		Policy: PolicyKind::Enum::Loopback,
+		Status: "renderer",
+		Title: "Tauri + Sky shell + Cocoon node extension host over TauriIPC",
+		Notes: "Exact-dimension route for the Sky preset (Tauri/Sky/CocoonNode/TauriIPC); the legacy `R25` TauriEvents bridge stays retired for vanilla workbench routes.",
+	},
+	Descriptor {
+		ID: "R46",
+		Shell: "Tauri",
+		Workbench: "Sky",
+		ExtensionHost: "CocoonNode",
+		Transport: "VinegRPCWeb",
+		Compile: &["Static", "ExtensionHost"],
+		Axes: Axes::None,
+		Policy: PolicyKind::Enum::Loopback,
+		Status: "declared",
+		Title: "Tauri + Sky shell + VinegRPCWeb renderer",
+		Notes: "Exact-dimension route for the SkyVinegRPCWeb preset (Tauri/Sky/CocoonNode/VinegRPCWeb); Vine gRPC-Web host boundary over the Sky renderer.",
+	},
+	Descriptor {
+		ID: "R47",
+		Shell: "Tauri",
+		Workbench: "Static",
+		ExtensionHost: "CocoonNode",
+		Transport: "VinegRPC",
+		Compile: &["Static", "ExtensionHost"],
+		Axes: Axes::None,
+		Policy: PolicyKind::Enum::Loopback,
+		Status: "declared",
+		Title: "Tauri static workbench + Vine gRPC renderer",
+		Notes: "Exact-dimension route for the VinegRPC preset (Tauri/Static/CocoonNode/VinegRPC); Vine gRPC host boundary, not the TauriIPC Sidecar route.",
+	},
+	Descriptor {
+		ID: "R48",
+		Shell: "Tauri",
+		Workbench: "Static",
+		ExtensionHost: "CocoonNode",
+		Transport: "VinegRPCWeb",
+		Compile: &["Static", "ExtensionHost"],
+		Axes: Axes::None,
+		Policy: PolicyKind::Enum::Loopback,
+		Status: "declared",
+		Title: "Tauri static workbench + Vine gRPC-Web renderer",
+		Notes: "Exact-dimension route for the VinegRPCWeb preset (Tauri/Static/CocoonNode/VinegRPCWeb); Vine gRPC-Web host boundary.",
+	},
+	Descriptor {
+		ID: "R49",
+		Shell: "Tauri",
+		Workbench: "Bundled",
+		ExtensionHost: "CocoonNode",
+		Transport: "VinegRPCWeb",
+		Compile: &["Static", "ExtensionHost"],
+		Axes: Axes::None,
+		Policy: PolicyKind::Enum::Loopback,
+		Status: "declared",
+		Title: "Tauri bundled workbench + Vine gRPC-Web renderer",
+		Notes: "Exact-dimension route for the BundledVinegRPCWeb preset (Tauri/Bundled/CocoonNode/VinegRPCWeb).",
+	},
+	Descriptor {
+		ID: "R50",
+		Shell: "Tauri",
+		Workbench: "Static",
+		ExtensionHost: "WebWorker",
+		Transport: "VinegRPCWeb",
+		Compile: &["Static", "ExtensionHostWorker"],
+		Axes: Axes::None,
+		Policy: PolicyKind::Enum::Disabled,
+		Status: "declared",
+		Title: "Tauri static workbench + WebWorker extension host + Vine gRPC-Web renderer",
+		Notes: "Exact-dimension route for the WorkerVinegRPCWeb preset (Tauri/Static/WebWorker/VinegRPCWeb); policy Disabled with the worker VinegRPCWeb preset.",
+	},
 ];
 
 /// The 35 named route rows: 23 route presets plus 12 route aliases.
@@ -694,7 +785,7 @@ pub const Named_Rows:[Named; 35] = [
 	Named { Name: "Grove", Policy: PolicyKind::Enum::Disabled, Base: "" },
 	Named { Name: "GroveWeb", Policy: PolicyKind::Enum::Disabled, Base: "" },
 	Named { Name: "IPC", Policy: PolicyKind::Enum::Loopback, Base: "" },
-	Named { Name: "Minimal", Policy: PolicyKind::Enum::Disabled, Base: "" },
+	Named { Name: "Minimal", Policy: PolicyKind::Enum::Loopback, Base: "" },
 	Named { Name: "Worker", Policy: PolicyKind::Enum::Disabled, Base: "" },
 	Named { Name: "WorkerBrowser", Policy: PolicyKind::Enum::Disabled, Base: "" },
 	Named { Name: "VinegRPC", Policy: PolicyKind::Enum::Loopback, Base: "" },
@@ -815,28 +906,28 @@ pub fn Shape_Of(Name:&str) -> Option<Shape> {
 /// Headless route (`Workbench=None`), never a server workbench.
 pub const Representative:[(&str, &str); 23] = [
 	("Bundled", "R14"),
-	("BundledVinegRPCWeb", "R14"),
+	("BundledVinegRPCWeb", "R49"),
 	("Electron", "R7"),
 	("Embedded", "R30"),
 	("Grove", "R6"),
 	("GroveWeb", "R18"),
 	("Headless", "R33"),
 	("HeadlessWorker", "R34"),
-	("IPC", "R5"),
+	("IPC", "R44"),
 	("Minimal", "R31"),
 	("Remote", "R12"),
 	("Server", "R2"),
 	("ServerBrowser", "R1"),
 	("ServerNode", "R1"),
 	("Sidecar", "R3"),
-	("Sky", "R25"),
-	("SkyVinegRPCWeb", "R25"),
+	("Sky", "R45"),
+	("SkyVinegRPCWeb", "R46"),
 	("Static", "R4"),
-	("VinegRPC", "R3"),
-	("VinegRPCWeb", "R3"),
+	("VinegRPC", "R47"),
+	("VinegRPCWeb", "R48"),
 	("Worker", "R10"),
 	("WorkerBrowser", "R23"),
-	("WorkerVinegRPCWeb", "R10"),
+	("WorkerVinegRPCWeb", "R50"),
 ];
 
 /// The representative Wind route id for one preset; unknown names fall back to `R3`.
@@ -844,7 +935,7 @@ pub fn Representative_Of(Name:&str) -> &'static str {
 	Representative.iter().find(|Each| Each.0 == Name).map(|Each| Each.1).unwrap_or("R3")
 }
 
-/// Every route row `(Name, Policy)` in canonical order: the 45 numbered rows then the 35 named rows.
+/// Every route row `(Name, Policy)` in canonical order: the 52 numbered rows then the 35 named rows.
 pub fn Rows() -> Vec<(&'static str, PolicyKind::Enum)> {
 	Const.iter().map(|Row| (Row.ID, Row.Policy)).chain(Named_Rows.iter().map(|Row| (Row.Name, Row.Policy))).collect()
 }
@@ -871,6 +962,11 @@ pub fn Validate() -> Result<(), String> {
 		}
 		if !Row.Base.is_empty() {
 			if Find(Row.Base).is_none() { return Err(format!("named route {} has unknown base {}", Row.Name, Row.Base)); }
+			if let Some(Base) = Find(Row.Base) {
+				if Row.Policy != Base.Policy {
+					return Err(format!("named route {} policy {:?} disagrees with base route {} policy {:?}", Row.Name, Row.Policy, Row.Base, Base.Policy));
+				}
+			}
 		} else if !super::Presets::Const.iter().any(|Each| Each.0 == Row.Name) {
 			return Err(format!("named route {} has no preset or base", Row.Name));
 		}
@@ -913,6 +1009,22 @@ pub fn Validate() -> Result<(), String> {
 					return Err(format!("representative row {}: the Server workbench route {} must declare Status=wired (got {})", Row.0, Row.1, Route.Status));
 				}
 			}
+			let Named = Named_Rows.iter().find(|Each| Each.Base.is_empty() && Each.Name == Row.0);
+			if let Some(Named) = Named {
+				if Named.Policy != Route.Policy {
+					return Err(format!("representative row {}: named preset policy {:?} disagrees with representative route {} policy {:?}", Row.0, Named.Policy, Row.1, Route.Policy));
+				}
+			} else {
+				return Err(format!("representative row {}: preset has no named route row", Row.0));
+			}
+		}
+	}
+	for Preset in super::Presets::Const.iter() {
+		if !Named_Rows.iter().any(|Each| Each.Base.is_empty() && Each.Name == Preset.0) {
+			return Err(format!("preset {} has no named route row", Preset.0));
+		}
+		if !Representative.iter().any(|Each| Each.0 == Preset.0) {
+			return Err(format!("preset {} has no representative route row", Preset.0));
 		}
 	}
 	Ok(())

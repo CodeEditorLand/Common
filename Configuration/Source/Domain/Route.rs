@@ -2,12 +2,12 @@
 //!
 //! ## Contract
 //!
-//! - `Routes::Const`: the 45 numbered route rows (`R1`-`R43` plus the two
+//! - `Routes::Const`: the 52 numbered route rows (`R1`-`R50` plus the two
 //!   `R24` variants) with dimensions, typed `Axes`, closed policy, status, title
 //!   and notes; `Routes::Named_Rows`: the 35 named route rows (23 presets + 12
 //!   aliases) with closed policies; `Routes::Extra_Presets`: `Legacy` and
 //!   `Offline` (the two Wind presets `Presets::Const` omits). `Routes::Rows()`
-//!   returns all 80 `(Name, Policy)` rows in canonical order; `Routes::Find`,
+//!   returns all 87 `(Name, Policy)` rows in canonical order; `Routes::Find`,
 //!   `Find_Named`, `Find_Extra_Preset`, `Policy_Of`, `Shape_Of`, `Preset_Shape`,
 //!   `All_Presets` (25 presets) and `Validate` are the one accessor surface.
 //! - `Routes::Representative`: the representative Wind route id for each of the
