@@ -1,8 +1,8 @@
 //! # Route::Profiles: build profiles mapped onto presets
 
-/// Every build profile mapped onto a preset (48 rows; never discarded).
+/// Every build profile mapped onto a preset (47 rows; never discarded).
 ///
-/// The one authored table (48 rows): Mountain's route lookups import it
+/// The one authored table (47 rows): Mountain's route lookups import it
 /// directly, Vine's `Route::Table::Profiles` re-exports it; Maintain's
 /// `Build::Resolution::Route::Parse`,
 /// `Derive::Transport::Extract::Entry::CommonRoute` and
