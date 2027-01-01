@@ -7,6 +7,10 @@
 //!   an error-kind event carries the `telemetry-error` status attribute.
 //! - `Metric(Kind, Name, Count, Sum, Properties, Consent) -> bool`: delivers
 //!   one OTLP sum data point through `Console::Telemetry::Emit::Metrics`.
+//! - `Properties(Data) -> Vec<(String, String)>`: flattens a JSON telemetry
+//!   data object into string OTLP attributes; a string value stays verbatim and
+//!   any other value is serialised as JSON text, so a non-object yields no
+//!   attributes.
 //! - `MUST NOT` deliver when `Consent::Allows(Kind)` is `false` or
 //!   `Allowed::Delivery::Fn()` is `false` (mechanism: early `false`).
 //! - `MUST NOT` deliver an empty event name (mechanism: early `false`).
@@ -55,6 +59,28 @@ pub fn Event(
 	true
 }
 
+/// Flattens a JSON telemetry data object into string OTLP attributes.
+///
+/// A string value stays verbatim; any other value is serialised as JSON text.
+/// A non-object yields no attributes.
+pub fn Properties(Data:&serde_json::Value) -> Vec<(String, String)> {
+	let mut Owned:Vec<(String, String)> = Vec::new();
+
+	if let serde_json::Value::Object(Map) = Data {
+		for (Key, Each) in Map {
+			let Value = match Each {
+				serde_json::Value::String(Text) => Text.clone(),
+
+				Other => Other.to_string(),
+			};
+
+			Owned.push((Key.clone(), Value));
+		}
+	}
+
+	Owned
+}
+
 /// Delivers one consent-gated metric data point; returns whether it was attempted.
 pub fn Metric(
 	Kind:super::Consent::TelemetryKindEnum,
@@ -95,7 +121,7 @@ pub fn Metric(
 
 #[cfg(test)]
 mod Test {
-	use super::{Event, Metric};
+	use super::{Event, Metric, Properties};
 
 	use crate::Telemetry::Consent::{TelemetryConsentRow, TelemetryKindEnum};
 
@@ -125,5 +151,22 @@ mod Test {
 		assert!(!Event(TelemetryKindEnum::Usage, "", &[], &Consent));
 
 		assert!(!Metric(TelemetryKindEnum::Usage, "", 1, 1.0, &[], &Consent));
+	}
+
+	#[test]
+	fn Properties_Flattens_Object_Values() {
+		let Owned = Properties(&serde_json::json!({
+			"text": "a",
+			"count": 2,
+			"flag": true,
+		}));
+
+		assert!(Owned.contains(&("text".to_string(), "a".to_string())));
+
+		assert!(Owned.contains(&("count".to_string(), "2".to_string())));
+
+		assert!(Owned.contains(&("flag".to_string(), "true".to_string())));
+
+		assert!(Properties(&serde_json::json!([1, 2])).is_empty());
 	}
 }
