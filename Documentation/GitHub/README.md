@@ -35,11 +35,11 @@ Refer to [Architecture.md](./Architecture.md) for the architecture overview and
   `IPC`, `Keybinding`, `LanguageFeature`, `LanguageModel`, `Localization`,
   `Notebook`, `Output`, `Progress`, `Search` and `Secret`.
   `Configuration/Source/Services/` holds `Project`, `Quality` and `Surface`.
-- **Rust effect system.** `Effect::Action::Struct` describes an async operation
-  as a value, `Effect::Action::Once::Struct` is the one-shot sibling,
-  `Effect::RunTime::Trait` executes against an environment and
+- **Rust effect system.** `Effect::Action::EffectActionRow` describes an async operation
+  as a value, `Effect::Action::Once::ActionOnce` is the one-shot sibling,
+  `Effect::RunTime::EffectRunTime` executes against an environment and
   `Effect::Execute::Fn` is the generic run helper.
-  `Environment::Requires::Trait` injects a shared capability at compile time.
+  `Environment::Requires::EnvironmentRequires` injects a shared capability at compile time.
   [`Mountain`][Mountain] ⛰️'s `ApplicationRunTime` is the Echo-backed runtime.
 - **DTOs and error model.** Each service owns a `DTO` module of `Struct` and
   `Enum` rows serialized in `camelCase`. Maintain's typed

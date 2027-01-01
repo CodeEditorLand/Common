@@ -102,7 +102,7 @@ Classification,Capabilities,Descriptor,Relations,Instances,Registry,
 UniversalType,Validation}.rs`, exposed as `Carrier::Ontology`, `Carrier::*` and
 `Common::Ontology`/`Common::Notice::*`. Public names: `TypeID` (alias
 `NoticeID`), `FamilyID`, `TypeName`, `TypeFamily::Enum`, `TypeCategory::Enum`,
-`MetaType::Enum`, `TypeRole::Enum`, `Capability::Enum` (closed with
+`MetaType::Enum`, `TypeRole::Enum`, `Capability::SchemeCapabilityEnum` (closed with
 `ALL`/`As_Str`/`From_Str`), `TypeDescriptor` =
 `Container<TypeDescriptorKind>`, `TypeDescriptorKind`,
 `TypeDescriptorRow::Struct`, `TypeField`/`SlotDescriptor`/`Slot::Enum`,
@@ -129,8 +129,8 @@ and validation functions `Validate_Descriptor_Body`, `Validate_Descriptor`,
 | Principle                    | Description                                                                                                              | Key Components                                                                                                               |
 | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
 | **Pure Abstraction**         | Every capability is an abstract `async trait`; no concrete host implementation lives in the crate.                       | `Configuration/Source/Workbench/FileSystem/Contract/Reader.rs`, `Configuration/Source/Services/Surface/Terminal/Provider.rs` |
-| **Declarative Effects**      | An operation is an `Effect::Action::Struct` value; description and execution are separate.                               | `Configuration/Source/Runtime/Effect/`                                                                                       |
-| **Trait-Based DI**           | Capabilities are injected through `Environment::Requires::Trait`; a missing capability is a compile-time error.          | `Configuration/Source/Runtime/Environment/`                                                                                  |
+| **Declarative Effects**      | An operation is an `Effect::Action::EffectActionRow` value; description and execution are separate.                               | `Configuration/Source/Runtime/Effect/`                                                                                       |
+| **Trait-Based DI**           | Capabilities are injected through `Environment::Requires::EnvironmentRequires`; a missing capability is a compile-time error.          | `Configuration/Source/Runtime/Environment/`                                                                                  |
 | **Universal Error Handling** | One `Error::Common::Enum` covers every service domain, with conversions from I/O, JSON, URL, UUID and Tauri errors.      | `Configuration/Source/Runtime/Error.rs`                                                                                      |
 | **Contract-First Design**    | DTOs, traits and error variants are defined before implementations.                                                      | `Configuration/Source/Runtime/DTO.rs`, Maintain's typed `DeriveDTO::DTO::Manifest` family table                                 |
 | **No Element Dependencies**  | The manifest depends on Substrate crates and external crates only; no Element crate is a dependency.                     | `Cargo.toml`                                                                                                                 |
@@ -143,9 +143,9 @@ and validation functions `Validate_Descriptor_Body`, `Validate_Descriptor`,
 
 ## Effect System ⚙️
 
-### The `Action::Struct` Value 🧱
+### The `Action::EffectActionRow` Value 🧱
 
-`Effect::Action::Struct<TCapability, TError, TOutput>` holds an `Arc`-shared
+`Effect::Action::EffectActionRow<TCapability, TError, TOutput>` holds an `Arc`-shared
 closure. The closure receives the capability and returns a pinned, send-safe
 future:
 
@@ -168,7 +168,7 @@ combinators.
 
 ### Replayable and One-Shot Actions 🔁
 
-`Effect::Action::Once::Struct` stores a boxed `FnOnce` in an `Option`. `New`
+`Effect::Action::Once::ActionOnce` stores a boxed `FnOnce` in an `Option`. `New`
 takes a `FnOnce`, `Execute` takes the function out and consumes `self`, and the
 type is not `Clone`. A one-shot action therefore moves its captured arguments
 instead of cloning them on every run, and cannot execute a second time. Neither
@@ -183,8 +183,8 @@ constructor is:
 ```rust
 pub fn Fn(
     Path: PathBuf,
-) -> Action::Struct<Arc<dyn Reader::Trait>, Common::Enum, Vec<u8>> {
-    Action::Struct::New(Arc::new(move |Reader: Arc<dyn Reader::Trait>| {
+) -> Action::EffectActionRow<Arc<dyn Reader::ContractReader>, Common::Enum, Vec<u8>> {
+    Action::EffectActionRow::New(Arc::new(move |Reader: Arc<dyn Reader::ContractReader>| {
         let PathClone = Path.clone();
         Box::pin(async move { Reader.ReadFile(&PathClone).await })
     }))
@@ -198,15 +198,15 @@ A constructor that parses input before invoking the capability is
 pub fn Fn(
     Section: Option<String>,
     OverridesValue: Value,
-) -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, Value> {
-    Action::Struct::New(Arc::new(move |Capability: Arc<dyn Provider::Trait>| {
+) -> Action::EffectActionRow<Arc<dyn Provider::IPCProviderTrait>, Common::Enum, Value> {
+    Action::EffectActionRow::New(Arc::new(move |Capability: Arc<dyn Provider::IPCProviderTrait>| {
         let SectionClone = Section.clone();
         let OverridesValueClone = OverridesValue.clone();
         Box::pin(async move {
-            let Overrides: Overrides::Struct = serde_json::from_value(OverridesValueClone)
+            let Overrides: Overrides::DTOOverrides = serde_json::from_value(OverridesValueClone)
                 .map_err(|Error| Common::Enum::InvalidArgument {
                     ArgumentName: "OverridesValue".to_string(),
-                    Reason: format!("Failed to parse Overrides::Struct: {}", Error),
+                    Reason: format!("Failed to parse Overrides::DTOOverrides: {}", Error),
                 })?;
 
             Capability.GetConfigurationValue(SectionClone, Overrides).await
@@ -223,8 +223,8 @@ returns `InvalidArgument` without touching the capability.
 ```mermaid
 sequenceDiagram
     participant Caller
-    participant Action as Effect::Action::Struct
-    participant Runtime as Effect::RunTime::Trait
+    participant Action as Effect::Action::EffectActionRow
+    participant Runtime as Effect::RunTime::EffectRunTime
     participant Env as Environment::Requires
     participant Capability as Arc<dyn Capability>
 
@@ -237,8 +237,8 @@ sequenceDiagram
     Runtime-->>Caller: Result<TOutput, TError>
 ```
 
-`Effect::Execute::Fn` delegates to `RunTime::Trait::Run` and requires
-`TRunTime::EnvironmentType: Requires::Trait<TCapabilityProvider>` and
+`Effect::Execute::Fn` delegates to `RunTime::EffectRunTime::Run` and requires
+`TRunTime::EnvironmentType: Requires::EnvironmentRequires<TCapabilityProvider>` and
 `TError: From<Common::Enum>`. [`Mountain`][Mountain] ⛰️'s `ApplicationRunTime`
 implements the trait: off an [Echo][Echo] 📣 worker it submits the effect at
 `Priority::Normal` and awaits a oneshot reply; when
@@ -250,7 +250,7 @@ stalling a bounded pool.
 - `Clone` on an action clones one `Arc`.
 - Each constructor call boxes one future with `Box::pin`.
 - `Apply` awaits the stored closure; `Map` wraps the output in another action.
-- `Once::Struct` stores one boxed `FnOnce` and consumes it on `Execute`.
+- `Once::ActionOnce` stores one boxed `FnOnce` and consumes it on `Execute`.
 - The action itself has no retry, timeout or cancellation policy; those belong
   to the caller or to `Transport::Retry`.
 
@@ -268,12 +268,12 @@ pub trait Trait: Send + Sync + 'static {}
 
 // Access: a runtime holds an environment.
 pub trait Trait {
-    type EnvironmentType: Environment::Trait;
+    type EnvironmentType: Environment::RuntimeEnvironment;
     fn GetEnvironment(&self) -> Arc<Self::EnvironmentType>;
 }
 
 // Capability: an environment provides a shared capability.
-pub trait Trait<Capability: ?Sized>: Environment::Trait {
+pub trait Trait<Capability: ?Sized>: Environment::RuntimeEnvironment {
     fn Require(&self) -> Arc<Capability>;
     fn Require_FromArc(this: &Arc<Self>) -> Arc<Capability> {
         (**this).Require()
@@ -281,11 +281,11 @@ pub trait Trait<Capability: ?Sized>: Environment::Trait {
 }
 ```
 
-- `Environment::Trait` is an empty marker with a blanket implementation for
+- `Environment::RuntimeEnvironment` is an empty marker with a blanket implementation for
   `Arc<TEnvironment>`.
-- `Environment::Has::Trait` exposes the environment a runtime holds; a blanket
+- `Environment::Has::EnvironmentHas` exposes the environment a runtime holds; a blanket
   implementation delegates for `Arc<T>`.
-- `Environment::Requires::Trait<Capability>` returns `Arc<Capability>` and is
+- `Environment::Requires::EnvironmentRequires<Capability>` returns `Arc<Capability>` and is
   infallible. `Require_FromArc` defaults to `Require` on the inner value; an
   environment always held as `Arc<Self>` overrides it to clone the handle.
 - `Environment::Keys` owns the environment-key vocabulary: `Caller`, `Shell`,
@@ -298,11 +298,11 @@ pub trait Trait<Capability: ?Sized>: Environment::Trait {
 ```mermaid
 graph TB
     subgraph Resolution["Capability resolution"]
-        EFFECT["Effect::Action::Struct<C, E, T>"]
-        RUNTIME["Effect::RunTime::Trait"]
-        ENV["Environment::Requires::Trait<C>"]
+        EFFECT["Effect::Action::EffectActionRow<C, E, T>"]
+        RUNTIME["Effect::RunTime::EffectRunTime"]
+        ENV["Environment::Requires::EnvironmentRequires<C>"]
         CAP["Arc<C>"]
-        APPLY["Action::Struct::Apply"]
+        APPLY["Action::EffectActionRow::Apply"]
 
         EFFECT --> RUNTIME
         RUNTIME --> ENV
@@ -313,7 +313,7 @@ graph TB
 ```
 
 [`Mountain`][Mountain] ⛰️ implements the contracts with concrete providers (for
-example a `tokio`-backed `FileSystem::Reader::Trait`). [`Common`][Common] 🧑🏻‍🏭
+example a `tokio`-backed `FileSystem::Reader::ContractReader`). [`Common`][Common] 🧑🏻‍🏭
 declares the contracts and the bounds; it does not resolve a capability at run
 time.
 
@@ -380,10 +380,10 @@ pub struct Struct {
 
 | DTO                                                        | Shape                                                                                                 | Notes                                                                                                                                                           |
 | ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `FileSystem::DTO::Stat::Struct`                            | `FileType: u8`, `CreationTime: u64`, `ModificationTime: u64`, `Size: u64`, `Permissions: Option<u32>` | `Stat::Mapping::Field` records each field's native counterpart, unit and `Loss`; `Mapping::Obligations` states consumer obligations as data, not runtime checks |
-| `Workspace::DTO::Folder::WorkspaceFolder::Struct`          | `URI: Url`, `Name: String`, `Index: usize`                                                            | `URI` uses `URLSerializationHelper`                                                                                                                             |
+| `FileSystem::DTO::Stat::DTOStat`                            | `FileType: u8`, `CreationTime: u64`, `ModificationTime: u64`, `Size: u64`, `Permissions: Option<u32>` | `Stat::Mapping::Field` records each field's native counterpart, unit and `Loss`; `Mapping::Obligations` states consumer obligations as data, not runtime checks |
+| `Workspace::DTO::Folder::WorkspaceFolder::FolderWorkspaceFolder`          | `URI: Url`, `Name: String`, `Index: usize`                                                            | `URI` uses `URLSerializationHelper`                                                                                                                             |
 | `Configuration::DTO`                                       | `Initialization`, `InspectResult`, `Overrides`, `ProviderScope`, `Scope`, `Target`, `Update`          | Configuration operations                                                                                                                                        |
-| `Terminal::ShellIntegration::DTO::TerminalShellType::Enum` | `Unknown`, `Bash`, `Fish`, `PowerShell`, `Zsh`                                                        | `#[repr(u8)]`                                                                                                                                                   |
+| `Terminal::ShellIntegration::DTO::TerminalShellType::DTOTerminalShellType` | `Unknown`, `Bash`, `Fish`, `PowerShell`, `Zsh`                                                        | `#[repr(u8)]`                                                                                                                                                   |
 
 Maintain's typed `DeriveDTO::DTO::Manifest` family table
 (`Element/Maintain/DeriveDTO/Source/DTO/Manifest/Family.rs`) is the DTO family
@@ -418,10 +418,10 @@ depends on read capability alone:
 
 ```rust
 #[async_trait]
-pub trait Trait: Environment::Trait + Send + Sync {
+pub trait Trait: Environment::RuntimeEnvironment + Send + Sync {
     async fn ReadFile(&self, Path: &PathBuf) -> Result<Vec<u8>, Common::Enum>;
-    async fn StatFile(&self, Path: &PathBuf) -> Result<Stat::Struct, Common::Enum>;
-    async fn ReadDirectory(&self, Path: &PathBuf) -> Result<Vec<(String, Type::Enum)>, Common::Enum>;
+    async fn StatFile(&self, Path: &PathBuf) -> Result<Stat::DTOStat, Common::Enum>;
+    async fn ReadDirectory(&self, Path: &PathBuf) -> Result<Vec<(String, Type::ContractDTOEnum)>, Common::Enum>;
 }
 ```
 
@@ -445,10 +445,10 @@ into `Project`, `Quality` and `Surface`. Both keep the original
 ## Transport Layer 🔗
 
 `Configuration/Source/Communication/Transport` is contract-only.
-`Transport::Strategy::Trait` requires `Connect`, `Disconnect`, `SendRequest`,
+`Transport::Strategy::ContractStrategy` requires `Connect`, `Disconnect`, `SendRequest`,
 `SendNotification`, `StreamEvents`, `IsConnected`, `LatencyMilliseconds`,
 `TransportKind`, `Configuration`, `SupportsStreaming`, `Capabilities` and
-`Metrics`. Every fallible operation returns `Error::Struct` rather than a
+`Metrics`. Every fallible operation returns `Error::MessageErrorRow` rather than a
 fabricated empty result.
 
 | Contract                       | Behaviour                                                                                                                                                                                                                                              |
@@ -457,7 +457,7 @@ fabricated empty result.
 | `Transport::CircuitBreaker`    | Circuit-breaker state and configuration                                                                                                                                                                                                                |
 | `Transport::Manifest`          | Typed Container rows `EntryRow`/`ChannelRow` (Body `EntryBody`/`ChannelBody`, `NoticeID` + `Body.*`; `Entry`/`Channel` remain row aliases) for entries and channels; `Wire` names `gRPCNative`, `gRPCWeb`, `TauriIPC`, `TauriChannel`, `TauriEvents`, `WebSocket`, `ElectronIPC` and `None`; `Lookup::Catalog::New` validates rows and refuses duplicate ids or unresolved channel ids |
 | `Transport::Selector`          | Admits each candidate through `Admission::Decide` before scoring; default priority order is `WASM`, then `gRPC` on `wasm32` or `IPC`, then `gRPC` elsewhere; refuses with `NotFound` when no candidate is eligible                                     |
-| `Transport::Time::Timestamp`   | `Type = u64`, microseconds since the Unix epoch; `System::Struct::Now` returns `0` on a pre-epoch clock error                                                                                                                                          |
+| `Transport::Time::Timestamp`   | `Type = u64`, microseconds since the Unix epoch; `System::TimestampSystem::Now` returns `0` on a pre-epoch clock error                                                                                                                                          |
 | `Transport::Time::Correlation` | UUID correlation ids                                                                                                                                                                                                                                   |
 
 [`Maintain`][Maintain] 💪🏻 derives manifest rows from [Rest][Rest] ⛱️ facts,
@@ -712,20 +712,20 @@ pnpm run type-check
 1. Add the contract module under the right namespace and export it through the
    module router (`Configuration/Source/Contract.rs`,
    `Configuration/Source/Workbench.rs` or `Configuration/Source/Services.rs`).
-2. Declare the `async trait` bounded by `Environment::Trait + Send + Sync`;
+2. Declare the `async trait` bounded by `Environment::RuntimeEnvironment + Send + Sync`;
    return `Common::Enum` for failures.
 3. Add the `DTO` module and keep its fields `camelCase` on the wire.
 4. Add one effect constructor per operation that returns an
-   `Effect::Action::Struct` and clones captured arguments on each `Apply`.
+   `Effect::Action::EffectActionRow` and clones captured arguments on each `Apply`.
 5. Update the matching test target and the DTO inventory when a family changes.
 
 ### Adding an Effect ⚡
 
-- Use `Effect::Action::Struct::New` for a replayable operation and
-  `Effect::Action::Once::Struct::New` when the operation moves its captured
+- Use `Effect::Action::EffectActionRow::New` for a replayable operation and
+  `Effect::Action::Once::ActionOnce::New` when the operation moves its captured
   arguments.
 - Keep the capability in the type parameter: the runtime supplies it through
-  `Environment::Requires::Trait`.
+  `Environment::Requires::EnvironmentRequires`.
 - Parse or validate input before calling the capability; return
   `Error::Common::Enum::InvalidArgument` with the argument name and reason.
 

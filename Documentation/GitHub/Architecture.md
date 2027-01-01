@@ -56,7 +56,7 @@ graph TB
         TELEMETRY -.->|"land:<tier>:* spans"| TRAITS
     end
 
-    EFFECT -->|"Run via"| RUNTIME["Effect::RunTime::Trait<br/>Mountain ApplicationRunTime<br/>Echo-backed"]
+    EFFECT -->|"Run via"| RUNTIME["Effect::RunTime::EffectRunTime<br/>Mountain ApplicationRunTime<br/>Echo-backed"]
 ```
 
 ## Overview 📋
@@ -126,8 +126,8 @@ contracts live in `Configuration/Source/Surface/Test.rs`. See
 | Principle                    | Description                                                                                                                           | Key Components                                                                                                                               |
 | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Pure Abstraction**         | Every capability is an async trait contract; no concrete host lives in the crate.                                                     | `Configuration/Source/Contract/`, `Configuration/Source/Workbench/`, `Configuration/Source/Services/`                                        |
-| **Declarative Effects**      | Operations are `Effect::Action::Struct` values; `Effect::RunTime::Trait` executes them.                                               | `Configuration/Source/Runtime/Effect/`                                                                                                       |
-| **Trait-Based DI**           | Capabilities are injected at compile time through `Environment::Trait`, `Environment::Has::Trait` and `Environment::Requires::Trait`. | `Configuration/Source/Runtime/Environment/`                                                                                                  |
+| **Declarative Effects**      | Operations are `Effect::Action::EffectActionRow` values; `Effect::RunTime::EffectRunTime` executes them.                                               | `Configuration/Source/Runtime/Effect/`                                                                                                       |
+| **Trait-Based DI**           | Capabilities are injected at compile time through `Environment::RuntimeEnvironment`, `Environment::Has::EnvironmentHas` and `Environment::Requires::EnvironmentRequires`. | `Configuration/Source/Runtime/Environment/`                                                                                                  |
 | **Universal Error Handling** | One `Error::Common::Enum` covers every service domain.                                                                                | `Configuration/Source/Runtime/Error.rs`                                                                                                      |
 | **Contract-First Design**    | DTOs, traits and error variants are declared before any implementation.                                                               | `Configuration/Source/Contract/`, `Configuration/Source/Workbench/`, `Configuration/Source/Services/`, `Configuration/Source/Runtime/DTO.rs` |
 | **No Element Dependencies**  | The crate depends on Substrate crates and the external crates in `Cargo.toml`; no Element crate is a dependency.                      | `Cargo.toml`                                                                                                                                 |
@@ -140,16 +140,16 @@ contracts live in `Configuration/Source/Surface/Test.rs`. See
 ## Trait Architecture 📋
 
 Every application capability is declared as an `async trait` bounded by
-`Environment::Trait + Send + Sync`. Contracts return `Error::Common::Enum`
+`Environment::RuntimeEnvironment + Send + Sync`. Contracts return `Error::Common::Enum`
 (`Common::Enum` inside the crate) and never name a concrete host. The filesystem
 contract is split so read-only consumers depend on read capability alone.
 
 ```rust
 #[async_trait]
-pub trait Trait: Environment::Trait + Send + Sync {
+pub trait Trait: Environment::RuntimeEnvironment + Send + Sync {
     async fn ReadFile(&self, Path: &PathBuf) -> Result<Vec<u8>, Common::Enum>;
-    async fn StatFile(&self, Path: &PathBuf) -> Result<Stat::Struct, Common::Enum>;
-    async fn ReadDirectory(&self, Path: &PathBuf) -> Result<Vec<(String, Type::Enum)>, Common::Enum>;
+    async fn StatFile(&self, Path: &PathBuf) -> Result<Stat::DTOStat, Common::Enum>;
+    async fn ReadDirectory(&self, Path: &PathBuf) -> Result<Vec<(String, Type::ContractDTOEnum)>, Common::Enum>;
 }
 ```
 
@@ -157,49 +157,49 @@ pub trait Trait: Environment::Trait + Send + Sync {
 
 | Namespace   | Module                             | Contract traits                                                                                                       | Domain                             |
 | ----------- | ---------------------------------- | --------------------------------------------------------------------------------------------------------------------- | ---------------------------------- |
-| `Contract`  | `Authentication`                   | `Authentication::Trait`                                                                                               | Authentication providers/sessions  |
+| `Contract`  | `Authentication`                   | `Authentication::ContractAuthentication`                                                                                               | Authentication providers/sessions  |
 | `Contract`  | `Chat`                             | `Chat::Trait`                                                                                                         | Chat participants and sessions     |
-| `Contract`  | `Command`                          | `Command::Executor::Trait`                                                                                            | Command registration/execution     |
-| `Contract`  | `Comments`                         | `Comments::Trait`                                                                                                     | Comment controllers and threads    |
-| `Contract`  | `Configuration`                    | `Configuration::Provider::Trait`, `Configuration::Inspector::Trait`                                                   | Settings                           |
-| `Contract`  | `CustomEditor`                     | `CustomEditor::Trait`                                                                                                 | Custom editors                     |
-| `Contract`  | `Debug`                            | `Debug::Trait`                                                                                                        | Debug sessions                     |
-| `Contract`  | `Decoration`                       | `Decoration::Trait`                                                                                                   | Decorations                        |
-| `Contract`  | `Diagnostic`                       | `Diagnostic::Manager::Trait`                                                                                          | Diagnostics                        |
-| `Contract`  | `Document`                         | `Document::Provider::Trait`                                                                                           | Text documents                     |
-| `Contract`  | `ExtensionManagement`              | `ExtensionManagement::Trait`                                                                                          | Extension discovery/management     |
-| `Workbench` | `FileSystem`                       | `FileSystem::Reader::Trait`, `FileSystem::Writer::Trait`, `FileSystem::Watcher::Trait`, `FileSystem::Provider::Trait` | File I/O and watching              |
-| `Workbench` | `IPC`                              | `IPC::Provider::Trait`                                                                                                | Sidecar communication              |
-| `Workbench` | `Keybinding`                       | `Keybinding::Trait`                                                                                                   | Keybinding resolution              |
-| `Workbench` | `LanguageFeature`                  | `LanguageFeature::Registry::Trait`                                                                                    | Language intelligence              |
+| `Contract`  | `Command`                          | `Command::Executor::CommandExecutor`                                                                                            | Command registration/execution     |
+| `Contract`  | `Comments`                         | `Comments::ContractComments`                                                                                                     | Comment controllers and threads    |
+| `Contract`  | `Configuration`                    | `Configuration::Provider::ConfigurationProvider`, `Configuration::Inspector::ConfigurationInspector`                                                   | Settings                           |
+| `Contract`  | `CustomEditor`                     | `CustomEditor::ContractCustomEditor`                                                                                                 | Custom editors                     |
+| `Contract`  | `Debug`                            | `Debug::ContractDebug`                                                                                                        | Debug sessions                     |
+| `Contract`  | `Decoration`                       | `Decoration::ContractDecoration`                                                                                                   | Decorations                        |
+| `Contract`  | `Diagnostic`                       | `Diagnostic::Manager::DiagnosticManager`                                                                                          | Diagnostics                        |
+| `Contract`  | `Document`                         | `Document::Provider::DocumentProviderTrait`                                                                                           | Text documents                     |
+| `Contract`  | `ExtensionManagement`              | `ExtensionManagement::ContractExtensionManagement`                                                                                          | Extension discovery/management     |
+| `Workbench` | `FileSystem`                       | `FileSystem::Reader::ContractReader`, `FileSystem::Writer::ContractWriter`, `FileSystem::Watcher::ContractWatcher`, `FileSystem::Provider::ContractProviderTrait` | File I/O and watching              |
+| `Workbench` | `IPC`                              | `IPC::Provider::IPCProviderTrait`                                                                                                | Sidecar communication              |
+| `Workbench` | `Keybinding`                       | `Keybinding::WorkbenchKeybinding`                                                                                                   | Keybinding resolution              |
+| `Workbench` | `LanguageFeature`                  | `LanguageFeature::Registry::ContractRegistryTrait`                                                                                    | Language intelligence              |
 | `Workbench` | `LanguageModel`                    | `LanguageModel::Trait`                                                                                                | Language models, tools and MCP     |
-| `Workbench` | `Localization`                     | `Localization::Trait`                                                                                                 | Localization bundles               |
-| `Workbench` | `Notebook`                         | `Notebook::Trait`                                                                                                     | Notebook documents                 |
-| `Workbench` | `Output`                           | `Output::Manager::Trait`                                                                                              | Output channels                    |
-| `Workbench` | `Progress`                         | `Progress::Trait`                                                                                                     | Progress reporting                 |
-| `Workbench` | `Search`                           | `Search::Trait`                                                                                                       | Workspace text search              |
-| `Workbench` | `Secret`                           | `Secret::Provider::Trait`                                                                                             | Secret storage                     |
-| `Services`  | `Project::SourceControlManagement` | `SourceControlManagement::Provider::Trait`                                                                            | Source control                     |
-| `Services`  | `Project::Storage`                 | `Storage::Provider::Trait`                                                                                            | Key-value storage                  |
-| `Services`  | `Project::Synchronization`         | `Synchronization::Trait`                                                                                              | Workspace synchronization          |
-| `Services`  | `Project::Tasks`                   | `Tasks::Trait`                                                                                                        | Task execution                     |
-| `Services`  | `Project::Workspace`               | `Workspace::Provider::Trait`, `Workspace::EditApplier::Trait`                                                         | Workspace folders, edits and trust |
-| `Services`  | `Quality::Testing`                 | `Testing::Trait`                                                                                                      | Test controllers                   |
-| `Services`  | `Surface::StatusBar`               | `StatusBar::Provider::Trait`                                                                                          | Status bar items                   |
-| `Services`  | `Surface::Terminal`                | `Terminal::Provider::Trait`, `Terminal::ShellIntegration::Trait`                                                      | Terminals                          |
-| `Services`  | `Surface::TreeView`                | `TreeView::Provider::Trait`                                                                                           | Tree views                         |
-| `Services`  | `Surface::URIHandler`              | `URIHandler::Trait`                                                                                                   | External URI handling              |
-| `Services`  | `Surface::UserInterface`           | `UserInterface::Provider::Trait`                                                                                      | Dialogs, messages and prompts      |
-| `Services`  | `Surface::Webview`                 | `Webview::Provider::Trait`                                                                                            | Webview panels                     |
-| `Services`  | `Surface::Window`                  | `Window::Trait`                                                                                                       | Window and editor surface          |
+| `Workbench` | `Localization`                     | `Localization::WorkbenchLocalization`                                                                                                 | Localization bundles               |
+| `Workbench` | `Notebook`                         | `Notebook::WorkbenchNotebook`                                                                                                     | Notebook documents                 |
+| `Workbench` | `Output`                           | `Output::Manager::OutputManagerTrait`                                                                                              | Output channels                    |
+| `Workbench` | `Progress`                         | `Progress::WorkbenchProgress`                                                                                                     | Progress reporting                 |
+| `Workbench` | `Search`                           | `Search::WorkbenchSearch`                                                                                                       | Workspace text search              |
+| `Workbench` | `Secret`                           | `Secret::Provider::SecretProviderTrait`                                                                                             | Secret storage                     |
+| `Services`  | `Project::SourceControlManagement` | `SourceControlManagement::Provider::SourceControlManagementProviderTrait`                                                                            | Source control                     |
+| `Services`  | `Project::Storage`                 | `Storage::Provider::StorageProviderTrait`                                                                                            | Key-value storage                  |
+| `Services`  | `Project::Synchronization`         | `Synchronization::ProjectSynchronization`                                                                                              | Workspace synchronization          |
+| `Services`  | `Project::Tasks`                   | `Tasks::ProjectTasks`                                                                                                        | Task execution                     |
+| `Services`  | `Project::Workspace`               | `Workspace::Provider::WorkspaceProviderTrait`, `Workspace::EditApplier::WorkspaceEditApplier`                                                         | Workspace folders, edits and trust |
+| `Services`  | `Quality::Testing`                 | `Testing::QualityTesting`                                                                                                      | Test controllers                   |
+| `Services`  | `Surface::StatusBar`               | `StatusBar::Provider::StatusBarProviderTrait`                                                                                          | Status bar items                   |
+| `Services`  | `Surface::Terminal`                | `Terminal::Provider::TerminalProviderTrait`, `Terminal::ShellIntegration::TerminalShellIntegrationTrait`                                                      | Terminals                          |
+| `Services`  | `Surface::TreeView`                | `TreeView::Provider::TreeViewProviderTrait`                                                                                           | Tree views                         |
+| `Services`  | `Surface::URIHandler`              | `URIHandler::SurfaceURIHandler`                                                                                                   | External URI handling              |
+| `Services`  | `Surface::UserInterface`           | `UserInterface::Provider::UserInterfaceProviderTrait`                                                                                      | Dialogs, messages and prompts      |
+| `Services`  | `Surface::Webview`                 | `Webview::Provider::WebviewProviderTrait`                                                                                            | Webview panels                     |
+| `Services`  | `Surface::Window`                  | `Window::SurfaceWindow`                                                                                                       | Window and editor surface          |
 
 ---
 
 ## Effect System ⚡
 
-The Rust effect system treats an operation as a value. `Effect::Action::Struct`
+The Rust effect system treats an operation as a value. `Effect::Action::EffectActionRow`
 stores a closure that needs a capability and returns a future; nothing runs
-until `Effect::RunTime::Trait` supplies the capability.
+until `Effect::RunTime::EffectRunTime` supplies the capability.
 
 ### Type Signature 📝
 
@@ -226,7 +226,7 @@ pub struct Struct<TCapability, TError, TOutput> {
 | `Map`     | `Map(self, F) -> Struct<TCapability, TError, TNewOutput>` | Transforms the successful output.                                    |
 | `Clone`   | `Clone::clone`                                            | Clones the `Arc` pointer only.                                       |
 
-`Effect::Action::Once::Struct` is the one-shot sibling: `New` takes a `FnOnce`,
+`Effect::Action::Once::ActionOnce` is the one-shot sibling: `New` takes a `FnOnce`,
 `Execute` consumes `self`, and the type is not `Clone`, so a one-shot action
 cannot run twice. The surface has no separate `and_then`, `zip` or `fallback`
 helpers; composition is done by nesting effect constructors and `Map`.
@@ -239,8 +239,8 @@ constructor is:
 ```rust
 pub fn Fn(
     Path: PathBuf,
-) -> Action::Struct<Arc<dyn Reader::Trait>, Common::Enum, Vec<u8>> {
-    Action::Struct::New(Arc::new(move |Reader: Arc<dyn Reader::Trait>| {
+) -> Action::EffectActionRow<Arc<dyn Reader::ContractReader>, Common::Enum, Vec<u8>> {
+    Action::EffectActionRow::New(Arc::new(move |Reader: Arc<dyn Reader::ContractReader>| {
         let PathClone = Path.clone();
         Box::pin(async move { Reader.ReadFile(&PathClone).await })
     }))
@@ -250,17 +250,17 @@ pub fn Fn(
 ### Execution ▶️
 
 `Effect::Execute::Fn` is the generic run helper. It delegates to
-`RunTime::Trait::Run` and requires the runtime environment to provide the
+`RunTime::EffectRunTime::Run` and requires the runtime environment to provide the
 capability:
 
 ```rust
 pub async fn Fn<TRunTime, TCapabilityProvider, TError, TOutput>(
     RunTime: Arc<TRunTime>,
-    Effect: Action::Struct<Arc<TCapabilityProvider>, TError, TOutput>,
+    Effect: Action::EffectActionRow<Arc<TCapabilityProvider>, TError, TOutput>,
 ) -> Result<TOutput, TError>
 where
-    TRunTime: RunTime::Trait,
-    TRunTime::EnvironmentType: Requires::Trait<TCapabilityProvider>,
+    TRunTime: RunTime::EffectRunTime,
+    TRunTime::EnvironmentType: Requires::EnvironmentRequires<TCapabilityProvider>,
     TError: From<Common::Enum> + Send + Sync + 'static,
     TOutput: Send + Sync + 'static,
 {
@@ -269,7 +269,7 @@ where
 ```
 
 [`Mountain`][Mountain] ⛰️'s `ApplicationRunTime` is the Echo-backed
-implementation of `Effect::RunTime::Trait`.
+implementation of `Effect::RunTime::EffectRunTime`.
 
 ---
 
@@ -284,21 +284,21 @@ pub trait Trait: Send + Sync + 'static {}
 
 // Access to the environment held by a runtime.
 pub trait Trait {
-    type EnvironmentType: Environment::Trait;
+    type EnvironmentType: Environment::RuntimeEnvironment;
     fn GetEnvironment(&self) -> Arc<Self::EnvironmentType>;
 }
 
 // A capability an environment provides.
-pub trait Trait<Capability: ?Sized>: Environment::Trait {
+pub trait Trait<Capability: ?Sized>: Environment::RuntimeEnvironment {
     fn Require(&self) -> Arc<Capability>;
     fn Require_FromArc(this: &Arc<Self>) -> Arc<Capability> { ... }
 }
 ```
 
-- `Environment::Trait` is an empty marker with a blanket implementation for
+- `Environment::RuntimeEnvironment` is an empty marker with a blanket implementation for
   `Arc<TEnvironment>`.
-- `Environment::Has::Trait` exposes the environment held by a runtime.
-- `Environment::Requires::Trait<Capability>` returns a shared capability. It is
+- `Environment::Has::EnvironmentHas` exposes the environment held by a runtime.
+- `Environment::Requires::EnvironmentRequires<Capability>` returns a shared capability. It is
   infallible: the trait bound enforces that the environment provides the
   capability at compile time.
 - `Environment::Keys` owns the shared environment-key vocabulary (`Caller`,
@@ -310,19 +310,19 @@ pub trait Trait<Capability: ?Sized>: Environment::Trait {
 ### Capability Resolution Flow 🗺️
 
 ```text
-Effect::Action::Struct<C, E, T>
+Effect::Action::EffectActionRow<C, E, T>
     |
     v
-Effect::RunTime::Trait::Run(Effect)
+Effect::RunTime::EffectRunTime::Run(Effect)
     |
     v
-Environment::Requires::Trait<C>::Require()
+Environment::Requires::EnvironmentRequires<C>::Require()
     |
     v
-Arc<C> (for example Arc<dyn FileSystem::Reader::Trait>)
+Arc<C> (for example Arc<dyn FileSystem::Reader::ContractReader>)
     |
     v
-Effect::Action::Struct::Apply(Capability)
+Effect::Action::EffectActionRow::Apply(Capability)
 ```
 
 [`Mountain`][Mountain] ⛰️ supplies the concrete capability implementations (for
@@ -343,11 +343,11 @@ outputs.
 
 | DTO                                                        | Module                                                                                     | Shape                                                                                                 | Used by                  |
 | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------- | ------------------------ |
-| `FileSystem::DTO::Stat::Struct`                            | `Configuration/Source/Workbench/FileSystem/Contract/DTO/Stat.rs`                           | `FileType: u8`, `CreationTime: u64`, `ModificationTime: u64`, `Size: u64`, `Permissions: Option<u32>` | File stat operations     |
-| `Workspace::DTO::Folder::WorkspaceFolder::Struct`          | `Configuration/Source/Services/Project/Workspace/DTO/Folder/WorkspaceFolder.rs`            | `URI: Url` (serialized as a string), `Name: String`, `Index: usize`                                   | Workspace folder lists   |
+| `FileSystem::DTO::Stat::DTOStat`                            | `Configuration/Source/Workbench/FileSystem/Contract/DTO/Stat.rs`                           | `FileType: u8`, `CreationTime: u64`, `ModificationTime: u64`, `Size: u64`, `Permissions: Option<u32>` | File stat operations     |
+| `Workspace::DTO::Folder::WorkspaceFolder::FolderWorkspaceFolder`          | `Configuration/Source/Services/Project/Workspace/DTO/Folder/WorkspaceFolder.rs`            | `URI: Url` (serialized as a string), `Name: String`, `Index: usize`                                   | Workspace folder lists   |
 | `Configuration::DTO`                                       | `Configuration/Source/Contract/Configuration/DTO.rs`                                       | `Initialization`, `InspectResult`, `Overrides`, `ProviderScope`, `Scope`, `Target`, `Update`          | Configuration operations |
-| `Terminal::ShellIntegration::DTO::TerminalShellType::Enum` | `Configuration/Source/Services/Surface/Terminal/ShellIntegration/DTO/TerminalShellType.rs` | `Unknown`, `Bash`, `Fish`, `PowerShell`, `Zsh`                                                        | Shell integration        |
-| `DTO::Struct`                                              | `Configuration/Source/Runtime/DTO.rs`                                                      | `Edits: Vec<(Value, Vec<Value>)>` with wire name `edits`                                              | Workspace edit batches   |
+| `Terminal::ShellIntegration::DTO::TerminalShellType::DTOTerminalShellType` | `Configuration/Source/Services/Surface/Terminal/ShellIntegration/DTO/TerminalShellType.rs` | `Unknown`, `Bash`, `Fish`, `PowerShell`, `Zsh`                                                        | Shell integration        |
+| `DTO::RuntimeDTO`                                              | `Configuration/Source/Runtime/DTO.rs`                                                      | `Edits: Vec<(Value, Vec<Value>)>` with wire name `edits`                                              | Workspace edit batches   |
 
 `Configuration/Source/Runtime/Utility.rs` provides `URLSerializationHelper` for
 DTO fields that carry a `url::Url` as a string.
@@ -431,23 +431,23 @@ sequenceDiagram
 
 ### Transport Contract 📜
 
-`Transport::Strategy::Trait` requires:
+`Transport::Strategy::ContractStrategy` requires:
 
 ```rust
 #[async_trait]
 pub trait Trait: Send + Sync {
-    async fn Connect(&mut self) -> Result<(), Error::Struct>;
-    async fn Disconnect(&mut self) -> Result<(), Error::Struct>;
-    async fn SendRequest(&mut self, Request: Request::Struct) -> Result<Response::Struct, Error::Struct>;
-    async fn SendNotification(&mut self, Notification: Request::Struct) -> Result<(), Error::Struct>;
-    fn StreamEvents(&self) -> Result<BoxStream<'static, Response::Struct>, Error::Struct>;
+    async fn Connect(&mut self) -> Result<(), Error::MessageErrorRow>;
+    async fn Disconnect(&mut self) -> Result<(), Error::MessageErrorRow>;
+    async fn SendRequest(&mut self, Request: Request::Struct) -> Result<Response::MessageResponseRow, Error::MessageErrorRow>;
+    async fn SendNotification(&mut self, Notification: Request::Struct) -> Result<(), Error::MessageErrorRow>;
+    fn StreamEvents(&self) -> Result<BoxStream<'static, Response::MessageResponseRow>, Error::MessageErrorRow>;
     fn IsConnected(&self) -> bool;
     fn LatencyMilliseconds(&self) -> u64;
-    fn TransportKind(&self) -> Type::Enum;
-    fn Configuration(&self) -> &Config::Struct;
+    fn TransportKind(&self) -> Type::TransportMessageEnum;
+    fn Configuration(&self) -> &Config::MessageConfiguration;
     fn SupportsStreaming(&self) -> bool;
-    fn Capabilities(&self) -> Capabilities::Struct;
-    fn Metrics(&self) -> Metrics::Struct;
+    fn Capabilities(&self) -> Capabilities::StrategyCapabilities;
+    fn Metrics(&self) -> Metrics::StrategyMetricsRow;
 }
 ```
 
