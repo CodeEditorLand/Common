@@ -16,7 +16,8 @@
 //! - Nothing is compiled by Common itself: this file sits outside the crate
 //!   root (`Configuration/Source/Library.rs`) and is parsed by Maintain's
 //!   `Grammar::Template!` into `Template::Registry`, where
-//!   `::TemplateCore::Model::TemplateCoreModelRow` resolves to TemplateCore's model.
+//!   `::TemplateCore::Model::TemplateCoreModelRow` resolves to TemplateCore's
+//!   model.
 //! - Does not validate `Model.Name` or `Model.URL`: both are passed to
 //!   Topcoat's `view!` as the model supplies them.
 //! - Does not lay out the index: `TemplateCore::Index` and `Template::Run` in
@@ -34,7 +35,6 @@ pub const Emoji: &str = "🧑🏻‍🏭";
 /// Renders this Element's index card: the emoji followed by a Markdown link
 /// whose bold label is `Model.Name` and whose target is `Model.URL`.
 pub fn Template(Model: &Model) -> impl View + use<'_> {
-
 	let cx = Cx::new();
 
 	view! {
@@ -46,5 +46,4 @@ use topcoat::{
 	context::Cx,
 	view::{View, view},
 };
-
 use ::TemplateCore::Model::TemplateCoreModelRow as Model;

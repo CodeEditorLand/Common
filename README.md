@@ -98,7 +98,7 @@ dependency-free TypeScript companions. Concrete hosts such as
 [`Mountain`][Mountain] ⛰️ implement the contracts; [`Common`][Common] 🧑🏻‍🏭 itself
 ships no backend.
 
-[Common][Common] 🧑🏻‍🏭 gives the editor one shared vocabulary for services, data,
+[`Common`][Common] 🧑🏻‍🏭 gives the editor one shared vocabulary for services, data,
 errors and communication. Operations are described as values, so they can be
 tested without a running editor.
 
@@ -196,7 +196,7 @@ It defines several things that the rest of the system depends on:
   re-exported through `Common::Notice`. See
   [Container / Carrier Algebra](../../Documentation/GitHub/ContainerCarrierAlgebra.md).
 
-**[Common][Common] 🧑🏻‍🏭 is engineered to:**
+**[`Common`][Common] 🧑🏻‍🏭 is engineered to:**
 
 1. **Define Pure Abstractions** - Every application capability is expressed as
    an `async trait` with zero concrete implementation logic in the Rust
@@ -247,7 +247,7 @@ It defines several things that the rest of the system depends on:
 - **Provider contracts and language-feature types.**
 
     `CustomEditor`, `Debug`, `ExtensionManagement`, `Keybinding`, `Search`,
-    `Synchronization` and `Testing` declare their traits in [Common][Common] 🧑🏻‍🏭.
+    `Synchronization` and `Testing` declare their traits in [`Common`][Common] 🧑🏻‍🏭.
     `LanguageFeature::DTO::ProviderType::DTOProviderType` has 55 variants with
     fixed discriminants from `Completion = 0` to `StructuralDiff = 54`.
 
@@ -267,7 +267,7 @@ It defines several things that the rest of the system depends on:
 
     Shared OTLP telemetry is a no-op in release builds. `Allowed::OTLP` opens
     only in a debug build when both `Capture` and `Emit` are true.
-    [Common][Common] 🧑🏻‍🏭's loader reads `Capture`, `Emit` and `Pipe` and falls
+    [`Common`][Common] 🧑🏻‍🏭's loader reads `Capture`, `Emit` and `Pipe` and falls
     back to `false`, `false` and `http://127.0.0.1:4318`; the
     `.env.Land.Telemetry` overlay ships `Emit=false`, `Capture=false`, `Trace=`
     empty and `Record=0`.
@@ -290,7 +290,7 @@ It defines several things that the rest of the system depends on:
     transport implementation. The `tauri` dependency supplies only the
     `From<tauri::Error>` conversion; Tauri wire kinds (`TauriIPC`,
     `TauriChannel`, `TauriEvents`) are string vocabulary in the transport
-    manifest. [Common][Common] 🧑🏻‍🏭 has no `redb` or `oxc` dependency.
+    manifest. [`Common`][Common] 🧑🏻‍🏭 has no `redb` or `oxc` dependency.
 
 ---
 
@@ -561,11 +561,11 @@ mirrors the define table into `Element/Wind/Source/Configuration/Defines.ts`.
 
 ### Integration 🔗
 
-| Consumer                                                          | How [Common][Common] 🧑🏻‍🏭 is Used                                                                                                                                                                                                                                                                                                                          |
+| Consumer                                                          | How [`Common`][Common] 🧑🏻‍🏭 is Used                                                                                                                                                                                                                                                                                                                          |
 | ----------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [**Mountain**][Mountain] ⛰️                                       | Primary consumer - implements the traits with concrete providers, runs `Effect::Action` values through its Echo-backed `ApplicationRunTime`, and consumes the DTO, transport and IPC vocabulary.                                                                                                                                                         |
 | [**Grove**][Grove] 🌳                                             | Owns the concrete gRPC, IPC and WASM transport strategies; uses the shared error, trait and boundary vocabulary.                                                                                                                                                                                                                                         |
-| [**Maintain**][Maintain] 💪🏻                                       | Derives transport manifest rows from [`Rest`][Rest] ⛱️ facts, [Common][Common] 🧑🏻‍🏭 IPC/SkyEvent registries and Domain Route tables, the derived protocol rows in `Target/Knowledge.redb`, and Maintain's ReverseRoutes/HandlerRegistry/EffectClaims/ChannelServer tables; reads the policy tables and build defines; owns the build, update and format CLI. |
+| [**Maintain**][Maintain] 💪🏻                                       | Derives transport manifest rows from [`Rest`][Rest] ⛱️ facts, [`Common`][Common] 🧑🏻‍🏭 IPC/SkyEvent registries and Domain Route tables, the derived protocol rows in `Target/Knowledge.redb`, and Maintain's ReverseRoutes/HandlerRegistry/EffectClaims/ChannelServer tables; reads the policy tables and build defines; owns the build, update and format CLI. |
 | [**Rest**][Rest] ⛱️                                               | Reads the policy tables (`Agent`, `RouteShell`, `LifecyclePhase`, `TauriConfig`), the `IPC` vocabulary and the telemetry surface.                                                                                                                                                                                                                        |
 | [**Air**][Air] 🪁                                                 | Reads the `Probe` policy tables, initializes the shared telemetry surface and runs the product-plane boundary gate.                                                                                                                                                                                                                                      |
 | [**Echo**][Echo] 📣                                               | Uses the telemetry capture surface and runs the product-plane boundary gate.                                                                                                                                                                                                                                                                             |
@@ -710,7 +710,7 @@ async fn SomeLogic(RunTime: Arc<impl RunTime::Trait>) -> Result<Vec<u8>, ErrorCo
 
 ## Security 🔒
 
-[Common][Common] 🧑🏻‍🏭 enforces security at the architectural level:
+[`Common`][Common] 🧑🏻‍🏭 enforces security at the architectural level:
 
 | Layer              | Mechanism                                                                                                                       |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
@@ -727,7 +727,7 @@ async fn SomeLogic(RunTime: Arc<impl RunTime::Trait>) -> Result<Vec<u8>, ErrorCo
 
 ## Compatibility 🔌
 
-[Common][Common] 🧑🏻‍🏭 is designed to be compatible with:
+[`Common`][Common] 🧑🏻‍🏭 is designed to be compatible with:
 
 | Target                                                            | Integration                                                                                                                      |
 | ----------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
@@ -784,7 +784,7 @@ async fn SomeLogic(RunTime: Arc<impl RunTime::Trait>) -> Result<Vec<u8>, ErrorCo
 - [Architecture Overview](https://Editor.Land/Doc/architecture) - internal
   module structure
 - [**Mountain**][Mountain] ⛰️ - primary consumer implementing
-  [Common][Common] 🧑🏻‍🏭 traits -
+  [`Common`][Common] 🧑🏻‍🏭 traits -
   [GitHub](https://github.com/CodeEditorLand/Mountain)
 - [**Grove**][Grove] 🌳 - `Rust`/`WASM` extension host and transport
   implementations - [GitHub](https://github.com/CodeEditorLand/Grove)

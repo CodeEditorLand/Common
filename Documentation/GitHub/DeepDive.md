@@ -1,4 +1,4 @@
-# [Common][Common] 🧑🏻‍🏭 Deep Dive
+# [`Common`][Common] 🧑🏻‍🏭 Deep Dive
 
 [`Common`][Common] 🧑🏻‍🏭 is the shared contract and primitive Element for
 [`Land`][Land] 🏞️. This document goes beyond [Architecture.md][CommonArch] into
@@ -243,7 +243,7 @@ sequenceDiagram
 `Effect::Execute::Fn` delegates to `RunTime::EffectRunTime::Run` and requires
 `TRunTime::EnvironmentType: Requires::EnvironmentRequires<TCapabilityProvider>`
 and `TError: From<Common::Enum>`. [`Mountain`][Mountain] ⛰️'s
-`ApplicationRunTime` implements the trait: off an [Echo][Echo] 📣 worker it
+`ApplicationRunTime` implements the trait: off an [`Echo`][Echo] 📣 worker it
 submits the effect at `Priority::Normal` and awaits a oneshot reply; when
 `Echo::Scheduler::InWorker::Fn()` is true it applies the effect inline to avoid
 stalling a bounded pool.
@@ -465,7 +465,7 @@ into `Project`, `Quality` and `Surface`. Both keep the original
 | `Transport::Time::Correlation` | UUID correlation ids                                                                                                                                                                                                                                                                                                                                                                   |
 
 [`Maintain`][Maintain] 💪🏻 derives manifest rows from [`Rest`][Rest] ⛱️ facts,
-[Common][Common] 🧑🏻‍🏭 IPC/SkyEvent registries and Domain Route tables, the derived
+[`Common`][Common] 🧑🏻‍🏭 IPC/SkyEvent registries and Domain Route tables, the derived
 protocol rows in `Target/Knowledge.redb`, and Maintain's ReverseRoutes,
 HandlerRegistry, EffectClaims and ChannelServer tables, and emits the tables;
 the manifest module owns the schema and static checks only. Concrete gRPC, IPC
@@ -538,7 +538,7 @@ microseconds. `Span::Fn` passes no error to the exporter, so the span status is
 
 ## Assembly, Export and Boundary 🏗️
 
-`Configuration/Source/Runtime/Assembly.rs` declares the [Common][Common] 🧑🏻‍🏭
+`Configuration/Source/Runtime/Assembly.rs` declares the [`Common`][Common] 🧑🏻‍🏭
 assembly through `Compositional::Element_Assembly!`: twelve materials,
 `Requires: ["clock"]` and `Provides: ["contracts"]`.
 
@@ -547,19 +547,19 @@ assembly through `Compositional::Element_Assembly!`: twelve materials,
 | `Document`            | Notation                | Encode    | document → text    |
 | `Workspace`           | Archive                 | Index     | root → workspace   |
 | `FileSystem`          | Archive                 | Store     | path → entry       |
-| `Command`             | [Exchange][Exchange] 🔁 | Deliver   | request → response |
+| `Command`             | [`Exchange`][Exchange] 🔁 | Deliver   | request → response |
 | `ExtensionManagement` | Formation               | Bind      | parts → extension  |
 | `Terminal`            | Motion                  | Invoke    | command → process  |
 | `Webview`             | Interaction             | Render    | view → frame       |
-| `IPC`                 | [Exchange][Exchange] 🔁 | Route     | message → channel  |
+| `IPC`                 | [`Exchange`][Exchange] 🔁 | Route     | message → channel  |
 | `Diagnostic`          | Evidence                | Explain   | source → report    |
 | `Telemetry`           | Evidence                | Measure   | sample → series    |
 | `Keybinding`          | Formation               | Bind      | key → command      |
 | `Surface`             | Formation               | Bind      | identity → path    |
 
-`Configuration/Source/Runtime/Export.rs` declares [Common][Common] 🧑🏻‍🏭's custom
+`Configuration/Source/Runtime/Export.rs` declares [`Common`][Common] 🧑🏻‍🏭's custom
 export dialect `common.contract@0.1|contract,dto` and the `contract` and `dto`
-payload contracts. [Exchange][Exchange] 🔁 scans these constants from source;
+payload contracts. [`Exchange`][Exchange] 🔁 scans these constants from source;
 they are declarations, not a runtime registry.
 
 `Configuration/Source/Runtime/Boundary.rs` is the product-plane boundary gate
