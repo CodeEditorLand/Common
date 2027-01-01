@@ -18,8 +18,9 @@
 //!   `Notice::Link<R>`), `TypeShape` (single TypeShape owner: rich row model +
 //!   `Description` self-description + `Fact` shape facts), `Facet` (core Notice
 //!   facet projection), `Channel` (core Notice channel label families +
-//!   projection), `Mapping` (pattern specialization rows), `Project`,
-//!   `Operation`, `Report`, `Process`, `Knowledge`, `Effect`.
+//!   projection), `Mapping` (pattern specialization rows), `Policy` (typed
+//!   no-renderer-sink route reply policy and Node builtin surface rows),
+//!   `Project`, `Operation`, `Report`, `Process`, `Knowledge`, `Effect`.
 //! - Core primitives are re-exported from `crate::Notice`: `Notice<Subject:
 //!   Kind>`/`Container<Subject: Kind>`, `Row<Subject>`, `Link<R>`/`Edge<R>`,
 //!   `RelationKind` + markers, `NodeKind`, `Facet`/`Facets`, `Channel`,
@@ -61,6 +62,8 @@ pub mod Measurement;
 pub mod Operation;
 
 pub mod Pattern;
+
+pub mod Policy;
 
 pub mod Process;
 
