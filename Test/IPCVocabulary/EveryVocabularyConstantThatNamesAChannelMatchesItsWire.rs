@@ -44,8 +44,8 @@ fn Fn() {
 	}
 
 	assert_eq!(
-		Shared, 432,
-		"expected 432 Store::Foundation::Vocabulary::IPC constants to share a \
+		Shared, 434,
+		"expected 434 Store::Foundation::Vocabulary::IPC constants to share a \
 		 Channel wire; update this ledger with the registry"
 	);
 

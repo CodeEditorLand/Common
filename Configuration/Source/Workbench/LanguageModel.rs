@@ -22,6 +22,15 @@
 //!   tool, embedding and settings-search registries) and its remaining
 //!   senders (authentication-access list, model-set refresh and AI settings
 //!   search); it serves no model backend and no `lm` wire method of its own.
+//! - `MUST` keep the out-of-box model-endpoint contract typed:
+//!   `Chat/ModelEndpoint` (`Endpoint`, `Message`, `Request`, `Response`) owns
+//!   the OpenAI-compatible endpoint, request and response shapes and the `land`
+//!   vendor identity; the Mountain `languageModelEndpoint` host channel
+//!   (`describe`/`complete`) resolves the endpoint named by the host
+//!   environment and performs the completion over the shared outbound client,
+//!   and the Cocoon `Bridge/ModelProvider` contract maps the stock
+//!   `LanguageModelChatProvider` callbacks onto that wire. Copilot stays
+//!   withheld.
 //!
 //! ## Limits
 //!
@@ -29,9 +38,12 @@
 //!   host's language-model flows are owned by the stock renderer's
 //!   `MainThreadLanguageModels`/`MainThreadLanguageModelTools`/
 //!   `MainThreadEmbeddings` customers (Cocoon raw-relays to the stock
-//!   workbench); Land ships no model backend, vendor, credential or token
-//!   accounting. The stock workbench's provider activation keeps the honest
-//!   unavailable state when no extension contributes a provider.
+//!   workbench); Land ships no default model, vendor, credential or token
+//!   accounting. The out-of-box provider reaches a model only through the
+//!   `Chat/ModelEndpoint` contract and the Mountain `languageModelEndpoint`
+//!   host channel (`describe`/`complete`) when the host environment names an
+//!   OpenAI-compatible endpoint; the stock workbench's provider activation
+//!   keeps the honest unavailable state when no provider contributes a model.
 //! - Does not call a model vendor directly or own token accounting: the stock
 //!   workbench and the registered extension providers own model execution.
 //! - Does not validate tool schemas or MCP server definitions.

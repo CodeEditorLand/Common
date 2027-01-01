@@ -866,4 +866,8 @@ pub(crate) const Const:&[(&str, &str)] = &[
 	("Local_Transcription_Stop", Store::Foundation::Vocabulary::IPC::Local_Transcription_Stop),
 
 	("Local_Transcription_Cancel", Store::Foundation::Vocabulary::IPC::Local_Transcription_Cancel),
+
+	("Language_Model_Endpoint_Describe", Store::Foundation::Vocabulary::IPC::Language_Model_Endpoint_Describe),
+
+	("Language_Model_Endpoint_Complete", Store::Foundation::Vocabulary::IPC::Language_Model_Endpoint_Complete),
 ];

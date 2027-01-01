@@ -13,14 +13,26 @@
 //! - `TelemetryConsentRow::Allows(Kind)` refuses every kind when
 //!   `Product_Enabled` is `false` (the product's `enableTelemetry` consent
 //!   switch), regardless of the level (mechanism: early `false`).
+//! - `TelemetryPolicyEnum::Allows(Kind)` is the OS/enterprise/managed-settings
+//!   policy answer: `Unset` restricts nothing, `Disabled` refuses every kind
+//!   and `Level(L)` caps telemetry at `L`; `TelemetryConsentRow::Allows(Kind)`
+//!   combines it most restrictively with `Level` and `Product_Enabled`
+//!   (mechanism: `&&` in `Allows`).
+//! - `TelemetryPolicyEnum::From_Text` projects a policy text: `off`/`none`/
+//!   `0` -> `Disabled`, `crash`/`error`/`all`/`usage` -> `Level`, any other
+//!   value -> `Unset` (an unrecognised policy text is not a recognised
+//!   restriction).
+//! - `TelemetryConsentRow::With_Policy` attaches the policy row; `New`,
+//!   `From_Projection` and `Off` start with `TelemetryPolicyEnum::Unset`.
 //! - `MUST` treat an unknown number or text as `Off` (mechanism: the catch-all
 //!   arm in `From_Number`/`From_Text`).
 //!
 //! ## Limits
 //!
-//! - Pure policy: does not read configuration, environment variables or the
-//!   product document; the caller projects those into `TelemetryConsentRow`.
-//! - Does not model OS, enterprise or remote-restriction policy.
+//! - Pure policy: does not read configuration, environment variables, the
+//!   product document or OS/managed-settings policy stores; the caller
+//!   projects those into `TelemetryConsentRow` and `TelemetryPolicyEnum`.
+//! - Does not model the remote-restriction policy of a remote agent.
 //!
 //! Because: one typed consent decision shared by the dev capture gate and the
 //! off-device delivery pipeline, so every channel answers the same question.
@@ -54,7 +66,51 @@ pub enum TelemetryKindEnum {
 	Usage,
 }
 
-/// The typed consent decision: the configured level and the product switch.
+/// The closed OS, enterprise or managed-settings telemetry policy answer.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum TelemetryPolicyEnum {
+	/// No policy value restricts telemetry.
+	Unset,
+
+	/// A policy disables telemetry entirely.
+	Disabled,
+
+	/// A policy caps telemetry at the named level.
+	Level(TelemetryLevelEnum),
+}
+
+impl TelemetryPolicyEnum {
+	/// Projects one policy text for `telemetry.telemetryLevel`: `off`/`none`/`0`
+	/// is `Disabled`, `crash`/`error`/`all`/`usage` is `Level`, any other
+	/// value is `Unset`.
+	pub fn From_Text(Text:&str) -> Self {
+		match Text.trim().to_ascii_lowercase().as_str() {
+			"off" | "none" | "0" => TelemetryPolicyEnum::Disabled,
+
+			"crash" => TelemetryPolicyEnum::Level(TelemetryLevelEnum::Crash),
+
+			"error" => TelemetryPolicyEnum::Level(TelemetryLevelEnum::Error),
+
+			"all" | "usage" => TelemetryPolicyEnum::Level(TelemetryLevelEnum::All),
+
+			_ => TelemetryPolicyEnum::Unset,
+		}
+	}
+
+	/// Whether this policy permits an event of `Kind`.
+	pub fn Allows(self, Kind:TelemetryKindEnum) -> bool {
+		match self {
+			TelemetryPolicyEnum::Unset => true,
+
+			TelemetryPolicyEnum::Disabled => false,
+
+			TelemetryPolicyEnum::Level(Level) => Level.Allows(Kind),
+		}
+	}
+}
+
+/// The typed consent decision: the configured level, the product switch and the
+/// OS/enterprise policy answer.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct TelemetryConsentRow {
 	/// The configured telemetry level.
@@ -63,6 +119,9 @@ pub struct TelemetryConsentRow {
 	/// Whether the product document allows telemetry (`enableTelemetry` is not
 	/// `false`).
 	pub Product_Enabled:bool,
+
+	/// The OS, enterprise or managed-settings policy answer.
+	pub Policy:TelemetryPolicyEnum,
 }
 
 impl TelemetryLevelEnum {
@@ -114,9 +173,16 @@ impl TelemetryLevelEnum {
 }
 
 impl TelemetryConsentRow {
-	/// Builds one consent decision from a level and the product switch.
+	/// Builds one consent decision from a level and the product switch; no
+	/// policy value restricts it.
 	pub fn New(Level:TelemetryLevelEnum, Product_Enabled:bool) -> Self {
-		Self { Level, Product_Enabled }
+		Self {
+			Level,
+
+			Product_Enabled,
+
+			Policy:TelemetryPolicyEnum::Unset,
+		}
 	}
 
 	/// Builds one consent decision from the ext-host level number and the
@@ -125,14 +191,28 @@ impl TelemetryConsentRow {
 		Self::New(TelemetryLevelEnum::From_Number(Number), Product_Enabled)
 	}
 
-	/// A refused consent decision: level `Off`, product enabled.
+	/// A refused consent decision: level `Off`, product enabled, no policy.
 	pub const fn Off() -> Self {
-		Self { Level:TelemetryLevelEnum::Off, Product_Enabled:true }
+		Self {
+			Level:TelemetryLevelEnum::Off,
+
+			Product_Enabled:true,
+
+			Policy:TelemetryPolicyEnum::Unset,
+		}
 	}
 
-	/// Whether telemetry of `Kind` may leave the device.
+	/// Attaches the OS, enterprise or managed-settings policy answer.
+	pub fn With_Policy(mut self, Policy:TelemetryPolicyEnum) -> Self {
+		self.Policy = Policy;
+
+		self
+	}
+
+	/// Whether telemetry of `Kind` may leave the device: the product switch,
+	/// the configured level and the policy answer must all allow it.
 	pub fn Allows(&self, Kind:TelemetryKindEnum) -> bool {
-		self.Product_Enabled && self.Level.Allows(Kind)
+		self.Product_Enabled && self.Level.Allows(Kind) && self.Policy.Allows(Kind)
 	}
 }
 
@@ -194,5 +274,58 @@ mod Test {
 			TelemetryLevelEnum::From_Text("ALL"),
 			TelemetryLevelEnum::All
 		);
+	}
+
+	#[test]
+	fn Policy_Combines_Most_Restrictively() {
+		let All = TelemetryConsentRow::From_Projection(3, true);
+
+		let Disabled = All.With_Policy(TelemetryPolicyEnum::Disabled);
+
+		assert!(!Disabled.Allows(TelemetryKindEnum::Usage));
+
+		assert!(!Disabled.Allows(TelemetryKindEnum::Error));
+
+		assert!(!Disabled.Allows(TelemetryKindEnum::Crash));
+
+		let Capped = All.With_Policy(TelemetryPolicyEnum::Level(TelemetryLevelEnum::Error));
+
+		assert!(!Capped.Allows(TelemetryKindEnum::Usage));
+
+		assert!(Capped.Allows(TelemetryKindEnum::Error));
+
+		assert!(Capped.Allows(TelemetryKindEnum::Crash));
+
+		assert!(All.Allows(TelemetryKindEnum::Usage));
+	}
+
+	#[test]
+	fn Policy_Text_Projects_Disabled_Cap_Or_Unset() {
+		assert_eq!(
+			TelemetryPolicyEnum::From_Text("off"),
+			TelemetryPolicyEnum::Disabled
+		);
+
+		assert_eq!(
+			TelemetryPolicyEnum::From_Text("0"),
+			TelemetryPolicyEnum::Disabled
+		);
+
+		assert_eq!(
+			TelemetryPolicyEnum::From_Text("ERROR"),
+			TelemetryPolicyEnum::Level(TelemetryLevelEnum::Error)
+		);
+
+		assert_eq!(
+			TelemetryPolicyEnum::From_Text("all"),
+			TelemetryPolicyEnum::Level(TelemetryLevelEnum::All)
+		);
+
+		assert_eq!(
+			TelemetryPolicyEnum::From_Text("verbose"),
+			TelemetryPolicyEnum::Unset
+		);
+
+		assert_eq!(TelemetryPolicyEnum::From_Text(""), TelemetryPolicyEnum::Unset);
 	}
 }

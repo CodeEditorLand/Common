@@ -26,16 +26,26 @@
 //!   registered default chat participant receives an implementation). Chat and
 //!   language models work with any installed extension that contributes a chat
 //!   participant or `lm` provider pointed at a configurable model endpoint.
+//! - `MUST` keep the out-of-box model-endpoint contract typed:
+//!   `Chat/ModelEndpoint` (`Endpoint::ModelEndpoint`,
+//!   `Request::ModelEndpointRequest`, `Response::ModelEndpointResponse`)
+//!   owns the OpenAI-compatible request/response shapes and `Endpoint::Vendor`
+//!   (`land`) the registration identity; the Mountain `languageModelEndpoint`
+//!   host channel (`describe`/`complete`) resolves the configured endpoint and
+//!   performs the completion over the shared outbound client. An unconfigured
+//!   endpoint keeps the stock honest unavailable state.
 //!
 //! ## Limits
 //!
-//! - Land ships no chat model backend, no agent host and no `defaultChatAgent`;
-//!   the upstream Copilot extension stays withheld (`Rest::Exclude::BuiltIn`
-//!   `Decision::Proprietary`), so Land never advertises or installs Copilot.
-//!   The capability is not a `DisabledCapability`: the stock workbench keeps
-//!   the honest unavailable state when no extension supplies a provider (no
-//!   fabricated participant, model, credentials or empty session, and no forced
-//!   `chat.disableAIFeatures` override).
+//! - Land ships no default model, endpoint or credential, no agent host and no
+//!   `defaultChatAgent`; the upstream Copilot extension stays withheld
+//!   (`Rest::Exclude::BuiltIn` `Decision::Proprietary`), so Land never
+//!   advertises or installs Copilot. The capability is not a
+//!   `DisabledCapability`: an OpenAI-compatible endpoint named by the host
+//!   environment reaches the stock workbench through the `Chat/ModelEndpoint`
+//!   contract; without one the stock workbench keeps the honest unavailable
+//!   state (no fabricated participant, model, credentials or empty session,
+//!   and no forced `chat.disableAIFeatures` override).
 //! - The 17 stock main-process agent-host channels (`agentHost*`, the SSH, WSL,
 //!   dev-container and tunnel remote agent hosts, `appleContainerInstaller` and
 //!   `cloudSandboxPortRelay`) are Electron shared-process services Land does
@@ -50,3 +60,7 @@
 /// Data transfer objects for the chat wire surface.
 #[path = "Chat/DTO.rs"]
 pub mod DTO;
+
+/// The Land out-of-box OpenAI-compatible model-endpoint contract.
+#[path = "Chat/ModelEndpoint.rs"]
+pub mod ModelEndpoint;

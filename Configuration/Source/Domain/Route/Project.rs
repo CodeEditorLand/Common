@@ -4,11 +4,11 @@
 //!
 //! - `RoutePolicies() -> String`: renders Cocoon's
 //!   `Element/Cocoon/Source/Configuration/Route/Value/RoutePolicies.ts` from
-//!   `Routes::Rows()`: the 45 numbered rows then the 35 named rows, each mapped
+//!   `Routes::Rows()`: the 52 numbered rows then the 35 named rows, each mapped
 //!   from the closed `PolicyKind` to its policy module binding.
 //! - `RouteCatalog() -> String`: renders Wind's
 //!   `Element/Wind/Source/Configuration/RouteCatalog/Value/RouteCatalog.ts`
-//!   from the 43 numbered `Routes::Const` rows (the two `R24` variants are not
+//!   from the 50 numbered `Routes::Const` rows (the two `R24` variants are not
 //!   catalog entries): `ID`, `Notes`, `Shape`, optional `Axes`, `Status` and
 //!   `Title`, sorted by route identity.
 //! - `RoutePresets() -> String`: renders Wind's
@@ -189,7 +189,7 @@ pub fn RoutePolicies() -> String {
 pub fn RouteCatalog() -> String {
 	let mut Out = String::new();
 
-	Out.push_str("/** All 43 numbered routes from `Common::Domain::Route::Routes`, projected for Wind. */\n\n");
+	Out.push_str("/** All 50 numbered routes from `Common::Domain::Route::Routes`, projected for Wind. */\n\n");
 
 	Out.push_str("import type CatalogEntry from \"../Type/CatalogEntry.js\";\n\n");
 

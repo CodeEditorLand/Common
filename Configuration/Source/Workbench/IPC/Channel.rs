@@ -1191,6 +1191,15 @@ DefineChannels! {
 
 	LocalTranscriptionCancel                      => "localTranscription:cancel",
 
+	// Out-of-box model endpoint (Land-owned channel: the typed
+	// `Chat/ModelEndpoint` contract; Mountain's `LanguageModelEndpoint`
+	// host owner resolves the configured OpenAI-compatible endpoint and
+	// performs the chat completion; an unconfigured endpoint stays the
+	// honest unavailable state).
+	LanguageModelEndpointDescribe                 => "languageModelEndpoint:describe",
+
+	LanguageModelEndpointComplete                 => "languageModelEndpoint:complete",
+
 	// Local PTY service (prefix-matched by Mountain's dispatcher).
 	LocalPTYAcceptDetachInstanceReply             => "localPty:acceptDetachInstanceReply",
 
