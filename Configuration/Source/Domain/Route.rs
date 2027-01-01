@@ -18,8 +18,10 @@
 //! - `Profiles::Const`: the 48 build profile -> route preset rows (39 original
 //!   plus the 9 configured Wind profiles folded from Maintain's retired
 //!   `EXTRA_PROFILES` mirror).
-//! - `Overlays::Const`: the 13 `.env.Land.*` overlay -> implied route rows
-//!   (`None` for tier-only overlays that leave the route unchanged).
+//! - `Overlays::Const`: the 17 `.env.Land.*` overlay rows: implied route
+//!   preset (`None` for tier-only overlays that leave the route unchanged)
+//!   plus the `Flavor`, `ProductFlavor` and `Tiers` delta columns Wind
+//!   projects.
 //! - `MUST` keep these literal tuple tables as the single authored source:
 //!   Mountain's route lookups (`Route::Lookup::{Preset, Profile_Route,
 //!   Overlay_Route}`), Vine's `Route::Table::{Profiles, Overlays}` views and

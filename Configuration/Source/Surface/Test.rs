@@ -359,6 +359,57 @@ fn Process_Pipeline_Rejects_Broken_Stage_Chain() {
 }
 
 #[test]
+fn Process_Graph_Maps_Labels_Child_Specification_And_Measures_Catalog() {
+	let Label = Process::From_Process_Label("RPC", "worker", "Node");
+	assert_eq!(Label.Kind, "ExtensionHost");
+	assert_eq!(Label.Name, "worker");
+	assert_eq!(Process::Kind_Of_Label("Child"), "External");
+	assert_eq!(Process::Kind_Of_Label("Worker"), "Utility");
+	assert_eq!(Process::Kind_Of_Label("MessagePort"), "Shared");
+	assert_eq!(Process::Kind_Of_Label("CDP"), "Renderer");
+	assert_eq!(Process::Kind_Of_Label("InProcess"), "Main");
+	let Command = Hosted::Process::Specification::New("node").With_Arguments(["--version"]);
+	let Child = Hosted::Platform::Process::Supervisor::ChildSpecification::New("cocoon-extension-host", Command);
+	let Child_Row = Process::From_Child_Specification("process/cocoon", "Cocoon", &Child, "Rust");
+	assert_eq!(Child_Row.Kind, "Child");
+	assert_eq!(Child_Row.Instances, vec![String::from("node")]);
+	assert!(Child_Row.Validate().is_ok());
+	let mut Row = Process::From_Process_Label("RPC", "ExtensionHost", "Node");
+	Row.Supported_Schemas = vec![String::from("MainThreadProtocol"), String::from("SurfaceDescriptor")];
+	Row.Instances = vec![String::from("instance/one")];
+	Row.Capabilities = vec![String::from("Surface")];
+	let Required = ["MainThreadProtocol", "SurfaceDescriptor"];
+	let Graph = Process::Graph_Of(&[Row.clone()]);
+	assert_eq!(Graph.Nodes.len(), 1);
+	assert_eq!(Graph.Edges.Owns.len(), 1);
+	assert_eq!(Graph.Edges.Hosts.len(), 1);
+	assert_eq!(Graph.Edges.Supports.len(), 2);
+	assert!(Graph.Validate(&Required).is_ok(), "valid process graph passes the coverage gate");
+	assert!(Graph.Capabilities.contains_key("Surface"), "capability grouping indexes the process");
+	let Catalog = Process::Catalog_Of(&[Row.clone()]);
+	assert_eq!(Catalog.Processes.len(), 1);
+	assert_eq!(Catalog.Schemas.len(), 2);
+	assert!(Process::Catalog_Summary(&Catalog).contains("schemas=2"));
+	let Duplicate = Process::Graph_Of(&[Row.clone(), Row.clone()]);
+	assert!(Duplicate.Validate(&Required).is_err(), "duplicate process id must fail the graph gate");
+	let mut Unknown = Row.clone();
+	Unknown.ID = String::from("process/unknown-schema");
+	Unknown.Supported_Schemas = vec![String::from("UnknownSchema")];
+	assert!(Process::Graph_Of(&[Unknown]).Validate(&Required).is_err(), "unknown schema must fail the graph gate");
+	let mut Score = Row.clone();
+	Score.ID = String::from("process/score");
+	Score.Support_Score = 101;
+	assert!(Process::Graph_Of(&[Score]).Validate(&Required).is_err(), "support score above 100 must fail");
+	let mut Coverage = Row.clone();
+	Coverage.ID = String::from("process/coverage");
+	Coverage.Coverage = String::from("Bogus");
+	assert!(Process::Coverage_Gate(&[Coverage], &[]).is_err(), "unknown coverage label must fail");
+	let mut Drift = Process::Graph_Of(&[Row.clone()]);
+	Drift.Edges = Process::Edges::default();
+	assert!(Drift.Validate(&Required).is_err(), "edges that disagree with the nodes must fail the graph gate");
+}
+
+#[test]
 fn Surface_Mapping_Families_RoundTrip() {
 	assert!(Validate::Families().is_ok(), "closed families must be exhaustive and round-trip");
 	let Row = Closed(Kind::Enum::MainThreadProtocol, Pattern::Enum::RequestResponse, "MainThreadThing", "doIt");

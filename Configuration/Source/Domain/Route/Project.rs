@@ -15,6 +15,15 @@
 //!   `Element/Wind/Source/Configuration/Route/Value/RoutePresets.ts` from
 //!   `Routes::All_Presets()` (the 23 `Presets::Const` rows plus the two
 //!   `Extra_Presets`), sorted by preset name, with optional `Axes`.
+//! - `Profiles() -> String`: renders Wind's
+//!   `Element/Wind/Source/Configuration/Route/Value/Profiles.ts` from
+//!   `Profiles::Const` through `Routes::Preset_Shape`.
+//! - `ProfileRoutes() -> String`: renders Wind's profile -> representative
+//!   route id map from `Profiles::Const` through `Routes::Representative_Of`.
+//! - `Overlays() -> String`: renders Wind's overlay -> `Flavor` /
+//!   `ProductFlavor` / `Tiers` delta projection from `Overlays::Const`.
+//! - `Dimension_TypeScript(Name) -> Option<String>`: renders one Wind route
+//!   dimension value union from the closed route dimension enums.
 //! - `MUST` derive every emitted row, policy, shape, axis, status and note from
 //!   `Routes`; no second hand table.
 //! - `MUST` emit deterministic bytes (pure `String` push order, no map
