@@ -2,10 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - `DTOCompletionContext`: serializable completion request context with a `TriggerKind` and
-//!   an optional `TriggerCharacter`; camelCase wire keys.
-//! - `TriggerKind::CompletionContextTriggerKind`: trigger kind with wire discriminants
-//!   `TriggerCharacter = 1` and `Invoke = 2`.
+//! - `DTOCompletionContext`: serializable completion request context with a
+//!   `TriggerKind` and an optional `TriggerCharacter`; camelCase wire keys.
+//! - `TriggerKind::CompletionContextTriggerKind`: trigger kind with wire
+//!   discriminants `TriggerCharacter = 1` and `Invoke = 2`.
 //! - `MUST NOT` emit `TriggerCharacter` when it is `None` (mechanism:
 //!   `skip_serializing_if`).
 //! - Refuses a trigger discriminant other than the two named variants
@@ -21,13 +21,12 @@
 #[derive(Serialize, Deserialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
 pub struct DTOCompletionContext {
-
 	/// The kind of trigger that initiated the completion request.
-	pub TriggerKind:TriggerKind::CompletionContextTriggerKind,
+	pub TriggerKind: TriggerKind::CompletionContextTriggerKind,
 
 	/// The character that triggered the completion request, if any.
 	#[serde(skip_serializing_if = "Option::is_none")]
-	pub TriggerCharacter:Option<String>,
+	pub TriggerCharacter: Option<String>,
 }
 
 /// Completion trigger kind enum and its wire discriminants.
@@ -36,8 +35,8 @@ pub mod TriggerKind {
 	//!
 	//! ## Contract
 	//!
-	//! - `CompletionContextTriggerKind`: trigger kind with wire discriminants `TriggerCharacter = 1`
-	//!   and `Invoke = 2`.
+	//! - `CompletionContextTriggerKind`: trigger kind with wire discriminants
+	//!   `TriggerCharacter = 1` and `Invoke = 2`.
 	//! - Refuses any discriminant other than the two named variants (mechanism:
 	//!   serde enum deserialization).
 	//!

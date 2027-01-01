@@ -20,10 +20,10 @@ pub mod Common {
 	//!
 	//! ## Contract
 	//!
-	//! - `ErrorCommon` is the closed error type for the application: filesystem,
-	//!   configuration, command, language-provider, test, TreeView/Webview,
-	//!   secret, serialization and catch-all categories, each variant carrying
-	//!   its message through `#[error(...)]`.
+	//! - `ErrorCommon` is the closed error type for the application:
+	//!   filesystem, configuration, command, language-provider, test,
+	//!   TreeView/Webview, secret, serialization and catch-all categories, each
+	//!   variant carrying its message through `#[error(...)]`.
 	//! - `Enum::FromStandardIOError(IOError: std::io::Error, Path: PathBuf,
 	//!   OperationContext: &str) -> Self`: maps `NotFound`, `PermissionDenied`
 	//!   and `AlreadyExists` to their dedicated filesystem variants and every
@@ -64,10 +64,10 @@ pub mod Common {
 		#[error("FileSystem I/O error for '{Path}': {Description}")]
 		FileSystemIO {
 			/// The path the operation touched.
-			Path:PathBuf,
+			Path: PathBuf,
 
 			/// The failure description.
-			Description:String,
+			Description: String,
 		},
 
 		/// A filesystem resource was not found at the path.
@@ -78,10 +78,10 @@ pub mod Common {
 		#[error("Permission denied for operation on '{Path}': {Reason}")]
 		FileSystemPermissionDenied {
 			/// The path whose access was denied.
-			Path:PathBuf,
+			Path: PathBuf,
 
 			/// The permission failure description.
-			Reason:String,
+			Reason: String,
 		},
 
 		/// A filesystem resource already exists at the path.
@@ -101,17 +101,17 @@ pub mod Common {
 		#[error("Configuration update error for key '{Key}': {Description}")]
 		ConfigurationUpdate {
 			/// The configuration key that could not be updated.
-			Key:String,
+			Key: String,
 
 			/// The failure description.
-			Description:String,
+			Description: String,
 		},
 
 		/// Loading configuration failed.
 		#[error("Configuration load error: {Description}")]
 		ConfigurationLoad {
 			/// The failure description.
-			Description:String,
+			Description: String,
 		},
 
 		// --- General Application Errors ---
@@ -119,10 +119,10 @@ pub mod Common {
 		#[error("Invalid argument '{ArgumentName}': {Reason}")]
 		InvalidArgument {
 			/// The name of the invalid argument.
-			ArgumentName:String,
+			ArgumentName: String,
 
 			/// Why the argument was rejected.
-			Reason:String,
+			Reason: String,
 		},
 
 		/// A requested feature is not implemented by this build.
@@ -133,7 +133,7 @@ pub mod Common {
 		)]
 		NotImplemented {
 			/// The feature that is not implemented.
-			FeatureName:String,
+			FeatureName: String,
 		},
 
 		/// An internal state lock could not be acquired, for example because it
@@ -141,21 +141,21 @@ pub mod Common {
 		#[error("Internal state access error (e.g., lock poisoned): {Context}")]
 		StateLockPoisoned {
 			/// What state access failed.
-			Context:String,
+			Context: String,
 		},
 
 		/// Inter-process communication failed.
 		#[error("Inter-process communication error: {Description}")]
 		IPCError {
 			/// The failure description.
-			Description:String,
+			Description: String,
 		},
 
 		/// Access was denied.
 		#[error("Access denied: {Reason}")]
 		AccessDenied {
 			/// Why access was denied.
-			Reason:String,
+			Reason: String,
 		},
 
 		// --- Command System Errors ---
@@ -163,24 +163,24 @@ pub mod Common {
 		#[error("Command '{CommandIdentifier}' execution failed: {Reason}")]
 		CommandExecution {
 			/// The identifier of the command that failed.
-			CommandIdentifier:String,
+			CommandIdentifier: String,
 
 			/// Why execution failed.
-			Reason:String,
+			Reason: String,
 		},
 
 		/// A command was not found.
 		#[error("Command '{Identifier}' not found")]
 		CommandNotFound {
 			/// The identifier of the missing command.
-			Identifier:String,
+			Identifier: String,
 		},
 
 		/// A feature is not available in this environment.
 		#[error("Feature '{FeatureName}' is not available")]
 		FeatureNotAvailable {
 			/// The feature that is unavailable.
-			FeatureName:String,
+			FeatureName: String,
 		},
 
 		// --- Language Feature Provider Errors ---
@@ -191,10 +191,10 @@ pub mod Common {
 		)]
 		ProviderRegistration {
 			/// The provider type that failed to register.
-			ProviderType:String,
+			ProviderType: String,
 
 			/// Why registration failed.
-			Reason:String,
+			Reason: String,
 		},
 
 		/// A language provider failed during invocation.
@@ -204,10 +204,10 @@ pub mod Common {
 		)]
 		ProviderInvocation {
 			/// The identifier of the provider that failed.
-			ProviderIdentifier:String,
+			ProviderIdentifier: String,
 
 			/// Why invocation failed.
-			Reason:String,
+			Reason: String,
 		},
 
 		// --- Test Framework Errors ---
@@ -215,14 +215,14 @@ pub mod Common {
 		#[error("Test run '{RunIdentifier}' not found")]
 		TestRunNotFound {
 			/// The identifier of the missing test run.
-			RunIdentifier:String,
+			RunIdentifier: String,
 		},
 
 		/// A test controller was not found.
 		#[error("Test controller '{ControllerIdentifier}' not found")]
 		TestControllerNotFound {
 			/// The identifier of the missing test controller.
-			ControllerIdentifier:String,
+			ControllerIdentifier: String,
 		},
 
 		// --- TreeView and Webview Errors ---
@@ -230,14 +230,14 @@ pub mod Common {
 		#[error("TreeView provider not found for view ID '{ViewIdentifier}'")]
 		TreeViewProviderNotFound {
 			/// The identifier of the view whose provider is missing.
-			ViewIdentifier:String,
+			ViewIdentifier: String,
 		},
 
 		/// A webview was not found by handle.
 		#[error("Webview '{Handle}' not found")]
 		WebviewNotFound {
 			/// The handle of the missing webview.
-			Handle:String,
+			Handle: String,
 		},
 
 		// --- Other Specific Errors ---
@@ -245,34 +245,34 @@ pub mod Common {
 		#[error("External service '{ServiceName}' failed: {Description}")]
 		ExternalServiceError {
 			/// The name of the external service.
-			ServiceName:String,
+			ServiceName: String,
 
 			/// The failure description.
-			Description:String,
+			Description: String,
 		},
 
 		/// Access to a secret failed.
 		#[error("Secret access for key '{Key}' failed: {Reason}")]
 		SecretsAccess {
 			/// The secret key whose access failed.
-			Key:String,
+			Key: String,
 
 			/// Why access failed.
-			Reason:String,
+			Reason: String,
 		},
 
 		/// A user-interface interaction failed.
 		#[error("UserInterface interaction failed: {Reason}")]
 		UserInterfaceInteraction {
 			/// Why the interaction failed.
-			Reason:String,
+			Reason: String,
 		},
 
 		/// Serialization or deserialization failed.
 		#[error("Serialization or Deserialization error: {Description}")]
 		SerializationError {
 			/// The failure description.
-			Description:String,
+			Description: String,
 		},
 
 		// --- Catch-all Unknown Error ---
@@ -280,35 +280,37 @@ pub mod Common {
 		#[error("An unknown internal error occurred: {Description}")]
 		Unknown {
 			/// The failure description.
-			Description:String,
+			Description: String,
 		},
 	}
 
 	pub use ErrorCommon as Enum;
 
 	impl ErrorCommon {
-		/// Creates an `ErrorCommon` from a standard `std::io::Error`, mapping common
-		/// I/O error kinds to the specific filesystem variants.
+		/// Creates an `ErrorCommon` from a standard `std::io::Error`, mapping
+		/// common I/O error kinds to the specific filesystem variants.
 		///
 		/// `OperationContext` appears only in the fallback `FileSystemIO`
 		/// description; the `NotFound`, `PermissionDenied` and `AlreadyExists`
 		/// mappings ignore it.
 		pub fn FromStandardIOError(
-			IOError:std::io::Error,
+			IOError: std::io::Error,
 
-			Path:PathBuf,
+			Path: PathBuf,
 
-			OperationContext:&str,
+			OperationContext: &str,
 		) -> Self {
 			let Description = IOError.to_string();
 
 			match IOError.kind() {
-				std::io::ErrorKind::NotFound => ErrorCommon::FileSystemNotFound(Path),
+				std::io::ErrorKind::NotFound => {
+					ErrorCommon::FileSystemNotFound(Path)
+				},
 
 				std::io::ErrorKind::PermissionDenied => {
 					ErrorCommon::FileSystemPermissionDenied {
 						Path,
-						Reason:Description,
+						Reason: Description,
 					}
 				},
 
@@ -318,7 +320,7 @@ pub mod Common {
 
 				_ => {
 					ErrorCommon::FileSystemIO {
-						Description:format!(
+						Description: format!(
 							"Operation '{}' failed: {}",
 							OperationContext, Description
 						),
@@ -338,11 +340,13 @@ pub mod Common {
 	/// Converts one typed file-operation error from `Hosted::File::Port` into
 	/// the application error enum while preserving the stable taxonomy code.
 	impl From<Hosted::File::Port::Error::PortErrorEnum> for ErrorCommon {
-		fn from(Error:Hosted::File::Port::Error::PortErrorEnum) -> Self {
+		fn from(Error: Hosted::File::Port::Error::PortErrorEnum) -> Self {
 			use Hosted::File::Port::Error::PortErrorEnum as Port_Error;
 
 			match Error {
-				Port_Error::Not_Found(Path) => ErrorCommon::FileSystemNotFound(Path),
+				Port_Error::Not_Found(Path) => {
+					ErrorCommon::FileSystemNotFound(Path)
+				},
 
 				Port_Error::Permission_Denied { Path, Reason } => {
 					ErrorCommon::FileSystemPermissionDenied { Path, Reason }
@@ -366,9 +370,9 @@ pub mod Common {
 
 				Port_Error::Invalid_Path { Path, Reason } => {
 					ErrorCommon::InvalidArgument {
-						ArgumentName:"Path".to_string(),
+						ArgumentName: "Path".to_string(),
 
-						Reason:format!(
+						Reason: format!(
 							"Invalid path '{}': {}",
 							Path.display(),
 							Reason
@@ -378,7 +382,7 @@ pub mod Common {
 
 				Port_Error::Not_Supported { Operation, Reason } => {
 					ErrorCommon::FeatureNotAvailable {
-						FeatureName:format!(
+						FeatureName: format!(
 							"{}: {}",
 							Operation.As_Str(),
 							Reason
@@ -388,7 +392,7 @@ pub mod Common {
 
 				Port_Error::Remote { Operation, Description } => {
 					ErrorCommon::IPCError {
-						Description:format!(
+						Description: format!(
 							"Remote operation '{}' failed: {}",
 							Operation.As_Str(),
 							Description
@@ -398,7 +402,7 @@ pub mod Common {
 
 				Port_Error::Unexpected_Response { Operation, Expected } => {
 					ErrorCommon::Unknown {
-						Description:format!(
+						Description: format!(
 							"Operation '{}' returned an unexpected response; \
 						 expected {}",
 							Operation.As_Str(),
@@ -412,44 +416,50 @@ pub mod Common {
 
 	/// Converts a `serde_json::Error` into an `Enum::SerializationError`.
 	impl From<serde_json::Error> for ErrorCommon {
-		fn from(SerdeError:serde_json::Error) -> Self {
-			ErrorCommon::SerializationError { Description:SerdeError.to_string() }
+		fn from(SerdeError: serde_json::Error) -> Self {
+			ErrorCommon::SerializationError {
+				Description: SerdeError.to_string(),
+			}
 		}
 	}
 
 	/// Converts a `tauri::Error` into `Enum::UserInterfaceInteraction`.
 	impl From<tauri::Error> for ErrorCommon {
-		fn from(TauriError:tauri::Error) -> Self {
-			ErrorCommon::UserInterfaceInteraction { Reason:TauriError.to_string() }
+		fn from(TauriError: tauri::Error) -> Self {
+			ErrorCommon::UserInterfaceInteraction {
+				Reason: TauriError.to_string(),
+			}
 		}
 	}
 
 	/// Converts a URL parse failure into `Enum::InvalidArgument`.
 	impl From<url::ParseError> for ErrorCommon {
-		fn from(ParseError:url::ParseError) -> Self {
+		fn from(ParseError: url::ParseError) -> Self {
 			ErrorCommon::InvalidArgument {
-				ArgumentName:"URI".to_string(),
+				ArgumentName: "URI".to_string(),
 
-				Reason:ParseError.to_string(),
+				Reason: ParseError.to_string(),
 			}
 		}
 	}
 
 	/// Converts a UUID parse failure into `Enum::InvalidArgument`.
 	impl From<uuid::Error> for ErrorCommon {
-		fn from(ParseError:uuid::Error) -> Self {
+		fn from(ParseError: uuid::Error) -> Self {
 			ErrorCommon::InvalidArgument {
-				ArgumentName:"UUID".to_string(),
+				ArgumentName: "UUID".to_string(),
 
-				Reason:ParseError.to_string(),
+				Reason: ParseError.to_string(),
 			}
 		}
 	}
 
 	/// Converts invalid UTF-8 text into `Enum::SerializationError`.
 	impl From<std::string::FromUtf8Error> for ErrorCommon {
-		fn from(UTF8Error:std::string::FromUtf8Error) -> Self {
-			ErrorCommon::SerializationError { Description:UTF8Error.to_string() }
+		fn from(UTF8Error: std::string::FromUtf8Error) -> Self {
+			ErrorCommon::SerializationError {
+				Description: UTF8Error.to_string(),
+			}
 		}
 	}
 
@@ -460,7 +470,7 @@ pub mod Common {
 		#[test]
 		fn NotImplementedDisplayNamesFeature() {
 			let Message = ErrorCommon::NotImplemented {
-				FeatureName:"Example::Feature".to_string(),
+				FeatureName: "Example::Feature".to_string(),
 			}
 			.to_string();
 

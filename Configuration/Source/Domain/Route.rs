@@ -2,26 +2,26 @@
 //!
 //! ## Contract
 //!
-//! - `Routes::Const`: the 52 numbered route rows (`R1`-`R50` plus the two
-//!   `R24` variants) with dimensions, typed `Axes`, closed policy, status, title
-//!   and notes; `Routes::Named_Rows`: the 35 named route rows (23 presets + 12
+//! - `Routes::Const`: the 52 numbered route rows (`R1`-`R50` plus the two `R24`
+//!   variants) with dimensions, typed `Axes`, closed policy, status, title and
+//!   notes; `Routes::Named_Rows`: the 35 named route rows (23 presets + 12
 //!   aliases) with closed policies; `Routes::Extra_Presets`: `Legacy` and
 //!   `Offline` (the two Wind presets `Presets::Const` omits). `Routes::Rows()`
 //!   returns all 87 `(Name, Policy)` rows in canonical order; `Routes::Find`,
-//!   `Find_Named`, `Find_Extra_Preset`, `Policy_Of`, `Shape_Of`, `Preset_Shape`,
-//!   `All_Presets` (25 presets) and `Validate` are the one accessor surface.
+//!   `Find_Named`, `Find_Extra_Preset`, `Policy_Of`, `Shape_Of`,
+//!   `Preset_Shape`, `All_Presets` (25 presets) and `Validate` are the one
+//!   accessor surface.
 //! - `Routes::Representative`: the representative Wind route id for each of the
-//!   23 route presets; `Representative_Of` resolves one (unknown names fall back
-//!   to `R3`).
+//!   23 route presets; `Representative_Of` resolves one (unknown names fall
+//!   back to `R3`).
 //! - `Presets::Const`: the 23 named route presets (`Name`, `Shell`,
 //!   `Workbench`, `ExtensionHost`, `Transport`, `Compile`).
 //! - `Profiles::Const`: the 48 build profile -> route preset rows (39 original
 //!   plus the 9 configured Wind profiles folded from Maintain's retired
 //!   `EXTRA_PROFILES` mirror).
-//! - `Overlays::Const`: the 17 `.env.Land.*` overlay rows: implied route
-//!   preset (`None` for tier-only overlays that leave the route unchanged)
-//!   plus the `Flavor`, `ProductFlavor` and `Tiers` delta columns Wind
-//!   projects.
+//! - `Overlays::Const`: the 17 `.env.Land.*` overlay rows: implied route preset
+//!   (`None` for tier-only overlays that leave the route unchanged) plus the
+//!   `Flavor`, `ProductFlavor` and `Tiers` delta columns Wind projects.
 //! - `MUST` keep these literal tuple tables as the single authored source:
 //!   Mountain's route lookups (`Route::Lookup::{Preset, Profile_Route,
 //!   Overlay_Route}`), Vine's `Route::Table::{Profiles, Overlays}` views and

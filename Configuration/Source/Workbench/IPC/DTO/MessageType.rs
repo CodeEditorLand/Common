@@ -26,4 +26,11 @@
 //
 // - Serde encodes the variant names, not the discriminants; no queue or
 //   scheduler applies the priority here.
-Carrier::Define_Closed_Module!(MessagePriority, Default = Normal, Low, Normal, High, Critical);
+Carrier::Define_Closed_Module!(
+	MessagePriority,
+	Default = Normal,
+	Low,
+	Normal,
+	High,
+	Critical
+);

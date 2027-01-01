@@ -2,17 +2,19 @@
 //!
 //! ## Contract
 //!
-//! - `Record::LookupRecordRow` is the validated, owned manifest (`Entries`, `Channels`);
-//!   `Record::Build::New::Fn(Entries, Channels) -> Result<Self, String>` runs
-//!   `Validate::Manifest` and refuses a malformed or duplicate-id manifest.
+//! - `Record::LookupRecordRow` is the validated, owned manifest (`Entries`,
+//!   `Channels`); `Record::Build::New::Fn(Entries, Channels) -> Result<Self,
+//!   String>` runs `Validate::Manifest` and refuses a malformed or duplicate-id
+//!   manifest.
 //! - `Catalog::Entry(ID)` and `Catalog::Channel(ID)`: id lookup, `None` when
 //!   absent (mechanism: linear scan).
 //! - `Catalog::ChannelByNumericID(NumericID)`: non-zero numeric channel id
 //!   lookup, `None` when absent or zero.
 //! - `Catalog::EntriesByKind(Kind)`, `EntriesByOwner(Plane)`,
-//!   `EntriesByPriority(Priority::ChannelPriorityEnum)` and `EntriesByWire(Wire)`: filtered
-//!   entry lists in declaration order; `EntriesByWire` reads the primary
-//!   `Entry::Wire`, `EntriesForChannel(Channel)` reads `Entry::ChannelID`.
+//!   `EntriesByPriority(Priority::ChannelPriorityEnum)` and
+//!   `EntriesByWire(Wire)`: filtered entry lists in declaration order;
+//!   `EntriesByWire` reads the primary `Entry::Wire`,
+//!   `EntriesForChannel(Channel)` reads `Entry::ChannelID`.
 //! - `Catalog::ChannelsByWire(Wire)` and `ChannelForMethod(Method)`: filtered
 //!   channel lists and the first channel whose `Methods` names `Method`.
 //! - `FindEntry::Fn(Entries, ID)` and `FindChannel::Fn(Channels, ID)`:
@@ -40,7 +42,5 @@ pub mod FindEntry;
 pub mod FindChannel;
 
 pub use FindChannel::Fn as FindChannel;
-
 pub use FindEntry::Fn as FindEntry;
-
 pub use Record::LookupRecordRow as Catalog;

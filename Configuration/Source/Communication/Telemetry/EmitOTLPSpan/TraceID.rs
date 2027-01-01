@@ -22,10 +22,9 @@ mod Static;
 
 /// Returns the process trace ID, generating it on the first call.
 pub(crate) fn Fn() -> &'static str {
-
 	Static::Static.get_or_init(|| {
 		loop {
-			let Value:u128 = rand::random();
+			let Value: u128 = rand::random();
 
 			if Value != 0 {
 				return format!("{:032x}", Value);

@@ -2,12 +2,13 @@
 //!
 //! ## Contract
 //!
-//! - `ObjectOwnershipOwnerRoleEnum`: `Extension` (an extension owns the object; runtime owner text is
-//!   `extension:<id>`), `StockRenderer` (the stock renderer owns the object;
-//!   runtime owner text is `stock:renderer`), `Mountain` (a Mountain subsystem
-//!   owns the object; runtime owner text is `mountain:<subsystem>`), `Core` (a
-//!   core owner; runtime owner text is `core:<subsystem>`) and `Test` (a test
-//!   fixture owns the object; runtime owner text is `test:<name>`).
+//! - `ObjectOwnershipOwnerRoleEnum`: `Extension` (an extension owns the object;
+//!   runtime owner text is `extension:<id>`), `StockRenderer` (the stock
+//!   renderer owns the object; runtime owner text is `stock:renderer`),
+//!   `Mountain` (a Mountain subsystem owns the object; runtime owner text is
+//!   `mountain:<subsystem>`), `Core` (a core owner; runtime owner text is
+//!   `core:<subsystem>`) and `Test` (a test fixture owns the object; runtime
+//!   owner text is `test:<name>`).
 //! - The runtime owner string is supplied per registration; this row records
 //!   the family's default owner class only.
 //!
@@ -18,7 +19,6 @@
 /// The owner class of one family.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ObjectOwnershipOwnerRoleEnum {
-
 	/// An extension owns the object.
 	Extension,
 
@@ -36,7 +36,6 @@ pub enum ObjectOwnershipOwnerRoleEnum {
 }
 
 impl ObjectOwnershipOwnerRoleEnum {
-
 	/// Stable name used by generated projections and diagnostics.
 	pub const fn As_Str(self) -> &'static str {
 		match self {

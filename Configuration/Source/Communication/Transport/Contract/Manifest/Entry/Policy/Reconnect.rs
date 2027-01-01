@@ -3,15 +3,14 @@
 /// A channel's reconnect policy.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 pub struct PolicyReconnect {
-
 	/// Whether the channel reconnects after a drop.
-	pub Enabled:bool,
+	pub Enabled: bool,
 
 	/// Maximum reconnect attempts; zero when disabled.
-	pub MaxAttempts:u32,
+	pub MaxAttempts: u32,
 
 	/// Delay between attempts in milliseconds; zero when disabled.
-	pub DelayMilliseconds:u64,
+	pub DelayMilliseconds: u64,
 }
 
 /// No reconnect policy.

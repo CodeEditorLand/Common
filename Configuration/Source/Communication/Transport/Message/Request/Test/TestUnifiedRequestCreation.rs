@@ -4,7 +4,6 @@
 /// empty.
 #[test]
 fn Fn() {
-
 	let Request = MessageRequestRow::New("test.method");
 
 	assert!(!Request.Method.is_empty());

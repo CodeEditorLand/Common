@@ -42,8 +42,8 @@ pub mod DTO;
 /// An abstract service contract for an environment component that can manage
 /// test providers and test runs contributed by extensions.
 #[async_trait]
-pub trait QualityTesting: Environment::RuntimeEnvironment + Send + Sync {
-
+pub trait QualityTesting:
+	Environment::RuntimeEnvironment + Send + Sync {
 	/// Registers a new test controller from a sidecar (extension host).
 	///
 	/// # Parameters
@@ -52,9 +52,9 @@ pub trait QualityTesting: Environment::RuntimeEnvironment + Send + Sync {
 	async fn RegisterTestController(
 		&self,
 
-		ControllerID:String,
+		ControllerID: String,
 
-		Label:String,
+		Label: String,
 	) -> Result<(), Common::ErrorCommon>;
 
 	/// Runs a set of tests.
@@ -68,9 +68,9 @@ pub trait QualityTesting: Environment::RuntimeEnvironment + Send + Sync {
 	async fn RunTests(
 		&self,
 
-		ControllerID:String,
+		ControllerID: String,
 
-		TestRunRequest:Value,
+		TestRunRequest: Value,
 	) -> Result<(), Common::ErrorCommon>;
 
 	/// Registers a test follow-up provider.
@@ -80,14 +80,14 @@ pub trait QualityTesting: Environment::RuntimeEnvironment + Send + Sync {
 	async fn RegisterTestFollowupProvider(
 		&self,
 
-		ProviderHandle:u32,
+		ProviderHandle: u32,
 
-		SideCarIdentifier:String,
+		SideCarIdentifier: String,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = (ProviderHandle, SideCarIdentifier);
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Testing::RegisterTestFollowupProvider".to_string(),
+			FeatureName: "Testing::RegisterTestFollowupProvider".to_string(),
 		})
 	}
 
@@ -98,14 +98,14 @@ pub trait QualityTesting: Environment::RuntimeEnvironment + Send + Sync {
 	async fn CreateTestRun(
 		&self,
 
-		ControllerID:String,
+		ControllerID: String,
 
-		Request:Value,
+		Request: Value,
 	) -> Result<u32, Common::ErrorCommon> {
 		let _ = (ControllerID, Request);
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Testing::CreateTestRun".to_string(),
+			FeatureName: "Testing::CreateTestRun".to_string(),
 		})
 	}
 
@@ -113,11 +113,11 @@ pub trait QualityTesting: Environment::RuntimeEnvironment + Send + Sync {
 	///
 	/// Defaults to an honest `NotImplemented` refusal when the implementation
 	/// does not wire test runs.
-	async fn EndTestRun(&self, RunID:u32) -> Result<(), Common::ErrorCommon> {
+	async fn EndTestRun(&self, RunID: u32) -> Result<(), Common::ErrorCommon> {
 		let _ = RunID;
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Testing::EndTestRun".to_string(),
+			FeatureName: "Testing::EndTestRun".to_string(),
 		})
 	}
 
@@ -128,14 +128,14 @@ pub trait QualityTesting: Environment::RuntimeEnvironment + Send + Sync {
 	async fn PublishTestResults(
 		&self,
 
-		RunID:u32,
+		RunID: u32,
 
-		Results:Vec<Value>,
+		Results: Vec<Value>,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = (RunID, Results);
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Testing::PublishTestResults".to_string(),
+			FeatureName: "Testing::PublishTestResults".to_string(),
 		})
 	}
 
@@ -146,14 +146,14 @@ pub trait QualityTesting: Environment::RuntimeEnvironment + Send + Sync {
 	async fn UpdateTestItems(
 		&self,
 
-		ControllerID:String,
+		ControllerID: String,
 
-		Items:Vec<Value>,
+		Items: Vec<Value>,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = (ControllerID, Items);
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Testing::UpdateTestItems".to_string(),
+			FeatureName: "Testing::UpdateTestItems".to_string(),
 		})
 	}
 
@@ -163,7 +163,7 @@ pub trait QualityTesting: Environment::RuntimeEnvironment + Send + Sync {
 	/// does not expose test results.
 	async fn GetTestResults(&self) -> Result<Value, Common::ErrorCommon> {
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Testing::GetTestResults".to_string(),
+			FeatureName: "Testing::GetTestResults".to_string(),
 		})
 	}
 
@@ -171,8 +171,9 @@ pub trait QualityTesting: Environment::RuntimeEnvironment + Send + Sync {
 	async fn GetTestItems(
 		&self,
 
-		ControllerID:String,
-	) -> Result<Vec<DTO::Item::TestItem::ItemTestItem>, Common::ErrorCommon> {
+		ControllerID: String,
+	) -> Result<Vec<DTO::Item::TestItem::ItemTestItem>, Common::ErrorCommon>
+	{
 		let _ = ControllerID;
 
 		Ok(Vec::new())
@@ -185,12 +186,12 @@ pub trait QualityTesting: Environment::RuntimeEnvironment + Send + Sync {
 	async fn RefreshTestController(
 		&self,
 
-		ControllerID:String,
+		ControllerID: String,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = ControllerID;
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Testing::RefreshTestController".to_string(),
+			FeatureName: "Testing::RefreshTestController".to_string(),
 		})
 	}
 
@@ -205,12 +206,12 @@ pub trait QualityTesting: Environment::RuntimeEnvironment + Send + Sync {
 	async fn OnDidChangeTestItems(
 		&self,
 
-		ListenerHandle:u32,
+		ListenerHandle: u32,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Testing::OnDidChangeTestItems".to_string(),
+			FeatureName: "Testing::OnDidChangeTestItems".to_string(),
 		})
 	}
 
@@ -218,12 +219,12 @@ pub trait QualityTesting: Environment::RuntimeEnvironment + Send + Sync {
 	async fn OnDidCreateTestRun(
 		&self,
 
-		ListenerHandle:u32,
+		ListenerHandle: u32,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Testing::OnDidCreateTestRun".to_string(),
+			FeatureName: "Testing::OnDidCreateTestRun".to_string(),
 		})
 	}
 
@@ -231,12 +232,12 @@ pub trait QualityTesting: Environment::RuntimeEnvironment + Send + Sync {
 	async fn OnDidEndTestRun(
 		&self,
 
-		ListenerHandle:u32,
+		ListenerHandle: u32,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Testing::OnDidEndTestRun".to_string(),
+			FeatureName: "Testing::OnDidEndTestRun".to_string(),
 		})
 	}
 
@@ -244,18 +245,17 @@ pub trait QualityTesting: Environment::RuntimeEnvironment + Send + Sync {
 	async fn OnDidChangeTestResults(
 		&self,
 
-		ListenerHandle:u32,
+		ListenerHandle: u32,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Testing::OnDidChangeTestResults".to_string(),
+			FeatureName: "Testing::OnDidChangeTestResults".to_string(),
 		})
 	}
 }
 
 use async_trait::async_trait;
-
 use serde_json::Value;
 
 use crate::{Environment, Error::Common};

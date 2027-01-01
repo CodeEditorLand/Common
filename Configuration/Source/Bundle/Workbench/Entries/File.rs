@@ -9,4 +9,4 @@
 //! - Nothing at this level: one constant.
 
 /// The emitted entry file name.
-pub const Const:&str = "workbench.entry.js";
+pub const Const: &str = "workbench.entry.js";

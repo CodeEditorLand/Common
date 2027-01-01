@@ -5,18 +5,16 @@
 /// successful probes; a failure in half-open reopens it.
 #[test]
 fn Fn() {
-
 	let Clock = Arc::new(Manual_Clock::New(0));
 
 	let mut Breaker = Breaker::With_Clock(
 		CircuitBreakerConfigurationRow {
-			FailureThreshold:2,
+			FailureThreshold: 2,
 
-			ResetTimeout:Duration::from_millis(10),
+			ResetTimeout: Duration::from_millis(10),
 
-			SuccessThreshold:2,
+			SuccessThreshold: 2,
 		},
-
 		Clock.clone(),
 	);
 
@@ -49,4 +47,7 @@ use std::{sync::Arc, time::Duration};
 
 use Hosted::Time::Manual_Clock;
 
-use super::super::{super::ContractCircuitBreaker as Breaker, CircuitBreakerConfigurationRow};
+use super::super::{
+	super::ContractCircuitBreaker as Breaker,
+	CircuitBreakerConfigurationRow,
+};

@@ -5,7 +5,6 @@
 /// Reads only the variables `Resolve` inspects instead of snapshotting the
 /// entire process environment on every call.
 pub fn Fn() -> String {
-
 	let mut Env = BBTreeMap::new();
 
 	for Key in ["__INCREMENT__", "Increment", "NODE_ENV"] {

@@ -45,114 +45,72 @@
 // Closed authority family for Notice rows.
 ::Carrier::Define_Closed_Module!(
 	NoticeAuthorityKind,
-
 	StockRenderer,
-
 	Mountain,
-
 	Node,
-
 	External,
-
 	Maintain,
-
 	Rest
 );
 
 // Closed ability family.
 ::Carrier::Define_Closed_Module!(
 	NoticeAbilityKind,
-
 	Read,
-
 	Write,
-
 	Seek,
-
 	Stream,
-
 	Fold,
-
 	Index,
-
 	Validate,
-
 	Project
 );
 
 // Closed view family.
 ::Carrier::Define_Closed_Module!(
 	NoticeViewKind,
-
 	Read,
-
 	Seek,
-
 	Stream,
-
 	Window,
-
 	Ring,
-
 	Slice
 );
 
 // Closed store family.
 ::Carrier::Define_Closed_Module!(
 	NoticeStoreKind,
-
 	Vec,
-
 	Ring,
-
 	Bytes,
-
 	Columnar,
-
 	Redb,
-
 	Mmap,
-
 	Stream,
-
 	Shard
 );
 
 // Closed layout family.
 ::Carrier::Define_Closed_Module!(
 	NoticeLayoutKind,
-
 	Row,
-
 	Columnar,
-
 	Packed,
-
 	Sparse,
-
 	Tiled,
-
 	Tree,
-
 	Graph,
-
 	Index
 );
 
 // Closed wire family.
 ::Carrier::Define_Closed_Module!(
 	NoticeWireKind,
-
 	Identity,
-
 	HostedBoundary,
-
 	CrossLanguage,
-
 	Compressed,
-
 	Wire,
-
 	Disk
 );
 
@@ -169,9 +127,7 @@ pub mod NoticePatternKind {
 // Marker subject for one upstream fact row Container.
 crate::Define_Notice_Kind!(
 	FactSubject,
-
 	"Fact",
-
 	crate::Surface::Descriptor::Struct
 );
 
@@ -184,16 +140,13 @@ pub type Upstream = crate::Surface::Descriptor::Struct;
 /// One platform signature gate row: re-export of the canonical Domain
 /// graph row (one owner per concept).
 pub use crate::Domain::PlatformSignature::Graph::{
-
 	PlatformSignature,
 
 	PlatformSignatureSchema,
 };
-
 /// One update signature policy row: re-export of the canonical Domain
 /// graph row (one owner per concept).
 pub use crate::Domain::UpdateSignature::Graph::{
-
 	UpdateSignature,
 
 	UpdateSignatureSchema,
@@ -224,9 +177,7 @@ pub type NoticeTuple<A, B> = (A, B);
 /// Visitor over Notice rows.
 pub trait NoticeVisitor<
 	Subject: crate::Notice::Kind = crate::Notice::SurfaceKind,
-
 > {
-
 	/// Visit one Notice row.
 	fn Visit(&mut self, Row: &crate::Notice::Row<Subject>);
 }
@@ -234,7 +185,6 @@ pub trait NoticeVisitor<
 /// Gate over Notice rows.
 pub trait NoticeGate<Subject: crate::Notice::Kind = crate::Notice::SurfaceKind>
 {
-
 	/// Check one Notice row.
 	fn Check(&self, Row: &crate::Notice::Row<Subject>) -> Result<(), String>;
 }
@@ -242,9 +192,7 @@ pub trait NoticeGate<Subject: crate::Notice::Kind = crate::Notice::SurfaceKind>
 /// Validator over a Notice row set.
 pub trait NoticeValidator<
 	Subject: crate::Notice::Kind = crate::Notice::SurfaceKind,
-
 > {
-
 	/// Validate every Notice row.
 	fn Validate(
 		&self,
@@ -256,9 +204,7 @@ pub trait NoticeValidator<
 /// Projection over Notice rows.
 pub trait NoticeProjection<
 	Subject: crate::Notice::Kind = crate::Notice::SurfaceKind,
-
 > {
-
 	/// Project every Notice row to typed text.
 	fn Project(&self, Rows: &[crate::Notice::Row<Subject>]) -> String;
 }
@@ -266,7 +212,6 @@ pub trait NoticeProjection<
 /// Typed view of one Composition Notice with its member rows.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct NoticeCompositionView {
-
 	/// Composition Notice.
 	pub Composition: crate::Notice::Composition,
 
@@ -275,200 +220,108 @@ pub struct NoticeCompositionView {
 }
 
 pub use crate::Notice::{
-
 	Atom,
-
 	AuditFacet,
-
 	BufferFacet,
-
 	Carrier,
-
 	Channel,
-
 	ChannelKindValue,
-
 	ChannelNotice,
-
 	ChannelSubject,
-
 	Children,
-
 	CompatibilityFacet,
-
 	CompositionFacet,
-
 	ConflictFacet,
-
 	Container,
-
 	ContainerBody,
-
 	ContainerChangeSet,
-
 	ContainerCount,
-
 	ContainerDelta,
-
 	ContainerDiff,
-
 	ContainerDimension,
-
 	ContainerDistribution,
-
 	ContainerFields,
-
 	ContainerGraph,
-
 	ContainerHistogram,
-
 	ContainerKind,
-
 	ContainerMeasure,
-
 	ContainerQuantity,
-
 	ContainerRange,
-
 	ContainerRate,
-
 	ContainerRatio,
-
 	ContainerRef,
-
 	ContainerSample,
-
 	ContainerScore,
-
 	ContainerSeries,
-
 	ContainerSpan,
-
 	ContainerUnit,
-
 	ContainerWeight,
-
 	ContainerWindow,
-
 	Contains,
-
 	ContainsLink,
-
 	DeliveryFacet,
-
 	DiagnosticsFacet,
-
 	Edge,
-
 	Entity,
-
 	EntityCarrier,
-
 	EntityKind,
-
 	EntitySort,
-
 	EnvironmentFacet,
-
 	ExtensionFacet,
-
 	FacetRow,
-
 	Facets,
-
 	FacetsFacet,
-
 	FeatureFacet,
-
 	IdentityAccessFacet,
-
 	IdentityFacet,
-
 	Item,
-
 	KnowledgeFacet,
-
 	LifecycleFacet,
-
 	Link,
-
 	LinkRow,
-
 	LocalizationFacet,
-
 	Members,
-
 	MetadataFacet,
-
 	Nest,
-
 	NoFacets,
-
 	NoticeChannel,
-
 	ObservationFacet,
-
 	PartOf,
-
 	PartOfLink,
-
 	PerformanceFacet,
-
 	Placeholder,
-
 	PlaceholderFields,
-
 	PlaceholderKind,
-
 	PlaceholderState,
-
 	PresentationFacet,
-
 	ProcessFacet,
-
 	Relation,
-
 	RelationKind,
-
 	RelationRow,
-
 	RelationSubject,
-
 	Row,
-
 	SecurityFacet,
-
 	SessionFacet,
-
 	Sort,
-
 	SortKind,
-
 	TestEvidenceFacet,
-
 	Universe,
-
 	UniverseFields,
-
 	UniverseSubject,
-
 	VersionFacet,
 };
-
 // Canonical channel route/delivery rows are owned by crate::Notice
 // (task-206); re-exported, no local copy.
 pub use crate::Notice::{NoticeChannelDelivery, NoticeChannelRoute};
 
 /// Gate over channel route rows.
 pub trait NoticeChannelGate {
-
 	/// Check one channel route row.
 	fn Check(&self, Row: &NoticeChannelRoute) -> Result<(), String>;
 }
 
 /// Validator over channel route/delivery rows.
 pub trait NoticeChannelValidator {
-
 	/// Validate every channel route and delivery row.
 	fn Validate(
 		&self,
@@ -493,7 +346,6 @@ pub trait NoticeChannelValidator {
 #[inline]
 #[must_use]
 pub fn Rule_Of(Capability: &str, Tier: &str) -> RuleFields {
-
 	RuleFields {
 		Policy: String::from("Policy"),
 
@@ -513,7 +365,6 @@ pub fn Rule_Of(Capability: &str, Tier: &str) -> RuleFields {
 #[inline]
 #[must_use]
 pub fn Guard_Rule_Of(Guard: &str, Capability: &str, Tier: &str) -> RuleFields {
-
 	RuleFields {
 		Policy: Guard.to_string(),
 
@@ -533,7 +384,6 @@ pub fn Guard_Rule_Of(Guard: &str, Capability: &str, Tier: &str) -> RuleFields {
 #[inline]
 #[must_use]
 pub fn Origin_Of(Generator: &str) -> OriginFields {
-
 	OriginFields {
 		Generator: Generator.to_string(),
 
@@ -557,7 +407,6 @@ pub fn Origin_Of_Upstream(
 
 	Digest: &str,
 ) -> OriginFields {
-
 	OriginFields {
 		Generator: Generator.to_string(),
 
@@ -587,39 +436,22 @@ pub fn Wrap<Subject>(
 where
 	Subject: ContainerRow<
 			Status = NoticeStatus::Enum,
-
 			Authority = String,
-
 			Rule = RuleFields,
-
 			Origin = OriginFields,
-
 			Measure = ContainerMeasure,
-
 			Context = ContextFields,
-
 		>,
-
 	Subject::Body: Clone,
-
 	Subject::Link: Default,
-
 	Subject::Ability: Default,
-
 	Subject::View: Default,
-
 	Subject::Store: Default,
-
 	Subject::Layout: Default,
-
 	Subject::Wire: Default,
-
 	Subject::Shape: Default,
-
 	Subject::Channel: Default,
-
 	Subject::Facets: Default, {
-
 	let mut Row = Subject::Row_Of(ID, Body);
 
 	Row.Status = NoticeStatus::Enum::Described;
@@ -639,7 +471,6 @@ where
 
 		Coverage: ContainerRatio::Coverage(
 			ContainerCount::New(1),
-
 			ContainerCount::New(1),
 		),
 
@@ -676,46 +507,28 @@ pub fn Wrap_Default<Subject>(
 where
 	Subject: ContainerRow<
 			Status = NoticeStatus::Enum,
-
 			Authority = String,
-
 			Rule = RuleFields,
-
 			Origin = OriginFields,
-
 			Measure = ContainerMeasure,
-
 			Context = ContextFields,
-
 		>,
-
 	Subject::Body: Clone,
-
 	Subject::Link: Default,
-
 	Subject::Ability: Default,
-
 	Subject::View: Default,
-
 	Subject::Store: Default,
-
 	Subject::Layout: Default,
-
 	Subject::Wire: Default,
-
 	Subject::Shape: Default,
-
 	Subject::Channel: Default,
-
 	Subject::Facets: Default, {
-
 	Wrap(ID, Body, RuleFields::default(), OriginFields::default())
 }
 
 /// Compile-time slot preset: zero-sized type carrying static Rule/Origin
 /// labels.
 pub trait SlotPreset {
-
 	/// Capability label of the preset.
 	const CAPABILITY: &'static str;
 
@@ -751,39 +564,22 @@ pub fn Wrap_Preset<Subject, Preset: SlotPreset>(
 where
 	Subject: ContainerRow<
 			Status = NoticeStatus::Enum,
-
 			Authority = String,
-
 			Rule = RuleFields,
-
 			Origin = OriginFields,
-
 			Measure = ContainerMeasure,
-
 			Context = ContextFields,
-
 		>,
-
 	Subject::Body: Clone,
-
 	Subject::Link: Default,
-
 	Subject::Ability: Default,
-
 	Subject::View: Default,
-
 	Subject::Store: Default,
-
 	Subject::Layout: Default,
-
 	Subject::Wire: Default,
-
 	Subject::Shape: Default,
-
 	Subject::Channel: Default,
-
 	Subject::Facets: Default, {
-
 	Wrap(ID, Body, Preset::Rule(), Preset::Origin())
 }
 
@@ -801,47 +597,26 @@ pub fn Wrap_Preset_Call<Subject, Preset, Item, ID, Body>(
 where
 	Subject: ContainerRow<
 			Status = NoticeStatus::Enum,
-
 			Authority = String,
-
 			Rule = RuleFields,
-
 			Origin = OriginFields,
-
 			Measure = ContainerMeasure,
-
 			Context = ContextFields,
-
 		>,
-
 	Preset: SlotPreset,
-
 	Subject::Body: Clone,
-
 	Subject::Link: Default,
-
 	Subject::Ability: Default,
-
 	Subject::View: Default,
-
 	Subject::Store: Default,
-
 	Subject::Layout: Default,
-
 	Subject::Wire: Default,
-
 	Subject::Shape: Default,
-
 	Subject::Channel: Default,
-
 	Subject::Facets: Default,
-
 	Item: Clone,
-
 	ID: FnOnce(Item) -> String,
-
 	Body: FnOnce(Item) -> Subject::Body, {
-
 	Wrap_Preset::<Subject, Preset>(ID(Row.clone()), Body(Row.clone()))
 }
 
@@ -859,45 +634,25 @@ pub fn Wrap_Preset_Call_NonCopy<Subject, Preset, Item, ID, Body>(
 where
 	Subject: ContainerRow<
 			Status = NoticeStatus::Enum,
-
 			Authority = String,
-
 			Rule = RuleFields,
-
 			Origin = OriginFields,
-
 			Measure = ContainerMeasure,
-
 			Context = ContextFields,
-
 		>,
-
 	Preset: SlotPreset,
-
 	Subject::Body: Clone,
-
 	Subject::Link: Default,
-
 	Subject::Ability: Default,
-
 	Subject::View: Default,
-
 	Subject::Store: Default,
-
 	Subject::Layout: Default,
-
 	Subject::Wire: Default,
-
 	Subject::Shape: Default,
-
 	Subject::Channel: Default,
-
 	Subject::Facets: Default,
-
 	ID: FnOnce(&Item) -> String,
-
 	Body: FnOnce(Item) -> Subject::Body, {
-
 	Wrap_Preset::<Subject, Preset>(ID(&Row), Body(Row))
 }
 
@@ -919,56 +674,31 @@ pub fn Wrap_Call<Subject, Item, ID, Body, Rule, Origin>(
 where
 	Subject: ContainerRow<
 			Status = NoticeStatus::Enum,
-
 			Authority = String,
-
 			Rule = RuleFields,
-
 			Origin = OriginFields,
-
 			Measure = ContainerMeasure,
-
 			Context = ContextFields,
-
 		>,
-
 	Subject::Body: Clone,
-
 	Subject::Link: Default,
-
 	Subject::Ability: Default,
-
 	Subject::View: Default,
-
 	Subject::Store: Default,
-
 	Subject::Layout: Default,
-
 	Subject::Wire: Default,
-
 	Subject::Shape: Default,
-
 	Subject::Channel: Default,
-
 	Subject::Facets: Default,
-
 	Item: Clone,
-
 	ID: FnOnce(Item) -> String,
-
 	Body: FnOnce(Item) -> Subject::Body,
-
 	Rule: FnOnce(Item) -> RuleFields,
-
 	Origin: FnOnce(Item) -> OriginFields, {
-
 	Wrap::<Subject>(
 		ID(Row.clone()),
-
 		Body(Row.clone()),
-
 		Rule(Row.clone()),
-
 		Origin(Row.clone()),
 	)
 }
@@ -985,7 +715,6 @@ mod Test {
 		Wrap_Default,
 		Wrap_Preset,
 	};
-
 	use crate::Notice::{Container, Kind, NoticeStatus, RuleFields};
 
 	#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
@@ -1039,11 +768,8 @@ mod Test {
 	fn Wrap_Projects_Typed_Slots_And_Validates() {
 		let Wrapped = Wrap::<SampleKind>(
 			String::from("Sample/one"),
-
 			String::from("body"),
-
 			Rule_Of("Sample", "All"),
-
 			Origin_Of("Rest.Test"),
 		);
 
@@ -1065,7 +791,6 @@ mod Test {
 
 		let Default_Wrapped = Wrap_Default::<SampleKind>(
 			String::from("Sample/two"),
-
 			String::from("body"),
 		);
 
@@ -1105,7 +830,6 @@ mod Test {
 	fn Wrap_Preset_Projects_Static_Slot_Labels() {
 		let Wrapped = Wrap_Preset::<SampleKind, SamplePreset>(
 			String::from("Sample/preset"),
-
 			String::from("body"),
 		);
 
@@ -1124,11 +848,8 @@ mod Test {
 	fn NegativeControl_Invalid_Body_Is_Refused() {
 		let Wrapped = Wrap::<SampleKind>(
 			String::from("Sample/bad"),
-
 			String::new(),
-
 			Rule_Of("Sample", "All"),
-
 			Origin_Of("Rest.Test"),
 		);
 

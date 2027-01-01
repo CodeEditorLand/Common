@@ -5,7 +5,6 @@
 /// Reads only the variables `Track` and its `Resolve` fallback inspect instead
 /// of snapshotting the entire process environment on every call.
 pub fn Fn() -> bool {
-
 	let mut Env = BBTreeMap::new();
 
 	for Key in

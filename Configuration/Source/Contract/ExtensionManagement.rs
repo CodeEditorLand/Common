@@ -2,9 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - `Trait: Environment::RuntimeEnvironment + Send + Sync` declares `GetExtensions(&self)
-//!   -> Result<Vec<Value>, Common::Enum>` and `GetExtension(&self, ExtensionID:
-//!   String) -> Result<Option<Value>, Common::Enum>`.
+//! - `Trait: Environment::RuntimeEnvironment + Send + Sync` declares
+//!   `GetExtensions(&self) -> Result<Vec<Value>, Common::Enum>` and
+//!   `GetExtension(&self, ExtensionID: String) -> Result<Option<Value>,
+//!   Common::Enum>`.
 //! - `MUST` identify an extension by the shipped `ExtensionID` string
 //!   (mechanism: `GetExtension` takes `ExtensionID: String`).
 //! - `MUST NOT` expose a concrete store: the contract returns parsed JSON
@@ -24,8 +25,8 @@
 /// An abstract service contract for an environment component that can discover,
 /// parse, and provide information about installed extensions.
 #[async_trait]
-pub trait ContractExtensionManagement: Environment::RuntimeEnvironment + Send + Sync {
-
+pub trait ContractExtensionManagement:
+	Environment::RuntimeEnvironment + Send + Sync {
 	/// Retrieves the metadata for all successfully scanned extensions.
 	///
 	/// # Returns
@@ -55,7 +56,7 @@ pub trait ContractExtensionManagement: Environment::RuntimeEnvironment + Send + 
 	async fn GetExtension(
 		&self,
 
-		ExtensionID:String,
+		ExtensionID: String,
 	) -> Result<Option<Value>, Common::ErrorCommon>;
 
 	/// Returns every extension, optionally including disabled ones.
@@ -65,7 +66,7 @@ pub trait ContractExtensionManagement: Environment::RuntimeEnvironment + Send + 
 	async fn GetAllExtensions(
 		&self,
 
-		IncludeDisabled:bool,
+		IncludeDisabled: bool,
 	) -> Result<Vec<Value>, Common::ErrorCommon> {
 		let _ = IncludeDisabled;
 
@@ -77,7 +78,7 @@ pub trait ContractExtensionManagement: Environment::RuntimeEnvironment + Send + 
 	async fn GetExtensionManifest(
 		&self,
 
-		ExtensionID:String,
+		ExtensionID: String,
 	) -> Result<Option<Value>, Common::ErrorCommon> {
 		let _ = ExtensionID;
 
@@ -91,12 +92,12 @@ pub trait ContractExtensionManagement: Environment::RuntimeEnvironment + Send + 
 	async fn ActivateExtension(
 		&self,
 
-		ExtensionID:String,
+		ExtensionID: String,
 	) -> Result<Value, Common::ErrorCommon> {
 		let _ = ExtensionID;
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"ExtensionManagement::ActivateExtension".to_string(),
+			FeatureName: "ExtensionManagement::ActivateExtension".to_string(),
 		})
 	}
 
@@ -107,12 +108,12 @@ pub trait ContractExtensionManagement: Environment::RuntimeEnvironment + Send + 
 	async fn DeactivateExtension(
 		&self,
 
-		ExtensionID:String,
+		ExtensionID: String,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = ExtensionID;
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"ExtensionManagement::DeactivateExtension".to_string(),
+			FeatureName: "ExtensionManagement::DeactivateExtension".to_string(),
 		})
 	}
 
@@ -123,14 +124,14 @@ pub trait ContractExtensionManagement: Environment::RuntimeEnvironment + Send + 
 	async fn InstallExtension(
 		&self,
 
-		ExtensionID:String,
+		ExtensionID: String,
 
-		Version:Option<String>,
+		Version: Option<String>,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = (ExtensionID, Version);
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"ExtensionManagement::InstallExtension".to_string(),
+			FeatureName: "ExtensionManagement::InstallExtension".to_string(),
 		})
 	}
 
@@ -141,12 +142,12 @@ pub trait ContractExtensionManagement: Environment::RuntimeEnvironment + Send + 
 	async fn UninstallExtension(
 		&self,
 
-		ExtensionID:String,
+		ExtensionID: String,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = ExtensionID;
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"ExtensionManagement::UninstallExtension".to_string(),
+			FeatureName: "ExtensionManagement::UninstallExtension".to_string(),
 		})
 	}
 
@@ -157,20 +158,19 @@ pub trait ContractExtensionManagement: Environment::RuntimeEnvironment + Send + 
 	async fn SetExtensionEnabled(
 		&self,
 
-		ExtensionID:String,
+		ExtensionID: String,
 
-		Enabled:bool,
+		Enabled: bool,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = (ExtensionID, Enabled);
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"ExtensionManagement::SetExtensionEnabled".to_string(),
+			FeatureName: "ExtensionManagement::SetExtensionEnabled".to_string(),
 		})
 	}
 }
 
 use async_trait::async_trait;
-
 use serde_json::Value;
 
 use crate::{Environment, Error::Common};

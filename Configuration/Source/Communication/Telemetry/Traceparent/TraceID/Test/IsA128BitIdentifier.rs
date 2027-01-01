@@ -3,6 +3,5 @@
 /// The value is 32 characters long.
 #[test]
 fn Fn() {
-
 	assert_eq!(super::super::Fn().len(), 32);
 }

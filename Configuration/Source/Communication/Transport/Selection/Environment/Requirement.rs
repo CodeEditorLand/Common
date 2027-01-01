@@ -2,8 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `EnvironmentRequirement` carries `StreamingRequired`, `CrossProcess`, `CrossNetwork`,
-//!   `Performance`, `Reliability` and optional `MaximumLatencyMilliseconds`.
+//! - `EnvironmentRequirement` carries `StreamingRequired`, `CrossProcess`,
+//!   `CrossNetwork`, `Performance`, `Reliability` and optional
+//!   `MaximumLatencyMilliseconds`.
 //! - `Default` sets the flags to `false`, both levels to `Medium` and the
 //!   latency limit to `None`.
 //!
@@ -15,24 +16,23 @@
 /// Requirements a transport selection must satisfy.
 #[derive(Debug, Clone)]
 pub struct EnvironmentRequirement {
-
 	/// Whether bidirectional streaming is required
-	pub StreamingRequired:bool,
+	pub StreamingRequired: bool,
 
 	/// Whether cross-process communication is needed
-	pub CrossProcess:bool,
+	pub CrossProcess: bool,
 
 	/// Whether cross-network communication is needed
-	pub CrossNetwork:bool,
+	pub CrossNetwork: bool,
 
 	/// Performance requirement level
-	pub Performance:PerformanceLevel::EnvironmentPerformanceLevel,
+	pub Performance: PerformanceLevel::EnvironmentPerformanceLevel,
 
 	/// Reliability requirement level
-	pub Reliability:ReliabilityLevel::EnvironmentReliabilityLevel,
+	pub Reliability: ReliabilityLevel::EnvironmentReliabilityLevel,
 
 	/// Maximum acceptable latency in milliseconds (optional)
-	pub MaximumLatencyMilliseconds:Option<u64>,
+	pub MaximumLatencyMilliseconds: Option<u64>,
 }
 
 mod ImplDefault;

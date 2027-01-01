@@ -4,14 +4,14 @@
 //!
 //! - `Vendor`: the vendor identifier the first-party Land provider registers
 //!   under (`land`).
-//! - `ModelEndpoint`: one resolved model endpoint the out-of-box provider
-//!   talks to: the normalized HTTP(S) base URL, the model identifier, the
-//!   optional bearer credential, the model family/version metadata and the
-//!   input/output token bounds.
-//! - `Resolve(...) -> Result<ModelEndpoint, String>`: trims the values,
-//!   strips trailing slashes from the base URL, and refuses an empty or
-//!   non-HTTP(S) base URL, an empty model identifier, an empty API key and a
-//!   zero token bound.
+//! - `ModelEndpoint`: one resolved model endpoint the out-of-box provider talks
+//!   to: the normalized HTTP(S) base URL, the model identifier, the optional
+//!   bearer credential, the model family/version metadata and the input/output
+//!   token bounds.
+//! - `Resolve(...) -> Result<ModelEndpoint, String>`: trims the values, strips
+//!   trailing slashes from the base URL, and refuses an empty or non-HTTP(S)
+//!   base URL, an empty model identifier, an empty API key and a zero token
+//!   bound.
 //! - `CompletionsURL(&self) -> String`: `{BaseURL}/chat/completions`, the one
 //!   OpenAI-compatible chat-completions path.
 //! - `Information(&self) -> Value`: the model picker row the stock workbench
@@ -20,8 +20,8 @@
 //!   `maxOutputTokens`, and the typed `capabilities` row
 //!   `LanguageModelChatCapabilities`: `imageInput` false, `toolCalling` false
 //!   - the shipped contract is text-only one-shot completion).
-//! - `Capabilities(&self) -> Value`: the typed stock capabilities row; edits
-//!   to it reflect the endpoint's actual contract, never an optimistic claim.
+//! - `Capabilities(&self) -> Value`: the typed stock capabilities row; edits to
+//!   it reflect the endpoint's actual contract, never an optimistic claim.
 //!
 //! ## Limits
 //!
@@ -32,73 +32,72 @@
 //!   transport.
 //! - `APIKey` is never serialized, logged or echoed back.
 //! - No pricing or `configurationSchema` row: the shared outbound endpoint
-//!   contract has no billing metadata and no per-provider configuration
-//!   schema; the provider contract leaves the optional fields absent.
+//!   contract has no billing metadata and no per-provider configuration schema;
+//!   the provider contract leaves the optional fields absent.
 //!
 //! Because: one typed endpoint shape is shared by the Mountain host handler
 //! and the TS provider contract; nothing can address an endpoint without a
 //! validated value.
 
 /// Vendor identifier the first-party Land provider registers under.
-pub const Vendor:&str = "land";
+pub const Vendor: &str = "land";
 
 /// The model family used when the host names none.
-pub const DefaultFamily:&str = "openai-compatible";
+pub const DefaultFamily: &str = "openai-compatible";
 
 /// The model version used when the host names none.
-pub const DefaultVersion:&str = "1";
+pub const DefaultVersion: &str = "1";
 
 /// The maximum input token bound used when the host names none.
-pub const DefaultMaxInputTokens:u32 = 128_000;
+pub const DefaultMaxInputTokens: u32 = 128_000;
 
 /// The maximum output token bound used when the host names none.
-pub const DefaultMaxOutputTokens:u32 = 8_192;
+pub const DefaultMaxOutputTokens: u32 = 8_192;
 
 /// A resolved OpenAI-compatible model endpoint.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct ModelEndpoint {
-
 	/// Normalized base URL without a trailing slash (for example `https://host/v1`).
-	pub BaseURL:String,
+	pub BaseURL: String,
 
-	/// Model identifier sent in the request body and shown in the model picker.
-	pub Model:String,
+	/// Model identifier sent in the request body and shown in the model
+	/// picker.
+	pub Model: String,
 
 	/// Optional bearer credential; never serialized, logged or echoed back.
-	pub APIKey:Option<String>,
+	pub APIKey: Option<String>,
 
 	/// Model family shown to the workbench model picker.
-	pub Family:String,
+	pub Family: String,
 
 	/// Model version string shown to the workbench model picker.
-	pub Version:String,
+	pub Version: String,
 
 	/// Maximum number of input tokens the model accepts.
-	pub MaxInputTokens:u32,
+	pub MaxInputTokens: u32,
 
 	/// Maximum number of output tokens the model produces.
-	pub MaxOutputTokens:u32,
+	pub MaxOutputTokens: u32,
 }
 
 impl ModelEndpoint {
-
 	/// Normalizes and validates the endpoint values; refuses an empty or
 	/// non-HTTP(S) base URL, an empty model identifier, an empty API key and a
 	/// zero token bound.
 	pub fn Resolve(
-		BaseURL:&str,
+		BaseURL: &str,
 
-		Model:&str,
+		Model: &str,
 
-		APIKey:Option<&str>,
+		APIKey: Option<&str>,
 
-		Family:Option<&str>,
+		Family: Option<&str>,
 
-		Version:Option<&str>,
+		Version: Option<&str>,
 
-		MaxInputTokens:u32,
+		MaxInputTokens: u32,
 
-		MaxOutputTokens:u32,
+		MaxOutputTokens: u32,
 	) -> Result<ModelEndpoint, String> {
 		let BaseURL = BaseURL.trim().trim_end_matches('/').to_string();
 
@@ -106,7 +105,8 @@ impl ModelEndpoint {
 			return Err(String::from("model endpoint base URL is empty"));
 		}
 
-		if !(BaseURL.starts_with("http://") || BaseURL.starts_with("https://")) {
+		if !(BaseURL.starts_with("http://") || BaseURL.starts_with("https://"))
+		{
 			return Err(format!(
 				"model endpoint base URL '{BaseURL}' is not http(s)"
 			));
@@ -115,7 +115,9 @@ impl ModelEndpoint {
 		let Model = Model.trim().to_string();
 
 		if Model.is_empty() {
-			return Err(String::from("model endpoint model identifier is empty"));
+			return Err(String::from(
+				"model endpoint model identifier is empty",
+			));
 		}
 
 		if MaxInputTokens == 0 || MaxOutputTokens == 0 {
@@ -171,8 +173,8 @@ impl ModelEndpoint {
 		})
 	}
 
-	/// The model picker row the provider's `provideLanguageModelChatInformation`
-	/// callback returns.
+	/// The model picker row the provider's
+	/// `provideLanguageModelChatInformation` callback returns.
 	pub fn Information(&self) -> Value {
 		json!({
 			"capabilities": self.Capabilities(),

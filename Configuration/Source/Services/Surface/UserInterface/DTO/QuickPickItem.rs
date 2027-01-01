@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `DTOQuickPickItem` holds one item: `Label` (always serialized), plus the optional
-//!   `Description`, `Detail`, `Picked`, `AlwaysShow`, `Kind`, `IconPath`,
-//!   `Buttons`, `Tooltip`, `ResourceURI` and `Handle`.
+//! - `DTOQuickPickItem` holds one item: `Label` (always serialized), plus the
+//!   optional `Description`, `Detail`, `Picked`, `AlwaysShow`, `Kind`,
+//!   `IconPath`, `Buttons`, `Tooltip`, `ResourceURI` and `Handle`.
 //! - `MUST` serialize the fields `camelCase` and omit every `Option` field that
 //!   is `None` (mechanism: `#[serde(rename_all = "camelCase")]` and
 //!   `#[serde(skip_serializing_if = "Option::is_none")]`).
@@ -37,27 +37,26 @@
 #[derive(Serialize, Deserialize, Debug, Clone, Default)]
 #[serde(rename_all = "camelCase")]
 pub struct DTOQuickPickItem {
-
 	/// The primary text label for the item.
-	pub Label:String,
+	pub Label: String,
 
 	/// An optional description shown in a separate column to the right of the
 	/// label.
 	#[serde(skip_serializing_if = "Option::is_none")]
-	pub Description:Option<String>,
+	pub Description: Option<String>,
 
 	/// An optional detail text shown underneath the label.
 	#[serde(skip_serializing_if = "Option::is_none")]
-	pub Detail:Option<String>,
+	pub Detail: Option<String>,
 
 	/// If `true`, this item will be initially selected.
 	#[serde(skip_serializing_if = "Option::is_none")]
-	pub Picked:Option<bool>,
+	pub Picked: Option<bool>,
 
 	/// If `true`, this item will always be shown at the top of the list, even
 	/// when filtering.
 	#[serde(skip_serializing_if = "Option::is_none")]
-	pub AlwaysShow:Option<bool>,
+	pub AlwaysShow: Option<bool>,
 
 	/// The item kind: `"item"` for a regular entry or `"separator"` for a
 	/// section header (VS Code `QuickPickItemKind`). Serialized as `type`, the
@@ -67,21 +66,21 @@ pub struct DTOQuickPickItem {
 		alias = "kind",
 		skip_serializing_if = "Option::is_none"
 	)]
-	pub Kind:Option<String>,
+	pub Kind: Option<String>,
 
 	/// Optional icon: a ThemeIcon (`{ "id": "..." }`) or a URI component /
 	/// `{ "dark", "light" }` pair, passed through as-is.
 	#[serde(skip_serializing_if = "Option::is_none")]
-	pub IconPath:Option<Value>,
+	pub IconPath: Option<Value>,
 
 	/// Optional inline action buttons (button DTOs with `handle`,
 	/// `iconPath`/`iconPathDto`, `tooltip`, `location`, `toggle`, ...).
 	#[serde(skip_serializing_if = "Option::is_none")]
-	pub Buttons:Option<Vec<Value>>,
+	pub Buttons: Option<Vec<Value>>,
 
 	/// Optional tooltip: a plain string or a MarkdownString-shaped object.
 	#[serde(skip_serializing_if = "Option::is_none")]
-	pub Tooltip:Option<Value>,
+	pub Tooltip: Option<Value>,
 
 	/// Optional resource URI the item represents (serialized URI components
 	/// or a URI string).
@@ -90,11 +89,11 @@ pub struct DTOQuickPickItem {
 		alias = "resourceURI",
 		skip_serializing_if = "Option::is_none"
 	)]
-	pub ResourceURI:Option<Value>,
+	pub ResourceURI: Option<Value>,
 
 	/// Optional host-assigned numeric item handle.
 	#[serde(skip_serializing_if = "Option::is_none")]
-	pub Handle:Option<u32>,
+	pub Handle: Option<u32>,
 }
 
 use serde::{Deserialize, Serialize};

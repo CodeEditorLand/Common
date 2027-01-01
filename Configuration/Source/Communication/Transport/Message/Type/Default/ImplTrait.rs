@@ -1,7 +1,6 @@
 //! # Transport::Type::Default::DetectorTrait: Struct implementation
 
 impl Detector::TypeDetector for TypeDefault {
-
 	fn DetectBestTransport(&self) -> TransportMessageEnum {
 		#[cfg(target_arch = "wasm32")]
 		{
@@ -14,7 +13,10 @@ impl Detector::TypeDetector for TypeDefault {
 		}
 	}
 
-	fn IsTransportAvailable(&self, TransportKind:TransportMessageEnum) -> bool {
+	fn IsTransportAvailable(
+		&self,
+		TransportKind: TransportMessageEnum,
+	) -> bool {
 		match TransportKind {
 			TransportMessageEnum::gRPC => true,
 
@@ -65,6 +67,9 @@ impl Detector::TypeDetector for TypeDefault {
 	}
 }
 
-use crate::Transport::Type::{Detector, Detector::TypeDetector as _, TransportMessageEnum};
-
+use crate::Transport::Type::{
+	Detector,
+	Detector::TypeDetector as _,
+	TransportMessageEnum,
+};
 use super::TypeDefault;

@@ -17,35 +17,35 @@
 /// One typed identifier row of the derived vocabulary table.
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct Entry {
-
 	/// The store-backed vocabulary that owns the identifier.
-	pub Vocabulary:Vocabulary,
+	pub Vocabulary: Vocabulary,
 
 	/// The deterministic member name (the former generated enum variant).
-	pub Member:String,
+	pub Member: String,
 
 	/// The exact identifier string.
-	pub Identifier:String,
+	pub Identifier: String,
 
 	/// The zero-based position in the vocabulary's sorted exact-string order.
-	pub Ordinal:usize,
+	pub Ordinal: usize,
 }
 
 impl Entry {
-
 	/// The stable redb row key `<Vocabulary>/<ExactIdentifier>`.
 	pub fn Key(&self) -> String {
 		format!("{}/{}", self.Vocabulary.Name(), self.Identifier)
 	}
 
 	/// Project one typed derived row into an identifier entry.
-	pub fn From_Row(Row:&Store::Derived::Row::DerivedRowType) -> Result<Entry, String> {
-		if Row.Kind != Store::Derived::Kind::DerivedKindEnum::IdentifierVocabulary {
+	pub fn From_Row(
+		Row: &Store::Derived::Row::DerivedRowType,
+	) -> Result<Entry, String> {
+		if Row.Kind
+			!= Store::Derived::Kind::DerivedKindEnum::IdentifierVocabulary
+		{
 			return Err(format!(
 				"identifier vocabulary row `{}` has kind `{}`, not `IdentifierVocabulary`",
-
 				Row.Key,
-
 				Row.Kind.Name()
 			));
 		}
@@ -66,7 +66,6 @@ impl Entry {
 		if Identifier.is_empty() {
 			return Err(format!(
 				"identifier vocabulary row `{}` has an empty Identifier",
-
 				Row.Key
 			));
 		}
@@ -76,7 +75,6 @@ impl Entry {
 		if Member.is_empty() {
 			return Err(format!(
 				"identifier vocabulary row `{}` has an empty Member",
-
 				Row.Key
 			));
 		}
@@ -85,17 +83,17 @@ impl Entry {
 			Vocabulary,
 			Member,
 			Identifier,
-			Ordinal:Unsigned(Row, "Ordinal")?,
+			Ordinal: Unsigned(Row, "Ordinal")?,
 		})
 	}
 
 	/// Project every typed derived row into an identifier entry.
 	pub fn From_Rows(
-		Rows:&[Store::Derived::Row::DerivedRowType],
+		Rows: &[Store::Derived::Row::DerivedRowType],
 	) -> Result<Vec<Entry>, String> {
-		let mut Out:Vec<Entry> = Vec::with_capacity(Rows.len());
+		let mut Out: Vec<Entry> = Vec::with_capacity(Rows.len());
 
-		let mut Seen:BBTreeSet<(Vocabulary, String)> = BBTreeSet::new();
+		let mut Seen: BBTreeSet<(Vocabulary, String)> = BBTreeSet::new();
 
 		for Row in Rows {
 			let Each = Self::From_Row(Row)?;
@@ -103,7 +101,6 @@ impl Entry {
 			if !Seen.insert((Each.Vocabulary, Each.Identifier.clone())) {
 				return Err(format!(
 					"identifier vocabulary repeats `{}`",
-
 					Each.Key()
 				));
 			}
@@ -115,17 +112,20 @@ impl Entry {
 	}
 }
 
-fn Text(Row:&Store::Derived::Row::DerivedRowType, Name:&str) -> Result<String, String> {
-
+fn Text(
+	Row: &Store::Derived::Row::DerivedRowType,
+	Name: &str,
+) -> Result<String, String> {
 	for Column in &Row.Values {
 		if Column.Name == Name {
 			return match &Column.Value {
-				Store::Derived::Value::DerivedValueEnum::Text(Value) => Ok(Value.clone()),
+				Store::Derived::Value::DerivedValueEnum::Text(Value) => {
+					Ok(Value.clone())
+				},
 
 				_ => {
 					return Err(format!(
 						"identifier vocabulary row `{}` column `{Name}` must be text",
-
 						Row.Key
 					));
 				},
@@ -135,17 +135,15 @@ fn Text(Row:&Store::Derived::Row::DerivedRowType, Name:&str) -> Result<String, S
 
 	Err(format!(
 		"identifier vocabulary row `{}` lacks column `{Name}`",
-
 		Row.Key
 	))
 }
 
 fn Unsigned(
-	Row:&Store::Derived::Row::DerivedRowType,
+	Row: &Store::Derived::Row::DerivedRowType,
 
-	Name:&str,
+	Name: &str,
 ) -> Result<usize, String> {
-
 	for Column in &Row.Values {
 		if Column.Name == Name {
 			return match &Column.Value {
@@ -153,7 +151,6 @@ fn Unsigned(
 					usize::try_from(*Value).map_err(|_| {
 						format!(
 							"identifier vocabulary row `{}` column `{Name}` exceeds usize",
-
 							Row.Key
 						)
 					})
@@ -162,7 +159,6 @@ fn Unsigned(
 				_ => {
 					return Err(format!(
 						"identifier vocabulary row `{}` column `{Name}` must be unsigned",
-
 						Row.Key
 					));
 				},
@@ -172,7 +168,6 @@ fn Unsigned(
 
 	Err(format!(
 		"identifier vocabulary row `{}` lacks column `{Name}`",
-
 		Row.Key
 	))
 }

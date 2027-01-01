@@ -18,16 +18,15 @@
 /// Error information within a response.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct ResponseErrorRow {
-
 	/// Error code indicating the failure type.
-	pub Code:Code::StrategyCodeEnum,
+	pub Code: Code::StrategyCodeEnum,
 
 	/// Human-readable error message.
-	pub Message:String,
+	pub Message: String,
 
 	/// Optional additional details as key-value pairs.
 	#[serde(skip_serializing_if = "BBTreeMap::is_empty")]
-	pub Details:BBTreeMap<String, String>,
+	pub Details: BBTreeMap<String, String>,
 }
 
 mod ImplDisplay;
@@ -39,7 +38,6 @@ mod New;
 mod WithDetail;
 
 use bbtree::unsync::BBTreeMap;
-
 use serde::{Deserialize, Serialize};
 
 use crate::Transport::Strategy::Code;

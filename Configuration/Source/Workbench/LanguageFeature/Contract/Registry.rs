@@ -2,8 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Trait: Environment::RuntimeEnvironment + Send + Sync`: the single capability for
-//!   registering, unregistering and invoking every language-feature provider.
+//! - `Trait: Environment::RuntimeEnvironment + Send + Sync`: the single
+//!   capability for registering, unregistering and invoking every
+//!   language-feature provider.
 //! - `ProvideDocumentColors`, `ProvideTypeDefinition`, `ProvideImplementation`,
 //!   `ProvideDeclaration`, `ProvideDocumentRangeSemanticTokens`,
 //!   `ProvideEvaluatableExpression`, `ProvideInlineValues`,
@@ -50,8 +51,8 @@
 /// By consolidating all features into a single registry, we avoid the need for
 /// dozens of separate provider traits, simplifying the overall architecture.
 #[async_trait]
-pub trait ContractRegistryTrait: Environment::RuntimeEnvironment + Send + Sync {
-
+pub trait ContractRegistryTrait:
+	Environment::RuntimeEnvironment + Send + Sync {
 	// --- Provider Management ---
 
 	/// Registers a new language feature provider.
@@ -70,22 +71,25 @@ pub trait ContractRegistryTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn RegisterProvider(
 		&self,
 
-		SideCarIdentifier:String,
+		SideCarIdentifier: String,
 
-		ProviderTypeValue:ProviderType::DTOProviderType,
+		ProviderTypeValue: ProviderType::DTOProviderType,
 
-		SelectorDTO:Value,
+		SelectorDTO: Value,
 
-		ExtensionIdentifierDTO:Value,
+		ExtensionIdentifierDTO: Value,
 
-		OptionsDTO:Option<Value /* ProviderOptionsDTO */>,
+		OptionsDTO: Option<Value /* ProviderOptionsDTO */>,
 	) -> Result<u32, Common::ErrorCommon>;
 
 	/// Unregisters a previously registered provider.
 	///
 	/// # Parameters
 	/// * `Handle`: The unique handle of the provider registration to remove.
-	async fn UnregisterProvider(&self, Handle:u32) -> Result<(), Common::ErrorCommon>;
+	async fn UnregisterProvider(
+		&self,
+		Handle: u32,
+	) -> Result<(), Common::ErrorCommon>;
 
 	// --- Language registry ---
 
@@ -104,12 +108,12 @@ pub trait ContractRegistryTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn GetEncodedLanguageID(
 		&self,
 
-		LanguageID:String,
+		LanguageID: String,
 	) -> Result<u32, Common::ErrorCommon> {
 		let _ = LanguageID;
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"LanguageFeature::GetEncodedLanguageID".to_string(),
+			FeatureName: "LanguageFeature::GetEncodedLanguageID".to_string(),
 		})
 	}
 
@@ -120,14 +124,14 @@ pub trait ContractRegistryTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn SetTextDocumentLanguage(
 		&self,
 
-		DocumentURI:Url,
+		DocumentURI: Url,
 
-		LanguageID:String,
+		LanguageID: String,
 	) -> Result<Value, Common::ErrorCommon> {
 		let _ = (DocumentURI, LanguageID);
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"LanguageFeature::SetTextDocumentLanguage".to_string(),
+			FeatureName: "LanguageFeature::SetTextDocumentLanguage".to_string(),
 		})
 	}
 
@@ -138,14 +142,15 @@ pub trait ContractRegistryTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn SetLanguageConfiguration(
 		&self,
 
-		LanguageID:String,
+		LanguageID: String,
 
-		Configuration:Value,
+		Configuration: Value,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = (LanguageID, Configuration);
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"LanguageFeature::SetLanguageConfiguration".to_string(),
+			FeatureName: "LanguageFeature::SetLanguageConfiguration"
+				.to_string(),
 		})
 	}
 
@@ -155,42 +160,42 @@ pub trait ContractRegistryTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn ProvideCodeActions(
 		&self,
 
-		DocumentURI:Url,
+		DocumentURI: Url,
 
 		// Range DTO
-		RangeOrSelectionDTO:Value,
+		RangeOrSelectionDTO: Value,
 
 		// CodeActionContextDTO
-		ContextDTO:Value,
+		ContextDTO: Value,
 	) -> Result<Option<Value /* CodeActionListDTO */>, Common::ErrorCommon>;
 
 	/// Provides code lenses for the given document.
 	async fn ProvideCodeLenses(
 		&self,
 
-		DocumentURI:Url,
+		DocumentURI: Url,
 	) -> Result<Option<Value /* CodeLensListDTO */>, Common::ErrorCommon>;
 
 	/// Provides completion items at the given position.
 	async fn ProvideCompletions(
 		&self,
 
-		DocumentURI:Url,
+		DocumentURI: Url,
 
-		PositionDTO:Position::DTOPosition,
+		PositionDTO: Position::DTOPosition,
 
-		ContextDTO:CompletionContext::DTOCompletionContext,
+		ContextDTO: CompletionContext::DTOCompletionContext,
 
-		CancellationTokenValue:Option<Value>,
+		CancellationTokenValue: Option<Value>,
 	) -> Result<Option<CompletionList::DTOCompletionList>, Common::ErrorCommon>;
 
 	/// Provides go-to-definition locations at the given position.
 	async fn ProvideDefinition(
 		&self,
 
-		DocumentURI:Url,
+		DocumentURI: Url,
 
-		PositionDTO:Position::DTOPosition,
+		PositionDTO: Position::DTOPosition,
 	) -> Result<Option<Vec<Location::DTOLocation>>, Common::ErrorCommon>;
 
 	/// Provides type-definition locations at the given position.
@@ -200,9 +205,9 @@ pub trait ContractRegistryTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn ProvideTypeDefinition(
 		&self,
 
-		DocumentURI:Url,
+		DocumentURI: Url,
 
-		PositionDTO:Position::DTOPosition,
+		PositionDTO: Position::DTOPosition,
 	) -> Result<Option<Vec<Location::DTOLocation>>, Common::ErrorCommon> {
 		let _ = (DocumentURI, PositionDTO);
 
@@ -216,9 +221,9 @@ pub trait ContractRegistryTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn ProvideImplementation(
 		&self,
 
-		DocumentURI:Url,
+		DocumentURI: Url,
 
-		PositionDTO:Position::DTOPosition,
+		PositionDTO: Position::DTOPosition,
 	) -> Result<Option<Vec<Location::DTOLocation>>, Common::ErrorCommon> {
 		let _ = (DocumentURI, PositionDTO);
 
@@ -232,9 +237,9 @@ pub trait ContractRegistryTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn ProvideDeclaration(
 		&self,
 
-		DocumentURI:Url,
+		DocumentURI: Url,
 
-		PositionDTO:Position::DTOPosition,
+		PositionDTO: Position::DTOPosition,
 	) -> Result<Option<Vec<Location::DTOLocation>>, Common::ErrorCommon> {
 		let _ = (DocumentURI, PositionDTO);
 
@@ -245,26 +250,29 @@ pub trait ContractRegistryTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn ProvideDocumentFormattingEdits(
 		&self,
 
-		DocumentURI:Url,
+		DocumentURI: Url,
 
 		// FormattingOptions DTO
-		OptionsDTO:Value,
+		OptionsDTO: Value,
 	) -> Result<Option<Vec<TextEdit::DTOTextEdit>>, Common::ErrorCommon>;
 
 	/// Provides document highlights for the symbol at the given position.
 	async fn ProvideDocumentHighlights(
 		&self,
 
-		DocumentURI:Url,
+		DocumentURI: Url,
 
-		PositionDTO:Position::DTOPosition,
-	) -> Result<Option<Value /* Vec<DocumentHighlightDTO> */>, Common::ErrorCommon>;
+		PositionDTO: Position::DTOPosition,
+	) -> Result<
+		Option<Value /* Vec<DocumentHighlightDTO> */>,
+		Common::ErrorCommon,
+	>;
 
 	/// Provides document links for the given document.
 	async fn ProvideDocumentLinks(
 		&self,
 
-		DocumentURI:Url,
+		DocumentURI: Url,
 	) -> Result<Option<Value /* LinksListDTO */>, Common::ErrorCommon>;
 
 	/// Provides color information for the given document.
@@ -274,7 +282,7 @@ pub trait ContractRegistryTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn ProvideDocumentColors(
 		&self,
 
-		DocumentURI:Url,
+		DocumentURI: Url,
 	) -> Result<Option<Value /* Vec<ColorInformationDTO> */>, Common::ErrorCommon>
 	{
 		let _ = DocumentURI;
@@ -286,13 +294,13 @@ pub trait ContractRegistryTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn ProvideDocumentRangeFormattingEdits(
 		&self,
 
-		DocumentURI:Url,
+		DocumentURI: Url,
 
 		// Range DTO
-		RangeDTO:Value,
+		RangeDTO: Value,
 
 		// FormattingOptions DTO
-		OptionsDTO:Value,
+		OptionsDTO: Value,
 	) -> Result<Option<Vec<TextEdit::DTOTextEdit>>, Common::ErrorCommon>;
 
 	/// Provides formatting edits for several ranges of a document in one
@@ -303,13 +311,13 @@ pub trait ContractRegistryTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn ProvideDocumentRangesFormattingEdits(
 		&self,
 
-		DocumentURI:Url,
+		DocumentURI: Url,
 
 		// Range DTOs
-		RangesDTO:Value,
+		RangesDTO: Value,
 
 		// FormattingOptions DTO
-		OptionsDTO:Value,
+		OptionsDTO: Value,
 	) -> Result<Option<Vec<TextEdit::DTOTextEdit>>, Common::ErrorCommon> {
 		let _ = (DocumentURI, RangesDTO, OptionsDTO);
 
@@ -320,89 +328,89 @@ pub trait ContractRegistryTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn ProvideHover(
 		&self,
 
-		DocumentURI:Url,
+		DocumentURI: Url,
 
-		PositionDTO:Position::DTOPosition,
+		PositionDTO: Position::DTOPosition,
 	) -> Result<Option<HoverResult::DTOHoverResult>, Common::ErrorCommon>;
 
 	/// Provides reference locations for the symbol at the given position.
 	async fn ProvideReferences(
 		&self,
 
-		DocumentURI:Url,
+		DocumentURI: Url,
 
-		PositionDTO:Position::DTOPosition,
+		PositionDTO: Position::DTOPosition,
 
 		// ReferenceContext DTO
-		ContextDTO:Value,
+		ContextDTO: Value,
 	) -> Result<Option<Vec<Location::DTOLocation>>, Common::ErrorCommon>;
 
 	/// Prepares a rename at the given position.
 	async fn PrepareRename(
 		&self,
 
-		DocumentURI:Url,
+		DocumentURI: Url,
 
-		PositionDTO:Position::DTOPosition,
+		PositionDTO: Position::DTOPosition,
 	) -> Result<Option<Value>, Common::ErrorCommon>;
 
 	/// Provides rename edits for a symbol at the given position.
 	async fn ProvideRenameEdits(
 		&self,
 
-		DocumentURI:Url,
+		DocumentURI: Url,
 
-		PositionDTO:Position::DTOPosition,
+		PositionDTO: Position::DTOPosition,
 
-		NewName:String,
+		NewName: String,
 	) -> Result<Option<Value /* WorkSpaceEditDTO */>, Common::ErrorCommon>;
 
 	/// Provides document symbols (outline) for the given document.
 	async fn ProvideDocumentSymbols(
 		&self,
 
-		DocumentURI:Url,
+		DocumentURI: Url,
 	) -> Result<Option<Value /* Vec<DocumentSymbolDTO> */>, Common::ErrorCommon>;
 
 	/// Provides workspace symbols matching the given query.
 	async fn ProvideWorkSpaceSymbols(
 		&self,
 
-		Query:String,
+		Query: String,
 	) -> Result<Option<Value /* Vec<WorkSpaceSymbolDTO> */>, Common::ErrorCommon>;
 
 	/// Provides signature help at the given position.
 	async fn ProvideSignatureHelp(
 		&self,
 
-		DocumentURI:Url,
+		DocumentURI: Url,
 
-		PositionDTO:Position::DTOPosition,
+		PositionDTO: Position::DTOPosition,
 
-		ContextDTO:Value,
+		ContextDTO: Value,
 	) -> Result<Option<Value /* SignatureHelpDTO */>, Common::ErrorCommon>;
 
 	/// Provides folding ranges for the given document.
 	async fn ProvideFoldingRanges(
 		&self,
 
-		DocumentURI:Url,
+		DocumentURI: Url,
 	) -> Result<Option<Value /* Vec<FoldingRangeDTO> */>, Common::ErrorCommon>;
 
 	/// Provides selection ranges at the given positions.
 	async fn ProvideSelectionRanges(
 		&self,
 
-		DocumentURI:Url,
+		DocumentURI: Url,
 
-		Positions:Vec<Position::DTOPosition>,
+		Positions: Vec<Position::DTOPosition>,
 	) -> Result<Option<Value /* Vec<SelectionRangeDTO> */>, Common::ErrorCommon>;
 
 	/// Provides semantic tokens for the full document.
 	async fn ProvideSemanticTokensFull(
 		&self,
 
-		DocumentURI:Url,
+		DocumentURI: Url,
 	) -> Result<Option<Value /* SemanticTokensDTO */>, Common::ErrorCommon>;
 
 	/// Provides semantic tokens for a document range.
@@ -412,10 +420,11 @@ pub trait ContractRegistryTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn ProvideDocumentRangeSemanticTokens(
 		&self,
 
-		DocumentURI:Url,
+		DocumentURI: Url,
 
-		RangeDTO:Value,
-	) -> Result<Option<Value /* SemanticTokensDTO */>, Common::ErrorCommon> {
+		RangeDTO: Value,
+	) -> Result<Option<Value /* SemanticTokensDTO */>, Common::ErrorCommon>
+	{
 		let _ = (DocumentURI, RangeDTO);
 
 		Ok(None)
@@ -428,9 +437,9 @@ pub trait ContractRegistryTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn ProvideEvaluatableExpression(
 		&self,
 
-		DocumentURI:Url,
+		DocumentURI: Url,
 
-		PositionDTO:Position::DTOPosition,
+		PositionDTO: Position::DTOPosition,
 	) -> Result<Option<Value /* EvaluatableExpressionDTO */>, Common::ErrorCommon>
 	{
 		let _ = (DocumentURI, PositionDTO);
@@ -445,12 +454,13 @@ pub trait ContractRegistryTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn ProvideInlineValues(
 		&self,
 
-		DocumentURI:Url,
+		DocumentURI: Url,
 
-		RangeDTO:Value,
+		RangeDTO: Value,
 
-		ContextDTO:Value,
-	) -> Result<Option<Value /* Vec<InlineValueDTO> */>, Common::ErrorCommon> {
+		ContextDTO: Value,
+	) -> Result<Option<Value /* Vec<InlineValueDTO> */>, Common::ErrorCommon>
+	{
 		let _ = (DocumentURI, RangeDTO, ContextDTO);
 
 		Ok(None)
@@ -460,9 +470,9 @@ pub trait ContractRegistryTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn ProvideInlayHints(
 		&self,
 
-		DocumentURI:Url,
+		DocumentURI: Url,
 
-		RangeDTO:Value,
+		RangeDTO: Value,
 	) -> Result<Option<Value /* Vec<InlayHintDTO> */>, Common::ErrorCommon>;
 
 	/// Provides the color presentations for a color in a document.
@@ -472,12 +482,14 @@ pub trait ContractRegistryTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn ProvideColorPresentations(
 		&self,
 
-		DocumentURI:Url,
+		DocumentURI: Url,
 
 		// ColorInformation DTO
-		ColorInfoDTO:Value,
-	) -> Result<Option<Value /* Vec<ColorPresentationDTO> */>, Common::ErrorCommon>
-	{
+		ColorInfoDTO: Value,
+	) -> Result<
+		Option<Value /* Vec<ColorPresentationDTO> */>,
+		Common::ErrorCommon,
+	> {
 		let _ = (DocumentURI, ColorInfoDTO);
 
 		Ok(None)
@@ -491,14 +503,16 @@ pub trait ContractRegistryTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn ProvideMultiDocumentHighlights(
 		&self,
 
-		DocumentURI:Url,
+		DocumentURI: Url,
 
-		PositionDTO:Position::DTOPosition,
+		PositionDTO: Position::DTOPosition,
 
 		// Other document URIs DTO
-		OtherDocumentsDTO:Value,
-	) -> Result<Option<Value /* Vec<MultiDocumentHighlightDTO> */>, Common::ErrorCommon>
-	{
+		OtherDocumentsDTO: Value,
+	) -> Result<
+		Option<Value /* Vec<MultiDocumentHighlightDTO> */>,
+		Common::ErrorCommon,
+	> {
 		let _ = (DocumentURI, PositionDTO, OtherDocumentsDTO);
 
 		Ok(None)
@@ -511,14 +525,15 @@ pub trait ContractRegistryTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn ProvideNewSymbolNames(
 		&self,
 
-		DocumentURI:Url,
+		DocumentURI: Url,
 
 		// Range DTO
-		RangeDTO:Value,
+		RangeDTO: Value,
 
 		// NewSymbolNameTriggerKind DTO
-		TriggerKindDTO:Value,
-	) -> Result<Option<Value /* Vec<NewSymbolNameDTO> */>, Common::ErrorCommon> {
+		TriggerKindDTO: Value,
+	) -> Result<Option<Value /* Vec<NewSymbolNameDTO> */>, Common::ErrorCommon>
+	{
 		let _ = (DocumentURI, RangeDTO, TriggerKindDTO);
 
 		Ok(None)
@@ -532,28 +547,25 @@ pub trait ContractRegistryTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn ProvideStructuralDiff(
 		&self,
 
-		OriginalURI:Url,
+		OriginalURI: Url,
 
 		// Original document version DTO
-		OriginalVersionDTO:Value,
+		OriginalVersionDTO: Value,
 
-		ModifiedURI:Url,
+		ModifiedURI: Url,
 
 		// Modified document version DTO
-		ModifiedVersionDTO:Value,
+		ModifiedVersionDTO: Value,
 
 		// StructuralDiffContext DTO
-		ContextDTO:Value,
-	) -> Result<Option<Value /* StructuralDiffDTO */>, Common::ErrorCommon> {
+		ContextDTO: Value,
+	) -> Result<Option<Value /* StructuralDiffDTO */>, Common::ErrorCommon>
+	{
 		let _ = (
 			OriginalURI,
-
 			OriginalVersionDTO,
-
 			ModifiedURI,
-
 			ModifiedVersionDTO,
-
 			ContextDTO,
 		);
 
@@ -567,13 +579,14 @@ pub trait ContractRegistryTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn ProvideDocumentOnDropEdits(
 		&self,
 
-		DocumentURI:Url,
+		DocumentURI: Url,
 
-		PositionDTO:Position::DTOPosition,
+		PositionDTO: Position::DTOPosition,
 
 		// DataTransfer DTO
-		DataTransferDTO:Value,
-	) -> Result<Option<Value /* DocumentDropEditDTO */>, Common::ErrorCommon> {
+		DataTransferDTO: Value,
+	) -> Result<Option<Value /* DocumentDropEditDTO */>, Common::ErrorCommon>
+	{
 		let _ = (DocumentURI, PositionDTO, DataTransferDTO);
 
 		Ok(None)
@@ -586,14 +599,15 @@ pub trait ContractRegistryTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn PrepareDocumentPaste(
 		&self,
 
-		DocumentURI:Url,
+		DocumentURI: Url,
 
 		// Range DTOs
-		RangesDTO:Value,
+		RangesDTO: Value,
 
 		// DataTransfer DTO
-		DataTransferDTO:Value,
-	) -> Result<Option<Value /* DocumentPasteEditDTO */>, Common::ErrorCommon> {
+		DataTransferDTO: Value,
+	) -> Result<Option<Value /* DocumentPasteEditDTO */>, Common::ErrorCommon>
+	{
 		let _ = (DocumentURI, RangesDTO, DataTransferDTO);
 
 		Ok(None)
@@ -606,17 +620,18 @@ pub trait ContractRegistryTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn ProvidePasteEdits(
 		&self,
 
-		DocumentURI:Url,
+		DocumentURI: Url,
 
 		// Range DTOs
-		RangesDTO:Value,
+		RangesDTO: Value,
 
 		// DataTransfer DTO
-		DataTransferDTO:Value,
+		DataTransferDTO: Value,
 
 		// DocumentPasteContext DTO
-		ContextDTO:Value,
-	) -> Result<Option<Value /* DocumentPasteEditDTO */>, Common::ErrorCommon> {
+		ContextDTO: Value,
+	) -> Result<Option<Value /* DocumentPasteEditDTO */>, Common::ErrorCommon>
+	{
 		let _ = (DocumentURI, RangesDTO, DataTransferDTO, ContextDTO);
 
 		Ok(None)
@@ -626,8 +641,11 @@ pub trait ContractRegistryTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn ProvideTypeHierarchySupertypes(
 		&self,
 
-		ItemDTO:Value,
-	) -> Result<Option<Value /* Vec<TypeHierarchyItemDTO> */>, Common::ErrorCommon>;
+		ItemDTO: Value,
+	) -> Result<
+		Option<Value /* Vec<TypeHierarchyItemDTO> */>,
+		Common::ErrorCommon,
+	>;
 
 	/// Prepares a call hierarchy session at the given position.
 	/// Returns the root items as `Vec<CallHierarchyItemDTO>` (inside a
@@ -637,10 +655,13 @@ pub trait ContractRegistryTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn PrepareCallHierarchy(
 		&self,
 
-		DocumentURI:Url,
+		DocumentURI: Url,
 
-		PositionDTO:Position::DTOPosition,
-	) -> Result<Option<Value /* Vec<CallHierarchyItemDTO> */>, Common::ErrorCommon>;
+		PositionDTO: Position::DTOPosition,
+	) -> Result<
+		Option<Value /* Vec<CallHierarchyItemDTO> */>,
+		Common::ErrorCommon,
+	>;
 
 	/// Prepares a type hierarchy session at the given position.
 	/// Returns the root items as `Vec<TypeHierarchyItemDTO>` (inside a
@@ -648,39 +669,51 @@ pub trait ContractRegistryTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn PrepareTypeHierarchy(
 		&self,
 
-		DocumentURI:Url,
+		DocumentURI: Url,
 
-		PositionDTO:Position::DTOPosition,
-	) -> Result<Option<Value /* Vec<TypeHierarchyItemDTO> */>, Common::ErrorCommon>;
+		PositionDTO: Position::DTOPosition,
+	) -> Result<
+		Option<Value /* Vec<TypeHierarchyItemDTO> */>,
+		Common::ErrorCommon,
+	>;
 
 	/// Provides type hierarchy subtypes for the given item.
 	async fn ProvideTypeHierarchySubtypes(
 		&self,
 
-		ItemDTO:Value,
-	) -> Result<Option<Value /* Vec<TypeHierarchyItemDTO> */>, Common::ErrorCommon>;
+		ItemDTO: Value,
+	) -> Result<
+		Option<Value /* Vec<TypeHierarchyItemDTO> */>,
+		Common::ErrorCommon,
+	>;
 
 	/// Provides call hierarchy incoming calls for the given item.
 	async fn ProvideCallHierarchyIncomingCalls(
 		&self,
 
-		ItemDTO:Value,
-	) -> Result<Option<Value /* Vec<CallHierarchyCallDTO> */>, Common::ErrorCommon>;
+		ItemDTO: Value,
+	) -> Result<
+		Option<Value /* Vec<CallHierarchyCallDTO> */>,
+		Common::ErrorCommon,
+	>;
 
 	/// Provides call hierarchy outgoing calls for the given item.
 	async fn ProvideCallHierarchyOutgoingCalls(
 		&self,
 
-		ItemDTO:Value,
-	) -> Result<Option<Value /* Vec<CallHierarchyCallDTO> */>, Common::ErrorCommon>;
+		ItemDTO: Value,
+	) -> Result<
+		Option<Value /* Vec<CallHierarchyCallDTO> */>,
+		Common::ErrorCommon,
+	>;
 
 	/// Provides linked editing ranges at the given position.
 	async fn ProvideLinkedEditingRanges(
 		&self,
 
-		DocumentURI:Url,
+		DocumentURI: Url,
 
-		PositionDTO:Position::DTOPosition,
+		PositionDTO: Position::DTOPosition,
 	) -> Result<Option<Value /* LinkedEditingRangesDTO */>, Common::ErrorCommon>;
 
 	/// Provides file decoration (badge, tooltip, colour) for a resource URI.
@@ -688,7 +721,7 @@ pub trait ContractRegistryTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn ProvideFileDecoration(
 		&self,
 
-		ResourceURI:Url,
+		ResourceURI: Url,
 	) -> Result<Option<Value>, Common::ErrorCommon>;
 
 	/// Provides inline completion items (ghost text) consumed by extensions
@@ -696,24 +729,24 @@ pub trait ContractRegistryTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn ProvideInlineCompletionItems(
 		&self,
 
-		DocumentURI:Url,
+		DocumentURI: Url,
 
-		PositionDTO_:Position::DTOPosition,
+		PositionDTO_: Position::DTOPosition,
 
-		ContextDTO:Value,
+		ContextDTO: Value,
 	) -> Result<Option<Value>, Common::ErrorCommon>;
 
 	/// Provides on-type formatting edits.
 	async fn ProvideOnTypeFormattingEdits(
 		&self,
 
-		DocumentURI:Url,
+		DocumentURI: Url,
 
-		PositionDTO:Position::DTOPosition,
+		PositionDTO: Position::DTOPosition,
 
-		Character:String,
+		Character: String,
 
-		OptionsDTO:Value,
+		OptionsDTO: Value,
 	) -> Result<Option<Vec<TextEdit::DTOTextEdit>>, Common::ErrorCommon>;
 
 	/// Provides inline edits for the range at `DocumentURI`.
@@ -723,13 +756,13 @@ pub trait ContractRegistryTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn ProvideInlineEdits(
 		&self,
 
-		DocumentURI:Url,
+		DocumentURI: Url,
 
 		// Range DTO
-		RangeDTO:Value,
+		RangeDTO: Value,
 
 		// InlineEditContext DTO
-		ContextDTO:Value,
+		ContextDTO: Value,
 	) -> Result<Option<Value /* InlineEditDTO */>, Common::ErrorCommon> {
 		let _ = (DocumentURI, RangeDTO, ContextDTO);
 
@@ -744,12 +777,12 @@ pub trait ContractRegistryTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn ProvideMappedEdits(
 		&self,
 
-		DocumentURI:Url,
+		DocumentURI: Url,
 
-		CodeBlocks:Vec<String>,
+		CodeBlocks: Vec<String>,
 
 		// MappedEditsContext DTO
-		ContextDTO:Value,
+		ContextDTO: Value,
 	) -> Result<Option<Value /* WorkSpaceEditDTO */>, Common::ErrorCommon> {
 		let _ = (DocumentURI, CodeBlocks, ContextDTO);
 
@@ -764,11 +797,11 @@ pub trait ContractRegistryTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn Match(
 		&self,
 
-		SelectorDTO:Value,
+		SelectorDTO: Value,
 
-		URI:Url,
+		URI: Url,
 
-		LanguageID:String,
+		LanguageID: String,
 	) -> Result<u32, Common::ErrorCommon> {
 		let _ = (SelectorDTO, URI, LanguageID);
 
@@ -783,14 +816,15 @@ pub trait ContractRegistryTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn ComputeFullSyntaxHighlighting(
 		&self,
 
-		Source:String,
+		Source: String,
 
-		LanguageID:String,
-	) -> Result<SyntaxHighlighting::DTOSyntaxHighlighting, Common::ErrorCommon> {
+		LanguageID: String,
+	) -> Result<SyntaxHighlighting::DTOSyntaxHighlighting, Common::ErrorCommon>
+	{
 		let _ = (Source, LanguageID);
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"LanguageFeature::ComputeFullSyntaxHighlighting"
+			FeatureName: "LanguageFeature::ComputeFullSyntaxHighlighting"
 				.to_string(),
 		})
 	}
@@ -802,14 +836,15 @@ pub trait ContractRegistryTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn CreateLanguageStatusItem(
 		&self,
 
-		ID:String,
+		ID: String,
 
-		SelectorDTO:Value,
+		SelectorDTO: Value,
 	) -> Result<u32, Common::ErrorCommon> {
 		let _ = (ID, SelectorDTO);
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"LanguageFeature::CreateLanguageStatusItem".to_string(),
+			FeatureName: "LanguageFeature::CreateLanguageStatusItem"
+				.to_string(),
 		})
 	}
 
@@ -820,14 +855,15 @@ pub trait ContractRegistryTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn UpdateLanguageStatusItem(
 		&self,
 
-		Handle:u32,
+		Handle: u32,
 
-		Item:LanguageStatusItem::DTOLanguageStatusItem,
+		Item: LanguageStatusItem::DTOLanguageStatusItem,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = (Handle, Item);
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"LanguageFeature::UpdateLanguageStatusItem".to_string(),
+			FeatureName: "LanguageFeature::UpdateLanguageStatusItem"
+				.to_string(),
 		})
 	}
 
@@ -838,12 +874,12 @@ pub trait ContractRegistryTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn DisposeLanguageStatusItem(
 		&self,
 
-		Handle:u32,
+		Handle: u32,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = Handle;
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"LanguageFeature::DisposeLanguageStatusItem"
+			FeatureName: "LanguageFeature::DisposeLanguageStatusItem"
 				.to_string(),
 		})
 	}
@@ -851,7 +887,10 @@ pub trait ContractRegistryTrait: Environment::RuntimeEnvironment + Send + Sync {
 	/// Returns every language status item.
 	async fn GetLanguageStatusItems(
 		&self,
-	) -> Result<Vec<LanguageStatusItem::DTOLanguageStatusItem>, Common::ErrorCommon> {
+	) -> Result<
+		Vec<LanguageStatusItem::DTOLanguageStatusItem>,
+		Common::ErrorCommon,
+	> {
 		Ok(Vec::new())
 	}
 
@@ -859,12 +898,12 @@ pub trait ContractRegistryTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn OnDidChangeLanguageStatus(
 		&self,
 
-		ListenerHandle:u32,
+		ListenerHandle: u32,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"LanguageFeature::OnDidChangeLanguageStatus"
+			FeatureName: "LanguageFeature::OnDidChangeLanguageStatus"
 				.to_string(),
 		})
 	}
@@ -874,12 +913,12 @@ pub trait ContractRegistryTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn OnDidChangeSyntaxHighlighting(
 		&self,
 
-		ListenerHandle:u32,
+		ListenerHandle: u32,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"LanguageFeature::OnDidChangeSyntaxHighlighting"
+			FeatureName: "LanguageFeature::OnDidChangeSyntaxHighlighting"
 				.to_string(),
 		})
 	}
@@ -888,20 +927,18 @@ pub trait ContractRegistryTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn OnDidChangeLanguages(
 		&self,
 
-		ListenerHandle:u32,
+		ListenerHandle: u32,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"LanguageFeature::OnDidChangeLanguages".to_string(),
+			FeatureName: "LanguageFeature::OnDidChangeLanguages".to_string(),
 		})
 	}
 }
 
 use async_trait::async_trait;
-
 use serde_json::Value;
-
 use url::Url;
 
 use crate::{

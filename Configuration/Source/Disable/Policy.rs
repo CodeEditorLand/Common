@@ -19,12 +19,11 @@
 //!   parsed, and no VS Code fact is derived here.
 
 /// Policy schema tag.
-pub const Schema:&str = "Land.Rest.DisablePolicy/1";
+pub const Schema: &str = "Land.Rest.DisablePolicy/1";
 
 /// What one witness selection is about.
 #[derive(Clone, Copy)]
 pub enum WitnessSubject {
-
 	/// A product capability the product does not provide.
 	Capability(&'static str),
 
@@ -34,42 +33,35 @@ pub enum WitnessSubject {
 
 /// One authored disable witness selection.
 pub struct WitnessRow {
-
 	/// The capability or contribution the product does not provide.
-	pub Subject:WitnessSubject,
+	pub Subject: WitnessSubject,
 
 	/// The workbench module that implements it.
-	pub Module:&'static str,
+	pub Module: &'static str,
 }
 
 /// Authored disable witness selections.
-pub const Witness:&[WitnessRow] = &[
+pub const Witness: &[WitnessRow] = &[
 	WitnessRow {
+		Subject: WitnessSubject::Capability("IssueReporter"),
 
-		Subject:WitnessSubject::Capability("IssueReporter"),
-
-		Module:"workbench/contrib/issue/browser/issue.contribution.js",
+		Module: "workbench/contrib/issue/browser/issue.contribution.js",
 	},
-
 	WitnessRow {
+		Subject: WitnessSubject::Capability("IssueReporter"),
 
-		Subject:WitnessSubject::Capability("IssueReporter"),
-
-		Module:"workbench/contrib/issue/electron-browser/issue.contribution.js",
+		Module: "workbench/contrib/issue/electron-browser/issue.contribution.js",
 	},
-
 	WitnessRow {
+		Subject: WitnessSubject::Capability("ProcessExplorer"),
 
-		Subject:WitnessSubject::Capability("ProcessExplorer"),
-
-		Module:"workbench/contrib/processExplorer/electron-browser/processExplorer.contribution.js",
+		Module: "workbench/contrib/processExplorer/electron-browser/processExplorer.contribution.js",
 	},
 ];
 
 /// Authored retained module suffixes (leading slash; compared on the
 /// normalised suffix with a segment boundary).
-pub const Retained:&[&str] = &[
+pub const Retained: &[&str] = &[
 	"/workbench/contrib/issue/browser/issue.contribution.js",
-
 	"/workbench/contrib/issue/electron-browser/issue.contribution.js",
 ];

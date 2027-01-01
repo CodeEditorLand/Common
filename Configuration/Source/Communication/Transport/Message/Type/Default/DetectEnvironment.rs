@@ -2,19 +2,18 @@
 
 /// Detects the host environment for `Type::Default::TypeDefault`.
 impl TypeDefault {
-
 	/// Detects the current environment information.
 	pub fn DetectEnvironment() -> Info::EnvironmentInfo {
 		let CurrentPlatform = Platform::EnvironmentPlatformEnum::Current();
 
 		let Environment = Info::EnvironmentInfo {
-			BrowserCapabilities:None,
+			BrowserCapabilities: None,
 
-			IsDesktop:!cfg!(target_arch = "wasm32"),
+			IsDesktop: !cfg!(target_arch = "wasm32"),
 
-			IsWeb:false,
+			IsWeb: false,
 
-			Platform:CurrentPlatform,
+			Platform: CurrentPlatform,
 		};
 
 		#[cfg(target_arch = "wasm32")]
@@ -40,5 +39,4 @@ use crate::Transport::{
 	Environment::{BrowserCapabilities, Info, Platform},
 	Type::{Detector, Detector::TypeDetector as _, TransportMessageEnum},
 };
-
 use super::TypeDefault;

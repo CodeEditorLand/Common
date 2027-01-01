@@ -4,7 +4,6 @@
 /// values are refused.
 #[test]
 fn Fn() {
-
 	let mut Row = BaseEntry();
 
 	Row.Body.Proxy = Some(ProxyRef::New("", "MainThreadConfigurationShape"));
@@ -75,14 +74,15 @@ fn Fn() {
 
 	let mut Row = BaseEntry();
 
-	Row.Body.Cancellation = Cancellation { Supported:true, Method:String::new() };
+	Row.Body.Cancellation =
+		Cancellation { Supported: true, Method: String::new() };
 
 	assert!(Row.Validate().is_err());
 
 	let mut Row = BaseEntry();
 
 	Row.Body.Cancellation =
-		Cancellation { Supported:false, Method:"$cancel".to_string() };
+		Cancellation { Supported: false, Method: "$cancel".to_string() };
 
 	assert!(Row.Validate().is_err());
 

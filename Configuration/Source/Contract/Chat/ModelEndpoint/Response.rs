@@ -3,15 +3,15 @@
 //! ## Contract
 //!
 //! - `ModelEndpointResponse`: `Content`, optional `FinishReason` and the
-//!   optional token `Usage` (`PromptTokens`, `CompletionTokens`, `TotalTokens`).
+//!   optional token `Usage` (`PromptTokens`, `CompletionTokens`,
+//!   `TotalTokens`).
 //! - `Parse(&Value) -> Result<ModelEndpointResponse, String>`: refuses an
 //!   OpenAI error body (`error` object), a body with no `choices` array or an
-//!   empty choice list, and a first choice whose `message.content` is neither
-//!   a string nor absent; a missing or null content is the empty text (a
+//!   empty choice list, and a first choice whose `message.content` is neither a
+//!   string nor absent; a missing or null content is the empty text (a
 //!   tool-call-only or empty reply).
-//! - `JSON(&self) -> Value`: the wire JSON answer
-//!   `{ content, finishReason, usage }` the provider maps back to
-//!   `LanguageModelResponsePart` text parts.
+//! - `JSON(&self) -> Value`: the wire JSON answer `{ content, finishReason,
+//!   usage }` the provider maps back to `LanguageModelResponsePart` text parts.
 //!
 //! ## Limits
 //!
@@ -22,27 +22,25 @@
 /// One parsed chat-completions response.
 #[derive(Clone, Debug, PartialEq, Eq, Default)]
 pub struct ModelEndpointResponse {
-
 	/// The assistant text content of the first choice.
-	pub Content:String,
+	pub Content: String,
 
 	/// The endpoint's finish reason, when it reported one.
-	pub FinishReason:Option<String>,
+	pub FinishReason: Option<String>,
 
 	/// The prompt (input) token count, when the endpoint reported usage.
-	pub PromptTokens:Option<u64>,
+	pub PromptTokens: Option<u64>,
 
 	/// The completion (output) token count, when the endpoint reported usage.
-	pub CompletionTokens:Option<u64>,
+	pub CompletionTokens: Option<u64>,
 
 	/// The total token count, when the endpoint reported usage.
-	pub TotalTokens:Option<u64>,
+	pub TotalTokens: Option<u64>,
 }
 
 impl ModelEndpointResponse {
-
 	/// Parses one OpenAI-compatible chat-completions response body.
-	pub fn Parse(Body:&Value) -> Result<ModelEndpointResponse, String> {
+	pub fn Parse(Body: &Value) -> Result<ModelEndpointResponse, String> {
 		if let Some(Error) = Body.get("error") {
 			let Message = Error
 				.get("message")
@@ -52,30 +50,27 @@ impl ModelEndpointResponse {
 			return Err(format!("model endpoint error: {Message}"));
 		}
 
-		let Choices = Body
-			.get("choices")
-			.and_then(|Each| Each.as_array())
-			.ok_or_else(|| String::from("model endpoint response has no choices array"))?;
+		let Choices =
+			Body.get("choices").and_then(|Each| Each.as_array()).ok_or_else(
+				|| String::from("model endpoint response has no choices array"),
+			)?;
 
 		let Some(First) = Choices.first() else {
 			return Err(String::from("model endpoint response has no choices"));
 		};
 
-		let Content = match First
-			.get("message")
-			.and_then(|Each| Each.get("content"))
+		let Content =
+			match First.get("message").and_then(|Each| Each.get("content")) {
+				None | Some(Value::Null) => String::new(),
 
-		{
-			None | Some(Value::Null) => String::new(),
+				Some(Value::String(Text)) => Text.clone(),
 
-			Some(Value::String(Text)) => Text.clone(),
-
-			Some(_) => {
-				return Err(String::from(
-					"model endpoint response message content is not text",
-				));
-			},
-		};
+				Some(_) => {
+					return Err(String::from(
+						"model endpoint response message content is not text",
+					));
+				},
+			};
 
 		let FinishReason = First
 			.get("finish_reason")
@@ -119,7 +114,10 @@ impl ModelEndpointResponse {
 		}
 
 		if let Some(CompletionTokens) = self.CompletionTokens {
-			Usage.insert(String::from("completionTokens"), json!(CompletionTokens));
+			Usage.insert(
+				String::from("completionTokens"),
+				json!(CompletionTokens),
+			);
 		}
 
 		if let Some(TotalTokens) = self.TotalTokens {

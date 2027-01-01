@@ -24,63 +24,61 @@
 /// One shell family registry row.
 #[derive(Clone, Copy, Debug)]
 pub struct Row {
-
 	/// Canonical shell family id (normalized executable stem).
-	pub ID:&'static str,
+	pub ID: &'static str,
 
 	/// Generated Rust constant suffix (`Shell_<Symbol>`) and TypeScript
 	/// symbol.
-	pub Symbol:&'static str,
+	pub Symbol: &'static str,
 
 	/// Upstream enum variant spelling (`Sh`, `Bash`, `PowerShell`, ...).
-	pub UpstreamName:&'static str,
+	pub UpstreamName: &'static str,
 
 	/// Upstream shell-family group.
-	pub Family:Family,
+	pub Family: Family,
 
 	/// Vanilla `extHostTypes.TerminalShellType` numeric value when the shell
 	/// is one of the 14 upstream values.
-	pub VanillaValue:Option<u8>,
+	pub VanillaValue: Option<u8>,
 
 	/// Lowercase TypeScript keys (whitespace/separators stripped) that map to
 	/// `VanillaValue` in the generated `TerminalShellTypeValues` table.
-	pub VanillaKeys:&'static [&'static str],
+	pub VanillaKeys: &'static [&'static str],
 
 	/// Land `TerminalShellType` DTO value for this shell family.
-	pub LandType:LandType,
+	pub LandType: LandType,
 
 	/// Human-readable profile name used by platform-default resolution.
-	pub ProfileName:&'static str,
+	pub ProfileName: &'static str,
 
 	/// Lowercase profile-name aliases resolved by `ResolveNamedShell`.
-	pub Aliases:&'static [&'static str],
+	pub Aliases: &'static [&'static str],
 
 	/// Executable candidates probed on non-Windows hosts (and Windows when no
 	/// `WindowsExecutables` override is present).
-	pub Executables:&'static [&'static str],
+	pub Executables: &'static [&'static str],
 
 	/// Executable candidates probed on Windows instead of `Executables`.
-	pub WindowsExecutables:&'static [&'static str],
+	pub WindowsExecutables: &'static [&'static str],
 
 	/// Environment variable consulted before PATH candidates (for example
 	/// `COMSPEC` for Command Prompt).
-	pub EnvironmentFirst:Option<&'static str>,
+	pub EnvironmentFirst: Option<&'static str>,
 
 	/// Whether the Windows Git for Windows install locations are probed before
 	/// PATH candidates (`Git Bash`).
-	pub GitBashProbe:bool,
+	pub GitBashProbe: bool,
 
 	/// Shell integration injection recipe, when Land supports one.
-	pub Integration:Option<Integration>,
+	pub Integration: Option<Integration>,
 
 	/// Upstream citation.
-	pub Upstream:&'static str,
+	pub Upstream: &'static str,
 }
 
 /// Upstream shell-family group.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Family {
-
 	/// `PosixShellType`.
 	Posix,
 
@@ -94,7 +92,6 @@ pub enum Family {
 /// Land `TerminalShellType` DTO mapping.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum LandType {
-
 	/// `Unknown`.
 	Unknown,
 
@@ -114,7 +111,6 @@ pub enum LandType {
 /// How Land injects shell integration for a shell family.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum InjectionKind {
-
 	/// Append `--init-file <script>` after the user's arguments (bash).
 	ArgumentsAfter,
 
@@ -132,10 +128,9 @@ pub enum InjectionKind {
 /// One shell integration injection recipe.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Integration {
-
 	/// Bundled script file name under `scripts/shell-integration`.
-	pub Script:&'static str,
+	pub Script: &'static str,
 
 	/// Injection mechanism.
-	pub Kind:InjectionKind,
+	pub Kind: InjectionKind,
 }

@@ -1,18 +1,17 @@
 //! # Effect::Action::Once::New: creates a one-shot action from a function that consumes its arguments
 
-impl<TCapability, TError, TOutput> super::ActionOnce<TCapability, TError, TOutput> {
-
+impl<TCapability, TError, TOutput>
+	super::ActionOnce<TCapability, TError, TOutput>
+{
 	/// Creates a one-shot action from a function that consumes its
 	/// arguments.
 	pub fn New(
-		Function:Box<
+		Function: Box<
 			dyn FnOnce(
 					TCapability,
 				) -> Pin<
 					Box<dyn Future<Output = Result<TOutput, TError>> + Send>,
-
 				> + Send,
-
 		>,
 	) -> Self {
 		Self { Function }

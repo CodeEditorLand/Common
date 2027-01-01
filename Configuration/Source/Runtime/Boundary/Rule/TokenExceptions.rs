@@ -8,10 +8,8 @@
 /// Maintain FactKeys generated `Configuration/Generated/Fact/Keys.rs` table,
 /// and that generated file is itself a product-owned `Keys.rs`. Only those
 /// `(file, token)` pairs are exempt; every other reference stays forbidden.
-pub const Const:[(&str, &str); 3] = [
+pub const Const: [(&str, &str); 3] = [
 	("Configuration/Source/Schema/Operation/Fn_With_Model.rs", "Schema.json"),
-
 	("Configuration/Source/Library.rs", "Keys.rs"),
-
 	("Configuration/Generated/Fact/Keys.rs", "Keys.rs"),
 ];

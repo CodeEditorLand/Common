@@ -6,12 +6,4 @@
 /// them. The single authored owner: Wind's `_IsMountainOwnedRoute.ts` consumes
 /// the generated `ChannelRouteMountainOwned` mirror and Maintain's KnowledgeDCE
 /// `RouteDispatch` projection reads this constant directly.
-pub const Const:&[&str] = &[
-	"dialog",
-
-	"nativeDialog",
-
-	"nativeHost",
-
-	"window",
-];
+pub const Const: &[&str] = &["dialog", "nativeDialog", "nativeHost", "window"];

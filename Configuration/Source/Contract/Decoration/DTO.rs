@@ -17,18 +17,17 @@
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
 pub struct FileDecoration {
-
 	/// A short badge string (typically one or two characters).
-	pub Badge:Option<String>,
+	pub Badge: Option<String>,
 
 	/// The tooltip text.
-	pub Tooltip:Option<String>,
+	pub Tooltip: Option<String>,
 
 	/// The theme-colour identifier.
-	pub Color:Option<String>,
+	pub Color: Option<String>,
 
 	/// Whether the decoration propagates to child resources.
-	pub Propagate:Option<bool>,
+	pub Propagate: Option<bool>,
 }
 
 use serde::{Deserialize, Serialize};

@@ -1,9 +1,8 @@
 //! # Transport::Request::WithPriority: Struct method
 
 impl MessageRequestRow {
-
 	/// Sets the request priority.
-	pub fn WithPriority(mut self, Priority:u32) -> Self {
+	pub fn WithPriority(mut self, Priority: u32) -> Self {
 		self.Metadata.insert("priority".to_string(), Priority.to_string());
 
 		self
@@ -13,5 +12,4 @@ impl MessageRequestRow {
 use serde::{Deserialize, Serialize};
 
 use crate::Transport::{Correlation, Timestamp, Type};
-
 use super::super::MessageRequestRow;

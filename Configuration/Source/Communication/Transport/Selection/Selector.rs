@@ -18,8 +18,8 @@
 //!   preference only; equal scores keep priority-order order.
 //! - A latency bound is a preference, not admission; deadline enforcement
 //!   belongs to the transport.
-//! - Nothing at this level: `Admission` owns eligibility rules and `SelectionSelectorRow`
-//!   owns ranking.
+//! - Nothing at this level: `Admission` owns eligibility rules and
+//!   `SelectionSelectorRow` owns ranking.
 
 /// Hard eligibility before ranking.
 pub mod Admission;
@@ -32,12 +32,11 @@ pub mod Rank;
 
 /// Selection strategy for automatic transport selection.
 pub struct SelectionSelectorRow {
-
 	/// Environment detector for auto-selection
-	EnvironmentDetector:Box<dyn Type::Detector::TypeDetector + Send + Sync>,
+	EnvironmentDetector: Box<dyn Type::Detector::TypeDetector + Send + Sync>,
 
 	/// Priority order for fallback chain
-	pub PriorityOrder:Vec<Type::TransportMessageEnum>,
+	pub PriorityOrder: Vec<Type::TransportMessageEnum>,
 }
 
 /// Ranking and admission order tests.
@@ -59,6 +58,6 @@ use crate::Transport::{
 		Requirement,
 	},
 	Error,
-	Strategy::{Metrics, ContractStrategy as StrategyTrait},
+	Strategy::{ContractStrategy as StrategyTrait, Metrics},
 	Type,
 };

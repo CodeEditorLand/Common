@@ -9,7 +9,6 @@
 
 #[test]
 fn Fn() {
-
 	use Common::{
 		Debug::DTO::Inspect::DebugThread::InspectDebugThread as DebugThread,
 		Window::DTO::Session::{
@@ -18,10 +17,9 @@ fn Fn() {
 			QuickPickSession::SessionQuickPickSession as QuickPickSession,
 		},
 	};
-
 	use TestSupport::{RoundTrip, Wire};
 
-	let Thread = DebugThread { ID:7, Name:"main".to_string() };
+	let Thread = DebugThread { ID: 7, Name: "main".to_string() };
 
 	let JSON = RoundTrip::JSON::Fn(&Thread);
 
@@ -31,22 +29,21 @@ fn Fn() {
 
 	RoundTrip::Legacy::Fn(
 		serde_json::json!({ "iD": 7, "name": "main" }),
-
 		&Thread,
 	);
 
 	let Tab = BrowserTab {
-		ID:"tab-1".to_string(),
+		ID: "tab-1".to_string(),
 
-		URL:"https://example.test/".to_string(),
+		URL: "https://example.test/".to_string(),
 
-		Title:"Example".to_string(),
+		Title: "Example".to_string(),
 
-		ViewColumn:Some(1),
+		ViewColumn: Some(1),
 
-		Active:true,
+		Active: true,
 
-		State:None,
+		State: None,
 	};
 
 	let JSON = RoundTrip::JSON::Fn(&Tab);
@@ -55,7 +52,6 @@ fn Fn() {
 
 	assert_eq!(
 		Wire::Key::Fn(&JSON, "url"),
-
 		serde_json::json!("https://example.test/")
 	);
 
@@ -72,14 +68,13 @@ fn Fn() {
 			"uRL": "https://example.test/",
 			"viewColumn": 1
 		}),
-
 		&Tab,
 	);
 
 	let Box = InputBoxSession {
-		ID:7,
+		ID: 7,
 
-		Value:"hello".to_string(),
+		Value: "hello".to_string(),
 
 		..Default::default()
 	};
@@ -96,12 +91,14 @@ fn Fn() {
 			"password": false,
 			"value": "hello"
 		}),
-
 		&Box,
 	);
 
-	let Pick =
-		QuickPickSession { ID:9, Value:"o".to_string(), ..Default::default() };
+	let Pick = QuickPickSession {
+		ID: 9,
+		Value: "o".to_string(),
+		..Default::default()
+	};
 
 	let JSON = RoundTrip::JSON::Fn(&Pick);
 
@@ -118,7 +115,6 @@ fn Fn() {
 			"selectedItems": [],
 			"value": "o"
 		}),
-
 		&Pick,
 	);
 }

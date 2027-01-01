@@ -9,11 +9,8 @@
 
 #[test]
 fn Fn() {
-
 	use Common::SourceControlManagement::DTO::Create::DTOCreate as Create;
-
 	use TestSupport::{RoundTrip, Wire};
-
 	use url::Url;
 
 	let Icon = serde_json::json!({ "color": "themeColor", "id": "git" });
@@ -22,19 +19,19 @@ fn Fn() {
 		serde_json::json!({ "path": "/input", "scheme": "vscode-scm" });
 
 	let Made = Create {
-		ID:"git".to_string(),
+		ID: "git".to_string(),
 
-		Label:"Git".to_string(),
+		Label: "Git".to_string(),
 
-		RootURI:Url::parse("file:///workspace").expect("url"),
+		RootURI: Url::parse("file:///workspace").expect("url"),
 
-		Handle:Some(5),
+		Handle: Some(5),
 
-		ParentHandle:Some(2),
+		ParentHandle: Some(2),
 
-		IconPath:Some(Icon.clone()),
+		IconPath: Some(Icon.clone()),
 
-		InputBoxDocumentURI:Some(Document.clone()),
+		InputBoxDocumentURI: Some(Document.clone()),
 	};
 
 	let JSON = RoundTrip::JSON::Fn(&Made);
@@ -43,7 +40,6 @@ fn Fn() {
 
 	assert_eq!(
 		Wire::Key::Fn(&JSON, "rootUri"),
-
 		serde_json::json!("file:///workspace")
 	);
 
@@ -71,24 +67,23 @@ fn Fn() {
 			"parentHandle": 2,
 			"rootURI": "file:///workspace"
 		}),
-
 		&Made,
 	);
 
 	let No_Handle = Create {
-		ID:"hg".to_string(),
+		ID: "hg".to_string(),
 
-		Label:"Mercurial".to_string(),
+		Label: "Mercurial".to_string(),
 
-		RootURI:Url::parse("file:///repo").expect("url"),
+		RootURI: Url::parse("file:///repo").expect("url"),
 
-		Handle:None,
+		Handle: None,
 
-		ParentHandle:None,
+		ParentHandle: None,
 
-		IconPath:None,
+		IconPath: None,
 
-		InputBoxDocumentURI:None,
+		InputBoxDocumentURI: None,
 	};
 
 	let Sparse = RoundTrip::JSON::Fn(&No_Handle);

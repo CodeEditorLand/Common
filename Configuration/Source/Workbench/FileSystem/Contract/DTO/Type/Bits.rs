@@ -2,9 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - `Record::BitsRecordRow(Value: u8)`: a checked view of VS Code's bit values;
-//!   `File` and `Directory` are mutually exclusive and `SymbolicLink` is
-//!   additive, so a link to a file is `65` and a link to a directory is `66`.
+//! - `Record::BitsRecordRow(Value: u8)`: a checked view of VS Code's bit
+//!   values; `File` and `Directory` are mutually exclusive and `SymbolicLink`
+//!   is additive, so a link to a file is `65` and a link to a directory is
+//!   `66`.
 //! - `Record::Read::Contains::Fn(&self, Flag: u8) -> bool`: `Unknown` matches
 //!   only `0`; any other flag tests that every bit is set (mechanism: `match`).
 //! - `Record::Read::IsAdmissible::Fn(&self) -> bool`: admits `0`, `File`,
@@ -44,13 +45,8 @@ pub mod Record;
 mod Test;
 
 pub use Directory::Const as Directory;
-
 pub use File::Const as File;
-
 pub use Known::Const as Known;
-
 pub use Record::BitsRecordRow;
-
 pub use SymbolicLink::Const as SymbolicLink;
-
 pub use Unknown::Const as Unknown;

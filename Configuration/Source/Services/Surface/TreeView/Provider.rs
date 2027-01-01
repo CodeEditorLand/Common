@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Trait: Environment::RuntimeEnvironment + Send + Sync` defines the push methods the
-//!   extension host calls (`RegisterTreeDataProvider`,
+//! - `Trait: Environment::RuntimeEnvironment + Send + Sync` defines the push
+//!   methods the extension host calls (`RegisterTreeDataProvider`,
 //!   `UnregisterTreeDataProvider`, `RevealTreeItem`, `RefreshTreeView`,
 //!   `SetTreeViewMessage`, `SetTreeViewTitle`, `SetTreeViewBadge`), the pull
 //!   methods the host calls (`GetChildren`, `GetTreeItem`), and the state
@@ -28,8 +28,8 @@
 /// An abstract service contract for an environment component that can manage
 /// the lifecycle and data flow for custom tree views.
 #[async_trait]
-pub trait TreeViewProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
-
+pub trait TreeViewProviderTrait:
+	Environment::RuntimeEnvironment + Send + Sync {
 	// --- Methods called BY the extension host (PUSH) ---
 
 	/// Informs the host that a new tree data provider has been registered by
@@ -41,10 +41,10 @@ pub trait TreeViewProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn RegisterTreeDataProvider(
 		&self,
 
-		ViewIdentifier:String,
+		ViewIdentifier: String,
 
 		// DTO: TreeView::DTO::Options
-		OptionsValue:Value,
+		OptionsValue: Value,
 	) -> Result<(), Common::ErrorCommon>;
 
 	/// Informs the host that a tree data provider has been disposed of.
@@ -53,7 +53,7 @@ pub trait TreeViewProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn UnregisterTreeDataProvider(
 		&self,
 
-		ViewIdentifier:String,
+		ViewIdentifier: String,
 	) -> Result<(), Common::ErrorCommon>;
 
 	/// Asks the host UI to reveal and/or expand a specific item in a tree view.
@@ -65,12 +65,12 @@ pub trait TreeViewProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn RevealTreeItem(
 		&self,
 
-		ViewIdentifier:String,
+		ViewIdentifier: String,
 
-		ItemHandle:String,
+		ItemHandle: String,
 
 		// DTO: RevealOptionsDTO
-		OptionsValue:Value,
+		OptionsValue: Value,
 	) -> Result<(), Common::ErrorCommon>;
 
 	/// Notifies the host that some or all of the data in a tree view has
@@ -83,10 +83,10 @@ pub trait TreeViewProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn RefreshTreeView(
 		&self,
 
-		ViewIdentifier:String,
+		ViewIdentifier: String,
 
 		// DTO: Option<TreeView::DTO::Item> or Vec<TreeView::DTO::Item>
-		ItemsToRefreshValue:Option<Value>,
+		ItemsToRefreshValue: Option<Value>,
 	) -> Result<(), Common::ErrorCommon>;
 
 	/// Sets a message to be displayed in the tree view's empty state.
@@ -96,9 +96,9 @@ pub trait TreeViewProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn SetTreeViewMessage(
 		&self,
 
-		ViewIdentifier:String,
+		ViewIdentifier: String,
 
-		Message:Option<String>,
+		Message: Option<String>,
 	) -> Result<(), Common::ErrorCommon>;
 
 	/// Sets the title and description of the tree view container.
@@ -110,11 +110,11 @@ pub trait TreeViewProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn SetTreeViewTitle(
 		&self,
 
-		ViewIdentifier:String,
+		ViewIdentifier: String,
 
-		Title:Option<String>,
+		Title: Option<String>,
 
-		Description:Option<String>,
+		Description: Option<String>,
 	) -> Result<(), Common::ErrorCommon>;
 
 	/// Sets a badge (e.g., a number) on the tree view's container icon.
@@ -124,10 +124,10 @@ pub trait TreeViewProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn SetTreeViewBadge(
 		&self,
 
-		ViewIdentifier:String,
+		ViewIdentifier: String,
 
 		// DTO: TreeViewBadgeDTO
-		BadgeValue:Option<Value>,
+		BadgeValue: Option<Value>,
 	) -> Result<(), Common::ErrorCommon>;
 
 	// --- Methods called BY the host (PULL) ---
@@ -142,9 +142,9 @@ pub trait TreeViewProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn GetChildren(
 		&self,
 
-		ViewIdentifier:String,
+		ViewIdentifier: String,
 
-		ElementHandle:Option<String>,
+		ElementHandle: Option<String>,
 	) -> Result<Vec<Value>, Common::ErrorCommon>;
 
 	/// Retrieves the full tree item DTO for a given element handle.
@@ -157,9 +157,9 @@ pub trait TreeViewProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn GetTreeItem(
 		&self,
 
-		ViewIdentifier:String,
+		ViewIdentifier: String,
 
-		ElementHandle:String,
+		ElementHandle: String,
 	) -> Result<Value, Common::ErrorCommon>;
 
 	// --- State Management Methods ---
@@ -174,11 +174,11 @@ pub trait TreeViewProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn OnTreeNodeExpanded(
 		&self,
 
-		ViewIdentifier:String,
+		ViewIdentifier: String,
 
-		ElementHandle:String,
+		ElementHandle: String,
 
-		IsExpanded:bool,
+		IsExpanded: bool,
 	) -> Result<(), Common::ErrorCommon>;
 
 	/// Handles tree selection changes.
@@ -189,9 +189,9 @@ pub trait TreeViewProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn OnTreeSelectionChanged(
 		&self,
 
-		ViewIdentifier:String,
+		ViewIdentifier: String,
 
-		SelectedHandles:Vec<String>,
+		SelectedHandles: Vec<String>,
 	) -> Result<(), Common::ErrorCommon>;
 
 	/// Persists the current state of a tree view.
@@ -203,7 +203,7 @@ pub trait TreeViewProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn PersistTreeViewState(
 		&self,
 
-		ViewIdentifier:String,
+		ViewIdentifier: String,
 	) -> Result<Value, Common::ErrorCommon>;
 
 	/// Restores a previously persisted tree view state.
@@ -213,14 +213,13 @@ pub trait TreeViewProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn RestoreTreeViewState(
 		&self,
 
-		ViewIdentifier:String,
+		ViewIdentifier: String,
 
-		StateValue:Value,
+		StateValue: Value,
 	) -> Result<(), Common::ErrorCommon>;
 }
 
 use async_trait::async_trait;
-
 use serde_json::Value;
 
 use crate::{Environment, Error::Common};

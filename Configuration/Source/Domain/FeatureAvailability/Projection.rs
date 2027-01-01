@@ -2,28 +2,32 @@
 //!
 //! ## Contract
 //!
-//! - `Rows()` projects every `Availability` state into one canonical `Notice<StateKind>`
-//!   Container row (`crate::Notice::State`) with a typed descriptor body: ID
-//!   `FeatureAvailability:<Key>`, Kind `State`, Pattern `StateSnapshot`, Shape
-//!   `FeatureAvailability`, Member `<Key>`, Source `Common::Domain::FeatureAvailability::Availability`.
-//! - `Row(Value)` builds the one row for a state; `Graph()` returns one `ContainerGraph` over the
-//!   rows plus `MapsTo` links from every fallback state (`Is_Fallback`) to `Degraded`.
-//! - The projection derives only from `Availability::ALL`; there is no parallel hand table.
+//! - `Rows()` projects every `Availability` state into one canonical
+//!   `Notice<StateKind>` Container row (`crate::Notice::State`) with a typed
+//!   descriptor body: ID `FeatureAvailability:<Key>`, Kind `State`, Pattern
+//!   `StateSnapshot`, Shape `FeatureAvailability`, Member `<Key>`, Source
+//!   `Common::Domain::FeatureAvailability::Availability`.
+//! - `Row(Value)` builds the one row for a state; `Graph()` returns one
+//!   `ContainerGraph` over the rows plus `MapsTo` links from every fallback
+//!   state (`Is_Fallback`) to `Degraded`.
+//! - The projection derives only from `Availability::ALL`; there is no parallel
+//!   hand table.
 //!
 //! ## Limits
 //!
-//! - Pure projection: no environment reads, no I/O; callers that need the vocabulary read
-//!   `Availability` directly or through these Container rows.
+//! - Pure projection: no environment reads, no I/O; callers that need the
+//!   vocabulary read `Availability` directly or through these Container rows.
 
 /// One canonical `Notice<StateKind>` Container row per availability state.
 pub fn Rows() -> Vec<crate::Notice::State> {
-
-	super::Availability::Availability::ALL.iter().map(|Each| Row(*Each)).collect()
+	super::Availability::Availability::ALL
+		.iter()
+		.map(|Each| Row(*Each))
+		.collect()
 }
 
 /// Builds the canonical `Notice<StateKind>` row for one availability state.
-pub fn Row(Value:super::Availability::Availability) -> crate::Notice::State {
-
+pub fn Row(Value: super::Availability::Availability) -> crate::Notice::State {
 	let ID = format!("FeatureAvailability:{}", Value.Key());
 
 	let Body = crate::Surface::Descriptor::Struct {
@@ -77,7 +81,9 @@ pub fn Row(Value:super::Availability::Availability) -> crate::Notice::State {
 
 		Family: String::from("FeatureAvailability"),
 
-		Source: String::from("Common::Domain::FeatureAvailability::Availability"),
+		Source: String::from(
+			"Common::Domain::FeatureAvailability::Availability",
+		),
 
 		State: crate::Notice::NoticeStatus::Enum::Verified,
 
@@ -101,13 +107,11 @@ pub fn Row(Value:super::Availability::Availability) -> crate::Notice::State {
 
 /// One ContainerGraph over the availability rows and their fallback relations.
 pub fn Graph() -> crate::Notice::ContainerGraph {
-
 	let mut Graph = crate::Notice::ContainerGraph::New();
 
 	for Each in Rows() {
 		Graph.Containers.push(crate::Notice::ContainerRef::Resolved(
 			Each.NoticeID.clone(),
-
 			String::from("State"),
 		));
 	}
@@ -117,9 +121,7 @@ pub fn Graph() -> crate::Notice::ContainerGraph {
 			Graph.Links.push(
 				crate::Notice::Link::<crate::Notice::MapsTo>::New(
 					format!("FeatureAvailability:{}", Each.Key()),
-
 					String::from("FeatureAvailability:Degraded"),
-
 					String::from("Fallback"),
 				)
 				.Body,

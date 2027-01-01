@@ -1,9 +1,8 @@
 //! # Transport::Registry::Get: Struct method
 
 impl SelectionRegistry {
-
 	/// Gets a specific transport by name.
-	pub fn Get(&self, Name:&str) -> Option<Arc<dyn StrategyTrait>> {
+	pub fn Get(&self, Name: &str) -> Option<Arc<dyn StrategyTrait>> {
 		self.Transports.get(Name).cloned()
 	}
 }
@@ -19,6 +18,6 @@ use crate::Transport::{
 	Request,
 	Response,
 	Selector,
-	Strategy::{Capabilities, Metrics, ContractStrategy as StrategyTrait},
+	Strategy::{Capabilities, ContractStrategy as StrategyTrait, Metrics},
 	Type,
 };

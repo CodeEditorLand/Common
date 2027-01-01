@@ -14,6 +14,6 @@
 /// The app-data-relative log root.
 pub mod LogsDirectory {
 	/// The app-data-relative log root.
-	pub const Const:&str =
+	pub const Const: &str =
 		super::super::Resolve::Relative(super::super::Entry::LogsDirectory);
 }

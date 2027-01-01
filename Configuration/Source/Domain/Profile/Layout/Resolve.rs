@@ -23,8 +23,7 @@ use super::{
 };
 
 /// Returns the table-relative path of one entry.
-pub const fn Relative(Entry:Entry) -> &'static str {
-
+pub const fn Relative(Entry: Entry) -> &'static str {
 	let mut Index = 0;
 
 	while Index < Rows::All.len() {
@@ -39,8 +38,7 @@ pub const fn Relative(Entry:Entry) -> &'static str {
 }
 
 /// Returns the root the entry's relative path is joined to.
-pub const fn BaseOf(Entry:Entry) -> Base {
-
+pub const fn BaseOf(Entry: Entry) -> Base {
 	let mut Index = 0;
 
 	while Index < Rows::All.len() {
@@ -55,4 +53,4 @@ pub const fn BaseOf(Entry:Entry) -> Base {
 }
 
 /// Joins `Root` once with the entry's table-relative path.
-pub fn Join(Root:&Path, Entry:Entry) -> PathBuf { Root.join(Relative(Entry)) }
+pub fn Join(Root: &Path, Entry: Entry) -> PathBuf { Root.join(Relative(Entry)) }

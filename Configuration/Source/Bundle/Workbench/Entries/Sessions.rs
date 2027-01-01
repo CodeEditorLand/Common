@@ -9,4 +9,4 @@
 //! - Nothing at this level: one constant.
 
 /// The working boot entry for the Sessions variant.
-pub const Const:&str = "vs/sessions/electron-browser/sessions.js";
+pub const Const: &str = "vs/sessions/electron-browser/sessions.js";

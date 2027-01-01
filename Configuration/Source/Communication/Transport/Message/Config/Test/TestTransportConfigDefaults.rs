@@ -4,7 +4,6 @@
 /// metrics enabled.
 #[test]
 fn Fn() {
-
 	let Configuration = MessageConfiguration::default();
 
 	assert_eq!(Configuration.DefaultTimeout, Duration::from_secs(30));

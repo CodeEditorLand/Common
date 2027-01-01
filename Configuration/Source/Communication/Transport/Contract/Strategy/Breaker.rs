@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `StrategyBreaker` has `Closed` (the `Default`, requests flow), `Open` (requests
-//!   rejected immediately) and `HalfOpen` (limited test requests).
+//! - `StrategyBreaker` has `Closed` (the `Default`, requests flow), `Open`
+//!   (requests rejected immediately) and `HalfOpen` (limited test requests).
 //!
 //! ## Limits
 //!
@@ -13,7 +13,6 @@
 /// Circuit breaker state.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum StrategyBreaker {
-
 	/// Circuit is closed; requests flow normally.
 	#[default]
 	Closed,

@@ -21,17 +21,16 @@
 /// One config entry row reflected from Mountain's `tauri.conf.json`.
 #[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct Row {
-
 	/// The dotted path of the entry (e.g. `identifier`, `bundle.icon[0]`).
-	pub Key:String,
+	pub Key: String,
 
 	/// The scalar text or compact JSON text of the entry.
-	pub Value:String,
+	pub Value: String,
 
 	/// The value kind: `string`, `number`, `bool`, `null`, `array` or
 	/// `object`.
-	pub Kind:String,
+	pub Kind: String,
 
 	/// The upstream origin: `<file>:<line>`.
-	pub Origin:String,
+	pub Origin: String,
 }

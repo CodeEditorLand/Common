@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Trait: Environment::RuntimeEnvironment + Send + Sync`: one capability for the secure
-//!   storage and retrieval of sensitive values through an OS keychain or
-//!   credential store.
+//! - `Trait: Environment::RuntimeEnvironment + Send + Sync`: one capability for
+//!   the secure storage and retrieval of sensitive values through an OS
+//!   keychain or credential store.
 //! - `GetSecret(ExtensionIdentifier, Key) -> Result<Option<String>,
 //!   Common::Enum>`: returns `Ok(Some(Value))` when found and `Ok(None)` when
 //!   absent.
@@ -38,8 +38,8 @@
 /// manager. Secrets are namespaced by an `ExtensionIdentifier` to ensure that
 /// one extension cannot access the secrets of another.
 #[async_trait]
-pub trait SecretProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
-
+pub trait SecretProviderTrait:
+	Environment::RuntimeEnvironment + Send + Sync {
 	/// Retrieves a secret for a given extension and key.
 	///
 	/// # Parameters
@@ -53,9 +53,9 @@ pub trait SecretProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn GetSecret(
 		&self,
 
-		ExtensionIdentifier:String,
+		ExtensionIdentifier: String,
 
-		Key:String,
+		Key: String,
 	) -> Result<Option<String>, Common::ErrorCommon>;
 
 	/// Stores a secret for a given extension and key.
@@ -67,11 +67,11 @@ pub trait SecretProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn StoreSecret(
 		&self,
 
-		ExtensionIdentifier:String,
+		ExtensionIdentifier: String,
 
-		Key:String,
+		Key: String,
 
-		Value:String,
+		Value: String,
 	) -> Result<(), Common::ErrorCommon>;
 
 	/// Deletes a secret for a given extension and key.
@@ -82,16 +82,16 @@ pub trait SecretProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn DeleteSecret(
 		&self,
 
-		ExtensionIdentifier:String,
+		ExtensionIdentifier: String,
 
-		Key:String,
+		Key: String,
 	) -> Result<(), Common::ErrorCommon>;
 
 	/// Returns the keys stored for `ExtensionIdentifier`.
 	async fn GetSecretKeys(
 		&self,
 
-		ExtensionIdentifier:String,
+		ExtensionIdentifier: String,
 	) -> Result<Vec<String>, Common::ErrorCommon> {
 		let _ = ExtensionIdentifier;
 
@@ -102,12 +102,12 @@ pub trait SecretProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn OnDidChangeSecret(
 		&self,
 
-		ListenerHandle:u32,
+		ListenerHandle: u32,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Secret::OnDidChangeSecret".to_string(),
+			FeatureName: "Secret::OnDidChangeSecret".to_string(),
 		})
 	}
 }

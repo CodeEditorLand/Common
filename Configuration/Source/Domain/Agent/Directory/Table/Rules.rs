@@ -1,26 +1,23 @@
 //! # Agent::Directory::Table::Rules: The safeguard rules, keyed by the upstream family and source member
 
 /// The safeguard rules, keyed by the upstream family and source member.
-pub const Const:&[super::super::Type::Rule::TypeRuleRow] = &[
+pub const Const: &[super::super::Type::Rule::TypeRuleRow] = &[
 	super::super::Type::Rule::TypeRuleRow {
+		Family: super::super::Toggle::Family_Agents::Const,
 
-		Family:super::super::Toggle::Family_Agents::Const,
+		Source: "ClaudePersonal",
 
-		Source:"ClaudePersonal",
+		Create: true,
 
-		Create:true,
-
-		Toggle:super::super::Toggle::Toggle_Claude::Const,
+		Toggle: super::super::Toggle::Toggle_Claude::Const,
 	},
-
 	super::super::Type::Rule::TypeRuleRow {
+		Family: super::super::Toggle::Family_Agents::Const,
 
-		Family:super::super::Toggle::Family_Agents::Const,
+		Source: "CopilotPersonal",
 
-		Source:"CopilotPersonal",
+		Create: true,
 
-		Create:true,
-
-		Toggle:super::super::Toggle::Toggle_Copilot::Const,
+		Toggle: super::super::Toggle::Toggle_Copilot::Const,
 	},
 ];

@@ -9,34 +9,29 @@
 
 #[test]
 fn Fn() {
-
 	use Common::UserInterface::DTO::Message::DTOMessageRow as Message;
-
 	use TestSupport::{RoundTrip, Wire};
 
 	assert_eq!(
 		RoundTrip::Text::Fn(&Message::default()),
-
 		"{}",
-
 		"every None option is omitted"
 	);
 
 	let Historic = Message {
-		Title:Some("Title".to_string()),
+		Title: Some("Title".to_string()),
 
-		Detail:Some("Detail".to_string()),
+		Detail: Some("Detail".to_string()),
 
 		..Default::default()
 	};
 
 	assert_eq!(
 		RoundTrip::JSON::Fn(&Historic),
-
 		serde_json::json!({ "title": "Title", "detail": "Detail" })
 	);
 
-	let Decoded:Message = serde_json::from_str(
+	let Decoded: Message = serde_json::from_str(
 		r#"{"detail":"Done","useCustom":false,"notificationId":"ext-7"}"#,
 	)
 	.expect("deserialise hints");
@@ -53,7 +48,6 @@ fn Fn() {
 
 	assert_eq!(
 		Wire::Key::Fn(&JSON, "notificationId"),
-
 		serde_json::json!("ext-7")
 	);
 
@@ -63,11 +57,10 @@ fn Fn() {
 			"notificationID": "ext-7",
 			"useCustom": false
 		}),
-
 		&Decoded,
 	);
 
-	let Absent:Message =
+	let Absent: Message =
 		serde_json::from_str(r#"{"detail":"Done"}"#).expect("historic");
 
 	assert_eq!(Absent.UseCustom, None);

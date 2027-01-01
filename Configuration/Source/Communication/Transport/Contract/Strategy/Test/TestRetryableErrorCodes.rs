@@ -3,7 +3,6 @@
 /// The retryable and non-retryable classifications are pinned.
 #[test]
 fn Fn() {
-
 	assert!(Code::StrategyCodeEnum::ConnectionFailed.IsRetryable());
 
 	assert!(Code::StrategyCodeEnum::Timeout.IsRetryable());

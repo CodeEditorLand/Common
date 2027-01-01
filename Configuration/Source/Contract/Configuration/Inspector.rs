@@ -4,8 +4,8 @@
 //!
 //! - `Trait: Environment::RuntimeEnvironment + Send + Sync` declares
 //!   `InspectConfigurationValue(&self, Key: String, Overrides:
-//!   Overrides::DTOOverrides) -> Result<Option<InspectResult::DTOInspectResult>,
-//!   Common::Enum>`.
+//!   Overrides::DTOOverrides) ->
+//!   Result<Option<InspectResult::DTOInspectResult>, Common::Enum>`.
 //! - `MUST` report every relevant scope and the effective value in the returned
 //!   `InspectResult::DTOInspectResult`.
 //! - `MUST` return `None` for a key absent from every source, not an empty
@@ -25,8 +25,8 @@
 /// often shows where a particular setting is defined and allows the user to
 /// see inherited values.
 #[async_trait]
-pub trait ConfigurationInspector: Environment::RuntimeEnvironment + Send + Sync {
-
+pub trait ConfigurationInspector:
+	Environment::RuntimeEnvironment + Send + Sync {
 	/// Inspects a configuration key to get its value from all relevant scopes.
 	///
 	/// # Parameters
@@ -37,9 +37,10 @@ pub trait ConfigurationInspector: Environment::RuntimeEnvironment + Send + Sync 
 	///
 	/// # Returns
 	///
-	/// A `Result` containing an `Option<InspectResult::DTOInspectResult>`, which holds
-	/// the detailed breakdown of the key's values across all scopes. Returns
-	/// `None` if the key is not found in any configuration source.
+	/// A `Result` containing an `Option<InspectResult::DTOInspectResult>`,
+	/// which holds the detailed breakdown of the key's values across all
+	/// scopes. Returns `None` if the key is not found in any configuration
+	/// source.
 	///
 	/// # Errors
 	///
@@ -47,14 +48,13 @@ pub trait ConfigurationInspector: Environment::RuntimeEnvironment + Send + Sync 
 	async fn InspectConfigurationValue(
 		&self,
 
-		Key:String,
+		Key: String,
 
-		Overrides:Overrides::DTOOverrides,
+		Overrides: Overrides::DTOOverrides,
 	) -> Result<Option<InspectResult::DTOInspectResult>, Common::ErrorCommon>;
 }
 
 use async_trait::async_trait;
 
 use super::DTO::{InspectResult, Overrides};
-
 use crate::{Environment, Error::Common};

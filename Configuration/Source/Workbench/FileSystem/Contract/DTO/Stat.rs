@@ -54,91 +54,85 @@ pub mod Mapping {
 	#[derive(Debug, Clone, Copy)]
 	pub struct Field {
 		/// The Common field name, as serialised (`camelCase`).
-		pub Common:&'static str,
+		pub Common: &'static str,
 
 		/// The native field name, when one exists.
-		pub Native:Option<&'static str>,
+		pub Native: Option<&'static str>,
 
 		/// The unit the value is expressed in.
-		pub Unit:&'static str,
+		pub Unit: &'static str,
 
 		/// What the transfer preserves or loses.
-		pub Loss:Loss,
+		pub Loss: Loss,
 	}
 
 	/// Every field of `Stat::DTOStat`, in declaration order.
-	pub const Field:&[Field] = &[
+	pub const Field: &[Field] = &[
 		Field {
-			Common:"fileType",
+			Common: "fileType",
 
-			Loss:Loss::Conditional(
+			Loss: Loss::Conditional(
 				"read through FileSystem::DTO::Type::Bits; a symlink combines \
 				 the link bit with file or directory",
 			),
 
-			Native:Some("type"),
+			Native: Some("type"),
 
-			Unit:"bitmask",
+			Unit: "bitmask",
 		},
-
 		Field {
-			Common:"creationTime",
+			Common: "creationTime",
 
-			Loss:Loss::Conditional(
+			Loss: Loss::Conditional(
 				"a native encoder may fall back to mtime when ctime is \
 				 unavailable",
 			),
 
-			Native:Some("ctime"),
+			Native: Some("ctime"),
 
-			Unit:"milliseconds since the Unix epoch",
+			Unit: "milliseconds since the Unix epoch",
 		},
-
 		Field {
-			Common:"modificationTime",
+			Common: "modificationTime",
 
-			Loss:Loss::Conditional(
+			Loss: Loss::Conditional(
 				"a native encoder may fall back to 0 when mtime is unavailable",
 			),
 
-			Native:Some("mtime"),
+			Native: Some("mtime"),
 
-			Unit:"milliseconds since the Unix epoch",
+			Unit: "milliseconds since the Unix epoch",
 		},
-
 		Field {
-			Common:"size",
+			Common: "size",
 
-			Loss:Loss::Exact,
+			Loss: Loss::Exact,
 
-			Native:Some("size"),
+			Native: Some("size"),
 
-			Unit:"bytes",
+			Unit: "bytes",
 		},
-
 		Field {
-			Common:"permissions",
+			Common: "permissions",
 
-			Loss:Loss::Absent(
+			Loss: Loss::Absent(
 				"the inspected native encoder does not carry permissions",
 			),
 
-			Native:None,
+			Native: None,
 
-			Unit:"platform-specific bitmask",
+			Unit: "platform-specific bitmask",
 		},
 	];
 
 	/// The obligations a consumer must satisfy before relying on the transfer.
-	pub const Obligations:&[&str] = &[
+	pub const Obligations: &[&str] = &[
 		"a u64 above Number.MAX_SAFE_INTEGER must be refused or carried \
 		 exactly, never rounded through a JavaScript number",
 		"a combined file type (65, 66) must be read through Bits, not through \
 		 the closed enum",
 		"an absent permission must stay absent, not become zero",
-
 		"a zero timestamp is a fallback and must not be read as the epoch",
-
 		"pre-epoch and unknown values must be preserved or refused according \
 		 to the selected policy",
 	];
@@ -146,23 +140,24 @@ pub mod Mapping {
 	#[cfg(test)]
 	mod Test {
 		/// A new field on the DTO must force a mapping decision: the struct
-		/// literal fails to compile on rename, and the runtime check proves every
-		/// mapped wire name is unique and covers the closed DTO field set.
+		/// literal fails to compile on rename, and the runtime check proves
+		/// every mapped wire name is unique and covers the closed DTO field
+		/// set.
 		#[test]
 		fn EveryDTOFieldIsMapped() {
 			let _ = &DTOStat {
-				CreationTime:0,
+				CreationTime: 0,
 
-				FileType:0,
+				FileType: 0,
 
-				ModificationTime:0,
+				ModificationTime: 0,
 
-				Permissions:None,
+				Permissions: None,
 
-				Size:0,
+				Size: 0,
 			};
 
-			let Names:Vec<&str> = C!(Mapped(Field, |Each| Each.Common));
+			let Names: Vec<&str> = C!(Mapped(Field, |Each| Each.Common));
 
 			let mut Seen = bbtree::unsync::BBTreeSet::new();
 
@@ -172,16 +167,15 @@ pub mod Mapping {
 
 			for Required in [
 				"fileType",
-
 				"creationTime",
-
 				"modificationTime",
-
 				"size",
-
 				"permissions",
 			] {
-				assert!(Names.contains(&Required), "missing mapping row for {Required}");
+				assert!(
+					Names.contains(&Required),
+					"missing mapping row for {Required}"
+				);
 			}
 		}
 
@@ -198,11 +192,11 @@ pub mod Mapping {
 			assert!(matches!(Permissions.Loss, Loss::Absent(_)));
 		}
 
-		/// Both timestamp fields share one declared unit: milliseconds since the
-		/// Unix epoch.
+		/// Both timestamp fields share one declared unit: milliseconds since
+		/// the Unix epoch.
 		#[test]
 		fn TimeIsInMilliseconds() {
-			let Units:Vec<&str> = ["creationTime", "modificationTime"]
+			let Units: Vec<&str> = ["creationTime", "modificationTime"]
 				.iter()
 				.map(|Name| {
 					Field
@@ -232,7 +226,6 @@ pub mod Mapping {
 		}
 
 		use super::{Field, Loss, Obligations};
-
 		use crate::FileSystem::DTO::Stat::DTOStat;
 	}
 }
@@ -243,25 +236,24 @@ pub mod Mapping {
 #[derive(Serialize, Deserialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
 pub struct DTOStat {
-
 	/// A bitmask representing the type of the file; read it through
 	/// `FileSystem::DTO::Type::Bits`.
-	pub FileType:u8,
+	pub FileType: u8,
 
 	/// The creation time of the file in milliseconds since the UNIX epoch.
-	pub CreationTime:u64,
+	pub CreationTime: u64,
 
 	/// The last modification time of the file in milliseconds since the UNIX
 	/// epoch.
-	pub ModificationTime:u64,
+	pub ModificationTime: u64,
 
 	/// The size of the file in bytes.
-	pub Size:u64,
+	pub Size: u64,
 
 	/// An optional bitmask representing the file's permissions. This is
 	/// platform-specific and may not always be available.
 	#[serde(skip_serializing_if = "Option::is_none")]
-	pub Permissions:Option<u32>,
+	pub Permissions: Option<u32>,
 }
 
 use serde::{Deserialize, Serialize};

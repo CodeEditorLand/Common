@@ -19,42 +19,40 @@
 /// One named terminal profile row.
 #[derive(Clone, Copy, Debug)]
 pub struct Row {
-
 	/// Profile name (`PowerShell`, `Git Bash`, `bash`, ...).
-	pub Name:&'static str,
+	pub Name: &'static str,
 
 	/// Generated Rust constant suffix (`Profile_<Symbol>`).
-	pub Symbol:&'static str,
+	pub Symbol: &'static str,
 
 	/// Platform the profile is detected on.
-	pub Platform:super::Platform::TerminalPlatformEnumType,
+	pub Platform: super::Platform::TerminalPlatformEnumType,
 
 	/// How upstream derives the executable paths.
-	pub Source:Source,
+	pub Source: Source,
 
 	/// Shell family id from `Common::Terminal::Table::ShellRows`.
-	pub Shell:&'static str,
+	pub Shell: &'static str,
 
 	/// Executable names probed on PATH for platform-default resolution.
-	pub Executables:&'static [&'static str],
+	pub Executables: &'static [&'static str],
 
 	/// Default arguments upstream passes for the profile.
-	pub Args:&'static [&'static str],
+	pub Args: &'static [&'static str],
 
 	/// Default environment upstream mixes for the profile.
-	pub Environment:&'static [(&'static str, &'static str)],
+	pub Environment: &'static [(&'static str, &'static str)],
 
 	/// Whether upstream marks the profile auto-detected.
-	pub AutoDetected:bool,
+	pub AutoDetected: bool,
 
 	/// Upstream citation.
-	pub Upstream:&'static str,
+	pub Upstream: &'static str,
 }
 
 /// How upstream derives the profile's executable paths.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Source {
-
 	/// Enumerated PowerShell installations (`ProfileSource.Pwsh`).
 	PowerShell,
 

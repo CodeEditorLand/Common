@@ -341,7 +341,7 @@ with `serde` in `camelCase`. The top-level workspace-edit DTO is
 `Configuration/Source/Runtime/DTO.rs`; the family inventory is Maintain's typed
 `DeriveDTO::DTO::Manifest` family table
 (`Element/Maintain/DeriveDTO/Source/DTO/Manifest/Family.rs`), which names each
-family's source and its generated [Sky][Sky] 🌌 and [Mountain][Mountain] ⛰️
+family's source and its generated [`Sky`][Sky] 🌌 and [Mountain][Mountain] ⛰️
 outputs.
 
 | DTO                                                                        | Module                                                                                     | Shape                                                                                                 | Used by                  |

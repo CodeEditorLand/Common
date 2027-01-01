@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(ItemDTO) -> Action::EffectActionRow<...>`: create an effect that requests the
-//!   type-hierarchy supertypes of `ItemDTO` from `Registry::ContractRegistryTrait`, resolving
-//!   to `Option<Value>`.
+//! - `Fn(ItemDTO) -> Action::EffectActionRow<...>`: create an effect that
+//!   requests the type-hierarchy supertypes of `ItemDTO` from
+//!   `Registry::ContractRegistryTrait`, resolving to `Option<Value>`.
 //! - `MUST NOT` inspect the item locally; the effect forwards `ItemDTO` to
 //!   `Registry::ProvideTypeHierarchySupertypes`.
 //!
@@ -16,16 +16,21 @@
 /// Creates an effect that, when executed, will request type hierarchy
 /// supertypes.
 pub fn Fn(
-	ItemDTO:Value,
-) -> Action::EffectActionRow<Arc<dyn Registry::ContractRegistryTrait>, Common::ErrorCommon, Option<Value>> {
+	ItemDTO: Value,
+) -> Action::EffectActionRow<
+	Arc<dyn Registry::ContractRegistryTrait>,
+	Common::ErrorCommon,
+	Option<Value>,
+> {
+	Action::EffectActionRow::New(Arc::new(
+		move |Registry: Arc<dyn Registry::ContractRegistryTrait>| {
+			let ItemDTOClone = ItemDTO.clone();
 
-	Action::EffectActionRow::New(Arc::new(move |Registry:Arc<dyn Registry::ContractRegistryTrait>| {
-		let ItemDTOClone = ItemDTO.clone();
-
-		Box::pin(async move {
-			Registry.ProvideTypeHierarchySupertypes(ItemDTOClone).await
-		})
-	}))
+			Box::pin(async move {
+				Registry.ProvideTypeHierarchySupertypes(ItemDTOClone).await
+			})
+		},
+	))
 }
 
 use std::sync::Arc;

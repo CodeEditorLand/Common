@@ -21,48 +21,46 @@
 /// One terminal OSC handler row.
 #[derive(Clone, Copy, Debug)]
 pub struct Row {
-
 	/// Upstream protocol family.
-	pub Protocol:Protocol,
+	pub Protocol: Protocol,
 
 	/// OSC numeric parameter (`Ps`).
-	pub Ps:u16,
+	pub Ps: u16,
 
 	/// Upstream sequence code token (`A`, `EnvJson`, `SetMark`, ...; empty for
 	/// `SetCWD`/`SetWindowsFriendlyCWD`).
-	pub Code:&'static str,
+	pub Code: &'static str,
 
 	/// Code token Land's parser expects (identical to `Code` except
 	/// `EnvJson` -> `EnvJSON`).
-	pub LandCode:&'static str,
+	pub LandCode: &'static str,
 
 	/// Generated Rust constant suffix (`OSC_<Symbol>`).
-	pub Symbol:&'static str,
+	pub Symbol: &'static str,
 
 	/// Semantic action.
-	pub Action:Action,
+	pub Action: Action,
 
 	/// Upstream sequence format.
-	pub Format:&'static str,
+	pub Format: &'static str,
 
 	/// Land sequence format when it differs from `Format` (empty when
 	/// identical).
-	pub LandFormat:&'static str,
+	pub LandFormat: &'static str,
 
 	/// Nonce policy for the sequence.
-	pub Nonce:Nonce,
+	pub Nonce: Nonce,
 
 	/// Whether Land's Sky OSC relay parses this sequence.
-	pub Handled:bool,
+	pub Handled: bool,
 
 	/// Upstream citation.
-	pub Upstream:&'static str,
+	pub Upstream: &'static str,
 }
 
 /// Upstream OSC protocol family.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Protocol {
-
 	/// FinalTerm sequences (`OSC 133`).
 	FinalTerm,
 
@@ -82,7 +80,6 @@ pub enum Protocol {
 /// Semantic action of an OSC sequence.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Action {
-
 	/// Prompt start (`A`).
 	PromptStart,
 
@@ -141,7 +138,6 @@ pub enum Action {
 /// Nonce policy for an OSC sequence.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Nonce {
-
 	/// No nonce is carried.
 	None,
 

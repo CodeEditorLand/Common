@@ -6,9 +6,8 @@
 //!   `As_Str` returns the OpenAI role word and `Parse` accepts the role word
 //!   trimmed and case-folded, refusing an unknown role.
 //! - `ModelEndpointMessage`: `Role` and `Content`; `JSON` builds the
-//!   OpenAI-compatible `{ role, content }` message object and `Parse` reads
-//!   one back, refusing a missing role, an unknown role or a non-string
-//!   content.
+//!   OpenAI-compatible `{ role, content }` message object and `Parse` reads one
+//!   back, refusing a missing role, an unknown role or a non-string content.
 //!
 //! ## Limits
 //!
@@ -19,7 +18,6 @@
 /// One chat-completion role.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum ModelEndpointRole {
-
 	System,
 
 	User,
@@ -30,7 +28,6 @@ pub enum ModelEndpointRole {
 }
 
 impl ModelEndpointRole {
-
 	/// The OpenAI-compatible role word.
 	pub const fn As_Str(self) -> &'static str {
 		match self {
@@ -45,7 +42,7 @@ impl ModelEndpointRole {
 	}
 
 	/// Parses a role word; refuses an unknown role.
-	pub fn Parse(Text:&str) -> Result<Self, String> {
+	pub fn Parse(Text: &str) -> Result<Self, String> {
 		match Text.trim().to_ascii_lowercase().as_str() {
 			"system" => Ok(Self::System),
 
@@ -63,16 +60,14 @@ impl ModelEndpointRole {
 /// One chat-completion message.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct ModelEndpointMessage {
-
 	/// The message role.
-	pub Role:ModelEndpointRole,
+	pub Role: ModelEndpointRole,
 
 	/// The message text.
-	pub Content:String,
+	pub Content: String,
 }
 
 impl ModelEndpointMessage {
-
 	/// The OpenAI-compatible `{ role, content }` message object.
 	pub fn JSON(&self) -> Value {
 		json!({
@@ -83,7 +78,7 @@ impl ModelEndpointMessage {
 
 	/// Parses one `{ role, content }` chat message; refuses a missing role, an
 	/// unknown role or a non-string content.
-	pub fn Parse(Input:&Value) -> Result<ModelEndpointMessage, String> {
+	pub fn Parse(Input: &Value) -> Result<ModelEndpointMessage, String> {
 		let Role = Input
 			.get("role")
 			.and_then(|Each| Each.as_str())

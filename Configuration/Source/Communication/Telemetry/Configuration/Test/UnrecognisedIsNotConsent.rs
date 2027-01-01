@@ -4,7 +4,6 @@
 /// consent: each parses to `None`.
 #[test]
 fn Fn() {
-
 	for Value in ["", "   ", "flase", "2", "maybe", "enabled", "n"] {
 		assert_eq!(ParseBool(Value), None, "{Value:?} must not parse");
 	}

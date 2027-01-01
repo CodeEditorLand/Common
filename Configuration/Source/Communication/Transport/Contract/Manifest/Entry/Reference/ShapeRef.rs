@@ -3,16 +3,15 @@
 /// A reference to the payload shape of a manifest row.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct ReferenceShapeRef {
-
 	/// The shape name (e.g. a method or message name).
-	pub Name:String,
+	pub Name: String,
 
 	/// The owning schema id, or empty when the source carries no schema id.
 	#[serde(rename = "SchemaID")]
-	pub SchemaID:String,
+	pub SchemaID: String,
 
 	/// Which owner the shape comes from.
-	pub Source:ShapeSource::VocabularyShapeSource,
+	pub Source: ShapeSource::VocabularyShapeSource,
 }
 
 /// The empty shape: `Source = None`, empty name and schema id.

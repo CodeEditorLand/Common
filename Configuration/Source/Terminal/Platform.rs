@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `TerminalPlatformEnumType`: `Any`, `Windows` or `Unix` - the platform a terminal registry row
-//!   applies to.
+//! - `TerminalPlatformEnumType`: `Any`, `Windows` or `Unix` - the platform a
+//!   terminal registry row applies to.
 //! - `Current() -> Enum`: compile-time host platform through `Hosted::Platform`
 //!   (`Windows` when `Is_Windows`, otherwise `Unix`).
 //! - `Key(Enum) -> &'static str`: the `terminal.integrated.*` platform suffix
@@ -16,13 +16,13 @@
 //!
 //! ## Limits
 //!
-//! - Compile-time detection only in Rust; runtime tests pass `TerminalPlatformEnumType` explicitly
-//!   so Windows and Unix behavior are both testable on any host.
+//! - Compile-time detection only in Rust; runtime tests pass
+//!   `TerminalPlatformEnumType` explicitly so Windows and Unix behavior are
+//!   both testable on any host.
 
 /// The platform a terminal registry row applies to.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum TerminalPlatformEnumType {
-
 	/// Applies on every platform.
 	Any,
 
@@ -41,13 +41,15 @@ pub fn IsMacOS() -> bool { Hosted::Platform::Is_MacOS::Const }
 
 /// The compile-time host platform.
 pub fn Current() -> TerminalPlatformEnumType {
-
-	if IsWindows() { TerminalPlatformEnumType::Windows } else { TerminalPlatformEnumType::Unix }
+	if IsWindows() {
+		TerminalPlatformEnumType::Windows
+	} else {
+		TerminalPlatformEnumType::Unix
+	}
 }
 
 /// Whether the compile-time host satisfies `Required`.
-pub fn Matches(Required:TerminalPlatformEnumType) -> bool {
-
+pub fn Matches(Required: TerminalPlatformEnumType) -> bool {
 	match Required {
 		TerminalPlatformEnumType::Any => true,
 
@@ -58,20 +60,25 @@ pub fn Matches(Required:TerminalPlatformEnumType) -> bool {
 }
 
 /// Whether `Host` satisfies `Required`.
-pub fn MatchesFor(Host:TerminalPlatformEnumType, Required:TerminalPlatformEnumType) -> bool {
-
+pub fn MatchesFor(
+	Host: TerminalPlatformEnumType,
+	Required: TerminalPlatformEnumType,
+) -> bool {
 	match Required {
 		TerminalPlatformEnumType::Any => true,
 
-		TerminalPlatformEnumType::Windows => Host == TerminalPlatformEnumType::Windows,
+		TerminalPlatformEnumType::Windows => {
+			Host == TerminalPlatformEnumType::Windows
+		},
 
-		TerminalPlatformEnumType::Unix => Host == TerminalPlatformEnumType::Unix,
+		TerminalPlatformEnumType::Unix => {
+			Host == TerminalPlatformEnumType::Unix
+		},
 	}
 }
 
 /// The `terminal.integrated.*` platform key for `Platform`.
-pub fn Key(Platform:TerminalPlatformEnumType) -> &'static str {
-
+pub fn Key(Platform: TerminalPlatformEnumType) -> &'static str {
 	match Platform {
 		TerminalPlatformEnumType::Windows => "windows",
 
@@ -84,8 +91,7 @@ pub fn Key(Platform:TerminalPlatformEnumType) -> &'static str {
 }
 
 /// Parses a platform key or Node platform name into `TerminalPlatformEnumType`.
-pub fn Parse(Platform:&str) -> TerminalPlatformEnumType {
-
+pub fn Parse(Platform: &str) -> TerminalPlatformEnumType {
 	match Platform.trim().to_ascii_lowercase().as_str() {
 		"windows" | "win32" | "win" => TerminalPlatformEnumType::Windows,
 

@@ -3,10 +3,8 @@
 /// A trailing `/` path becomes `/v1/traces`.
 #[test]
 fn Fn() {
-
 	assert_eq!(
 		Parse("http://collector:4318/").expect("endpoint").Path,
-
 		"/v1/traces"
 	);
 }

@@ -3,10 +3,11 @@
 //! ## Contract
 //!
 //! - `Tiles::WindBridgeTileSchema` owns the 19 authored Wind bridge tile rows
-//!   (`Surface`, `Method`, `Kind`, `Path`, `Evidence`) as Container/Notice instances.
-//! - `Redirects::WindBridgeRedirectSchema` owns the 23 authored swallowed-method
-//!   redirect rows (`Pattern`, `Target`, `Kind`, `Transport`, `Argument`) as
-//!   Container/Notice instances.
+//!   (`Surface`, `Method`, `Kind`, `Path`, `Evidence`) as Container/Notice
+//!   instances.
+//! - `Redirects::WindBridgeRedirectSchema` owns the 23 authored
+//!   swallowed-method redirect rows (`Pattern`, `Target`, `Kind`, `Transport`,
+//!   `Argument`) as Container/Notice instances.
 //! - `MUST` stay the single owner of the Wind bridge tile and redirect rows:
 //!   Maintain Codegen WindBridge renders
 //!   `Element/Wind/Source/Registry/Tiles/Generated/WindTiles.ts` and

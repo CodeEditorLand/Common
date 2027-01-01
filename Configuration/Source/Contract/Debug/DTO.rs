@@ -18,8 +18,8 @@
 //!   `Inspect::DebugScope::InspectDebugScope` and `Inspect::DebugVariable::InspectDebugVariable`:
 //!   serializable shapes for the `debug` namespace.
 //! - `Session::DebugSessionOptions::SessionDebugSessionOptions` and
-//!   `Session::DebugConsoleMessage::SessionDebugConsoleMessage`: the start-session options and
-//!   debug-console message shapes.
+//!   `Session::DebugConsoleMessage::SessionDebugConsoleMessage`: the
+//!   start-session options and debug-console message shapes.
 //! - `Breakpoint::Breakpoint::BreakpointBreakpoint::BreakpointEntry::BreakpointBreakpointEntry`: the flat
 //!   `debug:addBreakpoints` wire shape (`id`, `kind`, `uri`, `line`, `column`,
 //!   `enabled`), with `Kind`, `URI`, `Line` and `Column` defaulted when absent

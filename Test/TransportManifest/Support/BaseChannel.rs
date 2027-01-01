@@ -2,40 +2,36 @@
 
 /// A valid call-kind channel row.
 pub(crate) fn Fn() -> Channel {
-
 	let ID = ChannelID::New("configuration");
 
 	Channel::From_Body(
 		ID.AsStr().to_string(),
-
 		ChannelBody {
-		ID,
+			ID,
 
-		Wire:Wire::TauriChannel,
+			Wire: Wire::TauriChannel,
 
-		NumericID:1001,
+			NumericID: 1001,
 
-		Kind:ChannelKind::Call,
+			Kind: ChannelKind::Call,
 
-		Methods:vec!["get".to_string(), "update".to_string()],
+			Methods: vec!["get".to_string(), "update".to_string()],
 
-		Events:Vec::new(),
+			Events: Vec::new(),
 
-		Proxy:None,
+			Proxy: None,
 
-		Handler:Some(HandlerRef::New(
-			"configuration:get",
+			Handler: Some(HandlerRef::New(
+				"configuration:get",
+				"Configuration::Get",
+				"Fn",
+			)),
 
-			"Configuration::Get",
+			Cancellation: Cancellation::None(),
 
-			"Fn",
-		)),
+			Backpressure: Backpressure::None(),
 
-		Cancellation:Cancellation::None(),
-
-		Backpressure:Backpressure::None(),
-
-		Reconnect:Reconnect::None(),
+			Reconnect: Reconnect::None(),
 		},
 	)
 }

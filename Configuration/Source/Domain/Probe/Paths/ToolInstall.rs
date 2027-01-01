@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Shape::Table::Const:&[Shape::Root::ShapeRootRow]`: every hand-authored tool
-//!   install root, keyed by `Tool` and classified by `Shape::Kind::Enum`
+//! - `Shape::Table::Const:&[Shape::Root::ShapeRootRow]`: every hand-authored
+//!   tool install root, keyed by `Tool` and classified by `Shape::Kind::Enum`
 //!   (`Absolute`, `HomeRelative`, `EnvDir` with env var name and `$HOME`
 //!   fallback, `ResourceRelative`, `ExecutableRelative`).
 //! - `Query::Rows::Fn(Tool) -> impl Iterator<Item=&'static

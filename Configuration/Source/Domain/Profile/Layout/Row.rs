@@ -20,7 +20,6 @@
 /// The root a path-layout row is joined to.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Base {
-
 	/// The application data root (`<app-data>`).
 	AppData,
 
@@ -38,7 +37,6 @@ pub enum Base {
 }
 
 impl Base {
-
 	/// The generated TypeScript spelling of the base.
 	pub const fn Key(self) -> &'static str {
 		match self {
@@ -58,7 +56,6 @@ impl Base {
 /// The path family a row belongs to.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Category {
-
 	/// Profile, user-data and memento storage paths.
 	Storage,
 
@@ -76,7 +73,6 @@ pub enum Category {
 }
 
 impl Category {
-
 	/// The generated TypeScript spelling of the category.
 	pub const fn Key(self) -> &'static str {
 		match self {
@@ -96,7 +92,6 @@ impl Category {
 /// The closed set of path-layout entries.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Entry {
-
 	/// The app-data-relative user-data root.
 	UserDirectory,
 
@@ -240,101 +235,54 @@ pub enum Entry {
 }
 
 impl Entry {
-
 	/// Every entry, in table order.
-	pub const All:&[Entry] = &[
+	pub const All: &[Entry] = &[
 		Entry::UserDirectory,
-
 		Entry::GlobalStorageDirectory,
-
 		Entry::GlobalStorageFile,
-
 		Entry::GlobalStateFile,
-
 		Entry::InstallMarkerFile,
-
 		Entry::ProfilesDirectory,
-
 		Entry::DefaultProfileDirectory,
-
 		Entry::DefaultProfileCacheDirectory,
-
 		Entry::WorkspaceStorageDirectory,
-
 		Entry::WorkspaceStorageFile,
-
 		Entry::ChatImagesDirectory,
-
 		Entry::KeybindingsLeaf,
-
 		Entry::GlobalStorageLeaf,
-
 		Entry::WorkspaceStorageLeaf,
-
 		Entry::SettingsFile,
-
 		Entry::KeybindingsFile,
-
 		Entry::TasksFile,
-
 		Entry::ExtensionsFile,
-
 		Entry::MCPFile,
-
 		Entry::LanguageModelsFile,
-
 		Entry::AgentPluginsDirectory,
-
 		Entry::ExtensionsDirectory,
-
 		Entry::PromptsDirectory,
-
 		Entry::SnippetsDirectory,
-
 		Entry::CacheDirectory,
-
 		Entry::ConfigurationDefaultsOverridesDirectory,
-
 		Entry::LogsDirectory,
-
 		Entry::HomeDataDirectory,
-
 		Entry::TargetDirectory,
-
 		Entry::StoreFile,
-
 		Entry::GeneratedDirectory,
-
 		Entry::GeneratedProfilesDirectory,
-
 		Entry::GeneratedProfileDescriptorsFile,
-
 		Entry::GeneratedPairingsFile,
-
 		Entry::GeneratedAliasesFile,
-
 		Entry::GeneratedKnowledgeDCEDirectory,
-
 		Entry::GeneratedOwnershipFile,
-
 		Entry::GeneratedContributionGraphCertificate,
-
 		Entry::GeneratedPlatformFreezeCertificate,
-
 		Entry::BuiltinExtensionCacheDirectory,
-
 		Entry::ProductManifest,
-
 		Entry::TauriConfiguration,
-
 		Entry::CargoManifest,
-
 		Entry::PackageManifest,
-
 		Entry::TargetTempDirectory,
-
 		Entry::TestBuildCertificateFile,
-
 		Entry::VerifyManifestFile,
 	];
 
@@ -455,16 +403,15 @@ impl Entry {
 /// One typed path-layout row.
 #[derive(Clone, Copy, Debug)]
 pub struct Row {
-
 	/// The path entry this row names.
-	pub Entry:Entry,
+	pub Entry: Entry,
 
 	/// The path family the row belongs to.
-	pub Category:Category,
+	pub Category: Category,
 
 	/// The root the relative path is joined to.
-	pub Base:Base,
+	pub Base: Base,
 
 	/// The root-relative path fragment, always forward-slash separated.
-	pub Relative:&'static str,
+	pub Relative: &'static str,
 }

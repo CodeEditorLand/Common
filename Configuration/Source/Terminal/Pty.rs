@@ -17,33 +17,31 @@
 /// One PTY backend registry row.
 #[derive(Clone, Copy, Debug)]
 pub struct Row {
-
 	/// Backend id.
-	pub ID:&'static str,
+	pub ID: &'static str,
 
 	/// Generated Rust constant suffix (`PTY_<Symbol>`).
-	pub Symbol:&'static str,
+	pub Symbol: &'static str,
 
 	/// Whether Land implements the backend.
-	pub Status:Status,
+	pub Status: Status,
 
 	/// Platform the backend applies to.
-	pub Platforms:super::Platform::TerminalPlatformEnumType,
+	pub Platforms: super::Platform::TerminalPlatformEnumType,
 
 	/// Owning component.
-	pub Owner:&'static str,
+	pub Owner: &'static str,
 
 	/// Spawn mechanism.
-	pub Spawn:&'static str,
+	pub Spawn: &'static str,
 
 	/// Upstream or Land citation.
-	pub Upstream:&'static str,
+	pub Upstream: &'static str,
 }
 
 /// Backend implementation status.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Status {
-
 	/// Land implements the backend.
 	Implemented,
 

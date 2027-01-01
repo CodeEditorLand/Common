@@ -607,49 +607,28 @@ DefineSkyEvents! {
 /// `cel:*` CustomEvent; every other wire has no DOM mirror. This is the one
 /// authored source consumed by `DeriveSkyChannel::SkyChannel::Rows` and emitted
 /// as the generated `SkyChannels` `DomMirror` column.
-pub const DomMirrors:&[(&str, &str)] = &[
+pub const DomMirrors: &[(&str, &str)] = &[
 	("sky://commands/executed", "cel:commands:executed"),
-
 	("sky://debug/breakpointsChanged", "cel:debug:breakpoints-changed"),
-
 	("sky://debug/stopped", "cel:debug:stopped"),
-
 	("sky://editor/active-changed", "cel:editor:active-changed"),
-
 	("sky://language/server-status", "cel:language:server-status"),
-
 	("sky://storage/changed", "cel:storage:changed"),
-
 	("sky://task/completed", "cel:task:completed"),
-
 	("sky://test/payload", "cel:test:payload"),
-
 	("sky://webview/configuration-update", "cel:webview:configuration-update"),
-
 	("sky://webview/keybindings-update", "cel:webview:keybindings-update"),
-
 	("sky://webview/ready", "cel:webview:ready"),
-
 	("sky://webview/theme-update", "cel:webview:theme-update"),
-
 	("sky://workspace/enter", "cel:workspace:enter"),
-
 	("sky://debug/stop", "cel:debug:stop"),
-
 	("sky://documents/renamed", "cel:documents:renamed"),
-
 	("sky://vfs/fileChange", "cel:vfs:fileChange"),
-
 	("sky://webview/created", "cel:webview:created"),
-
 	("sky://webview/disposed", "cel:webview:disposed"),
-
 	("sky://webview/findInFrame", "cel:webview:findInFrame"),
-
 	("sky://webview/options-changed", "cel:webview:options-changed"),
-
 	("sky://webview/revealed", "cel:webview:revealed"),
-
 	("sky://webview/stopFindInFrame", "cel:webview:stopFindInFrame"),
 ];
 
@@ -666,9 +645,7 @@ mod Test {
 			assert_eq!(
 				*Variant,
 				Enum::from_str(Wire).expect("round-trip"),
-
 				"{} failed round-trip",
-
 				Wire
 			);
 		}
@@ -680,9 +657,7 @@ mod Test {
 		for Variant in Enum::All() {
 			assert!(
 				Variant.AsStr().starts_with("sky://"),
-
 				"{} does not use the sky:// scheme",
-
 				Variant.AsStr()
 			);
 		}
@@ -704,9 +679,7 @@ mod Test {
 		for Variant in Enum::All() {
 			assert!(
 				Seen.insert(Variant.AsStr()),
-
 				"duplicate wire: {}",
-
 				Variant.AsStr()
 			);
 		}
@@ -719,16 +692,13 @@ mod Test {
 		for Variant in Enum::All() {
 			assert_eq!(
 				Variant.AsStr(),
-
 				Variant.Wire(),
-
 				"{} Wire constant drifted from AsStr",
-
 				Variant.Name()
 			);
 		}
 
-		let mut Seen:Option<(&'static str, u32)> = None;
+		let mut Seen: Option<(&'static str, u32)> = None;
 
 		Enum::ThemeChange.Emit(7u32, |Wire, Payload| {
 			Seen = Some((Wire, Payload));

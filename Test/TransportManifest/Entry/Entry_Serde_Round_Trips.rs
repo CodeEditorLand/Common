@@ -3,18 +3,17 @@
 /// The full entry row round-trips through serde with the declared spellings.
 #[test]
 fn Fn() {
-
 	let Original = BaseEntry();
 
 	assert_eq!(Original.NoticeID, Original.Body.ID);
 
 	let Text = serde_json::to_string(&Original.Body).expect("serialize");
 
-	let Parsed:EntryBody = serde_json::from_str(&Text).expect("deserialize");
+	let Parsed: EntryBody = serde_json::from_str(&Text).expect("deserialize");
 
 	assert_eq!(Original.Body, Parsed);
 
-	let Value:serde_json::Value =
+	let Value: serde_json::Value =
 		serde_json::from_str(&Text).expect("json value");
 
 	assert_eq!(Value["Priority"], "High");

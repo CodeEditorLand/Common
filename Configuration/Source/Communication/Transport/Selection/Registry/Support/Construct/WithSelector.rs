@@ -1,10 +1,9 @@
 //! # Transport::Registry::WithSelector: Struct method
 
 impl SelectionRegistry {
-
 	/// Creates a new registry with a custom selector.
-	pub fn WithSelector(Selector:Selector::SelectionSelectorRow) -> Self {
-		Self { Active:None, Selector, Transports:BBTreeMap::new() }
+	pub fn WithSelector(Selector: Selector::SelectionSelectorRow) -> Self {
+		Self { Active: None, Selector, Transports: BBTreeMap::new() }
 	}
 }
 
@@ -21,6 +20,6 @@ use crate::Transport::{
 	Request,
 	Response,
 	Selector,
-	Strategy::{Capabilities, Metrics, ContractStrategy as StrategyTrait},
+	Strategy::{Capabilities, ContractStrategy as StrategyTrait, Metrics},
 	Type,
 };

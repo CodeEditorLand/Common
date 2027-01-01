@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `DTOProviderType`: provider-type identifier with fixed `#[repr(u8)]` discriminants
-//!   from `Completion = 0` to `StructuralDiff = 54`.
+//! - `DTOProviderType`: provider-type identifier with fixed `#[repr(u8)]`
+//!   discriminants from `Completion = 0` to `StructuralDiff = 54`.
 //! - `MUST NOT` renumber a variant: Cocoon and Mountain both read the
 //!   discriminants as a wire contract.
 //! - `MUST` serialize `URIHandler` as `"UriHandler"` and `ExternalURIOpener` as
@@ -20,7 +20,6 @@
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[repr(u8)]
 pub enum DTOProviderType {
-
 	/// Provider for completion items.
 	Completion = 0,
 
@@ -223,20 +222,19 @@ mod Test {
 	#[test]
 	fn WireNamesPreserveTheTwoRenames() {
 		assert_eq!(
-			serde_json::to_string(&DTOProviderType::URIHandler).expect("serialise"),
-
+			serde_json::to_string(&DTOProviderType::URIHandler)
+				.expect("serialise"),
 			"\"UriHandler\""
 		);
 
 		assert_eq!(
-			serde_json::to_string(&DTOProviderType::ExternalURIOpener).expect("serialise"),
-
+			serde_json::to_string(&DTOProviderType::ExternalURIOpener)
+				.expect("serialise"),
 			"\"ExternalUriOpener\""
 		);
 
 		assert_eq!(
 			serde_json::to_string(&DTOProviderType::Hover).expect("serialise"),
-
 			"\"Hover\""
 		);
 	}
@@ -247,7 +245,10 @@ mod Test {
 	fn DisplayIsNotTheWireName() {
 		assert_eq!(format!("{}", DTOProviderType::URIHandler), "URIHandler");
 
-		assert_eq!(format!("{}", DTOProviderType::ExternalURIOpener), "ExternalURIOpener");
+		assert_eq!(
+			format!("{}", DTOProviderType::ExternalURIOpener),
+			"ExternalURIOpener"
+		);
 	}
 
 	use super::DTOProviderType;

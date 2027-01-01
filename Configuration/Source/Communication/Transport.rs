@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - Declares the transport-layer children behind `Strategy::ContractStrategy`, covering
-//!   request/response/error types, configuration, context, selector,
+//! - Declares the transport-layer children behind `Strategy::ContractStrategy`,
+//!   covering request/response/error types, configuration, context, selector,
 //!   environment, type detection, correlation, retry, circuit breaker, registry
 //!   and the typed manifest (`Manifest`).
 //!
@@ -32,9 +32,6 @@ pub mod Time;
 pub mod Policy;
 
 pub use Message::{Config, Context, Error, Request, Response, Type};
-
 pub use Contract::{CircuitBreaker, Manifest, Retry, Strategy};
-
 pub use Selection::{Environment, Registry, Selector};
-
 pub use Time::{Correlation, Timestamp};

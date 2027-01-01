@@ -4,32 +4,31 @@
 #[derive(Serialize, Deserialize, Debug, Clone, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct EditorTextEditor {
-
 	/// The URI of the edited document.
 	#[serde(
 		rename = "documentUri",
 		alias = "documentURI",
 		with = "URLSerializationHelper"
 	)]
-	pub DocumentURI:Url,
+	pub DocumentURI: Url,
 
 	/// The view column the editor occupies.
-	pub ViewColumn:u32,
+	pub ViewColumn: u32,
 
 	/// Whether this editor is active.
-	pub IsActive:bool,
+	pub IsActive: bool,
 
 	/// Whether this editor is visible.
-	pub IsVisible:bool,
+	pub IsVisible: bool,
 
 	/// The editor's selections as opaque DTOs.
-	pub Selections:Vec<Value>,
+	pub Selections: Vec<Value>,
 
 	/// The editor's options as an opaque DTO.
-	pub Options:Value,
+	pub Options: Value,
 
 	/// The editor's visible ranges as opaque DTOs.
-	pub VisibleRanges:Vec<Value>,
+	pub VisibleRanges: Vec<Value>,
 }
 
 use serde::{Deserialize, Serialize};

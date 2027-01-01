@@ -11,8 +11,9 @@
 //! - `Values` is the `env` namespace contract: identity, app metadata,
 //!   clipboard, shell, telemetry state, UI kind, log level and external URI
 //!   operations.
-//! - `MUST NOT` add methods to the marker: `RuntimeEnvironment` is empty (mechanism: empty
-//!   trait body); `Has` and `Requires` own access and capability obligations.
+//! - `MUST NOT` add methods to the marker: `RuntimeEnvironment` is empty
+//!   (mechanism: empty trait body); `Has` and `Requires` own access and
+//!   capability obligations.
 //!
 //! ## Limits
 //!

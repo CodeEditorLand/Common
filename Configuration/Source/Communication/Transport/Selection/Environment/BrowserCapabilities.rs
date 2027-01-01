@@ -2,8 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `EnvironmentBrowserCapabilities` records `WASMSupported`, `WebWorkerSupported`,
-//!   `WebSocketSupported` and `SharedArrayBufferSupported`.
+//! - `EnvironmentBrowserCapabilities` records `WASMSupported`,
+//!   `WebWorkerSupported`, `WebSocketSupported` and
+//!   `SharedArrayBufferSupported`.
 //! - `Default` sets `WASMSupported` to `cfg!(target_arch = "wasm32")` and the
 //!   other three flags to `false`.
 //!
@@ -14,18 +15,17 @@
 /// Browser capabilities detection.
 #[derive(Debug, Clone)]
 pub struct EnvironmentBrowserCapabilities {
-
 	/// Whether WASM is supported.
-	pub WASMSupported:bool,
+	pub WASMSupported: bool,
 
 	/// Whether a web worker is available.
-	pub WebWorkerSupported:bool,
+	pub WebWorkerSupported: bool,
 
 	/// Whether WebSocket is available.
-	pub WebSocketSupported:bool,
+	pub WebSocketSupported: bool,
 
 	/// Whether SharedArrayBuffer is available.
-	pub SharedArrayBufferSupported:bool,
+	pub SharedArrayBufferSupported: bool,
 }
 
 mod ImplDefault;

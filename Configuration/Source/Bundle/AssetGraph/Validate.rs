@@ -20,45 +20,36 @@
 //!   exactly.
 
 /// Validate the graph's structure, digest, duplicates and required paths.
-pub fn Fn(Graph:&Graph, Required:&[&str]) -> Result<()> {
-
+pub fn Fn(Graph: &Graph, Required: &[&str]) -> Result<()> {
 	if Graph.Schema != super::Model::SCHEMA {
 		bail!(
 			"asset graph schema `{}` is not `{}`",
-
 			Graph.Schema,
-
 			super::Model::SCHEMA
 		);
 	}
 
-	let mut Seen:BBTreeMap<String, &str> = BBTreeMap::new();
+	let mut Seen: BBTreeMap<String, &str> = BBTreeMap::new();
 
-	let mut Total:u64 = 0;
+	let mut Total: u64 = 0;
 
 	for Node in &Graph.Nodes {
 		if Node.Path.is_empty()
-
 			|| Node.Path.contains('\\')
-
 			|| Node.Path.starts_with('/')
-
 			|| Node
 				.Path
 				.split('/')
 				.any(|Part| Part.is_empty() || Part == "." || Part == "..")
-
 		{
 			bail!("asset graph path `{}` is not root-relative", Node.Path);
 		}
 
 		if let Some(Previous) =
 			Seen.insert(Node.Path.to_ascii_lowercase(), Node.Path.as_str())
-
 		{
 			bail!(
 				"asset graph duplicate path `{}` collides with `{Previous}`",
-
 				Node.Path
 			);
 		}
@@ -67,7 +58,6 @@ pub fn Fn(Graph:&Graph, Required:&[&str]) -> Result<()> {
 			if !Hosted::Digest::Is_Canonical::Fn(Hash) {
 				bail!(
 					"asset graph sha256 for `{}` is not lowercase SHA-256 hex",
-
 					Node.Path
 				);
 			}
@@ -79,9 +69,7 @@ pub fn Fn(Graph:&Graph, Required:&[&str]) -> Result<()> {
 	if Graph.Nodes.len() != Graph.Count {
 		bail!(
 			"asset graph count {} does not match {} node(s)",
-
 			Graph.Count,
-
 			Graph.Nodes.len()
 		);
 	}
@@ -89,7 +77,6 @@ pub fn Fn(Graph:&Graph, Required:&[&str]) -> Result<()> {
 	if Total != Graph.TotalBytes {
 		bail!(
 			"asset graph totalBytes {} does not match node sum {Total}",
-
 			Graph.TotalBytes
 		);
 	}
@@ -108,8 +95,10 @@ pub fn Fn(Graph:&Graph, Required:&[&str]) -> Result<()> {
 }
 
 /// Paths present in `Graph` that `Expected` does not contain.
-pub fn Unreferenced(Graph:&Graph, Expected:&BBTreeSet<String>) -> Vec<String> {
-
+pub fn Unreferenced(
+	Graph: &Graph,
+	Expected: &BBTreeSet<String>,
+) -> Vec<String> {
 	Graph
 		.Nodes
 		.iter()
@@ -119,7 +108,6 @@ pub fn Unreferenced(Graph:&Graph, Expected:&BBTreeSet<String>) -> Vec<String> {
 }
 
 use bbtree::unsync::{BBTreeMap, BBTreeSet};
-
 use anyhow::{Result, bail};
 
 use super::Model::Graph;

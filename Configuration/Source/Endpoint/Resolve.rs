@@ -17,15 +17,14 @@ use super::{Error::EndpointErrorEnum as Error, Row::Row, Validate};
 
 /// Resolves the effective port for one service.
 pub fn Fn<Lookup>(
-	Rows:&[Row],
+	Rows: &[Row],
 
-	Service:&str,
+	Service: &str,
 
-	Lookup:Lookup,
+	Lookup: Lookup,
 ) -> Result<u16, Error>
 where
 	Lookup: Fn(&str) -> Option<String>, {
-
 	Validate::Fn(Rows)?;
 
 	let Row = Rows
@@ -35,7 +34,6 @@ where
 
 	for Name in std::iter::once(Row.EnvironmentOverride)
 		.chain(Row.Aliases.iter().copied())
-
 	{
 		if let Some(Value) = Lookup(Name) {
 			let Trimmed = Value.trim();

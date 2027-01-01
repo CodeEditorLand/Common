@@ -1,30 +1,29 @@
 //! # Common::Boundary::Files::Named_Files: collects files under `Directory` whose file name is one of `Names`
 
 /// Collects files under `Directory` whose file name is one of `Names`.
-pub fn Fn(Directory:&Path, Names:&[&str], Out:&mut Vec<String>) {
-
-	let Skip_File = |Name:&str| !Names.contains(&Name);
+pub fn Fn(Directory: &Path, Names: &[&str], Out: &mut Vec<String>) {
+	let Skip_File = |Name: &str| !Names.contains(&Name);
 
 	let Options = Hosted::Scan::Options::ScanOptionsRow {
-		Extensions:&[],
+		Extensions: &[],
 
-		Suffixes:&[],
+		Suffixes: &[],
 
-		Skip_Directories:&[],
+		Skip_Directories: &[],
 
-		Skip_Directory_Prefix:&[],
+		Skip_Directory_Prefix: &[],
 
-		Skip_File:Some(&Skip_File),
+		Skip_File: Some(&Skip_File),
 
-		Excluded:&[],
+		Excluded: &[],
 
-		Root:None,
+		Root: None,
 
-		Max_Bytes:None,
+		Max_Bytes: None,
 
-		Follow_Links:true,
+		Follow_Links: true,
 
-		Refuse_Errors:false,
+		Refuse_Errors: false,
 	};
 
 	for Path in Hosted::Scan::Files::Fn(Directory, &Options) {

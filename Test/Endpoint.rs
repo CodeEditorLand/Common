@@ -27,7 +27,6 @@ fn Row_Of(
 
 	Aliases: &'static [&'static str],
 ) -> Row {
-
 	Row {
 		Service: Box::leak(Service.to_string().into_boxed_str()),
 
@@ -47,7 +46,6 @@ fn Row_Of(
 
 #[test]
 fn Authored_Table_Is_Valid_And_Carries_The_Fixed_Defaults() {
-
 	assert_eq!(Validate::Fn(Table::Rows), Ok(()));
 
 	let Ports: Vec<u16> =
@@ -64,10 +62,8 @@ fn Authored_Table_Is_Valid_And_Carries_The_Fixed_Defaults() {
 
 #[test]
 fn Duplicate_Binding_And_Override_Are_Refused() {
-
 	let Binding = [
 		Row_Of("A", 50051, "LAND_A_PORT", &[]),
-
 		Row_Of("B", 50051, "LAND_B_PORT", &[]),
 	];
 
@@ -75,32 +71,27 @@ fn Duplicate_Binding_And_Override_Are_Refused() {
 
 	let Override = [
 		Row_Of("A", 50051, "LAND_A_PORT", &["LAND_SHARED_PORT"]),
-
 		Row_Of("B", 50052, "LAND_SHARED_PORT", &[]),
 	];
 
 	assert_eq!(
 		Validate::Fn(&Override),
-
 		Err(Error::Duplicate_Override("LAND_SHARED_PORT".to_string()))
 	);
 
 	let Service = [
 		Row_Of("A", 50051, "LAND_A_PORT", &[]),
-
 		Row_Of("A", 50052, "LAND_B_PORT", &[]),
 	];
 
 	assert_eq!(
 		Validate::Fn(&Service),
-
 		Err(Error::Duplicate_Service("A".to_string()))
 	);
 }
 
 #[test]
 fn Resolve_Prefers_Primary_Then_Alias_Then_Default() {
-
 	let Unset = |_: &str| None;
 
 	assert_eq!(Resolve::Fn(Table::Rows, "MountaingRPC", Unset), Ok(50051));
@@ -109,7 +100,6 @@ fn Resolve_Prefers_Primary_Then_Alias_Then_Default() {
 
 	assert_eq!(
 		Resolve::Fn(Table::Rows, "MountainDebugREPLProbe", Unset),
-
 		Ok(5052)
 	);
 
@@ -139,12 +129,10 @@ fn Resolve_Prefers_Primary_Then_Alias_Then_Default() {
 
 #[test]
 fn Resolve_Refuses_Invalid_Overrides_And_Unknown_Services() {
-
 	let Invalid = |_: &str| Some("not-a-port".to_string());
 
 	assert_eq!(
 		Resolve::Fn(Table::Rows, "MountaingRPC", Invalid),
-
 		Err(Error::Invalid_Override(
 			"NetworkMountainPort=not-a-port".to_string()
 		))
@@ -154,7 +142,6 @@ fn Resolve_Refuses_Invalid_Overrides_And_Unknown_Services() {
 
 	assert!(matches!(
 		Resolve::Fn(Table::Rows, "CocoongRPC", Zero),
-
 		Err(Error::Invalid_Override(_))
 	));
 
@@ -162,7 +149,6 @@ fn Resolve_Refuses_Invalid_Overrides_And_Unknown_Services() {
 
 	assert_eq!(
 		Resolve::Fn(Table::Rows, "Missing", Unset),
-
 		Err(Error::Unknown_Service("Missing".to_string()))
 	);
 }

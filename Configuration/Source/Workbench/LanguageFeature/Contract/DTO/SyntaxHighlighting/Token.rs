@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `SyntaxHighlightingToken`: one dense, offset-free token (`Length`, `Foreground` index into
-//!   the result's `ColorMap`, and `FontStyle` bitmask), fields serialised
-//!   `camelCase`.
+//! - `SyntaxHighlightingToken`: one dense, offset-free token (`Length`,
+//!   `Foreground` index into the result's `ColorMap`, and `FontStyle` bitmask),
+//!   fields serialised `camelCase`.
 
 /// One colored run of characters.
 #[derive(
@@ -13,13 +13,13 @@
 #[serde(rename_all = "camelCase")]
 pub struct SyntaxHighlightingToken {
 	/// The number of characters the token spans.
-	pub Length:u32,
+	pub Length: u32,
 
 	/// The index into `Struct::ColorMap` selecting this run's foreground.
-	pub Foreground:u32,
+	pub Foreground: u32,
 
 	/// The font style bitmask (see `SyntaxHighlightingTokenFontStyle`).
-	pub FontStyle:u8,
+	pub FontStyle: u8,
 }
 
 use serde::{Deserialize, Serialize};

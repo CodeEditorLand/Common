@@ -10,8 +10,8 @@
 //!   `Unknown` (mechanism: `match`).
 //! - `MUST NOT` return `Retry` for any failure whose transport classification
 //!   is not retryable (mechanism: early `if !Retryable`).
-//! - Refuses an undeclared effect: `Effect::DecisionEffectEnum::Unknown` never retries
-//!   automatically (mechanism: `match` arm returning `Unresolved`).
+//! - Refuses an undeclared effect: `Effect::DecisionEffectEnum::Unknown` never
+//!   retries automatically (mechanism: `match` arm returning `Unresolved`).
 //! - The flat `Decision::Fn` alias keeps direct callers working.
 //!
 //! ## Limits
@@ -31,7 +31,6 @@ pub mod Commit;
 /// The retry verdict.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum RetryDecisionEnum {
-
 	/// Replay the operation.
 	Retry,
 

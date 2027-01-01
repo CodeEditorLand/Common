@@ -5,11 +5,13 @@
 //! - `Trait: Has::EnvironmentHas + Send + Sync + 'static` declares
 //!   `Run<TCapabilityProvider, TError, TOutput>(&self, Effect:
 //!   Action::EffectActionRow<Arc<TCapabilityProvider>, TError, TOutput>) ->
-//!   Result<TOutput, TError>` with the `Requires::EnvironmentRequires<TCapabilityProvider>`
-//!   bound on `Self::EnvironmentType`.
+//!   Result<TOutput, TError>` with the
+//!   `Requires::EnvironmentRequires<TCapabilityProvider>` bound on
+//!   `Self::EnvironmentType`.
 //! - `MUST` obtain the capability from its environment before invoking the
-//!   effect: `Self::EnvironmentType: Requires::EnvironmentRequires<TCapabilityProvider>` is a
-//!   bound on `Run` (mechanism: type).
+//!   effect: `Self::EnvironmentType:
+//!   Requires::EnvironmentRequires<TCapabilityProvider>` is a bound on `Run`
+//!   (mechanism: type).
 //! - Blanket `impl<TRunTime: Trait> Trait for Arc<TRunTime>` delegates `Run` to
 //!   `(**self).Run(Effect)` (mechanism: impl).
 //!
@@ -23,7 +25,6 @@
 /// The core trait for any runtime capable of executing actions.
 #[async_trait]
 pub trait EffectRunTime: Has::EnvironmentHas + Send + Sync + 'static {
-
 	/// Executes an effect using the environment provided by the runtime.
 	///
 	/// The runtime is responsible for acquiring the necessary capability from
@@ -35,15 +36,17 @@ pub trait EffectRunTime: Has::EnvironmentHas + Send + Sync + 'static {
 	async fn Run<TCapabilityProvider, TError, TOutput>(
 		&self,
 
-		Effect:Action::EffectActionRow<Arc<TCapabilityProvider>, TError, TOutput>,
+		Effect: Action::EffectActionRow<
+			Arc<TCapabilityProvider>,
+			TError,
+			TOutput,
+		>,
 	) -> Result<TOutput, TError>
 	where
 		TCapabilityProvider: ?Sized + Send + Sync + 'static,
-
-		Self::EnvironmentType: Requires::EnvironmentRequires<TCapabilityProvider>,
-
+		Self::EnvironmentType:
+			Requires::EnvironmentRequires<TCapabilityProvider>,
 		TError: From<Common::ErrorCommon> + Send + Sync + 'static,
-
 		TOutput: Send + Sync + 'static;
 }
 

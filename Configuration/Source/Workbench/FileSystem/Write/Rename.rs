@@ -3,8 +3,9 @@
 //! ## Contract
 //!
 //! - `Fn(Source: PathBuf, Target: PathBuf, Overwrite: bool) ->
-//!   Action::EffectActionRow<Arc<dyn Writer::ContractWriter>, Common::Enum, ()>`: builds an
-//!   effect that calls `Writer::ContractWriter::Rename(Source, Target, Overwrite)`.
+//!   Action::EffectActionRow<Arc<dyn Writer::ContractWriter>, Common::Enum,
+//!   ()>`: builds an effect that calls `Writer::ContractWriter::Rename(Source,
+//!   Target, Overwrite)`.
 //! - `MUST NOT` swallow a failure: the effect returns the provider's
 //!   `Result<(), Common::Enum>` unchanged (mechanism: `Result`).
 //!
@@ -21,22 +22,27 @@
 /// The returned effect resolves to `Common::Enum` when
 /// `Writer::ContractWriter::Rename` fails.
 pub fn Fn(
-	Source:PathBuf,
+	Source: PathBuf,
 
-	Target:PathBuf,
+	Target: PathBuf,
 
-	Overwrite:bool,
-) -> Action::EffectActionRow<Arc<dyn Writer::ContractWriter>, Common::ErrorCommon, ()> {
+	Overwrite: bool,
+) -> Action::EffectActionRow<
+	Arc<dyn Writer::ContractWriter>,
+	Common::ErrorCommon,
+	(),
+> {
+	Action::EffectActionRow::New(Arc::new(
+		move |Writer: Arc<dyn Writer::ContractWriter>| {
+			let SourceClone = Source.clone();
 
-	Action::EffectActionRow::New(Arc::new(move |Writer:Arc<dyn Writer::ContractWriter>| {
-		let SourceClone = Source.clone();
+			let TargetClone = Target.clone();
 
-		let TargetClone = Target.clone();
-
-		Box::pin(async move {
-			Writer.Rename(&SourceClone, &TargetClone, Overwrite).await
-		})
-	}))
+			Box::pin(async move {
+				Writer.Rename(&SourceClone, &TargetClone, Overwrite).await
+			})
+		},
+	))
 }
 
 use std::{path::PathBuf, sync::Arc};

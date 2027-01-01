@@ -16,19 +16,16 @@
 #[derive(Serialize, Deserialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
 pub struct DTOLocation {
-
 	/// The URI of the resource.
 	#[serde(rename = "uri", alias = "uRI", with = "URLSerializationHelper")]
-	pub URI:Url,
+	pub URI: Url,
 
 	/// The range within the resource.
-	pub Range:Range::DTORange,
+	pub Range: Range::DTORange,
 }
 
 use serde::{Deserialize, Serialize};
-
 use url::Url;
 
 use super::Range;
-
 use crate::Utility::URLSerializationHelper;

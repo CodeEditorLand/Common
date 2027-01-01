@@ -2,8 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `EnvironmentHas` declares `type EnvironmentType: Environment::RuntimeEnvironment` and
-//!   `GetEnvironment(&self) -> Arc<Self::EnvironmentType>`.
+//! - `EnvironmentHas` declares `type EnvironmentType:
+//!   Environment::RuntimeEnvironment` and `GetEnvironment(&self) ->
+//!   Arc<Self::EnvironmentType>`.
 //! - `MUST` expose the environment as a shared `Arc` (mechanism: return type).
 //! - Blanket `impl<T: Trait> Trait for Arc<T>` delegates to
 //!   `(**self).GetEnvironment()` (mechanism: impl).
@@ -20,7 +21,6 @@
 /// provide access to the environment it manages so that actions can be
 /// executed with the correct context and capabilities.
 pub trait EnvironmentHas {
-
 	/// The specific, concrete type of the environment this struct holds.
 	type EnvironmentType: EnvironmentTrait;
 

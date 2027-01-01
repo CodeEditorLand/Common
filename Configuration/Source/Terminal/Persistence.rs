@@ -22,45 +22,43 @@
 /// One terminal persistence/setting row.
 #[derive(Clone, Copy, Debug)]
 pub struct Row {
-
 	/// Stable row id.
-	pub ID:&'static str,
+	pub ID: &'static str,
 
 	/// Generated Rust constant suffix (`Setting_<Symbol>`).
-	pub Symbol:&'static str,
+	pub Symbol: &'static str,
 
 	/// Setting or storage key (`""` for `StorageKey` rows owned elsewhere).
-	pub Key:&'static str,
+	pub Key: &'static str,
 
 	/// Setting category.
-	pub Kind:Kind,
+	pub Kind: Kind,
 
 	/// Value type.
-	pub ValueType:ValueType,
+	pub ValueType: ValueType,
 
 	/// Default value as text (`<dynamic>` when product/runtime derived).
-	pub Default:&'static str,
+	pub Default: &'static str,
 
 	/// Allowed enum values (empty when unrestricted).
-	pub EnumValues:&'static [&'static str],
+	pub EnumValues: &'static [&'static str],
 
 	/// Configuration scope (`window`, `application` or `workspace`).
-	pub Scope:&'static str,
+	pub Scope: &'static str,
 
 	/// Whether Land currently reads or writes the key.
-	pub Implemented:bool,
+	pub Implemented: bool,
 
 	/// Owning component.
-	pub Owner:&'static str,
+	pub Owner: &'static str,
 
 	/// Upstream or Land citation.
-	pub Upstream:&'static str,
+	pub Upstream: &'static str,
 }
 
 /// Setting category.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Kind {
-
 	/// Platform-independent setting key.
 	Setting,
 
@@ -77,7 +75,6 @@ pub enum Kind {
 /// Setting value type.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum ValueType {
-
 	/// Boolean.
 	Boolean,
 

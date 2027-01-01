@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Trait: Environment::RuntimeEnvironment + Send + Sync` declares `ExecuteCommand`,
-//!   `RegisterCommand`, `UnregisterCommand` and `GetAllCommands`; each returns
-//!   `Result<_, Common::Enum>`.
+//! - `Trait: Environment::RuntimeEnvironment + Send + Sync` declares
+//!   `ExecuteCommand`, `RegisterCommand`, `UnregisterCommand` and
+//!   `GetAllCommands`; each returns `Result<_, Common::Enum>`.
 //! - `MUST` route every command operation through these four methods: a native
 //!   Rust command and a sidecar-proxied command are both reached here
 //!   (mechanism: the trait is the only capability the `Command` effects
@@ -23,8 +23,8 @@
 /// Implemented by `MountainEnvironment`, which owns the registry that serves
 /// the command palette and programmatic execution.
 #[async_trait]
-pub trait CommandExecutor: Environment::RuntimeEnvironment + Send + Sync {
-
+pub trait CommandExecutor:
+	Environment::RuntimeEnvironment + Send + Sync {
 	/// Executes a command with the given identifier and arguments.
 	///
 	/// `Argument` is a `serde_json::Value` holding the command's arguments.
@@ -36,9 +36,9 @@ pub trait CommandExecutor: Environment::RuntimeEnvironment + Send + Sync {
 	async fn ExecuteCommand(
 		&self,
 
-		CommandIdentifier:String,
+		CommandIdentifier: String,
 
-		Argument:Value,
+		Argument: Value,
 	) -> Result<Value, Common::ErrorCommon>;
 
 	/// Registers a command that is implemented in an external sidecar process.
@@ -52,9 +52,9 @@ pub trait CommandExecutor: Environment::RuntimeEnvironment + Send + Sync {
 	async fn RegisterCommand(
 		&self,
 
-		SideCarIdentifier:String,
+		SideCarIdentifier: String,
 
-		CommandIdentifier:String,
+		CommandIdentifier: String,
 	) -> Result<(), Common::ErrorCommon>;
 
 	/// Unregisters a command previously registered by a sidecar.
@@ -68,9 +68,9 @@ pub trait CommandExecutor: Environment::RuntimeEnvironment + Send + Sync {
 	async fn UnregisterCommand(
 		&self,
 
-		SideCarIdentifier:String,
+		SideCarIdentifier: String,
 
-		CommandIdentifier:String,
+		CommandIdentifier: String,
 	) -> Result<(), Common::ErrorCommon>;
 
 	/// Retrieves the identifiers of all currently registered commands, native
@@ -83,7 +83,6 @@ pub trait CommandExecutor: Environment::RuntimeEnvironment + Send + Sync {
 }
 
 use async_trait::async_trait;
-
 use serde_json::Value;
 
 use crate::{Environment, Error::Common};

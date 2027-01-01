@@ -3,7 +3,6 @@
 /// Executing a one-shot action returns the wrapped function's result.
 #[test]
 fn Fn() {
-
 	assert_eq!(
 		tokio::runtime::Runtime::new().expect("runtime").block_on(
 			ActionOnce::<u32, String, u32>::New(Box::new(|Value| {
@@ -11,7 +10,6 @@ fn Fn() {
 			}))
 			.Execute(41)
 		),
-
 		Ok(42)
 	);
 }

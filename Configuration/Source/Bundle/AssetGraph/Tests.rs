@@ -7,8 +7,7 @@ use bbtree::unsync::BBTreeSet;
 use super::{Classify, Collect, Model::Node, Read, Validate, Write};
 
 /// A unique scratch directory for one test.
-fn Scratch(Name:&str) -> std::path::PathBuf {
-
+fn Scratch(Name: &str) -> std::path::PathBuf {
 	let Path = std::env::temp_dir()
 		.join(format!("land-asset-graph-{}-{Name}", std::process::id()));
 
@@ -20,8 +19,7 @@ fn Scratch(Name:&str) -> std::path::PathBuf {
 }
 
 /// Write one relative file under `Root`, creating parents.
-fn Put(Root:&std::path::Path, Relative:&str, Bytes:&[u8]) {
-
+fn Put(Root: &std::path::Path, Relative: &str, Bytes: &[u8]) {
 	let At = Root.join(Relative);
 
 	std::fs::create_dir_all(At.parent().expect("parent")).expect("mkdir");
@@ -34,41 +32,35 @@ fn Put(Root:&std::path::Path, Relative:&str, Bytes:&[u8]) {
 /// declared special routes; unknown extensions take the asset fallback.
 #[test]
 fn classify_is_total_and_falls_back_to_asset() {
-
 	for Path in [
 		"Static/Application/vs/loader.js",
-
 		"Static/Application/vs/workbench/workbench.desktop.main.css",
-
 		"_astro/app.js.map",
-
 		"Static/Application/vs/nls.js",
-
 		"Static/Application/product.json",
-
 		"Static/Application/vs/workbench/contrib/terminal/browser/media/xterm.worker.js",
-
 		"Static/Application/vs/base/browser/ui/codicons/codicon/codicon.ttf",
-
 		"Static/Application/vs/base/browser/ui/codicons/codicon/codicon.woff2",
-
 		"Static/Application/vs/base/browser/ui/codicons/codicon/codicon.svg",
-
 		"Static/Application/vs/base/browser/ui/codicons/codicon/codicon.wasm",
-
 		"Static/Application/vs/base/browser/ui/codicons/codicon/codicon.unknown",
-
 		"index.html",
 	] {
 		let (Kind, MIME, Route) = Classify::Fn(Path);
 
 		assert!(!Kind.is_empty(), "{Path} has a kind");
 
-		assert!(!MIME.is_empty() && MIME.contains('/'), "{Path} has a bare MIME");
+		assert!(
+			!MIME.is_empty() && MIME.contains('/'),
+			"{Path} has a bare MIME"
+		);
 
 		assert!(
-			Route == Kind || matches!(Route, "css-shim" | "no-content" | "nls" | "product"),
-
+			Route == Kind
+				|| matches!(
+					Route,
+					"css-shim" | "no-content" | "nls" | "product"
+				),
 			"{Path} route {Route} must be the kind or a declared special route"
 		);
 	}
@@ -81,8 +73,9 @@ fn classify_is_total_and_falls_back_to_asset() {
 
 	assert_eq!(Map_Route, "no-content");
 
-	let (Css_Kind, Css_MIME, Css_Route) =
-		Classify::Fn("Static/Application/vs/workbench/workbench.desktop.main.css");
+	let (Css_Kind, Css_MIME, Css_Route) = Classify::Fn(
+		"Static/Application/vs/workbench/workbench.desktop.main.css",
+	);
 
 	assert_eq!(Css_Kind, "style");
 
@@ -99,8 +92,9 @@ fn classify_is_total_and_falls_back_to_asset() {
 	assert_eq!(Worker_Route, "worker");
 
 	assert_eq!(
-		Classify::Fn("Static/Application/vs/base/browser/ui/codicons/codicon/codicon.unknown"),
-
+		Classify::Fn(
+			"Static/Application/vs/base/browser/ui/codicons/codicon/codicon.unknown"
+		),
 		("asset", "application/octet-stream", "asset")
 	);
 }
@@ -108,7 +102,6 @@ fn classify_is_total_and_falls_back_to_asset() {
 /// Collection hashes only the paths the predicate selects and sorts nodes.
 #[test]
 fn collect_hashes_selectively_and_sorts() {
-
 	let Root = Scratch("collect");
 
 	Put(&Root, "index.html", b"<!doctype html>");
@@ -117,7 +110,7 @@ fn collect_hashes_selectively_and_sorts() {
 
 	Put(&Root, "Static/Application/vs/app.css", b"body{}");
 
-	let Graph = Collect::Fn(&Root, |Relative:&str| Relative == "index.html")
+	let Graph = Collect::Fn(&Root, |Relative: &str| Relative == "index.html")
 		.expect("collect");
 
 	assert_eq!(Graph.Schema, "land.rest.asset-graph.v1");
@@ -126,8 +119,8 @@ fn collect_hashes_selectively_and_sorts() {
 
 	assert_eq!(
 		Graph.TotalBytes,
-
-		(b"<!doctype html>".len() + b"export {};".len() + b"body{}".len()) as u64
+		(b"<!doctype html>".len() + b"export {};".len() + b"body{}".len())
+			as u64
 	);
 
 	assert_eq!(Graph.Nodes[0].Path, "Static/Application/vs/app.css");
@@ -136,7 +129,10 @@ fn collect_hashes_selectively_and_sorts() {
 
 	assert_eq!(Graph.Nodes[2].Path, "index.html");
 
-	assert_eq!(Graph.Nodes[0].Route, "css-shim", "workbench CSS takes the shim route");
+	assert_eq!(
+		Graph.Nodes[0].Route, "css-shim",
+		"workbench CSS takes the shim route"
+	);
 
 	assert_eq!(Graph.Nodes[0].SHA256, None);
 
@@ -156,7 +152,6 @@ fn collect_hashes_selectively_and_sorts() {
 /// A large multi-chunk graph round-trips and an unchanged rewrite is skipped.
 #[test]
 fn write_large_graph_round_trips_and_skips_unchanged() {
-
 	let Root = Scratch("large-write");
 
 	Put(&Root, "index.html", b"<html></html>");
@@ -165,17 +160,17 @@ fn write_large_graph_round_trips_and_skips_unchanged() {
 
 	for Index in 0..1024 {
 		Graph.Nodes.push(Node {
-			Path:format!("Static/Application/vs/generated/{Index:05}.js"),
+			Path: format!("Static/Application/vs/generated/{Index:05}.js"),
 
-			Kind:String::from("script"),
+			Kind: String::from("script"),
 
-			MIME:String::from("application/javascript"),
+			MIME: String::from("application/javascript"),
 
-			Route:String::from("script"),
+			Route: String::from("script"),
 
-			Bytes:Index as u64,
+			Bytes: Index as u64,
 
-			SHA256:Some("a".repeat(64)),
+			SHA256: Some("a".repeat(64)),
 		});
 	}
 
@@ -191,7 +186,10 @@ fn write_large_graph_round_trips_and_skips_unchanged() {
 
 	let Serialized = std::fs::metadata(&At).expect("stat").len();
 
-	assert!(Serialized > 64 * 1024, "expected a multi-chunk graph, got {Serialized} bytes");
+	assert!(
+		Serialized > 64 * 1024,
+		"expected a multi-chunk graph, got {Serialized} bytes"
+	);
 
 	let First = std::fs::metadata(&At).expect("stat").modified().ok();
 
@@ -209,7 +207,6 @@ fn write_large_graph_round_trips_and_skips_unchanged() {
 /// Missing required paths and duplicate case-folded paths are refused.
 #[test]
 fn validate_refuses_missing_and_duplicate() {
-
 	let Root = Scratch("validate");
 
 	Put(&Root, "index.html", b"x");
@@ -220,24 +217,23 @@ fn validate_refuses_missing_and_duplicate() {
 
 	assert!(
 		Validate::Fn(&Graph, &["Worker.js"]).is_err(),
-
 		"missing required asset must fail"
 	);
 
 	let mut Duplicate = Graph.clone();
 
 	Duplicate.Nodes.push(Node {
-		Path:String::from("INDEX.HTML"),
+		Path: String::from("INDEX.HTML"),
 
-		Kind:String::from("document"),
+		Kind: String::from("document"),
 
-		MIME:String::from("text/html"),
+		MIME: String::from("text/html"),
 
-		Route:String::from("document"),
+		Route: String::from("document"),
 
-		Bytes:1,
+		Bytes: 1,
 
-		SHA256:None,
+		SHA256: None,
 	});
 
 	Duplicate.Count = Duplicate.Nodes.len();
@@ -248,7 +244,6 @@ fn validate_refuses_missing_and_duplicate() {
 
 	assert!(
 		Validate::Fn(&Duplicate, &[]).is_err(),
-
 		"case-folded duplicate path must fail"
 	);
 
@@ -264,7 +259,6 @@ fn validate_refuses_missing_and_duplicate() {
 /// Unreferenced names the nodes the expected set does not contain.
 #[test]
 fn unreferenced_lists_stale_nodes() {
-
 	let Root = Scratch("unreferenced");
 
 	Put(&Root, "index.html", b"x");
@@ -273,11 +267,11 @@ fn unreferenced_lists_stale_nodes() {
 
 	let Graph = Collect::Fn(&Root, |_| false).expect("collect");
 
-	let Expected:BBTreeSet<String> = ["index.html".to_string()].into_iter().collect();
+	let Expected: BBTreeSet<String> =
+		["index.html".to_string()].into_iter().collect();
 
 	assert_eq!(
 		Validate::Unreferenced(&Graph, &Expected),
-
 		vec![String::from("Static/Application/vs/stale.js")]
 	);
 
@@ -287,7 +281,6 @@ fn unreferenced_lists_stale_nodes() {
 /// Write is idempotent and Read round-trips the validated graph.
 #[test]
 fn write_and_read_round_trip() {
-
 	let Root = Scratch("roundtrip");
 
 	Put(&Root, "index.html", b"<html></html>");

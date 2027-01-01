@@ -35,5 +35,6 @@ pub mod PlatformSignature;
 /// The detached Ed25519 verifier for update packages and manifests.
 pub mod UpdateSignature;
 
-/// The Wind bridge tile and redirect schema rows projected into Wind's generated registries.
+/// The Wind bridge tile and redirect schema rows projected into Wind's
+/// generated registries.
 pub mod WindBridge;

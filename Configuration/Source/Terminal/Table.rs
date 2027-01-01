@@ -28,2760 +28,2539 @@
 //!
 //! - Static compile-time data only; no host probing or configuration reads.
 
-const NoAliases:&[&str] = &[];
+const NoAliases: &[&str] = &[];
 
-const NoExecutables:&[&str] = &[];
+const NoExecutables: &[&str] = &[];
 
-const NoArgs:&[&str] = &[];
+const NoArgs: &[&str] = &[];
 
-const NoEnvironment:&[(&str, &str)] = &[];
+const NoEnvironment: &[(&str, &str)] = &[];
 
-const NoEnumValues:&[&str] = &[];
+const NoEnumValues: &[&str] = &[];
 
 /// The 21 upstream shell families.
-pub const ShellRows:&[super::Shell::Row] = &[
+pub const ShellRows: &[super::Shell::Row] = &[
 	super::Shell::Row {
+		ID: "sh",
 
-		ID:"sh",
+		Symbol: "Sh",
 
-		Symbol:"Sh",
+		UpstreamName: "Sh",
 
-		UpstreamName:"Sh",
+		Family: super::Shell::Family::Posix,
 
-		Family:super::Shell::Family::Posix,
+		VanillaValue: Some(1),
 
-		VanillaValue:Some(1),
+		VanillaKeys: &["sh"],
 
-		VanillaKeys:&["sh"],
+		LandType: super::Shell::LandType::Unknown,
 
-		LandType:super::Shell::LandType::Unknown,
+		ProfileName: "sh",
 
-		ProfileName:"sh",
+		Aliases: &["sh", "sh.exe"],
 
-		Aliases:&["sh", "sh.exe"],
+		Executables: &["sh"],
 
-		Executables:&["sh"],
+		WindowsExecutables: NoExecutables,
 
-		WindowsExecutables:NoExecutables,
+		EnvironmentFirst: None,
 
-		EnvironmentFirst:None,
+		GitBashProbe: false,
 
-		GitBashProbe:false,
+		Integration: None,
 
-		Integration:None,
-
-		Upstream:"vs/platform/terminal/common/terminal.ts:144-152 (PosixShellType.Sh); vs/workbench/api/common/extHostTypes.ts:861-876 (TerminalShellType.Sh)",
+		Upstream: "vs/platform/terminal/common/terminal.ts:144-152 (PosixShellType.Sh); vs/workbench/api/common/extHostTypes.ts:861-876 (TerminalShellType.Sh)",
 	},
-
 	super::Shell::Row {
+		ID: "bash",
 
-		ID:"bash",
+		Symbol: "Bash",
 
-		Symbol:"Bash",
+		UpstreamName: "Bash",
 
-		UpstreamName:"Bash",
+		Family: super::Shell::Family::Posix,
 
-		Family:super::Shell::Family::Posix,
+		VanillaValue: Some(2),
 
-		VanillaValue:Some(2),
+		VanillaKeys: &["bash"],
 
-		VanillaKeys:&["bash"],
+		LandType: super::Shell::LandType::Bash,
 
-		LandType:super::Shell::LandType::Bash,
+		ProfileName: "bash",
 
-		ProfileName:"bash",
+		Aliases: &["bash", "bash.exe"],
 
-		Aliases:&["bash", "bash.exe"],
+		Executables: &["bash"],
 
-		Executables:&["bash"],
+		WindowsExecutables: NoExecutables,
 
-		WindowsExecutables:NoExecutables,
+		EnvironmentFirst: None,
 
-		EnvironmentFirst:None,
+		GitBashProbe: false,
 
-		GitBashProbe:false,
-
-		Integration:Some(super::Shell::Integration {
-			Script:"bash.rc",
-			Kind:super::Shell::InjectionKind::ArgumentsAfter,
+		Integration: Some(super::Shell::Integration {
+			Script: "bash.rc",
+			Kind: super::Shell::InjectionKind::ArgumentsAfter,
 		}),
 
-		Upstream:"vs/platform/terminal/common/terminal.ts:144-152 (PosixShellType.Bash); vs/workbench/api/common/extHostTypes.ts:861-876; Land Terminal/Computation/Compute.rs",
+		Upstream: "vs/platform/terminal/common/terminal.ts:144-152 (PosixShellType.Bash); vs/workbench/api/common/extHostTypes.ts:861-876; Land Terminal/Computation/Compute.rs",
 	},
-
 	super::Shell::Row {
+		ID: "fish",
 
-		ID:"fish",
+		Symbol: "Fish",
 
-		Symbol:"Fish",
+		UpstreamName: "Fish",
 
-		UpstreamName:"Fish",
+		Family: super::Shell::Family::Posix,
 
-		Family:super::Shell::Family::Posix,
+		VanillaValue: Some(3),
 
-		VanillaValue:Some(3),
+		VanillaKeys: &["fish"],
 
-		VanillaKeys:&["fish"],
+		LandType: super::Shell::LandType::Fish,
 
-		LandType:super::Shell::LandType::Fish,
+		ProfileName: "fish",
 
-		ProfileName:"fish",
+		Aliases: &["fish", "fish.exe"],
 
-		Aliases:&["fish", "fish.exe"],
+		Executables: &["fish"],
 
-		Executables:&["fish"],
+		WindowsExecutables: NoExecutables,
 
-		WindowsExecutables:NoExecutables,
+		EnvironmentFirst: None,
 
-		EnvironmentFirst:None,
+		GitBashProbe: false,
 
-		GitBashProbe:false,
-
-		Integration:Some(super::Shell::Integration {
-			Script:"fish.fish",
-			Kind:super::Shell::InjectionKind::InitCommand,
+		Integration: Some(super::Shell::Integration {
+			Script: "fish.fish",
+			Kind: super::Shell::InjectionKind::InitCommand,
 		}),
 
-		Upstream:"vs/platform/terminal/common/terminal.ts:144-152 (PosixShellType.Fish); vs/workbench/api/common/extHostTypes.ts:861-876; Land Terminal/Computation/Compute.rs",
+		Upstream: "vs/platform/terminal/common/terminal.ts:144-152 (PosixShellType.Fish); vs/workbench/api/common/extHostTypes.ts:861-876; Land Terminal/Computation/Compute.rs",
 	},
-
 	super::Shell::Row {
+		ID: "csh",
 
-		ID:"csh",
+		Symbol: "Csh",
 
-		Symbol:"Csh",
+		UpstreamName: "Csh",
 
-		UpstreamName:"Csh",
+		Family: super::Shell::Family::Posix,
 
-		Family:super::Shell::Family::Posix,
+		VanillaValue: Some(4),
 
-		VanillaValue:Some(4),
+		VanillaKeys: &["csh"],
 
-		VanillaKeys:&["csh"],
+		LandType: super::Shell::LandType::Unknown,
 
-		LandType:super::Shell::LandType::Unknown,
+		ProfileName: "csh",
 
-		ProfileName:"csh",
+		Aliases: NoAliases,
 
-		Aliases:NoAliases,
+		Executables: NoExecutables,
 
-		Executables:NoExecutables,
+		WindowsExecutables: NoExecutables,
 
-		WindowsExecutables:NoExecutables,
+		EnvironmentFirst: None,
 
-		EnvironmentFirst:None,
+		GitBashProbe: false,
 
-		GitBashProbe:false,
+		Integration: None,
 
-		Integration:None,
-
-		Upstream:"vs/platform/terminal/common/terminal.ts:144-152 (PosixShellType.Csh); vs/workbench/api/common/extHostTypes.ts:861-876",
+		Upstream: "vs/platform/terminal/common/terminal.ts:144-152 (PosixShellType.Csh); vs/workbench/api/common/extHostTypes.ts:861-876",
 	},
-
 	super::Shell::Row {
+		ID: "ksh",
 
-		ID:"ksh",
+		Symbol: "Ksh",
 
-		Symbol:"Ksh",
+		UpstreamName: "Ksh",
 
-		UpstreamName:"Ksh",
+		Family: super::Shell::Family::Posix,
 
-		Family:super::Shell::Family::Posix,
+		VanillaValue: Some(5),
 
-		VanillaValue:Some(5),
+		VanillaKeys: &["ksh"],
 
-		VanillaKeys:&["ksh"],
+		LandType: super::Shell::LandType::Unknown,
 
-		LandType:super::Shell::LandType::Unknown,
+		ProfileName: "ksh",
 
-		ProfileName:"ksh",
+		Aliases: NoAliases,
 
-		Aliases:NoAliases,
+		Executables: NoExecutables,
 
-		Executables:NoExecutables,
+		WindowsExecutables: NoExecutables,
 
-		WindowsExecutables:NoExecutables,
+		EnvironmentFirst: None,
 
-		EnvironmentFirst:None,
+		GitBashProbe: false,
 
-		GitBashProbe:false,
+		Integration: None,
 
-		Integration:None,
-
-		Upstream:"vs/platform/terminal/common/terminal.ts:144-152 (PosixShellType.Ksh); vs/workbench/api/common/extHostTypes.ts:861-876",
+		Upstream: "vs/platform/terminal/common/terminal.ts:144-152 (PosixShellType.Ksh); vs/workbench/api/common/extHostTypes.ts:861-876",
 	},
-
 	super::Shell::Row {
+		ID: "zsh",
 
-		ID:"zsh",
+		Symbol: "Zsh",
 
-		Symbol:"Zsh",
+		UpstreamName: "Zsh",
 
-		UpstreamName:"Zsh",
+		Family: super::Shell::Family::Posix,
 
-		Family:super::Shell::Family::Posix,
+		VanillaValue: Some(6),
 
-		VanillaValue:Some(6),
+		VanillaKeys: &["zsh"],
 
-		VanillaKeys:&["zsh"],
+		LandType: super::Shell::LandType::Zsh,
 
-		LandType:super::Shell::LandType::Zsh,
+		ProfileName: "zsh",
 
-		ProfileName:"zsh",
+		Aliases: &["zsh", "zsh.exe"],
 
-		Aliases:&["zsh", "zsh.exe"],
+		Executables: &["zsh"],
 
-		Executables:&["zsh"],
+		WindowsExecutables: NoExecutables,
 
-		WindowsExecutables:NoExecutables,
+		EnvironmentFirst: None,
 
-		EnvironmentFirst:None,
+		GitBashProbe: false,
 
-		GitBashProbe:false,
-
-		Integration:Some(super::Shell::Integration {
-			Script:"zsh.zsh",
-			Kind:super::Shell::InjectionKind::ZdotDirectory,
+		Integration: Some(super::Shell::Integration {
+			Script: "zsh.zsh",
+			Kind: super::Shell::InjectionKind::ZdotDirectory,
 		}),
 
-		Upstream:"vs/platform/terminal/common/terminal.ts:144-152 (PosixShellType.Zsh); vs/workbench/api/common/extHostTypes.ts:861-876; Land Terminal/Computation/Compute.rs",
+		Upstream: "vs/platform/terminal/common/terminal.ts:144-152 (PosixShellType.Zsh); vs/workbench/api/common/extHostTypes.ts:861-876; Land Terminal/Computation/Compute.rs",
 	},
-
 	super::Shell::Row {
+		ID: "cmd",
 
-		ID:"cmd",
+		Symbol: "CommandPrompt",
 
-		Symbol:"CommandPrompt",
+		UpstreamName: "CommandPrompt",
 
-		UpstreamName:"CommandPrompt",
+		Family: super::Shell::Family::Windows,
 
-		Family:super::Shell::Family::Windows,
+		VanillaValue: Some(7),
 
-		VanillaValue:Some(7),
+		VanillaKeys: &["cmd", "commandprompt"],
 
-		VanillaKeys:&["cmd", "commandprompt"],
+		LandType: super::Shell::LandType::Unknown,
 
-		LandType:super::Shell::LandType::Unknown,
+		ProfileName: "Command Prompt",
 
-		ProfileName:"Command Prompt",
+		Aliases: &["command prompt", "cmd", "cmd.exe"],
 
-		Aliases:&["command prompt", "cmd", "cmd.exe"],
+		Executables: &["cmd"],
 
-		Executables:&["cmd"],
+		WindowsExecutables: NoExecutables,
 
-		WindowsExecutables:NoExecutables,
+		EnvironmentFirst: Some("COMSPEC"),
 
-		EnvironmentFirst:Some("COMSPEC"),
+		GitBashProbe: false,
 
-		GitBashProbe:false,
+		Integration: None,
 
-		Integration:None,
-
-		Upstream:"vs/platform/terminal/common/terminal.ts:153-157 (WindowsShellType.CommandPrompt); vs/workbench/api/common/extHostTypes.ts:861-876; Land Terminal/Discovery/ResolveNamedShell.rs",
+		Upstream: "vs/platform/terminal/common/terminal.ts:153-157 (WindowsShellType.CommandPrompt); vs/workbench/api/common/extHostTypes.ts:861-876; Land Terminal/Discovery/ResolveNamedShell.rs",
 	},
-
 	super::Shell::Row {
+		ID: "gitbash",
 
-		ID:"gitbash",
+		Symbol: "GitBash",
 
-		Symbol:"GitBash",
+		UpstreamName: "GitBash",
 
-		UpstreamName:"GitBash",
+		Family: super::Shell::Family::Windows,
 
-		Family:super::Shell::Family::Windows,
+		VanillaValue: Some(8),
 
-		VanillaValue:Some(8),
+		VanillaKeys: &["gitbash"],
 
-		VanillaKeys:&["gitbash"],
+		LandType: super::Shell::LandType::Unknown,
 
-		LandType:super::Shell::LandType::Unknown,
+		ProfileName: "Git Bash",
 
-		ProfileName:"Git Bash",
+		Aliases: &["git bash"],
 
-		Aliases:&["git bash"],
+		Executables: &["bash"],
 
-		Executables:&["bash"],
+		WindowsExecutables: NoExecutables,
 
-		WindowsExecutables:NoExecutables,
+		EnvironmentFirst: None,
 
-		EnvironmentFirst:None,
+		GitBashProbe: true,
 
-		GitBashProbe:true,
+		Integration: None,
 
-		Integration:None,
-
-		Upstream:"vs/platform/terminal/common/terminal.ts:153-157 (WindowsShellType.GitBash); vs/platform/terminal/node/terminalProfiles.ts:111-115,296-301; Land Terminal/Discovery/GitBashPath.rs",
+		Upstream: "vs/platform/terminal/common/terminal.ts:153-157 (WindowsShellType.GitBash); vs/platform/terminal/node/terminalProfiles.ts:111-115,296-301; Land Terminal/Discovery/GitBashPath.rs",
 	},
-
 	super::Shell::Row {
+		ID: "wsl",
 
-		ID:"wsl",
+		Symbol: "Wsl",
 
-		Symbol:"Wsl",
+		UpstreamName: "Wsl",
 
-		UpstreamName:"Wsl",
+		Family: super::Shell::Family::Windows,
 
-		Family:super::Shell::Family::Windows,
+		VanillaValue: None,
 
-		VanillaValue:None,
+		VanillaKeys: NoAliases,
 
-		VanillaKeys:NoAliases,
+		LandType: super::Shell::LandType::Unknown,
 
-		LandType:super::Shell::LandType::Unknown,
+		ProfileName: "WSL",
 
-		ProfileName:"WSL",
+		Aliases: NoAliases,
 
-		Aliases:NoAliases,
+		Executables: NoExecutables,
 
-		Executables:NoExecutables,
+		WindowsExecutables: NoExecutables,
 
-		WindowsExecutables:NoExecutables,
+		EnvironmentFirst: None,
 
-		EnvironmentFirst:None,
+		GitBashProbe: false,
 
-		GitBashProbe:false,
+		Integration: None,
 
-		Integration:None,
-
-		Upstream:"vs/platform/terminal/common/terminal.ts:153-157 (WindowsShellType.Wsl); vs/platform/terminal/node/terminalProfiles.ts:357-399",
+		Upstream: "vs/platform/terminal/common/terminal.ts:153-157 (WindowsShellType.Wsl); vs/platform/terminal/node/terminalProfiles.ts:357-399",
 	},
-
 	super::Shell::Row {
+		ID: "pwsh",
 
-		ID:"pwsh",
+		Symbol: "PowerShell",
 
-		Symbol:"PowerShell",
+		UpstreamName: "PowerShell",
 
-		UpstreamName:"PowerShell",
+		Family: super::Shell::Family::General,
 
-		Family:super::Shell::Family::General,
+		VanillaValue: Some(9),
 
-		VanillaValue:Some(9),
+		VanillaKeys: &["powershell"],
 
-		VanillaKeys:&["powershell"],
+		LandType: super::Shell::LandType::PowerShell,
 
-		LandType:super::Shell::LandType::PowerShell,
+		ProfileName: "PowerShell",
 
-		ProfileName:"PowerShell",
+		Aliases: &["powershell", "powershell core", "pwsh", "pwsh.exe"],
 
-		Aliases:&["powershell", "powershell core", "pwsh", "pwsh.exe"],
+		Executables: &["pwsh"],
 
-		Executables:&["pwsh"],
+		WindowsExecutables: &["pwsh", "powershell"],
 
-		WindowsExecutables:&["pwsh", "powershell"],
+		EnvironmentFirst: None,
 
-		EnvironmentFirst:None,
+		GitBashProbe: false,
 
-		GitBashProbe:false,
-
-		Integration:Some(super::Shell::Integration {
-			Script:"powershell.ps1",
-			Kind:super::Shell::InjectionKind::PowerShell,
+		Integration: Some(super::Shell::Integration {
+			Script: "powershell.ps1",
+			Kind: super::Shell::InjectionKind::PowerShell,
 		}),
 
-		Upstream:"vs/platform/terminal/common/terminal.ts:159-171 (GeneralShellType.PowerShell); vs/workbench/api/common/extHostTypes.ts:861-876 (TerminalShellType.PowerShell); Land Terminal/Discovery/ResolveNamedShell.rs",
+		Upstream: "vs/platform/terminal/common/terminal.ts:159-171 (GeneralShellType.PowerShell); vs/workbench/api/common/extHostTypes.ts:861-876 (TerminalShellType.PowerShell); Land Terminal/Discovery/ResolveNamedShell.rs",
 	},
-
 	super::Shell::Row {
+		ID: "powershell",
 
-		ID:"powershell",
+		Symbol: "WindowsPowerShell",
 
-		Symbol:"WindowsPowerShell",
+		UpstreamName: "PowerShell",
 
-		UpstreamName:"PowerShell",
+		Family: super::Shell::Family::General,
 
-		Family:super::Shell::Family::General,
+		VanillaValue: Some(9),
 
-		VanillaValue:Some(9),
+		VanillaKeys: NoAliases,
 
-		VanillaKeys:NoAliases,
+		LandType: super::Shell::LandType::PowerShell,
 
-		LandType:super::Shell::LandType::PowerShell,
+		ProfileName: "Windows PowerShell",
 
-		ProfileName:"Windows PowerShell",
+		Aliases: &["windows powershell", "powershell.exe"],
 
-		Aliases:&["windows powershell", "powershell.exe"],
+		Executables: &["powershell"],
 
-		Executables:&["powershell"],
+		WindowsExecutables: &["powershell"],
 
-		WindowsExecutables:&["powershell"],
+		EnvironmentFirst: None,
 
-		EnvironmentFirst:None,
+		GitBashProbe: false,
 
-		GitBashProbe:false,
-
-		Integration:Some(super::Shell::Integration {
-			Script:"powershell.ps1",
-			Kind:super::Shell::InjectionKind::PowerShell,
+		Integration: Some(super::Shell::Integration {
+			Script: "powershell.ps1",
+			Kind: super::Shell::InjectionKind::PowerShell,
 		}),
 
-		Upstream:"vs/platform/terminal/node/terminalProfiles.ts:106-110 (Windows PowerShell); vs/workbench/api/common/extHostTypes.ts:861-876; Land Terminal/Computation/Compute.rs",
+		Upstream: "vs/platform/terminal/node/terminalProfiles.ts:106-110 (Windows PowerShell); vs/workbench/api/common/extHostTypes.ts:861-876; Land Terminal/Computation/Compute.rs",
 	},
-
 	super::Shell::Row {
+		ID: "python",
 
-		ID:"python",
+		Symbol: "Python",
 
-		Symbol:"Python",
+		UpstreamName: "Python",
 
-		UpstreamName:"Python",
+		Family: super::Shell::Family::General,
 
-		Family:super::Shell::Family::General,
+		VanillaValue: Some(10),
 
-		VanillaValue:Some(10),
+		VanillaKeys: &["python"],
 
-		VanillaKeys:&["python"],
+		LandType: super::Shell::LandType::Unknown,
 
-		LandType:super::Shell::LandType::Unknown,
+		ProfileName: "python",
 
-		ProfileName:"python",
+		Aliases: NoAliases,
 
-		Aliases:NoAliases,
+		Executables: NoExecutables,
 
-		Executables:NoExecutables,
+		WindowsExecutables: NoExecutables,
 
-		WindowsExecutables:NoExecutables,
+		EnvironmentFirst: None,
 
-		EnvironmentFirst:None,
+		GitBashProbe: false,
 
-		GitBashProbe:false,
+		Integration: None,
 
-		Integration:None,
-
-		Upstream:"vs/platform/terminal/common/terminal.ts:159-171 (GeneralShellType.Python); vs/workbench/api/common/extHostTypes.ts:861-876",
+		Upstream: "vs/platform/terminal/common/terminal.ts:159-171 (GeneralShellType.Python); vs/workbench/api/common/extHostTypes.ts:861-876",
 	},
-
 	super::Shell::Row {
+		ID: "julia",
 
-		ID:"julia",
+		Symbol: "Julia",
 
-		Symbol:"Julia",
+		UpstreamName: "Julia",
 
-		UpstreamName:"Julia",
+		Family: super::Shell::Family::General,
 
-		Family:super::Shell::Family::General,
+		VanillaValue: Some(11),
 
-		VanillaValue:Some(11),
+		VanillaKeys: &["julia"],
 
-		VanillaKeys:&["julia"],
+		LandType: super::Shell::LandType::Unknown,
 
-		LandType:super::Shell::LandType::Unknown,
+		ProfileName: "julia",
 
-		ProfileName:"julia",
+		Aliases: NoAliases,
 
-		Aliases:NoAliases,
+		Executables: NoExecutables,
 
-		Executables:NoExecutables,
+		WindowsExecutables: NoExecutables,
 
-		WindowsExecutables:NoExecutables,
+		EnvironmentFirst: None,
 
-		EnvironmentFirst:None,
+		GitBashProbe: false,
 
-		GitBashProbe:false,
+		Integration: None,
 
-		Integration:None,
-
-		Upstream:"vs/platform/terminal/common/terminal.ts:159-171 (GeneralShellType.Julia); vs/workbench/api/common/extHostTypes.ts:861-876",
+		Upstream: "vs/platform/terminal/common/terminal.ts:159-171 (GeneralShellType.Julia); vs/workbench/api/common/extHostTypes.ts:861-876",
 	},
-
 	super::Shell::Row {
+		ID: "nu",
 
-		ID:"nu",
+		Symbol: "NuShell",
 
-		Symbol:"NuShell",
+		UpstreamName: "NuShell",
 
-		UpstreamName:"NuShell",
+		Family: super::Shell::Family::General,
 
-		Family:super::Shell::Family::General,
+		VanillaValue: Some(12),
 
-		VanillaValue:Some(12),
+		VanillaKeys: &["nushell"],
 
-		VanillaKeys:&["nushell"],
+		LandType: super::Shell::LandType::Unknown,
 
-		LandType:super::Shell::LandType::Unknown,
+		ProfileName: "nu",
 
-		ProfileName:"nu",
+		Aliases: NoAliases,
 
-		Aliases:NoAliases,
+		Executables: NoExecutables,
 
-		Executables:NoExecutables,
+		WindowsExecutables: NoExecutables,
 
-		WindowsExecutables:NoExecutables,
+		EnvironmentFirst: None,
 
-		EnvironmentFirst:None,
+		GitBashProbe: false,
 
-		GitBashProbe:false,
+		Integration: None,
 
-		Integration:None,
-
-		Upstream:"vs/platform/terminal/common/terminal.ts:159-171 (GeneralShellType.NuShell); vs/workbench/api/common/extHostTypes.ts:861-876 (TerminalShellType.NuShell)",
+		Upstream: "vs/platform/terminal/common/terminal.ts:159-171 (GeneralShellType.NuShell); vs/workbench/api/common/extHostTypes.ts:861-876 (TerminalShellType.NuShell)",
 	},
-
 	super::Shell::Row {
+		ID: "node",
 
-		ID:"node",
+		Symbol: "Node",
 
-		Symbol:"Node",
+		UpstreamName: "Node",
 
-		UpstreamName:"Node",
+		Family: super::Shell::Family::General,
 
-		Family:super::Shell::Family::General,
+		VanillaValue: Some(13),
 
-		VanillaValue:Some(13),
+		VanillaKeys: &["node"],
 
-		VanillaKeys:&["node"],
+		LandType: super::Shell::LandType::Unknown,
 
-		LandType:super::Shell::LandType::Unknown,
+		ProfileName: "node",
 
-		ProfileName:"node",
+		Aliases: NoAliases,
 
-		Aliases:NoAliases,
+		Executables: NoExecutables,
 
-		Executables:NoExecutables,
+		WindowsExecutables: NoExecutables,
 
-		WindowsExecutables:NoExecutables,
+		EnvironmentFirst: None,
 
-		EnvironmentFirst:None,
+		GitBashProbe: false,
 
-		GitBashProbe:false,
+		Integration: None,
 
-		Integration:None,
-
-		Upstream:"vs/platform/terminal/common/terminal.ts:159-171 (GeneralShellType.Node); vs/workbench/api/common/extHostTypes.ts:861-876",
+		Upstream: "vs/platform/terminal/common/terminal.ts:159-171 (GeneralShellType.Node); vs/workbench/api/common/extHostTypes.ts:861-876",
 	},
-
 	super::Shell::Row {
+		ID: "xonsh",
 
-		ID:"xonsh",
+		Symbol: "Xonsh",
 
-		Symbol:"Xonsh",
+		UpstreamName: "Xonsh",
 
-		UpstreamName:"Xonsh",
+		Family: super::Shell::Family::General,
 
-		Family:super::Shell::Family::General,
+		VanillaValue: Some(14),
 
-		VanillaValue:Some(14),
+		VanillaKeys: &["xonsh"],
 
-		VanillaKeys:&["xonsh"],
+		LandType: super::Shell::LandType::Unknown,
 
-		LandType:super::Shell::LandType::Unknown,
+		ProfileName: "xonsh",
 
-		ProfileName:"xonsh",
+		Aliases: NoAliases,
 
-		Aliases:NoAliases,
+		Executables: NoExecutables,
 
-		Executables:NoExecutables,
+		WindowsExecutables: NoExecutables,
 
-		WindowsExecutables:NoExecutables,
+		EnvironmentFirst: None,
 
-		EnvironmentFirst:None,
+		GitBashProbe: false,
 
-		GitBashProbe:false,
+		Integration: None,
 
-		Integration:None,
-
-		Upstream:"vs/platform/terminal/common/terminal.ts:159-171 (GeneralShellType.Xonsh); vs/workbench/api/common/extHostTypes.ts:861-876",
+		Upstream: "vs/platform/terminal/common/terminal.ts:159-171 (GeneralShellType.Xonsh); vs/workbench/api/common/extHostTypes.ts:861-876",
 	},
-
 	super::Shell::Row {
+		ID: "claude",
 
-		ID:"claude",
+		Symbol: "Claude",
 
-		Symbol:"Claude",
+		UpstreamName: "Claude",
 
-		UpstreamName:"Claude",
+		Family: super::Shell::Family::General,
 
-		Family:super::Shell::Family::General,
+		VanillaValue: None,
 
-		VanillaValue:None,
+		VanillaKeys: NoAliases,
 
-		VanillaKeys:NoAliases,
+		LandType: super::Shell::LandType::Unknown,
 
-		LandType:super::Shell::LandType::Unknown,
+		ProfileName: "claude",
 
-		ProfileName:"claude",
+		Aliases: NoAliases,
 
-		Aliases:NoAliases,
+		Executables: NoExecutables,
 
-		Executables:NoExecutables,
+		WindowsExecutables: NoExecutables,
 
-		WindowsExecutables:NoExecutables,
+		EnvironmentFirst: None,
 
-		EnvironmentFirst:None,
+		GitBashProbe: false,
 
-		GitBashProbe:false,
+		Integration: None,
 
-		Integration:None,
-
-		Upstream:"vs/platform/terminal/common/terminal.ts:159-171 (GeneralShellType.Claude)",
+		Upstream: "vs/platform/terminal/common/terminal.ts:159-171 (GeneralShellType.Claude)",
 	},
-
 	super::Shell::Row {
+		ID: "codex",
 
-		ID:"codex",
+		Symbol: "Codex",
 
-		Symbol:"Codex",
+		UpstreamName: "Codex",
 
-		UpstreamName:"Codex",
+		Family: super::Shell::Family::General,
 
-		Family:super::Shell::Family::General,
+		VanillaValue: None,
 
-		VanillaValue:None,
+		VanillaKeys: NoAliases,
 
-		VanillaKeys:NoAliases,
+		LandType: super::Shell::LandType::Unknown,
 
-		LandType:super::Shell::LandType::Unknown,
+		ProfileName: "codex",
 
-		ProfileName:"codex",
+		Aliases: NoAliases,
 
-		Aliases:NoAliases,
+		Executables: NoExecutables,
 
-		Executables:NoExecutables,
+		WindowsExecutables: NoExecutables,
 
-		WindowsExecutables:NoExecutables,
+		EnvironmentFirst: None,
 
-		EnvironmentFirst:None,
+		GitBashProbe: false,
 
-		GitBashProbe:false,
+		Integration: None,
 
-		Integration:None,
-
-		Upstream:"vs/platform/terminal/common/terminal.ts:159-171 (GeneralShellType.Codex)",
+		Upstream: "vs/platform/terminal/common/terminal.ts:159-171 (GeneralShellType.Codex)",
 	},
-
 	super::Shell::Row {
+		ID: "commandcode",
 
-		ID:"commandcode",
+		Symbol: "CommandCode",
 
-		Symbol:"CommandCode",
+		UpstreamName: "CommandCode",
 
-		UpstreamName:"CommandCode",
+		Family: super::Shell::Family::General,
 
-		Family:super::Shell::Family::General,
+		VanillaValue: None,
 
-		VanillaValue:None,
+		VanillaKeys: NoAliases,
 
-		VanillaKeys:NoAliases,
+		LandType: super::Shell::LandType::Unknown,
 
-		LandType:super::Shell::LandType::Unknown,
+		ProfileName: "commandcode",
 
-		ProfileName:"commandcode",
+		Aliases: NoAliases,
 
-		Aliases:NoAliases,
+		Executables: NoExecutables,
 
-		Executables:NoExecutables,
+		WindowsExecutables: NoExecutables,
 
-		WindowsExecutables:NoExecutables,
+		EnvironmentFirst: None,
 
-		EnvironmentFirst:None,
+		GitBashProbe: false,
 
-		GitBashProbe:false,
+		Integration: None,
 
-		Integration:None,
-
-		Upstream:"vs/platform/terminal/common/terminal.ts:159-171 (GeneralShellType.CommandCode)",
+		Upstream: "vs/platform/terminal/common/terminal.ts:159-171 (GeneralShellType.CommandCode)",
 	},
-
 	super::Shell::Row {
+		ID: "copilot",
 
-		ID:"copilot",
+		Symbol: "Copilot",
 
-		Symbol:"Copilot",
+		UpstreamName: "Copilot",
 
-		UpstreamName:"Copilot",
+		Family: super::Shell::Family::General,
 
-		Family:super::Shell::Family::General,
+		VanillaValue: None,
 
-		VanillaValue:None,
+		VanillaKeys: NoAliases,
 
-		VanillaKeys:NoAliases,
+		LandType: super::Shell::LandType::Unknown,
 
-		LandType:super::Shell::LandType::Unknown,
+		ProfileName: "copilot",
 
-		ProfileName:"copilot",
+		Aliases: NoAliases,
 
-		Aliases:NoAliases,
+		Executables: NoExecutables,
 
-		Executables:NoExecutables,
+		WindowsExecutables: NoExecutables,
 
-		WindowsExecutables:NoExecutables,
+		EnvironmentFirst: None,
 
-		EnvironmentFirst:None,
+		GitBashProbe: false,
 
-		GitBashProbe:false,
+		Integration: None,
 
-		Integration:None,
-
-		Upstream:"vs/platform/terminal/common/terminal.ts:159-171 (GeneralShellType.Copilot)",
+		Upstream: "vs/platform/terminal/common/terminal.ts:159-171 (GeneralShellType.Copilot)",
 	},
-
 	super::Shell::Row {
+		ID: "gemini",
 
-		ID:"gemini",
+		Symbol: "Gemini",
 
-		Symbol:"Gemini",
+		UpstreamName: "Gemini",
 
-		UpstreamName:"Gemini",
+		Family: super::Shell::Family::General,
 
-		Family:super::Shell::Family::General,
+		VanillaValue: None,
 
-		VanillaValue:None,
+		VanillaKeys: NoAliases,
 
-		VanillaKeys:NoAliases,
+		LandType: super::Shell::LandType::Unknown,
 
-		LandType:super::Shell::LandType::Unknown,
+		ProfileName: "gemini",
 
-		ProfileName:"gemini",
+		Aliases: NoAliases,
 
-		Aliases:NoAliases,
+		Executables: NoExecutables,
 
-		Executables:NoExecutables,
+		WindowsExecutables: NoExecutables,
 
-		WindowsExecutables:NoExecutables,
+		EnvironmentFirst: None,
 
-		EnvironmentFirst:None,
+		GitBashProbe: false,
 
-		GitBashProbe:false,
+		Integration: None,
 
-		Integration:None,
-
-		Upstream:"vs/platform/terminal/common/terminal.ts:159-171 (GeneralShellType.Gemini)",
+		Upstream: "vs/platform/terminal/common/terminal.ts:159-171 (GeneralShellType.Gemini)",
 	},
 ];
 
 /// The 12 named profile presets.
-pub const ProfileRows:&[super::Profile::Row] = &[
+pub const ProfileRows: &[super::Profile::Row] = &[
 	super::Profile::Row {
+		Name: "PowerShell",
 
-		Name:"PowerShell",
+		Symbol: "PowerShell",
 
-		Symbol:"PowerShell",
+		Platform: super::Platform::TerminalPlatformEnumType::Windows,
 
-		Platform:super::Platform::TerminalPlatformEnumType::Windows,
+		Source: super::Profile::Source::PowerShell,
 
-		Source:super::Profile::Source::PowerShell,
+		Shell: "pwsh",
 
-		Shell:"pwsh",
+		Executables: &["pwsh", "powershell"],
 
-		Executables:&["pwsh", "powershell"],
+		Args: NoArgs,
 
-		Args:NoArgs,
+		Environment: NoEnvironment,
 
-		Environment:NoEnvironment,
+		AutoDetected: true,
 
-		AutoDetected:true,
-
-		Upstream:"vs/platform/terminal/node/terminalProfiles.ts:101-105,302-306",
+		Upstream: "vs/platform/terminal/node/terminalProfiles.ts:101-105,302-306",
 	},
-
 	super::Profile::Row {
+		Name: "Windows PowerShell",
 
-		Name:"Windows PowerShell",
+		Symbol: "WindowsPowerShell",
 
-		Symbol:"WindowsPowerShell",
+		Platform: super::Platform::TerminalPlatformEnumType::Windows,
 
-		Platform:super::Platform::TerminalPlatformEnumType::Windows,
+		Source: super::Profile::Source::Path,
 
-		Source:super::Profile::Source::Path,
+		Shell: "powershell",
 
-		Shell:"powershell",
+		Executables: &["powershell"],
 
-		Executables:&["powershell"],
+		Args: NoArgs,
 
-		Args:NoArgs,
+		Environment: NoEnvironment,
 
-		Environment:NoEnvironment,
+		AutoDetected: true,
 
-		AutoDetected:true,
-
-		Upstream:"vs/platform/terminal/node/terminalProfiles.ts:106-110",
+		Upstream: "vs/platform/terminal/node/terminalProfiles.ts:106-110",
 	},
-
 	super::Profile::Row {
+		Name: "Command Prompt",
 
-		Name:"Command Prompt",
+		Symbol: "CommandPrompt",
 
-		Symbol:"CommandPrompt",
+		Platform: super::Platform::TerminalPlatformEnumType::Windows,
 
-		Platform:super::Platform::TerminalPlatformEnumType::Windows,
+		Source: super::Profile::Source::Path,
 
-		Source:super::Profile::Source::Path,
+		Shell: "cmd",
 
-		Shell:"cmd",
+		Executables: &["cmd"],
 
-		Executables:&["cmd"],
+		Args: NoArgs,
 
-		Args:NoArgs,
+		Environment: NoEnvironment,
 
-		Environment:NoEnvironment,
+		AutoDetected: true,
 
-		AutoDetected:true,
-
-		Upstream:"vs/platform/terminal/node/terminalProfiles.ts:116-120",
+		Upstream: "vs/platform/terminal/node/terminalProfiles.ts:116-120",
 	},
-
 	super::Profile::Row {
+		Name: "Git Bash",
 
-		Name:"Git Bash",
+		Symbol: "GitBash",
 
-		Symbol:"GitBash",
+		Platform: super::Platform::TerminalPlatformEnumType::Windows,
 
-		Platform:super::Platform::TerminalPlatformEnumType::Windows,
+		Source: super::Profile::Source::GitBash,
 
-		Source:super::Profile::Source::GitBash,
+		Shell: "gitbash",
 
-		Shell:"gitbash",
+		Executables: &["bash"],
 
-		Executables:&["bash"],
+		Args: &["--login", "-i"],
 
-		Args:&["--login", "-i"],
+		Environment: NoEnvironment,
 
-		Environment:NoEnvironment,
+		AutoDetected: true,
 
-		AutoDetected:true,
-
-		Upstream:"vs/platform/terminal/node/terminalProfiles.ts:111-115,296-301,309-346",
+		Upstream: "vs/platform/terminal/node/terminalProfiles.ts:111-115,296-301,309-346",
 	},
-
 	super::Profile::Row {
+		Name: "Cygwin",
 
-		Name:"Cygwin",
+		Symbol: "Cygwin",
 
-		Symbol:"Cygwin",
+		Platform: super::Platform::TerminalPlatformEnumType::Windows,
 
-		Platform:super::Platform::TerminalPlatformEnumType::Windows,
+		Source: super::Profile::Source::Path,
 
-		Source:super::Profile::Source::Path,
+		Shell: "bash",
 
-		Shell:"bash",
+		Executables: NoExecutables,
 
-		Executables:NoExecutables,
+		Args: &["--login"],
 
-		Args:&["--login"],
+		Environment: NoEnvironment,
 
-		Environment:NoEnvironment,
+		AutoDetected: true,
 
-		AutoDetected:true,
-
-		Upstream:"vs/platform/terminal/node/terminalProfiles.ts:121-128",
+		Upstream: "vs/platform/terminal/node/terminalProfiles.ts:121-128",
 	},
-
 	super::Profile::Row {
+		Name: "bash (MSYS2)",
 
-		Name:"bash (MSYS2)",
+		Symbol: "BashMSYS2",
 
-		Symbol:"BashMSYS2",
+		Platform: super::Platform::TerminalPlatformEnumType::Windows,
 
-		Platform:super::Platform::TerminalPlatformEnumType::Windows,
+		Source: super::Profile::Source::Path,
 
-		Source:super::Profile::Source::Path,
+		Shell: "bash",
 
-		Shell:"bash",
+		Executables: NoExecutables,
 
-		Executables:NoExecutables,
+		Args: &["--login", "-i"],
 
-		Args:&["--login", "-i"],
+		Environment: &[("CHERE_INVOKING", "1")],
 
-		Environment:&[("CHERE_INVOKING", "1")],
+		AutoDetected: true,
 
-		AutoDetected:true,
-
-		Upstream:"vs/platform/terminal/node/terminalProfiles.ts:129-138",
+		Upstream: "vs/platform/terminal/node/terminalProfiles.ts:129-138",
 	},
-
 	super::Profile::Row {
+		Name: "Cmder",
 
-		Name:"Cmder",
+		Symbol: "Cmder",
 
-		Symbol:"Cmder",
+		Platform: super::Platform::TerminalPlatformEnumType::Windows,
 
-		Platform:super::Platform::TerminalPlatformEnumType::Windows,
+		Source: super::Profile::Source::Path,
 
-		Source:super::Profile::Source::Path,
+		Shell: "cmd",
 
-		Shell:"cmd",
+		Executables: NoExecutables,
 
-		Executables:NoExecutables,
+		Args: &["/K", "<cmderPath>"],
 
-		Args:&["/K", "<cmderPath>"],
+		Environment: NoEnvironment,
 
-		Environment:NoEnvironment,
+		AutoDetected: true,
 
-		AutoDetected:true,
-
-		Upstream:"vs/platform/terminal/node/terminalProfiles.ts:139-146",
+		Upstream: "vs/platform/terminal/node/terminalProfiles.ts:139-146",
 	},
-
 	super::Profile::Row {
+		Name: "WSL",
 
-		Name:"WSL",
+		Symbol: "Wsl",
 
-		Symbol:"Wsl",
+		Platform: super::Platform::TerminalPlatformEnumType::Windows,
 
-		Platform:super::Platform::TerminalPlatformEnumType::Windows,
+		Source: super::Profile::Source::Wsl,
 
-		Source:super::Profile::Source::Wsl,
+		Shell: "wsl",
 
-		Shell:"wsl",
+		Executables: NoExecutables,
 
-		Executables:NoExecutables,
+		Args: &["-d", "<distro>"],
 
-		Args:&["-d", "<distro>"],
+		Environment: NoEnvironment,
 
-		Environment:NoEnvironment,
+		AutoDetected: false,
 
-		AutoDetected:false,
-
-		Upstream:"vs/platform/terminal/node/terminalProfiles.ts:357-399",
+		Upstream: "vs/platform/terminal/node/terminalProfiles.ts:357-399",
 	},
-
 	super::Profile::Row {
+		Name: "bash",
 
-		Name:"bash",
+		Symbol: "Bash",
 
-		Symbol:"Bash",
+		Platform: super::Platform::TerminalPlatformEnumType::Unix,
 
-		Platform:super::Platform::TerminalPlatformEnumType::Unix,
+		Source: super::Profile::Source::UnixShells,
 
-		Source:super::Profile::Source::UnixShells,
+		Shell: "bash",
 
-		Shell:"bash",
+		Executables: &["bash"],
 
-		Executables:&["bash"],
+		Args: NoArgs,
 
-		Args:NoArgs,
+		Environment: NoEnvironment,
 
-		Environment:NoEnvironment,
+		AutoDetected: true,
 
-		AutoDetected:true,
-
-		Upstream:"vs/platform/terminal/node/terminalProfiles.ts:411-451 (/etc/shells detection)",
+		Upstream: "vs/platform/terminal/node/terminalProfiles.ts:411-451 (/etc/shells detection)",
 	},
-
 	super::Profile::Row {
+		Name: "zsh",
 
-		Name:"zsh",
+		Symbol: "Zsh",
 
-		Symbol:"Zsh",
+		Platform: super::Platform::TerminalPlatformEnumType::Unix,
 
-		Platform:super::Platform::TerminalPlatformEnumType::Unix,
+		Source: super::Profile::Source::UnixShells,
 
-		Source:super::Profile::Source::UnixShells,
+		Shell: "zsh",
 
-		Shell:"zsh",
+		Executables: &["zsh"],
 
-		Executables:&["zsh"],
+		Args: NoArgs,
 
-		Args:NoArgs,
+		Environment: NoEnvironment,
 
-		Environment:NoEnvironment,
+		AutoDetected: true,
 
-		AutoDetected:true,
-
-		Upstream:"vs/platform/terminal/node/terminalProfiles.ts:411-451 (/etc/shells detection)",
+		Upstream: "vs/platform/terminal/node/terminalProfiles.ts:411-451 (/etc/shells detection)",
 	},
-
 	super::Profile::Row {
+		Name: "fish",
 
-		Name:"fish",
+		Symbol: "Fish",
 
-		Symbol:"Fish",
+		Platform: super::Platform::TerminalPlatformEnumType::Unix,
 
-		Platform:super::Platform::TerminalPlatformEnumType::Unix,
+		Source: super::Profile::Source::UnixShells,
 
-		Source:super::Profile::Source::UnixShells,
+		Shell: "fish",
 
-		Shell:"fish",
+		Executables: &["fish"],
 
-		Executables:&["fish"],
+		Args: NoArgs,
 
-		Args:NoArgs,
+		Environment: NoEnvironment,
 
-		Environment:NoEnvironment,
+		AutoDetected: true,
 
-		AutoDetected:true,
-
-		Upstream:"vs/platform/terminal/node/terminalProfiles.ts:411-451 (/etc/shells detection)",
+		Upstream: "vs/platform/terminal/node/terminalProfiles.ts:411-451 (/etc/shells detection)",
 	},
-
 	super::Profile::Row {
+		Name: "sh",
 
-		Name:"sh",
+		Symbol: "Sh",
 
-		Symbol:"Sh",
+		Platform: super::Platform::TerminalPlatformEnumType::Unix,
 
-		Platform:super::Platform::TerminalPlatformEnumType::Unix,
+		Source: super::Profile::Source::UnixShells,
 
-		Source:super::Profile::Source::UnixShells,
+		Shell: "sh",
 
-		Shell:"sh",
+		Executables: &["sh"],
 
-		Executables:&["sh"],
+		Args: NoArgs,
 
-		Args:NoArgs,
+		Environment: NoEnvironment,
 
-		Environment:NoEnvironment,
+		AutoDetected: true,
 
-		AutoDetected:true,
-
-		Upstream:"vs/platform/terminal/node/terminalProfiles.ts:411-451 (/etc/shells detection)",
+		Upstream: "vs/platform/terminal/node/terminalProfiles.ts:411-451 (/etc/shells detection)",
 	},
 ];
 
 /// The ordered platform-default resolution steps and their fallback rows.
-pub const DefaultStepRows:&[super::DefaultStep::Row] = &[
+pub const DefaultStepRows: &[super::DefaultStep::Row] = &[
 	super::DefaultStep::Row {
+		Platform: super::Platform::TerminalPlatformEnumType::Windows,
 
-		Platform:super::Platform::TerminalPlatformEnumType::Windows,
+		Order: 0,
 
-		Order:0,
+		Kind: super::DefaultStep::Kind::Path,
 
-		Kind:super::DefaultStep::Kind::Path,
+		Value: "pwsh",
 
-		Value:"pwsh",
+		Profile: "PowerShell",
 
-		Profile:"PowerShell",
+		Name: "PowerShell",
 
-		Name:"PowerShell",
-
-		Upstream:"vs/platform/terminal/node/terminalProfiles.ts:101-105; Land Terminal/Profiles/PlatformDefaultProfile.rs order",
+		Upstream: "vs/platform/terminal/node/terminalProfiles.ts:101-105; Land Terminal/Profiles/PlatformDefaultProfile.rs order",
 	},
-
 	super::DefaultStep::Row {
+		Platform: super::Platform::TerminalPlatformEnumType::Windows,
 
-		Platform:super::Platform::TerminalPlatformEnumType::Windows,
+		Order: 1,
 
-		Order:1,
+		Kind: super::DefaultStep::Kind::Path,
 
-		Kind:super::DefaultStep::Kind::Path,
+		Value: "powershell",
 
-		Value:"powershell",
+		Profile: "Windows PowerShell",
 
-		Profile:"Windows PowerShell",
+		Name: "Windows PowerShell",
 
-		Name:"Windows PowerShell",
-
-		Upstream:"vs/platform/terminal/node/terminalProfiles.ts:106-110; Land Terminal/Profiles/PlatformDefaultProfile.rs order",
+		Upstream: "vs/platform/terminal/node/terminalProfiles.ts:106-110; Land Terminal/Profiles/PlatformDefaultProfile.rs order",
 	},
-
 	super::DefaultStep::Row {
+		Platform: super::Platform::TerminalPlatformEnumType::Windows,
 
-		Platform:super::Platform::TerminalPlatformEnumType::Windows,
+		Order: 2,
 
-		Order:2,
+		Kind: super::DefaultStep::Kind::Path,
 
-		Kind:super::DefaultStep::Kind::Path,
+		Value: "cmd",
 
-		Value:"cmd",
+		Profile: "Command Prompt",
 
-		Profile:"Command Prompt",
+		Name: "Command Prompt",
 
-		Name:"Command Prompt",
-
-		Upstream:"vs/platform/terminal/node/terminalProfiles.ts:116-120; Land Terminal/Profiles/PlatformDefaultProfile.rs order",
+		Upstream: "vs/platform/terminal/node/terminalProfiles.ts:116-120; Land Terminal/Profiles/PlatformDefaultProfile.rs order",
 	},
-
 	super::DefaultStep::Row {
+		Platform: super::Platform::TerminalPlatformEnumType::Windows,
 
-		Platform:super::Platform::TerminalPlatformEnumType::Windows,
+		Order: 3,
 
-		Order:3,
+		Kind: super::DefaultStep::Kind::Environment,
 
-		Kind:super::DefaultStep::Kind::Environment,
+		Value: "COMSPEC",
 
-		Value:"COMSPEC",
+		Profile: "Command Prompt",
 
-		Profile:"Command Prompt",
+		Name: "Command Prompt",
 
-		Name:"Command Prompt",
-
-		Upstream:"Land Terminal/Profiles/PlatformDefaultProfile.rs COMSPEC fallback",
+		Upstream: "Land Terminal/Profiles/PlatformDefaultProfile.rs COMSPEC fallback",
 	},
-
 	super::DefaultStep::Row {
+		Platform: super::Platform::TerminalPlatformEnumType::Windows,
 
-		Platform:super::Platform::TerminalPlatformEnumType::Windows,
+		Order: 4,
 
-		Order:4,
+		Kind: super::DefaultStep::Kind::Fallback,
 
-		Kind:super::DefaultStep::Kind::Fallback,
+		Value: "cmd.exe",
 
-		Value:"cmd.exe",
+		Profile: "Command Prompt",
 
-		Profile:"Command Prompt",
+		Name: "Command Prompt",
 
-		Name:"Command Prompt",
-
-		Upstream:"Land Terminal/Profiles/PlatformDefaultProfile.rs cmd.exe fallback",
+		Upstream: "Land Terminal/Profiles/PlatformDefaultProfile.rs cmd.exe fallback",
 	},
-
 	super::DefaultStep::Row {
+		Platform: super::Platform::TerminalPlatformEnumType::Unix,
 
-		Platform:super::Platform::TerminalPlatformEnumType::Unix,
+		Order: 0,
 
-		Order:0,
+		Kind: super::DefaultStep::Kind::Environment,
 
-		Kind:super::DefaultStep::Kind::Environment,
+		Value: "SHELL",
 
-		Value:"SHELL",
+		Profile: "",
 
-		Profile:"",
+		Name: "",
 
-		Name:"",
-
-		Upstream:"vs/platform/terminal/node/terminalProfiles.ts:457-465 (getLoginShells); Land Terminal/Profiles/PlatformDefaultProfile.rs SHELL",
+		Upstream: "vs/platform/terminal/node/terminalProfiles.ts:457-465 (getLoginShells); Land Terminal/Profiles/PlatformDefaultProfile.rs SHELL",
 	},
-
 	super::DefaultStep::Row {
+		Platform: super::Platform::TerminalPlatformEnumType::Unix,
 
-		Platform:super::Platform::TerminalPlatformEnumType::Unix,
+		Order: 1,
 
-		Order:1,
+		Kind: super::DefaultStep::Kind::Path,
 
-		Kind:super::DefaultStep::Kind::Path,
+		Value: "bash",
 
-		Value:"bash",
+		Profile: "bash",
 
-		Profile:"bash",
+		Name: "bash",
 
-		Name:"bash",
-
-		Upstream:"Land Terminal/Profiles/PlatformDefaultProfile.rs PATH order",
+		Upstream: "Land Terminal/Profiles/PlatformDefaultProfile.rs PATH order",
 	},
-
 	super::DefaultStep::Row {
+		Platform: super::Platform::TerminalPlatformEnumType::Unix,
 
-		Platform:super::Platform::TerminalPlatformEnumType::Unix,
+		Order: 2,
 
-		Order:2,
+		Kind: super::DefaultStep::Kind::Path,
 
-		Kind:super::DefaultStep::Kind::Path,
+		Value: "zsh",
 
-		Value:"zsh",
+		Profile: "zsh",
 
-		Profile:"zsh",
+		Name: "zsh",
 
-		Name:"zsh",
-
-		Upstream:"Land Terminal/Profiles/PlatformDefaultProfile.rs PATH order",
+		Upstream: "Land Terminal/Profiles/PlatformDefaultProfile.rs PATH order",
 	},
-
 	super::DefaultStep::Row {
+		Platform: super::Platform::TerminalPlatformEnumType::Unix,
 
-		Platform:super::Platform::TerminalPlatformEnumType::Unix,
+		Order: 3,
 
-		Order:3,
+		Kind: super::DefaultStep::Kind::Path,
 
-		Kind:super::DefaultStep::Kind::Path,
+		Value: "fish",
 
-		Value:"fish",
+		Profile: "fish",
 
-		Profile:"fish",
+		Name: "fish",
 
-		Name:"fish",
-
-		Upstream:"Land Terminal/Profiles/PlatformDefaultProfile.rs PATH order",
+		Upstream: "Land Terminal/Profiles/PlatformDefaultProfile.rs PATH order",
 	},
-
 	super::DefaultStep::Row {
+		Platform: super::Platform::TerminalPlatformEnumType::Unix,
 
-		Platform:super::Platform::TerminalPlatformEnumType::Unix,
+		Order: 4,
 
-		Order:4,
+		Kind: super::DefaultStep::Kind::Path,
 
-		Kind:super::DefaultStep::Kind::Path,
+		Value: "sh",
 
-		Value:"sh",
+		Profile: "sh",
 
-		Profile:"sh",
+		Name: "sh",
 
-		Name:"sh",
-
-		Upstream:"Land Terminal/Profiles/PlatformDefaultProfile.rs PATH order",
+		Upstream: "Land Terminal/Profiles/PlatformDefaultProfile.rs PATH order",
 	},
-
 	super::DefaultStep::Row {
+		Platform: super::Platform::TerminalPlatformEnumType::Unix,
 
-		Platform:super::Platform::TerminalPlatformEnumType::Unix,
+		Order: 5,
 
-		Order:5,
+		Kind: super::DefaultStep::Kind::Absolute,
 
-		Kind:super::DefaultStep::Kind::Absolute,
+		Value: "/bin/bash",
 
-		Value:"/bin/bash",
+		Profile: "bash",
 
-		Profile:"bash",
+		Name: "bash",
 
-		Name:"bash",
-
-		Upstream:"Land Terminal/Profiles/PlatformDefaultProfile.rs absolute candidates",
+		Upstream: "Land Terminal/Profiles/PlatformDefaultProfile.rs absolute candidates",
 	},
-
 	super::DefaultStep::Row {
+		Platform: super::Platform::TerminalPlatformEnumType::Unix,
 
-		Platform:super::Platform::TerminalPlatformEnumType::Unix,
+		Order: 6,
 
-		Order:6,
+		Kind: super::DefaultStep::Kind::Absolute,
 
-		Kind:super::DefaultStep::Kind::Absolute,
+		Value: "/bin/zsh",
 
-		Value:"/bin/zsh",
+		Profile: "zsh",
 
-		Profile:"zsh",
+		Name: "zsh",
 
-		Name:"zsh",
-
-		Upstream:"Land Terminal/Profiles/PlatformDefaultProfile.rs absolute candidates",
+		Upstream: "Land Terminal/Profiles/PlatformDefaultProfile.rs absolute candidates",
 	},
-
 	super::DefaultStep::Row {
+		Platform: super::Platform::TerminalPlatformEnumType::Unix,
 
-		Platform:super::Platform::TerminalPlatformEnumType::Unix,
+		Order: 7,
 
-		Order:7,
+		Kind: super::DefaultStep::Kind::Absolute,
 
-		Kind:super::DefaultStep::Kind::Absolute,
+		Value: "/usr/bin/fish",
 
-		Value:"/usr/bin/fish",
+		Profile: "fish",
 
-		Profile:"fish",
+		Name: "fish",
 
-		Name:"fish",
-
-		Upstream:"Land Terminal/Profiles/PlatformDefaultProfile.rs absolute candidates",
+		Upstream: "Land Terminal/Profiles/PlatformDefaultProfile.rs absolute candidates",
 	},
-
 	super::DefaultStep::Row {
+		Platform: super::Platform::TerminalPlatformEnumType::Unix,
 
-		Platform:super::Platform::TerminalPlatformEnumType::Unix,
+		Order: 8,
 
-		Order:8,
+		Kind: super::DefaultStep::Kind::Absolute,
 
-		Kind:super::DefaultStep::Kind::Absolute,
+		Value: "/bin/sh",
 
-		Value:"/bin/sh",
+		Profile: "sh",
 
-		Profile:"sh",
+		Name: "sh",
 
-		Name:"sh",
-
-		Upstream:"Land Terminal/Profiles/PlatformDefaultProfile.rs absolute candidates",
+		Upstream: "Land Terminal/Profiles/PlatformDefaultProfile.rs absolute candidates",
 	},
-
 	super::DefaultStep::Row {
+		Platform: super::Platform::TerminalPlatformEnumType::Unix,
 
-		Platform:super::Platform::TerminalPlatformEnumType::Unix,
+		Order: 9,
 
-		Order:9,
+		Kind: super::DefaultStep::Kind::Fallback,
 
-		Kind:super::DefaultStep::Kind::Fallback,
+		Value: "sh",
 
-		Value:"sh",
+		Profile: "sh",
 
-		Profile:"sh",
+		Name: "sh",
 
-		Name:"sh",
-
-		Upstream:"Land Terminal/Profiles/ResolveDefaultProfile.rs sh fallback",
+		Upstream: "Land Terminal/Profiles/ResolveDefaultProfile.rs sh fallback",
 	},
 ];
 
 /// The terminal environment facts and merge layers.
-pub const EnvironmentRows:&[super::Environment::Row] = &[
+pub const EnvironmentRows: &[super::Environment::Row] = &[
 	super::Environment::Row {
+		Key: "VSCODE_",
 
-		Key:"VSCODE_",
+		Symbol: "VSCodePrefix",
 
-		Symbol:"VSCodePrefix",
+		Value: "",
 
-		Value:"",
+		Kind: super::Environment::Kind::StripPrefix,
 
-		Kind:super::Environment::Kind::StripPrefix,
+		Layer: super::Environment::Layer::Inherited,
 
-		Layer:super::Environment::Layer::Inherited,
+		Platform: super::Platform::TerminalPlatformEnumType::Any,
 
-		Platform:super::Platform::TerminalPlatformEnumType::Any,
+		Implemented: true,
 
-		Implemented:true,
-
-		Upstream:"vs/base/common/processes.ts:123-136 (sanitizeProcessEnvironment); Land TerminalProvider/Contract/ImplTerminalProvider.rs strips VSCODE_*",
+		Upstream: "vs/base/common/processes.ts:123-136 (sanitizeProcessEnvironment); Land TerminalProvider/Contract/ImplTerminalProvider.rs strips VSCODE_*",
 	},
-
 	super::Environment::Row {
+		Key: "ELECTRON_",
 
-		Key:"ELECTRON_",
+		Symbol: "ElectronPrefix",
 
-		Symbol:"ElectronPrefix",
+		Value: "",
 
-		Value:"",
+		Kind: super::Environment::Kind::StripPrefix,
 
-		Kind:super::Environment::Kind::StripPrefix,
+		Layer: super::Environment::Layer::Inherited,
 
-		Layer:super::Environment::Layer::Inherited,
+		Platform: super::Platform::TerminalPlatformEnumType::Any,
 
-		Platform:super::Platform::TerminalPlatformEnumType::Any,
+		Implemented: true,
 
-		Implemented:true,
-
-		Upstream:"vs/base/common/processes.ts:123-136 (sanitizeProcessEnvironment); Land TerminalProvider/Contract/ImplTerminalProvider.rs strips ELECTRON_*",
+		Upstream: "vs/base/common/processes.ts:123-136 (sanitizeProcessEnvironment); Land TerminalProvider/Contract/ImplTerminalProvider.rs strips ELECTRON_*",
 	},
-
 	super::Environment::Row {
+		Key: "TERM_PROGRAM",
 
-		Key:"TERM_PROGRAM",
+		Symbol: "TermProgram",
 
-		Symbol:"TermProgram",
+		Value: "vscode",
 
-		Value:"vscode",
+		Kind: super::Environment::Kind::Set,
 
-		Kind:super::Environment::Kind::Set,
+		Layer: super::Environment::Layer::Identity,
 
-		Layer:super::Environment::Layer::Identity,
+		Platform: super::Platform::TerminalPlatformEnumType::Any,
 
-		Platform:super::Platform::TerminalPlatformEnumType::Any,
+		Implemented: true,
 
-		Implemented:true,
-
-		Upstream:"vs/workbench/contrib/terminal/common/terminalEnvironment.ts:64-73 (addTerminalEnvironmentKeys)",
+		Upstream: "vs/workbench/contrib/terminal/common/terminalEnvironment.ts:64-73 (addTerminalEnvironmentKeys)",
 	},
-
 	super::Environment::Row {
+		Key: "TERM_PROGRAM_VERSION",
 
-		Key:"TERM_PROGRAM_VERSION",
+		Symbol: "TermProgramVersion",
 
-		Symbol:"TermProgramVersion",
+		Value: "<version>",
 
-		Value:"<version>",
+		Kind: super::Environment::Kind::Dynamic,
 
-		Kind:super::Environment::Kind::Dynamic,
+		Layer: super::Environment::Layer::Identity,
 
-		Layer:super::Environment::Layer::Identity,
+		Platform: super::Platform::TerminalPlatformEnumType::Any,
 
-		Platform:super::Platform::TerminalPlatformEnumType::Any,
+		Implemented: false,
 
-		Implemented:false,
-
-		Upstream:"vs/workbench/contrib/terminal/common/terminalEnvironment.ts:64-73 (addTerminalEnvironmentKeys)",
+		Upstream: "vs/workbench/contrib/terminal/common/terminalEnvironment.ts:64-73 (addTerminalEnvironmentKeys)",
 	},
-
 	super::Environment::Row {
+		Key: "COLORTERM",
 
-		Key:"COLORTERM",
+		Symbol: "Colorterm",
 
-		Symbol:"Colorterm",
+		Value: "truecolor",
 
-		Value:"truecolor",
+		Kind: super::Environment::Kind::Set,
 
-		Kind:super::Environment::Kind::Set,
+		Layer: super::Environment::Layer::Identity,
 
-		Layer:super::Environment::Layer::Identity,
+		Platform: super::Platform::TerminalPlatformEnumType::Any,
 
-		Platform:super::Platform::TerminalPlatformEnumType::Any,
+		Implemented: true,
 
-		Implemented:true,
-
-		Upstream:"vs/workbench/contrib/terminal/common/terminalEnvironment.ts:64-73 (addTerminalEnvironmentKeys)",
+		Upstream: "vs/workbench/contrib/terminal/common/terminalEnvironment.ts:64-73 (addTerminalEnvironmentKeys)",
 	},
-
 	super::Environment::Row {
+		Key: "LANG",
 
-		Key:"LANG",
+		Symbol: "Lang",
 
-		Symbol:"Lang",
+		Value: "<locale>",
 
-		Value:"<locale>",
+		Kind: super::Environment::Kind::Dynamic,
 
-		Kind:super::Environment::Kind::Dynamic,
+		Layer: super::Environment::Layer::Identity,
 
-		Layer:super::Environment::Layer::Identity,
+		Platform: super::Platform::TerminalPlatformEnumType::Any,
 
-		Platform:super::Platform::TerminalPlatformEnumType::Any,
+		Implemented: false,
 
-		Implemented:false,
-
-		Upstream:"vs/workbench/contrib/terminal/common/terminalEnvironment.ts:64-73 (addTerminalEnvironmentKeys)",
+		Upstream: "vs/workbench/contrib/terminal/common/terminalEnvironment.ts:64-73 (addTerminalEnvironmentKeys)",
 	},
-
 	super::Environment::Row {
+		Key: "TERM",
 
-		Key:"TERM",
+		Symbol: "Term",
 
-		Symbol:"Term",
+		Value: "xterm-256color",
 
-		Value:"xterm-256color",
+		Kind: super::Environment::Kind::Set,
 
-		Kind:super::Environment::Kind::Set,
+		Layer: super::Environment::Layer::TerminalType,
 
-		Layer:super::Environment::Layer::TerminalType,
+		Platform: super::Platform::TerminalPlatformEnumType::Unix,
 
-		Platform:super::Platform::TerminalPlatformEnumType::Unix,
+		Implemented: true,
 
-		Implemented:true,
-
-		Upstream:"vs/platform/terminal/node/ptyService.ts (node-pty xterm-256color); Land TerminalProvider/Contract/ImplTerminalProvider.rs",
+		Upstream: "vs/platform/terminal/node/ptyService.ts (node-pty xterm-256color); Land TerminalProvider/Contract/ImplTerminalProvider.rs",
 	},
-
 	super::Environment::Row {
+		Key: "VSCODE_NONCE",
 
-		Key:"VSCODE_NONCE",
+		Symbol: "VSCodeNonce",
 
-		Symbol:"VSCodeNonce",
+		Value: "<nonce>",
 
-		Value:"<nonce>",
+		Kind: super::Environment::Kind::Dynamic,
 
-		Kind:super::Environment::Kind::Dynamic,
+		Layer: super::Environment::Layer::Nonce,
 
-		Layer:super::Environment::Layer::Nonce,
+		Platform: super::Platform::TerminalPlatformEnumType::Any,
 
-		Platform:super::Platform::TerminalPlatformEnumType::Any,
+		Implemented: true,
 
-		Implemented:true,
-
-		Upstream:"vs/platform/terminal/node/terminalEnvironment.ts:91-93 (envMixin VSCODE_NONCE)",
+		Upstream: "vs/platform/terminal/node/terminalEnvironment.ts:91-93 (envMixin VSCODE_NONCE)",
 	},
-
 	super::Environment::Row {
+		Key: "VSCODE_INJECTION",
 
-		Key:"VSCODE_INJECTION",
+		Symbol: "VSCodeInjection",
 
-		Symbol:"VSCodeInjection",
+		Value: "1",
 
-		Value:"1",
+		Kind: super::Environment::Kind::Set,
 
-		Kind:super::Environment::Kind::Set,
+		Layer: super::Environment::Layer::ShellIntegration,
 
-		Layer:super::Environment::Layer::ShellIntegration,
+		Platform: super::Platform::TerminalPlatformEnumType::Any,
 
-		Platform:super::Platform::TerminalPlatformEnumType::Any,
+		Implemented: false,
 
-		Implemented:false,
-
-		Upstream:"vs/platform/terminal/node/terminalEnvironment.ts:87-89 (envMixin VSCODE_INJECTION)",
+		Upstream: "vs/platform/terminal/node/terminalEnvironment.ts:87-89 (envMixin VSCODE_INJECTION)",
 	},
-
 	super::Environment::Row {
+		Key: "VSCODE_SHELL_ENV_REPORTING",
 
-		Key:"VSCODE_SHELL_ENV_REPORTING",
+		Symbol: "VSCodeShellEnvironmentReporting",
 
-		Symbol:"VSCodeShellEnvironmentReporting",
+		Value: "PATH,VIRTUAL_ENV,HOME,SHELL,PWD",
 
-		Value:"PATH,VIRTUAL_ENV,HOME,SHELL,PWD",
+		Kind: super::Environment::Kind::Set,
 
-		Kind:super::Environment::Kind::Set,
+		Layer: super::Environment::Layer::ShellIntegration,
 
-		Layer:super::Environment::Layer::ShellIntegration,
+		Platform: super::Platform::TerminalPlatformEnumType::Any,
 
-		Platform:super::Platform::TerminalPlatformEnumType::Any,
+		Implemented: false,
 
-		Implemented:false,
-
-		Upstream:"vs/platform/terminal/node/terminalEnvironment.ts:94-105 (scopedDownShellEnvs)",
+		Upstream: "vs/platform/terminal/node/terminalEnvironment.ts:94-105 (scopedDownShellEnvs)",
 	},
-
 	super::Environment::Row {
+		Key: "VSCODE_STABLE",
 
-		Key:"VSCODE_STABLE",
+		Symbol: "VSCodeStable",
 
-		Symbol:"VSCodeStable",
+		Value: "<1|0>",
 
-		Value:"<1|0>",
+		Kind: super::Environment::Kind::Dynamic,
 
-		Kind:super::Environment::Kind::Dynamic,
+		Layer: super::Environment::Layer::ShellIntegration,
 
-		Layer:super::Environment::Layer::ShellIntegration,
+		Platform: super::Platform::TerminalPlatformEnumType::Any,
 
-		Platform:super::Platform::TerminalPlatformEnumType::Any,
+		Implemented: false,
 
-		Implemented:false,
-
-		Upstream:"vs/platform/terminal/node/terminalEnvironment.ts:122,137,159,193",
+		Upstream: "vs/platform/terminal/node/terminalEnvironment.ts:122,137,159,193",
 	},
-
 	super::Environment::Row {
+		Key: "VSCODE_SHELL_LOGIN",
 
-		Key:"VSCODE_SHELL_LOGIN",
+		Symbol: "VSCodeShellLogin",
 
-		Symbol:"VSCodeShellLogin",
+		Value: "1",
 
-		Value:"1",
+		Kind: super::Environment::Kind::Set,
 
-		Kind:super::Environment::Kind::Set,
+		Layer: super::Environment::Layer::ShellIntegration,
 
-		Layer:super::Environment::Layer::ShellIntegration,
+		Platform: super::Platform::TerminalPlatformEnumType::Any,
 
-		Platform:super::Platform::TerminalPlatformEnumType::Any,
+		Implemented: false,
 
-		Implemented:false,
-
-		Upstream:"vs/platform/terminal/node/terminalEnvironment.ts:128,150,199",
+		Upstream: "vs/platform/terminal/node/terminalEnvironment.ts:128,150,199",
 	},
-
 	super::Environment::Row {
+		Key: "VSCODE_A11Y_MODE",
 
-		Key:"VSCODE_A11Y_MODE",
+		Symbol: "VSCodeAccessibilityMode",
 
-		Symbol:"VSCodeAccessibilityMode",
+		Value: "<0|1>",
 
-		Value:"<0|1>",
+		Kind: super::Environment::Kind::Dynamic,
 
-		Kind:super::Environment::Kind::Dynamic,
+		Layer: super::Environment::Layer::ShellIntegration,
 
-		Layer:super::Environment::Layer::ShellIntegration,
+		Platform: super::Platform::TerminalPlatformEnumType::Windows,
 
-		Platform:super::Platform::TerminalPlatformEnumType::Windows,
+		Implemented: false,
 
-		Implemented:false,
-
-		Upstream:"vs/platform/terminal/node/terminalEnvironment.ts:110",
+		Upstream: "vs/platform/terminal/node/terminalEnvironment.ts:110",
 	},
-
 	super::Environment::Row {
+		Key: "VSCODE_PATH_PREFIX",
 
-		Key:"VSCODE_PATH_PREFIX",
+		Symbol: "VSCodePathPrefix",
 
-		Symbol:"VSCodePathPrefix",
+		Value: "<prepends>",
 
-		Value:"<prepends>",
+		Kind: super::Environment::Kind::Dynamic,
 
-		Kind:super::Environment::Kind::Dynamic,
+		Layer: super::Environment::Layer::ShellIntegration,
 
-		Layer:super::Environment::Layer::ShellIntegration,
+		Platform: super::Platform::TerminalPlatformEnumType::Any,
 
-		Platform:super::Platform::TerminalPlatformEnumType::Any,
+		Implemented: false,
 
-		Implemented:false,
-
-		Upstream:"vs/platform/terminal/node/terminalEnvironment.ts:291-313 (addEnvMixinPathPrefix)",
+		Upstream: "vs/platform/terminal/node/terminalEnvironment.ts:291-313 (addEnvMixinPathPrefix)",
 	},
-
 	super::Environment::Row {
+		Key: "ZDOTDIR",
 
-		Key:"ZDOTDIR",
+		Symbol: "ZdotDirectory",
 
-		Symbol:"ZdotDirectory",
+		Value: "<temp>",
 
-		Value:"<temp>",
+		Kind: super::Environment::Kind::Dynamic,
 
-		Kind:super::Environment::Kind::Dynamic,
+		Layer: super::Environment::Layer::ShellIntegration,
 
-		Layer:super::Environment::Layer::ShellIntegration,
+		Platform: super::Platform::TerminalPlatformEnumType::Unix,
 
-		Platform:super::Platform::TerminalPlatformEnumType::Unix,
+		Implemented: true,
 
-		Implemented:true,
-
-		Upstream:"vs/platform/terminal/node/terminalEnvironment.ts:252; Land Terminal/Computation/Compute.rs zsh ZDOTDIR",
+		Upstream: "vs/platform/terminal/node/terminalEnvironment.ts:252; Land Terminal/Computation/Compute.rs zsh ZDOTDIR",
 	},
-
 	super::Environment::Row {
+		Key: "USER_ZDOTDIR",
 
-		Key:"USER_ZDOTDIR",
+		Symbol: "UserZdotDirectory",
 
-		Symbol:"UserZdotDirectory",
+		Value: "<original>",
 
-		Value:"<original>",
+		Kind: super::Environment::Kind::Dynamic,
 
-		Kind:super::Environment::Kind::Dynamic,
+		Layer: super::Environment::Layer::ShellIntegration,
 
-		Layer:super::Environment::Layer::ShellIntegration,
+		Platform: super::Platform::TerminalPlatformEnumType::Unix,
 
-		Platform:super::Platform::TerminalPlatformEnumType::Unix,
+		Implemented: false,
 
-		Implemented:false,
-
-		Upstream:"vs/platform/terminal/node/terminalEnvironment.ts:253-254",
+		Upstream: "vs/platform/terminal/node/terminalEnvironment.ts:253-254",
 	},
-
 	super::Environment::Row {
+		Key: "VSCODE_SHELL_INTEGRATION",
 
-		Key:"VSCODE_SHELL_INTEGRATION",
+		Symbol: "VSCodeShellIntegration",
 
-		Symbol:"VSCodeShellIntegration",
+		Value: "1",
 
-		Value:"1",
+		Kind: super::Environment::Kind::Set,
 
-		Kind:super::Environment::Kind::Set,
+		Layer: super::Environment::Layer::ShellIntegration,
 
-		Layer:super::Environment::Layer::ShellIntegration,
+		Platform: super::Platform::TerminalPlatformEnumType::Any,
 
-		Platform:super::Platform::TerminalPlatformEnumType::Any,
+		Implemented: true,
 
-		Implemented:true,
-
-		Upstream:"Land Mountain/scripts/shell-integration/*.sh|*.fish|*.ps1 read VSCODE_SHELL_INTEGRATION; Land Terminal/Computation/Compute.rs",
+		Upstream: "Land Mountain/scripts/shell-integration/*.sh|*.fish|*.ps1 read VSCODE_SHELL_INTEGRATION; Land Terminal/Computation/Compute.rs",
 	},
-
 	super::Environment::Row {
+		Key: "LAND_SHELL_INTEGRATION",
 
-		Key:"LAND_SHELL_INTEGRATION",
+		Symbol: "LandShellIntegrationGate",
 
-		Symbol:"LandShellIntegrationGate",
+		Value: "0",
 
-		Value:"0",
+		Kind: super::Environment::Kind::Gate,
 
-		Kind:super::Environment::Kind::Gate,
+		Layer: super::Environment::Layer::ShellIntegration,
 
-		Layer:super::Environment::Layer::ShellIntegration,
+		Platform: super::Platform::TerminalPlatformEnumType::Any,
 
-		Platform:super::Platform::TerminalPlatformEnumType::Any,
+		Implemented: true,
 
-		Implemented:true,
-
-		Upstream:"Land Terminal/Computation/Compute.rs:9-16 (LAND_SHELL_INTEGRATION=0 disables injection)",
+		Upstream: "Land Terminal/Computation/Compute.rs:9-16 (LAND_SHELL_INTEGRATION=0 disables injection)",
 	},
 ];
 
 /// The upstream OSC shell-integration sequences.
-pub const OSCRows:&[super::OSC::Row] = &[
+pub const OSCRows: &[super::OSC::Row] = &[
 	super::OSC::Row {
+		Protocol: super::OSC::Protocol::FinalTerm,
 
-		Protocol:super::OSC::Protocol::FinalTerm,
+		Ps: 133,
 
-		Ps:133,
+		Code: "A",
 
-		Code:"A",
+		LandCode: "A",
 
-		LandCode:"A",
+		Symbol: "FinalTerm_PromptStart",
 
-		Symbol:"FinalTerm_PromptStart",
+		Action: super::OSC::Action::PromptStart,
 
-		Action:super::OSC::Action::PromptStart,
+		Format: "OSC 133 ; A ST",
 
-		Format:"OSC 133 ; A ST",
+		LandFormat: "",
 
-		LandFormat:"",
+		Nonce: super::OSC::Nonce::None,
 
-		Nonce:super::OSC::Nonce::None,
+		Handled: false,
 
-		Handled:false,
-
-		Upstream:"vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:60-66",
+		Upstream: "vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:60-66",
 	},
-
 	super::OSC::Row {
+		Protocol: super::OSC::Protocol::FinalTerm,
 
-		Protocol:super::OSC::Protocol::FinalTerm,
+		Ps: 133,
 
-		Ps:133,
+		Code: "B",
 
-		Code:"B",
+		LandCode: "B",
 
-		LandCode:"B",
+		Symbol: "FinalTerm_CommandStart",
 
-		Symbol:"FinalTerm_CommandStart",
+		Action: super::OSC::Action::CommandStart,
 
-		Action:super::OSC::Action::CommandStart,
+		Format: "OSC 133 ; B ST",
 
-		Format:"OSC 133 ; B ST",
+		LandFormat: "",
 
-		LandFormat:"",
+		Nonce: super::OSC::Nonce::None,
 
-		Nonce:super::OSC::Nonce::None,
+		Handled: false,
 
-		Handled:false,
-
-		Upstream:"vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:68-73",
+		Upstream: "vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:68-73",
 	},
-
 	super::OSC::Row {
+		Protocol: super::OSC::Protocol::FinalTerm,
 
-		Protocol:super::OSC::Protocol::FinalTerm,
+		Ps: 133,
 
-		Ps:133,
+		Code: "C",
 
-		Code:"C",
+		LandCode: "C",
 
-		LandCode:"C",
+		Symbol: "FinalTerm_CommandExecuted",
 
-		Symbol:"FinalTerm_CommandExecuted",
+		Action: super::OSC::Action::CommandExecuted,
 
-		Action:super::OSC::Action::CommandExecuted,
+		Format: "OSC 133 ; C ST",
 
-		Format:"OSC 133 ; C ST",
+		LandFormat: "",
 
-		LandFormat:"",
+		Nonce: super::OSC::Nonce::None,
 
-		Nonce:super::OSC::Nonce::None,
+		Handled: false,
 
-		Handled:false,
-
-		Upstream:"vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:75-80",
+		Upstream: "vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:75-80",
 	},
-
 	super::OSC::Row {
+		Protocol: super::OSC::Protocol::FinalTerm,
 
-		Protocol:super::OSC::Protocol::FinalTerm,
+		Ps: 133,
 
-		Ps:133,
+		Code: "D",
 
-		Code:"D",
+		LandCode: "D",
 
-		LandCode:"D",
+		Symbol: "FinalTerm_CommandFinished",
 
-		Symbol:"FinalTerm_CommandFinished",
+		Action: super::OSC::Action::CommandFinished,
 
-		Action:super::OSC::Action::CommandFinished,
+		Format: "OSC 133 ; D [; <ExitCode>] ST",
 
-		Format:"OSC 133 ; D [; <ExitCode>] ST",
+		LandFormat: "",
 
-		LandFormat:"",
+		Nonce: super::OSC::Nonce::None,
 
-		Nonce:super::OSC::Nonce::None,
+		Handled: false,
 
-		Handled:false,
-
-		Upstream:"vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:82-88",
+		Upstream: "vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:82-88",
 	},
-
 	super::OSC::Row {
+		Protocol: super::OSC::Protocol::VSCode,
 
-		Protocol:super::OSC::Protocol::VSCode,
+		Ps: 633,
 
-		Ps:633,
+		Code: "A",
 
-		Code:"A",
+		LandCode: "A",
 
-		LandCode:"A",
+		Symbol: "VSCode_PromptStart",
 
-		Symbol:"VSCode_PromptStart",
+		Action: super::OSC::Action::PromptStart,
 
-		Action:super::OSC::Action::PromptStart,
+		Format: "OSC 633 ; A ST",
 
-		Format:"OSC 633 ; A ST",
+		LandFormat: "",
 
-		LandFormat:"",
+		Nonce: super::OSC::Nonce::None,
 
-		Nonce:super::OSC::Nonce::None,
+		Handled: true,
 
-		Handled:true,
-
-		Upstream:"vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:103-111",
+		Upstream: "vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:103-111",
 	},
-
 	super::OSC::Row {
+		Protocol: super::OSC::Protocol::VSCode,
 
-		Protocol:super::OSC::Protocol::VSCode,
+		Ps: 633,
 
-		Ps:633,
+		Code: "B",
 
-		Code:"B",
+		LandCode: "B",
 
-		LandCode:"B",
+		Symbol: "VSCode_CommandStart",
 
-		Symbol:"VSCode_CommandStart",
+		Action: super::OSC::Action::CommandStart,
 
-		Action:super::OSC::Action::CommandStart,
+		Format: "OSC 633 ; B ST",
 
-		Format:"OSC 633 ; B ST",
+		LandFormat: "",
 
-		LandFormat:"",
+		Nonce: super::OSC::Nonce::None,
 
-		Nonce:super::OSC::Nonce::None,
+		Handled: true,
 
-		Handled:true,
-
-		Upstream:"vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:113-120",
+		Upstream: "vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:113-120",
 	},
-
 	super::OSC::Row {
+		Protocol: super::OSC::Protocol::VSCode,
 
-		Protocol:super::OSC::Protocol::VSCode,
+		Ps: 633,
 
-		Ps:633,
+		Code: "C",
 
-		Code:"C",
+		LandCode: "C",
 
-		LandCode:"C",
+		Symbol: "VSCode_CommandExecuted",
 
-		Symbol:"VSCode_CommandExecuted",
+		Action: super::OSC::Action::CommandExecuted,
 
-		Action:super::OSC::Action::CommandExecuted,
+		Format: "OSC 633 ; C ST",
 
-		Format:"OSC 633 ; C ST",
+		LandFormat: "",
 
-		LandFormat:"",
+		Nonce: super::OSC::Nonce::None,
 
-		Nonce:super::OSC::Nonce::None,
+		Handled: true,
 
-		Handled:true,
-
-		Upstream:"vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:122-129",
+		Upstream: "vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:122-129",
 	},
-
 	super::OSC::Row {
+		Protocol: super::OSC::Protocol::VSCode,
 
-		Protocol:super::OSC::Protocol::VSCode,
+		Ps: 633,
 
-		Ps:633,
+		Code: "D",
 
-		Code:"D",
+		LandCode: "D",
 
-		LandCode:"D",
+		Symbol: "VSCode_CommandFinished",
 
-		Symbol:"VSCode_CommandFinished",
+		Action: super::OSC::Action::CommandFinished,
 
-		Action:super::OSC::Action::CommandFinished,
+		Format: "OSC 633 ; D [; <ExitCode>] ST",
 
-		Format:"OSC 633 ; D [; <ExitCode>] ST",
+		LandFormat: "",
 
-		LandFormat:"",
+		Nonce: super::OSC::Nonce::None,
 
-		Nonce:super::OSC::Nonce::None,
+		Handled: true,
 
-		Handled:true,
-
-		Upstream:"vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:131-141",
+		Upstream: "vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:131-141",
 	},
-
 	super::OSC::Row {
+		Protocol: super::OSC::Protocol::VSCode,
 
-		Protocol:super::OSC::Protocol::VSCode,
+		Ps: 633,
 
-		Ps:633,
+		Code: "E",
 
-		Code:"E",
+		LandCode: "E",
 
-		LandCode:"E",
+		Symbol: "VSCode_CommandLine",
 
-		Symbol:"VSCode_CommandLine",
+		Action: super::OSC::Action::CommandLine,
 
-		Action:super::OSC::Action::CommandLine,
+		Format: "OSC 633 ; E [; <CommandLine> [; <Nonce>]] ST",
 
-		Format:"OSC 633 ; E [; <CommandLine> [; <Nonce>]] ST",
+		LandFormat: "",
 
-		LandFormat:"",
+		Nonce: super::OSC::Nonce::Optional,
 
-		Nonce:super::OSC::Nonce::Optional,
+		Handled: true,
 
-		Handled:true,
-
-		Upstream:"vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:143-169",
+		Upstream: "vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:143-169",
 	},
-
 	super::OSC::Row {
+		Protocol: super::OSC::Protocol::VSCode,
 
-		Protocol:super::OSC::Protocol::VSCode,
+		Ps: 633,
 
-		Ps:633,
+		Code: "F",
 
-		Code:"F",
+		LandCode: "F",
 
-		LandCode:"F",
+		Symbol: "VSCode_ContinuationStart",
 
-		Symbol:"VSCode_ContinuationStart",
+		Action: super::OSC::Action::ContinuationStart,
 
-		Action:super::OSC::Action::ContinuationStart,
+		Format: "OSC 633 ; F ST",
 
-		Format:"OSC 633 ; F ST",
+		LandFormat: "",
 
-		LandFormat:"",
+		Nonce: super::OSC::Nonce::None,
 
-		Nonce:super::OSC::Nonce::None,
+		Handled: false,
 
-		Handled:false,
-
-		Upstream:"vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:171-178",
+		Upstream: "vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:171-178",
 	},
-
 	super::OSC::Row {
+		Protocol: super::OSC::Protocol::VSCode,
 
-		Protocol:super::OSC::Protocol::VSCode,
+		Ps: 633,
 
-		Ps:633,
+		Code: "G",
 
-		Code:"G",
+		LandCode: "G",
 
-		LandCode:"G",
+		Symbol: "VSCode_ContinuationEnd",
 
-		Symbol:"VSCode_ContinuationEnd",
+		Action: super::OSC::Action::ContinuationEnd,
 
-		Action:super::OSC::Action::ContinuationEnd,
+		Format: "OSC 633 ; G ST",
 
-		Format:"OSC 633 ; G ST",
+		LandFormat: "",
 
-		LandFormat:"",
+		Nonce: super::OSC::Nonce::None,
 
-		Nonce:super::OSC::Nonce::None,
+		Handled: false,
 
-		Handled:false,
-
-		Upstream:"vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:180-187",
+		Upstream: "vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:180-187",
 	},
-
 	super::OSC::Row {
+		Protocol: super::OSC::Protocol::VSCode,
 
-		Protocol:super::OSC::Protocol::VSCode,
+		Ps: 633,
 
-		Ps:633,
+		Code: "H",
 
-		Code:"H",
+		LandCode: "H",
 
-		LandCode:"H",
+		Symbol: "VSCode_RightPromptStart",
 
-		Symbol:"VSCode_RightPromptStart",
+		Action: super::OSC::Action::RightPromptStart,
 
-		Action:super::OSC::Action::RightPromptStart,
+		Format: "OSC 633 ; H ST",
 
-		Format:"OSC 633 ; H ST",
+		LandFormat: "",
 
-		LandFormat:"",
+		Nonce: super::OSC::Nonce::None,
 
-		Nonce:super::OSC::Nonce::None,
+		Handled: false,
 
-		Handled:false,
-
-		Upstream:"vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:189-196",
+		Upstream: "vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:189-196",
 	},
-
 	super::OSC::Row {
+		Protocol: super::OSC::Protocol::VSCode,
 
-		Protocol:super::OSC::Protocol::VSCode,
+		Ps: 633,
 
-		Ps:633,
+		Code: "I",
 
-		Code:"I",
+		LandCode: "I",
 
-		LandCode:"I",
+		Symbol: "VSCode_RightPromptEnd",
 
-		Symbol:"VSCode_RightPromptEnd",
+		Action: super::OSC::Action::RightPromptEnd,
 
-		Action:super::OSC::Action::RightPromptEnd,
+		Format: "OSC 633 ; I ST",
 
-		Format:"OSC 633 ; I ST",
+		LandFormat: "",
 
-		LandFormat:"",
+		Nonce: super::OSC::Nonce::None,
 
-		Nonce:super::OSC::Nonce::None,
+		Handled: false,
 
-		Handled:false,
-
-		Upstream:"vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:198-205",
+		Upstream: "vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:198-205",
 	},
-
 	super::OSC::Row {
+		Protocol: super::OSC::Protocol::VSCode,
 
-		Protocol:super::OSC::Protocol::VSCode,
+		Ps: 633,
 
-		Ps:633,
+		Code: "P",
 
-		Code:"P",
+		LandCode: "P",
 
-		LandCode:"P",
+		Symbol: "VSCode_Property",
 
-		Symbol:"VSCode_Property",
+		Action: super::OSC::Action::Property,
 
-		Action:super::OSC::Action::Property,
+		Format: "OSC 633 ; P ; <Property>=<Value> ST",
 
-		Format:"OSC 633 ; P ; <Property>=<Value> ST",
+		LandFormat: "OSC 633 ; P ; cwd=<path> ST",
 
-		LandFormat:"OSC 633 ; P ; cwd=<path> ST",
+		Nonce: super::OSC::Nonce::None,
 
-		Nonce:super::OSC::Nonce::None,
+		Handled: true,
 
-		Handled:true,
-
-		Upstream:"vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:207-227",
+		Upstream: "vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:207-227",
 	},
-
 	super::OSC::Row {
+		Protocol: super::OSC::Protocol::VSCode,
 
-		Protocol:super::OSC::Protocol::VSCode,
+		Ps: 633,
 
-		Ps:633,
+		Code: "SetMark",
 
-		Code:"SetMark",
+		LandCode: "SetMark",
 
-		LandCode:"SetMark",
+		Symbol: "VSCode_SetMark",
 
-		Symbol:"VSCode_SetMark",
+		Action: super::OSC::Action::SetMark,
 
-		Action:super::OSC::Action::SetMark,
+		Format: "OSC 633 ; SetMark [; Id=<string>] [; Hidden] ST",
 
-		Format:"OSC 633 ; SetMark [; Id=<string>] [; Hidden] ST",
+		LandFormat: "",
 
-		LandFormat:"",
+		Nonce: super::OSC::Nonce::None,
 
-		Nonce:super::OSC::Nonce::None,
+		Handled: false,
 
-		Handled:false,
-
-		Upstream:"vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:229-239",
+		Upstream: "vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:229-239",
 	},
-
 	super::OSC::Row {
+		Protocol: super::OSC::Protocol::VSCode,
 
-		Protocol:super::OSC::Protocol::VSCode,
+		Ps: 633,
 
-		Ps:633,
+		Code: "EnvJson",
 
-		Code:"EnvJson",
+		LandCode: "EnvJSON",
 
-		LandCode:"EnvJSON",
+		Symbol: "VSCode_EnvironmentJSON",
 
-		Symbol:"VSCode_EnvironmentJSON",
+		Action: super::OSC::Action::EnvironmentJSON,
 
-		Action:super::OSC::Action::EnvironmentJSON,
+		Format: "OSC 633 ; EnvJson ; <Environment> ; <Nonce> ST",
 
-		Format:"OSC 633 ; EnvJson ; <Environment> ; <Nonce> ST",
+		LandFormat: "OSC 633 ; EnvJSON ; <Environment> ; <Nonce> ST",
 
-		LandFormat:"OSC 633 ; EnvJSON ; <Environment> ; <Nonce> ST",
+		Nonce: super::OSC::Nonce::Required,
 
-		Nonce:super::OSC::Nonce::Required,
+		Handled: true,
 
-		Handled:true,
-
-		Upstream:"vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:241-253; Land Sky InstallProgressTerminalWorkSpace.ts:2406-2408 (EnvJSON compatibility)",
+		Upstream: "vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:241-253; Land Sky InstallProgressTerminalWorkSpace.ts:2406-2408 (EnvJSON compatibility)",
 	},
-
 	super::OSC::Row {
+		Protocol: super::OSC::Protocol::VSCode,
 
-		Protocol:super::OSC::Protocol::VSCode,
+		Ps: 633,
 
-		Ps:633,
+		Code: "EnvSingleDelete",
 
-		Code:"EnvSingleDelete",
+		LandCode: "EnvSingleDelete",
 
-		LandCode:"EnvSingleDelete",
+		Symbol: "VSCode_EnvironmentDelete",
 
-		Symbol:"VSCode_EnvironmentDelete",
+		Action: super::OSC::Action::EnvironmentDelete,
 
-		Action:super::OSC::Action::EnvironmentDelete,
+		Format: "OSC 633 ; EnvSingleDelete ; <EnvironmentKey> ; <EnvironmentValue> [; <Nonce>] ST",
 
-		Format:"OSC 633 ; EnvSingleDelete ; <EnvironmentKey> ; <EnvironmentValue> [; <Nonce>] ST",
+		LandFormat: "",
 
-		LandFormat:"",
+		Nonce: super::OSC::Nonce::Optional,
 
-		Nonce:super::OSC::Nonce::Optional,
+		Handled: false,
 
-		Handled:false,
-
-		Upstream:"vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:255-265",
+		Upstream: "vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:255-265",
 	},
-
 	super::OSC::Row {
+		Protocol: super::OSC::Protocol::VSCode,
 
-		Protocol:super::OSC::Protocol::VSCode,
+		Ps: 633,
 
-		Ps:633,
+		Code: "EnvSingleStart",
 
-		Code:"EnvSingleStart",
+		LandCode: "EnvSingleStart",
 
-		LandCode:"EnvSingleStart",
+		Symbol: "VSCode_EnvironmentStart",
 
-		Symbol:"VSCode_EnvironmentStart",
+		Action: super::OSC::Action::EnvironmentStart,
 
-		Action:super::OSC::Action::EnvironmentStart,
+		Format: "OSC 633 ; EnvSingleStart ; <Clear> [; <Nonce>] ST",
 
-		Format:"OSC 633 ; EnvSingleStart ; <Clear> [; <Nonce>] ST",
+		LandFormat: "",
 
-		LandFormat:"",
+		Nonce: super::OSC::Nonce::Optional,
 
-		Nonce:super::OSC::Nonce::Optional,
+		Handled: true,
 
-		Handled:true,
-
-		Upstream:"vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:267-278",
+		Upstream: "vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:267-278",
 	},
-
 	super::OSC::Row {
+		Protocol: super::OSC::Protocol::VSCode,
 
-		Protocol:super::OSC::Protocol::VSCode,
+		Ps: 633,
 
-		Ps:633,
+		Code: "EnvSingleEntry",
 
-		Code:"EnvSingleEntry",
+		LandCode: "EnvSingleEntry",
 
-		LandCode:"EnvSingleEntry",
+		Symbol: "VSCode_EnvironmentEntry",
 
-		Symbol:"VSCode_EnvironmentEntry",
+		Action: super::OSC::Action::EnvironmentEntry,
 
-		Action:super::OSC::Action::EnvironmentEntry,
+		Format: "OSC 633 ; EnvSingleEntry ; <EnvironmentKey> ; <EnvironmentValue> [; <Nonce>] ST",
 
-		Format:"OSC 633 ; EnvSingleEntry ; <EnvironmentKey> ; <EnvironmentValue> [; <Nonce>] ST",
+		LandFormat: "",
 
-		LandFormat:"",
+		Nonce: super::OSC::Nonce::Optional,
 
-		Nonce:super::OSC::Nonce::Optional,
+		Handled: true,
 
-		Handled:true,
-
-		Upstream:"vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:280-290",
+		Upstream: "vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:280-290",
 	},
-
 	super::OSC::Row {
+		Protocol: super::OSC::Protocol::VSCode,
 
-		Protocol:super::OSC::Protocol::VSCode,
+		Ps: 633,
 
-		Ps:633,
+		Code: "EnvSingleEnd",
 
-		Code:"EnvSingleEnd",
+		LandCode: "EnvSingleEnd",
 
-		LandCode:"EnvSingleEnd",
+		Symbol: "VSCode_EnvironmentEnd",
 
-		Symbol:"VSCode_EnvironmentEnd",
+		Action: super::OSC::Action::EnvironmentEnd,
 
-		Action:super::OSC::Action::EnvironmentEnd,
+		Format: "OSC 633 ; EnvSingleEnd [; <Nonce>] ST",
 
-		Format:"OSC 633 ; EnvSingleEnd [; <Nonce>] ST",
+		LandFormat: "",
 
-		LandFormat:"",
+		Nonce: super::OSC::Nonce::Optional,
 
-		Nonce:super::OSC::Nonce::Optional,
+		Handled: true,
 
-		Handled:true,
-
-		Upstream:"vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:292-303",
+		Upstream: "vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:292-303",
 	},
-
 	super::OSC::Row {
+		Protocol: super::OSC::Protocol::ITerm,
 
-		Protocol:super::OSC::Protocol::ITerm,
+		Ps: 1337,
 
-		Ps:1337,
+		Code: "SetMark",
 
-		Code:"SetMark",
+		LandCode: "SetMark",
 
-		LandCode:"SetMark",
+		Symbol: "ITerm_SetMark",
 
-		Symbol:"ITerm_SetMark",
+		Action: super::OSC::Action::SetMark,
 
-		Action:super::OSC::Action::SetMark,
+		Format: "OSC 1337 ; SetMark ST",
 
-		Format:"OSC 1337 ; SetMark ST",
+		LandFormat: "",
 
-		LandFormat:"",
+		Nonce: super::OSC::Nonce::None,
 
-		Nonce:super::OSC::Nonce::None,
+		Handled: false,
 
-		Handled:false,
-
-		Upstream:"vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:309-315",
+		Upstream: "vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:309-315",
 	},
-
 	super::OSC::Row {
+		Protocol: super::OSC::Protocol::ITerm,
 
-		Protocol:super::OSC::Protocol::ITerm,
+		Ps: 1337,
 
-		Ps:1337,
+		Code: "CurrentDir",
 
-		Code:"CurrentDir",
+		LandCode: "CurrentDir",
 
-		LandCode:"CurrentDir",
+		Symbol: "ITerm_CurrentDirectory",
 
-		Symbol:"ITerm_CurrentDirectory",
+		Action: super::OSC::Action::CurrentDirectory,
 
-		Action:super::OSC::Action::CurrentDirectory,
+		Format: "OSC 1337 ; CurrentDir=<Cwd> ST",
 
-		Format:"OSC 1337 ; CurrentDir=<Cwd> ST",
+		LandFormat: "",
 
-		LandFormat:"",
+		Nonce: super::OSC::Nonce::None,
 
-		Nonce:super::OSC::Nonce::None,
+		Handled: false,
 
-		Handled:false,
-
-		Upstream:"vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:317-322",
+		Upstream: "vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:317-322",
 	},
-
 	super::OSC::Row {
+		Protocol: super::OSC::Protocol::SetCWD,
 
-		Protocol:super::OSC::Protocol::SetCWD,
+		Ps: 7,
 
-		Ps:7,
+		Code: "",
 
-		Code:"",
+		LandCode: "",
 
-		LandCode:"",
+		Symbol: "SetCWD",
 
-		Symbol:"SetCWD",
+		Action: super::OSC::Action::CurrentDirectory,
 
-		Action:super::OSC::Action::CurrentDirectory,
+		Format: "OSC 7 ; scheme://cwd ST",
 
-		Format:"OSC 7 ; scheme://cwd ST",
+		LandFormat: "",
 
-		LandFormat:"",
+		Nonce: super::OSC::Nonce::None,
 
-		Nonce:super::OSC::Nonce::None,
+		Handled: false,
 
-		Handled:false,
-
-		Upstream:"vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:717-730",
+		Upstream: "vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:717-730",
 	},
-
 	super::OSC::Row {
+		Protocol: super::OSC::Protocol::SetWindowsFriendlyCWD,
 
-		Protocol:super::OSC::Protocol::SetWindowsFriendlyCWD,
+		Ps: 9,
 
-		Ps:9,
+		Code: "9",
 
-		Code:"9",
+		LandCode: "9",
 
-		LandCode:"9",
+		Symbol: "SetWindowsFriendlyCWD",
 
-		Symbol:"SetWindowsFriendlyCWD",
+		Action: super::OSC::Action::SetWindowsFriendlyCWD,
 
-		Action:super::OSC::Action::SetWindowsFriendlyCWD,
+		Format: "OSC 9 ; 9 ; <cwd> ST",
 
-		Format:"OSC 9 ; 9 ; <cwd> ST",
+		LandFormat: "",
 
-		LandFormat:"",
+		Nonce: super::OSC::Nonce::None,
 
-		Nonce:super::OSC::Nonce::None,
+		Handled: false,
 
-		Handled:false,
-
-		Upstream:"vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:704",
+		Upstream: "vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:704",
 	},
 ];
 
 /// The PTY backends.
-pub const PTYRows:&[super::PTY::Row] = &[
+pub const PTYRows: &[super::PTY::Row] = &[
 	super::PTY::Row {
+		ID: "portable-pty",
 
-		ID:"portable-pty",
+		Symbol: "PortablePTY",
 
-		Symbol:"PortablePTY",
+		Status: super::PTY::Status::Implemented,
 
-		Status:super::PTY::Status::Implemented,
+		Platforms: super::Platform::TerminalPlatformEnumType::Any,
 
-		Platforms:super::Platform::TerminalPlatformEnumType::Any,
+		Owner: "Mountain/TerminalProvider::CreateTerminal",
 
-		Owner:"Mountain/TerminalProvider::CreateTerminal",
+		Spawn: "portable_pty::NativePtySystem::openpty + CommandBuilder::spawn_command",
 
-		Spawn:"portable_pty::NativePtySystem::openpty + CommandBuilder::spawn_command",
-
-		Upstream:"Land TerminalProvider/Contract/ImplTerminalProvider.rs:272-289",
+		Upstream: "Land TerminalProvider/Contract/ImplTerminalProvider.rs:272-289",
 	},
-
 	super::PTY::Row {
+		ID: "node-pty",
 
-		ID:"node-pty",
+		Symbol: "NodePTY",
 
-		Symbol:"NodePTY",
+		Status: super::PTY::Status::UpstreamOnly,
 
-		Status:super::PTY::Status::UpstreamOnly,
+		Platforms: super::Platform::TerminalPlatformEnumType::Any,
 
-		Platforms:super::Platform::TerminalPlatformEnumType::Any,
+		Owner: "VS Code ptyHost (vs/platform/terminal/node/terminalProcess.ts)",
 
-		Owner:"VS Code ptyHost (vs/platform/terminal/node/terminalProcess.ts)",
+		Spawn: "node-pty spawn(executable, args, options)",
 
-		Spawn:"node-pty spawn(executable, args, options)",
-
-		Upstream:"vs/platform/terminal/node/terminalProcess.ts:23,322",
+		Upstream: "vs/platform/terminal/node/terminalProcess.ts:23,322",
 	},
-
 	super::PTY::Row {
+		ID: "conpty",
 
-		ID:"conpty",
+		Symbol: "ConPTY",
 
-		Symbol:"ConPTY",
+		Status: super::PTY::Status::UpstreamOnly,
 
-		Status:super::PTY::Status::UpstreamOnly,
+		Platforms: super::Platform::TerminalPlatformEnumType::Windows,
 
-		Platforms:super::Platform::TerminalPlatformEnumType::Windows,
+		Owner: "node-pty Windows backend",
 
-		Owner:"node-pty Windows backend",
+		Spawn: "node-pty useConpty (Windows build >= 18309)",
 
-		Spawn:"node-pty useConpty (Windows build >= 18309)",
-
-		Upstream:"vs/platform/terminal/node/terminalProcess.ts:161-162",
+		Upstream: "vs/platform/terminal/node/terminalProcess.ts:161-162",
 	},
-
 	super::PTY::Row {
+		ID: "winpty",
 
-		ID:"winpty",
+		Symbol: "WinPTY",
 
-		Symbol:"WinPTY",
+		Status: super::PTY::Status::Removed,
 
-		Status:super::PTY::Status::Removed,
+		Platforms: super::Platform::TerminalPlatformEnumType::Windows,
 
-		Platforms:super::Platform::TerminalPlatformEnumType::Windows,
+		Owner: "removed upstream",
 
-		Owner:"removed upstream",
+		Spawn: "",
 
-		Spawn:"",
-
-		Upstream:"vs/platform/terminal/node/terminalProcess.ts:257 (Winpty has been removed)",
+		Upstream: "vs/platform/terminal/node/terminalProcess.ts:257 (Winpty has been removed)",
 	},
 ];
 
 /// The terminal persistence and settings rows.
-pub const PersistenceRows:&[super::Persistence::Row] = &[
+pub const PersistenceRows: &[super::Persistence::Row] = &[
 	super::Persistence::Row {
+		ID: "EnablePersistentSessions",
 
-		ID:"EnablePersistentSessions",
+		Symbol: "EnablePersistentSessions",
 
-		Symbol:"EnablePersistentSessions",
+		Key: "terminal.integrated.enablePersistentSessions",
 
-		Key:"terminal.integrated.enablePersistentSessions",
+		Kind: super::Persistence::Kind::Setting,
 
-		Kind:super::Persistence::Kind::Setting,
+		ValueType: super::Persistence::ValueType::Boolean,
 
-		ValueType:super::Persistence::ValueType::Boolean,
+		Default: "true",
 
-		Default:"true",
+		EnumValues: NoEnumValues,
 
-		EnumValues:NoEnumValues,
+		Scope: "window",
 
-		Scope:"window",
+		Implemented: false,
 
-		Implemented:false,
+		Owner: "Mountain/TerminalProvider (layout storage)",
 
-		Owner:"Mountain/TerminalProvider (layout storage)",
-
-		Upstream:"vs/workbench/contrib/terminal/common/terminalConfiguration.ts:567-571",
+		Upstream: "vs/workbench/contrib/terminal/common/terminalConfiguration.ts:567-571",
 	},
-
 	super::Persistence::Row {
+		ID: "PersistentSessionReviveProcess",
 
-		ID:"PersistentSessionReviveProcess",
+		Symbol: "PersistentSessionReviveProcess",
 
-		Symbol:"PersistentSessionReviveProcess",
+		Key: "terminal.integrated.persistentSessionReviveProcess",
 
-		Key:"terminal.integrated.persistentSessionReviveProcess",
+		Kind: super::Persistence::Kind::Setting,
 
-		Kind:super::Persistence::Kind::Setting,
+		ValueType: super::Persistence::ValueType::String,
 
-		ValueType:super::Persistence::ValueType::String,
+		Default: "onExit",
 
-		Default:"onExit",
+		EnumValues: &["onExit", "onExitAndWindowClose", "never"],
 
-		EnumValues:&["onExit", "onExitAndWindowClose", "never"],
+		Scope: "window",
 
-		Scope:"window",
+		Implemented: false,
 
-		Implemented:false,
+		Owner: "Mountain/TerminalProvider (layout storage)",
 
-		Owner:"Mountain/TerminalProvider (layout storage)",
-
-		Upstream:"vs/workbench/contrib/terminal/common/terminalConfiguration.ts:572-582",
+		Upstream: "vs/workbench/contrib/terminal/common/terminalConfiguration.ts:572-582",
 	},
-
 	super::Persistence::Row {
+		ID: "PersistentSessionScrollback",
 
-		ID:"PersistentSessionScrollback",
+		Symbol: "PersistentSessionScrollback",
 
-		Symbol:"PersistentSessionScrollback",
+		Key: "terminal.integrated.persistentSessionScrollback",
 
-		Key:"terminal.integrated.persistentSessionScrollback",
+		Kind: super::Persistence::Kind::Setting,
 
-		Kind:super::Persistence::Kind::Setting,
+		ValueType: super::Persistence::ValueType::Number,
 
-		ValueType:super::Persistence::ValueType::Number,
+		Default: "100",
 
-		Default:"100",
+		EnumValues: NoEnumValues,
 
-		EnumValues:NoEnumValues,
+		Scope: "application",
 
-		Scope:"application",
+		Implemented: false,
 
-		Implemented:false,
+		Owner: "Mountain/TerminalProvider (layout storage)",
 
-		Owner:"Mountain/TerminalProvider (layout storage)",
-
-		Upstream:"vs/platform/terminal/common/terminalPlatformConfiguration.ts:401-406",
+		Upstream: "vs/platform/terminal/common/terminalPlatformConfiguration.ts:401-406",
 	},
-
 	super::Persistence::Row {
+		ID: "InheritEnv",
 
-		ID:"InheritEnv",
+		Symbol: "InheritEnvironment",
 
-		Symbol:"InheritEnvironment",
+		Key: "terminal.integrated.inheritEnv",
 
-		Key:"terminal.integrated.inheritEnv",
+		Kind: super::Persistence::Kind::Setting,
 
-		Kind:super::Persistence::Kind::Setting,
+		ValueType: super::Persistence::ValueType::Boolean,
 
-		ValueType:super::Persistence::ValueType::Boolean,
+		Default: "true",
 
-		Default:"true",
+		EnumValues: NoEnumValues,
 
-		EnumValues:NoEnumValues,
+		Scope: "application",
 
-		Scope:"application",
+		Implemented: false,
 
-		Implemented:false,
+		Owner: "Mountain/TerminalProvider",
 
-		Owner:"Mountain/TerminalProvider",
-
-		Upstream:"vs/platform/terminal/common/terminalPlatformConfiguration.ts:395-400",
+		Upstream: "vs/platform/terminal/common/terminalPlatformConfiguration.ts:395-400",
 	},
-
 	super::Persistence::Row {
+		ID: "EnvironmentChangesRelaunch",
 
-		ID:"EnvironmentChangesRelaunch",
+		Symbol: "EnvironmentChangesRelaunch",
 
-		Symbol:"EnvironmentChangesRelaunch",
+		Key: "terminal.integrated.environmentChangesRelaunch",
 
-		Key:"terminal.integrated.environmentChangesRelaunch",
+		Kind: super::Persistence::Kind::Setting,
 
-		Kind:super::Persistence::Kind::Setting,
+		ValueType: super::Persistence::ValueType::Boolean,
 
-		ValueType:super::Persistence::ValueType::Boolean,
+		Default: "true",
 
-		Default:"true",
+		EnumValues: NoEnumValues,
 
-		EnumValues:NoEnumValues,
+		Scope: "window",
 
-		Scope:"window",
+		Implemented: false,
 
-		Implemented:false,
+		Owner: "Mountain/TerminalProvider",
 
-		Owner:"Mountain/TerminalProvider",
-
-		Upstream:"vs/workbench/contrib/terminal/common/terminalConfiguration.ts:487-491",
+		Upstream: "vs/workbench/contrib/terminal/common/terminalConfiguration.ts:487-491",
 	},
-
 	super::Persistence::Row {
+		ID: "UseWslProfiles",
 
-		ID:"UseWslProfiles",
+		Symbol: "UseWslProfiles",
 
-		Symbol:"UseWslProfiles",
+		Key: "terminal.integrated.useWslProfiles",
 
-		Key:"terminal.integrated.useWslProfiles",
+		Kind: super::Persistence::Kind::Setting,
 
-		Kind:super::Persistence::Kind::Setting,
+		ValueType: super::Persistence::ValueType::Boolean,
 
-		ValueType:super::Persistence::ValueType::Boolean,
+		Default: "true",
 
-		Default:"true",
+		EnumValues: NoEnumValues,
 
-		EnumValues:NoEnumValues,
+		Scope: "window",
 
-		Scope:"window",
+		Implemented: false,
 
-		Implemented:false,
+		Owner: "Mountain/TerminalProvider (WSL profiles not implemented)",
 
-		Owner:"Mountain/TerminalProvider (WSL profiles not implemented)",
-
-		Upstream:"vs/platform/terminal/common/terminalPlatformConfiguration.ts:390-394",
+		Upstream: "vs/platform/terminal/common/terminalPlatformConfiguration.ts:390-394",
 	},
-
 	super::Persistence::Row {
+		ID: "WindowsUseConptyDll",
 
-		ID:"WindowsUseConptyDll",
+		Symbol: "WindowsUseConptyDll",
 
-		Symbol:"WindowsUseConptyDll",
+		Key: "terminal.integrated.windowsUseConptyDll",
 
-		Key:"terminal.integrated.windowsUseConptyDll",
+		Kind: super::Persistence::Kind::Setting,
 
-		Kind:super::Persistence::Kind::Setting,
+		ValueType: super::Persistence::ValueType::Boolean,
 
-		ValueType:super::Persistence::ValueType::Boolean,
+		Default: "true",
 
-		Default:"true",
+		EnumValues: NoEnumValues,
 
-		EnumValues:NoEnumValues,
+		Scope: "window",
 
-		Scope:"window",
+		Implemented: false,
 
-		Implemented:false,
+		Owner: "Mountain/TerminalProvider (portable-pty backend)",
 
-		Owner:"Mountain/TerminalProvider (portable-pty backend)",
-
-		Upstream:"vs/workbench/contrib/terminal/common/terminalConfiguration.ts:497-502",
+		Upstream: "vs/workbench/contrib/terminal/common/terminalConfiguration.ts:497-502",
 	},
-
 	super::Persistence::Row {
+		ID: "ShellIntegrationEnabled",
 
-		ID:"ShellIntegrationEnabled",
+		Symbol: "ShellIntegrationEnabled",
 
-		Symbol:"ShellIntegrationEnabled",
+		Key: "terminal.integrated.shellIntegration.enabled",
 
-		Key:"terminal.integrated.shellIntegration.enabled",
+		Kind: super::Persistence::Kind::Setting,
 
-		Kind:super::Persistence::Kind::Setting,
+		ValueType: super::Persistence::ValueType::Boolean,
 
-		ValueType:super::Persistence::ValueType::Boolean,
+		Default: "true",
 
-		Default:"true",
+		EnumValues: NoEnumValues,
 
-		EnumValues:NoEnumValues,
+		Scope: "window",
 
-		Scope:"window",
+		Implemented: false,
 
-		Implemented:false,
+		Owner: "Mountain/TerminalProvider (LAND_SHELL_INTEGRATION gate instead)",
 
-		Owner:"Mountain/TerminalProvider (LAND_SHELL_INTEGRATION gate instead)",
-
-		Upstream:"vs/workbench/contrib/terminal/common/terminalConfiguration.ts:634-639",
+		Upstream: "vs/workbench/contrib/terminal/common/terminalConfiguration.ts:634-639",
 	},
-
 	super::Persistence::Row {
+		ID: "ShellIntegrationTimeout",
 
-		ID:"ShellIntegrationTimeout",
+		Symbol: "ShellIntegrationTimeout",
 
-		Symbol:"ShellIntegrationTimeout",
+		Key: "terminal.integrated.shellIntegration.timeout",
 
-		Key:"terminal.integrated.shellIntegration.timeout",
+		Kind: super::Persistence::Kind::Setting,
 
-		Kind:super::Persistence::Kind::Setting,
+		ValueType: super::Persistence::ValueType::Integer,
 
-		ValueType:super::Persistence::ValueType::Integer,
+		Default: "-1",
 
-		Default:"-1",
+		EnumValues: NoEnumValues,
 
-		EnumValues:NoEnumValues,
+		Scope: "window",
 
-		Scope:"window",
+		Implemented: false,
 
-		Implemented:false,
+		Owner: "Mountain/TerminalProvider",
 
-		Owner:"Mountain/TerminalProvider",
-
-		Upstream:"vs/workbench/contrib/terminal/common/terminalConfiguration.ts:653-660",
+		Upstream: "vs/workbench/contrib/terminal/common/terminalConfiguration.ts:653-660",
 	},
-
 	super::Persistence::Row {
+		ID: "ShellIntegrationEnvironmentReporting",
 
-		ID:"ShellIntegrationEnvironmentReporting",
+		Symbol: "ShellIntegrationEnvironmentReporting",
 
-		Symbol:"ShellIntegrationEnvironmentReporting",
+		Key: "terminal.integrated.shellIntegration.environmentReporting",
 
-		Key:"terminal.integrated.shellIntegration.environmentReporting",
+		Kind: super::Persistence::Kind::Setting,
 
-		Kind:super::Persistence::Kind::Setting,
+		ValueType: super::Persistence::ValueType::Dynamic,
 
-		ValueType:super::Persistence::ValueType::Dynamic,
+		Default: "<product.quality != stable>",
 
-		Default:"<product.quality != stable>",
+		EnumValues: NoEnumValues,
 
-		EnumValues:NoEnumValues,
+		Scope: "window",
 
-		Scope:"window",
+		Implemented: false,
 
-		Implemented:false,
+		Owner: "Mountain/TerminalProvider",
 
-		Owner:"Mountain/TerminalProvider",
-
-		Upstream:"vs/workbench/contrib/terminal/common/terminalConfiguration.ts:667-671",
+		Upstream: "vs/workbench/contrib/terminal/common/terminalConfiguration.ts:667-671",
 	},
-
 	super::Persistence::Row {
+		ID: "DefaultProfile",
 
-		ID:"DefaultProfile",
+		Symbol: "DefaultProfile",
 
-		Symbol:"DefaultProfile",
+		Key: "terminal.integrated.defaultProfile",
 
-		Key:"terminal.integrated.defaultProfile",
+		Kind: super::Persistence::Kind::PlatformSetting,
 
-		Kind:super::Persistence::Kind::PlatformSetting,
+		ValueType: super::Persistence::ValueType::String,
 
-		ValueType:super::Persistence::ValueType::String,
+		Default: "null",
 
-		Default:"null",
+		EnumValues: NoEnumValues,
 
-		EnumValues:NoEnumValues,
+		Scope: "window",
 
-		Scope:"window",
+		Implemented: true,
 
-		Implemented:true,
+		Owner: "Mountain/EnvironmentProvider/Identity/ResolveTerminalProfiles",
 
-		Owner:"Mountain/EnvironmentProvider/Identity/ResolveTerminalProfiles",
-
-		Upstream:"vs/platform/terminal/common/terminalPlatformConfiguration.ts:454-477; vs/platform/terminal/common/terminal.ts:40-42",
+		Upstream: "vs/platform/terminal/common/terminalPlatformConfiguration.ts:454-477; vs/platform/terminal/common/terminal.ts:40-42",
 	},
-
 	super::Persistence::Row {
+		ID: "Profiles",
 
-		ID:"Profiles",
+		Symbol: "Profiles",
 
-		Symbol:"Profiles",
+		Key: "terminal.integrated.profiles",
 
-		Key:"terminal.integrated.profiles",
+		Kind: super::Persistence::Kind::PlatformSetting,
 
-		Kind:super::Persistence::Kind::PlatformSetting,
+		ValueType: super::Persistence::ValueType::Object,
 
-		ValueType:super::Persistence::ValueType::Object,
+		Default: "{}",
 
-		Default:"{}",
+		EnumValues: NoEnumValues,
 
-		EnumValues:NoEnumValues,
+		Scope: "window",
 
-		Scope:"window",
+		Implemented: true,
 
-		Implemented:true,
+		Owner: "Mountain/EnvironmentProvider/Identity/ResolveTerminalProfiles",
 
-		Owner:"Mountain/EnvironmentProvider/Identity/ResolveTerminalProfiles",
-
-		Upstream:"vs/platform/terminal/common/terminalPlatformConfiguration.ts:228-249; vs/platform/terminal/common/terminal.ts:37-39",
+		Upstream: "vs/platform/terminal/common/terminalPlatformConfiguration.ts:228-249; vs/platform/terminal/common/terminal.ts:37-39",
 	},
-
 	super::Persistence::Row {
+		ID: "AutomationProfile",
 
-		ID:"AutomationProfile",
+		Symbol: "AutomationProfile",
 
-		Symbol:"AutomationProfile",
+		Key: "terminal.integrated.automationProfile",
 
-		Key:"terminal.integrated.automationProfile",
+		Kind: super::Persistence::Kind::PlatformSetting,
 
-		Kind:super::Persistence::Kind::PlatformSetting,
+		ValueType: super::Persistence::ValueType::Object,
 
-		ValueType:super::Persistence::ValueType::Object,
+		Default: "null",
 
-		Default:"null",
+		EnumValues: NoEnumValues,
 
-		EnumValues:NoEnumValues,
+		Scope: "window",
 
-		Scope:"window",
+		Implemented: true,
 
-		Implemented:true,
+		Owner: "Mountain/EnvironmentProvider/Identity/ResolveTerminalProfiles",
 
-		Owner:"Mountain/EnvironmentProvider/Identity/ResolveTerminalProfiles",
-
-		Upstream:"vs/platform/terminal/common/terminalPlatformConfiguration.ts:135-170; vs/platform/terminal/common/terminal.ts:31-33",
+		Upstream: "vs/platform/terminal/common/terminalPlatformConfiguration.ts:135-170; vs/platform/terminal/common/terminal.ts:31-33",
 	},
-
 	super::Persistence::Row {
+		ID: "AgentHostProfile",
 
-		ID:"AgentHostProfile",
+		Symbol: "AgentHostProfile",
 
-		Symbol:"AgentHostProfile",
+		Key: "terminal.integrated.agentHostProfile",
 
-		Key:"terminal.integrated.agentHostProfile",
+		Kind: super::Persistence::Kind::PlatformSetting,
 
-		Kind:super::Persistence::Kind::PlatformSetting,
+		ValueType: super::Persistence::ValueType::Object,
 
-		ValueType:super::Persistence::ValueType::Object,
+		Default: "null",
 
-		Default:"null",
+		EnumValues: NoEnumValues,
 
-		EnumValues:NoEnumValues,
+		Scope: "window",
 
-		Scope:"window",
+		Implemented: false,
 
-		Implemented:false,
+		Owner: "not consumed",
 
-		Owner:"not consumed",
-
-		Upstream:"vs/platform/terminal/common/terminalPlatformConfiguration.ts:171-227; vs/platform/terminal/common/terminal.ts:34-36",
+		Upstream: "vs/platform/terminal/common/terminalPlatformConfiguration.ts:171-227; vs/platform/terminal/common/terminal.ts:34-36",
 	},
-
 	super::Persistence::Row {
+		ID: "Env",
 
-		ID:"Env",
+		Symbol: "Environment",
 
-		Symbol:"Environment",
+		Key: "terminal.integrated.env",
 
-		Key:"terminal.integrated.env",
+		Kind: super::Persistence::Kind::PlatformSetting,
 
-		Kind:super::Persistence::Kind::PlatformSetting,
+		ValueType: super::Persistence::ValueType::Object,
 
-		ValueType:super::Persistence::ValueType::Object,
+		Default: "{}",
 
-		Default:"{}",
+		EnumValues: NoEnumValues,
 
-		EnumValues:NoEnumValues,
+		Scope: "window",
 
-		Scope:"window",
+		Implemented: false,
 
-		Implemented:false,
+		Owner: "not consumed",
 
-		Owner:"not consumed",
-
-		Upstream:"vs/workbench/contrib/terminal/common/terminalConfiguration.ts:470-486; vs/platform/terminal/common/terminal.ts:95-97",
+		Upstream: "vs/workbench/contrib/terminal/common/terminalConfiguration.ts:470-486; vs/platform/terminal/common/terminal.ts:95-97",
 	},
-
 	super::Persistence::Row {
+		ID: "Shell",
 
-		ID:"Shell",
+		Symbol: "Shell",
 
-		Symbol:"Shell",
+		Key: "terminal.integrated.shell",
 
-		Key:"terminal.integrated.shell",
+		Kind: super::Persistence::Kind::LegacySetting,
 
-		Kind:super::Persistence::Kind::LegacySetting,
+		ValueType: super::Persistence::ValueType::String,
 
-		ValueType:super::Persistence::ValueType::String,
+		Default: "",
 
-		Default:"",
+		EnumValues: NoEnumValues,
 
-		EnumValues:NoEnumValues,
+		Scope: "window",
 
-		Scope:"window",
+		Implemented: true,
 
-		Implemented:true,
+		Owner: "Mountain/EnvironmentProvider/Identity/ResolveTerminalProfiles",
 
-		Owner:"Mountain/EnvironmentProvider/Identity/ResolveTerminalProfiles",
-
-		Upstream:"Land legacy support in Terminal/Profiles/ResolveDefaultProfile.rs; upstream deprecates in favor of defaultProfile",
+		Upstream: "Land legacy support in Terminal/Profiles/ResolveDefaultProfile.rs; upstream deprecates in favor of defaultProfile",
 	},
-
 	super::Persistence::Row {
+		ID: "ShellArgs",
 
-		ID:"ShellArgs",
+		Symbol: "ShellArguments",
 
-		Symbol:"ShellArguments",
+		Key: "terminal.integrated.shellArgs",
 
-		Key:"terminal.integrated.shellArgs",
+		Kind: super::Persistence::Kind::LegacySetting,
 
-		Kind:super::Persistence::Kind::LegacySetting,
+		ValueType: super::Persistence::ValueType::Array,
 
-		ValueType:super::Persistence::ValueType::Array,
+		Default: "[]",
 
-		Default:"[]",
+		EnumValues: NoEnumValues,
 
-		EnumValues:NoEnumValues,
+		Scope: "window",
 
-		Scope:"window",
+		Implemented: true,
 
-		Implemented:true,
+		Owner: "Mountain/EnvironmentProvider/Identity/ResolveTerminalProfiles",
 
-		Owner:"Mountain/EnvironmentProvider/Identity/ResolveTerminalProfiles",
-
-		Upstream:"Land legacy support in Terminal/Profiles/ResolveDefaultProfile.rs; upstream deprecates in favor of defaultProfile",
+		Upstream: "Land legacy support in Terminal/Profiles/ResolveDefaultProfile.rs; upstream deprecates in favor of defaultProfile",
 	},
-
 	super::Persistence::Row {
+		ID: "TerminalLayoutInfo",
 
-		ID:"TerminalLayoutInfo",
+		Symbol: "TerminalLayoutInfo",
 
-		Symbol:"TerminalLayoutInfo",
+		Key: "",
 
-		Key:"",
+		Kind: super::Persistence::Kind::StorageKey,
 
-		Kind:super::Persistence::Kind::StorageKey,
+		ValueType: super::Persistence::ValueType::Object,
 
-		ValueType:super::Persistence::ValueType::Object,
+		Default: "null",
 
-		Default:"null",
+		EnumValues: NoEnumValues,
 
-		EnumValues:NoEnumValues,
+		Scope: "workspace",
 
-		Scope:"workspace",
+		Implemented: true,
 
-		Implemented:true,
+		Owner: "Common::IPC::Channel::Wire::Terminal_Layout_Info",
 
-		Owner:"Common::IPC::Channel::Wire::Terminal_Layout_Info",
-
-		Upstream:"Land IPC/CommandRuntime/Runtime/Execute.rs:788-817,962-983; Common Workbench/IPC/Channel.rs:1329",
+		Upstream: "Land IPC/CommandRuntime/Runtime/Execute.rs:788-817,962-983; Common Workbench/IPC/Channel.rs:1329",
 	},
 ];
 
 /// Looks up a shell row by canonical `ID`.
-pub fn ShellOfID(ID:&str) -> Option<&'static super::Shell::Row> {
-
+pub fn ShellOfID(ID: &str) -> Option<&'static super::Shell::Row> {
 	ShellRows.iter().find(|Each| Each.ID == ID)
 }
 
 /// Looks up a shell row by a lowercase profile-name alias.
-pub fn ShellOfAlias(Alias:&str) -> Option<&'static super::Shell::Row> {
-
+pub fn ShellOfAlias(Alias: &str) -> Option<&'static super::Shell::Row> {
 	ShellRows.iter().find(|Each| Each.Aliases.contains(&Alias))
 }
 
 /// Looks up a profile row by name.
-pub fn ProfileOfName(Name:&str) -> Option<&'static super::Profile::Row> {
-
+pub fn ProfileOfName(Name: &str) -> Option<&'static super::Profile::Row> {
 	ProfileRows.iter().find(|Each| Each.Name == Name)
 }
 
 /// Returns the ordered non-fallback default steps for `Platform`.
 pub fn DefaultStepsFor(
-	Platform:super::Platform::TerminalPlatformEnumType,
+	Platform: super::Platform::TerminalPlatformEnumType,
 ) -> Vec<&'static super::DefaultStep::Row> {
-
-	let mut Rows:Vec<&'static super::DefaultStep::Row> = DefaultStepRows
+	let mut Rows: Vec<&'static super::DefaultStep::Row> = DefaultStepRows
 		.iter()
 		.filter(|Each| {
 			Each.Platform == Platform
@@ -2796,9 +2575,8 @@ pub fn DefaultStepsFor(
 
 /// Returns the fallback default step for `Platform`.
 pub fn FallbackFor(
-	Platform:super::Platform::TerminalPlatformEnumType,
+	Platform: super::Platform::TerminalPlatformEnumType,
 ) -> Option<&'static super::DefaultStep::Row> {
-
 	DefaultStepRows.iter().find(|Each| {
 		Each.Platform == Platform
 			&& Each.Kind == super::DefaultStep::Kind::Fallback
@@ -2807,40 +2585,34 @@ pub fn FallbackFor(
 
 /// Looks up an environment row by symbol.
 pub fn EnvironmentOfSymbol(
-	Symbol:&str,
+	Symbol: &str,
 ) -> Option<&'static super::Environment::Row> {
-
 	EnvironmentRows.iter().find(|Each| Each.Symbol == Symbol)
 }
 
 /// Looks up an OSC row by `Ps` and either upstream or Land code.
-pub fn OSCOf(Ps:u16, Code:&str) -> Option<&'static super::OSC::Row> {
-
+pub fn OSCOf(Ps: u16, Code: &str) -> Option<&'static super::OSC::Row> {
 	OSCRows.iter().find(|Each| {
 		Each.Ps == Ps && (Each.Code == Code || Each.LandCode == Code)
 	})
 }
 
 /// Looks up an OSC row by symbol.
-pub fn OSCOfSymbol(Symbol:&str) -> Option<&'static super::OSC::Row> {
-
+pub fn OSCOfSymbol(Symbol: &str) -> Option<&'static super::OSC::Row> {
 	OSCRows.iter().find(|Each| Each.Symbol == Symbol)
 }
 
 /// Looks up a PTY backend row by id.
-pub fn PTYOfID(ID:&str) -> Option<&'static super::PTY::Row> {
-
+pub fn PTYOfID(ID: &str) -> Option<&'static super::PTY::Row> {
 	PTYRows.iter().find(|Each| Each.ID == ID)
 }
 
 /// Looks up a persistence row by stable id.
-pub fn PersistenceOfID(ID:&str) -> Option<&'static super::Persistence::Row> {
-
+pub fn PersistenceOfID(ID: &str) -> Option<&'static super::Persistence::Row> {
 	PersistenceRows.iter().find(|Each| Each.ID == ID)
 }
 
 /// Looks up a persistence row by setting key.
-pub fn PersistenceOfKey(Key:&str) -> Option<&'static super::Persistence::Row> {
-
+pub fn PersistenceOfKey(Key: &str) -> Option<&'static super::Persistence::Row> {
 	PersistenceRows.iter().find(|Each| !Each.Key.is_empty() && Each.Key == Key)
 }

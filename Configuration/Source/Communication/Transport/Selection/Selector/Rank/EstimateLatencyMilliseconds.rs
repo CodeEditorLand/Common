@@ -1,12 +1,11 @@
 //! # Transport::Selector::Rank::EstimateLatencyMilliseconds: estimates typical latency for a transport type in milliseconds
 
 impl super::super::SelectionSelectorRow {
-
 	/// Estimates typical latency for a transport type in milliseconds.
 	pub(super) fn EstimateLatencyMilliseconds(
 		&self,
 
-		TransportKind:Type::TransportMessageEnum,
+		TransportKind: Type::TransportMessageEnum,
 	) -> u64 {
 		match TransportKind {
 			Type::TransportMessageEnum::IPC => 1,

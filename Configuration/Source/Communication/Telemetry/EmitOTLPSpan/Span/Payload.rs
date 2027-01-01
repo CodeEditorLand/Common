@@ -9,22 +9,21 @@
 /// Private and called only by the test module: `Span::Fn` emits through
 /// `Console::Telemetry::Emit::Traces::Span_Gated::Fn`.
 pub(super) fn Fn(
-	Name:&str,
+	Name: &str,
 
-	TraceIDString:&str,
+	TraceIDString: &str,
 
-	SpanID:&str,
+	SpanID: &str,
 
-	StartNano:u64,
+	StartNano: u64,
 
-	EndNano:u64,
+	EndNano: u64,
 
-	Attributes:&[(&str, &str)],
+	Attributes: &[(&str, &str)],
 
-	Tier:&str,
+	Tier: &str,
 ) -> String {
-
-	let AttributesJSON:Vec<serde_json::Value> = Attributes
+	let AttributesJSON: Vec<serde_json::Value> = Attributes
 		.iter()
 		.map(|(Key, Value)| {
 			serde_json::json!({
@@ -36,7 +35,7 @@ pub(super) fn Fn(
 
 	let ServiceName = format!("land-editor-{}", Tier);
 
-	let mut ResourceAttributes:Vec<serde_json::Value> =
+	let mut ResourceAttributes: Vec<serde_json::Value> =
 		vec![serde_json::json!({
 			"key": "service.name",
 			"value": { "stringValue": ServiceName },

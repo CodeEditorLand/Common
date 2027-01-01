@@ -21,17 +21,14 @@
 
 /// A typed in-memory view: vocabulary -> exact identifier -> entry.
 pub struct View {
-
-	Entries:BBTreeMap<Vocabulary, BBTreeMap<String, Entry>>,
+	Entries: BBTreeMap<Vocabulary, BBTreeMap<String, Entry>>,
 }
 
 impl View {
-
 	/// Read the derived vocabulary rows from redb and build the view.
-	pub fn Fn(Store:&Path) -> Result<View, String> {
+	pub fn Fn(Store: &Path) -> Result<View, String> {
 		let Rows = Store::Derived::Read::Fn(
 			Store,
-
 			Store::Derived::Kind::DerivedKindEnum::IdentifierVocabulary,
 		)?;
 
@@ -40,9 +37,9 @@ impl View {
 
 	/// Build the view from typed rows without touching redb.
 	pub fn From_Rows(
-		Rows:&[Store::Derived::Row::DerivedRowType],
+		Rows: &[Store::Derived::Row::DerivedRowType],
 	) -> Result<View, String> {
-		let mut Entries:BBTreeMap<Vocabulary, BBTreeMap<String, Entry>> =
+		let mut Entries: BBTreeMap<Vocabulary, BBTreeMap<String, Entry>> =
 			BBTreeMap::new();
 
 		for Each in Entry::From_Rows(Rows)? {
@@ -56,7 +53,7 @@ impl View {
 	}
 
 	/// Every entry of one vocabulary, sorted by exact identifier.
-	pub fn Rows(&self, Vocabulary:Vocabulary) -> Vec<&Entry> {
+	pub fn Rows(&self, Vocabulary: Vocabulary) -> Vec<&Entry> {
 		self.Entries
 			.get(&Vocabulary)
 			.map(|Each| Each.values().collect())
@@ -64,7 +61,7 @@ impl View {
 	}
 
 	/// Every exact identifier of one vocabulary, sorted.
-	pub fn Identifiers(&self, Vocabulary:Vocabulary) -> Vec<&str> {
+	pub fn Identifiers(&self, Vocabulary: Vocabulary) -> Vec<&str> {
 		self.Entries
 			.get(&Vocabulary)
 			.map(|Each| Each.keys().map(String::as_str).collect())
@@ -75,9 +72,9 @@ impl View {
 	pub fn Lookup(
 		&self,
 
-		Vocabulary:Vocabulary,
+		Vocabulary: Vocabulary,
 
-		Identifier:&str,
+		Identifier: &str,
 	) -> Option<&Entry> {
 		self.Entries.get(&Vocabulary).and_then(|Each| Each.get(Identifier))
 	}
@@ -86,15 +83,15 @@ impl View {
 	pub fn Member(
 		&self,
 
-		Vocabulary:Vocabulary,
+		Vocabulary: Vocabulary,
 
-		Identifier:&str,
+		Identifier: &str,
 	) -> Option<&str> {
 		self.Lookup(Vocabulary, Identifier).map(|Each| Each.Member.as_str())
 	}
 
 	/// How many identifiers one vocabulary holds.
-	pub fn Len(&self, Vocabulary:Vocabulary) -> usize {
+	pub fn Len(&self, Vocabulary: Vocabulary) -> usize {
 		self.Entries.get(&Vocabulary).map(|Each| Each.len()).unwrap_or(0)
 	}
 
@@ -112,55 +109,56 @@ mod Test {
 	use super::*;
 
 	fn Row(
-		Key:&str,
+		Key: &str,
 
-		Vocabulary_Name:&str,
+		Vocabulary_Name: &str,
 
-		Identifier:&str,
+		Identifier: &str,
 
-		Member:&str,
+		Member: &str,
 
-		Ordinal:usize,
+		Ordinal: usize,
 	) -> Store::Derived::Row::DerivedRowType {
 		Store::Derived::Row::DerivedRowType {
-			Kind:Store::Derived::Kind::DerivedKindEnum::IdentifierVocabulary,
+			Kind: Store::Derived::Kind::DerivedKindEnum::IdentifierVocabulary,
 
-			Key:Key.to_string(),
+			Key: Key.to_string(),
 
-			Values:vec![
+			Values: vec![
 				Store::Derived::Column::DerivedColumn {
-					Name:"Vocabulary".to_string(),
+					Name: "Vocabulary".to_string(),
 
-					Value:Store::Derived::Value::DerivedValueEnum::Text(
+					Value: Store::Derived::Value::DerivedValueEnum::Text(
 						Vocabulary_Name.to_string(),
 					),
 				},
-
 				Store::Derived::Column::DerivedColumn {
-					Name:"Identifier".to_string(),
+					Name: "Identifier".to_string(),
 
-					Value:Store::Derived::Value::DerivedValueEnum::Text(
+					Value: Store::Derived::Value::DerivedValueEnum::Text(
 						Identifier.to_string(),
 					),
 				},
-
 				Store::Derived::Column::DerivedColumn {
-					Name:"Member".to_string(),
+					Name: "Member".to_string(),
 
-					Value:Store::Derived::Value::DerivedValueEnum::Text(Member.to_string()),
+					Value: Store::Derived::Value::DerivedValueEnum::Text(
+						Member.to_string(),
+					),
 				},
-
 				Store::Derived::Column::DerivedColumn {
-					Name:"Ordinal".to_string(),
+					Name: "Ordinal".to_string(),
 
-					Value:Store::Derived::Value::DerivedValueEnum::Unsigned(Ordinal as u64),
+					Value: Store::Derived::Value::DerivedValueEnum::Unsigned(
+						Ordinal as u64,
+					),
 				},
 			],
 
-			Provenance:"Maintain.Codegen.Identity@identifier-vocabulary/1"
+			Provenance: "Maintain.Codegen.Identity@identifier-vocabulary/1"
 				.to_string(),
 
-			Source_Digest:String::new(),
+			Source_Digest: String::new(),
 		}
 	}
 
@@ -169,25 +167,16 @@ mod Test {
 		let Rows = vec![
 			Row(
 				"CommandID/workbench.action.openSettings",
-
 				"CommandID",
-
 				"workbench.action.openSettings",
-
 				"WorkbenchActionOpenSettings",
-
 				1,
 			),
-
 			Row(
 				"CommandID/editor.action.format",
-
 				"CommandID",
-
 				"editor.action.format",
-
 				"EditorActionFormat",
-
 				0,
 			),
 		];
@@ -200,13 +189,11 @@ mod Test {
 
 		assert_eq!(
 			View.Identifiers(Vocabulary::CommandID),
-
 			vec!["editor.action.format", "workbench.action.openSettings"]
 		);
 
 		assert_eq!(
 			View.Member(Vocabulary::CommandID, "workbench.action.openSettings"),
-
 			Some("WorkbenchActionOpenSettings")
 		);
 
@@ -219,7 +206,6 @@ mod Test {
 	fn View_Refuses_Duplicates_Wrong_Kind_And_Unknown_Vocabulary() {
 		let Duplicate = vec![
 			Row("CommandID/a", "CommandID", "a", "A", 0),
-
 			Row("CommandID/a", "CommandID", "a", "A", 0),
 		];
 

@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `WatcherEventRow` carries `Handle: String`, `Kind: EventKind::WatcherEventKindEnum` and `Path:
-//!   PathBuf`.
+//! - `WatcherEventRow` carries `Handle: String`, `Kind:
+//!   EventKind::WatcherEventKindEnum` and `Path: PathBuf`.
 //!
 //! ## Limits
 //!
@@ -13,15 +13,14 @@
 /// A single watch event emitted from the underlying notifier.
 #[derive(Debug, Clone)]
 pub struct WatcherEventRow {
-
 	/// The caller-supplied watcher identifier this event belongs to.
-	pub Handle:String,
+	pub Handle: String,
 
 	/// The kind of change observed.
-	pub Kind:EventKind::WatcherEventKindEnum,
+	pub Kind: EventKind::WatcherEventKindEnum,
 
 	/// The path of the changed entry.
-	pub Path:PathBuf,
+	pub Path: PathBuf,
 }
 
 use std::path::PathBuf;

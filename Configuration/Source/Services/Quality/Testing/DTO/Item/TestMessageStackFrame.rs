@@ -4,18 +4,16 @@
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct ItemTestMessageStackFrame {
-
 	/// The frame's label.
-	pub Label:String,
+	pub Label: String,
 
 	/// The frame's URI.
 	#[serde(rename = "uri", alias = "uRI")]
-	pub URI:Option<String>,
+	pub URI: Option<String>,
 
 	/// The frame's position.
-	pub Position:Option<Value>,
+	pub Position: Option<Value>,
 }
 
 use serde::{Deserialize, Serialize};
-
 use serde_json::Value;

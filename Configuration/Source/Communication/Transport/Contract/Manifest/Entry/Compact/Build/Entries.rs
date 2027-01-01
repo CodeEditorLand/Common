@@ -1,8 +1,9 @@
 //! # Transport::Manifest::Entry::Compact::Build::Entries: build the owned manifest entries from the packed entry columns
 
 /// Build one owned manifest entry per packed column row, in declaration order.
-pub fn Fn(Columns:&super::super::Columns::Entry::ColumnsEntryRow) -> Vec<EntryRow> {
-
+pub fn Fn(
+	Columns: &super::super::Columns::Entry::ColumnsEntryRow,
+) -> Vec<EntryRow> {
 	let Strings = Columns.Strings;
 
 	let Count = Columns.ID.len();
@@ -15,9 +16,7 @@ pub fn Fn(Columns:&super::super::Columns::Entry::ColumnsEntryRow) -> Vec<EntryRo
 				Source => {
 					ShapeRef::New(
 						Text(Strings, Columns.ShapeName, Index),
-
 						Text(Strings, Columns.ShapeSchemaID, Index),
-
 						Source,
 					)
 				},
@@ -32,7 +31,6 @@ pub fn Fn(Columns:&super::super::Columns::Entry::ColumnsEntryRow) -> Vec<EntryRo
 					|Domain| {
 						EffectClaimRef::New(
 							Domain,
-
 							Text(Strings, Columns.EffectClaimMethod, Index),
 						)
 					},
@@ -47,59 +45,62 @@ pub fn Fn(Columns:&super::super::Columns::Entry::ColumnsEntryRow) -> Vec<EntryRo
 
 			let ID = String::from(Text(Strings, Columns.ID, Index));
 
-			Build_Entry_Row(ID.clone(), EntryBody {
-				ID,
+			Build_Entry_Row(
+				ID.clone(),
+				EntryBody {
+					ID,
 
-				Kind:Columns.Kind[Index],
+					Kind: Columns.Kind[Index],
 
-				Direction:Columns.Direction[Index],
+					Direction: Columns.Direction[Index],
 
-				Wire:Columns.Wire[Index],
+					Wire: Columns.Wire[Index],
 
-				Shape,
+					Shape,
 
-				Proxy,
+					Proxy,
 
-				Handler:HandlerRef::New(
-					Text(Strings, Columns.HandlerWire, Index),
+					Handler: HandlerRef::New(
+						Text(Strings, Columns.HandlerWire, Index),
+						Text(Strings, Columns.HandlerModule, Index),
+						Text(Strings, Columns.HandlerFunction, Index),
+					),
 
-					Text(Strings, Columns.HandlerModule, Index),
+					EffectClaim,
 
-					Text(Strings, Columns.HandlerFunction, Index),
-				),
+					ChannelID: RowChannelID,
 
-				EffectClaim,
+					Cancellation: Cancellation::None(),
 
-				ChannelID:RowChannelID,
+					Priority: Columns.Priority[Index],
 
-				Cancellation:Cancellation::None(),
+					Owner: Columns.Owner[Index],
 
-				Priority:Columns.Priority[Index],
-
-				Owner:Columns.Owner[Index],
-
-				Transports:Columns.Transports[Start..End].to_vec(),
-			})
+					Transports: Columns.Transports[Start..End].to_vec(),
+				},
+			)
 		})
 		.collect()
 }
 
 /// The string at `Column[Index]` in the shared pool.
-fn Text(Strings:&[&'static str], Column:&[u16], Index:usize) -> &'static str {
-
+fn Text(
+	Strings: &[&'static str],
+	Column: &[u16],
+	Index: usize,
+) -> &'static str {
 	Strings[Column[Index] as usize]
 }
 
 /// The string at `Column[Index]`, or `None` when the index is the absent
 /// value 0.
 fn Optional(
-	Strings:&[&'static str],
+	Strings: &[&'static str],
 
-	Column:&[u16],
+	Column: &[u16],
 
-	Index:usize,
+	Index: usize,
 ) -> Option<&'static str> {
-
 	match Text(Strings, Column, Index) {
 		"" => None,
 

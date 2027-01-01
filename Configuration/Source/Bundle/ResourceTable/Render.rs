@@ -29,8 +29,7 @@
 //!   `Host_Entry`; it does not invent a host.
 
 /// Render one resource table and its generated include/constant rows as Rust.
-pub fn Rust(Table:&Table) -> String {
-
+pub fn Rust(Table: &Table) -> String {
 	let mut Out = String::new();
 
 	Out.push_str(
@@ -45,17 +44,13 @@ pub fn Rust(Table:&Table) -> String {
 
 	let _ = write!(
 		Out,
-
 		"pub const SCHEMA:&str = {};\n\n",
-
 		Constant::Quote(super::Model::SCHEMA)
 	);
 
 	let _ = write!(
 		Out,
-
 		"pub const DIGEST:&str = {};\n\n",
-
 		Constant::Quote(&Table.Digest)
 	);
 
@@ -73,27 +68,17 @@ pub fn Rust(Table:&Table) -> String {
 	for Row in &Table.Rows {
 		let _ = write!(
 			Out,
-
 			"\tRow {{ Host:{}, Source:{}, Variant:{}, Destination:{}, \
 			 Mode:{}, Kind:{}, MIME:{}, Route:{}, Bytes:{}, SHA256:{} }},\n",
 			Constant::Quote(&Row.Host),
-
 			Constant::Quote(&Row.Source),
-
 			Constant::Quote(Row.Variant.As_Str()),
-
 			Constant::Quote(&Row.Destination),
-
 			Constant::Quote(Row.Mode.As_Str()),
-
 			Constant::Quote(&Row.Kind),
-
 			Constant::Quote(&Row.MIME),
-
 			Constant::Quote(&Row.Route),
-
 			Row.Bytes,
-
 			match &Row.SHA256 {
 				Some(Hash) => format!("Some({})", Constant::Quote(Hash)),
 
@@ -111,7 +96,6 @@ pub fn Rust(Table:&Table) -> String {
 			Mode::Include_Bytes => {
 				let _ = write!(
 					Out,
-
 					"\npub const {Name}:&[u8] = include_bytes!(concat!(env!(\
 					 \"CARGO_MANIFEST_DIR\"), \"/\", {}));\n",
 					Constant::Quote(&Row.Source)
@@ -121,7 +105,6 @@ pub fn Rust(Table:&Table) -> String {
 			Mode::Include_String => {
 				let _ = write!(
 					Out,
-
 					"\npub const {Name}:&str = include_str!(concat!(env!(\
 					 \"CARGO_MANIFEST_DIR\"), \"/\", {}));\n",
 					Constant::Quote(&Row.Source)
@@ -131,9 +114,7 @@ pub fn Rust(Table:&Table) -> String {
 			Mode::Constant => {
 				let _ = write!(
 					Out,
-
 					"\npub const {Name}:&str = {};\n",
-
 					Constant::Quote(&Row.Destination)
 				);
 			},
@@ -176,9 +157,7 @@ pub mod Runtime {
 
 				let _ = write!(
 					Out,
-
 					"\tpub const {Name}:&str = {};\n",
-
 					super::Constant::Quote(&Row.Destination)
 				);
 			}
@@ -211,9 +190,7 @@ pub mod Runtime {
 
 			let _ = write!(
 				Out,
-
 				"\tpub const {Name}:&str = {};\n",
-
 				super::Constant::Quote(&Row.Destination)
 			);
 		}
@@ -229,15 +206,10 @@ pub mod Runtime {
 		for Row in &super::super::Collect::From_Hosts().Rows {
 			let _ = write!(
 				Out,
-
 				"\t({}, {}, {}, {}),\n",
-
 				super::Constant::Quote(&Row.Host),
-
 				super::Constant::Quote(&Row.Source),
-
 				super::Constant::Quote(&Row.Destination),
-
 				super::Constant::Quote(Row.Mode.As_Str())
 			);
 		}

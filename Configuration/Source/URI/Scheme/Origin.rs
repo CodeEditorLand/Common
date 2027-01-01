@@ -18,11 +18,10 @@
 //!   navigation policy is the actual webview enforcement point.
 
 /// The closed set of ingress origin names.
-pub const Known:&[&str] = &["extHost", "wind", "mountain", "test", "native"];
+pub const Known: &[&str] = &["extHost", "wind", "mountain", "test", "native"];
 
 /// Whether the ingress `Origin` may name `Scheme`.
-pub fn MayUse(Scheme:&str, Origin:&str) -> bool {
-
+pub fn MayUse(Scheme: &str, Origin: &str) -> bool {
 	if !Validate::SchemeSyntax(Scheme) {
 		return false;
 	}
@@ -32,13 +31,12 @@ pub fn MayUse(Scheme:&str, Origin:&str) -> bool {
 
 /// Whether a webview may navigate to `Scheme` at `Host`.
 pub fn NavigationAllowed(
-	Scheme:&str,
+	Scheme: &str,
 
-	Host:Option<&str>,
+	Host: Option<&str>,
 
-	CustomProtocols:&[String],
+	CustomProtocols: &[String],
 ) -> bool {
-
 	match Find::Fn(Scheme).Navigation {
 		Navigation::Allow => true,
 

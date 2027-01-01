@@ -32,15 +32,14 @@ mod Parse;
 /// A parsed collector endpoint.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct EmitOTLPSpanEndpoint {
-
 	/// `host:port`.
-	pub HostPort:String,
+	pub HostPort: String,
 
 	/// The request path, defaulting to `/v1/traces`.
-	pub Path:String,
+	pub Path: String,
 
 	/// The scheme the endpoint may speak.
-	pub Scheme:Scheme::EndpointSchemeEnum,
+	pub Scheme: Scheme::EndpointSchemeEnum,
 }
 
 /// Proves the splitter keeps the host and path, defaults the path to

@@ -9,9 +9,9 @@
 //!   signature cannot be verified"`, an invalid key with `"Invalid
 //!   LAND_UPDATE_PUBLIC_KEY (base64): ..."`, an invalid signature encoding with
 //!   `"Invalid update signature encoding: ..."`, an unreadable file with
-//!   `"Cannot read update package for signature verification: ..."` and a failed
-//!   verification with `"Update signature did not verify for {:?}"` (mechanism:
-//!   `match` / `map_err`).
+//!   `"Cannot read update package for signature verification: ..."` and a
+//!   failed verification with `"Update signature did not verify for {:?}"`
+//!   (mechanism: `match` / `map_err`).
 //!
 //! ## Limits
 //!
@@ -24,20 +24,18 @@
 /// Returns a message when `LAND_UPDATE_PUBLIC_KEY` is unset or invalid, the
 /// signature is not valid base64, the file is unreadable, or the signature
 /// does not verify.
-pub fn Fn(Path:&Path, Signature:&str) -> Result<(), String> {
-
+pub fn Fn(Path: &Path, Signature: &str) -> Result<(), String> {
 	// The Ed25519 public key is deployment configuration, not source: a
 	// signed package with no configured key must fail closed instead of
 	// being accepted unverified.
 	let EncodedKey = match Hosted::Environment::Typed::ReadLandUpdatePublicKey()
-
 	{
 		Some(Key) if !Key.trim().is_empty() => Key,
 
 		_ => {
 			return Err(String::from(
 				"LAND_UPDATE_PUBLIC_KEY is not set; update signature \
-				 cannot be verified"
+				 cannot be verified",
 			));
 		},
 	};
@@ -60,13 +58,10 @@ pub fn Fn(Path:&Path, Signature:&str) -> Result<(), String> {
 
 	UnparsedPublicKey::new(&ED25519, &PublicKey)
 		.verify(&Contents, &SignatureBytes)
-		.map_err(|_| {
-			format!("Update signature did not verify for {:?}", Path)
-		})
+		.map_err(|_| format!("Update signature did not verify for {:?}", Path))
 }
 
 use std::path::Path;
 
 use base64::Engine as _;
-
 use ring::signature::{ED25519, UnparsedPublicKey};

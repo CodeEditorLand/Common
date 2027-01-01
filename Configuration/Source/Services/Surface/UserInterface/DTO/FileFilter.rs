@@ -20,14 +20,13 @@
 #[derive(Serialize, Deserialize, Debug, Clone, Default)]
 #[serde(rename_all = "camelCase")]
 pub struct DTOFileFilter {
-
 	/// The human-readable name of the filter (e.g., "Image Files").
-	pub Name:String,
+	pub Name: String,
 
 	/// A list of file extensions associated with this filter (e.g., `["jpg",
 	/// "png"]`).
 	#[serde(alias = "extensions")]
-	pub ExtensionList:Vec<String>,
+	pub ExtensionList: Vec<String>,
 }
 
 use serde::{Deserialize, Serialize};

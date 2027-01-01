@@ -13,4 +13,4 @@
 //! - Syntactic extraction only; does not validate the remainder of the URI.
 
 /// Extracts and ASCII-lowercases a syntactically valid URI scheme.
-pub fn Fn(Text:&str) -> Option<String> { Hosted::URL::Scheme::Fn(Text) }
+pub fn Fn(Text: &str) -> Option<String> { Hosted::URL::Scheme::Fn(Text) }

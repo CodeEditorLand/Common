@@ -4,7 +4,6 @@
 /// refused.
 #[test]
 fn Fn() {
-
 	assert!(
 		MessageRequestRow::New("valid.method")
 			.WithMetadata("", "value")
@@ -30,7 +29,6 @@ fn Fn() {
 		MessageRequestRow::New("valid.method")
 			.WithMetadata(
 				"traceparent",
-
 				"00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-01",
 			)
 			.Validate()

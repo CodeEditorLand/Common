@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(ItemDTO) -> Action::EffectActionRow<...>`: create an effect that requests
-//!   incoming calls for `ItemDTO` from `Registry::ContractRegistryTrait`, resolving to
-//!   `Option<Value>`.
+//! - `Fn(ItemDTO) -> Action::EffectActionRow<...>`: create an effect that
+//!   requests incoming calls for `ItemDTO` from
+//!   `Registry::ContractRegistryTrait`, resolving to `Option<Value>`.
 //! - `MUST NOT` validate `ItemDTO` locally; the effect forwards it to
 //!   `Registry::ProvideCallHierarchyIncomingCalls`.
 //!
@@ -16,16 +16,21 @@
 /// Creates an effect that, when executed, will request call hierarchy incoming
 /// calls.
 pub fn Fn(
-	ItemDTO:Value,
-) -> Action::EffectActionRow<Arc<dyn Registry::ContractRegistryTrait>, Common::ErrorCommon, Option<Value>> {
+	ItemDTO: Value,
+) -> Action::EffectActionRow<
+	Arc<dyn Registry::ContractRegistryTrait>,
+	Common::ErrorCommon,
+	Option<Value>,
+> {
+	Action::EffectActionRow::New(Arc::new(
+		move |Registry: Arc<dyn Registry::ContractRegistryTrait>| {
+			let ItemDTOClone = ItemDTO.clone();
 
-	Action::EffectActionRow::New(Arc::new(move |Registry:Arc<dyn Registry::ContractRegistryTrait>| {
-		let ItemDTOClone = ItemDTO.clone();
-
-		Box::pin(async move {
-			Registry.ProvideCallHierarchyIncomingCalls(ItemDTOClone).await
-		})
-	}))
+			Box::pin(async move {
+				Registry.ProvideCallHierarchyIncomingCalls(ItemDTOClone).await
+			})
+		},
+	))
 }
 
 use std::sync::Arc;

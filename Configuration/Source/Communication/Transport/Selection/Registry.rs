@@ -35,15 +35,14 @@
 
 /// Name-keyed transport registry with an active selection and a selector.
 pub struct SelectionRegistry {
-
 	/// Registered transports (name -> Arc\<dyn StrategyTrait\>)
-	Transports:BBTreeMap<String, Arc<dyn StrategyTrait>>,
+	Transports: BBTreeMap<String, Arc<dyn StrategyTrait>>,
 
 	/// Currently active transport name
-	Active:Option<String>,
+	Active: Option<String>,
 
 	/// Transport selector for auto-selection
-	Selector:Selector::SelectionSelectorRow,
+	Selector: Selector::SelectionSelectorRow,
 }
 
 mod Support;
@@ -65,7 +64,9 @@ mod Test {
 	/// A new selector has a non-empty priority order.
 	#[test]
 	fn TestTransportSelectorCreation() {
-		assert!(!Selector::SelectionSelectorRow::New().PriorityOrder.is_empty());
+		assert!(
+			!Selector::SelectionSelectorRow::New().PriorityOrder.is_empty()
+		);
 	}
 
 	/// The default detector marks gRPC available in a context.
@@ -75,10 +76,13 @@ mod Test {
 		// Type::Default::TypeDefault
 		assert!(
 			Context::MessageContextRow::New(
-				Info::EnvironmentInfo::New(Platform::EnvironmentPlatformEnum::Linux, false, true, None),
-
+				Info::EnvironmentInfo::New(
+					Platform::EnvironmentPlatformEnum::Linux,
+					false,
+					true,
+					None
+				),
 				Requirement::EnvironmentRequirement::default(),
-
 				Constraints::EnvironmentConstraints::default()
 			)
 			.TransportAvailable(Type::TransportMessageEnum::gRPC)
@@ -153,7 +157,6 @@ mod Test {
 
 		assert_eq!(
 			Registry.List(),
-
 			vec!["alpha".to_string(), "zeta".to_string()]
 		);
 
@@ -178,10 +181,13 @@ mod Test {
 	#[test]
 	fn WithAvailableTransportsReplacesTheAvailableSet() {
 		let Context = Context::MessageContextRow::New(
-			Info::EnvironmentInfo::New(Platform::EnvironmentPlatformEnum::Linux, false, true, None),
-
+			Info::EnvironmentInfo::New(
+				Platform::EnvironmentPlatformEnum::Linux,
+				false,
+				true,
+				None,
+			),
 			Requirement::EnvironmentRequirement::default(),
-
 			Constraints::EnvironmentConstraints::default(),
 		)
 		.WithAvailableTransports(vec![Type::TransportMessageEnum::IPC]);
@@ -232,23 +238,19 @@ mod Test {
 					&Context::MessageContextRow::New(
 						Info::EnvironmentInfo::New(
 							Platform::EnvironmentPlatformEnum::Linux,
-
 							false,
-
 							true,
-
 							None
 						),
-
 						Requirement::EnvironmentRequirement::default(),
-
 						Constraints::EnvironmentConstraints::default(),
 					)
-					.WithAvailableTransports(vec![Type::TransportMessageEnum::IPC])
+					.WithAvailableTransports(vec![
+						Type::TransportMessageEnum::IPC
+					])
 				)
 				.await
 				.expect("auto select"),
-
 			"alpha"
 		);
 
@@ -267,19 +269,16 @@ mod Test {
 					&Context::MessageContextRow::New(
 						Info::EnvironmentInfo::New(
 							Platform::EnvironmentPlatformEnum::Linux,
-
 							false,
-
 							true,
-
 							None
 						),
-
 						Requirement::EnvironmentRequirement::default(),
-
 						Constraints::EnvironmentConstraints::default(),
 					)
-					.WithAvailableTransports(vec![Type::TransportMessageEnum::IPC])
+					.WithAvailableTransports(vec![
+						Type::TransportMessageEnum::IPC
+					])
 				)
 				.await
 				.is_err()
@@ -296,18 +295,22 @@ mod Test {
 
 	#[async_trait]
 	impl StrategyTrait for MockIPC {
-		async fn Connect(&mut self) -> Result<(), Error::MessageErrorRow> { Ok(()) }
+		async fn Connect(&mut self) -> Result<(), Error::MessageErrorRow> {
+			Ok(())
+		}
 
-		async fn Disconnect(&mut self) -> Result<(), Error::MessageErrorRow> { Ok(()) }
+		async fn Disconnect(&mut self) -> Result<(), Error::MessageErrorRow> {
+			Ok(())
+		}
 
 		async fn SendRequest(
 			&mut self,
 
-			Request:Request::MessageRequestRow,
-		) -> Result<Response::MessageResponseRow, Error::MessageErrorRow> {
+			Request: Request::MessageRequestRow,
+		) -> Result<Response::MessageResponseRow, Error::MessageErrorRow>
+		{
 			Ok(Response::MessageResponseRow::Success(
 				C!(Request.CorrelationID.clone() |> Default),
-
 				Vec::new(),
 			))
 		}
@@ -315,7 +318,7 @@ mod Test {
 		async fn SendNotification(
 			&mut self,
 
-			_Notification:Request::MessageRequestRow,
+			_Notification: Request::MessageRequestRow,
 		) -> Result<(), Error::MessageErrorRow> {
 			Ok(())
 		}
@@ -324,9 +327,7 @@ mod Test {
 			&self,
 		) -> std::result::Result<
 			futures::stream::BoxStream<'static, Response::MessageResponseRow>,
-
 			Error::MessageErrorRow,
-
 		> {
 			Err(Error::MessageErrorRow::NotSupported("Streaming not supported"))
 		}
@@ -335,10 +336,12 @@ mod Test {
 
 		fn LatencyMilliseconds(&self) -> u64 { 1 }
 
-		fn TransportKind(&self) -> Type::TransportMessageEnum { Type::TransportMessageEnum::IPC }
+		fn TransportKind(&self) -> Type::TransportMessageEnum {
+			Type::TransportMessageEnum::IPC
+		}
 
 		fn Configuration(&self) -> &Config::MessageConfiguration {
-			static Cached:std::sync::OnceLock<Config::MessageConfiguration> =
+			static Cached: std::sync::OnceLock<Config::MessageConfiguration> =
 				std::sync::OnceLock::new();
 
 			Cached.get_or_init(Config::MessageConfiguration::default)
@@ -348,7 +351,9 @@ mod Test {
 			Capabilities::StrategyCapabilities::default()
 		}
 
-		fn Metrics(&self) -> Metrics::StrategyMetricsRow { Metrics::StrategyMetricsRow::New() }
+		fn Metrics(&self) -> Metrics::StrategyMetricsRow {
+			Metrics::StrategyMetricsRow::New()
+		}
 
 		fn SupportsStreaming(&self) -> bool { false }
 	}
@@ -363,18 +368,22 @@ mod Test {
 
 	#[async_trait]
 	impl StrategyTrait for MockTransport {
-		async fn Connect(&mut self) -> Result<(), Error::MessageErrorRow> { Ok(()) }
+		async fn Connect(&mut self) -> Result<(), Error::MessageErrorRow> {
+			Ok(())
+		}
 
-		async fn Disconnect(&mut self) -> Result<(), Error::MessageErrorRow> { Ok(()) }
+		async fn Disconnect(&mut self) -> Result<(), Error::MessageErrorRow> {
+			Ok(())
+		}
 
 		async fn SendRequest(
 			&mut self,
 
-			Request:Request::MessageRequestRow,
-		) -> Result<Response::MessageResponseRow, Error::MessageErrorRow> {
+			Request: Request::MessageRequestRow,
+		) -> Result<Response::MessageResponseRow, Error::MessageErrorRow>
+		{
 			Ok(Response::MessageResponseRow::Success(
 				C!(Request.CorrelationID.clone() |> Default),
-
 				Vec::new(),
 			))
 		}
@@ -382,7 +391,7 @@ mod Test {
 		async fn SendNotification(
 			&mut self,
 
-			_Notification:Request::MessageRequestRow,
+			_Notification: Request::MessageRequestRow,
 		) -> Result<(), Error::MessageErrorRow> {
 			Ok(())
 		}
@@ -391,9 +400,7 @@ mod Test {
 			&self,
 		) -> std::result::Result<
 			futures::stream::BoxStream<'static, Response::MessageResponseRow>,
-
 			Error::MessageErrorRow,
-
 		> {
 			Err(Error::MessageErrorRow::NotSupported("Streaming not supported"))
 		}
@@ -402,10 +409,12 @@ mod Test {
 
 		fn LatencyMilliseconds(&self) -> u64 { 0 }
 
-		fn TransportKind(&self) -> Type::TransportMessageEnum { Type::TransportMessageEnum::gRPC }
+		fn TransportKind(&self) -> Type::TransportMessageEnum {
+			Type::TransportMessageEnum::gRPC
+		}
 
 		fn Configuration(&self) -> &Config::MessageConfiguration {
-			static Cached:std::sync::OnceLock<Config::MessageConfiguration> =
+			static Cached: std::sync::OnceLock<Config::MessageConfiguration> =
 				std::sync::OnceLock::new();
 
 			Cached.get_or_init(Config::MessageConfiguration::default)
@@ -415,7 +424,9 @@ mod Test {
 			Capabilities::StrategyCapabilities::default()
 		}
 
-		fn Metrics(&self) -> Metrics::StrategyMetricsRow { Metrics::StrategyMetricsRow::New() }
+		fn Metrics(&self) -> Metrics::StrategyMetricsRow {
+			Metrics::StrategyMetricsRow::New()
+		}
 
 		fn SupportsStreaming(&self) -> bool { false }
 	}
@@ -429,7 +440,6 @@ mod Test {
 		Response,
 		Strategy::{Capabilities, Metrics},
 	};
-
 	use super::*;
 }
 
@@ -445,6 +455,6 @@ use crate::Transport::{
 	Request,
 	Response,
 	Selector,
-	Strategy::{Capabilities, Metrics, ContractStrategy as StrategyTrait},
+	Strategy::{Capabilities, ContractStrategy as StrategyTrait, Metrics},
 	Type,
 };

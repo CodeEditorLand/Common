@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `DTOSeverityEnum` declares three severities: `Info`, `Warning` and `Error`.
+//! - `DTOSeverityEnum` declares three severities: `Info`, `Warning` and
+//!   `Error`.
 //! - `MUST` serialize each variant by its own name: no `rename` or `rename_all`
 //!   attribute applies.
 //! - Refuses any other value on deserialization (mechanism: derived
@@ -17,7 +18,6 @@
 /// visual style (e.g., icon, color).
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum DTOSeverityEnum {
-
 	/// An informational message.
 	Info,
 

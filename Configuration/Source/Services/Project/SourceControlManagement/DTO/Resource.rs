@@ -20,22 +20,20 @@
 #[derive(Serialize, Deserialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
 pub struct DTOResource {
-
 	/// The handle of the provider that owns this resource.
-	pub ProviderHandle:u32,
+	pub ProviderHandle: u32,
 
 	/// The identifier of the group this resource belongs to.
-	pub GroupIdentifier:String,
+	pub GroupIdentifier: String,
 
 	/// The URI of the resource. Serialized `URIComponents`.
 	#[serde(rename = "resourceUri", alias = "resourceURI")]
-	pub ResourceURI:Value,
+	pub ResourceURI: Value,
 
 	/// A DTO for decorations like color, tooltip, and file status icons.
 	/// Serialized `SourceControlResourceDecorations`.
-	pub Decorations:Value,
+	pub Decorations: Value,
 }
 
 use serde::{Deserialize, Serialize};
-
 use serde_json::Value;

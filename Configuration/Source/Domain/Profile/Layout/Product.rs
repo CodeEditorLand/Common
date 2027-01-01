@@ -14,6 +14,6 @@
 pub mod DataFolderName {
 	/// The product data folder name projected from
 	/// `Common::Generated::ProductIdentity`.
-	pub const Const:&str =
+	pub const Const: &str =
 		crate::Generated::ProductIdentity::ProductDataFolderName;
 }

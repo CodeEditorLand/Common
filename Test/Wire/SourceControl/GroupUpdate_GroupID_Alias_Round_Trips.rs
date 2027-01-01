@@ -2,22 +2,21 @@
 //!
 //! ## Contract
 //!
-//! - `GroupUpdate::DTOGroupUpdate` serializes `groupId` (never `groupID`), omits
-//!   `providerHandle` when `None`, and accepts the legacy `groupID` spelling.
+//! - `GroupUpdate::DTOGroupUpdate` serializes `groupId` (never `groupID`),
+//!   omits `providerHandle` when `None`, and accepts the legacy `groupID`
+//!   spelling.
 
 #[test]
 fn Fn() {
-
 	use Common::SourceControlManagement::DTO::GroupUpdate::DTOGroupUpdate as GroupUpdate;
-
 	use TestSupport::{RoundTrip, Wire};
 
 	let Update = GroupUpdate {
-		ProviderHandle:Some(7),
+		ProviderHandle: Some(7),
 
-		GroupID:"changes".to_string(),
+		GroupID: "changes".to_string(),
 
-		Label:"Changes".to_string(),
+		Label: "Changes".to_string(),
 	};
 
 	let JSON = RoundTrip::JSON::Fn(&Update);
@@ -36,19 +35,17 @@ fn Fn() {
 			"label": "Changes",
 			"providerHandle": 7
 		}),
-
 		&Update,
 	);
 
 	Wire::Absent::Fn(
 		&RoundTrip::JSON::Fn(&GroupUpdate {
-			ProviderHandle:None,
+			ProviderHandle: None,
 
-			GroupID:"staged".to_string(),
+			GroupID: "staged".to_string(),
 
-			Label:"Staged".to_string(),
+			Label: "Staged".to_string(),
 		}),
-
 		"providerHandle",
 	);
 }

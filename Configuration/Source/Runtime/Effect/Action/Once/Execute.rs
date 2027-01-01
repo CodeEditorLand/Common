@@ -1,7 +1,8 @@
 //! # Effect::Action::Once::Execute: executes the action with the provided capability, consuming it
 
-impl<TCapability, TError, TOutput> super::ActionOnce<TCapability, TError, TOutput> {
-
+impl<TCapability, TError, TOutput>
+	super::ActionOnce<TCapability, TError, TOutput>
+{
 	/// Executes the action with the provided capability, consuming it.
 	///
 	/// # Errors
@@ -10,7 +11,7 @@ impl<TCapability, TError, TOutput> super::ActionOnce<TCapability, TError, TOutpu
 	pub async fn Execute(
 		self,
 
-		Capability:TCapability,
+		Capability: TCapability,
 	) -> Result<TOutput, TError> {
 		(self.Function)(Capability).await
 	}

@@ -24,123 +24,110 @@
 use super::Row::Row;
 
 /// The one authored endpoint table.
-pub const Rows:&[Row] = &[
+pub const Rows: &[Row] = &[
 	Row {
+		Service: "MountaingRPC",
 
-		Service:"MountaingRPC",
+		DefaultPort: 50051,
 
-		DefaultPort:50051,
+		Host: "127.0.0.1",
 
-		Host:"127.0.0.1",
+		EnvironmentOverride: "NetworkMountainPort",
 
-		EnvironmentOverride:"NetworkMountainPort",
+		Aliases: &["MOUNTAIN_GRPC_PORT", "LAND_MOUNTAIN_GRPC"],
 
-		Aliases:&["MOUNTAIN_GRPC_PORT", "LAND_MOUNTAIN_GRPC"],
+		Protocol: "gRPC",
 
-		Protocol:"gRPC",
-
-		Owner:"Mountain/Vine",
+		Owner: "Mountain/Vine",
 	},
-
 	Row {
+		Service: "CocoongRPC",
 
-		Service:"CocoongRPC",
+		DefaultPort: 50052,
 
-		DefaultPort:50052,
+		Host: "127.0.0.1",
 
-		Host:"127.0.0.1",
+		EnvironmentOverride: "COCOON_GRPC_PORT",
 
-		EnvironmentOverride:"COCOON_GRPC_PORT",
+		Aliases: &["NetworkCocoonPort"],
 
-		Aliases:&["NetworkCocoonPort"],
+		Protocol: "gRPC",
 
-		Protocol:"gRPC",
-
-		Owner:"Cocoon/Mountain",
+		Owner: "Cocoon/Mountain",
 	},
-
 	Row {
+		Service: "AirgRPC",
 
-		Service:"AirgRPC",
+		DefaultPort: 50053,
 
-		DefaultPort:50053,
+		Host: "[::1]",
 
-		Host:"[::1]",
+		EnvironmentOverride: "AIR_GRPC_PORT",
 
-		EnvironmentOverride:"AIR_GRPC_PORT",
+		Aliases: &[],
 
-		Aliases:&[],
+		Protocol: "gRPC",
 
-		Protocol:"gRPC",
-
-		Owner:"Air/Vine",
+		Owner: "Air/Vine",
 	},
-
 	Row {
+		Service: "GrovegRPC",
 
-		Service:"GrovegRPC",
+		DefaultPort: 50050,
 
-		DefaultPort:50050,
+		Host: "127.0.0.1",
 
-		Host:"127.0.0.1",
+		EnvironmentOverride: "GROVE_GRPC_PORT",
 
-		EnvironmentOverride:"GROVE_GRPC_PORT",
+		Aliases: &[],
 
-		Aliases:&[],
+		Protocol: "gRPC",
 
-		Protocol:"gRPC",
-
-		Owner:"Grove",
+		Owner: "Grove",
 	},
-
 	Row {
+		Service: "MountainDebugREPL",
 
-		Service:"MountainDebugREPL",
+		DefaultPort: 5051,
 
-		DefaultPort:5051,
+		Host: "127.0.0.1",
 
-		Host:"127.0.0.1",
+		EnvironmentOverride: "DebugREPLPort",
 
-		EnvironmentOverride:"DebugREPLPort",
+		Aliases: &[],
 
-		Aliases:&[],
+		Protocol: "TCP",
 
-		Protocol:"TCP",
-
-		Owner:"Mountain",
+		Owner: "Mountain",
 	},
-
 	Row {
+		Service: "MountainDebugREPLProbe",
 
-		Service:"MountainDebugREPLProbe",
+		DefaultPort: 5052,
 
-		DefaultPort:5052,
+		Host: "127.0.0.1",
 
-		Host:"127.0.0.1",
+		EnvironmentOverride: "LAND_REPL_PORT",
 
-		EnvironmentOverride:"LAND_REPL_PORT",
+		Aliases: &[],
 
-		Aliases:&[],
+		Protocol: "TCP",
 
-		Protocol:"TCP",
-
-		Owner:"Mountain/Test",
+		Owner: "Mountain/Test",
 	},
-
 	Row {
+		Service: "WebView2CDP",
 
-		Service:"WebView2CDP",
+		DefaultPort: 9222,
 
-		DefaultPort:9222,
+		Host: "127.0.0.1",
 
-		Host:"127.0.0.1",
+		EnvironmentOverride: "CdpPort",
 
-		EnvironmentOverride:"CdpPort",
+		Aliases: &[],
 
-		Aliases:&[],
+		Protocol: "CDP",
 
-		Protocol:"CDP",
-
-		Owner:"Mountain",
+		Owner: "Mountain",
 	},
 ];

@@ -33,19 +33,16 @@
 
 /// The gallery API root (`extensionsGallery.serviceUrl`).
 pub fn Service() -> &'static str {
-
 	crate::Generated::ProductIdentity::ProductExtensionsGalleryServiceURL
 }
 
 /// The extension details page template (`extensionsGallery.itemUrl`).
 pub fn Item_URL() -> &'static str {
-
 	crate::Generated::ProductIdentity::ProductExtensionsGalleryItemURL
 }
 
 /// The asset resource template (`extensionsGallery.resourceUrlTemplate`).
 pub fn Resource_URL_Template() -> &'static str {
-
 	crate::Generated::ProductIdentity::ProductExtensionsGalleryResourceURLTemplate
 }
 
@@ -54,7 +51,6 @@ pub fn Resource_URL_Template() -> &'static str {
 /// strings is accepted by the generator; every other shape yields an empty
 /// list.
 pub fn Trusted_Signer_SHA256() -> Vec<&'static str> {
-
 	crate::Generated::ProductIdentity::ProductExtensionsGalleryTrustedSignerSHA256
 		.to_vec()
 }
@@ -73,7 +69,6 @@ mod Test {
 
 		assert_eq!(
 			Item_URL(),
-
 			crate::Generated::ProductIdentity::ProductExtensionsGalleryItemURL
 		);
 
@@ -92,7 +87,6 @@ mod Test {
 
 		assert!(
 			Trusted_Signer_SHA256().iter().all(|Pin| Pin.len() == 64),
-
 			"configured signer pins are 64-hex SHA-256 digests"
 		);
 	}

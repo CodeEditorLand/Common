@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Trait: Environment::RuntimeEnvironment + Send + Sync` declares `OpenDocument`,
-//!   `SaveDocument`, `SaveDocumentAs`, `SaveAllDocuments` and
+//! - `Trait: Environment::RuntimeEnvironment + Send + Sync` declares
+//!   `OpenDocument`, `SaveDocument`, `SaveDocumentAs`, `SaveAllDocuments` and
 //!   `ApplyDocumentChanges`; each returns `Result<_, Common::Enum>`.
 //! - `MUST` use the `URL` returned by `OpenDocument` as the document's key:
 //!   `SaveDocument`, `SaveDocumentAs` and `ApplyDocumentChanges` accept that
@@ -35,8 +35,8 @@
 /// The host owns the single source of truth for open documents and synchronizes
 /// their state with the extension host.
 #[async_trait]
-pub trait DocumentProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
-
+pub trait DocumentProviderTrait:
+	Environment::RuntimeEnvironment + Send + Sync {
 	/// Opens an existing document from a URI or creates a new untitled document
 	/// with initial content.
 	///
@@ -56,11 +56,11 @@ pub trait DocumentProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn OpenDocument(
 		&self,
 
-		URIComponentsDTO:Value,
+		URIComponentsDTO: Value,
 
-		LanguageIdentifier:Option<String>,
+		LanguageIdentifier: Option<String>,
 
-		Content:Option<String>,
+		Content: Option<String>,
 	) -> Result<Url, Common::ErrorCommon>;
 
 	/// Saves the document at the given URI to disk.
@@ -68,7 +68,8 @@ pub trait DocumentProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
 	/// # Errors
 	///
 	/// Returns `Common::Enum` when the document cannot be saved.
-	async fn SaveDocument(&self, URI:Url) -> Result<bool, Common::ErrorCommon>;
+	async fn SaveDocument(&self, URI: Url)
+	-> Result<bool, Common::ErrorCommon>;
 
 	/// Saves the document currently identified by `OriginalURI` to a new
 	/// location. If `NewTargetURI` is `None`, the user should be prompted to
@@ -81,9 +82,9 @@ pub trait DocumentProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn SaveDocumentAs(
 		&self,
 
-		OriginalURI:Url,
+		OriginalURI: Url,
 
-		NewTargetURI:Option<Url>,
+		NewTargetURI: Option<Url>,
 	) -> Result<Option<Url>, Common::ErrorCommon>;
 
 	/// Saves all currently "dirty" (modified) documents.
@@ -98,7 +99,7 @@ pub trait DocumentProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn SaveAllDocuments(
 		&self,
 
-		IncludeUntitled:bool,
+		IncludeUntitled: bool,
 	) -> Result<Vec<bool>, Common::ErrorCommon>;
 
 	/// Applies a collection of content changes to the document at the given
@@ -124,29 +125,29 @@ pub trait DocumentProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn ApplyDocumentChanges(
 		&self,
 
-		URI:Url,
+		URI: Url,
 
-		NewVersionIdentifier:i64,
+		NewVersionIdentifier: i64,
 
-		ChangesDTOCollection:Value,
+		ChangesDTOCollection: Value,
 
-		IsDirtyAfterChange:bool,
+		IsDirtyAfterChange: bool,
 
-		IsUndoing:bool,
+		IsUndoing: bool,
 
-		IsRedoing:bool,
+		IsRedoing: bool,
 	) -> Result<(), Common::ErrorCommon>;
 
 	/// Subscribes to `workspace.onDidOpenTextDocument` for `ListenerHandle`.
 	async fn OnDidOpenDocument(
 		&self,
 
-		ListenerHandle:u32,
+		ListenerHandle: u32,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Document::OnDidOpenDocument".to_string(),
+			FeatureName: "Document::OnDidOpenDocument".to_string(),
 		})
 	}
 
@@ -154,12 +155,12 @@ pub trait DocumentProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn OnDidCloseDocument(
 		&self,
 
-		ListenerHandle:u32,
+		ListenerHandle: u32,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Document::OnDidCloseDocument".to_string(),
+			FeatureName: "Document::OnDidCloseDocument".to_string(),
 		})
 	}
 
@@ -168,12 +169,12 @@ pub trait DocumentProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn OnDidChangeDocument(
 		&self,
 
-		ListenerHandle:u32,
+		ListenerHandle: u32,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Document::OnDidChangeDocument".to_string(),
+			FeatureName: "Document::OnDidChangeDocument".to_string(),
 		})
 	}
 
@@ -181,12 +182,12 @@ pub trait DocumentProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn OnWillSaveDocument(
 		&self,
 
-		ListenerHandle:u32,
+		ListenerHandle: u32,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Document::OnWillSaveDocument".to_string(),
+			FeatureName: "Document::OnWillSaveDocument".to_string(),
 		})
 	}
 
@@ -194,20 +195,18 @@ pub trait DocumentProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn OnDidSaveDocument(
 		&self,
 
-		ListenerHandle:u32,
+		ListenerHandle: u32,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Document::OnDidSaveDocument".to_string(),
+			FeatureName: "Document::OnDidSaveDocument".to_string(),
 		})
 	}
 }
 
 use async_trait::async_trait;
-
 use serde_json::Value;
-
 use url::Url;
 
 use crate::{Environment, Error::Common};

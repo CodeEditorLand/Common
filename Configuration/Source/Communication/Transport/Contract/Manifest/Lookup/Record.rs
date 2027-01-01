@@ -3,12 +3,11 @@
 /// The validated, owned manifest catalog.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct LookupRecordRow {
-
 	/// The manifest entries, in declaration order.
-	pub Entries:Vec<Entry>,
+	pub Entries: Vec<Entry>,
 
 	/// The manifest channels, in declaration order.
-	pub Channels:Vec<Channel>,
+	pub Channels: Vec<Channel>,
 }
 
 /// Build a catalog after validating every row, id and channel reference.

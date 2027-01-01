@@ -1,7 +1,6 @@
 //! # Transport::Type::AsString: Enum method
 
 impl TransportMessageEnum {
-
 	/// Returns the string representation of this transport type.
 	pub fn AsString(&self) -> &'static str {
 		match self {

@@ -2,9 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(ChannelIdentifier, Value) -> Action::EffectActionRow<...>`: create an effect
-//!   that replaces the whole buffer of the channel named by `ChannelIdentifier`
-//!   with `Value` through `Manager::OutputManagerTrait`, resolving to `()`.
+//! - `Fn(ChannelIdentifier, Value) -> Action::EffectActionRow<...>`: create an
+//!   effect that replaces the whole buffer of the channel named by
+//!   `ChannelIdentifier` with `Value` through `Manager::OutputManagerTrait`,
+//!   resolving to `()`.
 //! - `MUST NOT` append: only `Manager::Replace` runs, which overwrites the
 //!   content.
 //!
@@ -23,24 +24,28 @@
 /// # Returns
 /// An `Action::EffectActionRow` that resolves to `()` on success.
 pub fn Fn(
-	ChannelIdentifier:String,
+	ChannelIdentifier: String,
 
-	Value:String,
-) -> Action::EffectActionRow<Arc<dyn Manager::OutputManagerTrait>, Common::ErrorCommon, ()> {
+	Value: String,
+) -> Action::EffectActionRow<
+	Arc<dyn Manager::OutputManagerTrait>,
+	Common::ErrorCommon,
+	(),
+> {
+	Action::EffectActionRow::New(Arc::new(
+		move |Capability: Arc<dyn Manager::OutputManagerTrait>| {
+			let IdentifierClone = ChannelIdentifier.clone();
 
-	Action::EffectActionRow::New(Arc::new(move |Capability:Arc<dyn Manager::OutputManagerTrait>| {
-		let IdentifierClone = ChannelIdentifier.clone();
+			let ValueClone = Value.clone();
 
-		let ValueClone = Value.clone();
-
-		Box::pin(async move {
-			Capability.Replace(IdentifierClone, ValueClone).await
-		})
-	}))
+			Box::pin(async move {
+				Capability.Replace(IdentifierClone, ValueClone).await
+			})
+		},
+	))
 }
 
 use std::sync::Arc;
 
 use super::Manager;
-
 use crate::{Effect::Action, Error::Common};

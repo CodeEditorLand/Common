@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	assert!(BitsRecordRow::New(Unknown).Contains(Unknown));
 
 	assert!(!BitsRecordRow::New(File).Contains(Unknown));
@@ -11,8 +10,8 @@ fn Fn() {
 }
 
 use super::super::{
-	File::Const as File,
 	BitsRecordRow,
+	File::Const as File,
 	SymbolicLink::Const as SymbolicLink,
 	Unknown::Const as Unknown,
 };

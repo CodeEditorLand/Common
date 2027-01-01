@@ -26,65 +26,63 @@
 #[derive(Serialize, Deserialize, Debug, Clone, Default)]
 #[serde(rename_all = "camelCase")]
 pub struct DTOInspectResult {
-
 	/// The value from the default configuration.
-	pub DefaultValue:Option<Value>,
+	pub DefaultValue: Option<Value>,
 
 	/// The value from the user (global) settings.
-	pub UserValue:Option<Value>,
+	pub UserValue: Option<Value>,
 
 	/// The value from the local (un-synced) user settings.
-	pub UserLocalValue:Option<Value>,
+	pub UserLocalValue: Option<Value>,
 
 	/// The value from the remote user settings (if applicable).
-	pub UserRemoteValue:Option<Value>,
+	pub UserRemoteValue: Option<Value>,
 
 	/// The value from the workspace settings.
-	pub WorkSpaceValue:Option<Value>,
+	pub WorkSpaceValue: Option<Value>,
 
 	/// The value from a specific workspace folder's settings.
-	pub WorkSpaceFolderValue:Option<Value>,
+	pub WorkSpaceFolderValue: Option<Value>,
 
 	/// The value from the in-memory configuration.
-	pub MemoryValue:Option<Value>,
+	pub MemoryValue: Option<Value>,
 
 	/// The value from the policy-enforced configuration.
-	pub PolicyValue:Option<Value>,
+	pub PolicyValue: Option<Value>,
 
 	/// The final, effective value after all scopes have been merged.
-	pub EffectiveValue:Option<Value>,
+	pub EffectiveValue: Option<Value>,
 
 	/// The default value for the language named by the override.
-	pub DefaultLanguageValue:Option<Value>,
+	pub DefaultLanguageValue: Option<Value>,
 
 	/// The user (global) value for the language named by the override.
-	pub UserLanguageValue:Option<Value>,
+	pub UserLanguageValue: Option<Value>,
 
 	/// The local (un-synced) user value for the language named by the
 	/// override.
-	pub UserLocalLanguageValue:Option<Value>,
+	pub UserLocalLanguageValue: Option<Value>,
 
 	/// The remote user value for the language named by the override.
-	pub UserRemoteLanguageValue:Option<Value>,
+	pub UserRemoteLanguageValue: Option<Value>,
 
 	/// The workspace value for the language named by the override.
-	pub WorkSpaceLanguageValue:Option<Value>,
+	pub WorkSpaceLanguageValue: Option<Value>,
 
 	/// The workspace-folder value for the language named by the override.
-	pub WorkSpaceFolderLanguageValue:Option<Value>,
+	pub WorkSpaceFolderLanguageValue: Option<Value>,
 
 	/// The in-memory value for the language named by the override.
-	pub MemoryLanguageValue:Option<Value>,
+	pub MemoryLanguageValue: Option<Value>,
 
 	/// The policy-enforced value for the language named by the override.
-	pub PolicyLanguageValue:Option<Value>,
+	pub PolicyLanguageValue: Option<Value>,
 
 	/// A list of language identifiers for which language-specific values were
 	/// found during the inspection.
 	#[serde(skip_serializing_if = "Option::is_none")]
-	pub LanguageIdentifiers:Option<Vec<String>>,
+	pub LanguageIdentifiers: Option<Vec<String>>,
 }
 
 use serde::{Deserialize, Serialize};
-
 use serde_json::Value;

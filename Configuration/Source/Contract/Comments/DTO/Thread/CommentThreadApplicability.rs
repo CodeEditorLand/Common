@@ -5,7 +5,6 @@
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[repr(u8)]
 pub enum ThreadCommentThreadApplicability {
-
 	/// Applies to the current state.
 	Current = 0,
 
@@ -14,5 +13,4 @@ pub enum ThreadCommentThreadApplicability {
 }
 
 use serde::{Deserialize, Serialize};
-
 use serde_json::Value;

@@ -3,8 +3,8 @@
 //! ## Contract
 //!
 //! - `Mode::DebugServerModeEnum`: `Off`, `Mountain`, `Cocoon` or `Both`.
-//! - `Mode::Parse::Fn() -> Mode::DebugServerModeEnum`: parse the `DebugServer` variable:
-//!   `mountain`/`m`/`native`/`rust` -> `Mountain`,
+//! - `Mode::Parse::Fn() -> Mode::DebugServerModeEnum`: parse the `DebugServer`
+//!   variable: `mountain`/`m`/`native`/`rust` -> `Mountain`,
 //!   `cocoon`/`c`/`eh`/`extension-host`/`node` -> `Cocoon`, `both`/`all`/`dual`
 //!   -> `Both`, legacy `1`/`true`/`on`/`yes` -> `Mountain`; unset, `0`,
 //!   `false`, `off`, `no` or any unknown value -> `Off`.
@@ -43,31 +43,18 @@ pub mod Mode;
 pub mod Query;
 
 pub use Constants::{
-
 	DefaultPortCocoon::Const as DefaultPortCocoon,
-
 	DefaultPortMountain::Const as DefaultPortMountain,
-
 	PortCocoonVariable::Const as PortCocoonVariable,
-
 	PortMountainVariable::Const as PortMountainVariable,
-
 	PortVariable::Const as PortVariable,
-
 	Variable::Const as Variable,
 };
-
 pub use Mode::Parse::Fn as Mode;
-
 pub use Query::{
-
 	Active::Fn as Active,
-
 	CocoonEnabled::Fn as CocoonEnabled,
-
 	CocoonPort::Fn as CocoonPort,
-
 	MountainEnabled::Fn as MountainEnabled,
-
 	MountainPort::Fn as MountainPort,
 };

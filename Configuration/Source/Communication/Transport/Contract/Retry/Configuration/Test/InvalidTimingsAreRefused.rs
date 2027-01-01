@@ -4,30 +4,37 @@
 /// and a maximum delay below the base delay.
 #[test]
 fn Fn() {
-
 	assert!(RetryConfigurationRow::default().Validate().is_ok());
 
 	assert!(
-		RetryConfigurationRow { MaximumAttempts:0, ..Struct::default() }.Validate().is_err()
-	);
-
-	assert!(
-		RetryConfigurationRow { BaseDelay:Duration::ZERO, ..Struct::default() }
-			.Validate()
-			.is_err()
-	);
-
-	assert!(
-		RetryConfigurationRow { MaximumDelay:Duration::ZERO, ..Struct::default() }
+		RetryConfigurationRow { MaximumAttempts: 0, ..Struct::default() }
 			.Validate()
 			.is_err()
 	);
 
 	assert!(
 		RetryConfigurationRow {
-			BaseDelay:Duration::from_secs(5),
+			BaseDelay: Duration::ZERO,
+			..Struct::default()
+		}
+		.Validate()
+		.is_err()
+	);
 
-			MaximumDelay:Duration::from_secs(1),
+	assert!(
+		RetryConfigurationRow {
+			MaximumDelay: Duration::ZERO,
+			..Struct::default()
+		}
+		.Validate()
+		.is_err()
+	);
+
+	assert!(
+		RetryConfigurationRow {
+			BaseDelay: Duration::from_secs(5),
+
+			MaximumDelay: Duration::from_secs(1),
 			..Struct::default()
 		}
 		.Validate()

@@ -17,28 +17,29 @@
 //!   the route owners.
 
 /// Environment key naming the route (`Server`, `Sidecar`, `IPC`, ...).
-pub const Route:&str = "LandRoute";
+pub const Route: &str = "LandRoute";
 
 /// Environment key naming a build profile mapped onto a route preset.
-pub const Profile:&str = "LandProfile";
+pub const Profile: &str = "LandProfile";
 
 /// Environment key naming the shell dimension.
-pub const Shell:&str = "LandShell";
+pub const Shell: &str = "LandShell";
 
 /// Environment key naming the workbench dimension.
-pub const Workbench:&str = "LandWorkbench";
+pub const Workbench: &str = "LandWorkbench";
 
 /// Environment key naming the extension-host dimension.
-pub const ExtensionHost:&str = "LandExtensionHost";
+pub const ExtensionHost: &str = "LandExtensionHost";
 
 /// Environment key naming the transport dimension.
-pub const Transport:&str = "LandTransport";
+pub const Transport: &str = "LandTransport";
 
 /// Environment key naming the compile dimension.
-pub const Compile:&str = "LandCompile";
+pub const Compile: &str = "LandCompile";
 
 /// The default route preset when no route/profile names one.
-pub const Default:&str = "Sidecar";
+pub const Default: &str = "Sidecar";
 
 /// Every canonical route environment key in declaration order.
-pub const ALL:&[&str] = &[Route, Profile, Shell, Workbench, ExtensionHost, Transport, Compile];
+pub const ALL: &[&str] =
+	&[Route, Profile, Shell, Workbench, ExtensionHost, Transport, Compile];

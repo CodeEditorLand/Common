@@ -4,19 +4,20 @@
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
 pub struct SessionAuthenticationSessionChangeEvent {
-
 	/// The provider whose sessions changed.
 	#[serde(rename = "providerId", alias = "providerID")]
-	pub ProviderID:String,
+	pub ProviderID: String,
 
 	/// The sessions added.
-	pub Added:Vec<super::AuthenticationSession::SessionAuthenticationSession>,
+	pub Added: Vec<super::AuthenticationSession::SessionAuthenticationSession>,
 
 	/// The sessions removed.
-	pub Removed:Vec<super::AuthenticationSession::SessionAuthenticationSession>,
+	pub Removed:
+		Vec<super::AuthenticationSession::SessionAuthenticationSession>,
 
 	/// The sessions whose state changed.
-	pub Changed:Vec<super::AuthenticationSession::SessionAuthenticationSession>,
+	pub Changed:
+		Vec<super::AuthenticationSession::SessionAuthenticationSession>,
 }
 
 use serde::{Deserialize, Serialize};

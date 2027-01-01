@@ -2,9 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - `TimeCorrelationType` is `String`, the correlation ID used to match responses to
-//!   requests.
-//! - `Generator::CorrelationGenerator` implementations mint a new unique `TimeCorrelationType`.
+//! - `TimeCorrelationType` is `String`, the correlation ID used to match
+//!   responses to requests.
+//! - `Generator::CorrelationGenerator` implementations mint a new unique
+//!   `TimeCorrelationType`.
 //!
 //! ## Limits
 //!

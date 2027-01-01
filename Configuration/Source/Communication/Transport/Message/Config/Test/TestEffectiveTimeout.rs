@@ -4,15 +4,13 @@
 /// default.
 #[test]
 fn Fn() {
-
-	let Configuration =
-		MessageConfiguration::default().WithDefaultTimeout(Duration::from_secs(30));
+	let Configuration = MessageConfiguration::default()
+		.WithDefaultTimeout(Duration::from_secs(30));
 
 	assert_eq!(Configuration.EffectiveTimeout(None), Duration::from_secs(30));
 
 	assert_eq!(
 		Configuration.EffectiveTimeout(Some(5000)),
-
 		Duration::from_millis(5000)
 	);
 }

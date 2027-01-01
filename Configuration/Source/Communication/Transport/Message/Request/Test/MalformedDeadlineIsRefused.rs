@@ -4,7 +4,6 @@
 /// would run the request with no bound at all.
 #[test]
 fn Fn() {
-
 	assert!(
 		MessageRequestRow::New("valid.method")
 			.WithMetadata("timeout_ms", "soon")
@@ -19,7 +18,12 @@ fn Fn() {
 			.is_err()
 	);
 
-	assert!(MessageRequestRow::New("valid.method").WithTimeout(5000).Validate().is_ok());
+	assert!(
+		MessageRequestRow::New("valid.method")
+			.WithTimeout(5000)
+			.Validate()
+			.is_ok()
+	);
 }
 
 use super::super::MessageRequestRow;

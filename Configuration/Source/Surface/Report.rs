@@ -19,7 +19,6 @@
 /// Aggregated closure progress over descriptor rows.
 #[derive(Debug, Clone, PartialEq)]
 pub struct SurfaceReportRow {
-
 	/// Total descriptor rows.
 	pub Total: usize,
 
@@ -49,22 +48,37 @@ pub struct SurfaceReportRow {
 }
 
 impl SurfaceReportRow {
-
 	/// Aggregates closure progress over the descriptor rows.
 	pub fn Of(Rows: &[Descriptor::Struct]) -> Self {
 		let Measured = Measurement::Struct::Count(Rows);
 
-		Self::Of_Bodies(Rows.len(), Measured.Support_Score.Value(), Measured.Missing_Or_Stub, Rows.iter())
+		Self::Of_Bodies(
+			Rows.len(),
+			Measured.Support_Score.Value(),
+			Measured.Missing_Or_Stub,
+			Rows.iter(),
+		)
 	}
 
-	/// Aggregates closure progress over canonical `Notice<SurfaceKind>` rows without cloning bodies.
+	/// Aggregates closure progress over canonical `Notice<SurfaceKind>` rows
+	/// without cloning bodies.
 	pub fn Of_Notices(Rows: &[crate::Notice::SurfaceDescriptor]) -> Self {
 		let Measured = Measurement::Struct::Count_Notices(Rows);
 
-		Self::Of_Bodies(Rows.len(), Measured.Support_Score.Value(), Measured.Missing_Or_Stub, Rows.iter().map(|Each| &Each.Body))
+		Self::Of_Bodies(
+			Rows.len(),
+			Measured.Support_Score.Value(),
+			Measured.Missing_Or_Stub,
+			Rows.iter().map(|Each| &Each.Body),
+		)
 	}
 
-	fn Of_Bodies<'a, I: IntoIterator<Item = &'a Descriptor::Struct>>(Total: usize, Support_Score: f64, Missing_Or_Stub: usize, Rows: I) -> Self {
+	fn Of_Bodies<'a, I: IntoIterator<Item = &'a Descriptor::Struct>>(
+		Total: usize,
+		Support_Score: f64,
+		Missing_Or_Stub: usize,
+		Rows: I,
+	) -> Self {
 		let mut Out = Self {
 			Total,
 
@@ -96,9 +110,13 @@ impl SurfaceReportRow {
 				Some(Gap) => {
 					Out.Gaps += 1;
 
-					*Out.ByGapKind.entry(Gap.Kind.As_Str().to_string()).or_insert(0) += 1;
+					*Out.ByGapKind
+						.entry(Gap.Kind.As_Str().to_string())
+						.or_insert(0) += 1;
 					*Out.ByOwner.entry(Row.Owner.clone()).or_insert(0) += 1;
-					*Out.ByPattern.entry(Row.Pattern.As_Str().to_string()).or_insert(0) += 1;
+					*Out.ByPattern
+						.entry(Row.Pattern.As_Str().to_string())
+						.or_insert(0) += 1;
 				},
 
 				None => Out.Closed += 1,
@@ -110,7 +128,10 @@ impl SurfaceReportRow {
 
 	/// Closed ratio as the canonical Container progress ratio.
 	pub fn Closure_Ratio(&self) -> crate::Notice::ContainerRatio {
-		crate::Notice::ContainerRatio::Progress(crate::Notice::ContainerCount(self.Closed as u64), crate::Notice::ContainerCount(self.Total as u64))
+		crate::Notice::ContainerRatio::Progress(
+			crate::Notice::ContainerCount(self.Closed as u64),
+			crate::Notice::ContainerCount(self.Total as u64),
+		)
 	}
 
 	/// Percentage of rows that are closed (`Closed / Total * 100`).
@@ -126,17 +147,11 @@ impl SurfaceReportRow {
 	pub fn Summary(&self) -> String {
 		format!(
 			"notice-report rows={} closed={} disabled={} gaps={} closure={:.2}% support={:.2}",
-
 			self.Total,
-
 			self.Closed,
-
 			self.Disabled,
-
 			self.Gaps,
-
 			self.Closure_Percent(),
-
 			self.Support_Score
 		)
 	}
@@ -144,6 +159,4 @@ impl SurfaceReportRow {
 
 use std::collections::BTreeMap;
 
-use crate::Surface::{Descriptor, Measurement};
-
-use crate::Surface::Gap as Plan;
+use crate::Surface::{Descriptor, Gap as Plan, Measurement};

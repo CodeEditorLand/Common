@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `ObjectOwnershipRegistrationEnum`: `Exclusive` (a second registration for an owned id is refused) and
-//!   `Upsert` (the same owner may replace the value of an already-owned id; a
-//!   different owner is still refused).
+//! - `ObjectOwnershipRegistrationEnum`: `Exclusive` (a second registration for
+//!   an owned id is refused) and `Upsert` (the same owner may replace the value
+//!   of an already-owned id; a different owner is still refused).
 //! - Every family has exactly one registration policy; duplicate attempts are
 //!   reported through `Hosted::Object::Rejection::Rejection::Duplicate` and
 //!   counted in `Hosted::Object::Entry::Counters::Duplicates_Refused`.
@@ -17,7 +17,6 @@
 /// How a family accepts a registration.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ObjectOwnershipRegistrationEnum {
-
 	/// A second registration for an owned id is refused.
 	Exclusive,
 
@@ -26,7 +25,6 @@ pub enum ObjectOwnershipRegistrationEnum {
 }
 
 impl ObjectOwnershipRegistrationEnum {
-
 	/// Stable name used by generated projections and diagnostics.
 	pub const fn As_Str(self) -> &'static str {
 		match self {

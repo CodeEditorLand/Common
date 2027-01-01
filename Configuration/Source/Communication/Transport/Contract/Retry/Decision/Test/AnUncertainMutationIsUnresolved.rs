@@ -3,10 +3,12 @@
 /// A timeout after an uncertain write is unresolved, not retryable.
 #[test]
 fn Fn() {
-
 	assert_eq!(
-		Decide(Effect::DecisionEffectEnum::Mutating, Commit::DecisionCommit::Unknown, true),
-
+		Decide(
+			Effect::DecisionEffectEnum::Mutating,
+			Commit::DecisionCommit::Unknown,
+			true
+		),
 		RetryDecisionEnum::Unresolved
 	);
 }

@@ -6,7 +6,10 @@
 /// This is a key ergonomic feature of the dependency injection system, enabling
 /// shared state to be passed around and used seamlessly without needing to
 /// constantly dereference `Arc` pointers.
-impl<TEnvironment:RuntimeEnvironment + ?Sized> RuntimeEnvironment for Arc<TEnvironment> {}
+impl<TEnvironment: RuntimeEnvironment + ?Sized> RuntimeEnvironment
+	for Arc<TEnvironment>
+{
+}
 
 use std::sync::Arc;
 

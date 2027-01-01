@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Trait: Environment::RuntimeEnvironment + Send + Sync` declares the `l10n` namespace
-//!   surface: `GetBundle`, `Translate` and `GetURI`.
+//! - `Trait: Environment::RuntimeEnvironment + Send + Sync` declares the `l10n`
+//!   namespace surface: `GetBundle`, `Translate` and `GetURI`.
 //! - `GetLocale`, `GetLocales`, `RegisterLocalizationBundle` and
 //!   `OnDidChangeLocale` are provided methods with honest empty defaults or
 //!   `Common::Enum::NotImplemented`.
@@ -50,33 +50,33 @@ pub use Language::{Language_Environment, NormalizeLanguage, ResolveLanguage};
 /// The `l10n` namespace contract for an environment component: bundle
 /// lookup, translation and bundle URI resolution.
 #[async_trait]
-pub trait WorkbenchLocalization: Environment::RuntimeEnvironment + Send + Sync {
-
+pub trait WorkbenchLocalization:
+	Environment::RuntimeEnvironment + Send + Sync {
 	/// Returns the bundle for `BundleID`, optionally for `Locale`.
 	async fn GetBundle(
 		&self,
 
-		BundleID:String,
+		BundleID: String,
 
-		Locale:Option<String>,
+		Locale: Option<String>,
 	) -> Result<Value, Common::ErrorCommon>;
 
 	/// Translates `Key` in `BundleID`, substituting `Args`.
 	async fn Translate(
 		&self,
 
-		BundleID:String,
+		BundleID: String,
 
-		Key:String,
+		Key: String,
 
-		Args:Vec<String>,
+		Args: Vec<String>,
 	) -> Result<String, Common::ErrorCommon>;
 
 	/// Returns the URI of the bundle file for `BundleID`, or `None`.
 	async fn GetURI(
 		&self,
 
-		BundleID:String,
+		BundleID: String,
 	) -> Result<Option<Url>, Common::ErrorCommon>;
 
 	/// Returns the active locale identifier.
@@ -98,12 +98,12 @@ pub trait WorkbenchLocalization: Environment::RuntimeEnvironment + Send + Sync {
 	async fn RegisterLocalizationBundle(
 		&self,
 
-		Bundle:DTO::Bundle::DTOBundle,
+		Bundle: DTO::Bundle::DTOBundle,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = Bundle;
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Localization::RegisterLocalizationBundle".to_string(),
+			FeatureName: "Localization::RegisterLocalizationBundle".to_string(),
 		})
 	}
 
@@ -111,20 +111,18 @@ pub trait WorkbenchLocalization: Environment::RuntimeEnvironment + Send + Sync {
 	async fn OnDidChangeLocale(
 		&self,
 
-		ListenerHandle:u32,
+		ListenerHandle: u32,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Localization::OnDidChangeLocale".to_string(),
+			FeatureName: "Localization::OnDidChangeLocale".to_string(),
 		})
 	}
 }
 
 use async_trait::async_trait;
-
 use serde_json::Value;
-
 use url::Url;
 
 use crate::{Environment, Error::Common};

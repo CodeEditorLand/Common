@@ -28,15 +28,14 @@
 pub mod Mapping;
 
 /// An enum that defines the target level for a configuration update. This tells
-/// the `Provider::ConfigurationProvider` which `settings.json` file or memory layer to
-/// modify when a setting is changed.
+/// the `Provider::ConfigurationProvider` which `settings.json` file or memory
+/// layer to modify when a setting is changed.
 ///
 /// The discriminants are Common's own numbering and differ from VS Code's
 /// internal `ConfigurationTarget` (`3` is `Workspace` here and `UserLocal`
 /// internally); `Mapping` owns the checked translation.
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum Enum {
-
 	/// Target the user settings file for the local machine.
 	UserLocal = 1,
 

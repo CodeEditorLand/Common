@@ -28,24 +28,23 @@
 /// A circuit breaker wrapping one transport.
 #[derive(Clone)]
 pub struct ContractCircuitBreaker {
-
 	/// Breaker thresholds.
-	Configuration:Configuration::CircuitBreakerConfigurationRow,
+	Configuration: Configuration::CircuitBreakerConfigurationRow,
 
 	/// Injected monotonic clock for the open timeout.
-	Clock:Arc<dyn Hosted::Time::Clock>,
+	Clock: Arc<dyn Hosted::Time::Clock>,
 
 	/// Consecutive failures since the last recorded success.
-	FailureCount:u32,
+	FailureCount: u32,
 
 	/// Whether the circuit is currently open.
-	IsOpen:bool,
+	IsOpen: bool,
 
 	/// Uptime when the circuit last opened (for `ResetTimeout`).
-	OpenedAt:Option<std::time::Duration>,
+	OpenedAt: Option<std::time::Duration>,
 
 	/// Successful probes recorded since the circuit became half-open.
-	HalfOpenSuccesses:u32,
+	HalfOpenSuccesses: u32,
 }
 
 /// Breaker thresholds.
@@ -69,8 +68,7 @@ mod RecordFailure;
 use std::sync::Arc;
 
 impl std::fmt::Debug for ContractCircuitBreaker {
-
-	fn fmt(&self, Formatter:&mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+	fn fmt(&self, Formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
 		Formatter
 			.debug_struct("Struct")
 			.field("Configuration", &self.Configuration)

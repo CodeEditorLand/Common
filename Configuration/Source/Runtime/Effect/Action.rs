@@ -14,8 +14,9 @@
 //!   `New` takes a `FnOnce` and whose `Execute` consumes `self`.
 //! - `MUST` move captured arguments for a one-shot operation:
 //!   `Once::ActionOnce::New` takes a `FnOnce` (mechanism: `FnOnce` bound).
-//! - Refuses a second execution of a one-shot action: `Once::ActionOnce::Execute`
-//!   takes `self` by value and the type is not `Clone` (mechanism: type).
+//! - Refuses a second execution of a one-shot action:
+//!   `Once::ActionOnce::Execute` takes `self` by value and the type is not
+//!   `Clone` (mechanism: type).
 //!
 //! ## Limits
 //!
@@ -37,22 +38,20 @@ pub mod Once;
 /// # Type Parameters
 ///
 /// * `TCapability`: The type of the capability (e.g., `Arc<dyn
-///   FileSystem::Reader::ContractReader>`) that the effect's closure requires to run.
+///   FileSystem::Reader::ContractReader>`) that the effect's closure requires
+///   to run.
 /// * `TError`: The error type that the effect's operation can return.
 /// * `TOutput`: The success output type of the effect's operation.
 pub struct EffectActionRow<TCapability, TError, TOutput> {
-
 	/// The wrapped asynchronous function. It is stored in an `Arc` to make the
 	/// struct itself cheap to clone.
 	pub Function: Arc<
 		dyn Fn(
 				TCapability,
 			)
-
 				-> Pin<Box<dyn Future<Output = Result<TOutput, TError>> + Send>>
 			+ Send
 			+ Sync,
-
 	>,
 }
 

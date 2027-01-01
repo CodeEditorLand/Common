@@ -1,14 +1,13 @@
 //! # Transport::Response::WithMetadata: Struct method
 
 impl MessageResponseRow {
-
 	/// Adds metadata to the response.
 	pub fn WithMetadata(
 		mut self,
 
-		Key:impl Into<String>,
+		Key: impl Into<String>,
 
-		Value:impl Into<String>,
+		Value: impl Into<String>,
 	) -> Self {
 		self.Metadata.insert(Key.into(), Value.into());
 
@@ -19,5 +18,4 @@ impl MessageResponseRow {
 use serde::{Deserialize, Serialize};
 
 use crate::Transport::{Correlation, Strategy, Timestamp};
-
 use super::super::{Error, MessageResponseRow};

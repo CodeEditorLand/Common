@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `StrategyCodeEnum` is the closed transport error taxonomy: 100 `ConnectionFailed`
-//!   through 114 `ConfigurationError` as `#[repr(u16)]` discriminants; the
-//!   numeric values MUST NOT be renumbered.
+//! - `StrategyCodeEnum` is the closed transport error taxonomy: 100
+//!   `ConnectionFailed` through 114 `ConfigurationError` as `#[repr(u16)]`
+//!   discriminants; the numeric values MUST NOT be renumbered.
 //! - `IsRetryable() -> bool` is `true` only for `ConnectionFailed`, `Timeout`,
 //!   `RateLimited` and `RemoteError`.
 //! - `RecommendedRetryDelayMilliseconds() -> u64` returns 1000, 500, 2000 and
@@ -22,7 +22,6 @@
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[repr(u16)]
 pub enum StrategyCodeEnum {
-
 	/// Connection to endpoint failed or was lost.
 	ConnectionFailed = 100,
 

@@ -30,12 +30,10 @@ pub struct ProbeKind;
 
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct ProbeBody {
-
 	pub Name: String,
 }
 
 impl Kind for ProbeKind {
-
 	type Body = ProbeBody;
 
 	type Status = NoticeStatus::Enum;
@@ -80,10 +78,8 @@ impl Kind for ProbeKind {
 }
 
 pub fn Probe(Name: &str) -> Common::Notice::Row<ProbeKind> {
-
 	Common::Notice::Row::<ProbeKind>::From_Body(
 		format!("Probe:{Name}"),
-
 		ProbeBody { Name: Name.to_string() },
 	)
 }

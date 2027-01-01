@@ -46,7 +46,6 @@ pub mod DTO;
 /// control.
 #[async_trait]
 pub trait ContractDebug: Environment::RuntimeEnvironment + Send + Sync {
-
 	/// Registers a provider for resolving debug configurations from an
 	/// extension.
 	///
@@ -63,11 +62,11 @@ pub trait ContractDebug: Environment::RuntimeEnvironment + Send + Sync {
 	async fn RegisterDebugConfigurationProvider(
 		&self,
 
-		DebugType:String,
+		DebugType: String,
 
-		ProviderHandle:u32,
+		ProviderHandle: u32,
 
-		SideCarIdentifier:String,
+		SideCarIdentifier: String,
 	) -> Result<(), Common::ErrorCommon>;
 
 	/// Registers a factory for creating debug adapter descriptors from an
@@ -86,11 +85,11 @@ pub trait ContractDebug: Environment::RuntimeEnvironment + Send + Sync {
 	async fn RegisterDebugAdapterDescriptorFactory(
 		&self,
 
-		DebugType:String,
+		DebugType: String,
 
-		FactoryHandle:u32,
+		FactoryHandle: u32,
 
-		SideCarIdentifier:String,
+		SideCarIdentifier: String,
 	) -> Result<(), Common::ErrorCommon>;
 
 	/// Starts a new debugging session based on a launch configuration.
@@ -109,9 +108,9 @@ pub trait ContractDebug: Environment::RuntimeEnvironment + Send + Sync {
 	async fn StartDebugging(
 		&self,
 
-		FolderURI:Option<Url>,
+		FolderURI: Option<Url>,
 
-		Configuration:Value,
+		Configuration: Value,
 	) -> Result<String, Common::ErrorCommon>;
 
 	/// Sends a command to a running debug session. This corresponds to the
@@ -131,11 +130,11 @@ pub trait ContractDebug: Environment::RuntimeEnvironment + Send + Sync {
 	async fn SendCommand(
 		&self,
 
-		SessionID:String,
+		SessionID: String,
 
-		Command:String,
+		Command: String,
 
-		Arguments:Value,
+		Arguments: Value,
 	) -> Result<Value, Common::ErrorCommon>;
 
 	/// Terminates an active debugging session.
@@ -146,15 +145,18 @@ pub trait ContractDebug: Environment::RuntimeEnvironment + Send + Sync {
 	/// # Errors
 	///
 	/// Returns `Common::Enum` when the session cannot be stopped.
-	async fn StopDebugging(&self, SessionID:String)
-
-	-> Result<(), Common::ErrorCommon>;
+	async fn StopDebugging(
+		&self,
+		SessionID: String,
+	) -> Result<(), Common::ErrorCommon>;
 
 	/// Returns every debug session.
 	///
 	/// Defaults to an empty list when the implementation does not track
 	/// sessions.
-	async fn GetDebugSessions(&self) -> Result<Vec<Value>, Common::ErrorCommon> {
+	async fn GetDebugSessions(
+		&self,
+	) -> Result<Vec<Value>, Common::ErrorCommon> {
 		Ok(Vec::new())
 	}
 
@@ -173,12 +175,12 @@ pub trait ContractDebug: Environment::RuntimeEnvironment + Send + Sync {
 	async fn AddBreakpoints(
 		&self,
 
-		Breakpoints:Vec<Value>,
+		Breakpoints: Vec<Value>,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = Breakpoints;
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Debug::AddBreakpoints".to_string(),
+			FeatureName: "Debug::AddBreakpoints".to_string(),
 		})
 	}
 
@@ -189,12 +191,12 @@ pub trait ContractDebug: Environment::RuntimeEnvironment + Send + Sync {
 	async fn RemoveBreakpoints(
 		&self,
 
-		Breakpoints:Vec<Value>,
+		Breakpoints: Vec<Value>,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = Breakpoints;
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Debug::RemoveBreakpoints".to_string(),
+			FeatureName: "Debug::RemoveBreakpoints".to_string(),
 		})
 	}
 
@@ -205,16 +207,17 @@ pub trait ContractDebug: Environment::RuntimeEnvironment + Send + Sync {
 	async fn RegisterDebugAdapterTrackerFactory(
 		&self,
 
-		DebugType:String,
+		DebugType: String,
 
-		FactoryHandle:u32,
+		FactoryHandle: u32,
 
-		SideCarIdentifier:String,
+		SideCarIdentifier: String,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = (DebugType, FactoryHandle, SideCarIdentifier);
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Debug::RegisterDebugAdapterTrackerFactory".to_string(),
+			FeatureName: "Debug::RegisterDebugAdapterTrackerFactory"
+				.to_string(),
 		})
 	}
 
@@ -225,16 +228,17 @@ pub trait ContractDebug: Environment::RuntimeEnvironment + Send + Sync {
 	async fn RegisterDebugVisualizationProvider(
 		&self,
 
-		DebugType:String,
+		DebugType: String,
 
-		ProviderHandle:u32,
+		ProviderHandle: u32,
 
-		SideCarIdentifier:String,
+		SideCarIdentifier: String,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = (DebugType, ProviderHandle, SideCarIdentifier);
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Debug::RegisterDebugVisualizationProvider".to_string(),
+			FeatureName: "Debug::RegisterDebugVisualizationProvider"
+				.to_string(),
 		})
 	}
 
@@ -245,16 +249,16 @@ pub trait ContractDebug: Environment::RuntimeEnvironment + Send + Sync {
 	async fn RegisterDebugVisualizationTreeProvider(
 		&self,
 
-		DebugType:String,
+		DebugType: String,
 
-		ProviderHandle:u32,
+		ProviderHandle: u32,
 
-		SideCarIdentifier:String,
+		SideCarIdentifier: String,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = (DebugType, ProviderHandle, SideCarIdentifier);
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Debug::RegisterDebugVisualizationTreeProvider"
+			FeatureName: "Debug::RegisterDebugVisualizationTreeProvider"
 				.to_string(),
 		})
 	}
@@ -266,18 +270,18 @@ pub trait ContractDebug: Environment::RuntimeEnvironment + Send + Sync {
 	async fn Evaluate(
 		&self,
 
-		SessionID:String,
+		SessionID: String,
 
-		FrameID:Option<u32>,
+		FrameID: Option<u32>,
 
-		Expression:String,
+		Expression: String,
 
-		Context:Option<String>,
+		Context: Option<String>,
 	) -> Result<Value, Common::ErrorCommon> {
 		let _ = (SessionID, FrameID, Expression, Context);
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Debug::Evaluate".to_string(),
+			FeatureName: "Debug::Evaluate".to_string(),
 		})
 	}
 
@@ -297,7 +301,9 @@ pub trait ContractDebug: Environment::RuntimeEnvironment + Send + Sync {
 	}
 
 	/// Returns the active stack item, or `None`.
-	async fn GetActiveStackItem(&self) -> Result<Option<Value>, Common::ErrorCommon> {
+	async fn GetActiveStackItem(
+		&self,
+	) -> Result<Option<Value>, Common::ErrorCommon> {
 		Ok(None)
 	}
 
@@ -315,9 +321,9 @@ pub trait ContractDebug: Environment::RuntimeEnvironment + Send + Sync {
 	async fn ResolveDebugConfiguration(
 		&self,
 
-		FolderURI:Option<Url>,
+		FolderURI: Option<Url>,
 
-		Configuration:Value,
+		Configuration: Value,
 	) -> Result<Option<Value>, Common::ErrorCommon> {
 		let _ = (FolderURI, Configuration);
 
@@ -331,9 +337,9 @@ pub trait ContractDebug: Environment::RuntimeEnvironment + Send + Sync {
 	async fn ProvideDebugConfigurations(
 		&self,
 
-		DebugType:String,
+		DebugType: String,
 
-		FolderURI:Option<Url>,
+		FolderURI: Option<Url>,
 	) -> Result<Vec<Value>, Common::ErrorCommon> {
 		let _ = (DebugType, FolderURI);
 
@@ -344,12 +350,12 @@ pub trait ContractDebug: Environment::RuntimeEnvironment + Send + Sync {
 	async fn OnDidChangeBreakpoints(
 		&self,
 
-		ListenerHandle:u32,
+		ListenerHandle: u32,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Debug::OnDidChangeBreakpoints".to_string(),
+			FeatureName: "Debug::OnDidChangeBreakpoints".to_string(),
 		})
 	}
 
@@ -357,12 +363,12 @@ pub trait ContractDebug: Environment::RuntimeEnvironment + Send + Sync {
 	async fn OnDidStartDebugSession(
 		&self,
 
-		ListenerHandle:u32,
+		ListenerHandle: u32,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Debug::OnDidStartDebugSession".to_string(),
+			FeatureName: "Debug::OnDidStartDebugSession".to_string(),
 		})
 	}
 
@@ -370,12 +376,12 @@ pub trait ContractDebug: Environment::RuntimeEnvironment + Send + Sync {
 	async fn OnDidTerminateDebugSession(
 		&self,
 
-		ListenerHandle:u32,
+		ListenerHandle: u32,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Debug::OnDidTerminateDebugSession".to_string(),
+			FeatureName: "Debug::OnDidTerminateDebugSession".to_string(),
 		})
 	}
 
@@ -384,12 +390,12 @@ pub trait ContractDebug: Environment::RuntimeEnvironment + Send + Sync {
 	async fn OnDidChangeActiveDebugSession(
 		&self,
 
-		ListenerHandle:u32,
+		ListenerHandle: u32,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Debug::OnDidChangeActiveDebugSession".to_string(),
+			FeatureName: "Debug::OnDidChangeActiveDebugSession".to_string(),
 		})
 	}
 
@@ -398,21 +404,19 @@ pub trait ContractDebug: Environment::RuntimeEnvironment + Send + Sync {
 	async fn OnDidReceiveDebugSessionCustomEvent(
 		&self,
 
-		ListenerHandle:u32,
+		ListenerHandle: u32,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Debug::OnDidReceiveDebugSessionCustomEvent"
+			FeatureName: "Debug::OnDidReceiveDebugSessionCustomEvent"
 				.to_string(),
 		})
 	}
 }
 
 use async_trait::async_trait;
-
 use serde_json::Value;
-
 use url::Url;
 
 use crate::{Environment, Error::Common};

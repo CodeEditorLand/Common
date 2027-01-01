@@ -1,7 +1,6 @@
 //! # Transport::Error::stderrorError: Struct implementation
 
 impl std::error::Error for MessageErrorRow {
-
 	fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
 		self.Source
 			.as_ref()
@@ -12,5 +11,4 @@ impl std::error::Error for MessageErrorRow {
 use std::fmt;
 
 use crate::Transport::Strategy::Code;
-
 use super::super::MessageErrorRow;

@@ -3,11 +3,10 @@
 /// Resolves `Row`'s path, using `Fallback` for an unset root environment
 /// variable.
 pub fn Fn(
-	Row:&super::super::WindowsShape::WindowsShell::WindowsShapeWindowsShell,
+	Row: &super::super::WindowsShape::WindowsShell::WindowsShapeWindowsShell,
 
-	Fallback:&str,
+	Fallback: &str,
 ) -> String {
-
 	if Row.Root == super::super::WindowsShape::WindowsRoot::WindowsShapeWindowsRoot::Absolute {
 		Row.Path.to_string()
 	} else {

@@ -1,7 +1,6 @@
 //! # Transport::Response::Validate: Struct method
 
 impl MessageResponseRow {
-
 	/// Validates the response's correlation id and success/error agreement.
 	///
 	/// # Errors
@@ -20,7 +19,6 @@ impl MessageResponseRow {
 
 		C!(Guard(
 			self.Success || self.Error.is_some(),
-
 			"error response must have error field".to_string()
 		));
 
@@ -31,5 +29,4 @@ impl MessageResponseRow {
 use serde::{Deserialize, Serialize};
 
 use crate::Transport::{Correlation, Strategy, Timestamp};
-
 use super::super::{Error, MessageResponseRow};

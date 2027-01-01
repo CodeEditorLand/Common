@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Trait: Environment::RuntimeEnvironment + Send + Sync`: one capability that registers,
-//!   appends to, replaces, clears, reveals, closes and disposes output
-//!   channels.
+//! - `Trait: Environment::RuntimeEnvironment + Send + Sync`: one capability
+//!   that registers, appends to, replaces, clears, reveals, closes and disposes
+//!   output channels.
 //! - `RegisterChannel(Name, LanguageIdentifier) -> Result<String,
 //!   Common::Enum>`: returns a fresh channel identifier; `Close` hides the view
 //!   and `Dispose` removes the buffer, so a closed channel keeps its content.
@@ -30,8 +30,8 @@
 /// build outputs, or other textual information from extensions or system
 /// processes.
 #[async_trait]
-pub trait OutputManagerTrait: Environment::RuntimeEnvironment + Send + Sync {
-
+pub trait OutputManagerTrait:
+	Environment::RuntimeEnvironment + Send + Sync {
 	/// Registers a new output channel with the host.
 	///
 	/// # Parameters
@@ -45,9 +45,9 @@ pub trait OutputManagerTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn RegisterChannel(
 		&self,
 
-		Name:String,
+		Name: String,
 
-		LanguageIdentifier:Option<String>,
+		LanguageIdentifier: Option<String>,
 	) -> Result<String, Common::ErrorCommon>;
 
 	/// Appends a string value to the specified output channel.
@@ -58,9 +58,9 @@ pub trait OutputManagerTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn Append(
 		&self,
 
-		ChannelIdentifier:String,
+		ChannelIdentifier: String,
 
-		Value:String,
+		Value: String,
 	) -> Result<(), Common::ErrorCommon>;
 
 	/// Replaces the entire content of the specified output channel with a new
@@ -72,15 +72,16 @@ pub trait OutputManagerTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn Replace(
 		&self,
 
-		ChannelIdentifier:String,
+		ChannelIdentifier: String,
 
-		Value:String,
+		Value: String,
 	) -> Result<(), Common::ErrorCommon>;
 
 	/// Clears all content from the specified output channel.
-	async fn Clear(&self, ChannelIdentifier:String)
-
-	-> Result<(), Common::ErrorCommon>;
+	async fn Clear(
+		&self,
+		ChannelIdentifier: String,
+	) -> Result<(), Common::ErrorCommon>;
 
 	/// Reveals (opens and focuses) the specified output channel in the UI.
 	///
@@ -91,23 +92,24 @@ pub trait OutputManagerTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn Reveal(
 		&self,
 
-		ChannelIdentifier:String,
+		ChannelIdentifier: String,
 
-		PreserveFocus:bool,
+		PreserveFocus: bool,
 	) -> Result<(), Common::ErrorCommon>;
 
 	/// Closes the view of the specified output channel in the UI, but does not
 	/// dispose of it. The channel can be revealed again later.
-	async fn Close(&self, ChannelIdentifier:String)
-
-	-> Result<(), Common::ErrorCommon>;
+	async fn Close(
+		&self,
+		ChannelIdentifier: String,
+	) -> Result<(), Common::ErrorCommon>;
 
 	/// Disposes of the specified output channel, removing it and its content
 	/// permanently.
 	async fn Dispose(
 		&self,
 
-		ChannelIdentifier:String,
+		ChannelIdentifier: String,
 	) -> Result<(), Common::ErrorCommon>;
 }
 

@@ -4,8 +4,9 @@
 //!
 //! - `Fn(URI: URL, NewVersionIdentifier: i64, ChangesDTOCollection: Value,
 //!   IsDirtyAfterChange: bool, IsUndoing: bool, IsRedoing: bool) ->
-//!   Action::EffectActionRow<Arc<dyn Provider::DocumentProviderTrait>, Common::Enum, ()>`: builds an
-//!   effect that calls `Provider::DocumentProviderTrait::ApplyDocumentChanges` with all six
+//!   Action::EffectActionRow<Arc<dyn Provider::DocumentProviderTrait>,
+//!   Common::Enum, ()>`: builds an effect that calls
+//!   `Provider::DocumentProviderTrait::ApplyDocumentChanges` with all six
 //!   arguments.
 //! - `MUST` name the document version after the change: `NewVersionIdentifier`
 //!   is a required parameter (mechanism: `Fn` signature and
@@ -13,8 +14,8 @@
 //!
 //! ## Limits
 //!
-//! - Does not validate the changes or the version; `Provider::DocumentProviderTrait` owns the
-//!   document update.
+//! - Does not validate the changes or the version;
+//!   `Provider::DocumentProviderTrait` owns the document update.
 //! - Propagates `Common::Enum` from `ApplyDocumentChanges` unchanged.
 
 /// Creates an effect that, when executed, will apply a collection of content
@@ -35,53 +36,51 @@
 ///   operation.
 ///
 /// # Returns
-/// An `Action::EffectActionRow` that resolves to `()` on success. The effect propagates
-/// `Common::Enum` from `ApplyDocumentChanges`.
+/// An `Action::EffectActionRow` that resolves to `()` on success. The effect
+/// propagates `Common::Enum` from `ApplyDocumentChanges`.
 pub fn Fn(
-	URI:Url,
+	URI: Url,
 
-	NewVersionIdentifier:i64,
+	NewVersionIdentifier: i64,
 
-	ChangesDTOCollection:Value,
+	ChangesDTOCollection: Value,
 
-	IsDirtyAfterChange:bool,
+	IsDirtyAfterChange: bool,
 
-	IsUndoing:bool,
+	IsUndoing: bool,
 
-	IsRedoing:bool,
-) -> Action::EffectActionRow<Arc<dyn Provider::DocumentProviderTrait>, Common::ErrorCommon, ()> {
+	IsRedoing: bool,
+) -> Action::EffectActionRow<
+	Arc<dyn Provider::DocumentProviderTrait>,
+	Common::ErrorCommon,
+	(),
+> {
+	Action::EffectActionRow::New(Arc::new(
+		move |Capability: Arc<dyn Provider::DocumentProviderTrait>| {
+			let URIClone = URI.clone();
 
-	Action::EffectActionRow::New(Arc::new(move |Capability:Arc<dyn Provider::DocumentProviderTrait>| {
-		let URIClone = URI.clone();
+			let ChangesClone = ChangesDTOCollection.clone();
 
-		let ChangesClone = ChangesDTOCollection.clone();
-
-		Box::pin(async move {
-			Capability
-				.ApplyDocumentChanges(
-					URIClone,
-
-					NewVersionIdentifier,
-
-					ChangesClone,
-
-					IsDirtyAfterChange,
-
-					IsUndoing,
-
-					IsRedoing,
-				)
-				.await
-		})
-	}))
+			Box::pin(async move {
+				Capability
+					.ApplyDocumentChanges(
+						URIClone,
+						NewVersionIdentifier,
+						ChangesClone,
+						IsDirtyAfterChange,
+						IsUndoing,
+						IsRedoing,
+					)
+					.await
+			})
+		},
+	))
 }
 
 use std::sync::Arc;
 
 use serde_json::Value;
-
 use url::Url;
 
 use super::Provider;
-
 use crate::{Effect::Action, Error::Common};

@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Event(Kind, Name, Properties, Consent) -> bool`: delivers one point
-//!   event as an OTLP span through the shared `EmitOTLPSpan::Send` delegate;
-//!   an error-kind event carries the `telemetry-error` status attribute.
+//! - `Event(Kind, Name, Properties, Consent) -> bool`: delivers one point event
+//!   as an OTLP span through the shared `EmitOTLPSpan::Send` delegate; an
+//!   error-kind event carries the `telemetry-error` status attribute.
 //! - `Metric(Kind, Name, Count, Sum, Properties, Consent) -> bool`: delivers
 //!   one OTLP sum data point through `Console::Telemetry::Emit::Metrics`.
 //! - `Properties(Data) -> Vec<(String, String)>`: flattens a JSON telemetry
@@ -17,9 +17,9 @@
 //! - `Enqueue(Kind, Name, Properties, Consent) -> bool`: buffers one
 //!   consent-gated event into the bounded batch queue instead of exporting it
 //!   immediately; returns whether the event was accepted into the queue.
-//! - `Flush(Consent) -> usize`: exports every queued event as one batched
-//!   OTLP request through `EmitOTLPSpan::Send::Batch` and returns the number
-//!   of exported events; flush on an empty queue sends nothing.
+//! - `Flush(Consent) -> usize`: exports every queued event as one batched OTLP
+//!   request through `EmitOTLPSpan::Send::Batch` and returns the number of
+//!   exported events; flush on an empty queue sends nothing.
 //! - `QueueDepth() -> usize`: the number of events currently queued.
 //! - `MUST` bound the batch queue: at most `QUEUE_LIMIT` events are admitted;
 //!   an event that would exceed the bound is refused (`false`) rather than
@@ -46,18 +46,21 @@
 //! service) funnels through one consent-gated sender instead of each
 //! forwarding only to a local log.
 
-/// Delivers one consent-gated telemetry event; returns whether it was attempted.
+/// Delivers one consent-gated telemetry event; returns whether it was
+/// attempted.
 pub fn Event(
-	Kind:super::Consent::TelemetryKindEnum,
+	Kind: super::Consent::TelemetryKindEnum,
 
-	Name:&str,
+	Name: &str,
 
-	Properties:&[(&str, &str)],
+	Properties: &[(&str, &str)],
 
-	Consent:&super::Consent::TelemetryConsentRow,
+	Consent: &super::Consent::TelemetryConsentRow,
 ) -> bool {
-
-	if Name.is_empty() || !super::Allowed::Delivery::Fn() || !Consent.Allows(Kind) {
+	if Name.is_empty()
+		|| !super::Allowed::Delivery::Fn()
+		|| !Consent.Allows(Kind)
+	{
 		return false;
 	}
 
@@ -80,9 +83,8 @@ pub fn Event(
 ///
 /// A string value stays verbatim; any other value is serialised as JSON text.
 /// A non-object yields no attributes.
-pub fn Properties(Data:&serde_json::Value) -> Vec<(String, String)> {
-
-	let mut Owned:Vec<(String, String)> = Vec::new();
+pub fn Properties(Data: &serde_json::Value) -> Vec<(String, String)> {
+	let mut Owned: Vec<(String, String)> = Vec::new();
 
 	if let serde_json::Value::Object(Map) = Data {
 		for (Key, Each) in Map {
@@ -99,71 +101,66 @@ pub fn Properties(Data:&serde_json::Value) -> Vec<(String, String)> {
 	Owned
 }
 
-/// Delivers one consent-gated metric data point; returns whether it was attempted.
+/// Delivers one consent-gated metric data point; returns whether it was
+/// attempted.
 pub fn Metric(
-	Kind:super::Consent::TelemetryKindEnum,
+	Kind: super::Consent::TelemetryKindEnum,
 
-	Name:&str,
+	Name: &str,
 
-	Count:u64,
+	Count: u64,
 
-	Sum:f64,
+	Sum: f64,
 
-	Properties:&[(&str, &str)],
+	Properties: &[(&str, &str)],
 
-	Consent:&super::Consent::TelemetryConsentRow,
+	Consent: &super::Consent::TelemetryConsentRow,
 ) -> bool {
-
-	if Name.is_empty() || !super::Allowed::Delivery::Fn() || !Consent.Allows(Kind) {
+	if Name.is_empty()
+		|| !super::Allowed::Delivery::Fn()
+		|| !Consent.Allows(Kind)
+	{
 		return false;
 	}
 
 	Console::Telemetry::Emit::Metrics::Metric_Gated::Fn(
 		Name,
-
 		super::Client::TierStatic
 			.get()
 			.map(|Tier| Tier.AsStr())
 			.unwrap_or("common"),
-
 		Count,
-
 		Sum,
-
 		Properties,
-
 		true,
 	);
 
 	true
 }
 
-
 /// Maximum number of events the batch queue admits before a flush is required.
-pub const QUEUE_LIMIT:usize = 256;
+pub const QUEUE_LIMIT: usize = 256;
 
 /// One buffered telemetry event waiting for the next batch flush.
 #[derive(Clone)]
 struct QueuedEvent {
+	Kind: super::Consent::TelemetryKindEnum,
 
-	Kind:super::Consent::TelemetryKindEnum,
+	Name: String,
 
-	Name:String,
-
-	Properties:Vec<(String, String)>,
+	Properties: Vec<(String, String)>,
 }
 
 /// The process-wide bounded batch queue.
 fn Queue() -> &'static std::sync::Mutex<Vec<QueuedEvent>> {
-
-	static Shared:std::sync::OnceLock<std::sync::Mutex<Vec<QueuedEvent>>> = std::sync::OnceLock::new();
+	static Shared: std::sync::OnceLock<std::sync::Mutex<Vec<QueuedEvent>>> =
+		std::sync::OnceLock::new();
 
 	Shared.get_or_init(|| std::sync::Mutex::new(Vec::new()))
 }
 
 /// Locks the batch queue, recovering a poisoned guard.
 fn QueueLocked() -> std::sync::MutexGuard<'static, Vec<QueuedEvent>> {
-
 	match Queue().lock() {
 		Ok(Guard) => Guard,
 
@@ -175,16 +172,18 @@ fn QueueLocked() -> std::sync::MutexGuard<'static, Vec<QueuedEvent>> {
 /// whether the event was accepted (a refused consent, empty name or a full
 /// queue answers `false`).
 pub fn Enqueue(
-	Kind:super::Consent::TelemetryKindEnum,
+	Kind: super::Consent::TelemetryKindEnum,
 
-	Name:&str,
+	Name: &str,
 
-	Properties:&[(&str, &str)],
+	Properties: &[(&str, &str)],
 
-	Consent:&super::Consent::TelemetryConsentRow,
+	Consent: &super::Consent::TelemetryConsentRow,
 ) -> bool {
-
-	if Name.is_empty() || !super::Allowed::Delivery::Fn() || !Consent.Allows(Kind) {
+	if Name.is_empty()
+		|| !super::Allowed::Delivery::Fn()
+		|| !Consent.Allows(Kind)
+	{
 		return false;
 	}
 
@@ -197,9 +196,9 @@ pub fn Enqueue(
 	Guard.push(QueuedEvent {
 		Kind,
 
-		Name:Name.to_string(),
+		Name: Name.to_string(),
 
-		Properties:Properties
+		Properties: Properties
 			.iter()
 			.map(|(Key, Value)| ((*Key).to_string(), (*Value).to_string()))
 			.collect(),
@@ -209,17 +208,13 @@ pub fn Enqueue(
 }
 
 /// The number of events currently queued for the next batch flush.
-pub fn QueueDepth() -> usize {
-
-	QueueLocked().len()
-}
+pub fn QueueDepth() -> usize { QueueLocked().len() }
 
 /// Exports every queued event as one batched OTLP request and returns how
 /// many events were exported; a refused consent discards queued events
 /// without export and an empty queue sends nothing.
-pub fn Flush(Consent:&super::Consent::TelemetryConsentRow) -> usize {
-
-	let Pending:Vec<QueuedEvent> = {
+pub fn Flush(Consent: &super::Consent::TelemetryConsentRow) -> usize {
+	let Pending: Vec<QueuedEvent> = {
 		let mut Guard = QueueLocked();
 
 		std::mem::take(&mut *Guard)
@@ -229,10 +224,8 @@ pub fn Flush(Consent:&super::Consent::TelemetryConsentRow) -> usize {
 		return 0;
 	}
 
-	let Kept:Vec<QueuedEvent> = Pending
-		.into_iter()
-		.filter(|Each| Consent.Allows(Each.Kind))
-		.collect();
+	let Kept: Vec<QueuedEvent> =
+		Pending.into_iter().filter(|Each| Consent.Allows(Each.Kind)).collect();
 
 	if Kept.is_empty() {
 		return 0;
@@ -244,17 +237,17 @@ pub fn Flush(Consent:&super::Consent::TelemetryConsentRow) -> usize {
 
 	let End = super::EmitOTLPSpan::Now::Fn();
 
-	let Owned:Vec<Vec<(String, String)>> = Kept
-		.iter()
-		.map(|Each| Each.Properties.clone())
-		.collect();
+	let Owned: Vec<Vec<(String, String)>> =
+		Kept.iter().map(|Each| Each.Properties.clone()).collect();
 
-	let Batch:Vec<(&str, &[(String, String)], Option<&str>)> = Kept
+	let Batch: Vec<(&str, &[(String, String)], Option<&str>)> = Kept
 		.iter()
 		.zip(Owned.iter())
 		.map(|(Each, Properties)| {
 			let Error = match Each.Kind {
-				super::Consent::TelemetryKindEnum::Error => Some("telemetry-error"),
+				super::Consent::TelemetryKindEnum::Error => {
+					Some("telemetry-error")
+				},
 
 				_ => None,
 			};
@@ -271,32 +264,23 @@ pub fn Flush(Consent:&super::Consent::TelemetryConsentRow) -> usize {
 #[cfg(test)]
 mod Test {
 	use super::{Event, Metric, Properties};
-
 	use crate::Telemetry::Consent::{TelemetryConsentRow, TelemetryKindEnum};
 
 	#[test]
 	fn Refuses_Without_Consent() {
 		assert!(!Event(
 			TelemetryKindEnum::Usage,
-
 			"usage-event",
-
 			&[],
-
 			&TelemetryConsentRow::Off()
 		));
 
 		assert!(!Metric(
 			TelemetryKindEnum::Usage,
-
 			"usage-metric",
-
 			1,
-
 			1.0,
-
 			&[],
-
 			&TelemetryConsentRow::Off()
 		));
 	}

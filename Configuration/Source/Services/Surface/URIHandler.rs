@@ -28,65 +28,64 @@
 /// The URI handler and external-URI-opener contract for an environment
 /// component.
 #[async_trait]
-pub trait SurfaceURIHandler: Environment::RuntimeEnvironment + Send + Sync {
-
+pub trait SurfaceURIHandler:
+	Environment::RuntimeEnvironment + Send + Sync {
 	/// Registers a URI handler for `Scheme`.
 	async fn RegisterURIHandler(
 		&self,
 
-		Scheme:String,
+		Scheme: String,
 
-		ProviderHandle:u32,
+		ProviderHandle: u32,
 
-		SideCarIdentifier:String,
+		SideCarIdentifier: String,
 	) -> Result<u32, Common::ErrorCommon>;
 
 	/// Removes the URI handler identified by `Handle`.
 	async fn UnregisterURIHandler(
 		&self,
 
-		Handle:u32,
+		Handle: u32,
 	) -> Result<(), Common::ErrorCommon>;
 
 	/// Registers an external URI opener for the given schemes.
 	async fn RegisterExternalURIOpener(
 		&self,
 
-		OpenerID:String,
+		OpenerID: String,
 
-		Schemes:Vec<String>,
+		Schemes: Vec<String>,
 
-		ProviderHandle:u32,
+		ProviderHandle: u32,
 
-		SideCarIdentifier:String,
+		SideCarIdentifier: String,
 
-		Options:Option<Value>,
+		Options: Option<Value>,
 	) -> Result<(), Common::ErrorCommon>;
 
 	/// Removes the external URI opener identified by `OpenerID`.
 	async fn UnregisterExternalURIOpener(
 		&self,
 
-		OpenerID:String,
+		OpenerID: String,
 	) -> Result<(), Common::ErrorCommon>;
 
 	/// Opens `URI` externally and reports whether the host opened it.
 	async fn OpenExternal(
 		&self,
 
-		URI:Url,
+		URI: Url,
 
-		Options:Option<Value>,
+		Options: Option<Value>,
 	) -> Result<bool, Common::ErrorCommon>;
 
 	/// Resolves `URI` to an externally reachable URI.
-	async fn AsExternalURI(&self, URI:Url) -> Result<Url, Common::ErrorCommon>;
+	async fn AsExternalURI(&self, URI: Url)
+	-> Result<Url, Common::ErrorCommon>;
 }
 
 use async_trait::async_trait;
-
 use serde_json::Value;
-
 use url::Url;
 
 use crate::{Environment, Error::Common};

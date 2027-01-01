@@ -1,7 +1,6 @@
 //! # Transport::Manifest::Entry::Policy::Reconnect::Validate: validate the reconnect policy
 
 impl super::PolicyReconnect {
-
 	/// Validate the reconnect policy: enabled rows have attempts and delay;
 	/// disabled rows have neither.
 	pub fn Validate(&self) -> Result<(), String> {

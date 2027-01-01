@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `ContractDTOEnum` names the elementary values `Unknown` (0), `File` (1), `Directory`
-//!   (2) and `SymbolicLink` (64), matching VS Code's bit values.
+//! - `ContractDTOEnum` names the elementary values `Unknown` (0), `File` (1),
+//!   `Directory` (2) and `SymbolicLink` (64), matching VS Code's bit values.
 //! - `Enum::FromRaw(Value: u8) -> Option<Self>` maps a raw value to its named
 //!   variant (mechanism: `match`).
 //! - `Bits::Struct` gives the raw `u8` checked meaning, including combined
@@ -16,8 +16,8 @@
 //!
 //! ## Limits
 //!
-//! - Does not validate the numeric wire field `Stat::DTOStat::FileType`; callers
-//!   read combined values through `Bits::Struct`.
+//! - Does not validate the numeric wire field `Stat::DTOStat::FileType`;
+//!   callers read combined values through `Bits::Struct`.
 //!
 //! Because: the enum can only name the four elementary values, so the
 //! combined bitmask needs its own type rather than a wider enum.
@@ -38,7 +38,6 @@ mod FromRaw;
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq)]
 #[repr(u8)]
 pub enum ContractDTOEnum {
-
 	/// The file type is unknown.
 	Unknown = 0,
 

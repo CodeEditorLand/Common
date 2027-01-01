@@ -16,12 +16,12 @@
 
 /// Transport type detector.
 pub trait TypeDetector: Send + Sync {
-
 	/// Detects the best available transport for the current environment.
 	fn DetectBestTransport(&self) -> TransportMessageEnum;
 
 	/// Checks if a specific transport is available in the current environment.
-	fn IsTransportAvailable(&self, TransportKind:TransportMessageEnum) -> bool;
+	fn IsTransportAvailable(&self, TransportKind: TransportMessageEnum)
+	-> bool;
 
 	/// Lists all available transports in the current environment.
 	fn ListAvailableTransports(&self) -> Vec<TransportMessageEnum>;

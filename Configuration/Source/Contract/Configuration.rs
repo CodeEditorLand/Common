@@ -4,7 +4,8 @@
 //!
 //! - Declares `DTO`, `Get`, `Inspector`, `Inspect`, `Provider` and `Update`.
 //! - `MUST NOT` add a second read path: `Get` reaches values through
-//!   `Provider::ConfigurationProvider`, and `Inspect` through `Inspector::ConfigurationInspector`.
+//!   `Provider::ConfigurationProvider`, and `Inspect` through
+//!   `Inspector::ConfigurationInspector`.
 //!
 //! ## Limits
 //!

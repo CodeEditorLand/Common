@@ -35,37 +35,35 @@
 /// One terminal environment fact.
 #[derive(Clone, Copy, Debug)]
 pub struct Row {
-
 	/// Environment key or key prefix.
-	pub Key:&'static str,
+	pub Key: &'static str,
 
 	/// Generated Rust constant suffix (`Environment_<Symbol>`).
-	pub Symbol:&'static str,
+	pub Symbol: &'static str,
 
 	/// Fixed value (`Set` rows), placeholder (`Dynamic`), or empty
 	/// (`StripPrefix`/`Gate`).
-	pub Value:&'static str,
+	pub Value: &'static str,
 
 	/// Row kind.
-	pub Kind:Kind,
+	pub Kind: Kind,
 
 	/// Merge layer.
-	pub Layer:Layer,
+	pub Layer: Layer,
 
 	/// Platform the row applies to.
-	pub Platform:super::Platform::TerminalPlatformEnumType,
+	pub Platform: super::Platform::TerminalPlatformEnumType,
 
 	/// Whether Land's merge applies the row.
-	pub Implemented:bool,
+	pub Implemented: bool,
 
 	/// Upstream or Land citation.
-	pub Upstream:&'static str,
+	pub Upstream: &'static str,
 }
 
 /// Environment row kind.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Kind {
-
 	/// Drop inherited keys with this prefix.
 	StripPrefix,
 
@@ -82,7 +80,6 @@ pub enum Kind {
 /// Merge layer.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Layer {
-
 	/// Inherited process environment.
 	Inherited,
 
@@ -111,33 +108,31 @@ pub enum Layer {
 /// The merged environment and the launch keys removed from the child command.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Merged {
-
 	/// Final merged environment map.
-	pub Environment:BBTreeMap<String, String>,
+	pub Environment: BBTreeMap<String, String>,
 
 	/// Launch override keys whose value was `None`; the caller must call
 	/// `env_remove` for each.
-	pub Removed:Vec<String>,
+	pub Removed: Vec<String>,
 }
 
 /// Merges every terminal environment layer in order.
 pub fn Merge<Collection>(
-	Host:super::Platform::TerminalPlatformEnumType,
+	Host: super::Platform::TerminalPlatformEnumType,
 
-	Inherited:impl IntoIterator<Item = (String, String)>,
+	Inherited: impl IntoIterator<Item = (String, String)>,
 
-	ApplyCollection:Collection,
+	ApplyCollection: Collection,
 
-	Integration:&[(String, String)],
+	Integration: &[(String, String)],
 
-	Nonce:&str,
+	Nonce: &str,
 
-	Overrides:Option<&BBTreeMap<String, Option<String>>>,
+	Overrides: Option<&BBTreeMap<String, Option<String>>>,
 ) -> Merged
 where
 	Collection: FnOnce(&mut BBTreeMap<String, String>), {
-
-	let mut Map:BBTreeMap<String, String> = BBTreeMap::new();
+	let mut Map: BBTreeMap<String, String> = BBTreeMap::new();
 
 	for (Key, Value) in Inherited {
 		if !IsInternalKey(&Key) {
@@ -149,7 +144,7 @@ where
 
 	ApplyCollection(&mut Map);
 
-	let mut Folded:BBTreeMap<String, String> = BBTreeMap::new();
+	let mut Folded: BBTreeMap<String, String> = BBTreeMap::new();
 
 	for (Key, Value) in &Map {
 		Set(Host, &mut Folded, Key, Value);
@@ -167,7 +162,7 @@ where
 		Set(Host, &mut Map, Row.Key, Nonce);
 	}
 
-	let mut Removed:Vec<String> = Vec::new();
+	let mut Removed: Vec<String> = Vec::new();
 
 	if let Some(Overrides) = Overrides {
 		for (Key, Value) in Overrides {
@@ -185,23 +180,21 @@ where
 		}
 	}
 
-	Merged { Environment:Map, Removed }
+	Merged { Environment: Map, Removed }
 }
 
 /// Applies the `Set` rows of `Layer` that match `Host`.
 fn ApplyLayer(
-	Host:super::Platform::TerminalPlatformEnumType,
+	Host: super::Platform::TerminalPlatformEnumType,
 
-	Map:&mut BBTreeMap<String, String>,
+	Map: &mut BBTreeMap<String, String>,
 
-	Layer:Layer,
+	Layer: Layer,
 ) {
-
 	for Each in super::Table::EnvironmentRows {
 		if Each.Layer == Layer
 			&& Each.Kind == Kind::Set
 			&& super::Platform::MatchesFor(Host, Each.Platform)
-
 		{
 			Set(Host, Map, Each.Key, Each.Value);
 		}
@@ -210,15 +203,14 @@ fn ApplyLayer(
 
 /// Inserts `Key`=`Value`, replacing a case-variant on Windows.
 pub fn Set(
-	Host:super::Platform::TerminalPlatformEnumType,
+	Host: super::Platform::TerminalPlatformEnumType,
 
-	Environment:&mut BBTreeMap<String, String>,
+	Environment: &mut BBTreeMap<String, String>,
 
-	Key:&str,
+	Key: &str,
 
-	Value:&str,
+	Value: &str,
 ) {
-
 	Remove(Host, Environment, Key);
 
 	Environment.insert(Key.to_string(), Value.to_string());
@@ -226,13 +218,12 @@ pub fn Set(
 
 /// Removes `Key`, matching names ASCII-case-insensitively on Windows.
 pub fn Remove(
-	Host:super::Platform::TerminalPlatformEnumType,
+	Host: super::Platform::TerminalPlatformEnumType,
 
-	Environment:&mut BBTreeMap<String, String>,
+	Environment: &mut BBTreeMap<String, String>,
 
-	Key:&str,
+	Key: &str,
 ) {
-
 	if Host == super::Platform::TerminalPlatformEnumType::Windows {
 		Environment.retain(|Existing, _| !Existing.eq_ignore_ascii_case(Key));
 	} else {
@@ -241,8 +232,7 @@ pub fn Remove(
 }
 
 /// Whether `Key` starts with a stripped internal prefix.
-pub fn IsInternalKey(Key:&str) -> bool {
-
+pub fn IsInternalKey(Key: &str) -> bool {
 	super::Table::EnvironmentRows
 		.iter()
 		.any(|Each| Each.Kind == Kind::StripPrefix && Key.starts_with(Each.Key))

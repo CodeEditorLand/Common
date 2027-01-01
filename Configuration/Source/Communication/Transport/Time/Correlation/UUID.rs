@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `CorrelationUUIDRow` implements `Generator::CorrelationGenerator`; `Generate() -> Type` mints a fresh
-//!   UUID v4 string per call through the shared `Hosted::Identity::UUID::Mint`
-//!   owner.
+//! - `CorrelationUUIDRow` implements `Generator::CorrelationGenerator`;
+//!   `Generate() -> Type` mints a fresh UUID v4 string per call through the
+//!   shared `Hosted::Identity::UUID::Mint` owner.
 //!
 //! ## Limits
 //!

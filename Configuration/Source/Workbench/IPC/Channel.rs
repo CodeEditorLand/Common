@@ -9,8 +9,9 @@
 //!   (`Wire::<Variant>: &'static str`) and `Enum::Wire()`, an exhaustive match
 //!   linking each variant to its generated constant, so a new table row cannot
 //!   omit its constant and a stale arm is a compile error.
-//! - `Enum::Priority(&self) -> Priority::ChannelPriorityEnum` maps a channel to its Echo
-//!   scheduler lane (`High` user action, `Low` background, `Normal` rest).
+//! - `Enum::Priority(&self) -> Priority::ChannelPriorityEnum` maps a channel to
+//!   its Echo scheduler lane (`High` user action, `Low` background, `Normal`
+//!   rest).
 //! - `Enum::All() -> &'static [Self]` returns the variants in declaration order
 //!   (mechanism: `DefineChannels!` macro).
 //! - `MUST` keep every wire unique (mechanism: `UniqueWireStrings` test).
@@ -114,62 +115,61 @@ macro_rules! DefineChannels {
 }
 
 /// Builds one canonical channel notice row with its Channel slot populated.
-pub(crate) fn Row(ID:String, Channel:crate::Notice::Channel) -> crate::Notice::ChannelNotice {
-
+pub(crate) fn Row(
+	ID: String,
+	Channel: crate::Notice::Channel,
+) -> crate::Notice::ChannelNotice {
 	crate::Notice::ChannelNotice::From_Parts(
 		ID,
-
 		Channel.clone(),
-
 		Default::default(),
-
 		String::new(),
-
 		Default::default(),
-
 		Default::default(),
-
 		Default::default(),
-
 		Default::default(),
-
 		Default::default(),
-
 		Default::default(),
-
 		Default::default(),
-
 		Default::default(),
-
 		Default::default(),
-
 		Default::default(),
-
 		Default::default(),
-
 		Channel,
-
 		Default::default(),
 	)
 }
 
-/// One ContainerGraph view over the authored IPC channel rows, Sky event rows, route links and route facets.
+/// One ContainerGraph view over the authored IPC channel rows, Sky event rows,
+/// route links and route facets.
 pub fn Graph() -> crate::Notice::ContainerGraph {
-
 	let mut Graph = crate::Notice::ContainerGraph::New();
 
 	for Row in Rows() {
-		Graph.Containers.push(crate::Notice::ContainerRef::Resolved(Row.NoticeID.clone(), String::from("Channel")));
+		Graph.Containers.push(crate::Notice::ContainerRef::Resolved(
+			Row.NoticeID.clone(),
+			String::from("Channel"),
+		));
 	}
 
 	for Row in super::SkyEvent::Rows() {
-		Graph.Containers.push(crate::Notice::ContainerRef::Resolved(Row.NoticeID.clone(), String::from("SkyEvent")));
+		Graph.Containers.push(crate::Notice::ContainerRef::Resolved(
+			Row.NoticeID.clone(),
+			String::from("SkyEvent"),
+		));
 	}
 
 	for Link in Route::Links() {
 		for Endpoint in [&Link.From, &Link.To] {
-			if !Graph.Containers.iter().any(|Each| Each.EntityID() == Some(Endpoint.as_str())) {
-				Graph.Containers.push(crate::Notice::ContainerRef::Resolved(Endpoint.clone(), String::from("Route")));
+			if !Graph
+				.Containers
+				.iter()
+				.any(|Each| Each.EntityID() == Some(Endpoint.as_str()))
+			{
+				Graph.Containers.push(crate::Notice::ContainerRef::Resolved(
+					Endpoint.clone(),
+					String::from("Route"),
+				));
 			}
 		}
 
@@ -177,10 +177,20 @@ pub fn Graph() -> crate::Notice::ContainerGraph {
 	}
 
 	for Facet in Route::Facets() {
-		Graph.Containers.push(crate::Notice::ContainerRef::Resolved(Facet.NoticeID.clone(), String::from("Facet")));
+		Graph.Containers.push(crate::Notice::ContainerRef::Resolved(
+			Facet.NoticeID.clone(),
+			String::from("Facet"),
+		));
 
-		if !Graph.Containers.iter().any(|Each| Each.EntityID() == Some(Facet.Body.Subject.as_str())) {
-			Graph.Containers.push(crate::Notice::ContainerRef::Resolved(Facet.Body.Subject.clone(), String::from("Route")));
+		if !Graph
+			.Containers
+			.iter()
+			.any(|Each| Each.EntityID() == Some(Facet.Body.Subject.as_str()))
+		{
+			Graph.Containers.push(crate::Notice::ContainerRef::Resolved(
+				Facet.Body.Subject.clone(),
+				String::from("Route"),
+			));
 		}
 	}
 
@@ -191,13 +201,21 @@ pub fn Graph() -> crate::Notice::ContainerGraph {
 	Graph
 }
 
-/// One canonical Ontology `TypeRegistry` view over the authored IPC channel and Sky event rows.
+/// One canonical Ontology `TypeRegistry` view over the authored IPC channel and
+/// Sky event rows.
 pub fn Type_Registry() -> crate::Notice::TypeRegistry {
-
-	let Descriptors:Vec<crate::Notice::TypeDescriptor> = Rows()
+	let Descriptors: Vec<crate::Notice::TypeDescriptor> = Rows()
 		.into_iter()
 		.chain(super::SkyEvent::Rows())
-		.map(|Row| crate::Notice::TypeDescriptor::New(Row.NoticeID.clone(), Row.Body.ChannelID.clone(), crate::Notice::TypeFamily::Enum::Process, crate::Notice::TypeCategory::Enum::Channel, crate::Notice::MetaType::Enum::Process))
+		.map(|Row| {
+			crate::Notice::TypeDescriptor::New(
+				Row.NoticeID.clone(),
+				Row.Body.ChannelID.clone(),
+				crate::Notice::TypeFamily::Enum::Process,
+				crate::Notice::TypeCategory::Enum::Channel,
+				crate::Notice::MetaType::Enum::Process,
+			)
+		})
 		.collect();
 
 	crate::Notice::TypeRegistry::From_Descriptors(Descriptors)

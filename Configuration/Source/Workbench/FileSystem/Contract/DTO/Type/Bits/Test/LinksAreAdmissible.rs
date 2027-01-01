@@ -4,7 +4,6 @@
 /// the closed enum cannot name.
 #[test]
 fn Fn() {
-
 	let LinkToFile = BitsRecordRow::New(File | SymbolicLink);
 
 	assert!(LinkToFile.IsAdmissible());
@@ -27,8 +26,8 @@ fn Fn() {
 }
 
 use super::super::{
+	BitsRecordRow,
 	Directory::Const as Directory,
 	File::Const as File,
-	BitsRecordRow,
 	SymbolicLink::Const as SymbolicLink,
 };

@@ -25,12 +25,11 @@
 //!   to an inferred shape.
 
 /// Reserved sibling field carrying the origin stamp on wire frames.
-pub const ORIGIN_FIELD:&str = "Origin";
+pub const ORIGIN_FIELD: &str = "Origin";
 
 /// Closed set of request origins.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum Origin {
-
 	/// A request that originated in the extension host (Cocoon).
 	ExtHost,
 
@@ -48,7 +47,6 @@ pub enum Origin {
 }
 
 impl Origin {
-
 	/// The camelCase wire string for this origin.
 	pub const fn AsStr(self) -> &'static str {
 		match self {
@@ -65,7 +63,7 @@ impl Origin {
 	}
 
 	/// Parse a camelCase wire string; unknown or empty text is `None`.
-	pub fn FromStr(Text:&str) -> Option<Self> {
+	pub fn FromStr(Text: &str) -> Option<Self> {
 		match Text {
 			"extHost" => Some(Self::ExtHost),
 
@@ -83,15 +81,13 @@ impl Origin {
 }
 
 /// Read a valid stamped origin; `None` means an unstamped legacy frame.
-pub fn ReadOrigin(Stamped:Option<&str>) -> Option<Origin> {
-
+pub fn ReadOrigin(Stamped: Option<&str>) -> Option<Origin> {
 	Stamped.and_then(Origin::FromStr)
 }
 
 /// Resolve provenance: a valid stamp always wins; unstamped frames take the
 /// caller's descriptor-derived compatibility origin (no shape guess).
-pub fn ResolveOrigin(Stamped:Option<&str>, Compatibility:Origin) -> Origin {
-
+pub fn ResolveOrigin(Stamped: Option<&str>, Compatibility: Origin) -> Origin {
 	ReadOrigin(Stamped).unwrap_or(Compatibility)
 }
 
@@ -103,13 +99,9 @@ mod Test {
 	fn wire_strings_round_trip() {
 		for OriginValue in [
 			Origin::ExtHost,
-
 			Origin::Wind,
-
 			Origin::Mountain,
-
 			Origin::Test,
-
 			Origin::Native,
 		] {
 			assert_eq!(Origin::FromStr(OriginValue.AsStr()), Some(OriginValue));
@@ -124,34 +116,25 @@ mod Test {
 
 	#[test]
 	fn stamped_origin_wins_over_compatibility() {
-		assert_eq!(
-			ResolveOrigin(Some("wind"), Origin::Mountain),
-
-			Origin::Wind
-		);
+		assert_eq!(ResolveOrigin(Some("wind"), Origin::Mountain), Origin::Wind);
 
 		assert_eq!(
 			ResolveOrigin(Some("extHost"), Origin::Wind),
-
 			Origin::ExtHost
 		);
 	}
 
 	#[test]
 	fn unstamped_frames_take_compatibility_origin_without_shape_guess() {
-		// Legacy relay frames are Mountain-compatible; no wrapped/preserveFocus shape inference exists.
-		assert_eq!(
-			ResolveOrigin(None, Origin::Mountain),
-
-			Origin::Mountain
-		);
+		// Legacy relay frames are Mountain-compatible; no wrapped/preserveFocus
+		// shape inference exists.
+		assert_eq!(ResolveOrigin(None, Origin::Mountain), Origin::Mountain);
 
 		assert_eq!(ResolveOrigin(None, Origin::Wind), Origin::Wind);
 
 		// An invalid stamp is treated as unstamped.
 		assert_eq!(
 			ResolveOrigin(Some("bogus"), Origin::Mountain),
-
 			Origin::Mountain
 		);
 	}

@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `ModelFile`: one file declared by the manifest - path, kind, byte length and
-//!   lowercase SHA-256 hex digest.
+//! - `ModelFile`: one file declared by the manifest - path, kind, byte length
+//!   and lowercase SHA-256 hex digest.
 //!
 //! ## Limits
 //!
@@ -13,20 +13,19 @@
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ModelFile {
-
 	/// The bundle-relative path, with `/` separators.
-	pub Path:String,
+	pub Path: String,
 
 	/// The file kind (`entry`, `chunk`, `css`, `worker`, `wasm`, `nls`,
 	/// `product`, `asset` or `sourcemap`).
-	pub Kind:String,
+	pub Kind: String,
 
 	/// The file's byte length.
-	pub Bytes:u64,
+	pub Bytes: u64,
 
 	/// The lowercase SHA-256 hex digest of the file's bytes.
 	#[serde(rename = "sha256")]
-	pub SHA256:String,
+	pub SHA256: String,
 }
 
 use serde::{Deserialize, Serialize};

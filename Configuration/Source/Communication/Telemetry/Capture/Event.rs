@@ -25,12 +25,11 @@
 
 /// Validates and emits one named event; refuses unknown events and properties.
 pub fn Try_Fn(
-	EventName:&str,
+	EventName: &str,
 
-	Properties:Option<Vec<(&str, &str)>>,
+	Properties: Option<Vec<(&str, &str)>>,
 ) -> Result<(), crate::Telemetry::Schema::Refusal> {
-
-	let Provided:Vec<(&str, &str)> = Properties.unwrap_or_default();
+	let Provided: Vec<(&str, &str)> = Properties.unwrap_or_default();
 
 	crate::Telemetry::Schema::Validate_Event(EventName, &Provided)?;
 
@@ -41,12 +40,11 @@ pub fn Try_Fn(
 
 /// Validates and emits one generated static event row.
 pub fn Typed(
-	Event:crate::Generated::TelemetrySchema::Event,
+	Event: crate::Generated::TelemetrySchema::Event,
 
-	Properties:Option<Vec<(&str, &str)>>,
+	Properties: Option<Vec<(&str, &str)>>,
 ) {
-
-	let Provided:Vec<(&str, &str)> = Properties.unwrap_or_default();
+	let Provided: Vec<(&str, &str)> = Properties.unwrap_or_default();
 
 	if Event.Validate_Properties(&Provided).is_err() {
 		return;
@@ -61,15 +59,11 @@ pub fn Typed(
 	Emit(Name, &Provided);
 }
 
-fn Emit(EventName:&str, Properties:&[(&str, &str)]) {
-
+fn Emit(EventName: &str, Properties: &[(&str, &str)]) {
 	EmitOTLPSpan::Span::Fn(
 		EventName,
-
 		EmitOTLPSpan::Now::Fn(),
-
 		EmitOTLPSpan::Now::Fn(),
-
 		Properties,
 	);
 }

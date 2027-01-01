@@ -4,9 +4,8 @@
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
 pub struct AccountAuthenticationProviderOptions {
-
 	/// Whether the provider supports multiple accounts.
-	pub SupportsMultipleAccounts:bool,
+	pub SupportsMultipleAccounts: bool,
 }
 
 use serde::{Deserialize, Serialize};

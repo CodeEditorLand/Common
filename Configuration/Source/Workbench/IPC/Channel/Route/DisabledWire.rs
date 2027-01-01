@@ -22,34 +22,23 @@
 //!   row is consulted.
 
 /// `(Wire, Reason)` typed disable rows for Land IPC wires with no host action.
-pub const Const:&[(&str, &str)] = &[
+pub const Const: &[(&str, &str)] = &[
 	("browserView:closeDevTools", "NoEmbeddedBrowserView"),
-
 	("browserView:openDevTools", "NoEmbeddedBrowserView"),
-
 	("browserView:updateWindowConfiguration", "NoEmbeddedBrowserView"),
-
 	("commands:onDidExecuteCommand", "RendererOwnedCommandRegistry"),
-
 	("commands:onDidRegisterCommand", "RendererOwnedCommandRegistry"),
-
 	("commands:registerCommand", "RendererOwnedCommandRegistry"),
-
 	("commands:unregisterCommand", "RendererOwnedCommandRegistry"),
-
 	("configuration:onDidChange", "RendererOwnedNotification"),
-
-	("meteredConnection:SetIsBrowserConnectionMetered", "NoMeteredConnectionHost"),
-
+	(
+		"meteredConnection:SetIsBrowserConnectionMetered",
+		"NoMeteredConnectionHost",
+	),
 	("scm:setActiveProvider", "RendererOwnedSelection"),
-
 	("storage:close", "ClientOwnedDispose"),
-
 	("update:setEarlyStagingDefault", "NoUpdateBackingFeed"),
-
 	("update:setInternalOrg", "NoUpdateBackingFeed"),
-
 	("workspaces:onDidChangeWorkspaceFolders", "RendererOwnedNotification"),
-
 	("workspaces:onDidChangeWorkspaceName", "RendererOwnedNotification"),
 ];

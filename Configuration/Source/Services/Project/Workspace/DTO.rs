@@ -2,48 +2,57 @@
 //!
 //! ## Contract
 //!
-//! - `Folder::WorkspaceFolder::FolderWorkspaceFolder`: a typed workspace folder (`URI`,
-//!   `Name`, `Index`) replacing the legacy `(URL, String, usize)` tuple in new
-//!   call sites.
-//! - `Folder::WorkspaceFoldersChangeEvent::FolderWorkspaceFoldersChangeEvent`: the folders added and
-//!   removed by one `onDidChangeWorkspaceFolders` notification.
+//! - `Folder::WorkspaceFolder::FolderWorkspaceFolder`: a typed workspace folder
+//!   (`URI`, `Name`, `Index`) replacing the legacy `(URL, String, usize)` tuple
+//!   in new call sites.
+//! - `Folder::WorkspaceFoldersChangeEvent::FolderWorkspaceFoldersChangeEvent`:
+//!   the folders added and removed by one `onDidChangeWorkspaceFolders`
+//!   notification.
 //! - `FileEvent::FileCreateEvent::FileEventFileCreateEvent`,
-//!   `FileEvent::FileDeleteEvent::FileEventFileDeleteEvent`, `FileEvent::FileRenamePair::FileEventFileRenamePair`
-//!   and `FileEvent::FileRenameEvent::FileEventFileRenameEvent`: the `onWill*Files`/`onDid*Files`
-//!   payloads.
+//!   `FileEvent::FileDeleteEvent::FileEventFileDeleteEvent`,
+//!   `FileEvent::FileRenamePair::FileEventFileRenamePair` and
+//!   `FileEvent::FileRenameEvent::FileEventFileRenameEvent`: the
+//!   `onWill*Files`/`onDid*Files` payloads.
 //! - `TextDiff::TextDiffOptions::TextDiffTextDiffOptions`,
 //!   `TextDiff::TextDiffInnerChange::TextDiffTextDiffInnerChange`,
-//!   `TextDiff::TextDiffChange::TextDiffTextDiffChange`, `TextDiff::TextDiffMove::TextDiffTextDiffMove`,
+//!   `TextDiff::TextDiffChange::TextDiffTextDiffChange`,
+//!   `TextDiff::TextDiffMove::TextDiffTextDiffMove`,
 //!   `TextDiff::TextDiffComplete::TextDiffTextDiffComplete` and
-//!   `TextDiff::TextDiffResponse::TextDiffTextDiffResponse`: the `workspace.getTextDiff` result
-//!   shapes.
-//! - `Search::FindFiles2Options::SearchFindFiles2Options`: the `workspace.findFiles2` options
-//!   shape.
+//!   `TextDiff::TextDiffResponse::TextDiffTextDiffResponse`: the
+//!   `workspace.getTextDiff` result shapes.
+//! - `Search::FindFiles2Options::SearchFindFiles2Options`: the
+//!   `workspace.findFiles2` options shape.
 //! - `Folder::WorkspaceEditUndoStep::FolderWorkspaceEditUndoStep`: one step of
 //!   `workspace.applyEditSequence`.
-//! - `Folder::RemoteExecServer::FolderRemoteExecServer`: the `workspace.getRemoteExecServer`
-//!   descriptor.
-//! - `Search::SearchOptions::SearchSearchOptions`, `Search::FileSearchQuery::SearchFileSearchQuery`,
-//!   `Search::FileSearchOptions::SearchFileSearchOptions`, `Search::TextSearchQuery::SearchTextSearchQuery`,
+//! - `Folder::RemoteExecServer::FolderRemoteExecServer`: the
+//!   `workspace.getRemoteExecServer` descriptor.
+//! - `Search::SearchOptions::SearchSearchOptions`,
+//!   `Search::FileSearchQuery::SearchFileSearchQuery`,
+//!   `Search::FileSearchOptions::SearchFileSearchOptions`,
+//!   `Search::TextSearchQuery::SearchTextSearchQuery`,
 //!   `Search::TextSearchPreviewOptions::SearchTextSearchPreviewOptions`,
-//!   `Search::TextSearchOptions::SearchTextSearchOptions`, `Search::TextSearchResult::SearchTextSearchResult`
-//!   and `Search::TextSearchComplete::SearchTextSearchComplete`: the file/text search provider
-//!   invocation shapes.
-//! - `Match::TextSearchRequestOptions::MatchTextSearchRequestOptions`, `Match::ColumnRange::MatchColumnRange`,
-//!   `Match::CaptureGroup::MatchCaptureGroup`, `Match::TextMatch::MatchTextMatch` and
-//!   `Match::FileMatch::MatchFileMatch`: the `search:textSearch` provider wire shapes.
-//!   `include` and `exclude` accept either one glob string or an array of
-//!   strings (mechanism: `Match::DeGlobList::Fn`).
-//! - `Folder::WorkspaceFolderRef::FolderWorkspaceFolderRef`: the RPC workspace-folder wire shape
-//!   (`uri`, `name`), distinct from the typed
+//!   `Search::TextSearchOptions::SearchTextSearchOptions`,
+//!   `Search::TextSearchResult::SearchTextSearchResult` and
+//!   `Search::TextSearchComplete::SearchTextSearchComplete`: the file/text
+//!   search provider invocation shapes.
+//! - `Match::TextSearchRequestOptions::MatchTextSearchRequestOptions`,
+//!   `Match::ColumnRange::MatchColumnRange`,
+//!   `Match::CaptureGroup::MatchCaptureGroup`,
+//!   `Match::TextMatch::MatchTextMatch` and `Match::FileMatch::MatchFileMatch`:
+//!   the `search:textSearch` provider wire shapes. `include` and `exclude`
+//!   accept either one glob string or an array of strings (mechanism:
+//!   `Match::DeGlobList::Fn`).
+//! - `Folder::WorkspaceFolderRef::FolderWorkspaceFolderRef`: the RPC
+//!   workspace-folder wire shape (`uri`, `name`), distinct from the typed
 //!   `Folder::WorkspaceFolder::FolderWorkspaceFolder`.
 //! - `MUST` serialize every field `camelCase` and use the
 //!   `URLSerializationHelper` for single-URI fields (mechanism:
 //!   `#[serde(rename_all = "camelCase")]` and `#[serde(with = ...)]`).
-//! - `MUST` spell `Folder::WorkspaceFolderRef::FolderWorkspaceFolderRef.URI` as `uri` (mechanism:
-//!   `#[serde(rename = "uri")]`).
-//! - `MUST NOT` renumber `Search::ExcludeSettingOptions::SearchExcludeSettingOptions`: it mirrors VS
-//!   Code's enum (mechanism: `#[repr(u8)]` and fixed assignments).
+//! - `MUST` spell `Folder::WorkspaceFolderRef::FolderWorkspaceFolderRef.URI` as
+//!   `uri` (mechanism: `#[serde(rename = "uri")]`).
+//! - `MUST NOT` renumber
+//!   `Search::ExcludeSettingOptions::SearchExcludeSettingOptions`: it mirrors
+//!   VS Code's enum (mechanism: `#[repr(u8)]` and fixed assignments).
 //!
 //! ## Limits
 //!

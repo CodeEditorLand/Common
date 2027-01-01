@@ -2,11 +2,11 @@
 //!
 //! ## Contract
 //!
-//! - `Trait: Environment::RuntimeEnvironment + Send + Sync` declares the `notebooks`
-//!   namespace surface: `OpenNotebookDocument`, `SaveNotebookDocument`,
-//!   `ApplyNotebookDocumentChanges`, `RegisterNotebookSerializer`,
-//!   `RegisterNotebookController`, `RegisterNotebookRenderer`,
-//!   `RegisterNotebookCellStatusBarItemProvider`,
+//! - `Trait: Environment::RuntimeEnvironment + Send + Sync` declares the
+//!   `notebooks` namespace surface: `OpenNotebookDocument`,
+//!   `SaveNotebookDocument`, `ApplyNotebookDocumentChanges`,
+//!   `RegisterNotebookSerializer`, `RegisterNotebookController`,
+//!   `RegisterNotebookRenderer`, `RegisterNotebookCellStatusBarItemProvider`,
 //!   `RegisterNotebookKernelSourceActionProvider` and
 //!   `CreateRendererMessaging`.
 //! - `GetNotebookDocuments`, `GetNotebookDocument`,
@@ -40,96 +40,99 @@ pub mod DTO;
 /// The `notebooks` namespace contract for an environment component: notebook
 /// document lifecycle and notebook provider registration.
 #[async_trait]
-pub trait WorkbenchNotebook: Environment::RuntimeEnvironment + Send + Sync {
-
+pub trait WorkbenchNotebook:
+	Environment::RuntimeEnvironment + Send + Sync {
 	/// Opens a notebook document and returns its canonical `URL`.
 	async fn OpenNotebookDocument(
 		&self,
 
-		URI:Url,
+		URI: Url,
 
-		Options:Option<Value>,
+		Options: Option<Value>,
 	) -> Result<Url, Common::ErrorCommon>;
 
 	/// Saves the notebook at `URI` and reports whether the save completed.
-	async fn SaveNotebookDocument(&self, URI:Url)
-
-	-> Result<bool, Common::ErrorCommon>;
+	async fn SaveNotebookDocument(
+		&self,
+		URI: Url,
+	) -> Result<bool, Common::ErrorCommon>;
 
 	/// Applies a batch of notebook document changes.
 	async fn ApplyNotebookDocumentChanges(
 		&self,
 
-		URI:Url,
+		URI: Url,
 
-		Version:i64,
+		Version: i64,
 
-		Changes:Value,
+		Changes: Value,
 	) -> Result<(), Common::ErrorCommon>;
 
 	/// Registers a notebook serializer for `NotebookType`.
 	async fn RegisterNotebookSerializer(
 		&self,
 
-		NotebookType:String,
+		NotebookType: String,
 
-		ProviderHandle:u32,
+		ProviderHandle: u32,
 
-		SideCarIdentifier:String,
+		SideCarIdentifier: String,
 
-		Options:Option<Value>,
+		Options: Option<Value>,
 	) -> Result<(), Common::ErrorCommon>;
 
 	/// Registers a notebook controller for `NotebookType`.
 	async fn RegisterNotebookController(
 		&self,
 
-		NotebookType:String,
+		NotebookType: String,
 
-		ControllerID:String,
+		ControllerID: String,
 
-		Label:String,
+		Label: String,
 	) -> Result<(), Common::ErrorCommon>;
 
 	/// Registers a notebook output renderer.
 	async fn RegisterNotebookRenderer(
 		&self,
 
-		RendererID:String,
+		RendererID: String,
 
-		Options:Value,
+		Options: Value,
 	) -> Result<(), Common::ErrorCommon>;
 
 	/// Registers a notebook cell status-bar item provider.
 	async fn RegisterNotebookCellStatusBarItemProvider(
 		&self,
 
-		NotebookType:String,
+		NotebookType: String,
 
-		ProviderHandle:u32,
+		ProviderHandle: u32,
 	) -> Result<(), Common::ErrorCommon>;
 
 	/// Registers a notebook kernel source-action provider.
 	async fn RegisterNotebookKernelSourceActionProvider(
 		&self,
 
-		NotebookType:String,
+		NotebookType: String,
 
-		ProviderHandle:u32,
+		ProviderHandle: u32,
 	) -> Result<(), Common::ErrorCommon>;
 
 	/// Creates renderer messaging for `RendererID` and returns its handle.
 	async fn CreateRendererMessaging(
 		&self,
 
-		RendererID:String,
+		RendererID: String,
 	) -> Result<u32, Common::ErrorCommon>;
 
 	/// Returns every open notebook document.
 	async fn GetNotebookDocuments(
 		&self,
-	) -> Result<Vec<DTO::Document::NotebookDocument::DocumentNotebookDocument>, Common::ErrorCommon>
-	{
+	) -> Result<
+		Vec<DTO::Document::NotebookDocument::DocumentNotebookDocument>,
+		Common::ErrorCommon,
+	> {
 		Ok(Vec::new())
 	}
 
@@ -137,9 +140,11 @@ pub trait WorkbenchNotebook: Environment::RuntimeEnvironment + Send + Sync {
 	async fn GetNotebookDocument(
 		&self,
 
-		URI:Url,
-	) -> Result<Option<DTO::Document::NotebookDocument::DocumentNotebookDocument>, Common::ErrorCommon>
-	{
+		URI: Url,
+	) -> Result<
+		Option<DTO::Document::NotebookDocument::DocumentNotebookDocument>,
+		Common::ErrorCommon,
+	> {
 		let _ = URI;
 
 		Ok(None)
@@ -150,12 +155,12 @@ pub trait WorkbenchNotebook: Environment::RuntimeEnvironment + Send + Sync {
 	async fn OnDidOpenNotebookDocument(
 		&self,
 
-		ListenerHandle:u32,
+		ListenerHandle: u32,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Notebook::OnDidOpenNotebookDocument".to_string(),
+			FeatureName: "Notebook::OnDidOpenNotebookDocument".to_string(),
 		})
 	}
 
@@ -164,12 +169,12 @@ pub trait WorkbenchNotebook: Environment::RuntimeEnvironment + Send + Sync {
 	async fn OnDidChangeNotebookDocument(
 		&self,
 
-		ListenerHandle:u32,
+		ListenerHandle: u32,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Notebook::OnDidChangeNotebookDocument".to_string(),
+			FeatureName: "Notebook::OnDidChangeNotebookDocument".to_string(),
 		})
 	}
 
@@ -178,12 +183,12 @@ pub trait WorkbenchNotebook: Environment::RuntimeEnvironment + Send + Sync {
 	async fn OnWillSaveNotebookDocument(
 		&self,
 
-		ListenerHandle:u32,
+		ListenerHandle: u32,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Notebook::OnWillSaveNotebookDocument".to_string(),
+			FeatureName: "Notebook::OnWillSaveNotebookDocument".to_string(),
 		})
 	}
 
@@ -192,12 +197,12 @@ pub trait WorkbenchNotebook: Environment::RuntimeEnvironment + Send + Sync {
 	async fn OnDidSaveNotebookDocument(
 		&self,
 
-		ListenerHandle:u32,
+		ListenerHandle: u32,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Notebook::OnDidSaveNotebookDocument".to_string(),
+			FeatureName: "Notebook::OnDidSaveNotebookDocument".to_string(),
 		})
 	}
 
@@ -206,12 +211,12 @@ pub trait WorkbenchNotebook: Environment::RuntimeEnvironment + Send + Sync {
 	async fn OnDidCloseNotebookDocument(
 		&self,
 
-		ListenerHandle:u32,
+		ListenerHandle: u32,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Notebook::OnDidCloseNotebookDocument".to_string(),
+			FeatureName: "Notebook::OnDidCloseNotebookDocument".to_string(),
 		})
 	}
 
@@ -220,12 +225,12 @@ pub trait WorkbenchNotebook: Environment::RuntimeEnvironment + Send + Sync {
 	async fn OnDidChangeNotebookCellExecutionState(
 		&self,
 
-		ListenerHandle:u32,
+		ListenerHandle: u32,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Notebook::OnDidChangeNotebookCellExecutionState"
+			FeatureName: "Notebook::OnDidChangeNotebookCellExecutionState"
 				.to_string(),
 		})
 	}
@@ -235,19 +240,19 @@ pub trait WorkbenchNotebook: Environment::RuntimeEnvironment + Send + Sync {
 	async fn SearchInNotebooks(
 		&self,
 
-		Handle:u32,
+		Handle: u32,
 
-		TextQuery:Value,
+		TextQuery: Value,
 
-		ViewTypeFileTargets:Value,
+		ViewTypeFileTargets: Value,
 
-		OtherViewTypeFileTargets:Value,
+		OtherViewTypeFileTargets: Value,
 	) -> Result<Value, Common::ErrorCommon> {
 		let _ =
 			(Handle, TextQuery, ViewTypeFileTargets, OtherViewTypeFileTargets);
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Notebook::SearchInNotebooks".to_string(),
+			FeatureName: "Notebook::SearchInNotebooks".to_string(),
 		})
 	}
 
@@ -255,16 +260,16 @@ pub trait WorkbenchNotebook: Environment::RuntimeEnvironment + Send + Sync {
 	async fn ExecuteCells(
 		&self,
 
-		KernelHandle:u32,
+		KernelHandle: u32,
 
-		NotebookURI:String,
+		NotebookURI: String,
 
-		CellHandles:Vec<Value>,
+		CellHandles: Vec<Value>,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = (KernelHandle, NotebookURI, CellHandles);
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Notebook::ExecuteCells".to_string(),
+			FeatureName: "Notebook::ExecuteCells".to_string(),
 		})
 	}
 
@@ -272,24 +277,22 @@ pub trait WorkbenchNotebook: Environment::RuntimeEnvironment + Send + Sync {
 	async fn CancelCells(
 		&self,
 
-		KernelHandle:u32,
+		KernelHandle: u32,
 
-		NotebookURI:String,
+		NotebookURI: String,
 
-		CellHandles:Vec<Value>,
+		CellHandles: Vec<Value>,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = (KernelHandle, NotebookURI, CellHandles);
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Notebook::CancelCells".to_string(),
+			FeatureName: "Notebook::CancelCells".to_string(),
 		})
 	}
 }
 
 use async_trait::async_trait;
-
 use serde_json::Value;
-
 use url::Url;
 
 use crate::{Environment, Error::Common};

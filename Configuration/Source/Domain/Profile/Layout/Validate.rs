@@ -25,13 +25,10 @@ use super::{
 
 /// Validates the one path-layout table.
 pub fn Fn() -> Result<(), String> {
-
 	if Rows::All.len() != Entry::All.len() {
 		return Err(format!(
 			"path layout: {} rows for {} entries",
-
 			Rows::All.len(),
-
 			Entry::All.len()
 		));
 	}
@@ -48,9 +45,7 @@ pub fn Fn() -> Result<(), String> {
 		if Count != 1 {
 			return Err(format!(
 				"path layout: entry {} has {} rows, expected 1",
-
 				Each.Key(),
-
 				Count
 			));
 		}
@@ -66,8 +61,7 @@ pub fn Fn() -> Result<(), String> {
 }
 
 /// Validates one relative path fragment.
-fn Validate_Relative(Row:&Row) -> Result<(), String> {
-
+fn Validate_Relative(Row: &Row) -> Result<(), String> {
 	let Relative = Row.Relative;
 
 	if Relative.is_empty() {
@@ -77,9 +71,7 @@ fn Validate_Relative(Row:&Row) -> Result<(), String> {
 	if Relative.starts_with('/') || Relative.starts_with('\\') {
 		return Err(format!(
 			"path layout: {} is absolute ('{}')",
-
 			Row.Entry.Key(),
-
 			Relative
 		));
 	}
@@ -87,9 +79,7 @@ fn Validate_Relative(Row:&Row) -> Result<(), String> {
 	if Relative.ends_with('/') {
 		return Err(format!(
 			"path layout: {} has a trailing slash ('{}')",
-
 			Row.Entry.Key(),
-
 			Relative
 		));
 	}
@@ -97,9 +87,7 @@ fn Validate_Relative(Row:&Row) -> Result<(), String> {
 	if Relative.contains('\\') {
 		return Err(format!(
 			"path layout: {} uses a backslash ('{}')",
-
 			Row.Entry.Key(),
-
 			Relative
 		));
 	}
@@ -108,9 +96,7 @@ fn Validate_Relative(Row:&Row) -> Result<(), String> {
 		if Segment.is_empty() || Segment == "." || Segment == ".." {
 			return Err(format!(
 				"path layout: {} has an unclean segment ('{}')",
-
 				Row.Entry.Key(),
-
 				Relative
 			));
 		}
@@ -120,8 +106,7 @@ fn Validate_Relative(Row:&Row) -> Result<(), String> {
 }
 
 /// Validates the row's base against its category and entry.
-fn Validate_Base(Row:&Row) -> Result<(), String> {
-
+fn Validate_Base(Row: &Row) -> Result<(), String> {
 	let Expected = match Row.Category {
 		Category::Build | Category::Manifest | Category::TestOutput => {
 			Base::Repository
@@ -147,13 +132,9 @@ fn Validate_Base(Row:&Row) -> Result<(), String> {
 	if Row.Base as u8 != Expected as u8 {
 		return Err(format!(
 			"path layout: {} is {}-based, expected {}-based for {:?}",
-
 			Row.Entry.Key(),
-
 			Row.Base.Key(),
-
 			Expected.Key(),
-
 			Row.Category
 		));
 	}

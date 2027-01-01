@@ -3,7 +3,6 @@
 /// `Catalog::New` refuses a manifest that fails validation.
 #[test]
 fn Fn() {
-
 	assert!(
 		Catalog::New(vec![BaseEntry(), BaseEntry()], vec![BaseChannel()])
 			.is_err()

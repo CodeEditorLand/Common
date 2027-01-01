@@ -39,8 +39,8 @@
 /// An abstract service contract for an environment component that can manage
 /// Source Control Management providers contributed by extensions.
 #[async_trait]
-pub trait SourceControlManagementProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
-
+pub trait SourceControlManagementProviderTrait:
+	Environment::RuntimeEnvironment + Send + Sync {
 	/// Creates a new Source Control provider in the host.
 	///
 	/// # Parameters
@@ -57,7 +57,7 @@ pub trait SourceControlManagementProviderTrait: Environment::RuntimeEnvironment 
 		&self,
 
 		// DTO: SourceControlManagement::DTO::Create
-		ProviderData:Value,
+		ProviderData: Value,
 	) -> Result<u32, Common::ErrorCommon>;
 
 	/// Disposes of a Source Control provider, removing it and its groups from
@@ -72,7 +72,7 @@ pub trait SourceControlManagementProviderTrait: Environment::RuntimeEnvironment 
 	async fn DisposeSourceControl(
 		&self,
 
-		ProviderHandle:u32,
+		ProviderHandle: u32,
 	) -> Result<(), Common::ErrorCommon>;
 
 	/// Updates the core properties of a Source Control provider.
@@ -90,10 +90,10 @@ pub trait SourceControlManagementProviderTrait: Environment::RuntimeEnvironment 
 	async fn UpdateSourceControl(
 		&self,
 
-		ProviderHandle:u32,
+		ProviderHandle: u32,
 
 		// DTO: SourceControlManagement::DTO::Update
-		UpdateData:Value,
+		UpdateData: Value,
 	) -> Result<(), Common::ErrorCommon>;
 
 	/// Updates the properties of a Source Control resource group
@@ -113,10 +113,10 @@ pub trait SourceControlManagementProviderTrait: Environment::RuntimeEnvironment 
 	async fn UpdateSourceControlGroup(
 		&self,
 
-		ProviderHandle:u32,
+		ProviderHandle: u32,
 
 		// DTO: SourceControlManagement::DTO::GroupUpdate
-		GroupData:Value,
+		GroupData: Value,
 	) -> Result<(), Common::ErrorCommon>;
 
 	/// Registers or updates the Source Control input box for a provider.
@@ -133,14 +133,16 @@ pub trait SourceControlManagementProviderTrait: Environment::RuntimeEnvironment 
 	async fn RegisterInputBox(
 		&self,
 
-		ProviderHandle:u32,
+		ProviderHandle: u32,
 
 		// DTO: SourceControlManagement::DTO::InputBox
-		InputBoxData:Value,
+		InputBoxData: Value,
 	) -> Result<(), Common::ErrorCommon>;
 
 	/// Returns every registered source control provider.
-	async fn GetSourceControls(&self) -> Result<Vec<Value>, Common::ErrorCommon> {
+	async fn GetSourceControls(
+		&self,
+	) -> Result<Vec<Value>, Common::ErrorCommon> {
 		Ok(Vec::new())
 	}
 
@@ -151,12 +153,12 @@ pub trait SourceControlManagementProviderTrait: Environment::RuntimeEnvironment 
 	async fn SetActiveProvider(
 		&self,
 
-		ProviderHandle:u32,
+		ProviderHandle: u32,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = ProviderHandle;
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"SourceControlManagement::SetActiveProvider"
+			FeatureName: "SourceControlManagement::SetActiveProvider"
 				.to_string(),
 		})
 	}
@@ -168,14 +170,14 @@ pub trait SourceControlManagementProviderTrait: Environment::RuntimeEnvironment 
 	async fn RegisterQuickDiffProvider(
 		&self,
 
-		ProviderHandle:u32,
+		ProviderHandle: u32,
 
-		SideCarIdentifier:String,
+		SideCarIdentifier: String,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = (ProviderHandle, SideCarIdentifier);
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"SourceControlManagement::RegisterQuickDiffProvider"
+			FeatureName: "SourceControlManagement::RegisterQuickDiffProvider"
 				.to_string(),
 		})
 	}
@@ -184,7 +186,7 @@ pub trait SourceControlManagementProviderTrait: Environment::RuntimeEnvironment 
 	async fn GetSourceControlGroups(
 		&self,
 
-		ProviderHandle:u32,
+		ProviderHandle: u32,
 	) -> Result<Vec<DTO::Group::DTOGroup>, Common::ErrorCommon> {
 		let _ = ProviderHandle;
 
@@ -196,9 +198,9 @@ pub trait SourceControlManagementProviderTrait: Environment::RuntimeEnvironment 
 	async fn GetSourceControlResources(
 		&self,
 
-		ProviderHandle:u32,
+		ProviderHandle: u32,
 
-		GroupIdentifier:String,
+		GroupIdentifier: String,
 	) -> Result<Vec<DTO::Resource::DTOResource>, Common::ErrorCommon> {
 		let _ = (ProviderHandle, GroupIdentifier);
 
@@ -208,8 +210,10 @@ pub trait SourceControlManagementProviderTrait: Environment::RuntimeEnvironment 
 	/// Returns every registered quick-diff provider.
 	async fn GetQuickDiffProviders(
 		&self,
-	) -> Result<Vec<DTO::QuickDiff::QuickDiffProvider::QuickDiffQuickDiffProvider>, Common::ErrorCommon>
-	{
+	) -> Result<
+		Vec<DTO::QuickDiff::QuickDiffProvider::QuickDiffQuickDiffProvider>,
+		Common::ErrorCommon,
+	> {
 		Ok(Vec::new())
 	}
 
@@ -220,12 +224,12 @@ pub trait SourceControlManagementProviderTrait: Environment::RuntimeEnvironment 
 	async fn UnregisterQuickDiffProvider(
 		&self,
 
-		ProviderHandle:u32,
+		ProviderHandle: u32,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = ProviderHandle;
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"SourceControlManagement::UnregisterQuickDiffProvider"
+			FeatureName: "SourceControlManagement::UnregisterQuickDiffProvider"
 				.to_string(),
 		})
 	}
@@ -234,7 +238,7 @@ pub trait SourceControlManagementProviderTrait: Environment::RuntimeEnvironment 
 	async fn OnDidChangeSourceControlInputBox(
 		&self,
 
-		ListenerHandle:u32,
+		ListenerHandle: u32,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
@@ -250,7 +254,7 @@ pub trait SourceControlManagementProviderTrait: Environment::RuntimeEnvironment 
 	async fn OnDidChangeSourceControlResourceGroup(
 		&self,
 
-		ListenerHandle:u32,
+		ListenerHandle: u32,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
@@ -263,9 +267,7 @@ pub trait SourceControlManagementProviderTrait: Environment::RuntimeEnvironment 
 }
 
 use async_trait::async_trait;
-
 use serde_json::Value;
 
 use super::DTO;
-
 use crate::{Environment, Error::Common};

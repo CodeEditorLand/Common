@@ -2,10 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - `Trait: Environment::RuntimeEnvironment + Send + Sync` declares `RegisterWatcher(&self,
-//!   Handle: String, Root: PathBuf, IsRecursive: bool, Pattern: Option<String>)
-//!   -> Result<(), Common::Enum>` and `UnregisterWatcher(&self, Handle: String)
-//!   -> Result<(), Common::Enum>`.
+//! - `Trait: Environment::RuntimeEnvironment + Send + Sync` declares
+//!   `RegisterWatcher(&self, Handle: String, Root: PathBuf, IsRecursive: bool,
+//!   Pattern: Option<String>) -> Result<(), Common::Enum>` and
+//!   `UnregisterWatcher(&self, Handle: String) -> Result<(), Common::Enum>`.
 //! - `MUST` echo the caller's `Handle` in every emitted event so the host can
 //!   route events to the right subscriber (mechanism: `Handle: String` passed
 //!   through).
@@ -21,8 +21,8 @@
 /// An abstract service contract for registering and cancelling recursive
 /// filesystem watchers.
 #[async_trait]
-pub trait ContractWatcher: Environment::RuntimeEnvironment + Send + Sync {
-
+pub trait ContractWatcher:
+	Environment::RuntimeEnvironment + Send + Sync {
 	/// Registers a new watcher.
 	///
 	/// `Handle` is a caller-supplied identifier (e.g. `"watcher:7"`) that must
@@ -36,13 +36,13 @@ pub trait ContractWatcher: Environment::RuntimeEnvironment + Send + Sync {
 	async fn RegisterWatcher(
 		&self,
 
-		Handle:String,
+		Handle: String,
 
-		Root:PathBuf,
+		Root: PathBuf,
 
-		IsRecursive:bool,
+		IsRecursive: bool,
 
-		Pattern:Option<String>,
+		Pattern: Option<String>,
 	) -> Result<(), Common::ErrorCommon>;
 
 	/// Cancels a watcher registered with `RegisterWatcher`.
@@ -56,7 +56,7 @@ pub trait ContractWatcher: Environment::RuntimeEnvironment + Send + Sync {
 	async fn UnregisterWatcher(
 		&self,
 
-		Handle:String,
+		Handle: String,
 	) -> Result<(), Common::ErrorCommon>;
 }
 

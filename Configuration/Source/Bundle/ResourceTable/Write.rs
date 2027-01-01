@@ -16,8 +16,7 @@
 //! - It does not create the parent directory itself (the atomic writer does).
 
 /// Write one resource table as pretty JSON, only when its bytes changed.
-pub fn Fn(At:&Path, Table:&Table) -> Result<()> {
-
+pub fn Fn(At: &Path, Table: &Table) -> Result<()> {
 	let Text = serde_json::to_string_pretty(Table)
 		.map_err(|Each| anyhow!("resource table serialise: {Each}"))?;
 

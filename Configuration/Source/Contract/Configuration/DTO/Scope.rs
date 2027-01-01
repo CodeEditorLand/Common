@@ -27,9 +27,9 @@ pub mod Mapping {
 	//!   internal `ConfigurationScope` discriminant.
 	//! - `FromInternal(Value) -> Option<Enum>` maps an internal discriminant
 	//!   back, and returns `None` for one with no Common member.
-	//! - `Internal` declares VS Code's seven discriminants; Common's `DTOScopeEnum`
-	//!   omits `ApplicationMachine` (`3`), so every member after it is one
-	//!   lower here: `Window` is `3` in Common and `4` internally.
+	//! - `Internal` declares VS Code's seven discriminants; Common's
+	//!   `DTOScopeEnum` omits `ApplicationMachine` (`3`), so every member after
+	//!   it is one lower here: `Window` is `3` in Common and `4` internally.
 	//! - Refuses a cast: every conversion goes through one of the two functions
 	//!   (mechanism: `match`).
 	//! - Refuses an invented member: `ApplicationMachine` has no Common
@@ -43,29 +43,29 @@ pub mod Mapping {
 	/// VS Code's internal `ConfigurationScope` discriminants.
 	pub mod Internal {
 		/// `ConfigurationScope.APPLICATION`.
-		pub const Application:u8 = 1;
+		pub const Application: u8 = 1;
 
 		/// `ConfigurationScope.MACHINE`.
-		pub const Machine:u8 = 2;
+		pub const Machine: u8 = 2;
 
 		/// `ConfigurationScope.APPLICATION_MACHINE`.
-		pub const ApplicationMachine:u8 = 3;
+		pub const ApplicationMachine: u8 = 3;
 
 		/// `ConfigurationScope.WINDOW`.
-		pub const Window:u8 = 4;
+		pub const Window: u8 = 4;
 
 		/// `ConfigurationScope.RESOURCE`.
-		pub const Resource:u8 = 5;
+		pub const Resource: u8 = 5;
 
 		/// `ConfigurationScope.LANGUAGE_OVERRIDABLE`.
-		pub const LanguageOverridable:u8 = 6;
+		pub const LanguageOverridable: u8 = 6;
 
 		/// `ConfigurationScope.MACHINE_OVERRIDABLE`.
-		pub const MachineOverridable:u8 = 7;
+		pub const MachineOverridable: u8 = 7;
 	}
 
 	/// The internal scope for a Common scope.
-	pub fn ToInternal(Value:DTOScopeEnum) -> u8 {
+	pub fn ToInternal(Value: DTOScopeEnum) -> u8 {
 		match Value {
 			DTOScopeEnum::Application => Internal::Application,
 
@@ -82,7 +82,7 @@ pub mod Mapping {
 	}
 
 	/// The Common scope for an internal value, when one exists.
-	pub fn FromInternal(Value:u8) -> Option<DTOScopeEnum> {
+	pub fn FromInternal(Value: u8) -> Option<DTOScopeEnum> {
 		match Value {
 			Internal::Application => Some(DTOScopeEnum::Application),
 
@@ -92,9 +92,13 @@ pub mod Mapping {
 
 			Internal::Resource => Some(DTOScopeEnum::Resource),
 
-			Internal::LanguageOverridable => Some(DTOScopeEnum::LanguageDefined),
+			Internal::LanguageOverridable => {
+				Some(DTOScopeEnum::LanguageDefined)
+			},
 
-			Internal::MachineOverridable => Some(DTOScopeEnum::MachineOverridable),
+			Internal::MachineOverridable => {
+				Some(DTOScopeEnum::MachineOverridable)
+			},
 
 			// `ApplicationMachine` is an internal-only member.
 			_ => None,
@@ -139,15 +143,10 @@ pub mod Mapping {
 		fn RoundTripForSharedMembers() {
 			for Value in [
 				DTOScopeEnum::Application,
-
 				DTOScopeEnum::Machine,
-
 				DTOScopeEnum::Window,
-
 				DTOScopeEnum::Resource,
-
 				DTOScopeEnum::LanguageDefined,
-
 				DTOScopeEnum::MachineOverridable,
 			] {
 				assert_eq!(FromInternal(ToInternal(Value)), Some(Value));
@@ -155,7 +154,6 @@ pub mod Mapping {
 		}
 
 		use super::{FromInternal, Internal, ToInternal};
-
 		use crate::Configuration::DTO::Scope::DTOScopeEnum;
 	}
 
@@ -171,7 +169,6 @@ pub mod Mapping {
 /// does not declare `APPLICATION_MACHINE`; `Mapping` owns the translation.
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum DTOScopeEnum {
-
 	/// Application-specific configuration, which can only be configured in user
 	/// settings.
 	Application = 1,

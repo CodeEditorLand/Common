@@ -17,4 +17,4 @@
 //! decision for every Element.
 
 /// Home-relative third-party tool state roots.
-pub const Table:&[&str] = &[".gitkraken", ".gk", ".copilot", ".config/git"];
+pub const Table: &[&str] = &[".gitkraken", ".gk", ".copilot", ".config/git"];

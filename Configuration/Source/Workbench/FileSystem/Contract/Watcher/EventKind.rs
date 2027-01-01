@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `WatcherEventKindEnum` names the change kinds `Create`, `Change` and `Delete`.
+//! - `WatcherEventKindEnum` names the change kinds `Create`, `Change` and
+//!   `Delete`.
 //! - `AsString(&self) -> &'static str` spells the kind lowercase (mechanism:
 //!   `match`).
 //!
@@ -13,7 +14,6 @@
 /// The kind of event a watcher observed.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum WatcherEventKindEnum {
-
 	/// A new entry appeared.
 	Create,
 

@@ -18,10 +18,12 @@
 //!
 //! - Reads the whole package into memory for verification.
 //! - Does not fetch the key from the network; the key is deployment
-//!   configuration read from `Hosted::Environment::Typed::ReadLandUpdatePublicKey`.
+//!   configuration read from
+//!   `Hosted::Environment::Typed::ReadLandUpdatePublicKey`.
 
 /// Verify a detached Ed25519 signature over an update package file.
 pub mod Verify;
 
-/// Project the policy as a canonical Container/Notice row and its `Verifies` links.
+/// Project the policy as a canonical Container/Notice row and its `Verifies`
+/// links.
 pub mod Graph;

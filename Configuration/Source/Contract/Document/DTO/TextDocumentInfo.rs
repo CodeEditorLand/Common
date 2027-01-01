@@ -4,17 +4,16 @@
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
 pub struct DTOTextDocumentInfo {
-
 	/// Document URI.
 	#[serde(rename = "uri", alias = "uRI")]
-	pub URI:String,
+	pub URI: String,
 
 	/// Document version number.
-	pub Version:i32,
+	pub Version: i32,
 
 	/// Language identifier of the document.
 	#[serde(rename = "language_id", alias = "languageID")]
-	pub LanguageID:String,
+	pub LanguageID: String,
 }
 
 use serde::{Deserialize, Serialize};

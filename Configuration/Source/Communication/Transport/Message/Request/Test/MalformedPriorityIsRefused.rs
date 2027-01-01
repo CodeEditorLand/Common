@@ -3,7 +3,6 @@
 /// A non-numeric priority is refused while a numeric one is accepted.
 #[test]
 fn Fn() {
-
 	assert!(
 		MessageRequestRow::New("valid.method")
 			.WithMetadata("priority", "high")
@@ -11,7 +10,12 @@ fn Fn() {
 			.is_err()
 	);
 
-	assert!(MessageRequestRow::New("valid.method").WithPriority(5).Validate().is_ok());
+	assert!(
+		MessageRequestRow::New("valid.method")
+			.WithPriority(5)
+			.Validate()
+			.is_ok()
+	);
 }
 
 use super::super::MessageRequestRow;

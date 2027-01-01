@@ -2,16 +2,13 @@
 
 #[test]
 fn Fn() {
-
 	assert_eq!(
 		Classify::Check::Fn("VSCodeAPI/workspace/openTextDocument"),
-
 		Ok(Kind::IdentityKindEnum::VSCodeAPI)
 	);
 
 	assert_eq!(
 		Classify::Check::Fn("ExtHostRPC/MainThreadCommandsShape"),
-
 		Ok(Kind::IdentityKindEnum::ExtHostRPC)
 	);
 
@@ -19,13 +16,11 @@ fn Fn() {
 		Classify::Check::Fn(
 			"ExtHostRPC/MainThreadCommandsShape/$executeCommand"
 		),
-
 		Ok(Kind::IdentityKindEnum::ExtHostRPC)
 	);
 
 	assert_eq!(
 		Classify::Check::Fn("MainThreadRPC/MainThreadCommandsShape"),
-
 		Ok(Kind::IdentityKindEnum::MainThreadRPC)
 	);
 
@@ -33,13 +28,11 @@ fn Fn() {
 		Classify::Check::Fn(
 			"MainThreadRPC/MainThreadCommandsShape/$executeCommand"
 		),
-
 		Ok(Kind::IdentityKindEnum::MainThreadRPC)
 	);
 
 	assert_eq!(
 		Classify::Check::Fn("Node/worker_threads"),
-
 		Ok(Kind::IdentityKindEnum::Node)
 	);
 
@@ -47,13 +40,11 @@ fn Fn() {
 		Classify::Check::Fn(
 			"VSCode/vs/workbench/services/extHost/ExtHost/activate"
 		),
-
 		Ok(Kind::IdentityKindEnum::VSCode)
 	);
 
 	assert_eq!(
 		Classify::Check::Fn("Other/fetchTasks"),
-
 		Ok(Kind::IdentityKindEnum::Other)
 	);
 

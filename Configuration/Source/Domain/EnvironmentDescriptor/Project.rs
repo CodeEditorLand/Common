@@ -300,7 +300,7 @@ pub fn Fn() -> String {
 
 /// The local variable name for one wire field (`userDataDir` ->
 /// `FieldUserDataDir`).
-fn LocalField(Name:&str) -> String {
+fn LocalField(Name: &str) -> String {
 	let mut Chars = Name.chars();
 
 	let First = match Chars.next() {

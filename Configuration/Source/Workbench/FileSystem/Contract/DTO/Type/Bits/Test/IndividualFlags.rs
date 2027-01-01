@@ -3,7 +3,6 @@
 /// `Contains` tests every bit for a normal flag.
 #[test]
 fn Fn() {
-
 	let FileEntry = BitsRecordRow::New(File);
 
 	assert!(FileEntry.IsFile());
@@ -20,7 +19,7 @@ fn Fn() {
 }
 
 use super::super::{
+	BitsRecordRow,
 	Directory::Const as Directory,
 	File::Const as File,
-	BitsRecordRow,
 };

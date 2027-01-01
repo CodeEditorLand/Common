@@ -19,21 +19,21 @@
 /// The repository target directory.
 pub mod TargetDirectory {
 	/// The repository target directory.
-	pub const Const:&str =
+	pub const Const: &str =
 		super::super::Resolve::Relative(super::super::Entry::TargetDirectory);
 }
 
 /// The knowledge store file under the repository target directory.
 pub mod StoreFile {
 	/// The knowledge store file under the repository target directory.
-	pub const Const:&str =
+	pub const Const: &str =
 		super::super::Resolve::Relative(super::super::Entry::StoreFile);
 }
 
 /// The generated-artifact root.
 pub mod GeneratedDirectory {
 	/// The generated-artifact root.
-	pub const Const:&str = super::super::Resolve::Relative(
+	pub const Const: &str = super::super::Resolve::Relative(
 		super::super::Entry::GeneratedDirectory,
 	);
 }
@@ -41,7 +41,7 @@ pub mod GeneratedDirectory {
 /// The generated profile-environment directory.
 pub mod GeneratedProfilesDirectory {
 	/// The generated profile-environment directory.
-	pub const Const:&str = super::super::Resolve::Relative(
+	pub const Const: &str = super::super::Resolve::Relative(
 		super::super::Entry::GeneratedProfilesDirectory,
 	);
 }
@@ -49,7 +49,7 @@ pub mod GeneratedProfilesDirectory {
 /// The generated Rust profile-descriptor source.
 pub mod GeneratedProfileDescriptorsFile {
 	/// The generated Rust profile-descriptor source.
-	pub const Const:&str = super::super::Resolve::Relative(
+	pub const Const: &str = super::super::Resolve::Relative(
 		super::super::Entry::GeneratedProfileDescriptorsFile,
 	);
 }
@@ -57,7 +57,7 @@ pub mod GeneratedProfileDescriptorsFile {
 /// The generated profile pairings table.
 pub mod GeneratedPairingsFile {
 	/// The generated profile pairings table.
-	pub const Const:&str = super::super::Resolve::Relative(
+	pub const Const: &str = super::super::Resolve::Relative(
 		super::super::Entry::GeneratedPairingsFile,
 	);
 }
@@ -65,7 +65,7 @@ pub mod GeneratedPairingsFile {
 /// The generated profile aliases table.
 pub mod GeneratedAliasesFile {
 	/// The generated profile aliases table.
-	pub const Const:&str = super::super::Resolve::Relative(
+	pub const Const: &str = super::super::Resolve::Relative(
 		super::super::Entry::GeneratedAliasesFile,
 	);
 }
@@ -73,7 +73,7 @@ pub mod GeneratedAliasesFile {
 /// The generated knowledge-DCE directory.
 pub mod GeneratedKnowledgeDCEDirectory {
 	/// The generated knowledge-DCE directory.
-	pub const Const:&str = super::super::Resolve::Relative(
+	pub const Const: &str = super::super::Resolve::Relative(
 		super::super::Entry::GeneratedKnowledgeDCEDirectory,
 	);
 }
@@ -81,7 +81,7 @@ pub mod GeneratedKnowledgeDCEDirectory {
 /// The generated ownership table.
 pub mod GeneratedOwnershipFile {
 	/// The generated ownership table.
-	pub const Const:&str = super::super::Resolve::Relative(
+	pub const Const: &str = super::super::Resolve::Relative(
 		super::super::Entry::GeneratedOwnershipFile,
 	);
 }
@@ -89,7 +89,7 @@ pub mod GeneratedOwnershipFile {
 /// The generated contribution-graph certificate.
 pub mod GeneratedContributionGraphCertificate {
 	/// The generated contribution-graph certificate.
-	pub const Const:&str = super::super::Resolve::Relative(
+	pub const Const: &str = super::super::Resolve::Relative(
 		super::super::Entry::GeneratedContributionGraphCertificate,
 	);
 }
@@ -97,7 +97,7 @@ pub mod GeneratedContributionGraphCertificate {
 /// The generated platform-freeze certificate.
 pub mod GeneratedPlatformFreezeCertificate {
 	/// The generated platform-freeze certificate.
-	pub const Const:&str = super::super::Resolve::Relative(
+	pub const Const: &str = super::super::Resolve::Relative(
 		super::super::Entry::GeneratedPlatformFreezeCertificate,
 	);
 }
@@ -105,13 +105,12 @@ pub mod GeneratedPlatformFreezeCertificate {
 /// The repository built-in extension cache directory.
 pub mod BuiltinExtensionCacheDirectory {
 	/// The repository built-in extension cache directory.
-	pub const Const:&str = super::super::Resolve::Relative(
+	pub const Const: &str = super::super::Resolve::Relative(
 		super::super::Entry::BuiltinExtensionCacheDirectory,
 	);
 }
 
 /// Returns the repository-relative `Target/<Profile>` output directory.
-pub fn ProfileOutputDirectory(Profile:&str) -> String {
-
+pub fn ProfileOutputDirectory(Profile: &str) -> String {
 	format!("{}/{}", TargetDirectory::Const, Profile)
 }

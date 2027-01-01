@@ -2,10 +2,12 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(Section: Option<String>, OverridesValue: Value) -> Action::EffectActionRow<
-//!   Arc<dyn Provider::ConfigurationProvider>, Common::Enum, Value>`: builds an effect that
-//!   parses `OverridesValue` into `Overrides::DTOOverrides` and calls
-//!   `Provider::ConfigurationProvider::GetConfigurationValue(Section, Overrides)`.
+//! - `Fn(Section: Option<String>, OverridesValue: Value) ->
+//!   Action::EffectActionRow< Arc<dyn Provider::ConfigurationProvider>,
+//!   Common::Enum, Value>`: builds an effect that parses `OverridesValue` into
+//!   `Overrides::DTOOverrides` and calls
+//!   `Provider::ConfigurationProvider::GetConfigurationValue(Section,
+//!   Overrides)`.
 //! - `MUST` parse the overrides before invoking the capability (mechanism: `?`
 //!   on the parse `Result`).
 //! - Refuses an `OverridesValue` that is not a valid `Overrides::DTOOverrides`:
@@ -14,14 +16,14 @@
 //!
 //! ## Limits
 //!
-//! - Does not resolve configuration or precedence itself: `Provider::ConfigurationProvider`
-//!   owns the merge.
+//! - Does not resolve configuration or precedence itself:
+//!   `Provider::ConfigurationProvider` owns the merge.
 //! - Does not validate `Section` or guarantee that a value exists.
 
 /// Creates an effect that, when executed, will retrieve the final, merged
 /// configuration value for a given section, applying any specified overrides.
-/// Uses the `Provider::ConfigurationProvider` capability from the environment to perform
-/// the operation.
+/// Uses the `Provider::ConfigurationProvider` capability from the environment
+/// to perform the operation.
 ///
 /// # Parameters
 ///
@@ -32,43 +34,47 @@
 ///
 /// # Returns
 ///
-/// An `Action::EffectActionRow` that resolves with a `serde_json::Value` containing the
-/// requested configuration. The effect returns
+/// An `Action::EffectActionRow` that resolves with a `serde_json::Value`
+/// containing the requested configuration. The effect returns
 /// `Common::Enum::InvalidArgument` when `OverridesValue` does not parse.
 pub fn Fn(
-	Section:Option<String>,
+	Section: Option<String>,
 
-	OverridesValue:Value,
-) -> Action::EffectActionRow<Arc<dyn Provider::ConfigurationProvider>, Common::ErrorCommon, Value> {
+	OverridesValue: Value,
+) -> Action::EffectActionRow<
+	Arc<dyn Provider::ConfigurationProvider>,
+	Common::ErrorCommon,
+	Value,
+> {
+	Action::EffectActionRow::New(Arc::new(
+		move |Capability: Arc<dyn Provider::ConfigurationProvider>| {
+			let SectionClone = Section.clone();
 
-	Action::EffectActionRow::New(Arc::new(move |Capability:Arc<dyn Provider::ConfigurationProvider>| {
-		let SectionClone = Section.clone();
+			let OverridesValueClone = OverridesValue.clone();
 
-		let OverridesValueClone = OverridesValue.clone();
+			Box::pin(async move {
+				Capability
+					.GetConfigurationValue(SectionClone, {
+						let Eliminated: Overrides::DTOOverrides =
+							serde_json::from_value(OverridesValueClone)
+								.map_err(|Error| {
+									Common::ErrorCommon::InvalidArgument {
+										ArgumentName: "OverridesValue"
+											.to_string(),
 
-		Box::pin(async move {
-			Capability
-				.GetConfigurationValue(SectionClone, {
-					let Eliminated:Overrides::DTOOverrides = serde_json::from_value(
-						OverridesValueClone,
-					)
-					.map_err(|Error| {
-						Common::ErrorCommon::InvalidArgument {
-							ArgumentName:"OverridesValue".to_string(),
+										Reason: format!(
+											"Failed to parse Overrides::DTOOverrides: {}",
+											Error
+										),
+									}
+								})?;
 
-							Reason:format!(
-								"Failed to parse Overrides::DTOOverrides: {}",
-
-								Error
-							),
-						}
-					})?;
-
-					Eliminated
-				})
-				.await
-		})
-	}))
+						Eliminated
+					})
+					.await
+			})
+		},
+	))
 }
 
 use std::sync::Arc;
@@ -76,5 +82,4 @@ use std::sync::Arc;
 use serde_json::Value;
 
 use super::{DTO::Overrides, Provider};
-
 use crate::{Effect::Action, Error::Common};

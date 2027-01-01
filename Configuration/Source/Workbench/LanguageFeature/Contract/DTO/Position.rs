@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `DTOPosition`: serializable zero-based `LineNumber` and `Column` position, with
-//!   camelCase wire keys.
+//! - `DTOPosition`: serializable zero-based `LineNumber` and `Column` position,
+//!   with camelCase wire keys.
 //! - `Coordinate::FromUTF16(Line, Column) -> Option<u32>`: convert a UTF-16
 //!   code-unit column to a UTF-8 byte column.
 //! - `Coordinate::FromUTF8(Line, Column) -> Option<u32>`: convert a UTF-8 byte
@@ -46,7 +46,7 @@ pub mod Coordinate {
 	///
 	/// Returns `None` when the column falls inside a character or past the end
 	/// of the line.
-	pub fn FromUTF16(Line:&str, Column:u32) -> Option<u32> {
+	pub fn FromUTF16(Line: &str, Column: u32) -> Option<u32> {
 		// The result is a `u32`; a line longer than that cannot be addressed.
 		if Line.len() > u32::MAX as usize {
 			return None;
@@ -80,7 +80,7 @@ pub mod Coordinate {
 	///
 	/// Returns `None` when the column is not a character boundary or is past
 	/// the end of the line.
-	pub fn FromUTF8(Line:&str, Column:u32) -> Option<u32> {
+	pub fn FromUTF8(Line: &str, Column: u32) -> Option<u32> {
 		// The result is a `u32`; a line longer than that cannot be addressed.
 		if Line.len() > u32::MAX as usize {
 			return None;
@@ -93,7 +93,7 @@ pub mod Coordinate {
 		}
 
 		Some({
-			let Eliminated:usize =
+			let Eliminated: usize =
 				Line[..Target].chars().map(char::len_utf16).sum();
 
 			Eliminated
@@ -193,12 +193,11 @@ pub mod Coordinate {
 #[derive(Serialize, Deserialize, Debug, Clone, Copy)]
 #[serde(rename_all = "camelCase")]
 pub struct DTOPosition {
-
 	/// The zero-based line number.
-	pub LineNumber:u32,
+	pub LineNumber: u32,
 
 	/// The zero-based column number.
-	pub Column:u32,
+	pub Column: u32,
 }
 
 use serde::{Deserialize, Serialize};

@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `ConverterKindEnum`: the closed set of field kinds the generator renders: numbers,
-//!   text, booleans, opaque JSON, their optional forms, a nested range and a
-//!   URL.
+//! - `ConverterKindEnum`: the closed set of field kinds the generator renders:
+//!   numbers, text, booleans, opaque JSON, their optional forms, a nested range
+//!   and a URL.
 //! - `Is_Optional()`: whether the DTO field is an `Option` and is omitted when
 //!   absent.
 //! - `Is_Numeric()`: whether a coordinate or severity transform is allowed.
@@ -17,7 +17,6 @@
 /// The DTO value kind of one converted field.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ConverterKindEnum {
-
 	/// An unsigned integer (`u32`).
 	Number,
 
@@ -56,12 +55,10 @@ pub enum ConverterKindEnum {
 }
 
 impl ConverterKindEnum {
-
 	/// Whether the DTO field is an `Option`.
 	pub fn Is_Optional(&self) -> bool {
 		matches!(
 			self,
-
 			ConverterKindEnum::OptionalText
 				| ConverterKindEnum::OptionalBoolean
 				| ConverterKindEnum::OptionalNumber
@@ -73,6 +70,9 @@ impl ConverterKindEnum {
 
 	/// Whether a coordinate or severity transform is allowed on this kind.
 	pub fn Is_Numeric(&self) -> bool {
-		matches!(self, ConverterKindEnum::Number | ConverterKindEnum::OptionalNumber)
+		matches!(
+			self,
+			ConverterKindEnum::Number | ConverterKindEnum::OptionalNumber
+		)
 	}
 }

@@ -1,16 +1,15 @@
 //! # Transport::Environment::Constraints::Default: Struct implementation
 
 impl Default for EnvironmentConstraints {
-
 	fn default() -> Self {
 		Self {
-			AllowedTransports:Vec::new(),
+			AllowedTransports: Vec::new(),
 
-			ForbiddenTransports:Vec::new(),
+			ForbiddenTransports: Vec::new(),
 
-			MaximumBandwidthBytesPerSecond:None,
+			MaximumBandwidthBytesPerSecond: None,
 
-			MaximumLatencyMilliseconds:None,
+			MaximumLatencyMilliseconds: None,
 		}
 	}
 }
@@ -19,5 +18,4 @@ use crate::Transport::{
 	Environment::{PerformanceLevel, ReliabilityLevel},
 	Type,
 };
-
 use super::EnvironmentConstraints;

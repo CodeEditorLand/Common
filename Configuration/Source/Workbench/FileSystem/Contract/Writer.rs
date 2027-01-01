@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Trait: Environment::RuntimeEnvironment + Send + Sync` declares `WriteFile`,
-//!   `CreateDirectory`, `Delete`, `Rename`, `Copy` and `CreateFile`, each
-//!   returning `Result<(), Common::Enum>`.
+//! - `Trait: Environment::RuntimeEnvironment + Send + Sync` declares
+//!   `WriteFile`, `CreateDirectory`, `Delete`, `Rename`, `Copy` and
+//!   `CreateFile`, each returning `Result<(), Common::Enum>`.
 //! - `MUST NOT` name a concrete host: the contract depends only on
 //!   `Environment::RuntimeEnvironment` (mechanism: trait bound).
 //! - Refuses a failed operation with `Common::Enum` (mechanism: `Result`).
@@ -22,8 +22,8 @@
 /// fulfill the contract. Separating write operations from read operations
 /// allows capabilities to be granted on a need-to-know basis.
 #[async_trait]
-pub trait ContractWriter: Environment::RuntimeEnvironment + Send + Sync {
-
+pub trait ContractWriter:
+	Environment::RuntimeEnvironment + Send + Sync {
 	/// Writes byte content to a file.
 	///
 	/// # Errors
@@ -32,13 +32,13 @@ pub trait ContractWriter: Environment::RuntimeEnvironment + Send + Sync {
 	async fn WriteFile(
 		&self,
 
-		Path:&PathBuf,
+		Path: &PathBuf,
 
-		Content:Vec<u8>,
+		Content: Vec<u8>,
 
-		Create:bool,
+		Create: bool,
 
-		Overwrite:bool,
+		Overwrite: bool,
 	) -> Result<(), Common::ErrorCommon>;
 
 	/// Creates a directory at the specified path.
@@ -49,9 +49,9 @@ pub trait ContractWriter: Environment::RuntimeEnvironment + Send + Sync {
 	async fn CreateDirectory(
 		&self,
 
-		Path:&PathBuf,
+		Path: &PathBuf,
 
-		Recursive:bool,
+		Recursive: bool,
 	) -> Result<(), Common::ErrorCommon>;
 
 	/// Deletes a file or directory.
@@ -62,11 +62,11 @@ pub trait ContractWriter: Environment::RuntimeEnvironment + Send + Sync {
 	async fn Delete(
 		&self,
 
-		Path:&PathBuf,
+		Path: &PathBuf,
 
-		Recursive:bool,
+		Recursive: bool,
 
-		UseTrash:bool,
+		UseTrash: bool,
 	) -> Result<(), Common::ErrorCommon>;
 
 	/// Renames (moves) a file or directory.
@@ -77,11 +77,11 @@ pub trait ContractWriter: Environment::RuntimeEnvironment + Send + Sync {
 	async fn Rename(
 		&self,
 
-		Source:&PathBuf,
+		Source: &PathBuf,
 
-		Target:&PathBuf,
+		Target: &PathBuf,
 
-		Overwrite:bool,
+		Overwrite: bool,
 	) -> Result<(), Common::ErrorCommon>;
 
 	/// Copies a file or directory.
@@ -92,11 +92,11 @@ pub trait ContractWriter: Environment::RuntimeEnvironment + Send + Sync {
 	async fn Copy(
 		&self,
 
-		Source:&PathBuf,
+		Source: &PathBuf,
 
-		Target:&PathBuf,
+		Target: &PathBuf,
 
-		Overwrite:bool,
+		Overwrite: bool,
 	) -> Result<(), Common::ErrorCommon>;
 
 	/// Creates a new, empty file at the specified path. This is a convenience
@@ -106,7 +106,10 @@ pub trait ContractWriter: Environment::RuntimeEnvironment + Send + Sync {
 	///
 	/// Returns `Common::Enum` when the host refuses the creation or the file
 	/// already exists.
-	async fn CreateFile(&self, Path:&PathBuf) -> Result<(), Common::ErrorCommon>;
+	async fn CreateFile(
+		&self,
+		Path: &PathBuf,
+	) -> Result<(), Common::ErrorCommon>;
 }
 
 use std::path::PathBuf;

@@ -13,8 +13,7 @@
 //! - Callers pass nodes already sorted by `Path` so the digest is stable.
 
 /// Lowercase SHA-256 of the canonical metadata lines of `Nodes`.
-pub(crate) fn Fn(Nodes:&[Node]) -> String {
-
+pub(crate) fn Fn(Nodes: &[Node]) -> String {
 	let mut Material = String::new();
 
 	for Node in Nodes {

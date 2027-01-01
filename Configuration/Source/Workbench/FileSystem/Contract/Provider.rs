@@ -2,10 +2,11 @@
 //!
 //! ## Contract
 //!
-//! - `Trait: Environment::RuntimeEnvironment + Send + Sync` declares the `workspace.fs` /
-//!   `registerFileSystemProvider` surface: `RegisterFileSystemProvider`,
-//!   `UnregisterFileSystemProvider`, `ReadFile`, `WriteFile`, `Stat`,
-//!   `ReadDirectory`, `CreateDirectory`, `Delete`, `Rename` and `Copy`.
+//! - `Trait: Environment::RuntimeEnvironment + Send + Sync` declares the
+//!   `workspace.fs` / `registerFileSystemProvider` surface:
+//!   `RegisterFileSystemProvider`, `UnregisterFileSystemProvider`, `ReadFile`,
+//!   `WriteFile`, `Stat`, `ReadDirectory`, `CreateDirectory`, `Delete`,
+//!   `Rename` and `Copy`.
 //! - `MUST` address a provider resource by its `URL`, never by a local
 //!   `PathBuf`: a provider may serve a non-`file` scheme (mechanism: `URL`
 //!   parameter type).
@@ -28,85 +29,93 @@
 /// The file-system-provider contract for an environment component: scheme
 /// registration and provider resource operations.
 #[async_trait]
-pub trait ContractProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
-
+pub trait ContractProviderTrait:
+	Environment::RuntimeEnvironment + Send + Sync {
 	/// Registers a file-system provider for `Scheme`.
 	async fn RegisterFileSystemProvider(
 		&self,
 
-		Scheme:String,
+		Scheme: String,
 
-		ProviderHandle:u32,
+		ProviderHandle: u32,
 
-		SideCarIdentifier:String,
+		SideCarIdentifier: String,
 
-		Options:Option<Value>,
+		Options: Option<Value>,
 	) -> Result<(), Common::ErrorCommon>;
 
 	/// Removes the file-system provider registered for `Scheme`.
 	async fn UnregisterFileSystemProvider(
 		&self,
 
-		Scheme:String,
+		Scheme: String,
 	) -> Result<(), Common::ErrorCommon>;
 
 	/// Reads the resource at `URI` and returns its raw bytes.
-	async fn ReadFile(&self, URI:Url) -> Result<Vec<u8>, Common::ErrorCommon>;
+	async fn ReadFile(&self, URI: Url) -> Result<Vec<u8>, Common::ErrorCommon>;
 
 	/// Writes `Content` to the resource at `URI`.
 	async fn WriteFile(
 		&self,
 
-		URI:Url,
+		URI: Url,
 
-		Content:Vec<u8>,
+		Content: Vec<u8>,
 
-		Options:Value,
+		Options: Value,
 	) -> Result<(), Common::ErrorCommon>;
 
 	/// Returns metadata for the resource at `URI`.
-	async fn Stat(&self, URI:Url) -> Result<Stat::DTOStat, Common::ErrorCommon>;
+	async fn Stat(
+		&self,
+		URI: Url,
+	) -> Result<Stat::DTOStat, Common::ErrorCommon>;
 
 	/// Lists the entries of the directory at `URI` as `(Name, FileTypeBits)`.
 	async fn ReadDirectory(
 		&self,
 
-		URI:Url,
+		URI: Url,
 	) -> Result<Vec<(String, u8)>, Common::ErrorCommon>;
 
 	/// Creates the directory at `URI`.
-	async fn CreateDirectory(&self, URI:Url) -> Result<(), Common::ErrorCommon>;
+	async fn CreateDirectory(
+		&self,
+		URI: Url,
+	) -> Result<(), Common::ErrorCommon>;
 
 	/// Deletes the resource at `URI`.
-	async fn Delete(&self, URI:Url, Options:Value) -> Result<(), Common::ErrorCommon>;
+	async fn Delete(
+		&self,
+		URI: Url,
+		Options: Value,
+	) -> Result<(), Common::ErrorCommon>;
 
 	/// Renames `Source` to `Target`.
 	async fn Rename(
 		&self,
 
-		Source:Url,
+		Source: Url,
 
-		Target:Url,
+		Target: Url,
 
-		Options:Value,
+		Options: Value,
 	) -> Result<(), Common::ErrorCommon>;
 
 	/// Copies `Source` to `Target`.
 	async fn Copy(
 		&self,
 
-		Source:Url,
+		Source: Url,
 
-		Target:Url,
+		Target: Url,
 
-		Options:Value,
+		Options: Value,
 	) -> Result<(), Common::ErrorCommon>;
 }
 
 use async_trait::async_trait;
-
 use serde_json::Value;
-
 use url::Url;
 
 use crate::{Environment, Error::Common, FileSystem::DTO::Stat};

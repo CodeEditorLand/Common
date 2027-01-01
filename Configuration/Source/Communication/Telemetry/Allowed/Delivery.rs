@@ -22,7 +22,6 @@
 /// Returns `true` if the off-device telemetry pipe is enabled (`Capture` and
 /// `Emit`).
 pub fn Fn() -> bool {
-
 	let C = Cached::Fn();
 
 	C.Capture && C.Emit

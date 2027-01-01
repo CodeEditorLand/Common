@@ -11,12 +11,9 @@
 /// the product tree entirely (an opt-in `TestStage` build stages
 /// `vscode-api-tests`), while `vscode-test-resolver` is staged but withheld by
 /// this policy.
-pub const Const:&[&str] = &[
+pub const Const: &[&str] = &[
 	"vscode-api-tests",
-
 	"vscode-test-resolver",
-
 	"vscode-colorize-tests",
-
 	"vscode-colorize-perf-tests",
 ];

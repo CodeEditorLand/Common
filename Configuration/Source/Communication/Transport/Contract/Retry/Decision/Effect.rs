@@ -3,7 +3,6 @@
 /// What an operation does to the resource it names.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum DecisionEffectEnum {
-
 	/// A read: repeating it is safe.
 	ReadOnly,
 

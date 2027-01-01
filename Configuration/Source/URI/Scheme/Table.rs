@@ -25,1203 +25,1114 @@
 //! - Runtime file-system/text-content provider handles remain Mountain state;
 //!   the `Custom` row names their owner only.
 
-const AllOrigins:&[&str] = &["extHost", "wind", "mountain", "test", "native"];
+const AllOrigins: &[&str] = &["extHost", "wind", "mountain", "test", "native"];
 
-const InternalOrigins:&[&str] = &["wind", "mountain", "test", "native"];
+const InternalOrigins: &[&str] = &["wind", "mountain", "test", "native"];
 
-const RendererOrigins:&[&str] = &["wind", "mountain", "test"];
+const RendererOrigins: &[&str] = &["wind", "mountain", "test"];
 
-const NativeOrigins:&[&str] = &["native", "mountain"];
+const NativeOrigins: &[&str] = &["native", "mountain"];
 
-const FileCapabilities:&[Capability] = &[
+const FileCapabilities: &[Capability] = &[
 	Capability::Read,
-
 	Capability::Write,
-
 	Capability::Hierarchical,
-
 	Capability::Document,
 ];
 
-const DocumentCapabilities:&[Capability] =
+const DocumentCapabilities: &[Capability] =
 	&[Capability::Read, Capability::Write, Capability::Document];
 
-const HierarchicalCapabilities:&[Capability] =
+const HierarchicalCapabilities: &[Capability] =
 	&[Capability::Read, Capability::Write, Capability::Hierarchical];
 
-const ChannelCapabilities:&[Capability] = &[Capability::Channel];
+const ChannelCapabilities: &[Capability] = &[Capability::Channel];
 
-const WebviewHostCapabilities:&[Capability] =
+const WebviewHostCapabilities: &[Capability] =
 	&[Capability::WebviewHost, Capability::Read];
 
-const WebviewResourceCapabilities:&[Capability] =
+const WebviewResourceCapabilities: &[Capability] =
 	&[Capability::WebviewResource, Capability::Read];
 
-const WebviewAssetCapabilities:&[Capability] =
+const WebviewAssetCapabilities: &[Capability] =
 	&[Capability::WebviewAsset, Capability::Read];
 
-const WebviewInternalCapabilities:&[Capability] =
+const WebviewInternalCapabilities: &[Capability] =
 	&[Capability::WebviewInternal];
 
-const WebviewPanelCapabilities:&[Capability] =
+const WebviewPanelCapabilities: &[Capability] =
 	&[Capability::WebviewHost, Capability::Document];
 
-const ExternalOpenCapabilities:&[Capability] = &[Capability::ExternalOpen];
+const ExternalOpenCapabilities: &[Capability] = &[Capability::ExternalOpen];
 
-const DeepLinkCapabilities:&[Capability] = &[Capability::DeepLink];
+const DeepLinkCapabilities: &[Capability] = &[Capability::DeepLink];
 
-const GitCapabilities:&[Capability] =
+const GitCapabilities: &[Capability] =
 	&[Capability::Read, Capability::Document, Capability::ExtensionOwned];
 
-const InMemoryCapabilities:&[Capability] =
+const InMemoryCapabilities: &[Capability] =
 	&[Capability::Read, Capability::Document, Capability::ExtensionOwned];
 
-const CustomCapabilities:&[Capability] = &[
+const CustomCapabilities: &[Capability] = &[
 	Capability::Read,
-
 	Capability::Write,
-
 	Capability::Document,
-
 	Capability::ExtensionOwned,
 ];
 
-const DocumentOnlyCapabilities:&[Capability] = &[Capability::Document];
+const DocumentOnlyCapabilities: &[Capability] = &[Capability::Document];
 
 /// The one authored URI-scheme table.
-pub const Rows:&[Row] = &[
+pub const Rows: &[Row] = &[
 	Row {
+		Scheme: "file",
 
-		Scheme:"file",
+		Symbol: "File",
 
-		Symbol:"File",
+		Family: Family::File,
 
-		Family:Family::File,
+		Match: Match::Exact,
 
-		Match:Match::Exact,
+		Authority: Authority::Optional,
 
-		Authority:Authority::Optional,
+		Path: PathRule::Absolute,
 
-		Path:PathRule::Absolute,
+		Owner: "Mountain/FileSystem",
 
-		Owner:"Mountain/FileSystem",
+		Capabilities: FileCapabilities,
 
-		Capabilities:FileCapabilities,
+		Origins: AllOrigins,
 
-		Origins:AllOrigins,
+		Navigation: Navigation::CustomRegistered,
 
-		Navigation:Navigation::CustomRegistered,
+		Reserved: true,
 
-		Reserved:true,
-
-		Docs:"Local disk file; optional UNC authority and an absolute drive or root path.",
+		Docs: "Local disk file; optional UNC authority and an absolute drive or root path.",
 	},
-
 	Row {
+		Scheme: "untitled",
 
-		Scheme:"untitled",
+		Symbol: "Untitled",
 
-		Symbol:"Untitled",
+		Family: Family::Untitled,
 
-		Family:Family::Untitled,
+		Match: Match::Exact,
 
-		Match:Match::Exact,
+		Authority: Authority::Forbidden,
 
-		Authority:Authority::Forbidden,
+		Path: PathRule::Opaque,
 
-		Path:PathRule::Opaque,
+		Owner: "Mountain/DocumentProvider (Cocoon untitled model)",
 
-		Owner:"Mountain/DocumentProvider (Cocoon untitled model)",
+		Capabilities: DocumentCapabilities,
 
-		Capabilities:DocumentCapabilities,
+		Origins: AllOrigins,
 
-		Origins:AllOrigins,
+		Navigation: Navigation::CustomRegistered,
 
-		Navigation:Navigation::CustomRegistered,
+		Reserved: false,
 
-		Reserved:false,
-
-		Docs:"In-memory untitled document; no authority and an opaque document name.",
+		Docs: "In-memory untitled document; no authority and an opaque document name.",
 	},
-
 	Row {
+		Scheme: "sky",
 
-		Scheme:"sky",
+		Symbol: "Sky",
 
-		Symbol:"Sky",
+		Family: Family::Sky,
 
-		Family:Family::Sky,
+		Match: Match::Exact,
 
-		Match:Match::Exact,
+		Authority: Authority::Optional,
 
-		Authority:Authority::Optional,
+		Path: PathRule::Any,
 
-		Path:PathRule::Any,
+		Owner: "Sky/Bridge",
 
-		Owner:"Sky/Bridge",
+		Capabilities: ChannelCapabilities,
 
-		Capabilities:ChannelCapabilities,
+		Origins: InternalOrigins,
 
-		Origins:InternalOrigins,
+		Navigation: Navigation::CustomRegistered,
 
-		Navigation:Navigation::CustomRegistered,
+		Reserved: false,
 
-		Reserved:false,
-
-		Docs:"Renderer event channel; optional category authority and any channel path.",
+		Docs: "Renderer event channel; optional category authority and any channel path.",
 	},
-
 	Row {
+		Scheme: "cocoon",
 
-		Scheme:"cocoon",
+		Symbol: "Cocoon",
 
-		Symbol:"Cocoon",
+		Family: Family::Cocoon,
 
-		Family:Family::Cocoon,
+		Match: Match::Exact,
 
-		Match:Match::Exact,
+		Authority: Authority::Forbidden,
 
-		Authority:Authority::Forbidden,
+		Path: PathRule::Any,
 
-		Path:PathRule::Any,
+		Owner: "Cocoon/ReverseRPC",
 
-		Owner:"Cocoon/ReverseRPC",
+		Capabilities: ChannelCapabilities,
 
-		Capabilities:ChannelCapabilities,
+		Origins: InternalOrigins,
 
-		Origins:InternalOrigins,
+		Navigation: Navigation::CustomRegistered,
 
-		Navigation:Navigation::CustomRegistered,
+		Reserved: false,
 
-		Reserved:false,
-
-		Docs:"Extension-host RPC channel; no authority and an opaque method path.",
+		Docs: "Extension-host RPC channel; no authority and an opaque method path.",
 	},
-
 	Row {
+		Scheme: "vscode-remote",
 
-		Scheme:"vscode-remote",
+		Symbol: "VSCodeRemote",
 
-		Symbol:"VSCodeRemote",
+		Family: Family::VSCode,
 
-		Family:Family::VSCode,
+		Match: Match::Exact,
 
-		Match:Match::Exact,
+		Authority: Authority::Required,
 
-		Authority:Authority::Required,
+		Path: PathRule::Absolute,
 
-		Path:PathRule::Absolute,
+		Owner: "Mountain/Workspace (remote authority)",
 
-		Owner:"Mountain/Workspace (remote authority)",
+		Capabilities: FileCapabilities,
 
-		Capabilities:FileCapabilities,
+		Origins: AllOrigins,
 
-		Origins:AllOrigins,
+		Navigation: Navigation::CustomRegistered,
 
-		Navigation:Navigation::CustomRegistered,
+		Reserved: false,
 
-		Reserved:false,
-
-		Docs:"Remote workspace resource; the authority names the remote host and the path is absolute.",
+		Docs: "Remote workspace resource; the authority names the remote host and the path is absolute.",
 	},
-
 	Row {
+		Scheme: "vscode-userdata",
 
-		Scheme:"vscode-userdata",
+		Symbol: "VSCodeUserData",
 
-		Symbol:"VSCodeUserData",
+		Family: Family::VSCode,
 
-		Family:Family::VSCode,
+		Match: Match::Exact,
 
-		Match:Match::Exact,
+		Authority: Authority::Forbidden,
 
-		Authority:Authority::Forbidden,
+		Path: PathRule::Absolute,
 
-		Path:PathRule::Absolute,
+		Owner: "Mountain/UserData",
 
-		Owner:"Mountain/UserData",
+		Capabilities: HierarchicalCapabilities,
 
-		Capabilities:HierarchicalCapabilities,
+		Origins: RendererOrigins,
 
-		Origins:RendererOrigins,
+		Navigation: Navigation::CustomRegistered,
 
-		Navigation:Navigation::CustomRegistered,
+		Reserved: false,
 
-		Reserved:false,
-
-		Docs:"User-data settings resource; no authority and an absolute profile path.",
+		Docs: "User-data settings resource; no authority and an absolute profile path.",
 	},
-
 	Row {
+		Scheme: "vscode-settings",
 
-		Scheme:"vscode-settings",
+		Symbol: "VSCodeSettings",
 
-		Symbol:"VSCodeSettings",
+		Family: Family::VSCode,
 
-		Family:Family::VSCode,
+		Match: Match::Exact,
 
-		Match:Match::Exact,
+		Authority: Authority::Forbidden,
 
-		Authority:Authority::Forbidden,
+		Path: PathRule::Absolute,
 
-		Path:PathRule::Absolute,
+		Owner: "Mountain/Settings",
 
-		Owner:"Mountain/Settings",
+		Capabilities: DocumentCapabilities,
 
-		Capabilities:DocumentCapabilities,
+		Origins: RendererOrigins,
 
-		Origins:RendererOrigins,
+		Navigation: Navigation::CustomRegistered,
 
-		Navigation:Navigation::CustomRegistered,
+		Reserved: false,
 
-		Reserved:false,
-
-		Docs:"Settings editor resource; no authority and an absolute path.",
+		Docs: "Settings editor resource; no authority and an absolute path.",
 	},
-
 	Row {
+		Scheme: "vscode-notebook-cell",
 
-		Scheme:"vscode-notebook-cell",
+		Symbol: "VSCodeNotebookCell",
 
-		Symbol:"VSCodeNotebookCell",
+		Family: Family::VSCode,
 
-		Family:Family::VSCode,
+		Match: Match::Exact,
 
-		Match:Match::Exact,
+		Authority: Authority::Forbidden,
 
-		Authority:Authority::Forbidden,
+		Path: PathRule::Any,
 
-		Path:PathRule::Any,
+		Owner: "Mountain/NotebookProvider",
 
-		Owner:"Mountain/NotebookProvider",
+		Capabilities: DocumentOnlyCapabilities,
 
-		Capabilities:DocumentOnlyCapabilities,
+		Origins: AllOrigins,
 
-		Origins:AllOrigins,
+		Navigation: Navigation::CustomRegistered,
 
-		Navigation:Navigation::CustomRegistered,
+		Reserved: false,
 
-		Reserved:false,
-
-		Docs:"Notebook cell resource; no authority and a notebook cell path.",
+		Docs: "Notebook cell resource; no authority and a notebook cell path.",
 	},
-
 	Row {
+		Scheme: "vscode-webview",
 
-		Scheme:"vscode-webview",
+		Symbol: "VSCodeWebview",
 
-		Symbol:"VSCodeWebview",
+		Family: Family::Webview,
 
-		Family:Family::Webview,
+		Match: Match::Exact,
 
-		Match:Match::Exact,
+		Authority: Authority::Required,
 
-		Authority:Authority::Required,
+		Path: PathRule::Absolute,
 
-		Path:PathRule::Absolute,
+		Owner: "Mountain/WebviewSchemeHandler",
 
-		Owner:"Mountain/WebviewSchemeHandler",
+		Capabilities: WebviewHostCapabilities,
 
-		Capabilities:WebviewHostCapabilities,
+		Origins: RendererOrigins,
 
-		Origins:RendererOrigins,
+		Navigation: Navigation::CustomRegistered,
 
-		Navigation:Navigation::CustomRegistered,
+		Reserved: false,
 
-		Reserved:false,
-
-		Docs:"Webview host page; the authority names the webview and the path is an absolute shell asset.",
+		Docs: "Webview host page; the authority names the webview and the path is an absolute shell asset.",
 	},
-
 	Row {
+		Scheme: "vscode-webview-resource",
 
-		Scheme:"vscode-webview-resource",
+		Symbol: "VSCodeWebviewResource",
 
-		Symbol:"VSCodeWebviewResource",
+		Family: Family::Webview,
 
-		Family:Family::Webview,
+		Match: Match::Exact,
 
-		Match:Match::Exact,
+		Authority: Authority::Required,
 
-		Authority:Authority::Required,
+		Path: PathRule::Absolute,
 
-		Path:PathRule::Absolute,
+		Owner: "Mountain/WebviewSchemeHandler",
 
-		Owner:"Mountain/WebviewSchemeHandler",
+		Capabilities: WebviewResourceCapabilities,
 
-		Capabilities:WebviewResourceCapabilities,
+		Origins: RendererOrigins,
 
-		Origins:RendererOrigins,
+		Navigation: Navigation::CustomRegistered,
 
-		Navigation:Navigation::CustomRegistered,
+		Reserved: false,
 
-		Reserved:false,
-
-		Docs:"Webview resource proxy; the authority is ignored and the path maps to vscode-file.",
+		Docs: "Webview resource proxy; the authority is ignored and the path maps to vscode-file.",
 	},
-
 	Row {
+		Scheme: "vscode-resource",
 
-		Scheme:"vscode-resource",
+		Symbol: "VSCodeResource",
 
-		Symbol:"VSCodeResource",
+		Family: Family::Webview,
 
-		Family:Family::Webview,
+		Match: Match::Exact,
 
-		Match:Match::Exact,
+		Authority: Authority::Required,
 
-		Authority:Authority::Required,
+		Path: PathRule::Absolute,
 
-		Path:PathRule::Absolute,
+		Owner: "Mountain/WebviewSchemeHandler",
 
-		Owner:"Mountain/WebviewSchemeHandler",
+		Capabilities: WebviewResourceCapabilities,
 
-		Capabilities:WebviewResourceCapabilities,
+		Origins: RendererOrigins,
 
-		Origins:RendererOrigins,
+		Navigation: Navigation::CustomRegistered,
 
-		Navigation:Navigation::CustomRegistered,
+		Reserved: false,
 
-		Reserved:false,
-
-		Docs:"Legacy webview resource scheme; same handling as vscode-webview-resource.",
+		Docs: "Legacy webview resource scheme; same handling as vscode-webview-resource.",
 	},
-
 	Row {
+		Scheme: "vscode-file",
 
-		Scheme:"vscode-file",
+		Symbol: "VSCodeFile",
 
-		Symbol:"VSCodeFile",
+		Family: Family::Webview,
 
-		Family:Family::Webview,
+		Match: Match::Exact,
 
-		Match:Match::Exact,
+		Authority: Authority::Required,
 
-		Authority:Authority::Required,
+		Path: PathRule::Absolute,
 
-		Path:PathRule::Absolute,
+		Owner: "Mountain/VSCodeFileSchemeHandler",
 
-		Owner:"Mountain/VSCodeFileSchemeHandler",
+		Capabilities: WebviewAssetCapabilities,
 
-		Capabilities:WebviewAssetCapabilities,
+		Origins: RendererOrigins,
 
-		Origins:RendererOrigins,
+		Navigation: Navigation::CustomRegistered,
 
-		Navigation:Navigation::CustomRegistered,
+		Reserved: false,
 
-		Reserved:false,
-
-		Docs:"Workbench shell asset; the authority is vscode-app and the path is an absolute embedded asset.",
+		Docs: "Workbench shell asset; the authority is vscode-app and the path is an absolute embedded asset.",
 	},
-
 	Row {
+		Scheme: "vscode",
 
-		Scheme:"vscode",
+		Symbol: "VSCode",
 
-		Symbol:"VSCode",
+		Family: Family::Product,
 
-		Family:Family::Product,
+		Match: Match::Exact,
 
-		Match:Match::Exact,
+		Authority: Authority::Optional,
 
-		Authority:Authority::Optional,
+		Path: PathRule::Any,
 
-		Path:PathRule::Any,
+		Owner: "OS/DeepLink + Mountain",
 
-		Owner:"OS/DeepLink + Mountain",
+		Capabilities: DeepLinkCapabilities,
 
-		Capabilities:DeepLinkCapabilities,
+		Origins: AllOrigins,
 
-		Origins:AllOrigins,
+		Navigation: Navigation::CustomRegistered,
 
-		Navigation:Navigation::CustomRegistered,
+		Reserved: false,
 
-		Reserved:false,
-
-		Docs:"VS Code deep-link scheme; optional authority and any target path.",
+		Docs: "VS Code deep-link scheme; optional authority and any target path.",
 	},
-
 	Row {
+		Scheme: "webview-panel",
 
-		Scheme:"webview-panel",
+		Symbol: "WebviewPanel",
 
-		Symbol:"WebviewPanel",
+		Family: Family::Webview,
 
-		Family:Family::Webview,
+		Match: Match::Exact,
 
-		Match:Match::Exact,
+		Authority: Authority::Optional,
 
-		Authority:Authority::Optional,
+		Path: PathRule::Any,
 
-		Path:PathRule::Any,
+		Owner: "Mountain/WebviewProvider",
 
-		Owner:"Mountain/WebviewProvider",
+		Capabilities: WebviewPanelCapabilities,
 
-		Capabilities:WebviewPanelCapabilities,
+		Origins: AllOrigins,
 
-		Origins:AllOrigins,
+		Navigation: Navigation::CustomRegistered,
 
-		Navigation:Navigation::CustomRegistered,
+		Reserved: false,
 
-		Reserved:false,
-
-		Docs:"Webview panel resource; optional authority and any path.",
+		Docs: "Webview panel resource; optional authority and any path.",
 	},
-
 	Row {
+		Scheme: "fcd",
 
-		Scheme:"fcd",
+		Symbol: "Fcd",
 
-		Symbol:"Fcd",
+		Family: Family::Product,
 
-		Family:Family::Product,
+		Match: Match::Exact,
 
-		Match:Match::Exact,
+		Authority: Authority::Optional,
 
-		Authority:Authority::Optional,
+		Path: PathRule::Any,
 
-		Path:PathRule::Any,
+		Owner: "Mountain/LandSchemeHandler",
 
-		Owner:"Mountain/LandSchemeHandler",
+		Capabilities: DeepLinkCapabilities,
 
-		Capabilities:DeepLinkCapabilities,
+		Origins: NativeOrigins,
 
-		Origins:NativeOrigins,
+		Navigation: Navigation::CustomRegistered,
 
-		Navigation:Navigation::CustomRegistered,
+		Reserved: false,
 
-		Reserved:false,
-
-		Docs:"Land localhost service scheme registered by the Tauri window builder.",
+		Docs: "Land localhost service scheme registered by the Tauri window builder.",
 	},
-
 	Row {
+		Scheme: "land",
 
-		Scheme:"land",
+		Symbol: "Land",
 
-		Symbol:"Land",
+		Family: Family::Product,
 
-		Family:Family::Product,
+		Match: Match::Exact,
 
-		Match:Match::Exact,
+		Authority: Authority::Optional,
 
-		Authority:Authority::Optional,
+		Path: PathRule::Any,
 
-		Path:PathRule::Any,
+		Owner: "OS/DeepLink + Mountain",
 
-		Owner:"OS/DeepLink + Mountain",
+		Capabilities: DeepLinkCapabilities,
 
-		Capabilities:DeepLinkCapabilities,
+		Origins: NativeOrigins,
 
-		Origins:NativeOrigins,
+		Navigation: Navigation::CustomRegistered,
 
-		Navigation:Navigation::CustomRegistered,
+		Reserved: false,
 
-		Reserved:false,
-
-		Docs:"Land product deep-link scheme.",
+		Docs: "Land product deep-link scheme.",
 	},
-
 	Row {
+		Scheme: "fiddee",
 
-		Scheme:"fiddee",
+		Symbol: "Fiddee",
 
-		Symbol:"Fiddee",
+		Family: Family::Product,
 
-		Family:Family::Product,
+		Match: Match::Exact,
 
-		Match:Match::Exact,
+		Authority: Authority::Optional,
 
-		Authority:Authority::Optional,
+		Path: PathRule::Any,
 
-		Path:PathRule::Any,
+		Owner: "OS/DeepLink + Mountain",
 
-		Owner:"OS/DeepLink + Mountain",
+		Capabilities: DeepLinkCapabilities,
 
-		Capabilities:DeepLinkCapabilities,
+		Origins: NativeOrigins,
 
-		Origins:NativeOrigins,
+		Navigation: Navigation::CustomRegistered,
 
-		Navigation:Navigation::CustomRegistered,
+		Reserved: false,
 
-		Reserved:false,
-
-		Docs:"Fiddee product deep-link scheme.",
+		Docs: "Fiddee product deep-link scheme.",
 	},
-
 	Row {
+		Scheme: "tauri",
 
-		Scheme:"tauri",
+		Symbol: "Tauri",
 
-		Symbol:"Tauri",
+		Family: Family::Webview,
 
-		Family:Family::Webview,
+		Match: Match::Exact,
 
-		Match:Match::Exact,
+		Authority: Authority::Optional,
 
-		Authority:Authority::Optional,
+		Path: PathRule::Any,
 
-		Path:PathRule::Any,
+		Owner: "Tauri/Webview",
 
-		Owner:"Tauri/Webview",
+		Capabilities: WebviewInternalCapabilities,
 
-		Capabilities:WebviewInternalCapabilities,
+		Origins: RendererOrigins,
 
-		Origins:RendererOrigins,
+		Navigation: Navigation::Allow,
 
-		Navigation:Navigation::Allow,
+		Reserved: true,
 
-		Reserved:true,
-
-		Docs:"Tauri internal webview scheme; always allowed for webview navigation.",
+		Docs: "Tauri internal webview scheme; always allowed for webview navigation.",
 	},
-
 	Row {
+		Scheme: "asset",
 
-		Scheme:"asset",
+		Symbol: "Asset",
 
-		Symbol:"Asset",
+		Family: Family::Webview,
 
-		Family:Family::Webview,
+		Match: Match::Exact,
 
-		Match:Match::Exact,
+		Authority: Authority::Optional,
 
-		Authority:Authority::Optional,
+		Path: PathRule::Any,
 
-		Path:PathRule::Any,
+		Owner: "Tauri/Webview",
 
-		Owner:"Tauri/Webview",
+		Capabilities: WebviewInternalCapabilities,
 
-		Capabilities:WebviewInternalCapabilities,
+		Origins: RendererOrigins,
 
-		Origins:RendererOrigins,
+		Navigation: Navigation::Allow,
 
-		Navigation:Navigation::Allow,
+		Reserved: true,
 
-		Reserved:true,
-
-		Docs:"Tauri embedded asset scheme; always allowed for webview navigation.",
+		Docs: "Tauri embedded asset scheme; always allowed for webview navigation.",
 	},
-
 	Row {
+		Scheme: "ipc",
 
-		Scheme:"ipc",
+		Symbol: "IPC",
 
-		Symbol:"IPC",
+		Family: Family::Webview,
 
-		Family:Family::Webview,
+		Match: Match::Exact,
 
-		Match:Match::Exact,
+		Authority: Authority::Optional,
 
-		Authority:Authority::Optional,
+		Path: PathRule::Any,
 
-		Path:PathRule::Any,
+		Owner: "Tauri/Webview",
 
-		Owner:"Tauri/Webview",
+		Capabilities: WebviewInternalCapabilities,
 
-		Capabilities:WebviewInternalCapabilities,
+		Origins: RendererOrigins,
 
-		Origins:RendererOrigins,
+		Navigation: Navigation::Allow,
 
-		Navigation:Navigation::Allow,
+		Reserved: true,
 
-		Reserved:true,
-
-		Docs:"Tauri IPC scheme; always allowed for webview navigation.",
+		Docs: "Tauri IPC scheme; always allowed for webview navigation.",
 	},
-
 	Row {
+		Scheme: "data",
 
-		Scheme:"data",
+		Symbol: "Data",
 
-		Symbol:"Data",
+		Family: Family::Webview,
 
-		Family:Family::Webview,
+		Match: Match::Exact,
 
-		Match:Match::Exact,
+		Authority: Authority::Optional,
 
-		Authority:Authority::Optional,
+		Path: PathRule::Any,
 
-		Path:PathRule::Any,
+		Owner: "Tauri/Webview",
 
-		Owner:"Tauri/Webview",
+		Capabilities: WebviewInternalCapabilities,
 
-		Capabilities:WebviewInternalCapabilities,
+		Origins: RendererOrigins,
 
-		Origins:RendererOrigins,
+		Navigation: Navigation::Allow,
 
-		Navigation:Navigation::Allow,
+		Reserved: true,
 
-		Reserved:true,
-
-		Docs:"Data URL scheme; always allowed for webview navigation.",
+		Docs: "Data URL scheme; always allowed for webview navigation.",
 	},
-
 	Row {
+		Scheme: "blob",
 
-		Scheme:"blob",
+		Symbol: "Blob",
 
-		Symbol:"Blob",
+		Family: Family::Webview,
 
-		Family:Family::Webview,
+		Match: Match::Exact,
 
-		Match:Match::Exact,
+		Authority: Authority::Optional,
 
-		Authority:Authority::Optional,
+		Path: PathRule::Any,
 
-		Path:PathRule::Any,
+		Owner: "Tauri/Webview",
 
-		Owner:"Tauri/Webview",
+		Capabilities: WebviewInternalCapabilities,
 
-		Capabilities:WebviewInternalCapabilities,
+		Origins: RendererOrigins,
 
-		Origins:RendererOrigins,
+		Navigation: Navigation::Allow,
 
-		Navigation:Navigation::Allow,
+		Reserved: true,
 
-		Reserved:true,
-
-		Docs:"Blob URL scheme; always allowed for webview navigation.",
+		Docs: "Blob URL scheme; always allowed for webview navigation.",
 	},
-
 	Row {
+		Scheme: "about",
 
-		Scheme:"about",
+		Symbol: "About",
 
-		Symbol:"About",
+		Family: Family::Webview,
 
-		Family:Family::Webview,
+		Match: Match::Exact,
 
-		Match:Match::Exact,
+		Authority: Authority::Optional,
 
-		Authority:Authority::Optional,
+		Path: PathRule::Any,
 
-		Path:PathRule::Any,
+		Owner: "Tauri/Webview",
 
-		Owner:"Tauri/Webview",
+		Capabilities: WebviewInternalCapabilities,
 
-		Capabilities:WebviewInternalCapabilities,
+		Origins: RendererOrigins,
 
-		Origins:RendererOrigins,
+		Navigation: Navigation::Allow,
 
-		Navigation:Navigation::Allow,
+		Reserved: true,
 
-		Reserved:true,
-
-		Docs:"About URL scheme; always allowed for webview navigation.",
+		Docs: "About URL scheme; always allowed for webview navigation.",
 	},
-
 	Row {
+		Scheme: "http",
 
-		Scheme:"http",
+		Symbol: "HTTP",
 
-		Symbol:"HTTP",
+		Family: Family::External,
 
-		Family:Family::External,
+		Match: Match::Exact,
 
-		Match:Match::Exact,
+		Authority: Authority::Required,
 
-		Authority:Authority::Required,
+		Path: PathRule::Any,
 
-		Path:PathRule::Any,
+		Owner: "OS/PlatformOpener",
 
-		Owner:"OS/PlatformOpener",
+		Capabilities: ExternalOpenCapabilities,
 
-		Capabilities:ExternalOpenCapabilities,
+		Origins: AllOrigins,
 
-		Origins:AllOrigins,
+		Navigation: Navigation::LoopbackOnly,
 
-		Navigation:Navigation::LoopbackOnly,
+		Reserved: true,
 
-		Reserved:true,
-
-		Docs:"HTTP URL opened by the OS; webview navigation only to loopback hosts.",
+		Docs: "HTTP URL opened by the OS; webview navigation only to loopback hosts.",
 	},
-
 	Row {
+		Scheme: "https",
 
-		Scheme:"https",
+		Symbol: "HTTPS",
 
-		Symbol:"HTTPS",
+		Family: Family::External,
 
-		Family:Family::External,
+		Match: Match::Exact,
 
-		Match:Match::Exact,
+		Authority: Authority::Required,
 
-		Authority:Authority::Required,
+		Path: PathRule::Any,
 
-		Path:PathRule::Any,
+		Owner: "OS/PlatformOpener",
 
-		Owner:"OS/PlatformOpener",
+		Capabilities: ExternalOpenCapabilities,
 
-		Capabilities:ExternalOpenCapabilities,
+		Origins: AllOrigins,
 
-		Origins:AllOrigins,
+		Navigation: Navigation::LoopbackOnly,
 
-		Navigation:Navigation::LoopbackOnly,
+		Reserved: true,
 
-		Reserved:true,
-
-		Docs:"HTTPS URL opened by the OS; webview navigation only to loopback hosts.",
+		Docs: "HTTPS URL opened by the OS; webview navigation only to loopback hosts.",
 	},
-
 	Row {
+		Scheme: "mailto",
 
-		Scheme:"mailto",
+		Symbol: "Mailto",
 
-		Symbol:"Mailto",
+		Family: Family::External,
 
-		Family:Family::External,
+		Match: Match::Exact,
 
-		Match:Match::Exact,
+		Authority: Authority::Forbidden,
 
-		Authority:Authority::Forbidden,
+		Path: PathRule::Any,
 
-		Path:PathRule::Any,
+		Owner: "OS/PlatformOpener",
 
-		Owner:"OS/PlatformOpener",
+		Capabilities: ExternalOpenCapabilities,
 
-		Capabilities:ExternalOpenCapabilities,
+		Origins: AllOrigins,
 
-		Origins:AllOrigins,
+		Navigation: Navigation::CustomRegistered,
 
-		Navigation:Navigation::CustomRegistered,
+		Reserved: false,
 
-		Reserved:false,
-
-		Docs:"Mailto URL opened by the OS.",
+		Docs: "Mailto URL opened by the OS.",
 	},
-
 	Row {
+		Scheme: "ftp",
 
-		Scheme:"ftp",
+		Symbol: "FTP",
 
-		Symbol:"FTP",
+		Family: Family::External,
 
-		Family:Family::External,
+		Match: Match::Exact,
 
-		Match:Match::Exact,
+		Authority: Authority::Required,
 
-		Authority:Authority::Required,
+		Path: PathRule::Any,
 
-		Path:PathRule::Any,
+		Owner: "OS/PlatformOpener",
 
-		Owner:"OS/PlatformOpener",
+		Capabilities: ExternalOpenCapabilities,
 
-		Capabilities:ExternalOpenCapabilities,
+		Origins: AllOrigins,
 
-		Origins:AllOrigins,
+		Navigation: Navigation::CustomRegistered,
 
-		Navigation:Navigation::CustomRegistered,
+		Reserved: false,
 
-		Reserved:false,
-
-		Docs:"FTP URL opened by the OS.",
+		Docs: "FTP URL opened by the OS.",
 	},
-
 	Row {
+		Scheme: "ftps",
 
-		Scheme:"ftps",
+		Symbol: "FTPS",
 
-		Symbol:"FTPS",
+		Family: Family::External,
 
-		Family:Family::External,
+		Match: Match::Exact,
 
-		Match:Match::Exact,
+		Authority: Authority::Required,
 
-		Authority:Authority::Required,
+		Path: PathRule::Any,
 
-		Path:PathRule::Any,
+		Owner: "OS/PlatformOpener",
 
-		Owner:"OS/PlatformOpener",
+		Capabilities: ExternalOpenCapabilities,
 
-		Capabilities:ExternalOpenCapabilities,
+		Origins: AllOrigins,
 
-		Origins:AllOrigins,
+		Navigation: Navigation::CustomRegistered,
 
-		Navigation:Navigation::CustomRegistered,
+		Reserved: false,
 
-		Reserved:false,
-
-		Docs:"FTPS URL opened by the OS.",
+		Docs: "FTPS URL opened by the OS.",
 	},
-
 	Row {
+		Scheme: "tel",
 
-		Scheme:"tel",
+		Symbol: "Tel",
 
-		Symbol:"Tel",
+		Family: Family::External,
 
-		Family:Family::External,
+		Match: Match::Exact,
 
-		Match:Match::Exact,
+		Authority: Authority::Forbidden,
 
-		Authority:Authority::Forbidden,
+		Path: PathRule::Any,
 
-		Path:PathRule::Any,
+		Owner: "OS/PlatformOpener",
 
-		Owner:"OS/PlatformOpener",
+		Capabilities: ExternalOpenCapabilities,
 
-		Capabilities:ExternalOpenCapabilities,
+		Origins: AllOrigins,
 
-		Origins:AllOrigins,
+		Navigation: Navigation::CustomRegistered,
 
-		Navigation:Navigation::CustomRegistered,
+		Reserved: false,
 
-		Reserved:false,
-
-		Docs:"Telephone URL opened by the OS.",
+		Docs: "Telephone URL opened by the OS.",
 	},
-
 	Row {
+		Scheme: "callto",
 
-		Scheme:"callto",
+		Symbol: "Callto",
 
-		Symbol:"Callto",
+		Family: Family::External,
 
-		Family:Family::External,
+		Match: Match::Exact,
 
-		Match:Match::Exact,
+		Authority: Authority::Forbidden,
 
-		Authority:Authority::Forbidden,
+		Path: PathRule::Any,
 
-		Path:PathRule::Any,
+		Owner: "OS/PlatformOpener",
 
-		Owner:"OS/PlatformOpener",
+		Capabilities: ExternalOpenCapabilities,
 
-		Capabilities:ExternalOpenCapabilities,
+		Origins: AllOrigins,
 
-		Origins:AllOrigins,
+		Navigation: Navigation::CustomRegistered,
 
-		Navigation:Navigation::CustomRegistered,
+		Reserved: false,
 
-		Reserved:false,
-
-		Docs:"Callto URL opened by the OS.",
+		Docs: "Callto URL opened by the OS.",
 	},
-
 	Row {
+		Scheme: "sms",
 
-		Scheme:"sms",
+		Symbol: "Sms",
 
-		Symbol:"Sms",
+		Family: Family::External,
 
-		Family:Family::External,
+		Match: Match::Exact,
 
-		Match:Match::Exact,
+		Authority: Authority::Forbidden,
 
-		Authority:Authority::Forbidden,
+		Path: PathRule::Any,
 
-		Path:PathRule::Any,
+		Owner: "OS/PlatformOpener",
 
-		Owner:"OS/PlatformOpener",
+		Capabilities: ExternalOpenCapabilities,
 
-		Capabilities:ExternalOpenCapabilities,
+		Origins: AllOrigins,
 
-		Origins:AllOrigins,
+		Navigation: Navigation::CustomRegistered,
 
-		Navigation:Navigation::CustomRegistered,
+		Reserved: false,
 
-		Reserved:false,
-
-		Docs:"SMS URL opened by the OS.",
+		Docs: "SMS URL opened by the OS.",
 	},
-
 	Row {
+		Scheme: "ssh",
 
-		Scheme:"ssh",
+		Symbol: "SSH",
 
-		Symbol:"SSH",
+		Family: Family::External,
 
-		Family:Family::External,
+		Match: Match::Exact,
 
-		Match:Match::Exact,
+		Authority: Authority::Optional,
 
-		Authority:Authority::Optional,
+		Path: PathRule::Any,
 
-		Path:PathRule::Any,
+		Owner: "OS/PlatformOpener",
 
-		Owner:"OS/PlatformOpener",
+		Capabilities: ExternalOpenCapabilities,
 
-		Capabilities:ExternalOpenCapabilities,
+		Origins: AllOrigins,
 
-		Origins:AllOrigins,
+		Navigation: Navigation::CustomRegistered,
 
-		Navigation:Navigation::CustomRegistered,
+		Reserved: false,
 
-		Reserved:false,
-
-		Docs:"SSH URL opened by the OS.",
+		Docs: "SSH URL opened by the OS.",
 	},
-
 	Row {
+		Scheme: "slack",
 
-		Scheme:"slack",
+		Symbol: "Slack",
 
-		Symbol:"Slack",
+		Family: Family::External,
 
-		Family:Family::External,
+		Match: Match::Exact,
 
-		Match:Match::Exact,
+		Authority: Authority::Optional,
 
-		Authority:Authority::Optional,
+		Path: PathRule::Any,
 
-		Path:PathRule::Any,
+		Owner: "OS/PlatformOpener",
 
-		Owner:"OS/PlatformOpener",
+		Capabilities: ExternalOpenCapabilities,
 
-		Capabilities:ExternalOpenCapabilities,
+		Origins: AllOrigins,
 
-		Origins:AllOrigins,
+		Navigation: Navigation::CustomRegistered,
 
-		Navigation:Navigation::CustomRegistered,
+		Reserved: false,
 
-		Reserved:false,
-
-		Docs:"Slack URL opened by the OS.",
+		Docs: "Slack URL opened by the OS.",
 	},
-
 	Row {
+		Scheme: "teams",
 
-		Scheme:"teams",
+		Symbol: "Teams",
 
-		Symbol:"Teams",
+		Family: Family::External,
 
-		Family:Family::External,
+		Match: Match::Exact,
 
-		Match:Match::Exact,
+		Authority: Authority::Optional,
 
-		Authority:Authority::Optional,
+		Path: PathRule::Any,
 
-		Path:PathRule::Any,
+		Owner: "OS/PlatformOpener",
 
-		Owner:"OS/PlatformOpener",
+		Capabilities: ExternalOpenCapabilities,
 
-		Capabilities:ExternalOpenCapabilities,
+		Origins: AllOrigins,
 
-		Origins:AllOrigins,
+		Navigation: Navigation::CustomRegistered,
 
-		Navigation:Navigation::CustomRegistered,
+		Reserved: false,
 
-		Reserved:false,
-
-		Docs:"Teams URL opened by the OS.",
+		Docs: "Teams URL opened by the OS.",
 	},
-
 	Row {
+		Scheme: "zoommtg",
 
-		Scheme:"zoommtg",
+		Symbol: "Zoommtg",
 
-		Symbol:"Zoommtg",
+		Family: Family::External,
 
-		Family:Family::External,
+		Match: Match::Exact,
 
-		Match:Match::Exact,
+		Authority: Authority::Optional,
 
-		Authority:Authority::Optional,
+		Path: PathRule::Any,
 
-		Path:PathRule::Any,
+		Owner: "OS/PlatformOpener",
 
-		Owner:"OS/PlatformOpener",
+		Capabilities: ExternalOpenCapabilities,
 
-		Capabilities:ExternalOpenCapabilities,
+		Origins: AllOrigins,
 
-		Origins:AllOrigins,
+		Navigation: Navigation::CustomRegistered,
 
-		Navigation:Navigation::CustomRegistered,
+		Reserved: false,
 
-		Reserved:false,
-
-		Docs:"Zoom meeting URL opened by the OS.",
+		Docs: "Zoom meeting URL opened by the OS.",
 	},
-
 	Row {
+		Scheme: "x-github-client",
 
-		Scheme:"x-github-client",
+		Symbol: "XGitHubClient",
 
-		Symbol:"XGitHubClient",
+		Family: Family::External,
 
-		Family:Family::External,
+		Match: Match::Exact,
 
-		Match:Match::Exact,
+		Authority: Authority::Optional,
 
-		Authority:Authority::Optional,
+		Path: PathRule::Any,
 
-		Path:PathRule::Any,
+		Owner: "OS/PlatformOpener",
 
-		Owner:"OS/PlatformOpener",
+		Capabilities: ExternalOpenCapabilities,
 
-		Capabilities:ExternalOpenCapabilities,
+		Origins: AllOrigins,
 
-		Origins:AllOrigins,
+		Navigation: Navigation::CustomRegistered,
 
-		Navigation:Navigation::CustomRegistered,
+		Reserved: false,
 
-		Reserved:false,
-
-		Docs:"GitHub Desktop client URL opened by the OS.",
+		Docs: "GitHub Desktop client URL opened by the OS.",
 	},
-
 	Row {
+		Scheme: "github-windows",
 
-		Scheme:"github-windows",
+		Symbol: "GitHubWindows",
 
-		Symbol:"GitHubWindows",
+		Family: Family::External,
 
-		Family:Family::External,
+		Match: Match::Exact,
 
-		Match:Match::Exact,
+		Authority: Authority::Optional,
 
-		Authority:Authority::Optional,
+		Path: PathRule::Any,
 
-		Path:PathRule::Any,
+		Owner: "OS/PlatformOpener",
 
-		Owner:"OS/PlatformOpener",
+		Capabilities: ExternalOpenCapabilities,
 
-		Capabilities:ExternalOpenCapabilities,
+		Origins: AllOrigins,
 
-		Origins:AllOrigins,
+		Navigation: Navigation::CustomRegistered,
 
-		Navigation:Navigation::CustomRegistered,
+		Reserved: false,
 
-		Reserved:false,
-
-		Docs:"GitHub Windows client URL opened by the OS.",
+		Docs: "GitHub Windows client URL opened by the OS.",
 	},
-
 	Row {
+		Scheme: "vsls",
 
-		Scheme:"vsls",
+		Symbol: "Vsls",
 
-		Symbol:"Vsls",
+		Family: Family::External,
 
-		Family:Family::External,
+		Match: Match::Exact,
 
-		Match:Match::Exact,
+		Authority: Authority::Optional,
 
-		Authority:Authority::Optional,
+		Path: PathRule::Any,
 
-		Path:PathRule::Any,
+		Owner: "OS/PlatformOpener",
 
-		Owner:"OS/PlatformOpener",
+		Capabilities: ExternalOpenCapabilities,
 
-		Capabilities:ExternalOpenCapabilities,
+		Origins: AllOrigins,
 
-		Origins:AllOrigins,
+		Navigation: Navigation::CustomRegistered,
 
-		Navigation:Navigation::CustomRegistered,
+		Reserved: false,
 
-		Reserved:false,
-
-		Docs:"VS Live Share URL opened by the OS.",
+		Docs: "VS Live Share URL opened by the OS.",
 	},
-
 	Row {
+		Scheme: "git",
 
-		Scheme:"git",
+		Symbol: "Git",
 
-		Symbol:"Git",
+		Family: Family::Custom,
 
-		Family:Family::Custom,
+		Match: Match::Exact,
 
-		Match:Match::Exact,
+		Authority: Authority::Forbidden,
 
-		Authority:Authority::Forbidden,
+		Path: PathRule::Any,
 
-		Path:PathRule::Any,
+		Owner: "Git extension/Cocoon FileSystemProvider",
 
-		Owner:"Git extension/Cocoon FileSystemProvider",
+		Capabilities: GitCapabilities,
 
-		Capabilities:GitCapabilities,
+		Origins: AllOrigins,
 
-		Origins:AllOrigins,
+		Navigation: Navigation::CustomRegistered,
 
-		Navigation:Navigation::CustomRegistered,
+		Reserved: false,
 
-		Reserved:false,
-
-		Docs:"Git extension resource; no authority and any revision path.",
+		Docs: "Git extension resource; no authority and any revision path.",
 	},
-
 	Row {
+		Scheme: "inmemory",
 
-		Scheme:"inmemory",
+		Symbol: "InMemory",
 
-		Symbol:"InMemory",
+		Family: Family::Custom,
 
-		Family:Family::Custom,
+		Match: Match::Exact,
 
-		Match:Match::Exact,
+		Authority: Authority::Optional,
 
-		Authority:Authority::Optional,
+		Path: PathRule::Any,
 
-		Path:PathRule::Any,
+		Owner: "Cocoon/ExtensionHost",
 
-		Owner:"Cocoon/ExtensionHost",
+		Capabilities: InMemoryCapabilities,
 
-		Capabilities:InMemoryCapabilities,
+		Origins: AllOrigins,
 
-		Origins:AllOrigins,
+		Navigation: Navigation::CustomRegistered,
 
-		Navigation:Navigation::CustomRegistered,
+		Reserved: false,
 
-		Reserved:false,
-
-		Docs:"In-memory extension-host resource; optional authority and any path.",
+		Docs: "In-memory extension-host resource; optional authority and any path.",
 	},
-
 	Row {
+		Scheme: "vscode-*",
 
-		Scheme:"vscode-*",
+		Symbol: "VSCodeFamily",
 
-		Symbol:"VSCodeFamily",
+		Family: Family::VSCode,
 
-		Family:Family::VSCode,
+		Match: Match::Prefix,
 
-		Match:Match::Prefix,
+		Authority: Authority::Optional,
 
-		Authority:Authority::Optional,
+		Path: PathRule::Any,
 
-		Path:PathRule::Any,
+		Owner: "Mountain/VS Code workbench",
 
-		Owner:"Mountain/VS Code workbench",
+		Capabilities: DocumentOnlyCapabilities,
 
-		Capabilities:DocumentOnlyCapabilities,
+		Origins: AllOrigins,
 
-		Origins:AllOrigins,
+		Navigation: Navigation::CustomRegistered,
 
-		Navigation:Navigation::CustomRegistered,
+		Reserved: false,
 
-		Reserved:false,
-
-		Docs:"Any other vscode-* workbench resource; optional authority and any path.",
+		Docs: "Any other vscode-* workbench resource; optional authority and any path.",
 	},
-
 	Row {
+		Scheme: "*",
 
-		Scheme:"*",
+		Symbol: "Custom",
 
-		Symbol:"Custom",
+		Family: Family::Custom,
 
-		Family:Family::Custom,
+		Match: Match::Fallback,
 
-		Match:Match::Fallback,
+		Authority: Authority::Optional,
 
-		Authority:Authority::Optional,
+		Path: PathRule::Any,
 
-		Path:PathRule::Any,
+		Owner: "Extension/FileSystemProvider (Cocoon/Mountain registry)",
 
-		Owner:"Extension/FileSystemProvider (Cocoon/Mountain registry)",
+		Capabilities: CustomCapabilities,
 
-		Capabilities:CustomCapabilities,
+		Origins: AllOrigins,
 
-		Origins:AllOrigins,
+		Navigation: Navigation::CustomRegistered,
 
-		Navigation:Navigation::CustomRegistered,
+		Reserved: false,
 
-		Reserved:false,
-
-		Docs:"Any other syntactically valid scheme is served by the extension provider registry or the OS opener.",
+		Docs: "Any other syntactically valid scheme is served by the extension provider registry or the OS opener.",
 	},
 ];
 

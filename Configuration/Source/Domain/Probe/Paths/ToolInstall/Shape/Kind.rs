@@ -3,7 +3,6 @@
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 /// How a row's `Path` is anchored.
 pub enum ShapeKindEnum {
-
 	/// `Path` is an absolute directory.
 	Absolute,
 
@@ -15,11 +14,11 @@ pub enum ShapeKindEnum {
 	/// root itself).
 	EnvDir {
 		/// Environment variable naming the root.
-		Env:&'static str,
+		Env: &'static str,
 
 		/// Home-relative fallback when `Env` is unset, or `None` for no
 		/// fallback.
-		HomeFallback:Option<&'static str>,
+		HomeFallback: Option<&'static str>,
 	},
 
 	/// `Path` is relative to Tauri's resource directory.

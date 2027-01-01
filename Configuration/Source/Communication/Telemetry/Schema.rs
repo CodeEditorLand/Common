@@ -43,16 +43,22 @@
 use std::fmt::Write;
 
 /// Schema version stamped into generated projections.
-pub const VERSION:&str = "1.0.0";
+pub const VERSION: &str = "1.0.0";
 
 /// Owner that holds the authored rows.
-pub const OWNER:&str = "Common::Telemetry::Schema";
+pub const OWNER: &str = "Common::Telemetry::Schema";
 
 // Privacy class of an event or property.
-Carrier::Define_Closed_Enum!(Privacy, Labels = ["public", "operational", "identifier", "sensitive"], Public, Operational, Identifier, Sensitive);
+Carrier::Define_Closed_Enum!(
+	Privacy,
+	Labels = ["public", "operational", "identifier", "sensitive"],
+	Public,
+	Operational,
+	Identifier,
+	Sensitive
+);
 
 impl Privacy {
-
 	/// Canonical lowercase word shared with both projections.
 	pub fn AsStr(self) -> &'static str {
 		match self {
@@ -68,10 +74,16 @@ impl Privacy {
 }
 
 // Severity class of an event.
-Carrier::Define_Closed_Enum!(Severity, Labels = ["debug", "info", "warn", "error"], Debug, Info, Warn, Error);
+Carrier::Define_Closed_Enum!(
+	Severity,
+	Labels = ["debug", "info", "warn", "error"],
+	Debug,
+	Info,
+	Warn,
+	Error
+);
 
 impl Severity {
-
 	/// Canonical lowercase word shared with both projections.
 	pub fn AsStr(self) -> &'static str {
 		match self {
@@ -87,10 +99,15 @@ impl Severity {
 }
 
 // Declared value type of a property.
-Carrier::Define_Closed_Enum!(PropertyType, Labels = ["string", "integer", "boolean"], String, Integer, Boolean);
+Carrier::Define_Closed_Enum!(
+	PropertyType,
+	Labels = ["string", "integer", "boolean"],
+	String,
+	Integer,
+	Boolean
+);
 
 impl PropertyType {
-
 	/// Canonical lowercase word shared with both projections.
 	pub fn AsStr(self) -> &'static str {
 		match self {
@@ -104,10 +121,15 @@ impl PropertyType {
 }
 
 // Kind of emitted telemetry record.
-Carrier::Define_Closed_Enum!(EventKind, Labels = ["span", "event", "mark"], Span, Event, Mark);
+Carrier::Define_Closed_Enum!(
+	EventKind,
+	Labels = ["span", "event", "mark"],
+	Span,
+	Event,
+	Mark
+);
 
 impl EventKind {
-
 	/// Canonical lowercase word shared with both projections.
 	pub fn AsStr(self) -> &'static str {
 		match self {
@@ -121,10 +143,21 @@ impl EventKind {
 }
 
 // Why an event or property set was refused.
-Carrier::Define_Closed_Enum!(Refusal, Labels = ["unknown-event", "unknown-property", "missing-property", "invalid-property-value"], UnknownEvent, UnknownProperty, MissingProperty, InvalidPropertyValue);
+Carrier::Define_Closed_Enum!(
+	Refusal,
+	Labels = [
+		"unknown-event",
+		"unknown-property",
+		"missing-property",
+		"invalid-property-value"
+	],
+	UnknownEvent,
+	UnknownProperty,
+	MissingProperty,
+	InvalidPropertyValue
+);
 
 impl Refusal {
-
 	/// Canonical lowercase kebab word shared with both projections.
 	pub fn AsStr(self) -> &'static str {
 		match self {
@@ -142,61 +175,58 @@ impl Refusal {
 /// One typed property of an event.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Property {
+	pub Key: &'static str,
 
-	pub Key:&'static str,
+	pub Type: PropertyType,
 
-	pub Type:PropertyType,
+	pub Required: bool,
 
-	pub Required:bool,
+	pub Privacy: Privacy,
 
-	pub Privacy:Privacy,
+	pub OTelAttribute: &'static str,
 
-	pub OTelAttribute:&'static str,
-
-	pub OneDSKey:&'static str,
+	pub OneDSKey: &'static str,
 }
 
 /// One authored telemetry event row.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Event {
+	pub ID: &'static str,
 
-	pub ID:&'static str,
+	pub Variant: &'static str,
 
-	pub Variant:&'static str,
+	pub Kind: EventKind,
 
-	pub Kind:EventKind,
+	pub Severity: Severity,
 
-	pub Severity:Severity,
+	pub Privacy: Privacy,
 
-	pub Privacy:Privacy,
+	pub OTelName: &'static str,
 
-	pub OTelName:&'static str,
+	pub OneDSName: &'static str,
 
-	pub OneDSName:&'static str,
+	pub ErrorSuffix: bool,
 
-	pub ErrorSuffix:bool,
-
-	pub Properties:&'static [Property],
+	pub Properties: &'static [Property],
 }
 
 /// Closed list of tiers accepted in `{tier}` templates.
-pub const TIERS:&[&str] =
+pub const TIERS: &[&str] =
 	&["mountain", "air", "echo", "rest", "grove", "mist", "sidecar", "common"];
 
 const fn Text(
-	Key:&'static str,
+	Key: &'static str,
 
-	Required:bool,
+	Required: bool,
 
-	Privacy:Privacy,
+	Privacy: Privacy,
 
-	OTelAttribute:&'static str,
+	OTelAttribute: &'static str,
 ) -> Property {
-
 	Property {
 		Key,
 
-		Type:PropertyType::String,
+		Type: PropertyType::String,
 
 		Required,
 
@@ -204,24 +234,23 @@ const fn Text(
 
 		OTelAttribute,
 
-		OneDSKey:Key,
+		OneDSKey: Key,
 	}
 }
 
 const fn Whole(
-	Key:&'static str,
+	Key: &'static str,
 
-	Required:bool,
+	Required: bool,
 
-	Privacy:Privacy,
+	Privacy: Privacy,
 
-	OTelAttribute:&'static str,
+	OTelAttribute: &'static str,
 ) -> Property {
-
 	Property {
 		Key,
 
-		Type:PropertyType::Integer,
+		Type: PropertyType::Integer,
 
 		Required,
 
@@ -229,24 +258,23 @@ const fn Whole(
 
 		OTelAttribute,
 
-		OneDSKey:Key,
+		OneDSKey: Key,
 	}
 }
 
 const fn Flag(
-	Key:&'static str,
+	Key: &'static str,
 
-	Required:bool,
+	Required: bool,
 
-	Privacy:Privacy,
+	Privacy: Privacy,
 
-	OTelAttribute:&'static str,
+	OTelAttribute: &'static str,
 ) -> Property {
-
 	Property {
 		Key,
 
-		Type:PropertyType::Boolean,
+		Type: PropertyType::Boolean,
 
 		Required,
 
@@ -254,71 +282,69 @@ const fn Flag(
 
 		OTelAttribute,
 
-		OneDSKey:Key,
+		OneDSKey: Key,
 	}
 }
 
 const fn Span(
-	ID:&'static str,
+	ID: &'static str,
 
-	Variant:&'static str,
+	Variant: &'static str,
 
-	Severity:Severity,
+	Severity: Severity,
 
-	Privacy:Privacy,
+	Privacy: Privacy,
 
-	Properties:&'static [Property],
+	Properties: &'static [Property],
 ) -> Event {
-
 	Event {
 		ID,
 
 		Variant,
 
-		Kind:EventKind::Span,
+		Kind: EventKind::Span,
 
 		Severity,
 
 		Privacy,
 
-		OTelName:ID,
+		OTelName: ID,
 
-		OneDSName:ID,
+		OneDSName: ID,
 
-		ErrorSuffix:false,
+		ErrorSuffix: false,
 
 		Properties,
 	}
 }
 
 const fn Point(
-	ID:&'static str,
+	ID: &'static str,
 
-	Variant:&'static str,
+	Variant: &'static str,
 
-	Severity:Severity,
+	Severity: Severity,
 
-	Privacy:Privacy,
+	Privacy: Privacy,
 
-	Properties:&'static [Property],
+	Properties: &'static [Property],
 ) -> Event {
-
 	Event {
 		ID,
 
 		Variant,
 
-		Kind:EventKind::Event,
+		Kind: EventKind::Event,
 
 		Severity,
 
 		Privacy,
 
-		OTelName:ID,
+		OTelName: ID,
 
-		OneDSName:ID,
+		OneDSName: ID,
 
-		ErrorSuffix:false,
+		ErrorSuffix: false,
 
 		Properties,
 	}
@@ -326,12 +352,11 @@ const fn Point(
 
 /// Detail property table for the one browser mark that carries
 /// `detail.available`.
-pub const MARK_PROBE_PROPERTIES:&[Property] =
+pub const MARK_PROBE_PROPERTIES: &[Property] =
 	&[Flag("available", false, Privacy::Operational, "available")];
 
 /// Optional detail property table for a browser mark id.
-pub fn MarkProperties(ID:&str) -> &'static [Property] {
-
+pub fn MarkProperties(ID: &str) -> &'static [Property] {
 	if ID == "land:browserproxy:proxy:probe" {
 		MARK_PROBE_PROPERTIES
 	} else {
@@ -340,815 +365,512 @@ pub fn MarkProperties(ID:&str) -> &'static [Property] {
 }
 
 /// The closed table of first-party telemetry events.
-pub const EVENTS:&[Event] = &[
+pub const EVENTS: &[Event] = &[
 	// Common::Telemetry capture shapes (tier templated).
 	Span(
 		"land:{tier}:session:start",
-
 		"SessionStart",
-
 		Severity::Info,
-
 		Privacy::Operational,
-
 		&[
 			Whole("pid", true, Privacy::Identifier, "pid"),
-
 			Text("os", true, Privacy::Operational, "os"),
-
 			Text("arch", true, Privacy::Operational, "arch"),
 		],
 	),
-
 	Point(
 		"land:{tier}:error",
-
 		"Error",
-
 		Severity::Error,
-
 		Privacy::Operational,
-
 		&[
 			Text("error_tag", true, Privacy::Operational, "error_tag"),
-
 			Text("error_message", true, Privacy::Sensitive, "error_message"),
 		],
 	),
-
 	// Sidecar bind and scheduler events.
 	Point(
 		"land:mist:server:start",
-
 		"MistServerStart",
-
 		Severity::Info,
-
 		Privacy::Operational,
-
 		&[
 			Text("address", true, Privacy::Identifier, "address"),
-
 			Whole("port", true, Privacy::Operational, "port"),
 		],
 	),
-
 	Point(
 		"land:echo:scheduler:start",
-
 		"EchoSchedulerStart",
-
 		Severity::Info,
-
 		Privacy::Operational,
-
 		&[Whole("worker_count", true, Privacy::Operational, "worker_count")],
 	),
-
 	// Mountain IPC: one span per non-high-frequency invocation.
 	Event {
+		ID: "land:mountain:ipc:{command}",
 
-		ID:"land:mountain:ipc:{command}",
+		Variant: "MountainIPC",
 
-		Variant:"MountainIPC",
+		Kind: EventKind::Span,
 
-		Kind:EventKind::Span,
+		Severity: Severity::Info,
 
-		Severity:Severity::Info,
+		Privacy: Privacy::Operational,
 
-		Privacy:Privacy::Operational,
+		OTelName: "land:mountain:ipc:{command}",
 
-		OTelName:"land:mountain:ipc:{command}",
+		OneDSName: "land:mountain:ipc:{command}",
 
-		OneDSName:"land:mountain:ipc:{command}",
+		ErrorSuffix: true,
 
-		ErrorSuffix:true,
-
-		Properties:&[Text(
+		Properties: &[Text(
 			"ipc.command",
-
 			true,
-
 			Privacy::Operational,
-
 			"ipc.command",
 		)],
 	},
-
 	// Mountain lifecycle.
 	Point(
 		"lifecycle:state:build:error",
-
 		"LifecycleStateBuildError",
-
 		Severity::Error,
-
 		Privacy::Operational,
-
 		&[
 			Text(
 				"lifecycle.phase",
-
 				true,
-
 				Privacy::Operational,
-
 				"lifecycle.phase",
 			),
-
 			Text("error", true, Privacy::Sensitive, "error"),
 		],
 	),
-
 	Point(
 		"lifecycle:state:initialized",
-
 		"LifecycleStateInitialized",
-
 		Severity::Info,
-
 		Privacy::Operational,
-
 		&[Text(
 			"lifecycle.phase",
-
 			true,
-
 			Privacy::Operational,
-
 			"lifecycle.phase",
 		)],
 	),
-
 	Span(
 		"lifecycle:state:build",
-
 		"LifecycleStateBuild",
-
 		Severity::Info,
-
 		Privacy::Operational,
-
 		&[
 			Text(
 				"lifecycle.phase",
-
 				true,
-
 				Privacy::Operational,
-
 				"lifecycle.phase",
 			),
-
 			Text("validation", true, Privacy::Operational, "validation"),
 		],
 	),
-
 	// Wire id is frozen (`config` slug); the generated variant carries the
 	// canonical full-word name.
 	Span(
 		"lifecycle:config:initialize",
-
 		"LifecycleConfigurationInitialize",
-
 		Severity::Info,
-
 		Privacy::Operational,
-
 		&[],
 	),
-
 	Span(
 		"lifecycle:extensions:scan",
-
 		"LifecycleExtensionsScan",
-
 		Severity::Info,
-
 		Privacy::Operational,
-
 		&[],
 	),
-
 	Span(
 		"lifecycle:vine:start",
-
 		"LifecycleVineStart",
-
 		Severity::Info,
-
 		Privacy::Operational,
-
 		&[],
 	),
-
 	Span(
 		"lifecycle:air:start",
-
 		"LifecycleAirStart",
-
 		Severity::Info,
-
 		Privacy::Operational,
-
 		&[],
 	),
-
 	Span(
 		"lifecycle:cocoon:start",
-
 		"LifecycleCocoonStart",
-
 		Severity::Info,
-
 		Privacy::Operational,
-
 		&[],
 	),
-
 	Span(
 		"lifecycle:grove:start",
-
 		"LifecycleGroveStart",
-
 		Severity::Info,
-
 		Privacy::Operational,
-
 		&[],
 	),
-
 	Span(
 		"lifecycle:postsetup:complete",
-
 		"LifecyclePostSetupComplete",
-
 		Severity::Info,
-
 		Privacy::Operational,
-
 		&[],
 	),
-
 	Point(
 		"mountain:lifecycle:phase",
-
 		"MountainLifecyclePhase",
-
 		Severity::Info,
-
 		Privacy::Operational,
-
 		&[
 			Text(
 				"lifecycle.phase",
-
 				true,
-
 				Privacy::Operational,
-
 				"lifecycle.phase",
 			),
-
 			Text(
 				"lifecycle.transition",
-
 				true,
-
 				Privacy::Operational,
-
 				"lifecycle.transition",
 			),
 		],
 	),
-
 	// Mountain webview spans.
 	Span(
 		"webview.setHtml",
-
 		"WebviewSetHTML",
-
 		Severity::Info,
-
 		Privacy::Operational,
-
 		&[
 			Text("handle", true, Privacy::Identifier, "handle"),
-
 			Text("outcome", true, Privacy::Operational, "outcome"),
 		],
 	),
-
 	Span(
 		"webview.setOptions",
-
 		"WebviewSetOptions",
-
 		Severity::Info,
-
 		Privacy::Operational,
-
 		&[
 			Text("handle", true, Privacy::Identifier, "handle"),
-
 			Text("outcome", true, Privacy::Operational, "outcome"),
 		],
 	),
-
 	Span(
 		"webview.create",
-
 		"WebviewCreate",
-
 		Severity::Info,
-
 		Privacy::Operational,
-
 		&[
 			Text("viewType", true, Privacy::Operational, "viewType"),
-
 			Text("outcome", true, Privacy::Operational, "outcome"),
 		],
 	),
-
 	Span(
 		"webview.dispose",
-
 		"WebviewDispose",
-
 		Severity::Info,
-
 		Privacy::Operational,
-
 		&[
 			Text("handle", true, Privacy::Identifier, "handle"),
-
 			Text("outcome", true, Privacy::Operational, "outcome"),
 		],
 	),
-
 	Span(
 		"webview.reveal",
-
 		"WebviewReveal",
-
 		Severity::Info,
-
 		Privacy::Operational,
-
 		&[
 			Text("handle", true, Privacy::Identifier, "handle"),
-
 			Text("outcome", true, Privacy::Operational, "outcome"),
 		],
 	),
-
 	Span(
 		"webview.postMessage",
-
 		"WebviewPostMessage",
-
 		Severity::Info,
-
 		Privacy::Operational,
-
 		&[
 			Text("handle", true, Privacy::Identifier, "handle"),
-
 			Text("outcome", true, Privacy::Operational, "outcome"),
 		],
 	),
-
 	// Mountain diagnostics events.
 	Point(
 		"mountain:diagnostics:set",
-
 		"MountainDiagnosticsSet",
-
 		Severity::Info,
-
 		Privacy::Operational,
-
 		&[
 			Text(
 				"diagnostics.owner",
-
 				true,
-
 				Privacy::Identifier,
-
 				"diagnostics.owner",
 			),
-
 			Whole(
 				"diagnostics.entries",
-
 				true,
-
 				Privacy::Operational,
-
 				"diagnostics.entries",
 			),
-
 			Whole(
 				"diagnostics.changed_uris",
-
 				true,
-
 				Privacy::Operational,
-
 				"diagnostics.changed_uris",
 			),
 		],
 	),
-
 	Point(
 		"mountain:diagnostics:cleared",
-
 		"MountainDiagnosticsCleared",
-
 		Severity::Info,
-
 		Privacy::Operational,
-
 		&[
 			Text(
 				"diagnostics.owner",
-
 				true,
-
 				Privacy::Identifier,
-
 				"diagnostics.owner",
 			),
-
 			Whole(
 				"diagnostics.cleared_uris",
-
 				true,
-
 				Privacy::Operational,
-
 				"diagnostics.cleared_uris",
 			),
 		],
 	),
-
 	Point(
 		"mountain:diagnostics:history",
-
 		"MountainDiagnosticsHistory",
-
 		Severity::Info,
-
 		Privacy::Operational,
-
 		&[Whole(
 			"diagnostics.history_entries",
-
 			true,
-
 			Privacy::Operational,
-
 			"diagnostics.history_entries",
 		)],
 	),
-
 	Point(
 		"mountain:diagnostics:suppressed",
-
 		"MountainDiagnosticsSuppressed",
-
 		Severity::Info,
-
 		Privacy::Operational,
-
 		&[Whole(
 			"diagnostics.suppressed_markers",
-
 			true,
-
 			Privacy::Operational,
-
 			"diagnostics.suppressed_markers",
 		)],
 	),
-
 	Point(
 		"mountain:diagnostics:export",
-
 		"MountainDiagnosticsExport",
-
 		Severity::Info,
-
 		Privacy::Operational,
-
 		&[
 			Text(
 				"diagnostics.export_format",
-
 				true,
-
 				Privacy::Operational,
-
 				"diagnostics.export_format",
 			),
-
 			Whole(
 				"diagnostics.export_resources",
-
 				true,
-
 				Privacy::Operational,
-
 				"diagnostics.export_resources",
 			),
 		],
 	),
-
 	// Sidecar transport spans.
 	Span(
 		"ipc.sidecar.notify",
-
 		"IPCSideCarNotify",
-
 		Severity::Info,
-
 		Privacy::Operational,
-
 		&[
 			Text("sidecar", true, Privacy::Operational, "sidecar"),
-
 			Text("method", true, Privacy::Operational, "method"),
-
 			Text("outcome", true, Privacy::Operational, "outcome"),
 		],
 	),
-
 	Span(
 		"ipc.sidecar.notify.batch",
-
 		"IPCSideCarNotifyBatch",
-
 		Severity::Info,
-
 		Privacy::Operational,
-
 		&[
 			Text("sidecar", true, Privacy::Operational, "sidecar"),
-
 			Text("outcome", true, Privacy::Operational, "outcome"),
 		],
 	),
-
 	Span(
 		"ipc.sidecar.request",
-
 		"IPCSideCarRequest",
-
 		Severity::Info,
-
 		Privacy::Operational,
-
 		&[
 			Text("sidecar", true, Privacy::Operational, "sidecar"),
-
 			Text("method", true, Privacy::Operational, "method"),
-
 			Text("outcome", true, Privacy::Operational, "outcome"),
 		],
 	),
-
 	// Extension management spans.
 	Span(
 		"extensions:uninstall:noop-missing-id",
-
 		"ExtensionsUninstallNoopMissingID",
-
 		Severity::Info,
-
 		Privacy::Operational,
-
 		&[],
 	),
-
 	Span(
 		"extensions:uninstall:ok",
-
 		"ExtensionsUninstallOK",
-
 		Severity::Info,
-
 		Privacy::Operational,
-
 		&[Text(
 			"extension.identifier",
-
 			true,
-
 			Privacy::Identifier,
-
 			"extension.identifier",
 		)],
 	),
-
 	Span(
 		"extensions:install:noop-missing-arg",
-
 		"ExtensionsInstallNoopMissingArgument",
-
 		Severity::Info,
-
 		Privacy::Operational,
-
 		&[],
 	),
-
 	Span(
 		"extensions:install:noop-not-vsix",
-
 		"ExtensionsInstallNoopNotVSIX",
-
 		Severity::Info,
-
 		Privacy::Operational,
-
 		&[],
 	),
-
 	Span(
 		"extensions:install:ok",
-
 		"ExtensionsInstallOK",
-
 		Severity::Info,
-
 		Privacy::Operational,
-
 		&[
 			Text(
 				"extension.identifier",
-
 				true,
-
 				Privacy::Identifier,
-
 				"extension.identifier",
 			),
-
 			Text(
 				"extension.version",
-
 				true,
-
 				Privacy::Operational,
-
 				"extension.version",
 			),
 		],
 	),
-
 	// Update spans.
 	Span(
 		"update:apply",
-
 		"UpdateApply",
-
 		Severity::Info,
-
 		Privacy::Operational,
-
 		&[Text("update.stage", true, Privacy::Operational, "update.stage")],
 	),
-
 	Span(
 		"update:check",
-
 		"UpdateCheck",
-
 		Severity::Info,
-
 		Privacy::Operational,
-
 		&[Text("update.stage", true, Privacy::Operational, "update.stage")],
 	),
-
 	Span(
 		"update:download",
-
 		"UpdateDownload",
-
 		Severity::Info,
-
 		Privacy::Operational,
-
 		&[Text("update.stage", true, Privacy::Operational, "update.stage")],
 	),
-
 	// Extension host, tile, RPC and effect spans.
 	// Wire id and attribute keys are frozen (`exthost` slug); the generated
 	// variant and property constants carry the canonical full-word names.
 	Span(
 		"mountain:exthost:request",
-
 		"MountainExtensionHostRequest",
-
 		Severity::Info,
-
 		Privacy::Operational,
-
 		&[
 			Text(
 				"exthost.method",
-
 				true,
-
 				Privacy::Operational,
-
 				"exthost.method",
 			),
-
 			Text(
 				"exthost.outcome",
-
 				true,
-
 				Privacy::Operational,
-
 				"exthost.outcome",
 			),
 		],
 	),
-
 	Span(
 		"mountain:tile:dispatch",
-
 		"MountainTileDispatch",
-
 		Severity::Info,
-
 		Privacy::Operational,
-
 		&[
 			Text("tile.surface", true, Privacy::Operational, "tile.surface"),
-
 			Text("tile.outcome", true, Privacy::Operational, "tile.outcome"),
 		],
 	),
-
 	Span(
 		"mountain:rpc:handler",
-
 		"MountainRPCHandler",
-
 		Severity::Info,
-
 		Privacy::Operational,
-
 		&[
 			Text("rpc.sidecar", true, Privacy::Operational, "rpc.sidecar"),
-
 			Text("rpc.method", true, Privacy::Operational, "rpc.method"),
-
 			Text("rpc.outcome", true, Privacy::Operational, "rpc.outcome"),
 		],
 	),
-
 	Span(
 		"mountain:track:effect",
-
 		"MountainTrackEffect",
-
 		Severity::Info,
-
 		Privacy::Operational,
-
 		&[
 			Text("track.method", true, Privacy::Operational, "track.method"),
-
 			Text("track.outcome", true, Privacy::Operational, "track.outcome"),
 		],
 	),
-
 	Point(
 		"telemetry:publicLog",
-
 		"TelemetryPublicLog",
-
 		Severity::Info,
-
 		Privacy::Operational,
-
 		&[
 			Text("event.name", true, Privacy::Operational, "event.name"),
-
 			Text(
 				"telemetry.source",
-
 				true,
-
 				Privacy::Operational,
-
 				"telemetry.source",
 			),
 		],
@@ -1157,137 +879,76 @@ pub const EVENTS:&[Event] = &[
 
 /// Closed table of `land:*` browser performance marks exported by Sky's OTel
 /// bridge.
-pub const MARKS:&[&str] = &[
+pub const MARKS: &[&str] = &[
 	"land:bootstrap",
-
 	"land:bootstrap:done",
-
 	"land:bootstrap:error",
-
 	"land:bootstrap:skipped-wind-disabled",
-
 	"land:bootstrap:start",
-
 	"land:browser:workbench:error",
-
 	"land:browser:workbench:loaded",
-
 	"land:browser:workbench:start",
-
 	"land:browserproxy:preload:done",
-
 	"land:browserproxy:preload:error",
-
 	"land:browserproxy:preload:start",
-
 	"land:browserproxy:proxy:installed",
-
 	"land:browserproxy:proxy:probe",
-
 	"land:browserproxy:workbench:error",
-
 	"land:browserproxy:workbench:loaded",
-
 	"land:browserproxy:workbench:start",
-
 	"land:browsertest:preload:done",
-
 	"land:browsertest:preload:error",
-
 	"land:browsertest:preload:start",
-
 	"land:browsertest:workbench:error",
-
 	"land:browsertest:workbench:loaded",
-
 	"land:browsertest:workbench:start",
-
 	"land:bundled:browser:import",
-
 	"land:bundled:browser:imported",
-
 	"land:bundled:browser:start",
-
 	"land:bundled:electron:disabled-mode-loaded",
-
 	"land:bundled:electron:import",
-
 	"land:bundled:electron:imported",
-
 	"land:bundled:electron:skybridge:error",
-
 	"land:bundled:electron:skybridge:installed",
-
 	"land:bundled:electron:start",
-
 	"land:bundled:electron:tauri-missing",
-
 	"land:bundled:electron:tauri-resolved",
-
 	"land:bundled:sessions:import",
-
 	"land:bundled:sessions:imported",
-
 	"land:bundled:sessions:start",
-
 	"land:bundled:workbench:import",
-
 	"land:bundled:workbench:imported",
-
 	"land:bundled:workbench:start",
-
 	"land:electron:skybridge:error",
-
 	"land:electron:skybridge:installed",
-
 	"land:mountain:phase:eventually",
-
 	"land:mountain:phase:invoke-unavailable",
-
 	"land:mountain:phase:restored",
-
 	"land:mountain:phase:script:start",
-
 	"land:mountain:preload",
-
 	"land:mountain:preload:done",
-
 	"land:mountain:preload:error",
-
 	"land:mountain:preload:start",
-
 	"land:mountain:workbench:error",
-
 	"land:mountain:workbench:loaded",
-
 	"land:mountain:workbench:start",
-
 	"land:preload",
-
 	"land:preload:done",
-
 	"land:preload:error",
-
 	"land:preload:start",
-
 	"land:workbench:error",
-
 	"land:workbench:import",
-
 	"land:workbench:imported",
-
 	"land:workbench:start",
 ];
 
 /// Canonical generated variant name for one browser mark id.
-pub fn MarkVariant(ID:&str) -> String {
-
+pub fn MarkVariant(ID: &str) -> String {
 	let mut Variant = String::from("Mark");
 
 	for Segment in ID
 		.trim_start_matches("land:")
 		.split(|C| C == ':' || C == '-' || C == '.')
-
 	{
 		if Segment.is_empty() {
 			continue;
@@ -1299,8 +960,7 @@ pub fn MarkVariant(ID:&str) -> String {
 	Variant
 }
 
-fn Word(Segment:&str) -> String {
-
+fn Word(Segment: &str) -> String {
 	let Lower = Segment.to_ascii_lowercase();
 
 	(match Lower.as_str() {
@@ -1406,8 +1066,7 @@ fn Word(Segment:&str) -> String {
 }
 
 /// Canonical generated constant name for a property key.
-pub fn KeyVariant(Key:&str) -> String {
-
+pub fn KeyVariant(Key: &str) -> String {
 	let mut Out = String::new();
 
 	for Part in Key.split(|C| C == '.' || C == '_' || C == '-') {
@@ -1460,20 +1119,15 @@ pub fn KeyVariant(Key:&str) -> String {
 /// Validate the authored schema itself; the build script refuses to emit on
 /// `Err`.
 pub fn Validate() -> Result<(), &'static str> {
+	let mut IDs: Vec<&'static str> = Vec::new();
 
-	let mut IDs:Vec<&'static str> = Vec::new();
-
-	let mut Variants:Vec<String> = Vec::new();
+	let mut Variants: Vec<String> = Vec::new();
 
 	for Each in EVENTS {
 		if Each.ID.is_empty()
-
 			|| Each.Variant.is_empty()
-
 			|| Each.OTelName.is_empty()
-
 			|| Each.OneDSName.is_empty()
-
 		{
 			return Err(
 				"telemetry schema row has an empty id, variant or mapping name",
@@ -1505,26 +1159,20 @@ pub fn Validate() -> Result<(), &'static str> {
 		}
 
 		if Each.ID.contains('{')
-
 			&& !Each.ID.contains("{tier}")
-
 			&& !Each.ID.contains("{command}")
-
 		{
 			return Err(
 				"telemetry schema template uses an unknown placeholder",
 			);
 		}
 
-		let mut Keys:Vec<&'static str> = Vec::new();
+		let mut Keys: Vec<&'static str> = Vec::new();
 
 		for Prop in Each.Properties {
 			if Prop.Key.is_empty()
-
 				|| Prop.OTelAttribute.is_empty()
-
 				|| Prop.OneDSKey.is_empty()
-
 			{
 				return Err(
 					"telemetry schema property has an empty key or mapping",
@@ -1532,11 +1180,8 @@ pub fn Validate() -> Result<(), &'static str> {
 			}
 
 			if Prop.Key.contains(' ')
-
 				|| Prop.OTelAttribute.contains(' ')
-
 				|| Prop.OneDSKey.contains(' ')
-
 			{
 				return Err(
 					"telemetry schema property key or mapping contains whitespace",
@@ -1577,8 +1222,7 @@ pub fn Validate() -> Result<(), &'static str> {
 }
 
 /// Resolve one exact or templated event id to its authored row.
-pub fn Resolve(ID:&str) -> Option<&'static Event> {
-
+pub fn Resolve(ID: &str) -> Option<&'static Event> {
 	for Each in EVENTS {
 		if !Each.ID.contains('{') && Each.ID == ID {
 			return Some(Each);
@@ -1607,7 +1251,6 @@ pub fn Resolve(ID:&str) -> Option<&'static Event> {
 			if let Some(Tier) = ID
 				.strip_prefix("land:")
 				.and_then(|Rest| Rest.strip_suffix(Suffix))
-
 			{
 				if TIERS.contains(&Tier) {
 					return Some(Each);
@@ -1627,13 +1270,10 @@ pub fn Resolve(ID:&str) -> Option<&'static Event> {
 	None
 }
 
-fn IsCommand(Command:&str) -> bool {
-
+fn IsCommand(Command: &str) -> bool {
 	!Command.is_empty()
-
 		&& Command.chars().all(|C| {
 			C.is_ascii_alphanumeric()
-
 				|| C == ':'
 				|| C == '.'
 				|| C == '_'
@@ -1642,18 +1282,16 @@ fn IsCommand(Command:&str) -> bool {
 }
 
 /// Resolve a browser mark id to its synthetic row.
-pub fn ResolveMark(ID:&str) -> Option<&'static str> {
-
+pub fn ResolveMark(ID: &str) -> Option<&'static str> {
 	MARKS.iter().find(|Each| **Each == ID).copied()
 }
 
 /// Validate a property set against a declared property table.
 pub fn Validate_Properties(
-	Declared:&[Property],
+	Declared: &[Property],
 
-	Properties:&[(&str, &str)],
+	Properties: &[(&str, &str)],
 ) -> Result<(), Refusal> {
-
 	for (Key, Value) in Properties {
 		let Some(Prop) = Declared.iter().find(|Each| Each.Key == *Key) else {
 			return Err(Refusal::UnknownProperty);
@@ -1678,7 +1316,6 @@ pub fn Validate_Properties(
 
 	for Prop in Declared {
 		if Prop.Required && !Properties.iter().any(|(Key, _)| *Key == Prop.Key)
-
 		{
 			return Err(Refusal::MissingProperty);
 		}
@@ -1689,11 +1326,10 @@ pub fn Validate_Properties(
 
 /// Validate an event id and its property set against the schema.
 pub fn Validate_Event(
-	ID:&str,
+	ID: &str,
 
-	Properties:&[(&str, &str)],
+	Properties: &[(&str, &str)],
 ) -> Result<(), Refusal> {
-
 	if let Some(Row) = Resolve(ID) {
 		return Validate_Properties(Row.Properties, Properties);
 	}
@@ -1706,17 +1342,15 @@ pub fn Validate_Event(
 }
 
 /// OTel span name for a session-start event of one tier.
-pub fn SessionStartName(Tier:&str) -> String {
-
+pub fn SessionStartName(Tier: &str) -> String {
 	format!("land:{}:session:start", Tier)
 }
 
 /// OTel span name for an error event of one tier.
-pub fn ErrorName(Tier:&str) -> String { format!("land:{}:error", Tier) }
+pub fn ErrorName(Tier: &str) -> String { format!("land:{}:error", Tier) }
 
 /// OTel span name for one Mountain IPC invocation outcome.
-pub fn IPCSpanName(Command:&str, Error:bool) -> String {
-
+pub fn IPCSpanName(Command: &str, Error: bool) -> String {
 	match Error {
 		true => format!("land:mountain:ipc:{}:error", Command),
 
@@ -1726,8 +1360,7 @@ pub fn IPCSpanName(Command:&str, Error:bool) -> String {
 
 /// FNV-1a 64-bit provenance digest over the canonical row text.
 pub fn Digest() -> String {
-
-	let mut Hash:u64 = 0xCBF29CE484222325;
+	let mut Hash: u64 = 0xCBF29CE484222325;
 
 	for Each in EVENTS {
 		Feed(&mut Hash, Each.ID);
@@ -1751,7 +1384,6 @@ pub fn Digest() -> String {
 
 			Feed(
 				&mut Hash,
-
 				if Prop.Required { "required" } else { "optional" },
 			);
 
@@ -1776,8 +1408,7 @@ pub fn Digest() -> String {
 	format!("{:016x}", Hash)
 }
 
-fn Feed(Hash:&mut u64, Text:&str) {
-
+fn Feed(Hash: &mut u64, Text: &str) {
 	for Byte in Text.as_bytes() {
 		*Hash ^= *Byte as u64;
 
@@ -1789,70 +1420,67 @@ fn Feed(Hash:&mut u64, Text:&str) {
 	*Hash = Hash.wrapping_mul(0x100000001B3);
 }
 
-fn MarkRow(ID:&'static str) -> Event {
-
+fn MarkRow(ID: &'static str) -> Event {
 	Event {
 		ID,
 
-		Variant:"",
+		Variant: "",
 
-		Kind:EventKind::Mark,
+		Kind: EventKind::Mark,
 
-		Severity:Severity::Info,
+		Severity: Severity::Info,
 
-		Privacy:Privacy::Public,
+		Privacy: Privacy::Public,
 
-		OTelName:ID,
+		OTelName: ID,
 
-		OneDSName:ID,
+		OneDSName: ID,
 
-		ErrorSuffix:false,
+		ErrorSuffix: false,
 
-		Properties:&[],
+		Properties: &[],
 	}
 }
 
 /// Packed event and property columns shared by both generated projections.
 struct Packed {
+	Pool: Vec<String>,
 
-	Pool:Vec<String>,
+	Event_ID: Vec<u16>,
 
-	Event_ID:Vec<u16>,
+	Event_Variant: Vec<u16>,
 
-	Event_Variant:Vec<u16>,
+	Event_Kind: Vec<u16>,
 
-	Event_Kind:Vec<u16>,
+	Event_Severity: Vec<u16>,
 
-	Event_Severity:Vec<u16>,
+	Event_Privacy: Vec<u16>,
 
-	Event_Privacy:Vec<u16>,
+	Event_OTel: Vec<u16>,
 
-	Event_OTel:Vec<u16>,
+	Event_OneDS: Vec<u16>,
 
-	Event_OneDS:Vec<u16>,
+	Event_Prop_Start: Vec<u16>,
 
-	Event_Prop_Start:Vec<u16>,
+	Prop_Key: Vec<u16>,
 
-	Prop_Key:Vec<u16>,
+	Prop_Type: Vec<u16>,
 
-	Prop_Type:Vec<u16>,
+	Prop_Required: Vec<u16>,
 
-	Prop_Required:Vec<u16>,
+	Prop_Privacy: Vec<u16>,
 
-	Prop_Privacy:Vec<u16>,
+	Prop_OTel: Vec<u16>,
 
-	Prop_OTel:Vec<u16>,
+	Prop_OneDS: Vec<u16>,
 
-	Prop_OneDS:Vec<u16>,
+	Event_Count: usize,
 
-	Event_Count:usize,
-
-	Property_Count:usize,
+	Property_Count: usize,
 }
 
 /// Intern one string into the shared pool and return its `u16` index.
-fn Intern(Pool:&mut Vec<String>, Value:&str) -> u16 {
-
+fn Intern(Pool: &mut Vec<String>, Value: &str) -> u16 {
 	if let Some(Index) = Pool.iter().position(|Each| Each == Value) {
 		return Index as u16;
 	}
@@ -1865,44 +1493,43 @@ fn Intern(Pool:&mut Vec<String>, Value:&str) -> u16 {
 /// Pack the authored events, marks and properties into one string pool and
 /// parallel `u16` columns.
 fn Pack() -> Packed {
-
 	let mut Packed = Packed {
-		Pool:Vec::new(),
+		Pool: Vec::new(),
 
-		Event_ID:Vec::new(),
+		Event_ID: Vec::new(),
 
-		Event_Variant:Vec::new(),
+		Event_Variant: Vec::new(),
 
-		Event_Kind:Vec::new(),
+		Event_Kind: Vec::new(),
 
-		Event_Severity:Vec::new(),
+		Event_Severity: Vec::new(),
 
-		Event_Privacy:Vec::new(),
+		Event_Privacy: Vec::new(),
 
-		Event_OTel:Vec::new(),
+		Event_OTel: Vec::new(),
 
-		Event_OneDS:Vec::new(),
+		Event_OneDS: Vec::new(),
 
-		Event_Prop_Start:Vec::new(),
+		Event_Prop_Start: Vec::new(),
 
-		Prop_Key:Vec::new(),
+		Prop_Key: Vec::new(),
 
-		Prop_Type:Vec::new(),
+		Prop_Type: Vec::new(),
 
-		Prop_Required:Vec::new(),
+		Prop_Required: Vec::new(),
 
-		Prop_Privacy:Vec::new(),
+		Prop_Privacy: Vec::new(),
 
-		Prop_OTel:Vec::new(),
+		Prop_OTel: Vec::new(),
 
-		Prop_OneDS:Vec::new(),
+		Prop_OneDS: Vec::new(),
 
-		Event_Count:0,
+		Event_Count: 0,
 
-		Property_Count:0,
+		Property_Count: 0,
 	};
 
-	let Marks:Vec<Event> = MARKS.iter().map(|ID| MarkRow(ID)).collect();
+	let Marks: Vec<Event> = MARKS.iter().map(|ID| MarkRow(ID)).collect();
 
 	for (Offset, Each) in EVENTS.iter().chain(Marks.iter()).enumerate() {
 		let Is_Mark = Offset >= EVENTS.len();
@@ -2007,8 +1634,7 @@ fn Pack() -> Packed {
 }
 
 /// Append one `&[&'static str]` pool declaration, one value per line.
-fn Push_Pool(Out:&mut String, Name:&str, Values:&[String]) {
-
+fn Push_Pool(Out: &mut String, Name: &str, Values: &[String]) {
 	let _ = write!(Out, "const {}:&[&'static str] = &[\n", Name);
 
 	for Value in Values {
@@ -2019,8 +1645,7 @@ fn Push_Pool(Out:&mut String, Name:&str, Values:&[String]) {
 }
 
 /// Append one `&[u16]` column declaration, sixteen values per line.
-fn Push_Column(Out:&mut String, Name:&str, Values:&[u16]) {
-
+fn Push_Column(Out: &mut String, Name: &str, Values: &[u16]) {
 	let _ = write!(Out, "const {}:&[u16] = &[\n", Name);
 
 	for Chunk in Values.chunks(16) {
@@ -2041,8 +1666,7 @@ fn Push_Column(Out:&mut String, Name:&str, Values:&[u16]) {
 }
 
 /// Append one TypeScript string-pool declaration.
-fn Push_TypeScript_Pool(Out:&mut String, Name:&str, Values:&[String]) {
-
+fn Push_TypeScript_Pool(Out: &mut String, Name: &str, Values: &[String]) {
 	let _ = write!(Out, "const {} = [\n", Name);
 
 	for Value in Values {
@@ -2054,7 +1678,6 @@ fn Push_TypeScript_Pool(Out:&mut String, Name:&str, Values:&[String]) {
 
 /// Render the checked-in Rust projection from the authored rows.
 pub fn Render_Rust() -> String {
-
 	let mut Out = String::new();
 
 	Out.push_str("// @generated by Common::Telemetry::Schema from Element/Common/Configuration/Source/Communication/Telemetry/Schema.rs; do not edit.\n");
@@ -2065,17 +1688,13 @@ pub fn Render_Rust() -> String {
 
 	let _ = write!(
 		Out,
-
 		"/// Schema version authored in `Telemetry::Schema`.\npub const SCHEMA_VERSION:&str = \"{}\";\n\n",
-
 		VERSION
 	);
 
 	let _ = write!(
 		Out,
-
 		"/// FNV-1a 64-bit digest of the authored schema rows.\npub const SCHEMA_DIGEST:&str = \"{}\";\n\n",
-
 		Digest()
 	);
 
@@ -2114,7 +1733,7 @@ pub fn Render_Rust() -> String {
 
 	let Property_Count = Packed.Property_Count;
 
-	let mut Static_Order:Vec<u16> = (0..Event_Count as u16)
+	let mut Static_Order: Vec<u16> = (0..Event_Count as u16)
 		.filter(|Index| {
 			!Packed.Pool[Packed.Event_ID[*Index as usize] as usize]
 				.contains('{')
@@ -2204,16 +1823,15 @@ pub fn Render_Rust() -> String {
 
 	let _ = write!(
 		Out,
-
 		"const fn Build_Properties() -> [crate::Telemetry::Schema::Property; {Property_Count}] {{\n\tlet mut Rows:[crate::Telemetry::Schema::Property; {Property_Count}] = [crate::Telemetry::Schema::Property {{\n\t\tKey:\"\",\n\t\tType:crate::Telemetry::Schema::PropertyType::String,\n\t\tRequired:false,\n\t\tPrivacy:crate::Telemetry::Schema::Privacy::Public,\n\t\tOTelAttribute:\"\",\n\t\tOneDSKey:\"\",\n\t}}; {Property_Count}];\n\n\tlet mut Index = 0usize;\n\n\twhile Index < {Property_Count} {{\n\t\tRows[Index] = crate::Telemetry::Schema::Property {{\n\t\t\tKey:Text(STRINGS, PROP_KEY, Index),\n\t\t\tType:Property_Type_Of(PROP_TYPE[Index]),\n\t\t\tRequired:PROP_REQUIRED[Index] != 0,\n\t\t\tPrivacy:Privacy_Of(PROP_PRIVACY[Index]),\n\t\t\tOTelAttribute:Text(STRINGS, PROP_OTEL, Index),\n\t\t\tOneDSKey:Text(STRINGS, PROP_ONEDS, Index),\n\t\t}};\n\n\t\tIndex += 1;\n\t}}\n\n\tRows\n}}\n\n"
 	);
 
 	Out.push_str("const PROPERTIES:&[crate::Telemetry::Schema::Property] = &Build_Properties();\n\n");
 
 	// Keys constants (deduped).
-	let mut SeenKeys:Vec<&'static str> = Vec::new();
+	let mut SeenKeys: Vec<&'static str> = Vec::new();
 
-	let mut KeyConsts:Vec<(String, &'static str)> = Vec::new();
+	let mut KeyConsts: Vec<(String, &'static str)> = Vec::new();
 
 	for Each in EVENTS {
 		for Prop in Each.Properties {
@@ -2242,11 +1860,8 @@ pub fn Render_Rust() -> String {
 	for (Const, Key) in &KeyConsts {
 		let _ = write!(
 			Out,
-
 			"\tpub const {}:&str = \"{}\";\n",
-
 			Const,
-
 			Hosted::Escape::Rust::Fn(Key)
 		);
 	}
@@ -2254,9 +1869,9 @@ pub fn Render_Rust() -> String {
 	Out.push_str("}\n\n");
 
 	// OTel attribute constants.
-	let mut SeenAttrs:Vec<&'static str> = Vec::new();
+	let mut SeenAttrs: Vec<&'static str> = Vec::new();
 
-	let mut AttrConsts:Vec<(String, &'static str)> = Vec::new();
+	let mut AttrConsts: Vec<(String, &'static str)> = Vec::new();
 
 	for Each in EVENTS {
 		for Prop in Each.Properties {
@@ -2287,11 +1902,8 @@ pub fn Render_Rust() -> String {
 	for (Const, Attr) in &AttrConsts {
 		let _ = write!(
 			Out,
-
 			"\tpub const {}:&str = \"{}\";\n",
-
 			Const,
-
 			Hosted::Escape::Rust::Fn(Attr)
 		);
 	}
@@ -2299,9 +1911,9 @@ pub fn Render_Rust() -> String {
 	Out.push_str("}\n\n");
 
 	// OneDS key constants.
-	let mut SeenOneDS:Vec<&'static str> = Vec::new();
+	let mut SeenOneDS: Vec<&'static str> = Vec::new();
 
-	let mut OneDSConsts:Vec<(String, &'static str)> = Vec::new();
+	let mut OneDSConsts: Vec<(String, &'static str)> = Vec::new();
 
 	for Each in EVENTS {
 		for Prop in Each.Properties {
@@ -2330,11 +1942,8 @@ pub fn Render_Rust() -> String {
 	for (Const, Key) in &OneDSConsts {
 		let _ = write!(
 			Out,
-
 			"\tpub const {}:&str = \"{}\";\n",
-
 			Const,
-
 			Hosted::Escape::Rust::Fn(Key)
 		);
 	}
@@ -2346,7 +1955,6 @@ pub fn Render_Rust() -> String {
 
 	let _ = write!(
 		Out,
-
 		"const fn Build_Pairs(Left:&[u16], Right:&[u16]) -> [(&'static str, &'static str); {Property_Count}] {{\n\tlet mut Out:[(&'static str, &'static str); {Property_Count}] = [(\"\", \"\"); {Property_Count}];\n\n\tlet mut Index = 0usize;\n\n\twhile Index < {Property_Count} {{\n\t\tOut[Index] = (Text(STRINGS, Left, Index), Text(STRINGS, Right, Index));\n\n\t\tIndex += 1;\n\t}}\n\n\tOut\n}}\n\n"
 	);
 
@@ -2358,7 +1966,6 @@ pub fn Render_Rust() -> String {
 
 	let _ = write!(
 		Out,
-
 		"const fn Build_Mappings() -> [Mapping; {Event_Count}] {{\n\tlet mut Rows:[Mapping; {Event_Count}] = [Mapping {{ Event:Event::{First}, Kind:\"\", Severity:\"\", Privacy:\"\", OTelName:\"\", OneDSName:\"\", OTelAttributes:&[], OneDSKeys:&[] }}; {Event_Count}];\n\n\tlet mut Index = 0usize;\n\n\twhile Index < {Event_Count} {{\n\t\tlet Start = EVENT_PROP_START[Index] as usize;\n\n\t\tlet End = EVENT_PROP_START[Index + 1] as usize;\n\n\t\tRows[Index] = Mapping {{\n\t\t\tEvent:Event::ALL[Index],\n\t\t\tKind:Kind_Word(EVENT_KIND[Index]),\n\t\t\tSeverity:Severity_Word(EVENT_SEVERITY[Index]),\n\t\t\tPrivacy:Privacy_Word(EVENT_PRIVACY[Index]),\n\t\t\tOTelName:Text(STRINGS, EVENT_OTEL, Index),\n\t\t\tOneDSName:Text(STRINGS, EVENT_ONEDS, Index),\n\t\t\tOTelAttributes:OTEL_PAIRS.split_at(Start).1.split_at(End - Start).0,\n\t\t\tOneDSKeys:ONEDS_PAIRS.split_at(Start).1.split_at(End - Start).0,\n\t\t}};\n\n\t\tIndex += 1;\n\t}}\n\n\tRows\n}}\n\n"
 	);
 
@@ -2377,14 +1984,10 @@ pub fn Render_Rust() -> String {
 }
 
 /// Render the TypeScript telemetry schema projection.
-pub fn Render_TypeScript() -> String {
-
-	Render_TypeScript_Constants()
-}
+pub fn Render_TypeScript() -> String { Render_TypeScript_Constants() }
 
 /// Render the compact TypeScript event and property constants projection.
 pub fn Render_TypeScript_Constants() -> String {
-
 	let mut Out = String::new();
 
 	Out.push_str("// @generated by Common::Telemetry::Schema from Element/Common/Configuration/Source/Communication/Telemetry/Schema.rs; do not edit.\n");
@@ -2395,17 +1998,13 @@ pub fn Render_TypeScript_Constants() -> String {
 
 	let _ = write!(
 		Out,
-
 		"export const TelemetrySchemaVersion = \"{}\" as const;\n\n",
-
 		VERSION
 	);
 
 	let _ = write!(
 		Out,
-
 		"export const TelemetrySchemaDigest = \"{}\" as const;\n\n",
-
 		Digest()
 	);
 

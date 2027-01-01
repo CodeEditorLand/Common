@@ -30,37 +30,30 @@
 
 /// Emit one span through the Console pipe when the circuit breaker is closed.
 pub fn Fn(
-	Name:&str,
+	Name: &str,
 
-	StartNano:u64,
+	StartNano: u64,
 
-	EndNano:u64,
+	EndNano: u64,
 
-	Attributes:&[(&str, &str)],
+	Attributes: &[(&str, &str)],
 
-	Error:Option<&str>,
+	Error: Option<&str>,
 ) {
-
 	if !super::Available::Static.load(std::sync::atomic::Ordering::Relaxed) {
 		return;
 	}
 
 	Console::Telemetry::Emit::Traces::Span_Gated::Fn(
 		Name,
-
 		crate::Telemetry::Client::TierStatic
 			.get()
 			.map(|Tier| Tier.AsStr())
 			.unwrap_or("common"),
-
 		StartNano,
-
 		EndNano,
-
 		Attributes,
-
 		Error,
-
 		true,
 	);
 }
@@ -70,19 +63,18 @@ pub fn Fn(
 /// span under the process tier, in queue order, through the same per-span
 /// delegate as `Fn`.
 pub fn Batch(
-	Spans:&[(&str, &[(String, String)], Option<&str>)],
+	Spans: &[(&str, &[(String, String)], Option<&str>)],
 
-	StartNano:u64,
+	StartNano: u64,
 
-	EndNano:u64,
+	EndNano: u64,
 ) {
-
 	if !super::Available::Static.load(std::sync::atomic::Ordering::Relaxed) {
 		return;
 	}
 
 	for (Name, Owned, Error) in Spans {
-		let Attributes:Vec<(&str, &str)> = Owned
+		let Attributes: Vec<(&str, &str)> = Owned
 			.iter()
 			.map(|(Key, Value)| (Key.as_str(), Value.as_str()))
 			.collect();

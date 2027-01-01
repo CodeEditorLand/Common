@@ -1,20 +1,19 @@
 //! # Surface::Identity::Classify::Check: validate a surface id and return its family
 
 /// Validates `Surface` against the grammar and returns its family.
-pub fn Fn(Surface:&str) -> Result<super::super::Kind::IdentityKindEnum, String> {
-
+pub fn Fn(
+	Surface: &str,
+) -> Result<super::super::Kind::IdentityKindEnum, String> {
 	if Surface.is_empty() {
 		return Err("surface id is empty".to_string());
 	}
 
 	if let Some(Rest) = Surface.strip_prefix("VSCodeAPI/") {
-		let Parts:Vec<&str> = Rest.split('/').collect();
+		let Parts: Vec<&str> = Rest.split('/').collect();
 
 		if Parts.len() != 2
 			|| !super::super::Validate::Identifier::Fn(Parts[0])
-
 			|| !super::super::Validate::Identifier::Fn(Parts[1])
-
 		{
 			return Err(format!(
 				"surface id `{Surface}` is not VSCodeAPI/<namespace>/<member>"
@@ -27,9 +26,7 @@ pub fn Fn(Surface:&str) -> Result<super::super::Kind::IdentityKindEnum, String> 
 	if let Some(Rest) = Surface.strip_prefix("ExtHostRPC/") {
 		return super::super::Validate::Check_RPC::Fn(
 			Surface,
-
 			Rest,
-
 			super::super::Kind::IdentityKindEnum::ExtHostRPC,
 		);
 	}
@@ -37,9 +34,7 @@ pub fn Fn(Surface:&str) -> Result<super::super::Kind::IdentityKindEnum, String> 
 	if let Some(Rest) = Surface.strip_prefix("MainThreadRPC/") {
 		return super::super::Validate::Check_RPC::Fn(
 			Surface,
-
 			Rest,
-
 			super::super::Kind::IdentityKindEnum::MainThreadRPC,
 		);
 	}

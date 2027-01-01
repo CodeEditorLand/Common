@@ -4,7 +4,8 @@
 #[path = "TextDiff/TextDiffOptions.rs"]
 pub mod TextDiffOptions;
 
-/// One character-level change within a `TextDiffChange::TextDiffTextDiffChange`.
+/// One character-level change within a
+/// `TextDiffChange::TextDiffTextDiffChange`.
 #[path = "TextDiff/TextDiffInnerChange.rs"]
 pub mod TextDiffInnerChange;
 

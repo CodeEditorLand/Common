@@ -3,8 +3,10 @@
 /// Background work maps to `Low`.
 #[test]
 fn Fn() {
-
-	assert_eq!(Enum::SearchFindInFiles.Priority(), Priority::ChannelPriorityEnum::Low);
+	assert_eq!(
+		Enum::SearchFindInFiles.Priority(),
+		Priority::ChannelPriorityEnum::Low
+	);
 
 	assert_eq!(Enum::LoggerInfo.Priority(), Priority::ChannelPriorityEnum::Low);
 }

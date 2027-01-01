@@ -2,9 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(DocumentURI, PositionDTO, ContextDTO) -> Action::EffectActionRow<...>`: create
-//!   an effect that requests signature help at `PositionDTO` with `ContextDTO`
-//!   from `Registry::ContractRegistryTrait`, resolving to `Option<Value>`.
+//! - `Fn(DocumentURI, PositionDTO, ContextDTO) ->
+//!   Action::EffectActionRow<...>`: create an effect that requests signature
+//!   help at `PositionDTO` with `ContextDTO` from
+//!   `Registry::ContractRegistryTrait`, resolving to `Option<Value>`.
 //! - `MUST NOT` validate the position or context locally; the effect forwards
 //!   them to `Registry::ProvideSignatureHelp`.
 //!
@@ -15,36 +16,38 @@
 
 /// Creates an effect that, when executed, will request signature help.
 pub fn Fn(
-	DocumentURI:Url,
+	DocumentURI: Url,
 
-	PositionDTO:Position::DTOPosition,
+	PositionDTO: Position::DTOPosition,
 
-	ContextDTO:Value,
-) -> Action::EffectActionRow<Arc<dyn Registry::ContractRegistryTrait>, Common::ErrorCommon, Option<Value>> {
+	ContextDTO: Value,
+) -> Action::EffectActionRow<
+	Arc<dyn Registry::ContractRegistryTrait>,
+	Common::ErrorCommon,
+	Option<Value>,
+> {
+	Action::EffectActionRow::New(Arc::new(
+		move |Registry: Arc<dyn Registry::ContractRegistryTrait>| {
+			let DocumentURIClone = DocumentURI.clone();
 
-	Action::EffectActionRow::New(Arc::new(move |Registry:Arc<dyn Registry::ContractRegistryTrait>| {
-		let DocumentURIClone = DocumentURI.clone();
+			let ContextDTOClone = ContextDTO.clone();
 
-		let ContextDTOClone = ContextDTO.clone();
-
-		Box::pin(async move {
-			Registry
-				.ProvideSignatureHelp(
-					DocumentURIClone,
-
-					PositionDTO,
-
-					ContextDTOClone,
-				)
-				.await
-		})
-	}))
+			Box::pin(async move {
+				Registry
+					.ProvideSignatureHelp(
+						DocumentURIClone,
+						PositionDTO,
+						ContextDTOClone,
+					)
+					.await
+			})
+		},
+	))
 }
 
 use std::sync::Arc;
 
 use serde_json::Value;
-
 use url::Url;
 
 use crate::{

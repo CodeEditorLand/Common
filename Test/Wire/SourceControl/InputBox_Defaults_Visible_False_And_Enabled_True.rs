@@ -8,12 +8,10 @@
 
 #[test]
 fn Fn() {
-
 	use Common::SourceControlManagement::DTO::InputBox::DTOInputBoxRow as InputBox;
-
 	use TestSupport::{RoundTrip, Wire};
 
-	let Defaulted:InputBox = serde_json::from_value(serde_json::json!({
+	let Defaulted: InputBox = serde_json::from_value(serde_json::json!({
 		"value": "draft"
 	}))
 	.expect("defaults applied");
@@ -27,13 +25,13 @@ fn Fn() {
 	assert!(Defaulted.Enabled);
 
 	let Box = InputBox {
-		Value:"draft".to_string(),
+		Value: "draft".to_string(),
 
-		Placeholder:Some("Message".to_string()),
+		Placeholder: Some("Message".to_string()),
 
-		Visible:true,
+		Visible: true,
 
-		Enabled:true,
+		Enabled: true,
 	};
 
 	let JSON = RoundTrip::JSON::Fn(&Box);
@@ -42,7 +40,6 @@ fn Fn() {
 
 	assert_eq!(
 		Wire::Key::Fn(&JSON, "placeholder"),
-
 		serde_json::json!("Message")
 	);
 
@@ -52,15 +49,14 @@ fn Fn() {
 
 	Wire::Absent::Fn(
 		&RoundTrip::JSON::Fn(&InputBox {
-			Value:"".to_string(),
+			Value: "".to_string(),
 
-			Placeholder:None,
+			Placeholder: None,
 
-			Visible:false,
+			Visible: false,
 
-			Enabled:true,
+			Enabled: true,
 		}),
-
 		"placeholder",
 	);
 }

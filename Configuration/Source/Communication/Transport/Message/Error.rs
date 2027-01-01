@@ -8,7 +8,8 @@
 //!   `WithRetryAttempt`/`WithContext`/`WithSource`: chainable setters for the
 //!   matching field.
 //! - `IsRetryable() -> bool` and `RetryDelayMilliseconds() -> u64` delegate to
-//!   `Strategy::Code::StrategyCodeEnum`; they do not inspect the message or source.
+//!   `Strategy::Code::StrategyCodeEnum`; they do not inspect the message or
+//!   source.
 //! - `FullMessage() -> String`: renders the message plus every populated field;
 //!   `Context` entries are ordered by key.
 //! - `MUST NOT` assume `Clone` preserves `Source`: cloning drops the boxed
@@ -26,30 +27,29 @@
 /// Unified transport error.
 #[derive(Debug)]
 pub struct MessageErrorRow {
-
 	/// Error code indicating the type of failure.
-	pub Code:Code::StrategyCodeEnum,
+	pub Code: Code::StrategyCodeEnum,
 
 	/// Human-readable error message.
-	pub Message:String,
+	pub Message: String,
 
 	/// Optional underlying/boxed error.
-	pub Source:Option<Box<dyn std::error::Error + Send + Sync>>,
+	pub Source: Option<Box<dyn std::error::Error + Send + Sync>>,
 
 	/// The transport type that generated this error.
-	pub TransportKind:String,
+	pub TransportKind: String,
 
 	/// The method being invoked when the error occurred (if applicable).
-	pub Method:Option<String>,
+	pub Method: Option<String>,
 
 	/// The correlation/request ID for tracing.
-	pub CorrelationID:Option<String>,
+	pub CorrelationID: Option<String>,
 
 	/// Number of retry attempts before this failure.
-	pub RetryAttempt:u32,
+	pub RetryAttempt: u32,
 
 	/// Additional error context as key-value pairs.
-	pub Context:BBTreeMap<String, String>,
+	pub Context: BBTreeMap<String, String>,
 }
 
 /// Error construction: `New`, `Connection` and `Internal`.

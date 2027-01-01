@@ -4,36 +4,33 @@
 #[derive(Serialize, Deserialize, Debug, Clone, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct TabTab {
-
 	/// The tab's display label.
-	pub Label:String,
+	pub Label: String,
 
 	/// Whether this tab is the active tab of its group.
-	pub IsActive:bool,
+	pub IsActive: bool,
 
 	/// Whether the tab's input is dirty.
-	pub IsDirty:bool,
+	pub IsDirty: bool,
 
 	/// Whether the tab is pinned.
-	pub IsPinned:bool,
+	pub IsPinned: bool,
 
 	/// Whether the tab is in preview mode.
-	pub IsPreview:bool,
+	pub IsPreview: bool,
 
 	/// Whether the tab's group is the active group.
-	pub IsGroupActive:bool,
+	pub IsGroupActive: bool,
 
 	/// The tab-input discriminant.
-	pub InputKind:super::TabInputKind::TabTabInputKind,
+	pub InputKind: super::TabInputKind::TabTabInputKind,
 
 	/// The opaque input payload for `InputKind`.
-	pub Input:Value,
+	pub Input: Value,
 }
 
 use serde::{Deserialize, Serialize};
-
 use serde_json::Value;
-
 use url::Url;
 
 use crate::Utility::URLSerializationHelper;

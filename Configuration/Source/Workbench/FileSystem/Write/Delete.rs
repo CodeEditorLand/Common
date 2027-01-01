@@ -3,8 +3,9 @@
 //! ## Contract
 //!
 //! - `Fn(Path: PathBuf, Recursive: bool, UseTrash: bool) ->
-//!   Action::EffectActionRow<Arc<dyn Writer::ContractWriter>, Common::Enum, ()>`: builds an
-//!   effect that calls `Writer::ContractWriter::Delete(Path, Recursive, UseTrash)`.
+//!   Action::EffectActionRow<Arc<dyn Writer::ContractWriter>, Common::Enum,
+//!   ()>`: builds an effect that calls `Writer::ContractWriter::Delete(Path,
+//!   Recursive, UseTrash)`.
 //! - `MUST NOT` swallow a failure: the effect returns the provider's
 //!   `Result<(), Common::Enum>` unchanged (mechanism: `Result`).
 //!
@@ -18,23 +19,28 @@
 ///
 /// # Errors
 ///
-/// The returned effect resolves to `Common::Enum` when `Writer::ContractWriter::Delete`
-/// fails.
+/// The returned effect resolves to `Common::Enum` when
+/// `Writer::ContractWriter::Delete` fails.
 pub fn Fn(
-	Path:PathBuf,
+	Path: PathBuf,
 
-	Recursive:bool,
+	Recursive: bool,
 
-	UseTrash:bool,
-) -> Action::EffectActionRow<Arc<dyn Writer::ContractWriter>, Common::ErrorCommon, ()> {
+	UseTrash: bool,
+) -> Action::EffectActionRow<
+	Arc<dyn Writer::ContractWriter>,
+	Common::ErrorCommon,
+	(),
+> {
+	Action::EffectActionRow::New(Arc::new(
+		move |Writer: Arc<dyn Writer::ContractWriter>| {
+			let PathClone = Path.clone();
 
-	Action::EffectActionRow::New(Arc::new(move |Writer:Arc<dyn Writer::ContractWriter>| {
-		let PathClone = Path.clone();
-
-		Box::pin(
-			async move { Writer.Delete(&PathClone, Recursive, UseTrash).await },
-		)
-	}))
+			Box::pin(async move {
+				Writer.Delete(&PathClone, Recursive, UseTrash).await
+			})
+		},
+	))
 }
 
 use std::{path::PathBuf, sync::Arc};

@@ -2,9 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - `Selector` filters descriptor rows by `Kind`, `Pattern`, `Owner`, `Family`,
-//!   `Tier` or `Capability`; every field is optional (`None` keeps all) and
-//!   `Include_Disabled` decides whether explicit disable rows are projected.
+//! - `Selector` filters descriptor rows by `Kind`, `Pattern`, `Owner`,
+//!   `Family`, `Tier` or `Capability`; every field is optional (`None` keeps
+//!   all) and `Include_Disabled` decides whether explicit disable rows are
+//!   projected.
 //! - `Rows(Rows, Selector)` validates the full row set through the core
 //!   `Surface::Validate::Rows`, filters, and returns rows in canonical address
 //!   order; no hand-maintained per-profile table exists.
@@ -14,13 +15,12 @@
 //!
 //! ## Limits
 //!
-//! - Pure filtering/sorting; typed Rust/TS source emission and redb publish stay
-//!   with `CodegenTransport`/`Store::Derived`.
+//! - Pure filtering/sorting; typed Rust/TS source emission and redb publish
+//!   stay with `CodegenTransport`/`Store::Derived`.
 
 /// Profile/variant selector over descriptor rows; every field is optional.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct Selector {
-
 	/// Keep only rows of this surface kind.
 	pub Kind: Option<crate::Surface::Kind::Enum>,
 
@@ -44,7 +44,6 @@ pub struct Selector {
 }
 
 impl Selector {
-
 	/// Whether one row matches this selector.
 	pub fn Matches(&self, Row: &Descriptor::Struct) -> bool {
 		if !self.Include_Disabled && Row.Implementation.Is_Disabled() {
@@ -102,31 +101,28 @@ pub fn Rows(
 
 	Selector: &Selector,
 ) -> Result<Vec<Descriptor::Struct>, String> {
-
 	CoreValidate::Rows(Rows)?;
 
-	let mut Out: Vec<Descriptor::Struct> = Rows
-		.iter()
-		.filter(|Row| Selector.Matches(Row))
-		.cloned()
-		.collect();
+	let mut Out: Vec<Descriptor::Struct> =
+		Rows.iter().filter(|Row| Selector.Matches(Row)).cloned().collect();
 
 	Out.sort_by(|Left, Right| Left.ID.cmp(&Right.ID));
 
 	Ok(Out)
 }
 
-/// Projects the canonical `Notice<SurfaceKind>` rows matching `Selector` in canonical address order without cloning bodies.
+/// Projects the canonical `Notice<SurfaceKind>` rows matching `Selector` in
+/// canonical address order without cloning bodies.
 ///
 /// # Errors
 ///
-/// Returns the shared row validation refusal when the input rows are invalid or duplicated.
+/// Returns the shared row validation refusal when the input rows are invalid or
+/// duplicated.
 pub fn Notice_Rows(
 	Rows: &[crate::Notice::SurfaceDescriptor],
 
 	Selector: &Selector,
 ) -> Result<Vec<crate::Notice::SurfaceDescriptor>, String> {
-
 	CoreValidate::Notice_Rows(Rows)?;
 
 	let mut Out: Vec<crate::Notice::SurfaceDescriptor> = Rows
@@ -144,10 +140,7 @@ pub fn Notice_Rows(
 pub fn Surface<P: crate::Surface::Pattern::SurfacePattern>(
 	Surface: &crate::Surface::Runtime::Surface<P>,
 ) -> Descriptor::Struct {
-
 	Surface.Project()
 }
 
-use crate::Surface::Validate as CoreValidate;
-
-use crate::Surface::Descriptor;
+use crate::Surface::{Descriptor, Validate as CoreValidate};

@@ -16,12 +16,11 @@
 #[derive(Serialize, Deserialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
 pub struct DTOTextEdit {
-
 	/// The range of text to be replaced.
-	pub Range:Range::DTORange,
+	pub Range: Range::DTORange,
 
 	/// The new text to be inserted.
-	pub NewText:String,
+	pub NewText: String,
 }
 
 use serde::{Deserialize, Serialize};

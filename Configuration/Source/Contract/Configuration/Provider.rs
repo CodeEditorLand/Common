@@ -6,8 +6,8 @@
 //!   `GetConfigurationValue(&self, Section: Option<String>, Overrides:
 //!   Overrides::DTOOverrides) -> Result<Value, Common::Enum>` and
 //!   `UpdateConfigurationValue(&self, Key: String, ValueToSet: Value, Target:
-//!   Target::Enum, Overrides: Overrides::DTOOverrides, ScopeToLanguage: Option<bool>)
-//!   -> Result<(), Common::Enum>`.
+//!   Target::Enum, Overrides: Overrides::DTOOverrides, ScopeToLanguage:
+//!   Option<bool>) -> Result<(), Common::Enum>`.
 //! - `MUST` return the final merged value across all sources for a read, not a
 //!   single source (mechanism: the read takes only a section and overrides,
 //!   with no source selector).
@@ -33,8 +33,8 @@
 /// the final, merged configuration values and handle requests to update those
 /// values in their persistent storage (e.g., `settings.json` files).
 #[async_trait]
-pub trait ConfigurationProvider: Environment::RuntimeEnvironment + Send + Sync {
-
+pub trait ConfigurationProvider:
+	Environment::RuntimeEnvironment + Send + Sync {
 	/// Retrieves a configuration value for a given section or key, applying
 	/// specified overrides.
 	///
@@ -62,9 +62,9 @@ pub trait ConfigurationProvider: Environment::RuntimeEnvironment + Send + Sync {
 	async fn GetConfigurationValue(
 		&self,
 
-		Section:Option<String>,
+		Section: Option<String>,
 
-		Overrides:Overrides::DTOOverrides,
+		Overrides: Overrides::DTOOverrides,
 	) -> Result<Value, Common::ErrorCommon>;
 
 	/// Updates a configuration value at a specific key and target scope.
@@ -86,15 +86,15 @@ pub trait ConfigurationProvider: Environment::RuntimeEnvironment + Send + Sync {
 	async fn UpdateConfigurationValue(
 		&self,
 
-		Key:String,
+		Key: String,
 
-		ValueToSet:Value,
+		ValueToSet: Value,
 
-		Target:Target::Enum,
+		Target: Target::Enum,
 
-		Overrides:Overrides::DTOOverrides,
+		Overrides: Overrides::DTOOverrides,
 
-		ScopeToLanguage:Option<bool>,
+		ScopeToLanguage: Option<bool>,
 	) -> Result<(), Common::ErrorCommon>;
 
 	/// Subscribes to `workspace.onDidChangeConfiguration` for
@@ -105,20 +105,18 @@ pub trait ConfigurationProvider: Environment::RuntimeEnvironment + Send + Sync {
 	async fn OnDidChangeConfiguration(
 		&self,
 
-		ListenerHandle:u32,
+		ListenerHandle: u32,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Configuration::OnDidChangeConfiguration".to_string(),
+			FeatureName: "Configuration::OnDidChangeConfiguration".to_string(),
 		})
 	}
 }
 
 use async_trait::async_trait;
-
 use serde_json::Value;
 
 use super::DTO::{Overrides, Target};
-
 use crate::{Environment, Error::Common};

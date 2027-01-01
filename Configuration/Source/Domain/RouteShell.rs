@@ -4,8 +4,8 @@
 //!
 //! - Declares `Row`, the one record type Rest's `Fact::RouteShell` collector
 //!   and any consumer of the generated `routeShell.json` table share, `Table`
-//!   (the one authored Sky shell-variant table) and `Project` (the renderer
-//!   for Sky's generated `ShellTable.ts`).
+//!   (the one authored Sky shell-variant table) and `Project` (the renderer for
+//!   Sky's generated `ShellTable.ts`).
 //! - `MUST` keep the shell mapping authored once in `Table::Const`: Sky's
 //!   generated `ShellTable.ts`, Rest's `Upstream::RouteShell` fact rows and
 //!   Maintain's route fallback derive from it; no TypeScript is parsed or
@@ -33,7 +33,11 @@ pub mod Project;
 pub fn Fallback() -> Vec<(&'static str, &'static str)> { Table::Fallback() }
 
 /// The fallback shell variant names in `Table::Const` order.
-pub fn Fallback_Shells() -> Vec<&'static str> { Table::Const.iter().map(|Each| Each.Variant).collect() }
+pub fn Fallback_Shells() -> Vec<&'static str> {
+	Table::Const.iter().map(|Each| Each.Variant).collect()
+}
 
 /// The fallback representative route id for one shell variant.
-pub fn Fallback_Route(Shell:&str) -> Option<&'static str> { Table::Find(Shell).map(|Each| Each.RouteID) }
+pub fn Fallback_Route(Shell: &str) -> Option<&'static str> {
+	Table::Find(Shell).map(|Each| Each.RouteID)
+}

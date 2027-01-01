@@ -22,10 +22,8 @@ use Common::Notice::{
 };
 
 fn Hole(State: PlaceholderState::Enum, Resolution: &str) -> Placeholder {
-
 	Placeholder::From_Body(
 		String::from("Placeholder:Member"),
-
 		PlaceholderFields::Struct {
 			Slot: String::from("Member"),
 			Expected: String::from("Entity"),
@@ -44,13 +42,11 @@ fn Hole(State: PlaceholderState::Enum, Resolution: &str) -> Placeholder {
 
 #[test]
 fn Fn() {
-
 	let mut Labels = BTreeSet::new();
 
 	for State in PlaceholderState::Enum::ALL {
 		assert_eq!(
 			PlaceholderState::Enum::From_Str(State.As_Str()),
-
 			Some(*State)
 		);
 
@@ -58,16 +54,13 @@ fn Fn() {
 
 		assert_eq!(
 			State.Is_Resolved(),
-
 			matches!(State, PlaceholderState::Enum::Resolved)
 		);
 
 		assert_eq!(
 			State.Is_Unresolved(),
-
 			matches!(
 				State,
-
 				PlaceholderState::Enum::Missing
 					| PlaceholderState::Enum::Stub
 					| PlaceholderState::Enum::Unresolved
@@ -78,10 +71,8 @@ fn Fn() {
 
 		assert_eq!(
 			State.Is_Missing_Or_Stub(),
-
 			matches!(
 				State,
-
 				PlaceholderState::Enum::Missing | PlaceholderState::Enum::Stub
 			)
 		);
@@ -93,7 +84,6 @@ fn Fn() {
 
 	assert_eq!(
 		PlaceholderState::Enum::default(),
-
 		PlaceholderState::Enum::Reserved
 	);
 

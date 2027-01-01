@@ -9,7 +9,6 @@
 
 #[test]
 fn Fn() {
-
 	use Common::{
 		Chat::DTO::Resource::ChatResource::ResourceChatResource as ChatResource,
 		LanguageFeature::DTO::{
@@ -24,24 +23,21 @@ fn Fn() {
 			},
 		},
 	};
-
 	use TestSupport::{RoundTrip, Wire};
-
 	use url::Url;
 
 	let Resource = ChatResource {
-		URI:"file:///resource.md".to_string(),
+		URI: "file:///resource.md".to_string(),
 
-		When:Some("chat".to_string()),
+		When: Some("chat".to_string()),
 
-		SessionTypes:vec!["local".to_string()],
+		SessionTypes: vec!["local".to_string()],
 	};
 
 	let JSON = RoundTrip::JSON::Fn(&Resource);
 
 	assert_eq!(
 		Wire::Key::Fn(&JSON, "uri"),
-
 		serde_json::json!("file:///resource.md")
 	);
 
@@ -53,27 +49,24 @@ fn Fn() {
 			"uRI": "file:///resource.md",
 			"when": "chat"
 		}),
-
 		&Resource,
 	);
 
 	let Pair = FileRenamePair {
-		OldURI:"file:///a.ts".to_string(),
+		OldURI: "file:///a.ts".to_string(),
 
-		NewURI:"file:///b.ts".to_string(),
+		NewURI: "file:///b.ts".to_string(),
 	};
 
 	let JSON = RoundTrip::JSON::Fn(&Pair);
 
 	assert_eq!(
 		Wire::Key::Fn(&JSON, "oldUri"),
-
 		serde_json::json!("file:///a.ts")
 	);
 
 	assert_eq!(
 		Wire::Key::Fn(&JSON, "newUri"),
-
 		serde_json::json!("file:///b.ts")
 	);
 
@@ -86,23 +79,21 @@ fn Fn() {
 			"newURI": "file:///b.ts",
 			"oldURI": "file:///a.ts"
 		}),
-
 		&Pair,
 	);
 
 	let Folder = WorkspaceFolder {
-		URI:Url::parse("file:///workspace").expect("url"),
+		URI: Url::parse("file:///workspace").expect("url"),
 
-		Name:"workspace".to_string(),
+		Name: "workspace".to_string(),
 
-		Index:0,
+		Index: 0,
 	};
 
 	let JSON = RoundTrip::JSON::Fn(&Folder);
 
 	assert_eq!(
 		Wire::Key::Fn(&JSON, "uri"),
-
 		serde_json::json!("file:///workspace")
 	);
 
@@ -114,21 +105,19 @@ fn Fn() {
 			"name": "workspace",
 			"uRI": "file:///workspace"
 		}),
-
 		&Folder,
 	);
 
 	let FolderRef = WorkspaceFolderRef {
-		URI:"file:///workspace".to_string(),
+		URI: "file:///workspace".to_string(),
 
-		Name:"workspace".to_string(),
+		Name: "workspace".to_string(),
 	};
 
 	let JSON = RoundTrip::JSON::Fn(&FolderRef);
 
 	assert_eq!(
 		Wire::Key::Fn(&JSON, "uri"),
-
 		serde_json::json!("file:///workspace")
 	);
 
@@ -139,21 +128,20 @@ fn Fn() {
 			"name": "workspace",
 			"uRI": "file:///workspace"
 		}),
-
 		&FolderRef,
 	);
 
 	let Place = Location {
-		URI:Url::parse("file:///doc.ts").expect("url"),
+		URI: Url::parse("file:///doc.ts").expect("url"),
 
-		Range:Range {
-			StartLineNumber:1,
+		Range: Range {
+			StartLineNumber: 1,
 
-			StartColumn:2,
+			StartColumn: 2,
 
-			EndLineNumber:3,
+			EndLineNumber: 3,
 
-			EndColumn:4,
+			EndColumn: 4,
 		},
 	};
 
@@ -161,7 +149,6 @@ fn Fn() {
 
 	assert_eq!(
 		Wire::Key::Fn(&JSON, "uri"),
-
 		serde_json::json!("file:///doc.ts")
 	);
 
@@ -177,7 +164,6 @@ fn Fn() {
 			},
 			"uRI": "file:///doc.ts"
 		}),
-
 		&Place,
 	);
 }

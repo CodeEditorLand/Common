@@ -11,11 +11,10 @@
 //!   `Electron`) hosts a renderer workbench (`Static`, `Bundled`, `Sky`,
 //!   `Embedded`, `Desktop`) with a Node-side extension host (`CocoonNode`,
 //!   `CocoonInProcess`, `None`) over a renderer transport (`TauriIPC`,
-//!   `TauriChannel`, `TauriEvents`, `VinegRPC`, `VinegRPCWeb`,
-//!   `ElectronIPC`).
-//! - `NoSink_Routes()` derives one row per numbered route, `R24` variant,
-//!   route preset, route alias and extra preset whose shape has no renderer
-//!   sink, from `Common::Domain::Route::Routes`; no hand route list exists.
+//!   `TauriChannel`, `TauriEvents`, `VinegRPC`, `VinegRPCWeb`, `ElectronIPC`).
+//! - `NoSink_Routes()` derives one row per numbered route, `R24` variant, route
+//!   preset, route alias and extra preset whose shape has no renderer sink,
+//!   from `Common::Domain::Route::Routes`; no hand route list exists.
 //! - `NodeBuiltinRow` / `NodeBuiltins`: the typed Node runtime builtin module
 //!   surfaces (`Node/<module>`) the workbench renderer may call through Node
 //!   builtins.
@@ -28,100 +27,74 @@
 //!   in `DeriveTransport` and runtime refusal stays with the owning Elements.
 
 /// Renderer shells that host a renderer relay sink.
-pub const Renderer_Shells:&[&str] = &["Electron", "Tauri"];
+pub const Renderer_Shells: &[&str] = &["Electron", "Tauri"];
 
 /// Workbench dimensions that host a renderer relay sink.
-pub const Renderer_Workbenches:&[&str] = &[
-	"Bundled",
-
-	"Desktop",
-
-	"Embedded",
-
-	"Sky",
-
-	"Static",
-];
+pub const Renderer_Workbenches: &[&str] =
+	&["Bundled", "Desktop", "Embedded", "Sky", "Static"];
 
 /// Extension-host dimensions that keep a Node-side ext-host relay sink.
-pub const Renderer_Extension_Hosts:&[&str] = &[
-	"CocoonInProcess",
-
-	"CocoonNode",
-
-	"None",
-];
+pub const Renderer_Extension_Hosts: &[&str] =
+	&["CocoonInProcess", "CocoonNode", "None"];
 
 /// Transport dimensions that carry a renderer relay sink.
-pub const Renderer_Transports:&[&str] = &[
+pub const Renderer_Transports: &[&str] = &[
 	"ElectronIPC",
-
 	"TauriChannel",
-
 	"TauriEvents",
-
 	"TauriIPC",
-
 	"VinegRPC",
-
 	"VinegRPCWeb",
 ];
 
 /// The typed reason of a route with no renderer relay sink.
-pub const Reason_No_Renderer_Sink:&str = "NoRendererRelaySink";
+pub const Reason_No_Renderer_Sink: &str = "NoRendererRelaySink";
 
 /// One typed route/preset reply policy row for a route with no renderer sink.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct NoSinkRow {
-
-	/// Route, `R24` variant, preset or alias name from `Common::Domain::Route`.
-	pub Route:&'static str,
+	/// Route, `R24` variant, preset or alias name from
+	/// `Common::Domain::Route`.
+	pub Route: &'static str,
 
 	/// Shell dimension of the route.
-	pub Shell:&'static str,
+	pub Shell: &'static str,
 
 	/// Workbench dimension of the route.
-	pub Workbench:&'static str,
+	pub Workbench: &'static str,
 
 	/// Extension-host dimension of the route.
-	pub ExtensionHost:&'static str,
+	pub ExtensionHost: &'static str,
 
 	/// Transport dimension of the route.
-	pub Transport:&'static str,
+	pub Transport: &'static str,
 
 	/// Reply policy of the route's renderer-reply surfaces.
-	pub ReplyPolicy:super::Mapping::ReplyPolicy::Enum,
+	pub ReplyPolicy: super::Mapping::ReplyPolicy::Enum,
 
 	/// Typed no-renderer-sink reason.
-	pub Reason:&'static str,
+	pub Reason: &'static str,
 }
 
 /// Whether a route shape hosts a renderer relay sink.
 pub fn Has_Renderer_Sink(
-	Shell:&str,
+	Shell: &str,
 
-	Workbench:&str,
+	Workbench: &str,
 
-	ExtensionHost:&str,
+	ExtensionHost: &str,
 
-	Transport:&str,
+	Transport: &str,
 ) -> bool {
-
 	Renderer_Shells.iter().any(|Each| *Each == Shell)
-
 		&& Renderer_Workbenches.iter().any(|Each| *Each == Workbench)
-
-		&& Renderer_Extension_Hosts
-			.iter()
-			.any(|Each| *Each == ExtensionHost)
-
+		&& Renderer_Extension_Hosts.iter().any(|Each| *Each == ExtensionHost)
 		&& Renderer_Transports.iter().any(|Each| *Each == Transport)
 }
 
 /// Every route/preset row with no renderer relay sink, in canonical order.
 pub fn NoSink_Routes() -> Vec<NoSinkRow> {
-
-	let mut Names:Vec<&'static str> = crate::Domain::Route::Routes::Rows()
+	let mut Names: Vec<&'static str> = crate::Domain::Route::Routes::Rows()
 		.into_iter()
 		.map(|(Name, _)| Name)
 		.collect();
@@ -132,7 +105,7 @@ pub fn NoSink_Routes() -> Vec<NoSinkRow> {
 		}
 	}
 
-	let mut Out:Vec<NoSinkRow> = Vec::new();
+	let mut Out: Vec<NoSinkRow> = Vec::new();
 
 	for Name in Names {
 		let Some(Shape) = crate::Domain::Route::Routes::Shape_Of(Name) else {
@@ -141,24 +114,21 @@ pub fn NoSink_Routes() -> Vec<NoSinkRow> {
 
 		if Has_Renderer_Sink(
 			&Shape.Shell,
-
 			&Shape.Workbench,
-
 			&Shape.ExtensionHost,
-
 			&Shape.Transport,
 		) {
 			continue;
 		}
 
 		Out.push(NoSinkRow {
-			Route:Name,
-			Shell:Shape.Shell,
-			Workbench:Shape.Workbench,
-			ExtensionHost:Shape.ExtensionHost,
-			Transport:Shape.Transport,
-			ReplyPolicy:super::Mapping::ReplyPolicy::Enum::RefuseNoRenderer,
-			Reason:Reason_No_Renderer_Sink,
+			Route: Name,
+			Shell: Shape.Shell,
+			Workbench: Shape.Workbench,
+			ExtensionHost: Shape.ExtensionHost,
+			Transport: Shape.Transport,
+			ReplyPolicy: super::Mapping::ReplyPolicy::Enum::RefuseNoRenderer,
+			Reason: Reason_No_Renderer_Sink,
 		});
 	}
 
@@ -166,34 +136,27 @@ pub fn NoSink_Routes() -> Vec<NoSinkRow> {
 }
 
 /// The typed reason of a Node runtime builtin module surface.
-pub const Reason_Node_Builtin:&str = "NodeBuiltinModule";
+pub const Reason_Node_Builtin: &str = "NodeBuiltinModule";
 
 /// One typed Node runtime builtin module surface row.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct NodeBuiltinRow {
-
 	/// Node builtin module name (`Node/<Module>`).
-	pub Module:&'static str,
+	pub Module: &'static str,
 
 	/// Typed reason.
-	pub Reason:&'static str,
+	pub Reason: &'static str,
 }
 
 /// Node runtime builtin module surfaces the renderer can call through Node.
-pub const NodeBuiltins:&[NodeBuiltinRow] = &[
-	NodeBuiltinRow { Module:"child_process", Reason:Reason_Node_Builtin },
-
-	NodeBuiltinRow { Module:"crypto", Reason:Reason_Node_Builtin },
-
-	NodeBuiltinRow { Module:"fs", Reason:Reason_Node_Builtin },
-
-	NodeBuiltinRow { Module:"http", Reason:Reason_Node_Builtin },
-
-	NodeBuiltinRow { Module:"net", Reason:Reason_Node_Builtin },
-
-	NodeBuiltinRow { Module:"os", Reason:Reason_Node_Builtin },
-
-	NodeBuiltinRow { Module:"worker_threads", Reason:Reason_Node_Builtin },
+pub const NodeBuiltins: &[NodeBuiltinRow] = &[
+	NodeBuiltinRow { Module: "child_process", Reason: Reason_Node_Builtin },
+	NodeBuiltinRow { Module: "crypto", Reason: Reason_Node_Builtin },
+	NodeBuiltinRow { Module: "fs", Reason: Reason_Node_Builtin },
+	NodeBuiltinRow { Module: "http", Reason: Reason_Node_Builtin },
+	NodeBuiltinRow { Module: "net", Reason: Reason_Node_Builtin },
+	NodeBuiltinRow { Module: "os", Reason: Reason_Node_Builtin },
+	NodeBuiltinRow { Module: "worker_threads", Reason: Reason_Node_Builtin },
 ];
 
 #[cfg(test)]
@@ -203,19 +166,31 @@ mod Test {
 	#[test]
 	fn renderer_sink_predicate_covers_route_shapes() {
 		assert!(super::Has_Renderer_Sink(
-			"Tauri", "Static", "CocoonNode", "TauriIPC"
+			"Tauri",
+			"Static",
+			"CocoonNode",
+			"TauriIPC"
 		));
 
 		assert!(!super::Has_Renderer_Sink(
-			"Browser", "Bundled", "CocoonNode", "WebSocketDirect"
+			"Browser",
+			"Bundled",
+			"CocoonNode",
+			"WebSocketDirect"
 		));
 
 		assert!(!super::Has_Renderer_Sink(
-			"Tauri", "Static", "WebWorker", "TauriIPC"
+			"Tauri",
+			"Static",
+			"WebWorker",
+			"TauriIPC"
 		));
 
 		assert!(!super::Has_Renderer_Sink(
-			"Tauri", "Server", "ServerNode", "ServerWS"
+			"Tauri",
+			"Server",
+			"ServerNode",
+			"ServerWS"
 		));
 	}
 
@@ -232,7 +207,6 @@ mod Test {
 
 			assert_eq!(
 				Row.ReplyPolicy,
-
 				super::super::Mapping::ReplyPolicy::Enum::RefuseNoRenderer
 			);
 
@@ -240,11 +214,8 @@ mod Test {
 
 			assert!(!super::Has_Renderer_Sink(
 				Row.Shell,
-
 				Row.Workbench,
-
 				Row.ExtensionHost,
-
 				Row.Transport
 			));
 		}
@@ -258,10 +229,12 @@ mod Test {
 
 			assert_eq!(Row.Reason, super::Reason_Node_Builtin);
 
-			assert!(!super::NodeBuiltins
-				.iter()
-				.skip(Index + 1)
-				.any(|Each| Each.Module == Row.Module));
+			assert!(
+				!super::NodeBuiltins
+					.iter()
+					.skip(Index + 1)
+					.any(|Each| Each.Module == Row.Module)
+			);
 		}
 	}
 }

@@ -34,19 +34,27 @@
 //! - No clock, IO, task spawn or payload inspection; recording never panics.
 
 /// Schema identifier of the ledger snapshot.
-pub const SCHEMA:&str = "land.effect-ledger/1";
+pub const SCHEMA: &str = "land.effect-ledger/1";
 
 /// Maximum retained entries in the process-wide ledger.
-pub const CAPACITY:usize = 1024;
+pub const CAPACITY: usize = 1024;
 
 /// Maximum characters retained for one correlation or target identifier.
-pub const TEXT_LIMIT:usize = 256;
+pub const TEXT_LIMIT: usize = 256;
 
 // One user-visible effect kind.
-Carrier::Define_Closed_Enum!(Kind, EditApplied, WorkspaceEdit, Dialog, Toast, CommandExecuted, FileStaged, ProviderRegistered);
+Carrier::Define_Closed_Enum!(
+	Kind,
+	EditApplied,
+	WorkspaceEdit,
+	Dialog,
+	Toast,
+	CommandExecuted,
+	FileStaged,
+	ProviderRegistered
+);
 
 impl Kind {
-
 	/// The wire spelling of this kind.
 	pub fn Text(self) -> &'static str {
 		match self {
@@ -67,7 +75,7 @@ impl Kind {
 	}
 
 	/// Parse one wire spelling.
-	pub fn Parse(Text:&str) -> Option<Kind> {
+	pub fn Parse(Text: &str) -> Option<Kind> {
 		Kind::ALL.iter().copied().find(|Each| Each.Text() == Text)
 	}
 }
@@ -75,58 +83,53 @@ impl Kind {
 /// One retained effect entry.
 #[derive(Clone, Debug, PartialEq, Eq)]
 struct Entry {
-
 	/// Effect kind.
-	Kind:Kind,
+	Kind: Kind,
 
 	/// Correlation/request identifier.
-	RequestID:String,
+	RequestID: String,
 
 	/// Effect target (document URI, command id, provider handle, path).
-	ID:String,
+	ID: String,
 
 	/// Multiplicity of identical records.
-	Count:u64,
+	Count: u64,
 }
 
 /// Bounded process-wide ledger state.
 struct State {
-
 	/// Retained entries, oldest first.
-	Entries:VecDeque<Entry>,
+	Entries: VecDeque<Entry>,
 
 	/// Entries evicted at capacity.
-	Evicted:u64,
+	Evicted: u64,
 }
 
 /// The process-wide effect ledger.
-static LEDGER:OnceLock<Mutex<State>> = OnceLock::new();
+static LEDGER: OnceLock<Mutex<State>> = OnceLock::new();
 
 /// Lock the ledger, initializing it once and recovering poisoning.
 fn Shared() -> MutexGuard<'static, State> {
-
 	LEDGER
 		.get_or_init(|| {
-			Mutex::new(State { Entries:VecDeque::new(), Evicted:0 })
+			Mutex::new(State { Entries: VecDeque::new(), Evicted: 0 })
 		})
 		.lock()
 		.unwrap_or_else(|Poisoned| Poisoned.into_inner())
 }
 
 /// Clip one identifier to the ledger text bound on a character boundary.
-fn Clip(Text:&str) -> String { Text.chars().take(TEXT_LIMIT).collect() }
+fn Clip(Text: &str) -> String { Text.chars().take(TEXT_LIMIT).collect() }
 
 /// Normalize one correlation/target identifier, falling back to `Fallback`.
-fn Normalize(Text:&str, Fallback:&str) -> String {
-
+fn Normalize(Text: &str, Fallback: &str) -> String {
 	let Clipped = Clip(Text.trim());
 
 	if Clipped.is_empty() { Clip(Fallback) } else { Clipped }
 }
 
 /// Record one applied effect for `RequestID` on target `ID`.
-pub fn Record(Kind:Kind, RequestID:&str, ID:&str) {
-
+pub fn Record(Kind: Kind, RequestID: &str, ID: &str) {
 	let Request = Normalize(RequestID, "uncorrelated");
 
 	let Target = Normalize(ID, &Request);
@@ -150,17 +153,16 @@ pub fn Record(Kind:Kind, RequestID:&str, ID:&str) {
 	State.Entries.push_back(Entry {
 		Kind,
 
-		RequestID:Request,
+		RequestID: Request,
 
-		ID:Target,
+		ID: Target,
 
-		Count:1,
+		Count: 1,
 	});
 }
 
 /// Retained total of `Kind` effects recorded for `RequestID`.
-pub fn Count(Kind:Kind, RequestID:&str) -> u64 {
-
+pub fn Count(Kind: Kind, RequestID: &str) -> u64 {
 	let Request = Clip(RequestID.trim());
 
 	Shared()
@@ -173,7 +175,6 @@ pub fn Count(Kind:Kind, RequestID:&str) -> u64 {
 
 /// Clear every retained effect entry and the eviction counter.
 pub fn Clear() {
-
 	let mut State = Shared();
 
 	State.Entries.clear();
@@ -183,10 +184,9 @@ pub fn Clear() {
 
 /// Snapshot of the ledger as external wire JSON.
 pub fn Snapshot() -> Value {
-
 	let State = Shared();
 
-	let Entries:Vec<Value> = State
+	let Entries: Vec<Value> = State
 		.Entries
 		.iter()
 		.map(|Each| {
@@ -199,10 +199,10 @@ pub fn Snapshot() -> Value {
 		})
 		.collect();
 
-	let mut Counters:Vec<Value> = Vec::new();
+	let mut Counters: Vec<Value> = Vec::new();
 
 	for Kind in Kind::ALL {
-		let mut Requests:Vec<&str> = State
+		let mut Requests: Vec<&str> = State
 			.Entries
 			.iter()
 			.filter(|Each| Each.Kind == *Kind)
@@ -214,10 +214,12 @@ pub fn Snapshot() -> Value {
 		Requests.dedup();
 
 		for RequestID in Requests {
-			let Count:u64 = State
+			let Count: u64 = State
 				.Entries
 				.iter()
-				.filter(|Each| Each.Kind == *Kind && Each.RequestID == RequestID)
+				.filter(|Each| {
+					Each.Kind == *Kind && Each.RequestID == RequestID
+				})
 				.map(|Each| Each.Count)
 				.sum();
 
@@ -229,7 +231,7 @@ pub fn Snapshot() -> Value {
 		}
 	}
 
-	let Duplicates:Vec<Value> = State
+	let Duplicates: Vec<Value> = State
 		.Entries
 		.iter()
 		.filter(|Each| Each.Count > 1)
@@ -256,10 +258,9 @@ pub fn Snapshot() -> Value {
 /// Every expected-once violation: counters whose total is not one and every
 /// duplicate target.
 pub fn Violations() -> Vec<Value> {
-
 	let Current = Snapshot();
 
-	let mut Violations:Vec<Value> = Vec::new();
+	let mut Violations: Vec<Value> = Vec::new();
 
 	if let Some(Counters) = Current.get("counters").and_then(Value::as_array) {
 		for Counter in Counters {
@@ -279,7 +280,6 @@ pub fn Violations() -> Vec<Value> {
 
 	if let Some(Duplicates) =
 		Current.get("duplicates").and_then(Value::as_array)
-
 	{
 		for Duplicate in Duplicates {
 			Violations.push(json!({
@@ -299,7 +299,7 @@ pub fn Violations() -> Vec<Value> {
 mod Test {
 	use super::*;
 
-	static TEST_LOCK:Mutex<()> = Mutex::new(());
+	static TEST_LOCK: Mutex<()> = Mutex::new(());
 
 	fn Lock() -> MutexGuard<'static, ()> {
 		TEST_LOCK.lock().unwrap_or_else(|Poisoned| Poisoned.into_inner())
@@ -349,7 +349,6 @@ mod Test {
 					Each["kind"] == "Dialog" && Each["requestId"] == "r2"
 				})
 				.expect("dialog counter")["count"],
-
 			2
 		);
 
@@ -369,9 +368,7 @@ mod Test {
 		for Index in 0..(CAPACITY + 5) {
 			Record(
 				Kind::CommandExecuted,
-
 				&format!("r-{Index}"),
-
 				&format!("c-{Index}"),
 			);
 		}

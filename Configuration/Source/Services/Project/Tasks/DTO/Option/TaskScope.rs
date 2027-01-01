@@ -4,7 +4,6 @@
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[repr(u8)]
 pub enum OptionTaskScope {
-
 	/// The task is available globally.
 	Global = 1,
 
@@ -16,5 +15,4 @@ pub enum OptionTaskScope {
 }
 
 use serde::{Deserialize, Serialize};
-
 use serde_json::Value;

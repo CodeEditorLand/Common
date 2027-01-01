@@ -3,7 +3,6 @@
 use std::sync::{Arc, Mutex};
 
 use async_trait::async_trait;
-
 use serde_json::{Value, json};
 
 use crate::{
@@ -14,16 +13,19 @@ use crate::{
 	Environment,
 	Error::Common,
 };
-
 use super::Fn as Update;
 
 /// Records the arguments the update effect forwarded to the provider.
 #[derive(Default)]
 struct RecordingProvider {
-
 	Last: Mutex<
-		Option<(String, Value, Target::Enum, Overrides::DTOOverrides, Option<bool>)>,
-
+		Option<(
+			String,
+			Value,
+			Target::Enum,
+			Overrides::DTOOverrides,
+			Option<bool>,
+		)>,
 	>,
 }
 
@@ -31,13 +33,12 @@ impl Environment::RuntimeEnvironment for RecordingProvider {}
 
 #[async_trait]
 impl Provider::ConfigurationProvider for RecordingProvider {
-
 	async fn GetConfigurationValue(
 		&self,
 
-		_Section:Option<String>,
+		_Section: Option<String>,
 
-		_Overrides:Overrides::DTOOverrides,
+		_Overrides: Overrides::DTOOverrides,
 	) -> Result<Value, Common::ErrorCommon> {
 		Store::Foundation::Discard::Ack_With::Fn::<Common::ErrorCommon>(
 			Store::Foundation::Discard::Reason::DiscardReasonRow::New(
@@ -49,15 +50,15 @@ impl Provider::ConfigurationProvider for RecordingProvider {
 	async fn UpdateConfigurationValue(
 		&self,
 
-		Key:String,
+		Key: String,
 
-		ValueToSet:Value,
+		ValueToSet: Value,
 
-		Target:Target::Enum,
+		Target: Target::Enum,
 
-		Overrides:Overrides::DTOOverrides,
+		Overrides: Overrides::DTOOverrides,
 
-		ScopeToLanguage:Option<bool>,
+		ScopeToLanguage: Option<bool>,
 	) -> Result<(), Common::ErrorCommon> {
 		*self.Last.lock().expect("lock") =
 			Some((Key, ValueToSet, Target, Overrides, ScopeToLanguage));
@@ -70,35 +71,25 @@ impl Provider::ConfigurationProvider for RecordingProvider {
 /// value, and the key, value, overrides and language flag are forwarded.
 #[tokio::test]
 async fn NumericTargetsDecodeToTheirDeclaredVariants() {
-
 	for (Wire, Expected) in [
 		(1u32, Target::Enum::UserLocal),
-
 		(2, Target::Enum::User),
-
 		(3, Target::Enum::Workspace),
-
 		(4, Target::Enum::WorkspaceFolder),
-
 		(5, Target::Enum::Default),
-
 		(6, Target::Enum::Memory),
-
 		(7, Target::Enum::Policy),
 	] {
 		let Provider = Arc::new(RecordingProvider::default());
 
-		let Capability:Arc<dyn Provider::ConfigurationProvider> = Provider.clone();
+		let Capability: Arc<dyn Provider::ConfigurationProvider> =
+			Provider.clone();
 
 		Update(
 			"editor.tabSize".to_string(),
-
 			json!(8),
-
 			Wire,
-
 			json!({ "overrideIdentifier": "rust" }),
-
 			Some(true),
 		)
 		.Apply(Capability)
@@ -124,27 +115,22 @@ async fn NumericTargetsDecodeToTheirDeclaredVariants() {
 /// provider is invoked.
 #[tokio::test]
 async fn UnknownNumericTargetIsRefusedBeforeTheProviderRuns() {
-
 	for Wire in [0u32, 8, u32::MAX] {
 		let Provider = Arc::new(RecordingProvider::default());
 
-		let Capability:Arc<dyn Provider::ConfigurationProvider> = Provider.clone();
+		let Capability: Arc<dyn Provider::ConfigurationProvider> =
+			Provider.clone();
 
 		match Update(
 			"editor.tabSize".to_string(),
-
 			json!(8),
-
 			Wire,
-
 			json!({}),
-
 			None,
 		)
 		.Apply(Capability)
 		.await
 		.expect_err("unknown target must be refused")
-
 		{
 			Common::ErrorCommon::InvalidArgument { ArgumentName, Reason } => {
 				assert_eq!(ArgumentName, "Target");

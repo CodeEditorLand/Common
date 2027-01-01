@@ -2,13 +2,14 @@
 //!
 //! ## Contract
 //!
-//! - `RetryConfigurationRow` carries `MaximumAttempts`, `BaseDelay`, `MaximumDelay` and
-//!   `JitterEnabled`.
+//! - `RetryConfigurationRow` carries `MaximumAttempts`, `BaseDelay`,
+//!   `MaximumDelay` and `JitterEnabled`.
 //! - `Default` yields 3 attempts, 100 ms base delay, 10 s maximum delay and
 //!   jitter enabled.
-//! - `From<&Transport::Config::MessageConfiguration>` projects `MaximumRetries`,
-//!   `RetryBaseDelay`, `RetryMaximumDelay` and `RetryJitterEnabled` from the
-//!   shared configuration; the shared configuration is the authority.
+//! - `From<&Transport::Config::MessageConfiguration>` projects
+//!   `MaximumRetries`, `RetryBaseDelay`, `RetryMaximumDelay` and
+//!   `RetryJitterEnabled` from the shared configuration; the shared
+//!   configuration is the authority.
 //! - `Validate() -> Result<(), String>`: refuses zero `MaximumAttempts`, a zero
 //!   `BaseDelay` or `MaximumDelay`, and a `MaximumDelay` below `BaseDelay`
 //!   (mechanism: `Result`).
@@ -22,18 +23,17 @@
 /// Configuration for retry behaviour.
 #[derive(Debug, Clone)]
 pub struct RetryConfigurationRow {
-
 	/// Maximum number of retry attempts.
-	pub MaximumAttempts:u32,
+	pub MaximumAttempts: u32,
 
 	/// Base delay for exponential backoff.
-	pub BaseDelay:Duration,
+	pub BaseDelay: Duration,
 
 	/// Maximum delay cap.
-	pub MaximumDelay:Duration,
+	pub MaximumDelay: Duration,
 
 	/// Whether to add jitter to retry delays.
-	pub JitterEnabled:bool,
+	pub JitterEnabled: bool,
 }
 
 /// `Default` yields 3 attempts, 100 ms base delay, 10 s maximum delay and

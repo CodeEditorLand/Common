@@ -9,35 +9,33 @@
 
 #[test]
 fn Fn() {
-
 	use Common::Window::DTO::Session::QuickPickSession::SessionQuickPickSession as Session;
-
 	use TestSupport::{RoundTrip, Wire};
 
 	let Full = Session {
-		ID:9,
+		ID: 9,
 
-		Items:vec![serde_json::json!({"label": "One"})],
+		Items: vec![serde_json::json!({"label": "One"})],
 
-		ActiveItems:vec!["one".to_string()],
+		ActiveItems: vec!["one".to_string()],
 
-		SelectedItems:vec!["two".to_string()],
+		SelectedItems: vec!["two".to_string()],
 
-		Value:"o".to_string(),
+		Value: "o".to_string(),
 
-		Title:Some("Choose".to_string()),
+		Title: Some("Choose".to_string()),
 
-		PlaceHolder:Some("Pick an item".to_string()),
+		PlaceHolder: Some("Pick an item".to_string()),
 
-		CanSelectMany:true,
+		CanSelectMany: true,
 
-		ValidationMessage:Some("Required".to_string()),
+		ValidationMessage: Some("Required".to_string()),
 
-		Severity:Some(2),
+		Severity: Some(2),
 
-		ValueSelection:Some((1, 3)),
+		ValueSelection: Some((1, 3)),
 
-		Busy:Some(true),
+		Busy: Some(true),
 	};
 
 	let JSON = RoundTrip::JSON::Fn(&Full);
@@ -48,7 +46,6 @@ fn Fn() {
 
 	assert_eq!(
 		Wire::Key::Fn(&JSON, "selectedItems"),
-
 		serde_json::json!(["two"])
 	);
 
@@ -56,19 +53,16 @@ fn Fn() {
 
 	assert_eq!(
 		Wire::Key::Fn(&JSON, "placeHolder"),
-
 		serde_json::json!("Pick an item")
 	);
 
 	assert_eq!(
 		Wire::Key::Fn(&JSON, "validationMessage"),
-
 		serde_json::json!("Required")
 	);
 
 	assert_eq!(
 		Wire::Key::Fn(&JSON, "valueSelection"),
-
 		serde_json::json!([1, 3])
 	);
 
@@ -87,13 +81,13 @@ fn Fn() {
 	assert_eq!(Object.len(), 10);
 
 	let Edge = Session {
-		ID:2,
+		ID: 2,
 
-		Value:"abc".to_string(),
+		Value: "abc".to_string(),
 
-		ValueSelection:Some((1, 1)),
+		ValueSelection: Some((1, 1)),
 
-		Busy:Some(false),
+		Busy: Some(false),
 
 		..Default::default()
 	};
@@ -102,7 +96,6 @@ fn Fn() {
 
 	assert_eq!(
 		Wire::Key::Fn(&JSON, "valueSelection"),
-
 		serde_json::json!([1, 1])
 	);
 
@@ -112,17 +105,11 @@ fn Fn() {
 
 	for (Key, Bad) in [
 		("valueSelection", serde_json::json!("2,5")),
-
 		("valueSelection", serde_json::json!([2])),
-
 		("valueSelection", serde_json::json!([2, 5, 7])),
-
 		("valueSelection", serde_json::json!([-1, 5])),
-
 		("valueSelection", serde_json::json!([2, 5.5])),
-
 		("busy", serde_json::json!("yes")),
-
 		("busy", serde_json::json!(1)),
 	] {
 		let mut JSON = Base.clone();
@@ -131,7 +118,6 @@ fn Fn() {
 
 		assert!(
 			serde_json::from_value::<Session>(JSON).is_err(),
-
 			"expected refusal for {Key}"
 		);
 	}

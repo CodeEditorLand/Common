@@ -4,12 +4,11 @@
 /// key).
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct ReferenceProxyRef {
-
 	/// The proxy name (`createProxyIdentifier('MainThreadX')`).
-	pub ID:String,
+	pub ID: String,
 
 	/// The shape interface named in the proxy declaration, or empty.
-	pub Interface:String,
+	pub Interface: String,
 }
 
 /// A proxy reference with the given id and interface.

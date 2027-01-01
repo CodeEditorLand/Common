@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Trait: Environment::RuntimeEnvironment + Send + Sync` declares the shell-integration
-//!   surface: `RegisterShellIntegration`, `GetShellIntegration`,
-//!   `ExecuteCommand` and `GetShellType`.
+//! - `Trait: Environment::RuntimeEnvironment + Send + Sync` declares the
+//!   shell-integration surface: `RegisterShellIntegration`,
+//!   `GetShellIntegration`, `ExecuteCommand` and `GetShellType`.
 //! - `MUST` identify a terminal by the host's `TerminalID` (mechanism: shared
 //!   `u64` parameter type).
 //! - `MUST` return `Ok(None)` when a terminal has no active shell integration
@@ -31,45 +31,47 @@ pub mod DTO;
 
 /// The terminal shell-integration contract for an environment component.
 #[async_trait]
-pub trait TerminalShellIntegrationTrait: Environment::RuntimeEnvironment + Send + Sync {
-
+pub trait TerminalShellIntegrationTrait:
+	Environment::RuntimeEnvironment + Send + Sync {
 	/// Registers a shell-integration provider for `TerminalID`.
 	async fn RegisterShellIntegration(
 		&self,
 
-		TerminalID:u64,
+		TerminalID: u64,
 
-		ProviderHandle:u32,
+		ProviderHandle: u32,
 
-		SideCarIdentifier:String,
+		SideCarIdentifier: String,
 	) -> Result<(), Common::ErrorCommon>;
 
 	/// Returns the shell-integration state for `TerminalID`, or `None`.
 	async fn GetShellIntegration(
 		&self,
 
-		TerminalID:u64,
+		TerminalID: u64,
 	) -> Result<Option<Value>, Common::ErrorCommon>;
 
 	/// Executes `CommandLine` in `TerminalID` through its shell integration.
 	async fn ExecuteCommand(
 		&self,
 
-		TerminalID:u64,
+		TerminalID: u64,
 
-		CommandLine:String,
+		CommandLine: String,
 	) -> Result<(), Common::ErrorCommon>;
 
 	/// Returns the shell type for `TerminalID`, or `None` when unknown.
 	async fn GetShellType(
 		&self,
 
-		TerminalID:u64,
-	) -> Result<Option<DTO::TerminalShellType::DTOTerminalShellType>, Common::ErrorCommon>;
+		TerminalID: u64,
+	) -> Result<
+		Option<DTO::TerminalShellType::DTOTerminalShellType>,
+		Common::ErrorCommon,
+	>;
 }
 
 use async_trait::async_trait;
-
 use serde_json::Value;
 
 use crate::{Environment, Error::Common};

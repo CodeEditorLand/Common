@@ -8,9 +8,9 @@
 //!   Unix/Windows, `WASM` on `wasm32`, and `Unknown` never.
 //! - `ListAvailableTransports() -> Vec<Enum>` and `ListAvailable() ->
 //!   Vec<Enum>`: list the available kinds in `gRPC`, `IPC`, `WASM` order.
-//! - `DetectEnvironment() -> Info::EnvironmentInfo`: reports `Platform::Current`,
-//!   `IsDesktop = !wasm32`, and on `wasm32` `IsWeb = true` with default browser
-//!   capabilities.
+//! - `DetectEnvironment() -> Info::EnvironmentInfo`: reports
+//!   `Platform::Current`, `IsDesktop = !wasm32`, and on `wasm32` `IsWeb = true`
+//!   with default browser capabilities.
 //!
 //! ## Limits
 //!
@@ -26,4 +26,8 @@ mod ImplTrait;
 
 mod ListAvailable;
 
-use crate::Transport::Type::{Detector, Detector::TypeDetector as _, TransportMessageEnum};
+use crate::Transport::Type::{
+	Detector,
+	Detector::TypeDetector as _,
+	TransportMessageEnum,
+};

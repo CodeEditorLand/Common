@@ -10,4 +10,4 @@
 //!   of an incoming flags field and `Build` owns assembling the header.
 
 /// The sampled flag set (`01`).
-pub const Const:&str = "01";
+pub const Const: &str = "01";

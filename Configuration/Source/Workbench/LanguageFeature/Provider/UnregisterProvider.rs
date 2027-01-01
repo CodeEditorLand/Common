@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(Handle) -> Action::EffectActionRow<...>`: create an effect that unregisters the
-//!   provider registered under `Handle`, resolving to `()`.
+//! - `Fn(Handle) -> Action::EffectActionRow<...>`: create an effect that
+//!   unregisters the provider registered under `Handle`, resolving to `()`.
 //! - `MUST` forward `Handle` unchanged to `Registry::UnregisterProvider`.
 //!
 //! ## Limits
@@ -23,12 +23,17 @@
 /// # Returns
 /// An `Action::EffectActionRow` that resolves to `()` on success.
 pub fn Fn(
-	Handle:u32,
-) -> Action::EffectActionRow<Arc<dyn Registry::ContractRegistryTrait>, Common::ErrorCommon, ()> {
-
-	Action::EffectActionRow::New(Arc::new(move |Registry:Arc<dyn Registry::ContractRegistryTrait>| {
-		Box::pin(async move { Registry.UnregisterProvider(Handle).await })
-	}))
+	Handle: u32,
+) -> Action::EffectActionRow<
+	Arc<dyn Registry::ContractRegistryTrait>,
+	Common::ErrorCommon,
+	(),
+> {
+	Action::EffectActionRow::New(Arc::new(
+		move |Registry: Arc<dyn Registry::ContractRegistryTrait>| {
+			Box::pin(async move { Registry.UnregisterProvider(Handle).await })
+		},
+	))
 }
 
 use std::sync::Arc;

@@ -14,751 +14,703 @@
 //!   therefore have no row here; see the task report for the follow-up.
 
 /// Every authored value-type converter family, in family order.
-pub const Rows:&[Row::ConverterRowRow] = &[
+pub const Rows: &[Row::ConverterRowRow] = &[
 	Row::ConverterRowRow {
+		Family: "Position",
 
-		Family:"Position",
+		Upstream: "Position",
 
-		Upstream:"Position",
+		Source: "Dependency/Microsoft/Dependency/Editor/src/vs/workbench/api/common/extHostTypes/position.ts",
 
-		Source:"Dependency/Microsoft/Dependency/Editor/src/vs/workbench/api/common/extHostTypes/position.ts",
+		DTO_Type: "Common::LanguageFeature::DTO::Position::DTOPosition",
 
-		DTO_Type:"Common::LanguageFeature::DTO::Position::DTOPosition",
+		DTO_Family: "LanguageFeature",
 
-		DTO_Family:"LanguageFeature",
+		DTO_Key: "Span::Position::DTOPosition",
 
-		DTO_Key:"Span::Position::DTOPosition",
+		Rust: true,
 
-		Rust:true,
-
-		Fields:&[
+		Fields: &[
 			Field {
-				Upstream:"line",
+				Upstream: "line",
 
-				Wire:"lineNumber",
+				Wire: "lineNumber",
 
-				DTO:"LineNumber",
+				DTO: "LineNumber",
 
-				Kind:Kind::Number,
+				Kind: Kind::Number,
 
-				Transform:Transform::Identity,
+				Transform: Transform::Identity,
 
-				Wire_Transform:Transform::SubtractOne,
+				Wire_Transform: Transform::SubtractOne,
 			},
-
 			Field {
-				Upstream:"character",
+				Upstream: "character",
 
-				Wire:"column",
+				Wire: "column",
 
-				DTO:"Column",
+				DTO: "Column",
 
-				Kind:Kind::Number,
+				Kind: Kind::Number,
 
-				Transform:Transform::Identity,
+				Transform: Transform::Identity,
 
-				Wire_Transform:Transform::SubtractOne,
+				Wire_Transform: Transform::SubtractOne,
 			},
 		],
 
-		Defaults:&[],
+		Defaults: &[],
 	},
-
 	Row::ConverterRowRow {
+		Family: "Range",
 
-		Family:"Range",
+		Upstream: "Range",
 
-		Upstream:"Range",
+		Source: "Dependency/Microsoft/Dependency/Editor/src/vs/workbench/api/common/extHostTypes/range.ts",
 
-		Source:"Dependency/Microsoft/Dependency/Editor/src/vs/workbench/api/common/extHostTypes/range.ts",
+		DTO_Type: "Common::LanguageFeature::DTO::Range::DTORange",
 
-		DTO_Type:"Common::LanguageFeature::DTO::Range::DTORange",
+		DTO_Family: "LanguageFeature",
 
-		DTO_Family:"LanguageFeature",
+		DTO_Key: "Span::Range::DTORange",
 
-		DTO_Key:"Span::Range::DTORange",
+		Rust: true,
 
-		Rust:true,
-
-		Fields:&[
+		Fields: &[
 			Field {
-				Upstream:"start.line",
+				Upstream: "start.line",
 
-				Wire:"startLineNumber",
+				Wire: "startLineNumber",
 
-				DTO:"StartLineNumber",
+				DTO: "StartLineNumber",
 
-				Kind:Kind::Number,
+				Kind: Kind::Number,
 
-				Transform:Transform::Identity,
+				Transform: Transform::Identity,
 
-				Wire_Transform:Transform::SubtractOne,
+				Wire_Transform: Transform::SubtractOne,
 			},
-
 			Field {
-				Upstream:"start.character",
+				Upstream: "start.character",
 
-				Wire:"startColumn",
+				Wire: "startColumn",
 
-				DTO:"StartColumn",
+				DTO: "StartColumn",
 
-				Kind:Kind::Number,
+				Kind: Kind::Number,
 
-				Transform:Transform::Identity,
+				Transform: Transform::Identity,
 
-				Wire_Transform:Transform::SubtractOne,
+				Wire_Transform: Transform::SubtractOne,
 			},
-
 			Field {
-				Upstream:"end.line",
+				Upstream: "end.line",
 
-				Wire:"endLineNumber",
+				Wire: "endLineNumber",
 
-				DTO:"EndLineNumber",
+				DTO: "EndLineNumber",
 
-				Kind:Kind::Number,
+				Kind: Kind::Number,
 
-				Transform:Transform::Identity,
+				Transform: Transform::Identity,
 
-				Wire_Transform:Transform::SubtractOne,
+				Wire_Transform: Transform::SubtractOne,
 			},
-
 			Field {
-				Upstream:"end.character",
+				Upstream: "end.character",
 
-				Wire:"endColumn",
+				Wire: "endColumn",
 
-				DTO:"EndColumn",
+				DTO: "EndColumn",
 
-				Kind:Kind::Number,
+				Kind: Kind::Number,
 
-				Transform:Transform::Identity,
+				Transform: Transform::Identity,
 
-				Wire_Transform:Transform::SubtractOne,
+				Wire_Transform: Transform::SubtractOne,
 			},
 		],
 
-		Defaults:&[],
+		Defaults: &[],
 	},
-
 	Row::ConverterRowRow {
+		Family: "Selection",
 
-		Family:"Selection",
+		Upstream: "Selection",
 
-		Upstream:"Selection",
+		Source: "Dependency/Microsoft/Dependency/Editor/src/vs/workbench/api/common/extHostTypes/selection.ts",
 
-		Source:"Dependency/Microsoft/Dependency/Editor/src/vs/workbench/api/common/extHostTypes/selection.ts",
+		DTO_Type: "SelectionWire",
 
-		DTO_Type:"SelectionWire",
+		DTO_Family: "",
 
-		DTO_Family:"",
+		DTO_Key: "",
 
-		DTO_Key:"",
+		Rust: false,
 
-		Rust:false,
-
-		Fields:&[
+		Fields: &[
 			Field {
-				Upstream:"anchor.line",
+				Upstream: "anchor.line",
 
-				Wire:"selectionStartLineNumber",
+				Wire: "selectionStartLineNumber",
 
-				DTO:"selectionStartLineNumber",
+				DTO: "selectionStartLineNumber",
 
-				Kind:Kind::Number,
+				Kind: Kind::Number,
 
-				Transform:Transform::AddOne,
+				Transform: Transform::AddOne,
 
-				Wire_Transform:Transform::Identity,
+				Wire_Transform: Transform::Identity,
 			},
-
 			Field {
-				Upstream:"anchor.character",
+				Upstream: "anchor.character",
 
-				Wire:"selectionStartColumn",
+				Wire: "selectionStartColumn",
 
-				DTO:"selectionStartColumn",
+				DTO: "selectionStartColumn",
 
-				Kind:Kind::Number,
+				Kind: Kind::Number,
 
-				Transform:Transform::AddOne,
+				Transform: Transform::AddOne,
 
-				Wire_Transform:Transform::Identity,
+				Wire_Transform: Transform::Identity,
 			},
-
 			Field {
-				Upstream:"active.line",
+				Upstream: "active.line",
 
-				Wire:"positionLineNumber",
+				Wire: "positionLineNumber",
 
-				DTO:"positionLineNumber",
+				DTO: "positionLineNumber",
 
-				Kind:Kind::Number,
+				Kind: Kind::Number,
 
-				Transform:Transform::AddOne,
+				Transform: Transform::AddOne,
 
-				Wire_Transform:Transform::Identity,
+				Wire_Transform: Transform::Identity,
 			},
-
 			Field {
-				Upstream:"active.character",
+				Upstream: "active.character",
 
-				Wire:"positionColumn",
+				Wire: "positionColumn",
 
-				DTO:"positionColumn",
+				DTO: "positionColumn",
 
-				Kind:Kind::Number,
+				Kind: Kind::Number,
 
-				Transform:Transform::AddOne,
+				Transform: Transform::AddOne,
 
-				Wire_Transform:Transform::Identity,
+				Wire_Transform: Transform::Identity,
 			},
 		],
 
-		Defaults:&[],
+		Defaults: &[],
 	},
-
 	Row::ConverterRowRow {
+		Family: "Location",
 
-		Family:"Location",
+		Upstream: "Location",
 
-		Upstream:"Location",
+		Source: "Dependency/Microsoft/Dependency/Editor/src/vs/workbench/api/common/extHostTypes/location.ts",
 
-		Source:"Dependency/Microsoft/Dependency/Editor/src/vs/workbench/api/common/extHostTypes/location.ts",
+		DTO_Type: "Common::LanguageFeature::DTO::Location::DTOLocation",
 
-		DTO_Type:"Common::LanguageFeature::DTO::Location::DTOLocation",
+		DTO_Family: "LanguageFeature",
 
-		DTO_Family:"LanguageFeature",
+		DTO_Key: "Span::Location::DTOLocation",
 
-		DTO_Key:"Span::Location::DTOLocation",
+		Rust: true,
 
-		Rust:true,
-
-		Fields:&[
+		Fields: &[
 			Field {
-				Upstream:"uri",
+				Upstream: "uri",
 
-				Wire:"uri",
+				Wire: "uri",
 
-				DTO:"URI",
+				DTO: "URI",
 
-				Kind:Kind::Url,
+				Kind: Kind::Url,
 
-				Transform:Transform::Identity,
+				Transform: Transform::Identity,
 
-				Wire_Transform:Transform::Identity,
+				Wire_Transform: Transform::Identity,
 			},
-
 			Field {
-				Upstream:"range",
+				Upstream: "range",
 
-				Wire:"range",
+				Wire: "range",
 
-				DTO:"Range",
+				DTO: "Range",
 
-				Kind:Kind::Range,
+				Kind: Kind::Range,
 
-				Transform:Transform::Identity,
+				Transform: Transform::Identity,
 
-				Wire_Transform:Transform::Identity,
+				Wire_Transform: Transform::Identity,
 			},
 		],
 
-		Defaults:&[],
+		Defaults: &[],
 	},
-
 	Row::ConverterRowRow {
+		Family: "TextEdit",
 
-		Family:"TextEdit",
+		Upstream: "TextEdit",
 
-		Upstream:"TextEdit",
+		Source: "Dependency/Microsoft/Dependency/Editor/src/vs/workbench/api/common/extHostTypes/textEdit.ts",
 
-		Source:"Dependency/Microsoft/Dependency/Editor/src/vs/workbench/api/common/extHostTypes/textEdit.ts",
+		DTO_Type: "Common::LanguageFeature::DTO::TextEdit::DTOTextEdit",
 
-		DTO_Type:"Common::LanguageFeature::DTO::TextEdit::DTOTextEdit",
+		DTO_Family: "LanguageFeature",
 
-		DTO_Family:"LanguageFeature",
+		DTO_Key: "Span::TextEdit::DTOTextEdit",
 
-		DTO_Key:"Span::TextEdit::DTOTextEdit",
+		Rust: true,
 
-		Rust:true,
-
-		Fields:&[
+		Fields: &[
 			Field {
-				Upstream:"range",
+				Upstream: "range",
 
-				Wire:"range",
+				Wire: "range",
 
-				DTO:"Range",
+				DTO: "Range",
 
-				Kind:Kind::Range,
+				Kind: Kind::Range,
 
-				Transform:Transform::Identity,
+				Transform: Transform::Identity,
 
-				Wire_Transform:Transform::Identity,
+				Wire_Transform: Transform::Identity,
 			},
-
 			Field {
-				Upstream:"newText",
+				Upstream: "newText",
 
-				Wire:"newText",
+				Wire: "newText",
 
-				DTO:"NewText",
+				DTO: "NewText",
 
-				Kind:Kind::Text,
+				Kind: Kind::Text,
 
-				Transform:Transform::Identity,
+				Transform: Transform::Identity,
 
-				Wire_Transform:Transform::Identity,
+				Wire_Transform: Transform::Identity,
 			},
 		],
 
-		Defaults:&[],
+		Defaults: &[],
 	},
-
 	Row::ConverterRowRow {
+		Family: "Diagnostic",
 
-		Family:"Diagnostic",
+		Upstream: "Diagnostic",
 
-		Upstream:"Diagnostic",
+		Source: "Dependency/Microsoft/Dependency/Editor/src/vs/workbench/api/common/extHostTypes/diagnostic.ts",
 
-		Source:"Dependency/Microsoft/Dependency/Editor/src/vs/workbench/api/common/extHostTypes/diagnostic.ts",
+		DTO_Type: "Common::Diagnostic::DTO::MarkerData::DTOMarkerData",
 
-		DTO_Type:"Common::Diagnostic::DTO::MarkerData::DTOMarkerData",
+		DTO_Family: "Diagnostic",
 
-		DTO_Family:"Diagnostic",
+		DTO_Key: "MarkerData::DTOMarkerData",
 
-		DTO_Key:"MarkerData::DTOMarkerData",
+		Rust: true,
 
-		Rust:true,
-
-		Fields:&[
+		Fields: &[
 			Field {
-				Upstream:"range.start.line",
+				Upstream: "range.start.line",
 
-				Wire:"startLineNumber",
+				Wire: "startLineNumber",
 
-				DTO:"StartLineNumber",
+				DTO: "StartLineNumber",
 
-				Kind:Kind::Number,
+				Kind: Kind::Number,
 
-				Transform:Transform::AddOne,
+				Transform: Transform::AddOne,
 
-				Wire_Transform:Transform::Identity,
+				Wire_Transform: Transform::Identity,
 			},
-
 			Field {
-				Upstream:"range.start.character",
+				Upstream: "range.start.character",
 
-				Wire:"startColumn",
+				Wire: "startColumn",
 
-				DTO:"StartColumn",
+				DTO: "StartColumn",
 
-				Kind:Kind::Number,
+				Kind: Kind::Number,
 
-				Transform:Transform::AddOne,
+				Transform: Transform::AddOne,
 
-				Wire_Transform:Transform::Identity,
+				Wire_Transform: Transform::Identity,
 			},
-
 			Field {
-				Upstream:"range.end.line",
+				Upstream: "range.end.line",
 
-				Wire:"endLineNumber",
+				Wire: "endLineNumber",
 
-				DTO:"EndLineNumber",
+				DTO: "EndLineNumber",
 
-				Kind:Kind::Number,
+				Kind: Kind::Number,
 
-				Transform:Transform::AddOne,
+				Transform: Transform::AddOne,
 
-				Wire_Transform:Transform::Identity,
+				Wire_Transform: Transform::Identity,
 			},
-
 			Field {
-				Upstream:"range.end.character",
+				Upstream: "range.end.character",
 
-				Wire:"endColumn",
+				Wire: "endColumn",
 
-				DTO:"EndColumn",
+				DTO: "EndColumn",
 
-				Kind:Kind::Number,
+				Kind: Kind::Number,
 
-				Transform:Transform::AddOne,
+				Transform: Transform::AddOne,
 
-				Wire_Transform:Transform::Identity,
+				Wire_Transform: Transform::Identity,
 			},
-
 			Field {
-				Upstream:"message",
+				Upstream: "message",
 
-				Wire:"message",
+				Wire: "message",
 
-				DTO:"Message",
+				DTO: "Message",
 
-				Kind:Kind::Text,
+				Kind: Kind::Text,
 
-				Transform:Transform::Identity,
+				Transform: Transform::Identity,
 
-				Wire_Transform:Transform::Identity,
+				Wire_Transform: Transform::Identity,
 			},
-
 			Field {
-				Upstream:"severity",
+				Upstream: "severity",
 
-				Wire:"severity",
+				Wire: "severity",
 
-				DTO:"Severity",
+				DTO: "Severity",
 
-				Kind:Kind::Number,
+				Kind: Kind::Number,
 
-				Transform:Transform::Severity,
+				Transform: Transform::Severity,
 
-				Wire_Transform:Transform::Identity,
+				Wire_Transform: Transform::Identity,
 			},
-
 			Field {
-				Upstream:"source",
+				Upstream: "source",
 
-				Wire:"source",
+				Wire: "source",
 
-				DTO:"Source",
+				DTO: "Source",
 
-				Kind:Kind::OptionalText,
+				Kind: Kind::OptionalText,
 
-				Transform:Transform::Identity,
+				Transform: Transform::Identity,
 
-				Wire_Transform:Transform::Identity,
+				Wire_Transform: Transform::Identity,
 			},
-
 			Field {
-				Upstream:"code",
+				Upstream: "code",
 
-				Wire:"code",
+				Wire: "code",
 
-				DTO:"Code",
+				DTO: "Code",
 
-				Kind:Kind::OptionalOpaque,
+				Kind: Kind::OptionalOpaque,
 
-				Transform:Transform::Identity,
+				Transform: Transform::Identity,
 
-				Wire_Transform:Transform::Identity,
+				Wire_Transform: Transform::Identity,
 			},
-
 			Field {
-				Upstream:"tags",
+				Upstream: "tags",
 
-				Wire:"tags",
+				Wire: "tags",
 
-				DTO:"Tags",
+				DTO: "Tags",
 
-				Kind:Kind::OptionalNumberList,
+				Kind: Kind::OptionalNumberList,
 
-				Transform:Transform::Identity,
+				Transform: Transform::Identity,
 
-				Wire_Transform:Transform::Identity,
+				Wire_Transform: Transform::Identity,
 			},
-
 			Field {
-				Upstream:"relatedInformation",
+				Upstream: "relatedInformation",
 
-				Wire:"relatedInformation",
+				Wire: "relatedInformation",
 
-				DTO:"RelatedInformation",
+				DTO: "RelatedInformation",
 
-				Kind:Kind::OptionalOpaque,
+				Kind: Kind::OptionalOpaque,
 
-				Transform:Transform::Identity,
+				Transform: Transform::Identity,
 
-				Wire_Transform:Transform::Identity,
+				Wire_Transform: Transform::Identity,
 			},
 		],
 
-		Defaults:&[
+		Defaults: &[
 			("ModelVersionID", "modelVersionId", "None"),
-
 			("Origin", "origin", "None"),
 		],
 	},
-
 	Row::ConverterRowRow {
+		Family: "MarkdownString",
 
-		Family:"MarkdownString",
+		Upstream: "MarkdownString",
 
-		Upstream:"MarkdownString",
+		Source: "Dependency/Microsoft/Dependency/Editor/src/vs/workbench/api/common/extHostTypes/markdownString.ts",
 
-		Source:"Dependency/Microsoft/Dependency/Editor/src/vs/workbench/api/common/extHostTypes/markdownString.ts",
+		DTO_Type: "Common::LanguageFeature::DTO::MarkdownString::DTOMarkdownString",
 
-		DTO_Type:"Common::LanguageFeature::DTO::MarkdownString::DTOMarkdownString",
+		DTO_Family: "LanguageFeature",
 
-		DTO_Family:"LanguageFeature",
+		DTO_Key: "Span::MarkdownString::DTOMarkdownString",
 
-		DTO_Key:"Span::MarkdownString::DTOMarkdownString",
+		Rust: true,
 
-		Rust:true,
-
-		Fields:&[
+		Fields: &[
 			Field {
-				Upstream:"value",
+				Upstream: "value",
 
-				Wire:"value",
+				Wire: "value",
 
-				DTO:"Value",
+				DTO: "Value",
 
-				Kind:Kind::Text,
+				Kind: Kind::Text,
 
-				Transform:Transform::Identity,
+				Transform: Transform::Identity,
 
-				Wire_Transform:Transform::Identity,
+				Wire_Transform: Transform::Identity,
 			},
-
 			Field {
-				Upstream:"isTrusted",
+				Upstream: "isTrusted",
 
-				Wire:"isTrusted",
+				Wire: "isTrusted",
 
-				DTO:"IsTrusted",
+				DTO: "IsTrusted",
 
-				Kind:Kind::OptionalBoolean,
+				Kind: Kind::OptionalBoolean,
 
-				Transform:Transform::Identity,
+				Transform: Transform::Identity,
 
-				Wire_Transform:Transform::Identity,
+				Wire_Transform: Transform::Identity,
 			},
-
 			Field {
-				Upstream:"supportThemeIcons",
+				Upstream: "supportThemeIcons",
 
-				Wire:"supportThemeIcons",
+				Wire: "supportThemeIcons",
 
-				DTO:"SupportThemeIcons",
+				DTO: "SupportThemeIcons",
 
-				Kind:Kind::OptionalBoolean,
+				Kind: Kind::OptionalBoolean,
 
-				Transform:Transform::Identity,
+				Transform: Transform::Identity,
 
-				Wire_Transform:Transform::Identity,
+				Wire_Transform: Transform::Identity,
 			},
-
 			Field {
-				Upstream:"supportHtml",
+				Upstream: "supportHtml",
 
-				Wire:"supportHtml",
+				Wire: "supportHtml",
 
-				DTO:"SupportHTML",
+				DTO: "SupportHTML",
 
-				Kind:Kind::OptionalBoolean,
+				Kind: Kind::OptionalBoolean,
 
-				Transform:Transform::Identity,
+				Transform: Transform::Identity,
 
-				Wire_Transform:Transform::Identity,
+				Wire_Transform: Transform::Identity,
 			},
-
 			Field {
-				Upstream:"baseUri",
+				Upstream: "baseUri",
 
-				Wire:"baseUri",
+				Wire: "baseUri",
 
-				DTO:"BaseURI",
+				DTO: "BaseURI",
 
-				Kind:Kind::OptionalOpaque,
+				Kind: Kind::OptionalOpaque,
 
-				Transform:Transform::Identity,
+				Transform: Transform::Identity,
 
-				Wire_Transform:Transform::Identity,
+				Wire_Transform: Transform::Identity,
 			},
 		],
 
-		Defaults:&[("URIs", "uris", "None")],
+		Defaults: &[("URIs", "uris", "None")],
 	},
-
 	Row::ConverterRowRow {
+		Family: "NotebookRange",
 
-		Family:"NotebookRange",
+		Upstream: "NotebookRange",
 
-		Upstream:"NotebookRange",
+		Source: "Dependency/Microsoft/Dependency/Editor/src/vs/workbench/api/common/extHostTypes/notebooks.ts",
 
-		Source:"Dependency/Microsoft/Dependency/Editor/src/vs/workbench/api/common/extHostTypes/notebooks.ts",
+		DTO_Type: "Common::Notebook::DTO::Document::NotebookRange::DocumentNotebookRange",
 
-		DTO_Type:"Common::Notebook::DTO::Document::NotebookRange::DocumentNotebookRange",
+		DTO_Family: "Notebook",
 
-		DTO_Family:"Notebook",
+		DTO_Key: "Document::NotebookRange::DocumentNotebookRange",
 
-		DTO_Key:"Document::NotebookRange::DocumentNotebookRange",
+		Rust: true,
 
-		Rust:true,
-
-		Fields:&[
+		Fields: &[
 			Field {
-				Upstream:"start",
+				Upstream: "start",
 
-				Wire:"start",
+				Wire: "start",
 
-				DTO:"Start",
+				DTO: "Start",
 
-				Kind:Kind::Number,
+				Kind: Kind::Number,
 
-				Transform:Transform::Identity,
+				Transform: Transform::Identity,
 
-				Wire_Transform:Transform::Identity,
+				Wire_Transform: Transform::Identity,
 			},
-
 			Field {
-				Upstream:"end",
+				Upstream: "end",
 
-				Wire:"end",
+				Wire: "end",
 
-				DTO:"End",
+				DTO: "End",
 
-				Kind:Kind::Number,
+				Kind: Kind::Number,
 
-				Transform:Transform::Identity,
+				Transform: Transform::Identity,
 
-				Wire_Transform:Transform::Identity,
+				Wire_Transform: Transform::Identity,
 			},
 		],
 
-		Defaults:&[],
+		Defaults: &[],
 	},
-
 	Row::ConverterRowRow {
+		Family: "DebugThread",
 
-		Family:"DebugThread",
+		Upstream: "Thread",
 
-		Upstream:"Thread",
+		Source: "Dependency/Microsoft/Dependency/Editor/src/vs/workbench/contrib/debug/common/debugProtocol.d.ts",
 
-		Source:"Dependency/Microsoft/Dependency/Editor/src/vs/workbench/contrib/debug/common/debugProtocol.d.ts",
+		DTO_Type: "Common::Debug::DTO::Inspect::DebugThread::InspectDebugThread",
 
-		DTO_Type:"Common::Debug::DTO::Inspect::DebugThread::InspectDebugThread",
+		DTO_Family: "Debug",
 
-		DTO_Family:"Debug",
+		DTO_Key: "Inspect::DebugThread::InspectDebugThread",
 
-		DTO_Key:"Inspect::DebugThread::InspectDebugThread",
+		Rust: true,
 
-		Rust:true,
-
-		Fields:&[
+		Fields: &[
 			Field {
-				Upstream:"id",
+				Upstream: "id",
 
-				Wire:"id",
+				Wire: "id",
 
-				DTO:"ID",
+				DTO: "ID",
 
-				Kind:Kind::Number,
+				Kind: Kind::Number,
 
-				Transform:Transform::Identity,
+				Transform: Transform::Identity,
 
-				Wire_Transform:Transform::Identity,
+				Wire_Transform: Transform::Identity,
 			},
-
 			Field {
-				Upstream:"name",
+				Upstream: "name",
 
-				Wire:"name",
+				Wire: "name",
 
-				DTO:"Name",
+				DTO: "Name",
 
-				Kind:Kind::Text,
+				Kind: Kind::Text,
 
-				Transform:Transform::Identity,
+				Transform: Transform::Identity,
 
-				Wire_Transform:Transform::Identity,
+				Wire_Transform: Transform::Identity,
 			},
 		],
 
-		Defaults:&[],
+		Defaults: &[],
 	},
-
 	Row::ConverterRowRow {
+		Family: "DebugStackFrame",
 
-		Family:"DebugStackFrame",
+		Upstream: "StackFrame",
 
-		Upstream:"StackFrame",
+		Source: "Dependency/Microsoft/Dependency/Editor/src/vs/workbench/contrib/debug/common/debugProtocol.d.ts",
 
-		Source:"Dependency/Microsoft/Dependency/Editor/src/vs/workbench/contrib/debug/common/debugProtocol.d.ts",
+		DTO_Type: "Common::Debug::DTO::Inspect::DebugStackFrame::InspectDebugStackFrame",
 
-		DTO_Type:"Common::Debug::DTO::Inspect::DebugStackFrame::InspectDebugStackFrame",
+		DTO_Family: "Debug",
 
-		DTO_Family:"Debug",
+		DTO_Key: "Inspect::DebugStackFrame::InspectDebugStackFrame",
 
-		DTO_Key:"Inspect::DebugStackFrame::InspectDebugStackFrame",
+		Rust: true,
 
-		Rust:true,
-
-		Fields:&[
+		Fields: &[
 			Field {
-				Upstream:"id",
+				Upstream: "id",
 
-				Wire:"id",
+				Wire: "id",
 
-				DTO:"ID",
+				DTO: "ID",
 
-				Kind:Kind::Number,
+				Kind: Kind::Number,
 
-				Transform:Transform::Identity,
+				Transform: Transform::Identity,
 
-				Wire_Transform:Transform::Identity,
+				Wire_Transform: Transform::Identity,
 			},
-
 			Field {
-				Upstream:"name",
+				Upstream: "name",
 
-				Wire:"name",
+				Wire: "name",
 
-				DTO:"Name",
+				DTO: "Name",
 
-				Kind:Kind::Text,
+				Kind: Kind::Text,
 
-				Transform:Transform::Identity,
+				Transform: Transform::Identity,
 
-				Wire_Transform:Transform::Identity,
+				Wire_Transform: Transform::Identity,
 			},
-
 			Field {
-				Upstream:"source.path",
+				Upstream: "source.path",
 
-				Wire:"sourceUri",
+				Wire: "sourceUri",
 
-				DTO:"SourceURI",
+				DTO: "SourceURI",
 
-				Kind:Kind::OptionalText,
+				Kind: Kind::OptionalText,
 
-				Transform:Transform::Identity,
+				Transform: Transform::Identity,
 
-				Wire_Transform:Transform::Identity,
+				Wire_Transform: Transform::Identity,
 			},
-
 			Field {
-				Upstream:"line",
+				Upstream: "line",
 
-				Wire:"line",
+				Wire: "line",
 
-				DTO:"Line",
+				DTO: "Line",
 
-				Kind:Kind::Number,
+				Kind: Kind::Number,
 
-				Transform:Transform::Identity,
+				Transform: Transform::Identity,
 
-				Wire_Transform:Transform::Identity,
+				Wire_Transform: Transform::Identity,
 			},
-
 			Field {
-				Upstream:"column",
+				Upstream: "column",
 
-				Wire:"column",
+				Wire: "column",
 
-				DTO:"Column",
+				DTO: "Column",
 
-				Kind:Kind::Number,
+				Kind: Kind::Number,
 
-				Transform:Transform::Identity,
+				Transform: Transform::Identity,
 
-				Wire_Transform:Transform::Identity,
+				Wire_Transform: Transform::Identity,
 			},
 		],
 
-		Defaults:&[("ThreadID", "threadId", "0")],
+		Defaults: &[("ThreadID", "threadId", "0")],
 	},
 ];
 

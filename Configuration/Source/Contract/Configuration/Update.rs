@@ -4,8 +4,8 @@
 //!
 //! - `Fn(Key: String, ValueToSet: Value, TargetAsU32: u32, OverridesValue:
 //!   Value, ScopeToLanguage: Option<bool>) -> Action::EffectActionRow<Arc<dyn
-//!   Provider::ConfigurationProvider>, Common::Enum, ()>`: builds an effect that parses
-//!   `TargetAsU32` into `Target::Enum` and `OverridesValue` into
+//!   Provider::ConfigurationProvider>, Common::Enum, ()>`: builds an effect
+//!   that parses `TargetAsU32` into `Target::Enum` and `OverridesValue` into
 //!   `Overrides::DTOOverrides`, then calls
 //!   `Provider::ConfigurationProvider::UpdateConfigurationValue`.
 //! - `MUST` parse both arguments before invoking the capability (mechanism: `?`
@@ -20,16 +20,17 @@
 //!
 //! ## Limits
 //!
-//! - Does not validate `Key` or `ValueToSet`; `Provider::ConfigurationProvider` owns the write.
+//! - Does not validate `Key` or `ValueToSet`; `Provider::ConfigurationProvider`
+//!   owns the write.
 //! - Does not decode the target by a cast or through serde: `Target::Enum`
 //!   serializes as variant names, so the numeric wire value is matched
 //!   explicitly against the discriminants declared in `DTO::Target`.
 
 /// Creates an effect that, when executed, will update a configuration value at
 /// a specific key and target scope (e.g., User or Workspace settings).
-/// Uses the `Provider::ConfigurationProvider` capability from the environment to perform
-/// the operation, which will typically involve modifying a `settings.json` file
-/// on disk.
+/// Uses the `Provider::ConfigurationProvider` capability from the environment
+/// to perform the operation, which will typically involve modifying a
+/// `settings.json` file on disk.
 ///
 /// # Parameters
 ///
@@ -43,29 +44,33 @@
 ///
 /// # Returns
 ///
-/// An `Action::EffectActionRow` that resolves to `()` on success. The effect returns
-/// `Common::Enum::InvalidArgument` when either argument does not parse.
+/// An `Action::EffectActionRow` that resolves to `()` on success. The effect
+/// returns `Common::Enum::InvalidArgument` when either argument does not parse.
 pub fn Fn(
-	Key:String,
+	Key: String,
 
-	ValueToSet:Value,
+	ValueToSet: Value,
 
-	TargetAsU32:u32,
+	TargetAsU32: u32,
 
-	OverridesValue:Value,
+	OverridesValue: Value,
 
-	ScopeToLanguage:Option<bool>,
-) -> Action::EffectActionRow<Arc<dyn Provider::ConfigurationProvider>, Common::ErrorCommon, ()> {
+	ScopeToLanguage: Option<bool>,
+) -> Action::EffectActionRow<
+	Arc<dyn Provider::ConfigurationProvider>,
+	Common::ErrorCommon,
+	(),
+> {
+	Action::EffectActionRow::New(Arc::new(
+		move |Capability: Arc<dyn Provider::ConfigurationProvider>| {
+			let KeyClone = Key.clone();
 
-	Action::EffectActionRow::New(Arc::new(move |Capability:Arc<dyn Provider::ConfigurationProvider>| {
-		let KeyClone = Key.clone();
+			let ValueToSetClone = ValueToSet.clone();
 
-		let ValueToSetClone = ValueToSet.clone();
+			let OverridesValueClone = OverridesValue.clone();
 
-		let OverridesValueClone = OverridesValue.clone();
-
-		Box::pin(async move {
-			Capability
+			Box::pin(async move {
+				Capability
 				.UpdateConfigurationValue(
 					KeyClone,
 
@@ -125,8 +130,9 @@ pub fn Fn(
 					ScopeToLanguage,
 				)
 				.await
-		})
-	}))
+			})
+		},
+	))
 }
 
 #[cfg(test)]
@@ -141,5 +147,4 @@ use super::{
 	DTO::{Overrides, Target},
 	Provider,
 };
-
 use crate::{Effect::Action, Error::Common};

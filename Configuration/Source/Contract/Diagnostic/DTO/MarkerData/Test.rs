@@ -6,21 +6,20 @@ use super::DTOMarkerData;
 /// both the canonical and legacy spellings deserialise.
 #[test]
 fn ModelVersionIDFieldUsesCamelCaseWireName() {
-
 	let Marker = DTOMarkerData {
-		Severity:8,
+		Severity: 8,
 
-		Message:"message".to_string(),
+		Message: "message".to_string(),
 
-		StartLineNumber:1,
+		StartLineNumber: 1,
 
-		StartColumn:1,
+		StartColumn: 1,
 
-		EndLineNumber:1,
+		EndLineNumber: 1,
 
-		EndColumn:2,
+		EndColumn: 2,
 
-		ModelVersionID:Some(7),
+		ModelVersionID: Some(7),
 		..Default::default()
 	};
 
@@ -30,7 +29,7 @@ fn ModelVersionIDFieldUsesCamelCaseWireName() {
 
 	assert!(JSON.get("modelVersionID").is_none());
 
-	let Legacy:DTOMarkerData = serde_json::from_value(serde_json::json!({
+	let Legacy: DTOMarkerData = serde_json::from_value(serde_json::json!({
 		"endColumn": 2,
 		"endLineNumber": 1,
 		"message": "message",

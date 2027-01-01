@@ -33,36 +33,34 @@ pub mod DTO;
 
 /// The file-decoration-provider contract for an environment component.
 #[async_trait]
-pub trait ContractDecoration: Environment::RuntimeEnvironment + Send + Sync {
-
+pub trait ContractDecoration:
+	Environment::RuntimeEnvironment + Send + Sync {
 	/// Registers a file-decoration provider.
 	async fn RegisterFileDecorationProvider(
 		&self,
 
-		ProviderHandle:u32,
+		ProviderHandle: u32,
 
-		SideCarIdentifier:String,
+		SideCarIdentifier: String,
 	) -> Result<(), Common::ErrorCommon>;
 
 	/// Removes the file-decoration provider identified by `ProviderHandle`.
 	async fn UnregisterFileDecorationProvider(
 		&self,
 
-		ProviderHandle:u32,
+		ProviderHandle: u32,
 	) -> Result<(), Common::ErrorCommon>;
 
 	/// Returns the decoration for `ResourceURI`, or `None`.
 	async fn ProvideFileDecoration(
 		&self,
 
-		ResourceURI:Url,
+		ResourceURI: Url,
 	) -> Result<Option<Value>, Common::ErrorCommon>;
 }
 
 use async_trait::async_trait;
-
 use serde_json::Value;
-
 use url::Url;
 
 use crate::{Environment, Error::Common};

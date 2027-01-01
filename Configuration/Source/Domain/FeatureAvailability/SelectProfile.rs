@@ -23,41 +23,38 @@
 /// One generated profile candidate for selection.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Candidate<'a> {
-
 	/// Generated profile name.
-	pub Name:&'a str,
+	pub Name: &'a str,
 
 	/// Product flavor declared by the profile.
-	pub Flavor:&'a str,
+	pub Flavor: &'a str,
 
 	/// Cargo features selected by the profile.
-	pub CargoFeatures:&'a [&'a str],
+	pub CargoFeatures: &'a [&'a str],
 }
 
 /// The selected candidate and whether the choice was ambiguous.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Selection {
-
 	/// Index into the candidate slice.
-	pub Index:usize,
+	pub Index: usize,
 
 	/// Whether more than one candidate tied for the winning match.
-	pub Ambiguous:bool,
+	pub Ambiguous: bool,
 
 	/// Whether the winner matched every listed Cargo feature (a full subset).
-	pub Exact:bool,
+	pub Exact: bool,
 }
 
 /// Picks the generated profile snapshot that matches the compiled build.
 pub fn Fn(
-	Candidates:&[Candidate<'_>],
+	Candidates: &[Candidate<'_>],
 
-	Compiled:&dyn Fn(&str) -> bool,
+	Compiled: &dyn Fn(&str) -> bool,
 
-	Flavor:Option<&str>,
+	Flavor: Option<&str>,
 ) -> Option<Selection> {
-
-	let Score = |Candidate:&Candidate<'_>| -> (bool, usize) {
+	let Score = |Candidate: &Candidate<'_>| -> (bool, usize) {
 		let Listed = Candidate.CargoFeatures.len();
 
 		let Matched = Candidate
@@ -69,13 +66,13 @@ pub fn Fn(
 		(Listed > 0 && Matched == Listed, Matched)
 	};
 
-	let FlavorMatches = |Candidate:&Candidate<'_>| -> bool {
+	let FlavorMatches = |Candidate: &Candidate<'_>| -> bool {
 		Flavor
 			.map(|Each| !Each.is_empty() && Each == Candidate.Flavor)
 			.unwrap_or(false)
 	};
 
-	let mut Best:Option<(usize, bool, bool, usize, bool)> = None;
+	let mut Best: Option<(usize, bool, bool, usize, bool)> = None;
 
 	for (Index, Candidate) in Candidates.iter().enumerate() {
 		let (Exact, Matched) = Score(Candidate);
@@ -89,13 +86,9 @@ pub fn Fn(
 
 			Some((
 				BestIndex,
-
 				BestExact,
-
 				BestFlavor,
-
 				BestMatched,
-
 				BestAmbiguous,
 			)) => {
 				let BestKey = (BestFlavor, BestExact, BestMatched);
@@ -104,13 +97,9 @@ pub fn Fn(
 					std::cmp::Ordering::Greater => {
 						Some((
 							Index,
-
 							Exact,
-
 							FlavorMatches(Candidate),
-
 							Matched,
-
 							false,
 						))
 					},
@@ -118,13 +107,9 @@ pub fn Fn(
 					std::cmp::Ordering::Equal => {
 						Some((
 							BestIndex,
-
 							BestExact,
-
 							BestFlavor,
-
 							BestMatched,
-
 							true,
 						))
 					},
@@ -132,13 +117,9 @@ pub fn Fn(
 					std::cmp::Ordering::Less => {
 						Some((
 							BestIndex,
-
 							BestExact,
-
 							BestFlavor,
-
 							BestMatched,
-
 							BestAmbiguous,
 						))
 					},

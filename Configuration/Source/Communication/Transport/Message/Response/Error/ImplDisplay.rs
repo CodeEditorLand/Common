@@ -1,12 +1,11 @@
 //! # Transport::Response::Error::Display: Struct implementation
 
 impl std::fmt::Display for ResponseErrorRow {
-
-	fn fmt(&self, Formatter:&mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+	fn fmt(&self, Formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
 		write!(Formatter, "{} (code: {:?})", self.Message, self.Code)?;
 
 		if !self.Details.is_empty() {
-			let mut DetailsString:Vec<String> = self
+			let mut DetailsString: Vec<String> = self
 				.Details
 				.iter()
 				.map(|(Key, Value)| format!("{}={}", Key, Value))
@@ -24,5 +23,4 @@ impl std::fmt::Display for ResponseErrorRow {
 use serde::{Deserialize, Serialize};
 
 use crate::Transport::Strategy::Code;
-
 use super::ResponseErrorRow;

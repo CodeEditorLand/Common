@@ -2,11 +2,12 @@
 //!
 //! ## Contract
 //!
-//! - `EntryRow` and `ChannelRow` are canonical Container rows: `NoticeID` equals
-//!   `Body.ID` for every fixture and validates through the Kind hook (L2).
-//! - `Validate::Entries` and `Validate::Channels` enforce the identity equality:
-//!   a row whose `NoticeID` differs from its `Body.ID` is refused (negative
-//!   control, L2/L7).
+//! - `EntryRow` and `ChannelRow` are canonical Container rows: `NoticeID`
+//!   equals `Body.ID` for every fixture and validates through the Kind hook
+//!   (L2).
+//! - `Validate::Entries` and `Validate::Channels` enforce the identity
+//!   equality: a row whose `NoticeID` differs from its `Body.ID` is refused
+//!   (negative control, L2/L7).
 //! - The Container `Channel` slot projects through `Route_Of`/`Delivery_Of`
 //!   functorially: repeated projections are equal and mutating a projection
 //!   never mutates the source channel (L10).
@@ -14,7 +15,6 @@
 
 #[test]
 fn Fn() {
-
 	let Entry = crate::Support::BaseEntry::Fn();
 
 	assert_eq!(Entry.NoticeID, Entry.Body.ID);
@@ -23,7 +23,6 @@ fn Fn() {
 
 	assert_eq!(
 		Entry.Channel.ChannelKind,
-
 		Common::Notice::ChannelKind::Enum::RequestResponse
 	);
 
@@ -59,7 +58,6 @@ fn Fn() {
 
 	assert_eq!(
 		Channel_Entry.Channel.ChannelKind,
-
 		Common::Notice::ChannelKind::Enum::RequestResponse
 	);
 
@@ -71,7 +69,6 @@ fn Fn() {
 
 	assert_eq!(
 		Event.Channel.ChannelKind,
-
 		Common::Notice::ChannelKind::Enum::Event
 	);
 
@@ -86,8 +83,8 @@ fn Fn() {
 	Mismatched_Entry.NoticeID = String::from("other:entry");
 
 	assert!(
-		Common::Transport::Manifest::Validate::Entries(&[Mismatched_Entry]).is_err(),
-
+		Common::Transport::Manifest::Validate::Entries(&[Mismatched_Entry])
+			.is_err(),
 		"entry NoticeID must equal Body.ID"
 	);
 
@@ -96,8 +93,8 @@ fn Fn() {
 	Mismatched_Channel.NoticeID = String::from("other:channel");
 
 	assert!(
-		Common::Transport::Manifest::Validate::Channels(&[Mismatched_Channel]).is_err(),
-
+		Common::Transport::Manifest::Validate::Channels(&[Mismatched_Channel])
+			.is_err(),
 		"channel NoticeID must equal Body.ID"
 	);
 
@@ -199,13 +196,11 @@ fn Fn() {
 
 	let Built = Common::Transport::Manifest::Entry::Build_Channel_Row(
 		Channel.NoticeID.clone(),
-
 		Channel.Body.clone(),
 	);
 
 	assert_eq!(
 		Built.Channel.ChannelKind,
-
 		Common::Notice::ChannelKind::Enum::RequestResponse
 	);
 
@@ -213,7 +208,8 @@ fn Fn() {
 
 	let Built_Route = Common::Transport::Manifest::Entry::Route_Of(&Built);
 
-	let Built_Delivery = Common::Transport::Manifest::Entry::Delivery_Of(&Built);
+	let Built_Delivery =
+		Common::Transport::Manifest::Entry::Delivery_Of(&Built);
 
 	assert!(!Built_Route.Route.is_empty());
 

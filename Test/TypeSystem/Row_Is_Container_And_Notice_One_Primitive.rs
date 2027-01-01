@@ -17,7 +17,6 @@ use crate::Support::{Probe, ProbeBody, ProbeKind};
 
 #[test]
 fn Fn() {
-
 	let Value: Row<ProbeKind> = Probe("alpha");
 
 	let Value: Notice<ProbeKind> = Value;

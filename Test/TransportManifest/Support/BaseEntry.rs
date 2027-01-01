@@ -2,54 +2,47 @@
 
 /// A valid request row used as the mutation base.
 pub(crate) fn Fn() -> Entry {
-
 	let ID = "ipc:configuration:get".to_string();
 
 	Common::Transport::Manifest::Entry::Build_Entry_Row(
 		ID.clone(),
-
 		EntryBody {
-		ID,
+			ID,
 
-		Kind:Kind::Request,
+			Kind: Kind::Request,
 
-		Direction:Direction::ClientToHost,
+			Direction: Direction::ClientToHost,
 
-		Wire:Wire::TauriChannel,
+			Wire: Wire::TauriChannel,
 
-		Shape:ShapeRef::New(
-			"ConfigurationGet",
+			Shape: ShapeRef::New(
+				"ConfigurationGet",
+				"rest:configuration:get",
+				ShapeSource::Rest,
+			),
 
-			"rest:configuration:get",
+			Proxy: None,
 
-			ShapeSource::Rest,
-		),
+			Handler: HandlerRef::New(
+				"configuration:get",
+				"Configuration::Get",
+				"Fn",
+			),
 
-		Proxy:None,
+			EffectClaim: Some(EffectClaimRef::New(
+				"Configuration",
+				"configuration:get",
+			)),
 
-		Handler:HandlerRef::New(
-			"configuration:get",
+			ChannelID: None,
 
-			"Configuration::Get",
+			Cancellation: Cancellation::Operation("$cancel"),
 
-			"Fn",
-		),
+			Priority: Priority::ChannelPriorityEnum::High,
 
-		EffectClaim:Some(EffectClaimRef::New(
-			"Configuration",
+			Owner: Plane::Tauri,
 
-			"configuration:get",
-		)),
-
-		ChannelID:None,
-
-		Cancellation:Cancellation::Operation("$cancel"),
-
-		Priority:Priority::ChannelPriorityEnum::High,
-
-		Owner:Plane::Tauri,
-
-		Transports:vec![Wire::TauriChannel, Wire::gRPCNative],
+			Transports: vec![Wire::TauriChannel, Wire::gRPCNative],
 		},
 	)
 }

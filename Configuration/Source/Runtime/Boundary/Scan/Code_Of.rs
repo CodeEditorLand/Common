@@ -2,8 +2,7 @@
 
 /// Returns the code part of `Line`: everything before the first `//` that is
 /// outside a string or char literal.
-pub(super) fn Fn(Line:&str) -> &str {
-
+pub(super) fn Fn(Line: &str) -> &str {
 	let Bytes = Line.as_bytes();
 
 	let mut Index = 0usize;

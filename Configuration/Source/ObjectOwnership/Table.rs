@@ -4,12 +4,12 @@
 //!
 //! - `Rows`: the generated projection of the owned object families derived from
 //!   versioned upstream VS Code facts by `Maintain Codegen ObjectOwnership`
-//!   (`ObjectOwnershipTable.rs`); the family set is (status item ids,
-//!   SCM provider ids/handles, command ids, webview/terminal/test/debug handles,
+//!   (`ObjectOwnershipTable.rs`); the family set is (status item ids, SCM
+//!   provider ids/handles, command ids, webview/terminal/test/debug handles,
 //!   language provider handles, diagnostics, decorations, tasks, comments,
-//!   notebooks and chat). Each row names its id shape, registration
-//!   policy, disposal policy, owner class, authority, runtime registries, DOM
-//!   prefix and DOM attribute.
+//!   notebooks and chat). Each row names its id shape, registration policy,
+//!   disposal policy, owner class, authority, runtime registries, DOM prefix
+//!   and DOM attribute.
 //! - The runtime registries named by each row are the existing owners of the
 //!   object payloads; the generated Rust and TypeScript projections and the
 //!   `object-ownership` validator derive from this table and verify every
@@ -38,4 +38,3 @@ use super::{
 };
 
 include!("../Generated/ObjectOwnershipTable.rs");
-

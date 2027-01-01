@@ -4,7 +4,6 @@
 /// numeric channel ids; zero numeric ids may repeat.
 #[test]
 fn Fn() {
-
 	assert!(
 		Validate::Entries(&[BaseEntry(), EventEntry(), ChannelEntry()]).is_ok()
 	);
@@ -16,7 +15,6 @@ fn Fn() {
 	let mut Second = BaseChannel();
 
 	Second.Body.ID = ChannelID::New("configurationTwo");
-
 
 	Second.NoticeID = Second.Body.ID.AsStr().to_string();
 
@@ -34,7 +32,6 @@ fn Fn() {
 
 	DuplicateNumeric.Body.ID = ChannelID::New("configurationTwo");
 
-
 	DuplicateNumeric.NoticeID = DuplicateNumeric.Body.ID.AsStr().to_string();
 
 	assert!(Validate::Channels(&[First.clone(), DuplicateNumeric]).is_err());
@@ -46,7 +43,6 @@ fn Fn() {
 	let mut ZeroTwo = First.clone();
 
 	ZeroTwo.Body.ID = ChannelID::New("configurationTwo");
-
 
 	ZeroTwo.NoticeID = ZeroTwo.Body.ID.AsStr().to_string();
 

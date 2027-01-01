@@ -1,7 +1,6 @@
 //! # FileSystem::DTO::Type::Bits::Record::Read::IsAdmissible: whether the value can describe a real filesystem entry
 
 impl super::super::BitsRecordRow {
-
 	/// Whether the value can describe a real filesystem entry.
 	///
 	/// Admissible: `0`, one of `File`/`Directory`, and either of those with

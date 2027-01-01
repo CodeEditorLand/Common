@@ -3,9 +3,9 @@
 //! ## Contract
 //!
 //! - `Fn(Path: PathBuf, Content: Vec<u8>, Create: bool, Overwrite: bool) ->
-//!   Action::EffectActionRow<Arc<dyn Writer::ContractWriter>, Common::Enum, ()>`: builds an
-//!   effect that calls `Writer::ContractWriter::WriteFile(Path, Content, Create,
-//!   Overwrite)`.
+//!   Action::EffectActionRow<Arc<dyn Writer::ContractWriter>, Common::Enum,
+//!   ()>`: builds an effect that calls `Writer::ContractWriter::WriteFile(Path,
+//!   Content, Create, Overwrite)`.
 //! - `MUST NOT` swallow a failure: the effect returns the provider's
 //!   `Result<(), Common::Enum>` unchanged (mechanism: `Result`).
 //!
@@ -22,24 +22,31 @@
 /// The returned effect resolves to `Common::Enum` when
 /// `Writer::ContractWriter::WriteFile` fails.
 pub fn Fn(
-	Path:PathBuf,
+	Path: PathBuf,
 
-	Content:Vec<u8>,
+	Content: Vec<u8>,
 
-	Create:bool,
+	Create: bool,
 
-	Overwrite:bool,
-) -> Action::EffectActionRow<Arc<dyn Writer::ContractWriter>, Common::ErrorCommon, ()> {
+	Overwrite: bool,
+) -> Action::EffectActionRow<
+	Arc<dyn Writer::ContractWriter>,
+	Common::ErrorCommon,
+	(),
+> {
+	Action::EffectActionRow::New(Arc::new(
+		move |Writer: Arc<dyn Writer::ContractWriter>| {
+			let PathClone = Path.clone();
 
-	Action::EffectActionRow::New(Arc::new(move |Writer:Arc<dyn Writer::ContractWriter>| {
-		let PathClone = Path.clone();
+			let ContentClone = Content.clone();
 
-		let ContentClone = Content.clone();
-
-		Box::pin(async move {
-			Writer.WriteFile(&PathClone, ContentClone, Create, Overwrite).await
-		})
-	}))
+			Box::pin(async move {
+				Writer
+					.WriteFile(&PathClone, ContentClone, Create, Overwrite)
+					.await
+			})
+		},
+	))
 }
 
 use std::{path::PathBuf, sync::Arc};

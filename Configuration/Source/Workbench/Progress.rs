@@ -30,32 +30,32 @@ pub mod DTO;
 
 /// The progress-reporting contract for an environment component.
 #[async_trait]
-pub trait WorkbenchProgress: Environment::RuntimeEnvironment + Send + Sync {
-
+pub trait WorkbenchProgress:
+	Environment::RuntimeEnvironment + Send + Sync {
 	/// Begins a progress operation and returns its handle.
 	async fn BeginProgress(
 		&self,
 
-		Location:DTO::ProgressLocation::DTOProgressLocation,
+		Location: DTO::ProgressLocation::DTOProgressLocation,
 
-		Options:Value,
+		Options: Value,
 	) -> Result<u32, Common::ErrorCommon>;
 
 	/// Reports progress for the operation identified by `Handle`.
 	async fn ReportProgress(
 		&self,
 
-		Handle:u32,
+		Handle: u32,
 
-		Value:Value,
+		Value: Value,
 	) -> Result<(), Common::ErrorCommon>;
 
 	/// Ends the progress operation identified by `Handle`.
-	async fn EndProgress(&self, Handle:u32) -> Result<(), Common::ErrorCommon>;
+	async fn EndProgress(&self, Handle: u32)
+	-> Result<(), Common::ErrorCommon>;
 }
 
 use async_trait::async_trait;
-
 use serde_json::Value;
 
 use crate::{Environment, Error::Common};

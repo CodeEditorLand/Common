@@ -1,7 +1,6 @@
 //! # Transport::Registry::Default: Struct implementation
 
 impl Default for SelectionRegistry {
-
 	fn default() -> Self { Self::New() }
 }
 
@@ -16,6 +15,6 @@ use crate::Transport::{
 	Request,
 	Response,
 	Selector,
-	Strategy::{Capabilities, Metrics, ContractStrategy as StrategyTrait},
+	Strategy::{Capabilities, ContractStrategy as StrategyTrait, Metrics},
 	Type,
 };

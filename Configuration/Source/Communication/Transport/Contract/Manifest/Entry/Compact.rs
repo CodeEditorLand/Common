@@ -2,10 +2,11 @@
 //!
 //! ## Contract
 //!
-//! - `Columns::Entry::ColumnsEntryRow` and `Columns::Channel::ColumnsChannelRow` are the packed
-//!   static forms of `Row::Entry::ColumnsEntryRow` and `Row::Channel::ColumnsChannelRow`: parallel
-//!   columns over one shared `Strings` pool, `u16` string indices, Copy
-//!   vocabulary enums and flat index lists for `Transports`, `Methods` and
+//! - `Columns::Entry::ColumnsEntryRow` and
+//!   `Columns::Channel::ColumnsChannelRow` are the packed static forms of
+//!   `Row::Entry::ColumnsEntryRow` and `Row::Channel::ColumnsChannelRow`:
+//!   parallel columns over one shared `Strings` pool, `u16` string indices,
+//!   Copy vocabulary enums and flat index lists for `Transports`, `Methods` and
 //!   `Events`.
 //! - `Build::Entries::Fn` and `Build::Channels::Fn` map one packed row at a
 //!   time into the owned rows, allocating each `String`/`Vec` and using the

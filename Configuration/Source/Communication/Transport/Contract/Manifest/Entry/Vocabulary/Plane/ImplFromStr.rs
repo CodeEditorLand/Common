@@ -1,10 +1,9 @@
 //! # Transport::Manifest::Entry::Vocabulary::Plane::ImplFromStr: FromStr parses the plane's declared spelling
 
 impl FromStr for super::VocabularyPlane {
-
 	type Err = anyhow::Error;
 
-	fn from_str(Input:&str) -> Result<Self, Self::Err> {
+	fn from_str(Input: &str) -> Result<Self, Self::Err> {
 		use Store::Foundation::Vocabulary::Plane as Vocabulary;
 
 		match Input {

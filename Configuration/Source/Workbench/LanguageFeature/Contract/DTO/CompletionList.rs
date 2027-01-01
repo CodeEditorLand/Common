@@ -18,13 +18,12 @@
 #[derive(Serialize, Deserialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
 pub struct DTOCompletionList {
-
 	/// The completion items.
-	pub Suggestions:Vec<CompletionItem::DTOCompletionItem>,
+	pub Suggestions: Vec<CompletionItem::DTOCompletionItem>,
 
 	/// A flag indicating if this completion list is incomplete.
 	#[serde(default, skip_serializing_if = "std::ops::Not::not")]
-	pub IsIncomplete:bool,
+	pub IsIncomplete: bool,
 }
 
 use serde::{Deserialize, Serialize};

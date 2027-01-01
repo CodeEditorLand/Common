@@ -2,8 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `EnvironmentPerformanceLevel` orders the performance requirement: `Low = 1`, `Medium = 2`, `High
-//!   = 3`, `Critical = 4` (derived `Ord` follows the discriminants).
+//! - `EnvironmentPerformanceLevel` orders the performance requirement: `Low =
+//!   1`, `Medium = 2`, `High = 3`, `Critical = 4` (derived `Ord` follows the
+//!   discriminants).
 //!
 //! ## Limits
 //!
@@ -13,7 +14,6 @@
 /// Performance requirement level, ordered `Low` through `Critical`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 pub enum EnvironmentPerformanceLevel {
-
 	/// Low performance requirement.
 	Low = 1,
 

@@ -1,7 +1,6 @@
 //! # Transport::Registry::ActiveName: Struct method
 
 impl SelectionRegistry {
-
 	/// Gets the name of the currently active transport.
 	pub fn ActiveName(&self) -> Option<&str> { self.Active.as_deref() }
 }
@@ -17,6 +16,6 @@ use crate::Transport::{
 	Request,
 	Response,
 	Selector,
-	Strategy::{Capabilities, Metrics, ContractStrategy as StrategyTrait},
+	Strategy::{Capabilities, ContractStrategy as StrategyTrait, Metrics},
 	Type,
 };

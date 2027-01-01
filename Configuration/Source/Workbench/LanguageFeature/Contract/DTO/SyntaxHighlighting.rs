@@ -6,11 +6,11 @@
 //!   Code's `SyntaxHighlightingTokenFontStyle` (`None = 0`, `Italic = 1`, `Bold
 //!   = 2`, `Underline = 4`, `Strikethrough = 8`); values combine into a
 //!   bitmask.
-//! - `Token::SyntaxHighlightingToken`: one dense, offset-free token (`Length`, `Foreground`
-//!   index into `Result::ColorMap`, and `FontStyle` bitmask), fields serialised
-//!   `camelCase`.
-//! - `DTOSyntaxHighlighting`: the `languages.computeFullSyntaxHighlighting` result (`Tokens`
-//!   plus `ColorMap`), fields serialised `camelCase`.
+//! - `Token::SyntaxHighlightingToken`: one dense, offset-free token (`Length`,
+//!   `Foreground` index into `Result::ColorMap`, and `FontStyle` bitmask),
+//!   fields serialised `camelCase`.
+//! - `DTOSyntaxHighlighting`: the `languages.computeFullSyntaxHighlighting`
+//!   result (`Tokens` plus `ColorMap`), fields serialised `camelCase`.
 //! - `MUST NOT` renumber `SyntaxHighlightingTokenFontStyle::SyntaxHighlightingSyntaxHighlightingTokenFontStyle`: Cocoon reads
 //!   the values as a wire contract (mechanism: fixed assignments).
 //!
@@ -31,12 +31,11 @@ pub mod Token;
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
 pub struct DTOSyntaxHighlighting {
-
 	/// The tokens covering the input exactly and back to back.
-	pub Tokens:Vec<Token::SyntaxHighlightingToken>,
+	pub Tokens: Vec<Token::SyntaxHighlightingToken>,
 
 	/// Maps a token foreground index to a CSS colour string.
-	pub ColorMap:Vec<String>,
+	pub ColorMap: Vec<String>,
 }
 
 use serde::{Deserialize, Serialize};

@@ -1,7 +1,6 @@
 //! # Transport::Registry::GetHealthStatus: Struct method
 
 impl SelectionRegistry {
-
 	/// Gets health status (connected/not connected) for all transports.
 	pub fn GetHealthStatus(&self) -> BBTreeMap<String, bool> {
 		let mut Status = BBTreeMap::new();
@@ -27,6 +26,6 @@ use crate::Transport::{
 	Request,
 	Response,
 	Selector,
-	Strategy::{Capabilities, Metrics, ContractStrategy as StrategyTrait},
+	Strategy::{Capabilities, ContractStrategy as StrategyTrait, Metrics},
 	Type,
 };

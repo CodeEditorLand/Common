@@ -4,21 +4,19 @@
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct ToolMCPHTTPServerDefinition {
-
 	/// The server's display label.
-	pub Label:String,
+	pub Label: String,
 
 	/// The server's URI.
 	#[serde(rename = "uri", alias = "uRI")]
-	pub URI:String,
+	pub URI: String,
 
 	/// Extra HTTP headers.
-	pub Headers:Option<Value>,
+	pub Headers: Option<Value>,
 
 	/// The server's version.
-	pub Version:Option<String>,
+	pub Version: Option<String>,
 }
 
 use serde::{Deserialize, Serialize};
-
 use serde_json::Value;

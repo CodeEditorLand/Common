@@ -1,7 +1,6 @@
 //! # Transport::Selector::Rank::SelectBest: selects the best transport based on context and capabilities
 
 impl super::super::SelectionSelectorRow {
-
 	/// Selects the best transport based on context and capabilities.
 	///
 	/// Admission runs first: a transport that cannot meet a required feature is
@@ -14,13 +13,15 @@ impl super::super::SelectionSelectorRow {
 	pub fn SelectBest(
 		&self,
 
-		Context:&Context::MessageContextRow,
+		Context: &Context::MessageContextRow,
 	) -> Result<String, Error::MessageErrorRow> {
 		let mut Candidates = Vec::new();
 
 		for TransportKind in self.PriorityOrder.iter() {
 			match super::super::Admission::Fn(*TransportKind, Context) {
-				super::super::Admission::SelectorAdmission::Refused(_) => continue,
+				super::super::Admission::SelectorAdmission::Refused(_) => {
+					continue;
+				},
 
 				super::super::Admission::SelectorAdmission::Eligible => {},
 			}

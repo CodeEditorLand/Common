@@ -30,51 +30,49 @@ use super::{
 /// One runtime registry that holds a family's objects.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Runtime_Registry {
-
 	/// Repository-relative forward-slash path of the runtime registry file.
-	pub Path:&'static str,
+	pub Path: &'static str,
 
 	/// Symbol that must appear in the runtime registry file.
-	pub Symbol:&'static str,
+	pub Symbol: &'static str,
 
 	/// Role the runtime registry plays for this family.
-	pub Role:&'static str,
+	pub Role: &'static str,
 }
 
 /// One per-object ownership family contract row.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Row {
-
 	/// Owned object family.
-	pub Family:Family,
+	pub Family: Family,
 
 	/// Generated Rust and TypeScript constant name.
-	pub Symbol:&'static str,
+	pub Symbol: &'static str,
 
 	/// ID/handle shape of the family.
-	pub ID_Shape:IDShape,
+	pub ID_Shape: IDShape,
 
 	/// How the family accepts a registration.
-	pub Registration:Registration,
+	pub Registration: Registration,
 
 	/// When the family's objects are disposed.
-	pub Disposal:Disposal,
+	pub Disposal: Disposal,
 
 	/// Default owner class of the family.
-	pub Owner_Role:OwnerRole,
+	pub Owner_Role: OwnerRole,
 
 	/// Human-readable authority that owns the family contract.
-	pub Authority:&'static str,
+	pub Authority: &'static str,
 
 	/// Runtime registries that hold the family's objects.
-	pub Runtime_Registries:&'static [Runtime_Registry],
+	pub Runtime_Registries: &'static [Runtime_Registry],
 
 	/// Prefix of the family's DOM handle (`<Dom_Prefix><ID>`).
-	pub Dom_Prefix:&'static str,
+	pub Dom_Prefix: &'static str,
 
 	/// Attribute or selector convention carrying the DOM handle.
-	pub Dom_Attribute:&'static str,
+	pub Dom_Attribute: &'static str,
 
 	/// One-line family description.
-	pub Docs:&'static str,
+	pub Docs: &'static str,
 }

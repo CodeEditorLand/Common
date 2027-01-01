@@ -2,16 +2,15 @@
 //!
 //! ## Contract
 //!
-//! - `Provider::DTOProviderRow` serializes `rootUri` (never `rootURI`), `parentHandle`,
-//!   `iconPath` and `inputBoxDocumentUri` (never `inputBoxDocumentURI`), omits
-//!   every `None` option, defaults `identifier` to empty when omitted, and
-//!   accepts the legacy `rootURI`/`inputBoxDocumentURI` spellings.
+//! - `Provider::DTOProviderRow` serializes `rootUri` (never `rootURI`),
+//!   `parentHandle`, `iconPath` and `inputBoxDocumentUri` (never
+//!   `inputBoxDocumentURI`), omits every `None` option, defaults `identifier`
+//!   to empty when omitted, and accepts the legacy
+//!   `rootURI`/`inputBoxDocumentURI` spellings.
 
 #[test]
 fn Fn() {
-
 	use Common::SourceControlManagement::DTO::Provider::DTOProviderRow as Provider;
-
 	use TestSupport::{RoundTrip, Wire};
 
 	let Root = serde_json::json!({ "path": "/workspace", "scheme": "file" });
@@ -22,27 +21,27 @@ fn Fn() {
 		serde_json::json!({ "path": "/input", "scheme": "vscode-scm" });
 
 	let Full = Provider {
-		Handle:7,
+		Handle: 7,
 
-		Identifier:"git".to_string(),
+		Identifier: "git".to_string(),
 
-		Label:"Git".to_string(),
+		Label: "Git".to_string(),
 
-		RootURI:Some(Root.clone()),
+		RootURI: Some(Root.clone()),
 
-		ParentHandle:Some(3),
+		ParentHandle: Some(3),
 
-		IconPath:Some(Icon.clone()),
+		IconPath: Some(Icon.clone()),
 
-		InputBoxDocumentURI:Some(Document.clone()),
+		InputBoxDocumentURI: Some(Document.clone()),
 
-		Count:Some(3),
+		Count: Some(3),
 
-		CommitTemplate:None,
+		CommitTemplate: None,
 
-		AcceptInputCommand:None,
+		AcceptInputCommand: None,
 
-		InputBox:None,
+		InputBox: None,
 	};
 
 	let JSON = RoundTrip::JSON::Fn(&Full);
@@ -82,11 +81,10 @@ fn Fn() {
 			"parentHandle": 3,
 			"rootURI": Root
 		}),
-
 		&Full,
 	);
 
-	let Defaulted:Provider = serde_json::from_value(serde_json::json!({
+	let Defaulted: Provider = serde_json::from_value(serde_json::json!({
 		"handle": 1,
 		"label": "Git",
 		"rootUri": null

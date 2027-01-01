@@ -4,7 +4,6 @@
 #[derive(Serialize, Deserialize, Debug, Clone, PartialEq)]
 #[serde(tag = "kind", rename_all = "camelCase")]
 pub enum AdapterDebugAdapterDescriptor {
-
 	/// An executable adapter.
 	Executable(super::DebugAdapterExecutable::AdapterDebugAdapterExecutable),
 
@@ -12,9 +11,10 @@ pub enum AdapterDebugAdapterDescriptor {
 	Server(super::DebugAdapterServer::AdapterDebugAdapterServer),
 
 	/// A named-pipe adapter.
-	NamedPipeServer(super::DebugAdapterNamedPipeServer::AdapterDebugAdapterNamedPipeServer),
+	NamedPipeServer(
+		super::DebugAdapterNamedPipeServer::AdapterDebugAdapterNamedPipeServer,
+	),
 }
 
 use serde::{Deserialize, Serialize};
-
 use serde_json::Value;

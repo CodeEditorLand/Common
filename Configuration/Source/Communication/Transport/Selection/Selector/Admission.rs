@@ -4,10 +4,10 @@
 //!
 //! - `Decide::Fn(TransportKind, Context) -> Enum`: returns `Eligible` or
 //!   `Refused(&'static str)` with the reason.
-//! - Refuses `Type::TransportMessageEnum::Unknown`, an unavailable transport, a transport
-//!   forbidden by policy, `IPC` when `StreamingRequired` is set, `WASM` when
-//!   `CrossProcess` is set, and `IPC` when `CrossNetwork` is set (mechanism:
-//!   `match`/early returns).
+//! - Refuses `Type::TransportMessageEnum::Unknown`, an unavailable transport, a
+//!   transport forbidden by policy, `IPC` when `StreamingRequired` is set,
+//!   `WASM` when `CrossProcess` is set, and `IPC` when `CrossNetwork` is set
+//!   (mechanism: `match`/early returns).
 //! - `MUST NOT` refuse on `MaximumLatencyMilliseconds`: a latency bound is a
 //!   preference, not admission (mechanism: no branch checks it).
 //! - The flat `Admission::Fn` alias keeps direct callers working.
@@ -24,7 +24,6 @@
 /// The admission verdict for one candidate transport.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum SelectorAdmission {
-
 	/// The transport can carry this request.
 	Eligible,
 

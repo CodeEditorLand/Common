@@ -4,14 +4,12 @@
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
 pub struct ContentCommentAuthorInformation {
-
 	/// The author's display name.
-	pub Name:String,
+	pub Name: String,
 
 	/// The author's optional avatar URI.
-	pub IconPath:Option<String>,
+	pub IconPath: Option<String>,
 }
 
 use serde::{Deserialize, Serialize};
-
 use serde_json::Value;

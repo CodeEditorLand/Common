@@ -14,54 +14,69 @@ pub mod Lifecycle {
 }
 
 // How a typed surface member is implemented.
-Carrier::Define_Closed_Module!(Implementation, Native, Bridge, Stock, FallbackOnly, Disabled, Stub, Missing);
+Carrier::Define_Closed_Module!(
+	Implementation,
+	Native,
+	Bridge,
+	Stock,
+	FallbackOnly,
+	Disabled,
+	Stub,
+	Missing
+);
 
 impl Implementation::Enum {
-
 	/// Whether the implementation is explicitly disabled.
-			pub const fn Is_Disabled(self) -> bool { matches!(self, Self::Disabled) }
+	pub const fn Is_Disabled(self) -> bool { matches!(self, Self::Disabled) }
 
-			/// Whether the implementation is a stub or missing.
-			pub const fn Is_Missing_Or_Stub(self) -> bool {
-				matches!(self, Self::Stub | Self::Missing)
-			}
+	/// Whether the implementation is a stub or missing.
+	pub const fn Is_Missing_Or_Stub(self) -> bool {
+		matches!(self, Self::Stub | Self::Missing)
+	}
 
-			/// Portable implementation score (0..=100); Disabled scores 0 and is reported separately.
-			pub const fn Score(self) -> u8 {
-				match self {
-					Self::Native | Self::Bridge | Self::Stock => 100,
+	/// Portable implementation score (0..=100); Disabled scores 0 and is
+	/// reported separately.
+	pub const fn Score(self) -> u8 {
+		match self {
+			Self::Native | Self::Bridge | Self::Stock => 100,
 
-					Self::FallbackOnly => 60,
+			Self::FallbackOnly => 60,
 
-					Self::Disabled => 0,
+			Self::Disabled => 0,
 
-					Self::Stub => 25,
+			Self::Stub => 25,
 
-					Self::Missing => 0,
-				}
-			}
+			Self::Missing => 0,
+		}
+	}
 }
 
-
 // How far a typed surface member has been verified.
-Carrier::Define_Closed_Module!(Verification, None, Static, Conformance, Packaged, Runtime, RealExtension);
+Carrier::Define_Closed_Module!(
+	Verification,
+	None,
+	Static,
+	Conformance,
+	Packaged,
+	Runtime,
+	RealExtension
+);
 
 impl Verification::Enum {
-
 	/// Portable verification score (0..=100).
-			pub const fn Score(self) -> u8 {
-				match self {
-					Self::None => 0,
+	pub const fn Score(self) -> u8 {
+		match self {
+			Self::None => 0,
 
-					Self::Static => 20,
+			Self::Static => 20,
 
-					Self::Conformance => 40,
+			Self::Conformance => 40,
 
-					Self::Packaged => 60,
+			Self::Packaged => 60,
 
-					Self::Runtime => 80,
+			Self::Runtime => 80,
 
-					Self::RealExtension => 100,
-				}
-			}
+			Self::RealExtension => 100,
+		}
+	}
 }

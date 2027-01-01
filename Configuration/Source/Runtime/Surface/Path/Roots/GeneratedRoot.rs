@@ -2,7 +2,7 @@
 
 /// Shared generated tree root (`Configuration/Generated`), the parent of the
 /// Surface and Rest generated trees.
-pub const Const:&str = "Configuration/Generated";
+pub const Const: &str = "Configuration/Generated";
 
 use crate::Surface::Path::Roots::{
 	RestGeneratedRoot::Const as RestGeneratedRoot,

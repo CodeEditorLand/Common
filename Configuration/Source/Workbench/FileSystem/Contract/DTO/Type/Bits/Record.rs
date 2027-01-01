@@ -7,7 +7,7 @@
 #[serde(transparent)]
 pub struct BitsRecordRow {
 	/// The raw bitmask, exactly as it crosses the wire.
-	pub Value:u8,
+	pub Value: u8,
 }
 
 /// Construction: `New`.

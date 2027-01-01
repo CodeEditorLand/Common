@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(SideCarIdentifier: String) -> Action::EffectActionRow<Arc<dyn Provider::IPCProviderTrait>,
-//!   Common::Enum, ()>`: wraps `Notify::Fn` with `"$InitialHandshake"` and
-//!   `Value::Null`.
+//! - `Fn(SideCarIdentifier: String) -> Action::EffectActionRow<Arc<dyn
+//!   Provider::IPCProviderTrait>, Common::Enum, ()>`: wraps `Notify::Fn` with
+//!   `"$InitialHandshake"` and `Value::Null`.
 //! - `MUST NOT` await a response: the handshake is a notification (mechanism:
 //!   `Notify::Fn` calls `SendNotificationToSideCar`).
 //!
@@ -21,9 +21,12 @@
 /// The returned effect resolves to `Common::Enum` when
 /// `Provider::IPCProviderTrait::SendNotificationToSideCar` fails.
 pub fn Fn(
-	SideCarIdentifier:String,
-) -> Action::EffectActionRow<Arc<dyn Provider::IPCProviderTrait>, Common::ErrorCommon, ()> {
-
+	SideCarIdentifier: String,
+) -> Action::EffectActionRow<
+	Arc<dyn Provider::IPCProviderTrait>,
+	Common::ErrorCommon,
+	(),
+> {
 	Notify::Fn(SideCarIdentifier, "$InitialHandshake".to_string(), Value::Null)
 }
 
@@ -32,5 +35,4 @@ use std::sync::Arc;
 use serde_json::Value;
 
 use super::{Notify, Provider};
-
 use crate::{Effect::Action, Error::Common};

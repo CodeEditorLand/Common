@@ -30,5 +30,4 @@ pub mod Protocol;
 pub mod Effect;
 
 pub use Protocol::*;
-
 pub use Effect::*;

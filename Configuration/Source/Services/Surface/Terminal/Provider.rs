@@ -2,9 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - `Trait: Environment::RuntimeEnvironment + Send + Sync` declares the host operations:
-//!   `CreateTerminal`, `SendTextToTerminal`, `DisposeTerminal`, `ShowTerminal`,
-//!   `HideTerminal`, `GetTerminalProcessID` and `ResizeTerminal`.
+//! - `Trait: Environment::RuntimeEnvironment + Send + Sync` declares the host
+//!   operations: `CreateTerminal`, `SendTextToTerminal`, `DisposeTerminal`,
+//!   `ShowTerminal`, `HideTerminal`, `GetTerminalProcessID` and
+//!   `ResizeTerminal`.
 //! - `RegisterTerminalProfileProvider`, `RegisterTerminalLinkProvider`,
 //!   `RegisterTerminalQuickFixProvider` and
 //!   `RegisterTerminalCompletionProvider` default to an honest
@@ -34,8 +35,8 @@
 /// managing native pseudo-terminal (PTY) processes, handling their I/O, and
 /// managing their lifecycle.
 #[async_trait]
-pub trait TerminalProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
-
+pub trait TerminalProviderTrait:
+	Environment::RuntimeEnvironment + Send + Sync {
 	/// Creates a new terminal instance with the given options.
 	///
 	/// # Parameters
@@ -43,8 +44,8 @@ pub trait TerminalProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
 	///   `TerminalOptions`, which can specify the name, shell path, arguments,
 	///   etc. Native launches fold the workbench `localPty:createProcess`
 	///   options into it: `shellIntegrationNonce` is the renderer's
-	///   `options.shellIntegration.nonce` (reused as `VSCODE_NONCE` so the stock
-	///   `ShellIntegrationAddon` trusts OSC 633 reports) and
+	///   `options.shellIntegration.nonce` (reused as `VSCODE_NONCE` so the
+	///   stock `ShellIntegrationAddon` trusts OSC 633 reports) and
 	///   `shellIntegrationEnabled` is `options.shellIntegration.enabled`
 	///   (`false` skips shell-integration script injection).
 	///
@@ -55,7 +56,7 @@ pub trait TerminalProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn CreateTerminal(
 		&self,
 
-		OptionsValue:Value,
+		OptionsValue: Value,
 	) -> Result<Value, Common::ErrorCommon>;
 
 	/// Sends a string of text as input to a specific terminal instance's
@@ -67,9 +68,9 @@ pub trait TerminalProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn SendTextToTerminal(
 		&self,
 
-		TerminalID:u64,
+		TerminalID: u64,
 
-		Text:String,
+		Text: String,
 	) -> Result<(), Common::ErrorCommon>;
 
 	/// Disposes of a specific terminal instance. This involves terminating the
@@ -77,9 +78,10 @@ pub trait TerminalProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
 	///
 	/// # Parameters
 	/// * `TerminalID`: The unique identifier of the terminal to dispose of.
-	async fn DisposeTerminal(&self, TerminalID:u64)
-
-	-> Result<(), Common::ErrorCommon>;
+	async fn DisposeTerminal(
+		&self,
+		TerminalID: u64,
+	) -> Result<(), Common::ErrorCommon>;
 
 	/// Shows a terminal in the UI, optionally giving it focus.
 	///
@@ -90,16 +92,19 @@ pub trait TerminalProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn ShowTerminal(
 		&self,
 
-		TerminalID:u64,
+		TerminalID: u64,
 
-		PreserveFocus:bool,
+		PreserveFocus: bool,
 	) -> Result<(), Common::ErrorCommon>;
 
 	/// Hides the terminal panel if the specified terminal is active.
 	///
 	/// # Parameters
 	/// * `TerminalID`: The unique identifier of the terminal to hide.
-	async fn HideTerminal(&self, TerminalID:u64) -> Result<(), Common::ErrorCommon>;
+	async fn HideTerminal(
+		&self,
+		TerminalID: u64,
+	) -> Result<(), Common::ErrorCommon>;
 
 	/// Gets the process ID (PID) of the underlying shell process for a
 	/// terminal.
@@ -111,7 +116,7 @@ pub trait TerminalProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn GetTerminalProcessID(
 		&self,
 
-		TerminalID:u64,
+		TerminalID: u64,
 	) -> Result<Option<u32>, Common::ErrorCommon>;
 
 	/// Resizes the PTY backing a terminal to the given column/row count. The
@@ -125,25 +130,26 @@ pub trait TerminalProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn ResizeTerminal(
 		&self,
 
-		TerminalID:u64,
+		TerminalID: u64,
 
-		Columns:u16,
+		Columns: u16,
 
-		Rows:u16,
+		Rows: u16,
 	) -> Result<(), Common::ErrorCommon>;
 
 	/// Registers a terminal profile provider.
 	async fn RegisterTerminalProfileProvider(
 		&self,
 
-		ProviderHandle:u32,
+		ProviderHandle: u32,
 
-		SideCarIdentifier:String,
+		SideCarIdentifier: String,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = (ProviderHandle, SideCarIdentifier);
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Terminal::RegisterTerminalProfileProvider".to_string(),
+			FeatureName: "Terminal::RegisterTerminalProfileProvider"
+				.to_string(),
 		})
 	}
 
@@ -151,14 +157,14 @@ pub trait TerminalProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn RegisterTerminalLinkProvider(
 		&self,
 
-		ProviderHandle:u32,
+		ProviderHandle: u32,
 
-		SideCarIdentifier:String,
+		SideCarIdentifier: String,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = (ProviderHandle, SideCarIdentifier);
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Terminal::RegisterTerminalLinkProvider".to_string(),
+			FeatureName: "Terminal::RegisterTerminalLinkProvider".to_string(),
 		})
 	}
 
@@ -166,14 +172,14 @@ pub trait TerminalProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn RegisterTerminalQuickFixProvider(
 		&self,
 
-		ProviderHandle:u32,
+		ProviderHandle: u32,
 
-		SideCarIdentifier:String,
+		SideCarIdentifier: String,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = (ProviderHandle, SideCarIdentifier);
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Terminal::RegisterTerminalQuickFixProvider"
+			FeatureName: "Terminal::RegisterTerminalQuickFixProvider"
 				.to_string(),
 		})
 	}
@@ -182,21 +188,20 @@ pub trait TerminalProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn RegisterTerminalCompletionProvider(
 		&self,
 
-		ProviderHandle:u32,
+		ProviderHandle: u32,
 
-		SideCarIdentifier:String,
+		SideCarIdentifier: String,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = (ProviderHandle, SideCarIdentifier);
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Terminal::RegisterTerminalCompletionProvider"
+			FeatureName: "Terminal::RegisterTerminalCompletionProvider"
 				.to_string(),
 		})
 	}
 }
 
 use async_trait::async_trait;
-
 use serde_json::Value;
 
 use crate::{Environment, Error::Common};

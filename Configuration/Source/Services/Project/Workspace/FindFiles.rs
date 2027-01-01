@@ -3,10 +3,10 @@
 //! ## Contract
 //!
 //! - `Fn(IncludePatternDTO, ExcludePatternDTO, MaxResults, UseIgnoreFiles,
-//!   FollowSymlinks) -> Action::EffectActionRow<Arc<dyn Provider::WorkspaceProviderTrait>, Common::Enum,
-//!   Vec<URL>>`: builds an effect that calls
-//!   `Provider::WorkspaceProviderTrait::FindFilesInWorkSpace` and resolves to the matching file
-//!   URIs.
+//!   FollowSymlinks) -> Action::EffectActionRow<Arc<dyn
+//!   Provider::WorkspaceProviderTrait>, Common::Enum, Vec<URL>>`: builds an
+//!   effect that calls `Provider::WorkspaceProviderTrait::FindFilesInWorkSpace`
+//!   and resolves to the matching file URIs.
 //! - `MUST` clone `IncludePatternDTO` and `ExcludePatternDTO` on every
 //!   execution so the effect can be applied more than once (mechanism:
 //!   `.clone()` inside the closure).
@@ -15,8 +15,8 @@
 //!
 //! - Does not match or walk the filesystem: `Workspace::Provider` answers and
 //!   returns its own error through `Common::Enum`.
-//! - Does not execute the effect: the returned `Action::EffectActionRow` runs when the
-//!   caller applies it with a provider.
+//! - Does not execute the effect: the returned `Action::EffectActionRow` runs
+//!   when the caller applies it with a provider.
 
 /// Builds an effect that searches the workspace for files matching include and
 /// exclude globs through `Provider::WorkspaceProviderTrait`.
@@ -31,49 +31,48 @@
 /// * `FollowSymlinks`: Whether to follow symbolic links during the search.
 ///
 /// # Returns
-/// An `Action::EffectActionRow` that resolves with a `Vec<URL>` of the matching file
-/// URIs.
+/// An `Action::EffectActionRow` that resolves with a `Vec<URL>` of the matching
+/// file URIs.
 pub fn Fn(
-	IncludePatternDTO:Value,
+	IncludePatternDTO: Value,
 
-	ExcludePatternDTO:Option<Value>,
+	ExcludePatternDTO: Option<Value>,
 
-	MaxResults:Option<usize>,
+	MaxResults: Option<usize>,
 
-	UseIgnoreFiles:bool,
+	UseIgnoreFiles: bool,
 
-	FollowSymlinks:bool,
-) -> Action::EffectActionRow<Arc<dyn Provider::WorkspaceProviderTrait>, Common::ErrorCommon, Vec<Url>> {
+	FollowSymlinks: bool,
+) -> Action::EffectActionRow<
+	Arc<dyn Provider::WorkspaceProviderTrait>,
+	Common::ErrorCommon,
+	Vec<Url>,
+> {
+	Action::EffectActionRow::New(Arc::new(
+		move |Capability: Arc<dyn Provider::WorkspaceProviderTrait>| {
+			let IncludeClone = IncludePatternDTO.clone();
 
-	Action::EffectActionRow::New(Arc::new(move |Capability:Arc<dyn Provider::WorkspaceProviderTrait>| {
-		let IncludeClone = IncludePatternDTO.clone();
+			let ExcludeClone = ExcludePatternDTO.clone();
 
-		let ExcludeClone = ExcludePatternDTO.clone();
-
-		Box::pin(async move {
-			Capability
-				.FindFilesInWorkSpace(
-					IncludeClone,
-
-					ExcludeClone,
-
-					MaxResults,
-
-					UseIgnoreFiles,
-
-					FollowSymlinks,
-				)
-				.await
-		})
-	}))
+			Box::pin(async move {
+				Capability
+					.FindFilesInWorkSpace(
+						IncludeClone,
+						ExcludeClone,
+						MaxResults,
+						UseIgnoreFiles,
+						FollowSymlinks,
+					)
+					.await
+			})
+		},
+	))
 }
 
 use std::sync::Arc;
 
 use serde_json::Value;
-
 use url::Url;
 
 use super::Provider;
-
 use crate::{Effect::Action, Error::Common};

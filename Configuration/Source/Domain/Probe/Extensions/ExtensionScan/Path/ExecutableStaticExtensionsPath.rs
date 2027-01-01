@@ -2,4 +2,4 @@
 
 /// Executable-relative `Static/extensions` root of the portable package
 /// layout (`Mountain.exe` and `Static/extensions` share the `app` directory).
-pub const Const:&str = "Static/extensions";
+pub const Const: &str = "Static/extensions";

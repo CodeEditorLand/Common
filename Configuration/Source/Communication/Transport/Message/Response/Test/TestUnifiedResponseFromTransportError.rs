@@ -3,13 +3,14 @@
 /// `FromTransportError` copies the code and message from a transport error.
 #[test]
 fn Fn() {
-
 	let TransportErrorValue =
 		TransportError::MessageErrorRow::New(ConnectionFailed, "Conn failed")
 			.WithMethod("test.method");
 
-	let Response =
-		MessageResponseRow::FromTransportError("req-789".to_string(), &TransportErrorValue);
+	let Response = MessageResponseRow::FromTransportError(
+		"req-789".to_string(),
+		&TransportErrorValue,
+	);
 
 	assert!(!Response.Success);
 
@@ -19,7 +20,6 @@ fn Fn() {
 }
 
 use super::super::MessageResponseRow;
-
 use crate::Transport::{
 	Error as TransportError,
 	Strategy::Code::StrategyCodeEnum::ConnectionFailed,

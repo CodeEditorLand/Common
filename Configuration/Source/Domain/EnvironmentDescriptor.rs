@@ -2,11 +2,11 @@
 //!
 //! ## Contract
 //!
-//! - `Schema::EnvironmentDescriptorSchema`: the one typed `LandEnvironmentDescriptor` shared by
-//!   Mountain's `GetEnvironmentPaths` and the Wind/Cocoon consumers;
-//!   `Schema::Const` is the schema identifier `Land.EnvironmentDescriptor/1`;
-//!   `Schema::Fields` pairs every wire field name with its TypeScript
-//!   projection kind in wire order.
+//! - `Schema::EnvironmentDescriptorSchema`: the one typed
+//!   `LandEnvironmentDescriptor` shared by Mountain's `GetEnvironmentPaths` and
+//!   the Wind/Cocoon consumers; `Schema::Const` is the schema identifier
+//!   `Land.EnvironmentDescriptor/1`; `Schema::Fields` pairs every wire field
+//!   name with its TypeScript projection kind in wire order.
 //! - `Project::Fn() -> String`: renders the one generated TypeScript projection
 //!   (`Element/Common/TypeScript/Generated/EnvironmentDescriptor.ts`) from
 //!   `Schema` and `Common::Profile::Layout`: the typed
@@ -26,8 +26,8 @@
 //! - Does not resolve runtime paths or create directories; Mountain's
 //!   `EnvironmentDescriptor::Resolve` owns resolution.
 //! - Does not write the projection; Maintain Codegen EnvironmentDescriptor
-//!   writes the bytes verbatim and the generated-output freshness gate
-//!   enforces the checked-in projection (no source-text drift test).
+//!   writes the bytes verbatim and the generated-output freshness gate enforces
+//!   the checked-in projection (no source-text drift test).
 
 /// The typed host environment descriptor schema and field table.
 pub mod Schema;

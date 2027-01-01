@@ -1,15 +1,14 @@
 //! # Transport::Registry::New: Struct method
 
 impl SelectionRegistry {
-
 	/// Creates a new, empty transport registry.
 	pub fn New() -> Self {
 		Self {
-			Active:None,
+			Active: None,
 
-			Selector:Selector::SelectionSelectorRow::New(),
+			Selector: Selector::SelectionSelectorRow::New(),
 
-			Transports:BBTreeMap::new(),
+			Transports: BBTreeMap::new(),
 		}
 	}
 }
@@ -27,6 +26,6 @@ use crate::Transport::{
 	Request,
 	Response,
 	Selector,
-	Strategy::{Capabilities, Metrics, ContractStrategy as StrategyTrait},
+	Strategy::{Capabilities, ContractStrategy as StrategyTrait, Metrics},
 	Type,
 };

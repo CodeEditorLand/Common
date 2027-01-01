@@ -1,7 +1,6 @@
 //! # Transport::Selector::Build::DefaultPriorityOrder: gets the default priority order based on environment
 
 impl super::super::SelectionSelectorRow {
-
 	/// Gets the default priority order based on environment.
 	pub(super) fn DefaultPriorityOrder() -> Vec<Type::TransportMessageEnum> {
 		let mut Order = Vec::new();

@@ -2,9 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(DocumentURI, OptionsDTO) -> Action::EffectActionRow<...>`: create an effect
-//!   that requests formatting edits for `DocumentURI` with `OptionsDTO` from
-//!   `Registry::ContractRegistryTrait`, resolving to `Option<Vec<TextEdit::DTOTextEdit>>`.
+//! - `Fn(DocumentURI, OptionsDTO) -> Action::EffectActionRow<...>`: create an
+//!   effect that requests formatting edits for `DocumentURI` with `OptionsDTO`
+//!   from `Registry::ContractRegistryTrait`, resolving to
+//!   `Option<Vec<TextEdit::DTOTextEdit>>`.
 //! - `MUST NOT` validate formatting options locally; the effect forwards them
 //!   to `Registry::ProvideDocumentFormattingEdits`.
 //!
@@ -16,39 +17,35 @@
 /// Creates an effect that, when executed, will request document formatting
 /// edits.
 pub fn Fn(
-	DocumentURI:Url,
+	DocumentURI: Url,
 
-	OptionsDTO:Value,
+	OptionsDTO: Value,
 ) -> Action::EffectActionRow<
 	Arc<dyn Registry::ContractRegistryTrait>,
-
 	Common::ErrorCommon,
-
 	Option<Vec<TextEdit::DTOTextEdit>>,
-
 > {
+	Action::EffectActionRow::New(Arc::new(
+		move |Registry: Arc<dyn Registry::ContractRegistryTrait>| {
+			let DocumentURIClone = DocumentURI.clone();
 
-	Action::EffectActionRow::New(Arc::new(move |Registry:Arc<dyn Registry::ContractRegistryTrait>| {
-		let DocumentURIClone = DocumentURI.clone();
+			let OptionsDTOClone = OptionsDTO.clone();
 
-		let OptionsDTOClone = OptionsDTO.clone();
-
-		Box::pin(async move {
-			Registry
-				.ProvideDocumentFormattingEdits(
-					DocumentURIClone,
-
-					OptionsDTOClone,
-				)
-				.await
-		})
-	}))
+			Box::pin(async move {
+				Registry
+					.ProvideDocumentFormattingEdits(
+						DocumentURIClone,
+						OptionsDTOClone,
+					)
+					.await
+			})
+		},
+	))
 }
 
 use std::sync::Arc;
 
 use serde_json::Value;
-
 use url::Url;
 
 use crate::{

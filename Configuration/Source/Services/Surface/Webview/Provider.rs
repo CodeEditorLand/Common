@@ -51,8 +51,8 @@
 /// Abstracts away the specific UI framework (e.g., Tauri, Electron) used by
 /// the host.
 #[async_trait]
-pub trait WebviewProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
-
+pub trait WebviewProviderTrait:
+	Environment::RuntimeEnvironment + Send + Sync {
 	/// Creates a new Webview panel.
 	///
 	/// # Parameters
@@ -77,20 +77,20 @@ pub trait WebviewProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
 		&self,
 
 		// DTO: WebviewExtensionDescriptionDTO
-		ExtensionDataValue:Value,
+		ExtensionDataValue: Value,
 
-		ViewType:String,
+		ViewType: String,
 
-		Title:String,
+		Title: String,
 
 		// DTO: WebviewShowOptionsDTO
-		ShowOptionsValue:Value,
+		ShowOptionsValue: Value,
 
 		// DTO: WebviewPanelOptionsDTO
-		PanelOptionsValue:Value,
+		PanelOptionsValue: Value,
 
 		// DTO: Webview::DTO
-		ContentOptionsValue:Value,
+		ContentOptionsValue: Value,
 	) -> Result<String, Common::ErrorCommon>;
 
 	/// Disposes of a Webview panel, removing it from the UI.
@@ -104,7 +104,7 @@ pub trait WebviewProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn DisposeWebviewPanel(
 		&self,
 
-		Handle:String,
+		Handle: String,
 	) -> Result<(), Common::ErrorCommon>;
 
 	/// Reveals an existing Webview panel, bringing it to the front.
@@ -120,10 +120,10 @@ pub trait WebviewProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn RevealWebviewPanel(
 		&self,
 
-		Handle:String,
+		Handle: String,
 
 		// DTO: WebviewShowOptionsDTO
-		ShowOptionsValue:Value,
+		ShowOptionsValue: Value,
 	) -> Result<(), Common::ErrorCommon>;
 
 	/// Sets various options for a Webview panel, such as its title and icon
@@ -141,9 +141,9 @@ pub trait WebviewProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn SetWebviewOptions(
 		&self,
 
-		Handle:String,
+		Handle: String,
 
-		OptionsValue:Value,
+		OptionsValue: Value,
 	) -> Result<(), Common::ErrorCommon>;
 
 	/// Sets the HTML content of a Webview panel.
@@ -159,9 +159,9 @@ pub trait WebviewProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn SetWebviewHTML(
 		&self,
 
-		Handle:String,
+		Handle: String,
 
-		HTML:String,
+		HTML: String,
 	) -> Result<(), Common::ErrorCommon>;
 
 	/// Posts a message from the extension host to the Webview content script.
@@ -179,27 +179,27 @@ pub trait WebviewProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn PostMessageToWebview(
 		&self,
 
-		Handle:String,
+		Handle: String,
 
-		Message:Value,
+		Message: Value,
 	) -> Result<bool, Common::ErrorCommon>;
 
 	/// Registers a webview panel serializer for `ViewType`.
 	async fn RegisterWebviewPanelSerializer(
 		&self,
 
-		ViewType:String,
+		ViewType: String,
 
-		ProviderHandle:u32,
+		ProviderHandle: u32,
 
-		SideCarIdentifier:String,
+		SideCarIdentifier: String,
 
-		Options:Option<Value>,
+		Options: Option<Value>,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = (ViewType, ProviderHandle, SideCarIdentifier, Options);
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Webview::RegisterWebviewPanelSerializer".to_string(),
+			FeatureName: "Webview::RegisterWebviewPanelSerializer".to_string(),
 		})
 	}
 
@@ -207,18 +207,18 @@ pub trait WebviewProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn RegisterWebviewViewProvider(
 		&self,
 
-		ViewID:String,
+		ViewID: String,
 
-		ProviderHandle:u32,
+		ProviderHandle: u32,
 
-		SideCarIdentifier:String,
+		SideCarIdentifier: String,
 
-		Options:Option<Value>,
+		Options: Option<Value>,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = (ViewID, ProviderHandle, SideCarIdentifier, Options);
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Webview::RegisterWebviewViewProvider".to_string(),
+			FeatureName: "Webview::RegisterWebviewViewProvider".to_string(),
 		})
 	}
 
@@ -226,12 +226,12 @@ pub trait WebviewProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn UnregisterWebviewViewProvider(
 		&self,
 
-		ViewID:String,
+		ViewID: String,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = ViewID;
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Webview::UnregisterWebviewViewProvider".to_string(),
+			FeatureName: "Webview::UnregisterWebviewViewProvider".to_string(),
 		})
 	}
 
@@ -239,12 +239,13 @@ pub trait WebviewProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn UnregisterWebviewPanelSerializer(
 		&self,
 
-		ViewType:String,
+		ViewType: String,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = ViewType;
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Webview::UnregisterWebviewPanelSerializer".to_string(),
+			FeatureName: "Webview::UnregisterWebviewPanelSerializer"
+				.to_string(),
 		})
 	}
 
@@ -252,14 +253,14 @@ pub trait WebviewProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn SetWebviewPaused(
 		&self,
 
-		Handle:String,
+		Handle: String,
 
-		Paused:bool,
+		Paused: bool,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = (Handle, Paused);
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Webview::SetWebviewPaused".to_string(),
+			FeatureName: "Webview::SetWebviewPaused".to_string(),
 		})
 	}
 
@@ -267,14 +268,14 @@ pub trait WebviewProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn SetWebviewOffline(
 		&self,
 
-		Handle:String,
+		Handle: String,
 
-		Offline:bool,
+		Offline: bool,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = (Handle, Offline);
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Webview::SetWebviewOffline".to_string(),
+			FeatureName: "Webview::SetWebviewOffline".to_string(),
 		})
 	}
 
@@ -283,14 +284,14 @@ pub trait WebviewProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn SetWebviewCluster(
 		&self,
 
-		Handle:String,
+		Handle: String,
 
-		Cluster:Option<String>,
+		Cluster: Option<String>,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = (Handle, Cluster);
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Webview::SetWebviewCluster".to_string(),
+			FeatureName: "Webview::SetWebviewCluster".to_string(),
 		})
 	}
 
@@ -298,16 +299,16 @@ pub trait WebviewProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn RegisterWebviewCustomProtocol(
 		&self,
 
-		Handle:String,
+		Handle: String,
 
-		Scheme:String,
+		Scheme: String,
 
-		Options:Value,
+		Options: Value,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = (Handle, Scheme, Options);
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Webview::RegisterWebviewCustomProtocol".to_string(),
+			FeatureName: "Webview::RegisterWebviewCustomProtocol".to_string(),
 		})
 	}
 
@@ -315,14 +316,14 @@ pub trait WebviewProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn UnregisterWebviewCustomProtocol(
 		&self,
 
-		Handle:String,
+		Handle: String,
 
-		Scheme:String,
+		Scheme: String,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = (Handle, Scheme);
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Webview::UnregisterWebviewCustomProtocol".to_string(),
+			FeatureName: "Webview::UnregisterWebviewCustomProtocol".to_string(),
 		})
 	}
 
@@ -331,12 +332,12 @@ pub trait WebviewProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn GetWebviewRuntime(
 		&self,
 
-		Handle:String,
+		Handle: String,
 	) -> Result<Value, Common::ErrorCommon> {
 		let _ = Handle;
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Webview::GetWebviewRuntime".to_string(),
+			FeatureName: "Webview::GetWebviewRuntime".to_string(),
 		})
 	}
 
@@ -344,7 +345,7 @@ pub trait WebviewProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
 	/// explicit cluster is assigned).
 	async fn GetWebviewClusters(&self) -> Result<Value, Common::ErrorCommon> {
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Webview::GetWebviewClusters".to_string(),
+			FeatureName: "Webview::GetWebviewClusters".to_string(),
 		})
 	}
 
@@ -352,20 +353,19 @@ pub trait WebviewProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn MigrateWebviewSession(
 		&self,
 
-		FromHandle:String,
+		FromHandle: String,
 
-		ToHandle:String,
+		ToHandle: String,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = (FromHandle, ToHandle);
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Webview::MigrateWebviewSession".to_string(),
+			FeatureName: "Webview::MigrateWebviewSession".to_string(),
 		})
 	}
 }
 
 use async_trait::async_trait;
-
 use serde_json::Value;
 
 use crate::{Environment, Error::Common};

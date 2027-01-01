@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `DTOOptionsRow` is the camelCase-serialized configuration of a registered tree
-//!   view: `CanSelectMany`, `HasHandleDrag` and `HasHandleDrop`.
+//! - `DTOOptionsRow` is the camelCase-serialized configuration of a registered
+//!   tree view: `CanSelectMany`, `HasHandleDrag` and `HasHandleDrop`.
 //! - `MUST` default a missing field to `false` on deserialize
 //!   (`#[serde(default)]`).
 //!
@@ -18,18 +18,17 @@
 #[derive(Serialize, Deserialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
 pub struct DTOOptionsRow {
-
 	/// Whether multiple items may be selected at once.
 	#[serde(default)]
-	pub CanSelectMany:bool,
+	pub CanSelectMany: bool,
 
 	/// Whether items can be dragged by their handle.
 	#[serde(default)]
-	pub HasHandleDrag:bool,
+	pub HasHandleDrag: bool,
 
 	/// Whether items can be dropped onto by handle.
 	#[serde(default)]
-	pub HasHandleDrop:bool,
+	pub HasHandleDrop: bool,
 }
 
 use serde::{Deserialize, Serialize};

@@ -6,8 +6,7 @@
 ///
 /// A leading `::` marks any external crate; a bare root marks only a crate in
 /// `FacadeRoots::Const`.
-pub fn Fn(Line:&str) -> Option<String> {
-
+pub fn Fn(Line: &str) -> Option<String> {
 	let Trimmed = Line.trim_start();
 
 	let Rest = Trimmed.strip_prefix("pub use ")?.trim_start();
@@ -23,9 +22,7 @@ pub fn Fn(Line:&str) -> Option<String> {
 	super::FacadeRoots::Const.contains(&Root).then(|| Root.to_string())
 }
 
-fn Is_Root(Root:&str) -> bool {
-
+fn Is_Root(Root: &str) -> bool {
 	!Root.is_empty()
-
 		&& Root.chars().all(|Each| Each.is_ascii_alphanumeric() || Each == '_')
 }

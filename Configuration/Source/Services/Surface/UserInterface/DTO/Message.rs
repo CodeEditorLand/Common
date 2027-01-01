@@ -2,8 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `DTOMessageRow` holds the options for one message: `Title`, `IsModal`, `Detail`,
-//!   `ItemList` (the action button titles), `UseCustom` and `NotificationID`.
+//! - `DTOMessageRow` holds the options for one message: `Title`, `IsModal`,
+//!   `Detail`, `ItemList` (the action button titles), `UseCustom` and
+//!   `NotificationID`.
 //! - `MUST` serialize the fields `camelCase` and omit every `Option` field that
 //!   is `None` (mechanism: `#[serde(rename_all = "camelCase")]` and
 //!   `#[serde(skip_serializing_if = "Option::is_none")]`).
@@ -26,29 +27,28 @@
 #[derive(Serialize, Deserialize, Debug, Clone, Default)]
 #[serde(rename_all = "camelCase")]
 pub struct DTOMessageRow {
-
 	/// An optional title for the message dialog window.
 	#[serde(skip_serializing_if = "Option::is_none")]
-	pub Title:Option<String>,
+	pub Title: Option<String>,
 
 	/// If `true`, the message will be modal, blocking interaction with the
 	/// rest of the UI until it is dismissed.
 	#[serde(skip_serializing_if = "Option::is_none")]
-	pub IsModal:Option<bool>,
+	pub IsModal: Option<bool>,
 
 	/// Optional, more detailed text to display in the message body.
 	#[serde(skip_serializing_if = "Option::is_none")]
-	pub Detail:Option<String>,
+	pub Detail: Option<String>,
 
 	/// A list of string titles for action buttons to display on the message.
 	/// The selected button's title is returned by the `ShowMessage` effect.
 	#[serde(skip_serializing_if = "Option::is_none")]
-	pub ItemList:Option<Vec<String>>,
+	pub ItemList: Option<Vec<String>>,
 
 	/// If `true`, the ext host asked for a custom notification renderer
 	/// (VS Code `MainThreadMessageOptions.useCustom`).
 	#[serde(skip_serializing_if = "Option::is_none")]
-	pub UseCustom:Option<bool>,
+	pub UseCustom: Option<bool>,
 
 	/// Optional identifier correlating the notification with its ext-host
 	/// source (VS Code `MainThreadMessageOptions.notificationId`). Serialized
@@ -58,7 +58,7 @@ pub struct DTOMessageRow {
 		alias = "notificationID",
 		skip_serializing_if = "Option::is_none"
 	)]
-	pub NotificationID:Option<String>,
+	pub NotificationID: Option<String>,
 }
 
 use serde::{Deserialize, Serialize};

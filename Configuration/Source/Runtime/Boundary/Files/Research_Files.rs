@@ -4,25 +4,20 @@
 /// `Configuration` and `Source` trees, excluding product source modules
 /// (`Configuration/Source/**/Keys.rs`) and product-owned allowed paths
 /// (`Rule::TokenAllowed`).
-pub fn Fn(Root:&Path, Out:&mut Vec<String>) {
-
+pub fn Fn(Root: &Path, Out: &mut Vec<String>) {
 	let Configuration = Root.join("Configuration");
 
-	let mut Found:Vec<String> = Vec::new();
+	let mut Found: Vec<String> = Vec::new();
 
 	super::Named_Files::Fn(
 		&Configuration,
-
 		&["Keys.json", "Keys.rs"],
-
 		&mut Found,
 	);
 
 	super::Named_Files::Fn(
 		&Root.join("Source"),
-
 		&["Keys.json", "Keys.rs"],
-
 		&mut Found,
 	);
 
@@ -39,7 +34,6 @@ pub fn Fn(Root:&Path, Out:&mut Vec<String>) {
 
 		if Product_Source
 			|| super::super::Rule::TokenAllowed::Fn(&Relative, Name)
-
 		{
 			continue;
 		}

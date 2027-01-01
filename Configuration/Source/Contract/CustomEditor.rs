@@ -24,8 +24,8 @@
 /// An abstract service contract for an environment component that can manage
 /// the registration and resolution of custom, Webview-based editors.
 #[async_trait]
-pub trait ContractCustomEditor: Environment::RuntimeEnvironment + Send + Sync {
-
+pub trait ContractCustomEditor:
+	Environment::RuntimeEnvironment + Send + Sync {
 	/// Registers a new custom editor provider from an extension.
 	///
 	/// # Parameters
@@ -39,9 +39,9 @@ pub trait ContractCustomEditor: Environment::RuntimeEnvironment + Send + Sync {
 	async fn RegisterCustomEditorProvider(
 		&self,
 
-		ViewType:String,
+		ViewType: String,
 
-		OptionsValue:Value,
+		OptionsValue: Value,
 	) -> Result<(), Common::ErrorCommon>;
 
 	/// Unregisters a previously registered custom editor provider.
@@ -55,7 +55,7 @@ pub trait ContractCustomEditor: Environment::RuntimeEnvironment + Send + Sync {
 	async fn UnregisterCustomEditorProvider(
 		&self,
 
-		ViewType:String,
+		ViewType: String,
 	) -> Result<(), Common::ErrorCommon>;
 
 	/// A notification sent from the extension host (`Cocoon`) to the main host
@@ -71,9 +71,9 @@ pub trait ContractCustomEditor: Environment::RuntimeEnvironment + Send + Sync {
 	async fn OnSaveCustomDocument(
 		&self,
 
-		ViewType:String,
+		ViewType: String,
 
-		ResourceURI:Url,
+		ResourceURI: Url,
 	) -> Result<(), Common::ErrorCommon>;
 
 	/// A request sent from the main host (`Mountain`) to the extension host
@@ -91,18 +91,16 @@ pub trait ContractCustomEditor: Environment::RuntimeEnvironment + Send + Sync {
 	async fn ResolveCustomEditor(
 		&self,
 
-		ViewType:String,
+		ViewType: String,
 
-		ResourceURI:Url,
+		ResourceURI: Url,
 
-		WebviewPanelHandle:String,
+		WebviewPanelHandle: String,
 	) -> Result<(), Common::ErrorCommon>;
 }
 
 use async_trait::async_trait;
-
 use serde_json::Value;
-
 use url::Url;
 
 use crate::{Environment, Error::Common};

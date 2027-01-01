@@ -7,20 +7,17 @@
 
 #[test]
 fn Fn() {
-
 	use Common::Diagnostic::DTO::DiagnosticChangeEvent::DTODiagnosticChangeEvent as Event;
-
 	use TestSupport::{RoundTrip, Wire};
 
 	let Change = Event {
-		URIs:vec!["file:///a.ts".to_string(), "file:///b.ts".to_string()],
+		URIs: vec!["file:///a.ts".to_string(), "file:///b.ts".to_string()],
 	};
 
 	let JSON = RoundTrip::JSON::Fn(&Change);
 
 	assert_eq!(
 		JSON,
-
 		serde_json::json!({ "uris": ["file:///a.ts", "file:///b.ts"] })
 	);
 
@@ -32,7 +29,6 @@ fn Fn() {
 		serde_json::json!({
 			"uRIs": ["file:///a.ts", "file:///b.ts"]
 		}),
-
 		&Change,
 	);
 }

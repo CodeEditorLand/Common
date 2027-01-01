@@ -2,7 +2,6 @@
 
 /// A valid channel-call row bound to the `configuration` channel.
 pub(crate) fn Fn() -> Entry {
-
 	let mut Row = BaseEntry();
 
 	Row.Body.ID = "channel:configuration:get".to_string();
@@ -13,7 +12,10 @@ pub(crate) fn Fn() -> Entry {
 
 	Row.Body.Transports = vec![Wire::TauriChannel];
 
-	Common::Transport::Manifest::Entry::Build_Entry_Row(Row.Body.ID.clone(), Row.Body)
+	Common::Transport::Manifest::Entry::Build_Entry_Row(
+		Row.Body.ID.clone(),
+		Row.Body,
+	)
 }
 
 use Common::{

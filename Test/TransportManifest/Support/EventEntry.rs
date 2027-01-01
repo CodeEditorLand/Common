@@ -2,7 +2,6 @@
 
 /// A valid host-to-client event row.
 pub(crate) fn Fn() -> Entry {
-
 	let mut Row = BaseEntry();
 
 	Row.Body.ID = "sky://configuration/changed".to_string();
@@ -15,9 +14,7 @@ pub(crate) fn Fn() -> Entry {
 
 	Row.Body.Shape = ShapeRef::New(
 		"ConfigurationChanged",
-
 		"sky://configuration/changed",
-
 		ShapeSource::Common,
 	);
 
@@ -29,7 +26,10 @@ pub(crate) fn Fn() -> Entry {
 
 	Row.Body.Owner = Plane::RendererMain;
 
-	Common::Transport::Manifest::Entry::Build_Entry_Row(Row.Body.ID.clone(), Row.Body)
+	Common::Transport::Manifest::Entry::Build_Entry_Row(
+		Row.Body.ID.clone(),
+		Row.Body,
+	)
 }
 
 use Common::{

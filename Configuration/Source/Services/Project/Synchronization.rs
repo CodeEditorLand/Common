@@ -20,8 +20,8 @@
 /// An abstract service contract for an environment component that can
 /// synchronize user data with a remote storage backend.
 #[async_trait]
-pub trait ProjectSynchronization: Environment::RuntimeEnvironment + Send + Sync {
-
+pub trait ProjectSynchronization:
+	Environment::RuntimeEnvironment + Send + Sync {
 	/// Pushes the current local user data state to the remote sync service.
 	///
 	/// # Parameters
@@ -31,7 +31,10 @@ pub trait ProjectSynchronization: Environment::RuntimeEnvironment + Send + Sync 
 	/// # Errors
 	///
 	/// Returns `Err(Common::Enum)` when the push fails.
-	async fn PushUserData(&self, UserData:Value) -> Result<(), Common::ErrorCommon>;
+	async fn PushUserData(
+		&self,
+		UserData: Value,
+	) -> Result<(), Common::ErrorCommon>;
 
 	/// Pulls the latest user data state from the remote sync service.
 	///
@@ -47,7 +50,6 @@ pub trait ProjectSynchronization: Environment::RuntimeEnvironment + Send + Sync 
 }
 
 use async_trait::async_trait;
-
 use serde_json::Value;
 
 use crate::{Environment, Error::Common};

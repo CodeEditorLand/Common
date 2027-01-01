@@ -2,8 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(Owner: String, EntriesDTOValue: Value) -> Action::EffectActionRow<Arc<dyn
-//!   Manager::DiagnosticManager>, Common::Enum, ()>`: builds an effect that calls
+//! - `Fn(Owner: String, EntriesDTOValue: Value) ->
+//!   Action::EffectActionRow<Arc<dyn Manager::DiagnosticManager>, Common::Enum,
+//!   ()>`: builds an effect that calls
 //!   `Manager::DiagnosticManager::SetDiagnostics(Owner, EntriesDTOValue)`.
 //! - `MUST NOT` reshape the entry list: the effect forwards `Owner` and
 //!   `EntriesDTOValue` unchanged (mechanism: the closure forwards both clones).
@@ -25,23 +26,28 @@
 ///   Option<Vec<MarkerDataDTOAsValue>>]`.
 ///
 /// # Returns
-/// An `Action::EffectActionRow` that resolves to `()` on success. The effect propagates
-/// `Common::Enum` from `SetDiagnostics`.
+/// An `Action::EffectActionRow` that resolves to `()` on success. The effect
+/// propagates `Common::Enum` from `SetDiagnostics`.
 pub fn Fn(
-	Owner:String,
+	Owner: String,
 
-	EntriesDTOValue:Value,
-) -> Action::EffectActionRow<Arc<dyn Manager::DiagnosticManager>, Common::ErrorCommon, ()> {
+	EntriesDTOValue: Value,
+) -> Action::EffectActionRow<
+	Arc<dyn Manager::DiagnosticManager>,
+	Common::ErrorCommon,
+	(),
+> {
+	Action::EffectActionRow::New(Arc::new(
+		move |Capability: Arc<dyn Manager::DiagnosticManager>| {
+			let OwnerClone = Owner.clone();
 
-	Action::EffectActionRow::New(Arc::new(move |Capability:Arc<dyn Manager::DiagnosticManager>| {
-		let OwnerClone = Owner.clone();
+			let EntriesClone = EntriesDTOValue.clone();
 
-		let EntriesClone = EntriesDTOValue.clone();
-
-		Box::pin(async move {
-			Capability.SetDiagnostics(OwnerClone, EntriesClone).await
-		})
-	}))
+			Box::pin(async move {
+				Capability.SetDiagnostics(OwnerClone, EntriesClone).await
+			})
+		},
+	))
 }
 
 use std::sync::Arc;
@@ -49,5 +55,4 @@ use std::sync::Arc;
 use serde_json::Value;
 
 use super::Manager;
-
 use crate::{Effect::Action, Error::Common};

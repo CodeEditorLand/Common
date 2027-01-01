@@ -3,9 +3,9 @@
 //! ## Contract
 //!
 //! - `Fn(CommandIdentifier, Argument) -> Action::EffectActionRow<Arc<dyn
-//!   Executor::CommandExecutor>, Common::Enum, Value>`: runs the command named by
-//!   `CommandIdentifier` with `Argument` and resolves with the command's return
-//!   value.
+//!   Executor::CommandExecutor>, Common::Enum, Value>`: runs the command named
+//!   by `CommandIdentifier` with `Argument` and resolves with the command's
+//!   return value.
 //! - `MUST` pass `CommandIdentifier` through verbatim: the effect neither
 //!   translates nor invents a command name (mechanism: the `String` is
 //!   forwarded unchanged).
@@ -24,22 +24,27 @@
 /// Resolves to `Common::Enum` when the host's `ExecuteCommand` reports an
 /// unknown command or a failed execution.
 pub fn Fn(
-	CommandIdentifier:String,
+	CommandIdentifier: String,
 
-	Argument:Value,
-) -> Action::EffectActionRow<Arc<dyn Executor::CommandExecutor>, Common::ErrorCommon, Value> {
+	Argument: Value,
+) -> Action::EffectActionRow<
+	Arc<dyn Executor::CommandExecutor>,
+	Common::ErrorCommon,
+	Value,
+> {
+	Action::EffectActionRow::New(Arc::new(
+		move |Capability: Arc<dyn Executor::CommandExecutor>| {
+			let CommandIdentifierClone = CommandIdentifier.clone();
 
-	Action::EffectActionRow::New(Arc::new(move |Capability:Arc<dyn Executor::CommandExecutor>| {
-		let CommandIdentifierClone = CommandIdentifier.clone();
+			let ArgumentClone = Argument.clone();
 
-		let ArgumentClone = Argument.clone();
-
-		Box::pin(async move {
-			Capability
-				.ExecuteCommand(CommandIdentifierClone, ArgumentClone)
-				.await
-		})
-	}))
+			Box::pin(async move {
+				Capability
+					.ExecuteCommand(CommandIdentifierClone, ArgumentClone)
+					.await
+			})
+		},
+	))
 }
 
 use std::sync::Arc;
@@ -47,5 +52,4 @@ use std::sync::Arc;
 use serde_json::Value;
 
 use super::Executor;
-
 use crate::{Effect::Action, Error::Common};

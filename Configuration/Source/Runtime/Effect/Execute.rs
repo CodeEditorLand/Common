@@ -3,14 +3,15 @@
 //! ## Contract
 //!
 //! - `Fn<TRunTime, TCapabilityProvider, TError, TOutput>(RunTime:
-//!   Arc<TRunTime>, Effect: Action::EffectActionRow<Arc<TCapabilityProvider>, TError,
-//!   TOutput>) -> Result<TOutput, TError>`: delegates to
+//!   Arc<TRunTime>, Effect: Action::EffectActionRow<Arc<TCapabilityProvider>,
+//!   TError, TOutput>) -> Result<TOutput, TError>`: delegates to
 //!   `RunTime::EffectRunTime::Run(Effect)`.
 //! - `MUST` delegate unchanged: the body awaits `RunTime.Run(Effect)` once
 //!   (mechanism: single call).
 //! - Refuses an environment that does not provide the capability:
-//!   `TRunTime::EnvironmentType: Requires::EnvironmentRequires<TCapabilityProvider>` must
-//!   hold (mechanism: trait bound).
+//!   `TRunTime::EnvironmentType:
+//!   Requires::EnvironmentRequires<TCapabilityProvider>` must hold (mechanism:
+//!   trait bound).
 //!
 //! ## Limits
 //!
@@ -30,26 +31,21 @@
 /// Returns the effect's own `TError`; `TError: From<Common::Enum>` is required
 /// by the bound.
 pub async fn Fn<TRunTime, TCapabilityProvider, TError, TOutput>(
-	RunTime:Arc<TRunTime>,
+	RunTime: Arc<TRunTime>,
 
-	Effect:Action::EffectActionRow<Arc<TCapabilityProvider>, TError, TOutput>,
+	Effect: Action::EffectActionRow<Arc<TCapabilityProvider>, TError, TOutput>,
 ) -> Result<TOutput, TError>
 where
 	TRunTime: RunTime::EffectRunTime,
-
 	TCapabilityProvider: ?Sized + Send + Sync + 'static,
-
-	TRunTime::EnvironmentType: Requires::EnvironmentRequires<TCapabilityProvider>,
-
+	TRunTime::EnvironmentType:
+		Requires::EnvironmentRequires<TCapabilityProvider>,
 	TError: From<Common::ErrorCommon> + Send + Sync + 'static,
-
 	TOutput: Send + Sync + 'static, {
-
 	RunTime.Run(Effect).await
 }
 
 use std::sync::Arc;
 
 use super::{Action, RunTime};
-
 use crate::{Environment::Requires, Error::Common};

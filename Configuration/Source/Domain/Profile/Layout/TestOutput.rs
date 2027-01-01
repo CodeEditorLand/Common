@@ -17,7 +17,7 @@
 /// The shared target temporary directory.
 pub mod TargetTempDirectory {
 	/// The shared target temporary directory.
-	pub const Const:&str = super::super::Resolve::Relative(
+	pub const Const: &str = super::super::Resolve::Relative(
 		super::super::Entry::TargetTempDirectory,
 	);
 }
@@ -25,7 +25,7 @@ pub mod TargetTempDirectory {
 /// The build-only test-build contract certificate.
 pub mod TestBuildCertificateFile {
 	/// The build-only test-build contract certificate.
-	pub const Const:&str = super::super::Resolve::Relative(
+	pub const Const: &str = super::super::Resolve::Relative(
 		super::super::Entry::TestBuildCertificateFile,
 	);
 }
@@ -33,7 +33,7 @@ pub mod TestBuildCertificateFile {
 /// The build verification manifest.
 pub mod VerifyManifestFile {
 	/// The build verification manifest.
-	pub const Const:&str = super::super::Resolve::Relative(
+	pub const Const: &str = super::super::Resolve::Relative(
 		super::super::Entry::VerifyManifestFile,
 	);
 }

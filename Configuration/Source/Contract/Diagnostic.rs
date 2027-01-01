@@ -5,8 +5,8 @@
 //! - Declares `Clear`, `GetAll`, `Manager` and `Set`.
 //! - Declares the `DTO` child owning the diagnostic-collection shapes.
 //! - `MUST NOT` add a second diagnostic store: every effect in this context
-//!   reaches diagnostics through `Manager::DiagnosticManager` (mechanism: each effect takes
-//!   `Arc<dyn Manager::DiagnosticManager>`).
+//!   reaches diagnostics through `Manager::DiagnosticManager` (mechanism: each
+//!   effect takes `Arc<dyn Manager::DiagnosticManager>`).
 //!
 //! ## Limits
 //!

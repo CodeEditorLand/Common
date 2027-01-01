@@ -1,7 +1,6 @@
 //! # Transport::Registry::Register: Struct method
 
 impl SelectionRegistry {
-
 	/// Registers a new transport with the registry.
 	///
 	/// Registering the same instance under the same name again is idempotent: a
@@ -11,9 +10,9 @@ impl SelectionRegistry {
 	pub fn Register(
 		&mut self,
 
-		Name:String,
+		Name: String,
 
-		Transport:Arc<dyn StrategyTrait>,
+		Transport: Arc<dyn StrategyTrait>,
 	) -> Result<(), Error::MessageErrorRow> {
 		if Name.trim().is_empty() {
 			return Err(Error::MessageErrorRow::InvalidRequest(
@@ -56,6 +55,6 @@ use crate::Transport::{
 	Request,
 	Response,
 	Selector,
-	Strategy::{Capabilities, Metrics, ContractStrategy as StrategyTrait},
+	Strategy::{Capabilities, ContractStrategy as StrategyTrait, Metrics},
 	Type,
 };

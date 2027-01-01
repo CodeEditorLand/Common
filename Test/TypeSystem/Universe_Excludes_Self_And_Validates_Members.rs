@@ -20,15 +20,12 @@ use Common::Notice::{
 };
 
 fn Resolved(ID: &str) -> ContainerRef {
-
 	ContainerRef::Resolved(ID.to_string(), String::from("Kind"))
 }
 
 fn Root(Members: Vec<ContainerRef>, Sorts: Vec<SortKind::Enum>) -> Universe {
-
 	Universe::From_Body(
 		String::from("Universe:root"),
-
 		UniverseFields::Struct {
 			CarrierSorts: Sorts,
 			Graph: ContainerGraph::New(),
@@ -40,7 +37,6 @@ fn Root(Members: Vec<ContainerRef>, Sorts: Vec<SortKind::Enum>) -> Universe {
 
 #[test]
 fn Fn() {
-
 	let Universe =
 		Root(vec![Resolved("Entity:a")], SortKind::Enum::ALL.to_vec());
 
@@ -58,7 +54,6 @@ fn Fn() {
 
 	let Self_Member = Root(
 		vec![Resolved("Entity:a"), Resolved("Universe:root")],
-
 		SortKind::Enum::ALL.to_vec(),
 	);
 
@@ -75,7 +70,6 @@ fn Fn() {
 
 	let Duplicate_Member = Universe::From_Body(
 		String::from("Universe:root"),
-
 		UniverseFields::Struct {
 			Members: vec![Resolved("Entity:a")],
 			Schema: vec![Resolved("Entity:a")],

@@ -17,10 +17,20 @@
 //!   generated Rust string tables.
 
 // Runtime availability state for one feature or capability.
-Carrier::Define_Closed_Enum!(Availability, Native, Reactor, Legacy, Echo, UpstreamShim, Extension, Cocoon, Unavailable, Degraded);
+Carrier::Define_Closed_Enum!(
+	Availability,
+	Native,
+	Reactor,
+	Legacy,
+	Echo,
+	UpstreamShim,
+	Extension,
+	Cocoon,
+	Unavailable,
+	Degraded
+);
 
 impl Availability {
-
 	/// Stable key used in generated tables, JSON artifacts and diagnostics.
 	pub fn Key(&self) -> &'static str {
 		match self {
@@ -45,7 +55,7 @@ impl Availability {
 	}
 
 	/// Parses a canonical key; an unknown key returns `None`.
-	pub fn Parse(Value:&str) -> Option<Availability> {
+	pub fn Parse(Value: &str) -> Option<Availability> {
 		Availability::ALL.iter().copied().find(|Each| Each.Key() == Value)
 	}
 
@@ -60,7 +70,6 @@ impl Availability {
 	pub fn Is_Fallback(&self) -> bool {
 		matches!(
 			self,
-
 			Availability::Legacy
 				| Availability::Echo
 				| Availability::Unavailable
@@ -70,8 +79,7 @@ impl Availability {
 }
 
 impl std::fmt::Display for Availability {
-
-	fn fmt(&self, Formatter:&mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+	fn fmt(&self, Formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
 		Formatter.write_str(self.Key())
 	}
 }

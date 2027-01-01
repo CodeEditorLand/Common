@@ -3,13 +3,11 @@
 /// Valid call, event and duplex channels validate; malformed rows are refused.
 #[test]
 fn Fn() {
-
 	assert!(BaseChannel().Validate().is_ok());
 
 	let mut Row = BaseChannel();
 
 	Row.Body.ID = ChannelID::New(String::new());
-
 
 	Row.NoticeID = Row.Body.ID.AsStr().to_string();
 
@@ -18,7 +16,6 @@ fn Fn() {
 	let mut Row = BaseChannel();
 
 	Row.Body.ID = ChannelID::New("configuration channel");
-
 
 	Row.NoticeID = Row.Body.ID.AsStr().to_string();
 
@@ -108,62 +105,64 @@ fn Fn() {
 
 	let mut Row = BaseChannel();
 
-	Row.Body.Cancellation = Cancellation { Supported:true, Method:String::new() };
-
-	assert!(Row.Validate().is_err());
-
-	let mut Row = BaseChannel();
-
-	Row.Body.Backpressure = Backpressure { Mode:BackpressureMode::None, Capacity:8 };
-
-	assert!(Row.Validate().is_err());
-
-	let mut Row = BaseChannel();
-
-	Row.Body.Backpressure =
-		Backpressure { Mode:BackpressureMode::Bounded, Capacity:0 };
+	Row.Body.Cancellation =
+		Cancellation { Supported: true, Method: String::new() };
 
 	assert!(Row.Validate().is_err());
 
 	let mut Row = BaseChannel();
 
 	Row.Body.Backpressure =
-		Backpressure { Mode:BackpressureMode::Bounded, Capacity:64 };
+		Backpressure { Mode: BackpressureMode::None, Capacity: 8 };
+
+	assert!(Row.Validate().is_err());
+
+	let mut Row = BaseChannel();
+
+	Row.Body.Backpressure =
+		Backpressure { Mode: BackpressureMode::Bounded, Capacity: 0 };
+
+	assert!(Row.Validate().is_err());
+
+	let mut Row = BaseChannel();
+
+	Row.Body.Backpressure =
+		Backpressure { Mode: BackpressureMode::Bounded, Capacity: 64 };
 
 	assert!(Row.Validate().is_ok());
 
 	let mut Row = BaseChannel();
 
 	Row.Body.Backpressure =
-		Backpressure { Mode:BackpressureMode::DropOldest, Capacity:1 };
+		Backpressure { Mode: BackpressureMode::DropOldest, Capacity: 1 };
 
 	assert!(Row.Validate().is_ok());
 
 	let mut Row = BaseChannel();
 
 	Row.Body.Reconnect =
-		Reconnect { Enabled:true, MaxAttempts:0, DelayMilliseconds:100 };
+		Reconnect { Enabled: true, MaxAttempts: 0, DelayMilliseconds: 100 };
 
 	assert!(Row.Validate().is_err());
 
 	let mut Row = BaseChannel();
 
 	Row.Body.Reconnect =
-		Reconnect { Enabled:true, MaxAttempts:3, DelayMilliseconds:0 };
+		Reconnect { Enabled: true, MaxAttempts: 3, DelayMilliseconds: 0 };
 
 	assert!(Row.Validate().is_err());
 
 	let mut Row = BaseChannel();
 
 	Row.Body.Reconnect =
-		Reconnect { Enabled:false, MaxAttempts:3, DelayMilliseconds:0 };
+		Reconnect { Enabled: false, MaxAttempts: 3, DelayMilliseconds: 0 };
 
 	assert!(Row.Validate().is_err());
 
 	let mut Row = BaseChannel();
 
 	Row.Body.Reconnect =
-		Reconnect { Enabled:true, MaxAttempts:3, DelayMilliseconds:100 };
+		Reconnect { Enabled: true, MaxAttempts: 3, DelayMilliseconds: 100 };
 
 	assert!(Row.Validate().is_ok());
 }

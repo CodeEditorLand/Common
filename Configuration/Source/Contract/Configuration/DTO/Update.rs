@@ -17,19 +17,17 @@
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct DTOUpdateRow {
-
 	/// Configuration setting key.
-	pub Key:String,
+	pub Key: String,
 
 	/// New value for the setting.
-	pub Value:Value,
+	pub Value: Value,
 
 	/// Scope the change applies to.
-	pub Scope:ProviderScope::DTOProviderScope,
+	pub Scope: ProviderScope::DTOProviderScope,
 }
 
 use serde::{Deserialize, Serialize};
-
 use serde_json::Value;
 
 use crate::Configuration::DTO::ProviderScope;

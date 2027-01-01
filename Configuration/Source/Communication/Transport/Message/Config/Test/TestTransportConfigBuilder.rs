@@ -4,7 +4,6 @@
 /// value.
 #[test]
 fn Fn() {
-
 	let Configuration = MessageConfiguration::default()
 		.WithDefaultTimeout(Duration::from_secs(60))
 		.WithMaximumRetries(5)

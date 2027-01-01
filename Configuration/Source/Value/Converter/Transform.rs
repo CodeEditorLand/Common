@@ -2,10 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - `ConverterTransform`: `Identity` copies a value, `AddOne`/`SubtractOne` move between a
-//!   zero-based and a one-based coordinate, and `Severity` maps the upstream
-//!   `DiagnosticSeverity` (`Error=0` .. `Hint=3`) to the `IMarkerData` severity
-//!   (`8`, `4`, `2`, `1`).
+//! - `ConverterTransform`: `Identity` copies a value, `AddOne`/`SubtractOne`
+//!   move between a zero-based and a one-based coordinate, and `Severity` maps
+//!   the upstream `DiagnosticSeverity` (`Error=0` .. `Hint=3`) to the
+//!   `IMarkerData` severity (`8`, `4`, `2`, `1`).
 //! - `Delta() -> i8`: the DTO-minus-source offset for coordinate transforms.
 //! - `MUST` refuse an unknown severity instead of guessing a default
 //!   (mechanism: `Option` return in the generated converters).
@@ -18,7 +18,6 @@
 /// The transform applied to one converted field.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ConverterTransform {
-
 	/// Copy the value unchanged.
 	Identity,
 
@@ -33,7 +32,6 @@ pub enum ConverterTransform {
 }
 
 impl ConverterTransform {
-
 	/// The DTO-minus-source offset for a coordinate transform.
 	pub fn Delta(&self) -> i8 {
 		match self {
@@ -49,8 +47,10 @@ impl ConverterTransform {
 	pub fn Is_Numeric(&self) -> bool {
 		matches!(
 			self,
-
-			ConverterTransform::Identity | ConverterTransform::AddOne | ConverterTransform::SubtractOne | ConverterTransform::Severity
+			ConverterTransform::Identity
+				| ConverterTransform::AddOne
+				| ConverterTransform::SubtractOne
+				| ConverterTransform::Severity
 		)
 	}
 }

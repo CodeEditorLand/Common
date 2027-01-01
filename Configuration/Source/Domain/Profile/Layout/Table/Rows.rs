@@ -18,522 +18,429 @@
 //!   `<app-data>`, `<app-data>/User`, `$HOME`).
 
 /// Every path-layout row in entry order.
-pub const All:&[Row] = &[
+pub const All: &[Row] = &[
 	Row {
+		Entry: Entry::UserDirectory,
 
-		Entry:Entry::UserDirectory,
+		Category: Category::Storage,
 
-		Category:Category::Storage,
+		Base: Base::AppData,
 
-		Base:Base::AppData,
-
-		Relative:"User",
+		Relative: "User",
 	},
-
 	Row {
+		Entry: Entry::GlobalStorageDirectory,
 
-		Entry:Entry::GlobalStorageDirectory,
+		Category: Category::Storage,
 
-		Category:Category::Storage,
+		Base: Base::AppData,
 
-		Base:Base::AppData,
-
-		Relative:"User/globalStorage",
+		Relative: "User/globalStorage",
 	},
-
 	Row {
+		Entry: Entry::GlobalStorageFile,
 
-		Entry:Entry::GlobalStorageFile,
+		Category: Category::Storage,
 
-		Category:Category::Storage,
+		Base: Base::AppData,
 
-		Base:Base::AppData,
-
-		Relative:"User/globalStorage.json",
+		Relative: "User/globalStorage.json",
 	},
-
 	Row {
+		Entry: Entry::GlobalStateFile,
 
-		Entry:Entry::GlobalStateFile,
+		Category: Category::Storage,
 
-		Category:Category::Storage,
+		Base: Base::AppData,
 
-		Base:Base::AppData,
-
-		Relative:"User/globalStorage/global.json",
+		Relative: "User/globalStorage/global.json",
 	},
-
 	Row {
+		Entry: Entry::InstallMarkerFile,
 
-		Entry:Entry::InstallMarkerFile,
+		Category: Category::Storage,
 
-		Category:Category::Storage,
+		Base: Base::AppData,
 
-		Base:Base::AppData,
-
-		Relative:"User/globalStorage/storage.json",
+		Relative: "User/globalStorage/storage.json",
 	},
-
 	Row {
+		Entry: Entry::ProfilesDirectory,
 
-		Entry:Entry::ProfilesDirectory,
+		Category: Category::Storage,
 
-		Category:Category::Storage,
+		Base: Base::AppData,
 
-		Base:Base::AppData,
-
-		Relative:"User/profiles",
+		Relative: "User/profiles",
 	},
-
 	Row {
+		Entry: Entry::DefaultProfileDirectory,
 
-		Entry:Entry::DefaultProfileDirectory,
+		Category: Category::Storage,
 
-		Category:Category::Storage,
+		Base: Base::AppData,
 
-		Base:Base::AppData,
-
-		Relative:"User/profiles/__default__profile__",
+		Relative: "User/profiles/__default__profile__",
 	},
-
 	Row {
+		Entry: Entry::DefaultProfileCacheDirectory,
 
-		Entry:Entry::DefaultProfileCacheDirectory,
+		Category: Category::Storage,
 
-		Category:Category::Storage,
+		Base: Base::AppData,
 
-		Base:Base::AppData,
-
-		Relative:"User/profiles/.cache/__default__profile__",
+		Relative: "User/profiles/.cache/__default__profile__",
 	},
-
 	Row {
+		Entry: Entry::WorkspaceStorageDirectory,
 
-		Entry:Entry::WorkspaceStorageDirectory,
+		Category: Category::Storage,
 
-		Category:Category::Storage,
+		Base: Base::AppData,
 
-		Base:Base::AppData,
-
-		Relative:"User/workspaceStorage",
+		Relative: "User/workspaceStorage",
 	},
-
 	Row {
+		Entry: Entry::WorkspaceStorageFile,
 
-		Entry:Entry::WorkspaceStorageFile,
+		Category: Category::Storage,
 
-		Category:Category::Storage,
+		Base: Base::WorkspaceStorage,
 
-		Base:Base::WorkspaceStorage,
-
-		Relative:"storage.json",
+		Relative: "storage.json",
 	},
-
 	Row {
+		Entry: Entry::ChatImagesDirectory,
 
-		Entry:Entry::ChatImagesDirectory,
+		Category: Category::Storage,
 
-		Category:Category::Storage,
+		Base: Base::AppData,
 
-		Base:Base::AppData,
-
-		Relative:"User/workspaceStorage/vscode-chat-images",
+		Relative: "User/workspaceStorage/vscode-chat-images",
 	},
-
 	Row {
+		Entry: Entry::KeybindingsLeaf,
 
-		Entry:Entry::KeybindingsLeaf,
+		Category: Category::Storage,
 
-		Category:Category::Storage,
+		Base: Base::User,
 
-		Base:Base::User,
-
-		Relative:"keybindings.json",
+		Relative: "keybindings.json",
 	},
-
 	Row {
+		Entry: Entry::GlobalStorageLeaf,
 
-		Entry:Entry::GlobalStorageLeaf,
+		Category: Category::Storage,
 
-		Category:Category::Storage,
+		Base: Base::User,
 
-		Base:Base::User,
-
-		Relative:"globalStorage",
+		Relative: "globalStorage",
 	},
-
 	Row {
+		Entry: Entry::WorkspaceStorageLeaf,
 
-		Entry:Entry::WorkspaceStorageLeaf,
+		Category: Category::Storage,
 
-		Category:Category::Storage,
+		Base: Base::User,
 
-		Base:Base::User,
-
-		Relative:"workspaceStorage",
+		Relative: "workspaceStorage",
 	},
-
 	Row {
+		Entry: Entry::SettingsFile,
 
-		Entry:Entry::SettingsFile,
+		Category: Category::Storage,
 
-		Category:Category::Storage,
+		Base: Base::AppData,
 
-		Base:Base::AppData,
-
-		Relative:"User/settings.json",
+		Relative: "User/settings.json",
 	},
-
 	Row {
+		Entry: Entry::KeybindingsFile,
 
-		Entry:Entry::KeybindingsFile,
+		Category: Category::Storage,
 
-		Category:Category::Storage,
+		Base: Base::AppData,
 
-		Base:Base::AppData,
-
-		Relative:"User/keybindings.json",
+		Relative: "User/keybindings.json",
 	},
-
 	Row {
+		Entry: Entry::TasksFile,
 
-		Entry:Entry::TasksFile,
+		Category: Category::Storage,
 
-		Category:Category::Storage,
+		Base: Base::AppData,
 
-		Base:Base::AppData,
-
-		Relative:"User/tasks.json",
+		Relative: "User/tasks.json",
 	},
-
 	Row {
+		Entry: Entry::ExtensionsFile,
 
-		Entry:Entry::ExtensionsFile,
+		Category: Category::Storage,
 
-		Category:Category::Storage,
+		Base: Base::AppData,
 
-		Base:Base::AppData,
-
-		Relative:"User/extensions.json",
+		Relative: "User/extensions.json",
 	},
-
 	Row {
+		Entry: Entry::MCPFile,
 
-		Entry:Entry::MCPFile,
+		Category: Category::Storage,
 
-		Category:Category::Storage,
+		Base: Base::AppData,
 
-		Base:Base::AppData,
-
-		Relative:"User/mcp.json",
+		Relative: "User/mcp.json",
 	},
-
 	Row {
+		Entry: Entry::LanguageModelsFile,
 
-		Entry:Entry::LanguageModelsFile,
+		Category: Category::Storage,
 
-		Category:Category::Storage,
+		Base: Base::AppData,
 
-		Base:Base::AppData,
-
-		Relative:"User/chatLanguageModels.json",
+		Relative: "User/chatLanguageModels.json",
 	},
-
 	Row {
+		Entry: Entry::AgentPluginsDirectory,
 
-		Entry:Entry::AgentPluginsDirectory,
+		Category: Category::Storage,
 
-		Category:Category::Storage,
+		Base: Base::AppData,
 
-		Base:Base::AppData,
-
-		Relative:"User/agent-plugins",
+		Relative: "User/agent-plugins",
 	},
-
 	Row {
+		Entry: Entry::ExtensionsDirectory,
 
-		Entry:Entry::ExtensionsDirectory,
+		Category: Category::Storage,
 
-		Category:Category::Storage,
+		Base: Base::AppData,
 
-		Base:Base::AppData,
-
-		Relative:"User/extensions",
+		Relative: "User/extensions",
 	},
-
 	Row {
+		Entry: Entry::PromptsDirectory,
 
-		Entry:Entry::PromptsDirectory,
+		Category: Category::Storage,
 
-		Category:Category::Storage,
+		Base: Base::AppData,
 
-		Base:Base::AppData,
-
-		Relative:"User/prompts",
+		Relative: "User/prompts",
 	},
-
 	Row {
+		Entry: Entry::SnippetsDirectory,
 
-		Entry:Entry::SnippetsDirectory,
+		Category: Category::Storage,
 
-		Category:Category::Storage,
+		Base: Base::AppData,
 
-		Base:Base::AppData,
-
-		Relative:"User/snippets",
+		Relative: "User/snippets",
 	},
-
 	Row {
+		Entry: Entry::CacheDirectory,
 
-		Entry:Entry::CacheDirectory,
+		Category: Category::Storage,
 
-		Category:Category::Storage,
+		Base: Base::AppData,
 
-		Base:Base::AppData,
-
-		Relative:"User/caches",
+		Relative: "User/caches",
 	},
-
 	Row {
+		Entry: Entry::ConfigurationDefaultsOverridesDirectory,
 
-		Entry:Entry::ConfigurationDefaultsOverridesDirectory,
+		Category: Category::Storage,
 
-		Category:Category::Storage,
+		Base: Base::AppData,
 
-		Base:Base::AppData,
-
-		Relative:"CachedConfigurations/defaults/__default__profile__-configurationDefaultsOverrides",
+		Relative: "CachedConfigurations/defaults/__default__profile__-configurationDefaultsOverrides",
 	},
-
 	Row {
+		Entry: Entry::LogsDirectory,
 
-		Entry:Entry::LogsDirectory,
+		Category: Category::Runtime,
 
-		Category:Category::Runtime,
+		Base: Base::AppData,
 
-		Base:Base::AppData,
-
-		Relative:"logs",
+		Relative: "logs",
 	},
-
 	Row {
+		Entry: Entry::HomeDataDirectory,
 
-		Entry:Entry::HomeDataDirectory,
+		Category: Category::Storage,
 
-		Category:Category::Storage,
+		Base: Base::Home,
 
-		Base:Base::Home,
-
-		Relative:super::super::Product::DataFolderName::Const,
+		Relative: super::super::Product::DataFolderName::Const,
 	},
-
 	Row {
+		Entry: Entry::TargetDirectory,
 
-		Entry:Entry::TargetDirectory,
+		Category: Category::Build,
 
-		Category:Category::Build,
+		Base: Base::Repository,
 
-		Base:Base::Repository,
-
-		Relative:"Target",
+		Relative: "Target",
 	},
-
 	Row {
+		Entry: Entry::StoreFile,
 
-		Entry:Entry::StoreFile,
+		Category: Category::Build,
 
-		Category:Category::Build,
+		Base: Base::Repository,
 
-		Base:Base::Repository,
-
-		Relative:"Target/Knowledge.redb",
+		Relative: "Target/Knowledge.redb",
 	},
-
 	Row {
+		Entry: Entry::GeneratedDirectory,
 
-		Entry:Entry::GeneratedDirectory,
+		Category: Category::Build,
 
-		Category:Category::Build,
+		Base: Base::Repository,
 
-		Base:Base::Repository,
-
-		Relative:".config/land/generated",
+		Relative: ".config/land/generated",
 	},
-
 	Row {
+		Entry: Entry::GeneratedProfilesDirectory,
 
-		Entry:Entry::GeneratedProfilesDirectory,
+		Category: Category::Build,
 
-		Category:Category::Build,
+		Base: Base::Repository,
 
-		Base:Base::Repository,
-
-		Relative:".config/land/generated/profiles",
+		Relative: ".config/land/generated/profiles",
 	},
-
 	Row {
+		Entry: Entry::GeneratedProfileDescriptorsFile,
 
-		Entry:Entry::GeneratedProfileDescriptorsFile,
+		Category: Category::Build,
 
-		Category:Category::Build,
+		Base: Base::Repository,
 
-		Base:Base::Repository,
-
-		Relative:".config/land/generated/Profile_Descriptors.rs",
+		Relative: ".config/land/generated/Profile_Descriptors.rs",
 	},
-
 	Row {
+		Entry: Entry::GeneratedPairingsFile,
 
-		Entry:Entry::GeneratedPairingsFile,
+		Category: Category::Build,
 
-		Category:Category::Build,
+		Base: Base::Repository,
 
-		Base:Base::Repository,
-
-		Relative:".config/land/generated/pairings.toml",
+		Relative: ".config/land/generated/pairings.toml",
 	},
-
 	Row {
+		Entry: Entry::GeneratedAliasesFile,
 
-		Entry:Entry::GeneratedAliasesFile,
+		Category: Category::Build,
 
-		Category:Category::Build,
+		Base: Base::Repository,
 
-		Base:Base::Repository,
-
-		Relative:".config/land/generated/aliases.toml",
+		Relative: ".config/land/generated/aliases.toml",
 	},
-
 	Row {
+		Entry: Entry::GeneratedKnowledgeDCEDirectory,
 
-		Entry:Entry::GeneratedKnowledgeDCEDirectory,
+		Category: Category::Build,
 
-		Category:Category::Build,
+		Base: Base::Repository,
 
-		Base:Base::Repository,
-
-		Relative:".config/land/generated/knowledge-dce",
+		Relative: ".config/land/generated/knowledge-dce",
 	},
-
 	Row {
+		Entry: Entry::GeneratedOwnershipFile,
 
-		Entry:Entry::GeneratedOwnershipFile,
+		Category: Category::Build,
 
-		Category:Category::Build,
+		Base: Base::Repository,
 
-		Base:Base::Repository,
-
-		Relative:".config/land/generated/ownership/Ownership.toml",
+		Relative: ".config/land/generated/ownership/Ownership.toml",
 	},
-
 	Row {
+		Entry: Entry::GeneratedContributionGraphCertificate,
 
-		Entry:Entry::GeneratedContributionGraphCertificate,
+		Category: Category::Build,
 
-		Category:Category::Build,
+		Base: Base::Repository,
 
-		Base:Base::Repository,
-
-		Relative:".config/land/generated/contribution-graph/Certificate.json",
+		Relative: ".config/land/generated/contribution-graph/Certificate.json",
 	},
-
 	Row {
+		Entry: Entry::GeneratedPlatformFreezeCertificate,
 
-		Entry:Entry::GeneratedPlatformFreezeCertificate,
+		Category: Category::Build,
 
-		Category:Category::Build,
+		Base: Base::Repository,
 
-		Base:Base::Repository,
-
-		Relative:".config/land/generated/platform-freeze/Certificate.json",
+		Relative: ".config/land/generated/platform-freeze/Certificate.json",
 	},
-
 	Row {
+		Entry: Entry::BuiltinExtensionCacheDirectory,
 
-		Entry:Entry::BuiltinExtensionCacheDirectory,
+		Category: Category::Build,
 
-		Category:Category::Build,
+		Base: Base::Repository,
 
-		Base:Base::Repository,
-
-		Relative:"Target/Cache/BuiltinExtension",
+		Relative: "Target/Cache/BuiltinExtension",
 	},
-
 	Row {
+		Entry: Entry::ProductManifest,
 
-		Entry:Entry::ProductManifest,
+		Category: Category::Manifest,
 
-		Category:Category::Manifest,
+		Base: Base::Repository,
 
-		Base:Base::Repository,
-
-		Relative:"Element/Sky/Public/product.json",
+		Relative: "Element/Sky/Public/product.json",
 	},
-
 	Row {
+		Entry: Entry::TauriConfiguration,
 
-		Entry:Entry::TauriConfiguration,
+		Category: Category::Manifest,
 
-		Category:Category::Manifest,
+		Base: Base::Repository,
 
-		Base:Base::Repository,
-
-		Relative:"Element/Mountain/tauri.conf.json",
+		Relative: "Element/Mountain/tauri.conf.json",
 	},
-
 	Row {
+		Entry: Entry::CargoManifest,
 
-		Entry:Entry::CargoManifest,
+		Category: Category::Manifest,
 
-		Category:Category::Manifest,
+		Base: Base::Repository,
 
-		Base:Base::Repository,
-
-		Relative:"Cargo.toml",
+		Relative: "Cargo.toml",
 	},
-
 	Row {
+		Entry: Entry::PackageManifest,
 
-		Entry:Entry::PackageManifest,
+		Category: Category::Manifest,
 
-		Category:Category::Manifest,
+		Base: Base::Repository,
 
-		Base:Base::Repository,
-
-		Relative:"package.json",
+		Relative: "package.json",
 	},
-
 	Row {
+		Entry: Entry::TargetTempDirectory,
 
-		Entry:Entry::TargetTempDirectory,
+		Category: Category::TestOutput,
 
-		Category:Category::TestOutput,
+		Base: Base::Repository,
 
-		Base:Base::Repository,
-
-		Relative:"Target/tmp",
+		Relative: "Target/tmp",
 	},
-
 	Row {
+		Entry: Entry::TestBuildCertificateFile,
 
-		Entry:Entry::TestBuildCertificateFile,
+		Category: Category::TestOutput,
 
-		Category:Category::TestOutput,
+		Base: Base::Repository,
 
-		Base:Base::Repository,
-
-		Relative:"Target/land-test/TestBuildContract.certificate.json",
+		Relative: "Target/land-test/TestBuildContract.certificate.json",
 	},
-
 	Row {
+		Entry: Entry::VerifyManifestFile,
 
-		Entry:Entry::VerifyManifestFile,
+		Category: Category::TestOutput,
 
-		Category:Category::TestOutput,
+		Base: Base::Repository,
 
-		Base:Base::Repository,
-
-		Relative:"Target/Verify/Manifest.json",
+		Relative: "Target/Verify/Manifest.json",
 	},
 ];
 

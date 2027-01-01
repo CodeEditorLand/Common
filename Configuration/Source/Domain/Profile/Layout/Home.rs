@@ -13,6 +13,6 @@
 /// The home-relative product data directory leaf.
 pub mod DataDirectory {
 	/// The home-relative product data directory leaf.
-	pub const Const:&str =
+	pub const Const: &str =
 		super::super::Resolve::Relative(super::super::Entry::HomeDataDirectory);
 }

@@ -2,16 +2,13 @@
 
 #[test]
 fn Fn() {
-
 	assert_eq!(
 		Classify::Classify::Fn("VSCodeAPI/workspace/openTextDocument"),
-
 		Kind::IdentityKindEnum::VSCodeAPI
 	);
 
 	assert_eq!(
 		Classify::Classify::Fn("ExtHostRPC/MainThreadCommandsShape"),
-
 		Kind::IdentityKindEnum::ExtHostRPC
 	);
 
@@ -19,7 +16,6 @@ fn Fn() {
 		Classify::Classify::Fn(
 			"MainThreadRPC/MainThreadCommandsShape/$executeCommand"
 		),
-
 		Kind::IdentityKindEnum::MainThreadRPC
 	);
 
@@ -27,13 +23,11 @@ fn Fn() {
 
 	assert_eq!(
 		Classify::Classify::Fn("VSCode/vs/workbench/Foo/bar"),
-
 		Kind::IdentityKindEnum::VSCode
 	);
 
 	assert_eq!(
 		Classify::Classify::Fn("Other/fetchTasks"),
-
 		Kind::IdentityKindEnum::Other
 	);
 }

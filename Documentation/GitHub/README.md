@@ -46,7 +46,7 @@ Refer to [Architecture.md][CommonArch] for the architecture overview and
   `Enum` rows serialized in `camelCase`. Maintain's typed
   `DeriveDTO::DTO::Manifest` family table
   (`Element/Maintain/DeriveDTO/Source/DTO/Manifest/Family.rs`) is the family
-  inventory and names each family's generated [Sky][Sky] 🌌 and
+  inventory and names each family's generated [`Sky`][Sky] 🌌 and
   [Mountain][Mountain] ⛰️ outputs. `Error::Common::Enum` is the single error
   type for every contract.
 - **Transport contracts.** `Configuration/Source/Communication/Transport/`

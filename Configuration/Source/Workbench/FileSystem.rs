@@ -5,7 +5,8 @@
 //! - Declares `Reader`, `Writer`, `Watcher`, `Provider`, `DTO` and one effect
 //!   constructor per filesystem operation.
 //! - `MUST NOT` open a second I/O path: every effect in this context reaches
-//!   the filesystem through `Reader::ContractReader` or `Writer::ContractWriter`.
+//!   the filesystem through `Reader::ContractReader` or
+//!   `Writer::ContractWriter`.
 //!
 //! ## Limits
 //!
@@ -25,22 +26,13 @@ pub mod Read;
 pub mod Write;
 
 pub use Contract::{DTO, Provider, Reader, Watcher, Writer};
-
 pub use Read::{ReadDirectory, ReadFile, StatFile};
-
 pub use Write::{
-
 	Copy,
-
 	CreateDirectory,
-
 	CreateFile,
-
 	Delete,
-
 	Rename,
-
 	WriteFileBytes,
-
 	WriteFileString,
 };

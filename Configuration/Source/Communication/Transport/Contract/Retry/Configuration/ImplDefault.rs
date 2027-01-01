@@ -1,16 +1,15 @@
 //! # Transport::Retry::Configuration::Default: Struct implementation
 
 impl Default for RetryConfigurationRow {
-
 	fn default() -> Self {
 		Self {
-			BaseDelay:Duration::from_millis(100),
+			BaseDelay: Duration::from_millis(100),
 
-			JitterEnabled:true,
+			JitterEnabled: true,
 
-			MaximumAttempts:3,
+			MaximumAttempts: 3,
 
-			MaximumDelay:Duration::from_secs(10),
+			MaximumDelay: Duration::from_secs(10),
 		}
 	}
 }

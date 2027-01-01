@@ -8,33 +8,32 @@
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct DTOMarkerData {
-
 	/// Severity level of the marker.
-	pub Severity:u32,
+	pub Severity: u32,
 
 	/// Human-readable diagnostic message.
 	#[serde(skip_serializing_if = "String::is_empty")]
-	pub Message:String,
+	pub Message: String,
 
 	/// Start line number (1-based).
-	pub StartLineNumber:u32,
+	pub StartLineNumber: u32,
 
 	/// Start column number (1-based).
-	pub StartColumn:u32,
+	pub StartColumn: u32,
 
 	/// End line number (1-based).
-	pub EndLineNumber:u32,
+	pub EndLineNumber: u32,
 
 	/// End column number (1-based).
-	pub EndColumn:u32,
+	pub EndColumn: u32,
 
 	/// Diagnostic source (e.g. `typescript`, `rustc`).
 	#[serde(skip_serializing_if = "Option::is_none")]
-	pub Source:Option<String>,
+	pub Source: Option<String>,
 
 	/// Diagnostic code for quick-fix lookup (string or object).
 	#[serde(skip_serializing_if = "Option::is_none")]
-	pub Code:Option<Value>,
+	pub Code: Option<Value>,
 
 	/// Document version the marker is associated with.
 	#[serde(
@@ -42,26 +41,26 @@ pub struct DTOMarkerData {
 		alias = "modelVersionID",
 		skip_serializing_if = "Option::is_none"
 	)]
-	pub ModelVersionID:Option<u64>,
+	pub ModelVersionID: Option<u64>,
 
 	/// Related diagnostic information.
 	#[serde(skip_serializing_if = "Option::is_none")]
-	pub RelatedInformation:Option<Value>,
+	pub RelatedInformation: Option<Value>,
 
 	/// Additional marker tags.
 	#[serde(skip_serializing_if = "Option::is_none")]
-	pub Tags:Option<Vec<u32>>,
+	pub Tags: Option<Vec<u32>>,
 
 	/// Ext-host id that reported the marker, when one did.
 	#[serde(skip_serializing_if = "Option::is_none")]
-	pub Origin:Option<String>,
+	pub Origin: Option<String>,
 }
 
 /// Maximum marker message length in bytes.
-const MaxMarkerMessageLength:usize = 10_000;
+const MaxMarkerMessageLength: usize = 10_000;
 
 /// Maximum marker source length in bytes.
-const MaxSourceLength:usize = 256;
+const MaxSourceLength: usize = 256;
 
 impl DTOMarkerData {
 	/// Creates a marker with validated severity, message length and positions.
@@ -72,17 +71,17 @@ impl DTOMarkerData {
 	/// 10,000 bytes, the start line is after the end line, or the start column
 	/// is after the end column on the same line.
 	pub fn New(
-		Severity:u32,
+		Severity: u32,
 
-		Message:String,
+		Message: String,
 
-		StartLineNumber:u32,
+		StartLineNumber: u32,
 
-		StartColumn:u32,
+		StartColumn: u32,
 
-		EndLineNumber:u32,
+		EndLineNumber: u32,
 
-		EndColumn:u32,
+		EndColumn: u32,
 	) -> Result<Self, String> {
 		if Severity > 8 || Severity == 0 {
 			return Err(
@@ -98,18 +97,18 @@ impl DTOMarkerData {
 		}
 
 		let Marker = Self {
-			Code:None,
+			Code: None,
 			EndColumn,
 			EndLineNumber,
 			Message,
-			ModelVersionID:None,
-			Origin:None,
-			RelatedInformation:None,
+			ModelVersionID: None,
+			Origin: None,
+			RelatedInformation: None,
 			Severity,
-			Source:None,
+			Source: None,
 			StartColumn,
 			StartLineNumber,
-			Tags:None,
+			Tags: None,
 		};
 
 		Marker.ValidatePosition()?;
@@ -146,7 +145,7 @@ impl DTOMarkerData {
 	/// # Errors
 	///
 	/// Returns an error when `Source` exceeds 256 bytes.
-	pub fn SetSource(&mut self, Source:String) -> Result<(), String> {
+	pub fn SetSource(&mut self, Source: String) -> Result<(), String> {
 		if Source.len() > MaxSourceLength {
 			return Err(format!(
 				"Source exceeds maximum length of {} bytes",
@@ -176,37 +175,37 @@ impl DTOMarkerData {
 	}
 
 	/// Creates a simple error marker at a single 1-based position.
-	pub fn Error(Message:String, LineNumber:u32, Column:u32) -> Self {
+	pub fn Error(Message: String, LineNumber: u32, Column: u32) -> Self {
 		Self {
-			EndColumn:Column,
+			EndColumn: Column,
 
-			EndLineNumber:LineNumber,
+			EndLineNumber: LineNumber,
 
 			Message,
 
-			Severity:MarkerSeverity::Error as u32,
+			Severity: MarkerSeverity::Error as u32,
 
-			StartColumn:Column,
+			StartColumn: Column,
 
-			StartLineNumber:LineNumber,
+			StartLineNumber: LineNumber,
 			..Default::default()
 		}
 	}
 
 	/// Creates a simple warning marker at a single 1-based position.
-	pub fn Warning(Message:String, LineNumber:u32, Column:u32) -> Self {
+	pub fn Warning(Message: String, LineNumber: u32, Column: u32) -> Self {
 		Self {
-			EndColumn:Column,
+			EndColumn: Column,
 
-			EndLineNumber:LineNumber,
+			EndLineNumber: LineNumber,
 
 			Message,
 
-			Severity:MarkerSeverity::Warning as u32,
+			Severity: MarkerSeverity::Warning as u32,
 
-			StartColumn:Column,
+			StartColumn: Column,
 
-			StartLineNumber:LineNumber,
+			StartLineNumber: LineNumber,
 			..Default::default()
 		}
 	}

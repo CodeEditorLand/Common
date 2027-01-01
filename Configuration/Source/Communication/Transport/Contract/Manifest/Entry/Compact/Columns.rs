@@ -2,9 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - `Entry::ColumnsEntryRow` and `Channel::ColumnsChannelRow` hold the manifest rows as parallel
-//!   columns over one shared `Strings` pool: `u16` string indices, Copy
-//!   vocabulary enums and flat index lists for the row-owned name lists.
+//! - `Entry::ColumnsEntryRow` and `Channel::ColumnsChannelRow` hold the
+//!   manifest rows as parallel columns over one shared `Strings` pool: `u16`
+//!   string indices, Copy vocabulary enums and flat index lists for the
+//!   row-owned name lists.
 //! - `MUST` keep index 0 of `Strings` the empty string: optional references and
 //!   absent handler fields use index 0, and every present value is non-empty.
 //! - `MUST` keep every column the same length as `ID`; `TransportStart`,

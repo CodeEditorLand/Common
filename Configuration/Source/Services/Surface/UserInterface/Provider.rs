@@ -33,8 +33,8 @@
 /// Implemented by `MountainEnvironment`; the methods are typically handled by
 /// sending events to the `Sky` frontend and awaiting a response.
 #[async_trait]
-pub trait UserInterfaceProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
-
+pub trait UserInterfaceProviderTrait:
+	Environment::RuntimeEnvironment + Send + Sync {
 	/// Shows a message to the user with a given severity and optional action
 	/// buttons.
 	///
@@ -48,11 +48,11 @@ pub trait UserInterfaceProviderTrait: Environment::RuntimeEnvironment + Send + S
 	async fn ShowMessage(
 		&self,
 
-		Severity:Severity::DTOSeverityEnum,
+		Severity: Severity::DTOSeverityEnum,
 
-		Message:String,
+		Message: String,
 
-		Options:Option<Value>,
+		Options: Option<Value>,
 	) -> Result<Option<String>, Common::ErrorCommon>;
 
 	/// Shows a dialog for opening files or folders.
@@ -67,7 +67,7 @@ pub trait UserInterfaceProviderTrait: Environment::RuntimeEnvironment + Send + S
 	async fn ShowOpenDialog(
 		&self,
 
-		Options:Option<OpenDialog::DTOOpenDialog>,
+		Options: Option<OpenDialog::DTOOpenDialog>,
 	) -> Result<Option<Vec<PathBuf>>, Common::ErrorCommon>;
 
 	/// Shows a dialog for saving a file.
@@ -82,7 +82,7 @@ pub trait UserInterfaceProviderTrait: Environment::RuntimeEnvironment + Send + S
 	async fn ShowSaveDialog(
 		&self,
 
-		Options:Option<SaveDialog::DTOSaveDialog>,
+		Options: Option<SaveDialog::DTOSaveDialog>,
 	) -> Result<Option<PathBuf>, Common::ErrorCommon>;
 
 	/// Shows a quick pick list to the user.
@@ -97,9 +97,9 @@ pub trait UserInterfaceProviderTrait: Environment::RuntimeEnvironment + Send + S
 	async fn ShowQuickPick(
 		&self,
 
-		Item:Vec<QuickPickItem::DTOQuickPickItem>,
+		Item: Vec<QuickPickItem::DTOQuickPickItem>,
 
-		Options:Option<QuickPick::DTOQuickPick>,
+		Options: Option<QuickPick::DTOQuickPick>,
 	) -> Result<Option<Vec<String>>, Common::ErrorCommon>;
 
 	/// Shows an input box to solicit a string input from the user.
@@ -114,14 +114,13 @@ pub trait UserInterfaceProviderTrait: Environment::RuntimeEnvironment + Send + S
 	async fn ShowInputBox(
 		&self,
 
-		Options:Option<InputBox::DTOInputBoxRowType>,
+		Options: Option<InputBox::DTOInputBoxRowType>,
 	) -> Result<Option<String>, Common::ErrorCommon>;
 }
 
 use std::path::PathBuf;
 
 use async_trait::async_trait;
-
 use serde_json::Value;
 
 use super::DTO::{
@@ -132,5 +131,4 @@ use super::DTO::{
 	SaveDialog,
 	Severity,
 };
-
 use crate::{Environment, Error::Common};

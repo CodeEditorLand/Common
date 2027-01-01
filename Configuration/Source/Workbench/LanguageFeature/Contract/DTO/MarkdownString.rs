@@ -19,19 +19,18 @@
 #[derive(Serialize, Deserialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
 pub struct DTOMarkdownString {
-
 	/// The markdown string content.
-	pub Value:String,
+	pub Value: String,
 
 	/// Whether this markdown string is trusted. Trusted strings can execute
 	/// commands, for example.
 	#[serde(skip_serializing_if = "Option::is_none")]
-	pub IsTrusted:Option<bool>,
+	pub IsTrusted: Option<bool>,
 
 	/// A flag to indicate that this markdown string might contain icons that
 	/// need to be rendered using a theme-aware icon font.
 	#[serde(skip_serializing_if = "Option::is_none")]
-	pub SupportThemeIcons:Option<bool>,
+	pub SupportThemeIcons: Option<bool>,
 
 	/// A flag to indicate that this markdown string might contain HTML tags
 	/// that need to be rendered.
@@ -40,7 +39,7 @@ pub struct DTOMarkdownString {
 		alias = "supportHTML",
 		skip_serializing_if = "Option::is_none"
 	)]
-	pub SupportHTML:Option<bool>,
+	pub SupportHTML: Option<bool>,
 
 	/// An optional base URI to resolve relative paths against, especially for
 	/// images. Serialized `URIComponents`.
@@ -49,7 +48,7 @@ pub struct DTOMarkdownString {
 		alias = "baseURI",
 		skip_serializing_if = "Option::is_none"
 	)]
-	pub BaseURI:Option<Value>,
+	pub BaseURI: Option<Value>,
 
 	/// A map of URIs that are allowed to be accessed, for sanitization
 	/// purposes.
@@ -58,7 +57,7 @@ pub struct DTOMarkdownString {
 		alias = "uRIs",
 		skip_serializing_if = "Option::is_none"
 	)]
-	pub URIs:Option<BBTreeMap<String, Value>>,
+	pub URIs: Option<BBTreeMap<String, Value>>,
 }
 
 use bbtree::unsync::BBTreeMap;

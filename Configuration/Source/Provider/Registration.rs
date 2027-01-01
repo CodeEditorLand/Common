@@ -10,10 +10,11 @@
 //!   key kind, selector, storage and docs helpers.
 //! - `Key_Kind`: `Handle`, `Identifier` or `Selector`.
 //! - `Rows`: the generated projection derived from versioned upstream VS Code
-//!   facts by `Maintain Codegen ObjectOwnership` (`ProviderRegistrationTable.rs`);
-//!   one row per family naming its canonical `Name`, key kind,
-//!   whether the registration carries a document selector, the owning Element
-//!   state (`Owner`), the state map it is stored in (`Storage`) and its `Docs`.
+//!   facts by `Maintain Codegen ObjectOwnership`
+//!   (`ProviderRegistrationTable.rs`); one row per family naming its canonical
+//!   `Name`, key kind, whether the registration carries a document selector,
+//!   the owning Element state (`Owner`), the state map it is stored in
+//!   (`Storage`) and its `Docs`.
 //! - `Validate`: refuses a missing/duplicate family or name, empty owner,
 //!   storage or docs, and a selector flag on a selector-keyed family.
 //! - `Render_Rust` and `Render_TypeScript`: pure functions of `Rows`; Common's
@@ -38,13 +39,13 @@
 //!   state map named by `Storage` keeps the payload keyed by the same key.
 
 /// Schema identifier stamped into both projections.
-pub const Schema:&str = "Land.ProviderRegistration/1";
+pub const Schema: &str = "Land.ProviderRegistration/1";
 
 /// Version stamped into both projections.
-pub const Version:&str = "1.0.0";
+pub const Version: &str = "1.0.0";
 
 /// Authored owner of the family table.
-pub const Owner:&str = "Common::Provider::Registration";
+pub const Owner: &str = "Common::Provider::Registration";
 
 /// Registration key kind.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
@@ -73,36 +74,36 @@ impl Key_Kind {
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub struct Row {
 	/// Family this row declares.
-	pub Family:Family,
+	pub Family: Family,
 
 	/// Canonical family name shared with the TypeScript adapter.
-	pub Name:&'static str,
+	pub Name: &'static str,
 
 	/// Key kind accepted by the broker for this family.
-	pub Key_Kind:Key_Kind,
+	pub Key_Kind: Key_Kind,
 
 	/// Whether a registration carries a document selector.
-	pub Selector:bool,
+	pub Selector: bool,
 
 	/// Owning Element state that holds the payload and calls the broker.
-	pub Owner:&'static str,
+	pub Owner: &'static str,
 
 	/// State map that stores the provider payload keyed by the registration
 	/// key.
-	pub Storage:&'static str,
+	pub Storage: &'static str,
 
 	/// What the family registers and how its key is formed.
-	pub Docs:&'static str,
+	pub Docs: &'static str,
 }
 
 include!("../Generated/ProviderRegistrationTable.rs");
 
 /// Returns the row for `Family`.
-pub fn Row_Of(Family:Family) -> &'static Row { Family.Row() }
+pub fn Row_Of(Family: Family) -> &'static Row { Family.Row() }
 
 /// Validates the authored family table.
 pub fn Validate() -> Result<(), String> {
-	let mut Names:Vec<&'static str> = Vec::new();
+	let mut Names: Vec<&'static str> = Vec::new();
 
 	for Row in Rows {
 		if Row.Name.trim().is_empty() {
@@ -165,7 +166,7 @@ pub fn Validate() -> Result<(), String> {
 }
 
 /// Symbol used in generated typed adapter method names.
-fn Symbol(Family:Family) -> &'static str {
+fn Symbol(Family: Family) -> &'static str {
 	match Family {
 		Family::LanguageFeatures => "LanguageFeature",
 
@@ -222,7 +223,7 @@ pub enum Family {\n",
 
 	Out.push_str("}\n\n/// Family indices sorted by canonical family name for binary-search lookup.\nconst FAMILY_ORDER:&[u16] = &[\n");
 
-	let mut Family_Order:Vec<u16> = (0..Rows.len() as u16).collect();
+	let mut Family_Order: Vec<u16> = (0..Rows.len() as u16).collect();
 
 	Family_Order.sort_by(|Left, Right| {
 		Rows[*Left as usize].Name.cmp(&Rows[*Right as usize].Name)
@@ -268,17 +269,17 @@ pub struct Row {\n\
 }\n\n",
 	);
 
-	let mut Pool:Vec<&str> = Vec::new();
+	let mut Pool: Vec<&str> = Vec::new();
 
-	let mut Names:Vec<u16> = Vec::new();
+	let mut Names: Vec<u16> = Vec::new();
 
-	let mut Owners:Vec<u16> = Vec::new();
+	let mut Owners: Vec<u16> = Vec::new();
 
-	let mut Storages:Vec<u16> = Vec::new();
+	let mut Storages: Vec<u16> = Vec::new();
 
-	let mut Docs:Vec<u16> = Vec::new();
+	let mut Docs: Vec<u16> = Vec::new();
 
-	let mut Selectors:Vec<u16> = Vec::new();
+	let mut Selectors: Vec<u16> = Vec::new();
 
 	for Row in Rows {
 		Names.push(Intern(&mut Pool, Row.Name));
@@ -307,10 +308,14 @@ pub struct Row {\n\
 		("DOCS", &Docs),
 		("SELECTOR", &Selectors),
 	] {
-		let _ = write!(Out, "/// Packed column {Name} in row order.\nconst {Name}:&[u16] = &[\n");
+		let _ = write!(
+			Out,
+			"/// Packed column {Name} in row order.\nconst {Name}:&[u16] = &[\n"
+		);
 
 		for Chunk in Values.chunks(16) {
-			let Line:Vec<String> = Chunk.iter().map(|Each| Each.to_string()).collect();
+			let Line: Vec<String> =
+				Chunk.iter().map(|Each| Each.to_string()).collect();
 
 			let _ = write!(Out, "\t{},\n", Line.join(", "));
 		}
@@ -318,7 +323,9 @@ pub struct Row {\n\
 		Out.push_str("];\n\n");
 	}
 
-	Out.push_str("/// Packed key kind in row order.\nconst KEY_KIND:&[Key_Kind] = &[\n");
+	Out.push_str(
+		"/// Packed key kind in row order.\nconst KEY_KIND:&[Key_Kind] = &[\n",
+	);
 
 	for Row in Rows {
 		let _ = write!(Out, "\tKey_Kind::{:?},\n", Row.Key_Kind);
@@ -330,7 +337,8 @@ pub struct Row {\n\
 
 	let Count = Rows.len();
 
-	let First_Family = Rows.first().map(|Row| Row.Family).unwrap_or(Family::LanguageFeatures);
+	let First_Family =
+		Rows.first().map(|Row| Row.Family).unwrap_or(Family::LanguageFeatures);
 
 	let _ = write!(
 		Out,
@@ -479,7 +487,8 @@ use Hosted::Registration::{\n\
 
 /// Renders the typed TypeScript adapter.
 pub fn Render_TypeScript() -> String {
-	let mut Out = String::from(r##"/**
+	let mut Out = String::from(
+		r##"/**
 * # ProviderRegistration: generated typed provider-registration adapters
 *
 * Projected from `Common::Provider::Registration` by Common's build script.
@@ -494,7 +503,8 @@ pub fn Render_TypeScript() -> String {
 * Container rows (`Body` access).
 */
 
-"##);
+"##,
+	);
 
 	let _ = write!(
 		Out,
@@ -503,7 +513,8 @@ export const ProviderRegistrationVersion = {:?};\n\n",
 		Schema, Version
 	);
 
-	Out.push_str(r##"import {
+	Out.push_str(
+		r##"import {
 	ObjectOwnershipRegistry,
 	type ObjectOwnershipEntry,
 	type ObjectOwnershipRejection,
@@ -511,7 +522,8 @@ export const ProviderRegistrationVersion = {:?};\n\n",
 
 import type { ObjectOwnershipFamily } from "../ObjectOwnership.js";
 
-"##);
+"##,
+	);
 
 	Out.push_str("export type ProviderRegistrationFamily =\n");
 
@@ -537,13 +549,13 @@ import type { ObjectOwnershipFamily } from "../ObjectOwnership.js";
 }\n\n",
 	);
 
-	let mut Pool:Vec<&str> = Vec::new();
+	let mut Pool: Vec<&str> = Vec::new();
 
-	let mut Owners:Vec<u16> = Vec::new();
+	let mut Owners: Vec<u16> = Vec::new();
 
-	let mut Storages:Vec<u16> = Vec::new();
+	let mut Storages: Vec<u16> = Vec::new();
 
-	let mut Docs:Vec<u16> = Vec::new();
+	let mut Docs: Vec<u16> = Vec::new();
 
 	for Row in Rows {
 		Owners.push(Intern(&mut Pool, Row.Owner));
@@ -578,7 +590,7 @@ import type { ObjectOwnershipFamily } from "../ObjectOwnership.js";
 
 	Out.push_str("];\n\nexport const ProviderRegistrationRows: readonly ProviderRegistrationRow[] = ProviderRegistrationColumns.map(([Family, KeyKind, Selector, Owner, Storage, Docs]) => ({\n\tFamily,\n\tKeyKind,\n\tSelector: Selector === 1,\n\tOwner: ProviderRegistrationStrings[Owner]!,\n\tStorage: ProviderRegistrationStrings[Storage]!,\n\tDocs: ProviderRegistrationStrings[Docs]!,\n}));\n\n");
 
-	let mut Order:Vec<usize> = (0..Rows.len()).collect();
+	let mut Order: Vec<usize> = (0..Rows.len()).collect();
 
 	Order.sort_by(|Left, Right| Rows[*Left].Name.cmp(&Rows[*Right].Name));
 
@@ -1078,7 +1090,7 @@ mod Test {
 	fn UnknownFamilyNameIsNotResolved() {
 		assert_eq!(Family::From_Str("missing"), None);
 
-		let mut Names:Vec<&'static str> = Vec::new();
+		let mut Names: Vec<&'static str> = Vec::new();
 
 		for Row in Rows {
 			assert!(!Names.contains(&Row.Name));
@@ -1107,11 +1119,10 @@ mod Test {
 
 		assert!(TypeScript.contains("provider.registration.duplicate"));
 	}
-
 }
 
 /// Intern one string into the shared pool and return its `u16` index.
-fn Intern<'a>(Pool:&mut Vec<&'a str>, Value:&'a str) -> u16 {
+fn Intern<'a>(Pool: &mut Vec<&'a str>, Value: &'a str) -> u16 {
 	if let Some(Index) = Pool.iter().position(|Each| *Each == Value) {
 		return Index as u16;
 	}

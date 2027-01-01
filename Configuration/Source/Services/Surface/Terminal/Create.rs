@@ -2,9 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(OptionsValue) -> Action::EffectActionRow<Arc<dyn Provider::TerminalProviderTrait>,
-//!   Common::Enum, Value>`: builds an effect that calls
-//!   `Provider::TerminalProviderTrait::CreateTerminal` with the options when executed.
+//! - `Fn(OptionsValue) -> Action::EffectActionRow<Arc<dyn
+//!   Provider::TerminalProviderTrait>, Common::Enum, Value>`: builds an effect
+//!   that calls `Provider::TerminalProviderTrait::CreateTerminal` with the
+//!   options when executed.
 //! - `MUST` pass `OptionsValue` through verbatim to the capability (mechanism:
 //!   the same `Value` is cloned into the closure).
 //!
@@ -32,17 +33,24 @@
 ///   the terminal.
 ///
 /// # Returns
-/// An `Action::EffectActionRow` that resolves with a JSON `Value` containing details of
-/// the newly created terminal, such as its ID and process ID (PID).
+/// An `Action::EffectActionRow` that resolves with a JSON `Value` containing
+/// details of the newly created terminal, such as its ID and process ID (PID).
 pub fn Fn(
-	OptionsValue:Value,
-) -> Action::EffectActionRow<Arc<dyn Provider::TerminalProviderTrait>, Common::ErrorCommon, Value> {
+	OptionsValue: Value,
+) -> Action::EffectActionRow<
+	Arc<dyn Provider::TerminalProviderTrait>,
+	Common::ErrorCommon,
+	Value,
+> {
+	Action::EffectActionRow::New(Arc::new(
+		move |Capability: Arc<dyn Provider::TerminalProviderTrait>| {
+			let OptionsClone = OptionsValue.clone();
 
-	Action::EffectActionRow::New(Arc::new(move |Capability:Arc<dyn Provider::TerminalProviderTrait>| {
-		let OptionsClone = OptionsValue.clone();
-
-		Box::pin(async move { Capability.CreateTerminal(OptionsClone).await })
-	}))
+			Box::pin(
+				async move { Capability.CreateTerminal(OptionsClone).await },
+			)
+		},
+	))
 }
 
 use std::sync::Arc;
@@ -50,5 +58,4 @@ use std::sync::Arc;
 use serde_json::Value;
 
 use super::Provider;
-
 use crate::{Effect::Action, Error::Common};

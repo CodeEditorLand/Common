@@ -3,7 +3,6 @@
 /// What a manifest row describes.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub enum VocabularyKindEnum {
-
 	/// A client-to-host request expecting one response.
 	Request,
 

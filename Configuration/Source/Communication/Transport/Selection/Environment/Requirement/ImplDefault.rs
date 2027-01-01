@@ -1,24 +1,22 @@
 //! # Transport::Environment::Requirement::Default: Struct implementation
 
 impl Default for EnvironmentRequirement {
-
 	fn default() -> Self {
 		Self {
-			CrossNetwork:false,
+			CrossNetwork: false,
 
-			CrossProcess:false,
+			CrossProcess: false,
 
-			MaximumLatencyMilliseconds:None,
+			MaximumLatencyMilliseconds: None,
 
-			Performance:PerformanceLevel::EnvironmentPerformanceLevel::Medium,
+			Performance: PerformanceLevel::EnvironmentPerformanceLevel::Medium,
 
-			Reliability:ReliabilityLevel::EnvironmentReliabilityLevel::Medium,
+			Reliability: ReliabilityLevel::EnvironmentReliabilityLevel::Medium,
 
-			StreamingRequired:false,
+			StreamingRequired: false,
 		}
 	}
 }
 
 use crate::Transport::Environment::{PerformanceLevel, ReliabilityLevel};
-
 use super::EnvironmentRequirement;

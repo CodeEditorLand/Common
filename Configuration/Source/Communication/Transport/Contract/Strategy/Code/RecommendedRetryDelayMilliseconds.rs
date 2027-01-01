@@ -1,7 +1,6 @@
 //! # Transport::Strategy::Code::RecommendedRetryDelayMilliseconds: Enum method
 
 impl StrategyCodeEnum {
-
 	/// Returns the recommended retry delay in milliseconds for this error.
 	pub fn RecommendedRetryDelayMilliseconds(&self) -> u64 {
 		match self {

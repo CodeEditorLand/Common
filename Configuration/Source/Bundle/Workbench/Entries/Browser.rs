@@ -10,4 +10,4 @@
 //! - Nothing at this level: one constant.
 
 /// The working boot entry for the browser and base workbench variants.
-pub const Const:&str = "vs/code/browser/workbench/workbench.js";
+pub const Const: &str = "vs/code/browser/workbench/workbench.js";

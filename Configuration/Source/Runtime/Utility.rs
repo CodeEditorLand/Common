@@ -21,9 +21,9 @@
 pub mod URLSerializationHelper {
 	/// Serializes a URL as its string form.
 	pub fn serialize<S>(
-		URLInstance:&Url,
+		URLInstance: &Url,
 
-		SerializerInstance:S,
+		SerializerInstance: S,
 	) -> Result<S::Ok, S::Error>
 	where
 		S: Serializer, {
@@ -37,7 +37,7 @@ pub mod URLSerializationHelper {
 	/// Returns `D::Error` when the value is not a string or the string is not a
 	/// parsable URL.
 	pub fn deserialize<'de, D>(
-		DeserializerInstance:D,
+		DeserializerInstance: D,
 	) -> Result<Url, D::Error>
 	where
 		D: Deserializer<'de>, {
@@ -46,6 +46,5 @@ pub mod URLSerializationHelper {
 	}
 
 	use serde::{self, Deserialize, Deserializer, Serializer};
-
 	use url::Url;
 }

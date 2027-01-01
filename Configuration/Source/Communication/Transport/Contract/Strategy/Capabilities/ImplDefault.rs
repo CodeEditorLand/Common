@@ -1,28 +1,27 @@
 //! # Transport::Strategy::Capabilities::Default: Struct implementation
 
 impl Default for StrategyCapabilities {
-
 	fn default() -> Self {
 		Self {
-			MaximumConcurrent:100,
+			MaximumConcurrent: 100,
 
-			MaximumMessageSize:1024 * 1024,
+			MaximumMessageSize: 1024 * 1024,
 
-			RequiresNetwork:false,
+			RequiresNetwork: false,
 
-			SupportsBidirectionalStreaming:false,
+			SupportsBidirectionalStreaming: false,
 
-			SupportsClientStreaming:false,
+			SupportsClientStreaming: false,
 
-			SupportsCompression:false,
+			SupportsCompression: false,
 
-			SupportsEncryption:false,
+			SupportsEncryption: false,
 
-			SupportsNotifications:true,
+			SupportsNotifications: true,
 
-			SupportsRequestResponse:true,
+			SupportsRequestResponse: true,
 
-			SupportsServerStreaming:false,
+			SupportsServerStreaming: false,
 		}
 	}
 }

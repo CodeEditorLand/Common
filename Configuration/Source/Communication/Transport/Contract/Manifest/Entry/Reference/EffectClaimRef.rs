@@ -4,12 +4,11 @@
 /// (`Rest::Fact::Upstream::EffectClaims::Contract::Row::Struct` key).
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct ReferenceEffectClaimRef {
-
 	/// The claim domain module name (e.g. `Configuration`).
-	pub Domain:String,
+	pub Domain: String,
 
 	/// The claimed method or pattern.
-	pub Method:String,
+	pub Method: String,
 }
 
 /// An effect-claim reference with the given domain and method.

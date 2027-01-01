@@ -67,8 +67,8 @@
 /// paths, trust settings, and for performing workspace-wide operations like
 /// finding files.
 #[async_trait]
-pub trait WorkspaceProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
-
+pub trait WorkspaceProviderTrait:
+	Environment::RuntimeEnvironment + Send + Sync {
 	/// Retrieves information about all currently open workspace folders.
 	///
 	/// # Returns
@@ -94,7 +94,7 @@ pub trait WorkspaceProviderTrait: Environment::RuntimeEnvironment + Send + Sync 
 	async fn GetWorkSpaceFolderInfo(
 		&self,
 
-		URIToMatch:Url,
+		URIToMatch: Url,
 	) -> Result<Option<(Url, String, usize)>, Common::ErrorCommon>;
 
 	/// Gets the name of the current workspace.
@@ -102,7 +102,9 @@ pub trait WorkspaceProviderTrait: Environment::RuntimeEnvironment + Send + Sync 
 	/// # Errors
 	///
 	/// Returns `Err(Common::Enum)` when the host cannot read the name.
-	async fn GetWorkSpaceName(&self) -> Result<Option<String>, Common::ErrorCommon>;
+	async fn GetWorkSpaceName(
+		&self,
+	) -> Result<Option<String>, Common::ErrorCommon>;
 
 	/// Gets the path to the workspace configuration file (e.g., a
 	/// `.code-workspace` file), if one exists.
@@ -132,7 +134,7 @@ pub trait WorkspaceProviderTrait: Environment::RuntimeEnvironment + Send + Sync 
 	async fn RequestWorkSpaceTrust(
 		&self,
 
-		Options:Option<Value>,
+		Options: Option<Value>,
 	) -> Result<bool, Common::ErrorCommon>;
 
 	/// Finds files within the workspace matching the given criteria.
@@ -150,15 +152,15 @@ pub trait WorkspaceProviderTrait: Environment::RuntimeEnvironment + Send + Sync 
 	async fn FindFilesInWorkSpace(
 		&self,
 
-		IncludePatternDTO:Value,
+		IncludePatternDTO: Value,
 
-		ExcludePatternDTO:Option<Value>,
+		ExcludePatternDTO: Option<Value>,
 
-		MaxResults:Option<usize>,
+		MaxResults: Option<usize>,
 
-		UseIgnoreFiles:bool,
+		UseIgnoreFiles: bool,
 
-		FollowSymlinks:bool,
+		FollowSymlinks: bool,
 	) -> Result<Vec<Url>, Common::ErrorCommon>;
 
 	/// Requests that the host application open the specified file path in an
@@ -167,11 +169,13 @@ pub trait WorkspaceProviderTrait: Environment::RuntimeEnvironment + Send + Sync 
 	/// # Errors
 	///
 	/// Returns `Err(Common::Enum)` when the host cannot open the file.
-	async fn OpenFile(&self, Path:PathBuf) -> Result<(), Common::ErrorCommon>;
+	async fn OpenFile(&self, Path: PathBuf) -> Result<(), Common::ErrorCommon>;
 
 	/// Returns the workspace file (for example a `.code-workspace` file), or
 	/// `None` for a folder workspace.
-	async fn GetWorkSpaceFile(&self) -> Result<Option<Url>, Common::ErrorCommon> {
+	async fn GetWorkSpaceFile(
+		&self,
+	) -> Result<Option<Url>, Common::ErrorCommon> {
 		Ok(None)
 	}
 
@@ -182,7 +186,9 @@ pub trait WorkspaceProviderTrait: Environment::RuntimeEnvironment + Send + Sync 
 	}
 
 	/// Returns the open text documents as opaque DTO values.
-	async fn GetTextDocuments(&self) -> Result<Vec<Value>, Common::ErrorCommon> {
+	async fn GetTextDocuments(
+		&self,
+	) -> Result<Vec<Value>, Common::ErrorCommon> {
 		Ok(Vec::new())
 	}
 
@@ -190,7 +196,7 @@ pub trait WorkspaceProviderTrait: Environment::RuntimeEnvironment + Send + Sync 
 	async fn GetWorkSpaceFolder(
 		&self,
 
-		URI:Url,
+		URI: Url,
 	) -> Result<Option<Value>, Common::ErrorCommon> {
 		let _ = URI;
 
@@ -204,14 +210,14 @@ pub trait WorkspaceProviderTrait: Environment::RuntimeEnvironment + Send + Sync 
 	async fn AsRelativePath(
 		&self,
 
-		URI:Url,
+		URI: Url,
 
-		IncludeWorkspaceFolder:bool,
+		IncludeWorkspaceFolder: bool,
 	) -> Result<String, Common::ErrorCommon> {
 		let _ = (URI, IncludeWorkspaceFolder);
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Workspace::AsRelativePath".to_string(),
+			FeatureName: "Workspace::AsRelativePath".to_string(),
 		})
 	}
 
@@ -219,11 +225,14 @@ pub trait WorkspaceProviderTrait: Environment::RuntimeEnvironment + Send + Sync 
 	///
 	/// Defaults to an honest `NotImplemented` refusal when the implementation
 	/// does not wire per-resource trust.
-	async fn IsResourceTrusted(&self, URI:Url) -> Result<bool, Common::ErrorCommon> {
+	async fn IsResourceTrusted(
+		&self,
+		URI: Url,
+	) -> Result<bool, Common::ErrorCommon> {
 		let _ = URI;
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Workspace::IsResourceTrusted".to_string(),
+			FeatureName: "Workspace::IsResourceTrusted".to_string(),
 		})
 	}
 
@@ -234,14 +243,14 @@ pub trait WorkspaceProviderTrait: Environment::RuntimeEnvironment + Send + Sync 
 	async fn FindTextInFiles(
 		&self,
 
-		Query:Value,
+		Query: Value,
 
-		Options:Value,
+		Options: Value,
 	) -> Result<Value, Common::ErrorCommon> {
 		let _ = (Query, Options);
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Workspace::FindTextInFiles".to_string(),
+			FeatureName: "Workspace::FindTextInFiles".to_string(),
 		})
 	}
 
@@ -252,18 +261,18 @@ pub trait WorkspaceProviderTrait: Environment::RuntimeEnvironment + Send + Sync 
 	async fn CreateFileSystemWatcher(
 		&self,
 
-		GlobPattern:Value,
+		GlobPattern: Value,
 
-		IgnoreCreate:bool,
+		IgnoreCreate: bool,
 
-		IgnoreChange:bool,
+		IgnoreChange: bool,
 
-		IgnoreDelete:bool,
+		IgnoreDelete: bool,
 	) -> Result<u32, Common::ErrorCommon> {
 		let _ = (GlobPattern, IgnoreCreate, IgnoreChange, IgnoreDelete);
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Workspace::CreateFileSystemWatcher".to_string(),
+			FeatureName: "Workspace::CreateFileSystemWatcher".to_string(),
 		})
 	}
 
@@ -271,11 +280,14 @@ pub trait WorkspaceProviderTrait: Environment::RuntimeEnvironment + Send + Sync 
 	///
 	/// Defaults to an honest `NotImplemented` refusal when the implementation
 	/// does not wire tunnels.
-	async fn OpenTunnel(&self, Options:Value) -> Result<Value, Common::ErrorCommon> {
+	async fn OpenTunnel(
+		&self,
+		Options: Value,
+	) -> Result<Value, Common::ErrorCommon> {
 		let _ = Options;
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Workspace::OpenTunnel".to_string(),
+			FeatureName: "Workspace::OpenTunnel".to_string(),
 		})
 	}
 
@@ -291,16 +303,16 @@ pub trait WorkspaceProviderTrait: Environment::RuntimeEnvironment + Send + Sync 
 	async fn UpdateWorkspaceFolders(
 		&self,
 
-		Start:u32,
+		Start: u32,
 
-		DeleteCount:u32,
+		DeleteCount: u32,
 
-		Added:Vec<Value>,
+		Added: Vec<Value>,
 	) -> Result<bool, Common::ErrorCommon> {
 		let _ = (Start, DeleteCount, Added);
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Workspace::UpdateWorkspaceFolders".to_string(),
+			FeatureName: "Workspace::UpdateWorkspaceFolders".to_string(),
 		})
 	}
 
@@ -308,18 +320,18 @@ pub trait WorkspaceProviderTrait: Environment::RuntimeEnvironment + Send + Sync 
 	async fn RegisterFileSystemProvider(
 		&self,
 
-		Scheme:String,
+		Scheme: String,
 
-		ProviderHandle:u32,
+		ProviderHandle: u32,
 
-		SideCarIdentifier:String,
+		SideCarIdentifier: String,
 
-		Options:Option<Value>,
+		Options: Option<Value>,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = (Scheme, ProviderHandle, SideCarIdentifier, Options);
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Workspace::RegisterFileSystemProvider".to_string(),
+			FeatureName: "Workspace::RegisterFileSystemProvider".to_string(),
 		})
 	}
 
@@ -327,16 +339,16 @@ pub trait WorkspaceProviderTrait: Environment::RuntimeEnvironment + Send + Sync 
 	async fn RegisterTextDocumentContentProvider(
 		&self,
 
-		Scheme:String,
+		Scheme: String,
 
-		ProviderHandle:u32,
+		ProviderHandle: u32,
 
-		SideCarIdentifier:String,
+		SideCarIdentifier: String,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = (Scheme, ProviderHandle, SideCarIdentifier);
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Workspace::RegisterTextDocumentContentProvider"
+			FeatureName: "Workspace::RegisterTextDocumentContentProvider"
 				.to_string(),
 		})
 	}
@@ -345,16 +357,16 @@ pub trait WorkspaceProviderTrait: Environment::RuntimeEnvironment + Send + Sync 
 	async fn RegisterTaskProvider(
 		&self,
 
-		TaskType:String,
+		TaskType: String,
 
-		ProviderHandle:u32,
+		ProviderHandle: u32,
 
-		SideCarIdentifier:String,
+		SideCarIdentifier: String,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = (TaskType, ProviderHandle, SideCarIdentifier);
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Workspace::RegisterTaskProvider".to_string(),
+			FeatureName: "Workspace::RegisterTaskProvider".to_string(),
 		})
 	}
 
@@ -362,18 +374,18 @@ pub trait WorkspaceProviderTrait: Environment::RuntimeEnvironment + Send + Sync 
 	async fn RegisterNotebookSerializer(
 		&self,
 
-		NotebookType:String,
+		NotebookType: String,
 
-		ProviderHandle:u32,
+		ProviderHandle: u32,
 
-		SideCarIdentifier:String,
+		SideCarIdentifier: String,
 
-		Options:Option<Value>,
+		Options: Option<Value>,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = (NotebookType, ProviderHandle, SideCarIdentifier, Options);
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Workspace::RegisterNotebookSerializer".to_string(),
+			FeatureName: "Workspace::RegisterNotebookSerializer".to_string(),
 		})
 	}
 
@@ -381,16 +393,16 @@ pub trait WorkspaceProviderTrait: Environment::RuntimeEnvironment + Send + Sync 
 	async fn RegisterRemoteAuthorityResolver(
 		&self,
 
-		AuthorityPrefix:String,
+		AuthorityPrefix: String,
 
-		ProviderHandle:u32,
+		ProviderHandle: u32,
 
-		SideCarIdentifier:String,
+		SideCarIdentifier: String,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = (AuthorityPrefix, ProviderHandle, SideCarIdentifier);
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Workspace::RegisterRemoteAuthorityResolver"
+			FeatureName: "Workspace::RegisterRemoteAuthorityResolver"
 				.to_string(),
 		})
 	}
@@ -399,14 +411,15 @@ pub trait WorkspaceProviderTrait: Environment::RuntimeEnvironment + Send + Sync 
 	async fn RegisterResourceLabelFormatter(
 		&self,
 
-		FormatterID:String,
+		FormatterID: String,
 
-		Options:Value,
+		Options: Value,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = (FormatterID, Options);
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Workspace::RegisterResourceLabelFormatter".to_string(),
+			FeatureName: "Workspace::RegisterResourceLabelFormatter"
+				.to_string(),
 		})
 	}
 
@@ -414,16 +427,16 @@ pub trait WorkspaceProviderTrait: Environment::RuntimeEnvironment + Send + Sync 
 	async fn RegisterFileSearchProvider(
 		&self,
 
-		Scheme:String,
+		Scheme: String,
 
-		ProviderHandle:u32,
+		ProviderHandle: u32,
 
-		SideCarIdentifier:String,
+		SideCarIdentifier: String,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = (Scheme, ProviderHandle, SideCarIdentifier);
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Workspace::RegisterFileSearchProvider".to_string(),
+			FeatureName: "Workspace::RegisterFileSearchProvider".to_string(),
 		})
 	}
 
@@ -431,16 +444,16 @@ pub trait WorkspaceProviderTrait: Environment::RuntimeEnvironment + Send + Sync 
 	async fn RegisterTextSearchProvider(
 		&self,
 
-		Scheme:String,
+		Scheme: String,
 
-		ProviderHandle:u32,
+		ProviderHandle: u32,
 
-		SideCarIdentifier:String,
+		SideCarIdentifier: String,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = (Scheme, ProviderHandle, SideCarIdentifier);
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Workspace::RegisterTextSearchProvider".to_string(),
+			FeatureName: "Workspace::RegisterTextSearchProvider".to_string(),
 		})
 	}
 
@@ -448,14 +461,14 @@ pub trait WorkspaceProviderTrait: Environment::RuntimeEnvironment + Send + Sync 
 	async fn RegisterTunnelProvider(
 		&self,
 
-		ProviderHandle:u32,
+		ProviderHandle: u32,
 
-		SideCarIdentifier:String,
+		SideCarIdentifier: String,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = (ProviderHandle, SideCarIdentifier);
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Workspace::RegisterTunnelProvider".to_string(),
+			FeatureName: "Workspace::RegisterTunnelProvider".to_string(),
 		})
 	}
 
@@ -463,16 +476,16 @@ pub trait WorkspaceProviderTrait: Environment::RuntimeEnvironment + Send + Sync 
 	async fn RegisterCanonicalURIProvider(
 		&self,
 
-		Scheme:String,
+		Scheme: String,
 
-		ProviderHandle:u32,
+		ProviderHandle: u32,
 
-		SideCarIdentifier:String,
+		SideCarIdentifier: String,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = (Scheme, ProviderHandle, SideCarIdentifier);
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Workspace::RegisterCanonicalURIProvider".to_string(),
+			FeatureName: "Workspace::RegisterCanonicalURIProvider".to_string(),
 		})
 	}
 
@@ -480,16 +493,16 @@ pub trait WorkspaceProviderTrait: Environment::RuntimeEnvironment + Send + Sync 
 	async fn RegisterEditSessionIdentityProvider(
 		&self,
 
-		Scheme:String,
+		Scheme: String,
 
-		ProviderHandle:u32,
+		ProviderHandle: u32,
 
-		SideCarIdentifier:String,
+		SideCarIdentifier: String,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = (Scheme, ProviderHandle, SideCarIdentifier);
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Workspace::RegisterEditSessionIdentityProvider"
+			FeatureName: "Workspace::RegisterEditSessionIdentityProvider"
 				.to_string(),
 		})
 	}
@@ -498,16 +511,17 @@ pub trait WorkspaceProviderTrait: Environment::RuntimeEnvironment + Send + Sync 
 	async fn RegisterPortAttributesProvider(
 		&self,
 
-		PortSelector:Value,
+		PortSelector: Value,
 
-		ProviderHandle:u32,
+		ProviderHandle: u32,
 
-		SideCarIdentifier:String,
+		SideCarIdentifier: String,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = (PortSelector, ProviderHandle, SideCarIdentifier);
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Workspace::RegisterPortAttributesProvider".to_string(),
+			FeatureName: "Workspace::RegisterPortAttributesProvider"
+				.to_string(),
 		})
 	}
 
@@ -515,16 +529,16 @@ pub trait WorkspaceProviderTrait: Environment::RuntimeEnvironment + Send + Sync 
 	async fn RegisterTimelineProvider(
 		&self,
 
-		Scheme:String,
+		Scheme: String,
 
-		ProviderHandle:u32,
+		ProviderHandle: u32,
 
-		SideCarIdentifier:String,
+		SideCarIdentifier: String,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = (Scheme, ProviderHandle, SideCarIdentifier);
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Workspace::RegisterTimelineProvider".to_string(),
+			FeatureName: "Workspace::RegisterTimelineProvider".to_string(),
 		})
 	}
 
@@ -532,14 +546,14 @@ pub trait WorkspaceProviderTrait: Environment::RuntimeEnvironment + Send + Sync 
 	async fn RegisterWorkspaceTimelineProvider(
 		&self,
 
-		ProviderHandle:u32,
+		ProviderHandle: u32,
 
-		SideCarIdentifier:String,
+		SideCarIdentifier: String,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = (ProviderHandle, SideCarIdentifier);
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Workspace::RegisterWorkspaceTimelineProvider"
+			FeatureName: "Workspace::RegisterWorkspaceTimelineProvider"
 				.to_string(),
 		})
 	}
@@ -548,14 +562,14 @@ pub trait WorkspaceProviderTrait: Environment::RuntimeEnvironment + Send + Sync 
 	async fn RegisterAITextSearchProvider(
 		&self,
 
-		ProviderHandle:u32,
+		ProviderHandle: u32,
 
-		SideCarIdentifier:String,
+		SideCarIdentifier: String,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = (ProviderHandle, SideCarIdentifier);
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Workspace::RegisterAITextSearchProvider".to_string(),
+			FeatureName: "Workspace::RegisterAITextSearchProvider".to_string(),
 		})
 	}
 
@@ -566,13 +580,20 @@ pub trait WorkspaceProviderTrait: Environment::RuntimeEnvironment + Send + Sync 
 	/// that only wires the tuple method still answers the typed surface.
 	async fn GetWorkSpaceFolders(
 		&self,
-	) -> Result<Vec<DTO::Folder::WorkspaceFolder::FolderWorkspaceFolder>, Common::ErrorCommon> {
+	) -> Result<
+		Vec<DTO::Folder::WorkspaceFolder::FolderWorkspaceFolder>,
+		Common::ErrorCommon,
+	> {
 		Ok(self
 			.GetWorkSpaceFoldersInfo()
 			.await?
 			.into_iter()
 			.map(|(URI, Name, Index)| {
-				DTO::Folder::WorkspaceFolder::FolderWorkspaceFolder { URI, Name, Index }
+				DTO::Folder::WorkspaceFolder::FolderWorkspaceFolder {
+					URI,
+					Name,
+					Index,
+				}
 			})
 			.collect())
 	}
@@ -583,11 +604,17 @@ pub trait WorkspaceProviderTrait: Environment::RuntimeEnvironment + Send + Sync 
 	async fn ResolveWorkSpaceFolder(
 		&self,
 
-		URI:Url,
-	) -> Result<Option<DTO::Folder::WorkspaceFolder::FolderWorkspaceFolder>, Common::ErrorCommon>
-	{
+		URI: Url,
+	) -> Result<
+		Option<DTO::Folder::WorkspaceFolder::FolderWorkspaceFolder>,
+		Common::ErrorCommon,
+	> {
 		Ok(self.GetWorkSpaceFolderInfo(URI).await?.map(|(URI, Name, Index)| {
-			DTO::Folder::WorkspaceFolder::FolderWorkspaceFolder { URI, Name, Index }
+			DTO::Folder::WorkspaceFolder::FolderWorkspaceFolder {
+				URI,
+				Name,
+				Index,
+			}
 		}))
 	}
 
@@ -598,16 +625,21 @@ pub trait WorkspaceProviderTrait: Environment::RuntimeEnvironment + Send + Sync 
 	async fn GetTextDiff(
 		&self,
 
-		OriginalURI:Url,
+		OriginalURI: Url,
 
-		ModifiedURI:Url,
+		ModifiedURI: Url,
 
-		Options:Option<DTO::TextDiff::TextDiffOptions::TextDiffTextDiffOptions>,
-	) -> Result<DTO::TextDiff::TextDiffResponse::TextDiffTextDiffResponse, Common::ErrorCommon> {
+		Options: Option<
+			DTO::TextDiff::TextDiffOptions::TextDiffTextDiffOptions,
+		>,
+	) -> Result<
+		DTO::TextDiff::TextDiffResponse::TextDiffTextDiffResponse,
+		Common::ErrorCommon,
+	> {
 		let _ = (OriginalURI, ModifiedURI, Options);
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Workspace::GetTextDiff".to_string(),
+			FeatureName: "Workspace::GetTextDiff".to_string(),
 		})
 	}
 
@@ -615,9 +647,11 @@ pub trait WorkspaceProviderTrait: Environment::RuntimeEnvironment + Send + Sync 
 	async fn GetRemoteExecServer(
 		&self,
 
-		Authority:String,
-	) -> Result<Option<DTO::Folder::RemoteExecServer::FolderRemoteExecServer>, Common::ErrorCommon>
-	{
+		Authority: String,
+	) -> Result<
+		Option<DTO::Folder::RemoteExecServer::FolderRemoteExecServer>,
+		Common::ErrorCommon,
+	> {
 		let _ = Authority;
 
 		Ok(None)
@@ -630,14 +664,14 @@ pub trait WorkspaceProviderTrait: Environment::RuntimeEnvironment + Send + Sync 
 	async fn Decode(
 		&self,
 
-		Content:Value,
+		Content: Value,
 
-		Options:Option<Value>,
+		Options: Option<Value>,
 	) -> Result<String, Common::ErrorCommon> {
 		let _ = (Content, Options);
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Workspace::Decode".to_string(),
+			FeatureName: "Workspace::Decode".to_string(),
 		})
 	}
 
@@ -648,14 +682,14 @@ pub trait WorkspaceProviderTrait: Environment::RuntimeEnvironment + Send + Sync 
 	async fn Encode(
 		&self,
 
-		Content:String,
+		Content: String,
 
-		Options:Option<Value>,
+		Options: Option<Value>,
 	) -> Result<Value, Common::ErrorCommon> {
 		let _ = (Content, Options);
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Workspace::Encode".to_string(),
+			FeatureName: "Workspace::Encode".to_string(),
 		})
 	}
 
@@ -666,14 +700,16 @@ pub trait WorkspaceProviderTrait: Environment::RuntimeEnvironment + Send + Sync 
 	async fn FindFiles2(
 		&self,
 
-		Patterns:Vec<Value>,
+		Patterns: Vec<Value>,
 
-		Options:Option<DTO::Search::FindFiles2Options::SearchFindFiles2Options>,
+		Options: Option<
+			DTO::Search::FindFiles2Options::SearchFindFiles2Options,
+		>,
 	) -> Result<Vec<Url>, Common::ErrorCommon> {
 		let _ = (Patterns, Options);
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Workspace::FindFiles2".to_string(),
+			FeatureName: "Workspace::FindFiles2".to_string(),
 		})
 	}
 
@@ -684,12 +720,14 @@ pub trait WorkspaceProviderTrait: Environment::RuntimeEnvironment + Send + Sync 
 	async fn ApplyEditSequence(
 		&self,
 
-		Steps:Vec<DTO::Folder::WorkspaceEditUndoStep::FolderWorkspaceEditUndoStep>,
+		Steps: Vec<
+			DTO::Folder::WorkspaceEditUndoStep::FolderWorkspaceEditUndoStep,
+		>,
 	) -> Result<bool, Common::ErrorCommon> {
 		let _ = Steps;
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Workspace::ApplyEditSequence".to_string(),
+			FeatureName: "Workspace::ApplyEditSequence".to_string(),
 		})
 	}
 
@@ -700,12 +738,12 @@ pub trait WorkspaceProviderTrait: Environment::RuntimeEnvironment + Send + Sync 
 	async fn OnWillSaveTextDocument(
 		&self,
 
-		ListenerHandle:u32,
+		ListenerHandle: u32,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Workspace::OnWillSaveTextDocument".to_string(),
+			FeatureName: "Workspace::OnWillSaveTextDocument".to_string(),
 		})
 	}
 
@@ -713,12 +751,12 @@ pub trait WorkspaceProviderTrait: Environment::RuntimeEnvironment + Send + Sync 
 	async fn OnWillCreateFiles(
 		&self,
 
-		ListenerHandle:u32,
+		ListenerHandle: u32,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Workspace::OnWillCreateFiles".to_string(),
+			FeatureName: "Workspace::OnWillCreateFiles".to_string(),
 		})
 	}
 
@@ -726,12 +764,12 @@ pub trait WorkspaceProviderTrait: Environment::RuntimeEnvironment + Send + Sync 
 	async fn OnDidCreateFiles(
 		&self,
 
-		ListenerHandle:u32,
+		ListenerHandle: u32,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Workspace::OnDidCreateFiles".to_string(),
+			FeatureName: "Workspace::OnDidCreateFiles".to_string(),
 		})
 	}
 
@@ -739,12 +777,12 @@ pub trait WorkspaceProviderTrait: Environment::RuntimeEnvironment + Send + Sync 
 	async fn OnWillDeleteFiles(
 		&self,
 
-		ListenerHandle:u32,
+		ListenerHandle: u32,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Workspace::OnWillDeleteFiles".to_string(),
+			FeatureName: "Workspace::OnWillDeleteFiles".to_string(),
 		})
 	}
 
@@ -752,12 +790,12 @@ pub trait WorkspaceProviderTrait: Environment::RuntimeEnvironment + Send + Sync 
 	async fn OnDidDeleteFiles(
 		&self,
 
-		ListenerHandle:u32,
+		ListenerHandle: u32,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Workspace::OnDidDeleteFiles".to_string(),
+			FeatureName: "Workspace::OnDidDeleteFiles".to_string(),
 		})
 	}
 
@@ -765,12 +803,12 @@ pub trait WorkspaceProviderTrait: Environment::RuntimeEnvironment + Send + Sync 
 	async fn OnWillRenameFiles(
 		&self,
 
-		ListenerHandle:u32,
+		ListenerHandle: u32,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Workspace::OnWillRenameFiles".to_string(),
+			FeatureName: "Workspace::OnWillRenameFiles".to_string(),
 		})
 	}
 
@@ -778,12 +816,12 @@ pub trait WorkspaceProviderTrait: Environment::RuntimeEnvironment + Send + Sync 
 	async fn OnDidRenameFiles(
 		&self,
 
-		ListenerHandle:u32,
+		ListenerHandle: u32,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Workspace::OnDidRenameFiles".to_string(),
+			FeatureName: "Workspace::OnDidRenameFiles".to_string(),
 		})
 	}
 
@@ -792,12 +830,12 @@ pub trait WorkspaceProviderTrait: Environment::RuntimeEnvironment + Send + Sync 
 	async fn OnDidChangeWorkspaceFolders(
 		&self,
 
-		ListenerHandle:u32,
+		ListenerHandle: u32,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Workspace::OnDidChangeWorkspaceFolders".to_string(),
+			FeatureName: "Workspace::OnDidChangeWorkspaceFolders".to_string(),
 		})
 	}
 
@@ -806,12 +844,12 @@ pub trait WorkspaceProviderTrait: Environment::RuntimeEnvironment + Send + Sync 
 	async fn OnDidGrantWorkspaceTrust(
 		&self,
 
-		ListenerHandle:u32,
+		ListenerHandle: u32,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Workspace::OnDidGrantWorkspaceTrust".to_string(),
+			FeatureName: "Workspace::OnDidGrantWorkspaceTrust".to_string(),
 		})
 	}
 
@@ -822,16 +860,16 @@ pub trait WorkspaceProviderTrait: Environment::RuntimeEnvironment + Send + Sync 
 	async fn InvokeFileSearchProvider(
 		&self,
 
-		Scheme:String,
+		Scheme: String,
 
-		Query:DTO::Search::FileSearchQuery::SearchFileSearchQuery,
+		Query: DTO::Search::FileSearchQuery::SearchFileSearchQuery,
 
-		Options:DTO::Search::FileSearchOptions::SearchFileSearchOptions,
+		Options: DTO::Search::FileSearchOptions::SearchFileSearchOptions,
 	) -> Result<Vec<Url>, Common::ErrorCommon> {
 		let _ = (Scheme, Query, Options);
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Workspace::InvokeFileSearchProvider".to_string(),
+			FeatureName: "Workspace::InvokeFileSearchProvider".to_string(),
 		})
 	}
 
@@ -842,16 +880,16 @@ pub trait WorkspaceProviderTrait: Environment::RuntimeEnvironment + Send + Sync 
 	async fn InvokeTextSearchProvider(
 		&self,
 
-		Scheme:String,
+		Scheme: String,
 
-		Query:DTO::Search::TextSearchQuery::SearchTextSearchQuery,
+		Query: DTO::Search::TextSearchQuery::SearchTextSearchQuery,
 
-		Options:DTO::Search::TextSearchOptions::SearchTextSearchOptions,
+		Options: DTO::Search::TextSearchOptions::SearchTextSearchOptions,
 	) -> Result<Value, Common::ErrorCommon> {
 		let _ = (Scheme, Query, Options);
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Workspace::InvokeTextSearchProvider".to_string(),
+			FeatureName: "Workspace::InvokeTextSearchProvider".to_string(),
 		})
 	}
 
@@ -859,12 +897,12 @@ pub trait WorkspaceProviderTrait: Environment::RuntimeEnvironment + Send + Sync 
 	async fn OnDidChangeTunnels(
 		&self,
 
-		ListenerHandle:u32,
+		ListenerHandle: u32,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Workspace::OnDidChangeTunnels".to_string(),
+			FeatureName: "Workspace::OnDidChangeTunnels".to_string(),
 		})
 	}
 }
@@ -872,11 +910,8 @@ pub trait WorkspaceProviderTrait: Environment::RuntimeEnvironment + Send + Sync 
 use std::path::PathBuf;
 
 use async_trait::async_trait;
-
 use serde_json::Value;
-
 use url::Url;
 
 use super::DTO;
-
 use crate::{Environment, Error::Common};

@@ -12,7 +12,8 @@
 //!   the sidecars.
 //! - The chat and language-model capability is stock-renderer-owned in every
 //!   variant whose workbench and extension host run: the generated
-//!   `MainThreadChatAgents2`/`MainThreadChatSessions`/`MainThreadLanguageModels`/
+//!   `MainThreadChatAgents2`/`MainThreadChatSessions`/
+//!   `MainThreadLanguageModels`/
 //!   `MainThreadLanguageModelTools`/`MainThreadEmbeddings` rows are
 //!   `StockRenderer` (`MountainForward=false`), Cocoon raw-relays those
 //!   MainThread frames to the stock workbench, and the stock workbench's
@@ -28,8 +29,8 @@
 //!   participant or `lm` provider pointed at a configurable model endpoint.
 //! - `MUST` keep the out-of-box model-endpoint contract typed:
 //!   `Chat/ModelEndpoint` (`Endpoint::ModelEndpoint`,
-//!   `Request::ModelEndpointRequest`, `Response::ModelEndpointResponse`)
-//!   owns the OpenAI-compatible request/response shapes and `Endpoint::Vendor`
+//!   `Request::ModelEndpointRequest`, `Response::ModelEndpointResponse`) owns
+//!   the OpenAI-compatible request/response shapes and `Endpoint::Vendor`
 //!   (`land`) the registration identity; the Mountain `languageModelEndpoint`
 //!   host channel (`describe`/`complete`) resolves the configured endpoint and
 //!   performs the completion over the shared outbound client. An unconfigured
@@ -44,8 +45,8 @@
 //!   `DisabledCapability`: an OpenAI-compatible endpoint named by the host
 //!   environment reaches the stock workbench through the `Chat/ModelEndpoint`
 //!   contract; without one the stock workbench keeps the honest unavailable
-//!   state (no fabricated participant, model, credentials or empty session,
-//!   and no forced `chat.disableAIFeatures` override).
+//!   state (no fabricated participant, model, credentials or empty session, and
+//!   no forced `chat.disableAIFeatures` override).
 //! - The 17 stock main-process agent-host channels (`agentHost*`, the SSH, WSL,
 //!   dev-container and tunnel remote agent hosts, `appleContainerInstaller` and
 //!   `cloudSandboxPortRelay`) are Electron shared-process services Land does

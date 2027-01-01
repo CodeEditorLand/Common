@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Fn() -> Action::EffectActionRow<Arc<dyn Executor::CommandExecutor>, Common::Enum,
-//!   Vec<String>>`: returns the command identifiers the host reports through
-//!   `GetAllCommands`.
+//! - `Fn() -> Action::EffectActionRow<Arc<dyn Executor::CommandExecutor>,
+//!   Common::Enum, Vec<String>>`: returns the command identifiers the host
+//!   reports through `GetAllCommands`.
 //! - `MUST NOT` filter or reshape the list: it forwards the host's
 //!   `Vec<String>` unchanged (mechanism: the effect takes no filter input).
 //!
@@ -17,17 +17,19 @@
 /// alike.
 ///
 /// Propagates the host's `Common::Enum` when `GetAllCommands` fails.
-pub fn Fn()
-
--> Action::EffectActionRow<Arc<dyn Executor::CommandExecutor>, Common::ErrorCommon, Vec<String>> {
-
-	Action::EffectActionRow::New(Arc::new(move |Capability:Arc<dyn Executor::CommandExecutor>| {
-		Box::pin(async move { Capability.GetAllCommands().await })
-	}))
+pub fn Fn() -> Action::EffectActionRow<
+	Arc<dyn Executor::CommandExecutor>,
+	Common::ErrorCommon,
+	Vec<String>,
+> {
+	Action::EffectActionRow::New(Arc::new(
+		move |Capability: Arc<dyn Executor::CommandExecutor>| {
+			Box::pin(async move { Capability.GetAllCommands().await })
+		},
+	))
 }
 
 use std::sync::Arc;
 
 use super::Executor;
-
 use crate::{Effect::Action, Error::Common};

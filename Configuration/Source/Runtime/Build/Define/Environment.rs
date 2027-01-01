@@ -20,7 +20,6 @@
 /// Reading this derived key set instead of `std::env::vars().collect()` keeps
 /// the Rest build CLI from cloning the whole process environment.
 pub fn Fn() -> BBTreeMap<String, String> {
-
 	let mut Env = BBTreeMap::new();
 
 	for Key in Keys() {
@@ -38,8 +37,7 @@ pub fn Fn() -> BBTreeMap<String, String> {
 /// list from this function, so a new define row cannot leave a build cache
 /// stale.
 pub fn Keys() -> Vec<&'static str> {
-
-	let mut Keys:Vec<&'static str> = Vec::new();
+	let mut Keys: Vec<&'static str> = Vec::new();
 
 	for &(_, EnvName, ..) in super::Table::Const {
 		if !Keys.contains(&EnvName) {
@@ -49,13 +47,9 @@ pub fn Keys() -> Vec<&'static str> {
 
 	for Key in [
 		"__DEV__",
-
 		"__TRACK_DISPOSABLES__",
-
 		"__INCREMENT__",
-
 		"Increment",
-
 		"TAURI_ENV_DEBUG",
 	] {
 		if !Keys.contains(&Key) {
@@ -66,8 +60,7 @@ pub fn Keys() -> Vec<&'static str> {
 	Keys
 }
 
-fn Copy_Key(Env:&mut BBTreeMap<String, String>, Key:&str) {
-
+fn Copy_Key(Env: &mut BBTreeMap<String, String>, Key: &str) {
 	if let Some(Value) = Hosted::Environment::Read::String(Key) {
 		Env.insert(Key.to_string(), Value);
 	}

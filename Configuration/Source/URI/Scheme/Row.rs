@@ -21,49 +21,47 @@
 /// One URI-scheme registry row.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Row {
-
 	/// Exact scheme, prefix pattern ending in `*`, or `*` for the fallback.
-	pub Scheme:&'static str,
+	pub Scheme: &'static str,
 
 	/// Generated Rust and TypeScript constant name.
-	pub Symbol:&'static str,
+	pub Symbol: &'static str,
 
 	/// Scheme class.
-	pub Family:Family,
+	pub Family: Family,
 
 	/// How `Scheme` matches an input scheme.
-	pub Match:Match,
+	pub Match: Match,
 
 	/// Authority rule.
-	pub Authority:Authority,
+	pub Authority: Authority,
 
 	/// Path rule.
-	pub Path:PathRule,
+	pub Path: PathRule,
 
 	/// Handler owner or authority for the scheme.
-	pub Owner:&'static str,
+	pub Owner: &'static str,
 
 	/// Capabilities this scheme exposes.
-	pub Capabilities:&'static [super::Capability::SchemeCapabilityEnum],
+	pub Capabilities: &'static [super::Capability::SchemeCapabilityEnum],
 
 	/// Ingress `Origin` values allowed to name the scheme.
-	pub Origins:&'static [&'static str],
+	pub Origins: &'static [&'static str],
 
 	/// Webview navigation policy.
-	pub Navigation:Navigation,
+	pub Navigation: Navigation,
 
 	/// Whether the scheme is reserved and cannot be registered as a custom
 	/// webview protocol.
-	pub Reserved:bool,
+	pub Reserved: bool,
 
 	/// One-line documentation.
-	pub Docs:&'static str,
+	pub Docs: &'static str,
 }
 
 /// Scheme class.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Family {
-
 	/// Local disk file.
 	File,
 
@@ -95,7 +93,6 @@ pub enum Family {
 /// How a row's `Scheme` matches an input scheme.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Match {
-
 	/// Exact scheme.
 	Exact,
 
@@ -109,7 +106,6 @@ pub enum Match {
 /// Authority rule for a scheme.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Authority {
-
 	/// No authority allowed.
 	Forbidden,
 
@@ -123,7 +119,6 @@ pub enum Authority {
 /// Path rule for a scheme.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum PathRule {
-
 	/// Any path accepted.
 	Any,
 
@@ -137,7 +132,6 @@ pub enum PathRule {
 /// Webview navigation policy for a scheme.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Navigation {
-
 	/// Always allowed in a webview.
 	Allow,
 

@@ -9,40 +9,38 @@
 
 #[test]
 fn Fn() {
-
 	use Common::UserInterface::DTO::QuickPickItem::DTOQuickPickItem as QuickPickItem;
-
 	use TestSupport::{RoundTrip, Wire};
 
 	let Item = QuickPickItem {
-		Label:"main.rs".to_string(),
+		Label: "main.rs".to_string(),
 
-		Description:Some("src".to_string()),
+		Description: Some("src".to_string()),
 
-		Detail:Some("Modified".to_string()),
+		Detail: Some("Modified".to_string()),
 
-		Picked:Some(true),
+		Picked: Some(true),
 
-		AlwaysShow:Some(true),
+		AlwaysShow: Some(true),
 
-		Kind:Some("item".to_string()),
+		Kind: Some("item".to_string()),
 
-		IconPath:Some(serde_json::json!({ "id": "file-code" })),
+		IconPath: Some(serde_json::json!({ "id": "file-code" })),
 
-		Buttons:Some(vec![serde_json::json!({
+		Buttons: Some(vec![serde_json::json!({
 			"handle": 3,
 			"iconPathDto": { "id": "gear" },
 			"tooltip": "Configure"
 		})]),
 
-		Tooltip:Some(serde_json::json!("Open the file")),
+		Tooltip: Some(serde_json::json!("Open the file")),
 
-		ResourceURI:Some(serde_json::json!({
+		ResourceURI: Some(serde_json::json!({
 			"path": "/w/main.rs",
 			"scheme": "file"
 		})),
 
-		Handle:Some(7),
+		Handle: Some(7),
 	};
 
 	let JSON = RoundTrip::JSON::Fn(&Item);
@@ -61,13 +59,11 @@ fn Fn() {
 
 	assert_eq!(
 		Wire::Key::Fn(&JSON, "iconPath"),
-
 		serde_json::json!({ "id": "file-code" })
 	);
 
 	assert_eq!(
 		Wire::Key::Fn(&JSON, "buttons"),
-
 		serde_json::json!([{
 			"handle": 3,
 			"iconPathDto": { "id": "gear" },
@@ -77,13 +73,11 @@ fn Fn() {
 
 	assert_eq!(
 		Wire::Key::Fn(&JSON, "tooltip"),
-
 		serde_json::json!("Open the file")
 	);
 
 	assert_eq!(
 		Wire::Key::Fn(&JSON, "resourceUri"),
-
 		serde_json::json!({ "path": "/w/main.rs", "scheme": "file" })
 	);
 
@@ -95,7 +89,6 @@ fn Fn() {
 
 	assert_eq!(
 		RoundTrip::JSON::Fn(&QuickPickItem::default()),
-
 		serde_json::json!({ "label": "" })
 	);
 
@@ -117,25 +110,23 @@ fn Fn() {
 			"resourceUri": { "path": "/w/main.rs", "scheme": "file" },
 			"tooltip": "Open the file"
 		}),
-
 		&Item,
 	);
 
 	let Historic = QuickPickItem {
-		Label:"Plain".to_string(),
+		Label: "Plain".to_string(),
 
-		Description:Some("Desc".to_string()),
+		Description: Some("Desc".to_string()),
 
-		Picked:Some(false),
+		Picked: Some(false),
 
-		AlwaysShow:Some(false),
+		AlwaysShow: Some(false),
 
 		..Default::default()
 	};
 
 	assert_eq!(
 		RoundTrip::JSON::Fn(&Historic),
-
 		serde_json::json!({
 			"label": "Plain",
 			"description": "Desc",
@@ -144,7 +135,7 @@ fn Fn() {
 		})
 	);
 
-	let Separator:QuickPickItem =
+	let Separator: QuickPickItem =
 		serde_json::from_str(r#"{"label":"Recent","type":"separator"}"#)
 			.expect("deserialise separator");
 
@@ -154,7 +145,7 @@ fn Fn() {
 
 	assert_eq!(Separator.Buttons, None);
 
-	let Plain:QuickPickItem =
+	let Plain: QuickPickItem =
 		serde_json::from_str(r#"{"label":"Plain"}"#).expect("deserialise");
 
 	assert_eq!(Plain.Kind, None);

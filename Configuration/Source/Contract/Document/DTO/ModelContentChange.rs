@@ -7,12 +7,11 @@
 #[derive(Serialize, Deserialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
 pub struct DTOModelContentChange {
-
 	/// The range of text to replace.
-	pub Range:RangeDTO,
+	pub Range: RangeDTO,
 
 	/// The new text to insert (may be empty for a deletion).
-	pub Text:String,
+	pub Text: String,
 }
 
 use serde::{Deserialize, Serialize};

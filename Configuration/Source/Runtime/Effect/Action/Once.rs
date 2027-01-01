@@ -17,12 +17,11 @@
 //! - Does not make execution idempotent: a retry after an uncertain commit is
 //!   still a separate decision (see `Transport::Retry::Decision`).
 //!
-//! Because: `Action::EffectActionRow` is replayable and clones captured arguments on
-//! every `Apply`; a request executed once can move them instead.
+//! Because: `Action::EffectActionRow` is replayable and clones captured
+//! arguments on every `Apply`; a request executed once can move them instead.
 
 /// A one-shot asynchronous operation.
 pub struct ActionOnce<TCapability, TError, TOutput> {
-
 	/// The wrapped function; owning it directly makes "already taken"
 	/// unrepresentable, so `Execute` needs no runtime presence check.
 	Function: Box<
@@ -30,9 +29,7 @@ pub struct ActionOnce<TCapability, TError, TOutput> {
 				TCapability,
 			) -> Pin<
 				Box<dyn Future<Output = Result<TOutput, TError>> + Send>,
-
 			> + Send,
-
 	>,
 }
 

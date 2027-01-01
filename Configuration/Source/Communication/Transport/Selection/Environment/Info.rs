@@ -13,18 +13,18 @@
 /// Environment information for transport selection.
 #[derive(Debug, Clone)]
 pub struct EnvironmentInfo {
-
 	/// Operating system platform
-	pub Platform:Platform::EnvironmentPlatformEnum,
+	pub Platform: Platform::EnvironmentPlatformEnum,
 
 	/// Whether running in a web browser
-	pub IsWeb:bool,
+	pub IsWeb: bool,
 
 	/// Whether running as a desktop application
-	pub IsDesktop:bool,
+	pub IsDesktop: bool,
 
 	/// Browser capability information (if in browser)
-	pub BrowserCapabilities:Option<BrowserCapabilities::EnvironmentBrowserCapabilities>,
+	pub BrowserCapabilities:
+		Option<BrowserCapabilities::EnvironmentBrowserCapabilities>,
 }
 
 mod New;

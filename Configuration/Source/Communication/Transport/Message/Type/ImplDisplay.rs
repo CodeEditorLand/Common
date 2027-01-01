@@ -1,8 +1,7 @@
 //! # Transport::Type::fmtDisplay: Enum implementation
 
 impl fmt::Display for TransportMessageEnum {
-
-	fn fmt(&self, Formatter:&mut fmt::Formatter<'_>) -> fmt::Result {
+	fn fmt(&self, Formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
 		Formatter.write_str(self.AsString())
 	}
 }

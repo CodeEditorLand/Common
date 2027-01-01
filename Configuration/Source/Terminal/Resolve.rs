@@ -34,45 +34,40 @@
 
 /// Host access supplied to profile resolution.
 pub trait Probe {
-
 	/// Resolves `Name` as an existing path or an executable on `PATH`.
-	fn FindExecutable(&self, Name:&str) -> Option<String>;
+	fn FindExecutable(&self, Name: &str) -> Option<String>;
 
 	/// Probes the common Git for Windows install locations for `bash.exe`.
 	fn GitBashPath(&self) -> Option<String> { None }
 
 	/// Reads an environment variable (empty values count as absent to callers).
-	fn Environment(&self, Key:&str) -> Option<String>;
+	fn Environment(&self, Key: &str) -> Option<String>;
 
 	/// Whether `Path` is an existing file.
-	fn IsFile(&self, Path:&str) -> bool;
+	fn IsFile(&self, Path: &str) -> bool;
 }
 
 /// A terminal profile resolved from configuration or platform defaults.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Resolved {
-
 	/// Human-readable profile name (for example `PowerShell` or `bash`).
-	pub Name:String,
+	pub Name: String,
 
 	/// Executable path or command name used to spawn the shell.
-	pub Path:String,
+	pub Path: String,
 
 	/// Extra arguments configured for the profile.
-	pub Args:Vec<String>,
+	pub Args: Vec<String>,
 }
 
 /// Returns the normalized shell binary name for `ShellPath`.
-pub fn ShellName(ShellPath:&str) -> String {
-
+pub fn ShellName(ShellPath: &str) -> String {
 	let Name =
 		Path::new(ShellPath).file_name().and_then(|N| N.to_str()).unwrap_or("");
 
 	let Stem = match Name.len().checked_sub(4) {
 		Some(Cut)
-
 			if Name.is_char_boundary(Cut)
-
 				&& Name[Cut..].eq_ignore_ascii_case(".exe") =>
 		{
 			&Name[..Cut]
@@ -85,8 +80,7 @@ pub fn ShellName(ShellPath:&str) -> String {
 }
 
 /// Reads a JSON string array (for example a profile's `args`).
-pub fn StringArrayOf(Value:Option<&Value>) -> Vec<String> {
-
+pub fn StringArrayOf(Value: Option<&Value>) -> Vec<String> {
 	Value
 		.and_then(Value::as_array)
 		.map(|Items| {
@@ -97,13 +91,12 @@ pub fn StringArrayOf(Value:Option<&Value>) -> Vec<String> {
 
 /// Resolves a profile name to its executable through the shell table.
 pub fn ResolveNamedShell(
-	Probe:&dyn Probe,
+	Probe: &dyn Probe,
 
-	Platform:super::Platform::TerminalPlatformEnumType,
+	Platform: super::Platform::TerminalPlatformEnumType,
 
-	Name:&str,
+	Name: &str,
 ) -> Option<String> {
-
 	if let Some(Row) = super::Table::ShellOfAlias(&Name.trim().to_lowercase()) {
 		if let Some(EnvKey) = Row.EnvironmentFirst {
 			if let Some(Value) = Probe.Environment(EnvKey) {
@@ -117,15 +110,17 @@ pub fn ResolveNamedShell(
 			}
 		}
 
-		if Row.GitBashProbe && Platform == super::Platform::TerminalPlatformEnumType::Windows {
+		if Row.GitBashProbe
+			&& Platform == super::Platform::TerminalPlatformEnumType::Windows
+		{
 			if let Some(Found) = Probe.GitBashPath() {
 				return Some(Found);
 			}
 		}
 
-		let Candidates:&[&str] = if Platform == super::Platform::TerminalPlatformEnumType::Windows
+		let Candidates: &[&str] = if Platform
+			== super::Platform::TerminalPlatformEnumType::Windows
 			&& !Row.WindowsExecutables.is_empty()
-
 		{
 			Row.WindowsExecutables
 		} else {
@@ -145,8 +140,7 @@ pub fn ResolveNamedShell(
 }
 
 /// Reads one named entry from `terminal.integrated.profiles.<platform>`.
-pub fn ProfileEntry(Profiles:Option<&Value>, Name:&str) -> Option<Resolved> {
-
+pub fn ProfileEntry(Profiles: Option<&Value>, Name: &str) -> Option<Resolved> {
 	let Entry = Profiles?.as_object()?.get(Name)?;
 
 	if Entry.is_null() {
@@ -156,11 +150,11 @@ pub fn ProfileEntry(Profiles:Option<&Value>, Name:&str) -> Option<Resolved> {
 	if let Some(Path) = Entry.as_str() {
 		if !Path.is_empty() {
 			return Some(Resolved {
-				Args:Vec::new(),
+				Args: Vec::new(),
 
-				Name:Name.to_string(),
+				Name: Name.to_string(),
 
-				Path:Path.to_string(),
+				Path: Path.to_string(),
 			});
 		}
 	}
@@ -172,21 +166,20 @@ pub fn ProfileEntry(Profiles:Option<&Value>, Name:&str) -> Option<Resolved> {
 	}
 
 	Some(Resolved {
-		Args:StringArrayOf(Entry.get("args")),
+		Args: StringArrayOf(Entry.get("args")),
 
-		Name:Name.to_string(),
+		Name: Name.to_string(),
 
-		Path:Path.to_string(),
+		Path: Path.to_string(),
 	})
 }
 
 /// Returns the platform default shell profile.
 pub fn PlatformDefaultProfile(
-	Probe:&dyn Probe,
+	Probe: &dyn Probe,
 
-	Platform:super::Platform::TerminalPlatformEnumType,
+	Platform: super::Platform::TerminalPlatformEnumType,
 ) -> Option<Resolved> {
-
 	for Each in super::Table::DefaultStepsFor(Platform) {
 		match Each.Kind {
 			super::DefaultStep::Kind::Environment => {
@@ -199,9 +192,9 @@ pub fn PlatformDefaultProfile(
 						};
 
 						return Some(Resolved {
-							Args:Vec::new(),
+							Args: Vec::new(),
 							Name,
-							Path:Value,
+							Path: Value,
 						});
 					}
 				}
@@ -210,11 +203,11 @@ pub fn PlatformDefaultProfile(
 			super::DefaultStep::Kind::Path => {
 				if let Some(Found) = Probe.FindExecutable(Each.Value) {
 					return Some(Resolved {
-						Args:Vec::new(),
+						Args: Vec::new(),
 
-						Name:Each.Name.to_string(),
+						Name: Each.Name.to_string(),
 
-						Path:Found,
+						Path: Found,
 					});
 				}
 			},
@@ -222,11 +215,11 @@ pub fn PlatformDefaultProfile(
 			super::DefaultStep::Kind::Absolute => {
 				if Probe.IsFile(Each.Value) {
 					return Some(Resolved {
-						Args:Vec::new(),
+						Args: Vec::new(),
 
-						Name:Each.Name.to_string(),
+						Name: Each.Name.to_string(),
 
-						Path:Each.Value.to_string(),
+						Path: Each.Value.to_string(),
 					});
 				}
 			},
@@ -238,11 +231,11 @@ pub fn PlatformDefaultProfile(
 	if Platform == super::Platform::TerminalPlatformEnumType::Windows {
 		if let Some(Fallback) = super::Table::FallbackFor(Platform) {
 			return Some(Resolved {
-				Args:Vec::new(),
+				Args: Vec::new(),
 
-				Name:Fallback.Name.to_string(),
+				Name: Fallback.Name.to_string(),
 
-				Path:Fallback.Value.to_string(),
+				Path: Fallback.Value.to_string(),
 			});
 		}
 	}
@@ -253,26 +246,25 @@ pub fn PlatformDefaultProfile(
 /// Resolves the default profile from legacy shell settings, the configured
 /// default profile name and platform defaults.
 pub fn ResolveDefaultProfile(
-	Probe:&dyn Probe,
+	Probe: &dyn Probe,
 
-	Platform:super::Platform::TerminalPlatformEnumType,
+	Platform: super::Platform::TerminalPlatformEnumType,
 
-	LegacyShell:Option<&str>,
+	LegacyShell: Option<&str>,
 
-	LegacyShellArgs:Option<&[String]>,
+	LegacyShellArgs: Option<&[String]>,
 
-	DefaultProfileName:Option<&str>,
+	DefaultProfileName: Option<&str>,
 
-	Profiles:Option<&Value>,
+	Profiles: Option<&Value>,
 ) -> Resolved {
-
 	if let Some(Path) = LegacyShell.filter(|Each| !Each.is_empty()) {
 		return Resolved {
-			Args:LegacyShellArgs.map(|Each| Each.to_vec()).unwrap_or_default(),
+			Args: LegacyShellArgs.map(|Each| Each.to_vec()).unwrap_or_default(),
 
-			Name:ShellName(Path),
+			Name: ShellName(Path),
 
-			Path:Path.to_string(),
+			Path: Path.to_string(),
 		};
 	}
 
@@ -282,7 +274,7 @@ pub fn ResolveDefaultProfile(
 		}
 
 		if let Some(Path) = ResolveNamedShell(Probe, Platform, Name) {
-			return Resolved { Args:Vec::new(), Name:Name.to_string(), Path };
+			return Resolved { Args: Vec::new(), Name: Name.to_string(), Path };
 		}
 	}
 
@@ -292,41 +284,43 @@ pub fn ResolveDefaultProfile(
 
 	if let Some(Fallback) = super::Table::FallbackFor(Platform) {
 		return Resolved {
-			Args:Vec::new(),
+			Args: Vec::new(),
 
-			Name:Fallback.Name.to_string(),
+			Name: Fallback.Name.to_string(),
 
-			Path:Fallback.Value.to_string(),
+			Path: Fallback.Value.to_string(),
 		};
 	}
 
-	Resolved { Args:Vec::new(), Name:"sh".to_string(), Path:"sh".to_string() }
+	Resolved {
+		Args: Vec::new(),
+		Name: "sh".to_string(),
+		Path: "sh".to_string(),
+	}
 }
 
 /// Resolves the automation profile, falling back to the default profile.
 pub fn ResolveAutomationProfile(
-	Automation:Option<&Value>,
+	Automation: Option<&Value>,
 
-	Default:&Resolved,
+	Default: &Resolved,
 ) -> Resolved {
-
 	if let Some(Value::Object(Object)) = Automation {
 		if let Some(Path) = Object
 			.get("path")
 			.and_then(Value::as_str)
 			.filter(|Each| !Each.is_empty())
-
 		{
 			return Resolved {
-				Args:StringArrayOf(Object.get("args")),
+				Args: StringArrayOf(Object.get("args")),
 
-				Name:Object
+				Name: Object
 					.get("name")
 					.and_then(Value::as_str)
 					.unwrap_or("Automation")
 					.to_string(),
 
-				Path:Path.to_string(),
+				Path: Path.to_string(),
 			};
 		}
 	}

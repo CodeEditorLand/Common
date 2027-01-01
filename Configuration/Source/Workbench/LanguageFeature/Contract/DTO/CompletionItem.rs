@@ -17,7 +17,6 @@
 #[derive(Serialize, Deserialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
 pub struct DTOCompletionItem {
-
 	/// The label of this completion item.
 	// Can be string or a CompletionItemLabel object
 	pub Label: Value,
@@ -28,7 +27,7 @@ pub struct DTOCompletionItem {
 
 	/// A human-readable string with additional information about this item.
 	#[serde(skip_serializing_if = "Option::is_none")]
-	pub Detail:Option<String>,
+	pub Detail: Option<String>,
 
 	/// A human-readable string that represents a doc-comment.
 	#[serde(skip_serializing_if = "Option::is_none")]
@@ -37,11 +36,11 @@ pub struct DTOCompletionItem {
 
 	/// A string that should be used when comparing this item with other items.
 	#[serde(skip_serializing_if = "Option::is_none")]
-	pub SortText:Option<String>,
+	pub SortText: Option<String>,
 
 	/// A string that should be used when filtering a set of completion items.
 	#[serde(skip_serializing_if = "Option::is_none")]
-	pub FilterText:Option<String>,
+	pub FilterText: Option<String>,
 
 	/// A string or snippet that should be inserted in a document when
 	/// selecting this completion.
@@ -51,7 +50,8 @@ pub struct DTOCompletionItem {
 
 	/// A range of text that should be replaced by this completion item.
 	#[serde(skip_serializing_if = "Option::is_none")]
-	// Range::DTORange or { inserting: Range::DTORange, replacing: Range::DTORange }
+	// Range::DTORange or { inserting: Range::DTORange, replacing:
+	// Range::DTORange }
 	pub Range: Option<Value>,
 
 	/// An optional array of additional text edits that are applied when
@@ -67,5 +67,4 @@ pub struct DTOCompletionItem {
 }
 
 use serde::{Deserialize, Serialize};
-
 use serde_json::Value;

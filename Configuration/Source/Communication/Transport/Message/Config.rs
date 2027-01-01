@@ -2,10 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - `MessageConfiguration` holds the global transport settings: `DefaultTimeout`, retry
-//!   attempts/base/max/jitter, circuit-breaker threshold and reset timeout,
-//!   health-check flags, metrics flag, transport-specific overrides, and
-//!   allowed/forbidden transport lists.
+//! - `MessageConfiguration` holds the global transport settings:
+//!   `DefaultTimeout`, retry attempts/base/max/jitter, circuit-breaker
+//!   threshold and reset timeout, health-check flags, metrics flag,
+//!   transport-specific overrides, and allowed/forbidden transport lists.
 //! - `EffectiveRetryDelay(Attempt)` returns a delay no greater than
 //!   `RetryMaximumDelay`, including after jitter (mechanism: clamp before and
 //!   after jitter).
@@ -25,50 +25,50 @@
 /// Global transport configuration.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct MessageConfiguration {
-
 	/// Default timeout for requests that don't specify one.
-	pub DefaultTimeout:Duration,
+	pub DefaultTimeout: Duration,
 
 	/// Maximum number of retry attempts for retryable errors.
-	pub MaximumRetries:u32,
+	pub MaximumRetries: u32,
 
 	/// Base retry delay for exponential backoff.
-	pub RetryBaseDelay:Duration,
+	pub RetryBaseDelay: Duration,
 
 	/// Maximum retry delay cap (prevents extremely long backoffs).
-	pub RetryMaximumDelay:Duration,
+	pub RetryMaximumDelay: Duration,
 
 	/// Whether retry with jitter is enabled (recommended for distributed
 	/// systems).
-	pub RetryJitterEnabled:bool,
+	pub RetryJitterEnabled: bool,
 
 	/// Circuit breaker failure threshold (number of consecutive failures
 	/// before opening).
-	pub CircuitBreakerFailureThreshold:u32,
+	pub CircuitBreakerFailureThreshold: u32,
 
 	/// Circuit breaker reset timeout (how long to wait before half-open).
-	pub CircuitBreakerResetTimeout:Duration,
+	pub CircuitBreakerResetTimeout: Duration,
 
 	/// Whether health checks are enabled.
-	pub HealthChecksEnabled:bool,
+	pub HealthChecksEnabled: bool,
 
 	/// Health check interval (how often to perform health checks).
-	pub HealthCheckInterval:Duration,
+	pub HealthCheckInterval: Duration,
 
 	/// Metrics collection enabled flag.
-	pub MetricsEnabled:bool,
+	pub MetricsEnabled: bool,
 
 	/// Transport-specific configuration overrides.
 	#[serde(skip_serializing_if = "BBTreeMap::is_empty")]
-	pub TransportConfigurations:BBTreeMap<Type::TransportMessageEnum, serde_json::Value>,
+	pub TransportConfigurations:
+		BBTreeMap<Type::TransportMessageEnum, serde_json::Value>,
 
 	/// Allowed transport types for auto-selection.
 	#[serde(skip_serializing_if = "Vec::is_empty")]
-	pub AllowedTransports:Vec<Type::TransportMessageEnum>,
+	pub AllowedTransports: Vec<Type::TransportMessageEnum>,
 
 	/// Forbidden transport types (never used even if available).
 	#[serde(skip_serializing_if = "Vec::is_empty")]
-	pub ForbiddenTransports:Vec<Type::TransportMessageEnum>,
+	pub ForbiddenTransports: Vec<Type::TransportMessageEnum>,
 }
 
 /// Construction and defaults.
@@ -93,7 +93,6 @@ mod Test;
 use std::time::Duration;
 
 use bbtree::unsync::BBTreeMap;
-
 use serde::{Deserialize, Serialize};
 
 use crate::Transport::Type;

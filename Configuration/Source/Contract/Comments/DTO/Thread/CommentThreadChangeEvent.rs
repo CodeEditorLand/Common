@@ -4,17 +4,15 @@
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct ThreadCommentThreadChangeEvent {
-
 	/// The threads added.
-	pub Added:Vec<super::CommentThread::ThreadCommentThread>,
+	pub Added: Vec<super::CommentThread::ThreadCommentThread>,
 
 	/// The threads removed.
-	pub Removed:Vec<super::CommentThread::ThreadCommentThread>,
+	pub Removed: Vec<super::CommentThread::ThreadCommentThread>,
 
 	/// The threads whose state changed.
-	pub Changed:Vec<super::CommentThread::ThreadCommentThread>,
+	pub Changed: Vec<super::CommentThread::ThreadCommentThread>,
 }
 
 use serde::{Deserialize, Serialize};
-
 use serde_json::Value;

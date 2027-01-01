@@ -16,18 +16,17 @@
 #[derive(Serialize, Deserialize, Debug, Clone, Copy)]
 #[serde(rename_all = "camelCase")]
 pub struct DTORange {
-
 	/// The starting line number of the range (zero-based).
-	pub StartLineNumber:u32,
+	pub StartLineNumber: u32,
 
 	/// The starting column of the range (zero-based).
-	pub StartColumn:u32,
+	pub StartColumn: u32,
 
 	/// The ending line number of the range (zero-based).
-	pub EndLineNumber:u32,
+	pub EndLineNumber: u32,
 
 	/// The ending column of the range (zero-based).
-	pub EndColumn:u32,
+	pub EndColumn: u32,
 }
 
 use serde::{Deserialize, Serialize};

@@ -22,33 +22,31 @@
 /// One ordered platform-default resolution step.
 #[derive(Clone, Copy, Debug)]
 pub struct Row {
-
 	/// Platform the step applies to (`Windows` or `Unix`).
-	pub Platform:super::Platform::TerminalPlatformEnumType,
+	pub Platform: super::Platform::TerminalPlatformEnumType,
 
 	/// Zero-based step order within the platform.
-	pub Order:u8,
+	pub Order: u8,
 
 	/// Step kind.
-	pub Kind:Kind,
+	pub Kind: Kind,
 
 	/// Environment key, executable name, absolute path or fallback executable.
-	pub Value:&'static str,
+	pub Value: &'static str,
 
 	/// Profile row name (`""` for the Unix `SHELL` step).
-	pub Profile:&'static str,
+	pub Profile: &'static str,
 
 	/// Resolved profile name (`""` for the Unix `SHELL` step).
-	pub Name:&'static str,
+	pub Name: &'static str,
 
 	/// Upstream citation.
-	pub Upstream:&'static str,
+	pub Upstream: &'static str,
 }
 
 /// Kind of a platform-default resolution step.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Kind {
-
 	/// Consult an environment variable (`COMSPEC` or `SHELL`).
 	Environment,
 

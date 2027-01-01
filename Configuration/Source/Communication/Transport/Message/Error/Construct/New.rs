@@ -1,25 +1,27 @@
 //! # Transport::Error::New: Struct method
 
 impl MessageErrorRow {
-
 	/// Creates a new transport error with the given code and message.
-	pub fn New(Code:Code::StrategyCodeEnum, Message:impl Into<String>) -> Self {
+	pub fn New(
+		Code: Code::StrategyCodeEnum,
+		Message: impl Into<String>,
+	) -> Self {
 		Self {
 			Code,
 
-			Context:BBTreeMap::new(),
+			Context: BBTreeMap::new(),
 
-			CorrelationID:None,
+			CorrelationID: None,
 
-			Message:Message.into(),
+			Message: Message.into(),
 
-			Method:None,
+			Method: None,
 
-			RetryAttempt:0,
+			RetryAttempt: 0,
 
-			Source:None,
+			Source: None,
 
-			TransportKind:String::new(),
+			TransportKind: String::new(),
 		}
 	}
 }
@@ -29,5 +31,4 @@ use std::fmt;
 use bbtree::unsync::BBTreeMap;
 
 use crate::Transport::Strategy::Code;
-
 use super::super::MessageErrorRow;

@@ -1,24 +1,23 @@
 //! # Transport::Error::Clone: Struct implementation
 
 impl Clone for MessageErrorRow {
-
 	fn clone(&self) -> Self {
 		Self {
-			Code:self.Code,
+			Code: self.Code,
 
-			Context:self.Context.clone(),
+			Context: self.Context.clone(),
 
-			CorrelationID:self.CorrelationID.clone(),
+			CorrelationID: self.CorrelationID.clone(),
 
-			Message:self.Message.clone(),
+			Message: self.Message.clone(),
 
-			Method:self.Method.clone(),
+			Method: self.Method.clone(),
 
-			RetryAttempt:self.RetryAttempt,
+			RetryAttempt: self.RetryAttempt,
 
-			Source:None,
+			Source: None,
 
-			TransportKind:self.TransportKind.clone(),
+			TransportKind: self.TransportKind.clone(),
 		}
 	}
 }
@@ -26,5 +25,4 @@ impl Clone for MessageErrorRow {
 use std::fmt;
 
 use crate::Transport::Strategy::Code;
-
 use super::super::MessageErrorRow;

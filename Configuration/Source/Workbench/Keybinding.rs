@@ -28,8 +28,8 @@
 /// the final, effective keymap for the application by merging default and
 /// user-defined keybindings.
 #[async_trait]
-pub trait WorkbenchKeybinding: Environment::RuntimeEnvironment + Send + Sync {
-
+pub trait WorkbenchKeybinding:
+	Environment::RuntimeEnvironment + Send + Sync {
 	/// Resolves the complete list of active keybinding rules.
 	///
 	/// Reads default keybindings contributed by extensions, merges them with
@@ -40,30 +40,37 @@ pub trait WorkbenchKeybinding: Environment::RuntimeEnvironment + Send + Sync {
 	///
 	/// Returns `Err(Common::Enum)` when the environment cannot resolve the
 	/// merged keybindings.
-	async fn GetResolvedKeybinding(&self) -> Result<Value, Common::ErrorCommon>;
+	async fn GetResolvedKeybinding(&self)
+	-> Result<Value, Common::ErrorCommon>;
 
 	/// Returns every keybinding rule, resolved and unresolved.
 	async fn GetAllKeybindings(&self) -> Result<Value, Common::ErrorCommon> {
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Keybinding::GetAllKeybindings".to_string(),
+			FeatureName: "Keybinding::GetAllKeybindings".to_string(),
 		})
 	}
 
 	/// Adds a keybinding rule.
-	async fn AddKeybinding(&self, Rule:Value) -> Result<(), Common::ErrorCommon> {
+	async fn AddKeybinding(
+		&self,
+		Rule: Value,
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = Rule;
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Keybinding::AddKeybinding".to_string(),
+			FeatureName: "Keybinding::AddKeybinding".to_string(),
 		})
 	}
 
 	/// Removes a keybinding rule.
-	async fn RemoveKeybinding(&self, Rule:Value) -> Result<(), Common::ErrorCommon> {
+	async fn RemoveKeybinding(
+		&self,
+		Rule: Value,
+	) -> Result<(), Common::ErrorCommon> {
 		let _ = Rule;
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Keybinding::RemoveKeybinding".to_string(),
+			FeatureName: "Keybinding::RemoveKeybinding".to_string(),
 		})
 	}
 
@@ -71,9 +78,9 @@ pub trait WorkbenchKeybinding: Environment::RuntimeEnvironment + Send + Sync {
 	async fn LookupKeybinding(
 		&self,
 
-		Key:String,
+		Key: String,
 
-		When:Option<String>,
+		When: Option<String>,
 	) -> Result<Option<Value>, Common::ErrorCommon> {
 		let _ = (Key, When);
 
@@ -84,9 +91,9 @@ pub trait WorkbenchKeybinding: Environment::RuntimeEnvironment + Send + Sync {
 	async fn ResolveKeybinding(
 		&self,
 
-		Key:String,
+		Key: String,
 
-		When:Option<String>,
+		When: Option<String>,
 	) -> Result<Option<Value>, Common::ErrorCommon> {
 		let _ = (Key, When);
 
@@ -97,18 +104,17 @@ pub trait WorkbenchKeybinding: Environment::RuntimeEnvironment + Send + Sync {
 	async fn EvaluateWhenClause(
 		&self,
 
-		When:String,
+		When: String,
 	) -> Result<bool, Common::ErrorCommon> {
 		let _ = When;
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Keybinding::EvaluateWhenClause".to_string(),
+			FeatureName: "Keybinding::EvaluateWhenClause".to_string(),
 		})
 	}
 }
 
 use async_trait::async_trait;
-
 use serde_json::Value;
 
 use crate::{Environment, Error::Common};

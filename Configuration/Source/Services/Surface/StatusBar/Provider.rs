@@ -29,8 +29,8 @@
 /// Implemented by `MountainEnvironment` to define the operations that `Cocoon`
 /// can request from the host to manage the UI state of the status bar.
 #[async_trait]
-pub trait StatusBarProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
-
+pub trait StatusBarProviderTrait:
+	Environment::RuntimeEnvironment + Send + Sync {
 	/// Informs the host to create a new status bar entry or update an existing
 	/// one. The `EntryIdentifier` within the DTO identifies the entry.
 	///
@@ -40,9 +40,10 @@ pub trait StatusBarProviderTrait: Environment::RuntimeEnvironment + Send + Sync 
 	/// # Errors
 	///
 	/// Returns `Err(Common::Enum)` when the host cannot apply the entry.
-	async fn SetStatusBarEntry(&self, Entry:StatusBarDTORow)
-
-	-> Result<(), Common::ErrorCommon>;
+	async fn SetStatusBarEntry(
+		&self,
+		Entry: StatusBarDTORow,
+	) -> Result<(), Common::ErrorCommon>;
 
 	/// Informs the host to dispose of (remove) a status bar entry from the UI.
 	///
@@ -55,7 +56,7 @@ pub trait StatusBarProviderTrait: Environment::RuntimeEnvironment + Send + Sync 
 	async fn DisposeStatusBarEntry(
 		&self,
 
-		EntryIdentifier:String,
+		EntryIdentifier: String,
 	) -> Result<(), Common::ErrorCommon>;
 
 	/// Shows a temporary message in the status bar.
@@ -70,9 +71,9 @@ pub trait StatusBarProviderTrait: Environment::RuntimeEnvironment + Send + Sync 
 	async fn SetStatusBarMessage(
 		&self,
 
-		MessageIdentifier:String,
+		MessageIdentifier: String,
 
-		Text:String,
+		Text: String,
 	) -> Result<(), Common::ErrorCommon>;
 
 	/// Disposes of a temporary status bar message.
@@ -86,7 +87,7 @@ pub trait StatusBarProviderTrait: Environment::RuntimeEnvironment + Send + Sync 
 	async fn DisposeStatusBarMessage(
 		&self,
 
-		MessageIdentifier:String,
+		MessageIdentifier: String,
 	) -> Result<(), Common::ErrorCommon>;
 
 	/// Called *by* the host *to* the extension host (`Cocoon`) when a dynamic
@@ -106,14 +107,12 @@ pub trait StatusBarProviderTrait: Environment::RuntimeEnvironment + Send + Sync 
 	async fn ProvideTooltip(
 		&self,
 
-		EntryIdentifier:String,
+		EntryIdentifier: String,
 	) -> Result<Option<Value>, Common::ErrorCommon>;
 }
 
 use async_trait::async_trait;
-
 use serde_json::Value;
 
 use super::DTO::StatusBarDTORow;
-
 use crate::{Environment, Error::Common};

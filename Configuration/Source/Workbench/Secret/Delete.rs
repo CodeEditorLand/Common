@@ -2,9 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(ExtensionIdentifier, Key) -> Action::EffectActionRow<...>`: create an effect
-//!   that deletes the secret stored under `Key` in `ExtensionIdentifier`'s
-//!   namespace through `Provider::SecretProviderTrait`, resolving to `()`.
+//! - `Fn(ExtensionIdentifier, Key) -> Action::EffectActionRow<...>`: create an
+//!   effect that deletes the secret stored under `Key` in
+//!   `ExtensionIdentifier`'s namespace through `Provider::SecretProviderTrait`,
+//!   resolving to `()`.
 //! - `MUST` name both the extension and the key: no wildcard delete exists
 //!   (mechanism: both are required `String` parameters).
 //!
@@ -25,24 +26,30 @@
 /// # Returns
 /// An `Action::EffectActionRow` that resolves to `()` on success.
 pub fn Fn(
-	ExtensionIdentifier:String,
+	ExtensionIdentifier: String,
 
-	Key:String,
-) -> Action::EffectActionRow<Arc<dyn Provider::SecretProviderTrait>, Common::ErrorCommon, ()> {
+	Key: String,
+) -> Action::EffectActionRow<
+	Arc<dyn Provider::SecretProviderTrait>,
+	Common::ErrorCommon,
+	(),
+> {
+	Action::EffectActionRow::New(Arc::new(
+		move |Capability: Arc<dyn Provider::SecretProviderTrait>| {
+			let ExtensionIdentifierClone = ExtensionIdentifier.clone();
 
-	Action::EffectActionRow::New(Arc::new(move |Capability:Arc<dyn Provider::SecretProviderTrait>| {
-		let ExtensionIdentifierClone = ExtensionIdentifier.clone();
+			let KeyClone = Key.clone();
 
-		let KeyClone = Key.clone();
-
-		Box::pin(async move {
-			Capability.DeleteSecret(ExtensionIdentifierClone, KeyClone).await
-		})
-	}))
+			Box::pin(async move {
+				Capability
+					.DeleteSecret(ExtensionIdentifierClone, KeyClone)
+					.await
+			})
+		},
+	))
 }
 
 use std::sync::Arc;
 
 use super::Provider;
-
 use crate::{Effect::Action, Error::Common};

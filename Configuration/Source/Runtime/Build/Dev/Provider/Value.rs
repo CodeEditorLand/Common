@@ -5,7 +5,6 @@
 /// Reads only the three variables `Resolve` inspects instead of snapshotting
 /// the entire process environment into a map on every call.
 pub fn Fn() -> bool {
-
 	let mut Env = BBTreeMap::new();
 
 	for Key in ["__DEV__", "NODE_ENV", "TAURI_ENV_DEBUG"] {

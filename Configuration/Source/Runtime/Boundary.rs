@@ -43,12 +43,12 @@
 //!   by `Rule::FacadeAllowed`), the silent-null scan
 //!   (`Store::Foundation::Discard::Scan_Source::Fn`), and requires `README.md`
 //!   to declare the Product plane.
-//! - `Report::With::Fn(Root, Silent_Scan) -> Result<Summary::ReportSummaryRow, String>`:
-//!   the same report with the silent-null scan optional (an Element without a
-//!   `Store` dependency passes `false`).
-//! - `Report::Summary::ReportSummaryRow::Passed`: no forbidden references, files,
-//!   dependencies, local ledgers or cross-plane facades, `Silent == 0` and
-//!   `Plane_Declared`.
+//! - `Report::With::Fn(Root, Silent_Scan) -> Result<Summary::ReportSummaryRow,
+//!   String>`: the same report with the silent-null scan optional (an Element
+//!   without a `Store` dependency passes `false`).
+//! - `Report::Summary::ReportSummaryRow::Passed`: no forbidden references,
+//!   files, dependencies, local ledgers or cross-plane facades, `Silent == 0`
+//!   and `Plane_Declared`.
 //! - `Check::Fn(Root) -> Result<String, String>`: hard gate.
 //! - `Check::Named::Fn(Root, Name, Silent_Scan) -> Result<String, String>`:
 //!   hard gate refusing as `<Name>_boundary refused: <detail>`.
@@ -110,38 +110,22 @@ pub mod Rule;
 pub mod Scan;
 
 pub use Check::{Fn as Check, Named::Fn as Check_Named};
-
 pub use Files::{Named_Files::Fn as Named_Files, Rust_Files::Fn as Rust_Files};
-
 pub use Report::{
-
 	Detail_Prefix::Fn as Detail_Prefix,
-
 	Fn as Report,
-
 	Passed_Base::Fn as Passed_Base,
-
 	Summary::ReportSummaryRow as Summary,
-
 	With::Fn as Report_With,
 };
-
 pub use Rule::{
-
 	ForbiddenDeps::Const as FORBIDDEN_DEPS,
-
 	ForbiddenTokens::Const as FORBIDDEN_TOKENS,
-
 	TokenAllowed::Fn as Token_Allowed,
-
 	TokenExceptions::Const as TOKEN_EXCEPTIONS,
 };
-
 pub use Scan::{
-
 	Deps_Of::Fn as Deps_Of,
-
 	Facades_Of::Fn as Facades_Of,
-
 	Scan_Text::Fn as Scan_Text,
 };

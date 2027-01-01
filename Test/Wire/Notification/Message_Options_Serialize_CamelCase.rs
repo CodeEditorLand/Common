@@ -8,23 +8,21 @@
 
 #[test]
 fn Fn() {
-
 	use Common::UserInterface::DTO::Message::DTOMessageRow as Message;
-
 	use TestSupport::{RoundTrip, Wire};
 
 	let Options = Message {
-		Title:Some("Heads up".to_string()),
+		Title: Some("Heads up".to_string()),
 
-		IsModal:Some(true),
+		IsModal: Some(true),
 
-		Detail:Some("Something happened".to_string()),
+		Detail: Some("Something happened".to_string()),
 
-		ItemList:Some(vec!["Retry".to_string(), "Dismiss".to_string()]),
+		ItemList: Some(vec!["Retry".to_string(), "Dismiss".to_string()]),
 
-		UseCustom:Some(true),
+		UseCustom: Some(true),
 
-		NotificationID:Some("notif-42".to_string()),
+		NotificationID: Some("notif-42".to_string()),
 	};
 
 	let JSON = RoundTrip::JSON::Fn(&Options);
@@ -35,13 +33,11 @@ fn Fn() {
 
 	assert_eq!(
 		Wire::Key::Fn(&JSON, "detail"),
-
 		serde_json::json!("Something happened")
 	);
 
 	assert_eq!(
 		Wire::Key::Fn(&JSON, "itemList"),
-
 		serde_json::json!(["Retry", "Dismiss"])
 	);
 
@@ -49,7 +45,6 @@ fn Fn() {
 
 	assert_eq!(
 		Wire::Key::Fn(&JSON, "notificationId"),
-
 		serde_json::json!("notif-42")
 	);
 

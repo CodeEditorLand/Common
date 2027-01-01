@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	assert!(!BitsRecordRow::New(128).IsAdmissible());
 
 	assert!(!BitsRecordRow::New(File | 128).IsAdmissible());
@@ -10,4 +9,4 @@ fn Fn() {
 	assert!(!BitsRecordRow::New(4).IsAdmissible());
 }
 
-use super::super::{File::Const as File, BitsRecordRow};
+use super::super::{BitsRecordRow, File::Const as File};

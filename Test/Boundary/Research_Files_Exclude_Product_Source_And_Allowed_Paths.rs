@@ -2,18 +2,13 @@
 
 #[test]
 fn Fn() {
-
 	let Root = Scratch::Dir::Fn("Common-Boundary-Research", "tree");
 
 	for Relative in [
 		"Configuration/Source/Module/Keys.rs",
-
 		"Configuration/Source/Module/Keys.json",
-
 		"Configuration/Generated/Fact/Keys.rs",
-
 		"Configuration/Keys.rs",
-
 		"Source/Keys.rs",
 	] {
 		let Path = Root.join(Relative);
@@ -42,12 +37,9 @@ fn Fn() {
 
 	assert_eq!(
 		Relative,
-
 		vec![
 			"Configuration/Keys.rs".to_string(),
-
 			"Configuration/Source/Module/Keys.json".to_string(),
-
 			"Source/Keys.rs".to_string(),
 		]
 	);

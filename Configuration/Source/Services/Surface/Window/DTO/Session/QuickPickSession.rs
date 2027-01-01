@@ -2,10 +2,11 @@
 //!
 //! ## Contract
 //!
-//! - `SessionQuickPickSession` is the observable state of a live quick-pick controller session
-//!   (`window.createQuickPick`): `ID`, `Items`, `ActiveItems`, `SelectedItems`,
-//!   `Value`, `Title`, `PlaceHolder`, `CanSelectMany`, `ValidationMessage`,
-//!   `Severity`, plus the optional live-controller `ValueSelection` and `Busy`.
+//! - `SessionQuickPickSession` is the observable state of a live quick-pick
+//!   controller session (`window.createQuickPick`): `ID`, `Items`,
+//!   `ActiveItems`, `SelectedItems`, `Value`, `Title`, `PlaceHolder`,
+//!   `CanSelectMany`, `ValidationMessage`, `Severity`, plus the optional
+//!   live-controller `ValueSelection` and `Busy`.
 //! - `ValueSelection` is the current `[start, end]` character-offset pair (VS
 //!   Code `QuickPick.valueSelection`) and serializes as a two-number JSON array
 //!   under `valueSelection`; `Busy` is the controller's busy flag and
@@ -26,53 +27,50 @@
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct SessionQuickPickSession {
-
 	/// The host-assigned session identifier.
 	#[serde(rename = "id", alias = "iD")]
-	pub ID:u32,
+	pub ID: u32,
 
 	/// The session's items, opaque because each item kind has its own shape.
-	pub Items:Vec<Value>,
+	pub Items: Vec<Value>,
 
 	/// The identifiers of the active items.
-	pub ActiveItems:Vec<String>,
+	pub ActiveItems: Vec<String>,
 
 	/// The identifiers of the selected items.
-	pub SelectedItems:Vec<String>,
+	pub SelectedItems: Vec<String>,
 
 	/// The current filter value.
-	pub Value:String,
+	pub Value: String,
 
 	/// The session's title.
-	pub Title:Option<String>,
+	pub Title: Option<String>,
 
 	/// The session's placeholder.
-	pub PlaceHolder:Option<String>,
+	pub PlaceHolder: Option<String>,
 
 	/// Whether more than one item may be selected.
-	pub CanSelectMany:bool,
+	pub CanSelectMany: bool,
 
 	/// The current validation message, when one is shown.
-	pub ValidationMessage:Option<String>,
+	pub ValidationMessage: Option<String>,
 
 	/// The validation severity (VS Code `QuickPickItemSeverity`).
-	pub Severity:Option<u8>,
+	pub Severity: Option<u8>,
 
 	/// The current selection range `[start, end]` (character offsets inside
 	/// `Value`), or `None` when the session reports no selection.
 	#[serde(skip_serializing_if = "Option::is_none")]
-	pub ValueSelection:Option<(u32, u32)>,
+	pub ValueSelection: Option<(u32, u32)>,
 
 	/// Whether the quick pick is busy (for example while loading items), or
 	/// `None` when the session reports no busy flag.
 	#[serde(skip_serializing_if = "Option::is_none")]
-	pub Busy:Option<bool>,
+	pub Busy: Option<bool>,
 }
 
 use serde::{Deserialize, Serialize};
-
 use serde_json::Value;
-
 use url::Url;
 
 use crate::Utility::URLSerializationHelper;

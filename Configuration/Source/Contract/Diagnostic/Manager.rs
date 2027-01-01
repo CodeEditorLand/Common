@@ -2,11 +2,11 @@
 //!
 //! ## Contract
 //!
-//! - `Trait: Environment::RuntimeEnvironment + Send + Sync` declares `SetDiagnostics(&self,
-//!   Owner: String, EntriesDTOValue: Value) -> Result<(), Common::Enum>`,
-//!   `ClearDiagnostics(&self, Owner: String) -> Result<(), Common::Enum>` and
-//!   `GetAllDiagnostics(&self, ResourceURIFilterOption: Option<Value>) ->
-//!   Result<Value, Common::Enum>`.
+//! - `Trait: Environment::RuntimeEnvironment + Send + Sync` declares
+//!   `SetDiagnostics(&self, Owner: String, EntriesDTOValue: Value) ->
+//!   Result<(), Common::Enum>`, `ClearDiagnostics(&self, Owner: String) ->
+//!   Result<(), Common::Enum>` and `GetAllDiagnostics(&self,
+//!   ResourceURIFilterOption: Option<Value>) -> Result<Value, Common::Enum>`.
 //! - `MUST` key diagnostics by the owner string the reporter chose:
 //!   `SetDiagnostics` and `ClearDiagnostics` take only `Owner` (mechanism:
 //!   signature).
@@ -57,8 +57,8 @@
 /// or linter warnings. They are typically owned by a source (e.g., a
 /// "typescript-linter") and associated with specific resource URIs.
 #[async_trait]
-pub trait DiagnosticManager: Environment::RuntimeEnvironment + Send + Sync {
-
+pub trait DiagnosticManager:
+	Environment::RuntimeEnvironment + Send + Sync {
 	/// Sets or updates diagnostics for multiple resources from a specific
 	/// owner.
 	///
@@ -76,9 +76,9 @@ pub trait DiagnosticManager: Environment::RuntimeEnvironment + Send + Sync {
 	async fn SetDiagnostics(
 		&self,
 
-		Owner:String,
+		Owner: String,
 
-		EntriesDTOValue:Value,
+		EntriesDTOValue: Value,
 	) -> Result<(), Common::ErrorCommon>;
 
 	/// Clears all diagnostics that were previously reported by a specific
@@ -90,7 +90,10 @@ pub trait DiagnosticManager: Environment::RuntimeEnvironment + Send + Sync {
 	/// # Errors
 	///
 	/// Returns `Common::Enum` when the owner's diagnostics cannot be cleared.
-	async fn ClearDiagnostics(&self, Owner:String) -> Result<(), Common::ErrorCommon>;
+	async fn ClearDiagnostics(
+		&self,
+		Owner: String,
+	) -> Result<(), Common::ErrorCommon>;
 
 	/// Retrieves all diagnostics currently in the system, with an option to
 	/// filter by a specific resource URI.
@@ -111,7 +114,7 @@ pub trait DiagnosticManager: Environment::RuntimeEnvironment + Send + Sync {
 	async fn GetAllDiagnostics(
 		&self,
 
-		ResourceURIFilterOption:Option<Value>,
+		ResourceURIFilterOption: Option<Value>,
 	) -> Result<Value, Common::ErrorCommon>;
 
 	/// Runs a structured diagnostic query.
@@ -135,7 +138,7 @@ pub trait DiagnosticManager: Environment::RuntimeEnvironment + Send + Sync {
 	async fn QueryDiagnostics(
 		&self,
 
-		Query:Value,
+		Query: Value,
 	) -> Result<Value, Common::ErrorCommon> {
 		self.GetAllDiagnostics(Some(Query)).await
 	}
@@ -157,7 +160,7 @@ pub trait DiagnosticManager: Environment::RuntimeEnvironment + Send + Sync {
 	async fn GetDiagnosticHistory(
 		&self,
 
-		OptionsOption:Option<Value>,
+		OptionsOption: Option<Value>,
 	) -> Result<Value, Common::ErrorCommon> {
 		let History = match OptionsOption {
 			None | Some(Value::Null) => Value::Bool(true),
@@ -189,7 +192,7 @@ pub trait DiagnosticManager: Environment::RuntimeEnvironment + Send + Sync {
 	async fn ExportDiagnostics(
 		&self,
 
-		FormatOption:Option<Value>,
+		FormatOption: Option<Value>,
 	) -> Result<Value, Common::ErrorCommon> {
 		let Format = match FormatOption {
 			None | Some(Value::Null) => Value::String("json".to_string()),
@@ -222,9 +225,9 @@ pub trait DiagnosticManager: Environment::RuntimeEnvironment + Send + Sync {
 	async fn GetDiagnosticsSuppressed(
 		&self,
 
-		FilterOption:Option<Value>,
+		FilterOption: Option<Value>,
 
-		SuppressValue:Value,
+		SuppressValue: Value,
 	) -> Result<Value, Common::ErrorCommon> {
 		let mut Query = match FilterOption {
 			None | Some(Value::Null) => serde_json::Map::new(),
@@ -252,12 +255,12 @@ pub trait DiagnosticManager: Environment::RuntimeEnvironment + Send + Sync {
 	async fn CreateDiagnosticCollection(
 		&self,
 
-		Name:String,
+		Name: String,
 	) -> Result<u32, Common::ErrorCommon> {
 		let _ = Name;
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Diagnostic::CreateDiagnosticCollection".to_string(),
+			FeatureName: "Diagnostic::CreateDiagnosticCollection".to_string(),
 		})
 	}
 
@@ -268,12 +271,12 @@ pub trait DiagnosticManager: Environment::RuntimeEnvironment + Send + Sync {
 	async fn DisposeDiagnosticCollection(
 		&self,
 
-		Handle:u32,
+		Handle: u32,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = Handle;
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Diagnostic::DisposeDiagnosticCollection".to_string(),
+			FeatureName: "Diagnostic::DisposeDiagnosticCollection".to_string(),
 		})
 	}
 
@@ -281,8 +284,11 @@ pub trait DiagnosticManager: Environment::RuntimeEnvironment + Send + Sync {
 	async fn GetDiagnosticCollection(
 		&self,
 
-		Handle:u32,
-	) -> Result<Option<DTO::DiagnosticCollection::DTODiagnosticCollection>, Common::ErrorCommon> {
+		Handle: u32,
+	) -> Result<
+		Option<DTO::DiagnosticCollection::DTODiagnosticCollection>,
+		Common::ErrorCommon,
+	> {
 		let _ = Handle;
 
 		Ok(None)
@@ -291,7 +297,10 @@ pub trait DiagnosticManager: Environment::RuntimeEnvironment + Send + Sync {
 	/// Returns every diagnostic collection.
 	async fn GetDiagnosticCollections(
 		&self,
-	) -> Result<Vec<DTO::DiagnosticCollection::DTODiagnosticCollection>, Common::ErrorCommon> {
+	) -> Result<
+		Vec<DTO::DiagnosticCollection::DTODiagnosticCollection>,
+		Common::ErrorCommon,
+	> {
 		Ok(Vec::new())
 	}
 
@@ -302,12 +311,12 @@ pub trait DiagnosticManager: Environment::RuntimeEnvironment + Send + Sync {
 	async fn OnDidChangeDiagnostics(
 		&self,
 
-		ListenerHandle:u32,
+		ListenerHandle: u32,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Diagnostic::OnDidChangeDiagnostics".to_string(),
+			FeatureName: "Diagnostic::OnDidChangeDiagnostics".to_string(),
 		})
 	}
 }
@@ -318,11 +327,11 @@ mod Test {
 	/// A provider that records the last `GetAllDiagnostics` filter and echoes
 	/// an envelope keyed by the query mode.
 	struct RecordingProvider {
-		LastFilter:std::sync::Mutex<Option<Value>>,
+		LastFilter: std::sync::Mutex<Option<Value>>,
 	}
 
 	impl RecordingProvider {
-		fn New() -> Self { Self { LastFilter:std::sync::Mutex::new(None) } }
+		fn New() -> Self { Self { LastFilter: std::sync::Mutex::new(None) } }
 
 		fn Last(&self) -> Option<Value> {
 			self.LastFilter.lock().expect("lock").clone()
@@ -336,9 +345,9 @@ mod Test {
 		async fn SetDiagnostics(
 			&self,
 
-			_Owner:String,
+			_Owner: String,
 
-			_EntriesDTOValue:Value,
+			_EntriesDTOValue: Value,
 		) -> Result<(), Common::ErrorCommon> {
 			Ok(())
 		}
@@ -346,7 +355,7 @@ mod Test {
 		async fn ClearDiagnostics(
 			&self,
 
-			_Owner:String,
+			_Owner: String,
 		) -> Result<(), Common::ErrorCommon> {
 			Ok(())
 		}
@@ -354,7 +363,7 @@ mod Test {
 		async fn GetAllDiagnostics(
 			&self,
 
-			ResourceURIFilterOption:Option<Value>,
+			ResourceURIFilterOption: Option<Value>,
 		) -> Result<Value, Common::ErrorCommon> {
 			*self.LastFilter.lock().expect("lock") =
 				ResourceURIFilterOption.clone();
@@ -404,7 +413,6 @@ mod Test {
 
 		assert_eq!(
 			Provider.Last(),
-
 			Some(serde_json::json!({ "history": true }))
 		);
 
@@ -423,7 +431,6 @@ mod Test {
 
 		assert_eq!(
 			Provider.Last(),
-
 			Some(serde_json::json!({ "history": Options }))
 		);
 	}
@@ -438,7 +445,6 @@ mod Test {
 
 		assert_eq!(
 			Provider.Last(),
-
 			Some(serde_json::json!({ "export": "json" }))
 		);
 
@@ -453,7 +459,6 @@ mod Test {
 
 		assert_eq!(
 			Provider.Last(),
-
 			Some(serde_json::json!({ "export": "sarif" }))
 		);
 	}
@@ -473,7 +478,6 @@ mod Test {
 
 		assert_eq!(
 			Provider.Last(),
-
 			Some(serde_json::json!({ "suppress": Rules }))
 		);
 
@@ -482,7 +486,6 @@ mod Test {
 		Provider
 			.GetDiagnosticsSuppressed(
 				Some(serde_json::json!({ "owner": "eslint" })),
-
 				serde_json::json!(true),
 			)
 			.await
@@ -490,7 +493,6 @@ mod Test {
 
 		assert_eq!(
 			Provider.Last(),
-
 			Some(serde_json::json!({ "owner": "eslint", "suppress": true }))
 		);
 
@@ -499,7 +501,6 @@ mod Test {
 		Provider
 			.GetDiagnosticsSuppressed(
 				Some(serde_json::json!("file:///w/a.rs")),
-
 				serde_json::json!(true),
 			)
 			.await
@@ -507,7 +508,6 @@ mod Test {
 
 		assert_eq!(
 			Provider.Last(),
-
 			Some(
 				serde_json::json!({ "uri": "file:///w/a.rs", "suppress": true })
 			)
@@ -515,18 +515,14 @@ mod Test {
 	}
 
 	use async_trait::async_trait;
-
 	use serde_json::Value;
 
 	use super::DiagnosticManager;
-
 	use crate::{Environment, Error::Common};
 }
 
 use async_trait::async_trait;
-
 use serde_json::Value;
 
 use super::DTO;
-
 use crate::{Environment, Error::Common};

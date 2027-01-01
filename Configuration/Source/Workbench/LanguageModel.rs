@@ -2,11 +2,12 @@
 //!
 //! ## Contract
 //!
-//! - Declares only the language-model DTO module (`Workbench/LanguageModel/DTO`).
-//!   The `lm` capability surface is not a parallel Rust trait: every typed
-//!   boundary member is a `Common::Surface::Descriptor::Struct` row derived
-//!   from upstream VS Code facts (`VSCodeDTSSurface` for `vscode.lm` and
-//!   `MainThreadProtocol` for the stock `MainThreadLanguageModels`/
+//! - Declares only the language-model DTO module
+//!   (`Workbench/LanguageModel/DTO`). The `lm` capability surface is not a
+//!   parallel Rust trait: every typed boundary member is a
+//!   `Common::Surface::Descriptor::Struct` row derived from upstream VS Code
+//!   facts (`VSCodeDTSSurface` for `vscode.lm` and `MainThreadProtocol` for the
+//!   stock `MainThreadLanguageModels`/
 //!   `MainThreadLanguageModelTools`/`MainThreadEmbeddings` raw-relay rows).
 //! - `MUST` keep the DTOs as serializable wire shapes shared by Mountain and
 //!   the sidecars.
@@ -16,12 +17,12 @@
 //!   `ExtHostChatProvider$*` (`ExtHostLanguageModelsShape`),
 //!   `ExtHostLanguageModelTools$*`, `ExtHostEmbeddings$*` and
 //!   `ExtHostAiEmbeddingVector$*`; model providers are contributed by installed
-//!   extensions and may call any configured model endpoint. Mountain keeps
-//!   only the shared typed helper state in
+//!   extensions and may call any configured model endpoint. Mountain keeps only
+//!   the shared typed helper state in
 //!   `ApplicationState.Feature.MainThread.LanguageModels` (provider, model,
-//!   tool, embedding and settings-search registries) and its remaining
-//!   senders (authentication-access list, model-set refresh and AI settings
-//!   search); it serves no model backend and no `lm` wire method of its own.
+//!   tool, embedding and settings-search registries) and its remaining senders
+//!   (authentication-access list, model-set refresh and AI settings search); it
+//!   serves no model backend and no `lm` wire method of its own.
 //! - `MUST` keep the out-of-box model-endpoint contract typed:
 //!   `Chat/ModelEndpoint` (`Endpoint`, `Message`, `Request`, `Response`) owns
 //!   the OpenAI-compatible endpoint, request and response shapes and the `land`

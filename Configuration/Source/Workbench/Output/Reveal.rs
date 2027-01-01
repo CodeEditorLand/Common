@@ -2,9 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(ChannelIdentifier, PreserveFocus) -> Action::EffectActionRow<...>`: create an
-//!   effect that opens and focuses the view of the channel named by
-//!   `ChannelIdentifier` through `Manager::OutputManagerTrait`, resolving to `()`.
+//! - `Fn(ChannelIdentifier, PreserveFocus) -> Action::EffectActionRow<...>`:
+//!   create an effect that opens and focuses the view of the channel named by
+//!   `ChannelIdentifier` through `Manager::OutputManagerTrait`, resolving to
+//!   `()`.
 //! - `MUST` forward `PreserveFocus` unchanged: `true` keeps the focus where it
 //!   is (mechanism: the `bool` is passed through to `Manager::Reveal`).
 //!
@@ -24,22 +25,26 @@
 /// # Returns
 /// An `Action::EffectActionRow` that resolves to `()` on success.
 pub fn Fn(
-	ChannelIdentifier:String,
+	ChannelIdentifier: String,
 
-	PreserveFocus:bool,
-) -> Action::EffectActionRow<Arc<dyn Manager::OutputManagerTrait>, Common::ErrorCommon, ()> {
+	PreserveFocus: bool,
+) -> Action::EffectActionRow<
+	Arc<dyn Manager::OutputManagerTrait>,
+	Common::ErrorCommon,
+	(),
+> {
+	Action::EffectActionRow::New(Arc::new(
+		move |Capability: Arc<dyn Manager::OutputManagerTrait>| {
+			let IdentifierClone = ChannelIdentifier.clone();
 
-	Action::EffectActionRow::New(Arc::new(move |Capability:Arc<dyn Manager::OutputManagerTrait>| {
-		let IdentifierClone = ChannelIdentifier.clone();
-
-		Box::pin(async move {
-			Capability.Reveal(IdentifierClone, PreserveFocus).await
-		})
-	}))
+			Box::pin(async move {
+				Capability.Reveal(IdentifierClone, PreserveFocus).await
+			})
+		},
+	))
 }
 
 use std::sync::Arc;
 
 use super::Manager;
-
 use crate::{Effect::Action, Error::Common};

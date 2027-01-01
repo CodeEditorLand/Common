@@ -18,14 +18,14 @@
 /// The authored product manifest.
 pub mod ProductManifest {
 	/// The authored product manifest.
-	pub const Const:&str =
+	pub const Const: &str =
 		super::super::Resolve::Relative(super::super::Entry::ProductManifest);
 }
 
 /// The tracked Tauri configuration manifest.
 pub mod TauriConfiguration {
 	/// The tracked Tauri configuration manifest.
-	pub const Const:&str = super::super::Resolve::Relative(
+	pub const Const: &str = super::super::Resolve::Relative(
 		super::super::Entry::TauriConfiguration,
 	);
 }
@@ -33,13 +33,13 @@ pub mod TauriConfiguration {
 /// The workspace Cargo manifest.
 pub mod CargoManifest {
 	/// The workspace Cargo manifest.
-	pub const Const:&str =
+	pub const Const: &str =
 		super::super::Resolve::Relative(super::super::Entry::CargoManifest);
 }
 
 /// The workspace Node package manifest.
 pub mod PackageManifest {
 	/// The workspace Node package manifest.
-	pub const Const:&str =
+	pub const Const: &str =
 		super::super::Resolve::Relative(super::super::Entry::PackageManifest);
 }

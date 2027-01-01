@@ -4,27 +4,25 @@
 #[derive(Serialize, Deserialize, Debug, Clone, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct CellNotebookCellData {
-
 	/// The cell's kind.
-	pub Kind:super::NotebookCellKind::CellNotebookCellKind,
+	pub Kind: super::NotebookCellKind::CellNotebookCellKind,
 
 	/// The cell's source text.
-	pub Value:String,
+	pub Value: String,
 
 	/// The cell's language identifier.
 	#[serde(rename = "languageId", alias = "languageID")]
-	pub LanguageID:String,
+	pub LanguageID: String,
 
 	/// The cell's optional metadata.
-	pub Metadata:Option<Value>,
+	pub Metadata: Option<Value>,
 
 	/// The cell's optional outputs.
-	pub Outputs:Option<Vec<super::NotebookCellOutput::CellNotebookCellOutput>>,
+	pub Outputs: Option<Vec<super::NotebookCellOutput::CellNotebookCellOutput>>,
 
 	/// The cell's optional execution summary.
-	pub ExecutionSummary:Option<Value>,
+	pub ExecutionSummary: Option<Value>,
 }
 
 use serde::{Deserialize, Serialize};
-
 use serde_json::Value;

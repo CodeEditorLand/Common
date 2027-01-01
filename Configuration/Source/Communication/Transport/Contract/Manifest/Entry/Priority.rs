@@ -2,12 +2,13 @@
 //!
 //! ## Contract
 //!
-//! - `Name::Fn(&Priority::ChannelPriorityEnum) -> &'static str`: the scheduling lane name.
-//! - `FromName::Fn(&str) -> Option<Priority::ChannelPriorityEnum>`: parse a declared lane
-//!   name.
+//! - `Name::Fn(&Priority::ChannelPriorityEnum) -> &'static str`: the scheduling
+//!   lane name.
+//! - `FromName::Fn(&str) -> Option<Priority::ChannelPriorityEnum>`: parse a
+//!   declared lane name.
 //! - `Serde::serialize` / `Serde::deserialize`: the serde adapter for
-//!   `IPC::Channel::Priority::ChannelPriorityEnum`, which carries no serde derive of its own
-//!   and stays owned by `IPC::Channel`.
+//!   `IPC::Channel::Priority::ChannelPriorityEnum`, which carries no serde
+//!   derive of its own and stays owned by `IPC::Channel`.
 
 /// The scheduling lane name of a `Priority::ChannelPriorityEnum` value.
 pub mod Name;

@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `StrategyCapabilities` records `MaximumMessageSize`, the request-response, server/
-//!   client/bidirectional streaming and notification support flags,
+//! - `StrategyCapabilities` records `MaximumMessageSize`, the request-response,
+//!   server/ client/bidirectional streaming and notification support flags,
 //!   `MaximumConcurrent`, `RequiresNetwork`, `SupportsEncryption` and
 //!   `SupportsCompression`.
 //! - `Default` yields a 1 MB message limit, 100 concurrent requests,
@@ -20,36 +20,35 @@
 /// Transport capabilities and limits.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct StrategyCapabilities {
-
 	/// Maximum size of a single message in bytes.
-	pub MaximumMessageSize:usize,
+	pub MaximumMessageSize: usize,
 
 	/// Whether the transport supports request-response pattern.
-	pub SupportsRequestResponse:bool,
+	pub SupportsRequestResponse: bool,
 
 	/// Whether the transport supports server-side streaming.
-	pub SupportsServerStreaming:bool,
+	pub SupportsServerStreaming: bool,
 
 	/// Whether the transport supports client-side streaming.
-	pub SupportsClientStreaming:bool,
+	pub SupportsClientStreaming: bool,
 
 	/// Whether the transport supports bidirectional streaming.
-	pub SupportsBidirectionalStreaming:bool,
+	pub SupportsBidirectionalStreaming: bool,
 
 	/// Whether the transport supports broadcast/notifications.
-	pub SupportsNotifications:bool,
+	pub SupportsNotifications: bool,
 
 	/// Estimated maximum concurrent requests/connections.
-	pub MaximumConcurrent:usize,
+	pub MaximumConcurrent: usize,
 
 	/// Whether the transport requires network connectivity.
-	pub RequiresNetwork:bool,
+	pub RequiresNetwork: bool,
 
 	/// Whether the transport supports encryption/TLS.
-	pub SupportsEncryption:bool,
+	pub SupportsEncryption: bool,
 
 	/// Whether the transport supports compression.
-	pub SupportsCompression:bool,
+	pub SupportsCompression: bool,
 }
 
 mod ImplDefault;

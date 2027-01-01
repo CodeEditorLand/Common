@@ -23,30 +23,29 @@
 /// One shell variant row reflected from Sky's `ShellTable`.
 #[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct Row {
-
 	/// The shell variant name (e.g. `Browser`, `Mountain`, `Bundled/Browser`).
-	pub Variant:String,
+	pub Variant: String,
 
 	/// The route URL the shell page is served at (e.g. `/Browser`).
-	pub Page:String,
+	pub Page: String,
 
 	/// The representative Wind route id (e.g. `R1`, `R3`, `R33`).
-	pub RouteID:String,
+	pub RouteID: String,
 
 	/// Every Wind route id the shell serves, in declaration order.
-	pub Routes:Vec<String>,
+	pub Routes: Vec<String>,
 
 	/// Whether the page is a bundled route (emitted only with `Boot=true`).
-	pub Boot:bool,
+	pub Boot: bool,
 
 	/// The bundled pack name (`browser`, `electron`, `sessions`,
 	/// `workbench`), or empty for a non-bundled row.
-	pub PackName:String,
+	pub PackName: String,
 
 	/// The embedder identifier (`desktop` for Electron/Tauri shells,
 	/// `browser` otherwise).
-	pub Desktop:String,
+	pub Desktop: String,
 
 	/// The upstream origin: `<file>:<line>`.
-	pub Origin:String,
+	pub Origin: String,
 }

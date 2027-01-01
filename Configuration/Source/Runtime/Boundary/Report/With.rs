@@ -7,17 +7,18 @@
 ///
 /// Returns an error when `Cargo.toml` or `README.md` is unreadable or a source
 /// file cannot be read or scanned.
-pub fn Fn(Root:&Path, Silent_Scan:bool) -> Result<Summary::ReportSummaryRow, String> {
-
+pub fn Fn(
+	Root: &Path,
+	Silent_Scan: bool,
+) -> Result<Summary::ReportSummaryRow, String> {
 	let Configuration = Root.join("Configuration");
 
 	let mut Summary = Summary::ReportSummaryRow::default();
 
-	let mut Files:Vec<PathBuf> = Vec::new();
+	let mut Files: Vec<PathBuf> = Vec::new();
 
 	super::super::Files::Rust_Files::Fn(
 		&Configuration.join("Source"),
-
 		&mut Files,
 	);
 
@@ -29,18 +30,16 @@ pub fn Fn(Root:&Path, Silent_Scan:bool) -> Result<Summary::ReportSummaryRow, Str
 
 	Files.sort();
 
-	let Own_Directories:Vec<PathBuf> = [
+	let Own_Directories: Vec<PathBuf> = [
 		Configuration.join("Source").join("Boundary"),
-
 		Configuration.join("Source").join("Runtime").join("Boundary"),
 	]
 	.iter()
 	.filter_map(|Directory| std::fs::canonicalize(Directory).ok())
 	.collect();
 
-	let Own_Files:Vec<PathBuf> = [
+	let Own_Files: Vec<PathBuf> = [
 		Configuration.join("Source").join("Boundary.rs"),
-
 		Configuration.join("Source").join("Runtime").join("Boundary.rs"),
 	]
 	.iter()
@@ -50,7 +49,6 @@ pub fn Fn(Root:&Path, Silent_Scan:bool) -> Result<Summary::ReportSummaryRow, Str
 	for Path in Files.iter() {
 		if std::fs::canonicalize(Path).ok().is_some_and(|Item| {
 			Own_Files.contains(&Item)
-
 				|| Own_Directories
 					.iter()
 					.any(|Directory| Item.starts_with(Directory))
@@ -81,7 +79,6 @@ pub fn Fn(Root:&Path, Silent_Scan:bool) -> Result<Summary::ReportSummaryRow, Str
 			.ok()
 			.and_then(|Rest| Rest.to_str())
 			.is_some_and(|Rest| Rest.starts_with("Source"))
-
 		{
 			for (Line, Text) in super::super::Scan::Facades_Of::Fn(&Text) {
 				if let Some(Root) = super::super::Rule::FacadeRoot::Fn(&Text) {
@@ -106,7 +103,7 @@ pub fn Fn(Root:&Path, Silent_Scan:bool) -> Result<Summary::ReportSummaryRow, Str
 		}
 	}
 
-	let mut Research:Vec<String> = Vec::new();
+	let mut Research: Vec<String> = Vec::new();
 
 	super::super::Files::Research_Files::Fn(Root, &mut Research);
 

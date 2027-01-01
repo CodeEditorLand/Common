@@ -3,12 +3,11 @@
 /// Whether a row can be cancelled, and the method that cancels it.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct PolicyCancellationRow {
-
 	/// Whether cancellation is supported.
-	pub Supported:bool,
+	pub Supported: bool,
 
 	/// The cancel method/wire, empty when unsupported.
-	pub Method:String,
+	pub Method: String,
 }
 
 /// No cancellation.

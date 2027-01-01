@@ -36,8 +36,8 @@
 /// Implemented by `MountainEnvironment` and typically uses gRPC as the
 /// underlying transport mechanism to send and receive messages.
 #[async_trait]
-pub trait IPCProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
-
+pub trait IPCProviderTrait:
+	Environment::RuntimeEnvironment + Send + Sync {
 	/// Sends a notification (a fire-and-forget message) to a specified
 	/// sidecar. Does not wait for a response.
 	///
@@ -47,11 +47,11 @@ pub trait IPCProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn SendNotificationToSideCar(
 		&self,
 
-		SideCarIdentifier:String,
+		SideCarIdentifier: String,
 
-		Method:String,
+		Method: String,
 
-		Parameters:Value,
+		Parameters: Value,
 	) -> Result<(), Common::ErrorCommon>;
 
 	/// Sends a request to a specified sidecar and awaits a response.
@@ -63,13 +63,13 @@ pub trait IPCProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn SendRequestToSideCar(
 		&self,
 
-		SideCarIdentifier:String,
+		SideCarIdentifier: String,
 
-		Method:String,
+		Method: String,
 
-		Parameters:Value,
+		Parameters: Value,
 
-		TimeoutMilliseconds:u64,
+		TimeoutMilliseconds: u64,
 	) -> Result<Value, Common::ErrorCommon>;
 
 	/// Sends a request that can be cancelled through `CancelSignal`.
@@ -79,25 +79,22 @@ pub trait IPCProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn SendRequestToSideCarCancellable(
 		&self,
 
-		SideCarIdentifier:String,
+		SideCarIdentifier: String,
 
-		Method:String,
+		Method: String,
 
-		Parameters:Value,
+		Parameters: Value,
 
-		TimeoutMilliseconds:u64,
+		TimeoutMilliseconds: u64,
 
-		CancelSignal:watch::Receiver<bool>,
+		CancelSignal: watch::Receiver<bool>,
 	) -> Result<Value, Common::ErrorCommon> {
 		let _ = CancelSignal;
 
 		self.SendRequestToSideCar(
 			SideCarIdentifier,
-
 			Method,
-
 			Parameters,
-
 			TimeoutMilliseconds,
 		)
 		.await
@@ -110,16 +107,14 @@ pub trait IPCProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn SendNotificationBatchToSideCar(
 		&self,
 
-		SideCarIdentifier:String,
+		SideCarIdentifier: String,
 
-		Notifications:Vec<(String, Value)>,
+		Notifications: Vec<(String, Value)>,
 	) -> Result<(), Common::ErrorCommon> {
 		for (Method, Parameters) in Notifications {
 			self.SendNotificationToSideCar(
 				SideCarIdentifier.clone(),
-
 				Method,
-
 				Parameters,
 			)
 			.await?;
@@ -135,25 +130,22 @@ pub trait IPCProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn SendRequestToSideCarWithPriority(
 		&self,
 
-		SideCarIdentifier:String,
+		SideCarIdentifier: String,
 
-		Method:String,
+		Method: String,
 
-		Parameters:Value,
+		Parameters: Value,
 
-		TimeoutMilliseconds:u64,
+		TimeoutMilliseconds: u64,
 
-		Priority:u8,
+		Priority: u8,
 	) -> Result<Value, Common::ErrorCommon> {
 		let _ = Priority;
 
 		self.SendRequestToSideCar(
 			SideCarIdentifier,
-
 			Method,
-
 			Parameters,
-
 			TimeoutMilliseconds,
 		)
 		.await
@@ -167,25 +159,22 @@ pub trait IPCProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
 	async fn SendRequestToSideCarDeduplicated(
 		&self,
 
-		SideCarIdentifier:String,
+		SideCarIdentifier: String,
 
-		Method:String,
+		Method: String,
 
-		Parameters:Value,
+		Parameters: Value,
 
-		TimeoutMilliseconds:u64,
+		TimeoutMilliseconds: u64,
 
-		DeduplicationKey:String,
+		DeduplicationKey: String,
 	) -> Result<Value, Common::ErrorCommon> {
 		let _ = DeduplicationKey;
 
 		self.SendRequestToSideCar(
 			SideCarIdentifier,
-
 			Method,
-
 			Parameters,
-
 			TimeoutMilliseconds,
 		)
 		.await
@@ -193,9 +182,7 @@ pub trait IPCProviderTrait: Environment::RuntimeEnvironment + Send + Sync {
 }
 
 use async_trait::async_trait;
-
 use serde_json::Value;
-
 use tokio::sync::watch;
 
 use crate::{Environment, Error::Common};

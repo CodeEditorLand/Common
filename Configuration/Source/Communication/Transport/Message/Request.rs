@@ -29,32 +29,31 @@
 /// A unified request message that can be sent over any transport.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct MessageRequestRow {
-
 	/// Unique correlation ID for request/response matching.
 	#[serde(
 		rename = "correlationID",
 		alias = "CorrelationIdentifier",
 		skip_serializing_if = "Option::is_none"
 	)]
-	pub CorrelationID:Option<Correlation::TimeCorrelationType>,
+	pub CorrelationID: Option<Correlation::TimeCorrelationType>,
 
 	/// The method to invoke, using dot notation (e.g., "fileSystem.readFile").
-	pub Method:String,
+	pub Method: String,
 
 	/// Binary payload containing serialized parameters for the method.
-	pub Payload:Vec<u8>,
+	pub Payload: Vec<u8>,
 
 	/// Optional metadata for the request.
 	#[serde(skip_serializing_if = "BBTreeMap::is_empty")]
-	pub Metadata:BBTreeMap<String, String>,
+	pub Metadata: BBTreeMap<String, String>,
 
 	/// The timestamp when the request was created (microseconds since Unix
 	/// epoch).
-	pub CreatedAt:Timestamp::TimeTimestamp,
+	pub CreatedAt: Timestamp::TimeTimestamp,
 
 	/// Optional hint for preferred transport type.
 	#[serde(skip_serializing_if = "Option::is_none")]
-	pub TransportHint:Option<Type::TransportMessageEnum>,
+	pub TransportHint: Option<Type::TransportMessageEnum>,
 }
 
 /// Request construction.

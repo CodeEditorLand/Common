@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(ChannelIdentifier) -> Action::EffectActionRow<...>`: create an effect that
-//!   closes the view of the channel named by `ChannelIdentifier` through
+//! - `Fn(ChannelIdentifier) -> Action::EffectActionRow<...>`: create an effect
+//!   that closes the view of the channel named by `ChannelIdentifier` through
 //!   `Manager::OutputManagerTrait`, resolving to `()`.
 //! - `MUST NOT` dispose of the channel: only `Manager::Close` runs, so the
 //!   buffer survives and can be revealed again.
@@ -25,18 +25,22 @@
 /// # Returns
 /// An `Action::EffectActionRow` that resolves to `()` on success.
 pub fn Fn(
-	ChannelIdentifier:String,
-) -> Action::EffectActionRow<Arc<dyn Manager::OutputManagerTrait>, Common::ErrorCommon, ()> {
+	ChannelIdentifier: String,
+) -> Action::EffectActionRow<
+	Arc<dyn Manager::OutputManagerTrait>,
+	Common::ErrorCommon,
+	(),
+> {
+	Action::EffectActionRow::New(Arc::new(
+		move |Capability: Arc<dyn Manager::OutputManagerTrait>| {
+			let IdentifierClone = ChannelIdentifier.clone();
 
-	Action::EffectActionRow::New(Arc::new(move |Capability:Arc<dyn Manager::OutputManagerTrait>| {
-		let IdentifierClone = ChannelIdentifier.clone();
-
-		Box::pin(async move { Capability.Close(IdentifierClone).await })
-	}))
+			Box::pin(async move { Capability.Close(IdentifierClone).await })
+		},
+	))
 }
 
 use std::sync::Arc;
 
 use super::Manager;
-
 use crate::{Effect::Action, Error::Common};

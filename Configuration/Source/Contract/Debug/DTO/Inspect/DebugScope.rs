@@ -4,17 +4,15 @@
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct InspectDebugScope {
-
 	/// The scope's display name.
-	pub Name:String,
+	pub Name: String,
 
 	/// The scope's variables reference.
-	pub VariablesReference:u32,
+	pub VariablesReference: u32,
 
 	/// Whether the scope is expensive to evaluate.
-	pub Expensive:bool,
+	pub Expensive: bool,
 }
 
 use serde::{Deserialize, Serialize};
-
 use serde_json::Value;

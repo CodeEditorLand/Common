@@ -1,33 +1,31 @@
 //! # Transport::Response::Failure: Struct method
 
 impl MessageResponseRow {
-
 	/// Creates a new error response with the given correlation ID and error.
 	pub fn Failure(
-		CorrelationID:Correlation::TimeCorrelationType,
+		CorrelationID: Correlation::TimeCorrelationType,
 
-		Error:Error::ResponseErrorRow,
+		Error: Error::ResponseErrorRow,
 
-		Payload:Option<Vec<u8>>,
+		Payload: Option<Vec<u8>>,
 	) -> Self {
 		Self {
 			CorrelationID,
 
-			Error:Some(Error),
+			Error: Some(Error),
 
-			GeneratedAt:Timestamp::System::TimestampSystem::Now(),
+			GeneratedAt: Timestamp::System::TimestampSystem::Now(),
 
-			Metadata:BBTreeMap::new(),
+			Metadata: BBTreeMap::new(),
 
-			Payload:C!(Payload |> Default),
+			Payload: C!(Payload |> Default),
 
-			Success:false,
+			Success: false,
 		}
 	}
 }
 
 use bbtree::unsync::BBTreeMap;
-
 use serde::{Deserialize, Serialize};
 
 use crate::Transport::{
@@ -36,5 +34,4 @@ use crate::Transport::{
 	Timestamp,
 	Timestamp::Generator::TimestampGeneratorTrait as _,
 };
-
 use super::super::{Error, MessageResponseRow};

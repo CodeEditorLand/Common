@@ -3,11 +3,9 @@
 /// Empty, padded or whitespace-bearing ids are refused.
 #[test]
 fn Fn() {
-
 	let mut Row = BaseEntry();
 
 	Row.Body.ID = String::new();
-
 
 	Row.NoticeID = Row.Body.ID.clone();
 
@@ -15,13 +13,11 @@ fn Fn() {
 
 	Row.Body.ID = " ipc:configuration:get".to_string();
 
-
 	Row.NoticeID = Row.Body.ID.clone();
 
 	assert!(Row.Validate().is_err());
 
 	Row.Body.ID = "ipc:configuration:get ".to_string();
-
 
 	Row.NoticeID = Row.Body.ID.clone();
 
@@ -29,13 +25,11 @@ fn Fn() {
 
 	Row.Body.ID = "ipc:configuration get".to_string();
 
-
 	Row.NoticeID = Row.Body.ID.clone();
 
 	assert!(Row.Validate().is_err());
 
 	Row.Body.ID = "ipc:configuration\tget".to_string();
-
 
 	Row.NoticeID = Row.Body.ID.clone();
 

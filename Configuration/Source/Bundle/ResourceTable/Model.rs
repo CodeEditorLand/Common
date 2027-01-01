@@ -18,12 +18,11 @@
 //!   constants that `include_bytes!`/`include_str!` a materialized tree.
 
 /// The resource-table schema identifier.
-pub const SCHEMA:&str = "land.rest.resource-table.v1";
+pub const SCHEMA: &str = "land.rest.resource-table.v1";
 
 /// The resource family one row materializes.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Variant {
-
 	/// A generic copied resource.
 	#[serde(rename = "copy")]
 	Copy,
@@ -94,7 +93,6 @@ pub enum Variant {
 }
 
 impl Variant {
-
 	/// The stable string spelling used by the digest and generated output.
 	pub fn As_Str(&self) -> &'static str {
 		match self {
@@ -135,7 +133,7 @@ impl Variant {
 	}
 
 	/// Parse one stable variant spelling.
-	pub fn Parse(Value:&str) -> Option<Self> {
+	pub fn Parse(Value: &str) -> Option<Self> {
 		match Value {
 			"copy" => Some(Self::Copy),
 
@@ -179,7 +177,6 @@ impl Variant {
 /// How a resource row reaches its consumer.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Mode {
-
 	/// A file copied beside the executable under the host resource root.
 	#[serde(rename = "disk")]
 	Disk,
@@ -202,7 +199,6 @@ pub enum Mode {
 }
 
 impl Mode {
-
 	/// The stable string spelling used by the digest and generated output.
 	pub fn As_Str(&self) -> &'static str {
 		match self {
@@ -219,7 +215,7 @@ impl Mode {
 	}
 
 	/// Parse one stable mode spelling.
-	pub fn Parse(Value:&str) -> Option<Self> {
+	pub fn Parse(Value: &str) -> Option<Self> {
 		match Value {
 			"disk" => Some(Self::Disk),
 
@@ -240,37 +236,36 @@ impl Mode {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Row {
-
 	/// The host adapter the row belongs to (`Tauri`, `Tauri-Embed`,
 	/// `Tauri-Server`, `Node`, `Sky`, `Frontend` or `Bundle`).
-	pub Host:String,
+	pub Host: String,
 
 	/// The source address: repo-relative for a host row, tree-relative for a
 	/// graph row.
-	pub Source:String,
+	pub Source: String,
 
 	/// The resource family.
-	pub Variant:Variant,
+	pub Variant: Variant,
 
 	/// The destination relative to the host resource root or materialized
 	/// tree root, with `/` separators.
-	pub Destination:String,
+	pub Destination: String,
 
 	/// How the row reaches its consumer.
-	pub Mode:Mode,
+	pub Mode: Mode,
 
 	/// The generic asset kind (`document`, `script`, `style`, `font`, ...).
-	pub Kind:String,
+	pub Kind: String,
 
 	/// The bare media type for the destination path.
 	#[serde(rename = "mime")]
-	pub MIME:String,
+	pub MIME: String,
 
 	/// The route the embedded handler serves the destination through.
-	pub Route:String,
+	pub Route: String,
 
 	/// The file's byte length (0 for an unexpanded host root).
-	pub Bytes:u64,
+	pub Bytes: u64,
 
 	/// The lowercase SHA-256 hex digest of the file's bytes when known.
 	#[serde(
@@ -278,7 +273,7 @@ pub struct Row {
 		rename = "sha256",
 		skip_serializing_if = "Option::is_none"
 	)]
-	pub SHA256:Option<String>,
+	pub SHA256: Option<String>,
 }
 
 /// One typed resource table.
@@ -286,19 +281,19 @@ pub struct Row {
 #[serde(rename_all = "camelCase")]
 pub struct Table {
 	/// The table schema identifier (`land.rest.resource-table.v1`).
-	pub Schema:String,
+	pub Schema: String,
 
 	/// Lowercase SHA-256 over the canonical metadata lines of `Rows`.
-	pub Digest:String,
+	pub Digest: String,
 
 	/// Every resource row, sorted by `(Host, Destination)`.
-	pub Rows:Vec<Row>,
+	pub Rows: Vec<Row>,
 
 	/// The number of rows in the table.
-	pub Count:usize,
+	pub Count: usize,
 
 	/// The sum of `Bytes` over every row.
-	pub TotalBytes:u64,
+	pub TotalBytes: u64,
 }
 
 use serde::{Deserialize, Serialize};

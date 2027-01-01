@@ -2,9 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(DocumentURI, PositionDTO, ContextDTO) -> Action::EffectActionRow<...>`: create
-//!   an effect that requests reference locations at `PositionDTO` with
-//!   `ContextDTO` from `Registry::ContractRegistryTrait`, resolving to
+//! - `Fn(DocumentURI, PositionDTO, ContextDTO) ->
+//!   Action::EffectActionRow<...>`: create an effect that requests reference
+//!   locations at `PositionDTO` with `ContextDTO` from
+//!   `Registry::ContractRegistryTrait`, resolving to
 //!   `Option<Vec<Location::DTOLocation>>`.
 //! - `MUST NOT` inspect the document locally; the effect forwards every
 //!   argument to `Registry::ProvideReferences`.
@@ -16,43 +17,38 @@
 
 /// Creates an effect that, when executed, will request reference locations.
 pub fn Fn(
-	DocumentURI:Url,
+	DocumentURI: Url,
 
-	PositionDTO:Position::DTOPosition,
+	PositionDTO: Position::DTOPosition,
 
-	ContextDTO:Value,
+	ContextDTO: Value,
 ) -> Action::EffectActionRow<
 	Arc<dyn Registry::ContractRegistryTrait>,
-
 	Common::ErrorCommon,
-
 	Option<Vec<Location::DTOLocation>>,
-
 > {
+	Action::EffectActionRow::New(Arc::new(
+		move |Registry: Arc<dyn Registry::ContractRegistryTrait>| {
+			let DocumentURIClone = DocumentURI.clone();
 
-	Action::EffectActionRow::New(Arc::new(move |Registry:Arc<dyn Registry::ContractRegistryTrait>| {
-		let DocumentURIClone = DocumentURI.clone();
+			let ContextDTOClone = ContextDTO.clone();
 
-		let ContextDTOClone = ContextDTO.clone();
-
-		Box::pin(async move {
-			Registry
-				.ProvideReferences(
-					DocumentURIClone,
-
-					PositionDTO,
-
-					ContextDTOClone,
-				)
-				.await
-		})
-	}))
+			Box::pin(async move {
+				Registry
+					.ProvideReferences(
+						DocumentURIClone,
+						PositionDTO,
+						ContextDTOClone,
+					)
+					.await
+			})
+		},
+	))
 }
 
 use std::sync::Arc;
 
 use serde_json::Value;
-
 use url::Url;
 
 use crate::{

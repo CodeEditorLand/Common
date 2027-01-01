@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Trait: Environment::RuntimeEnvironment + Send + Sync` declares the `env` namespace
-//!   surface: machine/session identity, app metadata, clipboard, shell,
-//!   telemetry state, remote name, UI kind, log level and external URI
+//! - `Trait: Environment::RuntimeEnvironment + Send + Sync` declares the `env`
+//!   namespace surface: machine/session identity, app metadata, clipboard,
+//!   shell, telemetry state, remote name, UI kind, log level and external URI
 //!   operations.
 //! - `OnDidChangeShell`, `OnDidChangeTelemetryEnabled`, `OnDidChangeLogLevel`
 //!   and `OnDidChangeRemoteName` are provided subscriptions defaulting to
@@ -32,8 +32,8 @@ pub mod DTO;
 
 /// The `env` namespace contract for an environment component.
 #[async_trait]
-pub trait EnvironmentValues: Environment::RuntimeEnvironment + Send + Sync {
-
+pub trait EnvironmentValues:
+	Environment::RuntimeEnvironment + Send + Sync {
 	/// Returns the host's stable machine identifier.
 	async fn GetMachineID(&self) -> Result<String, Common::ErrorCommon>;
 
@@ -65,36 +65,43 @@ pub trait EnvironmentValues: Environment::RuntimeEnvironment + Send + Sync {
 	async fn IsTelemetryEnabled(&self) -> Result<bool, Common::ErrorCommon>;
 
 	/// Returns the remote name, or `None` when not remote.
-	async fn GetRemoteName(&self) -> Result<Option<String>, Common::ErrorCommon>;
+	async fn GetRemoteName(
+		&self,
+	) -> Result<Option<String>, Common::ErrorCommon>;
 
 	/// Returns the UI kind.
-	async fn GetUIKind(&self) -> Result<DTO::UIKind::DTOUIKind, Common::ErrorCommon>;
+	async fn GetUIKind(
+		&self,
+	) -> Result<DTO::UIKind::DTOUIKind, Common::ErrorCommon>;
 
 	/// Returns the current log level.
-	async fn GetLogLevel(&self) -> Result<DTO::LogLevel::DTOLogLevel, Common::ErrorCommon>;
+	async fn GetLogLevel(
+		&self,
+	) -> Result<DTO::LogLevel::DTOLogLevel, Common::ErrorCommon>;
 
 	/// Opens `URI` externally, optionally with `Options`.
 	async fn OpenExternal(
 		&self,
 
-		URI:Url,
+		URI: Url,
 
-		Options:Option<Value>,
+		Options: Option<Value>,
 	) -> Result<bool, Common::ErrorCommon>;
 
 	/// Resolves `URI` to an externally reachable URI.
-	async fn AsExternalURI(&self, URI:Url) -> Result<Url, Common::ErrorCommon>;
+	async fn AsExternalURI(&self, URI: Url)
+	-> Result<Url, Common::ErrorCommon>;
 
 	/// Subscribes to `env.onDidChangeShell` for `ListenerHandle`.
 	async fn OnDidChangeShell(
 		&self,
 
-		ListenerHandle:u32,
+		ListenerHandle: u32,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Environment::OnDidChangeShell".to_string(),
+			FeatureName: "Environment::OnDidChangeShell".to_string(),
 		})
 	}
 
@@ -102,12 +109,12 @@ pub trait EnvironmentValues: Environment::RuntimeEnvironment + Send + Sync {
 	async fn OnDidChangeTelemetryEnabled(
 		&self,
 
-		ListenerHandle:u32,
+		ListenerHandle: u32,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Environment::OnDidChangeTelemetryEnabled".to_string(),
+			FeatureName: "Environment::OnDidChangeTelemetryEnabled".to_string(),
 		})
 	}
 
@@ -115,12 +122,12 @@ pub trait EnvironmentValues: Environment::RuntimeEnvironment + Send + Sync {
 	async fn OnDidChangeLogLevel(
 		&self,
 
-		ListenerHandle:u32,
+		ListenerHandle: u32,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Environment::OnDidChangeLogLevel".to_string(),
+			FeatureName: "Environment::OnDidChangeLogLevel".to_string(),
 		})
 	}
 
@@ -128,20 +135,18 @@ pub trait EnvironmentValues: Environment::RuntimeEnvironment + Send + Sync {
 	async fn OnDidChangeRemoteName(
 		&self,
 
-		ListenerHandle:u32,
+		ListenerHandle: u32,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Environment::OnDidChangeRemoteName".to_string(),
+			FeatureName: "Environment::OnDidChangeRemoteName".to_string(),
 		})
 	}
 }
 
 use async_trait::async_trait;
-
 use serde_json::Value;
-
 use url::Url;
 
 use crate::{Environment, Error::Common};

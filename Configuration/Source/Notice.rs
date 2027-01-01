@@ -47,11 +47,9 @@
 //!   `Substrate/Carrier`.
 
 pub use ::Carrier::*;
-
 /// Canonical closed-family macros re-exported for every Common/Element
 /// closed family.
 pub use ::Carrier::{
-
 	Define_Closed_Enum,
 
 	Define_Closed_Module,
@@ -123,19 +121,14 @@ macro_rules! Define_Notice_Kind {
 
 Define_Notice_Kind!(
 	SurfaceKind,
-
 	"SurfaceDescriptor",
-
 	crate::Surface::Descriptor::Struct,
-
 	crate::Surface::Validate::Descriptor
 );
 
 Define_Notice_Kind!(
 	TypeShapeKind,
-
 	"TypeShape",
-
 	crate::Surface::TypeShape::Struct
 );
 
@@ -145,9 +138,7 @@ Define_Notice_Kind!(ProcessKind, "Process", crate::Surface::Process::Row);
 
 Define_Notice_Kind!(
 	CompositionKind,
-
 	"Composition",
-
 	crate::Surface::Knowledge::Row
 );
 
@@ -158,17 +149,14 @@ Define_Notice_Kind!(StateKind, "State", crate::Surface::Descriptor::Struct);
 /// Effect kind parameterized by action and result types.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct EffectKind<Action, Result> {
-
 	Marker: std::marker::PhantomData<fn() -> (Action, Result)>,
 }
 
 impl<Action, Result> Default for EffectKind<Action, Result> {
-
 	fn default() -> Self { Self { Marker: std::marker::PhantomData } }
 }
 
 impl<Action: 'static, Result: 'static> Kind for EffectKind<Action, Result> {
-
 	type Body = crate::Surface::Effect::Row;
 
 	type Status = NoticeStatus::Enum;
@@ -299,7 +287,6 @@ mod Test {
 
 		let Row = SurfaceDescriptor::From_Body(
 			String::from("SurfaceDescriptor:x.y"),
-
 			Body,
 		);
 

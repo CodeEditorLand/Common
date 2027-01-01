@@ -4,75 +4,64 @@
 /// constructors, with index 0 carrying the absent optional value.
 #[test]
 fn Fn() {
-
 	let EntryColumns = CompactEntryColumns {
-		Strings:&[
+		Strings: &[
 			"",
-
 			"IPC/example:request",
-
 			"ExampleShape",
-
 			"ExampleSchema",
-
 			"MainThreadExample",
-
 			"MainThreadExampleShape",
-
 			"example:request",
-
 			"Example::Module",
-
 			"Fn",
-
 			"Example",
-
 			"request",
-
 			"IPC/example",
-
 			"Handler/example",
-
 			"example",
 		],
 
-		ID:&[1, 12],
+		ID: &[1, 12],
 
-		Kind:&[Kind::ChannelCall, Kind::Request],
+		Kind: &[Kind::ChannelCall, Kind::Request],
 
-		Direction:&[Direction::ClientToHost, Direction::ClientToHost],
+		Direction: &[Direction::ClientToHost, Direction::ClientToHost],
 
-		Wire:&[Wire::TauriIPC, Wire::TauriIPC],
+		Wire: &[Wire::TauriIPC, Wire::TauriIPC],
 
-		ShapeSource:&[ShapeSource::Protocol, ShapeSource::None],
+		ShapeSource: &[ShapeSource::Protocol, ShapeSource::None],
 
-		ShapeName:&[2, 0],
+		ShapeName: &[2, 0],
 
-		ShapeSchemaID:&[3, 0],
+		ShapeSchemaID: &[3, 0],
 
-		ProxyID:&[4, 0],
+		ProxyID: &[4, 0],
 
-		ProxyInterface:&[5, 0],
+		ProxyInterface: &[5, 0],
 
-		HandlerWire:&[6, 13],
+		HandlerWire: &[6, 13],
 
-		HandlerModule:&[7, 7],
+		HandlerModule: &[7, 7],
 
-		HandlerFunction:&[8, 8],
+		HandlerFunction: &[8, 8],
 
-		EffectClaimDomain:&[9, 0],
+		EffectClaimDomain: &[9, 0],
 
-		EffectClaimMethod:&[10, 0],
+		EffectClaimMethod: &[10, 0],
 
-		ChannelID:&[11, 0],
+		ChannelID: &[11, 0],
 
-		Priority:&[Priority::ChannelPriorityEnum::High, Priority::ChannelPriorityEnum::Normal],
+		Priority: &[
+			Priority::ChannelPriorityEnum::High,
+			Priority::ChannelPriorityEnum::Normal,
+		],
 
-		Owner:&[Plane::Tauri, Plane::Tauri],
+		Owner: &[Plane::Tauri, Plane::Tauri],
 
-		TransportStart:&[0, 2, 3],
+		TransportStart: &[0, 2, 3],
 
-		Transports:&[Wire::TauriIPC, Wire::gRPCWeb, Wire::TauriIPC],
+		Transports: &[Wire::TauriIPC, Wire::gRPCWeb, Wire::TauriIPC],
 	};
 
 	let Entries = Build::Entries::Fn(&EntryColumns);
@@ -91,25 +80,21 @@ fn Fn() {
 
 	assert_eq!(
 		Owned.Body.Shape,
-
 		ShapeRef::New("ExampleShape", "ExampleSchema", ShapeSource::Protocol)
 	);
 
 	assert_eq!(
 		Owned.Body.Proxy,
-
 		Some(ProxyRef::New("MainThreadExample", "MainThreadExampleShape"))
 	);
 
 	assert_eq!(
 		Owned.Body.Handler,
-
 		HandlerRef::New("example:request", "Example::Module", "Fn")
 	);
 
 	assert_eq!(
 		Owned.Body.EffectClaim,
-
 		Some(EffectClaimRef::New("Example", "request"))
 	);
 
@@ -139,7 +124,6 @@ fn Fn() {
 
 	assert_eq!(
 		Empty.Body.Handler,
-
 		HandlerRef::New("example", "Example::Module", "Fn")
 	);
 
@@ -148,51 +132,43 @@ fn Fn() {
 	assert_eq!(Empty.Body.Transports, vec![Wire::TauriIPC]);
 
 	let ChannelColumns = CompactChannelColumns {
-		Strings:&[
+		Strings: &[
 			"",
-
 			"IPC/example",
-
 			"example:request",
-
 			"MainThreadExample",
-
 			"MainThreadExampleShape",
-
 			"$sample",
-
 			"$onSample",
-
 			"Example::Module",
-
 			"Fn",
 		],
 
-		ID:&[1, 3],
+		ID: &[1, 3],
 
-		Wire:&[Wire::TauriIPC, Wire::TauriIPC],
+		Wire: &[Wire::TauriIPC, Wire::TauriIPC],
 
-		NumericID:&[0, 7],
+		NumericID: &[0, 7],
 
-		Kind:&[ChannelKind::Call, ChannelKind::Call],
+		Kind: &[ChannelKind::Call, ChannelKind::Call],
 
-		MethodStart:&[0, 1, 2],
+		MethodStart: &[0, 1, 2],
 
-		Methods:&[2, 5],
+		Methods: &[2, 5],
 
-		EventStart:&[0, 0, 1],
+		EventStart: &[0, 0, 1],
 
-		Events:&[6],
+		Events: &[6],
 
-		ProxyID:&[0, 3],
+		ProxyID: &[0, 3],
 
-		ProxyInterface:&[0, 4],
+		ProxyInterface: &[0, 4],
 
-		HandlerWire:&[0, 2],
+		HandlerWire: &[0, 2],
 
-		HandlerModule:&[0, 7],
+		HandlerModule: &[0, 7],
 
-		HandlerFunction:&[0, 8],
+		HandlerFunction: &[0, 8],
 	};
 
 	let Channels = Build::Channels::Fn(&ChannelColumns);
@@ -209,7 +185,10 @@ fn Fn() {
 
 	assert_eq!(OwnedChannel.Body.Kind, ChannelKind::Call);
 
-	assert_eq!(OwnedChannel.Body.Methods, vec![String::from("example:request")]);
+	assert_eq!(
+		OwnedChannel.Body.Methods,
+		vec![String::from("example:request")]
+	);
 
 	assert_eq!(OwnedChannel.Body.Events, Vec::<String>::new());
 
@@ -235,13 +214,11 @@ fn Fn() {
 
 	assert_eq!(
 		FullChannel.Body.Proxy,
-
 		Some(ProxyRef::New("MainThreadExample", "MainThreadExampleShape"))
 	);
 
 	assert_eq!(
 		FullChannel.Body.Handler,
-
 		Some(HandlerRef::New("example:request", "Example::Module", "Fn"))
 	);
 }

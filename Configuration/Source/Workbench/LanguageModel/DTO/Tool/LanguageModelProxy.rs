@@ -4,15 +4,13 @@
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
 pub struct ToolLanguageModelProxy {
-
 	/// The proxy's URI.
 	#[serde(rename = "uri", alias = "uRI")]
-	pub URI:String,
+	pub URI: String,
 
 	/// The proxy's key.
-	pub Key:String,
+	pub Key: String,
 }
 
 use serde::{Deserialize, Serialize};
-
 use serde_json::Value;

@@ -26,16 +26,15 @@
 
 /// Runtime telemetry configuration loaded from environment variables.
 pub struct TelemetryConfigurationRow {
-
 	/// Master telemetry capture toggle, read from `Capture`; default `false`.
-	pub Capture:bool,
+	pub Capture: bool,
 
 	/// OTLP exporter endpoint, read from `Pipe`; default
 	/// `http://127.0.0.1:4318`.
-	pub Pipe:String,
+	pub Pipe: String,
 
 	/// Whether OTLP emission is enabled, read from `Emit`; default `false`.
-	pub Emit:bool,
+	pub Emit: bool,
 }
 
 /// Reads one string variable, treating an unset or empty value as `Fallback`.

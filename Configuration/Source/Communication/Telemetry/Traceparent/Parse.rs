@@ -2,10 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(Header) -> Option<Decoded::TraceparentDecoded>`: parses a W3C version-00
-//!   `traceparent` (four dash-separated parts, 32-hex trace ID, 16-hex parent
-//!   span ID, two-hex flags) and sets `Sampled` from the least significant flag
-//!   bit (`03` sampled, `02` not).
+//! - `Fn(Header) -> Option<Decoded::TraceparentDecoded>`: parses a W3C
+//!   version-00 `traceparent` (four dash-separated parts, 32-hex trace ID,
+//!   16-hex parent span ID, two-hex flags) and sets `Sampled` from the least
+//!   significant flag bit (`03` sampled, `02` not).
 //! - Refuses a header that is not four parts, a version other than `00`, an
 //!   all-zero trace or span ID, uppercase or wrong-length hex, or a flags field
 //!   that is not two lowercase hex digits (mechanism: `Option` returned as
@@ -28,9 +28,8 @@ mod IsNonZeroHex;
 
 /// Parse a `traceparent` header value. Returns `None` if the input does not
 /// match the W3C version-00 layout.
-pub fn Fn(Header:&str) -> Option<Decoded::TraceparentDecoded> {
-
-	let Parts:Vec<&str> = Header.split('-').collect();
+pub fn Fn(Header: &str) -> Option<Decoded::TraceparentDecoded> {
+	let Parts: Vec<&str> = Header.split('-').collect();
 
 	if Parts.len() != 4 {
 		return None;
@@ -55,11 +54,11 @@ pub fn Fn(Header:&str) -> Option<Decoded::TraceparentDecoded> {
 	let Flags = u8::from_str_radix(Parts[3], 16).ok()?;
 
 	Some(Decoded::TraceparentDecoded {
-		ParentSpanID:Parts[2].to_string(),
+		ParentSpanID: Parts[2].to_string(),
 
-		Sampled:Flags & 0x01 != 0,
+		Sampled: Flags & 0x01 != 0,
 
-		TraceID:Parts[1].to_string(),
+		TraceID: Parts[1].to_string(),
 	})
 }
 

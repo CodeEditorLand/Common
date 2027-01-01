@@ -1,7 +1,6 @@
 //! # Transport::Registry::AutoSelect: Struct method
 
 impl SelectionRegistry {
-
 	/// Automatically selects the best transport based on the provided context.
 	///
 	/// The selector returns a transport *kind* (`"IPC"`, `"gRPC"`). A registry
@@ -12,7 +11,7 @@ impl SelectionRegistry {
 	pub async fn AutoSelect(
 		&mut self,
 
-		Context:&Context::MessageContextRow,
+		Context: &Context::MessageContextRow,
 	) -> Result<String, Error::MessageErrorRow> {
 		let SelectedKind = self.Selector.SelectBest(Context)?;
 
@@ -29,7 +28,6 @@ impl SelectionRegistry {
 					.ok_or_else(|| {
 						Error::MessageErrorRow::NotFound(format!(
 							"No registered transport of kind '{}'",
-
 							SelectedKind
 						))
 					})?
@@ -53,6 +51,6 @@ use crate::Transport::{
 	Request,
 	Response,
 	Selector,
-	Strategy::{Capabilities, Metrics, ContractStrategy as StrategyTrait},
+	Strategy::{Capabilities, ContractStrategy as StrategyTrait, Metrics},
 	Type,
 };

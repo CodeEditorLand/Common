@@ -1,21 +1,23 @@
 //! # Transport::Registry::WaitForReady: Struct method
 
 impl SelectionRegistry {
-
 	/// Waits for a transport to be ready (connected) with timeout.
 	pub async fn WaitForReady(
 		&self,
 
-		Name:&str,
+		Name: &str,
 
-		Timeout:Duration,
+		Timeout: Duration,
 	) -> Result<(), Error::MessageErrorRow> {
 		let Clock = Hosted::Time::System_Clock::New();
 
 		let Start = Clock.Uptime();
 
 		let Transport = self.Get(Name).ok_or_else(|| {
-			Error::MessageErrorRow::NotFound(format!("Transport '{}' not found", Name))
+			Error::MessageErrorRow::NotFound(format!(
+				"Transport '{}' not found",
+				Name
+			))
 		})?;
 
 		loop {
@@ -45,6 +47,6 @@ use crate::Transport::{
 	Request,
 	Response,
 	Selector,
-	Strategy::{Capabilities, Metrics, ContractStrategy as StrategyTrait},
+	Strategy::{Capabilities, ContractStrategy as StrategyTrait, Metrics},
 	Type,
 };

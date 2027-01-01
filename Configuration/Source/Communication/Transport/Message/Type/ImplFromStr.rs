@@ -1,10 +1,9 @@
 //! # Transport::Type::stdstrFromStr: Enum implementation
 
 impl std::str::FromStr for TransportMessageEnum {
-
 	type Err = anyhow::Error;
 
-	fn from_str(Input:&str) -> Result<Self, Self::Err> {
+	fn from_str(Input: &str) -> Result<Self, Self::Err> {
 		match Input.to_lowercase().as_str() {
 			"grpc" => Ok(Self::gRPC),
 

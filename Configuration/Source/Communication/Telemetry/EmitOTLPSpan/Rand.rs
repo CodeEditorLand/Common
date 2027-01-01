@@ -14,7 +14,6 @@
 
 /// A random nonzero 64-bit span identifier.
 pub(crate) fn Fn() -> u64 {
-
 	Console::Telemetry::Runtime::Identity::Identifier::Fn()
 }
 

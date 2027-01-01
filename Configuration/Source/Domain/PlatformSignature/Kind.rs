@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `PlatformSignatureKindEnum`: `WindowsInstaller`, `MacOSDiskImage`, `MacOSPackage`, `LinuxDeb`,
-//!   `LinuxRpm`, `LinuxAppImage` and `Unknown`.
+//! - `PlatformSignatureKindEnum`: `WindowsInstaller`, `MacOSDiskImage`,
+//!   `MacOSPackage`, `LinuxDeb`, `LinuxRpm`, `LinuxAppImage` and `Unknown`.
 //!
 //! ## Limits
 //!
@@ -12,7 +12,6 @@
 /// The package kind whose platform signature is verified.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum PlatformSignatureKindEnum {
-
 	/// A Windows `.exe` or `.msi` installer with an Authenticode signature.
 	WindowsInstaller,
 

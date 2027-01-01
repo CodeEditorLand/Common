@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Trait: Environment::RuntimeEnvironment + Send + Sync`: the abstract service contract
-//!   for performing text searches across the workspace.
+//! - `Trait: Environment::RuntimeEnvironment + Send + Sync`: the abstract
+//!   service contract for performing text searches across the workspace.
 //! - `TextSearch(QueryValue, OptionsValue) -> Result<Value, Common::Enum>`:
 //!   returns the engine-emitted page `{ files, limitHit, messages }` (`files`
 //!   is the `FileMatchDTO` page; `limitHit` and `messages` are the engine's own
@@ -27,8 +27,8 @@
 /// An abstract service contract for an environment component that can perform
 /// text searches across the workspace.
 #[async_trait]
-pub trait WorkbenchSearch: Environment::RuntimeEnvironment + Send + Sync {
-
+pub trait WorkbenchSearch:
+	Environment::RuntimeEnvironment + Send + Sync {
 	/// Performs a text search across all workspace folders.
 	///
 	/// # Parameters
@@ -42,14 +42,13 @@ pub trait WorkbenchSearch: Environment::RuntimeEnvironment + Send + Sync {
 	async fn TextSearch(
 		&self,
 
-		QueryValue:Value,
+		QueryValue: Value,
 
-		OptionsValue:Value,
+		OptionsValue: Value,
 	) -> Result<Value, Common::ErrorCommon>;
 }
 
 use async_trait::async_trait;
-
 use serde_json::Value;
 
 use crate::{Environment, Error::Common};

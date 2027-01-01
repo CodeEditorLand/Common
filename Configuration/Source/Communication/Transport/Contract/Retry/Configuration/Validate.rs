@@ -1,7 +1,6 @@
 //! # Transport::Retry::Configuration::Validate: Struct method
 
 impl RetryConfigurationRow {
-
 	/// Validates the retry timings.
 	///
 	/// # Errors
@@ -26,7 +25,6 @@ impl RetryConfigurationRow {
 		if self.MaximumDelay < self.BaseDelay {
 			return Err(format!(
 				"maximum_delay ({:?}) is below base_delay ({:?})",
-
 				self.MaximumDelay, self.BaseDelay
 			));
 		}

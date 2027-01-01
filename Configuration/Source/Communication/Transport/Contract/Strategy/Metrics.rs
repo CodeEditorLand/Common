@@ -2,10 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - `StrategyMetricsRow` holds cumulative request, notification, connection and byte
-//!   counters, the typed `CircuitBreakerState` (default `Closed`), an optional
-//!   latency histogram stored as `(count, sum, sum of squares)`, and the
-//!   `ActiveConnections`/`PendingRequests` gauges.
+//! - `StrategyMetricsRow` holds cumulative request, notification, connection
+//!   and byte counters, the typed `CircuitBreakerState` (default `Closed`), an
+//!   optional latency histogram stored as `(count, sum, sum of squares)`, and
+//!   the `ActiveConnections`/`PendingRequests` gauges.
 //! - `Build::New::Fn() -> Self` and `Build::Reset::Fn() -> ()`: start or
 //!   restore the default state, including `Closed` breaker and no histogram.
 //! - `Read::SuccessRate::Fn() -> Option<f64>` and `Read::AverageLatency::Fn()
@@ -27,47 +27,46 @@
 /// Transport performance metrics.
 #[derive(Debug, Clone, Default)]
 pub struct StrategyMetricsRow {
-
 	/// Total number of requests sent (including retries).
-	pub RequestsTotal:u64,
+	pub RequestsTotal: u64,
 
 	/// Total number of successful requests (2xx/OK responses).
-	pub RequestsSuccessful:u64,
+	pub RequestsSuccessful: u64,
 
 	/// Total number of failed requests (excludes timeouts/retries).
-	pub RequestsFailed:u64,
+	pub RequestsFailed: u64,
 
 	/// Total number of notifications sent.
-	pub NotificationsSent:u64,
+	pub NotificationsSent: u64,
 
 	/// Total number of connections established (includes reconnections).
-	pub ConnectionsEstablished:u64,
+	pub ConnectionsEstablished: u64,
 
 	/// Total number of connection failures.
-	pub ConnectionFailures:u64,
+	pub ConnectionFailures: u64,
 
 	/// Total bytes sent (compressed size if compression enabled).
-	pub BytesSent:u64,
+	pub BytesSent: u64,
 
 	/// Total bytes received (compressed size if compression enabled).
-	pub BytesReceived:u64,
+	pub BytesReceived: u64,
 
 	/// Current circuit-breaker state.
 	///
 	/// Typed, not a packed integer: a fresh metrics container reports `Closed`
 	/// (the state a new transport is in), and the field cannot carry an
 	/// undocumented high half.
-	pub CircuitBreakerState:Breaker::StrategyBreaker,
+	pub CircuitBreakerState: Breaker::StrategyBreaker,
 
 	/// Histogram of request latencies in milliseconds (p50, p95, p99).
 	/// Stored as (count, sum, sum of squares) for online variance calculation.
-	pub LatencyMillisecondsHistogram:Option<(u64, f64, f64)>,
+	pub LatencyMillisecondsHistogram: Option<(u64, f64, f64)>,
 
 	/// Current active connections (gauge).
-	pub ActiveConnections:u32,
+	pub ActiveConnections: u32,
 
 	/// Current pending requests (gauge).
-	pub PendingRequests:u32,
+	pub PendingRequests: u32,
 }
 
 /// Construction and reset.

@@ -9,7 +9,8 @@
 //!
 //! ## Limits
 //!
-//! - Test-only; it covers `Code::StrategyCodeEnum` predicates, not metrics recording.
+//! - Test-only; it covers `Code::StrategyCodeEnum` predicates, not metrics
+//!   recording.
 //! - Test identities: `TestRetryableErrorCodes`, `TestErrorRecommendedDelays`.
 
 mod TestRetryableErrorCodes;

@@ -35,7 +35,6 @@ use crate::Support::Probe;
 
 #[test]
 fn Fn() {
-
 	assert_eq!(RuleFields::default(), RuleFields::default());
 
 	assert_eq!(OriginFields::default(), OriginFields::default());
@@ -229,7 +228,6 @@ fn Fn() {
 
 		Coverage: ContainerRatio::Coverage(
 			ContainerCount::New(3),
-
 			ContainerCount::New(3),
 		),
 
@@ -244,13 +242,11 @@ fn Fn() {
 
 	assert_ne!(
 		Measure,
-
 		ContainerMeasure { Count: ContainerCount::New(4), ..Measure.clone() }
 	);
 
 	assert_ne!(
 		Measure,
-
 		ContainerMeasure {
 			Disabled: ContainerCount::New(2),
 			..Measure.clone()

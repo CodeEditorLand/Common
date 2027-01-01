@@ -21,7 +21,6 @@ use Common::Notice::{
 
 #[test]
 fn Fn() {
-
 	let mut Value = Channel::default();
 
 	assert_eq!(Value.ChannelKind, ChannelKind::Enum::Channel);

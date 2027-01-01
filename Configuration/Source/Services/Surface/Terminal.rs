@@ -3,9 +3,10 @@
 //! ## Contract
 //!
 //! - Declares `Create`, `Provider` and `ShellIntegration`: `Create::Fn` builds
-//!   the effect that requests a new terminal, `Provider::TerminalProviderTrait` is the host
-//!   capability that performs terminal operations and `ShellIntegration::TerminalShellIntegrationTrait`
-//!   is the shell-integration contract.
+//!   the effect that requests a new terminal, `Provider::TerminalProviderTrait`
+//!   is the host capability that performs terminal operations and
+//!   `ShellIntegration::TerminalShellIntegrationTrait` is the shell-integration
+//!   contract.
 //!
 //! ## Limits
 //!

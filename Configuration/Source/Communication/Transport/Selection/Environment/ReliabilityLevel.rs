@@ -2,8 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `EnvironmentReliabilityLevel` orders the reliability requirement: `Low = 1`, `Medium = 2`, `High
-//!   = 3`, `Critical = 4` (derived `Ord` follows the discriminants).
+//! - `EnvironmentReliabilityLevel` orders the reliability requirement: `Low =
+//!   1`, `Medium = 2`, `High = 3`, `Critical = 4` (derived `Ord` follows the
+//!   discriminants).
 //!
 //! ## Limits
 //!
@@ -13,7 +14,6 @@
 /// Reliability requirement level, ordered `Low` through `Critical`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 pub enum EnvironmentReliabilityLevel {
-
 	/// Low reliability requirement.
 	Low = 1,
 

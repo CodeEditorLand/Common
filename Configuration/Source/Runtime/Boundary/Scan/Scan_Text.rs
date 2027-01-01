@@ -18,8 +18,7 @@
 /// `//` comments are not facts and are skipped, except inside string and char
 /// literals where `//` is ordinary code. Tokens match whole file-name tokens
 /// only.
-pub fn Fn(Text:&str) -> Vec<(usize, &'static str)> {
-
+pub fn Fn(Text: &str) -> Vec<(usize, &'static str)> {
 	let mut Out = Vec::new();
 
 	for (Index, Line) in Text.lines().enumerate() {
@@ -40,8 +39,7 @@ pub fn Fn(Text:&str) -> Vec<(usize, &'static str)> {
 }
 
 /// Whether `Token` occurs in `Code` as a whole file-name token.
-fn Contains_Token(Code:&str, Token:&str) -> bool {
-
+fn Contains_Token(Code: &str, Token: &str) -> bool {
 	let Bytes = Code.as_bytes();
 
 	let Token_Bytes = Token.as_bytes();
@@ -50,7 +48,7 @@ fn Contains_Token(Code:&str, Token:&str) -> bool {
 		return false;
 	}
 
-	let Word = |Byte:u8| Byte.is_ascii_alphanumeric() || Byte == b'_';
+	let Word = |Byte: u8| Byte.is_ascii_alphanumeric() || Byte == b'_';
 
 	let mut Index = 0usize;
 
@@ -59,9 +57,7 @@ fn Contains_Token(Code:&str, Token:&str) -> bool {
 			let Before = Index == 0 || !Word(Bytes[Index - 1]);
 
 			let After = Token.ends_with('/')
-
 				|| Index + Token_Bytes.len() == Bytes.len()
-
 				|| !Word(Bytes[Index + Token_Bytes.len()]);
 
 			if Before && After {

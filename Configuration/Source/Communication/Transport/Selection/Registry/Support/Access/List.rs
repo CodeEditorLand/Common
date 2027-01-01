@@ -1,10 +1,9 @@
 //! # Transport::Registry::List: Struct method
 
 impl SelectionRegistry {
-
 	/// Lists all registered transport names, sorted.
 	pub fn List(&self) -> Vec<String> {
-		let mut Names:Vec<String> = self.Transports.keys().cloned().collect();
+		let mut Names: Vec<String> = self.Transports.keys().cloned().collect();
 
 		Names.sort();
 
@@ -23,6 +22,6 @@ use crate::Transport::{
 	Request,
 	Response,
 	Selector,
-	Strategy::{Capabilities, Metrics, ContractStrategy as StrategyTrait},
+	Strategy::{Capabilities, ContractStrategy as StrategyTrait, Metrics},
 	Type,
 };

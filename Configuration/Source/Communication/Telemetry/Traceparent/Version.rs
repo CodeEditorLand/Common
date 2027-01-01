@@ -10,4 +10,4 @@
 //!   version and `Build` owns assembling the header.
 
 /// W3C version 00.
-pub const Const:&str = "00";
+pub const Const: &str = "00";

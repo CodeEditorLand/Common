@@ -15,6 +15,7 @@
 
 /// The `Tier` that called `Initialize`, captured for default `component`
 /// + `tier` enrichment on every span.
-pub static TierStatic:OnceLock<crate::Telemetry::Tier::TelemetryTier> = OnceLock::new();
+pub static TierStatic: OnceLock<crate::Telemetry::Tier::TelemetryTier> =
+	OnceLock::new();
 
 use std::sync::OnceLock;

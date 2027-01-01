@@ -5,8 +5,9 @@
 //! - `TraceID::Fn() -> String`: returns the process trace ID reused at every
 //!   tier-crossing emit/RPC site so `trace_id` stays stable while each emit
 //!   mints a fresh `span_id`.
-//! - `Build::Fn() -> String` and `Parse::Fn(&str) -> Option<Decoded::TraceparentDecoded>`
-//!   own the header format and its rejection.
+//! - `Build::Fn() -> String` and `Parse::Fn(&str) ->
+//!   Option<Decoded::TraceparentDecoded>` own the header format and its
+//!   rejection.
 //!
 //! ## Limits
 //!

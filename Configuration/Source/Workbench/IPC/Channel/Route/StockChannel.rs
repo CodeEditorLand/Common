@@ -9,7 +9,8 @@
 /// `RemoteServerOnly`, `RemoteTunnelDisabled`, `SecondInstanceNodeIPC`,
 /// `SharedProcessOnly` or `TestFixture`. The stock `github`,
 /// `githubCredentials` and `localTranscription` channels are Land wire domains
-/// (`github:*`, `githubCredentials:*`, `localTranscription:*`), not disable rows.
+/// (`github:*`, `githubCredentials:*`, `localTranscription:*`), not disable
+/// rows.
 ///
 /// `AgentHostAbsent` marks the stock agent-host channel family: the local
 /// `agentHost` protocol and client channels (`agentHost`, `agentHostProtocol`,
@@ -27,80 +28,43 @@
 /// requested-channel gate through `ChannelServer::Registry::KnownUnserved`.
 /// Remote agent-host sessions stay Disabled with this reason, never a silent
 /// no-op.
-pub const Const:&[(&str, &str)] = &[
+pub const Const: &[(&str, &str)] = &[
 	("agentHost", "AgentHostAbsent"),
-
 	("agentHostClientByokLm", "AgentHostAbsent"),
-
 	("agentHostClientCommands", "AgentHostAbsent"),
-
 	("agentHostClientForwarding", "AgentHostAbsent"),
-
 	("agentHostClientProxy", "AgentHostAbsent"),
-
 	("agentHostConnectionTracker", "AgentHostAbsent"),
-
 	("agentHostLogger", "AgentHostAbsent"),
-
 	("agentHostManagement", "AgentHostAbsent"),
-
 	("agentHostMcpOAuthMetadata", "AgentHostAbsent"),
-
 	("agentHostProtocol", "AgentHostAbsent"),
-
 	("agentHostProxy", "AgentHostAbsent"),
-
 	("appleContainerInstaller", "AgentHostAbsent"),
-
 	("cloudSandboxPortRelay", "AgentHostAbsent"),
-
 	("devContainerAgentHost", "AgentHostAbsent"),
-
 	("sshRemoteAgentHost", "AgentHostAbsent"),
-
 	("tunnelAgentHost", "AgentHostAbsent"),
-
 	("wslRemoteAgentHost", "AgentHostAbsent"),
-
 	("sandboxHelper", "ElectronMainOnly"),
-
 	("unattendedRestart", "ElectronMainOnly"),
-
 	("onboardingTryout", "NoLandBackend"),
-
 	("heartbeat", "PtyHostServerOnly"),
-
 	("ptyHost", "PtyHostServerOnly"),
-
 	("ptyHostWindow", "PtyHostServerOnly"),
-
 	("remoteExtensionsScanner", "RemoteServerOnly"),
-
 	("remoteFilesystem", "RemoteServerOnly"),
-
 	("remoteResourceHandler", "RemoteServerOnly"),
-
 	("remoteextensionsenvironment", "RemoteServerOnly"),
-
 	("remoteterminal", "RemoteServerOnly"),
-
 	("request", "RemoteServerOnly"),
-
 	("sharedProcessTunnel", "RemoteServerOnly"),
-
 	("telemetry", "RemoteServerOnly"),
-
 	("remoteTunnel", "RemoteTunnelDisabled"),
-
 	("launch", "SecondInstanceNodeIPC"),
-
 	("extensionRecommendationNotification", "SharedProcessOnly"),
-
 	("channel", "TestFixture"),
-
 	("client1", "TestFixture"),
-
 	("client2", "TestFixture"),
-
 	("subscriptions", "TestFixture"),
 ];

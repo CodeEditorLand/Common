@@ -3,9 +3,10 @@
 //! ## Contract
 //!
 //! - `Fn(TargetObjectValue, ValueToSet) -> Action::EffectActionRow<Arc<dyn
-//!   Provider::StorageProviderTrait>, Common::Enum, ()>`: builds an effect that reads `Scope`
-//!   (boolean, default `false`) and `Key` (string) from the target object and
-//!   calls `Provider::StorageProviderTrait::UpdateStorageValue`.
+//!   Provider::StorageProviderTrait>, Common::Enum, ()>`: builds an effect that
+//!   reads `Scope` (boolean, default `false`) and `Key` (string) from the
+//!   target object and calls
+//!   `Provider::StorageProviderTrait::UpdateStorageValue`.
 //! - `MUST` treat a JSON `null` `ValueToSet` as deletion: the effect passes
 //!   `None` to `UpdateStorageValue` (mechanism: `is_null()` match).
 //! - Refuses a target object without a `Key` string with
@@ -41,54 +42,60 @@
 /// The returned effect fails with `Common::Enum::InvalidArgument` when
 /// `TargetObjectValue` has no string `Key` field.
 pub fn Fn(
-	TargetObjectValue:Value,
+	TargetObjectValue: Value,
 
-	ValueToSet:Value,
-) -> Action::EffectActionRow<Arc<dyn Provider::StorageProviderTrait>, Common::ErrorCommon, ()> {
+	ValueToSet: Value,
+) -> Action::EffectActionRow<
+	Arc<dyn Provider::StorageProviderTrait>,
+	Common::ErrorCommon,
+	(),
+> {
+	Action::EffectActionRow::New(Arc::new(
+		move |Capability: Arc<dyn Provider::StorageProviderTrait>| {
+			let TargetObjectClone = TargetObjectValue.clone();
 
-	Action::EffectActionRow::New(Arc::new(move |Capability:Arc<dyn Provider::StorageProviderTrait>| {
-		let TargetObjectClone = TargetObjectValue.clone();
+			let ValueToSetClone = ValueToSet.clone();
 
-		let ValueToSetClone = ValueToSet.clone();
+			Box::pin(async move {
+				let IsGlobal = match TargetObjectClone.get("Scope") {
+					None | Some(Value::Null) => false,
 
-		Box::pin(async move {
-			let IsGlobal = match TargetObjectClone.get("Scope") {
-				None | Some(Value::Null) => false,
+					Some(Value::Bool(Flag)) => *Flag,
 
-				Some(Value::Bool(Flag)) => *Flag,
+					Some(_) => {
+						return Err(Common::ErrorCommon::InvalidArgument {
+							ArgumentName: "TargetObject.Scope".to_string(),
 
-				Some(_) => {
-					return Err(Common::ErrorCommon::InvalidArgument {
-						ArgumentName:"TargetObject.Scope".to_string(),
-
-						Reason:"Expected a boolean 'Scope' field in \
+							Reason: "Expected a boolean 'Scope' field in \
 						        TargetObject."
-							.to_string(),
-					});
-				},
-			};
+								.to_string(),
+						});
+					},
+				};
 
-			let Key = C!(TargetObjectClone |> Key("Key") |> Texted)
-				.ok_or_else(|| {
-					Common::ErrorCommon::InvalidArgument {
-						ArgumentName:"TargetObject.Key".to_string(),
+				let Key = C!(TargetObjectClone |> Key("Key") |> Texted)
+					.ok_or_else(|| {
+						Common::ErrorCommon::InvalidArgument {
+							ArgumentName: "TargetObject.Key".to_string(),
 
-						Reason:"Expected a 'Key' string field in TargetObject."
-							.to_string(),
-					}
-				})?
-				.to_string();
+							Reason:
+								"Expected a 'Key' string field in TargetObject."
+									.to_string(),
+						}
+					})?
+					.to_string();
 
-			// A JSON null from the caller signals deletion to the provider.
-			let ValueToStore = if ValueToSetClone.is_null() {
-				None
-			} else {
-				Some(ValueToSetClone)
-			};
+				// A JSON null from the caller signals deletion to the provider.
+				let ValueToStore = if ValueToSetClone.is_null() {
+					None
+				} else {
+					Some(ValueToSetClone)
+				};
 
-			Capability.UpdateStorageValue(IsGlobal, Key, ValueToStore).await
-		})
-	}))
+				Capability.UpdateStorageValue(IsGlobal, Key, ValueToStore).await
+			})
+		},
+	))
 }
 
 use std::sync::Arc;
@@ -96,5 +103,4 @@ use std::sync::Arc;
 use serde_json::Value;
 
 use super::Provider;
-
 use crate::{Effect::Action, Error::Common};

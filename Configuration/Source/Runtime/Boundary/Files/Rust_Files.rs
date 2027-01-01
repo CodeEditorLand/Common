@@ -1,28 +1,27 @@
 //! # Common::Boundary::Files::Rust_Files: collects every `*.rs` under `Directory`, sorted
 
 /// Collects every `*.rs` under `Directory`, sorted.
-pub fn Fn(Directory:&Path, Out:&mut Vec<PathBuf>) {
-
+pub fn Fn(Directory: &Path, Out: &mut Vec<PathBuf>) {
 	let Options = Hosted::Scan::Options::ScanOptionsRow {
-		Extensions:&["rs"],
+		Extensions: &["rs"],
 
-		Suffixes:&[],
+		Suffixes: &[],
 
-		Skip_Directories:&[],
+		Skip_Directories: &[],
 
-		Skip_Directory_Prefix:&[],
+		Skip_Directory_Prefix: &[],
 
-		Skip_File:None,
+		Skip_File: None,
 
-		Excluded:&[],
+		Excluded: &[],
 
-		Root:None,
+		Root: None,
 
-		Max_Bytes:None,
+		Max_Bytes: None,
 
-		Follow_Links:true,
+		Follow_Links: true,
 
-		Refuse_Errors:false,
+		Refuse_Errors: false,
 	};
 
 	let mut Found = Hosted::Scan::Files::Fn(Directory, &Options);

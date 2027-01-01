@@ -24,7 +24,6 @@
 /// transport-agnostic.
 #[async_trait]
 pub trait ContractStrategy: Send + Sync {
-
 	/// Establishes a connection to the transport endpoint.
 	async fn Connect(&mut self) -> Result<(), Error::MessageErrorRow>;
 
@@ -35,14 +34,14 @@ pub trait ContractStrategy: Send + Sync {
 	async fn SendRequest(
 		&mut self,
 
-		Request:Request::MessageRequestRow,
+		Request: Request::MessageRequestRow,
 	) -> Result<Response::MessageResponseRow, Error::MessageErrorRow>;
 
 	/// Sends a notification (fire-and-forget message).
 	async fn SendNotification(
 		&mut self,
 
-		Notification:Request::MessageRequestRow,
+		Notification: Request::MessageRequestRow,
 	) -> Result<(), Error::MessageErrorRow>;
 
 	/// Creates a stream of events from the transport.
@@ -50,9 +49,7 @@ pub trait ContractStrategy: Send + Sync {
 		&self,
 	) -> std::result::Result<
 		futures::stream::BoxStream<'static, Response::MessageResponseRow>,
-
 		Error::MessageErrorRow,
-
 	>;
 
 	/// Checks if the transport is currently connected.
@@ -95,4 +92,10 @@ pub mod Test;
 
 use async_trait::async_trait;
 
-use crate::Transport::{Config, Error, Request, Response, Type::TransportMessageEnum};
+use crate::Transport::{
+	Config,
+	Error,
+	Request,
+	Response,
+	Type::TransportMessageEnum,
+};

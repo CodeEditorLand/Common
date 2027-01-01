@@ -23,20 +23,17 @@ use Hosted::Object::Key::ID_Is_Valid;
 use super::Row::Row;
 
 /// Canonical `<Family>:<ID>` registry key.
-pub fn Key(Row:&Row, ID:&str) -> String {
-
+pub fn Key(Row: &Row, ID: &str) -> String {
 	Hosted::Object::Key::Key::New(Row.Family.As_Str(), ID).Text()
 }
 
 /// `<Dom_Prefix><ID>` DOM handle for the family.
-pub fn Dom_ID(Row:&Row, ID:&str) -> String {
-
+pub fn Dom_ID(Row: &Row, ID: &str) -> String {
 	format!("{}{}", Row.Dom_Prefix, ID)
 }
 
 /// Extracts the family id from a DOM handle, or `None` when malformed.
-pub fn Parse_Dom_ID(Row:&Row, Dom_Handle:&str) -> Option<String> {
-
+pub fn Parse_Dom_ID(Row: &Row, Dom_Handle: &str) -> Option<String> {
 	let ID = Dom_Handle.strip_prefix(Row.Dom_Prefix)?;
 
 	if !Validate_ID(Row, ID) {
@@ -47,25 +44,20 @@ pub fn Parse_Dom_ID(Row:&Row, Dom_Handle:&str) -> Option<String> {
 }
 
 /// Whether `ID` is a valid id for the family's shape.
-pub fn Validate_ID(Row:&Row, ID:&str) -> bool {
-
+pub fn Validate_ID(Row: &Row, ID: &str) -> bool {
 	ID_Is_Valid(ID) && Row.ID_Shape.Allows(ID)
 }
 
 /// Whether `Dom_Handle` is exactly the family's DOM handle for `ID`.
-pub fn Validate_Dom_Handle(Row:&Row, ID:&str, Dom_Handle:&str) -> bool {
-
+pub fn Validate_Dom_Handle(Row: &Row, ID: &str, Dom_Handle: &str) -> bool {
 	Validate_ID(Row, ID) && Dom_ID(Row, ID) == Dom_Handle
 }
 
 /// Whether `Prefix` is a non-empty ASCII DOM handle prefix.
-pub fn Prefix_Is_Valid(Prefix:&str) -> bool {
-
+pub fn Prefix_Is_Valid(Prefix: &str) -> bool {
 	!Prefix.is_empty()
-
 		&& Prefix.chars().all(|Character| {
 			Character.is_ascii_alphanumeric()
-
 				|| Character == '.'
 				|| Character == '-'
 				|| Character == '_'

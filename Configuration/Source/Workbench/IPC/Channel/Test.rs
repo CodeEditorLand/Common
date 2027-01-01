@@ -20,6 +20,7 @@
 #[path = "Test/Contract.rs"]
 mod Contract;
 
-/// Container/Carrier projection behavior tests (Rows/Graph/Route Links/Facets/TypeRegistry).
+/// Container/Carrier projection behavior tests (Rows/Graph/Route
+/// Links/Facets/TypeRegistry).
 #[path = "Test/Projection.rs"]
 mod Projection;

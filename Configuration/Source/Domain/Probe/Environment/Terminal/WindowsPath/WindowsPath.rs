@@ -1,8 +1,9 @@
 //! # Probe::Terminal::WindowsPath::WindowsPath: Resolves `Row`'s path, using each root's default fallback
 
 /// Resolves `Row`'s path, using each root's default fallback.
-pub fn Fn(Row:&super::super::WindowsShape::WindowsShell::WindowsShapeWindowsShell) -> String {
-
+pub fn Fn(
+	Row: &super::super::WindowsShape::WindowsShell::WindowsShapeWindowsShell,
+) -> String {
 	let Fallback = match Row.Root {
 		super::super::WindowsShape::WindowsRoot::WindowsShapeWindowsRoot::SystemRoot => {
 			super::super::WindowsEnv::SystemRootFallback::Const

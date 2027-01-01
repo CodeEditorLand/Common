@@ -16,11 +16,13 @@ pub mod SeverityLevel {
 	//!
 	//! ## Contract
 	//!
-	//! - `HealthStatusSeverityLevel`: severity ladder `Low` < `Medium` < `High` < `Critical`
-	//!   (derived `Ord`), so callers compare severities with `<` / `>`.
+	//! - `HealthStatusSeverityLevel`: severity ladder `Low` < `Medium` < `High`
+	//!   < `Critical` (derived `Ord`), so callers compare severities with `<` /
+	//!   `>`.
 	//! - `MUST` serialize the variant names verbatim (`Low`, `Medium`, `High`,
 	//!   `Critical`), matching the Mountain
-	//!   `IPC::Common::HealthStatus::SeverityLevel::HealthStatusSeverityLevel` wire.
+	//!   `IPC::Common::HealthStatus::SeverityLevel::HealthStatusSeverityLevel`
+	//!   wire.
 	//!
 	//! ## Limits
 	//!

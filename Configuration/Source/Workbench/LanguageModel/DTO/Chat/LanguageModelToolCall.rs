@@ -4,18 +4,16 @@
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct ChatLanguageModelToolCall {
-
 	/// The call's identifier.
 	#[serde(rename = "callId", alias = "callID")]
-	pub CallID:String,
+	pub CallID: String,
 
 	/// The tool's name.
-	pub Name:String,
+	pub Name: String,
 
 	/// The call's input.
-	pub Input:Value,
+	pub Input: Value,
 }
 
 use serde::{Deserialize, Serialize};
-
 use serde_json::Value;

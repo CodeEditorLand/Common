@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(Query) -> Action::EffectActionRow<...>`: create an effect that requests the
-//!   workspace symbols matching `Query` from `Registry::ContractRegistryTrait`, resolving to
-//!   `Option<Value>`.
+//! - `Fn(Query) -> Action::EffectActionRow<...>`: create an effect that
+//!   requests the workspace symbols matching `Query` from
+//!   `Registry::ContractRegistryTrait`, resolving to `Option<Value>`.
 //! - `MUST NOT` filter symbols locally; the effect forwards `Query` to
 //!   `Registry::ProvideWorkSpaceSymbols`.
 //!
@@ -15,16 +15,21 @@
 
 /// Creates an effect that, when executed, will request workspace symbols.
 pub fn Fn(
-	Query:String,
-) -> Action::EffectActionRow<Arc<dyn Registry::ContractRegistryTrait>, Common::ErrorCommon, Option<Value>> {
+	Query: String,
+) -> Action::EffectActionRow<
+	Arc<dyn Registry::ContractRegistryTrait>,
+	Common::ErrorCommon,
+	Option<Value>,
+> {
+	Action::EffectActionRow::New(Arc::new(
+		move |Registry: Arc<dyn Registry::ContractRegistryTrait>| {
+			let QueryClone = Query.clone();
 
-	Action::EffectActionRow::New(Arc::new(move |Registry:Arc<dyn Registry::ContractRegistryTrait>| {
-		let QueryClone = Query.clone();
-
-		Box::pin(
-			async move { Registry.ProvideWorkSpaceSymbols(QueryClone).await },
-		)
-	}))
+			Box::pin(async move {
+				Registry.ProvideWorkSpaceSymbols(QueryClone).await
+			})
+		},
+	))
 }
 
 use std::sync::Arc;

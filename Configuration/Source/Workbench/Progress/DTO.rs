@@ -2,12 +2,12 @@
 //!
 //! ## Contract
 //!
-//! - `ProgressLocation::DTOProgressLocation`: fixed discriminant enum mirroring VS Code's
-//!   `ProgressLocation::DTOProgressLocation`.
-//! - `ProgressOptions::DTOProgressOptions`: serializable progress options, fields
-//!   serialised `camelCase`.
-//! - `MUST NOT` renumber `ProgressLocation::DTOProgressLocation`: Cocoon reads the
-//!   discriminant as a wire contract (mechanism: `#[repr(u8)]` and fixed
+//! - `ProgressLocation::DTOProgressLocation`: fixed discriminant enum mirroring
+//!   VS Code's `ProgressLocation::DTOProgressLocation`.
+//! - `ProgressOptions::DTOProgressOptions`: serializable progress options,
+//!   fields serialised `camelCase`.
+//! - `MUST NOT` renumber `ProgressLocation::DTOProgressLocation`: Cocoon reads
+//!   the discriminant as a wire contract (mechanism: `#[repr(u8)]` and fixed
 //!   assignments).
 //! - Refuses an unknown discriminant on deserialization (mechanism: serde enum
 //!   deserialization).

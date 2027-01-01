@@ -13,8 +13,8 @@
 //! - `Name(<Host>, <Destination>) -> String`: a deterministic identifier for
 //!   any destination, used by the generated Rust table and include constants.
 //! - `Quote(<Value>) -> String`: a Rust double-quoted string literal through
-//!   the shared `Hosted::Escape::Rust` body escaper (backslash, quote,
-//!   newline, carriage-return, tab and control characters below `0x20`).
+//!   the shared `Hosted::Escape::Rust` body escaper (backslash, quote, newline,
+//!   carriage-return, tab and control characters below `0x20`).
 //!
 //! ## Limits
 //!
@@ -24,8 +24,7 @@
 //!   constants live in per-host modules.
 
 /// The generated Rust module identifier of one host.
-pub fn Module(Host:&str) -> String {
-
+pub fn Module(Host: &str) -> String {
 	let mut Out = String::new();
 
 	for Character in Host.chars() {
@@ -40,8 +39,7 @@ pub fn Module(Host:&str) -> String {
 }
 
 /// The stable constant name of a well-known destination, if any.
-pub fn Alias(Destination:&str) -> Option<&'static str> {
-
+pub fn Alias(Destination: &str) -> Option<&'static str> {
 	match Destination {
 		"Cocoon/Target/Bootstrap/Implementation/Cocoon" => {
 			Some("Cocoon_Bootstrap")
@@ -144,8 +142,7 @@ pub fn Alias(Destination:&str) -> Option<&'static str> {
 }
 
 /// A deterministic Rust identifier for any destination.
-pub fn Name(Host:&str, Destination:&str) -> String {
-
+pub fn Name(Host: &str, Destination: &str) -> String {
 	if let Some(Alias) = Alias(Destination) {
 		return format!("{}_{Alias}", Module(Host));
 	}
@@ -153,8 +150,7 @@ pub fn Name(Host:&str, Destination:&str) -> String {
 	let mut Out = Module(Host);
 
 	for Segment in
-		Destination.split(|Character:char| !Character.is_ascii_alphanumeric())
-
+		Destination.split(|Character: char| !Character.is_ascii_alphanumeric())
 	{
 		if Segment.is_empty() {
 			continue;
@@ -169,8 +165,7 @@ pub fn Name(Host:&str, Destination:&str) -> String {
 }
 
 /// One identifier token for a destination path segment.
-fn Token(Segment:&str) -> String {
-
+fn Token(Segment: &str) -> String {
 	match Segment.to_ascii_lowercase().as_str() {
 		"js" | "mjs" | "cjs" => String::from("Script"),
 
@@ -222,7 +217,6 @@ fn Token(Segment:&str) -> String {
 
 /// A Rust double-quoted string literal for `Value` through the shared
 /// `Hosted::Escape::Rust` string-literal body escaper.
-pub fn Quote(Value:&str) -> String {
-
+pub fn Quote(Value: &str) -> String {
 	format!("\"{}\"", Hosted::Escape::Rust::Fn(Value))
 }

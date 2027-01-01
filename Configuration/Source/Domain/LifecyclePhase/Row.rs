@@ -19,14 +19,13 @@
 /// One lifecycle phase row reflected from VS Code's `LifecyclePhase` enum.
 #[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct Row {
-
 	/// The enum member name (e.g. `Starting`, `Ready`, `Restored`,
 	/// `Eventually`).
-	pub Name:String,
+	pub Name: String,
 
 	/// The numeric enum value declared upstream.
-	pub Value:u32,
+	pub Value: u32,
 
 	/// The upstream origin: `<file>:<line>`.
-	pub Origin:String,
+	pub Origin: String,
 }

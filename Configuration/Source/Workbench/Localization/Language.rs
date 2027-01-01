@@ -29,32 +29,29 @@
 /// Host locale environment candidates read by the caller.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct Language_Environment {
-
 	/// Raw `VSCODE_NLS_CONFIG` JSON text, when the host provides it.
-	pub VSCODE_NLS_CONFIG:Option<String>,
+	pub VSCODE_NLS_CONFIG: Option<String>,
 
 	/// Raw `VSLANG` value.
-	pub VSLANG:Option<String>,
+	pub VSLANG: Option<String>,
 
 	/// Raw `LC_ALL` value.
-	pub LC_ALL:Option<String>,
+	pub LC_ALL: Option<String>,
 
 	/// Raw `LC_MESSAGES` value.
-	pub LC_MESSAGES:Option<String>,
+	pub LC_MESSAGES: Option<String>,
 
 	/// Raw `LANG` value.
-	pub LANG:Option<String>,
+	pub LANG: Option<String>,
 }
 
 /// A non-blank candidate, preserving its original text.
-fn Non_Empty(Value:Option<&str>) -> Option<&str> {
-
+fn Non_Empty(Value: Option<&str>) -> Option<&str> {
 	Value.filter(|Candidate| !Candidate.trim().is_empty())
 }
 
 /// Normalizes one locale identifier to the VS Code language-pack spelling.
-pub fn NormalizeLanguage(Value:&str) -> String {
-
+pub fn NormalizeLanguage(Value: &str) -> String {
 	let Raw = Value.trim();
 
 	if Raw.is_empty() {
@@ -78,13 +75,9 @@ pub fn NormalizeLanguage(Value:&str) -> String {
 
 	if Normalized == "zh" || Normalized.starts_with("zh-") {
 		if Normalized.contains("hant")
-
 			|| Normalized.ends_with("-tw")
-
 			|| Normalized.ends_with("-hk")
-
 			|| Normalized.ends_with("-mo")
-
 		{
 			return "zh-tw".to_string();
 		}
@@ -107,13 +100,12 @@ pub fn NormalizeLanguage(Value:&str) -> String {
 /// Resolves the UI language from the configured locale, host environment
 /// candidates and fallback.
 pub fn ResolveLanguage(
-	Configured:Option<&str>,
+	Configured: Option<&str>,
 
-	Environment:&Language_Environment,
+	Environment: &Language_Environment,
 
-	Fallback:Option<&str>,
+	Fallback: Option<&str>,
 ) -> String {
-
 	if let Some(Locale) = Non_Empty(Configured) {
 		return NormalizeLanguage(Locale);
 	}
@@ -121,7 +113,8 @@ pub fn ResolveLanguage(
 	if let Some(Config) = Non_Empty(Environment.VSCODE_NLS_CONFIG.as_deref()) {
 		if let Ok(Parsed) = serde_json::from_str::<serde_json::Value>(Config) {
 			for Key in ["resolvedLanguage", "userLocale", "locale"] {
-				if let Some(Locale) = Hosted::JSON::Field::Str::Fn(&Parsed, Key) {
+				if let Some(Locale) = Hosted::JSON::Field::Str::Fn(&Parsed, Key)
+				{
 					if !Locale.trim().is_empty() {
 						return NormalizeLanguage(Locale);
 					}
@@ -132,11 +125,8 @@ pub fn ResolveLanguage(
 
 	for Value in [
 		Environment.VSLANG.as_deref(),
-
 		Environment.LC_ALL.as_deref(),
-
 		Environment.LC_MESSAGES.as_deref(),
-
 		Environment.LANG.as_deref(),
 	] {
 		if let Some(Locale) = Non_Empty(Value) {
@@ -158,34 +148,22 @@ mod Test {
 	#[test]
 	fn normalizes_language_pack_spellings() {
 		// Normalization is a closed, idempotent canonicalizer: lowercase,
-		// separator-free, region-fallback aware and total (empty/C/POSIX -> en).
+		// separator-free, region-fallback aware and total (empty/C/POSIX ->
+		// en).
 		for Raw in [
 			"de_DE.UTF-8",
-
 			"de_DE.UTF-8@euro",
-
 			"zh_CN.UTF-8",
-
 			"zh-Hant-HK",
-
 			"zh-Hant",
-
 			"pt_BR",
-
 			"pt_PT",
-
 			"fr_FR",
-
 			"en_US",
-
 			"en-GB",
-
 			"C",
-
 			"POSIX",
-
 			"",
-
 			"   ",
 		] {
 			let Normalized = NormalizeLanguage(Raw);
@@ -194,24 +172,28 @@ mod Test {
 
 			assert_eq!(
 				NormalizeLanguage(Normalized),
-
 				Normalized,
-
 				"{Raw:?} normalization is idempotent"
 			);
 
-			assert_eq!(Normalized, Normalized.to_lowercase(), "{Raw:?} is lowercase");
+			assert_eq!(
+				Normalized,
+				Normalized.to_lowercase(),
+				"{Raw:?} is lowercase"
+			);
 
 			assert!(
 				!Normalized.contains('_')
 					&& !Normalized.contains('.')
 					&& !Normalized.contains('@'),
-
 				"{Raw:?} is canonical"
 			);
 		}
 
-		assert_eq!(NormalizeLanguage("zh-Hant-HK"), NormalizeLanguage("zh-Hant"));
+		assert_eq!(
+			NormalizeLanguage("zh-Hant-HK"),
+			NormalizeLanguage("zh-Hant")
+		);
 
 		assert_eq!(NormalizeLanguage("C"), NormalizeLanguage(""));
 
@@ -219,7 +201,6 @@ mod Test {
 
 		assert_eq!(
 			NormalizeLanguage("de_DE.UTF-8"),
-
 			NormalizeLanguage("de_DE.UTF-8@euro")
 		);
 	}
@@ -227,13 +208,12 @@ mod Test {
 	#[test]
 	fn resolves_configured_then_nls_then_environment_then_fallback() {
 		let Mutually_Exclusive = Language_Environment {
-			VSLANG:Some("fr_FR".to_string()),
+			VSLANG: Some("fr_FR".to_string()),
 			..Language_Environment::default()
 		};
 
 		assert_eq!(
 			ResolveLanguage(Some("de_DE.UTF-8"), &Mutually_Exclusive, None),
-
 			"de"
 		);
 
@@ -248,18 +228,18 @@ mod Test {
 		assert_eq!(ResolveLanguage(None, &NLS, None), "zh-cn");
 
 		let Invalid_NLS = Language_Environment {
-			VSCODE_NLS_CONFIG:Some("not-json".to_string()),
+			VSCODE_NLS_CONFIG: Some("not-json".to_string()),
 
-			VSLANG:Some("fr_FR".to_string()),
+			VSLANG: Some("fr_FR".to_string()),
 			..Language_Environment::default()
 		};
 
 		assert_eq!(ResolveLanguage(None, &Invalid_NLS, None), "fr");
 
 		let Posix = Language_Environment {
-			VSLANG:Some("  ".to_string()),
+			VSLANG: Some("  ".to_string()),
 
-			LC_ALL:Some("zh_TW.UTF-8".to_string()),
+			LC_ALL: Some("zh_TW.UTF-8".to_string()),
 			..Language_Environment::default()
 		};
 
@@ -268,17 +248,14 @@ mod Test {
 		assert_eq!(
 			ResolveLanguage(
 				None,
-
 				&Language_Environment::default(),
-
 				Some("fr_CA")
 			),
-
 			"fr"
 		);
 
 		let C = Language_Environment {
-			LANG:Some("C".to_string()),
+			LANG: Some("C".to_string()),
 			..Language_Environment::default()
 		};
 
@@ -286,7 +263,6 @@ mod Test {
 
 		assert_eq!(
 			ResolveLanguage(None, &Language_Environment::default(), None),
-
 			"en"
 		);
 	}

@@ -19,29 +19,27 @@
 /// One URI resolved against the scheme registry.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Resolved {
-
 	/// Lowercased scheme.
-	pub Scheme:String,
+	pub Scheme: String,
 
 	/// Authority text between `//` and the next `/`.
-	pub Authority:String,
+	pub Authority: String,
 
 	/// Remaining path, query and fragment text.
-	pub Path:String,
+	pub Path: String,
 
 	/// Matched registry row.
-	pub Row:&'static Row,
+	pub Row: &'static Row,
 
 	/// Requested ingress origin.
-	pub Origin:String,
+	pub Origin: String,
 
 	/// Whether the matched row allows the ingress origin.
-	pub OriginAllowed:bool,
+	pub OriginAllowed: bool,
 }
 
 /// Resolves one URI text against the registry.
-pub fn Fn(Text:&str, Origin:&str) -> Result<Resolved, Error> {
-
+pub fn Fn(Text: &str, Origin: &str) -> Result<Resolved, Error> {
 	let Scheme =
 		Extract::Fn(Text).ok_or_else(|| Error::InvalidURI(Text.to_string()))?;
 
@@ -58,14 +56,13 @@ pub fn Fn(Text:&str, Origin:&str) -> Result<Resolved, Error> {
 		Authority,
 		Path,
 		Row,
-		Origin:Origin.to_string(),
+		Origin: Origin.to_string(),
 		OriginAllowed,
 	})
 }
 
 /// Splits URI text after the first colon into authority and path.
-fn Split(Text:&str) -> (String, String) {
-
+fn Split(Text: &str) -> (String, String) {
 	let Trimmed = Text.trim();
 
 	let Rest = match Trimmed.find(':') {
@@ -87,4 +84,10 @@ fn Split(Text:&str) -> (String, String) {
 	}
 }
 
-use super::{Error::SchemeErrorEnum as Error, Extract, Find, Row::Row, Validate};
+use super::{
+	Error::SchemeErrorEnum as Error,
+	Extract,
+	Find,
+	Row::Row,
+	Validate,
+};

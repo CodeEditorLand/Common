@@ -2,10 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - `Trait: Environment::RuntimeEnvironment + Send + Sync` declares the `comments`
-//!   namespace surface: `CreateCommentController`, `DisposeCommentController`,
-//!   `CreateCommentThread`, `UpdateCommentThread`, `DisposeCommentThread` and
-//!   `RegisterCommentThreadView`.
+//! - `Trait: Environment::RuntimeEnvironment + Send + Sync` declares the
+//!   `comments` namespace surface: `CreateCommentController`,
+//!   `DisposeCommentController`, `CreateCommentThread`, `UpdateCommentThread`,
+//!   `DisposeCommentThread` and `RegisterCommentThreadView`.
 //! - `GetCommentThreads`, `SetCommentThreadCollapsibleState`,
 //!   `OnDidChangeCommentThreads` and `OnDidChangeActiveCommentThread` are
 //!   provided methods with honest empty defaults or
@@ -38,69 +38,72 @@ pub mod DTO;
 /// The `comments` namespace contract for an environment component:
 /// comment-controller lifecycle and comment-thread management.
 #[async_trait]
-pub trait ContractComments: Environment::RuntimeEnvironment + Send + Sync {
-
+pub trait ContractComments:
+	Environment::RuntimeEnvironment + Send + Sync {
 	/// Creates a comment controller and returns its handle.
 	async fn CreateCommentController(
 		&self,
 
-		ID:String,
+		ID: String,
 
-		Label:String,
+		Label: String,
 	) -> Result<u32, Common::ErrorCommon>;
 
 	/// Disposes the comment controller identified by `Handle`.
 	async fn DisposeCommentController(
 		&self,
 
-		Handle:u32,
+		Handle: u32,
 	) -> Result<(), Common::ErrorCommon>;
 
 	/// Creates a comment thread on `URI` and returns its handle.
 	async fn CreateCommentThread(
 		&self,
 
-		ControllerHandle:u32,
+		ControllerHandle: u32,
 
-		URI:Url,
+		URI: Url,
 
-		Range:Value,
+		Range: Value,
 
-		Comments:Vec<Value>,
+		Comments: Vec<Value>,
 	) -> Result<u32, Common::ErrorCommon>;
 
-	/// Applies a `DTO::Thread::CommentThreadUpdate::ThreadCommentThreadUpdate` value to a comment
-	/// thread.
+	/// Applies a `DTO::Thread::CommentThreadUpdate::ThreadCommentThreadUpdate`
+	/// value to a comment thread.
 	async fn UpdateCommentThread(
 		&self,
 
-		ThreadHandle:u32,
+		ThreadHandle: u32,
 
-		Update:Value,
+		Update: Value,
 	) -> Result<(), Common::ErrorCommon>;
 
 	/// Disposes the comment thread identified by `ThreadHandle`.
 	async fn DisposeCommentThread(
 		&self,
 
-		ThreadHandle:u32,
+		ThreadHandle: u32,
 	) -> Result<(), Common::ErrorCommon>;
 
 	/// Registers a comment-thread view for a controller.
 	async fn RegisterCommentThreadView(
 		&self,
 
-		ViewID:String,
+		ViewID: String,
 
-		ControllerHandle:u32,
+		ControllerHandle: u32,
 	) -> Result<(), Common::ErrorCommon>;
 
 	/// Returns every comment thread owned by `ControllerHandle`.
 	async fn GetCommentThreads(
 		&self,
 
-		ControllerHandle:u32,
-	) -> Result<Vec<DTO::Thread::CommentThread::ThreadCommentThread>, Common::ErrorCommon> {
+		ControllerHandle: u32,
+	) -> Result<
+		Vec<DTO::Thread::CommentThread::ThreadCommentThread>,
+		Common::ErrorCommon,
+	> {
 		let _ = ControllerHandle;
 
 		Ok(Vec::new())
@@ -113,14 +116,14 @@ pub trait ContractComments: Environment::RuntimeEnvironment + Send + Sync {
 	async fn SetCommentThreadCollapsibleState(
 		&self,
 
-		ThreadHandle:u32,
+		ThreadHandle: u32,
 
 		State:DTO::Thread::CommentThreadCollapsibleState::ThreadCommentThreadCollapsibleState,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = (ThreadHandle, State);
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Comments::SetCommentThreadCollapsibleState"
+			FeatureName: "Comments::SetCommentThreadCollapsibleState"
 				.to_string(),
 		})
 	}
@@ -130,12 +133,12 @@ pub trait ContractComments: Environment::RuntimeEnvironment + Send + Sync {
 	async fn OnDidChangeCommentThreads(
 		&self,
 
-		ListenerHandle:u32,
+		ListenerHandle: u32,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Comments::OnDidChangeCommentThreads".to_string(),
+			FeatureName: "Comments::OnDidChangeCommentThreads".to_string(),
 		})
 	}
 
@@ -144,20 +147,18 @@ pub trait ContractComments: Environment::RuntimeEnvironment + Send + Sync {
 	async fn OnDidChangeActiveCommentThread(
 		&self,
 
-		ListenerHandle:u32,
+		ListenerHandle: u32,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = ListenerHandle;
 
 		Err(Common::ErrorCommon::NotImplemented {
-			FeatureName:"Comments::OnDidChangeActiveCommentThread".to_string(),
+			FeatureName: "Comments::OnDidChangeActiveCommentThread".to_string(),
 		})
 	}
 }
 
 use async_trait::async_trait;
-
 use serde_json::Value;
-
 use url::Url;
 
 use crate::{Environment, Error::Common};
