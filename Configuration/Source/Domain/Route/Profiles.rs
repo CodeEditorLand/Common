@@ -7,7 +7,7 @@
 /// `Build::Resolution::Route::Parse`,
 /// `Derive::Transport::Extract::Entry::CommonRoute` and
 /// `Implementation::Derive::Fn` read it directly.
-pub const Const: [(&str, &str); 48] = [
+pub const Const: [(&str, &str); 47] = [
 	// Existing profiles.
 	("bundler-preparation", "Bundled"),
 	("debug", "Sidecar"),
@@ -24,7 +24,6 @@ pub const Const: [(&str, &str); 48] = [
 	// Profiles from `Land/.vscode/land-config.json` not listed above
 	// (Maintain `Build/Route` lifts them here so none is discarded).
 	("oxc-bundle", "Bundled"),
-	("swc-bundle", "Bundled"),
 	// Proposed route profiles (Variants note).
 	("debug-bundled", "Bundled"),
 	("debug-embedded", "Embedded"),
