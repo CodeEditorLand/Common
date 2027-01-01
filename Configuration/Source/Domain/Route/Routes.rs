@@ -115,7 +115,7 @@ pub const Const:[Descriptor; 45] = [
 		Compile: &["Server"],
 		Axes: Axes::None,
 		Policy: PolicyKind::Enum::Disabled,
-		Status: "declared",
+		Status: "wired",
 		Title: "Tauri webview + vanilla Node server",
 		Notes: "Tauri shell + vanilla server: Mountain spawns SideCar Node `serve.js` and points the webview at the server URL; no Cocoon/Wind bridge.",
 	},
@@ -810,6 +810,9 @@ pub fn Shape_Of(Name:&str) -> Option<Shape> {
 }
 
 /// The representative Wind route id for each of the 23 route presets.
+///
+/// `ServerNode` maps to `R1` (the wired pure Node server route); `R33` is the
+/// Headless route (`Workbench=None`), never a server workbench.
 pub const Representative:[(&str, &str); 23] = [
 	("Bundled", "R14"),
 	("BundledVinegRPCWeb", "R14"),
@@ -824,7 +827,7 @@ pub const Representative:[(&str, &str); 23] = [
 	("Remote", "R12"),
 	("Server", "R2"),
 	("ServerBrowser", "R1"),
-	("ServerNode", "R33"),
+	("ServerNode", "R1"),
 	("Sidecar", "R3"),
 	("Sky", "R25"),
 	("SkyVinegRPCWeb", "R25"),
@@ -895,6 +898,21 @@ pub fn Validate() -> Result<(), String> {
 		}
 		if Representative.iter().skip(Index + 1).any(|Each| Each.0 == Row.0) {
 			return Err(format!("duplicate representative preset {}", Row.0));
+		}
+		if let (Some(Preset), Some(Route)) = (super::Presets::Const.iter().find(|Each| Each.0 == Row.0), Find(Row.1)) {
+			if Preset.3 != Route.ExtensionHost {
+				return Err(format!("representative row {}: preset ExtensionHost={} disagrees with route {} ExtensionHost={}", Row.0, Preset.3, Row.1, Route.ExtensionHost));
+			}
+			if Preset.2 == "Server" {
+				let Server_Compile = Route.Compile.iter().any(|Each| *Each == "Server")
+					&& !Route.Compile.iter().any(|Each| matches!(*Each, "Static" | "IPC" | "ExtensionHost"));
+				if Route.Workbench != "Server" || Route.Transport != "ServerWS" || !Server_Compile {
+					return Err(format!("representative row {}: a Server workbench preset must map to a Server route with Workbench=Server, ExtensionHost=ServerNode, Transport=ServerWS and Compile=Server (got {} Workbench={} ExtensionHost={} Transport={} Compile={})", Row.0, Row.1, Route.Workbench, Route.ExtensionHost, Route.Transport, Route.Compile.join(",")));
+				}
+				if Route.Status != "wired" {
+					return Err(format!("representative row {}: the Server workbench route {} must declare Status=wired (got {})", Row.0, Row.1, Route.Status));
+				}
+			}
 		}
 	}
 	Ok(())
