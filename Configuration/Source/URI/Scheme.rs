@@ -19,9 +19,14 @@
 //! - `Resolve::Fn(Text, Origin) -> Result<Resolved, Error>`: extracts the
 //!   scheme, resolves the row, validates authority/path and reports whether the
 //!   named ingress `Origin` may use the scheme.
-//! - `Capability::ExternalOpen(Scheme) -> bool`: the single external-open
+//! - `Capability::ExternalOpen(Scheme) -> bool`: the editor-route external
 //!   scheme predicate behind `vscode.open`, `env.openExternal` and Sky's
 //!   `editor/openDocument` route.
+//! - `Capability::OpenExternal(Scheme) -> bool`: the single OS-open admission
+//!   policy consumed by Vine's `openExternal` handler, Mountain's
+//!   `NativeHost::OpenExternal` dispatch and Mountain's `urlHandler:open`:
+//!   external-open schemes, product deep links and custom extension/fallback
+//!   schemes; internal file, channel and webview schemes are refused.
 //! - `Origin::NavigationAllowed(Scheme, Host, CustomProtocols) -> bool`: the
 //!   webview navigation policy; `Origin::MayUse(Scheme, Origin) -> bool` is the
 //!   ingress-origin policy.
@@ -32,8 +37,9 @@
 //! ## Limits
 //!
 //! - Scheme comparison is ASCII-case-insensitive for row lookup; the
-//!   external-open predicate stays case-sensitive to preserve callers that pass
-//!   an already-lowercased scheme.
+//!   `ExternalOpen` editor-route predicate stays case-sensitive to preserve
+//!   callers that pass an already-lowercased scheme, while `OpenExternal`
+//!   resolves through `Find` and is therefore ASCII-case-insensitive.
 //! - A custom scheme's actual file-system or text-content provider remains
 //!   runtime state owned by Mountain's provider registries; the registry row
 //!   names the owner and the default policy only.

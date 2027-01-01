@@ -16,7 +16,7 @@
 //! - Nothing is compiled by Common itself: this file sits outside the crate
 //!   root (`Configuration/Source/Library.rs`) and is parsed by Maintain's
 //!   `Grammar::Template!` into `Template::Registry`, where
-//!   `::TemplateCore::Model::Struct` resolves to TemplateCore's model.
+//!   `::TemplateCore::Model::TemplateCoreModelRow` resolves to TemplateCore's model.
 //! - Does not validate `Model.Name` or `Model.URL`: both are passed to
 //!   Topcoat's `view!` as the model supplies them.
 //! - Does not lay out the index: `TemplateCore::Index` and `Template::Run` in

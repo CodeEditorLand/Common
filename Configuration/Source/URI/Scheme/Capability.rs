@@ -9,11 +9,20 @@
 //! - `ExternalOpen(Scheme) -> bool`: true when an exact row for `Scheme`
 //!   declares `ExternalOpen`; case-sensitive so callers that already lowercase
 //!   keep the historical predicate contract.
+//! - `OpenExternal(Scheme) -> bool`: the single OS-open admission policy for
+//!   the native external-open dispatch (Vine `openExternal`, Mountain
+//!   `NativeHost::OpenExternal` and `urlHandler:open`): true for a
+//!   syntactically valid scheme whose row family is `External`, `Product` or
+//!   `Custom` (external-open schemes, product deep links and custom
+//!   extension/fallback schemes); refuses `File`, `Untitled`, `Sky`, `Cocoon`,
+//!   `VSCode` and `Webview` internal schemes and invalid syntax.
 //!
 //! ## Limits
 //!
 //! - Capabilities describe policy, not runtime availability; a scheme whose
 //!   provider is not registered still fails at the provider registry.
+//! - `OpenExternal` resolves through `Find`, so it is ASCII-case-insensitive;
+//!   `ExternalOpen` stays the narrower case-sensitive editor-route predicate.
 
 /// One capability a URI scheme exposes.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -67,4 +76,21 @@ pub fn ExternalOpen(Scheme:&str) -> bool {
 			&& Each.Scheme == Scheme
 			&& Has(Each, SchemeCapabilityEnum::ExternalOpen)
 	})
+}
+
+/// Whether `Scheme` may be handed to the platform opener by the shared
+/// external-open dispatch (external-open schemes, product deep links and
+/// custom extension/fallback schemes; internal file, channel and webview
+/// schemes are refused).
+pub fn OpenExternal(Scheme:&str) -> bool {
+	if !super::Validate::SchemeSyntax(Scheme) {
+		return false;
+	}
+
+	matches!(
+		super::Find::Fn(Scheme).Family,
+		super::Row::Family::External
+			| super::Row::Family::Product
+			| super::Row::Family::Custom
+	)
 }

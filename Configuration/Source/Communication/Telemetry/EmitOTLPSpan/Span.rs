@@ -3,12 +3,9 @@
 //! ## Contract
 //!
 //! - `Fn(Name, StartNano, EndNano, Attributes)`: when `Allowed::OTLP::Fn()` is
-//!   `true` and the circuit breaker `Available::Static` is closed, resolves the
-//!   tier (`Client::TierStatic`, fallback `common`) and delegates one span to
-//!   `Console::Telemetry::Emit::Traces::Span_Gated::Fn` with its gate forced
-//!   open.
-//! - `MUST NOT` emit when `Allowed::OTLP::Fn()` is `false` or
-//!   `Available::Static` is open (mechanism: early `return`).
+//!   `true`, delegates one span to `EmitOTLPSpan::Send::Fn`.
+//! - `MUST NOT` emit when `Allowed::OTLP::Fn()` is `false` (mechanism: early
+//!   `return`); `Send::Fn` also refuses an open `Available::Static` breaker.
 //! - `MUST` pass no error to the exporter, so the span status is `Unset` (code
 //!   0) (mechanism: the `None` error argument).
 //! - `Payload::Fn(...) -> String`: builds the OTLP JSON body for one span:
@@ -22,7 +19,7 @@
 //! ## Limits
 //!
 //! - `Payload` is private and exercised only by the test module: `Fn` does not
-//!   call it, because emission goes through
+//!   call it, because emission goes through `EmitOTLPSpan::Send::Fn` and
 //!   `Console::Telemetry::Emit::Traces::Span_Gated::Fn`.
 //! - Does not consult `Endpoint::Parse::Fn`: the endpoint splitter is not on
 //!   the emit path; the breaker flag is read here, but only the exporter that
@@ -35,9 +32,7 @@ mod Payload;
 
 /// Emit one OTLP span as a raw HTTP POST to the OTLP collector.
 ///
-/// Delegates to `Console::Telemetry::Emit::Traces::Span_Gated::Fn` with the
-/// gate forced open once `Allowed::OTLP::Fn()` has passed and the `Available`
-/// circuit breaker is closed.
+/// Delegates to `EmitOTLPSpan::Send::Fn` once `Allowed::OTLP::Fn()` has passed.
 ///
 /// `StartNano` / `EndNano` are wall-clock (not monotonic) nanosecond
 /// timestamps - use `Now::Fn()` from the caller's start.
@@ -48,21 +43,11 @@ mod Payload;
 /// * `EndNano` - Wall-clock end timestamp in nanoseconds.
 /// * `Attributes` - Key-value pairs of span attributes.
 pub fn Fn(Name:&str, StartNano:u64, EndNano:u64, Attributes:&[(&str, &str)]) {
-	if !Allowed::OTLP::Fn()
-		|| !Available::Static.load(std::sync::atomic::Ordering::Relaxed)
-	{
+	if !Allowed::OTLP::Fn() {
 		return;
 	}
 
-	Console::Telemetry::Emit::Traces::Span_Gated::Fn(
-		Name,
-		Client::TierStatic.get().map(|T| T.AsStr()).unwrap_or("common"),
-		StartNano,
-		EndNano,
-		Attributes,
-		None,
-		true,
-	);
+	Send::Fn(Name, StartNano, EndNano, Attributes, None);
 }
 
 /// Proves the payload uses the OTLP field names, carries an `Unset` status,
@@ -70,4 +55,4 @@ pub fn Fn(Name:&str, StartNano:u64, EndNano:u64, Attributes:&[(&str, &str)]) {
 #[cfg(test)]
 mod Test;
 
-use crate::Telemetry::{Allowed, Client, EmitOTLPSpan::Available};
+use crate::Telemetry::{Allowed, EmitOTLPSpan::Send};

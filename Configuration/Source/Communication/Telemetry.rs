@@ -3,17 +3,22 @@
 //! ## Contract
 //!
 //! - Schema index: declares the `Telemetry` namespace and its `Allowed`,
-//!   `Capture`, `Client`, `Configuration`, `EmitOTLPSpan`, `Initialize`,
-//!   `Schema`, `Tier` and `Traceparent` children only.
+//!   `Capture`, `Client`, `Configuration`, `Consent`, `Delivery`,
+//!   `EmitOTLPSpan`, `Initialize`, `Schema`, `Tier` and `Traceparent` children
+//!   only.
 //! - `MUST NOT` define items here; each child owns its behaviour and refusals.
 //!
 //! ## Limits
 //!
 //! - Nothing at this level: declaration file; `Allowed` owns the gates,
 //!   `Configuration` the environment names, `Capture` and `EmitOTLPSpan` the
-//!   OTLP emit paths.
-//! - Capture is a no-op unless the build has `debug_assertions` and the runtime
-//!   gates are open: `Allowed::OTLP::Fn` returns `false` otherwise.
+//!   OTLP emit paths, `Consent` the typed telemetry-level decision and
+//!   `Delivery` the consent-gated off-device sender.
+//! - Dev capture is a no-op unless the build has `debug_assertions` and the
+//!   runtime gates are open: `Allowed::OTLP::Fn` returns `false` otherwise.
+//! - Off-device delivery requires runtime consent (`Consent::Allows`) and the
+//!   runtime `Capture`/`Emit` gates (`Allowed::Delivery::Fn`); it does not
+//!   require `debug_assertions`.
 //! - Mountain keeps its own compile-time OTLP constants
 //!   (`Binary/Build/Telemetry`); the other Elements import this module.
 
@@ -25,6 +30,12 @@ pub mod Client;
 
 /// Runtime telemetry configuration reader.
 pub mod Configuration;
+
+/// Runtime telemetry consent decision (level and product switch).
+pub mod Consent;
+
+/// Consent-gated off-device telemetry delivery.
+pub mod Delivery;
 
 /// Raw HTTP OTLP span exporter.
 pub mod EmitOTLPSpan;

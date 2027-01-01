@@ -4,8 +4,9 @@
 //!
 //! - The authored table MUST pass validation and expose exact, `vscode-*`
 //!   prefix and `Custom` fallback rows.
-//! - External-open, webview-navigation, custom-protocol and ingress-origin
-//!   policy MUST derive from the table.
+//! - External-open (`Capability::ExternalOpen` editor route and
+//!   `Capability::OpenExternal` OS-open admission), webview-navigation,
+//!   custom-protocol and ingress-origin policy MUST derive from the table.
 //! - Resolution MUST refuse an invalid URI and enforce authority/path rules.
 
 #![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
@@ -62,6 +63,48 @@ fn External_Open_Schemes_Match_The_Former_Local_List() {
 		"my-extension",
 	] {
 		assert!(!Capability::ExternalOpen(Scheme), "{Scheme}");
+	}
+}
+
+#[test]
+fn Open_External_Admission_Admits_External_DeepLink_And_Custom_Schemes() {
+	for Scheme in [
+		"http",
+		"https",
+		"mailto",
+		"ftp",
+		"tel",
+		"ssh",
+		"slack",
+		"vscode",
+		"fcd",
+		"land",
+		"fiddee",
+		"git",
+		"inmemory",
+		"my-extension",
+		"HTTP",
+	] {
+		assert!(Capability::OpenExternal(Scheme), "{Scheme}");
+	}
+
+	for Scheme in [
+		"",
+		"file",
+		"untitled",
+		"sky",
+		"cocoon",
+		"vscode-userdata",
+		"vscode-settings",
+		"vscode-remote",
+		"vscode-webview",
+		"vscode-chat-code-block",
+		"tauri",
+		"data",
+		"ipc",
+		"1bad",
+	] {
+		assert!(!Capability::OpenExternal(Scheme), "{Scheme}");
 	}
 }
 
