@@ -3,7 +3,7 @@
 //! ## Contract
 //!
 //! - `Row::Struct`: `Service`, `DefaultPort`, `Host`, `EnvironmentOverride`,
-//!   `Aliases`, `Protocol` and `Owner` — the only declaration of a fixed
+//!   `Aliases`, `Protocol` and `Owner` - the only declaration of a fixed
 //!   loopback port.
 //! - `Table::Rows`: the authored rows for Mountain gRPC, Cocoon gRPC, Air gRPC,
 //!   Grove gRPC, the Mountain DebugREPL server, its functional-smoke probe

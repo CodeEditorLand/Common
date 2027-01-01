@@ -23,7 +23,7 @@
  *   table directory.
  * - `flags cross-Element Rust path and include directives`: a Rust `#[path = "..."]` or
  *   `include!("...")` that resolves into another Element is reported; the baseline is
- *   empty — every cross-Element Rust path/include edge is forbidden.
+ *   empty - every cross-Element Rust path/include edge is forbidden.
  *
  * ## Limits
  *

@@ -10,7 +10,7 @@
 //!   (with the Windows override), the `COMSPEC`/Git Bash probes, the shell
 //!   integration injection recipe and the upstream citation.
 //! - `Family`: `Posix`, `Windows` or `General`.
-//! - `LandType`: `Unknown`, `Bash`, `Fish`, `PowerShell` or `Zsh` — the values
+//! - `LandType`: `Unknown`, `Bash`, `Fish`, `PowerShell` or `Zsh` - the values
 //!   of `Common::Services::Surface::Terminal::ShellIntegration::DTO::TerminalShellType::Enum`.
 //! - `InjectionKind`: `ArgumentsAfter` (bash `--init-file`), `InitCommand`
 //!   (fish `--init-command source`), `ZdotDirectory` (zsh temporary `ZDOTDIR`)

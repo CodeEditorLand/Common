@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Enum`: `Any`, `Windows` or `Unix` — the platform a terminal registry row
+//! - `Enum`: `Any`, `Windows` or `Unix` - the platform a terminal registry row
 //!   applies to.
 //! - `Current() -> Enum`: compile-time host platform through `Hosted::Platform`
 //!   (`Windows` when `Is_Windows`, otherwise `Unix`).
