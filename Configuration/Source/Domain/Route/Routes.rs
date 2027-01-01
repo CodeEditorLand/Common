@@ -168,8 +168,8 @@ pub const Const:[Descriptor; 45] = [
 		Axes: Axes::None,
 		Policy: PolicyKind::Enum::Disabled,
 		Status: "declared",
-		Title: "Tauri webview + Cocoon/WASM extension host variant",
-		Notes: "Grove WASM extension host (API parity unfinished); Wind renderer `TauriChannelClient` for the vanilla workbench.",
+		Title: "Tauri webview + Grove WASM extension host variant",
+		Notes: "Grove WASM extension host launched by Mountain's Grove sidecar via the `ExtensionHostGrove` feature; Wind renderer `TauriChannelClient` for the vanilla workbench; policy Disabled because the Vine gRPC/Cocoon relay is not in this route (runtime launch probe pending).",
 	},
 	Descriptor {
 		ID: "R7",
@@ -325,7 +325,7 @@ pub const Const:[Descriptor; 45] = [
 		Policy: PolicyKind::Enum::Disabled,
 		Status: "declared",
 		Title: "Grove WASM in webview/worker",
-		Notes: "Grove WASM in webview/worker (no Node sidecar; WASM extensions only); browser polyfill renderer.",
+		Notes: "Grove WASM in webview/worker (Grove sidecar; WASM extensions only; no Cocoon Node sidecar); browser polyfill renderer; policy Disabled because the Vine gRPC/Cocoon relay is not in this route (runtime launch probe pending).",
 	},
 	Descriptor {
 		ID: "R19",
