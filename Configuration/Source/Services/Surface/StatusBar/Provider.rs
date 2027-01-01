@@ -42,6 +42,7 @@ pub trait StatusBarProviderTrait:
 	/// Returns `Err(Common::Enum)` when the host cannot apply the entry.
 	async fn SetStatusBarEntry(
 		&self,
+
 		Entry: StatusBarDTORow,
 	) -> Result<(), Common::ErrorCommon>;
 

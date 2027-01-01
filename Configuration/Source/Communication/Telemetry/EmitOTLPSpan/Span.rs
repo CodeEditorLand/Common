@@ -44,8 +44,11 @@ mod Payload;
 /// * `Attributes` - Key-value pairs of span attributes.
 pub fn Fn(
 	Name: &str,
+
 	StartNano: u64,
+
 	EndNano: u64,
+
 	Attributes: &[(&str, &str)],
 ) {
 	if !Allowed::OTLP::Fn() {

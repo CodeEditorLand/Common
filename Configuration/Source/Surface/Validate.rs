@@ -317,6 +317,7 @@ pub mod Conform {
 	/// member.
 	pub fn Coverage(
 		Rows: &[super::super::Descriptor::Struct],
+
 		Required: &[(super::super::SurfaceKind, &str, &str)],
 	) -> Result<(), String> {
 		super::Rows(Rows)?;
@@ -658,6 +659,7 @@ pub fn Families() -> Result<(), String> {
 /// provenance, closed mapping dimensions and required category coverage.
 pub fn Catalog(
 	Catalog: &super::TypeShape::ShapeFactCatalog,
+
 	Required: &[super::TypeShape::ShapeCategory::Enum],
 ) -> Result<(), String> {
 	use super::TypeShape::{Map, ShapeCategory};
@@ -782,7 +784,9 @@ pub fn Catalog(
 /// Proves the version-diff and overlay invariants.
 pub fn Version_Overlay(
 	Left: &super::TypeShape::ShapeFactCatalog,
+
 	Right: &super::TypeShape::ShapeFactCatalog,
+
 	Overlay: &super::TypeShape::CompatibilityOverlay,
 ) -> Result<(), String> {
 	let Diff = super::TypeShape::Diff(Left, Right);

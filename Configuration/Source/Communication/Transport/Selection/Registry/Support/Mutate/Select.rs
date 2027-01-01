@@ -4,6 +4,7 @@ impl SelectionRegistry {
 	/// Selects a transport by name as the active transport.
 	pub async fn Select(
 		&mut self,
+
 		Name: &str,
 	) -> Result<(), Error::MessageErrorRow> {
 		C!(Guard(

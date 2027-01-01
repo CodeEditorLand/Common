@@ -80,6 +80,7 @@ pub trait OutputManagerTrait:
 	/// Clears all content from the specified output channel.
 	async fn Clear(
 		&self,
+
 		ChannelIdentifier: String,
 	) -> Result<(), Common::ErrorCommon>;
 
@@ -101,6 +102,7 @@ pub trait OutputManagerTrait:
 	/// dispose of it. The channel can be revealed again later.
 	async fn Close(
 		&self,
+
 		ChannelIdentifier: String,
 	) -> Result<(), Common::ErrorCommon>;
 

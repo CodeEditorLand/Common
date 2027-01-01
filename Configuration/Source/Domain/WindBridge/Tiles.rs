@@ -66,9 +66,13 @@ pub type WindBridgeTile = Notice::Row<WindBridgeTileSchema>;
 /// identity.
 fn Build_Tile(
 	Surface: &'static str,
+
 	Method: &'static str,
+
 	Kind: TileKind::Enum,
+
 	Path: &'static str,
+
 	Evidence: &'static str,
 ) -> WindBridgeTile {
 	WindBridgeTile::From_Body(

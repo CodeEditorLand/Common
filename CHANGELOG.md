@@ -1,10 +1,10 @@
 # Changelog - [`Common`][Common] 🧑🏻‍🏭
 
-[`Common`][Common] 🧑🏻‍🏭 is our abstract core library - the Rust crate that holds the
-trait definitions, the `ActionEffect` system, and the DTOs every other element
-in the fleet shares. If a shape is spoken across the IPC boundary, it lives
-here. This file records what we built in our voice, version by version. Format
-adapted from [Keep a Changelog](https://keepachangelog.com/).
+[`Common`][Common] 🧑🏻‍🏭 is our abstract core library - the Rust crate that holds
+the trait definitions, the `ActionEffect` system, and the DTOs every other
+element in the fleet shares. If a shape is spoken across the IPC boundary, it
+lives here. This file records what we built in our voice, version by version.
+Format adapted from [Keep a Changelog](https://keepachangelog.com/).
 
 ## [v2.1] - Full Workbench Lift
 

@@ -88,6 +88,7 @@ pub trait ContractRegistryTrait:
 	/// * `Handle`: The unique handle of the provider registration to remove.
 	async fn UnregisterProvider(
 		&self,
+
 		Handle: u32,
 	) -> Result<(), Common::ErrorCommon>;
 

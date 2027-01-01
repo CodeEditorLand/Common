@@ -54,6 +54,7 @@ pub trait WorkbenchNotebook:
 	/// Saves the notebook at `URI` and reports whether the save completed.
 	async fn SaveNotebookDocument(
 		&self,
+
 		URI: Url,
 	) -> Result<bool, Common::ErrorCommon>;
 

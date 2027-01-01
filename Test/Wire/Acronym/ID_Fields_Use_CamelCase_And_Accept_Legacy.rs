@@ -96,6 +96,7 @@ fn Fn() {
 
 	let Pick = QuickPickSession {
 		ID: 9,
+
 		Value: "o".to_string(),
 		..Default::default()
 	};

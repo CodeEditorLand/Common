@@ -161,6 +161,7 @@ pub trait Gate {
 	/// Refuses an invalid descriptor row.
 	fn Check(
 		&self,
+
 		Descriptor: &super::Descriptor::Struct,
 	) -> Result<(), String>;
 }
@@ -172,6 +173,7 @@ pub struct DescriptorGate;
 impl Gate for DescriptorGate {
 	fn Check(
 		&self,
+
 		Descriptor: &super::Descriptor::Struct,
 	) -> Result<(), String> {
 		super::Validate::Descriptor(Descriptor)
@@ -361,6 +363,7 @@ impl<P: CommunicationPattern> Bridge<P> {
 	/// struct.
 	pub fn New(
 		Descriptor: super::Descriptor::Struct,
+
 		Transport: P::Transport,
 	) -> Self {
 		Self { Inner: Surface::New(Descriptor), Transport }

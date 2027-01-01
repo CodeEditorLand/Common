@@ -9,6 +9,7 @@
 /// file cannot be read or scanned.
 pub fn Fn(
 	Root: &Path,
+
 	Silent_Scan: bool,
 ) -> Result<Summary::ReportSummaryRow, String> {
 	let Configuration = Root.join("Configuration");

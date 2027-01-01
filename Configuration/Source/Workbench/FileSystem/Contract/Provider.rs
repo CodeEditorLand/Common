@@ -68,6 +68,7 @@ pub trait ContractProviderTrait:
 	/// Returns metadata for the resource at `URI`.
 	async fn Stat(
 		&self,
+
 		URI: Url,
 	) -> Result<Stat::DTOStat, Common::ErrorCommon>;
 
@@ -81,13 +82,16 @@ pub trait ContractProviderTrait:
 	/// Creates the directory at `URI`.
 	async fn CreateDirectory(
 		&self,
+
 		URI: Url,
 	) -> Result<(), Common::ErrorCommon>;
 
 	/// Deletes the resource at `URI`.
 	async fn Delete(
 		&self,
+
 		URI: Url,
+
 		Options: Value,
 	) -> Result<(), Common::ErrorCommon>;
 

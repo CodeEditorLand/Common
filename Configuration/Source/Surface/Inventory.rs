@@ -387,9 +387,13 @@ fn Channel_Of(ID: &str, Row: &Row) -> Channel {
 
 fn Compatibility_Facet(
 	Subject: &str,
+
 	Provider: &str,
+
 	Status: &str,
+
 	Source: &str,
+
 	Provenance: &str,
 ) -> Facet {
 	let Facet_ID = format!("{Subject}/Compatibility");

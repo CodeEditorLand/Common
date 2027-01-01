@@ -4,6 +4,7 @@ impl MessageConfiguration {
 	/// Alias for `AddForbiddenTransport`.
 	pub fn WithForbiddenTransport(
 		self,
+
 		TransportKind: Type::TransportMessageEnum,
 	) -> Self {
 		self.AddForbiddenTransport(TransportKind)

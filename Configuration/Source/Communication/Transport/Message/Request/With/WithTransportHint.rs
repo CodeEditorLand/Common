@@ -4,6 +4,7 @@ impl MessageRequestRow {
 	/// Sets the preferred transport type.
 	pub fn WithTransportHint(
 		mut self,
+
 		TransportKind: Type::TransportMessageEnum,
 	) -> Self {
 		self.TransportHint = Some(TransportKind);

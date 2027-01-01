@@ -458,6 +458,7 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 
 			this.Items.set(
 				Key,
+
 				CreateOwnershipEntry<Value>({ ...Existing.Body, Value }),
 			);
 
@@ -534,6 +535,7 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 
 		this.Items.set(
 			Key,
+
 			CreateOwnershipEntry<Value>({ ...Existing.Body, Value }),
 		);
 
@@ -783,6 +785,7 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 
 		this.Items.set(
 			Key,
+
 			CreateOwnershipEntry<Value>({
 				...Existing.Body,
 				DomHandle: Handle,
@@ -846,6 +849,7 @@ export class ObjectOwnershipRegistry<Value = unknown> {
 
 		this.Items.set(
 			Key,
+
 			CreateOwnershipEntry<Value>({
 				...Existing.Body,
 				DomHandle: undefined,

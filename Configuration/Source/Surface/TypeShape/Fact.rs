@@ -1170,6 +1170,7 @@ impl ShapeFactCatalog {
 	/// Every fact of one category.
 	pub fn By_Category(
 		&self,
+
 		Category: ShapeCategory::Enum,
 	) -> Vec<&ShapeFact> {
 		self.Facts.iter().filter(|Each| Each.Category() == Category).collect()
@@ -1186,10 +1187,15 @@ pub mod Extract {
 	/// Builds one Declaration fact from a typed declaration row.
 	pub fn Declaration(
 		Name: &str,
+
 		Kind: super::super::DeclarationKind::Enum,
+
 		Text: &str,
+
 		Source: &str,
+
 		Provenance: &str,
+
 		Weight: u32,
 	) -> super::ShapeFact {
 		let Type = super::super::Parse::Declaration(Name, Kind, Text);
@@ -1209,10 +1215,15 @@ pub mod Extract {
 	/// signature rows.
 	pub fn Protocol(
 		Shape: &str,
+
 		Channel: &str,
+
 		Methods: Vec<(&str, &str, bool, bool)>,
+
 		Source: &str,
+
 		Provenance: &str,
+
 		Weight: u32,
 	) -> super::ShapeFact {
 		let Rows: Vec<super::ProtocolMethodFact> = Methods
@@ -1242,8 +1253,11 @@ pub mod Extract {
 	/// Builds one Command fact.
 	pub fn Command(
 		Command: &str,
+
 		Source: &str,
+
 		Provenance: &str,
+
 		Weight: u32,
 	) -> super::ShapeFact {
 		super::ShapeFact::Command(super::CommandFact {
@@ -1258,8 +1272,11 @@ pub mod Extract {
 	/// Builds one ContextKey fact.
 	pub fn Context_Key(
 		Key: &str,
+
 		Source: &str,
+
 		Provenance: &str,
+
 		Weight: u32,
 	) -> super::ShapeFact {
 		super::ShapeFact::ContextKey(super::ContextKeyFact {
@@ -1274,9 +1291,13 @@ pub mod Extract {
 	/// Builds one Contribution fact.
 	pub fn Contribution(
 		Kind: &str,
+
 		Name: &str,
+
 		Source: &str,
+
 		Provenance: &str,
+
 		Weight: u32,
 	) -> super::ShapeFact {
 		super::ShapeFact::Contribution(super::ContributionFact {
@@ -1292,10 +1313,15 @@ pub mod Extract {
 	/// Builds one BuildProfile shape fact.
 	pub fn Build_Profile(
 		Profile: &str,
+
 		Tier: &str,
+
 		Capability: &str,
+
 		Source: &str,
+
 		Provenance: &str,
+
 		Weight: u32,
 	) -> super::ShapeFact {
 		super::ShapeFact::BuildProfile(super::BuildProfileShapeFact {
@@ -1312,9 +1338,13 @@ pub mod Extract {
 	/// Builds one Version shape fact.
 	pub fn Version(
 		Version: &str,
+
 		Digest: &str,
+
 		Source: &str,
+
 		Provenance: &str,
+
 		Weight: u32,
 	) -> super::ShapeFact {
 		super::ShapeFact::Version(super::VersionShapeFact {
@@ -1431,8 +1461,11 @@ pub struct CompatibilityOverlay {
 /// Builds the typed compatibility overlay between an older and a newer catalog.
 pub fn Overlay(
 	Left: &ShapeFactCatalog,
+
 	Right: &ShapeFactCatalog,
+
 	From_Version: &str,
+
 	To_Version: &str,
 ) -> CompatibilityOverlay {
 	let Diff = Diff(Left, Right);

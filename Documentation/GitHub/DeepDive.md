@@ -465,8 +465,8 @@ into `Project`, `Quality` and `Surface`. Both keep the original
 | `Transport::Time::Correlation` | UUID correlation ids                                                                                                                                                                                                                                                                                                                                                                   |
 
 [`Maintain`][Maintain] 💪🏻 derives manifest rows from [`Rest`][Rest] ⛱️ facts,
-[`Common`][Common] 🧑🏻‍🏭 IPC/SkyEvent registries and Domain Route tables, the derived
-protocol rows in `Target/Knowledge.redb`, and Maintain's ReverseRoutes,
+[`Common`][Common] 🧑🏻‍🏭 IPC/SkyEvent registries and Domain Route tables, the
+derived protocol rows in `Target/Knowledge.redb`, and Maintain's ReverseRoutes,
 HandlerRegistry, EffectClaims and ChannelServer tables, and emits the tables;
 the manifest module owns the schema and static checks only. Concrete gRPC, IPC
 and WASM strategies live in [`Grove`][Grove] 🌳; the gRPC wire is the
@@ -542,20 +542,20 @@ microseconds. `Span::Fn` passes no error to the exporter, so the span status is
 assembly through `Compositional::Element_Assembly!`: twelve materials,
 `Requires: ["clock"]` and `Provides: ["contracts"]`.
 
-| Material              | Division                | Operation | Input → Output     |
-| --------------------- | ----------------------- | --------- | ------------------ |
-| `Document`            | Notation                | Encode    | document → text    |
-| `Workspace`           | Archive                 | Index     | root → workspace   |
-| `FileSystem`          | Archive                 | Store     | path → entry       |
+| Material              | Division                  | Operation | Input → Output     |
+| --------------------- | ------------------------- | --------- | ------------------ |
+| `Document`            | Notation                  | Encode    | document → text    |
+| `Workspace`           | Archive                   | Index     | root → workspace   |
+| `FileSystem`          | Archive                   | Store     | path → entry       |
 | `Command`             | [`Exchange`][Exchange] 🔁 | Deliver   | request → response |
-| `ExtensionManagement` | Formation               | Bind      | parts → extension  |
-| `Terminal`            | Motion                  | Invoke    | command → process  |
-| `Webview`             | Interaction             | Render    | view → frame       |
+| `ExtensionManagement` | Formation                 | Bind      | parts → extension  |
+| `Terminal`            | Motion                    | Invoke    | command → process  |
+| `Webview`             | Interaction               | Render    | view → frame       |
 | `IPC`                 | [`Exchange`][Exchange] 🔁 | Route     | message → channel  |
-| `Diagnostic`          | Evidence                | Explain   | source → report    |
-| `Telemetry`           | Evidence                | Measure   | sample → series    |
-| `Keybinding`          | Formation               | Bind      | key → command      |
-| `Surface`             | Formation               | Bind      | identity → path    |
+| `Diagnostic`          | Evidence                  | Explain   | source → report    |
+| `Telemetry`           | Evidence                  | Measure   | sample → series    |
+| `Keybinding`          | Formation                 | Bind      | key → command      |
+| `Surface`             | Formation                 | Bind      | identity → path    |
 
 `Configuration/Source/Runtime/Export.rs` declares [`Common`][Common] 🧑🏻‍🏭's custom
 export dialect `common.contract@0.1|contract,dto` and the `contract` and `dto`
@@ -593,9 +593,9 @@ shared by every product Element:
   `<Name>_boundary refused: <detail>`.
 - `Scan::Scan_Text::Fn` strips line comments outside string and char literals;
   the gate scans text, not a Rust AST.
-- The token exception allows [`Rest`][Rest] ⛱️'s schema writer to write the schema
-  artifact; every other forbidden-token reference stays forbidden, and product
-  gates read the [`Maintain`][Maintain] 💪🏻-owned generated tables.
+- The token exception allows [`Rest`][Rest] ⛱️'s schema writer to write the
+  schema artifact; every other forbidden-token reference stays forbidden, and
+  product gates read the [`Maintain`][Maintain] 💪🏻-owned generated tables.
 
 `Configuration/Source/Runtime/Surface.rs` owns the surface identity grammar (the
 `VSCodeAPI`, `ExtHostRPC`, `MainThreadRPC`, `Node`, `VSCode` and `Other` forms)
@@ -643,9 +643,9 @@ re-listing paths or names.
 | `Probe::Extensions`   | Extension scan policy, gallery and VSIX layout                                                | Extension scanner                                                                |
 | `Probe::Environment`  | Debug-server, diagnostics and terminal environment policy                                     | Terminal handlers and debug server                                               |
 | `Profile::Layout`     | User-data directories and default files under the app-data root                               | [`Mountain`][Mountain] ⛰️ `Binary::Main::AppLifecycle`                           |
-| `RouteShell::Row`     | [`Sky`][Sky] 🌌 shell variants mapped onto [`Wind`][Wind] 🍃's route catalog                    | [`Rest`][Rest] ⛱️ `Fact::RouteShell` and the generated route-shell table         |
+| `RouteShell::Row`     | [`Sky`][Sky] 🌌 shell variants mapped onto [`Wind`][Wind] 🍃's route catalog                  | [`Rest`][Rest] ⛱️ `Fact::RouteShell` and the generated route-shell table         |
 | `LifecyclePhase::Row` | VS Code lifecycle phases reflected as rows                                                    | [`Rest`][Rest] ⛱️ `Fact::LifecyclePhase` and the generated lifecycle-phase table |
-| `TauriConfig::Row`    | [`Mountain`][Mountain] ⛰️'s Tauri configuration entries reflected as key rows                   | [`Rest`][Rest] ⛱️ `Fact::TauriConfig` and the generated Tauri-config table       |
+| `TauriConfig::Row`    | [`Mountain`][Mountain] ⛰️'s Tauri configuration entries reflected as key rows                 | [`Rest`][Rest] ⛱️ `Fact::TauriConfig` and the generated Tauri-config table       |
 
 ---
 

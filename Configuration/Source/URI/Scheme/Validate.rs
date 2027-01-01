@@ -154,7 +154,9 @@ fn IsDrivePath(Path: &str) -> bool {
 /// Validates one authority and path against a row's rules.
 pub fn AuthorityPath(
 	Row: &Row,
+
 	Authority: &str,
+
 	Path: &str,
 ) -> Result<(), Error> {
 	match Row.Authority {

@@ -1652,7 +1652,9 @@ fn Push_Rust_Enum(Out: &mut String, Name: &str, Variants: &[(&str, &str)]) {
 /// Append one generated TypeScript enum object and type alias.
 fn Push_TypeScript_Enum(
 	Out: &mut String,
+
 	Name: &str,
+
 	Variants: &[(&str, &str)],
 ) {
 	Out.push_str("export const ");

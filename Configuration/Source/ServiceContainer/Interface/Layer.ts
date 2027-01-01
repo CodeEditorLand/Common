@@ -38,6 +38,7 @@ type Type<T> = Container<ServiceLayerKind<T>>;
 export const CreateServiceLayerRow = <T>(Body: ServiceLayerBody<T>): Type<T> =>
 	CreateContainer<ServiceLayerKind<T>>(
 		`ServiceLayer:${String(Body.token)}`,
+
 		Body,
 	);
 

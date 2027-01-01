@@ -7,6 +7,7 @@ impl SelectionRegistry {
 	/// must not stay selected by name.
 	pub async fn Unregister(
 		&mut self,
+
 		Name: &str,
 	) -> Result<(), Error::MessageErrorRow> {
 		let TransportOption = self.Transports.remove(Name);

@@ -89,7 +89,9 @@ impl Counts {
 
 fn Link_Of<R: crate::Notice::Relation>(
 	From: &str,
+
 	To: &str,
+
 	Label: &str,
 ) -> crate::Notice::Link<R> {
 	crate::Notice::Link::<R>::New(
@@ -358,7 +360,9 @@ pub fn Verify(Closure: &GapGraphRow) -> Result<(), String> {
 pub fn Measure(Closure: &GapGraphRow) -> Counts {
 	Counts {
 		Surface: crate::Notice::ContainerCount(Closure.Surface.len() as u64),
+
 		Gaps: crate::Notice::ContainerCount(Closure.Gaps.len() as u64),
+
 		Edges: crate::Notice::ContainerCount(
 			(Closure.Owns.len()
 				+ Closure.Encodes.len()
@@ -505,6 +509,7 @@ fn Collect<R: crate::Notice::Relation>(
 
 fn Check_Edges(
 	Edges: &[(&str, &str, &str)],
+
 	Sources: &std::collections::BTreeSet<String>,
 ) -> Result<(), String> {
 	for &(Source, Target, Label) in Edges {

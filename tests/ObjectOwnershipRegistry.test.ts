@@ -332,8 +332,11 @@ describe("ObjectOwnershipRegistry", () => {
 
 		const Upserted = Ledger.Upsert(
 			"command",
+
 			"save",
+
 			"extension:one",
+
 			"v2",
 		);
 

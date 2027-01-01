@@ -80,6 +80,7 @@ pub trait TerminalProviderTrait:
 	/// * `TerminalID`: The unique identifier of the terminal to dispose of.
 	async fn DisposeTerminal(
 		&self,
+
 		TerminalID: u64,
 	) -> Result<(), Common::ErrorCommon>;
 
@@ -103,6 +104,7 @@ pub trait TerminalProviderTrait:
 	/// * `TerminalID`: The unique identifier of the terminal to hide.
 	async fn HideTerminal(
 		&self,
+
 		TerminalID: u64,
 	) -> Result<(), Common::ErrorCommon>;
 

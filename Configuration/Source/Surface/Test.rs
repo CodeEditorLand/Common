@@ -4,8 +4,11 @@
 
 fn Sample(
 	Kind: Kind::Enum,
+
 	Pattern: Pattern::Enum,
+
 	Shape: &str,
+
 	Member: &str,
 ) -> Descriptor::Struct {
 	Descriptor::Struct {
@@ -100,8 +103,11 @@ fn Sample(
 
 fn Closed(
 	Kind: Kind::Enum,
+
 	Pattern: Pattern::Enum,
+
 	Shape: &str,
+
 	Member: &str,
 ) -> Descriptor::Struct {
 	Sample(Kind, Pattern, Shape, Member)
@@ -863,12 +869,17 @@ fn Process_Coverage_Gate_Rejects_Disabled_Process() {
 fn Process_Pipeline_Rejects_Broken_Stage_Chain() {
 	let Pipeline = Process::Pipeline {
 		ID: String::from("pipeline/main"),
+
 		Stages: vec![Process::Stage {
 			Process: String::from("Main"),
+
 			Input_Buffer: String::from("SurfaceDescriptor"),
+
 			Output_Buffer: String::from("SurfaceDescriptor"),
 		}],
+
 		Input_Schema: String::from("SurfaceDescriptor"),
+
 		Output_Schema: String::from("SurfaceDescriptor"),
 	};
 
@@ -1041,6 +1052,7 @@ fn Surface_Mapping_Families_RoundTrip() {
 
 fn Shape_Description(
 	Name: &str,
+
 	Kind: TypeShape::ShapeDescriptionKind::Enum,
 ) -> TypeShape::ShapeDescription {
 	TypeShape::ShapeDescription {
@@ -1054,8 +1066,11 @@ fn Shape_Description(
 
 		Members: vec![TypeShape::ShapeDescriptionMember {
 			Name: String::from("Field"),
+
 			Kind: TypeShape::ShapeDescriptionKind::Enum::Field,
+
 			Type: String::from("String"),
+
 			Optional: false,
 		}],
 
@@ -1085,17 +1100,27 @@ fn Full_Catalog() -> TypeShape::DescriptionCatalog {
 fn Inventory_Row(ID: &str) -> Inventory::Row {
 	Inventory::Row {
 		ID: ID.to_string(),
+
 		Plane: String::from("RendererMain"),
+
 		Mechanism: String::from("registerChannel"),
+
 		Key: String::from("localPty:createProcess"),
+
 		Method: String::from("createProcess"),
+
 		Signature: String::from("localPty:createProcess(options) -> id"),
+
 		Owner: String::from("Mountain"),
+
 		Provider: String::from("Native"),
+
 		Source: String::from(
 			"Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/Native/Terminal/LocalPTY/LocalPTYCreateProcess.rs",
 		),
+
 		Status: String::from("Derived"),
+
 		Derivation: String::from("Fact.Surface.ChannelCall"),
 	}
 }

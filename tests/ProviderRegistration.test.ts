@@ -252,6 +252,7 @@ describe("ProviderRegistration", () => {
 		expect(
 			Broker.RegisterLanguageFeature(
 				"registry:completionProvider",
+
 				"Sky/Bridge",
 			).Ok,
 		).toBe(true);
@@ -259,6 +260,7 @@ describe("ProviderRegistration", () => {
 		expect(
 			Broker.Owner(
 				"language-provider",
+
 				"identifier:registry:completionProvider",
 			),
 		).toBe("Sky/Bridge");
@@ -364,6 +366,7 @@ describe("ProviderRegistration", () => {
 
 		const EmptyKey = Broker.RegisterDebug(
 			"configuration:   ",
+
 			"cocoon-main",
 		);
 

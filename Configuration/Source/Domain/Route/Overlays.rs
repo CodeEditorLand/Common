@@ -34,30 +34,46 @@ pub struct Overlay {
 pub const Const: [Overlay; 17] = [
 	Overlay {
 		Name: "Bundled",
+
 		Preset: Some("Bundled"),
+
 		Flavor: &["Bundled"],
+
 		ProductFlavor: "",
+
 		Tiers: &[("Shim", "None")],
 	},
 	Overlay {
 		Name: "Diagnostics",
+
 		Preset: None,
+
 		Flavor: &["Diagnostics"],
+
 		ProductFlavor: "",
+
 		Tiers: &[],
 	},
 	Overlay {
 		Name: "Extensions",
+
 		Preset: None,
+
 		Flavor: &["Extensions"],
+
 		ProductFlavor: "",
+
 		Tiers: &[],
 	},
 	Overlay {
 		Name: "Full",
+
 		Preset: None,
+
 		Flavor: &["Full"],
+
 		ProductFlavor: "IFTNMMMMMM",
+
 		Tiers: &[
 			("Auth", "Mountain"),
 			("Debug", "Mountain"),
@@ -78,16 +94,24 @@ pub const Const: [Overlay; 17] = [
 	},
 	Overlay {
 		Name: "Node",
+
 		Preset: None,
+
 		Flavor: &["Node"],
+
 		ProductFlavor: "",
+
 		Tiers: &[],
 	},
 	Overlay {
 		Name: "NodeFirst",
+
 		Preset: None,
+
 		Flavor: &["NodeFirst"],
+
 		ProductFlavor: "INTNNNNNNN",
+
 		Tiers: &[
 			("Auth", "Mountain"),
 			("Debug", "Node"),
@@ -108,65 +132,101 @@ pub const Const: [Overlay; 17] = [
 	},
 	Overlay {
 		Name: "PostHog",
+
 		Preset: None,
+
 		Flavor: &["PostHog"],
+
 		ProductFlavor: "",
+
 		Tiers: &[],
 	},
 	Overlay {
 		Name: "Production",
+
 		Preset: None,
+
 		Flavor: &["Production"],
+
 		ProductFlavor: "",
+
 		Tiers: &[("IPC", "Mountain")],
 	},
 	Overlay {
 		Name: "Production.Bundled",
+
 		Preset: None,
+
 		Flavor: &["Production.Bundled"],
+
 		ProductFlavor: "",
+
 		Tiers: &[],
 	},
 	Overlay {
 		Name: "Production.Diagnostics",
+
 		Preset: None,
+
 		Flavor: &["Production.Diagnostics"],
+
 		ProductFlavor: "",
+
 		Tiers: &[],
 	},
 	Overlay {
 		Name: "Production.Extensions",
+
 		Preset: None,
+
 		Flavor: &["Production.Extensions"],
+
 		ProductFlavor: "",
+
 		Tiers: &[],
 	},
 	Overlay {
 		Name: "Production.Node",
+
 		Preset: None,
+
 		Flavor: &["Production.Node"],
+
 		ProductFlavor: "",
+
 		Tiers: &[],
 	},
 	Overlay {
 		Name: "Production.Shim",
+
 		Preset: None,
+
 		Flavor: &["Production.Shim"],
+
 		ProductFlavor: "",
+
 		Tiers: &[("Shim", "Proxy")],
 	},
 	Overlay {
 		Name: "Production.Telemetry",
+
 		Preset: None,
+
 		Flavor: &["Production.Telemetry"],
+
 		ProductFlavor: "",
+
 		Tiers: &[],
 	},
 	Overlay {
 		Name: "RustOnly",
+
 		Preset: None,
+
 		Flavor: &["RustOnly"],
+
 		ProductFlavor: "IWTAMMMMMM",
+
 		Tiers: &[
 			("Auth", "Mountain"),
 			("Debug", "Mountain"),
@@ -187,16 +247,24 @@ pub const Const: [Overlay; 17] = [
 	},
 	Overlay {
 		Name: "Shim",
+
 		Preset: None,
+
 		Flavor: &["Shim"],
+
 		ProductFlavor: "IWTNMMMMMMS",
+
 		Tiers: &[("Shim", "Proxy")],
 	},
 	Overlay {
 		Name: "Telemetry",
+
 		Preset: None,
+
 		Flavor: &["Telemetry"],
+
 		ProductFlavor: "",
+
 		Tiers: &[],
 	},
 ];

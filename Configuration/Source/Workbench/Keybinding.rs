@@ -53,6 +53,7 @@ pub trait WorkbenchKeybinding:
 	/// Adds a keybinding rule.
 	async fn AddKeybinding(
 		&self,
+
 		Rule: Value,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = Rule;
@@ -65,6 +66,7 @@ pub trait WorkbenchKeybinding:
 	/// Removes a keybinding rule.
 	async fn RemoveKeybinding(
 		&self,
+
 		Rule: Value,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = Rule;

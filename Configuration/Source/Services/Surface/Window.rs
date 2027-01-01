@@ -277,6 +277,7 @@ pub trait SurfaceWindow: Environment::RuntimeEnvironment + Send + Sync {
 	/// does not wire quick-input sessions.
 	async fn ShowQuickInput(
 		&self,
+
 		SessionID: u32,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = SessionID;
@@ -292,6 +293,7 @@ pub trait SurfaceWindow: Environment::RuntimeEnvironment + Send + Sync {
 	/// does not wire quick-input sessions.
 	async fn HideQuickInput(
 		&self,
+
 		SessionID: u32,
 	) -> Result<(), Common::ErrorCommon> {
 		let _ = SessionID;

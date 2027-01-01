@@ -227,6 +227,7 @@ pub trait WorkspaceProviderTrait:
 	/// does not wire per-resource trust.
 	async fn IsResourceTrusted(
 		&self,
+
 		URI: Url,
 	) -> Result<bool, Common::ErrorCommon> {
 		let _ = URI;
@@ -282,6 +283,7 @@ pub trait WorkspaceProviderTrait:
 	/// does not wire tunnels.
 	async fn OpenTunnel(
 		&self,
+
 		Options: Value,
 	) -> Result<Value, Common::ErrorCommon> {
 		let _ = Options;

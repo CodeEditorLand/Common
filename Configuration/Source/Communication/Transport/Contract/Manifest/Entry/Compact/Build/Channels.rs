@@ -65,7 +65,9 @@ pub fn Fn(
 /// The string at `Column[Index]` in the shared pool.
 fn Text(
 	Strings: &[&'static str],
+
 	Column: &[u16],
+
 	Index: usize,
 ) -> &'static str {
 	Strings[Column[Index] as usize]

@@ -84,6 +84,7 @@ const Slot = <Value>(Value: unknown): Value => Value as Value;
 export const ToContainerCount = (Value: number): ContainerCount =>
 	Math.max(
 		0,
+
 		Math.trunc(Number.isFinite(Value) ? Value : 0),
 	) as ContainerCount;
 
@@ -117,11 +118,13 @@ export const CreateContainerMeasure = (
 
 	Coverage: ContainerRatio = CreateContainerRatio(
 		ToContainerCount(0),
+
 		ToContainerCount(0),
 	),
 
 	Fulfillment: ContainerRatio = CreateContainerRatio(
 		ToContainerCount(0),
+
 		ToContainerCount(0),
 	),
 
@@ -141,6 +144,7 @@ export const CreateContainerMeasure = (
 /** Build an inclusive Container range/span/window. */
 export const CreateContainerRange = (
 	Start: number,
+
 	End: number,
 ): ContainerRange => ({
 	End: ToContainerCount(Math.max(Start, End)),

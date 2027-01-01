@@ -97,6 +97,7 @@ pub fn Fn(Graph: &Graph, Required: &[&str]) -> Result<()> {
 /// Paths present in `Graph` that `Expected` does not contain.
 pub fn Unreferenced(
 	Graph: &Graph,
+
 	Expected: &BBTreeSet<String>,
 ) -> Vec<String> {
 	Graph

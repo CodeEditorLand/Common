@@ -492,6 +492,7 @@ export const SnapshotEffectLedger = (): EffectLedgerSnapshot => {
 					)
 					.reduce(
 						(Total, Entry) => Total + EffectEntryCount(Entry),
+
 						0,
 					),
 				kind: Kind,

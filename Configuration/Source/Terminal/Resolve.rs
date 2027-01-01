@@ -294,7 +294,9 @@ pub fn ResolveDefaultProfile(
 
 	Resolved {
 		Args: Vec::new(),
+
 		Name: "sh".to_string(),
+
 		Path: "sh".to_string(),
 	}
 }

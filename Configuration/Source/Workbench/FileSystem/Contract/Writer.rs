@@ -108,6 +108,7 @@ pub trait ContractWriter:
 	/// already exists.
 	async fn CreateFile(
 		&self,
+
 		Path: &PathBuf,
 	) -> Result<(), Common::ErrorCommon>;
 }

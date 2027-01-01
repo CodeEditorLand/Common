@@ -62,6 +62,7 @@ pub fn Matches(Required: TerminalPlatformEnumType) -> bool {
 /// Whether `Host` satisfies `Required`.
 pub fn MatchesFor(
 	Host: TerminalPlatformEnumType,
+
 	Required: TerminalPlatformEnumType,
 ) -> bool {
 	match Required {

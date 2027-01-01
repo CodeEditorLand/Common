@@ -98,8 +98,11 @@ pub fn Validate() -> Result<(), String> {
 	let mut Seen_Transports: Vec<&str> = Vec::new();
 
 	let mut Observe = |Shell: &'static str,
+
 	                   Workbench: &'static str,
+
 	                   ExtensionHost: &'static str,
+
 	                   Transport: &'static str| {
 		for (Seen, Value) in [
 			(&mut Seen_Shells, Shell),

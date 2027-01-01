@@ -69,6 +69,7 @@ pub trait ProjectTasks: Environment::RuntimeEnvironment + Send + Sync {
 	/// `DTO::Execution::TaskExecution::ExecutionTaskExecution` value.
 	async fn ExecuteTask(
 		&self,
+
 		Task: Value,
 	) -> Result<Value, Common::ErrorCommon>;
 

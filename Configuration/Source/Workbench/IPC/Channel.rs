@@ -117,6 +117,7 @@ macro_rules! DefineChannels {
 /// Builds one canonical channel notice row with its Channel slot populated.
 pub(crate) fn Row(
 	ID: String,
+
 	Channel: crate::Notice::Channel,
 ) -> crate::Notice::ChannelNotice {
 	crate::Notice::ChannelNotice::From_Parts(

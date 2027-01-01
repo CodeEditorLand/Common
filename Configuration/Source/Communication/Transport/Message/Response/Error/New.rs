@@ -4,6 +4,7 @@ impl ResponseErrorRow {
 	/// Creates a new error with the given code and message.
 	pub fn New(
 		Code: Code::StrategyCodeEnum,
+
 		Message: impl Into<String>,
 	) -> Self {
 		Self { Code, Details: BBTreeMap::new(), Message: Message.into() }

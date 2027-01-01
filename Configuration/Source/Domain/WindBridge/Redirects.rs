@@ -78,9 +78,13 @@ pub type WindBridgeRedirect = Notice::Row<WindBridgeRedirectSchema>;
 /// `WindBridge/Redirect/<Pattern>` identity.
 fn Build_Redirect(
 	Pattern: &'static str,
+
 	Target: &'static str,
+
 	Kind: RedirectKind::Enum,
+
 	Transport: RedirectTransport::Enum,
+
 	Argument: RedirectArgument::Enum,
 ) -> WindBridgeRedirect {
 	WindBridgeRedirect::From_Body(

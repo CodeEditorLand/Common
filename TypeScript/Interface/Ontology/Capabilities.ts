@@ -58,14 +58,23 @@ export const Capability: {
 } = {
 	All: [
 		"Contain",
+
 		"Store",
+
 		"Organize",
+
 		"Notify",
+
 		"Announce",
+
 		"Transform",
+
 		"Separate",
+
 		"Generate",
+
 		"Observe",
+
 		"Reference",
 	],
 
@@ -116,14 +125,18 @@ export const CapabilityRole: Readonly<Record<Capability, TypeRole>> = {
 /** Whether one capability is a communication capability (Notify/Announce). */
 export const CommunicationCapabilities: readonly Capability[] = [
 	"Notify",
+
 	"Announce",
 ];
 
 /** Whether one capability is a structure capability (Contain/Store/Organize/Separate). */
 export const StructureCapabilities: readonly Capability[] = [
 	"Contain",
+
 	"Store",
+
 	"Organize",
+
 	"Separate",
 ];
 
@@ -140,23 +153,31 @@ export const ContainerRoles: readonly TypeRole[] = ["Container"];
 /** Container = Structure-family capabilities. */
 export const ContainerCapabilities: readonly Capability[] = [
 	"Contain",
+
 	"Store",
+
 	"Organize",
+
 	"Separate",
 ];
 
 /** Notice = Information-family role: Subject/Communicator/Contained roles. */
 export const NoticeRoles: readonly TypeRole[] = [
 	"Subject",
+
 	"Communicator",
+
 	"Contained",
 ];
 
 /** Notice = Information-family capabilities. */
 export const NoticeCapabilities: readonly Capability[] = [
 	"Notify",
+
 	"Announce",
+
 	"Reference",
+
 	"Observe",
 ];
 

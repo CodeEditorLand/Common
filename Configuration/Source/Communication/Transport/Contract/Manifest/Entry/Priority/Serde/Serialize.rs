@@ -3,6 +3,7 @@
 /// Serialize a priority lane by its declared name.
 pub fn Fn<S>(
 	Value: &Priority::ChannelPriorityEnum,
+
 	State: S,
 ) -> Result<S::Ok, S::Error>
 where

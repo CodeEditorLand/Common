@@ -27,7 +27,9 @@ export type FencedOutcomeBody<Value> =
 	| { readonly Kind: "Applied"; readonly Value: Value }
 	| {
 			readonly Kind: "Stale";
+
 			readonly Supplied: number;
+
 			readonly Current: number;
 	  };
 
@@ -53,6 +55,7 @@ const Applied = <Value>(Value: Value): FencedOutcome<Value> =>
 /** Builds one stale outcome row for a mismatched generation fence. */
 const Stale = <Value>(
 	Supplied: number,
+
 	Current: number,
 ): FencedOutcome<Value> =>
 	CreateContainer<FencedOutcomeKind<Value>>(

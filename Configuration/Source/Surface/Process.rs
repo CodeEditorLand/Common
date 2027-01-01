@@ -189,6 +189,7 @@ pub fn Coverage_Of(Rows: &[Row]) -> Coverage {
 
 		if !Disabled {
 			Weight_Sum += u128::from(Row.Weight);
+
 			Score_Sum += u128::from(Row.Weight) * u128::from(Row.Support_Score);
 		}
 
@@ -288,8 +289,11 @@ pub fn From_Process_Label(Label: &str, Name: &str, Owner: &str) -> Row {
 /// Converts one Hosted process specification into a typed Process row.
 pub fn From_Specification(
 	ID: &str,
+
 	Name: &str,
+
 	Specification: &Hosted::Process::Specification,
+
 	Owner: &str,
 ) -> Row {
 	Row {
@@ -330,8 +334,11 @@ pub fn From_Specification(
 /// Converts one supervised child specification into a typed Process row.
 pub fn From_Child_Specification(
 	ID: &str,
+
 	Name: &str,
+
 	Specification: &Hosted::Platform::Process::Supervisor::ChildSpecification,
+
 	Owner: &str,
 ) -> Row {
 	Row {
@@ -617,6 +624,7 @@ impl Graph {
 /// disabled process.
 pub fn Coverage_Gate(
 	Rows: &[Row],
+
 	Required_Schemas: &[&str],
 ) -> Result<(), String> {
 	let mut Seen: std::collections::BTreeSet<&str> =

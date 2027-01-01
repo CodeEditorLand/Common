@@ -103,10 +103,15 @@ describe("DecodeBase64", () => {
 
 		for (const Text of [
 			"not base64!",
+
 			"A",
+
 			"AA=",
+
 			"AA===",
+
 			"aGVsbG8==",
+
 			"_-4=",
 		]) {
 			expect(DecodeBase64(Text), `pure-JS path: ${Text}`).toBeUndefined();
@@ -174,6 +179,7 @@ describe("EncodeBytesBase64", () => {
 
 		const Large = Uint8Array.from(
 			{ length: 20000 },
+
 			(_, Index) => Index & 0xff,
 		);
 

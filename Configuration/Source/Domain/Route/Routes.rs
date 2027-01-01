@@ -517,8 +517,11 @@ pub const Const: [Descriptor; 52] = [
 
 		Axes: Axes {
 			Hosts: "Multi",
+
 			Windows: "",
+
 			Workspace: "",
+
 			Offline: false,
 		},
 
@@ -1005,8 +1008,11 @@ pub const Const: [Descriptor; 52] = [
 
 		Axes: Axes {
 			Hosts: "",
+
 			Windows: "Multi",
+
 			Workspace: "",
+
 			Offline: false,
 		},
 
@@ -1033,8 +1039,11 @@ pub const Const: [Descriptor; 52] = [
 
 		Axes: Axes {
 			Hosts: "",
+
 			Windows: "",
+
 			Workspace: "Multi",
+
 			Offline: false,
 		},
 
@@ -1061,8 +1070,11 @@ pub const Const: [Descriptor; 52] = [
 
 		Axes: Axes {
 			Hosts: "Multi",
+
 			Windows: "",
+
 			Workspace: "",
+
 			Offline: false,
 		},
 
@@ -1380,7 +1392,9 @@ pub const Named_Rows: [Named; 35] = [
 	Named { Name: "Server", Policy: PolicyKind::Enum::Disabled, Base: "" },
 	Named {
 		Name: "ServerBrowser",
+
 		Policy: PolicyKind::Enum::Disabled,
+
 		Base: "",
 	},
 	Named { Name: "ServerNode", Policy: PolicyKind::Enum::Disabled, Base: "" },
@@ -1397,75 +1411,101 @@ pub const Named_Rows: [Named; 35] = [
 	Named { Name: "Worker", Policy: PolicyKind::Enum::Disabled, Base: "" },
 	Named {
 		Name: "WorkerBrowser",
+
 		Policy: PolicyKind::Enum::Disabled,
+
 		Base: "",
 	},
 	Named { Name: "VinegRPC", Policy: PolicyKind::Enum::Loopback, Base: "" },
 	Named { Name: "VinegRPCWeb", Policy: PolicyKind::Enum::Loopback, Base: "" },
 	Named {
 		Name: "SkyVinegRPCWeb",
+
 		Policy: PolicyKind::Enum::Loopback,
+
 		Base: "",
 	},
 	Named {
 		Name: "BundledVinegRPCWeb",
+
 		Policy: PolicyKind::Enum::Loopback,
+
 		Base: "",
 	},
 	Named {
 		Name: "WorkerVinegRPCWeb",
+
 		Policy: PolicyKind::Enum::Disabled,
+
 		Base: "",
 	},
 	Named { Name: "Remote", Policy: PolicyKind::Enum::Remote, Base: "" },
 	Named {
 		Name: "NodeBridge",
+
 		Policy: PolicyKind::Enum::Bridge,
+
 		Base: "R24-NodeBridge",
 	},
 	Named {
 		Name: "RustParent",
+
 		Policy: PolicyKind::Enum::Loopback,
+
 		Base: "R24-RustParent",
 	},
 	Named { Name: "Headless", Policy: PolicyKind::Enum::Loopback, Base: "" },
 	Named {
 		Name: "HeadlessWorker",
+
 		Policy: PolicyKind::Enum::Disabled,
+
 		Base: "",
 	},
 	Named {
 		Name: "MultiWindow",
+
 		Policy: PolicyKind::Enum::Loopback,
+
 		Base: "R35",
 	},
 	Named {
 		Name: "MultiWorkspace",
+
 		Policy: PolicyKind::Enum::Loopback,
+
 		Base: "R36",
 	},
 	Named {
 		Name: "MultiHost",
+
 		Policy: PolicyKind::Enum::Loopback,
+
 		Base: "R37",
 	},
 	Named { Name: "Portable", Policy: PolicyKind::Enum::Loopback, Base: "R39" },
 	Named { Name: "Offline", Policy: PolicyKind::Enum::Loopback, Base: "R40" },
 	Named {
 		Name: "HotReload",
+
 		Policy: PolicyKind::Enum::Loopback,
+
 		Base: "R41",
 	},
 	Named { Name: "Smoke", Policy: PolicyKind::Enum::Loopback, Base: "R42" },
 	Named {
 		Name: "WebWorker",
+
 		Policy: PolicyKind::Enum::Disabled,
+
 		Base: "R10",
 	},
 	Named { Name: "GroveWASM", Policy: PolicyKind::Enum::Disabled, Base: "R6" },
 	Named {
 		Name: "InProcess",
+
 		Policy: PolicyKind::Enum::Loopback,
+
 		Base: "R32",
 	},
 ];
@@ -1474,20 +1514,32 @@ pub const Named_Rows: [Named; 35] = [
 pub const Extra_Presets: [ExtraPreset; 2] = [
 	ExtraPreset {
 		Name: "Legacy",
+
 		Shell: "Tauri",
+
 		Workbench: "Sky",
+
 		ExtensionHost: "CocoonNode",
+
 		Transport: "TauriEvents",
+
 		Compile: &["Static", "ExtensionHost"],
+
 		Axes: Axes::None,
 	},
 	ExtraPreset {
 		Name: "Offline",
+
 		Shell: "Browser",
+
 		Workbench: "Bundled",
+
 		ExtensionHost: "CocoonNode",
+
 		Transport: "None",
+
 		Compile: &["Static", "ExtensionHost"],
+
 		Axes: Axes { Hosts: "", Windows: "", Workspace: "", Offline: true },
 	},
 ];

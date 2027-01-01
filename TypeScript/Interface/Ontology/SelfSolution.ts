@@ -67,10 +67,15 @@ export const RealizationPlane: {
 } = {
 	All: [
 		"LandRust",
+
 		"LandTypeScript",
+
 		"VSCodeRust",
+
 		"VSCodeNode",
+
 		"BuildSystem",
+
 		"ProductPlane",
 	],
 
@@ -143,11 +148,17 @@ export const CertificateFamily: {
 } = {
 	All: [
 		"FixedPoint",
+
 		"Equivalence",
+
 		"Parity",
+
 		"Conformance",
+
 		"Coverage",
+
 		"Fulfillment",
+
 		"Exactness",
 	],
 

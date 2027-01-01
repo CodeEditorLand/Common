@@ -76,167 +76,297 @@ pub struct Shell {
 pub const Const: [Shell; 10] = [
 	Shell {
 		Variant: "Browser",
+
 		Page: "/Browser",
+
 		RouteID: "R1",
+
 		Routes: &["R1", "R15", "R23", "R40"],
+
 		Boot: false,
+
 		PackName: "",
+
 		Compile: &["Static", "ExtensionHost"],
+
 		ExtensionHost: "CocoonNode",
+
 		Shell: "Browser",
+
 		Transport: "None",
+
 		Workbench: "Sky",
+
 		Workbench_Flag: "Browser",
+
 		Workbench_Entry: "Element/Sky/Source/Workbench/Browser.astro",
+
 		Shell_Page: "Element/Sky/Source/Shell/Browser.astro",
 	},
 	Shell {
 		Variant: "BrowserProxy",
+
 		Page: "/BrowserProxy",
+
 		RouteID: "R8",
+
 		Routes: &["R8"],
+
 		Boot: false,
+
 		PackName: "",
+
 		Compile: &["Static", "ExtensionHost"],
+
 		ExtensionHost: "CocoonNode",
+
 		Shell: "Browser",
+
 		Transport: "None",
+
 		Workbench: "Sky",
+
 		Workbench_Flag: "BrowserProxy",
+
 		Workbench_Entry: "Element/Sky/Source/Workbench/BrowserProxy/Layout.astro",
+
 		Shell_Page: "Element/Sky/Source/Shell/BrowserProxy.astro",
 	},
 	Shell {
 		Variant: "Bundled/Browser",
+
 		Page: "/Bundled/Browser",
+
 		RouteID: "R40",
+
 		Routes: &["R23", "R40"],
+
 		Boot: true,
+
 		PackName: "browser",
+
 		Compile: &["Static", "ExtensionHost"],
+
 		ExtensionHost: "CocoonNode",
+
 		Shell: "Browser",
+
 		Transport: "None",
+
 		Workbench: "Bundled",
+
 		Workbench_Flag: "Browser",
+
 		Workbench_Entry: "Element/Sky/Source/Workbench/Bundled/Browser/Entry.ts",
+
 		Shell_Page: "Element/Sky/Source/Shell/Bundled/Browser.astro",
 	},
 	Shell {
 		Variant: "Bundled/Electron",
+
 		Page: "/Bundled/Electron",
+
 		RouteID: "R7",
+
 		Routes: &["R7"],
+
 		Boot: true,
+
 		PackName: "electron",
+
 		Compile: &["Static", "ExtensionHost"],
+
 		ExtensionHost: "CocoonNode",
+
 		Shell: "Electron",
+
 		Transport: "ElectronIPC",
+
 		Workbench: "Bundled",
+
 		Workbench_Flag: "Electron",
+
 		Workbench_Entry: "Element/Sky/Source/Workbench/Bundled/Electron/Entry.ts",
+
 		Shell_Page: "Element/Sky/Source/Shell/Bundled/Electron.astro",
 	},
 	Shell {
 		Variant: "Bundled/Sessions",
+
 		Page: "/Bundled/Sessions",
+
 		RouteID: "R40",
+
 		Routes: &["R40"],
+
 		Boot: true,
+
 		PackName: "sessions",
+
 		Compile: &["Static"],
+
 		ExtensionHost: "None",
+
 		Shell: "Browser",
+
 		Transport: "None",
+
 		Workbench: "Bundled",
+
 		Workbench_Flag: "Browser",
+
 		Workbench_Entry: "Element/Sky/Source/Workbench/Bundled/Sessions/Entry.ts",
+
 		Shell_Page: "Element/Sky/Source/Shell/Bundled/Sessions.astro",
 	},
 	Shell {
 		Variant: "Bundled/Workbench",
+
 		Page: "/Bundled/Workbench",
+
 		RouteID: "R30",
+
 		Routes: &["R5", "R14", "R30", "R31", "R32", "R39"],
+
 		Boot: true,
+
 		PackName: "workbench",
+
 		Compile: &["Static", "ExtensionHost"],
+
 		ExtensionHost: "CocoonNode",
+
 		Shell: "Tauri",
+
 		Transport: "TauriChannel",
+
 		Workbench: "Bundled",
+
 		Workbench_Flag: "Mountain",
+
 		Workbench_Entry: "Element/Sky/Source/Workbench/Bundled/Workbench/Entry.ts",
+
 		Shell_Page: "Element/Sky/Source/Shell/Bundled/Workbench.astro",
 	},
 	Shell {
 		Variant: "Electron",
+
 		Page: "/Electron",
+
 		RouteID: "R7",
+
 		Routes: &["R7"],
+
 		Boot: false,
+
 		PackName: "",
+
 		Compile: &["Static", "ExtensionHost"],
+
 		ExtensionHost: "CocoonNode",
+
 		Shell: "Electron",
+
 		Transport: "ElectronIPC",
+
 		Workbench: "Sky",
+
 		Workbench_Flag: "Electron",
+
 		Workbench_Entry: "Element/Sky/Source/Workbench/Electron/Layout.astro",
+
 		Shell_Page: "Element/Sky/Source/Shell/Electron.astro",
 	},
 	Shell {
 		Variant: "Mountain",
+
 		Page: "/Mountain",
+
 		RouteID: "R3",
+
 		Routes: &[
 			"R2", "R3", "R4", "R5", "R6", "R9", "R10", "R11", "R12", "R14",
 			"R16", "R17", "R18", "R20", "R21", "R22", "R24", "R25", "R26",
 			"R27", "R28", "R29", "R30", "R31", "R32", "R35", "R36", "R37",
 			"R38", "R39", "R41", "R42", "R43",
 		],
+
 		Boot: false,
+
 		PackName: "",
+
 		Compile: &["Static", "ExtensionHost"],
+
 		ExtensionHost: "CocoonNode",
+
 		Shell: "Tauri",
+
 		Transport: "TauriChannel",
+
 		Workbench: "Sky",
+
 		Workbench_Flag: "Mountain",
+
 		Workbench_Entry: "Element/Sky/Source/Workbench/Mountain.astro",
+
 		Shell_Page: "Element/Sky/Source/Shell/Mountain.astro",
 	},
 	Shell {
 		Variant: "Mountain/WebviewHost",
+
 		Page: "/Mountain/WebviewHost",
+
 		RouteID: "R35",
+
 		Routes: &["R35", "R36", "R37"],
+
 		Boot: false,
+
 		PackName: "",
+
 		Compile: &["Static", "ExtensionHost"],
+
 		ExtensionHost: "CocoonNode",
+
 		Shell: "Tauri",
+
 		Transport: "TauriChannel",
+
 		Workbench: "Sky",
+
 		Workbench_Flag: "Mountain",
+
 		Workbench_Entry: "Element/Sky/Source/Shell/Mountain/WebviewHost.astro",
+
 		Shell_Page: "Element/Sky/Source/Shell/Mountain/WebviewHost.astro",
 	},
 	Shell {
 		Variant: "Node",
+
 		Page: "/Node",
+
 		RouteID: "R33",
+
 		Routes: &["R13", "R33", "R34"],
+
 		Boot: false,
+
 		PackName: "",
+
 		Compile: &["Static"],
+
 		ExtensionHost: "None",
+
 		Shell: "Node",
+
 		Transport: "None",
+
 		Workbench: "Sky",
+
 		Workbench_Flag: "Browser",
+
 		Workbench_Entry: "Element/Sky/Source/Workbench/Default.astro",
+
 		Shell_Page: "Element/Sky/Source/Shell/Node.astro",
 	},
 ];

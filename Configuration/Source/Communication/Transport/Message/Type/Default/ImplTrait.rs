@@ -15,6 +15,7 @@ impl Detector::TypeDetector for TypeDefault {
 
 	fn IsTransportAvailable(
 		&self,
+
 		TransportKind: TransportMessageEnum,
 	) -> bool {
 		match TransportKind {

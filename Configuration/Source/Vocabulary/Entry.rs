@@ -114,6 +114,7 @@ impl Entry {
 
 fn Text(
 	Row: &Store::Derived::Row::DerivedRowType,
+
 	Name: &str,
 ) -> Result<String, String> {
 	for Column in &Row.Values {

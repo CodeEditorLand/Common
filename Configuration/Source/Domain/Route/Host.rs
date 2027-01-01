@@ -18,7 +18,9 @@
 /// environment.
 pub fn Resolve(
 	Product: &str,
+
 	Preset: &str,
+
 	Scheme_Assets: &str,
 ) -> (String, bool) {
 	let Host = if Product == "Server" || Preset == "Remote" {

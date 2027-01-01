@@ -147,6 +147,7 @@ pub trait ContractDebug: Environment::RuntimeEnvironment + Send + Sync {
 	/// Returns `Common::Enum` when the session cannot be stopped.
 	async fn StopDebugging(
 		&self,
+
 		SessionID: String,
 	) -> Result<(), Common::ErrorCommon>;
 

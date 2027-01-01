@@ -1151,6 +1151,7 @@ export const CreateSelfSolutionRegister = (
 /** Register one Scope row into the SelfSolutionRegister keyed by NoticeID. */
 export const RegisterSelfSolutionScope = (
 	Register: SelfSolutionRegister,
+
 	Row: SolutionScope,
 ): void => {
 	(Register.Body.Scopes as Map<string, SolutionScope>).set(Row.NoticeID, Row);
@@ -1159,10 +1160,12 @@ export const RegisterSelfSolutionScope = (
 /** Register one SystemDescriptor row into the SelfSolutionRegister keyed by NoticeID. */
 export const RegisterSelfSolutionDescriptor = (
 	Register: SelfSolutionRegister,
+
 	Row: SystemDescriptor,
 ): void => {
 	(Register.Body.Descriptors as Map<string, SystemDescriptor>).set(
 		Row.NoticeID,
+
 		Row,
 	);
 };
@@ -1170,10 +1173,12 @@ export const RegisterSelfSolutionDescriptor = (
 /** Register one Realization row into the SelfSolutionRegister keyed by NoticeID. */
 export const RegisterSelfSolutionRealization = (
 	Register: SelfSolutionRegister,
+
 	Row: Realization,
 ): void => {
 	(Register.Body.Realizations as Map<string, Realization>).set(
 		Row.NoticeID,
+
 		Row,
 	);
 };
@@ -1181,10 +1186,12 @@ export const RegisterSelfSolutionRealization = (
 /** Register one Projection row into the SelfSolutionRegister keyed by NoticeID. */
 export const RegisterSelfSolutionProjection = (
 	Register: SelfSolutionRegister,
+
 	Row: Projection,
 ): void => {
 	(Register.Body.Projections as Map<string, Projection>).set(
 		Row.NoticeID,
+
 		Row,
 	);
 };
@@ -1192,10 +1199,12 @@ export const RegisterSelfSolutionProjection = (
 /** Register one Certificate row into the SelfSolutionRegister keyed by NoticeID. */
 export const RegisterSelfSolutionCertificate = (
 	Register: SelfSolutionRegister,
+
 	Row: Certificate,
 ): void => {
 	(Register.Body.Certificates as Map<string, Certificate>).set(
 		Row.NoticeID,
+
 		Row,
 	);
 };
@@ -1203,6 +1212,7 @@ export const RegisterSelfSolutionCertificate = (
 /** Register one Evidence row into the SelfSolutionRegister keyed by NoticeID. */
 export const RegisterSelfSolutionEvidence = (
 	Register: SelfSolutionRegister,
+
 	Row: Evidence,
 ): void => {
 	(Register.Body.Evidences as Map<string, Evidence>).set(Row.NoticeID, Row);

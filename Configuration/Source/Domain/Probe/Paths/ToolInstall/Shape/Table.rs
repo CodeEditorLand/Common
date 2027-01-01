@@ -81,6 +81,7 @@ pub const Const: &[super::Root::ShapeRootRow] = &[
 
 		Kind: super::Kind::ShapeKindEnum::EnvDir {
 			Env: "NVM_BIN",
+
 			HomeFallback: None,
 		},
 

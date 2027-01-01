@@ -478,12 +478,19 @@ export const NoticeFacetFieldNames: Readonly<
 
 	Identity: [
 		"Identity",
+
 		"ID",
+
 		"Key",
+
 		"Ref",
+
 		"Alias",
+
 		"Hash",
+
 		"Version",
+
 		"Tags",
 	],
 

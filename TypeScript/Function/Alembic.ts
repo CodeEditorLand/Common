@@ -109,6 +109,7 @@ export const CreateAlembicFlow = (
 /** Return a flow with a patched body row, preserving identity and lifecycle status. */
 const UpdateAlembicFlow = (
 	Flow: AlembicFlow,
+
 	Patch: Partial<AlembicFlowRow>,
 ): AlembicFlow =>
 	CreateContainer<AlembicFlowKind>(
@@ -126,6 +127,7 @@ export const WithTouched = (Flow: AlembicFlow, Touched: string): AlembicFlow =>
 /** Set the canonical Container/Carrier/Ontology restatement. */
 export const WithRestatement = (
 	Flow: AlembicFlow,
+
 	Restatement: string,
 ): AlembicFlow =>
 	UpdateAlembicFlow(Flow, { CanonicalRestatement: Restatement });
@@ -133,12 +135,14 @@ export const WithRestatement = (
 /** Set the generalized reusable type/framework. */
 export const WithGeneralized = (
 	Flow: AlembicFlow,
+
 	Generalized: string,
 ): AlembicFlow => UpdateAlembicFlow(Flow, { Generalized });
 
 /** Add one typed reuse link row. */
 export const WithReuseLink = (
 	Flow: AlembicFlow,
+
 	Relation: TypeRelationRow,
 ): AlembicFlow =>
 	UpdateAlembicFlow(Flow, {
@@ -148,19 +152,24 @@ export const WithReuseLink = (
 /** Set the preservation witness and preserved flag. */
 export const WithWitness = (
 	Flow: AlembicFlow,
+
 	Preserved: boolean,
+
 	Witness: string,
 ): AlembicFlow => UpdateAlembicFlow(Flow, { Preserved, Witness });
 
 /** Set the travel ratio (reused realizations / possible contexts). */
 export const WithTravel = (
 	Flow: AlembicFlow,
+
 	Numerator: number,
+
 	Denominator: number,
 ): AlembicFlow =>
 	UpdateAlembicFlow(Flow, {
 		Travel: CreateContainerRatio(
 			ToContainerCount(Numerator),
+
 			ToContainerCount(Denominator),
 		),
 	});
@@ -168,12 +177,15 @@ export const WithTravel = (
 /** Set the genetic-distance ratio (divergent or duplicated concepts / total concepts). */
 export const WithGeneticDistance = (
 	Flow: AlembicFlow,
+
 	Numerator: number,
+
 	Denominator: number,
 ): AlembicFlow =>
 	UpdateAlembicFlow(Flow, {
 		GeneticDistance: CreateContainerRatio(
 			ToContainerCount(Numerator),
+
 			ToContainerCount(Denominator),
 		),
 	});
@@ -181,6 +193,7 @@ export const WithGeneticDistance = (
 /** Add one consolidation entry. */
 export const WithConsolidation = (
 	Flow: AlembicFlow,
+
 	Consolidation: string,
 ): AlembicFlow =>
 	UpdateAlembicFlow(Flow, {
@@ -190,6 +203,7 @@ export const WithConsolidation = (
 /** Add one deletion entry. */
 export const WithDeletion = (
 	Flow: AlembicFlow,
+
 	Deletion: string,
 ): AlembicFlow =>
 	UpdateAlembicFlow(Flow, { Deletions: [...Flow.Body.Deletions, Deletion] });
@@ -197,6 +211,7 @@ export const WithDeletion = (
 /** Add one shared follow-up task identity. */
 export const WithFollowUp = (
 	Flow: AlembicFlow,
+
 	FollowUp: string,
 ): AlembicFlow =>
 	UpdateAlembicFlow(Flow, { FollowUps: [...Flow.Body.FollowUps, FollowUp] });
@@ -204,6 +219,7 @@ export const WithFollowUp = (
 /** Set the canonical lifecycle state. */
 export const WithState = (
 	Flow: AlembicFlow,
+
 	State: NoticeStatus,
 ): AlembicFlow => UpdateAlembicFlow(Flow, { State });
 
@@ -229,6 +245,7 @@ export const CreateAlembicRegister = (): AlembicRegister =>
 /** Insert or replace one alembic flow keyed by its FlowID. */
 export const RegisterAlembicFlow = (
 	Register: AlembicRegister,
+
 	Flow: AlembicFlow,
 ): AlembicRegister => {
 	const Flows = new Map<string, AlembicFlow>(Register.Body.Flows);
@@ -237,7 +254,9 @@ export const RegisterAlembicFlow = (
 
 	return CreateContainer<AlembicRegisterKind>(
 		Register.NoticeID,
+
 		{ ...Register.Body, Flows },
+
 		{ Status: Register.Status },
 	);
 };
@@ -248,12 +267,14 @@ export const WithAlembicFlow = RegisterAlembicFlow;
 /** Look up one alembic flow by FlowID. */
 export const GetAlembicFlow = (
 	Register: AlembicRegister,
+
 	FlowID: string,
 ): AlembicFlow | undefined => Register.Body.Flows.get(FlowID);
 
 /** Whether one alembic flow exists for a FlowID. */
 export const ContainsAlembicFlow = (
 	Register: AlembicRegister,
+
 	FlowID: string,
 ): boolean => Register.Body.Flows.has(FlowID);
 
@@ -296,6 +317,7 @@ export const AlembicFlowsByTransformation = (
 /** Flows owned by one owner. */
 export const AlembicFlowsByOwner = (
 	Register: AlembicRegister,
+
 	Owner: string,
 ): readonly AlembicFlow[] =>
 	AlembicRegisterFlows(Register).filter((Flow) => Flow.Body.Owner === Owner);
@@ -303,6 +325,7 @@ export const AlembicFlowsByOwner = (
 /** Flows in one canonical lifecycle state. */
 export const AlembicFlowsByState = (
 	Register: AlembicRegister,
+
 	State: NoticeStatus,
 ): readonly AlembicFlow[] =>
 	AlembicRegisterFlows(Register).filter((Flow) => Flow.Body.State === State);
@@ -327,6 +350,7 @@ const SumAlembicRatio = (
 
 	return CreateContainerRatio(
 		ToContainerCount(Numerator),
+
 		ToContainerCount(Denominator),
 	);
 };
@@ -343,6 +367,7 @@ export const AlembicRegisterGeneticDistance = (
 ): ContainerRatio =>
 	SumAlembicRatio(
 		AlembicRegisterFlows(Register),
+
 		(Flow) => Flow.Body.GeneticDistance,
 	);
 
@@ -358,6 +383,7 @@ export const AlembicRegisterReuse = (
 
 	return CreateContainerRatio(
 		ToContainerCount(Reused),
+
 		ToContainerCount(Flows.length),
 	);
 };
@@ -369,6 +395,7 @@ export const AlembicRegisterConsolidations = (
 	ToContainerCount(
 		AlembicRegisterFlows(Register).reduce(
 			(Total, Flow) => Total + Flow.Body.Consolidations.length,
+
 			0,
 		),
 	);
@@ -380,6 +407,7 @@ export const AlembicRegisterDeletions = (
 	ToContainerCount(
 		AlembicRegisterFlows(Register).reduce(
 			(Total, Flow) => Total + Flow.Body.Deletions.length,
+
 			0,
 		),
 	);
@@ -410,6 +438,7 @@ export const AlembicRegisterMeasure = (
 
 	const Weight = Flows.reduce(
 		(Sum, Flow) => Sum + Flow.Body.ReuseLinks.length,
+
 		0,
 	);
 
@@ -419,8 +448,10 @@ export const AlembicRegisterMeasure = (
 
 	const Score = Math.min(
 		100,
+
 		Math.max(
 			0,
+
 			AlembicRatioValue(Travel) * (1 - AlembicRatioValue(Distance)) * 100,
 		),
 	);
@@ -432,11 +463,13 @@ export const AlembicRegisterMeasure = (
 
 		CreateContainerRatio(
 			ToContainerCount(Covered),
+
 			ToContainerCount(Total),
 		),
 
 		CreateContainerRatio(
 			ToContainerCount(Fulfilled),
+
 			ToContainerCount(Total),
 		),
 
@@ -495,8 +528,10 @@ export const AlembicScore = (Benchmark: AlembicBenchmark): ContainerScore =>
 	CreateContainerScore(
 		Math.min(
 			100,
+
 			Math.max(
 				0,
+
 				AlembicRatioValue(Benchmark.Travel) *
 					(1 - AlembicRatioValue(Benchmark.GeneticDistance)) *
 					100,

@@ -4,6 +4,7 @@ impl MessageContextRow {
 	/// Checks if a transport type is available in this environment.
 	pub fn TransportAvailable(
 		&self,
+
 		TransportKind: Type::TransportMessageEnum,
 	) -> bool {
 		self.AvailableTransports.contains(&TransportKind)

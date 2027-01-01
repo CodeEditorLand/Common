@@ -873,7 +873,9 @@ pub mod Parse {
 	/// Normalizes one declaration text into a typed `TypeShape`.
 	pub fn Declaration(
 		Name: &str,
+
 		Declaration: super::DeclarationKind::Enum,
+
 		Text: &str,
 	) -> super::TypeShape {
 		let Trimmed = Text.trim();
@@ -981,11 +983,13 @@ pub mod Parse {
 			if let Some(Q) = Quote {
 				if Escaped {
 					Escaped = false;
+
 					continue;
 				}
 
 				if Each == '\\' {
 					Escaped = true;
+
 					continue;
 				}
 
@@ -998,6 +1002,7 @@ pub mod Parse {
 
 			if Each == '"' || Each == '\'' || Each == '`' {
 				Quote = Some(Each);
+
 				continue;
 			}
 
@@ -1019,8 +1024,11 @@ pub mod Parse {
 
 	fn Matching(
 		Text: &str,
+
 		Open: usize,
+
 		Open_Char: char,
+
 		Close_Char: char,
 	) -> Option<usize> {
 		let mut Depth = 0i32;
@@ -1037,11 +1045,13 @@ pub mod Parse {
 			if let Some(Q) = Quote {
 				if Escaped {
 					Escaped = false;
+
 					continue;
 				}
 
 				if Each == '\\' {
 					Escaped = true;
+
 					continue;
 				}
 
@@ -1054,6 +1064,7 @@ pub mod Parse {
 
 			if Each == '"' || Each == '\'' || Each == '`' {
 				Quote = Some(Each);
+
 				continue;
 			}
 
@@ -1063,6 +1074,7 @@ pub mod Parse {
 
 			if Each == Close_Char {
 				Depth -= 1;
+
 				if Depth == 0 {
 					return Some(Index);
 				}
@@ -1089,13 +1101,17 @@ pub mod Parse {
 			if let Some(Q) = Quote {
 				if Escaped {
 					Escaped = false;
+
 					Index += 1;
+
 					continue;
 				}
 
 				if Byte == b'\\' {
 					Escaped = true;
+
 					Index += 1;
+
 					continue;
 				}
 
@@ -1104,12 +1120,15 @@ pub mod Parse {
 				}
 
 				Index += 1;
+
 				continue;
 			}
 
 			if Byte == b'"' || Byte == b'\'' || Byte == b'`' {
 				Quote = Some(Byte);
+
 				Index += 1;
+
 				continue;
 			}
 
@@ -1149,11 +1168,13 @@ pub mod Parse {
 			if let Some(Q) = Quote {
 				if Escaped {
 					Escaped = false;
+
 					continue;
 				}
 
 				if Each == '\\' {
 					Escaped = true;
+
 					continue;
 				}
 
@@ -1166,6 +1187,7 @@ pub mod Parse {
 
 			if Each == '"' || Each == '\'' || Each == '`' {
 				Quote = Some(Each);
+
 				continue;
 			}
 
@@ -1206,11 +1228,13 @@ pub mod Parse {
 			if let Some(Q) = Quote {
 				if Escaped {
 					Escaped = false;
+
 					continue;
 				}
 
 				if Each == '\\' {
 					Escaped = true;
+
 					continue;
 				}
 
@@ -1223,6 +1247,7 @@ pub mod Parse {
 
 			if Each == '"' || Each == '\'' || Each == '`' {
 				Quote = Some(Each);
+
 				continue;
 			}
 
@@ -1230,6 +1255,7 @@ pub mod Parse {
 				if Depth == 0 {
 					Open = Some(Index);
 				}
+
 				Depth += 1;
 			}
 
@@ -1267,6 +1293,7 @@ pub mod Parse {
 
 			if let Some(Inner) = Work.strip_prefix("...") {
 				Rest = true;
+
 				Work = Inner.trim();
 			}
 

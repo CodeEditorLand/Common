@@ -33,6 +33,7 @@ pub trait ProjectSynchronization:
 	/// Returns `Err(Common::Enum)` when the push fails.
 	async fn PushUserData(
 		&self,
+
 		UserData: Value,
 	) -> Result<(), Common::ErrorCommon>;
 

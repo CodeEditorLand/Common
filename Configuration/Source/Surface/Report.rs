@@ -75,8 +75,11 @@ impl SurfaceReportRow {
 
 	fn Of_Bodies<'a, I: IntoIterator<Item = &'a Descriptor::Struct>>(
 		Total: usize,
+
 		Support_Score: f64,
+
 		Missing_Or_Stub: usize,
+
 		Rows: I,
 	) -> Self {
 		let mut Out = Self {
@@ -113,6 +116,7 @@ impl SurfaceReportRow {
 					*Out.ByGapKind
 						.entry(Gap.Kind.As_Str().to_string())
 						.or_insert(0) += 1;
+
 					*Out.ByOwner.entry(Row.Owner.clone()).or_insert(0) += 1;
 					*Out.ByPattern
 						.entry(Row.Pattern.As_Str().to_string())

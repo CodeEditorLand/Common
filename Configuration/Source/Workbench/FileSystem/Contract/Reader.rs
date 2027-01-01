@@ -32,6 +32,7 @@ pub trait ContractReader:
 	/// Returns `Common::Enum` when the host refuses the read.
 	async fn ReadFile(
 		&self,
+
 		Path: &PathBuf,
 	) -> Result<Vec<u8>, Common::ErrorCommon>;
 

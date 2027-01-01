@@ -92,6 +92,7 @@ pub trait DiagnosticManager:
 	/// Returns `Common::Enum` when the owner's diagnostics cannot be cleared.
 	async fn ClearDiagnostics(
 		&self,
+
 		Owner: String,
 	) -> Result<(), Common::ErrorCommon>;
 
