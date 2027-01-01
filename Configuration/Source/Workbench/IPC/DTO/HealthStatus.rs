@@ -16,11 +16,11 @@ pub mod SeverityLevel {
 	//!
 	//! ## Contract
 	//!
-	//! - `Enum`: severity ladder `Low` < `Medium` < `High` < `Critical`
+	//! - `HealthStatusSeverityLevel`: severity ladder `Low` < `Medium` < `High` < `Critical`
 	//!   (derived `Ord`), so callers compare severities with `<` / `>`.
 	//! - `MUST` serialize the variant names verbatim (`Low`, `Medium`, `High`,
 	//!   `Critical`), matching the Mountain
-	//!   `IPC::Common::HealthStatus::SeverityLevel::Enum` wire.
+	//!   `IPC::Common::HealthStatus::SeverityLevel::HealthStatusSeverityLevel` wire.
 	//!
 	//! ## Limits
 	//!

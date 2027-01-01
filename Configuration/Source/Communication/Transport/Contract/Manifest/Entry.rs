@@ -13,18 +13,18 @@
 //!   `ChannelBody` (`Row::Channel::Struct`: `ID`, `Wire`,
 //!   `NumericID`, `Kind`, `Methods`, `Events`, optional `Proxy`/`Handler`,
 //!   `Cancellation`, `Backpressure` and `Reconnect`.
-//! - `Vocabulary::Wire::Enum` names the concrete carrier: `gRPCNative`,
+//! - `Vocabulary::Wire::VocabularyWire` names the concrete carrier: `gRPCNative`,
 //!   `gRPCWeb`, `TauriIPC`, `TauriChannel`, `TauriEvents`, `WebSocket`,
 //!   `ElectronIPC` or `None`. `Wire::Type() -> Transport::Type::Enum` maps it
 //!   onto the existing transport-family enum (`gRPC`, `IPC`, `WASM`, `Unknown`)
 //!   so no second family enum exists.
-//! - `Priority` is the existing `IPC::Channel::Priority::Enum`, serialized as
+//! - `Priority` is the existing `IPC::Channel::Priority::ChannelPriorityEnum`, serialized as
 //!   `High`/`Normal`/`Low` by `Priority::Serde`; `Priority::Name::Fn` and
 //!   `Priority::FromName::Fn` expose the same spelling.
-//! - `Vocabulary::Plane::Enum` names the owning product plane as a typed view
+//! - `Vocabulary::Plane::VocabularyPlane` names the owning product plane as a typed view
 //!   of `Store::Foundation::Vocabulary::Plane`; `Plane::AsStr` and `FromStr`
 //!   read the Store vocabulary constants so the spellings cannot drift.
-//! - `Vocabulary::ShapeSource::Enum` names where a shape is owned: `Rest`,
+//! - `Vocabulary::ShapeSource::VocabularyShapeSource` names where a shape is owned: `Rest`,
 //!   `Protocol`, `Common`, `Proto` or `None`; `ShapeRef::None()` builds the
 //!   empty shape.
 //! - `MUST` round-trip every row through serde with the declared spellings

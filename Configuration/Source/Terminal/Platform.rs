@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Enum`: `Any`, `Windows` or `Unix` - the platform a terminal registry row
+//! - `TerminalPlatformEnumType`: `Any`, `Windows` or `Unix` - the platform a terminal registry row
 //!   applies to.
 //! - `Current() -> Enum`: compile-time host platform through `Hosted::Platform`
 //!   (`Windows` when `Is_Windows`, otherwise `Unix`).
@@ -16,7 +16,7 @@
 //!
 //! ## Limits
 //!
-//! - Compile-time detection only in Rust; runtime tests pass `Enum` explicitly
+//! - Compile-time detection only in Rust; runtime tests pass `TerminalPlatformEnumType` explicitly
 //!   so Windows and Unix behavior are both testable on any host.
 
 /// The platform a terminal registry row applies to.
@@ -78,7 +78,7 @@ pub fn Key(Platform:TerminalPlatformEnumType) -> &'static str {
 	}
 }
 
-/// Parses a platform key or Node platform name into `Enum`.
+/// Parses a platform key or Node platform name into `TerminalPlatformEnumType`.
 pub fn Parse(Platform:&str) -> TerminalPlatformEnumType {
 	match Platform.trim().to_ascii_lowercase().as_str() {
 		"windows" | "win32" | "win" => TerminalPlatformEnumType::Windows,

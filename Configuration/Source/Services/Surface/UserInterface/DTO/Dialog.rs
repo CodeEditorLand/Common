@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct` holds the fields common to `ShowOpenDialog` and `ShowSaveDialog`:
+//! - `DTODialog` holds the fields common to `ShowOpenDialog` and `ShowSaveDialog`:
 //!   `Title`, `DefaultPath` and `FilterList`.
 //! - `MUST` serialize the fields `camelCase` and omit every `Option` field that
 //!   is `None` (mechanism: `#[serde(rename_all = "camelCase")]` and
@@ -11,7 +11,7 @@
 //!   deserialization alias (`#[serde(alias = "filters")]`), so the
 //!   workbench-originated dialog path's `{ filters: [...] }` options reach the
 //!   same field as `{ filterList: [...] }`.
-//! - `MUST` stay the shared base: `OpenDialog::Struct` and `SaveDialog::Struct`
+//! - `MUST` stay the shared base: `OpenDialog::DTOOpenDialog` and `SaveDialog::DTOSaveDialog`
 //!   flatten it with `#[serde(flatten)]`.
 //!
 //! ## Limits

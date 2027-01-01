@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct` flattens the shared `Dialog::Struct` base into `Base` and adds
+//! - `DTOSaveDialog` flattens the shared `Dialog::DTODialog` base into `Base` and adds
 //!   `SaveLabel` (the ext-host `saveLabel` button label).
 //! - `MUST` place the base fields at the top level, not nested under `Base`
 //!   (mechanism: `#[serde(flatten)]`).
@@ -14,7 +14,7 @@
 //! - Does not validate the options or run the dialog: the dialog provider owns
 //!   both.
 
-/// Options for a "Save" file dialog: the shared `Dialog::Struct` base plus the
+/// Options for a "Save" file dialog: the shared `Dialog::DTODialog` base plus the
 /// save-button label.
 #[derive(Serialize, Deserialize, Debug, Clone, Default)]
 #[serde(rename_all = "camelCase")]

@@ -18,8 +18,8 @@ pub mod RemoteExecServer;
 
 /// The RPC workspace-folder wire shape (`uri`, `name`).
 ///
-/// Distinct from the typed `WorkspaceFolder::Struct` (`URI` as `URL` plus
+/// Distinct from the typed `WorkspaceFolder::FolderWorkspaceFolder` (`URI` as `URL` plus
 /// `Index`); this matches the provider-side
-/// `RPC::Workspace::WorkspaceFolder::Struct::Struct`.
+/// `RPC::Workspace::WorkspaceFolder::FolderWorkspaceFolder::Struct`.
 #[path = "Folder/WorkspaceFolderRef.rs"]
 pub mod WorkspaceFolderRef;

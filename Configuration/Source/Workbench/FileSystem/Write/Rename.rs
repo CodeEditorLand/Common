@@ -3,23 +3,23 @@
 //! ## Contract
 //!
 //! - `Fn(Source: PathBuf, Target: PathBuf, Overwrite: bool) ->
-//!   Action::Struct<Arc<dyn Writer::Trait>, Common::Enum, ()>`: builds an
-//!   effect that calls `Writer::Trait::Rename(Source, Target, Overwrite)`.
+//!   Action::EffectActionRow<Arc<dyn Writer::ContractWriter>, Common::Enum, ()>`: builds an
+//!   effect that calls `Writer::ContractWriter::Rename(Source, Target, Overwrite)`.
 //! - `MUST NOT` swallow a failure: the effect returns the provider's
 //!   `Result<(), Common::Enum>` unchanged (mechanism: `Result`).
 //!
 //! ## Limits
 //!
 //! - Does not perform the rename or decide what `Overwrite` means;
-//!   `Writer::Trait` owns the operation and its error.
+//!   `Writer::ContractWriter` owns the operation and its error.
 
 /// Builds an effect that renames or moves an entry from `Source` to `Target`
-/// through `Writer::Trait`.
+/// through `Writer::ContractWriter`.
 ///
 /// # Errors
 ///
 /// The returned effect resolves to `Common::Enum` when
-/// `Writer::Trait::Rename` fails.
+/// `Writer::ContractWriter::Rename` fails.
 pub fn Fn(
 	Source:PathBuf,
 

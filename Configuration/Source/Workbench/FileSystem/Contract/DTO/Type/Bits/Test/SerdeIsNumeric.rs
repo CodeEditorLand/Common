@@ -1,7 +1,7 @@
 //! # FileSystem::DTO::Type::Bits::Test::SerdeIsNumeric: the wire value is a number, not a named variant
 
 /// The wire value is a number, not a named variant: the field it
-/// mirrors is `Stat::Struct::FileType`, a raw `u8`.
+/// mirrors is `Stat::DTOStat::FileType`, a raw `u8`.
 #[test]
 fn Fn() {
 	let Value = BitsRecordRow::New(Directory | SymbolicLink);

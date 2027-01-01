@@ -3,22 +3,22 @@
 //! ## Contract
 //!
 //! - `Fn(Path: PathBuf, Recursive: bool, UseTrash: bool) ->
-//!   Action::Struct<Arc<dyn Writer::Trait>, Common::Enum, ()>`: builds an
-//!   effect that calls `Writer::Trait::Delete(Path, Recursive, UseTrash)`.
+//!   Action::EffectActionRow<Arc<dyn Writer::ContractWriter>, Common::Enum, ()>`: builds an
+//!   effect that calls `Writer::ContractWriter::Delete(Path, Recursive, UseTrash)`.
 //! - `MUST NOT` swallow a failure: the effect returns the provider's
 //!   `Result<(), Common::Enum>` unchanged (mechanism: `Result`).
 //!
 //! ## Limits
 //!
 //! - Does not delete anything or decide how `Recursive` and `UseTrash` are
-//!   honoured; `Writer::Trait` owns the operation and its error.
+//!   honoured; `Writer::ContractWriter` owns the operation and its error.
 
 /// Builds an effect that deletes a file or directory at `Path` through
-/// `Writer::Trait`.
+/// `Writer::ContractWriter`.
 ///
 /// # Errors
 ///
-/// The returned effect resolves to `Common::Enum` when `Writer::Trait::Delete`
+/// The returned effect resolves to `Common::Enum` when `Writer::ContractWriter::Delete`
 /// fails.
 pub fn Fn(
 	Path:PathBuf,

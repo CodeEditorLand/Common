@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Trait: Environment::Trait + Send + Sync` declares the shell-integration
+//! - `Trait: Environment::RuntimeEnvironment + Send + Sync` declares the shell-integration
 //!   surface: `RegisterShellIntegration`, `GetShellIntegration`,
 //!   `ExecuteCommand` and `GetShellType`.
 //! - `MUST` identify a terminal by the host's `TerminalID` (mechanism: shared

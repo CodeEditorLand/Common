@@ -13,7 +13,7 @@
 //!   `None`) and maps onto the existing `Transport::Type::Enum` through
 //!   `Wire::Type()`; no parallel transport-family enum is declared here.
 //! - The `Entry::Entry` row's `Priority` is the existing
-//!   `IPC::Channel::Priority::Enum`, not a second lane enum.
+//!   `IPC::Channel::Priority::ChannelPriorityEnum`, not a second lane enum.
 //! - `Entry::Compact` is the packed static row representation used by the
 //!   generated tables (parallel columns over one `Strings` pool, `u16` string
 //!   indices, Copy enums and flat index lists); its `Build` maps one packed row

@@ -2,12 +2,12 @@
 //!
 //! ## Contract
 //!
-//! - `Type::Rule::Struct`: one safeguard row: `Family` (the upstream declaring
+//! - `Type::Rule::TypeRuleRow`: one safeguard row: `Family` (the upstream declaring
 //!   array, e.g. `DEFAULT_AGENT_SOURCE_FOLDERS`), `Source` (the upstream
 //!   `PromptFileSource` member, e.g. `ClaudePersonal`), `Create` (Mountain
 //!   ensures the directory exists at startup) and `Toggle` (the environment
 //!   variable that switches creation off).
-//! - `Type::Extra::Struct`: one path Land adds beside the upstream fact rows:
+//! - `Type::Extra::TypeExtra`: one path Land adds beside the upstream fact rows:
 //!   `Path` (the home-relative path) and `Toggle`.
 //! - `Table::Rules::Const` and `Table::Extras::Const`: the only hand-authored
 //!   rows in the family; the upstream paths themselves come from Rest's

@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Resource::Struct` serializes `resourceUri` (never `resourceURI`) and
+//! - `Resource::DTOResource` serializes `resourceUri` (never `resourceURI`) and
 //!   accepts the legacy `resourceURI` spelling.
 
 #[test]

@@ -25,7 +25,7 @@
 //! - Does not render or validate any interaction: `MountainEnvironment`
 //!   implements the trait and the answer comes from the `Sky` frontend.
 //! - `ShowMessage` takes its options as an opaque `Value`, not
-//!   `Message::Struct` (mechanism: the parameter type).
+//!   `Message::DTOMessageRow` (mechanism: the parameter type).
 
 /// The modal-interaction contract for an environment component: messages,
 /// dialogs, quick pick lists and input boxes.

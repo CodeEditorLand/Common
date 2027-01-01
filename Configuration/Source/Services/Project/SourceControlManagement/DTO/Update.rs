@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct`: the serializable update of a source control provider's top-level
+//! - `DTOUpdateRowType`: the serializable update of a source control provider's top-level
 //!   properties: optional `ProviderHandle`, `InputBoxValue`,
 //!   `InputBoxPlaceholder`, `CommitTemplate`, `AcceptInputCommand` and `Count`.
 //! - `MUST` serialize the fields `camelCase` and omit every field that is
@@ -21,7 +21,7 @@
 #[serde(rename_all = "camelCase")]
 pub struct DTOUpdateRowType {
 	/// The handle of the provider to update. Optional:
-	/// `Provider::Trait::UpdateSourceControl` passes the handle as its own
+	/// `Provider::SourceControlManagementProviderTrait::UpdateSourceControl` passes the handle as its own
 	/// argument, so the field may be omitted.
 	#[serde(skip_serializing_if = "Option::is_none")]
 	pub ProviderHandle:Option<u32>,

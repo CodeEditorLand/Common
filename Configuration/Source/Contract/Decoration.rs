@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Trait: Environment::Trait + Send + Sync` declares the
+//! - `Trait: Environment::RuntimeEnvironment + Send + Sync` declares the
 //!   `window.registerFileDecorationProvider` surface:
 //!   `RegisterFileDecorationProvider`, `UnregisterFileDecorationProvider` and
 //!   `ProvideFileDecoration`.
@@ -25,7 +25,7 @@
 //! - Host implementation: Mountain's `Environment/OrphanProvider.rs` stores
 //!   registrations in the language-provider registry under the ext-host handle
 //!   and delegates `ProvideFileDecoration` to
-//!   `LanguageFeature::Registry::Trait`.
+//!   `LanguageFeature::Registry::ContractRegistryTrait`.
 
 /// Data transfer objects for file decorations.
 #[path = "Decoration/DTO.rs"]

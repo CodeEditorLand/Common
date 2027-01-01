@@ -2,16 +2,16 @@
 //!
 //! ## Contract
 //!
-//! - `SyntaxHighlightingTokenFontStyle::Enum`: fixed bit values mirroring VS
+//! - `SyntaxHighlightingTokenFontStyle::SyntaxHighlightingSyntaxHighlightingTokenFontStyle`: fixed bit values mirroring VS
 //!   Code's `SyntaxHighlightingTokenFontStyle` (`None = 0`, `Italic = 1`, `Bold
 //!   = 2`, `Underline = 4`, `Strikethrough = 8`); values combine into a
 //!   bitmask.
-//! - `Token::Struct`: one dense, offset-free token (`Length`, `Foreground`
+//! - `Token::SyntaxHighlightingToken`: one dense, offset-free token (`Length`, `Foreground`
 //!   index into `Result::ColorMap`, and `FontStyle` bitmask), fields serialised
 //!   `camelCase`.
-//! - `Struct`: the `languages.computeFullSyntaxHighlighting` result (`Tokens`
+//! - `DTOSyntaxHighlighting`: the `languages.computeFullSyntaxHighlighting` result (`Tokens`
 //!   plus `ColorMap`), fields serialised `camelCase`.
-//! - `MUST NOT` renumber `SyntaxHighlightingTokenFontStyle::Enum`: Cocoon reads
+//! - `MUST NOT` renumber `SyntaxHighlightingTokenFontStyle::SyntaxHighlightingSyntaxHighlightingTokenFontStyle`: Cocoon reads
 //!   the values as a wire contract (mechanism: fixed assignments).
 //!
 //! ## Limits

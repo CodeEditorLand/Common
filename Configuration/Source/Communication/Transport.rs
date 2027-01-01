@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - Declares the transport-layer children behind `Strategy::Trait`, covering
+//! - Declares the transport-layer children behind `Strategy::ContractStrategy`, covering
 //!   request/response/error types, configuration, context, selector,
 //!   environment, type detection, correlation, retry, circuit breaker, registry
 //!   and the typed manifest (`Manifest`).

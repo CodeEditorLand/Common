@@ -2,34 +2,34 @@
 //!
 //! ## Contract
 //!
-//! - `Tab::Tab::Struct::TabInputKind::Enum`: tab-input discriminant with fixed
+//! - `Tab::Tab::TabTab::TabInputKind::TabTabInputKind`: tab-input discriminant with fixed
 //!   `#[repr(u8)]` values from `UnknownInput = 0` to `MultiDiffInput = 11`,
 //!   mirroring `extHost.protocol.js`.
-//! - `Tab::Tab::Struct`, `Tab::Tab::Struct::TabGroup::Struct`,
-//!   `Tab::Tab::Struct::TabGroups::Struct`, `Editor::TextEditor::Struct`,
-//!   `State::WindowState::Struct`, `State::ColorTheme::Struct` and
-//!   `State::ColorThemeKind::Enum`: serializable shapes for the `window`
+//! - `Tab::Tab::TabTab`, `Tab::Tab::TabTab::TabGroup::TabTabGroup`,
+//!   `Tab::Tab::TabTab::TabGroups::TabTabGroups`, `Editor::TextEditor::EditorTextEditor`,
+//!   `State::WindowState::StateWindowState`, `State::ColorTheme::StateColorTheme` and
+//!   `State::ColorThemeKind::StateColorThemeKind`: serializable shapes for the `window`
 //!   namespace, fields serialised `camelCase`.
-//! - `State::WindowStateSnapshot::Struct`: the persisted main-window state wire
+//! - `State::WindowStateSnapshot::StateWindowStateSnapshot`: the persisted main-window state wire
 //!   shape (`isFocused`, `isActive`, `isFullScreen`, `zoomLevel`), distinct
-//!   from the two-field `State::WindowState::Struct` returned by
+//!   from the two-field `State::WindowState::StateWindowState` returned by
 //!   `Window::Provider::GetWindowState`. Missing `IsFocused`/`IsActive` default
 //!   to `true`, missing `IsFullScreen` to `false` and missing `ZoomLevel` to
 //!   `0.0` (mechanism: serde defaults).
-//! - `Session::BrowserTab::Struct`, `Session::QuickPickSession::Struct` and
-//!   `Session::InputBoxSession::Struct`: serializable shapes for the proposed
+//! - `Session::BrowserTab::SessionBrowserTab`, `Session::QuickPickSession::SessionQuickPickSession` and
+//!   `Session::InputBoxSession::SessionInputBoxSession`: serializable shapes for the proposed
 //!   browser-tab surface and the live quick-pick / input-box controller
-//!   sessions. `InputBoxSession::Struct` carries the additive optional
+//!   sessions. `InputBoxSession::SessionInputBoxSession` carries the additive optional
 //!   `ValueSelection` (`[start, end]`) and `Busy` live-controller fields,
 //!   omitted while `None`.
-//! - `Link::LinkPresentationStatus::Struct`,
-//!   `Link::LinkPresentationData::Struct`,
-//!   `Link::LinkPresentationRule::Struct`, `Share::ShareProvider::Struct`,
-//!   `Share::ShareableItem::Struct` and `Share::ProfileContentHandler::Struct`:
+//! - `Link::LinkPresentationStatus::LinkLinkPresentationStatus`,
+//!   `Link::LinkPresentationData::LinkLinkPresentationData`,
+//!   `Link::LinkPresentationRule::LinkLinkPresentationRule`, `Share::ShareProvider::ShareShareProvider`,
+//!   `Share::ShareableItem::ShareShareableItem` and `Share::ProfileContentHandler::ShareProfileContentHandler`:
 //!   the proposed link-presentation, share-provider and profile-content-handler
 //!   shapes.
-//! - `MUST NOT` renumber `Tab::Tab::Struct::TabInputKind::Enum` or
-//!   `State::ColorThemeKind::Enum`: Cocoon reads the discriminants as a wire
+//! - `MUST NOT` renumber `Tab::Tab::TabTab::TabInputKind::TabTabInputKind` or
+//!   `State::ColorThemeKind::StateColorThemeKind`: Cocoon reads the discriminants as a wire
 //!   contract (mechanism: `#[repr(u8)]` and fixed assignments).
 //! - Refuses an unknown discriminant on deserialization (mechanism: serde enum
 //!   deserialization).

@@ -2,14 +2,14 @@
 //!
 //! ## Contract
 //!
-//! - `Type` is `String`, the correlation ID used to match responses to
+//! - `TimeCorrelationType` is `String`, the correlation ID used to match responses to
 //!   requests.
-//! - `Generator::Trait` implementations mint a new unique `Type`.
+//! - `Generator::CorrelationGenerator` implementations mint a new unique `TimeCorrelationType`.
 //!
 //! ## Limits
 //!
 //! - Nothing at this level: type alias and module declarations; the
-//!   `Generator::Trait` implementations own minting.
+//!   `Generator::CorrelationGenerator` implementations own minting.
 
 /// A correlation ID.
 pub type TimeCorrelationType = String;

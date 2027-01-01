@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Enum`: table validation refusals (`EmptyField`, `InvalidScheme`,
+//! - `SchemeErrorEnum`: table validation refusals (`EmptyField`, `InvalidScheme`,
 //!   `DuplicateScheme`, `DuplicateSymbol`, `MissingFallback`,
 //!   `DuplicateFallback`, `InvalidPattern`, `UnknownOrigin`,
 //!   `ReservedNotExact`, `EmptyCapabilities`) and resolution refusals

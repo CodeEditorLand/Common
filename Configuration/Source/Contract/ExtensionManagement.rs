@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Trait: Environment::Trait + Send + Sync` declares `GetExtensions(&self)
+//! - `Trait: Environment::RuntimeEnvironment + Send + Sync` declares `GetExtensions(&self)
 //!   -> Result<Vec<Value>, Common::Enum>` and `GetExtension(&self, ExtensionID:
 //!   String) -> Result<Option<Value>, Common::Enum>`.
 //! - `MUST` identify an extension by the shipped `ExtensionID` string

@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Enum`: the closed set of field kinds the generator renders: numbers,
+//! - `ConverterKindEnum`: the closed set of field kinds the generator renders: numbers,
 //!   text, booleans, opaque JSON, their optional forms, a nested range and a
 //!   URL.
 //! - `Is_Optional()`: whether the DTO field is an `Option` and is omitted when

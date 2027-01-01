@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Enum`: `Extension` (an extension owns the object; runtime owner text is
+//! - `ObjectOwnershipOwnerRoleEnum`: `Extension` (an extension owns the object; runtime owner text is
 //!   `extension:<id>`), `StockRenderer` (the stock renderer owns the object;
 //!   runtime owner text is `stock:renderer`), `Mountain` (a Mountain subsystem
 //!   owns the object; runtime owner text is `mountain:<subsystem>`), `Core` (a

@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Trait: Environment::Trait + Send + Sync` declares
+//! - `Trait: Environment::RuntimeEnvironment + Send + Sync` declares
 //!   `RegisterCustomEditorProvider(&self, ViewType: String, OptionsValue:
 //!   Value) -> Result<(), Common::Enum>`,
 //!   `UnregisterCustomEditorProvider(&self, ViewType: String) -> Result<(),
@@ -13,7 +13,7 @@
 //! - `MUST` key a provider and its callbacks by the `ViewType` it registered
 //!   with (mechanism: every method takes `ViewType: String`).
 //! - `MUST NOT` name a concrete host: the contract depends only on
-//!   `Environment::Trait` (mechanism: trait bound).
+//!   `Environment::RuntimeEnvironment` (mechanism: trait bound).
 //! - Refuses a failed operation with `Common::Enum` (mechanism: `Result`).
 //!
 //! ## Limits

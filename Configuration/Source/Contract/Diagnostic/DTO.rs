@@ -2,19 +2,19 @@
 //!
 //! ## Contract
 //!
-//! - `DiagnosticChangeEvent::Struct`: the URIs whose diagnostics changed in one
+//! - `DiagnosticChangeEvent::DTODiagnosticChangeEvent`: the URIs whose diagnostics changed in one
 //!   `languages.onDidChangeDiagnostics` notification, fields serialised
 //!   `camelCase`.
-//! - `DiagnosticCollection::Struct`: the observable state of one
+//! - `DiagnosticCollection::DTODiagnosticCollection`: the observable state of one
 //!   `languages.createDiagnosticCollection` collection (`Handle`, `Name` and
 //!   `EntryCount`), fields serialised `camelCase`.
-//! - `MarkerData::Struct`: the `IMarkerData`-compatible marker wire shape
+//! - `MarkerData::DTOMarkerData`: the `IMarkerData`-compatible marker wire shape
 //!   (`severity`, one-based start/end line and column, `message`, `source`,
 //!   `code`, `modelVersionId`, `relatedInformation`, `tags`, `origin`), fields
 //!   serialised `camelCase` with the optional fields omitted when `None` and an
 //!   empty `Message` omitted; owns marker construction and position/source
 //!   validation so every Element shares one marker implementation.
-//! - `MarkerSeverity::Enum`: the numeric VS Code marker severity wire values.
+//! - `MarkerSeverity::DTOMarkerSeverity`: the numeric VS Code marker severity wire values.
 //! - `MUST` keep `URIs` as string URIs so the event payload stays a flat
 //!   serializable carrier (mechanism: `Vec<String>` field).
 //!

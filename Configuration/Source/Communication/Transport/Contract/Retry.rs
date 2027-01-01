@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Enum` selects a retry policy: `None`, `Fixed`, `Exponential` or
+//! - `ContractRetry` selects a retry policy: `None`, `Fixed`, `Exponential` or
 //!   `ExponentialJitter`.
 //! - Declares `Configuration` (timings) and `Decision` (replay verdict).
 //!

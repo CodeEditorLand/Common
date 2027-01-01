@@ -2,15 +2,15 @@
 //!
 //! ## Contract
 //!
-//! - `Thread::CommentMode::Enum`, `Thread::CommentThreadState::Enum`,
-//!   `Thread::CommentThreadCollapsibleState::Enum` and
-//!   `Thread::CommentThreadApplicability::Enum`: fixed discriminant enums
+//! - `Thread::CommentMode::ThreadCommentMode`, `Thread::CommentThreadState::ThreadCommentThreadState`,
+//!   `Thread::CommentThreadCollapsibleState::ThreadCommentThreadCollapsibleState` and
+//!   `Thread::CommentThreadApplicability::ThreadCommentThreadApplicability`: fixed discriminant enums
 //!   mirroring VS Code's comment enums.
-//! - `Content::CommentAuthorInformation::Struct`, `Content::Comment::Struct`,
-//!   `Thread::CommentThread::Struct` and `Thread::CommentThreadUpdate::Struct`:
+//! - `Content::CommentAuthorInformation::ContentCommentAuthorInformation`, `Content::Comment::ContentComment`,
+//!   `Thread::CommentThread::ThreadCommentThread` and `Thread::CommentThreadUpdate::ThreadCommentThreadUpdate`:
 //!   serializable shapes for the `comments` namespace, fields serialised
 //!   `camelCase`.
-//! - `Thread::CommentThreadChangeEvent::Struct`: the added, removed and changed
+//! - `Thread::CommentThreadChangeEvent::ThreadCommentThreadChangeEvent`: the added, removed and changed
 //!   threads of one `comments.onDidChangeCommentThreads` notification.
 //! - `MUST NOT` renumber the enums: Cocoon reads the discriminants as a wire
 //!   contract (mechanism: `#[repr(u8)]` and fixed assignments).

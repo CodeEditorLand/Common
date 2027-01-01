@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(DocumentURI, RangesDTO, DataTransferDTO) -> Action::Struct<...>`:
-//!   create an effect that asks `Registry::Trait` to prepare a paste edit
+//! - `Fn(DocumentURI, RangesDTO, DataTransferDTO) -> Action::EffectActionRow<...>`:
+//!   create an effect that asks `Registry::ContractRegistryTrait` to prepare a paste edit
 //!   operation, resolving to `Option<Value>`.
 //! - `MUST NOT` validate the ranges or transfer locally; the effect forwards
 //!   them to `Registry::PrepareDocumentPaste`.

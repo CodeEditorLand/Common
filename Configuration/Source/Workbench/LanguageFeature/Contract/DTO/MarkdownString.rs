@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct`: serializable markdown string analogous to
+//! - `DTOMarkdownString`: serializable markdown string analogous to
 //!   `vscode.MarkdownString`, with camelCase wire keys and the pinned renames
 //!   `SupportHTML` -> `supportHtml`, `BaseURI` -> `baseUri`, `URIs` -> `uris`.
 //! - `MUST NOT` emit an optional field when it is `None` (mechanism:

@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(SideCarIdentifier: String) -> Action::Struct<Arc<dyn Provider::Trait>,
+//! - `Fn(SideCarIdentifier: String) -> Action::EffectActionRow<Arc<dyn Provider::IPCProviderTrait>,
 //!   Common::Enum, ()>`: wraps `Notify::Fn` with `"$InitialHandshake"` and
 //!   `Value::Null`.
 //! - `MUST NOT` await a response: the handshake is a notification (mechanism:
@@ -19,7 +19,7 @@
 /// # Errors
 ///
 /// The returned effect resolves to `Common::Enum` when
-/// `Provider::Trait::SendNotificationToSideCar` fails.
+/// `Provider::IPCProviderTrait::SendNotificationToSideCar` fails.
 pub fn Fn(
 	SideCarIdentifier:String,
 ) -> Action::EffectActionRow<Arc<dyn Provider::IPCProviderTrait>, Common::ErrorCommon, ()> {

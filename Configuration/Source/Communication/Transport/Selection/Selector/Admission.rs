@@ -4,7 +4,7 @@
 //!
 //! - `Decide::Fn(TransportKind, Context) -> Enum`: returns `Eligible` or
 //!   `Refused(&'static str)` with the reason.
-//! - Refuses `Type::Enum::Unknown`, an unavailable transport, a transport
+//! - Refuses `Type::TransportMessageEnum::Unknown`, an unavailable transport, a transport
 //!   forbidden by policy, `IPC` when `StreamingRequired` is set, `WASM` when
 //!   `CrossProcess` is set, and `IPC` when `CrossNetwork` is set (mechanism:
 //!   `match`/early returns).

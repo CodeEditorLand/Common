@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Trait: Environment::Trait + Send + Sync` declares `SetDiagnostics(&self,
+//! - `Trait: Environment::RuntimeEnvironment + Send + Sync` declares `SetDiagnostics(&self,
 //!   Owner: String, EntriesDTOValue: Value) -> Result<(), Common::Enum>`,
 //!   `ClearDiagnostics(&self, Owner: String) -> Result<(), Common::Enum>` and
 //!   `GetAllDiagnostics(&self, ResourceURIFilterOption: Option<Value>) ->

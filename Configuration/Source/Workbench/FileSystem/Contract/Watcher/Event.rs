@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct` carries `Handle: String`, `Kind: EventKind::Enum` and `Path:
+//! - `WatcherEventRow` carries `Handle: String`, `Kind: EventKind::WatcherEventKindEnum` and `Path:
 //!   PathBuf`.
 //!
 //! ## Limits

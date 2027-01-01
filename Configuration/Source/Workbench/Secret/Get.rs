@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(ExtensionIdentifier, Key) -> Action::Struct<...>`: create an effect
+//! - `Fn(ExtensionIdentifier, Key) -> Action::EffectActionRow<...>`: create an effect
 //!   that reads the secret stored under `Key` in `ExtensionIdentifier`'s
-//!   namespace through `Provider::Trait`, resolving to `Option<String>`.
+//!   namespace through `Provider::SecretProviderTrait`, resolving to `Option<String>`.
 //! - `MUST` name the namespace: every lookup carries `ExtensionIdentifier`
 //!   (mechanism: the parameter is required by `Fn`).
 //! - `MUST` forward the result unchanged: a missing secret arrives as
@@ -25,7 +25,7 @@
 /// * `Key`: The key of the secret to retrieve.
 ///
 /// # Returns
-/// An `Action::Struct` that resolves with an `Option<String>`, containing the
+/// An `Action::EffectActionRow` that resolves with an `Option<String>`, containing the
 /// secret's value or `None` if the secret does not exist.
 pub fn Fn(
 	ExtensionIdentifier:String,

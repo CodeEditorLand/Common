@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Trait: Environment::Trait + Send + Sync` declares
+//! - `Trait: Environment::RuntimeEnvironment + Send + Sync` declares
 //!   `RegisterTestController(ControllerID, Label)` and `RunTests(ControllerID,
 //!   TestRunRequest)`.
 //! - `RegisterTestFollowupProvider`, `CreateTestRun`, `EndTestRun`,

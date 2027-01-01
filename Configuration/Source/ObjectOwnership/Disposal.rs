@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Enum`: `Explicit` (the owner disposes each object by id, for example a
+//! - `ObjectOwnershipDisposalEnum`: `Explicit` (the owner disposes each object by id, for example a
 //!   disposed webview or terminal exit), `OwnerScope` (every object of one
 //!   owner is disposed together, for example an extension deactivation or
 //!   language provider unregister) and `SessionScope` (objects live for the

@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Create::Struct` serializes `id` and `rootUri` through
+//! - `Create::DTOCreate` serializes `id` and `rootUri` through
 //!   `URLSerializationHelper`, serializes `parentHandle`, `iconPath` and
 //!   `inputBoxDocumentUri` (never `inputBoxDocumentURI`), omits absent options,
 //!   and accepts the legacy `iD`/`rootURI`/`inputBoxDocumentURI` spellings.

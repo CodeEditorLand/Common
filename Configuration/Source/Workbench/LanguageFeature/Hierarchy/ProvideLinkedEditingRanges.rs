@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(DocumentURI, PositionDTO) -> Action::Struct<...>`: create an effect
+//! - `Fn(DocumentURI, PositionDTO) -> Action::EffectActionRow<...>`: create an effect
 //!   that requests linked editing ranges at `PositionDTO` from
-//!   `Registry::Trait`, resolving to `Option<Value>`.
+//!   `Registry::ContractRegistryTrait`, resolving to `Option<Value>`.
 //! - `MUST NOT` inspect the document locally; the effect forwards the URI and
 //!   position to `Registry::ProvideLinkedEditingRanges`.
 //!

@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Enum` has `Closed` (the `Default`, requests flow), `Open` (requests
+//! - `StrategyBreaker` has `Closed` (the `Default`, requests flow), `Open` (requests
 //!   rejected immediately) and `HalfOpen` (limited test requests).
 //!
 //! ## Limits

@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct` records `WASMSupported`, `WebWorkerSupported`,
+//! - `EnvironmentBrowserCapabilities` records `WASMSupported`, `WebWorkerSupported`,
 //!   `WebSocketSupported` and `SharedArrayBufferSupported`.
 //! - `Default` sets `WASMSupported` to `cfg!(target_arch = "wasm32")` and the
 //!   other three flags to `false`.

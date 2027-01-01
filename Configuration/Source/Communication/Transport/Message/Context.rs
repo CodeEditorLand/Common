@@ -4,7 +4,7 @@
 //!
 //! - `New(EnvironmentInfo, RequirementInfo, ConstraintsInfo)` builds a context
 //!   whose `AvailableTransports` comes from
-//!   `Type::Default::Struct::ListAvailable`; `Detect()` detects the current
+//!   `Type::Default::TypeDefault::ListAvailable`; `Detect()` detects the current
 //!   environment and uses default requirements and constraints.
 //! - `Environment`, `Requirement` and `Constraints` return the stored inputs;
 //!   `TransportAvailable` checks the available set; `IsAllowed` refuses

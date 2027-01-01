@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(DocumentURI) -> Action::Struct<...>`: create an effect that requests
-//!   document symbols for `DocumentURI` from `Registry::Trait`, resolving to
+//! - `Fn(DocumentURI) -> Action::EffectActionRow<...>`: create an effect that requests
+//!   document symbols for `DocumentURI` from `Registry::ContractRegistryTrait`, resolving to
 //!   `Option<Value>`.
 //! - `MUST NOT` parse the document locally; the effect forwards the URI to
 //!   `Registry::ProvideDocumentSymbols`.

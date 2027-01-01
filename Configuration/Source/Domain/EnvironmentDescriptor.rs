@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Schema::Struct`: the one typed `LandEnvironmentDescriptor` shared by
+//! - `Schema::EnvironmentDescriptorSchema`: the one typed `LandEnvironmentDescriptor` shared by
 //!   Mountain's `GetEnvironmentPaths` and the Wind/Cocoon consumers;
 //!   `Schema::Const` is the schema identifier `Land.EnvironmentDescriptor/1`;
 //!   `Schema::Fields` pairs every wire field name with its TypeScript

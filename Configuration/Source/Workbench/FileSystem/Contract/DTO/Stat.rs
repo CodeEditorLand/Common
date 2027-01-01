@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct` carries `FileType: u8`, `CreationTime: u64`, `ModificationTime:
+//! - `DTOStat` carries `FileType: u8`, `CreationTime: u64`, `ModificationTime:
 //!   u64`, `Size: u64` and `Permissions: Option<u32>`, serialised `camelCase`
 //!   (mechanism: `serde` rename).
 //! - `Mapping::Field` maps every field to its native counterpart, unit and
@@ -22,12 +22,12 @@ pub mod Mapping {
 	//!
 	//! ## Contract
 	//!
-	//! - `Field: &[Field]` maps each `Stat::Struct` field to its native name,
+	//! - `Field: &[Field]` maps each `Stat::DTOStat` field to its native name,
 	//!   unit and `Loss`.
 	//! - `Obligations: &[&str]` states the consumer obligations the transfer
 	//!   cannot enforce.
 	//! - `MUST NOT` invent a second Stat DTO: the table describes
-	//!   `Stat::Struct` (mechanism: `EveryDTOFieldIsMapped` test).
+	//!   `Stat::DTOStat` (mechanism: `EveryDTOFieldIsMapped` test).
 	//!
 	//! ## Limits
 	//!
@@ -66,7 +66,7 @@ pub mod Mapping {
 		pub Loss:Loss,
 	}
 
-	/// Every field of `Stat::Struct`, in declaration order.
+	/// Every field of `Stat::DTOStat`, in declaration order.
 	pub const Field:&[Field] = &[
 		Field {
 			Common:"fileType",

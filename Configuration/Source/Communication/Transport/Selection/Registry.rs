@@ -71,7 +71,7 @@ mod Test {
 	#[test]
 	fn TestTransportContextCreation() {
 		// Without real detector injection, available transports come from
-		// Type::Default::Struct
+		// Type::Default::TypeDefault
 		assert!(
 			Context::MessageContextRow::New(
 				Info::EnvironmentInfo::New(Platform::EnvironmentPlatformEnum::Linux, false, true, None),

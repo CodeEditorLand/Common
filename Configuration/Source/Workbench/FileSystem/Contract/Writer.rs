@@ -2,11 +2,11 @@
 //!
 //! ## Contract
 //!
-//! - `Trait: Environment::Trait + Send + Sync` declares `WriteFile`,
+//! - `Trait: Environment::RuntimeEnvironment + Send + Sync` declares `WriteFile`,
 //!   `CreateDirectory`, `Delete`, `Rename`, `Copy` and `CreateFile`, each
 //!   returning `Result<(), Common::Enum>`.
 //! - `MUST NOT` name a concrete host: the contract depends only on
-//!   `Environment::Trait` (mechanism: trait bound).
+//!   `Environment::RuntimeEnvironment` (mechanism: trait bound).
 //! - Refuses a failed operation with `Common::Enum` (mechanism: `Result`).
 //!
 //! ## Limits

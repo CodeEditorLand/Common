@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct` records `MaximumMessageSize`, the request-response, server/
+//! - `StrategyCapabilities` records `MaximumMessageSize`, the request-response, server/
 //!   client/bidirectional streaming and notification support flags,
 //!   `MaximumConcurrent`, `RequiresNetwork`, `SupportsEncryption` and
 //!   `SupportsCompression`.

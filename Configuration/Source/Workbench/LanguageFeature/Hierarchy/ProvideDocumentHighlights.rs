@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(DocumentURI, PositionDTO) -> Action::Struct<...>`: create an effect
-//!   that requests document highlights at `PositionDTO` from `Registry::Trait`,
+//! - `Fn(DocumentURI, PositionDTO) -> Action::EffectActionRow<...>`: create an effect
+//!   that requests document highlights at `PositionDTO` from `Registry::ContractRegistryTrait`,
 //!   resolving to `Option<Value>`.
 //! - `MUST NOT` inspect the document locally; the effect forwards the URI and
 //!   position to `Registry::ProvideDocumentHighlights`.

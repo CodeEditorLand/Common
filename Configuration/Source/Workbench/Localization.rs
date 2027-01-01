@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Trait: Environment::Trait + Send + Sync` declares the `l10n` namespace
+//! - `Trait: Environment::RuntimeEnvironment + Send + Sync` declares the `l10n` namespace
 //!   surface: `GetBundle`, `Translate` and `GetURI`.
 //! - `GetLocale`, `GetLocales`, `RegisterLocalizationBundle` and
 //!   `OnDidChangeLocale` are provided methods with honest empty defaults or

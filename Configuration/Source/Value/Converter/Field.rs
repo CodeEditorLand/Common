@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct`: names the upstream dotted path, the extHost wire path, the DTO
+//! - `ConverterFieldRow`: names the upstream dotted path, the extHost wire path, the DTO
 //!   field, the value kind and the upstream/wire transforms.
 //! - `MUST` keep the upstream path relative to the upstream value object; a dot
 //!   traverses a nested object (for example `range.start.line`).

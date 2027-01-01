@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(DocumentURI, RangeDTO) -> Action::Struct<...>`: create an effect that
+//! - `Fn(DocumentURI, RangeDTO) -> Action::EffectActionRow<...>`: create an effect that
 //!   requests inlay hints for `DocumentURI` over `RangeDTO` from
-//!   `Registry::Trait`, resolving to `Option<Value>`.
+//!   `Registry::ContractRegistryTrait`, resolving to `Option<Value>`.
 //! - `MUST NOT` compute hints locally; the effect forwards the URI and range to
 //!   `Registry::ProvideInlayHints`.
 //!

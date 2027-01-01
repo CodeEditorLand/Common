@@ -9,7 +9,7 @@
 //!   (`Wire::<Variant>: &'static str`) and `Enum::Wire()`, an exhaustive match
 //!   linking each variant to its generated constant, so a new table row cannot
 //!   omit its constant and a stale arm is a compile error.
-//! - `Enum::Priority(&self) -> Priority::Enum` maps a channel to its Echo
+//! - `Enum::Priority(&self) -> Priority::ChannelPriorityEnum` maps a channel to its Echo
 //!   scheduler lane (`High` user action, `Low` background, `Normal` rest).
 //! - `Enum::All() -> &'static [Self]` returns the variants in declaration order
 //!   (mechanism: `DefineChannels!` macro).
@@ -564,7 +564,7 @@ DefineChannels! {
 	// --- Secrets ---
 	// One workbench secret channel: `secrets:workbench` carries the
 	// get/set/delete/keys operations over the OS keyring owner
-	// (`Common::Secret::Provider::Trait`) scoped to the workbench secret
+	// (`Common::Secret::Provider::IPCProviderTrait`) scoped to the workbench secret
 	// namespace. The browser workbench `ISecretStorageProvider` and the
 	// route boot share this one wire.
 	SecretsWorkbench                              => "secrets:workbench",

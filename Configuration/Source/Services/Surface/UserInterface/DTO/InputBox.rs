@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct` holds the options for one input box: `Title`, `PlaceHolder`,
+//! - `DTOInputBoxRowType` holds the options for one input box: `Title`, `PlaceHolder`,
 //!   `Value`, `ValueSelection`, `Prompt`, `IsPassword` and `IgnoreFocusOut`.
 //! - `MUST` serialize the fields `camelCase` and omit every `Option` field that
 //!   is `None` (mechanism: `#[serde(rename_all = "camelCase")]` and

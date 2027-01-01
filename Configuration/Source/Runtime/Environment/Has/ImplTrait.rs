@@ -1,4 +1,4 @@
-//! # Environment::Has::Trait: Trait implementation
+//! # Environment::Has::EnvironmentHas: Trait implementation
 
 /// A blanket implementation for `Arc<T>`. This allows code to treat an
 /// `Arc<TRunTime>` as if it were `TRunTime` for the purpose of getting the

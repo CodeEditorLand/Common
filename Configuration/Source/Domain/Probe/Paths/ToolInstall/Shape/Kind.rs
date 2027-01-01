@@ -9,7 +9,7 @@ pub enum ShapeKindEnum {
 	/// `Path` is joined to `$HOME`.
 	HomeRelative,
 
-	/// Shape::Root::Struct comes from `Env` when set, else `$HOME` +
+	/// Shape::Root::ShapeRootRow comes from `Env` when set, else `$HOME` +
 	/// `HomeFallback`; `Path` is a suffix joined to that root (empty for the
 	/// root itself).
 	EnvDir {

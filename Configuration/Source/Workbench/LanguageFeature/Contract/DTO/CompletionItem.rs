@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct`: serializable completion item analogous to
+//! - `DTOCompletionItem`: serializable completion item analogous to
 //!   `vscode.CompletionItem`, with camelCase wire keys.
 //! - `MUST NOT` emit an optional field when it is `None` (mechanism:
 //!   `skip_serializing_if`).
@@ -31,7 +31,7 @@ pub struct DTOCompletionItem {
 
 	/// A human-readable string that represents a doc-comment.
 	#[serde(skip_serializing_if = "Option::is_none")]
-	// string or MarkdownString::Struct
+	// string or MarkdownString::DTOMarkdownString
 	pub Documentation: Option<Value>,
 
 	/// A string that should be used when comparing this item with other items.
@@ -50,13 +50,13 @@ pub struct DTOCompletionItem {
 
 	/// A range of text that should be replaced by this completion item.
 	#[serde(skip_serializing_if = "Option::is_none")]
-	// Range::Struct or { inserting: Range::Struct, replacing: Range::Struct }
+	// Range::DTORange or { inserting: Range::DTORange, replacing: Range::DTORange }
 	pub Range: Option<Value>,
 
 	/// An optional array of additional text edits that are applied when
 	/// selecting this completion.
 	#[serde(skip_serializing_if = "Option::is_none")]
-	// Vec<TextEdit::Struct>
+	// Vec<TextEdit::DTOTextEdit>
 	pub AdditionalTextEdits: Option<Vec<Value>>,
 
 	/// A command that should be executed after inserting this completion.

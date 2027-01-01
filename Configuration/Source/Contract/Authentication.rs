@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Trait: Environment::Trait + Send + Sync` declares the `authentication`
+//! - `Trait: Environment::RuntimeEnvironment + Send + Sync` declares the `authentication`
 //!   namespace surface: `GetSession`, `GetAccounts`,
 //!   `RegisterAuthenticationProvider`, `UnregisterAuthenticationProvider`,
 //!   `CreateSession`, `RemoveSession` and `ValidateToken`.
@@ -112,7 +112,7 @@ pub trait ContractAuthentication: Environment::RuntimeEnvironment + Send + Sync 
 	) -> Result<(), Common::ErrorCommon>;
 
 	/// Creates a new session for `ProviderID` and returns a
-	/// `DTO::Session::AuthenticationSession::Struct` value. `Options` is
+	/// `DTO::Session::AuthenticationSession::SessionAuthenticationSession` value. `Options` is
 	/// forwarded to the provider (an object or `None`).
 	async fn CreateSession(
 		&self,

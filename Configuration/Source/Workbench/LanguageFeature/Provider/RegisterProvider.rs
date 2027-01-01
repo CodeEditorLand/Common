@@ -3,7 +3,7 @@
 //! ## Contract
 //!
 //! - `Fn(ProviderType, SelectorDTO, SideCarIdentifier, ExtensionIdentifierDTO,
-//!   OptionsDTO) -> Action::Struct<...>`: create an effect that registers a
+//!   OptionsDTO) -> Action::EffectActionRow<...>`: create an effect that registers a
 //!   provider of `ProviderType` hosted by `SideCarIdentifier` and contributed
 //!   by `ExtensionIdentifierDTO`, resolving to its `u32` handle.
 //! - `MUST NOT` allocate the handle locally; `Registry::RegisterProvider`
@@ -29,7 +29,7 @@
 /// * `OptionsDTO`: Optional, feature-specific options.
 ///
 /// # Returns
-/// An `Action::Struct` that resolves with a unique `u32` handle for the
+/// An `Action::EffectActionRow` that resolves with a unique `u32` handle for the
 /// registration.
 pub fn Fn(
 	ProviderTypeValue:ProviderType::DTOProviderType,

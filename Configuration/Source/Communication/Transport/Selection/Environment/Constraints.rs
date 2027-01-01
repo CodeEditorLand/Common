@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct` carries `AllowedTransports` (empty means all allowed),
+//! - `EnvironmentConstraints` carries `AllowedTransports` (empty means all allowed),
 //!   `ForbiddenTransports`, `MaximumLatencyMilliseconds` and
 //!   `MaximumBandwidthBytesPerSecond`.
 //! - `Default` leaves the lists empty and the limits `None`.

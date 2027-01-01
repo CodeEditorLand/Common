@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Trait: Environment::Trait + Send + Sync`: one capability for the secure
+//! - `Trait: Environment::RuntimeEnvironment + Send + Sync`: one capability for the secure
 //!   storage and retrieval of sensitive values through an OS keychain or
 //!   credential store.
 //! - `GetSecret(ExtensionIdentifier, Key) -> Result<Option<String>,

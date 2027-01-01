@@ -1,14 +1,14 @@
-//! # Terminal::ShellIntegration::Struct::DTO: shell-integration data transfer objects
+//! # Terminal::ShellIntegration::DTOShellIntegration::DTO: shell-integration data transfer objects
 //!
 //! ## Contract
 //!
-//! - `TerminalShellType::Enum`: fixed discriminant enum mirroring VS Code's
-//!   `TerminalShellType::Enum`.
-//! - `ShellIntegration::Struct`: serializable shell-integration state, fields
+//! - `TerminalShellType::DTOTerminalShellType`: fixed discriminant enum mirroring VS Code's
+//!   `TerminalShellType::DTOTerminalShellType`.
+//! - `ShellIntegration::DTOShellIntegration`: serializable shell-integration state, fields
 //!   serialised `camelCase`.
-//! - `ShellExecution::Struct`: one executed command line with its optional
+//! - `ShellExecution::DTOShellExecution`: one executed command line with its optional
 //!   command, arguments and working directory.
-//! - `MUST NOT` renumber `TerminalShellType::Enum`: Cocoon reads the
+//! - `MUST NOT` renumber `TerminalShellType::DTOTerminalShellType`: Cocoon reads the
 //!   discriminant as a wire contract (mechanism: `#[repr(u8)]` and fixed
 //!   assignments).
 //! - Refuses an unknown discriminant on deserialization (mechanism: serde enum

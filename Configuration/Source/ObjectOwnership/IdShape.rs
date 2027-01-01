@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Enum`: `StableIdentifier` (an arbitrary non-empty stable id, for example
+//! - `ObjectOwnershipIDShapeEnum`: `StableIdentifier` (an arbitrary non-empty stable id, for example
 //!   a command id or status entry id), `NumericHandle` (a non-empty decimal
 //!   handle, for example `scm<handle>` or a language provider handle) and
 //!   `Mixed` (a family whose objects carry either form, for example test

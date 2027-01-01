@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct` is the camelCase-serialized render description of a
+//! - `DTOItemRow` is the camelCase-serialized render description of a
 //!   `vscode.TreeItem`: required `Handle` and `CollapsibleState`, optional
 //!   `ParentHandle`, `Label`, `Description`, `ResourceURI` (wire name
 //!   `resourceUri`), `Tooltip`, `Command`, `ContextValue`, `Icon`, `ThemeIcon`

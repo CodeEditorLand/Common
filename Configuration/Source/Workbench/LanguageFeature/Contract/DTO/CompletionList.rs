@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct`: serializable completion list analogous to
+//! - `DTOCompletionList`: serializable completion list analogous to
 //!   `vscode.CompletionList`, with camelCase wire keys.
 //! - `MUST NOT` emit `IsIncomplete` when it is false (mechanism:
 //!   `skip_serializing_if`); an absent field deserializes as `false`

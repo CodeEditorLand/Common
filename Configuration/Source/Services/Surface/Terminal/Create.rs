@@ -2,16 +2,16 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(OptionsValue) -> Action::Struct<Arc<dyn Provider::Trait>,
+//! - `Fn(OptionsValue) -> Action::EffectActionRow<Arc<dyn Provider::TerminalProviderTrait>,
 //!   Common::Enum, Value>`: builds an effect that calls
-//!   `Provider::Trait::CreateTerminal` with the options when executed.
+//!   `Provider::TerminalProviderTrait::CreateTerminal` with the options when executed.
 //! - `MUST` pass `OptionsValue` through verbatim to the capability (mechanism:
 //!   the same `Value` is cloned into the closure).
 //!
 //! ## Limits
 //!
 //! - Does not name a concrete PTY backend: the effect is generic over the
-//!   `Provider::Trait` capability.
+//!   `Provider::TerminalProviderTrait` capability.
 //! - Does not reshape or validate `TerminalOptions`; the `Value` crosses the
 //!   wire as supplied.
 //!
@@ -32,7 +32,7 @@
 ///   the terminal.
 ///
 /// # Returns
-/// An `Action::Struct` that resolves with a JSON `Value` containing details of
+/// An `Action::EffectActionRow` that resolves with a JSON `Value` containing details of
 /// the newly created terminal, such as its ID and process ID (PID).
 pub fn Fn(
 	OptionsValue:Value,

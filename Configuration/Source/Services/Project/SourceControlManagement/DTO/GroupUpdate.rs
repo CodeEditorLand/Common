@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct`: the serializable update of one group's `Label`, its `GroupID`
+//! - `DTOGroupUpdate`: the serializable update of one group's `Label`, its `GroupID`
 //!   and an optional `ProviderHandle`.
 //! - `MUST` serialize `GroupID` as `groupId` and omit `ProviderHandle` when it
 //!   is `None` (mechanism: `#[serde(rename = "groupId")]` and

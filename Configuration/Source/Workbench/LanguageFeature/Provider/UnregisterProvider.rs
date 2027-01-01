@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(Handle) -> Action::Struct<...>`: create an effect that unregisters the
+//! - `Fn(Handle) -> Action::EffectActionRow<...>`: create an effect that unregisters the
 //!   provider registered under `Handle`, resolving to `()`.
 //! - `MUST` forward `Handle` unchanged to `Registry::UnregisterProvider`.
 //!
@@ -21,7 +21,7 @@
 ///   registered.
 ///
 /// # Returns
-/// An `Action::Struct` that resolves to `()` on success.
+/// An `Action::EffectActionRow` that resolves to `()` on success.
 pub fn Fn(
 	Handle:u32,
 ) -> Action::EffectActionRow<Arc<dyn Registry::ContractRegistryTrait>, Common::ErrorCommon, ()> {

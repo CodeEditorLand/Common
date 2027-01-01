@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct`: serializable hover result analogous to `vscode.Hover`, with
+//! - `DTOHoverResult`: serializable hover result analogous to `vscode.Hover`, with
 //!   camelCase wire keys.
 //! - `MUST NOT` emit `Range` when it is `None` (mechanism:
 //!   `skip_serializing_if`).

@@ -3,16 +3,16 @@
 //! ## Contract
 //!
 //! - `Fn(URIComponentsDTO: Value, LanguageIdentifier: Option<String>, Content:
-//!   Option<String>) -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum,
-//!   URL>`: builds an effect that calls `Provider::Trait::OpenDocument` with
+//!   Option<String>) -> Action::EffectActionRow<Arc<dyn Provider::DocumentProviderTrait>, Common::Enum,
+//!   URL>`: builds an effect that calls `Provider::DocumentProviderTrait::OpenDocument` with
 //!   all three arguments.
 //! - `MUST` return the canonical `URL` of the opened document (mechanism:
-//!   return type `URL` from `Provider::Trait::OpenDocument`).
+//!   return type `URL` from `Provider::DocumentProviderTrait::OpenDocument`).
 //!
 //! ## Limits
 //!
 //! - Does not parse `URIComponentsDTO`, name an untitled document or validate
-//!   `LanguageIdentifier`/`Content`; `Provider::Trait` owns them.
+//!   `LanguageIdentifier`/`Content`; `Provider::DocumentProviderTrait` owns them.
 //! - Propagates `Common::Enum` from `OpenDocument` unchanged.
 
 /// Creates an effect that, when executed, will open an existing document from a
@@ -28,7 +28,7 @@
 ///
 /// # Returns
 ///
-/// An `Action::Struct` that resolves with the canonical `URL` of the opened
+/// An `Action::EffectActionRow` that resolves with the canonical `URL` of the opened
 /// document. The effect propagates `Common::Enum` from `OpenDocument`.
 pub fn Fn(
 	URIComponentsDTO:Value,

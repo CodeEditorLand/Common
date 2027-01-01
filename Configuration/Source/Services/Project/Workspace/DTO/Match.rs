@@ -9,7 +9,7 @@ pub mod DeGlobList;
 
 /// The `search:textSearch` provider-request options wire shape.
 ///
-/// Distinct from the trait-level `TextSearchOptions::Struct`: this mirrors the
+/// Distinct from the trait-level `TextSearchOptions::SearchTextSearchOptions`: this mirrors the
 /// Mountain `SearchProvider` request payload, including pagination, context
 /// lines and the Land-internal correlation fields.
 #[path = "Match/TextSearchRequestOptions.rs"]

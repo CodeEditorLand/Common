@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct`: serializable text range of zero-based start and end line and
+//! - `DTORange`: serializable text range of zero-based start and end line and
 //!   column, with camelCase wire keys.
 //!
 //! ## Limits

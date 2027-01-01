@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct` is the observable state of a live quick-pick controller session
+//! - `SessionQuickPickSession` is the observable state of a live quick-pick controller session
 //!   (`window.createQuickPick`): `ID`, `Items`, `ActiveItems`, `SelectedItems`,
 //!   `Value`, `Title`, `PlaceHolder`, `CanSelectMany`, `ValidationMessage`,
 //!   `Severity`, plus the optional live-controller `ValueSelection` and `Busy`.

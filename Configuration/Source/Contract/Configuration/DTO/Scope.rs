@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Enum` declares the six configuration scopes Common carries
+//! - `DTOScopeEnum` declares the six configuration scopes Common carries
 //!   (`Application`=1 through `MachineOverridable`=6).
 //! - `Mapping::ToInternal(Value) -> u8` and `Mapping::FromInternal(Value) ->
 //!   Option<Enum>` translate between that numbering and VS Code's internal
@@ -27,7 +27,7 @@ pub mod Mapping {
 	//!   internal `ConfigurationScope` discriminant.
 	//! - `FromInternal(Value) -> Option<Enum>` maps an internal discriminant
 	//!   back, and returns `None` for one with no Common member.
-	//! - `Internal` declares VS Code's seven discriminants; Common's `Enum`
+	//! - `Internal` declares VS Code's seven discriminants; Common's `DTOScopeEnum`
 	//!   omits `ApplicationMachine` (`3`), so every member after it is one
 	//!   lower here: `Window` is `3` in Common and `4` internally.
 	//! - Refuses a cast: every conversion goes through one of the two functions

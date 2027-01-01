@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Enum` names `Windows`, `MacOS`, `Linux`, `Browser`, `Mobile` and
+//! - `EnvironmentPlatformEnum` names `Windows`, `MacOS`, `Linux`, `Browser`, `Mobile` and
 //!   `Unknown`.
 //! - `Current() -> Enum` returns the compile-time target platform and maps any
 //!   other target to `Unknown` (mechanism: `#[cfg(target_os = ...)]` returns).

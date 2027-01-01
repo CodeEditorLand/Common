@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Trait: Environment::Trait + Send + Sync` declares
+//! - `Trait: Environment::RuntimeEnvironment + Send + Sync` declares
 //!   `RegisterDebugConfigurationProvider`,
 //!   `RegisterDebugAdapterDescriptorFactory`, `StartDebugging`, `SendCommand`
 //!   and `StopDebugging`; each returns `Result<_, Common::Enum>`.
@@ -21,7 +21,7 @@
 //!   `OnDidReceiveDebugSessionCustomEvent` are provided methods with honest
 //!   empty/absent defaults or `Common::Enum::NotImplemented`.
 //! - `MUST NOT` name a concrete adapter: the contract depends only on
-//!   `Environment::Trait` (mechanism: trait bound).
+//!   `Environment::RuntimeEnvironment` (mechanism: trait bound).
 //! - Refuses a failed debug operation with `Common::Enum` (mechanism:
 //!   `Result`).
 //!

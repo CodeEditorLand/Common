@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Enum`: `WindowsInstaller`, `MacOSDiskImage`, `MacOSPackage`, `LinuxDeb`,
+//! - `PlatformSignatureKindEnum`: `WindowsInstaller`, `MacOSDiskImage`, `MacOSPackage`, `LinuxDeb`,
 //!   `LinuxRpm`, `LinuxAppImage` and `Unknown`.
 //!
 //! ## Limits

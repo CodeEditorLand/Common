@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(ChannelIdentifier, Value) -> Action::Struct<...>`: create an effect
+//! - `Fn(ChannelIdentifier, Value) -> Action::EffectActionRow<...>`: create an effect
 //!   that appends `Value` to the buffer of the channel named by
-//!   `ChannelIdentifier` through `Manager::Trait`, resolving to `()`.
+//!   `ChannelIdentifier` through `Manager::OutputManagerTrait`, resolving to `()`.
 //! - `MUST NOT` hold or modify the buffer locally; the host owns the buffer and
 //!   the effect only forwards to `Manager::Append`.
 //!
@@ -21,7 +21,7 @@
 /// * `Value`: The string content to append.
 ///
 /// # Returns
-/// An `Action::Struct` that resolves to `()` on success.
+/// An `Action::EffectActionRow` that resolves to `()` on success.
 pub fn Fn(
 	ChannelIdentifier:String,
 

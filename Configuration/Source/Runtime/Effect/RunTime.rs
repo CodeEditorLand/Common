@@ -2,13 +2,13 @@
 //!
 //! ## Contract
 //!
-//! - `Trait: Has::Trait + Send + Sync + 'static` declares
+//! - `Trait: Has::EnvironmentHas + Send + Sync + 'static` declares
 //!   `Run<TCapabilityProvider, TError, TOutput>(&self, Effect:
-//!   Action::Struct<Arc<TCapabilityProvider>, TError, TOutput>) ->
-//!   Result<TOutput, TError>` with the `Requires::Trait<TCapabilityProvider>`
+//!   Action::EffectActionRow<Arc<TCapabilityProvider>, TError, TOutput>) ->
+//!   Result<TOutput, TError>` with the `Requires::EnvironmentRequires<TCapabilityProvider>`
 //!   bound on `Self::EnvironmentType`.
 //! - `MUST` obtain the capability from its environment before invoking the
-//!   effect: `Self::EnvironmentType: Requires::Trait<TCapabilityProvider>` is a
+//!   effect: `Self::EnvironmentType: Requires::EnvironmentRequires<TCapabilityProvider>` is a
 //!   bound on `Run` (mechanism: type).
 //! - Blanket `impl<TRunTime: Trait> Trait for Arc<TRunTime>` delegates `Run` to
 //!   `(**self).Run(Effect)` (mechanism: impl).

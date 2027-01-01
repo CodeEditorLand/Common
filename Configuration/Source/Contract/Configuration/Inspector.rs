@@ -2,14 +2,14 @@
 //!
 //! ## Contract
 //!
-//! - `Trait: Environment::Trait + Send + Sync` declares
+//! - `Trait: Environment::RuntimeEnvironment + Send + Sync` declares
 //!   `InspectConfigurationValue(&self, Key: String, Overrides:
-//!   Overrides::Struct) -> Result<Option<InspectResult::Struct>,
+//!   Overrides::DTOOverrides) -> Result<Option<InspectResult::DTOInspectResult>,
 //!   Common::Enum>`.
 //! - `MUST` report every relevant scope and the effective value in the returned
-//!   `InspectResult::Struct`.
+//!   `InspectResult::DTOInspectResult`.
 //! - `MUST` return `None` for a key absent from every source, not an empty
-//!   record (mechanism: `Option<InspectResult::Struct>` return type).
+//!   record (mechanism: `Option<InspectResult::DTOInspectResult>` return type).
 //! - Refuses an inspection failure with `Common::Enum` (mechanism: `Result`).
 //!
 //! ## Limits
@@ -36,7 +36,7 @@ pub trait ConfigurationInspector: Environment::RuntimeEnvironment + Send + Sync 
 	///
 	/// # Returns
 	///
-	/// A `Result` containing an `Option<InspectResult::Struct>`, which holds
+	/// A `Result` containing an `Option<InspectResult::DTOInspectResult>`, which holds
 	/// the detailed breakdown of the key's values across all scopes. Returns
 	/// `None` if the key is not found in any configuration source.
 	///

@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(Query) -> Action::Struct<...>`: create an effect that requests the
-//!   workspace symbols matching `Query` from `Registry::Trait`, resolving to
+//! - `Fn(Query) -> Action::EffectActionRow<...>`: create an effect that requests the
+//!   workspace symbols matching `Query` from `Registry::ContractRegistryTrait`, resolving to
 //!   `Option<Value>`.
 //! - `MUST NOT` filter symbols locally; the effect forwards `Query` to
 //!   `Registry::ProvideWorkSpaceSymbols`.

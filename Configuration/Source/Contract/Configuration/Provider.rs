@@ -2,11 +2,11 @@
 //!
 //! ## Contract
 //!
-//! - `Trait: Environment::Trait + Send + Sync` declares
+//! - `Trait: Environment::RuntimeEnvironment + Send + Sync` declares
 //!   `GetConfigurationValue(&self, Section: Option<String>, Overrides:
-//!   Overrides::Struct) -> Result<Value, Common::Enum>` and
+//!   Overrides::DTOOverrides) -> Result<Value, Common::Enum>` and
 //!   `UpdateConfigurationValue(&self, Key: String, ValueToSet: Value, Target:
-//!   Target::Enum, Overrides: Overrides::Struct, ScopeToLanguage: Option<bool>)
+//!   Target::Enum, Overrides: Overrides::DTOOverrides, ScopeToLanguage: Option<bool>)
 //!   -> Result<(), Common::Enum>`.
 //! - `MUST` return the final merged value across all sources for a read, not a
 //!   single source (mechanism: the read takes only a section and overrides,

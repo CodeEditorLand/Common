@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Trait: Environment::Trait + Send + Sync` declares `ExecuteCommand`,
+//! - `Trait: Environment::RuntimeEnvironment + Send + Sync` declares `ExecuteCommand`,
 //!   `RegisterCommand`, `UnregisterCommand` and `GetAllCommands`; each returns
 //!   `Result<_, Common::Enum>`.
 //! - `MUST` route every command operation through these four methods: a native
@@ -10,7 +10,7 @@
 //!   (mechanism: the trait is the only capability the `Command` effects
 //!   accept).
 //! - `MUST NOT` name a concrete host in the contract: the effects hold `Arc<dyn
-//!   Executor::Trait>` (mechanism: type).
+//!   Executor::CommandExecutor>` (mechanism: type).
 //!
 //! ## Limits
 //!

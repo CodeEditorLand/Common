@@ -35,7 +35,7 @@
 //! - `Scan::Facades_Of::Fn(Text) -> Vec<(usize, String)>`: cross-plane `pub
 //!   use` facade lines found in product source (leading `::` or an external
 //!   crate root); local barrel re-exports are allowed.
-//! - `Report::Fn(Root) -> Result<Summary::Struct, String>`: scans
+//! - `Report::Fn(Root) -> Result<Summary::ReportSummaryRow, String>`: scans
 //!   `Configuration/Source` and `Configuration/Build.rs` for forbidden
 //!   references, `Keys`/`Research` files, forbidden dependencies, local
 //!   classification ledgers (`Configuration/Classification.json`,
@@ -43,10 +43,10 @@
 //!   by `Rule::FacadeAllowed`), the silent-null scan
 //!   (`Store::Foundation::Discard::Scan_Source::Fn`), and requires `README.md`
 //!   to declare the Product plane.
-//! - `Report::With::Fn(Root, Silent_Scan) -> Result<Summary::Struct, String>`:
+//! - `Report::With::Fn(Root, Silent_Scan) -> Result<Summary::ReportSummaryRow, String>`:
 //!   the same report with the silent-null scan optional (an Element without a
 //!   `Store` dependency passes `false`).
-//! - `Report::Summary::Struct::Passed`: no forbidden references, files,
+//! - `Report::Summary::ReportSummaryRow::Passed`: no forbidden references, files,
 //!   dependencies, local ledgers or cross-plane facades, `Silent == 0` and
 //!   `Plane_Declared`.
 //! - `Check::Fn(Root) -> Result<String, String>`: hard gate.
@@ -100,7 +100,7 @@ pub mod Check;
 pub mod Files;
 
 /// Product-plane boundary report (`Report::Fn`, `Report::With::Fn`,
-/// `Report::Summary::Struct`).
+/// `Report::Summary::ReportSummaryRow`).
 pub mod Report;
 
 /// Forbidden-artifact and dependency policy constants.

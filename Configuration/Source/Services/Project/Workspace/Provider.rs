@@ -559,7 +559,7 @@ pub trait WorkspaceProviderTrait: Environment::RuntimeEnvironment + Send + Sync 
 	}
 
 	/// Returns every open workspace folder as a typed
-	/// `DTO::Folder::WorkspaceFolder::Struct`.
+	/// `DTO::Folder::WorkspaceFolder::FolderWorkspaceFolder`.
 	///
 	/// Defaults to mapping `GetWorkSpaceFoldersInfo` so an implementation
 	/// that only wires the tuple method still answers the typed surface.

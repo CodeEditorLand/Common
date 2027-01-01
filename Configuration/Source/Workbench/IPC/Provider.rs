@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Trait: Environment::Trait + Send + Sync` declares
+//! - `Trait: Environment::RuntimeEnvironment + Send + Sync` declares
 //!   `SendNotificationToSideCar(&self, SideCarIdentifier: String, Method:
 //!   String, Parameters: Value) -> Result<(), Common::Enum>` and
 //!   `SendRequestToSideCar(&self, SideCarIdentifier: String, Method: String,

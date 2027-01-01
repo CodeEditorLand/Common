@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct` records `Platform`, `IsWeb`, `IsDesktop` and optional
+//! - `EnvironmentInfo` records `Platform`, `IsWeb`, `IsDesktop` and optional
 //!   `BrowserCapabilities`; `New(Platform, IsWeb, IsDesktop,
 //!   BrowserCapabilities)` builds it.
 //!

@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(ChannelIdentifier, Value) -> Action::Struct<...>`: create an effect
+//! - `Fn(ChannelIdentifier, Value) -> Action::EffectActionRow<...>`: create an effect
 //!   that replaces the whole buffer of the channel named by `ChannelIdentifier`
-//!   with `Value` through `Manager::Trait`, resolving to `()`.
+//!   with `Value` through `Manager::OutputManagerTrait`, resolving to `()`.
 //! - `MUST NOT` append: only `Manager::Replace` runs, which overwrites the
 //!   content.
 //!
@@ -21,7 +21,7 @@
 /// * `Value`: The new string content for the channel.
 ///
 /// # Returns
-/// An `Action::Struct` that resolves to `()` on success.
+/// An `Action::EffectActionRow` that resolves to `()` on success.
 pub fn Fn(
 	ChannelIdentifier:String,
 

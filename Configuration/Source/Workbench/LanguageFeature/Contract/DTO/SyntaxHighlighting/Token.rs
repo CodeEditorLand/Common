@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct`: one dense, offset-free token (`Length`, `Foreground` index into
+//! - `SyntaxHighlightingToken`: one dense, offset-free token (`Length`, `Foreground` index into
 //!   the result's `ColorMap`, and `FontStyle` bitmask), fields serialised
 //!   `camelCase`.
 

@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(DocumentURI, PositionDTO) -> Action::Struct<...>`: create an effect
-//!   that requests hover information at `PositionDTO` from `Registry::Trait`,
-//!   resolving to `Option<HoverResult::Struct>`.
+//! - `Fn(DocumentURI, PositionDTO) -> Action::EffectActionRow<...>`: create an effect
+//!   that requests hover information at `PositionDTO` from `Registry::ContractRegistryTrait`,
+//!   resolving to `Option<HoverResult::DTOHoverResult>`.
 //! - `MUST NOT` inspect the document locally; the effect forwards the URI and
 //!   position to `Registry::ProvideHover`.
 //!

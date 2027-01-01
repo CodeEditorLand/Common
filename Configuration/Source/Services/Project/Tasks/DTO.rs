@@ -2,15 +2,15 @@
 //!
 //! ## Contract
 //!
-//! - `Option::TaskScope::Enum`, `Option::TaskRevealKind::Enum`,
-//!   `Option::TaskPanelKind::Enum` and `Option::TaskRunOn::Enum`: fixed
-//!   discriminant enums mirroring VS Code's `Option::TaskScope::Enum`,
-//!   `Option::TaskRevealKind::Enum`, `Option::TaskPanelKind::Enum` and
-//!   `Option::TaskRunOn::Enum`.
-//! - `Execution::Task::Struct`, `Execution::TaskExecution::Struct` and
-//!   `Option::TaskPresentationOptions::Struct`: serializable shapes for the
+//! - `Option::TaskScope::OptionTaskScope`, `Option::TaskRevealKind::OptionTaskRevealKind`,
+//!   `Option::TaskPanelKind::OptionTaskPanelKind` and `Option::TaskRunOn::OptionTaskRunOn`: fixed
+//!   discriminant enums mirroring VS Code's `Option::TaskScope::OptionTaskScope`,
+//!   `Option::TaskRevealKind::OptionTaskRevealKind`, `Option::TaskPanelKind::OptionTaskPanelKind` and
+//!   `Option::TaskRunOn::OptionTaskRunOn`.
+//! - `Execution::Task::ExecutionTaskRow`, `Execution::TaskExecution::ExecutionTaskExecution` and
+//!   `Option::TaskPresentationOptions::OptionTaskPresentationOptions`: serializable shapes for the
 //!   `tasks` namespace, fields serialised `camelCase`.
-//! - `Execution::TaskProcess::Struct`: the process descriptor carried by
+//! - `Execution::TaskProcess::ExecutionTaskProcess`: the process descriptor carried by
 //!   task-process events.
 //! - `MUST NOT` renumber the enums: Cocoon reads the discriminants as a wire
 //!   contract (mechanism: `#[repr(u8)]` and fixed assignments).

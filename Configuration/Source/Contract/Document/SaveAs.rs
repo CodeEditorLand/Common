@@ -2,16 +2,16 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(OriginalURI: URL, NewTargetURI: Option<URL>) -> Action::Struct<
-//!   Arc<dyn Provider::Trait>, Common::Enum, Option<URL>>`: builds an effect
-//!   that calls `Provider::Trait::SaveDocumentAs(OriginalURI, NewTargetURI)`.
+//! - `Fn(OriginalURI: URL, NewTargetURI: Option<URL>) -> Action::EffectActionRow<
+//!   Arc<dyn Provider::DocumentProviderTrait>, Common::Enum, Option<URL>>`: builds an effect
+//!   that calls `Provider::DocumentProviderTrait::SaveDocumentAs(OriginalURI, NewTargetURI)`.
 //! - `MUST` forward `NewTargetURI` unchanged: `None` asks the provider to
 //!   prompt rather than guessing a target (mechanism: `Option<URL>` parameter).
 //!
 //! ## Limits
 //!
 //! - Does not display the prompt itself or guarantee a target is chosen:
-//!   `Provider::Trait` owns the prompt and a cancelled save returns `None`.
+//!   `Provider::DocumentProviderTrait` owns the prompt and a cancelled save returns `None`.
 //! - Propagates `Common::Enum` from `SaveDocumentAs` unchanged.
 
 /// Creates an effect that, when executed, will save a document to a new
@@ -23,7 +23,7 @@
 ///   save dialog should be shown to the user.
 ///
 /// # Returns
-/// An `Action::Struct` that resolves with an `Option<URL>`, containing the
+/// An `Action::EffectActionRow` that resolves with an `Option<URL>`, containing the
 /// final `URL` of the saved file or `None` if the operation was cancelled. The
 /// effect propagates `Common::Enum` from `SaveDocumentAs`.
 pub fn Fn(

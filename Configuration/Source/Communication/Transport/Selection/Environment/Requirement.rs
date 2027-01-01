@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct` carries `StreamingRequired`, `CrossProcess`, `CrossNetwork`,
+//! - `EnvironmentRequirement` carries `StreamingRequired`, `CrossProcess`, `CrossNetwork`,
 //!   `Performance`, `Reliability` and optional `MaximumLatencyMilliseconds`.
 //! - `Default` sets the flags to `false`, both levels to `Medium` and the
 //!   latency limit to `None`.

@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(ExtensionIdentifier, Key, Value) -> Action::Struct<...>`: create an
+//! - `Fn(ExtensionIdentifier, Key, Value) -> Action::EffectActionRow<...>`: create an
 //!   effect that stores `Value` under `Key` in `ExtensionIdentifier`'s
-//!   namespace through `Provider::Trait`, resolving to `()`.
+//!   namespace through `Provider::SecretProviderTrait`, resolving to `()`.
 //! - `MUST` carry the extension namespace, the key and the value: the host
 //!   decides where the secret lives (mechanism: all three are required
 //!   parameters).
@@ -25,7 +25,7 @@
 /// * `Value`: The secret string to be stored.
 ///
 /// # Returns
-/// An `Action::Struct` that resolves to `()` on success.
+/// An `Action::EffectActionRow` that resolves to `()` on success.
 pub fn Fn(
 	ExtensionIdentifier:String,
 

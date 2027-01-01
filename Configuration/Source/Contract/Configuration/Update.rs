@@ -3,31 +3,31 @@
 //! ## Contract
 //!
 //! - `Fn(Key: String, ValueToSet: Value, TargetAsU32: u32, OverridesValue:
-//!   Value, ScopeToLanguage: Option<bool>) -> Action::Struct<Arc<dyn
-//!   Provider::Trait>, Common::Enum, ()>`: builds an effect that parses
+//!   Value, ScopeToLanguage: Option<bool>) -> Action::EffectActionRow<Arc<dyn
+//!   Provider::ConfigurationProvider>, Common::Enum, ()>`: builds an effect that parses
 //!   `TargetAsU32` into `Target::Enum` and `OverridesValue` into
-//!   `Overrides::Struct`, then calls
-//!   `Provider::Trait::UpdateConfigurationValue`.
+//!   `Overrides::DTOOverrides`, then calls
+//!   `Provider::ConfigurationProvider::UpdateConfigurationValue`.
 //! - `MUST` parse both arguments before invoking the capability (mechanism: `?`
 //!   on each parse `Result`).
 //! - Refuses a `TargetAsU32` that does not decode into `Target::Enum`: returns
 //!   `Common::Enum::InvalidArgument` naming `Target` and the unknown value
 //!   (mechanism: explicit `match` over the declared discriminants, because the
 //!   derived serde form of `Target::Enum` is the variant name, not the number).
-//! - Refuses an `OverridesValue` that is not a valid `Overrides::Struct`:
+//! - Refuses an `OverridesValue` that is not a valid `Overrides::DTOOverrides`:
 //!   returns `Common::Enum::InvalidArgument` naming `OverridesValue` and the
 //!   parse error (mechanism: `serde_json::from_value` + `map_err`).
 //!
 //! ## Limits
 //!
-//! - Does not validate `Key` or `ValueToSet`; `Provider::Trait` owns the write.
+//! - Does not validate `Key` or `ValueToSet`; `Provider::ConfigurationProvider` owns the write.
 //! - Does not decode the target by a cast or through serde: `Target::Enum`
 //!   serializes as variant names, so the numeric wire value is matched
 //!   explicitly against the discriminants declared in `DTO::Target`.
 
 /// Creates an effect that, when executed, will update a configuration value at
 /// a specific key and target scope (e.g., User or Workspace settings).
-/// Uses the `Provider::Trait` capability from the environment to perform
+/// Uses the `Provider::ConfigurationProvider` capability from the environment to perform
 /// the operation, which will typically involve modifying a `settings.json` file
 /// on disk.
 ///
@@ -43,7 +43,7 @@
 ///
 /// # Returns
 ///
-/// An `Action::Struct` that resolves to `()` on success. The effect returns
+/// An `Action::EffectActionRow` that resolves to `()` on success. The effect returns
 /// `Common::Enum::InvalidArgument` when either argument does not parse.
 pub fn Fn(
 	Key:String,
@@ -111,7 +111,7 @@ pub fn Fn(
 											.to_string(),
 
 										Reason:format!(
-											"Failed to parse Overrides::Struct: {}",
+											"Failed to parse Overrides::DTOOverrides: {}",
 
 											Error
 										),

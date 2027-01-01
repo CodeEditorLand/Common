@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct`: the complete serializable state of one status bar item:
+//! - `StatusBarDTORow`: the complete serializable state of one status bar item:
 //!   `EntryIdentifier`, `ItemIdentifier`, `ExtensionIdentifier`, `Name`,
 //!   `Text`, `Tooltip`, `HasTooltipProvider`, `Command`, `Color`,
 //!   `BackgroundColor`, `IsAlignedLeft`, `Priority` and

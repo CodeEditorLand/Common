@@ -3,19 +3,19 @@
 //! ## Contract
 //!
 //! - `Fn<TRunTime, TCapabilityProvider, TError, TOutput>(RunTime:
-//!   Arc<TRunTime>, Effect: Action::Struct<Arc<TCapabilityProvider>, TError,
+//!   Arc<TRunTime>, Effect: Action::EffectActionRow<Arc<TCapabilityProvider>, TError,
 //!   TOutput>) -> Result<TOutput, TError>`: delegates to
-//!   `RunTime::Trait::Run(Effect)`.
+//!   `RunTime::EffectRunTime::Run(Effect)`.
 //! - `MUST` delegate unchanged: the body awaits `RunTime.Run(Effect)` once
 //!   (mechanism: single call).
 //! - Refuses an environment that does not provide the capability:
-//!   `TRunTime::EnvironmentType: Requires::Trait<TCapabilityProvider>` must
+//!   `TRunTime::EnvironmentType: Requires::EnvironmentRequires<TCapabilityProvider>` must
 //!   hold (mechanism: trait bound).
 //!
 //! ## Limits
 //!
 //! - Does not retry, wrap or convert the effect's error beyond the `TError:
-//!   From<Common::Enum>` bound; `RunTime::Trait` owns execution.
+//!   From<Common::Enum>` bound; `RunTime::EffectRunTime` owns execution.
 //! - Does not acquire the capability itself: the runtime owns the environment.
 
 /// A generic effect execution helper that takes a runtime and an effect, and

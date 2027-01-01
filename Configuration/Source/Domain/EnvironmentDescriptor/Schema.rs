@@ -4,7 +4,7 @@
 //!
 //! - `Const:&str`: the descriptor schema identifier
 //!   `Land.EnvironmentDescriptor/1`.
-//! - `Struct`: the one typed host environment descriptor serialized by
+//! - `EnvironmentDescriptorSchema`: the one typed host environment descriptor serialized by
 //!   `GetEnvironmentPaths` with `camelCase` wire keys and `devLog` as `string |
 //!   null`.
 //! - `Fields:&[(&str, &str)]`: wire field name paired with its TypeScript

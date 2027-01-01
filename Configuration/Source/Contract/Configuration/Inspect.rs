@@ -2,26 +2,26 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(Key: String, OverridesValue: Value) -> Action::Struct< Arc<dyn
-//!   Inspector::Trait>, Common::Enum, Option<InspectResult::Struct>>`: builds
-//!   an effect that parses `OverridesValue` into `Overrides::Struct` and calls
-//!   `Inspector::Trait::InspectConfigurationValue(Key, Overrides)`.
+//! - `Fn(Key: String, OverridesValue: Value) -> Action::EffectActionRow< Arc<dyn
+//!   Inspector::ConfigurationInspector>, Common::Enum, Option<InspectResult::DTOInspectResult>>`: builds
+//!   an effect that parses `OverridesValue` into `Overrides::DTOOverrides` and calls
+//!   `Inspector::ConfigurationInspector::InspectConfigurationValue(Key, Overrides)`.
 //! - `MUST` parse the overrides before invoking the capability (mechanism: `?`
 //!   on the parse `Result`).
-//! - Refuses an `OverridesValue` that is not a valid `Overrides::Struct`:
+//! - Refuses an `OverridesValue` that is not a valid `Overrides::DTOOverrides`:
 //!   returns `Common::Enum::InvalidArgument` naming `OverridesValue` and the
 //!   parse error (mechanism: `serde_json::from_value` + `map_err`).
 //!
 //! ## Limits
 //!
-//! - Does not resolve the key or its precedence itself: `Inspector::Trait` owns
+//! - Does not resolve the key or its precedence itself: `Inspector::ConfigurationInspector` owns
 //!   the per-scope breakdown.
 //! - Does not distinguish a missing key from an inspection that found none
 //!   beyond the `Option` returned by the capability.
 
 /// Creates an effect that, when executed, will inspect a configuration key to
 /// get its value from all relevant sources (e.g., default, user, workspace).
-/// Uses the `Inspector::Trait` capability from the environment to
+/// Uses the `Inspector::ConfigurationInspector` capability from the environment to
 /// perform the operation.
 ///
 /// # Parameters
@@ -29,12 +29,12 @@
 /// * `Key`: The dot-separated configuration key to inspect (e.g.,
 ///   "Editor.FontSize").
 /// * `OverridesValue`: A `serde_json::Value` representing the
-///   `Overrides::Struct`, which can specify a resource or language scope for
+///   `Overrides::DTOOverrides`, which can specify a resource or language scope for
 ///   the inspection.
 ///
 /// # Returns
 ///
-/// An `Action::Struct` that resolves with an `Option<InspectResult::Struct>`,
+/// An `Action::EffectActionRow` that resolves with an `Option<InspectResult::DTOInspectResult>`,
 /// containing the detailed breakdown of the configuration value from all
 /// scopes. The effect returns `Common::Enum::InvalidArgument` when
 /// `OverridesValue` does not parse.
@@ -64,7 +64,7 @@ pub fn Fn(
 											.to_string(),
 
 										Reason:format!(
-											"Failed to parse Overrides::Struct: {}",
+											"Failed to parse Overrides::DTOOverrides: {}",
 											Error
 										),
 									}

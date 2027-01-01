@@ -27,7 +27,7 @@
 //! ## Limits
 //!
 //! - Does not validate or rewrite the provider identifier the extension
-//!   supplies in `DTO::Create::Struct::ID`: the extension chooses it.
+//!   supplies in `DTO::Create::DTOCreate::ID`: the extension chooses it.
 //! - Does not render the repository view or model the DTO shapes: each DTO
 //!   travels as an opaque `serde_json::Value`.
 //! - Does not define which backend stores providers or groups.

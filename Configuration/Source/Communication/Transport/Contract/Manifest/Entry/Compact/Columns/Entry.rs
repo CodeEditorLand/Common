@@ -1,7 +1,7 @@
 //! # Transport::Manifest::Entry::Compact::Columns::Entry: one packed transport manifest entry column table
 
 /// One packed transport manifest entry column table: the same row data as
-/// `Row::Entry::Struct` held as parallel columns over `Strings`, in
+/// `Row::Entry::ColumnsEntryRow` held as parallel columns over `Strings`, in
 /// declaration order.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct ColumnsEntryRow {
@@ -61,7 +61,7 @@ pub struct ColumnsEntryRow {
 	/// channel.
 	pub ChannelID:&'static [u16],
 
-	/// Echo scheduler lane; the existing `IPC::Channel::Priority::Enum`.
+	/// Echo scheduler lane; the existing `IPC::Channel::Priority::ChannelPriorityEnum`.
 	pub Priority:&'static [Priority::ChannelPriorityEnum],
 
 	/// The owning product plane.

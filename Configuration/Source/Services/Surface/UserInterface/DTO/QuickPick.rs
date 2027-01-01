@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct` holds the options for one quick pick: `Title`, `PlaceHolder`,
+//! - `DTOQuickPick` holds the options for one quick pick: `Title`, `PlaceHolder`,
 //!   `MatchOnDescription`, `MatchOnDetail`, `CanPickMany` and `IgnoreFocusOut`.
 //! - `MUST` serialize the fields `camelCase` and omit every `Option` field that
 //!   is `None` (mechanism: `#[serde(rename_all = "camelCase")]` and
@@ -14,7 +14,7 @@
 //! ## Limits
 //!
 //! - Does not carry the items themselves: the list is a separate argument of
-//!   `ShowQuickPick` (`QuickPickItem::Struct`).
+//!   `ShowQuickPick` (`QuickPickItem::DTOQuickPickItem`).
 //! - Does not validate the options: the UI provider owns validation.
 
 /// All options for one quick pick list.

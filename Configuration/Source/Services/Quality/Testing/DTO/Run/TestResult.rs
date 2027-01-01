@@ -2,7 +2,7 @@
 
 /// One per-test outcome record.
 ///
-/// Mirrors the Mountain `Environment::TestProvider::TestResult::Struct`
+/// Mirrors the Mountain `Environment::TestProvider::TestResult::RunTestResult`
 /// payload; the wire keys stay PascalCase, so this struct deliberately omits
 /// `rename_all = "camelCase"`.
 #[derive(Serialize, Deserialize, Debug, Clone, PartialEq, Eq)]

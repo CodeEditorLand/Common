@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(Owner: String, EntriesDTOValue: Value) -> Action::Struct<Arc<dyn
-//!   Manager::Trait>, Common::Enum, ()>`: builds an effect that calls
-//!   `Manager::Trait::SetDiagnostics(Owner, EntriesDTOValue)`.
+//! - `Fn(Owner: String, EntriesDTOValue: Value) -> Action::EffectActionRow<Arc<dyn
+//!   Manager::DiagnosticManager>, Common::Enum, ()>`: builds an effect that calls
+//!   `Manager::DiagnosticManager::SetDiagnostics(Owner, EntriesDTOValue)`.
 //! - `MUST NOT` reshape the entry list: the effect forwards `Owner` and
 //!   `EntriesDTOValue` unchanged (mechanism: the closure forwards both clones).
 //!
@@ -25,7 +25,7 @@
 ///   Option<Vec<MarkerDataDTOAsValue>>]`.
 ///
 /// # Returns
-/// An `Action::Struct` that resolves to `()` on success. The effect propagates
+/// An `Action::EffectActionRow` that resolves to `()` on success. The effect propagates
 /// `Common::Enum` from `SetDiagnostics`.
 pub fn Fn(
 	Owner:String,

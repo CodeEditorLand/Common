@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct` holds the global transport settings: `DefaultTimeout`, retry
+//! - `MessageConfiguration` holds the global transport settings: `DefaultTimeout`, retry
 //!   attempts/base/max/jitter, circuit-breaker threshold and reset timeout,
 //!   health-check flags, metrics flag, transport-specific overrides, and
 //!   allowed/forbidden transport lists.

@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Trait` declares `type EnvironmentType: Environment::Trait` and
+//! - `EnvironmentHas` declares `type EnvironmentType: Environment::RuntimeEnvironment` and
 //!   `GetEnvironment(&self) -> Arc<Self::EnvironmentType>`.
 //! - `MUST` expose the environment as a shared `Arc` (mechanism: return type).
 //! - Blanket `impl<T: Trait> Trait for Arc<T>` delegates to

@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Trait: Environment::Trait + Send + Sync` declares `RegisterWatcher(&self,
+//! - `Trait: Environment::RuntimeEnvironment + Send + Sync` declares `RegisterWatcher(&self,
 //!   Handle: String, Root: PathBuf, IsRecursive: bool, Pattern: Option<String>)
 //!   -> Result<(), Common::Enum>` and `UnregisterWatcher(&self, Handle: String)
 //!   -> Result<(), Common::Enum>`.

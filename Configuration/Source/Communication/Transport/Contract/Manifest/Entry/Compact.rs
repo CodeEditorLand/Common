@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Columns::Entry::Struct` and `Columns::Channel::Struct` are the packed
-//!   static forms of `Row::Entry::Struct` and `Row::Channel::Struct`: parallel
+//! - `Columns::Entry::ColumnsEntryRow` and `Columns::Channel::ColumnsChannelRow` are the packed
+//!   static forms of `Row::Entry::ColumnsEntryRow` and `Row::Channel::ColumnsChannelRow`: parallel
 //!   columns over one shared `Strings` pool, `u16` string indices, Copy
 //!   vocabulary enums and flat index lists for `Transports`, `Methods` and
 //!   `Events`.

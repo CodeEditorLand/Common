@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct` holds one filter entry: `Name` (the display label) and
+//! - `DTOFileFilter` holds one filter entry: `Name` (the display label) and
 //!   `ExtensionList` (the extensions it admits).
 //! - `MUST` serialize both fields `camelCase` and keep them unconditionally:
 //!   neither is an `Option` and neither carries a skip attribute.

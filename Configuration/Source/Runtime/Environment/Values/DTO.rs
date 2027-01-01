@@ -2,10 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - `UIKind::Enum`: fixed discriminant enum mirroring VS Code's `UIKind`.
-//! - `LogLevel::Enum`: fixed discriminant enum mirroring VS Code's
-//!   `LogLevel::Enum`.
-//! - `TelemetryConfiguration::Struct`: serializable telemetry state, fields
+//! - `UIKind::DTOUIKind`: fixed discriminant enum mirroring VS Code's `UIKind`.
+//! - `LogLevel::DTOLogLevel`: fixed discriminant enum mirroring VS Code's
+//!   `LogLevel::DTOLogLevel`.
+//! - `TelemetryConfiguration::DTOTelemetryConfigurationRow`: serializable telemetry state, fields
 //!   serialised `camelCase`.
 //! - `MUST NOT` renumber the enums: Cocoon reads the discriminants as a wire
 //!   contract (mechanism: `#[repr(u8)]` and fixed assignments).

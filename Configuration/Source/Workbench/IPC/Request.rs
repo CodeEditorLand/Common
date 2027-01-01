@@ -3,9 +3,9 @@
 //! ## Contract
 //!
 //! - `Fn(SideCarIdentifier: String, Method: String, Parameters: Value,
-//!   TimeoutMilliseconds: u64) -> Action::Struct<Arc<dyn Provider::Trait>,
+//!   TimeoutMilliseconds: u64) -> Action::EffectActionRow<Arc<dyn Provider::IPCProviderTrait>,
 //!   Common::Enum, Value>`: builds an effect that calls
-//!   `Provider::Trait::SendRequestToSideCar`.
+//!   `Provider::IPCProviderTrait::SendRequestToSideCar`.
 //! - `MUST NOT` swallow a failure: the effect returns the provider's
 //!   `Result<Value, Common::Enum>` unchanged (mechanism: `Result`).
 //! - `MUST` bound the await by `TimeoutMilliseconds` when it is non-zero: on
@@ -18,12 +18,12 @@
 //!   first wins, and both map to `Common::Enum::IPCError`.
 
 /// Builds an effect that sends a request to `SideCarIdentifier` and resolves
-/// with the response through `Provider::Trait`.
+/// with the response through `Provider::IPCProviderTrait`.
 ///
 /// # Errors
 ///
 /// The returned effect resolves to `Common::Enum` when
-/// `Provider::Trait::SendRequestToSideCar` fails, including on timeout.
+/// `Provider::IPCProviderTrait::SendRequestToSideCar` fails, including on timeout.
 pub fn Fn(
 	SideCarIdentifier:String,
 

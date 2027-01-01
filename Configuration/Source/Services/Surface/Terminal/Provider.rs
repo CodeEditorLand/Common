@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Trait: Environment::Trait + Send + Sync` declares the host operations:
+//! - `Trait: Environment::RuntimeEnvironment + Send + Sync` declares the host operations:
 //!   `CreateTerminal`, `SendTextToTerminal`, `DisposeTerminal`, `ShowTerminal`,
 //!   `HideTerminal`, `GetTerminalProcessID` and `ResizeTerminal`.
 //! - `RegisterTerminalProfileProvider`, `RegisterTerminalLinkProvider`,

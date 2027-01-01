@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Trait: Environment::Trait + Send + Sync` declares the `env` namespace
+//! - `Trait: Environment::RuntimeEnvironment + Send + Sync` declares the `env` namespace
 //!   surface: machine/session identity, app metadata, clipboard, shell,
 //!   telemetry state, remote name, UI kind, log level and external URI
 //!   operations.

@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Trait: Environment::Trait + Send + Sync`: the single capability for
+//! - `Trait: Environment::RuntimeEnvironment + Send + Sync`: the single capability for
 //!   registering, unregistering and invoking every language-feature provider.
 //! - `ProvideDocumentColors`, `ProvideTypeDefinition`, `ProvideImplementation`,
 //!   `ProvideDeclaration`, `ProvideDocumentRangeSemanticTokens`,

@@ -36,7 +36,7 @@ pub struct RowEntryRow {
 	/// Cancellation policy.
 	pub Cancellation:Cancellation::PolicyCancellationRow,
 
-	/// Echo scheduler lane; the existing `IPC::Channel::Priority::Enum`.
+	/// Echo scheduler lane; the existing `IPC::Channel::Priority::ChannelPriorityEnum`.
 	#[serde(with = "PrioritySerde")]
 	pub Priority:Priority::ChannelPriorityEnum,
 

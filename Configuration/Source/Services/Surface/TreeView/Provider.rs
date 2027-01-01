@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Trait: Environment::Trait + Send + Sync` defines the push methods the
+//! - `Trait: Environment::RuntimeEnvironment + Send + Sync` defines the push methods the
 //!   extension host calls (`RegisterTreeDataProvider`,
 //!   `UnregisterTreeDataProvider`, `RevealTreeItem`, `RefreshTreeView`,
 //!   `SetTreeViewMessage`, `SetTreeViewTitle`, `SetTreeViewBadge`), the pull

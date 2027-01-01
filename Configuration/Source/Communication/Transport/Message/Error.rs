@@ -8,7 +8,7 @@
 //!   `WithRetryAttempt`/`WithContext`/`WithSource`: chainable setters for the
 //!   matching field.
 //! - `IsRetryable() -> bool` and `RetryDelayMilliseconds() -> u64` delegate to
-//!   `Strategy::Code::Enum`; they do not inspect the message or source.
+//!   `Strategy::Code::StrategyCodeEnum`; they do not inspect the message or source.
 //! - `FullMessage() -> String`: renders the message plus every populated field;
 //!   `Context` entries are ordered by key.
 //! - `MUST NOT` assume `Clone` preserves `Source`: cloning drops the boxed

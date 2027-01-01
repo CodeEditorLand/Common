@@ -3,8 +3,8 @@
 //! ## Contract
 //!
 //! - `Fn(Path: PathBuf, Content: Vec<u8>, Create: bool, Overwrite: bool) ->
-//!   Action::Struct<Arc<dyn Writer::Trait>, Common::Enum, ()>`: builds an
-//!   effect that calls `Writer::Trait::WriteFile(Path, Content, Create,
+//!   Action::EffectActionRow<Arc<dyn Writer::ContractWriter>, Common::Enum, ()>`: builds an
+//!   effect that calls `Writer::ContractWriter::WriteFile(Path, Content, Create,
 //!   Overwrite)`.
 //! - `MUST NOT` swallow a failure: the effect returns the provider's
 //!   `Result<(), Common::Enum>` unchanged (mechanism: `Result`).
@@ -12,15 +12,15 @@
 //! ## Limits
 //!
 //! - Does not write the file or decide what `Create` and `Overwrite` mean;
-//!   `Writer::Trait` owns the operation and its error.
+//!   `Writer::ContractWriter` owns the operation and its error.
 
 /// Builds an effect that writes `Content` to the file at `Path` through
-/// `Writer::Trait`.
+/// `Writer::ContractWriter`.
 ///
 /// # Errors
 ///
 /// The returned effect resolves to `Common::Enum` when
-/// `Writer::Trait::WriteFile` fails.
+/// `Writer::ContractWriter::WriteFile` fails.
 pub fn Fn(
 	Path:PathBuf,
 

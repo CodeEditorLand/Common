@@ -2,10 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(TargetObjectValue) -> Action::Struct<Arc<dyn Provider::Trait>,
+//! - `Fn(TargetObjectValue) -> Action::EffectActionRow<Arc<dyn Provider::StorageProviderTrait>,
 //!   Common::Enum, Option<Value>>`: builds an effect that reads `Scope`
 //!   (boolean, default `false`) and `Key` (string) from the target object and
-//!   calls `Provider::Trait::GetStorageValue`.
+//!   calls `Provider::StorageProviderTrait::GetStorageValue`.
 //! - Refuses a target object without a `Key` string with
 //!   `Common::Enum::InvalidArgument { ArgumentName: "TargetObject.Key" }`
 //!   (mechanism: `ok_or_else` and `?`).
@@ -29,7 +29,7 @@
 ///     - `Key` (string, required): The key of the item to retrieve.
 ///
 /// # Returns
-/// An `Action::Struct` that resolves with an `Option<Value>`, containing the
+/// An `Action::EffectActionRow` that resolves with an `Option<Value>`, containing the
 /// retrieved value or `None` if the key does not exist.
 ///
 /// # Errors

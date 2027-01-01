@@ -8,7 +8,7 @@
 //! - `EXPORTS::Const`: the payload contracts for `contract` and `dto`, in the
 //!   Exchange `operation|inputs|outputs|requires|provides` grammar.
 //! - `MUST` keep the value parseable by
-//!   `Composite::Vocabulary::Dialect::Dialect::Struct::Parse`.
+//!   `Composite::Vocabulary::Dialect::Dialect::DialectDialect::Parse`.
 //!
 //! ## Limits
 //!

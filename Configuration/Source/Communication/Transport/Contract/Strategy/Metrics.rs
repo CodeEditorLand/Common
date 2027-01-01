@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct` holds cumulative request, notification, connection and byte
+//! - `StrategyMetricsRow` holds cumulative request, notification, connection and byte
 //!   counters, the typed `CircuitBreakerState` (default `Closed`), an optional
 //!   latency histogram stored as `(count, sum, sum of squares)`, and the
 //!   `ActiveConnections`/`PendingRequests` gauges.

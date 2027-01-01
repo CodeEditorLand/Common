@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Entry::Struct` and `Channel::Struct` hold the manifest rows as parallel
+//! - `Entry::ColumnsEntryRow` and `Channel::ColumnsChannelRow` hold the manifest rows as parallel
 //!   columns over one shared `Strings` pool: `u16` string indices, Copy
 //!   vocabulary enums and flat index lists for the row-owned name lists.
 //! - `MUST` keep index 0 of `Strings` the empty string: optional references and

@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Trait: Environment::Trait + Send + Sync`: one capability that registers,
+//! - `Trait: Environment::RuntimeEnvironment + Send + Sync`: one capability that registers,
 //!   appends to, replaces, clears, reveals, closes and disposes output
 //!   channels.
 //! - `RegisterChannel(Name, LanguageIdentifier) -> Result<String,

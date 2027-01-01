@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(Owner: String) -> Action::Struct<Arc<dyn Manager::Trait>,
+//! - `Fn(Owner: String) -> Action::EffectActionRow<Arc<dyn Manager::DiagnosticManager>,
 //!   Common::Enum, ()>`: builds an effect that calls
-//!   `Manager::Trait::ClearDiagnostics(Owner)`.
+//!   `Manager::DiagnosticManager::ClearDiagnostics(Owner)`.
 //! - `MUST` clear the owner's whole set, not an individual marker (mechanism:
 //!   `ClearDiagnostics` takes only `Owner`, with no resource or marker
 //!   selector).
@@ -23,7 +23,7 @@
 ///   (e.g., 'typescript-linter').
 ///
 /// # Returns
-/// An `Action::Struct` that resolves to `()` on success. The effect propagates
+/// An `Action::EffectActionRow` that resolves to `()` on success. The effect propagates
 /// `Common::Enum` from `ClearDiagnostics`.
 pub fn Fn(
 	Owner:String,

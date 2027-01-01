@@ -1,6 +1,6 @@
 //! # Workspace::DTO::TextDiff::TextDiffInnerChange: One character-level change within a `TextDiffChange`
 
-/// One character-level change within a `TextDiffChange::Struct`.
+/// One character-level change within a `TextDiffChange::TextDiffTextDiffChange`.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct TextDiffTextDiffInnerChange {

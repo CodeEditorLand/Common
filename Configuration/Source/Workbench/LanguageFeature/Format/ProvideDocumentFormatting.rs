@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(DocumentURI, OptionsDTO) -> Action::Struct<...>`: create an effect
+//! - `Fn(DocumentURI, OptionsDTO) -> Action::EffectActionRow<...>`: create an effect
 //!   that requests formatting edits for `DocumentURI` with `OptionsDTO` from
-//!   `Registry::Trait`, resolving to `Option<Vec<TextEdit::Struct>>`.
+//!   `Registry::ContractRegistryTrait`, resolving to `Option<Vec<TextEdit::DTOTextEdit>>`.
 //! - `MUST NOT` validate formatting options locally; the effect forwards them
 //!   to `Registry::ProvideDocumentFormattingEdits`.
 //!

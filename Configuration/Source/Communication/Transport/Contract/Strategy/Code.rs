@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Enum` is the closed transport error taxonomy: 100 `ConnectionFailed`
+//! - `StrategyCodeEnum` is the closed transport error taxonomy: 100 `ConnectionFailed`
 //!   through 114 `ConfigurationError` as `#[repr(u16)]` discriminants; the
 //!   numeric values MUST NOT be renumbered.
 //! - `IsRetryable() -> bool` is `true` only for `ConnectionFailed`, `Timeout`,

@@ -2,12 +2,12 @@
 //!
 //! ## Contract
 //!
-//! - `Session::AuthenticationSession::Struct`,
-//!   `Account::AuthenticationAccount::Struct`,
-//!   `Account::AuthenticationProviderOptions::Struct` and
-//!   `Session::AuthenticationSessionOptions::Struct`: serializable shapes for
+//! - `Session::AuthenticationSession::SessionAuthenticationSession`,
+//!   `Account::AuthenticationAccount::AccountAuthenticationAccount`,
+//!   `Account::AuthenticationProviderOptions::AccountAuthenticationProviderOptions` and
+//!   `Session::AuthenticationSessionOptions::SessionAuthenticationSessionOptions`: serializable shapes for
 //!   the `authentication` namespace, fields serialised `camelCase`.
-//! - `Session::AuthenticationSessionChangeEvent::Struct`: the added, removed
+//! - `Session::AuthenticationSessionChangeEvent::SessionAuthenticationSessionChangeEvent`: the added, removed
 //!   and changed sessions of one `authentication.onDidChangeSessions`
 //!   notification.
 //! - `MUST` keep `Scopes` as the scope strings the provider granted (mechanism:

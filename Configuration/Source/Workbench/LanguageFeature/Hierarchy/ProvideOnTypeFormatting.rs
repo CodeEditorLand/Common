@@ -3,9 +3,9 @@
 //! ## Contract
 //!
 //! - `Fn(DocumentURI, PositionDTO, Character, OptionsDTO) ->
-//!   Action::Struct<...>`: create an effect that requests on-type formatting
+//!   Action::EffectActionRow<...>`: create an effect that requests on-type formatting
 //!   edits for `Character` at `PositionDTO` with `OptionsDTO` from
-//!   `Registry::Trait`, resolving to `Option<Vec<TextEdit::Struct>>`.
+//!   `Registry::ContractRegistryTrait`, resolving to `Option<Vec<TextEdit::DTOTextEdit>>`.
 //! - `MUST NOT` validate the character or options locally; the effect forwards
 //!   them to `Registry::ProvideOnTypeFormattingEdits`.
 //!

@@ -2,18 +2,18 @@
 //!
 //! ## Contract
 //!
-//! - `Chat::LanguageModelChatMessageRole::Enum`: fixed discriminant enum
-//!   mirroring VS Code's `Chat::LanguageModelChatMessageRole::Enum`.
-//! - `Chat::LanguageModelChatMessage::Struct`,
-//!   `Chat::LanguageModelChatTool::Struct`,
-//!   `Chat::LanguageModelToolCall::Struct`,
-//!   `Chat::LanguageModelToolResult::Struct`,
-//!   `Tool::MCPStdioServerDefinition::Struct` and
-//!   `Tool::MCPHTTPServerDefinition::Struct`: serializable shapes for the `lm`
+//! - `Chat::LanguageModelChatMessageRole::ChatLanguageModelChatMessageRole`: fixed discriminant enum
+//!   mirroring VS Code's `Chat::LanguageModelChatMessageRole::ChatLanguageModelChatMessageRole`.
+//! - `Chat::LanguageModelChatMessage::ChatLanguageModelChatMessage`,
+//!   `Chat::LanguageModelChatTool::ChatLanguageModelChatTool`,
+//!   `Chat::LanguageModelToolCall::ChatLanguageModelToolCall`,
+//!   `Chat::LanguageModelToolResult::ChatLanguageModelToolResult`,
+//!   `Tool::MCPStdioServerDefinition::ToolMCPStdioServerDefinition` and
+//!   `Tool::MCPHTTPServerDefinition::ToolMCPHTTPServerDefinition`: serializable shapes for the `lm`
 //!   namespace, fields serialised `camelCase`.
-//! - `Tool::LanguageModelToolInformation::Struct`,
-//!   `Tool::LanguageModelToolDefinition::Struct` and
-//!   `Tool::LanguageModelProxy::Struct`: the tool-description and model-proxy
+//! - `Tool::LanguageModelToolInformation::ToolLanguageModelToolInformation`,
+//!   `Tool::LanguageModelToolDefinition::ToolLanguageModelToolDefinition` and
+//!   `Tool::LanguageModelProxy::ToolLanguageModelProxy`: the tool-description and model-proxy
 //!   shapes.
 //! - `MUST NOT` renumber the role enum: Cocoon reads the discriminant as a wire
 //!   contract (mechanism: `#[repr(u8)]` and fixed assignments).

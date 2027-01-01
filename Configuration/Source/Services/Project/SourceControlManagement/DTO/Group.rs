@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct`: a serializable named group of resources under one provider (for
+//! - `DTOGroup`: a serializable named group of resources under one provider (for
 //!   example "Changes" or "Staged Changes"), with `ProviderHandle`,
 //!   `Identifier` and `Label`.
 //! - `MUST` serialize the fields `camelCase` (mechanism: `#[serde(rename_all =

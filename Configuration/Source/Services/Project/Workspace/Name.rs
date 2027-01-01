@@ -2,23 +2,23 @@
 //!
 //! ## Contract
 //!
-//! - `Fn() -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum,
+//! - `Fn() -> Action::EffectActionRow<Arc<dyn Provider::WorkspaceProviderTrait>, Common::Enum,
 //!   Option<String>>`: builds an effect that calls
-//!   `Provider::Trait::GetWorkSpaceName` and resolves to the current
+//!   `Provider::WorkspaceProviderTrait::GetWorkSpaceName` and resolves to the current
 //!   workspace's display name, or `None` when it has none.
 //!
 //! ## Limits
 //!
 //! - Does not derive a name itself: `Workspace::Provider` answers and returns
 //!   its own error through `Common::Enum`.
-//! - Does not execute the effect: the returned `Action::Struct` runs when the
+//! - Does not execute the effect: the returned `Action::EffectActionRow` runs when the
 //!   caller applies it with a provider.
 
 /// Builds an effect that retrieves the display name of the current workspace
-/// through `Provider::Trait`.
+/// through `Provider::WorkspaceProviderTrait`.
 ///
 /// # Returns
-/// An `Action::Struct` that resolves with an `Option<String>` containing the
+/// An `Action::EffectActionRow` that resolves with an `Option<String>` containing the
 /// workspace name.
 pub fn Fn()
 -> Action::EffectActionRow<Arc<dyn Provider::WorkspaceProviderTrait>, Common::ErrorCommon, Option<String>> {

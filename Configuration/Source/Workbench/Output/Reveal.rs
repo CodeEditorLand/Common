@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(ChannelIdentifier, PreserveFocus) -> Action::Struct<...>`: create an
+//! - `Fn(ChannelIdentifier, PreserveFocus) -> Action::EffectActionRow<...>`: create an
 //!   effect that opens and focuses the view of the channel named by
-//!   `ChannelIdentifier` through `Manager::Trait`, resolving to `()`.
+//!   `ChannelIdentifier` through `Manager::OutputManagerTrait`, resolving to `()`.
 //! - `MUST` forward `PreserveFocus` unchanged: `true` keeps the focus where it
 //!   is (mechanism: the `bool` is passed through to `Manager::Reveal`).
 //!
@@ -22,7 +22,7 @@
 ///   instead of moving to the output channel panel.
 ///
 /// # Returns
-/// An `Action::Struct` that resolves to `()` on success.
+/// An `Action::EffectActionRow` that resolves to `()` on success.
 pub fn Fn(
 	ChannelIdentifier:String,
 

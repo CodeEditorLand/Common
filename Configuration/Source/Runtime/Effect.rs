@@ -4,8 +4,8 @@
 //!
 //! - Declares `Action`, `Execute`, `RunTime` and the process-wide `Ledger`
 //!   (runtime user-visible effect ledger and double-effect detector).
-//! - `MUST NOT` execute an effect without a capability: `Action::Struct` is
-//!   parameterized by `TCapability` and run through `RunTime::Trait`
+//! - `MUST NOT` execute an effect without a capability: `Action::EffectActionRow` is
+//!   parameterized by `TCapability` and run through `RunTime::EffectRunTime`
 //!   (mechanism: type).
 //!
 //! ## Limits

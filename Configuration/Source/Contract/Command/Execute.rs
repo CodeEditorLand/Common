@@ -2,15 +2,15 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(CommandIdentifier, Argument) -> Action::Struct<Arc<dyn
-//!   Executor::Trait>, Common::Enum, Value>`: runs the command named by
+//! - `Fn(CommandIdentifier, Argument) -> Action::EffectActionRow<Arc<dyn
+//!   Executor::CommandExecutor>, Common::Enum, Value>`: runs the command named by
 //!   `CommandIdentifier` with `Argument` and resolves with the command's return
 //!   value.
 //! - `MUST` pass `CommandIdentifier` through verbatim: the effect neither
 //!   translates nor invents a command name (mechanism: the `String` is
 //!   forwarded unchanged).
 //! - `MUST NOT` name a concrete executor: the capability is `Arc<dyn
-//!   Executor::Trait>` (mechanism: type).
+//!   Executor::CommandExecutor>` (mechanism: type).
 //!
 //! ## Limits
 //!

@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(Header) -> Option<Decoded::Struct>`: parses a W3C version-00
+//! - `Fn(Header) -> Option<Decoded::TraceparentDecoded>`: parses a W3C version-00
 //!   `traceparent` (four dash-separated parts, 32-hex trace ID, 16-hex parent
 //!   span ID, two-hex flags) and sets `Sampled` from the least significant flag
 //!   bit (`03` sampled, `02` not).

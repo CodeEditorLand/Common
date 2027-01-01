@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Struct` holds `FailureThreshold` (default `5`), `ResetTimeout` (default
+//! - `CircuitBreakerConfigurationRow` holds `FailureThreshold` (default `5`), `ResetTimeout` (default
 //!   60 s) and `SuccessThreshold` (default `2`).
-//! - `From<&Transport::Config::Struct>` projects `FailureThreshold` and
+//! - `From<&Transport::Config::MessageConfiguration>` projects `FailureThreshold` and
 //!   `ResetTimeout` from the shared configuration and keeps `SuccessThreshold`
 //!   at its default (mechanism: `From` impl).
 //!

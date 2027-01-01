@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct`: the serializable metadata sent when an extension creates a
+//! - `DTOCreate`: the serializable metadata sent when an extension creates a
 //!   source control provider: `ID`, `Label`, `RootURI` and optional `Handle`,
 //!   `ParentHandle`, `IconPath` and `InputBoxDocumentURI`.
 //! - `MUST` serialize `ID` as `id` and `RootURI` as `rootUri` through

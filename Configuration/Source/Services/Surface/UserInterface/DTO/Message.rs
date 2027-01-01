@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct` holds the options for one message: `Title`, `IsModal`, `Detail`,
+//! - `DTOMessageRow` holds the options for one message: `Title`, `IsModal`, `Detail`,
 //!   `ItemList` (the action button titles), `UseCustom` and `NotificationID`.
 //! - `MUST` serialize the fields `camelCase` and omit every `Option` field that
 //!   is `None` (mechanism: `#[serde(rename_all = "camelCase")]` and

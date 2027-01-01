@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct` is the camelCase-serialized configuration of a registered tree
+//! - `DTOOptionsRow` is the camelCase-serialized configuration of a registered tree
 //!   view: `CanSelectMany`, `HasHandleDrag` and `HasHandleDrop`.
 //! - `MUST` default a missing field to `false` on deserialize
 //!   (`#[serde(default)]`).

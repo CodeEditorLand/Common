@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(ExtensionIdentifier, Key) -> Action::Struct<...>`: create an effect
+//! - `Fn(ExtensionIdentifier, Key) -> Action::EffectActionRow<...>`: create an effect
 //!   that deletes the secret stored under `Key` in `ExtensionIdentifier`'s
-//!   namespace through `Provider::Trait`, resolving to `()`.
+//!   namespace through `Provider::SecretProviderTrait`, resolving to `()`.
 //! - `MUST` name both the extension and the key: no wildcard delete exists
 //!   (mechanism: both are required `String` parameters).
 //!
@@ -23,7 +23,7 @@
 /// * `Key`: The key of the secret to delete.
 ///
 /// # Returns
-/// An `Action::Struct` that resolves to `()` on success.
+/// An `Action::EffectActionRow` that resolves to `()` on success.
 pub fn Fn(
 	ExtensionIdentifier:String,
 

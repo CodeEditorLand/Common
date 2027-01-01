@@ -5,7 +5,7 @@
 //! - Declares `Reader`, `Writer`, `Watcher`, `Provider`, `DTO` and one effect
 //!   constructor per filesystem operation.
 //! - `MUST NOT` open a second I/O path: every effect in this context reaches
-//!   the filesystem through `Reader::Trait` or `Writer::Trait`.
+//!   the filesystem through `Reader::ContractReader` or `Writer::ContractWriter`.
 //!
 //! ## Limits
 //!

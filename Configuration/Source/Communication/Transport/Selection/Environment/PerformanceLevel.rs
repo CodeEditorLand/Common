@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Enum` orders the performance requirement: `Low = 1`, `Medium = 2`, `High
+//! - `EnvironmentPerformanceLevel` orders the performance requirement: `Low = 1`, `Medium = 2`, `High
 //!   = 3`, `Critical = 4` (derived `Ord` follows the discriminants).
 //!
 //! ## Limits

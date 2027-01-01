@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(SideCarIdentifier, CommandIdentifier) -> Action::Struct<Arc<dyn
-//!   Executor::Trait>, Common::Enum, ()>`: registers the command named by
+//! - `Fn(SideCarIdentifier, CommandIdentifier) -> Action::EffectActionRow<Arc<dyn
+//!   Executor::CommandExecutor>, Common::Enum, ()>`: registers the command named by
 //!   `CommandIdentifier` as implemented by the sidecar named by
 //!   `SideCarIdentifier`.
 //! - `MUST` forward both identifiers unchanged to the host's `RegisterCommand`

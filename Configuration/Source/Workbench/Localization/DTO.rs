@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Bundle::Struct`: a serializable bundle carrier holding the bundle's
+//! - `Bundle::DTOBundle`: a serializable bundle carrier holding the bundle's
 //!   message contents and its source URI, fields serialised `camelCase`.
-//! - `Locale::Struct`: one selectable UI locale (`ID`, `Label`).
+//! - `Locale::DTOLocale`: one selectable UI locale (`ID`, `Label`).
 //! - `MUST` keep `Contents` as a JSON object keyed by message key (mechanism:
 //!   `Value` field).
 //! - `MUST` keep `URI` optional because a built-in bundle has no file URI

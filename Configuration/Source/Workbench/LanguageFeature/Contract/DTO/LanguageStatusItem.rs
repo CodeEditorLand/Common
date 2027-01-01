@@ -2,15 +2,15 @@
 //!
 //! ## Contract
 //!
-//! - `LanguageStatusSeverity::Enum`: fixed discriminant enum mirroring VS
+//! - `LanguageStatusSeverity::LanguageStatusItemLanguageStatusSeverity`: fixed discriminant enum mirroring VS
 //!   Code's `LanguageStatusSeverity` (`Information = 0`, `Warning = 1`, `Error
 //!   = 2`).
-//! - `Struct`: the serializable state of one
+//! - `DTOLanguageStatusItem`: the serializable state of one
 //!   `languages.createLanguageStatusItem` item (`ID`, optional `Name`,
 //!   `Selector`, `Severity`, `Text`, optional `Detail`, `Busy`, optional
 //!   `Command` and optional `AccessibilityInformation`), fields serialised
 //!   `camelCase`.
-//! - `MUST NOT` renumber `LanguageStatusSeverity::Enum`: Cocoon reads the
+//! - `MUST NOT` renumber `LanguageStatusSeverity::LanguageStatusItemLanguageStatusSeverity`: Cocoon reads the
 //!   discriminant as a wire contract (mechanism: `#[repr(u8)]` and fixed
 //!   assignments).
 //! - Refuses an unknown discriminant on deserialization (mechanism: serde enum

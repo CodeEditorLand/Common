@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Trait: Environment::Trait + Send + Sync` declares the `window` namespace
+//! - `Trait: Environment::RuntimeEnvironment + Send + Sync` declares the `window` namespace
 //!   surface: `GetActiveTextEditor`, `GetVisibleTextEditors`,
 //!   `ShowTextDocument`, `GetActiveTab`, `GetTabs`, `GetTabGroups`,
 //!   `GetWindowState`, `GetActiveColorTheme`, `GetActiveTerminal` and
@@ -25,9 +25,9 @@
 //! - `MUST` answer `Ok(None)` for an absent active editor, tab, terminal or
 //!   theme and `Err(Common::Enum)` only for a host failure (mechanism:
 //!   `Result<Option<_>, Common::Enum>`).
-//! - `MUST` carry tab input as the `DTO::Tab::TabInputKind::Enum` discriminant
+//! - `MUST` carry tab input as the `DTO::Tab::TabInputKind::TabTabInputKind` discriminant
 //!   plus an opaque `Value` payload, because each input kind has a different
-//!   payload (mechanism: `DTO::Tab::Tab::Struct`).
+//!   payload (mechanism: `DTO::Tab::Tab::TabTab`).
 //! - `OnDidChangeActiveTextEditor`, `OnDidChangeVisibleTextEditors`,
 //!   `OnDidChangeTextEditorSelection`, `OnDidChangeTextEditorVisibleRanges`,
 //!   `OnDidChangeTextEditorOptions`, `OnDidChangeTextEditorViewColumn`,
@@ -88,24 +88,24 @@ pub trait SurfaceWindow: Environment::RuntimeEnvironment + Send + Sync {
 		&self,
 	) -> Result<Option<DTO::Tab::Tab::TabTab>, Common::ErrorCommon>;
 
-	/// Returns every tab and tab group as a `DTO::Tab::TabGroups::Struct`
+	/// Returns every tab and tab group as a `DTO::Tab::TabGroups::TabTabGroups`
 	/// value.
 	async fn GetTabs(
 		&self,
 	) -> Result<DTO::Tab::TabGroups::TabTabGroups, Common::ErrorCommon>;
 
-	/// Returns every tab group as a `DTO::Tab::TabGroups::Struct` value.
+	/// Returns every tab group as a `DTO::Tab::TabGroups::TabTabGroups` value.
 	async fn GetTabGroups(
 		&self,
 	) -> Result<DTO::Tab::TabGroups::TabTabGroups, Common::ErrorCommon>;
 
-	/// Returns the current window state as a `DTO::State::WindowState::Struct`
+	/// Returns the current window state as a `DTO::State::WindowState::StateWindowState`
 	/// value.
 	async fn GetWindowState(
 		&self,
 	) -> Result<DTO::State::WindowState::StateWindowState, Common::ErrorCommon>;
 
-	/// Returns the active colour theme as a `DTO::State::ColorTheme::Struct`
+	/// Returns the active colour theme as a `DTO::State::ColorTheme::StateColorTheme`
 	/// value.
 	async fn GetActiveColorTheme(
 		&self,

@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct`: one resource within a source control group, carrying
+//! - `DTOResource`: one resource within a source control group, carrying
 //!   `ProviderHandle`, `GroupIdentifier`, `ResourceURI` and `Decorations`.
 //! - `MUST` serialize the fields `camelCase` and spell the URI key
 //!   `resourceUri` (mechanism: `#[serde(rename_all = "camelCase")]` and

@@ -10,11 +10,11 @@
 //!   where `TCapability: Clone`: runs the closure with the capability.
 //! - `Struct::Map<TNewOutput, F>(self, _Function: F) -> Struct<TCapability,
 //!   TError, TNewOutput>`: wraps the output with `F`.
-//! - `Once::Struct<TCapability, TError, TOutput>`: a one-shot sibling whose
+//! - `Once::ActionOnce<TCapability, TError, TOutput>`: a one-shot sibling whose
 //!   `New` takes a `FnOnce` and whose `Execute` consumes `self`.
 //! - `MUST` move captured arguments for a one-shot operation:
-//!   `Once::Struct::New` takes a `FnOnce` (mechanism: `FnOnce` bound).
-//! - Refuses a second execution of a one-shot action: `Once::Struct::Execute`
+//!   `Once::ActionOnce::New` takes a `FnOnce` (mechanism: `FnOnce` bound).
+//! - Refuses a second execution of a one-shot action: `Once::ActionOnce::Execute`
 //!   takes `self` by value and the type is not `Clone` (mechanism: type).
 //!
 //! ## Limits
@@ -37,7 +37,7 @@ pub mod Once;
 /// # Type Parameters
 ///
 /// * `TCapability`: The type of the capability (e.g., `Arc<dyn
-///   FileSystem::Reader::Trait>`) that the effect's closure requires to run.
+///   FileSystem::Reader::ContractReader>`) that the effect's closure requires to run.
 /// * `TError`: The error type that the effect's operation can return.
 /// * `TOutput`: The success output type of the effect's operation.
 pub struct EffectActionRow<TCapability, TError, TOutput> {

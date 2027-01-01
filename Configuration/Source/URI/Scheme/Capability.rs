@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Enum`: `Read`, `Write`, `Hierarchical`, `Document`, `ExternalOpen`,
+//! - `SchemeCapabilityEnum`: `Read`, `Write`, `Hierarchical`, `Document`, `ExternalOpen`,
 //!   `WebviewHost`, `WebviewResource`, `WebviewAsset`, `WebviewInternal`,
 //!   `DeepLink`, `Channel` and `ExtensionOwned`.
 //! - `Has(Row, Capability) -> bool`: whether the row declares the capability.

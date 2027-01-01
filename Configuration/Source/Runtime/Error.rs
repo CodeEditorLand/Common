@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - Declares `Common` inline, which holds the universal `Enum` and its
+//! - Declares `Common` inline, which holds the universal `ErrorCommon` and its
 //!   conversions.
 //! - `MUST NOT` add a second shared error type: `Error::Common::Enum` is the
 //!   crate's shared error type (mechanism: the inline `Common` module is the
@@ -11,7 +11,7 @@
 //! ## Limits
 //!
 //! - Does not split `Common` into a child file: the `Common` module is inline
-//!   in this file and owns `Enum` and its conversions.
+//!   in this file and owns `ErrorCommon` and its conversions.
 //! - Does not preserve underlying error sources: the conversions keep only
 //!   their formatted messages (see `Error::Common`).
 
@@ -20,7 +20,7 @@ pub mod Common {
 	//!
 	//! ## Contract
 	//!
-	//! - `Enum` is the closed error type for the application: filesystem,
+	//! - `ErrorCommon` is the closed error type for the application: filesystem,
 	//!   configuration, command, language-provider, test, TreeView/Webview,
 	//!   secret, serialization and catch-all categories, each variant carrying
 	//!   its message through `#[error(...)]`.
@@ -287,7 +287,7 @@ pub mod Common {
 	pub use ErrorCommon as Enum;
 
 	impl ErrorCommon {
-		/// Creates an `Enum` from a standard `std::io::Error`, mapping common
+		/// Creates an `ErrorCommon` from a standard `std::io::Error`, mapping common
 		/// I/O error kinds to the specific filesystem variants.
 		///
 		/// `OperationContext` appears only in the fallback `FileSystemIO`

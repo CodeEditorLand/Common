@@ -2,13 +2,13 @@
 //!
 //! ## Contract
 //!
-//! - `Trait<Capability: ?Sized>: Environment::Trait` declares `Require(&self)
+//! - `Trait<Capability: ?Sized>: Environment::RuntimeEnvironment` declares `Require(&self)
 //!   -> Arc<Capability>`.
 //! - `MUST` return a shared `Arc<Capability>`; `Require` is infallible
 //!   (mechanism: return type).
 //! - Refuses an environment without the capability: the bound `Self:
-//!   Requires::Trait<Capability>` must hold (mechanism: trait bound).
-//! - `Trait` provides `Require_FromArc(&Arc<Self>) -> Arc<Capability>`,
+//!   Requires::EnvironmentRequires<Capability>` must hold (mechanism: trait bound).
+//! - `EnvironmentRequires` provides `Require_FromArc(&Arc<Self>) -> Arc<Capability>`,
 //!   defaulting to `Require` on the inner value; an environment that is always
 //!   held behind an `Arc` overrides it to clone the handle instead of
 //!   allocating a new one (mechanism: provided method).
@@ -26,10 +26,10 @@
 ///
 /// This is the central mechanism for dependency injection. An action can be
 /// generic over an environment `TEnvironment` as long as it has the bound
-/// `TEnvironment: Requires::Trait<MyCapability>`. The effect can then call
+/// `TEnvironment: Requires::EnvironmentRequires<MyCapability>`. The effect can then call
 /// `Require()` on the environment to receive a shared instance of the service
 /// it needs to perform its operation. The `Capability` is typically a trait
-/// object, such as `dyn FileSystem::Reader::Trait`.
+/// object, such as `dyn FileSystem::Reader::ContractReader`.
 pub trait EnvironmentRequires<Capability:?Sized>: EnvironmentTrait {
 	/// Returns the required capability from the environment, wrapped in an
 	/// `Arc` for safe, shared ownership.

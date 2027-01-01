@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct`: one file declared by the manifest - path, kind, byte length and
+//! - `ModelFile`: one file declared by the manifest - path, kind, byte length and
 //!   lowercase SHA-256 hex digest.
 //!
 //! ## Limits

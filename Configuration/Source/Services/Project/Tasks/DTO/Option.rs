@@ -12,5 +12,5 @@ pub mod TaskPanelKind;
 /// Where a task runs.
 pub mod TaskRunOn;
 
-/// Execution::Task::Struct terminal presentation options.
+/// Execution::Task::ExecutionTaskRow terminal presentation options.
 pub mod TaskPresentationOptions;

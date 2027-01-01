@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct`: the serializable metadata of one registered provider: `Handle`,
+//! - `DTOProviderRow`: the serializable metadata of one registered provider: `Handle`,
 //!   `Identifier`, `Label`, optional `RootURI`, `ParentHandle`, `IconPath`,
 //!   `InputBoxDocumentURI`, `Count`, `CommitTemplate`, `AcceptInputCommand` and
 //!   `InputBox`.

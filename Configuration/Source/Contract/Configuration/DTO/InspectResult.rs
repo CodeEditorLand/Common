@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct` is the per-scope breakdown of one key: `DefaultValue`,
+//! - `DTOInspectResult` is the per-scope breakdown of one key: `DefaultValue`,
 //!   `UserValue`, `UserLocalValue`, `UserRemoteValue`, `WorkSpaceValue`,
 //!   `WorkSpaceFolderValue`, `MemoryValue`, `PolicyValue`, `EffectiveValue`,
 //!   the matching `*LanguageValue` fields and optional `LanguageIdentifiers`.

@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Trait: Environment::Trait + Send + Sync` declares the `tasks` namespace
+//! - `Trait: Environment::RuntimeEnvironment + Send + Sync` declares the `tasks` namespace
 //!   surface: `RegisterTaskProvider`, `UnregisterTaskProvider`, `FetchTasks`,
 //!   `ExecuteTask`, `TerminateTask` and `GetTaskExecutions`.
 //! - `GetTaskExecution` and the `OnDidStartTask`, `OnDidEndTask`,
@@ -64,7 +64,7 @@ pub trait ProjectTasks: Environment::RuntimeEnvironment + Send + Sync {
 		TaskType:Option<String>,
 	) -> Result<Vec<Value>, Common::ErrorCommon>;
 
-	/// Executes a task and returns a `DTO::Execution::TaskExecution::Struct`
+	/// Executes a task and returns a `DTO::Execution::TaskExecution::ExecutionTaskExecution`
 	/// value.
 	async fn ExecuteTask(&self, Task:Value) -> Result<Value, Common::ErrorCommon>;
 

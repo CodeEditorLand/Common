@@ -2,12 +2,12 @@
 //!
 //! ## Contract
 //!
-//! - `Trait: Environment::Trait + Send + Sync` declares `ReadFile(&self, Path:
+//! - `Trait: Environment::RuntimeEnvironment + Send + Sync` declares `ReadFile(&self, Path:
 //!   &PathBuf) -> Result<Vec<u8>, Common::Enum>`, `StatFile(&self, Path:
-//!   &PathBuf) -> Result<Stat::Struct, Common::Enum>` and `ReadDirectory(&self,
-//!   Path: &PathBuf) -> Result<Vec<(String, Type::Enum)>, Common::Enum>`.
+//!   &PathBuf) -> Result<Stat::DTOStat, Common::Enum>` and `ReadDirectory(&self,
+//!   Path: &PathBuf) -> Result<Vec<(String, Type::ContractDTOEnum)>, Common::Enum>`.
 //! - `MUST NOT` name a concrete host: the contract depends only on
-//!   `Environment::Trait` (mechanism: trait bound).
+//!   `Environment::RuntimeEnvironment` (mechanism: trait bound).
 //! - Refuses a failed operation with `Common::Enum` (mechanism: `Result`).
 //!
 //! ## Limits

@@ -419,7 +419,7 @@ use std::path::PathBuf;
 
 use Hosted::ErrorTaxonomy::{Category, Entry, Severity};
 
-use crate::Error::Common::Enum;
+use crate::Error::Common::ErrorCommon;
 
 impl Code {
 	/// Stable NLS key for the default message template.

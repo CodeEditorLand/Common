@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Trait: Environment::Trait + Send + Sync` declares the
+//! - `Trait: Environment::RuntimeEnvironment + Send + Sync` declares the
 //!   `window.registerUriHandler`, `window.registerExternalUriOpener` and
 //!   `env.openExternal`/`env.asExternalUri` surface: `RegisterURIHandler`,
 //!   `UnregisterURIHandler`, `RegisterExternalURIOpener`,
@@ -23,7 +23,7 @@
 //! - Host implementation: Mountain's `Environment/OrphanProvider.rs` stores URI
 //!   handlers and external openers in `Feature.MainThread.Services.URIOpeners`
 //!   and delegates `OpenExternal`/`AsExternalURI` to
-//!   `Environment::Values::Trait`.
+//!   `Environment::Values::EnvironmentValues`.
 
 /// The URI handler and external-URI-opener contract for an environment
 /// component.

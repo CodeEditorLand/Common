@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Provider::Struct` serializes `rootUri` (never `rootURI`), `parentHandle`,
+//! - `Provider::DTOProviderRow` serializes `rootUri` (never `rootURI`), `parentHandle`,
 //!   `iconPath` and `inputBoxDocumentUri` (never `inputBoxDocumentURI`), omits
 //!   every `None` option, defaults `identifier` to empty when omitted, and
 //!   accepts the legacy `rootURI`/`inputBoxDocumentURI` spellings.

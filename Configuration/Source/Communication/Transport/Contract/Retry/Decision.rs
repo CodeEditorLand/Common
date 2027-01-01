@@ -10,7 +10,7 @@
 //!   `Unknown` (mechanism: `match`).
 //! - `MUST NOT` return `Retry` for any failure whose transport classification
 //!   is not retryable (mechanism: early `if !Retryable`).
-//! - Refuses an undeclared effect: `Effect::Enum::Unknown` never retries
+//! - Refuses an undeclared effect: `Effect::DecisionEffectEnum::Unknown` never retries
 //!   automatically (mechanism: `match` arm returning `Unresolved`).
 //! - The flat `Decision::Fn` alias keeps direct callers working.
 //!

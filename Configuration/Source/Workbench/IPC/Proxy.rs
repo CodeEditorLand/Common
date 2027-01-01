@@ -3,9 +3,9 @@
 //! ## Contract
 //!
 //! - `Fn(TargetSideCarIdentifier: String, CallData: Value) ->
-//!   Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, Value>`: extracts a
+//!   Action::EffectActionRow<Arc<dyn Provider::IPCProviderTrait>, Common::Enum, Value>`: extracts a
 //!   string `Method` and optional `Parameters` from `CallData` and calls
-//!   `Provider::Trait::SendRequestToSideCar` with a 30000 ms timeout.
+//!   `Provider::IPCProviderTrait::SendRequestToSideCar` with a 30000 ms timeout.
 //! - `MUST` forward `Method` verbatim and default missing `Parameters` to
 //!   `Value::Null` (mechanism: `C!` `Key`/`Null`).
 //! - Refuses a `CallData` without a string `Method`: `C!` returns an
@@ -14,15 +14,15 @@
 //! ## Limits
 //!
 //! - Does not validate `Parameters` or make the 30000 ms timeout configurable;
-//!   `Provider::Trait` owns the call and its error.
+//!   `Provider::IPCProviderTrait` owns the call and its error.
 
 /// Builds an effect that proxies an RPC call to `TargetSideCarIdentifier`
-/// through `Provider::Trait::SendRequestToSideCar`.
+/// through `Provider::IPCProviderTrait::SendRequestToSideCar`.
 ///
 /// # Errors
 ///
 /// The returned effect resolves to `Common::Enum` when `CallData` has no
-/// string `Method` or when `Provider::Trait::SendRequestToSideCar` fails.
+/// string `Method` or when `Provider::IPCProviderTrait::SendRequestToSideCar` fails.
 pub fn Fn(
 	TargetSideCarIdentifier:String,
 

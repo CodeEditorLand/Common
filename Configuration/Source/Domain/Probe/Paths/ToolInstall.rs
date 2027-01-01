@@ -2,12 +2,12 @@
 //!
 //! ## Contract
 //!
-//! - `Shape::Table::Const:&[Shape::Root::Struct]`: every hand-authored tool
+//! - `Shape::Table::Const:&[Shape::Root::ShapeRootRow]`: every hand-authored tool
 //!   install root, keyed by `Tool` and classified by `Shape::Kind::Enum`
 //!   (`Absolute`, `HomeRelative`, `EnvDir` with env var name and `$HOME`
 //!   fallback, `ResourceRelative`, `ExecutableRelative`).
 //! - `Query::Rows::Fn(Tool) -> impl Iterator<Item=&'static
-//!   Shape::Root::Struct>`: the rows for one tool in probe order;
+//!   Shape::Root::ShapeRootRow>`: the rows for one tool in probe order;
 //!   `Query::FirstDir::Fn(Tool)` resolves the first row to a directory.
 //! - `Query::Dir::Fn(Row) -> Option<PathBuf>`: resolves a directory row,
 //!   preferring the env var for `EnvDir` rows and falling back to `$HOME` +

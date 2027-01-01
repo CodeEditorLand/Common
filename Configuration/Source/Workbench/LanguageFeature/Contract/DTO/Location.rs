@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct`: serializable location analogous to `vscode.Location`, with
+//! - `DTOLocation`: serializable location analogous to `vscode.Location`, with
 //!   camelCase wire keys; `URI` is serialized through `URLSerializationHelper`.
 //!
 //! ## Limits

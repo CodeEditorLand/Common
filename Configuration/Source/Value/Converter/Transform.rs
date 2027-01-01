@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Enum`: `Identity` copies a value, `AddOne`/`SubtractOne` move between a
+//! - `ConverterTransform`: `Identity` copies a value, `AddOne`/`SubtractOne` move between a
 //!   zero-based and a one-based coordinate, and `Severity` maps the upstream
 //!   `DiagnosticSeverity` (`Error=0` .. `Hint=3`) to the `IMarkerData` severity
 //!   (`8`, `4`, `2`, `1`).

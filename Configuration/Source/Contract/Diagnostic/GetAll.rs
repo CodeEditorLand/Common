@@ -2,16 +2,16 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(ResourceURIFilterOption: Option<Value>) -> Action::Struct<Arc<dyn
-//!   Manager::Trait>, Common::Enum, Value>`: builds an effect that calls
-//!   `Manager::Trait::GetAllDiagnostics(ResourceURIFilterOption)`.
+//! - `Fn(ResourceURIFilterOption: Option<Value>) -> Action::EffectActionRow<Arc<dyn
+//!   Manager::DiagnosticManager>, Common::Enum, Value>`: builds an effect that calls
+//!   `Manager::DiagnosticManager::GetAllDiagnostics(ResourceURIFilterOption)`.
 //! - `MUST NOT` reshape or filter the result: the effect returns the
 //!   capability's `Value` unchanged (mechanism: the closure returns
 //!   `GetAllDiagnostics(...).await`).
 //!
 //! ## Limits
 //!
-//! - Does not guarantee the result's array shape or ordering: `Manager::Trait`
+//! - Does not guarantee the result's array shape or ordering: `Manager::DiagnosticManager`
 //!   owns the encoding.
 //! - Does not validate `ResourceURIFilterOption`; the manager decodes it.
 
@@ -25,7 +25,7 @@
 ///   returned. If `None`, all diagnostics for all resources are returned.
 ///
 /// # Returns
-/// An `Action::Struct` that resolves with a `serde_json::Value` representing an
+/// An `Action::EffectActionRow` that resolves with a `serde_json::Value` representing an
 /// array of `[URIComponents, MarkerDataDTO[]]` tuples. The effect propagates
 /// `Common::Enum` from `GetAllDiagnostics`.
 pub fn Fn(

@@ -1,6 +1,6 @@
 //! # Transport::Type::Default::DetectEnvironment: Struct method
 
-/// Detects the host environment for `Type::Default::Struct`.
+/// Detects the host environment for `Type::Default::TypeDefault`.
 impl TypeDefault {
 	/// Detects the current environment information.
 	pub fn DetectEnvironment() -> Info::EnvironmentInfo {

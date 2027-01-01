@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(Options) -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum,
+//! - `Fn(Options) -> Action::EffectActionRow<Arc<dyn Provider::WorkspaceProviderTrait>, Common::Enum,
 //!   bool>`: builds an effect that calls
-//!   `Provider::Trait::RequestWorkSpaceTrust` with `Options` and resolves to
+//!   `Provider::WorkspaceProviderTrait::RequestWorkSpaceTrust` with `Options` and resolves to
 //!   whether trust was granted.
 //! - `MUST` clone `Options` on every execution so the effect can be applied
 //!   more than once (mechanism: `Options.clone()` inside the closure).
@@ -14,10 +14,10 @@
 //! - Does not show the prompt itself: `Workspace::Provider` answers and returns
 //!   its own error through `Common::Enum`.
 //! - Does not parse `Options`: it is an opaque `Value` forwarded as-is.
-//! - Does not execute the effect: the returned `Action::Struct` runs when the
+//! - Does not execute the effect: the returned `Action::EffectActionRow` runs when the
 //!   caller applies it with a provider.
 
-/// Builds an effect that asks `Provider::Trait` to prompt the user to grant or
+/// Builds an effect that asks `Provider::WorkspaceProviderTrait` to prompt the user to grant or
 /// deny trust to the current workspace.
 ///
 /// # Parameters
@@ -25,7 +25,7 @@
 ///   information or options for the trust prompt.
 ///
 /// # Returns
-/// An `Action::Struct` that resolves with a `bool` indicating whether trust was
+/// An `Action::EffectActionRow` that resolves with a `bool` indicating whether trust was
 /// granted.
 pub fn Fn(
 	Options:Option<Value>,

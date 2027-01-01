@@ -2,10 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(TargetObjectValue, ValueToSet) -> Action::Struct<Arc<dyn
-//!   Provider::Trait>, Common::Enum, ()>`: builds an effect that reads `Scope`
+//! - `Fn(TargetObjectValue, ValueToSet) -> Action::EffectActionRow<Arc<dyn
+//!   Provider::StorageProviderTrait>, Common::Enum, ()>`: builds an effect that reads `Scope`
 //!   (boolean, default `false`) and `Key` (string) from the target object and
-//!   calls `Provider::Trait::UpdateStorageValue`.
+//!   calls `Provider::StorageProviderTrait::UpdateStorageValue`.
 //! - `MUST` treat a JSON `null` `ValueToSet` as deletion: the effect passes
 //!   `None` to `UpdateStorageValue` (mechanism: `is_null()` match).
 //! - Refuses a target object without a `Key` string with
@@ -34,7 +34,7 @@
 ///   `Value::Null`, the effect will delete the item from storage.
 ///
 /// # Returns
-/// An `Action::Struct` that resolves to `()` on success.
+/// An `Action::EffectActionRow` that resolves to `()` on success.
 ///
 /// # Errors
 ///

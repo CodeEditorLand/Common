@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct`: serializable zero-based `LineNumber` and `Column` position, with
+//! - `DTOPosition`: serializable zero-based `LineNumber` and `Column` position, with
 //!   camelCase wire keys.
 //! - `Coordinate::FromUTF16(Line, Column) -> Option<u32>`: convert a UTF-16
 //!   code-unit column to a UTF-8 byte column.

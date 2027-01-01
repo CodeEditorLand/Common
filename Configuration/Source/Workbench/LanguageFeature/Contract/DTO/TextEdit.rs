@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct`: serializable text edit analogous to `vscode.TextEdit`, with
+//! - `DTOTextEdit`: serializable text edit analogous to `vscode.TextEdit`, with
 //!   camelCase wire keys.
 //!
 //! ## Limits

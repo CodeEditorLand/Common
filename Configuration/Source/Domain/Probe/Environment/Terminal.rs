@@ -15,7 +15,7 @@
 //!   order; `Unix::UnixFallbackShells::Const` and
 //!   `Unix::UnixShellFallback::Const`: the default-shell search order and final
 //!   fallback; `Unix::ShellsFile::Const`: the `/etc/shells` path.
-//! - `WindowsRows::WindowsShells::Const:&[WindowsShape::WindowsShell::Struct]`:
+//! - `WindowsRows::WindowsShells::Const:&[WindowsShape::WindowsShell::WindowsShapeWindowsShell]`:
 //!   the Windows profile rows (name, env root, path suffix, args) in probe
 //!   order; `WindowsPath::WindowsPath::Fn(Row)` resolves a row's path with each
 //!   root's env fallback,

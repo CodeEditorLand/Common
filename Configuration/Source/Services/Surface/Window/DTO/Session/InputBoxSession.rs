@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct` is the observable state of a live input-box controller session
+//! - `SessionInputBoxSession` is the observable state of a live input-box controller session
 //!   (`window.createInputBox`): `ID`, `Value`, `Title`, `PlaceHolder`,
 //!   `Prompt`, `Password`, `ValidationMessage`, `Severity`, plus the optional
 //!   live-controller `ValueSelection` and `Busy`.

@@ -3,9 +3,9 @@
 //! ## Contract
 //!
 //! - `Fn(IncludePatternDTO, ExcludePatternDTO, MaxResults, UseIgnoreFiles,
-//!   FollowSymlinks) -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum,
+//!   FollowSymlinks) -> Action::EffectActionRow<Arc<dyn Provider::WorkspaceProviderTrait>, Common::Enum,
 //!   Vec<URL>>`: builds an effect that calls
-//!   `Provider::Trait::FindFilesInWorkSpace` and resolves to the matching file
+//!   `Provider::WorkspaceProviderTrait::FindFilesInWorkSpace` and resolves to the matching file
 //!   URIs.
 //! - `MUST` clone `IncludePatternDTO` and `ExcludePatternDTO` on every
 //!   execution so the effect can be applied more than once (mechanism:
@@ -15,11 +15,11 @@
 //!
 //! - Does not match or walk the filesystem: `Workspace::Provider` answers and
 //!   returns its own error through `Common::Enum`.
-//! - Does not execute the effect: the returned `Action::Struct` runs when the
+//! - Does not execute the effect: the returned `Action::EffectActionRow` runs when the
 //!   caller applies it with a provider.
 
 /// Builds an effect that searches the workspace for files matching include and
-/// exclude globs through `Provider::Trait`.
+/// exclude globs through `Provider::WorkspaceProviderTrait`.
 ///
 /// # Parameters
 /// * `IncludePatternDTO`: A `serde_json::Value` representing the glob pattern
@@ -31,7 +31,7 @@
 /// * `FollowSymlinks`: Whether to follow symbolic links during the search.
 ///
 /// # Returns
-/// An `Action::Struct` that resolves with a `Vec<URL>` of the matching file
+/// An `Action::EffectActionRow` that resolves with a `Vec<URL>` of the matching file
 /// URIs.
 pub fn Fn(
 	IncludePatternDTO:Value,

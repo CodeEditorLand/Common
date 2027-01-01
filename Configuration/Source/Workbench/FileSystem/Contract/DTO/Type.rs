@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Enum` names the elementary values `Unknown` (0), `File` (1), `Directory`
+//! - `ContractDTOEnum` names the elementary values `Unknown` (0), `File` (1), `Directory`
 //!   (2) and `SymbolicLink` (64), matching VS Code's bit values.
 //! - `Enum::FromRaw(Value: u8) -> Option<Self>` maps a raw value to its named
 //!   variant (mechanism: `match`).
@@ -16,7 +16,7 @@
 //!
 //! ## Limits
 //!
-//! - Does not validate the numeric wire field `Stat::Struct::FileType`; callers
+//! - Does not validate the numeric wire field `Stat::DTOStat::FileType`; callers
 //!   read combined values through `Bits::Struct`.
 //!
 //! Because: the enum can only name the four elementary values, so the

@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Mode::Enum`: `Off`, `Mountain`, `Cocoon` or `Both`.
-//! - `Mode::Parse::Fn() -> Mode::Enum`: parse the `DebugServer` variable:
+//! - `Mode::DebugServerModeEnum`: `Off`, `Mountain`, `Cocoon` or `Both`.
+//! - `Mode::Parse::Fn() -> Mode::DebugServerModeEnum`: parse the `DebugServer` variable:
 //!   `mountain`/`m`/`native`/`rust` -> `Mountain`,
 //!   `cocoon`/`c`/`eh`/`extension-host`/`node` -> `Cocoon`, `both`/`all`/`dual`
 //!   -> `Both`, legacy `1`/`true`/`on`/`yes` -> `Mountain`; unset, `0`,
@@ -22,7 +22,7 @@
 //!   `PortVariable`, `PortCocoonVariable`, `DefaultPortMountain`,
 //!   `DefaultPortCocoon`, `Mode`, `Active`, `MountainEnabled`, `CocoonEnabled`,
 //!   `MountainPort`, `CocoonPort`) remain as aliases for direct callers; the
-//!   `Mode` type lives at `Mode::Enum`.
+//!   `Mode` type lives at `Mode::DebugServerModeEnum`.
 //!
 //! ## Limits
 //!

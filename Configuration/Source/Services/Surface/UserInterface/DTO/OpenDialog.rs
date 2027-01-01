@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct` flattens the shared `Dialog::Struct` base into `Base` and adds
+//! - `DTOOpenDialog` flattens the shared `Dialog::DTODialog` base into `Base` and adds
 //!   `CanSelectMany`, `CanSelectFolders`, `CanSelectFiles`, `OpenLabel` (the
 //!   ext-host `openLabel` button label) and `Properties` (the Electron-style
 //!   property strings such as `openDirectory` and `multiSelections` sent by the

@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `StorageChangeEvent::Struct`: the scope flag and keys changed by one
+//! - `StorageChangeEvent::DTOStorageChangeEvent`: the scope flag and keys changed by one
 //!   storage change, fields serialised `camelCase`.
-//! - `StorageEntry::Struct`: one key/value pair as returned by an enumeration,
+//! - `StorageEntry::DTOStorageEntry`: one key/value pair as returned by an enumeration,
 //!   fields serialised `camelCase`.
 //!
 //! ## Limits

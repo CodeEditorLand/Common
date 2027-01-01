@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Trait: Environment::Trait + Send + Sync` declares `OpenDocument`,
+//! - `Trait: Environment::RuntimeEnvironment + Send + Sync` declares `OpenDocument`,
 //!   `SaveDocument`, `SaveDocumentAs`, `SaveAllDocuments` and
 //!   `ApplyDocumentChanges`; each returns `Result<_, Common::Enum>`.
 //! - `MUST` use the `URL` returned by `OpenDocument` as the document's key:

@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Trait: Environment::Trait + Send + Sync` declares the
+//! - `Trait: Environment::RuntimeEnvironment + Send + Sync` declares the
 //!   `window.withProgress` / `Progress` surface: `BeginProgress`,
 //!   `ReportProgress` and `EndProgress`.
 //! - `MUST` return the host-assigned progress handle from `BeginProgress`

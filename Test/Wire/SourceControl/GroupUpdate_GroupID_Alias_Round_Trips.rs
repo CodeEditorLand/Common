@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `GroupUpdate::Struct` serializes `groupId` (never `groupID`), omits
+//! - `GroupUpdate::DTOGroupUpdate` serializes `groupId` (never `groupID`), omits
 //!   `providerHandle` when `None`, and accepts the legacy `groupID` spelling.
 
 #[test]

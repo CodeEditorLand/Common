@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `QuickDiffState::Struct` serializes `modifiedUri` and `originalUri`, never
+//! - `QuickDiffState::QuickDiffQuickDiffState` serializes `modifiedUri` and `originalUri`, never
 //!   emits `modifiedURI`/`originalURI`, and accepts the legacy spellings on
 //!   deserialisation.
 

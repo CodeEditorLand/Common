@@ -18,7 +18,7 @@
 //!   preference only; equal scores keep priority-order order.
 //! - A latency bound is a preference, not admission; deadline enforcement
 //!   belongs to the transport.
-//! - Nothing at this level: `Admission` owns eligibility rules and `Struct`
+//! - Nothing at this level: `Admission` owns eligibility rules and `SelectionSelectorRow`
 //!   owns ranking.
 
 /// Hard eligibility before ranking.

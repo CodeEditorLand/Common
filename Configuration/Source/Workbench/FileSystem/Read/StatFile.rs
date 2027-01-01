@@ -2,23 +2,23 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(Path: PathBuf) -> Action::Struct<Arc<dyn Reader::Trait>, Common::Enum,
-//!   Stat::Struct>`: builds an effect that calls
-//!   `Reader::Trait::StatFile(Path)`.
+//! - `Fn(Path: PathBuf) -> Action::EffectActionRow<Arc<dyn Reader::ContractReader>, Common::Enum,
+//!   Stat::DTOStat>`: builds an effect that calls
+//!   `Reader::ContractReader::StatFile(Path)`.
 //! - `MUST NOT` swallow a failure: the effect returns the provider's
-//!   `Result<Stat::Struct, Common::Enum>` unchanged (mechanism: `Result`).
+//!   `Result<Stat::DTOStat, Common::Enum>` unchanged (mechanism: `Result`).
 //!
 //! ## Limits
 //!
-//! - Does not perform the `stat` or follow symbolic links; `Reader::Trait` owns
+//! - Does not perform the `stat` or follow symbolic links; `Reader::ContractReader` owns
 //!   the operation and its error.
 
-/// Builds an effect that reads metadata for `Path` through `Reader::Trait`.
+/// Builds an effect that reads metadata for `Path` through `Reader::ContractReader`.
 ///
 /// # Errors
 ///
 /// The returned effect resolves to `Common::Enum` when
-/// `Reader::Trait::StatFile` fails.
+/// `Reader::ContractReader::StatFile` fails.
 pub fn Fn(
 	Path:PathBuf,
 ) -> Action::EffectActionRow<Arc<dyn Reader::ContractReader>, Common::ErrorCommon, Stat::DTOStat> {

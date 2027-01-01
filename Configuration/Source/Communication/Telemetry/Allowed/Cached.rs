@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Fn() -> &'static Configuration::Struct`: returns the telemetry
+//! - `Fn() -> &'static Configuration::TelemetryConfigurationRow`: returns the telemetry
 //!   configuration, reading `Configuration::Fn` on the first call only.
 //! - `MUST` return the same value on every call in one process (mechanism:
 //!   `OnceLock::get_or_init`).

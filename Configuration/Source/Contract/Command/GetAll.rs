@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Fn() -> Action::Struct<Arc<dyn Executor::Trait>, Common::Enum,
+//! - `Fn() -> Action::EffectActionRow<Arc<dyn Executor::CommandExecutor>, Common::Enum,
 //!   Vec<String>>`: returns the command identifiers the host reports through
 //!   `GetAllCommands`.
 //! - `MUST NOT` filter or reshape the list: it forwards the host's

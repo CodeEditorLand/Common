@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(DocumentURI, RangeDTO, ContextDTO) -> Action::Struct<...>`: create an
+//! - `Fn(DocumentURI, RangeDTO, ContextDTO) -> Action::EffectActionRow<...>`: create an
 //!   effect that requests inline edits for a document range and context from
-//!   `Registry::Trait`, resolving to `Option<Value>`.
+//!   `Registry::ContractRegistryTrait`, resolving to `Option<Value>`.
 //! - `MUST NOT` validate the range or context locally; the effect forwards them
 //!   to `Registry::ProvideInlineEdits`.
 //!

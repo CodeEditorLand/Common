@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct` implements `Generator::Trait`; `Generate() -> Type` mints a fresh
+//! - `CorrelationUUIDRow` implements `Generator::CorrelationGenerator`; `Generate() -> Type` mints a fresh
 //!   UUID v4 string per call through the shared `Hosted::Identity::UUID::Mint`
 //!   owner.
 //!

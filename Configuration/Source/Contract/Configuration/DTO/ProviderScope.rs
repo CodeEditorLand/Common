@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Enum` declares the provider-side configuration scope with variants
+//! - `DTOProviderScope` declares the provider-side configuration scope with variants
 //!   `Global`, `Workspace` and `Folder`.
 //! - `MUST` serialize variant names verbatim as `Global`, `Workspace` and
 //!   `Folder` (mechanism: derived `Serialize`/`Deserialize`).

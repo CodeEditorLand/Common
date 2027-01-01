@@ -1,7 +1,7 @@
 //! # Transport::Manifest::Entry::Compact::Columns::Channel: one packed transport channel column table
 
 /// One packed transport channel column table: the same row data as
-/// `Row::Channel::Struct` held as parallel columns over `Strings`, in
+/// `Row::Channel::ColumnsChannelRow` held as parallel columns over `Strings`, in
 /// declaration order.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct ColumnsChannelRow {

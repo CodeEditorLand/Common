@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct`: the serializable state of one provider's commit message box:
+//! - `DTOInputBoxRow`: the serializable state of one provider's commit message box:
 //!   `Value`, optional `Placeholder`, `Visible` and `Enabled`.
 //! - `MUST` serialize the fields `camelCase` and omit `Placeholder` when it is
 //!   `None` (mechanism: `#[serde(rename_all = "camelCase")]` and

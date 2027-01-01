@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(EditDTO) -> Action::Struct<Arc<dyn EditApplier::Trait>, Common::Enum,
+//! - `Fn(EditDTO) -> Action::EffectActionRow<Arc<dyn EditApplier::WorkspaceEditApplier>, Common::Enum,
 //!   bool>`: builds an effect that calls
-//!   `EditApplier::Trait::ApplyWorkSpaceEdit` with `EditDTO` and resolves to
+//!   `EditApplier::WorkspaceEditApplier::ApplyWorkSpaceEdit` with `EditDTO` and resolves to
 //!   whether the whole batch was applied.
 //! - `MUST` clone `EditDTO` on every execution so the effect can be applied
 //!   more than once (mechanism: `EditDTO.clone()` inside the closure).
@@ -13,10 +13,10 @@
 //!
 //! - Does not validate or order the edits: `Workspace::EditApplier` owns the
 //!   outcome of the batch.
-//! - Does not execute the effect: the returned `Action::Struct` runs when the
+//! - Does not execute the effect: the returned `Action::EffectActionRow` runs when the
 //!   caller applies it with an applier.
 
-/// Builds an effect that applies a `WorkspaceEdit` through `EditApplier::Trait`
+/// Builds an effect that applies a `WorkspaceEdit` through `EditApplier::WorkspaceEditApplier`
 /// and resolves to whether the whole batch was applied.
 ///
 /// A `WorkspaceEdit` is a batch of operations that can include text edits to
@@ -27,7 +27,7 @@
 /// * `EditDTO`: The `DTO::Struct` representing the batch of edits to apply.
 ///
 /// # Returns
-/// An `Action::Struct` that resolves with a `bool` indicating whether the
+/// An `Action::EffectActionRow` that resolves with a `bool` indicating whether the
 /// entire edit was applied successfully.
 pub fn Fn(
 	EditDTO:DTO::RuntimeDTO,

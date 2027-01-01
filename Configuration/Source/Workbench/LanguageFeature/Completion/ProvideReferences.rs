@@ -2,10 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(DocumentURI, PositionDTO, ContextDTO) -> Action::Struct<...>`: create
+//! - `Fn(DocumentURI, PositionDTO, ContextDTO) -> Action::EffectActionRow<...>`: create
 //!   an effect that requests reference locations at `PositionDTO` with
-//!   `ContextDTO` from `Registry::Trait`, resolving to
-//!   `Option<Vec<Location::Struct>>`.
+//!   `ContextDTO` from `Registry::ContractRegistryTrait`, resolving to
+//!   `Option<Vec<Location::DTOLocation>>`.
 //! - `MUST NOT` inspect the document locally; the effect forwards every
 //!   argument to `Registry::ProvideReferences`.
 //!

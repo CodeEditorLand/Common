@@ -1,4 +1,4 @@
-//! # Effect::RunTime::Trait: Trait implementation
+//! # Effect::RunTime::EffectRunTime: Trait implementation
 
 /// A blanket implementation that allows a shared `Arc` of a runtime to also be
 /// used as a runtime.

@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(ItemDTO) -> Action::Struct<...>`: create an effect that requests
-//!   incoming calls for `ItemDTO` from `Registry::Trait`, resolving to
+//! - `Fn(ItemDTO) -> Action::EffectActionRow<...>`: create an effect that requests
+//!   incoming calls for `ItemDTO` from `Registry::ContractRegistryTrait`, resolving to
 //!   `Option<Value>`.
 //! - `MUST NOT` validate `ItemDTO` locally; the effect forwards it to
 //!   `Registry::ProvideCallHierarchyIncomingCalls`.

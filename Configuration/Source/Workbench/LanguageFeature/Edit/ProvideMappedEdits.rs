@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(DocumentURI, CodeBlocks, ContextDTO) -> Action::Struct<...>`: create
+//! - `Fn(DocumentURI, CodeBlocks, ContextDTO) -> Action::EffectActionRow<...>`: create
 //!   an effect that requests mapped edits for code blocks from
-//!   `Registry::Trait`, resolving to `Option<Value>`.
+//!   `Registry::ContractRegistryTrait`, resolving to `Option<Value>`.
 //! - `MUST NOT` validate the code blocks or context locally; the effect
 //!   forwards them to `Registry::ProvideMappedEdits`.
 //!

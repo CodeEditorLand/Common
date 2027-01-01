@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Trait: Environment::Trait + Send + Sync` declares the `comments`
+//! - `Trait: Environment::RuntimeEnvironment + Send + Sync` declares the `comments`
 //!   namespace surface: `CreateCommentController`, `DisposeCommentController`,
 //!   `CreateCommentThread`, `UpdateCommentThread`, `DisposeCommentThread` and
 //!   `RegisterCommentThreadView`.
@@ -68,7 +68,7 @@ pub trait ContractComments: Environment::RuntimeEnvironment + Send + Sync {
 		Comments:Vec<Value>,
 	) -> Result<u32, Common::ErrorCommon>;
 
-	/// Applies a `DTO::Thread::CommentThreadUpdate::Struct` value to a comment
+	/// Applies a `DTO::Thread::CommentThreadUpdate::ThreadCommentThreadUpdate` value to a comment
 	/// thread.
 	async fn UpdateCommentThread(
 		&self,

@@ -2,25 +2,25 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(Path: PathBuf) -> Action::Struct<Arc<dyn Reader::Trait>, Common::Enum,
-//!   Vec<(String, Type::Enum)>>`: builds an effect that calls
-//!   `Reader::Trait::ReadDirectory(Path)`.
+//! - `Fn(Path: PathBuf) -> Action::EffectActionRow<Arc<dyn Reader::ContractReader>, Common::Enum,
+//!   Vec<(String, Type::ContractDTOEnum)>>`: builds an effect that calls
+//!   `Reader::ContractReader::ReadDirectory(Path)`.
 //! - `MUST NOT` swallow a failure: the effect returns the provider's
-//!   `Result<Vec<(String, Type::Enum)>, Common::Enum>` unchanged (mechanism:
+//!   `Result<Vec<(String, Type::ContractDTOEnum)>, Common::Enum>` unchanged (mechanism:
 //!   `Result`).
 //!
 //! ## Limits
 //!
-//! - Does not order, filter or recurse into entries; `Reader::Trait` owns the
+//! - Does not order, filter or recurse into entries; `Reader::ContractReader` owns the
 //!   operation and its error.
 
 /// Builds an effect that reads the entries of the directory at `Path` through
-/// `Reader::Trait`.
+/// `Reader::ContractReader`.
 ///
 /// # Errors
 ///
 /// The returned effect resolves to `Common::Enum` when
-/// `Reader::Trait::ReadDirectory` fails.
+/// `Reader::ContractReader::ReadDirectory` fails.
 pub fn Fn(
 	Path:PathBuf,
 ) -> Action::EffectActionRow<

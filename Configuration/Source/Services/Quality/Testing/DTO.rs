@@ -2,18 +2,18 @@
 //!
 //! ## Contract
 //!
-//! - `Item::TestRunProfileKind::Enum`, `Item::TestResultState::Enum`: fixed
+//! - `Item::TestRunProfileKind::ItemTestRunProfileKind`, `Item::TestResultState::ItemTestResultState`: fixed
 //!   discriminant enums mirroring VS Code's test enums.
-//! - `Item::TestItem::Struct`, `Item::TestRunRequest::Struct`,
-//!   `Item::TestMessage::Struct`, `Item::TestMessageStackFrame::Struct` and
-//!   `Item::TestCoverageCount::Struct`: serializable shapes for the `tests`
+//! - `Item::TestItem::ItemTestItem`, `Item::TestRunRequest::ItemTestRunRequest`,
+//!   `Item::TestMessage::ItemTestMessage`, `Item::TestMessageStackFrame::ItemTestMessageStackFrame` and
+//!   `Item::TestCoverageCount::ItemTestCoverageCount`: serializable shapes for the `tests`
 //!   namespace, fields serialised `camelCase`.
-//! - `Run::TestRun::Struct`: one running or finished test run.
-//! - `Run::TestResult::Struct`: one per-test outcome record (`TestIdentifier`,
+//! - `Run::TestRun::RunTestRun`: one running or finished test run.
+//! - `Run::TestResult::RunTestResult`: one per-test outcome record (`TestIdentifier`,
 //!   `FullName`, `Status`, optional `DurationMs`, `ErrorMessage` and
 //!   `StackTrace`). Its wire keys are PascalCase (no `rename_all`), matching
-//!   the Mountain `Environment::TestProvider::Run::TestResult::Struct::Struct`
-//!   payload; `Status` is `Item::TestResultState::Enum`.
+//!   the Mountain `Environment::TestProvider::Run::TestResult::RunTestResult::Struct`
+//!   payload; `Status` is `Item::TestResultState::ItemTestResultState`.
 //! - `MUST NOT` renumber the enums: Cocoon reads the discriminants as a wire
 //!   contract (mechanism: `#[repr(u8)]` and fixed assignments).
 //! - Refuses an unknown discriminant on deserialization (mechanism: serde enum

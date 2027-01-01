@@ -4,7 +4,7 @@
 //!
 //! - Declares `Execute`, `Executor`, `GetAll`, `Register` and `Unregister`.
 //! - `MUST NOT` open a second dispatch path: every effect in this context
-//!   reaches commands through `Executor::Trait`.
+//!   reaches commands through `Executor::CommandExecutor`.
 //!
 //! ## Limits
 //!

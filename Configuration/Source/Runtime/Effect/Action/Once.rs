@@ -17,7 +17,7 @@
 //! - Does not make execution idempotent: a retry after an uncertain commit is
 //!   still a separate decision (see `Transport::Retry::Decision`).
 //!
-//! Because: `Action::Struct` is replayable and clones captured arguments on
+//! Because: `Action::EffectActionRow` is replayable and clones captured arguments on
 //! every `Apply`; a request executed once can move them instead.
 
 /// A one-shot asynchronous operation.

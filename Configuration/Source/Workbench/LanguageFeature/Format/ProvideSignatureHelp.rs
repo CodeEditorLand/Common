@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(DocumentURI, PositionDTO, ContextDTO) -> Action::Struct<...>`: create
+//! - `Fn(DocumentURI, PositionDTO, ContextDTO) -> Action::EffectActionRow<...>`: create
 //!   an effect that requests signature help at `PositionDTO` with `ContextDTO`
-//!   from `Registry::Trait`, resolving to `Option<Value>`.
+//!   from `Registry::ContractRegistryTrait`, resolving to `Option<Value>`.
 //! - `MUST NOT` validate the position or context locally; the effect forwards
 //!   them to `Registry::ProvideSignatureHelp`.
 //!

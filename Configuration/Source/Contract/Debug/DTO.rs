@@ -2,25 +2,25 @@
 //!
 //! ## Contract
 //!
-//! - `Session::DebugConfigurationProviderTriggerKind::Enum`,
-//!   `Session::DebugSessionCustomEvent::Struct` and
-//!   `Adapter::DebugAdapterDescriptor::Enum`: serializable carriers for the
+//! - `Session::DebugConfigurationProviderTriggerKind::SessionDebugConfigurationProviderTriggerKind`,
+//!   `Session::DebugSessionCustomEvent::SessionDebugSessionCustomEvent` and
+//!   `Adapter::DebugAdapterDescriptor::AdapterDebugAdapterDescriptor`: serializable carriers for the
 //!   debug surface, fields serialised `camelCase`.
-//! - `Session::DebugConfigurationProviderTriggerKind::Enum`: fixed discriminant
+//! - `Session::DebugConfigurationProviderTriggerKind::SessionDebugConfigurationProviderTriggerKind`: fixed discriminant
 //!   enum mirroring VS Code's enum.
-//! - `Session::DebugSession::Struct`, `Breakpoint::Breakpoint::Struct`,
-//!   `Breakpoint::Breakpoint::Struct::SourceBreakpoint::Struct`,
-//!   `Breakpoint::Breakpoint::Struct::FunctionBreakpoint::Struct`,
-//!   `Adapter::DebugAdapterExecutable::Struct`,
-//!   `Adapter::DebugAdapterServer::Struct`,
-//!   `Adapter::DebugAdapterNamedPipeServer::Struct`,
-//!   `Inspect::DebugStackFrame::Struct`, `Inspect::DebugThread::Struct`,
-//!   `Inspect::DebugScope::Struct` and `Inspect::DebugVariable::Struct`:
+//! - `Session::DebugSession::SessionDebugSession`, `Breakpoint::Breakpoint::BreakpointBreakpoint`,
+//!   `Breakpoint::Breakpoint::BreakpointBreakpoint::SourceBreakpoint::BreakpointSourceBreakpoint`,
+//!   `Breakpoint::Breakpoint::BreakpointBreakpoint::FunctionBreakpoint::BreakpointFunctionBreakpoint`,
+//!   `Adapter::DebugAdapterExecutable::AdapterDebugAdapterExecutable`,
+//!   `Adapter::DebugAdapterServer::AdapterDebugAdapterServer`,
+//!   `Adapter::DebugAdapterNamedPipeServer::AdapterDebugAdapterNamedPipeServer`,
+//!   `Inspect::DebugStackFrame::InspectDebugStackFrame`, `Inspect::DebugThread::InspectDebugThread`,
+//!   `Inspect::DebugScope::InspectDebugScope` and `Inspect::DebugVariable::InspectDebugVariable`:
 //!   serializable shapes for the `debug` namespace.
-//! - `Session::DebugSessionOptions::Struct` and
-//!   `Session::DebugConsoleMessage::Struct`: the start-session options and
+//! - `Session::DebugSessionOptions::SessionDebugSessionOptions` and
+//!   `Session::DebugConsoleMessage::SessionDebugConsoleMessage`: the start-session options and
 //!   debug-console message shapes.
-//! - `Breakpoint::Breakpoint::Struct::BreakpointEntry::Struct`: the flat
+//! - `Breakpoint::Breakpoint::BreakpointBreakpoint::BreakpointEntry::BreakpointBreakpointEntry`: the flat
 //!   `debug:addBreakpoints` wire shape (`id`, `kind`, `uri`, `line`, `column`,
 //!   `enabled`), with `Kind`, `URI`, `Line` and `Column` defaulted when absent
 //!   and `Enabled` defaulting to `true` (mechanism: serde defaults). `Raw` is

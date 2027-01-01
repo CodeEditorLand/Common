@@ -7,8 +7,8 @@
 //! - Declares the `DTO` child owning the document content-change and
 //!   open-document metadata shapes.
 //! - `MUST NOT` add a second document store: every effect in this context
-//!   reaches documents through `Provider::Trait` (mechanism: each effect takes
-//!   `Arc<dyn Provider::Trait>`).
+//!   reaches documents through `Provider::DocumentProviderTrait` (mechanism: each effect takes
+//!   `Arc<dyn Provider::DocumentProviderTrait>`).
 //!
 //! ## Limits
 //!

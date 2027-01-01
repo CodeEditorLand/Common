@@ -8,7 +8,7 @@
 //!   Unix/Windows, `WASM` on `wasm32`, and `Unknown` never.
 //! - `ListAvailableTransports() -> Vec<Enum>` and `ListAvailable() ->
 //!   Vec<Enum>`: list the available kinds in `gRPC`, `IPC`, `WASM` order.
-//! - `DetectEnvironment() -> Info::Struct`: reports `Platform::Current`,
+//! - `DetectEnvironment() -> Info::EnvironmentInfo`: reports `Platform::Current`,
 //!   `IsDesktop = !wasm32`, and on `wasm32` `IsWeb = true` with default browser
 //!   capabilities.
 //!

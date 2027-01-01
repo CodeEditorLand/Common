@@ -2,14 +2,14 @@
 //!
 //! ## Contract
 //!
-//! - `Cell::NotebookCellKind::Enum`, `Cell::NotebookCellExecutionState::Enum`
-//!   and `Document::NotebookControllerAffinity::Enum`: fixed discriminant enums
+//! - `Cell::NotebookCellKind::CellNotebookCellKind`, `Cell::NotebookCellExecutionState::CellNotebookCellExecutionState`
+//!   and `Document::NotebookControllerAffinity::DocumentNotebookControllerAffinity`: fixed discriminant enums
 //!   mirroring VS Code's notebook enums.
-//! - `Document::NotebookRange::Struct`, `Cell::NotebookCellData::Struct`,
-//!   `Document::NotebookData::Struct`, `Cell::NotebookCellOutput::Struct` and
-//!   `Cell::NotebookCellOutputItem::Struct`: serializable shapes for the
+//! - `Document::NotebookRange::DocumentNotebookRange`, `Cell::NotebookCellData::CellNotebookCellData`,
+//!   `Document::NotebookData::DocumentNotebookData`, `Cell::NotebookCellOutput::CellNotebookCellOutput` and
+//!   `Cell::NotebookCellOutputItem::CellNotebookCellOutputItem`: serializable shapes for the
 //!   `notebooks` namespace, fields serialised `camelCase`.
-//! - `Cell::NotebookCell::Struct` and `Document::NotebookDocument::Struct`: the
+//! - `Cell::NotebookCell::CellNotebookCell` and `Document::NotebookDocument::DocumentNotebookDocument`: the
 //!   live notebook-document shapes.
 //! - `MUST NOT` renumber the enums: Cocoon reads the discriminants as a wire
 //!   contract (mechanism: `#[repr(u8)]` and fixed assignments).

@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Enum`: `Empty_Field`, `Invalid_Port`, `Duplicate_Service`,
+//! - `EndpointErrorEnum`: `Empty_Field`, `Invalid_Port`, `Duplicate_Service`,
 //!   `Duplicate_Binding`, `Duplicate_Override`, `Unknown_Service` and
 //!   `Invalid_Override`.
 //!

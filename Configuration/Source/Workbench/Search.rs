@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Trait: Environment::Trait + Send + Sync`: the abstract service contract
+//! - `Trait: Environment::RuntimeEnvironment + Send + Sync`: the abstract service contract
 //!   for performing text searches across the workspace.
 //! - `TextSearch(QueryValue, OptionsValue) -> Result<Value, Common::Enum>`:
 //!   returns the engine-emitted page `{ files, limitHit, messages }` (`files`

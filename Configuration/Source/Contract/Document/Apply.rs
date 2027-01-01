@@ -4,8 +4,8 @@
 //!
 //! - `Fn(URI: URL, NewVersionIdentifier: i64, ChangesDTOCollection: Value,
 //!   IsDirtyAfterChange: bool, IsUndoing: bool, IsRedoing: bool) ->
-//!   Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, ()>`: builds an
-//!   effect that calls `Provider::Trait::ApplyDocumentChanges` with all six
+//!   Action::EffectActionRow<Arc<dyn Provider::DocumentProviderTrait>, Common::Enum, ()>`: builds an
+//!   effect that calls `Provider::DocumentProviderTrait::ApplyDocumentChanges` with all six
 //!   arguments.
 //! - `MUST` name the document version after the change: `NewVersionIdentifier`
 //!   is a required parameter (mechanism: `Fn` signature and
@@ -13,7 +13,7 @@
 //!
 //! ## Limits
 //!
-//! - Does not validate the changes or the version; `Provider::Trait` owns the
+//! - Does not validate the changes or the version; `Provider::DocumentProviderTrait` owns the
 //!   document update.
 //! - Propagates `Common::Enum` from `ApplyDocumentChanges` unchanged.
 
@@ -35,7 +35,7 @@
 ///   operation.
 ///
 /// # Returns
-/// An `Action::Struct` that resolves to `()` on success. The effect propagates
+/// An `Action::EffectActionRow` that resolves to `()` on success. The effect propagates
 /// `Common::Enum` from `ApplyDocumentChanges`.
 pub fn Fn(
 	URI:Url,

@@ -2,14 +2,14 @@
 //!
 //! ## Contract
 //!
-//! - `Enum` names the lanes `High`, `Normal` and `Low`.
+//! - `ChannelPriorityEnum` names the lanes `High`, `Normal` and `Low`.
 //! - `MUST NOT` couple to `Echo::Task::Priority`: this enum stays
 //!   dependency-free on Echo (mechanism: separate enum).
 //!
 //! ## Limits
 //!
 //! - Does not order lanes numerically; Mountain's `mountain_ipc_invoke` wrapper
-//!   maps `Enum` to `Echo::Task::Priority` at the single submit site.
+//!   maps `ChannelPriorityEnum` to `Echo::Task::Priority` at the single submit site.
 
 /// The scheduling lanes, isolated from `Echo::Task::Priority` so Common
 /// stays dependency-free on Echo.

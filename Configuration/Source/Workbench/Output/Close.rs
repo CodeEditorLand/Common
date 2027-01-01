@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(ChannelIdentifier) -> Action::Struct<...>`: create an effect that
+//! - `Fn(ChannelIdentifier) -> Action::EffectActionRow<...>`: create an effect that
 //!   closes the view of the channel named by `ChannelIdentifier` through
-//!   `Manager::Trait`, resolving to `()`.
+//!   `Manager::OutputManagerTrait`, resolving to `()`.
 //! - `MUST NOT` dispose of the channel: only `Manager::Close` runs, so the
 //!   buffer survives and can be revealed again.
 //!
@@ -23,7 +23,7 @@
 /// * `ChannelIdentifier`: The unique ID of the target channel.
 ///
 /// # Returns
-/// An `Action::Struct` that resolves to `()` on success.
+/// An `Action::EffectActionRow` that resolves to `()` on success.
 pub fn Fn(
 	ChannelIdentifier:String,
 ) -> Action::EffectActionRow<Arc<dyn Manager::OutputManagerTrait>, Common::ErrorCommon, ()> {

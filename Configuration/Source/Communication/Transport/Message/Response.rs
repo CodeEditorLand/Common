@@ -9,7 +9,7 @@
 //!   failure carrying the transport error's code and message only; the
 //!   transport error's details and context are dropped.
 //! - `IsSuccess() -> bool` and `IsError() -> bool` read the `Success` flag;
-//!   `ErrorCode() -> Option<Strategy::Code::Enum>` reads the error's code.
+//!   `ErrorCode() -> Option<Strategy::Code::StrategyCodeEnum>` reads the error's code.
 //! - `Validate() -> Result<(), String>`: refuses an empty correlation id, a
 //!   success carrying an error, and a failure carrying no error (mechanism:
 //!   `Result`/`C!` guard).

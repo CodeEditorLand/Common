@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Trait: Environment::Trait + Send + Sync` declares the `notebooks`
+//! - `Trait: Environment::RuntimeEnvironment + Send + Sync` declares the `notebooks`
 //!   namespace surface: `OpenNotebookDocument`, `SaveNotebookDocument`,
 //!   `ApplyNotebookDocumentChanges`, `RegisterNotebookSerializer`,
 //!   `RegisterNotebookController`, `RegisterNotebookRenderer`,

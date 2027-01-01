@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Enum` orders the reliability requirement: `Low = 1`, `Medium = 2`, `High
+//! - `EnvironmentReliabilityLevel` orders the reliability requirement: `Low = 1`, `Medium = 2`, `High
 //!   = 3`, `Critical = 4` (derived `Ord` follows the discriminants).
 //!
 //! ## Limits

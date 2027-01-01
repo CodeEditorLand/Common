@@ -1,4 +1,4 @@
-//! # Transport::Manifest::Entry::Priority::Serde: serde adapter for IPC::Channel::Priority::Enum
+//! # Transport::Manifest::Entry::Priority::Serde: serde adapter for IPC::Channel::Priority::ChannelPriorityEnum
 
 /// Serialize a priority lane by its declared name.
 pub mod Serialize;

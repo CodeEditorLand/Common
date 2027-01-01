@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(DocumentURI, PositionDTO, DataTransferDTO) -> Action::Struct<...>`:
-//!   create an effect that requests drag-and-drop edits from `Registry::Trait`,
+//! - `Fn(DocumentURI, PositionDTO, DataTransferDTO) -> Action::EffectActionRow<...>`:
+//!   create an effect that requests drag-and-drop edits from `Registry::ContractRegistryTrait`,
 //!   resolving to `Option<Value>`.
 //! - `MUST NOT` validate the position or transfer locally; the effect forwards
 //!   them to `Registry::ProvideDocumentOnDropEdits`.

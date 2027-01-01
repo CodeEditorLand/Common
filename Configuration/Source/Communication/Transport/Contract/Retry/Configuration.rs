@@ -2,11 +2,11 @@
 //!
 //! ## Contract
 //!
-//! - `Struct` carries `MaximumAttempts`, `BaseDelay`, `MaximumDelay` and
+//! - `RetryConfigurationRow` carries `MaximumAttempts`, `BaseDelay`, `MaximumDelay` and
 //!   `JitterEnabled`.
 //! - `Default` yields 3 attempts, 100 ms base delay, 10 s maximum delay and
 //!   jitter enabled.
-//! - `From<&Transport::Config::Struct>` projects `MaximumRetries`,
+//! - `From<&Transport::Config::MessageConfiguration>` projects `MaximumRetries`,
 //!   `RetryBaseDelay`, `RetryMaximumDelay` and `RetryJitterEnabled` from the
 //!   shared configuration; the shared configuration is the authority.
 //! - `Validate() -> Result<(), String>`: refuses zero `MaximumAttempts`, a zero

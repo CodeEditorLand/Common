@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Enum`: fixed bit values mirroring VS Code's
+//! - `SyntaxHighlightingSyntaxHighlightingTokenFontStyle`: fixed bit values mirroring VS Code's
 //!   `SyntaxHighlightingTokenFontStyle` (`None = 0`, `Italic = 1`, `Bold = 2`,
 //!   `Underline = 4`, `Strikethrough = 8`); values combine into a bitmask.
 //! - `MUST NOT` renumber the values: Cocoon reads them as a wire contract

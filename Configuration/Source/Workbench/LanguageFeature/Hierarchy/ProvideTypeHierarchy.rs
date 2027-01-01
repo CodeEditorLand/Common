@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(ItemDTO) -> Action::Struct<...>`: create an effect that requests the
-//!   type-hierarchy supertypes of `ItemDTO` from `Registry::Trait`, resolving
+//! - `Fn(ItemDTO) -> Action::EffectActionRow<...>`: create an effect that requests the
+//!   type-hierarchy supertypes of `ItemDTO` from `Registry::ContractRegistryTrait`, resolving
 //!   to `Option<Value>`.
 //! - `MUST NOT` inspect the item locally; the effect forwards `ItemDTO` to
 //!   `Registry::ProvideTypeHierarchySupertypes`.

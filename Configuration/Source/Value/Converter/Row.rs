@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct`: one upstream value type, its pinned upstream source, the Land
+//! - `ConverterRowRow`: one upstream value type, its pinned upstream source, the Land
 //!   DTO contract path and family/key, whether a Rust wire converter is
 //!   generated, the field rows and the DTO defaults for fields the upstream
 //!   value does not carry.

@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn() -> Action::Struct<Arc<dyn Provider::Trait>, Common::Enum, bool>`:
-//!   builds an effect that calls `Provider::Trait::IsWorkSpaceTrusted` and
+//! - `Fn() -> Action::EffectActionRow<Arc<dyn Provider::WorkspaceProviderTrait>, Common::Enum, bool>`:
+//!   builds an effect that calls `Provider::WorkspaceProviderTrait::IsWorkSpaceTrusted` and
 //!   resolves to the provider's trust answer.
 //! - `MUST` return the provider's `Result` unchanged: the closure awaits
 //!   `IsWorkSpaceTrusted()` and returns it without mapping (mechanism: direct
@@ -24,8 +24,8 @@
 /// Builds the effect that asks the workspace provider whether the current
 /// workspace is trusted.
 ///
-/// The returned `Action::Struct` resolves to the provider's `bool` answer
-/// when applied with a `Workspace::Provider::Trait` capability; a provider
+/// The returned `Action::EffectActionRow` resolves to the provider's `bool` answer
+/// when applied with a `Workspace::Provider::WorkspaceProviderTrait` capability; a provider
 /// failure is returned as `Common::Enum`.
 pub fn Fn() -> Action::EffectActionRow<Arc<dyn Provider::WorkspaceProviderTrait>, Common::ErrorCommon, bool> {
 	Action::EffectActionRow::New(Arc::new(move |Capability:Arc<dyn Provider::WorkspaceProviderTrait>| {

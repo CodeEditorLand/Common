@@ -1,6 +1,6 @@
 //! # Tasks::DTO::Option::TaskPresentationOptions: Task terminal presentation options
 
-/// Execution::Task::Struct terminal presentation options.
+/// Execution::Task::ExecutionTaskRow terminal presentation options.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct OptionTaskPresentationOptions {

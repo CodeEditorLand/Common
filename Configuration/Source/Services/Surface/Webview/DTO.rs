@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct` holds five options: `EnableCommandURIs`, `EnableScripts`,
+//! - `WebviewDTORow` holds five options: `EnableCommandURIs`, `EnableScripts`,
 //!   `EnableForms`, `PortMapping` and `LocalResourceRoots`.
 //! - `MUST` serialize the fields `camelCase`, with `EnableCommandURIs` pinned
 //!   to `enableCommandUris` by an explicit `#[serde(rename = ...)]`.

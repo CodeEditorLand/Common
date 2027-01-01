@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct` holds one item: `Label` (always serialized), plus the optional
+//! - `DTOQuickPickItem` holds one item: `Label` (always serialized), plus the optional
 //!   `Description`, `Detail`, `Picked`, `AlwaysShow`, `Kind`, `IconPath`,
 //!   `Buttons`, `Tooltip`, `ResourceURI` and `Handle`.
 //! - `MUST` serialize the fields `camelCase` and omit every `Option` field that

@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct` carries the startup snapshot Mountain sends to a sidecar:
+//! - `DTOInitialization` carries the startup snapshot Mountain sends to a sidecar:
 //!   `Effective`, `Defaults`, `User`, `Workspace`, `Folders`, `Memory`, and
 //!   optional `Policy` and `ConfigurationScopes`.
 //! - `MUST` deserialize from `camelCase` field names (mechanism:

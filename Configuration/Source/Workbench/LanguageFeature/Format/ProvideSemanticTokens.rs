@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(DocumentURI) -> Action::Struct<...>`: create an effect that requests
-//!   full semantic tokens for `DocumentURI` from `Registry::Trait`, resolving
+//! - `Fn(DocumentURI) -> Action::EffectActionRow<...>`: create an effect that requests
+//!   full semantic tokens for `DocumentURI` from `Registry::ContractRegistryTrait`, resolving
 //!   to `Option<Value>`.
 //! - `MUST NOT` compute tokens locally; the effect forwards `DocumentURI` to
 //!   `Registry::ProvideSemanticTokensFull`.

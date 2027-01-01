@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(Name, LanguageIdentifier) -> Action::Struct<...>`: create an effect
-//!   that registers a channel named `Name` through `Manager::Trait`, resolving
+//! - `Fn(Name, LanguageIdentifier) -> Action::EffectActionRow<...>`: create an effect
+//!   that registers a channel named `Name` through `Manager::OutputManagerTrait`, resolving
 //!   to the identifier the host returns.
 //! - `MUST NOT` allocate the identifier or the buffer locally: the host owns
 //!   both and returns the `String` identifier (mechanism: `Result<String,
@@ -22,7 +22,7 @@
 /// * `LanguageIdentifier`: An optional language ID for syntax highlighting.
 ///
 /// # Returns
-/// An `Action::Struct` that resolves with a unique `String` identifier for the
+/// An `Action::EffectActionRow` that resolves with a unique `String` identifier for the
 /// newly created channel.
 pub fn Fn(
 	Name:String,

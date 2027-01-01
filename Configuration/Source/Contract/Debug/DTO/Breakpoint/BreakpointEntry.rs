@@ -10,7 +10,7 @@ pub struct BreakpointBreakpointEntry {
 	#[serde(rename = "id", alias = "iD")]
 	pub ID:String,
 
-	/// Breakpoint::Breakpoint::Struct kind: `source`, `function`, `data`, etc.
+	/// Breakpoint::Breakpoint::BreakpointBreakpoint kind: `source`, `function`, `data`, etc.
 	#[serde(default)]
 	pub Kind:String,
 

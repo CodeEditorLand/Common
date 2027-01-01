@@ -22,11 +22,11 @@ pub const Rows:&[Row::ConverterRowRow] = &[
 
 		Source:"Dependency/Microsoft/Dependency/Editor/src/vs/workbench/api/common/extHostTypes/position.ts",
 
-		DTO_Type:"Common::LanguageFeature::DTO::Position::Struct",
+		DTO_Type:"Common::LanguageFeature::DTO::Position::DTOPosition",
 
 		DTO_Family:"LanguageFeature",
 
-		DTO_Key:"Span::Position::Struct",
+		DTO_Key:"Span::Position::DTOPosition",
 
 		Rust:true,
 
@@ -68,11 +68,11 @@ pub const Rows:&[Row::ConverterRowRow] = &[
 
 		Source:"Dependency/Microsoft/Dependency/Editor/src/vs/workbench/api/common/extHostTypes/range.ts",
 
-		DTO_Type:"Common::LanguageFeature::DTO::Range::Struct",
+		DTO_Type:"Common::LanguageFeature::DTO::Range::DTORange",
 
 		DTO_Family:"LanguageFeature",
 
-		DTO_Key:"Span::Range::Struct",
+		DTO_Key:"Span::Range::DTORange",
 
 		Rust:true,
 
@@ -212,11 +212,11 @@ pub const Rows:&[Row::ConverterRowRow] = &[
 
 		Source:"Dependency/Microsoft/Dependency/Editor/src/vs/workbench/api/common/extHostTypes/location.ts",
 
-		DTO_Type:"Common::LanguageFeature::DTO::Location::Struct",
+		DTO_Type:"Common::LanguageFeature::DTO::Location::DTOLocation",
 
 		DTO_Family:"LanguageFeature",
 
-		DTO_Key:"Span::Location::Struct",
+		DTO_Key:"Span::Location::DTOLocation",
 
 		Rust:true,
 
@@ -258,11 +258,11 @@ pub const Rows:&[Row::ConverterRowRow] = &[
 
 		Source:"Dependency/Microsoft/Dependency/Editor/src/vs/workbench/api/common/extHostTypes/textEdit.ts",
 
-		DTO_Type:"Common::LanguageFeature::DTO::TextEdit::Struct",
+		DTO_Type:"Common::LanguageFeature::DTO::TextEdit::DTOTextEdit",
 
 		DTO_Family:"LanguageFeature",
 
-		DTO_Key:"Span::TextEdit::Struct",
+		DTO_Key:"Span::TextEdit::DTOTextEdit",
 
 		Rust:true,
 
@@ -304,11 +304,11 @@ pub const Rows:&[Row::ConverterRowRow] = &[
 
 		Source:"Dependency/Microsoft/Dependency/Editor/src/vs/workbench/api/common/extHostTypes/diagnostic.ts",
 
-		DTO_Type:"Common::Diagnostic::DTO::MarkerData::Struct",
+		DTO_Type:"Common::Diagnostic::DTO::MarkerData::DTOMarkerData",
 
 		DTO_Family:"Diagnostic",
 
-		DTO_Key:"MarkerData::Struct",
+		DTO_Key:"MarkerData::DTOMarkerData",
 
 		Rust:true,
 
@@ -457,11 +457,11 @@ pub const Rows:&[Row::ConverterRowRow] = &[
 
 		Source:"Dependency/Microsoft/Dependency/Editor/src/vs/workbench/api/common/extHostTypes/markdownString.ts",
 
-		DTO_Type:"Common::LanguageFeature::DTO::MarkdownString::Struct",
+		DTO_Type:"Common::LanguageFeature::DTO::MarkdownString::DTOMarkdownString",
 
 		DTO_Family:"LanguageFeature",
 
-		DTO_Key:"Span::MarkdownString::Struct",
+		DTO_Key:"Span::MarkdownString::DTOMarkdownString",
 
 		Rust:true,
 
@@ -542,11 +542,11 @@ pub const Rows:&[Row::ConverterRowRow] = &[
 
 		Source:"Dependency/Microsoft/Dependency/Editor/src/vs/workbench/api/common/extHostTypes/notebooks.ts",
 
-		DTO_Type:"Common::Notebook::DTO::Document::NotebookRange::Struct",
+		DTO_Type:"Common::Notebook::DTO::Document::NotebookRange::DocumentNotebookRange",
 
 		DTO_Family:"Notebook",
 
-		DTO_Key:"Document::NotebookRange::Struct",
+		DTO_Key:"Document::NotebookRange::DocumentNotebookRange",
 
 		Rust:true,
 
@@ -588,11 +588,11 @@ pub const Rows:&[Row::ConverterRowRow] = &[
 
 		Source:"Dependency/Microsoft/Dependency/Editor/src/vs/workbench/contrib/debug/common/debugProtocol.d.ts",
 
-		DTO_Type:"Common::Debug::DTO::Inspect::DebugThread::Struct",
+		DTO_Type:"Common::Debug::DTO::Inspect::DebugThread::InspectDebugThread",
 
 		DTO_Family:"Debug",
 
-		DTO_Key:"Inspect::DebugThread::Struct",
+		DTO_Key:"Inspect::DebugThread::InspectDebugThread",
 
 		Rust:true,
 
@@ -634,11 +634,11 @@ pub const Rows:&[Row::ConverterRowRow] = &[
 
 		Source:"Dependency/Microsoft/Dependency/Editor/src/vs/workbench/contrib/debug/common/debugProtocol.d.ts",
 
-		DTO_Type:"Common::Debug::DTO::Inspect::DebugStackFrame::Struct",
+		DTO_Type:"Common::Debug::DTO::Inspect::DebugStackFrame::InspectDebugStackFrame",
 
 		DTO_Family:"Debug",
 
-		DTO_Key:"Inspect::DebugStackFrame::Struct",
+		DTO_Key:"Inspect::DebugStackFrame::InspectDebugStackFrame",
 
 		Rust:true,
 
