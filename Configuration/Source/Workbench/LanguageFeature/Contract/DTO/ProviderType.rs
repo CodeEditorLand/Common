@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Enum`: provider-type identifier with fixed `#[repr(u8)]` discriminants
+//! - `DTOProviderType`: provider-type identifier with fixed `#[repr(u8)]` discriminants
 //!   from `Completion = 0` to `StructuralDiff = 54`.
 //! - `MUST NOT` renumber a variant: Cocoon and Mountain both read the
 //!   discriminants as a wire contract.
