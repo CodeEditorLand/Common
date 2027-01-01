@@ -8,6 +8,23 @@
 /// `ElectronMainOnly`, `GitHubServiceAbsent`, `NoLandBackend`,
 /// `PtyHostServerOnly`, `RemoteServerOnly`, `RemoteTunnelDisabled`,
 /// `SecondInstanceNodeIPC`, `SharedProcessOnly` or `TestFixture`.
+///
+/// `AgentHostAbsent` marks the stock agent-host channel family: the local
+/// `agentHost` protocol and client channels (`agentHost`, `agentHostProtocol`,
+/// `agentHostProxy`, `agentHostClientByokLm`, `agentHostClientCommands`,
+/// `agentHostClientForwarding`, `agentHostClientProxy`, `agentHostLogger`,
+/// `agentHostConnectionTracker`, `agentHostManagement`,
+/// `agentHostMcpOAuthMetadata`), the remote agent hosts (`sshRemoteAgentHost`,
+/// `wslRemoteAgentHost`, `devContainerAgentHost`, `tunnelAgentHost`) and their
+/// installers (`appleContainerInstaller`, `cloudSandboxPortRelay`). Upstream
+/// owns those services in the Electron shared process and electron-browser
+/// main process (`sharedProcessMain.ts`, `platform/agentHost/**`); Land ships
+/// no agent-host service and no Electron shared process, so every row is an
+/// explicit typed Disabled decision, projected by Maintain Codegen Sync into
+/// Mountain's `HandlerRegistry::STOCK_CHANNELS` and reported by the
+/// requested-channel gate through `ChannelServer::Registry::KnownUnserved`.
+/// Remote agent-host sessions stay Disabled with this reason, never a silent
+/// no-op.
 pub const Const:&[(&str, &str)] = &[
 	("agentHost", "AgentHostAbsent"),
 

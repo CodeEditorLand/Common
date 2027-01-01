@@ -10,20 +10,42 @@
 //!   `MainThreadChatSessions` raw-relay rows).
 //! - `MUST` keep the DTOs as serializable wire shapes shared by Mountain and
 //!   the sidecars.
+//! - The chat and language-model capability is stock-renderer-owned in every
+//!   variant whose workbench and extension host run: the generated
+//!   `MainThreadChatAgents2`/`MainThreadChatSessions`/`MainThreadLanguageModels`/
+//!   `MainThreadLanguageModelTools`/`MainThreadEmbeddings` rows are
+//!   `StockRenderer` (`MountainForward=false`), Cocoon raw-relays those
+//!   MainThread frames to the stock workbench, and the stock workbench's
+//!   `ExtHostChatAgents2`/`ExtHostChatProvider`/`ExtHostChatSessionsShape`/
+//!   `ExtHostLanguageModelsShape`/`ExtHostLanguageModelTools` provider
+//!   callbacks travel over the generated reverse routes and the renderer's
+//!   ext-host RPC port. Sky installs no chat or language-model bridge.
+//! - `MUST` keep provider availability in the canonical typed owner:
+//!   `Common::Generated::ProviderRegistration` (`Family::Chat`) plus the stock
+//!   workbench's own activation rule (`chatIsEnabled` becomes true only when a
+//!   registered default chat participant receives an implementation). Chat and
+//!   language models work with any installed extension that contributes a chat
+//!   participant or `lm` provider pointed at a configurable model endpoint.
 //!
 //! ## Limits
 //!
-//! - Land ships no chat model backend, agent host or `defaultChatAgent`: the
-//!   extension host's chat flows are owned by the stock renderer's
-//!   `MainThreadChatAgents2`/`MainThreadChatSessions` customers (Cocoon
-//!   raw-relays to the stock workbench), and the explicit disable/hide decision
-//!   is the upstream setting derived from `ChatAIDisabledSettingId` in the
-//!   generated ConfigurationModel and seeded by Mountain's settings-policy
-//!   owner plus Wind's product-owned `defaultChatAgent`
-//!   pass-through/structural placeholder. No environment provider implements a
-//!   chat contract in Land.
-//! - Does not run language models, own chat history or stream tokens: the host
-//!   and `LanguageModel` own model execution.
+//! - Land ships no chat model backend, no agent host and no `defaultChatAgent`;
+//!   the upstream Copilot extension stays withheld (`Rest::Exclude::BuiltIn`
+//!   `Decision::Proprietary`), so Land never advertises or installs Copilot.
+//!   The capability is not a `DisabledCapability`: the stock workbench keeps
+//!   the honest unavailable state when no extension supplies a provider (no
+//!   fabricated participant, model, credentials or empty session, and no forced
+//!   `chat.disableAIFeatures` override).
+//! - The 17 stock main-process agent-host channels (`agentHost*`, the SSH, WSL,
+//!   dev-container and tunnel remote agent hosts, `appleContainerInstaller` and
+//!   `cloudSandboxPortRelay`) are Electron shared-process services Land does
+//!   not ship; they stay explicit typed disabled rows
+//!   (`Common::Workbench::IPC::Channel::Route::StockChannel`, reason
+//!   `AgentHostAbsent`) and the requested-channel gate reports them through
+//!   Mountain's `KnownUnserved` projection. Remote agent-host sessions are a
+//!   typed Disabled cell, never a silent no-op.
+//! - Does not run language models, own chat history or stream tokens: the stock
+//!   workbench and the registered extension providers own model execution.
 
 /// Data transfer objects for the chat wire surface.
 #[path = "Chat/DTO.rs"]
