@@ -840,4 +840,30 @@ pub(crate) const Const:&[(&str, &str)] = &[
 	("Workspaces_Create_Untitled_Workspace", Store::Foundation::Vocabulary::IPC::Workspaces_Create_Untitled_Workspace),
 
 	("Workspaces_Delete_Untitled_Workspace", Store::Foundation::Vocabulary::IPC::Workspaces_Delete_Untitled_Workspace),
+
+	("GitHub_Acquire_Anonymous_Client", Store::Foundation::Vocabulary::IPC::GitHub_Acquire_Anonymous_Client),
+
+	("GitHub_Acquire_Client", Store::Foundation::Vocabulary::IPC::GitHub_Acquire_Client),
+
+	("GitHub_Release_Client", Store::Foundation::Vocabulary::IPC::GitHub_Release_Client),
+
+	("GitHub_Request", Store::Foundation::Vocabulary::IPC::GitHub_Request),
+
+	("GitHub_Cancel_Request", Store::Foundation::Vocabulary::IPC::GitHub_Cancel_Request),
+
+	("GitHub_Credentials_Resolve_Client", Store::Foundation::Vocabulary::IPC::GitHub_Credentials_Resolve_Client),
+
+	("GitHub_Credentials_Get_Token", Store::Foundation::Vocabulary::IPC::GitHub_Credentials_Get_Token),
+
+	("Local_Transcription_Get_Model_Status", Store::Foundation::Vocabulary::IPC::Local_Transcription_Get_Model_Status),
+
+	("Local_Transcription_Import_Model", Store::Foundation::Vocabulary::IPC::Local_Transcription_Import_Model),
+
+	("Local_Transcription_Start", Store::Foundation::Vocabulary::IPC::Local_Transcription_Start),
+
+	("Local_Transcription_Push_Audio", Store::Foundation::Vocabulary::IPC::Local_Transcription_Push_Audio),
+
+	("Local_Transcription_Stop", Store::Foundation::Vocabulary::IPC::Local_Transcription_Stop),
+
+	("Local_Transcription_Cancel", Store::Foundation::Vocabulary::IPC::Local_Transcription_Cancel),
 ];

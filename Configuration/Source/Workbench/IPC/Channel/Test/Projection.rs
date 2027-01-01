@@ -34,6 +34,7 @@ fn Route_Links_And_Facets_Match_Authored_Tables() {
 		+ super::super::Route::Tier.len()
 		+ super::super::Route::Swallow.len()
 		+ super::super::Route::StockChannel.len()
+		+ super::super::Route::DisabledWire::Const.len()
 		+ super::super::Route::Pinned.len();
 	let Links = super::super::Route::Links();
 	assert_eq!(Links.len(), Expected, "one typed Link row per authored route table row");

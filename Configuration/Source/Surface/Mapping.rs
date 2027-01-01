@@ -51,7 +51,7 @@ Carrier::Define_Closed_Module!(ReplyPolicy, AwaitRenderer, Reply, NoReply, Refus
 
 
 // Closed effect-policy family (Descriptor::EffectPolicy).
-Carrier::Define_Closed_Module!(EffectPolicy, None, EffectClaims, EffectLedger);
+Carrier::Define_Closed_Module!(EffectPolicy, None, EffectClaims, EffectLedger, Disabled);
 
 impl EffectPolicy::Enum {
 	/// Whether a descriptor effect-policy label names this family or an

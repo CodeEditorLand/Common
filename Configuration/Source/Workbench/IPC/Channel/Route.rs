@@ -15,6 +15,10 @@
 //!   names that have no Land wire owner, with their typed disable reason; the
 //!   wire-ownership gate refuses any upstream channel that is neither a wire
 //!   domain, an `Alias` key nor a row here.
+//! - `DisabledWire::Const` lists the Land IPC wires Mountain explicitly does
+//!   not serve, with their typed disable reason; the wire-ownership gate
+//!   refuses an ack-only Mountain dispatch arm and emits one `Disabled`
+//!   `WIRE_OWNERS` row per entry here (no hand no-op arm exists for a row).
 //! - `Pinned::Const` lists the prefixes pinned to Mountain regardless of the
 //!   configured capability tier; Wind's generated `ChannelRouteMountainOwned`
 //!   mirror and Maintain's KnowledgeDCE `RouteDispatch` read this owner.
@@ -48,6 +52,10 @@ pub mod Swallow;
 #[path = "Route/StockChannel.rs"]
 pub mod StockChannel;
 
+/// `(Wire, Reason)` typed disable rows for Land IPC wires with no host action.
+#[path = "Route/DisabledWire.rs"]
+pub mod DisabledWire;
+
 /// Channel prefixes pinned to Mountain regardless of the configured capability tier.
 #[path = "Route/Pinned.rs"]
 pub mod Pinned;
@@ -77,6 +85,9 @@ pub fn Links() -> Vec<crate::Notice::LinkRow> {
 	for (Channel, Reason) in StockChannel::Const {
 		Links.push(crate::Notice::Link::<crate::Notice::Describes>::New((*Channel).to_string(), (*Reason).to_string(), String::from("StockChannel")).Body);
 	}
+	for (Wire, Reason) in DisabledWire::Const {
+		Links.push(crate::Notice::Link::<crate::Notice::Describes>::New((*Wire).to_string(), (*Reason).to_string(), String::from("DisabledWire")).Body);
+	}
 	for Prefix in Pinned::Const {
 		Links.push(crate::Notice::Link::<crate::Notice::Guards>::New((*Prefix).to_string(), String::from("Mountain"), String::from("Pinned")).Body);
 	}
@@ -105,6 +116,7 @@ pub fn Facets() -> Vec<crate::Notice::Facet> {
 	for (Prefix, Capability) in Tier::Const { Push("Tier", Prefix.to_string(), format!("{Prefix} -> {Capability}")); }
 	for (Channel, Kind, Owner) in Swallow::Const { Push("Swallow", format!("{Channel}/{Owner}"), format!("{Channel} -> {Owner} ({Kind})")); }
 	for (Channel, Reason) in StockChannel::Const { Push("StockChannel", Channel.to_string(), format!("{Channel}: {Reason}")); }
+	for (Wire, Reason) in DisabledWire::Const { Push("DisabledWire", Wire.to_string(), format!("{Wire}: {Reason}")); }
 	for Prefix in Pinned::Const { Push("Pinned", Prefix.to_string(), format!("{Prefix} -> Mountain")); }
 	Out
 }

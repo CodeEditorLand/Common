@@ -332,6 +332,23 @@ DefineChannels! {
 
 	FileManagedSettingsGetRawManagedSettings      => "fileManagedSettings:getRawManagedSettings",
 
+	// --- GitHub (stock shared-process `github` channel; the `githubCredentials`
+	//            reverse channel is served by the same credential owner in
+	//            Mountain).
+	GitHubAcquireAnonymousClient                  => "github:acquireAnonymousClient",
+
+	GitHubAcquireClient                           => "github:acquireClient",
+
+	GitHubReleaseClient                           => "github:releaseClient",
+
+	GitHubRequest                                 => "github:request",
+
+	GitHubCancelRequest                           => "github:cancelRequest",
+
+	GitHubCredentialsResolveClient                => "githubCredentials:resolveClient",
+
+	GitHubCredentialsGetToken                     => "githubCredentials:getToken",
+
 	// --- Git (renderer `localGit` channel; stock VS Code names it
 	//          `ILocalGitService`, shared-process wire "localGit"). Land
 	//          routes each method to a Mountain subprocess handler that
@@ -1158,6 +1175,21 @@ DefineChannels! {
 	ExtensionHostStarterStart                     => "extensionHostStarter:start",
 
 	ExtensionHostStarterWaitForExit               => "extensionHostStarter:waitForExit",
+
+	// Local transcription service (stock utility-process channel; Mountain's
+	// typed backend answers the honest unavailable state while no on-device
+	// speech engine exists).
+	LocalTranscriptionGetModelStatus              => "localTranscription:getModelStatus",
+
+	LocalTranscriptionImportModel                 => "localTranscription:importModel",
+
+	LocalTranscriptionStart                       => "localTranscription:start",
+
+	LocalTranscriptionPushAudio                   => "localTranscription:pushAudio",
+
+	LocalTranscriptionStop                        => "localTranscription:stop",
+
+	LocalTranscriptionCancel                      => "localTranscription:cancel",
 
 	// Local PTY service (prefix-matched by Mountain's dispatcher).
 	LocalPTYAcceptDetachInstanceReply             => "localPty:acceptDetachInstanceReply",

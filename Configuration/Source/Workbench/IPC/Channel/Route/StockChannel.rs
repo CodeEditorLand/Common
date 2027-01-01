@@ -5,9 +5,11 @@
 /// decision: the channel is not silently dropped and the wire-ownership gate
 /// refuses any upstream channel absent from the Land wire domains, the alias
 /// table and this table. `Reason` is one of `AgentHostAbsent`,
-/// `ElectronMainOnly`, `GitHubServiceAbsent`, `NoLandBackend`,
-/// `PtyHostServerOnly`, `RemoteServerOnly`, `RemoteTunnelDisabled`,
-/// `SecondInstanceNodeIPC`, `SharedProcessOnly` or `TestFixture`.
+/// `ElectronMainOnly`, `NoLandBackend`, `PtyHostServerOnly`,
+/// `RemoteServerOnly`, `RemoteTunnelDisabled`, `SecondInstanceNodeIPC`,
+/// `SharedProcessOnly` or `TestFixture`. The stock `github`,
+/// `githubCredentials` and `localTranscription` channels are Land wire domains
+/// (`github:*`, `githubCredentials:*`, `localTranscription:*`), not disable rows.
 ///
 /// `AgentHostAbsent` marks the stock agent-host channel family: the local
 /// `agentHost` protocol and client channels (`agentHost`, `agentHostProtocol`,
@@ -63,12 +65,6 @@ pub const Const:&[(&str, &str)] = &[
 	("sandboxHelper", "ElectronMainOnly"),
 
 	("unattendedRestart", "ElectronMainOnly"),
-
-	("github", "GitHubServiceAbsent"),
-
-	("githubCredentials", "GitHubServiceAbsent"),
-
-	("localTranscription", "NoLandBackend"),
 
 	("onboardingTryout", "NoLandBackend"),
 
