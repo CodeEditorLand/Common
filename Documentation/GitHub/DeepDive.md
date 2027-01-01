@@ -392,7 +392,7 @@ pub struct Struct {
 Maintain's typed `DeriveDTO::DTO::Manifest` family table
 (`Element/Maintain/DeriveDTO/Source/DTO/Manifest/Family.rs`) is the DTO family
 inventory. Each family names its source module and its generated outputs for
-[`Sky`][Sky] 🌌 and [Mountain][Mountain] ⛰️.
+[`Sky`][Sky] 🌌 and [`Mountain`][Mountain] ⛰️.
 
 ```mermaid
 graph LR
@@ -645,7 +645,7 @@ re-listing paths or names.
 | `Profile::Layout`     | User-data directories and default files under the app-data root                               | [`Mountain`][Mountain] ⛰️ `Binary::Main::AppLifecycle`                           |
 | `RouteShell::Row`     | [`Sky`][Sky] 🌌 shell variants mapped onto [`Wind`][Wind] 🍃's route catalog                    | [`Rest`][Rest] ⛱️ `Fact::RouteShell` and the generated route-shell table         |
 | `LifecyclePhase::Row` | VS Code lifecycle phases reflected as rows                                                    | [`Rest`][Rest] ⛱️ `Fact::LifecyclePhase` and the generated lifecycle-phase table |
-| `TauriConfig::Row`    | [Mountain][Mountain] ⛰️'s Tauri configuration entries reflected as key rows                   | [`Rest`][Rest] ⛱️ `Fact::TauriConfig` and the generated Tauri-config table       |
+| `TauriConfig::Row`    | [`Mountain`][Mountain] ⛰️'s Tauri configuration entries reflected as key rows                   | [`Rest`][Rest] ⛱️ `Fact::TauriConfig` and the generated Tauri-config table       |
 
 ---
 

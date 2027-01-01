@@ -47,7 +47,7 @@ Refer to [Architecture.md][CommonArch] for the architecture overview and
   `DeriveDTO::DTO::Manifest` family table
   (`Element/Maintain/DeriveDTO/Source/DTO/Manifest/Family.rs`) is the family
   inventory and names each family's generated [`Sky`][Sky] 🌌 and
-  [Mountain][Mountain] ⛰️ outputs. `Error::Common::Enum` is the single error
+  [`Mountain`][Mountain] ⛰️ outputs. `Error::Common::Enum` is the single error
   type for every contract.
 - **Transport contracts.** `Configuration/Source/Communication/Transport/`
   declares `Strategy`, `Retry`, `CircuitBreaker`, `Manifest`, `Selector`,
