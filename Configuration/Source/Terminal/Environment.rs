@@ -158,7 +158,9 @@ where
 		Set(Host, &mut Map, Key, Value);
 	}
 
-	if let Some(Row) = super::Table::EnvironmentOfSymbol("VSCodeNonce") {
+	if let Some(Row) =
+		super::Table::Environment::EnvironmentOfSymbol::Fn("VSCodeNonce")
+	{
 		Set(Host, &mut Map, Row.Key, Nonce);
 	}
 
@@ -191,7 +193,7 @@ fn ApplyLayer(
 
 	Layer: Layer,
 ) {
-	for Each in super::Table::EnvironmentRows {
+	for Each in super::Table::Environment::Rows::Const {
 		if Each.Layer == Layer
 			&& Each.Kind == Kind::Set
 			&& super::Platform::MatchesFor(Host, Each.Platform)
@@ -233,7 +235,7 @@ pub fn Remove(
 
 /// Whether `Key` starts with a stripped internal prefix.
 pub fn IsInternalKey(Key: &str) -> bool {
-	super::Table::EnvironmentRows
+	super::Table::Environment::Rows::Const
 		.iter()
 		.any(|Each| Each.Kind == Kind::StripPrefix && Key.starts_with(Each.Key))
 }

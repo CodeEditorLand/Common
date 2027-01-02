@@ -16,8 +16,8 @@
 //!
 //! ## Limits
 //!
-//! - `Table::DefaultStepsFor` excludes `Fallback` rows; `Table::FallbackFor`
-//!   returns the platform's fallback row.
+//! - `Table::DefaultStep::DefaultStepsFor::Fn` excludes `Fallback` rows;
+//!   `Table::DefaultStep::FallbackFor::Fn` returns the platform's fallback row.
 
 /// One ordered platform-default resolution step.
 #[derive(Clone, Copy, Debug)]

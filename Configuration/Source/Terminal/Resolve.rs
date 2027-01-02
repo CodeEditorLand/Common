@@ -8,17 +8,17 @@
 //! - `ShellName(ShellPath) -> String`: file name with a trailing `.exe` (any
 //!   case) stripped and ASCII-lowercased; empty when there is no file name.
 //! - `ResolveNamedShell(Probe, Platform, Name) -> Option<String>`: resolves a
-//!   profile name through `Table::ShellRows`: `COMSPEC` first for Command
-//!   Prompt, Git for Windows locations first for Git Bash on Windows, Windows
-//!   candidate lists on Windows and default candidates elsewhere; an unknown
-//!   name falls back to `Probe::FindExecutable(Name)`.
+//!   profile name through `Table::Shell::Rows::Const`: `COMSPEC` first for
+//!   Command Prompt, Git for Windows locations first for Git Bash on Windows,
+//!   Windows candidate lists on Windows and default candidates elsewhere; an
+//!   unknown name falls back to `Probe::FindExecutable(Name)`.
 //! - `ProfileEntry(Profiles, Name) -> Option<Resolved>`: reads one named
 //!   `terminal.integrated.profiles.<platform>` entry (string path or `{ path,
 //!   args }` object).
 //! - `PlatformDefaultProfile(Probe, Platform) -> Option<Resolved>`: runs the
-//!   ordered `Table::DefaultStepRows` (`Environment`, `Path`, `Absolute`) and
-//!   returns the Windows fallback row at the end; returns `None` on Unix so
-//!   `ResolveDefaultProfile` owns the Unix fallback.
+//!   ordered `Table::DefaultStep::Rows::Const` (`Environment`, `Path`,
+//!   `Absolute`) and returns the Windows fallback row at the end; returns
+//!   `None` on Unix so `ResolveDefaultProfile` owns the Unix fallback.
 //! - `ResolveDefaultProfile(Probe, Platform, LegacyShell, LegacyShellArgs,
 //!   DefaultProfileName, Profiles) -> Resolved`: legacy shell first, then the
 //!   configured profile entry or named shell, then the platform defaults, then
@@ -97,7 +97,9 @@ pub fn ResolveNamedShell(
 
 	Name: &str,
 ) -> Option<String> {
-	if let Some(Row) = super::Table::ShellOfAlias(&Name.trim().to_lowercase()) {
+	if let Some(Row) =
+		super::Table::Shell::ShellOfAlias::Fn(&Name.trim().to_lowercase())
+	{
 		if let Some(EnvKey) = Row.EnvironmentFirst {
 			if let Some(Value) = Probe.Environment(EnvKey) {
 				if !Value.is_empty() {
@@ -180,7 +182,7 @@ pub fn PlatformDefaultProfile(
 
 	Platform: super::Platform::TerminalPlatformEnumType,
 ) -> Option<Resolved> {
-	for Each in super::Table::DefaultStepsFor(Platform) {
+	for Each in super::Table::DefaultStep::DefaultStepsFor::Fn(Platform) {
 		match Each.Kind {
 			super::DefaultStep::Kind::Environment => {
 				if let Some(Value) = Probe.Environment(Each.Value) {
@@ -229,7 +231,9 @@ pub fn PlatformDefaultProfile(
 	}
 
 	if Platform == super::Platform::TerminalPlatformEnumType::Windows {
-		if let Some(Fallback) = super::Table::FallbackFor(Platform) {
+		if let Some(Fallback) =
+			super::Table::DefaultStep::FallbackFor::Fn(Platform)
+		{
 			return Some(Resolved {
 				Args: Vec::new(),
 
@@ -282,7 +286,9 @@ pub fn ResolveDefaultProfile(
 		return Profile;
 	}
 
-	if let Some(Fallback) = super::Table::FallbackFor(Platform) {
+	if let Some(Fallback) =
+		super::Table::DefaultStep::FallbackFor::Fn(Platform)
+	{
 		return Resolved {
 			Args: Vec::new(),
 

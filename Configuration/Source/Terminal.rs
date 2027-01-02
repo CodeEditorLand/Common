@@ -7,8 +7,10 @@
 //!   upstream VS Code sources
 //!   (`Dependency/Microsoft/Dependency/Editor/src/vs/...`) and from Land's own
 //!   terminal behavior. Every row cites its upstream file and line range.
-//! - `Table::ShellRows`, `ProfileRows`, `DefaultStepRows`, `EnvironmentRows`,
-//!   `OSCRows`, `PTYRows` and `PersistenceRows` are the only declarations of
+//! - `Table::Shell::Rows::Const`, `Table::Profile::Rows::Const`,
+//!   `Table::DefaultStep::Rows::Const`, `Table::Environment::Rows::Const`,
+//!   `Table::OSC::Rows::Const`, `Table::PTY::Rows::Const` and
+//!   `Table::Persistence::Rows::Const` are the only declarations of
 //!   shell families, profile names, platform-default resolution order, terminal
 //!   environment keys, OSC 633/133/1337/7/9 handlers, PTY backends and terminal
 //!   persistence keys. `Validate::Table` refuses duplicates, unknown

@@ -37,7 +37,7 @@ pub fn Table() -> Result<(), Error> {
 
 	let mut ShellKeys: BBTreeSet<&'static str> = BBTreeSet::new();
 
-	for Each in super::Table::ShellRows {
+	for Each in super::Table::Shell::Rows::Const {
 		if Each.ID.is_empty() {
 			return Err(Error::Empty("Shell.ID", Each.Symbol.to_string()));
 		}
@@ -122,7 +122,7 @@ pub fn Table() -> Result<(), Error> {
 
 	let mut ProfileSymbols: BBTreeSet<&'static str> = BBTreeSet::new();
 
-	for Each in super::Table::ProfileRows {
+	for Each in super::Table::Profile::Rows::Const {
 		if Each.Name.is_empty() {
 			return Err(Error::Empty("Profile.Name", Each.Symbol.to_string()));
 		}
@@ -141,7 +141,7 @@ pub fn Table() -> Result<(), Error> {
 			));
 		}
 
-		if super::Table::ShellOfID(Each.Shell).is_none() {
+		if super::Table::Shell::ShellOfID::Fn(Each.Shell).is_none() {
 			return Err(Error::Unknown(
 				"Profile.Shell",
 				Each.Shell.to_string(),
@@ -166,7 +166,7 @@ pub fn Table() -> Result<(), Error> {
 
 	let mut UnixShellSteps: usize = 0;
 
-	for Each in super::Table::DefaultStepRows {
+	for Each in super::Table::DefaultStep::Rows::Const {
 		if !DefaultKeys.insert((Each.Platform, Each.Order)) {
 			return Err(Error::Duplicate(
 				"DefaultStep.Order",
@@ -182,7 +182,7 @@ pub fn Table() -> Result<(), Error> {
 		}
 
 		if !Each.Profile.is_empty()
-			&& super::Table::ProfileOfName(Each.Profile).is_none()
+			&& super::Table::Profile::ProfileOfName::Fn(Each.Profile).is_none()
 		{
 			return Err(Error::Unknown(
 				"DefaultStep.Profile",
@@ -208,7 +208,8 @@ pub fn Table() -> Result<(), Error> {
 			},
 
 			super::DefaultStep::Kind::Path => {
-				let Some(Profile) = super::Table::ProfileOfName(Each.Profile)
+				let Some(Profile) =
+					super::Table::Profile::ProfileOfName::Fn(Each.Profile)
 				else {
 					return Err(Error::Unknown(
 						"DefaultStep.Path",
@@ -269,7 +270,7 @@ pub fn Table() -> Result<(), Error> {
 
 	let mut EnvironmentSymbols: BBTreeSet<&'static str> = BBTreeSet::new();
 
-	for Each in super::Table::EnvironmentRows {
+	for Each in super::Table::Environment::Rows::Const {
 		if Each.Key.is_empty() {
 			return Err(Error::Empty(
 				"Environment.Key",
@@ -312,7 +313,7 @@ pub fn Table() -> Result<(), Error> {
 
 	let mut OSCKeys: BBTreeSet<(u16, &'static str)> = BBTreeSet::new();
 
-	for Each in super::Table::OSCRows {
+	for Each in super::Table::OSC::Rows::Const {
 		if !OSCSymbols.insert(Each.Symbol) {
 			return Err(Error::Duplicate(
 				"OSC.Symbol",
@@ -361,7 +362,7 @@ pub fn Table() -> Result<(), Error> {
 
 	let mut PTYSymbols: BBTreeSet<&'static str> = BBTreeSet::new();
 
-	for Each in super::Table::PTYRows {
+	for Each in super::Table::PTY::Rows::Const {
 		if Each.ID.is_empty() {
 			return Err(Error::Empty("PTY.ID", Each.Symbol.to_string()));
 		}
@@ -388,7 +389,7 @@ pub fn Table() -> Result<(), Error> {
 
 	let mut PersistenceKeys: BBTreeSet<&'static str> = BBTreeSet::new();
 
-	for Each in super::Table::PersistenceRows {
+	for Each in super::Table::Persistence::Rows::Const {
 		if Each.ID.is_empty() {
 			return Err(Error::Empty(
 				"Persistence.ID",

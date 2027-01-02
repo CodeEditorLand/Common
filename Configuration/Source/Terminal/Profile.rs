@@ -31,7 +31,7 @@ pub struct Row {
 	/// How upstream derives the executable paths.
 	pub Source: Source,
 
-	/// Shell family id from `Common::Terminal::Table::ShellRows`.
+	/// Shell family id from `Common::Terminal::Table::Shell::Rows::Const`.
 	pub Shell: &'static str,
 
 	/// Executable names probed on PATH for platform-default resolution.

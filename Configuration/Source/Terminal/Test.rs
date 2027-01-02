@@ -17,26 +17,26 @@
 fn Table_Is_Valid_And_Unique() {
 	super::Validate::Table().unwrap();
 
-	assert!(!super::Table::ShellRows.is_empty());
+	assert!(!super::Table::Shell::Rows::Const.is_empty());
 
-	assert!(!super::Table::ProfileRows.is_empty());
+	assert!(!super::Table::Profile::Rows::Const.is_empty());
 
-	assert!(!super::Table::DefaultStepRows.is_empty());
+	assert!(!super::Table::DefaultStep::Rows::Const.is_empty());
 
-	assert!(!super::Table::EnvironmentRows.is_empty());
+	assert!(!super::Table::Environment::Rows::Const.is_empty());
 
-	assert!(!super::Table::OSCRows.is_empty());
+	assert!(!super::Table::OSC::Rows::Const.is_empty());
 
-	assert!(!super::Table::PTYRows.is_empty());
+	assert!(!super::Table::PTY::Rows::Const.is_empty());
 
-	assert!(!super::Table::PersistenceRows.is_empty());
+	assert!(!super::Table::Persistence::Rows::Const.is_empty());
 }
 
 #[test]
 fn ShellType_Values_Match_ExtHostTypes() {
 	let mut Values: BBTreeMap<&str, u8> = BBTreeMap::new();
 
-	for Each in super::Table::ShellRows {
+	for Each in super::Table::Shell::Rows::Const {
 		if let Some(Value) = Each.VanillaValue {
 			for Key in Each.VanillaKeys {
 				if let Some(Existing) = Values.insert(*Key, Value) {
@@ -71,7 +71,7 @@ fn ShellType_Values_Match_ExtHostTypes() {
 		assert_eq!(Values.get(Key), Some(&Expected), "{Key}");
 	}
 
-	for Each in super::Table::ShellRows {
+	for Each in super::Table::Shell::Rows::Const {
 		if let Some(Value) = Each.VanillaValue {
 			for Key in Each.VanillaKeys {
 				assert_eq!(Values.get(Key), Some(&Value), "{Key}");
@@ -531,9 +531,9 @@ fn Environment_Set_And_Remove_Fold_Case_On_Windows() {
 
 #[test]
 fn OSC_Rows_Keep_Upstream_EnvironmentJSON_Compatibility() {
-	let Upstream = super::Table::OSCOf(633, "EnvJson").unwrap();
+	let Upstream = super::Table::OSC::OSCOf::Fn(633, "EnvJson").unwrap();
 
-	let Land = super::Table::OSCOf(633, "EnvJSON").unwrap();
+	let Land = super::Table::OSC::OSCOf::Fn(633, "EnvJSON").unwrap();
 
 	assert_eq!(Upstream.Symbol, "VSCode_EnvironmentJSON");
 
@@ -547,28 +547,39 @@ fn OSC_Rows_Keep_Upstream_EnvironmentJSON_Compatibility() {
 
 	assert!(Upstream.Nonce == super::OSC::Nonce::Required);
 
-	assert!(super::Table::OSCOf(633, "A").unwrap().Handled);
+	assert!(super::Table::OSC::OSCOf::Fn(633, "A").unwrap().Handled);
 
-	assert!(!super::Table::OSCOf(133, "A").unwrap().Handled);
+	assert!(!super::Table::OSC::OSCOf::Fn(133, "A").unwrap().Handled);
 
-	assert!(super::Table::OSCOf(633, "P").unwrap().LandFormat.contains("cwd="));
+	assert!(
+		super::Table::OSC::OSCOf::Fn(633, "P")
+			.unwrap()
+			.LandFormat
+			.contains("cwd=")
+	);
 }
 
 #[test]
 fn Persistence_Rows_Own_Keys_And_Delegate_Storage_Key() {
 	assert_eq!(
-		super::Table::PersistenceOfID("DefaultProfile").unwrap().Key,
+		super::Table::Persistence::PersistenceOfID::Fn("DefaultProfile")
+			.unwrap()
+			.Key,
 		"terminal.integrated.defaultProfile"
 	);
 
 	assert_eq!(
-		super::Table::PersistenceOfKey("terminal.integrated.profiles")
-			.unwrap()
-			.ID,
+		super::Table::Persistence::PersistenceOfKey::Fn(
+			"terminal.integrated.profiles",
+		)
+		.unwrap()
+		.ID,
 		"Profiles"
 	);
 
-	let Storage = super::Table::PersistenceOfID("TerminalLayoutInfo").unwrap();
+	let Storage =
+		super::Table::Persistence::PersistenceOfID::Fn("TerminalLayoutInfo")
+			.unwrap();
 
 	assert!(Storage.Key.is_empty());
 
