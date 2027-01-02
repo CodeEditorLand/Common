@@ -5,7 +5,7 @@
 /**
  * # Common/TypeScript/Generated/PathLayout.ts: generated path-layout constants, categories and validation helper.
  *
- * @module Common/TypeScript/Generated/PathLayout
+ * @module Generated/PathLayout
  *
  * ## Contract
  *

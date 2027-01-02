@@ -3,7 +3,7 @@
 /**
  * # Common/TypeScript/Function/DiagnosticRegistry.ts: typed registry of stable diagnostic events, message definitions and the shared message catalog.
  *
- * @module Common/TypeScript/Function/DiagnosticRegistry
+ * @module Function/DiagnosticRegistry
  *
  * ## Contract
  *

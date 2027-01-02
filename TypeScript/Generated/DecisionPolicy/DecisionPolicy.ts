@@ -4,7 +4,7 @@
 /**
  * # Common/TypeScript/Generated/DecisionPolicy/DecisionPolicy.ts: generated operation-class timeout and retry decision policy.
  *
- * @module Common/TypeScript/Generated/DecisionPolicy/DecisionPolicy
+ * @module Generated/DecisionPolicy/DecisionPolicy
  *
  * ## Contract
  *

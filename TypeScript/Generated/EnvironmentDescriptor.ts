@@ -6,7 +6,7 @@
 /**
  * # Common/TypeScript/Generated/EnvironmentDescriptor.ts: typed host environment descriptor and default-profile resource projection.
  *
- * @module Common/TypeScript/Generated/EnvironmentDescriptor
+ * @module Generated/EnvironmentDescriptor
  *
  * ## Contract
  *

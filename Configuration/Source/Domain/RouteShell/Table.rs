@@ -33,7 +33,7 @@ pub struct Shell {
 	/// Route URL the shell page is served at.
 	pub Page: &'static str,
 
-	/// Representative Wind route id (`R1`..`R43`).
+	/// Representative Wind route id (`R1`..`R50`).
 	pub RouteID: &'static str,
 
 	/// Every Wind route id the shell serves, in declaration order.
@@ -81,7 +81,7 @@ pub const Const: [Shell; 10] = [
 
 		RouteID: "R1",
 
-		Routes: &["R1", "R15", "R23", "R40"],
+		Routes: &["R1", "R15", "R18", "R23", "R40"],
 
 		Boot: false,
 
@@ -139,7 +139,7 @@ pub const Const: [Shell; 10] = [
 
 		RouteID: "R40",
 
-		Routes: &["R23", "R40"],
+		Routes: &["R18", "R23", "R40"],
 
 		Boot: true,
 
@@ -286,9 +286,10 @@ pub const Const: [Shell; 10] = [
 
 		Routes: &[
 			"R2", "R3", "R4", "R5", "R6", "R9", "R10", "R11", "R12", "R14",
-			"R16", "R17", "R18", "R20", "R21", "R22", "R24", "R25", "R26",
+			"R16", "R17", "R19", "R20", "R21", "R22", "R24", "R25", "R26",
 			"R27", "R28", "R29", "R30", "R31", "R32", "R35", "R36", "R37",
-			"R38", "R39", "R41", "R42", "R43",
+			"R38", "R39", "R41", "R42", "R43", "R44", "R45", "R46", "R47",
+			"R48", "R49", "R50",
 		],
 
 		Boot: false,

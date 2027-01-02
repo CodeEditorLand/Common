@@ -76,7 +76,7 @@ impl Axes {
 /// status, title and notes.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Descriptor {
-	/// Route identity (`R1`-`R43` or one `R24` variant).
+	/// Route identity (`R1`-`R50` or one `R24` variant).
 	pub ID: &'static str,
 
 	/// Shell dimension (`Tauri`, `Browser`, `Node`, `Electron`).

@@ -4,7 +4,7 @@
 /**
  * # Common/TypeScript/Generated/StateAuthority/StateAuthority.ts: generated state-authority ownership matrix.
  *
- * @module Common/TypeScript/Generated/StateAuthority/StateAuthority
+ * @module Generated/StateAuthority/StateAuthority
  *
  * ## Contract
  *

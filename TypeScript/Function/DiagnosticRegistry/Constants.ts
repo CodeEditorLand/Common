@@ -3,7 +3,7 @@
 /**
  * # Common/TypeScript/Function/DiagnosticRegistry/Constants.ts: generated compact diagnostic severity, event-code and default-template constants.
  *
- * @module Common/TypeScript/Function/DiagnosticRegistry/Constants
+ * @module Function/DiagnosticRegistry/Constants
  *
  * ## Contract
  *

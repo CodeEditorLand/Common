@@ -3,7 +3,7 @@
 /**
  * # Common/TypeScript/Generated/FeatureCore/ServicePlan.ts: generated service host, ownership and tier plan rows.
  *
- * @module Common/TypeScript/Generated/FeatureCore/ServicePlan
+ * @module Generated/FeatureCore/ServicePlan
  *
  * ## Contract
  *

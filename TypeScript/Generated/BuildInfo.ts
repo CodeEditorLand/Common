@@ -2,7 +2,7 @@
 /**
  * # Common/TypeScript/Generated/BuildInfo.ts: generated build version, telemetry-attribute and update-feed metadata.
  *
- * @module Common/TypeScript/Generated/BuildInfo
+ * @module Generated/BuildInfo
  *
  * ## Contract
  *
