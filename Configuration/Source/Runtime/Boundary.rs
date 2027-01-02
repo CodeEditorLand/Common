@@ -41,7 +41,7 @@
 //!   classification ledgers (`Configuration/Classification.json`,
 //!   `Configuration/RouteState.json`), cross-plane `pub use` facades (filtered
 //!   by `Rule::FacadeAllowed`), the silent-null scan
-//!   (`Store::Foundation::Discard::Scan_Source::Fn`), and requires `README.md`
+//!   (`Store::Foundation::State::Discard::Scanning::Scan_Source::Fn`), and requires `README.md`
 //!   to declare the Product plane.
 //! - `Report::With::Fn(Root, Silent_Scan) -> Result<Summary::ReportSummaryRow,
 //!   String>`: the same report with the silent-null scan optional (an Element
