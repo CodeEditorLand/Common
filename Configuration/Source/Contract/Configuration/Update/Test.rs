@@ -25,8 +25,8 @@ impl Provider::ConfigurationProvider for RecordingProvider {
 
 		_Overrides: Overrides::DTOOverrides,
 	) -> Result<Value, Common::ErrorCommon> {
-		Store::Foundation::Discard::Ack_With::Fn::<Common::ErrorCommon>(
-			Store::Foundation::Discard::Reason::DiscardReasonRow::New(
+		Store::Foundation::State::Discard::Acks::Ack_With::Fn::<Common::ErrorCommon>(
+			Store::Foundation::State::Discard::Acks::Reason::DiscardReasonRow::New(
 				"Test:RecordingProvider:GetConfigurationValue",
 			),
 		)
