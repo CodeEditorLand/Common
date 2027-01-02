@@ -367,6 +367,7 @@ pub const Const: &[Struct] = &[
 	},
 ];
 
-use super::Struct;
-
-use super::super::super::Vocabulary::{FieldRole, TransportCarrier};
+use super::{
+	super::super::Vocabulary::{FieldRole, TransportCarrier},
+	Struct,
+};

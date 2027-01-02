@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Privacy`, `Severity`, `PropertyType`, `EventKind` and `Refusal` are closed
-//!   enums declared through `Carrier::Define_Closed_Enum!`; each enum leaf
-//!   declares an `AsStr` method leaf with its canonical lowercase word.
+//! - `Privacy`, `Severity`, `PropertyType`, `EventKind` and `Refusal` are
+//!   closed enums declared through `Carrier::Define_Closed_Enum!`; each enum
+//!   leaf declares an `AsStr` method leaf with its canonical lowercase word.
 //! - `Tier::Const` is the closed list of tiers accepted in `{tier}` templates.
 //!
 //! ## Limits

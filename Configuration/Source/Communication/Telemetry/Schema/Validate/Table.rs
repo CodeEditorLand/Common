@@ -105,7 +105,9 @@ pub fn Fn() -> Result<(), &'static str> {
 	Ok(())
 }
 
-use super::super::Mark::Table::Const as MARKS;
-use super::super::Name::MarkVariant;
-use super::super::Row::Event::Table::Const as EVENTS;
-use super::super::Vocabulary::EventKind::Enum as EventKind;
+use super::super::{
+	Mark::Table::Const as MARKS,
+	Name::MarkVariant,
+	Row::Event::Table::Const as EVENTS,
+	Vocabulary::EventKind::Enum as EventKind,
+};

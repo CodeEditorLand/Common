@@ -125,7 +125,9 @@ describe("generated terminal registry", () => {
 	});
 
 	it("owns environment, PTY and persistence rows", () => {
-		expect(FindTerminalEnvironmentRow("TermProgram")?.Body.Value).toBe("vscode");
+		expect(FindTerminalEnvironmentRow("TermProgram")?.Body.Value).toBe(
+			"vscode",
+		);
 
 		expect(FindTerminalEnvironmentRow("VSCodeNonce")?.Body.Key).toBe(
 			"VSCODE_NONCE",
@@ -135,7 +137,9 @@ describe("generated terminal registry", () => {
 			"Implemented",
 		);
 
-		expect(FindTerminalPTYBackend("node-pty")?.Body.Status).toBe("UpstreamOnly");
+		expect(FindTerminalPTYBackend("node-pty")?.Body.Status).toBe(
+			"UpstreamOnly",
+		);
 
 		expect(FindTerminalPTYBackend("winpty")?.Body.Status).toBe("Removed");
 

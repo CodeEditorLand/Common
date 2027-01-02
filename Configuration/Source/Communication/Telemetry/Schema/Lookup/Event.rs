@@ -49,7 +49,10 @@ pub fn Fn(ID: &str) -> Option<&'static Event> {
 	None
 }
 
-use super::IsCommand;
-use super::super::Row::Event::Struct as Event;
-use super::super::Row::Event::Table::Const as EVENTS;
-use super::super::Vocabulary::Tier::Const as TIERS;
+use super::{
+	super::{
+		Row::Event::{Struct as Event, Table::Const as EVENTS},
+		Vocabulary::Tier::Const as TIERS,
+	},
+	IsCommand,
+};

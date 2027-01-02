@@ -35,4 +35,13 @@ pub struct Struct {
 #[path = "TransportCarrierPolicy/Table.rs"]
 pub mod Table;
 
-use super::super::Vocabulary::{Backpressure, Cancellation, Coalescing, Correlation, EnvelopeKind, ErrorShape, Framing, TransportCarrier};
+use super::super::Vocabulary::{
+	Backpressure,
+	Cancellation,
+	Coalescing,
+	Correlation,
+	EnvelopeKind,
+	ErrorShape,
+	Framing,
+	TransportCarrier,
+};

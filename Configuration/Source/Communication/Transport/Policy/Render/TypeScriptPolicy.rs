@@ -3,7 +3,8 @@
 //! ## Contract
 //!
 //! - `Fn() -> String`: renders `TransportPolicy/Policy.ts` with the enums,
-//!   carrier rows, envelope fields, coalescing rows and binary-search resolvers.
+//!   carrier rows, envelope fields, coalescing rows and binary-search
+//!   resolvers.
 //!
 //! ## Limits
 //!
@@ -72,7 +73,10 @@ pub fn Fn() -> String {
 		&mut Out,
 		"Correlation",
 		&[
-			("RequestIdentifier", Correlation::Enum::RequestIdentifier.As_Str()),
+			(
+				"RequestIdentifier",
+				Correlation::Enum::RequestIdentifier.As_Str(),
+			),
 			("CorrelationID", Correlation::Enum::CorrelationID.As_Str()),
 			("NumericID", Correlation::Enum::NumericID.As_Str()),
 			("MessageID", Correlation::Enum::MessageID.As_Str()),
@@ -85,7 +89,10 @@ pub fn Fn() -> String {
 		"Cancellation",
 		&[
 			("gRPCCancel", Cancellation::Enum::gRPCCancel.As_Str()),
-			("TauriCancelEnvelope", Cancellation::Enum::TauriCancelEnvelope.As_Str()),
+			(
+				"TauriCancelEnvelope",
+				Cancellation::Enum::TauriCancelEnvelope.As_Str(),
+			),
 			("None", Cancellation::Enum::None.As_Str()),
 		],
 	);
@@ -200,7 +207,8 @@ pub fn Fn() -> String {
 
 	Out.push_str("];\n\nexport const ENVELOPE_FIELDS: readonly EnvelopeField[] = EnvelopeFieldColumns.map(([TransportCarrierValue, RoleValue, FieldValue, TypeValue, OptionalValue]) => ({ TransportCarrier: TransportCarrierValue, Role: RoleValue, Field: FieldValue, Type: TypeValue, Optional: OptionalValue === 1 }));\n\n");
 
-	let mut Envelope_Order: Vec<usize> = (0..EnvelopeField::Table::Const.len()).collect();
+	let mut Envelope_Order: Vec<usize> =
+		(0..EnvelopeField::Table::Const.len()).collect();
 
 	Envelope_Order.sort_by(|Left, Right| {
 		(
@@ -270,10 +278,21 @@ pub fn Fn() -> String {
 
 use std::fmt::Write as _;
 
-use super::Writer::TypeScriptEnum;
-use super::super::Identity::{Schema, Version};
-use super::super::Row::{CoalescingPolicy, EnvelopeField, TransportCarrierPolicy};
-use super::super::Vocabulary::{
-	Backpressure, Cancellation, Coalescing, Correlation, EnvelopeKind, ErrorShape,
-	FieldRole, Framing, TransportCarrier,
+use super::{
+	super::{
+		Identity::{Schema, Version},
+		Row::{CoalescingPolicy, EnvelopeField, TransportCarrierPolicy},
+		Vocabulary::{
+			Backpressure,
+			Cancellation,
+			Coalescing,
+			Correlation,
+			EnvelopeKind,
+			ErrorShape,
+			FieldRole,
+			Framing,
+			TransportCarrier,
+		},
+	},
+	Writer::TypeScriptEnum,
 };

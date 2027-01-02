@@ -25,7 +25,8 @@ pub mod Rust;
 #[path = "Render/TypeScript.rs"]
 pub mod TypeScript;
 
-/// render the compact generated TypeScript event and property constants projection
+/// render the compact generated TypeScript event and property constants
+/// projection
 #[path = "Render/TypeScriptConstants.rs"]
 pub mod TypeScriptConstants;
 

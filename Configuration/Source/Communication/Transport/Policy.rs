@@ -26,24 +26,25 @@
 //!   inconsistent capacity, an empty field or channel, and a non-positive
 //!   limit; `Validate::Wire::Fn` refuses an empty or repeated projected channel
 //!   wire.
-//! - `Render::Rust::Fn`, `Render::TypeScriptPolicy::Fn`, `Render::TypeScript::Fn`
-//!   and `Render::TypeScriptConstants::Fn`: pure functions of this table plus
-//!   the channel wires; Common's build script writes the checked-in
-//!   projections and reruns when the `Policy` barrel, its leaves or the channel
-//!   registry changes. The TypeScript projection is split into a compact
-//!   carrier/envelope-field/coalescing `TransportPolicy/Policy.ts` module, the
-//!   main `TransportPolicy.ts` channel projection that re-exports it, and the
-//!   compact scalar-constant `TransportPolicy/Constants.ts` module re-exported
-//!   by the main projection. The Rust projection packs `CHANNEL_POLICIES`
-//!   through a shared channel-wire array, one const `Build_Channels` builder and
-//!   a sorted `u16` index for `ResolveChannel`; the TypeScript projection emits
-//!   the same wire array and sorted index and maps the policy rows from it. The
-//!   Rust carrier, envelope-field and coalescing tables use packed `u16`/`u32`
-//!   columns, one shared `STRINGS` pool over the envelope field/type and
-//!   coalescing channel names, `Text` and const `Build_TransportCarriers` /
+//! - `Render::Rust::Fn`, `Render::TypeScriptPolicy::Fn`,
+//!   `Render::TypeScript::Fn` and `Render::TypeScriptConstants::Fn`: pure
+//!   functions of this table plus the channel wires; Common's build script
+//!   writes the checked-in projections and reruns when the `Policy` barrel, its
+//!   leaves or the channel registry changes. The TypeScript projection is split
+//!   into a compact carrier/envelope-field/coalescing
+//!   `TransportPolicy/Policy.ts` module, the main `TransportPolicy.ts` channel
+//!   projection that re-exports it, and the compact scalar-constant
+//!   `TransportPolicy/Constants.ts` module re-exported by the main projection.
+//!   The Rust projection packs `CHANNEL_POLICIES` through a shared channel-wire
+//!   array, one const `Build_Channels` builder and a sorted `u16` index for
+//!   `ResolveChannel`; the TypeScript projection emits the same wire array and
+//!   sorted index and maps the policy rows from it. The Rust carrier,
+//!   envelope-field and coalescing tables use packed `u16`/`u32` columns, one
+//!   shared `STRINGS` pool over the envelope field/type and coalescing channel
+//!   names, `Text` and const `Build_TransportCarriers` /
 //!   `Build_Envelope_Fields` / `Build_Coalescing` builders; the TypeScript
-//!   carrier, envelope-field and coalescing tables emit positional column tuples
-//!   and map them to the exported row arrays; `ResolveField` and
+//!   carrier, envelope-field and coalescing tables emit positional column
+//!   tuples and map them to the exported row arrays; `ResolveField` and
 //!   `ResolveCoalescing` binary-search their sorted index arrays.
 //!
 //! ## Limits

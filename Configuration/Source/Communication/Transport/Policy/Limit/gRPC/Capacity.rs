@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - One leaf per authored capacity bound consumed by the gRPC carrier adapters.
+//! - One leaf per authored capacity bound consumed by the gRPC carrier
+//!   adapters.
 //!
 //! ## Limits
 //!

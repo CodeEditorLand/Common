@@ -1,13 +1,7 @@
 //! # Transport::Policy::Render::Writer::TypeScriptEnum: append one generated TypeScript enum object and type alias
 
 /// Append one generated TypeScript enum object and type alias.
-pub fn Fn(
-	Out: &mut String,
-
-	Name: &str,
-
-	Variants: &[(&str, &str)],
-) {
+pub fn Fn(Out: &mut String, Name: &str, Variants: &[(&str, &str)]) {
 	Out.push_str("export const ");
 
 	Out.push_str(Name);

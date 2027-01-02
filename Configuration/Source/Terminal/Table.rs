@@ -7,16 +7,15 @@
 //!   `TerminalShellType` values, Land aliases/candidates, integration recipes
 //!   and upstream citations.
 //! - `Profile::Rows::Const`: the 12 named profile presets from upstream
-//!   auto-detection (`PowerShell`, `Windows PowerShell`, `Command Prompt`,
-//!   `Git Bash`, `Cygwin`, `bash (MSYS2)`, `Cmder`, `WSL`, `bash`, `zsh`,
-//!   `fish`, `sh`).
+//!   auto-detection (`PowerShell`, `Windows PowerShell`, `Command Prompt`, `Git
+//!   Bash`, `Cygwin`, `bash (MSYS2)`, `Cmder`, `WSL`, `bash`, `zsh`, `fish`,
+//!   `sh`).
 //! - `DefaultStep::Rows::Const`: the ordered platform-default steps for Windows
 //!   and Unix plus their fallback rows.
 //! - `Environment::Rows::Const`: terminal environment keys/prefixes and merge
 //!   layers.
 //! - `OSC::Rows::Const`: the 23 upstream OSC shell-integration sequences
-//!   (`133`, `633`, `1337`, `7`, `9`) with Land's `EnvJSON` compatibility
-//!   code.
+//!   (`133`, `633`, `1337`, `7`, `9`) with Land's `EnvJSON` compatibility code.
 //! - `PTY::Rows::Const`: the `portable-pty`, `node-pty`, `conpty` and removed
 //!   `winpty` backends.
 //! - `Persistence::Rows::Const`: the terminal persistence/settings keys; the

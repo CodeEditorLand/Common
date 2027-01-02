@@ -6,9 +6,8 @@
 //!   browser mark id.
 //! - `KeyVariant::Fn(Key) -> String`: canonical generated constant name for one
 //!   property key.
-//! - `SessionStart::Fn(Tier)`, `Error::Fn(Tier)` and
-//!   `IPCSpan::Fn(Command, Error)`: OTel span names for session-start, error
-//!   and Mountain IPC rows.
+//! - `SessionStart::Fn(Tier)`, `Error::Fn(Tier)` and `IPCSpan::Fn(Command,
+//!   Error)`: OTel span names for session-start, error and Mountain IPC rows.
 //! - `Word`: private canonical word spelling helper for mark variant segments.
 //!
 //! ## Limits

@@ -11,8 +11,8 @@ fn Fn() {
 			MaximumAttempts: 0,
 			..RetryConfigurationRow::default()
 		}
-			.Validate()
-			.is_err()
+		.Validate()
+		.is_err()
 	);
 
 	assert!(

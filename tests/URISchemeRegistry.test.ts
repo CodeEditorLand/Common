@@ -72,7 +72,9 @@ describe("generated URI-scheme registry", () => {
 	it("resolves every generated exact, prefix and fallback row", () => {
 		for (const Row of URISchemes) {
 			if (Row.Body.Match === "Exact") {
-				expect(FindURISchemeRow(Row.Body.Scheme.toUpperCase())).toEqual(Row);
+				expect(FindURISchemeRow(Row.Body.Scheme.toUpperCase())).toEqual(
+					Row,
+				);
 			} else if (Row.Body.Match === "Prefix") {
 				expect(
 					FindURISchemeRow(Row.Body.Scheme.replace("*", "probe")),

@@ -286,8 +286,7 @@ pub fn ResolveDefaultProfile(
 		return Profile;
 	}
 
-	if let Some(Fallback) =
-		super::Table::DefaultStep::FallbackFor::Fn(Platform)
+	if let Some(Fallback) = super::Table::DefaultStep::FallbackFor::Fn(Platform)
 	{
 		return Resolved {
 			Args: Vec::new(),

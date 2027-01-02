@@ -5,8 +5,8 @@
 //! - `Frame`: the gRPC frame layout and length-prefixed header sizes.
 //! - `gRPC`: the `Capacity` and `Budget` ceilings of the gRPC carrier.
 //! - `Tauri`: the Tauri IPC outbound queue and renderer coalescer bounds.
-//! - Values are consumed by `Validate::Table::Fn`, the generated projections and the
-//!   carrier adapters.
+//! - Values are consumed by `Validate::Table::Fn`, the generated projections
+//!   and the carrier adapters.
 //!
 //! ## Limits
 //!

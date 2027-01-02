@@ -22,7 +22,11 @@ pub(super) fn Fn(ID: &'static str) -> Event {
 	}
 }
 
-use super::super::Row::Event::Struct as Event;
-use super::super::Vocabulary::EventKind::Enum as EventKind;
-use super::super::Vocabulary::Privacy::Enum as Privacy;
-use super::super::Vocabulary::Severity::Enum as Severity;
+use super::super::{
+	Row::Event::Struct as Event,
+	Vocabulary::{
+		EventKind::Enum as EventKind,
+		Privacy::Enum as Privacy,
+		Severity::Enum as Severity,
+	},
+};

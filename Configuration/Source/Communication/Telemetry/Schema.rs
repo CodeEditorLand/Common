@@ -45,12 +45,13 @@
 //! ## Categories
 //!
 //! - `Identity` owns the schema version and owner constants.
-//! - `Vocabulary` owns the closed Privacy, Severity, PropertyType, EventKind and
-//!   Refusal enums plus the closed Tier list.
+//! - `Vocabulary` owns the closed Privacy, Severity, PropertyType, EventKind
+//!   and Refusal enums plus the closed Tier list.
 //! - `Row` owns the Property and Event row shapes and the authored event table;
 //!   `Construct` owns the private typed row constructors.
-//! - `Mark` owns the closed browser performance mark table and its mark property
-//!   helpers; `Name` owns the generated variant and OTel span name builders.
+//! - `Mark` owns the closed browser performance mark table and its mark
+//!   property helpers; `Name` owns the generated variant and OTel span name
+//!   builders.
 //! - `Validate` owns authored-schema and event property validation; `Lookup`
 //!   owns exact and templated event and mark resolution.
 //! - `Provenance` owns the FNV-1a digest; `Render` owns the pure Rust and

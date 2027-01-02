@@ -124,7 +124,8 @@ pub(super) fn Fn() -> Packed {
 				Privacy::Sensitive => 3,
 			});
 
-			let OTelAttribute = Intern::Fn(&mut Packed.Pool, Prop.OTelAttribute);
+			let OTelAttribute =
+				Intern::Fn(&mut Packed.Pool, Prop.OTelAttribute);
 
 			Packed.Prop_OTel.push(OTelAttribute);
 
@@ -143,15 +144,19 @@ pub(super) fn Fn() -> Packed {
 	Packed
 }
 
-use super::Intern;
-use super::MarkRow;
-use super::Packed::Struct as Packed;
-use super::super::Mark::Properties as MarkProperties;
-use super::super::Mark::Table::Const as MARKS;
-use super::super::Name::MarkVariant;
-use super::super::Row::Event::Struct as Event;
-use super::super::Row::Event::Table::Const as EVENTS;
-use super::super::Vocabulary::EventKind::Enum as EventKind;
-use super::super::Vocabulary::Privacy::Enum as Privacy;
-use super::super::Vocabulary::PropertyType::Enum as PropertyType;
-use super::super::Vocabulary::Severity::Enum as Severity;
+use super::{
+	super::{
+		Mark::{Properties as MarkProperties, Table::Const as MARKS},
+		Name::MarkVariant,
+		Row::Event::{Struct as Event, Table::Const as EVENTS},
+		Vocabulary::{
+			EventKind::Enum as EventKind,
+			Privacy::Enum as Privacy,
+			PropertyType::Enum as PropertyType,
+			Severity::Enum as Severity,
+		},
+	},
+	Intern,
+	MarkRow,
+	Packed::Struct as Packed,
+};

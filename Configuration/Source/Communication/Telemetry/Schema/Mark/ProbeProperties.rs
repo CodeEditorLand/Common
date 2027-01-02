@@ -5,6 +5,8 @@
 pub const Const: &[Property] =
 	&[Flag::Fn("available", false, Privacy::Operational, "available")];
 
-use super::super::Construct::Flag;
-use super::super::Row::Property::Struct as Property;
-use super::super::Vocabulary::Privacy::Enum as Privacy;
+use super::super::{
+	Construct::Flag,
+	Row::Property::Struct as Property,
+	Vocabulary::Privacy::Enum as Privacy,
+};

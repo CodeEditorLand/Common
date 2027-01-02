@@ -118,6 +118,16 @@ pub const Const: &[Struct] = &[
 	},
 ];
 
-use super::Struct;
-
-use super::super::super::Vocabulary::{Backpressure, Cancellation, Coalescing, Correlation, EnvelopeKind, ErrorShape, Framing, TransportCarrier};
+use super::{
+	super::super::Vocabulary::{
+		Backpressure,
+		Cancellation,
+		Coalescing,
+		Correlation,
+		EnvelopeKind,
+		ErrorShape,
+		Framing,
+		TransportCarrier,
+	},
+	Struct,
+};

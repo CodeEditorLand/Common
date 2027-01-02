@@ -7,8 +7,8 @@
 //!
 //! ## Limits
 //!
-//! - Private spelling helpers for Policy; they add no public API and the authored
-//!   policy uses the `As_Str` spellings.
+//! - Private spelling helpers for Policy; they add no public API and the
+//!   authored policy uses the `As_Str` spellings.
 
 /// identifier spelling of TransportCarrier
 #[path = "Identifier/TransportCarrier.rs"]

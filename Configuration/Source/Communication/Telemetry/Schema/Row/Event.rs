@@ -26,7 +26,11 @@ pub struct Struct {
 #[path = "Event/Table.rs"]
 pub mod Table;
 
-use super::super::Vocabulary::EventKind::Enum as EventKind;
-use super::super::Vocabulary::Privacy::Enum as Privacy;
-use super::super::Vocabulary::Severity::Enum as Severity;
-use super::Property::Struct as Property;
+use super::{
+	super::Vocabulary::{
+		EventKind::Enum as EventKind,
+		Privacy::Enum as Privacy,
+		Severity::Enum as Severity,
+	},
+	Property::Struct as Property,
+};

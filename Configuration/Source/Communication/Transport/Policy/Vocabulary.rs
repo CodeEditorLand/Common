@@ -3,8 +3,8 @@
 //! ## Contract
 //!
 //! - Declares `TransportCarrier`, `Framing`, `EnvelopeKind`, `Correlation`,
-//!   `Cancellation`, `ErrorShape`, `Backpressure`, `Coalescing` and `FieldRole` as
-//!   closed enums; each enum leaf declares `All` (table order) and `As_Str`
+//!   `Cancellation`, `ErrorShape`, `Backpressure`, `Coalescing` and `FieldRole`
+//!   as closed enums; each enum leaf declares `All` (table order) and `As_Str`
 //!   (canonical spelling) method leaves.
 //!
 //! ## Limits

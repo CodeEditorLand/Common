@@ -5,8 +5,8 @@
 //! - `Fn() -> Result<(), String>`: refuses an empty schema, version or owner, a
 //!   missing or out-of-order carrier row, an inconsistent capacity, an empty or
 //!   repeated envelope field role, an empty or repeated coalescing channel, a
-//!   non-positive limit and an inconsistent gRPC frame header layout; returns the
-//!   first refusal.
+//!   non-positive limit and an inconsistent gRPC frame header layout; returns
+//!   the first refusal.
 //!
 //! ## Limits
 //!
@@ -18,19 +18,25 @@
 ///
 /// Returns a refusal naming the first inconsistent row.
 pub fn Fn() -> Result<(), String> {
-	if Schema::Const.is_empty() || Version::Const.is_empty() || Owner::Const.is_empty() {
+	if Schema::Const.is_empty()
+		|| Version::Const.is_empty()
+		|| Owner::Const.is_empty()
+	{
 		return Err(String::from(
 			"transport policy: schema, version and owner must be non-empty",
 		));
 	}
 
-	if TransportCarrierPolicy::Table::Const.len() != TransportCarrier::Enum::All.len() {
+	if TransportCarrierPolicy::Table::Const.len()
+		!= TransportCarrier::Enum::All.len()
+	{
 		return Err(String::from(
 			"transport policy: one carrier policy row is required per carrier",
 		));
 	}
 
-	for (Index, Row) in TransportCarrierPolicy::Table::Const.iter().enumerate() {
+	for (Index, Row) in TransportCarrierPolicy::Table::Const.iter().enumerate()
+	{
 		if Row.TransportCarrier != TransportCarrier::Enum::All[Index] {
 			return Err(format!(
 				"transport policy: carrier row {} is out of order",
@@ -53,7 +59,8 @@ pub fn Fn() -> Result<(), String> {
 		}
 	}
 
-	let mut SeenFields: Vec<(TransportCarrier::Enum, FieldRole::Enum)> = Vec::new();
+	let mut SeenFields: Vec<(TransportCarrier::Enum, FieldRole::Enum)> =
+		Vec::new();
 
 	for Row in EnvelopeField::Table::Const {
 		if Row.Field.is_empty() || Row.Type.is_empty() {
@@ -144,7 +151,9 @@ pub fn Fn() -> Result<(), String> {
 	Ok(())
 }
 
-use super::super::Identity::{Owner, Schema, Version};
-use super::super::Limit;
-use super::super::Row::{CoalescingPolicy, EnvelopeField, TransportCarrierPolicy};
-use super::super::Vocabulary::{Backpressure, FieldRole, TransportCarrier};
+use super::super::{
+	Identity::{Owner, Schema, Version},
+	Limit,
+	Row::{CoalescingPolicy, EnvelopeField, TransportCarrierPolicy},
+	Vocabulary::{Backpressure, FieldRole, TransportCarrier},
+};

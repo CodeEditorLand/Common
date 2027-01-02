@@ -38,6 +38,10 @@ pub fn Fn(
 	Ok(())
 }
 
-use super::super::Row::Property::Struct as Property;
-use super::super::Vocabulary::PropertyType::Enum as PropertyType;
-use super::super::Vocabulary::Refusal::Enum as Refusal;
+use super::super::{
+	Row::Property::Struct as Property,
+	Vocabulary::{
+		PropertyType::Enum as PropertyType,
+		Refusal::Enum as Refusal,
+	},
+};

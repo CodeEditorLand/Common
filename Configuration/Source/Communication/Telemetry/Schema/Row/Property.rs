@@ -16,5 +16,7 @@ pub struct Struct {
 	pub OneDSKey: &'static str,
 }
 
-use super::super::Vocabulary::Privacy::Enum as Privacy;
-use super::super::Vocabulary::PropertyType::Enum as PropertyType;
+use super::super::Vocabulary::{
+	Privacy::Enum as Privacy,
+	PropertyType::Enum as PropertyType,
+};

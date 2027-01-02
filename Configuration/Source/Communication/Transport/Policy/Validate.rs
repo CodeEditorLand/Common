@@ -4,8 +4,8 @@
 //!
 //! - `Table::Fn`: refuses an empty schema, version or owner; a missing or
 //!   out-of-order carrier row; an inconsistent capacity; an empty or repeated
-//!   envelope field role; an empty or repeated coalescing channel; a non-positive
-//!   limit; and an inconsistent gRPC frame header layout.
+//!   envelope field role; an empty or repeated coalescing channel; a
+//!   non-positive limit; and an inconsistent gRPC frame header layout.
 //! - `Wire::Fn`: refuses an empty or repeated projected channel wire.
 //!
 //! ## Limits

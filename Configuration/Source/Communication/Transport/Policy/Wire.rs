@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Tauri`: the invoke/receive commands, cancel envelope spellings and envelope
-//!   field names.
+//! - `Tauri`: the invoke/receive commands, cancel envelope spellings and
+//!   envelope field names.
 //! - `WebSocket`: the request, response, result and error field names.
 //!
 //! ## Limits

@@ -1,6 +1,7 @@
 //! # Telemetry::Schema::Construct::Span: span event row constructor
 
-/// Build one span-kind event row with its wire id, severity, privacy and properties.
+/// Build one span-kind event row with its wire id, severity, privacy and
+/// properties.
 pub const fn Fn(
 	ID: &'static str,
 
@@ -33,8 +34,11 @@ pub const fn Fn(
 	}
 }
 
-use super::super::Row::Event::Struct as Event;
-use super::super::Row::Property::Struct as Property;
-use super::super::Vocabulary::EventKind::Enum as EventKind;
-use super::super::Vocabulary::Privacy::Enum as Privacy;
-use super::super::Vocabulary::Severity::Enum as Severity;
+use super::super::{
+	Row::{Event::Struct as Event, Property::Struct as Property},
+	Vocabulary::{
+		EventKind::Enum as EventKind,
+		Privacy::Enum as Privacy,
+		Severity::Enum as Severity,
+	},
+};

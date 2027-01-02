@@ -25,6 +25,10 @@ pub const fn Fn(
 	}
 }
 
-use super::super::Row::Property::Struct as Property;
-use super::super::Vocabulary::Privacy::Enum as Privacy;
-use super::super::Vocabulary::PropertyType::Enum as PropertyType;
+use super::super::{
+	Row::Property::Struct as Property,
+	Vocabulary::{
+		Privacy::Enum as Privacy,
+		PropertyType::Enum as PropertyType,
+	},
+};

@@ -2,12 +2,12 @@
 //!
 //! ## Contract
 //!
-//! - `Table::Fn() -> Result<(), &'static str>`: validates the authored schema and
-//!   returns the first refusal.
+//! - `Table::Fn() -> Result<(), &'static str>`: validates the authored schema
+//!   and returns the first refusal.
 //! - `Properties::Fn(Declared, Properties) -> Result<(), Refusal>`: validates a
 //!   property set against one declared property table.
-//! - `Event::Fn(ID, Properties) -> Result<(), Refusal>`: validates one wire event
-//!   id and its property set against the schema.
+//! - `Event::Fn(ID, Properties) -> Result<(), Refusal>`: validates one wire
+//!   event id and its property set against the schema.
 //!
 //! ## Limits
 //!

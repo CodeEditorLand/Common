@@ -15,8 +15,8 @@
 //!   the compact `TypeScript/Function/ErrorTaxonomy/Constants.ts` re-exported
 //!   by the main projection) from the one authored table in
 //!   `Substrate/Hosted/Source/ErrorTaxonomy.rs` (the module barrel and its leaf
-//!   tree) with `rerun-if-changed` on both, write-if-changed so unchanged inputs
-//!   stay cached.
+//!   tree) with `rerun-if-changed` on both, write-if-changed so unchanged
+//!   inputs stay cached.
 //! - Calls the `Hosted` owner's public renderers
 //!   (`Hosted::ErrorTaxonomy::Render::Rust::Fn`,
 //!   `Hosted::ErrorTaxonomy::Render::TypeScript::Fn`,
@@ -42,8 +42,7 @@
 //!   stay cached. An invalid table fails this build.
 //! - Validates the one authored transport policy in
 //!   `Configuration/Source/Communication/Transport/Policy.rs` and its `Policy`
-//!   leaf tree, projects one
-//!   channel policy row per wire in
+//!   leaf tree, projects one channel policy row per wire in
 //!   `Configuration/Source/Workbench/IPC/Channel.rs`, then emits the generated
 //!   typed Rust and TypeScript projections
 //!   (`Configuration/Source/Generated/TransportPolicy.rs`, the compact
@@ -87,8 +86,7 @@
 const TaxonomySource: &str =
 	"../../../Substrate/Hosted/Source/ErrorTaxonomy.rs";
 
-const TaxonomyTree: &str =
-	"../../../Substrate/Hosted/Source/ErrorTaxonomy";
+const TaxonomyTree: &str = "../../../Substrate/Hosted/Source/ErrorTaxonomy";
 
 const TelemetrySchemaSource: &str =
 	"Configuration/Source/Communication/Telemetry/Schema.rs";

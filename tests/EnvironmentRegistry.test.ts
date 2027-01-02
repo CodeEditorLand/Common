@@ -50,9 +50,10 @@ describe("EnvironmentRegistry", () => {
 
 		expect(ReadEnvironment()).toBe(process.env);
 
-		const Reactor = GeneratedEnvironmentRegistry.FindEnvironmentRow(
-			"LAND_REACTOR_BUILD",
-		);
+		const Reactor =
+			GeneratedEnvironmentRegistry.FindEnvironmentRow(
+				"LAND_REACTOR_BUILD",
+			);
 
 		expect(Reactor?.Body.Name).toBe("LAND_REACTOR_BUILD");
 
@@ -67,8 +68,9 @@ describe("EnvironmentRegistry", () => {
 		expect(Reactor?.Body.Scope).toBe("Runtime");
 
 		expect(
-			GeneratedEnvironmentRegistry.FindEnvironmentRow("LAND_DRIVE_DELAY_MS")
-				?.Body.Symbol,
+			GeneratedEnvironmentRegistry.FindEnvironmentRow(
+				"LAND_DRIVE_DELAY_MS",
+			)?.Body.Symbol,
 		).toBe("ReadLandDriveDelayMilliseconds");
 
 		expect(

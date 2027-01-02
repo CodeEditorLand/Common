@@ -134,6 +134,4 @@ pub const Const: &[Struct] = &[
 	},
 ];
 
-use super::Struct;
-
-use super::super::super::Vocabulary::Coalescing;
+use super::{super::super::Vocabulary::Coalescing, Struct};

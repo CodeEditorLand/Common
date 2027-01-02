@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Text::Fn`, `Whole::Fn`, `Flag::Fn`: build a `Row::Property::Struct` row of
-//!   the declared string, integer or boolean type.
+//! - `Text::Fn`, `Whole::Fn`, `Flag::Fn`: build a `Row::Property::Struct` row
+//!   of the declared string, integer or boolean type.
 //! - `Span::Fn`, `Point::Fn`: build a `Row::Event::Struct` row of the span or
 //!   event kind.
 //!

@@ -1,11 +1,7 @@
 //! # Telemetry::Schema::Validate::Event: validate one event id and its property set against the schema
 
 /// Validate an event id and its property set against the schema.
-pub fn Fn(
-	ID: &str,
-
-	Properties: &[(&str, &str)],
-) -> Result<(), Refusal> {
+pub fn Fn(ID: &str, Properties: &[(&str, &str)]) -> Result<(), Refusal> {
 	if let Some(Row) = Lookup::Event::Fn(ID) {
 		return super::Properties::Fn(Row.Properties, Properties);
 	}
@@ -20,5 +16,4 @@ pub fn Fn(
 	Err(Refusal::UnknownEvent)
 }
 
-use super::super::Lookup;
-use super::super::Vocabulary::Refusal::Enum as Refusal;
+use super::super::{Lookup, Vocabulary::Refusal::Enum as Refusal};

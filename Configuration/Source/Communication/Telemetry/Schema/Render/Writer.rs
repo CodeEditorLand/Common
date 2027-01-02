@@ -6,7 +6,8 @@
 //!   per line.
 //! - `Push_Column::Fn`: appends one `&[u16]` column declaration, sixteen values
 //!   per line.
-//! - `Push_TypeScript_Pool::Fn`: appends one TypeScript string-pool declaration.
+//! - `Push_TypeScript_Pool::Fn`: appends one TypeScript string-pool
+//!   declaration.
 //!
 //! ## Limits
 //!

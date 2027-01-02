@@ -39,7 +39,8 @@ pub const Const: &[super::super::super::PTY::Row] = &[
 
 		Status: super::super::super::PTY::Status::UpstreamOnly,
 
-		Platforms: super::super::super::Platform::TerminalPlatformEnumType::Windows,
+		Platforms:
+			super::super::super::Platform::TerminalPlatformEnumType::Windows,
 
 		Owner: "node-pty Windows backend",
 
@@ -54,7 +55,8 @@ pub const Const: &[super::super::super::PTY::Row] = &[
 
 		Status: super::super::super::PTY::Status::Removed,
 
-		Platforms: super::super::super::Platform::TerminalPlatformEnumType::Windows,
+		Platforms:
+			super::super::super::Platform::TerminalPlatformEnumType::Windows,
 
 		Owner: "removed upstream",
 

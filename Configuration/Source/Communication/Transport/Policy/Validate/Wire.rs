@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(&[String]) -> Result<(), String>`: refuses an empty or repeated projected
-//!   channel wire; returns the first refusal.
+//! - `Fn(&[String]) -> Result<(), String>`: refuses an empty or repeated
+//!   projected channel wire; returns the first refusal.
 //!
 //! ## Limits
 //!

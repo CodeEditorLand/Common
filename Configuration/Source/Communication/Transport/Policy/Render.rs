@@ -4,8 +4,8 @@
 //!
 //! - `Rust::Fn(&[String]) -> String`: renders the generated Rust
 //!   `Common::Generated::TransportPolicy` projection.
-//! - `TypeScript::Fn(&[String]) -> String`: renders the main `TransportPolicy.ts`
-//!   channel projection.
+//! - `TypeScript::Fn(&[String]) -> String`: renders the main
+//!   `TransportPolicy.ts` channel projection.
 //! - `TypeScriptPolicy::Fn() -> String`: renders the compact
 //!   `TransportPolicy/Policy.ts` carrier, envelope-field and coalescing module.
 //! - `TypeScriptConstants::Fn() -> String`: renders the compact

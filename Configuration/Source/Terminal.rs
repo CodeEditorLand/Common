@@ -10,8 +10,8 @@
 //! - `Table::Shell::Rows::Const`, `Table::Profile::Rows::Const`,
 //!   `Table::DefaultStep::Rows::Const`, `Table::Environment::Rows::Const`,
 //!   `Table::OSC::Rows::Const`, `Table::PTY::Rows::Const` and
-//!   `Table::Persistence::Rows::Const` are the only declarations of
-//!   shell families, profile names, platform-default resolution order, terminal
+//!   `Table::Persistence::Rows::Const` are the only declarations of shell
+//!   families, profile names, platform-default resolution order, terminal
 //!   environment keys, OSC 633/133/1337/7/9 handlers, PTY backends and terminal
 //!   persistence keys. `Validate::Table` refuses duplicates, unknown
 //!   profile/shell references and malformed rows.

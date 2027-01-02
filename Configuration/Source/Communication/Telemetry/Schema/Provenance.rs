@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Digest::Fn() -> String`: FNV-1a 64-bit provenance digest over the canonical
-//!   row text of the event and mark tables.
+//! - `Digest::Fn() -> String`: FNV-1a 64-bit provenance digest over the
+//!   canonical row text of the event and mark tables.
 //! - `Feed`: private FNV-1a feed helper with a field separator.
 //!
 //! ## Limits

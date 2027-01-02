@@ -7,7 +7,8 @@ pub const Const: &[super::super::super::Profile::Row] = &[
 
 		Symbol: "PowerShell",
 
-		Platform: super::super::super::Platform::TerminalPlatformEnumType::Windows,
+		Platform:
+			super::super::super::Platform::TerminalPlatformEnumType::Windows,
 
 		Source: super::super::super::Profile::Source::PowerShell,
 
@@ -28,7 +29,8 @@ pub const Const: &[super::super::super::Profile::Row] = &[
 
 		Symbol: "WindowsPowerShell",
 
-		Platform: super::super::super::Platform::TerminalPlatformEnumType::Windows,
+		Platform:
+			super::super::super::Platform::TerminalPlatformEnumType::Windows,
 
 		Source: super::super::super::Profile::Source::Path,
 
@@ -49,7 +51,8 @@ pub const Const: &[super::super::super::Profile::Row] = &[
 
 		Symbol: "CommandPrompt",
 
-		Platform: super::super::super::Platform::TerminalPlatformEnumType::Windows,
+		Platform:
+			super::super::super::Platform::TerminalPlatformEnumType::Windows,
 
 		Source: super::super::super::Profile::Source::Path,
 
@@ -70,7 +73,8 @@ pub const Const: &[super::super::super::Profile::Row] = &[
 
 		Symbol: "GitBash",
 
-		Platform: super::super::super::Platform::TerminalPlatformEnumType::Windows,
+		Platform:
+			super::super::super::Platform::TerminalPlatformEnumType::Windows,
 
 		Source: super::super::super::Profile::Source::GitBash,
 
@@ -91,7 +95,8 @@ pub const Const: &[super::super::super::Profile::Row] = &[
 
 		Symbol: "Cygwin",
 
-		Platform: super::super::super::Platform::TerminalPlatformEnumType::Windows,
+		Platform:
+			super::super::super::Platform::TerminalPlatformEnumType::Windows,
 
 		Source: super::super::super::Profile::Source::Path,
 
@@ -112,7 +117,8 @@ pub const Const: &[super::super::super::Profile::Row] = &[
 
 		Symbol: "BashMSYS2",
 
-		Platform: super::super::super::Platform::TerminalPlatformEnumType::Windows,
+		Platform:
+			super::super::super::Platform::TerminalPlatformEnumType::Windows,
 
 		Source: super::super::super::Profile::Source::Path,
 
@@ -133,7 +139,8 @@ pub const Const: &[super::super::super::Profile::Row] = &[
 
 		Symbol: "Cmder",
 
-		Platform: super::super::super::Platform::TerminalPlatformEnumType::Windows,
+		Platform:
+			super::super::super::Platform::TerminalPlatformEnumType::Windows,
 
 		Source: super::super::super::Profile::Source::Path,
 
@@ -154,7 +161,8 @@ pub const Const: &[super::super::super::Profile::Row] = &[
 
 		Symbol: "Wsl",
 
-		Platform: super::super::super::Platform::TerminalPlatformEnumType::Windows,
+		Platform:
+			super::super::super::Platform::TerminalPlatformEnumType::Windows,
 
 		Source: super::super::super::Profile::Source::Wsl,
 

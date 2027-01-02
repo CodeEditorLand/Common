@@ -21,7 +21,12 @@ pub const Const: &[Event] = &[
 		Privacy::Operational,
 		&[
 			Text::Fn("error_tag", true, Privacy::Operational, "error_tag"),
-			Text::Fn("error_message", true, Privacy::Sensitive, "error_message"),
+			Text::Fn(
+				"error_message",
+				true,
+				Privacy::Sensitive,
+				"error_message",
+			),
 		],
 	),
 	// Sidecar bind and scheduler events.
@@ -40,7 +45,12 @@ pub const Const: &[Event] = &[
 		"EchoSchedulerStart",
 		Severity::Info,
 		Privacy::Operational,
-		&[Whole::Fn("worker_count", true, Privacy::Operational, "worker_count")],
+		&[Whole::Fn(
+			"worker_count",
+			true,
+			Privacy::Operational,
+			"worker_count",
+		)],
 	),
 	// Mountain IPC: one span per non-high-frequency invocation.
 	Event {
@@ -471,8 +481,18 @@ pub const Const: &[Event] = &[
 		Severity::Info,
 		Privacy::Operational,
 		&[
-			Text::Fn("tile.surface", true, Privacy::Operational, "tile.surface"),
-			Text::Fn("tile.outcome", true, Privacy::Operational, "tile.outcome"),
+			Text::Fn(
+				"tile.surface",
+				true,
+				Privacy::Operational,
+				"tile.surface",
+			),
+			Text::Fn(
+				"tile.outcome",
+				true,
+				Privacy::Operational,
+				"tile.outcome",
+			),
 		],
 	),
 	Span::Fn(
@@ -492,8 +512,18 @@ pub const Const: &[Event] = &[
 		Severity::Info,
 		Privacy::Operational,
 		&[
-			Text::Fn("track.method", true, Privacy::Operational, "track.method"),
-			Text::Fn("track.outcome", true, Privacy::Operational, "track.outcome"),
+			Text::Fn(
+				"track.method",
+				true,
+				Privacy::Operational,
+				"track.method",
+			),
+			Text::Fn(
+				"track.outcome",
+				true,
+				Privacy::Operational,
+				"track.outcome",
+			),
 		],
 	),
 	Point::Fn(
@@ -513,8 +543,14 @@ pub const Const: &[Event] = &[
 	),
 ];
 
-use super::Struct as Event;
-use super::super::super::Construct::{Point, Span, Text, Whole};
-use super::super::super::Vocabulary::EventKind::Enum as EventKind;
-use super::super::super::Vocabulary::Privacy::Enum as Privacy;
-use super::super::super::Vocabulary::Severity::Enum as Severity;
+use super::{
+	super::super::{
+		Construct::{Point, Span, Text, Whole},
+		Vocabulary::{
+			EventKind::Enum as EventKind,
+			Privacy::Enum as Privacy,
+			Severity::Enum as Severity,
+		},
+	},
+	Struct as Event,
+};

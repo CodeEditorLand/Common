@@ -50,7 +50,10 @@ pub fn Fn() -> String {
 	format!("{:016x}", Hash)
 }
 
-use super::Feed;
-use super::super::Mark::Properties as MarkProperties;
-use super::super::Mark::Table::Const as MARKS;
-use super::super::Row::Event::Table::Const as EVENTS;
+use super::{
+	super::{
+		Mark::{Properties as MarkProperties, Table::Const as MARKS},
+		Row::Event::Table::Const as EVENTS,
+	},
+	Feed,
+};

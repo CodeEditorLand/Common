@@ -3,7 +3,8 @@
 /// The ordered platform-default resolution steps and their fallback rows.
 pub const Const: &[super::super::super::DefaultStep::Row] = &[
 	super::super::super::DefaultStep::Row {
-		Platform: super::super::super::Platform::TerminalPlatformEnumType::Windows,
+		Platform:
+			super::super::super::Platform::TerminalPlatformEnumType::Windows,
 
 		Order: 0,
 
@@ -18,7 +19,8 @@ pub const Const: &[super::super::super::DefaultStep::Row] = &[
 		Upstream: "vs/platform/terminal/node/terminalProfiles.ts:101-105; Land Terminal/Profiles/PlatformDefaultProfile.rs order",
 	},
 	super::super::super::DefaultStep::Row {
-		Platform: super::super::super::Platform::TerminalPlatformEnumType::Windows,
+		Platform:
+			super::super::super::Platform::TerminalPlatformEnumType::Windows,
 
 		Order: 1,
 
@@ -33,7 +35,8 @@ pub const Const: &[super::super::super::DefaultStep::Row] = &[
 		Upstream: "vs/platform/terminal/node/terminalProfiles.ts:106-110; Land Terminal/Profiles/PlatformDefaultProfile.rs order",
 	},
 	super::super::super::DefaultStep::Row {
-		Platform: super::super::super::Platform::TerminalPlatformEnumType::Windows,
+		Platform:
+			super::super::super::Platform::TerminalPlatformEnumType::Windows,
 
 		Order: 2,
 
@@ -48,7 +51,8 @@ pub const Const: &[super::super::super::DefaultStep::Row] = &[
 		Upstream: "vs/platform/terminal/node/terminalProfiles.ts:116-120; Land Terminal/Profiles/PlatformDefaultProfile.rs order",
 	},
 	super::super::super::DefaultStep::Row {
-		Platform: super::super::super::Platform::TerminalPlatformEnumType::Windows,
+		Platform:
+			super::super::super::Platform::TerminalPlatformEnumType::Windows,
 
 		Order: 3,
 
@@ -63,7 +67,8 @@ pub const Const: &[super::super::super::DefaultStep::Row] = &[
 		Upstream: "Land Terminal/Profiles/PlatformDefaultProfile.rs COMSPEC fallback",
 	},
 	super::super::super::DefaultStep::Row {
-		Platform: super::super::super::Platform::TerminalPlatformEnumType::Windows,
+		Platform:
+			super::super::super::Platform::TerminalPlatformEnumType::Windows,
 
 		Order: 4,
 

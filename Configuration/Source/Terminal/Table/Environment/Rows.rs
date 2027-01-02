@@ -217,7 +217,8 @@ pub const Const: &[super::super::super::Environment::Row] = &[
 
 		Layer: super::super::super::Environment::Layer::ShellIntegration,
 
-		Platform: super::super::super::Platform::TerminalPlatformEnumType::Windows,
+		Platform:
+			super::super::super::Platform::TerminalPlatformEnumType::Windows,
 
 		Implemented: false,
 

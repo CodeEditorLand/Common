@@ -68,7 +68,10 @@ pub fn Fn(Wires: &[String]) -> String {
 		&mut Out,
 		"Correlation",
 		&[
-			("RequestIdentifier", Correlation::Enum::RequestIdentifier.As_Str()),
+			(
+				"RequestIdentifier",
+				Correlation::Enum::RequestIdentifier.As_Str(),
+			),
 			("CorrelationID", Correlation::Enum::CorrelationID.As_Str()),
 			("NumericID", Correlation::Enum::NumericID.As_Str()),
 			("MessageID", Correlation::Enum::MessageID.As_Str()),
@@ -81,7 +84,10 @@ pub fn Fn(Wires: &[String]) -> String {
 		"Cancellation",
 		&[
 			("gRPCCancel", Cancellation::Enum::gRPCCancel.As_Str()),
-			("TauriCancelEnvelope", Cancellation::Enum::TauriCancelEnvelope.As_Str()),
+			(
+				"TauriCancelEnvelope",
+				Cancellation::Enum::TauriCancelEnvelope.As_Str(),
+			),
 			("None", Cancellation::Enum::None.As_Str()),
 		],
 	);
@@ -280,12 +286,14 @@ pub fn Fn(Wires: &[String]) -> String {
 	let mut Envelope_TransportCarrier: Vec<u16> =
 		Vec::with_capacity(EnvelopeField::Table::Const.len());
 
-	let mut Envelope_Role: Vec<u16> = Vec::with_capacity(EnvelopeField::Table::Const.len());
+	let mut Envelope_Role: Vec<u16> =
+		Vec::with_capacity(EnvelopeField::Table::Const.len());
 
 	let mut Envelope_Field: Vec<u16> =
 		Vec::with_capacity(EnvelopeField::Table::Const.len());
 
-	let mut Envelope_Type: Vec<u16> = Vec::with_capacity(EnvelopeField::Table::Const.len());
+	let mut Envelope_Type: Vec<u16> =
+		Vec::with_capacity(EnvelopeField::Table::Const.len());
 
 	let mut Envelope_Optional: Vec<u16> =
 		Vec::with_capacity(EnvelopeField::Table::Const.len());
@@ -377,7 +385,8 @@ pub fn Fn(Wires: &[String]) -> String {
 
 	Envelope_Order.sort_by_key(|Index| {
 		(
-			EnvelopeField::Table::Const[*Index as usize].TransportCarrier as usize,
+			EnvelopeField::Table::Const[*Index as usize].TransportCarrier
+				as usize,
 			EnvelopeField::Table::Const[*Index as usize].Role as usize,
 		)
 	});
@@ -392,12 +401,7 @@ pub fn Fn(Wires: &[String]) -> String {
 
 	Out.push_str("/// One coalescable channel policy row.\n#[derive(Clone, Copy, Debug, PartialEq, Eq)]\npub struct CoalescingPolicy {\n\t/// The renderer event channel.\n\tpub Channel:&'static str,\n\n\t/// The merge mode.\n\tpub Mode:Coalescing,\n\n\t/// Maximum pending envelopes before the caller emits inline.\n\tpub Capacity:u32,\n\n\t/// Maximum delay from the first buffered event to its flush.\n\tpub WindowMilliseconds:u32,\n\n\t/// Maximum envelopes folded into one flush pass.\n\tpub MaxItems:u32,\n\n\t/// Maximum estimated payload bytes folded into one flush pass.\n\tpub MaxBytes:u32,\n}\n\n");
 
-	RustColumn::Fn(
-		&mut Out,
-		"COALESCING_CHANNEL",
-		"u16",
-		&Coalescing_Channel,
-	);
+	RustColumn::Fn(&mut Out, "COALESCING_CHANNEL", "u16", &Coalescing_Channel);
 
 	RustColumn::Fn(&mut Out, "COALESCING_MODE", "u16", &Coalescing_Mode);
 
@@ -581,10 +585,21 @@ pub fn Fn(Wires: &[String]) -> String {
 
 use std::fmt::Write as _;
 
-use super::Writer::{PoolIndex, RustColumn, RustEnum, SortedWireOrder};
-use super::super::Identity::{Schema, Version};
-use super::super::Row::{CoalescingPolicy, EnvelopeField, TransportCarrierPolicy};
-use super::super::Vocabulary::{
-	Backpressure, Cancellation, Coalescing, Correlation, EnvelopeKind, ErrorShape,
-	FieldRole, Framing, TransportCarrier,
+use super::{
+	super::{
+		Identity::{Schema, Version},
+		Row::{CoalescingPolicy, EnvelopeField, TransportCarrierPolicy},
+		Vocabulary::{
+			Backpressure,
+			Cancellation,
+			Coalescing,
+			Correlation,
+			EnvelopeKind,
+			ErrorShape,
+			FieldRole,
+			Framing,
+			TransportCarrier,
+		},
+	},
+	Writer::{PoolIndex, RustColumn, RustEnum, SortedWireOrder},
 };
