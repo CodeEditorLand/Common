@@ -75,7 +75,7 @@
 /// Canonical TypeScript Container-owner import header for generated
 /// projections, owned once by Common so Maintain and Common renderers emit
 /// identical bytes.
-pub const TS_Container_Import: &str = "import { CreateContainer, type Container, type ContainerSlots, type Kind, type NoFacets, type NoticeID } from '@codeeditorland/common/Target/Function/Container.js';\n\n";
+pub const TS_Container_Import: &str = "import { CreateContainer, type Container, type ContainerSlots, type Kind, type NoFacets, type NoticeID } from \"@codeeditorland/common/Target/Function/Container.js\";\n\n";
 
 pub mod ProductIdentity;
 

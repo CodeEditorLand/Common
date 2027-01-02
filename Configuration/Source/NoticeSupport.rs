@@ -1,6 +1,6 @@
 //! # Common::NoticeSupport: supporting closed enums, views, traits and aliases over the one `Container<Subject: Kind>` row
 //!
-//! ## Container/Carrier algebra
+//! ## Contract
 //!
 //! - The canonical core
 //!   (`Container`/`Notice`/`Row`/`Item`/`Kind`/`Link`/`Edge`/`Relation`/
@@ -9,8 +9,6 @@
 //!   `Carrier` crate (`Substrate/Carrier`) and is re-exported by
 //!   `Common::Notice`; this module re-exports those names and keeps only domain
 //!   supporting enums, views and traits.
-//! ## Contract
-//!
 //! - One struct only: every collection/view/alias below reuses
 //!   `crate::Notice::Notice<K>` or its row aliases; no parallel
 //!   primitive/store/registry exists.

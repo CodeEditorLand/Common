@@ -31,21 +31,6 @@
 //!   `ImplTerminalProvider::Lifecycle::CreateTerminal` calls `Environment::Merge`,
 //!   and TypeScript consumers read the generated
 //!   `Element/Common/TypeScript/Generated/TerminalRegistry.ts` projection.
-//!
-//! ## Limits
-//!
-//! - The registry records upstream facts and Land behavior; it does not spawn
-//!   shells, probe the host filesystem or read configuration itself. `Resolve`
-//!   delegates all host access to `Probe`; Mountain supplies the real probe.
-//! - `Environment::Merge` returns the merged map and the launch keys to remove
-//!   from the child command; applying them to `portable-pty` remains the
-//!   caller's step.
-//! - Platform detection is compile-time in Rust (`Hosted::Platform`) and
-//!   caller-supplied in TypeScript (`ResolveTerminalPlatform`); the registry
-//!   rows carry the platform each row applies to.
-//!
-//! ## Upstream provenance
-//!
 //! - Shell families: `vs/platform/terminal/common/terminal.ts:144-172`.
 //! - Vanilla shell type numbers:
 //!   `vs/workbench/api/common/extHostTypes.ts:861-876`.
@@ -63,6 +48,18 @@
 //!   `vs/workbench/contrib/terminal/common/terminalConfiguration.ts:470-671`,
 //!   `vs/platform/terminal/common/terminalPlatformConfiguration.ts:135-228,
 //!   390-406,454-477`.
+//!
+//! ## Limits
+//!
+//! - The registry records upstream facts and Land behavior; it does not spawn
+//!   shells, probe the host filesystem or read configuration itself. `Resolve`
+//!   delegates all host access to `Probe`; Mountain supplies the real probe.
+//! - `Environment::Merge` returns the merged map and the launch keys to remove
+//!   from the child command; applying them to `portable-pty` remains the
+//!   caller's step.
+//! - Platform detection is compile-time in Rust (`Hosted::Platform`) and
+//!   caller-supplied in TypeScript (`ResolveTerminalPlatform`); the registry
+//!   rows carry the platform each row applies to.
 
 pub mod DefaultStep;
 
