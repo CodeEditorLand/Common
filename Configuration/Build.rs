@@ -111,7 +111,7 @@ const MIMESource: &str = "../../Substrate/Hosted/Source/MIME.rs";
 const MIMETree: &str = "../../Substrate/Hosted/Source/MIME";
 
 const TelemetryConfigurationSource: &str =
-	"Configuration/Source/Communication/Telemetry/Configuration/Defaults.rs";
+	"Configuration/Source/Communication/Telemetry/Configuration/Defaults/Render_TypeScript.rs";
 
 const TelemetryConfigurationTree: &str =
 	"Configuration/Source/Communication/Telemetry/Configuration";
@@ -280,7 +280,7 @@ fn EmitTelemetryConfiguration() -> Result<(), Box<dyn std::error::Error>> {
 
 	EmitProjection(
 		"TypeScript/Generated/TelemetryConfiguration.ts",
-		&TelemetryDefaults::Render_TypeScript(),
+		&TelemetryDefaults::Render_TypeScript::Fn(),
 	)?;
 
 	Ok(())

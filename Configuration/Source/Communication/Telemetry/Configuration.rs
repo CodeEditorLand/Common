@@ -2,12 +2,12 @@
 //!
 //! ## Contract
 //!
-//! - `Load::Fn() -> Struct`: reads the `Hosted::Environment::Typed` keys
-//!   `Capture`, `Emit` and `Pipe` and the `Default_Pipe` default so the names
-//!   and defaults live in one owner each.
-//! - `Defaults::Default_Pipe`: the one local OTLP/HTTP collector endpoint every
+//! - `Load::Fn() -> Struct::Struct`: reads the `Hosted::Environment::Typed` keys
+//!   `Capture`, `Emit` and `Pipe` and the `Defaults::Default_Pipe::Const` default so the
+//!   names and defaults live in one owner each.
+//! - `Defaults::Default_Pipe::Const`: the one local OTLP/HTTP collector endpoint every
 //!   Rust and TypeScript host falls back to when `Pipe` is unset or empty;
-//!   `Defaults::Render_TypeScript` projects the shared vocabulary/default into
+//!   `Defaults::Render_TypeScript::Fn` projects the shared vocabulary/default into
 //!   the generated Common TS helper.
 //! - `MUST` fall back to the default when a string variable is unset or empty
 //!   (mechanism: `ReadString::Fn` filters empty values).
@@ -16,7 +16,7 @@
 //!   `ReadBool::Fn` and `ParseBool::Fn`).
 //! - Refuses an unrecognised switch value by reading it as `false` (mechanism:
 //!   `ParseBool::Fn` returns `None` and `ReadBool::Fn` maps `None` to `false`).
-//! - Callers use `Load::Fn` and `Defaults::Default_Pipe` directly; no `pub use` facades.
+//! - Callers use `Load::Fn` and `Defaults::Default_Pipe::Const` directly; no re-export facades.
 //!
 //! ## Limits
 //!
@@ -29,21 +29,11 @@
 //! are used by `Load::Fn` alone; `ParseBool::Fn` is also exercised by the test
 //! module.
 
-/// Runtime telemetry configuration loaded from environment variables.
-pub struct TelemetryConfigurationRow {
-	/// Master telemetry capture toggle, read from `Capture`; default `false`.
-	pub Capture: bool,
-
-	/// OTLP exporter endpoint, read from `Pipe`; default
-	/// `Default_Pipe`.
-	pub Pipe: String,
-
-	/// Whether OTLP emission is enabled, read from `Emit`; default `false`.
-	pub Emit: bool,
-}
-
 /// Shared telemetry keys, local endpoint and generated TypeScript vocabulary.
 pub mod Defaults;
+
+/// Runtime telemetry configuration row loaded from environment variables.
+pub mod Struct;
 
 /// Reads one string variable, treating an unset or empty value as `Fallback`.
 mod ReadString;
@@ -61,5 +51,3 @@ pub mod Load;
 /// refuses every other value.
 #[cfg(test)]
 mod Test;
-
-
