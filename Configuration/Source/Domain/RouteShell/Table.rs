@@ -428,7 +428,7 @@ pub fn Validate() -> Result<(), String> {
 			return Err(format!("duplicate shell variant {}", Row.Variant));
 		}
 
-		if super::super::Route::Routes::Find(Row.RouteID).is_none() {
+		if super::super::Route::Routes::Find::Fn(Row.RouteID).is_none() {
 			return Err(format!(
 				"shell {} names unknown route {}",
 				Row.Variant, Row.RouteID
@@ -436,7 +436,7 @@ pub fn Validate() -> Result<(), String> {
 		}
 
 		for Served in Row.Routes {
-			if super::super::Route::Routes::Find(Served).is_none() {
+			if super::super::Route::Routes::Find::Fn(Served).is_none() {
 				return Err(format!(
 					"shell {} serves unknown route {Served}",
 					Row.Variant

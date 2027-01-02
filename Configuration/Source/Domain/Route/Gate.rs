@@ -8,7 +8,7 @@
 //!   set; `const` so compile-time profile invariants and runtime build-script
 //!   fallbacks evaluate the same predicate.
 //! - `Features_Of_Preset(Name)`: `None` or an empty name selects all five
-//!   gates; a named preset resolves through the authored `Presets::Const` table
+//!   gates; a named preset resolves through the authored `Presets::Const::Const` table
 //!   and selects only its gates; an unknown preset is `None`.
 //! - `Feature_Active()` / `DevLog_Active()`: whether the running build script
 //!   has `FeatureCore`, any route gate, or `DevLog` active.
@@ -82,7 +82,7 @@ pub fn Features_Of_Preset(Name: Option<&str>) -> Option<Vec<&'static str>> {
 		return Some(Route_Gates.to_vec());
 	};
 
-	let Row = super::Presets::Const.iter().find(|Each| Each.Name == Name)?;
+	let Row = super::Presets::Const::Const.iter().find(|Each| Each.Name == Name)?;
 
 	let Shell = Row.Shell;
 

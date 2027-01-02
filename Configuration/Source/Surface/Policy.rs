@@ -94,12 +94,12 @@ pub fn Has_Renderer_Sink(
 
 /// Every route/preset row with no renderer relay sink, in canonical order.
 pub fn NoSink_Routes() -> Vec<NoSinkRow> {
-	let mut Names: Vec<&'static str> = crate::Domain::Route::Routes::Rows()
+	let mut Names: Vec<&'static str> = crate::Domain::Route::Routes::Rows::Fn()
 		.into_iter()
 		.map(|(Name, _)| Name)
 		.collect();
 
-	for Preset in crate::Domain::Route::Routes::All_Presets() {
+	for Preset in crate::Domain::Route::Routes::All_Presets::Fn() {
 		if !Names.contains(&Preset.Name) {
 			Names.push(Preset.Name);
 		}
@@ -108,7 +108,7 @@ pub fn NoSink_Routes() -> Vec<NoSinkRow> {
 	let mut Out: Vec<NoSinkRow> = Vec::new();
 
 	for Name in Names {
-		let Some(Shape) = crate::Domain::Route::Routes::Shape_Of(Name) else {
+		let Some(Shape) = crate::Domain::Route::Routes::Shape_Of::Fn(Name) else {
 			continue;
 		};
 

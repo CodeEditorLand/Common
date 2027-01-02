@@ -300,7 +300,7 @@ pub fn Validate() -> Result<(), String> {
 		}
 
 		if let Some(Preset) = Row.Preset {
-			if super::Routes::Preset_Shape(Preset).is_none() {
+			if super::Routes::Preset_Shape::Fn(Preset).is_none() {
 				return Err(format!(
 					"overlay {} implies unknown preset {Preset}",
 					Row.Name

@@ -5,6 +5,7 @@
 /// `Discard`) and the Element or service that serves it. `Derive::Provider`
 /// projects these rows into the store's provider defaults; this table is
 /// the single declaration, never repeated by hand.
+// Generated from Common::IPC::Descriptor::Table::Routes() by Maintain Codegen Sync; do not edit rows by hand.
 pub const Const: &[(&str, &str, &str)] = &[
 	("statusbar:set", "Native", "Wind"),
 	("telemetry:*", "Discard", "Wind"),

@@ -28,6 +28,7 @@
 /// requested-channel gate through `ChannelServer::Registry::KnownUnserved`.
 /// Remote agent-host sessions stay Disabled with this reason, never a silent
 /// no-op.
+// Generated from Common::IPC::Descriptor::Table::Routes() by Maintain Codegen Sync; do not edit rows by hand.
 pub const Const: &[(&str, &str)] = &[
 	("agentHost", "AgentHostAbsent"),
 	("agentHostClientByokLm", "AgentHostAbsent"),

@@ -4,6 +4,7 @@
 /// (`Tier<Capability>`): the Wind mirror projects this to
 /// `ChannelRouteTier` so the renderer's prefix → tier table is derived
 /// from the same rows the Mountain dispatcher gates on.
+// Generated from Common::IPC::Descriptor::Table::Routes() by Maintain Codegen Sync; do not edit rows by hand.
 pub const Const: &[(&str, &str)] = &[
 	("auth", "Auth"),
 	("debug", "Debug"),

@@ -79,7 +79,7 @@ pub fn Validate() -> Result<(), String> {
 		}
 	};
 
-	for Row in super::Routes::Const.iter() {
+	for Row in super::Routes::Const::Const.iter() {
 		Check("Shell", Row.Shell, Shell::Enum::From_Str(Row.Shell).is_some())?;
 
 		Check(
@@ -105,7 +105,7 @@ pub fn Validate() -> Result<(), String> {
 		}
 	}
 
-	for Row in super::Routes::Extra_Presets.iter() {
+	for Row in super::Routes::Extra_Presets::Const.iter() {
 		Check("Shell", Row.Shell, Shell::Enum::From_Str(Row.Shell).is_some())?;
 
 		Check(
@@ -131,7 +131,7 @@ pub fn Validate() -> Result<(), String> {
 		}
 	}
 
-	for Preset in super::Presets::Const.iter() {
+	for Preset in super::Presets::Const::Const.iter() {
 		Check("Shell", Preset.Shell, Shell::Enum::From_Str(Preset.Shell).is_some())?;
 
 		Check(

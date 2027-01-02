@@ -6,8 +6,8 @@
 //!   and `Compiles` (6) are the one canonical ordered dimension vocabulary for
 //!   routes, presets, profiles and grid projections.
 //! - `Validate()` checks that every list is non-empty, unique and set-equal to
-//!   the values actually used by `Routes::Const`, `Routes::Extra_Presets`,
-//!   `Presets::Const` and `RouteShell::Table::Const`.
+//!   the values actually used by `Routes::Const::Const`, `Routes::Extra_Presets::Const`,
+//!   `Presets::Const::Const` and `RouteShell::Table::Const`.
 //! - Water's combination grid uses ordered prefixes of `Workbenches` (6) and
 //!   `ExtensionHosts` (5); the remaining values (`Embedded`, `RemoteWeb`,
 //!   `CocoonInProcess`) are the documented finer values emitted under
@@ -129,7 +129,7 @@ pub fn Validate() -> Result<(), String> {
 		}
 	};
 
-	for Row in super::Routes::Const.iter() {
+	for Row in super::Routes::Const::Const.iter() {
 		Observe(Row.Shell, Row.Workbench, Row.ExtensionHost, Row.Transport);
 
 		for Atom in Row.Compile {
@@ -139,7 +139,7 @@ pub fn Validate() -> Result<(), String> {
 		}
 	}
 
-	for Row in super::Routes::Extra_Presets.iter() {
+	for Row in super::Routes::Extra_Presets::Const.iter() {
 		Observe(Row.Shell, Row.Workbench, Row.ExtensionHost, Row.Transport);
 
 		for Atom in Row.Compile {
@@ -149,7 +149,7 @@ pub fn Validate() -> Result<(), String> {
 		}
 	}
 
-	for Preset in super::Presets::Const.iter() {
+	for Preset in super::Presets::Const::Const.iter() {
 		Observe(Preset.Shell, Preset.Workbench, Preset.ExtensionHost, Preset.Transport);
 
 		for Atom in Preset.Compile {

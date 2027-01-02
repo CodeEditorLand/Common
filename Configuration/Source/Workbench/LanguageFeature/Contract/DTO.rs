@@ -7,7 +7,8 @@
 //!   - `Completion`: `CompletionContext`, `CompletionItem`, `CompletionList`.
 //!   - `Span`: `HoverResult`, `MarkdownString`, `Location`, `Position`,
 //!     `Range`, `TextEdit`.
-//!   - `Language`: `LanguageStatusItem`, `ProviderType`, `SyntaxHighlighting`.
+//!   - `Language`: `LanguageStatusItem`, `ProviderType`, `SemanticTokenLegend`,
+//!     `SyntaxHighlighting`.
 //! - `MUST NOT` define items here; each child owns its serializable shape and
 //!   refusals.
 //!

@@ -2,17 +2,20 @@
 //!
 //! ## Contract
 //!
-//! - `Routes::Const`: the 52 numbered route rows (`R1`-`R50` plus the two `R24`
-//!   variants) with dimensions, typed `Axes`, closed policy, status, title and
-//!   notes. `Presets::Rows: [Presets::Row; 37]` is the one authored route
-//!   preset, alias and extra-preset table; `Presets::Const: [Row; 23]`,
-//!   `Routes::Named_Rows: [Row; 35]`, `Routes::Extra_Presets: [Row; 2]` and
-//!   `Routes::Representative: [(&str, &str); 23]` are derived views preserving
-//!   `Routes::Rows()` order. `Routes::Rows()` returns all 87 `(Name, Policy)`
-//!   rows in canonical order; `Routes::Find`, `Find_Named`, `Find_Extra_Preset`,
-//!   `Policy_Of`, `Shape_Of`, `Preset_Shape`, `All_Presets` (25 presets) and
-//!   `Validate` are the one accessor surface. `Representative_Of` resolves one
-//!   representative Wind route id (unknown names fall back to `R3`).
+//! - `Routes::Const::Const`: the 52 numbered route rows (`R1`-`R50` plus the two `R24`
+//!   variants) with dimensions, typed `Axes::Struct`, closed policy, status, title
+//!   and notes. `Presets::Rows::Const: [Presets::Row::Struct; 37]` is the one
+//!   authored route preset, alias and extra-preset table;
+//!   `Presets::Const::Const: [Presets::Row::Struct; 23]`,
+//!   `Routes::Named_Rows::Const: [Presets::Row::Struct; 35]`,
+//!   `Routes::Extra_Presets::Const: [Presets::Row::Struct; 2]` and
+//!   `Routes::Representative::Const: [(&str, &str); 23]` are derived views
+//!   preserving `Routes::Rows::Fn()` order. `Routes::Rows::Fn()` returns all 87
+//!   `(Name, Policy)` rows in canonical order; `Routes::Find::Fn`,
+//!   `Find_Named::Fn`, `Find_Extra_Preset::Fn`, `Policy_Of::Fn`, `Shape_Of::Fn`,
+//!   `Preset_Shape::Fn`, `All_Presets::Fn` (25 presets) and `Validate::Fn` are the
+//!   one accessor surface. `Representative_Of::Fn` resolves one representative
+//!   Wind route id (unknown names fall back to `R3`).
 //! - `Profiles::Const`: the 47 build profile -> route preset rows (with the 9
 //!   configured Wind profiles folded from Maintain's retired
 //!   `EXTRA_PROFILES` mirror).
@@ -22,7 +25,7 @@
 //!   Wind and Cocoon project.
 //! - `Dimension::{Shell,Workbench,ExtensionHost,Transport,Compile}` are the closed
 //!   route dimension families; `Dimensions` owns their canonical ordered lists.
-//! - `MUST` keep `Routes::Const` and `Presets::Rows` as the single authored
+//! - `MUST` keep `Routes::Const::Const` and `Presets::Rows::Const` as the single authored
 //!   sources: Mountain route lookups, Vine `Route::Table::{Routes, Profiles,
 //!   Overlays}`, Cocoon `RoutePolicies`/`ProfilePresets`/`Overlays`/
 //!   `MountainPresets`, Wind route projections and Maintain's

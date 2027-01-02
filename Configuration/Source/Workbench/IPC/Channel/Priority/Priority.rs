@@ -8,96 +8,92 @@ impl Enum {
 		use Enum::*;
 
 		match self {
-			// --- Direct user action -> High ---
-			CommandsExecute
-			| CocoonExtensionHostMessage
-			| ExtensionsInstall
-			| ExtensionsUninstall
-			| ExtensionsReinstall
-			| FileRead
-			| FileReadBinary
-			| FileReadFile
-			| FileStat
-			| FileExists
-			| FileOpen
-			| FileWrite
-			| FileWriteBinary
-			| FileWriteFile
-			| FileDelete
-			| FileCopy
-			| FileMove
-			| FileRename
-			| FileMkdir
-			| KeybindingLookup
-			| MenubarUpdateMenubar
-			| ModelRevert
-			| ModelSetEncoding
-			| ModelSetReadonly
-			| ModelUpdateContent
-			| NativeOpenExternal
-			| NativeShowItemInFolder
-			| NotificationShow
-			| NotificationShowProgress
-			| NotificationUpdateProgress
-			| NotificationEndProgress
-			| TerminalCreate
-			| TerminalSendText
-			| TerminalShow
-			| TerminalHide
-			| TerminalDispose
-			| WorkSpacesEnterWorkSpace
-			| WorkSpacesAddFolder
-			| WorkSpacesRemoveFolder
-			| WorkSpacesCreateUntitledWorkSpace
-			| WorkSpacesDeleteUntitledWorkSpace => Lane::High,
-
-			// --- Background / deferrable -> Low ---
-			GitClone
-			| GitFetch
-			| GitPull
-			| GitRevListCount
-			| SearchFindFiles
-			| SearchFindInFiles
-			| WorkspaceFind
-			| WorkspaceFindFiles
-			| LogCreateLogger
-			| LogRegisterLogger
-			| LoggerCreateLogger
-			| LoggerCritical
-			| LoggerDebug
-			| LoggerDeregisterLogger
-			| LoggerError
-			| LoggerFlush
-			| LoggerGetLevel
-			| LoggerGetRegisteredLoggers
-			| LoggerInfo
-			| LoggerLog
-			| LoggerRegisterLogger
-			| LoggerSetLevel
-			| LoggerSetVisibility
-			| LoggerTrace
-			| LoggerWarn
-			| StorageOptimize
-			| UpdateCheckForUpdates
-			| UpdateDownloadUpdate
-			| UpdateApplyUpdate
-			| UpdateIsLatestVersion
-			| UpdateQuitAndInstall
-			| ExtensionsQuery
-			| ExtensionsGetRecommendations
-			| ExtensionsGetExtensions
-			| ExtensionsGetExtensionsControlManifest
-			| ExtensionsGetUninstalled
-			| ExtensionsUpdateMetadata
-			| DiagnosticLog
-			| StorageOnDidChangeItems
-			| StorageLogStorage
-			| WorkSpacesOnDidChangeWorkSpaceFolders
-			| WorkSpacesOnDidChangeWorkSpaceName => Lane::Low,
-
-			// --- Everything else -> Normal ---
-			_ => Lane::Normal,
-		}
+		// Generated from Common::IPC::Descriptor::Table::Channels() Priority; do not edit rows by hand.
+		CocoonExtensionHostMessage => Lane::High,
+		CommandsExecute => Lane::High,
+		ExtensionsInstall => Lane::High,
+		ExtensionsReinstall => Lane::High,
+		ExtensionsUninstall => Lane::High,
+		FileCopy => Lane::High,
+		FileDelete => Lane::High,
+		FileExists => Lane::High,
+		FileMkdir => Lane::High,
+		FileMove => Lane::High,
+		FileOpen => Lane::High,
+		FileRead => Lane::High,
+		FileReadBinary => Lane::High,
+		FileReadFile => Lane::High,
+		FileRename => Lane::High,
+		FileStat => Lane::High,
+		FileWrite => Lane::High,
+		FileWriteBinary => Lane::High,
+		FileWriteFile => Lane::High,
+		KeybindingLookup => Lane::High,
+		MenubarUpdateMenubar => Lane::High,
+		ModelRevert => Lane::High,
+		ModelSetEncoding => Lane::High,
+		ModelSetReadonly => Lane::High,
+		ModelUpdateContent => Lane::High,
+		NativeOpenExternal => Lane::High,
+		NativeShowItemInFolder => Lane::High,
+		NotificationEndProgress => Lane::High,
+		NotificationShow => Lane::High,
+		NotificationShowProgress => Lane::High,
+		NotificationUpdateProgress => Lane::High,
+		TerminalCreate => Lane::High,
+		TerminalDispose => Lane::High,
+		TerminalHide => Lane::High,
+		TerminalSendText => Lane::High,
+		TerminalShow => Lane::High,
+		WorkSpacesAddFolder => Lane::High,
+		WorkSpacesCreateUntitledWorkSpace => Lane::High,
+		WorkSpacesDeleteUntitledWorkSpace => Lane::High,
+		WorkSpacesEnterWorkSpace => Lane::High,
+		WorkSpacesRemoveFolder => Lane::High,
+		DiagnosticLog => Lane::Low,
+		ExtensionsGetExtensions => Lane::Low,
+		ExtensionsGetExtensionsControlManifest => Lane::Low,
+		ExtensionsGetRecommendations => Lane::Low,
+		ExtensionsGetUninstalled => Lane::Low,
+		ExtensionsQuery => Lane::Low,
+		ExtensionsUpdateMetadata => Lane::Low,
+		GitClone => Lane::Low,
+		GitFetch => Lane::Low,
+		GitPull => Lane::Low,
+		GitRevListCount => Lane::Low,
+		LogCreateLogger => Lane::Low,
+		LogRegisterLogger => Lane::Low,
+		LoggerCreateLogger => Lane::Low,
+		LoggerCritical => Lane::Low,
+		LoggerDebug => Lane::Low,
+		LoggerDeregisterLogger => Lane::Low,
+		LoggerError => Lane::Low,
+		LoggerFlush => Lane::Low,
+		LoggerGetLevel => Lane::Low,
+		LoggerGetRegisteredLoggers => Lane::Low,
+		LoggerInfo => Lane::Low,
+		LoggerLog => Lane::Low,
+		LoggerRegisterLogger => Lane::Low,
+		LoggerSetLevel => Lane::Low,
+		LoggerSetVisibility => Lane::Low,
+		LoggerTrace => Lane::Low,
+		LoggerWarn => Lane::Low,
+		SearchFindFiles => Lane::Low,
+		SearchFindInFiles => Lane::Low,
+		StorageOptimize => Lane::Low,
+		StorageOnDidChangeItems => Lane::Low,
+		StorageLogStorage => Lane::Low,
+		UpdateApplyUpdate => Lane::Low,
+		UpdateCheckForUpdates => Lane::Low,
+		UpdateDownloadUpdate => Lane::Low,
+		UpdateIsLatestVersion => Lane::Low,
+		UpdateQuitAndInstall => Lane::Low,
+		WorkSpacesOnDidChangeWorkSpaceFolders => Lane::Low,
+		WorkSpacesOnDidChangeWorkSpaceName => Lane::Low,
+		WorkspaceFind => Lane::Low,
+		WorkspaceFindFiles => Lane::Low,
+		_ => Lane::Normal,
+	}
 	}
 }
 

@@ -112,8 +112,10 @@ with `TypeID = NoticeID`/`EntityID`, `TypeRegistry`, `TypeGraph`, `TypeSchema`,
 `TypeInstance`, `TypeRelation`, `TypeFamily`, `TypeCategory`, `MetaType`,
 `TypeRole`, `Capability`, `UniversalType`) lives at
 `Substrate/Carrier/Source/Ontology.rs` + `Source/Ontology/**`, re-exported at
-the `Carrier` root and through `Common::Notice`; its typed migration manifest
-lives at `Substrate/Carrier/Source/Ontology/Migration.rs` + `Migration/**`.
+the `Carrier` root and through `Common::Notice`; its migration owner lives at
+`Substrate/Carrier/Source/Ontology/Migration.rs` + `Migration/**` (curated
+metadata rows keyed by stable `TypeID`; derived file/module/declaration
+inventory from `Maintain.SourceInventory`).
 Behavior contracts for the row/alias/link/facet/channel/measurement model live
 in `Element/Common/Test/TypeSystem.rs` + `Test/TypeSystem/**`; Surface behavior
 contracts live in `Configuration/Source/Surface/Test.rs`. See [Container /
