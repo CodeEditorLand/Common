@@ -5,17 +5,19 @@
 //! - `Rows(&[Row::Struct]) -> Vec<String>`: validates unique Channel variants/wires,
 //!   unique Event variants/wires and `sky://` scheme, unique Route/Binding/
 //!   Renderer rows, closed route kind/reason/owner fields, non-empty required
-//!   fields, DisabledWire referents against Channel wires, and Binding/
-//!   RendererEvent referents against SkyEvent wires.
+//!   fields, DisabledWire referents against Channel wires, Binding/
+//!   RendererEvent referents against SkyEvent wires, mandatory Channel Dispatch/
+//!   Target fields, and CommandSpec channel/args/target/capability/context/contract
+//!   invariants.
 //! - `Fn() -> Vec<String>`: validates `Table::Rows()`.
 //! - Pure and read-only; no filesystem, no gate registration (task-249 owns the
 //!   single coverage validator entry).
 //!
 //! ## Limits
 //!
-//! - This slice validates the populated identity/event/route/binding/renderer
-//!   rows; Channel dispatch-target and CommandSpec invariants arrive with
-//!   their rows.
+//! - Validates the Phase B table rows; the single cross-tree projection/handler
+//!   freshness check remains task-249 (folded by deletion/simplification, not a
+//!   new gate from this owner).
 
 use std::collections::BTreeSet;
 
@@ -85,8 +87,32 @@ pub fn Rows(Input: &[Row::Struct]) -> Vec<String> {
 					Findings.push(format!("descriptor: duplicate Channel wire `{}`", Each.Wire));
 				}
 
-				if Each.Route.is_some() || Each.Binding.is_some() || Each.Renderer.is_some() || Each.Command.is_some() {
+				if Each.Route.is_some() || Each.Binding.is_some() || Each.Renderer.is_some() {
 					Findings.push(format!("descriptor: Channel row `{}` carries a non-channel payload", Each.Key));
+				}
+
+				if Each.Dispatch.is_none() {
+					Findings.push(format!("descriptor: Channel row `{}` has no Dispatch class", Each.Key));
+				}
+
+				if Each.Target.trim().is_empty() {
+					Findings.push(format!("descriptor: Channel row `{}` has an empty Target", Each.Key));
+				}
+
+				if let Some(Command) = Each.Command {
+					if Command.Channel != Each.Variant {
+						Findings.push(format!("descriptor: CommandSpec `{}` channel field disagrees with row `{}`", Command.Channel, Each.Key));
+					}
+
+					if Command.ResultLayout.trim().is_empty() || Command.Target.trim().is_empty() || Command.Capability.trim().is_empty() || Command.Context.trim().is_empty() || Command.Contract.trim().is_empty() {
+						Findings.push(format!("descriptor: CommandSpec `{}` is missing result/target/capability/context/contract", Each.Key));
+					}
+
+					for Arg in Command.Args {
+						if Arg.Name.trim().is_empty() || Arg.Source.trim().is_empty() || Arg.Kind.trim().is_empty() {
+							Findings.push(format!("descriptor: CommandSpec `{}` has an incomplete argument", Each.Key));
+						}
+					}
 				}
 			},
 

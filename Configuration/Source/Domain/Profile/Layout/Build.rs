@@ -31,13 +31,13 @@ pub mod TargetDirectory {
 /// The knowledge store file under the repository target directory.
 pub mod StoreFile {
 	/// The knowledge store file under the repository target directory.
-	pub const Const: &str =
-		super::super::Resolve::Relative(super::super::Entry::StoreFile);
+	///
+	/// The path and selector shape are owned by `Hosted::Store_Path`; every
+	/// member delegates there so the store literal has one spelling.
+	pub const Const: &str = Hosted::Store_Path::Const;
 
 	/// Canonical store selector `<StoreFile>#<Label>` for one store section.
-	pub fn Selector(Label: &str) -> String {
-		format!("{}#{}", Const, Label)
-	}
+	pub fn Selector(Label: &str) -> String { Hosted::Store_Path::Selector(Label) }
 
 	/// Canonical derived-kind selector `<StoreFile>#Derived<Kind>` from the
 	/// Store kind row.
@@ -46,25 +46,20 @@ pub mod StoreFile {
 	}
 
 	/// Whether `Path` is a store selector (`<StoreFile>#...`).
-	pub fn Has_Selector(Path: &str) -> bool {
-		Path.strip_prefix(Const)
-			.is_some_and(|Rest| Rest.starts_with('#'))
-	}
+	pub fn Has_Selector(Path: &str) -> bool { Hosted::Store_Path::Has_Selector(Path) }
 
 	/// The selector label after `<StoreFile>#`, or `None` when `Path` is not a
 	/// store selector.
 	pub fn Strip_Selector(Path: &str) -> Option<&str> {
-		Path.strip_prefix(Const).and_then(|Rest| Rest.strip_prefix('#'))
+		Hosted::Store_Path::Strip_Selector(Path)
 	}
 
 	/// Whether `Path` is the store file itself or one of its selectors.
-	pub fn Is_Selector(Path: &str) -> bool {
-		Path == Const || Has_Selector(Path)
-	}
+	pub fn Is_Selector(Path: &str) -> bool { Hosted::Store_Path::Is_Selector(Path) }
 
 	/// Whether `Path` starts with the store file path (legacy prefix test).
 	pub fn Starts_With_Store(Path: &str) -> bool {
-		Path.starts_with(Const)
+		Hosted::Store_Path::Starts_With_Store(Path)
 	}
 }
 

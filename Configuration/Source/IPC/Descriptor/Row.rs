@@ -10,17 +10,17 @@
 //!   row slice.
 //! - `Kind`, `Priority`, `Direction`, `Dispatch`, `Route`, `Binding`,
 //!   `Renderer`: closed enums owned here, plain data with no Element dependency.
-//! - Constructors `Channel`, `Event`, `Alias`, `Predicate`, `Tier`, `Swallow`,
-//!   `StockChannel`, `DisabledWire`, `Pinned`, `ChannelEvent`, `RendererSend`,
-//!   `RendererEvent`, `RendererInternal`: build one row with empty deferred
-//!   fields.
+//! - Constructors `Channel`, `Channel_Owned`, `With_Command`, `Event`, `Alias`,
+//!   `Predicate`, `Tier`, `Swallow`, `StockChannel`, `DisabledWire`, `Pinned`,
+//!   `ChannelEvent`, `RendererSend`, `RendererEvent`, `RendererInternal`: build
+//!   one row; `Channel_Owned` carries dispatch/target/high-frequency and
+//!   `With_Command` attaches a `CommandSpec` to a Channel row.
 //!
 //! ## Limits
 //!
 //! - Data only; table construction/lookup lives in `Table`, validation in
-//!   `Validate`. Dispatch targets and CommandSpec rows are populated by the
-//!   follow-up row slice; existing carriers remain the live projections until
-//!   their cutover lands.
+//!   `Validate`. Existing carriers remain live projections until their cutover
+//!   lands.
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum Kind {
@@ -143,6 +143,28 @@ pub const fn Channel(Variant: &'static str, Wire: &'static str, Priority: Priori
 	let mut Row = Empty(Kind::Channel, Variant, Variant, Wire, "Channel");
 	Row.Priority = Priority;
 	Row
+}
+
+pub const fn Channel_Owned(
+	Variant: &'static str,
+	Wire: &'static str,
+	Priority: Priority,
+	Dispatch: Dispatch,
+	Target: &'static str,
+	HighFrequency: bool,
+) -> Struct {
+	let mut Row = Empty(Kind::Channel, Variant, Variant, Wire, "Channel");
+	Row.Priority = Priority;
+	Row.Dispatch = Some(Dispatch);
+	Row.Target = Target;
+	Row.HighFrequency = HighFrequency;
+	Row
+}
+
+pub const fn With_Command(Row: Struct, Command: CommandSpec) -> Struct {
+	let mut Out = Row;
+	Out.Command = Some(Command);
+	Out
 }
 
 pub const fn Event(Variant: &'static str, Wire: &'static str) -> Struct {

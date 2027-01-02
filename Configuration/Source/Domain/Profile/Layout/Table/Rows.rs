@@ -287,7 +287,7 @@ pub const All: &[Row] = &[
 
 		Base: Base::Repository,
 
-		Relative: "Target/Knowledge.redb",
+		Relative: Hosted::Store_Path::Const,
 	},
 	Row {
 		Entry: Entry::GeneratedDirectory,

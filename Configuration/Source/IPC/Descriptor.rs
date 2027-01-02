@@ -7,8 +7,12 @@
 //!   priority rows, 172 SkyEvent rows, 128 Route rows (Alias 8, Predicate 2,
 //!   Tier 20, Swallow 41, StockChannel 38, DisabledWire 15, Pinned 4), 20
 //!   ChannelEvent Binding rows and 9 Renderer rows (Send 3, Event 2,
-//!   Internal 4). `Table::{Channels,Events,Routes,Bindings,Renderers}` and the
-//!   by-variant/by-wire lookups expose typed views over that table.
+//!   Internal 4), plus full Channel Dispatch/Target/HighFrequency metadata
+//!   (187 MountainHandler including the 16 previously missing WIRE_OWNERS
+//!   handlers, 366 MountainPrefixArm, 3 NodeTier, 5 CocoonBridge, 21 DiscardAck,
+//!   15 Disabled; 19 high-frequency channels) and 170 CommandSpec payloads attached to their
+//!   Channel rows (12 File + 158 Domain). `Table::{Channels,Events,Routes, Bindings,Renderers,Commands}` and the by-variant/by-wire/Command lookups
+//!   expose typed views over that table.
 //! - `Row` owns the closed schema enums (`Kind`, `Priority`, `Direction`,
 //!   `Dispatch`, `Route`, `Binding`, `Renderer`) and the `CommandSpec`/
 //!   `CommandArg` shapes; `Validate::Rows`/`Validate::Fn` check table
@@ -20,11 +24,11 @@
 //!
 //! ## Limits
 //!
-//! - This first slice owns Channel identity/priority, SkyEvent, Route, Binding
-//!   and Renderer rows. Channel `Dispatch`/`Target` (handler/prefix/tier/
-//!   bridge/discard/disabled/custom/stub) and `CommandSpec` rows, generated
-//!   Rust/TS projections, CodegenSync/DeriveHandler readers and consumer
-//!   cutover remain for the follow-up slices in task-198/task-247/248/249.
+//! - This owner now holds the complete Phase B row data (Channel identity/
+//!   priority/dispatch/target/high-frequency, SkyEvent, Route, Binding, Renderer
+//!   and CommandSpec). Generated Rust/TS projections, CodegenSync/DeriveHandler
+//!   readers, consumer cutover, Notification wrapper fold and validator/gate
+//!   folding remain for the following Phase B work/tasks 247-249.
 //! - Pure data/validation only; it does not register a gate/validator (task-249
 //!   owns the single coverage gate entry) and changes no live carrier or
 //!   consumer behavior.
