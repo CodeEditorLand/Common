@@ -17,9 +17,12 @@
 //!   (`Storage`) and its `Docs`.
 //! - `Validate`: refuses a missing/duplicate family or name, empty owner,
 //!   storage or docs, and a selector flag on a selector-keyed family.
-//! - `Render_Rust` and `Render_TypeScript`: pure functions of `Rows`; Common's
-//!   build script validates the table, writes both checked-in projections and
-//!   reruns when this file changes.
+//! - `Render_Rust() -> Result<String, String>` and `Render_TypeScript() ->
+//!   String`: pure functions of `Rows`; the Rust projection is formatted
+//!   through strict `Hosted::Code::Try_Pretty` and returns a parse failure
+//!   instead of the raw token-stream fallback. Common's build script validates
+//!   the table, writes both checked-in projections and reruns when this file
+//!   changes.
 //! - Both projections expose the same family names, key kinds, canonical key
 //!   text (`handle:<n>`, `identifier:<text>`, `selector:<text>`), refusal codes
 //!   and duplicate/replace/unregister/release semantics.
@@ -194,10 +197,11 @@ fn Symbol(Family: Family) -> &'static str {
 	}
 }
 
-/// Renders the typed Rust adapter through `quote!` tokens formatted by
-/// `Hosted::Code::Pretty` (values quoted by `Hosted::Code::Literal`, no
-/// hand-built Rust source text).
-pub fn Render_Rust() -> String {
+/// Renders the typed Rust adapter through `quote!` tokens formatted by strict
+/// `Hosted::Code::Try_Pretty` (values quoted by `Hosted::Code::Literal`, no
+/// hand-built Rust source text); a parse failure is returned as `Err` instead
+/// of the unformatted token fallback.
+pub fn Render_Rust() -> Result<String, String> {
 	let Header: &str = "//! # ProviderRegistration: generated typed provider-registration adapters\n//!\n//! Projected from `Common::Provider::Registration` by Common's build script;\n//! consume through `Common::Generated::ProviderRegistration`. Do not edit by\n//! hand.\n";
 
 	let Schema_Value = Literal(Schema);
@@ -392,7 +396,7 @@ pub fn Render_Rust() -> String {
 		})
 		.collect();
 
-	Hosted::Code::Pretty::Fn(
+	Hosted::Code::Try_Pretty::Fn(
 		quote::quote! {
 			/// Schema identifier stamped into the projections.
 			pub const Schema: &str = #Schema_Value;
@@ -604,8 +608,13 @@ pub fn Render_Rust() -> String {
 				Refusal::Refusal,
 			};
 		},
-		Header,
 	)
+	.map(|Body| format!("{Header}\n{Body}"))
+	.map_err(|Why| {
+		format!(
+			"Common::Provider::Registration::Render_Rust: generated Rust projection does not parse as one Rust file: {Why}"
+		)
+	})
 }
 
 /// Quote one Rust string literal through `Hosted::Code::Literal` as tokens.
@@ -1231,11 +1240,15 @@ mod Test {
 
 	#[test]
 	fn RenderersAreDeterministicAndCarryEveryFamily() {
-		let Rust = Render_Rust();
+		let Rust = Render_Rust()
+			.expect("the provider-registration table renders one Rust file");
+
+		syn::parse_str::<syn::File>(&Rust)
+			.expect("the rendered Rust projection parses as one Rust file");
 
 		let TypeScript = Render_TypeScript();
 
-		assert_eq!(Rust, Render_Rust());
+		assert_eq!(Rust, Render_Rust().expect("deterministic Rust render"));
 
 		assert_eq!(TypeScript, Render_TypeScript());
 

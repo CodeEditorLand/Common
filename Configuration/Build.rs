@@ -25,7 +25,9 @@
 //!   the banner; JSDoc/TypeScript projections have no leading `//!` block and
 //!   keep the banner first.
 //! - Calls `Hosted::ErrorTaxonomy::Render::Rust::Fn` (Rust, formatted through
-//!   `Hosted::Code::Pretty`) and `Hosted::Provenance::Line::Versioned::Fn`
+//!   strict `Hosted::Code::Try_Pretty`, returning `Result` so a parse failure
+//!   fails this build before any projection is written and the previous
+//!   formatted file stays) and `Hosted::Provenance::Line::Versioned::Fn`
 //!   through the build-dependency; it never path-includes Hosted source. The
 //!   ErrorTaxonomy TypeScript renderers live at the consuming layer in
 //!   `Configuration/Source/ErrorTaxonomy/Render/{TypeScript,TypeScriptConstants,TypeScriptMessageCatalog}.rs`
@@ -74,8 +76,10 @@
 //!   main TypeScript projection) with `rerun-if-changed` on the policy barrel,
 //!   the policy leaf tree and the channel registry and write-if-changed so
 //!   unchanged inputs stay cached.
-//! - Refuses an invalid schema, table or policy or a projection write failure
-//!   (mechanism: `Result` propagated with `?`).
+//! - Refuses an invalid schema, table or policy, a strict Rust projection that
+//!   does not parse as one Rust file, or a projection write failure
+//!   (mechanism: `Result` propagated with `?`; a failed strict render writes
+//!   nothing, so the previous formatted projection stays).
 //!
 //! ## Limits
 //!
@@ -157,13 +161,13 @@ fn EmitErrorTaxonomy() -> Result<(), Box<dyn std::error::Error>> {
 
 	Watch_Existing(TaxonomyTree);
 
-	EmitProjection(
+	EmitRendered(
 		{
 			let Eliminated: &str =
 				"Configuration/Source/Generated/ErrorTaxonomy.rs";
 			Eliminated
 		},
-		&Hosted::ErrorTaxonomy::Render::Rust::Fn(),
+		Hosted::ErrorTaxonomy::Render::Rust::Fn(),
 	)?;
 
 	EmitProjection(
@@ -202,6 +206,22 @@ fn EmitProjection(Path: &str, Content: &str) -> std::io::Result<()> {
 	Hosted::File::Writes::WriteChanged::Fn(std::path::Path::new(Path), &Content)
 		.map(|_| ())
 		.map_err(|Cause| std::io::Error::new(std::io::ErrorKind::Other, Cause))
+}
+
+/// Emit one strictly rendered Rust projection. A renderer parse failure fails
+/// the build before the target file is touched, so the previous formatted
+/// projection stays in place instead of a raw token-stream fallback.
+fn EmitRendered(
+	Path: &str,
+	Rendered: Result<String, String>,
+) -> Result<(), Box<dyn std::error::Error>> {
+	let Content = Rendered.map_err(|Reason| {
+		std::io::Error::new(std::io::ErrorKind::InvalidData, Reason)
+	})?;
+
+	EmitProjection(Path, &Content)?;
+
+	Ok(())
 }
 
 /// Stamp the provenance banner into rendered projection text.
@@ -333,13 +353,13 @@ fn EmitProviderRegistration() -> Result<(), Box<dyn std::error::Error>> {
 		std::io::Error::new(std::io::ErrorKind::InvalidData, Reason)
 	})?;
 
-	EmitProjection(
+	EmitRendered(
 		{
 			let Eliminated: &str =
 				"Configuration/Source/Generated/ProviderRegistration.rs";
 			Eliminated
 		},
-		&ProviderRegistration::Render_Rust(),
+		ProviderRegistration::Render_Rust(),
 	)?;
 
 	EmitProjection(
@@ -370,13 +390,13 @@ fn EmitTransportPolicy() -> Result<(), Box<dyn std::error::Error>> {
 		std::io::Error::new(std::io::ErrorKind::InvalidData, Reason)
 	})?;
 
-	EmitProjection(
+	EmitRendered(
 		{
 			let Eliminated: &str =
 				"Configuration/Source/Generated/TransportPolicy.rs";
 			Eliminated
 		},
-		&TransportPolicy::Render::Rust::Fn(&Wires),
+		TransportPolicy::Render::Rust::Fn(&Wires),
 	)?;
 
 	EmitProjection(

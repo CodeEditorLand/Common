@@ -2,8 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Rust::Fn(&[String]) -> String`: renders the generated Rust
-//!   `Common::Generated::TransportPolicy` projection.
+//! - `Rust::Fn(&[String]) -> Result<String, String>`: renders the generated
+//!   Rust `Common::Generated::TransportPolicy` projection; a parse failure is
+//!   returned as `Err`.
 //! - `TypeScript::Fn(&[String]) -> String`: renders the main
 //!   `TransportPolicy.ts` channel projection.
 //! - `TypeScriptPolicy::Fn() -> String`: renders the compact

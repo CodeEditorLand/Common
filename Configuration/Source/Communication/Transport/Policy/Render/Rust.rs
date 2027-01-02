@@ -2,12 +2,13 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(&[String]) -> String`: renders the generated
+//! - `Fn(&[String]) -> Result<String, String>`: renders the generated
 //!   `Common::Generated::TransportPolicy` projection with packed columns, the
 //!   shared `STRINGS` pool, the sorted envelope/coalescing indices and the
 //!   channel wire rows from `Wires`, composed as `quote!` tokens through
 //!   `Hosted::Code` (`Pool`, `Literal`, `Ident`) and formatted through strict
-//!   `Hosted::Code::Try_Pretty` (syn + prettyplease).
+//!   `Hosted::Code::Try_Pretty` (syn + prettyplease); a parse failure is
+//!   returned as `Err` instead of the raw token-stream fallback.
 //! - Pure function; depends only on the authored tables and `Wires`.
 //!
 //! ## Limits
@@ -16,7 +17,7 @@
 //! - Generated formatting follows `Hosted::Code::Try_Pretty` (prettyplease).
 
 /// Render the generated Rust transport-policy projection.
-pub fn Fn(Wires: &[String]) -> String {
+pub fn Fn(Wires: &[String]) -> Result<String, String> {
 	const Header: &str = r#"//! # TransportPolicy: generated transport envelope, framing, correlation, cancellation, error, backpressure and coalescing policy
 //!
 //! Projected from `Common::Transport::Policy` and `Common::IPC::Channel` by Common's build script;
@@ -931,10 +932,13 @@ pub fn Fn(Wires: &[String]) -> String {
 		pub const WEB_SOCKET_ERROR_FIELD:&str = #WEB_SOCKET_ERROR_FIELD;
 	};
 
-	let Body = Hosted::Code::Try_Pretty::Fn(Tokens)
-		.expect("Transport::Policy Rust projection renders one Rust file");
+	let Body = Hosted::Code::Try_Pretty::Fn(Tokens).map_err(|Why| {
+		format!(
+			"Common::Communication::Transport::Policy::Render::Rust: generated Rust projection does not parse as one Rust file: {Why}"
+		)
+	})?;
 
-	[Header, Body.as_str()].join("\n")
+	Ok([Header, Body.as_str()].join("\n"))
 }
 
 use quote::quote;
