@@ -1,7 +1,7 @@
 //! # Telemetry::Schema::Row::Event::Table: the closed table of first-party telemetry events
 
 /// The closed table of first-party telemetry events.
-pub const Const: &[Struct] = &[
+pub const Const: &[Event] = &[
 	// Common::Telemetry capture shapes (tier templated).
 	Span::Fn(
 		"land:{tier}:session:start",

@@ -5,7 +5,7 @@
 //!
 //! ## Contract
 //!
-//! - `Event` is the closed enum generated from `Telemetry::Schema::EVENTS` and `MARKS`.
+//! - `Event` is the closed enum generated from `Telemetry::Schema::Row::Event::Table::Const` and `Telemetry::Schema::Mark::Table::Const`.
 //! - `ID`, `OTelName`, `OneDSName`, `Severity`, `Privacy`, `Kind` and `Properties` project each authored row.
 //! - `From_Str` and `Resolve` map wire ids back to the closed enum; `From_Str` binary-searches the sorted static-id index `EVENT_STATIC`, and `Validate_Properties` rejects unknown properties, missing required properties and mistyped values.
 //! - `Keys`, `OTelAttributes` and `OneDSKeys` are the generated constants consumers pass instead of hand strings.
@@ -352,17 +352,17 @@ impl Event {
 	}
 
 	/// Emitted record kind.
-	pub fn Kind(self) -> crate::Telemetry::Schema::EventKind {
+	pub fn Kind(self) -> crate::Telemetry::Schema::Vocabulary::EventKind::Enum {
 		Kind_Of(EVENT_KIND[self as usize])
 	}
 
 	/// Authored severity class.
-	pub fn Severity(self) -> crate::Telemetry::Schema::Severity {
+	pub fn Severity(self) -> crate::Telemetry::Schema::Vocabulary::Severity::Enum {
 		Severity_Of(EVENT_SEVERITY[self as usize])
 	}
 
 	/// Authored privacy class.
-	pub fn Privacy(self) -> crate::Telemetry::Schema::Privacy {
+	pub fn Privacy(self) -> crate::Telemetry::Schema::Vocabulary::Privacy::Enum {
 		Privacy_Of(EVENT_PRIVACY[self as usize])
 	}
 
@@ -377,7 +377,7 @@ impl Event {
 	}
 
 	/// Declared typed properties for the row.
-	pub fn Properties(self) -> &'static [crate::Telemetry::Schema::Property] {
+	pub fn Properties(self) -> &'static [crate::Telemetry::Schema::Row::Property::Struct] {
 		let Index = self as usize;
 		let Start = EVENT_PROP_START[Index] as usize;
 		let End = EVENT_PROP_START[Index + 1] as usize;
@@ -410,7 +410,7 @@ impl Event {
 			return Some(Found);
 		}
 
-		let Row = crate::Telemetry::Schema::Resolve(ID)?;
+		let Row = crate::Telemetry::Schema::Lookup::Event::Fn(ID)?;
 
 		match Row.Variant {
 			"SessionStart" => Some(Event::SessionStart),
@@ -421,8 +421,8 @@ impl Event {
 	}
 
 	/// Validate a property set against this row; unknown, missing required and mistyped values are refused.
-	pub fn Validate_Properties(self, Properties:&[(&str, &str)]) -> Result<(), crate::Telemetry::Schema::Refusal> {
-		crate::Telemetry::Schema::Validate_Properties(self.Properties(), Properties)
+	pub fn Validate_Properties(self, Properties:&[(&str, &str)]) -> Result<(), crate::Telemetry::Schema::Vocabulary::Refusal::Enum> {
+		crate::Telemetry::Schema::Validate::Properties::Fn(self.Properties(), Properties)
 	}
 }
 
@@ -812,46 +812,46 @@ const fn Text(Pool:&[&'static str], Column:&[u16], Index:usize) -> &'static str 
 	Pool[Column[Index] as usize]
 }
 
-const fn Kind_Of(Code:u16) -> crate::Telemetry::Schema::EventKind {
+const fn Kind_Of(Code:u16) -> crate::Telemetry::Schema::Vocabulary::EventKind::Enum {
 	match Code {
-		0 => crate::Telemetry::Schema::EventKind::Span,
-		1 => crate::Telemetry::Schema::EventKind::Event,
-		_ => crate::Telemetry::Schema::EventKind::Mark,
+		0 => crate::Telemetry::Schema::Vocabulary::EventKind::Enum::Span,
+		1 => crate::Telemetry::Schema::Vocabulary::EventKind::Enum::Event,
+		_ => crate::Telemetry::Schema::Vocabulary::EventKind::Enum::Mark,
 	}
 }
 
-const fn Severity_Of(Code:u16) -> crate::Telemetry::Schema::Severity {
+const fn Severity_Of(Code:u16) -> crate::Telemetry::Schema::Vocabulary::Severity::Enum {
 	match Code {
-		0 => crate::Telemetry::Schema::Severity::Debug,
-		1 => crate::Telemetry::Schema::Severity::Info,
-		2 => crate::Telemetry::Schema::Severity::Warn,
-		_ => crate::Telemetry::Schema::Severity::Error,
+		0 => crate::Telemetry::Schema::Vocabulary::Severity::Enum::Debug,
+		1 => crate::Telemetry::Schema::Vocabulary::Severity::Enum::Info,
+		2 => crate::Telemetry::Schema::Vocabulary::Severity::Enum::Warn,
+		_ => crate::Telemetry::Schema::Vocabulary::Severity::Enum::Error,
 	}
 }
 
-const fn Privacy_Of(Code:u16) -> crate::Telemetry::Schema::Privacy {
+const fn Privacy_Of(Code:u16) -> crate::Telemetry::Schema::Vocabulary::Privacy::Enum {
 	match Code {
-		0 => crate::Telemetry::Schema::Privacy::Public,
-		1 => crate::Telemetry::Schema::Privacy::Operational,
-		2 => crate::Telemetry::Schema::Privacy::Identifier,
-		_ => crate::Telemetry::Schema::Privacy::Sensitive,
+		0 => crate::Telemetry::Schema::Vocabulary::Privacy::Enum::Public,
+		1 => crate::Telemetry::Schema::Vocabulary::Privacy::Enum::Operational,
+		2 => crate::Telemetry::Schema::Vocabulary::Privacy::Enum::Identifier,
+		_ => crate::Telemetry::Schema::Vocabulary::Privacy::Enum::Sensitive,
 	}
 }
 
-const fn Property_Type_Of(Code:u16) -> crate::Telemetry::Schema::PropertyType {
+const fn Property_Type_Of(Code:u16) -> crate::Telemetry::Schema::Vocabulary::PropertyType::Enum {
 	match Code {
-		0 => crate::Telemetry::Schema::PropertyType::String,
-		1 => crate::Telemetry::Schema::PropertyType::Integer,
-		_ => crate::Telemetry::Schema::PropertyType::Boolean,
+		0 => crate::Telemetry::Schema::Vocabulary::PropertyType::Enum::String,
+		1 => crate::Telemetry::Schema::Vocabulary::PropertyType::Enum::Integer,
+		_ => crate::Telemetry::Schema::Vocabulary::PropertyType::Enum::Boolean,
 	}
 }
 
-const fn Build_Properties() -> [crate::Telemetry::Schema::Property; 63] {
-	let mut Rows:[crate::Telemetry::Schema::Property; 63] = [crate::Telemetry::Schema::Property {
+const fn Build_Properties() -> [crate::Telemetry::Schema::Row::Property::Struct; 63] {
+	let mut Rows:[crate::Telemetry::Schema::Row::Property::Struct; 63] = [crate::Telemetry::Schema::Row::Property::Struct {
 		Key:"",
-		Type:crate::Telemetry::Schema::PropertyType::String,
+		Type:crate::Telemetry::Schema::Vocabulary::PropertyType::Enum::String,
 		Required:false,
-		Privacy:crate::Telemetry::Schema::Privacy::Public,
+		Privacy:crate::Telemetry::Schema::Vocabulary::Privacy::Enum::Public,
 		OTelAttribute:"",
 		OneDSKey:"",
 	}; 63];
@@ -859,7 +859,7 @@ const fn Build_Properties() -> [crate::Telemetry::Schema::Property; 63] {
 	let mut Index = 0usize;
 
 	while Index < 63 {
-		Rows[Index] = crate::Telemetry::Schema::Property {
+		Rows[Index] = crate::Telemetry::Schema::Row::Property::Struct {
 			Key:Text(STRINGS, PROP_KEY, Index),
 			Type:Property_Type_Of(PROP_TYPE[Index]),
 			Required:PROP_REQUIRED[Index] != 0,
@@ -874,7 +874,7 @@ const fn Build_Properties() -> [crate::Telemetry::Schema::Property; 63] {
 	Rows
 }
 
-const PROPERTIES:&[crate::Telemetry::Schema::Property] = &Build_Properties();
+const PROPERTIES:&[crate::Telemetry::Schema::Row::Property::Struct] = &Build_Properties();
 
 /// Generated property-key constants; pass these instead of hand strings.
 pub mod Keys {
@@ -1100,21 +1100,21 @@ pub const MAPPINGS:&[Mapping] = &Build_Mappings();
 
 /// OTel span name for a session-start event of one tier.
 pub fn SessionStartName(Tier:&str) -> String {
-	crate::Telemetry::Schema::SessionStartName(Tier)
+	crate::Telemetry::Schema::Name::SessionStart::Fn(Tier)
 }
 
 /// OTel span name for an error event of one tier.
 pub fn ErrorName(Tier:&str) -> String {
-	crate::Telemetry::Schema::ErrorName(Tier)
+	crate::Telemetry::Schema::Name::Error::Fn(Tier)
 }
 
 /// OTel span name for one Mountain IPC invocation outcome.
 pub fn IPCSpanName(Command:&str, Error:bool) -> String {
-	crate::Telemetry::Schema::IPCSpanName(Command, Error)
+	crate::Telemetry::Schema::Name::IPCSpan::Fn(Command, Error)
 }
 
 /// Validate one wire event id and its properties against the schema.
-pub fn Validate_Event(ID:&str, Properties:&[(&str, &str)]) -> Result<(), crate::Telemetry::Schema::Refusal> {
-	crate::Telemetry::Schema::Validate_Event(ID, Properties)
+pub fn Validate_Event(ID:&str, Properties:&[(&str, &str)]) -> Result<(), crate::Telemetry::Schema::Vocabulary::Refusal::Enum> {
+	crate::Telemetry::Schema::Validate::Event::Fn(ID, Properties)
 }
 
