@@ -31,8 +31,10 @@
 //!   through the build-dependency; it never path-includes Hosted source. The
 //!   ErrorTaxonomy TypeScript renderers live at the consuming layer in
 //!   `Configuration/Source/ErrorTaxonomy/Render/{TypeScript,TypeScriptConstants,TypeScriptMessageCatalog}.rs`
-//!   because `Hosted` sits below `Syntactic`; they read the Hosted row table
-//!   and are path-included below like the MIME TypeScript leaf.
+//!   with the shared typed-section helpers in
+//!   `Configuration/Source/ErrorTaxonomy/Render/Emit.rs` because `Hosted` sits
+//!   below `Syntactic`; they read the Hosted row table and are path-included
+//!   below like the MIME TypeScript leaf.
 //! - Emits the generated Common TypeScript bare MIME lookup
 //!   (`TypeScript/Generated/MIME.ts`) from the canonical
 //!   `Substrate/Hosted/Source/MIME/FromExtension.rs` table through Common's
@@ -317,13 +319,13 @@ fn EmitTelemetrySchema() -> Result<(), Box<dyn std::error::Error>> {
 		std::io::Error::new(std::io::ErrorKind::InvalidData, Reason)
 	})?;
 
-	EmitProjection(
+	EmitRendered(
 		{
 			let Eliminated: &str =
 				"Configuration/Source/Generated/TelemetrySchema.rs";
 			Eliminated
 		},
-		&TelemetrySchema::Render::Rust::Fn(),
+		TelemetrySchema::Render::Rust::Fn(),
 	)?;
 
 	EmitProjection(
