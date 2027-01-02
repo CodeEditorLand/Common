@@ -120,11 +120,11 @@ with `ALL`/`As_Str`/`From_Str`), `TypeDescriptor` =
 `Validate_Field`, `Validate_Slot`, `Validate_Classification`, `Is_Acyclic`, plus
 `Container_Profile`/
 `Notice_Profile`/`Container_Roles`/`Notice_Roles`/`Container_Capabilities`/
-`Notice_Capabilities`. The migration owner lives at
-`Substrate/Carrier/Source/Ontology/Migration.rs` + `Migration/**`
-(`MigrationStatus::Enum`, `CompatibilityRequirement::Enum`; curated rows keyed
-by stable `TypeID`, derived `Inventory::Snapshot` rows from
-`Maintain.SourceInventory`). See [Container / Carrier Algebra][LandAlgebra].
+`Notice_Capabilities`. The derived inventory owner lives at
+`Substrate/Carrier/Source/Ontology/Migration.rs` + `Migration/Inventory/**`
+(derived `Inventory::Snapshot` rows from `Maintain.SourceInventory`; the legacy
+curated migration manifest and its rename machinery are retired). See
+[Container / Carrier Algebra][LandAlgebra].
 
 ---
 
