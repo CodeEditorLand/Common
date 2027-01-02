@@ -132,24 +132,24 @@ pub fn Validate() -> Result<(), String> {
 	}
 
 	for Preset in super::Presets::Const.iter() {
- 		Check("Shell", Preset.Shell, Shell::Enum::From_Str(Preset.Shell).is_some())?;
+		Check("Shell", Preset.Shell, Shell::Enum::From_Str(Preset.Shell).is_some())?;
 
 		Check(
 			"Workbench",
- 			Preset.Workbench,
- 			Workbench::Enum::From_Str(Preset.Workbench).is_some(),
+			Preset.Workbench,
+			Workbench::Enum::From_Str(Preset.Workbench).is_some(),
 		)?;
 
 		Check(
 			"ExtensionHost",
- 			Preset.ExtensionHost,
- 			ExtensionHost::Enum::From_Str(Preset.ExtensionHost).is_some(),
+			Preset.ExtensionHost,
+			ExtensionHost::Enum::From_Str(Preset.ExtensionHost).is_some(),
 		)?;
 
 		Check(
 			"Transport",
- 			Preset.Transport,
- 			Transport::Enum::From_Str(Preset.Transport).is_some(),
+			Preset.Transport,
+			Transport::Enum::From_Str(Preset.Transport).is_some(),
 		)?;
 
 		for Atom in Preset.Compile {

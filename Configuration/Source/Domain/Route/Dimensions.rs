@@ -108,7 +108,7 @@ pub fn Validate() -> Result<(), String> {
 
 	let mut Seen_Transports: Vec<&str> = Vec::new();
 
- 	let mut Seen_Compiles: Vec<&str> = Vec::new();
+	let mut Seen_Compiles: Vec<&str> = Vec::new();
 
 	let mut Observe = |Shell: &'static str,
 
@@ -134,7 +134,7 @@ pub fn Validate() -> Result<(), String> {
 
 		for Atom in Row.Compile {
 			if !Seen_Compiles.contains(Atom) {
-				Seen_Compiles.push(Atom);
+				Seen_Compiles.push(*Atom);
 			}
 		}
 	}
@@ -144,25 +144,25 @@ pub fn Validate() -> Result<(), String> {
 
 		for Atom in Row.Compile {
 			if !Seen_Compiles.contains(Atom) {
-				Seen_Compiles.push(Atom);
+				Seen_Compiles.push(*Atom);
 			}
 		}
 	}
 
 	for Preset in super::Presets::Const.iter() {
- 		Observe(Preset.Shell, Preset.Workbench, Preset.ExtensionHost, Preset.Transport);
+		Observe(Preset.Shell, Preset.Workbench, Preset.ExtensionHost, Preset.Transport);
 
 		for Atom in Preset.Compile {
 			if !Seen_Compiles.contains(Atom) {
-				Seen_Compiles.push(Atom);
+				Seen_Compiles.push(*Atom);
 			}
 		}
- 	}
+	}
 
 	for Row in super::super::RouteShell::Table::Const.iter() {
 		for Atom in Row.Compile {
 			if !Seen_Compiles.contains(Atom) {
-				Seen_Compiles.push(Atom);
+				Seen_Compiles.push(*Atom);
 			}
 		}
 	}

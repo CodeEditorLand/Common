@@ -218,7 +218,7 @@ pub const Const: [Overlay; 18] = [
 
 		Tiers: &[],
 	},
- 	Overlay {
+	Overlay {
 		Name: "Reactor",
 
 		Preset: None,
@@ -228,7 +228,7 @@ pub const Const: [Overlay; 18] = [
 		ProductFlavor: "",
 
 		Tiers: &[],
- 	},
+	},
 	Overlay {
 		Name: "RustOnly",
 

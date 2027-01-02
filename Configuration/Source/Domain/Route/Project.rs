@@ -493,15 +493,15 @@ pub fn Dimension_TypeScript(Name: &str) -> Option<String> {
 			)
 		},
 
- 		"Compile" => {
- 			(
- 				"Compile dimension: which Rest flavour/compile output the route needs.",
- 				super::Dimension::Compile::Enum::ALL
- 					.iter()
- 					.map(|Each| Each.As_Str())
- 					.collect(),
- 			)
- 		},
+		"Compile" => {
+			(
+				"Compile dimension: which Rest flavour/compile output the route needs.",
+				super::Dimension::Compile::Enum::ALL
+					.iter()
+					.map(|Each| Each.As_Str())
+					.collect(),
+			)
+		},
 
 		_ => return None,
 	};
@@ -728,170 +728,170 @@ pub fn Overlays() -> String {
 /// Renders Cocoon's `ProfilePresets.ts` projection: every build profile mapped
 /// onto its route preset.
 pub fn ProfilePresets() -> String {
- 	let Source = "Common::Domain::Route::Profiles";
+	let Source = "Common::Domain::Route::Profiles";
 
- 	let mut Out = String::new();
+	let mut Out = String::new();
 
- 	Out.push_str(&Header(
- 		"Cocoon/Source/Configuration/Route/Value/ProfilePresets.ts",
- 		"build profile to route preset mapping.",
- 		Source,
- 		"Configuration/Route/Value/ProfilePresets",
- 	));
+	Out.push_str(&Header(
+		"Cocoon/Source/Configuration/Route/Value/ProfilePresets.ts",
+		"build profile to route preset mapping.",
+		Source,
+		"Configuration/Route/Value/ProfilePresets",
+	));
 
- 	Out.push_str(crate::Generated::TS_Container_Import);
+	Out.push_str(crate::Generated::TS_Container_Import);
 
- 	Out.push_str("/** Typed body of one profile preset row: the flat wire key `Profile` stays verbatim. */\n");
+	Out.push_str("/** Typed body of one profile preset row: the flat wire key `Profile` stays verbatim. */\n");
 
- 	Out.push_str("export interface RouteRowBody {\n\treadonly Profile: string;\n\n\treadonly Preset: string;\n}\n\n");
+	Out.push_str("export interface RouteRowBody {\n\treadonly Profile: string;\n\n\treadonly Preset: string;\n}\n\n");
 
- 	Out.push_str(Kind_Block());
+	Out.push_str(Kind_Block());
 
- 	Out.push_str(&Origin_Line(Source));
+	Out.push_str(&Origin_Line(Source));
 
- 	Out.push_str("/** Canonical profile preset rows: `ProfilePreset:<Profile>` mapped to its route preset. */\n");
+	Out.push_str("/** Canonical profile preset rows: `ProfilePreset:<Profile>` mapped to its route preset. */\n");
 
- 	Out.push_str("export const ProfilePresetRows: readonly RouteRow[] = [\n");
+	Out.push_str("export const ProfilePresetRows: readonly RouteRow[] = [\n");
 
- 	for (Profile, Preset) in super::Profiles::Const {
- 		let Body = format!(
- 			"Profile: \"{}\", Preset: \"{}\"",
- 			Quote(Profile),
- 			Quote(Preset)
- 		);
+	for (Profile, Preset) in super::Profiles::Const {
+		let Body = format!(
+			"Profile: \"{}\", Preset: \"{}\"",
+			Quote(Profile),
+			Quote(Preset)
+		);
 
- 		let _ = write!(
- 			Out,
- 			"\tCreateRouteRow(\"ProfilePreset:{}\", {{ {} }}, {{ Origin: RouteOrigin }}),\n",
- 			Quote(Profile),
- 			Body
- 		);
- 	}
+		let _ = write!(
+			Out,
+			"\tCreateRouteRow(\"ProfilePreset:{}\", {{ {} }}, {{ Origin: RouteOrigin }}),\n",
+			Quote(Profile),
+			Body
+		);
+	}
 
- 	Out.push_str("];\n\n");
+	Out.push_str("];\n\n");
 
- 	Out.push_str("/** Flat wire keys (profile names) mapped verbatim to canonical rows. */\n");
+	Out.push_str("/** Flat wire keys (profile names) mapped verbatim to canonical rows. */\n");
 
- 	Out.push_str("export const ProfilePresets: Readonly<Record<string, RouteRow>> = Object.fromEntries(\n\tProfilePresetRows.map((Row): [string, RouteRow] => [Row.Body.Profile, Row]),\n);\n\nexport default ProfilePresets;\n");
+	Out.push_str("export const ProfilePresets: Readonly<Record<string, RouteRow>> = Object.fromEntries(\n\tProfilePresetRows.map((Row): [string, RouteRow] => [Row.Body.Profile, Row]),\n);\n\nexport default ProfilePresets;\n");
 
- 	Out
+	Out
 }
 
 /// Renders Cocoon's `Overlays.ts` projection: every `.env.Land.*` overlay and
 /// its optional implied route preset.
 pub fn CocoonOverlays() -> String {
- 	let Source = "Common::Domain::Route::Overlays";
+	let Source = "Common::Domain::Route::Overlays";
 
- 	let mut Out = String::new();
+	let mut Out = String::new();
 
- 	Out.push_str(&Header(
- 		"Cocoon/Source/Configuration/Route/Value/Overlays.ts",
- 		"`.env.Land.*` overlays to implied route presets.",
- 		Source,
- 		"Configuration/Route/Value/Overlays",
- 	));
+	Out.push_str(&Header(
+		"Cocoon/Source/Configuration/Route/Value/Overlays.ts",
+		"`.env.Land.*` overlays to implied route presets.",
+		Source,
+		"Configuration/Route/Value/Overlays",
+	));
 
- 	Out.push_str(crate::Generated::TS_Container_Import);
+	Out.push_str(crate::Generated::TS_Container_Import);
 
- 	Out.push_str("/** Typed body of one overlay preset row: the flat wire key `Name` stays verbatim. */\n");
+	Out.push_str("/** Typed body of one overlay preset row: the flat wire key `Name` stays verbatim. */\n");
 
- 	Out.push_str("export interface RouteRowBody {\n\treadonly Name: string;\n\n\treadonly Preset?: string;\n}\n\n");
+	Out.push_str("export interface RouteRowBody {\n\treadonly Name: string;\n\n\treadonly Preset?: string;\n}\n\n");
 
- 	Out.push_str(Kind_Block());
+	Out.push_str(Kind_Block());
 
- 	Out.push_str(&Origin_Line(Source));
+	Out.push_str(&Origin_Line(Source));
 
- 	Out.push_str("/** Canonical overlay preset rows: `RouteOverlay:<Name>` with an optional implied preset. */\n");
+	Out.push_str("/** Canonical overlay preset rows: `RouteOverlay:<Name>` with an optional implied preset. */\n");
 
- 	Out.push_str("export const OverlayRows: readonly RouteRow[] = [\n");
+	Out.push_str("export const OverlayRows: readonly RouteRow[] = [\n");
 
- 	for Row in super::Overlays::Const {
- 		let Preset = match Row.Preset {
- 			Some(Preset) => format!(", Preset: \"{}\"", Quote(Preset)),
+	for Row in super::Overlays::Const {
+		let Preset = match Row.Preset {
+			Some(Preset) => format!(", Preset: \"{}\"", Quote(Preset)),
 
- 			None => String::new(),
- 		};
+			None => String::new(),
+		};
 
- 		let Body = format!("Name: \"{}\"{}", Quote(Row.Name), Preset);
+		let Body = format!("Name: \"{}\"{}", Quote(Row.Name), Preset);
 
- 		let _ = write!(
- 			Out,
- 			"\tCreateRouteRow(\"RouteOverlay:{}\", {{ {} }}, {{ Origin: RouteOrigin }}),\n",
- 			Quote(Row.Name),
- 			Body
- 		);
- 	}
+		let _ = write!(
+			Out,
+			"\tCreateRouteRow(\"RouteOverlay:{}\", {{ {} }}, {{ Origin: RouteOrigin }}),\n",
+			Quote(Row.Name),
+			Body
+		);
+	}
 
- 	Out.push_str("];\n\n");
+	Out.push_str("];\n\n");
 
- 	Out.push_str("/** Flat wire keys (overlay names) mapped verbatim to canonical rows. */\n");
+	Out.push_str("/** Flat wire keys (overlay names) mapped verbatim to canonical rows. */\n");
 
- 	Out.push_str("export const Overlays: Readonly<Record<string, RouteRow>> = Object.fromEntries(\n\tOverlayRows.map((Row): [string, RouteRow] => [Row.Body.Name, Row]),\n);\n\nexport default Overlays;\n");
+	Out.push_str("export const Overlays: Readonly<Record<string, RouteRow>> = Object.fromEntries(\n\tOverlayRows.map((Row): [string, RouteRow] => [Row.Body.Name, Row]),\n);\n\nexport default Overlays;\n");
 
- 	Out
+	Out
 }
 
 /// Renders Cocoon's `MountainPresets.ts` projection: the 23 canonical preset
 /// rows with their dimensions and compile atoms.
 pub fn MountainPresets() -> String {
- 	let Source = "Common::Domain::Route::Presets";
+	let Source = "Common::Domain::Route::Presets";
 
- 	let mut Rows: Vec<&super::Presets::Row> = super::Presets::Const
- 		.iter()
- 		.filter(|Each| matches!(Each.Kind, super::Presets::Kind::Preset))
- 		.collect();
+	let mut Rows: Vec<&super::Presets::Row> = super::Presets::Const
+		.iter()
+		.filter(|Each| matches!(Each.Kind, super::Presets::Kind::Preset))
+		.collect();
 
- 	Rows.sort_by(|Left, Right| Left.Name.cmp(Right.Name));
+	Rows.sort_by(|Left, Right| Left.Name.cmp(Right.Name));
 
- 	let mut Out = String::new();
+	let mut Out = String::new();
 
- 	Out.push_str(&Header(
- 		"Cocoon/Source/Configuration/Route/Value/MountainPresets.ts",
- 		"the 23 canonical Mountain route preset rows.",
- 		Source,
- 		"Configuration/Route/Value/MountainPresets",
- 	));
+	Out.push_str(&Header(
+		"Cocoon/Source/Configuration/Route/Value/MountainPresets.ts",
+		"the 23 canonical Mountain route preset rows.",
+		Source,
+		"Configuration/Route/Value/MountainPresets",
+	));
 
- 	Out.push_str(crate::Generated::TS_Container_Import);
+	Out.push_str(crate::Generated::TS_Container_Import);
 
- 	Out.push_str("/** Typed body of one Mountain preset row: the flat wire key `Name` stays verbatim. */\n");
+	Out.push_str("/** Typed body of one Mountain preset row: the flat wire key `Name` stays verbatim. */\n");
 
- 	Out.push_str("export interface RouteRowBody {\n\treadonly Compile: readonly string[];\n\n\treadonly ExtensionHost: string;\n\n\treadonly Name: string;\n\n\treadonly Shell: string;\n\n\treadonly Transport: string;\n\n\treadonly Workbench: string;\n}\n\n");
+	Out.push_str("export interface RouteRowBody {\n\treadonly Compile: readonly string[];\n\n\treadonly ExtensionHost: string;\n\n\treadonly Name: string;\n\n\treadonly Shell: string;\n\n\treadonly Transport: string;\n\n\treadonly Workbench: string;\n}\n\n");
 
- 	Out.push_str(Kind_Block());
+	Out.push_str(Kind_Block());
 
- 	Out.push_str(&Origin_Line(Source));
+	Out.push_str(&Origin_Line(Source));
 
- 	Out.push_str("/** Canonical Mountain preset rows: `MountainPreset:<Name>` with the preset dimensions. */\n");
+	Out.push_str("/** Canonical Mountain preset rows: `MountainPreset:<Name>` with the preset dimensions. */\n");
 
- 	Out.push_str("export const MountainPresetRows: readonly RouteRow[] = [\n");
+	Out.push_str("export const MountainPresetRows: readonly RouteRow[] = [\n");
 
- 	for Row in Rows {
- 		let Body = format!(
- 			"Compile: {}, ExtensionHost: \"{}\", Name: \"{}\", Shell: \"{}\", Transport: \"{}\", Workbench: \"{}\"",
- 			Compile_Array(Row.Compile),
- 			Quote(Row.ExtensionHost),
- 			Quote(Row.Name),
- 			Quote(Row.Shell),
- 			Quote(Row.Transport),
- 			Quote(Row.Workbench)
- 		);
+	for Row in Rows {
+		let Body = format!(
+			"Compile: {}, ExtensionHost: \"{}\", Name: \"{}\", Shell: \"{}\", Transport: \"{}\", Workbench: \"{}\"",
+			Compile_Array(Row.Compile),
+			Quote(Row.ExtensionHost),
+			Quote(Row.Name),
+			Quote(Row.Shell),
+			Quote(Row.Transport),
+			Quote(Row.Workbench)
+		);
 
- 		let _ = write!(
- 			Out,
- 			"\tCreateRouteRow(\"MountainPreset:{}\", {{ {} }}, {{ Origin: RouteOrigin }}),\n",
- 			Quote(Row.Name),
- 			Body
- 		);
- 	}
+		let _ = write!(
+			Out,
+			"\tCreateRouteRow(\"MountainPreset:{}\", {{ {} }}, {{ Origin: RouteOrigin }}),\n",
+			Quote(Row.Name),
+			Body
+		);
+	}
 
- 	Out.push_str("];\n\n");
+	Out.push_str("];\n\n");
 
- 	Out.push_str("/** Flat wire keys (preset names) mapped verbatim to canonical rows. */\n");
+	Out.push_str("/** Flat wire keys (preset names) mapped verbatim to canonical rows. */\n");
 
- 	Out.push_str("export const MountainPresets: Readonly<Record<string, RouteRow>> = Object.fromEntries(\n\tMountainPresetRows.map((Row): [string, RouteRow] => [Row.Body.Name, Row]),\n);\n\nexport default MountainPresets;\n");
+	Out.push_str("export const MountainPresets: Readonly<Record<string, RouteRow>> = Object.fromEntries(\n\tMountainPresetRows.map((Row): [string, RouteRow] => [Row.Body.Name, Row]),\n);\n\nexport default MountainPresets;\n");
 
- 	Out
+	Out
 }
 
 use std::fmt::Write as _;

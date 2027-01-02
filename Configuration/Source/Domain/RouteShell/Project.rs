@@ -229,99 +229,99 @@ pub fn ShellVariants() -> String {
 
 /// Renders Sky's `Variants.ts` projection from the canonical shell table order.
 pub fn Variants() -> String {
- 	let Source = "Common::Domain::RouteShell::Table";
+	let Source = "Common::Domain::RouteShell::Table";
 
- 	let mut Out = String::new();
+	let mut Out = String::new();
 
- 	Out.push_str(&Header(
- 		"Sky/Source/Shell/RouteShell/Value/Variants.ts",
- 		"shell variant names in canonical table order.",
- 		Source,
- 		"Shell/RouteShell/Value/Variants",
- 	));
+	Out.push_str(&Header(
+		"Sky/Source/Shell/RouteShell/Value/Variants.ts",
+		"shell variant names in canonical table order.",
+		Source,
+		"Shell/RouteShell/Value/Variants",
+	));
 
- 	Out.push_str("/** Shell variant names in canonical `Table::Const` order. */\n");
+	Out.push_str("/** Shell variant names in canonical `Table::Const` order. */\n");
 
- 	Out.push_str("const Variants = [\n");
+	Out.push_str("const Variants = [\n");
 
- 	for Row in super::Table::Const.iter() {
- 		let _ = writeln!(Out, "\t\"{}\",", Quote(Row.Variant));
- 	}
+	for Row in super::Table::Const.iter() {
+		let _ = writeln!(Out, "\t\"{}\",", Quote(Row.Variant));
+	}
 
- 	Out.push_str("] as const;\n\nexport default Variants;\n");
+	Out.push_str("] as const;\n\nexport default Variants;\n");
 
- 	Out
+	Out
 }
 
 /// Renders Sky's `PackName.ts` union from the packed shell variants.
 pub fn PackName() -> String {
- 	let Source = "Common::Domain::RouteShell::Table";
+	let Source = "Common::Domain::RouteShell::Table";
 
- 	let mut Names: Vec<&'static str> = Vec::new();
+	let mut Names: Vec<&'static str> = Vec::new();
 
- 	for Row in super::Table::Const.iter() {
- 		if !Row.PackName.is_empty() && !Names.contains(&Row.PackName) {
- 			Names.push(Row.PackName);
- 		}
- 	}
+	for Row in super::Table::Const.iter() {
+		if !Row.PackName.is_empty() && !Names.contains(&Row.PackName) {
+			Names.push(Row.PackName);
+		}
+	}
 
- 	Names.sort_unstable();
+	Names.sort_unstable();
 
- 	let Values: Vec<String> = Names
- 		.iter()
- 		.map(|Each| format!("\"{}\"", Quote(Each)))
- 		.collect();
+	let Values: Vec<String> = Names
+		.iter()
+		.map(|Each| format!("\"{}\"", Quote(Each)))
+		.collect();
 
- 	let mut Out = String::new();
+	let mut Out = String::new();
 
- 	Out.push_str(&Header(
- 		"Sky/Source/Shell/RouteShell/Type/PackName.ts",
- 		"bundled workbench pack names.",
- 		Source,
- 		"Shell/RouteShell/Type/PackName",
- 	));
+	Out.push_str(&Header(
+		"Sky/Source/Shell/RouteShell/Type/PackName.ts",
+		"bundled workbench pack names.",
+		Source,
+		"Shell/RouteShell/Type/PackName",
+	));
 
- 	Out.push_str("/** Bundled workbench pack names (`Pack` env), derived from booted shell rows. */\n");
+	Out.push_str("/** Bundled workbench pack names (`Pack` env), derived from booted shell rows. */\n");
 
- 	Out.push_str("type PackName = ");
+	Out.push_str("type PackName = ");
 
- 	Out.push_str(&Values.join(" | "));
+	Out.push_str(&Values.join(" | "));
 
- 	Out.push_str(";\n\nexport type { PackName as default };\n");
+	Out.push_str(";\n\nexport type { PackName as default };\n");
 
- 	Out
+	Out
 }
 
 /// Renders Sky's `BundledPages.ts` mapping from the booted shell rows.
 pub fn BundledPages() -> String {
- 	let Source = "Common::Domain::RouteShell::Table";
+	let Source = "Common::Domain::RouteShell::Table";
 
- 	let mut Out = String::new();
+	let mut Out = String::new();
 
- 	Out.push_str(&Header(
- 		"Sky/Source/Shell/RouteShell/Value/BundledPages.ts",
- 		"bundled pack names mapped onto bundled shell pages.",
- 		Source,
- 		"Shell/RouteShell/Value/BundledPages",
- 	));
+	Out.push_str(&Header(
+		"Sky/Source/Shell/RouteShell/Value/BundledPages.ts",
+		"bundled pack names mapped onto bundled shell pages.",
+		Source,
+		"Shell/RouteShell/Value/BundledPages",
+	));
 
- 	Out.push_str("import type PackName from \"../Type/PackName.js\";\n\n");
+	Out.push_str("import type PackName from \"../Type/PackName.js\";\n\n");
 
- 	Out.push_str("import type Variant from \"../Type/Variant.js\";\n\n");
+	Out.push_str("import type Variant from \"../Type/Variant.js\";\n\n");
 
- 	Out.push_str("/** Bundled pack names preserved as a mapping onto bundled shell pages. */\n");
+	Out.push_str("/** Bundled pack names preserved as a mapping onto bundled shell pages. */\n");
 
- 	Out.push_str("const BundledPages: Readonly<Record<PackName, Variant>> = {\n");
+	Out.push_str("const BundledPages: Readonly<Record<PackName, Variant>> = {\n");
 
- 	for Row in super::Table::Const.iter() {
- 		if Row.Boot && !Row.PackName.is_empty() {
- 			let _ = writeln!(Out, "\t{}: \"{}\",", Row.PackName, Quote(Row.Variant));
- 		}
- 	}
+	for Row in super::Table::Const.iter() {
+		if Row.Boot && !Row.PackName.is_empty() {
+			let _ = writeln!(Out, "\t{}: \"{}\",", Row.PackName, Quote(Row.Variant));
+		}
+	}
 
- 	Out.push_str("};\n\nexport default BundledPages;\n");
+	Out.push_str("};\n\nexport default BundledPages;\n");
 
- 	Out
+	Out
 }
 
 use std::fmt::Write as _;

@@ -25,6 +25,9 @@ Documentation/Rust/CACHEDIR.TAG
 # Node.js / TypeScript
 node_modules/
 tsconfig.tsbuildinfo
+# tsc declaration outputs belong under Target/, never beside TypeScript sources
+TypeScript/**/*.d.ts
+TypeScript/**/*.d.ts.map
 
 # Environment files
 .env
