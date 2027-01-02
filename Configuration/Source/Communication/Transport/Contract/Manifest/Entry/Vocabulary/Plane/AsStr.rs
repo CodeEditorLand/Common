@@ -2,9 +2,9 @@
 
 impl super::VocabularyPlane {
 	/// The plane's declared spelling, read from
-	/// `Store::Foundation::Vocabulary::Plane`.
+	/// `Store::Foundation::Contracts::Vocabulary::Plane`.
 	pub fn AsStr(&self) -> &'static str {
-		use Store::Foundation::Vocabulary::Plane as Vocabulary;
+		use Store::Foundation::Contracts::Vocabulary::Plane as Vocabulary;
 
 		match self {
 			Self::RendererMain => Vocabulary::Renderer_Main::Const,

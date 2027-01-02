@@ -4,7 +4,7 @@ impl FromStr for super::VocabularyPlane {
 	type Err = anyhow::Error;
 
 	fn from_str(Input: &str) -> Result<Self, Self::Err> {
-		use Store::Foundation::Vocabulary::Plane as Vocabulary;
+		use Store::Foundation::Contracts::Vocabulary::Plane as Vocabulary;
 
 		match Input {
 			Vocabulary::Renderer_Main::Const => Ok(Self::RendererMain),
