@@ -13,7 +13,8 @@
 //!   of `Locales`), matching the historical overlay order.
 //! - `Flatten_Bundle(&Value) -> Option<Map>`: flattens one installed bundle
 //!   object (`string` or `{ "message": ... }` entries) through the shared
-//!   `Hosted::ExtensionManifest::Messages` owner; a non-object is refused.
+//!   `Hosted::ExtensionManifest::Localization::Messages::Fn` owner; a
+//!   non-object is refused.
 //! - `Assemble_Extension_Messages(<Directory>, <Builtin>, <Default>,
 //!   <Overlays>) -> Option<Map>`: seeds the generated default rows for a
 //!   built-in (or the installed default when no generated rows apply), overlays
@@ -21,7 +22,7 @@
 //!   placeholders stay literal.
 //! - `Resolve_Manifest(&mut Value, &Map) -> (u32, u32)`: whole-string `%key%`
 //!   substitution and replaced/unresolved counts through
-//!   `Hosted::ExtensionManifest::ResolveCounted`.
+//!   `Hosted::ExtensionManifest::Localization::ResolveCounted::Fn`.
 //! - `Message_Key`, `Generated_Default_Message` and
 //!   `Generated_Package_Message`: the generated typed message keys
 //!   (`Generated::NLS::PackageBundles`) for direct lookups; dynamic `%key%`
@@ -50,9 +51,10 @@
 //!   default locale; localized `package.nls.<locale>.json` overlays are still
 //!   read from the installed extension directory, and user-scope extensions
 //!   always read their installed bundles.
-//! - Placeholder substitution follows `Hosted::ExtensionManifest::Resolve`: a
-//!   value is replaced only when the whole string is `%key%`; partial matches
-//!   and unknown keys stay verbatim.
+//! - Placeholder substitution follows
+//!   `Hosted::ExtensionManifest::Localization::Resolve::Fn`: a value is
+//!   replaced only when the whole string is `%key%`; partial matches and
+//!   unknown keys stay verbatim.
 //! - Locale fallback reads the candidates the host collected; this module does
 //!   not inspect the CLI, environment or filesystem.
 
@@ -134,7 +136,7 @@ pub fn Flatten_Bundle(Value: &Value) -> Option<Map<String, Value>> {
 		return None;
 	}
 
-	Some(Hosted::ExtensionManifest::Messages(Value))
+	Some(Hosted::ExtensionManifest::Localization::Messages::Fn(Value))
 }
 
 /// Assemble one extension's runtime message table from the generated default
@@ -204,7 +206,7 @@ pub fn Resolve_Manifest(
 
 	let mut Unresolved = 0u32;
 
-	Hosted::ExtensionManifest::ResolveCounted(
+	Hosted::ExtensionManifest::Localization::ResolveCounted::Fn(
 		Value,
 		Messages,
 		&mut Replaced,

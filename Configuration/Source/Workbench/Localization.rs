@@ -38,8 +38,8 @@ pub mod DTO;
 pub mod LocaleLabels;
 
 /// The one runtime localization resolver over the generated NLS bundles and
-/// locale registry, shared `Hosted::ExtensionManifest` message helpers and
-/// `l10n` bundle paths.
+/// locale registry, shared `Hosted::ExtensionManifest::Localization` message
+/// helpers and `l10n` bundle paths.
 pub mod Resolver;
 
 /// The shared runtime UI-language normalization and resolution owner.
