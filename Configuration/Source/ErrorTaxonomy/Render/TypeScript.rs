@@ -57,19 +57,19 @@ pub fn Fn() -> String {
 		Section::Export_All("./ErrorTaxonomy/Constants.js"),
 	];
 
-	let Categories: Vec<Type> = Category::ALL
+	let Category_Types: Vec<Type> = Category::ALL
 		.iter()
 		.map(|Each| Type::Literal(Each.As_Str().to_string()))
 		.collect();
 
-	Sections.push(Section::Type_Alias("ErrorCategory", true, Type::Union(Categories)));
+	Sections.push(Section::Type_Alias("ErrorCategory", true, Type::Union(Category_Types)));
 
-	let Severities: Vec<Type> = Severity::ALL
+	let Severity_Types: Vec<Type> = Severity::ALL
 		.iter()
 		.map(|Each| Type::Literal(Each.As_Str().to_string()))
 		.collect();
 
-	Sections.push(Section::Type_Alias("ErrorSeverity", true, Type::Union(Severities)));
+	Sections.push(Section::Type_Alias("ErrorSeverity", true, Type::Union(Severity_Types)));
 
 	Sections.push(Section::Interface_Typed(
 		"ErrorDescriptorBody",
