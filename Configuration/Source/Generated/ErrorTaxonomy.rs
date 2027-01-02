@@ -4,7 +4,7 @@
 //!
 //! ## Contract
 //!
-//! - `Code` is the closed enum generated from `Hosted::ErrorTaxonomy::ENTRIES`.
+//! - `Code` is the closed enum generated from `Hosted::ErrorTaxonomy::Entry::Table::Const`.
 //! - `As_Str`/`From_Str` are exact inverses over `Code::All`; `From_Str` returns `None` for unknown codes and `Classify` in Hosted resolves them to `common.internal.unknown`.
 //! - `From<Error_Common::Enum>` classifies every legacy variant; `From<Code>` maps back, with boundary-only codes degrading to `IPCError` or `SerializationError`.
 //!
@@ -206,7 +206,7 @@ impl Code {
 
 	/// The authored taxonomy row for this code.
 	pub fn Entry(self) -> &'static Entry {
-		Hosted::ErrorTaxonomy::Classify(self.As_Str())
+		Hosted::ErrorTaxonomy::Lookup::Classify::Fn(self.As_Str())
 	}
 
 	/// Coarse error family.
@@ -353,9 +353,9 @@ mod Test {
 	fn Unknown_Code_Is_None_And_Classifies_To_Catch_All() {
 		assert_eq!(Code::From_Str("common.no-such-code"), None);
 		assert!("common.no-such-code".parse::<Code>().is_err());
-		assert_eq!(Hosted::ErrorTaxonomy::Classify("common.no-such-code").Code, Hosted::ErrorTaxonomy::UNKNOWN_CODE);
-		let Failure = Hosted::ErrorTaxonomy::Failure::From_Code("common.no-such-code", &[]);
-		assert_eq!(Failure.Code, Hosted::ErrorTaxonomy::UNKNOWN_CODE);
+		assert_eq!(Hosted::ErrorTaxonomy::Lookup::Classify::Fn("common.no-such-code").Code, Hosted::ErrorTaxonomy::Lookup::UnknownCode::Const);
+		let Failure = Hosted::ErrorTaxonomy::Failure::Struct::From_Code("common.no-such-code", &[]);
+		assert_eq!(Failure.Code, Hosted::ErrorTaxonomy::Lookup::UnknownCode::Const);
 		assert_eq!(Failure.Raw_Code.as_deref(), Some("common.no-such-code"));
 	}
 
@@ -417,14 +417,16 @@ mod Test {
 
 use std::path::PathBuf;
 
-use Hosted::ErrorTaxonomy::{Category, Entry, Severity};
+use Hosted::ErrorTaxonomy::Entry::Struct as Entry;
+use Hosted::ErrorTaxonomy::Vocabulary::Category::Enum as Category;
+use Hosted::ErrorTaxonomy::Vocabulary::Severity::Enum as Severity;
 
 use crate::Error::Common::Enum;
 
 impl Code {
 	/// Stable NLS key for the default message template.
 	pub fn NLS_Key(self) -> String {
-		Hosted::ErrorTaxonomy::NLS_Key(self.As_Str())
+		Hosted::ErrorTaxonomy::Catalog::NLS_Key::Fn(self.As_Str())
 	}
 
 	/// Default message template for this code.
@@ -434,22 +436,22 @@ impl Code {
 
 	/// Declared field names of the default template, in first-seen order.
 	pub fn Fields(self) -> Vec<&'static str> {
-		Hosted::ErrorTaxonomy::Field_Names(self.Entry())
+		Hosted::ErrorTaxonomy::Message::Field_Names::Fn(self.Entry())
 	}
 
 	/// Render the default message template with `{Placeholder}` values; unknown placeholders stay verbatim.
 	pub fn Render_Default(self, Values: &[(&str, &str)]) -> String {
-		Hosted::ErrorTaxonomy::Render_Message(self.Entry(), Values)
+		Hosted::ErrorTaxonomy::Message::Render_Message::Fn(self.Entry(), Values)
 	}
 
 	/// Telemetry event template for this code; empty when it is not telemetry-emitted.
 	pub fn Telemetry_Event(self) -> &'static str {
-		Hosted::ErrorTaxonomy::Telemetry_Event(self.Severity())
+		Hosted::ErrorTaxonomy::Catalog::Telemetry_Event::Fn(self.Severity())
 	}
 
 	/// Structured log projection tag for this code.
 	pub fn Log_Tag(self) -> &'static str {
-		Hosted::ErrorTaxonomy::Log_Tag(self.As_Str())
+		Hosted::ErrorTaxonomy::Catalog::Log_Tag::Fn(self.As_Str())
 	}
 }
 
@@ -465,22 +467,22 @@ mod Message_Catalog_Test {
 		for Each in Code::All {
 			let Entry = Each.Entry();
 
-			assert_eq!(Each.NLS_Key(), Hosted::ErrorTaxonomy::NLS_Key(Each.As_Str()));
+			assert_eq!(Each.NLS_Key(), Hosted::ErrorTaxonomy::Catalog::NLS_Key::Fn(Each.As_Str()));
 
 			assert_eq!(Each.Default_Template(), Entry.Message);
 
 			assert!(!Each.Default_Template().is_empty(), "{}", Each.As_Str());
 
-			assert_eq!(Each.Fields(), Hosted::ErrorTaxonomy::Field_Names(Entry));
+			assert_eq!(Each.Fields(), Hosted::ErrorTaxonomy::Message::Field_Names::Fn(Entry));
 
 			assert_eq!(
 				Each.Telemetry_Event(),
-				Hosted::ErrorTaxonomy::Telemetry_Event(Each.Severity())
+				Hosted::ErrorTaxonomy::Catalog::Telemetry_Event::Fn(Each.Severity())
 			);
 
 			assert_eq!(
 				Each.Log_Tag(),
-				Hosted::ErrorTaxonomy::Log_Tag(Each.As_Str())
+				Hosted::ErrorTaxonomy::Catalog::Log_Tag::Fn(Each.As_Str())
 			);
 		}
 	}
