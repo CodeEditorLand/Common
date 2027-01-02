@@ -16,9 +16,9 @@
 //! - `Row::CoalescingPolicy::Struct`: one row per coalescable renderer channel
 //!   naming the bounded merge window, capacity and flush ceilings; its `Table`
 //!   leaf holds every row.
-//! - `Limit`: the one authored set of frame, queue, budget and timeout numbers
-//!   consumed by the carrier adapters; `Wire`: the authored Tauri invoke and
-//!   cancel spellings and Tauri/WebSocket field names.
+//! - `Limit`: the one authored set of frame, queue, budget, timeout and Mist
+//!   reconnect schedule numbers consumed by the carrier adapters; `Wire`: the
+//!   authored Tauri invoke and cancel spellings and Tauri/WebSocket field names.
 //! - `CHANNEL_POLICIES` rows are projected from the Common IPC channel registry
 //!   by Common's build script; this module owns the carrier, envelope and
 //!   coalescing tables and the pure renderers for both projections.
@@ -63,9 +63,10 @@
 //! spelling helpers.
 //!
 //! Because: framing constants, correlation field names, queue capacities,
-//! coalescing ceilings and cancellation field names were repeated in Wind,
-//! Mountain, Grove, Vine and Cocoon; one authored table plus one generated
-//! projection keeps every carrier on the same policy.
+//! coalescing ceilings, cancellation field names and Mist reconnect backoff
+//! schedules were repeated in Wind, Mountain, Grove, Vine and Cocoon; one
+//! authored table plus one generated projection keeps every carrier on the same
+//! policy.
 
 /// the policy schema, version and owner identifiers
 #[path = "Policy/Identity.rs"]

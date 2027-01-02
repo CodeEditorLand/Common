@@ -8,7 +8,9 @@
 //!   Tier 20, Swallow 41, StockChannel 38, DisabledWire 15, Pinned 4), 20
 //!   ChannelEvent Binding rows, 9 Renderer rows (Send 3, Event 2, Internal 4)
 //!   and the metadata rows (1 `AliasSpelling`, 11 `DispatchGate`,
-//!   10 `HighFrequencyWire` and 24 `CustomTarget`). Channel rows carry full
+//!   10 `HighFrequencyWire`, 24 `CustomTarget` with derived Context/Arguments
+//!   shapes and 187 `HandlerSignature` rows for every MountainHandler wire).
+//!   Channel rows carry full
 //!   Dispatch/Target/HighFrequency metadata: 187 MountainHandler rows (170
 //!   helper-registry export paths resolved from `HandlerRegistry` plus 17
 //!   explicit targets), 366 MountainPrefixArm, 3 NodeTier, 5 CocoonBridge,

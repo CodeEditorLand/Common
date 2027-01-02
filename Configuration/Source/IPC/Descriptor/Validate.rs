@@ -9,10 +9,13 @@
 //!   RendererEvent referents against SkyEvent wires, mandatory Channel Dispatch/
 //!   Target fields, and CommandSpec channel/args/target/capability/context/contract
 //!   invariants. Metadata rows are validated too: unique non-empty
-//!   `DispatchGate` prefixes must be `Route::Tier` prefixes, unique non-empty
-//!   `HighFrequencyWire` wires, unique non-empty `CustomTarget` wire/target
-//!   pairs, and unique `AliasSpelling` variant/target pairs whose variant is a
-//!   Channel variant.
+//!   `DispatchGate` prefixes must be `Route::Tier` prefixes; unique non-empty
+//!   `HighFrequencyWire` wires; unique non-empty `CustomTarget`
+//!   wire/target/context/arguments rows whose wires have no Channel row; one
+//!   unique `HandlerSignature` per MountainHandler Channel wire whose
+//!   target/Async|Sync/context/arguments are non-empty and whose target equals
+//!   the Channel target; and unique `AliasSpelling` variant/target pairs whose
+//!   variant is a Channel variant.
 //! - `Fn() -> Vec<String>`: validates `Table::Rows()`.
 //! - Pure and read-only; no filesystem, no gate registration (task-249 owns the
 //!   single coverage validator entry).
@@ -23,9 +26,9 @@
 //!   freshness check remains task-249/347/353 (folded by deletion/simplification,
 //!   not a new gate from this owner).
 
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 
-use super::Row::{self, Binding, Kind, Renderer, Route};
+use super::Row::{self, Binding, Dispatch, Kind, Renderer, Route};
 use super::Table;
 
 fn Route_Tag(Route: Route) -> &'static str {
@@ -82,6 +85,10 @@ pub fn Rows(Input: &[Row::Struct]) -> Vec<String> {
 
 	let mut Custom_Target_Wires: BTreeSet<&'static str> = BTreeSet::new();
 
+	let mut Handler_Targets: BTreeMap<&'static str, &'static str> = BTreeMap::new();
+
+	let mut Handler_Signatures: BTreeMap<&'static str, &'static str> = BTreeMap::new();
+
 	for Each in Input {
 		if Each.Key.trim().is_empty() {
 			Findings.push(format!("descriptor: {:?} row has an empty Key", Each.Kind));
@@ -107,6 +114,10 @@ pub fn Rows(Input: &[Row::Struct]) -> Vec<String> {
 
 				if Each.Dispatch.is_none() {
 					Findings.push(format!("descriptor: Channel row `{}` has no Dispatch class", Each.Key));
+				}
+
+				if Each.Dispatch == Some(Dispatch::MountainHandler) {
+					Handler_Targets.insert(Each.Wire, Each.Target);
 				}
 
 				if Each.Target.trim().is_empty() {
@@ -225,8 +236,28 @@ pub fn Rows(Input: &[Row::Struct]) -> Vec<String> {
 			},
 
 			Kind::CustomTarget => {
-				if Each.Wire.trim().is_empty() || Each.Target.trim().is_empty() || !Custom_Target_Wires.insert(Each.Wire) {
-					Findings.push(format!("descriptor: CustomTarget row `{}` needs wire/target and must be unique", Each.Key));
+				if Each.Wire.trim().is_empty()
+					|| Each.Target.trim().is_empty()
+					|| Each.Context.trim().is_empty()
+					|| Each.Arguments.trim().is_empty()
+					|| !Custom_Target_Wires.insert(Each.Wire)
+				{
+					Findings.push(format!("descriptor: CustomTarget row `{}` needs wire/target/context/arguments and must be unique", Each.Key));
+				}
+			},
+
+			Kind::HandlerSignature => {
+				if Each.Wire.trim().is_empty()
+					|| Each.Target.trim().is_empty()
+					|| !matches!(Each.Variant, "Async" | "Sync")
+					|| Each.Context.trim().is_empty()
+					|| Each.Arguments.trim().is_empty()
+					|| Handler_Signatures.insert(Each.Wire, Each.Target).is_some()
+				{
+					Findings.push(format!(
+						"descriptor: HandlerSignature row `{}` needs wire/target/Async|Sync/context/arguments and must be unique",
+						Each.Key
+					));
 				}
 			},
 
@@ -265,6 +296,40 @@ pub fn Rows(Input: &[Row::Struct]) -> Vec<String> {
 	for Prefix in &Dispatch_Gates {
 		if !Route_Tier_Prefixes.contains(Prefix) {
 			Findings.push(format!("descriptor: DispatchGate prefix `{Prefix}` is not a Route::Tier prefix"));
+		}
+	}
+
+	for (Wire, Target) in &Handler_Targets {
+		match Handler_Signatures.get(Wire) {
+			Some(Signature_Target) if *Signature_Target == *Target => {},
+
+			Some(Signature_Target) => {
+				Findings.push(format!(
+					"descriptor: HandlerSignature target `{Signature_Target}` for wire `{Wire}` differs from Channel target `{Target}`"
+				));
+			},
+
+			None => {
+				Findings.push(format!(
+					"descriptor: MountainHandler wire `{Wire}` has no HandlerSignature row"
+				));
+			},
+		}
+	}
+
+	for Wire in Handler_Signatures.keys() {
+		if !Handler_Targets.contains_key(Wire) {
+			Findings.push(format!(
+				"descriptor: HandlerSignature wire `{Wire}` is not a MountainHandler Channel wire"
+			));
+		}
+	}
+
+	for Wire in &Custom_Target_Wires {
+		if Channel_Wires.contains(Wire) {
+			Findings.push(format!(
+				"descriptor: CustomTarget wire `{Wire}` already has a Channel row"
+			));
 		}
 	}
 

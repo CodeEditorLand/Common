@@ -4,6 +4,8 @@
 //!
 //! - `Load::Fn() -> Struct`: reads the three environment variables `Capture`,
 //!   `Emit` and `Pipe` so the names and defaults live in one place.
+//! - `Default_Pipe`: the one local OTLP/HTTP collector endpoint every Rust
+//!   and TypeScript host falls back to when `Pipe` is unset or empty.
 //! - `MUST` fall back to the default when a string variable is unset or empty
 //!   (mechanism: `ReadString::Fn` filters empty values).
 //! - `MUST` treat an unset boolean variable as its fallback and a set but
@@ -24,13 +26,16 @@
 //! are used by `Load::Fn` alone; `ParseBool::Fn` is also exercised by the test
 //! module.
 
+/// The local OTLP/HTTP collector endpoint used when `Pipe` is unset or empty.
+pub const Default_Pipe: &str = "http://127.0.0.1:4318";
+
 /// Runtime telemetry configuration loaded from environment variables.
 pub struct TelemetryConfigurationRow {
 	/// Master telemetry capture toggle, read from `Capture`; default `false`.
 	pub Capture: bool,
 
 	/// OTLP exporter endpoint, read from `Pipe`; default
-	/// `http://127.0.0.1:4318`.
+	/// `Default_Pipe`.
 	pub Pipe: String,
 
 	/// Whether OTLP emission is enabled, read from `Emit`; default `false`.

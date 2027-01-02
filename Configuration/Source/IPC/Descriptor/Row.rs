@@ -9,8 +9,9 @@
 //!   Route rows carry one closed `Route` payload; Binding and Renderer rows
 //!   carry their closed payloads; `Dispatch`, `Target`, `HighFrequency` and
 //!   `Command` are used by the channel-dispatch/command row slice and by the
-//!   metadata rows (`Target` holds the TypeScript spelling, custom target or
-//!   human detail).
+//!   metadata rows (`Target` holds the TypeScript spelling, custom target,
+//!   handler export path or human detail; `Context`/`Arguments` carry the
+//!   handler/custom call shape).
 //! - `Kind`, `Priority`, `Direction`, `Dispatch`, `Route`, `Binding`,
 //!   `Renderer`: closed enums owned here, plain data with no Element dependency.
 //! - Constructors `Channel`, `Channel_Owned`, `With_Command`, `Event`, `Alias`,
@@ -18,9 +19,11 @@
 //!   `ChannelEvent`, `RendererSend`, `RendererEvent`, `RendererInternal`,
 //!   `Ts_Alias` (TypeScript spelling metadata for one channel variant),
 //!   `Dispatch_Gate` (a `FamilyRoutesToNode` tier-gate prefix),
-//!   `High_Frequency_Wire` (a runtime-only high-frequency wire) and
-//!   `Custom_Target` (a wire-to-target typed custom dispatch body): build one
-//!   row; `Channel_Owned` carries dispatch/target/high-frequency and
+//!   `High_Frequency_Wire` (a runtime-only high-frequency wire),
+//!   `Custom_Target` (a wire-to-target typed custom dispatch body with its
+//!   Context/Arguments shape) and `Handler_Signature` (a MountainHandler
+//!   wire's export target, Async/Sync and Context/Arguments): build one row;
+//!   `Channel_Owned` carries dispatch/target/high-frequency and
 //!   `With_Command` attaches a `CommandSpec` to a Channel row.
 //!
 //! ## Limits
@@ -40,6 +43,7 @@ pub enum Kind {
 	DispatchGate,
 	HighFrequencyWire,
 	CustomTarget,
+	HandlerSignature,
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -123,6 +127,8 @@ pub struct Struct {
 	pub Direction: Direction,
 	pub Dispatch: Option<Dispatch>,
 	pub Target: &'static str,
+	pub Context: &'static str,
+	pub Arguments: &'static str,
 	pub HighFrequency: bool,
 	pub Detail: &'static str,
 	pub Route: Option<Route>,
@@ -141,6 +147,8 @@ const fn Empty(Kind: Kind, Key: &'static str, Variant: &'static str, Wire: &'sta
 		Direction: Direction::Bidirectional,
 		Dispatch: None,
 		Target: "",
+		Context: "",
+		Arguments: "",
 		HighFrequency: false,
 		Detail,
 		Route: None,
@@ -264,8 +272,29 @@ pub const fn High_Frequency_Wire(Wire: &'static str) -> Struct {
 	Empty(Kind::HighFrequencyWire, Wire, Wire, Wire, "HighFrequencyWire")
 }
 
-pub const fn Custom_Target(Wire: &'static str, Target: &'static str) -> Struct {
+pub const fn Custom_Target(
+	Wire: &'static str,
+	Target: &'static str,
+	Context: &'static str,
+	Arguments: &'static str,
+) -> Struct {
 	let mut Row = Empty(Kind::CustomTarget, Wire, Wire, Wire, "CustomTarget");
 	Row.Target = Target;
+	Row.Context = Context;
+	Row.Arguments = Arguments;
+	Row
+}
+
+pub const fn Handler_Signature(
+	Wire: &'static str,
+	Target: &'static str,
+	Asyncness: &'static str,
+	Context: &'static str,
+	Arguments: &'static str,
+) -> Struct {
+	let mut Row = Empty(Kind::HandlerSignature, Wire, Asyncness, Wire, "HandlerSignature");
+	Row.Target = Target;
+	Row.Context = Context;
+	Row.Arguments = Arguments;
 	Row
 }

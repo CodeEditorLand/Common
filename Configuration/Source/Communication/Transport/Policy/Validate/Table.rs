@@ -142,6 +142,8 @@ pub fn Fn() -> Result<(), String> {
 		|| Limit::Tauri::CoalesceWindowMilliseconds::Const == 0
 		|| Limit::Tauri::CoalesceMaxItems::Const == 0
 		|| Limit::Tauri::CoalesceMaxBytes::Const == 0
+		|| Limit::Mist::ReconnectBase::Const.iter().any(|Each| *Each == 0)
+		|| Limit::Mist::ReconnectCap::Const == 0
 	{
 		return Err(String::from(
 			"transport policy: every limit must be positive",

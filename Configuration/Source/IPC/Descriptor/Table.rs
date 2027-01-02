@@ -6,15 +6,18 @@
 //!   `DefineIpcDescriptors!` invocation from `Row` constructors.
 //! - `Channels()` (597), `Events()` (172), `Routes()` (128), `Bindings()` (20),
 //!   `Renderers()` (9), `Commands()` (170 Channel rows with CommandSpec),
-//!   `Dispatch_Gates()` (11), `High_Frequency_Wires()` (10) and
-//!   `Custom_Targets()` (24) plus the by-variant/by-wire/Command lookups expose
-//!   typed views over `Rows()`; counts derive from the rows, never hand count
-//!   pins.
+//!   `Dispatch_Gates()` (11), `High_Frequency_Wires()` (10),
+//!   `Custom_Targets()` (24 with Context/Arguments) and
+//!   `Handler_Signatures()` (187) plus the by-variant/by-wire/Command lookups
+//!   expose typed views over `Rows()`; counts derive from the rows, never hand
+//!   count pins.
 //! - Every Channel row carries its Priority, Dispatch class (MountainHandler,
 //!   MountainPrefixArm, NodeTier, CocoonBridge, DiscardAck or Disabled), Target
 //!   detail and HighFrequency flag. MountainHandler Targets are real handler
-//!   export paths (`Module::Function::Fn`), 170 resolved from the generated
-//!   `HandlerRegistry` rows and 17 explicit; DisabledWire rows use
+//!   export paths (`Module::Function::Fn`), 170 associated by the generated
+//!   `HandlerRegistry` rows (9 remapped to current Native exports where the
+//!   checked-in generated rows still name deleted legacy Managed files) and 17
+//!   explicit; DisabledWire rows use
 //!   Dispatch::Disabled with the typed reason as Target. 170 Channel rows also
 //!   carry a CommandSpec (12 File + 158 Domain) parsed from the Mountain
 //!   CommandDescriptor rows.
@@ -22,7 +25,9 @@
 //!   `Route::Tier` rows; `Is_High_Frequency_Wire(Wire)` answers from the
 //!   `HighFrequency` Channel flags plus the runtime-only `HighFrequencyWire`
 //!   rows; `Custom_Target(Wire)` returns the typed `CustomTarget` of a custom
-//!   dispatch wire.
+//!   dispatch wire, `Custom_Target_Call(Wire)` its Context/Arguments shape;
+//!   `Handler_Signature_Of(Wire)` returns the export target, Async/Sync and
+//!   Context/Arguments of one MountainHandler wire.
 //!
 //! ## Limits
 //!
@@ -86,22 +91,22 @@ DefineIpcDescriptors! {
 	Row::Channel_Owned("ExtensionZIP", "extension:zIP", Priority::Normal, Dispatch::MountainHandler, "ExtensionManagement::Extension::ExtensionZIP::Fn::Fn", false),
 	Row::With_Command(Row::Channel_Owned("FileCloneFile", "file:cloneFile", Priority::Normal, Dispatch::MountainPrefixArm, "file:cloneFile", false), CommandSpec { Channel: "FileCloneFile", Args: &[CommandArg { Name: "source path", Source: "Positional(0)", Kind: "Path", Required: true }, CommandArg { Name: "target path", Source: "Positional(1)", Kind: "Path", Required: true }], ResultLayout: "null", Target: "IPC::WindServiceHandlers::Native::FileSystem::Native::File::FileCloneNative::Fn", Capability: "file.clone", Context: "Runtime", Contract: "Request()" }),
 	Row::Channel_Owned("FileClose", "file:close", Priority::Normal, Dispatch::MountainPrefixArm, "file:close", true),
-	Row::With_Command(Row::Channel_Owned("FileCopy", "file:copy", Priority::High, Dispatch::MountainHandler, "Native::FileSystem::Managed::Write::FileCopy::Fn", false), CommandSpec { Channel: "FileCopy", Args: &[CommandArg { Name: "source path", Source: "Positional(0)", Kind: "Path", Required: true }, CommandArg { Name: "target path", Source: "Positional(1)", Kind: "Path", Required: true }], ResultLayout: "null", Target: "IPC::WindServiceHandlers::Native::FileSystem::Native::File::FileCloneNative::Fn", Capability: "file.copy", Context: "Runtime", Contract: "Request()" }),
-	Row::With_Command(Row::Channel_Owned("FileDelete", "file:delete", Priority::High, Dispatch::MountainHandler, "Native::FileSystem::Managed::Write::FileDelete::Fn", true), CommandSpec { Channel: "FileDelete", Args: &[CommandArg { Name: "file path", Source: "Positional(0)", Kind: "Path", Required: true }, CommandArg { Name: "recursive", Source: "Field { index: 1, key: \"recursive\" }", Kind: "Bool", Required: false }], ResultLayout: "null", Target: "IPC::WindServiceHandlers::Native::FileSystem::Native::File::FileDeleteNative::Fn", Capability: "file.delete", Context: "Runtime", Contract: "Request()" }),
-	Row::With_Command(Row::Channel_Owned("FileExists", "file:exists", Priority::High, Dispatch::MountainHandler, "Native::FileSystem::Managed::Read::FileExists::Fn", false), CommandSpec { Channel: "FileExists", Args: &[CommandArg { Name: "file path", Source: "Positional(0)", Kind: "Path", Required: true }], ResultLayout: "boolean", Target: "IPC::WindServiceHandlers::Native::FileSystem::Native::File::FileExistsNative::Fn", Capability: "file.exists", Context: "Runtime", Contract: "ReadOnlyRequest()" }),
-	Row::With_Command(Row::Channel_Owned("FileMkdir", "file:mkdir", Priority::High, Dispatch::MountainHandler, "Native::FileSystem::Managed::Write::FileMkdir::Fn", false), CommandSpec { Channel: "FileMkdir", Args: &[CommandArg { Name: "directory path", Source: "Positional(0)", Kind: "Path", Required: true }], ResultLayout: "null", Target: "IPC::WindServiceHandlers::Native::FileSystem::Native::File::FileMkdirNative::Fn", Capability: "file.mkdir", Context: "Runtime", Contract: "Request()" }),
-	Row::With_Command(Row::Channel_Owned("FileMove", "file:move", Priority::High, Dispatch::MountainHandler, "Native::FileSystem::Managed::Write::FileMove::Fn", false), CommandSpec { Channel: "FileMove", Args: &[CommandArg { Name: "source path", Source: "Positional(0)", Kind: "Path", Required: true }, CommandArg { Name: "target path", Source: "Positional(1)", Kind: "Path", Required: true }], ResultLayout: "null", Target: "IPC::WindServiceHandlers::Native::FileSystem::Native::File::FileRenameNative::Fn", Capability: "file.move", Context: "Runtime", Contract: "Request()" }),
+	Row::With_Command(Row::Channel_Owned("FileCopy", "file:copy", Priority::High, Dispatch::MountainHandler, "Native::FileSystem::Native::File::FileCloneNative::Fn", false), CommandSpec { Channel: "FileCopy", Args: &[CommandArg { Name: "source path", Source: "Positional(0)", Kind: "Path", Required: true }, CommandArg { Name: "target path", Source: "Positional(1)", Kind: "Path", Required: true }], ResultLayout: "null", Target: "IPC::WindServiceHandlers::Native::FileSystem::Native::File::FileCloneNative::Fn", Capability: "file.copy", Context: "Runtime", Contract: "Request()" }),
+	Row::With_Command(Row::Channel_Owned("FileDelete", "file:delete", Priority::High, Dispatch::MountainHandler, "Native::FileSystem::Native::File::FileDeleteNative::Fn", true), CommandSpec { Channel: "FileDelete", Args: &[CommandArg { Name: "file path", Source: "Positional(0)", Kind: "Path", Required: true }, CommandArg { Name: "recursive", Source: "Field { index: 1, key: \"recursive\" }", Kind: "Bool", Required: false }], ResultLayout: "null", Target: "IPC::WindServiceHandlers::Native::FileSystem::Native::File::FileDeleteNative::Fn", Capability: "file.delete", Context: "Runtime", Contract: "Request()" }),
+	Row::With_Command(Row::Channel_Owned("FileExists", "file:exists", Priority::High, Dispatch::MountainHandler, "Native::FileSystem::Native::File::FileExistsNative::Fn", false), CommandSpec { Channel: "FileExists", Args: &[CommandArg { Name: "file path", Source: "Positional(0)", Kind: "Path", Required: true }], ResultLayout: "boolean", Target: "IPC::WindServiceHandlers::Native::FileSystem::Native::File::FileExistsNative::Fn", Capability: "file.exists", Context: "Runtime", Contract: "ReadOnlyRequest()" }),
+	Row::With_Command(Row::Channel_Owned("FileMkdir", "file:mkdir", Priority::High, Dispatch::MountainHandler, "Native::FileSystem::Native::File::FileMkdirNative::Fn", false), CommandSpec { Channel: "FileMkdir", Args: &[CommandArg { Name: "directory path", Source: "Positional(0)", Kind: "Path", Required: true }], ResultLayout: "null", Target: "IPC::WindServiceHandlers::Native::FileSystem::Native::File::FileMkdirNative::Fn", Capability: "file.mkdir", Context: "Runtime", Contract: "Request()" }),
+	Row::With_Command(Row::Channel_Owned("FileMove", "file:move", Priority::High, Dispatch::MountainHandler, "Native::FileSystem::Native::File::FileRenameNative::Fn", false), CommandSpec { Channel: "FileMove", Args: &[CommandArg { Name: "source path", Source: "Positional(0)", Kind: "Path", Required: true }, CommandArg { Name: "target path", Source: "Positional(1)", Kind: "Path", Required: true }], ResultLayout: "null", Target: "IPC::WindServiceHandlers::Native::FileSystem::Native::File::FileRenameNative::Fn", Capability: "file.move", Context: "Runtime", Contract: "Request()" }),
 	Row::Channel_Owned("FileOpen", "file:open", Priority::High, Dispatch::MountainPrefixArm, "file:open", true),
-	Row::Channel_Owned("FileRead", "file:read", Priority::High, Dispatch::MountainHandler, "Native::FileSystem::Managed::Read::FileRead::Fn", true),
+	Row::Channel_Owned("FileRead", "file:read", Priority::High, Dispatch::MountainHandler, "Native::FileSystem::Native::File::FileReadNative::Fn", true),
 	Row::Channel_Owned("FileReadBinary", "file:readBinary", Priority::High, Dispatch::MountainHandler, "Native::FileSystem::Managed::Read::FileReadBinary::Fn", false),
-	Row::With_Command(Row::Channel_Owned("FileReaddir", "file:readdir", Priority::Normal, Dispatch::MountainHandler, "Native::FileSystem::Managed::Read::FileReaddir::Fn", true), CommandSpec { Channel: "FileReaddir", Args: &[CommandArg { Name: "directory path", Source: "Positional(0)", Kind: "Path", Required: true }], ResultLayout: "[[name: string, fileType: 1|2|64]]", Target: "IPC::WindServiceHandlers::Native::FileSystem::Native::File::FileReaddirNative::Fn", Capability: "file.readdir", Context: "Runtime", Contract: "ReadOnlyRequest()" }),
+	Row::With_Command(Row::Channel_Owned("FileReaddir", "file:readdir", Priority::Normal, Dispatch::MountainHandler, "Native::FileSystem::Native::File::FileReaddirNative::Fn", true), CommandSpec { Channel: "FileReaddir", Args: &[CommandArg { Name: "directory path", Source: "Positional(0)", Kind: "Path", Required: true }], ResultLayout: "[[name: string, fileType: 1|2|64]]", Target: "IPC::WindServiceHandlers::Native::FileSystem::Native::File::FileReaddirNative::Fn", Capability: "file.readdir", Context: "Runtime", Contract: "ReadOnlyRequest()" }),
 	Row::With_Command(Row::Channel_Owned("FileReadFile", "file:readFile", Priority::High, Dispatch::MountainPrefixArm, "file:read", true), CommandSpec { Channel: "FileReadFile", Args: &[CommandArg { Name: "file path", Source: "Positional(0)", Kind: "Path", Required: true }], ResultLayout: "{ \"buffer\": base64 string }", Target: "IPC::WindServiceHandlers::Native::FileSystem::Native::File::FileReadNative::Fn", Capability: "file.read", Context: "Runtime", Contract: "ReadOnlyRequest()" }),
 	Row::With_Command(Row::Channel_Owned("FileRealpath", "file:realpath", Priority::Normal, Dispatch::MountainHandler, "Native::FileSystem::Native::File::FileRealpath::Fn", true), CommandSpec { Channel: "FileRealpath", Args: &[CommandArg { Name: "path", Source: "Positional(0)", Kind: "Path", Required: true }], ResultLayout: "{ \"$mid\": 1, \"scheme\": \"file\", \"authority\": string, \"path\": string, \"query\": \"\", \"fragment\": \"\" }", Target: "IPC::WindServiceHandlers::Native::FileSystem::Native::File::FileRealpath::Fn", Capability: "file.realpath", Context: "Runtime", Contract: "ReadOnlyRequest()" }),
 	Row::With_Command(Row::Channel_Owned("FileRename", "file:rename", Priority::High, Dispatch::MountainPrefixArm, "file:move", true), CommandSpec { Channel: "FileRename", Args: &[CommandArg { Name: "source path", Source: "Positional(0)", Kind: "Path", Required: true }, CommandArg { Name: "target path", Source: "Positional(1)", Kind: "Path", Required: true }], ResultLayout: "null", Target: "IPC::WindServiceHandlers::Native::FileSystem::Native::File::FileRenameNative::Fn", Capability: "file.rename", Context: "Runtime", Contract: "Request()" }),
-	Row::With_Command(Row::Channel_Owned("FileStat", "file:stat", Priority::High, Dispatch::MountainHandler, "Native::FileSystem::Managed::Read::FileStat::Fn", true), CommandSpec { Channel: "FileStat", Args: &[CommandArg { Name: "file path", Source: "Positional(0)", Kind: "Path", Required: true }], ResultLayout: "{ \"ctime\": number, \"mtime\": number, \"size\": number, \"type\": 1|2 }", Target: "IPC::WindServiceHandlers::Native::FileSystem::Native::File::FileStatNative::Fn", Capability: "file.stat", Context: "Runtime", Contract: "ReadOnlyRequest()" }),
+	Row::With_Command(Row::Channel_Owned("FileStat", "file:stat", Priority::High, Dispatch::MountainHandler, "Native::FileSystem::Native::File::FileStatNative::Fn", true), CommandSpec { Channel: "FileStat", Args: &[CommandArg { Name: "file path", Source: "Positional(0)", Kind: "Path", Required: true }], ResultLayout: "{ \"ctime\": number, \"mtime\": number, \"size\": number, \"type\": 1|2 }", Target: "IPC::WindServiceHandlers::Native::FileSystem::Native::File::FileStatNative::Fn", Capability: "file.stat", Context: "Runtime", Contract: "ReadOnlyRequest()" }),
 	Row::Channel_Owned("FileUnwatch", "file:unwatch", Priority::Normal, Dispatch::MountainHandler, "Native::FileSystem::Native::File::FileUnwatch::Fn", false),
 	Row::Channel_Owned("FileWatch", "file:watch", Priority::Normal, Dispatch::MountainHandler, "Native::FileSystem::Native::File::FileWatch::Fn::Fn", false),
-	Row::Channel_Owned("FileWrite", "file:write", Priority::High, Dispatch::MountainHandler, "Native::FileSystem::Managed::Write::FileWrite::Fn", true),
+	Row::Channel_Owned("FileWrite", "file:write", Priority::High, Dispatch::MountainHandler, "Native::FileSystem::Native::File::FileWriteNative::Fn", true),
 	Row::Channel_Owned("FileWriteBinary", "file:writeBinary", Priority::High, Dispatch::MountainHandler, "Native::FileSystem::Managed::Write::FileWriteBinary::Fn", false),
 	Row::With_Command(Row::Channel_Owned("FileWriteFile", "file:writeFile", Priority::High, Dispatch::MountainPrefixArm, "file:write", true), CommandSpec { Channel: "FileWriteFile", Args: &[CommandArg { Name: "file path", Source: "Positional(0)", Kind: "Path", Required: true }, CommandArg { Name: "file content", Source: "Positional(1)", Kind: "Content", Required: true }], ResultLayout: "{ \"ctime\": number, \"mtime\": number, \"size\": number, \"type\": 1|2 }", Target: "IPC::WindServiceHandlers::Native::FileSystem::Native::File::FileWriteNative::Fn", Capability: "file.write", Context: "Runtime", Contract: "Request()" }),
 	Row::Channel_Owned("FileManagedSettingsGetManagedSettings", "fileManagedSettings:getManagedSettings", Priority::Normal, Dispatch::MountainPrefixArm, "nativeManagedSettings:", false),
@@ -987,30 +992,218 @@ DefineIpcDescriptors! {
 	Row::High_Frequency_Wire("sky:editor:diffInformationChanged"),
 	Row::High_Frequency_Wire("sky:editor:viewColumnChanged"),
 	// Typed targets for custom dispatch bodies that have no handler export row.
-	Row::Custom_Target("storage:compareAndSwap", "MountainIPCInvoke::Custom::StorageCompare_And_Swap"),
-	Row::Custom_Target("mountain_get_configuration", "MountainIPCInvoke::Custom::mountain_get_configuration"),
-	Row::Custom_Target("mountain_get_services_status", "MountainIPCInvoke::Custom::mountain_get_services_status"),
-	Row::Custom_Target("mountain_get_state", "MountainIPCInvoke::Custom::mountain_get_state"),
-	Row::Custom_Target("showOpenDialog", "MountainIPCInvoke::Custom::showOpenDialog"),
-	Row::Custom_Target("showSaveDialog", "MountainIPCInvoke::Custom::showSaveDialog"),
-	Row::Custom_Target("tree.checkboxChanged", "MountainIPCInvoke::Custom::tree_checkboxChanged"),
-	Row::Custom_Target("tree.hasResolve", "MountainIPCInvoke::Custom::tree_hasResolve"),
-	Row::Custom_Target("sky:replay-events", "MountainIPCInvoke::Custom::sky_replay_events"),
-	Row::Custom_Target("sky:comments:snapshot", "MountainIPCInvoke::Custom::sky_comments_snapshot"),
-	Row::Custom_Target("sky:notebook:closed", "MountainIPCInvoke::Custom::sky_notebook_closed"),
-	Row::Custom_Target("sky:notebook:provideKernelSourceActions", "MountainIPCInvoke::Custom::sky_notebook_provideKernelSourceActions"),
-	Row::Custom_Target("sky:notebook:provideVariables", "MountainIPCInvoke::Custom::sky_notebook_provideVariables"),
-	Row::Custom_Target("sky:notebook:postRendererMessage", "MountainIPCInvoke::Custom::sky_notebook_postRendererMessage"),
-	Row::Custom_Target("sky:test:refresh", "MountainIPCInvoke::Custom::sky_test_refresh"),
-	Row::Custom_Target("sky:editor:selectionChanged", "MountainIPCInvoke::Custom::sky_editor_selectionChanged"),
-	Row::Custom_Target("sky:model:contentChanged", "MountainIPCInvoke::Custom::sky_model_contentChanged"),
-	Row::Custom_Target("sky:editor:activeChanged", "MountainIPCInvoke::Custom::sky_editor_activeChanged"),
-	Row::Custom_Target("sky:editor:visibleChanged", "MountainIPCInvoke::Custom::sky_editor_visibleChanged"),
-	Row::Custom_Target("sky:editor:tabsChanged", "MountainIPCInvoke::Custom::sky_editor_tabsChanged"),
-	Row::Custom_Target("sky:editor:visibleRangesChanged", "MountainIPCInvoke::Custom::sky_editor_visibleRangesChanged"),
-	Row::Custom_Target("sky:editor:optionsChanged", "MountainIPCInvoke::Custom::sky_editor_optionsChanged"),
-	Row::Custom_Target("sky:editor:diffInformationChanged", "MountainIPCInvoke::Custom::sky_editor_diffInformationChanged"),
-	Row::Custom_Target("sky:editor:viewColumnChanged", "MountainIPCInvoke::Custom::sky_editor_viewColumnChanged"),
+	Row::Custom_Target("storage:compareAndSwap", "MountainIPCInvoke::Custom::StorageCompare_And_Swap", "RunTime", "Arguments"),
+	Row::Custom_Target("mountain_get_configuration", "MountainIPCInvoke::Custom::mountain_get_configuration", "RunTime", "None"),
+	Row::Custom_Target("mountain_get_services_status", "MountainIPCInvoke::Custom::mountain_get_services_status", "None", "None"),
+	Row::Custom_Target("mountain_get_state", "MountainIPCInvoke::Custom::mountain_get_state", "RunTime", "None"),
+	Row::Custom_Target("showOpenDialog", "MountainIPCInvoke::Custom::showOpenDialog", "ApplicationHandle", "Arguments"),
+	Row::Custom_Target("showSaveDialog", "MountainIPCInvoke::Custom::showSaveDialog", "ApplicationHandle", "Arguments"),
+	Row::Custom_Target("tree.checkboxChanged", "MountainIPCInvoke::Custom::tree_checkboxChanged", "ApplicationHandle, RunTime", "Arguments"),
+	Row::Custom_Target("tree.hasResolve", "MountainIPCInvoke::Custom::tree_hasResolve", "ApplicationHandle, RunTime", "Arguments"),
+	Row::Custom_Target("sky:replay-events", "MountainIPCInvoke::Custom::sky_replay_events", "ApplicationHandle, RunTime", "None"),
+	Row::Custom_Target("sky:comments:snapshot", "MountainIPCInvoke::Custom::sky_comments_snapshot", "RunTime", "None"),
+	Row::Custom_Target("sky:notebook:closed", "MountainIPCInvoke::Custom::sky_notebook_closed", "RunTime", "Arguments"),
+	Row::Custom_Target("sky:notebook:provideKernelSourceActions", "MountainIPCInvoke::Custom::sky_notebook_provideKernelSourceActions", "RunTime", "Arguments"),
+	Row::Custom_Target("sky:notebook:provideVariables", "MountainIPCInvoke::Custom::sky_notebook_provideVariables", "RunTime", "Arguments"),
+	Row::Custom_Target("sky:notebook:postRendererMessage", "MountainIPCInvoke::Custom::sky_notebook_postRendererMessage", "RunTime", "Arguments"),
+	Row::Custom_Target("sky:test:refresh", "MountainIPCInvoke::Custom::sky_test_refresh", "RunTime", "Arguments"),
+	Row::Custom_Target("sky:editor:selectionChanged", "MountainIPCInvoke::Custom::sky_editor_selectionChanged", "RunTime", "Arguments"),
+	Row::Custom_Target("sky:model:contentChanged", "MountainIPCInvoke::Custom::sky_model_contentChanged", "RunTime", "Arguments"),
+	Row::Custom_Target("sky:editor:activeChanged", "MountainIPCInvoke::Custom::sky_editor_activeChanged", "ApplicationHandle, RunTime", "Arguments"),
+	Row::Custom_Target("sky:editor:visibleChanged", "MountainIPCInvoke::Custom::sky_editor_visibleChanged", "None", "Arguments"),
+	Row::Custom_Target("sky:editor:tabsChanged", "MountainIPCInvoke::Custom::sky_editor_tabsChanged", "RunTime", "Arguments"),
+	Row::Custom_Target("sky:editor:visibleRangesChanged", "MountainIPCInvoke::Custom::sky_editor_visibleRangesChanged", "None", "Arguments"),
+	Row::Custom_Target("sky:editor:optionsChanged", "MountainIPCInvoke::Custom::sky_editor_optionsChanged", "None", "Arguments"),
+	Row::Custom_Target("sky:editor:diffInformationChanged", "MountainIPCInvoke::Custom::sky_editor_diffInformationChanged", "None", "Arguments"),
+	Row::Custom_Target("sky:editor:viewColumnChanged", "MountainIPCInvoke::Custom::sky_editor_viewColumnChanged", "None", "Arguments"),
+	// Runtime handler export call signatures: wire -> export target, async/sync, context and arguments.
+	Row::Handler_Signature("commands:execute", "Dispatch::Commands::Execute::Fn", "Async", "RunTime: Arc<ApplicationRunTime>", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("commands:getAll", "Dispatch::Commands::GetAll::Fn", "Async", "RunTime: Arc<ApplicationRunTime>", "None"),
+	Row::Handler_Signature("configuration:get", "Editor::Configuration::Get::Fn", "Async", "RunTime: Arc<ApplicationRunTime>", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("configuration:update", "Editor::Configuration::Update::Fn", "Async", "RunTime: Arc<ApplicationRunTime>", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("decorations:clear", "Editor::UI::Decorations::DecorationsClear::Fn", "Async", "RunTime: Arc<ApplicationRunTime>", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("decorations:get", "Editor::UI::Decorations::DecorationsGet::Fn", "Async", "RunTime: Arc<ApplicationRunTime>", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("decorations:getMany", "Editor::UI::Decorations::DecorationsGetMany::Fn", "Async", "RunTime: Arc<ApplicationRunTime>", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("decorations:set", "Editor::UI::Decorations::DecorationsSet::Fn", "Async", "RunTime: Arc<ApplicationRunTime>", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("encryption:decrypt", "Shared::Encryption::Decrypt::Fn", "Async", "None", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("encryption:encrypt", "Shared::Encryption::Encrypt::Fn", "Async", "None", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("environment:get", "Editor::Configuration::EnvironmentGet::Fn", "Async", "RunTime: Arc<ApplicationRunTime>", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("extensionhostdebugservice:close", "ExtensionManagement::ExtensionHost::DebugServiceClose::Dispatch::Fn::Fn", "Async", "ApplicationHandle: AppHandle, RunTime: Arc<ApplicationRunTime>", "SessionID: String"),
+	Row::Handler_Signature("extensionhostdebugservice:reload", "ExtensionManagement::ExtensionHost::DebugServiceReload::Dispatch::Fn::Fn", "Async", "ApplicationHandle: AppHandle, RunTime: Arc<ApplicationRunTime>", "SessionID: String"),
+	Row::Handler_Signature("extensionLock:acquire", "ExtensionManagement::ExtensionLock::Acquire::Dispatch::Fn::Fn", "Async", "None", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("extensionLock:release", "ExtensionManagement::ExtensionLock::Release::Fn::Fn", "Async", "None", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("extensions:get", "ExtensionManagement::Extensions::ExtensionsGet::Fn", "Async", "RunTime: Arc<ApplicationRunTime>", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("extensions:getAll", "ExtensionManagement::Extensions::ExtensionsGetAll::Fn", "Async", "RunTime: Arc<ApplicationRunTime>", "None"),
+	Row::Handler_Signature("extensions:getInstalled", "ExtensionManagement::Extensions::ExtensionsGetInstalled::Dispatch::Fn::Fn", "Async", "RunTime: Arc<ApplicationRunTime>", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("extensions:isActive", "ExtensionManagement::Extensions::ExtensionsIsActive::Fn", "Async", "RunTime: Arc<ApplicationRunTime>", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("extension:zIP", "ExtensionManagement::Extension::ExtensionZIP::Fn::Fn", "Sync", "None", "Extension: &Value"),
+	Row::Handler_Signature("file:copy", "Native::FileSystem::Native::File::FileCloneNative::Fn", "Async", "RunTime: Arc<ApplicationRunTime>", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("file:delete", "Native::FileSystem::Native::File::FileDeleteNative::Fn", "Async", "RunTime: Arc<ApplicationRunTime>", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("file:exists", "Native::FileSystem::Native::File::FileExistsNative::Fn", "Async", "None", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("file:mkdir", "Native::FileSystem::Native::File::FileMkdirNative::Fn", "Async", "RunTime: Arc<ApplicationRunTime>", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("file:move", "Native::FileSystem::Native::File::FileRenameNative::Fn", "Async", "RunTime: Arc<ApplicationRunTime>", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("file:read", "Native::FileSystem::Native::File::FileReadNative::Fn", "Async", "None", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("file:readBinary", "Native::FileSystem::Managed::Read::FileReadBinary::Fn", "Async", "RunTime: Arc<ApplicationRunTime>", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("file:readdir", "Native::FileSystem::Native::File::FileReaddirNative::Fn", "Async", "None", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("file:realpath", "Native::FileSystem::Native::File::FileRealpath::Fn", "Async", "None", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("file:stat", "Native::FileSystem::Native::File::FileStatNative::Fn", "Async", "None", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("file:unwatch", "Native::FileSystem::Native::File::FileUnwatch::Fn", "Async", "RunTime: Arc<ApplicationRunTime>", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("file:watch", "Native::FileSystem::Native::File::FileWatch::Fn::Fn", "Async", "RunTime: Arc<ApplicationRunTime>", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("file:write", "Native::FileSystem::Native::File::FileWriteNative::Fn", "Async", "None", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("file:writeBinary", "Native::FileSystem::Managed::Write::FileWriteBinary::Fn", "Async", "RunTime: Arc<ApplicationRunTime>", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("github:acquireAnonymousClient", "GitHub::AcquireAnonymousClient::Fn", "Sync", "None", "Arguments: &[Value]"),
+	Row::Handler_Signature("github:acquireClient", "GitHub::AcquireClient::Fn", "Async", "None", "Arguments: &[Value], Environment: &MountainEnvironment"),
+	Row::Handler_Signature("github:releaseClient", "GitHub::ReleaseClient::Fn", "Sync", "None", "Arguments: &[Value]"),
+	Row::Handler_Signature("github:request", "GitHub::Request::Fn", "Async", "None", "Arguments: &[Value]"),
+	Row::Handler_Signature("github:cancelRequest", "GitHub::CancelRequest::Fn", "Sync", "None", "Arguments: &[Value]"),
+	Row::Handler_Signature("githubCredentials:resolveClient", "GitHub::CredentialsResolveClient::Fn", "Async", "None", "Arguments: &[Value], Environment: &MountainEnvironment"),
+	Row::Handler_Signature("githubCredentials:getToken", "GitHub::CredentialsGetToken::Fn", "Async", "None", "Arguments: &[Value], Environment: &MountainEnvironment"),
+	Row::Handler_Signature("history:canGoBack", "Workspace::Navigation::History::HistoryCanGoBack::Fn", "Async", "RunTime: Arc<ApplicationRunTime>", "None"),
+	Row::Handler_Signature("history:canGoForward", "Workspace::Navigation::History::HistoryCanGoForward::Fn", "Async", "RunTime: Arc<ApplicationRunTime>", "None"),
+	Row::Handler_Signature("history:clear", "Workspace::Navigation::History::HistoryClear::Fn", "Async", "RunTime: Arc<ApplicationRunTime>", "None"),
+	Row::Handler_Signature("history:getStack", "Workspace::Navigation::History::HistoryGetStack::Fn", "Async", "RunTime: Arc<ApplicationRunTime>", "None"),
+	Row::Handler_Signature("history:goBack", "Workspace::Navigation::History::HistoryGoBack::Fn", "Async", "RunTime: Arc<ApplicationRunTime>", "None"),
+	Row::Handler_Signature("history:goForward", "Workspace::Navigation::History::HistoryGoForward::Fn", "Async", "RunTime: Arc<ApplicationRunTime>", "None"),
+	Row::Handler_Signature("history:push", "Workspace::Navigation::History::HistoryPush::Fn", "Async", "RunTime: Arc<ApplicationRunTime>", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("keybinding:add", "Editor::UI::Keybinding::KeybindingAdd::Fn", "Async", "RunTime: Arc<ApplicationRunTime>", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("keybinding:evaluateWhen", "Editor::UI::Keybinding::KeybindingEvaluateWhen::Fn", "Async", "RunTime: Arc<ApplicationRunTime>", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("keybinding:getAll", "Editor::UI::Keybinding::KeybindingGetAll::Fn", "Async", "RunTime: Arc<ApplicationRunTime>", "None"),
+	Row::Handler_Signature("keybinding:lookup", "Editor::UI::Keybinding::KeybindingLookup::Fn", "Async", "RunTime: Arc<ApplicationRunTime>", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("keybinding:remove", "Editor::UI::Keybinding::KeybindingRemove::Fn", "Async", "RunTime: Arc<ApplicationRunTime>", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("keybinding:resolve", "Editor::UI::Keybinding::KeybindingResolve::Fn::Fn", "Async", "RunTime: Arc<ApplicationRunTime>", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("label:getBase", "Workspace::Navigation::Label::LabelGetBase::Fn", "Async", "None", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("label:getUri", "Workspace::Navigation::Label::LabelGetURI::Fn", "Async", "RunTime: Arc<ApplicationRunTime>", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("label:getWorkspace", "Workspace::Navigation::Label::LabelGetWorkSpace::Fn", "Async", "RunTime: Arc<ApplicationRunTime>", "None"),
+	Row::Handler_Signature("lifecycle:advancePhase", "Workspace::Lifecycle::LifecycleAdvancePhase::Fn", "Async", "RunTime: Arc<ApplicationRunTime>, ApplicationHandle: tauri::AppHandle", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("lifecycle:getPhase", "Editor::UI::Lifecycle::LifecycleGetPhase::Fn", "Async", "RunTime: Arc<ApplicationRunTime>", "None"),
+	Row::Handler_Signature("lifecycle:requestShutdown", "Editor::UI::Lifecycle::LifecycleRequestShutdown::Fn", "Async", "ApplicationHandle: AppHandle", "None"),
+	Row::Handler_Signature("lifecycle:whenPhase", "Editor::UI::Lifecycle::LifecycleWhenPhase::Fn", "Async", "RunTime: Arc<ApplicationRunTime>", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("model:close", "Editor::Model::Document::ModelClose::Fn", "Async", "RunTime: Arc<ApplicationRunTime>", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("model:get", "Editor::Model::Document::ModelGet::Fn", "Async", "RunTime: Arc<ApplicationRunTime>", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("model:getAll", "Editor::Model::Document::ModelGetAll::Fn", "Async", "RunTime: Arc<ApplicationRunTime>", "None"),
+	Row::Handler_Signature("model:open", "Editor::Model::Document::ModelOpen::Fn", "Async", "RunTime: Arc<ApplicationRunTime>", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("model:revert", "Editor::Model::Document::ModelRevert::Fn", "Async", "RunTime: Arc<ApplicationRunTime>", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("model:setEncoding", "Editor::Model::Document::ModelSetEncoding::Fn", "Async", "RunTime: Arc<ApplicationRunTime>", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("model:setReadonly", "Editor::Model::Document::ModelSetReadonly::Fn", "Async", "RunTime: Arc<ApplicationRunTime>", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("model:updateContent", "Editor::Model::Document::ModelUpdateContent::Fn::Fn", "Async", "RunTime: Arc<ApplicationRunTime>", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("nativeHost:closeWindow", "Native::NativeHost::Window::Chrome::CloseWindow::Fn", "Sync", "ApplicationHandle: &AppHandle", "command: &str"),
+	Row::Handler_Signature("nativeHost:getEnvironmentPaths", "Native::NativeHost::Host::Info::GetEnvironmentPaths::Fn", "Async", "ApplicationHandle: AppHandle, RunTime: std::sync::Arc< crate::RunTime::ApplicationRunTime::RunTimeApplicationRunTime, >", "None"),
+	Row::Handler_Signature("nativeHost:getWebSocketConfig", "Native::NativeHost::Host::Info::GetWebSocketConfig::Fn", "Async", "None", "None"),
+	Row::Handler_Signature("notification:endProgress", "Editor::UI::Notification::NotificationEndProgress::Fn", "Async", "ApplicationHandle: AppHandle", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("notification:show", "Editor::UI::Notification::NotificationShow::Fn", "Async", "ApplicationHandle: AppHandle", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("notification:showProgress", "Editor::UI::Notification::NotificationShowProgress::Fn", "Async", "ApplicationHandle: AppHandle", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("notification:updateProgress", "Editor::UI::Notification::NotificationUpdateProgress::Fn", "Async", "ApplicationHandle: AppHandle", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("output:append", "Editor::Output::OutputAppend::Fn", "Async", "ApplicationHandle: AppHandle", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("output:appendLine", "Editor::Output::OutputAppendLine::Fn", "Async", "ApplicationHandle: AppHandle", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("output:clear", "Editor::Output::OutputClear::Fn", "Async", "ApplicationHandle: AppHandle", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("output:create", "Editor::Output::OutputCreate::Fn", "Async", "ApplicationHandle: AppHandle", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("output:dispose", "Editor::Output::OutputDispose::Fn", "Async", "ApplicationHandle: AppHandle", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("output:replace", "Editor::Output::OutputReplace::Fn", "Async", "ApplicationHandle: AppHandle", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("output:show", "Editor::Output::OutputShow::Fn", "Async", "ApplicationHandle: AppHandle", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("progress:begin", "Editor::UI::Progress::ProgressBegin::Fn", "Async", "ApplicationHandle: AppHandle", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("progress:end", "Editor::UI::Progress::ProgressEnd::Fn", "Async", "ApplicationHandle: AppHandle", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("progress:report", "Editor::UI::Progress::ProgressReport::Fn", "Async", "ApplicationHandle: AppHandle", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("search:findFiles", "Editor::Search::FindFiles::Fn", "Async", "RunTime: Arc<ApplicationRunTime>", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("search:findInFiles", "Editor::Search::FindInFiles::Fn::Fn", "Async", "RunTime: Arc<ApplicationRunTime>", "mut Arguments: Vec<Value>"),
+	Row::Handler_Signature("storage:delete", "Editor::Storage::Operations::StorageDelete::Fn", "Async", "RunTime: Arc<ApplicationRunTime>", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("storage:get", "Editor::Storage::Operations::StorageGet::Fn", "Async", "RunTime: Arc<ApplicationRunTime>", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("storage:getItems", "Editor::Storage::Operations::StorageGetItems::Fn", "Async", "RunTime: Arc<ApplicationRunTime>", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("storage:isUsed", "Editor::Storage::Operations::StorageIsUsed::Fn::Fn", "Async", "RunTime: Arc<ApplicationRunTime>", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("storage:keys", "Editor::Storage::Operations::StorageKeys::Fn", "Async", "RunTime: Arc<ApplicationRunTime>", "None"),
+	Row::Handler_Signature("storage:set", "Editor::Storage::Operations::StorageSet::Fn", "Async", "RunTime: Arc<ApplicationRunTime>", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("storage:updateItems", "Editor::Storage::Operations::StorageUpdateItems::Fn", "Async", "RunTime: Arc<ApplicationRunTime>", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("secrets:workbench", "Editor::Secrets::Operations::SecretsWorkbench::Fn", "Async", "RunTime: Arc<ApplicationRunTime>", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("quickInput:showInputBox", "Editor::UI::QuickInput::QuickInputShowInputBox::Fn", "Async", "RunTime: Arc<ApplicationRunTime>", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("quickInput:showQuickPick", "Editor::UI::QuickInput::QuickInputShowQuickPick::Fn", "Async", "RunTime: Arc<ApplicationRunTime>", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("textFile:read", "Editor::Model::Textfile::TextfileRead::Fn", "Async", "runtime: Arc<ApplicationRunTime>", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("textFile:write", "Editor::Model::Textfile::TextfileWrite::Fn", "Async", "runtime: Arc<ApplicationRunTime>", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("textFile:save", "Editor::Model::Textfile::TextfileSave::Fn", "Async", "runtime: Arc<ApplicationRunTime>", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("workingCopy:getAllDirty", "Editor::UI::WorkingCopy::WorkingCopyGetAllDirty::Fn", "Async", "RunTime: Arc<ApplicationRunTime>", "None"),
+	Row::Handler_Signature("workingCopy:getDirtyCount", "Editor::UI::WorkingCopy::WorkingCopyGetDirtyCount::Fn", "Async", "RunTime: Arc<ApplicationRunTime>", "None"),
+	Row::Handler_Signature("workingCopy:isDirty", "Editor::UI::WorkingCopy::WorkingCopyIsDirty::Fn", "Async", "RunTime: Arc<ApplicationRunTime>", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("workingCopy:setDirty", "Editor::UI::WorkingCopy::WorkingCopySetDirty::Fn", "Async", "RunTime: Arc<ApplicationRunTime>", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("terminal:create", "Native::Terminal::Session::TerminalCreate::Fn", "Async", "RunTime: Arc<ApplicationRunTime>", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("terminal:dispose", "Native::Terminal::Session::TerminalDispose::Fn", "Async", "RunTime: Arc<ApplicationRunTime>", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("terminal:hide", "Native::Terminal::Session::TerminalHide::Fn", "Async", "RunTime: Arc<ApplicationRunTime>", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("terminal:sendText", "Native::Terminal::Session::TerminalSendText::Fn", "Async", "RunTime: Arc<ApplicationRunTime>", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("terminal:show", "Native::Terminal::Session::TerminalShow::Fn", "Async", "RunTime: Arc<ApplicationRunTime>", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("themes:getActive", "Editor::UI::Themes::ThemesGetActive::Fn", "Async", "RunTime: Arc<ApplicationRunTime>", "None"),
+	Row::Handler_Signature("themes:list", "Editor::UI::Themes::ThemesList::Fn", "Async", "runtime: Arc<ApplicationRunTime>", "None"),
+	Row::Handler_Signature("themes:set", "Editor::UI::Themes::ThemesSet::Fn", "Async", "RunTime: Arc<ApplicationRunTime>", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("update:applyUpdate", "UserData::Update::ApplyUpdate::Fn", "Async", "RunTime: Arc<ApplicationRunTime>", "None"),
+	Row::Handler_Signature("update:checkForUpdates", "UserData::Update::CheckForUpdates::Fn", "Async", "RunTime: Arc<ApplicationRunTime>", "None"),
+	Row::Handler_Signature("update:downloadUpdate", "UserData::Update::DownloadUpdate::Fn", "Async", "RunTime: Arc<ApplicationRunTime>", "None"),
+	Row::Handler_Signature("update:_getInitialState", "UserData::Update::GetInitialState::Fn", "Async", "None", "None"),
+	Row::Handler_Signature("update:isLatestVersion", "UserData::Update::IsLatestVersion::Fn", "Async", "RunTime: Arc<ApplicationRunTime>", "None"),
+	Row::Handler_Signature("update:quitAndInstall", "UserData::Update::QuitAndInstall::Fn", "Async", "ApplicationHandle: AppHandle, RunTime: Arc<ApplicationRunTime>", "None"),
+	Row::Handler_Signature("workspaces:addFolder", "Editor::UI::Workspaces::WorkSpacesAddFolder::Fn", "Async", "RunTime: Arc<ApplicationRunTime>", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("workspaces:createUntitledWorkspace", "Editor::Workspaces::CreateUntitledWorkSpace::Fn", "Async", "ApplicationHandle: AppHandle", "None"),
+	Row::Handler_Signature("workspaces:deleteUntitledWorkspace", "Editor::Workspaces::DeleteUntitledWorkSpace::Fn", "Async", "ApplicationHandle: AppHandle", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("workspaces:enterWorkspace", "Editor::Workspaces::EnterWorkSpace::Fn", "Async", "ApplicationHandle: AppHandle, RunTime: Arc<ApplicationRunTime>", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("workspaces:getFolders", "Editor::UI::Workspaces::WorkSpacesGetFolders::Fn", "Async", "RunTime: Arc<ApplicationRunTime>", "None"),
+	Row::Handler_Signature("workspaces:getName", "Editor::UI::Workspaces::WorkSpacesGetName::Fn", "Async", "RunTime: Arc<ApplicationRunTime>", "None"),
+	Row::Handler_Signature("workspaces:removeFolder", "Editor::UI::Workspaces::WorkSpacesRemoveFolder::Fn", "Async", "RunTime: Arc<ApplicationRunTime>", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("nativeDialog:parseDialogFilters", "Native::NativeDialog::ParseDialogFilters::Fn", "Sync", "None", "Options: &Value"),
+	Row::Handler_Signature("nativeDialog:showOpenDialog", "Native::NativeDialog::ShowOpenDialog::Fn", "Async", "ApplicationHandle: AppHandle", "Args: Vec<Value>"),
+	Row::Handler_Signature("update:_applySpecificUpdate", "UserData::Update::ApplySpecificUpdate::Fn", "Async", "None", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("MountainIPCInvoke", "DispatchMatch::Invoke::MountainIPCInvoke::Fn", "Async", "ApplicationHandle: AppHandle", "command: String, Arguments: Vec<Value>, CorrelationID: Option<String>"),
+	Row::Handler_Signature("extensionHostStarter:getExitInfo", "ExtensionManagement::ExtensionHost::StarterGetExitInfo::Fn", "Async", "None", "_Arguments: Vec<Value>"),
+	Row::Handler_Signature("extensionHostStarter:kill", "ExtensionManagement::ExtensionHost::StarterKill::Fn", "Async", "ApplicationHandle: tauri::AppHandle, RunTime: Arc<ApplicationRunTime>", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("extensionHostStarter:start", "ExtensionManagement::ExtensionHost::StarterStart::Fn", "Async", "ApplicationHandle: tauri::AppHandle, RunTime: Arc<ApplicationRunTime>", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("extensionHostStarter:waitForExit", "ExtensionManagement::ExtensionHost::StarterWaitForExit::Fn::Fn", "Async", "None", "_Arguments: Vec<Value>"),
+	Row::Handler_Signature("localTranscription:getModelStatus", "LocalTranscription::GetModelStatus::Fn", "Sync", "None", "_Arguments: &[Value]"),
+	Row::Handler_Signature("localTranscription:importModel", "LocalTranscription::ImportModel::Fn", "Sync", "None", "_Arguments: &[Value]"),
+	Row::Handler_Signature("localTranscription:start", "LocalTranscription::Start::Fn", "Sync", "None", "_Arguments: &[Value]"),
+	Row::Handler_Signature("localTranscription:pushAudio", "LocalTranscription::PushAudio::Fn", "Sync", "None", "_Arguments: &[Value]"),
+	Row::Handler_Signature("localTranscription:stop", "LocalTranscription::Stop::Fn", "Sync", "None", "_Arguments: &[Value]"),
+	Row::Handler_Signature("localTranscription:cancel", "LocalTranscription::Cancel::Fn", "Sync", "None", "_Arguments: &[Value]"),
+	Row::Handler_Signature("languageModelEndpoint:describe", "LanguageModelEndpoint::Describe::Fn", "Sync", "None", "_Arguments: &[Value]"),
+	Row::Handler_Signature("languageModelEndpoint:complete", "LanguageModelEndpoint::Complete::Fn", "Async", "None", "Arguments: &[Value]"),
+	Row::Handler_Signature("localPty:createProcess", "Native::Terminal::LocalPTY::LocalPTYCreateProcess::Fn", "Async", "RunTime: Arc<ApplicationRunTime>", "mut Arguments: Vec<Value>"),
+	Row::Handler_Signature("localPty:freePortKillProcess", "Native::Terminal::LocalPTY::LocalPTYFreePortKillProcess::Fn", "Async", "None", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("localPty:getEnvironment", "Native::Terminal::LocalPTY::LocalPTYGetEnvironment::Fn", "Async", "None", "None"),
+	Row::Handler_Signature("localPty:getProfiles", "Native::Terminal::LocalPTY::LocalPTYGetProfiles::Fn", "Async", "None", "None"),
+	Row::Handler_Signature("localPty:resize", "Native::Terminal::LocalPTY::LocalPTYResize::Fn", "Async", "RunTime: Arc<ApplicationRunTime>", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("nativeHost:exit", "Native::NativeHost::Host::Process::Exit::Fn", "Async", "ApplicationHandle: AppHandle", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("nativeHost:findFreePort", "Native::NativeHost::Shell::Port::FindFreePort::Fn", "Async", "None", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("nativeHost:focusWindow", "Native::NativeHost::Window::Chrome::FocusWindow::Fn", "Sync", "ApplicationHandle: &AppHandle", "command: &str"),
+	Row::Handler_Signature("nativeHost:getSystemIdleState", "Native::NativeHost::Host::Info::GetSystemIdleState::Fn", "Sync", "None", "None"),
+	Row::Handler_Signature("nativeHost:getSystemIdleTime", "Native::NativeHost::Host::Info::GetSystemIdleTime::Fn", "Sync", "None", "None"),
+	Row::Handler_Signature("nativeHost:getWindows", "Native::NativeHost::Window::Chrome::GetWindows::Fn", "Async", "RunTime: Arc<ApplicationRunTime>", "None"),
+	Row::Handler_Signature("nativeHost:hasWSLFeatureInstalled", "Native::NativeHost::Host::Info::HasWSLFeatureInstalled::Fn", "Async", "None", "None"),
+	Row::Handler_Signature("nativeHost:installShellCommand", "Native::NativeHost::Shell::Install::InstallShellCommand::Dispatch::Fn::Fn", "Async", "None", "_Arguments: Vec<Value>"),
+	Row::Handler_Signature("nativeHost:isFullScreen", "Native::NativeHost::Window::Geometry::IsFullscreen::Fn", "Async", "ApplicationHandle: AppHandle", "None"),
+	Row::Handler_Signature("nativeHost:isMaximized", "Native::NativeHost::Window::Geometry::IsMaximized::Fn", "Async", "ApplicationHandle: AppHandle", "None"),
+	Row::Handler_Signature("nativeHost:isPortFree", "Native::NativeHost::Shell::Port::IsPortFree::Fn", "Async", "None", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("nativeHost:isRunningUnderARM64Translation", "Native::NativeHost::Host::Info::IsRunningUnderARM64Translation::Fn", "Async", "None", "None"),
+	Row::Handler_Signature("nativeHost:killProcess", "Native::NativeHost::Host::Process::KillProcess::Fn", "Async", "None", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("nativeHost:maximizeWindow", "Native::NativeHost::Window::Geometry::MaximizeWindow::Fn", "Sync", "ApplicationHandle: &AppHandle", "command: &str"),
+	Row::Handler_Signature("nativeHost:minimizeWindow", "Native::NativeHost::Window::Geometry::MinimizeWindow::Fn", "Sync", "ApplicationHandle: &AppHandle", "command: &str"),
+	Row::Handler_Signature("nativeHost:moveItemToTrash", "Native::NativeHost::Shell::Open::MoveItemToTrash::Fn", "Async", "None", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("nativeHost:onDidChangeMaximizeState", "Native::NativeHost::Window::Chrome::OnDidChangeMaximizeState::Fn", "Sync", "ApplicationHandle: &AppHandle", "Arguments: &[Value]"),
+	Row::Handler_Signature("nativeHost:openAuxiliaryWindow", "Native::NativeHost::Window::Chrome::OpenAuxiliaryWindow::Fn::Fn", "Async", "ApplicationHandle: tauri::AppHandle<Wry>", "None"),
+	Row::Handler_Signature("nativeHost:openDevTools", "Native::NativeHost::Shell::Open::OpenDevTools::Fn", "Async", "ApplicationHandle: AppHandle", "_Arguments: Vec<Value>"),
+	Row::Handler_Signature("nativeHost:openExternal", "Native::NativeHost::Shell::Open::OpenExternal::Dispatch::Fn::Fn", "Async", "RunTime: Arc<ApplicationRunTime>", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("nativeHost:positionWindow", "Native::NativeHost::Window::Geometry::PositionWindow::Fn", "Sync", "ApplicationHandle: &AppHandle", "Arguments: &[Value]"),
+	Row::Handler_Signature("nativeHost:quit", "Native::NativeHost::Host::Process::Quit::Fn", "Async", "ApplicationHandle: AppHandle", "_Arguments: Vec<Value>"),
+	Row::Handler_Signature("nativeHost:relaunch", "Native::NativeHost::Host::Process::Relaunch::Fn", "Async", "ApplicationHandle: AppHandle", "_Arguments: Vec<Value>"),
+	Row::Handler_Signature("nativeHost:reload", "Native::NativeHost::Host::Process::Reload::Fn::Fn", "Async", "ApplicationHandle: AppHandle", "_Arguments: Vec<Value>"),
+	Row::Handler_Signature("nativeHost:resolveProxy", "Native::NativeHost::Host::Info::ResolveProxy::Fn", "Sync", "None", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("nativeHost:setDocumentEdited", "Native::NativeHost::Window::Chrome::SetDocumentEdited::Fn", "Sync", "ApplicationHandle: &AppHandle", "Arguments: &[Value]"),
+	Row::Handler_Signature("nativeHost:setMinimumSize", "Native::NativeHost::Window::Geometry::SetMinimumSize::Fn", "Sync", "ApplicationHandle: &AppHandle", "Arguments: &[Value]"),
+	Row::Handler_Signature("nativeHost:setRepresentedFilename", "Native::NativeHost::Window::Chrome::SetRepresentedFilename::Fn", "Sync", "ApplicationHandle: &AppHandle", "command: &str, Arguments: &[Value]"),
+	Row::Handler_Signature("nativeHost:setTitle", "Native::NativeHost::Window::Chrome::SetTitle::Fn", "Sync", "ApplicationHandle: &AppHandle", "command: &str, Arguments: &[Value]"),
+	Row::Handler_Signature("nativeHost:setWindowAlwaysOnTop", "Native::NativeHost::Window::Chrome::SetWindowAlwaysOnTop::Fn", "Sync", "ApplicationHandle: &AppHandle", "command: &str, Arguments: &[Value]"),
+	Row::Handler_Signature("nativeHost:showItemInFolder", "Native::NativeHost::Shell::Open::ShowItemInFolder::Fn", "Async", "RunTime: Arc<ApplicationRunTime>", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("nativeHost:showMessageBox", "Native::NativeHost::Shell::Dialog::ShowMessageBox::Fn", "Async", "ApplicationHandle: AppHandle", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("nativeHost:showOpenDialog", "Native::NativeHost::Shell::Dialog::ShowOpenDialog::Fn", "Async", "ApplicationHandle: AppHandle", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("nativeHost:showSaveDialog", "Native::NativeHost::Shell::Dialog::ShowSaveDialog::Fn", "Async", "ApplicationHandle: AppHandle", "Arguments: Vec<Value>"),
+	Row::Handler_Signature("nativeHost:startPowerSaveBlocker", "Native::NativeHost::Power::StartPowerSaveBlocker::Fn", "Sync", "None", "None"),
+	Row::Handler_Signature("nativeHost:toggleDevTools", "Native::NativeHost::Shell::Open::ToggleDevTools::Fn", "Async", "ApplicationHandle: AppHandle", "_Arguments: Vec<Value>"),
+	Row::Handler_Signature("nativeHost:toggleFullScreen", "Native::NativeHost::Window::Geometry::ToggleFullScreen::Fn", "Sync", "ApplicationHandle: &AppHandle", "command: &str"),
+	Row::Handler_Signature("nativeHost:toggleWindowAlwaysOnTop", "Native::NativeHost::Window::Chrome::ToggleWindowAlwaysOnTop::Fn", "Sync", "ApplicationHandle: &AppHandle", "command: &str"),
+	Row::Handler_Signature("nativeHost:uninstallShellCommand", "Native::NativeHost::Shell::Install::UninstallShellCommand::Fn::Fn", "Async", "None", "_Arguments: Vec<Value>"),
+	Row::Handler_Signature("nativeHost:unmaximizeWindow", "Native::NativeHost::Window::Geometry::UnmaximizeWindow::Fn", "Sync", "ApplicationHandle: &AppHandle", "command: &str"),
 }
 
 /// Every authored descriptor row in source order.
@@ -1129,6 +1322,35 @@ pub fn Custom_Target(Wire: &str) -> Option<&'static str> {
 		.iter()
 		.find(|Each| Each.Kind == Kind::CustomTarget && Each.Wire == Wire)
 		.map(|Each| Each.Target)
+}
+
+/// The typed custom dispatch target of one wire, when one is declared.
+pub fn Custom_Target_Call(Wire: &str) -> Option<(&'static str, &'static str)> {
+	Rows()
+		.iter()
+		.find(|Each| Each.Kind == Kind::CustomTarget && Each.Wire == Wire)
+		.map(|Each| (Each.Context, Each.Arguments))
+}
+
+/// Handler export call signatures in source order: `(wire, target, Asyncness,
+/// Context, Arguments)` from the `HandlerSignature` metadata rows.
+pub fn Handler_Signatures()
+-> Vec<(&'static str, &'static str, &'static str, &'static str, &'static str)> {
+	Rows()
+		.iter()
+		.filter(|Each| Each.Kind == Kind::HandlerSignature)
+		.map(|Each| (Each.Wire, Each.Target, Each.Variant, Each.Context, Each.Arguments))
+		.collect()
+}
+
+/// The handler export call signature of one wire: `(target, Asyncness, Context,
+/// Arguments)`, when one is declared.
+pub fn Handler_Signature_Of(Wire: &str)
+-> Option<(&'static str, &'static str, &'static str, &'static str)> {
+	Rows()
+		.iter()
+		.find(|Each| Each.Kind == Kind::HandlerSignature && Each.Wire == Wire)
+		.map(|Each| (Each.Target, Each.Variant, Each.Context, Each.Arguments))
 }
 
 /// Whether one command wire is high-frequency: a `HighFrequency` Channel row

@@ -3,8 +3,8 @@
 //! ## Contract
 //!
 //! - `Fn() -> String`: renders `TransportPolicy/Constants.ts` with the authored
-//!   frame, queue, budget, timeout and field constants read from
-//!   `Policy::Limit` and `Policy::Wire`, composed through
+//!   frame, queue, budget, timeout, field and Mist reconnect schedule constants
+//!   read from `Policy::Limit` and `Policy::Wire`, composed through
 //!   `Syntactic::TypeScript::Emit::Module` from typed `Const` sections and
 //!   printed by OXC.
 //!
@@ -21,7 +21,7 @@
 /// keep one import path.
 pub fn Fn() -> String {
 	const Header: &str = r#"/**
- * # TransportPolicy/Constants: generated transport framing, queue, budget, timeout and field constants.
+ * # TransportPolicy/Constants: generated transport framing, queue, budget, timeout, field and Mist reconnect schedule constants.
  *
  * Projected from `Common::Transport::Policy` by Common's build script; consume
  * through `@codeeditorland/common/Generated/TransportPolicy/Constants.js`.
@@ -30,6 +30,14 @@ pub fn Fn() -> String {
  */
 
 "#;
+
+	let Mist_Reconnect_Backoff_Steps: Vec<Value> = Limit::Mist::ReconnectBase::Const
+		.iter()
+		.map(|Each| Value::Number(*Each as f64))
+		.chain(std::iter::once(Value::Number(
+			Limit::Mist::ReconnectCap::Const as f64,
+		)))
+		.collect();
 
 	let Sections = vec![
 		Section::Text(Header),
@@ -56,6 +64,13 @@ pub fn Fn() -> String {
 		Section::Const("TAURI_COALESCE_WINDOW_MILLISECONDS", true, None, None, Value::Number(Limit::Tauri::CoalesceWindowMilliseconds::Const as f64)),
 		Section::Const("TAURI_COALESCE_MAX_ITEMS", true, None, None, Value::Number(Limit::Tauri::CoalesceMaxItems::Const as f64)),
 		Section::Const("TAURI_COALESCE_MAX_BYTES", true, None, None, Value::Number(Limit::Tauri::CoalesceMaxBytes::Const as f64)),
+		Section::Const(
+			"MIST_RECONNECT_BACKOFF_STEPS_MILLISECONDS",
+			true,
+			None,
+			None,
+			Value::AsConst(Box::new(Value::Array(Mist_Reconnect_Backoff_Steps))),
+		),
 		Section::Const("TAURI_REQUEST_COMMAND", true, None, None, Value::String(Wire::Tauri::Command::RequestCommand::Const.to_string())),
 		Section::Const("TAURI_RECEIVE_COMMAND", true, None, None, Value::String(Wire::Tauri::Command::ReceiveCommand::Const.to_string())),
 		Section::Const("TAURI_CHANNEL_FRAME_COMMAND", true, None, None, Value::String(Wire::Tauri::Command::ChannelFrameCommand::Const.to_string())),

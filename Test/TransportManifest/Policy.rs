@@ -8,6 +8,16 @@ fn Fn() {
 	assert!(Common::Transport::Policy::Validate::Table::Fn().is_ok());
 
 	assert_eq!(
+		Common::Transport::Policy::Limit::Mist::ReconnectBase::Const,
+		[100, 200, 400, 1_000, 2_000]
+	);
+
+	assert_eq!(
+		Common::Transport::Policy::Limit::Mist::ReconnectCap::Const,
+		5_000
+	);
+
+	assert_eq!(
 		Common::Generated::TransportPolicy::Schema,
 		"Land.TransportPolicy/1"
 	);

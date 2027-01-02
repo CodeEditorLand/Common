@@ -15,8 +15,8 @@
  *   mutations) with the shared merge window and flush ceilings.
  * - `CHANNEL_POLICIES` carries every channel wire once and `ResolveChannel`
  *   resolves the Tauri IPC policy.
- * - The limit constants keep the authored framing, queue and coalescing
- *   values.
+ * - The limit constants keep the authored framing, queue, coalescing and Mist
+ *   reconnect schedule values.
  * - The carrier policy enums, compact positional-column rows and resolvers
  *   live in the generated `TransportPolicy/Policy.ts` module; the main
  *   `TransportPolicy.ts` projection re-exports the same bindings and keeps
@@ -56,6 +56,7 @@ import {
 	gRPC_NOTIFICATION_QUEUE_CAPACITY,
 	gRPC_SINK_CAPACITY,
 	LENGTH_PREFIX_HEADER_BYTES,
+	MIST_RECONNECT_BACKOFF_STEPS_MILLISECONDS,
 	TAURI_COALESCE_CAPACITY,
 	TAURI_COALESCE_MAX_BYTES,
 	TAURI_COALESCE_MAX_ITEMS,
@@ -315,6 +316,10 @@ describe("TransportPolicy", () => {
 		expect(TAURI_COALESCE_MAX_ITEMS).toBe(4096);
 
 		expect(TAURI_COALESCE_MAX_BYTES).toBe(8 * 1024 * 1024);
+
+		expect(MIST_RECONNECT_BACKOFF_STEPS_MILLISECONDS).toEqual([
+			100, 200, 400, 1_000, 2_000, 5_000,
+		]);
 	});
 
 	it("re-exports the compact scalar constants module from the policy projection", () => {

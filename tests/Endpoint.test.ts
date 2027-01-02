@@ -16,6 +16,7 @@ import { describe, expect, it } from "vitest";
 import * as GeneratedEndpoint from "../TypeScript/Generated/Endpoint.js";
 import {
 	CocoongRPC_DefaultPort,
+	MistDNS_DefaultPort,
 	MountaingRPC_DefaultPort,
 } from "../TypeScript/Generated/Endpoint/Constants.js";
 
@@ -29,9 +30,15 @@ describe("Endpoint", () => {
 			CocoongRPC_DefaultPort,
 		);
 
+		expect(GeneratedEndpoint.MistDNS_DefaultPort).toBe(
+			MistDNS_DefaultPort,
+		);
+
 		expect(MountaingRPC_DefaultPort).toBe(50051);
 
 		expect(CocoongRPC_DefaultPort).toBe(50052);
+
+		expect(MistDNS_DefaultPort).toBe(5380);
 	});
 
 	it("resolves default ports and environment overrides from the table", () => {
@@ -48,5 +55,11 @@ describe("Endpoint", () => {
 		expect(
 			GeneratedEndpoint.EndpointEnvironmentOverride("WebView2CDP"),
 		).toBe("CdpPort");
+
+		expect(GeneratedEndpoint.EndpointDefaultPort("MistDNS")).toBe(5380);
+
+		expect(
+			GeneratedEndpoint.EndpointEnvironmentOverride("MistDNS"),
+		).toBe("MistDNSPort");
 	});
 });
