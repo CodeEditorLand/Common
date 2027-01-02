@@ -8,7 +8,7 @@
 //!   coverage, support score, status, verification, provenance and weight.
 //! - `From_Process_Kind(Name, Kind, Owner)` builds one typed process row from a
 //!   VS Code process kind label; `From_Specification` maps one
-//!   `Hosted::Process::Specification` onto the same row; `From_Process_Label`
+//!   `Hosted::Process::Specification::Specification` onto the same row; `From_Process_Label`
 //!   maps one `Hosted::ProcessKind` classification label onto a process kind;
 //!   `From_Child_Specification` maps one supervisor child specification onto
 //!   the same row.
@@ -292,7 +292,7 @@ pub fn From_Specification(
 
 	Name: &str,
 
-	Specification: &Hosted::Process::Specification,
+	Specification: &Hosted::Process::Specification::Specification,
 
 	Owner: &str,
 ) -> Row {
@@ -325,7 +325,7 @@ pub fn From_Specification(
 
 		Verification: String::from("Static"),
 
-		Provenance: String::from("Hosted::Process::Specification"),
+		Provenance: String::from("Hosted::Process::Specification::Specification"),
 
 		Weight: 1,
 	}

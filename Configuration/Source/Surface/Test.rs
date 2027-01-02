@@ -915,7 +915,7 @@ fn Process_Graph_Maps_Labels_Child_Specification_And_Measures_Catalog() {
 
 	assert_eq!(Process::Kind_Of_Label("InProcess"), "Main");
 
-	let Command = Hosted::Process::Specification::New("node")
+	let Command = Hosted::Process::Specification::Specification::New("node")
 		.With_Arguments(["--version"]);
 
 	let Child = Hosted::Platform::Process::Supervisor::Child_Specification::ChildSpecification::New(

@@ -96,7 +96,7 @@ fn Run_Tool(
 
 	Label: &str,
 ) -> Result<(), String> {
-	let Specification = Hosted::Process::Specification::New(Program)
+	let Specification = Hosted::Process::Specification::Specification::New(Program)
 		.With_Arguments(Arguments.iter().copied());
 
 	match Hosted::Process::Run::Block(
