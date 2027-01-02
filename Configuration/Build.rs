@@ -27,15 +27,16 @@
 //! - Calls the `Hosted` owner's public renderers
 //!   (`Hosted::ErrorTaxonomy::Render::Rust::Fn`,
 //!   `Hosted::ErrorTaxonomy::Render::TypeScript::Fn`,
-//!   `Hosted::ErrorTaxonomy::Render::TypeScriptConstants::Fn`,
-//!   `Hosted::MIME::Render::TypeScript::Fn` and
+//!   `Hosted::ErrorTaxonomy::Render::TypeScriptConstants::Fn` and
 //!   `Hosted::Provenance::Line::Versioned::Fn`) through the build-dependency;
 //!   it never path-includes Hosted source.
 //! - Emits the generated Common TypeScript bare MIME lookup
 //!   (`TypeScript/Generated/MIME.ts`) from the canonical
-//!   `Substrate/Hosted/Source/MIME/FromExtension.rs` table through
-//!   `Hosted::MIME::Render::TypeScript::Fn`, watching the MIME barrel and leaf
-//!   tree with `rerun-if-changed` and writing write-if-changed.
+//!   `Substrate/Hosted/Source/MIME/FromExtension.rs` table through Common's
+//!   `Configuration/Source/MIME/Render/TypeScript.rs` leaf (the Common layer
+//!   composes output through `Syntactic::TypeScript::Emit`; Hosted has no
+//!   Syntactic dependency), watching the MIME barrel and leaf tree with
+//!   `rerun-if-changed` and writing write-if-changed.
 //! - Emits the generated Common TypeScript telemetry vocabulary/default helper
 //!   (`TypeScript/Generated/TelemetryConfiguration.ts`) from the authored
 //!   `Configuration/Source/Communication/Telemetry/Configuration/Defaults.rs`
@@ -267,7 +268,7 @@ fn EmitMIME() -> Result<(), Box<dyn std::error::Error>> {
 
 	EmitProjection(
 		"TypeScript/Generated/MIME.ts",
-		&Hosted::MIME::Render::TypeScript::Fn(),
+		&MimeTypeScript::Fn(),
 	)?;
 
 	Ok(())
@@ -407,7 +408,8 @@ fn EmitTransportPolicy() -> Result<(), Box<dyn std::error::Error>> {
 }
 
 fn ReadChannelWires() -> Result<Vec<String>, Box<dyn std::error::Error>> {
-	let Text = std::fs::read_to_string(ChannelRegistrySource)?;
+	let Text =
+		Hosted::File::Reads::Read::Fn(std::path::Path::new(ChannelRegistrySource))?;
 
 	let mut Wires = Vec::new();
 
@@ -466,6 +468,9 @@ fn ReadChannelWires() -> Result<Vec<String>, Box<dyn std::error::Error>> {
 
 #[path = "Source/Communication/Telemetry/Configuration/Defaults.rs"]
 mod TelemetryDefaults;
+
+#[path = "Source/MIME/Render/TypeScript.rs"]
+mod MimeTypeScript;
 
 #[path = "Source/Communication/Telemetry/Schema.rs"]
 mod TelemetrySchema;

@@ -62,8 +62,8 @@ pub fn Fn(Path: &Path, Kind: Kind) -> Result<(), String> {
 	}
 
 	if Detached.is_file() {
-		let Signature =
-			std::fs::read_to_string(&Detached).map_err(|Error| {
+		let Signature = Hosted::File::Reads::Read::Fn(&Detached)
+			.map_err(|Error| {
 				format!(
 					"update: detached signature {} is unreadable: {Error}",
 					Detached.display()
@@ -101,7 +101,7 @@ fn Run_Tool(
 
 	match Hosted::Process::Run::Block(
 		&Specification,
-		&Hosted::Process::Cancellation::New(),
+		&Hosted::Time::Scope::Scope::New(),
 	) {
 		Ok(Outcome) if Outcome.Success => Ok(()),
 

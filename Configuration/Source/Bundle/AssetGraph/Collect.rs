@@ -85,11 +85,10 @@ pub fn Fn(Root: &Path, Hash: fn(&str) -> bool) -> Result<Graph> {
 
 			Route: Route.to_string(),
 
-			Bytes: std::fs::metadata(&Path)
+			Bytes: Hosted::Scan::Size::Bytes(&Path)
 				.map_err(|Cause| {
 					anyhow!("asset graph metadata {}: {Cause}", Path.display())
-				})?
-				.len(),
+				})?,
 
 			SHA256,
 		});

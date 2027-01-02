@@ -7,7 +7,7 @@ impl super::ContractCircuitBreaker {
 	) -> Self {
 		Self::With_Clock(
 			Configuration,
-			Arc::new(Hosted::Time::System_Clock::New()),
+			Arc::new(Hosted::Time::System_Clock::System_Clock::New()),
 		)
 	}
 
@@ -15,7 +15,7 @@ impl super::ContractCircuitBreaker {
 	pub fn With_Clock(
 		Configuration: super::Configuration::CircuitBreakerConfigurationRow,
 
-		Clock: Arc<dyn Hosted::Time::Clock>,
+		Clock: Arc<dyn Hosted::Time::Clock::Clock>,
 	) -> Self {
 		Self {
 			Configuration,

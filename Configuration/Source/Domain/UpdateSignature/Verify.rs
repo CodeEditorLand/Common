@@ -50,7 +50,7 @@ pub fn Fn(Path: &Path, Signature: &str) -> Result<(), String> {
 		format!("Invalid update signature encoding: {Error}")
 	})?;
 
-	let Contents = std::fs::read(Path).map_err(|Error| {
+	let Contents = Hosted::File::Reads::Bytes::Fn(Path).map_err(|Error| {
 		format!(
 			"Cannot read update package for signature verification: {Error}"
 		)

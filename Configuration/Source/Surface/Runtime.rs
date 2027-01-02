@@ -3,7 +3,7 @@
 //! ## Contract
 //!
 //! - `Surface<P: SurfacePattern>` is the single primitive: it owns the
-//!   descriptor row, a `Hosted::Time::Scope`, the codec/router/owner-gate/
+//!   descriptor row, a `Hosted::Time::Scope::Scope`, the codec/router/owner-gate/
 //!   effect-ledger/diagnostics identities and the generic operations
 //!   `Describe`, `Validate`, `Route`, `Execute`, `Verify` and `Project`.
 //! - `Bridge<P: CommunicationPattern>` is the communication specialization
@@ -222,7 +222,7 @@ pub struct Surface<P: SurfacePattern> {
 	pub Notice: crate::Notice::SurfaceDescriptor,
 
 	/// Cancellation/disposal scope owned by this surface.
-	pub Scope: Hosted::Time::Scope,
+	pub Scope: Hosted::Time::Scope::Scope,
 
 	/// Bounded diagnostics owned by this surface.
 	pub Diagnostics: Diagnostics,
@@ -267,7 +267,7 @@ impl<P: SurfacePattern> Surface<P> {
 
 			Notice,
 
-			Scope: Hosted::Time::Scope::New(),
+			Scope: Hosted::Time::Scope::Scope::New(),
 
 			Diagnostics: Diagnostics::default(),
 

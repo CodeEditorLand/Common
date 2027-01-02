@@ -9,7 +9,7 @@ impl SelectionRegistry {
 
 		Timeout: Duration,
 	) -> Result<(), Error::MessageErrorRow> {
-		let Clock = Hosted::Time::System_Clock::New();
+		let Clock = Hosted::Time::System_Clock::System_Clock::New();
 
 		let Start = Clock.Uptime();
 

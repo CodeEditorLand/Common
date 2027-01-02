@@ -33,8 +33,8 @@
 //!   `[dev-dependencies]`, including target-specific tables, subtables and
 //!   dotted keys.
 //! - `Scan::Facades_Of::Fn(Text) -> Vec<(usize, String)>`: cross-plane `pub
-//!   use` facade lines found in product source (leading `::` or an external
-//!   crate root); local barrel re-exports are allowed.
+//!   use` facade lines found in product source parsed with `syn` (leading `::`
+//!   or an external crate root); local barrel re-exports are allowed.
 //! - `Report::Fn(Root) -> Result<Summary::ReportSummaryRow, String>`: scans
 //!   `Configuration/Source` and `Configuration/Build.rs` for forbidden
 //!   references, `Keys`/`Research` files, forbidden dependencies, local
@@ -76,8 +76,9 @@
 //!
 //! ## Limits
 //!
-//! - Scans text, not a Rust AST; `//` comments outside string and char literals
-//!   are stripped.
+//! - `Scan_Text` and `Deps_Of` scan text, not a Rust AST; `//` comments
+//!   outside string and char literals are stripped. `Facades_Of` and
+//!   `FacadeRoot` parse Rust with `syn`, so comments never produce facades.
 //! - Does not read a generated tree; product gates read Maintain-owned
 //!   generated tables.
 //! - `Scan_Source` counts AST-visible exact null-return forms only; comments,

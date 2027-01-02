@@ -5,7 +5,7 @@
 //! - `Struct::New(Configuration)` / `With_Clock(Configuration, Clock)`,
 //!   `IsClosed()`, `RecordSuccess()` and `RecordFailure()` track consecutive
 //!   failures for one transport; the open and half-open instants are monotonic
-//!   uptime readings from the injected `Hosted::Time::Clock`.
+//!   uptime readings from the injected `Hosted::Time::Clock::Clock`.
 //! - `MUST` open the circuit once `FailureCount >=
 //!   Configuration.FailureThreshold` (mechanism: comparison in
 //!   `RecordFailure`); opening records the time in `OpenedAt`.
@@ -32,7 +32,7 @@ pub struct ContractCircuitBreaker {
 	Configuration: Configuration::CircuitBreakerConfigurationRow,
 
 	/// Injected monotonic clock for the open timeout.
-	Clock: Arc<dyn Hosted::Time::Clock>,
+	Clock: Arc<dyn Hosted::Time::Clock::Clock>,
 
 	/// Consecutive failures since the last recorded success.
 	FailureCount: u32,

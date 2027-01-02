@@ -63,6 +63,9 @@ pub mod Runtime;
 /// Tauri config
 pub mod Domain;
 
+/// build-time TypeScript renderer for the generated Common MIME lookup
+pub mod MIME;
+
 /// the one authored table of fixed network endpoints
 pub mod Endpoint;
 

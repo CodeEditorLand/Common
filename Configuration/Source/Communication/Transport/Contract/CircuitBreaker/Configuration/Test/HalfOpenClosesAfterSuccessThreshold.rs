@@ -45,7 +45,7 @@ fn Fn() {
 
 use std::{sync::Arc, time::Duration};
 
-use Hosted::Time::Manual_Clock;
+use Hosted::Time::Manual_Clock::Manual_Clock;
 
 use super::super::{
 	super::ContractCircuitBreaker as Breaker,

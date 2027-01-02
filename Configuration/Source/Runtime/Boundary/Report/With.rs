@@ -36,7 +36,9 @@ pub fn Fn(
 		Configuration.join("Source").join("Runtime").join("Boundary"),
 	]
 	.iter()
-	.filter_map(|Directory| std::fs::canonicalize(Directory).ok())
+	.filter_map(|Directory| {
+		Hosted::File::Reads::Canonical::Resolve(Directory).ok()
+	})
 	.collect();
 
 	let Own_Files: Vec<PathBuf> = [
@@ -44,16 +46,20 @@ pub fn Fn(
 		Configuration.join("Source").join("Runtime").join("Boundary.rs"),
 	]
 	.iter()
-	.filter_map(|File| std::fs::canonicalize(File).ok())
+	.filter_map(|File| {
+		Hosted::File::Reads::Canonical::Resolve(File).ok()
+	})
 	.collect();
 
 	for Path in Files.iter() {
-		if std::fs::canonicalize(Path).ok().is_some_and(|Item| {
-			Own_Files.contains(&Item)
-				|| Own_Directories
-					.iter()
-					.any(|Directory| Item.starts_with(Directory))
-		}) {
+		if Hosted::File::Reads::Canonical::Resolve(Path)
+			.ok()
+			.is_some_and(|Item| {
+				Own_Files.contains(&Item)
+					|| Own_Directories
+						.iter()
+						.any(|Directory| Item.starts_with(Directory))
+			}) {
 			continue;
 		}
 

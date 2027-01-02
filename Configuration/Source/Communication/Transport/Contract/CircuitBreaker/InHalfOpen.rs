@@ -12,4 +12,4 @@ impl super::ContractCircuitBreaker {
 	}
 }
 
-use Hosted::Time::Clock as _;
+use Hosted::Time::Clock::Clock as _;
