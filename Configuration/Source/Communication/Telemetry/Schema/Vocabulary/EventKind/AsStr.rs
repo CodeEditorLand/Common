@@ -2,13 +2,5 @@
 
 impl super::Enum {
 	/// Canonical lowercase word shared with both projections.
-	pub fn AsStr(self) -> &'static str {
-		match self {
-			Self::Span => "span",
-
-			Self::Event => "event",
-
-			Self::Mark => "mark",
-		}
-	}
+	pub fn AsStr(self) -> &'static str { self.As_Str() }
 }

@@ -56,28 +56,10 @@ Carrier::Define_Closed_Enum!(
 
 impl Kind {
 	/// The wire spelling of this kind.
-	pub fn Text(self) -> &'static str {
-		match self {
-			Kind::EditApplied => "EditApplied",
-
-			Kind::WorkspaceEdit => "WorkspaceEdit",
-
-			Kind::Dialog => "Dialog",
-
-			Kind::Toast => "Toast",
-
-			Kind::CommandExecuted => "CommandExecuted",
-
-			Kind::FileStaged => "FileStaged",
-
-			Kind::ProviderRegistered => "ProviderRegistered",
-		}
-	}
+	pub fn Text(self) -> &'static str { self.As_Str() }
 
 	/// Parse one wire spelling.
-	pub fn Parse(Text: &str) -> Option<Kind> {
-		Kind::ALL.iter().copied().find(|Each| Each.Text() == Text)
-	}
+	pub fn Parse(Text: &str) -> Option<Kind> { Kind::From_Str(Text) }
 }
 
 /// One retained effect entry.
