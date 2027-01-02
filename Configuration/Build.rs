@@ -38,7 +38,8 @@
 //!   `rerun-if-changed` on the table and write-if-changed so unchanged inputs
 //!   stay cached. An invalid table fails this build.
 //! - Validates the one authored transport policy in
-//!   `Configuration/Source/Communication/Transport/Policy.rs`, projects one
+//!   `Configuration/Source/Communication/Transport/Policy.rs` and its `Policy`
+//!   leaf tree, projects one
 //!   channel policy row per wire in
 //!   `Configuration/Source/Workbench/IPC/Channel.rs`, then emits the generated
 //!   typed Rust and TypeScript projections
@@ -48,8 +49,9 @@
 //!   `TypeScript/Generated/TransportPolicy.ts` channel projection that
 //!   re-exports it, and the compact scalar-constant module
 //!   `TypeScript/Generated/TransportPolicy/Constants.ts` re-exported by the
-//!   main TypeScript projection) with `rerun-if-changed` on both sources and
-//!   write-if-changed so unchanged inputs stay cached.
+//!   main TypeScript projection) with `rerun-if-changed` on the policy barrel,
+//!   the policy leaf tree and the channel registry and write-if-changed so
+//!   unchanged inputs stay cached.
 //! - Refuses an invalid schema, table or policy or a projection write failure
 //!   (mechanism: `Result` propagated with `?`).
 //!
@@ -90,6 +92,9 @@ const ProviderRegistrationSource: &str =
 
 const TransportPolicySource: &str =
 	"Configuration/Source/Communication/Transport/Policy.rs";
+
+const TransportPolicyTree: &str =
+	"Configuration/Source/Communication/Transport/Policy";
 
 const ChannelRegistrySource: &str =
 	"Configuration/Source/Workbench/IPC/Channel.rs";
@@ -226,15 +231,17 @@ fn EmitProviderRegistration() -> Result<(), Box<dyn std::error::Error>> {
 fn EmitTransportPolicy() -> Result<(), Box<dyn std::error::Error>> {
 	Watch_Existing(TransportPolicySource);
 
+	Watch_Existing(TransportPolicyTree);
+
 	Watch_Existing(ChannelRegistrySource);
 
-	TransportPolicy::Validate().map_err(|Reason| {
+	TransportPolicy::Validate::Table::Fn().map_err(|Reason| {
 		std::io::Error::new(std::io::ErrorKind::InvalidData, Reason)
 	})?;
 
 	let Wires = ReadChannelWires()?;
 
-	TransportPolicy::Validate_Wires(&Wires).map_err(|Reason| {
+	TransportPolicy::Validate::Wire::Fn(&Wires).map_err(|Reason| {
 		std::io::Error::new(std::io::ErrorKind::InvalidData, Reason)
 	})?;
 
@@ -244,7 +251,7 @@ fn EmitTransportPolicy() -> Result<(), Box<dyn std::error::Error>> {
 				"Configuration/Source/Generated/TransportPolicy.rs";
 			Eliminated
 		},
-		&TransportPolicy::Render_Rust(&Wires),
+		&TransportPolicy::Render::Rust::Fn(&Wires),
 	)?;
 
 	EmitProjection(
@@ -252,7 +259,7 @@ fn EmitTransportPolicy() -> Result<(), Box<dyn std::error::Error>> {
 			let Eliminated: &str = "TypeScript/Generated/TransportPolicy.ts";
 			Eliminated
 		},
-		&TransportPolicy::Render_TypeScript(&Wires),
+		&TransportPolicy::Render::TypeScript::Fn(&Wires),
 	)?;
 
 	EmitProjection(
@@ -261,7 +268,7 @@ fn EmitTransportPolicy() -> Result<(), Box<dyn std::error::Error>> {
 				"TypeScript/Generated/TransportPolicy/Policy.ts";
 			Eliminated
 		},
-		&TransportPolicy::Render_TypeScript_Policy(),
+		&TransportPolicy::Render::TypeScriptPolicy::Fn(),
 	)?;
 
 	EmitProjection(
@@ -270,7 +277,7 @@ fn EmitTransportPolicy() -> Result<(), Box<dyn std::error::Error>> {
 				"TypeScript/Generated/TransportPolicy/Constants.ts";
 			Eliminated
 		},
-		&TransportPolicy::Render_TypeScript_Constants(),
+		&TransportPolicy::Render::TypeScriptConstants::Fn(),
 	)?;
 
 	Ok(())

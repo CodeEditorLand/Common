@@ -5,7 +5,7 @@
 /// envelope, coalescing and limit constants match the carrier contracts.
 #[test]
 fn Fn() {
-	assert!(Common::Transport::Policy::Validate().is_ok());
+	assert!(Common::Transport::Policy::Validate::Table::Fn().is_ok());
 
 	assert_eq!(
 		Common::Generated::TransportPolicy::Schema,
@@ -195,7 +195,7 @@ fn Fn() {
 		.map(|Each| Each.AsStr().to_string())
 		.collect();
 
-	assert!(Common::Transport::Policy::Validate_Wires(&Wires).is_ok());
+	assert!(Common::Transport::Policy::Validate::Wire::Fn(&Wires).is_ok());
 
 	assert!(!Wires.is_empty());
 
@@ -220,7 +220,7 @@ fn Fn() {
 	assert!(ResolveChannel("missing:wire").is_none());
 
 	assert!(
-		Common::Transport::Policy::Validate_Wires(&[
+		Common::Transport::Policy::Validate::Wire::Fn(&[
 			String::from("duplicate:wire"),
 			String::from("duplicate:wire"),
 		])
