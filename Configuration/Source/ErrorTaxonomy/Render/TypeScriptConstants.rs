@@ -60,66 +60,72 @@ fn Message_Template_Function() -> String {
 
 	let Builder = AstBuilder::new(&Allocator);
 
-	let Empty_Properties: OxcVec<'_, ObjectPropertyKind<'_>> =
-		OxcVec::new_in(&Builder);
+	Error_Message_Template(&Allocator, &Builder)
+}
+
+fn Error_Message_Template<'a>(
+	Allocator: &'a Allocator,
+	Builder: &AstBuilder<'a>,
+) -> String {
+	let Empty_Properties: OxcVec<'a, ObjectPropertyKind<'a>> = OxcVec::new_in(Builder);
 
 	let Values_Initializer =
-		Expression::new_object_expression(SPAN, Empty_Properties, &Builder);
+		Expression::new_object_expression(SPAN, Empty_Properties, Builder);
 
 	let Parameters = Error_Parameter_List(
 		vec![
-			Error_Parameter("Template", "string", None, &Allocator, &Builder),
+			Error_Parameter("Template", "string", None, Allocator, Builder),
 			Error_Parameter(
 				"Values",
 				"Readonly<Record<string, string | number | boolean>>",
 				Some(Values_Initializer),
-				&Allocator,
-				&Builder,
+				Allocator,
+				Builder,
 			),
 		],
-		&Builder,
+		Builder,
 	);
 
 	let Test = Error_Call(
 		Error_Member(
-			Error_Identifier("Object", &Allocator, &Builder),
+			Error_Identifier("Object", Allocator, Builder),
 			"hasOwn",
-			&Allocator,
-			&Builder,
+			Allocator,
+			Builder,
 		),
 		vec![
-			Error_Identifier("Values", &Allocator, &Builder),
-			Error_Identifier("Name", &Allocator, &Builder),
+			Error_Identifier("Values", Allocator, Builder),
+			Error_Identifier("Name", Allocator, Builder),
 		],
-		&Builder,
+		Builder,
 	);
 
 	let Consequent = Error_Call(
-		Error_Identifier("String", &Allocator, &Builder),
+		Error_Identifier("String", Allocator, Builder),
 		vec![Expression::new_computed_member_expression(
 			SPAN,
-			Error_Identifier("Values", &Allocator, &Builder),
-			Error_Identifier("Name", &Allocator, &Builder),
+			Error_Identifier("Values", Allocator, Builder),
+			Error_Identifier("Name", Allocator, Builder),
 			false,
-			&Builder,
+			Builder,
 		)],
-		&Builder,
+		Builder,
 	);
 
 	let Conditional = Expression::new_conditional_expression(
 		SPAN,
 		Test,
 		Consequent,
-		Error_Identifier("Whole", &Allocator, &Builder),
-		&Builder,
+		Error_Identifier("Whole", Allocator, Builder),
+		Builder,
 	);
 
 	let Arrow_Parameters = Error_Parameter_List(
 		vec![
-			Error_Parameter("Whole", "string", None, &Allocator, &Builder),
-			Error_Parameter("Name", "string", None, &Allocator, &Builder),
+			Error_Parameter("Whole", "string", None, Allocator, Builder),
+			Error_Parameter("Name", "string", None, Allocator, Builder),
 		],
-		&Builder,
+		Builder,
 	);
 
 	let Arrow = Expression::new_arrow_function_expression(
@@ -129,15 +135,15 @@ fn Message_Template_Function() -> String {
 		Arrow_Parameters,
 		Some(TSTypeAnnotation::boxed(
 			SPAN,
-			Error_Type_Of(&Allocator, "string"),
-			&Builder,
+			Error_Type_Of(Allocator, "string"),
+			Builder,
 		)),
 		ArrowFunctionBody::from(Conditional),
-		&Builder,
+		Builder,
 	);
 
 	let Regex = Parse_Expression(
-		&Allocator,
+		Allocator,
 		Allocator.alloc_str("/\\{([A-Za-z0-9_]+)\\}/g"),
 		SourceType::ts(),
 	)
@@ -145,28 +151,28 @@ fn Message_Template_Function() -> String {
 
 	let Replace = Error_Call(
 		Error_Member(
-			Error_Identifier("Template", &Allocator, &Builder),
+			Error_Identifier("Template", Allocator, Builder),
 			"replace",
-			&Allocator,
-			&Builder,
+			Allocator,
+			Builder,
 		),
 		vec![Regex, Arrow],
-		&Builder,
+		Builder,
 	);
 
-	let mut Statements: OxcVec<'_, Statement<'_>> = OxcVec::new_in(&Builder);
+	let mut Statements: OxcVec<'a, Statement<'a>> = OxcVec::new_in(Builder);
 
 	Statements.push(Statement::new_return_statement(
 		SPAN,
 		Some(Replace),
-		&Builder,
+		Builder,
 	));
 
-	let Directives: OxcVec<'_, Directive<'_>> = OxcVec::new_in(&Builder);
+	let Directives: OxcVec<'a, Directive<'a>> = OxcVec::new_in(Builder);
 
-	let Body = FunctionBody::new(SPAN, Directives, Statements, &Builder);
+	let Body = FunctionBody::new(SPAN, Directives, Statements, Builder);
 
-	let Return = Error_Type_Of(&Allocator, "string");
+	let Return = Error_Type_Of(Allocator, "string");
 
 	let Body = OxcBox::new_in(Body, &Allocator);
 
@@ -176,7 +182,7 @@ fn Message_Template_Function() -> String {
 		Some(BindingIdentifier::new(
 			SPAN,
 			Allocator.alloc_str("RenderMessageTemplate"),
-			&Builder,
+			Builder,
 		)),
 		false,
 		false,
@@ -184,12 +190,12 @@ fn Message_Template_Function() -> String {
 		None,
 		None,
 		Parameters,
-		Some(TSTypeAnnotation::boxed(SPAN, Return, &Builder)),
+		Some(TSTypeAnnotation::boxed(SPAN, Return, Builder)),
 		Some(Body),
-		&Builder,
+		Builder,
 	);
 
-	let Export = Statement::new_export_declaration(SPAN, Decl, &Builder);
+	let Export = Statement::new_export_declaration(SPAN, Decl, Builder);
 
 	Node::Fn(&Export, Context::default().with_typescript())
 }

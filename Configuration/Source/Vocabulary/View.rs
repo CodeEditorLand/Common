@@ -213,7 +213,7 @@ mod Test {
 
 		let mut Wrong = Row("CommandID/a", "CommandID", "a", "A", 0);
 
-		Wrong.Kind = Store::Derived::Kind::DerivedKindEnum::DecisionPolicy;
+		Wrong.Kind = Store::Derived::Kind::DerivedKindEnum::Surface;
 
 		assert!(View::From_Rows(&[Wrong]).is_err());
 
