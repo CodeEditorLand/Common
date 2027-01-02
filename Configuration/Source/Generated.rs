@@ -50,9 +50,6 @@
 //!   `Element/Common/TypeScript/Generated/TelemetrySchema/Constants.ts` is
 //!   re-exported by the main TypeScript projection, which keeps the event
 //!   table, mappings and validators.
-//! - `ServiceRegistry`: typed service identifiers and lookup table projected
-//!   from the typed `CodegenServices::Services::Record::Manifest` table by
-//!   `Maintain Codegen Services`.
 //! - `Contract`: the generated cross-language contract DTOs/codecs projected
 //!   from the one authored `Maintain::Contract` schema by
 //!   `Maintain.Codegen.DTO` (`dto/8`). Mountain/Vine producers construct these
@@ -102,7 +99,6 @@ pub mod ErrorTaxonomy;
 
 pub mod TelemetrySchema;
 
-pub mod ServiceRegistry;
 
 /// Typed NLS projections owned by Maintain Tools NLS.
 #[path = "NLS.rs"]

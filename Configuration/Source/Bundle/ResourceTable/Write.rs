@@ -5,7 +5,7 @@
 //! - `Fn(<Path>, &Table) -> Result<()>`: writes the table as pretty JSON with a
 //!   trailing newline; when the file already holds those exact bytes the write
 //!   is skipped so the file's mtime does not churn on an unchanged build.
-//! - The write goes through `Hosted::File::WriteChanged` (bounded-chunk
+//! - The write goes through `Hosted::File::Writes::WriteChanged` (bounded-chunk
 //!   compare, then atomic replace), so a reader never observes a half-written
 //!   table, an unchanged file is not rewritten, and a failed write removes its
 //!   temporary.
@@ -22,7 +22,7 @@ pub fn Fn(At: &Path, Table: &Table) -> Result<()> {
 
 	let Text = format!("{Text}\n");
 
-	Hosted::File::WriteChanged::Fn(At, &Text)
+	Hosted::File::Writes::WriteChanged::Fn(At, &Text)
 		.map(|_| ())
 		.map_err(|Each| anyhow!("resource table write: {Each}"))
 }

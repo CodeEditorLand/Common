@@ -11,15 +11,15 @@
 //!   those variants write the source file before this stage runs.
 //! - `Fn(&Table, <Source_Root>, <Destination_Root>) -> Result<Vec<Outcome>>`:
 //!   validates the table, then writes every `disk` and `embed` row to
-//!   `Destination_Root/<Destination>` through `Hosted::File::WriteAtomicBytes`
+//!   `Destination_Root/<Destination>` through `Hosted::File::Writes::WriteAtomicBytes`
 //!   when the bytes differ and skips an unchanged destination. `Outcome`
 //!   records `Written`/`Skipped` and the byte length. `includeBytes`,
 //!   `includeString` and `constant` rows are not files under the destination
 //!   root: `Rust` emits them as generated Rust constants.
 //! - `Rust(&Table, <Path>) -> Result<()>`: writes `Render::Rust` through
-//!   `Hosted::File::WriteAtomic`, skipping identical bytes.
+//!   `Hosted::File::Writes::WriteAtomic`, skipping identical bytes.
 //! - `Runtime(<Path>) -> Result<()>`: writes `Render::Runtime` (the generated
-//!   per-host Rust path constants) through `Hosted::File::WriteAtomic`,
+//!   per-host Rust path constants) through `Hosted::File::Writes::WriteAtomic`,
 //!   skipping identical bytes.
 //! - Refuses a validation, read or write failure as `Err` (mechanism:
 //!   `anyhow`).
@@ -111,7 +111,7 @@ pub fn Fn(
 					continue;
 				}
 
-				Hosted::File::WriteAtomicBytes::Fn(&At, &Bytes).map_err(
+				Hosted::File::Writes::WriteAtomicBytes::Fn(&At, &Bytes).map_err(
 					|Each| {
 						anyhow!(
 							"resource materialize write {}: {Each}",
@@ -146,7 +146,7 @@ pub fn Runtime(At: &Path) -> Result<()> {
 
 /// Write `Text` atomically only when the file's bytes differ.
 fn Write_If_Changed(At: &Path, Text: &str) -> Result<()> {
-	Hosted::File::WriteChanged::Fn(At, Text).map(|_| ()).map_err(|Each| {
+	Hosted::File::Writes::WriteChanged::Fn(At, Text).map(|_| ()).map_err(|Each| {
 		anyhow!("resource materialize write {}: {Each}", At.display())
 	})
 }

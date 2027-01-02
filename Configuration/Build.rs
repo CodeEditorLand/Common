@@ -197,7 +197,7 @@ fn EmitProjection(Path: &str, Content: &str) -> std::io::Result<()> {
 
 	let Content = Stamp_Header(&Banner, Content);
 
-	Hosted::File::WriteChanged::Fn(std::path::Path::new(Path), &Content)
+	Hosted::File::Writes::WriteChanged::Fn(std::path::Path::new(Path), &Content)
 		.map(|_| ())
 		.map_err(|Cause| std::io::Error::new(std::io::ErrorKind::Other, Cause))
 }

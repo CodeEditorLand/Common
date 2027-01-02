@@ -5,8 +5,9 @@
 //! - `Table::Const: &[(&str, &str, &str, &str)]`: the `(Define, Env, Default,
 //!   Kind)` rows the JavaScript bundlers share; `Define` is the identifier the
 //!   bundler substitutes (`__DEV__`, `import.meta.env.Beam`), `Env` the
-//!   variable that supplies the value, `Default` the fallback, `Kind` the
-//!   derivation.
+//!   variable that supplies the value, `Default` the fallback (a string literal
+//!   or a named string constant resolved by `Derive::Define::Extract`), `Kind`
+//!   the derivation.
 //! - `Kind` is one of `Dev` (`true` unless `NODE_ENV=production` and not
 //!   `TAURI_ENV_DEBUG=true`), `Build` (`DEVELOPMENT-`/`PRODUCTION-` plus
 //!   `Increment`) or `Env` (the JSON string of `Env[Env] ?? Default`); the the

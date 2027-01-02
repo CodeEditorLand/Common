@@ -65,7 +65,7 @@
 //! ## Limits
 //!
 //! - Does not write files; the Maintain `CodegenRoute` generator writes them
-//!   through the shared pre-render cache and `Hosted::File::WriteChanged`.
+//!   through the shared pre-render cache and `Hosted::File::Writes::WriteChanged`.
 //! - Does not type-check TypeScript; Common's `tsc` does.
 
 /// Renders Cocoon's `RoutePolicies.ts` projection.
