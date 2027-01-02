@@ -20,44 +20,12 @@
  * - Message templates are rendered by name; missing placeholders stay verbatim.
  * - Serializer never throws; unknown shapes stringify safely into the fallback code.
  */
-
 import { RenderMessageTemplate, UnknownErrorCode, type ErrorCode } from "./ErrorTaxonomy/Constants.js";
-
 import { CreateContainer } from "./Container.js";
-
 import type { Container, Kind, NoFacets } from "../Interface/Container.js";
-
 export * from "./ErrorTaxonomy/Constants.js";
-
-export type ErrorCategory =
-	| "filesystem"
-	| "configuration"
-	| "argument"
-	| "feature"
-	| "state"
-	| "ipc"
-	| "access"
-	| "command"
-	| "provider"
-	| "test"
-	| "view"
-	| "external"
-	| "secret"
-	| "user-interface"
-	| "serialization"
-	| "transport"
-	| "rpc"
-	| "tauri"
-	| "internal"
-;
-
-export type ErrorSeverity =
-	| "debug"
-	| "info"
-	| "warn"
-	| "error"
-;
-
+export type ErrorCategory = "filesystem" | "configuration" | "argument" | "feature" | "state" | "ipc" | "access" | "command" | "provider" | "test" | "view" | "external" | "secret" | "user-interface" | "serialization" | "transport" | "rpc" | "tauri" | "internal";
+export type ErrorSeverity = "debug" | "info" | "warn" | "error";
 /** Typed body of one error descriptor Container row (wire keys verbatim). */
 export interface ErrorDescriptorBody {
 	readonly code: ErrorCode;
@@ -72,17 +40,14 @@ export interface ErrorDescriptorBody {
 	readonly rpcCode: string;
 	readonly legacyType: string | null;
 }
-
 /** Kind schema of one error descriptor Container row. */
 export interface ErrorDescriptorKind extends Kind {
 	readonly Body: ErrorDescriptorBody;
 	readonly Name: "ErrorDescriptor";
 	readonly Facets: NoFacets;
 }
-
 /** One error descriptor as a canonical Container row. */
 export type ErrorDescriptor = Container<ErrorDescriptorKind>;
-
 /** Typed body of one error wire Container row (flat external wire keys verbatim). */
 export interface ErrorWireBody {
 	readonly code: ErrorCode;
@@ -92,23 +57,18 @@ export interface ErrorWireBody {
 	readonly details?: Readonly<Record<string, string>>;
 	readonly rawCode?: string;
 }
-
 /** Kind schema of one error wire Container row. */
 export interface ErrorWireKind extends Kind {
 	readonly Body: ErrorWireBody;
 	readonly Name: "ErrorWire";
 	readonly Facets: NoFacets;
 }
-
 /** One error wire as a canonical Container row. */
 export type ErrorWire = Container<ErrorWireKind>;
-
 /** Maps the canonical ErrorWire row onto the flat external wire JSON body. */
 export const ToErrorWireJSON = (Wire: ErrorWire): ErrorWireBody => ({ ...Wire.Body });
-
 /** Maps flat external wire JSON (object or thrown text) onto the canonical ErrorWire row. */
 export const FromErrorWireJSON = (Value: unknown): ErrorWire => SerializeError(Value, UnknownErrorCode);
-
 const ErrorTaxonomyStrings = [
 	"common.filesystem.io",
 	"FileSystemIO",
@@ -286,156 +246,542 @@ const ErrorTaxonomyStrings = [
 	"tauri",
 	"Tauri invoke '{Command}' failed: {Description}",
 	"TAURI_INVOKE_FAILED",
-	"INVOKE_FAILED",
+	"INVOKE_FAILED"
 ] as const;
-
 const ErrorTaxonomyColumns: readonly (readonly [number, number, number, number, number, number, number, number, number, number, number])[] = [
-	[0, 1, 2, 3, 4, 13, 5, 500, 6, 5, 7],
-	[8, 9, 2, 3, 10, 5, 11, 404, 12, 11, 13],
-	[14, 15, 2, 3, 16, 7, 17, 403, 18, 17, 7],
-	[19, 20, 2, 3, 21, 6, 22, 409, 23, 22, 7],
-	[24, 25, 2, 3, 26, 3, 27, 400, 28, 27, 7],
-	[29, 30, 2, 3, 31, 3, 27, 400, 32, 27, 7],
-	[33, 34, 35, 3, 36, 13, 5, 500, 37, 5, 7],
-	[38, 39, 35, 3, 40, 13, 5, 500, 41, 5, 7],
-	[42, 43, 44, 3, 45, 3, 27, 400, 27, 27, 7],
-	[46, 47, 48, 3, 49, 12, 50, 501, 51, 50, 7],
-	[52, 53, 54, 3, 55, 13, 5, 500, 56, 5, 53],
-	[57, 58, 59, 3, 60, 13, 5, 500, 61, 62, 7],
-	[63, 64, 65, 3, 66, 7, 17, 403, 67, 17, 7],
-	[68, 69, 70, 3, 71, 13, 5, 500, 72, 5, 7],
-	[73, 74, 70, 3, 75, 5, 11, 404, 76, 11, 7],
-	[77, 78, 48, 3, 79, 9, 80, 503, 81, 80, 7],
-	[82, 83, 84, 3, 85, 13, 5, 500, 86, 5, 7],
-	[87, 88, 84, 3, 89, 13, 5, 500, 90, 5, 7],
-	[91, 92, 93, 3, 94, 5, 11, 404, 95, 11, 7],
-	[96, 97, 93, 3, 98, 5, 11, 404, 99, 11, 7],
-	[100, 101, 102, 3, 103, 5, 11, 404, 104, 11, 7],
-	[105, 106, 102, 3, 107, 5, 11, 404, 108, 11, 7],
-	[109, 110, 111, 3, 112, 14, 113, 502, 114, 115, 7],
-	[116, 117, 118, 3, 119, 13, 5, 500, 120, 5, 7],
-	[121, 122, 123, 3, 124, 13, 5, 500, 125, 5, 7],
-	[126, 127, 128, 3, 129, 13, 5, 500, 130, 131, 7],
-	[132, 133, 134, 3, 135, 2, 136, 500, 136, 136, 137],
-	[138, 139, 140, 141, 142, 4, 143, 504, 144, 145, 139],
-	[146, 147, 140, 141, 148, 1, 149, 499, 150, 149, 7],
-	[151, 152, 140, 3, 153, 14, 113, 503, 154, 113, 7],
-	[155, 156, 140, 3, 157, 3, 27, 400, 158, 159, 7],
-	[160, 161, 162, 3, 163, 12, 50, 404, 164, 165, 7],
-	[166, 167, 162, 3, 168, 13, 5, 500, 169, 170, 7],
-	[171, 172, 173, 3, 174, 13, 5, 500, 175, 176, 7],
+	[
+		0,
+		1,
+		2,
+		3,
+		4,
+		13,
+		5,
+		500,
+		6,
+		5,
+		7
+	],
+	[
+		8,
+		9,
+		2,
+		3,
+		10,
+		5,
+		11,
+		404,
+		12,
+		11,
+		13
+	],
+	[
+		14,
+		15,
+		2,
+		3,
+		16,
+		7,
+		17,
+		403,
+		18,
+		17,
+		7
+	],
+	[
+		19,
+		20,
+		2,
+		3,
+		21,
+		6,
+		22,
+		409,
+		23,
+		22,
+		7
+	],
+	[
+		24,
+		25,
+		2,
+		3,
+		26,
+		3,
+		27,
+		400,
+		28,
+		27,
+		7
+	],
+	[
+		29,
+		30,
+		2,
+		3,
+		31,
+		3,
+		27,
+		400,
+		32,
+		27,
+		7
+	],
+	[
+		33,
+		34,
+		35,
+		3,
+		36,
+		13,
+		5,
+		500,
+		37,
+		5,
+		7
+	],
+	[
+		38,
+		39,
+		35,
+		3,
+		40,
+		13,
+		5,
+		500,
+		41,
+		5,
+		7
+	],
+	[
+		42,
+		43,
+		44,
+		3,
+		45,
+		3,
+		27,
+		400,
+		27,
+		27,
+		7
+	],
+	[
+		46,
+		47,
+		48,
+		3,
+		49,
+		12,
+		50,
+		501,
+		51,
+		50,
+		7
+	],
+	[
+		52,
+		53,
+		54,
+		3,
+		55,
+		13,
+		5,
+		500,
+		56,
+		5,
+		53
+	],
+	[
+		57,
+		58,
+		59,
+		3,
+		60,
+		13,
+		5,
+		500,
+		61,
+		62,
+		7
+	],
+	[
+		63,
+		64,
+		65,
+		3,
+		66,
+		7,
+		17,
+		403,
+		67,
+		17,
+		7
+	],
+	[
+		68,
+		69,
+		70,
+		3,
+		71,
+		13,
+		5,
+		500,
+		72,
+		5,
+		7
+	],
+	[
+		73,
+		74,
+		70,
+		3,
+		75,
+		5,
+		11,
+		404,
+		76,
+		11,
+		7
+	],
+	[
+		77,
+		78,
+		48,
+		3,
+		79,
+		9,
+		80,
+		503,
+		81,
+		80,
+		7
+	],
+	[
+		82,
+		83,
+		84,
+		3,
+		85,
+		13,
+		5,
+		500,
+		86,
+		5,
+		7
+	],
+	[
+		87,
+		88,
+		84,
+		3,
+		89,
+		13,
+		5,
+		500,
+		90,
+		5,
+		7
+	],
+	[
+		91,
+		92,
+		93,
+		3,
+		94,
+		5,
+		11,
+		404,
+		95,
+		11,
+		7
+	],
+	[
+		96,
+		97,
+		93,
+		3,
+		98,
+		5,
+		11,
+		404,
+		99,
+		11,
+		7
+	],
+	[
+		100,
+		101,
+		102,
+		3,
+		103,
+		5,
+		11,
+		404,
+		104,
+		11,
+		7
+	],
+	[
+		105,
+		106,
+		102,
+		3,
+		107,
+		5,
+		11,
+		404,
+		108,
+		11,
+		7
+	],
+	[
+		109,
+		110,
+		111,
+		3,
+		112,
+		14,
+		113,
+		502,
+		114,
+		115,
+		7
+	],
+	[
+		116,
+		117,
+		118,
+		3,
+		119,
+		13,
+		5,
+		500,
+		120,
+		5,
+		7
+	],
+	[
+		121,
+		122,
+		123,
+		3,
+		124,
+		13,
+		5,
+		500,
+		125,
+		5,
+		7
+	],
+	[
+		126,
+		127,
+		128,
+		3,
+		129,
+		13,
+		5,
+		500,
+		130,
+		131,
+		7
+	],
+	[
+		132,
+		133,
+		134,
+		3,
+		135,
+		2,
+		136,
+		500,
+		136,
+		136,
+		137
+	],
+	[
+		138,
+		139,
+		140,
+		141,
+		142,
+		4,
+		143,
+		504,
+		144,
+		145,
+		139
+	],
+	[
+		146,
+		147,
+		140,
+		141,
+		148,
+		1,
+		149,
+		499,
+		150,
+		149,
+		7
+	],
+	[
+		151,
+		152,
+		140,
+		3,
+		153,
+		14,
+		113,
+		503,
+		154,
+		113,
+		7
+	],
+	[
+		155,
+		156,
+		140,
+		3,
+		157,
+		3,
+		27,
+		400,
+		158,
+		159,
+		7
+	],
+	[
+		160,
+		161,
+		162,
+		3,
+		163,
+		12,
+		50,
+		404,
+		164,
+		165,
+		7
+	],
+	[
+		166,
+		167,
+		162,
+		3,
+		168,
+		13,
+		5,
+		500,
+		169,
+		170,
+		7
+	],
+	[
+		171,
+		172,
+		173,
+		3,
+		174,
+		13,
+		5,
+		500,
+		175,
+		176,
+		7
+	]
 ];
-
-export const ErrorTaxonomy: Readonly<Record<ErrorCode, ErrorDescriptor>> = Object.fromEntries(
-	ErrorTaxonomyColumns.map((Row): [ErrorCode, ErrorDescriptor] => {
-		const Code = ErrorTaxonomyStrings[Row[0]!]! as ErrorCode;
-		return [
-			Code,
-			CreateContainer<ErrorDescriptorKind>(`ErrorDescriptor:${Code}`, {
-				code: Code,
-				variant: ErrorTaxonomyStrings[Row[1]!]!,
-				category: ErrorTaxonomyStrings[Row[2]!]! as ErrorCategory,
-				severity: ErrorTaxonomyStrings[Row[3]!]! as ErrorSeverity,
-				messageTemplate: ErrorTaxonomyStrings[Row[4]!]!,
-				grpcCode: Row[5]!,
-				grpcName: ErrorTaxonomyStrings[Row[6]!]!,
-				httpStatus: Row[7]!,
-				tauriCode: ErrorTaxonomyStrings[Row[8]!]!,
-				rpcCode: ErrorTaxonomyStrings[Row[9]!]!,
-				legacyType: ErrorTaxonomyStrings[Row[10]!]! || null,
-			}),
-		];
-	}),
-) as Readonly<Record<ErrorCode, ErrorDescriptor>>;
-
+export const ErrorTaxonomy: Readonly<Record<ErrorCode, ErrorDescriptor>> = Object.fromEntries(ErrorTaxonomyColumns.map((Row): [ErrorCode, ErrorDescriptor] => {
+	const Code = ErrorTaxonomyStrings[Row[0]!]! as ErrorCode;
+	return [Code, CreateContainer<ErrorDescriptorKind>(`ErrorDescriptor:${Code}`, {
+		code: Code,
+		variant: ErrorTaxonomyStrings[Row[1]!]!,
+		category: ErrorTaxonomyStrings[Row[2]!]! as ErrorCategory,
+		severity: ErrorTaxonomyStrings[Row[3]!]! as ErrorSeverity,
+		messageTemplate: ErrorTaxonomyStrings[Row[4]!]!,
+		grpcCode: Row[5]!,
+		grpcName: ErrorTaxonomyStrings[Row[6]!]!,
+		httpStatus: Row[7]!,
+		tauriCode: ErrorTaxonomyStrings[Row[8]!]!,
+		rpcCode: ErrorTaxonomyStrings[Row[9]!]!,
+		legacyType: ErrorTaxonomyStrings[Row[10]!]! || null
+	})];
+})) as Readonly<Record<ErrorCode, ErrorDescriptor>>;
 export const ErrorCodes: readonly ErrorCode[] = Object.freeze(Object.keys(ErrorTaxonomy) as ErrorCode[]);
-
 const UnknownDescriptor: ErrorDescriptor = ErrorTaxonomy[UnknownErrorCode];
-
 export function FindError(Code: string): ErrorDescriptor | undefined {
 	return Object.hasOwn(ErrorTaxonomy, Code) ? ErrorTaxonomy[Code as ErrorCode] : undefined;
 }
-
 export function ResolveErrorCode(Code: string): ErrorDescriptor {
 	return FindError(Code) ?? UnknownDescriptor;
 }
-
 export function RenderErrorMessage(CodeOrDescriptor: ErrorCode | ErrorDescriptor, Values: Readonly<Record<string, string | number | boolean>> = {}): string {
 	const Template = typeof CodeOrDescriptor === "string" ? ResolveErrorCode(CodeOrDescriptor).Body.messageTemplate : CodeOrDescriptor.Body.messageTemplate;
 	return RenderMessageTemplate(Template, Values);
 }
-
 const gRPCFallbacks: Readonly<Record<number, ErrorCode>> = {
-	1: "common.transport.cancelled",
-	2: "common.internal.unknown",
-	3: "common.argument.invalid",
-	4: "common.transport.timeout",
-	5: "common.filesystem.not-found",
-	6: "common.filesystem.already-exists",
-	7: "common.filesystem.permission-denied",
-	8: "common.transport.unavailable",
-	9: "common.feature.unavailable",
-	10: "common.transport.cancelled",
-	11: "common.argument.invalid",
-	12: "common.feature.not-implemented",
-	13: "common.internal.unknown",
-	14: "common.transport.unavailable",
-	15: "common.serialization.failed",
-	16: "common.access.denied",
+	"1": "common.transport.cancelled",
+	"2": "common.internal.unknown",
+	"3": "common.argument.invalid",
+	"4": "common.transport.timeout",
+	"5": "common.filesystem.not-found",
+	"6": "common.filesystem.already-exists",
+	"7": "common.filesystem.permission-denied",
+	"8": "common.transport.unavailable",
+	"9": "common.feature.unavailable",
+	"10": "common.transport.cancelled",
+	"11": "common.argument.invalid",
+	"12": "common.feature.not-implemented",
+	"13": "common.internal.unknown",
+	"14": "common.transport.unavailable",
+	"15": "common.serialization.failed",
+	"16": "common.access.denied"
 };
-
 const HTTPFallbacks: Readonly<Record<number, ErrorCode>> = {
-	400: "common.argument.invalid",
-	401: "common.access.denied",
-	403: "common.access.denied",
-	404: "common.filesystem.not-found",
-	405: "common.argument.invalid",
-	408: "common.transport.timeout",
-	409: "common.filesystem.already-exists",
-	413: "common.argument.invalid",
-	415: "common.argument.invalid",
-	422: "common.argument.invalid",
-	429: "common.transport.unavailable",
-	499: "common.transport.cancelled",
-	500: "common.internal.unknown",
-	501: "common.feature.not-implemented",
-	502: "common.transport.unavailable",
-	503: "common.transport.unavailable",
-	504: "common.transport.timeout",
+	"400": "common.argument.invalid",
+	"401": "common.access.denied",
+	"403": "common.access.denied",
+	"404": "common.filesystem.not-found",
+	"405": "common.argument.invalid",
+	"408": "common.transport.timeout",
+	"409": "common.filesystem.already-exists",
+	"413": "common.argument.invalid",
+	"415": "common.argument.invalid",
+	"422": "common.argument.invalid",
+	"429": "common.transport.unavailable",
+	"499": "common.transport.cancelled",
+	"500": "common.internal.unknown",
+	"501": "common.feature.not-implemented",
+	"502": "common.transport.unavailable",
+	"503": "common.transport.unavailable",
+	"504": "common.transport.timeout"
 };
-
 export function FromgRPCStatus(Status: number): ErrorDescriptor {
 	return ResolveErrorCode(gRPCFallbacks[Status] ?? UnknownErrorCode);
 }
-
 export function FromHTTPStatus(Status: number): ErrorDescriptor {
 	return ResolveErrorCode(HTTPFallbacks[Status] ?? UnknownErrorCode);
 }
-
 export function FromTauriCode(Code: string): ErrorDescriptor {
 	const Match = ErrorCodes.find((Each: ErrorCode): boolean => ErrorTaxonomy[Each].Body.tauriCode === Code);
 	return Match === undefined ? UnknownDescriptor : ErrorTaxonomy[Match];
 }
-
 export function FromRPCCode(Code: string): ErrorDescriptor {
 	const Match = ErrorCodes.find((Each: ErrorCode): boolean => ErrorTaxonomy[Each].Body.rpcCode === Code);
 	return Match === undefined ? UnknownDescriptor : ErrorTaxonomy[Match];
 }
-
 export function FromLegacyErrorType(Type: string): ErrorDescriptor {
 	const Match = ErrorCodes.find((Each: ErrorCode): boolean => ErrorTaxonomy[Each].Body.legacyType === Type);
 	return Match === undefined ? UnknownDescriptor : ErrorTaxonomy[Match];
 }
-
 function ReadField(Value: Record<string, unknown>, Key: string): unknown {
 	return Value[Key];
 }
-
 function StringField(Value: Record<string, unknown>, Key: string): string | undefined {
 	const Field = ReadField(Value, Key);
 	return typeof Field === "string" && Field.length > 0 ? Field : undefined;
 }
-
 function TemplateValues(Value: Record<string, unknown>): Record<string, string> {
 	const Values: Record<string, string> = {};
 	for (const Key of Object.keys(Value)) {
@@ -446,7 +792,6 @@ function TemplateValues(Value: Record<string, unknown>): Record<string, string> 
 	}
 	return Values;
 }
-
 function CollectDetails(Value: Record<string, unknown>): Record<string, string> | undefined {
 	const Nested = ReadField(Value, "details");
 	if (Nested === null || typeof Nested !== "object" || Array.isArray(Nested)) {
@@ -461,7 +806,6 @@ function CollectDetails(Value: Record<string, unknown>): Record<string, string> 
 	}
 	return Details;
 }
-
 function SafeString(Value: unknown): string {
 	if (typeof Value === "string") {
 		return Value;
@@ -474,16 +818,13 @@ function SafeString(Value: unknown): string {
 		if (typeof Encoded === "string") {
 			return Encoded;
 		}
-	} catch {
-		// Circular or exotic value: fall through to String().
-	}
+	} catch {}
 	try {
 		return String(Value);
 	} catch {
 		return "unknown error";
 	}
 }
-
 function ClassifyMessage(Message: string, Fallback: ErrorCode): ErrorDescriptor {
 	const Lower = Message.toLowerCase();
 	if (Lower.includes("invalid frame")) {
@@ -521,19 +862,17 @@ function ClassifyMessage(Message: string, Fallback: ErrorCode): ErrorDescriptor 
 	}
 	return ResolveErrorCode(Fallback);
 }
-
 function BuildWire(Descriptor: ErrorDescriptor, Message: string, Details: Record<string, string> | undefined, RawCode: string | undefined): ErrorWire {
 	const Body: ErrorWireBody = {
 		code: Descriptor.Body.code,
 		category: Descriptor.Body.category,
 		severity: Descriptor.Body.severity,
 		message: Message.length > 0 ? Message : RenderErrorMessage(Descriptor),
-		...(Details !== undefined && Object.keys(Details).length > 0 ? { details: Details } : {}),
-		...(RawCode !== undefined && RawCode.length > 0 ? { rawCode: RawCode } : {}),
+		...Details !== undefined && Object.keys(Details).length > 0 ? { details: Details } : {},
+		...RawCode !== undefined && RawCode.length > 0 ? { rawCode: RawCode } : {}
 	};
 	return CreateContainer<ErrorWireKind>(`ErrorWire:${Body.code}`, Body);
 }
-
 export function SerializeError(Value: unknown, FallbackCode: ErrorCode = UnknownErrorCode): ErrorWire {
 	if (Value !== null && typeof Value === "object") {
 		const Record = Value as Record<string, unknown>;
@@ -590,47 +929,34 @@ export function SerializeError(Value: unknown, FallbackCode: ErrorCode = Unknown
 	}
 	return BuildWire(ResolveErrorCode(FallbackCode), SafeString(Value), undefined, undefined);
 }
-
 export function ParseWireError(Value: unknown): ErrorWire {
 	if (typeof Value === "string") {
-		try {
-			const Parsed: unknown = JSON.parse(Value);
-			if (Parsed !== null && typeof Parsed === "object") {
-				return SerializeError(Parsed, UnknownErrorCode);
-			}
-		} catch {
-			// Plain thrown string, not JSON.
+		const Parsed: unknown = JSON.parse(Value);
+		if (Parsed !== null && typeof Parsed === "object") {
+			return SerializeError(Parsed, UnknownErrorCode);
 		}
 	}
 	return SerializeError(Value, UnknownErrorCode);
 }
-
-/** Closed field-value kind of one message template placeholder. */
 export type MessageFieldKind = "string" | "integer" | "boolean";
-
 /** Compatibility alias: error field kinds are the one canonical MessageFieldKind union. */
 export type ErrorFieldKind = MessageFieldKind;
-
 /** Typed body of one message field descriptor Container row. */
 export interface MessageFieldDescriptorBody {
 	readonly Name: string;
 	readonly Kind: MessageFieldKind;
 	readonly Required: boolean;
 }
-
 /** Kind schema of one message field descriptor Container row. */
 export interface MessageFieldDescriptorKind extends Kind {
 	readonly Body: MessageFieldDescriptorBody;
 	readonly Name: "MessageFieldDescriptor";
 	readonly Facets: NoFacets;
 }
-
 /** One declared message template field as a canonical Container row. */
 export type MessageFieldDescriptor = Container<MessageFieldDescriptorKind>;
-
 /** Compatibility alias: error field descriptors are the one canonical MessageFieldDescriptor row. */
 export type ErrorCatalogFieldDescriptor = MessageFieldDescriptor;
-
 /** Typed body of one message telemetry projection Container row. */
 export interface MessageTelemetryProjectionBody {
 	readonly Event: string;
@@ -638,34 +964,28 @@ export interface MessageTelemetryProjectionBody {
 	readonly TagProperty: "error_tag";
 	readonly MessageProperty: "error_message";
 }
-
 /** Kind schema of one message telemetry projection Container row. */
 export interface MessageTelemetryProjectionKind extends Kind {
 	readonly Body: MessageTelemetryProjectionBody;
 	readonly Name: "MessageTelemetryProjection";
 	readonly Facets: NoFacets;
 }
-
 /** One message telemetry projection as a canonical Container row. */
 export type MessageTelemetryProjection = Container<MessageTelemetryProjectionKind>;
-
 /** Typed body of one message log projection Container row. */
 export interface MessageLogProjectionBody {
 	readonly Event: string;
 	readonly Level: ErrorSeverity;
 	readonly Tag: string;
 }
-
 /** Kind schema of one message log projection Container row. */
 export interface MessageLogProjectionKind extends Kind {
 	readonly Body: MessageLogProjectionBody;
 	readonly Name: "MessageLogProjection";
 	readonly Facets: NoFacets;
 }
-
 /** One message log projection as a canonical Container row. */
 export type MessageLogProjection = Container<MessageLogProjectionKind>;
-
 /** Typed body of one message catalog row Container row. */
 export interface MessageCatalogRowBody {
 	readonly Code: string;
@@ -678,51 +998,41 @@ export interface MessageCatalogRowBody {
 	readonly Telemetry: MessageTelemetryProjection;
 	readonly Log: MessageLogProjection;
 }
-
 /** Kind schema of one message catalog row Container row. */
 export interface MessageCatalogRowKind extends Kind {
 	readonly Body: MessageCatalogRowBody;
 	readonly Name: "MessageCatalogRow";
 	readonly Facets: NoFacets;
 }
-
 /** One generated message catalog row as a canonical Container row. */
 export type MessageCatalogRow = Container<MessageCatalogRowKind>;
-
 /** Compatibility alias: an error catalog row is the same canonical MessageCatalogRow with Family "error". */
 export type ErrorCatalogRow = MessageCatalogRow;
-
 /** Builds one canonical message field descriptor row. */
-export const CreateMessageFieldDescriptor = (Body: MessageFieldDescriptorBody): MessageFieldDescriptor =>
-	CreateContainer<MessageFieldDescriptorKind>(`MessageFieldDescriptor:${Body.Name}`, Body);
-
+export const CreateMessageFieldDescriptor = (Body: MessageFieldDescriptorBody): MessageFieldDescriptor => CreateContainer<MessageFieldDescriptorKind>(`MessageFieldDescriptor:${Body.Name}`, Body);
 /** Builds one canonical message telemetry projection row. */
-export const CreateMessageTelemetryProjection = (Body: MessageTelemetryProjectionBody): MessageTelemetryProjection =>
-	CreateContainer<MessageTelemetryProjectionKind>(`MessageTelemetryProjection:${Body.Tag}:${Body.Event}`, Body);
-
+export const CreateMessageTelemetryProjection = (Body: MessageTelemetryProjectionBody): MessageTelemetryProjection => CreateContainer<MessageTelemetryProjectionKind>(`MessageTelemetryProjection:${Body.Tag}:${Body.Event}`, Body);
 /** Builds one canonical message log projection row. */
-export const CreateMessageLogProjection = (Body: MessageLogProjectionBody): MessageLogProjection =>
-	CreateContainer<MessageLogProjectionKind>(`MessageLogProjection:${Body.Event}`, Body);
-
+export const CreateMessageLogProjection = (Body: MessageLogProjectionBody): MessageLogProjection => CreateContainer<MessageLogProjectionKind>(`MessageLogProjection:${Body.Event}`, Body);
 /** Builds one canonical message catalog row. */
-export const CreateMessageCatalogRow = (Body: MessageCatalogRowBody): MessageCatalogRow =>
-	CreateContainer<MessageCatalogRowKind>(`MessageCatalogRow:${Body.Family}:${Body.Code}`, Body);
-
+export const CreateMessageCatalogRow = (Body: MessageCatalogRowBody): MessageCatalogRow => CreateContainer<MessageCatalogRowKind>(`MessageCatalogRow:${Body.Family}:${Body.Code}`, Body);
 export function MessageLogTag(Code: string): string {
 	const Parts = Code.split(".");
 	if (Code.startsWith("mountain.")) return Parts[1] ?? "mountain";
 	return Parts[0] ?? "error";
 }
-
 export function TemplateFieldDescriptors(Template: string): readonly ErrorCatalogFieldDescriptor[] {
 	const Names: string[] = [];
 	for (const Match of Template.matchAll(/\{([A-Za-z0-9_]+)\}/g)) {
 		const Name = Match[1];
 		if (Name !== undefined && !Names.includes(Name)) Names.push(Name);
 	}
-	return Names.map((Name): ErrorCatalogFieldDescriptor => CreateMessageFieldDescriptor({ Name, Kind: "string", Required: true }));
+	return Names.map((Name): ErrorCatalogFieldDescriptor => CreateMessageFieldDescriptor({
+		Name,
+		Kind: "string",
+		Required: true
+	}));
 }
-
 export function BuildErrorMessageCatalog(): readonly ErrorCatalogRow[] {
 	return ErrorCodes.map((Code: ErrorCode): ErrorCatalogRow => {
 		const Descriptor = ErrorTaxonomy[Code].Body;
@@ -735,27 +1045,44 @@ export function BuildErrorMessageCatalog(): readonly ErrorCatalogRow[] {
 			DefaultTemplate: Descriptor.messageTemplate,
 			Fields: TemplateFieldDescriptors(Descriptor.messageTemplate),
 			NLSKey: `error.${Descriptor.code}`,
-			Telemetry: CreateMessageTelemetryProjection({ Event, Tag: Descriptor.code, TagProperty: "error_tag", MessageProperty: "error_message" }),
-			Log: CreateMessageLogProjection({ Event: Descriptor.code, Level: Descriptor.severity, Tag: MessageLogTag(Descriptor.code) }),
+			Telemetry: CreateMessageTelemetryProjection({
+				Event,
+				Tag: Descriptor.code,
+				TagProperty: "error_tag",
+				MessageProperty: "error_message"
+			}),
+			Log: CreateMessageLogProjection({
+				Event: Descriptor.code,
+				Level: Descriptor.severity,
+				Tag: MessageLogTag(Descriptor.code)
+			})
 		});
 	});
 }
-
 export function RenderDefaultErrorMessage(CodeOrDescriptor: ErrorCode | ErrorDescriptor, Values: Readonly<Record<string, string | number | boolean>> = {}): string {
 	return RenderErrorMessage(CodeOrDescriptor, Values);
 }
-
 export function ErrorNLSKey(Code: ErrorCode): string {
 	return `error.${Code}`;
 }
-
-export function ProjectErrorTelemetry(Code: ErrorCode, Message: string): { readonly event: string; readonly error_tag: string; readonly error_message: string } | undefined {
+export function ProjectErrorTelemetry(Code: ErrorCode, Message: string): {
+	readonly event: string;
+	readonly error_tag: string;
+	readonly error_message: string;
+} | undefined {
 	const Descriptor = ErrorTaxonomy[Code].Body;
 	if (Descriptor.severity !== "warn" && Descriptor.severity !== "error") return undefined;
-	return { event: "land:{tier}:error", error_tag: Descriptor.code, error_message: Message };
+	return {
+		event: "land:{tier}:error",
+		error_tag: Descriptor.code,
+		error_message: Message
+	};
 }
-
 export function ProjectErrorLog(Code: ErrorCode): MessageLogProjection {
 	const Descriptor = ErrorTaxonomy[Code].Body;
-	return CreateMessageLogProjection({ Event: Descriptor.code, Level: Descriptor.severity, Tag: MessageLogTag(Descriptor.code) });
+	return CreateMessageLogProjection({
+		Event: Descriptor.code,
+		Level: Descriptor.severity,
+		Tag: MessageLogTag(Descriptor.code)
+	});
 }
