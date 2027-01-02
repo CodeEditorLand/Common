@@ -103,13 +103,21 @@ const RustPathBaseline: readonly string[] = [];
  * bundled by `Server::Polyfill`, which passes Wind as an explicit bundler alias; Rest's own
  * runtime never loads it. Declaring `@codeeditorland/wind` in Rest would form a pnpm
  * workspace cycle because Wind imports Rest's Target tree (`@codeeditorland/rest`). These
- * two edges are therefore irreducible without moving polyfill ownership out of Rest; keep
+ * edges are therefore irreducible without moving polyfill ownership out of Rest; keep
  * this list exact: new undeclared package imports fail the test.
  */
 const UndeclaredPackageBaseline: readonly string[] = [
 	"Rest|@codeeditorland/wind|Element/Rest/Configuration/Source/Rewrite/Polyfill/FileProtocol.ts",
 
-	"Rest|@codeeditorland/wind|Element/Rest/Configuration/Source/Rewrite/Polyfill/IPCRenderer.ts",
+	"Rest|@codeeditorland/wind|Element/Rest/Configuration/Source/Rewrite/Polyfill/IPCRenderer/Class/IPCRendererImpl.ts",
+
+	"Rest|@codeeditorland/wind|Element/Rest/Configuration/Source/Rewrite/Polyfill/IPCRenderer/Function/ChannelEvent/ResolveChannelEvent.ts",
+
+	"Rest|@codeeditorland/wind|Element/Rest/Configuration/Source/Rewrite/Polyfill/IPCRenderer/Function/Routing/CoerceTauriParameters.ts",
+
+	"Rest|@codeeditorland/wind|Element/Rest/Configuration/Source/Rewrite/Polyfill/IPCRenderer/Function/Routing/MapChannelMethodToTauri.ts",
+
+	"Rest|@codeeditorland/wind|Element/Rest/Configuration/Source/Rewrite/Polyfill/IPCRenderer/Value/FileSystemWirePrefix.ts",
 ];
 
 const ScriptImportPattern =
