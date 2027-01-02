@@ -18,8 +18,7 @@ pub fn Fn() -> String {
 		Value::AsConst(Box::new(Value::String(UnknownCode::Const.to_string()))),
 	);
 
-	let Entries: Vec<(String, Value)> = Table
-		.Const
+	let Entries: Vec<(String, Value)> = Table::Const
 		.iter()
 		.map(|Entry| {
 			(
@@ -37,8 +36,7 @@ pub fn Fn() -> String {
 		Value::AsConst(Box::new(Value::Object_Compact(Entries))),
 	);
 
-	let Union: Vec<Type> = Table
-		.Const
+	let Union: Vec<Type> = Table::Const
 		.iter()
 		.map(|Entry| Type::Literal(Entry.Code.to_string()))
 		.collect();
@@ -264,7 +262,7 @@ fn Error_Parameter<'a>(
 			Error_Type_Of(Allocator, Type),
 			Builder,
 		)),
-		Initializer,
+		Initializer.map(|Each| OxcBox::new_in(Each, &Allocator)),
 		false,
 		None,
 		false,
@@ -276,7 +274,7 @@ fn Error_Parameter<'a>(
 fn Error_Parameter_List<'a>(
 	Items: Vec<FormalParameter<'a>>,
 	Builder: &AstBuilder<'a>,
-) -> FormalParameters<'a> {
+) -> OxcBox<'a, FormalParameters<'a>> {
 	let mut Params: OxcVec<'a, FormalParameter<'a>> = OxcVec::new_in(Builder);
 
 	for Each in Items {
