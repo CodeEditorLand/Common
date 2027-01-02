@@ -419,7 +419,7 @@ mod Tests {
 use Hosted::MIME::{Bare, FromExtension::ROWS};
 use Syntactic::TypeScript::{
 	Emit::{
-		Declaration::{Arrow, Function, Function_Param, Typed_Const},
+		Declaration::{Arrow, Function, Param::Function_Param, Typed_Const},
 		Module, Section,
 	},
 	Model::Value::ModelValueEnum as Value,

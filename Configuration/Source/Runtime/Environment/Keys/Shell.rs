@@ -17,5 +17,5 @@ pub const Const: &[&str] = &[
 	"Level",
 	"HOT_RELOAD",
 	"WATCH",
-	"LIVE_RELOAD_PORT",
+	"LiveReloadPort",
 ];
