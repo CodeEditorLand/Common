@@ -4,30 +4,30 @@
 //!
 //! - `Routes::Const`: the 52 numbered route rows (`R1`-`R50` plus the two `R24`
 //!   variants) with dimensions, typed `Axes`, closed policy, status, title and
-//!   notes; `Routes::Named_Rows`: the 35 named route rows (23 presets + 12
-//!   aliases) with closed policies; `Routes::Extra_Presets`: `Legacy` and
-//!   `Offline` (the two Wind presets `Presets::Const` omits). `Routes::Rows()`
-//!   returns all 87 `(Name, Policy)` rows in canonical order; `Routes::Find`,
-//!   `Find_Named`, `Find_Extra_Preset`, `Policy_Of`, `Shape_Of`,
-//!   `Preset_Shape`, `All_Presets` (25 presets) and `Validate` are the one
-//!   accessor surface.
-//! - `Routes::Representative`: the representative Wind route id for each of the
-//!   23 route presets; `Representative_Of` resolves one (unknown names fall
-//!   back to `R3`).
-//! - `Presets::Const`: the 23 named route presets (`Name`, `Shell`,
-//!   `Workbench`, `ExtensionHost`, `Transport`, `Compile`).
+//!   notes. `Presets::Rows: [Presets::Row; 37]` is the one authored route
+//!   preset, alias and extra-preset table; `Presets::Const: [Row; 23]`,
+//!   `Routes::Named_Rows: [Row; 35]`, `Routes::Extra_Presets: [Row; 2]` and
+//!   `Routes::Representative: [(&str, &str); 23]` are derived views preserving
+//!   `Routes::Rows()` order. `Routes::Rows()` returns all 87 `(Name, Policy)`
+//!   rows in canonical order; `Routes::Find`, `Find_Named`, `Find_Extra_Preset`,
+//!   `Policy_Of`, `Shape_Of`, `Preset_Shape`, `All_Presets` (25 presets) and
+//!   `Validate` are the one accessor surface. `Representative_Of` resolves one
+//!   representative Wind route id (unknown names fall back to `R3`).
 //! - `Profiles::Const`: the 47 build profile -> route preset rows (with the 9
 //!   configured Wind profiles folded from Maintain's retired
 //!   `EXTRA_PROFILES` mirror).
-//! - `Overlays::Const`: the 17 `.env.Land.*` overlay rows: implied route preset
-//!   (`None` for tier-only overlays that leave the route unchanged) plus the
-//!   `Flavor`, `ProductFlavor` and `Tiers` delta columns Wind projects.
-//! - `MUST` keep these literal tuple tables as the single authored source:
-//!   Mountain's route lookups (`Route::Lookup::{Preset, Profile_Route,
-//!   Overlay_Route}`), Vine's `Route::Table::{Profiles, Overlays}` views and
-//!   Maintain's `Build::Resolution::Route::Parse` and
-//!   `Derive::Transport::Extract::Entry::CommonRoute` read or re-export these
-//!   files instead of maintaining parallel copies.
+//! - `Overlays::Const`: the 18 `.env.Land.*` overlay rows (including `Reactor`):
+//!   implied route preset (`None` for tier-only overlays that leave the route
+//!   unchanged) plus the `Flavor`, `ProductFlavor` and `Tiers` delta columns
+//!   Wind and Cocoon project.
+//! - `Dimension::{Shell,Workbench,ExtensionHost,Transport,Compile}` are the closed
+//!   route dimension families; `Dimensions` owns their canonical ordered lists.
+//! - `MUST` keep `Routes::Const` and `Presets::Rows` as the single authored
+//!   sources: Mountain route lookups, Vine `Route::Table::{Routes, Profiles,
+//!   Overlays}`, Cocoon `RoutePolicies`/`ProfilePresets`/`Overlays`/
+//!   `MountainPresets`, Wind route projections and Maintain's
+//!   `Build::Resolution::Route::Parse`, `Derive::Transport::Extract::Entry::
+//!   CommonRoute` read or re-export these owners instead of parallel copies.
 //!
 //! ## Limits
 //!

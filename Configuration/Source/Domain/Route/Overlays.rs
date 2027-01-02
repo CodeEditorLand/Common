@@ -29,8 +29,8 @@ pub struct Overlay {
 /// The one authored table: Mountain's route lookups import it directly, Vine's
 /// `Route::Table::Overlays` re-exports it, Maintain's
 /// `Build::Resolution::Route::Parse` and
-/// `Derive::Transport::Extract::Entry::CommonRoute` read it directly, and
-/// Wind's `Overlays.ts` projection is rendered from it.
+/// `Derive::Transport::Extract::Entry::CommonRoute` read it directly, and Wind's
+/// and Cocoon's `Overlays.ts` projections are rendered from it.
 pub const Const: [Overlay; 18] = [
 	Overlay {
 		Name: "Bundled",

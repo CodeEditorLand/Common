@@ -6,7 +6,8 @@
 //!   generated artifact, derived from `Table::Rows::All` through
 //!   `Resolve::Relative` (no second literal).
 //! - `StoreFile::{Selector, Derived_Selector, Is_Selector, Has_Selector,`
-//!   `Starts_With_Store}`: canonical `Target/Knowledge.redb#<Selector>`
+//!   `Strip_Selector, Starts_With_Store}`: canonical
+//!   `Target/Knowledge.redb#<Selector>`
 //!   construction and predicates from the path `Const` and the Store kind rows
 //!   (no second store path or selector literal).
 //! - `ProfileOutputDirectory(Profile) -> String`: the repository-relative
