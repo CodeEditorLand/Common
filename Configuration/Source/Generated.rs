@@ -35,10 +35,11 @@
 //!   typed `Vocabulary` enum and the re-exported `Entry`/`View` BBTreeMap read
 //!   model over the store-backed VS Code identifier rows in
 //!   `Target/Knowledge.redb`, projected by `Maintain Codegen Identity`.
-//! - `ContextKey`: the shared sorted catalog of the 1,281 context keys declared
-//!   by pinned upstream VS Code (`CONTEXT_KEYS` and `Contains`), projected by
-//!   `Maintain Codegen Identity` and mirrored by
-//!   `Element/Common/TypeScript/Generated/ContextKey.ts`.
+//! - `ContextKey`: the compact Rust typed accessor over the store-backed
+//!   `ContextKey` vocabulary rows in `Target/Knowledge.redb` (`All`/`Contains`
+//!   through `Common::Vocabulary::View`) and the matching generated TypeScript
+//!   catalog (`Element/Common/TypeScript/Generated/ContextKey.ts`), projected by
+//!   `Maintain Codegen Identity`.
 //! - `ErrorTaxonomy`: the closed `Code` enum, wire accessors and
 //!   `Error_Common::Enum` conversions projected from the one authored table in
 //!   `Substrate/Hosted/Source/ErrorTaxonomy.rs` by Common's build script.
