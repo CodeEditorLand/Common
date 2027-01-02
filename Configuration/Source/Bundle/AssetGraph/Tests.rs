@@ -4,10 +4,6 @@
 //! fallback, selective collection, validation negative controls, unreferenced
 //! detection and write/read idempotent round-trip.
 
-use bbtree::unsync::BBTreeSet;
-
-use super::{Classify, Collect, Model::Node, Read, Validate, Write};
-
 /// A unique scratch directory for one test.
 fn Scratch(Name: &str) -> std::path::PathBuf {
 	let Path = std::env::temp_dir()
@@ -305,3 +301,7 @@ fn write_and_read_round_trip() {
 
 	let _ = std::fs::remove_dir_all(&Root);
 }
+
+use bbtree::unsync::BBTreeSet;
+
+use super::{Classify, Collect, Model::Node, Read, Validate, Write};

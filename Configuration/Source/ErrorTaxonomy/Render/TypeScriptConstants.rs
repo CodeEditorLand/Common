@@ -43,8 +43,16 @@ pub fn Fn() -> String {
 
 	let Union_Section = Section::Type_Alias("ErrorCode", true, Type::Union(Union));
 
-	let mut Output = Module::Fn(vec![Section::Text(Header), Unknown, Codes, Union_Section])
+	// The model refuses duplicate declaration names while TypeScript declares one
+	// value and one type under `ErrorCode`, so the value sections and the paired
+	// union alias render in separate module passes and concatenate.
+	let mut Output = Module::Fn(vec![Section::Text(Header), Unknown, Codes])
 		.expect("ErrorTaxonomy constants TypeScript module renders");
+
+	Output.push_str(
+		&Module::Fn(vec![Union_Section])
+			.expect("ErrorTaxonomy constants union TypeScript module renders"),
+	);
 
 	Output.push('\n');
 

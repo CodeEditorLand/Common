@@ -4,20 +4,6 @@
 //! consumption, host-row consumption, materialization, generated Rust
 //! constants and document round-trip. Not run by the author.
 
-use std::path::PathBuf;
-
-use super::{
-	Classify,
-	Collect,
-	Constant,
-	Materialize,
-	Model::{Mode, Row, Table, Variant},
-	Read,
-	Render,
-	Validate,
-	Write,
-};
-
 /// A unique scratch directory for one test.
 fn Scratch(Name: &str) -> PathBuf {
 	let Path = std::env::temp_dir()
@@ -399,3 +385,17 @@ fn write_and_read_round_trip() {
 
 	let _ = std::fs::remove_dir_all(&Root);
 }
+
+use std::path::PathBuf;
+
+use super::{
+	Classify,
+	Collect,
+	Constant,
+	Materialize,
+	Model::{Mode, Row, Table, Variant},
+	Read,
+	Render,
+	Validate,
+	Write,
+};
