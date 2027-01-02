@@ -4,7 +4,7 @@
 //!
 //! - `Row` is the canonical typed Surface inventory collector row (ID, Plane,
 //!   Mechanism, Key, Method, Signature, Owner, Provider, Source, Status,
-//!   Derivation); upstream collectors (Rest Store::Inventory::Surface) map onto
+//!   Derivation); upstream collectors (Rest Store::Inventory::Surfaces::Surface) map onto
 //!   this one row instead of declaring a parallel projection table.
 //! - `InventoryKind: crate::Notice::Kind` binds `Body = Row`; `InventoryRow =
 //!   Container<InventoryKind>` carries typed
