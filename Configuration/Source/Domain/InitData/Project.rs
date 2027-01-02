@@ -3,117 +3,163 @@
 //! ## Contract
 //!
 //! - `TypeScript() -> String`: renders Cocoon's
-//!   `Element/Cocoon/Source/Protocol/Tiles/Value/InitDataDefaults.ts` (the 12
-//!   `Field`/`Value`/`Reason` rows and the default export) from
-//!   `Defaults::Rows`.
+//!   `Element/Cocoon/Source/Protocol/Tiles/Value/InitDataDefaults.ts` through
+//!   `Syntactic::TypeScript::Emit` from `Defaults::Rows`: one authored module
+//!   header, one typed `const InitDataDefaults` object array with a typed
+//!   `ReadonlyArray<{ readonly Field: string; readonly Value: unknown; readonly
+//!   Reason: string; }>` annotation and one typed default export.
 //! - `MUST` derive every field path, value, reason and row order from
-//!   `Defaults::Rows`; no second hand table.
-//! - `MUST` emit deterministic bytes byte-identical to the checked-in
-//!   projection (LF line endings, pure `String` push order).
+//!   `Defaults::Rows`; no second hand table and no hand-escaped string literal
+//!   (OXC owns string quoting and type/value printing).
+//! - `MUST` emit deterministic bytes; the Maintain `Codegen InitData` verb
+//!   writes them to the Cocoon path (`cargo run -q -p Maintain -- Codegen
+//!   InitData`); checked-in bytes are refreshed by that regen, never hand-edited.
 //!
 //! ## Limits
 //!
-//! - Does not write files; the Maintain Codegen InitData generator (task-250/
-//!   task-298 owner) writes the returned text and owns freshness.
-//! - Does not type-check TypeScript; Cocoon's `tsc` does.
+//! - Does not write files; the Maintain Codegen InitData generator owns the
+//!   write path, stage cache, freshness and provenance.
+//! - Does not type-check TypeScript; Cocoon's tsc does.
 
-/// Escapes one TypeScript double-quoted string literal body.
-fn Quote(Text: &str) -> String {
-	let mut Out = String::new();
+/// Authored JSDoc module header above the typed constant.
+const Header: &str = "/**\n * # Cocoon/Source/Protocol/Tiles/Value/InitDataDefaults.ts: explicit InitData defaults.\n *\n * @module Protocol/Tiles/Value/InitDataDefaults\n */\n\n";
 
-	for Character in Text.chars() {
-		match Character {
-			'\\' => Out.push_str("\\\\"),
+/// Authored doc comment of the defaults constant.
+const Doc: &str = "/**\n * Explicit `InitData` defaults with the reason each default is chosen.\n *\n * `environment.appLanguage` and `environment.appUriScheme` are not listed\n * here: they are resolved from the host (`Protocol/InitData`'s\n * `ResolveLanguage` / `ResolveURIScheme`), so their values are\n * environment-dependent rather than fixed defaults.\n */";
 
-			'"' => Out.push_str("\\\""),
+/// Maps one typed default value to the shared TypeScript value model.
+fn Literal(Default: super::Defaults::Value) -> Value {
+	match Default {
+		super::Defaults::Value::Bool(Inner) => Value::Bool(Inner),
 
-			'\n' => Out.push_str("\\n"),
+		super::Defaults::Value::Integer(Inner) => Value::Number(Inner as f64),
 
-			'\r' => Out.push_str("\\r"),
+		super::Defaults::Value::Null => Value::Null,
 
-			'\t' => Out.push_str("\\t"),
-
-			Each => Out.push(Each),
-		}
+		super::Defaults::Value::String(Inner) => Value::String(Inner.to_string()),
 	}
-
-	Out
 }
 
-/// Renders one typed default value as its TypeScript literal.
-fn Literal(Value: super::Defaults::Value) -> String {
-	match Value {
-		super::Defaults::Value::Bool(Inner) => Inner.to_string(),
+/// Builds the typed `ReadonlyArray<{ readonly Field: string; readonly Value: unknown; readonly Reason: string; }>` annotation.
+fn Annotation() -> Type {
+	Type::Generic(
+		String::from("ReadonlyArray"),
+		vec![Type::Object(vec![
+			Type_Property {
+				Name: String::from("Field"),
+				Type: Type::Named(String::from("string")),
+				Readonly: true,
+				Optional: false,
+			},
+			Type_Property {
+				Name: String::from("Value"),
+				Type: Type::Named(String::from("unknown")),
+				Readonly: true,
+				Optional: false,
+			},
+			Type_Property {
+				Name: String::from("Reason"),
+				Type: Type::Named(String::from("string")),
+				Readonly: true,
+				Optional: false,
+			},
+		])],
+	)
+}
 
-		super::Defaults::Value::Integer(Inner) => Inner.to_string(),
+/// Builds one typed default row object (`Field`, `Reason`, `Value` order).
+fn Row(Default: &super::Defaults::Row) -> Value {
+	Value::Object_Spaced(vec![
+		(String::from("Field"), Value::String(Default.Field.to_string())),
 
-		super::Defaults::Value::Null => String::from("null"),
+		(String::from("Reason"), Value::String(Default.Reason.to_string())),
 
-		super::Defaults::Value::String(Inner) => format!("\"{}\"", Quote(Inner)),
-	}
+		(String::from("Value"), Literal(Default.Value)),
+	])
 }
 
 /// Renders the generated Cocoon `InitDataDefaults.ts` projection bytes.
 pub fn TypeScript() -> String {
-	let mut Out = String::new();
+	let Defaults =
+		Value::Array(super::Defaults::Rows.iter().map(|Each| Row(Each)).collect());
 
-	Out.push_str("/**\n");
+	let Constant = Section::Const_Typed(
+		"InitDataDefaults",
+		false,
+		Some(Doc),
+		Some(Annotation()),
+		Defaults,
+	)
+	.expect("initdata-defaults const renders");
 
-	Out.push_str(" * # Cocoon/Source/Protocol/Tiles/Value/InitDataDefaults.ts: explicit InitData defaults.\n");
+	let Sections = vec![
+		Section::Text(Header),
+		Constant,
+		Section::Default_Export(
+			None,
+			Value::Reference(String::from("InitDataDefaults")),
+		),
+	];
 
-	Out.push_str(" *\n");
+	Module::Fn(Sections).expect("initdata-defaults TypeScript module renders")
+}
 
-	Out.push_str(" * @module Protocol/Tiles/Value/InitDataDefaults\n");
+#[cfg(test)]
+mod Tests {
+	use super::TypeScript;
+	use crate::Domain::InitData::Defaults::{Rows, Value};
 
-	Out.push_str(" */\n\n");
+	#[test]
+	fn projection_renders_every_owner_default_in_order() {
+		let Text = TypeScript();
 
-	Out.push_str("/**\n");
+		assert_eq!(Text, TypeScript());
 
-	Out.push_str(" * Explicit `InitData` defaults with the reason each default is chosen.\n");
+		assert!(Text.contains("const InitDataDefaults:"), "{Text}");
 
-	Out.push_str(" *\n");
+		assert!(Text.contains("export default InitDataDefaults;"), "{Text}");
 
-	Out.push_str(" * `environment.appLanguage` and `environment.appUriScheme` are not listed\n");
+		assert_eq!(Rows.len(), 12);
 
-	Out.push_str(" * here: they are resolved from the host (`Protocol/InitData`'s\n");
+		let mut Cursor = 0usize;
 
-	Out.push_str(" * `ResolveLanguage` / `ResolveURIScheme`), so their values are\n");
+		for Row in Rows {
+			let Field = Text[Cursor..].find(Row.Field).unwrap_or_else(|| {
+				panic!("field {} renders in order: {Text}", Row.Field)
+			});
 
-	Out.push_str(" * environment-dependent rather than fixed defaults.\n");
+			Cursor += Field + Row.Field.len();
 
-	Out.push_str(" */\n");
+			let Reason =
+				Text[Cursor..].find(Row.Reason).unwrap_or_else(|| {
+					panic!("reason for {} renders in order: {Text}", Row.Field)
+				});
 
-	Out.push_str("const InitDataDefaults: ReadonlyArray<{\n");
+			Cursor += Reason + Row.Reason.len();
 
-	Out.push_str("\treadonly Field: string;\n\n");
+			let Expected = match Row.Value {
+				Value::Bool(Inner) => Inner.to_string(),
 
-	Out.push_str("\treadonly Value: unknown;\n\n");
+				Value::Integer(Inner) => Inner.to_string(),
 
-	Out.push_str("\treadonly Reason: string;\n");
+				Value::Null => String::from("null"),
 
-	Out.push_str("}> = [\n");
+				Value::String(Inner) => Inner.to_string(),
+			};
 
-	let Total = super::Defaults::Rows.len();
+			let At = Text[Cursor..].find(Expected.as_str()).unwrap_or_else(|| {
+				panic!("value for {} renders as {Expected}: {Text}", Row.Field)
+			});
 
-	for (Index, Row) in super::Defaults::Rows.iter().enumerate() {
-		Out.push_str("\t{\n");
-
-		Out.push_str(&format!("\t\tField: \"{}\",\n\n", Quote(Row.Field)));
-
-		Out.push_str(&format!("\t\tReason: \"{}\",\n\n", Quote(Row.Reason)));
-
-		Out.push_str(&format!("\t\tValue: {},\n", Literal(Row.Value)));
-
-		Out.push_str("\t},\n");
-
-		if Index + 1 < Total {
-			Out.push('\n');
+			Cursor += At + Expected.len();
 		}
 	}
-
-	Out.push_str("];\n\n");
-
-	Out.push_str("export default InitDataDefaults;\n");
-
-	Out
 }
+
+use Syntactic::TypeScript::{
+	Emit::{Module, Section},
+	Model::{
+		Type::{Type_Property, TypeScriptModelEnum as Type},
+		Value::ModelValueEnum as Value,
+	},
+};

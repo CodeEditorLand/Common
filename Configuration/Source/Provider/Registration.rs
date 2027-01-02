@@ -194,34 +194,20 @@ fn Symbol(Family: Family) -> &'static str {
 	}
 }
 
-/// Renders the typed Rust adapter.
+/// Renders the typed Rust adapter through `quote!` tokens formatted by
+/// `Hosted::Code::Pretty` (values quoted by `Hosted::Code::Literal`, no
+/// hand-built Rust source text).
 pub fn Render_Rust() -> String {
-	let mut Out = String::from(
-		"//! # ProviderRegistration: generated typed provider-registration adapters\n\
-//!\n\
-//! Projected from `Common::Provider::Registration` by Common's build script;\n\
-//! consume through `Common::Generated::ProviderRegistration`. Do not edit by\n\
-//! hand.\n\n",
-	);
+	let Header: &str = "//! # ProviderRegistration: generated typed provider-registration adapters\n//!\n//! Projected from `Common::Provider::Registration` by Common's build script;\n//! consume through `Common::Generated::ProviderRegistration`. Do not edit by\n//! hand.\n";
 
-	let _ = write!(
-		Out,
-		"/// Schema identifier stamped into the projections.\npub const Schema:&str = {:?};\n\n\
-/// Projection version.\npub const Version:&str = {:?};\n\n",
-		Schema, Version
-	);
+	let Schema_Value = Literal(Schema);
 
-	Out.push_str(
-		"/// Family of provider registrations.\n\
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]\n\
-pub enum Family {\n",
-	);
+	let Version_Value = Literal(Version);
 
-	for Family in Family::All {
-		let _ = write!(Out, "\t{:?},\n\n", Family);
-	}
-
-	Out.push_str("}\n\n/// Family indices sorted by canonical family name for binary-search lookup.\nconst FAMILY_ORDER:&[u16] = &[\n");
+	let Families: Vec<proc_macro2::Ident> = Family::All
+		.iter()
+		.map(|Family| Hosted::Code::Ident::Fn(&format!("{Family:?}")))
+		.collect();
 
 	let mut Family_Order: Vec<u16> = (0..Rows.len() as u16).collect();
 
@@ -229,45 +215,36 @@ pub enum Family {\n",
 		Rows[*Left as usize].Name.cmp(&Rows[*Right as usize].Name)
 	});
 
-	for Index in &Family_Order {
-		let _ = writeln!(Out, "\t{Index},");
-	}
+	let As_Str_Arms: Vec<proc_macro2::TokenStream> = Rows
+		.iter()
+		.map(|Row| {
+			let Family = Hosted::Code::Ident::Fn(&format!("{:?}", Row.Family));
 
-	Out.push_str("];\n\nimpl Family {\n");
+			let Name = Literal(Row.Name);
 
-	Out.push_str("\t/// Every family in table order.\n\tpub const All:&'static [Family] = &[\n");
+			quote::quote! { Family::#Family => #Name }
+		})
+		.collect();
 
-	for Family in Family::All {
-		let _ = write!(Out, "\t\tFamily::{:?},\n", Family);
-	}
+	let Family_Row: proc_macro2::TokenStream = quote::quote! {
+		/// One authored provider-registration family row.
+		#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
+		pub struct Row {
+			pub Family: Family,
 
-	Out.push_str("\t];\n\n\t/// Canonical family name.\n\tpub const fn As_Str(self) -> &'static str {\n\t\tmatch self {\n");
+			pub Name: &'static str,
 
-	for Row in Rows {
-		let _ = write!(
-			Out,
-			"\t\t\tFamily::{:?} => {:?},\n\n",
-			Row.Family, Row.Name
-		);
-	}
+			pub Key_Kind: Key_Kind,
 
-	Out.push_str("\t\t}\n\t}\n\n\t/// Parses the canonical family name.\n\tpub fn From_Str(Text:&str) -> Option<Self> {\n\t\tlet mut Low = 0usize;\n\t\tlet mut High = FAMILY_ORDER.len();\n\t\twhile Low < High {\n\t\t\tlet Middle = (Low + High) / 2;\n\t\t\tlet Index = FAMILY_ORDER[Middle] as usize;\n\t\t\tlet Current = Self::All[Index].As_Str();\n\t\t\tif Current == Text {\n\t\t\t\treturn Some(Self::All[Index]);\n\t\t\t}\n\t\t\tif Current < Text {\n\t\t\t\tLow = Middle + 1;\n\t\t\t} else {\n\t\t\t\tHigh = Middle;\n\t\t\t}\n\t\t}\n\t\tNone\n\t}\n\n");
+			pub Selector: bool,
 
-	Out.push_str("\t/// The family's authored row.\n\tpub fn Row(self) -> &'static Row { &Rows[self as usize] }\n}\n\n");
+			pub Owner: &'static str,
 
-	Out.push_str(
-		"/// One authored provider-registration family row.\n\
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]\n\
-pub struct Row {\n\
-\tpub Family:Family,\n\n\
-\tpub Name:&'static str,\n\n\
-\tpub Key_Kind:Key_Kind,\n\n\
-\tpub Selector:bool,\n\n\
-\tpub Owner:&'static str,\n\n\
-\tpub Storage:&'static str,\n\n\
-\tpub Docs:&'static str,\n\
-}\n\n",
-	);
+			pub Storage: &'static str,
+
+			pub Docs: &'static str,
+		}
+	};
 
 	let mut Pool: Vec<&str> = Vec::new();
 
@@ -293,196 +270,349 @@ pub struct Row {\n\
 		Selectors.push(if Row.Selector { 1 } else { 0 });
 	}
 
-	Out.push_str("/// Shared provider-registration string pool.\nconst STRINGS:&[&'static str] = &[\n");
+	let Strings: Vec<proc_macro2::TokenStream> =
+		Pool.iter().map(|Value| Literal(Value)).collect();
 
-	for Value in &Pool {
-		let _ = write!(Out, "\t{:?},\n", Value);
-	}
-
-	Out.push_str("];\n\n");
-
-	for (Name, Values) in [
+	let Columns: Vec<proc_macro2::TokenStream> = [
 		("NAME", &Names),
 		("OWNER", &Owners),
 		("STORAGE", &Storages),
 		("DOCS", &Docs),
 		("SELECTOR", &Selectors),
-	] {
-		let _ = write!(
-			Out,
-			"/// Packed column {Name} in row order.\nconst {Name}:&[u16] = &[\n"
-		);
+	]
+	.into_iter()
+	.map(|(Name, Values)| {
+		let Ident = Hosted::Code::Ident::Fn(Name);
 
-		for Chunk in Values.chunks(16) {
-			let Line: Vec<String> =
-				Chunk.iter().map(|Each| Each.to_string()).collect();
+		let Doc = format!("Packed column {Name} in row order.");
 
-			let _ = write!(Out, "\t{},\n", Line.join(", "));
+		let Items: Vec<proc_macro2::TokenStream> = Values
+			.iter()
+			.map(|Each| {
+				let Each = *Each;
+
+				quote::quote! { #Each }
+			})
+			.collect();
+
+		quote::quote! {
+			#[doc = #Doc]
+			const #Ident: &[u16] = &[#(#Items),*];
 		}
+	})
+	.collect();
 
-		Out.push_str("];\n\n");
-	}
-
-	Out.push_str(
-		"/// Packed key kind in row order.\nconst KEY_KIND:&[Key_Kind] = &[\n",
-	);
-
-	for Row in Rows {
-		let _ = write!(Out, "\tKey_Kind::{:?},\n", Row.Key_Kind);
-	}
-
-	Out.push_str("];\n\n");
-
-	Out.push_str("const fn Text(Pool:&[&'static str], Column:&[u16], Index:usize) -> &'static str {\n\tPool[Column[Index] as usize]\n}\n\n");
+	let Key_Kinds: Vec<proc_macro2::Ident> = Rows
+		.iter()
+		.map(|Row| Hosted::Code::Ident::Fn(&format!("{:?}", Row.Key_Kind)))
+		.collect();
 
 	let Count = Rows.len();
 
-	let First_Family =
-		Rows.first().map(|Row| Row.Family).unwrap_or(Family::LanguageFeatures);
+	let First_Family = Hosted::Code::Ident::Fn(&format!(
+		"{:?}",
+		Rows.first().map(|Row| Row.Family).unwrap_or(Family::LanguageFeatures)
+	));
 
-	let _ = write!(
-		Out,
-		"const fn Build_Rows() -> [Row; {Count}] {{\n\tlet mut Built:[Row; {Count}] = [Row {{\n\t\tFamily:Family::{First_Family:?},\n\t\tName:\"\",\n\t\tKey_Kind:Key_Kind::Handle,\n\t\tSelector:false,\n\t\tOwner:\"\",\n\t\tStorage:\"\",\n\t\tDocs:\"\",\n\t}}; {Count}];\n\n\tlet mut Index = 0usize;\n\n\twhile Index < {Count} {{\n\t\tBuilt[Index] = Row {{\n\t\t\tFamily:Family::All[Index],\n\t\t\tName:Text(STRINGS, NAME, Index),\n\t\t\tKey_Kind:KEY_KIND[Index],\n\t\t\tSelector:SELECTOR[Index] != 0,\n\t\t\tOwner:Text(STRINGS, OWNER, Index),\n\t\t\tStorage:Text(STRINGS, STORAGE, Index),\n\t\t\tDocs:Text(STRINGS, DOCS, Index),\n\t\t}};\n\n\t\tIndex += 1;\n\t}}\n\n\tBuilt\n}}\n\n/// The one authored provider-registration family table.\npub const Rows:&[Row] = &Build_Rows();\n\n"
-	);
+	let Key_Kind_Columns: proc_macro2::TokenStream = quote::quote! {
+		/// Packed key kind in row order.
+		const KEY_KIND: &[Key_Kind] = &[#(Key_Kind::#Key_Kinds),*];
+	};
 
-	Out.push_str("/// Returns the row for `Family`.\npub fn Row_Of(Family:Family) -> &'static Row { Family.Row() }\n\n");
+	let Row_Methods: Vec<proc_macro2::TokenStream> = Rows
+		.iter()
+		.map(|Row| {
+			let Symbol = Symbol(Row.Family);
 
-	Out.push_str(
-		"/// Typed provider-registration broker over the authored family table.\n\
-#[derive(Clone, Debug)]\n\
-pub struct Provider_Registration {\n\
-\tBroker:Arc<Broker>,\n\
-}\n\n\
-impl Provider_Registration {\n\
-\t/// Creates an empty broker.\n\
-\tpub fn New() -> Self { Self { Broker:Arc::new(Broker::New()) } }\n\n\
-\t/// Removes every registration and returns how many were removed.\n\
-\tpub fn Clear(&self) -> usize { self.Broker.Clear() }\n\n\
-\t/// Current registration generation.\n\
-\tpub fn Generation(&self) -> u64 { self.Broker.Generation() }\n\n\
-\t/// Number of registrations across every family.\n\
-\tpub fn Len(&self) -> usize { self.Broker.Len() }\n\n\
-\t/// Whether the broker holds no registrations.\n\
-\tpub fn Is_Empty(&self) -> bool { self.Broker.Is_Empty() }\n\n\
-\t/// Registers a new key; an existing key is refused with a typed diagnostic.\n\
-\tpub fn Register(&self, Family:Family, Key:Key, Owner:&str) -> Result<Outcome, Refusal> {\n\
-\t\tlet Row = Family.Row();\n\n\
-\t\tif Key.Kind() != Row.Key_Kind {\n\
-\t\t\treturn Err(Refusal::Key_Kind(Row.Name, &Key, Row.Key_Kind));\n\
-\t\t}\n\n\
-\t\tself.Broker.Register(Row.Name, Key, Owner)\n\
-\t}\n\n\
-\t/// Replaces a registration owned by the same owner, or inserts a new one.\n\
-\tpub fn Replace(&self, Family:Family, Key:Key, Owner:&str) -> Result<Outcome, Refusal> {\n\
-\t\tlet Row = Family.Row();\n\n\
-\t\tif Key.Kind() != Row.Key_Kind {\n\
-\t\t\treturn Err(Refusal::Key_Kind(Row.Name, &Key, Row.Key_Kind));\n\
-\t\t}\n\n\
-\t\tself.Broker.Replace(Row.Name, Key, Owner)\n\
-\t}\n\n\
-\t/// Removes a key without an owner check; used by the owning state on teardown.\n\
-\tpub fn Release(&self, Family:Family, Key:Key) -> Option<Entry> {\n\
-\t\tself.Broker.Release(Family.Row().Name, &Key)\n\
-\t}\n\n\
-\t/// Removes a key when `Owner` holds it.\n\
-\tpub fn Unregister(&self, Family:Family, Key:Key, Owner:&str) -> Result<Entry, Refusal> {\n\
-\t\tlet Row = Family.Row();\n\n\
-\t\tif Key.Kind() != Row.Key_Kind {\n\
-\t\t\treturn Err(Refusal::Key_Kind(Row.Name, &Key, Row.Key_Kind));\n\
-\t\t}\n\n\
-\t\tself.Broker.Unregister(Row.Name, &Key, Owner)\n\
-\t}\n\n\
-\t/// Returns the registration under the key.\n\
-\tpub fn Get(&self, Family:Family, Key:Key) -> Option<Entry> {\n\
-\t\tself.Broker.Get(Family.Row().Name, &Key)\n\
-\t}\n\n\
-\t/// Returns the owner of the key.\n\
-\tpub fn Owner(&self, Family:Family, Key:Key) -> Option<String> {\n\
-\t\tself.Broker.Owner(Family.Row().Name, &Key)\n\
-\t}\n\n\
-\t/// Reports whether the key is registered.\n\
-\tpub fn Contains(&self, Family:Family, Key:Key) -> bool {\n\
-\t\tself.Broker.Contains(Family.Row().Name, &Key)\n\
-\t}\n\n\
-\t/// Returns every registration of the family in ascending key order.\n\
-\tpub fn Entries(&self, Family:Family) -> Vec<Entry> {\n\
-\t\tself.Broker.Entries(Family.Row().Name)\n\
-\t}\n\n\
-\t/// Releases every registration of the family; used by state teardown.\n\
-\tpub fn Release_Family(&self, Family:Family) -> Vec<Entry> {\n\
-\t\tlet Name = Family.Row().Name;\n\n\
-\t\tlet Entries = self.Broker.Entries(Name);\n\n\
-\t\tfor Entry in &Entries {\n\
-\t\t\tlet _ = self.Broker.Release(Name, &Entry.Key);\n\
-\t\t}\n\n\
-\t\tEntries\n\
-\t}\n",
-	);
+			let Family = Hosted::Code::Ident::Fn(&format!("{:?}", Row.Family));
 
-	for Row in Rows {
-		let Symbol = Symbol(Row.Family);
+			let (Parameter, Value) = match Row.Key_Kind {
+				Key_Kind::Handle => (
+					quote::quote! { Handle: u64 },
+					quote::quote! { Key::Handle(Handle) },
+				),
 
-		let (Parameter, Value) = match Row.Key_Kind {
-			Key_Kind::Handle => {
-				("Handle:u64", "Key::Handle(Handle)".to_string())
-			},
+				Key_Kind::Identifier => (
+					quote::quote! { ID: &str },
+					quote::quote! { Key::Identifier(ID.to_string()) },
+				),
 
-			Key_Kind::Identifier => {
-				("ID:&str", "Key::Identifier(ID.to_string())".to_string())
-			},
+				Key_Kind::Selector => (
+					quote::quote! { Selector: &str },
+					quote::quote! { Key::Selector(Selector.to_string()) },
+				),
+			};
 
-			Key_Kind::Selector => {
-				(
-					"Selector:&str",
-					"Key::Selector(Selector.to_string())".to_string(),
-				)
-			},
-		};
+			let Register = Hosted::Code::Ident::Fn(&format!("Register_{Symbol}"));
 
-		let _ = write!(
-			Out,
-			"\n\t/// Registers a `{}` key; a duplicate is refused.\n\
-\tpub fn Register_{Symbol}(&self, {Parameter}, Owner:&str) -> Result<Outcome, Refusal> {{\n\
-\t\tself.Register(Family::{:?}, {Value}, Owner)\n\
-\t}}\n\n\
-\t/// Replaces a `{}` key owned by the same owner.\n\
-\tpub fn Replace_{Symbol}(&self, {Parameter}, Owner:&str) -> Result<Outcome, Refusal> {{\n\
-\t\tself.Replace(Family::{:?}, {Value}, Owner)\n\
-\t}}\n\n\
-\t/// Removes a `{}` key without an owner check.\n\
-\tpub fn Release_{Symbol}(&self, {Parameter}) -> Option<Entry> {{\n\
-\t\tself.Release(Family::{:?}, {Value})\n\
-\t}}\n\n\
-\t/// Removes a `{}` key when `Owner` holds it.\n\
-\tpub fn Unregister_{Symbol}(&self, {Parameter}, Owner:&str) -> Result<Entry, Refusal> {{\n\
-\t\tself.Unregister(Family::{:?}, {Value}, Owner)\n\
-\t}}\n",
-			Row.Name,
-			Row.Family,
-			Row.Name,
-			Row.Family,
-			Row.Name,
-			Row.Family,
-			Row.Name,
-			Row.Family,
-		);
-	}
+			let Replace = Hosted::Code::Ident::Fn(&format!("Replace_{Symbol}"));
 
-	Out.push_str("\n}\n\nimpl Default for Provider_Registration {\n\tfn default() -> Self { Self::New() }\n}\n\n");
+			let Release = Hosted::Code::Ident::Fn(&format!("Release_{Symbol}"));
 
-	Out.push_str(
-		"use std::sync::Arc;\n\n\
-use Hosted::Registration::{\n\
-\tBroker::Broker,\n\
-\tEntry::Entry,\n\
-\tKey::Key,\n\
-\tKey_Kind::Key_Kind,\n\
-\tOutcome::Outcome,\n\
-\tRefusal::Refusal,\n\
-};\n",
-	);
+			let Unregister =
+				Hosted::Code::Ident::Fn(&format!("Unregister_{Symbol}"));
 
-	Out
+			let Register_Doc = format!(
+				"Registers a `{}` key; a duplicate is refused.",
+				Row.Name
+			);
+
+			let Replace_Doc = format!(
+				"Replaces a `{}` key owned by the same owner.",
+				Row.Name
+			);
+
+			let Release_Doc =
+				format!("Removes a `{}` key without an owner check.", Row.Name);
+
+			let Unregister_Doc =
+				format!("Removes a `{}` key when `Owner` holds it.", Row.Name);
+
+			quote::quote! {
+				#[doc = #Register_Doc]
+				pub fn #Register(&self, #Parameter, Owner: &str) -> Result<Outcome, Refusal> {
+					self.Register(Family::#Family, #Value, Owner)
+				}
+
+				#[doc = #Replace_Doc]
+				pub fn #Replace(&self, #Parameter, Owner: &str) -> Result<Outcome, Refusal> {
+					self.Replace(Family::#Family, #Value, Owner)
+				}
+
+				#[doc = #Release_Doc]
+				pub fn #Release(&self, #Parameter) -> Option<Entry> {
+					self.Release(Family::#Family, #Value)
+				}
+
+				#[doc = #Unregister_Doc]
+				pub fn #Unregister(&self, #Parameter, Owner: &str) -> Result<Entry, Refusal> {
+					self.Unregister(Family::#Family, #Value, Owner)
+				}
+			}
+		})
+		.collect();
+
+	Hosted::Code::Pretty::Fn(
+		quote::quote! {
+			/// Schema identifier stamped into the projections.
+			pub const Schema: &str = #Schema_Value;
+
+			/// Projection version.
+			pub const Version: &str = #Version_Value;
+
+			/// Family of provider registrations.
+			#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
+			pub enum Family {
+				#(#Families),*
+			}
+
+			/// Family indices sorted by canonical family name for binary-search lookup.
+			const FAMILY_ORDER: &[u16] = &[#(#Family_Order),*];
+
+			impl Family {
+				/// Every family in table order.
+				pub const All: &'static [Family] = &[#(Family::#Families),*];
+
+				/// Canonical family name.
+				pub const fn As_Str(self) -> &'static str {
+					match self {
+						#(#As_Str_Arms),*
+					}
+				}
+
+				/// Parses the canonical family name.
+				pub fn From_Str(Text: &str) -> Option<Self> {
+					let mut Low = 0usize;
+					let mut High = FAMILY_ORDER.len();
+					while Low < High {
+						let Middle = (Low + High) / 2;
+						let Index = FAMILY_ORDER[Middle] as usize;
+						let Current = Self::All[Index].As_Str();
+						if Current == Text {
+							return Some(Self::All[Index]);
+						}
+						if Current < Text {
+							Low = Middle + 1;
+						} else {
+							High = Middle;
+						}
+					}
+					None
+				}
+
+				/// The family's authored row.
+				pub fn Row(self) -> &'static Row { &Rows[self as usize] }
+			}
+
+			#Family_Row
+
+			/// Shared provider-registration string pool.
+			const STRINGS: &[&'static str] = &[#(#Strings),*];
+
+			#(#Columns)*
+
+			#Key_Kind_Columns
+
+			const fn Text(Pool: &[&'static str], Column: &[u16], Index: usize) -> &'static str {
+				Pool[Column[Index] as usize]
+			}
+
+			const fn Build_Rows() -> [Row; #Count] {
+				let mut Built: [Row; #Count] = [Row {
+					Family: Family::#First_Family,
+					Name: "",
+					Key_Kind: Key_Kind::Handle,
+					Selector: false,
+					Owner: "",
+					Storage: "",
+					Docs: "",
+				}; #Count];
+
+				let mut Index = 0usize;
+
+				while Index < #Count {
+					Built[Index] = Row {
+						Family: Family::All[Index],
+						Name: Text(STRINGS, NAME, Index),
+						Key_Kind: KEY_KIND[Index],
+						Selector: SELECTOR[Index] != 0,
+						Owner: Text(STRINGS, OWNER, Index),
+						Storage: Text(STRINGS, STORAGE, Index),
+						Docs: Text(STRINGS, DOCS, Index),
+					};
+
+					Index += 1;
+				}
+
+				Built
+			}
+
+			/// The one authored provider-registration family table.
+			pub const Rows: &[Row] = &Build_Rows();
+
+			/// Returns the row for `Family`.
+			pub fn Row_Of(Family: Family) -> &'static Row { Family.Row() }
+
+			/// Typed provider-registration broker over the authored family table.
+			#[derive(Clone, Debug)]
+			pub struct Provider_Registration {
+				Broker: Arc<Broker>,
+			}
+
+			impl Provider_Registration {
+				/// Creates an empty broker.
+				pub fn New() -> Self { Self { Broker: Arc::new(Broker::New()) } }
+
+				/// Removes every registration and returns how many were removed.
+				pub fn Clear(&self) -> usize { self.Broker.Clear() }
+
+				/// Current registration generation.
+				pub fn Generation(&self) -> u64 { self.Broker.Generation() }
+
+				/// Number of registrations across every family.
+				pub fn Len(&self) -> usize { self.Broker.Len() }
+
+				/// Whether the broker holds no registrations.
+				pub fn Is_Empty(&self) -> bool { self.Broker.Is_Empty() }
+
+				/// Registers a new key; an existing key is refused with a typed diagnostic.
+				pub fn Register(&self, Family: Family, Key: Key, Owner: &str) -> Result<Outcome, Refusal> {
+					let Row = Family.Row();
+
+					if Key.Kind() != Row.Key_Kind {
+						return Err(Refusal::Key_Kind(Row.Name, &Key, Row.Key_Kind));
+					}
+
+					self.Broker.Register(Row.Name, Key, Owner)
+				}
+
+				/// Replaces a registration owned by the same owner, or inserts a new one.
+				pub fn Replace(&self, Family: Family, Key: Key, Owner: &str) -> Result<Outcome, Refusal> {
+					let Row = Family.Row();
+
+					if Key.Kind() != Row.Key_Kind {
+						return Err(Refusal::Key_Kind(Row.Name, &Key, Row.Key_Kind));
+					}
+
+					self.Broker.Replace(Row.Name, Key, Owner)
+				}
+
+				/// Removes a key without an owner check; used by the owning state on teardown.
+				pub fn Release(&self, Family: Family, Key: Key) -> Option<Entry> {
+					self.Broker.Release(Family.Row().Name, &Key)
+				}
+
+				/// Removes a key when `Owner` holds it.
+				pub fn Unregister(&self, Family: Family, Key: Key, Owner: &str) -> Result<Entry, Refusal> {
+					let Row = Family.Row();
+
+					if Key.Kind() != Row.Key_Kind {
+						return Err(Refusal::Key_Kind(Row.Name, &Key, Row.Key_Kind));
+					}
+
+					self.Broker.Unregister(Row.Name, &Key, Owner)
+				}
+
+				/// Returns the registration under the key.
+				pub fn Get(&self, Family: Family, Key: Key) -> Option<Entry> {
+					self.Broker.Get(Family.Row().Name, &Key)
+				}
+
+				/// Returns the owner of the key.
+				pub fn Owner(&self, Family: Family, Key: Key) -> Option<String> {
+					self.Broker.Owner(Family.Row().Name, &Key)
+				}
+
+				/// Reports whether the key is registered.
+				pub fn Contains(&self, Family: Family, Key: Key) -> bool {
+					self.Broker.Contains(Family.Row().Name, &Key)
+				}
+
+				/// Returns every registration of the family in ascending key order.
+				pub fn Entries(&self, Family: Family) -> Vec<Entry> {
+					self.Broker.Entries(Family.Row().Name)
+				}
+
+				/// Releases every registration of the family; used by state teardown.
+				pub fn Release_Family(&self, Family: Family) -> Vec<Entry> {
+					let Name = Family.Row().Name;
+
+					let Entries = self.Broker.Entries(Name);
+
+					for Entry in &Entries {
+						let _ = self.Broker.Release(Name, &Entry.Key);
+					}
+
+					Entries
+				}
+
+				#(#Row_Methods)*
+			}
+
+			impl Default for Provider_Registration {
+				fn default() -> Self { Self::New() }
+			}
+
+			use std::sync::Arc;
+
+			use Hosted::Registration::{
+				Broker::Broker,
+				Entry::Entry,
+				Key::Key,
+				Key_Kind::Key_Kind,
+				Outcome::Outcome,
+				Refusal::Refusal,
+			};
+		},
+		Header,
+	)
+}
+
+/// Quote one Rust string literal through `Hosted::Code::Literal` as tokens.
+fn Literal(Value: &str) -> proc_macro2::TokenStream {
+	Hosted::Code::Literal::Fn(Value)
+		.parse::<proc_macro2::TokenStream>()
+		.expect("Hosted::Code::Literal returns one Rust string literal")
 }
 
 /// Renders the typed TypeScript adapter.

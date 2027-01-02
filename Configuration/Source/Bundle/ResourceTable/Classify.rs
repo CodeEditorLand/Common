@@ -46,7 +46,7 @@ pub fn Fn(
 
 /// The resource variant of one path and its asset kind.
 pub fn Variant_Of(Relative: &str, Kind: &str) -> Variant {
-	let Normalised = Hosted::Path::Slash::Fn(Relative);
+	let Normalised = Spatial::Path::Slash::Fn(Relative);
 
 	let Lower = Normalised.to_ascii_lowercase();
 
@@ -103,7 +103,7 @@ pub fn Variant_Of(Relative: &str, Kind: &str) -> Variant {
 /// The manifest kind of one compiled-tree-relative path when it is a runtime
 /// asset to copy, or `None`.
 pub fn Runtime_Kind(Relative: &str) -> Option<&'static str> {
-	let Normalised = Hosted::Path::Slash::Fn(Relative);
+	let Normalised = Spatial::Path::Slash::Fn(Relative);
 
 	let Lower = Normalised.to_ascii_lowercase();
 
@@ -154,7 +154,7 @@ pub fn Hot(Relative: &str) -> bool {
 		return true;
 	}
 
-	let Lower = Hosted::Path::Slash::Fn(Relative).to_ascii_lowercase();
+	let Lower = Spatial::Path::Slash::Fn(Relative).to_ascii_lowercase();
 
 	[
 		crate::Bundle::Workbench::Entries::Electron::Const,

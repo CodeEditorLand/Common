@@ -216,9 +216,11 @@ fn Arrow_Body<'a>(
 ) -> Expression<'a> {
 	let mut Items: OxcVec<'a, FormalParameter<'a>> = OxcVec::new_in(Builder);
 
+	let Decorators: OxcVec<'a, Decorator<'a>> = OxcVec::new_in(Builder);
+
 	Items.push(FormalParameter::new(
 		SPAN,
-		OxcVec::new_in(Builder),
+		Decorators,
 		BindingPattern::new_binding_identifier(
 			SPAN,
 			Allocator.alloc_str(Param),
@@ -372,7 +374,9 @@ fn Function_Body<'a>(
 		Builder,
 	));
 
-	FunctionBody::new(SPAN, OxcVec::new_in(Builder), Statements, Builder)
+	let Directives: OxcVec<'a, Directive<'a>> = OxcVec::new_in(Builder);
+
+	FunctionBody::new(SPAN, Directives, Statements, Builder)
 }
 
 #[cfg(test)]
@@ -424,6 +428,8 @@ use Syntactic::TypeScript::{
 				Argument,
 				ArrowFunctionBody,
 				BindingPattern,
+				Decorator,
+				Directive,
 				Expression,
 				FormalParameter,
 				FormalParameterKind,

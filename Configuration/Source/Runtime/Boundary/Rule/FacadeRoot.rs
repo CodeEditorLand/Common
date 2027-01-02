@@ -30,9 +30,9 @@ pub fn Fn(Line: &str) -> Option<String> {
 		return Is_Root(&First).then_some(First);
 	}
 
-	super::FacadeRoots::Const
-		.contains(&First.as_str())
-		.then_some(First)
+	let Known = super::FacadeRoots::Const.contains(&First.as_str());
+
+	Known.then_some(First)
 }
 
 fn First_Ident(Tree: &syn::UseTree) -> Option<&syn::Ident> {

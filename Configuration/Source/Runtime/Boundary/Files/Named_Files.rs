@@ -27,7 +27,7 @@ pub fn Fn(Directory: &Path, Names: &[&str], Out: &mut Vec<String>) {
 	};
 
 	for Path in Hosted::Scan::Files::Fn(Directory, &Options) {
-		Out.push(Hosted::Path::Slash::Fn(&Path.to_string_lossy()));
+		Out.push(Spatial::Path::Slash::Fn(&Path.to_string_lossy()));
 	}
 }
 

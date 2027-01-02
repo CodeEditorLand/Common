@@ -69,7 +69,7 @@ pub fn Fn(
 
 		Summary.Files_Scanned += 1;
 
-		let Relative = Hosted::Path::Relative_Or::Fn(Root, Path);
+		let Relative = Spatial::Path::Relative_Or::Fn(Root, Path);
 
 		for (Line, Token) in super::super::Scan::Scan_Text::Fn(&Text) {
 			if super::super::Rule::TokenAllowed::Fn(&Relative, Token) {

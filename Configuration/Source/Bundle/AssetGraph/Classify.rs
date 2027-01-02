@@ -28,7 +28,7 @@
 
 /// The generic kind, bare MIME type and embedded route of one asset path.
 pub fn Fn(Relative: &str) -> (&'static str, &'static str, &'static str) {
-	let Normalised = Hosted::Path::Slash::Fn(Relative);
+	let Normalised = Spatial::Path::Slash::Fn(Relative);
 
 	let Lower = Normalised.to_ascii_lowercase();
 

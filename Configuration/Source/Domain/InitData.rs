@@ -6,8 +6,10 @@
 //!   field path, typed value and reason) shared by Mountain's
 //!   `ConstructExtensionHostInitializationData` builder and Cocoon's generated
 //!   `Protocol/Tiles/Value/InitDataDefaults.ts` projection.
-//! - `Project::TypeScript()` renders the Cocoon projection bytes from
-//!   `Defaults::Rows`; no second hand table.
+//! - `Project::TypeScript()` renders the Cocoon projection bytes through
+//!   `Syntactic::TypeScript::Emit` from `Defaults::Rows`; no second hand table.
+//!   The Maintain `Codegen InitData` verb writes the projection to Cocoon
+//!   (`cargo run -q -p Maintain -- Codegen InitData`); never hand-edit it.
 //!
 //! ## Limits
 //!

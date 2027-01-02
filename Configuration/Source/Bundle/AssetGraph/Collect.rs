@@ -57,7 +57,7 @@ pub fn Fn(Root: &Path, Hash: fn(&str) -> bool) -> Result<Graph> {
 	let mut Nodes: Vec<Node> = Vec::new();
 
 	for Path in Files {
-		let Some(Relative) = Hosted::Path::Relative::Fn(Root, &Path) else {
+		let Some(Relative) = Spatial::Path::Relative::Fn(Root, &Path) else {
 			return Err(anyhow!(
 				"asset graph relative {}: path is outside root {}",
 				Path.display(),

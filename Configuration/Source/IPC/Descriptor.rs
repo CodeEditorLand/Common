@@ -24,6 +24,10 @@
 //!   dispatch bodies that have no handler export row.
 //!   `Table::{Channels,Events,Routes,Bindings,Renderers,Commands}` and the
 //!   by-variant/by-wire/Command lookups expose typed views over that table.
+//!   `DomMirrorChannels::Selector` owns the 8 `DOMMirrorChannels` mirror wires
+//!   in order and `DomMirrorChannels::Rows()` selects the typed
+//!   `(Variant, Wire, DomEvent)` view from `Table::Events()` for
+//!   StateAuthority and the generated Wind `SkyEvent.ts` projection.
 //! - `Row` owns the closed schema enums (`Kind`, `Priority`, `Direction`,
 //!   `Dispatch`, `Route`, `Binding`, `Renderer`) and the `CommandSpec`/
 //!   `CommandArg` shapes; `Validate::Rows`/`Validate::Fn` check table
@@ -46,6 +50,8 @@
 //!   consumer behavior.
 
 #![allow(dead_code)]
+
+pub mod DomMirrorChannels;
 
 pub mod Macro;
 

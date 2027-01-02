@@ -52,6 +52,7 @@ Compositional = { workspace = true }
 Console = { workspace = true }
 Hosted = { workspace = true }
 Lexeme = { workspace = true }
+Spatial = { workspace = true }
 Store = { workspace = true }
 # The Transport Policy renderers compose the generated TypeScript through
 # Syntactic::TypeScript::Emit and the generated Rust through Hosted::Code
