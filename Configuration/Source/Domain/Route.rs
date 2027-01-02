@@ -16,8 +16,8 @@
 //!   back to `R3`).
 //! - `Presets::Const`: the 23 named route presets (`Name`, `Shell`,
 //!   `Workbench`, `ExtensionHost`, `Transport`, `Compile`).
-//! - `Profiles::Const`: the 48 build profile -> route preset rows (39 original
-//!   plus the 9 configured Wind profiles folded from Maintain's retired
+//! - `Profiles::Const`: the 47 build profile -> route preset rows (with the 9
+//!   configured Wind profiles folded from Maintain's retired
 //!   `EXTRA_PROFILES` mirror).
 //! - `Overlays::Const`: the 17 `.env.Land.*` overlay rows: implied route preset
 //!   (`None` for tier-only overlays that leave the route unchanged) plus the

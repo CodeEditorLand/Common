@@ -38,6 +38,7 @@ import {
 	UnknownErrorCode,
 } from "../TypeScript/Function/ErrorTaxonomy.js";
 
+describe("generated error taxonomy", () => {
 	it("registers unique codes with an Unknown catch-all", () => {
 		expect(ErrorCodes.length).toBeGreaterThan(0);
 
@@ -51,6 +52,24 @@ import {
 
 		expect(ErrorTaxonomy[UnknownErrorCode].Body.variant).toBe("Unknown");
 	});
+
+	it("projects a named ErrorCode constant for every taxonomy row", () => {
+		const Entries = Object.entries(ErrorCode);
+
+		expect(Entries.length).toBe(ErrorCodes.length);
+
+		for (const [Variant, Code] of Entries) {
+			expect(ErrorTaxonomy[Code].Body.variant).toBe(Variant);
+		}
+	});
+
+	it("keeps gRPC/HTTP/Tauri/RPC mappings on every descriptor", () => {
+		for (const Code of ErrorCodes) {
+			const Descriptor = ErrorTaxonomy[Code];
+
+			expect(ValidateContainer(Descriptor).Valid).toBe(true);
+
+			expect(Descriptor.Body.code).toBe(Code);
 
 			expect(Descriptor.Body.grpcCode).toBeGreaterThanOrEqual(1);
 
