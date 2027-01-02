@@ -1,4 +1,4 @@
-//! # Library::Domain: domain policy owners: agent, probe, profile, environment descriptor, route, route shell, wind bridge schema, lifecycle and Tauri config
+//! # Library::Domain: domain policy owners: agent, probe, profile, environment descriptor, init data defaults, route, route shell, wind bridge schema, lifecycle and Tauri config
 
 /// The agent and prompt paths VS Code probes (one table, switchable rows).
 pub mod Agent;
@@ -28,6 +28,10 @@ pub mod TauriConfig;
 /// The typed runtime availability vocabulary and pure resolvers shared by the
 /// generated FeatureCore manifest and Mountain's runtime diagnostics.
 pub mod FeatureAvailability;
+
+/// The typed extension-host InitData defaults shared by Mountain's builder and
+/// Cocoon's generated TypeScript projection.
+pub mod InitData;
 
 /// The platform code-signature verifier for update packages on each host.
 pub mod PlatformSignature;

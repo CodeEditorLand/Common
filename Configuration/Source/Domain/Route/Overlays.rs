@@ -23,14 +23,15 @@ pub struct Overlay {
 
 /// Existing `.env.Land.*` overlays: route implication (`Some` preset) or
 /// `None` when the overlay only tunes tiers/runtime and leaves the route alone,
-/// plus the flavor/tier delta each overlay applies.
+/// plus the flavor/tier delta each overlay applies (18 rows; includes the
+/// `Reactor` overlay whose `.env.Land.Reactor` file sets `ReactorBackend`).
 ///
 /// The one authored table: Mountain's route lookups import it directly, Vine's
 /// `Route::Table::Overlays` re-exports it, Maintain's
 /// `Build::Resolution::Route::Parse` and
 /// `Derive::Transport::Extract::Entry::CommonRoute` read it directly, and
 /// Wind's `Overlays.ts` projection is rendered from it.
-pub const Const: [Overlay; 17] = [
+pub const Const: [Overlay; 18] = [
 	Overlay {
 		Name: "Bundled",
 
@@ -217,6 +218,17 @@ pub const Const: [Overlay; 17] = [
 
 		Tiers: &[],
 	},
+ 	Overlay {
+		Name: "Reactor",
+
+		Preset: None,
+
+		Flavor: &["Reactor"],
+
+		ProductFlavor: "",
+
+		Tiers: &[],
+ 	},
 	Overlay {
 		Name: "RustOnly",
 

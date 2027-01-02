@@ -5,18 +5,20 @@
 //! - `Shell::Enum` (`Tauri`, `Browser`, `Node`, `Electron`), `Workbench::Enum`
 //!   (`Server`, `Static`, `Bundled`, `Sky`, `Desktop`, `None`, `Embedded`,
 //!   `RemoteWeb`), `ExtensionHost::Enum` (`ServerNode`, `CocoonNode`,
-//!   `GroveWASM`, `WebWorker`, `None`, `CocoonInProcess`) and `Transport::Enum`
+//!   `GroveWASM`, `WebWorker`, `None`, `CocoonInProcess`), `Transport::Enum`
 //!   (`ServerWS`, `TauriIPC`, `TauriChannel`, `TauriEvents`, `WebSocketDirect`,
-//!   `VinegRPC`, `VinegRPCWeb`, `ElectronIPC`, `None`) are the one closed route
-//!   dimension families, declared through `Carrier::Define_Closed_Module!` with
-//!   canonical `ALL`, `As_Str` and `From_Str`.
-//! - `Dimensions::{Shells,Workbenches,ExtensionHosts,Transports}` are the
-//!   ordered projections of these enums; Mountain's `Route::Dimension::*`
+//!   `VinegRPC`, `VinegRPCWeb`, `ElectronIPC`, `None`) and `Compile::Enum`
+//!   (`Server`, `Static`, `ExtensionHost`, `ExtensionHostWorker`, `IPC`,
+//!   `Desktop`) are the one closed route dimension families, declared through
+//!   `Carrier::Define_Closed_Module!` with canonical `ALL`, `As_Str` and
+//!   `From_Str`.
+//! - `Dimensions::{Shells,Workbenches,ExtensionHosts,Transports,Compiles}` are
+//!   the ordered projections of these enums; Mountain's `Route::Dimension::*`
 //!   re-exports the enums and delegates its spelling helpers; Water's
 //!   route-grid constants derive from `Dimensions`; Wind's TypeScript dimension
 //!   types are projected by `Route::Project`.
-//! - `Validate()` proves every authored route, preset and extra preset
-//!   dimension parses through the closed enum families.
+//! - `Validate()` proves every authored route, preset, extra preset and shell
+//!   variant dimension and `Compile` atom parses through the closed enum families.
 //!
 //! ## Limits
 //!
@@ -50,6 +52,16 @@ Carrier::Define_Closed_Module!(
 	VinegRPCWeb,
 	ElectronIPC,
 	None
+);
+
+Carrier::Define_Closed_Module!(
+	Compile,
+	Server,
+	Static,
+	ExtensionHost,
+	ExtensionHostWorker,
+	IPC,
+	Desktop
 );
 
 /// Validates that every authored route, preset and extra preset dimension is a
@@ -87,6 +99,10 @@ pub fn Validate() -> Result<(), String> {
 			Row.Transport,
 			Transport::Enum::From_Str(Row.Transport).is_some(),
 		)?;
+
+		for Atom in Row.Compile {
+			Check("Compile", Atom, Compile::Enum::From_Str(Atom).is_some())?;
+		}
 	}
 
 	for Row in super::Routes::Extra_Presets.iter() {
@@ -109,28 +125,36 @@ pub fn Validate() -> Result<(), String> {
 			Row.Transport,
 			Transport::Enum::From_Str(Row.Transport).is_some(),
 		)?;
+
+		for Atom in Row.Compile {
+			Check("Compile", Atom, Compile::Enum::From_Str(Atom).is_some())?;
+		}
 	}
 
 	for Preset in super::Presets::Const.iter() {
-		Check("Shell", Preset.1, Shell::Enum::From_Str(Preset.1).is_some())?;
+ 		Check("Shell", Preset.Shell, Shell::Enum::From_Str(Preset.Shell).is_some())?;
 
 		Check(
 			"Workbench",
-			Preset.2,
-			Workbench::Enum::From_Str(Preset.2).is_some(),
+ 			Preset.Workbench,
+ 			Workbench::Enum::From_Str(Preset.Workbench).is_some(),
 		)?;
 
 		Check(
 			"ExtensionHost",
-			Preset.3,
-			ExtensionHost::Enum::From_Str(Preset.3).is_some(),
+ 			Preset.ExtensionHost,
+ 			ExtensionHost::Enum::From_Str(Preset.ExtensionHost).is_some(),
 		)?;
 
 		Check(
 			"Transport",
-			Preset.4,
-			Transport::Enum::From_Str(Preset.4).is_some(),
+ 			Preset.Transport,
+ 			Transport::Enum::From_Str(Preset.Transport).is_some(),
 		)?;
+
+		for Atom in Preset.Compile {
+			Check("Compile", Atom, Compile::Enum::From_Str(Atom).is_some())?;
+		}
 	}
 
 	Ok(())

@@ -2,12 +2,12 @@
 //!
 //! ## Contract
 //!
-//! - `Shells` (4), `Workbenches` (8), `ExtensionHosts` (6) and `Transports` (9)
-//!   are the one canonical ordered dimension vocabulary for routes, presets,
-//!   profiles and grid projections.
+//! - `Shells` (4), `Workbenches` (8), `ExtensionHosts` (6), `Transports` (9)
+//!   and `Compiles` (6) are the one canonical ordered dimension vocabulary for
+//!   routes, presets, profiles and grid projections.
 //! - `Validate()` checks that every list is non-empty, unique and set-equal to
-//!   the values actually used by `Routes::Const`, `Routes::Extra_Presets` and
-//!   `Presets::Const`.
+//!   the values actually used by `Routes::Const`, `Routes::Extra_Presets`,
+//!   `Presets::Const` and `RouteShell::Table::Const`.
 //! - Water's combination grid uses ordered prefixes of `Workbenches` (6) and
 //!   `ExtensionHosts` (5); the remaining values (`Embedded`, `RemoteWeb`,
 //!   `CocoonInProcess`) are the documented finer values emitted under
@@ -61,6 +61,16 @@ pub const Transports: [&str; 9] = [
 	super::Dimension::Transport::Enum::None.As_Str(),
 ];
 
+/// Canonical compile dimension values in canonical order.
+pub const Compiles: [&str; 6] = [
+	super::Dimension::Compile::Enum::Server.As_Str(),
+	super::Dimension::Compile::Enum::Static.As_Str(),
+	super::Dimension::Compile::Enum::ExtensionHost.As_Str(),
+	super::Dimension::Compile::Enum::ExtensionHostWorker.As_Str(),
+	super::Dimension::Compile::Enum::IPC.As_Str(),
+	super::Dimension::Compile::Enum::Desktop.As_Str(),
+];
+
 /// Validates the canonical dimension lists against every authored route, preset
 /// and extra preset.
 pub fn Validate() -> Result<(), String> {
@@ -69,6 +79,7 @@ pub fn Validate() -> Result<(), String> {
 		("Workbench", &Workbenches[..]),
 		("ExtensionHost", &ExtensionHosts[..]),
 		("Transport", &Transports[..]),
+		("Compile", &Compiles[..]),
 	] {
 		if List.is_empty() {
 			return Err(format!("route dimension {Label} is empty"));
@@ -97,6 +108,8 @@ pub fn Validate() -> Result<(), String> {
 
 	let mut Seen_Transports: Vec<&str> = Vec::new();
 
+ 	let mut Seen_Compiles: Vec<&str> = Vec::new();
+
 	let mut Observe = |Shell: &'static str,
 
 	                   Workbench: &'static str,
@@ -118,14 +131,40 @@ pub fn Validate() -> Result<(), String> {
 
 	for Row in super::Routes::Const.iter() {
 		Observe(Row.Shell, Row.Workbench, Row.ExtensionHost, Row.Transport);
+
+		for Atom in Row.Compile {
+			if !Seen_Compiles.contains(Atom) {
+				Seen_Compiles.push(Atom);
+			}
+		}
 	}
 
 	for Row in super::Routes::Extra_Presets.iter() {
 		Observe(Row.Shell, Row.Workbench, Row.ExtensionHost, Row.Transport);
+
+		for Atom in Row.Compile {
+			if !Seen_Compiles.contains(Atom) {
+				Seen_Compiles.push(Atom);
+			}
+		}
 	}
 
 	for Preset in super::Presets::Const.iter() {
-		Observe(Preset.1, Preset.2, Preset.3, Preset.4);
+ 		Observe(Preset.Shell, Preset.Workbench, Preset.ExtensionHost, Preset.Transport);
+
+		for Atom in Preset.Compile {
+			if !Seen_Compiles.contains(Atom) {
+				Seen_Compiles.push(Atom);
+			}
+		}
+ 	}
+
+	for Row in super::super::RouteShell::Table::Const.iter() {
+		for Atom in Row.Compile {
+			if !Seen_Compiles.contains(Atom) {
+				Seen_Compiles.push(Atom);
+			}
+		}
 	}
 
 	for (Label, Observed, Canonical) in [
@@ -133,6 +172,7 @@ pub fn Validate() -> Result<(), String> {
 		("Workbench", &Seen_Workbenches, &Workbenches[..]),
 		("ExtensionHost", &Seen_ExtensionHosts, &ExtensionHosts[..]),
 		("Transport", &Seen_Transports, &Transports[..]),
+		("Compile", &Seen_Compiles, &Compiles[..]),
 	] {
 		for Value in Observed.iter() {
 			if !Canonical.contains(Value) {

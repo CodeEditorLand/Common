@@ -11,7 +11,7 @@ pub const Const: &[&str] = &[
 	"Pack",
 	"Boot",
 	"Pick",
-	"Require",
+	Node_Minimum_Override,
 	"Ship",
 	"Lodge",
 	"Extend",
@@ -35,3 +35,5 @@ pub const Const: &[&str] = &[
 	"Capture",
 	"LandIsProduction",
 ];
+
+use Hosted::Environment::Toolchain::Requirement::Node_Minimum_Override;

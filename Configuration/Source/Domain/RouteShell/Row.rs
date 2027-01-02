@@ -15,10 +15,11 @@
 //!
 //! ## Limits
 //!
-//! - Holds no derivation logic: the collector fills it from source.
+//! - Holds no derivation logic: the collector fills it from the Common
+//!   `RouteShell::Table` rows.
 //!
-//! Because: the shell table is authored in Sky, not here; this record only
-//! carries the reflected facts.
+//! Because: the shell table and its generated Sky projection originate in
+//! Common; this record only carries the reflected facts.
 
 /// One shell variant row reflected from Sky's `ShellTable`.
 #[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]

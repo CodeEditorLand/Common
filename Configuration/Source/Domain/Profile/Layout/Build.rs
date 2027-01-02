@@ -50,6 +50,12 @@ pub mod StoreFile {
 			.is_some_and(|Rest| Rest.starts_with('#'))
 	}
 
+	/// The selector label after `<StoreFile>#`, or `None` when `Path` is not a
+	/// store selector.
+	pub fn Strip_Selector(Path: &str) -> Option<&str> {
+		Path.strip_prefix(Const).and_then(|Rest| Rest.strip_prefix('#'))
+	}
+
 	/// Whether `Path` is the store file itself or one of its selectors.
 	pub fn Is_Selector(Path: &str) -> bool {
 		Path == Const || Has_Selector(Path)

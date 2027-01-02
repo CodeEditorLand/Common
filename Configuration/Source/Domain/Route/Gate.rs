@@ -82,9 +82,15 @@ pub fn Features_Of_Preset(Name: Option<&str>) -> Option<Vec<&'static str>> {
 		return Some(Route_Gates.to_vec());
 	};
 
-	let Row = super::Presets::Const.iter().find(|Each| Each.0 == Name)?;
+ 	let Row = super::Presets::Const.iter().find(|Each| Each.Name == Name)?;
 
-	let (_, Shell, Workbench, Extension_Host, Transport, _) = *Row;
+ 	let Shell = Row.Shell;
+
+ 	let Workbench = Row.Workbench;
+
+ 	let Extension_Host = Row.ExtensionHost;
+
+ 	let Transport = Row.Transport;
 
 	Some(
 		Route_Gates

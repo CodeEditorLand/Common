@@ -443,6 +443,17 @@ pub fn Validate() -> Result<(), String> {
 				));
 			}
 		}
+
+		for Atom in Row.Compile {
+			if super::super::Route::Dimension::Compile::Enum::From_Str(Atom)
+				.is_none()
+			{
+				return Err(format!(
+					"shell {} has unknown compile atom {Atom}",
+					Row.Variant
+				));
+			}
+		}
 	}
 
 	Ok(())
