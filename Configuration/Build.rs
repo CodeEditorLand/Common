@@ -14,11 +14,13 @@
 //!   Generated/ErrorTaxonomy.rs`, `TypeScript/Function/ErrorTaxonomy.ts` and
 //!   the compact `TypeScript/Function/ErrorTaxonomy/Constants.ts` re-exported
 //!   by the main projection) from the one authored table in
-//!   `Substrate/Hosted/Source/ErrorTaxonomy.rs` with `rerun-if-changed` on that
-//!   source, write-if-changed so unchanged inputs stay cached.
+//!   `Substrate/Hosted/Source/ErrorTaxonomy.rs` (the module barrel and its leaf
+//!   tree) with `rerun-if-changed` on both, write-if-changed so unchanged inputs
+//!   stay cached.
 //! - Calls the `Hosted` owner's public renderers
-//!   (`Hosted::ErrorTaxonomy::Render_Rust`, `Render_TypeScript`,
-//!   `Render_TypeScript_Constants` and
+//!   (`Hosted::ErrorTaxonomy::Render::Rust::Fn`,
+//!   `Hosted::ErrorTaxonomy::Render::TypeScript::Fn`,
+//!   `Hosted::ErrorTaxonomy::Render::TypeScriptConstants::Fn` and
 //!   `Hosted::Provenance::Line::Versioned::Fn`) through the build-dependency;
 //!   it never path-includes Hosted source.
 //! - Validates the one authored telemetry schema in
@@ -84,6 +86,9 @@
 const TaxonomySource: &str =
 	"../../../Substrate/Hosted/Source/ErrorTaxonomy.rs";
 
+const TaxonomyTree: &str =
+	"../../../Substrate/Hosted/Source/ErrorTaxonomy";
+
 const TelemetrySchemaSource: &str =
 	"Configuration/Source/Communication/Telemetry/Schema.rs";
 
@@ -114,13 +119,15 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 fn EmitErrorTaxonomy() -> Result<(), Box<dyn std::error::Error>> {
 	Watch_Existing(TaxonomySource);
 
+	Watch_Existing(TaxonomyTree);
+
 	EmitProjection(
 		{
 			let Eliminated: &str =
 				"Configuration/Source/Generated/ErrorTaxonomy.rs";
 			Eliminated
 		},
-		&Hosted::ErrorTaxonomy::Render_Rust(),
+		&Hosted::ErrorTaxonomy::Render::Rust::Fn(),
 	)?;
 
 	EmitProjection(
@@ -128,7 +135,7 @@ fn EmitErrorTaxonomy() -> Result<(), Box<dyn std::error::Error>> {
 			let Eliminated: &str = "TypeScript/Function/ErrorTaxonomy.ts";
 			Eliminated
 		},
-		&Hosted::ErrorTaxonomy::Render_TypeScript(),
+		&Hosted::ErrorTaxonomy::Render::TypeScript::Fn(),
 	)?;
 
 	EmitProjection(
@@ -137,7 +144,7 @@ fn EmitErrorTaxonomy() -> Result<(), Box<dyn std::error::Error>> {
 				"TypeScript/Function/ErrorTaxonomy/Constants.ts";
 			Eliminated
 		},
-		&Hosted::ErrorTaxonomy::Render_TypeScript_Constants(),
+		&Hosted::ErrorTaxonomy::Render::TypeScriptConstants::Fn(),
 	)?;
 
 	Ok(())
