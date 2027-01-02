@@ -941,6 +941,27 @@ pub fn Fn(Wires: &[String]) -> Result<String, String> {
 	Ok([Header, Body.as_str()].join("\n"))
 }
 
+#[cfg(test)]
+mod Test {
+	use super::Fn;
+
+	#[test]
+	fn Renders_One_Parsable_Rust_File() {
+		let Wires = vec![
+			String::from("sky://example/alpha"),
+			String::from("sky://example/beta"),
+		];
+
+		let Rendered =
+			Fn(&Wires).expect("the policy table renders one Rust file");
+
+		syn::parse_str::<syn::File>(&Rendered)
+			.expect("the rendered projection parses as one Rust file");
+
+		assert!(Rendered.contains("pub const Schema"));
+	}
+}
+
 use quote::quote;
 
 use super::{

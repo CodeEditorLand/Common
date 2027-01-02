@@ -4,8 +4,9 @@
 //!
 //! - `Fn(&[String]) -> String`: renders the main `TransportPolicy.ts` channel
 //!   projection from `Wires`, re-exporting the compact policy and constants
-//!   modules, composed through `Syntactic::TypeScript::Emit::Module` from typed
-//!   `Section` rows and printed by OXC.
+//!   modules through typed `Section::Export_All` rows, composed through
+//!   `Syntactic::TypeScript::Emit::Module` from typed `Section` rows and printed
+//!   by OXC; only the authored header stays `Section::Text`.
 //!
 //! ## Limits
 //!
@@ -56,7 +57,7 @@ pub fn Fn(Wires: &[String]) -> String {
 			"./TransportPolicy/Policy.js",
 			false,
 		),
-		Section::Text("export * from \"./TransportPolicy/Policy.js\";\n\n"),
+		Section::Export_All("./TransportPolicy/Policy.js"),
 		TypeScript_Interface::Fn(
 			"ChannelPolicy",
 			&[
@@ -111,7 +112,7 @@ pub fn Fn(Wires: &[String]) -> String {
 }"#.to_string(),
 			),
 		),
-		Section::Text("export * from \"./TransportPolicy/Constants.js\";\n"),
+		Section::Export_All("./TransportPolicy/Constants.js"),
 	];
 
 	Module::Fn(Sections).expect("Transport::Policy TypeScript channel module renders")
