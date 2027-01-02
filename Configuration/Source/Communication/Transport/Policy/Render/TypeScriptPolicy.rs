@@ -5,7 +5,10 @@
 //! - `Fn() -> String`: renders `TransportPolicy/Policy.ts` with the enums,
 //!   carrier rows, envelope fields, coalescing rows and binary-search
 //!   resolvers, composed through `Syntactic::TypeScript::Emit::{Module, Section}`
-//!   from typed OXC values and printed by OXC.
+//!   from typed OXC values and printed by OXC; the column mappers are typed
+//!   `Section::Const_Expression` OXC expressions and the resolvers are typed
+//!   `Section::Arrow` OXC block bodies built through `Syntactic::TypeScript::Emit::Body::Ctx`,
+//!   with no `Model::Value::Raw` text.
 //! - Each enum value section and its paired `(typeof X)[keyof typeof X]`
 //!   type-alias section render in their own module pass because the model
 //!   refuses duplicate declaration names while TypeScript declares one value
@@ -256,6 +259,283 @@ pub fn Fn() -> String {
 		Order.iter().map(|Index| Value::Number(*Index as f64)).collect()
 	};
 
+	let Allocator = Allocator::default();
+
+	let Oxc = Body::Ctx::New(&Allocator);
+
+	let Transport_Carrier_Policies = Oxc.Map_Destructured(
+		"TransportCarrierPolicyColumns",
+		&[
+			"TransportCarrierValue",
+			"FramingValue",
+			"EnvelopeValue",
+			"CorrelationValue",
+			"CancellationValue",
+			"ErrorShapeValue",
+			"BackpressureValue",
+			"Capacity",
+			"CoalescingValue",
+		],
+		vec![
+			("TransportCarrier", Oxc.Identifier("TransportCarrierValue")),
+			("Framing", Oxc.Identifier("FramingValue")),
+			("Envelope", Oxc.Identifier("EnvelopeValue")),
+			("Correlation", Oxc.Identifier("CorrelationValue")),
+			("Cancellation", Oxc.Identifier("CancellationValue")),
+			("ErrorShape", Oxc.Identifier("ErrorShapeValue")),
+			("Backpressure", Oxc.Identifier("BackpressureValue")),
+			("Capacity", Oxc.Identifier("Capacity")),
+			("Coalescing", Oxc.Identifier("CoalescingValue")),
+		],
+	);
+
+	let Resolve_Transport_Carrier = Oxc.Block_Arrow(vec![
+		Oxc.For_Of(
+			"Row",
+			Oxc.Identifier("TRANSPORT_CARRIER_POLICIES"),
+			Oxc.Block(vec![Oxc.If(
+				Oxc.Binary(
+					Oxc.Member(Oxc.Identifier("Row"), "TransportCarrier"),
+					BinaryOperator::StrictEquality,
+					Oxc.Identifier("Value"),
+				),
+				Oxc.Return(Oxc.Identifier("Row")),
+				None,
+			)]),
+		),
+		Oxc.Return(Oxc.Non_Null(Oxc.Computed(
+			Oxc.Identifier("TRANSPORT_CARRIER_POLICIES"),
+			Oxc.Number(0.0),
+		))),
+	]);
+
+	let Envelope_Fields = Oxc.Map_Destructured(
+		"EnvelopeFieldColumns",
+		&[
+			"TransportCarrierValue",
+			"RoleValue",
+			"FieldValue",
+			"TypeValue",
+			"OptionalValue",
+		],
+		vec![
+			("TransportCarrier", Oxc.Identifier("TransportCarrierValue")),
+			("Role", Oxc.Identifier("RoleValue")),
+			("Field", Oxc.Identifier("FieldValue")),
+			("Type", Oxc.Identifier("TypeValue")),
+			(
+				"Optional",
+				Oxc.Binary(
+					Oxc.Identifier("OptionalValue"),
+					BinaryOperator::StrictEquality,
+					Oxc.Number(1.0),
+				),
+			),
+		],
+	);
+
+	let Resolve_Field = Oxc.Block_Arrow(vec![
+		Oxc.Declare(VariableDeclarationKind::Let, "Low", Oxc.Number(0.0)),
+		Oxc.Declare(
+			VariableDeclarationKind::Let,
+			"High",
+			Oxc.Binary(
+				Oxc.Member(Oxc.Identifier("EnvelopeOrder"), "length"),
+				BinaryOperator::Subtraction,
+				Oxc.Number(1.0),
+			),
+		),
+		Oxc.While(
+			Oxc.Binary(
+				Oxc.Identifier("Low"),
+				BinaryOperator::LessEqualThan,
+				Oxc.Identifier("High"),
+			),
+			Oxc.Block(vec![
+				Oxc.Declare(
+					VariableDeclarationKind::Const,
+					"Middle",
+					Oxc.Binary(
+						Oxc.Binary(
+							Oxc.Identifier("Low"),
+							BinaryOperator::Addition,
+							Oxc.Identifier("High"),
+						),
+						BinaryOperator::ShiftRightZeroFill,
+						Oxc.Number(1.0),
+					),
+				),
+				Oxc.Declare(
+					VariableDeclarationKind::Const,
+					"Row",
+					Oxc.Non_Null(Oxc.Computed(
+						Oxc.Identifier("ENVELOPE_FIELDS"),
+						Oxc.Non_Null(Oxc.Computed(
+							Oxc.Identifier("EnvelopeOrder"),
+							Oxc.Identifier("Middle"),
+						)),
+					)),
+				),
+				Oxc.If(
+					Oxc.Logical(
+						Oxc.Binary(
+							Oxc.Member(Oxc.Identifier("Row"), "TransportCarrier"),
+							BinaryOperator::StrictEquality,
+							Oxc.Identifier("TransportCarrierValue"),
+						),
+						LogicalOperator::And,
+						Oxc.Binary(
+							Oxc.Member(Oxc.Identifier("Row"), "Role"),
+							BinaryOperator::StrictEquality,
+							Oxc.Identifier("RoleValue"),
+						),
+					),
+					Oxc.Return(Oxc.Identifier("Row")),
+					None,
+				),
+				Oxc.If(
+					Oxc.Logical(
+						Oxc.Binary(
+							Oxc.Member(Oxc.Identifier("Row"), "TransportCarrier"),
+							BinaryOperator::LessThan,
+							Oxc.Identifier("TransportCarrierValue"),
+						),
+						LogicalOperator::Or,
+						Oxc.Logical(
+							Oxc.Binary(
+								Oxc.Member(Oxc.Identifier("Row"), "TransportCarrier"),
+								BinaryOperator::StrictEquality,
+								Oxc.Identifier("TransportCarrierValue"),
+							),
+							LogicalOperator::And,
+							Oxc.Binary(
+								Oxc.Member(Oxc.Identifier("Row"), "Role"),
+								BinaryOperator::LessThan,
+								Oxc.Identifier("RoleValue"),
+							),
+						),
+					),
+					Oxc.Assign(
+						"Low",
+						Oxc.Binary(
+							Oxc.Identifier("Middle"),
+							BinaryOperator::Addition,
+							Oxc.Number(1.0),
+						),
+					),
+					Some(Oxc.Assign(
+						"High",
+						Oxc.Binary(
+							Oxc.Identifier("Middle"),
+							BinaryOperator::Subtraction,
+							Oxc.Number(1.0),
+						),
+					)),
+				),
+			]),
+		),
+		Oxc.Return(Oxc.Identifier("undefined")),
+	]);
+
+	let Coalescing_Policies = Oxc.Map_Destructured(
+		"CoalescingPolicyColumns",
+		&[
+			"Channel",
+			"ModeValue",
+			"Capacity",
+			"WindowMilliseconds",
+			"MaxItems",
+			"MaxBytes",
+		],
+		vec![
+			("Channel", Oxc.Identifier("Channel")),
+			("Mode", Oxc.Identifier("ModeValue")),
+			("Capacity", Oxc.Identifier("Capacity")),
+			("WindowMilliseconds", Oxc.Identifier("WindowMilliseconds")),
+			("MaxItems", Oxc.Identifier("MaxItems")),
+			("MaxBytes", Oxc.Identifier("MaxBytes")),
+		],
+	);
+
+	let Resolve_Coalescing = Oxc.Block_Arrow(vec![
+		Oxc.Declare(VariableDeclarationKind::Let, "Low", Oxc.Number(0.0)),
+		Oxc.Declare(
+			VariableDeclarationKind::Let,
+			"High",
+			Oxc.Binary(
+				Oxc.Member(Oxc.Identifier("CoalescingOrder"), "length"),
+				BinaryOperator::Subtraction,
+				Oxc.Number(1.0),
+			),
+		),
+		Oxc.While(
+			Oxc.Binary(
+				Oxc.Identifier("Low"),
+				BinaryOperator::LessEqualThan,
+				Oxc.Identifier("High"),
+			),
+			Oxc.Block(vec![
+				Oxc.Declare(
+					VariableDeclarationKind::Const,
+					"Middle",
+					Oxc.Binary(
+						Oxc.Binary(
+							Oxc.Identifier("Low"),
+							BinaryOperator::Addition,
+							Oxc.Identifier("High"),
+						),
+						BinaryOperator::ShiftRightZeroFill,
+						Oxc.Number(1.0),
+					),
+				),
+				Oxc.Declare(
+					VariableDeclarationKind::Const,
+					"Row",
+					Oxc.Non_Null(Oxc.Computed(
+						Oxc.Identifier("COALESCING_POLICIES"),
+						Oxc.Non_Null(Oxc.Computed(
+							Oxc.Identifier("CoalescingOrder"),
+							Oxc.Identifier("Middle"),
+						)),
+					)),
+				),
+				Oxc.If(
+					Oxc.Binary(
+						Oxc.Member(Oxc.Identifier("Row"), "Channel"),
+						BinaryOperator::StrictEquality,
+						Oxc.Identifier("Channel"),
+					),
+					Oxc.Return(Oxc.Identifier("Row")),
+					None,
+				),
+				Oxc.If(
+					Oxc.Binary(
+						Oxc.Member(Oxc.Identifier("Row"), "Channel"),
+						BinaryOperator::LessThan,
+						Oxc.Identifier("Channel"),
+					),
+					Oxc.Assign(
+						"Low",
+						Oxc.Binary(
+							Oxc.Identifier("Middle"),
+							BinaryOperator::Addition,
+							Oxc.Number(1.0),
+						),
+					),
+					Some(Oxc.Assign(
+						"High",
+						Oxc.Binary(
+							Oxc.Identifier("Middle"),
+							BinaryOperator::Subtraction,
+							Oxc.Number(1.0),
+						),
+					)),
+				),
+			]),
+		),
+		Oxc.Return(Oxc.Identifier("undefined")),
+	]);
+
 	let Sections = vec![
 		TypeScript_Interface::Fn(
 			"TransportCarrierPolicy",
@@ -278,28 +558,22 @@ pub fn Fn() -> String {
 			Some("readonly (readonly [TransportCarrier, Framing, EnvelopeKind, Correlation, Cancellation, ErrorShape, Backpressure, number, Coalescing])[]"),
 			Value::Array(Carrier_Row_Values),
 		),
-		Section::Const(
+		Section::Const_Expression(
 			"TRANSPORT_CARRIER_POLICIES",
 			true,
 			None,
 			Some("readonly TransportCarrierPolicy[]"),
-			Value::Raw(
-				"TransportCarrierPolicyColumns.map(([TransportCarrierValue, FramingValue, EnvelopeValue, CorrelationValue, CancellationValue, ErrorShapeValue, BackpressureValue, Capacity, CoalescingValue]) => ({ TransportCarrier: TransportCarrierValue, Framing: FramingValue, Envelope: EnvelopeValue, Correlation: CorrelationValue, Cancellation: CancellationValue, ErrorShape: ErrorShapeValue, Backpressure: BackpressureValue, Capacity, Coalescing: CoalescingValue }))".to_string(),
-			),
+			Transport_Carrier_Policies,
+			&Allocator,
 		),
-		Section::Const(
+		Section::Arrow(
 			"ResolveTransportCarrier",
 			true,
 			None,
-			None,
-			Value::Raw(
-				r#"(Value: TransportCarrier): TransportCarrierPolicy => {
-	for (const Row of TRANSPORT_CARRIER_POLICIES) {
-		if (Row.TransportCarrier === Value) return Row;
-	}
-	return TRANSPORT_CARRIER_POLICIES[0]!;
-}"#.to_string(),
-			),
+			&[Function_Param::New("Value", "TransportCarrier")],
+			Some("TransportCarrierPolicy"),
+			Resolve_Transport_Carrier,
+			&Allocator,
 		),
 		TypeScript_Interface::Fn(
 			"EnvelopeField",
@@ -318,14 +592,13 @@ pub fn Fn() -> String {
 			Some("readonly (readonly [TransportCarrier, FieldRole, string, string, number])[]"),
 			Value::Array(Envelope_Row_Values),
 		),
-		Section::Const(
+		Section::Const_Expression(
 			"ENVELOPE_FIELDS",
 			true,
 			None,
 			Some("readonly EnvelopeField[]"),
-			Value::Raw(
-				"EnvelopeFieldColumns.map(([TransportCarrierValue, RoleValue, FieldValue, TypeValue, OptionalValue]) => ({ TransportCarrier: TransportCarrierValue, Role: RoleValue, Field: FieldValue, Type: TypeValue, Optional: OptionalValue === 1 }))".to_string(),
-			),
+			Envelope_Fields,
+			&Allocator,
 		),
 		Section::Const(
 			"EnvelopeOrder",
@@ -334,25 +607,17 @@ pub fn Fn() -> String {
 			Some("readonly number[]"),
 			Value::Array(Envelope_Order_Values),
 		),
-		Section::Const(
+		Section::Arrow(
 			"ResolveField",
 			true,
 			None,
-			None,
-			Value::Raw(
-				r#"(TransportCarrierValue: TransportCarrier, RoleValue: FieldRole): EnvelopeField | undefined => {
-	let Low = 0;
-	let High = EnvelopeOrder.length - 1;
-	while (Low <= High) {
-		const Middle = (Low + High) >>> 1;
-		const Row = ENVELOPE_FIELDS[EnvelopeOrder[Middle]!]!;
-		if (Row.TransportCarrier === TransportCarrierValue && Row.Role === RoleValue) return Row;
-		if (Row.TransportCarrier < TransportCarrierValue || (Row.TransportCarrier === TransportCarrierValue && Row.Role < RoleValue)) Low = Middle + 1;
-		else High = Middle - 1;
-	}
-	return undefined;
-}"#.to_string(),
-			),
+			&[
+				Function_Param::New("TransportCarrierValue", "TransportCarrier"),
+				Function_Param::New("RoleValue", "FieldRole"),
+			],
+			Some("EnvelopeField | undefined"),
+			Resolve_Field,
+			&Allocator,
 		),
 		TypeScript_Interface::Fn(
 			"CoalescingPolicy",
@@ -372,14 +637,13 @@ pub fn Fn() -> String {
 			Some("readonly (readonly [string, Coalescing, number, number, number, number])[]"),
 			Value::Array(Coalescing_Row_Values),
 		),
-		Section::Const(
+		Section::Const_Expression(
 			"COALESCING_POLICIES",
 			true,
 			None,
 			Some("readonly CoalescingPolicy[]"),
-			Value::Raw(
-				"CoalescingPolicyColumns.map(([Channel, ModeValue, Capacity, WindowMilliseconds, MaxItems, MaxBytes]) => ({ Channel, Mode: ModeValue, Capacity, WindowMilliseconds, MaxItems, MaxBytes }))".to_string(),
-			),
+			Coalescing_Policies,
+			&Allocator,
 		),
 		Section::Const(
 			"CoalescingOrder",
@@ -388,25 +652,14 @@ pub fn Fn() -> String {
 			Some("readonly number[]"),
 			Value::Array(Coalescing_Order_Values),
 		),
-		Section::Const(
+		Section::Arrow(
 			"ResolveCoalescing",
 			true,
 			None,
-			None,
-			Value::Raw(
-				r#"(Channel: string): CoalescingPolicy | undefined => {
-	let Low = 0;
-	let High = CoalescingOrder.length - 1;
-	while (Low <= High) {
-		const Middle = (Low + High) >>> 1;
-		const Row = COALESCING_POLICIES[CoalescingOrder[Middle]!]!;
-		if (Row.Channel === Channel) return Row;
-		if (Row.Channel < Channel) Low = Middle + 1;
-		else High = Middle - 1;
-	}
-	return undefined;
-}"#.to_string(),
-			),
+			&[Function_Param::New("Channel", "string")],
+			Some("CoalescingPolicy | undefined"),
+			Resolve_Coalescing,
+			&Allocator,
 		),
 	];
 
@@ -417,9 +670,97 @@ pub fn Fn() -> String {
 	Parts.join("")
 }
 
+#[cfg(test)]
+mod Tests {
+	use super::Fn;
+
+	#[test]
+	fn Renders_Typed_Carrier_Envelope_And_Coalescing_Policy_That_Parses() {
+		let Text = Fn();
+
+		assert!(
+			Text.contains("export const TRANSPORT_CARRIER_POLICIES: readonly TransportCarrierPolicy[] = TransportCarrierPolicyColumns.map(([TransportCarrierValue, FramingValue, EnvelopeValue, CorrelationValue, CancellationValue, ErrorShapeValue, BackpressureValue, Capacity, CoalescingValue]) => ({"),
+			"{Text}"
+		);
+
+		assert!(Text.contains("\tCapacity,\n"), "{Text}");
+
+		assert!(
+			Text.contains("export const ResolveTransportCarrier = (Value: TransportCarrier): TransportCarrierPolicy => {"),
+			"{Text}"
+		);
+
+		assert!(Text.contains("for (const Row of TRANSPORT_CARRIER_POLICIES) {"), "{Text}");
+
+		assert!(
+			Text.contains("if (Row.TransportCarrier === Value) return Row;"),
+			"{Text}"
+		);
+
+		assert!(Text.contains("return TRANSPORT_CARRIER_POLICIES[0]!;"), "{Text}");
+
+		assert!(Text.contains("EnvelopeFieldColumns.map(([TransportCarrierValue, RoleValue, FieldValue, TypeValue, OptionalValue]) => ({"), "{Text}");
+
+		assert!(Text.contains("Optional: OptionalValue === 1"), "{Text}");
+
+		assert!(
+			Text.contains("export const ResolveField = (TransportCarrierValue: TransportCarrier, RoleValue: FieldRole): EnvelopeField | undefined => {"),
+			"{Text}"
+		);
+
+		assert!(
+			Text.contains("const Row = ENVELOPE_FIELDS[EnvelopeOrder[Middle]!]!;"),
+			"{Text}"
+		);
+
+		assert!(
+			Text.contains("if (Row.TransportCarrier === TransportCarrierValue && Row.Role === RoleValue) return Row;"),
+			"{Text}"
+		);
+
+		assert!(
+			Text.contains("if (Row.TransportCarrier < TransportCarrierValue || Row.TransportCarrier === TransportCarrierValue && Row.Role < RoleValue) Low = Middle + 1;"),
+			"{Text}"
+		);
+
+		assert!(Text.contains("CoalescingPolicyColumns.map(([Channel, ModeValue, Capacity, WindowMilliseconds, MaxItems, MaxBytes]) => ({"), "{Text}");
+
+		assert!(Text.contains("\tChannel,\n"), "{Text}");
+
+		assert!(
+			Text.contains("export const ResolveCoalescing = (Channel: string): CoalescingPolicy | undefined => {"),
+			"{Text}"
+		);
+
+		assert!(
+			Text.contains("const Row = COALESCING_POLICIES[CoalescingOrder[Middle]!]!;"),
+			"{Text}"
+		);
+
+		assert!(Text.contains("if (Row.Channel === Channel) return Row;"), "{Text}");
+
+		let Allocator = Syntactic::TypeScript::Oxc::Allocator::default();
+
+		let Parsed = Syntactic::TypeScript::Parse::Fn::Fn(
+			&Allocator,
+			&Text,
+			Syntactic::TypeScript::Oxc::SourceType::ts(),
+		);
+
+		assert!(
+			Parsed.diagnostics.is_empty(),
+			"rendered TransportPolicy/Policy.ts parses"
+		);
+	}
+}
+
 use Syntactic::TypeScript::{
-	Emit::{Module, Section},
+	Emit::{Body, Declaration::Param::Function_Param, Module, Section},
 	Model::Value::ModelValueEnum as Value,
+	Oxc::{
+		Allocator, Ast::ast::VariableDeclarationKind,
+		Syntax::operator::{BinaryOperator, LogicalOperator},
+	},
 };
 
 use super::{
