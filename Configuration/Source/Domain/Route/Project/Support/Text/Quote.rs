@@ -1,24 +1,16 @@
-//! # Project::Support::Text::Quote: Escapes one TypeScript double-quoted string literal body.
+//! # Project::Support::Text::Quote: Escapes one TypeScript double-quoted string literal body through the shared OXC string emitter
 
 /// Escapes one TypeScript double-quoted string literal body.
+///
+/// Delegates escaping to the canonical `Syntactic::TypeScript::Emit::String::Fn`
+/// (OXC `print_string`) and returns the body between its double quotes; callers
+/// keep embedding the body inside their authored `"..."` template text.
 pub(in crate::Domain::Route::Project) fn Fn(Text: &str) -> String {
-	let mut Out = String::new();
+	let Quoted = Syntactic::TypeScript::Emit::String::Fn(Text);
 
-	for Character in Text.chars() {
-		match Character {
-			'\\' => Out.push_str("\\\\"),
-
-			'"' => Out.push_str("\\\""),
-
-			'\n' => Out.push_str("\\n"),
-
-			'\r' => Out.push_str("\\r"),
-
-			'\t' => Out.push_str("\\t"),
-
-			Each => Out.push(Each),
-		}
-	}
-
-	Out
+	Quoted
+		.strip_prefix('"')
+		.and_then(|Each| Each.strip_suffix('"'))
+		.unwrap_or(&Quoted)
+		.to_string()
 }
