@@ -217,6 +217,8 @@ impl TelemetryConsentRow {
 
 #[cfg(test)]
 mod Test {
+	use super::*;
+
 	#[test]
 	fn Levels_Allow_Their_Own_Kinds_Only() {
 		let Off = TelemetryConsentRow::From_Projection(0, true);

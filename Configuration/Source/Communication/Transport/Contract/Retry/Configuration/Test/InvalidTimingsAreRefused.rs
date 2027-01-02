@@ -7,7 +7,10 @@ fn Fn() {
 	assert!(RetryConfigurationRow::default().Validate().is_ok());
 
 	assert!(
-		RetryConfigurationRow { MaximumAttempts: 0, ..Struct::default() }
+		RetryConfigurationRow {
+			MaximumAttempts: 0,
+			..RetryConfigurationRow::default()
+		}
 			.Validate()
 			.is_err()
 	);
@@ -15,7 +18,7 @@ fn Fn() {
 	assert!(
 		RetryConfigurationRow {
 			BaseDelay: Duration::ZERO,
-			..Struct::default()
+			..RetryConfigurationRow::default()
 		}
 		.Validate()
 		.is_err()
@@ -24,7 +27,7 @@ fn Fn() {
 	assert!(
 		RetryConfigurationRow {
 			MaximumDelay: Duration::ZERO,
-			..Struct::default()
+			..RetryConfigurationRow::default()
 		}
 		.Validate()
 		.is_err()
@@ -35,7 +38,7 @@ fn Fn() {
 			BaseDelay: Duration::from_secs(5),
 
 			MaximumDelay: Duration::from_secs(1),
-			..Struct::default()
+			..RetryConfigurationRow::default()
 		}
 		.Validate()
 		.is_err()

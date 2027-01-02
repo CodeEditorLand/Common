@@ -171,7 +171,7 @@ mod Test {
 			assert!(!Normalized.is_empty(), "{Raw:?} normalizes to a language");
 
 			assert_eq!(
-				NormalizeLanguage(Normalized),
+				NormalizeLanguage(&Normalized),
 				Normalized,
 				"{Raw:?} normalization is idempotent"
 			);
