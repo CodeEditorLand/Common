@@ -6,9 +6,13 @@
 //!   Rust `Common::Generated::TransportPolicy` projection; a parse failure is
 //!   returned as `Err`.
 //! - `TypeScript::Fn(&[String]) -> String`: renders the main
-//!   `TransportPolicy.ts` channel projection.
+//!   `TransportPolicy.ts` channel projection; the `CHANNEL_POLICIES` row mapper
+//!   is a typed `Section::Const_Expression` OXC expression and `ResolveChannel`
+//!   is a typed `Section::Arrow` OXC block body.
 //! - `TypeScriptPolicy::Fn() -> String`: renders the compact
-//!   `TransportPolicy/Policy.ts` carrier, envelope-field and coalescing module.
+//!   `TransportPolicy/Policy.ts` carrier, envelope-field and coalescing module
+//!   with the same typed `Section::Const_Expression` mappers and
+//!   `Section::Arrow` resolver bodies.
 //! - `TypeScriptConstants::Fn() -> String`: renders the compact
 //!   `TransportPolicy/Constants.ts` scalar-constant module.
 //! - `Writer`: the shared column, enum, pool and ordering helpers.
