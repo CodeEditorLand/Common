@@ -16,7 +16,7 @@
 //!   (mechanism: `DefineChannels!` macro).
 //! - `MUST` keep every wire unique (mechanism: `UniqueWireStrings` test).
 //! - `MUST` own the wire string for every channel shared with
-//!   `Store::Foundation::Vocabulary::IPC`: those constants mirror this table
+//!   `Store::Foundation::Contracts::Vocabulary::IPC`: those constants mirror this table
 //!   and MUST hold the same value (mechanism: `Common::Test::IPCVocabulary`,
 //!   `Test/IPCVocabulary.rs`).
 //! - Refuses an unknown wire string: `FromStr` returns `Err(String)` naming the
@@ -33,7 +33,7 @@
 //!   `Channel.Constants.ts` and `Channel.Table.ts` are generated from this
 //!   table by Maintain Codegen Sync and freshness-checked by the build; there
 //!   is no hand-maintained mirror or source-text parity test.
-//! - Cannot reference `Store::Foundation::Vocabulary::IPC` from the
+//! - Cannot reference `Store::Foundation::Contracts::Vocabulary::IPC` from the
 //!   `DefineChannels!` table: `Store` sits below `Common`, and
 //!   `Derive::Channel::Extract` and
 //!   `Mountain::Lower::Protocol::Channel::Declared` read the `Variant =>
