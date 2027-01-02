@@ -63,40 +63,28 @@
 //!   `vs/platform/terminal/common/terminalPlatformConfiguration.ts:135-228,
 //!   390-406,454-477`.
 
-#[path = "Terminal/DefaultStep.rs"]
 pub mod DefaultStep;
 
-#[path = "Terminal/Environment.rs"]
 pub mod Environment;
 
-#[path = "Terminal/OSC.rs"]
 pub mod OSC;
 
-#[path = "Terminal/Persistence.rs"]
 pub mod Persistence;
 
-#[path = "Terminal/Platform.rs"]
 pub mod Platform;
 
-#[path = "Terminal/Profile.rs"]
 pub mod Profile;
 
-#[path = "Terminal/PTY.rs"]
 pub mod PTY;
 
-#[path = "Terminal/Resolve.rs"]
 pub mod Resolve;
 
-#[path = "Terminal/Shell.rs"]
 pub mod Shell;
 
-#[path = "Terminal/Table.rs"]
 pub mod Table;
 
 /// Terminal registry validation and resolution/env-merge tests.
 #[cfg(test)]
-#[path = "Terminal/Test.rs"]
 pub mod Test;
 
-#[path = "Terminal/Validate.rs"]
 pub mod Validate;
