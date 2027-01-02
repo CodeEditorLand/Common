@@ -2,20 +2,21 @@
 //!
 //! ## Contract
 //!
-//! - `Rust::Fn() -> String`: renders the generated Rust
-//!   `Common::Generated::TelemetrySchema` projection.
+//! - `Rust::Fn() -> Result<String, String>`: renders the generated Rust
+//!   `Common::Generated::TelemetrySchema` projection through `quote!` tokens
+//!   formatted by strict `Hosted::Code::Try_Pretty::Fn`; a token parse
+//!   failure is returned as `Err` so Common's build script fails the build.
 //! - `TypeScript::Fn() -> String`: renders the generated TypeScript
 //!   telemetry-schema projection.
 //! - `TypeScriptConstants::Fn() -> String`: renders the compact generated
 //!   TypeScript event and property constants projection.
-//! - `Pack`, `Packed`, `Intern` and `MarkRow`: private row packing helpers;
-//!   `Writer`: private Rust and TypeScript projection text writers.
+//! - `Pack`, `Packed`, `Intern` and `MarkRow`: private row packing helpers.
 //!
 //! ## Limits
 //!
-//! - Pure rendering only: no I/O, no clock, no serialization crate; string
-//!   literals escape through `Hosted::Escape::Rust::Fn`, and the build script
-//!   owns writing the projections.
+//! - Pure rendering only: no I/O, no clock, no serialization crate; the Rust
+//!   projection composes `quote!` tokens with `Hosted::Code::Literal` values
+//!   and the build script owns writing the projections.
 
 /// render the generated Rust telemetry-schema projection
 #[path = "Render/Rust.rs"]
@@ -45,7 +46,3 @@ mod Pack;
 /// private packed column shape shared by the renderers
 #[path = "Render/Packed.rs"]
 mod Packed;
-
-/// private Rust and TypeScript projection text writers
-#[path = "Render/Writer.rs"]
-mod Writer;
