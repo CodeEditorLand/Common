@@ -35,8 +35,6 @@ export * from "./Ontology/Registry.js";
 
 export * from "./Ontology/Relations.js";
 
-export * from "./Ontology/SelfSolution.js";
-
 export * from "./Ontology/UniversalType.js";
 
 export * from "./Ontology/Validation.js";
