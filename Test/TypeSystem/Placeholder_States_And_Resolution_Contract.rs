@@ -12,15 +12,6 @@
 //!   identity; `Resolve` sets Resolved plus identity; `Mark_Missing` sets
 //!   Missing.
 
-use std::collections::BTreeSet;
-
-use Common::Notice::{
-	ContainerCount,
-	Placeholder,
-	PlaceholderFields,
-	PlaceholderState,
-};
-
 fn Hole(State: PlaceholderState::Enum, Resolution: &str) -> Placeholder {
 	Placeholder::From_Body(
 		String::from("Placeholder:Member"),
@@ -154,3 +145,12 @@ fn Fn() {
 
 	assert!(Empty_Slot.Validate().is_err());
 }
+
+use std::collections::BTreeSet;
+
+use Common::Notice::{
+	ContainerCount,
+	Placeholder,
+	PlaceholderFields,
+	PlaceholderState,
+};

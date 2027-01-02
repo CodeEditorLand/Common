@@ -10,15 +10,6 @@
 //! - `ChannelKind` is closed: labels round-trip, unknown labels refuse, and the
 //!   default kind is Channel.
 
-use std::collections::BTreeSet;
-
-use Common::Notice::{
-	Channel,
-	ChannelKind,
-	NoticeChannelDelivery,
-	NoticeChannelRoute,
-};
-
 #[test]
 fn Fn() {
 	let mut Value = Channel::default();
@@ -127,3 +118,12 @@ fn Fn() {
 
 	assert_eq!(ChannelKind::Enum::From_Str("Unknown"), None);
 }
+
+use std::collections::BTreeSet;
+
+use Common::Notice::{
+	Channel,
+	ChannelKind,
+	NoticeChannelDelivery,
+	NoticeChannelRoute,
+};

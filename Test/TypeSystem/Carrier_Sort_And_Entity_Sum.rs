@@ -14,35 +14,6 @@
 //! - `ContainerRef` validates resolved/pending identities and exposes absence
 //!   explicitly (`EntityID` is `None` for inline/pending; L7).
 
-use std::collections::BTreeSet;
-
-use Common::Notice::{
-	Atom,
-	Carrier,
-	Channel,
-	ChannelNotice,
-	ContainerFields,
-	ContainerRef,
-	Contains,
-	Entity,
-	EntityKind,
-	EntitySort,
-	Facet,
-	FacetRow,
-	Link,
-	Nest,
-	NoticeFacet,
-	Placeholder,
-	PlaceholderFields,
-	PlaceholderState,
-	RelationKind,
-	RelationRow,
-	SchemaFields,
-	SchemaSort,
-	SortKind,
-	ValueSort,
-};
-
 #[test]
 fn Fn() {
 	let mut Labels = BTreeSet::new();
@@ -241,3 +212,32 @@ fn Fn() {
 		Label: String::new(),
 	};
 }
+
+use std::collections::BTreeSet;
+
+use Common::Notice::{
+	Atom,
+	Carrier,
+	Channel,
+	ChannelNotice,
+	ContainerFields,
+	ContainerRef,
+	Contains,
+	Entity,
+	EntityKind,
+	EntitySort,
+	Facet,
+	FacetRow,
+	Link,
+	Nest,
+	NoticeFacet,
+	Placeholder,
+	PlaceholderFields,
+	PlaceholderState,
+	RelationKind,
+	RelationRow,
+	SchemaFields,
+	SchemaSort,
+	SortKind,
+	ValueSort,
+};

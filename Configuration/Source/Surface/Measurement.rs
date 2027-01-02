@@ -16,8 +16,6 @@
 //!   weighted support score; `Disabled` weight is excluded and reported
 //!   separately from `Missing`/`Stub`.
 
-pub use crate::Notice::ContainerMeasure;
-
 /// Aggregated counts and weighted support score over descriptor rows.
 ///
 /// Compatibility view over the canonical `Notice::ContainerMeasure` measure
@@ -229,6 +227,7 @@ impl Struct {
 
 use std::collections::BTreeMap;
 
+pub use crate::Notice::ContainerMeasure;
 use crate::Notice::{
 	ContainerCount,
 	ContainerRatio,

@@ -11,14 +11,6 @@
 //!   NoticeID; `Excludes_Self` is its predicate and `Sort_Count` counts carrier
 //!   sorts (L3, L14 root exclusion).
 
-use Common::Notice::{
-	ContainerGraph,
-	ContainerRef,
-	SortKind,
-	Universe,
-	UniverseFields,
-};
-
 fn Resolved(ID: &str) -> ContainerRef {
 	ContainerRef::Resolved(ID.to_string(), String::from("Kind"))
 }
@@ -92,3 +84,11 @@ fn Fn() {
 
 	assert_eq!(Empty.Sort_Count(), 0);
 }
+
+use Common::Notice::{
+	ContainerGraph,
+	ContainerRef,
+	SortKind,
+	Universe,
+	UniverseFields,
+};

@@ -20,8 +20,6 @@
 //!   Hosted primitives; this module owns the generic contract and its in-memory
 //!   gate/ledger defaults.
 
-use std::{marker::PhantomData, sync::Mutex};
-
 /// A typed boundary codec.
 pub trait Codec {
 	/// Input value type.
@@ -407,5 +405,7 @@ impl<P: CommunicationPattern> Bridge<P> {
 	/// Closes the bridge scope.
 	pub fn Close(&self) { self.Inner.Close(); }
 }
+
+use std::{marker::PhantomData, sync::Mutex};
 
 use super::Pattern::{CommunicationPattern, SurfacePattern};

@@ -9,10 +9,6 @@
 //!   FallbackOnly are explicit non-verified states below Verified.
 //! - The default status is Declared.
 
-use std::collections::BTreeSet;
-
-use Common::Notice::NoticeStatus;
-
 #[test]
 fn Fn() {
 	let mut Labels = BTreeSet::new();
@@ -62,3 +58,7 @@ fn Fn() {
 
 	assert_eq!(NoticeStatus::Enum::Verified.Score(), Highest);
 }
+
+use std::collections::BTreeSet;
+
+use Common::Notice::NoticeStatus;

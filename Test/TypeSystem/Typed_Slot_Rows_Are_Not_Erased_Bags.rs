@@ -12,27 +12,6 @@
 //! - Default slot rows are empty, so `From_Body` starts from a valid zero
 //!   state.
 
-use Common::Notice::{
-	AbilityFields,
-	ContainerCount,
-	ContainerMeasure,
-	ContainerRatio,
-	ContainerScore,
-	ContainerUnit,
-	ContainerWeight,
-	ContextFields,
-	LayoutFields,
-	LinkFields,
-	OriginFields,
-	RuleFields,
-	ShapeFields,
-	StoreFields,
-	ViewFields,
-	WireFields,
-};
-
-use crate::Support::Probe;
-
 #[test]
 fn Fn() {
 	assert_eq!(RuleFields::default(), RuleFields::default());
@@ -259,3 +238,24 @@ fn Fn() {
 
 	assert_eq!(Row.Measure, Measure);
 }
+
+use Common::Notice::{
+	AbilityFields,
+	ContainerCount,
+	ContainerMeasure,
+	ContainerRatio,
+	ContainerScore,
+	ContainerUnit,
+	ContainerWeight,
+	ContextFields,
+	LayoutFields,
+	LinkFields,
+	OriginFields,
+	RuleFields,
+	ShapeFields,
+	StoreFields,
+	ViewFields,
+	WireFields,
+};
+
+use crate::Support::Probe;

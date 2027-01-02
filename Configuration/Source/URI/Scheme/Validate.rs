@@ -133,14 +133,6 @@ pub fn Table(Rows: &[Row]) -> Result<(), Error> {
 	Ok(())
 }
 
-use bbtree::unsync::BBTreeSet;
-
-use super::{
-	Error::SchemeErrorEnum as Error,
-	Origin,
-	Row::{Authority, Match, PathRule, Row},
-};
-
 /// Whether `Path` is a Windows drive path such as `C:/a` or `C:\a`.
 fn IsDrivePath(Path: &str) -> bool {
 	let Bytes = Path.as_bytes();
@@ -183,3 +175,11 @@ pub fn AuthorityPath(
 
 	Ok(())
 }
+
+use bbtree::unsync::BBTreeSet;
+
+use super::{
+	Error::SchemeErrorEnum as Error,
+	Origin,
+	Row::{Authority, Match, PathRule, Row},
+};

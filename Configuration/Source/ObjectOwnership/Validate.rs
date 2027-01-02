@@ -17,18 +17,6 @@
 //!   `Maintain Codegen ObjectOwnership` generator and the `object-ownership`
 //!   validator, which have the repository root; this table validation is pure.
 
-use bbtree::unsync::BBTreeSet;
-
-use super::{
-	Disposal::ObjectOwnershipDisposalEnum as Disposal,
-	Dom,
-	Family::ObjectOwnershipFamilyEnumType as Family,
-	IDShape::ObjectOwnershipIDShapeEnum as IDShape,
-	OwnerRole::ObjectOwnershipOwnerRoleEnum as OwnerRole,
-	Registration::ObjectOwnershipRegistrationEnum as Registration,
-	Row::Row,
-};
-
 /// Validates the authored per-object ownership family table.
 pub fn Table(Rows: &[Row]) -> Result<(), String> {
 	let mut Families: BBTreeSet<Family> = BBTreeSet::new();
@@ -190,3 +178,15 @@ pub fn Table(Rows: &[Row]) -> Result<(), String> {
 
 	Ok(())
 }
+
+use bbtree::unsync::BBTreeSet;
+
+use super::{
+	Disposal::ObjectOwnershipDisposalEnum as Disposal,
+	Dom,
+	Family::ObjectOwnershipFamilyEnumType as Family,
+	IDShape::ObjectOwnershipIDShapeEnum as IDShape,
+	OwnerRole::ObjectOwnershipOwnerRoleEnum as OwnerRole,
+	Registration::ObjectOwnershipRegistrationEnum as Registration,
+	Row::Row,
+};

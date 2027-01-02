@@ -65,6 +65,12 @@
 //!   `ResolveChannel`; the scalar constants live in the compact generated
 //!   `Element/Common/TypeScript/Generated/TransportPolicy/Constants.ts` module
 //!   re-exported by the policy projection.
+//! - `TypeDescriptorCatalog`: canonical TypeDescriptor/TypeRegistry/TypeGraph
+//!   projection over `Element/Common/Configuration/Source/Surface.rs` and
+//!   `Surface/**/*.rs`, projected from `Common::Notice` (`Carrier::Ontology`)
+//!   rows by `Maintain Codegen Transport`
+//!   (`DeriveTransport::Transport::Project::TypeShape::Render_Rust`) as
+//!   `Element/Common/Configuration/Source/Generated/TypeDescriptorCatalog.rs`.
 //!
 //! ## Limits
 //!
@@ -108,5 +114,6 @@ pub mod Contract;
 
 pub mod TransportPolicy;
 
-// Canonical TypeDescriptor/TypeRegistry projection owned by Maintain Codegen
-// (Carrier::Ontology rows). pub mod TypeDescriptorCatalog;
+/// Canonical TypeDescriptor/TypeRegistry projection owned by Maintain Codegen
+/// (Carrier::Ontology rows).
+pub mod TypeDescriptorCatalog;

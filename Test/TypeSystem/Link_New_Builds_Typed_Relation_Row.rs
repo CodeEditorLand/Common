@@ -10,23 +10,6 @@
 //!   relation is fixed by the marker R (L1, L2).
 //! - `Edge<R>` is the same link row alias; `Validate` accepts the row.
 
-use std::collections::BTreeSet;
-
-use Common::Notice::{
-	Contains,
-	Describes,
-	Edge,
-	Issues,
-	Link,
-	Notifies,
-	PartOf,
-	RefersTo,
-	Relation,
-	RelationKind,
-	RelationRow,
-	StoredIn,
-};
-
 #[test]
 fn Fn() {
 	let mut Labels = BTreeSet::new();
@@ -119,3 +102,20 @@ fn Fn() {
 
 	assert_eq!(Described.Relation_Of(), RelationKind::Enum::Describes);
 }
+
+use std::collections::BTreeSet;
+
+use Common::Notice::{
+	Contains,
+	Describes,
+	Edge,
+	Issues,
+	Link,
+	Notifies,
+	PartOf,
+	RefersTo,
+	Relation,
+	RelationKind,
+	RelationRow,
+	StoredIn,
+};

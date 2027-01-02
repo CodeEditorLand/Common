@@ -8,18 +8,6 @@
 //! - The same Kind's slots stay typed through `From_Body`: setting `Measure`,
 //!   `Rule`, `Origin` and `Facets` preserves exact typed values (L5, L12).
 
-use Common::Notice::{
-	ContainerCount,
-	ContainerMeasure,
-	ContainerRatio,
-	ContainerScore,
-	ContainerUnit,
-	ContainerWeight,
-	NoticeStatus,
-};
-
-use crate::Support::{Probe, ProbeBody, ProbeKind};
-
 #[test]
 fn Fn() {
 	let Valid = Probe("alpha");
@@ -77,3 +65,15 @@ fn Fn() {
 
 	assert!(Row.Validate().is_ok());
 }
+
+use Common::Notice::{
+	ContainerCount,
+	ContainerMeasure,
+	ContainerRatio,
+	ContainerScore,
+	ContainerUnit,
+	ContainerWeight,
+	NoticeStatus,
+};
+
+use crate::Support::{Probe, ProbeBody, ProbeKind};

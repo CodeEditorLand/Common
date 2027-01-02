@@ -43,10 +43,6 @@ pub fn Fn(Env: &BBTreeMap<String, String>) -> Vec<(String, String)> {
 	Out
 }
 
-use bbtree::unsync::BBTreeMap;
-
-use crate::Build::{Dev, Increment};
-
 /// One JavaScript string literal for a define value, through the same
 /// serde_json string encoder the other define literals use. JSON string syntax
 /// is valid JavaScript, and unlike Rust `Debug` it never emits `\u{...}`
@@ -54,3 +50,7 @@ use crate::Build::{Dev, Increment};
 fn Literal(Value: &str) -> String {
 	serde_json::to_string(Value).expect("a string always serializes")
 }
+
+use bbtree::unsync::BBTreeMap;
+
+use crate::Build::{Dev, Increment};

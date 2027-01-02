@@ -12,12 +12,6 @@
 //! - A facet row attached to a Notice row is the same typed collection in the
 //!   row's `Facets` slot.
 
-use std::collections::BTreeSet;
-
-use Common::Notice::{Facet, FacetRow, Facets, NoticeFacet};
-
-use crate::Support::Probe;
-
 fn Facet_Row(Family: NoticeFacet::Enum, Value: &str) -> Facet {
 	Facet::From_Body(
 		format!("Facet:{}", Family.As_Str()),
@@ -96,3 +90,9 @@ fn Fn() {
 
 	assert_eq!(NoticeFacet::Enum::From_Str("Unknown"), None);
 }
+
+use std::collections::BTreeSet;
+
+use Common::Notice::{Facet, FacetRow, Facets, NoticeFacet};
+
+use crate::Support::Probe;

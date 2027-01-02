@@ -11,10 +11,6 @@
 //!   and `Verify` agree for the core row (L1, L12).
 //! - `Link<R>` and `Edge<R>` are one relation-row alias.
 
-use Common::Notice::{Contains, Edge, Link, Notice, NoticeStatus, Row};
-
-use crate::Support::{Probe, ProbeBody, ProbeKind};
-
 #[test]
 fn Fn() {
 	let Value: Row<ProbeKind> = Probe("alpha");
@@ -43,3 +39,7 @@ fn Fn() {
 
 	let _Link_Row: Option<Link<Contains>> = _Same_Relation_Row;
 }
+
+use Common::Notice::{Contains, Edge, Link, Notice, NoticeStatus, Row};
+
+use crate::Support::{Probe, ProbeBody, ProbeKind};

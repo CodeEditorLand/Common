@@ -28,6 +28,8 @@
 //!   replay providers); only the stock MainThreadSCM provider ids and the
 //!   native git data side effects remain.
 
+include!("../Generated/ObjectOwnershipTable.rs");
+
 use super::{
 	Disposal::ObjectOwnershipDisposalEnum as Disposal,
 	Family::ObjectOwnershipFamilyEnumType as Family,
@@ -36,5 +38,3 @@ use super::{
 	Registration::ObjectOwnershipRegistrationEnum as Registration,
 	Row::{Row, Runtime_Registry},
 };
-
-include!("../Generated/ObjectOwnershipTable.rs");

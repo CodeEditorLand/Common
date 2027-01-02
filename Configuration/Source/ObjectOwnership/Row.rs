@@ -19,14 +19,6 @@
 //!
 //! - Static string slices only: the table is compile-time data.
 
-use super::{
-	Disposal::ObjectOwnershipDisposalEnum as Disposal,
-	Family::ObjectOwnershipFamilyEnumType as Family,
-	IDShape::ObjectOwnershipIDShapeEnum as IDShape,
-	OwnerRole::ObjectOwnershipOwnerRoleEnum as OwnerRole,
-	Registration::ObjectOwnershipRegistrationEnum as Registration,
-};
-
 /// One runtime registry that holds a family's objects.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Runtime_Registry {
@@ -76,3 +68,11 @@ pub struct Row {
 	/// One-line family description.
 	pub Docs: &'static str,
 }
+
+use super::{
+	Disposal::ObjectOwnershipDisposalEnum as Disposal,
+	Family::ObjectOwnershipFamilyEnumType as Family,
+	IDShape::ObjectOwnershipIDShapeEnum as IDShape,
+	OwnerRole::ObjectOwnershipOwnerRoleEnum as OwnerRole,
+	Registration::ObjectOwnershipRegistrationEnum as Registration,
+};

@@ -10,14 +10,6 @@
 
 #![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
 
-use Common::Endpoint::{
-	Error::EndpointErrorEnum as Error,
-	Resolve,
-	Row::Row,
-	Table,
-	Validate,
-};
-
 fn Row_Of(
 	Service: &str,
 
@@ -200,3 +192,11 @@ fn Resolve_Refuses_Invalid_Overrides_And_Unknown_Services() {
 		Err(Error::Unknown_Service("Missing".to_string()))
 	);
 }
+
+use Common::Endpoint::{
+	Error::EndpointErrorEnum as Error,
+	Resolve,
+	Row::Row,
+	Table,
+	Validate,
+};

@@ -45,8 +45,6 @@ pub mod Resolver;
 /// The shared runtime UI-language normalization and resolution owner.
 pub mod Language;
 
-pub use Language::{Language_Environment, NormalizeLanguage, ResolveLanguage};
-
 /// The `l10n` namespace contract for an environment component: bundle
 /// lookup, translation and bundle URI resolution.
 #[async_trait]
@@ -125,4 +123,5 @@ use async_trait::async_trait;
 use serde_json::Value;
 use url::Url;
 
+pub use Language::{Language_Environment, NormalizeLanguage, ResolveLanguage};
 use crate::{Environment, Error::Common};

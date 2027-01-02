@@ -160,7 +160,7 @@ pub fn Collect(Rows: &[Descriptor::Struct]) -> Vec<Row> {
 	Rows.iter().filter_map(Of).collect()
 }
 
-use crate::Surface::{Descriptor, Implementation, Lifecycle, Verification};
-
 /// Gap graph over canonical Notice rows and Link relations.
 pub mod Graph;
+
+use crate::Surface::{Descriptor, Implementation, Lifecycle, Verification};

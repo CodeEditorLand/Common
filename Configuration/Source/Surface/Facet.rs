@@ -26,74 +26,6 @@
 //!
 //! - Facet projection only; core Notice Kind facet fields are core-owned.
 
-/// Closed Notice facet catalog owned by `crate::Notice` (25 variants +
-/// ALL/As_Str/From_Str/Relation/Inverse_Relation/Fields).
-pub use crate::Notice::NoticeFacet;
-/// Canonical core Facet row marker re-export (Notice::FacetKind).
-pub use crate::Notice::FacetKind;
-/// Re-export of the canonical facet aliases (all = `Facet =
-/// Notice<FacetKind>`) and Contains/PartOf link aliases; closed facet
-/// family is `Body.Facet: NoticeFacet::Enum`.
-pub use crate::Notice::{
-	AuditFacet,
-
-	BufferFacet,
-
-	CompatibilityFacet,
-
-	CompositionFacet,
-
-	ConflictFacet,
-
-	Contains,
-
-	ContainsLink,
-
-	DeliveryFacet,
-
-	DiagnosticsFacet,
-
-	EnvironmentFacet,
-
-	ExtensionFacet,
-
-	FacetsFacet,
-
-	FeatureFacet,
-
-	IdentityAccessFacet,
-
-	IdentityFacet,
-
-	KnowledgeFacet,
-
-	LifecycleFacet,
-
-	LocalizationFacet,
-
-	MetadataFacet,
-
-	ObservationFacet,
-
-	PartOf,
-
-	PartOfLink,
-
-	PerformanceFacet,
-
-	PresentationFacet,
-
-	ProcessFacet,
-
-	SecurityFacet,
-
-	SessionFacet,
-
-	TestEvidenceFacet,
-
-	VersionFacet,
-};
-
 /// Every facet marker (Facet, Name) pair for exhaustiveness checks (derived
 /// from the closed enum).
 pub fn Markers() -> Vec<(NoticeFacet::Enum, &'static str)> {
@@ -102,16 +34,6 @@ pub fn Markers() -> Vec<(NoticeFacet::Enum, &'static str)> {
 		.map(|Facet| (*Facet, Facet.As_Str()))
 		.collect()
 }
-
-/// Canonical FacetRow: re-export of the core Notice::FacetRow typed row
-/// (no parallel facet row).
-pub use crate::Notice::FacetRow;
-/// Canonical Facet: a typed Notice row (core Notice::Facet =
-/// Notice<FacetKind>), not a parallel facet type.
-pub use crate::Notice::Facet;
-/// Canonical typed Facets collection (core Notice::Facets { Rows:
-/// BBTreeMap<NoticeFacet::Enum, Facet> }).
-pub use crate::Notice::Facets;
 
 /// Canonical Facets collection alias (core Notice::FacetCollection = Facets).
 pub type FacetsCollection = crate::Notice::FacetCollection;
@@ -387,3 +309,80 @@ pub fn Collection_From_Descriptor_Row(
 
 	Collection
 }
+
+/// Closed Notice facet catalog owned by `crate::Notice` (25 variants +
+/// ALL/As_Str/From_Str/Relation/Inverse_Relation/Fields).
+pub use crate::Notice::NoticeFacet;
+/// Canonical core Facet row marker re-export (Notice::FacetKind).
+pub use crate::Notice::FacetKind;
+/// Re-export of the canonical facet aliases (all = `Facet =
+/// Notice<FacetKind>`) and Contains/PartOf link aliases; closed facet
+/// family is `Body.Facet: NoticeFacet::Enum`.
+pub use crate::Notice::{
+	AuditFacet,
+
+	BufferFacet,
+
+	CompatibilityFacet,
+
+	CompositionFacet,
+
+	ConflictFacet,
+
+	Contains,
+
+	ContainsLink,
+
+	DeliveryFacet,
+
+	DiagnosticsFacet,
+
+	EnvironmentFacet,
+
+	ExtensionFacet,
+
+	FacetsFacet,
+
+	FeatureFacet,
+
+	IdentityAccessFacet,
+
+	IdentityFacet,
+
+	KnowledgeFacet,
+
+	LifecycleFacet,
+
+	LocalizationFacet,
+
+	MetadataFacet,
+
+	ObservationFacet,
+
+	PartOf,
+
+	PartOfLink,
+
+	PerformanceFacet,
+
+	PresentationFacet,
+
+	ProcessFacet,
+
+	SecurityFacet,
+
+	SessionFacet,
+
+	TestEvidenceFacet,
+
+	VersionFacet,
+};
+/// Canonical FacetRow: re-export of the core Notice::FacetRow typed row
+/// (no parallel facet row).
+pub use crate::Notice::FacetRow;
+/// Canonical Facet: a typed Notice row (core Notice::Facet =
+/// Notice<FacetKind>), not a parallel facet type.
+pub use crate::Notice::Facet;
+/// Canonical typed Facets collection (core Notice::Facets { Rows:
+/// BBTreeMap<NoticeFacet::Enum, Facet> }).
+pub use crate::Notice::Facets;

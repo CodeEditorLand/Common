@@ -16,29 +16,6 @@
 //! - `ContainerMeasure` is the canonical typed Measure slot payload; Add adds
 //!   Count/Weight/Disabled without double counting; ratios validate.
 
-use std::collections::BTreeSet;
-
-use Common::Notice::{
-	C,
-	ContainerCount,
-	ContainerDelta,
-	ContainerDiff,
-	ContainerDimension,
-	ContainerHistogram,
-	ContainerMeasure,
-	ContainerQuantity,
-	ContainerRange,
-	ContainerRate,
-	ContainerRatio,
-	ContainerSample,
-	ContainerScore,
-	ContainerSeries,
-	ContainerUnit,
-	ContainerWeight,
-	CoverageDimension,
-	WeightDimension,
-};
-
 #[test]
 fn Fn() {
 	assert_eq!(ContainerUnit::Symbol, "C");
@@ -410,3 +387,26 @@ fn Fn() {
 
 	assert_eq!(Histogram.Buckets.len(), Histogram.Counts.len());
 }
+
+use std::collections::BTreeSet;
+
+use Common::Notice::{
+	C,
+	ContainerCount,
+	ContainerDelta,
+	ContainerDiff,
+	ContainerDimension,
+	ContainerHistogram,
+	ContainerMeasure,
+	ContainerQuantity,
+	ContainerRange,
+	ContainerRate,
+	ContainerRatio,
+	ContainerSample,
+	ContainerScore,
+	ContainerSeries,
+	ContainerUnit,
+	ContainerWeight,
+	CoverageDimension,
+	WeightDimension,
+};

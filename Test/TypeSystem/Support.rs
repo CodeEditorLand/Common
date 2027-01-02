@@ -7,24 +7,6 @@
 //! - `Probe` builds one `Row<ProbeKind>` through `From_Body` with the canonical
 //!   identity format and a typed `ProbeBody`.
 
-use Common::Notice::{
-	AbilityFields,
-	Channel,
-	ContainerMeasure,
-	ContextFields,
-	Facets,
-	Kind,
-	LayoutFields,
-	LinkFields,
-	NoticeStatus,
-	OriginFields,
-	RuleFields,
-	ShapeFields,
-	StoreFields,
-	ViewFields,
-	WireFields,
-};
-
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub struct ProbeKind;
 
@@ -83,3 +65,21 @@ pub fn Probe(Name: &str) -> Common::Notice::Row<ProbeKind> {
 		ProbeBody { Name: Name.to_string() },
 	)
 }
+
+use Common::Notice::{
+	AbilityFields,
+	Channel,
+	ContainerMeasure,
+	ContextFields,
+	Facets,
+	Kind,
+	LayoutFields,
+	LinkFields,
+	NoticeStatus,
+	OriginFields,
+	RuleFields,
+	ShapeFields,
+	StoreFields,
+	ViewFields,
+	WireFields,
+};

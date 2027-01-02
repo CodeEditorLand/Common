@@ -20,8 +20,6 @@
 //!
 //! - Pure checks; no file or store reads.
 
-use std::collections::BTreeSet;
-
 /// The canonical typed address `<SurfaceKind>:<Shape>.<Member>`.
 pub fn Key(Kind: super::Kind::Enum, Shape: &str, Member: &str) -> String {
 	format!("{}:{}.{}", Kind.As_Str(), Shape, Member)
@@ -828,3 +826,5 @@ fn Unique_Count(Labels: Vec<&'static str>) -> usize {
 
 	Seen.len()
 }
+
+use std::collections::BTreeSet;

@@ -62,13 +62,6 @@ pub mod DisabledWire;
 #[path = "Route/Pinned.rs"]
 pub mod Pinned;
 
-pub use Alias::Const as Alias;
-pub use Predicate::Const as Predicate;
-pub use Tier::Const as Tier;
-pub use Swallow::Const as Swallow;
-pub use StockChannel::Const as StockChannel;
-pub use Pinned::Const as Pinned;
-
 /// Typed Link rows for every authored route metadata table.
 pub fn Links() -> Vec<crate::Notice::LinkRow> {
 	let mut Links: Vec<crate::Notice::LinkRow> = Vec::new();
@@ -229,3 +222,10 @@ pub fn Facet_Links() -> Vec<crate::Notice::Link<crate::Notice::Contains>> {
 		})
 		.collect()
 }
+
+pub use Alias::Const as Alias;
+pub use Predicate::Const as Predicate;
+pub use Tier::Const as Tier;
+pub use Swallow::Const as Swallow;
+pub use StockChannel::Const as StockChannel;
+pub use Pinned::Const as Pinned;

@@ -11,14 +11,6 @@
 //!   links with missing endpoints, and cyclic containment (L2, L4).
 //! - An empty graph is valid and acyclic; an empty Members parent refuses.
 
-use Common::Notice::{
-	ContainerGraph,
-	ContainerRef,
-	LinkRow,
-	Members,
-	RelationKind,
-};
-
 fn Resolved(ID: &str) -> ContainerRef {
 	ContainerRef::Resolved(ID.to_string(), String::from("Kind"))
 }
@@ -160,3 +152,11 @@ fn Fn() {
 
 	assert!(Members::Of("Container:A", &[]).Is_Empty());
 }
+
+use Common::Notice::{
+	ContainerGraph,
+	ContainerRef,
+	LinkRow,
+	Members,
+	RelationKind,
+};

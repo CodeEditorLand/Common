@@ -1,7 +1,5 @@
 //! # Common::ObjectOwnership::Test: duplicate prefixes and a missing family row are refused by the validator (L2, L5, L7)
 
-use super::{Dom, Family, Find, IDShape, Table, Validate};
-
 #[test]
 fn Provider_Registration_Families_Use_Ownership_Slugs() {
 	for Row in crate::Provider::Registration::Rows {
@@ -99,3 +97,5 @@ fn Duplicate_Prefix_And_Missing_Family_Are_Refused() {
 		"a duplicate family row must be refused"
 	);
 }
+
+use super::{Dom, Family, Find, IDShape, Table, Validate};

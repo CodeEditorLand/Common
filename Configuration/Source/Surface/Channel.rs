@@ -30,18 +30,6 @@
 //!   with Rest facts/DeriveTransport and core Notice Channel generic wiring is
 //!   task-180/task-194 core owner.
 
-pub use crate::Notice::{
-	Channel,
-	ChannelID,
-	ChannelKey,
-	ChannelNotice,
-	ChannelSubject,
-	NoticeChannel,
-};
-/// Closed core Notice channel kind enum (re-exported without colliding
-/// with the core ChannelKind alias name).
-pub use crate::Notice::ChannelKind::Enum as ChannelKindEnum;
-
 // Closed channel direction family (core Notice Channel.Direction label).
 
 Carrier::Define_Closed_Module!(
@@ -891,6 +879,17 @@ fn Subscriber_Of(Owner: &str) -> ChannelSubscriber::Enum {
 	}
 }
 
+pub use crate::Notice::{
+	Channel,
+	ChannelID,
+	ChannelKey,
+	ChannelNotice,
+	ChannelSubject,
+	NoticeChannel,
+};
+/// Closed core Notice channel kind enum (re-exported without colliding
+/// with the core ChannelKind alias name).
+pub use crate::Notice::ChannelKind::Enum as ChannelKindEnum;
 /// Canonical service transport supporting rows (core Notice owner):
 /// NoticeChannelRoute/NoticeChannelDelivery +
 /// Channel::Route_Of/Delivery_Of.
