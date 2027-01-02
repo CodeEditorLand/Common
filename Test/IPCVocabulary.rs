@@ -3,28 +3,28 @@
 //! ## Contract
 //!
 //! - `EveryVocabularyConstantThatNamesAChannelMatchesItsWire`: every
-//!   `Store::Foundation::Vocabulary::IPC` constant whose name (underscores
+//!   `Store::Foundation::Contracts::Vocabulary::IPC` constant whose name (underscores
 //!   removed, case-insensitive) matches a `Common::IPC::Channel::Enum` variant
 //!   MUST hold that variant's `AsStr()` wire (mechanism: the `Constants::Const`
 //!   table and the normalized-name lookup, with `Aliases::Const` for the one
 //!   channel whose spellings differ).
 //! - `MUST` keep the 434 shared wire strings identical in both files: the
-//!   channel registry owns them and `Store::Foundation::Vocabulary::IPC`
+//!   channel registry owns them and `Store::Foundation::Contracts::Vocabulary::IPC`
 //!   mirrors them for Mountain and Rest dispatch (mechanism: the `Shared` count
 //!   and equality against `Matched`).
-//! - `MUST` keep `Store::Foundation::Vocabulary::IPC` values unique and
+//! - `MUST` keep `Store::Foundation::Contracts::Vocabulary::IPC` values unique and
 //!   non-empty (mechanism: `BBTreeSet` over `Constants::Const`).
 //!
 //! ## Limits
 //!
-//! - `Store` sits below `Common`, so `Store::Foundation::Vocabulary::IPC`
+//! - `Store` sits below `Common`, so `Store::Foundation::Contracts::Vocabulary::IPC`
 //!   cannot import `Channel`; `Channel.rs`'s `Variant => "wire"` rows are also
 //!   read at source level by `Derive::Channel::Extract::Fn::Fn` and
 //!   `Mountain::Lower::Protocol::Wire::Channel::Declared::Fn`, which require
 //!   string literals. This test guards value parity; it does not remove the two
 //!   declarations.
 //! - `Constants::Const` is an explicit mirror of the
-//!   `Store::Foundation::Vocabulary::IPC` constants: a new constant is covered
+//!   `Store::Foundation::Contracts::Vocabulary::IPC` constants: a new constant is covered
 //!   once listed here.
 //!
 //! Because: a channel wire declared once in `Channel.rs` and once in
@@ -50,7 +50,7 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-/// Every `Store::Foundation::Vocabulary::IPC` constant, as `(name, value)`.
+/// Every `Store::Foundation::Contracts::Vocabulary::IPC` constant, as `(name, value)`.
 #[path = "IPCVocabulary/Constants.rs"]
 mod Constants;
 
