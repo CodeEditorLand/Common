@@ -26,8 +26,8 @@
 //! External contract: `Grammar::Template!` reads `Emoji` and `Template` by
 //! name from this file.
 //!
-//! Because: each Element owns the shape of its own card while Maintain owns
-//! the layout and the write.
+//! Because: `TemplateCore::Card` owns the shared card shape, the Element
+//! declares only its emoji, and Maintain owns the layout and the write.
 
 /// The emoji this Element's index card leads with.
 pub const Emoji: &str = "🧑🏻‍🏭";
@@ -35,15 +35,8 @@ pub const Emoji: &str = "🧑🏻‍🏭";
 /// Renders this Element's index card: the emoji followed by a Markdown link
 /// whose bold label is `Model.Name` and whose target is `Model.URL`.
 pub fn Template(Model: &Model) -> impl View + use<'_> {
-	let cx = Cx::new();
-
-	view! {
-		(Emoji) " [**" (Model.Name.clone()) "**](" (Model.URL.clone()) ")"
-	}
+	::TemplateCore::Card::Fn(Emoji, Model)
 }
 
-use topcoat::{
-	context::Cx,
-	view::{View, view},
-};
+use topcoat::view::View;
 use ::TemplateCore::Model::TemplateCoreModelRow as Model;
