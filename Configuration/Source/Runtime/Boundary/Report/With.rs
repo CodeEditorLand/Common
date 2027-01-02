@@ -1,7 +1,7 @@
 //! # Common::Boundary::Report::With: build the boundary report with an optional silent-null scan
 
 /// Builds the boundary report for `Root`; `Silent_Scan` runs the
-/// `Store::Foundation::Discard::Scan_Source::Fn` scan when true.
+/// `Store::Foundation::State::Discard::Scanning::Scan_Source::Fn` scan when true.
 ///
 /// # Errors
 ///
@@ -102,7 +102,7 @@ pub fn Fn(
 
 		if Silent_Scan {
 			Summary.Silent +=
-				Store::Foundation::Discard::Scan_Source::Fn(&Text)
+				Store::Foundation::State::Discard::Scanning::Scan_Source::Fn(&Text)
 					.map_err(|Error| {
 						format!("boundary: {}: {Error}", Path.display())
 					})?
