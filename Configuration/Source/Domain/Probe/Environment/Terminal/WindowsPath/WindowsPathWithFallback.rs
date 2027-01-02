@@ -1,4 +1,4 @@
-//! # Probe::Terminal::WindowsPath::WindowsPathWithFallback: Resolves `Row`'s path, using `Fallback` for an unset root environment
+//! # Probe::Terminal::WindowsPath::WindowsPathWithFallback: resolves `Row`'s path, using `Fallback` for an unset root environment variable
 
 /// Resolves `Row`'s path, using `Fallback` for an unset root environment
 /// variable.

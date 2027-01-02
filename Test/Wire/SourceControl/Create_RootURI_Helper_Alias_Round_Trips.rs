@@ -1,4 +1,4 @@
-//! # Common::Test::Wire::SourceControl::Create_RootURI_Helper_Alias_Round_Trips: `Create::DTOCreate` serializes `id` and `rootUri` through `URLSerializationHelper`, serializes `parentHandle`, `iconPath` and `inputBoxDocumentUri` (never
+//! # Common::Test::Wire::SourceControl::Create_RootURI_Helper_Alias_Round_Trips: `Create::DTOCreate` serializes `rootUri` through `URLSerializationHelper` and accepts the legacy spellings
 //!
 //! ## Contract
 //!

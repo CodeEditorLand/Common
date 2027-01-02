@@ -1,4 +1,4 @@
-//! # Common::Test::Wire::SourceControl::InputBox_Defaults_Visible_False_And_Enabled_True: `InputBox::Struct` omits `placeholder` when `None`, defaults `visible` to `false` and `enabled` to `true` when the wire omits them, and serializes
+//! # Common::Test::Wire::SourceControl::InputBox_Defaults_Visible_False_And_Enabled_True: `InputBox::Struct` omits `placeholder` when `None` and defaults `visible` to `false` and `enabled` to `true`
 //!
 //! ## Contract
 //!

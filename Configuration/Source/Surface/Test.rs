@@ -1,3 +1,5 @@
+//! # Surface::Test: behavior tests for the Surface domain: Container/Notice contracts, laws and invariants
+//!
 //! Behavior tests for the Surface domain: Container/Notice contracts, laws,
 //! invariants, edge/error/fallback/ownership/coverage semantics. No literal or
 //! snapshot tests.

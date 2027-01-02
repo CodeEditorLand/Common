@@ -1,4 +1,4 @@
-//! # Common::Test::Wire::SourceControl::Provider_RootURI_Alias_Round_Trips: `Provider::DTOProviderRow` serializes `rootUri` (never `rootURI`), `parentHandle`, `iconPath` and `inputBoxDocumentUri` (never `inputBoxDocumentURI`), omits
+//! # Common::Test::Wire::SourceControl::Provider_RootURI_Alias_Round_Trips: `Provider::DTOProviderRow` serializes `rootUri` and `inputBoxDocumentUri` and omits every `None` option
 //!
 //! ## Contract
 //!

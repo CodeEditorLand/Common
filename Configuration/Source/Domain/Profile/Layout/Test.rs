@@ -1,3 +1,5 @@
+//! # Profile::Layout::Test: behavior tests for the path-layout table: row integrity, derived constants and identity projection
+//!
 //! Behavior tests for the path-layout table: row integrity, derived constants
 //! and identity projection. No literal table snapshots or generated-artifact
 //! drift tests: Maintain Codegen renders `PathLayout.ts` from this owner and

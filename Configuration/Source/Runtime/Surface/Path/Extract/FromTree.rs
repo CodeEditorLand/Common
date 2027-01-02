@@ -1,4 +1,4 @@
-//! # Surface::Path::Extract::FromTree: Extracts the surface id under `Prefix`, requiring a `/` separator and `.rs`
+//! # Surface::Path::Extract::FromTree: extracts the surface id under `Prefix`, requiring a `/` separator and `.rs` suffix
 
 /// Extracts the surface id under `Prefix`, requiring a `/` separator and `.rs`
 /// suffix.

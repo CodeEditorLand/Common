@@ -1,4 +1,4 @@
-//! # Window::DTO::Session::InputBoxSession: The observable state of a live input-box controller session
+//! # Window::DTO::Session::InputBoxSession: the observable state of a live input-box controller session (`window.createInputBox`)
 //!
 //! ## Contract
 //!

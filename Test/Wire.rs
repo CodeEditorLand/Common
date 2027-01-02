@@ -57,7 +57,3 @@ pub mod Session;
 /// Source-control DTO wire shapes.
 #[path = "Wire/SourceControl.rs"]
 pub mod SourceControl;
-
-/// Static validators over the audited DTO sources.
-#[path = "Wire/Support.rs"]
-mod Support;

@@ -1,4 +1,4 @@
-//! # Common::Test::TransportManifest::Validate::Validate_Collections_Refuse_Duplicates: Collection validation refuses duplicate entry ids, channel ids and non-zero
+//! # Common::Test::TransportManifest::Validate::Validate_Collections_Refuse_Duplicates: collection validation refuses duplicate entry ids, channel ids and non-zero numeric channel ids; zero numeric ids may repeat
 
 /// Collection validation refuses duplicate entry ids, channel ids and non-zero
 /// numeric channel ids; zero numeric ids may repeat.

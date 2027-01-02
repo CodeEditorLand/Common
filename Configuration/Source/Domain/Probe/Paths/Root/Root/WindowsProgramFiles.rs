@@ -1,4 +1,4 @@
-//! # Probe::Root::Root::WindowsProgramFiles: The Windows `Program Files` fallback when the environment variable is
+//! # Probe::Root::Root::WindowsProgramFiles: the Windows `Program Files` fallback when the environment variable is unset
 
 /// The Windows `Program Files` fallback when the environment variable is
 /// unset.

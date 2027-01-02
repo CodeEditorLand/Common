@@ -1,4 +1,4 @@
-//! # Window::DTO::Session::QuickPickSession: The observable state of a live quick-pick controller session
+//! # Window::DTO::Session::QuickPickSession: the observable state of a live quick-pick controller session (`window.createQuickPick`)
 //!
 //! ## Contract
 //!

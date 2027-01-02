@@ -1,3 +1,5 @@
+//! # Bundle::AssetGraph::Tests: behavior tests for the static asset graph: classification, selective collection, validation and round-trip
+//!
 //! Behavior tests for the static asset graph: classification invariants and
 //! fallback, selective collection, validation negative controls, unreferenced
 //! detection and write/read idempotent round-trip.

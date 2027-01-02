@@ -1,4 +1,4 @@
-//! # Common::Test::TransportManifest::Entry::Entry_Refuses_Malformed_Refs: Malformed shape, proxy, handler, effect-claim, channel-id and cancellation
+//! # Common::Test::TransportManifest::Entry::Entry_Refuses_Malformed_Refs: malformed shape, proxy, handler, effect-claim, channel-id and cancellation values are refused
 
 /// Malformed shape, proxy, handler, effect-claim, channel-id and cancellation
 /// values are refused.

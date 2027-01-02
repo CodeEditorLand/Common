@@ -1,4 +1,4 @@
-//! # Probe::ToolInstall::Query::Dir: Resolves a directory row (`Absolute`, `HomeRelative`, `EnvDir`) to a
+//! # Probe::ToolInstall::Query::Dir: resolves a directory row (`Absolute`, `HomeRelative`, `EnvDir`) to a `PathBuf`; returns `None` for base-relative rows or a missing `$HOME`
 
 /// Resolves a directory row (`Absolute`, `HomeRelative`, `EnvDir`) to a
 /// `PathBuf`; returns `None` for base-relative rows or a missing `$HOME`.

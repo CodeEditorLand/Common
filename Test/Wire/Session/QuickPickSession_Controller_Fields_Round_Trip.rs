@@ -1,4 +1,4 @@
-//! # Common::Test::Wire::Session::QuickPickSession_Controller_Fields_Round_Trip: the live-controller fields serialize under `valueSelection` and `busy` alongside the historic camelCase fields; a default session omits both and keeps ten
+//! # Common::Test::Wire::Session::QuickPickSession_Controller_Fields_Round_Trip: the live-controller fields serialize under `valueSelection` and `busy` alongside the historic camelCase fields
 //!
 //! ## Contract
 //!

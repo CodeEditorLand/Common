@@ -1,3 +1,5 @@
+//! # Bundle::ResourceTable::Tests: tests for the typed resource table: classification, materialization, generated constants and round-trip
+//!
 //! Tests for the typed resource table: classification, asset-graph
 //! consumption, host-row consumption, materialization, generated Rust
 //! constants and document round-trip. Not run by the author.

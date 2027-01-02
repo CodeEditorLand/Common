@@ -1,3 +1,5 @@
+//! # Diagnostic::DTO::MarkerData::Test: `MarkerData` serialises `modelVersionId` in camelCase and accepts the legacy spelling
+//!
 //! Wire-shape tests for `MarkerData`.
 
 use super::DTOMarkerData;

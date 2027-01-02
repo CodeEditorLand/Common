@@ -1,4 +1,4 @@
-//! # Window::DTO::State::ColorThemeKind: The kind of the active colour theme, matching VS Code's
+//! # Window::DTO::State::ColorThemeKind: the kind of the active colour theme, matching VS Code's `ColorThemeKind`
 
 /// The kind of the active colour theme, matching VS Code's
 /// `ColorThemeKind`.

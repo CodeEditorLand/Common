@@ -1,4 +1,4 @@
-//! # Window::DTO::Session::BrowserTab: One browser tab open in the workbench (proposed `window.browserTabs`
+//! # Window::DTO::Session::BrowserTab: one browser tab open in the workbench (proposed `window.browserTabs` surface)
 
 /// One browser tab open in the workbench (proposed `window.browserTabs`
 /// surface).

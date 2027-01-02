@@ -1,3 +1,5 @@
+//! # IPC::Channel::Test::Projection: behavior tests for the canonical IPC Channel/Route/SkyEvent Container projections
+//!
 //! Behavior tests for the canonical IPC Channel/Route/SkyEvent Container
 //! projections.
 

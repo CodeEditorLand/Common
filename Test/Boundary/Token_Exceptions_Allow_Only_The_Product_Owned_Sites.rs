@@ -1,4 +1,4 @@
-//! # Common::Test::Boundary::Token_Exceptions_Allow_Only_The_Product_Owned_Sites: token exceptions allow only the product owned sites
+//! # Common::Test::Boundary::Token_Exceptions_Allow_Only_The_Product_Owned_Sites: token exceptions allow only the product-owned sites
 
 #[test]
 fn Fn() {

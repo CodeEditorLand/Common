@@ -1,4 +1,4 @@
-//! # Comments::DTO::Thread::CommentThreadApplicability: Whether a comment thread applies to the current or an outdated document
+//! # Comments::DTO::Thread::CommentThreadApplicability: whether a comment thread applies to the current or an outdated document state
 
 /// Whether a comment thread applies to the current or an outdated document
 /// state.

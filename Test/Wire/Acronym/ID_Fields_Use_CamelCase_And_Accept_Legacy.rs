@@ -1,4 +1,4 @@
-//! # Common::Test::Wire::Acronym::ID_Fields_Use_CamelCase_And_Accept_Legacy: `DebugThread::ID`, `BrowserTab::{ID, URL}`, `InputBoxSession::ID` and `QuickPickSession::ID` serialize under the JS camelCase spelling (`id`, `url`), never
+//! # Common::Test::Wire::Acronym::ID_Fields_Use_CamelCase_And_Accept_Legacy: debug, browser-tab, input-box and quick-pick `ID` fields serialize as `id`/`url` and accept the legacy spellings
 //!
 //! ## Contract
 //!

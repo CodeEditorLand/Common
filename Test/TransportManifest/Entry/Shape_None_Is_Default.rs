@@ -1,4 +1,4 @@
-//! # Common::Test::TransportManifest::Entry::Shape_None_Is_Default: `ShapeRef::None` is the default shape and validates; a source-less shape
+//! # Common::Test::TransportManifest::Entry::Shape_None_Is_Default: `ShapeRef::None` is the default shape and validates; a source-less shape with a name is refused
 
 /// `ShapeRef::None` is the default shape and validates; a source-less shape
 /// with a name is refused.

@@ -1,4 +1,4 @@
-//! # Common::Test::Wire::Session::QuickPickItem_Extended_Fields_Round_Trip: `Kind` serializes under `type` (never `kind`) and accepts the legacy `kind` alias; the six extended fields serialize under `type`, `iconPath`, `buttons`
+//! # Common::Test::Wire::Session::QuickPickItem_Extended_Fields_Round_Trip: `Kind` serializes under `type` and the six extended fields stay additive under camelCase names
 //!
 //! ## Contract
 //!

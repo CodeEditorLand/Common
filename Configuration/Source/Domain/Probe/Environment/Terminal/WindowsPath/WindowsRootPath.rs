@@ -1,4 +1,4 @@
-//! # Probe::Terminal::WindowsPath::WindowsRootPath: Resolves `Root` from its environment variable, falling back to `Fallback`
+//! # Probe::Terminal::WindowsPath::WindowsRootPath: resolves `Root` from its environment variable, falling back to `Fallback` when unset; `Absolute` ignores `Fallback`
 
 /// Resolves `Root` from its environment variable, falling back to `Fallback`
 /// when unset; `Absolute` ignores `Fallback`.

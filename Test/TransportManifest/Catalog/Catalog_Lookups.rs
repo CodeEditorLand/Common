@@ -1,4 +1,4 @@
-//! # Common::Test::TransportManifest::Catalog::Catalog_Lookups: Catalog lookups resolve rows by id, numeric id, kind, owner, priority,
+//! # Common::Test::TransportManifest::Catalog::Catalog_Lookups: catalog lookups resolve rows by id, numeric id, kind, owner, priority, wire, channel and method; absent keys return `None`
 
 /// Catalog lookups resolve rows by id, numeric id, kind, owner, priority,
 /// wire, channel and method; absent keys return `None`.

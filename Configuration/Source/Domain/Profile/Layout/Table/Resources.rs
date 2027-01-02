@@ -1,4 +1,4 @@
-//! # Profile::Layout::Table::Resources: The default-profile JSON resource keys paired with their app-data-relative
+//! # Profile::Layout::Table::Resources: the default-profile JSON resource keys paired with their app-data-relative paths
 
 /// The default-profile JSON resource keys paired with their app-data-relative
 /// paths.

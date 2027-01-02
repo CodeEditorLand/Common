@@ -1,4 +1,4 @@
-//! # Common::Test::Boundary::Facades_Allow_Barrels_And_Refuse_Cross_Plane_Reexports: facades allow barrels and refuse cross plane reexports
+//! # Common::Test::Boundary::Facades_Allow_Barrels_And_Refuse_Cross_Plane_Reexports: facades allow barrels and refuse cross-plane reexports
 
 #[test]
 fn Fn() {
