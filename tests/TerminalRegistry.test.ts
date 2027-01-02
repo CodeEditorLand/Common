@@ -44,40 +44,40 @@ import {
 describe("generated terminal registry", () => {
 	it("binary-search lookup helpers resolve every generated row", () => {
 		for (const Row of TerminalShells) {
-			expect(FindTerminalShellByID(Row.ID)).toEqual(Row);
+			expect(FindTerminalShellByID(Row.Body.ID)).toEqual(Row);
 		}
 
 		for (const Row of TerminalProfiles) {
-			expect(FindTerminalProfile(Row.Name)).toEqual(Row);
+			expect(FindTerminalProfile(Row.Body.Name)).toEqual(Row);
 		}
 
 		for (const Row of TerminalEnvironmentRows) {
-			expect(FindTerminalEnvironmentRow(Row.Symbol)).toEqual(Row);
+			expect(FindTerminalEnvironmentRow(Row.Body.Symbol)).toEqual(Row);
 		}
 
 		for (const Row of TerminalPTYBackends) {
-			expect(FindTerminalPTYBackend(Row.ID)).toEqual(Row);
+			expect(FindTerminalPTYBackend(Row.Body.ID)).toEqual(Row);
 		}
 
 		for (const Row of TerminalPersistenceRows) {
-			expect(FindTerminalPersistenceRow(Row.ID)).toEqual(Row);
+			expect(FindTerminalPersistenceRow(Row.Body.ID)).toEqual(Row);
 		}
 	});
 
 	it("resolves shell ids and aliases", () => {
-		expect(FindTerminalShell("PowerShell")?.ID).toBe("pwsh");
+		expect(FindTerminalShell("PowerShell")?.Body.ID).toBe("pwsh");
 
-		expect(FindTerminalShell("git bash")?.ID).toBe("gitbash");
+		expect(FindTerminalShell("git bash")?.Body.ID).toBe("gitbash");
 
-		expect(FindTerminalShell("cmd.exe")?.ID).toBe("cmd");
+		expect(FindTerminalShell("cmd.exe")?.Body.ID).toBe("cmd");
 
-		expect(FindTerminalShellByID("bash")?.LandType).toBe("Bash");
+		expect(FindTerminalShellByID("bash")?.Body.LandType).toBe("Bash");
 
-		expect(FindTerminalShellByID("cmd")?.LandType).toBe("Unknown");
+		expect(FindTerminalShellByID("cmd")?.Body.LandType).toBe("Unknown");
 
 		expect(FindTerminalShellByID("missing")).toBeUndefined();
 
-		expect(FindTerminalProfile("Git Bash")?.Shell).toBe("gitbash");
+		expect(FindTerminalProfile("Git Bash")?.Body.Shell).toBe("gitbash");
 	});
 
 	it("keeps EnvJson and EnvJSON on the same compatibility row", () => {
@@ -85,33 +85,33 @@ describe("generated terminal registry", () => {
 
 		const Land = FindTerminalOSCRow(633, "EnvJSON");
 
-		expect(Upstream?.Symbol).toBe("VSCode_EnvironmentJSON");
+		expect(Upstream?.Body.Symbol).toBe("VSCode_EnvironmentJSON");
 
-		expect(Land?.Symbol).toBe("VSCode_EnvironmentJSON");
+		expect(Land?.Body.Symbol).toBe("VSCode_EnvironmentJSON");
 
-		expect(Upstream?.Code).toBe("EnvJson");
+		expect(Upstream?.Body.Code).toBe("EnvJson");
 
-		expect(Land?.LandCode).toBe("EnvJSON");
+		expect(Land?.Body.LandCode).toBe("EnvJSON");
 
-		expect(Upstream?.Handled).toBe(true);
+		expect(Upstream?.Body.Handled).toBe(true);
 
-		expect(FindTerminalOSCRow(133, "A")?.Handled).toBe(false);
+		expect(FindTerminalOSCRow(133, "A")?.Body.Handled).toBe(false);
 
-		expect(FindTerminalOSCRow(633, "P")?.LandFormat).toContain("cwd=");
+		expect(FindTerminalOSCRow(633, "P")?.Body.LandFormat).toContain("cwd=");
 	});
 
 	it("returns ordered default steps and platform fallbacks", () => {
 		expect(
-			TerminalDefaultStepsFor("Windows").map((Each) => Each.Order),
+			TerminalDefaultStepsFor("Windows").map((Each) => Each.Body.Order),
 		).toEqual([0, 1, 2, 3]);
 
 		expect(
-			TerminalDefaultStepsFor("Unix").map((Each) => Each.Order),
+			TerminalDefaultStepsFor("Unix").map((Each) => Each.Body.Order),
 		).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8]);
 
-		expect(TerminalFallbackFor("Windows")?.Value).toBe("cmd.exe");
+		expect(TerminalFallbackFor("Windows")?.Body.Value).toBe("cmd.exe");
 
-		expect(TerminalFallbackFor("Unix")?.Value).toBe("sh");
+		expect(TerminalFallbackFor("Unix")?.Body.Value).toBe("sh");
 
 		expect(ResolveTerminalPlatform("win32")).toBe("Windows");
 
@@ -125,28 +125,28 @@ describe("generated terminal registry", () => {
 	});
 
 	it("owns environment, PTY and persistence rows", () => {
-		expect(FindTerminalEnvironmentRow("TermProgram")?.Value).toBe("vscode");
+		expect(FindTerminalEnvironmentRow("TermProgram")?.Body.Value).toBe("vscode");
 
-		expect(FindTerminalEnvironmentRow("VSCodeNonce")?.Key).toBe(
+		expect(FindTerminalEnvironmentRow("VSCodeNonce")?.Body.Key).toBe(
 			"VSCODE_NONCE",
 		);
 
-		expect(FindTerminalPTYBackend("portable-pty")?.Status).toBe(
+		expect(FindTerminalPTYBackend("portable-pty")?.Body.Status).toBe(
 			"Implemented",
 		);
 
-		expect(FindTerminalPTYBackend("node-pty")?.Status).toBe("UpstreamOnly");
+		expect(FindTerminalPTYBackend("node-pty")?.Body.Status).toBe("UpstreamOnly");
 
-		expect(FindTerminalPTYBackend("winpty")?.Status).toBe("Removed");
+		expect(FindTerminalPTYBackend("winpty")?.Body.Status).toBe("Removed");
 
-		expect(FindTerminalPersistenceRow("DefaultProfile")?.Key).toBe(
+		expect(FindTerminalPersistenceRow("DefaultProfile")?.Body.Key).toBe(
 			"terminal.integrated.defaultProfile",
 		);
 
 		const Storage = FindTerminalPersistenceRow("TerminalLayoutInfo");
 
-		expect(Storage?.Key).toBe("");
+		expect(Storage?.Body.Key).toBe("");
 
-		expect(Storage?.Owner).toContain("Common::IPC::Channel");
+		expect(Storage?.Body.Owner).toContain("Common::IPC::Channel");
 	});
 });

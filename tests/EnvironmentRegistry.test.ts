@@ -7,9 +7,12 @@
  *
  * - The generic `ReadEnvironment`/`ReadEnvironmentText`/`WriteEnvironmentText`/
  *   `ReplaceEnvironment` accessors and the raw `process.env` helpers live in
- *   `EnvironmentRegistry/Reader.ts`; each owner's typed accessors live in
- *   `EnvironmentRegistry/<Owner>.ts`; the main `EnvironmentRegistry.ts`
- *   projection re-exports both.
+ *   `EnvironmentRegistry/Reader.ts`; each owner's scalar constants and typed
+ *   accessors live in `EnvironmentRegistry/<Owner>.ts`; the main
+ *   `EnvironmentRegistry.ts` projection emits the canonical
+ *   `Container<EnvironmentRowKind>` rows (`EnvironmentValues`, `Body` access,
+ *   `CreateEnvironmentRow`, `DecodeEnvironmentRow`, `FindEnvironmentRow`) and
+ *   re-exports both helper modules.
  */
 
 import { describe, expect, it } from "vitest";
@@ -46,6 +49,33 @@ describe("EnvironmentRegistry", () => {
 		).toBe(ReadLandDriveDelayMilliseconds);
 
 		expect(ReadEnvironment()).toBe(process.env);
+
+		const Reactor = GeneratedEnvironmentRegistry.FindEnvironmentRow(
+			"LAND_REACTOR_BUILD",
+		);
+
+		expect(Reactor?.Body.Name).toBe("LAND_REACTOR_BUILD");
+
+		expect(Reactor?.Body.Symbol).toBe("ReadLandReactorBuild");
+
+		expect(Reactor?.Body.Owner).toBe("Hosted");
+
+		expect(Reactor?.Body.Kind).toBe("Boolean");
+
+		expect(Reactor?.Body.Default).toBe("true");
+
+		expect(Reactor?.Body.Scope).toBe("Runtime");
+
+		expect(
+			GeneratedEnvironmentRegistry.FindEnvironmentRow("LAND_DRIVE_DELAY_MS")
+				?.Body.Symbol,
+		).toBe("ReadLandDriveDelayMilliseconds");
+
+		expect(
+			GeneratedEnvironmentRegistry.EnvironmentValues.every(
+				(Row) => Row.Body.Name.length > 0,
+			),
+		).toBe(true);
 	});
 
 	it("reads a typed variable through the generated accessors", () => {

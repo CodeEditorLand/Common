@@ -11,7 +11,9 @@
  *   registry row, validates the row's authority/path rule and reports whether
  *   the requested ingress `Origin` may use the scheme. The result is the
  *   canonical `Container<ResolvedURISchemeKind>` row; its typed fields live in
- *   `Body` and its identity is `NoticeID`.
+ *   `Body` and its identity is `NoticeID`. The resolved `URISchemeRow` is itself
+ *   a canonical `Container<URISchemeRowKind>` row: read its wire fields through
+ *   `Row.Body` (`Scheme`, `Symbol`, `Authority`, `Path`, `Origins`, `Navigation`).
  * - `OriginMayUseURIScheme(Value, RequestOrigin) -> boolean`: whether a valid
  *   URI's scheme row allows the ingress origin.
  * - `IsURISchemeSyntax(Scheme) -> boolean`: re-export of the generated RFC

@@ -71,11 +71,11 @@ const ExternalOpenSchemes = [
 describe("generated URI-scheme registry", () => {
 	it("resolves every generated exact, prefix and fallback row", () => {
 		for (const Row of URISchemes) {
-			if (Row.Match === "Exact") {
-				expect(FindURISchemeRow(Row.Scheme.toUpperCase())).toEqual(Row);
-			} else if (Row.Match === "Prefix") {
+			if (Row.Body.Match === "Exact") {
+				expect(FindURISchemeRow(Row.Body.Scheme.toUpperCase())).toEqual(Row);
+			} else if (Row.Body.Match === "Prefix") {
 				expect(
-					FindURISchemeRow(Row.Scheme.replace("*", "probe")),
+					FindURISchemeRow(Row.Body.Scheme.replace("*", "probe")),
 				).toEqual(Row);
 			} else {
 				expect(FindURISchemeRow("unregistered-scheme")).toEqual(Row);
@@ -84,21 +84,21 @@ describe("generated URI-scheme registry", () => {
 	});
 
 	it("resolves exact, prefix and fallback rows ignoring case", () => {
-		expect(FindURISchemeRow("FILE").Symbol).toBe("File");
+		expect(FindURISchemeRow("FILE").Body.Symbol).toBe("File");
 
-		expect(FindURISchemeRow("vscode-userdata").Symbol).toBe(
+		expect(FindURISchemeRow("vscode-userdata").Body.Symbol).toBe(
 			"VSCodeUserData",
 		);
 
-		expect(FindURISchemeRow("vscode-chat-code-block").Symbol).toBe(
+		expect(FindURISchemeRow("vscode-chat-code-block").Body.Symbol).toBe(
 			"VSCodeFamily",
 		);
 
-		expect(FindURISchemeRow("my-extension").Symbol).toBe("Custom");
+		expect(FindURISchemeRow("my-extension").Body.Symbol).toBe("Custom");
 
-		expect(FindURISchemeRow("untitled").Authority).toBe("Forbidden");
+		expect(FindURISchemeRow("untitled").Body.Authority).toBe("Forbidden");
 
-		expect(FindURISchemeRow("untitled").Path).toBe("Opaque");
+		expect(FindURISchemeRow("untitled").Body.Path).toBe("Opaque");
 	});
 
 	it("owns the single external-open scheme predicate", () => {
@@ -261,7 +261,7 @@ describe("ResolveURIScheme adapter", () => {
 
 		expect(ResolvedFile?.Body.Scheme).toBe("file");
 
-		expect(ResolvedFile?.Body.Row.Symbol).toBe("File");
+		expect(ResolvedFile?.Body.Row.Body.Symbol).toBe("File");
 
 		expect(ResolvedFile?.Body.Valid).toBe(true);
 
@@ -287,7 +287,7 @@ describe("ResolveURIScheme adapter", () => {
 			Origin.Wind,
 		);
 
-		expect(ResolvedSky?.Body.Row.Symbol).toBe("Sky");
+		expect(ResolvedSky?.Body.Row.Body.Symbol).toBe("Sky");
 
 		expect(ResolvedSky?.Body.Valid).toBe(true);
 
@@ -305,7 +305,7 @@ describe("ResolveURIScheme adapter", () => {
 			Origin.ExtHost,
 		);
 
-		expect(ResolvedCustom?.Body.Row.Symbol).toBe("Custom");
+		expect(ResolvedCustom?.Body.Row.Body.Symbol).toBe("Custom");
 
 		expect(ResolvedCustom?.Body.OriginAllowed).toBe(true);
 	});
