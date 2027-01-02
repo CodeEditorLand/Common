@@ -9,21 +9,19 @@
 //!   `Notes`; `R44`-`R50` are the exact-dimension routes for the `IPC`, `Sky`,
 //!   `SkyVinegRPCWeb`, `VinegRPC`, `VinegRPCWeb`, `BundledVinegRPCWeb` and
 //!   `WorkerVinegRPCWeb` presets.
-//! - `Named_Rows: [Named; 35]`: the 23 route presets (dimensions in
-//!   `Presets::Const`) and 12 route aliases (`Base` names the canonical
-//!   numbered route), each with its closed `Policy`.
-//! - `Extra_Presets: [ExtraPreset; 2]`: the two Wind presets `Legacy` and
-//!   `Offline` (with `Offline.Axes.Offline = true`) that `Presets::Const`
-//!   omits; `All_Presets()` returns the 25 presets in name order and
-//!   `Preset_Shape` resolves one.
+//! - `Named_Rows: [Presets::Row; 35]`: the 23 route presets and 12 route aliases,
+//!   derived from the unified `Presets::Rows` table in `Rows()` order.
+//! - `Extra_Presets: [Presets::Row; 2]`: the two Wind presets `Legacy` and
+//!   `Offline`, derived from `Presets::Rows`; `All_Presets()` returns the 25
+//!   presets in name order and `Preset_Shape` resolves one.
 //! - `Find`, `Find_Named`, `Policy_Of`, `Shape_Of`, `Rows`, `All_Presets` and
 //!   `Validate` are the one accessor surface; `Rows()` returns the 87 `(Name,
 //!   Policy)` rows in canonical order.
 //! - `MUST` keep this file the single authored owner of the numbered-route
-//!   shapes/policies/axes, named-route policies and extra presets: Vine
-//!   `Route::Table::Routes`, Cocoon `RoutePolicies`, Wind
+//!   shapes/policies/axes, while `Presets::Rows` authors every preset, alias and
+//!   extra preset row: Vine `Route::Table::Routes`, Cocoon `RoutePolicies`, Wind
 //!   `RouteCatalog`/`RoutePresets`, Water `RouteRecord::Named_Rows` and
-//!   Maintain's route fallbacks derive from or re-export it instead of
+//!   Maintain's route fallbacks derive from or re-export these tables instead of
 //!   maintaining parallel literals.
 //!
 //! ## Limits
@@ -115,45 +113,13 @@ pub struct Descriptor {
 	pub Notes: &'static str,
 }
 
-/// One named route row: a route preset name or a route alias with its closed
-/// policy.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub struct Named {
-	/// Preset or alias name.
-	pub Name: &'static str,
+/// One named route row (a route preset or alias) in the unified
+/// `Presets::Rows` table.
+pub type Named = super::Presets::Row;
 
-	/// Closed route policy.
-	pub Policy: PolicyKind::Enum,
-
-	/// Canonical numbered route the alias maps to; empty for a preset whose
-	/// dimensions live in `Presets::Const`.
-	pub Base: &'static str,
-}
-
-/// One preset row beyond `Presets::Const`: name, dimensions and axes.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub struct ExtraPreset {
-	/// Preset name.
-	pub Name: &'static str,
-
-	/// Shell dimension.
-	pub Shell: &'static str,
-
-	/// Workbench dimension.
-	pub Workbench: &'static str,
-
-	/// Extension-host dimension.
-	pub ExtensionHost: &'static str,
-
-	/// Transport dimension.
-	pub Transport: &'static str,
-
-	/// Rest/Sky compile flavours.
-	pub Compile: &'static [&'static str],
-
-	/// Typed route axes.
-	pub Axes: Axes,
-}
+/// One extra preset row (`Legacy` or `Offline`) in the unified
+/// `Presets::Rows` table.
+pub type ExtraPreset = super::Presets::Row;
 
 /// The 52 numbered route rows: `R1`-`R50` plus the two `R24` variants.
 pub const Const: [Descriptor; 52] = [
@@ -1387,162 +1353,16 @@ pub const Const: [Descriptor; 52] = [
 	},
 ];
 
-/// The 35 named route rows: 23 route presets plus 12 route aliases.
-pub const Named_Rows: [Named; 35] = [
-	Named { Name: "Server", Policy: PolicyKind::Enum::Disabled, Base: "" },
-	Named {
-		Name: "ServerBrowser",
+/// The 35 named route rows (23 route presets plus 12 route aliases), derived
+/// from the unified `Presets::Rows` table in `Routes::Rows()` order.
+pub use super::Presets::Named_Rows;
 
-		Policy: PolicyKind::Enum::Disabled,
+/// The two extra presets `Legacy` and `Offline`, derived from `Presets::Rows`.
+pub use super::Presets::Extra_Presets;
 
-		Base: "",
-	},
-	Named { Name: "ServerNode", Policy: PolicyKind::Enum::Disabled, Base: "" },
-	Named { Name: "Static", Policy: PolicyKind::Enum::Disabled, Base: "" },
-	Named { Name: "Sidecar", Policy: PolicyKind::Enum::Loopback, Base: "" },
-	Named { Name: "Sky", Policy: PolicyKind::Enum::Loopback, Base: "" },
-	Named { Name: "Bundled", Policy: PolicyKind::Enum::Loopback, Base: "" },
-	Named { Name: "Embedded", Policy: PolicyKind::Enum::Loopback, Base: "" },
-	Named { Name: "Electron", Policy: PolicyKind::Enum::Loopback, Base: "" },
-	Named { Name: "Grove", Policy: PolicyKind::Enum::Disabled, Base: "" },
-	Named { Name: "GroveWeb", Policy: PolicyKind::Enum::Disabled, Base: "" },
-	Named { Name: "IPC", Policy: PolicyKind::Enum::Loopback, Base: "" },
-	Named { Name: "Minimal", Policy: PolicyKind::Enum::Loopback, Base: "" },
-	Named { Name: "Worker", Policy: PolicyKind::Enum::Disabled, Base: "" },
-	Named {
-		Name: "WorkerBrowser",
-
-		Policy: PolicyKind::Enum::Disabled,
-
-		Base: "",
-	},
-	Named { Name: "VinegRPC", Policy: PolicyKind::Enum::Loopback, Base: "" },
-	Named { Name: "VinegRPCWeb", Policy: PolicyKind::Enum::Loopback, Base: "" },
-	Named {
-		Name: "SkyVinegRPCWeb",
-
-		Policy: PolicyKind::Enum::Loopback,
-
-		Base: "",
-	},
-	Named {
-		Name: "BundledVinegRPCWeb",
-
-		Policy: PolicyKind::Enum::Loopback,
-
-		Base: "",
-	},
-	Named {
-		Name: "WorkerVinegRPCWeb",
-
-		Policy: PolicyKind::Enum::Disabled,
-
-		Base: "",
-	},
-	Named { Name: "Remote", Policy: PolicyKind::Enum::Remote, Base: "" },
-	Named {
-		Name: "NodeBridge",
-
-		Policy: PolicyKind::Enum::Bridge,
-
-		Base: "R24-NodeBridge",
-	},
-	Named {
-		Name: "RustParent",
-
-		Policy: PolicyKind::Enum::Loopback,
-
-		Base: "R24-RustParent",
-	},
-	Named { Name: "Headless", Policy: PolicyKind::Enum::Loopback, Base: "" },
-	Named {
-		Name: "HeadlessWorker",
-
-		Policy: PolicyKind::Enum::Disabled,
-
-		Base: "",
-	},
-	Named {
-		Name: "MultiWindow",
-
-		Policy: PolicyKind::Enum::Loopback,
-
-		Base: "R35",
-	},
-	Named {
-		Name: "MultiWorkspace",
-
-		Policy: PolicyKind::Enum::Loopback,
-
-		Base: "R36",
-	},
-	Named {
-		Name: "MultiHost",
-
-		Policy: PolicyKind::Enum::Loopback,
-
-		Base: "R37",
-	},
-	Named { Name: "Portable", Policy: PolicyKind::Enum::Loopback, Base: "R39" },
-	Named { Name: "Offline", Policy: PolicyKind::Enum::Loopback, Base: "R40" },
-	Named {
-		Name: "HotReload",
-
-		Policy: PolicyKind::Enum::Loopback,
-
-		Base: "R41",
-	},
-	Named { Name: "Smoke", Policy: PolicyKind::Enum::Loopback, Base: "R42" },
-	Named {
-		Name: "WebWorker",
-
-		Policy: PolicyKind::Enum::Disabled,
-
-		Base: "R10",
-	},
-	Named { Name: "GroveWASM", Policy: PolicyKind::Enum::Disabled, Base: "R6" },
-	Named {
-		Name: "InProcess",
-
-		Policy: PolicyKind::Enum::Loopback,
-
-		Base: "R32",
-	},
-];
-
-/// The two Wind presets `Presets::Const` omits: `Legacy` and `Offline`.
-pub const Extra_Presets: [ExtraPreset; 2] = [
-	ExtraPreset {
-		Name: "Legacy",
-
-		Shell: "Tauri",
-
-		Workbench: "Sky",
-
-		ExtensionHost: "CocoonNode",
-
-		Transport: "TauriEvents",
-
-		Compile: &["Static", "ExtensionHost"],
-
-		Axes: Axes::None,
-	},
-	ExtraPreset {
-		Name: "Offline",
-
-		Shell: "Browser",
-
-		Workbench: "Bundled",
-
-		ExtensionHost: "CocoonNode",
-
-		Transport: "None",
-
-		Compile: &["Static", "ExtensionHost"],
-
-		Axes: Axes { Hosts: "", Windows: "", Workspace: "", Offline: true },
-	},
-];
+/// The representative Wind route id for each of the 23 route presets, derived
+/// from `Presets::Rows`.
+pub use super::Presets::Representative;
 
 /// One resolved route shape row.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -1619,20 +1439,16 @@ pub fn Policy_Of(Name: &str) -> Option<PolicyKind::Enum> {
 /// `Presets::Const` rows plus `Extra_Presets`).
 pub fn Preset_Shape(Name: &str) -> Option<PresetRow> {
 	if let Some(Preset) =
-		super::Presets::Const.iter().find(|Each| Each.0 == Name)
+		super::Presets::Const.iter().find(|Each| Each.Name == Name)
 	{
 		return Some(PresetRow {
-			Name: Preset.0,
-			Shell: Preset.1,
-			Workbench: Preset.2,
-			ExtensionHost: Preset.3,
-			Transport: Preset.4,
-			Compile: Preset
-				.5
-				.split(',')
-				.filter(|Each| !Each.is_empty())
-				.collect(),
-			Axes: Axes::None,
+			Name: Preset.Name,
+			Shell: Preset.Shell,
+			Workbench: Preset.Workbench,
+			ExtensionHost: Preset.ExtensionHost,
+			Transport: Preset.Transport,
+			Compile: Preset.Compile.to_vec(),
+			Axes: Preset.Axes,
 		});
 	}
 
@@ -1656,7 +1472,7 @@ pub fn Preset_Shape(Name: &str) -> Option<PresetRow> {
 pub fn All_Presets() -> Vec<PresetRow> {
 	let mut Rows: Vec<PresetRow> = super::Presets::Const
 		.iter()
-		.filter_map(|Each| Preset_Shape(Each.0))
+		.filter_map(|Each| Preset_Shape(Each.Name))
 		.collect();
 
 	for Extra in Extra_Presets.iter() {
@@ -1703,36 +1519,6 @@ pub fn Shape_Of(Name: &str) -> Option<Shape> {
 	None
 }
 
-/// The representative Wind route id for each of the 23 route presets.
-///
-/// `ServerNode` maps to `R1` (the wired pure Node server route); `R33` is the
-/// Headless route (`Workbench=None`), never a server workbench.
-pub const Representative: [(&str, &str); 23] = [
-	("Bundled", "R14"),
-	("BundledVinegRPCWeb", "R49"),
-	("Electron", "R7"),
-	("Embedded", "R30"),
-	("Grove", "R6"),
-	("GroveWeb", "R18"),
-	("Headless", "R33"),
-	("HeadlessWorker", "R34"),
-	("IPC", "R44"),
-	("Minimal", "R31"),
-	("Remote", "R12"),
-	("Server", "R2"),
-	("ServerBrowser", "R1"),
-	("ServerNode", "R1"),
-	("Sidecar", "R3"),
-	("Sky", "R45"),
-	("SkyVinegRPCWeb", "R46"),
-	("Static", "R4"),
-	("VinegRPC", "R47"),
-	("VinegRPCWeb", "R48"),
-	("Worker", "R10"),
-	("WorkerBrowser", "R23"),
-	("WorkerVinegRPCWeb", "R50"),
-];
-
 /// The representative Wind route id for one preset; unknown names fall back to
 /// `R3`.
 pub fn Representative_Of(Name: &str) -> &'static str {
@@ -1756,6 +1542,8 @@ pub fn Rows() -> Vec<(&'static str, PolicyKind::Enum)> {
 /// Validates the canonical route table: unique identities, closed policies,
 /// known bases, known presets and unique extra presets.
 pub fn Validate() -> Result<(), String> {
+	super::Presets::Validate()?;
+
 	super::Dimension::Validate()?;
 
 	for (Index, Row) in Const.iter().enumerate() {
@@ -1806,7 +1594,7 @@ pub fn Validate() -> Result<(), String> {
 					));
 				}
 			}
-		} else if !super::Presets::Const.iter().any(|Each| Each.0 == Row.Name) {
+		} else if !super::Presets::Const.iter().any(|Each| Each.Name == Row.Name) {
 			return Err(format!(
 				"named route {} has no preset or base",
 				Row.Name
@@ -1825,7 +1613,7 @@ pub fn Validate() -> Result<(), String> {
 			return Err(format!("extra preset {} has an empty field", Index));
 		}
 
-		if super::Presets::Const.iter().any(|Each| Each.0 == Row.Name) {
+		if super::Presets::Const.iter().any(|Each| Each.Name == Row.Name) {
 			return Err(format!("extra preset {} shadows a preset", Row.Name));
 		}
 
@@ -1846,7 +1634,7 @@ pub fn Validate() -> Result<(), String> {
 			));
 		}
 
-		if !super::Presets::Const.iter().any(|Each| Each.0 == Row.0) {
+		if !super::Presets::Const.iter().any(|Each| Each.Name == Row.0) {
 			return Err(format!(
 				"representative row {} names an unknown preset",
 				Row.0
@@ -1865,17 +1653,17 @@ pub fn Validate() -> Result<(), String> {
 		}
 
 		if let (Some(Preset), Some(Route)) = (
-			super::Presets::Const.iter().find(|Each| Each.0 == Row.0),
+			super::Presets::Const.iter().find(|Each| Each.Name == Row.0),
 			Find(Row.1),
 		) {
-			if Preset.3 != Route.ExtensionHost {
+			if Preset.ExtensionHost != Route.ExtensionHost {
 				return Err(format!(
 					"representative row {}: preset ExtensionHost={} disagrees with route {} ExtensionHost={}",
-					Row.0, Preset.3, Row.1, Route.ExtensionHost
+					Row.0, Preset.ExtensionHost, Row.1, Route.ExtensionHost
 				));
 			}
 
-			if Preset.2 == "Server" {
+			if Preset.Workbench == "Server" {
 				let Server_Compile =
 					Route.Compile.iter().any(|Each| *Each == "Server")
 						&& !Route.Compile.iter().any(|Each| {
@@ -1928,15 +1716,15 @@ pub fn Validate() -> Result<(), String> {
 	for Preset in super::Presets::Const.iter() {
 		if !Named_Rows
 			.iter()
-			.any(|Each| Each.Base.is_empty() && Each.Name == Preset.0)
+			.any(|Each| Each.Base.is_empty() && Each.Name == Preset.Name)
 		{
-			return Err(format!("preset {} has no named route row", Preset.0));
+			return Err(format!("preset {} has no named route row", Preset.Name));
 		}
 
-		if !Representative.iter().any(|Each| Each.0 == Preset.0) {
+		if !Representative.iter().any(|Each| Each.0 == Preset.Name) {
 			return Err(format!(
 				"preset {} has no representative route row",
-				Preset.0
+				Preset.Name
 			));
 		}
 	}

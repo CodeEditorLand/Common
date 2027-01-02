@@ -5,6 +5,10 @@
 //! - Every `Const` is the repository-relative path of one build input or
 //!   generated artifact, derived from `Table::Rows::All` through
 //!   `Resolve::Relative` (no second literal).
+//! - `StoreFile::{Selector, Derived_Selector, Is_Selector, Has_Selector,`
+//!   `Starts_With_Store}`: canonical `Target/Knowledge.redb#<Selector>`
+//!   construction and predicates from the path `Const` and the Store kind rows
+//!   (no second store path or selector literal).
 //! - `ProfileOutputDirectory(Profile) -> String`: the repository-relative
 //!   `Target/<profile>` output directory the build plan (`land.build-plan/1`)
 //!   resolves from a Cargo profile.
@@ -28,6 +32,33 @@ pub mod StoreFile {
 	/// The knowledge store file under the repository target directory.
 	pub const Const: &str =
 		super::super::Resolve::Relative(super::super::Entry::StoreFile);
+
+	/// Canonical store selector `<StoreFile>#<Label>` for one store section.
+	pub fn Selector(Label: &str) -> String {
+		format!("{}#{}", Const, Label)
+	}
+
+	/// Canonical derived-kind selector `<StoreFile>#Derived<Kind>` from the
+	/// Store kind row.
+	pub fn Derived_Selector(Kind: Store::Derived::Kind::DerivedKindEnum) -> String {
+		Selector(&Kind.Selector_Key())
+	}
+
+	/// Whether `Path` is a store selector (`<StoreFile>#...`).
+	pub fn Has_Selector(Path: &str) -> bool {
+		Path.strip_prefix(Const)
+			.is_some_and(|Rest| Rest.starts_with('#'))
+	}
+
+	/// Whether `Path` is the store file itself or one of its selectors.
+	pub fn Is_Selector(Path: &str) -> bool {
+		Path == Const || Has_Selector(Path)
+	}
+
+	/// Whether `Path` starts with the store file path (legacy prefix test).
+	pub fn Starts_With_Store(Path: &str) -> bool {
+		Path.starts_with(Const)
+	}
 }
 
 /// The generated-artifact root.
