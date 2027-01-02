@@ -1,9 +1,13 @@
 //! # Route::Project::Dimension_TypeScript: Renders one Wind route-dimension TypeScript value union from the canonical
 
 /// Renders one Wind route-dimension TypeScript value union from the canonical
-/// closed enum family (`Shell`, `Workbench`, `ExtensionHost`, `Transport`).
-/// The Maintain `CodegenRoute` generator writes the result to Wind's
-/// `Source/Configuration/Route/Dimension/<Name>Value.ts`.
+/// closed enum family (`Shell`, `Workbench`, `ExtensionHost`, `Transport`,
+/// `Compile`) through typed `Syntactic::TypeScript::Emit::Module` sections: the
+/// authored JSDoc label, the non-exported `Dimension<Name>Value` literal-union
+/// type alias and the local `export type { Dimension<Name>Value as default }`
+/// re-export. The Maintain `CodegenRoute` generator writes the result to Wind's
+/// `Source/Configuration/Route/Dimension/<Name>Value.ts` (the canonical
+/// `Dimension<Name>Value` alias matches the checked-in Wind projections).
 pub fn Fn(Name: &str) -> Option<String> {
 	let (Label, Values): (&str, Vec<&'static str>) = match Name {
 		"Shell" => {
@@ -59,27 +63,30 @@ pub fn Fn(Name: &str) -> Option<String> {
 		_ => return None,
 	};
 
-	let mut Out = String::new();
+	let Alias = format!("Dimension{Name}Value");
 
-	let _ = writeln!(Out, "/** {Label} */\n");
+	let Doc = format!("/** {Label} */");
 
-	let _ = writeln!(Out, "type Type =");
+	let Members: Vec<Type> = Values
+		.iter()
+		.map(|Each| Type::Literal((*Each).to_string()))
+		.collect();
 
-	for (Index, Value) in Values.iter().enumerate() {
-		let _ = writeln!(
-			Out,
-			"\t| \"{}\"{}",
-			Value,
-			match Index + 1 == Values.len() {
-				true => ";",
-				false => "",
-			}
-		);
-	}
+	let Sections = vec![
+		Section::Type_Alias_Typed(
+			&Alias,
+			false,
+			Type::Union(Members),
+			Some(&Doc),
+			Vec::new(),
+		),
+		Section::Export_Named(&[(&Alias, Some("default"))], true),
+	];
 
-	let _ = write!(Out, "\nexport type {{ Type as default }};\n");
-
-	Some(Out)
+	Module::Fn(Sections).ok()
 }
 
-use std::fmt::Write as _;
+use Syntactic::TypeScript::{
+	Emit::{Module, Section},
+	Model::Type::TypeScriptModelEnum as Type,
+};

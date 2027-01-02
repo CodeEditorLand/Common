@@ -1,59 +1,284 @@
 //! # Route::Project::ProfileRoutes: Renders Wind's `ProfileRoutes.ts` projection: every build profile mapped
 
 /// Renders Wind's `ProfileRoutes.ts` projection: every build profile mapped
-/// onto its representative route id.
+/// onto its representative route id through typed `Syntactic::TypeScript::Emit`
+/// sections: the authored header, Container import, `RouteRowBody`/`RouteRowKind`
+/// interfaces, `RouteRow` alias, `CreateRouteRow` OXC arrow, `RouteOrigin` const,
+/// typed row table, `Object.fromEntries` map callback and default export.
 pub fn Fn() -> String {
 	let Source = "Common::Domain::Route::Routes";
 
-	let mut Out = String::new();
-
-	Out.push_str(&Header::Fn(
+	let Header_Text = Header::Fn(
 		"Wind/Source/Configuration/Route/Value/ProfileRoutes.ts",
 		"route id each build profile resolves to.",
 		Source,
 		"Configuration/Route/Value/ProfileRoutes",
-	));
+	);
 
-	Out.push_str(crate::Generated::TS_Container_Import);
+	let Allocator = Allocator::default();
 
-	Out.push_str("/** Typed body of one profile route row: the flat wire key `Profile` stays verbatim. */\n");
+	let Builder = AstBuilder::new(&Allocator);
 
-	Out.push_str("export interface RouteRowBody {\n\treadonly Profile: string;\n\n\treadonly RouteID: string;\n}\n\n");
-
-	Out.push_str(Kind_Block::Fn());
-
-	Out.push_str(&Origin_Line::Fn(Source));
-
-	Out.push_str("/** Canonical profile route rows: `ProfileRoute:<Profile>` mapped to its representative route id. */\n");
-
-	Out.push_str("export const ProfileRouteRows: readonly RouteRow[] = [\n");
-
-	for (Profile, Preset) in super::super::Profiles::Const {
-		let Body = format!(
-			"Profile: \"{}\", RouteID: \"{}\"",
-			Quote::Fn(Profile),
-			Quote::Fn(Routes::Representative_Of::Fn(Preset))
+	let Create_Container = {
+		let Row_Kind = TSType::new_ts_type_reference(
+			SPAN,
+			TSTypeName::new_identifier_reference(
+				SPAN,
+				Allocator.alloc_str("RouteRowKind"),
+				&Builder,
+			),
+			None,
+			&Builder,
 		);
 
-		let _ = write!(
-			Out,
-			"\tCreateRouteRow(\"ProfileRoute:{}\", {{ {} }}, {}),\n",
-			Quote::Fn(Profile),
-			Body,
-			Context_Slot::Fn(Profile, "ProfileRoute", "")
-		);
-	}
+		let mut Type_Args: OxcVec<'_, TSType<'_>> = OxcVec::new_in(&Builder);
 
-	Out.push_str("];\n\n");
+		Type_Args.push(Row_Kind);
 
-	Out.push_str("/** Flat wire keys (profile names) mapped verbatim to canonical rows. */\n");
+		let Type_Arguments =
+			TSTypeParameterInstantiation::boxed(SPAN, Type_Args, &Builder);
 
-	Out.push_str("export const ProfileRoutes: Readonly<Record<string, RouteRow>> = Object.fromEntries(\n\tProfileRouteRows.map((Row): [string, RouteRow] => [Row.Body.Profile, Row]),\n);\n\nexport default ProfileRoutes;\n");
+		let mut Args: OxcVec<'_, Argument<'_>> = OxcVec::new_in(&Builder);
 
-	Out
+		for Name in ["NoticeID", "Body", "Slots"] {
+			Args.push(Argument::from(Expression::new_identifier(
+				SPAN,
+				Allocator.alloc_str(Name),
+				&Builder,
+			)));
+		}
+
+		Expression::new_call_expression(
+			SPAN,
+			Expression::new_identifier(
+				SPAN,
+				Allocator.alloc_str("CreateContainer"),
+				&Builder,
+			),
+			Some(Type_Arguments),
+			Args,
+			false,
+			&Builder,
+		)
+	};
+
+	let Rows: Vec<Value> = super::super::Profiles::Const
+		.iter()
+		.map(|(Profile, Preset)| {
+			Value::Call {
+				Name: String::from("CreateRouteRow"),
+				Generic: Vec::new(),
+				Args: vec![
+					Value::String(format!("ProfileRoute:{Profile}")),
+					Value::InlineObject(vec![
+						(
+							String::from("Profile"),
+							Value::String((*Profile).to_string()),
+						),
+						(
+							String::from("RouteID"),
+							Value::String(
+								Routes::Representative_Of::Fn(*Preset).to_string(),
+							),
+						),
+					]),
+					Context_Slot::Value(*Profile, "ProfileRoute", ""),
+				],
+			}
+		})
+		.collect();
+
+	let Mapper = Value::Arrow {
+		Params: vec![Arrow_Param {
+			Name: String::from("Row"),
+			Type: None,
+			Optional: false,
+		}],
+
+		Return_Type: Some(Type::Tuple(vec![
+			Type::Named(String::from("string")),
+			Type::Named(String::from("RouteRow")),
+		])),
+
+		Body: Box::new(Value::InlineArray(vec![
+			Value::Member {
+				Object: Box::new(Value::Member {
+					Object: Box::new(Value::Reference(String::from("Row"))),
+					Property: String::from("Body"),
+				}),
+				Property: String::from("Profile"),
+			},
+			Value::Reference(String::from("Row")),
+		])),
+	};
+
+	let Map = Value::Member_Call {
+		Object: Box::new(Value::Reference(String::from("Object"))),
+		Property: String::from("fromEntries"),
+		Generic: Vec::new(),
+		Args: vec![Value::Member_Call {
+			Object: Box::new(Value::Reference(String::from("ProfileRouteRows"))),
+			Property: String::from("map"),
+			Generic: Vec::new(),
+			Args: vec![Mapper],
+		}],
+	};
+
+	let Origin = Value::InlineObject(vec![
+		(String::from("Certificate"), Value::String(String::new())),
+		(
+			String::from("Generator"),
+			Value::String(String::from("Maintain Codegen Route")),
+		),
+		(String::from("Source"), Value::String(Source.to_string())),
+		(String::from("UpstreamDigest"), Value::String(String::new())),
+		(String::from("UpstreamVersion"), Value::String(String::new())),
+	]);
+
+	let Sections = vec![
+		Section::Text(&Header_Text),
+		Section::Import_Specifiers(
+			"@codeeditorland/common/Target/Function/Container.js",
+			false,
+			&[
+				("CreateContainer", None, false),
+				("Container", None, true),
+				("ContainerSlots", None, true),
+				("Kind", None, true),
+				("NoFacets", None, true),
+				("NoticeID", None, true),
+			],
+		),
+		Section::Interface_Typed(
+			"RouteRowBody",
+			true,
+			&[],
+			vec![
+				Section::Property(
+					"Profile",
+					Type::Named(String::from("string")),
+					false,
+					true,
+					None,
+				),
+				Section::Property(
+					"RouteID",
+					Type::Named(String::from("string")),
+					false,
+					true,
+					None,
+				),
+			],
+			Some("/** Typed body of one profile route row: the flat wire key `Profile` stays verbatim. */"),
+			Vec::new(),
+		),
+		Section::Interface_Typed(
+			"RouteRowKind",
+			true,
+			&["Kind"],
+			vec![
+				Section::Property(
+					"Body",
+					Type::Named(String::from("RouteRowBody")),
+					false,
+					true,
+					None,
+				),
+				Section::Property(
+					"Name",
+					Type::Literal(String::from("RouteRow")),
+					false,
+					true,
+					None,
+				),
+				Section::Property(
+					"Facets",
+					Type::Named(String::from("NoFacets")),
+					false,
+					true,
+					None,
+				),
+			],
+			None,
+			Vec::new(),
+		),
+		Section::Type_Alias(
+			"RouteRow",
+			true,
+			Type::Generic(
+				String::from("Container"),
+				vec![Type::Named(String::from("RouteRowKind"))],
+			),
+		),
+		Section::Arrow(
+			"CreateRouteRow",
+			true,
+			None,
+			&[
+				Function_Param::New("NoticeID", "NoticeID"),
+				Function_Param::New("Body", "RouteRowBody"),
+				Function_Param::New_Default(
+					"Slots",
+					"ContainerSlots<RouteRowKind>",
+					Value::InlineObject(Vec::new()),
+				),
+			],
+			Some("RouteRow"),
+			ArrowFunctionBody::from(Create_Container),
+			&Allocator,
+		),
+		Section::Const(
+			"RouteOrigin",
+			false,
+			None,
+			None,
+			Value::AsConst(Box::new(Origin)),
+		),
+		Section::Const(
+			"ProfileRouteRows",
+			true,
+			Some("/** Canonical profile route rows: `ProfileRoute:<Profile>` mapped to its representative route id. */"),
+			Some("readonly RouteRow[]"),
+			Value::Array_Inline(Rows),
+		),
+		Section::Const(
+			"ProfileRoutes",
+			true,
+			Some("/** Flat wire keys (profile names) mapped verbatim to canonical rows. */"),
+			Some("Readonly<Record<string, RouteRow>>"),
+			Map,
+		),
+		Section::Default_Export(None, Value::Reference(String::from("ProfileRoutes"))),
+	];
+
+	Module::Fn(Sections).expect("ProfileRoutes TypeScript module renders")
 }
 
 use super::super::Routes;
-use std::fmt::Write as _;
+use super::Support::Text::{Context_Slot, Header};
 
-use super::Support::Text::{Quote, Header, Origin_Line, Kind_Block, Context_Slot};
+use Syntactic::TypeScript::{
+	Emit::{
+		Declaration::Param::Function_Param,
+		Module, Section,
+	},
+	Model::{
+		Type::TypeScriptModelEnum as Type,
+		Value::{Arrow_Param, ModelValueEnum as Value},
+	},
+	Oxc::{
+		Allocator, SPAN,
+		Ast::{
+			ast::{
+				Argument,
+				ArrowFunctionBody,
+				Expression,
+				TSType,
+				TSTypeName,
+				TSTypeParameterInstantiation,
+			},
+			builder::AstBuilder,
+		},
+		Vec as OxcVec,
+	},
+};
