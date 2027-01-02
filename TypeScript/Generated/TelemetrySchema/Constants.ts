@@ -15,8 +15,5 @@
  *
  * - Generated: edit the schema in `Element/Common/Configuration/Source/Communication/Telemetry/Schema.rs` and rebuild Common.
  */
-
 export const TelemetrySchemaVersion = "1.0.0" as const;
-
 export const TelemetrySchemaDigest = "fffba3b2de6c78d9" as const;
-
