@@ -1,4 +1,4 @@
-//! # Common::Test::Wire::Acronym::URI_Fields_Use_CamelCase_And_Accept_Legacy
+//! # Common::Test::Wire::Acronym::URI_Fields_Use_CamelCase_And_Accept_Legacy: `ChatResource::URI`, `FileRenamePair::{OldURI, NewURI}`, `WorkspaceFolder::URI` and `Location::URI` serialize under the JS camelCase spelling, never emit the
 //!
 //! ## Contract
 //!

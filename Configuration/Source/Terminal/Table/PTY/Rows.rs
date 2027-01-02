@@ -15,7 +15,7 @@ pub const Const: &[super::super::super::PTY::Row] = &[
 
 		Spawn: "portable_pty::NativePtySystem::openpty + CommandBuilder::spawn_command",
 
-		Upstream: "Land TerminalProvider/Contract/ImplTerminalProvider.rs:272-289",
+		Upstream: "Land TerminalProvider/Contract/ImplTerminalProvider/Lifecycle/CreateTerminal.rs:259-276",
 	},
 	super::super::super::PTY::Row {
 		ID: "node-pty",

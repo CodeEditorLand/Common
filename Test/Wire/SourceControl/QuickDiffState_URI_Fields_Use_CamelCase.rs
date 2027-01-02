@@ -1,4 +1,4 @@
-//! # Common::Test::Wire::SourceControl::QuickDiffState_URI_Fields_Use_CamelCase
+//! # Common::Test::Wire::SourceControl::QuickDiffState_URI_Fields_Use_CamelCase: `QuickDiffState::QuickDiffQuickDiffState` serializes `modifiedUri` and `originalUri`, never emits `modifiedURI`/`originalURI`, and accepts the legacy spellings
 //!
 //! ## Contract
 //!

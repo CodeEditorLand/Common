@@ -1,40 +1,19 @@
-//! # Transport::Policy::Render::Writer::RustColumn: append one packed Rust numeric column
+//! # Transport::Policy::Render::Writer::RustColumn: render one packed Rust numeric column
 
-/// Append one packed Rust numeric column, sixteen values per line.
-pub fn Fn<T: std::fmt::Display>(
-	Out: &mut String,
+/// Render one packed `u32` numeric column declaration as `quote!` tokens.
+pub fn Fn(Name: &str, Values: &[u32]) -> TokenStream {
+	let Name_Ident = Hosted::Code::Ident::Fn(Name);
 
-	Name: &str,
+	let Literals: Vec<proc_macro2::Literal> = Values
+		.iter()
+		.map(|Value| proc_macro2::Literal::u32_unsuffixed(*Value))
+		.collect();
 
-	Type: &str,
-
-	Values: &[T],
-) {
-	Out.push_str("const ");
-
-	Out.push_str(Name);
-
-	Out.push_str(":&[");
-
-	Out.push_str(Type);
-
-	Out.push_str("] = &[\n");
-
-	for Chunk in Values.chunks(16) {
-		Out.push('\t');
-
-		for (Position, Value) in Chunk.iter().enumerate() {
-			if Position > 0 {
-				Out.push_str(", ");
-			}
-
-			let _ = write!(Out, "{Value}");
-		}
-
-		Out.push_str(",\n");
+	quote! {
+		const #Name_Ident:&[u32] = &[ #(#Literals),* ];
 	}
-
-	Out.push_str("];\n\n");
 }
 
-use std::fmt::Write as _;
+use proc_macro2::TokenStream;
+
+use quote::quote;

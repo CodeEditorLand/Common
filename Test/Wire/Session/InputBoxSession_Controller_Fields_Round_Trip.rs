@@ -1,4 +1,4 @@
-//! # Common::Test::Wire::Session::InputBoxSession_Controller_Fields_Round_Trip
+//! # Common::Test::Wire::Session::InputBoxSession_Controller_Fields_Round_Trip: the live-controller fields serialize under `valueSelection` (a two-number array) and `busy`; a default session omits both and keeps eight historic fields
 //!
 //! ## Contract
 //!

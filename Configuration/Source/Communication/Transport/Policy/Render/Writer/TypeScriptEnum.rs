@@ -1,38 +1,32 @@
-//! # Transport::Policy::Render::Writer::TypeScriptEnum: append one generated TypeScript enum object and type alias
+//! # Transport::Policy::Render::Writer::TypeScriptEnum: build one generated TypeScript enum object and type alias
 
-/// Append one generated TypeScript enum object and type alias.
-pub fn Fn(Out: &mut String, Name: &str, Variants: &[(&str, &str)]) {
-	Out.push_str("export const ");
+/// Build the enum object section and its paired type-alias section.
+pub fn Fn(Name: &str, Variants: &[(&str, &str)]) -> [ModuleSection; 2] {
+	let Members: Vec<(String, Value)> = Variants
+		.iter()
+		.map(|(Variant, Text)| ((*Variant).to_string(), Value::String((*Text).to_string())))
+		.collect();
 
-	Out.push_str(Name);
+	let Value_Section = Section::Const(
+		Name,
+		true,
+		None,
+		None,
+		Value::AsConst(Box::new(Value::Object_Spaced(Members))),
+	);
 
-	Out.push_str(" = {\n");
+	let Alias = Type::Named(["(typeof ", Name, ")[keyof typeof ", Name, "]"].join(""));
 
-	for (Variant, Text) in Variants {
-		Out.push('\t');
+	let Type_Section = Section::Type_Alias(Name, true, Alias);
 
-		Out.push_str(Variant);
-
-		Out.push_str(": \"");
-
-		Out.push_str(&Hosted::Escape::Rust::Fn(Text));
-
-		Out.push_str("\",\n\n");
-	}
-
-	Out.push_str("} as const;\n\n");
-
-	Out.push_str("export type ");
-
-	Out.push_str(Name);
-
-	Out.push_str(" = (typeof ");
-
-	Out.push_str(Name);
-
-	Out.push_str(")[keyof typeof ");
-
-	Out.push_str(Name);
-
-	Out.push_str("];\n\n");
+	[Value_Section, Type_Section]
 }
+
+use Syntactic::TypeScript::{
+	Emit::Section,
+	Model::{
+		Module::Section::ModuleSection,
+		Type::TypeScriptModelEnum as Type,
+		Value::ModelValueEnum as Value,
+	},
+};

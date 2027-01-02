@@ -53,6 +53,10 @@ Console = { workspace = true }
 Hosted = { workspace = true }
 Lexeme = { workspace = true }
 Store = { workspace = true }
+# The Transport Policy renderers compose the generated TypeScript through
+# Syntactic::TypeScript::Emit and the generated Rust through Hosted::Code
+# tokens; both the library and Configuration/Build.rs compile them.
+Syntactic = { workspace = true }
 
 # --- External crates ---
 anyhow = { workspace = true }
@@ -61,10 +65,13 @@ base64 = { workspace = true }
 bbtree = { workspace = true }
 futures = { workspace = true }
 log = { workspace = true }
+proc-macro2 = { workspace = true }
+quote = { workspace = true }
 rand = { workspace = true }
 ring = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }
+syn = { workspace = true }
 # Common only names `tauri::Error` (Runtime/Error.rs). Declaring wry /
 # tray-icon / devtools / rustls-tls / compression here used to re-enable
 # those features for the whole workspace build (Cargo features are additive),
@@ -80,6 +87,13 @@ Carrier = { workspace = true }
 serde = { workspace = true }
 Hosted = { workspace = true }
 Identity = { workspace = true }
+# Configuration/Build.rs includes the Transport Policy renderers through the
+# `TransportPolicy` module; they share the Syntactic TypeScript emitter and
+# the Hosted::Code token/Literal helpers (syn/quote/proc-macro2).
+Syntactic = { workspace = true }
+proc-macro2 = { workspace = true }
+quote = { workspace = true }
+syn = { workspace = true }
 
 [dev-dependencies]
 TestSupport = { workspace = true }

@@ -1,3 +1,5 @@
+//! # Common::ObjectOwnership::Test: duplicate prefixes and a missing family row are refused by the validator (L2, L5, L7)
+
 use super::{Dom, Family, Find, IDShape, Table, Validate};
 
 #[test]

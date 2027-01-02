@@ -1,4 +1,4 @@
-//! # Common::Test::Boundary::Research_Files_Exclude_Product_Source_And_Allowed_Paths
+//! # Common::Test::Boundary::Research_Files_Exclude_Product_Source_And_Allowed_Paths: research files exclude product source and allowed paths
 
 #[test]
 fn Fn() {

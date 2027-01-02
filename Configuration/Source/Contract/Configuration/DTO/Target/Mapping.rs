@@ -1,30 +1,25 @@
 //! # Configuration::DTO::Target::Mapping: three contracts, three numberings
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The checked translation between the target numbering Common declares and the
-//! two upstream numberings that share the same name:
+//! - The checked translation between the target numbering Common declares and
+//!   the two upstream numberings that share the same name:
+//!   - Common's own `Enum`, the value that crosses the IPC boundary.
+//!   - VS Code's internal `ConfigurationTarget` (`platform/configuration`).
+//!   - The public extension API `ConfigurationTarget` (`vscode.d.ts`).
+//! - The three disagree: `3` is `Workspace` in Common, `UserLocal` internally
+//!   and `WorkspaceFolder` in the public API. A numeric cast therefore selects
+//!   a different settings destination depending on which side reads it, and a
+//!   silent default would write to the wrong file. The translation is explicit
+//!   and partial: a meaning with no counterpart returns `None`, never a guess.
+//! - Exports: `ToInternal`, `FromInternal`, `ToPublic`.
 //!
-//! - Common's own `Enum`, the value that crosses the IPC boundary.
-//! - VS Code's internal `ConfigurationTarget` (`platform/configuration`).
-//! - The public extension API `ConfigurationTarget` (`vscode.d.ts`).
-//!
-//! ## Why it exists
-//!
-//! The three disagree. `3` is `Workspace` in Common, `UserLocal` internally and
-//! `WorkspaceFolder` in the public API. A numeric cast therefore selects a
-//! different settings destination depending on which side reads it, and a
-//! silent default would write to the wrong file. The translation is explicit
-//! and partial: a meaning with no counterpart returns `None`, never a guess.
-//!
-//! ## What it refuses
+//! ## Limits
 //!
 //! - A cast: every conversion goes through one of the functions below.
 //! - A default: an unmapped value is `None`, not `User` or `Workspace`.
 //! - A guessed `Global`: the public target depends on profile context, so
 //!   `ToPublic` only maps the two targets whose meaning is unconditional.
-//!
-//! Exports: `ToInternal`, `FromInternal`, `ToPublic`.
 
 use super::Enum;
 

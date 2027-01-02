@@ -27,8 +27,9 @@
 //!   the upstream/Land order.
 //! - `MUST` keep every consumer on these owners: Mountain's
 //!   `Environment::Runtime::Terminal::{Discovery,Profiles,Computation}` are
-//!   thin adapters over `Resolve`, Mountain's `ImplTerminalProvider` calls
-//!   `Environment::Merge`, and TypeScript consumers read the generated
+//!   thin adapters over `Resolve`, Mountain's
+//!   `ImplTerminalProvider::Lifecycle::CreateTerminal` calls `Environment::Merge`,
+//!   and TypeScript consumers read the generated
 //!   `Element/Common/TypeScript/Generated/TerminalRegistry.ts` projection.
 //!
 //! ## Limits

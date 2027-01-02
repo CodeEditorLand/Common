@@ -17,7 +17,7 @@ pub const Const: &[super::super::super::Environment::Row] = &[
 
 		Implemented: true,
 
-		Upstream: "vs/base/common/processes.ts:123-136 (sanitizeProcessEnvironment); Land TerminalProvider/Contract/ImplTerminalProvider.rs strips VSCODE_*",
+		Upstream: "vs/base/common/processes.ts:123-136 (sanitizeProcessEnvironment); Land TerminalProvider/Contract/ImplTerminalProvider/Lifecycle/CreateTerminal.rs strips VSCODE_*",
 	},
 	super::super::super::Environment::Row {
 		Key: "ELECTRON_",
@@ -34,7 +34,7 @@ pub const Const: &[super::super::super::Environment::Row] = &[
 
 		Implemented: true,
 
-		Upstream: "vs/base/common/processes.ts:123-136 (sanitizeProcessEnvironment); Land TerminalProvider/Contract/ImplTerminalProvider.rs strips ELECTRON_*",
+		Upstream: "vs/base/common/processes.ts:123-136 (sanitizeProcessEnvironment); Land TerminalProvider/Contract/ImplTerminalProvider/Lifecycle/CreateTerminal.rs strips ELECTRON_*",
 	},
 	super::super::super::Environment::Row {
 		Key: "TERM_PROGRAM",
@@ -119,7 +119,7 @@ pub const Const: &[super::super::super::Environment::Row] = &[
 
 		Implemented: true,
 
-		Upstream: "vs/platform/terminal/node/ptyService.ts (node-pty xterm-256color); Land TerminalProvider/Contract/ImplTerminalProvider.rs",
+		Upstream: "vs/platform/terminal/node/ptyService.ts (node-pty xterm-256color); Land TerminalProvider/Contract/ImplTerminalProvider/Lifecycle/CreateTerminal.rs",
 	},
 	super::super::super::Environment::Row {
 		Key: "VSCODE_NONCE",

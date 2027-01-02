@@ -1,4 +1,4 @@
-//! # Common::Test::Wire::SourceControl::Resource_ResourceURI_Alias_Round_Trips
+//! # Common::Test::Wire::SourceControl::Resource_ResourceURI_Alias_Round_Trips: `Resource::DTOResource` serializes `resourceUri` (never `resourceURI`) and accepts the legacy `resourceURI` spelling
 //!
 //! ## Contract
 //!

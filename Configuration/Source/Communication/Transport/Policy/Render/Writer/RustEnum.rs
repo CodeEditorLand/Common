@@ -1,66 +1,54 @@
-//! # Transport::Policy::Render::Writer::RustEnum: append one generated Rust enum with All and As_Str
+//! # Transport::Policy::Render::Writer::RustEnum: render one generated Rust enum with All and As_Str
 
-/// Append one generated Rust enum with `All` and `As_Str`.
-pub fn Fn(Out: &mut String, Name: &str, Variants: &[(&str, &str)]) {
-	Out.push_str("#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]\n");
+/// Render one generated Rust enum with `All` and `As_Str` as `quote!` tokens.
+pub fn Fn(Name: &str, Variants: &[(&str, &str)]) -> TokenStream {
+	let Name_Ident = Hosted::Code::Ident::Fn(Name);
 
-	Out.push_str("pub enum ");
+	let Variants_Ident: Vec<Ident> = Variants
+		.iter()
+		.map(|(Variant, _)| Hosted::Code::Ident::Fn(Variant))
+		.collect();
 
-	Out.push_str(Name);
+	let All_Items: Vec<TokenStream> = Variants
+		.iter()
+		.map(|(Variant, _)| {
+			let Variant_Ident = Hosted::Code::Ident::Fn(Variant);
 
-	Out.push_str(" {\n");
+			quote! { #Name_Ident::#Variant_Ident }
+		})
+		.collect();
 
-	for (Variant, _) in Variants {
-		Out.push('\t');
+	let Arms: Vec<TokenStream> = Variants
+		.iter()
+		.map(|(Variant, Text)| {
+			let Variant_Ident = Hosted::Code::Ident::Fn(Variant);
 
-		Out.push_str(Variant);
+			let Spelling = super::Rust_Literal::Fn(Text);
 
-		Out.push_str(",\n\n");
+			quote! { #Name_Ident::#Variant_Ident => #Spelling }
+		})
+		.collect();
+
+	quote! {
+		#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+		pub enum #Name_Ident {
+			#(#Variants_Ident),*
+		}
+
+		impl #Name_Ident {
+			/// Every value in table order.
+			pub const All:&'static [#Name_Ident] = &[ #(#All_Items),* ];
+
+			/// Canonical spelling.
+			pub const fn As_Str(self) -> &'static str {
+				match self {
+					#(#Arms),*
+				}
+			}
+		}
 	}
-
-	Out.push_str("}\n\n");
-
-	Out.push_str("impl ");
-
-	Out.push_str(Name);
-
-	Out.push_str(
-		" {\n\t/// Every value in table order.\n\tpub const All:&'static [",
-	);
-
-	Out.push_str(Name);
-
-	Out.push_str("] = &[\n");
-
-	for (Variant, _) in Variants {
-		Out.push_str("\t\t");
-
-		Out.push_str(Name);
-
-		Out.push_str("::");
-
-		Out.push_str(Variant);
-
-		Out.push_str(",\n\n");
-	}
-
-	Out.push_str("\t];\n\n\t/// Canonical spelling.\n\tpub const fn As_Str(self) -> &'static str {\n\t\tmatch self {\n");
-
-	for (Variant, Text) in Variants {
-		Out.push_str("\t\t\t");
-
-		Out.push_str(Name);
-
-		Out.push_str("::");
-
-		Out.push_str(Variant);
-
-		Out.push_str(" => \"");
-
-		Out.push_str(&Hosted::Escape::Rust::Fn(Text));
-
-		Out.push_str("\",\n\n");
-	}
-
-	Out.push_str("\t\t}\n\t}\n}\n\n");
 }
+
+use proc_macro2::{Ident, TokenStream};
+
+use quote::quote;

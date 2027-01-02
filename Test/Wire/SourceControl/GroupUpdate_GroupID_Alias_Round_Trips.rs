@@ -1,4 +1,4 @@
-//! # Common::Test::Wire::SourceControl::GroupUpdate_GroupID_Alias_Round_Trips
+//! # Common::Test::Wire::SourceControl::GroupUpdate_GroupID_Alias_Round_Trips: `GroupUpdate::DTOGroupUpdate` serializes `groupId` (never `groupID`), omits `providerHandle` when `None`, and accepts the legacy `groupID` spelling
 //!
 //! ## Contract
 //!

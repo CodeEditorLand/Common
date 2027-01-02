@@ -1,4 +1,4 @@
-//! # Common::Test::Wire::Notification::Message_Malformed_Hints_Are_Refused
+//! # Common::Test::Wire::Notification::Message_Malformed_Hints_Are_Refused: non-boolean `useCustom` and non-string `notificationId` are refused rather than coerced
 //!
 //! ## Contract
 //!

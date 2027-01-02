@@ -1,4 +1,4 @@
-//! # Common::Test::Wire::Acronym::Plural_Acronym_Fields_Use_CamelCase
+//! # Common::Test::Wire::Acronym::Plural_Acronym_Fields_Use_CamelCase: `DiagnosticChangeEvent::URIs` serializes as `uris` (not `uRIs` or `urIs`) and accepts the legacy `uRIs` spelling on deserialisation
 //!
 //! ## Contract
 //!

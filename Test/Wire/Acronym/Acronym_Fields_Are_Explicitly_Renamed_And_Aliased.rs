@@ -1,4 +1,4 @@
-//! # Common::Test::Wire::Acronym::Acronym_Fields_Are_Explicitly_Renamed_And_Aliased
+//! # Common::Test::Wire::Acronym::Acronym_Fields_Are_Explicitly_Renamed_And_Aliased: every acronym-named field in the audited DTO sources carries an explicit `#[serde(rename = "<camelCase>", ...)]` with the expected wire spelling and an `alias
 //!
 //! ## Contract
 //!

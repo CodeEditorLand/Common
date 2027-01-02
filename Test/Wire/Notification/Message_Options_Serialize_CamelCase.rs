@@ -1,4 +1,4 @@
-//! # Common::Test::Wire::Notification::Message_Options_Serialize_CamelCase
+//! # Common::Test::Wire::Notification::Message_Options_Serialize_CamelCase: every message option serializes under its camelCase wire name; the ext-host hints use `useCustom` and `notificationId`, and the legacy `notificationID` key is
 //!
 //! ## Contract
 //!

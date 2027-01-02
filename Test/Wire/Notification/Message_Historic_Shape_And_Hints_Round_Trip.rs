@@ -1,4 +1,4 @@
-//! # Common::Test::Wire::Notification::Message_Historic_Shape_And_Hints_Round_Trip
+//! # Common::Test::Wire::Notification::Message_Historic_Shape_And_Hints_Round_Trip: default options serialize to `{}`; an options value with only `title` and `detail` serializes exactly those keys; the ext-host `useCustom` / `notificationId`
 //!
 //! ## Contract
 //!
