@@ -23,7 +23,7 @@ pub const Const: &[super::super::super::OSC::Row] = &[
 
 		Handled: false,
 
-		Upstream: "vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:60-66",
+		Upstream: "vs/platform/terminal/common/xterm/shellIntegrationAddon.ts (FinalTermOscPt.PromptStart)",
 	},
 	super::super::super::OSC::Row {
 		Protocol: super::super::super::OSC::Protocol::FinalTerm,
@@ -46,7 +46,7 @@ pub const Const: &[super::super::super::OSC::Row] = &[
 
 		Handled: false,
 
-		Upstream: "vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:68-73",
+		Upstream: "vs/platform/terminal/common/xterm/shellIntegrationAddon.ts (FinalTermOscPt.CommandStart)",
 	},
 	super::super::super::OSC::Row {
 		Protocol: super::super::super::OSC::Protocol::FinalTerm,
@@ -69,7 +69,7 @@ pub const Const: &[super::super::super::OSC::Row] = &[
 
 		Handled: false,
 
-		Upstream: "vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:75-80",
+		Upstream: "vs/platform/terminal/common/xterm/shellIntegrationAddon.ts (FinalTermOscPt.CommandExecuted)",
 	},
 	super::super::super::OSC::Row {
 		Protocol: super::super::super::OSC::Protocol::FinalTerm,
@@ -92,7 +92,7 @@ pub const Const: &[super::super::super::OSC::Row] = &[
 
 		Handled: false,
 
-		Upstream: "vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:82-88",
+		Upstream: "vs/platform/terminal/common/xterm/shellIntegrationAddon.ts (FinalTermOscPt.CommandFinished)",
 	},
 	super::super::super::OSC::Row {
 		Protocol: super::super::super::OSC::Protocol::VSCode,
@@ -115,7 +115,7 @@ pub const Const: &[super::super::super::OSC::Row] = &[
 
 		Handled: true,
 
-		Upstream: "vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:103-111",
+		Upstream: "vs/platform/terminal/common/xterm/shellIntegrationAddon.ts (VSCodeOscPt.PromptStart)",
 	},
 	super::super::super::OSC::Row {
 		Protocol: super::super::super::OSC::Protocol::VSCode,
@@ -138,7 +138,7 @@ pub const Const: &[super::super::super::OSC::Row] = &[
 
 		Handled: true,
 
-		Upstream: "vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:113-120",
+		Upstream: "vs/platform/terminal/common/xterm/shellIntegrationAddon.ts (VSCodeOscPt.CommandStart)",
 	},
 	super::super::super::OSC::Row {
 		Protocol: super::super::super::OSC::Protocol::VSCode,
@@ -161,7 +161,7 @@ pub const Const: &[super::super::super::OSC::Row] = &[
 
 		Handled: true,
 
-		Upstream: "vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:122-129",
+		Upstream: "vs/platform/terminal/common/xterm/shellIntegrationAddon.ts (VSCodeOscPt.CommandExecuted)",
 	},
 	super::super::super::OSC::Row {
 		Protocol: super::super::super::OSC::Protocol::VSCode,
@@ -184,7 +184,7 @@ pub const Const: &[super::super::super::OSC::Row] = &[
 
 		Handled: true,
 
-		Upstream: "vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:131-141",
+		Upstream: "vs/platform/terminal/common/xterm/shellIntegrationAddon.ts (VSCodeOscPt.CommandFinished)",
 	},
 	super::super::super::OSC::Row {
 		Protocol: super::super::super::OSC::Protocol::VSCode,
@@ -207,7 +207,7 @@ pub const Const: &[super::super::super::OSC::Row] = &[
 
 		Handled: true,
 
-		Upstream: "vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:143-169",
+		Upstream: "vs/platform/terminal/common/xterm/shellIntegrationAddon.ts (VSCodeOscPt.CommandLine)",
 	},
 	super::super::super::OSC::Row {
 		Protocol: super::super::super::OSC::Protocol::VSCode,
@@ -230,7 +230,7 @@ pub const Const: &[super::super::super::OSC::Row] = &[
 
 		Handled: false,
 
-		Upstream: "vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:171-178",
+		Upstream: "vs/platform/terminal/common/xterm/shellIntegrationAddon.ts (VSCodeOscPt.ContinuationStart)",
 	},
 	super::super::super::OSC::Row {
 		Protocol: super::super::super::OSC::Protocol::VSCode,
@@ -253,7 +253,7 @@ pub const Const: &[super::super::super::OSC::Row] = &[
 
 		Handled: false,
 
-		Upstream: "vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:180-187",
+		Upstream: "vs/platform/terminal/common/xterm/shellIntegrationAddon.ts (VSCodeOscPt.ContinuationEnd)",
 	},
 	super::super::super::OSC::Row {
 		Protocol: super::super::super::OSC::Protocol::VSCode,
@@ -276,7 +276,7 @@ pub const Const: &[super::super::super::OSC::Row] = &[
 
 		Handled: false,
 
-		Upstream: "vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:189-196",
+		Upstream: "vs/platform/terminal/common/xterm/shellIntegrationAddon.ts (VSCodeOscPt.RightPromptStart)",
 	},
 	super::super::super::OSC::Row {
 		Protocol: super::super::super::OSC::Protocol::VSCode,
@@ -299,7 +299,7 @@ pub const Const: &[super::super::super::OSC::Row] = &[
 
 		Handled: false,
 
-		Upstream: "vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:198-205",
+		Upstream: "vs/platform/terminal/common/xterm/shellIntegrationAddon.ts (VSCodeOscPt.RightPromptEnd)",
 	},
 	super::super::super::OSC::Row {
 		Protocol: super::super::super::OSC::Protocol::VSCode,
@@ -322,7 +322,7 @@ pub const Const: &[super::super::super::OSC::Row] = &[
 
 		Handled: true,
 
-		Upstream: "vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:207-227",
+		Upstream: "vs/platform/terminal/common/xterm/shellIntegrationAddon.ts (VSCodeOscPt.Property)",
 	},
 	super::super::super::OSC::Row {
 		Protocol: super::super::super::OSC::Protocol::VSCode,
@@ -345,7 +345,7 @@ pub const Const: &[super::super::super::OSC::Row] = &[
 
 		Handled: false,
 
-		Upstream: "vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:229-239",
+		Upstream: "vs/platform/terminal/common/xterm/shellIntegrationAddon.ts (VSCodeOscPt.SetMark)",
 	},
 	super::super::super::OSC::Row {
 		Protocol: super::super::super::OSC::Protocol::VSCode,
@@ -368,7 +368,7 @@ pub const Const: &[super::super::super::OSC::Row] = &[
 
 		Handled: true,
 
-		Upstream: "vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:241-253; Land Sky InstallProgressTerminalWorkSpace/Value/OSC/OSCEnvJSONPattern.ts:8-9 and Function/ShellIntegration/NotifyShellOSC.ts:168-201 (EnvJSON compatibility)",
+		Upstream: "vs/platform/terminal/common/xterm/shellIntegrationAddon.ts (VSCodeOscPt.EnvJson); Sky::Bridge::InstallProgressTerminalWorkSpace::Value::OSC::OSCEnvJSONPattern and Sky::Bridge::InstallProgressTerminalWorkSpace::Function::ShellIntegration::NotifyShellOSC (EnvJSON compatibility)",
 	},
 	super::super::super::OSC::Row {
 		Protocol: super::super::super::OSC::Protocol::VSCode,
@@ -391,7 +391,7 @@ pub const Const: &[super::super::super::OSC::Row] = &[
 
 		Handled: false,
 
-		Upstream: "vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:255-265",
+		Upstream: "vs/platform/terminal/common/xterm/shellIntegrationAddon.ts (VSCodeOscPt.EnvSingleDelete)",
 	},
 	super::super::super::OSC::Row {
 		Protocol: super::super::super::OSC::Protocol::VSCode,
@@ -414,7 +414,7 @@ pub const Const: &[super::super::super::OSC::Row] = &[
 
 		Handled: true,
 
-		Upstream: "vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:267-278",
+		Upstream: "vs/platform/terminal/common/xterm/shellIntegrationAddon.ts (VSCodeOscPt.EnvSingleStart)",
 	},
 	super::super::super::OSC::Row {
 		Protocol: super::super::super::OSC::Protocol::VSCode,
@@ -437,7 +437,7 @@ pub const Const: &[super::super::super::OSC::Row] = &[
 
 		Handled: true,
 
-		Upstream: "vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:280-290",
+		Upstream: "vs/platform/terminal/common/xterm/shellIntegrationAddon.ts (VSCodeOscPt.EnvSingleEntry)",
 	},
 	super::super::super::OSC::Row {
 		Protocol: super::super::super::OSC::Protocol::VSCode,
@@ -460,7 +460,7 @@ pub const Const: &[super::super::super::OSC::Row] = &[
 
 		Handled: true,
 
-		Upstream: "vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:292-303",
+		Upstream: "vs/platform/terminal/common/xterm/shellIntegrationAddon.ts (VSCodeOscPt.EnvSingleEnd)",
 	},
 	super::super::super::OSC::Row {
 		Protocol: super::super::super::OSC::Protocol::ITerm,
@@ -483,7 +483,7 @@ pub const Const: &[super::super::super::OSC::Row] = &[
 
 		Handled: false,
 
-		Upstream: "vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:309-315",
+		Upstream: "vs/platform/terminal/common/xterm/shellIntegrationAddon.ts (ITermOscPt.SetMark)",
 	},
 	super::super::super::OSC::Row {
 		Protocol: super::super::super::OSC::Protocol::ITerm,
@@ -506,7 +506,7 @@ pub const Const: &[super::super::super::OSC::Row] = &[
 
 		Handled: false,
 
-		Upstream: "vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:317-322",
+		Upstream: "vs/platform/terminal/common/xterm/shellIntegrationAddon.ts (ITermOscPt.CurrentDir)",
 	},
 	super::super::super::OSC::Row {
 		Protocol: super::super::super::OSC::Protocol::SetCWD,
@@ -529,7 +529,7 @@ pub const Const: &[super::super::super::OSC::Row] = &[
 
 		Handled: false,
 
-		Upstream: "vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:717-730",
+		Upstream: "vs/platform/terminal/common/xterm/shellIntegrationAddon.ts (ShellIntegrationAddon._doHandleSetCwd)",
 	},
 	super::super::super::OSC::Row {
 		Protocol: super::super::super::OSC::Protocol::SetWindowsFriendlyCWD,
@@ -552,6 +552,6 @@ pub const Const: &[super::super::super::OSC::Row] = &[
 
 		Handled: false,
 
-		Upstream: "vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:704",
+		Upstream: "vs/platform/terminal/common/xterm/shellIntegrationAddon.ts (ShellIntegrationAddon._doHandleSetWindowsFriendlyCwd)",
 	},
 ];

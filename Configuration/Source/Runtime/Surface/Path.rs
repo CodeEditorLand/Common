@@ -26,9 +26,12 @@
 //!
 //! - Does not check filesystem existence or validate surface characters; the
 //!   surface grammar lives in `Identity`.
-//! - Does not spell the fixed generated or override table files under
-//!   `Configuration/Generated/Surface` and `Configuration/Override/Surface`;
-//!   Maintain Codegen Surface/Protocol/LanguageFeatureSurface own those paths.
+//! - Does not spell the fixed generated table files under
+//!   `Configuration/Generated/Surface` or Mountain's override rows under
+//!   `Configuration/Override/Surface`; Maintain's generated-table owners
+//!   (`Maintain.Codegen.Transport` for the `SurfaceDescriptor` transport
+//!   projection, `Maintain.Codegen.Protocol` and
+//!   `Maintain.Codegen.LanguageFeatureSurface`) own those paths.
 //!
 //! Because: Maintain's build pipeline, Mountain's tile paths and the
 //! generated-table gates must spell the same roots, source/table paths and

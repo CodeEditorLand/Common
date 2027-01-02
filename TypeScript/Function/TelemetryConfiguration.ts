@@ -5,7 +5,7 @@
  *
  * ## Contract
  *
- * - `DefaultPipe`, `CaptureKey`, `EmitKey`, `PipeKey`, `NodeEnvironmentKey` and `OpenTelemetryEndpointKey`: the one shared telemetry environment vocabulary and local collector endpoint fallback (`http://127.0.0.1:4318`).
+ * - `DefaultPipe`, `CaptureKey`, `EmitKey`, `PipeKey`, `NodeEnvironmentKey` and `OpenTelemetryEndpointKey`: re-exported from the generated Common `Generated/TelemetryConfiguration.ts` vocabulary/default helper projected by `Common Build` from the Rust `Telemetry::Configuration::Defaults` owner.
  * - `TelemetryPolicy`: explicit per-host enable/DEV policy input: capture/emit defaults, switch spelling mode, empty-Pipe fallback and production disablement. Hosts keep their own DEV gate and choose a policy preset.
  * - `EnabledByDefaultPolicy`: capture and emit default true, only literal `"false"` disables, missing Pipe falls back to `DefaultPipe` and an empty Pipe is preserved.
  * - `ProductionAwarePolicy`: capture and emit default true, only `false`/`0`/`off`/`""` (trimmed and lowercased) disable, unset or empty Pipe falls back and a production context disables `Emit`.
@@ -19,23 +19,23 @@
  * - Does not cache and does not validate `Pipe` URLs.
  */
 
-/** Shared OTLP environment key names. */
-export const CaptureKey = "Capture";
+import {
+	CaptureKey,
+	DefaultPipe,
+	EmitKey,
+	NodeEnvironmentKey,
+	OpenTelemetryEndpointKey,
+	PipeKey,
+} from "../Generated/TelemetryConfiguration.js";
 
-/** Shared OTLP environment key names. */
-export const EmitKey = "Emit";
-
-/** Shared OTLP environment key names. */
-export const PipeKey = "Pipe";
-
-/** Shared runtime/define environment key name. */
-export const NodeEnvironmentKey = "NODE_ENV";
-
-/** Shared OTel endpoint fallback key name. */
-export const OpenTelemetryEndpointKey = "OTEL_EXPORTER_OTLP_ENDPOINT";
-
-/** Local OTLP/HTTP collector endpoint used when `Pipe` falls back. */
-export const DefaultPipe = "http://127.0.0.1:4318";
+export {
+	CaptureKey,
+	DefaultPipe,
+	EmitKey,
+	NodeEnvironmentKey,
+	OpenTelemetryEndpointKey,
+	PipeKey,
+};
 
 /** Environment record supplied by one host. */
 export type TelemetryEnvironment = Readonly<Record<string, string | undefined>>;

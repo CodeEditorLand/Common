@@ -36,6 +36,11 @@
 //!   `Substrate/Hosted/Source/MIME/FromExtension.rs` table through
 //!   `Hosted::MIME::Render::TypeScript::Fn`, watching the MIME barrel and leaf
 //!   tree with `rerun-if-changed` and writing write-if-changed.
+//! - Emits the generated Common TypeScript telemetry vocabulary/default helper
+//!   (`TypeScript/Generated/TelemetryConfiguration.ts`) from the authored
+//!   `Configuration/Source/Communication/Telemetry/Configuration/Defaults.rs`
+//!   owner, watching that leaf and its tree with `rerun-if-changed` and
+//!   writing write-if-changed.
 //! - Validates the one authored telemetry schema in
 //!   `Configuration/Source/Communication/Telemetry/Schema.rs` and its `Schema`
 //!   leaf tree, then emits the generated typed Rust and TypeScript projections
@@ -105,6 +110,12 @@ const MIMESource: &str = "../../Substrate/Hosted/Source/MIME.rs";
 
 const MIMETree: &str = "../../Substrate/Hosted/Source/MIME";
 
+const TelemetryConfigurationSource: &str =
+	"Configuration/Source/Communication/Telemetry/Configuration/Defaults.rs";
+
+const TelemetryConfigurationTree: &str =
+	"Configuration/Source/Communication/Telemetry/Configuration";
+
 const TelemetrySchemaSource: &str =
 	"Configuration/Source/Communication/Telemetry/Schema.rs";
 
@@ -127,6 +138,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 	EmitErrorTaxonomy()?;
 
 	EmitMIME()?;
+
+	EmitTelemetryConfiguration()?;
 
 	EmitTelemetrySchema()?;
 
@@ -255,6 +268,19 @@ fn EmitMIME() -> Result<(), Box<dyn std::error::Error>> {
 	EmitProjection(
 		"TypeScript/Generated/MIME.ts",
 		&Hosted::MIME::Render::TypeScript::Fn(),
+	)?;
+
+	Ok(())
+}
+
+fn EmitTelemetryConfiguration() -> Result<(), Box<dyn std::error::Error>> {
+	Watch_Existing(TelemetryConfigurationSource);
+
+	Watch_Existing(TelemetryConfigurationTree);
+
+	EmitProjection(
+		"TypeScript/Generated/TelemetryConfiguration.ts",
+		&TelemetryDefaults::Render_TypeScript(),
 	)?;
 
 	Ok(())
@@ -437,6 +463,9 @@ fn ReadChannelWires() -> Result<Vec<String>, Box<dyn std::error::Error>> {
 
 	Ok(Wires)
 }
+
+#[path = "Source/Communication/Telemetry/Configuration/Defaults.rs"]
+mod TelemetryDefaults;
 
 #[path = "Source/Communication/Telemetry/Schema.rs"]
 mod TelemetrySchema;

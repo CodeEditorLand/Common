@@ -7,6 +7,6 @@ pub fn Fn() -> super::TelemetryConfigurationRow {
 
 		Emit: super::ReadBool::Fn(Hosted::Environment::Typed::Emit, false),
 
-		Pipe: super::ReadString::Fn(Hosted::Environment::Typed::Pipe, super::Default_Pipe),
+		Pipe: super::ReadString::Fn(Hosted::Environment::Typed::Pipe, super::Defaults::Default_Pipe),
 	}
 }

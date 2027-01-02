@@ -22,7 +22,7 @@ pub const Const: &[super::super::super::Profile::Row] = &[
 
 		AutoDetected: true,
 
-		Upstream: "vs/platform/terminal/node/terminalProfiles.ts:101-105,302-306",
+		Upstream: "vs/platform/terminal/node/terminalProfiles.ts (detectAvailableWindowsProfiles: PowerShell; initializeWindowsProfiles: ProfileSource.Pwsh)",
 	},
 	super::super::super::Profile::Row {
 		Name: "Windows PowerShell",
@@ -44,7 +44,7 @@ pub const Const: &[super::super::super::Profile::Row] = &[
 
 		AutoDetected: true,
 
-		Upstream: "vs/platform/terminal/node/terminalProfiles.ts:106-110",
+		Upstream: "vs/platform/terminal/node/terminalProfiles.ts (detectAvailableWindowsProfiles: Windows PowerShell)",
 	},
 	super::super::super::Profile::Row {
 		Name: "Command Prompt",
@@ -66,7 +66,7 @@ pub const Const: &[super::super::super::Profile::Row] = &[
 
 		AutoDetected: true,
 
-		Upstream: "vs/platform/terminal/node/terminalProfiles.ts:116-120",
+		Upstream: "vs/platform/terminal/node/terminalProfiles.ts (detectAvailableWindowsProfiles: Command Prompt)",
 	},
 	super::super::super::Profile::Row {
 		Name: "Git Bash",
@@ -88,7 +88,7 @@ pub const Const: &[super::super::super::Profile::Row] = &[
 
 		AutoDetected: true,
 
-		Upstream: "vs/platform/terminal/node/terminalProfiles.ts:111-115,296-301,309-346",
+		Upstream: "vs/platform/terminal/node/terminalProfiles.ts (detectAvailableWindowsProfiles: Git Bash; initializeWindowsProfiles: ProfileSource.GitBash; getGitBashPaths)",
 	},
 	super::super::super::Profile::Row {
 		Name: "Cygwin",
@@ -110,7 +110,7 @@ pub const Const: &[super::super::super::Profile::Row] = &[
 
 		AutoDetected: true,
 
-		Upstream: "vs/platform/terminal/node/terminalProfiles.ts:121-128",
+		Upstream: "vs/platform/terminal/node/terminalProfiles.ts (detectAvailableWindowsProfiles: Cygwin)",
 	},
 	super::super::super::Profile::Row {
 		Name: "bash (MSYS2)",
@@ -132,7 +132,7 @@ pub const Const: &[super::super::super::Profile::Row] = &[
 
 		AutoDetected: true,
 
-		Upstream: "vs/platform/terminal/node/terminalProfiles.ts:129-138",
+		Upstream: "vs/platform/terminal/node/terminalProfiles.ts (detectAvailableWindowsProfiles: bash (MSYS2))",
 	},
 	super::super::super::Profile::Row {
 		Name: "Cmder",
@@ -154,7 +154,7 @@ pub const Const: &[super::super::super::Profile::Row] = &[
 
 		AutoDetected: true,
 
-		Upstream: "vs/platform/terminal/node/terminalProfiles.ts:139-146",
+		Upstream: "vs/platform/terminal/node/terminalProfiles.ts (detectAvailableWindowsProfiles: Cmder)",
 	},
 	super::super::super::Profile::Row {
 		Name: "WSL",
@@ -176,7 +176,7 @@ pub const Const: &[super::super::super::Profile::Row] = &[
 
 		AutoDetected: false,
 
-		Upstream: "vs/platform/terminal/node/terminalProfiles.ts:357-399",
+		Upstream: "vs/platform/terminal/node/terminalProfiles.ts (getWslProfiles)",
 	},
 	super::super::super::Profile::Row {
 		Name: "bash",
@@ -197,7 +197,7 @@ pub const Const: &[super::super::super::Profile::Row] = &[
 
 		AutoDetected: true,
 
-		Upstream: "vs/platform/terminal/node/terminalProfiles.ts:411-451 (/etc/shells detection)",
+		Upstream: "vs/platform/terminal/node/terminalProfiles.ts (detectAvailableUnixProfiles: /etc/shells)",
 	},
 	super::super::super::Profile::Row {
 		Name: "zsh",
@@ -218,7 +218,7 @@ pub const Const: &[super::super::super::Profile::Row] = &[
 
 		AutoDetected: true,
 
-		Upstream: "vs/platform/terminal/node/terminalProfiles.ts:411-451 (/etc/shells detection)",
+		Upstream: "vs/platform/terminal/node/terminalProfiles.ts (detectAvailableUnixProfiles: /etc/shells)",
 	},
 	super::super::super::Profile::Row {
 		Name: "fish",
@@ -239,7 +239,7 @@ pub const Const: &[super::super::super::Profile::Row] = &[
 
 		AutoDetected: true,
 
-		Upstream: "vs/platform/terminal/node/terminalProfiles.ts:411-451 (/etc/shells detection)",
+		Upstream: "vs/platform/terminal/node/terminalProfiles.ts (detectAvailableUnixProfiles: /etc/shells)",
 	},
 	super::super::super::Profile::Row {
 		Name: "sh",
@@ -260,6 +260,6 @@ pub const Const: &[super::super::super::Profile::Row] = &[
 
 		AutoDetected: true,
 
-		Upstream: "vs/platform/terminal/node/terminalProfiles.ts:411-451 (/etc/shells detection)",
+		Upstream: "vs/platform/terminal/node/terminalProfiles.ts (detectAvailableUnixProfiles: /etc/shells)",
 	},
 ];

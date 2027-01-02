@@ -15,7 +15,7 @@
 //! ## Limits
 //!
 //! - Disposal policy is static contract data; session generation fencing stays
-//!   with `Hosted::SessionScope`.
+//!   with `Hosted::SessionScope::SessionScope`.
 
 /// When a family's objects are disposed.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

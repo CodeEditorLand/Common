@@ -16,7 +16,7 @@ pub const Const: &[super::super::super::DefaultStep::Row] = &[
 
 		Name: "PowerShell",
 
-		Upstream: "vs/platform/terminal/node/terminalProfiles.ts:101-105; Land Terminal/Profiles/PlatformDefaultProfile.rs order",
+		Upstream: "vs/platform/terminal/node/terminalProfiles.ts (detectAvailableWindowsProfiles: PowerShell); Common::Terminal::Resolve::PlatformDefaultProfile (order)",
 	},
 	super::super::super::DefaultStep::Row {
 		Platform:
@@ -32,7 +32,7 @@ pub const Const: &[super::super::super::DefaultStep::Row] = &[
 
 		Name: "Windows PowerShell",
 
-		Upstream: "vs/platform/terminal/node/terminalProfiles.ts:106-110; Land Terminal/Profiles/PlatformDefaultProfile.rs order",
+		Upstream: "vs/platform/terminal/node/terminalProfiles.ts (detectAvailableWindowsProfiles: Windows PowerShell); Common::Terminal::Resolve::PlatformDefaultProfile (order)",
 	},
 	super::super::super::DefaultStep::Row {
 		Platform:
@@ -48,7 +48,7 @@ pub const Const: &[super::super::super::DefaultStep::Row] = &[
 
 		Name: "Command Prompt",
 
-		Upstream: "vs/platform/terminal/node/terminalProfiles.ts:116-120; Land Terminal/Profiles/PlatformDefaultProfile.rs order",
+		Upstream: "vs/platform/terminal/node/terminalProfiles.ts (detectAvailableWindowsProfiles: Command Prompt); Common::Terminal::Resolve::PlatformDefaultProfile (order)",
 	},
 	super::super::super::DefaultStep::Row {
 		Platform:
@@ -64,7 +64,7 @@ pub const Const: &[super::super::super::DefaultStep::Row] = &[
 
 		Name: "Command Prompt",
 
-		Upstream: "Land Terminal/Profiles/PlatformDefaultProfile.rs COMSPEC fallback",
+		Upstream: "Common::Terminal::Resolve::PlatformDefaultProfile (COMSPEC fallback)",
 	},
 	super::super::super::DefaultStep::Row {
 		Platform:
@@ -80,7 +80,7 @@ pub const Const: &[super::super::super::DefaultStep::Row] = &[
 
 		Name: "Command Prompt",
 
-		Upstream: "Land Terminal/Profiles/PlatformDefaultProfile.rs cmd.exe fallback",
+		Upstream: "Common::Terminal::Resolve::PlatformDefaultProfile (cmd.exe fallback)",
 	},
 	super::super::super::DefaultStep::Row {
 		Platform: super::super::super::Platform::TerminalPlatformEnumType::Unix,
@@ -95,7 +95,7 @@ pub const Const: &[super::super::super::DefaultStep::Row] = &[
 
 		Name: "",
 
-		Upstream: "vs/platform/terminal/node/terminalProfiles.ts:457-465 (getLoginShells); Land Terminal/Profiles/PlatformDefaultProfile.rs SHELL",
+		Upstream: "vs/platform/terminal/node/terminalProfiles.ts (getLoginShells); Common::Terminal::Resolve::PlatformDefaultProfile (SHELL)",
 	},
 	super::super::super::DefaultStep::Row {
 		Platform: super::super::super::Platform::TerminalPlatformEnumType::Unix,
@@ -110,7 +110,7 @@ pub const Const: &[super::super::super::DefaultStep::Row] = &[
 
 		Name: "bash",
 
-		Upstream: "Land Terminal/Profiles/PlatformDefaultProfile.rs PATH order",
+		Upstream: "Common::Terminal::Resolve::PlatformDefaultProfile (PATH order)",
 	},
 	super::super::super::DefaultStep::Row {
 		Platform: super::super::super::Platform::TerminalPlatformEnumType::Unix,
@@ -125,7 +125,7 @@ pub const Const: &[super::super::super::DefaultStep::Row] = &[
 
 		Name: "zsh",
 
-		Upstream: "Land Terminal/Profiles/PlatformDefaultProfile.rs PATH order",
+		Upstream: "Common::Terminal::Resolve::PlatformDefaultProfile (PATH order)",
 	},
 	super::super::super::DefaultStep::Row {
 		Platform: super::super::super::Platform::TerminalPlatformEnumType::Unix,
@@ -140,7 +140,7 @@ pub const Const: &[super::super::super::DefaultStep::Row] = &[
 
 		Name: "fish",
 
-		Upstream: "Land Terminal/Profiles/PlatformDefaultProfile.rs PATH order",
+		Upstream: "Common::Terminal::Resolve::PlatformDefaultProfile (PATH order)",
 	},
 	super::super::super::DefaultStep::Row {
 		Platform: super::super::super::Platform::TerminalPlatformEnumType::Unix,
@@ -155,7 +155,7 @@ pub const Const: &[super::super::super::DefaultStep::Row] = &[
 
 		Name: "sh",
 
-		Upstream: "Land Terminal/Profiles/PlatformDefaultProfile.rs PATH order",
+		Upstream: "Common::Terminal::Resolve::PlatformDefaultProfile (PATH order)",
 	},
 	super::super::super::DefaultStep::Row {
 		Platform: super::super::super::Platform::TerminalPlatformEnumType::Unix,
@@ -170,7 +170,7 @@ pub const Const: &[super::super::super::DefaultStep::Row] = &[
 
 		Name: "bash",
 
-		Upstream: "Land Terminal/Profiles/PlatformDefaultProfile.rs absolute candidates",
+		Upstream: "Common::Terminal::Resolve::PlatformDefaultProfile (absolute candidates)",
 	},
 	super::super::super::DefaultStep::Row {
 		Platform: super::super::super::Platform::TerminalPlatformEnumType::Unix,
@@ -185,7 +185,7 @@ pub const Const: &[super::super::super::DefaultStep::Row] = &[
 
 		Name: "zsh",
 
-		Upstream: "Land Terminal/Profiles/PlatformDefaultProfile.rs absolute candidates",
+		Upstream: "Common::Terminal::Resolve::PlatformDefaultProfile (absolute candidates)",
 	},
 	super::super::super::DefaultStep::Row {
 		Platform: super::super::super::Platform::TerminalPlatformEnumType::Unix,
@@ -200,7 +200,7 @@ pub const Const: &[super::super::super::DefaultStep::Row] = &[
 
 		Name: "fish",
 
-		Upstream: "Land Terminal/Profiles/PlatformDefaultProfile.rs absolute candidates",
+		Upstream: "Common::Terminal::Resolve::PlatformDefaultProfile (absolute candidates)",
 	},
 	super::super::super::DefaultStep::Row {
 		Platform: super::super::super::Platform::TerminalPlatformEnumType::Unix,
@@ -215,7 +215,7 @@ pub const Const: &[super::super::super::DefaultStep::Row] = &[
 
 		Name: "sh",
 
-		Upstream: "Land Terminal/Profiles/PlatformDefaultProfile.rs absolute candidates",
+		Upstream: "Common::Terminal::Resolve::PlatformDefaultProfile (absolute candidates)",
 	},
 	super::super::super::DefaultStep::Row {
 		Platform: super::super::super::Platform::TerminalPlatformEnumType::Unix,
@@ -230,6 +230,6 @@ pub const Const: &[super::super::super::DefaultStep::Row] = &[
 
 		Name: "sh",
 
-		Upstream: "Land Terminal/Profiles/ResolveDefaultProfile.rs sh fallback",
+		Upstream: "Common::Terminal::Resolve::ResolveDefaultProfile (sh fallback)",
 	},
 ];

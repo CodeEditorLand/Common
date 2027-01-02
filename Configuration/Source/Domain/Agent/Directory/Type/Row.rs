@@ -20,6 +20,8 @@ pub struct TypeRowRow {
 	/// The `PromptsStorage` member the row declares, or empty.
 	pub Storage: String,
 
-	/// The upstream origin: `<Relative>:<line>`.
+	/// The upstream origin: `<Relative>#<Family>.<Name>` (declaring file plus
+	/// the declaration family and symbol; `<Name>` is a constant name or
+	/// `<Family>[<index>]`).
 	pub Origin: String,
 }

@@ -15,7 +15,7 @@ pub const Const: &[super::super::super::PTY::Row] = &[
 
 		Spawn: "portable_pty::NativePtySystem::openpty + CommandBuilder::spawn_command",
 
-		Upstream: "Land TerminalProvider/Contract/ImplTerminalProvider/Lifecycle/CreateTerminal.rs:259-276",
+		Upstream: "Mountain::Environment::Runtime::TerminalProvider::Contract::ImplTerminalProvider::Lifecycle::CreateTerminal",
 	},
 	super::super::super::PTY::Row {
 		ID: "node-pty",
@@ -30,7 +30,7 @@ pub const Const: &[super::super::super::PTY::Row] = &[
 
 		Spawn: "node-pty spawn(executable, args, options)",
 
-		Upstream: "vs/platform/terminal/node/terminalProcess.ts:23,322",
+		Upstream: "vs/platform/terminal/node/terminalProcess.ts (TerminalProcess: node-pty spawn)",
 	},
 	super::super::super::PTY::Row {
 		ID: "conpty",
@@ -46,7 +46,7 @@ pub const Const: &[super::super::super::PTY::Row] = &[
 
 		Spawn: "node-pty useConpty (Windows build >= 18309)",
 
-		Upstream: "vs/platform/terminal/node/terminalProcess.ts:161-162",
+		Upstream: "vs/platform/terminal/node/terminalProcess.ts (TerminalProcess: useConpty/useConptyDll)",
 	},
 	super::super::super::PTY::Row {
 		ID: "winpty",
@@ -62,6 +62,6 @@ pub const Const: &[super::super::super::PTY::Row] = &[
 
 		Spawn: "",
 
-		Upstream: "vs/platform/terminal/node/terminalProcess.ts:257 (Winpty has been removed)",
+		Upstream: "vs/platform/terminal/node/terminalProcess.ts (TerminalProcess: Winpty has been removed)",
 	},
 ];

@@ -7,13 +7,15 @@
 //!   (the dotted path, e.g. `identifier`, `bundle.resources`,
 //!   `app.windows[0].title`), `Value` (the scalar text or the compact JSON text
 //!   of a container), `Kind` (`string`, `number`, `bool`, `null`, `array` or
-//!   `object`) and `Origin` (`<file>:<line>` of the declaring key).
+//!   `object`) and `Origin` (`<file>#<Key>`, the declaring config file plus
+//!   the row's dotted key path).
 //! - `MUST` carry the origin of every row so a consumer can point back to the
-//!   upstream `tauri.conf.json` line.
+//!   upstream `tauri.conf.json` entry by its stable key identity.
 //!
 //! ## Limits
 //!
-//! - Holds no derivation logic: the collector fills it from the JSON file.
+//! - Holds no derivation logic: the collector derives the origin from the
+//!   declaring file and the row key when reflecting the JSON.
 //!
 //! Because: the Tauri configuration is authored in Mountain, not here; this
 //! record only carries the reflected facts.
@@ -31,6 +33,6 @@ pub struct Row {
 	/// `object`.
 	pub Kind: String,
 
-	/// The upstream origin: `<file>:<line>`.
+	/// The upstream origin: `Element/Mountain/tauri.conf.json#<Key>`.
 	pub Origin: String,
 }

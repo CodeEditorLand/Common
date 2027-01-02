@@ -9,9 +9,10 @@
 //!   `R1`), `Routes` (every Wind route id the shell serves), `Boot` (whether
 //!   the page is bundled), `PackName` (the bundled pack name, empty when
 //!   absent), `Desktop` (the embedder, `desktop` or `browser`) and `Origin`
-//!   (`<file>:<line>` of the declaring row).
+//!   (`Common::Domain::RouteShell::Table::Const#<Variant>`, the canonical table
+//!   row identity).
 //! - `MUST` carry the origin of every row so a consumer can point back to the
-//!   upstream `ShellTable` entry.
+//!   upstream `ShellTable` entry by its stable variant identity.
 //!
 //! ## Limits
 //!
@@ -47,6 +48,6 @@ pub struct Row {
 	/// `browser` otherwise).
 	pub Desktop: String,
 
-	/// The upstream origin: `<file>:<line>`.
+	/// The upstream origin: `Common::Domain::RouteShell::Table::Const#<Variant>`.
 	pub Origin: String,
 }

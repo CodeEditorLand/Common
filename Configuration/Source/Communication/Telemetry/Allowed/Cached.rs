@@ -3,7 +3,7 @@
 //! ## Contract
 //!
 //! - `Fn() -> &'static Configuration::TelemetryConfigurationRow`: returns the
-//!   telemetry configuration, reading `Configuration::Fn` on the first call
+//!   telemetry configuration, reading `Configuration::Load::Fn` on the first call
 //!   only.
 //! - `MUST` return the same value on every call in one process (mechanism:
 //!   `OnceLock::get_or_init`).
@@ -20,9 +20,9 @@
 mod Static;
 
 /// Returns the cached telemetry configuration, initializing it on first call
-/// via `Configuration::Fn()`.
+/// via `Configuration::Load::Fn()`.
 pub fn Fn() -> &'static Configuration::TelemetryConfigurationRow {
-	Static::Static.get_or_init(Configuration::Fn)
+	Static::Static.get_or_init(Configuration::Load::Fn)
 }
 
 use std::sync::OnceLock;

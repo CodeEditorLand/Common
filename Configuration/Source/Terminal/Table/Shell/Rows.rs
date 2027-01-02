@@ -31,7 +31,7 @@ pub const Const: &[super::super::super::Shell::Row] = &[
 
 		Integration: None,
 
-		Upstream: "vs/platform/terminal/common/terminal.ts:144-152 (PosixShellType.Sh); vs/workbench/api/common/extHostTypes.ts:861-876 (TerminalShellType.Sh)",
+		Upstream: "vs/platform/terminal/common/terminal.ts (PosixShellType.Sh); vs/workbench/api/common/extHostTypes.ts (TerminalShellType.Sh)",
 	},
 	super::super::super::Shell::Row {
 		ID: "bash",
@@ -65,7 +65,7 @@ pub const Const: &[super::super::super::Shell::Row] = &[
 			Kind: super::super::super::Shell::InjectionKind::ArgumentsAfter,
 		}),
 
-		Upstream: "vs/platform/terminal/common/terminal.ts:144-152 (PosixShellType.Bash); vs/workbench/api/common/extHostTypes.ts:861-876; Land Terminal/Computation/Compute.rs",
+		Upstream: "vs/platform/terminal/common/terminal.ts (PosixShellType.Bash); vs/workbench/api/common/extHostTypes.ts (TerminalShellType.Bash); Mountain::Environment::Runtime::Terminal::Computation::Compute",
 	},
 	super::super::super::Shell::Row {
 		ID: "fish",
@@ -99,7 +99,7 @@ pub const Const: &[super::super::super::Shell::Row] = &[
 			Kind: super::super::super::Shell::InjectionKind::InitCommand,
 		}),
 
-		Upstream: "vs/platform/terminal/common/terminal.ts:144-152 (PosixShellType.Fish); vs/workbench/api/common/extHostTypes.ts:861-876; Land Terminal/Computation/Compute.rs",
+		Upstream: "vs/platform/terminal/common/terminal.ts (PosixShellType.Fish); vs/workbench/api/common/extHostTypes.ts (TerminalShellType.Fish); Mountain::Environment::Runtime::Terminal::Computation::Compute",
 	},
 	super::super::super::Shell::Row {
 		ID: "csh",
@@ -130,7 +130,7 @@ pub const Const: &[super::super::super::Shell::Row] = &[
 
 		Integration: None,
 
-		Upstream: "vs/platform/terminal/common/terminal.ts:144-152 (PosixShellType.Csh); vs/workbench/api/common/extHostTypes.ts:861-876",
+		Upstream: "vs/platform/terminal/common/terminal.ts (PosixShellType.Csh); vs/workbench/api/common/extHostTypes.ts (TerminalShellType.Csh)",
 	},
 	super::super::super::Shell::Row {
 		ID: "ksh",
@@ -161,7 +161,7 @@ pub const Const: &[super::super::super::Shell::Row] = &[
 
 		Integration: None,
 
-		Upstream: "vs/platform/terminal/common/terminal.ts:144-152 (PosixShellType.Ksh); vs/workbench/api/common/extHostTypes.ts:861-876",
+		Upstream: "vs/platform/terminal/common/terminal.ts (PosixShellType.Ksh); vs/workbench/api/common/extHostTypes.ts (TerminalShellType.Ksh)",
 	},
 	super::super::super::Shell::Row {
 		ID: "zsh",
@@ -195,7 +195,7 @@ pub const Const: &[super::super::super::Shell::Row] = &[
 			Kind: super::super::super::Shell::InjectionKind::ZdotDirectory,
 		}),
 
-		Upstream: "vs/platform/terminal/common/terminal.ts:144-152 (PosixShellType.Zsh); vs/workbench/api/common/extHostTypes.ts:861-876; Land Terminal/Computation/Compute.rs",
+		Upstream: "vs/platform/terminal/common/terminal.ts (PosixShellType.Zsh); vs/workbench/api/common/extHostTypes.ts (TerminalShellType.Zsh); Mountain::Environment::Runtime::Terminal::Computation::Compute",
 	},
 	super::super::super::Shell::Row {
 		ID: "cmd",
@@ -226,7 +226,7 @@ pub const Const: &[super::super::super::Shell::Row] = &[
 
 		Integration: None,
 
-		Upstream: "vs/platform/terminal/common/terminal.ts:153-157 (WindowsShellType.CommandPrompt); vs/workbench/api/common/extHostTypes.ts:861-876; Land Terminal/Discovery/ResolveNamedShell.rs",
+		Upstream: "vs/platform/terminal/common/terminal.ts (WindowsShellType.CommandPrompt); vs/workbench/api/common/extHostTypes.ts (TerminalShellType.CommandPrompt); Mountain::Environment::Runtime::Terminal::Discovery::ResolveNamedShell",
 	},
 	super::super::super::Shell::Row {
 		ID: "gitbash",
@@ -257,7 +257,7 @@ pub const Const: &[super::super::super::Shell::Row] = &[
 
 		Integration: None,
 
-		Upstream: "vs/platform/terminal/common/terminal.ts:153-157 (WindowsShellType.GitBash); vs/platform/terminal/node/terminalProfiles.ts:111-115,296-301; Land Terminal/Discovery/GitBashPath.rs",
+		Upstream: "vs/platform/terminal/common/terminal.ts (WindowsShellType.GitBash); vs/platform/terminal/node/terminalProfiles.ts (detectAvailableWindowsProfiles: Git Bash; initializeWindowsProfiles: ProfileSource.GitBash); Mountain::Environment::Runtime::Terminal::Discovery::GitBashPath",
 	},
 	super::super::super::Shell::Row {
 		ID: "wsl",
@@ -288,7 +288,7 @@ pub const Const: &[super::super::super::Shell::Row] = &[
 
 		Integration: None,
 
-		Upstream: "vs/platform/terminal/common/terminal.ts:153-157 (WindowsShellType.Wsl); vs/platform/terminal/node/terminalProfiles.ts:357-399",
+		Upstream: "vs/platform/terminal/common/terminal.ts (WindowsShellType.Wsl); vs/platform/terminal/node/terminalProfiles.ts (getWslProfiles)",
 	},
 	super::super::super::Shell::Row {
 		ID: "pwsh",
@@ -322,7 +322,7 @@ pub const Const: &[super::super::super::Shell::Row] = &[
 			Kind: super::super::super::Shell::InjectionKind::PowerShell,
 		}),
 
-		Upstream: "vs/platform/terminal/common/terminal.ts:159-171 (GeneralShellType.PowerShell); vs/workbench/api/common/extHostTypes.ts:861-876 (TerminalShellType.PowerShell); Land Terminal/Discovery/ResolveNamedShell.rs",
+		Upstream: "vs/platform/terminal/common/terminal.ts (GeneralShellType.PowerShell); vs/workbench/api/common/extHostTypes.ts (TerminalShellType.PowerShell); Mountain::Environment::Runtime::Terminal::Discovery::ResolveNamedShell",
 	},
 	super::super::super::Shell::Row {
 		ID: "powershell",
@@ -356,7 +356,7 @@ pub const Const: &[super::super::super::Shell::Row] = &[
 			Kind: super::super::super::Shell::InjectionKind::PowerShell,
 		}),
 
-		Upstream: "vs/platform/terminal/node/terminalProfiles.ts:106-110 (Windows PowerShell); vs/workbench/api/common/extHostTypes.ts:861-876; Land Terminal/Computation/Compute.rs",
+		Upstream: "vs/platform/terminal/node/terminalProfiles.ts (detectAvailableWindowsProfiles: Windows PowerShell; getPowershellPaths); vs/workbench/api/common/extHostTypes.ts (TerminalShellType.PowerShell); Mountain::Environment::Runtime::Terminal::Computation::Compute",
 	},
 	super::super::super::Shell::Row {
 		ID: "python",
@@ -387,7 +387,7 @@ pub const Const: &[super::super::super::Shell::Row] = &[
 
 		Integration: None,
 
-		Upstream: "vs/platform/terminal/common/terminal.ts:159-171 (GeneralShellType.Python); vs/workbench/api/common/extHostTypes.ts:861-876",
+		Upstream: "vs/platform/terminal/common/terminal.ts (GeneralShellType.Python); vs/workbench/api/common/extHostTypes.ts (TerminalShellType.Python)",
 	},
 	super::super::super::Shell::Row {
 		ID: "julia",
@@ -418,7 +418,7 @@ pub const Const: &[super::super::super::Shell::Row] = &[
 
 		Integration: None,
 
-		Upstream: "vs/platform/terminal/common/terminal.ts:159-171 (GeneralShellType.Julia); vs/workbench/api/common/extHostTypes.ts:861-876",
+		Upstream: "vs/platform/terminal/common/terminal.ts (GeneralShellType.Julia); vs/workbench/api/common/extHostTypes.ts (TerminalShellType.Julia)",
 	},
 	super::super::super::Shell::Row {
 		ID: "nu",
@@ -449,7 +449,7 @@ pub const Const: &[super::super::super::Shell::Row] = &[
 
 		Integration: None,
 
-		Upstream: "vs/platform/terminal/common/terminal.ts:159-171 (GeneralShellType.NuShell); vs/workbench/api/common/extHostTypes.ts:861-876 (TerminalShellType.NuShell)",
+		Upstream: "vs/platform/terminal/common/terminal.ts (GeneralShellType.NuShell); vs/workbench/api/common/extHostTypes.ts (TerminalShellType.NuShell)",
 	},
 	super::super::super::Shell::Row {
 		ID: "node",
@@ -480,7 +480,7 @@ pub const Const: &[super::super::super::Shell::Row] = &[
 
 		Integration: None,
 
-		Upstream: "vs/platform/terminal/common/terminal.ts:159-171 (GeneralShellType.Node); vs/workbench/api/common/extHostTypes.ts:861-876",
+		Upstream: "vs/platform/terminal/common/terminal.ts (GeneralShellType.Node); vs/workbench/api/common/extHostTypes.ts (TerminalShellType.Node)",
 	},
 	super::super::super::Shell::Row {
 		ID: "xonsh",
@@ -511,7 +511,7 @@ pub const Const: &[super::super::super::Shell::Row] = &[
 
 		Integration: None,
 
-		Upstream: "vs/platform/terminal/common/terminal.ts:159-171 (GeneralShellType.Xonsh); vs/workbench/api/common/extHostTypes.ts:861-876",
+		Upstream: "vs/platform/terminal/common/terminal.ts (GeneralShellType.Xonsh); vs/workbench/api/common/extHostTypes.ts (TerminalShellType.Xonsh)",
 	},
 	super::super::super::Shell::Row {
 		ID: "claude",
@@ -542,7 +542,7 @@ pub const Const: &[super::super::super::Shell::Row] = &[
 
 		Integration: None,
 
-		Upstream: "vs/platform/terminal/common/terminal.ts:159-171 (GeneralShellType.Claude)",
+		Upstream: "vs/platform/terminal/common/terminal.ts (GeneralShellType.Claude)",
 	},
 	super::super::super::Shell::Row {
 		ID: "codex",
@@ -573,7 +573,7 @@ pub const Const: &[super::super::super::Shell::Row] = &[
 
 		Integration: None,
 
-		Upstream: "vs/platform/terminal/common/terminal.ts:159-171 (GeneralShellType.Codex)",
+		Upstream: "vs/platform/terminal/common/terminal.ts (GeneralShellType.Codex)",
 	},
 	super::super::super::Shell::Row {
 		ID: "commandcode",
@@ -604,7 +604,7 @@ pub const Const: &[super::super::super::Shell::Row] = &[
 
 		Integration: None,
 
-		Upstream: "vs/platform/terminal/common/terminal.ts:159-171 (GeneralShellType.CommandCode)",
+		Upstream: "vs/platform/terminal/common/terminal.ts (GeneralShellType.CommandCode)",
 	},
 	super::super::super::Shell::Row {
 		ID: "copilot",
@@ -635,7 +635,7 @@ pub const Const: &[super::super::super::Shell::Row] = &[
 
 		Integration: None,
 
-		Upstream: "vs/platform/terminal/common/terminal.ts:159-171 (GeneralShellType.Copilot)",
+		Upstream: "vs/platform/terminal/common/terminal.ts (GeneralShellType.Copilot)",
 	},
 	super::super::super::Shell::Row {
 		ID: "gemini",
@@ -666,6 +666,6 @@ pub const Const: &[super::super::super::Shell::Row] = &[
 
 		Integration: None,
 
-		Upstream: "vs/platform/terminal/common/terminal.ts:159-171 (GeneralShellType.Gemini)",
+		Upstream: "vs/platform/terminal/common/terminal.ts (GeneralShellType.Gemini)",
 	},
 ];

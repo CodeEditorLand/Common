@@ -6,7 +6,8 @@
 //!   `Persistence` declare the terminal facts Land consumes from the pinned
 //!   upstream VS Code sources
 //!   (`Dependency/Microsoft/Dependency/Editor/src/vs/...`) and from Land's own
-//!   terminal behavior. Every row cites its upstream file and line range.
+//!   terminal behavior. Every row cites its upstream file and symbol identity
+//!   (enum/member, function or setting key), never a line number.
 //! - `Table::Shell::Rows::Const`, `Table::Profile::Rows::Const`,
 //!   `Table::DefaultStep::Rows::Const`, `Table::Environment::Rows::Const`,
 //!   `Table::OSC::Rows::Const`, `Table::PTY::Rows::Const` and
@@ -31,23 +32,29 @@
 //!   `ImplTerminalProvider::Lifecycle::CreateTerminal` calls `Environment::Merge`,
 //!   and TypeScript consumers read the generated
 //!   `Element/Common/TypeScript/Generated/TerminalRegistry.ts` projection.
-//! - Shell families: `vs/platform/terminal/common/terminal.ts:144-172`.
-//! - Vanilla shell type numbers:
-//!   `vs/workbench/api/common/extHostTypes.ts:861-876`.
-//! - Auto-detected profiles:
-//!   `vs/platform/terminal/node/terminalProfiles.ts:100-147,411-451`.
+//! - Shell families: `vs/platform/terminal/common/terminal.ts`
+//!   (`PosixShellType`, `WindowsShellType`, `GeneralShellType`).
+//! - Vanilla shell type numbers: `vs/workbench/api/common/extHostTypes.ts`
+//!   (`TerminalShellType`).
+//! - Auto-detected profiles: `vs/platform/terminal/node/terminalProfiles.ts`
+//!   (`detectAvailableProfiles`, `detectAvailableWindowsProfiles`,
+//!   `detectAvailableUnixProfiles`, `getWslProfiles`, `getLoginShells`).
 //! - Shell integration args/env:
-//!   `vs/platform/terminal/node/terminalEnvironment.ts:52-277,315-341`.
+//!   `vs/platform/terminal/node/terminalEnvironment.ts`
+//!   (`getShellIntegrationInjection`, `addEnvMixinPathPrefix`).
 //! - Terminal identity environment:
-//!   `vs/workbench/contrib/terminal/common/terminalEnvironment.ts:25-73`.
+//!   `vs/workbench/contrib/terminal/common/terminalEnvironment.ts`
+//!   (`addTerminalEnvironmentKeys`).
 //! - OSC shell-integration sequences:
-//!   `vs/platform/terminal/common/xterm/shellIntegrationAddon.ts:39-323`.
-//! - PTY backends:
-//!   `vs/platform/terminal/node/terminalProcess.ts:23,161-162,257,322`.
+//!   `vs/platform/terminal/common/xterm/shellIntegrationAddon.ts`
+//!   (`FinalTermOscPt`, `VSCodeOscPt`, `ITermOscPt`, `ShellIntegrationAddon`).
+//! - PTY backends: `vs/platform/terminal/node/terminalProcess.ts`
+//!   (`TerminalProcess`).
 //! - Persistence settings:
-//!   `vs/workbench/contrib/terminal/common/terminalConfiguration.ts:470-671`,
-//!   `vs/platform/terminal/common/terminalPlatformConfiguration.ts:135-228,
-//!   390-406,454-477`.
+//!   `vs/workbench/contrib/terminal/common/terminalConfiguration.ts`
+//!   (`terminalConfiguration`),
+//!   `vs/platform/terminal/common/terminalPlatformConfiguration.ts`
+//!   (`terminalPlatformConfiguration`).
 //!
 //! ## Limits
 //!

@@ -2,10 +2,13 @@
 //!
 //! ## Contract
 //!
-//! - `Load::Fn() -> Struct`: reads the three environment variables `Capture`,
-//!   `Emit` and `Pipe` so the names and defaults live in one place.
-//! - `Default_Pipe`: the one local OTLP/HTTP collector endpoint every Rust
-//!   and TypeScript host falls back to when `Pipe` is unset or empty.
+//! - `Load::Fn() -> Struct`: reads the `Hosted::Environment::Typed` keys
+//!   `Capture`, `Emit` and `Pipe` and the `Default_Pipe` default so the names
+//!   and defaults live in one owner each.
+//! - `Defaults::Default_Pipe`: the one local OTLP/HTTP collector endpoint every
+//!   Rust and TypeScript host falls back to when `Pipe` is unset or empty;
+//!   `Defaults::Render_TypeScript` projects the shared vocabulary/default into
+//!   the generated Common TS helper.
 //! - `MUST` fall back to the default when a string variable is unset or empty
 //!   (mechanism: `ReadString::Fn` filters empty values).
 //! - `MUST` treat an unset boolean variable as its fallback and a set but
@@ -13,7 +16,7 @@
 //!   `ReadBool::Fn` and `ParseBool::Fn`).
 //! - Refuses an unrecognised switch value by reading it as `false` (mechanism:
 //!   `ParseBool::Fn` returns `None` and `ReadBool::Fn` maps `None` to `false`).
-//! - The flat `Configuration::Fn` alias keeps direct callers working.
+//! - Callers use `Load::Fn` and `Defaults::Default_Pipe` directly; no `pub use` facades.
 //!
 //! ## Limits
 //!
@@ -25,9 +28,6 @@
 //! Implementation detail: `ReadString::Fn`, `ParseBool::Fn` and `ReadBool::Fn`
 //! are used by `Load::Fn` alone; `ParseBool::Fn` is also exercised by the test
 //! module.
-
-/// The local OTLP/HTTP collector endpoint used when `Pipe` is unset or empty.
-pub const Default_Pipe: &str = "http://127.0.0.1:4318";
 
 /// Runtime telemetry configuration loaded from environment variables.
 pub struct TelemetryConfigurationRow {
@@ -42,6 +42,9 @@ pub struct TelemetryConfigurationRow {
 	pub Emit: bool,
 }
 
+/// Shared telemetry keys, local endpoint and generated TypeScript vocabulary.
+pub mod Defaults;
+
 /// Reads one string variable, treating an unset or empty value as `Fallback`.
 mod ReadString;
 
@@ -52,11 +55,11 @@ mod ParseBool;
 mod ReadBool;
 
 /// Reads telemetry configuration from environment variables at runtime.
-mod Load;
+pub mod Load;
 
 /// Proves `ParseBool` accepts the recognised truth and falsehood spellings and
 /// refuses every other value.
 #[cfg(test)]
 mod Test;
 
-pub use Load::Fn;
+

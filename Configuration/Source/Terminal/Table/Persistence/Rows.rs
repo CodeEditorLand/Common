@@ -23,7 +23,7 @@ pub const Const: &[super::super::super::Persistence::Row] = &[
 
 		Owner: "Mountain/TerminalProvider (layout storage)",
 
-		Upstream: "vs/workbench/contrib/terminal/common/terminalConfiguration.ts:567-571",
+		Upstream: "vs/workbench/contrib/terminal/common/terminalConfiguration.ts (terminal.integrated.enablePersistentSessions)",
 	},
 	super::super::super::Persistence::Row {
 		ID: "PersistentSessionReviveProcess",
@@ -46,7 +46,7 @@ pub const Const: &[super::super::super::Persistence::Row] = &[
 
 		Owner: "Mountain/TerminalProvider (layout storage)",
 
-		Upstream: "vs/workbench/contrib/terminal/common/terminalConfiguration.ts:572-582",
+		Upstream: "vs/workbench/contrib/terminal/common/terminalConfiguration.ts (terminal.integrated.persistentSessionReviveProcess)",
 	},
 	super::super::super::Persistence::Row {
 		ID: "PersistentSessionScrollback",
@@ -69,7 +69,7 @@ pub const Const: &[super::super::super::Persistence::Row] = &[
 
 		Owner: "Mountain/TerminalProvider (layout storage)",
 
-		Upstream: "vs/platform/terminal/common/terminalPlatformConfiguration.ts:401-406",
+		Upstream: "vs/platform/terminal/common/terminalPlatformConfiguration.ts (terminal.integrated.persistentSessionScrollback)",
 	},
 	super::super::super::Persistence::Row {
 		ID: "InheritEnv",
@@ -92,7 +92,7 @@ pub const Const: &[super::super::super::Persistence::Row] = &[
 
 		Owner: "Mountain/TerminalProvider",
 
-		Upstream: "vs/platform/terminal/common/terminalPlatformConfiguration.ts:395-400",
+		Upstream: "vs/platform/terminal/common/terminalPlatformConfiguration.ts (terminal.integrated.inheritEnv)",
 	},
 	super::super::super::Persistence::Row {
 		ID: "EnvironmentChangesRelaunch",
@@ -115,7 +115,7 @@ pub const Const: &[super::super::super::Persistence::Row] = &[
 
 		Owner: "Mountain/TerminalProvider",
 
-		Upstream: "vs/workbench/contrib/terminal/common/terminalConfiguration.ts:487-491",
+		Upstream: "vs/workbench/contrib/terminal/common/terminalConfiguration.ts (terminal.integrated.environmentChangesRelaunch)",
 	},
 	super::super::super::Persistence::Row {
 		ID: "UseWslProfiles",
@@ -138,7 +138,7 @@ pub const Const: &[super::super::super::Persistence::Row] = &[
 
 		Owner: "Mountain/TerminalProvider (WSL profiles not implemented)",
 
-		Upstream: "vs/platform/terminal/common/terminalPlatformConfiguration.ts:390-394",
+		Upstream: "vs/platform/terminal/common/terminalPlatformConfiguration.ts (terminal.integrated.useWslProfiles)",
 	},
 	super::super::super::Persistence::Row {
 		ID: "WindowsUseConptyDll",
@@ -161,7 +161,7 @@ pub const Const: &[super::super::super::Persistence::Row] = &[
 
 		Owner: "Mountain/TerminalProvider (portable-pty backend)",
 
-		Upstream: "vs/workbench/contrib/terminal/common/terminalConfiguration.ts:497-502",
+		Upstream: "vs/workbench/contrib/terminal/common/terminalConfiguration.ts (terminal.integrated.windowsUseConptyDll)",
 	},
 	super::super::super::Persistence::Row {
 		ID: "ShellIntegrationEnabled",
@@ -184,7 +184,7 @@ pub const Const: &[super::super::super::Persistence::Row] = &[
 
 		Owner: "Mountain/TerminalProvider (LAND_SHELL_INTEGRATION gate instead)",
 
-		Upstream: "vs/workbench/contrib/terminal/common/terminalConfiguration.ts:634-639",
+		Upstream: "vs/workbench/contrib/terminal/common/terminalConfiguration.ts (terminal.integrated.shellIntegration.enabled)",
 	},
 	super::super::super::Persistence::Row {
 		ID: "ShellIntegrationTimeout",
@@ -207,7 +207,7 @@ pub const Const: &[super::super::super::Persistence::Row] = &[
 
 		Owner: "Mountain/TerminalProvider",
 
-		Upstream: "vs/workbench/contrib/terminal/common/terminalConfiguration.ts:653-660",
+		Upstream: "vs/workbench/contrib/terminal/common/terminalConfiguration.ts (terminal.integrated.shellIntegration.timeout)",
 	},
 	super::super::super::Persistence::Row {
 		ID: "ShellIntegrationEnvironmentReporting",
@@ -230,7 +230,7 @@ pub const Const: &[super::super::super::Persistence::Row] = &[
 
 		Owner: "Mountain/TerminalProvider",
 
-		Upstream: "vs/workbench/contrib/terminal/common/terminalConfiguration.ts:667-671",
+		Upstream: "vs/workbench/contrib/terminal/common/terminalConfiguration.ts (terminal.integrated.shellIntegration.environmentReporting)",
 	},
 	super::super::super::Persistence::Row {
 		ID: "DefaultProfile",
@@ -253,7 +253,7 @@ pub const Const: &[super::super::super::Persistence::Row] = &[
 
 		Owner: "Mountain/EnvironmentProvider/Identity/ResolveTerminalProfiles",
 
-		Upstream: "vs/platform/terminal/common/terminalPlatformConfiguration.ts:454-477; vs/platform/terminal/common/terminal.ts:40-42",
+		Upstream: "vs/platform/terminal/common/terminalPlatformConfiguration.ts (terminal.integrated.defaultProfile); vs/platform/terminal/common/terminal.ts (TerminalSettingId.DefaultProfileLinux/DefaultProfileMacOs/DefaultProfileWindows)",
 	},
 	super::super::super::Persistence::Row {
 		ID: "Profiles",
@@ -276,7 +276,7 @@ pub const Const: &[super::super::super::Persistence::Row] = &[
 
 		Owner: "Mountain/EnvironmentProvider/Identity/ResolveTerminalProfiles",
 
-		Upstream: "vs/platform/terminal/common/terminalPlatformConfiguration.ts:228-249; vs/platform/terminal/common/terminal.ts:37-39",
+		Upstream: "vs/platform/terminal/common/terminalPlatformConfiguration.ts (terminal.integrated.profiles); vs/platform/terminal/common/terminal.ts (TerminalSettingId.ProfilesLinux/ProfilesMacOs/ProfilesWindows)",
 	},
 	super::super::super::Persistence::Row {
 		ID: "AutomationProfile",
@@ -299,7 +299,7 @@ pub const Const: &[super::super::super::Persistence::Row] = &[
 
 		Owner: "Mountain/EnvironmentProvider/Identity/ResolveTerminalProfiles",
 
-		Upstream: "vs/platform/terminal/common/terminalPlatformConfiguration.ts:135-170; vs/platform/terminal/common/terminal.ts:31-33",
+		Upstream: "vs/platform/terminal/common/terminalPlatformConfiguration.ts (terminal.integrated.automationProfile); vs/platform/terminal/common/terminal.ts (TerminalSettingId.AutomationProfileLinux/AutomationProfileMacOs/AutomationProfileWindows)",
 	},
 	super::super::super::Persistence::Row {
 		ID: "AgentHostProfile",
@@ -322,7 +322,7 @@ pub const Const: &[super::super::super::Persistence::Row] = &[
 
 		Owner: "not consumed",
 
-		Upstream: "vs/platform/terminal/common/terminalPlatformConfiguration.ts:171-227; vs/platform/terminal/common/terminal.ts:34-36",
+		Upstream: "vs/platform/terminal/common/terminalPlatformConfiguration.ts (terminal.integrated.agentHostProfile); vs/platform/terminal/common/terminal.ts (TerminalSettingId.AgentHostProfileLinux/AgentHostProfileMacOs/AgentHostProfileWindows)",
 	},
 	super::super::super::Persistence::Row {
 		ID: "Env",
@@ -345,7 +345,7 @@ pub const Const: &[super::super::super::Persistence::Row] = &[
 
 		Owner: "not consumed",
 
-		Upstream: "vs/workbench/contrib/terminal/common/terminalConfiguration.ts:470-486; vs/platform/terminal/common/terminal.ts:95-97",
+		Upstream: "vs/workbench/contrib/terminal/common/terminalConfiguration.ts (terminal.integrated.env); vs/platform/terminal/common/terminal.ts (TerminalSettingId.EnvLinux/EnvMacOs/EnvWindows)",
 	},
 	super::super::super::Persistence::Row {
 		ID: "Shell",
@@ -368,7 +368,7 @@ pub const Const: &[super::super::super::Persistence::Row] = &[
 
 		Owner: "Mountain/EnvironmentProvider/Identity/ResolveTerminalProfiles",
 
-		Upstream: "Land legacy support in Terminal/Profiles/ResolveDefaultProfile.rs; upstream deprecates in favor of defaultProfile",
+		Upstream: "Common::Terminal::Resolve::ResolveDefaultProfile (legacy terminal.integrated.shell; upstream deprecates in favor of defaultProfile)",
 	},
 	super::super::super::Persistence::Row {
 		ID: "ShellArgs",
@@ -391,7 +391,7 @@ pub const Const: &[super::super::super::Persistence::Row] = &[
 
 		Owner: "Mountain/EnvironmentProvider/Identity/ResolveTerminalProfiles",
 
-		Upstream: "Land legacy support in Terminal/Profiles/ResolveDefaultProfile.rs; upstream deprecates in favor of defaultProfile",
+		Upstream: "Common::Terminal::Resolve::ResolveDefaultProfile (legacy terminal.integrated.shellArgs; upstream deprecates in favor of defaultProfile)",
 	},
 	super::super::super::Persistence::Row {
 		ID: "TerminalLayoutInfo",
@@ -414,6 +414,6 @@ pub const Const: &[super::super::super::Persistence::Row] = &[
 
 		Owner: "Common::IPC::Channel::Wire::Terminal_Layout_Info",
 
-		Upstream: "Land IPC/CommandRuntime/Runtime/Execute.rs:788-817,962-983; Common Workbench/IPC/Channel.rs:1329",
+		Upstream: "Mountain::IPC::CommandRuntime::Runtime::Execute; Common::IPC::Channel::Wire::Terminal_Layout_Info (terminal:layoutInfo)",
 	},
 ];

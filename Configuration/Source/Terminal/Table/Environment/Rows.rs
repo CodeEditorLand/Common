@@ -17,7 +17,7 @@ pub const Const: &[super::super::super::Environment::Row] = &[
 
 		Implemented: true,
 
-		Upstream: "vs/base/common/processes.ts:123-136 (sanitizeProcessEnvironment); Land TerminalProvider/Contract/ImplTerminalProvider/Lifecycle/CreateTerminal.rs strips VSCODE_*",
+		Upstream: "vs/base/common/processes.ts (sanitizeProcessEnvironment); Mountain::Environment::Runtime::TerminalProvider::Contract::ImplTerminalProvider::Lifecycle::CreateTerminal (strips VSCODE_*)",
 	},
 	super::super::super::Environment::Row {
 		Key: "ELECTRON_",
@@ -34,7 +34,7 @@ pub const Const: &[super::super::super::Environment::Row] = &[
 
 		Implemented: true,
 
-		Upstream: "vs/base/common/processes.ts:123-136 (sanitizeProcessEnvironment); Land TerminalProvider/Contract/ImplTerminalProvider/Lifecycle/CreateTerminal.rs strips ELECTRON_*",
+		Upstream: "vs/base/common/processes.ts (sanitizeProcessEnvironment); Mountain::Environment::Runtime::TerminalProvider::Contract::ImplTerminalProvider::Lifecycle::CreateTerminal (strips ELECTRON_*)",
 	},
 	super::super::super::Environment::Row {
 		Key: "TERM_PROGRAM",
@@ -51,7 +51,7 @@ pub const Const: &[super::super::super::Environment::Row] = &[
 
 		Implemented: true,
 
-		Upstream: "vs/workbench/contrib/terminal/common/terminalEnvironment.ts:64-73 (addTerminalEnvironmentKeys)",
+		Upstream: "vs/workbench/contrib/terminal/common/terminalEnvironment.ts (addTerminalEnvironmentKeys)",
 	},
 	super::super::super::Environment::Row {
 		Key: "TERM_PROGRAM_VERSION",
@@ -68,7 +68,7 @@ pub const Const: &[super::super::super::Environment::Row] = &[
 
 		Implemented: false,
 
-		Upstream: "vs/workbench/contrib/terminal/common/terminalEnvironment.ts:64-73 (addTerminalEnvironmentKeys)",
+		Upstream: "vs/workbench/contrib/terminal/common/terminalEnvironment.ts (addTerminalEnvironmentKeys)",
 	},
 	super::super::super::Environment::Row {
 		Key: "COLORTERM",
@@ -85,7 +85,7 @@ pub const Const: &[super::super::super::Environment::Row] = &[
 
 		Implemented: true,
 
-		Upstream: "vs/workbench/contrib/terminal/common/terminalEnvironment.ts:64-73 (addTerminalEnvironmentKeys)",
+		Upstream: "vs/workbench/contrib/terminal/common/terminalEnvironment.ts (addTerminalEnvironmentKeys)",
 	},
 	super::super::super::Environment::Row {
 		Key: "LANG",
@@ -102,7 +102,7 @@ pub const Const: &[super::super::super::Environment::Row] = &[
 
 		Implemented: false,
 
-		Upstream: "vs/workbench/contrib/terminal/common/terminalEnvironment.ts:64-73 (addTerminalEnvironmentKeys)",
+		Upstream: "vs/workbench/contrib/terminal/common/terminalEnvironment.ts (addTerminalEnvironmentKeys)",
 	},
 	super::super::super::Environment::Row {
 		Key: "TERM",
@@ -119,7 +119,7 @@ pub const Const: &[super::super::super::Environment::Row] = &[
 
 		Implemented: true,
 
-		Upstream: "vs/platform/terminal/node/ptyService.ts (node-pty xterm-256color); Land TerminalProvider/Contract/ImplTerminalProvider/Lifecycle/CreateTerminal.rs",
+		Upstream: "vs/platform/terminal/node/ptyService.ts (node-pty xterm-256color); Mountain::Environment::Runtime::TerminalProvider::Contract::ImplTerminalProvider::Lifecycle::CreateTerminal",
 	},
 	super::super::super::Environment::Row {
 		Key: "VSCODE_NONCE",
@@ -136,7 +136,7 @@ pub const Const: &[super::super::super::Environment::Row] = &[
 
 		Implemented: true,
 
-		Upstream: "vs/platform/terminal/node/terminalEnvironment.ts:91-93 (envMixin VSCODE_NONCE)",
+		Upstream: "vs/platform/terminal/node/terminalEnvironment.ts (getShellIntegrationInjection: envMixin VSCODE_NONCE)",
 	},
 	super::super::super::Environment::Row {
 		Key: "VSCODE_INJECTION",
@@ -153,7 +153,7 @@ pub const Const: &[super::super::super::Environment::Row] = &[
 
 		Implemented: false,
 
-		Upstream: "vs/platform/terminal/node/terminalEnvironment.ts:87-89 (envMixin VSCODE_INJECTION)",
+		Upstream: "vs/platform/terminal/node/terminalEnvironment.ts (getShellIntegrationInjection: envMixin VSCODE_INJECTION)",
 	},
 	super::super::super::Environment::Row {
 		Key: "VSCODE_SHELL_ENV_REPORTING",
@@ -170,7 +170,7 @@ pub const Const: &[super::super::super::Environment::Row] = &[
 
 		Implemented: false,
 
-		Upstream: "vs/platform/terminal/node/terminalEnvironment.ts:94-105 (scopedDownShellEnvs)",
+		Upstream: "vs/platform/terminal/node/terminalEnvironment.ts (getShellIntegrationInjection: scopedDownShellEnvs)",
 	},
 	super::super::super::Environment::Row {
 		Key: "VSCODE_STABLE",
@@ -187,7 +187,7 @@ pub const Const: &[super::super::super::Environment::Row] = &[
 
 		Implemented: false,
 
-		Upstream: "vs/platform/terminal/node/terminalEnvironment.ts:122,137,159,193",
+		Upstream: "vs/platform/terminal/node/terminalEnvironment.ts (getShellIntegrationInjection: VSCODE_STABLE)",
 	},
 	super::super::super::Environment::Row {
 		Key: "VSCODE_SHELL_LOGIN",
@@ -204,7 +204,7 @@ pub const Const: &[super::super::super::Environment::Row] = &[
 
 		Implemented: false,
 
-		Upstream: "vs/platform/terminal/node/terminalEnvironment.ts:128,150,199",
+		Upstream: "vs/platform/terminal/node/terminalEnvironment.ts (getShellIntegrationInjection: VSCODE_SHELL_LOGIN)",
 	},
 	super::super::super::Environment::Row {
 		Key: "VSCODE_A11Y_MODE",
@@ -222,7 +222,7 @@ pub const Const: &[super::super::super::Environment::Row] = &[
 
 		Implemented: false,
 
-		Upstream: "vs/platform/terminal/node/terminalEnvironment.ts:110",
+		Upstream: "vs/platform/terminal/node/terminalEnvironment.ts (getShellIntegrationInjection: VSCODE_A11Y_MODE)",
 	},
 	super::super::super::Environment::Row {
 		Key: "VSCODE_PATH_PREFIX",
@@ -239,7 +239,7 @@ pub const Const: &[super::super::super::Environment::Row] = &[
 
 		Implemented: false,
 
-		Upstream: "vs/platform/terminal/node/terminalEnvironment.ts:291-313 (addEnvMixinPathPrefix)",
+		Upstream: "vs/platform/terminal/node/terminalEnvironment.ts (addEnvMixinPathPrefix)",
 	},
 	super::super::super::Environment::Row {
 		Key: "ZDOTDIR",
@@ -256,7 +256,7 @@ pub const Const: &[super::super::super::Environment::Row] = &[
 
 		Implemented: true,
 
-		Upstream: "vs/platform/terminal/node/terminalEnvironment.ts:252; Land Terminal/Computation/Compute.rs zsh ZDOTDIR",
+		Upstream: "vs/platform/terminal/node/terminalEnvironment.ts (getShellIntegrationInjection: ZDOTDIR); Mountain::Environment::Runtime::Terminal::Computation::Compute (zsh ZDOTDIR)",
 	},
 	super::super::super::Environment::Row {
 		Key: "USER_ZDOTDIR",
@@ -273,7 +273,7 @@ pub const Const: &[super::super::super::Environment::Row] = &[
 
 		Implemented: false,
 
-		Upstream: "vs/platform/terminal/node/terminalEnvironment.ts:253-254",
+		Upstream: "vs/platform/terminal/node/terminalEnvironment.ts (getShellIntegrationInjection: USER_ZDOTDIR)",
 	},
 	super::super::super::Environment::Row {
 		Key: "VSCODE_SHELL_INTEGRATION",
@@ -290,7 +290,7 @@ pub const Const: &[super::super::super::Environment::Row] = &[
 
 		Implemented: true,
 
-		Upstream: "Land Mountain/scripts/shell-integration/*.sh|*.fish|*.ps1 read VSCODE_SHELL_INTEGRATION; Land Terminal/Computation/Compute.rs",
+		Upstream: "Element/Mountain/scripts/shell-integration/{bash.rc,fish.fish,powershell.ps1,zsh.zsh} (VSCODE_SHELL_INTEGRATION); Mountain::Environment::Runtime::Terminal::Computation::Compute",
 	},
 	super::super::super::Environment::Row {
 		Key: "LAND_SHELL_INTEGRATION",
@@ -307,6 +307,6 @@ pub const Const: &[super::super::super::Environment::Row] = &[
 
 		Implemented: true,
 
-		Upstream: "Land Terminal/Computation/Compute.rs:9-16 (LAND_SHELL_INTEGRATION=0 disables injection)",
+		Upstream: "Mountain::Environment::Runtime::Terminal::Computation::Compute (LAND_SHELL_INTEGRATION=0 disables injection)",
 	},
 ];
