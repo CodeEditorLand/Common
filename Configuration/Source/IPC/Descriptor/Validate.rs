@@ -8,16 +8,20 @@
 //!   fields, DisabledWire referents against Channel wires, Binding/
 //!   RendererEvent referents against SkyEvent wires, mandatory Channel Dispatch/
 //!   Target fields, and CommandSpec channel/args/target/capability/context/contract
-//!   invariants.
+//!   invariants. Metadata rows are validated too: unique non-empty
+//!   `DispatchGate` prefixes must be `Route::Tier` prefixes, unique non-empty
+//!   `HighFrequencyWire` wires, unique non-empty `CustomTarget` wire/target
+//!   pairs, and unique `AliasSpelling` variant/target pairs whose variant is a
+//!   Channel variant.
 //! - `Fn() -> Vec<String>`: validates `Table::Rows()`.
 //! - Pure and read-only; no filesystem, no gate registration (task-249 owns the
 //!   single coverage validator entry).
 //!
 //! ## Limits
 //!
-//! - Validates the Phase B table rows; the single cross-tree projection/handler
-//!   freshness check remains task-249 (folded by deletion/simplification, not a
-//!   new gate from this owner).
+//! - Validates the table rows; the single cross-tree projection/handler
+//!   freshness check remains task-249/347/353 (folded by deletion/simplification,
+//!   not a new gate from this owner).
 
 use std::collections::BTreeSet;
 
@@ -67,6 +71,16 @@ pub fn Rows(Input: &[Row::Struct]) -> Vec<String> {
 	let mut Bindings: BTreeSet<(&'static str, &'static str)> = BTreeSet::new();
 
 	let mut Renderers: BTreeSet<(&'static str, &'static str)> = BTreeSet::new();
+
+	let mut Aliases: BTreeSet<(&'static str, &'static str)> = BTreeSet::new();
+
+	let mut Dispatch_Gates: BTreeSet<&'static str> = BTreeSet::new();
+
+	let mut Route_Tier_Prefixes: BTreeSet<&'static str> = BTreeSet::new();
+
+	let mut High_Frequency_Wires: BTreeSet<&'static str> = BTreeSet::new();
+
+	let mut Custom_Target_Wires: BTreeSet<&'static str> = BTreeSet::new();
 
 	for Each in Input {
 		if Each.Key.trim().is_empty() {
@@ -146,6 +160,13 @@ pub fn Rows(Input: &[Row::Struct]) -> Vec<String> {
 				}
 
 				match Route {
+					Route::Tier { Prefix, Capability } => {
+						Route_Tier_Prefixes.insert(Prefix);
+						if Prefix.trim().is_empty() || Capability.trim().is_empty() {
+							Findings.push(format!("descriptor: Tier row `{}` needs prefix and capability", Each.Key));
+						}
+					},
+
 					Route::Alias { Channel, Prefix } => {
 						if Channel.trim().is_empty() || Prefix.trim().is_empty() {
 							Findings.push(format!("descriptor: Alias row `{}` needs channel and prefix", Each.Key));
@@ -153,11 +174,6 @@ pub fn Rows(Input: &[Row::Struct]) -> Vec<String> {
 					},
 					Route::Predicate { Prefix } => {
 						if Prefix.trim().is_empty() { Findings.push(format!("descriptor: empty Predicate `{}`", Each.Key)); }
-					},
-					Route::Tier { Prefix, Capability } => {
-						if Prefix.trim().is_empty() || Capability.trim().is_empty() {
-							Findings.push(format!("descriptor: Tier row `{}` needs prefix and capability", Each.Key));
-						}
 					},
 					Route::Swallow { Channel, Kind, Owner } => {
 						if Channel.trim().is_empty() || Owner.trim().is_empty() || !matches!(Kind, "Native" | "Discard") {
@@ -196,6 +212,34 @@ pub fn Rows(Input: &[Row::Struct]) -> Vec<String> {
 				}
 			},
 
+			Kind::DispatchGate => {
+				if Each.Variant.trim().is_empty() || !Dispatch_Gates.insert(Each.Variant) {
+					Findings.push(format!("descriptor: DispatchGate row `{}` is empty or duplicated", Each.Key));
+				}
+			},
+
+			Kind::HighFrequencyWire => {
+				if Each.Wire.trim().is_empty() || !High_Frequency_Wires.insert(Each.Wire) {
+					Findings.push(format!("descriptor: HighFrequencyWire row `{}` is empty or duplicated", Each.Key));
+				}
+			},
+
+			Kind::CustomTarget => {
+				if Each.Wire.trim().is_empty() || Each.Target.trim().is_empty() || !Custom_Target_Wires.insert(Each.Wire) {
+					Findings.push(format!("descriptor: CustomTarget row `{}` needs wire/target and must be unique", Each.Key));
+				}
+			},
+
+			Kind::AliasSpelling => {
+				if Each.Variant.trim().is_empty() || Each.Target.trim().is_empty() {
+					Findings.push(format!("descriptor: AliasSpelling row `{}` needs variant and TypeScript spelling", Each.Key));
+				}
+
+				if !Aliases.insert((Each.Variant, Each.Target)) {
+					Findings.push(format!("descriptor: duplicate AliasSpelling `{}`", Each.Variant));
+				}
+			},
+
 			Kind::Renderer => {
 				let Some(Renderer) = Each.Renderer else {
 					Findings.push(format!("descriptor: Renderer row `{}` has no Renderer payload", Each.Key));
@@ -218,7 +262,17 @@ pub fn Rows(Input: &[Row::Struct]) -> Vec<String> {
 		}
 	}
 
+	for Prefix in &Dispatch_Gates {
+		if !Route_Tier_Prefixes.contains(Prefix) {
+			Findings.push(format!("descriptor: DispatchGate prefix `{Prefix}` is not a Route::Tier prefix"));
+		}
+	}
+
 	for Each in Input {
+		if Each.Kind == Kind::AliasSpelling && !Channel_Variants.contains(Each.Variant) {
+			Findings.push(format!("descriptor: AliasSpelling `{}` is not a Channel variant", Each.Variant));
+		}
+
 		if let Some(Route::DisabledWire { Wire, .. }) = Each.Route {
 			if !Channel_Wires.contains(Wire) {
 				Findings.push(format!("descriptor: DisabledWire `{Wire}` is not a Channel wire"));

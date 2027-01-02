@@ -918,7 +918,7 @@ fn Process_Graph_Maps_Labels_Child_Specification_And_Measures_Catalog() {
 	let Command = Hosted::Process::Specification::New("node")
 		.With_Arguments(["--version"]);
 
-	let Child = Hosted::Platform::Process::Supervisor::ChildSpecification::New(
+	let Child = Hosted::Platform::Process::Supervisor::Child_Specification::ChildSpecification::New(
 		"cocoon-extension-host",
 		Command,
 	);

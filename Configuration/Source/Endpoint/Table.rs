@@ -11,7 +11,8 @@
 //!   default `5052` (`LAND_REPL_PORT`, TCP, Mountain/Test); the WebView2 debug
 //!   CDP listener `9222` (`CdpPort`, CDP, Mountain, debug builds only), the
 //!   single CDP endpoint the functional-smoke harness and attach-only scenarios
-//!   target.
+//!   target; and the Mist DNS loopback server `5380` (`MistDNSPort`, DNS,
+//!   Mist/Mountain) that Mountain's setup starts with an ephemeral fallback.
 //! - `MUST` pass `Validate::Fn`; duplicate bindings or overrides are refused.
 //!
 //! ## Limits
@@ -20,6 +21,14 @@
 //!   only when debug builds enable it.
 //! - Air's existing full-address override `AIR_GRPC_BIND_ADDRESS` is not a
 //!   port-only override and is deliberately not an alias of `AIR_GRPC_PORT`.
+//! - `MistDNSPort` is the MistDNS row's declared override name for
+//!   `Resolve::Fn`; Mountain's setup consumes the generated default constant and
+//!   keeps the ephemeral fallback, so no runtime override behavior changes.
+//! - Mountain's Mist WebSocket transport intentionally reuses the
+//!   `MountainDebugREPL` row (`127.0.0.1:5051`) as its single endpoint source;
+//!   the historical row name is not a second binding.
+//! - SideCar Serve's `8145` default stays local to SideCar (a single-host CLI
+//!   default, not a cross-Element endpoint row).
 
 use super::Row::Row;
 
@@ -129,5 +138,20 @@ pub const Rows: &[Row] = &[
 		Protocol: "CDP",
 
 		Owner: "Mountain",
+	},
+	Row {
+		Service: "MistDNS",
+
+		DefaultPort: 5380,
+
+		Host: "127.0.0.1",
+
+		EnvironmentOverride: "MistDNSPort",
+
+		Aliases: &[],
+
+		Protocol: "DNS",
+
+		Owner: "Mist/Mountain",
 	},
 ];

@@ -3,17 +3,24 @@
 //! ## Contract
 //!
 //! - `Struct`: one descriptor row for a Channel, SkyEvent, Route, Binding,
-//!   Renderer or CommandSpec. Channel and Event rows carry identity/wire/priority/
-//!   direction; Route rows carry one closed `Route` payload; Binding and
-//!   Renderer rows carry their closed payloads; `Dispatch`, `Target`,
-//!   `HighFrequency` and `Command` are reserved for the channel-dispatch/command
-//!   row slice.
+//!   Renderer or CommandSpec, plus metadata rows for TypeScript alias spelling,
+//!   dispatch tier gates, runtime-only high-frequency wires and custom dispatch
+//!   targets. Channel and Event rows carry identity/wire/priority/direction;
+//!   Route rows carry one closed `Route` payload; Binding and Renderer rows
+//!   carry their closed payloads; `Dispatch`, `Target`, `HighFrequency` and
+//!   `Command` are used by the channel-dispatch/command row slice and by the
+//!   metadata rows (`Target` holds the TypeScript spelling, custom target or
+//!   human detail).
 //! - `Kind`, `Priority`, `Direction`, `Dispatch`, `Route`, `Binding`,
 //!   `Renderer`: closed enums owned here, plain data with no Element dependency.
 //! - Constructors `Channel`, `Channel_Owned`, `With_Command`, `Event`, `Alias`,
 //!   `Predicate`, `Tier`, `Swallow`, `StockChannel`, `DisabledWire`, `Pinned`,
-//!   `ChannelEvent`, `RendererSend`, `RendererEvent`, `RendererInternal`: build
-//!   one row; `Channel_Owned` carries dispatch/target/high-frequency and
+//!   `ChannelEvent`, `RendererSend`, `RendererEvent`, `RendererInternal`,
+//!   `Ts_Alias` (TypeScript spelling metadata for one channel variant),
+//!   `Dispatch_Gate` (a `FamilyRoutesToNode` tier-gate prefix),
+//!   `High_Frequency_Wire` (a runtime-only high-frequency wire) and
+//!   `Custom_Target` (a wire-to-target typed custom dispatch body): build one
+//!   row; `Channel_Owned` carries dispatch/target/high-frequency and
 //!   `With_Command` attaches a `CommandSpec` to a Channel row.
 //!
 //! ## Limits
@@ -29,6 +36,10 @@ pub enum Kind {
 	Route,
 	Binding,
 	Renderer,
+	AliasSpelling,
+	DispatchGate,
+	HighFrequencyWire,
+	CustomTarget,
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -236,5 +247,25 @@ pub const fn RendererEvent(Name: &'static str, Wire: &'static str) -> Struct {
 pub const fn RendererInternal(Name: &'static str) -> Struct {
 	let mut Row = Empty(Kind::Renderer, Name, Name, Name, "RendererInternal");
 	Row.Renderer = Some(Renderer::Internal { Name });
+	Row
+}
+
+pub const fn Ts_Alias(Variant: &'static str, Ts_Alias: &'static str) -> Struct {
+	let mut Row = Empty(Kind::AliasSpelling, Variant, Variant, "", "AliasSpelling");
+	Row.Target = Ts_Alias;
+	Row
+}
+
+pub const fn Dispatch_Gate(Prefix: &'static str) -> Struct {
+	Empty(Kind::DispatchGate, Prefix, Prefix, "", "DispatchGate")
+}
+
+pub const fn High_Frequency_Wire(Wire: &'static str) -> Struct {
+	Empty(Kind::HighFrequencyWire, Wire, Wire, Wire, "HighFrequencyWire")
+}
+
+pub const fn Custom_Target(Wire: &'static str, Target: &'static str) -> Struct {
+	let mut Row = Empty(Kind::CustomTarget, Wire, Wire, Wire, "CustomTarget");
+	Row.Target = Target;
 	Row
 }

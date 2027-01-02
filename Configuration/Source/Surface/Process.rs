@@ -337,7 +337,7 @@ pub fn From_Child_Specification(
 
 	Name: &str,
 
-	Specification: &Hosted::Platform::Process::Supervisor::ChildSpecification,
+	Specification: &Hosted::Platform::Process::Supervisor::Child_Specification::ChildSpecification,
 
 	Owner: &str,
 ) -> Row {
@@ -371,7 +371,7 @@ pub fn From_Child_Specification(
 		Verification: String::from("Static"),
 
 		Provenance: String::from(
-			"Hosted::Platform::Process::Supervisor::ChildSpecification",
+			"Hosted::Platform::Process::Supervisor::Child_Specification::ChildSpecification",
 		),
 
 		Weight: 1,

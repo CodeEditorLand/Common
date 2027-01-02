@@ -51,7 +51,10 @@ fn Authored_Table_Is_Valid_And_Carries_The_Fixed_Defaults() {
 	let Ports: Vec<u16> =
 		Table::Rows.iter().map(|Each| Each.DefaultPort).collect();
 
-	assert_eq!(Ports, vec![50051, 50052, 50053, 50050, 5051, 5052, 9222]);
+	assert_eq!(
+		Ports,
+		vec![50051, 50052, 50053, 50050, 5051, 5052, 9222, 5380]
+	);
 
 	assert!(Table::Rows.iter().all(|Each| !Each.Host.is_empty()));
 
@@ -125,6 +128,51 @@ fn Resolve_Prefers_Primary_Then_Alias_Then_Default() {
 		|Name: &str| (Name == "COCOON_GRPC_PORT").then(|| "51053".to_string());
 
 	assert_eq!(Resolve::Fn(Table::Rows, "CocoongRPC", Runtime), Ok(51053));
+}
+
+#[test]
+fn MistDNS_Row_Carries_The_Loopback_Default_And_Declared_Override() {
+	let Row = Table::Rows
+		.iter()
+		.find(|Each| Each.Service == "MistDNS")
+		.expect("MistDNS row");
+
+	assert_eq!(Row.DefaultPort, 5380);
+
+	assert_eq!(Row.Host, "127.0.0.1");
+
+	assert_eq!(Row.EnvironmentOverride, "MistDNSPort");
+
+	assert_eq!(Row.Protocol, "DNS");
+
+	assert_eq!(Row.Owner, "Mist/Mountain");
+
+	let Unset = |_: &str| None;
+
+	assert_eq!(Resolve::Fn(Table::Rows, "MistDNS", Unset), Ok(5380));
+
+	let Override =
+		|Name: &str| (Name == "MistDNSPort").then(|| "5381".to_string());
+
+	assert_eq!(Resolve::Fn(Table::Rows, "MistDNS", Override), Ok(5381));
+
+	let Invalid =
+		|Name: &str| (Name == "MistDNSPort").then(|| "Enabled".to_string());
+
+	assert!(matches!(
+		Resolve::Fn(Table::Rows, "MistDNS", Invalid),
+		Err(Error::Invalid_Override(_))
+	));
+
+	let Duplicate = [
+		Row_Of("MistDNS", 5380, "MistDNSPort", &[]),
+		Row_Of("OtherDNS", 5380, "OtherDNSPort", &[]),
+	];
+
+	assert_eq!(
+		Validate::Fn(&Duplicate),
+		Err(Error::Duplicate_Binding(5380))
+	);
 }
 
 #[test]

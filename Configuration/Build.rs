@@ -27,9 +27,15 @@
 //! - Calls the `Hosted` owner's public renderers
 //!   (`Hosted::ErrorTaxonomy::Render::Rust::Fn`,
 //!   `Hosted::ErrorTaxonomy::Render::TypeScript::Fn`,
-//!   `Hosted::ErrorTaxonomy::Render::TypeScriptConstants::Fn` and
+//!   `Hosted::ErrorTaxonomy::Render::TypeScriptConstants::Fn`,
+//!   `Hosted::MIME::Render::TypeScript::Fn` and
 //!   `Hosted::Provenance::Line::Versioned::Fn`) through the build-dependency;
 //!   it never path-includes Hosted source.
+//! - Emits the generated Common TypeScript bare MIME lookup
+//!   (`TypeScript/Generated/MIME.ts`) from the canonical
+//!   `Substrate/Hosted/Source/MIME/FromExtension.rs` table through
+//!   `Hosted::MIME::Render::TypeScript::Fn`, watching the MIME barrel and leaf
+//!   tree with `rerun-if-changed` and writing write-if-changed.
 //! - Validates the one authored telemetry schema in
 //!   `Configuration/Source/Communication/Telemetry/Schema.rs` and its `Schema`
 //!   leaf tree, then emits the generated typed Rust and TypeScript projections
@@ -95,6 +101,10 @@ const TaxonomySource: &str =
 
 const TaxonomyTree: &str = "../../../Substrate/Hosted/Source/ErrorTaxonomy";
 
+const MIMESource: &str = "../../Substrate/Hosted/Source/MIME.rs";
+
+const MIMETree: &str = "../../Substrate/Hosted/Source/MIME";
+
 const TelemetrySchemaSource: &str =
 	"Configuration/Source/Communication/Telemetry/Schema.rs";
 
@@ -115,6 +125,8 @@ const ChannelRegistrySource: &str =
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
 	EmitErrorTaxonomy()?;
+
+	EmitMIME()?;
 
 	EmitTelemetrySchema()?;
 
@@ -233,6 +245,19 @@ fn Stamp_Header(Banner: &str, Content: &str) -> String {
 	Stamped.push_str(Rest);
 
 	Stamped
+}
+
+fn EmitMIME() -> Result<(), Box<dyn std::error::Error>> {
+	Watch_Existing(MIMESource);
+
+	Watch_Existing(MIMETree);
+
+	EmitProjection(
+		"TypeScript/Generated/MIME.ts",
+		&Hosted::MIME::Render::TypeScript::Fn(),
+	)?;
+
+	Ok(())
 }
 
 fn EmitTelemetrySchema() -> Result<(), Box<dyn std::error::Error>> {
