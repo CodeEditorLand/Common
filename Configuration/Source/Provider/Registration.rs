@@ -624,69 +624,331 @@ fn Literal(Value: &str) -> proc_macro2::TokenStream {
 		.expect("Hosted::Code::Literal returns one Rust string literal")
 }
 
-/// Renders the typed TypeScript adapter.
+/// Renders the typed TypeScript adapter through `Syntactic::TypeScript::Emit`
+/// typed sections and OXC declaration leaves: the authored module JSDoc is the
+/// only `Section::Text` row; imports, closed unions, row/broker interfaces, the
+/// typed row tables, arrow consts, the broker class and the global broker are
+/// typed sections, and the authored static TypeScript statement bodies are
+/// parsed into OXC bodies through the shared OXC expression boundary.
 pub fn Render_TypeScript() -> String {
-	let mut Out = String::from(
-		r##"/**
-* # ProviderRegistration: generated typed provider-registration adapters
-*
-* Projected from `Common::Provider::Registration` by Common's build script.
-* Do not edit by hand.
-*
-* The broker is a thin typed adapter over the one TypeScript ownership ledger
-* (`Element/Common/TypeScript/Function/ObjectOwnershipRegistry.ts`), mirroring
-* Rust `Hosted::Registration::Broker` over `Hosted::Object::Registry<u64>`:
-* the provider key is hex-encoded as the opaque object ID and the write
-* generation is the payload. The family rows keep key-kind, selector, storage
-* and docs helpers only. Ledger entries, receipts and rejections are canonical
-* Container rows (`Body` access).
-*/
+	let Header: &str = r#"/**
+ * # ProviderRegistration: generated typed provider-registration adapters
+ *
+ * Projected from `Common::Provider::Registration` by Common's build script.
+ * Do not edit by hand.
+ *
+ * The broker is a thin typed adapter over the one TypeScript ownership ledger
+ * (`Element/Common/TypeScript/Function/ObjectOwnershipRegistry.ts`), mirroring
+ * Rust `Hosted::Registration::Broker` over `Hosted::Object::Registry<u64>`:
+ * the provider key is hex-encoded as the opaque object ID and the write
+ * generation is the payload. The family rows keep key-kind, selector, storage
+ * and docs helpers only. Ledger entries, receipts and rejections are canonical
+ * Container rows (`Body` access).
+ */
 
-"##,
-	);
+"#;
 
-	let _ = write!(
-		Out,
-		"export const ProviderRegistrationSchema = {:?};\n\n\
-export const ProviderRegistrationVersion = {:?};\n\n",
-		Schema, Version
-	);
+	let RowOf_Body: &str = r#"let Low = 0;
+let High = ProviderRegistrationOrder.length - 1;
+while (Low <= High) {
+	const Middle = (Low + High) >>> 1;
+	const Row = ProviderRegistrationRows[ProviderRegistrationOrder[Middle]!]!;
+	if (Row.Family === Family) return Row;
+	if (Row.Family < Family) Low = Middle + 1;
+	else High = Middle - 1;
+}
+return undefined;"#;
 
-	Out.push_str(
-		r##"import {
-	ObjectOwnershipRegistry,
-	type ObjectOwnershipEntry,
-	type ObjectOwnershipRejection,
-} from "../../Function/ObjectOwnershipRegistry.js";
+	let Validate_Body: &str = r#"const Row = ProviderRegistrationRowOf(Family);
 
-import type { ObjectOwnershipFamily } from "../ObjectOwnership.js";
+if (!Row) {
+	return {
+		Kind: "invalid",
+		Code: "provider.registration.invalid",
+		Family,
+		Key,
+		Message: `provider registration for family '${Family}' is invalid: unknown family`,
+	};
+}
 
-"##,
-	);
+const Colon = Key.indexOf(":");
 
-	Out.push_str("export type ProviderRegistrationFamily =\n");
+const Actual = Colon < 0 ? "" : Key.slice(0, Colon);
 
-	for (Index, Row) in Rows.iter().enumerate() {
-		let _ = write!(
-			Out,
-			"\t| {:?}{}\n",
-			Row.Name,
-			if Index + 1 == Rows.len() { ";" } else { "" }
-		);
-	}
+if (Actual !== Row.KeyKind) {
+	return {
+		Kind: "key-kind",
+		Code: "provider.registration.key-kind",
+		Family: Row.Family,
+		Key,
+		Message: `provider registration key '${Key}' for family '${Row.Family}' must be kind '${Row.KeyKind}', not '${Actual}'`,
+	};
+}
 
-	Out.push_str("\nexport type ProviderRegistrationKeyKind = \"handle\" | \"identifier\" | \"selector\";\n\n");
+if (Owner.trim().length === 0) {
+	return {
+		Kind: "invalid",
+		Code: "provider.registration.invalid",
+		Family: Row.Family,
+		Key,
+		Message: `provider registration for family '${Row.Family}' is invalid: owner must not be empty`,
+	};
+}
 
-	Out.push_str(
-		"export interface ProviderRegistrationRow {\n\
-\treadonly Family: ProviderRegistrationFamily;\n\
-\treadonly KeyKind: ProviderRegistrationKeyKind;\n\
-\treadonly Selector: boolean;\n\
-\treadonly Owner: string;\n\
-\treadonly Storage: string;\n\
-\treadonly Docs: string;\n\
-}\n\n",
-	);
+if (Row.KeyKind !== "handle" && Key.slice(Colon + 1).trim().length === 0) {
+	return {
+		Kind: "invalid",
+		Code: "provider.registration.invalid",
+		Family: Row.Family,
+		Key,
+		Message: `provider registration for family '${Row.Family}' is invalid: key text must not be empty`,
+	};
+}
+
+return undefined;"#;
+
+	let RefusalOf_Body: &str = r#"if (Rejection.Body.Kind === "Duplicate") {
+	return {
+		Kind: "duplicate",
+		Code: "provider.registration.duplicate",
+		Family,
+		Key,
+		ExistingOwner: Rejection.Body.ExistingOwner,
+		AttemptedOwner: Rejection.Body.AttemptingOwner,
+		Message: `provider registration '${Key}' for family '${Family}' is already owned by '${Rejection.Body.ExistingOwner}'; '${Rejection.Body.AttemptingOwner}' was refused`,
+	};
+}
+if (Rejection.Body.Kind === "NotOwner") {
+	return {
+		Kind: "not-owner",
+		Code: "provider.registration.not-owner",
+		Family,
+		Key,
+		ExistingOwner: Rejection.Body.ExistingOwner,
+		AttemptedOwner: Rejection.Body.AttemptingOwner,
+		Message: `provider registration '${Key}' for family '${Family}' is owned by '${Rejection.Body.ExistingOwner}', not '${Rejection.Body.AttemptingOwner}'`,
+	};
+}
+if (Rejection.Body.Kind === "Unknown") {
+	return {
+		Kind: "unknown",
+		Code: "provider.registration.unknown",
+		Family,
+		Key,
+		Message: `provider registration '${Key}' for family '${Family}' is not registered`,
+	};
+}
+if (Rejection.Body.Kind === "InvalidOwner") {
+	return {
+		Kind: "invalid",
+		Code: "provider.registration.invalid",
+		Family,
+		Key,
+		AttemptedOwner: Owner,
+		Message: `provider registration for family '${Family}' is invalid: owner must not be empty`,
+	};
+}
+return {
+	Kind: "invalid",
+	Code: "provider.registration.invalid",
+	Family,
+	Key,
+	Message: `provider registration for family '${Family}' is invalid: invalid key`,
+};"#;
+
+	let Register_Body: &str = r#"const Refused = this.Validate(Family, Key, Owner);
+
+if (Refused) return ProviderRegistrationRefused(Refused);
+
+const Generation = this.Generation + 1;
+
+const Registered = this.Ledger.Register(Family as ObjectOwnershipFamily, this.KeyOf(Key), Owner, Generation);
+
+if (!Registered.Ok) {
+	return ProviderRegistrationRefused(this.RefusalOf(Family, Key, Owner, Registered.Rejection));
+}
+
+this.Generation = Generation;
+
+return ProviderRegistrationAccepted({
+	Entry: { Family, Key, Owner, Generation },
+	Created: true,
+});"#;
+
+	let Replace_Body: &str = r#"const Refused = this.Validate(Family, Key, Owner);
+
+if (Refused) return ProviderRegistrationRefused(Refused);
+
+const Generation = this.Generation + 1;
+
+const Updated = this.Ledger.Upsert(Family as ObjectOwnershipFamily, this.KeyOf(Key), Owner, Generation);
+
+if (!Updated.Ok) {
+	return ProviderRegistrationRefused(this.RefusalOf(Family, Key, Owner, Updated.Rejection));
+}
+
+this.Generation = Generation;
+
+return ProviderRegistrationAccepted({
+	Entry: { Family, Key, Owner, Generation },
+	Created: Updated.Value.Body.Created,
+});"#;
+
+	let Release_Body: &str = r#"const Removed = this.Ledger.Release(Family as ObjectOwnershipFamily, this.KeyOf(Key));
+
+if (Removed === undefined) return undefined;
+
+this.Generation += 1;
+
+return this.EntryOf(Family, Key, Removed);"#;
+
+	let Unregister_Body: &str = r#"const ID = this.KeyOf(Key);
+
+const Existing = this.Ledger.OwnerOf(Family as ObjectOwnershipFamily, ID);
+
+if (Existing === undefined) {
+	return ProviderRegistrationRefused({
+		Kind: "unknown",
+		Code: "provider.registration.unknown",
+		Family,
+		Key,
+		Message: `provider registration '${Key}' for family '${Family}' is not registered`,
+	});
+}
+
+if (Existing !== Owner) {
+	return ProviderRegistrationRefused({
+		Kind: "not-owner",
+		Code: "provider.registration.not-owner",
+		Family,
+		Key,
+		ExistingOwner: Existing,
+		AttemptedOwner: Owner,
+		Message: `provider registration '${Key}' for family '${Family}' is owned by '${Existing}', not '${Owner}'`,
+	});
+}
+
+const Removed = this.Ledger.Dispose(Family as ObjectOwnershipFamily, ID, Owner);
+
+if (!Removed.Ok) {
+	return ProviderRegistrationRefused(this.RefusalOf(Family, Key, Owner, Removed.Rejection));
+}
+
+this.Generation += 1;
+
+return ProviderRegistrationAccepted({
+	Entry: this.EntryOf(Family, Key, Removed.Value),
+	Created: false,
+});"#;
+
+	let Get_Body: &str = r#"const Entry = this.Ledger.Get(Family as ObjectOwnershipFamily, this.KeyOf(Key));
+
+return Entry === undefined ? undefined : this.EntryOf(Family, Key, Entry);"#;
+
+	let EntriesOf_Body: &str = r#"return this.Ledger.Entries()
+	.filter((Entry) => Entry.Family === Family)
+	.map((Entry) => {
+		const Key = ProviderRegistrationDecodeKey(Entry.ID);
+
+		return Key === undefined ? undefined : this.EntryOf(Family, Key, Entry);
+	})
+	.filter((Entry): Entry is ProviderRegistrationEntry => Entry !== undefined)
+	.sort((Left, Right) => Left.Key < Right.Key ? -1 : Left.Key > Right.Key ? 1 : 0);"#;
+
+	let ReleaseFamily_Body: &str = r#"const Entries = this.EntriesOf(Family);
+
+for (const Entry of Entries) this.Release(Family, Entry.Key);
+
+return Entries;"#;
+
+	let Clear_Body: &str = r#"const Count = this.Ledger.Clear();
+
+this.Generation += 1;
+
+return Count;"#;
+
+	let EncodeKey_Body: &str = r#"let Encoded = "";
+for (const Byte of ProviderRegistrationTextEncoder.encode(Key)) {
+	Encoded += Byte.toString(16).padStart(2, "0");
+}
+return Encoded;"#;
+
+	let DecodeKey_Body: &str = r#"if (ID.length % 2 !== 0 || !/^[0-9a-fA-F]*$/.test(ID)) return undefined;
+const Bytes = new Uint8Array(ID.length / 2);
+for (let Index = 0; Index < ID.length; Index += 2) {
+	Bytes[Index / 2] = Number.parseInt(ID.slice(Index, Index + 2), 16);
+}
+try {
+	return ProviderRegistrationTextDecoder.decode(Bytes);
+} catch {
+	return undefined;
+}"#;
+
+	let Allocator = Allocator::default();
+
+	let Family_Types: Vec<Type> = Rows
+		.iter()
+		.map(|Row| Type::Literal(Row.Name.to_string()))
+		.collect();
+
+	let Key_Kind_Types: Vec<Type> =
+		[Key_Kind::Handle, Key_Kind::Identifier, Key_Kind::Selector]
+			.iter()
+			.map(|Each| Type::Literal(Each.As_Str().to_string()))
+			.collect();
+
+	let mut Sections: Vec<ModuleSection> = vec![
+		Section::Text(Header),
+		Section::Const(
+			"ProviderRegistrationSchema",
+			true,
+			None,
+			None,
+			Value::String(Schema.to_string()),
+		),
+		Section::Const(
+			"ProviderRegistrationVersion",
+			true,
+			None,
+			None,
+			Value::String(Version.to_string()),
+		),
+		Section::Import_Specifiers(
+			"../../Function/ObjectOwnershipRegistry.js",
+			false,
+			&[
+				("ObjectOwnershipRegistry", None, false),
+				("ObjectOwnershipEntry", None, true),
+				("ObjectOwnershipRejection", None, true),
+			],
+		),
+		Section::Import(&["ObjectOwnershipFamily"], "../ObjectOwnership.js", true),
+		Section::Type_Alias(
+			"ProviderRegistrationFamily",
+			true,
+			Type::Union(Family_Types),
+		),
+		Section::Type_Alias(
+			"ProviderRegistrationKeyKind",
+			true,
+			Type::Union(Key_Kind_Types),
+		),
+		Section::Interface_Typed(
+			"ProviderRegistrationRow",
+			true,
+			&[],
+			vec![
+				Property("Family", Named("ProviderRegistrationFamily"), false),
+				Property("KeyKind", Named("ProviderRegistrationKeyKind"), false),
+				Property("Selector", Named("boolean"), false),
+				Property("Owner", Named("string"), false),
+				Property("Storage", Named("string"), false),
+				Property("Docs", Named("string"), false),
+			],
+			None,
+			Vec::new(),
+		),
+	];
 
 	let mut Pool: Vec<&str> = Vec::new();
 
@@ -704,509 +966,519 @@ import type { ObjectOwnershipFamily } from "../ObjectOwnership.js";
 		Docs.push(Intern(&mut Pool, Row.Docs));
 	}
 
-	Out.push_str("const ProviderRegistrationStrings = [\n");
+	Sections.push(Section::Const(
+		"ProviderRegistrationStrings",
+		false,
+		None,
+		None,
+		Value::AsConst(Box::new(Value::Array(
+			Pool.iter()
+				.map(|Each| Value::String((*Each).to_string()))
+				.collect(),
+		))),
+	));
 
-	for Value in &Pool {
-		let _ = writeln!(Out, "\t{:?},", Value);
-	}
+	let Columns: Vec<Value> = Rows
+		.iter()
+		.enumerate()
+		.map(|(Index, Row)| {
+			Value::InlineArray(vec![
+				Value::String(Row.Name.to_string()),
+				Value::String(Row.Key_Kind.As_Str().to_string()),
+				Value::Number(if Row.Selector { 1.0 } else { 0.0 }),
+				Value::Number(f64::from(Owners[Index])),
+				Value::Number(f64::from(Storages[Index])),
+				Value::Number(f64::from(Docs[Index])),
+			])
+		})
+		.collect();
 
-	Out.push_str("] as const;\n\n");
+	Sections.push(Section::Const(
+		"ProviderRegistrationColumns",
+		false,
+		None,
+		Some(
+			"readonly (readonly [ProviderRegistrationFamily, ProviderRegistrationKeyKind, number, number, number, number])[]",
+		),
+		Value::Array_Inline(Columns),
+	));
 
-	Out.push_str("const ProviderRegistrationColumns: readonly (readonly [ProviderRegistrationFamily, ProviderRegistrationKeyKind, number, number, number, number])[] = [\n");
-
-	for (Index, Row) in Rows.iter().enumerate() {
-		let _ = write!(
-			Out,
-			"\t[{:?}, {:?}, {}, {}, {}, {}],\n",
-			Row.Name,
-			Row.Key_Kind.As_Str(),
-			if Row.Selector { 1 } else { 0 },
-			Owners[Index],
-			Storages[Index],
-			Docs[Index]
-		);
-	}
-
-	Out.push_str("];\n\nexport const ProviderRegistrationRows: readonly ProviderRegistrationRow[] = ProviderRegistrationColumns.map(([Family, KeyKind, Selector, Owner, Storage, Docs]) => ({\n\tFamily,\n\tKeyKind,\n\tSelector: Selector === 1,\n\tOwner: ProviderRegistrationStrings[Owner]!,\n\tStorage: ProviderRegistrationStrings[Storage]!,\n\tDocs: ProviderRegistrationStrings[Docs]!,\n}));\n\n");
+	Sections.push(Section::Const_Expression(
+		"ProviderRegistrationRows",
+		true,
+		None,
+		Some("readonly ProviderRegistrationRow[]"),
+		Expr(
+			&Allocator,
+			"ProviderRegistrationColumns.map(([Family, KeyKind, Selector, Owner, Storage, Docs]) => ({\n\tFamily,\n\tKeyKind,\n\tSelector: Selector === 1,\n\tOwner: ProviderRegistrationStrings[Owner]!,\n\tStorage: ProviderRegistrationStrings[Storage]!,\n\tDocs: ProviderRegistrationStrings[Docs]!,\n}))",
+		),
+		&Allocator,
+	));
 
 	let mut Order: Vec<usize> = (0..Rows.len()).collect();
 
 	Order.sort_by(|Left, Right| Rows[*Left].Name.cmp(&Rows[*Right].Name));
 
-	Out.push_str("const ProviderRegistrationOrder: readonly number[] = [\n");
-
-	for Index in &Order {
-		let _ = writeln!(Out, "\t{Index},");
-	}
-
-	Out.push_str("];\n\n");
-
-	Out.push_str(r##"export const ProviderRegistrationRowOf = (
-	Family: string,
-): ProviderRegistrationRow | undefined => {
-	let Low = 0;
-	let High = ProviderRegistrationOrder.length - 1;
-	while (Low <= High) {
-		const Middle = (Low + High) >>> 1;
-		const Row = ProviderRegistrationRows[ProviderRegistrationOrder[Middle]!]!;
-		if (Row.Family === Family) return Row;
-		if (Row.Family < Family) Low = Middle + 1;
-		else High = Middle - 1;
-	}
-	return undefined;
-};
-
-export type ProviderRegistrationRefusalCode =
-	| "provider.registration.duplicate"
-	| "provider.registration.not-owner"
-	| "provider.registration.unknown"
-	| "provider.registration.invalid"
-	| "provider.registration.key-kind";
-
-export interface ProviderRegistrationRefusal {
-	readonly Kind: "duplicate" | "not-owner" | "unknown" | "invalid" | "key-kind";
-	readonly Code: ProviderRegistrationRefusalCode;
-	readonly Family: string;
-	readonly Key: string;
-	readonly ExistingOwner?: string;
-	readonly AttemptedOwner?: string;
-	readonly Message: string;
-}
-
-export interface ProviderRegistrationEntry {
-	readonly Family: string;
-	readonly Key: string;
-	readonly Owner: string;
-	readonly Generation: number;
-}
-
-export interface ProviderRegistrationOutcome {
-	readonly Entry: ProviderRegistrationEntry;
-	readonly Created: boolean;
-}
-
-export type ProviderRegistrationResult =
-	| { readonly Ok: true; readonly Outcome: ProviderRegistrationOutcome }
-	| { readonly Ok: false; readonly Refusal: ProviderRegistrationRefusal };
-
-const ProviderRegistrationAccepted = (
-	Outcome: ProviderRegistrationOutcome,
-): ProviderRegistrationResult => ({ Ok: true, Outcome });
-
-const ProviderRegistrationRefused = (
-	Refusal: ProviderRegistrationRefusal,
-): ProviderRegistrationResult => ({ Ok: false, Refusal });
-
-const ProviderRegistrationKeyText = (
-	Kind: ProviderRegistrationKeyKind,
-	Value: number | string,
-): string => `${Kind}:${String(Value)}`;
-
-const ProviderRegistrationTextEncoder = new TextEncoder();
-
-const ProviderRegistrationTextDecoder = new TextDecoder();
-
-const ProviderRegistrationEncodeKey = (Key: string): string => {
-	let Encoded = "";
-	for (const Byte of ProviderRegistrationTextEncoder.encode(Key)) {
-		Encoded += Byte.toString(16).padStart(2, "0");
-	}
-	return Encoded;
-};
-
-const ProviderRegistrationDecodeKey = (ID: string): string | undefined => {
-	if (ID.length % 2 !== 0 || !/^[0-9a-fA-F]*$/.test(ID)) return undefined;
-	const Bytes = new Uint8Array(ID.length / 2);
-	for (let Index = 0; Index < ID.length; Index += 2) {
-		Bytes[Index / 2] = Number.parseInt(ID.slice(Index, Index + 2), 16);
-	}
-	try {
-		return ProviderRegistrationTextDecoder.decode(Bytes);
-	} catch {
-		return undefined;
-	}
-};
-
-export class ProviderRegistrationBroker {
-	private readonly Ledger: ObjectOwnershipRegistry<number>;
-
-	private Generation = 0;
-
-	constructor(
-		Ledger: ObjectOwnershipRegistry<number> = new ObjectOwnershipRegistry<number>(),
-	) {
-		this.Ledger = Ledger;
-	}
-
-	private readonly KeyOf = (Key: string): string =>
-		ProviderRegistrationEncodeKey(Key);
-
-	private readonly Validate = (
-		Family: string,
-		Key: string,
-		Owner: string,
-	): ProviderRegistrationRefusal | undefined => {
-		const Row = ProviderRegistrationRowOf(Family);
-
-		if (!Row) {
-			return {
-				Kind: "invalid",
-				Code: "provider.registration.invalid",
-				Family,
-				Key,
-				Message: `provider registration for family '${Family}' is invalid: unknown family`,
-			};
-		}
-
-		const Colon = Key.indexOf(":");
-
-		const Actual = Colon < 0 ? "" : Key.slice(0, Colon);
-
-		if (Actual !== Row.KeyKind) {
-			return {
-				Kind: "key-kind",
-				Code: "provider.registration.key-kind",
-				Family: Row.Family,
-				Key,
-				Message: `provider registration key '${Key}' for family '${Row.Family}' must be kind '${Row.KeyKind}', not '${Actual}'`,
-			};
-		}
-
-		if (Owner.trim().length === 0) {
-			return {
-				Kind: "invalid",
-				Code: "provider.registration.invalid",
-				Family: Row.Family,
-				Key,
-				Message: `provider registration for family '${Row.Family}' is invalid: owner must not be empty`,
-			};
-		}
-
-		if (
-			Row.KeyKind !== "handle" &&
-			Key.slice(Colon + 1).trim().length === 0
-		) {
-			return {
-				Kind: "invalid",
-				Code: "provider.registration.invalid",
-				Family: Row.Family,
-				Key,
-				Message: `provider registration for family '${Row.Family}' is invalid: key text must not be empty`,
-			};
-		}
-
-		return undefined;
-	};
-
-	private readonly RefusalOf = (
-		Family: string,
-		Key: string,
-		Owner: string,
-		Rejection: ObjectOwnershipRejection,
-	): ProviderRegistrationRefusal => {
-		if (Rejection.Body.Kind === "Duplicate") {
-			return {
-				Kind: "duplicate",
-				Code: "provider.registration.duplicate",
-				Family,
-				Key,
-				ExistingOwner: Rejection.Body.ExistingOwner,
-				AttemptedOwner: Rejection.Body.AttemptingOwner,
-				Message: `provider registration '${Key}' for family '${Family}' is already owned by '${Rejection.Body.ExistingOwner}'; '${Rejection.Body.AttemptingOwner}' was refused`,
-			};
-		}
-		if (Rejection.Body.Kind === "NotOwner") {
-			return {
-				Kind: "not-owner",
-				Code: "provider.registration.not-owner",
-				Family,
-				Key,
-				ExistingOwner: Rejection.Body.ExistingOwner,
-				AttemptedOwner: Rejection.Body.AttemptingOwner,
-				Message: `provider registration '${Key}' for family '${Family}' is owned by '${Rejection.Body.ExistingOwner}', not '${Rejection.Body.AttemptingOwner}'`,
-			};
-		}
-		if (Rejection.Body.Kind === "Unknown") {
-			return {
-				Kind: "unknown",
-				Code: "provider.registration.unknown",
-				Family,
-				Key,
-				Message: `provider registration '${Key}' for family '${Family}' is not registered`,
-			};
-		}
-		if (Rejection.Body.Kind === "InvalidOwner") {
-			return {
-				Kind: "invalid",
-				Code: "provider.registration.invalid",
-				Family,
-				Key,
-				AttemptedOwner: Owner,
-				Message: `provider registration for family '${Family}' is invalid: owner must not be empty`,
-			};
-		}
-		return {
-			Kind: "invalid",
-			Code: "provider.registration.invalid",
-			Family,
-			Key,
-			Message: `provider registration for family '${Family}' is invalid: invalid key`,
-		};
-	};
-
-	private readonly EntryOf = (
-		Family: string,
-		Key: string,
-		Entry: ObjectOwnershipEntry<number>,
-	): ProviderRegistrationEntry => ({
-		Family,
-		Key,
-		Owner: Entry.Body.Owner,
-		Generation: Entry.Body.Value,
-	});
-
-	Register(Family: string, Key: string, Owner: string): ProviderRegistrationResult {
-		const Refused = this.Validate(Family, Key, Owner);
-
-		if (Refused) return ProviderRegistrationRefused(Refused);
-
-		const Generation = this.Generation + 1;
-
-		const Registered = this.Ledger.Register(
-			Family as ObjectOwnershipFamily,
-			this.KeyOf(Key),
-			Owner,
-			Generation,
-		);
-
-		if (!Registered.Ok) {
-			return ProviderRegistrationRefused(
-				this.RefusalOf(Family, Key, Owner, Registered.Rejection),
-			);
-		}
-
-		this.Generation = Generation;
-
-		return ProviderRegistrationAccepted({
-			Entry: { Family, Key, Owner, Generation },
-			Created: true,
-		});
-	}
-
-	Replace(Family: string, Key: string, Owner: string): ProviderRegistrationResult {
-		const Refused = this.Validate(Family, Key, Owner);
-
-		if (Refused) return ProviderRegistrationRefused(Refused);
-
-		const Generation = this.Generation + 1;
-
-		const Updated = this.Ledger.Upsert(
-			Family as ObjectOwnershipFamily,
-			this.KeyOf(Key),
-			Owner,
-			Generation,
-		);
-
-		if (!Updated.Ok) {
-			return ProviderRegistrationRefused(
-				this.RefusalOf(Family, Key, Owner, Updated.Rejection),
-			);
-		}
-
-		this.Generation = Generation;
-
-		return ProviderRegistrationAccepted({
-			Entry: { Family, Key, Owner, Generation },
-			Created: Updated.Value.Body.Created,
-		});
-	}
-
-	Release(Family: string, Key: string): ProviderRegistrationEntry | undefined {
-		const Removed = this.Ledger.Release(
-			Family as ObjectOwnershipFamily,
-			this.KeyOf(Key),
-		);
-
-		if (Removed === undefined) return undefined;
-
-		this.Generation += 1;
-
-		return this.EntryOf(Family, Key, Removed);
-	}
-
-	Unregister(
-		Family: string,
-		Key: string,
-		Owner: string,
-	): ProviderRegistrationResult {
-		const ID = this.KeyOf(Key);
-
-		const Existing = this.Ledger.OwnerOf(
-			Family as ObjectOwnershipFamily,
-			ID,
-		);
-
-		if (Existing === undefined) {
-			return ProviderRegistrationRefused({
-				Kind: "unknown",
-				Code: "provider.registration.unknown",
-				Family,
-				Key,
-				Message: `provider registration '${Key}' for family '${Family}' is not registered`,
-			});
-		}
-
-		if (Existing !== Owner) {
-			return ProviderRegistrationRefused({
-				Kind: "not-owner",
-				Code: "provider.registration.not-owner",
-				Family,
-				Key,
-				ExistingOwner: Existing,
-				AttemptedOwner: Owner,
-				Message: `provider registration '${Key}' for family '${Family}' is owned by '${Existing}', not '${Owner}'`,
-			});
-		}
-
-		const Removed = this.Ledger.Dispose(
-			Family as ObjectOwnershipFamily,
-			ID,
-			Owner,
-		);
-
-		if (!Removed.Ok) {
-			return ProviderRegistrationRefused(
-				this.RefusalOf(Family, Key, Owner, Removed.Rejection),
-			);
-		}
-
-		this.Generation += 1;
-
-		return ProviderRegistrationAccepted({
-			Entry: this.EntryOf(Family, Key, Removed.Value),
-			Created: false,
-		});
-	}
-
-	Get(Family: string, Key: string): ProviderRegistrationEntry | undefined {
-		const Entry = this.Ledger.Get(
-			Family as ObjectOwnershipFamily,
-			this.KeyOf(Key),
-		);
-
-		return Entry === undefined ? undefined : this.EntryOf(Family, Key, Entry);
-	}
-
-	Owner(Family: string, Key: string): string | undefined {
-		return this.Ledger.OwnerOf(
-			Family as ObjectOwnershipFamily,
-			this.KeyOf(Key),
-		);
-	}
-
-	Contains(Family: string, Key: string): boolean {
-		return this.Ledger.Contains(
-			Family as ObjectOwnershipFamily,
-			this.KeyOf(Key),
-		);
-	}
-
-	EntriesOf(Family: string): readonly ProviderRegistrationEntry[] {
-		return this.Ledger.Entries()
-			.filter((Entry) => Entry.Family === Family)
-			.map((Entry) => {
-				const Key = ProviderRegistrationDecodeKey(Entry.ID);
-
-				return Key === undefined
-					? undefined
-					: this.EntryOf(Family, Key, Entry);
-			})
-			.filter(
-				(Entry): Entry is ProviderRegistrationEntry => Entry !== undefined,
-			)
-			.sort((Left, Right) =>
-				Left.Key < Right.Key ? -1 : Left.Key > Right.Key ? 1 : 0,
-			);
-	}
-
-	ReleaseFamily(Family: string): readonly ProviderRegistrationEntry[] {
-		const Entries = this.EntriesOf(Family);
-
-		for (const Entry of Entries) this.Release(Family, Entry.Key);
-
-		return Entries;
-	}
-
-	Clear(): number {
-		const Count = this.Ledger.Clear();
-
-		this.Generation += 1;
-
-		return Count;
-	}
-
-	Len(): number {
-		return this.Ledger.Len();
-	}
-
-	IsEmpty(): boolean {
-		return this.Ledger.IsEmpty();
-	}
-
-	CurrentGeneration(): number {
-		return this.Generation;
-	}"##);
+	Sections.push(Section::Const(
+		"ProviderRegistrationOrder",
+		false,
+		None,
+		Some("readonly number[]"),
+		Value::Array_Inline(
+			Order.iter()
+				.map(|Index| Value::Number(*Index as f64))
+				.collect(),
+		),
+	));
+
+	Sections.push(Section::Arrow(
+		"ProviderRegistrationRowOf",
+		true,
+		None,
+		&[Function_Param::New("Family", "string")],
+		Some("ProviderRegistrationRow | undefined"),
+		Arrow_Body(&Allocator, RowOf_Body),
+		&Allocator,
+	));
+
+	Sections.push(Section::Type_Alias(
+		"ProviderRegistrationRefusalCode",
+		true,
+		Refusal_Kind_Type(),
+	));
+
+	Sections.push(Section::Interface_Typed(
+		"ProviderRegistrationRefusal",
+		true,
+		&[],
+		vec![
+			Property("Kind", Refusal_Kind_Type(), false),
+			Property("Code", Named("ProviderRegistrationRefusalCode"), false),
+			Property("Family", Named("string"), false),
+			Property("Key", Named("string"), false),
+			Property("ExistingOwner", Named("string"), true),
+			Property("AttemptedOwner", Named("string"), true),
+			Property("Message", Named("string"), false),
+		],
+		None,
+		Vec::new(),
+	));
+
+	Sections.push(Section::Interface_Typed(
+		"ProviderRegistrationEntry",
+		true,
+		&[],
+		vec![
+			Property("Family", Named("string"), false),
+			Property("Key", Named("string"), false),
+			Property("Owner", Named("string"), false),
+			Property("Generation", Named("number"), false),
+		],
+		None,
+		Vec::new(),
+	));
+
+	Sections.push(Section::Interface_Typed(
+		"ProviderRegistrationOutcome",
+		true,
+		&[],
+		vec![
+			Property("Entry", Named("ProviderRegistrationEntry"), false),
+			Property("Created", Named("boolean"), false),
+		],
+		None,
+		Vec::new(),
+	));
+
+	Sections.push(Section::Type_Alias(
+		"ProviderRegistrationResult",
+		true,
+		Type::Union(vec![
+			Result_Branch("Ok", "true", "Outcome", "ProviderRegistrationOutcome"),
+			Result_Branch("Ok", "false", "Refusal", "ProviderRegistrationRefusal"),
+		]),
+	));
+
+	Sections.push(Section::Arrow(
+		"ProviderRegistrationAccepted",
+		false,
+		None,
+		&[Function_Param::New("Outcome", "ProviderRegistrationOutcome")],
+		Some("ProviderRegistrationResult"),
+		Arrow_Expression(&Allocator, "({ Ok: true, Outcome })"),
+		&Allocator,
+	));
+
+	Sections.push(Section::Arrow(
+		"ProviderRegistrationRefused",
+		false,
+		None,
+		&[Function_Param::New("Refusal", "ProviderRegistrationRefusal")],
+		Some("ProviderRegistrationResult"),
+		Arrow_Expression(&Allocator, "({ Ok: false, Refusal })"),
+		&Allocator,
+	));
+
+	Sections.push(Section::Arrow(
+		"ProviderRegistrationKeyText",
+		false,
+		None,
+		&[
+			Function_Param::New("Kind", "ProviderRegistrationKeyKind"),
+			Function_Param::New("Value", "number | string"),
+		],
+		Some("string"),
+		Arrow_Expression(&Allocator, "`${Kind}:${String(Value)}`"),
+		&Allocator,
+	));
+
+	Sections.push(Section::Const_Expression(
+		"ProviderRegistrationTextEncoder",
+		false,
+		None,
+		None,
+		Expr(&Allocator, "new TextEncoder()"),
+		&Allocator,
+	));
+
+	Sections.push(Section::Const_Expression(
+		"ProviderRegistrationTextDecoder",
+		false,
+		None,
+		None,
+		Expr(&Allocator, "new TextDecoder()"),
+		&Allocator,
+	));
+
+	Sections.push(Section::Arrow(
+		"ProviderRegistrationEncodeKey",
+		false,
+		None,
+		&[Function_Param::New("Key", "string")],
+		Some("string"),
+		Arrow_Body(&Allocator, EncodeKey_Body),
+		&Allocator,
+	));
+
+	Sections.push(Section::Arrow(
+		"ProviderRegistrationDecodeKey",
+		false,
+		None,
+		&[Function_Param::New("ID", "string")],
+		Some("string | undefined"),
+		Arrow_Body(&Allocator, DecodeKey_Body),
+		&Allocator,
+	));
+
+	let mut Members: Vec<Class_Member<'_>> = vec![
+		Class_Member::Field(Class_Field {
+			Name: String::from("Ledger"),
+			Visibility: Visibility::Private,
+			Static: false,
+			Readonly: true,
+			Type: Some(String::from("ObjectOwnershipRegistry<number>")),
+			Initializer: None,
+		}),
+		Class_Member::Field(Class_Field {
+			Name: String::from("Generation"),
+			Visibility: Visibility::Private,
+			Static: false,
+			Readonly: false,
+			Type: None,
+			Initializer: Some(Expr(&Allocator, "0")),
+		}),
+		Class_Member::Constructor(Class_Constructor {
+			Params: vec![Function_Param::New_Default(
+				"Ledger",
+				"ObjectOwnershipRegistry<number>",
+				Value::Raw(String::from("new ObjectOwnershipRegistry<number>()")),
+			)],
+			Body: Function_Body(&Allocator, "this.Ledger = Ledger;"),
+		}),
+		Class_Arrow(
+			"KeyOf",
+			&[Function_Param::New("Key", "string")],
+			Some("string"),
+			Arrow_Expression(&Allocator, "ProviderRegistrationEncodeKey(Key)"),
+		),
+		Class_Arrow(
+			"Validate",
+			&Family_Key_Owner(),
+			Some("ProviderRegistrationRefusal | undefined"),
+			Arrow_Body(&Allocator, Validate_Body),
+		),
+		Class_Arrow(
+			"RefusalOf",
+			&[
+				Function_Param::New("Family", "string"),
+				Function_Param::New("Key", "string"),
+				Function_Param::New("Owner", "string"),
+				Function_Param::New("Rejection", "ObjectOwnershipRejection"),
+			],
+			Some("ProviderRegistrationRefusal"),
+			Arrow_Body(&Allocator, RefusalOf_Body),
+		),
+		Class_Arrow(
+			"EntryOf",
+			&[
+				Function_Param::New("Family", "string"),
+				Function_Param::New("Key", "string"),
+				Function_Param::New("Entry", "ObjectOwnershipEntry<number>"),
+			],
+			None,
+			Arrow_Expression(
+				&Allocator,
+				"({ Family, Key, Owner: Entry.Body.Owner, Generation: Entry.Body.Value })",
+			),
+		),
+	];
+
+	Members.push(Method(&Allocator, "Register", &Family_Key_Owner(), "ProviderRegistrationResult", Register_Body));
+
+	Members.push(Method(&Allocator, "Replace", &Family_Key_Owner(), "ProviderRegistrationResult", Replace_Body));
+
+	Members.push(Method(&Allocator, "Release", &Family_Key(), "ProviderRegistrationEntry | undefined", Release_Body));
+
+	Members.push(Method(&Allocator, "Unregister", &Family_Key_Owner(), "ProviderRegistrationResult", Unregister_Body));
+
+	Members.push(Method(&Allocator, "Get", &Family_Key(), "ProviderRegistrationEntry | undefined", Get_Body));
+
+	Members.push(Method(&Allocator, "Owner", &Family_Key(), "string | undefined", "return this.Ledger.OwnerOf(Family as ObjectOwnershipFamily, this.KeyOf(Key));"));
+
+	Members.push(Method(&Allocator, "Contains", &Family_Key(), "boolean", "return this.Ledger.Contains(Family as ObjectOwnershipFamily, this.KeyOf(Key));"));
+
+	Members.push(Method(&Allocator, "EntriesOf", &Family_Param(), "readonly ProviderRegistrationEntry[]", EntriesOf_Body));
+
+	Members.push(Method(&Allocator, "ReleaseFamily", &Family_Param(), "readonly ProviderRegistrationEntry[]", ReleaseFamily_Body));
+
+	Members.push(Method(&Allocator, "Clear", &[], "number", Clear_Body));
+
+	Members.push(Method(&Allocator, "Len", &[], "number", "return this.Ledger.Len();"));
+
+	Members.push(Method(&Allocator, "IsEmpty", &[], "boolean", "return this.Ledger.IsEmpty();"));
+
+	Members.push(Method(&Allocator, "CurrentGeneration", &[], "number", "return this.Generation;"));
 
 	for Row in Rows {
-		let Symbol = Symbol(Row.Family);
+		let Family_Symbol = Symbol(Row.Family);
 
-		let (Parameter, Value) = match Row.Key_Kind {
-			Key_Kind::Handle => {
-				(
-					"Handle: number",
-					format!("ProviderRegistrationKeyText(\"handle\", Handle)"),
-				)
-			},
+		let (Parameter, Parameter_Type) = match Row.Key_Kind {
+			Key_Kind::Handle => ("Handle", "number"),
 
-			Key_Kind::Identifier => {
-				(
-					"ID: string",
-					"ProviderRegistrationKeyText(\"identifier\", ID)"
-						.to_string(),
-				)
-			},
+			Key_Kind::Identifier => ("ID", "string"),
 
-			Key_Kind::Selector => {
-				(
-					"Selector: string",
-					"ProviderRegistrationKeyText(\"selector\", Selector)"
-						.to_string(),
-				)
-			},
+			Key_Kind::Selector => ("Selector", "string"),
 		};
 
-		let _ = write!(
-			Out,
-			"\n\tRegister{Symbol}({Parameter}, Owner: string): ProviderRegistrationResult {{\n\
-\t\treturn this.Register({:?}, {Value}, Owner);\n\
-\t}}\n\n\
-\tReplace{Symbol}({Parameter}, Owner: string): ProviderRegistrationResult {{\n\
-\t\treturn this.Replace({:?}, {Value}, Owner);\n\
-\t}}\n\n\
-\tRelease{Symbol}({Parameter}): ProviderRegistrationEntry | undefined {{\n\
-\t\treturn this.Release({:?}, {Value});\n\
-\t}}\n\n\
-\tUnregister{Symbol}({Parameter}, Owner: string): ProviderRegistrationResult {{\n\
-\t\treturn this.Unregister({:?}, {Value}, Owner);\n\
-\t}}\n",
-			Row.Name, Row.Name, Row.Name, Row.Name,
-		);
+		let Row_Name = TypeScript_String(Row.Name);
+
+		let Kind = TypeScript_String(Row.Key_Kind.As_Str());
+
+		let Key_Text = format!("ProviderRegistrationKeyText({Kind}, {Parameter})");
+
+		Members.push(Method(
+			&Allocator,
+			&format!("Register{Family_Symbol}"),
+			&[
+				Function_Param::New(Parameter, Parameter_Type),
+				Function_Param::New("Owner", "string"),
+			],
+			"ProviderRegistrationResult",
+			&format!("return this.Register({Row_Name}, {Key_Text}, Owner);"),
+		));
+
+		Members.push(Method(
+			&Allocator,
+			&format!("Replace{Family_Symbol}"),
+			&[
+				Function_Param::New(Parameter, Parameter_Type),
+				Function_Param::New("Owner", "string"),
+			],
+			"ProviderRegistrationResult",
+			&format!("return this.Replace({Row_Name}, {Key_Text}, Owner);"),
+		));
+
+		Members.push(Method(
+			&Allocator,
+			&format!("Release{Family_Symbol}"),
+			&[Function_Param::New(Parameter, Parameter_Type)],
+			"ProviderRegistrationEntry | undefined",
+			&format!("return this.Release({Row_Name}, {Key_Text});"),
+		));
+
+		Members.push(Method(
+			&Allocator,
+			&format!("Unregister{Family_Symbol}"),
+			&[
+				Function_Param::New(Parameter, Parameter_Type),
+				Function_Param::New("Owner", "string"),
+			],
+			"ProviderRegistrationResult",
+			&format!("return this.Unregister({Row_Name}, {Key_Text}, Owner);"),
+		));
 	}
 
-	Out.push_str("\n}\n\nexport const GlobalProviderRegistrationBroker = new ProviderRegistrationBroker();\n");
+	Sections.push(Section::Class(
+		Class_Decl {
+			Name: String::from("ProviderRegistrationBroker"),
+			Export: true,
+			Doc: None,
+			Extends: None,
+			Implements: Vec::new(),
+			Members,
+		},
+		&Allocator,
+	));
 
-	Out
+	Sections.push(Section::Const_Expression(
+		"GlobalProviderRegistrationBroker",
+		true,
+		None,
+		None,
+		Expr(&Allocator, "new ProviderRegistrationBroker()"),
+		&Allocator,
+	));
+
+	Module::Fn(Sections).expect("ProviderRegistration TypeScript module renders")
 }
+
+/// One readonly OXC interface property row.
+fn Property(Name: &str, Type: Type, Optional: bool) -> Type_Member_Row {
+	Section::Property(Name, Type, Optional, true, None)
+}
+
+/// One named OXC type tail (`string`, `ProviderRegistrationRefusal`, ...).
+fn Named(Text: &str) -> Type {
+	Type::Named(Text.to_string())
+}
+
+/// The closed refusal-kind union (`duplicate | not-owner | unknown | invalid | key-kind`).
+fn Refusal_Kind_Type() -> Type {
+	Type::Union(
+		["duplicate", "not-owner", "unknown", "invalid", "key-kind"]
+			.iter()
+			.map(|Each| Type::Literal((*Each).to_string()))
+			.collect(),
+	)
+}
+
+/// One branch of the `ProviderRegistrationResult` union
+/// (`{ readonly Ok: <Flag>; readonly <Field>: <Value_Type> }`).
+fn Result_Branch(Flag: &str, Field: &str, Value_Type: &str) -> Type {
+	Type::Object(vec![
+		Type_Property {
+			Name: String::from("Ok"),
+			Type: Type::Named(Flag.to_string()),
+			Readonly: true,
+			Optional: false,
+		},
+		Type_Property {
+			Name: Field.to_string(),
+			Type: Type::Named(Value_Type.to_string()),
+			Readonly: true,
+			Optional: false,
+		},
+	])
+}
+
+/// The `(Family, Key, Owner)` parameter rows shared by the broker mutators.
+fn Family_Key_Owner() -> [Function_Param; 3] {
+	[
+		Function_Param::New("Family", "string"),
+		Function_Param::New("Key", "string"),
+		Function_Param::New("Owner", "string"),
+	]
+}
+
+/// The `(Family, Key)` parameter rows shared by the broker read methods.
+fn Family_Key() -> [Function_Param; 2] {
+	[Function_Param::New("Family", "string"), Function_Param::New("Key", "string")]
+}
+
+/// The single `Family` parameter row of the per-family list methods.
+fn Family_Param() -> [Function_Param; 1] {
+	[Function_Param::New("Family", "string")]
+}
+
+/// Parse one authored static expression into an OXC expression.
+fn Expr<'a>(Allocator: &'a Allocator, Text: &str) -> Expression<'a> {
+	Parse_Expression(Allocator, Text, SourceType::ts())
+		.unwrap_or_else(|_| panic!("ProviderRegistration expression `{Text}` parses"))
+}
+
+/// Parse one authored static expression into an OXC arrow body.
+fn Arrow_Expression<'a>(Allocator: &'a Allocator, Text: &str) -> ArrowFunctionBody<'a> {
+	ArrowFunctionBody::from(Expr(Allocator, Text))
+}
+
+/// Parse one authored static statement list into an OXC arrow block body.
+fn Arrow_Body<'a>(Allocator: &'a Allocator, Statements: &str) -> ArrowFunctionBody<'a> {
+	let Source = Allocator.alloc_str(&format!("() => {{\n{Statements}\n}}"));
+
+	let Parsed = Parse_Expression(Allocator, Source, SourceType::ts())
+		.unwrap_or_else(|_| panic!("ProviderRegistration arrow body parses"));
+
+	let Expression::ArrowFunctionExpression(Arrow) = Parsed else {
+		panic!("ProviderRegistration arrow body is one arrow function");
+	};
+
+	Arrow.unbox().body
+}
+
+/// Parse one authored static statement list into an OXC function body.
+fn Function_Body<'a>(Allocator: &'a Allocator, Statements: &str) -> FunctionBody<'a> {
+	let Source = Allocator.alloc_str(&format!("() => {{\n{Statements}\n}}"));
+
+	let Parsed = Parse_Expression(Allocator, Source, SourceType::ts())
+		.unwrap_or_else(|_| panic!("ProviderRegistration function body parses"));
+
+	let Expression::ArrowFunctionExpression(Arrow) = Parsed else {
+		panic!("ProviderRegistration function body is one arrow function");
+	};
+
+	let ArrowFunctionBody::FunctionBody(Body) = Arrow.unbox().body else {
+		panic!("ProviderRegistration function body has a block body");
+	};
+
+	Body.unbox()
+}
+
+/// One private readonly arrow-function class field row.
+fn Class_Arrow<'a>(
+	Name: &str,
+	Params: &[Function_Param],
+	Return_Type: Option<&str>,
+	Body: ArrowFunctionBody<'a>,
+) -> Class_Member<'a> {
+	Class_Member::Arrow_Field(Class_Arrow_Field {
+		Name: Name.to_string(),
+		Visibility: Visibility::Private,
+		Static: false,
+		Readonly: true,
+		Params: Params.to_vec(),
+		Return_Type: Return_Type.map(str::to_string),
+		Body,
+	})
+}
+
+/// One public broker method row with typed parameters and an OXC body.
+fn Method<'a>(
+	Allocator: &'a Allocator,
+	Name: &str,
+	Params: &[Function_Param],
+	Return_Type: &str,
+	Statements: &str,
+) -> Class_Member<'a> {
+	Class_Member::Method(Class_Method {
+		Name: Name.to_string(),
+		Visibility: Visibility::Public,
+		Static: false,
+		Params: Params.to_vec(),
+		Return_Type: Some(Return_Type.to_string()),
+		Body: Function_Body(Allocator, Statements),
+	})
+}
+
 
 #[cfg(test)]
 mod Test {
@@ -1274,4 +1546,27 @@ fn Intern<'a>(Pool: &mut Vec<&'a str>, Value: &'a str) -> u16 {
 
 	(Pool.len() - 1) as u16
 }
-use std::fmt::Write as _;
+use Syntactic::TypeScript::{
+	Emit::{
+		Declaration::{
+			Class::{
+				Class_Arrow_Field, Class_Constructor, Class_Decl, Class_Field, Class_Member,
+				Class_Method, Visibility,
+			},
+			Param::Function_Param,
+		},
+		Module, Section, String::Fn as TypeScript_String,
+	},
+	Model::{
+		Declare::Type_Member::DeclareType_Member as Type_Member_Row,
+		Module::Section::ModuleSection,
+		Type::{Type_Property, TypeScriptModelEnum as Type},
+		Value::ModelValueEnum as Value,
+	},
+	Oxc::{
+		Allocator, SourceType,
+		Ast::ast::{ArrowFunctionBody, Expression, FunctionBody},
+	},
+	Parse::Expression::Fn as Parse_Expression,
+};
+
