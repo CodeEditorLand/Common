@@ -15,1106 +15,934 @@
 // Schema version 1.0.0 digest fffba3b2de6c78d9.
 
 /// Schema version authored in `Telemetry::Schema`.
-pub const SCHEMA_VERSION:&str = "1.0.0";
-
+pub const SCHEMA_VERSION: &str = "1.0.0";
 /// FNV-1a 64-bit digest of the authored schema rows.
-pub const SCHEMA_DIGEST:&str = "fffba3b2de6c78d9";
-
+pub const SCHEMA_DIGEST: &str = "fffba3b2de6c78d9";
 /// Owner of the authored rows.
-pub const SCHEMA_OWNER:&str = "Common::Telemetry::Schema";
-
+pub const SCHEMA_OWNER: &str = "Common::Telemetry::Schema";
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum Event {
-	SessionStart,
-
-	Error,
-
-	MistServerStart,
-
-	EchoSchedulerStart,
-
-	MountainIPC,
-
-	LifecycleStateBuildError,
-
-	LifecycleStateInitialized,
-
-	LifecycleStateBuild,
-
-	LifecycleConfigurationInitialize,
-
-	LifecycleExtensionsScan,
-
-	LifecycleVineStart,
-
-	LifecycleAirStart,
-
-	LifecycleCocoonStart,
-
-	LifecycleGroveStart,
-
-	LifecyclePostSetupComplete,
-
-	MountainLifecyclePhase,
-
-	WebviewSetHTML,
-
-	WebviewSetOptions,
-
-	WebviewCreate,
-
-	WebviewDispose,
-
-	WebviewReveal,
-
-	WebviewPostMessage,
-
-	MountainDiagnosticsSet,
-
-	MountainDiagnosticsCleared,
-
-	MountainDiagnosticsHistory,
-
-	MountainDiagnosticsSuppressed,
-
-	MountainDiagnosticsExport,
-
-	IPCSideCarNotify,
-
-	IPCSideCarNotifyBatch,
-
-	IPCSideCarRequest,
-
-	ExtensionsUninstallNoopMissingID,
-
-	ExtensionsUninstallOK,
-
-	ExtensionsInstallNoopMissingArgument,
-
-	ExtensionsInstallNoopNotVSIX,
-
-	ExtensionsInstallOK,
-
-	UpdateApply,
-
-	UpdateCheck,
-
-	UpdateDownload,
-
-	MountainExtensionHostRequest,
-
-	MountainTileDispatch,
-
-	MountainRPCHandler,
-
-	MountainTrackEffect,
-
-	TelemetryPublicLog,
-
-	MarkBootstrap,
-
-	MarkBootstrapDone,
-
-	MarkBootstrapError,
-
-	MarkBootstrapSkippedWindDisabled,
-
-	MarkBootstrapStart,
-
-	MarkBrowserWorkbenchError,
-
-	MarkBrowserWorkbenchLoaded,
-
-	MarkBrowserWorkbenchStart,
-
-	MarkBrowserProxyPreloadDone,
-
-	MarkBrowserProxyPreloadError,
-
-	MarkBrowserProxyPreloadStart,
-
-	MarkBrowserProxyProxyInstalled,
-
-	MarkBrowserProxyProxyProbe,
-
-	MarkBrowserProxyWorkbenchError,
-
-	MarkBrowserProxyWorkbenchLoaded,
-
-	MarkBrowserProxyWorkbenchStart,
-
-	MarkBrowserTestPreloadDone,
-
-	MarkBrowserTestPreloadError,
-
-	MarkBrowserTestPreloadStart,
-
-	MarkBrowserTestWorkbenchError,
-
-	MarkBrowserTestWorkbenchLoaded,
-
-	MarkBrowserTestWorkbenchStart,
-
-	MarkBundledBrowserImport,
-
-	MarkBundledBrowserImported,
-
-	MarkBundledBrowserStart,
-
-	MarkBundledElectronDisabledModeLoaded,
-
-	MarkBundledElectronImport,
-
-	MarkBundledElectronImported,
-
-	MarkBundledElectronSkyBridgeError,
-
-	MarkBundledElectronSkyBridgeInstalled,
-
-	MarkBundledElectronStart,
-
-	MarkBundledElectronTauriMissing,
-
-	MarkBundledElectronTauriResolved,
-
-	MarkBundledSessionsImport,
-
-	MarkBundledSessionsImported,
-
-	MarkBundledSessionsStart,
-
-	MarkBundledWorkbenchImport,
-
-	MarkBundledWorkbenchImported,
-
-	MarkBundledWorkbenchStart,
-
-	MarkElectronSkyBridgeError,
-
-	MarkElectronSkyBridgeInstalled,
-
-	MarkMountainPhaseEventually,
-
-	MarkMountainPhaseInvokeUnavailable,
-
-	MarkMountainPhaseRestored,
-
-	MarkMountainPhaseScriptStart,
-
-	MarkMountainPreload,
-
-	MarkMountainPreloadDone,
-
-	MarkMountainPreloadError,
-
-	MarkMountainPreloadStart,
-
-	MarkMountainWorkbenchError,
-
-	MarkMountainWorkbenchLoaded,
-
-	MarkMountainWorkbenchStart,
-
-	MarkPreload,
-
-	MarkPreloadDone,
-
-	MarkPreloadError,
-
-	MarkPreloadStart,
-
-	MarkWorkbenchError,
-
-	MarkWorkbenchImport,
-
-	MarkWorkbenchImported,
-
-	MarkWorkbenchStart,
-
+    SessionStart,
+    Error,
+    MistServerStart,
+    EchoSchedulerStart,
+    MountainIPC,
+    LifecycleStateBuildError,
+    LifecycleStateInitialized,
+    LifecycleStateBuild,
+    LifecycleConfigurationInitialize,
+    LifecycleExtensionsScan,
+    LifecycleVineStart,
+    LifecycleAirStart,
+    LifecycleCocoonStart,
+    LifecycleGroveStart,
+    LifecyclePostSetupComplete,
+    MountainLifecyclePhase,
+    WebviewSetHTML,
+    WebviewSetOptions,
+    WebviewCreate,
+    WebviewDispose,
+    WebviewReveal,
+    WebviewPostMessage,
+    MountainDiagnosticsSet,
+    MountainDiagnosticsCleared,
+    MountainDiagnosticsHistory,
+    MountainDiagnosticsSuppressed,
+    MountainDiagnosticsExport,
+    IPCSideCarNotify,
+    IPCSideCarNotifyBatch,
+    IPCSideCarRequest,
+    ExtensionsUninstallNoopMissingID,
+    ExtensionsUninstallOK,
+    ExtensionsInstallNoopMissingArgument,
+    ExtensionsInstallNoopNotVSIX,
+    ExtensionsInstallOK,
+    UpdateApply,
+    UpdateCheck,
+    UpdateDownload,
+    MountainExtensionHostRequest,
+    MountainTileDispatch,
+    MountainRPCHandler,
+    MountainTrackEffect,
+    TelemetryPublicLog,
+    MarkBootstrap,
+    MarkBootstrapDone,
+    MarkBootstrapError,
+    MarkBootstrapSkippedWindDisabled,
+    MarkBootstrapStart,
+    MarkBrowserWorkbenchError,
+    MarkBrowserWorkbenchLoaded,
+    MarkBrowserWorkbenchStart,
+    MarkBrowserProxyPreloadDone,
+    MarkBrowserProxyPreloadError,
+    MarkBrowserProxyPreloadStart,
+    MarkBrowserProxyProxyInstalled,
+    MarkBrowserProxyProxyProbe,
+    MarkBrowserProxyWorkbenchError,
+    MarkBrowserProxyWorkbenchLoaded,
+    MarkBrowserProxyWorkbenchStart,
+    MarkBrowserTestPreloadDone,
+    MarkBrowserTestPreloadError,
+    MarkBrowserTestPreloadStart,
+    MarkBrowserTestWorkbenchError,
+    MarkBrowserTestWorkbenchLoaded,
+    MarkBrowserTestWorkbenchStart,
+    MarkBundledBrowserImport,
+    MarkBundledBrowserImported,
+    MarkBundledBrowserStart,
+    MarkBundledElectronDisabledModeLoaded,
+    MarkBundledElectronImport,
+    MarkBundledElectronImported,
+    MarkBundledElectronSkyBridgeError,
+    MarkBundledElectronSkyBridgeInstalled,
+    MarkBundledElectronStart,
+    MarkBundledElectronTauriMissing,
+    MarkBundledElectronTauriResolved,
+    MarkBundledSessionsImport,
+    MarkBundledSessionsImported,
+    MarkBundledSessionsStart,
+    MarkBundledWorkbenchImport,
+    MarkBundledWorkbenchImported,
+    MarkBundledWorkbenchStart,
+    MarkElectronSkyBridgeError,
+    MarkElectronSkyBridgeInstalled,
+    MarkMountainPhaseEventually,
+    MarkMountainPhaseInvokeUnavailable,
+    MarkMountainPhaseRestored,
+    MarkMountainPhaseScriptStart,
+    MarkMountainPreload,
+    MarkMountainPreloadDone,
+    MarkMountainPreloadError,
+    MarkMountainPreloadStart,
+    MarkMountainWorkbenchError,
+    MarkMountainWorkbenchLoaded,
+    MarkMountainWorkbenchStart,
+    MarkPreload,
+    MarkPreloadDone,
+    MarkPreloadError,
+    MarkPreloadStart,
+    MarkWorkbenchError,
+    MarkWorkbenchImport,
+    MarkWorkbenchImported,
+    MarkWorkbenchStart,
 }
-
 impl Event {
-	/// Every generated event in authored order.
-	pub const ALL:&'static [Event] = &[
-		Event::SessionStart,
-		Event::Error,
-		Event::MistServerStart,
-		Event::EchoSchedulerStart,
-		Event::MountainIPC,
-		Event::LifecycleStateBuildError,
-		Event::LifecycleStateInitialized,
-		Event::LifecycleStateBuild,
-		Event::LifecycleConfigurationInitialize,
-		Event::LifecycleExtensionsScan,
-		Event::LifecycleVineStart,
-		Event::LifecycleAirStart,
-		Event::LifecycleCocoonStart,
-		Event::LifecycleGroveStart,
-		Event::LifecyclePostSetupComplete,
-		Event::MountainLifecyclePhase,
-		Event::WebviewSetHTML,
-		Event::WebviewSetOptions,
-		Event::WebviewCreate,
-		Event::WebviewDispose,
-		Event::WebviewReveal,
-		Event::WebviewPostMessage,
-		Event::MountainDiagnosticsSet,
-		Event::MountainDiagnosticsCleared,
-		Event::MountainDiagnosticsHistory,
-		Event::MountainDiagnosticsSuppressed,
-		Event::MountainDiagnosticsExport,
-		Event::IPCSideCarNotify,
-		Event::IPCSideCarNotifyBatch,
-		Event::IPCSideCarRequest,
-		Event::ExtensionsUninstallNoopMissingID,
-		Event::ExtensionsUninstallOK,
-		Event::ExtensionsInstallNoopMissingArgument,
-		Event::ExtensionsInstallNoopNotVSIX,
-		Event::ExtensionsInstallOK,
-		Event::UpdateApply,
-		Event::UpdateCheck,
-		Event::UpdateDownload,
-		Event::MountainExtensionHostRequest,
-		Event::MountainTileDispatch,
-		Event::MountainRPCHandler,
-		Event::MountainTrackEffect,
-		Event::TelemetryPublicLog,
-		Event::MarkBootstrap,
-		Event::MarkBootstrapDone,
-		Event::MarkBootstrapError,
-		Event::MarkBootstrapSkippedWindDisabled,
-		Event::MarkBootstrapStart,
-		Event::MarkBrowserWorkbenchError,
-		Event::MarkBrowserWorkbenchLoaded,
-		Event::MarkBrowserWorkbenchStart,
-		Event::MarkBrowserProxyPreloadDone,
-		Event::MarkBrowserProxyPreloadError,
-		Event::MarkBrowserProxyPreloadStart,
-		Event::MarkBrowserProxyProxyInstalled,
-		Event::MarkBrowserProxyProxyProbe,
-		Event::MarkBrowserProxyWorkbenchError,
-		Event::MarkBrowserProxyWorkbenchLoaded,
-		Event::MarkBrowserProxyWorkbenchStart,
-		Event::MarkBrowserTestPreloadDone,
-		Event::MarkBrowserTestPreloadError,
-		Event::MarkBrowserTestPreloadStart,
-		Event::MarkBrowserTestWorkbenchError,
-		Event::MarkBrowserTestWorkbenchLoaded,
-		Event::MarkBrowserTestWorkbenchStart,
-		Event::MarkBundledBrowserImport,
-		Event::MarkBundledBrowserImported,
-		Event::MarkBundledBrowserStart,
-		Event::MarkBundledElectronDisabledModeLoaded,
-		Event::MarkBundledElectronImport,
-		Event::MarkBundledElectronImported,
-		Event::MarkBundledElectronSkyBridgeError,
-		Event::MarkBundledElectronSkyBridgeInstalled,
-		Event::MarkBundledElectronStart,
-		Event::MarkBundledElectronTauriMissing,
-		Event::MarkBundledElectronTauriResolved,
-		Event::MarkBundledSessionsImport,
-		Event::MarkBundledSessionsImported,
-		Event::MarkBundledSessionsStart,
-		Event::MarkBundledWorkbenchImport,
-		Event::MarkBundledWorkbenchImported,
-		Event::MarkBundledWorkbenchStart,
-		Event::MarkElectronSkyBridgeError,
-		Event::MarkElectronSkyBridgeInstalled,
-		Event::MarkMountainPhaseEventually,
-		Event::MarkMountainPhaseInvokeUnavailable,
-		Event::MarkMountainPhaseRestored,
-		Event::MarkMountainPhaseScriptStart,
-		Event::MarkMountainPreload,
-		Event::MarkMountainPreloadDone,
-		Event::MarkMountainPreloadError,
-		Event::MarkMountainPreloadStart,
-		Event::MarkMountainWorkbenchError,
-		Event::MarkMountainWorkbenchLoaded,
-		Event::MarkMountainWorkbenchStart,
-		Event::MarkPreload,
-		Event::MarkPreloadDone,
-		Event::MarkPreloadError,
-		Event::MarkPreloadStart,
-		Event::MarkWorkbenchError,
-		Event::MarkWorkbenchImport,
-		Event::MarkWorkbenchImported,
-		Event::MarkWorkbenchStart,
-	];
-
-	/// Stable wire event id (templates keep their `{tier}` or `{command}` placeholder).
-	pub fn ID(self) -> &'static str {
-		STRINGS[EVENT_ID[self as usize] as usize]
-	}
-
-	/// Generated Rust/TS variant name.
-	pub fn Variant(self) -> &'static str {
-		STRINGS[EVENT_VARIANT[self as usize] as usize]
-	}
-
-	/// Emitted record kind.
-	pub fn Kind(self) -> crate::Telemetry::Schema::Vocabulary::EventKind::Enum {
-		Kind_Of(EVENT_KIND[self as usize])
-	}
-
-	/// Authored severity class.
-	pub fn Severity(self) -> crate::Telemetry::Schema::Vocabulary::Severity::Enum {
-		Severity_Of(EVENT_SEVERITY[self as usize])
-	}
-
-	/// Authored privacy class.
-	pub fn Privacy(self) -> crate::Telemetry::Schema::Vocabulary::Privacy::Enum {
-		Privacy_Of(EVENT_PRIVACY[self as usize])
-	}
-
-	/// OTel span name projected from the row.
-	pub fn OTelName(self) -> &'static str {
-		STRINGS[EVENT_OTEL[self as usize] as usize]
-	}
-
-	/// 1DS event name projected from the row.
-	pub fn OneDSName(self) -> &'static str {
-		STRINGS[EVENT_ONEDS[self as usize] as usize]
-	}
-
-	/// Declared typed properties for the row.
-	pub fn Properties(self) -> &'static [crate::Telemetry::Schema::Row::Property::Struct] {
-		let Index = self as usize;
-		let Start = EVENT_PROP_START[Index] as usize;
-		let End = EVENT_PROP_START[Index + 1] as usize;
-		&PROPERTIES[Start..End]
-	}
-
-	/// Resolve one exact static wire id; templated ids use `Resolve`.
-	pub fn From_Str(ID:&str) -> Option<Event> {
-		let mut Low = 0usize;
-		let mut High = EVENT_STATIC.len();
-		while Low < High {
-			let Middle = (Low + High) / 2;
-			let Index = EVENT_STATIC[Middle] as usize;
-			let Wire = STRINGS[EVENT_ID[Index] as usize];
-			if Wire == ID {
-				return Some(Self::ALL[Index]);
-			}
-			if Wire < ID {
-				Low = Middle + 1;
-			} else {
-				High = Middle;
-			}
-		}
-		None
-	}
-
-	/// Resolve a static or templated wire id to its authored row.
-	pub fn Resolve(ID:&str) -> Option<Event> {
-		if let Some(Found) = Self::From_Str(ID) {
-			return Some(Found);
-		}
-
-		let Row = crate::Telemetry::Schema::Lookup::Event::Fn(ID)?;
-
-		match Row.Variant {
-			"SessionStart" => Some(Event::SessionStart),
-			"Error" => Some(Event::Error),
-			"MountainIPC" => Some(Event::MountainIPC),
-			_ => None,
-		}
-	}
-
-	/// Validate a property set against this row; unknown, missing required and mistyped values are refused.
-	pub fn Validate_Properties(self, Properties:&[(&str, &str)]) -> Result<(), crate::Telemetry::Schema::Vocabulary::Refusal::Enum> {
-		crate::Telemetry::Schema::Validate::Properties::Fn(self.Properties(), Properties)
-	}
+    /// Every generated event in authored order.
+    pub const ALL: &'static [Event] = &[
+        Event::SessionStart,
+        Event::Error,
+        Event::MistServerStart,
+        Event::EchoSchedulerStart,
+        Event::MountainIPC,
+        Event::LifecycleStateBuildError,
+        Event::LifecycleStateInitialized,
+        Event::LifecycleStateBuild,
+        Event::LifecycleConfigurationInitialize,
+        Event::LifecycleExtensionsScan,
+        Event::LifecycleVineStart,
+        Event::LifecycleAirStart,
+        Event::LifecycleCocoonStart,
+        Event::LifecycleGroveStart,
+        Event::LifecyclePostSetupComplete,
+        Event::MountainLifecyclePhase,
+        Event::WebviewSetHTML,
+        Event::WebviewSetOptions,
+        Event::WebviewCreate,
+        Event::WebviewDispose,
+        Event::WebviewReveal,
+        Event::WebviewPostMessage,
+        Event::MountainDiagnosticsSet,
+        Event::MountainDiagnosticsCleared,
+        Event::MountainDiagnosticsHistory,
+        Event::MountainDiagnosticsSuppressed,
+        Event::MountainDiagnosticsExport,
+        Event::IPCSideCarNotify,
+        Event::IPCSideCarNotifyBatch,
+        Event::IPCSideCarRequest,
+        Event::ExtensionsUninstallNoopMissingID,
+        Event::ExtensionsUninstallOK,
+        Event::ExtensionsInstallNoopMissingArgument,
+        Event::ExtensionsInstallNoopNotVSIX,
+        Event::ExtensionsInstallOK,
+        Event::UpdateApply,
+        Event::UpdateCheck,
+        Event::UpdateDownload,
+        Event::MountainExtensionHostRequest,
+        Event::MountainTileDispatch,
+        Event::MountainRPCHandler,
+        Event::MountainTrackEffect,
+        Event::TelemetryPublicLog,
+        Event::MarkBootstrap,
+        Event::MarkBootstrapDone,
+        Event::MarkBootstrapError,
+        Event::MarkBootstrapSkippedWindDisabled,
+        Event::MarkBootstrapStart,
+        Event::MarkBrowserWorkbenchError,
+        Event::MarkBrowserWorkbenchLoaded,
+        Event::MarkBrowserWorkbenchStart,
+        Event::MarkBrowserProxyPreloadDone,
+        Event::MarkBrowserProxyPreloadError,
+        Event::MarkBrowserProxyPreloadStart,
+        Event::MarkBrowserProxyProxyInstalled,
+        Event::MarkBrowserProxyProxyProbe,
+        Event::MarkBrowserProxyWorkbenchError,
+        Event::MarkBrowserProxyWorkbenchLoaded,
+        Event::MarkBrowserProxyWorkbenchStart,
+        Event::MarkBrowserTestPreloadDone,
+        Event::MarkBrowserTestPreloadError,
+        Event::MarkBrowserTestPreloadStart,
+        Event::MarkBrowserTestWorkbenchError,
+        Event::MarkBrowserTestWorkbenchLoaded,
+        Event::MarkBrowserTestWorkbenchStart,
+        Event::MarkBundledBrowserImport,
+        Event::MarkBundledBrowserImported,
+        Event::MarkBundledBrowserStart,
+        Event::MarkBundledElectronDisabledModeLoaded,
+        Event::MarkBundledElectronImport,
+        Event::MarkBundledElectronImported,
+        Event::MarkBundledElectronSkyBridgeError,
+        Event::MarkBundledElectronSkyBridgeInstalled,
+        Event::MarkBundledElectronStart,
+        Event::MarkBundledElectronTauriMissing,
+        Event::MarkBundledElectronTauriResolved,
+        Event::MarkBundledSessionsImport,
+        Event::MarkBundledSessionsImported,
+        Event::MarkBundledSessionsStart,
+        Event::MarkBundledWorkbenchImport,
+        Event::MarkBundledWorkbenchImported,
+        Event::MarkBundledWorkbenchStart,
+        Event::MarkElectronSkyBridgeError,
+        Event::MarkElectronSkyBridgeInstalled,
+        Event::MarkMountainPhaseEventually,
+        Event::MarkMountainPhaseInvokeUnavailable,
+        Event::MarkMountainPhaseRestored,
+        Event::MarkMountainPhaseScriptStart,
+        Event::MarkMountainPreload,
+        Event::MarkMountainPreloadDone,
+        Event::MarkMountainPreloadError,
+        Event::MarkMountainPreloadStart,
+        Event::MarkMountainWorkbenchError,
+        Event::MarkMountainWorkbenchLoaded,
+        Event::MarkMountainWorkbenchStart,
+        Event::MarkPreload,
+        Event::MarkPreloadDone,
+        Event::MarkPreloadError,
+        Event::MarkPreloadStart,
+        Event::MarkWorkbenchError,
+        Event::MarkWorkbenchImport,
+        Event::MarkWorkbenchImported,
+        Event::MarkWorkbenchStart,
+    ];
+    /// Stable wire event id (templates keep their `{tier}` or `{command}` placeholder).
+    pub fn ID(self) -> &'static str {
+        STRINGS[EVENT_ID[self as usize] as usize]
+    }
+    /// Generated Rust/TS variant name.
+    pub fn Variant(self) -> &'static str {
+        STRINGS[EVENT_VARIANT[self as usize] as usize]
+    }
+    /// Emitted record kind.
+    pub fn Kind(self) -> crate::Telemetry::Schema::Vocabulary::EventKind::Enum {
+        Kind_Of(EVENT_KIND[self as usize])
+    }
+    /// Authored severity class.
+    pub fn Severity(self) -> crate::Telemetry::Schema::Vocabulary::Severity::Enum {
+        Severity_Of(EVENT_SEVERITY[self as usize])
+    }
+    /// Authored privacy class.
+    pub fn Privacy(self) -> crate::Telemetry::Schema::Vocabulary::Privacy::Enum {
+        Privacy_Of(EVENT_PRIVACY[self as usize])
+    }
+    /// OTel span name projected from the row.
+    pub fn OTelName(self) -> &'static str {
+        STRINGS[EVENT_OTEL[self as usize] as usize]
+    }
+    /// 1DS event name projected from the row.
+    pub fn OneDSName(self) -> &'static str {
+        STRINGS[EVENT_ONEDS[self as usize] as usize]
+    }
+    /// Declared typed properties for the row.
+    pub fn Properties(
+        self,
+    ) -> &'static [crate::Telemetry::Schema::Row::Property::Struct] {
+        let Index = self as usize;
+        let Start = EVENT_PROP_START[Index] as usize;
+        let End = EVENT_PROP_START[Index + 1] as usize;
+        &PROPERTIES[Start..End]
+    }
+    /// Resolve one exact static wire id; templated ids use `Resolve`.
+    pub fn From_Str(ID: &str) -> Option<Event> {
+        let mut Low = 0usize;
+        let mut High = EVENT_STATIC.len();
+        while Low < High {
+            let Middle = (Low + High) / 2;
+            let Index = EVENT_STATIC[Middle] as usize;
+            let Wire = STRINGS[EVENT_ID[Index] as usize];
+            if Wire == ID {
+                return Some(Self::ALL[Index]);
+            }
+            if Wire < ID {
+                Low = Middle + 1;
+            } else {
+                High = Middle;
+            }
+        }
+        None
+    }
+    /// Resolve a static or templated wire id to its authored row.
+    pub fn Resolve(ID: &str) -> Option<Event> {
+        if let Some(Found) = Self::From_Str(ID) {
+            return Some(Found);
+        }
+        let Row = crate::Telemetry::Schema::Lookup::Event::Fn(ID)?;
+        match Row.Variant {
+            "SessionStart" => Some(Event::SessionStart),
+            "Error" => Some(Event::Error),
+            "MountainIPC" => Some(Event::MountainIPC),
+            _ => None,
+        }
+    }
+    /// Validate a property set against this row; unknown, missing required and mistyped values are refused.
+    pub fn Validate_Properties(
+        self,
+        Properties: &[(&str, &str)],
+    ) -> Result<(), crate::Telemetry::Schema::Vocabulary::Refusal::Enum> {
+        crate::Telemetry::Schema::Validate::Properties::Fn(self.Properties(), Properties)
+    }
 }
-
-const STRINGS:&[&'static str] = &[
-	"land:{tier}:session:start",
-	"SessionStart",
-	"pid",
-	"os",
-	"arch",
-	"land:{tier}:error",
-	"Error",
-	"error_tag",
-	"error_message",
-	"land:mist:server:start",
-	"MistServerStart",
-	"address",
-	"port",
-	"land:echo:scheduler:start",
-	"EchoSchedulerStart",
-	"worker_count",
-	"land:mountain:ipc:{command}",
-	"MountainIPC",
-	"ipc.command",
-	"lifecycle:state:build:error",
-	"LifecycleStateBuildError",
-	"lifecycle.phase",
-	"error",
-	"lifecycle:state:initialized",
-	"LifecycleStateInitialized",
-	"lifecycle:state:build",
-	"LifecycleStateBuild",
-	"validation",
-	"lifecycle:config:initialize",
-	"LifecycleConfigurationInitialize",
-	"lifecycle:extensions:scan",
-	"LifecycleExtensionsScan",
-	"lifecycle:vine:start",
-	"LifecycleVineStart",
-	"lifecycle:air:start",
-	"LifecycleAirStart",
-	"lifecycle:cocoon:start",
-	"LifecycleCocoonStart",
-	"lifecycle:grove:start",
-	"LifecycleGroveStart",
-	"lifecycle:postsetup:complete",
-	"LifecyclePostSetupComplete",
-	"mountain:lifecycle:phase",
-	"MountainLifecyclePhase",
-	"lifecycle.transition",
-	"webview.setHtml",
-	"WebviewSetHTML",
-	"handle",
-	"outcome",
-	"webview.setOptions",
-	"WebviewSetOptions",
-	"webview.create",
-	"WebviewCreate",
-	"viewType",
-	"webview.dispose",
-	"WebviewDispose",
-	"webview.reveal",
-	"WebviewReveal",
-	"webview.postMessage",
-	"WebviewPostMessage",
-	"mountain:diagnostics:set",
-	"MountainDiagnosticsSet",
-	"diagnostics.owner",
-	"diagnostics.entries",
-	"diagnostics.changed_uris",
-	"mountain:diagnostics:cleared",
-	"MountainDiagnosticsCleared",
-	"diagnostics.cleared_uris",
-	"mountain:diagnostics:history",
-	"MountainDiagnosticsHistory",
-	"diagnostics.history_entries",
-	"mountain:diagnostics:suppressed",
-	"MountainDiagnosticsSuppressed",
-	"diagnostics.suppressed_markers",
-	"mountain:diagnostics:export",
-	"MountainDiagnosticsExport",
-	"diagnostics.export_format",
-	"diagnostics.export_resources",
-	"ipc.sidecar.notify",
-	"IPCSideCarNotify",
-	"sidecar",
-	"method",
-	"ipc.sidecar.notify.batch",
-	"IPCSideCarNotifyBatch",
-	"ipc.sidecar.request",
-	"IPCSideCarRequest",
-	"extensions:uninstall:noop-missing-id",
-	"ExtensionsUninstallNoopMissingID",
-	"extensions:uninstall:ok",
-	"ExtensionsUninstallOK",
-	"extension.identifier",
-	"extensions:install:noop-missing-arg",
-	"ExtensionsInstallNoopMissingArgument",
-	"extensions:install:noop-not-vsix",
-	"ExtensionsInstallNoopNotVSIX",
-	"extensions:install:ok",
-	"ExtensionsInstallOK",
-	"extension.version",
-	"update:apply",
-	"UpdateApply",
-	"update.stage",
-	"update:check",
-	"UpdateCheck",
-	"update:download",
-	"UpdateDownload",
-	"mountain:exthost:request",
-	"MountainExtensionHostRequest",
-	"exthost.method",
-	"exthost.outcome",
-	"mountain:tile:dispatch",
-	"MountainTileDispatch",
-	"tile.surface",
-	"tile.outcome",
-	"mountain:rpc:handler",
-	"MountainRPCHandler",
-	"rpc.sidecar",
-	"rpc.method",
-	"rpc.outcome",
-	"mountain:track:effect",
-	"MountainTrackEffect",
-	"track.method",
-	"track.outcome",
-	"telemetry:publicLog",
-	"TelemetryPublicLog",
-	"event.name",
-	"telemetry.source",
-	"land:bootstrap",
-	"MarkBootstrap",
-	"land:bootstrap:done",
-	"MarkBootstrapDone",
-	"land:bootstrap:error",
-	"MarkBootstrapError",
-	"land:bootstrap:skipped-wind-disabled",
-	"MarkBootstrapSkippedWindDisabled",
-	"land:bootstrap:start",
-	"MarkBootstrapStart",
-	"land:browser:workbench:error",
-	"MarkBrowserWorkbenchError",
-	"land:browser:workbench:loaded",
-	"MarkBrowserWorkbenchLoaded",
-	"land:browser:workbench:start",
-	"MarkBrowserWorkbenchStart",
-	"land:browserproxy:preload:done",
-	"MarkBrowserProxyPreloadDone",
-	"land:browserproxy:preload:error",
-	"MarkBrowserProxyPreloadError",
-	"land:browserproxy:preload:start",
-	"MarkBrowserProxyPreloadStart",
-	"land:browserproxy:proxy:installed",
-	"MarkBrowserProxyProxyInstalled",
-	"land:browserproxy:proxy:probe",
-	"MarkBrowserProxyProxyProbe",
-	"available",
-	"land:browserproxy:workbench:error",
-	"MarkBrowserProxyWorkbenchError",
-	"land:browserproxy:workbench:loaded",
-	"MarkBrowserProxyWorkbenchLoaded",
-	"land:browserproxy:workbench:start",
-	"MarkBrowserProxyWorkbenchStart",
-	"land:browsertest:preload:done",
-	"MarkBrowserTestPreloadDone",
-	"land:browsertest:preload:error",
-	"MarkBrowserTestPreloadError",
-	"land:browsertest:preload:start",
-	"MarkBrowserTestPreloadStart",
-	"land:browsertest:workbench:error",
-	"MarkBrowserTestWorkbenchError",
-	"land:browsertest:workbench:loaded",
-	"MarkBrowserTestWorkbenchLoaded",
-	"land:browsertest:workbench:start",
-	"MarkBrowserTestWorkbenchStart",
-	"land:bundled:browser:import",
-	"MarkBundledBrowserImport",
-	"land:bundled:browser:imported",
-	"MarkBundledBrowserImported",
-	"land:bundled:browser:start",
-	"MarkBundledBrowserStart",
-	"land:bundled:electron:disabled-mode-loaded",
-	"MarkBundledElectronDisabledModeLoaded",
-	"land:bundled:electron:import",
-	"MarkBundledElectronImport",
-	"land:bundled:electron:imported",
-	"MarkBundledElectronImported",
-	"land:bundled:electron:skybridge:error",
-	"MarkBundledElectronSkyBridgeError",
-	"land:bundled:electron:skybridge:installed",
-	"MarkBundledElectronSkyBridgeInstalled",
-	"land:bundled:electron:start",
-	"MarkBundledElectronStart",
-	"land:bundled:electron:tauri-missing",
-	"MarkBundledElectronTauriMissing",
-	"land:bundled:electron:tauri-resolved",
-	"MarkBundledElectronTauriResolved",
-	"land:bundled:sessions:import",
-	"MarkBundledSessionsImport",
-	"land:bundled:sessions:imported",
-	"MarkBundledSessionsImported",
-	"land:bundled:sessions:start",
-	"MarkBundledSessionsStart",
-	"land:bundled:workbench:import",
-	"MarkBundledWorkbenchImport",
-	"land:bundled:workbench:imported",
-	"MarkBundledWorkbenchImported",
-	"land:bundled:workbench:start",
-	"MarkBundledWorkbenchStart",
-	"land:electron:skybridge:error",
-	"MarkElectronSkyBridgeError",
-	"land:electron:skybridge:installed",
-	"MarkElectronSkyBridgeInstalled",
-	"land:mountain:phase:eventually",
-	"MarkMountainPhaseEventually",
-	"land:mountain:phase:invoke-unavailable",
-	"MarkMountainPhaseInvokeUnavailable",
-	"land:mountain:phase:restored",
-	"MarkMountainPhaseRestored",
-	"land:mountain:phase:script:start",
-	"MarkMountainPhaseScriptStart",
-	"land:mountain:preload",
-	"MarkMountainPreload",
-	"land:mountain:preload:done",
-	"MarkMountainPreloadDone",
-	"land:mountain:preload:error",
-	"MarkMountainPreloadError",
-	"land:mountain:preload:start",
-	"MarkMountainPreloadStart",
-	"land:mountain:workbench:error",
-	"MarkMountainWorkbenchError",
-	"land:mountain:workbench:loaded",
-	"MarkMountainWorkbenchLoaded",
-	"land:mountain:workbench:start",
-	"MarkMountainWorkbenchStart",
-	"land:preload",
-	"MarkPreload",
-	"land:preload:done",
-	"MarkPreloadDone",
-	"land:preload:error",
-	"MarkPreloadError",
-	"land:preload:start",
-	"MarkPreloadStart",
-	"land:workbench:error",
-	"MarkWorkbenchError",
-	"land:workbench:import",
-	"MarkWorkbenchImport",
-	"land:workbench:imported",
-	"MarkWorkbenchImported",
-	"land:workbench:start",
-	"MarkWorkbenchStart",
+const STRINGS: &[&'static str] = &[
+    "land:{tier}:session:start",
+    "SessionStart",
+    "pid",
+    "os",
+    "arch",
+    "land:{tier}:error",
+    "Error",
+    "error_tag",
+    "error_message",
+    "land:mist:server:start",
+    "MistServerStart",
+    "address",
+    "port",
+    "land:echo:scheduler:start",
+    "EchoSchedulerStart",
+    "worker_count",
+    "land:mountain:ipc:{command}",
+    "MountainIPC",
+    "ipc.command",
+    "lifecycle:state:build:error",
+    "LifecycleStateBuildError",
+    "lifecycle.phase",
+    "error",
+    "lifecycle:state:initialized",
+    "LifecycleStateInitialized",
+    "lifecycle:state:build",
+    "LifecycleStateBuild",
+    "validation",
+    "lifecycle:config:initialize",
+    "LifecycleConfigurationInitialize",
+    "lifecycle:extensions:scan",
+    "LifecycleExtensionsScan",
+    "lifecycle:vine:start",
+    "LifecycleVineStart",
+    "lifecycle:air:start",
+    "LifecycleAirStart",
+    "lifecycle:cocoon:start",
+    "LifecycleCocoonStart",
+    "lifecycle:grove:start",
+    "LifecycleGroveStart",
+    "lifecycle:postsetup:complete",
+    "LifecyclePostSetupComplete",
+    "mountain:lifecycle:phase",
+    "MountainLifecyclePhase",
+    "lifecycle.transition",
+    "webview.setHtml",
+    "WebviewSetHTML",
+    "handle",
+    "outcome",
+    "webview.setOptions",
+    "WebviewSetOptions",
+    "webview.create",
+    "WebviewCreate",
+    "viewType",
+    "webview.dispose",
+    "WebviewDispose",
+    "webview.reveal",
+    "WebviewReveal",
+    "webview.postMessage",
+    "WebviewPostMessage",
+    "mountain:diagnostics:set",
+    "MountainDiagnosticsSet",
+    "diagnostics.owner",
+    "diagnostics.entries",
+    "diagnostics.changed_uris",
+    "mountain:diagnostics:cleared",
+    "MountainDiagnosticsCleared",
+    "diagnostics.cleared_uris",
+    "mountain:diagnostics:history",
+    "MountainDiagnosticsHistory",
+    "diagnostics.history_entries",
+    "mountain:diagnostics:suppressed",
+    "MountainDiagnosticsSuppressed",
+    "diagnostics.suppressed_markers",
+    "mountain:diagnostics:export",
+    "MountainDiagnosticsExport",
+    "diagnostics.export_format",
+    "diagnostics.export_resources",
+    "ipc.sidecar.notify",
+    "IPCSideCarNotify",
+    "sidecar",
+    "method",
+    "ipc.sidecar.notify.batch",
+    "IPCSideCarNotifyBatch",
+    "ipc.sidecar.request",
+    "IPCSideCarRequest",
+    "extensions:uninstall:noop-missing-id",
+    "ExtensionsUninstallNoopMissingID",
+    "extensions:uninstall:ok",
+    "ExtensionsUninstallOK",
+    "extension.identifier",
+    "extensions:install:noop-missing-arg",
+    "ExtensionsInstallNoopMissingArgument",
+    "extensions:install:noop-not-vsix",
+    "ExtensionsInstallNoopNotVSIX",
+    "extensions:install:ok",
+    "ExtensionsInstallOK",
+    "extension.version",
+    "update:apply",
+    "UpdateApply",
+    "update.stage",
+    "update:check",
+    "UpdateCheck",
+    "update:download",
+    "UpdateDownload",
+    "mountain:exthost:request",
+    "MountainExtensionHostRequest",
+    "exthost.method",
+    "exthost.outcome",
+    "mountain:tile:dispatch",
+    "MountainTileDispatch",
+    "tile.surface",
+    "tile.outcome",
+    "mountain:rpc:handler",
+    "MountainRPCHandler",
+    "rpc.sidecar",
+    "rpc.method",
+    "rpc.outcome",
+    "mountain:track:effect",
+    "MountainTrackEffect",
+    "track.method",
+    "track.outcome",
+    "telemetry:publicLog",
+    "TelemetryPublicLog",
+    "event.name",
+    "telemetry.source",
+    "land:bootstrap",
+    "MarkBootstrap",
+    "land:bootstrap:done",
+    "MarkBootstrapDone",
+    "land:bootstrap:error",
+    "MarkBootstrapError",
+    "land:bootstrap:skipped-wind-disabled",
+    "MarkBootstrapSkippedWindDisabled",
+    "land:bootstrap:start",
+    "MarkBootstrapStart",
+    "land:browser:workbench:error",
+    "MarkBrowserWorkbenchError",
+    "land:browser:workbench:loaded",
+    "MarkBrowserWorkbenchLoaded",
+    "land:browser:workbench:start",
+    "MarkBrowserWorkbenchStart",
+    "land:browserproxy:preload:done",
+    "MarkBrowserProxyPreloadDone",
+    "land:browserproxy:preload:error",
+    "MarkBrowserProxyPreloadError",
+    "land:browserproxy:preload:start",
+    "MarkBrowserProxyPreloadStart",
+    "land:browserproxy:proxy:installed",
+    "MarkBrowserProxyProxyInstalled",
+    "land:browserproxy:proxy:probe",
+    "MarkBrowserProxyProxyProbe",
+    "available",
+    "land:browserproxy:workbench:error",
+    "MarkBrowserProxyWorkbenchError",
+    "land:browserproxy:workbench:loaded",
+    "MarkBrowserProxyWorkbenchLoaded",
+    "land:browserproxy:workbench:start",
+    "MarkBrowserProxyWorkbenchStart",
+    "land:browsertest:preload:done",
+    "MarkBrowserTestPreloadDone",
+    "land:browsertest:preload:error",
+    "MarkBrowserTestPreloadError",
+    "land:browsertest:preload:start",
+    "MarkBrowserTestPreloadStart",
+    "land:browsertest:workbench:error",
+    "MarkBrowserTestWorkbenchError",
+    "land:browsertest:workbench:loaded",
+    "MarkBrowserTestWorkbenchLoaded",
+    "land:browsertest:workbench:start",
+    "MarkBrowserTestWorkbenchStart",
+    "land:bundled:browser:import",
+    "MarkBundledBrowserImport",
+    "land:bundled:browser:imported",
+    "MarkBundledBrowserImported",
+    "land:bundled:browser:start",
+    "MarkBundledBrowserStart",
+    "land:bundled:electron:disabled-mode-loaded",
+    "MarkBundledElectronDisabledModeLoaded",
+    "land:bundled:electron:import",
+    "MarkBundledElectronImport",
+    "land:bundled:electron:imported",
+    "MarkBundledElectronImported",
+    "land:bundled:electron:skybridge:error",
+    "MarkBundledElectronSkyBridgeError",
+    "land:bundled:electron:skybridge:installed",
+    "MarkBundledElectronSkyBridgeInstalled",
+    "land:bundled:electron:start",
+    "MarkBundledElectronStart",
+    "land:bundled:electron:tauri-missing",
+    "MarkBundledElectronTauriMissing",
+    "land:bundled:electron:tauri-resolved",
+    "MarkBundledElectronTauriResolved",
+    "land:bundled:sessions:import",
+    "MarkBundledSessionsImport",
+    "land:bundled:sessions:imported",
+    "MarkBundledSessionsImported",
+    "land:bundled:sessions:start",
+    "MarkBundledSessionsStart",
+    "land:bundled:workbench:import",
+    "MarkBundledWorkbenchImport",
+    "land:bundled:workbench:imported",
+    "MarkBundledWorkbenchImported",
+    "land:bundled:workbench:start",
+    "MarkBundledWorkbenchStart",
+    "land:electron:skybridge:error",
+    "MarkElectronSkyBridgeError",
+    "land:electron:skybridge:installed",
+    "MarkElectronSkyBridgeInstalled",
+    "land:mountain:phase:eventually",
+    "MarkMountainPhaseEventually",
+    "land:mountain:phase:invoke-unavailable",
+    "MarkMountainPhaseInvokeUnavailable",
+    "land:mountain:phase:restored",
+    "MarkMountainPhaseRestored",
+    "land:mountain:phase:script:start",
+    "MarkMountainPhaseScriptStart",
+    "land:mountain:preload",
+    "MarkMountainPreload",
+    "land:mountain:preload:done",
+    "MarkMountainPreloadDone",
+    "land:mountain:preload:error",
+    "MarkMountainPreloadError",
+    "land:mountain:preload:start",
+    "MarkMountainPreloadStart",
+    "land:mountain:workbench:error",
+    "MarkMountainWorkbenchError",
+    "land:mountain:workbench:loaded",
+    "MarkMountainWorkbenchLoaded",
+    "land:mountain:workbench:start",
+    "MarkMountainWorkbenchStart",
+    "land:preload",
+    "MarkPreload",
+    "land:preload:done",
+    "MarkPreloadDone",
+    "land:preload:error",
+    "MarkPreloadError",
+    "land:preload:start",
+    "MarkPreloadStart",
+    "land:workbench:error",
+    "MarkWorkbenchError",
+    "land:workbench:import",
+    "MarkWorkbenchImport",
+    "land:workbench:imported",
+    "MarkWorkbenchImported",
+    "land:workbench:start",
+    "MarkWorkbenchStart",
 ];
-
-const EVENT_ID:&[u16] = &[
-	0, 5, 9, 13, 16, 19, 23, 25, 28, 30, 32, 34, 36, 38, 40, 42,
-	45, 49, 51, 54, 56, 58, 60, 65, 68, 71, 74, 78, 82, 84, 86, 88,
-	91, 93, 95, 98, 101, 103, 105, 109, 113, 118, 122, 126, 128, 130, 132, 134,
-	136, 138, 140, 142, 144, 146, 148, 150, 153, 155, 157, 159, 161, 163, 165, 167,
-	169, 171, 173, 175, 177, 179, 181, 183, 185, 187, 189, 191, 193, 195, 197, 199,
-	201, 203, 205, 207, 209, 211, 213, 215, 217, 219, 221, 223, 225, 227, 229, 231,
-	233, 235, 237, 239, 241, 243, 245,
+const EVENT_ID: &[u16] = &[
+    0, 5, 9, 13, 16, 19, 23, 25, 28, 30, 32, 34, 36, 38, 40, 42, 45, 49, 51, 54, 56, 58,
+    60, 65, 68, 71, 74, 78, 82, 84, 86, 88, 91, 93, 95, 98, 101, 103, 105, 109, 113, 118,
+    122, 126, 128, 130, 132, 134, 136, 138, 140, 142, 144, 146, 148, 150, 153, 155, 157,
+    159, 161, 163, 165, 167, 169, 171, 173, 175, 177, 179, 181, 183, 185, 187, 189, 191,
+    193, 195, 197, 199, 201, 203, 205, 207, 209, 211, 213, 215, 217, 219, 221, 223, 225,
+    227, 229, 231, 233, 235, 237, 239, 241, 243, 245,
 ];
-
-const EVENT_STATIC:&[u16] = &[
-	32, 33, 34, 30, 31, 27, 28, 29, 43, 44, 45, 46, 47, 48, 49, 50,
-	51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66,
-	67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 3,
-	82, 83, 2, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96,
-	97, 98, 99, 100, 101, 102, 11, 12, 8, 9, 13, 14, 7, 5, 6, 10,
-	23, 26, 24, 22, 25, 38, 15, 40, 39, 41, 42, 35, 36, 37, 18, 19,
-	21, 20, 16, 17,
+const EVENT_STATIC: &[u16] = &[
+    32, 33, 34, 30, 31, 27, 28, 29, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55,
+    56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76,
+    77, 78, 79, 80, 81, 3, 82, 83, 2, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96,
+    97, 98, 99, 100, 101, 102, 11, 12, 8, 9, 13, 14, 7, 5, 6, 10, 23, 26, 24, 22, 25, 38,
+    15, 40, 39, 41, 42, 35, 36, 37, 18, 19, 21, 20, 16, 17,
 ];
-
-const EVENT_VARIANT:&[u16] = &[
-	1, 6, 10, 14, 17, 20, 24, 26, 29, 31, 33, 35, 37, 39, 41, 43,
-	46, 50, 52, 55, 57, 59, 61, 66, 69, 72, 75, 79, 83, 85, 87, 89,
-	92, 94, 96, 99, 102, 104, 106, 110, 114, 119, 123, 127, 129, 131, 133, 135,
-	137, 139, 141, 143, 145, 147, 149, 151, 154, 156, 158, 160, 162, 164, 166, 168,
-	170, 172, 174, 176, 178, 180, 182, 184, 186, 188, 190, 192, 194, 196, 198, 200,
-	202, 204, 206, 208, 210, 212, 214, 216, 218, 220, 222, 224, 226, 228, 230, 232,
-	234, 236, 238, 240, 242, 244, 246,
+const EVENT_VARIANT: &[u16] = &[
+    1, 6, 10, 14, 17, 20, 24, 26, 29, 31, 33, 35, 37, 39, 41, 43, 46, 50, 52, 55, 57, 59,
+    61, 66, 69, 72, 75, 79, 83, 85, 87, 89, 92, 94, 96, 99, 102, 104, 106, 110, 114, 119,
+    123, 127, 129, 131, 133, 135, 137, 139, 141, 143, 145, 147, 149, 151, 154, 156, 158,
+    160, 162, 164, 166, 168, 170, 172, 174, 176, 178, 180, 182, 184, 186, 188, 190, 192,
+    194, 196, 198, 200, 202, 204, 206, 208, 210, 212, 214, 216, 218, 220, 222, 224, 226,
+    228, 230, 232, 234, 236, 238, 240, 242, 244, 246,
 ];
-
-const EVENT_KIND:&[u16] = &[
-	0, 1, 1, 1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1,
-	0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0,
-	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 2, 2, 2, 2,
-	2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
-	2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
-	2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
-	2, 2, 2, 2, 2, 2, 2,
+const EVENT_KIND: &[u16] = &[
+    0, 1, 1, 1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
+    2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
+    2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
 ];
-
-const EVENT_SEVERITY:&[u16] = &[
-	1, 3, 1, 1, 1, 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-	1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-	1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-	1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-	1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-	1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-	1, 1, 1, 1, 1, 1, 1,
+const EVENT_SEVERITY: &[u16] = &[
+    1, 3, 1, 1, 1, 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+    1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+    1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+    1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
 ];
-
-const EVENT_PRIVACY:&[u16] = &[
-	1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-	1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-	1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0,
-	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-	0, 0, 0, 0, 0, 0, 0,
+const EVENT_PRIVACY: &[u16] = &[
+    1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+    1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 ];
-
-const EVENT_OTEL:&[u16] = &[
-	0, 5, 9, 13, 16, 19, 23, 25, 28, 30, 32, 34, 36, 38, 40, 42,
-	45, 49, 51, 54, 56, 58, 60, 65, 68, 71, 74, 78, 82, 84, 86, 88,
-	91, 93, 95, 98, 101, 103, 105, 109, 113, 118, 122, 126, 128, 130, 132, 134,
-	136, 138, 140, 142, 144, 146, 148, 150, 153, 155, 157, 159, 161, 163, 165, 167,
-	169, 171, 173, 175, 177, 179, 181, 183, 185, 187, 189, 191, 193, 195, 197, 199,
-	201, 203, 205, 207, 209, 211, 213, 215, 217, 219, 221, 223, 225, 227, 229, 231,
-	233, 235, 237, 239, 241, 243, 245,
+const EVENT_OTEL: &[u16] = &[
+    0, 5, 9, 13, 16, 19, 23, 25, 28, 30, 32, 34, 36, 38, 40, 42, 45, 49, 51, 54, 56, 58,
+    60, 65, 68, 71, 74, 78, 82, 84, 86, 88, 91, 93, 95, 98, 101, 103, 105, 109, 113, 118,
+    122, 126, 128, 130, 132, 134, 136, 138, 140, 142, 144, 146, 148, 150, 153, 155, 157,
+    159, 161, 163, 165, 167, 169, 171, 173, 175, 177, 179, 181, 183, 185, 187, 189, 191,
+    193, 195, 197, 199, 201, 203, 205, 207, 209, 211, 213, 215, 217, 219, 221, 223, 225,
+    227, 229, 231, 233, 235, 237, 239, 241, 243, 245,
 ];
-
-const EVENT_ONEDS:&[u16] = &[
-	0, 5, 9, 13, 16, 19, 23, 25, 28, 30, 32, 34, 36, 38, 40, 42,
-	45, 49, 51, 54, 56, 58, 60, 65, 68, 71, 74, 78, 82, 84, 86, 88,
-	91, 93, 95, 98, 101, 103, 105, 109, 113, 118, 122, 126, 128, 130, 132, 134,
-	136, 138, 140, 142, 144, 146, 148, 150, 153, 155, 157, 159, 161, 163, 165, 167,
-	169, 171, 173, 175, 177, 179, 181, 183, 185, 187, 189, 191, 193, 195, 197, 199,
-	201, 203, 205, 207, 209, 211, 213, 215, 217, 219, 221, 223, 225, 227, 229, 231,
-	233, 235, 237, 239, 241, 243, 245,
+const EVENT_ONEDS: &[u16] = &[
+    0, 5, 9, 13, 16, 19, 23, 25, 28, 30, 32, 34, 36, 38, 40, 42, 45, 49, 51, 54, 56, 58,
+    60, 65, 68, 71, 74, 78, 82, 84, 86, 88, 91, 93, 95, 98, 101, 103, 105, 109, 113, 118,
+    122, 126, 128, 130, 132, 134, 136, 138, 140, 142, 144, 146, 148, 150, 153, 155, 157,
+    159, 161, 163, 165, 167, 169, 171, 173, 175, 177, 179, 181, 183, 185, 187, 189, 191,
+    193, 195, 197, 199, 201, 203, 205, 207, 209, 211, 213, 215, 217, 219, 221, 223, 225,
+    227, 229, 231, 233, 235, 237, 239, 241, 243, 245,
 ];
-
-const EVENT_PROP_START:&[u16] = &[
-	0, 3, 5, 7, 8, 9, 11, 12, 14, 14, 14, 14, 14, 14, 14, 14,
-	16, 18, 20, 22, 24, 26, 28, 31, 33, 34, 35, 37, 40, 42, 45, 45,
-	46, 46, 46, 48, 49, 50, 51, 53, 55, 58, 60, 62, 62, 62, 62, 62,
-	62, 62, 62, 62, 62, 62, 62, 62, 63, 63, 63, 63, 63, 63, 63, 63,
-	63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63,
-	63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63,
-	63, 63, 63, 63, 63, 63, 63, 63,
+const EVENT_PROP_START: &[u16] = &[
+    0, 3, 5, 7, 8, 9, 11, 12, 14, 14, 14, 14, 14, 14, 14, 14, 16, 18, 20, 22, 24, 26, 28,
+    31, 33, 34, 35, 37, 40, 42, 45, 45, 46, 46, 46, 48, 49, 50, 51, 53, 55, 58, 60, 62,
+    62, 62, 62, 62, 62, 62, 62, 62, 62, 62, 62, 62, 63, 63, 63, 63, 63, 63, 63, 63, 63,
+    63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63,
+    63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63,
 ];
-
-const PROP_KEY:&[u16] = &[
-	2, 3, 4, 7, 8, 11, 12, 15, 18, 21, 22, 21, 21, 27, 21, 44,
-	47, 48, 47, 48, 53, 48, 47, 48, 47, 48, 47, 48, 62, 63, 64, 62,
-	67, 70, 73, 76, 77, 80, 81, 48, 80, 48, 80, 81, 48, 90, 90, 97,
-	100, 100, 100, 107, 108, 111, 112, 115, 116, 117, 120, 121, 124, 125, 152,
+const PROP_KEY: &[u16] = &[
+    2, 3, 4, 7, 8, 11, 12, 15, 18, 21, 22, 21, 21, 27, 21, 44, 47, 48, 47, 48, 53, 48,
+    47, 48, 47, 48, 47, 48, 62, 63, 64, 62, 67, 70, 73, 76, 77, 80, 81, 48, 80, 48, 80,
+    81, 48, 90, 90, 97, 100, 100, 100, 107, 108, 111, 112, 115, 116, 117, 120, 121, 124,
+    125, 152,
 ];
-
-const PROP_TYPE:&[u16] = &[
-	1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0,
-	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0,
-	1, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2,
+const PROP_TYPE: &[u16] = &[
+    1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 1, 1, 0, 1, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 2,
 ];
-
-const PROP_REQUIRED:&[u16] = &[
-	1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-	1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-	1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-	1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0,
+const PROP_REQUIRED: &[u16] = &[
+    1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+    1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+    1, 1, 1, 1, 1, 1, 0,
 ];
-
-const PROP_PRIVACY:&[u16] = &[
-	2, 1, 1, 1, 3, 2, 1, 1, 1, 1, 3, 1, 1, 1, 1, 1,
-	2, 1, 2, 1, 1, 1, 2, 1, 2, 1, 2, 1, 2, 1, 1, 2,
-	1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 1,
-	1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+const PROP_PRIVACY: &[u16] = &[
+    2, 1, 1, 1, 3, 2, 1, 1, 1, 1, 3, 1, 1, 1, 1, 1, 2, 1, 2, 1, 1, 1, 2, 1, 2, 1, 2, 1,
+    2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+    1, 1, 1, 1, 1, 1, 1,
 ];
-
-const PROP_OTEL:&[u16] = &[
-	2, 3, 4, 7, 8, 11, 12, 15, 18, 21, 22, 21, 21, 27, 21, 44,
-	47, 48, 47, 48, 53, 48, 47, 48, 47, 48, 47, 48, 62, 63, 64, 62,
-	67, 70, 73, 76, 77, 80, 81, 48, 80, 48, 80, 81, 48, 90, 90, 97,
-	100, 100, 100, 107, 108, 111, 112, 115, 116, 117, 120, 121, 124, 125, 152,
+const PROP_OTEL: &[u16] = &[
+    2, 3, 4, 7, 8, 11, 12, 15, 18, 21, 22, 21, 21, 27, 21, 44, 47, 48, 47, 48, 53, 48,
+    47, 48, 47, 48, 47, 48, 62, 63, 64, 62, 67, 70, 73, 76, 77, 80, 81, 48, 80, 48, 80,
+    81, 48, 90, 90, 97, 100, 100, 100, 107, 108, 111, 112, 115, 116, 117, 120, 121, 124,
+    125, 152,
 ];
-
-const PROP_ONEDS:&[u16] = &[
-	2, 3, 4, 7, 8, 11, 12, 15, 18, 21, 22, 21, 21, 27, 21, 44,
-	47, 48, 47, 48, 53, 48, 47, 48, 47, 48, 47, 48, 62, 63, 64, 62,
-	67, 70, 73, 76, 77, 80, 81, 48, 80, 48, 80, 81, 48, 90, 90, 97,
-	100, 100, 100, 107, 108, 111, 112, 115, 116, 117, 120, 121, 124, 125, 152,
+const PROP_ONEDS: &[u16] = &[
+    2, 3, 4, 7, 8, 11, 12, 15, 18, 21, 22, 21, 21, 27, 21, 44, 47, 48, 47, 48, 53, 48,
+    47, 48, 47, 48, 47, 48, 62, 63, 64, 62, 67, 70, 73, 76, 77, 80, 81, 48, 80, 48, 80,
+    81, 48, 90, 90, 97, 100, 100, 100, 107, 108, 111, 112, 115, 116, 117, 120, 121, 124,
+    125, 152,
 ];
-
-const fn Text(Pool:&[&'static str], Column:&[u16], Index:usize) -> &'static str {
-	Pool[Column[Index] as usize]
+const fn Text(Pool: &[&'static str], Column: &[u16], Index: usize) -> &'static str {
+    Pool[Column[Index] as usize]
 }
-
-const fn Kind_Of(Code:u16) -> crate::Telemetry::Schema::Vocabulary::EventKind::Enum {
-	match Code {
-		0 => crate::Telemetry::Schema::Vocabulary::EventKind::Enum::Span,
-		1 => crate::Telemetry::Schema::Vocabulary::EventKind::Enum::Event,
-		_ => crate::Telemetry::Schema::Vocabulary::EventKind::Enum::Mark,
-	}
+const fn Kind_Of(Code: u16) -> crate::Telemetry::Schema::Vocabulary::EventKind::Enum {
+    match Code {
+        0 => crate::Telemetry::Schema::Vocabulary::EventKind::Enum::Span,
+        1 => crate::Telemetry::Schema::Vocabulary::EventKind::Enum::Event,
+        _ => crate::Telemetry::Schema::Vocabulary::EventKind::Enum::Mark,
+    }
 }
-
-const fn Severity_Of(Code:u16) -> crate::Telemetry::Schema::Vocabulary::Severity::Enum {
-	match Code {
-		0 => crate::Telemetry::Schema::Vocabulary::Severity::Enum::Debug,
-		1 => crate::Telemetry::Schema::Vocabulary::Severity::Enum::Info,
-		2 => crate::Telemetry::Schema::Vocabulary::Severity::Enum::Warn,
-		_ => crate::Telemetry::Schema::Vocabulary::Severity::Enum::Error,
-	}
+const fn Severity_Of(Code: u16) -> crate::Telemetry::Schema::Vocabulary::Severity::Enum {
+    match Code {
+        0 => crate::Telemetry::Schema::Vocabulary::Severity::Enum::Debug,
+        1 => crate::Telemetry::Schema::Vocabulary::Severity::Enum::Info,
+        2 => crate::Telemetry::Schema::Vocabulary::Severity::Enum::Warn,
+        _ => crate::Telemetry::Schema::Vocabulary::Severity::Enum::Error,
+    }
 }
-
-const fn Privacy_Of(Code:u16) -> crate::Telemetry::Schema::Vocabulary::Privacy::Enum {
-	match Code {
-		0 => crate::Telemetry::Schema::Vocabulary::Privacy::Enum::Public,
-		1 => crate::Telemetry::Schema::Vocabulary::Privacy::Enum::Operational,
-		2 => crate::Telemetry::Schema::Vocabulary::Privacy::Enum::Identifier,
-		_ => crate::Telemetry::Schema::Vocabulary::Privacy::Enum::Sensitive,
-	}
+const fn Privacy_Of(Code: u16) -> crate::Telemetry::Schema::Vocabulary::Privacy::Enum {
+    match Code {
+        0 => crate::Telemetry::Schema::Vocabulary::Privacy::Enum::Public,
+        1 => crate::Telemetry::Schema::Vocabulary::Privacy::Enum::Operational,
+        2 => crate::Telemetry::Schema::Vocabulary::Privacy::Enum::Identifier,
+        _ => crate::Telemetry::Schema::Vocabulary::Privacy::Enum::Sensitive,
+    }
 }
-
-const fn Property_Type_Of(Code:u16) -> crate::Telemetry::Schema::Vocabulary::PropertyType::Enum {
-	match Code {
-		0 => crate::Telemetry::Schema::Vocabulary::PropertyType::Enum::String,
-		1 => crate::Telemetry::Schema::Vocabulary::PropertyType::Enum::Integer,
-		_ => crate::Telemetry::Schema::Vocabulary::PropertyType::Enum::Boolean,
-	}
+const fn Property_Type_Of(
+    Code: u16,
+) -> crate::Telemetry::Schema::Vocabulary::PropertyType::Enum {
+    match Code {
+        0 => crate::Telemetry::Schema::Vocabulary::PropertyType::Enum::String,
+        1 => crate::Telemetry::Schema::Vocabulary::PropertyType::Enum::Integer,
+        _ => crate::Telemetry::Schema::Vocabulary::PropertyType::Enum::Boolean,
+    }
 }
-
-const fn Build_Properties() -> [crate::Telemetry::Schema::Row::Property::Struct; 63] {
-	let mut Rows:[crate::Telemetry::Schema::Row::Property::Struct; 63] = [crate::Telemetry::Schema::Row::Property::Struct {
-		Key:"",
-		Type:crate::Telemetry::Schema::Vocabulary::PropertyType::Enum::String,
-		Required:false,
-		Privacy:crate::Telemetry::Schema::Vocabulary::Privacy::Enum::Public,
-		OTelAttribute:"",
-		OneDSKey:"",
-	}; 63];
-
-	let mut Index = 0usize;
-
-	while Index < 63 {
-		Rows[Index] = crate::Telemetry::Schema::Row::Property::Struct {
-			Key:Text(STRINGS, PROP_KEY, Index),
-			Type:Property_Type_Of(PROP_TYPE[Index]),
-			Required:PROP_REQUIRED[Index] != 0,
-			Privacy:Privacy_Of(PROP_PRIVACY[Index]),
-			OTelAttribute:Text(STRINGS, PROP_OTEL, Index),
-			OneDSKey:Text(STRINGS, PROP_ONEDS, Index),
-		};
-
-		Index += 1;
-	}
-
-	Rows
+const fn Build_Properties() -> [crate::Telemetry::Schema::Row::Property::Struct; 63usize] {
+    let mut Rows: [crate::Telemetry::Schema::Row::Property::Struct; 63usize] = [crate::Telemetry::Schema::Row::Property::Struct {
+        Key: "",
+        Type: crate::Telemetry::Schema::Vocabulary::PropertyType::Enum::String,
+        Required: false,
+        Privacy: crate::Telemetry::Schema::Vocabulary::Privacy::Enum::Public,
+        OTelAttribute: "",
+        OneDSKey: "",
+    }; 63usize];
+    let mut Index = 0usize;
+    while Index < 63usize {
+        Rows[Index] = crate::Telemetry::Schema::Row::Property::Struct {
+            Key: Text(STRINGS, PROP_KEY, Index),
+            Type: Property_Type_Of(PROP_TYPE[Index]),
+            Required: PROP_REQUIRED[Index] != 0,
+            Privacy: Privacy_Of(PROP_PRIVACY[Index]),
+            OTelAttribute: Text(STRINGS, PROP_OTEL, Index),
+            OneDSKey: Text(STRINGS, PROP_ONEDS, Index),
+        };
+        Index += 1;
+    }
+    Rows
 }
-
-const PROPERTIES:&[crate::Telemetry::Schema::Row::Property::Struct] = &Build_Properties();
-
+const PROPERTIES: &[crate::Telemetry::Schema::Row::Property::Struct] = &Build_Properties();
 /// Generated property-key constants; pass these instead of hand strings.
 pub mod Keys {
-	pub const Address:&str = "address";
-	pub const Arch:&str = "arch";
-	pub const Available:&str = "available";
-	pub const DiagnosticsChangedURIs:&str = "diagnostics.changed_uris";
-	pub const DiagnosticsClearedURIs:&str = "diagnostics.cleared_uris";
-	pub const DiagnosticsEntries:&str = "diagnostics.entries";
-	pub const DiagnosticsExportFormat:&str = "diagnostics.export_format";
-	pub const DiagnosticsExportResources:&str = "diagnostics.export_resources";
-	pub const DiagnosticsHistoryEntries:&str = "diagnostics.history_entries";
-	pub const DiagnosticsOwner:&str = "diagnostics.owner";
-	pub const DiagnosticsSuppressedMarkers:&str = "diagnostics.suppressed_markers";
-	pub const Error:&str = "error";
-	pub const ErrorMessage:&str = "error_message";
-	pub const ErrorTag:&str = "error_tag";
-	pub const EventName:&str = "event.name";
-	pub const ExtHostMethod:&str = "exthost.method";
-	pub const ExtHostOutcome:&str = "exthost.outcome";
-	pub const ExtensionIdentifier:&str = "extension.identifier";
-	pub const ExtensionVersion:&str = "extension.version";
-	pub const Handle:&str = "handle";
-	pub const IPCCommand:&str = "ipc.command";
-	pub const LifecyclePhase:&str = "lifecycle.phase";
-	pub const LifecycleTransition:&str = "lifecycle.transition";
-	pub const Method:&str = "method";
-	pub const OS:&str = "os";
-	pub const Outcome:&str = "outcome";
-	pub const PID:&str = "pid";
-	pub const Port:&str = "port";
-	pub const RPCMethod:&str = "rpc.method";
-	pub const RPCOutcome:&str = "rpc.outcome";
-	pub const RPCSideCar:&str = "rpc.sidecar";
-	pub const SideCar:&str = "sidecar";
-	pub const TelemetrySource:&str = "telemetry.source";
-	pub const TileOutcome:&str = "tile.outcome";
-	pub const TileSurface:&str = "tile.surface";
-	pub const TrackMethod:&str = "track.method";
-	pub const TrackOutcome:&str = "track.outcome";
-	pub const UpdateStage:&str = "update.stage";
-	pub const Validation:&str = "validation";
-	pub const Viewtype:&str = "viewType";
-	pub const WorkerCount:&str = "worker_count";
+    pub const Address: &str = "address";
+    pub const Arch: &str = "arch";
+    pub const Available: &str = "available";
+    pub const DiagnosticsChangedURIs: &str = "diagnostics.changed_uris";
+    pub const DiagnosticsClearedURIs: &str = "diagnostics.cleared_uris";
+    pub const DiagnosticsEntries: &str = "diagnostics.entries";
+    pub const DiagnosticsExportFormat: &str = "diagnostics.export_format";
+    pub const DiagnosticsExportResources: &str = "diagnostics.export_resources";
+    pub const DiagnosticsHistoryEntries: &str = "diagnostics.history_entries";
+    pub const DiagnosticsOwner: &str = "diagnostics.owner";
+    pub const DiagnosticsSuppressedMarkers: &str = "diagnostics.suppressed_markers";
+    pub const Error: &str = "error";
+    pub const ErrorMessage: &str = "error_message";
+    pub const ErrorTag: &str = "error_tag";
+    pub const EventName: &str = "event.name";
+    pub const ExtHostMethod: &str = "exthost.method";
+    pub const ExtHostOutcome: &str = "exthost.outcome";
+    pub const ExtensionIdentifier: &str = "extension.identifier";
+    pub const ExtensionVersion: &str = "extension.version";
+    pub const Handle: &str = "handle";
+    pub const IPCCommand: &str = "ipc.command";
+    pub const LifecyclePhase: &str = "lifecycle.phase";
+    pub const LifecycleTransition: &str = "lifecycle.transition";
+    pub const Method: &str = "method";
+    pub const OS: &str = "os";
+    pub const Outcome: &str = "outcome";
+    pub const PID: &str = "pid";
+    pub const Port: &str = "port";
+    pub const RPCMethod: &str = "rpc.method";
+    pub const RPCOutcome: &str = "rpc.outcome";
+    pub const RPCSideCar: &str = "rpc.sidecar";
+    pub const SideCar: &str = "sidecar";
+    pub const TelemetrySource: &str = "telemetry.source";
+    pub const TileOutcome: &str = "tile.outcome";
+    pub const TileSurface: &str = "tile.surface";
+    pub const TrackMethod: &str = "track.method";
+    pub const TrackOutcome: &str = "track.outcome";
+    pub const UpdateStage: &str = "update.stage";
+    pub const Validation: &str = "validation";
+    pub const Viewtype: &str = "viewType";
+    pub const WorkerCount: &str = "worker_count";
 }
-
 /// Generated OTel attribute-name constants; pass these instead of hand strings.
 pub mod OTelAttributes {
-	pub const Address:&str = "address";
-	pub const Arch:&str = "arch";
-	pub const Available:&str = "available";
-	pub const DiagnosticsChangedURIs:&str = "diagnostics.changed_uris";
-	pub const DiagnosticsClearedURIs:&str = "diagnostics.cleared_uris";
-	pub const DiagnosticsEntries:&str = "diagnostics.entries";
-	pub const DiagnosticsExportFormat:&str = "diagnostics.export_format";
-	pub const DiagnosticsExportResources:&str = "diagnostics.export_resources";
-	pub const DiagnosticsHistoryEntries:&str = "diagnostics.history_entries";
-	pub const DiagnosticsOwner:&str = "diagnostics.owner";
-	pub const DiagnosticsSuppressedMarkers:&str = "diagnostics.suppressed_markers";
-	pub const Error:&str = "error";
-	pub const ErrorMessage:&str = "error_message";
-	pub const ErrorTag:&str = "error_tag";
-	pub const EventName:&str = "event.name";
-	pub const ExtHostMethod:&str = "exthost.method";
-	pub const ExtHostOutcome:&str = "exthost.outcome";
-	pub const ExtensionIdentifier:&str = "extension.identifier";
-	pub const ExtensionVersion:&str = "extension.version";
-	pub const Handle:&str = "handle";
-	pub const IPCCommand:&str = "ipc.command";
-	pub const LifecyclePhase:&str = "lifecycle.phase";
-	pub const LifecycleTransition:&str = "lifecycle.transition";
-	pub const Method:&str = "method";
-	pub const OS:&str = "os";
-	pub const Outcome:&str = "outcome";
-	pub const PID:&str = "pid";
-	pub const Port:&str = "port";
-	pub const RPCMethod:&str = "rpc.method";
-	pub const RPCOutcome:&str = "rpc.outcome";
-	pub const RPCSideCar:&str = "rpc.sidecar";
-	pub const SideCar:&str = "sidecar";
-	pub const TelemetrySource:&str = "telemetry.source";
-	pub const TileOutcome:&str = "tile.outcome";
-	pub const TileSurface:&str = "tile.surface";
-	pub const TrackMethod:&str = "track.method";
-	pub const TrackOutcome:&str = "track.outcome";
-	pub const UpdateStage:&str = "update.stage";
-	pub const Validation:&str = "validation";
-	pub const Viewtype:&str = "viewType";
-	pub const WorkerCount:&str = "worker_count";
+    pub const Address: &str = "address";
+    pub const Arch: &str = "arch";
+    pub const Available: &str = "available";
+    pub const DiagnosticsChangedURIs: &str = "diagnostics.changed_uris";
+    pub const DiagnosticsClearedURIs: &str = "diagnostics.cleared_uris";
+    pub const DiagnosticsEntries: &str = "diagnostics.entries";
+    pub const DiagnosticsExportFormat: &str = "diagnostics.export_format";
+    pub const DiagnosticsExportResources: &str = "diagnostics.export_resources";
+    pub const DiagnosticsHistoryEntries: &str = "diagnostics.history_entries";
+    pub const DiagnosticsOwner: &str = "diagnostics.owner";
+    pub const DiagnosticsSuppressedMarkers: &str = "diagnostics.suppressed_markers";
+    pub const Error: &str = "error";
+    pub const ErrorMessage: &str = "error_message";
+    pub const ErrorTag: &str = "error_tag";
+    pub const EventName: &str = "event.name";
+    pub const ExtHostMethod: &str = "exthost.method";
+    pub const ExtHostOutcome: &str = "exthost.outcome";
+    pub const ExtensionIdentifier: &str = "extension.identifier";
+    pub const ExtensionVersion: &str = "extension.version";
+    pub const Handle: &str = "handle";
+    pub const IPCCommand: &str = "ipc.command";
+    pub const LifecyclePhase: &str = "lifecycle.phase";
+    pub const LifecycleTransition: &str = "lifecycle.transition";
+    pub const Method: &str = "method";
+    pub const OS: &str = "os";
+    pub const Outcome: &str = "outcome";
+    pub const PID: &str = "pid";
+    pub const Port: &str = "port";
+    pub const RPCMethod: &str = "rpc.method";
+    pub const RPCOutcome: &str = "rpc.outcome";
+    pub const RPCSideCar: &str = "rpc.sidecar";
+    pub const SideCar: &str = "sidecar";
+    pub const TelemetrySource: &str = "telemetry.source";
+    pub const TileOutcome: &str = "tile.outcome";
+    pub const TileSurface: &str = "tile.surface";
+    pub const TrackMethod: &str = "track.method";
+    pub const TrackOutcome: &str = "track.outcome";
+    pub const UpdateStage: &str = "update.stage";
+    pub const Validation: &str = "validation";
+    pub const Viewtype: &str = "viewType";
+    pub const WorkerCount: &str = "worker_count";
 }
-
 /// Generated 1DS property-key constants; pass these instead of hand strings.
 pub mod OneDSKeys {
-	pub const Address:&str = "address";
-	pub const Arch:&str = "arch";
-	pub const Available:&str = "available";
-	pub const DiagnosticsChangedURIs:&str = "diagnostics.changed_uris";
-	pub const DiagnosticsClearedURIs:&str = "diagnostics.cleared_uris";
-	pub const DiagnosticsEntries:&str = "diagnostics.entries";
-	pub const DiagnosticsExportFormat:&str = "diagnostics.export_format";
-	pub const DiagnosticsExportResources:&str = "diagnostics.export_resources";
-	pub const DiagnosticsHistoryEntries:&str = "diagnostics.history_entries";
-	pub const DiagnosticsOwner:&str = "diagnostics.owner";
-	pub const DiagnosticsSuppressedMarkers:&str = "diagnostics.suppressed_markers";
-	pub const Error:&str = "error";
-	pub const ErrorMessage:&str = "error_message";
-	pub const ErrorTag:&str = "error_tag";
-	pub const EventName:&str = "event.name";
-	pub const ExtHostMethod:&str = "exthost.method";
-	pub const ExtHostOutcome:&str = "exthost.outcome";
-	pub const ExtensionIdentifier:&str = "extension.identifier";
-	pub const ExtensionVersion:&str = "extension.version";
-	pub const Handle:&str = "handle";
-	pub const IPCCommand:&str = "ipc.command";
-	pub const LifecyclePhase:&str = "lifecycle.phase";
-	pub const LifecycleTransition:&str = "lifecycle.transition";
-	pub const Method:&str = "method";
-	pub const OS:&str = "os";
-	pub const Outcome:&str = "outcome";
-	pub const PID:&str = "pid";
-	pub const Port:&str = "port";
-	pub const RPCMethod:&str = "rpc.method";
-	pub const RPCOutcome:&str = "rpc.outcome";
-	pub const RPCSideCar:&str = "rpc.sidecar";
-	pub const SideCar:&str = "sidecar";
-	pub const TelemetrySource:&str = "telemetry.source";
-	pub const TileOutcome:&str = "tile.outcome";
-	pub const TileSurface:&str = "tile.surface";
-	pub const TrackMethod:&str = "track.method";
-	pub const TrackOutcome:&str = "track.outcome";
-	pub const UpdateStage:&str = "update.stage";
-	pub const Validation:&str = "validation";
-	pub const Viewtype:&str = "viewType";
-	pub const WorkerCount:&str = "worker_count";
+    pub const Address: &str = "address";
+    pub const Arch: &str = "arch";
+    pub const Available: &str = "available";
+    pub const DiagnosticsChangedURIs: &str = "diagnostics.changed_uris";
+    pub const DiagnosticsClearedURIs: &str = "diagnostics.cleared_uris";
+    pub const DiagnosticsEntries: &str = "diagnostics.entries";
+    pub const DiagnosticsExportFormat: &str = "diagnostics.export_format";
+    pub const DiagnosticsExportResources: &str = "diagnostics.export_resources";
+    pub const DiagnosticsHistoryEntries: &str = "diagnostics.history_entries";
+    pub const DiagnosticsOwner: &str = "diagnostics.owner";
+    pub const DiagnosticsSuppressedMarkers: &str = "diagnostics.suppressed_markers";
+    pub const Error: &str = "error";
+    pub const ErrorMessage: &str = "error_message";
+    pub const ErrorTag: &str = "error_tag";
+    pub const EventName: &str = "event.name";
+    pub const ExtHostMethod: &str = "exthost.method";
+    pub const ExtHostOutcome: &str = "exthost.outcome";
+    pub const ExtensionIdentifier: &str = "extension.identifier";
+    pub const ExtensionVersion: &str = "extension.version";
+    pub const Handle: &str = "handle";
+    pub const IPCCommand: &str = "ipc.command";
+    pub const LifecyclePhase: &str = "lifecycle.phase";
+    pub const LifecycleTransition: &str = "lifecycle.transition";
+    pub const Method: &str = "method";
+    pub const OS: &str = "os";
+    pub const Outcome: &str = "outcome";
+    pub const PID: &str = "pid";
+    pub const Port: &str = "port";
+    pub const RPCMethod: &str = "rpc.method";
+    pub const RPCOutcome: &str = "rpc.outcome";
+    pub const RPCSideCar: &str = "rpc.sidecar";
+    pub const SideCar: &str = "sidecar";
+    pub const TelemetrySource: &str = "telemetry.source";
+    pub const TileOutcome: &str = "tile.outcome";
+    pub const TileSurface: &str = "tile.surface";
+    pub const TrackMethod: &str = "track.method";
+    pub const TrackOutcome: &str = "track.outcome";
+    pub const UpdateStage: &str = "update.stage";
+    pub const Validation: &str = "validation";
+    pub const Viewtype: &str = "viewType";
+    pub const WorkerCount: &str = "worker_count";
 }
-
 /// One row of the generated OTel / 1DS mapping table.
 #[derive(Clone, Copy, Debug)]
 pub struct Mapping {
-	pub Event:Event,
-	pub Kind:&'static str,
-	pub Severity:&'static str,
-	pub Privacy:&'static str,
-	pub OTelName:&'static str,
-	pub OneDSName:&'static str,
-	pub OTelAttributes:&'static [(&'static str, &'static str)],
-	pub OneDSKeys:&'static [(&'static str, &'static str)],
+    pub Event: Event,
+    pub Kind: &'static str,
+    pub Severity: &'static str,
+    pub Privacy: &'static str,
+    pub OTelName: &'static str,
+    pub OneDSName: &'static str,
+    pub OTelAttributes: &'static [(&'static str, &'static str)],
+    pub OneDSKeys: &'static [(&'static str, &'static str)],
 }
-
-const fn Build_Pairs(Left:&[u16], Right:&[u16]) -> [(&'static str, &'static str); 63] {
-	let mut Out:[(&'static str, &'static str); 63] = [("", ""); 63];
-
-	let mut Index = 0usize;
-
-	while Index < 63 {
-		Out[Index] = (Text(STRINGS, Left, Index), Text(STRINGS, Right, Index));
-
-		Index += 1;
-	}
-
-	Out
+const fn Build_Pairs(
+    Left: &[u16],
+    Right: &[u16],
+) -> [(&'static str, &'static str); 63usize] {
+    let mut Out: [(&'static str, &'static str); 63usize] = [("", ""); 63usize];
+    let mut Index = 0usize;
+    while Index < 63usize {
+        Out[Index] = (Text(STRINGS, Left, Index), Text(STRINGS, Right, Index));
+        Index += 1;
+    }
+    Out
 }
-
-const OTEL_PAIRS:&[(&'static str, &'static str)] = &Build_Pairs(PROP_KEY, PROP_OTEL);
-
-const ONEDS_PAIRS:&[(&'static str, &'static str)] = &Build_Pairs(PROP_KEY, PROP_ONEDS);
-
-const fn Kind_Word(Code:u16) -> &'static str {
-	match Code {
-		0 => "span",
-		1 => "event",
-		_ => "mark",
-	}
+const OTEL_PAIRS: &[(&'static str, &'static str)] = &Build_Pairs(PROP_KEY, PROP_OTEL);
+const ONEDS_PAIRS: &[(&'static str, &'static str)] = &Build_Pairs(PROP_KEY, PROP_ONEDS);
+const fn Kind_Word(Code: u16) -> &'static str {
+    match Code {
+        0 => "span",
+        1 => "event",
+        _ => "mark",
+    }
 }
-
-const fn Severity_Word(Code:u16) -> &'static str {
-	match Code {
-		0 => "debug",
-		1 => "info",
-		2 => "warn",
-		_ => "error",
-	}
+const fn Severity_Word(Code: u16) -> &'static str {
+    match Code {
+        0 => "debug",
+        1 => "info",
+        2 => "warn",
+        _ => "error",
+    }
 }
-
-const fn Privacy_Word(Code:u16) -> &'static str {
-	match Code {
-		0 => "public",
-		1 => "operational",
-		2 => "identifier",
-		_ => "sensitive",
-	}
+const fn Privacy_Word(Code: u16) -> &'static str {
+    match Code {
+        0 => "public",
+        1 => "operational",
+        2 => "identifier",
+        _ => "sensitive",
+    }
 }
-
-const fn Build_Mappings() -> [Mapping; 103] {
-	let mut Rows:[Mapping; 103] = [Mapping { Event:Event::SessionStart, Kind:"", Severity:"", Privacy:"", OTelName:"", OneDSName:"", OTelAttributes:&[], OneDSKeys:&[] }; 103];
-
-	let mut Index = 0usize;
-
-	while Index < 103 {
-		let Start = EVENT_PROP_START[Index] as usize;
-
-		let End = EVENT_PROP_START[Index + 1] as usize;
-
-		Rows[Index] = Mapping {
-			Event:Event::ALL[Index],
-			Kind:Kind_Word(EVENT_KIND[Index]),
-			Severity:Severity_Word(EVENT_SEVERITY[Index]),
-			Privacy:Privacy_Word(EVENT_PRIVACY[Index]),
-			OTelName:Text(STRINGS, EVENT_OTEL, Index),
-			OneDSName:Text(STRINGS, EVENT_ONEDS, Index),
-			OTelAttributes:OTEL_PAIRS.split_at(Start).1.split_at(End - Start).0,
-			OneDSKeys:ONEDS_PAIRS.split_at(Start).1.split_at(End - Start).0,
-		};
-
-		Index += 1;
-	}
-
-	Rows
+const fn Build_Mappings() -> [Mapping; 103usize] {
+    let mut Rows: [Mapping; 103usize] = [Mapping {
+        Event: Event::SessionStart,
+        Kind: "",
+        Severity: "",
+        Privacy: "",
+        OTelName: "",
+        OneDSName: "",
+        OTelAttributes: &[],
+        OneDSKeys: &[],
+    }; 103usize];
+    let mut Index = 0usize;
+    while Index < 103usize {
+        let Start = EVENT_PROP_START[Index] as usize;
+        let End = EVENT_PROP_START[Index + 1] as usize;
+        Rows[Index] = Mapping {
+            Event: Event::ALL[Index],
+            Kind: Kind_Word(EVENT_KIND[Index]),
+            Severity: Severity_Word(EVENT_SEVERITY[Index]),
+            Privacy: Privacy_Word(EVENT_PRIVACY[Index]),
+            OTelName: Text(STRINGS, EVENT_OTEL, Index),
+            OneDSName: Text(STRINGS, EVENT_ONEDS, Index),
+            OTelAttributes: OTEL_PAIRS.split_at(Start).1.split_at(End - Start).0,
+            OneDSKeys: ONEDS_PAIRS.split_at(Start).1.split_at(End - Start).0,
+        };
+        Index += 1;
+    }
+    Rows
 }
-
 /// Closed OTel and 1DS mapping table for every generated event.
-pub const MAPPINGS:&[Mapping] = &Build_Mappings();
-
+pub const MAPPINGS: &[Mapping] = &Build_Mappings();
 /// OTel span name for a session-start event of one tier.
-pub fn SessionStartName(Tier:&str) -> String {
-	crate::Telemetry::Schema::Name::SessionStart::Fn(Tier)
+pub fn SessionStartName(Tier: &str) -> String {
+    crate::Telemetry::Schema::Name::SessionStart::Fn(Tier)
 }
-
 /// OTel span name for an error event of one tier.
-pub fn ErrorName(Tier:&str) -> String {
-	crate::Telemetry::Schema::Name::Error::Fn(Tier)
+pub fn ErrorName(Tier: &str) -> String {
+    crate::Telemetry::Schema::Name::Error::Fn(Tier)
 }
-
 /// OTel span name for one Mountain IPC invocation outcome.
-pub fn IPCSpanName(Command:&str, Error:bool) -> String {
-	crate::Telemetry::Schema::Name::IPCSpan::Fn(Command, Error)
+pub fn IPCSpanName(Command: &str, Error: bool) -> String {
+    crate::Telemetry::Schema::Name::IPCSpan::Fn(Command, Error)
 }
-
 /// Validate one wire event id and its properties against the schema.
-pub fn Validate_Event(ID:&str, Properties:&[(&str, &str)]) -> Result<(), crate::Telemetry::Schema::Vocabulary::Refusal::Enum> {
-	crate::Telemetry::Schema::Validate::Event::Fn(ID, Properties)
+pub fn Validate_Event(
+    ID: &str,
+    Properties: &[(&str, &str)],
+) -> Result<(), crate::Telemetry::Schema::Vocabulary::Refusal::Enum> {
+    crate::Telemetry::Schema::Validate::Event::Fn(ID, Properties)
 }
-
