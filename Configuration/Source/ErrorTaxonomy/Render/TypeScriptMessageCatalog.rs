@@ -2,7 +2,7 @@
 
 /// Generated TypeScript message-catalog helpers appended to the checked-in
 /// `ErrorTaxonomy.ts` projection.
-pub(super) const Const: &str = r#"
+pub(crate) const Const: &str = r#"
 /** Closed field-value kind of one message template placeholder. */
 export type MessageFieldKind = "string" | "integer" | "boolean";
 

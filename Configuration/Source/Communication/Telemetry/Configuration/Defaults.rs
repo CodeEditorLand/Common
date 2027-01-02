@@ -18,7 +18,9 @@
 //!   parsing and re-exports these generated constants.
 
 /// The local OTLP/HTTP collector endpoint used when `Pipe` is unset or empty.
+#[path = "Defaults/Default_Pipe.rs"]
 pub mod Default_Pipe;
 
 /// Render the generated Common TypeScript telemetry vocabulary/default helper.
+#[path = "Defaults/Render_TypeScript.rs"]
 pub mod Render_TypeScript;

@@ -52,7 +52,7 @@ fn Annotation() -> Type {
 				Optional: false,
 			},
 			Type_Property {
-				Name: String::from("Value"),
+				Name: "Value".to_string(),
 				Type: Type::Named("unknown".to_string()),
 				Readonly: true,
 				Optional: false,
@@ -74,7 +74,7 @@ fn Row(Default: &super::Defaults::Row) -> Value {
 
 		("Reason".to_string(), Value::String(Default.Reason.to_string())),
 
-		(String::from("Value"), Literal(Default.Value)),
+		("Value".to_string(), Literal(Default.Value)),
 	])
 }
 

@@ -447,5 +447,5 @@ use Syntactic::TypeScript::{
 		Syntax::operator::BinaryOperator,
 		Vec as OxcVec,
 	},
-	Parse::{Expression as Parse_Expression, Type as Parse_Type},
+	Parse::{Expression::Fn as Parse_Expression, Type::Fn as Parse_Type},
 };
