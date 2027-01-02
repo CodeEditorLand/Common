@@ -7,31 +7,31 @@ impl super::VocabularyPlane {
 		use Store::Foundation::Vocabulary::Plane as Vocabulary;
 
 		match self {
-			Self::RendererMain => Vocabulary::Plane::Renderer_Main::Const,
+			Self::RendererMain => Vocabulary::Renderer_Main::Const,
 
-			Self::RendererExtHost => Vocabulary::Plane::Renderer_Ext_Host::Const,
+			Self::RendererExtHost => Vocabulary::Renderer_Ext_Host::Const,
 
-			Self::ExtHostMain => Vocabulary::Plane::Ext_Host_Main::Const,
+			Self::ExtHostMain => Vocabulary::Ext_Host_Main::Const,
 
-			Self::SharedProcess => Vocabulary::Plane::Shared_Process::Const,
+			Self::SharedProcess => Vocabulary::Shared_Process::Const,
 
-			Self::SkyBridge => Vocabulary::Plane::Sky_Bridge::Const,
+			Self::SkyBridge => Vocabulary::Sky_Bridge::Const,
 
-			Self::Tauri => Vocabulary::Plane::Tauri::Const,
+			Self::Tauri => Vocabulary::Tauri::Const,
 
-			Self::Contribution => Vocabulary::Plane::Contribution::Const,
+			Self::Contribution => Vocabulary::Contribution::Const,
 
-			Self::Service => Vocabulary::Plane::Service::Const,
+			Self::Service => Vocabulary::Service::Const,
 
-			Self::Host => Vocabulary::Plane::Host::Const,
+			Self::Host => Vocabulary::Host::Const,
 
-			Self::Artifact => Vocabulary::Plane::Artifact::Const,
+			Self::Artifact => Vocabulary::Artifact::Const,
 
-			Self::Proxy => Vocabulary::Plane::Proxy::Const,
+			Self::Proxy => Vocabulary::Proxy::Const,
 
-			Self::Route => Vocabulary::Plane::Route::Const,
+			Self::Route => Vocabulary::Route::Const,
 
-			Self::Boundary => Vocabulary::Plane::Boundary::Const,
+			Self::Boundary => Vocabulary::Boundary::Const,
 		}
 	}
 }

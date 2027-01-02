@@ -7,31 +7,31 @@ impl FromStr for super::VocabularyPlane {
 		use Store::Foundation::Vocabulary::Plane as Vocabulary;
 
 		match Input {
-			Vocabulary::Plane::Renderer_Main::Const => Ok(Self::RendererMain),
+			Vocabulary::Renderer_Main::Const => Ok(Self::RendererMain),
 
-			Vocabulary::Plane::Renderer_Ext_Host::Const => Ok(Self::RendererExtHost),
+			Vocabulary::Renderer_Ext_Host::Const => Ok(Self::RendererExtHost),
 
-			Vocabulary::Plane::Ext_Host_Main::Const => Ok(Self::ExtHostMain),
+			Vocabulary::Ext_Host_Main::Const => Ok(Self::ExtHostMain),
 
-			Vocabulary::Plane::Shared_Process::Const => Ok(Self::SharedProcess),
+			Vocabulary::Shared_Process::Const => Ok(Self::SharedProcess),
 
-			Vocabulary::Plane::Sky_Bridge::Const => Ok(Self::SkyBridge),
+			Vocabulary::Sky_Bridge::Const => Ok(Self::SkyBridge),
 
-			Vocabulary::Plane::Tauri::Const => Ok(Self::Tauri),
+			Vocabulary::Tauri::Const => Ok(Self::Tauri),
 
-			Vocabulary::Plane::Contribution::Const => Ok(Self::Contribution),
+			Vocabulary::Contribution::Const => Ok(Self::Contribution),
 
-			Vocabulary::Plane::Service::Const => Ok(Self::Service),
+			Vocabulary::Service::Const => Ok(Self::Service),
 
-			Vocabulary::Plane::Host::Const => Ok(Self::Host),
+			Vocabulary::Host::Const => Ok(Self::Host),
 
-			Vocabulary::Plane::Artifact::Const => Ok(Self::Artifact),
+			Vocabulary::Artifact::Const => Ok(Self::Artifact),
 
-			Vocabulary::Plane::Proxy::Const => Ok(Self::Proxy),
+			Vocabulary::Proxy::Const => Ok(Self::Proxy),
 
-			Vocabulary::Plane::Route::Const => Ok(Self::Route),
+			Vocabulary::Route::Const => Ok(Self::Route),
 
-			Vocabulary::Plane::Boundary::Const => Ok(Self::Boundary),
+			Vocabulary::Boundary::Const => Ok(Self::Boundary),
 
 			_ => Err(anyhow!("Unknown transport manifest plane: {}", Input)),
 		}
