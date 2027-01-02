@@ -1,11 +1,11 @@
 //! # Transport::Manifest::Entry::Vocabulary::Plane: the product plane that owns a manifest row
 
 /// The product plane that owns a manifest row: a typed view of
-/// `Store::Foundation::Vocabulary::Plane`.
+/// `Store::Foundation::Contracts::Vocabulary::Plane`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub enum VocabularyPlane {
 	/// The renderer main process
-	/// (`Store::Foundation::Vocabulary::Plane::Renderer_Main::Const`).
+	/// (`Store::Foundation::Contracts::Vocabulary::Plane::Renderer_Main::Const`).
 	RendererMain,
 
 	/// The renderer extension host (`Renderer_Ext_Host`).
@@ -46,7 +46,7 @@ pub enum VocabularyPlane {
 }
 
 /// The plane's declared spelling, read from
-/// `Store::Foundation::Vocabulary::Plane`.
+/// `Store::Foundation::Contracts::Vocabulary::Plane`.
 mod AsStr;
 
 /// `Display` uses the plane's declared spelling.
