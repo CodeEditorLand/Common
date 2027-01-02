@@ -36,6 +36,15 @@ pub enum ObjectOwnershipOwnerRoleEnum {
 }
 
 impl ObjectOwnershipOwnerRoleEnum {
+	/// Every owner class in declaration order.
+	pub const ALL: [Self; 5] = [
+		Self::Extension,
+		Self::StockRenderer,
+		Self::Mountain,
+		Self::Core,
+		Self::Test,
+	];
+
 	/// Stable name used by generated projections and diagnostics.
 	pub const fn As_Str(self) -> &'static str {
 		match self {

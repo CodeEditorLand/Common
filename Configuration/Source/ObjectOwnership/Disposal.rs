@@ -31,6 +31,10 @@ pub enum ObjectOwnershipDisposalEnum {
 }
 
 impl ObjectOwnershipDisposalEnum {
+	/// Every disposal policy in declaration order.
+	pub const ALL: [Self; 3] =
+		[Self::Explicit, Self::OwnerScope, Self::SessionScope];
+
 	/// Stable name used by generated projections and diagnostics.
 	pub const fn As_Str(self) -> &'static str {
 		match self {

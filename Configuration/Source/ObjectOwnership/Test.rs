@@ -98,4 +98,67 @@ fn Duplicate_Prefix_And_Missing_Family_Are_Refused() {
 	);
 }
 
-use super::{Dom, Family, Find, IDShape, Table, Validate};
+#[test]
+fn Rendered_Projections_Derive_From_The_Table_And_Vocabularies() {
+	let TypeScript = Render::TypeScript();
+
+	for Family_Value in Family::ObjectOwnershipFamilyEnumType::ALL {
+		assert!(
+			TypeScript.contains(&format!("\t| \"{}\"", Family_Value.As_Str())),
+			"family union lists {}",
+			Family_Value.As_Str()
+		);
+	}
+
+	for Shape in IDShape::ObjectOwnershipIDShapeEnum::ALL {
+		assert!(
+			TypeScript.contains(&format!("\t| \"{}\"", Shape.As_Str())),
+			"id-shape union lists {}",
+			Shape.As_Str()
+		);
+	}
+
+	for Registration_Value in
+		Registration::ObjectOwnershipRegistrationEnum::ALL
+	{
+		assert!(
+			TypeScript.contains(&format!("\"{}\"", Registration_Value.As_Str())),
+			"registration union lists {}",
+			Registration_Value.As_Str()
+		);
+	}
+
+	for Disposal_Value in Disposal::ObjectOwnershipDisposalEnum::ALL {
+		assert!(
+			TypeScript.contains(&format!("\t| \"{}\"", Disposal_Value.As_Str())),
+			"disposal union lists {}",
+			Disposal_Value.As_Str()
+		);
+	}
+
+	for Owner in OwnerRole::ObjectOwnershipOwnerRoleEnum::ALL {
+		assert!(
+			TypeScript.contains(&format!("\t| \"{}\"", Owner.As_Str())),
+			"owner-role union lists {}",
+			Owner.As_Str()
+		);
+	}
+
+	let Rust = Render::Rust();
+
+	syn::parse_file(&Rust)
+		.expect("ObjectOwnership Rust projection parses as one Rust file");
+
+	for Row in Table::Rows {
+		assert!(
+			Rust.contains(&format!("pub const {}: &str", Row.Symbol)),
+			"Rust projection declares {}",
+			Row.Symbol
+		);
+	}
+}
+
+use super::{
+	Disposal, Dom, Family, Find, IDShape, OwnerRole, Registration, Render,
+	Table, Validate,
+};

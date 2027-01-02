@@ -30,6 +30,10 @@ pub enum ObjectOwnershipIDShapeEnum {
 }
 
 impl ObjectOwnershipIDShapeEnum {
+	/// Every id/handle shape in declaration order.
+	pub const ALL: [Self; 3] =
+		[Self::StableIdentifier, Self::NumericHandle, Self::Mixed];
+
 	/// Reports whether `ID` matches this shape.
 	pub fn Allows(self, ID: &str) -> bool {
 		match self {

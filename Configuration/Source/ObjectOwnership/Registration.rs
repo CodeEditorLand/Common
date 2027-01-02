@@ -25,6 +25,9 @@ pub enum ObjectOwnershipRegistrationEnum {
 }
 
 impl ObjectOwnershipRegistrationEnum {
+	/// Every registration policy in declaration order.
+	pub const ALL: [Self; 2] = [Self::Exclusive, Self::Upsert];
+
 	/// Stable name used by generated projections and diagnostics.
 	pub const fn As_Str(self) -> &'static str {
 		match self {
