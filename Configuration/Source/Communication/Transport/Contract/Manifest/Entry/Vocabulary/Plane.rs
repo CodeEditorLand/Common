@@ -5,7 +5,7 @@
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub enum VocabularyPlane {
 	/// The renderer main process
-	/// (`Store::Foundation::Vocabulary::Plane::Renderer_Main`).
+	/// (`Store::Foundation::Vocabulary::Plane::Renderer_Main::Const`).
 	RendererMain,
 
 	/// The renderer extension host (`Renderer_Ext_Host`).

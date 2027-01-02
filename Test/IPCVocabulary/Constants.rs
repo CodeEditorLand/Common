@@ -3,871 +3,871 @@
 //! Every `Store::Foundation::Vocabulary::IPC` constant, as `(name, value)`.
 
 pub(crate) const Const:&[(&str, &str)] = &[
-	("Mountain_Invoke", Store::Foundation::Vocabulary::IPC::Mountain_Invoke),
+	("Mountain_Invoke", Store::Foundation::Vocabulary::IPC::Mountain::Invoke::Const),
 
-	("Diagnostic_Log", Store::Foundation::Vocabulary::IPC::Diagnostic_Log),
+	("Diagnostic_Log", Store::Foundation::Vocabulary::IPC::Diagnostic::Log::Const),
 
-	("Lifecycle_Advance_Phase", Store::Foundation::Vocabulary::IPC::Lifecycle_Advance_Phase),
+	("Lifecycle_Advance_Phase", Store::Foundation::Vocabulary::IPC::Lifecycle::Advance_Phase::Const),
 
-	("Extensions_Set_Disabled", Store::Foundation::Vocabulary::IPC::Extensions_Set_Disabled),
+	("Extensions_Set_Disabled", Store::Foundation::Vocabulary::IPC::Extensions::Set_Disabled::Const),
 
-	("Lifecycle_Get_Phase", Store::Foundation::Vocabulary::IPC::Lifecycle_Get_Phase),
+	("Lifecycle_Get_Phase", Store::Foundation::Vocabulary::IPC::Lifecycle::Get_Phase::Const),
 
-	("Lifecycle_When_Phase", Store::Foundation::Vocabulary::IPC::Lifecycle_When_Phase),
+	("Lifecycle_When_Phase", Store::Foundation::Vocabulary::IPC::Lifecycle::When_Phase::Const),
 
-	("Lifecycle_Set_Phase", Store::Foundation::Vocabulary::IPC::Lifecycle_Set_Phase),
+	("Lifecycle_Set_Phase", Store::Foundation::Vocabulary::IPC::Lifecycle::Set_Phase::Const),
 
-	("Lifecycle_Request_Shutdown", Store::Foundation::Vocabulary::IPC::Lifecycle_Request_Shutdown),
+	("Lifecycle_Request_Shutdown", Store::Foundation::Vocabulary::IPC::Lifecycle::Request_Shutdown::Const),
 
-	("Extensions_Activate", Store::Foundation::Vocabulary::IPC::Extensions_Activate),
+	("Extensions_Activate", Store::Foundation::Vocabulary::IPC::Extensions::Activate::Const),
 
-	("Extensions_Download", Store::Foundation::Vocabulary::IPC::Extensions_Download),
+	("Extensions_Download", Store::Foundation::Vocabulary::IPC::Extensions::Download::Const),
 
-	("Extensions_Get", Store::Foundation::Vocabulary::IPC::Extensions_Get),
+	("Extensions_Get", Store::Foundation::Vocabulary::IPC::Extensions::Get::Const),
 
-	("Extensions_Get_All", Store::Foundation::Vocabulary::IPC::Extensions_Get_All),
+	("Extensions_Get_All", Store::Foundation::Vocabulary::IPC::Extensions::Get_All::Const),
 
-	("Extensions_Get_Core_Translation", Store::Foundation::Vocabulary::IPC::Extensions_Get_Core_Translation),
+	("Extensions_Get_Core_Translation", Store::Foundation::Vocabulary::IPC::Extensions::Get_Core_Translation::Const),
 
-	("Extensions_Get_Extensions", Store::Foundation::Vocabulary::IPC::Extensions_Get_Extensions),
+	("Extensions_Get_Extensions", Store::Foundation::Vocabulary::IPC::Extensions::Get_Extensions::Const),
 
-	("Extensions_Get_Extensions_Control_Manifest", Store::Foundation::Vocabulary::IPC::Extensions_Get_Extensions_Control_Manifest),
+	("Extensions_Get_Extensions_Control_Manifest", Store::Foundation::Vocabulary::IPC::Extensions::Get_Extensions_Control_Manifest::Const),
 
-	("Extensions_Get_Installed", Store::Foundation::Vocabulary::IPC::Extensions_Get_Installed),
+	("Extensions_Get_Installed", Store::Foundation::Vocabulary::IPC::Extensions::Get_Installed::Const),
 
-	("Extensions_Get_Manifest", Store::Foundation::Vocabulary::IPC::Extensions_Get_Manifest),
+	("Extensions_Get_Manifest", Store::Foundation::Vocabulary::IPC::Extensions::Get_Manifest::Const),
 
-	("Extensions_Get_Recommendations", Store::Foundation::Vocabulary::IPC::Extensions_Get_Recommendations),
+	("Extensions_Get_Recommendations", Store::Foundation::Vocabulary::IPC::Extensions::Get_Recommendations::Const),
 
-	("Extensions_Get_Uninstalled", Store::Foundation::Vocabulary::IPC::Extensions_Get_Uninstalled),
+	("Extensions_Get_Uninstalled", Store::Foundation::Vocabulary::IPC::Extensions::Get_Uninstalled::Const),
 
-	("Extensions_Install", Store::Foundation::Vocabulary::IPC::Extensions_Install),
+	("Extensions_Install", Store::Foundation::Vocabulary::IPC::Extensions::Install::Const),
 
-	("Extensions_Is_Active", Store::Foundation::Vocabulary::IPC::Extensions_Is_Active),
+	("Extensions_Is_Active", Store::Foundation::Vocabulary::IPC::Extensions::Is_Active::Const),
 
-	("Extensions_Query", Store::Foundation::Vocabulary::IPC::Extensions_Query),
+	("Extensions_Query", Store::Foundation::Vocabulary::IPC::Extensions::Query::Const),
 
-	("Extensions_Reinstall", Store::Foundation::Vocabulary::IPC::Extensions_Reinstall),
+	("Extensions_Reinstall", Store::Foundation::Vocabulary::IPC::Extensions::Reinstall::Const),
 
-	("Extensions_Reset_Pinned_State_For_All_User_Extensions", Store::Foundation::Vocabulary::IPC::Extensions_Reset_Pinned_State_For_All_User_Extensions),
+	("Extensions_Reset_Pinned_State_For_All_User_Extensions", Store::Foundation::Vocabulary::IPC::Extensions::Reset_Pinned_State_For_All_User_Extensions::Const),
 
-	("Extensions_Scan_System_Extensions", Store::Foundation::Vocabulary::IPC::Extensions_Scan_System_Extensions),
+	("Extensions_Scan_System_Extensions", Store::Foundation::Vocabulary::IPC::Extensions::Scan_System_Extensions::Const),
 
-	("Extensions_Scan_User_Extensions", Store::Foundation::Vocabulary::IPC::Extensions_Scan_User_Extensions),
+	("Extensions_Scan_User_Extensions", Store::Foundation::Vocabulary::IPC::Extensions::Scan_User_Extensions::Const),
 
-	("Extensions_Search", Store::Foundation::Vocabulary::IPC::Extensions_Search),
+	("Extensions_Search", Store::Foundation::Vocabulary::IPC::Extensions::Search::Const),
 
-	("Extensions_Uninstall", Store::Foundation::Vocabulary::IPC::Extensions_Uninstall),
+	("Extensions_Uninstall", Store::Foundation::Vocabulary::IPC::Extensions::Uninstall::Const),
 
-	("Extensions_Update_Metadata", Store::Foundation::Vocabulary::IPC::Extensions_Update_Metadata),
+	("Extensions_Update_Metadata", Store::Foundation::Vocabulary::IPC::Extensions::Update_Metadata::Const),
 
-	("Git_Cancel", Store::Foundation::Vocabulary::IPC::Git_Cancel),
+	("Git_Cancel", Store::Foundation::Vocabulary::IPC::Git::Cancel::Const),
 
-	("Git_Checkout", Store::Foundation::Vocabulary::IPC::Git_Checkout),
+	("Git_Checkout", Store::Foundation::Vocabulary::IPC::Git::Checkout::Const),
 
-	("Git_Clone", Store::Foundation::Vocabulary::IPC::Git_Clone),
+	("Git_Clone", Store::Foundation::Vocabulary::IPC::Git::Clone::Const),
 
-	("Git_Exec", Store::Foundation::Vocabulary::IPC::Git_Exec),
+	("Git_Exec", Store::Foundation::Vocabulary::IPC::Git::Exec::Const),
 
-	("Git_Fetch", Store::Foundation::Vocabulary::IPC::Git_Fetch),
+	("Git_Fetch", Store::Foundation::Vocabulary::IPC::Git::Fetch::Const),
 
-	("Git_Is_Available", Store::Foundation::Vocabulary::IPC::Git_Is_Available),
+	("Git_Is_Available", Store::Foundation::Vocabulary::IPC::Git::Is_Available::Const),
 
-	("Git_Pull", Store::Foundation::Vocabulary::IPC::Git_Pull),
+	("Git_Pull", Store::Foundation::Vocabulary::IPC::Git::Pull::Const),
 
-	("Git_Push", Store::Foundation::Vocabulary::IPC::Git_Push),
+	("Git_Push", Store::Foundation::Vocabulary::IPC::Git::Push::Const),
 
-	("Git_Rev_List_Count", Store::Foundation::Vocabulary::IPC::Git_Rev_List_Count),
+	("Git_Rev_List_Count", Store::Foundation::Vocabulary::IPC::Git::Rev_List_Count::Const),
 
-	("Git_Rev_Parse", Store::Foundation::Vocabulary::IPC::Git_Rev_Parse),
+	("Git_Rev_Parse", Store::Foundation::Vocabulary::IPC::Git::Rev_Parse::Const),
 
-	("History_Can_Go_Back", Store::Foundation::Vocabulary::IPC::History_Can_Go_Back),
+	("History_Can_Go_Back", Store::Foundation::Vocabulary::IPC::History::Can_Go_Back::Const),
 
-	("History_Can_Go_Forward", Store::Foundation::Vocabulary::IPC::History_Can_Go_Forward),
+	("History_Can_Go_Forward", Store::Foundation::Vocabulary::IPC::History::Can_Go_Forward::Const),
 
-	("History_Clear", Store::Foundation::Vocabulary::IPC::History_Clear),
+	("History_Clear", Store::Foundation::Vocabulary::IPC::History::Clear::Const),
 
-	("History_Get_Stack", Store::Foundation::Vocabulary::IPC::History_Get_Stack),
+	("History_Get_Stack", Store::Foundation::Vocabulary::IPC::History::Get_Stack::Const),
 
-	("History_Go_Back", Store::Foundation::Vocabulary::IPC::History_Go_Back),
+	("History_Go_Back", Store::Foundation::Vocabulary::IPC::History::Go_Back::Const),
 
-	("History_Go_Forward", Store::Foundation::Vocabulary::IPC::History_Go_Forward),
+	("History_Go_Forward", Store::Foundation::Vocabulary::IPC::History::Go_Forward::Const),
 
-	("History_Push", Store::Foundation::Vocabulary::IPC::History_Push),
+	("History_Push", Store::Foundation::Vocabulary::IPC::History::Push::Const),
 
-	("Label_Get_Base", Store::Foundation::Vocabulary::IPC::Label_Get_Base),
+	("Label_Get_Base", Store::Foundation::Vocabulary::IPC::Label::Get_Base::Const),
 
-	("Label_Get_URI", Store::Foundation::Vocabulary::IPC::Label_Get_URI),
+	("Label_Get_URI", Store::Foundation::Vocabulary::IPC::Label::Get_URI::Const),
 
-	("Label_Get_Workspace", Store::Foundation::Vocabulary::IPC::Label_Get_Workspace),
+	("Label_Get_Workspace", Store::Foundation::Vocabulary::IPC::Label::Get_Workspace::Const),
 
-	("Output_Append_Line", Store::Foundation::Vocabulary::IPC::Output_Append_Line),
+	("Output_Append_Line", Store::Foundation::Vocabulary::IPC::Output::Append_Line::Const),
 
-	("Output_Clear", Store::Foundation::Vocabulary::IPC::Output_Clear),
+	("Output_Clear", Store::Foundation::Vocabulary::IPC::Output::Clear::Const),
 
-	("Output_Create", Store::Foundation::Vocabulary::IPC::Output_Create),
+	("Output_Create", Store::Foundation::Vocabulary::IPC::Output::Create::Const),
 
-	("Output_Dispose", Store::Foundation::Vocabulary::IPC::Output_Dispose),
+	("Output_Dispose", Store::Foundation::Vocabulary::IPC::Output::Dispose::Const),
 
-	("Output_Replace", Store::Foundation::Vocabulary::IPC::Output_Replace),
+	("Output_Replace", Store::Foundation::Vocabulary::IPC::Output::Replace::Const),
 
-	("Output_Show", Store::Foundation::Vocabulary::IPC::Output_Show),
+	("Output_Show", Store::Foundation::Vocabulary::IPC::Output::Show::Const),
 
-	("Search_Cancel", Store::Foundation::Vocabulary::IPC::Search_Cancel),
+	("Search_Cancel", Store::Foundation::Vocabulary::IPC::Search::Cancel::Const),
 
-	("Search_Clear_Cache", Store::Foundation::Vocabulary::IPC::Search_Clear_Cache),
+	("Search_Clear_Cache", Store::Foundation::Vocabulary::IPC::Search::Clear_Cache::Const),
 
-	("Search_File_Search", Store::Foundation::Vocabulary::IPC::Search_File_Search),
+	("Search_File_Search", Store::Foundation::Vocabulary::IPC::Search::File_Search::Const),
 
-	("Search_Find_Files", Store::Foundation::Vocabulary::IPC::Search_Find_Files),
+	("Search_Find_Files", Store::Foundation::Vocabulary::IPC::Search::Find_Files::Const),
 
-	("Search_Find_In_Files", Store::Foundation::Vocabulary::IPC::Search_Find_In_Files),
+	("Search_Find_In_Files", Store::Foundation::Vocabulary::IPC::Search::Find_In_Files::Const),
 
-	("Search_On_Did_Change_Result", Store::Foundation::Vocabulary::IPC::Search_On_Did_Change_Result),
+	("Search_On_Did_Change_Result", Store::Foundation::Vocabulary::IPC::Search::On_Did_Change_Result::Const),
 
-	("Search_Search_File", Store::Foundation::Vocabulary::IPC::Search_Search_File),
+	("Search_Search_File", Store::Foundation::Vocabulary::IPC::Search::Search_File::Const),
 
-	("Search_Search_Text", Store::Foundation::Vocabulary::IPC::Search_Search_Text),
+	("Search_Search_Text", Store::Foundation::Vocabulary::IPC::Search::Search_Text::Const),
 
-	("Search_Text_Search", Store::Foundation::Vocabulary::IPC::Search_Text_Search),
+	("Search_Text_Search", Store::Foundation::Vocabulary::IPC::Search::Text_Search::Const),
 
-	("Themes_Get_Active", Store::Foundation::Vocabulary::IPC::Themes_Get_Active),
+	("Themes_Get_Active", Store::Foundation::Vocabulary::IPC::Themes::Get_Active::Const),
 
-	("Themes_List", Store::Foundation::Vocabulary::IPC::Themes_List),
+	("Themes_List", Store::Foundation::Vocabulary::IPC::Themes::List::Const),
 
-	("Themes_Set", Store::Foundation::Vocabulary::IPC::Themes_Set),
+	("Themes_Set", Store::Foundation::Vocabulary::IPC::Themes::Set::Const),
 
-	("Workspaces_Enter_Workspace", Store::Foundation::Vocabulary::IPC::Workspaces_Enter_Workspace),
+	("Workspaces_Enter_Workspace", Store::Foundation::Vocabulary::IPC::Workspaces::Enter_Workspace::Const),
 
-	("Workspaces_Get_Dirty_Workspaces", Store::Foundation::Vocabulary::IPC::Workspaces_Get_Dirty_Workspaces),
+	("Workspaces_Get_Dirty_Workspaces", Store::Foundation::Vocabulary::IPC::Workspaces::Get_Dirty_Workspaces::Const),
 
-	("Workspaces_Get_Folders", Store::Foundation::Vocabulary::IPC::Workspaces_Get_Folders),
+	("Workspaces_Get_Folders", Store::Foundation::Vocabulary::IPC::Workspaces::Get_Folders::Const),
 
-	("Workspaces_Get_Name", Store::Foundation::Vocabulary::IPC::Workspaces_Get_Name),
+	("Workspaces_Get_Name", Store::Foundation::Vocabulary::IPC::Workspaces::Get_Name::Const),
 
-	("Workspaces_Get_Recently_Opened", Store::Foundation::Vocabulary::IPC::Workspaces_Get_Recently_Opened),
+	("Workspaces_Get_Recently_Opened", Store::Foundation::Vocabulary::IPC::Workspaces::Get_Recently_Opened::Const),
 
-	("Workspaces_Get_Work_Space_Name", Store::Foundation::Vocabulary::IPC::Workspaces_Get_Work_Space_Name),
+	("Workspaces_Get_Work_Space_Name", Store::Foundation::Vocabulary::IPC::Workspaces::Get_Work_Space_Name::Const),
 
-	("Workspaces_Get_Workspace", Store::Foundation::Vocabulary::IPC::Workspaces_Get_Workspace),
+	("Workspaces_Get_Workspace", Store::Foundation::Vocabulary::IPC::Workspaces::Get_Workspace::Const),
 
-	("Workspaces_Get_Workspace_Folders", Store::Foundation::Vocabulary::IPC::Workspaces_Get_Workspace_Folders),
+	("Workspaces_Get_Workspace_Folders", Store::Foundation::Vocabulary::IPC::Workspaces::Get_Workspace_Folders::Const),
 
-	("Workspaces_Get_Workspace_Identifier", Store::Foundation::Vocabulary::IPC::Workspaces_Get_Workspace_Identifier),
+	("Workspaces_Get_Workspace_Identifier", Store::Foundation::Vocabulary::IPC::Workspaces::Get_Workspace_Identifier::Const),
 
-	("Workspaces_On_Did_Change_Workspace_Folders", Store::Foundation::Vocabulary::IPC::Workspaces_On_Did_Change_Workspace_Folders),
+	("Workspaces_On_Did_Change_Workspace_Folders", Store::Foundation::Vocabulary::IPC::Workspaces::On_Did_Change_Workspace_Folders::Const),
 
-	("Workspaces_On_Did_Change_Workspace_Name", Store::Foundation::Vocabulary::IPC::Workspaces_On_Did_Change_Workspace_Name),
+	("Workspaces_On_Did_Change_Workspace_Name", Store::Foundation::Vocabulary::IPC::Workspaces::On_Did_Change_Workspace_Name::Const),
 
-	("Workspaces_Remove_Folder", Store::Foundation::Vocabulary::IPC::Workspaces_Remove_Folder),
+	("Workspaces_Remove_Folder", Store::Foundation::Vocabulary::IPC::Workspaces::Remove_Folder::Const),
 
-	("Workspaces_Remove_Recently_Opened", Store::Foundation::Vocabulary::IPC::Workspaces_Remove_Recently_Opened),
+	("Workspaces_Remove_Recently_Opened", Store::Foundation::Vocabulary::IPC::Workspaces::Remove_Recently_Opened::Const),
 
-	("Workspaces_Remove_Work_Space_Folders", Store::Foundation::Vocabulary::IPC::Workspaces_Remove_Work_Space_Folders),
+	("Workspaces_Remove_Work_Space_Folders", Store::Foundation::Vocabulary::IPC::Workspaces::Remove_Work_Space_Folders::Const),
 
-	("Auth_Create_Session", Store::Foundation::Vocabulary::IPC::Auth_Create_Session),
+	("Auth_Create_Session", Store::Foundation::Vocabulary::IPC::Auth::Create_Session::Const),
 
-	("Auth_Get_Sessions", Store::Foundation::Vocabulary::IPC::Auth_Get_Sessions),
+	("Auth_Get_Sessions", Store::Foundation::Vocabulary::IPC::Auth::Get_Sessions::Const),
 
-	("Auth_Remove_Session", Store::Foundation::Vocabulary::IPC::Auth_Remove_Session),
+	("Auth_Remove_Session", Store::Foundation::Vocabulary::IPC::Auth::Remove_Session::Const),
 
-	("Auth_Validate_Token", Store::Foundation::Vocabulary::IPC::Auth_Validate_Token),
+	("Auth_Validate_Token", Store::Foundation::Vocabulary::IPC::Auth::Validate_Token::Const),
 
-	("Browser_View_Close_Dev_Tools", Store::Foundation::Vocabulary::IPC::Browser_View_Close_Dev_Tools),
+	("Browser_View_Close_Dev_Tools", Store::Foundation::Vocabulary::IPC::Browser_View::Close_Dev_Tools::Const),
 
-	("Browser_View_Get_Browser_Views", Store::Foundation::Vocabulary::IPC::Browser_View_Get_Browser_Views),
+	("Browser_View_Get_Browser_Views", Store::Foundation::Vocabulary::IPC::Browser_View::Get_Browser_Views::Const),
 
-	("Browser_View_Open_Dev_Tools", Store::Foundation::Vocabulary::IPC::Browser_View_Open_Dev_Tools),
+	("Browser_View_Open_Dev_Tools", Store::Foundation::Vocabulary::IPC::Browser_View::Open_Dev_Tools::Const),
 
-	("Browser_View_Update_Configuration", Store::Foundation::Vocabulary::IPC::Browser_View_Update_Configuration),
+	("Browser_View_Update_Configuration", Store::Foundation::Vocabulary::IPC::Browser_View::Update_Configuration::Const),
 
-	("Browser_View_Update_Keybindings", Store::Foundation::Vocabulary::IPC::Browser_View_Update_Keybindings),
+	("Browser_View_Update_Keybindings", Store::Foundation::Vocabulary::IPC::Browser_View::Update_Keybindings::Const),
 
-	("Browser_View_Update_Theme", Store::Foundation::Vocabulary::IPC::Browser_View_Update_Theme),
+	("Browser_View_Update_Theme", Store::Foundation::Vocabulary::IPC::Browser_View::Update_Theme::Const),
 
-	("Cocoon_Extension_Host_Message", Store::Foundation::Vocabulary::IPC::Cocoon_Extension_Host_Message),
+	("Cocoon_Extension_Host_Message", Store::Foundation::Vocabulary::IPC::Cocoon::Extension_Host_Message::Const),
 
-	("Commands_Execute", Store::Foundation::Vocabulary::IPC::Commands_Execute),
+	("Commands_Execute", Store::Foundation::Vocabulary::IPC::Commands::Execute::Const),
 
-	("Commands_Execute_Command", Store::Foundation::Vocabulary::IPC::Commands_Execute_Command),
+	("Commands_Execute_Command", Store::Foundation::Vocabulary::IPC::Commands::Execute_Command::Const),
 
-	("Commands_Get_All", Store::Foundation::Vocabulary::IPC::Commands_Get_All),
+	("Commands_Get_All", Store::Foundation::Vocabulary::IPC::Commands::Get_All::Const),
 
-	("Commands_Get_Commands", Store::Foundation::Vocabulary::IPC::Commands_Get_Commands),
+	("Commands_Get_Commands", Store::Foundation::Vocabulary::IPC::Commands::Get_Commands::Const),
 
-	("Commands_On_Did_Execute_Command", Store::Foundation::Vocabulary::IPC::Commands_On_Did_Execute_Command),
+	("Commands_On_Did_Execute_Command", Store::Foundation::Vocabulary::IPC::Commands::On_Did_Execute_Command::Const),
 
-	("Commands_On_Did_Register_Command", Store::Foundation::Vocabulary::IPC::Commands_On_Did_Register_Command),
+	("Commands_On_Did_Register_Command", Store::Foundation::Vocabulary::IPC::Commands::On_Did_Register_Command::Const),
 
-	("Commands_Register_Command", Store::Foundation::Vocabulary::IPC::Commands_Register_Command),
+	("Commands_Register_Command", Store::Foundation::Vocabulary::IPC::Commands::Register_Command::Const),
 
-	("Commands_Unregister_Command", Store::Foundation::Vocabulary::IPC::Commands_Unregister_Command),
+	("Commands_Unregister_Command", Store::Foundation::Vocabulary::IPC::Commands::Unregister_Command::Const),
 
-	("Configuration_Get", Store::Foundation::Vocabulary::IPC::Configuration_Get),
+	("Configuration_Get", Store::Foundation::Vocabulary::IPC::Configuration::Get::Const),
 
-	("Configuration_Get_Value", Store::Foundation::Vocabulary::IPC::Configuration_Get_Value),
+	("Configuration_Get_Value", Store::Foundation::Vocabulary::IPC::Configuration::Get_Value::Const),
 
-	("Configuration_Inspect", Store::Foundation::Vocabulary::IPC::Configuration_Inspect),
+	("Configuration_Inspect", Store::Foundation::Vocabulary::IPC::Configuration::Inspect::Const),
 
-	("Configuration_Lookup", Store::Foundation::Vocabulary::IPC::Configuration_Lookup),
+	("Configuration_Lookup", Store::Foundation::Vocabulary::IPC::Configuration::Lookup::Const),
 
-	("Configuration_On_Did_Change", Store::Foundation::Vocabulary::IPC::Configuration_On_Did_Change),
+	("Configuration_On_Did_Change", Store::Foundation::Vocabulary::IPC::Configuration::On_Did_Change::Const),
 
-	("Configuration_Update", Store::Foundation::Vocabulary::IPC::Configuration_Update),
+	("Configuration_Update", Store::Foundation::Vocabulary::IPC::Configuration::Update::Const),
 
-	("Configuration_Update_Value", Store::Foundation::Vocabulary::IPC::Configuration_Update_Value),
+	("Configuration_Update_Value", Store::Foundation::Vocabulary::IPC::Configuration::Update_Value::Const),
 
-	("Debug_Add_Breakpoints", Store::Foundation::Vocabulary::IPC::Debug_Add_Breakpoints),
+	("Debug_Add_Breakpoints", Store::Foundation::Vocabulary::IPC::Debug::Add_Breakpoints::Const),
 
-	("Debug_As_Debug_Source_URI", Store::Foundation::Vocabulary::IPC::Debug_As_Debug_Source_URI),
+	("Debug_As_Debug_Source_URI", Store::Foundation::Vocabulary::IPC::Debug::As_Debug_Source_URI::Const),
 
-	("Debug_Get_Breakpoints", Store::Foundation::Vocabulary::IPC::Debug_Get_Breakpoints),
+	("Debug_Get_Breakpoints", Store::Foundation::Vocabulary::IPC::Debug::Get_Breakpoints::Const),
 
-	("Debug_Get_Sessions", Store::Foundation::Vocabulary::IPC::Debug_Get_Sessions),
+	("Debug_Get_Sessions", Store::Foundation::Vocabulary::IPC::Debug::Get_Sessions::Const),
 
-	("Debug_Remove_Breakpoints", Store::Foundation::Vocabulary::IPC::Debug_Remove_Breakpoints),
+	("Debug_Remove_Breakpoints", Store::Foundation::Vocabulary::IPC::Debug::Remove_Breakpoints::Const),
 
-	("Debug_Start_Debugging", Store::Foundation::Vocabulary::IPC::Debug_Start_Debugging),
+	("Debug_Start_Debugging", Store::Foundation::Vocabulary::IPC::Debug::Start_Debugging::Const),
 
-	("Debug_Stop_Debugging", Store::Foundation::Vocabulary::IPC::Debug_Stop_Debugging),
+	("Debug_Stop_Debugging", Store::Foundation::Vocabulary::IPC::Debug::Stop_Debugging::Const),
 
-	("Decorations_Clear", Store::Foundation::Vocabulary::IPC::Decorations_Clear),
+	("Decorations_Clear", Store::Foundation::Vocabulary::IPC::Decorations::Clear::Const),
 
-	("Decorations_Get", Store::Foundation::Vocabulary::IPC::Decorations_Get),
+	("Decorations_Get", Store::Foundation::Vocabulary::IPC::Decorations::Get::Const),
 
-	("Decorations_Get_Many", Store::Foundation::Vocabulary::IPC::Decorations_Get_Many),
+	("Decorations_Get_Many", Store::Foundation::Vocabulary::IPC::Decorations::Get_Many::Const),
 
-	("Decorations_Set", Store::Foundation::Vocabulary::IPC::Decorations_Set),
+	("Decorations_Set", Store::Foundation::Vocabulary::IPC::Decorations::Set::Const),
 
-	("Diagnostic_Get_Boot_Marks", Store::Foundation::Vocabulary::IPC::Diagnostic_Get_Boot_Marks),
+	("Diagnostic_Get_Boot_Marks", Store::Foundation::Vocabulary::IPC::Diagnostic::Get_Boot_Marks::Const),
 
-	("Editor_Reveal_Range", Store::Foundation::Vocabulary::IPC::Editor_Reveal_Range),
+	("Editor_Reveal_Range", Store::Foundation::Vocabulary::IPC::Editor::Reveal_Range::Const),
 
-	("Encryption_Decrypt", Store::Foundation::Vocabulary::IPC::Encryption_Decrypt),
+	("Encryption_Decrypt", Store::Foundation::Vocabulary::IPC::Encryption::Decrypt::Const),
 
-	("Encryption_Encrypt", Store::Foundation::Vocabulary::IPC::Encryption_Encrypt),
+	("Encryption_Encrypt", Store::Foundation::Vocabulary::IPC::Encryption::Encrypt::Const),
 
-	("Env_As_External_URI", Store::Foundation::Vocabulary::IPC::Env_As_External_URI),
+	("Env_As_External_URI", Store::Foundation::Vocabulary::IPC::Env::As_External_URI::Const),
 
-	("Env_Resolve_External_URI", Store::Foundation::Vocabulary::IPC::Env_Resolve_External_URI),
+	("Env_Resolve_External_URI", Store::Foundation::Vocabulary::IPC::Env::Resolve_External_URI::Const),
 
-	("Environment_Get", Store::Foundation::Vocabulary::IPC::Environment_Get),
+	("Environment_Get", Store::Foundation::Vocabulary::IPC::Environment::Get::Const),
 
-	("Extension_Host_Starter_Create_Extension_Host", Store::Foundation::Vocabulary::IPC::Extension_Host_Starter_Create_Extension_Host),
+	("Extension_Host_Starter_Create_Extension_Host", Store::Foundation::Vocabulary::IPC::Extension_Host_Starter::Create_Extension_Host::Const),
 
-	("Extension_Host_Starter_Get_Exit_Info", Store::Foundation::Vocabulary::IPC::Extension_Host_Starter_Get_Exit_Info),
+	("Extension_Host_Starter_Get_Exit_Info", Store::Foundation::Vocabulary::IPC::Extension_Host_Starter::Get_Exit_Info::Const),
 
-	("Extension_Host_Starter_Kill", Store::Foundation::Vocabulary::IPC::Extension_Host_Starter_Kill),
+	("Extension_Host_Starter_Kill", Store::Foundation::Vocabulary::IPC::Extension_Host_Starter::Kill::Const),
 
-	("Extension_Host_Starter_Start", Store::Foundation::Vocabulary::IPC::Extension_Host_Starter_Start),
+	("Extension_Host_Starter_Start", Store::Foundation::Vocabulary::IPC::Extension_Host_Starter::Start::Const),
 
-	("Extension_Host_Starter_Wait_For_Exit", Store::Foundation::Vocabulary::IPC::Extension_Host_Starter_Wait_For_Exit),
+	("Extension_Host_Starter_Wait_For_Exit", Store::Foundation::Vocabulary::IPC::Extension_Host_Starter::Wait_For_Exit::Const),
 
-	("Extensionhostdebugservice_Attach_Session", Store::Foundation::Vocabulary::IPC::Extensionhostdebugservice_Attach_Session),
+	("Extensionhostdebugservice_Attach_Session", Store::Foundation::Vocabulary::IPC::Extension_Host_Debug_Service::Attach_Session::Const),
 
-	("Extensionhostdebugservice_Close", Store::Foundation::Vocabulary::IPC::Extensionhostdebugservice_Close),
+	("Extensionhostdebugservice_Close", Store::Foundation::Vocabulary::IPC::Extension_Host_Debug_Service::Close::Const),
 
-	("Extensionhostdebugservice_Reload", Store::Foundation::Vocabulary::IPC::Extensionhostdebugservice_Reload),
+	("Extensionhostdebugservice_Reload", Store::Foundation::Vocabulary::IPC::Extension_Host_Debug_Service::Reload::Const),
 
-	("Extensionhostdebugservice_Terminate_Session", Store::Foundation::Vocabulary::IPC::Extensionhostdebugservice_Terminate_Session),
+	("Extensionhostdebugservice_Terminate_Session", Store::Foundation::Vocabulary::IPC::Extension_Host_Debug_Service::Terminate_Session::Const),
 
-	("Extension_Lock_Acquire", Store::Foundation::Vocabulary::IPC::Extension_Lock_Acquire),
+	("Extension_Lock_Acquire", Store::Foundation::Vocabulary::IPC::Extension_Lock::Acquire::Const),
 
-	("Extension_Lock_Release", Store::Foundation::Vocabulary::IPC::Extension_Lock_Release),
+	("Extension_Lock_Release", Store::Foundation::Vocabulary::IPC::Extension_Lock::Release::Const),
 
-	("File_Clone_File", Store::Foundation::Vocabulary::IPC::File_Clone_File),
+	("File_Clone_File", Store::Foundation::Vocabulary::IPC::File::Clone_File::Const),
 
-	("File_Close", Store::Foundation::Vocabulary::IPC::File_Close),
+	("File_Close", Store::Foundation::Vocabulary::IPC::File::Close::Const),
 
-	("File_Copy", Store::Foundation::Vocabulary::IPC::File_Copy),
+	("File_Copy", Store::Foundation::Vocabulary::IPC::File::Copy::Const),
 
-	("File_Delete", Store::Foundation::Vocabulary::IPC::File_Delete),
+	("File_Delete", Store::Foundation::Vocabulary::IPC::File::Delete::Const),
 
-	("File_Exists", Store::Foundation::Vocabulary::IPC::File_Exists),
+	("File_Exists", Store::Foundation::Vocabulary::IPC::File::Exists::Const),
 
-	("File_Mkdir", Store::Foundation::Vocabulary::IPC::File_Mkdir),
+	("File_Mkdir", Store::Foundation::Vocabulary::IPC::File::Mkdir::Const),
 
-	("File_Move", Store::Foundation::Vocabulary::IPC::File_Move),
+	("File_Move", Store::Foundation::Vocabulary::IPC::File::Move::Const),
 
-	("File_Open", Store::Foundation::Vocabulary::IPC::File_Open),
+	("File_Open", Store::Foundation::Vocabulary::IPC::File::Open::Const),
 
-	("File_Read", Store::Foundation::Vocabulary::IPC::File_Read),
+	("File_Read", Store::Foundation::Vocabulary::IPC::File::Read::Const),
 
-	("File_Read_Binary", Store::Foundation::Vocabulary::IPC::File_Read_Binary),
+	("File_Read_Binary", Store::Foundation::Vocabulary::IPC::File::Read_Binary::Const),
 
-	("File_Read_File", Store::Foundation::Vocabulary::IPC::File_Read_File),
+	("File_Read_File", Store::Foundation::Vocabulary::IPC::File::Read_File::Const),
 
-	("File_Readdir", Store::Foundation::Vocabulary::IPC::File_Readdir),
+	("File_Readdir", Store::Foundation::Vocabulary::IPC::File::Readdir::Const),
 
-	("File_Realpath", Store::Foundation::Vocabulary::IPC::File_Realpath),
+	("File_Realpath", Store::Foundation::Vocabulary::IPC::File::Realpath::Const),
 
-	("File_Rename", Store::Foundation::Vocabulary::IPC::File_Rename),
+	("File_Rename", Store::Foundation::Vocabulary::IPC::File::Rename::Const),
 
-	("File_Stat", Store::Foundation::Vocabulary::IPC::File_Stat),
+	("File_Stat", Store::Foundation::Vocabulary::IPC::File::Stat::Const),
 
-	("File_Unwatch", Store::Foundation::Vocabulary::IPC::File_Unwatch),
+	("File_Unwatch", Store::Foundation::Vocabulary::IPC::File::Unwatch::Const),
 
-	("File_Watch", Store::Foundation::Vocabulary::IPC::File_Watch),
+	("File_Watch", Store::Foundation::Vocabulary::IPC::File::Watch::Const),
 
-	("File_Write", Store::Foundation::Vocabulary::IPC::File_Write),
+	("File_Write", Store::Foundation::Vocabulary::IPC::File::Write::Const),
 
-	("File_Write_Binary", Store::Foundation::Vocabulary::IPC::File_Write_Binary),
+	("File_Write_Binary", Store::Foundation::Vocabulary::IPC::File::Write_Binary::Const),
 
-	("File_Write_File", Store::Foundation::Vocabulary::IPC::File_Write_File),
+	("File_Write_File", Store::Foundation::Vocabulary::IPC::File::Write_File::Const),
 
-	("File_Managed_Settings_Get_Managed_Settings", Store::Foundation::Vocabulary::IPC::File_Managed_Settings_Get_Managed_Settings),
+	("File_Managed_Settings_Get_Managed_Settings", Store::Foundation::Vocabulary::IPC::File_Managed_Settings::Get_Managed_Settings::Const),
 
-	("File_Managed_Settings_Get_Raw_Managed_Settings", Store::Foundation::Vocabulary::IPC::File_Managed_Settings_Get_Raw_Managed_Settings),
+	("File_Managed_Settings_Get_Raw_Managed_Settings", Store::Foundation::Vocabulary::IPC::File_Managed_Settings::Get_Raw_Managed_Settings::Const),
 
-	("Keybinding_Add", Store::Foundation::Vocabulary::IPC::Keybinding_Add),
+	("Keybinding_Add", Store::Foundation::Vocabulary::IPC::Keybinding::Add::Const),
 
-	("Keybinding_Evaluate_When", Store::Foundation::Vocabulary::IPC::Keybinding_Evaluate_When),
+	("Keybinding_Evaluate_When", Store::Foundation::Vocabulary::IPC::Keybinding::Evaluate_When::Const),
 
-	("Keybinding_Get_All", Store::Foundation::Vocabulary::IPC::Keybinding_Get_All),
+	("Keybinding_Get_All", Store::Foundation::Vocabulary::IPC::Keybinding::Get_All::Const),
 
-	("Keybinding_Lookup", Store::Foundation::Vocabulary::IPC::Keybinding_Lookup),
+	("Keybinding_Lookup", Store::Foundation::Vocabulary::IPC::Keybinding::Lookup::Const),
 
-	("Keybinding_Remove", Store::Foundation::Vocabulary::IPC::Keybinding_Remove),
+	("Keybinding_Remove", Store::Foundation::Vocabulary::IPC::Keybinding::Remove::Const),
 
-	("Keybinding_Resolve", Store::Foundation::Vocabulary::IPC::Keybinding_Resolve),
+	("Keybinding_Resolve", Store::Foundation::Vocabulary::IPC::Keybinding::Resolve::Const),
 
-	("Language_Cancel_Request", Store::Foundation::Vocabulary::IPC::Language_Cancel_Request),
+	("Language_Cancel_Request", Store::Foundation::Vocabulary::IPC::Language::Cancel_Request::Const),
 
-	("Language_Get_Languages", Store::Foundation::Vocabulary::IPC::Language_Get_Languages),
+	("Language_Get_Languages", Store::Foundation::Vocabulary::IPC::Language::Get_Languages::Const),
 
-	("Language_Prepare_Call_Hierarchy", Store::Foundation::Vocabulary::IPC::Language_Prepare_Call_Hierarchy),
+	("Language_Prepare_Call_Hierarchy", Store::Foundation::Vocabulary::IPC::Language::Prepare_Call_Hierarchy::Const),
 
-	("Language_Prepare_Type_Hierarchy", Store::Foundation::Vocabulary::IPC::Language_Prepare_Type_Hierarchy),
+	("Language_Prepare_Type_Hierarchy", Store::Foundation::Vocabulary::IPC::Language::Prepare_Type_Hierarchy::Const),
 
-	("Language_Provide_Call_Hierarchy_Incoming_Calls", Store::Foundation::Vocabulary::IPC::Language_Provide_Call_Hierarchy_Incoming_Calls),
+	("Language_Provide_Call_Hierarchy_Incoming_Calls", Store::Foundation::Vocabulary::IPC::Language::Provide_Call_Hierarchy_Incoming_Calls::Const),
 
-	("Language_Provide_Call_Hierarchy_Outgoing_Calls", Store::Foundation::Vocabulary::IPC::Language_Provide_Call_Hierarchy_Outgoing_Calls),
+	("Language_Provide_Call_Hierarchy_Outgoing_Calls", Store::Foundation::Vocabulary::IPC::Language::Provide_Call_Hierarchy_Outgoing_Calls::Const),
 
-	("Language_Provide_Inline_Completions", Store::Foundation::Vocabulary::IPC::Language_Provide_Inline_Completions),
+	("Language_Provide_Inline_Completions", Store::Foundation::Vocabulary::IPC::Language::Provide_Inline_Completions::Const),
 
-	("Language_Provide_Linked_Editing_Ranges", Store::Foundation::Vocabulary::IPC::Language_Provide_Linked_Editing_Ranges),
+	("Language_Provide_Linked_Editing_Ranges", Store::Foundation::Vocabulary::IPC::Language::Provide_Linked_Editing_Ranges::Const),
 
-	("Language_Provide_Type_Hierarchy_Subtypes", Store::Foundation::Vocabulary::IPC::Language_Provide_Type_Hierarchy_Subtypes),
+	("Language_Provide_Type_Hierarchy_Subtypes", Store::Foundation::Vocabulary::IPC::Language::Provide_Type_Hierarchy_Subtypes::Const),
 
-	("Language_Provide_Type_Hierarchy_Supertypes", Store::Foundation::Vocabulary::IPC::Language_Provide_Type_Hierarchy_Supertypes),
+	("Language_Provide_Type_Hierarchy_Supertypes", Store::Foundation::Vocabulary::IPC::Language::Provide_Type_Hierarchy_Supertypes::Const),
 
-	("Languages_Get_All", Store::Foundation::Vocabulary::IPC::Languages_Get_All),
+	("Languages_Get_All", Store::Foundation::Vocabulary::IPC::Languages::Get_All::Const),
 
-	("Languages_Get_Encoded_Language_ID", Store::Foundation::Vocabulary::IPC::Languages_Get_Encoded_Language_ID),
+	("Languages_Get_Encoded_Language_ID", Store::Foundation::Vocabulary::IPC::Languages::Get_Encoded_Language_ID::Const),
 
-	("Languages_Get_Languages", Store::Foundation::Vocabulary::IPC::Languages_Get_Languages),
+	("Languages_Get_Languages", Store::Foundation::Vocabulary::IPC::Languages::Get_Languages::Const),
 
-	("Local_PTY_Accept_Detach_Instance_Reply", Store::Foundation::Vocabulary::IPC::Local_PTY_Accept_Detach_Instance_Reply),
+	("Local_PTY_Accept_Detach_Instance_Reply", Store::Foundation::Vocabulary::IPC::Local_PTY::Accept_Detach_Instance_Reply::Const),
 
-	("Local_PTY_Acknowledge_Data_Event", Store::Foundation::Vocabulary::IPC::Local_PTY_Acknowledge_Data_Event),
+	("Local_PTY_Acknowledge_Data_Event", Store::Foundation::Vocabulary::IPC::Local_PTY::Acknowledge_Data_Event::Const),
 
-	("Local_PTY_Attach_To_Process", Store::Foundation::Vocabulary::IPC::Local_PTY_Attach_To_Process),
+	("Local_PTY_Attach_To_Process", Store::Foundation::Vocabulary::IPC::Local_PTY::Attach_To_Process::Const),
 
-	("Local_PTY_Clear_Buffer", Store::Foundation::Vocabulary::IPC::Local_PTY_Clear_Buffer),
+	("Local_PTY_Clear_Buffer", Store::Foundation::Vocabulary::IPC::Local_PTY::Clear_Buffer::Const),
 
-	("Local_PTY_Create_Process", Store::Foundation::Vocabulary::IPC::Local_PTY_Create_Process),
+	("Local_PTY_Create_Process", Store::Foundation::Vocabulary::IPC::Local_PTY::Create_Process::Const),
 
-	("Local_PTY_Detach_From_Process", Store::Foundation::Vocabulary::IPC::Local_PTY_Detach_From_Process),
+	("Local_PTY_Detach_From_Process", Store::Foundation::Vocabulary::IPC::Local_PTY::Detach_From_Process::Const),
 
-	("Local_PTY_Dispose", Store::Foundation::Vocabulary::IPC::Local_PTY_Dispose),
+	("Local_PTY_Dispose", Store::Foundation::Vocabulary::IPC::Local_PTY::Dispose::Const),
 
-	("Local_PTY_Free_Port_Kill_Process", Store::Foundation::Vocabulary::IPC::Local_PTY_Free_Port_Kill_Process),
+	("Local_PTY_Free_Port_Kill_Process", Store::Foundation::Vocabulary::IPC::Local_PTY::Free_Port_Kill_Process::Const),
 
-	("Local_PTY_Get_Backend_OS", Store::Foundation::Vocabulary::IPC::Local_PTY_Get_Backend_OS),
+	("Local_PTY_Get_Backend_OS", Store::Foundation::Vocabulary::IPC::Local_PTY::Get_Backend_OS::Const),
 
-	("Local_PTY_Get_CWD", Store::Foundation::Vocabulary::IPC::Local_PTY_Get_CWD),
+	("Local_PTY_Get_CWD", Store::Foundation::Vocabulary::IPC::Local_PTY::Get_CWD::Const),
 
-	("Local_PTY_Get_Default_System_Shell", Store::Foundation::Vocabulary::IPC::Local_PTY_Get_Default_System_Shell),
+	("Local_PTY_Get_Default_System_Shell", Store::Foundation::Vocabulary::IPC::Local_PTY::Get_Default_System_Shell::Const),
 
-	("Local_PTY_Get_Environment", Store::Foundation::Vocabulary::IPC::Local_PTY_Get_Environment),
+	("Local_PTY_Get_Environment", Store::Foundation::Vocabulary::IPC::Local_PTY::Get_Environment::Const),
 
-	("Local_PTY_Get_Initial_CWD", Store::Foundation::Vocabulary::IPC::Local_PTY_Get_Initial_CWD),
+	("Local_PTY_Get_Initial_CWD", Store::Foundation::Vocabulary::IPC::Local_PTY::Get_Initial_CWD::Const),
 
-	("Local_PTY_Get_Latency", Store::Foundation::Vocabulary::IPC::Local_PTY_Get_Latency),
+	("Local_PTY_Get_Latency", Store::Foundation::Vocabulary::IPC::Local_PTY::Get_Latency::Const),
 
-	("Local_PTY_Get_Performance_Marks", Store::Foundation::Vocabulary::IPC::Local_PTY_Get_Performance_Marks),
+	("Local_PTY_Get_Performance_Marks", Store::Foundation::Vocabulary::IPC::Local_PTY::Get_Performance_Marks::Const),
 
-	("Local_PTY_Get_Profiles", Store::Foundation::Vocabulary::IPC::Local_PTY_Get_Profiles),
+	("Local_PTY_Get_Profiles", Store::Foundation::Vocabulary::IPC::Local_PTY::Get_Profiles::Const),
 
-	("Local_PTY_Get_Revived_PTY_New_ID", Store::Foundation::Vocabulary::IPC::Local_PTY_Get_Revived_PTY_New_ID),
+	("Local_PTY_Get_Revived_PTY_New_ID", Store::Foundation::Vocabulary::IPC::Local_PTY::Get_Revived_PTY_New_ID::Const),
 
-	("Local_PTY_Get_Terminal_Layout_Info", Store::Foundation::Vocabulary::IPC::Local_PTY_Get_Terminal_Layout_Info),
+	("Local_PTY_Get_Terminal_Layout_Info", Store::Foundation::Vocabulary::IPC::Local_PTY::Get_Terminal_Layout_Info::Const),
 
-	("Local_PTY_Get_WSL_Path", Store::Foundation::Vocabulary::IPC::Local_PTY_Get_WSL_Path),
+	("Local_PTY_Get_WSL_Path", Store::Foundation::Vocabulary::IPC::Local_PTY::Get_WSL_Path::Const),
 
-	("Local_PTY_Input", Store::Foundation::Vocabulary::IPC::Local_PTY_Input),
+	("Local_PTY_Input", Store::Foundation::Vocabulary::IPC::Local_PTY::Input::Const),
 
-	("Local_PTY_Install_Auto_Reply", Store::Foundation::Vocabulary::IPC::Local_PTY_Install_Auto_Reply),
+	("Local_PTY_Install_Auto_Reply", Store::Foundation::Vocabulary::IPC::Local_PTY::Install_Auto_Reply::Const),
 
-	("Local_PTY_List_Processes", Store::Foundation::Vocabulary::IPC::Local_PTY_List_Processes),
+	("Local_PTY_List_Processes", Store::Foundation::Vocabulary::IPC::Local_PTY::List_Processes::Const),
 
-	("Local_PTY_Orphan_Question_Reply", Store::Foundation::Vocabulary::IPC::Local_PTY_Orphan_Question_Reply),
+	("Local_PTY_Orphan_Question_Reply", Store::Foundation::Vocabulary::IPC::Local_PTY::Orphan_Question_Reply::Const),
 
-	("Local_PTY_Process_Binary", Store::Foundation::Vocabulary::IPC::Local_PTY_Process_Binary),
+	("Local_PTY_Process_Binary", Store::Foundation::Vocabulary::IPC::Local_PTY::Process_Binary::Const),
 
-	("Local_PTY_Reduce_Connection_Grace_Time", Store::Foundation::Vocabulary::IPC::Local_PTY_Reduce_Connection_Grace_Time),
+	("Local_PTY_Reduce_Connection_Grace_Time", Store::Foundation::Vocabulary::IPC::Local_PTY::Reduce_Connection_Grace_Time::Const),
 
-	("Local_PTY_Refresh_Property", Store::Foundation::Vocabulary::IPC::Local_PTY_Refresh_Property),
+	("Local_PTY_Refresh_Property", Store::Foundation::Vocabulary::IPC::Local_PTY::Refresh_Property::Const),
 
-	("Local_PTY_Request_Detach_Instance", Store::Foundation::Vocabulary::IPC::Local_PTY_Request_Detach_Instance),
+	("Local_PTY_Request_Detach_Instance", Store::Foundation::Vocabulary::IPC::Local_PTY::Request_Detach_Instance::Const),
 
-	("Local_PTY_Resize", Store::Foundation::Vocabulary::IPC::Local_PTY_Resize),
+	("Local_PTY_Resize", Store::Foundation::Vocabulary::IPC::Local_PTY::Resize::Const),
 
-	("Local_PTY_Revive_Terminal_Processes", Store::Foundation::Vocabulary::IPC::Local_PTY_Revive_Terminal_Processes),
+	("Local_PTY_Revive_Terminal_Processes", Store::Foundation::Vocabulary::IPC::Local_PTY::Revive_Terminal_Processes::Const),
 
-	("Local_PTY_Send_Signal", Store::Foundation::Vocabulary::IPC::Local_PTY_Send_Signal),
+	("Local_PTY_Send_Signal", Store::Foundation::Vocabulary::IPC::Local_PTY::Send_Signal::Const),
 
-	("Local_PTY_Serialize_Terminal_State", Store::Foundation::Vocabulary::IPC::Local_PTY_Serialize_Terminal_State),
+	("Local_PTY_Serialize_Terminal_State", Store::Foundation::Vocabulary::IPC::Local_PTY::Serialize_Terminal_State::Const),
 
-	("Local_PTY_Set_Active", Store::Foundation::Vocabulary::IPC::Local_PTY_Set_Active),
+	("Local_PTY_Set_Active", Store::Foundation::Vocabulary::IPC::Local_PTY::Set_Active::Const),
 
-	("Local_PTY_Set_CWD", Store::Foundation::Vocabulary::IPC::Local_PTY_Set_CWD),
+	("Local_PTY_Set_CWD", Store::Foundation::Vocabulary::IPC::Local_PTY::Set_CWD::Const),
 
-	("Local_PTY_Set_Interacted", Store::Foundation::Vocabulary::IPC::Local_PTY_Set_Interacted),
+	("Local_PTY_Set_Interacted", Store::Foundation::Vocabulary::IPC::Local_PTY::Set_Interacted::Const),
 
-	("Local_PTY_Set_Next_Command_ID", Store::Foundation::Vocabulary::IPC::Local_PTY_Set_Next_Command_ID),
+	("Local_PTY_Set_Next_Command_ID", Store::Foundation::Vocabulary::IPC::Local_PTY::Set_Next_Command_ID::Const),
 
-	("Local_PTY_Set_Parent_Window", Store::Foundation::Vocabulary::IPC::Local_PTY_Set_Parent_Window),
+	("Local_PTY_Set_Parent_Window", Store::Foundation::Vocabulary::IPC::Local_PTY::Set_Parent_Window::Const),
 
-	("Local_PTY_Set_Shell_Integration_Active", Store::Foundation::Vocabulary::IPC::Local_PTY_Set_Shell_Integration_Active),
+	("Local_PTY_Set_Shell_Integration_Active", Store::Foundation::Vocabulary::IPC::Local_PTY::Set_Shell_Integration_Active::Const),
 
-	("Local_PTY_Set_Terminal_Layout_Info", Store::Foundation::Vocabulary::IPC::Local_PTY_Set_Terminal_Layout_Info),
+	("Local_PTY_Set_Terminal_Layout_Info", Store::Foundation::Vocabulary::IPC::Local_PTY::Set_Terminal_Layout_Info::Const),
 
-	("Local_PTY_Set_Unicode_Version", Store::Foundation::Vocabulary::IPC::Local_PTY_Set_Unicode_Version),
+	("Local_PTY_Set_Unicode_Version", Store::Foundation::Vocabulary::IPC::Local_PTY::Set_Unicode_Version::Const),
 
-	("Local_PTY_Shell_Execution_End", Store::Foundation::Vocabulary::IPC::Local_PTY_Shell_Execution_End),
+	("Local_PTY_Shell_Execution_End", Store::Foundation::Vocabulary::IPC::Local_PTY::Shell_Execution_End::Const),
 
-	("Local_PTY_Shell_Execution_Start", Store::Foundation::Vocabulary::IPC::Local_PTY_Shell_Execution_Start),
+	("Local_PTY_Shell_Execution_Start", Store::Foundation::Vocabulary::IPC::Local_PTY::Shell_Execution_Start::Const),
 
-	("Local_PTY_Shutdown", Store::Foundation::Vocabulary::IPC::Local_PTY_Shutdown),
+	("Local_PTY_Shutdown", Store::Foundation::Vocabulary::IPC::Local_PTY::Shutdown::Const),
 
-	("Local_PTY_Shutdown_All", Store::Foundation::Vocabulary::IPC::Local_PTY_Shutdown_All),
+	("Local_PTY_Shutdown_All", Store::Foundation::Vocabulary::IPC::Local_PTY::Shutdown_All::Const),
 
-	("Local_PTY_Spawn", Store::Foundation::Vocabulary::IPC::Local_PTY_Spawn),
+	("Local_PTY_Spawn", Store::Foundation::Vocabulary::IPC::Local_PTY::Spawn::Const),
 
-	("Local_PTY_Start", Store::Foundation::Vocabulary::IPC::Local_PTY_Start),
+	("Local_PTY_Start", Store::Foundation::Vocabulary::IPC::Local_PTY::Start::Const),
 
-	("Local_PTY_Uninstall_All_Auto_Replies", Store::Foundation::Vocabulary::IPC::Local_PTY_Uninstall_All_Auto_Replies),
+	("Local_PTY_Uninstall_All_Auto_Replies", Store::Foundation::Vocabulary::IPC::Local_PTY::Uninstall_All_Auto_Replies::Const),
 
-	("Local_PTY_Update_Icon", Store::Foundation::Vocabulary::IPC::Local_PTY_Update_Icon),
+	("Local_PTY_Update_Icon", Store::Foundation::Vocabulary::IPC::Local_PTY::Update_Icon::Const),
 
-	("Local_PTY_Update_Property", Store::Foundation::Vocabulary::IPC::Local_PTY_Update_Property),
+	("Local_PTY_Update_Property", Store::Foundation::Vocabulary::IPC::Local_PTY::Update_Property::Const),
 
-	("Local_PTY_Update_Title", Store::Foundation::Vocabulary::IPC::Local_PTY_Update_Title),
+	("Local_PTY_Update_Title", Store::Foundation::Vocabulary::IPC::Local_PTY::Update_Title::Const),
 
-	("Local_PTY_Write", Store::Foundation::Vocabulary::IPC::Local_PTY_Write),
+	("Local_PTY_Write", Store::Foundation::Vocabulary::IPC::Local_PTY::Write::Const),
 
-	("Log_Create_Logger", Store::Foundation::Vocabulary::IPC::Log_Create_Logger),
+	("Log_Create_Logger", Store::Foundation::Vocabulary::IPC::Log::Create_Logger::Const),
 
-	("Log_Register_Logger", Store::Foundation::Vocabulary::IPC::Log_Register_Logger),
+	("Log_Register_Logger", Store::Foundation::Vocabulary::IPC::Log::Register_Logger::Const),
 
-	("Logger_Create_Logger", Store::Foundation::Vocabulary::IPC::Logger_Create_Logger),
+	("Logger_Create_Logger", Store::Foundation::Vocabulary::IPC::Logger::Create_Logger::Const),
 
-	("Logger_Critical", Store::Foundation::Vocabulary::IPC::Logger_Critical),
+	("Logger_Critical", Store::Foundation::Vocabulary::IPC::Logger::Critical::Const),
 
-	("Logger_Debug", Store::Foundation::Vocabulary::IPC::Logger_Debug),
+	("Logger_Debug", Store::Foundation::Vocabulary::IPC::Logger::Debug::Const),
 
-	("Logger_Deregister_Logger", Store::Foundation::Vocabulary::IPC::Logger_Deregister_Logger),
+	("Logger_Deregister_Logger", Store::Foundation::Vocabulary::IPC::Logger::Deregister_Logger::Const),
 
-	("Logger_Error", Store::Foundation::Vocabulary::IPC::Logger_Error),
+	("Logger_Error", Store::Foundation::Vocabulary::IPC::Logger::Error::Const),
 
-	("Logger_Flush", Store::Foundation::Vocabulary::IPC::Logger_Flush),
+	("Logger_Flush", Store::Foundation::Vocabulary::IPC::Logger::Flush::Const),
 
-	("Logger_Get_Level", Store::Foundation::Vocabulary::IPC::Logger_Get_Level),
+	("Logger_Get_Level", Store::Foundation::Vocabulary::IPC::Logger::Get_Level::Const),
 
-	("Logger_Get_Registered_Loggers", Store::Foundation::Vocabulary::IPC::Logger_Get_Registered_Loggers),
+	("Logger_Get_Registered_Loggers", Store::Foundation::Vocabulary::IPC::Logger::Get_Registered_Loggers::Const),
 
-	("Logger_Info", Store::Foundation::Vocabulary::IPC::Logger_Info),
+	("Logger_Info", Store::Foundation::Vocabulary::IPC::Logger::Info::Const),
 
-	("Logger_Log", Store::Foundation::Vocabulary::IPC::Logger_Log),
+	("Logger_Log", Store::Foundation::Vocabulary::IPC::Logger::Log::Const),
 
-	("Logger_Register_Logger", Store::Foundation::Vocabulary::IPC::Logger_Register_Logger),
+	("Logger_Register_Logger", Store::Foundation::Vocabulary::IPC::Logger::Register_Logger::Const),
 
-	("Logger_Set_Level", Store::Foundation::Vocabulary::IPC::Logger_Set_Level),
+	("Logger_Set_Level", Store::Foundation::Vocabulary::IPC::Logger::Set_Level::Const),
 
-	("Logger_Set_Visibility", Store::Foundation::Vocabulary::IPC::Logger_Set_Visibility),
+	("Logger_Set_Visibility", Store::Foundation::Vocabulary::IPC::Logger::Set_Visibility::Const),
 
-	("Logger_Trace", Store::Foundation::Vocabulary::IPC::Logger_Trace),
+	("Logger_Trace", Store::Foundation::Vocabulary::IPC::Logger::Trace::Const),
 
-	("Logger_Warn", Store::Foundation::Vocabulary::IPC::Logger_Warn),
+	("Logger_Warn", Store::Foundation::Vocabulary::IPC::Logger::Warn::Const),
 
-	("Menubar_Update_Menubar", Store::Foundation::Vocabulary::IPC::Menubar_Update_Menubar),
+	("Menubar_Update_Menubar", Store::Foundation::Vocabulary::IPC::Menubar::Update_Menubar::Const),
 
-	("Model_Close", Store::Foundation::Vocabulary::IPC::Model_Close),
+	("Model_Close", Store::Foundation::Vocabulary::IPC::Model::Close::Const),
 
-	("Model_Get", Store::Foundation::Vocabulary::IPC::Model_Get),
+	("Model_Get", Store::Foundation::Vocabulary::IPC::Model::Get::Const),
 
-	("Model_Get_All", Store::Foundation::Vocabulary::IPC::Model_Get_All),
+	("Model_Get_All", Store::Foundation::Vocabulary::IPC::Model::Get_All::Const),
 
-	("Model_Open", Store::Foundation::Vocabulary::IPC::Model_Open),
+	("Model_Open", Store::Foundation::Vocabulary::IPC::Model::Open::Const),
 
-	("Model_Revert", Store::Foundation::Vocabulary::IPC::Model_Revert),
+	("Model_Revert", Store::Foundation::Vocabulary::IPC::Model::Revert::Const),
 
-	("Model_Set_Encoding", Store::Foundation::Vocabulary::IPC::Model_Set_Encoding),
+	("Model_Set_Encoding", Store::Foundation::Vocabulary::IPC::Model::Set_Encoding::Const),
 
-	("Model_Set_Readonly", Store::Foundation::Vocabulary::IPC::Model_Set_Readonly),
+	("Model_Set_Readonly", Store::Foundation::Vocabulary::IPC::Model::Set_Readonly::Const),
 
-	("Model_Update_Content", Store::Foundation::Vocabulary::IPC::Model_Update_Content),
+	("Model_Update_Content", Store::Foundation::Vocabulary::IPC::Model::Update_Content::Const),
 
-	("Native_Open_External", Store::Foundation::Vocabulary::IPC::Native_Open_External),
+	("Native_Open_External", Store::Foundation::Vocabulary::IPC::Native::Open_External::Const),
 
-	("Native_Show_Item_In_Folder", Store::Foundation::Vocabulary::IPC::Native_Show_Item_In_Folder),
+	("Native_Show_Item_In_Folder", Store::Foundation::Vocabulary::IPC::Native::Show_Item_In_Folder::Const),
 
-	("Native_Host_Close_Window", Store::Foundation::Vocabulary::IPC::Native_Host_Close_Window),
+	("Native_Host_Close_Window", Store::Foundation::Vocabulary::IPC::Native_Host::Close_Window::Const),
 
-	("Native_Host_Exit", Store::Foundation::Vocabulary::IPC::Native_Host_Exit),
+	("Native_Host_Exit", Store::Foundation::Vocabulary::IPC::Native_Host::Exit::Const),
 
-	("Native_Host_Find_Free_Port", Store::Foundation::Vocabulary::IPC::Native_Host_Find_Free_Port),
+	("Native_Host_Find_Free_Port", Store::Foundation::Vocabulary::IPC::Native_Host::Find_Free_Port::Const),
 
-	("Native_Host_Focus_Window", Store::Foundation::Vocabulary::IPC::Native_Host_Focus_Window),
+	("Native_Host_Focus_Window", Store::Foundation::Vocabulary::IPC::Native_Host::Focus_Window::Const),
 
-	("Native_Host_Get_Active_Window_ID", Store::Foundation::Vocabulary::IPC::Native_Host_Get_Active_Window_ID),
+	("Native_Host_Get_Active_Window_ID", Store::Foundation::Vocabulary::IPC::Native_Host::Get_Active_Window_ID::Const),
 
-	("Native_Host_Get_Current_Thermal_State", Store::Foundation::Vocabulary::IPC::Native_Host_Get_Current_Thermal_State),
+	("Native_Host_Get_Current_Thermal_State", Store::Foundation::Vocabulary::IPC::Native_Host::Get_Current_Thermal_State::Const),
 
-	("Native_Host_Get_Cursor_Screen_Point", Store::Foundation::Vocabulary::IPC::Native_Host_Get_Cursor_Screen_Point),
+	("Native_Host_Get_Cursor_Screen_Point", Store::Foundation::Vocabulary::IPC::Native_Host::Get_Cursor_Screen_Point::Const),
 
-	("Native_Host_Get_Environment_Paths", Store::Foundation::Vocabulary::IPC::Native_Host_Get_Environment_Paths),
+	("Native_Host_Get_Environment_Paths", Store::Foundation::Vocabulary::IPC::Native_Host::Get_Environment_Paths::Const),
 
-	("Native_Host_Get_OS_Color_Scheme", Store::Foundation::Vocabulary::IPC::Native_Host_Get_OS_Color_Scheme),
+	("Native_Host_Get_OS_Color_Scheme", Store::Foundation::Vocabulary::IPC::Native_Host::Get_OS_Color_Scheme::Const),
 
-	("Native_Host_Get_OS_Properties", Store::Foundation::Vocabulary::IPC::Native_Host_Get_OS_Properties),
+	("Native_Host_Get_OS_Properties", Store::Foundation::Vocabulary::IPC::Native_Host::Get_OS_Properties::Const),
 
-	("Native_Host_Get_OS_Statistics", Store::Foundation::Vocabulary::IPC::Native_Host_Get_OS_Statistics),
+	("Native_Host_Get_OS_Statistics", Store::Foundation::Vocabulary::IPC::Native_Host::Get_OS_Statistics::Const),
 
-	("Native_Host_Get_OS_Virtual_Machine_Hint", Store::Foundation::Vocabulary::IPC::Native_Host_Get_OS_Virtual_Machine_Hint),
+	("Native_Host_Get_OS_Virtual_Machine_Hint", Store::Foundation::Vocabulary::IPC::Native_Host::Get_OS_Virtual_Machine_Hint::Const),
 
-	("Native_Host_Get_Process_ID", Store::Foundation::Vocabulary::IPC::Native_Host_Get_Process_ID),
+	("Native_Host_Get_Process_ID", Store::Foundation::Vocabulary::IPC::Native_Host::Get_Process_ID::Const),
 
-	("Native_Host_Get_System_Idle_State", Store::Foundation::Vocabulary::IPC::Native_Host_Get_System_Idle_State),
+	("Native_Host_Get_System_Idle_State", Store::Foundation::Vocabulary::IPC::Native_Host::Get_System_Idle_State::Const),
 
-	("Native_Host_Get_System_Idle_Time", Store::Foundation::Vocabulary::IPC::Native_Host_Get_System_Idle_Time),
+	("Native_Host_Get_System_Idle_Time", Store::Foundation::Vocabulary::IPC::Native_Host::Get_System_Idle_Time::Const),
 
-	("Native_Host_Get_Web_Socket_Config", Store::Foundation::Vocabulary::IPC::Native_Host_Get_Web_Socket_Config),
+	("Native_Host_Get_Web_Socket_Config", Store::Foundation::Vocabulary::IPC::Native_Host::Get_Web_Socket_Config::Const),
 
-	("Native_Host_Get_Window_Count", Store::Foundation::Vocabulary::IPC::Native_Host_Get_Window_Count),
+	("Native_Host_Get_Window_Count", Store::Foundation::Vocabulary::IPC::Native_Host::Get_Window_Count::Const),
 
-	("Native_Host_Get_Windows", Store::Foundation::Vocabulary::IPC::Native_Host_Get_Windows),
+	("Native_Host_Get_Windows", Store::Foundation::Vocabulary::IPC::Native_Host::Get_Windows::Const),
 
-	("Native_Host_Has_Clipboard", Store::Foundation::Vocabulary::IPC::Native_Host_Has_Clipboard),
+	("Native_Host_Has_Clipboard", Store::Foundation::Vocabulary::IPC::Native_Host::Has_Clipboard::Const),
 
-	("Native_Host_Has_WSL_Feature_Installed", Store::Foundation::Vocabulary::IPC::Native_Host_Has_WSL_Feature_Installed),
+	("Native_Host_Has_WSL_Feature_Installed", Store::Foundation::Vocabulary::IPC::Native_Host::Has_WSL_Feature_Installed::Const),
 
-	("Native_Host_Install_Shell_Command", Store::Foundation::Vocabulary::IPC::Native_Host_Install_Shell_Command),
+	("Native_Host_Install_Shell_Command", Store::Foundation::Vocabulary::IPC::Native_Host::Install_Shell_Command::Const),
 
-	("Native_Host_Is_Admin", Store::Foundation::Vocabulary::IPC::Native_Host_Is_Admin),
+	("Native_Host_Is_Admin", Store::Foundation::Vocabulary::IPC::Native_Host::Is_Admin::Const),
 
-	("Native_Host_Is_Full_Screen", Store::Foundation::Vocabulary::IPC::Native_Host_Is_Full_Screen),
+	("Native_Host_Is_Full_Screen", Store::Foundation::Vocabulary::IPC::Native_Host::Is_Full_Screen::Const),
 
-	("Native_Host_Is_Maximized", Store::Foundation::Vocabulary::IPC::Native_Host_Is_Maximized),
+	("Native_Host_Is_Maximized", Store::Foundation::Vocabulary::IPC::Native_Host::Is_Maximized::Const),
 
-	("Native_Host_Is_On_Battery_Power", Store::Foundation::Vocabulary::IPC::Native_Host_Is_On_Battery_Power),
+	("Native_Host_Is_On_Battery_Power", Store::Foundation::Vocabulary::IPC::Native_Host::Is_On_Battery_Power::Const),
 
-	("Native_Host_Is_Port_Free", Store::Foundation::Vocabulary::IPC::Native_Host_Is_Port_Free),
+	("Native_Host_Is_Port_Free", Store::Foundation::Vocabulary::IPC::Native_Host::Is_Port_Free::Const),
 
-	("Native_Host_Is_Power_Save_Blocker_Started", Store::Foundation::Vocabulary::IPC::Native_Host_Is_Power_Save_Blocker_Started),
+	("Native_Host_Is_Power_Save_Blocker_Started", Store::Foundation::Vocabulary::IPC::Native_Host::Is_Power_Save_Blocker_Started::Const),
 
-	("Native_Host_Is_Running_Under_ARM64_Translation", Store::Foundation::Vocabulary::IPC::Native_Host_Is_Running_Under_ARM64_Translation),
+	("Native_Host_Is_Running_Under_ARM64_Translation", Store::Foundation::Vocabulary::IPC::Native_Host::Is_Running_Under_ARM64_Translation::Const),
 
-	("Native_Host_Is_Window_Always_On_Top", Store::Foundation::Vocabulary::IPC::Native_Host_Is_Window_Always_On_Top),
+	("Native_Host_Is_Window_Always_On_Top", Store::Foundation::Vocabulary::IPC::Native_Host::Is_Window_Always_On_Top::Const),
 
-	("Native_Host_Kill_Process", Store::Foundation::Vocabulary::IPC::Native_Host_Kill_Process),
+	("Native_Host_Kill_Process", Store::Foundation::Vocabulary::IPC::Native_Host::Kill_Process::Const),
 
-	("Native_Host_Load_Certificates", Store::Foundation::Vocabulary::IPC::Native_Host_Load_Certificates),
+	("Native_Host_Load_Certificates", Store::Foundation::Vocabulary::IPC::Native_Host::Load_Certificates::Const),
 
-	("Native_Host_Lookup_Authorization", Store::Foundation::Vocabulary::IPC::Native_Host_Lookup_Authorization),
+	("Native_Host_Lookup_Authorization", Store::Foundation::Vocabulary::IPC::Native_Host::Lookup_Authorization::Const),
 
-	("Native_Host_Lookup_Kerberos_Authorization", Store::Foundation::Vocabulary::IPC::Native_Host_Lookup_Kerberos_Authorization),
+	("Native_Host_Lookup_Kerberos_Authorization", Store::Foundation::Vocabulary::IPC::Native_Host::Lookup_Kerberos_Authorization::Const),
 
-	("Native_Host_Maximize_Window", Store::Foundation::Vocabulary::IPC::Native_Host_Maximize_Window),
+	("Native_Host_Maximize_Window", Store::Foundation::Vocabulary::IPC::Native_Host::Maximize_Window::Const),
 
-	("Native_Host_Merge_All_Window_Tabs", Store::Foundation::Vocabulary::IPC::Native_Host_Merge_All_Window_Tabs),
+	("Native_Host_Merge_All_Window_Tabs", Store::Foundation::Vocabulary::IPC::Native_Host::Merge_All_Window_Tabs::Const),
 
-	("Native_Host_Minimize_Window", Store::Foundation::Vocabulary::IPC::Native_Host_Minimize_Window),
+	("Native_Host_Minimize_Window", Store::Foundation::Vocabulary::IPC::Native_Host::Minimize_Window::Const),
 
-	("Native_Host_Move_Item_To_Trash", Store::Foundation::Vocabulary::IPC::Native_Host_Move_Item_To_Trash),
+	("Native_Host_Move_Item_To_Trash", Store::Foundation::Vocabulary::IPC::Native_Host::Move_Item_To_Trash::Const),
 
-	("Native_Host_Move_Window_Tab_To_New_Window", Store::Foundation::Vocabulary::IPC::Native_Host_Move_Window_Tab_To_New_Window),
+	("Native_Host_Move_Window_Tab_To_New_Window", Store::Foundation::Vocabulary::IPC::Native_Host::Move_Window_Tab_To_New_Window::Const),
 
-	("Native_Host_Move_Window_Top", Store::Foundation::Vocabulary::IPC::Native_Host_Move_Window_Top),
+	("Native_Host_Move_Window_Top", Store::Foundation::Vocabulary::IPC::Native_Host::Move_Window_Top::Const),
 
-	("Native_Host_New_Window_Tab", Store::Foundation::Vocabulary::IPC::Native_Host_New_Window_Tab),
+	("Native_Host_New_Window_Tab", Store::Foundation::Vocabulary::IPC::Native_Host::New_Window_Tab::Const),
 
-	("Native_Host_Notify_Ready", Store::Foundation::Vocabulary::IPC::Native_Host_Notify_Ready),
+	("Native_Host_Notify_Ready", Store::Foundation::Vocabulary::IPC::Native_Host::Notify_Ready::Const),
 
-	("Native_Host_On_Did_Change_Maximize_State", Store::Foundation::Vocabulary::IPC::Native_Host_On_Did_Change_Maximize_State),
+	("Native_Host_On_Did_Change_Maximize_State", Store::Foundation::Vocabulary::IPC::Native_Host::On_Did_Change_Maximize_State::Const),
 
-	("Native_Host_Open_Agents_Window", Store::Foundation::Vocabulary::IPC::Native_Host_Open_Agents_Window),
+	("Native_Host_Open_Agents_Window", Store::Foundation::Vocabulary::IPC::Native_Host::Open_Agents_Window::Const),
 
-	("Native_Host_Open_Auxiliary_Window", Store::Foundation::Vocabulary::IPC::Native_Host_Open_Auxiliary_Window),
+	("Native_Host_Open_Auxiliary_Window", Store::Foundation::Vocabulary::IPC::Native_Host::Open_Auxiliary_Window::Const),
 
-	("Native_Host_Open_Dev_Tools", Store::Foundation::Vocabulary::IPC::Native_Host_Open_Dev_Tools),
+	("Native_Host_Open_Dev_Tools", Store::Foundation::Vocabulary::IPC::Native_Host::Open_Dev_Tools::Const),
 
-	("Native_Host_Open_Dev_Tools_Window", Store::Foundation::Vocabulary::IPC::Native_Host_Open_Dev_Tools_Window),
+	("Native_Host_Open_Dev_Tools_Window", Store::Foundation::Vocabulary::IPC::Native_Host::Open_Dev_Tools_Window::Const),
 
-	("Native_Host_Open_External", Store::Foundation::Vocabulary::IPC::Native_Host_Open_External),
+	("Native_Host_Open_External", Store::Foundation::Vocabulary::IPC::Native_Host::Open_External::Const),
 
-	("Native_Host_Pick_File_And_Open", Store::Foundation::Vocabulary::IPC::Native_Host_Pick_File_And_Open),
+	("Native_Host_Pick_File_And_Open", Store::Foundation::Vocabulary::IPC::Native_Host::Pick_File_And_Open::Const),
 
-	("Native_Host_Pick_File_Folder_And_Open", Store::Foundation::Vocabulary::IPC::Native_Host_Pick_File_Folder_And_Open),
+	("Native_Host_Pick_File_Folder_And_Open", Store::Foundation::Vocabulary::IPC::Native_Host::Pick_File_Folder_And_Open::Const),
 
-	("Native_Host_Pick_Folder_And_Open", Store::Foundation::Vocabulary::IPC::Native_Host_Pick_Folder_And_Open),
+	("Native_Host_Pick_Folder_And_Open", Store::Foundation::Vocabulary::IPC::Native_Host::Pick_Folder_And_Open::Const),
 
-	("Native_Host_Pick_Workspace_And_Open", Store::Foundation::Vocabulary::IPC::Native_Host_Pick_Workspace_And_Open),
+	("Native_Host_Pick_Workspace_And_Open", Store::Foundation::Vocabulary::IPC::Native_Host::Pick_Workspace_And_Open::Const),
 
-	("Native_Host_Position_Window", Store::Foundation::Vocabulary::IPC::Native_Host_Position_Window),
+	("Native_Host_Position_Window", Store::Foundation::Vocabulary::IPC::Native_Host::Position_Window::Const),
 
-	("Native_Host_Quit", Store::Foundation::Vocabulary::IPC::Native_Host_Quit),
+	("Native_Host_Quit", Store::Foundation::Vocabulary::IPC::Native_Host::Quit::Const),
 
-	("Native_Host_Read_Clipboard_Buffer", Store::Foundation::Vocabulary::IPC::Native_Host_Read_Clipboard_Buffer),
+	("Native_Host_Read_Clipboard_Buffer", Store::Foundation::Vocabulary::IPC::Native_Host::Read_Clipboard_Buffer::Const),
 
-	("Native_Host_Read_Clipboard_Find_Text", Store::Foundation::Vocabulary::IPC::Native_Host_Read_Clipboard_Find_Text),
+	("Native_Host_Read_Clipboard_Find_Text", Store::Foundation::Vocabulary::IPC::Native_Host::Read_Clipboard_Find_Text::Const),
 
-	("Native_Host_Read_Clipboard_Text", Store::Foundation::Vocabulary::IPC::Native_Host_Read_Clipboard_Text),
+	("Native_Host_Read_Clipboard_Text", Store::Foundation::Vocabulary::IPC::Native_Host::Read_Clipboard_Text::Const),
 
-	("Native_Host_Read_Image", Store::Foundation::Vocabulary::IPC::Native_Host_Read_Image),
+	("Native_Host_Read_Image", Store::Foundation::Vocabulary::IPC::Native_Host::Read_Image::Const),
 
-	("Native_Host_Relaunch", Store::Foundation::Vocabulary::IPC::Native_Host_Relaunch),
+	("Native_Host_Relaunch", Store::Foundation::Vocabulary::IPC::Native_Host::Relaunch::Const),
 
-	("Native_Host_Reload", Store::Foundation::Vocabulary::IPC::Native_Host_Reload),
+	("Native_Host_Reload", Store::Foundation::Vocabulary::IPC::Native_Host::Reload::Const),
 
-	("Native_Host_Resolve_Proxy", Store::Foundation::Vocabulary::IPC::Native_Host_Resolve_Proxy),
+	("Native_Host_Resolve_Proxy", Store::Foundation::Vocabulary::IPC::Native_Host::Resolve_Proxy::Const),
 
-	("Native_Host_Save_Window_Splash", Store::Foundation::Vocabulary::IPC::Native_Host_Save_Window_Splash),
+	("Native_Host_Save_Window_Splash", Store::Foundation::Vocabulary::IPC::Native_Host::Save_Window_Splash::Const),
 
-	("Native_Host_Set_Background_Throttling", Store::Foundation::Vocabulary::IPC::Native_Host_Set_Background_Throttling),
+	("Native_Host_Set_Background_Throttling", Store::Foundation::Vocabulary::IPC::Native_Host::Set_Background_Throttling::Const),
 
-	("Native_Host_Set_Document_Edited", Store::Foundation::Vocabulary::IPC::Native_Host_Set_Document_Edited),
+	("Native_Host_Set_Document_Edited", Store::Foundation::Vocabulary::IPC::Native_Host::Set_Document_Edited::Const),
 
-	("Native_Host_Set_Minimum_Size", Store::Foundation::Vocabulary::IPC::Native_Host_Set_Minimum_Size),
+	("Native_Host_Set_Minimum_Size", Store::Foundation::Vocabulary::IPC::Native_Host::Set_Minimum_Size::Const),
 
-	("Native_Host_Set_Represented_Filename", Store::Foundation::Vocabulary::IPC::Native_Host_Set_Represented_Filename),
+	("Native_Host_Set_Represented_Filename", Store::Foundation::Vocabulary::IPC::Native_Host::Set_Represented_Filename::Const),
 
-	("Native_Host_Set_Title", Store::Foundation::Vocabulary::IPC::Native_Host_Set_Title),
+	("Native_Host_Set_Title", Store::Foundation::Vocabulary::IPC::Native_Host::Set_Title::Const),
 
-	("Native_Host_Set_Window_Always_On_Top", Store::Foundation::Vocabulary::IPC::Native_Host_Set_Window_Always_On_Top),
+	("Native_Host_Set_Window_Always_On_Top", Store::Foundation::Vocabulary::IPC::Native_Host::Set_Window_Always_On_Top::Const),
 
-	("Native_Host_Show_Item_In_Folder", Store::Foundation::Vocabulary::IPC::Native_Host_Show_Item_In_Folder),
+	("Native_Host_Show_Item_In_Folder", Store::Foundation::Vocabulary::IPC::Native_Host::Show_Item_In_Folder::Const),
 
-	("Native_Host_Show_Message_Box", Store::Foundation::Vocabulary::IPC::Native_Host_Show_Message_Box),
+	("Native_Host_Show_Message_Box", Store::Foundation::Vocabulary::IPC::Native_Host::Show_Message_Box::Const),
 
-	("Native_Host_Show_Next_Window_Tab", Store::Foundation::Vocabulary::IPC::Native_Host_Show_Next_Window_Tab),
+	("Native_Host_Show_Next_Window_Tab", Store::Foundation::Vocabulary::IPC::Native_Host::Show_Next_Window_Tab::Const),
 
-	("Native_Host_Show_Open_Dialog", Store::Foundation::Vocabulary::IPC::Native_Host_Show_Open_Dialog),
+	("Native_Host_Show_Open_Dialog", Store::Foundation::Vocabulary::IPC::Native_Host::Show_Open_Dialog::Const),
 
-	("Native_Host_Show_Previous_Window_Tab", Store::Foundation::Vocabulary::IPC::Native_Host_Show_Previous_Window_Tab),
+	("Native_Host_Show_Previous_Window_Tab", Store::Foundation::Vocabulary::IPC::Native_Host::Show_Previous_Window_Tab::Const),
 
-	("Native_Host_Show_Save_Dialog", Store::Foundation::Vocabulary::IPC::Native_Host_Show_Save_Dialog),
+	("Native_Host_Show_Save_Dialog", Store::Foundation::Vocabulary::IPC::Native_Host::Show_Save_Dialog::Const),
 
-	("Native_Host_Start_Power_Save_Blocker", Store::Foundation::Vocabulary::IPC::Native_Host_Start_Power_Save_Blocker),
+	("Native_Host_Start_Power_Save_Blocker", Store::Foundation::Vocabulary::IPC::Native_Host::Start_Power_Save_Blocker::Const),
 
-	("Native_Host_Stop_Power_Save_Blocker", Store::Foundation::Vocabulary::IPC::Native_Host_Stop_Power_Save_Blocker),
+	("Native_Host_Stop_Power_Save_Blocker", Store::Foundation::Vocabulary::IPC::Native_Host::Stop_Power_Save_Blocker::Const),
 
-	("Native_Host_Toggle_Dev_Tools", Store::Foundation::Vocabulary::IPC::Native_Host_Toggle_Dev_Tools),
+	("Native_Host_Toggle_Dev_Tools", Store::Foundation::Vocabulary::IPC::Native_Host::Toggle_Dev_Tools::Const),
 
-	("Native_Host_Toggle_Full_Screen", Store::Foundation::Vocabulary::IPC::Native_Host_Toggle_Full_Screen),
+	("Native_Host_Toggle_Full_Screen", Store::Foundation::Vocabulary::IPC::Native_Host::Toggle_Full_Screen::Const),
 
-	("Native_Host_Toggle_Window_Always_On_Top", Store::Foundation::Vocabulary::IPC::Native_Host_Toggle_Window_Always_On_Top),
+	("Native_Host_Toggle_Window_Always_On_Top", Store::Foundation::Vocabulary::IPC::Native_Host::Toggle_Window_Always_On_Top::Const),
 
-	("Native_Host_Toggle_Window_Tabs_Bar", Store::Foundation::Vocabulary::IPC::Native_Host_Toggle_Window_Tabs_Bar),
+	("Native_Host_Toggle_Window_Tabs_Bar", Store::Foundation::Vocabulary::IPC::Native_Host::Toggle_Window_Tabs_Bar::Const),
 
-	("Native_Host_Trigger_Paste", Store::Foundation::Vocabulary::IPC::Native_Host_Trigger_Paste),
+	("Native_Host_Trigger_Paste", Store::Foundation::Vocabulary::IPC::Native_Host::Trigger_Paste::Const),
 
-	("Native_Host_Uninstall_Shell_Command", Store::Foundation::Vocabulary::IPC::Native_Host_Uninstall_Shell_Command),
+	("Native_Host_Uninstall_Shell_Command", Store::Foundation::Vocabulary::IPC::Native_Host::Uninstall_Shell_Command::Const),
 
-	("Native_Host_Unmaximize_Window", Store::Foundation::Vocabulary::IPC::Native_Host_Unmaximize_Window),
+	("Native_Host_Unmaximize_Window", Store::Foundation::Vocabulary::IPC::Native_Host::Unmaximize_Window::Const),
 
-	("Native_Host_Update_Touch_Bar", Store::Foundation::Vocabulary::IPC::Native_Host_Update_Touch_Bar),
+	("Native_Host_Update_Touch_Bar", Store::Foundation::Vocabulary::IPC::Native_Host::Update_Touch_Bar::Const),
 
-	("Native_Host_Update_Window_Accent_Color", Store::Foundation::Vocabulary::IPC::Native_Host_Update_Window_Accent_Color),
+	("Native_Host_Update_Window_Accent_Color", Store::Foundation::Vocabulary::IPC::Native_Host::Update_Window_Accent_Color::Const),
 
-	("Native_Host_Update_Window_Controls", Store::Foundation::Vocabulary::IPC::Native_Host_Update_Window_Controls),
+	("Native_Host_Update_Window_Controls", Store::Foundation::Vocabulary::IPC::Native_Host::Update_Window_Controls::Const),
 
-	("Native_Host_Write_Clipboard_Buffer", Store::Foundation::Vocabulary::IPC::Native_Host_Write_Clipboard_Buffer),
+	("Native_Host_Write_Clipboard_Buffer", Store::Foundation::Vocabulary::IPC::Native_Host::Write_Clipboard_Buffer::Const),
 
-	("Native_Host_Write_Clipboard_Find_Text", Store::Foundation::Vocabulary::IPC::Native_Host_Write_Clipboard_Find_Text),
+	("Native_Host_Write_Clipboard_Find_Text", Store::Foundation::Vocabulary::IPC::Native_Host::Write_Clipboard_Find_Text::Const),
 
-	("Native_Host_Write_Clipboard_Text", Store::Foundation::Vocabulary::IPC::Native_Host_Write_Clipboard_Text),
+	("Native_Host_Write_Clipboard_Text", Store::Foundation::Vocabulary::IPC::Native_Host::Write_Clipboard_Text::Const),
 
-	("Native_Managed_Settings_Get_Managed_Settings", Store::Foundation::Vocabulary::IPC::Native_Managed_Settings_Get_Managed_Settings),
+	("Native_Managed_Settings_Get_Managed_Settings", Store::Foundation::Vocabulary::IPC::Native_Managed_Settings::Get_Managed_Settings::Const),
 
-	("Native_Managed_Settings_Update_Policy_Definitions", Store::Foundation::Vocabulary::IPC::Native_Managed_Settings_Update_Policy_Definitions),
+	("Native_Managed_Settings_Update_Policy_Definitions", Store::Foundation::Vocabulary::IPC::Native_Managed_Settings::Update_Policy_Definitions::Const),
 
-	("Notification_End_Progress", Store::Foundation::Vocabulary::IPC::Notification_End_Progress),
+	("Notification_End_Progress", Store::Foundation::Vocabulary::IPC::Notification::End_Progress::Const),
 
-	("Notification_Show", Store::Foundation::Vocabulary::IPC::Notification_Show),
+	("Notification_Show", Store::Foundation::Vocabulary::IPC::Notification::Show::Const),
 
-	("Notification_Show_Progress", Store::Foundation::Vocabulary::IPC::Notification_Show_Progress),
+	("Notification_Show_Progress", Store::Foundation::Vocabulary::IPC::Notification::Show_Progress::Const),
 
-	("Notification_Update_Progress", Store::Foundation::Vocabulary::IPC::Notification_Update_Progress),
+	("Notification_Update_Progress", Store::Foundation::Vocabulary::IPC::Notification::Update_Progress::Const),
 
-	("Output_Append", Store::Foundation::Vocabulary::IPC::Output_Append),
+	("Output_Append", Store::Foundation::Vocabulary::IPC::Output::Append::Const),
 
-	("Process_Get_Arch", Store::Foundation::Vocabulary::IPC::Process_Get_Arch),
+	("Process_Get_Arch", Store::Foundation::Vocabulary::IPC::Process::Get_Arch::Const),
 
-	("Process_Get_CPU_Info", Store::Foundation::Vocabulary::IPC::Process_Get_CPU_Info),
+	("Process_Get_CPU_Info", Store::Foundation::Vocabulary::IPC::Process::Get_CPU_Info::Const),
 
-	("Process_Get_Exec_Path", Store::Foundation::Vocabulary::IPC::Process_Get_Exec_Path),
+	("Process_Get_Exec_Path", Store::Foundation::Vocabulary::IPC::Process::Get_Exec_Path::Const),
 
-	("Process_Get_Memory_Info", Store::Foundation::Vocabulary::IPC::Process_Get_Memory_Info),
+	("Process_Get_Memory_Info", Store::Foundation::Vocabulary::IPC::Process::Get_Memory_Info::Const),
 
-	("Process_Get_PID", Store::Foundation::Vocabulary::IPC::Process_Get_PID),
+	("Process_Get_PID", Store::Foundation::Vocabulary::IPC::Process::Get_PID::Const),
 
-	("Process_Get_Platform", Store::Foundation::Vocabulary::IPC::Process_Get_Platform),
+	("Process_Get_Platform", Store::Foundation::Vocabulary::IPC::Process::Get_Platform::Const),
 
-	("Progress_Begin", Store::Foundation::Vocabulary::IPC::Progress_Begin),
+	("Progress_Begin", Store::Foundation::Vocabulary::IPC::Progress::Begin::Const),
 
-	("Progress_End", Store::Foundation::Vocabulary::IPC::Progress_End),
+	("Progress_End", Store::Foundation::Vocabulary::IPC::Progress::End::Const),
 
-	("Progress_Report", Store::Foundation::Vocabulary::IPC::Progress_Report),
+	("Progress_Report", Store::Foundation::Vocabulary::IPC::Progress::Report::Const),
 
-	("Quick_Input_Show_Input_Box", Store::Foundation::Vocabulary::IPC::Quick_Input_Show_Input_Box),
+	("Quick_Input_Show_Input_Box", Store::Foundation::Vocabulary::IPC::Quick_Input::Show_Input_Box::Const),
 
-	("Quick_Input_Show_Quick_Pick", Store::Foundation::Vocabulary::IPC::Quick_Input_Show_Quick_Pick),
+	("Quick_Input_Show_Quick_Pick", Store::Foundation::Vocabulary::IPC::Quick_Input::Show_Quick_Pick::Const),
 
-	("SCM_Create_Source_Control", Store::Foundation::Vocabulary::IPC::SCM_Create_Source_Control),
+	("SCM_Create_Source_Control", Store::Foundation::Vocabulary::IPC::SCM::Create_Source_Control::Const),
 
-	("SCM_Get_Source_Controls", Store::Foundation::Vocabulary::IPC::SCM_Get_Source_Controls),
+	("SCM_Get_Source_Controls", Store::Foundation::Vocabulary::IPC::SCM::Get_Source_Controls::Const),
 
-	("SCM_Set_Active_Provider", Store::Foundation::Vocabulary::IPC::SCM_Set_Active_Provider),
+	("SCM_Set_Active_Provider", Store::Foundation::Vocabulary::IPC::SCM::Set_Active_Provider::Const),
 
-	("Storage_Close", Store::Foundation::Vocabulary::IPC::Storage_Close),
+	("Storage_Close", Store::Foundation::Vocabulary::IPC::Storage::Close::Const),
 
-	("Storage_Delete", Store::Foundation::Vocabulary::IPC::Storage_Delete),
+	("Storage_Delete", Store::Foundation::Vocabulary::IPC::Storage::Delete::Const),
 
-	("Storage_Get", Store::Foundation::Vocabulary::IPC::Storage_Get),
+	("Storage_Get", Store::Foundation::Vocabulary::IPC::Storage::Get::Const),
 
-	("Storage_Get_Items", Store::Foundation::Vocabulary::IPC::Storage_Get_Items),
+	("Storage_Get_Items", Store::Foundation::Vocabulary::IPC::Storage::Get_Items::Const),
 
-	("Storage_Is_Used", Store::Foundation::Vocabulary::IPC::Storage_Is_Used),
+	("Storage_Is_Used", Store::Foundation::Vocabulary::IPC::Storage::Is_Used::Const),
 
-	("Storage_Keys", Store::Foundation::Vocabulary::IPC::Storage_Keys),
+	("Storage_Keys", Store::Foundation::Vocabulary::IPC::Storage::Keys::Const),
 
-	("Storage_Log_Storage", Store::Foundation::Vocabulary::IPC::Storage_Log_Storage),
+	("Storage_Log_Storage", Store::Foundation::Vocabulary::IPC::Storage::Log_Storage::Const),
 
-	("Storage_On_Did_Change_Items", Store::Foundation::Vocabulary::IPC::Storage_On_Did_Change_Items),
+	("Storage_On_Did_Change_Items", Store::Foundation::Vocabulary::IPC::Storage::On_Did_Change_Items::Const),
 
-	("Storage_Optimize", Store::Foundation::Vocabulary::IPC::Storage_Optimize),
+	("Storage_Optimize", Store::Foundation::Vocabulary::IPC::Storage::Optimize::Const),
 
-	("Storage_Set", Store::Foundation::Vocabulary::IPC::Storage_Set),
+	("Storage_Set", Store::Foundation::Vocabulary::IPC::Storage::Set::Const),
 
-	("Storage_Update_Items", Store::Foundation::Vocabulary::IPC::Storage_Update_Items),
+	("Storage_Update_Items", Store::Foundation::Vocabulary::IPC::Storage::Update_Items::Const),
 
-	("Tasks_Execute_Task", Store::Foundation::Vocabulary::IPC::Tasks_Execute_Task),
+	("Tasks_Execute_Task", Store::Foundation::Vocabulary::IPC::Tasks::Execute_Task::Const),
 
-	("Tasks_Get_Task_Execution", Store::Foundation::Vocabulary::IPC::Tasks_Get_Task_Execution),
+	("Tasks_Get_Task_Execution", Store::Foundation::Vocabulary::IPC::Tasks::Get_Task_Execution::Const),
 
-	("Tasks_Get_Tasks", Store::Foundation::Vocabulary::IPC::Tasks_Get_Tasks),
+	("Tasks_Get_Tasks", Store::Foundation::Vocabulary::IPC::Tasks::Get_Tasks::Const),
 
-	("Terminal_Create", Store::Foundation::Vocabulary::IPC::Terminal_Create),
+	("Terminal_Create", Store::Foundation::Vocabulary::IPC::Terminal::Create::Const),
 
-	("Terminal_Dispose", Store::Foundation::Vocabulary::IPC::Terminal_Dispose),
+	("Terminal_Dispose", Store::Foundation::Vocabulary::IPC::Terminal::Dispose::Const),
 
-	("Terminal_Hide", Store::Foundation::Vocabulary::IPC::Terminal_Hide),
+	("Terminal_Hide", Store::Foundation::Vocabulary::IPC::Terminal::Hide::Const),
 
-	("Terminal_Layout_Info", Store::Foundation::Vocabulary::IPC::Terminal_Layout_Info),
+	("Terminal_Layout_Info", Store::Foundation::Vocabulary::IPC::Terminal::Layout_Info::Const),
 
-	("Terminal_Send_Text", Store::Foundation::Vocabulary::IPC::Terminal_Send_Text),
+	("Terminal_Send_Text", Store::Foundation::Vocabulary::IPC::Terminal::Send_Text::Const),
 
-	("Terminal_Show", Store::Foundation::Vocabulary::IPC::Terminal_Show),
+	("Terminal_Show", Store::Foundation::Vocabulary::IPC::Terminal::Show::Const),
 
-	("Text_Open", Store::Foundation::Vocabulary::IPC::Text_Open),
+	("Text_Open", Store::Foundation::Vocabulary::IPC::Text::Open::Const),
 
-	("Text_File_Read", Store::Foundation::Vocabulary::IPC::Text_File_Read),
+	("Text_File_Read", Store::Foundation::Vocabulary::IPC::Text_File::Read::Const),
 
-	("Text_File_Save", Store::Foundation::Vocabulary::IPC::Text_File_Save),
+	("Text_File_Save", Store::Foundation::Vocabulary::IPC::Text_File::Save::Const),
 
-	("Text_File_Write", Store::Foundation::Vocabulary::IPC::Text_File_Write),
+	("Text_File_Write", Store::Foundation::Vocabulary::IPC::Text_File::Write::Const),
 
-	("Themes_Get_Color_Theme", Store::Foundation::Vocabulary::IPC::Themes_Get_Color_Theme),
+	("Themes_Get_Color_Theme", Store::Foundation::Vocabulary::IPC::Themes::Get_Color_Theme::Const),
 
-	("Tree_Checkbox_Changed", Store::Foundation::Vocabulary::IPC::Tree_Checkbox_Changed),
+	("Tree_Checkbox_Changed", Store::Foundation::Vocabulary::IPC::Tree::Checkbox_Changed::Const),
 
-	("Tree_Collapse_Element", Store::Foundation::Vocabulary::IPC::Tree_Collapse_Element),
+	("Tree_Collapse_Element", Store::Foundation::Vocabulary::IPC::Tree::Collapse_Element::Const),
 
-	("Tree_Expand_Element", Store::Foundation::Vocabulary::IPC::Tree_Expand_Element),
+	("Tree_Expand_Element", Store::Foundation::Vocabulary::IPC::Tree::Expand_Element::Const),
 
-	("Tree_Get_Children", Store::Foundation::Vocabulary::IPC::Tree_Get_Children),
+	("Tree_Get_Children", Store::Foundation::Vocabulary::IPC::Tree::Get_Children::Const),
 
-	("Tree_Has_Resolve", Store::Foundation::Vocabulary::IPC::Tree_Has_Resolve),
+	("Tree_Has_Resolve", Store::Foundation::Vocabulary::IPC::Tree::Has_Resolve::Const),
 
-	("Tree_Reveal", Store::Foundation::Vocabulary::IPC::Tree_Reveal),
+	("Tree_Reveal", Store::Foundation::Vocabulary::IPC::Tree::Reveal::Const),
 
-	("Tree_Selection_Changed", Store::Foundation::Vocabulary::IPC::Tree_Selection_Changed),
+	("Tree_Selection_Changed", Store::Foundation::Vocabulary::IPC::Tree::Selection_Changed::Const),
 
-	("Tree_Visibility_Changed", Store::Foundation::Vocabulary::IPC::Tree_Visibility_Changed),
+	("Tree_Visibility_Changed", Store::Foundation::Vocabulary::IPC::Tree::Visibility_Changed::Const),
 
-	("Update_Apply_Update", Store::Foundation::Vocabulary::IPC::Update_Apply_Update),
+	("Update_Apply_Update", Store::Foundation::Vocabulary::IPC::Update::Apply_Update::Const),
 
-	("Update_Check_For_Updates", Store::Foundation::Vocabulary::IPC::Update_Check_For_Updates),
+	("Update_Check_For_Updates", Store::Foundation::Vocabulary::IPC::Update::Check_For_Updates::Const),
 
-	("Update_Download_Update", Store::Foundation::Vocabulary::IPC::Update_Download_Update),
+	("Update_Download_Update", Store::Foundation::Vocabulary::IPC::Update::Download_Update::Const),
 
-	("Update_Is_Latest_Version", Store::Foundation::Vocabulary::IPC::Update_Is_Latest_Version),
+	("Update_Is_Latest_Version", Store::Foundation::Vocabulary::IPC::Update::Is_Latest_Version::Const),
 
-	("Update_Quit_And_Install", Store::Foundation::Vocabulary::IPC::Update_Quit_And_Install),
+	("Update_Quit_And_Install", Store::Foundation::Vocabulary::IPC::Update::Quit_And_Install::Const),
 
-	("URL_Open_External", Store::Foundation::Vocabulary::IPC::URL_Open_External),
+	("URL_Open_External", Store::Foundation::Vocabulary::IPC::URL::Open_External::Const),
 
-	("URL_Register_External_URI_Opener", Store::Foundation::Vocabulary::IPC::URL_Register_External_URI_Opener),
+	("URL_Register_External_URI_Opener", Store::Foundation::Vocabulary::IPC::URL::Register_External_URI_Opener::Const),
 
-	("Window_Get_Active_Window_Count", Store::Foundation::Vocabulary::IPC::Window_Get_Active_Window_Count),
+	("Window_Get_Active_Window_Count", Store::Foundation::Vocabulary::IPC::Window::Get_Active_Window_Count::Const),
 
-	("Window_Reveal_Range", Store::Foundation::Vocabulary::IPC::Window_Reveal_Range),
+	("Window_Reveal_Range", Store::Foundation::Vocabulary::IPC::Window::Reveal_Range::Const),
 
-	("Window_Set_Title", Store::Foundation::Vocabulary::IPC::Window_Set_Title),
+	("Window_Set_Title", Store::Foundation::Vocabulary::IPC::Window::Set_Title::Const),
 
-	("Workbench_Get_Configuration", Store::Foundation::Vocabulary::IPC::Workbench_Get_Configuration),
+	("Workbench_Get_Configuration", Store::Foundation::Vocabulary::IPC::Workbench::Get_Configuration::Const),
 
-	("Working_Copy_Get_All_Dirty", Store::Foundation::Vocabulary::IPC::Working_Copy_Get_All_Dirty),
+	("Working_Copy_Get_All_Dirty", Store::Foundation::Vocabulary::IPC::Working_Copy::Get_All_Dirty::Const),
 
-	("Working_Copy_Get_Dirty_Count", Store::Foundation::Vocabulary::IPC::Working_Copy_Get_Dirty_Count),
+	("Working_Copy_Get_Dirty_Count", Store::Foundation::Vocabulary::IPC::Working_Copy::Get_Dirty_Count::Const),
 
-	("Working_Copy_Is_Dirty", Store::Foundation::Vocabulary::IPC::Working_Copy_Is_Dirty),
+	("Working_Copy_Is_Dirty", Store::Foundation::Vocabulary::IPC::Working_Copy::Is_Dirty::Const),
 
-	("Working_Copy_Set_Dirty", Store::Foundation::Vocabulary::IPC::Working_Copy_Set_Dirty),
+	("Working_Copy_Set_Dirty", Store::Foundation::Vocabulary::IPC::Working_Copy::Set_Dirty::Const),
 
-	("Workspace_Open_Text_Document", Store::Foundation::Vocabulary::IPC::Workspace_Open_Text_Document),
+	("Workspace_Open_Text_Document", Store::Foundation::Vocabulary::IPC::Workspace::Open_Text_Document::Const),
 
-	("Workspaces_Add_Folder", Store::Foundation::Vocabulary::IPC::Workspaces_Add_Folder),
+	("Workspaces_Add_Folder", Store::Foundation::Vocabulary::IPC::Workspaces::Add_Folder::Const),
 
-	("Workspaces_Add_Recently_Opened", Store::Foundation::Vocabulary::IPC::Workspaces_Add_Recently_Opened),
+	("Workspaces_Add_Recently_Opened", Store::Foundation::Vocabulary::IPC::Workspaces::Add_Recently_Opened::Const),
 
-	("Workspaces_Add_Work_Space_Folders", Store::Foundation::Vocabulary::IPC::Workspaces_Add_Work_Space_Folders),
+	("Workspaces_Add_Work_Space_Folders", Store::Foundation::Vocabulary::IPC::Workspaces::Add_Work_Space_Folders::Const),
 
-	("Workspaces_Clear_Recently_Opened", Store::Foundation::Vocabulary::IPC::Workspaces_Clear_Recently_Opened),
+	("Workspaces_Clear_Recently_Opened", Store::Foundation::Vocabulary::IPC::Workspaces::Clear_Recently_Opened::Const),
 
-	("Workspaces_Create_Untitled_Workspace", Store::Foundation::Vocabulary::IPC::Workspaces_Create_Untitled_Workspace),
+	("Workspaces_Create_Untitled_Workspace", Store::Foundation::Vocabulary::IPC::Workspaces::Create_Untitled_Workspace::Const),
 
-	("Workspaces_Delete_Untitled_Workspace", Store::Foundation::Vocabulary::IPC::Workspaces_Delete_Untitled_Workspace),
+	("Workspaces_Delete_Untitled_Workspace", Store::Foundation::Vocabulary::IPC::Workspaces::Delete_Untitled_Workspace::Const),
 
-	("GitHub_Acquire_Anonymous_Client", Store::Foundation::Vocabulary::IPC::GitHub_Acquire_Anonymous_Client),
+	("GitHub_Acquire_Anonymous_Client", Store::Foundation::Vocabulary::IPC::GitHub::Acquire_Anonymous_Client::Const),
 
-	("GitHub_Acquire_Client", Store::Foundation::Vocabulary::IPC::GitHub_Acquire_Client),
+	("GitHub_Acquire_Client", Store::Foundation::Vocabulary::IPC::GitHub::Acquire_Client::Const),
 
-	("GitHub_Release_Client", Store::Foundation::Vocabulary::IPC::GitHub_Release_Client),
+	("GitHub_Release_Client", Store::Foundation::Vocabulary::IPC::GitHub::Release_Client::Const),
 
-	("GitHub_Request", Store::Foundation::Vocabulary::IPC::GitHub_Request),
+	("GitHub_Request", Store::Foundation::Vocabulary::IPC::GitHub::Request::Const),
 
-	("GitHub_Cancel_Request", Store::Foundation::Vocabulary::IPC::GitHub_Cancel_Request),
+	("GitHub_Cancel_Request", Store::Foundation::Vocabulary::IPC::GitHub::Cancel_Request::Const),
 
-	("GitHub_Credentials_Resolve_Client", Store::Foundation::Vocabulary::IPC::GitHub_Credentials_Resolve_Client),
+	("GitHub_Credentials_Resolve_Client", Store::Foundation::Vocabulary::IPC::GitHub::Credentials_Resolve_Client::Const),
 
-	("GitHub_Credentials_Get_Token", Store::Foundation::Vocabulary::IPC::GitHub_Credentials_Get_Token),
+	("GitHub_Credentials_Get_Token", Store::Foundation::Vocabulary::IPC::GitHub::Credentials_Get_Token::Const),
 
-	("Local_Transcription_Get_Model_Status", Store::Foundation::Vocabulary::IPC::Local_Transcription_Get_Model_Status),
+	("Local_Transcription_Get_Model_Status", Store::Foundation::Vocabulary::IPC::Local_Transcription::Get_Model_Status::Const),
 
-	("Local_Transcription_Import_Model", Store::Foundation::Vocabulary::IPC::Local_Transcription_Import_Model),
+	("Local_Transcription_Import_Model", Store::Foundation::Vocabulary::IPC::Local_Transcription::Import_Model::Const),
 
-	("Local_Transcription_Start", Store::Foundation::Vocabulary::IPC::Local_Transcription_Start),
+	("Local_Transcription_Start", Store::Foundation::Vocabulary::IPC::Local_Transcription::Start::Const),
 
-	("Local_Transcription_Push_Audio", Store::Foundation::Vocabulary::IPC::Local_Transcription_Push_Audio),
+	("Local_Transcription_Push_Audio", Store::Foundation::Vocabulary::IPC::Local_Transcription::Push_Audio::Const),
 
-	("Local_Transcription_Stop", Store::Foundation::Vocabulary::IPC::Local_Transcription_Stop),
+	("Local_Transcription_Stop", Store::Foundation::Vocabulary::IPC::Local_Transcription::Stop::Const),
 
-	("Local_Transcription_Cancel", Store::Foundation::Vocabulary::IPC::Local_Transcription_Cancel),
+	("Local_Transcription_Cancel", Store::Foundation::Vocabulary::IPC::Local_Transcription::Cancel::Const),
 
-	("Language_Model_Endpoint_Describe", Store::Foundation::Vocabulary::IPC::Language_Model_Endpoint_Describe),
+	("Language_Model_Endpoint_Describe", Store::Foundation::Vocabulary::IPC::Language_Model_Endpoint::Describe::Const),
 
-	("Language_Model_Endpoint_Complete", Store::Foundation::Vocabulary::IPC::Language_Model_Endpoint_Complete),
+	("Language_Model_Endpoint_Complete", Store::Foundation::Vocabulary::IPC::Language_Model_Endpoint::Complete::Const),
 ];
