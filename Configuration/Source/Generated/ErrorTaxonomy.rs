@@ -560,11 +560,6 @@ mod Test {
         );
     }
 }
-use std::path::PathBuf;
-use Hosted::ErrorTaxonomy::Entry::Struct as Entry;
-use Hosted::ErrorTaxonomy::Vocabulary::Category::Enum as Category;
-use Hosted::ErrorTaxonomy::Vocabulary::Severity::Enum as Severity;
-use crate::Error::Common::Enum;
 impl Code {
     /// Stable NLS key for the default message template.
     pub fn NLS_Key(self) -> String {
@@ -634,3 +629,8 @@ mod Message_Catalog_Test {
         assert_eq!(Unknown, Code::FileSystemNotFound.Default_Template());
     }
 }
+use std::path::PathBuf;
+use Hosted::ErrorTaxonomy::Entry::Struct as Entry;
+use Hosted::ErrorTaxonomy::Vocabulary::Category::Enum as Category;
+use Hosted::ErrorTaxonomy::Vocabulary::Severity::Enum as Severity;
+use crate::Error::Common::Enum;

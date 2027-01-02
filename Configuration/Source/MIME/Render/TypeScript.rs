@@ -117,9 +117,10 @@ pub fn Fn() -> String {
 	let Lower = Arrow::Fn(
 		"ASCII_Lower",
 		false,
-		&[("Text", "string")],
-		"string",
-		Lower_Body,
+		None,
+		&[Function_Param::New("Text", "string")],
+		Some("string"),
+		ArrowFunctionBody::from(Lower_Body),
 		&Allocator,
 	);
 
@@ -128,8 +129,9 @@ pub fn Fn() -> String {
 	let Bare_Of = Function::Fn(
 		"BareMIMEOf",
 		true,
-		&[("Extension", "string")],
-		"string | undefined",
+		None,
+		&[Function_Param::New("Extension", "string")],
+		Some("string | undefined"),
 		Helper_Body,
 		&Allocator,
 	);
@@ -417,7 +419,7 @@ mod Tests {
 use Hosted::MIME::{Bare, FromExtension::ROWS};
 use Syntactic::TypeScript::{
 	Emit::{
-		Declaration::{Arrow, Function, Typed_Const},
+		Declaration::{Arrow, Function, Function_Param, Typed_Const},
 		Module, Section,
 	},
 	Model::Value::ModelValueEnum as Value,

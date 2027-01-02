@@ -69,8 +69,12 @@
 //!   projection over `Element/Common/Configuration/Source/Surface.rs` and
 //!   `Surface/**/*.rs`, projected from `Common::Notice` (`Carrier::Ontology`)
 //!   rows by `Maintain Codegen Transport`
-//!   (`DeriveTransport::Transport::Project::TypeShape::Render_Rust`) as
+//!   (`DeriveTransport::Transport::Project::TypeShape::Render_Rust`; regen
+//!   `cargo run -q -p Maintain -- Codegen Transport`) as
 //!   `Element/Common/Configuration/Source/Generated/TypeDescriptorCatalog.rs`.
+//!   The module declaration below is enabled once that regeneration writes
+//!   the file, because Common compiles the module and a missing file would
+//!   fail before Maintain can run the generator.
 //!
 //! ## Limits
 //!
@@ -114,6 +118,7 @@ pub mod Contract;
 
 pub mod TransportPolicy;
 
-/// Canonical TypeDescriptor/TypeRegistry projection owned by Maintain Codegen
-/// (Carrier::Ontology rows).
-pub mod TypeDescriptorCatalog;
+// Canonical TypeDescriptor/TypeRegistry projection owned by Maintain Codegen
+// (Carrier::Ontology rows); the generated file is produced by
+// `cargo run -q -p Maintain -- Codegen Transport`. Uncomment once present:
+// pub mod TypeDescriptorCatalog;
