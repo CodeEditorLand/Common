@@ -43,23 +43,23 @@ fn Literal(Default: super::Defaults::Value) -> Value {
 /// Builds the typed `ReadonlyArray<{ readonly Field: string; readonly Value: unknown; readonly Reason: string; }>` annotation.
 fn Annotation() -> Type {
 	Type::Generic(
-		String::from("ReadonlyArray"),
+		"ReadonlyArray".to_string(),
 		vec![Type::Object(vec![
 			Type_Property {
-				Name: String::from("Field"),
-				Type: Type::Named(String::from("string")),
+				Name: "Field".to_string(),
+				Type: Type::Named("string".to_string()),
 				Readonly: true,
 				Optional: false,
 			},
 			Type_Property {
 				Name: String::from("Value"),
-				Type: Type::Named(String::from("unknown")),
+				Type: Type::Named("unknown".to_string()),
 				Readonly: true,
 				Optional: false,
 			},
 			Type_Property {
-				Name: String::from("Reason"),
-				Type: Type::Named(String::from("string")),
+				Name: "Reason".to_string(),
+				Type: Type::Named("string".to_string()),
 				Readonly: true,
 				Optional: false,
 			},
@@ -70,9 +70,9 @@ fn Annotation() -> Type {
 /// Builds one typed default row object (`Field`, `Reason`, `Value` order).
 fn Row(Default: &super::Defaults::Row) -> Value {
 	Value::Object_Spaced(vec![
-		(String::from("Field"), Value::String(Default.Field.to_string())),
+		("Field".to_string(), Value::String(Default.Field.to_string())),
 
-		(String::from("Reason"), Value::String(Default.Reason.to_string())),
+		("Reason".to_string(), Value::String(Default.Reason.to_string())),
 
 		(String::from("Value"), Literal(Default.Value)),
 	])
@@ -97,7 +97,7 @@ pub fn TypeScript() -> String {
 		Constant,
 		Section::Default_Export(
 			None,
-			Value::Reference(String::from("InitDataDefaults")),
+			Value::Reference("InitDataDefaults".to_string()),
 		),
 	];
 
@@ -142,7 +142,7 @@ mod Tests {
 
 				Value::Integer(Inner) => Inner.to_string(),
 
-				Value::Null => String::from("null"),
+				Value::Null => "null".to_string(),
 
 				Value::String(Inner) => Inner.to_string(),
 			};

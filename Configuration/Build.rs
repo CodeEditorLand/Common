@@ -24,12 +24,13 @@
 //!   notes (for example `// @generated ...` or `// Schema version ...`) after
 //!   the banner; JSDoc/TypeScript projections have no leading `//!` block and
 //!   keep the banner first.
-//! - Calls the `Hosted` owner's public renderers
-//!   (`Hosted::ErrorTaxonomy::Render::Rust::Fn`,
-//!   `Hosted::ErrorTaxonomy::Render::TypeScript::Fn`,
-//!   `Hosted::ErrorTaxonomy::Render::TypeScriptConstants::Fn` and
-//!   `Hosted::Provenance::Line::Versioned::Fn`) through the build-dependency;
-//!   it never path-includes Hosted source.
+//! - Calls `Hosted::ErrorTaxonomy::Render::Rust::Fn` (Rust, formatted through
+//!   `Hosted::Code::Pretty`) and `Hosted::Provenance::Line::Versioned::Fn`
+//!   through the build-dependency; it never path-includes Hosted source. The
+//!   ErrorTaxonomy TypeScript renderers live at the consuming layer in
+//!   `Configuration/Source/ErrorTaxonomy/Render/{TypeScript,TypeScriptConstants,TypeScriptMessageCatalog}.rs`
+//!   because `Hosted` sits below `Syntactic`; they read the Hosted row table
+//!   and are path-included below like the MIME TypeScript leaf.
 //! - Emits the generated Common TypeScript bare MIME lookup
 //!   (`TypeScript/Generated/MIME.ts`) from the canonical
 //!   `Substrate/Hosted/Source/MIME/FromExtension.rs` table through Common's
@@ -170,7 +171,7 @@ fn EmitErrorTaxonomy() -> Result<(), Box<dyn std::error::Error>> {
 			let Eliminated: &str = "TypeScript/Function/ErrorTaxonomy.ts";
 			Eliminated
 		},
-		&Hosted::ErrorTaxonomy::Render::TypeScript::Fn(),
+		&ErrorTaxonomyTypeScript::Fn(),
 	)?;
 
 	EmitProjection(
@@ -179,7 +180,7 @@ fn EmitErrorTaxonomy() -> Result<(), Box<dyn std::error::Error>> {
 				"TypeScript/Function/ErrorTaxonomy/Constants.ts";
 			Eliminated
 		},
-		&Hosted::ErrorTaxonomy::Render::TypeScriptConstants::Fn(),
+		&ErrorTaxonomyTypeScriptConstants::Fn(),
 	)?;
 
 	Ok(())
@@ -477,6 +478,18 @@ mod TelemetrySchema;
 
 #[path = "Source/Provider/Registration.rs"]
 mod ProviderRegistration;
+
+#[path = "Source/ErrorTaxonomy/Render/Intern.rs"]
+mod ErrorTaxonomyIntern;
+
+#[path = "Source/ErrorTaxonomy/Render/TypeScript.rs"]
+mod ErrorTaxonomyTypeScript;
+
+#[path = "Source/ErrorTaxonomy/Render/TypeScriptConstants.rs"]
+mod ErrorTaxonomyTypeScriptConstants;
+
+#[path = "Source/ErrorTaxonomy/Render/TypeScriptMessageCatalog.rs"]
+mod ErrorTaxonomyTypeScriptMessageCatalog;
 
 #[path = "Source/Communication/Transport/Policy.rs"]
 mod TransportPolicy;
