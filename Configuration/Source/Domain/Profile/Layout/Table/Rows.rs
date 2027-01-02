@@ -353,15 +353,6 @@ pub const All: &[Row] = &[
 		Relative: ".config/land/generated/ownership/Ownership.toml",
 	},
 	Row {
-		Entry: Entry::GeneratedContributionGraphCertificate,
-
-		Category: Category::Build,
-
-		Base: Base::Repository,
-
-		Relative: ".config/land/generated/contribution-graph/Certificate.json",
-	},
-	Row {
 		Entry: Entry::GeneratedPlatformFreezeCertificate,
 
 		Category: Category::Build,

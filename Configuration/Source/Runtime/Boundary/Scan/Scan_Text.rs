@@ -28,7 +28,7 @@ pub fn Fn(Text: &str) -> Vec<(usize, &'static str)> {
 
 		let Code = super::Code_Of::Fn(Line);
 
-		for Token in super::super::Rule::ForbiddenTokens::Const {
+		for &Token in super::super::Rule::ForbiddenTokens::Const {
 			if Contains_Token(Code, Token) {
 				Out.push((Index + 1, Token));
 			}

@@ -4,9 +4,8 @@
 ///
 /// The one authored table (47 rows): Mountain's route lookups import it
 /// directly, Vine's `Route::Table::Profiles` re-exports it; Maintain's
-/// `Build::Resolution::Route::Parse`,
-/// `Derive::Transport::Extract::Entry::CommonRoute` and
-/// `Implementation::Derive::Fn` read it directly.
+/// `Build::Resolution::Route::Parse` and
+/// `Derive::Transport::Extract::Entry::CommonRoute` read it directly.
 pub const Const: [(&str, &str); 47] = [
 	// Existing profiles.
 	("bundler-preparation", "Bundled"),

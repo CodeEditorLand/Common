@@ -25,10 +25,9 @@
 //! - `MUST` keep these literal tuple tables as the single authored source:
 //!   Mountain's route lookups (`Route::Lookup::{Preset, Profile_Route,
 //!   Overlay_Route}`), Vine's `Route::Table::{Profiles, Overlays}` views and
-//!   Maintain's `Build::Resolution::Route::Parse`,
-//!   `Derive::Transport::Extract::Entry::CommonRoute` and
-//!   `Implementation::Derive::Fn` read or re-export these files instead of
-//!   maintaining parallel copies.
+//!   Maintain's `Build::Resolution::Route::Parse` and
+//!   `Derive::Transport::Extract::Entry::CommonRoute` read or re-export these
+//!   files instead of maintaining parallel copies.
 //!
 //! ## Limits
 //!

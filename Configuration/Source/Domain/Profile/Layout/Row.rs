@@ -203,9 +203,6 @@ pub enum Entry {
 	/// The generated ownership table.
 	GeneratedOwnershipFile,
 
-	/// The generated contribution-graph certificate.
-	GeneratedContributionGraphCertificate,
-
 	/// The generated platform-freeze certificate.
 	GeneratedPlatformFreezeCertificate,
 
@@ -274,7 +271,6 @@ impl Entry {
 		Entry::GeneratedAliasesFile,
 		Entry::GeneratedKnowledgeDCEDirectory,
 		Entry::GeneratedOwnershipFile,
-		Entry::GeneratedContributionGraphCertificate,
 		Entry::GeneratedPlatformFreezeCertificate,
 		Entry::BuiltinExtensionCacheDirectory,
 		Entry::ProductManifest,
@@ -370,10 +366,6 @@ impl Entry {
 			},
 
 			Entry::GeneratedOwnershipFile => "GeneratedOwnershipFile",
-
-			Entry::GeneratedContributionGraphCertificate => {
-				"GeneratedContributionGraphCertificate"
-			},
 
 			Entry::GeneratedPlatformFreezeCertificate => {
 				"GeneratedPlatformFreezeCertificate"

@@ -86,14 +86,6 @@ pub mod GeneratedOwnershipFile {
 	);
 }
 
-/// The generated contribution-graph certificate.
-pub mod GeneratedContributionGraphCertificate {
-	/// The generated contribution-graph certificate.
-	pub const Const: &str = super::super::Resolve::Relative(
-		super::super::Entry::GeneratedContributionGraphCertificate,
-	);
-}
-
 /// The generated platform-freeze certificate.
 pub mod GeneratedPlatformFreezeCertificate {
 	/// The generated platform-freeze certificate.

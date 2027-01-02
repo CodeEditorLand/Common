@@ -1,7 +1,7 @@
 //! # Common::Boundary::Rule::ForbiddenDeps: research/driver crates the product build must never depend on
 
 /// Research/driver crates the product build must never depend on.
-pub const Const: [&str; 17] = [
+pub const Const: &'static [&str] = &[
 	"Water",
 	"Schema",
 	"Policy",

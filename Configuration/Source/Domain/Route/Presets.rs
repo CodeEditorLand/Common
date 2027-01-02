@@ -3,9 +3,8 @@
 /// Named route presets, sorted by name.
 ///
 /// The one authored table: Mountain's route lookups import it directly;
-/// Maintain's `Build::Resolution::Route::Parse`,
-/// `Derive::Transport::Extract::Entry::CommonRoute` and
-/// `Implementation::Derive::Fn` read it directly.
+/// Maintain's `Build::Resolution::Route::Parse` and
+/// `Derive::Transport::Extract::Entry::CommonRoute` read it directly.
 pub const Const: [(&str, &str, &str, &str, &str, &str); 23] = [
 	(
 		"Bundled",

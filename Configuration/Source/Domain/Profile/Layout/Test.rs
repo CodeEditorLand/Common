@@ -147,10 +147,6 @@ fn NamedConstantsDeriveFromRows() {
 			super::Entry::GeneratedOwnershipFile,
 		),
 		(
-			super::Build::GeneratedContributionGraphCertificate::Const,
-			super::Entry::GeneratedContributionGraphCertificate,
-		),
-		(
 			super::Build::GeneratedPlatformFreezeCertificate::Const,
 			super::Entry::GeneratedPlatformFreezeCertificate,
 		),
