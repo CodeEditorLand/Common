@@ -23,7 +23,7 @@
 //!   `Priority::Name::Fn` and `Priority::FromName::Fn` expose the same
 //!   spelling.
 //! - `Vocabulary::Plane::VocabularyPlane` names the owning product plane as a
-//!   typed view of `Store::Foundation::Vocabulary::Plane`; `Plane::AsStr` and
+//!   typed view of `Store::Foundation::Contracts::Vocabulary::Plane`; `Plane::AsStr` and
 //!   `FromStr` read the Store vocabulary constants so the spellings cannot
 //!   drift.
 //! - `Vocabulary::ShapeSource::VocabularyShapeSource` names where a shape is
@@ -49,7 +49,7 @@
 //!   WebSocket family and this module does not widen it.
 //! - The reference structs (`ProxyRef`, `HandlerRef`, `EffectClaimRef`) are
 //!   keys into their owning tables, not copies of
-//!   `Store::Contract::Proxy::Type`, `HandlerRegistry` rows or
+//!   `Store::Contract::Surface::Proxy::Type`, `HandlerRegistry` rows or
 //!   `Rest::Fact::Upstream::EffectClaims::Contract::Row::Struct`.
 //! - The row types are plain declarations: `Validate` owns consistency checks
 //!   and `Lookup` owns resolution; nothing here dispatches or encodes.
