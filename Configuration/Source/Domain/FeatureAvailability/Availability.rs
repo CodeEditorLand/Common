@@ -32,31 +32,11 @@ Carrier::Define_Closed_Enum!(
 
 impl Availability {
 	/// Stable key used in generated tables, JSON artifacts and diagnostics.
-	pub fn Key(&self) -> &'static str {
-		match self {
-			Availability::Native => "Native",
-
-			Availability::Reactor => "Reactor",
-
-			Availability::Legacy => "Legacy",
-
-			Availability::Echo => "Echo",
-
-			Availability::UpstreamShim => "UpstreamShim",
-
-			Availability::Extension => "Extension",
-
-			Availability::Cocoon => "Cocoon",
-
-			Availability::Unavailable => "Unavailable",
-
-			Availability::Degraded => "Degraded",
-		}
-	}
+	pub fn Key(&self) -> &'static str { Availability::As_Str(*self) }
 
 	/// Parses a canonical key; an unknown key returns `None`.
 	pub fn Parse(Value: &str) -> Option<Availability> {
-		Availability::ALL.iter().copied().find(|Each| Each.Key() == Value)
+		Availability::From_Str(Value)
 	}
 
 	/// Whether this state is an explicit degraded fallback.
