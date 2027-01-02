@@ -1,0 +1,16 @@
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub enum {{Name}} {
+{{Variants}}}
+
+impl {{Name}} {
+	/// Every value in table order.
+	pub const All:&'static [{{Name}}] = &[
+{{All}}	];
+
+	/// Canonical spelling.
+	pub const fn As_Str(self) -> &'static str {
+		match self {
+{{Arms}}		}
+	}
+}
+

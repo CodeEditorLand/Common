@@ -1,0 +1,60 @@
+/**
+ * # TransportPolicy: generated transport envelope, framing, correlation, cancellation, error, backpressure and coalescing policy
+ *
+ * Projected from `Common::Transport::Policy` and `Common::IPC::Channel` by Common's build script.
+ * Consume through `@codeeditorland/common/Generated/TransportPolicy.js`. Do not edit by hand.
+ *
+ * ## Contract
+ *
+ * - The carrier, envelope-field and coalescing policy rows and resolvers live in `TransportPolicy/Policy.ts` and are re-exported here for existing consumers.
+ * - `CHANNEL_POLICIES` holds one row per Common IPC channel wire; `ResolveChannel` returns it.
+ * - The limit constants are the single authored frame, queue, budget and timeout numbers; they live in `TransportPolicy/Constants.ts` and are re-exported here for constant-only consumers.
+ *
+ * ## Limits
+ *
+ * - Declares policy only; carrier adapters own their I/O loops.
+ */
+
+import {
+	Backpressure,
+	TransportCarrier,
+	Coalescing,
+} from "./TransportPolicy/Policy.js";
+
+export * from "./TransportPolicy/Policy.js";
+
+export interface ChannelPolicy {
+	readonly Wire: string;
+
+	readonly TransportCarrier: TransportCarrier;
+
+	readonly Backpressure: Backpressure;
+
+	readonly Capacity: number;
+
+	readonly Coalescing: Coalescing;
+}
+
+const CHANNEL_WIRES: readonly string[] = [
+{{Wires}}];
+
+const CHANNEL_ORDER: readonly number[] = [
+{{Order}}];
+
+export const CHANNEL_POLICIES: readonly ChannelPolicy[] = CHANNEL_WIRES.map((Wire) => ({ Wire, TransportCarrier: TransportCarrier.TauriIPC, Backpressure: Backpressure.DropOldest, Capacity: 1024, Coalescing: Coalescing.None }));
+
+export const ResolveChannel = (Wire: string): ChannelPolicy | undefined => {
+	let Low = 0;
+	let High = CHANNEL_ORDER.length - 1;
+	while (Low <= High) {
+		const Middle = (Low + High) >>> 1;
+		const Index = CHANNEL_ORDER[Middle]!;
+		const Current = CHANNEL_WIRES[Index]!;
+		if (Current === Wire) return CHANNEL_POLICIES[Index];
+		if (Current < Wire) Low = Middle + 1;
+		else High = Middle - 1;
+	}
+	return undefined;
+};
+
+export * from "./TransportPolicy/Constants.js";

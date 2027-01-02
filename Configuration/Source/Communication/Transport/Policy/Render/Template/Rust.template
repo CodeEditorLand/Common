@@ -1,0 +1,459 @@
+//! # TransportPolicy: generated transport envelope, framing, correlation, cancellation, error, backpressure and coalescing policy
+//!
+//! Projected from `Common::Transport::Policy` and `Common::IPC::Channel` by Common's build script;
+//! consume through `Common::Generated::TransportPolicy`. Do not edit by hand.
+//!
+//! ## Contract
+//!
+//! - `TRANSPORT_CARRIER_POLICIES` holds one row per carrier; `ResolveTransportCarrier` returns its row.
+//! - `ENVELOPE_FIELDS` holds one row per carrier field role; `ResolveField` returns it.
+//! - `COALESCING_POLICIES` holds the coalescable renderer channels; `ResolveCoalescing` returns a row.
+//! - `CHANNEL_POLICIES` holds one row per Common IPC channel wire; `ResolveChannel` returns it.
+//! - The limit constants are the single authored frame, queue, budget and timeout numbers.
+//!
+//! ## Limits
+//!
+//! - Declares policy only; carrier adapters own their I/O loops.
+
+/// Schema identifier stamped into the projection.
+pub const Schema:&str = {{Schema}};
+
+/// Projection version.
+pub const Version:&str = {{Version}};
+
+{{Enums}}/// One carrier's policy row.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct TransportCarrierPolicy {
+	/// The carrier.
+	pub TransportCarrier:TransportCarrier,
+
+	/// How the carrier frames messages.
+	pub Framing:Framing,
+
+	/// Which envelope schema the carrier carries.
+	pub Envelope:EnvelopeKind,
+
+	/// How responses are correlated.
+	pub Correlation:Correlation,
+
+	/// How in-flight work is cancelled.
+	pub Cancellation:Cancellation,
+
+	/// What error payload the carrier returns.
+	pub ErrorShape:ErrorShape,
+
+	/// What a slow consumer sees.
+	pub Backpressure:Backpressure,
+
+	/// Backpressure capacity; zero only for `None`.
+	pub Capacity:u32,
+
+	/// How repeated notifications may be folded.
+	pub Coalescing:Coalescing,
+}
+
+{{Carrier_Columns}}const fn Build_TransportCarriers() -> [TransportCarrierPolicy; {{Carrier_Count}}] {
+	let mut Rows:[TransportCarrierPolicy; {{Carrier_Count}}] = [TransportCarrierPolicy {
+		TransportCarrier:TransportCarrier::gRPC,
+		Framing:Framing::gRPCLengthPrefixed,
+		Envelope:EnvelopeKind::Vine,
+		Correlation:Correlation::RequestIdentifier,
+		Cancellation:Cancellation::gRPCCancel,
+		ErrorShape:ErrorShape::RPCError,
+		Backpressure:Backpressure::Bounded,
+		Capacity:0,
+		Coalescing:Coalescing::None,
+	}; {{Carrier_Count}}];
+
+	let mut Index = 0usize;
+
+	while Index < {{Carrier_Count}} {
+		Rows[Index] = TransportCarrierPolicy {
+			TransportCarrier:TransportCarrier::All[CARRIER_CARRIER[Index] as usize],
+			Framing:Framing::All[CARRIER_FRAMING[Index] as usize],
+			Envelope:EnvelopeKind::All[CARRIER_ENVELOPE[Index] as usize],
+			Correlation:Correlation::All[CARRIER_CORRELATION[Index] as usize],
+			Cancellation:Cancellation::All[CARRIER_CANCELLATION[Index] as usize],
+			ErrorShape:ErrorShape::All[CARRIER_ERROR_SHAPE[Index] as usize],
+			Backpressure:Backpressure::All[CARRIER_BACKPRESSURE[Index] as usize],
+			Capacity:CARRIER_CAPACITY[Index],
+			Coalescing:Coalescing::All[CARRIER_COALESCING[Index] as usize],
+		};
+
+		Index += 1;
+	}
+
+	Rows
+}
+
+/// Every carrier policy row in `TransportCarrier::All` order.
+pub const TRANSPORT_CARRIER_POLICIES:&[TransportCarrierPolicy] = &Build_TransportCarriers();
+
+/// Resolve one carrier's policy row.
+pub fn ResolveTransportCarrier(Value:TransportCarrier) -> &'static TransportCarrierPolicy {
+	&TRANSPORT_CARRIER_POLICIES[Value as usize]
+}
+
+/// One envelope field row.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct EnvelopeField {
+	/// The carrier whose envelope declares the field.
+	pub TransportCarrier:TransportCarrier,
+
+	/// The semantic role of the field.
+	pub Role:FieldRole,
+
+	/// The wire field name.
+	pub Field:&'static str,
+
+	/// The wire value type.
+	pub Type:&'static str,
+
+	/// Whether the field may be absent.
+	pub Optional:bool,
+}
+
+/// Shared transport-policy string pool for envelope field/type and coalescing channel names.
+const STRINGS:&[&'static str] = &[
+{{Strings}}];
+
+const fn Text(Pool:&[&'static str], Column:&[u16], Index:usize) -> &'static str {
+	Pool[Column[Index] as usize]
+}
+
+{{Envelope_Columns}}const fn Build_Envelope_Fields() -> [EnvelopeField; {{Envelope_Count}}] {
+	let mut Rows:[EnvelopeField; {{Envelope_Count}}] = [EnvelopeField {
+		TransportCarrier:TransportCarrier::gRPC,
+		Role:FieldRole::Correlation,
+		Field:"",
+		Type:"",
+		Optional:false,
+	}; {{Envelope_Count}}];
+
+	let mut Index = 0usize;
+
+	while Index < {{Envelope_Count}} {
+		Rows[Index] = EnvelopeField {
+			TransportCarrier:TransportCarrier::All[ENVELOPE_CARRIER[Index] as usize],
+			Role:FieldRole::All[ENVELOPE_ROLE[Index] as usize],
+			Field:Text(STRINGS, ENVELOPE_FIELD, Index),
+			Type:Text(STRINGS, ENVELOPE_TYPE, Index),
+			Optional:ENVELOPE_OPTIONAL[Index] != 0,
+		};
+
+		Index += 1;
+	}
+
+	Rows
+}
+
+/// Every envelope field row in carrier then role order.
+pub const ENVELOPE_FIELDS:&[EnvelopeField] = &Build_Envelope_Fields();
+
+/// Envelope field indices sorted by carrier then role for binary-search lookup.
+const ENVELOPE_ORDER:&[u16] = &[
+{{Envelope_Order}}];
+
+/// Resolve one envelope field row.
+pub fn ResolveField(TransportCarrier:TransportCarrier, Role:FieldRole) -> Option<&'static EnvelopeField> {
+	let Key = (TransportCarrier as usize, Role as usize);
+	let mut Low = 0usize;
+	let mut High = ENVELOPE_ORDER.len();
+	while Low < High {
+		let Middle = (Low + High) / 2;
+		let Index = ENVELOPE_ORDER[Middle] as usize;
+		let Row = &ENVELOPE_FIELDS[Index];
+		let Current = (Row.TransportCarrier as usize, Row.Role as usize);
+		if Current == Key {
+			return Some(Row);
+		}
+		if Current < Key {
+			Low = Middle + 1;
+		} else {
+			High = Middle;
+		}
+	}
+	None
+}
+
+/// One coalescable channel policy row.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct CoalescingPolicy {
+	/// The renderer event channel.
+	pub Channel:&'static str,
+
+	/// The merge mode.
+	pub Mode:Coalescing,
+
+	/// Maximum pending envelopes before the caller emits inline.
+	pub Capacity:u32,
+
+	/// Maximum delay from the first buffered event to its flush.
+	pub WindowMilliseconds:u32,
+
+	/// Maximum envelopes folded into one flush pass.
+	pub MaxItems:u32,
+
+	/// Maximum estimated payload bytes folded into one flush pass.
+	pub MaxBytes:u32,
+}
+
+{{Coalescing_Columns}}const fn Build_Coalescing() -> [CoalescingPolicy; {{Coalescing_Count}}] {
+	let mut Rows:[CoalescingPolicy; {{Coalescing_Count}}] = [CoalescingPolicy {
+		Channel:"",
+		Mode:Coalescing::MergeByKey,
+		Capacity:0,
+		WindowMilliseconds:0,
+		MaxItems:0,
+		MaxBytes:0,
+	}; {{Coalescing_Count}}];
+
+	let mut Index = 0usize;
+
+	while Index < {{Coalescing_Count}} {
+		Rows[Index] = CoalescingPolicy {
+			Channel:Text(STRINGS, COALESCING_CHANNEL, Index),
+			Mode:Coalescing::All[COALESCING_MODE[Index] as usize],
+			Capacity:COALESCING_CAPACITY[Index],
+			WindowMilliseconds:COALESCING_WINDOW_MILLISECONDS[Index],
+			MaxItems:COALESCING_MAX_ITEMS[Index],
+			MaxBytes:COALESCING_MAX_BYTES[Index],
+		};
+
+		Index += 1;
+	}
+
+	Rows
+}
+
+/// Every coalescable renderer channel row.
+pub const COALESCING_POLICIES:&[CoalescingPolicy] = &Build_Coalescing();
+
+/// Coalescing policy indices sorted by channel for binary-search lookup.
+const COALESCING_ORDER:&[u16] = &[
+{{Coalescing_Order}}];
+
+/// Resolve one coalescable channel policy row.
+pub fn ResolveCoalescing(Channel:&str) -> Option<&'static CoalescingPolicy> {
+	let mut Low = 0usize;
+	let mut High = COALESCING_ORDER.len();
+	while Low < High {
+		let Middle = (Low + High) / 2;
+		let Index = COALESCING_ORDER[Middle] as usize;
+		let Row = &COALESCING_POLICIES[Index];
+		let Current = Row.Channel;
+		if Current == Channel {
+			return Some(Row);
+		}
+		if Current < Channel {
+			Low = Middle + 1;
+		} else {
+			High = Middle;
+		}
+	}
+	None
+}
+
+/// One Common IPC channel's policy row.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct ChannelPolicy {
+	/// The channel wire string.
+	pub Wire:&'static str,
+
+	/// The carrier.
+	pub TransportCarrier:TransportCarrier,
+
+	/// What a slow consumer sees.
+	pub Backpressure:Backpressure,
+
+	/// Backpressure capacity in frames or messages.
+	pub Capacity:u32,
+
+	/// How repeated notifications may be folded.
+	pub Coalescing:Coalescing,
+}
+
+/// Every Common IPC channel wire in registry order.
+const CHANNEL_WIRES:&[&str] = &[
+{{Wires}}];
+
+/// Wire indices sorted by exact wire string for binary-search lookup.
+const CHANNEL_ORDER:&[u16] = &[
+{{Channel_Order}}];
+
+const fn Build_Channels() -> [ChannelPolicy; {{Channel_Count}}] {
+	let mut Rows:[ChannelPolicy; {{Channel_Count}}] = [ChannelPolicy {
+		Wire:"",
+		TransportCarrier:TransportCarrier::TauriIPC,
+		Backpressure:Backpressure::DropOldest,
+		Capacity:1024,
+		Coalescing:Coalescing::None,
+	}; {{Channel_Count}}];
+
+	let mut Index = 0usize;
+
+	while Index < {{Channel_Count}} {
+		Rows[Index] = ChannelPolicy {
+			Wire:CHANNEL_WIRES[Index],
+			TransportCarrier:TransportCarrier::TauriIPC,
+			Backpressure:Backpressure::DropOldest,
+			Capacity:1024,
+			Coalescing:Coalescing::None,
+		};
+
+		Index += 1;
+	}
+
+	Rows
+}
+
+/// Every Common IPC channel's policy row in registry order.
+pub const CHANNEL_POLICIES:&[ChannelPolicy] = &Build_Channels();
+
+/// Resolve one channel policy row by its wire string.
+pub fn ResolveChannel(Wire:&str) -> Option<&'static ChannelPolicy> {
+	let mut Low = 0usize;
+	let mut High = CHANNEL_ORDER.len();
+	while Low < High {
+		let Middle = (Low + High) / 2;
+		let Index = CHANNEL_ORDER[Middle] as usize;
+		let Current = CHANNEL_WIRES[Index];
+		if Current == Wire {
+			return Some(&CHANNEL_POLICIES[Index]);
+		}
+		if Current < Wire {
+			Low = Middle + 1;
+		} else {
+			High = Middle;
+		}
+	}
+	None
+}
+
+/// gRPC frame header size in bytes (flag plus length).
+pub const gRPC_FRAME_HEADER_BYTES:usize = 5;
+
+/// gRPC frame length offset in bytes.
+pub const gRPC_FRAME_LENGTH_OFFSET:usize = 1;
+
+/// gRPC frame length width in bytes.
+pub const gRPC_FRAME_LENGTH_BYTES:usize = 4;
+
+/// gRPC uncompressed message frame flag.
+pub const gRPC_FRAME_FLAG_MESSAGE:u8 = 0;
+
+/// gRPC-Web trailer frame flag.
+pub const gRPC_FRAME_FLAG_TRAILERS:u8 = 0x80;
+
+/// Connect end-stream frame flag.
+pub const gRPC_FRAME_FLAG_END_STREAM:u8 = 2;
+
+/// Length-prefixed framing header size in bytes.
+pub const LENGTH_PREFIX_HEADER_BYTES:usize = 4;
+
+/// gRPC outbound sink capacity per multiplexer.
+pub const gRPC_SINK_CAPACITY:usize = 1024;
+
+/// gRPC concurrent connection ceiling.
+pub const gRPC_MAX_CONNECTIONS:usize = 100;
+
+/// gRPC concurrent pending request ceiling.
+pub const gRPC_MAX_PENDING_REQUESTS:usize = 4096;
+
+/// gRPC concurrent reverse-RPC task ceiling.
+pub const gRPC_MAX_REVERSE_TASKS:usize = 64;
+
+/// Largest encoded gRPC message in bytes (4 MiB).
+pub const gRPC_MAX_MESSAGE_BYTES:usize = 4 * 1024 * 1024;
+
+/// Default gRPC request timeout in milliseconds.
+pub const gRPC_DEFAULT_REQUEST_TIMEOUT_MILLISECONDS:u64 = 5_000;
+
+/// Total gRPC connect budget in milliseconds.
+pub const gRPC_CONNECT_BUDGET_MILLISECONDS:u64 = 30_000;
+
+/// gRPC accepted-connection slot wait in milliseconds.
+pub const gRPC_CONNECTION_TIMEOUT_MILLISECONDS:u64 = 30_000;
+
+/// How long a gRPC cancellation frame may wait for queue capacity.
+pub const gRPC_CANCEL_BUDGET_MILLISECONDS:u64 = 1_000;
+
+/// How long a gRPC notification may wait for queue capacity.
+pub const gRPC_NOTIFY_BUDGET_MILLISECONDS:u64 = 5_000;
+
+/// Bounded gRPC notification coalescer queue capacity.
+pub const gRPC_NOTIFICATION_QUEUE_CAPACITY:usize = 1024;
+
+/// Tauri IPC outbound queue capacity while the connection is down.
+pub const TAURI_OUTBOUND_QUEUE_CAPACITY:usize = 1024;
+
+/// Tauri renderer coalescer pending envelope capacity.
+pub const TAURI_COALESCE_CAPACITY:usize = 4096;
+
+/// Tauri renderer coalescer flush window in milliseconds.
+pub const TAURI_COALESCE_WINDOW_MILLISECONDS:u64 = 8;
+
+/// Tauri renderer coalescer maximum envelopes per flush pass.
+pub const TAURI_COALESCE_MAX_ITEMS:usize = 4096;
+
+/// Tauri renderer coalescer maximum estimated payload bytes per flush pass.
+pub const TAURI_COALESCE_MAX_BYTES:usize = 8 * 1024 * 1024;
+
+/// Tauri invoke command carrying one request.
+pub const TAURI_REQUEST_COMMAND:&str = "MountainIPCInvoke";
+
+/// Tauri invoke command carrying one received message or cancel envelope.
+pub const TAURI_RECEIVE_COMMAND:&str = "MountainIPCReceiveMessage";
+
+/// Tauri command and event carrying one framed channel message.
+pub const TAURI_CHANNEL_FRAME_COMMAND:&str = "MountainChannelFrame";
+
+/// Tombstone registry channel stamped on a Wind cancel envelope.
+pub const TAURI_CANCEL_CHANNEL:&str = "wind";
+
+/// Cancel envelope kind.
+pub const TAURI_CANCEL_KIND:&str = "Cancel";
+
+/// Cancel envelope type.
+pub const TAURI_CANCEL_TYPE:&str = "cancel";
+/// Tauri request correlation field.
+pub const TAURI_CORRELATION_FIELD:&str = "correlationID";
+
+/// Tauri request method field.
+pub const TAURI_METHOD_FIELD:&str = "method";
+
+/// Tauri request parameters field.
+pub const TAURI_PARAMETERS_FIELD:&str = "params";
+
+/// Tauri optional origin field.
+pub const TAURI_ORIGIN_FIELD:&str = "Origin";
+
+/// Tauri cancel envelope channel field.
+pub const TAURI_CANCEL_CHANNEL_FIELD:&str = "channel";
+
+/// Tauri cancel envelope kind field.
+pub const TAURI_CANCEL_KIND_FIELD:&str = "Kind";
+
+/// Tauri cancel envelope type field.
+pub const TAURI_CANCEL_TYPE_FIELD:&str = "Type";
+
+/// Tauri cancel envelope correlation field.
+pub const TAURI_CANCEL_CORRELATION_FIELD:&str = "CorrelationID";
+
+/// Tauri cancel envelope reason field.
+pub const TAURI_CANCEL_REASON_FIELD:&str = "Reason";
+
+/// WebSocket request correlation field.
+pub const WEB_SOCKET_ID_FIELD:&str = "id";
+
+/// WebSocket request method field.
+pub const WEB_SOCKET_METHOD_FIELD:&str = "method";
+
+/// WebSocket request parameters field.
+pub const WEB_SOCKET_PARAMETERS_FIELD:&str = "params";
+
+/// WebSocket response result field.
+pub const WEB_SOCKET_RESULT_FIELD:&str = "result";
+
+/// WebSocket response error field.
+pub const WEB_SOCKET_ERROR_FIELD:&str = "error";

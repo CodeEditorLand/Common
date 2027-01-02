@@ -1,0 +1,5 @@
+export const {{Name}} = {
+{{Variants}}} as const;
+
+export type {{Name}} = (typeof {{Name}})[keyof typeof {{Name}}];
+
