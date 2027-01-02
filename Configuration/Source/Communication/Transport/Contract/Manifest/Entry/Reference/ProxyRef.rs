@@ -1,6 +1,6 @@
 //! # Transport::Manifest::Entry::Reference::ProxyRef: a reference to one extension-host RPC proxy
 
-/// A reference to one extension-host RPC proxy (`Store::Contract::Proxy::Type`
+/// A reference to one extension-host RPC proxy (`Store::Contract::Surface::Proxy::Type`
 /// key).
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct ReferenceProxyRef {
