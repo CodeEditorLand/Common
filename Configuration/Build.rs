@@ -499,6 +499,9 @@ mod TelemetrySchema;
 #[path = "Source/Provider/Registration.rs"]
 mod ProviderRegistration;
 
+#[path = "Source/ErrorTaxonomy/Render/Emit.rs"]
+mod ErrorTaxonomyEmit;
+
 #[path = "Source/ErrorTaxonomy/Render/Intern.rs"]
 mod ErrorTaxonomyIntern;
 
