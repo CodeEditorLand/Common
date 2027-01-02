@@ -51,14 +51,19 @@
 
 #![allow(dead_code)]
 
+#[path = "Descriptor/DomMirrorChannels.rs"]
 pub mod DomMirrorChannels;
 
+#[path = "Descriptor/Macro.rs"]
 pub mod Macro;
 
+#[path = "Descriptor/Row.rs"]
 pub mod Row;
 
+#[path = "Descriptor/Table.rs"]
 pub mod Table;
 
+#[path = "Descriptor/Validate.rs"]
 pub mod Validate;
 
 pub use Row::{Binding, CommandArg, CommandSpec, Direction, Dispatch, Kind, Priority, Renderer, Route};

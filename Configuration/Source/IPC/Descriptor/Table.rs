@@ -37,7 +37,7 @@
 
 use super::Macro::DefineIpcDescriptors;
 
-use super::Row::{self, CommandArg, CommandSpec, Kind, Priority, Route};
+use super::Row::{self, CommandArg, CommandSpec, Dispatch, Kind, Priority, Route};
 
 DefineIpcDescriptors! {
 	Row::Channel_Owned("CocoonExtensionActivated", "cocoon:extensionActivated", Priority::Normal, Dispatch::CocoonBridge, "Cocoon::Notify/Request bridge", false),
