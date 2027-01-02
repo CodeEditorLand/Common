@@ -11,9 +11,14 @@ pub const Const: &[(&str, &str, &str, &str)] = &[
 	("import.meta.env.Render", "Render", "true", "Env"),
 	// Telemetry kill switch and OTLP wiring shared with Mountain / Cocoon.
 	("import.meta.env.Capture", "Capture", "true", "Env"),
-	// The literal stays because Derive::Define::Extract accepts string literals
-	// only; Common::Telemetry::Configuration::Defaults::Default_Pipe::Const owns the endpoint.
-	("import.meta.env.Pipe", "Pipe", "http://127.0.0.1:4318", "Env"),
+	// The endpoint is owned by Common::Telemetry::Configuration::Defaults::Default_Pipe::Const;
+	// Derive::Define::Extract resolves this named constant through the module tree.
+	(
+		"import.meta.env.Pipe",
+		"Pipe",
+		crate::Communication::Telemetry::Configuration::Defaults::Default_Pipe::Const,
+		"Env",
+	),
 	("import.meta.env.Emit", "Emit", "true", "Env"),
 	("import.meta.env.Trace", "Trace", "all", "Env"),
 	// Diagnostic flags (`.env.Land.Diagnostics`).
