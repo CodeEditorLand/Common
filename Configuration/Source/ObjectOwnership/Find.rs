@@ -11,12 +11,6 @@
 //! - Static table lookup only; every family in `Family::Enum::ALL` has exactly
 //!   one row (enforced by `Validate::Table`).
 
-use super::{
-	Family::ObjectOwnershipFamilyEnumType as Family,
-	Row::Row,
-	Table::Rows,
-};
-
 /// Returns the authored row for `Family`.
 pub fn Fn(Family: Family) -> Option<&'static Row> {
 	Rows.iter().find(|Row| Row.Family == Family)
@@ -26,3 +20,9 @@ pub fn Fn(Family: Family) -> Option<&'static Row> {
 pub fn By_Slug(Slug: &str) -> Option<&'static Row> {
 	Family::From_Str(Slug).and_then(Fn)
 }
+
+use super::{
+	Family::ObjectOwnershipFamilyEnumType as Family,
+	Row::Row,
+	Table::Rows,
+};

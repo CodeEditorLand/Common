@@ -19,8 +19,6 @@
 //!   projection.
 //! - Does not type-check the TypeScript; Common's `tsc` does.
 
-use super::Table::Rows;
-
 /// JSDoc module header emitted before the rendered TypeScript body.
 const TypeScript_Header: &str = r#"/**
  * # Common/TypeScript/Generated/PathLayout.ts: generated path-layout constants, categories and validation helper.
@@ -175,3 +173,5 @@ pub fn Fn() -> String {
 }
 
 use std::fmt::Write as _;
+
+use super::Table::Rows;

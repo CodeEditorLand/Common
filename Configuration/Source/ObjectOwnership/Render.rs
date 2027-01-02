@@ -18,8 +18,6 @@
 //!   first. It does not read the runtime registries; the generator and
 //!   validator check their paths and symbols against the repository root.
 
-use super::{Row::Row, Table::Rows};
-
 /// Renders the generated Rust projection.
 pub fn Rust() -> String {
 	let mut Output = String::from(
@@ -329,3 +327,5 @@ export const AuditObjectOwnershipDomHandles = (
 }
 
 use std::fmt::Write as _;
+
+use super::{Row::Row, Table::Rows};

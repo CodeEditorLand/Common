@@ -13,8 +13,6 @@
 //! - The caller supplies `Lookup`; this owner never reads the process
 //!   environment itself.
 
-use super::{Error::EndpointErrorEnum as Error, Row::Row, Validate};
-
 /// Resolves the effective port for one service.
 pub fn Fn<Lookup>(
 	Rows: &[Row],
@@ -54,3 +52,5 @@ where
 
 	Ok(Row.DefaultPort)
 }
+
+use super::{Error::EndpointErrorEnum as Error, Row::Row, Validate};

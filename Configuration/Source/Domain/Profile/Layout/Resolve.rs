@@ -15,13 +15,6 @@
 //!
 //! - Does not resolve absolute roots, create directories or check existence.
 
-use std::path::{Path, PathBuf};
-
-use super::{
-	Row::{Base, Entry},
-	Table::Rows,
-};
-
 /// Returns the table-relative path of one entry.
 pub const fn Relative(Entry: Entry) -> &'static str {
 	let mut Index = 0;
@@ -54,3 +47,10 @@ pub const fn BaseOf(Entry: Entry) -> Base {
 
 /// Joins `Root` once with the entry's table-relative path.
 pub fn Join(Root: &Path, Entry: Entry) -> PathBuf { Root.join(Relative(Entry)) }
+
+use std::path::{Path, PathBuf};
+
+use super::{
+	Row::{Base, Entry},
+	Table::Rows,
+};

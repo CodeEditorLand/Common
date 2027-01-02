@@ -74,27 +74,6 @@ pub mod Policy;
 /// Priority lane name helpers and the serde adapter.
 pub mod Priority;
 
-pub use Policy::{
-	Backpressure::PolicyBackpressureRow as Backpressure,
-	Cancellation::PolicyCancellationRow as Cancellation,
-	Reconnect::PolicyReconnect as Reconnect,
-};
-pub use Priority::{
-	FromName::Fn as PriorityFromName,
-	Name::Fn as PriorityName,
-};
-pub use Reference::{
-	ChannelID::ReferenceChannelID as ChannelID,
-	EffectClaimRef::ReferenceEffectClaimRef as EffectClaimRef,
-	HandlerRef::ReferenceHandlerRef as HandlerRef,
-	ProxyRef::ReferenceProxyRef as ProxyRef,
-	ShapeRef::ReferenceShapeRef as ShapeRef,
-};
-pub use Row::{
-	Channel::RowChannelRow as ChannelBody,
-	Entry::RowEntryRow as EntryBody,
-};
-
 /// Validates one transport manifest entry Body through its Kind hook.
 pub fn Validate_Entry_Body(Body: &EntryBody) -> Result<(), String> {
 	Body.Validate()
@@ -347,6 +326,26 @@ pub fn Delivery_Of(Row: &ChannelRow) -> crate::Notice::NoticeChannelDelivery {
 	Row.Channel.Delivery_Of()
 }
 
+pub use Policy::{
+	Backpressure::PolicyBackpressureRow as Backpressure,
+	Cancellation::PolicyCancellationRow as Cancellation,
+	Reconnect::PolicyReconnect as Reconnect,
+};
+pub use Priority::{
+	FromName::Fn as PriorityFromName,
+	Name::Fn as PriorityName,
+};
+pub use Reference::{
+	ChannelID::ReferenceChannelID as ChannelID,
+	EffectClaimRef::ReferenceEffectClaimRef as EffectClaimRef,
+	HandlerRef::ReferenceHandlerRef as HandlerRef,
+	ProxyRef::ReferenceProxyRef as ProxyRef,
+	ShapeRef::ReferenceShapeRef as ShapeRef,
+};
+pub use Row::{
+	Channel::RowChannelRow as ChannelBody,
+	Entry::RowEntryRow as EntryBody,
+};
 pub use Vocabulary::{
 	BackpressureMode::VocabularyBackpressureMode as BackpressureMode,
 	ChannelKind::VocabularyChannelKindEnum as ChannelKind,

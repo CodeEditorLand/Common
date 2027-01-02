@@ -18,10 +18,6 @@
 //! - DOM handles are lexical conventions; the ledger records the association
 //!   and audits observed handles; it does not query the DOM.
 
-use Hosted::Object::Key::ID_Is_Valid;
-
-use super::Row::Row;
-
 /// Canonical `<Family>:<ID>` registry key.
 pub fn Key(Row: &Row, ID: &str) -> String {
 	Hosted::Object::Key::Key::New(Row.Family.As_Str(), ID).Text()
@@ -64,3 +60,7 @@ pub fn Prefix_Is_Valid(Prefix: &str) -> bool {
 				|| Character == ':'
 		})
 }
+
+use Hosted::Object::Key::ID_Is_Valid;
+
+use super::Row::Row;

@@ -46,19 +46,6 @@
 //! - Domain subjects and aliases only; the generic core is owned by
 //!   `Substrate/Carrier`.
 
-pub use ::Carrier::*;
-/// Canonical closed-family macros re-exported for every Common/Element
-/// closed family.
-pub use ::Carrier::{
-	Define_Closed_Enum,
-
-	Define_Closed_Module,
-
-	Define_Closed_Verb_Table,
-
-	Define_Container_Kind,
-};
-
 /// Builds one domain Kind subject with the canonical slots, optional Columns
 /// and optional body validation hook.
 ///
@@ -299,3 +286,16 @@ mod Test {
 		assert!(Row.Measure_Text().contains("container SurfaceDescriptor:"));
 	}
 }
+
+pub use ::Carrier::*;
+/// Canonical closed-family macros re-exported for every Common/Element
+/// closed family.
+pub use ::Carrier::{
+	Define_Closed_Enum,
+
+	Define_Closed_Module,
+
+	Define_Closed_Verb_Table,
+
+	Define_Container_Kind,
+};

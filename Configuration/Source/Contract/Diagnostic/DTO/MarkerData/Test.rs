@@ -2,8 +2,6 @@
 //!
 //! Wire-shape tests for `MarkerData`.
 
-use super::DTOMarkerData;
-
 /// `ModelVersionID` serialises as `modelVersionId` (VS Code `IMarkerData`) and
 /// both the canonical and legacy spellings deserialise.
 #[test]
@@ -44,3 +42,5 @@ fn ModelVersionIDFieldUsesCamelCaseWireName() {
 
 	assert_eq!(Legacy.ModelVersionID, Some(7));
 }
+
+use super::DTOMarkerData;

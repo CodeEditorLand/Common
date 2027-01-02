@@ -30,8 +30,6 @@
 //! - SideCar Serve's `8145` default stays local to SideCar (a single-host CLI
 //!   default, not a cross-Element endpoint row).
 
-use super::Row::Row;
-
 /// The one authored endpoint table.
 pub const Rows: &[Row] = &[
 	Row {
@@ -155,3 +153,5 @@ pub const Rows: &[Row] = &[
 		Owner: "Mist/Mountain",
 	},
 ];
+
+use super::Row::Row;

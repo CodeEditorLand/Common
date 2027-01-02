@@ -18,11 +18,6 @@
 //!
 //! - Does not touch the filesystem; proves table integrity only.
 
-use super::{
-	Row::{Base, Category, Entry, Row},
-	Table::Rows,
-};
-
 /// Validates the one path-layout table.
 pub fn Fn() -> Result<(), String> {
 	if Rows::All.len() != Entry::All.len() {
@@ -141,3 +136,8 @@ fn Validate_Base(Row: &Row) -> Result<(), String> {
 
 	Ok(())
 }
+
+use super::{
+	Row::{Base, Category, Entry, Row},
+	Table::Rows,
+};

@@ -85,8 +85,8 @@ pub mod Product;
 /// repository-relative test and verification outputs
 pub mod TestOutput;
 
-pub use Row::{Base, Category, Entry};
-
 #[cfg(test)]
 #[path = "Layout/Test.rs"]
 mod Test;
+
+pub use Row::{Base, Category, Entry};

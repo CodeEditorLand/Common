@@ -2,12 +2,6 @@
 //!
 //! Run explicitly with `cargo test -p Common --lib FeatureAvailability`.
 
-use super::{
-	Availability::Availability,
-	Resolve,
-	SelectProfile::{self, Candidate},
-};
-
 fn CompiledFrom(Names: &'static [&'static str]) -> impl Fn(&str) -> bool {
 	move |Name| Names.iter().any(|Each| *Each == Name)
 }
@@ -340,3 +334,9 @@ fn select_profile_falls_back_to_the_largest_compiled_intersection() {
 fn select_profile_returns_none_for_an_empty_candidate_list() {
 	assert_eq!(SelectProfile::Fn(&[], &CompiledFrom(&[]), None), None);
 }
+
+use super::{
+	Availability::Availability,
+	Resolve,
+	SelectProfile::{self, Candidate},
+};

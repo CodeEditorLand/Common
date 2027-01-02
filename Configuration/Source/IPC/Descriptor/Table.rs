@@ -35,10 +35,6 @@
 //!   remain live until task-247/task-248 cutover; generated projections and
 //!   CodegenSync/DeriveHandler readers are not yet switched to this table.
 
-use super::Macro::DefineIpcDescriptors;
-
-use super::Row::{self, CommandArg, CommandSpec, Dispatch, Kind, Priority, Route};
-
 DefineIpcDescriptors! {
 	Row::Channel_Owned("CocoonExtensionActivated", "cocoon:extensionActivated", Priority::Normal, Dispatch::CocoonBridge, "Cocoon::Notify/Request bridge", false),
 	Row::Channel_Owned("CocoonExtensionHostMessage", "cocoon:extensionHostMessage", Priority::High, Dispatch::CocoonBridge, "Cocoon::Notify/Request bridge", false),
@@ -1381,3 +1377,7 @@ pub fn Alias_By_Variant(Variant: &str) -> Option<&'static str> {
 		.find(|Each| Each.Kind == Kind::AliasSpelling && Each.Variant == Variant)
 		.map(|Each| Each.Target)
 }
+
+use super::Macro::DefineIpcDescriptors;
+
+use super::Row::{self, CommandArg, CommandSpec, Dispatch, Kind, Priority, Route};

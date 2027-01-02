@@ -65,8 +65,6 @@ mod RecordSuccess;
 /// Records a failed request, potentially opening the circuit.
 mod RecordFailure;
 
-use std::sync::Arc;
-
 impl std::fmt::Debug for ContractCircuitBreaker {
 	fn fmt(&self, Formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
 		Formatter
@@ -79,3 +77,5 @@ impl std::fmt::Debug for ContractCircuitBreaker {
 			.finish()
 	}
 }
+
+use std::sync::Arc;

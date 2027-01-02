@@ -11,10 +11,6 @@
 //!
 //! - O(rows²); the table is a handful of rows.
 
-use bbtree::unsync::BBTreeSet;
-
-use super::{Error::EndpointErrorEnum as Error, Row::Row};
-
 /// Validates the endpoint table.
 pub fn Fn(Rows: &[Row]) -> Result<(), Error> {
 	let mut Services: BBTreeSet<&str> = BBTreeSet::new();
@@ -66,3 +62,7 @@ pub fn Fn(Rows: &[Row]) -> Result<(), Error> {
 
 	Ok(())
 }
+
+use bbtree::unsync::BBTreeSet;
+
+use super::{Error::EndpointErrorEnum as Error, Row::Row};

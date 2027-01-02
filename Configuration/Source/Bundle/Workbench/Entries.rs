@@ -15,6 +15,6 @@ pub mod Electron;
 
 pub mod File;
 
-pub use File::Const as FileConst;
-
 pub mod Sessions;
+
+pub use File::Const as FileConst;

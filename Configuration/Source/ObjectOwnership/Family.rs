@@ -17,8 +17,6 @@
 //! - The family vocabulary is compile-time data; runtime registrations live in
 //!   `Hosted::Object::Registry::Registry`.
 
-use std::fmt::{Display, Formatter, Result as Format_Result};
-
 // One owned object family.
 Carrier::Define_Closed_Enum!(
 	ObjectOwnershipFamilyEnumType,
@@ -59,3 +57,5 @@ impl Display for ObjectOwnershipFamilyEnumType {
 		Output.write_str(self.As_Str())
 	}
 }
+
+use std::fmt::{Display, Formatter, Result as Format_Result};

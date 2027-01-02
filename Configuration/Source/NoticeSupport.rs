@@ -135,21 +135,6 @@ pub type Fact = crate::Surface::Descriptor::Struct;
 /// Typed upstream fact alias.
 pub type Upstream = crate::Surface::Descriptor::Struct;
 
-/// One platform signature gate row: re-export of the canonical Domain
-/// graph row (one owner per concept).
-pub use crate::Domain::PlatformSignature::Graph::{
-	PlatformSignature,
-
-	PlatformSignatureSchema,
-};
-/// One update signature policy row: re-export of the canonical Domain
-/// graph row (one owner per concept).
-pub use crate::Domain::UpdateSignature::Graph::{
-	UpdateSignature,
-
-	UpdateSignatureSchema,
-};
-
 /// Typed set of Notice rows.
 pub type NoticeSet<Subject = crate::Notice::SurfaceKind> =
 	Vec<crate::Notice::Row<Subject>>;
@@ -216,101 +201,6 @@ pub struct NoticeCompositionView {
 	/// Member Notice rows.
 	pub Members: Vec<crate::Notice::Row<crate::Notice::SurfaceKind>>,
 }
-
-pub use crate::Notice::{
-	Atom,
-	AuditFacet,
-	BufferFacet,
-	Carrier,
-	Channel,
-	ChannelKindValue,
-	ChannelNotice,
-	ChannelSubject,
-	Children,
-	CompatibilityFacet,
-	CompositionFacet,
-	ConflictFacet,
-	Container,
-	ContainerBody,
-	ContainerChangeSet,
-	ContainerCount,
-	ContainerDelta,
-	ContainerDiff,
-	ContainerDimension,
-	ContainerDistribution,
-	ContainerFields,
-	ContainerGraph,
-	ContainerHistogram,
-	ContainerKind,
-	ContainerMeasure,
-	ContainerQuantity,
-	ContainerRange,
-	ContainerRate,
-	ContainerRatio,
-	ContainerRef,
-	ContainerSample,
-	ContainerScore,
-	ContainerSeries,
-	ContainerSpan,
-	ContainerUnit,
-	ContainerWeight,
-	ContainerWindow,
-	Contains,
-	ContainsLink,
-	DeliveryFacet,
-	DiagnosticsFacet,
-	Edge,
-	Entity,
-	EntityCarrier,
-	EntityKind,
-	EntitySort,
-	EnvironmentFacet,
-	ExtensionFacet,
-	FacetRow,
-	Facets,
-	FacetsFacet,
-	FeatureFacet,
-	IdentityAccessFacet,
-	IdentityFacet,
-	Item,
-	KnowledgeFacet,
-	LifecycleFacet,
-	Link,
-	LinkRow,
-	LocalizationFacet,
-	Members,
-	MetadataFacet,
-	Nest,
-	NoFacets,
-	NoticeChannel,
-	ObservationFacet,
-	PartOf,
-	PartOfLink,
-	PerformanceFacet,
-	Placeholder,
-	PlaceholderFields,
-	PlaceholderKind,
-	PlaceholderState,
-	PresentationFacet,
-	ProcessFacet,
-	Relation,
-	RelationKind,
-	RelationRow,
-	RelationSubject,
-	Row,
-	SecurityFacet,
-	SessionFacet,
-	Sort,
-	SortKind,
-	TestEvidenceFacet,
-	Universe,
-	UniverseFields,
-	UniverseSubject,
-	VersionFacet,
-};
-// Canonical channel route/delivery rows are owned by crate::Notice
-// (task-206); re-exported, no local copy.
-pub use crate::Notice::{NoticeChannelDelivery, NoticeChannelRoute};
 
 /// Gate over channel route rows.
 pub trait NoticeChannelGate {
@@ -855,6 +745,114 @@ mod Test {
 	}
 }
 
+/// One platform signature gate row: re-export of the canonical Domain
+/// graph row (one owner per concept).
+pub use crate::Domain::PlatformSignature::Graph::{
+	PlatformSignature,
+
+	PlatformSignatureSchema,
+};
+/// One update signature policy row: re-export of the canonical Domain
+/// graph row (one owner per concept).
+pub use crate::Domain::UpdateSignature::Graph::{
+	UpdateSignature,
+
+	UpdateSignatureSchema,
+};
+pub use crate::Notice::{
+	Atom,
+	AuditFacet,
+	BufferFacet,
+	Carrier,
+	Channel,
+	ChannelKindValue,
+	ChannelNotice,
+	ChannelSubject,
+	Children,
+	CompatibilityFacet,
+	CompositionFacet,
+	ConflictFacet,
+	Container,
+	ContainerBody,
+	ContainerChangeSet,
+	ContainerCount,
+	ContainerDelta,
+	ContainerDiff,
+	ContainerDimension,
+	ContainerDistribution,
+	ContainerFields,
+	ContainerGraph,
+	ContainerHistogram,
+	ContainerKind,
+	ContainerMeasure,
+	ContainerQuantity,
+	ContainerRange,
+	ContainerRate,
+	ContainerRatio,
+	ContainerRef,
+	ContainerSample,
+	ContainerScore,
+	ContainerSeries,
+	ContainerSpan,
+	ContainerUnit,
+	ContainerWeight,
+	ContainerWindow,
+	Contains,
+	ContainsLink,
+	DeliveryFacet,
+	DiagnosticsFacet,
+	Edge,
+	Entity,
+	EntityCarrier,
+	EntityKind,
+	EntitySort,
+	EnvironmentFacet,
+	ExtensionFacet,
+	FacetRow,
+	Facets,
+	FacetsFacet,
+	FeatureFacet,
+	IdentityAccessFacet,
+	IdentityFacet,
+	Item,
+	KnowledgeFacet,
+	LifecycleFacet,
+	Link,
+	LinkRow,
+	LocalizationFacet,
+	Members,
+	MetadataFacet,
+	Nest,
+	NoFacets,
+	NoticeChannel,
+	ObservationFacet,
+	PartOf,
+	PartOfLink,
+	PerformanceFacet,
+	Placeholder,
+	PlaceholderFields,
+	PlaceholderKind,
+	PlaceholderState,
+	PresentationFacet,
+	ProcessFacet,
+	Relation,
+	RelationKind,
+	RelationRow,
+	RelationSubject,
+	Row,
+	SecurityFacet,
+	SessionFacet,
+	Sort,
+	SortKind,
+	TestEvidenceFacet,
+	Universe,
+	UniverseFields,
+	UniverseSubject,
+	VersionFacet,
+};
+// Canonical channel route/delivery rows are owned by crate::Notice
+// (task-206); re-exported, no local copy.
+pub use crate::Notice::{NoticeChannelDelivery, NoticeChannelRoute};
 use crate::Notice::{
 	ContainerRow,
 	ContextFields,

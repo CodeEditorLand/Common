@@ -1,20 +1,5 @@
 //! # Configuration::Update::Test: numeric target decoding and option forwarding
 
-use std::sync::{Arc, Mutex};
-
-use async_trait::async_trait;
-use serde_json::{Value, json};
-
-use crate::{
-	Configuration::{
-		DTO::{Overrides, Target},
-		Provider,
-	},
-	Environment,
-	Error::Common,
-};
-use super::Fn as Update;
-
 /// Records the arguments the update effect forwarded to the provider.
 #[derive(Default)]
 struct RecordingProvider {
@@ -144,3 +129,18 @@ async fn UnknownNumericTargetIsRefusedBeforeTheProviderRuns() {
 		assert!(Provider.Last.lock().expect("lock").is_none());
 	}
 }
+
+use std::sync::{Arc, Mutex};
+
+use async_trait::async_trait;
+use serde_json::{Value, json};
+
+use crate::{
+	Configuration::{
+		DTO::{Overrides, Target},
+		Provider,
+	},
+	Environment,
+	Error::Common,
+};
+use super::Fn as Update;

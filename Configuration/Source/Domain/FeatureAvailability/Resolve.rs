@@ -26,8 +26,6 @@
 //!   synthetic gates and run in production over the generated manifest's
 //!   `Compiled` function.
 
-use super::Availability::Availability;
-
 /// The runtime resolution of one feature row.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Resolution {
@@ -141,3 +139,5 @@ pub fn Fn(
 		Degraded: false,
 	}
 }
+
+use super::Availability::Availability;

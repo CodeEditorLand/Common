@@ -26,11 +26,6 @@
 //!   freshness check remains task-249/347/353 (folded by deletion/simplification,
 //!   not a new gate from this owner).
 
-use std::collections::{BTreeMap, BTreeSet};
-
-use super::Row::{self, Binding, Dispatch, Kind, Renderer, Route};
-use super::Table;
-
 fn Route_Tag(Route: Route) -> &'static str {
 	match Route {
 		Route::Alias { .. } => "Alias",
@@ -363,3 +358,7 @@ pub fn Rows(Input: &[Row::Struct]) -> Vec<String> {
 /// Validate the authored descriptor table.
 pub fn Fn() -> Vec<String> { Rows(Table::Rows()) }
 
+use std::collections::{BTreeMap, BTreeSet};
+
+use super::Row::{self, Binding, Dispatch, Kind, Renderer, Route};
+use super::Table;
