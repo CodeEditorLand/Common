@@ -31,7 +31,7 @@ fn Fn() {
 		{
 			assert_eq!(
 				Value, *Wire,
-				"Store::Foundation::Vocabulary::IPC::{Name} = {Value:?} disagrees with \
+				"Store::Foundation::Contracts::Vocabulary::IPC::{Name} = {Value:?} disagrees with \
 				 Channel::{VariantName} = {Wire:?}"
 			);
 
@@ -45,7 +45,7 @@ fn Fn() {
 
 	assert_eq!(
 		Shared, 434,
-		"expected 434 Store::Foundation::Vocabulary::IPC constants to share a \
+		"expected 434 Store::Foundation::Contracts::Vocabulary::IPC constants to share a \
 		 Channel wire; update this ledger with the registry"
 	);
 

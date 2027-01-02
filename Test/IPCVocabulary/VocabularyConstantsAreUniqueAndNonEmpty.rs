@@ -8,12 +8,12 @@ fn Fn() {
 	for (Name, Value) in Constants {
 		assert!(
 			!Value.is_empty(),
-			"Store::Foundation::Vocabulary::IPC::{Name} is empty"
+			"Store::Foundation::Contracts::Vocabulary::IPC::{Name} is empty"
 		);
 
 		assert!(
 			Seen.insert(*Value),
-			"duplicate Store::Foundation::Vocabulary::IPC value {Value:?} at {Name}"
+			"duplicate Store::Foundation::Contracts::Vocabulary::IPC value {Value:?} at {Name}"
 		);
 	}
 
