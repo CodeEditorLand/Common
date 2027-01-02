@@ -10,6 +10,11 @@
 //!   dotted keys.
 //! - `Facades_Of::Fn(Text) -> Vec<(usize, String)>`: cross-plane `pub use`
 //!   facade lines parsed from product source with `syn`.
+//!
+//! ## Limits
+//!
+//! - Dependency table names and headers resolve through
+//!   `Hosted::Workspace::Dependency_Sections`; no local section list lives here.
 
 /// Line-numbered hits of a forbidden token in code lines.
 pub mod Scan_Text;
@@ -23,9 +28,3 @@ pub mod Facades_Of;
 /// Returns the code part of `Line`: everything before the first `//` that is
 /// outside a string or char literal.
 mod Code_Of;
-
-/// Whether `Section` is one of Cargo's dependency table headers.
-mod Dependency_Section;
-
-/// Whether `Parent` is a dependency table header without brackets.
-mod Dependency_Parent;
