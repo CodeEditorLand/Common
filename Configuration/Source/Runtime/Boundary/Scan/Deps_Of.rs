@@ -20,7 +20,7 @@ pub fn Fn(Manifest: &str) -> Vec<String> {
 			{
 				if let Some((Parent, Name)) = Header.rsplit_once('.') {
 					if super::super::Rule::ForbiddenDeps::Const.contains(&Name)
-						&& super::Dependency_Parent::Fn(Parent)
+						&& Hosted::Workspace::Dependency_Sections::Is_Parent(Parent)
 					{
 						Out.push(format!("{}:{}", Trimmed, Name));
 					}
@@ -32,7 +32,7 @@ pub fn Fn(Manifest: &str) -> Vec<String> {
 			continue;
 		}
 
-		if !super::Dependency_Section::Fn(&Section) {
+		if !Hosted::Workspace::Dependency_Sections::Is_Header(&Section) {
 			continue;
 		}
 
