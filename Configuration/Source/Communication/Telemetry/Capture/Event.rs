@@ -28,10 +28,10 @@ pub fn Try_Fn(
 	EventName: &str,
 
 	Properties: Option<Vec<(&str, &str)>>,
-) -> Result<(), crate::Telemetry::Schema::Refusal> {
+) -> Result<(), crate::Telemetry::Schema::Vocabulary::Refusal::Enum> {
 	let Provided: Vec<(&str, &str)> = Properties.unwrap_or_default();
 
-	crate::Telemetry::Schema::Validate_Event(EventName, &Provided)?;
+	crate::Telemetry::Schema::Validate::Event::Fn(EventName, &Provided)?;
 
 	Emit(EventName, &Provided);
 

@@ -24,14 +24,15 @@
 //!   `Hosted::Provenance::Line::Versioned::Fn`) through the build-dependency;
 //!   it never path-includes Hosted source.
 //! - Validates the one authored telemetry schema in
-//!   `Configuration/Source/Communication/Telemetry/Schema.rs`, then emits the
-//!   generated typed Rust and TypeScript projections
+//!   `Configuration/Source/Communication/Telemetry/Schema.rs` and its `Schema`
+//!   leaf tree, then emits the generated typed Rust and TypeScript projections
 //!   (`Configuration/Source/Generated/TelemetrySchema.rs` and
 //!   `TypeScript/Generated/TelemetrySchema.ts`), plus the compact
 //!   event/attribute constants module
 //!   `TypeScript/Generated/TelemetrySchema/Constants.ts` re-exported by the
-//!   main projection, with `rerun-if-changed` on the schema, write-if-changed
-//!   so unchanged inputs stay cached. An invalid schema fails this build.
+//!   main projection, with `rerun-if-changed` on the schema barrel and leaf
+//!   tree, write-if-changed so unchanged inputs stay cached. An invalid schema
+//!   fails this build.
 //! - Validates the one authored provider-registration family table in
 //!   `Configuration/Source/Provider/Registration.rs`, then emits the generated
 //!   typed Rust and TypeScript adapters
@@ -91,6 +92,9 @@ const TaxonomyTree: &str =
 
 const TelemetrySchemaSource: &str =
 	"Configuration/Source/Communication/Telemetry/Schema.rs";
+
+const TelemetrySchemaTree: &str =
+	"Configuration/Source/Communication/Telemetry/Schema";
 
 const ProviderRegistrationSource: &str =
 	"Configuration/Source/Provider/Registration.rs";
@@ -175,7 +179,9 @@ fn EmitProjection(Path: &str, Content: &str) -> std::io::Result<()> {
 fn EmitTelemetrySchema() -> Result<(), Box<dyn std::error::Error>> {
 	Watch_Existing(TelemetrySchemaSource);
 
-	TelemetrySchema::Validate().map_err(|Reason| {
+	Watch_Existing(TelemetrySchemaTree);
+
+	TelemetrySchema::Validate::Table::Fn().map_err(|Reason| {
 		std::io::Error::new(std::io::ErrorKind::InvalidData, Reason)
 	})?;
 
@@ -185,7 +191,7 @@ fn EmitTelemetrySchema() -> Result<(), Box<dyn std::error::Error>> {
 				"Configuration/Source/Generated/TelemetrySchema.rs";
 			Eliminated
 		},
-		&TelemetrySchema::Render_Rust(),
+		&TelemetrySchema::Render::Rust::Fn(),
 	)?;
 
 	EmitProjection(
@@ -193,7 +199,7 @@ fn EmitTelemetrySchema() -> Result<(), Box<dyn std::error::Error>> {
 			let Eliminated: &str = "TypeScript/Generated/TelemetrySchema.ts";
 			Eliminated
 		},
-		&TelemetrySchema::Render_TypeScript(),
+		&TelemetrySchema::Render::TypeScript::Fn(),
 	)?;
 
 	EmitProjection(
@@ -202,7 +208,7 @@ fn EmitTelemetrySchema() -> Result<(), Box<dyn std::error::Error>> {
 				"TypeScript/Generated/TelemetrySchema/Constants.ts";
 			Eliminated
 		},
-		&TelemetrySchema::Render_TypeScript_Constants(),
+		&TelemetrySchema::Render::TypeScriptConstants::Fn(),
 	)?;
 
 	Ok(())
