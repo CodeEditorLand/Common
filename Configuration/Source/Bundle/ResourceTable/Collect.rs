@@ -10,7 +10,7 @@
 //!   names which materialized tree the graph describes (`Tauri-Embed` for the
 //!   embedded frontend, `Bundle` for a workbench bundle).
 //! - `From_Host(<Host>) -> Table`: consumes the typed `Host_Entry` rows
-//!   (`Store::Interface::Host::Declaration::Entry::Defaults`) for one host and
+//!   (`Store::Interface::Adapter::Host::Declaration::Entry::Defaults`) for one host and
 //!   produces one row per placement - `Source` is the repo-relative `From`,
 //!   `Destination` is the host-root-relative `To`, `Mode` is `disk` or `embed`,
 //!   and the variant/kind/MIME/route are classified from the destination. Host
@@ -153,7 +153,7 @@ pub fn From_Graph(Graph: &Graph, Host: &str) -> Table {
 /// Build the resource table of one host's `Host_Entry` rows.
 pub fn From_Host(Host: &str) -> Table {
 	Table::Assemble(
-		Store::Interface::Host::Declaration::Entry::Defaults()
+		Store::Interface::Adapter::Host::Declaration::Entry::Defaults()
 			.into_iter()
 			.filter(|Entry| Entry.Host == Host)
 			.map(|Entry| Host_Row(Entry))
@@ -164,7 +164,7 @@ pub fn From_Host(Host: &str) -> Table {
 /// Build one resource table from every host's `Host_Entry` rows.
 pub fn From_Hosts() -> Table {
 	Table::Assemble(
-		Store::Interface::Host::Declaration::Entry::Defaults()
+		Store::Interface::Adapter::Host::Declaration::Entry::Defaults()
 			.into_iter()
 			.map(Host_Row)
 			.collect(),
@@ -270,7 +270,7 @@ pub fn Include_From_Graph(Graph: &Graph, Host: &str, Prefix: &str) -> Table {
 }
 
 /// One `Host_Entry` row as a resource row.
-fn Host_Row(Entry: Store::Interface::Host::Declaration::Entry::Type) -> Row {
+fn Host_Row(Entry: Store::Interface::Adapter::Host::Declaration::Entry::Type) -> Row {
 	let (Variant, Kind, MIME, Route) = super::Classify::Fn(&Entry.To);
 
 	let Mode = match Entry.Mode.as_str() {
@@ -305,7 +305,7 @@ fn Host_Row(Entry: Store::Interface::Host::Declaration::Entry::Type) -> Row {
 /// The distinct host ids in sorted order.
 pub fn Hosts() -> Vec<String> {
 	let mut Hosts: Vec<String> =
-		Store::Interface::Host::Declaration::Entry::Defaults()
+		Store::Interface::Adapter::Host::Declaration::Entry::Defaults()
 			.into_iter()
 			.map(|Entry| Entry.Host)
 			.collect();
