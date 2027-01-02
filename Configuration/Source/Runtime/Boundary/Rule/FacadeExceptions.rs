@@ -4,9 +4,11 @@
 ///
 /// Only these explicit pairs are allowed; every other cross-plane `pub use`
 /// stays a facade violation.
-pub const Const: [(&str, &str); 10] = [
+pub const Const: [(&str, &str); 12] = [
 	("DecisionPolicy/Source/Policy.rs", "Hosted"),
 	("Configuration/Source/Derivation/Catalog.rs", "Generator"),
+	("Configuration/Source/Derivation/SourceInventory/File_Facts.rs", "Store"),
+	("Configuration/Source/Derivation/SourceInventory/Query.rs", "Store"),
 	("Configuration/Source/Fact/Scan/Cache/Store.rs", "Store"),
 	("Configuration/Source/Format/Rule/Blank.rs", "Style"),
 	("Configuration/Source/Format/Rule/Keys.rs", "Style"),
