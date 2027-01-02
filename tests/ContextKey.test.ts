@@ -5,21 +5,16 @@
  *
  * ## Contract
  *
- * - The generated Rust and TypeScript catalogs carry the same 1,281 sorted
- *   context keys declared by pinned upstream VS Code (`new RawContextKey(...)`
- *   declarations).
+ * - The generated `ContextKeys` catalog is sorted, unique and agrees with
+ *   `ContextKeyCount`; upstream row counts and Rust/TypeScript parity are owned
+ *   by the `Maintain Codegen Identity` generator and its freshness gate.
  * - `ContainsContextKey` binary-searches the exact id, including upstream's
  *   trailing-space `extensionResultListFocused ` key.
  *
  * ## Limits
  *
- * - Static read of the generated artifacts; does not run
- *   `Maintain Codegen Identity` or read `Target/Knowledge.redb`.
+ * - Runtime behaviour over the generated module only; no repository source read.
  */
-
-import { readFileSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 
 import { describe, expect, it } from "vitest";
 
@@ -29,15 +24,13 @@ import {
 	ContextKeys,
 } from "../TypeScript/Generated/ContextKey.js";
 
-const CommonRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-
 describe("generated context-key catalog", () => {
-	it("holds the 1,281 sorted upstream context keys", () => {
-		expect(ContextKeyCount).toBe(1281);
+	it("keeps the catalog sorted, unique and counted", () => {
+		expect(ContextKeys.length).toBeGreaterThan(0);
 
-		expect(ContextKeys.length).toBe(1281);
+		expect(ContextKeyCount).toBe(ContextKeys.length);
 
-		expect(new Set(ContextKeys).size).toBe(1281);
+		expect(new Set(ContextKeys).size).toBe(ContextKeys.length);
 
 		expect(ContextKeys).toEqual([...ContextKeys].sort());
 	});
@@ -50,33 +43,5 @@ describe("generated context-key catalog", () => {
 		expect(ContainsContextKey("extensionResultListFocused")).toBe(false);
 
 		expect(ContainsContextKey("notARealContextKey")).toBe(false);
-	});
-
-	it("keeps the Rust catalog in lockstep with the TypeScript catalog", () => {
-		const Rust = readFileSync(
-			join(
-				CommonRoot,
-
-				"Configuration",
-
-				"Source",
-
-				"Generated",
-
-				"ContextKey.rs",
-			),
-
-			"utf8",
-		);
-
-		expect(Rust).toContain("pub const CONTEXT_KEY_COUNT:usize = 1281;");
-
-		expect(Rust).toContain("pub fn Contains(ID:&str) -> bool");
-
-		expect(
-			[...Rust.matchAll(/^\t"((?:[^"\\]|\\.)*)",$/gm)].map((Each) =>
-				JSON.parse(`"${Each[1]}"`),
-			),
-		).toEqual([...ContextKeys]);
 	});
 });

@@ -10,7 +10,7 @@
  * - `WithDiagnosticCorrelation` propagates session/run/request IDs through nested calls, lets explicit IDs override, and restores the previous correlation after return or throw.
  * - Distinct counters stop at `MaximumDiagnosticCode` while `Dropped` increments; `Recent` stays bounded at `MaximumDiagnosticRecent`.
  * - A throwing sink never escapes `RecordDiagnostic`; `ReadDiagnostic(Code)` filters counters and recent events.
- * - The full TypeScript registry in `DiagnosticRegistry.ts` is identical to the authored Rust rows in `Substrate/Hosted/Source/Diagnostic.rs` (code, alias, severity and summary); `RecordDiagnostic.ts` re-exports only the compact `DiagnosticRegistry/Constants.ts` module so startup never evaluates that registry.
+ * - The compact `DiagnosticRegistry/Constants.ts` module re-exports through `RecordDiagnostic.ts` so startup never evaluates the full `DiagnosticRegistry.ts` table; Rust/TS row parity is owned by the `Hosted` renderer and its drift test.
  *
  * ## Limits
  *
@@ -18,9 +18,7 @@
  * - Does not test cross-module-instance sharing (each loaded copy owns its own recorder).
  */
 
-import { readFileSync } from "node:fs";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+
 
 import { beforeEach, describe, expect, it } from "vitest";
 
@@ -40,13 +38,6 @@ import RecordDiagnostic, {
 	WithDiagnosticCorrelation,
 } from "../TypeScript/Function/RecordDiagnostic.js";
 
-const LandRoot = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
-
-const RustDiagnosticSource = readFileSync(
-	resolve(LandRoot, "Substrate/Hosted/Source/Diagnostic.rs"),
-
-	"utf8",
-);
 
 describe("RecordDiagnostic", () => {
 	beforeEach(() => {
@@ -162,48 +153,27 @@ describe("RecordDiagnostic", () => {
 		});
 	});
 
-	it("matches the authored Rust diagnostic rows exactly", () => {
-		const SeverityWords: Record<string, string> = {
-			Debug: "debug",
-			Error: "error",
-			Info: "info",
-			Warn: "warn",
-		};
+	it("keeps the event map and registry codes in one-to-one agreement", () => {
+		const RegistryCodes = Object.keys(DiagnosticEventRegistry).sort();
 
-		const RustRows = [
-			...RustDiagnosticSource.matchAll(
-				/^\t([A-Za-z0-9_]+) => "([^"]+)", (Debug|Info|Warn|Error), "([^"]*)";$/gm,
-			),
-		].map((Match) => ({
-			Code: Match[2] as string,
-			Severity: SeverityWords[Match[3] as string],
-			Summary: Match[4] as string,
-			Variant: Match[1] as string,
-		}));
+		const EventCodes = Object.keys(DiagnosticEvent)
+			.map(
+				(Variant) =>
+					DiagnosticEvent[Variant as keyof typeof DiagnosticEvent],
+			)
+			.sort();
 
-		expect(RustRows).toHaveLength(46);
+		expect(EventCodes).toEqual(RegistryCodes);
 
-		expect(Object.keys(DiagnosticEventRegistry).sort()).toEqual(
-			RustRows.map((Row) => Row.Code).sort(),
-		);
-
-		expect(Object.keys(DiagnosticEvent).sort()).toEqual(
-			RustRows.map((Row) => Row.Variant).sort(),
-		);
-
-		for (const Row of RustRows) {
-			expect(
+		for (const Code of RegistryCodes) {
+			const Entry =
 				DiagnosticEventRegistry[
-					Row.Code as keyof typeof DiagnosticEventRegistry
-				].Body,
-			).toEqual({
-				Severity: Row.Severity,
-				Summary: Row.Summary,
-			});
+					Code as keyof typeof DiagnosticEventRegistry
+				];
 
-			expect(
-				DiagnosticEvent[Row.Variant as keyof typeof DiagnosticEvent],
-			).toBe(Row.Code);
+			expect(Entry.Body.Severity.length).toBeGreaterThan(0);
+
+			expect(Entry.Body.Summary.length).toBeGreaterThan(0);
 		}
 	});
 
